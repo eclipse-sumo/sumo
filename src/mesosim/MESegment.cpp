@@ -561,9 +561,9 @@ MESegment::updateMesoPositions() const {
             MEVehicle* const veh = queue[queueSize - i - 1];
             earliestExitTime = MAX2(earliestExitTime, veh->getEventTime());
             const double vehLength = veh->getVehicleType().getLengthWithGap();
-            const double oldPos = MAX2(0., veh->getMesoPosition());
             // queued vehicles may have to wait for the start wave (meso-ltm)
-            double maxPos = segmentOffset + segLength - getMinDistanceToEnd(qIdx, lengthAhead, segmentOffset + segLength - oldPos, SIMSTEP);
+            double maxPos = segmentOffset + segLength - getMinDistanceToEnd(qIdx, lengthAhead, SIMSTEP);
+            const double oldPos = MAX2(0., veh->getMesoPosition());
             if (i > 0) {
                 earliestExitTime += getMinTauWithVehLength(vehLength, veh->getVehicleType().getCarFollowModel().getHeadwayTime());
                 maxPos = MIN2(maxPos, prevPos - vehLength / lanesCovered);
