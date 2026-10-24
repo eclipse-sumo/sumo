@@ -210,19 +210,23 @@ MELSegment::numTravelingGaps(int qIdx, SUMOTime time) const {
 
 std::string
 MELSegment::getQueueExtraState(int qIdx) const {
+    // three values per gap: arrival, departure, queued
     const Gaps& gaps = myGaps[qIdx];
-    std::string state;
+    std::string result;
     for (const Gap& gap : gaps) {
-        if (!state.empty()) {
-            state += " ";
+        if (!result.empty()) {
+            result += " ";
         }
-        state += toString(gap.arrival);
+        result += toString(gap.arrival);
+        result += " ";
+        result += toString(gap.departure);
+        result += gap.queued ? " 1" : " 0";
     }
     if (!gaps.empty() && myJamGapTimes[qIdx] >= gaps.back().arrival) {
         // a gap left by a queued vehicle is still traveling
-        state += " j" + toString(myJamGapTimes[qIdx]);
+        result += " j" + toString(myJamGapTimes[qIdx]);
     }
-    return state;
+    return result;
 }
 
 
@@ -231,14 +235,16 @@ MELSegment::loadQueueExtraState(int qIdx, const std::string& state, SUMOTime off
     Gaps& gaps = myGaps[qIdx];
     gaps.clear();
     myJamGapTimes[qIdx] = -1;
+    std::vector<std::string> values;
     for (const std::string& t : StringTokenizer(state).getVector()) {
         if (t[0] == 'j') {
             myJamGapTimes[qIdx] = StringUtils::toLong(t.substr(1)) - offset;
         } else {
-            // the departure time is not stored, the gap does not trigger a start wave
-            const SUMOTime arrival = StringUtils::toLong(t) - offset;
-            gaps.push_back({arrival, arrival, false});
+            values.push_back(t);
         }
+    }
+    for (int i = 0; i + 2 < (int)values.size(); i += 3) {
+        gaps.push_back({StringUtils::toLong(values[i]) - offset, StringUtils::toLong(values[i + 1]) - offset, values[i + 2] == "1"});
     }
 }
 
