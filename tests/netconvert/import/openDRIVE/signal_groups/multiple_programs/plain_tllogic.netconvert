@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-24T14:09:44.027904+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<!-- generated on 2026-11-17T10:19:31.134779+00:00 by Eclipse SUMO netconvert v1.28.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -56,24 +56,24 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="3"  state="ry"/>
     </tlLogic>
     <tlLogic id="B" type="static" programID="1" offset="0">
-        <phase duration="82" state="GG"/>
-        <phase duration="3"  state="yy"/>
-        <phase duration="5"  state="rr"/>
+        <phase duration="82" state="G"/>
+        <phase duration="3"  state="y"/>
+        <phase duration="5"  state="r"/>
     </tlLogic>
     <tlLogic id="B" type="static" programID="2" offset="0">
-        <phase duration="82" state="GG"/>
-        <phase duration="3"  state="yy"/>
-        <phase duration="5"  state="rr"/>
+        <phase duration="82" state="G"/>
+        <phase duration="3"  state="y"/>
+        <phase duration="5"  state="r"/>
     </tlLogic>
     <tlLogic id="C" type="static" programID="1" offset="0">
-        <phase duration="82" state="GG"/>
-        <phase duration="3"  state="yy"/>
-        <phase duration="5"  state="rr"/>
+        <phase duration="82" state="G"/>
+        <phase duration="3"  state="y"/>
+        <phase duration="5"  state="r"/>
     </tlLogic>
     <tlLogic id="C" type="static" programID="2" offset="0">
-        <phase duration="82" state="GG"/>
-        <phase duration="3"  state="yy"/>
-        <phase duration="5"  state="rr"/>
+        <phase duration="82" state="G"/>
+        <phase duration="3"  state="y"/>
+        <phase duration="5"  state="r"/>
     </tlLogic>
 
     <connection from="-1" to="-2" fromLane="0" toLane="0" tl="A" linkIndex="1">
@@ -84,7 +84,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <param key="controllerID" value="B"/>
         <param key="signalID" value="B-west"/>
     </connection>
-    <connection from="-11" to="-12" fromLane="1" toLane="1" tl="B" linkIndex="1">
+    <connection from="-11" to="-12" fromLane="1" toLane="1" tl="B" linkIndex="0">
         <param key="controllerID" value="B"/>
         <param key="signalID" value="B-west"/>
     </connection>
@@ -92,7 +92,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <param key="controllerID" value="C"/>
         <param key="signalID" value="C-west"/>
     </connection>
-    <connection from="-21" to="-22" fromLane="1" toLane="1" tl="C" linkIndex="1">
+    <connection from="-21" to="-22" fromLane="1" toLane="1" tl="C" linkIndex="0">
         <param key="controllerID" value="C"/>
         <param key="signalID" value="C-west"/>
     </connection>
