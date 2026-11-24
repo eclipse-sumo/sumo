@@ -388,6 +388,11 @@ public:
         return myJunctionControl || tlsPenalty ? findLink(veh) : nullptr;
     }
 
+    /// @brief Whether a departure from this segment can use junction links.
+    bool usesJunctionLinks() const {
+        return myJunctionControl || myTLSPenalty || myCheckMinorPenalty;
+    }
+
     /** @brief Returns whether the vehicle may use the next link
      *
      * In case of disabled junction control it returns always true.
