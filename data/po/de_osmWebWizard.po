@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: sumo\n"
 "Report-Msgid-Bugs-To: sumo-dev@eclipse.org\n"
 "POT-Creation-Date: 2026-11-10 19:04+0100\n"
-"PO-Revision-Date: 2026-11-26 19:31+0000\n"
+"PO-Revision-Date: 2026-11-26 19:56+0000\n"
 "Last-Translator: Mirko Barthauer <m-kro@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/eclipse-sumo/"
 "osmwebwizard/de/>\n"
@@ -253,16 +253,20 @@ msgid ""
 "Unable to access your location. Geolocation is either not supported by your "
 "browser or is not enabled."
 msgstr ""
+"Auf deinen Standort konnte nicht zugegriffen werden. Entweder unterstütz "
+"dein Browser keine Geoortung oder die Funktion ist deaktiviert."
 
 #: tools/webWizard/script.js:562
 msgid ""
 "Server connection failed (%). Please (re-)open the OSM Web Wizard by using "
 "osmWebWizard.py or the link in your start menu."
 msgstr ""
+"Verbindung zum Server fehlgeschlagen (%). Bitte öffne den OSM Web Wizard "
+"(erneut) über osmWebWizard.py oder über den Eintrag im Startmenü."
 
 #: tools/osmWebWizard.py:123
 msgid "Urban Trains"
-msgstr ""
+msgstr "Urbane Züge"
 
 #: tools/osmWebWizard.py:209
 msgid "Downloading map data"
