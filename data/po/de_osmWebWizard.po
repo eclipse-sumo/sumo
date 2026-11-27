@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: sumo\n"
 "Report-Msgid-Bugs-To: sumo-dev@eclipse.org\n"
 "POT-Creation-Date: 2026-11-10 19:04+0100\n"
-"PO-Revision-Date: 2026-11-26 19:56+0000\n"
+"PO-Revision-Date: 2026-11-27 21:48+0000\n"
 "Last-Translator: Mirko Barthauer <m-kro@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/eclipse-sumo/"
 "osmwebwizard/de/>\n"
@@ -270,51 +270,52 @@ msgstr "Urbane Züge"
 
 #: tools/osmWebWizard.py:209
 msgid "Downloading map data"
-msgstr ""
+msgstr "Herunterladen der Kartendaten"
 
 #: tools/osmWebWizard.py:292
 msgid "Converting map data"
-msgstr ""
+msgstr "Konvertierung der Kartendaten"
 
 #: tools/osmWebWizard.py:298
 msgid "Generating public transport schedule"
-msgstr ""
+msgstr "Erstellung des Fahrplans des Öffentlichen Verkehrs"
 
 #: tools/osmWebWizard.py:331
 msgid "Downloading background images"
-msgstr ""
+msgstr "Herunterladen der Hintergrundbilder"
 
 #: tools/osmWebWizard.py:345
 msgid "Success."
-msgstr ""
+msgstr "Abgeschlossen."
 
 #: tools/osmWebWizard.py:350
 #, python-format
 msgid "Error while downloading background images: %s"
-msgstr ""
+msgstr "Beim Herunterladen der Hintergrundbilder aufgetretener Fehler: %s"
 
 #: tools/osmWebWizard.py:363
 #, python-format
 msgid "Processing %s"
-msgstr ""
+msgstr "Verarbeiten von %s"
 
 #: tools/osmWebWizard.py:446
 msgid "Generating configuration file"
-msgstr ""
+msgstr "Erstellung der Konfigurationsdatei"
 
 #: tools/osmWebWizard.py:509
 msgid "Calling SUMO"
-msgstr ""
+msgstr "Aufruf von SUMO"
 
 #: tools/osmWebWizard.py:518
 msgid "Building zip file"
-msgstr ""
+msgstr "Erstellung des Zip-Archivs"
 
 #: tools/osmWebWizard.py:593 tools/osmWebWizard.py:637
 msgid "Error with SSL certificate, try 'pip install -U certifi'."
 msgstr ""
+"Fehler bezüglich des SSL-Zertifikats - versuche 'pip install -U certifi'."
 
 #: tools/osmWebWizard.py:598 tools/osmWebWizard.py:642
 #, python-format
 msgid "%s, recovering."
-msgstr ""
+msgstr "%s, Wiederherstellung."
