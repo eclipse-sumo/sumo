@@ -78,6 +78,12 @@ MSSimpleTrafficLightLogic::~MSSimpleTrafficLightLogic() {
 // ------------ Switching and setting current rows
 SUMOTime
 MSSimpleTrafficLightLogic::trySwitch() {
+    return switchAt(MSNet::getInstance()->getCurrentTimeStep());
+}
+
+
+SUMOTime
+MSSimpleTrafficLightLogic::switchAt(SUMOTime t) {
     // check whether the current duration shall be increased
     if (myCurrentDurationIncrement > 0) {
         SUMOTime delay = myCurrentDurationIncrement;
@@ -98,7 +104,7 @@ MSSimpleTrafficLightLogic::trySwitch() {
     }
     assert((int)myPhases.size() > myStep);
     //stores the time the phase started
-    myPhases[myStep]->myLastSwitch = MSNet::getInstance()->getCurrentTimeStep();
+    myPhases[myStep]->myLastSwitch = t;
     // check whether the next duration was overridden
     if (myOverridingTimes.size() > 0) {
         SUMOTime nextDuration = myOverridingTimes[0];
@@ -107,6 +113,36 @@ MSSimpleTrafficLightLogic::trySwitch() {
     }
     // return offset to the next switch
     return myPhases[myStep]->duration;
+}
+
+
+bool
+MSSimpleTrafficLightLogic::sleep(SUMOTime t) {
+    if (myLogicType != TrafficLightType::STATIC) {
+        return false;
+    }
+    // the event control deletes the switch command
+    mySwitchCommand = nullptr;
+    myPendingSwitch = t;
+    return true;
+}
+
+
+void
+MSSimpleTrafficLightLogic::catchUp() {
+    if (myPendingSwitch < 0) {
+        return;
+    }
+    // a switch at the current step has happened if the begin-of-step events have run
+    const SUMOTime now = SIMSTEP;
+    const SUMOTime end = MSNet::getInstance()->getTLSControl().switchEventsDone(now) ? now + DELTA_T : now;
+    while (myPendingSwitch < end) {
+        SUMOTime next = switchAt(myPendingSwitch);
+        while (next == 0) {
+            next = switchAt(myPendingSwitch);
+        }
+        myPendingSwitch += next;
+    }
 }
 
 
@@ -293,7 +329,10 @@ MSSimpleTrafficLightLogic::getLatest() const {
 void
 MSSimpleTrafficLightLogic::changeStepAndDuration(MSTLLogicControl& tlcontrol,
         SUMOTime simStep, int step, SUMOTime stepDuration) {
-    mySwitchCommand->deschedule(this);
+    if (mySwitchCommand != nullptr) {
+        mySwitchCommand->deschedule(this);
+    }
+    myPendingSwitch = -1;
     mySwitchCommand = new SwitchCommand(tlcontrol, this, stepDuration + simStep);
     if (step >= 0 && step != myStep) {
         myStep = step;

@@ -79,6 +79,7 @@ TrafficLight::getAllProgramLogics(const std::string& tlsID) {
     std::vector<TraCILogic> result;
     const std::vector<MSTrafficLightLogic*> logics = Helper::getTLS(tlsID).getAllLogics();
     for (MSTrafficLightLogic* logic : logics) {
+        logic->catchUp();
         TraCILogic l(logic->getProgramID(), (int)logic->getLogicType(), logic->getCurrentPhaseIndex());
         l.offset = STEPS2TIME(logic->getOffset());
         l.subParameter = logic->getParametersMap();
@@ -943,6 +944,7 @@ TrafficLight::setProgramLogic(const std::string& tlsID, const TraCILogic& logic)
         MSNet::getInstance()->createTLWrapper(tlLogic);
     } else {
         MSSimpleTrafficLightLogic* tlLogic = static_cast<MSSimpleTrafficLightLogic*>(vars.getLogic(logic.programID));
+        tlLogic->catchUp();
         tlLogic->setPhases(phases, logic.currentPhaseIndex);
         tlLogic->setTrafficLightSignals(MSNet::getInstance()->getCurrentTimeStep());
         vars.executeOnSwitchActions();
