@@ -32,8 +32,8 @@ import urllib.request
 
 API = "https://api.github.com"
 
-# maximum number of parallel macOS jobs of a pull request run (one build followed by the test shards)
-MACOS_JOBS = {"macos": 3, "macos-wheels": 4}
+# maximum number of parallel macOS jobs of a pull request run (the macos-wheels build is followed by the test jobs)
+MACOS_JOBS = {"macos": 1, "macos-wheels": 4}
 
 
 def parse_args():

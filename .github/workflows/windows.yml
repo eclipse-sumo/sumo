@@ -151,7 +151,7 @@ jobs:
           - {build_type: plain, shard: routers-netbuild, apps: "activitygen,dfrouter,duarouter,jtrrouter,marouter,netgen,od2trips,polyconvert,netconvert"}
           - {build_type: extra, shard: complex, apps: "complex"}
           - {build_type: extra, shard: traci, apps: "traci"}
-          - {build_type: extra, shard: tools, apps: "tools"}
+          - {build_type: extra, shard: tools, apps: "tools,netedit.internal,sumo.gui"}
           - {build_type: extra, shard: meso-extra-gdal, apps: "sumo.meso,sumo.extra,netconvert.gdal,polyconvert.gdal"}
 
     steps:
