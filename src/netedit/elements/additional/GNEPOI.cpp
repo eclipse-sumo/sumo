@@ -185,7 +185,7 @@ GNEPOI::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_ICON, SUMOXMLDefinitions::POIIcons.getString(myPOIIcon));
     }
     // params
-    writeParams(device);
+    device.writeParams(*this);
     device.closeTag();
 }
 
@@ -579,7 +579,7 @@ GNEPOI::isValid(SumoXMLAttr key, const std::string& value) {
         case SUMO_ATTR_ANGLE:
             return canParse<double>(value);
         case SUMO_ATTR_NAME:
-            return SUMOXMLDefinitions::isValidAttribute(value);
+            return StringUtils::isValidAttribute(value);
         default:
             if (getTagProperty()->getTag() == GNE_TAG_POILANE) {
                 return myMoveElementLaneSingle->isMovingAttributeValid(key, value);

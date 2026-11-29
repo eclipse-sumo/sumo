@@ -175,7 +175,7 @@ NWWriter_XML::writeNodes(const OptionsCont& oc, const std::string& prefix, NBNod
         device.writeOptionalAttr(SUMO_ATTR_FRINGE, toString(n->getFringeType()), n->getFringeType() == FringeType::DEFAULT);
         device.writeOptionalAttr(SUMO_ATTR_ROUNDABOUT, toString(n->getRoundaboutType()), n->getRoundaboutType() == RoundaboutType::DEFAULT);
         device.writeOptionalAttr(SUMO_ATTR_NAME, StringUtils::escapeXML(n->getName()), n->getName() == "");
-        n->writeParams(device);
+        device.writeParams(*n);
         device.closeTag();
     }
     device.close();
@@ -273,12 +273,12 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
                     edevice.writeAttr(SUMO_ATTR_LANE, lane.oppositeID);
                     edevice.closeTag();
                 }
-                lane.writeParams(edevice);
+                edevice.writeParams(lane);
                 NWWriter_SUMO::writeStopOffsets(edevice, lane.laneStopOffset);
                 edevice.closeTag();
             }
         }
-        e->writeParams(edevice);
+        edevice.writeParams(*e);
         edevice.closeTag();
         // write this edge's connections to the connections-files
         const std::vector<NBEdge::Connection> connections = e->getConnections();
@@ -328,7 +328,7 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
             cdevice.writeOptionalAttr(SUMO_ATTR_TLLINKINDEX2, c->customTLIndex2, c->customTLIndex2 == -1);
             NWWriter_SUMO::writeShape(cdevice, gch, c->customShape, SUMO_ATTR_SHAPE, useGeo, geoAccuracy, c->customShape.size() != 0);
             NWWriter_SUMO::writeShape(cdevice, gch, c->outlineShape, SUMO_ATTR_OUTLINESHAPE, useGeo, geoAccuracy, c->outlineShape.size() != 0);
-            c->writeParams(cdevice);
+            cdevice.writeParams(*c);
             cdevice.closeTag();
         }
     }

@@ -99,7 +99,7 @@ GNEVariableSpeedSign::writeAdditional(OutputDevice& device) const {
             }
         }
         // write parameters (Always after children to avoid problems with additionals.xsd)
-        writeParams(device);
+        device.writeParams(*this);
         device.closeTag();
     } else {
         WRITE_WARNING("Variable Speed Sign '" + getID() + TL("' needs at least one lane"));
@@ -275,12 +275,12 @@ GNEVariableSpeedSign::isValid(SumoXMLAttr key, const std::string& value) {
         case SUMO_ATTR_LANES:
             return canParse<std::vector<GNELane*> >(myNet, value, false);
         case SUMO_ATTR_NAME:
-            return SUMOXMLDefinitions::isValidAttribute(value);
+            return StringUtils::isValidAttribute(value);
         case SUMO_ATTR_VTYPES:
             if (value.empty()) {
                 return true;
             } else {
-                return SUMOXMLDefinitions::isValidListOfTypeID(value);
+                return StringUtils::isValidListOfTypeID(value);
             }
         default:
             return myMoveElementView->isMovingAttributeValid(key, value);

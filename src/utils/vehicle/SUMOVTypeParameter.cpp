@@ -632,7 +632,7 @@ SUMOVTypeParameter::write(OutputDevice& dev) const {
         dev.closeTag();
     }
     // Write rest of parameters
-    writeParams(dev);
+    dev.writeParams(*this);
     // close tag
     dev.closeTag();
 }

@@ -92,7 +92,7 @@ GNETractionSubstation::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_CURRENTLIMIT, myCurrentLimit);
     }
     // write parameters
-    writeParams(device);
+    device.writeParams(*this);
     device.closeTag();
 }
 

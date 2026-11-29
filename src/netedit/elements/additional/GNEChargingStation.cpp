@@ -89,7 +89,7 @@ GNEChargingStation::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_PARKING_AREA, myParkingAreaID);
     }
     // write parameters (Always after children to avoid problems with additionals.xsd)
-    writeParams(device);
+    device.writeParams(*this);
     device.closeTag();
 }
 

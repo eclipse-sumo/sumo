@@ -347,7 +347,7 @@ SUMOVehicleParameter::Stop::write(OutputDevice& dev, const bool close, const boo
     }
     if (close) {
         // the user is closing the stop it is responsible for writing params
-        writeParams(dev);
+        dev.writeParams(*this);
         dev.closeTag();
     }
 }

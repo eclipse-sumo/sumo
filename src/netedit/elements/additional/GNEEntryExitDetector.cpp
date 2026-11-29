@@ -80,7 +80,7 @@ GNEEntryExitDetector::writeAdditional(OutputDevice& device) const {
     // write common detector parameters
     writeDetectorValues(device);
     // write parameters
-    writeParams(device);
+    device.writeParams(*this);
     device.closeTag();
 }
 

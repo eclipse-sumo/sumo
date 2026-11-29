@@ -132,7 +132,7 @@ NIImporter_MATSim::NodesHandler::myStartElement(int element, const SUMOSAXAttrib
     }
     // get the id, report a warning if not given or empty...
     bool ok = true;
-    const std::string id = SUMOXMLDefinitions::makeValidID(attrs.get<std::string>(MATSIM_ATTR_ID, nullptr, ok));
+    const std::string id = StringUtils::makeValidID(attrs.get<std::string>(MATSIM_ATTR_ID, nullptr, ok));
     const double x = attrs.get<double>(MATSIM_ATTR_X, id.c_str(), ok);
     const double y = attrs.get<double>(MATSIM_ATTR_Y, id.c_str(), ok);
     if (!ok) {
@@ -253,9 +253,9 @@ NIImporter_MATSim::EdgesHandler::myStartElement(int element,
         return;
     }
     bool ok = true;
-    const std::string id = SUMOXMLDefinitions::makeValidID(attrs.get<std::string>(MATSIM_ATTR_ID, nullptr, ok));
-    const std::string fromNodeID = SUMOXMLDefinitions::makeValidID(attrs.get<std::string>(MATSIM_ATTR_FROM, id.c_str(), ok));
-    const std::string toNodeID = SUMOXMLDefinitions::makeValidID(attrs.get<std::string>(MATSIM_ATTR_TO, id.c_str(), ok));
+    const std::string id = StringUtils::makeValidID(attrs.get<std::string>(MATSIM_ATTR_ID, nullptr, ok));
+    const std::string fromNodeID = StringUtils::makeValidID(attrs.get<std::string>(MATSIM_ATTR_FROM, id.c_str(), ok));
+    const std::string toNodeID = StringUtils::makeValidID(attrs.get<std::string>(MATSIM_ATTR_TO, id.c_str(), ok));
     const double length = attrs.get<double>(MATSIM_ATTR_LENGTH, id.c_str(), ok); // override computed?
     const double freeSpeed = attrs.get<double>(MATSIM_ATTR_FREESPEED, id.c_str(), ok); //
     const double capacity = attrs.get<double>(MATSIM_ATTR_CAPACITY, id.c_str(), ok); // override permLanes?

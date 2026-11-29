@@ -149,7 +149,7 @@ SUMOPolygon::writeXML(OutputDevice& out, bool geo) const {
     if (getShapeImgFile() != Shape::DEFAULT_IMG_FILE) {
         out.writeAttr(SUMO_ATTR_IMGFILE, getShapeImgFile());
     }
-    writeParams(out);
+    out.writeParams(*this);
     out.closeTag();
 }
 

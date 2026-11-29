@@ -317,7 +317,7 @@ NBNode::NBNode(const std::string& id, const Position& position,
     myDisplacementError(0),
     myIsBentPriority(false),
     myTypeWasGuessed(false) {
-    if (!SUMOXMLDefinitions::isValidNetID(myID)) {
+    if (!StringUtils::isValidNetID(myID)) {
         throw ProcessError(TLF("Invalid node id '%'.", myID));
     }
     if (myPosition.isNAN()) {
@@ -343,7 +343,7 @@ NBNode::NBNode(const std::string& id, const Position& position, NBDistrict* dist
     myDisplacementError(0),
     myIsBentPriority(false),
     myTypeWasGuessed(false) {
-    if (!SUMOXMLDefinitions::isValidNetID(myID)) {
+    if (!StringUtils::isValidNetID(myID)) {
         throw ProcessError(TLF("Invalid node id '%'.", myID));
     }
     if (myPosition.isNAN()) {

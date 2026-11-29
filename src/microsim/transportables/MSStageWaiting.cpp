@@ -162,7 +162,7 @@ MSStageWaiting::routeOutput(const bool /* isPerson */, OutputDevice& os, const b
             os.writeAttr(SUMO_ATTR_ACTTYPE, myActType);
         }
         // Write rest of parameters
-        writeParams(os);
+        os.writeParams(*this);
         os.closeTag(comment);
     }
 }

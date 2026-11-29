@@ -137,7 +137,7 @@ GNETAZ::writeAdditional(OutputDevice& device) const {
         sortedSourceSink.second->writeTAZSourceSink(device);
     }
     // write params
-    writeParams(device);
+    device.writeParams(*this);
     // close TAZ tag
     device.closeTag();
 }
@@ -551,14 +551,14 @@ GNETAZ::isValid(SumoXMLAttr key, const std::string& value) {
         case SUMO_ATTR_COLOR:
             return canParse<RGBColor>(value);
         case SUMO_ATTR_NAME:
-            return SUMOXMLDefinitions::isValidAttribute(value);
+            return StringUtils::isValidAttribute(value);
         case SUMO_ATTR_FILL:
             return canParse<bool>(value);
         case SUMO_ATTR_EDGES:
             if (value.empty()) {
                 return true;
             } else {
-                return SUMOXMLDefinitions::isValidListOfTypeID(value);
+                return StringUtils::isValidListOfTypeID(value);
             }
         case GNE_ATTR_EDGES_WITHIN:
             return canParse<bool>(value);

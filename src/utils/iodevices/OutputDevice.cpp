@@ -40,6 +40,7 @@
 #include <utils/common/FileHelpers.h>
 #include <utils/common/ToString.h>
 #include <utils/common/MsgHandler.h>
+#include <utils/common/Parameterised.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/options/OptionsIO.h>
 
@@ -292,6 +293,18 @@ OutputDevice::closeTag(const std::string& comment) {
         return true;
     }
     return false;
+}
+
+
+OutputDevice&
+OutputDevice::writeParams(const Parameterised& params) {
+    for (const auto& keyValue : params.getParametersMap()) {
+        openTag(SUMO_TAG_PARAM);
+        writeAttr(SUMO_ATTR_KEY, keyValue.first, false, true);
+        writeAttr(SUMO_ATTR_VALUE, keyValue.second, false, true);
+        closeTag();
+    }
+    return *this;
 }
 
 

@@ -88,7 +88,7 @@ GNEInstantInductionLoopDetector::writeAdditional(OutputDevice& device) const {
     // write common detector parameters
     writeDetectorValues(device);
     // write parameters (Always after children to avoid problems with additionals.xsd)
-    writeParams(device);
+    device.writeParams(*this);
     device.closeTag();
 }
 

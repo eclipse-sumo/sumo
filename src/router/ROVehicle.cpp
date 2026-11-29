@@ -392,7 +392,7 @@ ROVehicle::saveAsXML(OutputDevice& os, OutputDevice* const typeos, bool asAltern
     for (StopParVector::const_iterator stop = getParameter().stops.begin(); stop != getParameter().stops.end(); ++stop) {
         stop->write(os);
     }
-    getParameter().writeParams(os);
+    os.writeParams(getParameter());
     os.closeTag();
 }
 

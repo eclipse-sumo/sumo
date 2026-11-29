@@ -442,7 +442,7 @@ MSDevice_Vehroutes::writeOutput(const bool hasArrived) const {
     if (routeOut.isXML()) {
         od << myStopOut.getString();
     }
-    myHolder.getParameter().writeParams(od);
+    od.writeParams(myHolder.getParameter());
     od.closeTag();
     od.lf();
     if (mySorted && routeOut.isXML()) {

@@ -35,6 +35,12 @@
 #include "PlainXMLFormatter.h"
 
 // ===========================================================================
+// class declarations
+// ===========================================================================
+class Parameterised;
+
+
+// ===========================================================================
 // class definitions
 // ===========================================================================
 /**
@@ -213,6 +219,9 @@ public:
      * @return The OutputDevice for further processing
      */
     OutputDevice& openTag(const SumoXMLTag& xmlElement);
+
+    /// @brief write the parameters of the given object as param tags
+    OutputDevice& writeParams(const Parameterised& params);
 
     /** @brief Closes the most recently opened tag and optionally adds a comment
      *

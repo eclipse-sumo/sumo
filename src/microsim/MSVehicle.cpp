@@ -7890,7 +7890,7 @@ MSVehicle::saveState(OutputDevice& out) {
         if ((stop.parametersSet & STOP_ENDED_SET) == 0) {
             out.writeAttr(SUMO_ATTR_ENDED, time2string(stop.ended));
         }
-        stop.writeParams(out);
+        out.writeParams(stop);
         out.closeTag();
     }
     // save upcoming stops
@@ -7898,7 +7898,7 @@ MSVehicle::saveState(OutputDevice& out) {
         stop.write(out);
     }
     // save parameters and device states
-    myParameter->writeParams(out);
+    out.writeParams(*myParameter);
     for (MSVehicleDevice* const dev : myDevices) {
         dev->saveState(out);
     }

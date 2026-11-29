@@ -138,7 +138,7 @@ GNECalibrator::writeAdditional(OutputDevice& device) const {
         }
     }
     // write parameters (Always after children to avoid problems with additionals.xsd)
-    writeParams(device);
+    device.writeParams(*this);
     device.closeTag();
 }
 
@@ -414,9 +414,9 @@ GNECalibrator::isValid(SumoXMLAttr key, const std::string& value) {
         case SUMO_ATTR_FREQUENCY:
             return canParse<SUMOTime>(value) ? (parse<SUMOTime>(value) >= 0) : false;
         case SUMO_ATTR_NAME:
-            return SUMOXMLDefinitions::isValidAttribute(value);
+            return StringUtils::isValidAttribute(value);
         case SUMO_ATTR_OUTPUT:
-            return SUMOXMLDefinitions::isValidFilename(value);
+            return StringUtils::isValidFilename(value);
         case SUMO_ATTR_ROUTEPROBE:
             if (value.empty()) {
                 return true;
@@ -429,7 +429,7 @@ GNECalibrator::isValid(SumoXMLAttr key, const std::string& value) {
             if (value.empty()) {
                 return true;
             } else {
-                return SUMOXMLDefinitions::isValidListOfTypeID(value);
+                return StringUtils::isValidListOfTypeID(value);
             }
         default:
             return isCommonAttributeValid(key, value);

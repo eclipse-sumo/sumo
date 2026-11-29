@@ -115,7 +115,7 @@ GNERerouter::writeAdditional(OutputDevice& device) const {
             }
         }
         // write parameters (Always after children to avoid problems with additionals.xsd)
-        writeParams(device);
+        device.writeParams(*this);
         device.closeTag();
     } else {
         WRITE_WARNING("Rerouter '" + getID() + TL("' needs at least one edge"));
@@ -315,7 +315,7 @@ GNERerouter::isValid(SumoXMLAttr key, const std::string& value) {
         case SUMO_ATTR_EDGES:
             return canParse<std::vector<GNEEdge*> >(myNet, value, false);
         case SUMO_ATTR_NAME:
-            return SUMOXMLDefinitions::isValidAttribute(value);
+            return StringUtils::isValidAttribute(value);
         case SUMO_ATTR_PROB:
             return canParse<double>(value) && (parse<double>(value) >= 0) && (parse<double>(value) <= 1);
         case SUMO_ATTR_HALTING_TIME_THRESHOLD:
@@ -324,7 +324,7 @@ GNERerouter::isValid(SumoXMLAttr key, const std::string& value) {
             if (value.empty()) {
                 return true;
             } else {
-                return SUMOXMLDefinitions::isValidListOfTypeID(value);
+                return StringUtils::isValidListOfTypeID(value);
             }
         case SUMO_ATTR_OFF:
             return canParse<bool>(value);

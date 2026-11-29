@@ -27,6 +27,7 @@
 #include <cstdio>
 #include <cstring>
 #include <regex>
+#include <algorithm>
 #ifdef WIN32
 #include <windows.h>
 #else
@@ -765,6 +766,115 @@ StringUtils::adjustDecimalValue(double value, int precision) {
         }
     }
     return valueStr;
+}
+
+
+bool
+StringUtils::isValidNetID(const std::string& value) {
+    return (value.size() > 0) && value.find_first_of(" \t\n\r|\\'\";,<>&") == std::string::npos && value[0] != ':';
+}
+
+
+bool
+StringUtils::isValidVehicleID(const std::string& value) {
+    return (value.size() > 0) && value.find_first_of(" \t\n\r|\\'\";,<>&") == std::string::npos;
+}
+
+
+bool
+StringUtils::isValidTypeID(const std::string& value) {
+    return (value.size() > 0) && value.find_first_of(" \t\n\r|\\'\";,<>&") == std::string::npos;
+}
+
+
+bool
+StringUtils::isValidAdditionalID(const std::string& value) {
+    return (value.size() > 0) && value.find_first_of(" \t\n\r|\\'\";,<>&") == std::string::npos;
+}
+
+
+bool
+StringUtils::isValidDetectorID(const std::string& value) {
+    // special case: ' ' allowed
+    return (value.size() > 0) && value.find_first_of("\t\n\r|\\'\";,<>&") == std::string::npos;
+}
+
+
+bool
+StringUtils::isValidAttribute(const std::string& value) {
+    return value.find_first_of("\t\n\r&|\\'\"<>") == std::string::npos;
+}
+
+
+bool
+StringUtils::isValidFilename(const std::string& value) {
+    return (value.find_first_of("\t\n\r@$%^&|{}*'\";<>") == std::string::npos);
+}
+
+
+bool
+StringUtils::isValidListOfNetIDs(const std::string& value) {
+    const std::vector<std::string>& typeIDs = StringTokenizer(value).getVector();
+    if (typeIDs.empty()) {
+        return false;
+    } else {
+        // check that gives IDs are valid
+        for (auto i : typeIDs) {
+            if (!isValidNetID(i)) {
+                return false;
+            }
+        }
+        return true;
+    }
+}
+
+
+bool
+StringUtils::isValidListOfTypeID(const std::string& value) {
+    return isValidListOfTypeID(StringTokenizer(value).getVector());
+}
+
+
+bool
+StringUtils::isValidListOfTypeID(const std::vector<std::string>& typeIDs) {
+    if (typeIDs.empty()) {
+        return false;
+    } else {
+        // check that gives IDs are valid
+        for (const auto& typeID : typeIDs) {
+            if (!isValidTypeID(typeID)) {
+                return false;
+            }
+        }
+        return true;
+    }
+}
+
+
+bool
+StringUtils::isValidParameterKey(const std::string& value) {
+    // Generic parameters keys cannot be empty
+    if (value.empty()) {
+        return false;
+    } else {
+        return isValidAttribute(value);
+    }
+}
+
+
+std::string
+StringUtils::makeValidID(const std::string& value) {
+    if (value.empty()) {
+        return "_";
+    }
+    std::string result(value);
+    if (result[0] == ':') {
+        result[0] = '_';
+    }
+    for (const char c : " \t\n\r|\\'\";,<>&") {
+        std::replace(result.begin(), result.end(), c, '_');
+    }
+    return result;
 }
 
 

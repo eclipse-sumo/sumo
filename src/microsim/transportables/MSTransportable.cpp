@@ -292,7 +292,7 @@ MSTransportable::routeOutput(OutputDevice& os, const bool withRouteLength) const
         stage->routeOutput(myAmPerson, os, withRouteLength, previous, withTiming);
         previous = stage;
     }
-    myParameter->writeParams(os);
+    os.writeParams(*myParameter);
     os.closeTag();
     os.lf();
 }

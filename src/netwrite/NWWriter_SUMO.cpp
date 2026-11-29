@@ -534,7 +534,7 @@ NWWriter_SUMO::writeEdge(OutputDevice& into, const NBEdge& e, bool noNames, Lane
                   length, i, l.oppositeID, l.type, l.accelRamp, l.customShape.size() > 0);
     }
     // close the edge
-    e.writeParams(into);
+    into.writeParams(e);
     into.closeTag();
 }
 
@@ -608,7 +608,7 @@ NWWriter_SUMO::writeLane(OutputDevice& into, const std::string& lID,
     }
 
     if (params != nullptr) {
-        params->writeParams(into);
+        into.writeParams(*params);
     }
 
     into.closeTag();
@@ -689,7 +689,7 @@ NWWriter_SUMO::writeJunction(OutputDevice& into, const NBNode& n) {
         // write right-of-way logics
         n.writeLogic(into);
     }
-    n.writeParams(into);
+    into.writeParams(n);
     into.closeTag();
 }
 
@@ -815,7 +815,7 @@ NWWriter_SUMO::writeConnection(OutputDevice& into, const NBEdge& from, const NBE
     if (style == PLAIN_NAVTEQ) {
         NWWriter_DlrNavteq::writeConnectionAttrs(into, c);
     }
-    c.writeParams(into);
+    into.writeParams(c);
     into.closeTag();
 }
 
@@ -1064,7 +1064,7 @@ NWWriter_SUMO::writeTrafficLight(OutputDevice& into, const NBTrafficLightLogic* 
         into.closeTag();
     }
     // write params
-    logic->writeParams(into);
+    into.writeParams(*logic);
     into.closeTag();
 }
 

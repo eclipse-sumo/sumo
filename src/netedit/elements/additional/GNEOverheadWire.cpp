@@ -100,7 +100,7 @@ GNEOverheadWire::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_OVERHEAD_WIRE_FORBIDDEN, myForbiddenInnerLanes);
     }
     // write parameters
-    writeParams(device);
+    device.writeParams(*this);
     device.closeTag();
 }
 

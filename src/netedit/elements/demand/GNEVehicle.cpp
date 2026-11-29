@@ -602,7 +602,7 @@ GNEVehicle::writeDemandElement(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_TO_JUNCTION, getParentJunctions().back()->getID());
     }
     // write parameters
-    writeParams(device);
+    device.writeParams(*this);
     // write route elements associated to this vehicle (except for calibrator FLows)
     if ((getChildDemandElements().size() > 0) && !myTagProperty->isCalibrator()) {
         if (getChildDemandElements().front()->getTagProperty()->getTag() == GNE_TAG_ROUTE_EMBEDDED) {

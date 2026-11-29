@@ -632,7 +632,7 @@ MEVehicle::saveState(OutputDevice& out) {
         stop.write(out);
     }
     // save parameters
-    myParameter->writeParams(out);
+    out.writeParams(*myParameter);
     for (MSDevice* dev : myDevices) {
         dev->saveState(out);
     }

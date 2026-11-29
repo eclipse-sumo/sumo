@@ -83,7 +83,7 @@ ShapeHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
                         // show warnings if values are invalid
                         if (key.empty()) {
                             WRITE_WARNING(TL("Error parsing key from shape generic parameter. Key cannot be empty"));
-                        } else if (!SUMOXMLDefinitions::isValidParameterKey(key)) {
+                        } else if (!StringUtils::isValidParameterKey(key)) {
                             WRITE_WARNING(TL("Error parsing key from shape generic parameter. Key contains invalid characters"));
                         } else {
                             myLastParameterised->setParameter(key, val);
@@ -140,7 +140,7 @@ ShapeHandler::addPOI(const SUMOSAXAttributes& attrs, const bool ignorePruning, c
     const double width = attrs.getOpt<double>(SUMO_ATTR_WIDTH, id.c_str(), ok, Shape::DEFAULT_IMG_WIDTH);
     const double height = attrs.getOpt<double>(SUMO_ATTR_HEIGHT, id.c_str(), ok, Shape::DEFAULT_IMG_HEIGHT);
     // check if ID is valid
-    if (!SUMOXMLDefinitions::isValidTypeID(id)) {
+    if (!StringUtils::isValidTypeID(id)) {
         WRITE_WARNINGF(TL("Invalid characters for PoI ID '%'"), id);
         ok = false;
     }
@@ -214,7 +214,7 @@ ShapeHandler::addPoly(const SUMOSAXAttributes& attrs, const bool ignorePruning, 
     bool ok = true;
     const std::string id = myPrefix + attrs.get<std::string>(SUMO_ATTR_ID, nullptr, ok);
     // check if ID is valid
-    if (!SUMOXMLDefinitions::isValidTypeID(id)) {
+    if (!StringUtils::isValidTypeID(id)) {
         WRITE_WARNINGF(TL("Invalid characters for Poly ID '%'"), id);
         ok = false;
     }

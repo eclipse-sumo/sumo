@@ -203,7 +203,7 @@ GNEContainer::writeDemandElement(OutputDevice& device) const {
         write(device, OptionsCont::getOptions(), myTagProperty->getXMLTag(), getTypeParent()->getID());
     }
     // write parameters
-    writeParams(device);
+    device.writeParams(*this);
     // write child demand elements associated to this container (Rides, Walks...)
     for (const auto& containerPlan : getChildDemandElements()) {
         containerPlan->writeDemandElement(device);

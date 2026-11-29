@@ -229,7 +229,7 @@ GNERoute::writeDemandElement(OutputDevice& device) const {
         }
     }
     // write parameters
-    writeParams(device);
+    device.writeParams(*this);
     // close tag
     device.closeTag();
 }

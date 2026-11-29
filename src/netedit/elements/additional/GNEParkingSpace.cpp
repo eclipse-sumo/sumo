@@ -110,7 +110,7 @@ GNEParkingSpace::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_SLOPE, mySlope);
     }
     // write parameters (Always after children to avoid problems with additionals.xsd)
-    writeParams(device);
+    device.writeParams(*this);
     device.closeTag();
 }
 
@@ -352,7 +352,7 @@ bool
 GNEParkingSpace::isValid(SumoXMLAttr key, const std::string& value) {
     switch (key) {
         case SUMO_ATTR_NAME:
-            return SUMOXMLDefinitions::isValidAttribute(value);
+            return StringUtils::isValidAttribute(value);
         case SUMO_ATTR_WIDTH:
             return value.empty() || (canParse<double>(value) && (parse<double>(value) > 0));
         case SUMO_ATTR_LENGTH:

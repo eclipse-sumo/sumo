@@ -196,7 +196,7 @@ ROPerson::Stop::saveAsXML(OutputDevice& os, const bool /*extended*/, const bool 
     if (comment != "") {
         comment =  " <!-- " + comment + " -->";
     }
-    stopDesc.writeParams(os);
+    os.writeParams(stopDesc);
     os.closeTag(comment);
 }
 
@@ -585,7 +585,7 @@ ROPerson::saveAsXML(OutputDevice& os, OutputDevice* const typeos, bool asAlterna
     }
 
     // write params
-    getParameter().writeParams(os);
+    os.writeParams(getParameter());
     os.closeTag();
 }
 
