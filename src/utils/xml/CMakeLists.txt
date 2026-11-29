@@ -28,3 +28,5 @@ set(utils_xml_STAT_SRCS
 
 add_library(utils_xml STATIC ${utils_xml_STAT_SRCS})
 set_property(TARGET utils_xml PROPERTY PROJECT_LABEL "z_utils_xml")
+target_link_libraries(utils_xml PUBLIC utils_common utils_geom utils_distribution utils_vehicle
+                      ${XercesC_LIBRARIES} ${ZLIB_LIBRARIES})
