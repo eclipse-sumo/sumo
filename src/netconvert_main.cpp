@@ -114,7 +114,7 @@ main(int argc, char** argv) {
         if (oc.isDefault("aggregate-warnings")) {
             oc.setDefault("aggregate-warnings", "5");
         }
-        MsgHandler::initOutputOptions();
+        SystemFrame::initOutputOptions();
         if (!checkOptions()) {
             throw ProcessError();
         }

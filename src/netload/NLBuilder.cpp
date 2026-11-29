@@ -360,7 +360,7 @@ NLBuilder::init(const bool isLibsumo) {
         MsgHandler::setFactory(&MsgHandlerSynchronized::create);
     }
 #endif
-    MsgHandler::initOutputOptions();
+    SystemFrame::initOutputOptions();
     initRandomness();
     MSFrame::setMSGlobals(oc);
     MSVehicleControl* vc = nullptr;

@@ -242,7 +242,7 @@ main(int argc, char** argv) {
             return 0;
         }
         XMLSubSys::setValidation(oc.getString("xml-validation"), "never", "never");
-        MsgHandler::initOutputOptions();
+        SystemFrame::initOutputOptions();
         if (!checkOptions()) {
             throw ProcessError();
         }

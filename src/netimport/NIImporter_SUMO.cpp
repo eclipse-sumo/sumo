@@ -708,7 +708,7 @@ NIImporter_SUMO::addLane(const SUMOSAXAttributes& attrs) {
 
 void
 NIImporter_SUMO::addStopOffsets(const SUMOSAXAttributes& attrs, bool& ok) {
-    const StopOffset offset(attrs, ok);
+    const StopOffset offset = attrs.getStopOffset(ok);
     if (!ok) {
         return;
     }

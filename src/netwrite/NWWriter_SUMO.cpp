@@ -557,9 +557,9 @@ NWWriter_SUMO::writeLane(OutputDevice& into, const std::string& lID,
     into.writeAttr(SUMO_ATTR_INDEX, index);
     // write the list of allowed/disallowed vehicle classes
     if (permissions != SVC_UNSPECIFIED) {
-        writePermissions(into, permissions);
+        into.writePermissions(permissions);
     }
-    writePreferences(into, preferred);
+    into.writePreferences(preferred);
     // some further information
     into.writeAttr(SUMO_ATTR_SPEED, MAX2(0.0, speed));
     if (friction != NBEdge::UNSPECIFIED_FRICTION) {
@@ -764,7 +764,7 @@ NWWriter_SUMO::writeConnection(OutputDevice& into, const NBEdge& from, const NBE
         into.writeOptionalAttr(SUMO_ATTR_PASS, c.mayDefinitelyPass, !c.mayDefinitelyPass);
         into.writeOptionalAttr<bool>(SUMO_ATTR_KEEP_CLEAR, false, c.keepClear != KEEPCLEAR_FALSE);
         into.writeOptionalAttr(SUMO_ATTR_CONTPOS, c.contPos, c.contPos == NBEdge::UNSPECIFIED_CONTPOS);
-        writePermissions(into, c.permissions);
+        into.writePermissions(c.permissions);
         const bool changeLeft = (c.changeLeft != SVC_UNSPECIFIED && c.changeLeft != SVCAll && c.changeLeft != SVC_IGNORING);
         into.writeOptionalAttr(SUMO_ATTR_CHANGE_LEFT, getVehicleClassNames(c.changeLeft), !changeLeft);
         const bool changeRight = (c.changeRight != SVC_UNSPECIFIED && c.changeRight != SVCAll && c.changeRight != SVC_IGNORING);

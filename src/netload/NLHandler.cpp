@@ -283,7 +283,7 @@ NLHandler::myStartElement(int element,
             }
             case SUMO_TAG_STOPOFFSET: {
                 bool ok = true;
-                const StopOffset stopOffset(attrs, ok);
+                const StopOffset stopOffset = attrs.getStopOffset(ok);
                 if (!ok) {
                     WRITE_ERROR(myEdgeControlBuilder.reportCurrentEdgeOrLane());
                 } else {

@@ -263,7 +263,7 @@ main(int argc, char** argv) {
         }
         SystemFrame::checkOptions(oc);
         XMLSubSys::setValidation(oc.getString("xml-validation"), oc.getString("xml-validation.net"), "never");
-        MsgHandler::initOutputOptions();
+        SystemFrame::initOutputOptions();
         if (!RODFFrame::checkOptions()) {
             throw ProcessError();
         }

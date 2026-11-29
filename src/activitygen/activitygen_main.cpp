@@ -101,7 +101,7 @@ main(int argc, char* argv[]) {
             return 0;
         }
         XMLSubSys::setValidation(oc.getString("xml-validation"), oc.getString("xml-validation.net"), "never");
-        MsgHandler::initOutputOptions();
+        SystemFrame::initOutputOptions();
         SystemFrame::initRandGlobal();
         SystemFrame::checkOptions(oc);
 

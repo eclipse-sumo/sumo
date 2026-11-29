@@ -308,6 +308,42 @@ OutputDevice::writeParams(const Parameterised& params) {
 }
 
 
+OutputDevice&
+OutputDevice::writePermissions(SVCPermissions permissions) {
+    if (permissions == SVCAll || permissions == SVC_UNSPECIFIED) {
+        writeOptionalAttr(SUMO_ATTR_ALLOW, "", true);
+        writeOptionalAttr(SUMO_ATTR_DISALLOW, "", true);
+        return *this;
+    }
+    if (permissions == 0) {
+        writeOptionalAttr(SUMO_ATTR_ALLOW, "", true);
+        writeAttr(SUMO_ATTR_DISALLOW, "all");
+        return *this;
+    }
+    int num_allowed = 0;
+    for (SVCPermissions mask = 1; mask <= SUMOVehicleClass_MAX; mask = mask << 1) {
+        if ((mask & permissions) == mask) {
+            ++num_allowed;
+        }
+    }
+    const int numVClasses = getNumVehicleClasses();
+    if (num_allowed <= (numVClasses - num_allowed) && num_allowed > 0) {
+        writeAttr(SUMO_ATTR_ALLOW, getVehicleClassNames(permissions));
+        writeOptionalAttr(SUMO_ATTR_DISALLOW, "", true);
+    } else {
+        writeOptionalAttr(SUMO_ATTR_ALLOW, "", true);
+        writeAttr(SUMO_ATTR_DISALLOW, getVehicleClassNames(~permissions));
+    }
+    return *this;
+}
+
+
+OutputDevice&
+OutputDevice::writePreferences(SVCPermissions preferred) {
+    return writeOptionalAttr(SUMO_ATTR_PREFER, getVehicleClassNames(preferred), preferred == SVCAll || preferred == 0);
+}
+
+
 void
 OutputDevice::postWriteHook() {}
 
