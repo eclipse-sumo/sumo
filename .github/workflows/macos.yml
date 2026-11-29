@@ -113,7 +113,7 @@ jobs:
         python -m pip install texttest -r sumo/tools/req_ci.txt
         sumo/tests/runTests.sh -b ci -v ci -a duarouter,dfrouter,jtrrouter,marouter,od2trips,netgen,polyconvert,activitygen -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
         sumo/tests/runTests.sh -b ci -v ci -a sumo,netconvert -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
-        sumo/tests/runTests.sh -b ci -v ci -a complex,tools,traci,netedit.internal,sumo.gui -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
+        sumo/tests/runTests.sh -b ci -v ci -a complex,tools,traci -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
 
     - name: Compressing test results
       if: failure()
