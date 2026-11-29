@@ -1,6 +1,6 @@
 set(netconvertlibs
     netwrite netimport netbuild foreign_eulerspiral ${GDAL_LIBRARY}
-    netimport_vissim netimport_vissim_typeloader netimport_vissim_tempstructs
+    netimport_vissim
     ${commonlibs} ${TCMALLOC_LIBRARY})
 
 set(sumolibs
@@ -98,7 +98,7 @@ endif ()
 add_executable(netconvert netconvert_main.cpp)
 set_target_properties(netconvert PROPERTIES OUTPUT_NAME netconvert${BINARY_SUFFIX})
 set_target_properties(netconvert PROPERTIES OUTPUT_NAME_DEBUG netconvert${BINARY_SUFFIX}D)
-target_link_libraries(netconvert ${netconvertlibs})
+target_link_libraries(netconvert netimport netwrite netbuild ${TCMALLOC_LIBRARY})
 add_dependencies(netconvert generate-version-h install_dll)
 
 add_executable(od2trips od2trips_main.cpp)

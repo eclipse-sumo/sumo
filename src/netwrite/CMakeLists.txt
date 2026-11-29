@@ -17,3 +17,5 @@ set(netwrite_STAT_SRCS
 
 add_library(netwrite STATIC ${netwrite_STAT_SRCS})
 set_property(TARGET netwrite PROPERTY PROJECT_LABEL "z_netwrite")
+target_link_libraries(netwrite PUBLIC netbuild utils_common utils_geom utils_iodevices utils_options
+                      utils_xml utils_shapes)
