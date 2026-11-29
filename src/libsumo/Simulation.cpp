@@ -28,7 +28,7 @@
 #include <utils/common/StdDefs.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/common/StringUtils.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/geom/GeoConvHelper.h>
 #include <utils/options/OptionsIO.h>
 #include <utils/router/IntermodalRouter.h>

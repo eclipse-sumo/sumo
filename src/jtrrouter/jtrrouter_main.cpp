@@ -35,7 +35,7 @@
 #include <utils/common/StringUtils.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/UtilExceptions.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/common/ToString.h>
 #include <utils/common/RandHelper.h>
 #include <utils/common/StringTokenizer.h>
@@ -199,7 +199,7 @@ main(int argc, char** argv) {
         if (!ROJTRFrame::checkOptions()) {
             throw ProcessError();
         }
-        RandHelper::initRandGlobal();
+        SystemFrame::initRandGlobal();
         std::vector<double> defs = getTurningDefaults(oc);
         // load data
         ROLoader loader(oc, true, !oc.getBool("no-step-log"));

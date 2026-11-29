@@ -41,7 +41,7 @@
 #include <utils/xml/XMLSubSys.h>
 #include <utils/common/FileHelpers.h>
 #include <utils/common/RandHelper.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/iodevices/OutputDevice.h>
 //ActivityGen
@@ -102,7 +102,7 @@ main(int argc, char* argv[]) {
         }
         XMLSubSys::setValidation(oc.getString("xml-validation"), oc.getString("xml-validation.net"), "never");
         MsgHandler::initOutputOptions();
-        RandHelper::initRandGlobal();
+        SystemFrame::initRandGlobal();
         SystemFrame::checkOptions(oc);
 
         // Load network

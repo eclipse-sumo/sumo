@@ -53,7 +53,7 @@
 #include <netimport/NITypeLoader.h>
 #include <netimport/NIXMLTypesHandler.h>
 #include <netwrite/NWFrame.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <fxkeys.h>
 #include <utils/foxtools/MFXLinkLabel.h>
 #include <utils/foxtools/MFXMenuCheckIcon.h>

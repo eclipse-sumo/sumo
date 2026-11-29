@@ -42,7 +42,7 @@
 #include <utils/options/OptionsIO.h>
 #include <utils/options/Option.h>
 #include <utils/common/MsgHandler.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/RandHelper.h>
 #include <utils/common/ToString.h>
@@ -85,7 +85,7 @@ fillOptions() {
     NGFrame::fillOptions();
     NBFrame::fillOptions(oc, true);
     NWFrame::fillOptions(oc, true);
-    RandHelper::insertRandOptions(oc);
+    SystemFrame::insertRandOptions(oc);
 
     oc.doRegister("tls.discard-simple", new Option_Bool(false));
     oc.addDescription("tls.discard-simple", "TLS Building", "Does not instantiate traffic lights at geometry-like nodes");
@@ -249,7 +249,7 @@ main(int argc, char** argv) {
         GeoConvHelper::init("!",
                             Position(oc.getFloat("offset.x"), oc.getFloat("offset.y")),
                             Boundary(), Boundary());
-        RandHelper::initRandGlobal();
+        SystemFrame::initRandGlobal();
         NBNetBuilder nb;
         nb.applyOptions(oc);
         if (oc.isSet("type-files")) {

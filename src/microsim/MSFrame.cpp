@@ -51,7 +51,7 @@
 #include <microsim/output/MSStopOut.h>
 #include <microsim/traffic_lights/MSRailSignalControl.h>
 #include <utils/common/RandHelper.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/traction_wire/Circuit.h>
 #include "MSFrame.h"
 
@@ -824,7 +824,7 @@ MSFrame::fillOptions() {
     oc.addDescription("meso-interpolate-pos", "Mesoscopic", TL("Enable mesoscopic position interpolation"));
 
     // add rand options
-    RandHelper::insertRandOptions(oc);
+    SystemFrame::insertRandOptions(oc);
     oc.doRegister("thread-rngs", new Option_Integer(64));
     oc.addDescription("thread-rngs", "Random Number",
                       "Number of pre-allocated random number generators to ensure repeatable multi-threaded simulations (should be at least the number of threads for repeatable simulations).");

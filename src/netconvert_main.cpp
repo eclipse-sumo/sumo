@@ -36,7 +36,7 @@
 #include <utils/options/OptionsCont.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/RandHelper.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/distribution/DistributionCont.h>
 #include <utils/xml/XMLSubSys.h>
@@ -74,7 +74,7 @@ fillOptions() {
     NIFrame::fillOptions(oc);
     NBFrame::fillOptions(oc, false);
     NWFrame::fillOptions(oc, false);
-    RandHelper::insertRandOptions(oc);
+    SystemFrame::insertRandOptions(oc);
 }
 
 
@@ -118,7 +118,7 @@ main(int argc, char** argv) {
         if (!checkOptions()) {
             throw ProcessError();
         }
-        RandHelper::initRandGlobal();
+        SystemFrame::initRandGlobal();
         // build the projection
         if (!GeoConvHelper::init(oc)) {
             throw ProcessError(TL("Could not build projection!"));

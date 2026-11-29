@@ -47,7 +47,7 @@
 #include <utils/common/SysUtils.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/WrappingCommand.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/geom/GeoConvHelper.h>
 #include <utils/iodevices/OutputDevice_File.h>
 #include <utils/iodevices/OutputDevice.h>

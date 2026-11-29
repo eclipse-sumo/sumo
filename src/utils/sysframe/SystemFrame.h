@@ -27,7 +27,7 @@
 // ===========================================================================
 
 class OptionsCont;
-
+class SumoRNG;
 // ===========================================================================
 // class definitions
 // ===========================================================================
@@ -64,6 +64,12 @@ public:
 
     /// @brief checks shared options and sets StdDefs
     static bool checkOptions(OptionsCont& oc);
+
+    /// @brief Initialises the given options container with random number options
+    static void insertRandOptions(OptionsCont& oc);
+
+    /// @brief Reads the given random number options and initialises the random number generator in accordance
+    static void initRandGlobal(SumoRNG* which = nullptr);
 
     /** @brief Closes all of an applications subsystems
      *

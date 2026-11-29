@@ -27,7 +27,7 @@
 #include <utils/common/MsgHandler.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/iodevices/OutputDevice.h>
-#include "RandHelper.h"
+#include <utils/common/RandHelper.h>
 #include "SystemFrame.h"
 
 
@@ -190,6 +190,28 @@ SystemFrame::close() {
     OptionsCont::getOptions().clear();
     // delete messages
     MsgHandler::cleanupOnEnd();
+}
+
+
+void
+SystemFrame::insertRandOptions(OptionsCont& oc) {
+    // registers random number options
+    oc.addOptionSubTopic("Random Number");
+
+    oc.doRegister("random", new Option_Bool(false));
+    oc.addSynonyme("random", "abs-rand", true);
+    oc.addDescription("random", "Random Number", TL("Initialises the random number generator with the current system time"));
+
+    oc.doRegister("seed", new Option_Integer(23423));
+    oc.addSynonyme("seed", "srand", true);
+    oc.addDescription("seed", "Random Number", TL("Initialises the random number generator with the given value"));
+}
+
+
+void
+SystemFrame::initRandGlobal(SumoRNG* which) {
+    OptionsCont& oc = OptionsCont::getOptions();
+    RandHelper::initRand(which, oc.getBool("random"), oc.getInt("seed"));
 }
 
 
