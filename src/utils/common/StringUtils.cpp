@@ -667,7 +667,7 @@ StringUtils::parseSpeed(const std::string& sData, const bool defaultKmph) {
         size_t idx = 0;
         const double result = std::stod(sData, &idx);
         if (idx != sData.size()) {
-            const std::string unit = prune(sData.substr(idx));
+            const std::string unit = to_lower_case(prune(sData.substr(idx)));
             if (unit == "km/h" || unit == "kph" || unit == "kmh" || unit == "kmph") {
                 return result / 3.6;
             }
@@ -677,7 +677,7 @@ StringUtils::parseSpeed(const std::string& sData, const bool defaultKmph) {
             if (unit == "mph") {
                 return result * KM_PER_MILE / 3.6;
             }
-            if (unit == "knots") {
+            if (unit == "knots" || unit == "knot" || unit == "kts" || unit == "kt") {
                 return result * 1.852 / 3.6;
             }
             throw NumberFormatException("(speed format) " + sData);
