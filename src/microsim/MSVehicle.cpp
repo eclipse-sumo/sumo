@@ -3928,9 +3928,21 @@ MSVehicle::processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeM
                 // request was renewed, restoring entry time
                 // @note: using myJunctionEntryTimeNeverYield could lead to inconsistencies with other vehicles already on the junction
                 myJunctionEntryTime = SIMSTEP;
-                assert(myLane->getIncomingLanes().size() == 1);
-                if (myLane->getIncomingLanes().front().viaLink->isConflictEntryLink()) {
-                    myJunctionConflictEntryTime = myJunctionEntryTime;
+                // Restore the conflict time after a stop on this junction traversal.
+                const bool stoppedHere = isStoppedOnLane() && myStops.front().getSpeed() <= 0;
+                bool stoppedEarlierHere = false;
+                if (!myPastStops.empty()) {
+                    const SUMOVehicleParameter::Stop& lastStop = myPastStops.back();
+                    stoppedEarlierHere = lastStop.speed <= 0
+                                         && lastStop.started >= myJunctionEntryTimeNeverYield
+                                         && (lastStop.lane == myLane->getID()
+                                             || (lastStop.lane.empty() && lastStop.edge == myLane->getEdge().getID()));
+                }
+                if (stoppedHere || stoppedEarlierHere) {
+                    assert(myLane->getIncomingLanes().size() == 1);
+                    if (myLane->getIncomingLanes().front().viaLink->isConflictEntryLink()) {
+                        myJunctionConflictEntryTime = myJunctionEntryTime;
+                    }
                 }
             }
         } else {
