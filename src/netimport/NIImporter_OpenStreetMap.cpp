@@ -29,6 +29,7 @@
 #include <functional>
 #include <sstream>
 #include <limits>
+#include <optional>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/ToString.h>
@@ -381,7 +382,7 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
     // load relations (after edges are built since we want to apply
     // turn-restrictions directly to NBEdges)
     RelationHandler relationHandler(myOSMNodes, myEdges, &(nb.getPTStopCont()), myPlatformShapes,
-                                    &nb.getPTLineCont(), oc);
+                                    &nb.getPTLineCont(), oc, nb);
     idx = 0;
     for (const std::string& file : files) {
         if (readers[idx] != nullptr) {
@@ -2542,13 +2543,14 @@ NIImporter_OpenStreetMap::RelationHandler::RelationHandler(
     const std::map<long long int, Edge*>& osmEdges, NBPTStopCont* nbptStopCont,
     const std::map<long long int, Edge*>& platformShapes,
     NBPTLineCont* nbptLineCont,
-    const OptionsCont& oc) :
+    const OptionsCont& oc, NBNetBuilder& netBuilder) :
     SUMOSAXHandler("osm - file"),
     myOSMNodes(osmNodes),
     myOSMEdges(osmEdges),
     myPlatformShapes(platformShapes),
     myNBPTStopCont(nbptStopCont),
     myNBPTLineCont(nbptLineCont),
+    myNetBuilder(netBuilder),
     myOptionsCont(oc) {
     resetValues();
 }
@@ -2564,8 +2566,9 @@ NIImporter_OpenStreetMap::RelationHandler::resetValues() {
     myRestrictionException = SVC_IGNORING;
     myFromWay = INVALID_ID;
     myToWay = INVALID_ID;
-    myViaNode = INVALID_ID;
-    myViaWay = INVALID_ID;
+    myViaNodes.clear();
+    myViaWays.clear();
+    myIncompleteVia = false;
     myStation = INVALID_ID;
     myRestrictionType = RestrictionType::UNKNOWN;
     myPlatforms.clear();
@@ -2604,14 +2607,23 @@ NIImporter_OpenStreetMap::RelationHandler::myStartElement(int element, const SUM
         if (role == "via") {
             // u-turns for divided ways may be given with 2 via-nodes or 1 via-way
             std::string memberType = attrs.get<std::string>(SUMO_ATTR_TYPE, nullptr, ok);
-            if (memberType == "way" && checkEdgeRef(ref)) {
-                myViaWay = ref;
+            if (!ok) {
+                myIncompleteVia = true;
+            } else if (memberType == "way") {
+                if (checkEdgeRef(ref)) {
+                    myViaWays.push_back(ref);
+                } else {
+                    myIncompleteVia = true;
+                }
             } else if (memberType == "node") {
                 if (myOSMNodes.find(ref) != myOSMNodes.end()) {
-                    myViaNode = ref;
+                    myViaNodes.push_back(ref);
                 } else {
+                    myIncompleteVia = true;
                     WRITE_WARNINGF(TL("No node found for reference '%' in relation '%'."), toString(ref), toString(myCurrentRelation));
                 }
+            } else {
+                myIncompleteVia = true;
             }
         } else if (role == "from" && checkEdgeRef(ref)) {
             myFromWay = ref;
@@ -2760,7 +2772,7 @@ NIImporter_OpenStreetMap::RelationHandler::myEndElement(int element) {
                 WRITE_WARNINGF(TL("Ignoring restriction relation '%' with unknown to-way."), toString(myCurrentRelation));
                 ok = false;
             }
-            if (myViaNode == INVALID_ID && myViaWay == INVALID_ID) {
+            if (myIncompleteVia || (myViaNodes.empty() && myViaWays.empty())) {
                 WRITE_WARNINGF(TL("Ignoring restriction relation '%' with unknown via."), toString(myCurrentRelation));
                 ok = false;
             }
@@ -2922,10 +2934,11 @@ NIImporter_OpenStreetMap::RelationHandler::myEndElement(int element) {
 bool
 NIImporter_OpenStreetMap::RelationHandler::applyRestriction() const {
     // since OSM ways are bidirectional we need the via to figure out which direction was meant
-    if (myViaNode != INVALID_ID) {
-        NBNode* viaNode = myOSMNodes.find(myViaNode)->second->node;
+    if (myViaNodes.size() == 1 && myViaWays.empty()) {
+        const long long int via = myViaNodes.front();
+        NBNode* viaNode = myOSMNodes.find(via)->second->node;
         if (viaNode == nullptr) {
-            WRITE_WARNINGF(TL("Via-node '%' was not instantiated"), toString(myViaNode));
+            WRITE_WARNINGF(TL("Via-node '%' was not instantiated"), toString(via));
             return false;
         }
         NBEdge* from = findEdgeRef(myFromWay, viaNode->getIncomingEdges());
@@ -2964,16 +2977,102 @@ NIImporter_OpenStreetMap::RelationHandler::applyRestriction() const {
             }
         }
     } else {
-        // XXX interpreting via-ways or via-node lists not yet implemented
+        if (myViaWays.empty() && myViaNodes.size() > 1) {
+            if (deferRestriction(myViaNodes, INVALID_ID)) {
+                return true;
+            }
+        } else if (myViaNodes.empty() && myViaWays.size() == 1) {
+            const long long int wayRef = myViaWays.front();
+            const std::vector<long long int>& nodes = myOSMEdges.find(wayRef)->second->myCurrentNodes;
+            if (deferRestriction(nodes, wayRef)) {
+                return true;
+            }
+        }
         WRITE_WARNINGF(TL("direction of restriction relation could not be determined%"), "");
         return false;
     }
     return true;
 }
 
+bool
+NIImporter_OpenStreetMap::RelationHandler::deferRestriction(const std::vector<long long int>& viaNodeIDs, long long int wayRef) const {
+    std::vector<NBNode*> nodes;
+    for (const long long int id : viaNodeIDs) {
+        const auto item = myOSMNodes.find(id);
+        NBNode* node = item == myOSMNodes.end() ? nullptr : item->second->node;
+        if (node != nullptr && (nodes.empty() || nodes.back() != node)) {
+            nodes.push_back(node);
+        } else if (node == nullptr && wayRef == INVALID_ID) {
+            return false;
+        }
+    }
+    if (nodes.size() < 2) {
+        return false;
+    }
+    const std::set<NBNode*> uniqueNodes(nodes.begin(), nodes.end());
+    if (uniqueNodes.size() != nodes.size()) {
+        return false;
+    }
+
+    struct Movement {
+        NBEdge* from;
+        NBEdge* to;
+        std::vector<std::string> via;
+        std::set<std::string> viaNodes;
+    };
+    auto resolve = [&](const std::vector<NBNode*>& path) -> std::optional<Movement> {
+        NBEdge* from = findEdgeRef(myFromWay, path.front()->getIncomingEdges(), false);
+        NBEdge* to = findEdgeRef(myToWay, path.back()->getOutgoingEdges(), false);
+        if (from == nullptr || to == nullptr || from == to) {
+            return std::nullopt;
+        }
+        Movement result{from, to, {}, {path.front()->getID()}};
+        for (size_t i = 1; i < path.size(); ++i) {
+            EdgeVector candidates;
+            for (NBEdge* edge : path[i - 1]->getOutgoingEdges()) {
+                if (edge->getToNode() == path[i]) {
+                    candidates.push_back(edge);
+                } else if ((i == 1 || edge->getToNode() != path[i - 2]) && uniqueNodes.count(edge->getToNode()) != 0) {
+                    return std::nullopt;
+                }
+            }
+            if (candidates.size() != 1) {
+                return std::nullopt;
+            }
+            NBEdge* edge = wayRef == INVALID_ID ? candidates.front() : findEdgeRef(wayRef, candidates, false);
+            if (edge == nullptr || edge == from || edge == to) {
+                return std::nullopt;
+            }
+            result.via.push_back(edge->getID());
+            result.viaNodes.insert(path[i]->getID());
+        }
+        return result;
+    };
+
+    std::optional<Movement> movement = resolve(nodes);
+    if (wayRef != INVALID_ID) {
+        std::reverse(nodes.begin(), nodes.end());
+        std::optional<Movement> reverse = resolve(nodes);
+        if (movement && reverse) {
+            return false;
+        }
+        if (!movement) {
+            movement = std::move(reverse);
+        }
+    }
+    if (!movement) {
+        return false;
+    }
+    myNetBuilder.addJoinedTurnRestriction(movement->from->getID(), movement->to->getID(), movement->via,
+                                          movement->viaNodes, toString(myCurrentRelation),
+                                          myRestrictionType == RestrictionType::ONLY, myRestrictionException);
+    return true;
+}
+
+
 NBEdge*
 NIImporter_OpenStreetMap::RelationHandler::findEdgeRef(long long int wayRef,
-        const std::vector<NBEdge*>& candidates) const {
+        const std::vector<NBEdge*>& candidates, bool warn) const {
     const std::string prefix = toString(wayRef);
     const std::string backPrefix = "-" + prefix;
     NBEdge* result = nullptr;
@@ -2988,7 +3087,9 @@ NIImporter_OpenStreetMap::RelationHandler::findEdgeRef(long long int wayRef,
         }
     }
     if (found > 1) {
-        WRITE_WARNINGF(TL("Ambiguous way reference '%' in restriction relation"), prefix);
+        if (warn) {
+            WRITE_WARNINGF(TL("Ambiguous way reference '%' in restriction relation"), prefix);
+        }
         result = nullptr;
     }
     return result;

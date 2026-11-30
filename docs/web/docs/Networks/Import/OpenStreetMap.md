@@ -122,6 +122,8 @@ To import all sidewalk related information, the option **--osm.sidewalks** can b
 
 By default, lane-to-lane connections are guessed by [netconvert](../../netconvert.md) and only turning restrictions are loaded from OSM to influence connection generation. When setting option **--osm.turn-lanes**, the turn direction road markings from OSM are evaluated to guide connection generation.
 
+A turn restriction with one via way or an ordered list of via nodes can apply if junction joining collapses its unique connector path into one junction. netconvert preserves vehicle class exceptions on that junction's connections. The from and to ways must identify a single direction through the connector. Incomplete, ambiguous, or unjoined paths produce a warning.
+
 !!! caution
     At roads where some lanes have turn markings and others do not, the unmarked lanes are interpreted as through-lanes. This may not be correct in all cases.
 

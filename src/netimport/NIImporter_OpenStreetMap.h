@@ -629,7 +629,7 @@ protected:
         RelationHandler(const std::map<long long int, NIOSMNode*>& osmNodes,
                         const std::map<long long int, Edge*>& osmEdges, NBPTStopCont* nbptStopCont,
                         const std::map<long long int, Edge*>& platfromShapes, NBPTLineCont* nbptLineCont,
-                        const OptionsCont& oc);
+                        const OptionsCont& oc, NBNetBuilder& netBuilder);
 
 
         /// @brief Destructor
@@ -690,9 +690,15 @@ protected:
         /// @brief the destination way for the current restriction
         long long int myToWay;
 
-        /// @brief the via node/way for the current restriction
-        long long int myViaNode;
-        long long int myViaWay;
+        /// @brief The via nodes or ways in the current restriction
+        std::vector<long long int> myViaNodes;
+        std::vector<long long int> myViaWays;
+
+        /// @brief Whether any via member failed to resolve during parsing
+        bool myIncompleteVia;
+
+        /// @brief The builder that applies restrictions after joining junctions
+        NBNetBuilder& myNetBuilder;
 
         /// @brief the station node for the current stop_area
         long long int myStation;
@@ -722,8 +728,11 @@ protected:
         /// @brief try to apply the parsed restriction and return whether successful
         bool applyRestriction() const;
 
+        /// @brief Resolve a restriction path for application after joining junctions
+        bool deferRestriction(const std::vector<long long int>& viaNodeIDs, long long int wayRef) const;
+
         /// @brief try to find the way segment among candidates
-        NBEdge* findEdgeRef(long long int wayRef, const std::vector<NBEdge*>& candidates) const;
+        NBEdge* findEdgeRef(long long int wayRef, const std::vector<NBEdge*>& candidates, bool warn = true) const;
 
     private:
         /** @brief invalidated copy constructor */
