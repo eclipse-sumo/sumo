@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-30T19:03:51.374056+00:00 by Eclipse SUMO sumo v1.28.0-0000000000
+<!-- generated on 2026-11-30T19:03:51.462639+00:00 by Eclipse SUMO sumo v1.28.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -46,13 +46,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
     <interval begin="0.00" end="51.00" id="signalEntries">
         <edge id="after">
-            <lane id="after_0" entered="8"/>
-            <lane id="after_1" entered="0"/>
+            <lane id="after_0" entered="7"/>
+            <lane id="after_1" entered="2"/>
         </edge>
     </interval>
     <interval begin="51.00" end="102.00" id="signalEntries">
         <edge id="after">
-            <lane id="after_0" entered="9"/>
+            <lane id="after_0" entered="10"/>
             <lane id="after_1" entered="3"/>
         </edge>
     </interval>
@@ -64,20 +64,20 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </interval>
     <interval begin="153.00" end="204.00" id="signalEntries">
         <edge id="after">
-            <lane id="after_0" entered="11"/>
-            <lane id="after_1" entered="1"/>
+            <lane id="after_0" entered="9"/>
+            <lane id="after_1" entered="4"/>
         </edge>
     </interval>
     <interval begin="204.00" end="255.00" id="signalEntries">
         <edge id="after">
             <lane id="after_0" entered="9"/>
-            <lane id="after_1" entered="3"/>
+            <lane id="after_1" entered="4"/>
         </edge>
     </interval>
     <interval begin="255.00" end="306.00" id="signalEntries">
         <edge id="after">
-            <lane id="after_0" entered="7"/>
-            <lane id="after_1" entered="5"/>
+            <lane id="after_0" entered="9"/>
+            <lane id="after_1" entered="4"/>
         </edge>
     </interval>
 </meandata>
