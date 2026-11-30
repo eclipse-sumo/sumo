@@ -228,13 +228,22 @@ if (SWIG_FOUND)
     endif(ENABLE_CS_BINDINGS)
 
     if (ENABLE_C_BINDINGS)
-        set(CMAKE_SWIG_FLAGS -namespace libsumoc -nocxx)
         set(CMAKE_SWIG_OUTDIR ${CMAKE_CURRENT_BINARY_DIR}/c)
+        set(C_BINDINGS_HEADER ${CMAKE_SWIG_OUTDIR}/libsumoc.h)
+        set(CMAKE_SWIG_FLAGS -namespace libsumoc -nocxx -oh "${C_BINDINGS_HEADER}")
+        # Tell UseSWIG to track the C header generated for the "libsumo" module.
+        set(SWIG_C_EXTRA_FILE_EXTENSIONS "c.h")
         set(SWIG_MODULE_libsumoc_EXTRA_DEPS ${LIBSUMO_HEADERS} libsumo_typemap.i)
-        SWIG_ADD_LIBRARY(libsumoc LANGUAGE C SOURCES libsumo.i)
+        SWIG_ADD_LIBRARY(libsumoc TYPE SHARED LANGUAGE C SOURCES libsumo.i)
         target_link_libraries(libsumoc ${sumo_link_libraries})
         set_target_properties(libsumoc PROPERTIES FOLDER "libsumo" PREFIX "")
-        install(TARGETS libsumoc DESTINATION bin LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
+        install(TARGETS libsumoc
+            RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+            LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+            ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+        )
+        install(FILES "${C_BINDINGS_HEADER}"
+            DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/libsumo COMPONENT include_files)
     endif(ENABLE_C_BINDINGS)
 
     if (ENABLE_PYTHON_BINDINGS)
