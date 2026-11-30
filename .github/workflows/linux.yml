@@ -50,12 +50,14 @@ jobs:
         ref: ${{ github.ref }}
 
     - name: Installing dependencies
+      env:
+        # CHECK_OPTIONAL_LIBS=OFF disables JuPedSim in minimal builds.
+        SKIP_JUPEDSIM: ${{ matrix.build_type == 'minimal' && '1' || '' }}
       run: |
         sudo apt-get update
         sudo apt-get install libunwind-dev  # to work around https://bugs.launchpad.net/ubuntu/+source/google-glog/+bug/1991919
         touch jupedsim.marker
-        # the script also builds and installs jupedsim (to /usr/local)
-        sudo sumo/build_config/install_dependencies.sh
+        sudo SKIP_JUPEDSIM="$SKIP_JUPEDSIM" sumo/build_config/install_dependencies.sh
 
     - name: ccache
       # the SonarQube build wrapper needs an uncached build
