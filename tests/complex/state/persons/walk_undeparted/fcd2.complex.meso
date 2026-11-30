@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-10-16T15:14:58.837017+01:00 by Eclipse SUMO sumo v1_24_0+1462-92869d8c101
+<!-- generated on 2026-11-30T14:56:34.072442+00:00 by Eclipse SUMO sumo v1.28.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -14,8 +14,13 @@
     </output>
 
     <processing>
-        <pedestrian.striping.dawdling value="0"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
     </processing>
+
+    <persons>
+        <pedestrian.striping.dawdling value="0"/>
+    </persons>
 
     <report>
         <duration-log.disable value="true"/>
@@ -84,25 +89,25 @@
         <person id="p2" x="785.49" y="401.65" angle="270.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="10.00" edge="2/1to1/1" slope="0.00"/>
     </timestep>
     <timestep time="101.00">
-        <person id="p2" x="784.30" y="401.65" angle="270.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="11.22" edge="2/1to1/1" slope="0.00"/>
+        <person id="p2" x="784.13" y="401.65" angle="270.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="11.39" edge="2/1to1/1" slope="0.00"/>
     </timestep>
     <timestep time="102.00">
-        <person id="p2" x="783.11" y="401.65" angle="270.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="12.44" edge="2/1to1/1" slope="0.00"/>
+        <person id="p2" x="782.78" y="401.65" angle="270.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="12.78" edge="2/1to1/1" slope="0.00"/>
     </timestep>
     <timestep time="103.00">
-        <person id="p2" x="781.92" y="401.65" angle="270.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="13.66" edge="2/1to1/1" slope="0.00"/>
+        <person id="p2" x="781.42" y="401.65" angle="270.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="14.17" edge="2/1to1/1" slope="0.00"/>
     </timestep>
     <timestep time="104.00">
-        <person id="p2" x="780.73" y="401.65" angle="270.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="14.88" edge="2/1to1/1" slope="0.00"/>
+        <person id="p2" x="780.06" y="401.65" angle="270.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="15.56" edge="2/1to1/1" slope="0.00"/>
     </timestep>
     <timestep time="105.00">
-        <person id="p2" x="779.53" y="401.65" angle="270.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="16.10" edge="2/1to1/1" slope="0.00"/>
+        <person id="p2" x="778.71" y="401.65" angle="270.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="16.94" edge="2/1to1/1" slope="0.00"/>
     </timestep>
     <timestep time="106.00">
-        <person id="p2" x="778.34" y="401.65" angle="270.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="17.32" edge="2/1to1/1" slope="0.00"/>
+        <person id="p2" x="777.35" y="401.65" angle="270.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="18.33" edge="2/1to1/1" slope="0.00"/>
     </timestep>
     <timestep time="107.00">
-        <person id="p2" x="777.15" y="401.65" angle="270.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="18.54" edge="2/1to1/1" slope="0.00"/>
+        <person id="p2" x="776.00" y="401.65" angle="270.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="19.72" edge="2/1to1/1" slope="0.00"/>
     </timestep>
     <timestep time="108.00"/>
 </fcd-export>
