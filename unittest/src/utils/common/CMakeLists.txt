@@ -4,6 +4,7 @@ add_executable(testcommon
         RGBColorTest.cpp
         StringTokenizerTest.cpp
         StringUtilsTest.cpp
+        ToStringTest.cpp
         ValueTimeLineTest.cpp
         )
 setTestProperties(testcommon utils_common utils_iodevices utils_sysframe)
