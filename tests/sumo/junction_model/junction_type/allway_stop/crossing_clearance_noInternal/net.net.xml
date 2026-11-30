@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="150.00,150.00" convBoundary="0.00,0.00,300.00,300.00" origBoundary="-150.00,-150.00,150.00,150.00" projParameter="!"/>
+
+    <edge id="1fi" from="w" to="c" priority="-1">
+        <lane id="1fi_0" index="0" speed="16.00" length="150.00" shape="0.00,148.40 138.00,148.40"/>
+    </edge>
+    <edge id="2o" from="c" to="e" priority="-1">
+        <lane id="2o_0" index="0" speed="16.00" length="150.00" shape="165.20,148.40 300.00,148.40"/>
+    </edge>
+    <edge id="3fi" from="s" to="c" priority="-1">
+        <lane id="3fi_0" index="0" speed="16.00" length="150.00" shape="151.60,0.00 151.60,134.80"/>
+    </edge>
+    <edge id="4o" from="c" to="n" priority="-1">
+        <lane id="4o_0" index="0" speed="16.00" length="150.00" shape="151.60,162.00 151.60,300.00"/>
+    </edge>
+
+    <junction id="c" type="allway_stop" x="150.00" y="150.00" incLanes="3fi_0 1fi_0" intLanes="" shape="150.00,162.00 153.20,162.00 153.53,158.33 154.53,155.33 156.20,153.00 158.53,151.33 161.53,150.33 165.20,150.00 165.20,146.80 161.53,146.47 158.53,145.47 156.20,143.80 154.53,141.47 153.53,138.47 153.20,134.80 150.00,134.80 149.67,138.47 148.67,141.47 147.00,143.80 144.67,145.47 141.67,146.47 138.00,146.80 138.00,150.00 141.67,150.33 144.67,151.33 147.00,153.00 148.67,155.33 149.67,158.33" radius="12.00">
+        <request index="0" response="10" foes="10"/>
+        <request index="1" response="01" foes="01"/>
+    </junction>
+    <junction id="e" type="dead_end" x="300.00" y="150.00" incLanes="2o_0" intLanes="" shape="300.00,146.80 300.00,150.00"/>
+    <junction id="n" type="dead_end" x="150.00" y="300.00" incLanes="4o_0" intLanes="" shape="153.20,300.00 150.00,300.00"/>
+    <junction id="s" type="dead_end" x="150.00" y="0.00" incLanes="" intLanes="" shape="150.00,0.00 153.20,0.00"/>
+    <junction id="w" type="dead_end" x="0.00" y="150.00" incLanes="" intLanes="" shape="0.00,150.00 0.00,146.80"/>
+
+    <connection from="1fi" to="2o" fromLane="0" toLane="0" dir="s" state="w"/>
+    <connection from="3fi" to="4o" fromLane="0" toLane="0" dir="s" state="w"/>
+
+</net>

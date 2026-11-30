@@ -1,0 +1,32 @@
+# 4 vehicles approach and depart in their order of arrival
+basic
+
+# two vehicle queus should alternate in driving
+two_queues
+
+# two vehicle queus should alternate in driving (vehicles cross paths instead of merging)
+two_queues_cross
+
+# two vehicle queus should alternate in driving (vehicles cross paths instead of merging)
+two_queues_cross_noInternal
+
+# two vehicles arriving at the same time should not cause a deadlock
+arrival_same_time
+
+# 4 vehicles approach and depart in their order of arrival
+intermodal
+
+# 4 vehicles approach and depart in their order of arrival,
+#
+# required waiting time increased to 3s
+wait_longer
+
+# apply jmStopLineGap to allway_stop
+stopLineGap
+
+# lane has a stopOffset
+stopOffset
+pedCrossing
+
+# re-purposing allway_stop to mimic a toll station
+toll_station
