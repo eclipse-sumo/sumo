@@ -108,6 +108,12 @@ Pressing the center-button (![images/icon_recenter_view.png](images/icon_recente
 "Center")) from the menu bar at the top of the view, will
 reset the viewport so that the complete network is shown.
 
+## Measuring Distance
+
+Select **Measure** in the 2D view toolbar and click two points on the map. The status bar shows the straight-line distance in meters. The view draws a preview as you move the mouse and keeps the line after the second click.
+
+Click again to start a new measurement. Press **Esc** or select **Measure** again to clear the line and return to the usual left mouse controls. While measuring, drag with the middle mouse button to pan.
+
 ## Breakpoints
 
 The simulation can be stopped automatically to allow investigating
