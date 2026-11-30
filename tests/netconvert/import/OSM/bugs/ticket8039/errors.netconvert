@@ -16,6 +16,8 @@ Warning: Ambiguity in turnarounds computation at junction '344918064'.
 Warning: Ambiguity in turnarounds computation at junction '506075298'.
 Warning: Found sharp turn with radius 7.92 at the start of edge '-10426716#0'.
 Warning: Found sharp turn with radius 7.92 at the end of edge '10426716#0'.
+Warning: The rail crossing 'cluster_3921110414_3921110415' does not have any roads.
+Warning: The rail crossing 'cluster_5672130262_5672130263' does not have any roads.
 Warning: Stop '4539420388' named 'Veltenhöfer Straße' from line '6768240' on edge '4747816#1' is not part of the route.
 Warning: Stop '91556880' named 'Brandenburgstraße' from line '6768240' on edge '4747816#7' is not part of the route.
 Warning: Removing pt stop '4103427181' on non existing edge ''.
