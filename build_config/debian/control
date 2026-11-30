@@ -38,6 +38,8 @@ Architecture: any
 Depends: ${misc:Depends},
          ${shlibs:Depends}
 Recommends: sumo-tools
+Breaks: sumo-tools (<< 1.28.0-3~)
+Replaces: sumo-tools (<< 1.28.0-3~)
 Description: Simulation of Urban MObility (SUMO)
  SUMO is an open source,
  highly portable, microscopic traffic simulation package
