@@ -332,6 +332,22 @@ public:
         return myApproachingPersons;
     }
 
+    /// @brief whether microscopic movement needs virtual junction clearances
+    static bool usesJunctionPassages();
+
+    /// @brief record a completed movement across a virtual junction
+    void recordJunctionPassage(const SUMOVehicle* veh) const;
+
+    /// @brief publish crossings after all movements for this step have completed
+    static void updateJunctionPassages(SUMOTime time);
+
+    /// @brief clear virtual junction passages when disposing of the simulation
+    static void clearJunctionPassages();
+
+    /// @brief save and restore virtual junction passages in lane state
+    std::string getJunctionPassageState() const;
+    void loadJunctionPassageState(const std::string& state, SUMOTime offset);
+
     /** @brief Remove all approaching vehicles before quick-loading state */
     void clearState();
 

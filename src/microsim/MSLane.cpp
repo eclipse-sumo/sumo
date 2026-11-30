@@ -3763,7 +3763,10 @@ MSLane::saveState(OutputDevice& out) {
     // foes on the junction are judged by the approach information of the previous step
     const bool saveApproaching = toRailJunction || isInternal();
     const bool hasVehicles = myVehicles.size() > 0;
-    if (hasVehicles || (saveApproaching && hasApproaching())) {
+    const bool hasPassages = MSLink::usesJunctionPassages() && std::any_of(myLinks.begin(), myLinks.end(), [](const MSLink* link) {
+        return !link->getJunctionPassageState().empty();
+    });
+    if (hasVehicles || (saveApproaching && hasApproaching()) || hasPassages) {
         out.openTag(SUMO_TAG_LANE);
         out.writeAttr(SUMO_ATTR_ID, getID());
         if (hasVehicles) {
@@ -3771,25 +3774,32 @@ MSLane::saveState(OutputDevice& out) {
             out.writeAttr(SUMO_ATTR_VALUE, myVehicles);
             out.closeTag();
         }
-        if (saveApproaching) {
+        if (saveApproaching || hasPassages) {
             for (const MSLink* link : myLinks) {
-                if (link->getApproaching().size() > 0) {
+                const std::string passages = hasPassages ? link->getJunctionPassageState() : "";
+                const bool hasApproaches = saveApproaching && !link->getApproaching().empty();
+                if (hasApproaches || !passages.empty()) {
                     out.openTag(SUMO_TAG_LINK);
                     out.writeAttr(SUMO_ATTR_TO, link->getViaLaneOrLane()->getID());
-                    for (auto item : link->getApproaching()) {
-                        out.openTag(SUMO_TAG_APPROACHING);
-                        out.writeAttr(SUMO_ATTR_ID, item.first->getID());
-                        out.writeAttr(SUMO_ATTR_ARRIVALTIME, item.second.arrivalTime);
-                        out.writeAttr(SUMO_ATTR_ARRIVALSPEED, item.second.arrivalSpeed);
-                        out.writeAttr(SUMO_ATTR_DEPARTSPEED, item.second.leaveSpeed);
-                        out.writeAttr(SUMO_ATTR_REQUEST, item.second.willPass);
-                        out.writeAttr(SUMO_ATTR_ARRIVALSPEEDBRAKING, item.second.arrivalSpeedBraking);
-                        out.writeAttr(SUMO_ATTR_WAITINGTIME, item.second.waitingTime);
-                        out.writeAttr(SUMO_ATTR_DISTANCE, item.second.dist);
-                        if (item.second.latOffset != 0) {
-                            out.writeAttr(SUMO_ATTR_POSITION_LAT, item.second.latOffset);
+                    if (!passages.empty()) {
+                        out.writeAttr(SUMO_ATTR_STATE, passages, false, true);
+                    }
+                    if (hasApproaches) {
+                        for (const auto& item : link->getApproaching()) {
+                            out.openTag(SUMO_TAG_APPROACHING);
+                            out.writeAttr(SUMO_ATTR_ID, item.first->getID());
+                            out.writeAttr(SUMO_ATTR_ARRIVALTIME, item.second.arrivalTime);
+                            out.writeAttr(SUMO_ATTR_ARRIVALSPEED, item.second.arrivalSpeed);
+                            out.writeAttr(SUMO_ATTR_DEPARTSPEED, item.second.leaveSpeed);
+                            out.writeAttr(SUMO_ATTR_REQUEST, item.second.willPass);
+                            out.writeAttr(SUMO_ATTR_ARRIVALSPEEDBRAKING, item.second.arrivalSpeedBraking);
+                            out.writeAttr(SUMO_ATTR_WAITINGTIME, item.second.waitingTime);
+                            out.writeAttr(SUMO_ATTR_DISTANCE, item.second.dist);
+                            if (item.second.latOffset != 0) {
+                                out.writeAttr(SUMO_ATTR_POSITION_LAT, item.second.latOffset);
+                            }
+                            out.closeTag();
                         }
-                        out.closeTag();
                     }
                     out.closeTag();
                 }

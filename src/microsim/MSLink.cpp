@@ -25,6 +25,12 @@
 #include <iostream>
 #include <algorithm>
 #include <limits>
+#include <iomanip>
+#include <locale>
+#include <mutex>
+#include <sstream>
+#include <tuple>
+#include <unordered_map>
 #include <utils/iodevices/OutputDevice.h>
 #include <utils/common/RandHelper.h>
 #include <utils/common/StringTokenizer.h>
@@ -77,6 +83,65 @@ const SUMOTime MSLink::myLookaheadTime = TIME2STEPS(1);
 const SUMOTime MSLink::myLookaheadTimeZipper = TIME2STEPS(16);
 std::set<std::pair<MSLink*, MSLink*> > MSLink::myRecheck;
 const double MSLink::NO_INTERSECTION(10000);
+
+namespace {
+
+struct JunctionPassage {
+    SUMOTime clearTime;
+    double speed;
+    std::string vehicleID;
+    std::string typeID;
+};
+
+std::mutex pendingPassagesMutex;
+std::vector<std::pair<const MSLink*, JunctionPassage>> pendingPassages;
+std::unordered_map<const MSLink*, std::vector<JunctionPassage>> junctionPassages;
+
+
+bool
+ignoreFoeByID(const SUMOVehicleParameter& param, const std::string& foeID, const std::string& foeType) {
+    for (const std::string& typeID : StringTokenizer(param.getParameter(toString(SUMO_ATTR_JM_IGNORE_TYPES), "")).getVector()) {
+        if (typeID == foeType) {
+            return true;
+        }
+    }
+    for (const std::string& id : StringTokenizer(param.getParameter(toString(SUMO_ATTR_JM_IGNORE_IDS), "")).getVector()) {
+        if (id == foeID) {
+            return true;
+        }
+    }
+    return false;
+}
+
+
+bool
+blocksVirtualCrossing(const MSLink* foeLink, SUMOTime arrivalTime, const SUMOTrafficObject* ego) {
+    const auto found = junctionPassages.find(foeLink);
+    if (found == junctionPassages.end()) {
+        return false;
+    }
+    for (const JunctionPassage& passage : found->second) {
+        if (arrivalTime > passage.clearTime
+                || (ego != nullptr && (ego->getID() == passage.vehicleID
+                    || (ego->getParameter().wasSet(VEHPARS_JUNCTIONMODEL_PARAMS_SET)
+                        && ignoreFoeByID(ego->getParameter(), passage.vehicleID, passage.typeID))))) {
+            continue;
+        }
+        if (ego != nullptr) {
+            const auto& type = ego->getVehicleType().getParameter();
+            const double ignoreProb = type.getJMParam(SUMO_ATTR_JM_IGNORE_FOE_PROB, 0);
+            if (ignoreProb > 0
+                    && passage.speed <= type.getJMParam(SUMO_ATTR_JM_IGNORE_FOE_SPEED, 0)
+                    && ignoreProb >= RandHelper::rand(ego->getRNG())) {
+                continue;
+            }
+        }
+        return true;
+    }
+    return false;
+}
+
+}
 
 // ===========================================================================
 // ConflictInfo member method definitions
@@ -869,6 +934,9 @@ MSLink::getApproachingPtr(const SUMOVehicle* veh) const {
 
 void
 MSLink::clearState() {
+    if (!junctionPassages.empty()) {
+        junctionPassages.erase(this);
+    }
     myApproachingVehicles.clear();
 }
 
@@ -1043,6 +1111,7 @@ MSLink::opened(SUMOTime arrivalTime, double arrivalSpeed, double leaveSpeed, dou
         }
     }
     const bool lastWasContRed = lastWasContState(LINKSTATE_TL_RED);
+    bool blockedByPassage = false;
     for (const MSLink* const link : foeLinks) {
         if (MSGlobals::gUseMesoSim) {
             if (link->haveRed()) {
@@ -1057,15 +1126,112 @@ MSLink::opened(SUMOTime arrivalTime, double arrivalSpeed, double leaveSpeed, dou
             }
         }
 #endif
+        if (!blockedByPassage && !junctionPassages.empty() && myState != LINKSTATE_ZIPPER
+                && &myLane->getEdge() != &link->getLane()->getEdge()
+                && blocksVirtualCrossing(link, arrivalTime, ego)) {
+            if (collectFoes == nullptr) {
+                return false;
+            }
+            // Continue collecting live foes. A passage has no object to return.
+            blockedByPassage = true;
+        }
         if (link->blockedAtTime(arrivalTime, leaveTime, arrivalSpeed, leaveSpeed, myLane == link->getLane(),
                                 impatience, decel, waitingTime, collectFoes, ego, lastWasContRed, dist)) {
             return false;
         }
     }
-    if (collectFoes != nullptr && collectFoes->size() > 0) {
-        return false;
+    return !blockedByPassage && (collectFoes == nullptr || collectFoes->empty());
+}
+
+
+bool
+MSLink::usesJunctionPassages() {
+    return !MSGlobals::gUseMesoSim
+           && (!MSGlobals::gUsingInternalLanes || !MSNet::getInstance()->hasInternalLinks());
+}
+
+
+void
+MSLink::recordJunctionPassage(const SUMOVehicle* veh) const {
+    if (myLength <= POSITION_EPS) {
+        return;
     }
-    return true;
+    const auto* approach = getApproachingPtr(veh);
+    if (approach == nullptr || !approach->willPass || approach->leavingTime == SUMOTime_MAX) {
+        return;
+    }
+    // With no internal lanes, approximate the conflict point at mid-junction.
+    const SUMOTime entryTime = MAX2(approach->arrivalTime, SIMSTEP - DELTA_T);
+    const SUMOTime clearTime = entryTime + (approach->leavingTime - approach->arrivalTime) / 2;
+    if (clearTime > SIMSTEP) {
+        JunctionPassage passage{clearTime, veh->getSpeed(), veh->getID(), veh->getVehicleType().getID()};
+        std::lock_guard<std::mutex> guard(pendingPassagesMutex);
+        pendingPassages.emplace_back(this, std::move(passage));
+    }
+}
+
+
+void
+MSLink::updateJunctionPassages(SUMOTime time) {
+    // Movement workers have joined. Readers see a stable set during each step.
+    for (auto item = junctionPassages.begin(); item != junctionPassages.end();) {
+        auto& passages = item->second;
+        passages.erase(std::remove_if(passages.begin(), passages.end(), [time](const JunctionPassage& passage) {
+            return passage.clearTime < time;
+        }), passages.end());
+        if (passages.empty()) {
+            item = junctionPassages.erase(item);
+        } else {
+            ++item;
+        }
+    }
+    for (auto& item : pendingPassages) {
+        auto& passages = junctionPassages[item.first];
+        passages.insert(std::lower_bound(passages.begin(), passages.end(), item.second,
+            [](const JunctionPassage& a, const JunctionPassage& b) {
+                return std::tie(a.clearTime, a.vehicleID) < std::tie(b.clearTime, b.vehicleID);
+            }), std::move(item.second));
+    }
+    pendingPassages.clear();
+}
+
+
+void
+MSLink::clearJunctionPassages() {
+    junctionPassages.clear();
+    pendingPassages.clear();
+}
+
+
+std::string
+MSLink::getJunctionPassageState() const {
+    const auto found = junctionPassages.find(this);
+    if (found == junctionPassages.end()) {
+        return "";
+    }
+    std::ostringstream out;
+    out.imbue(std::locale::classic());
+    out << std::setprecision(std::numeric_limits<double>::max_digits10);
+    for (const JunctionPassage& passage : found->second) {
+        out << passage.clearTime << ' ' << passage.speed << ' '
+            << std::quoted(passage.vehicleID) << ' ' << std::quoted(passage.typeID) << ' ';
+    }
+    return out.str();
+}
+
+
+void
+MSLink::loadJunctionPassageState(const std::string& state, SUMOTime offset) {
+    std::istringstream in(state);
+    in.imbue(std::locale::classic());
+    while (in >> std::ws && !in.eof()) {
+        JunctionPassage passage;
+        if (!(in >> passage.clearTime >> passage.speed >> std::quoted(passage.vehicleID) >> std::quoted(passage.typeID))) {
+            throw ProcessError(TLF("Invalid junction passage state for link '%'.", getDescription()));
+        }
+        passage.clearTime -= offset;
+        junctionPassages[this].push_back(std::move(passage));
+    }
 }
 
 
@@ -2399,21 +2565,8 @@ MSLink::getDescription() const {
 
 bool
 MSLink::ignoreFoe(const SUMOTrafficObject* ego, const SUMOTrafficObject* foe) {
-    if (ego == nullptr || !ego->getParameter().wasSet(VEHPARS_JUNCTIONMODEL_PARAMS_SET)) {
-        return false;
-    }
-    const SUMOVehicleParameter& param = ego->getParameter();
-    for (const std::string& typeID : StringTokenizer(param.getParameter(toString(SUMO_ATTR_JM_IGNORE_TYPES), "")).getVector()) {
-        if (typeID == foe->getVehicleType().getID()) {
-            return true;
-        }
-    }
-    for (const std::string& id : StringTokenizer(param.getParameter(toString(SUMO_ATTR_JM_IGNORE_IDS), "")).getVector()) {
-        if (id == foe->getID()) {
-            return true;
-        }
-    }
-    return false;
+    return ego != nullptr && ego->getParameter().wasSet(VEHPARS_JUNCTIONMODEL_PARAMS_SET)
+           && ignoreFoeByID(ego->getParameter(), foe->getID(), foe->getVehicleType().getID());
 }
 
 

@@ -4562,6 +4562,10 @@ MSVehicle::processLaneAdvances(std::vector<MSLane*>& passedLanes, std::string& e
                     break;
                 }
                 if (approachedLane != myLane && approachedLane != nullptr) {
+                    if (link != nullptr && link->getViaLane() == nullptr && link->hasFoes()
+                            && MSLink::usesJunctionPassages() && !isRailway(getVClass())) {
+                        link->recordJunctionPassage(this);
+                    }
                     leaveLane(MSMoveReminder::NOTIFICATION_JUNCTION, approachedLane);
                     myState.myPos -= myLane->getLength();
                     assert(myState.myPos > 0);
