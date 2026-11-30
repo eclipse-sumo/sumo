@@ -19,7 +19,6 @@
 
 from pathlib import Path
 import os
-import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
@@ -84,8 +83,12 @@ internal_vehicle = samples[internal].find("vehicle")
 single = ET.Element("timestep", {"time": "0.00"})
 single.append(internal_vehicle)
 write_recording("single.xml", [single])
-subprocess.run(COMMON + ["--device.fcd-replay.files", "single.xml", "--fcd-output", "single-replay.xml"],
-               check=True, timeout=10)
+traci.start(COMMON + ["--device.fcd-replay.files", "single.xml", "--fcd-output", "single-replay.xml"])
+try:
+    traci.simulationStep()
+    traci.simulationStep()
+finally:
+    traci.close()
 replayed, = ET.parse("single-replay.xml").getroot().iter("vehicle")
 assert replayed.get("lane") == internal_vehicle.get("lane")
 assert replayed.get("pos") == internal_vehicle.get("pos")
