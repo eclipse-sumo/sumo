@@ -77,8 +77,11 @@ MSDevice_Vehroutes::init() {
     myWriteStopPriorEdges = oc.getBool("vehroute-output.stop-edges");
     myWriteInternal = oc.getBool("vehroute-output.internal");
     myRouteInfos.routeOut = nullptr;
-    MSNet::getInstance()->addVehicleStateListener(&myStateListener);
-    if (oc.isSet("vehroute-output")) {
+    const bool writeVehRoutes = oc.isSet("vehroute-output");
+    if (writeVehRoutes || mySaveExits) {
+        MSNet::getInstance()->addVehicleStateListener(&myStateListener);
+    }
+    if (writeVehRoutes) {
         OutputDevice::createDeviceByOption("vehroute-output", "routes", "routes_file.xsd");
         OutputDevice& od = OutputDevice::getDeviceByOption("vehroute-output");
         if (!od.isXML()) {
@@ -106,7 +109,7 @@ MSDevice_Vehroutes::buildVehicleDevices(SUMOVehicle& v, std::vector<MSVehicleDev
         return nullptr;
     }
     OptionsCont& oc = OptionsCont::getOptions();
-    if (equippedByDefaultAssignmentOptions(oc, "vehroute", v, oc.isSet("vehroute-output"))) {
+    if (equippedByDefaultAssignmentOptions(oc, "vehroute", v, oc.isSet("vehroute-output") || mySaveExits)) {
         if (myLastRouteOnly) {
             maxRoutes = 0;
         }
@@ -194,7 +197,7 @@ MSDevice_Vehroutes::notifyEnter(SUMOTrafficObject& veh, MSMoveReminder::Notifica
 
 bool
 MSDevice_Vehroutes::notifyLeave(SUMOTrafficObject& veh, double /*lastPos*/, MSMoveReminder::Notification reason, const MSLane* /* enteredLane */) {
-    if (reason != NOTIFICATION_LANE_CHANGE && reason != NOTIFICATION_PARKING && reason != NOTIFICATION_SEGMENT) {
+    if (mySaveExits && reason != NOTIFICATION_LANE_CHANGE && reason != NOTIFICATION_PARKING && reason != NOTIFICATION_SEGMENT) {
         const MSEdge* edge = myWriteInternal ? dynamic_cast<MSBaseVehicle&>(veh).getCurrentEdge() : veh.getEdge();
         if (myLastSavedAt != edge) {
             myExits.push_back(MSNet::getInstance()->getCurrentTimeStep());
@@ -346,6 +349,9 @@ MSDevice_Vehroutes::generateOutput(OutputDevice* /*tripinfoOut*/) const {
 std::string
 MSDevice_Vehroutes::getParameter(const std::string& key) const {
     if (key == "exitTimes") {
+        if (!mySaveExits) {
+            return "";
+        }
         std::vector<std::string> exits;
         for (SUMOTime t : myExits) {
             exits.push_back(toString(STEPS2TIME(t)));
