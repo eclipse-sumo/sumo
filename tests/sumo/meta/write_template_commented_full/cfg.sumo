@@ -1425,6 +1425,9 @@
         <!-- Number of parallel rounds per step for the junction groups: the moves between groups of a round free their followers for the next one (0: until no event is due) -->
         <meso-threads.rounds value="8" type="INT"/>
 
+        <!-- Synchronise the groups at every event that concerns two groups instead of once per step, which brings the results close to the serial simulation -->
+        <meso-threads.event-sync value="false" type="BOOL"/>
+
         <!-- Length of an edge segment in mesoscopic simulation -->
         <meso-edgelength value="98" type="FLOAT"/>
 

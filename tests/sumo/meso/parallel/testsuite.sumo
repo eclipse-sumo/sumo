@@ -4,6 +4,9 @@ threads1
 # the junction groups are processed by four threads, the results are the same as with one thread
 threads4
 
+# the junction groups synchronise at every event that concerns two groups, the results are those without --meso-threads
+eventsync
+
 # the parallel and the serial part of a step repeat until no event is due, the results are those of the default number of rounds
 rounds_unlimited
 
