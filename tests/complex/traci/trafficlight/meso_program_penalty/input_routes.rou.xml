@@ -1,0 +1,5 @@
+<routes>
+    <vehicle id="vehicle" depart="0">
+        <route edges="-gneE2 NC CS"/>
+    </vehicle>
+</routes>

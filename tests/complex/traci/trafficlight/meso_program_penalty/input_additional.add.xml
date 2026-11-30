@@ -1,0 +1,7 @@
+<additional>
+    <tlLogic id="C" type="static" programID="fast" offset="0">
+        <phase duration="60" state="gggggggggggggggggggg"/>
+    </tlLogic>
+    <WAUT id="default" startProg="0" refTime="0"/>
+    <wautJunction wautID="default" junctionID="C"/>
+</additional>
