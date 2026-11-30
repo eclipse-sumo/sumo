@@ -37,6 +37,7 @@ custom_detector_net
 
 # check that the initialization can handle different begin times
 simstart_at_100
+begin
 minDur_too_short
 
 # test interaction of minDuration and detector position
