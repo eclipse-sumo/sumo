@@ -44,10 +44,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="0.00,0.00" convBoundary="0.00,0.00,200.00,0.00" origBoundary="0.00,0.00,200.00,30.00" projParameter="!"/>
 
     <edge id="in" from="west" to="center" priority="-1" spreadType="center">
-        <lane id="in_0" index="0" speed="13.89" length="124.08" shape="0.00,0.00 100.00,0.00"/>
+        <lane id="in_0" index="0" speed="13.89" length="100.00" shape="0.00,0.00 100.00,0.00"/>
     </edge>
     <edge id="out" from="center" to="east" priority="-1" spreadType="center">
-        <lane id="out_0" index="0" speed="13.89" length="124.08" shape="100.00,0.00 200.00,0.00"/>
+        <lane id="out_0" index="0" speed="13.89" length="100.00" shape="100.00,0.00 200.00,0.00"/>
     </edge>
 
     <junction id="center" type="priority" x="100.00" y="0.00" incLanes="in_0" intLanes="" shape="90.00,20.00 110.00,20.00 110.00,30.00 90.00,30.00" customShape="1">
