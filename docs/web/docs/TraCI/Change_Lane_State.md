@@ -24,4 +24,4 @@ shown in the table.
 | vmax (0x41)                       | double     | Sets the given value as the new maximum velocity allowed on the lane \[m/s\].         | [setMaxSpeed](https://sumo.dlr.de/pydoc/traci/_lane.html#LaneDomain.setMaxSpeed)     |
 
 !!! note
-    Closing or reopening a lane at runtime with `setAllowed` (`0x34`) or `setDisallowed` (`0x35`) updates lane permissions without recomputing cached strategic lane choices (`bestLanes`) on vehicles already in the simulation. Call `traci.vehicle.updateBestLanes(vehID)` for active vehicles on the affected edge (and upstream edges) so they immediately switch to remaining permitted lanes and connections.
+    Changing permissions with `setAllowed` or `setDisallowed` refreshes best-lane choices for vehicles on the changed edge and its immediate predecessors. To restore access for every vehicle class, pass `["all"]` to `setAllowed`. Use `traci.vehicle.updateBestLanes(vehID)` to request a refresh for an individual vehicle.
