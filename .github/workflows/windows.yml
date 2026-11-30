@@ -145,14 +145,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # the tests are split into shards because of resource constraints
-        include:
-          - {build_type: plain, shard: sumo, apps: "sumo,sumo.gui"}
-          - {build_type: plain, shard: routers-netbuild, apps: "activitygen,dfrouter,duarouter,jtrrouter,marouter,netgen,od2trips,polyconvert,netconvert,netedit.internal"}
-          - {build_type: extra, shard: complex, apps: "complex"}
-          - {build_type: extra, shard: traci, apps: "traci"}
-          - {build_type: extra, shard: tools, apps: "tools"}
-          - {build_type: extra, shard: meso-extra-gdal, apps: "sumo.meso,sumo.extra,netconvert.gdal,polyconvert.gdal"}
+        # Windows runs the native TraCI testclient outside pull requests.
+        include: >-
+          ${{ fromJSON(format('[
+            {{"build_type": "plain", "shard": "sumo", "apps": "sumo,sumo.gui"}},
+            {{"build_type": "plain", "shard": "routers-netbuild", "apps": "activitygen,dfrouter,duarouter,jtrrouter,marouter,netgen,od2trips,polyconvert,netconvert,netedit.internal"}},
+            {{"build_type": "extra", "shard": "complex", "apps": "complex"}}{0},
+            {{"build_type": "extra", "shard": "tools", "apps": "tools"}},
+            {{"build_type": "extra", "shard": "meso-extra-gdal", "apps": "sumo.meso,sumo.extra,netconvert.gdal,polyconvert.gdal"}}
+          ]', github.event_name != 'pull_request' && ', {"build_type": "extra", "shard": "traci", "apps": "traci"}' || '')) }}
 
     steps:
     - name: Downloading build
