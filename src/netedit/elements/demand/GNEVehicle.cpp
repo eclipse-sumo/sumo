@@ -1486,6 +1486,41 @@ GNEVehicle::getAttribute(SumoXMLAttr key) const {
 }
 
 
+bool
+GNEVehicle::isAttributeComputed(SumoXMLAttr key) const {
+    switch (key) {
+        case SUMO_ATTR_COLOR:
+            return !wasSet(VEHPARS_COLOR_SET);
+        case SUMO_ATTR_DEPARTLANE:
+            return !wasSet(VEHPARS_DEPARTLANE_SET);
+        case SUMO_ATTR_DEPARTPOS:
+            return !wasSet(VEHPARS_DEPARTPOS_SET);
+        case SUMO_ATTR_DEPARTSPEED:
+            return !wasSet(VEHPARS_DEPARTSPEED_SET);
+        case SUMO_ATTR_ARRIVALLANE:
+            return !wasSet(VEHPARS_ARRIVALLANE_SET);
+        case SUMO_ATTR_ARRIVALPOS:
+            return !wasSet(VEHPARS_ARRIVALPOS_SET);
+        case SUMO_ATTR_ARRIVALSPEED:
+            return !wasSet(VEHPARS_ARRIVALSPEED_SET);
+        case SUMO_ATTR_LINE:
+            return !wasSet(VEHPARS_LINE_SET);
+        case SUMO_ATTR_PERSON_NUMBER:
+            return !wasSet(VEHPARS_PERSON_NUMBER_SET);
+        case SUMO_ATTR_CONTAINER_NUMBER:
+            return !wasSet(VEHPARS_CONTAINER_NUMBER_SET);
+        case SUMO_ATTR_DEPARTPOS_LAT:
+            return !wasSet(VEHPARS_DEPARTPOSLAT_SET);
+        case SUMO_ATTR_ARRIVALPOS_LAT:
+            return !wasSet(VEHPARS_ARRIVALPOSLAT_SET);
+        case SUMO_ATTR_INSERTIONCHECKS:
+            return !wasSet(VEHPARS_INSERTION_CHECKS_SET);
+        default:
+            return false;
+    }
+}
+
+
 double
 GNEVehicle::getAttributeDouble(SumoXMLAttr key) const {
     switch (key) {
