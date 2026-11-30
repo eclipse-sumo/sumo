@@ -30,16 +30,15 @@ from __future__ import print_function
 
 import sys
 from os.path import dirname, exists, getmtime, join, abspath
-
-sys.path.append(dirname(dirname(abspath(__file__))))
-import sumolib  # noqa
-
+from runpy import run_path
 
 SUMO_ROOT = abspath(join(dirname(__file__), '..', '..'))
+# Use the version helper from the source tree, including when sumolib is already imported.
+VERSION_HELPER = run_path(join(SUMO_ROOT, "tools", "sumolib", "version.py"))
 
 
 def get_version(padZero=True):
-    return sumolib.version.gitDescribe(gitDir=join(SUMO_ROOT, ".git"), padZero=padZero)
+    return VERSION_HELPER["gitDescribe"](gitDir=join(SUMO_ROOT, ".git"), padZero=padZero)
 
 
 def get_pep440_version():
@@ -47,7 +46,7 @@ def get_pep440_version():
     if v.endswith("-" + (10 * "0")):
         # this is a fake version number since we could only determine the last release number, see #14228
         return v[:-11] + ".post0"
-    v = v[1:v.rfind("-")]
+    v = v[1:].rsplit("-", 1)[0]
     vs = v.split(".")
     if len(vs) == 4 and vs[3] == "post0":
         return v[:-6]
@@ -95,7 +94,7 @@ def main():
             print("version control file '%s' not found" % vcsFile)
         if not exists(versionFile):
             print('trying to generate version file %s from existing header' % versionFile)
-            create_version_file(versionFile, sumolib.version.fromVersionHeader())
+            create_version_file(versionFile, VERSION_HELPER["fromVersionHeader"]())
     except Exception as e:
         print("Error creating", versionFile, e)
         try:
