@@ -183,6 +183,9 @@ jobs:
       run: |
         $env:PATH += ";$pwd\bin"
         $env:TEXTTEST_CI_APPS = "-a ${{ matrix.apps }}"
+        if ($env:GITHUB_EVENT_NAME -eq "pull_request" -and "${{ matrix.shard }}" -eq "complex") {
+          $env:TEXTTEST_CI_APPS += " -f `"$pwd\tests\filter_files\pr_native_tests.txt`""
+        }
         tests\runCiTests.bat texttest.exe
 
     - name: Compressing test results

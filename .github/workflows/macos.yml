@@ -115,8 +115,13 @@ jobs:
         sumo/tests/runTests.sh -b ci -v ci -a sumo,netconvert -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
         # pull requests skip the traci tests, they run on main and nightly (and in the wheel tests)
         APPS=complex,tools
-        if [[ "${{ github.event_name }}" != "pull_request" ]]; then APPS=$APPS,traci; fi
-        sumo/tests/runTests.sh -b ci -v ci -a $APPS -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
+        TEXTTEST_FILTER=(-finverse "$PWD/sumo/tests/filter_files/macos_failures.txt")
+        if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+          TEXTTEST_FILTER+=(-f "$PWD/sumo/tests/filter_files/pr_native_tests.txt")
+        else
+          APPS=$APPS,traci
+        fi
+        sumo/tests/runTests.sh -b ci -v ci -a $APPS "${TEXTTEST_FILTER[@]}"
 
     - name: Compressing test results
       if: failure()
