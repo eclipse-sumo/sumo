@@ -1416,6 +1416,15 @@
         <!-- Enables the meso-LTM (LIFT) model -->
         <meso-ltm value="false" type="BOOL"/>
 
+        <!-- Number of threads for computing mesoscopic events in parallel -->
+        <meso-threads value="0" type="INT"/>
+
+        <!-- Number of junction groups for parallel mesoscopic events (the results depend on it but not on the number of threads) -->
+        <meso-threads.groups value="32" type="INT"/>
+
+        <!-- Number of parallel rounds per step for the junction groups: the moves between groups of a round free their followers for the next one (0: until no event is due) -->
+        <meso-threads.rounds value="8" type="INT"/>
+
         <!-- Length of an edge segment in mesoscopic simulation -->
         <meso-edgelength value="98" type="FLOAT"/>
 

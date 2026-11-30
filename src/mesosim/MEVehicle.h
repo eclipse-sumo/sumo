@@ -418,6 +418,15 @@ public:
         return myWasJammed;
     }
 
+    /// @brief whether the vehicle's event waits for the serial part of a parallel step (see MELoop)
+    bool isDeferred() const {
+        return myAmDeferred;
+    }
+
+    void setDeferred(bool deferred) {
+        myAmDeferred = deferred;
+    }
+
     /// @name state io
     //@{
 
@@ -460,6 +469,9 @@ protected:
 
     /// @brief The lateral offset used to visualize overlapping mesoscopic vehicles
     int myMesoPositionOverlap = 0;
+
+    /// @brief whether the vehicle's event waits for the serial part of a parallel step
+    bool myAmDeferred = false;
 
     /// @brief An instance of a velocity/lane influencing instance; built in "getInfluencer"
     BaseInfluencer* myInfluencer;
