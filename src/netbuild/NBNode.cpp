@@ -1777,7 +1777,7 @@ NBNode::addedLanesRight(NBEdge* out, int addedLanes) const {
         to->getReduction(out, to->getOutgoingEdges()[0], inOffset, inEnd, outOffset, outEnd, reduction);
 
         if (reduction > 0) {
-            return reduction;
+            return MIN2(reduction, addedLanes);
         }
     }
     // check for the presence of right and left turns at the next intersection
@@ -1797,6 +1797,10 @@ NBNode::addedLanesRight(NBEdge* out, int addedLanes) const {
                 outLanesLeft += usableLanes;
             }
         }
+    }
+    if (outLanesRight == 0 && outLanesLeft == 0) {
+        // Alternate the added lanes between the two sides, starting on the left.
+        return addedLanes / 2;
     }
     const int outOffset = MAX2(0, out->getFirstNonPedestrianNonBicycleLaneIndex(FORWARD, true));
     const int outEnd = out->getFirstNonPedestrianLaneIndex(BACKWARD, true) + 1;
