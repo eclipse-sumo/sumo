@@ -4,3 +4,6 @@ triggered
 # Copy of basic
 basic
 basic_containerFlow
+
+# shared namespace across streamed persons and containers
+shared_ids
