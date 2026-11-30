@@ -1,0 +1,10 @@
+<routes>
+    <vType id="type" sigma="0"/>
+    <vehicle id="active" type="type" depart="0" departPos="5">
+        <route edges="beg middle end"/>
+        <stop lane="beg_0" endPos="6" duration="20"/>
+    </vehicle>
+    <vehicle id="pending" type="type" depart="0" departPos="5">
+        <route edges="beg middle end"/>
+    </vehicle>
+</routes>
