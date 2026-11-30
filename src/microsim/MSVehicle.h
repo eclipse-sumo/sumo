@@ -836,6 +836,12 @@ public:
     MSAbstractLaneChangeModel& getLaneChangeModel();
     const MSAbstractLaneChangeModel& getLaneChangeModel() const;
 
+    /// @brief Determine the physical rear footprint before changing lane occupancy.
+    std::vector<MSLane*> getRearLanes(MSLane* enteredLane, double pos, double& backPos) const;
+
+    /// @brief Whether an occupied rear lane lies before the start of the driven route.
+    bool isRearLaneBeforeDeparture(const MSLane* lane) const;
+
     const std::vector<MSLane*>& getFurtherLanes() const {
         return myFurtherLanes;
     }

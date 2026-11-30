@@ -5749,50 +5749,81 @@ MSVehicle::enterLaneAtLaneChange(MSLane* enteredLane) {
 }
 
 
+std::vector<MSLane*>
+MSVehicle::getRearLanes(MSLane* enteredLane, double pos, double& backPos) const {
+    std::vector<MSLane*> lanes;
+    double leftLength = myType->getLength() - pos;
+    MSLane* clane = enteredLane;
+    int routeIndex = getRoutePosition();
+    while (leftLength > 0) {
+        bool guessed = false;
+        if (routeIndex > 0 && clane->getEdge().isNormal()) {
+            // get predecessor lane that corresponds to prior route
+            routeIndex--;
+            const MSEdge* fromRouteEdge = myRoute->getEdges()[routeIndex];
+            MSLane* target = clane;
+            clane = nullptr;
+            for (auto ili : target->getIncomingLanes()) {
+                if (ili.lane->getEdge().getNormalBefore() == fromRouteEdge) {
+                    clane = ili.lane;
+                    break;
+                }
+            }
+        } else {
+            // only the predecessor of a normal lane is a guess
+            guessed = clane->getEdge().isNormal();
+            clane = clane->getLogicalPredecessorLane();
+        }
+        if (clane == nullptr || clane == myLane || clane == myLane->getBidiLane()
+                || (guessed && clane->isInternal() && (
+                        clane->getLinkCont()[0]->getDirection() == LinkDirection::TURN
+                        || clane->getLinkCont()[0]->getDirection() == LinkDirection::TURN_LEFTHAND))) {
+            break;
+        }
+        lanes.push_back(clane);
+        leftLength -= clane->getLength();
+    }
+    backPos = -leftLength;
+    return lanes;
+}
+
+
+bool
+MSVehicle::isRearLaneBeforeDeparture(const MSLane* lane) const {
+    if (myLane == nullptr) {
+        return false;
+    }
+    int routeIndex = getRoutePosition();
+    const int departure = getDepartEdge();
+    const MSLane* previous = myLane;
+    for (const MSLane* further : myFurtherLanes) {
+        if (previous->getEdge().isNormal()) {
+            routeIndex--;
+        }
+        if (further == lane) {
+            return routeIndex < departure;
+        }
+        previous = further;
+    }
+    return false;
+}
+
+
 void
 MSVehicle::computeFurtherLanes(MSLane* enteredLane, double pos, bool collision) {
     // build the list of lanes the vehicle is lapping into
     if (!myLaneChangeModel->isOpposite()) {
-        double leftLength = myType->getLength() - pos;
-        MSLane* clane = enteredLane;
-        int routeIndex = getRoutePosition();
-        while (leftLength > 0) {
-            bool guessed = false;
-            if (routeIndex > 0 && clane->getEdge().isNormal()) {
-                // get predecessor lane that corresponds to prior route
-                routeIndex--;
-                const MSEdge* fromRouteEdge = myRoute->getEdges()[routeIndex];
-                MSLane* target = clane;
-                clane = nullptr;
-                for (auto ili : target->getIncomingLanes()) {
-                    if (ili.lane->getEdge().getNormalBefore() == fromRouteEdge) {
-                        clane = ili.lane;
-                        break;
-                    }
-                }
-            } else {
-                // only the predecessor of a normal lane is a guess
-                guessed = clane->getEdge().isNormal();
-                clane = clane->getLogicalPredecessorLane();
-            }
-            if (clane == nullptr || clane == myLane || clane == myLane->getBidiLane()
-                    || (guessed && clane->isInternal() && (
-                            clane->getLinkCont()[0]->getDirection() == LinkDirection::TURN
-                            || clane->getLinkCont()[0]->getDirection() == LinkDirection::TURN_LEFTHAND))) {
-                break;
-            }
-            if (!collision || std::find(myFurtherLanes.begin(), myFurtherLanes.end(), clane) == myFurtherLanes.end()) {
-                myFurtherLanes.push_back(clane);
+        for (MSLane* lane : getRearLanes(enteredLane, pos, myState.myBackPos)) {
+            if (!collision || std::find(myFurtherLanes.begin(), myFurtherLanes.end(), lane) == myFurtherLanes.end()) {
+                myFurtherLanes.push_back(lane);
                 myFurtherLanesPosLat.push_back(myState.myPosLat);
-                clane->setPartialOccupation(this);
-                if (clane->getBidiLane() != nullptr
-                        && (!isRailway(getVClass()) || (clane->getPermissions() & ~SVC_RAIL_CLASSES) != 0)) {
-                    clane->getBidiLane()->setPartialOccupation(this);
+                lane->setPartialOccupation(this);
+                if (lane->getBidiLane() != nullptr
+                        && (!isRailway(getVClass()) || (lane->getPermissions() & ~SVC_RAIL_CLASSES) != 0)) {
+                    lane->getBidiLane()->setPartialOccupation(this);
                 }
             }
-            leftLength -= clane->getLength();
         }
-        myState.myBackPos = -leftLength;
 #ifdef DEBUG_SETFURTHER
         if (DEBUG_COND) {
             std::cout << SIMTIME << " computeFurtherLanes veh=" << getID() << " pos=" << pos << " myFurtherLanes=" << toString(myFurtherLanes) << " backPos=" << myState.myBackPos << "\n";

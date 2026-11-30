@@ -579,6 +579,29 @@ MSDriveWay::foeDriveWayOccupied(bool store, const SUMOVehicle* ego, MSEdgeVector
             }
         }
     }
+    // An inserted rear may occupy tracks upstream of its departure driveway.
+    if (!MSGlobals::gUseMesoSim) {
+        for (const MSLane* lane : myForward) {
+            const MSLane* bidi = lane->getBidiLane();
+            if (bidi == nullptr || bidi->getPartialVehicleNumber() == 0) {
+                continue;
+            }
+            for (auto it = bidi->anyVehiclesBegin(); it != bidi->anyVehiclesEnd(); ++it) {
+                const MSVehicle* foe = *it;
+                if (foe != ego && foe->isRail() && foe->isRearLaneBeforeDeparture(bidi)) {
+                    if (store && MSRailSignal::storeVehicles()) {
+                        MSRailSignal::blockingVehicles().push_back(foe);
+                    }
+                    if (ego != nullptr && MSGlobals::gTimeToTeleportRSDeadlock > 0
+                            && (ego->getWaitingTime() > ego->getVehicleType().getCarFollowModel().getStartupDelay() || !ego->isOnRoad())) {
+                        const auto* signal = myOrigin != nullptr ? dynamic_cast<const MSRailSignal*>(myOrigin->getTLLogic()) : nullptr;
+                        MSRailSignalControl::getInstance().addWaitRelation(ego, signal, foe);
+                    }
+                    return true;
+                }
+            }
+        }
+    }
     for (const std::set<const MSDriveWay*>& dlFoes : myDeadlocks) {
         bool allOccupied = true;
         for (const MSDriveWay* dlFoe : dlFoes) {
@@ -795,6 +818,55 @@ MSDriveWay::canUseSiding(const SUMOVehicle* ego, const MSDriveWay* foe, const MS
     }
 #endif
     return std::make_pair(false, nullptr);
+}
+
+
+bool
+MSDriveWay::rearInsertionBlocked(const MSVehicle& veh, MSLane* entry, double pos) {
+    double backPos;
+    std::set<const MSLane*> opposing;
+    for (const MSLane* lane : veh.getRearLanes(entry, pos, backPos)) {
+        const MSLane* bidi = lane->getBidiLane();
+        if (bidi != nullptr) {
+            if (!bidi->isEmpty()) {
+                return true;
+            }
+            opposing.insert(bidi);
+        }
+    }
+    if (opposing.empty() || veh.getParameter().departProcedure == DepartDefinition::SPLIT) {
+        return false;
+    }
+    for (const auto& ending : myEndingDriveways) {
+        for (const MSDriveWay* foe : ending.second) {
+            const bool occupied = std::any_of(foe->myTrains.begin(), foe->myTrains.end(), [&](const SUMOVehicle* train) {
+                return train != &veh;
+            });
+            const bool approached = foe->myOrigin != nullptr && !foe->myOrigin->getApproaching().empty();
+            if (!occupied && !approached) {
+                continue;
+            }
+            if (std::none_of(foe->myForward.begin(), foe->myForward.end(), [&](const MSLane* lane) {
+                return opposing.count(lane) > 0;
+            })) {
+                continue;
+            }
+            if (occupied) {
+                return true;
+            }
+            if (approached) {
+                const Approaching approach = foe->myOrigin->getClosest();
+                if (approach.first != &veh && approach.second.dist < approach.first->getBrakeGap(true)) {
+                    const auto end = approach.first->getRoute().end();
+                    const auto first = std::find(approach.first->getCurrentRouteEdge(), end, foe->myRoute.front());
+                    if (first != end && foe->match(first, end)) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    return false;
 }
 
 

@@ -104,6 +104,9 @@ public:
     /// @brief whether insertion on this driveway would cause deadlock in an approached siding
     bool sidingDeadlock(const SUMOVehicle* veh) const;
 
+    /// @brief Check tracks reached by the rear against oncoming vehicles and committed driveways.
+    static bool rearInsertionBlocked(const MSVehicle& veh, MSLane* lane, double pos);
+
     /// @brief whether any of my Foes is being approached
     bool foeDriveWayApproached() const;
 
