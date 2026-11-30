@@ -1791,10 +1791,21 @@ MSLink::getLeaderInfo(const MSVehicle* ego, double dist, std::vector<const MSPer
                     && !inTheWay
                     // willPass is false if the vehicle is already on the stopping edge
                     && !leader->willStop()) {
-                if (gDebugFlag1) {
-                    std::cout << "   foe will not pass\n";
+                // A stopped foe can resume before its approach record is updated.
+                // Anticipate the merge when we look past the current junction and need to brake now.
+                bool anticipateMerge = false;
+                if (sameTarget && !sameSource && ego != nullptr
+                        && ego->getLane()->getEdge().getToJunction() != myJunction) {
+                    const double brakingDistance = ego->getBrakeGap();
+                    const double reactionDistance = ego->getSpeed() * ego->getActionStepLengthSecs();
+                    anticipateMerge = brakingDistance > 0 && distToCrossing < reactionDistance + brakingDistance;
                 }
-                continue;
+                if (!anticipateMerge) {
+                    if (gDebugFlag1) {
+                        std::cout << "   foe will not pass\n";
+                    }
+                    continue;
+                }
             }
             if (leader->isBidiOn(foeLane)) {
                 // conflict resolved via forward lane of the foe
