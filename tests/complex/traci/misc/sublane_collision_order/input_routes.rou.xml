@@ -1,0 +1,15 @@
+<routes>
+    <vType id="car" sigma="0" speedDev="0" maxSpeed="1" length="5"/>
+    <vType id="truck" sigma="0" speedDev="0" maxSpeed="1" length="17"/>
+    <route id="straight" edges="1fi 1si 2o"/>
+    <vehicle id="v0" type="car" route="straight" depart="0" departPos="220"/>
+    <vehicle id="v1" type="car" route="straight" depart="0" departPos="198"/>
+    <vehicle id="v2" type="car" route="straight" depart="0" departPos="176"/>
+    <vehicle id="v3" type="car" route="straight" depart="0" departPos="154"/>
+    <vehicle id="v4" type="truck" route="straight" depart="0" departPos="132"/>
+    <vehicle id="v5" type="car" route="straight" depart="0" departPos="110"/>
+    <vehicle id="v6" type="car" route="straight" depart="0" departPos="88"/>
+    <vehicle id="v7" type="car" route="straight" depart="0" departPos="66"/>
+    <vehicle id="v8" type="car" route="straight" depart="0" departPos="44"/>
+    <vehicle id="v9" type="car" route="straight" depart="0" departPos="22"/>
+</routes>

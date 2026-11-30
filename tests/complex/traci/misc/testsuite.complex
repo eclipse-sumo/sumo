@@ -59,3 +59,6 @@ reload_subscriptions
 
 # verify client command packing without a running simulation
 serialization
+
+# Sublane collision order with long vehicles and tied front positions
+sublane_collision_order
