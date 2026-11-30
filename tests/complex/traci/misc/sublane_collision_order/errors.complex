@@ -1,0 +1,4 @@
+Warning: Vehicle 'v6'; collision with vehicle 'v4', lane='1fi_0', gap=-1.50, latGap=-1.80, time=0.20, stage=move.
+Warning: Vehicle 'v5'; collision with vehicle 'v4', lane='1fi_0', gap=-11.50, latGap=-1.80, time=0.20, stage=move.
+Warning: Vehicle 'v6'; collision with vehicle 'v5', lane='1fi_0', gap=-7.50, latGap=-1.80, time=0.40, stage=move.
+Warning: Vehicle 'v5'; collision with vehicle 'v6', lane='1fi_0', gap=-7.50, latGap=-1.80, time=0.40, stage=move.
