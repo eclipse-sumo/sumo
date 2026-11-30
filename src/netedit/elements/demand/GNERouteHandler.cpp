@@ -185,9 +185,17 @@ GNERouteHandler::buildVTypeDistribution(const CommonXMLStructure::SumoBaseObject
 
 
 bool
-GNERouteHandler::buildRoute(const CommonXMLStructure::SumoBaseObject* sumoBaseObject, const std::string& id, SUMOVehicleClass vClass,
+GNERouteHandler::buildRoute(const CommonXMLStructure::SumoBaseObject* sumoBaseObject, const std::string& routeID, SUMOVehicleClass vClass,
                             const std::vector<std::string>& edgeIDs, const RGBColor& color, const int repeat, const SUMOTime cycleTime,
                             const double probability, const Parameterised::Map& routeParameters) {
+    const auto distribution = sumoBaseObject == nullptr ? nullptr : sumoBaseObject->getParentSumoBaseObject();
+    const auto vehicle = distribution == nullptr ? nullptr : distribution->getParentSumoBaseObject();
+    const bool embeddedChoice = routeID.empty() && vehicle != nullptr && distribution->getTag() == SUMO_TAG_ROUTE_DISTRIBUTION
+                                && (vehicle->getTag() == SUMO_TAG_VEHICLE || vehicle->getTag() == SUMO_TAG_FLOW);
+    const std::string id = embeddedChoice ? myNet->getAttributeCarriers()->generateDemandElementID(SUMO_TAG_ROUTE) : routeID;
+    if (embeddedChoice) {
+        const_cast<CommonXMLStructure::SumoBaseObject*>(sumoBaseObject)->addStringAttribute(SUMO_ATTR_ID, id);
+    }
     // check conditions
     const auto element = retrieveDemandElement(NamespaceIDs::routes, id);
     if (!checkElement(SUMO_TAG_ROUTE, element)) {
@@ -206,7 +214,8 @@ GNERouteHandler::buildRoute(const CommonXMLStructure::SumoBaseObject* sumoBaseOb
             return writeError(TLF("Could not build % with ID '%' in netedit; %.", toString(SUMO_TAG_ROUTE), id, validEdges));
         } else {
             // create GNERoute
-            GNEDemandElement* route = new GNERoute(id, myNet, myFileBucket, vClass, edges, color, repeat, cycleTime, probability, routeParameters);
+            GNEDemandElement* route = new GNERoute(id, myNet, myFileBucket, vClass, edges, color, repeat, cycleTime,
+                                                  embeddedChoice ? DEFAULT_VEH_PROB : probability, routeParameters);
             // if this route was created within a route distribution, we have to create an extra routeRef
             GNEDemandElement* routeRef = nullptr;
             GNEDemandElement* distributionParent = nullptr;
@@ -214,8 +223,7 @@ GNERouteHandler::buildRoute(const CommonXMLStructure::SumoBaseObject* sumoBaseOb
                 const auto& routeDistributionID = sumoBaseObject->getParentSumoBaseObject()->getStringAttribute(SUMO_ATTR_ID);
                 distributionParent = myNet->getAttributeCarriers()->retrieveDemandElement(SUMO_TAG_ROUTE_DISTRIBUTION, routeDistributionID, false);
                 if (distributionParent) {
-                    // create route reference without probability
-                    routeRef = new GNERouteRef(distributionParent, route);
+                    routeRef = new GNERouteRef(distributionParent, route, embeddedChoice ? probability : INVALID_DOUBLE);
                 } else {
                     WRITE_WARNING(TLF("Route '%' with probability % cannot be referenced with distribution '%'", id, toString(probability), routeDistributionID));
                 }
@@ -233,6 +241,10 @@ GNERouteHandler::buildRoute(const CommonXMLStructure::SumoBaseObject* sumoBaseOb
                     edge->addChildElement(route);
                 }
                 if (routeRef) {
+                    if (embeddedChoice) {
+                        myNet->getAttributeCarriers()->insertDemandElement(routeRef);
+                        routeRef->incRef("buildRoute");
+                    }
                     distributionParent->addChildElement(routeRef);
                     route->addChildElement(routeRef);
                 }
@@ -274,7 +286,11 @@ GNERouteHandler::buildRouteRef(const CommonXMLStructure::SumoBaseObject* sumoBas
 
 
 bool
-GNERouteHandler::buildRouteDistribution(const CommonXMLStructure::SumoBaseObject* /*sumoBaseObject*/, const std::string& id) {
+GNERouteHandler::buildRouteDistribution(CommonXMLStructure::SumoBaseObject* sumoBaseObject, const std::string& distributionID) {
+    const auto parent = sumoBaseObject == nullptr ? nullptr : sumoBaseObject->getParentSumoBaseObject();
+    const bool embedded = parent != nullptr && (parent->getTag() == SUMO_TAG_VEHICLE || parent->getTag() == SUMO_TAG_FLOW);
+    const std::string id = embedded ? myNet->getAttributeCarriers()->generateDemandElementID(SUMO_TAG_ROUTE_DISTRIBUTION)
+                           : distributionID;
     // check conditions
     const auto element = retrieveDemandElement(NamespaceIDs::routes, id);
     if (!checkElement(SUMO_TAG_ROUTE_DISTRIBUTION, element)) {
@@ -291,6 +307,13 @@ GNERouteHandler::buildRouteDistribution(const CommonXMLStructure::SumoBaseObject
         } else {
             myNet->getAttributeCarriers()->insertDemandElement(routeDistribution);
             routeDistribution->incRef("buildRouteDistribution");
+        }
+        if (embedded) {
+            sumoBaseObject->addStringAttribute(SUMO_ATTR_ID, id);
+            auto vehicleParameters = parent->getVehicleParameter();
+            vehicleParameters.routeid = id;
+            vehicleParameters.parametersSet |= VEHPARS_ROUTE_SET;
+            parent->setVehicleParameter(&vehicleParameters);
         }
         return true;
     }
@@ -313,7 +336,8 @@ GNERouteHandler::buildVehicleOverRoute(const CommonXMLStructure::SumoBaseObject*
             return writeErrorInvalidParent(SUMO_TAG_VEHICLE, vehicleParameters.id, {SUMO_TAG_VTYPE, SUMO_TAG_VTYPE_DISTRIBUTION}, vehicleParameters.vtypeid);
         } else if (route == nullptr) {
             return writeErrorInvalidParent(SUMO_TAG_VEHICLE, vehicleParameters.id, {SUMO_TAG_ROUTE, SUMO_TAG_ROUTE_DISTRIBUTION}, vehicleParameters.routeid);
-        } else if (vehicleParameters.wasSet(VEHPARS_DEPARTLANE_SET) && (vehicleParameters.departLaneProcedure == DepartLaneDefinition::GIVEN) && ((int)route->getParentEdges().front()->getChildLanes().size() < vehicleParameters.departLane)) {
+        } else if (vehicleParameters.wasSet(VEHPARS_DEPARTLANE_SET) && (vehicleParameters.departLaneProcedure == DepartLaneDefinition::GIVEN)
+                   && !route->getParentEdges().empty() && ((int)route->getParentEdges().front()->getChildLanes().size() < vehicleParameters.departLane)) {
             return writeError(TLF("Invalid % used in % '%'. % is greater than number of lanes", toString(SUMO_ATTR_DEPARTLANE), toString(vehicleParameters.tag), vehicleParameters.id, toString(vehicleParameters.departLane)));
         } else if (vehicleParameters.wasSet(VEHPARS_DEPARTSPEED_SET) && (vehicleParameters.departSpeedProcedure == DepartSpeedDefinition::GIVEN) && (type->getAttributeDouble(SUMO_ATTR_MAXSPEED) < vehicleParameters.departSpeed)) {
             return writeError(TLF("Invalid % used in % '%'. % is greater than type %", toString(SUMO_ATTR_DEPARTSPEED), toString(vehicleParameters.tag), vehicleParameters.id, toString(vehicleParameters.departSpeed), toString(SUMO_ATTR_MAXSPEED)));
@@ -408,7 +432,8 @@ GNERouteHandler::buildFlowOverRoute(const CommonXMLStructure::SumoBaseObject* /*
             return writeErrorInvalidParent(SUMO_TAG_VEHICLE, vehicleParameters.id, {SUMO_TAG_VTYPE, SUMO_TAG_VTYPE_DISTRIBUTION}, vehicleParameters.vtypeid);
         } else if (route == nullptr) {
             return writeErrorInvalidParent(SUMO_TAG_VEHICLE, vehicleParameters.id, {SUMO_TAG_ROUTE, SUMO_TAG_ROUTE_DISTRIBUTION}, vehicleParameters.routeid);
-        } else if (vehicleParameters.wasSet(VEHPARS_DEPARTLANE_SET) && (vehicleParameters.departLaneProcedure == DepartLaneDefinition::GIVEN) && ((int)route->getParentEdges().front()->getChildLanes().size() < vehicleParameters.departLane)) {
+        } else if (vehicleParameters.wasSet(VEHPARS_DEPARTLANE_SET) && (vehicleParameters.departLaneProcedure == DepartLaneDefinition::GIVEN)
+                   && !route->getParentEdges().empty() && ((int)route->getParentEdges().front()->getChildLanes().size() < vehicleParameters.departLane)) {
             return writeError(TLF("Invalid % used in % '%'. % is greater than number of lanes", toString(SUMO_ATTR_DEPARTLANE), toString(vehicleParameters.tag), vehicleParameters.id, toString(vehicleParameters.departLane)));
         } else if (vehicleParameters.wasSet(VEHPARS_DEPARTSPEED_SET) && (vehicleParameters.departSpeedProcedure == DepartSpeedDefinition::GIVEN) && (type->getAttributeDouble(SUMO_ATTR_MAXSPEED) < vehicleParameters.departSpeed)) {
             return writeError(TLF("Invalid % used in % '%'. % is greater than type %", toString(SUMO_ATTR_DEPARTSPEED), toString(vehicleParameters.tag), vehicleParameters.id, toString(vehicleParameters.departSpeed), toString(SUMO_ATTR_MAXSPEED)));
