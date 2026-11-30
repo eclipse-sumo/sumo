@@ -33,7 +33,7 @@ endif ()
 set(SUMO_CPACK_VERSION "0.0.0")
 if (Python_EXECUTABLE)
     execute_process(
-        COMMAND ${Python_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/build_config/version.py --pep440 -
+        COMMAND ${SUMO_BUILD_PYTHON} ${CMAKE_SOURCE_DIR}/tools/build_config/version.py --pep440 -
         OUTPUT_VARIABLE _version_pep440
         OUTPUT_STRIP_TRAILING_WHITESPACE
         RESULT_VARIABLE _version_pep440_res)
