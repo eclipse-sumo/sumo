@@ -173,14 +173,19 @@ Helper::handleSubscriptions(const SUMOTime t) {
     for (auto& wrapper : myWrapper) {
         wrapper.second->clear();
     }
-    myLastContextSubscription = removeSubscriptionsIf(mySubscriptions, myLastContextSubscription, [t](const libsumo::Subscription& s) {
+    for (std::vector<libsumo::Subscription>::iterator i = mySubscriptions.begin(); i != mySubscriptions.end();) {
+        const libsumo::Subscription& s = *i;
         const bool isArrivedVehicle = (s.commandId == CMD_SUBSCRIBE_VEHICLE_VARIABLE || s.commandId == CMD_SUBSCRIBE_VEHICLE_CONTEXT)
                                       && (MSNet::getInstance()->getVehicleControl().getVehicle(s.id) == nullptr
                                           || find(getVehicleStateChanges(MSNet::VehicleState::ARRIVED).begin(), getVehicleStateChanges(MSNet::VehicleState::ARRIVED).end(), s.id) != getVehicleStateChanges(MSNet::VehicleState::ARRIVED).end());
         const bool isArrivedPerson = (s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_CONTEXT)
                                      && MSNet::getInstance()->getPersonControl().get(s.id) == nullptr;
-        return s.endTime < t || isArrivedVehicle || isArrivedPerson;
-    });
+        if (s.endTime < t || isArrivedVehicle || isArrivedPerson) {
+            i = eraseSubscription(mySubscriptions, i, myLastContextSubscription);
+            continue;
+        }
+        ++i;
+    }
     for (const libsumo::Subscription& s : mySubscriptions) {
         if (s.beginTime <= t) {
             handleSingleSubscription(s);
