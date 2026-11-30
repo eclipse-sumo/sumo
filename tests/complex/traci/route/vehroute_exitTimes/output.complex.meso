@@ -1,3 +1,6 @@
+exit times disabled
+on WC: ''
+exit times enabled
 on WC: ''
 caught unsupported vehroute param
 exitTimes: 45.00
