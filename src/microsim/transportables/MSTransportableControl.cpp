@@ -29,6 +29,7 @@
 #include <utils/options/OptionsCont.h>
 #include <microsim/transportables/MSPerson.h>
 #include <microsim/transportables/MSStageDriving.h>
+#include <microsim/transportables/MSStageTrip.h>
 #include <microsim/transportables/MSPModel_NonInteracting.h>
 #ifdef HAVE_JUPEDSIM_GRPC
 #include <microsim/transportables/MSPModel_JuPedSim.h>
@@ -40,11 +41,18 @@
 #include <microsim/transportables/MSTransportableControl.h>
 #include <microsim/devices/MSDevice_Vehroutes.h>
 #include <microsim/devices/MSDevice_Taxi.h>
+#include <microsim/devices/MSRoutingEngine.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSVehicle.h>
 #include <microsim/MSStoppingPlace.h>
 
+
+#ifndef THREAD_POOL
+#ifdef HAVE_FOX
+static FXMutex pendingRoutingMutex;
+#endif
+#endif
 
 // ===========================================================================
 // method definitions
@@ -152,6 +160,17 @@ MSTransportableControl::get(const std::string& id) const {
 
 void
 MSTransportableControl::erase(MSTransportable* transportable) {
+#ifndef THREAD_POOL
+#ifdef HAVE_FOX
+    if (MSGlobals::gNumThreads > 1) {
+        FXMutexLock lock(pendingRoutingMutex);
+        myPendingRouting.erase(std::remove_if(myPendingRouting.begin(), myPendingRouting.end(),
+        [transportable](const PendingRouting& pending) {
+            return pending.transportable == transportable;
+        }), myPendingRouting.end());
+    }
+#endif
+#endif
     const OptionsCont& oc = OptionsCont::getOptions();
     if (oc.isSet("personinfo-output")) {
         transportable->tripInfoOutput(OptionsCont::getDeviceByOption("personinfo-output"));
@@ -272,19 +291,65 @@ MSTransportableControl::checkWaiting(MSNet* net, const SUMOTime time) {
 #ifndef THREAD_POOL
 #ifdef HAVE_FOX
 void
-MSTransportableControl::addPendingRouting(MSTransportable* transportable) {
-    myPendingRouting.push_back(transportable);
+MSTransportableControl::addPendingRouting(MSTransportable* transportable, MSStageTrip* stage) {
+    FXMutexLock lock(pendingRoutingMutex);
+    myPendingRouting.push_back({transportable, stage});
 }
 
 
 void
 MSTransportableControl::processPendingRouting(MSNet* net, const SUMOTime time) {
-    for (MSTransportable* t : myPendingRouting) {
-        if (!t->proceed(net, time)) {
-            erase(t);
+    while (!myPendingRouting.empty()) {
+        std::vector<PendingRouting> pending;
+        pending.swap(myPendingRouting);
+        pending.erase(std::remove_if(pending.begin(), pending.end(), [](const PendingRouting& request) {
+            return request.transportable->getNumRemainingStages() == 0
+                   || request.transportable->getCurrentStage() != request.stage;
+        }), pending.end());
+        if (pending.empty()) {
+            break;
+        }
+        if (MSGlobals::gNumSimThreads > 1) {
+            // Several vehicle movement workers can have queued these trips.
+            std::sort(pending.begin(), pending.end(), [](const PendingRouting& a, const PendingRouting& b) {
+                return a.transportable->getNumericalID() < b.transportable->getNumericalID();
+            });
+        }
+        // Randomized route costs draw from the simulation RNG.
+        // Route those trips in order in setArrived, after the existing worker barrier.
+        if (OptionsCont::getOptions().getFloat("weights.random-factor") <= 1.) {
+            MSRoutingEngine::getIntermodalRouterTT(0);
+            const auto cancelPrepared = [&pending]() {
+                for (const PendingRouting& request : pending) {
+                    request.stage->cancelRouting();
+                }
+            };
+            // Vehicle creation can fail. Finish all preparations before starting workers.
+            try {
+                for (const PendingRouting& request : pending) {
+                    request.stage->prepareRouting(net, request.transportable);
+                }
+            } catch (...) {
+                cancelPrepared();
+                myPendingRouting.insert(myPendingRouting.begin(), pending.begin(), pending.end());
+                throw;
+            }
+            for (const PendingRouting& request : pending) {
+                request.stage->scheduleRouting(net, request.transportable);
+            }
+            try {
+                MSRoutingEngine::waitForAll();
+            } catch (...) {
+                cancelPrepared();
+                throw;
+            }
+        }
+        for (const PendingRouting& request : pending) {
+            if (!request.transportable->proceed(net, time)) {
+                erase(request.transportable);
+            }
         }
     }
-    myPendingRouting.clear();
 }
 #endif
 #endif
@@ -506,6 +571,11 @@ MSTransportableControl::clearState() {
     myWaiting4Vehicle.clear();
     myWaiting4Departure.clear();
     myWaitingUntil.clear();
+#ifndef THREAD_POOL
+#ifdef HAVE_FOX
+    myPendingRouting.clear();
+#endif
+#endif
     myLoadedNumber = 0;
     myDiscardedNumber = 0;
     myRunningNumber = 0;

@@ -30,7 +30,6 @@
 #include <utils/router/IntermodalRouter.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSEdgeControl.h>
-#include <microsim/devices/MSRoutingEngine.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSStoppingPlace.h>
@@ -45,14 +44,30 @@
 #include <microsim/transportables/MSStageTrip.h>
 
 
-// ===========================================================================
-// static members
-// ===========================================================================
-#ifndef THREAD_POOL
-#ifdef HAVE_FOX
-FXMutex MSStageTrip::myVehCtrlMutex;
-#endif
-#endif
+struct MSStageTrip::RoutingQuery {
+    RoutingQuery(MSVehicleControl& vehicleControl, const MSEdge* origin, const MSEdge* destination,
+                 MSStage* previous, SUMOTime time) :
+        vehicleControl(vehicleControl), origin(origin), destination(destination), previous(previous), time(time) {}
+
+    ~RoutingQuery() {
+        for (SUMOVehicle* vehicle : vehicles) {
+            if (vehicle != nullptr) {
+                vehicleControl.deleteVehicle(vehicle, true);
+                vehicleControl.discountRoutingVehicle();
+            }
+        }
+    }
+
+    MSVehicleControl& vehicleControl;
+    const MSEdge* const origin;
+    const MSEdge* const destination;
+    MSStage* const previous;
+    const SUMOTime time;
+    std::vector<SUMOVehicle*> vehicles;
+    std::vector<MSTransportableRouter::TripItem> route;
+    std::size_t selected = 0;
+    double cost = std::numeric_limits<double>::max();
+};
 
 
 // ===========================================================================
@@ -120,11 +135,17 @@ MSStageTrip::getEdgePos(SUMOTime /* now */) const {
 }
 
 
-std::vector<SUMOVehicle*>
-MSStageTrip::getVehicles(MSVehicleControl& vehControl, MSTransportable* transportable, const MSEdge* origin) {
-    std::vector<SUMOVehicleParameter*> pars;
+void
+MSStageTrip::prepareRouting(MSVehicleControl& vehControl, MSTransportable* transportable, MSStage* previous,
+                            const MSEdge* origin, const MSEdge* destination, SUMOTime time) {
+    if (origin->isTazConnector() && origin->getSuccessors().empty()) {
+        // The previous stage ended at a TAZ sink edge.
+        origin = transportable->getNextStage(-1)->getDestination();
+    }
+    myRouting = std::make_unique<RoutingQuery>(vehControl, origin, destination, previous, time);
+    std::vector<std::unique_ptr<SUMOVehicleParameter>> pars;
     for (StringTokenizer st(myVTypes); st.hasNext();) {
-        pars.push_back(new SUMOVehicleParameter());
+        pars.push_back(std::make_unique<SUMOVehicleParameter>());
         pars.back()->vtypeid = st.next();
         pars.back()->parametersSet |= VEHPARS_VTYPE_SET;
         pars.back()->departProcedure = DepartDefinition::TRIGGERED;
@@ -132,28 +153,32 @@ MSStageTrip::getVehicles(MSVehicleControl& vehControl, MSTransportable* transpor
     }
     if (pars.empty()) {
         if ((myModeSet & SVC_PASSENGER) != 0) {
-            pars.push_back(new SUMOVehicleParameter());
+            pars.push_back(std::make_unique<SUMOVehicleParameter>());
             pars.back()->id = transportable->getID() + "_0";
             pars.back()->departProcedure = DepartDefinition::TRIGGERED;
         }
         if ((myModeSet & SVC_TAXI) != 0) {
             for (const auto& item : MSDevice_Taxi::getTaxiTypes()) {
-                pars.push_back(new SUMOVehicleParameter());
+                pars.push_back(std::make_unique<SUMOVehicleParameter>());
                 pars.back()->vtypeid = item.second;
                 pars.back()->id = transportable->getID() + "_taxi_" + item.second;
                 pars.back()->line = "taxi";
             }
         }
         if ((myModeSet & SVC_BICYCLE) != 0) {
-            pars.push_back(new SUMOVehicleParameter());
+            pars.push_back(std::make_unique<SUMOVehicleParameter>());
             pars.back()->vtypeid = DEFAULT_BIKETYPE_ID;
             pars.back()->id = transportable->getID() + "_b0";
             pars.back()->departProcedure = DepartDefinition::TRIGGERED;
         }
     }
+    if (pars.empty()) {
+        myRouting->vehicles.push_back(nullptr);
+        return;
+    }
     ConstMSRoutePtr const routeDummy = std::make_shared<MSRoute>(transportable->getID() + "_0", ConstMSEdgeVector({ origin }), false, nullptr, StopParVector());
-    std::vector<SUMOVehicle*> result;
-    for (SUMOVehicleParameter* vehPar : pars) {
+    myRouting->vehicles.reserve(pars.size());
+    for (auto& vehPar : pars) {
         const bool isTaxi = vehPar->line == "taxi" && (myModeSet & SVC_TAXI) != 0;
         if (myDepartPos != 0) {
             vehPar->departPosProcedure = DepartPosDefinition::GIVEN;
@@ -168,77 +193,54 @@ MSStageTrip::getVehicles(MSVehicleControl& vehControl, MSTransportable* transpor
         MSVehicleType* type = vehControl.getVType(vehPar->vtypeid);
         if (type->getVehicleClass() != SVC_IGNORING && (origin->getPermissions() & type->getVehicleClass()) == 0 && !isTaxi) {
             WRITE_WARNINGF(TL("Ignoring vehicle type '%' when routing person '%' because it is not allowed on the start edge."), type->getID(), transportable->getID());
-            delete vehPar;
         } else {
-            result.push_back(vehControl.buildVehicle(vehPar, routeDummy, type, !MSGlobals::gCheckRoutes));
+            myRouting->vehicles.push_back(vehControl.buildVehicle(vehPar.release(), routeDummy, type, !MSGlobals::gCheckRoutes));
         }
     }
-    if (result.empty()) {
-        // walking only but may use access infrastructure
-        result.push_back(nullptr);
+    if (myRouting->vehicles.empty()) {
+        // Walking only, but the route may use access infrastructure.
+        myRouting->vehicles.push_back(nullptr);
     }
-    return result;
 }
 
 
-const std::string
-MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTransportable* const transportable,
-                     MSStage* previous, const MSEdge* origin, const MSEdge* destination, std::vector<MSStage*>& stages) {
-    if (origin->isTazConnector() && origin->getSuccessors().size() == 0) {
-        // previous stage ended at a taz sink-edge
-        origin = transportable->getNextStage(-1)->getDestination();
+void
+MSStageTrip::computeRoute(MSTransportableRouter& router, const MSTransportable* transportable) {
+    RoutingQuery& query = *myRouting;
+    double departPos = query.previous->getArrivalPos();
+    const MSStoppingPlace* const prevStop = query.previous->getDestinationStop();
+    if (MSGlobals::gUseMesoSim && prevStop != nullptr) {
+        departPos = (prevStop->getBeginLanePosition() + prevStop->getEndLanePosition()) / 2.;
     }
-    MSVehicleControl& vehControl = MSNet::getInstance()->getVehicleControl();
-    double minCost = std::numeric_limits<double>::max();
-    std::vector<MSTransportableRouter::TripItem> minResult;
-    SUMOVehicle* minVehicle = nullptr;
-    // pre-collect candidate vehicles under lock (buildVehicle touches shared counters)
-#ifndef THREAD_POOL
-#ifdef HAVE_FOX
-    myVehCtrlMutex.lock();
-#endif
-#endif
-    std::vector<SUMOVehicle*> vehicles = getVehicles(vehControl, transportable, origin);
-#ifndef THREAD_POOL
-#ifdef HAVE_FOX
-    myVehCtrlMutex.unlock();
-#endif
-#endif
-    for (SUMOVehicle* vehicle : vehicles) {
+    for (std::size_t i = 0; i < query.vehicles.size(); ++i) {
         std::vector<MSTransportableRouter::TripItem> result;
-        double departPos = previous->getArrivalPos();
-        MSStoppingPlace* const prevStop = previous->getDestinationStop();
-        if (MSGlobals::gUseMesoSim && prevStop != nullptr) {
-            departPos = (prevStop->getBeginLanePosition() + prevStop->getEndLanePosition()) / 2.;
-        }
-        if (router.compute(origin, destination, departPos, prevStop == nullptr ? "" : prevStop->getID(),
+        if (router.compute(query.origin, query.destination, departPos, prevStop == nullptr ? "" : prevStop->getID(),
                            myArrivalPos, myDestinationStop == nullptr ? "" : myDestinationStop->getID(),
-                           transportable->getMaxSpeed() * myWalkFactor, vehicle, transportable->getVTypeParameter(), myModeSet, time, result)) {
+                           transportable->getMaxSpeed() * myWalkFactor, query.vehicles[i],
+                           transportable->getVTypeParameter(), myModeSet, query.time, result)) {
             double totalCost = 0;
             for (const MSTransportableRouter::TripItem& item : result) {
                 totalCost += item.cost;
             }
-            if (totalCost < minCost) {
-                minCost = totalCost;
-                minResult.swap(result);
-                std::swap(minVehicle, vehicle);
+            if (totalCost < query.cost) {
+                query.cost = totalCost;
+                query.route.swap(result);
+                query.selected = i;
             }
         }
-        if (vehicle != nullptr) {
-#ifndef THREAD_POOL
-#ifdef HAVE_FOX
-            myVehCtrlMutex.lock();
-#endif
-#endif
-            vehControl.deleteVehicle(vehicle, true);
-            vehControl.discountRoutingVehicle();
-#ifndef THREAD_POOL
-#ifdef HAVE_FOX
-            myVehCtrlMutex.unlock();
-#endif
-#endif
-        }
     }
+}
+
+
+const std::string
+MSStageTrip::applyRoute(MSTransportable* transportable, std::vector<MSStage*>& stages) {
+    const std::unique_ptr<RoutingQuery> query = std::move(myRouting);
+    const MSEdge* const origin = query->origin;
+    const MSEdge* const destination = query->destination;
+    MSStage* previous = query->previous;
+    const double minCost = query->cost;
+    auto& minResult = query->route;
+    SUMOVehicle* const minVehicle = query->vehicles[query->selected];
     if (minCost != std::numeric_limits<double>::max()) {
         const bool isTaxi = minVehicle != nullptr && (myModeSet & SVC_TAXI) != 0 && minVehicle->getParameter().line == "taxi";
         bool carUsed = false;
@@ -312,8 +314,6 @@ MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTrans
                     minVehicle->replaceRouteEdges(it->edges, -1, 0, "person:" + transportable->getID(), true);
                     minVehicle->setArrivalPos(localArrivalPos);
                     const_cast<SUMOVehicleParameter&>(minVehicle->getParameter()).arrivalPos = localArrivalPos;
-                    // defer addVehicle to main thread (called from setArrived after parallel routing completes)
-                    myVehicleToAdd = minVehicle;
                     carUsed = true;
                 } else {
                     const std::string line = OptionsCont::getOptions().getBool("persontrip.ride-public-line") ? it->line : LINE_ANY;
@@ -330,19 +330,9 @@ MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTrans
             stages.back()->markSet(VEHPARS_ARRIVALPOS_SET);
         }
         setCosts(minCost);
-        if (minVehicle != nullptr && (isTaxi || !carUsed)) {
-#ifndef THREAD_POOL
-#ifdef HAVE_FOX
-            myVehCtrlMutex.lock();
-#endif
-#endif
-            vehControl.deleteVehicle(minVehicle, true);
-            vehControl.discountRoutingVehicle();
-#ifndef THREAD_POOL
-#ifdef HAVE_FOX
-            myVehCtrlMutex.unlock();
-#endif
-#endif
+        if (carUsed) {
+            myVehicleToAdd = minVehicle;
+            query->vehicles[query->selected] = nullptr;
         }
     } else {
         // append stage so the GUI won't crash due to inconsistent state
@@ -369,24 +359,34 @@ MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTrans
 
 
 const std::string
+MSStageTrip::reroute(SUMOTime time, MSTransportableRouter& router, MSTransportable* transportable,
+                     MSStage* previous, const MSEdge* origin, const MSEdge* destination, std::vector<MSStage*>& stages) {
+    prepareRouting(MSNet::getInstance()->getVehicleControl(), transportable, previous, origin, destination, time);
+    computeRoute(router, transportable);
+    return applyRoute(transportable, stages);
+}
+
+
+const std::string
 MSStageTrip::setArrived(MSNet* net, MSTransportable* transportable, SUMOTime now, const bool vehicleArrived) {
     MSStage::setArrived(net, transportable, now, vehicleArrived);
     std::vector<MSStage*> stages;
     std::string result;
-    if (!myComputedStages.empty()) {
-        // routing was done in proceed() (serial or parallel)
-        stages.swap(myComputedStages);
-        result = myRoutingError;
-        myRoutingError = "";
-    } else {
-        // TRIP is at index 0 with no preceding stage, so proceed() was never called
-        myDepartPos = transportable->getParameter().departPos;
-        if (transportable->getParameter().departPosProcedure == DepartPosDefinition::RANDOM) {
-            // TODO we should probably use the rng of the lane here
+    if (myPreviousStage == nullptr) {
+        // A trip at index 0 has no preceding stage.
+        const SUMOVehicleParameter& params = transportable->getParameter();
+        myDepartPos = params.departPos;
+        if (params.departPosProcedure == DepartPosDefinition::RANDOM) {
             myDepartPos = RandHelper::rand(myOrigin->getLength());
         }
-        MSStageWaiting start(myOrigin, myOriginStop, -1, transportable->getParameter().depart, myDepartPos, "start", true);
-        result = reroute(transportable->getParameter().depart, net->getIntermodalRouter(0), transportable, &start, myOrigin, myDestination, stages);
+        MSStageWaiting start(myOrigin, myOriginStop, -1, params.depart, myDepartPos, "start", true);
+        result = reroute(params.depart, net->getIntermodalRouter(0), transportable, &start, myOrigin, myDestination, stages);
+    } else {
+        if (myRouting == nullptr) {
+            result = reroute(myRoutingTime, net->getIntermodalRouter(0), transportable, myPreviousStage, myOrigin, myDestination, stages);
+        } else {
+            result = applyRoute(transportable, stages);
+        }
     }
     if (myVehicleToAdd != nullptr) {
         net->getVehicleControl().addVehicle(myVehicleToAdd->getID(), myVehicleToAdd);
@@ -403,18 +403,17 @@ MSStageTrip::setArrived(MSNet* net, MSTransportable* transportable, SUMOTime now
 bool
 MSStageTrip::proceed(MSNet* net, MSTransportable* transportable, SUMOTime now, MSStage* previous) {
     myDepartPos = previous->getArrivalPos();
+    myPreviousStage = previous;
+    myRoutingTime = now;
 #ifndef THREAD_POOL
 #ifdef HAVE_FOX
-    MFXWorkerThread::Pool& threadPool = MSNet::getInstance()->getEdgeControl().getThreadPool();
-    if (threadPool.size() > 0) {
-        MSRoutingEngine::getIntermodalRouterTT(transportable->getRNGIndex());
-        threadPool.add(new TripRoutingTask(*this, transportable, now, previous));
-        net->getPersonControl().addPendingRouting(transportable);
+    if (net->getEdgeControl().getThreadPool().size() > 0) {
+        MSTransportableControl& control = transportable->isPerson() ? net->getPersonControl() : net->getContainerControl();
+        control.addPendingRouting(transportable, this);
         return true;
     }
 #endif
 #endif
-    myRoutingError = reroute(now, net->getIntermodalRouter(0), transportable, previous, myOrigin, myDestination, myComputedStages);
     return transportable->proceed(net, now);
 }
 
@@ -496,9 +495,27 @@ MSStageTrip::routeOutput(const bool /*isPerson*/, OutputDevice& os, const bool /
 #ifndef THREAD_POOL
 #ifdef HAVE_FOX
 void
+MSStageTrip::prepareRouting(MSNet* net, MSTransportable* transportable) {
+    prepareRouting(net->getVehicleControl(), transportable, myPreviousStage, myOrigin, myDestination, myRoutingTime);
+}
+
+
+void
+MSStageTrip::scheduleRouting(MSNet* net, MSTransportable* transportable) {
+    net->getEdgeControl().getThreadPool().add(new TripRoutingTask(*this, transportable));
+}
+
+
+void
+MSStageTrip::cancelRouting() {
+    myRouting.reset();
+}
+
+
+void
 MSStageTrip::TripRoutingTask::run(MFXWorkerThread* context) {
     MSTransportableRouter& router = static_cast<MSEdgeControl::WorkerThread*>(context)->getIntermodalRouter();
-    myStage.myRoutingError = myStage.reroute(myTime, router, myTransportable, myPrevious, myStage.myOrigin, myStage.myDestination, myStage.myComputedStages);
+    myStage.computeRoute(router, myTransportable);
 }
 #endif
 #endif

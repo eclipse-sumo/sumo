@@ -21,6 +21,8 @@
 #pragma once
 #include <config.h>
 
+#include <memory>
+
 #include <microsim/transportables/MSStage.h>
 #ifndef THREAD_POOL
 #ifdef HAVE_FOX
@@ -37,6 +39,7 @@ class MSEdge;
 class MSLane;
 class MSNet;
 class MSStoppingPlace;
+class MSVehicleControl;
 class OutputDevice;
 
 /**
@@ -84,9 +87,7 @@ public:
 
     std::string getStageSummary(const bool isPerson) const;
 
-    std::vector<SUMOVehicle*> getVehicles(MSVehicleControl& vehControl, MSTransportable* transportable, const MSEdge* origin);
-
-    const std::string reroute(const SUMOTime time, MSTransportableRouter& router, MSTransportable* const transportable,
+    const std::string reroute(SUMOTime time, MSTransportableRouter& router, MSTransportable* transportable,
                               MSStage* previous, const MSEdge* origin, const MSEdge* destination, std::vector<MSStage*>& stages);
 
     /// logs end of the step
@@ -164,13 +165,16 @@ private:
     /// @brief whether an arrivalPos was in the input
     const bool myHaveArrivalPos;
 
-    /// @brief stages pre-computed in proceed() (serial) or by TripRoutingTask (parallel)
-    std::vector<MSStage*> myComputedStages;
+    // Routing is prepared on the simulation thread before using a worker.
+    struct RoutingQuery;
+    void prepareRouting(MSVehicleControl& vehControl, MSTransportable* transportable, MSStage* previous,
+                        const MSEdge* origin, const MSEdge* destination, SUMOTime time);
+    void computeRoute(MSTransportableRouter& router, const MSTransportable* transportable);
+    const std::string applyRoute(MSTransportable* transportable, std::vector<MSStage*>& stages);
 
-    /// @brief routing error stored alongside myComputedStages
-    std::string myRoutingError;
-
-    /// @brief personal vehicle to add to simulation after parallel routing completes
+    MSStage* myPreviousStage = nullptr;
+    SUMOTime myRoutingTime = 0;
+    std::unique_ptr<RoutingQuery> myRouting;
     SUMOVehicle* myVehicleToAdd = nullptr;
 
 private:
@@ -182,23 +186,29 @@ private:
 
 #ifndef THREAD_POOL
 #ifdef HAVE_FOX
-    static FXMutex myVehCtrlMutex;
-
 public:
+    /// @brief Prepare the candidate vehicles on the simulation thread.
+    void prepareRouting(MSNet* net, MSTransportable* transportable);
+
+    /// @brief Submit this prepared query to a routing worker.
+    void scheduleRouting(MSNet* net, MSTransportable* transportable);
+
+    /// @brief Release candidate vehicles after a failed batch.
+    void cancelRouting();
+
+private:
     /**
      * @class TripRoutingTask
      * @brief Computes the intermodal route for a transportable in a worker thread
      */
     class TripRoutingTask : public MFXWorkerThread::Task {
     public:
-        TripRoutingTask(MSStageTrip& stage, MSTransportable* transportable, SUMOTime time, MSStage* previous)
-            : myStage(stage), myTransportable(transportable), myTime(time), myPrevious(previous) {}
+        TripRoutingTask(MSStageTrip& stage, const MSTransportable* transportable)
+            : myStage(stage), myTransportable(transportable) {}
         void run(MFXWorkerThread* context);
     private:
         MSStageTrip& myStage;
-        MSTransportable* const myTransportable;
-        const SUMOTime myTime;
-        MSStage* const myPrevious;
+        const MSTransportable* const myTransportable;
         TripRoutingTask& operator=(const TripRoutingTask&) = delete;
     };
 #endif
