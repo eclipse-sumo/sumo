@@ -294,34 +294,22 @@ GUIMEVehicle::getExaggeration(const GUIVisualizationSettings& s) const {
 
 Boundary
 GUIMEVehicle::getCenteringBoundary() const {
-    // getPosition returns the start of the first lane, so we do not use it here
-    getEdge()->lock();
-    const double curTime = SIMTIME;
-    double vehiclePosition = 0.;
     const MESegment* const segment = getSegment();
-    const int queIdx = getQueIndex();
-    if (segment != nullptr && queIdx != MESegment::PARKING_QUEUE) {
-        vehiclePosition = segment->getLength();
-        const std::vector<MEVehicle*>& queue = segment->getQueue(queIdx);
-        for (auto it = queue.rbegin(); it != queue.rend(); ++it) {
-            const MEVehicle* const v = *it;
-            const double intendedLeave = MIN2(v->getEventTimeSeconds(), v->getBlockTimeSeconds());
-            const double entry = v->getLastEntryTimeSeconds();
-            const double offset = segment->getLength() * (curTime - entry) / (intendedLeave - entry);
-            if (offset < vehiclePosition) {
-                vehiclePosition = offset;
-            }
-            if (v == this) {
-                break;
-            }
-            vehiclePosition -= v->getVehicleType().getLengthWithGap();
-        }
-    }
+    const bool onSegment = !MESegment::isInvalid(segment);
+    const MSEdge& edge = onSegment ? segment->getEdge() : *getEdge();
+    edge.lock();
     Boundary b;
-    const MSLane* const lane = getEdge()->getLanes()[queIdx == MESegment::PARKING_QUEUE ? 0 : queIdx];
-    b.add(lane->geometryPositionAtOffset(getPositionOnLane() + vehiclePosition));
-    b.grow(getVehicleType().getLength());
-    getEdge()->unlock();
+    const int queueIndex = getQueIndex();
+    const int laneIndex = MAX2(0, queueIndex);
+    // The simulation can move this vehicle while the edge lock is being acquired.
+    if (getSegment() == segment && laneIndex < edge.getNumLanes()) {
+        const MSLane* const lane = edge.getLanes()[laneIndex];
+        const double pos = onSegment ? getPositionOnLane() : 0.;
+        const double lateralOffset = onSegment && queueIndex != MESegment::PARKING_QUEUE ? getMesoPositionOverlap() * 0.5 : 0.;
+        b.add(lane->geometryPositionAtOffset(pos, lateralOffset));
+        b.grow(getVehicleType().getLength());
+    }
+    edge.unlock();
     return b;
 }
 
