@@ -60,16 +60,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":crossing_w1_0" index="0" allow="pedestrian" speed="2.780000" length="2.725374" width="4.000000" shape="28.000000,36.800000 32.000000,36.800000 32.000000,35.600000 28.000000,35.600000 28.000000,36.800000"/>
     </edge>
     <edge id=":east_w0" function="walkingarea">
-        <lane id=":east_w0_0" index="0" allow="pedestrian" speed="2.780000" length="9.100000" width="2.400000" shape="60.000000,35.600000 60.000000,46.500000 62.400000,46.500000 62.400000,35.600000"/>
+        <lane id=":east_w0_0" index="0" allow="pedestrian" speed="2.780000" length="12.913628" width="2.400000" shape="60.000000,35.600000 60.000000,46.500000 62.400000,46.500000 62.400000,35.600000"/>
     </edge>
     <edge id=":end_w0" function="walkingarea">
-        <lane id=":end_w0_0" index="0" allow="pedestrian" speed="2.780000" length="9.100000" width="3.500000" customShape="1" shape="30.000000,-4.400000 30.000000,6.500000 33.500000,6.500000 33.500000,-4.400000"/>
+        <lane id=":end_w0_0" index="0" allow="pedestrian" speed="2.780000" length="12.913628" width="3.500000" customShape="1" shape="30.000000,-4.400000 30.000000,6.500000 33.500000,6.500000 33.500000,-4.400000"/>
     </edge>
     <edge id=":start_w0" function="walkingarea">
-        <lane id=":start_w0_0" index="0" allow="pedestrian" speed="2.780000" length="9.100000" width="2.400000" shape="0.000000,6.500000 0.000000,-4.400000 -2.400000,-4.400000 -2.400000,6.500000"/>
+        <lane id=":start_w0_0" index="0" allow="pedestrian" speed="2.780000" length="12.913628" width="2.400000" shape="0.000000,6.500000 0.000000,-4.400000 -2.400000,-4.400000 -2.400000,6.500000"/>
     </edge>
     <edge id=":west_w0" function="walkingarea">
-        <lane id=":west_w0_0" index="0" allow="pedestrian" speed="2.780000" length="9.100000" width="2.400000" shape="0.000000,46.500000 0.000000,35.600000 -2.400000,35.600000 -2.400000,46.500000"/>
+        <lane id=":west_w0_0" index="0" allow="pedestrian" speed="2.780000" length="12.913628" width="2.400000" shape="0.000000,46.500000 0.000000,35.600000 -2.400000,35.600000 -2.400000,46.500000"/>
     </edge>
 
     <edge id="approach" from="start" to="end" priority="-1">

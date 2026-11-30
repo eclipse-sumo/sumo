@@ -173,25 +173,25 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":E_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="400.00,198.40 401.20,199.20 401.60,200.00 401.20,200.80 400.00,201.60"/>
     </edge>
     <edge id=":E_w0" function="walkingarea">
-        <lane id=":E_w0_0" index="0" allow="pedestrian" speed="2.78" length="14.80" width="2.00" shape="400.00,191.60 400.00,208.40 402.00,208.40 402.00,191.60"/>
+        <lane id=":E_w0_0" index="0" allow="pedestrian" speed="2.78" length="18.45" width="2.00" shape="400.00,191.60 400.00,208.40 402.00,208.40 402.00,191.60"/>
     </edge>
     <edge id=":N_0" function="internal">
         <lane id=":N_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="201.60,400.00 200.80,401.20 200.00,401.60 199.20,401.20 198.40,400.00"/>
     </edge>
     <edge id=":N_w0" function="walkingarea">
-        <lane id=":N_w0_0" index="0" allow="pedestrian" speed="2.78" length="14.80" width="2.00" shape="208.40,400.00 191.60,400.00 191.60,402.00 208.40,402.00"/>
+        <lane id=":N_w0_0" index="0" allow="pedestrian" speed="2.78" length="18.45" width="2.00" shape="208.40,400.00 191.60,400.00 191.60,402.00 208.40,402.00"/>
     </edge>
     <edge id=":S_0" function="internal">
         <lane id=":S_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="198.40,0.00 199.20,-1.20 200.00,-1.60 200.80,-1.20 201.60,0.00"/>
     </edge>
     <edge id=":S_w0" function="walkingarea">
-        <lane id=":S_w0_0" index="0" allow="pedestrian" speed="2.78" length="14.80" width="2.00" shape="191.60,0.00 208.40,0.00 208.40,-2.00 191.60,-2.00"/>
+        <lane id=":S_w0_0" index="0" allow="pedestrian" speed="2.78" length="18.45" width="2.00" shape="191.60,0.00 208.40,0.00 208.40,-2.00 191.60,-2.00"/>
     </edge>
     <edge id=":W_0" function="internal">
         <lane id=":W_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="0.00,201.60 -1.20,200.80 -1.60,200.00 -1.20,199.20 0.00,198.40"/>
     </edge>
     <edge id=":W_w0" function="walkingarea">
-        <lane id=":W_w0_0" index="0" allow="pedestrian" speed="2.78" length="14.80" width="2.00" shape="0.00,208.40 0.00,191.60 -2.00,191.60 -2.00,208.40"/>
+        <lane id=":W_w0_0" index="0" allow="pedestrian" speed="2.78" length="18.45" width="2.00" shape="0.00,208.40 0.00,191.60 -2.00,191.60 -2.00,208.40"/>
     </edge>
 
     <edge id="CE" from="C" to="E" priority="-1">

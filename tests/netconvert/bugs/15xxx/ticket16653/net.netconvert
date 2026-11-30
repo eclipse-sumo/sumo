@@ -56,7 +56,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="0.00,0.00" convBoundary="-100.00,0.00,100.00,0.00" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!"/>
 
     <edge id=":J1_w0" function="walkingarea">
-        <lane id=":J1_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="-100.00,5.20 -100.00,-5.20 -102.00,-5.20 -102.00,5.20"/>
+        <lane id=":J1_w0_0" index="0" allow="pedestrian" speed="2.78" length="12.05" width="2.00" shape="-100.00,5.20 -100.00,-5.20 -102.00,-5.20 -102.00,5.20"/>
     </edge>
     <edge id=":J2_0" function="internal">
         <lane id=":J2_0_0" index="0" disallow="pedestrian" speed="13.89" length="4.00" shape="2.00,1.60 -2.00,1.60"/>
@@ -74,7 +74,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":J2_w1_0" index="0" allow="pedestrian" speed="2.78" length="2.82" width="4.00" shape="-2.00,-3.20 2.00,-3.20 2.00,-5.20 -2.00,-5.20 -2.00,-3.20"/>
     </edge>
     <edge id=":J3_w0" function="walkingarea">
-        <lane id=":J3_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="100.00,-5.20 100.00,5.20 102.00,5.20 102.00,-5.20"/>
+        <lane id=":J3_w0_0" index="0" allow="pedestrian" speed="2.78" length="12.05" width="2.00" shape="100.00,-5.20 100.00,5.20 102.00,5.20 102.00,-5.20"/>
     </edge>
 
     <edge id="-E0" from="J2" to="J1" priority="-1">

@@ -6,7 +6,7 @@
     <location netOffset="0.000000,0.000000" convBoundary="-56.180000,-3.820000,13.900000,-3.660000" origBoundary="-10000000000.000000,-10000000000.000000,10000000000.000000,10000000000.000000" projParameter="!"/>
 
     <edge id=":J0_w0" function="walkingarea">
-        <lane id=":J0_w0_0" index="0" allow="pedestrian" speed="2.780000" length="8.399999" width="2.000000" shape="-56.155751,1.539943 -56.204249,-8.859943 -58.204227,-8.850616 -58.155729,1.549270"/>
+        <lane id=":J0_w0_0" index="0" allow="pedestrian" speed="2.780000" length="12.048090" width="2.000000" shape="-56.155751,1.539943 -56.204249,-8.859943 -58.204227,-8.850616 -58.155729,1.549270"/>
     </edge>
     <edge id=":J1_0" function="internal">
         <lane id=":J1_0_0" index="0" disallow="pedestrian" speed="13.890000" length="3.991440" shape="-19.870544,-2.220000 -23.861973,-2.210693"/>
@@ -24,7 +24,7 @@
         <lane id=":J1_w1_0" index="0" allow="pedestrian" speed="2.780000" length="2.834340" width="4.000000" shape="-23.870544,-7.020000 -19.870544,-7.020000 -19.870544,-9.020000 -23.893684,-9.010619 -23.884358,-7.010641"/>
     </edge>
     <edge id=":J2_w0" function="walkingarea">
-        <lane id=":J2_w0_0" index="0" allow="pedestrian" speed="2.780000" length="8.400000" width="2.000000" shape="13.900000,-9.020000 13.900000,1.380000 15.900000,1.380000 15.900000,-9.020000"/>
+        <lane id=":J2_w0_0" index="0" allow="pedestrian" speed="2.780000" length="12.048091" width="2.000000" shape="13.900000,-9.020000 13.900000,1.380000 15.900000,1.380000 15.900000,-9.020000"/>
     </edge>
 
     <edge id="-E0" from="J1" to="J0" priority="-1">

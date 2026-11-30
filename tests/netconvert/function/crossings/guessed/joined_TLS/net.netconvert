@@ -126,7 +126,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":735963263_0_0" index="0" disallow="pedestrian rail_urban rail rail_electric" speed="3.65" length="4.67" shape="-0.76,44.79 -1.44,43.52 -1.41,42.62 -0.68,42.11 0.76,41.97"/>
     </edge>
     <edge id=":735963263_w0" function="walkingarea">
-        <lane id=":735963263_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="-2.46,47.96 2.46,38.80 0.70,37.85 -4.22,47.01"/>
+        <lane id=":735963263_w0_0" index="0" allow="pedestrian" speed="2.78" length="12.05" width="2.00" shape="-2.46,47.96 2.46,38.80 0.70,37.85 -4.22,47.01"/>
     </edge>
 
     <edge id="-194962398#2" from="29215077" to="735963263" priority="4" shape="93.79,94.20 90.22,91.89 0.00,43.38">

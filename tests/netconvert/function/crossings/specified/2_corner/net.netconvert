@@ -61,13 +61,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":E_0_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="100.00,98.40 101.20,99.20 101.60,100.00 101.20,100.80 100.00,101.60"/>
     </edge>
     <edge id=":E_w0" function="walkingarea">
-        <lane id=":E_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.03" width="3.75" shape="100.00,93.05 100.00,104.70 103.75,104.70 103.75,93.05"/>
+        <lane id=":E_w0_0" index="0" allow="pedestrian" speed="2.78" length="12.32" width="3.75" shape="100.00,93.05 100.00,104.70 103.75,104.70 103.75,93.05"/>
     </edge>
     <edge id=":S_0" function="internal">
         <lane id=":S_0_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="-1.60,0.00 -0.80,-1.20 0.00,-1.60 0.80,-1.20 1.60,0.00"/>
     </edge>
     <edge id=":S_w0" function="walkingarea">
-        <lane id=":S_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.40" width="3.00" shape="-6.20,0.00 6.20,0.00 6.20,-3.00 -6.20,-3.00"/>
+        <lane id=":S_w0_0" index="0" allow="pedestrian" speed="2.78" length="12.40" width="3.00" shape="-6.20,0.00 6.20,0.00 6.20,-3.00 -6.20,-3.00"/>
     </edge>
 
     <edge id="CE" from="C" to="E" priority="3">

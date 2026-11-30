@@ -60,7 +60,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":276184048_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="3.65" length="4.67" shape="5797.78,5612.97 5799.13,5612.46 5800.02,5612.59 5800.44,5613.38 5800.40,5614.83"/>
     </edge>
     <edge id=":276184048_w0" function="walkingarea">
-        <lane id=":276184048_w0_0" index="0" allow="pedestrian" speed="2.78" length="15.10" width="2.00" shape="5793.62,5610.02 5807.58,5619.92 5808.73,5618.29 5794.78,5608.39"/>
+        <lane id=":276184048_w0_0" index="0" allow="pedestrian" speed="2.78" length="18.75" width="2.00" shape="5793.62,5610.02 5807.58,5619.92 5808.73,5618.29 5794.78,5608.39"/>
     </edge>
     <edge id=":gneJ21_0" function="internal">
         <lane id=":gneJ21_0_0" index="0" allow="bicycle" speed="6.62" length="3.86" width="1.50" shape="5750.34,5673.25 5748.28,5669.98"/>
@@ -237,7 +237,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":gneJ21_w8_0" index="0" allow="pedestrian" speed="2.78" length="2.03" width="2.50" shape="5768.11,5683.52 5767.49,5685.94 5765.61,5685.25 5766.17,5682.81"/>
     </edge>
     <edge id=":gneJ220_w0" function="walkingarea">
-        <lane id=":gneJ220_w0_0" index="0" allow="pedestrian" speed="2.78" length="5.84" width="2.00" shape="5784.43,5694.68 5776.69,5695.88 5777.00,5697.86 5784.74,5696.65"/>
+        <lane id=":gneJ220_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.49" width="2.00" shape="5784.43,5694.68 5776.69,5695.88 5777.00,5697.86 5784.74,5696.65"/>
     </edge>
 
     <edge id="-148050455#1" from="gneJ21" to="276184048" name="Ringlerstraße" priority="3" type="highway.residential" shape="5775.18,5649.59 5779.24,5643.42 5785.15,5633.56 5799.09,5613.90">
