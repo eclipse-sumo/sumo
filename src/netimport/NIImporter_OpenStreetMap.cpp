@@ -2060,6 +2060,9 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
                 if (value == "yes") {
                     myCurrentEdge->mySidewalkType = (WayType)(myCurrentEdge->mySidewalkType | WAY_BACKWARD);
                 }
+                if (value == "separate") {
+                    myCurrentEdge->myExtraDisallowed |= SVC_PEDESTRIAN;
+                }
             }
             if (key == "sidewalk:right") {
                 if (myCurrentEdge->mySidewalkType == WAY_UNKNOWN) {
