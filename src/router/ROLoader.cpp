@@ -208,10 +208,14 @@ ROLoader::processRoutes(const SUMOTime start, const SUMOTime end, const SUMOTime
     while (time <= end) {
         writeStats(time, start, absNo, endGiven);
         myLoaders.loadNext(time);
-        if (!net.furtherStored() || MsgHandler::getErrorInstance()->wasInformed()) {
+        const bool haveStored = net.furtherStored();
+        // A loaded batch can contain only rejected route elements.
+        if ((!haveStored && myLoaders.haveAllLoaded()) || MsgHandler::getErrorInstance()->wasInformed()) {
             break;
         }
-        lastStep = net.saveAndRemoveRoutesUntil(myOptions, provider, time);
+        if (haveStored) {
+            lastStep = net.saveAndRemoveRoutesUntil(myOptions, provider, time);
+        }
         if (time == end || (!net.furtherStored() && myLoaders.haveAllLoaded()) || MsgHandler::getErrorInstance()->wasInformed()) {
             break;
         }

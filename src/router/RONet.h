@@ -379,17 +379,20 @@ public:
 
     /* @brief Adds a person to the network
      *
-     * @param[in] person   The person to add
+     * @param[in] person The person to add (ownership is transferred)
+     * @param[in] errorOutput The message handler for a conflicting container ID
      */
-    bool addPerson(ROPerson* person);
+    void addPerson(ROPerson* person, MsgHandler* errorOutput);
 
 
     /* @brief Adds a container to the network
      *
-     * @param[in] depart The departure time of the container
-     * @param[in] desc   The xml description of the container
+     * @param[in] container The container or containerFlow parameters
+     * @param[in] desc The XML description
+     * @param[in] tag The container or containerFlow tag
+     * @param[in] errorOutput The message handler for a conflicting ID
      */
-    void addContainer(const SUMOTime depart, const std::string desc);
+    void addContainer(const SUMOVehicleParameter& container, const std::string& desc, SumoXMLTag tag, MsgHandler* errorOutput);
     // @}
 
 
@@ -530,6 +533,9 @@ public:
 
 
 private:
+    /// @brief Reserve a person or container ID across all route input files and time steps.
+    bool registerTransportable(const std::string& id, SumoXMLTag tag, MsgHandler* errorOutput);
+
     void checkFlows(SUMOTime time, MsgHandler* errorHandler);
 
     void createBulkRouteRequests(const RORouterProvider& provider, const SUMOTime time, const bool removeLoops);
@@ -541,8 +547,8 @@ private:
     /// @brief Known vehicle ids and their departure
     std::map<std::string, SUMOTime> myVehIDs;
 
-    /// @brief Known person ids
-    std::set<std::string> myPersonIDs;
+    /// @brief Known person and container IDs and their tags
+    std::map<std::string, SumoXMLTag> myTransportableIDs;
 
     /// @brief Known nodes
     NamedObjectCont<RONode*> myNodes;
