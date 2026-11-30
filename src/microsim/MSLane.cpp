@@ -1901,28 +1901,67 @@ MSLane::detectCollisions(SUMOTime timestep, const std::string& stage) {
             }
         }
     } else {
-        // in the sublane-case it is insufficient to check the vehicles ordered
-        // by their front position as there might be more than 2 vehicles next to each
-        // other on the same lane
-        // instead, a moving-window approach is used where all vehicles that
-        // overlap in the longitudinal direction receive pairwise checks
-        // XXX for efficiency, all lanes of an edge should be checked together
-        // (lanechanger-style)
-
-        // XXX quick hack: check each in myVehicles against all others
-        for (AnyVehicleIterator veh = anyVehiclesBegin(); veh != anyVehiclesEnd(); ++veh) {
-            MSVehicle* follow = (MSVehicle*)*veh;
-            for (AnyVehicleIterator veh2 = anyVehiclesBegin(); veh2 != anyVehiclesEnd(); ++veh2) {
-                MSVehicle* lead = (MSVehicle*)*veh2;
-                if (lead == follow) {
-                    continue;
-                }
-                if (lead->getPositionOnLane(this) < follow->getPositionOnLane(this)) {
-                    continue;
-                }
-                if (detectCollisionBetween(timestep, stage, follow, lead, toRemove, toTeleport)) {
-                    // XXX what about collisions with multiple leaders at once?
+        // The minimum rear position in a suffix bounds every remaining lead vehicle
+        // when all vehicles are ordered and travel forward on their primary lane.
+        std::vector<double> minRearPositions;
+        const size_t numVehicles = myVehicles.size();
+        if (myPartialVehicles.empty() && numVehicles > 8) {
+            minRearPositions.resize(numVehicles);
+            double nextFront = std::numeric_limits<double>::infinity();
+            double minRear = nextFront;
+            for (size_t i = numVehicles; i > 0; --i) {
+                const MSVehicle* vehicle = myVehicles[i - 1];
+                const double front = vehicle->getPositionOnLane();
+                const auto& laneChange = vehicle->getLaneChangeModel();
+                if (vehicle->getLane() != this || laneChange.getShadowLane() != nullptr
+                        || laneChange.isOpposite() || vehicle->isBidiOn(this) || !(front <= nextFront)) {
+                    minRearPositions.clear();
                     break;
+                }
+                nextFront = front;
+                minRear = std::min(minRear, vehicle->getBackPositionOnLane(this));
+                minRearPositions[i - 1] = minRear;
+            }
+        }
+        if (!minRearPositions.empty()) {
+            size_t firstLead = 0;
+            double previousFront = myVehicles.front()->getPositionOnLane();
+            for (size_t i = 0; i < numVehicles; ++i) {
+                MSVehicle* follow = myVehicles[i];
+                const double front = follow->getPositionOnLane();
+                if (front > previousFront) {
+                    firstLead = i;
+                    previousFront = front;
+                }
+                const double gapFactor = myCollisionMinGapFactor >= 0
+                                         ? myCollisionMinGapFactor : follow->getCarFollowModel().getCollisionMinGapFactor();
+                const double minGap = gapFactor * follow->getVehicleType().getMinGap();
+                for (size_t j = firstLead; j < numVehicles; ++j) {
+                    if (minRearPositions[j] - front - minGap >= 0) {
+                        break;
+                    }
+                    MSVehicle* lead = myVehicles[j];
+                    if (lead != follow && detectCollisionBetween(timestep, stage, follow, lead, toRemove, toTeleport)) {
+                        break;
+                    }
+                }
+            }
+        } else {
+            // Partial occupancy, opposite traffic and unordered lists need the full check.
+            for (AnyVehicleIterator veh = anyVehiclesBegin(); veh != anyVehiclesEnd(); ++veh) {
+                MSVehicle* follow = (MSVehicle*)*veh;
+                for (AnyVehicleIterator veh2 = anyVehiclesBegin(); veh2 != anyVehiclesEnd(); ++veh2) {
+                    MSVehicle* lead = (MSVehicle*)*veh2;
+                    if (lead == follow) {
+                        continue;
+                    }
+                    if (lead->getPositionOnLane(this) < follow->getPositionOnLane(this)) {
+                        continue;
+                    }
+                    if (detectCollisionBetween(timestep, stage, follow, lead, toRemove, toTeleport)) {
+                        // XXX what about collisions with multiple leaders at once?
+                        break;
+                    }
                 }
             }
         }
