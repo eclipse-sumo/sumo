@@ -430,25 +430,29 @@ MESegment::hasSpaceFor(const MEVehicle* const veh, const SUMOTime entryTime, int
     }
     for (int i = 0; i < (int)myQueues.size(); i++) {
         const Queue& q = myQueues[i];
-        const double newOccupancy = q.size() == 0 ? 0. : q.getOccupancy() + veh->getVehicleType().getLengthWithGap();
-        if (newOccupancy <= myQueueCapacity) { // we must ensure that occupancy remains below capacity
-            if ((usable & (1 << i)) != 0) {
-                if (q.allows(svc) && q.size() < minSize) {
-                    if (init) {
-                        // regular insertions and initial insertions must respect different constraints:
-                        if (veh->getInsertionChecks() == (int)InsertionCheck::NONE || hasSpaceForInsertion(q, i, newOccupancy, entryTime)) {
-                            qIdx = i;
-                            minSize = q.size();
-                        }
-                    } else if (entryTime >= q.getEntryBlockTime()) {
-                        qIdx = i;
-                        minSize = q.size();
-                    } else {
-                        earliestEntry = MIN2(earliestEntry, q.getEntryBlockTime());
-                    }
-                }
-            }
+        const int size = q.size();
+        if ((usable & (1 << i)) == 0 || size >= minSize || !q.allows(svc)) {
+            continue;
         }
+        const double newOccupancy = size == 0 ? 0. : q.getOccupancy() + veh->getVehicleType().getLengthWithGap();
+        if (!(newOccupancy <= myQueueCapacity)) {
+            continue;
+        }
+        if (init) {
+            // Initial insertions use jam and gap constraints instead of entryBlockTime.
+            if (veh->getInsertionChecks() != (int)InsertionCheck::NONE
+                    && !hasSpaceForInsertion(q, i, newOccupancy, entryTime)) {
+                continue;
+            }
+        } else if (entryTime < q.getEntryBlockTime()) {
+            earliestEntry = MIN2(earliestEntry, q.getEntryBlockTime());
+            continue;
+        }
+        qIdx = i;
+        if (size == 0) {
+            return entryTime;
+        }
+        minSize = size;
     }
     if (minSize == std::numeric_limits<int>::max()) {
         return earliestEntry;
