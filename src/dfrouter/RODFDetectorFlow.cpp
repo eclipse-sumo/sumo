@@ -42,7 +42,8 @@ RODFDetectorFlows::~RODFDetectorFlows() {}
 void
 RODFDetectorFlows::addFlow(const std::string& id, SUMOTime t, const FlowDef& fd) {
     if (myFastAccessFlows.find(id) == myFastAccessFlows.end()) {
-        int noItems = (int)((myEndTime - myBeginTime) / myStepOffset);
+        const SUMOTime duration = myEndTime - myBeginTime;
+        const size_t noItems = duration / myStepOffset + (duration % myStepOffset != 0);
         myFastAccessFlows[id] = std::vector<FlowDef>(noItems);
         std::vector<FlowDef>& cflows = myFastAccessFlows[id];
         // initialise
@@ -157,7 +158,7 @@ RODFDetectorFlows::mesoJoin(const std::string& nid,
         }
         std::vector<FlowDef>& flows = myFastAccessFlows[*i];
         int index = 0;
-        for (SUMOTime t = myBeginTime; t != myEndTime; t += myStepOffset) {
+        for (SUMOTime t = myBeginTime; t < myEndTime; t += myStepOffset) {
             addFlow(nid, t, flows[index++]); // !!!
         }
         myFastAccessFlows.erase(*i);
