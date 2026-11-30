@@ -48,17 +48,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </routeDistribution>
     <vehicle id="MQ_beg.0" depart="120.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end_2"/>
     <vehicle id="MQ_beg.1" depart="129.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end_2"/>
-    <vehicle id="MQ_beg.2" depart="138.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end_1"/>
+    <vehicle id="MQ_beg.2" depart="138.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end_2"/>
     <vehicle id="MQ_beg.3" depart="147.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end_2"/>
     <vehicle id="MQ_beg.4" depart="156.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end_2"/>
-    <vehicle id="MQ_beg.5" depart="165.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end_1"/>
+    <vehicle id="MQ_beg.5" depart="165.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end_2"/>
     <vehicle id="MQ_beg.6" depart="174.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end_2"/>
-    <vehicle id="MQ_beg.7" depart="183.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end_1"/>
+    <vehicle id="MQ_beg.7" depart="183.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end_2"/>
     <vehicle id="MQ_beg.8" depart="192.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end_2"/>
     <vehicle id="MQ_beg.9" depart="201.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end_2"/>
     <vehicle id="MQ_beg.10" depart="210.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end_1"/>
-    <vehicle id="MQ_beg.11" depart="228.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end_2"/>
-    <vehicle id="MQ_beg.12" depart="246.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end_2"/>
-    <vehicle id="MQ_beg.13" depart="264.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end_2"/>
-    <vehicle id="MQ_beg.14" depart="282.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end_2"/>
+    <vehicle id="MQ_beg.11" depart="228.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end_1"/>
+    <vehicle id="MQ_beg.12" depart="246.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end_1"/>
+    <vehicle id="MQ_beg.13" depart="264.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end_1"/>
+    <vehicle id="MQ_beg.14" depart="282.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end_1"/>
 </additional>
