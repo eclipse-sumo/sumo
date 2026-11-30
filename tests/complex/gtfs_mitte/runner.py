@@ -34,20 +34,33 @@ subprocess.call([sys.executable,
                  os.path.join(TOOLS, "osmWebWizard.py"), "-b=7:0:0", "-e=8:0:0",
                  "--bbox=13.381507,52.511801,13.417790,52.527748", "--test-output", out_dir,
                  "-n=--aggregate-warnings=0", "--remote"])
-net_file = os.path.join(out_dir, "osm.net.xml.gz")
-if not os.path.exists(net_file):
-    # download failed, fall back to the newest saved download which is at most 10 days old
+args = sys.argv[1:]
+osm_routes_idx = args.index("--osm-routes") + 1 if "--osm-routes" in args else None
+required = ["osm.net.xml.gz"]
+if osm_routes_idx is not None:
+    required.append(args[osm_routes_idx])
+
+
+def has_required_files(directory):
+    return all(os.path.isfile(os.path.join(directory, filename)) for filename in required)
+
+
+if not has_required_files(out_dir):
+    # Fall back to the newest complete saved scenario that is at most 10 days old.
     limit = datetime.datetime.now() - datetime.timedelta(days=10)
     for d in sorted(glob.glob(os.path.join(report, "????-??-??-??-??-??")), reverse=True):
         try:
             stamp = datetime.datetime.strptime(os.path.basename(d), "%Y-%m-%d-%H-%M-%S")
         except ValueError:
             continue
-        old_net = os.path.join(d, "osm.net.xml.gz")
-        if stamp >= limit and os.path.exists(old_net):
-            print("Download failed, using", old_net, file=sys.stderr)
-            net_file = old_net
+        if stamp >= limit and has_required_files(d):
+            print("Download failed, using", d, file=sys.stderr)
+            out_dir = d
             break
-subprocess.call([sys.executable,
-                 os.path.join(TOOLS, "import", "gtfs", "gtfs2pt.py"),
-                 "-n", net_file] + sys.argv[1:])
+    else:
+        sys.exit("Download failed. No usable OSM scenario in " + out_dir)
+if osm_routes_idx is not None:
+    args[osm_routes_idx] = os.path.join(out_dir, args[osm_routes_idx])
+sys.exit(subprocess.call([sys.executable,
+                          os.path.join(TOOLS, "import", "gtfs", "gtfs2pt.py"),
+                          "-n", os.path.join(out_dir, "osm.net.xml.gz")] + args))
