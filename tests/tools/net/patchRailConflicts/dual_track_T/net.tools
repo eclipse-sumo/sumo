@@ -357,12 +357,12 @@
         <request index="0" response="00" foes="10" cont="0"/>
         <request index="1" response="01" foes="01" cont="0"/>
     </junction>
-    <junction id="J0" type="dead_end" x="2779.52" y="4190.21" incLanes="23784729#0_0" intLanes="" shape="2779.48,4191.81 2779.56,4188.61 2779.48,4191.81 2779.56,4188.61"/>
-    <junction id="J1" type="dead_end" x="2785.81" y="4187.05" incLanes="" intLanes="" shape="2785.75,4188.65 2785.87,4185.45"/>
-    <junction id="J2" type="dead_end" x="3112.50" y="4195.93" incLanes="" intLanes="" shape="3112.44,4194.33 3112.56,4197.53"/>
-    <junction id="J3" type="dead_end" x="3110.78" y="4192.47" incLanes="172233351#0_0" intLanes="" shape="3110.76,4190.87 3110.80,4194.07"/>
-    <junction id="J4" type="dead_end" x="2857.85" y="4322.30" incLanes="-156131180#3_0" intLanes="" shape="2859.22,4323.12 2856.48,4321.48 2859.22,4323.12 2856.48,4321.48"/>
-    <junction id="J5" type="dead_end" x="2861.83" y="4322.44" incLanes="239201417#1_0" intLanes="" shape="2863.23,4323.21 2860.43,4321.67"/>
+    <junction id="J0" type="dead_end" x="2779.52" y="4190.21" incLanes="23784729#0_0" intLanes="" shape="2779.48,4191.81 2779.38,4191.81 2779.46,4188.61 2779.56,4188.61"/>
+    <junction id="J1" type="dead_end" x="2785.81" y="4187.05" incLanes="" intLanes="" shape="2785.75,4188.65 2785.65,4188.65 2785.77,4185.45 2785.87,4185.45"/>
+    <junction id="J2" type="dead_end" x="3112.50" y="4195.93" incLanes="" intLanes="" shape="3112.44,4194.33 3112.54,4194.33 3112.66,4197.53 3112.56,4197.53"/>
+    <junction id="J3" type="dead_end" x="3110.78" y="4192.47" incLanes="172233351#0_0" intLanes="" shape="3110.76,4190.87 3110.86,4190.87 3110.90,4194.07 3110.80,4194.07"/>
+    <junction id="J4" type="dead_end" x="2857.85" y="4322.30" incLanes="-156131180#3_0" intLanes="" shape="2859.22,4323.12 2859.17,4323.21 2856.43,4321.56 2856.48,4321.48"/>
+    <junction id="J5" type="dead_end" x="2861.83" y="4322.44" incLanes="239201417#1_0" intLanes="" shape="2863.23,4323.21 2863.18,4323.30 2860.38,4321.76 2860.43,4321.67"/>
     <junction id="cluster_1684175608_35304331" type="priority" x="2928.25" y="4201.32" incLanes="156131160#0_0 23784731#1_0 -156131160#3_0" intLanes=":cluster_1684175608_35304331_0_0 :cluster_1684175608_35304331_1_0 :cluster_1684175608_35304331_2_0 :cluster_1684175608_35304331_3_0 :cluster_1684175608_35304331_4_0" shape="2927.48,4205.03 2932.57,4201.10 2931.39,4199.68 2930.93,4199.22 2930.46,4198.78 2929.88,4198.24 2929.11,4197.51 2924.69,4202.46 2925.78,4203.36 2926.18,4203.66 2926.56,4203.98 2926.97,4204.40">
         <request index="0" response="00000" foes="00000" cont="0"/>
         <request index="1" response="01000" foes="01000" cont="0"/>

@@ -371,7 +371,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="12" response="00000000000000" foes="00000111111000" cont="0"/>
         <request index="13" response="00000000000000" foes="00000111111000" cont="0"/>
     </junction>
-    <junction id="91" type="dead_end" x="0.00" y="1000.00" incLanes="D1_0 D1_1 D1_2" intLanes="" shape="0.00,1000.00 0.00,1009.60 0.00,1000.00"/>
+    <junction id="91" type="dead_end" x="0.00" y="1000.00" incLanes="D1_0 D1_1 D1_2" intLanes="" shape="0.00,1009.60 -0.10,1009.60 -0.10,1000.00 0.00,1000.00"/>
     <junction id="911" type="priority" x="500.00" y="1000.00" incLanes="L1_0 L1_1 L1_2 D2_0 D2_1" intLanes=":911_0_0 :911_0_1 :911_0_2 :911_3_0 :911_3_1" shape="500.00,1009.60 500.00,993.60 500.00,1009.60">
         <request index="0" response="00000" foes="00000" cont="0"/>
         <request index="1" response="00000" foes="00000" cont="0"/>
@@ -400,9 +400,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="3" response="00000" foes="00000" cont="0"/>
         <request index="4" response="00000" foes="00000" cont="0"/>
     </junction>
-    <junction id="92" type="dead_end" x="0.00" y="0.00" incLanes="D3_0 D3_1 D3_2" intLanes="" shape="0.00,0.00 0.00,9.60 0.00,0.00"/>
-    <junction id="93" type="dead_end" x="4000.00" y="0.00" incLanes="D5_0 D5_1 D5_2" intLanes="" shape="4000.00,0.00 4000.00,-9.60 4000.00,0.00"/>
-    <junction id="94" type="dead_end" x="4000.00" y="1000.00" incLanes="D7_0 D7_1 D7_2" intLanes="" shape="4000.00,1000.00 4000.00,990.40 4000.00,1000.00"/>
+    <junction id="92" type="dead_end" x="0.00" y="0.00" incLanes="D3_0 D3_1 D3_2" intLanes="" shape="0.00,9.60 -0.10,9.60 -0.10,0.00 0.00,0.00"/>
+    <junction id="93" type="dead_end" x="4000.00" y="0.00" incLanes="D5_0 D5_1 D5_2" intLanes="" shape="4000.00,-9.60 4000.10,-9.60 4000.10,0.00 4000.00,0.00"/>
+    <junction id="94" type="dead_end" x="4000.00" y="1000.00" incLanes="D7_0 D7_1 D7_2" intLanes="" shape="4000.00,990.40 4000.10,990.40 4000.10,1000.00 4000.00,1000.00"/>
 
     <junction id=":3_15_0" type="internal" x="2001.14" y="-0.95" incLanes=":3_12_0 L17_0 L17_1 L17_2" intLanes=":3_1_0 :3_1_1 :3_3_0 :3_3_1 :3_3_2 :3_6_0 :3_6_1 :3_6_2"/>
     <junction id=":3_15_1" type="internal" x="1998.94" y="-0.96" incLanes=":3_12_1 L17_0 L17_1 L17_2" intLanes=":3_1_0 :3_1_1 :3_3_0 :3_3_1 :3_3_2 :3_6_0 :3_6_1 :3_6_2"/>
