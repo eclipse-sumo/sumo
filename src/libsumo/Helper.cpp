@@ -80,6 +80,8 @@ namespace libsumo {
 // static member initializations
 // ===========================================================================
 std::vector<Subscription> Helper::mySubscriptions;
+std::vector<Helper::SubscriptionIndex::iterator> Helper::mySubscriptionKeys;
+Helper::SubscriptionIndex Helper::mySubscriptionIndex;
 Subscription* Helper::myLastContextSubscription = nullptr;
 std::map<int, std::shared_ptr<VariableWrapper> > Helper::myWrapper;
 Helper::VehicleStateListener Helper::myVehicleStateListener;
@@ -105,17 +107,70 @@ Helper::debugPrint(const SUMOTrafficObject* veh) {
 }
 
 
+static bool
+mergeSubscription(const Subscription& incoming, Subscription& existing) {
+    if (incoming.commandId != existing.commandId || incoming.id != existing.id
+            || incoming.beginTime != existing.beginTime || incoming.endTime != existing.endTime
+            || incoming.contextDomain != existing.contextDomain || incoming.range != existing.range) {
+        return false;
+    }
+    auto parameter = incoming.parameters.begin();
+    for (const int variable : incoming.variables) {
+        const auto found = std::find(existing.variables.begin(), existing.variables.end(), variable);
+        const auto offset = found - existing.variables.begin();
+        if (found == existing.variables.end()
+                || existing.parameters[offset]->size() != (*parameter)->size()
+                || !std::equal((*parameter)->begin(), (*parameter)->end(), existing.parameters[offset]->begin())) {
+            existing.variables.push_back(variable);
+            existing.parameters.push_back(*parameter);
+        }
+        ++parameter;
+    }
+    return true;
+}
+
+
+template<class Predicate>
+void
+Helper::removeSubscriptions(Predicate shouldRemove) {
+    const auto first = std::find_if(mySubscriptions.begin(), mySubscriptions.end(), shouldRemove);
+    if (first == mySubscriptions.end()) {
+        return;
+    }
+    std::size_t write = first - mySubscriptions.begin();
+    for (std::size_t read = write; read < mySubscriptions.size(); ++read) {
+        Subscription& subscription = mySubscriptions[read];
+        if (shouldRemove(subscription)) {
+            if (myLastContextSubscription == &subscription) {
+                myLastContextSubscription = nullptr;
+            }
+            mySubscriptionIndex.erase(mySubscriptionKeys[read]);
+        } else {
+            if (write != read) {
+                if (myLastContextSubscription == &subscription) {
+                    myLastContextSubscription = &mySubscriptions[write];
+                }
+                mySubscriptions[write] = std::move(subscription);
+                mySubscriptionKeys[write] = mySubscriptionKeys[read];
+                mySubscriptionKeys[write]->second = write;
+            }
+            ++write;
+        }
+    }
+    mySubscriptionKeys.resize(write);
+    mySubscriptions.erase(mySubscriptions.begin() + write, mySubscriptions.end());
+}
+
+
 void
 Helper::subscribe(const int commandId, const std::string& id, const std::vector<int>& variables,
                   const double beginTime, const double endTime, const libsumo::TraCIResults& params,
                   const int contextDomain, const double range) {
     if (variables.empty()) {
-        for (std::vector<libsumo::Subscription>::iterator j = mySubscriptions.begin(); j != mySubscriptions.end();) {
-            if (j->id == id && j->commandId == commandId && j->contextDomain == contextDomain) {
-                j = eraseSubscription(mySubscriptions, j, myLastContextSubscription);
-            } else {
-                ++j;
-            }
+        if (mySubscriptionIndex.find(id) != mySubscriptionIndex.end()) {
+            removeSubscriptions([&](const Subscription& s) {
+                return s.id == id && s.commandId == commandId && s.contextDomain == contextDomain;
+            });
         }
         return;
     }
@@ -158,8 +213,29 @@ Helper::subscribe(const int commandId, const std::string& id, const std::vector<
         }
     }
     handleSingleSubscription(s);
-    libsumo::Subscription* modifiedSubscription = nullptr;
-    needNewSubscription(s, mySubscriptions, modifiedSubscription);
+    Subscription* modifiedSubscription = nullptr;
+    const auto matches = mySubscriptionIndex.equal_range(id);
+    for (auto j = matches.first; j != matches.second; ++j) {
+        Subscription& existing = mySubscriptions[j->second];
+        if (mergeSubscription(s, existing)) {
+            modifiedSubscription = &existing;
+            break;
+        }
+    }
+    if (modifiedSubscription == nullptr) {
+        const auto index = mySubscriptionIndex.emplace_hint(matches.second, id, mySubscriptions.size());
+        try {
+            mySubscriptionKeys.push_back(index);
+            mySubscriptions.push_back(std::move(s));
+        } catch (...) {
+            if (mySubscriptionKeys.size() > mySubscriptions.size()) {
+                mySubscriptionKeys.pop_back();
+            }
+            mySubscriptionIndex.erase(index);
+            throw;
+        }
+        modifiedSubscription = &mySubscriptions.back();
+    }
     if (modifiedSubscription->isVehicleToVehicleContextSubscription()
             || modifiedSubscription->isVehicleToPersonContextSubscription()) {
         // Set last modified vehicle context subscription active for filter modifications
@@ -173,20 +249,30 @@ Helper::handleSubscriptions(const SUMOTime t) {
     for (auto& wrapper : myWrapper) {
         wrapper.second->clear();
     }
-    for (std::vector<libsumo::Subscription>::iterator i = mySubscriptions.begin(); i != mySubscriptions.end();) {
-        const libsumo::Subscription& s = *i;
-        const bool isArrivedVehicle = (s.commandId == CMD_SUBSCRIBE_VEHICLE_VARIABLE || s.commandId == CMD_SUBSCRIBE_VEHICLE_CONTEXT)
-                                      && (MSNet::getInstance()->getVehicleControl().getVehicle(s.id) == nullptr
-                                          || find(getVehicleStateChanges(MSNet::VehicleState::ARRIVED).begin(), getVehicleStateChanges(MSNet::VehicleState::ARRIVED).end(), s.id) != getVehicleStateChanges(MSNet::VehicleState::ARRIVED).end());
-        const bool isArrivedPerson = (s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_CONTEXT)
-                                     && MSNet::getInstance()->getPersonControl().get(s.id) == nullptr;
-        if (s.endTime < t || isArrivedVehicle || isArrivedPerson) {
-            i = eraseSubscription(mySubscriptions, i, myLastContextSubscription);
-            continue;
-        }
-        ++i;
+    if (mySubscriptions.empty()) {
+        return;
     }
-    for (const libsumo::Subscription& s : mySubscriptions) {
+    const auto& arrivedVehicles = getVehicleStateChanges(MSNet::VehicleState::ARRIVED);
+    MSNet* const net = MSNet::getInstance();
+    const MSVehicleControl& vehicles = net->getVehicleControl();
+    const MSTransportableControl* const persons = net->hasPersons() ? &net->getPersonControl() : nullptr;
+    removeSubscriptions([t, &vehicles, &arrivedVehicles, persons](const Subscription& s) {
+        if (s.endTime < t) {
+            return true;
+        }
+        switch (s.commandId) {
+            case CMD_SUBSCRIBE_VEHICLE_VARIABLE:
+            case CMD_SUBSCRIBE_VEHICLE_CONTEXT:
+                return vehicles.getVehicle(s.id) == nullptr
+                       || std::find(arrivedVehicles.begin(), arrivedVehicles.end(), s.id) != arrivedVehicles.end();
+            case CMD_SUBSCRIBE_PERSON_VARIABLE:
+            case CMD_SUBSCRIBE_PERSON_CONTEXT:
+                return persons == nullptr || persons->get(s.id) == nullptr;
+            default:
+                return false;
+        }
+    });
+    for (const Subscription& s : mySubscriptions) {
         if (s.beginTime <= t) {
             handleSingleSubscription(s);
         }
@@ -196,20 +282,9 @@ Helper::handleSubscriptions(const SUMOTime t) {
 
 bool
 Helper::needNewSubscription(libsumo::Subscription& s, std::vector<Subscription>& subscriptions, libsumo::Subscription*& modifiedSubscription) {
-    for (libsumo::Subscription& o : subscriptions) {
-        if (s.commandId == o.commandId && s.id == o.id &&
-                s.beginTime == o.beginTime && s.endTime == o.endTime &&
-                s.contextDomain == o.contextDomain && s.range == o.range) {
-            std::vector<std::shared_ptr<tcpip::Storage> >::const_iterator k = s.parameters.begin();
-            for (const int v : s.variables) {
-                const int offset = (int)(std::find(o.variables.begin(), o.variables.end(), v) - o.variables.begin());
-                if (offset == (int)o.variables.size() || o.parameters[offset]->size() != (*k)->size() || !std::equal((*k)->begin(), (*k)->end(), o.parameters[offset]->begin())) {
-                    o.variables.push_back(v);
-                    o.parameters.push_back(*k);
-                }
-                ++k;
-            }
-            modifiedSubscription = &o;
+    for (libsumo::Subscription& existing : subscriptions) {
+        if (mergeSubscription(s, existing)) {
+            modifiedSubscription = &existing;
             return false;
         }
     }
@@ -243,6 +318,8 @@ Helper::clearSubscriptions() {
         wrapper.second->clear();
     }
     mySubscriptions.clear();
+    mySubscriptionKeys.clear();
+    mySubscriptionIndex.clear();
     myLastContextSubscription = nullptr;
 }
 
@@ -280,8 +357,6 @@ Helper::handleSingleSubscription(const Subscription& s) {
             collectObjectIDsInRange(s.contextDomain, shape, s.range, objIDs);
         }
         applySubscriptionFilters(s, objIDs);
-    } else {
-        objIDs.insert(s.id);
     }
     if (myWrapper.empty()) {
         myWrapper[libsumo::CMD_GET_BUSSTOP_VARIABLE] = BusStop::makeWrapper();
@@ -327,7 +402,7 @@ Helper::handleSingleSubscription(const Subscription& s) {
     } else {
         container->setContext(nullptr);
     }
-    for (const std::string& objID : objIDs) {
+    const auto handleObject = [&](const std::string& objID) {
         if (!s.variables.empty()) {
             std::vector<std::shared_ptr<tcpip::Storage> >::const_iterator k = s.parameters.begin();
             for (const int variable : s.variables) {
@@ -349,6 +424,13 @@ Helper::handleSingleSubscription(const Subscription& s) {
             // default for contexts is an empty map (similar to id list)
             container->empty(objID);
         }
+    };
+    if (s.contextDomain > 0) {
+        for (const std::string& objID : objIDs) {
+            handleObject(objID);
+        }
+    } else {
+        handleObject(s.id);
     }
 }
 

@@ -19,6 +19,7 @@
 // C++ TraCI client API implementation
 /****************************************************************************/
 #pragma once
+#include <map>
 #include <vector>
 #include <memory>
 #include <libsumo/Subscription.h>
@@ -278,8 +279,20 @@ private:
         std::map<MSNet::TransportableState, std::vector<std::string> > myTransportableStateChanges;
     };
 
-    /// @brief The list of known, still valid subscriptions
+    using SubscriptionIndex = std::multimap<std::string, std::size_t>;
+
+    /// @brief Active subscriptions in registration order.
     static std::vector<Subscription> mySubscriptions;
+
+    /// @brief Index entries for mySubscriptions, in the same order.
+    static std::vector<SubscriptionIndex::iterator> mySubscriptionKeys;
+
+    /// @brief Locate subscriptions by object ID.
+    static SubscriptionIndex mySubscriptionIndex;
+
+    /// @brief Remove matching entries and keep remaining entries in registration order.
+    template<class Predicate>
+    static void removeSubscriptions(Predicate shouldRemove);
 
     /// @brief The last context subscription
     static Subscription* myLastContextSubscription;
