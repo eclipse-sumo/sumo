@@ -1,0 +1,3 @@
+Error: Invalid chargingStrategy 'unsupported' for charging station 'cs'.
+Error: Could not end a stopping place that is not opened.
+Quitting (on error).

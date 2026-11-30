@@ -5,7 +5,6 @@
 """Check charging and battery accounting across adjacent limited stations."""
 
 import os
-import subprocess
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
@@ -14,6 +13,10 @@ from pathlib import Path
 if "SUMO_HOME" in os.environ:
     sys.path.append(os.path.join(os.environ["SUMO_HOME"], "tools"))
 import sumolib  # noqa: E402
+import traci  # noqa: E402
+
+
+END_TIME = 5
 
 
 def run(directory, with_stations):
@@ -21,13 +24,17 @@ def run(directory, with_stations):
     battery_output = directory / (suffix + ".battery.xml")
     station_output = directory / (suffix + ".stations.xml")
     command = [sumolib.checkBinary("sumo"), "-n", "input_net.net.xml",
-               "-r", "input_routes.rou.xml", "--end", "5", "--step-length", "1",
+               "-r", "input_routes.rou.xml", "--end", str(END_TIME), "--step-length", "1",
                "--battery-output", str(battery_output), "--battery-output.precision", "6",
                "--no-step-log", "true", "--no-duration-log", "true"]
     if with_stations:
         command += ["-a", "input_additional.add.xml", "--chargingstations-output",
                     str(station_output), "--precision", "6"]
-    subprocess.run(command, check=True, capture_output=True, text=True)
+    traci.start(command)
+    try:
+        traci.simulationStep(END_TIME)
+    finally:
+        traci.close()
     battery = {}
     for timestep in ET.parse(battery_output).getroot():
         vehicle = timestep.find("vehicle")

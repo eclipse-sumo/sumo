@@ -31,6 +31,9 @@ chargingStations_parked_explicit
 # leave the road while charging
 chargingStations_parkingCapacity
 
+# reject an invalid charging strategy in an additional file
+chargingStations_invalidStrategy
+
 # restrained max total power of a charging station with multiple charging vehicles
 chargingStations_totalPower
 

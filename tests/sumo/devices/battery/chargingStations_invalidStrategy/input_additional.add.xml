@@ -1,0 +1,3 @@
+<additional>
+    <chargingStation id="cs" lane="D2_0" startPos="50" endPos="70" chargingStrategy="unsupported"/>
+</additional>
