@@ -256,6 +256,11 @@ public:
         return os.str();
     }
 
+    /// @brief convert a string between UTF-8 and the local codepage (identity on non-Windows systems)
+    /// @param[in] str the string to convert
+    /// @param[in] toLocal whether to convert from UTF-8 to the local codepage (true) or the other way round (false)
+    static std::string transcodeLocal(const std::string& str, bool toLocal);
+
 private:
     static void _format(const char* format, std::ostringstream& os) {
         os << format;

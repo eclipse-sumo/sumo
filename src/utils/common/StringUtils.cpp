@@ -878,4 +878,32 @@ StringUtils::makeValidID(const std::string& value) {
 }
 
 
+std::string
+StringUtils::transcodeLocal(const std::string& str, bool toLocal) {
+#ifdef WIN32
+    if (str.empty()) {
+        return str;
+    }
+    const UINT fromCodepage = toLocal ? CP_UTF8 : CP_ACP;
+    const UINT toCodepage = toLocal ? CP_ACP : CP_UTF8;
+    const int wideSize = MultiByteToWideChar(fromCodepage, 0, str.c_str(), (int)str.size(), nullptr, 0);
+    if (wideSize <= 0) {
+        return str;
+    }
+    std::wstring wide(wideSize, L'\0');
+    MultiByteToWideChar(fromCodepage, 0, str.c_str(), (int)str.size(), &wide[0], wideSize);
+    const int resultSize = WideCharToMultiByte(toCodepage, 0, wide.c_str(), wideSize, nullptr, 0, nullptr, nullptr);
+    if (resultSize <= 0) {
+        return str;
+    }
+    std::string result(resultSize, '\0');
+    WideCharToMultiByte(toCodepage, 0, wide.c_str(), wideSize, &result[0], resultSize, nullptr, nullptr);
+    return result;
+#else
+    UNUSED_PARAMETER(toLocal);
+    return str;
+#endif
+}
+
+
 /****************************************************************************/
