@@ -195,6 +195,7 @@ def main():
     # one listing of all waiting runs instead of one request per pull request
     waiting_by_sha = all_waiting_runs(options)
     approved = 0
+    selected = False
     waiting = 0
     waiting_allowed = 0
     for pr in pulls:
@@ -221,15 +222,17 @@ def main():
         mac_jobs = sum(MACOS_JOBS.get(run["name"], 0) for run in runs)
         mac_runs = sum(1 for run in runs if run["name"] in MACOS_JOBS)
         estimate = {"macos": mac_jobs, "other": 2 * (len(runs) - mac_runs)}
-        if approved and any(active[pool] + estimate[pool] > limits[pool] for pool in active):
+        if selected and any(active[pool] + estimate[pool] > limits[pool] for pool in active):
             if options.verbose:
                 print("Stopping: PR #%s would add about %s jobs (%s on macOS) to the %s active ones (%s on macOS)." %
                       (pr["number"], sum(estimate.values()), estimate["macos"], sum(active.values()), active["macos"]))
             stopped = True
             continue
         if options.verbose:
-            print("Approving PR #%s by %s (%s workflow runs, about %s jobs, opened %s)." %
-                  (pr["number"], author, len(runs), sum(estimate.values()), pr["created_at"]))
+            action = "Would approve" if options.dry_run else "Approving"
+            print("%s PR #%s by %s (%s workflow runs, about %s jobs, opened %s)." %
+                  (action, pr["number"], author, len(runs), sum(estimate.values()), pr["created_at"]))
+        all_approved = not options.dry_run
         for run in runs:
             if options.dry_run:
                 print("  would approve %s (%s)" % (run["name"], run["html_url"]))
@@ -237,10 +240,14 @@ def main():
             try:
                 request(options, "/repos/%s/actions/runs/%s/approve" % (options.repo, run["id"]), method="POST")
             except urllib.error.HTTPError as e:
+                all_approved = False
                 # e.g. the run has already been approved or cancelled in the meantime
                 if options.verbose or e.code != 503:
                     print("  could not approve %s: %s" % (run["name"], e), file=sys.stderr)
-        approved += 1
+        if all_approved:
+            approved += 1
+        # Preserve the budget reservation for every selected PR, including in dry runs.
+        selected = True
         for pool in active:
             active[pool] += estimate[pool]
         if any(active[pool] >= limits[pool] for pool in active):
