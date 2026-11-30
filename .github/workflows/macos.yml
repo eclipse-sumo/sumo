@@ -12,15 +12,24 @@ on:
     paths-ignore:  # but ignore everything in the docs subfolder
       - 'docs/**'
   schedule:
-    - cron:  '5 2 * * *'
+    - cron:  '5 2 * * 1-6'
+    # weekly clean build (no cache restore)
+    - cron:  '5 2 * * 0'
+
+concurrency:
+  # a push to a branch with a pull request is cancelled by the pull request run
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref || (github.event_name == 'push' && github.ref_type == 'branch' && github.ref_name != 'main' && github.ref_name) || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   build:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, macos-26]
+        # pull requests only build and test on macos-26
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["macos-26"]' || '["macos-15","macos-26"]') }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
     env:
       CCACHE_COMPILERTYPE: clang
 
@@ -35,10 +44,12 @@ jobs:
         ref: ${{ github.ref }}
 
     - name: ccache
-      if: github.event_name != 'schedule'
       uses: hendrikmuhs/ccache-action@v1.2
       with:
-        key: ${{ matrix.os }}
+        restore: ${{ github.event.schedule != '5 2 * * 0' }}
+        key: ${{ matrix.os }}-build
+        save: ${{ github.ref == 'refs/heads/main' }}
+        evict-old-files: job
 
     - name: Configuring Python
       uses: actions/setup-python@v7
@@ -46,7 +57,15 @@ jobs:
         python-version: 3.14
 
     - name: Installing dependencies
-      run: sumo/build_config/install_dependencies.sh
+      env:
+        HOMEBREW_NO_INSTALL_CLEANUP: 1
+        HOMEBREW_NO_ANALYTICS: 1
+        HOMEBREW_NO_ENV_HINTS: 1
+        HOMEBREW_NO_AUTO_UPDATE: 1
+        SKIP_BREW_UPDATE: 1
+      run: |
+        touch install.marker
+        sumo/build_config/install_dependencies.sh
 
     - name: Building SUMO
       run: |
@@ -71,21 +90,8 @@ jobs:
         name: ${{ matrix.os }}-examples
         path: sumo/docs/examples
 
-    - name: Running texttest
-      run: |
-        export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
-        python3 -m venv testenv
-        source testenv/bin/activate
-        python -m pip install texttest -r sumo/tools/req_ci.txt
-        sumo/tests/runTests.sh -b ci -v ci -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
-
-    - name: Uploading artifacts (SUMO binaries and FMU)
-      uses: actions/upload-artifact@v7
-      with:
-        name: ${{ matrix.os }}-binaries
-        path: sumo/bin
-
     - name: Creating macOS installer pkg
+      if: github.ref == 'refs/heads/main'
       run: |
         python3 -m venv dmgenv
         dmgenv/bin/python3 -m pip install dmgbuild delocate
@@ -93,10 +99,24 @@ jobs:
         dmgenv/bin/python3 sumo/tools/build_config/buildMacOSInstaller.py --create-framework-pkg
 
     - name: Uploading macOS installer pkg
+      if: github.ref == 'refs/heads/main'
       uses: actions/upload-artifact@v7
       with:
         name: ${{ matrix.os }}-installer-unsigned
         path: framework-pkg/*.pkg
+
+    - name: Running texttest
+      run: |
+        export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
+        python3 -m venv testenv
+        source testenv/bin/activate
+        python -m pip install texttest -r sumo/tools/req_ci.txt
+        sumo/tests/runTests.sh -b ci -v ci -a duarouter,dfrouter,jtrrouter,marouter,od2trips,netgen,polyconvert,activitygen -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
+        sumo/tests/runTests.sh -b ci -v ci -a sumo,netconvert -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
+        # pull requests skip the traci tests, they run on main and nightly (and in the wheel tests)
+        APPS=complex,tools
+        if [[ "${{ github.event_name }}" != "pull_request" ]]; then APPS=$APPS,traci; fi
+        sumo/tests/runTests.sh -b ci -v ci -a $APPS -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
 
     - name: Compressing test results
       if: failure()

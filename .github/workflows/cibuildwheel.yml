@@ -30,6 +30,7 @@ jobs:
   ###################
   pure-python-wheels:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Cloning SUMO
         uses: actions/checkout@v7
@@ -62,6 +63,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.generate-matrix.outputs.build_matrix) }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
     env:
       MACOSX_DEPLOYMENT_TARGET: '15.0'
 
@@ -86,8 +88,11 @@ jobs:
       - name: ccache
         uses: hendrikmuhs/ccache-action@v1.2
         with:
-          key: ${{ matrix.os }}-${{ matrix.manylinux }}
+          key: wheel-${{ matrix.os }}-${{ matrix.manylinux }}
           variant: ${{ startsWith(matrix.os, 'windows') && 'sccache' || 'ccache' }}
+          save: ${{ github.ref == 'refs/heads/main' }}
+          # ccache only, sccache has no eviction option
+          evict-old-files: ${{ startsWith(matrix.os, 'windows') && '' || 'job' }}
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -95,11 +100,14 @@ jobs:
           python-version: '3.12'
 
       - name: Set up Java
+        # on Linux the build runs inside the manylinux container, so the host has neither use for Java nor a ~/.m2 to cache
+        if: ${{ !startsWith(matrix.os, 'ubuntu') }}
         uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
           java-version: '21'
           cache: 'maven'
+          cache-jdk: false
 
       - name: Preparing wheel eclipse-sumo
         run: python tools/build_config/version.py --pep440 build_config/pyproject/eclipse-sumo.toml pyproject.toml
@@ -129,6 +137,8 @@ jobs:
         if: ${{ startsWith(matrix.os, 'ubuntu') }}
         uses: pypa/cibuildwheel@v4.3.5
         env:
+          # sumo-data only contains data files, so there is no need to build JuPedSim
+          CIBW_ENVIRONMENT_LINUX: SKIP_JUPEDSIM=1
           CIBW_MANYLINUX_X86_64_IMAGE: ${{ matrix.manylinux }}
           CIBW_MANYLINUX_AARCH64_IMAGE: ${{ matrix.manylinux }}
 

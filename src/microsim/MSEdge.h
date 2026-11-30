@@ -893,18 +893,6 @@ public:
         return myRailwayRoutingEdge;
     }
 
-    const std::map<const MEVehicle*, std::pair<double, int> >& getMesoPositions() const;
-
-    /** @brief Returns the speed implied by the change of the interpolated meso position since the previous simulation step
-     * @param[in] veh The vehicle in question
-     * @return the travelled distance divided by the elapsed time or -1 if the vehicle had no position on this edge in the previous step
-     */
-    double getMesoPositionSpeed(const MEVehicle* veh) const;
-
-    inline void invalidateMesoCache() const {
-        myLastCacheUpdate = -1;
-    }
-
 protected:
     /** @class by_id_sorter
      * @brief Sorts edges by their ids
@@ -1087,21 +1075,6 @@ protected:
 
     /// @brief List of waiting vehicles
     mutable std::vector<SUMOVehicle*> myWaiting;
-
-    /// @brief Mesoscopic vehicle positions
-    mutable std::map<const MEVehicle*, std::pair<double, int> > myCachedMesoPos;
-
-    /// @brief time stamp of mesoscopic vehicle positions
-    mutable SUMOTime myLastCacheUpdate = -1;
-
-    /// @brief Mesoscopic vehicle positions at the end of the previous simulation step in which they were computed
-    mutable std::map<const MEVehicle*, std::pair<double, int> > myPrevStepMesoPos;
-
-    /// @brief time stamp of myPrevStepMesoPos
-    mutable SUMOTime myPrevStepMesoPosTime = SUMOTime_MIN;
-
-    /// @brief the simulation step of the last computation of myCachedMesoPos (not reset by invalidation)
-    mutable SUMOTime myMesoPosStep = SUMOTime_MIN;
 
 #ifdef HAVE_FOX
     /// @brief Mutex for accessing waiting vehicles

@@ -507,6 +507,7 @@
 
 #include "icons/vshapes/vshape_pedestrian.xpm"
 #include "icons/vshapes/vshape_bicycle.xpm"
+#include "icons/vshapes/vshape_bicycle_cargo.xpm"
 #include "icons/vshapes/vshape_moped.xpm"
 #include "icons/vshapes/vshape_motorcycle.xpm"
 #include "icons/vshapes/vshape_passenger.xpm"
@@ -535,6 +536,9 @@
 #include "icons/vshapes/vshape_rickshaw.xpm"
 #include "icons/vshapes/vshape_scooter.xpm"
 #include "icons/vshapes/vshape_aircraft.xpm"
+#include "icons/vshapes/vshape_drone.xpm"
+#include "icons/vshapes/vshape_wheelchair.xpm"
+#include "icons/vshapes/vshape_cable_car.xpm"
 #include "icons/vshapes/vshape_unknown.xpm"
 
 #include "icons/accept.xpm"
@@ -1091,6 +1095,7 @@ GUIIconSubSys::GUIIconSubSys(FXApp* a) {
 
     myIcons[GUIIcon::VSHAPE_PEDESTRIAN] = new FXXPMIcon(a, vshape_pedestrian_xpm);
     myIcons[GUIIcon::VSHAPE_BICYCLE] = new FXXPMIcon(a, vshape_bicycle_xpm);
+    myIcons[GUIIcon::VSHAPE_BICYCLE_CARGO] = new FXXPMIcon(a, vshape_bicycle_cargo_xpm);
     myIcons[GUIIcon::VSHAPE_MOPED] = new FXXPMIcon(a, vshape_moped_xpm);
     myIcons[GUIIcon::VSHAPE_MOTORCYCLE] = new FXXPMIcon(a, vshape_motorcycle_xpm);
     myIcons[GUIIcon::VSHAPE_PASSENGER] = new FXXPMIcon(a, vshape_passenger_xpm);
@@ -1118,6 +1123,9 @@ GUIIconSubSys::GUIIconSubSys(FXApp* a) {
     myIcons[GUIIcon::VSHAPE_POLICE] = new FXXPMIcon(a, vshape_police_xpm);
     myIcons[GUIIcon::VSHAPE_RICKSHAW] = new FXXPMIcon(a, vshape_rickshaw_xpm);
     myIcons[GUIIcon::VSHAPE_AIRCRAFT] = new FXXPMIcon(a, vshape_aircraft_xpm);
+    myIcons[GUIIcon::VSHAPE_DRONE] = new FXXPMIcon(a, vshape_drone_xpm);
+    myIcons[GUIIcon::VSHAPE_WHEELCHAIR] = new FXXPMIcon(a, vshape_wheelchair_xpm);
+    myIcons[GUIIcon::VSHAPE_CABLE_CAR] = new FXXPMIcon(a, vshape_cable_car_xpm);
     myIcons[GUIIcon::VSHAPE_SCOOTER] = new FXXPMIcon(a, vshape_scooter_xpm);
     myIcons[GUIIcon::VSHAPE_UNKNOWN] = new FXXPMIcon(a, vshape_unknown_xpm);
 

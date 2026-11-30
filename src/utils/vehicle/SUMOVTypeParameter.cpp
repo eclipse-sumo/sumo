@@ -32,6 +32,7 @@
 #include <utils/options/OptionsCont.h>
 #include <utils/xml/SUMOXMLDefinitions.h>
 #include <utils/emissions/PollutantsInterface.h>
+#include <utils/sysframe/XMLHelpers.h>
 
 #define EMPREFIX std::string("HBEFA4/")
 #define TTT_UNSET SUMOTime_MIN
@@ -104,7 +105,7 @@ SUMOVTypeParameter::VClassDefaultValues::VClassDefaultValues(SUMOVehicleClass vc
             desiredMaxSpeed = DEFAULT_PEDESTRIAN_SPEED;
             width = 0.72;
             height = 1.2;
-            shape = SUMOVehicleShape::PEDESTRIAN;
+            shape = SUMOVehicleShape::WHEELCHAIR;
             osgFile = "humanResting.obj";
             emissionClass = PollutantsInterface::getClassByName(EMPREFIX + "zero", vclass);
             mass = 90.; // 20 (empty) + 70 (person)
@@ -298,11 +299,17 @@ SUMOVTypeParameter::VClassDefaultValues::VClassDefaultValues(SUMOVehicleClass vc
             break;
         case SVC_DRONE:
             width = 0.5;
+            shape = SUMOVehicleShape::DRONE;
             break;
         case SVC_AIRCRAFT:
             // Airbus A380
             shape = SUMOVehicleShape::AIRCRAFT;
             width = 79.8;
+            break;
+        case SVC_CABLE_CAR:
+            width = 1.5;
+            height = 2.2;
+            shape = SUMOVehicleShape::CABLE_CAR;
             break;
         case SVC_SHIP:
             width = 4;
@@ -626,7 +633,7 @@ SUMOVTypeParameter::write(OutputDevice& dev) const {
         dev.closeTag();
     }
     // Write rest of parameters
-    writeParams(dev);
+    XMLHelpers::writeParams(dev, *this);
     // close tag
     dev.closeTag();
 }
@@ -869,6 +876,7 @@ SUMOVTypeParameter::initRailVisualizationParameters(const std::string fileName) 
                 frontSeatPos = 1.2;
                 break;
             case SUMOVehicleShape::BICYCLE:
+            case SUMOVehicleShape::BICYCLE_CARGO:
                 frontSeatPos = 0.6;
                 break;
             case SUMOVehicleShape::MOPED:

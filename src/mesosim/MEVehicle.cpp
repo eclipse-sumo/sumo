@@ -22,12 +22,15 @@
 
 #include <iostream>
 #include <cassert>
+#include <cmath>
+#include <limits>
 #include <utils/common/StdDefs.h>
 #include <utils/common/FileHelpers.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/geom/GeomHelper.h>
 #include <utils/iodevices/OutputDevice.h>
 #include <utils/xml/SUMOSAXAttributes.h>
+#include <utils/sysframe/XMLHelpers.h>
 #include <microsim/devices/MSDevice_Tripinfo.h>
 #include <microsim/devices/MSDevice_Vehroutes.h>
 #include <microsim/devices/MSDevice_Taxi.h>
@@ -71,14 +74,39 @@ MEVehicle::getBackPositionOnLane(const MSLane* /* lane */) const {
 }
 
 
+void
+MEVehicle::setMesoPosition(double pos, int overlap) {
+    if (myLastMesoPositionStep < SIMSTEP) {
+        // positions may be recomputed several times within a step,
+        // keep the last position of the previous step for measuring the movement
+        myPrevStepMesoPosition = myLastMesoPosition;
+        myPrevStepMesoPositionTime = myLastMesoPositionStep;
+    }
+    myMesoPosition = pos;
+    myMesoPositionOverlap = overlap;
+    myLastMesoPosition = pos;
+    myLastMesoPositionStep = SIMSTEP;
+}
+
+
+double
+MEVehicle::getMesoPositionSpeed() const {
+    // make sure the positions of the current step are computed
+    const double pos = getPositionOnLane();
+    if (myLastMesoPositionStep != SIMSTEP || myPrevStepMesoPositionTime == SUMOTime_MIN) {
+        return -1.;
+    }
+    return (pos - myPrevStepMesoPosition) / STEPS2TIME(SIMSTEP - myPrevStepMesoPositionTime);
+}
+
+
 double
 MEVehicle::getPositionOnLane() const {
-    if (MSGlobals::gMesoInterpolatePos) {
-        // interpolation may cause problems with arrivals and calibrators
-        const auto& mesoPos = getEdge()->getMesoPositions();
-        const auto& posIt = mesoPos.find(this);
-        if (posIt != mesoPos.end()) {
-            return posIt->second.first;
+    if (MSGlobals::gMesoInterpolatePos && mySegment != nullptr
+            && !MESegment::isInvalid(mySegment) && myQueIndex >= 0 && myQueIndex < mySegment->numQueues()) {
+        mySegment->updateMesoPositions();
+        if (myMesoPosition != -std::numeric_limits<double>::max()) {
+            return myMesoPosition;
         }
     }
     return mySegment == nullptr ? 0. : (double)mySegment->getIndex() * mySegment->getLength();
@@ -151,7 +179,7 @@ MEVehicle::getAverageSpeed() const {
         return 0;
     } else {
         return MIN2(s->getLength() / STEPS2TIME(myEventTime - myLastEntryTime),
-                    getEdge()->getLanes()[myQueIndex]->getVehicleMaxSpeed(this));
+                    s->getVehicleMaxSpeed(*this, myQueIndex));
     }
 }
 
@@ -331,7 +359,7 @@ MEVehicle::resumeFromStopping() {
         myStops.pop_front();
         if (myEventTime > now) {
             // if this is an aborted stop we need to change the event time of the vehicle
-            const bool isLeader = mySegment->getQueue(myQueIndex).back() == this;
+            const bool isLeader = myQueIndex != MESegment::PARKING_QUEUE && mySegment->getQueue(myQueIndex).back() == this;
             if (isLeader) {
                 MSGlobals::gMesoNet->removeLeaderCar(this);
                 myEventTime = now + 1;
@@ -568,8 +596,8 @@ MEVehicle::getBaseInfluencer() const {
 
 void
 MEVehicle::onRemovalFromNet(const MSMoveReminder::Notification reason) {
-    MSGlobals::gMesoNet->removeLeaderCar(this);
     MSGlobals::gMesoNet->changeSegment(this, MSNet::getInstance()->getCurrentTimeStep(), nullptr, reason);
+    MSGlobals::gMesoNet->removeLeaderCar(this);
 }
 
 
@@ -631,7 +659,7 @@ MEVehicle::saveState(OutputDevice& out) {
         stop.write(out);
     }
     // save parameters
-    myParameter->writeParams(out);
+    XMLHelpers::writeParams(out, *myParameter);
     for (MSDevice* dev : myDevices) {
         dev->saveState(out);
     }

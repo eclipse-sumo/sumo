@@ -540,6 +540,7 @@ GUIBaseVehicle::drawOnPos(const GUIVisualizationSettings& s, const Position& pos
             switch (getVType().getGuiShape()) {
                 case SUMOVehicleShape::PEDESTRIAN:
                 case SUMOVehicleShape::BICYCLE:
+                case SUMOVehicleShape::BICYCLE_CARGO:
                 case SUMOVehicleShape::SCOOTER:
                 case SUMOVehicleShape::ANT:
                 case SUMOVehicleShape::SHIP:
@@ -547,6 +548,9 @@ GUIBaseVehicle::drawOnPos(const GUIVisualizationSettings& s, const Position& pos
                 case SUMOVehicleShape::RAIL_CARGO:
                 case SUMOVehicleShape::RAIL_CAR:
                 case SUMOVehicleShape::AIRCRAFT:
+                case SUMOVehicleShape::DRONE:
+                case SUMOVehicleShape::WHEELCHAIR:
+                case SUMOVehicleShape::CABLE_CAR:
                     break;
                 case SUMOVehicleShape::MOTORCYCLE:
                 case SUMOVehicleShape::MOPED:
@@ -890,7 +894,7 @@ GUIBaseVehicle::getScaleValue(const GUIVisualizationSettings& s, int activeSchem
 }
 
 
-// ------------ Additional visualisations
+// ------------ Additional visualizations
 bool
 GUIBaseVehicle::hasActiveAddVisualisation(GUISUMOAbstractView* const parent, int which) const {
     return myAdditionalVisualizations.find(parent) != myAdditionalVisualizations.end() && (myAdditionalVisualizations.find(parent)->second & which) != 0;

@@ -191,8 +191,7 @@ MSQueueExport::writeMesoQueue(OutputDevice* of, const MSEdge& edge, const MESegm
     const double lanesCovered = segment.numQueues() == 1 ? std::round(segment.getCapacity() / segLength) : 1.;
     // with interpolated positions a vehicle is queued if its position barely changed since the previous step
     const bool usePositions = MSGlobals::gMesoInterpolatePos;
-    const std::map<const MEVehicle*, std::pair<double, int> >* const mesoPos = usePositions ? &edge.getMesoPositions() : nullptr;
-    // positions and earliest exit times are interpolated as in MSEdge::getMesoPositions
+    // positions and earliest exit times are interpolated as in MESegment::updateMesoPositions
     SUMOTime earliestExitTime = segment.getQueueBlockTime(qIdx);
     // conservative exit times use the jam-dependent headway as in MESegment::getMeanSpeed
     SUMOTime conservativeExitTime = earliestExitTime;
@@ -223,12 +222,9 @@ MSQueueExport::writeMesoQueue(OutputDevice* of, const MSEdge& edge, const MESegm
         double pos = MIN2(maxPos, segmentOffset + segLength * (now - entry) / travelTime);
         bool slow;
         if (usePositions) {
-            const auto it = mesoPos->find(veh);
-            if (it != mesoPos->end()) {
-                pos = it->second.first;
-            }
+            pos = veh->getPositionOnLane();
             // vehicles without a position in the previous step have just entered the edge and are thus moving
-            const double posSpeed = edge.getMesoPositionSpeed(veh);
+            const double posSpeed = veh->getMesoPositionSpeed();
             // the tolerance allows for a threshold of 0 (vehicle did not move at all)
             slow = posSpeed >= 0 && posSpeed <= threshold + NUMERICAL_EPS;
         } else {

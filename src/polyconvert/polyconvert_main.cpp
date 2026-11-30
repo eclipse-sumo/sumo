@@ -33,13 +33,13 @@
 #include <utils/options/OptionsCont.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/StringTokenizer.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/ToString.h>
 #include <utils/iodevices/OutputDevice.h>
 #include <utils/importio/LineReader.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/geom/GeomConvHelper.h>
 #include <utils/geom/Boundary.h>
 #include <utils/xml/SUMOSAXReader.h>
@@ -208,6 +208,9 @@ fillOptions() {
     oc.doRegister("flatten", new Option_Bool(false));
     oc.addDescription("flatten", "Processing", TL("Remove all z-data"));
 
+    oc.doRegister("discard-overrides", new Option_StringVector({ "highway" }));
+    oc.addDescription("discard-overrides", "Processing", TL("Discard polygons if any of the given types are present and the typemape is set to discard it (even if other types match)"));
+
     // building defaults options
     oc.doRegister("color", new Option_String("0.2,0.5,1."));
     oc.addDescription("color", "Building Defaults", TL("Sets STR as default color"));
@@ -257,7 +260,7 @@ main(int argc, char** argv) {
         if (oc.isDefault("aggregate-warnings")) {
             oc.setDefault("aggregate-warnings", "5");
         }
-        MsgHandler::initOutputOptions();
+        SystemFrame::initOutputOptions();
         // build the projection
         double scale = 1.0;
         if ((oc.isSet("dlr-navteq-poly-files") || oc.isSet("dlr-navteq-poi-files")) && oc.isDefault("proj.scale")) {

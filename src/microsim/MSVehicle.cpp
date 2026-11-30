@@ -50,6 +50,7 @@
 #include <utils/iodevices/OutputDevice.h>
 #include <utils/xml/SUMOSAXAttributes.h>
 #include <utils/vehicle/SUMOVehicleParserHelper.h>
+#include <utils/sysframe/XMLHelpers.h>
 #include <microsim/lcmodels/MSAbstractLaneChangeModel.h>
 #include <microsim/transportables/MSPerson.h>
 #include <microsim/transportables/MSPModel.h>
@@ -4838,7 +4839,7 @@ MSVehicle::executeMove() {
         // State needs to be reset for all vehicles before the next call to MSEdgeControl::changeLanes
         if (myActionStep) {
             // check (#2681): Can this be skipped?
-            myLaneChangeModel->prepareStep();
+            myLaneChangeModel->prepareStep(oldLaneMaybeOpposite->getRNG());
         } else {
             myLaneChangeModel->resetSpeedLat();
 #ifdef DEBUG_ACTIONSTEPS
@@ -5498,14 +5499,35 @@ MSVehicle::setApproachingForAllLinks() {
     if (!myActionStep) {
         return;
     }
-    removeApproachingInformation(myLFLinkLanesPrev);
-    for (DriveProcessItem& dpi : myLFLinkLanes) {
+    // links approached in both steps are updated in place, the others are removed
+    auto approaches = [](const DriveItemVector & items, DriveItemVector::const_iterator end, const MSLink * link) {
+        for (DriveItemVector::const_iterator it = items.begin(); it != end; ++it) {
+            if (it->myLink == link) {
+                return true;
+            }
+        }
+        return false;
+    };
+    for (const DriveProcessItem& dpi : myLFLinkLanesPrev) {
+        if (dpi.myLink != nullptr && !approaches(myLFLinkLanes, myLFLinkLanes.end(), dpi.myLink)) {
+            dpi.myLink->removeApproaching(this);
+        }
+    }
+    myLaneChangeModel->removeShadowApproachingInformation();
+    for (DriveItemVector::iterator it = myLFLinkLanes.begin(); it != myLFLinkLanes.end(); ++it) {
+        DriveProcessItem& dpi = *it;
         if (dpi.myLink != nullptr) {
             if (dpi.myLink->getState() == LINKSTATE_ALLWAY_STOP) {
                 dpi.myArrivalTime += (SUMOTime)RandHelper::rand((int)2, getRNG()); // tie braker
             }
-            dpi.myLink->setApproaching(this, dpi.myArrivalTime, dpi.myArrivalSpeed, dpi.getLeaveSpeed(),
-                                       dpi.mySetRequest, dpi.myArrivalSpeedBraking, getWaitingTimeFor(dpi.myLink), dpi.myDistance, getLateralPositionOnLane());
+            // only the first registration counts on looped routes (emplace keeps it)
+            if (approaches(myLFLinkLanesPrev, myLFLinkLanesPrev.end(), dpi.myLink) && !approaches(myLFLinkLanes, it, dpi.myLink)) {
+                dpi.myLink->updateApproaching(this, dpi.myArrivalTime, dpi.myArrivalSpeed, dpi.getLeaveSpeed(),
+                                              dpi.mySetRequest, dpi.myArrivalSpeedBraking, getWaitingTimeFor(dpi.myLink), dpi.myDistance, getLateralPositionOnLane());
+            } else {
+                dpi.myLink->setApproaching(this, dpi.myArrivalTime, dpi.myArrivalSpeed, dpi.getLeaveSpeed(),
+                                           dpi.mySetRequest, dpi.myArrivalSpeedBraking, getWaitingTimeFor(dpi.myLink), dpi.myDistance, getLateralPositionOnLane());
+            }
         }
     }
     if (isRail()) {
@@ -7869,7 +7891,7 @@ MSVehicle::saveState(OutputDevice& out) {
         if ((stop.parametersSet & STOP_ENDED_SET) == 0) {
             out.writeAttr(SUMO_ATTR_ENDED, time2string(stop.ended));
         }
-        stop.writeParams(out);
+        XMLHelpers::writeParams(out, stop);
         out.closeTag();
     }
     // save upcoming stops
@@ -7877,7 +7899,7 @@ MSVehicle::saveState(OutputDevice& out) {
         stop.write(out);
     }
     // save parameters and device states
-    myParameter->writeParams(out);
+    XMLHelpers::writeParams(out, *myParameter);
     for (MSVehicleDevice* const dev : myDevices) {
         dev->saveState(out);
     }

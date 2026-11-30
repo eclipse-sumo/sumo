@@ -148,6 +148,9 @@ MSLCM_LC2013::initDerivedParameters() {
         myChangeProbThresholdRight = (long long int)((0.2 / mySpeedGainRight) / mySpeedGainParam * HYST_PRECISION);
         myChangeProbThresholdLeft = (long long int)(0.2 / mySpeedGainParam * HYST_PRECISION);
     }
+    // the keepRight threshold scales the probability increment as well, so its value only serves as a reference.
+    // It must not become infinite when speedGain is disabled because this would disable keepRight as well (#17793)
+    myKeepRightProbThreshold = (long long int)((0.2 / mySpeedGainRight) / (mySpeedGainParam <= 0 ? 1. : mySpeedGainParam) * HYST_PRECISION);
 }
 
 
@@ -1043,8 +1046,8 @@ MSLCM_LC2013::informFollower(MSAbstractLaneChangeModel::MSLCMessager& msgPass,
 
 
 void
-MSLCM_LC2013::prepareStep() {
-    MSAbstractLaneChangeModel::prepareStep();
+MSLCM_LC2013::prepareStep(SumoRNG* rng) {
+    MSAbstractLaneChangeModel::prepareStep(rng);
     // keep information about strategic change direction
     if (!isChangingLanes()) {
         myOwnState = (myOwnState & LCA_STRATEGIC) ? (myOwnState & LCA_WANTS_LANECHANGE) : 0;
@@ -1070,7 +1073,7 @@ MSLCM_LC2013::prepareStep() {
             // random drift
             double deltaPosLat = OUProcess::step(oldPosLat,
                                                  myVehicle.getActionStepLengthSecs(),
-                                                 MAX2(NUMERICAL_EPS, (1 - mySigma) * 100), mySigma) - oldPosLat;
+                                                 MAX2(NUMERICAL_EPS, (1 - mySigma) * 100), mySigma, rng) - oldPosLat;
             deltaPosLat = MAX2(MIN2(deltaPosLat, maxDist), -maxDist);
             scaledDelta = deltaPosLat * myVehicle.getSpeed() / myVehicle.getLane()->getSpeedLimit();
         }
@@ -1777,8 +1780,7 @@ MSLCM_LC2013::_wantsChange(
                 fullSpeedDrivingSeconds = MIN2(fullSpeedDrivingSeconds, fullSpeedGap / (vMax - leader.first->getSpeed()));
             }
 
-            const double deltaProb = (myChangeProbThresholdRight == std::numeric_limits<long long int>::max()) ? 0 :
-                                     ((double)myChangeProbThresholdRight * (fullSpeedDrivingSeconds / acceptanceTime) / KEEP_RIGHT_TIME);
+            const double deltaProb = (double)myKeepRightProbThreshold * (fullSpeedDrivingSeconds / acceptanceTime) / KEEP_RIGHT_TIME;
             myKeepRightProbability -= (long long int)(myVehicle.getActionStepLengthSecs() * deltaProb);
 
             //std::cout << STEPS2TIME(currentTime)
@@ -1807,7 +1809,7 @@ MSLCM_LC2013::_wantsChange(
                           << "\n";
             }
 #endif
-            if ((long long int)((double)myKeepRightProbability * myKeepRightParam) < -myChangeProbThresholdRight) {
+            if ((long long int)((double)myKeepRightProbability * myKeepRightParam) < -myKeepRightProbThreshold) {
                 req = ret | lca | LCA_KEEPRIGHT;
                 if (!cancelRequest(req, laneOffset)) {
                     return ret | req;
@@ -2188,7 +2190,7 @@ MSLCM_LC2013::getParameter(const std::string& key) const {
     } else if (key == "speedGainLP") {
         return toString(mySpeedGainProbabilityLeft / myChangeProbThresholdLeft);
     } else if (key == "keepRightP") {
-        return toString((double)myKeepRightProbability * myKeepRightParam / -(double)myChangeProbThresholdRight);
+        return toString((double)myKeepRightProbability * myKeepRightParam / -(double)myKeepRightProbThreshold);
     }
     throw InvalidArgument("Parameter '" + key + "' is not supported for laneChangeModel of type '" + toString(myModel) + "'");
 }

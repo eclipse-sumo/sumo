@@ -246,6 +246,14 @@ public:
         return myQueues[index].getVehicles();
     }
 
+    /// @brief Update interpolated positions for all vehicles on this segment
+    void updateMesoPositions() const;
+
+    /// @brief Invalidate the cached interpolated positions
+    void invalidateMesoPositions() const {
+        myMesoPositionUpdateTime = SUMOTime_MIN;
+    }
+
     inline SUMOTime getQueueBlockTime(int index) const {
         assert(index < (int)myQueues.size());
         return myQueues[index].getBlockTime();
@@ -321,6 +329,9 @@ public:
      * @return the average speed on the segment
      */
     double getMeanSpeed(bool useCache) const;
+
+    /// @brief Maximum vehicle speed for the given queue, accounting for internal junction segments.
+    double getVehicleMaxSpeed(const MEVehicle& veh, int queueIndex) const;
 
     /// @brief reset myLastMeanSpeedUpdate
     void resetCachedSpeeds();
@@ -578,6 +589,11 @@ protected:
     /// @brief check jam-avoidance constraints during insertion
     virtual bool hasSpaceForInsertion(const Queue& q, int qIdx, double newOccupancy, SUMOTime entryTime) const;
 
+    /// @brief whether space vacated by vehicles that left the given queue has not yet reached the upstream end
+    virtual bool hasTravelingGaps(int /*qIdx*/, SUMOTime /*time*/) const {
+        return false;
+    }
+
     /// @brief the (distance, depth) pairs at which a downstream edge was searched with a given lane reach
     typedef std::map<std::pair<const MSEdge*, std::vector<int> >, std::vector<std::pair<double, int> > > SearchedMap;
 
@@ -666,6 +682,9 @@ protected:
 
     /// @brief the time at which myMeanSpeed was last updated
     mutable SUMOTime myLastMeanSpeedUpdate;
+
+    /// @brief The time step of the last interpolated position update
+    mutable SUMOTime myMesoPositionUpdateTime = SUMOTime_MIN;
 
 private:
     /// @brief Invalidated copy constructor.

@@ -668,6 +668,7 @@ enum class GUIIcon {
     /// @{
     VSHAPE_PEDESTRIAN,
     VSHAPE_BICYCLE,
+    VSHAPE_BICYCLE_CARGO,
     VSHAPE_MOPED,
     VSHAPE_MOTORCYCLE,
     VSHAPE_PASSENGER,
@@ -697,6 +698,9 @@ enum class GUIIcon {
     VSHAPE_SCOOTER,
     VSHAPE_UNKNOWN,
     VSHAPE_AIRCRAFT,
+    VSHAPE_DRONE,
+    VSHAPE_WHEELCHAIR,
+    VSHAPE_CABLE_CAR,
     /// @}
 
     /// @name icons for status

@@ -47,6 +47,8 @@ set(microsim_transportables_STAT_SRCS
 
 add_library(microsim_transportables STATIC ${microsim_transportables_STAT_SRCS} ${remote_model})
 target_link_libraries(microsim_transportables PUBLIC
+    microsim microsim_devices microsim_trigger foreign_tcpip utils_common utils_geom utils_iodevices utils_options
+    utils_shapes utils_sysframe utils_vehicle ${GEOS_LIBRARY}
     $<$<BOOL:${HAVE_JUPEDSIM_LEGACY}>:jupedsim::jupedsim>
     $<$<BOOL:${jps_grpc_enabled}>:gRPC::grpc++_unsecure>
     $<$<BOOL:${jps_grpc_enabled}>:protobuf::libprotobuf-lite>
@@ -65,6 +67,10 @@ if (HAVE_JUPEDSIM_GRPC)
                       OUT_VAR jps_grpc_generated)
     foreach (jps_gen ${jps_cpp_generated} ${jps_grpc_generated})
         set_source_files_properties(${jps_gen} PROPERTIES GENERATED TRUE)
+        if (MSVC)
+            # disabling warnings about class layout, implicit constructor / assignment operator deletion, ...
+            set_source_files_properties(${jps_gen} PROPERTIES COMPILE_OPTIONS "/wd4100;/wd4267;/wd4365;/wd4371;/wd4514;/wd4625;/wd4626;/wd4702;/wd4710;/wd4711;/wd4820;/wd4946;/wd5026;/wd5027;/wd5045")
+        endif ()
         target_sources(microsim_transportables PRIVATE "$<${jps_grpc_enabled}:${jps_gen}>")
     endforeach ()
     protobuf_generate(TARGET microsim_transportables PROTOS "${jps_proto}" LANGUAGE python APPEND_PATH PROTOC_OUT_DIR "${jps_python_dir}")

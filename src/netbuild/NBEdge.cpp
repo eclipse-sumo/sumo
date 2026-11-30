@@ -338,6 +338,7 @@ NBEdge::NBEdge(const std::string& id, NBNode* from, NBNode* to, const NBEdge* tp
     mySignalNode(to == tpl->myTo ? tpl->mySignalNode : nullptr),
     myIsOffRamp(false),
     myIsBidi(tpl->myIsBidi),
+    myRoundaboutGuessExcluded(tpl->myRoundaboutGuessExcluded),
     myIndex(-1) {
     init(numLanes > 0 ? numLanes : tpl->getNumLanes(), myGeom.size() > 0, "");
     for (int i = 0; i < getNumLanes(); i++) {
@@ -467,7 +468,7 @@ NBEdge::init(int noLanes, bool tryIgnoreNodePositions, const std::string& origID
     if (myFrom == nullptr || myTo == nullptr) {
         throw ProcessError(TLF("At least one of edge's '%' nodes is not known.", myID));
     }
-    if (!SUMOXMLDefinitions::isValidNetID(myID)) {
+    if (!StringUtils::isValidNetID(myID)) {
         throw ProcessError(TLF("Invalid edge id '%'.", myID));
     }
     // revisit geometry
@@ -4094,6 +4095,7 @@ NBEdge::expandableBy(NBEdge* possContinuation, std::string& reason) const {
 
 void
 NBEdge::append(NBEdge* e) {
+    myRoundaboutGuessExcluded |= e->myRoundaboutGuessExcluded;
     // append geometry
     myGeom.append(e->myGeom);
     for (int i = 0; i < (int)myLanes.size(); i++) {

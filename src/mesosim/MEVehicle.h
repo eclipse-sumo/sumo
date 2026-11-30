@@ -22,7 +22,7 @@
 
 #include <iostream>
 #include <cassert>
-#include <map>
+#include <limits>
 #include <vector>
 #include <microsim/MSBaseVehicle.h>
 #include <microsim/MSEdge.h>
@@ -248,8 +248,20 @@ public:
      * @param[in] q The current que
      */
     inline virtual void setSegment(MESegment* s, int idx = 0) {
+        if (!MESegment::isInvalid(mySegment)) {
+            mySegment->invalidateMesoPositions();
+        }
+        if (MESegment::isInvalid(s) || MESegment::isInvalid(mySegment) || &s->getEdge() != &mySegment->getEdge()) {
+            // positions are measured along the edge, the movement can only be tracked on the same edge
+            myLastMesoPositionStep = SUMOTime_MIN;
+            myPrevStepMesoPositionTime = SUMOTime_MIN;
+        }
+        invalidateMesoPosition();
         mySegment = s;
         myQueIndex = idx;
+        if (!MESegment::isInvalid(mySegment)) {
+            mySegment->invalidateMesoPositions();
+        }
     }
 
 
@@ -267,6 +279,29 @@ public:
      */
     inline int getQueIndex() const {
         return myQueIndex;
+    }
+
+    /// @brief Returns the cached interpolated mesoscopic position
+    double getMesoPosition() const {
+        return myMesoPosition;
+    }
+
+    /// @brief Sets the interpolated position and lateral overlap offset
+    void setMesoPosition(double pos, int overlap);
+
+    /** @brief Returns the speed implied by the change of the interpolated position since the previous simulation step
+     * @return the travelled distance divided by the elapsed time or -1 if the vehicle had no position on this edge in the previous step
+     */
+    double getMesoPositionSpeed() const;
+
+    /// @brief Returns the lateral offset used to visualize overlapping mesoscopic vehicles
+    int getMesoPositionOverlap() const {
+        return myMesoPositionOverlap;
+    }
+
+    /// @brief Invalidates the cached interpolated position
+    void invalidateMesoPosition() {
+        myMesoPosition = -std::numeric_limits<double>::max();
     }
 
     /** @brief Get the vehicle's lateral position on the edge of the given lane
@@ -426,6 +461,24 @@ protected:
 
     /// @brief Whether this vehicle was jammed on it's previous normal segment
     bool myWasJammed;
+
+    /// @brief The interpolated mesoscopic position on the current edge (-maxdouble when invalid)
+    double myMesoPosition = -std::numeric_limits<double>::max();
+
+    /// @brief The lateral offset used to visualize overlapping mesoscopic vehicles
+    int myMesoPositionOverlap = 0;
+
+    /// @brief The last interpolated position on the current edge (not reset by invalidation)
+    double myLastMesoPosition = 0.;
+
+    /// @brief The simulation step in which myLastMesoPosition was computed
+    SUMOTime myLastMesoPositionStep = SUMOTime_MIN;
+
+    /// @brief The last interpolated position on the current edge computed in the previous step
+    double myPrevStepMesoPosition = 0.;
+
+    /// @brief The simulation step of myPrevStepMesoPosition
+    SUMOTime myPrevStepMesoPositionTime = SUMOTime_MIN;
 
     /// @brief An instance of a velocity/lane influencing instance; built in "getInfluencer"
     BaseInfluencer* myInfluencer;

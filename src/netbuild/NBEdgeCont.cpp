@@ -29,7 +29,7 @@
 #include <cmath>
 #include <utils/geom/Boundary.h>
 #include <utils/geom/GeomHelper.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/geom/GeomConvHelper.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/ToString.h>
@@ -1024,6 +1024,9 @@ NBEdgeCont::joinSameNodeConnectingEdges(NBDistrictCont& dc,
         NBEdge* newEdge = new NBEdge(id, from, to, "", speed, NBEdge::UNSPECIFIED_FRICTION, nolanes, priority,
                                      NBEdge::UNSPECIFIED_WIDTH, NBEdge::UNSPECIFIED_OFFSET,
                                      tpledge->myLaneSpreadFunction, tpledge->getStreetName());
+        newEdge->setRoundaboutGuessExcluded(std::any_of(edges.begin(), edges.end(), [](const NBEdge* edge) {
+            return edge->isRoundaboutGuessExcluded();
+        }));
         // copy lane attributes
         int laneIndex = 0;
         for (i = edges.begin(); i != edges.end(); ++i) {
@@ -1225,6 +1228,29 @@ NBEdgeCont::getGeneratedFrom(const std::string& id) const {
 }
 
 
+static bool
+hasStraightPriorityApproach(const EdgeVector& loop) {
+    for (size_t i = 0; i < loop.size(); ++i) {
+        const NBEdge* ringIn = loop[i];
+        const NBEdge* ringOut = loop[(i + 1) % loop.size()];
+        const NBNode* node = ringIn->getToNode();
+        const double outAngle = ringOut->getAngleAtNode(node);
+        const double ringTurn = std::abs(NBHelpers::relAngle(ringIn->getAngleAtNode(node), outAngle));
+        if (ringTurn <= 30.) {
+            continue;
+        }
+        for (const NBEdge* approach : node->getIncomingEdges()) {
+            if (approach->getPriority() > ringIn->getPriority()
+                    && (approach->getPermissions() & ringOut->getPermissions() & ~SVC_PEDESTRIAN) != 0
+                    && std::abs(NBHelpers::relAngle(approach->getAngleAtNode(node), outAngle)) <= 15.) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+
 int
 NBEdgeCont::guessRoundabouts() {
     myGuessedRoundabouts.clear();
@@ -1422,8 +1448,32 @@ NBEdgeCont::guessRoundabouts() {
             for (const NBEdge* const le : loopEdges) {
                 loopLength += le->getLoadedLength();
             }
-            if (formFactor(loopEdges) > 0.6
+            if (formFactor(loopEdges) > 0.8
                     && loopLength < OptionsCont::getOptions().getFloat("roundabouts.guess.max-length")) {
+                // Preserve explicitly loaded roundabouts.
+                const bool loaded = std::any_of(loopEdges.begin(), loopEdges.end(), [&loadedRoundaboutEdges](NBEdge* edge) {
+                    return loadedRoundaboutEdges.count(edge) != 0;
+                });
+                if (!loaded) {
+                    const bool excluded = std::any_of(loopEdges.begin(), loopEdges.end(), [](const NBEdge* edge) {
+                        // Netconvert can also load previously converted OSM networks.
+                        if (edge->isRoundaboutGuessExcluded()) {
+                            return true;
+                        }
+                        const auto types = StringTokenizer(edge->getTypeID(), "|").getVector();
+                        return std::any_of(types.begin(), types.end(), [](const std::string& type) {
+                            return type == "highway.service"
+                                   || (StringUtils::startsWith(type, "highway.") && StringUtils::endsWith(type, "_link"));
+                        });
+                    });
+                    const bool allSignals = std::all_of(loopEdges.begin(), loopEdges.end(), [](const NBEdge* edge) {
+                        const NBNode* node = edge->getToNode();
+                        return node->isTrafficLight() || node->isTLControlled();
+                    });
+                    if (excluded || allSignals || hasStraightPriorityApproach(loopEdges)) {
+                        continue;
+                    }
+                }
                 // collected edges are marked in markRoundabouts
                 EdgeSet guessed(loopEdges.begin(), loopEdges.end());
                 if (loadedRoundaboutEdges.count(loopEdges.front()) != 0) {

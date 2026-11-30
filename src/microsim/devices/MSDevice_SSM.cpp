@@ -31,7 +31,7 @@
 #include <utils/common/FileHelpers.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/common/StringUtils.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/geom/GeomHelper.h>
 #include <utils/geom/Position.h>
 #include <utils/options/OptionsCont.h>

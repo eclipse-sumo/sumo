@@ -13,6 +13,9 @@ plain
 # two vehicles saved and reloaded
 precision
 
+# the odometer and the tripinfo device are saved with save-state.precision
+state_precision
+
 # include route and vtype dists
 dists
 dists2
@@ -169,3 +172,6 @@ meso_ltm_queue_state
 meso_actuated_detectors
 # tripinfo devices that were added when loading state keep their values and the meso timeLoss when saving and loading again
 meso_tripinfo_state
+
+# the tripinfo device's reminder state survives loading state
+meso_tripinfo_vss

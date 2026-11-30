@@ -27,6 +27,7 @@
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/MsgRetrievingFunction.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/options/Option.h>
 #include <utils/options/OptionsIO.h>
@@ -102,6 +103,10 @@ GUILoadThread::run() {
             OptionsIO::getOptions();
         } else {
             // triggered at application start
+            if (oc.isSet("configuration-file")) {
+                // remember the file before parsing so it can be reloaded after an error
+                myFile = oc.getString("configuration-file");
+            }
             OptionsIO::loadConfiguration();
             if (oc.isSet("configuration-file")) {
                 myFile = oc.getString("configuration-file");
@@ -127,7 +132,7 @@ GUILoadThread::run() {
             // but initOutputOptions must come before checkOptions (so that warnings are printed)
             oc.setDefault("verbose", "true");
         }
-        MsgHandler::initOutputOptions();
+        SystemFrame::initOutputOptions();
         if (!MSFrame::checkOptions()) {
             throw ProcessError();
         }

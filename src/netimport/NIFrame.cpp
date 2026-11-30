@@ -35,7 +35,7 @@
 #include <utils/common/RandHelper.h>
 #include <netbuild/NBNetBuilder.h>
 #include <netwrite/NWFrame.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include "NIImporter_DlrNavteq.h"
 #include "NIFrame.h"
 

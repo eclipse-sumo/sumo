@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-05T23:21:01.585486+01:00 by Eclipse SUMO sumo v1_28_0+0457-a861f1934c2
+<!-- generated on 2026-11-24T07:59:40.785836+01:00 by Eclipse SUMO sumo v1_28_0+0782-18a99cddeeb
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -47,7 +47,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <detector xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/det_e1meso_file.xsd">
-    <interval begin="0.00" end="900.00" id="end2_0" sampledSeconds="1631.68" density="18.76" laneDensity="18.76" occupancy="5.63" waitingTime="0.00" timeLoss="165.05" speed="32.30" speedRelative="0.90" departed="0" arrived="545" entered="546" left="0" flow="2181.17" distance="52699.94"/>
-    <interval begin="900.00" end="1800.00" id="end2_0" sampledSeconds="1962.39" density="22.56" laneDensity="22.56" occupancy="6.77" waitingTime="0.00" timeLoss="202.01" speed="31.83" speedRelative="0.88" departed="13" arrived="645" entered="636" left="0" flow="2585.65" distance="62472.61"/>
-    <interval begin="1800.00" end="2689.00" id="end2_0" sampledSeconds="1840.21" density="21.42" laneDensity="21.42" occupancy="6.43" waitingTime="0.00" timeLoss="203.41" speed="31.95" speedRelative="0.89" departed="0" arrived="610" entered="605" left="0" flow="2463.29" distance="58788.75"/>
+    <interval begin="0.00" end="900.00" id="end2_0" sampledSeconds="1643.09" density="18.89" laneDensity="18.89" occupancy="5.67" waitingTime="0.00" timeLoss="202.24" speed="31.60" speedRelative="0.88" departed="0" arrived="536" entered="539" left="0" flow="2149.03" distance="51923.34"/>
+    <interval begin="900.00" end="1800.00" id="end2_0" sampledSeconds="1958.42" density="22.52" laneDensity="22.52" occupancy="6.75" waitingTime="0.00" timeLoss="222.35" speed="31.65" speedRelative="0.88" departed="6" arrived="641" entered="637" left="0" flow="2565.40" distance="61983.42"/>
+    <interval begin="1800.00" end="2700.00" id="end2_0" sampledSeconds="1879.30" density="21.61" laneDensity="21.61" occupancy="6.48" waitingTime="0.00" timeLoss="225.20" speed="31.33" speedRelative="0.87" departed="0" arrived="609" entered="608" left="0" flow="2436.89" distance="58878.48"/>
+    <interval begin="2700.00" end="2720.00" id="end2_0" sampledSeconds="34.44" density="17.82" laneDensity="17.82" occupancy="5.34" waitingTime="0.00" timeLoss="1.61" speed="34.15" speedRelative="0.95" departed="0" arrived="14" entered="10" left="0" flow="2190.36" distance="1176.04"/>
 </detector>
