@@ -117,7 +117,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="ego" x="104.95" y="0.00" angle="0.00" type="egoType" speed="13.89" pos="0.00" edge="SC" slope="0.00"/>
         <vehicle id="foe.0" x="200.00" y="104.95" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge=":C_6" slope="0.00"/>
         <vehicle id="foe.1" x="200.00" y="101.65" angle="270.00" type="foeType" speed="0.00" pos="0.00" edge="EC" slope="0.00"/>
-        <vehicle id="foe.2" x="200.00" y="104.95" angle="270.00" type="foeType" speed="11.99" pos="0.00" edge="EC" slope="0.00"/>
+        <vehicle id="foe.2" x="200.00" y="104.95" angle="270.00" type="foeType" speed="11.12" pos="0.00" edge="EC" slope="0.00"/>
         <vehicle id="foe.3" x="200.00" y="101.65" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge="EC" slope="0.00"/>
         <vehicle id="foe.4" x="200.00" y="104.95" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge="EC" slope="0.00"/>
     </timestep>
@@ -125,24 +125,24 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="ego" x="104.95" y="0.00" angle="0.00" type="egoType" speed="13.89" pos="0.00" edge="SC" slope="0.00"/>
         <vehicle id="foe.0" x="200.00" y="104.95" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge=":C_6" slope="0.00"/>
         <vehicle id="foe.1" x="200.00" y="104.95" angle="270.00" type="foeType" speed="13.88" pos="0.00" edge=":C_6" slope="0.00"/>
-        <vehicle id="foe.2" x="200.00" y="104.95" angle="270.00" type="foeType" speed="11.99" pos="0.00" edge="EC" slope="0.00"/>
-        <vehicle id="foe.3" x="200.00" y="101.65" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge="EC" slope="0.00"/>
+        <vehicle id="foe.2" x="200.00" y="104.95" angle="270.00" type="foeType" speed="11.12" pos="0.00" edge="EC" slope="0.00"/>
+        <vehicle id="foe.3" x="200.00" y="101.65" angle="270.00" type="foeType" speed="12.95" pos="0.00" edge="EC" slope="0.00"/>
         <vehicle id="foe.4" x="200.00" y="104.95" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge="EC" slope="0.00"/>
     </timestep>
     <timestep time="47.00">
         <vehicle id="ego" x="104.95" y="0.00" angle="0.00" type="egoType" speed="13.89" pos="0.00" edge="SC" slope="0.00"/>
         <vehicle id="foe.0" x="91.95" y="104.95" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge="CW" slope="0.00"/>
         <vehicle id="foe.1" x="91.95" y="104.95" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge="CW" slope="0.00"/>
-        <vehicle id="foe.2" x="200.00" y="104.95" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge=":C_6" slope="0.00"/>
-        <vehicle id="foe.3" x="200.00" y="101.65" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge="EC" slope="0.00"/>
+        <vehicle id="foe.2" x="200.00" y="104.95" angle="270.00" type="foeType" speed="11.12" pos="0.00" edge="EC" slope="0.00"/>
+        <vehicle id="foe.3" x="200.00" y="101.65" angle="270.00" type="foeType" speed="12.95" pos="0.00" edge="EC" slope="0.00"/>
         <vehicle id="foe.4" x="200.00" y="104.95" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge="EC" slope="0.00"/>
     </timestep>
     <timestep time="48.00">
         <vehicle id="ego" x="104.95" y="0.00" angle="0.00" type="egoType" speed="13.89" pos="0.00" edge="SC" slope="0.00"/>
         <vehicle id="foe.0" x="91.95" y="104.95" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge="CW" slope="0.00"/>
         <vehicle id="foe.1" x="91.95" y="104.95" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge="CW" slope="0.00"/>
-        <vehicle id="foe.2" x="91.95" y="104.95" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge="CW" slope="0.00"/>
-        <vehicle id="foe.3" x="200.00" y="104.95" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge=":C_6" slope="0.00"/>
+        <vehicle id="foe.2" x="200.00" y="104.95" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge=":C_6" slope="0.00"/>
+        <vehicle id="foe.3" x="200.00" y="101.65" angle="270.00" type="foeType" speed="12.95" pos="0.00" edge="EC" slope="0.00"/>
         <vehicle id="foe.4" x="200.00" y="104.95" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge="EC" slope="0.00"/>
     </timestep>
     <timestep time="49.00">
@@ -150,7 +150,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="foe.0" x="91.95" y="104.95" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge="CW" slope="0.00"/>
         <vehicle id="foe.1" x="91.95" y="104.95" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge="CW" slope="0.00"/>
         <vehicle id="foe.2" x="91.95" y="104.95" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge="CW" slope="0.00"/>
-        <vehicle id="foe.3" x="91.95" y="104.95" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge="CW" slope="0.00"/>
+        <vehicle id="foe.3" x="200.00" y="104.95" angle="270.00" type="foeType" speed="13.88" pos="0.00" edge=":C_6" slope="0.00"/>
         <vehicle id="foe.4" x="200.00" y="104.95" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge="EC" slope="0.00"/>
     </timestep>
     <timestep time="50.00">
@@ -192,6 +192,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep time="55.00">
         <vehicle id="ego" x="104.95" y="0.00" angle="0.00" type="egoType" speed="0.00" pos="0.00" edge="SC" slope="0.00"/>
+        <vehicle id="foe.2" x="91.95" y="104.95" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge="CW" slope="0.00"/>
         <vehicle id="foe.3" x="91.95" y="104.95" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge="CW" slope="0.00"/>
         <vehicle id="foe.4" x="91.95" y="104.95" angle="270.00" type="foeType" speed="13.89" pos="0.00" edge="CW" slope="0.00"/>
     </timestep>

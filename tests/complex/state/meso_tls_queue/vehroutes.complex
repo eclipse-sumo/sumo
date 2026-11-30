@@ -47,20 +47,20 @@
         <route edges="WC CE" exitTimes="35.00 45.90"/>
     </vehicle>
 
-    <vehicle id="f.1" type="test" depart="3.00" departPos="0.00" departSpeed="10.00" speedFactor="0.9383" arrival="47.60">
-        <route edges="WC CE" exitTimes="36.70 47.60"/>
+    <vehicle id="f.1" type="test" depart="3.00" departPos="0.00" departSpeed="10.00" speedFactor="0.9383" arrival="48.20">
+        <route edges="WC CE" exitTimes="37.30 48.20"/>
     </vehicle>
 
-    <vehicle id="f.2" type="test" depart="6.00" departPos="0.00" departSpeed="10.00" speedFactor="1.0104" arrival="49.30">
-        <route edges="WC CE" exitTimes="38.40 49.30"/>
+    <vehicle id="f.2" type="test" depart="6.00" departPos="0.00" departSpeed="10.00" speedFactor="1.0104" arrival="50.50">
+        <route edges="WC CE" exitTimes="39.60 50.50"/>
     </vehicle>
 
-    <vehicle id="f.3" type="test" depart="9.00" departPos="0.00" departSpeed="10.00" speedFactor="1.0827" arrival="50.90">
-        <route edges="WC CE" exitTimes="40.10 50.90"/>
+    <vehicle id="f.3" type="test" depart="9.00" departPos="0.00" departSpeed="10.00" speedFactor="1.0827" arrival="52.70">
+        <route edges="WC CE" exitTimes="41.90 52.70"/>
     </vehicle>
 
-    <vehicle id="f.4" type="test" depart="12.00" departPos="0.00" departSpeed="10.00" speedFactor="1.0303" arrival="52.60">
-        <route edges="WC CE" exitTimes="41.70 52.60"/>
+    <vehicle id="f.4" type="test" depart="12.00" departPos="0.00" departSpeed="10.00" speedFactor="1.0303" arrival="55.00">
+        <route edges="WC CE" exitTimes="44.10 55.00"/>
     </vehicle>
 
 </routes>

@@ -46,39 +46,39 @@
     <route id="r" state="1" edges="WC CE"/>
     <delay number="5" begin="5" end="0" depart="0.00" time="0.00" speedFactor="1.08" decel="4.50"/>
     <vType id="test" maxSpeed="10.00" speedFactor="normc(1.00,0.10,0.20,2.00)" sigma="0"/>
-    <vehicle id="f.0" type="test" depart="0.00" departPos="0.00" departSpeed="max" route="r" distance="182.40 0" speedFactor="1.0600" state="2266 0 1 0 0 0 45880 36760 9223372036854774807 0 0 0 264 45880">
+    <vehicle id="f.0" type="test" depart="0.00" departPos="0.00" departSpeed="max" route="r" distance="182.40 0" speedFactor="1.0600" state="2266 0 1 0 0 0 45880 36760 9223372036854774807 0 0 0 262 45880">
         <device id="vehroute_f.0" state="10.00 0.00 -1.00 0" exitTimes="35000" edge="WC"/>
     </vehicle>
-    <vehicle id="f.1" type="test" depart="3.00" departPos="0.00" departSpeed="max" route="r" distance="91.20 0" speedFactor="0.9383" state="2266 3000 0 0 0 0 38429 36669 9223372036854774807 0 0 0 263 38429">
-        <device id="vehroute_f.1" state="10.00 0.00 -1.00 0" exitTimes="36700" edge="WC"/>
+    <vehicle id="f.1" type="test" depart="3.00" departPos="0.00" departSpeed="max" route="r" distance="91.20 0" speedFactor="0.9383" state="2266 3000 0 0 0 0 39029 37269 9223372036854774807 0 0 0 264 39029">
+        <device id="vehroute_f.1" state="10.00 0.00 -1.00 0" exitTimes="37300" edge="WC"/>
     </vehicle>
-    <vehicle id="f.2" type="test" depart="6.00" departPos="0.00" departSpeed="max" route="r" distance="0.00 0" speedFactor="1.0104" state="2266 6000 0 0 0 0 38338 6000 9223372036854774807 0 0 0 262 15120">
+    <vehicle id="f.2" type="test" depart="6.00" departPos="0.00" departSpeed="max" route="r" distance="0.00 0" speedFactor="1.0104" state="2266 6000 0 0 0 0 39538 6000 9223372036854774807 0 0 0 263 15120 6000 9120 15120">
         <device id="vehroute_f.2" state="10.00 0.00 -1.00 0"/>
     </vehicle>
-    <vehicle id="f.3" type="test" depart="9.00" departPos="0.00" departSpeed="max" route="r" distance="0.00 0" speedFactor="1.0827" state="2266 9000 0 0 0 0 18120 9000 9223372036854774807 0 0 0 -1 18120">
+    <vehicle id="f.3" type="test" depart="9.00" departPos="0.00" departSpeed="max" route="r" distance="0.00 0" speedFactor="1.0827" state="2266 9000 0 0 0 0 18120 9000 9223372036854774807 0 0 0 -1 18120 9000 9120 18120">
         <device id="vehroute_f.3" state="10.00 0.00 -1.00 0"/>
     </vehicle>
-    <vehicle id="f.4" type="test" depart="12.00" departPos="0.00" departSpeed="max" route="r" distance="0.00 0" speedFactor="1.0303" state="2266 12000 0 0 0 0 21120 12000 9223372036854774807 0 0 0 -1 21120">
+    <vehicle id="f.4" type="test" depart="12.00" departPos="0.00" departSpeed="max" route="r" distance="0.00 0" speedFactor="1.0303" state="2266 12000 0 0 0 0 21120 12000 9223372036854774807 0 0 0 -1 21120 12000 9120 21120">
         <device id="vehroute_f.4" state="10.00 0.00 -1.00 0"/>
     </vehicle>
     <segment id=":C_10:0">
-        <vehicles time="38429" blockTime="38337" value="f.1"/>
+        <vehicles time="38429" blockTime="38937" value="f.1"/>
     </segment>
     <segment id="CE:0">
         <vehicles time="-1" blockTime="38428" value="f.0"/>
     </segment>
     <segment id="WC:0">
-        <vehicles time="38338" blockTime="-9223372036854775808" value="f.4 f.3 f.2"/>
+        <vehicles time="39538" blockTime="-9223372036854775808" value="f.4 f.3 f.2"/>
         <vehicles time="-1" blockTime="-9223372036854775808" value=""/>
     </segment>
     <tlLogic id="C" programID="0" phase="0" duration="4500" until="38000" cycleTime="4500" active="0"/>
-    <tlLogic id="C" programID="test" phase="1" duration="2500" until="115000" cycleTime="37500" active="1"/>
+    <tlLogic id="C" programID="test" phase="1" duration="2500" until="115000" cycleTime="37500" active="1" state="-9223372036854775808 -9223372036854775808 -9223372036854775808 -9223372036854775808 -9223372036854775808 -9223372036854775808 -9223372036854775808 -9223372036854775808 -9223372036854775808 -9223372036854775808 35000 -9223372036854775808"/>
     <inductionLoop id="C_0_D0.0" time="-3600.00" next="" last="" headway="-1000"/>
     <inductionLoop id="C_0_D0.1" time="-3600.00" next="" last="" headway="-1000"/>
     <inductionLoop id="C_0_D1.0" time="-3600.00" next="" last="" headway="-1000"/>
     <inductionLoop id="C_0_D1.1" time="-3600.00" next="" last="" headway="-1000"/>
     <inductionLoop id="C_0_D2.0" time="-3600.00" next="" last="" headway="-1000"/>
     <inductionLoop id="C_0_D2.1" time="-3600.00" next="" last="" headway="-1000"/>
-    <inductionLoop id="C_0_D3.0" time="-3600.00" next="18771" last="37007" headway="1669"/>
-    <inductionLoop id="C_0_D3.1" time="-3600.00" next="" last="" headway="1669"/>
+    <inductionLoop id="C_0_D3.0" time="-3600.00" next="18771" last="35938 38207" headway="2269"/>
+    <inductionLoop id="C_0_D3.1" time="-3600.00" next="" last="" headway="2269"/>
 </snapshot>
