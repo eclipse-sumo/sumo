@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-08-28T14:39:04.768294+01:00 by Eclipse SUMO sumo v1_27_1+0536-b0be38ab3ae
+<!-- generated on 2026-11-30T14:25:20.269019+00:00 by Eclipse SUMO sumo v1.28.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -105,4 +105,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <tlsState time="10480.00" id="0" programID="0" phase="6" state="rrrrrrGGrrrrrrGG"/>
     <tlsState time="10486.00" id="0" programID="0" phase="7" state="rrrrrryyrrrrrryy"/>
     <tlsState time="10490.00" id="0" programID="0" phase="0" state="GGggrrrrGGggrrrr"/>
+    <tlsState time="10499.00" id="0" programID="0" phase="1" state="yyggrrrryyggrrrr"/>
+    <tlsState time="10503.00" id="0" programID="0" phase="2" state="rrGGrrrrrrGGrrrr"/>
+    <tlsState time="10509.00" id="0" programID="0" phase="3" state="rryyrrrrrryyrrrr"/>
+    <tlsState time="10513.00" id="0" programID="0" phase="4" state="rrrrGGggrrrrGGgg"/>
 </tlsStates>
