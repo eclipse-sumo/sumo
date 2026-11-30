@@ -24,7 +24,8 @@
 #include <string>
 #include <algorithm>
 #include <utils/foxtools/fxheader.h>
-// fx3d includes windows.h so we need to guard against macro pollution
+// Load the OpenGL declarations before FOX supplies its fallback macros.
+#include <utils/gui/globjects/GLIncludes.h>
 #include <fx3d.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringUtils.h>
