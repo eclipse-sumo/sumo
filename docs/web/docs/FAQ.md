@@ -1237,6 +1237,16 @@ Set a higher gui delay to avoid desynchronization of gui and simulation (drawing
 
 Install the [Noto Fonts](https://en.wikipedia.org/wiki/Noto_fonts) package for your distribution.
 
+### Missing Characters in Map Labels
+
+In builds with FreeType, use `--gui-map-font FILE` in sumo-gui or Netedit to load a font that supplies characters missing from the built-in map font. For example, on Windows you can use the Microsoft YaHei font collection for Chinese street names if it is installed.
+
+```cmd
+netedit --net-file network.net.xml --gui-map-font "C:\Windows\Fonts\msyh.ttc"
+```
+
+The same option accepts TrueType or OpenType fonts such as an installed Noto font that covers the required characters.
+
 ### How can I change the color theme of sumo-gui or netedit?
 
 SUMO uses the fox-toolkit which permits [system-wide and per-application settings](http://www.fox-toolkit.org/registry.html) that can be customized by the user.

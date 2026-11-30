@@ -493,6 +493,7 @@ configuration: [sumoConfiguration.xsd](https://sumo.dlr.de/xsd/neteditConfigurat
 | **--disable-laneIcons** {{DT_BOOL}} | Disable icons of special lanes; *default:* **false** |
 | **-T** {{DT_BOOL}}<br> **--disable-textures** {{DT_BOOL}} | Disable textures; *default:* **false** |
 | **-g** {{DT_FILE}}<br> **--gui-settings-file** {{DT_FILE}} | Load visualization settings from FILE |
+| **--gui-map-font** {{DT_FILE}} | Load an additional font from FILE for map characters missing from the default font |
 | **--registry-viewport** {{DT_BOOL}} | Load current viewport from registry; *default:* **false** |
 | **--window-size** {{DT_STR_LIST}} | Create initial window with the given x,y size |
 | **--window-pos** {{DT_STR_LIST}} | Create initial window at the given x,y position |

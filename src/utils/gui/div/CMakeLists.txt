@@ -47,3 +47,8 @@ set_property(TARGET utils_gui_div PROPERTY PROJECT_LABEL "z_utils_gui_div")
 target_link_libraries(utils_gui_div PUBLIC utils_common utils_foxtools utils_geom utils_gui_globjects utils_gui_images
                       utils_gui_settings utils_gui_tracker utils_gui_windows utils_iodevices utils_options utils_shapes
                       ${GL2PS_LIBRARIES})
+
+if (FREETYPE_FOUND)
+    set_property(SOURCE GLHelper.cpp APPEND PROPERTY COMPILE_DEFINITIONS FONS_USE_FREETYPE_FALLBACK)
+    target_link_libraries(utils_gui_div PUBLIC Freetype::Freetype)
+endif ()

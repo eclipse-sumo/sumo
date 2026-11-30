@@ -503,6 +503,7 @@
             <xsd:element name="disable-laneIcons" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="disable-textures" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="gui-settings-file" type="fileOptionType" minOccurs="0"/>
+            <xsd:element name="gui-map-font" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="registry-viewport" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="window-size" type="strArrayOptionType" minOccurs="0"/>
             <xsd:element name="window-pos" type="strArrayOptionType" minOccurs="0"/>
