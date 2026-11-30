@@ -19,6 +19,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/GNENet.h>
 #include <netedit/GNESegment.h>
 #include <netedit/GNETagProperties.h>
@@ -127,7 +129,7 @@ GNELaneAreaDetector::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_SHOW_DETECTOR, myShow);
     }
     // write parameters (Always after children to avoid problems with additionals.xsd)
-    device.writeParams(*this);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 

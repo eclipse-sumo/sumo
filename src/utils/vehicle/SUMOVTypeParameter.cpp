@@ -32,6 +32,7 @@
 #include <utils/options/OptionsCont.h>
 #include <utils/xml/SUMOXMLDefinitions.h>
 #include <utils/emissions/PollutantsInterface.h>
+#include <utils/sysframe/XMLHelpers.h>
 
 #define EMPREFIX std::string("HBEFA4/")
 #define TTT_UNSET SUMOTime_MIN
@@ -632,7 +633,7 @@ SUMOVTypeParameter::write(OutputDevice& dev) const {
         dev.closeTag();
     }
     // Write rest of parameters
-    dev.writeParams(*this);
+    XMLHelpers::writeParams(dev, *this);
     // close tag
     dev.closeTag();
 }

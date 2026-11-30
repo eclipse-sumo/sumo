@@ -18,6 +18,8 @@
 // Representation of vehicles in netedit
 /****************************************************************************/
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <microsim/devices/MSDevice_BTreceiver.h>
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/changes/GNEChange_DemandElement.h>
@@ -602,7 +604,7 @@ GNEVehicle::writeDemandElement(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_TO_JUNCTION, getParentJunctions().back()->getID());
     }
     // write parameters
-    device.writeParams(*this);
+    XMLHelpers::writeParams(device, *this);
     // write route elements associated to this vehicle (except for calibrator FLows)
     if ((getChildDemandElements().size() > 0) && !myTagProperty->isCalibrator()) {
         if (getChildDemandElements().front()->getTagProperty()->getTag() == GNE_TAG_ROUTE_EMBEDDED) {

@@ -27,7 +27,6 @@
 #include <map>
 #include <cassert>
 #include <utils/common/ToString.h>
-#include <utils/common/SUMOVehicleClass.h>
 #include <utils/xml/SUMOXMLDefinitions.h>
 #include "CSVFormatter.h"
 #ifdef HAVE_PARQUET
@@ -38,9 +37,6 @@
 // ===========================================================================
 // class declarations
 // ===========================================================================
-class Parameterised;
-
-
 // ===========================================================================
 // class definitions
 // ===========================================================================
@@ -220,15 +216,6 @@ public:
      * @return The OutputDevice for further processing
      */
     OutputDevice& openTag(const SumoXMLTag& xmlElement);
-
-    /// @brief write the parameters of the given object as param tags
-    OutputDevice& writeParams(const Parameterised& params);
-
-    /// @brief writes allowed disallowed attributes if needed;
-    OutputDevice& writePermissions(SVCPermissions permissions);
-
-    /// @brief writes the prefer attribute if needed;
-    OutputDevice& writePreferences(SVCPermissions preferred);
 
     /** @brief Closes the most recently opened tag and optionally adds a comment
      *

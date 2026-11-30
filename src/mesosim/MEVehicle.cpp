@@ -30,6 +30,7 @@
 #include <utils/geom/GeomHelper.h>
 #include <utils/iodevices/OutputDevice.h>
 #include <utils/xml/SUMOSAXAttributes.h>
+#include <utils/sysframe/XMLHelpers.h>
 #include <microsim/devices/MSDevice_Tripinfo.h>
 #include <microsim/devices/MSDevice_Vehroutes.h>
 #include <microsim/devices/MSDevice_Taxi.h>
@@ -632,7 +633,7 @@ MEVehicle::saveState(OutputDevice& out) {
         stop.write(out);
     }
     // save parameters
-    out.writeParams(*myParameter);
+    XMLHelpers::writeParams(out, *myParameter);
     for (MSDevice* dev : myDevices) {
         dev->saveState(out);
     }

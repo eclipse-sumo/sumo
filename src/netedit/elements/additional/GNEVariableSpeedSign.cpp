@@ -18,6 +18,8 @@
 //
 /****************************************************************************/
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/dialogs/elements/GNEVariableSpeedSignDialog.h>
 #include <netedit/elements/moving/GNEMoveElementView.h>
@@ -99,7 +101,7 @@ GNEVariableSpeedSign::writeAdditional(OutputDevice& device) const {
             }
         }
         // write parameters (Always after children to avoid problems with additionals.xsd)
-        device.writeParams(*this);
+        XMLHelpers::writeParams(device, *this);
         device.closeTag();
     } else {
         WRITE_WARNING("Variable Speed Sign '" + getID() + TL("' needs at least one lane"));

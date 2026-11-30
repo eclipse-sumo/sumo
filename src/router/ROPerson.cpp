@@ -32,6 +32,7 @@
 #include <utils/vehicle/SUMOVTypeParameter.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/iodevices/OutputDevice.h>
+#include <utils/sysframe/XMLHelpers.h>
 #include "RORouteDef.h"
 #include "RORoute.h"
 #include "ROVehicle.h"
@@ -196,7 +197,7 @@ ROPerson::Stop::saveAsXML(OutputDevice& os, const bool /*extended*/, const bool 
     if (comment != "") {
         comment =  " <!-- " + comment + " -->";
     }
-    os.writeParams(stopDesc);
+    XMLHelpers::writeParams(os, stopDesc);
     os.closeTag(comment);
 }
 
@@ -585,7 +586,7 @@ ROPerson::saveAsXML(OutputDevice& os, OutputDevice* const typeos, bool asAlterna
     }
 
     // write params
-    os.writeParams(getParameter());
+    XMLHelpers::writeParams(os, getParameter());
     os.closeTag();
 }
 
