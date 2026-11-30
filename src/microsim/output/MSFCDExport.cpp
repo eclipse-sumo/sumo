@@ -48,6 +48,28 @@
 // ===========================================================================
 // method definitions
 // ===========================================================================
+template<class Object>
+static void
+writeFCDCoordinates(OutputDevice& of, const Object& object, bool useGeo, bool useUTM, const SumoXMLAttrMask& mask) {
+    if (!(mask.none() || mask.test(SUMO_ATTR_X) || mask.test(SUMO_ATTR_Y) || mask.test(SUMO_ATTR_Z))) {
+        return;
+    }
+    Position pos = object.getPosition();
+    if (useGeo) {
+        of.setPrecision(gPrecisionGeo);
+        GeoConvHelper::getFinal().cartesian2geo(pos);
+    } else if (useUTM) {
+        pos.sub(GeoConvHelper::getFinal().getOffset());
+    }
+    of.writeOptionalAttr(SUMO_ATTR_X, pos.x(), mask);
+    of.writeOptionalAttr(SUMO_ATTR_Y, pos.y(), mask);
+    if (useGeo) {
+        of.setPrecision(gPrecision);
+    }
+    of.writeOptionalAttr(SUMO_ATTR_Z, pos.z(), mask);
+}
+
+
 void
 MSFCDExport::write(OutputDevice& of, const SUMOTime timestep, const SumoXMLTag tag) {
     MSDevice_FCD::initOnce();
@@ -59,7 +81,9 @@ MSFCDExport::write(OutputDevice& of, const SUMOTime timestep, const SumoXMLTag t
     const SumoXMLAttrMask& mask = MSDevice_FCD::getWrittenAttributes();
     const bool useGeo = MSDevice_FCD::useGeo();
     const bool useUTM = MSDevice_FCD::useUTM();
-    const double maxLeaderDistance = MSDevice_FCD::getMaxLeaderDistance();
+    const bool hasLeaderAttributes = mask.none() || mask.test(SUMO_ATTR_LEADER_ID)
+                                     || mask.test(SUMO_ATTR_LEADER_SPEED) || mask.test(SUMO_ATTR_LEADER_GAP);
+    const double maxLeaderDistance = hasLeaderAttributes ? MSDevice_FCD::getMaxLeaderDistance() : -1.;
     const std::vector<std::string>& params = MSDevice_FCD::getParamsToWrite();
     MSNet* net = MSNet::getInstance();
     MSVehicleControl& vc = net->getVehicleControl();
@@ -84,6 +108,7 @@ MSFCDExport::write(OutputDevice& of, const SUMOTime timestep, const SumoXMLTag t
     auto openTimestep = [&]() {
         if (!wroteTimestep) {
             of.openTag("timestep").writeTime(SUMO_ATTR_TIME, timestep);
+            of.setPrecision(gPrecision);
             wroteTimestep = true;
         }
     };
@@ -97,23 +122,13 @@ MSFCDExport::write(OutputDevice& of, const SUMOTime timestep, const SumoXMLTag t
             if (hasOutput) {
                 openTimestep();
                 const MSVehicle* const microVeh = MSGlobals::gUseMesoSim ? nullptr : static_cast<const MSVehicle*>(veh);
-                Position pos = veh->getPosition();
-                if (useGeo) {
-                    of.setPrecision(gPrecisionGeo);
-                    GeoConvHelper::getFinal().cartesian2geo(pos);
-                } else if (useUTM) {
-                    pos.sub(GeoConvHelper::getFinal().getOffset());
-                }
                 of.openTag(SUMO_TAG_VEHICLE);
                 of.writeAttr(SUMO_ATTR_ID, veh->getID());
-                of.writeOptionalAttr(SUMO_ATTR_X, pos.x(), mask);
-                of.writeOptionalAttr(SUMO_ATTR_Y, pos.y(), mask);
-                of.setPrecision(gPrecision);
-                of.writeOptionalAttr(SUMO_ATTR_Z, pos.z(), mask);
+                writeFCDCoordinates(of, *veh, useGeo, useUTM, mask);
                 of.writeFuncAttr(SUMO_ATTR_ANGLE, [ = ]() {
                     return GeomHelper::naviDegree(veh->getAngle());
                 }, mask);
-                of.writeFuncAttr(SUMO_ATTR_TYPE, [ = ]() {
+                of.writeFuncAttr(SUMO_ATTR_TYPE, [ = ]() -> const std::string& {
                     return veh->getVehicleType().getID();
                 }, mask);
                 of.writeFuncAttr(SUMO_ATTR_SPEED, [ = ]() {
@@ -126,10 +141,10 @@ MSFCDExport::write(OutputDevice& of, const SUMOTime timestep, const SumoXMLTag t
                 of.writeFuncAttr(SUMO_ATTR_POSITION, [ = ]() {
                     return veh->getPositionOnLane();
                 }, mask);
-                of.writeFuncAttr(SUMO_ATTR_LANE, [ = ]() {
-                    return MSGlobals::gUseMesoSim ? "" : microVeh->getLane()->getID();
+                of.writeFuncAttr(SUMO_ATTR_LANE, [ = ]() -> const std::string& {
+                    return microVeh == nullptr ? StringUtils::emptyString : microVeh->getLane()->getID();
                 }, mask, MSGlobals::gUseMesoSim);
-                of.writeFuncAttr(SUMO_ATTR_EDGE, [ = ]() {
+                of.writeFuncAttr(SUMO_ATTR_EDGE, [ = ]() -> const std::string& {
                     return veh->getCurrentEdge()->getID();
                 }, mask, !MSGlobals::gUseMesoSim);
                 of.writeFuncAttr(SUMO_ATTR_SLOPE, [ = ]() {
@@ -323,28 +338,41 @@ MSFCDExport::hasOwnOutput(const MSTransportable* p, bool filter, bool shapeFilte
 void
 MSFCDExport::writeTransportable(OutputDevice& of, const MSEdge* const e, const MSTransportable* const p, const SUMOVehicle* const v,
                                 const SumoXMLTag tag, const bool useGeo, const SumoXMLAttrMask mask) {
-    Position pos = p->getPosition();
-    if (useGeo) {
-        of.setPrecision(gPrecisionGeo);
-        GeoConvHelper::getFinal().cartesian2geo(pos);
-    }
     of.openTag(tag);
     of.writeAttr(SUMO_ATTR_ID, p->getID());
-    of.writeOptionalAttr(SUMO_ATTR_X, pos.x(), mask);
-    of.writeOptionalAttr(SUMO_ATTR_Y, pos.y(), mask);
-    of.setPrecision(gPrecision);
-    of.writeOptionalAttr(SUMO_ATTR_Z, pos.z(), mask);
-    of.writeOptionalAttr(SUMO_ATTR_ANGLE, GeomHelper::naviDegree(p->getAngle()), mask);
-    of.writeOptionalAttr(SUMO_ATTR_TYPE, p->getVehicleType().getID(), mask);
-    of.writeOptionalAttr(SUMO_ATTR_SPEED, p->getSpeed(), mask);
-    of.writeOptionalAttr(SUMO_ATTR_SPEEDREL, e->getSpeedLimit() > 0 ? p->getSpeed() / e->getSpeedLimit() : 0., mask);
-    of.writeOptionalAttr(SUMO_ATTR_POSITION, p->getEdgePos(), mask);
+    writeFCDCoordinates(of, *p, useGeo, false, mask);
+    of.writeFuncAttr(SUMO_ATTR_ANGLE, [ = ]() {
+        return GeomHelper::naviDegree(p->getAngle());
+    }, mask);
+    of.writeFuncAttr(SUMO_ATTR_TYPE, [ = ]() -> const std::string& {
+        return p->getVehicleType().getID();
+    }, mask);
+    of.writeFuncAttr(SUMO_ATTR_SPEED, [ = ]() {
+        return p->getSpeed();
+    }, mask);
+    of.writeFuncAttr(SUMO_ATTR_SPEEDREL, [ = ]() {
+        const double speedLimit = e->getSpeedLimit();
+        return speedLimit > 0 ? p->getSpeed() / speedLimit : 0.;
+    }, mask);
+    of.writeFuncAttr(SUMO_ATTR_POSITION, [ = ]() {
+        return p->getEdgePos();
+    }, mask);
     of.writeOptionalAttr(SUMO_ATTR_LANE, "", mask, true);
-    of.writeOptionalAttr(SUMO_ATTR_EDGE, e->getID(), mask);
-    of.writeOptionalAttr(SUMO_ATTR_SLOPE, e->getLanes()[0]->getShape().slopeDegreeAtOffset(p->getEdgePos()), mask);
-    of.writeOptionalAttr(SUMO_ATTR_VEHICLE, v == nullptr ? "" : v->getID(), mask);
-    of.writeOptionalAttr(SUMO_ATTR_STAGE, p->getCurrentStageDescription(), mask);
-    of.writeOptionalAttr(SUMO_ATTR_TAG, toString(tag), mask);
+    of.writeFuncAttr(SUMO_ATTR_EDGE, [ = ]() -> const std::string& {
+        return e->getID();
+    }, mask);
+    of.writeFuncAttr(SUMO_ATTR_SLOPE, [ = ]() {
+        return e->getLanes()[0]->getShape().slopeDegreeAtOffset(p->getEdgePos());
+    }, mask);
+    of.writeFuncAttr(SUMO_ATTR_VEHICLE, [ = ]() -> const std::string& {
+        return v == nullptr ? StringUtils::emptyString : v->getID();
+    }, mask);
+    of.writeFuncAttr(SUMO_ATTR_STAGE, [ = ]() {
+        return p->getCurrentStageDescription();
+    }, mask);
+    of.writeFuncAttr(SUMO_ATTR_TAG, [ = ]() {
+        return toString(tag);
+    }, mask);
     of.closeTag();
 }
 
