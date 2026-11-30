@@ -1,4 +1,4 @@
 Regular checkout matches revision: True
-Linked worktree matches revision: False
-Linked worktree header follows a new commit: False
+Linked worktree matches revision: True
+Linked worktree header follows a new commit: True
 Source archive uses bundled version: True
