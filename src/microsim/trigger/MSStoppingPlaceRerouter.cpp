@@ -310,7 +310,7 @@ MSStoppingPlaceRerouter::rerouteStoppingPlace(MSStoppingPlace* destStoppingPlace
                 double endPos = it->first->getEndLanePosition();
                 const ConstMSEdgeVector& to1 = stopApproaches[it->first];
                 assert(to1.size() > 0);
-                for (auto altSp : stoppingPlaces) {
+                for (const auto& altSp : stoppingPlaces) {
                     if (altSp.first == it->first) {
                         continue;
                     }
