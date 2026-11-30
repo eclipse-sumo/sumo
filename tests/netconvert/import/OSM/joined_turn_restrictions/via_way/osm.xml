@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6">
+    <node id="1" lat="52" lon="13" />
+    <node id="2" lat="52" lon="13.001" />
+    <node id="3" lat="52" lon="13.002" />
+    <node id="4" lat="52.00008" lon="13.002" />
+    <node id="5" lat="52.00008" lon="13.001" />
+    <node id="6" lat="52.00008" lon="13" />
+    <way id="10">
+        <nd ref="1" />
+        <nd ref="2" />
+        <tag k="highway" v="primary" />
+        <tag k="oneway" v="yes" />
+        <tag k="lanes" v="1" />
+    </way>
+    <way id="11">
+        <nd ref="2" />
+        <nd ref="3" />
+        <tag k="highway" v="primary" />
+        <tag k="oneway" v="yes" />
+        <tag k="lanes" v="1" />
+    </way>
+    <way id="20">
+        <nd ref="4" />
+        <nd ref="5" />
+        <tag k="highway" v="primary" />
+        <tag k="oneway" v="yes" />
+        <tag k="lanes" v="1" />
+    </way>
+    <way id="21">
+        <nd ref="5" />
+        <nd ref="6" />
+        <tag k="highway" v="primary" />
+        <tag k="oneway" v="yes" />
+        <tag k="lanes" v="1" />
+    </way>
+    <way id="30">
+        <nd ref="2" />
+        <nd ref="5" />
+        <tag k="highway" v="primary" />
+        <tag k="oneway" v="no" />
+        <tag k="lanes" v="1" />
+    </way>
+    <relation id="40">
+        <member type="way" ref="10" role="from" />
+        <member type="way" ref="30" role="via" />
+        <member type="way" ref="21" role="to" />
+        <tag k="type" v="restriction" />
+        <tag k="restriction" v="no_u_turn" />
+    </relation>
+</osm>

@@ -136,3 +136,6 @@ turning_restrictions_prefix
 bugs
 
 join_separate
+
+# Apply restrictions across a connector when its junctions are joined.
+joined_turn_restrictions
