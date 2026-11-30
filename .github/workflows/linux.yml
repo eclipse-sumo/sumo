@@ -45,7 +45,8 @@ jobs:
       with:
         path: sumo
         fetch-depth: 0
-        # Keep Git history for versioning and fetch historical blobs for SonarQube.
+        # Keep full commit history for versioning. PRs fetch blobs on demand.
+        # Other events fetch all blobs for SonarQube blame.
         filter: ${{ github.event_name == 'pull_request' && 'blob:none' || '' }}
         # fetching the ref on tag runs to work around actions/checkout#1467
         ref: ${{ github.ref }}
