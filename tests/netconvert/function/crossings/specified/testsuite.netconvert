@@ -93,3 +93,4 @@ custom_shape_proj
 
 # retain walkable sidewalk connections at both road ends
 fringe_walking_area
+fringe_crossing_length

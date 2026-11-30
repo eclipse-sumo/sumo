@@ -1,0 +1,6 @@
+<connections>
+    <connection from="fromWest" to="toEast" fromLane="1" toLane="1"/>
+    <connection from="fromEast" to="toWest" fromLane="1" toLane="1"/>
+    <crossing node="crossing" edges="toEast fromEast" priority="0"/>
+    <walkingArea node="end" edges="approach return" width="3.5"/>
+</connections>
