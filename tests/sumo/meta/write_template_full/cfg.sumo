@@ -554,6 +554,7 @@
 
     <gui_only>
         <gui-settings-file value="" synonymes="g" type="FILE" help="Load visualization settings from FILE"/>
+        <gui-map-font value="" type="FILE" help="Load an additional font from FILE for map characters missing from the default font"/>
         <quit-on-end value="false" synonymes="Q" type="BOOL" help="Quits the GUI when the simulation stops"/>
         <game value="false" synonymes="G" type="BOOL" help="Start the GUI in gaming mode"/>
         <game.mode value="tls" type="STR" help="Select the game type (&apos;tls&apos;, &apos;drt&apos;)"/>

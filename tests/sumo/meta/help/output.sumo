@@ -1092,6 +1092,9 @@ Random Number Options:
 
 GUI Only Options:
   -g, --gui-settings-file FILE         Load visualization settings from FILE
+  --gui-map-font FILE                  Load an additional font from FILE for
+                                        map characters missing from the default
+                                        font
   -Q, --quit-on-end                    Quits the GUI when the simulation stops
   -G, --game                           Start the GUI in gaming mode
   --game.mode STR                      Select the game type ('tls', 'drt')

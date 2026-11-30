@@ -629,6 +629,7 @@
     <xsd:complexType name="sumogui_onlyTopicType">
         <xsd:all>
             <xsd:element name="gui-settings-file" type="fileOptionType" minOccurs="0"/>
+            <xsd:element name="gui-map-font" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="quit-on-end" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="game" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="game.mode" type="strOptionType" minOccurs="0"/>

@@ -1488,6 +1488,9 @@
         <!-- Load visualization settings from FILE -->
         <gui-settings-file value="" synonymes="g" type="FILE"/>
 
+        <!-- Load an additional font from FILE for map characters missing from the default font -->
+        <gui-map-font value="" type="FILE"/>
+
         <!-- Quits the GUI when the simulation stops -->
         <quit-on-end value="false" synonymes="Q" type="BOOL"/>
 
