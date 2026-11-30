@@ -1,6 +1,4 @@
 set(utils_xml_STAT_SRCS
-   CommonXMLStructure.cpp
-   CommonXMLStructure.h
    GenericHandler.cpp
    GenericHandler.h
    GenericSAXHandler.cpp
@@ -28,3 +26,5 @@ set(utils_xml_STAT_SRCS
 
 add_library(utils_xml STATIC ${utils_xml_STAT_SRCS})
 set_property(TARGET utils_xml PROPERTY PROJECT_LABEL "z_utils_xml")
+target_link_libraries(utils_xml PUBLIC utils_common utils_geom
+                      ${XercesC_LIBRARIES} ${ZLIB_LIBRARIES})

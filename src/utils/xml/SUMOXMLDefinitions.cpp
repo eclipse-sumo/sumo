@@ -792,6 +792,7 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::attrs[] = {
     // Charging Station
     { "power",                  SUMO_ATTR_CHARGINGPOWER },
     { "totalPower",             SUMO_ATTR_TOTALPOWER },
+    { "chargingStrategy",       SUMO_ATTR_CHARGINGSTRATEGY },
     { "efficiency",             SUMO_ATTR_EFFICIENCY },
     { "chargeInTransit",        SUMO_ATTR_CHARGEINTRANSIT },
     { "chargeDelay",            SUMO_ATTR_CHARGEDELAY},
@@ -1498,6 +1499,12 @@ StringBijection<ChargeType>::Entry SUMOXMLDefinitions::chargeTypeValues[] = {
     {"fuel",                ChargeType::FUEL }              // use fuel for charging
 };
 
+StringBijection<ChargingStationStrategy>::Entry SUMOXMLDefinitions::chargingStationStrategyValues[] = {
+    {"proportional",    ChargingStationStrategy::PROPORTIONAL},
+    {"max-min",         ChargingStationStrategy::MAX_MIN},
+    {"flat",            ChargingStationStrategy::FLAT}
+};
+
 StringBijection<RightOfWay>::Entry SUMOXMLDefinitions::rightOfWayValuesInitializer[] = {
     {"edgePriority",  RightOfWay::EDGEPRIORITY }, // use only edge priority values
     {"mixedPriority", RightOfWay::MIXEDPRIORITY }, // use the default behavior but encode this explicitly (only needed for overriding the NEMA fallback behavior)
@@ -1896,6 +1903,10 @@ StringBijection<ParkingType> SUMOXMLDefinitions::ParkingTypes(
 StringBijection<ChargeType> SUMOXMLDefinitions::ChargeTypes(
     SUMOXMLDefinitions::chargeTypeValues, ChargeType::FUEL);
 
+// The second argument terminates the entry list; the charging station default is PROPORTIONAL.
+StringBijection<ChargingStationStrategy> SUMOXMLDefinitions::ChargingStationStrategies(
+    SUMOXMLDefinitions::chargingStationStrategyValues, ChargingStationStrategy::FLAT);
+
 StringBijection<RightOfWay> SUMOXMLDefinitions::RightOfWayValues(
     SUMOXMLDefinitions::rightOfWayValuesInitializer, RightOfWay::DEFAULT);
 
@@ -2031,112 +2042,6 @@ SUMOXMLDefinitions::getEdgeIDFromLane(const std::string laneID) {
 int
 SUMOXMLDefinitions::getIndexFromLane(const std::string laneID) {
     return StringUtils::toInt(laneID.substr(laneID.rfind('_') + 1));
-}
-
-
-bool
-SUMOXMLDefinitions::isValidNetID(const std::string& value) {
-    return (value.size() > 0) && value.find_first_of(" \t\n\r|\\'\";,<>&") == std::string::npos && value[0] != ':';
-}
-
-
-bool
-SUMOXMLDefinitions::isValidVehicleID(const std::string& value) {
-    return (value.size() > 0) && value.find_first_of(" \t\n\r|\\'\";,<>&") == std::string::npos;
-}
-
-
-bool
-SUMOXMLDefinitions::isValidTypeID(const std::string& value) {
-    return (value.size() > 0) && value.find_first_of(" \t\n\r|\\'\";,<>&") == std::string::npos;
-}
-
-bool
-SUMOXMLDefinitions::isValidAdditionalID(const std::string& value) {
-    return (value.size() > 0) && value.find_first_of(" \t\n\r|\\'\";,<>&") == std::string::npos;
-}
-
-bool
-SUMOXMLDefinitions::isValidDetectorID(const std::string& value) {
-    // special case: ' ' allowed
-    return (value.size() > 0) && value.find_first_of("\t\n\r|\\'\";,<>&") == std::string::npos;
-}
-
-bool
-SUMOXMLDefinitions::isValidAttribute(const std::string& value) {
-    return value.find_first_of("\t\n\r&|\\'\"<>") == std::string::npos;
-}
-
-
-bool
-SUMOXMLDefinitions::isValidFilename(const std::string& value) {
-    return (value.find_first_of("\t\n\r@$%^&|{}*'\";<>") == std::string::npos);
-}
-
-
-bool
-SUMOXMLDefinitions::isValidListOfNetIDs(const std::string& value) {
-    const std::vector<std::string>& typeIDs = StringTokenizer(value).getVector();
-    if (typeIDs.empty()) {
-        return false;
-    } else {
-        // check that gives IDs are valid
-        for (auto i : typeIDs) {
-            if (!SUMOXMLDefinitions::isValidNetID(i)) {
-                return false;
-            }
-        }
-        return true;
-    }
-}
-
-
-bool
-SUMOXMLDefinitions::isValidListOfTypeID(const std::string& value) {
-    return isValidListOfTypeID(StringTokenizer(value).getVector());
-}
-
-
-bool
-SUMOXMLDefinitions::isValidListOfTypeID(const std::vector<std::string>& typeIDs) {
-    if (typeIDs.empty()) {
-        return false;
-    } else {
-        // check that gives IDs are valid
-        for (const auto& typeID : typeIDs) {
-            if (!SUMOXMLDefinitions::isValidTypeID(typeID)) {
-                return false;
-            }
-        }
-        return true;
-    }
-}
-
-
-bool
-SUMOXMLDefinitions::isValidParameterKey(const std::string& value) {
-    // Generic parameters keys cannot be empty
-    if (value.empty()) {
-        return false;
-    } else {
-        return isValidAttribute(value);
-    }
-}
-
-
-std::string
-SUMOXMLDefinitions::makeValidID(const std::string& value) {
-    if (value.empty()) {
-        return "_";
-    }
-    std::string result(value);
-    if (result[0] == ':') {
-        result[0] = '_';
-    }
-    for (const char c : " \t\n\r|\\'\";,<>&") {
-        std::replace(result.begin(), result.end(), c, '_');
-    }
-    return result;
 }
 
 

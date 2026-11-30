@@ -28,6 +28,7 @@
 #include <fstream>
 #include <geos_c.h>
 #include <foreign/tcpip/socket.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSLink.h>
@@ -70,7 +71,7 @@ MSPModel_JuPedSim::MSPModel_JuPedSim(const OptionsCont& oc, MSNet* net) :
     myStopWatch(10), myRNG("JuPedSim"), myNetwork(net), myShapeContainer(net->getShapeContainer()), myJPSDeltaT(string2time(oc.getString("pedestrian.jupedsim.step-length"))),
     myExitTolerance(oc.getFloat("pedestrian.jupedsim.exit-tolerance")), myGEOSPedestrianNetworkLargestComponent(nullptr),
     myHaveAdditionalWalkableAreas(false) {
-    RandHelper::initRandGlobal(&myRNG);
+    SystemFrame::initRandGlobal(&myRNG);
     myJPSModel = oc.getString("pedestrian.jupedsim.model");
     if (myJPSModel.find("Model") == std::string::npos) {
         // TODO warn about outdated model name

@@ -1030,6 +1030,8 @@ enum SumoXMLAttr {
     SUMO_ATTR_CHARGINGPOWER,
     /// @brief total charge in W/s of the Charging Stations
     SUMO_ATTR_TOTALPOWER,
+    /// @brief Strategy for distributing totalPower among charging vehicles
+    SUMO_ATTR_CHARGINGSTRATEGY,
     /// @brief Eficiency of the charge in Charging Stations
     SUMO_ATTR_EFFICIENCY,
     /// @brief Allow/disallow charge in transit in Charging Stations
@@ -2028,6 +2030,16 @@ enum class ChargeType {
     FUEL = 2,
 };
 
+/**
+ * @enum ChargingStationStrategy
+ * @brief Strategies for distributing a charging station's total power
+ */
+enum class ChargingStationStrategy {
+    PROPORTIONAL = 0,
+    MAX_MIN = 1,
+    FLAT = 2,
+};
+
 /// @brief algorithms for computing right of way
 enum class RightOfWay {
     DEFAULT,
@@ -2559,6 +2571,9 @@ public:
     /// @brief charge type
     static StringBijection<ChargeType> ChargeTypes;
 
+    /// @brief charging station total power distribution strategy
+    static StringBijection<ChargingStationStrategy> ChargingStationStrategies;
+
     /// @brief righ of way algorithms
     static StringBijection<RightOfWay> RightOfWayValues;
 
@@ -2684,44 +2699,6 @@ public:
     /// @name Helper functions for ID-string manipulations
     /// @{
 
-    /// @brief whether the given string is a valid id for a network element
-    static bool isValidNetID(const std::string& value);
-
-    /// @brief whether the given string is a valid id for a vehicle or flow
-    static bool isValidVehicleID(const std::string& value);
-
-    /// @brief whether the given string is a valid id for an edge or vehicle type
-    static bool isValidTypeID(const std::string& value);
-
-    /// @brief whether the given string is a valid id for an additional object
-    static bool isValidAdditionalID(const std::string& value);
-
-    /// @brief whether the given string is a valid id for an detector
-    static bool isValidDetectorID(const std::string& value);
-
-    /// @brief whether the given string is a valid attribute for a certain key (for example, a name)
-    static bool isValidAttribute(const std::string& value);
-
-    /// @brief whether the given string is a valid attribute for a filename (for example, a name)
-    static bool isValidFilename(const std::string& value);
-
-    /// @brief whether the given string is a valid list of id for a network (empty aren't allowed)
-    static bool isValidListOfNetIDs(const std::string& value);
-
-    /// @brief whether the given string is a valid list of ids for an edge or vehicle type (empty aren't allowed)
-    static bool isValidListOfTypeID(const std::string& value);
-
-    /// @brief whether the given list of strings is a valid list of ids for an edge or vehicle type (empty aren't allowed)
-    static bool isValidListOfTypeID(const std::vector<std::string>& typeIDs);
-
-    /// @brief whether the given string is a valid key for a parameter
-    static bool isValidParameterKey(const std::string& value);
-
-    /// @brief transform the given string into a valid id for a network element (or any other id)
-    // Replaces all invalid characters for a netID by an underscore, this may violate uniqueness!
-    // Since the netID has the most restrictions, the resulting ID should be valid for the other use cases too
-    static std::string makeValidID(const std::string& value);
-
     /// @brief return the junction id when given an edge of type internal, crossing or WalkingArea
     static std::string getJunctionIDFromInternalEdge(const std::string internalEdge);
 
@@ -2754,6 +2731,9 @@ private:
 
     /// @brief charge type values
     static StringBijection<ChargeType>::Entry chargeTypeValues[];
+
+    /// @brief charging station total power distribution strategy values
+    static StringBijection<ChargingStationStrategy>::Entry chargingStationStrategyValues[];
 
     /// @brief lane spread function values
     static StringBijection<RightOfWay>::Entry rightOfWayValuesInitializer[];
