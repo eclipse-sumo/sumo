@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-05-23T10:43:23.653201+01:00 by Eclipse SUMO sumo v1_27_0+0014-eb301bc99a0
+<!-- generated on 2026-11-30T17:44:06.064706+00:00 by Eclipse SUMO sumo v1_28_0+0948-919320dc758
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -31,8 +31,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <default.departspeed value="0"/>
         <default.departlane value="first"/>
         <default.speeddev value="0"/>
-        <pedestrian.model value="jupedsim"/>
     </processing>
+
+    <persons>
+        <pedestrian.model value="jupedsim"/>
+    </persons>
 
     <report>
         <xml-validation value="never"/>
@@ -46,6 +49,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <personinfo id="11" depart="11.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="152.00" waitingTime="0.00" timeLoss="6.58" traveltime="152.00">
         <walk depart="11.00" departPos="0.00" arrival="163.00" arrivalPos="79.00" duration="152.00" routeLength="201.97" timeLoss="6.58" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
+    <personinfo id="13" depart="13.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="245.00" waitingTime="0.00" timeLoss="-0.37" traveltime="245.00">
+        <walk depart="13.00" departPos="0.00" arrival="258.00" arrivalPos="105.38" duration="245.00" routeLength="340.79" timeLoss="-0.37" maxSpeed="1.39" waitingTime="0.00"/>
+    </personinfo>
     <personinfo id="2" depart="2.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="323.00" waitingTime="0.00" timeLoss="2.63" traveltime="323.00">
         <walk depart="2.00" departPos="0.00" arrival="325.00" arrivalPos="56.01" duration="323.00" routeLength="444.96" timeLoss="2.63" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
@@ -55,11 +61,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <personinfo id="20" depart="20.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="330.00" waitingTime="0.00" timeLoss="19.86" traveltime="330.00">
         <walk depart="20.00" departPos="0.00" arrival="350.00" arrivalPos="91.12" duration="330.00" routeLength="430.75" timeLoss="19.86" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
-    <personinfo id="13" depart="13.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="397.00" waitingTime="0.00" timeLoss="151.45" traveltime="397.00">
-        <walk depart="13.00" departPos="0.00" arrival="410.00" arrivalPos="105.38" duration="397.00" routeLength="341.05" timeLoss="151.45" maxSpeed="1.39" waitingTime="0.00"/>
-    </personinfo>
-    <personinfo id="10" depart="10.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="460.00" waitingTime="0.00" timeLoss="5.06" traveltime="460.00">
-        <walk depart="10.00" departPos="0.00" arrival="470.00" arrivalPos="78.30" duration="460.00" routeLength="631.86" timeLoss="5.06" maxSpeed="1.39" waitingTime="0.00"/>
+    <personinfo id="10" depart="10.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="447.00" waitingTime="0.00" timeLoss="-0.47" traveltime="447.00">
+        <walk depart="10.00" departPos="0.00" arrival="457.00" arrivalPos="78.30" duration="447.00" routeLength="621.49" timeLoss="-0.47" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
     <personinfo id="18" depart="18.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="460.00" waitingTime="0.00" timeLoss="15.89" traveltime="460.00">
         <walk depart="18.00" departPos="0.00" arrival="478.00" arrivalPos="98.57" duration="460.00" routeLength="616.82" timeLoss="15.89" maxSpeed="1.39" waitingTime="0.00"/>
@@ -67,11 +70,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <personinfo id="0" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="546.00" waitingTime="0.00" timeLoss="27.61" traveltime="546.00">
         <walk depart="0.00" departPos="0.00" arrival="546.00" arrivalPos="38.17" duration="546.00" routeLength="719.98" timeLoss="27.61" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
-    <personinfo id="15" depart="15.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="616.00" waitingTime="0.00" timeLoss="13.22" traveltime="616.00">
-        <walk depart="15.00" departPos="0.00" arrival="631.00" arrivalPos="111.78" duration="616.00" routeLength="837.20" timeLoss="13.22" maxSpeed="1.39" waitingTime="0.00"/>
+    <personinfo id="15" depart="15.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="603.00" waitingTime="0.00" timeLoss="7.69" traveltime="603.00">
+        <walk depart="15.00" departPos="0.00" arrival="618.00" arrivalPos="111.78" duration="603.00" routeLength="826.82" timeLoss="7.69" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
-    <personinfo id="16" depart="16.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="729.00" waitingTime="0.00" timeLoss="19.45" traveltime="729.00">
-        <walk depart="16.00" departPos="0.00" arrival="745.00" arrivalPos="118.50" duration="729.00" routeLength="985.49" timeLoss="19.45" maxSpeed="1.39" waitingTime="0.00"/>
+    <personinfo id="16" depart="16.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="722.00" waitingTime="0.00" timeLoss="9.74" traveltime="722.00">
+        <walk depart="16.00" departPos="0.00" arrival="738.00" arrivalPos="118.50" duration="722.00" routeLength="989.25" timeLoss="9.74" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
     <personinfo id="7" depart="7.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="750.00" waitingTime="0.00" timeLoss="15.46" traveltime="750.00">
         <walk depart="7.00" departPos="0.00" arrival="757.00" arrivalPos="106.30" duration="750.00" routeLength="1020.20" timeLoss="15.46" maxSpeed="1.39" waitingTime="0.00"/>
@@ -85,25 +88,25 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <personinfo id="9" depart="9.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="947.00" waitingTime="0.00" timeLoss="2.38" traveltime="947.00">
         <walk depart="9.00" departPos="0.00" arrival="956.00" arrivalPos="102.69" duration="947.00" routeLength="1311.98" timeLoss="2.38" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
-    <personinfo id="1" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="960.00" waitingTime="0.00" timeLoss="17.29" traveltime="960.00">
-        <walk depart="1.00" departPos="0.00" arrival="961.00" arrivalPos="46.08" duration="960.00" routeLength="1309.32" timeLoss="17.29" maxSpeed="1.39" waitingTime="0.00"/>
+    <personinfo id="1" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="957.00" waitingTime="0.00" timeLoss="26.08" traveltime="957.00">
+        <walk depart="1.00" departPos="0.00" arrival="958.00" arrivalPos="46.08" duration="957.00" routeLength="1292.95" timeLoss="26.08" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
-    <personinfo id="12" depart="12.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="975.00" waitingTime="0.00" timeLoss="9.26" traveltime="975.00">
-        <walk depart="12.00" departPos="0.00" arrival="987.00" arrivalPos="86.58" duration="975.00" routeLength="1341.30" timeLoss="9.26" maxSpeed="1.39" waitingTime="0.00"/>
+    <personinfo id="12" depart="12.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="974.00" waitingTime="0.00" timeLoss="8.26" traveltime="974.00">
+        <walk depart="12.00" departPos="0.00" arrival="986.00" arrivalPos="86.58" duration="974.00" routeLength="1341.30" timeLoss="8.26" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
     <personinfo id="3" depart="3.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="1099.00" waitingTime="0.00" timeLoss="-3.35" traveltime="1099.00">
         <walk depart="3.00" departPos="0.00" arrival="1102.00" arrivalPos="70.38" duration="1099.00" routeLength="1531.04" timeLoss="-3.35" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
-    <personinfo id="5" depart="5.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="1374.00" waitingTime="0.00" timeLoss="11.31" traveltime="1374.00">
-        <walk depart="5.00" departPos="0.00" arrival="1379.00" arrivalPos="71.81" duration="1374.00" routeLength="1892.63" timeLoss="11.31" maxSpeed="1.39" waitingTime="0.00"/>
+    <personinfo id="5" depart="5.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="1372.00" waitingTime="0.00" timeLoss="11.82" traveltime="1372.00">
+        <walk depart="5.00" departPos="0.00" arrival="1377.00" arrivalPos="71.81" duration="1372.00" routeLength="1889.13" timeLoss="11.82" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
-    <personinfo id="8" depart="8.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="1548.00" waitingTime="0.00" timeLoss="19.71" traveltime="1548.00">
-        <walk depart="8.00" departPos="0.00" arrival="1556.00" arrivalPos="116.30" duration="1548.00" routeLength="2122.63" timeLoss="19.71" maxSpeed="1.39" waitingTime="0.00"/>
+    <personinfo id="8" depart="8.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="1546.00" waitingTime="0.00" timeLoss="20.22" traveltime="1546.00">
+        <walk depart="8.00" departPos="0.00" arrival="1554.00" arrivalPos="116.30" duration="1546.00" routeLength="2119.13" timeLoss="20.22" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
-    <personinfo id="4" depart="4.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="1621.00" waitingTime="0.00" timeLoss="17.42" traveltime="1621.00">
-        <walk depart="4.00" departPos="0.00" arrival="1625.00" arrivalPos="113.83" duration="1621.00" routeLength="2227.19" timeLoss="17.42" maxSpeed="1.39" waitingTime="0.00"/>
+    <personinfo id="4" depart="4.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="1619.00" waitingTime="0.00" timeLoss="18.19" traveltime="1619.00">
+        <walk depart="4.00" departPos="0.00" arrival="1623.00" arrivalPos="113.83" duration="1619.00" routeLength="2223.35" timeLoss="18.19" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
-    <personinfo id="14" depart="14.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="1780.00" waitingTime="0.00" timeLoss="31.35" traveltime="1780.00">
-        <walk depart="14.00" departPos="0.00" arrival="1794.00" arrivalPos="107.88" duration="1780.00" routeLength="2428.68" timeLoss="31.35" maxSpeed="1.39" waitingTime="0.00"/>
+    <personinfo id="14" depart="14.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="1772.00" waitingTime="0.00" timeLoss="20.65" traveltime="1772.00">
+        <walk depart="14.00" departPos="0.00" arrival="1786.00" arrivalPos="107.88" duration="1772.00" routeLength="2432.43" timeLoss="20.65" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
 </tripinfos>

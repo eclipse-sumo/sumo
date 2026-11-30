@@ -37,9 +37,9 @@ SPDX-License-Identifier: EPL-2.0
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <person id="p0" depart="0.00">
-        <walk edges="accessA A0B0 B0B1"/>
+        <walk edges="accessA B0A0 B0B1"/>
     </person>
     <person id="p_mustwalk" depart="10.00">
-        <walk edges="accessA A0B0 B0B1"/>
+        <walk edges="accessA B0A0 B0B1"/>
     </person>
 </routes>

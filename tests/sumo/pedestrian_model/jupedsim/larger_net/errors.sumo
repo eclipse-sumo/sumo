@@ -66,14 +66,17 @@ Warning: Polygon ':875_w1' at junction '875' has been replaced by its convex hul
 Warning: Polygon ':879_c1' at junction '879' has been replaced by its convex hull as it is not simple.
 Warning: Polygon ':881_c0' at junction '881' has been replaced by its convex hull as it is not simple.
 Warning: Waiting point 886.05,1159.70 is not in the geometry for exit on ':37_c1_0'.
+Warning: Waiting point 648.39,821.74 is not in the geometry for entry on ':733_c0_0'.
 Warning: Waiting point 821.16,966.14 is not in the geometry for entry on ':318_c1_0'.
 Warning: Waiting point 912.88,657.83 is not in the geometry for entry on ':875_c2_0'.
 Warning: Waiting point 723.46,555.03 is not in the geometry for entry on ':1322_c0_0'.
 Warning: Waiting point 723.40,554.45 is not in the geometry for entry on ':1322_c0_0'.
+Warning: Waiting point 1134.79,1172.96 is not in the geometry for entry on ':516_c0_0'.
+Warning: Waiting point 1135.36,1173.04 is not in the geometry for entry on ':516_c0_0'.
+Warning: Waiting point 1134.22,1172.87 is not in the geometry for entry on ':516_c0_0'.
+Warning: Waiting point 1135.93,1173.13 is not in the geometry for entry on ':516_c0_0'.
 Warning: Waiting point 419.41,1252.41 is not in the geometry for exit on ':591_c0_0'.
 Warning: Waiting point 1191.64,2119.16 is not in the geometry for exit on ':578_c1_0'.
-Warning: Waiting point 1250.30,1823.10 is not in the geometry for exit on ':127_c0_0'.
-Warning: Waiting point 1250.84,1822.90 is not in the geometry for exit on ':127_c0_0'.
 Warning: Waiting point 943.79,1348.57 is not in the geometry for entry on ':12_c2_0'.
 Warning: Waiting point 943.25,1348.36 is not in the geometry for entry on ':12_c2_0'.
 Warning: Waiting point 944.33,1348.79 is not in the geometry for entry on ':12_c2_0'.
