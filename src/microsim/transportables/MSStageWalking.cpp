@@ -25,6 +25,7 @@
 #include <string>
 #include <vector>
 #include <utils/iodevices/OutputDevice.h>
+#include <microsim/output/MSXMLRawOut.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/common/ToString.h>
 #include <utils/common/StringUtils.h>
@@ -382,7 +383,13 @@ MSStageWalking::moveToNextEdge(MSTransportable* person, SUMOTime currentTime, in
             MSNet::getInstance()->getPersonControl().getMovementModel()->remove(myPState);
         }
         if (!person->proceed(MSNet::getInstance(), currentTime)) {
-            MSNet::getInstance()->getPersonControl().erase(person);
+            MSTransportableControl& personControl = MSNet::getInstance()->getPersonControl();
+            if (!isReplay && person->hasArrived() && OptionsCont::getOptions().isSet("netstate-dump")
+                    && personControl.getMovementModel() == personControl.getNonInteractingModel()) {
+                MSXMLRawOut::recordWalkArrival(*getEdge(), person->getID(), getArrivalPos(),
+                                               myPState->getAngle(*this, currentTime));
+            }
+            personControl.erase(person);
         }
         //std::cout << " end walk. myRouteStep=" << (*myRouteStep)->getID() << "\n";
         return true;

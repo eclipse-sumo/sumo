@@ -213,6 +213,7 @@ MSNet::initStatic() {
 
 void
 MSNet::cleanupStatic() {
+    MSXMLRawOut::clearState();
     if (!MSGlobals::gUseMesoSim) {
         MSVehicle::Influencer::cleanup();
     }
@@ -1092,6 +1093,7 @@ MSNet::clearAll() {
 
 void
 MSNet::clearState(const SUMOTime step, bool quickReload) {
+    MSXMLRawOut::clearState();
     MSGlobals::gClearState = true;
     if (MSGlobals::gUseMesoSim) {
         MSGlobals::gMesoNet->clearState();
