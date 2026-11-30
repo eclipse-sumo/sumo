@@ -116,6 +116,27 @@ def waiting_runs(options, sha):
                          {"status": "action_required", "head_sha": sha}))
 
 
+def all_waiting_runs(options):
+    """returns the runs waiting for approval grouped by head sha; a listing is limited to the 1000 newest
+    runs, so continue with a time window ending at the oldest run seen until everything has been read"""
+    by_sha = {}
+    seen = set()
+    end = None
+    while True:
+        params = {"status": "action_required", "event": "pull_request"}
+        if end:
+            params["created"] = "<=" + end
+        count = 0
+        for run in paginate(options, "/repos/%s/actions/runs" % options.repo, "workflow_runs", params):
+            count += 1
+            end = run["created_at"]
+            if run["id"] not in seen:
+                seen.add(run["id"])
+                by_sha.setdefault(run["head_sha"], []).append(run)
+        if count < 1000:
+            return by_sha
+
+
 def rebase(options, pr, runs):
     """rebases the pull request if it is behind its base branch, returns the runs waiting for approval on the new head"""
     sha = pr["head"]["sha"]
@@ -165,18 +186,20 @@ def main():
     stopped = any(active[pool] >= limits[pool] for pool in active)
     if stopped and options.verbose:
         print("Stopping: more than %d%% of a limit is in use." % (100 * options.threshold))
+    if stopped and not options.verbose:
+        return 0
     # the runs endpoint only returns the 1000 newest runs of a filtered query, so start from the open pull
     # requests (oldest first, only whitelisted authors) and ask for the runs of their current head commit
     pulls = paginate(options, "/repos/%s/pulls" % options.repo, None,
                      {"state": "open", "sort": "created", "direction": "asc"})
+    # one listing of all waiting runs instead of one request per pull request
+    waiting_by_sha = all_waiting_runs(options)
     approved = 0
     waiting = 0
     waiting_allowed = 0
     for pr in pulls:
-        if stopped and not options.verbose:
-            break
         author = pr["user"]["login"]
-        runs = waiting_runs(options, pr["head"]["sha"])
+        runs = waiting_by_sha.get(pr["head"]["sha"], [])
         if options.verbose and not stopped:
             print("PR #%s by %s: %s workflow runs waiting." % (pr["number"], author, len(runs)))
         if not runs:
