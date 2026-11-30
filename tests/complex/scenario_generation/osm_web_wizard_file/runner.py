@@ -22,8 +22,11 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
-from urllib.request import Request, urlopen
+from contextlib import contextmanager
+from pathlib import Path
+from urllib.request import ProxyHandler, Request, build_opener
 from zipfile import ZipFile
 
 if "SUMO_HOME" in os.environ:
@@ -32,15 +35,23 @@ if "SUMO_HOME" in os.environ:
 import sumolib  # noqa
 
 
-def wait_for_server(base_url, timeout=10.0):
-    deadline = time.time() + timeout
-    while time.time() < deadline:
+# Bypass system proxies for the test's loopback server.
+open_local = build_opener(ProxyHandler({})).open
+
+
+def wait_for_server(proc, base_url, timeout=60.0):
+    deadline = time.monotonic() + timeout
+    last_error = None
+    while time.monotonic() < deadline:
+        if proc.poll() is not None:
+            raise RuntimeError("osmWebWizard exited before listening (status %s)" % proc.returncode)
         try:
-            with urlopen(base_url + "/index.html", timeout=1.0) as resp:
+            with open_local(base_url + "/index.html", timeout=1.0) as resp:
                 return resp.read().decode("utf-8")
-        except Exception:
+        except OSError as error:
+            last_error = error
             time.sleep(0.1)
-    raise RuntimeError("osmWebWizard server did not start in time")
+    raise RuntimeError("osmWebWizard server did not start in time") from last_error
 
 
 def run_build(base_url, payload, timeout=30.0):
@@ -50,12 +61,12 @@ def run_build(base_url, payload, timeout=30.0):
         headers={"Content-Type": "application/json"},
         method="POST",
     )
-    with urlopen(req, timeout=5.0) as resp:
+    with open_local(req, timeout=5.0) as resp:
         assert resp.status == 200
-    deadline = time.time() + timeout
+    deadline = time.monotonic() + timeout
     reports = []
-    while time.time() < deadline:
-        with urlopen(base_url + "/progress", timeout=5.0) as resp:
+    while time.monotonic() < deadline:
+        with open_local(base_url + "/progress", timeout=5.0) as resp:
             msg = json.loads(resp.read().decode("utf-8")).get("data", "")
         if not msg:
             time.sleep(0.1)
@@ -68,17 +79,34 @@ def run_build(base_url, payload, timeout=30.0):
     raise RuntimeError("Timed out waiting for build zip (reports=%s)" % reports)
 
 
-def main():
+@contextmanager
+def start_wizard():
     port = sumolib.miscutils.getFreeSocketPort()
-    wizard = os.path.join(os.environ["SUMO_HOME"], "tools", "osmWebWizard.py")
-    proc = subprocess.Popen(
-        [sys.executable, wizard, "--remote", "--address", "127.0.0.1", "--port", str(port)],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
+    if port is None:
+        raise RuntimeError("Could not find a free loopback port for osmWebWizard")
     base_url = "http://127.0.0.1:%s" % port
-    try:
-        html = wait_for_server(base_url)
+    wizard = os.path.join(os.environ["SUMO_HOME"], "tools", "osmWebWizard.py")
+    with tempfile.TemporaryDirectory() as temp:
+        log = Path(temp) / "wizard.log"
+        with log.open("wb") as child_output:
+            proc = subprocess.Popen(
+                [sys.executable, wizard, "--remote", "--address", "127.0.0.1", "--port", str(port)],
+                stdout=child_output,
+                stderr=subprocess.STDOUT,
+            )
+        try:
+            yield base_url, wait_for_server(proc, base_url)
+        except Exception:
+            print(log.read_text(encoding="utf-8", errors="replace"), file=sys.stderr, end="")
+            raise
+        finally:
+            if proc.poll() is None:
+                proc.terminate()
+                proc.wait(timeout=5)
+
+
+def main():
+    with start_wizard() as (base_url, html):
         assert 'id="osmFile"' in html, "Missing osmFile widget in index.html"
         assert 'id="clearOsmFile"' in html, "Missing clearOsmFile widget in index.html"
         print("UI widget check passed")
@@ -121,9 +149,6 @@ def main():
         assert "osm.net.xml.gz" in names_gz, names_gz
         assert "osm.sumocfg" in names_gz, names_gz
         print("GZ build passed:", reports_gz[0])
-    finally:
-        proc.terminate()
-        proc.wait(timeout=5)
 
 
 if __name__ == "__main__":
