@@ -40,6 +40,29 @@
 // member method definitions
 // ===========================================================================
 
+bool
+MSLCHelper::isDivergingLane(const MSVehicle& veh, const MSVehicle::LaneQ& curr, const MSVehicle::LaneQ& neigh) {
+    if (!curr.allowsContinuation || neigh.allowsContinuation || veh.getLane()->isInternal()) {
+        return false;
+    }
+    const MSEdge* nextEdge = veh.succEdge(1);
+    if (nextEdge == nullptr) {
+        return false;
+    }
+    bool hasSuccessor = false;
+    for (const MSLink* link : neigh.lane->getLinkCont()) {
+        const MSLane* successor = link->getLane();
+        if (successor != nullptr) {
+            if (&successor->getEdge() == nextEdge) {
+                return false;
+            }
+            hasSuccessor = true;
+        }
+    }
+    return hasSuccessor;
+}
+
+
 double
 MSLCHelper::getRoundaboutDistBonus(const MSVehicle& veh,
                                    double bonusParam,

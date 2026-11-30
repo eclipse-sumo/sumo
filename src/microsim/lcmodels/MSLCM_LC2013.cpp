@@ -1455,7 +1455,8 @@ MSLCM_LC2013::_wantsChange(
                    && neigh.bestContinuations.back()->getLinkCont().size() != 0
                    && roundaboutBonus == 0
                    && !checkOpposite
-                   && ((myStrategicParam >= 0 && neighDist < TURN_LANE_DIST)
+                   && ((myStrategicParam >= 0
+                        && (neighDist < TURN_LANE_DIST || MSLCHelper::isDivergingLane(myVehicle, curr, neigh)))
                        // lane changing cannot possibly help
                        || (myStrategicParam < 0 && currFreeUntilNeighEnd))
                   ) {

@@ -3065,7 +3065,7 @@ MSLCM_SL2015::checkStrategicChange(int ret,
             && neigh.bestContinuations.back()->getLinkCont().size() != 0
             && roundaboutBonus == 0
             && !checkOpposite
-            && neighDist < TURN_LANE_DIST
+            && (neighDist < TURN_LANE_DIST || MSLCHelper::isDivergingLane(myVehicle, curr, neigh))
             && myStrategicParam >= 0) {
             // VARIANT_21 (stayOnBest)
             // we do not want to leave the best lane for a lane which leads elsewhere

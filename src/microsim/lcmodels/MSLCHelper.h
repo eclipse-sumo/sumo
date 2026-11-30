@@ -73,6 +73,9 @@ public:
      */
     static bool canSaveBlockerLength(const MSVehicle& veh, double requested, double leftSpace);
 
+    /// @brief Whether the neighboring lane leads away from the next route edge at the upcoming junction
+    static bool isDivergingLane(const MSVehicle& veh, const MSVehicle::LaneQ& curr, const MSVehicle::LaneQ& neigh);
+
     /// @brief return whether the vehicles are on the same junction but on divergent paths
     static bool divergentRoute(const MSVehicle& v1, const MSVehicle& v2);
 
