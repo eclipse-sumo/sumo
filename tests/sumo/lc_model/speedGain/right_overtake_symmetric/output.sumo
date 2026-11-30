@@ -1,0 +1,22 @@
+Loading net-file from 'net.net.xml' ... done (0ms).
+Loading additional-files from 'input_additional.add.xml' ... done (0ms).
+Loading route-files incrementally from 'input_routes.rou.xml'
+Loading done.
+Simulation version v1.28.0-0000000000 started with time: 0.00.
+Simulation ended at time: 820.00.
+Reason: The final simulation step has been reached.
+Performance:
+ Duration: 0.00s
+ Real time factor: 273333
+ UPS: 417333.333333
+Vehicles:
+ Inserted: 6
+ Running: 2
+ Waiting: 0
+Statistics (avg of 4):
+ RouteLength: 2897.45
+ Speed: 10.93
+ Duration: 283.00
+ WaitingTime: 0.00
+ TimeLoss: 0.03
+ DepartDelay: 0.00
