@@ -542,6 +542,19 @@ if (ENABLE_FMT)
     endif ()
 endif (ENABLE_FMT)
 
+# Older Windows runtimes can format exact midpoints differently.
+if (NOT HAVE_FMT AND NOT WIN32)
+    include(CheckCXXSourceCompiles)
+    check_cxx_source_compiles([=[
+        #include <charconv>
+        int main() {
+            char buffer[32];
+            return std::to_chars(buffer, buffer + sizeof(buffer), 12.5,
+                                 std::chars_format::fixed, 2).ec != std::errc();
+        }
+    ]=] HAVE_FLOAT_TO_CHARS)
+endif ()
+
 find_package(X11)
 if (X11_FOUND)
     link_directories(${X11_LIBRARY_DIR})
