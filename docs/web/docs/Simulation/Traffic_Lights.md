@@ -1014,14 +1014,14 @@ Here, the attributes have the following meaning:
 | -------------- | ----------- | --------------------------------------------------------------------------------------------------------------- |
 | **wautID**     | string id   | The id of the WAUT the tls shall be switched by                                                                 |
 | **junctionID** | string id   | The name of the tls to assign to the WAUT                                                                       |
-| **procedure**  | string enum | The switching algorithm to use (`"GSP"` or `"Stretch"`, case-insensitive). If not set, the programs switch immediately (default) |
+| **procedure**  | string enum | The switching algorithm to use (`"GSP"` or `"Stretch"`). If not set, the programs switch immediately (default) |
 | **synchron**   | bool        | Whether the target program shall be adapted to preserve its background cycle alignment (`default: false`)        |
 
 It is possible to assign several tls to a single WAUT. It is also
 possible to assign several WAUTs to a single junction in theory, but
 this is not done in reality.
 
-## Switching Procedures (`GSP`, `Stretch`, and `synchron`)
+### Switching Procedures (`GSP`, `Stretch`, and `synchron`)
 
 Even while a `tlLogic` program is inactive, SUMO advances its internal cycle clock in the background according to its phase durations and `offset`. How a `<wautSwitch>` transitions from the active program (`from`) to the target program (`to`) depends on `procedure` and `synchron`:
 
@@ -1045,7 +1045,7 @@ Even while a `tlLogic` program is inactive, SUMO advances its internal cycle clo
    | `<tlLogic>` Parameter | Value Type | Description |
    | --------------------- | ---------- | ----------- |
    | `GSP`                 | time (s)   | Good Switching Point time-in-cycle (`default: 0`) |
-   | `StretchUmlaufAnz`    | int        | Number of cycles available for cutting or stretching (`default: 0`) |
+   | `StretchUmlaufAnz`    | int        | Number of cycles available for cutting or stretching. Supply a positive integer for synchronized Stretch. |
    | `B<INDEX>.begin`      | time (s)   | Start time-in-cycle of window `<INDEX>` (`1`-based: `B1.begin`, `B2.begin`, ...) |
    | `B<INDEX>.end`        | time (s)   | End time-in-cycle of window `<INDEX>` (`>= B<INDEX>.begin`) |
    | `B<INDEX>.factor`     | float      | Relative weight of window `<INDEX>` when stretching phases |
@@ -1055,7 +1055,7 @@ Even while a `tlLogic` program is inactive, SUMO advances its internal cycle clo
    - **Stretching (extending phases):** Otherwise, SUMO stretches phases whose interval `[phaseBegin, phaseEnd]` contains `B<INDEX>.end` by a total of `(cycleTime - deltaToCut) mod cycleTime`, weighted proportionally to `B<INDEX>.factor` across `StretchUmlaufAnz` cycles.
 
 A complete definition within an {{AdditionalFile}} is shown below. It triggers
-synchronized `Stretch` switching between programs **S1** and **S2** for traffic light logic
+synchronized `GSP` switching between programs **S1** and **S2** for traffic light logic
 **X** with an initial program called **0**:
 
 ```xml
@@ -1063,22 +1063,18 @@ synchronized `Stretch` switching between programs **S1** and **S2** for traffic 
 
   <tlLogic id="X" type="static" programID="S1" offset="0">
     <param key="GSP" value="10"/>
-    <param key="StretchUmlaufAnz" value="2"/>
-    <param key="B1.begin" value="10"/>
-    <param key="B1.end" value="30"/>
-    <param key="B1.factor" value="1.0"/>
-    <phase duration="50" state="Gr"/>
-    <phase duration="50" state="rG"/>
+    <phase duration="47" state="Gr"/>
+    <phase duration="3" state="yr"/>
+    <phase duration="47" state="rG"/>
+    <phase duration="3" state="ry"/>
   </tlLogic>
 
   <tlLogic id="X" type="static" programID="S2" offset="0">
     <param key="GSP" value="5"/>
-    <param key="StretchUmlaufAnz" value="2"/>
-    <param key="B1.begin" value="35"/>
-    <param key="B1.end" value="65"/>
-    <param key="B1.factor" value="1.0"/>
-    <phase duration="30" state="Gr"/>
-    <phase duration="80" state="rG"/>
+    <phase duration="27" state="Gr"/>
+    <phase duration="3" state="yr"/>
+    <phase duration="77" state="rG"/>
+    <phase duration="3" state="ry"/>
   </tlLogic>
 
   <WAUT startProg="0" refTime="100" id="w1">
@@ -1086,7 +1082,7 @@ synchronized `Stretch` switching between programs **S1** and **S2** for traffic 
     <wautSwitch to="S2" time="800"/>
   </WAUT>
 
-  <wautJunction junctionID="X" wautID="w1" procedure="Stretch" synchron="true"/>
+  <wautJunction junctionID="X" wautID="w1" procedure="GSP" synchron="true"/>
 
 </additional>
 ```
