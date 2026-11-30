@@ -26,7 +26,7 @@ cmake --build build --target sumo --parallel
 
 For a multi-configuration generator, pass `--config Release` when building. For native unit tests, see the [GoogleTest and CTest instructions](docs/web/docs/Developer/Unit_Tests.md).
 
-Use [TextTest](docs/web/docs/Developer/Tests.md) for application regressions and expected outputs. Set `SUMO_HOME` to the checkout and `TEXTTEST_HOME` to its `tests` directory. Point the application binary variable at the executable from your build, such as `SUMO_BINARY` for sumo or `NETCONVERT_BINARY` for netconvert. The repository launchers are [runTests.sh](tests/runTests.sh) and [runAllTests.bat](tests/runAllTests.bat).
+Use [TextTest](docs/web/docs/Developer/Tests.md) for application regressions and expected outputs. If TextTest is not installed, install it with `pip install texttest` (console mode `-con` requires no GUI dependencies) and run it directly rather than writing ad-hoc test runners. Set `SUMO_HOME` to the checkout and `TEXTTEST_HOME` to its `tests` directory. Point the application binary variable at the executable from your build, such as `SUMO_BINARY` for sumo or `NETCONVERT_BINARY` for netconvert. The repository launchers are [runTests.sh](tests/runTests.sh) and [runAllTests.bat](tests/runAllTests.bat).
 
 ```sh
 texttest -a sumo -ts basic/routes/simtime_fractional -con
