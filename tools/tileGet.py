@@ -28,6 +28,9 @@ import subprocess
 from multiprocessing.pool import Pool
 import signal
 
+from tempfile import TemporaryDirectory
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
 try:
     # python3
     import urllib.request as urllib
@@ -46,6 +49,7 @@ HAVE_GDAL = shutil.which("gdalwarp") is not None and shutil.which("gdal_translat
 import sumolib  # noqa
 
 MERCATOR_RANGE = 256
+WEB_MERCATOR_HALF_WORLD = math.pi * 6378137.0
 MAX_TILE_SIZE = 640
 MAPQUEST_TYPES = {"roadmap": "map", "satellite": "sat", "hybrid": "hyb", "terrain": "sat"}
 
@@ -125,18 +129,22 @@ def _srcExtentInNetCRS(tile_list, zoom, net):
     return max(nw[0], sw[0]), max(sw[1], se[1]), min(ne[0], se[0]), min(nw[1], ne[1])
 
 
+def webMercatorTileBounds(x, y, zoom):
+    size = 2 * WEB_MERCATOR_HALF_WORLD / (2 ** zoom)
+    west = -WEB_MERCATOR_HALF_WORLD + x * size
+    north = WEB_MERCATOR_HALF_WORLD - y * size
+    return west, north - size, west + size, north
+
+
 def reprojectTiles(options, tile_list, zoom, net, decals):
     """Merge downloaded tiles and reproject from EPSG:3857 to the network projection."""
-    R = 6378137.0  # Web Mercator radius
-    tile_size_m = 2 * math.pi * R / (2 ** zoom)
     # Assign EPSG:3857 bounds to each tile and write a georeferenced copy
     tif_paths = []
     for x, y, filename in tile_list:
-        x_min = -math.pi * R + x * tile_size_m
-        y_max = math.pi * R - y * tile_size_m
+        west, south, east, north = webMercatorTileBounds(x, y, zoom)
         tpath = os.path.join(options.output_dir, "%s_%d_%d.tif" % (options.prefix, x, y))
         gdalCmd("gdal_translate", "-a_srs", "EPSG:3857", "-a_ullr",
-                x_min, y_max, x_min + tile_size_m, y_max - tile_size_m, filename, tpath)
+                west, north, east, south, filename, tpath)
         tif_paths.append(tpath)
     vrt_path = os.path.join(options.output_dir, options.prefix + ".vrt")
     gdalCmd("gdalbuildvrt", vrt_path, *tif_paths)
@@ -217,7 +225,39 @@ def effectiveZoom(options):
     return None
 
 
+def wmsTileURL(url, layer, x, y, zoom):
+    bounds = webMercatorTileBounds(x, y, zoom)
+    params = {
+        "SERVICE": "WMS", "VERSION": "1.1.1", "REQUEST": "GetMap",
+        "LAYERS": layer, "STYLES": "", "SRS": "EPSG:3857",
+        "BBOX": ",".join("%.6f" % bound for bound in bounds),
+        "WIDTH": MERCATOR_RANGE, "HEIGHT": MERCATOR_RANGE, "FORMAT": "image/png",
+    }
+    scheme, authority, path, query, fragment = urlsplit(url)
+    extra = [(key, value) for key, value in parse_qsl(query, keep_blank_values=True) if key.upper() not in params]
+    return urlunsplit((scheme, authority, path, urlencode(extra + list(params.items())), fragment))
+
+
+def downloadWMSTile(options, request, filename):
+    if options.simulate:
+        worker(options, request, filename)
+        return
+    # Some WMS servers return an XML exception with HTTP status 200.
+    with TemporaryDirectory(dir=options.output_dir) as directory:
+        tile = os.path.join(directory, "tile.png")
+        worker(options, request, tile)
+        with open(tile, "rb") as image:
+            if os.fstat(image.fileno()).st_size < 20 or image.read(8) != b"\x89PNG\r\n\x1a\n":
+                raise ValueError("WMS response is not a PNG image")
+            # A truncated transfer can contain the PNG signature without its final IEND chunk.
+            image.seek(-12, os.SEEK_END)
+            if image.read(12) != b"\x00\x00\x00\x00IEND\xaeB\x60\x82":
+                raise ValueError("WMS response is an incomplete PNG image")
+        os.replace(tile, filename)
+
+
 def retrieveOpenStreetMapTiles(options, west, south, east, north, decals, net, is_retina):
+    # Both XYZ and WMS requests use the OpenStreetMap tile grid.
     fixed_zoom = effectiveZoom(options)
     if fixed_zoom is not None:
         zoom = fixed_zoom
@@ -237,16 +277,21 @@ def retrieveOpenStreetMapTiles(options, west, south, east, north, decals, net, i
         opener.addheaders = [('User-agent', options.user_agent)]
         urllib.install_opener(opener)
 
+    wms_layer = getattr(options, "wms_layer", None)
     tile_list = []
     for x in range(sx, ex + 1):
         for y in range(sy, ey + 1):
-            scale = '@2x' if is_retina and "cartodb" in options.url else ''
-            request = "%s/%s/%s/%s%s.png" % (options.url, zoom, x, y, scale)
-
             filename = os.path.join(options.output_dir, "%s%s_%s.png" % (options.prefix, x, y))
-            worker(options, request, filename)
+            if wms_layer is None:
+                scale = '@2x' if is_retina and "cartodb" in options.url else ''
+                request = "%s/%s/%s/%s%s.png" % (options.url, zoom, x, y, scale)
+                worker(options, request, filename)
+            else:
+                request = wmsTileURL(options.url, wms_layer, x, y, zoom)
+                downloadWMSTile(options, request, filename)
             tile_list.append((x, y, filename))
-    writeSettings(options, net, tile_list, zoom, decals)
+    if wms_layer is None or (net is not None and not options.simulate):
+        writeSettings(options, net, tile_list, zoom, decals)
 
 
 def retrieveMapServerTiles(options, west, south, east, north, decals, net, pattern):
@@ -310,6 +355,8 @@ def get_options(args=None):
                          help="map type (roadmap, satellite, hybrid, terrain)")
     optParser.add_option("-u", "--url", default="arcgis",
                          help="Download from the given tile server")
+    optParser.add_option("--wms-layer", category="input",
+                         help="request this WMS layer from the service URL in EPSG:3857")
     optParser.add_option("-a", "--user-agent",
                          help="user agent string to be used when downloading tiles")
     optParser.add_option("-f", "--min-file-size", type=int, default=3000,
@@ -354,6 +401,11 @@ def get_options(args=None):
     options = optParser.parse_args(args=args)
     if not options.bbox and not options.net and not options.polygon:
         optParser.error("At least one of 'bbox' and 'net' and 'polygon' has to be set.")
+    if options.wms_layer is not None:
+        if not options.wms_layer.strip() or options.url.lower() in URL_SHORTCUTS:
+            optParser.error("--wms-layer requires a layer name and an explicit WMS service URL.")
+        if options.tiles < 1:
+            optParser.error("--tiles must be positive for WMS requests.")
     options.url = URL_SHORTCUTS.get(options.url.lower(), options.url)
     if not options.url.startswith("http"):
         options.url = "https://" + options.url
@@ -397,7 +449,9 @@ def get(args=None):
     mapQuest = "mapquest" in options.url
     with sumolib.openz(os.path.join(options.output_dir, options.decals_file), "w") as decals:
         sumolib.xml.writeHeader(decals, root="viewsettings", options=options)
-        if "MapServer" in options.url or "berlin" in options.url:
+        if options.wms_layer is not None:
+            retrieveOpenStreetMapTiles(options, west, south, east, north, decals, net, False)
+        elif "MapServer" in options.url or "berlin" in options.url:
             pattern = "/{z}/{x}/{y}.png" if "berlin" in options.url else "/{z}/{y}/{x}"
             retrieveMapServerTiles(options, west, south, east, north, decals, net, pattern)
         elif "openstreetmap" in options.url or "geofabrik" in options.url or "cartodb" in options.url:
