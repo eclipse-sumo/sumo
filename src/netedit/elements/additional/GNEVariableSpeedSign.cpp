@@ -18,13 +18,13 @@
 //
 /****************************************************************************/
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/dialogs/elements/GNEVariableSpeedSignDialog.h>
 #include <netedit/elements/moving/GNEMoveElementView.h>
 #include <netedit/GNENet.h>
 #include <netedit/GNEUndoList.h>
-
-#include <utils/sysframe/XMLHelpers.h>
 
 #include "GNEVariableSpeedSign.h"
 #include "GNEVariableSpeedSignSymbol.h"

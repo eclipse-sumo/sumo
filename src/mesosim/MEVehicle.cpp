@@ -20,7 +20,6 @@
 /****************************************************************************/
 #include <config.h>
 
-#include <utils/sysframe/XMLHelpers.h>
 #include <iostream>
 #include <cassert>
 #include <cmath>
@@ -31,6 +30,7 @@
 #include <utils/geom/GeomHelper.h>
 #include <utils/iodevices/OutputDevice.h>
 #include <utils/xml/SUMOSAXAttributes.h>
+#include <utils/sysframe/XMLHelpers.h>
 #include <microsim/devices/MSDevice_Tripinfo.h>
 #include <microsim/devices/MSDevice_Vehroutes.h>
 #include <microsim/devices/MSDevice_Taxi.h>

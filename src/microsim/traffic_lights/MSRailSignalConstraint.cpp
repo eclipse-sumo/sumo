@@ -19,11 +19,11 @@
 /****************************************************************************/
 #include <config.h>
 
-#include <utils/sysframe/XMLHelpers.h>
 #include <cassert>
 #include <utility>
 
 #include <utils/xml/SUMOSAXAttributes.h>
+#include <utils/sysframe/XMLHelpers.h>
 #include <utils/common/StringUtils.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSEdge.h>

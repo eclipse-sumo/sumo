@@ -18,6 +18,8 @@
 // Representation of containers in netedit
 /****************************************************************************/
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <microsim/devices/MSDevice_BTreceiver.h>
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/elements/moving/GNEMoveElementPlanParent.h>
@@ -28,8 +30,6 @@
 #include <utils/gui/images/GUITextureSubSys.h>
 #include <utils/gui/windows/GUIAppEnum.h>
 #include <utils/xml/NamespaceIDs.h>
-
-#include <utils/sysframe/XMLHelpers.h>
 
 #include "GNEContainer.h"
 #include "GNERouteHandler.h"

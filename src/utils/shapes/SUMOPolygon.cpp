@@ -21,11 +21,11 @@
 /****************************************************************************/
 #include <config.h>
 
-#include <utils/sysframe/XMLHelpers.h>
 #include <utils/iodevices/OutputDevice.h>
 #include <utils/common/FileHelpers.h>
 #include <utils/common/StringUtils.h>
 #include <utils/sysframe/GeoConvHelper.h>
+#include <utils/sysframe/XMLHelpers.h>
 
 #include "SUMOPolygon.h"
 

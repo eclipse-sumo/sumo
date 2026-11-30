@@ -19,6 +19,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/elements/moving/GNEMoveElementLaneSingle.h>
 #include <netedit/frames/network/GNETLSEditorFrame.h>
@@ -27,8 +29,6 @@
 #include <netedit/GNEViewParent.h>
 #include <utils/gui/div/GLHelper.h>
 #include <utils/gui/globjects/GUIGLObjectPopupMenu.h>
-
-#include <utils/sysframe/XMLHelpers.h>
 
 #include "GNEInductionLoopDetector.h"
 

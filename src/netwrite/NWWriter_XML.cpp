@@ -22,7 +22,6 @@
 /****************************************************************************/
 #include <config.h>
 
-#include <utils/sysframe/XMLHelpers.h>
 #include <algorithm>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/ToString.h>
@@ -30,6 +29,7 @@
 #include <utils/options/OptionsCont.h>
 #include <utils/iodevices/OutputDevice.h>
 #include <utils/sysframe/GeoConvHelper.h>
+#include <utils/sysframe/XMLHelpers.h>
 #include <netbuild/NBEdge.h>
 #include <netbuild/NBEdgeCont.h>
 #include <netbuild/NBNode.h>

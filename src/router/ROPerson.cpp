@@ -22,7 +22,6 @@
 /****************************************************************************/
 #include <config.h>
 
-#include <utils/sysframe/XMLHelpers.h>
 #include <string>
 #include <iostream>
 #include <utils/common/StringTokenizer.h>
@@ -33,6 +32,7 @@
 #include <utils/vehicle/SUMOVTypeParameter.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/iodevices/OutputDevice.h>
+#include <utils/sysframe/XMLHelpers.h>
 #include "RORouteDef.h"
 #include "RORoute.h"
 #include "ROVehicle.h"

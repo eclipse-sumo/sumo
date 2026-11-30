@@ -18,13 +18,13 @@
 //
 /****************************************************************************/
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/elements/moving/GNEMoveElementView.h>
 #include <netedit/GNENet.h>
 #include <netedit/GNETagProperties.h>
 #include <utils/gui/images/GUITextureSubSys.h>
-
-#include <utils/sysframe/XMLHelpers.h>
 
 #include "GNETractionSubstation.h"
 

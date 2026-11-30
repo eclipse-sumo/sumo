@@ -18,6 +18,8 @@
 // A class for visualizing routes in Netedit
 /****************************************************************************/
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/changes/GNEChange_DemandElement.h>
 #include <netedit/frames/demand/GNEVehicleFrame.h>
@@ -30,8 +32,6 @@
 #include <utils/gui/div/GLHelper.h>
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/gui/windows/GUIAppEnum.h>
-
-#include <utils/sysframe/XMLHelpers.h>
 
 #include "GNERoute.h"
 #include "GNEVehicle.h"

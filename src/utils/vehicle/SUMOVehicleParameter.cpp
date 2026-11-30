@@ -21,7 +21,6 @@
 /****************************************************************************/
 #include <config.h>
 
-#include <utils/sysframe/XMLHelpers.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/common/StringUtils.h>
@@ -29,6 +28,7 @@
 #include <utils/common/RandHelper.h>
 #include <utils/iodevices/OutputDevice.h>
 #include <utils/options/OptionsCont.h>
+#include <utils/sysframe/XMLHelpers.h>
 
 #include "SUMOVehicleParameter.h"
 

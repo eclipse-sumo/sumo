@@ -22,13 +22,13 @@
 /****************************************************************************/
 #include <config.h>
 
-#include <utils/sysframe/XMLHelpers.h>
 #include <string>
 #include <map>
 #include <iostream>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/ToString.h>
 #include <utils/iodevices/OutputDevice.h>
+#include <utils/sysframe/XMLHelpers.h>
 
 #include "NBTypeCont.h"
 

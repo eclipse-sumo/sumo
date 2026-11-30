@@ -18,6 +18,8 @@
 // Representation of vehicles in netedit
 /****************************************************************************/
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <microsim/devices/MSDevice_BTreceiver.h>
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/changes/GNEChange_DemandElement.h>
@@ -34,8 +36,6 @@
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/gui/windows/GUIAppEnum.h>
 #include <utils/xml/NamespaceIDs.h>
-
-#include <utils/sysframe/XMLHelpers.h>
 
 #include "GNEVehicle.h"
 #include "GNERoute.h"

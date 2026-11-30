@@ -22,7 +22,6 @@
 /****************************************************************************/
 #include <config.h>
 
-#include <utils/sysframe/XMLHelpers.h>
 #include <cmath>
 #include <algorithm>
 #include <utils/options/OptionsCont.h>
@@ -33,6 +32,7 @@
 #include <utils/common/StringUtils.h>
 #include <utils/common/SUMOVehicleClass.h>
 #include <utils/geom/GeomConvHelper.h>
+#include <utils/sysframe/XMLHelpers.h>
 #include <netbuild/NBEdge.h>
 #include <netbuild/NBEdgeCont.h>
 #include <netbuild/NBNode.h>

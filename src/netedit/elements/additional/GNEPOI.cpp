@@ -18,6 +18,8 @@
 // A class for visualizing and editing POIS in netedit
 /****************************************************************************/
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/elements/moving/GNEMoveElementLaneSingle.h>
 #include <netedit/elements/moving/GNEMoveElementViewResizable.h>
@@ -31,8 +33,6 @@
 #include <utils/gui/globjects/GUIPointOfInterest.h>
 #include <utils/gui/images/GUITextureSubSys.h>
 #include <utils/xml/NamespaceIDs.h>
-
-#include <utils/sysframe/XMLHelpers.h>
 
 #include "GNEPOI.h"
 

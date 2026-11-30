@@ -21,7 +21,6 @@
 /****************************************************************************/
 #include <config.h>
 
-#include <utils/sysframe/XMLHelpers.h>
 #include <algorithm>
 #include <utils/vehicle/SUMOVTypeParameter.h>
 #include <utils/common/ToString.h>
@@ -33,6 +32,7 @@
 #include <utils/options/OptionsCont.h>
 #include <utils/xml/SUMOXMLDefinitions.h>
 #include <utils/emissions/PollutantsInterface.h>
+#include <utils/sysframe/XMLHelpers.h>
 
 #define EMPREFIX std::string("HBEFA4/")
 #define TTT_UNSET SUMOTime_MIN
