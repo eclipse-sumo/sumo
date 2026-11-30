@@ -1,0 +1,15 @@
+<configuration>
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+        <connection-files value="input_plain.con.xml"/>
+        <tllogic-files value="input_plain.tll.xml"/>
+    </input>
+    <output>
+        <output-file value="net.net.xml"/>
+        <write-license value="true"/>
+    </output>
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+</configuration>
