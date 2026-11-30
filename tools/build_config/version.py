@@ -28,6 +28,7 @@ determined any existing version.h is kept.
 from __future__ import absolute_import
 from __future__ import print_function
 
+import os
 import sys
 from os.path import dirname, exists, getmtime, join, abspath
 
@@ -84,9 +85,13 @@ def main():
         versionDir = join(SUMO_ROOT, "src")
     versionFile = join(versionDir, 'version.h')
 
-    vcsFile = join(SUMO_ROOT, ".git", "index")
+    gitDir = join(SUMO_ROOT, ".git")
+    vcsFile = join(gitDir, "index")
     try:
-        if exists(vcsFile):
+        if os.path.isfile(gitDir):
+            # Linked worktrees store their index outside the source tree.
+            create_version_file(versionFile, get_version())
+        elif exists(vcsFile):
             if not exists(versionFile) or getmtime(versionFile) < getmtime(vcsFile):
                 # vcsFile is newer. lets update the revision number
                 print('generating %s from revision in %s' % (versionFile, vcsFile))
