@@ -24,3 +24,6 @@ gtfs2fcd
 
 # import public transport using routes from osm and handle data errors
 gtfs2pt_osm_missingShapes
+
+# Set a priority on every generated vehicle stop
+stop_priority_osm

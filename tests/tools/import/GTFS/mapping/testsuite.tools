@@ -106,3 +106,6 @@ stop_before_reversal
 
 # mapping without --stops should not create large detours for a short increase in placement accuracy (#18341)
 corner_no_stops
+
+# Set a priority on every generated vehicle stop
+stop_priority
