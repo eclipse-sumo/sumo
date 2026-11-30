@@ -1,0 +1,9 @@
+usage: tileGet.py [-h] [-c FILE] [-C FILE] [--save-template FILE] [-p PREFIX]
+                  [-b BBOX] [-t TILES] [-d OUTPUT_DIR] [-s DECALS_FILE]
+                  [-l LAYER] [-x POLYGON] [-n NET] [-k KEY] [-m MAPTYPE]
+                  [-u URL] [-a USER_AGENT] [-f MIN_FILE_SIZE] [--simulate]
+                  [-z MAXZOOM] [--zoom ZOOM] [--resolution RESOLUTION]
+                  [-j PARALLEL_JOBS] [-r] [--reproject]
+                  [--crop-margin CROP_MARGIN]
+                  [--background-factor BACKGROUND_FACTOR]
+tileGet.py: error: unrecognized arguments: --wms-layer by_dop20c
