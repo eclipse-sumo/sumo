@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-30T22:35:05.624391+00:00 by Eclipse SUMO sumo v1.28.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <vehroute-output value="vehroutes.xml"/>
+        <vehroute-output.exit-times value="true"/>
+        <save-state.times value="4.2"/>
+        <save-state.files value="state.xml"/>
+    </output>
+
+    <time>
+        <step-length value="0.2"/>
+    </time>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<snapshot type="micro" version="v1.28.0-0000000000" time="4.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+    <route id="!a" state="0" edges="1fi 2o"/>
+    <route id="!b" state="0" edges="3fi 4o"/>
+    <delay number="2" begin="2" end="0" depart="0.00" time="0.00" speedFactor="1.00" decel="4.50"/>
+    <vType id="deterministic" sigma="0"/>
+    <vehicle id="a" type="deterministic" depart="0.00" departPos="120.00" departSpeed="max" arrivalPos="100.00" route="!a" distance="150.00 0" speedFactor="1.0000" state="8218 0 1 120.00 0 2.12 4000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="0.00 145.00 0.10" speed="0.52 0.00" angle="90.00" posLat="0.00" waitingTime="100000 1 200 400" lcStateBase="0.00" lcState2="0 0 0 0 0">
+        <device id="vehroute_a" state="0 0.00 15.98 120.00 -1.00 0" exitTimes="4000" edge="1fi"/>
+    </vehicle>
+    <vehicle id="b" type="deterministic" depart="0.00" departPos="120.00" departSpeed="max" arrivalPos="100.00" route="!b" distance="0.00 0" speedFactor="1.0000" state="8218 0 0 120.00 400 2.13 4000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="149.90 144.90 0.00" speed="0.00 0.00" angle="0.00" posLat="0.00" waitingTime="100000 1 0 400" lcStateBase="0.00" lcState2="0 0 0 0 0">
+        <device id="vehroute_b" state="0 0.00 15.98 120.00 -1.00 0"/>
+    </vehicle>
+    <lane id="1fi_0">
+        <link to="2o_0" state="6455 0.52000000000000002 &quot;a&quot; &quot;deterministic&quot; "/>
+    </lane>
+    <lane id="2o_0">
+        <vehicles value="a"/>
+    </lane>
+    <lane id="3fi_0">
+        <vehicles value="b"/>
+    </lane>
+</snapshot>
