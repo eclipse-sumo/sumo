@@ -44,3 +44,6 @@ fmi
 
 # tests involving sumo-gui
 sumo-gui
+
+# Report observed workflow approvals
+workflow_approval_reporting
