@@ -1714,8 +1714,7 @@ SUMOVehicleParserHelper::parseJMParams(SUMOVTypeParameter* into, const SUMOSAXAt
                         return false;
                     }
                 }
-                // add parsedJMAttribute to cfParameter
-                into->jmParameter[it] = parsedJMAttribute;
+                into->setJMParam(it, parsedJMAttribute);
             }
         }
     }

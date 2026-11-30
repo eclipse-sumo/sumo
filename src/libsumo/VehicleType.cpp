@@ -201,11 +201,7 @@ VehicleType::getParameter(const std::string& typeID, const std::string& key) {
         if (SUMOVTypeParameter::AllowedJMAttrs.count(attr) == 0) {
             throw TraCIException("Invalid junctionModel parameter '" + key + "' for type '" + typeID + "'");
         }
-        if (getVType(typeID)->getParameter().jmParameter.count(attr) != 0) {
-            return getVType(typeID)->getParameter().jmParameter.find(attr)->second;
-        } else {
-            return "";
-        }
+        return getVType(typeID)->getParameter().getJMParamString(attr, "");
     } else {
         return getVType(typeID)->getParameter().getParameter(key, "");
     }
@@ -423,8 +419,7 @@ VehicleType::setParameter(const std::string& typeID, const std::string& name, co
             throw TraCIException("Invalid junctionModel parameter '" + name + "' for type '" + typeID + "'");
         }
         try {
-            StringUtils::toDouble(value); // check number format
-            ((SUMOVTypeParameter&)getVType(typeID)->getParameter()).jmParameter[attr] = value;
+            const_cast<SUMOVTypeParameter&>(getVType(typeID)->getParameter()).setJMParam(attr, value);
         } catch (NumberFormatException&) {
             throw TraCIException("Invalid junctionModel parameter value '" + value + "' for type '" + typeID + " (should be numeric)'");
         }

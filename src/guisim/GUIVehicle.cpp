@@ -274,8 +274,8 @@ GUIVehicle::getTypeParameterWindow(GUIMainWindow& app, GUISUMOAbstractView&) {
     for (auto item : myType->getParameter().lcParameter) {
         ret->mkItem(toString(item.first).c_str(), false, toString(item.second));
     }
-    for (auto item : myType->getParameter().jmParameter) {
-        ret->mkItem(toString(item.first).c_str(), false, toString(item.second));
+    for (const auto& item : myType->getParameter().getJMParams()) {
+        ret->mkItem(toString(item.first).c_str(), false, item.second.text);
     }
     if (MSGlobals::gModelParkingManoeuver) {
         ret->mkItem(TL("manoeuver Angle vs Times"), false, myType->getParameter().getManoeuverAngleTimesS());

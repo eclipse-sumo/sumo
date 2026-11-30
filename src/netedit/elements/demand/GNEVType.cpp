@@ -1421,12 +1421,9 @@ GNEVType::setAttribute(SumoXMLAttr key, const std::string& value) {
         case SUMO_ATTR_JM_TIMEGAP_MINOR:
             // empty values means that value isn't set
             if (value.empty()) {
-                const auto it = jmParameter.find(key);
-                if (it != jmParameter.end()) {
-                    jmParameter.erase(it);
-                }
+                unsetJMParam(key);
             } else {
-                jmParameter[key] = value;
+                setJMParam(key, value);
             }
             break;
         case SUMO_ATTR_IMPATIENCE:
