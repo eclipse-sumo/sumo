@@ -38,7 +38,7 @@
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StdDefs.h>
 #include <utils/common/ToString.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/iodevices/OutputDevice.h>
 #include <iomanip>
 #include "NBNode.h"

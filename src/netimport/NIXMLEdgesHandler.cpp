@@ -39,7 +39,7 @@
 #include <utils/geom/GeomConvHelper.h>
 #include <utils/common/ToString.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include "NIXMLNodesHandler.h"
 #include "NIXMLEdgesHandler.h"
 #include "NIImporter_SUMO.h"

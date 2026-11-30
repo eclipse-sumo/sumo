@@ -19,6 +19,7 @@
 /****************************************************************************/
 #include <config.h>
 #include <utils/common/StringUtils.h>
+#include <utils/xml/XMLSubSys.h>
 
 #include <fstream>
 

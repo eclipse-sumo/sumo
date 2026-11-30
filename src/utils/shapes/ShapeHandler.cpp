@@ -30,7 +30,7 @@
 #include <utils/geom/GeomConvHelper.h>
 #include <utils/iodevices/OutputDevice.h>
 #include <utils/common/UtilExceptions.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/gui/globjects/GUIGlObjectTypes.h>
 
 #include "Shape.h"

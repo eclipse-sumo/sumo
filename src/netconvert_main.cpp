@@ -41,7 +41,7 @@
 #include <utils/distribution/DistributionCont.h>
 #include <utils/xml/XMLSubSys.h>
 #include <utils/iodevices/OutputDevice.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 
 
 // ===========================================================================

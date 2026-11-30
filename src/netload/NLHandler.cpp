@@ -50,7 +50,7 @@
 #include <mesosim/MESegment.h>
 #include <utils/iodevices/OutputDevice.h>
 #include <utils/common/UtilExceptions.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/shapes/ShapeContainer.h>
 #include <utils/shapes/Shape.h>
 

@@ -100,7 +100,7 @@ file(GLOB_RECURSE SUMO_TEMPLATE_DEPS "${SUMO_TOOLS_DIR}/*.py"
 list(APPEND SUMO_TEMPLATE_DEPS
      ${CMAKE_SOURCE_DIR}/src/microsim/MSFrame.cpp
      ${CMAKE_SOURCE_DIR}/src/utils/sysframe/SystemFrame.cpp
-     ${CMAKE_SOURCE_DIR}/src/utils/geom/GeoConvHelper.cpp)
+     ${CMAKE_SOURCE_DIR}/src/utils/sysframe/GeoConvHelper.cpp)
 
 # The stamp file lets the generator run whenever its inputs change while templates.h is only touched
 # (and netedit only recompiled) if the generated content really differs.
