@@ -1,0 +1,18 @@
+<additional>
+    <tlLogic id="J1" type="static" programID="stretch" offset="0">
+        <phase duration="10" state="r"/>
+        <phase duration="20" state="G"/>
+        <phase duration="3" state="y"/>
+        <param key="B1.begin" value="2"/>
+        <param key="B1.end" value="6"/>
+        <param key="B1.factor" value="1"/>
+        <param key="B2.begin" value="12"/>
+        <param key="B2.end" value="20"/>
+        <param key="B2.factor" value="1"/>
+    </tlLogic>
+    <WAUT id="w1" refTime="0" startProg="0">
+        <wautSwitch time="1" to="stretch"/>
+    </WAUT>
+    <wautJunction wautID="w1" junctionID="J1" procedure="Stretch"/>
+    <timedEvent type="SaveTLSSwitchStates" source="J1" dest="tls_state_switch.xml"/>
+</additional>
