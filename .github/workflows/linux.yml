@@ -45,7 +45,8 @@ jobs:
       with:
         path: sumo
         fetch-depth: 0
-        # filter: tree:0  # no tree filter because sonar needs to do a git blame
+        # Keep Git history for versioning and fetch historical blobs for SonarQube.
+        filter: ${{ github.event_name == 'pull_request' && 'blob:none' || '' }}
         # fetching the ref on tag runs to work around actions/checkout#1467
         ref: ${{ github.ref }}
 
