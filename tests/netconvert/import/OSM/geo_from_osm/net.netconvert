@@ -130,13 +130,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0000" foes="0000"/>
     </junction>
-    <junction id="1672520349" type="dead_end" x="12.96" y="-0.00" incLanes="154767104#0_0 154767104#0_1" intLanes="" shape="16.04,-0.85 9.88,0.85"/>
-    <junction id="1672520353" type="dead_end" x="0.00" y="14.12" incLanes="" intLanes="" shape="3.08,13.24 -3.08,15.00"/>
+    <junction id="1672520349" type="dead_end" x="12.96" y="-0.00" incLanes="154767104#0_0 154767104#0_1" intLanes="" shape="9.88,0.85 9.85,0.76 16.02,-0.95 16.04,-0.85"/>
+    <junction id="1672520353" type="dead_end" x="0.00" y="14.12" incLanes="" intLanes="" shape="-3.08,15.00 -3.10,14.90 3.05,13.15 3.08,13.24"/>
     <junction id="20601723" type="priority" x="83.23" y="215.56" incLanes="99909305_0" intLanes="" shape="80.98,213.34 85.18,218.09 83.22,215.55">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="3153558815" type="dead_end" x="26.95" y="296.08" incLanes="2954360_0 2954360_1" intLanes="" shape="23.80,296.65 30.10,295.51"/>
-    <junction id="3153558816" type="dead_end" x="37.72" y="318.68" incLanes="" intLanes="" shape="34.52,318.78 40.92,318.58"/>
+    <junction id="3153558815" type="dead_end" x="26.95" y="296.08" incLanes="2954360_0 2954360_1" intLanes="" shape="30.10,295.51 30.12,295.61 23.82,296.75 23.80,296.65"/>
+    <junction id="3153558816" type="dead_end" x="37.72" y="318.68" incLanes="" intLanes="" shape="40.92,318.58 40.92,318.68 34.52,318.88 34.52,318.78"/>
     <junction id="492911482" type="priority" x="49.78" y="243.44" incLanes="491894864#0_0 491894864#0_1" intLanes="" shape="47.85,232.88 54.36,234.34 54.82,236.21 55.26,236.64 55.84,236.72 56.56,236.47 57.42,235.87 59.28,238.49 57.57,239.83 56.27,240.82 55.22,241.66 54.28,242.61 53.31,243.88 52.16,245.70 46.65,242.44 47.62,240.63 48.13,239.19 48.29,237.91 48.23,236.58 48.05,234.97">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>

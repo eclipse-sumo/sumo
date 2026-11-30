@@ -58,8 +58,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
 
     <junction id="gneJ0" type="dead_end" x="0.00" y="0.00" incLanes=":gneJ0_w1_0" intLanes="" shape="4.74,4.74 8.41,1.06 7.99,0.47 7.99,0.27 8.14,0.12 8.43,0.03 8.85,0.00 8.85,-5.20 4.84,-4.92 2.15,-4.10 0.80,-2.72 0.78,-0.78 2.09,1.70"/>
-    <junction id="gneJ1" type="dead_end" x="100.00" y="0.00" incLanes="gneE0_0 gneE0_1" intLanes="" shape="100.00,-5.20 100.00,0.00"/>
-    <junction id="gneJ2" type="dead_end" x="100.00" y="100.00" incLanes="gneE1_0 gneE1_1" intLanes="" shape="103.68,96.32 100.00,100.00"/>
+    <junction id="gneJ1" type="dead_end" x="100.00" y="0.00" incLanes="gneE0_0 gneE0_1" intLanes="" shape="100.00,-5.20 100.10,-5.20 100.10,0.00 100.00,0.00"/>
+    <junction id="gneJ2" type="dead_end" x="100.00" y="100.00" incLanes="gneE1_0 gneE1_1" intLanes="" shape="103.68,96.32 103.75,96.39 100.07,100.07 100.00,100.00"/>
 
     <connection from=":gneJ0_c0" to=":gneJ0_w0" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":gneJ0_w0" to="gneE1" fromLane="0" toLane="0" dir="s" state="M"/>

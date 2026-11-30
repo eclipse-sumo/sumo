@@ -51,9 +51,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="priority_0" index="0" speed="19.44" length="61.60" shape="66.36,78.26 18.51,74.18"/>
     </edge>
 
-    <junction id="gneJ0" type="dead_end" x="10.04" y="0.00" incLanes="" intLanes="" shape="10.04,-0.00 19.62,0.66"/>
-    <junction id="gneJ2" type="dead_end" x="0.00" y="126.94" incLanes="minor2_0 minor2_1 minor2_2" intLanes="" shape="9.56,127.82 -0.00,126.94"/>
-    <junction id="gneJ3" type="dead_end" x="66.50" y="76.67" incLanes="" intLanes="" shape="66.50,76.67 66.23,79.86"/>
+    <junction id="gneJ0" type="dead_end" x="10.04" y="0.00" incLanes="" intLanes="" shape="10.04,0.00 10.05,-0.10 19.62,0.56 19.62,0.66"/>
+    <junction id="gneJ2" type="dead_end" x="0.00" y="126.94" incLanes="minor2_0 minor2_1 minor2_2" intLanes="" shape="9.56,127.82 9.55,127.92 -0.01,127.04 -0.00,126.94"/>
+    <junction id="gneJ3" type="dead_end" x="66.50" y="76.67" incLanes="" intLanes="" shape="66.50,76.67 66.60,76.68 66.33,79.87 66.23,79.86"/>
     <junction id="under_test" type="priority" x="5.12" y="71.43" incLanes="priority_0 minor1_0 minor1_1 minor1_2" intLanes="" shape="18.37,75.77 18.64,72.58 16.48,71.94 15.75,71.30 15.25,70.45 14.99,69.39 14.97,68.13 5.39,67.47 4.47,78.51 14.03,79.39 14.67,77.23 15.30,76.51 16.12,76.02 17.15,75.78">
         <request index="0" response="0000" foes="1110"/>
         <request index="1" response="0001" foes="0001"/>

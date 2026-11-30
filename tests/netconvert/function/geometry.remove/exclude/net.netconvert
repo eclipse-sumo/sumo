@@ -80,7 +80,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="gneE9_0" index="0" speed="13.89" length="20.00" shape="100.00,1.60 80.00,1.60"/>
     </edge>
 
-    <junction id="gneJ0" type="priority" x="0.00" y="0.00" incLanes="gneE1_0" intLanes=":gneJ0_0_0" shape="0.00,0.00 0.00,3.20 0.00,0.00">
+    <junction id="gneJ0" type="priority" x="0.00" y="0.00" incLanes="gneE1_0" intLanes=":gneJ0_0_0" shape="0.89,3.20 -3.20,3.20 -3.20,-2.93 0.89,-2.93">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="gneJ1" type="priority" x="20.00" y="0.00" incLanes="gneE5_0 gneE0_0" intLanes=":gneJ1_0_0 :gneJ1_1_0" shape="20.00,3.20 20.00,-3.20 20.00,3.20">
@@ -94,7 +94,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="gneJ4" type="priority" x="80.00" y="0.00" incLanes="gneE9_0" intLanes=":gneJ4_0_0" shape="80.00,3.20 80.00,0.00 80.00,3.20">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="gneJ5" type="dead_end" x="100.00" y="0.00" incLanes="" intLanes="" shape="100.00,0.00 100.00,3.20"/>
+    <junction id="gneJ5" type="dead_end" x="100.00" y="0.00" incLanes="" intLanes="" shape="100.00,0.00 100.10,0.00 100.10,3.20 100.00,3.20"/>
 
     <junction id=":gneJ3_2_0" type="internal" x="59.70" y="-0.80" incLanes=":gneJ3_1_0 gneE7_0" intLanes=":gneJ3_0_0"/>
 

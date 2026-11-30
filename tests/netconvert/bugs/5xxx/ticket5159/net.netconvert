@@ -50,7 +50,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <param key="origFrom" value="2121324874"/>
     </edge>
 
-    <junction id="A" type="dead_end" x="0.00" y="92.43" incLanes="" intLanes="" shape="-2.03,90.71 -7.53,86.06"/>
-    <junction id="B" type="dead_end" x="74.68" y="0.00" incLanes="-534588621#1_0 -534588621#1_1 -534588621#1_2" intLanes="" shape="69.18,-4.65 74.68,-0.00"/>
+    <junction id="A" type="dead_end" x="0.00" y="92.43" incLanes="" intLanes="" shape="-2.03,90.71 -2.10,90.79 -7.59,86.14 -7.53,86.06"/>
+    <junction id="B" type="dead_end" x="74.68" y="0.00" incLanes="-534588621#1_0 -534588621#1_1 -534588621#1_2" intLanes="" shape="69.18,-4.65 69.25,-4.73 74.74,-0.08 74.68,0.00"/>
 
 </net>

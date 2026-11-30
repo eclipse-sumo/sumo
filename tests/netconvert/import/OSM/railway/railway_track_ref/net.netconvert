@@ -72,20 +72,20 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="76964140_0" index="0" allow="pedestrian" speed="2.78" length="2.84" width="2.00" shape="68.37,123.65 66.44,125.73"/>
     </edge>
 
-    <junction id="1499711591" type="dead_end" x="0.00" y="162.19" incLanes="" intLanes="" shape="1.21,163.24 -1.21,161.14"/>
-    <junction id="1499711610" type="dead_end" x="10.90" y="168.97" incLanes="" intLanes="" shape="12.06,170.06 9.74,167.87"/>
-    <junction id="1499711612" type="dead_end" x="14.92" y="173.58" incLanes="24165419_0" intLanes="" shape="16.15,174.60 13.70,172.55"/>
-    <junction id="246759515" type="dead_end" x="160.43" y="12.44" incLanes="" intLanes="" shape="159.28,11.33 161.58,13.55"/>
-    <junction id="261019865" type="dead_end" x="25.48" y="180.36" incLanes="320020255_0" intLanes="" shape="26.66,181.44 24.31,179.28"/>
-    <junction id="261744930" type="dead_end" x="170.24" y="21.40" incLanes="" intLanes="" shape="169.07,20.30 171.40,22.49"/>
-    <junction id="261745121" type="dead_end" x="156.85" y="8.95" incLanes="136703832_0" intLanes="" shape="155.66,7.88 158.03,10.03"/>
-    <junction id="326320601" type="dead_end" x="147.52" y="0.00" incLanes="136703829_0" intLanes="" shape="146.36,-1.10 148.68,1.10"/>
-    <junction id="3508661440" type="dead_end" x="65.82" y="118.06" incLanes="" intLanes="" shape="65.16,118.81 66.48,117.31"/>
-    <junction id="3508661444" type="dead_end" x="73.92" y="125.28" incLanes="344108439#1_0" intLanes="" shape="74.60,124.54 73.25,126.02"/>
-    <junction id="3887682531" type="dead_end" x="151.55" y="5.76" incLanes="40162662_0" intLanes="" shape="150.82,5.07 152.28,6.44"/>
+    <junction id="1499711591" type="dead_end" x="0.00" y="162.19" incLanes="" intLanes="" shape="1.21,163.24 1.14,163.31 -1.27,161.22 -1.21,161.14"/>
+    <junction id="1499711610" type="dead_end" x="10.90" y="168.97" incLanes="" intLanes="" shape="12.06,170.07 11.99,170.14 9.67,167.94 9.74,167.87"/>
+    <junction id="1499711612" type="dead_end" x="14.92" y="173.58" incLanes="24165419_0" intLanes="" shape="16.15,174.61 16.08,174.68 13.63,172.63 13.69,172.55"/>
+    <junction id="246759515" type="dead_end" x="160.43" y="12.44" incLanes="" intLanes="" shape="159.28,11.33 159.35,11.26 161.65,13.48 161.58,13.55"/>
+    <junction id="261019865" type="dead_end" x="25.48" y="180.36" incLanes="320020255_0" intLanes="" shape="26.66,181.44 26.59,181.52 24.23,179.35 24.30,179.28"/>
+    <junction id="261744930" type="dead_end" x="170.24" y="21.40" incLanes="" intLanes="" shape="169.08,20.30 169.14,20.23 171.47,22.42 171.40,22.50"/>
+    <junction id="261745121" type="dead_end" x="156.85" y="8.95" incLanes="136703832_0" intLanes="" shape="155.67,7.87 155.73,7.80 158.10,9.95 158.03,10.03"/>
+    <junction id="326320601" type="dead_end" x="147.52" y="0.00" incLanes="136703829_0" intLanes="" shape="146.36,-1.10 146.43,-1.18 148.75,1.03 148.68,1.10"/>
+    <junction id="3508661440" type="dead_end" x="65.82" y="118.06" incLanes="" intLanes="" shape="65.16,118.81 65.09,118.75 66.40,117.24 66.48,117.31"/>
+    <junction id="3508661444" type="dead_end" x="73.92" y="125.28" incLanes="344108439#1_0" intLanes="" shape="74.59,124.54 74.67,124.61 73.32,126.09 73.25,126.02"/>
+    <junction id="3887682531" type="dead_end" x="151.55" y="5.76" incLanes="40162662_0" intLanes="" shape="150.82,5.07 150.89,5.00 152.35,6.37 152.28,6.45"/>
     <junction id="3887682581" type="dead_end" x="66.34" y="125.84" incLanes="76964140_0" intLanes="" shape="67.17,126.41 65.71,125.05 65.50,125.28 66.98,126.62"/>
-    <junction id="3887682596" type="dead_end" x="56.94" y="136.24" incLanes="385422026_0" intLanes="" shape="57.68,136.91 56.20,135.57"/>
-    <junction id="483617155" type="dead_end" x="139.27" y="18.82" incLanes="" intLanes="" shape="140.00,19.50 138.54,18.13"/>
+    <junction id="3887682596" type="dead_end" x="56.94" y="136.24" incLanes="385422026_0" intLanes="" shape="57.68,136.91 57.61,136.98 56.13,135.64 56.20,135.57"/>
+    <junction id="483617155" type="dead_end" x="139.27" y="18.82" incLanes="" intLanes="" shape="140.00,19.51 139.93,19.58 138.47,18.21 138.54,18.13"/>
     <junction id="906425372" type="dead_end" x="70.09" y="121.79" incLanes="344108439#0_0" intLanes="" shape="71.26,124.21 72.61,122.73 68.84,119.37 67.53,120.88 68.04,121.55 68.12,121.89 68.08,122.25 67.92,122.60 67.64,122.97 69.11,124.33 69.81,123.81 70.17,123.73 70.53,123.77 70.89,123.93"/>
 
 </net>

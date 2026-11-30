@@ -63,11 +63,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="E2_0" index="0" speed="13.89" length="300.00" shape="0.00,498.40 300.00,498.40"/>
     </edge>
 
-    <junction id="J0" type="dead_end" x="0.00" y="300.00" incLanes="" intLanes="" shape="0.00,300.00 0.00,296.80" fringe="outer"/>
-    <junction id="J1" type="dead_end" x="300.00" y="300.00" incLanes="E0_0" intLanes="" shape="300.00,296.80 300.00,300.00" fringe="outer"/>
-    <junction id="J2" type="dead_end" x="100.00" y="400.00" incLanes="" intLanes="" shape="100.00,400.00 100.00,396.80" fringe="outer"/>
-    <junction id="J3" type="dead_end" x="200.00" y="400.00" incLanes="E1_0" intLanes="" shape="200.00,396.80 200.00,400.00" fringe="outer"/>
-    <junction id="J4" type="dead_end" x="0.00" y="500.00" incLanes="" intLanes="" shape="0.00,500.00 0.00,496.80" fringe="outer"/>
-    <junction id="J5" type="dead_end" x="300.00" y="500.00" incLanes="E2_0" intLanes="" shape="300.00,496.80 300.00,500.00" fringe="outer"/>
+    <junction id="J0" type="dead_end" x="0.00" y="300.00" incLanes="" intLanes="" shape="0.00,300.00 -0.10,300.00 -0.10,296.80 0.00,296.80" fringe="outer"/>
+    <junction id="J1" type="dead_end" x="300.00" y="300.00" incLanes="E0_0" intLanes="" shape="300.00,296.80 300.10,296.80 300.10,300.00 300.00,300.00" fringe="outer"/>
+    <junction id="J2" type="dead_end" x="100.00" y="400.00" incLanes="" intLanes="" shape="100.00,400.00 99.90,400.00 99.90,396.80 100.00,396.80" fringe="outer"/>
+    <junction id="J3" type="dead_end" x="200.00" y="400.00" incLanes="E1_0" intLanes="" shape="200.00,396.80 200.10,396.80 200.10,400.00 200.00,400.00" fringe="outer"/>
+    <junction id="J4" type="dead_end" x="0.00" y="500.00" incLanes="" intLanes="" shape="0.00,500.00 -0.10,500.00 -0.10,496.80 0.00,496.80" fringe="outer"/>
+    <junction id="J5" type="dead_end" x="300.00" y="500.00" incLanes="E2_0" intLanes="" shape="300.00,496.80 300.10,496.80 300.10,500.00 300.00,500.00" fringe="outer"/>
 
 </net>

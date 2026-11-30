@@ -55,9 +55,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="E" type="dead_end" x="1000.00" y="0.00" incLanes="CE_0" intLanes="" shape="1000.00,-3.20 1000.00,0.00"/>
-    <junction id="N" type="dead_end" x="1000.00" y="100.00" incLanes="CN_0" intLanes="" shape="1000.63,96.86 1000.00,100.00"/>
-    <junction id="W" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
+    <junction id="E" type="dead_end" x="1000.00" y="0.00" incLanes="CE_0" intLanes="" shape="1000.00,-3.20 1000.10,-3.20 1000.10,0.00 1000.00,0.00"/>
+    <junction id="N" type="dead_end" x="1000.00" y="100.00" incLanes="CN_0" intLanes="" shape="1000.63,96.86 1000.73,96.88 1000.10,100.02 1000.00,100.00"/>
+    <junction id="W" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 -0.10,0.00 -0.10,-3.20 0.00,-3.20"/>
 
     <connection from="WC" to="CE" fromLane="0" toLane="0" via=":C_0_0" tl="C" linkIndex="0" dir="s" state="O"/>
     <connection from="WC" to="CN" fromLane="0" toLane="0" via=":C_1_0" tl="C" linkIndex="1" dir="L" state="O"/>

@@ -151,7 +151,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="gneE6_0" index="0" allow="rail" speed="27.78" length="226.83" shape="-30.26,85.87 122.84,87.76 190.00,57.37"/>
     </edge>
 
-    <junction id="gneJ0" type="dead_end" x="-32.69" y="50.63" incLanes="-buffer1_0" intLanes="" shape="-32.72,52.23 -32.66,49.03 -32.72,52.23 -32.66,49.03"/>
+    <junction id="gneJ0" type="dead_end" x="-32.69" y="50.63" incLanes="-buffer1_0" intLanes="" shape="-32.72,52.23 -32.82,52.23 -32.76,49.03 -32.66,49.03"/>
     <junction id="gneJ1" type="priority" x="42.81" y="52.04" incLanes="buffer1_0" intLanes=":gneJ1_0_0" shape="44.29,53.66 44.33,50.46 41.34,50.41 41.28,53.61">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
@@ -160,10 +160,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="100" foes="100" cont="0"/>
         <request index="2" response="000" foes="011" cont="0"/>
     </junction>
-    <junction id="gneJ25" type="dead_end" x="329.50" y="81.85" incLanes="gneE20_0" intLanes="" shape="330.06,80.35 328.94,83.35 330.06,80.35 328.94,83.35"/>
-    <junction id="gneJ26" type="dead_end" x="323.35" y="37.21" incLanes="gneE21_0" intLanes="" shape="322.94,35.66 323.76,38.76 322.94,35.66 323.76,38.76"/>
-    <junction id="gneJ28" type="dead_end" x="-141.99" y="23.26" incLanes="-gneE22_0" intLanes="" shape="-142.02,24.86 -141.96,21.66 -142.02,24.86 -141.96,21.66"/>
-    <junction id="gneJ29" type="dead_end" x="-141.24" y="6.58" incLanes="" intLanes="" shape="-141.25,8.18 -141.23,4.98"/>
+    <junction id="gneJ25" type="dead_end" x="329.50" y="81.85" incLanes="gneE20_0" intLanes="" shape="330.06,80.35 330.16,80.39 329.03,83.38 328.94,83.35"/>
+    <junction id="gneJ26" type="dead_end" x="323.35" y="37.21" incLanes="gneE21_0" intLanes="" shape="322.94,35.66 323.03,35.64 323.86,38.73 323.76,38.76"/>
+    <junction id="gneJ28" type="dead_end" x="-141.99" y="23.26" incLanes="-gneE22_0" intLanes="" shape="-142.02,24.86 -142.12,24.86 -142.06,21.66 -141.96,21.66"/>
+    <junction id="gneJ29" type="dead_end" x="-141.24" y="6.58" incLanes="" intLanes="" shape="-141.25,8.18 -141.35,8.18 -141.33,4.98 -141.23,4.98"/>
     <junction id="gneJ3" type="priority" x="198.03" y="53.74" incLanes="gneE5_0 -gneE2_0 gneE6_0" intLanes=":gneJ3_0_0 :gneJ3_1_0 :gneJ3_2_0" shape="199.86,55.37 199.92,52.17 189.23,52.09 189.21,55.29 189.34,55.91 190.66,58.83 192.56,57.86 195.10,56.31 196.29,55.78 197.78,55.46">
         <request index="0" response="100" foes="100" cont="0"/>
         <request index="1" response="100" foes="100" cont="0"/>
@@ -181,7 +181,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="2" response="0000" foes="0000" cont="0"/>
         <request index="3" response="0010" foes="0010" cont="0"/>
     </junction>
-    <junction id="gneJ7" type="dead_end" x="-30.26" y="85.87" incLanes="" intLanes="" shape="-30.28,87.47 -30.24,84.27"/>
+    <junction id="gneJ7" type="dead_end" x="-30.26" y="85.87" incLanes="" intLanes="" shape="-30.28,87.47 -30.38,87.47 -30.34,84.27 -30.24,84.27"/>
 
     <connection from="-gneE2" to="-gneE5" fromLane="0" toLane="0" via=":gneJ3_1_0" dir="s" state="M"/>
     <connection from="-gneE20" to="gneE5" fromLane="0" toLane="0" via=":gneJ6_0_0" dir="s" state="M"/>

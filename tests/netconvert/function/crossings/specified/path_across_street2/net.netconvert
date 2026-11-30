@@ -181,23 +181,23 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="10" cont="0"/>
         <request index="1" response="01" foes="01" cont="0"/>
     </junction>
-    <junction id="J11" type="dead_end" x="0.00" y="100.00" incLanes="E9_0 E9_1" intLanes="" shape="0.00,105.20 0.00,100.00"/>
-    <junction id="J12" type="dead_end" x="100.00" y="0.00" incLanes="E10_0" intLanes="" shape="96.80,0.00 100.00,0.00"/>
+    <junction id="J11" type="dead_end" x="0.00" y="100.00" incLanes="E9_0 E9_1" intLanes="" shape="0.00,105.20 -0.10,105.20 -0.10,100.00 0.00,100.00"/>
+    <junction id="J12" type="dead_end" x="100.00" y="0.00" incLanes="E10_0" intLanes="" shape="96.80,0.00 96.80,-0.10 100.00,-0.10 100.00,0.00"/>
     <junction id="J2" type="priority" x="500.00" y="100.00" incLanes="-E2_0 -E2_1 E1_0 E1_1 :J2_w1_0" intLanes=":J2_0_0 :J2_1_0 :J2_c0_0" shape="502.00,105.20 502.00,94.80 498.00,94.80 498.00,105.20">
         <request index="0" response="000" foes="100" cont="0"/>
         <request index="1" response="000" foes="100" cont="0"/>
         <request index="2" response="011" foes="011" cont="0"/>
     </junction>
-    <junction id="J3" type="dead_end" x="600.00" y="100.00" incLanes="E2_0 E2_1" intLanes="" shape="600.00,100.00 600.00,94.80 600.00,100.00"/>
-    <junction id="J4" type="dead_end" x="400.00" y="200.00" incLanes="" intLanes="" shape="400.00,200.00 396.80,200.00"/>
-    <junction id="J5" type="dead_end" x="400.00" y="0.00" incLanes="E4_0" intLanes="" shape="396.80,0.00 400.00,0.00"/>
+    <junction id="J3" type="dead_end" x="600.00" y="100.00" incLanes="E2_0 E2_1" intLanes="" shape="600.00,94.80 600.10,94.80 600.10,100.00 600.00,100.00"/>
+    <junction id="J4" type="dead_end" x="400.00" y="200.00" incLanes="" intLanes="" shape="400.00,200.00 400.00,200.10 396.80,200.10 396.80,200.00"/>
+    <junction id="J5" type="dead_end" x="400.00" y="0.00" incLanes="E4_0" intLanes="" shape="396.80,0.00 396.80,-0.10 400.00,-0.10 400.00,0.00"/>
     <junction id="J6" type="priority" x="200.00" y="100.00" incLanes="E8_0 -E5_0 -E5_1 :J6_w1_0" intLanes=":J6_0_0 :J6_c0_0" shape="196.80,110.20 200.00,110.20 200.56,107.42 201.25,106.45 202.22,105.76 203.47,105.34 205.00,105.20 205.00,94.80 202.05,95.19 200.00,96.15 196.80,98.65 194.75,99.61 191.80,100.00 191.80,105.20 194.58,105.76 195.55,106.45 196.24,107.42 196.66,108.67" radius="5.00">
         <request index="0" response="00" foes="10" cont="0"/>
         <request index="1" response="01" foes="01" cont="0"/>
     </junction>
-    <junction id="J7" type="dead_end" x="300.00" y="200.00" incLanes="" intLanes="" shape="300.00,200.00 296.80,200.00"/>
-    <junction id="J8" type="dead_end" x="300.00" y="0.00" incLanes="E7_0" intLanes="" shape="296.80,0.00 300.00,0.00"/>
-    <junction id="J9" type="dead_end" x="200.00" y="200.00" incLanes="" intLanes="" shape="200.00,200.00 196.80,200.00"/>
+    <junction id="J7" type="dead_end" x="300.00" y="200.00" incLanes="" intLanes="" shape="300.00,200.00 300.00,200.10 296.80,200.10 296.80,200.00"/>
+    <junction id="J8" type="dead_end" x="300.00" y="0.00" incLanes="E7_0" intLanes="" shape="296.80,0.00 296.80,-0.10 300.00,-0.10 300.00,0.00"/>
+    <junction id="J9" type="dead_end" x="200.00" y="200.00" incLanes="" intLanes="" shape="200.00,200.00 200.00,200.10 196.80,200.10 196.80,200.00"/>
 
     <connection from="-E0" to="-E5" fromLane="1" toLane="1" via=":J0_0_0" dir="s" state="M"/>
     <connection from="-E1" to="-E0" fromLane="1" toLane="1" via=":J1_0_0" dir="s" state="M"/>

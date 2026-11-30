@@ -213,7 +213,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <param key="ref" value="K 6161"/>
     </edge>
 
-    <junction id="262875036" type="dead_end" x="1876.49" y="1059.88" incLanes="4935158#0_0" intLanes="" shape="1877.44,1060.18 1875.54,1059.58"/>
+    <junction id="262875036" type="dead_end" x="1876.49" y="1059.88" incLanes="4935158#0_0" intLanes="" shape="1877.44,1060.18 1877.41,1060.28 1875.51,1059.67 1875.54,1059.58"/>
     <junction id="cluster_56455689_s56455689" type="priority" x="1919.06" y="842.49" incLanes="-4930543#0_0 s-4930543#0_0 239924883_0 s239924883_0" intLanes=":cluster_56455689_s56455689_0_0 :cluster_56455689_s56455689_1_0 :cluster_56455689_s56455689_12_0 :cluster_56455689_s56455689_3_0 :cluster_56455689_s56455689_4_0 :cluster_56455689_s56455689_5_0 :cluster_56455689_s56455689_6_0 :cluster_56455689_s56455689_7_0 :cluster_56455689_s56455689_13_0 :cluster_56455689_s56455689_9_0 :cluster_56455689_s56455689_10_0 :cluster_56455689_s56455689_11_0" shape="1921.50,846.63 1922.97,845.28 1922.57,844.06 1922.61,843.14 1922.82,842.02 1923.19,840.68 1923.72,839.13 1917.72,836.90 1916.63,839.61 1916.12,840.51 1915.48,841.32 1914.60,842.21 1913.38,843.35 1917.69,848.07 1919.36,846.78 1920.04,846.44 1920.62,846.30 1921.11,846.36">
         <request index="0"  response="000000000000" foes="000100001000" cont="0"/>
         <request index="1"  response="000000000000" foes="100100011000" cont="0"/>
@@ -240,7 +240,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="s32444585" type="dead_end" x="1723.51" y="1012.91" incLanes="s-304426109#0_0" intLanes="" shape="1723.51,1012.91 1726.50,1014.04 1723.51,1012.91"/>
+    <junction id="s32444585" type="dead_end" x="1723.51" y="1012.91" incLanes="s-304426109#0_0" intLanes="" shape="1726.50,1014.04 1726.47,1014.13 1723.47,1013.00 1723.51,1012.91"/>
 
     <junction id=":cluster_56455689_s56455689_12_0" type="internal" x="1920.71" y="838.01" incLanes=":cluster_56455689_s56455689_2_0 239924883_0" intLanes=":cluster_56455689_s56455689_3_0 :cluster_56455689_s56455689_4_0 :cluster_56455689_s56455689_6_0 :cluster_56455689_s56455689_7_0 :cluster_56455689_s56455689_9_0 :cluster_56455689_s56455689_10_0"/>
     <junction id=":cluster_56455689_s56455689_13_0" type="internal" x="1915.52" y="845.70" incLanes=":cluster_56455689_s56455689_8_0 -4930543#0_0" intLanes=":cluster_56455689_s56455689_0_0 :cluster_56455689_s56455689_1_0 :cluster_56455689_s56455689_3_0 :cluster_56455689_s56455689_4_0 :cluster_56455689_s56455689_9_0 :cluster_56455689_s56455689_10_0"/>

@@ -145,17 +145,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="8" response="0011100010" foes="0011110010" cont="0"/>
         <request index="9" response="0011001110" foes="0011001110" cont="1"/>
     </junction>
-    <junction id="E" type="dead_end" x="200.00" y="100.00" incLanes="CE_0" intLanes="" shape="200.00,100.00 200.00,96.80 200.00,100.00"/>
-    <junction id="N" type="priority" x="100.00" y="200.00" incLanes="CN_0" intLanes=":N_0_0" shape="100.00,200.00 103.20,200.00 100.00,200.00">
+    <junction id="E" type="dead_end" x="200.00" y="100.00" incLanes="CE_0" intLanes="" shape="200.00,96.80 200.10,96.80 200.10,100.00 200.00,100.00"/>
+    <junction id="N" type="priority" x="100.00" y="200.00" incLanes="CN_0" intLanes=":N_0_0" shape="103.20,199.11 103.20,203.20 97.07,203.20 97.07,199.11">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="W" type="priority" x="0.00" y="100.00" incLanes="CW_0" intLanes=":W_0_0" shape="0.00,100.00 0.00,103.20 0.00,100.00">
+    <junction id="W" type="priority" x="0.00" y="100.00" incLanes="CW_0" intLanes=":W_0_0" shape="0.89,103.20 -3.20,103.20 -3.20,97.07 0.89,97.07">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="gneJ0" type="priority" x="-200.00" y="0.00" incLanes="gneE3_0 gneE3_1" intLanes=":gneJ0_0_0" shape="-196.00,0.00 -196.00,-3.20 -204.00,-6.40 -204.00,0.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="gneJ3" type="dead_end" x="-300.00" y="0.00" incLanes="" intLanes="" shape="-300.00,0.00 -300.00,-6.40"/>
+    <junction id="gneJ3" type="dead_end" x="-300.00" y="0.00" incLanes="" intLanes="" shape="-300.00,0.00 -300.10,0.00 -300.10,-6.40 -300.00,-6.40"/>
 
     <junction id=":C_10_0" type="internal" x="106.00" y="100.80" incLanes=":C_4_0 NC_0 WC_0 gneE0_0" intLanes=":C_1_0 :C_5_0 :C_8_0"/>
     <junction id=":C_11_0" type="internal" x="96.80" y="99.04" incLanes=":C_9_0 EC_0" intLanes=":C_1_0 :C_2_0 :C_3_0 :C_6_0 :C_7_0"/>
