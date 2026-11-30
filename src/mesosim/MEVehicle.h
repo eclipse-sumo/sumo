@@ -349,6 +349,15 @@ public:
         return MAX2(SUMOTime(0), myEventTime - myBlockTime);
     }
 
+    /// @brief Earliest arrival at the signal before headway or queue delays.
+    SUMOTime getMesoSignalReadyTime() const {
+        return myMesoSignalReadyTime;
+    }
+
+    void setMesoSignalTiming(SUMOTime start, SUMOTime travelTime);
+
+    void updateMesoSignalTravelTime(SUMOTime time, SUMOTime travelTime);
+
     /// @brief Returns the time lost compare to free flow
     inline SUMOTime getQueuingTimeLoss() const {
         return MAX2(SUMOTime(0), myEventTime - myUnqueuedEventTime);
@@ -451,6 +460,10 @@ protected:
 
     /// @brief The expected time of leaving the segment when following the leader at free-flow headway
     SUMOTime myUnqueuedEventTime;
+
+    SUMOTime myMesoSignalTravelStart = SUMOTime_MIN;
+    SUMOTime myMesoSignalTravelTime = 0;
+    SUMOTime myMesoSignalReadyTime = SUMOTime_MIN;
 
     /// @brief Whether this vehicle was jammed on it's previous normal segment
     bool myWasJammed;

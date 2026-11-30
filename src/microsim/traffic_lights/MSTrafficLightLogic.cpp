@@ -25,6 +25,8 @@
 #include <string>
 #include <iostream>
 #include <map>
+#include <sstream>
+#include <utils/iodevices/OutputDevice.h>
 #include <microsim/MSLink.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSEventControl.h>
@@ -653,6 +655,41 @@ MSTrafficLightLogic::loadState(MSTLLogicControl& tlcontrol, SUMOTime t, int step
     if (myAmActive) {
         setTrafficLightSignals(t - spentDuration);
         tlcontrol.get(getID()).switchToLoaded(this);
+    }
+}
+
+
+void
+MSTrafficLightLogic::saveMesoRedState(OutputDevice& out) const {
+    std::vector<SUMOTime> state;
+    bool hasState = false;
+    for (const auto& links : myLinks) {
+        for (const MSLink* link : links) {
+            const SUMOTime value = link->getMesoRedState();
+            state.push_back(value);
+            hasState |= value != SUMOTime_MIN;
+        }
+    }
+    if (hasState) {
+        out.writeAttr(SUMO_ATTR_STATE, toString(state));
+    }
+}
+
+
+void
+MSTrafficLightLogic::loadMesoRedState(const std::string& state, SUMOTime offset) {
+    std::istringstream values(state);
+    for (const auto& links : myLinks) {
+        for (MSLink* link : links) {
+            SUMOTime value = SUMOTime_MIN;
+            if (!state.empty() && !(values >> value)) {
+                throw ProcessError(TLF("Invalid mesoscopic signal state for traffic light '%'.", getID()));
+            }
+            if (value != SUMOTime_MIN && value != SUMOTime_MAX) {
+                value -= offset;
+            }
+            link->setMesoRedState(value);
+        }
     }
 }
 

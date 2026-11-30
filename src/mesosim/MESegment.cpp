@@ -721,11 +721,32 @@ MESegment::limitedControlOverride(const MSLink* link) const {
 
 
 SUMOTime
+MESegment::getMesoSignalWait(const MEVehicle* veh) const {
+    if (myTLSPenalty || veh->getMesoSignalReadyTime() == SUMOTime_MIN) {
+        return 0;
+    }
+    const MSLink* link = getLink(veh);
+    if (link == nullptr || !link->isTLSControlled() || !link->haveGreen()) {
+        return 0;
+    }
+    const SUMOTime releaseTime = link->getMesoRedState();
+    return releaseTime != SUMOTime_MAX && releaseTime > veh->getMesoSignalReadyTime()
+           ? releaseTime - veh->getMesoSignalReadyTime() : 0;
+}
+
+
+SUMOTime
 MESegment::computeHeadway(Queue& /*q*/, const Queue& qNext, const MESegment* const next, const MEVehicle* veh) const {
     const bool nextFree = qNext.getOccupancy() <= next->myJamThreshold;
-    const SUMOTime tau = (!veh->wasJammed()
+    SUMOTime tau = (!veh->wasJammed()
                           ? (nextFree ? myTau_ff : myTau_fj)
                           : (nextFree ? myTau_jf : getTauJJ((double)qNext.size(), next->myQueueCapacity, next->myJamThreshold)));
+    if (nextFree && !veh->wasJammed()) {
+        const SUMOTime waiting = getMesoSignalWait(veh);
+        if (waiting > 0) {
+            tau += MIN2(waiting, myTau_jf - myTau_ff);
+        }
+    }
     assert(tau >= 0);
     SUMOTime headway = tauWithVehLength(tau, veh->getVehicleType().getLengthWithGap(), veh->getVehicleType().getCarFollowModel().getHeadwayTime());
     if (myTLSPenalty) {
@@ -827,6 +848,7 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
     veh->setSegment(this); // for arrival checking
     veh->setLastEntryTime(time);
     veh->setBlockTime(SUMOTime_MAX);
+    veh->setMesoSignalTiming(SUMOTime_MIN, 0);
     if (!isDepart && (
                 // arrival on entering a new edge
                 (newEdge && myEdge.isNormal() && veh->moveRoutePointer())
@@ -849,7 +871,9 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
     std::vector<MEVehicle*>& cars = q.getModifiableVehicles();
     MEVehicle* newLeader = nullptr; // first vehicle in the current queue
     const SUMOTime stopTime = veh->checkStop(time);
-    SUMOTime tleave = MAX2(stopTime + TIME2STEPS(myLength / uspeed) + getLinkPenalty(veh), q.getBlockTime());
+    const SUMOTime freeTravelTime = TIME2STEPS(myLength / uspeed);
+    const SUMOTime readyStart = stopTime + getLinkPenalty(veh);
+    SUMOTime tleave = MAX2(readyStart + freeTravelTime, q.getBlockTime());
     if (veh->isStopped()) {
         myEdge.addWaiting(veh);
     }
@@ -893,6 +917,10 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
         veh->setEventTime(tleave);
         veh->setUnqueuedEventTime(tleave);
         veh->setSegment(this, qIdx);
+        const MSLink* link = getLink(veh);
+        if (!myTLSPenalty && link != nullptr && link->isMesoRoadSignal()) {
+            veh->setMesoSignalTiming(readyStart, freeTravelTime);
+        }
     }
     addReminders(veh);
     if (isDepart) {
@@ -932,7 +960,14 @@ MESegment::vaporizeAnyCar(SUMOTime currentTime, const MSDetectorFileOutput* filt
 
 void
 MESegment::setSpeedForQueue(double newSpeed, SUMOTime currentTime, SUMOTime blockTime, const std::vector<MEVehicle*>& vehs) {
+    const auto updateSignalReadyTime = [this, currentTime](MEVehicle* vehicle) {
+        if (vehicle->getMesoSignalReadyTime() != SUMOTime_MIN) {
+            const double freeSpeed = getVehicleMaxSpeed(*vehicle, vehicle->getQueIndex());
+            vehicle->updateMesoSignalTravelTime(currentTime, TIME2STEPS(myLength / MAX2(freeSpeed, MESO_MIN_SPEED)));
+        }
+    };
     MEVehicle* v = vehs.back();
+    updateSignalReadyTime(v);
     SUMOTime oldEarliestExitTime = currentTime;
     const SUMOTime oldExit = MAX2(oldEarliestExitTime, v->getEventTime());
     v->updateDetectors(currentTime, oldExit, false);
@@ -944,6 +979,7 @@ MESegment::setSpeedForQueue(double newSpeed, SUMOTime currentTime, SUMOTime bloc
         MSGlobals::gMesoNet->addLeaderCar(v, getLink(v));
     }
     for (std::vector<MEVehicle*>::const_reverse_iterator i = vehs.rbegin() + 1; i != vehs.rend(); ++i) {
+        updateSignalReadyTime(*i);
         const SUMOTime oldExitTime = MAX2(oldEarliestExitTime, (*i)->getEventTime());
         (*i)->updateDetectors(currentTime, oldExitTime, false);
         const SUMOTime minTau = tauWithVehLength(myTau_ff, (*i)->getVehicleType().getLengthWithGap(), (*i)->getVehicleType().getCarFollowModel().getHeadwayTime());

@@ -23,6 +23,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <microsim/MSGlobals.h>
+
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -338,6 +340,9 @@ MSSimpleTrafficLightLogic::saveStateAttrs(OutputDevice& out) const {
     out.writeAttr(SUMO_ATTR_UNTIL, getNextSwitchTime());
     out.writeAttr(SUMO_ATTR_CYCLETIME, getTimeInCycle());
     out.writeAttr(SUMO_ATTR_ACTIVE, myAmActive);
+    if (MSGlobals::gUseMesoSim && myAmActive) {
+        saveMesoRedState(out);
+    }
 }
 
 

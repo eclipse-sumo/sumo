@@ -583,6 +583,9 @@ protected:
 
     SUMOTime getTauJJ(double nextQueueSize, double nextQueueCapacity, double nextJamThreshold) const;
 
+    /// @brief Time between nominal arrival and an observed red queue's release.
+    SUMOTime getMesoSignalWait(const MEVehicle* veh) const;
+
     /// @brief compute current headway depending on traffic state
     virtual SUMOTime computeHeadway(Queue& q, const Queue& qNext, const MESegment* const next, const MEVehicle* veh) const;
 

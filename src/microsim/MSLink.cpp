@@ -36,6 +36,7 @@
 #include "MSJunctionLogic.h"
 #include "MSLink.h"
 #include "MSLane.h"
+#include <microsim/traffic_lights/MSTrafficLightLogic.h>
 #include <microsim/transportables/MSPerson.h>
 #include <microsim/transportables/MSTransportableControl.h>
 #include "MSEdge.h"
@@ -870,6 +871,7 @@ MSLink::getApproachingPtr(const SUMOVehicle* veh) const {
 void
 MSLink::clearState() {
     myApproachingVehicles.clear();
+    myMesoRedState = SUMOTime_MIN;
 }
 
 
@@ -1371,10 +1373,42 @@ MSLink::getFirstApproachingFoe(const MSLink* wrapAround) const {
 }
 
 
+static bool
+isMesoRedSignal(LinkState state) {
+    return state == LINKSTATE_TL_RED || state == LINKSTATE_TL_REDYELLOW;
+}
+
+
+void
+MSLink::notifyMesoBlockedBySignal() {
+    if (isMesoRedSignal(myState) && isMesoRoadSignal()) {
+        myMesoRedState = SUMOTime_MAX;
+    }
+}
+
+
+bool
+MSLink::isMesoRoadSignal() const {
+    if (!isTLSControlled()) {
+        return false;
+    }
+    const TrafficLightType type = myLogic->getLogicType();
+    return type != TrafficLightType::RAIL_SIGNAL && type != TrafficLightType::RAIL_CROSSING;
+}
+
+
 void
 MSLink::setTLState(LinkState state, SUMOTime t) {
     if (myState != state) {
         myLastStateChange = t;
+        if (MSGlobals::gUseMesoSim) {
+            const bool green = state == LINKSTATE_TL_GREEN_MAJOR || state == LINKSTATE_TL_GREEN_MINOR;
+            if (green && isMesoRedSignal(myState) && myMesoRedState == SUMOTime_MAX) {
+                myMesoRedState = t;
+            } else if (!(green && haveGreen()) && !(isMesoRedSignal(state) && isMesoRedSignal(myState))) {
+                myMesoRedState = SUMOTime_MIN;
+            }
+        }
     }
     myState = state;
     if (haveGreen()) {

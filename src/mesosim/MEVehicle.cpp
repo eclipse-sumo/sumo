@@ -593,6 +593,25 @@ MEVehicle::getRightSideOnEdge(const MSLane* /*lane*/) const {
 
 
 void
+MEVehicle::setMesoSignalTiming(SUMOTime start, SUMOTime travelTime) {
+    myMesoSignalTravelStart = start;
+    myMesoSignalTravelTime = travelTime;
+    myMesoSignalReadyTime = start == SUMOTime_MIN ? SUMOTime_MIN : start + travelTime;
+}
+
+
+void
+MEVehicle::updateMesoSignalTravelTime(SUMOTime time, SUMOTime travelTime) {
+    const SUMOTime elapsedUntil = MAX2(time, myMesoSignalTravelStart);
+    if (myMesoSignalReadyTime > elapsedUntil) {
+        const double remaining = (double)(myMesoSignalReadyTime - elapsedUntil) / myMesoSignalTravelTime;
+        myMesoSignalReadyTime = elapsedUntil + (SUMOTime)std::llround(remaining * travelTime);
+        myMesoSignalTravelTime = travelTime;
+    }
+}
+
+
+void
 MEVehicle::saveState(OutputDevice& out) {
     if (mySegment != nullptr && MESegment::isInvalid(mySegment)) {
         // segment is vaporization target, do not write this vehicle
@@ -615,6 +634,11 @@ MEVehicle::saveState(OutputDevice& out) {
     internals.push_back(myWasJammed);
     internals.push_back(myEventIndex);
     internals.push_back(myUnqueuedEventTime);
+    if (myMesoSignalReadyTime != SUMOTime_MIN) {
+        internals.push_back(myMesoSignalTravelStart);
+        internals.push_back(myMesoSignalTravelTime);
+        internals.push_back(myMesoSignalReadyTime);
+    }
     out.writeAttr(SUMO_ATTR_STATE, toString(internals));
     // save past stops
     for (SUMOVehicleParameter::Stop stop : myPastStops) {
@@ -669,6 +693,12 @@ MEVehicle::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
     bis >> myWasJammed;
     bis >> myEventIndex;
     bis >> myUnqueuedEventTime;
+    if (bis >> myMesoSignalTravelStart >> myMesoSignalTravelTime >> myMesoSignalReadyTime) {
+        myMesoSignalTravelStart -= offset;
+        myMesoSignalReadyTime -= offset;
+    } else {
+        setMesoSignalTiming(SUMOTime_MIN, 0);
+    }
     myDepartPos /= 1000.; // was stored as mm
 
     if (attrs.hasAttribute(SUMO_ATTR_ARRIVALPOS_RANDOMIZED)) {

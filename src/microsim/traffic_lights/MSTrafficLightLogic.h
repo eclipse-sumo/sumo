@@ -270,6 +270,12 @@ public:
 
     virtual void resetLastSwitch(SUMOTime t) = 0;
 
+    /// @brief Save optional red-queue release data for this logic's links.
+    void saveMesoRedState(OutputDevice& out) const;
+
+    /// @brief Restore red-queue release data or reset it for an older snapshot.
+    void loadMesoRedState(const std::string& state, SUMOTime offset);
+
     virtual SUMOTime getMinDur(int step = -1) const;
     virtual SUMOTime getMaxDur(int step = -1) const;
     virtual SUMOTime getEarliestEnd(int step = -1) const;
