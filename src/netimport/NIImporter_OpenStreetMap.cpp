@@ -437,7 +437,7 @@ NIImporter_OpenStreetMap::insertNodeChecking(long long int id, NBNodeCont& nc, N
         n->node = node;
         if (n->railwayCrossing) {
             if (n->getParameter("crossing:barrier", "no") != "no"
-                    || n->getParameter("crossing.light") == "yes"
+                    || n->getParameter("crossing:light") == "yes"
                     || n->tlsControlled) {
                 node->reinit(pos, SumoXMLNodeType::RAIL_CROSSING);
             }
