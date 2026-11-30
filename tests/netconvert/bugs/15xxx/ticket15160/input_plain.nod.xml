@@ -1,0 +1,12 @@
+<nodes>
+    <node id="even0" x="0" y="0" />
+    <node id="even1" x="100" y="0" />
+    <node id="even2" x="200" y="0" />
+    <node id="odd0" x="0" y="100" />
+    <node id="odd1" x="100" y="100" />
+    <node id="odd2" x="200" y="100" />
+    <node id="drop0" x="0" y="200" />
+    <node id="drop1" x="100" y="200" />
+    <node id="drop2" x="200" y="200" />
+    <node id="drop3" x="300" y="200" />
+</nodes>
