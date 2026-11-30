@@ -54,6 +54,11 @@ public:
         return LaneChangeModel::LC2013;
     }
 
+    /// @brief Whether the live model allows strategic lane changes.
+    bool allowsStrategicLaneChanges() const {
+        return myStrategicParam >= 0;
+    }
+
     /// @brief init cached parameters derived directly from model parameters
     void initDerivedParameters();
 

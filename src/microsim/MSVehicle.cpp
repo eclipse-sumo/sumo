@@ -52,6 +52,7 @@
 #include <utils/vehicle/SUMOVehicleParserHelper.h>
 #include <utils/sysframe/XMLHelpers.h>
 #include <microsim/lcmodels/MSAbstractLaneChangeModel.h>
+#include <microsim/lcmodels/MSLCM_LC2013.h>
 #include <microsim/transportables/MSPerson.h>
 #include <microsim/transportables/MSPModel.h>
 #include <microsim/devices/MSDevice_Transportable.h>
@@ -3828,6 +3829,12 @@ MSVehicle::processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeM
 #endif
                 }
             }
+            if (opened && canBrake && !influencerPrio && !ignoreRedLink && ls == LINKSTATE_MINOR
+                    && link->getLaneBefore() == myLane && !myLane->isInternal() && !link->isCont()
+                    && link->getJunction()->getType() == SumoXMLNodeType::PRIORITY) {
+                opened = !link->blockedByLaneChangeApproaches(dpi.myArrivalTime, dpi.myArrivalSpeed,
+                                                              dpi.getLeaveSpeed(), getImpatience(), *this);
+            }
             // vehicles should decelerate when approaching a minor link
 #ifdef DEBUG_EXEC_MOVE
             if (DEBUG_COND) {
@@ -5495,6 +5502,76 @@ MSVehicle::checkRewindLinkLanes(const double lengthsInFront, DriveItemVector& lf
 
 
 void
+MSVehicle::forecastLaneChangeApproach() const {
+    if (MSGlobals::gLaneChangeDuration > 0 || MSGlobals::gLateralResolution > 0
+            || !MSGlobals::gSemiImplicitEulerUpdate || myLane->isInternal() || isRail() || isStoppedOnLane()
+            || myLane->getBidiLane() != nullptr || myLaneChangeModel->isOpposite()
+            || myLaneChangeModel->getModelID() != LaneChangeModel::LC2013 || succEdge(1) == nullptr
+            || (myInfluencer != nullptr && !myInfluencer->allowsLaneChangeForecast(SIMSTEP))
+            || myLFLinkLanes.empty() || myLFLinkLanes.front().myLink != nullptr) {
+        return;
+    }
+    const double pos = getPositionOnLane();
+    const double dist = myLane->getLength() - pos;
+    if (dist < 0 || dist > getBrakeGap(false) + SPEED2DIST(getSpeed())
+            || (!myStops.empty() && &myStops.front().lane->getEdge() == getEdge())
+            || !static_cast<const MSLCM_LC2013&>(*myLaneChangeModel).allowsStrategicLaneChanges()) {
+        return;
+    }
+    const int offset = getBestLaneOffset();
+    if (abs(offset) != 1 || !(offset < 0 ? myLane->allowsChangingRight(getVClass()) : myLane->allowsChangingLeft(getVClass()))
+            || MSLane::succLinkSec(*this, 1, *myLane, getBestLanesContinuation()) != myLane->getLinkCont().end()) {
+        return;
+    }
+    MSLane* const target = myLane->getParallelLane(offset, false);
+    if (target == nullptr || !target->allowsVehicleClass(getVClass())
+            || target->getBidiLane() != nullptr || fabs(target->getLength() - myLane->getLength()) >= POSITION_EPS) {
+        return;
+    }
+    const auto targetLink = MSLane::succLinkSec(*this, 1, *target, getBestLanesContinuation(target));
+    if (targetLink == target->getLinkCont().end() || (*targetLink)->getState() != LINKSTATE_MAJOR
+            || (*targetLink)->getJunction()->getType() != SumoXMLNodeType::PRIORITY) {
+        return;
+    }
+    MSLink* const link = *targetLink;
+    const auto safeGap = [this](const MSVehicle& rear, const MSVehicle& front, double gap) {
+        const auto& rearModel = rear.getCarFollowModel();
+        const auto& frontModel = front.getCarFollowModel();
+        const double rearSpeed = rearModel.maxNextSpeed(rear.getSpeed(), &rear);
+        const double frontSpeed = MAX2(0.0, frontModel.minNextSpeed(front.getSpeed(), &front));
+        const double nextGap = gap + SPEED2DIST(MIN2(0.0, frontSpeed - rearSpeed));
+        return nextGap >= rearModel.getSecureGap(&rear, &front, rearSpeed, frontSpeed, frontModel.getMaxDecel())
+               * myLaneChangeModel->getSafetyFactor();
+    };
+    const auto leader = target->getLeader(this, pos, {});
+    if (leader.first != nullptr && !safeGap(*this, *leader.first, leader.second)) {
+        return;
+    }
+    // Inspect the target lane only. Looking upstream could read links while other workers register.
+    for (auto it = target->anyVehiclesUpstreamBegin(); it != target->anyVehiclesUpstreamEnd(); ++it) {
+        const MSVehicle& follower = **it;
+        const double followerPos = follower.getPositionOnLane(target);
+        if (followerPos < pos) {
+            if (!safeGap(follower, *this, pos - followerPos - getLength() - follower.getVehicleType().getMinGap())) {
+                return;
+            }
+            break;
+        }
+    }
+    const auto& cfModel = getCarFollowModel();
+    const double nextSpeed = MAX2(0.0, myLFLinkLanes.front().myVLinkWait);
+    const double remaining = MAX2(0.0, dist - SPEED2DIST(nextSpeed));
+    const double arrivalSpeed = MIN2(target->getVehicleMaxSpeed(this), cfModel.maxNextSpeed(nextSpeed, this));
+    const double leaveSpeed = MIN2(link->getViaLaneOrLane()->getVehicleMaxSpeed(this),
+                                  cfModel.estimateSpeedAfterDistance(link->getLength(), arrivalSpeed, cfModel.getMaxAccel()));
+    const SUMOTime nextTime = SIMSTEP + DELTA_T;
+    const SUMOTime arrivalTime = MAX2(nextTime, getArrivalTime(nextTime, remaining, arrivalSpeed, arrivalSpeed));
+    const double arrivalSpeedBraking = MIN2(arrivalSpeed, cfModel.getMinimalArrivalSpeedEuler(remaining, nextSpeed));
+    link->setLaneChangeApproach(this, arrivalTime, arrivalSpeed, leaveSpeed, arrivalSpeedBraking, remaining);
+}
+
+
+void
 MSVehicle::setApproachingForAllLinks() {
     if (!myActionStep) {
         return;
@@ -5530,6 +5607,7 @@ MSVehicle::setApproachingForAllLinks() {
             }
         }
     }
+    forecastLaneChangeApproach();
     if (isRail()) {
         for (DriveProcessItem& dpi : myLFLinkLanes) {
             if (dpi.myLink != nullptr && dpi.myLink->getTLLogic() != nullptr && dpi.myLink->getTLLogic()->getLogicType() == TrafficLightType::RAIL_SIGNAL) {

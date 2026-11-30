@@ -335,6 +335,14 @@ public:
     /** @brief Remove all approaching vehicles before quick-loading state */
     void clearState();
 
+    /// @brief Register a possible approach after an imminent mandatory lane change.
+    void setLaneChangeApproach(const SUMOVehicle* vehicle, SUMOTime arrivalTime, double arrivalSpeed,
+                               double leaveSpeed, double arrivalSpeedBraking, double dist);
+
+    /// @brief Check forecast approaches during movement, at an ordinary yielding entry.
+    bool blockedByLaneChangeApproaches(SUMOTime arrivalTime, double arrivalSpeed, double leaveSpeed,
+                                       double impatience, const SUMOVehicle& ego) const;
+
     /** @brief Returns the information whether the link may be passed
      *
      * Valid after the junctions have set their reponds
@@ -756,6 +764,11 @@ private:
 
     /// @brief return extrapolated position of the given person after the given time
     Position getFuturePosition(const MSPerson* p, double timeHorizon = 1) const;
+
+    bool blockedByApproaches(const ApproachInfos& approaches, SUMOTime arrivalTime, SUMOTime leaveTime,
+                             double arrivalSpeed, double leaveSpeed, bool sameTargetLane, double impatience,
+                             double decel, SUMOTime waitingTime, BlockingFoes* collectFoes,
+                             const SUMOTrafficObject* ego, bool lastWasContRed) const;
 
     bool blockedByFoe(const SUMOVehicle* veh, const ApproachingVehicleInformation& avi,
                       SUMOTime arrivalTime, SUMOTime leaveTime, double arrivalSpeed, double leaveSpeed,

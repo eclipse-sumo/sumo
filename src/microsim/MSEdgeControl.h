@@ -32,6 +32,8 @@
 #include <list>
 #include <set>
 #include <queue>
+#include <mutex>
+#include <unordered_map>
 #include <utils/common/SUMOTime.h>
 #include <utils/common/Named.h>
 #include <utils/common/StopWatch.h>
@@ -39,6 +41,7 @@
 #include <utils/router/RouterProvider.h>
 #include <utils/vehicle/SUMOVehicle.h>
 #include <microsim/MSRouterDefs.h>
+#include "MSLink.h"
 
 #include <utils/foxtools/MFXSynchQue.h>
 #include <utils/foxtools/MFXSynchSet.h>
@@ -119,6 +122,15 @@ public:
      * This method goes through all active lanes calling their "setJunctionApproaches" method.
      */
     void setJunctionApproaches();
+
+    /// @brief Register a forecast during the parallel approach registration phase.
+    void addLaneChangeApproach(const MSLink& link, const SUMOVehicle& vehicle,
+                               const MSLink::ApproachingVehicleInformation& approach);
+
+    /// @brief Read forecasts during the movement phase, after registration workers have joined.
+    const std::unordered_map<const MSLink*, MSLink::ApproachInfos>& getLaneChangeApproaches() const {
+        return myLaneChangeApproaches;
+    }
 
 
     /** @brief Executes planned vehicle movements with regards to right-of-way
@@ -297,6 +309,9 @@ private:
 #endif
 
     std::vector<StopWatch<std::chrono::nanoseconds> > myStopWatch;
+
+    std::mutex myLaneChangeApproachesMutex;
+    std::unordered_map<const MSLink*, MSLink::ApproachInfos> myLaneChangeApproaches;
 
 private:
     /// @brief Copy constructor.

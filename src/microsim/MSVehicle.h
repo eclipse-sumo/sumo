@@ -1471,6 +1471,13 @@ public:
 
         SUMOTime getLaneTimeLineEnd();
 
+        /// @brief Whether a strategic forecast may be used without overriding TraCI lane control.
+        bool allowsLaneChangeForecast(SUMOTime time) const {
+            return myStrategicLC != LC_NEVER
+                   && (myLaneTimeLine.size() < 2 || time < myLaneTimeLine.front().first
+                       || time > myLaneTimeLine.back().first);
+        }
+
         /** @brief Applies stored velocity information on the speed to use.
          *
          * The given speed is assumed to be the non-influenced speed from longitudinal control.
@@ -2041,6 +2048,9 @@ protected:
     /// Container for used Links/visited Lanes during planMove() and executeMove.
     // TODO: Consider making LFLinkLanes a std::deque for efficient front removal (needs refactoring in checkRewindLinkLanes()...)
     typedef std::vector< DriveProcessItem > DriveItemVector;
+
+    /// @brief Forecast the approach after one feasible strategic lane change.
+    void forecastLaneChangeApproach() const;
 
     /// @brief container for the planned speeds in the current step
     DriveItemVector myLFLinkLanes;
