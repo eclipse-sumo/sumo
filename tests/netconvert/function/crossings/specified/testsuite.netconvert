@@ -90,3 +90,6 @@ rail_crossing
 
 # see #15136
 custom_shape_proj
+
+# retain walkable sidewalk connections at both road ends
+fringe_walking_area
