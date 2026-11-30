@@ -256,6 +256,17 @@ def downloadWMSTile(options, request, filename):
         os.replace(tile, filename)
 
 
+def writeWMSSettings(options, net, tile_list, zoom):
+    filename = os.path.join(options.output_dir, options.decals_file)
+    with TemporaryDirectory(dir=os.path.dirname(filename)) as directory:
+        staged_settings = os.path.join(directory, os.path.basename(filename))
+        with sumolib.openz(staged_settings, "w") as decals:
+            sumolib.xml.writeHeader(decals, root="viewsettings", options=options)
+            writeSettings(options, net, tile_list, zoom, decals)
+            print("</viewsettings>", file=decals)
+        os.replace(staged_settings, filename)
+
+
 def retrieveOpenStreetMapTiles(options, west, south, east, north, decals, net, is_retina):
     # Both XYZ and WMS requests use the OpenStreetMap tile grid.
     fixed_zoom = effectiveZoom(options)
@@ -290,8 +301,10 @@ def retrieveOpenStreetMapTiles(options, west, south, east, north, decals, net, i
                 request = wmsTileURL(options.url, wms_layer, x, y, zoom)
                 downloadWMSTile(options, request, filename)
             tile_list.append((x, y, filename))
-    if wms_layer is None or (net is not None and not options.simulate):
+    if wms_layer is None:
         writeSettings(options, net, tile_list, zoom, decals)
+    elif net is not None and not options.simulate:
+        writeWMSSettings(options, net, tile_list, zoom)
 
 
 def retrieveMapServerTiles(options, west, south, east, north, decals, net, pattern):
@@ -445,13 +458,15 @@ def get(args=None):
         west, south = net.convertXY2LonLat(*bboxNet[0])
         east, north = net.convertXY2LonLat(*bboxNet[1])
 
+    if options.wms_layer is not None:
+        retrieveOpenStreetMapTiles(options, west, south, east, north, None, net, False)
+        return
+
     prefix = os.path.join(options.output_dir, options.prefix)
     mapQuest = "mapquest" in options.url
     with sumolib.openz(os.path.join(options.output_dir, options.decals_file), "w") as decals:
         sumolib.xml.writeHeader(decals, root="viewsettings", options=options)
-        if options.wms_layer is not None:
-            retrieveOpenStreetMapTiles(options, west, south, east, north, decals, net, False)
-        elif "MapServer" in options.url or "berlin" in options.url:
+        if "MapServer" in options.url or "berlin" in options.url:
             pattern = "/{z}/{x}/{y}.png" if "berlin" in options.url else "/{z}/{y}/{x}"
             retrieveMapServerTiles(options, west, south, east, north, decals, net, pattern)
         elif "openstreetmap" in options.url or "geofabrik" in options.url or "cartodb" in options.url:
