@@ -58,6 +58,8 @@ class OutputDevice;
  */
 class MSTLLogicControl {
 public:
+    static constexpr const char* TRACI_PROGRAM = "online";
+
     /**
      * @class OnSwitchAction
      * @brief Base class for things to execute if a tls switches to a new phase

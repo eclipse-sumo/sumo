@@ -41,8 +41,6 @@
 #include <utils/common/ToString.h>
 #include <utils/common/MsgHandler.h>
 
-#define TRACI_PROGRAM "online"
-
 // ===========================================================================
 // method definitions
 // ===========================================================================
@@ -238,6 +236,9 @@ MSTLLogicControl::TLSLogicVariants::switchTo(MSTLLogicControl& tlc, const std::s
     myCurrentProgram = getLogicInstantiatingOff(tlc, programID);
     myCurrentProgram->activateProgram();
     myCurrentProgram->setTrafficLightSignals(MSNet::getInstance()->getCurrentTimeStep());
+    if (MSGlobals::gUseMesoSim && tlc.myNetWasLoaded) {
+        myCurrentProgram->initMesoTLSPenalties(false);
+    }
     if (state != myCurrentProgram->getCurrentPhaseDef().getState()) {
         myCurrentProgram->resetLastSwitch(SIMSTEP);
     };
@@ -251,6 +252,9 @@ MSTLLogicControl::TLSLogicVariants::switchToLoaded(MSTrafficLightLogic* tl) {
     if (myCurrentProgram != tl) {
         myCurrentProgram->deactivateProgram();
         myCurrentProgram = tl;
+    }
+    if (MSGlobals::gUseMesoSim) {
+        tl->initMesoTLSPenalties(false);
     }
 }
 
