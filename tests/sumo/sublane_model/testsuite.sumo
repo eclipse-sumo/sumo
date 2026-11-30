@@ -68,6 +68,9 @@ stay_on_road
 # test angles during lane-changing
 angles
 
+# test the heading during lateral motion through a curve
+angles_curved
+
 # a vehicle fails to push into the required lane and must perform speed adaptation instead
 push_fail_adapt_speed
 

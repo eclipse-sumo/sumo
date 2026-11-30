@@ -1,0 +1,7 @@
+<routes>
+    <vType id="car" sigma="0" speedFactor="1" maxSpeed="5" maxSpeedLat="0.3"
+           lcStrategic="0" lcCooperative="0" lcSpeedGain="0" lcKeepRight="0"/>
+    <vehicle id="ego" type="car" depart="0" departLane="0" departPos="60" departSpeed="5" departPosLat="-0.69">
+        <route edges="E0"/>
+    </vehicle>
+</routes>
