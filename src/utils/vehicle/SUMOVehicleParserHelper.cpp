@@ -1573,6 +1573,7 @@ SUMOVehicleParserHelper::parseLCParams(SUMOVTypeParameter* into, LaneChangeModel
         lc2013Params.insert(SUMO_ATTR_LCA_SPEEDGAIN_LOOKAHEAD);
         lc2013Params.insert(SUMO_ATTR_LCA_SPEEDGAIN_REMAIN_TIME);
         lc2013Params.insert(SUMO_ATTR_LCA_SPEEDGAIN_URGENCY);
+        lc2013Params.insert(SUMO_ATTR_LCA_KEEPRIGHT_URGENCY);
         lc2013Params.insert(SUMO_ATTR_LCA_COOPERATIVE_ROUNDABOUT);
         lc2013Params.insert(SUMO_ATTR_LCA_COOPERATIVE_SPEED);
         lc2013Params.insert(SUMO_ATTR_LCA_COOPERATIVE_HELPTIME);
@@ -1631,11 +1632,12 @@ SUMOVehicleParserHelper::parseLCParams(SUMOVTypeParameter* into, LaneChangeModel
                 case SUMO_ATTR_LCA_ASSERTIVE:
                 case SUMO_ATTR_LCA_LOOKAHEADLEFT:
                 case SUMO_ATTR_LCA_SPEEDGAINRIGHT:
+                case SUMO_ATTR_LCA_KEEPRIGHT_URGENCY:
                 case SUMO_ATTR_LCA_TURN_ALIGNMENT_DISTANCE:
                 case SUMO_ATTR_LCA_TIME_TO_IMPATIENCE:
                 case SUMO_ATTR_LCA_LANE_DISCIPLINE:
                 case SUMO_ATTR_LCA_SIGMA:
-                    if (LCMAttribute < 0) {
+                    if (!(LCMAttribute >= 0)) {
                         WRITE_ERRORF(TL("Invalid Lane-Change-Model Attribute %. Must be equal or greater than 0"), toString(it));
                         return false;
                     }
