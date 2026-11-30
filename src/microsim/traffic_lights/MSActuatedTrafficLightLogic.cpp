@@ -975,7 +975,10 @@ MSActuatedTrafficLightLogic::gapControl() {
         return result; // end current phase
     }
 
-    // now the gapcontrol starts
+    // A detector passage can expire while a mesoscopic vehicle waits at the signal.
+    // Keep a zero-minimum green phase available to vehicles already queued for it.
+    const bool checkMesoQueue = MSGlobals::gUseMesoSim && actDuration == 0 && getMinDur() == 0;
+    const std::string& state = getCurrentPhaseDef().getState();
     for (InductLoopInfo* loopInfo : myInductLoopsForPhase[myStep]) {
         MSInductLoop* loop = loopInfo->loop;
         if (loopInfo->isJammed()) {
@@ -983,7 +986,24 @@ MSActuatedTrafficLightLogic::gapControl() {
         } else {
             loopInfo->loop->setSpecialColor(&RGBColor::GREEN);
         }
-        const double actualGap = loop->getTimeSinceLastDetection();
+        double actualGap = loop->getTimeSinceLastDetection();
+        if (checkMesoQueue && actualGap >= loopInfo->maxGap && loop->getOverrideTime() < 0) {
+            for (const MSLink* link : loopInfo->lane->getLinkCont()) {
+                const int index = link->getTLIndex();
+                if (index < 0 || index >= (int)myLinks.size()
+                        || (state[index] != LINKSTATE_TL_GREEN_MAJOR && state[index] != LINKSTATE_TL_GREEN_MINOR)
+                        || std::find(myLinks[index].begin(), myLinks[index].end(), link) == myLinks[index].end()) {
+                    continue;
+                }
+                const auto& approaching = link->getApproaching();
+                if (std::any_of(approaching.begin(), approaching.end(), [loop](const auto& entry) {
+                    return entry.second.waitingTime > 0 && loop->vehicleApplies(*entry.first);
+                })) {
+                    actualGap = 0;
+                    break;
+                }
+            }
+        }
         if (actualGap < loopInfo->maxGap && !loopInfo->isJammed()) {
             result = MIN2(result, actualGap);
         }

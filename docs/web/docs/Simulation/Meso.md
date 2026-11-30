@@ -168,6 +168,7 @@ There are 3 basic options for modeling junction control
     used for motorway scenarios or in combination with the penalty options below
 
 2. **--meso-junction-control true**: junctions are modeled as in the [simplified microsim model](../Simulation/Intersections.md#internal_links) (**--no-internal-links true**).
+   Vehicles may proceed at yellow if their estimated speed and distance when the signal changed leave insufficient room to brake.
 
 3. **--meso-junction-control.limited true**: No junction control takes place as long as the target queue is in
     the unjammed state (*free*). When trying to enter a jammed queue,

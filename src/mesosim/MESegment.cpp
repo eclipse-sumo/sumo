@@ -684,22 +684,30 @@ MESegment::isOpen(const MEVehicle* veh) const {
         return PROCEED_YES;
     }
     const MSLink* link = getLink(veh);
-    const bool open = (link == nullptr
-            || link->havePriority()
-            || limitedControlOverride(link)
-            || link->opened(veh->getEventTime(), veh->getSpeed(), veh->estimateLeaveSpeed(link),
-                veh->getVehicleType().getLengthWithGap(), veh->getImpatience(),
-                veh->getVehicleType().getCarFollowModel().getMaxDecel(), veh->getWaitingTime(),
-                0, nullptr, false, veh));
-    if (open) {
+    if (link == nullptr || (!link->haveYellow() && link->havePriority()) || limitedControlOverride(link)) {
         return PROCEED_YES;
-    } else {
-        int status = PROCEED_NO;
-        if (link != nullptr && link->isTLSControlled()) {
-            status |= PROCEED_NO_TLS;
-        }
-        return status;
     }
+    const double speed = veh->getSpeed();
+    const MSCFModel& cfModel = veh->getVehicleType().getCarFollowModel();
+    if (link->haveYellow()) {
+        // Estimate how far the vehicle was from the stop line when yellow began.
+        const StopOffset& offset = link->getLaneBefore()->getLaneStopOffsets();
+        const double stopOffset = offset.isDefined() && (offset.getPermissions() & veh->getVClass()) != 0
+                ? offset.getOffset() : 0.;
+        const double distance = speed * STEPS2TIME(veh->getEventTime() - link->getLastStateChange()) - stopOffset;
+        const double decel = isRailway(veh->getVClass()) ? cfModel.getMaxDecel()
+                : MAX2(cfModel.getMaxDecel(), MIN2(MSGlobals::gTLSYellowMinDecel, cfModel.getEmergencyDecel()));
+        if (speed <= 0 || distance >= cfModel.brakeGap(speed, decel, 0.)) {
+            return PROCEED_NO | PROCEED_NO_TLS;
+        }
+    }
+    if (link->havePriority()
+            || link->opened(veh->getEventTime(), speed, veh->estimateLeaveSpeed(link),
+                veh->getVehicleType().getLengthWithGap(), veh->getImpatience(),
+                cfModel.getMaxDecel(), veh->getWaitingTime(), 0, nullptr, false, veh)) {
+        return PROCEED_YES;
+    }
+    return link->isTLSControlled() ? PROCEED_NO | PROCEED_NO_TLS : PROCEED_NO;
 }
 
 
