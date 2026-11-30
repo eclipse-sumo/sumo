@@ -163,7 +163,10 @@
     </vehicle>
 
     <vehicle id="veh307" type="default" depart="530.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="557.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="530.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh306" type="default" depart="529.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="558.00">
@@ -175,7 +178,10 @@
     </vehicle>
 
     <vehicle id="veh310" type="default" depart="535.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="562.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="535.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh309" type="default" depart="534.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="563.00">
@@ -183,7 +189,10 @@
     </vehicle>
 
     <vehicle id="veh312" type="default" depart="539.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="565.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="539.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh311" type="default" depart="537.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="567.00">
@@ -191,19 +200,31 @@
     </vehicle>
 
     <vehicle id="veh313" type="default" depart="540.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="568.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="540.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh314" type="default" depart="542.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="570.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="542.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh315" type="default" depart="544.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="572.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="544.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh316" type="default" depart="545.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="573.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="545.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh318" type="default" depart="549.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="575.00">
@@ -211,19 +232,31 @@
     </vehicle>
 
     <vehicle id="veh317" type="default" depart="547.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="577.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="547.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh319" type="default" depart="550.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="578.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="550.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh320" type="default" depart="552.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="580.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="552.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh321" type="default" depart="554.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="582.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="554.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh322" type="default" depart="555.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="583.00">
@@ -239,7 +272,10 @@
     </vehicle>
 
     <vehicle id="veh326" type="default" depart="562.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="588.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="562.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh325" type="default" depart="560.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="590.00">
@@ -251,7 +287,10 @@
     </vehicle>
 
     <vehicle id="veh329" type="default" depart="568.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="593.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="568.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh328" type="default" depart="566.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="595.00">
@@ -311,7 +350,10 @@
     </vehicle>
 
     <vehicle id="veh343" type="default" depart="592.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="619.00">
-        <route edges="gneE0 gneE4 gneE5 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="592.00" probability="0" edges="gneE0 gneE1 gneE2 gneE3"/>
+            <route edges="gneE0 gneE4 gneE5 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh344" type="default" depart="593.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="620.00">
@@ -419,7 +461,10 @@
     </vehicle>
 
     <vehicle id="veh370" type="default" depart="638.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="665.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="638.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh371" type="default" depart="640.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="666.00">
@@ -431,7 +476,10 @@
     </vehicle>
 
     <vehicle id="veh373" type="default" depart="643.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="670.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="643.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh374" type="default" depart="645.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="671.00">
@@ -443,7 +491,10 @@
     </vehicle>
 
     <vehicle id="veh377" type="default" depart="650.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="675.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="650.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh376" type="default" depart="648.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="677.00">
@@ -451,7 +502,10 @@
     </vehicle>
 
     <vehicle id="veh378" type="default" depart="651.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="678.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="651.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh379" type="default" depart="653.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="680.00">
@@ -471,7 +525,10 @@
     </vehicle>
 
     <vehicle id="veh384" type="default" depart="662.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="687.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="662.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh383" type="default" depart="661.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="689.00">
@@ -479,7 +536,10 @@
     </vehicle>
 
     <vehicle id="veh385" type="default" depart="664.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="690.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="664.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh386" type="default" depart="666.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="692.00">
@@ -519,7 +579,10 @@
     </vehicle>
 
     <vehicle id="veh395" type="default" depart="682.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="707.00">
-        <route edges="gneE0 gneE4 gneE5 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="682.00" probability="0" edges="gneE0 gneE1 gneE2 gneE3"/>
+            <route edges="gneE0 gneE4 gneE5 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh396" type="default" depart="683.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="709.00">
@@ -535,7 +598,10 @@
     </vehicle>
 
     <vehicle id="veh399" type="default" depart="688.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="714.00">
-        <route edges="gneE0 gneE4 gneE5 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="688.00" probability="0" edges="gneE0 gneE1 gneE2 gneE3"/>
+            <route edges="gneE0 gneE4 gneE5 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh400" type="default" depart="690.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="715.00">
@@ -663,7 +729,10 @@
     </vehicle>
 
     <vehicle id="veh431" type="default" depart="743.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="769.00">
-        <route edges="gneE0 gneE4 gneE5 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="743.00" probability="0" edges="gneE0 gneE1 gneE2 gneE3"/>
+            <route edges="gneE0 gneE4 gneE5 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh432" type="default" depart="744.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="771.00">
@@ -867,7 +936,10 @@
     </vehicle>
 
     <vehicle id="veh483" type="default" depart="833.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="859.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="833.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh482" type="default" depart="831.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="861.00">
@@ -879,7 +951,10 @@
     </vehicle>
 
     <vehicle id="veh486" type="default" depart="838.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="864.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="838.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh485" type="default" depart="836.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="866.00">
@@ -887,11 +962,17 @@
     </vehicle>
 
     <vehicle id="veh487" type="default" depart="840.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="867.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="840.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh488" type="default" depart="841.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="869.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="841.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh490" type="default" depart="845.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="871.00">
@@ -899,27 +980,45 @@
     </vehicle>
 
     <vehicle id="veh489" type="default" depart="843.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="872.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="843.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh491" type="default" depart="846.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="874.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="846.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh492" type="default" depart="848.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="876.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="848.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh493" type="default" depart="850.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="877.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="850.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh494" type="default" depart="851.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="879.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="851.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh495" type="default" depart="853.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="881.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="853.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh496" type="default" depart="855.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="882.00">
@@ -927,7 +1026,10 @@
     </vehicle>
 
     <vehicle id="veh497" type="default" depart="856.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="884.00">
-        <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        <routeDistribution>
+            <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="856.00" probability="0" edges="gneE0 gneE4 gneE5 gneE3"/>
+            <route edges="gneE0 gneE1 gneE2 gneE3"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="veh498" type="default" depart="858.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="886.00">
