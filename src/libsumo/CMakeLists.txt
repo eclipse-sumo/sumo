@@ -217,14 +217,14 @@ if (SWIG_FOUND)
             COMMAND ${CMAKE_COMMAND} -E tar "cf" "$<TARGET_FILE_DIR:libsumocs>/libsumocs-sources.zip" --format=zip "${CS_NAMESPACE}"
         )
         set_target_properties(libsumocs PROPERTIES FOLDER "libsumo" PREFIX "")
-        install(TARGETS libsumocs DESTINATION bin LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
-        # Ship the SWIG-generated C# sources alongside the binary so consumers
-        # can build against them. Used by the WIX/CPack installer (see
-        # build_config/cmake_modules/SUMOCPack.cmake), but harmless otherwise.
-        if (MSVC)
-            install(DIRECTORY ${CMAKE_SWIG_OUTDIR} DESTINATION include
-                    COMPONENT include_files)
-        endif ()
+        if (WIN32)
+            set(CS_INSTALL_DIR ${CMAKE_INSTALL_BINDIR})
+        else()
+            set(CS_INSTALL_DIR ${CMAKE_INSTALL_LIBDIR})
+        endif()
+        install(TARGETS libsumocs DESTINATION ${CS_INSTALL_DIR} COMPONENT runtime)
+        install(DIRECTORY ${CMAKE_SWIG_OUTDIR}/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${CS_NAMESPACE}
+                COMPONENT include_files FILES_MATCHING PATTERN "*.cs")
     endif(ENABLE_CS_BINDINGS)
 
     if (ENABLE_C_BINDINGS)
