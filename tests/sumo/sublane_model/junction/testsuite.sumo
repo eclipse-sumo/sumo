@@ -54,3 +54,6 @@ indirect_left_moped
 # see #11467
 width_change
 overlapping_internal_wrongAlignment
+
+# keep laterally overlapping vehicles separated at parallel junction exits
+parallel_exit_overlap

@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!--
+Two vehicles from Acosta seed 18 approach the end of parallel turn lanes.
+The left vehicle overlaps its neighbor's outgoing lane by 0.2 m.
+Random speed variation is disabled.
+-->
+<snapshot xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="micro" version="v1.28.0-0000000000" time="351.000" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+    <route id="left" state="0" edges="204a[0] 124 114" />
+    <route id="right" state="0" edges="204a[0] 124 114" />
+    <delay number="2" begin="2" end="0" depart="0" time="0" speedFactor="1.31469999999999998" decel="4.50000000000000000" />
+    <vType id="passenger3" length="5.00000000000000000" minGap="1.50000000000000000" maxSpeed="70.00000000000000000" vClass="passenger" accel="2.7" decel="4.5" sigma="0" />
+    <vehicle id="left" type="passenger3" depart="116.000" departLane="best" departPos="0.00000000000000000" arrivalPos="-1.00000000000000000" route="left" distance="982.67000000000007276 0" speedFactor="0.83250000000000002" state="8206 116000 0 0.00000000000000000 0 147.78938309189931033 350000 0 0 0 349000 349000 349000" pos="10.69949650818542608 5.69949650818542608 8.98554062338541115" speed="8.98554062338541115 7.45306844335026319" angle="355.06084022578551185" posLat="-1.59999999999999964" waitingTime="100000 2 12000 69000 73000 74000" lcStateBase="2826.00000000000000000 -8.98554062338541115 0.00000000000000000 -8.98554062338541115 0.00000000000000000 -8.98554062338541115 0.00000000000000000 -8.98554062338541115 0.00000000000000000" />
+    <vehicle id="right" type="passenger3" depart="133.000" departLane="best" departPos="0.00000000000000000" arrivalPos="-1.00000000000000000" route="right" distance="982.67000000000007276 0" speedFactor="1.16120000000000001" state="8206 134000 0 0.00000000000000000 0 153.97103930390699134 350000 0 0 0 349000 349000 349000" pos="15.81019683459752478 10.81019683459752478 9.36052432707572812" speed="9.36052432707572812 7.97132000655463280" angle="341.15487330019016099" posLat="0.00000000000000000" waitingTime="100000 1 11000 71000" lcStateBase="32769.00000000000000000" />
+    <lane id=":204c_3_0">
+        <vehicles value="right" />
+        <link to="124_0">
+            <approaching id="right" arrivalTime="349981" arrivalSpeed="13.32054199879552492" departSpeed="13.32054199879552492" request="1" arrivalSpeedBraking="10.19735275985787837" waitingTime="0" distance="11.77032749247820220" />
+        </link>
+    </lane>
+    <lane id=":204c_4_0">
+        <vehicles value="left" />
+        <link to="124_1">
+            <approaching id="left" arrivalTime="350422" arrivalSpeed="9.52379999999999960" departSpeed="9.52379999999999960" request="1" arrivalSpeedBraking="7.38258555000889416" waitingTime="0" distance="13.54604411519998486" posLat="-1.59999999999999964" />
+        </link>
+    </lane>
+</snapshot>
