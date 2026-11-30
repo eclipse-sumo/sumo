@@ -581,10 +581,15 @@ void
 MSStageDriving::abort(MSTransportable* t) {
     myDestinationStop = nullptr;
     if (myVehicle != nullptr) {
-        // jumping out of a moving vehicle!
         myVehicle->removeTransportable(t);
         myDestination = myVehicle->getLane() == nullptr ? myVehicle->getEdge() : &myVehicle->getLane()->getEdge();
         myArrivalPos = myVehicle->getPositionOnLane();
+        if (t->isPerson() && myVehicle->isStopped() && myVehicle->getSpeed() <= SUMO_const_haltingSpeed) {
+            myDestinationStop = myVehicle->getNextStop().busstop;
+            if (myDestinationStop != nullptr) {
+                myDestinationStop->addTransportable(t);
+            }
+        }
         // myVehicleDistance and myTimeLoss are updated in subsequent call to setArrived
     } else {
         MSTransportableControl& tc = (t->isPerson() ?
