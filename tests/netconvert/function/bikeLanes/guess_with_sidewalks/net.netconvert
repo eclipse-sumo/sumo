@@ -88,7 +88,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":S_w0_0" index="0" allow="pedestrian" speed="2.78" length="3.20" width="6.40" shape="100.00,0.00 103.20,0.00 96.80,0.00 100.00,0.00"/>
     </edge>
     <edge id=":W_w0" function="walkingarea">
-        <lane id=":W_w0_0" index="0" allow="pedestrian" speed="2.78" length="10.40" width="2.00" shape="0.00,95.80 0.00,93.80 0.00,106.20 0.00,104.20"/>
+        <lane id=":W_w0_0" index="0" allow="pedestrian" speed="2.78" length="10.40" width="2.00" shape="0.00,106.20 0.00,93.80 -2.00,93.80 -2.00,106.20"/>
     </edge>
 
     <edge id="CE" from="C" to="E" priority="2">

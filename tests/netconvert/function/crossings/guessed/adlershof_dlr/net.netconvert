@@ -210,7 +210,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":138562259_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="2284.11,1008.25 2282.67,1008.25 2281.89,1007.81 2281.78,1006.92 2282.33,1005.59"/>
     </edge>
     <edge id=":138562259_w0" function="walkingarea">
-        <lane id=":138562259_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.40" width="3.00" shape="2281.44,1004.26 2279.77,1001.77 2286.67,1012.07 2285.00,1009.58"/>
+        <lane id=":138562259_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.40" width="3.00" shape="2286.67,1012.07 2279.77,1001.77 2277.28,1003.43 2284.17,1013.74"/>
     </edge>
     <edge id=":1392924660_0" function="internal">
         <lane id=":1392924660_0_0" index="0" disallow="pedestrian" speed="13.89" length="6.21" shape="4377.87,641.42 4371.88,639.77"/>
@@ -460,7 +460,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":148491631_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="3348.80,135.50 3348.07,134.25 3348.06,133.36 3348.77,132.82 3350.20,132.62"/>
     </edge>
     <edge id=":148491631_w0" function="walkingarea">
-        <lane id=":148491631_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="3350.90,131.18 3351.78,129.38 3347.22,138.74 3348.10,136.94"/>
+        <lane id=":148491631_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="3347.22,138.74 3351.78,129.38 3349.98,128.51 3345.43,137.86"/>
     </edge>
     <edge id=":1520039998_0" function="internal">
         <lane id=":1520039998_0_0" index="0" disallow="pedestrian" speed="5.55" length="7.52" shape="3513.96,802.30 3511.67,801.38 3509.80,801.19 3508.36,801.73 3507.33,802.99"/>
@@ -928,7 +928,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":1560223241_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="5580.67,256.63 5581.86,257.45 5582.25,258.25 5581.84,259.05 5580.63,259.83"/>
     </edge>
     <edge id=":1560223241_w0" function="walkingarea">
-        <lane id=":1560223241_w0_0" index="0" allow="pedestrian" speed="2.78" length="15.80" width="3.00" shape="5580.57,264.63 5580.53,267.63 5580.77,248.83 5580.73,251.83"/>
+        <lane id=":1560223241_w0_0" index="0" allow="pedestrian" speed="2.78" length="15.80" width="3.00" shape="5580.77,248.83 5580.53,267.63 5583.53,267.67 5583.77,248.87"/>
     </edge>
     <edge id=":1560223378_0" function="internal">
         <lane id=":1560223378_0_0" index="0" disallow="pedestrian" speed="13.89" length="8.58" shape="4562.87,372.24 4560.44,373.01 4558.99,374.26 4557.53,375.50 4555.09,376.20"/>
@@ -2016,7 +2016,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":1560592828_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="4714.55,829.25 4714.88,830.66 4714.63,831.51 4713.79,831.82 4712.37,831.59"/>
     </edge>
     <edge id=":1560592828_w0" function="walkingarea">
-        <lane id=":1560592828_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="4711.27,832.76 4709.91,834.22 4717.01,826.62 4715.65,828.08"/>
+        <lane id=":1560592828_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="4717.01,826.62 4709.91,834.22 4711.37,835.58 4718.47,827.99"/>
     </edge>
     <edge id=":1568241156_0" function="internal">
         <lane id=":1568241156_0_0" index="0" speed="2.78" length="4.67" shape="4267.97,19.60 4268.35,18.21 4268.99,17.58 4269.87,17.71 4271.01,18.60"/>
@@ -2139,7 +2139,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":1568241281_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="4383.26,259.33 4384.53,260.00 4385.01,260.76 4384.70,261.59 4383.58,262.51"/>
     </edge>
     <edge id=":1568241281_w0" function="walkingarea">
-        <lane id=":1568241281_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="4383.75,264.10 4383.95,266.09 4382.89,255.75 4383.09,257.74"/>
+        <lane id=":1568241281_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="4382.89,255.75 4383.95,266.09 4385.94,265.89 4384.88,255.54"/>
     </edge>
     <edge id=":1568241285_0" function="internal">
         <lane id=":1568241285_0_0" index="0" disallow="pedestrian" speed="8.33" length="14.39" shape="4332.91,267.70 4318.60,269.17"/>
@@ -4233,7 +4233,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":260702833_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="4188.82,283.70 4187.51,283.08 4187.01,282.35 4187.29,281.50 4188.36,280.54"/>
     </edge>
     <edge id=":260702833_w0" function="walkingarea">
-        <lane id=":260702833_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="4188.14,278.95 4187.86,276.97 4189.32,287.27 4189.04,285.29"/>
+        <lane id=":260702833_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="4189.32,287.27 4187.86,276.97 4185.88,277.25 4187.34,287.55"/>
     </edge>
     <edge id=":268816334_0" function="internal">
         <lane id=":268816334_0_0" index="0" allow="pedestrian delivery" speed="5.56" length="9.40" shape="4426.74,913.01 4418.31,908.86"/>
@@ -4786,7 +4786,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":294168972_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="4649.04,485.08 4649.43,486.47 4649.22,487.34 4648.40,487.69 4646.96,487.52"/>
     </edge>
     <edge id=":294168972_w0" function="walkingarea">
-        <lane id=":294168972_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="4645.93,488.74 4644.64,490.27 4651.36,482.33 4650.07,483.86"/>
+        <lane id=":294168972_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="4651.36,482.33 4644.64,490.27 4646.16,491.56 4652.89,483.63"/>
     </edge>
     <edge id=":294169339_0" function="internal">
         <lane id=":294169339_0_0" index="0" allow="pedestrian delivery" speed="5.56" length="7.39" shape="4480.80,560.21 4478.74,559.53 4477.26,559.30 4475.74,559.37 4473.56,559.63"/>
@@ -4874,13 +4874,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":311418359_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="4445.77,1623.93 4446.14,1625.33 4445.91,1626.19 4445.08,1626.52 4443.65,1626.33"/>
     </edge>
     <edge id=":311418359_w0" function="walkingarea">
-        <lane id=":311418359_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="4442.59,1627.53 4441.26,1629.02 4448.16,1621.24 4446.83,1622.73"/>
+        <lane id=":311418359_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="4448.16,1621.24 4441.26,1629.02 4442.76,1630.35 4449.65,1622.56"/>
     </edge>
     <edge id=":32266940_0" function="internal">
         <lane id=":32266940_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="4352.22,0.38 4352.71,-0.97 4353.39,-1.55 4354.26,-1.36 4355.32,-0.38"/>
     </edge>
     <edge id=":32266940_w0" function="walkingarea">
-        <lane id=":32266940_w0_0" index="0" allow="pedestrian" speed="2.78" length="15.80" width="3.00" shape="4359.98,-1.53 4362.90,-2.24 4344.64,2.24 4347.56,1.53"/>
+        <lane id=":32266940_w0_0" index="0" allow="pedestrian" speed="2.78" length="15.80" width="3.00" shape="4344.64,2.24 4362.90,-2.24 4362.18,-5.16 4343.93,-0.67"/>
     </edge>
     <edge id=":35215927_0" function="internal">
         <lane id=":35215927_0_0" index="0" disallow="pedestrian" speed="13.89" length="13.58" shape="3412.86,222.82 3400.99,229.40"/>
@@ -4943,7 +4943,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":35215930_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="3577.01,106.05 3578.07,105.07 3578.94,104.88 3579.62,105.45 3580.11,106.81"/>
     </edge>
     <edge id=":35215930_w0" function="walkingarea">
-        <lane id=":35215930_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.40" width="3.00" shape="3581.67,107.19 3584.58,107.90 3572.54,104.96 3575.45,105.67"/>
+        <lane id=":35215930_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.40" width="3.00" shape="3572.54,104.96 3584.58,107.90 3585.30,104.99 3573.25,102.04"/>
     </edge>
     <edge id=":385208392_0" function="internal">
         <lane id=":385208392_0_0" index="0" allow="pedestrian delivery" speed="3.65" length="4.67" shape="4101.17,61.97 4101.51,60.57 4102.12,59.92 4103.01,60.02 4104.17,60.87"/>
@@ -5156,7 +5156,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":473482331_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="3279.87,1223.36 3278.60,1224.04 3277.70,1224.01 3277.19,1223.28 3277.05,1221.84"/>
     </edge>
     <edge id=":473482331_w0" function="walkingarea">
-        <lane id=":473482331_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="3275.64,1221.09 3273.88,1220.14 3283.04,1225.06 3281.28,1224.11"/>
+        <lane id=":473482331_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="3283.04,1225.06 3273.88,1220.14 3272.93,1221.91 3282.10,1226.82"/>
     </edge>
     <edge id=":473482356_0" function="internal">
         <lane id=":473482356_0_0" index="0" disallow="pedestrian" speed="13.89" length="3.87" shape="3557.34,707.04 3553.66,708.27"/>
@@ -5196,7 +5196,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":539796470_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="2910.59,1563.79 2909.31,1564.46 2908.42,1564.42 2907.91,1563.68 2907.79,1562.25"/>
     </edge>
     <edge id=":539796470_w0" function="walkingarea">
-        <lane id=":539796470_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="2906.39,1561.47 2904.64,1560.51 2913.74,1565.53 2911.99,1564.57"/>
+        <lane id=":539796470_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="2913.74,1565.53 2904.64,1560.51 2903.67,1562.26 2912.78,1567.28"/>
     </edge>
     <edge id=":56231597_0" function="internal">
         <lane id=":56231597_0_0" index="0" allow="pedestrian delivery" speed="8.33" length="11.35" shape="4579.89,633.18 4576.15,635.48 4573.46,637.42 4571.81,639.01 4571.21,640.23"/>
@@ -5241,7 +5241,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":57343438_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="2795.92,1262.82 2794.51,1263.13 2793.66,1262.86 2793.36,1262.02 2793.62,1260.60"/>
     </edge>
     <edge id=":57343438_w0" function="walkingarea">
-        <lane id=":57343438_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.40" width="3.00" shape="2792.47,1259.49 2790.31,1257.41 2799.23,1266.01 2797.07,1263.93"/>
+        <lane id=":57343438_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.40" width="3.00" shape="2799.23,1266.01 2790.31,1257.41 2788.22,1259.56 2797.15,1268.17"/>
     </edge>
     <edge id=":57343510_0" function="internal">
         <lane id=":57343510_0_0" index="0" disallow="pedestrian" speed="13.89" length="7.61" shape="3942.77,423.59 3950.34,422.60"/>
@@ -5634,7 +5634,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":664166125_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="4458.74,1003.24 4459.31,1004.57 4459.21,1005.45 4458.44,1005.91 4457.00,1005.93"/>
     </edge>
     <edge id=":664166125_w0" function="walkingarea">
-        <lane id=":664166125_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="4456.13,1007.27 4455.04,1008.95 4460.70,1000.22 4459.61,1001.90"/>
+        <lane id=":664166125_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="4460.70,1000.22 4455.04,1008.95 4456.72,1010.04 4462.38,1001.31"/>
     </edge>
     <edge id=":664166133_0" function="internal">
         <lane id=":664166133_0_0" index="0" allow="pedestrian delivery" speed="3.65" length="4.67" shape="4596.30,944.93 4596.68,946.32 4596.46,947.19 4595.63,947.53 4594.20,947.35"/>
@@ -5887,7 +5887,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":867134246_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="4797.78,205.38 4799.22,205.54 4799.94,206.06 4799.95,206.96 4799.26,208.22"/>
     </edge>
     <edge id=":867134246_w0" function="walkingarea">
-        <lane id=":867134246_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="4799.99,209.64 4800.91,211.42 4796.13,202.18 4797.05,203.96"/>
+        <lane id=":867134246_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="4796.13,202.18 4800.91,211.42 4802.69,210.50 4797.90,201.26"/>
     </edge>
     <edge id=":948655504_0" function="internal">
         <lane id=":948655504_0_0" index="0" disallow="pedestrian" speed="13.89" length="6.07" shape="3352.59,255.51 3347.27,258.44"/>

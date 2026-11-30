@@ -74,7 +74,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":611_0_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="-1.49,0.57 -1.18,-0.83 -0.57,-1.49 0.32,-1.41 1.49,-0.57"/>
     </edge>
     <edge id=":611_w0" function="walkingarea">
-        <lane id=":611_w0_0" index="0" allow="pedestrian" speed="2.78" length="14.80" width="2.00" shape="2.99,-1.15 4.86,-1.86 -10.83,4.15 -8.96,3.44"/>
+        <lane id=":611_w0_0" index="0" allow="pedestrian" speed="2.78" length="14.80" width="2.00" shape="-10.83,4.15 4.86,-1.86 4.14,-3.73 -11.55,2.28"/>
     </edge>
 
     <edge id="-612" from="611" to="576" priority="-1">

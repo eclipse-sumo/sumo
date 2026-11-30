@@ -293,7 +293,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":449332864_1_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="15.14" length="6.75" shape="474.34,1350.09 475.41,1351.74 476.38,1352.70 477.55,1353.48 479.21,1354.61"/>
     </edge>
     <edge id=":52677760_w0" function="walkingarea">
-        <lane id=":52677760_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.40" width="3.00" shape="1858.48,1434.86 1857.98,1437.81 1860.04,1425.59 1859.54,1428.54"/>
+        <lane id=":52677760_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.40" width="3.00" shape="1860.04,1425.59 1857.98,1437.81 1860.94,1438.31 1862.99,1426.08"/>
     </edge>
     <edge id=":52677943_0" function="internal">
         <lane id=":52677943_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="19.44" length="0.31" shape="657.38,1220.72 657.08,1220.65"/>

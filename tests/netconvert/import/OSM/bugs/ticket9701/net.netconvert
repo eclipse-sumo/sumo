@@ -466,7 +466,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":2583947991_0_0" index="0" allow="delivery bicycle" speed="3.65" length="4.67" shape="764.91,245.41 766.30,245.77 766.94,246.40 766.83,247.29 765.95,248.43"/>
     </edge>
     <edge id=":2583947991_w0" function="walkingarea">
-        <lane id=":2583947991_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="766.47,249.95 767.12,251.84 763.74,242.00 764.39,243.89"/>
+        <lane id=":2583947991_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="763.74,242.00 767.12,251.84 769.02,251.18 765.63,241.35"/>
     </edge>
     <edge id=":2583951703_0" function="internal">
         <lane id=":2583951703_0_0" index="0" allow="delivery bicycle" speed="5.56" length="19.79" shape="762.53,173.37 756.75,174.45 752.74,174.99 748.80,175.77 743.23,177.56"/>
@@ -508,7 +508,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":2583951704_0_0" index="0" allow="delivery bicycle" speed="3.65" length="4.67" shape="765.09,169.52 766.44,170.04 767.00,170.73 766.79,171.60 765.79,172.64"/>
     </edge>
     <edge id=":2583951704_w0" function="walkingarea">
-        <lane id=":2583951704_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="766.14,174.20 766.57,176.16 764.31,166.00 764.74,167.96"/>
+        <lane id=":2583951704_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="764.31,166.00 766.57,176.16 768.52,175.72 766.26,165.57"/>
     </edge>
     <edge id=":2583954462_0" function="internal">
         <lane id=":2583954462_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.33" length="4.95" shape="480.30,257.84 484.96,256.27"/>

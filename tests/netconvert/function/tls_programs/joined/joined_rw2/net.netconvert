@@ -44,7 +44,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":100_1_0" index="0" allow="tram" speed="13.89" length="0.48" shape="468.86,126.30 468.42,126.10"/>
     </edge>
     <edge id=":101_w0" function="walkingarea">
-        <lane id=":101_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="273.89,107.26 274.06,105.27 273.16,115.63 273.33,113.64"/>
+        <lane id=":101_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="273.16,115.63 274.06,105.27 272.07,105.10 271.16,115.46"/>
     </edge>
     <edge id=":103_0" function="internal" bidi=":103_1">
         <lane id=":103_0_0" index="0" allow="tram" speed="13.89" length="9.66" shape="501.12,145.11 498.55,143.84 496.78,142.99 495.04,142.07 492.59,140.58"/>
@@ -86,16 +86,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":109_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="3.65" length="4.67" shape="357.89,40.66 358.77,39.51 359.59,39.16 360.37,39.61 361.09,40.86"/>
     </edge>
     <edge id=":109_w0" function="walkingarea">
-        <lane id=":109_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.40" width="3.00" shape="362.68,40.97 365.68,41.16 353.30,40.36 356.30,40.55"/>
+        <lane id=":109_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.40" width="3.00" shape="353.30,40.36 365.68,41.16 365.87,38.17 353.50,37.36"/>
     </edge>
     <edge id=":110_w0" function="walkingarea">
-        <lane id=":110_w0_0" index="0" allow="pedestrian" speed="2.78" length="5.20" width="2.00" shape="487.21,51.62 489.21,51.74 482.02,51.30 484.02,51.42"/>
+        <lane id=":110_w0_0" index="0" allow="pedestrian" speed="2.78" length="5.20" width="2.00" shape="482.02,51.30 489.21,51.74 489.33,49.75 482.14,49.30"/>
     </edge>
     <edge id=":111_0" function="internal">
         <lane id=":111_0_0" index="0" allow="rail_urban" speed="27.78" length="0.30" shape="356.02,109.07 356.00,109.37"/>
     </edge>
     <edge id=":121_w0" function="walkingarea">
-        <lane id=":121_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="473.34,225.44 471.35,225.25 481.71,226.21 479.72,226.02"/>
+        <lane id=":121_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="481.71,226.21 471.35,225.25 471.17,227.25 481.52,228.20"/>
     </edge>
     <edge id=":122_0" function="internal" bidi=":122_3">
         <lane id=":122_0_0" index="0" allow="tram" speed="13.89" length="5.08" shape="351.32,153.83 351.03,158.90"/>
@@ -293,7 +293,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":127_w5_0" index="0" allow="pedestrian" speed="2.78" length="1.29" width="4.00" shape="366.38,122.34 370.29,121.49 371.58,121.41 367.65,122.13"/>
     </edge>
     <edge id=":128_w0" function="walkingarea">
-        <lane id=":128_w0_0" index="0" allow="pedestrian" speed="2.78" length="5.20" width="2.00" shape="606.85,157.09 606.81,159.09 606.95,151.89 606.91,153.89"/>
+        <lane id=":128_w0_0" index="0" allow="pedestrian" speed="2.78" length="5.20" width="2.00" shape="606.95,151.89 606.81,159.09 608.81,159.13 608.95,151.93"/>
     </edge>
 
     <edge id="0" from="109" to="127" name="Friedrichstraße" priority="11" type="highway.secondary" shape="359.49,40.76 354.47,117.53">
