@@ -1,3 +1,2 @@
 Warning: 1 total messages of type: Vehicle '%' performs emergency braking on lane '%' with decel=%, wished=%, severity=%, time=%.
 Warning: 1 total messages of type: Vehicle 'v.1167'; collision with vehicle 'v.834', lane='%', gap=%%, time=%, stage=%.
-Warning: 1 total messages of type: Vehicle 'v.4334'; side collision with vehicle 'v.4389', lane='%', gap=%%, time=%, stage=%.
