@@ -7,8 +7,6 @@ Warning: Discarding unusable type 'railway.platform' (first occurrence for edge 
 Warning: Discarding unknown compound 'bus' in type 'bus|railway.platform' (first occurrence for edge '170955810').
 Warning: Discarding unusable type 'bus|railway.platform' (first occurrence for edge '170955810').
 Warning: Discarding unusable type 'waterway.stream' (first occurrence for edge '492576991').
-Warning: direction of restriction relation could not be determined
-Warning: Ignoring restriction relation '6413098'.
 Warning: PT line in relation 6783677 with no stops ignored. Probably OSM file is incomplete.
 Warning: No way found for reference '4823464351' in relation '7200749'
 Warning: No way found for reference '4823464352' in relation '7200749'
@@ -21,6 +19,7 @@ Warning: Not joining tram edge '175769905#2' with 2 lanes.
 Warning: Not joining tram edge '175769905#3' with 2 lanes.
 Warning: Not joining tram edge '175769905#4' with 2 lanes.
 Warning: Found sharp turn with radius 7.79 at the end of edge '175925600#0'.
+Warning: Ignoring restriction relation '6413098' because its path cannot be represented by a single junction connection.
 Warning: 7 total messages of type: Discarding unknown compound '%' in type '%' (first occurrence for edge '%').
 Warning: 26 total messages of type: No way found for reference '%' in relation '%'
 Warning: 23 total messages of type: Not joining tram edge '%' with % lanes.
