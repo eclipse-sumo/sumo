@@ -21,3 +21,6 @@ keepRight0_speedGainLookahead5
 
 # neighboring lane permits higher speed and ego should change
 laneSpeed_higher
+
+# Allow symmetric speed-gain lane changes when right overtaking is enabled.
+right_overtake_symmetric
