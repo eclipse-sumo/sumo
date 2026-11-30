@@ -3,6 +3,8 @@ set(utils_sysframe_STAT_SRCS
    GeoConvHelper.h
    SystemFrame.cpp
    SystemFrame.h
+   XMLHelpers.cpp
+   XMLHelpers.h
 )
 
 add_library(utils_sysframe STATIC ${utils_sysframe_STAT_SRCS})

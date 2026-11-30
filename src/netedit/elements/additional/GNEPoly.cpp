@@ -33,6 +33,8 @@
 #include <utils/gui/images/GUITextureSubSys.h>
 #include <utils/xml/NamespaceIDs.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include "GNEPoly.h"
 
 // ===========================================================================
@@ -217,7 +219,7 @@ GNEPoly::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_IMGFILE, getShapeImgFile());
     }
 
-    device.writeParams(*this);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 

@@ -32,6 +32,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/sysframe/XMLHelpers.h>
 #include <iostream>
 #include <cassert>
 #include <cmath>
@@ -7890,7 +7891,7 @@ MSVehicle::saveState(OutputDevice& out) {
         if ((stop.parametersSet & STOP_ENDED_SET) == 0) {
             out.writeAttr(SUMO_ATTR_ENDED, time2string(stop.ended));
         }
-        out.writeParams(stop);
+        XMLHelpers::writeParams(out, stop);
         out.closeTag();
     }
     // save upcoming stops
@@ -7898,7 +7899,7 @@ MSVehicle::saveState(OutputDevice& out) {
         stop.write(out);
     }
     // save parameters and device states
-    out.writeParams(*myParameter);
+    XMLHelpers::writeParams(out, *myParameter);
     for (MSVehicleDevice* const dev : myDevices) {
         dev->saveState(out);
     }

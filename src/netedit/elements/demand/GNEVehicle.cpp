@@ -35,6 +35,8 @@
 #include <utils/gui/windows/GUIAppEnum.h>
 #include <utils/xml/NamespaceIDs.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include "GNEVehicle.h"
 #include "GNERoute.h"
 #include "GNERouteHandler.h"
@@ -602,7 +604,7 @@ GNEVehicle::writeDemandElement(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_TO_JUNCTION, getParentJunctions().back()->getID());
     }
     // write parameters
-    device.writeParams(*this);
+    XMLHelpers::writeParams(device, *this);
     // write route elements associated to this vehicle (except for calibrator FLows)
     if ((getChildDemandElements().size() > 0) && !myTagProperty->isCalibrator()) {
         if (getChildDemandElements().front()->getTagProperty()->getTag() == GNE_TAG_ROUTE_EMBEDDED) {

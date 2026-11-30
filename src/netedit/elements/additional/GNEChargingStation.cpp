@@ -25,6 +25,8 @@
 #include <utils/gui/div/GLHelper.h>
 #include <utils/options/OptionsCont.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include "GNEChargingStation.h"
 
 // ===========================================================================
@@ -89,7 +91,7 @@ GNEChargingStation::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_PARKING_AREA, myParkingAreaID);
     }
     // write parameters (Always after children to avoid problems with additionals.xsd)
-    device.writeParams(*this);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 

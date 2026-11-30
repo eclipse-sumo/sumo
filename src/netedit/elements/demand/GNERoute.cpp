@@ -31,6 +31,8 @@
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/gui/windows/GUIAppEnum.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include "GNERoute.h"
 #include "GNEVehicle.h"
 
@@ -229,7 +231,7 @@ GNERoute::writeDemandElement(OutputDevice& device) const {
         }
     }
     // write parameters
-    device.writeParams(*this);
+    XMLHelpers::writeParams(device, *this);
     // close tag
     device.closeTag();
 }

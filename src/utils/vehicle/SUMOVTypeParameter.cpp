@@ -21,6 +21,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/sysframe/XMLHelpers.h>
 #include <algorithm>
 #include <utils/vehicle/SUMOVTypeParameter.h>
 #include <utils/common/ToString.h>
@@ -632,7 +633,7 @@ SUMOVTypeParameter::write(OutputDevice& dev) const {
         dev.closeTag();
     }
     // Write rest of parameters
-    dev.writeParams(*this);
+    XMLHelpers::writeParams(dev, *this);
     // close tag
     dev.closeTag();
 }

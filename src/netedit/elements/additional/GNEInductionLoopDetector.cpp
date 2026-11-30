@@ -28,6 +28,8 @@
 #include <utils/gui/div/GLHelper.h>
 #include <utils/gui/globjects/GUIGLObjectPopupMenu.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include "GNEInductionLoopDetector.h"
 
 // ===========================================================================
@@ -92,7 +94,7 @@ GNEInductionLoopDetector::writeAdditional(OutputDevice& device) const {
     // write detector attributes
     writeDetectorValues(device);
     // write parameters (Always after children to avoid problems with additionals.xsd)
-    device.writeParams(*this);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 

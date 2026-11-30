@@ -25,6 +25,8 @@
 #include <netedit/GNESegment.h>
 #include <utils/gui/div/GLHelper.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include "GNEOverheadWire.h"
 
 // ===========================================================================
@@ -100,7 +102,7 @@ GNEOverheadWire::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_OVERHEAD_WIRE_FORBIDDEN, myForbiddenInnerLanes);
     }
     // write parameters
-    device.writeParams(*this);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 

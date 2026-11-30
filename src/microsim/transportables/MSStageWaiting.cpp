@@ -22,6 +22,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/sysframe/XMLHelpers.h>
 #include <utils/vehicle/SUMOVehicleParameter.h>
 #include <utils/geom/GeomHelper.h>
 #include <microsim/MSEdge.h>
@@ -162,7 +163,7 @@ MSStageWaiting::routeOutput(const bool /* isPerson */, OutputDevice& os, const b
             os.writeAttr(SUMO_ATTR_ACTTYPE, myActType);
         }
         // Write rest of parameters
-        os.writeParams(*this);
+        XMLHelpers::writeParams(os, *this);
         os.closeTag(comment);
     }
 }

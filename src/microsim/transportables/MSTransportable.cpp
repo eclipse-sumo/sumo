@@ -21,6 +21,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/sysframe/XMLHelpers.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/geom/GeomHelper.h>
 #include <utils/vehicle/SUMOVehicleParameter.h>
@@ -292,7 +293,7 @@ MSTransportable::routeOutput(OutputDevice& os, const bool withRouteLength) const
         stage->routeOutput(myAmPerson, os, withRouteLength, previous, withTiming);
         previous = stage;
     }
-    os.writeParams(*myParameter);
+    XMLHelpers::writeParams(os, *myParameter);
     os.closeTag();
     os.lf();
 }

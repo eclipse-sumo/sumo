@@ -20,6 +20,8 @@
 // Structure representing possible vehicle parameter
 /****************************************************************************/
 #include <config.h>
+
+#include <utils/sysframe/XMLHelpers.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/common/StringUtils.h>
@@ -347,7 +349,7 @@ SUMOVehicleParameter::Stop::write(OutputDevice& dev, const bool close, const boo
     }
     if (close) {
         // the user is closing the stop it is responsible for writing params
-        dev.writeParams(*this);
+        XMLHelpers::writeParams(dev, *this);
         dev.closeTag();
     }
 }

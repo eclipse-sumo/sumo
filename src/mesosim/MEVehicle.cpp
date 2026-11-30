@@ -20,6 +20,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/sysframe/XMLHelpers.h>
 #include <iostream>
 #include <cassert>
 #include <cmath>
@@ -632,7 +633,7 @@ MEVehicle::saveState(OutputDevice& out) {
         stop.write(out);
     }
     // save parameters
-    out.writeParams(*myParameter);
+    XMLHelpers::writeParams(out, *myParameter);
     for (MSDevice* dev : myDevices) {
         dev->saveState(out);
     }

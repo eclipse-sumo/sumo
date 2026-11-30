@@ -23,6 +23,8 @@
 #include <utils/gui/div/GLHelper.h>
 #include <utils/gui/images/GUITextureSubSys.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include "GNERouteProbe.h"
 
 // ===========================================================================
@@ -95,7 +97,7 @@ GNERouteProbe::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_VTYPES, myVehicleTypes);
     }
     // write parameters (Always after children to avoid problems with additionals.xsd)
-    device.writeParams(*this);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 

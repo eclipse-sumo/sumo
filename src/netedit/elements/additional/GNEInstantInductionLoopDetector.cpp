@@ -25,6 +25,8 @@
 #include <netedit/GNETagProperties.h>
 #include <utils/gui/div/GLHelper.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include "GNEInstantInductionLoopDetector.h"
 
 // ===========================================================================
@@ -88,7 +90,7 @@ GNEInstantInductionLoopDetector::writeAdditional(OutputDevice& device) const {
     // write common detector parameters
     writeDetectorValues(device);
     // write parameters (Always after children to avoid problems with additionals.xsd)
-    device.writeParams(*this);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 

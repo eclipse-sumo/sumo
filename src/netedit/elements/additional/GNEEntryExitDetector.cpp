@@ -25,6 +25,8 @@
 #include <netedit/GNETagProperties.h>
 #include <utils/gui/div/GLHelper.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include "GNEEntryExitDetector.h"
 
 // ===========================================================================
@@ -80,7 +82,7 @@ GNEEntryExitDetector::writeAdditional(OutputDevice& device) const {
     // write common detector parameters
     writeDetectorValues(device);
     // write parameters
-    device.writeParams(*this);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 

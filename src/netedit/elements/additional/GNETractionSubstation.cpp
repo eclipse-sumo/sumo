@@ -24,6 +24,8 @@
 #include <netedit/GNETagProperties.h>
 #include <utils/gui/images/GUITextureSubSys.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include "GNETractionSubstation.h"
 
 // ===========================================================================
@@ -92,7 +94,7 @@ GNETractionSubstation::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_CURRENTLIMIT, myCurrentLimit);
     }
     // write parameters
-    device.writeParams(*this);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 

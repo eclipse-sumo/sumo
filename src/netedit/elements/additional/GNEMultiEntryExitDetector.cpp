@@ -24,6 +24,8 @@
 #include <netedit/GNENet.h>
 #include <netedit/GNETagProperties.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include "GNEMultiEntryExitDetector.h"
 
 // ===========================================================================
@@ -135,7 +137,7 @@ GNEMultiEntryExitDetector::writeAdditional(OutputDevice& device) const {
             access->writeAdditional(device);
         }
         // write parameters (Always after children to avoid problems with additionals.xsd)
-        device.writeParams(*this);
+        XMLHelpers::writeParams(device, *this);
         device.closeTag();
     } else {
         WRITE_WARNING("E3 '" + getID() + TL("' needs at least one entry and one exit"));

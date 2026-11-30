@@ -32,6 +32,8 @@
 #include <utils/gui/images/GUITextureSubSys.h>
 #include <utils/xml/NamespaceIDs.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include "GNEPOI.h"
 
 // ===========================================================================
@@ -185,7 +187,7 @@ GNEPOI::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_ICON, SUMOXMLDefinitions::POIIcons.getString(myPOIIcon));
     }
     // params
-    device.writeParams(*this);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 

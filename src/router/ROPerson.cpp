@@ -22,6 +22,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/sysframe/XMLHelpers.h>
 #include <string>
 #include <iostream>
 #include <utils/common/StringTokenizer.h>
@@ -196,7 +197,7 @@ ROPerson::Stop::saveAsXML(OutputDevice& os, const bool /*extended*/, const bool 
     if (comment != "") {
         comment =  " <!-- " + comment + " -->";
     }
-    os.writeParams(stopDesc);
+    XMLHelpers::writeParams(os, stopDesc);
     os.closeTag(comment);
 }
 
@@ -585,7 +586,7 @@ ROPerson::saveAsXML(OutputDevice& os, OutputDevice* const typeos, bool asAlterna
     }
 
     // write params
-    os.writeParams(getParameter());
+    XMLHelpers::writeParams(os, getParameter());
     os.closeTag();
 }
 

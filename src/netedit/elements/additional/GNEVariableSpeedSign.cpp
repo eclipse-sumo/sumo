@@ -24,6 +24,8 @@
 #include <netedit/GNENet.h>
 #include <netedit/GNEUndoList.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include "GNEVariableSpeedSign.h"
 #include "GNEVariableSpeedSignSymbol.h"
 
@@ -99,7 +101,7 @@ GNEVariableSpeedSign::writeAdditional(OutputDevice& device) const {
             }
         }
         // write parameters (Always after children to avoid problems with additionals.xsd)
-        device.writeParams(*this);
+        XMLHelpers::writeParams(device, *this);
         device.closeTag();
     } else {
         WRITE_WARNING("Variable Speed Sign '" + getID() + TL("' needs at least one lane"));

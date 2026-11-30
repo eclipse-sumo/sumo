@@ -26,6 +26,8 @@
 #include <utils/gui/div/GLHelper.h>
 #include <utils/xml/NamespaceIDs.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include "GNECalibrator.h"
 
 // ===========================================================================
@@ -138,7 +140,7 @@ GNECalibrator::writeAdditional(OutputDevice& device) const {
         }
     }
     // write parameters (Always after children to avoid problems with additionals.xsd)
-    device.writeParams(*this);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 

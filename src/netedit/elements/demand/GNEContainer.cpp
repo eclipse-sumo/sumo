@@ -29,6 +29,8 @@
 #include <utils/gui/windows/GUIAppEnum.h>
 #include <utils/xml/NamespaceIDs.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include "GNEContainer.h"
 #include "GNERouteHandler.h"
 
@@ -203,7 +205,7 @@ GNEContainer::writeDemandElement(OutputDevice& device) const {
         write(device, OptionsCont::getOptions(), myTagProperty->getXMLTag(), getTypeParent()->getID());
     }
     // write parameters
-    device.writeParams(*this);
+    XMLHelpers::writeParams(device, *this);
     // write child demand elements associated to this container (Rides, Walks...)
     for (const auto& containerPlan : getChildDemandElements()) {
         containerPlan->writeDemandElement(device);

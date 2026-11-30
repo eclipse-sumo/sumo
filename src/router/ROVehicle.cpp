@@ -22,6 +22,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/sysframe/XMLHelpers.h>
 #include <string>
 #include <iostream>
 #include <utils/common/StringUtils.h>
@@ -392,7 +393,7 @@ ROVehicle::saveAsXML(OutputDevice& os, OutputDevice* const typeos, bool asAltern
     for (StopParVector::const_iterator stop = getParameter().stops.begin(); stop != getParameter().stops.end(); ++stop) {
         stop->write(os);
     }
-    os.writeParams(getParameter());
+    XMLHelpers::writeParams(os, getParameter());
     os.closeTag();
 }
 

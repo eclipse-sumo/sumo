@@ -25,6 +25,8 @@
 #include <utils/gui/div/GLHelper.h>
 #include <utils/options/OptionsCont.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include "GNEContainerStop.h"
 
 // ===========================================================================
@@ -71,7 +73,7 @@ GNEContainerStop::writeAdditional(OutputDevice& device) const {
         access->writeAdditional(device);
     }
     // write parameters (Always after children to avoid problems with additionals.xsd)
-    device.writeParams(*this);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 

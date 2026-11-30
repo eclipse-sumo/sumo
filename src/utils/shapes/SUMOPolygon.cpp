@@ -21,6 +21,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/sysframe/XMLHelpers.h>
 #include <utils/iodevices/OutputDevice.h>
 #include <utils/common/FileHelpers.h>
 #include <utils/common/StringUtils.h>
@@ -149,7 +150,7 @@ SUMOPolygon::writeXML(OutputDevice& out, bool geo) const {
     if (getShapeImgFile() != Shape::DEFAULT_IMG_FILE) {
         out.writeAttr(SUMO_ATTR_IMGFILE, getShapeImgFile());
     }
-    out.writeParams(*this);
+    XMLHelpers::writeParams(out, *this);
     out.closeTag();
 }
 

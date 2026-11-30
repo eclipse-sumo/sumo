@@ -30,6 +30,8 @@
 #include <utils/gui/globjects/GUIGLObjectPopupMenu.h>
 #include <utils/xml/NamespaceIDs.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include "GNETAZ.h"
 
 // ===========================================================================
@@ -137,7 +139,7 @@ GNETAZ::writeAdditional(OutputDevice& device) const {
         sortedSourceSink.second->writeTAZSourceSink(device);
     }
     // write params
-    device.writeParams(*this);
+    XMLHelpers::writeParams(device, *this);
     // close TAZ tag
     device.closeTag();
 }
