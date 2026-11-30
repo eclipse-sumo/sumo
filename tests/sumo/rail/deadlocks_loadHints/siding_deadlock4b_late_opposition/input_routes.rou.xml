@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="train" length="50.00" vClass="rail" />
+    <vType id="longtrain" length="120.00" vClass="rail" />
+    <trip id="t0" type="longtrain" depart="5" from="c" to="g" departSpeed="max">
+        <stop lane="c_0" startPos="90" endPos="94.64" duration="100" />
+    </trip>
+    <trip id="t1" type="train" depart="40" from="-d2" to="-a" departSpeed="max">
+        <stop edge="-d2" duration="21" />
+    </trip>
+</routes>
