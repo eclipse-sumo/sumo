@@ -28,7 +28,9 @@ def probe(label, error):
             print(label + " deferred")
 
 
-probe("HTTP 503", HTTPError("https://example.invalid", 503, "unavailable", None, None))
+with HTTPError("https://example.invalid", 503, "unavailable", None, None) as unavailable:
+    probe("HTTP 503", unavailable)
 probe("URL 503", URLError("service returned HTTP 503"))
-probe("HTTP 401", HTTPError("https://example.invalid", 401, "unauthorized", None, None))
+with HTTPError("https://example.invalid", 401, "unauthorized", None, None) as unauthorized:
+    probe("HTTP 401", unauthorized)
 probe("DNS failure", URLError("name resolution failed"))
