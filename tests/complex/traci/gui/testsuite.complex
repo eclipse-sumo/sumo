@@ -9,3 +9,6 @@ polygon_dynamics_remove
 
 # Test for many screenshots
 b50
+
+# Tests tracking vehicles in microscopic and mesoscopic simulation
+vehicle_tracking
