@@ -2005,6 +2005,40 @@ MSLink::getLeaderInfo(const MSVehicle* ego, double dist, std::vector<const MSPer
         checkWalkingAreaFoe(ego, myWalkingAreaFoeExit, collectBlockers, result);
     }
 
+    if (MSGlobals::gSublane && ego != nullptr && !isShadowLink
+            && myLaneBefore == ego->getLane() && isExitLink() && myLane->isNormal()) {
+        // Vehicles on separate internal edges can overlap when they enter parallel outgoing lanes.
+        // Compare their positions at the exits, where both lanes share the same downstream edge.
+        const double egoLat = myLane->getCenterOnEdge() + ego->getLateralPositionOnLane() + getLateralShift();
+        const MSLink* entry = getCorrespondingEntryLink();
+        for (const MSLink* parallelEntry : {entry->getParallelLink(-1), entry->getParallelLink(1)}) {
+            if (parallelEntry == nullptr) {
+                continue;
+            }
+            const MSLink* parallelExit = parallelEntry->getCorrespondingExitLink();
+            const MSLane* foeLane = parallelExit->getLaneBefore();
+            if (!parallelExit->isExitLink() || &foeLane->getEdge() == &myLaneBefore->getEdge()) {
+                continue;
+            }
+            const MSLane* target = parallelExit->getLane();
+            for (auto it = foeLane->anyVehiclesBegin(); it != foeLane->anyVehiclesEnd(); ++it) {
+                MSVehicle* leader = const_cast<MSVehicle*>(*it);
+                if (leader->getLane() != foeLane) {
+                    continue;
+                }
+                const double leaderDist = foeLane->getLength() - leader->getPositionOnLane();
+                if (leaderDist > dist || (leaderDist == dist && leader->getID() >= ego->getID())) {
+                    continue;
+                }
+                const double leaderLat = target->getCenterOnEdge() + leader->getLateralPositionOnLane() + parallelExit->getLateralShift();
+                if (lateralOverlap(egoLat, ego->getVehicleType().getWidth(), leaderLat, leader->getVehicleType().getWidth())
+                        && !ignoreFoe(ego, leader)) {
+                    const double gap = dist - leaderDist - leader->getLength() - ego->getVehicleType().getMinGap() - extraGap;
+                    result.emplace_back(leader, gap, dist, LL_IN_THE_WAY);
+                }
+            }
+        }
+    }
     if (MSGlobals::gLateralResolution > 0 && ego != nullptr && !isShadowLink) {
         // check for foes on the same edge
         for (std::vector<MSLane*>::const_iterator it = mySublaneFoeLanes.begin(); it != mySublaneFoeLanes.end(); ++it) {
