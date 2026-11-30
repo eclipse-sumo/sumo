@@ -1,0 +1,14 @@
+Loading net
+function import_gtfs called at Mon, 30 Nov 2026 13:44:39 +0000
+Loading GTFS data "gtfs.zip"
+function import_gtfs finished after 0.075849 seconds
+function filter_gtfs called at Mon, 30 Nov 2026 13:44:39 +0000
+function filter_gtfs finished after 0.019906 seconds
+function import_osm called at Mon, 30 Nov 2026 13:44:39 +0000
+Import osm routes
+function import_osm finished after 0.055731 seconds
+function map_gtfs_osm called at Mon, 30 Nov 2026 13:44:39 +0000
+Map stops and routes
+function map_gtfs_osm finished after 0.058194 seconds
+Generates stops and routes output
+Not all given gtfs elements have been mapped, see gtfs_missing.xml for more information
