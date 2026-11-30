@@ -1352,9 +1352,35 @@ MSLCM_LC2013::_wantsChange(
     }
 #endif
 
+    const bool needsStrategic = changeToBest && bestLaneOffset == curr.bestLaneOffset
+                                && currentDistDisallows(usableDist, bestLaneOffset, laDist);
+    bool deferStrategic = false;
+    if (needsStrategic && (blocked & LCA_BLOCKED) != 0
+            && abs(bestLaneOffset) == 1 && !checkOpposite && !isOpposite()
+            && !myVehicle.getLane()->getEdge().isInternal() && !myVehicle.hasStops()
+            && curr.bestContinuations.size() == 2 && neigh.bestContinuations.size() > 2) {
+        const MSLane* after = curr.bestContinuations[1];
+        const MSLane* targetAfter = neigh.bestContinuations[1];
+        if (after != nullptr && targetAfter != nullptr && after->getParallelLane(laneOffset, false) == targetAfter) {
+            const SUMOVehicleClass vClass = myVehicle.getVClass();
+            const MSLink* entry = myVehicle.getLane()->getLinkTo(after);
+            const MSLink* targetEntry = neighLane.getLinkTo(targetAfter);
+            if (entry != nullptr && targetEntry != nullptr && entry->getTLLogic() != nullptr
+                    && entry->getTLLogic() == targetEntry->getTLLogic() && entry->getState() == targetEntry->getState()
+                    && (entry->haveGreen() || entry->haveYellow() || entry->haveRed())
+                    && targetAfter->allowsVehicleClass(vClass)
+                    && (right ? after->allowsChangingRight(vClass) : after->allowsChangingLeft(vClass))) {
+                // Keep both approaches usable when a merge can take place after the signal.
+                const double afterSpeed = after->getVehicleMaxSpeed(&myVehicle);
+                const double neededSpace = getCarFollowModel().brakeGap(afterSpeed) + 2 * myVehicle.getVehicleType().getLengthWithGap();
+                const double availableSpace = MIN2(after->getLength() * (1 - after->getBruttoOccupancy()),
+                                                   targetAfter->getLength() * (1 - targetAfter->getBruttoOccupancy()));
+                deferStrategic = availableSpace >= neededSpace;
+            }
+        }
+    }
     bool changeLeftToAvoidOvertakeRight = false;
-    if (changeToBest && bestLaneOffset == curr.bestLaneOffset
-            && currentDistDisallows(usableDist, bestLaneOffset, laDist)) {
+    if (needsStrategic && !deferStrategic) {
         /// @brief we urgently need to change lanes to follow our route
         ret = ret | lca | LCA_STRATEGIC | LCA_URGENT;
     } else {
