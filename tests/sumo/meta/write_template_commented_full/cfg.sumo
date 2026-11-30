@@ -1428,6 +1428,12 @@
         <!-- Synchronise the groups at every event that concerns two groups instead of once per step, which brings the results close to the serial simulation -->
         <meso-threads.event-sync value="false" type="BOOL"/>
 
+        <!-- Load the junction groups for parallel mesoscopic events from FILE (taz elements with the edges of each group) -->
+        <meso-threads.partition-file value="" type="FILE"/>
+
+        <!-- Write the junction groups for parallel mesoscopic events to FILE (taz elements with the edges of each group) -->
+        <meso-threads.partition-output value="" type="FILE"/>
+
         <!-- Length of an edge segment in mesoscopic simulation -->
         <meso-edgelength value="98" type="FLOAT"/>
 

@@ -1046,6 +1046,12 @@ Mesoscopic Options:
                                         that concerns two groups instead of once
                                         per step, which brings the results close
                                         to the serial simulation
+  --meso-threads.partition-file FILE   Load the junction groups for parallel
+                                        mesoscopic events from FILE (taz
+                                        elements with the edges of each group)
+  --meso-threads.partition-output FILE  Write the junction groups for parallel
+                                        mesoscopic events to FILE (taz elements
+                                        with the edges of each group)
   --meso-edgelength FLOAT              Length of an edge segment in mesoscopic
                                         simulation
   --meso-tauff TIME                    Factor for calculating the net free-free
