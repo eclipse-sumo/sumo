@@ -1469,6 +1469,9 @@ class VehicleDomain(VTypeDomain):
         If routeID is "", the vehicle will be inserted on a random network edge
         if route consists of two disconnected edges, the vehicle will be treated
         like a <trip> and use the fastest route between the two edges.
+        Use depart="immediate" to attempt insertion once at the current time.
+        It requires a resolved route and raises TraCIException if insertion fails.
+        A failed attempt does not leave the vehicle waiting for departure.
         """
         if depart is None:
             # legacy compatibility
