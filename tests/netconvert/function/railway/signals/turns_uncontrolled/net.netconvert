@@ -63,7 +63,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 
-    <connection from="T11_0" to="T14_0" fromLane="0" toLane="0" via=":B_1_0" tl="B" linkIndex="0" dir="s" state="O"/>
+    <connection from="T11_0" to="T14_0" fromLane="0" toLane="0" via=":B_1_0" tl="B" linkIndex="0" dir="s" state="o"/>
     <connection from="T14_0" to="T16_1" fromLane="0" toLane="0" speed="0.10" via=":C_0_0" dir="t" state="M"/>
     <connection from="T16_1" to="T14_0" fromLane="0" toLane="0" speed="0.10" via=":B_0_0" dir="t" state="M"/>
 
