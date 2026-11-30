@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-30T16:55:20.198670+00:00 by Eclipse SUMO dfrouter v1.28.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<dfrouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/dfrouterConfiguration.xsd">
+
+    <input>
+        <net-file value="input_tri.net.xml"/>
+        <detector-files value="input_tri.det.xml"/>
+        <measure-files value="input_tri_flows.txt"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <routes-output value="routes.rou.xml"/>
+        <emitters-output value="emitters.add.xml"/>
+    </output>
+
+    <processing>
+        <keep-longer-routes value="true"/>
+        <time-step value="90"/>
+    </processing>
+
+    <time>
+        <begin value="120"/>
+        <end value="391"/>
+    </time>
+
+</dfrouterConfiguration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <vType id="DEFAULT_VEHTYPE" speedFactor="1.43"/>
+    <routeDistribution id="MQ_beg">
+        <route refId="beg_to_end" probability="1.00"/>
+    </routeDistribution>
+    <vehicle id="MQ_beg.0" depart="390.00" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end"/>
+    <vehicle id="MQ_beg.1" depart="390.25" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end"/>
+    <vehicle id="MQ_beg.2" depart="390.50" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end"/>
+    <vehicle id="MQ_beg.3" depart="390.75" departLane="0" departPos="5.00" departSpeed="27.78" route="beg_to_end"/>
+</additional>

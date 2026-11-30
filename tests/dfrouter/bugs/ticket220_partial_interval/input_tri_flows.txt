@@ -1,0 +1,4 @@
+Detector;Time;qPKW;qLKW;vPKW;vLKW
+MQ_beg;6.5;4;0;100;0
+MQ_middle;6.5;4;0;100;0
+MQ_end;6.5;4;0;100;0
