@@ -3740,17 +3740,54 @@ NBNode::buildWalkingAreas(int cornerDetail, double joinMinDist) {
             }
         }
         // apply custom shapes
+        bool hasCustomGeometry = false;
         if (myWalkingAreaCustomShapes.size() > 0) {
             for (auto wacs : myWalkingAreaCustomShapes) {
                 // every edge in wasc.edges must be part of connected
                 if ((wacs.shape.size() != 0 || wacs.width != NBEdge::UNSPECIFIED_WIDTH) && includes(connected, wacs.edges)) {
                     if (wacs.shape.size() != 0) {
                         wa.shape = wacs.shape;
+                        hasCustomGeometry = true;
                     }
                     if (wacs.width != NBEdge::UNSPECIFIED_WIDTH) {
                         wa.width = wacs.width;
                     }
                     wa.hasCustomShape = true;
+                }
+            }
+        }
+        // Give the two connected sidewalks at a road end a walkable cap.
+        if (!hasCustomGeometry && !connectsCrossing && count == 2 && count < (int)normalizedLanes.size()
+                && myIncomingEdges.size() == 1 && myOutgoingEdges.size() == 1
+                && myIncomingEdges.front()->getFromNode() == myOutgoingEdges.front()->getToNode()
+                && wa.prevSidewalks.size() == 1 && wa.nextSidewalks.size() == 1
+                && normalizedLanes[startIdx].second.permissions == SVC_PEDESTRIAN
+                && normalizedLanes[lastIdx].second.permissions == SVC_PEDESTRIAN
+                && !wa.shape.empty()) {
+            const auto& laneShape = normalizedLanes[startIdx].second.shape;
+            if (laneShape.size() >= 2 && laneShape[0].distanceTo2D(laneShape[1]) > 0) {
+                Position outward(laneShape[0].x() - laneShape[1].x(), laneShape[0].y() - laneShape[1].y());
+                outward.norm2D();
+                const Position sideways(-outward.y(), outward.x());
+                const Position origin = wa.shape.front();
+                double nearest = 0;
+                double furthest = 0;
+                double leftmost = 0;
+                double rightmost = 0;
+                for (const Position& point : wa.shape) {
+                    const Position offset = point - origin;
+                    const double along = offset.dotProduct(outward);
+                    const double across = offset.dotProduct(sideways);
+                    nearest = MIN2(nearest, along);
+                    furthest = MAX2(furthest, along);
+                    leftmost = MIN2(leftmost, across);
+                    rightmost = MAX2(rightmost, across);
+                }
+                if (furthest - nearest < wa.width) {
+                    const Position nearLeft = origin + outward * nearest + sideways * leftmost;
+                    const Position nearRight = origin + outward * nearest + sideways * rightmost;
+                    const Position extension = outward * wa.width;
+                    wa.shape = PositionVector({nearLeft, nearRight, nearRight + extension, nearLeft + extension});
                 }
             }
         }
