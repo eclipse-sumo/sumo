@@ -29,7 +29,7 @@
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/StringTokenizer.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/foxtools/MFXImageHelper.h>
 #include <utils/foxtools/MFXLinkLabel.h>
 #include <utils/foxtools/MFXStaticToolTip.h>
