@@ -335,13 +335,25 @@ class SimulationManager:
         if (simulation := self._simulations.get(simulation_id, None)) is None:
             return None, f"simulation ID {simulation_id} unknown"
         try:
-            simulation.switch_agent_journey(agent_id, journey_id, stage_id)
-        except RuntimeError as e:
+            if jps.__version__ >= '2':
+                simulation.agent(agent_id).reroute(
+                    route=simulation.route(journey_id),
+                    first_target=simulation.target(stage_id),
+                )
+            else:
+                simulation.switch_agent_journey(agent_id, journey_id, stage_id)
+        except (KeyError, RuntimeError, ValueError, getattr(jps, "SimulationError", RuntimeError)) as e:
             return None, str(e)
         if (script := self._script(simulation_id)) is not None:
-            script.write(
-                f"simulation.switch_agent_journey(agent_{agent_id}, journey_{journey_id}, stage_{stage_id})"
-            )
+            if jps.__version__ >= '2':
+                script.write(
+                    f"agent_{agent_id}.reroute(route=simulation.route(journey_{journey_id}), "
+                    f"first_target=simulation.target(stage_{stage_id}))"
+                )
+            else:
+                script.write(
+                    f"simulation.switch_agent_journey(agent_{agent_id}, journey_{journey_id}, stage_{stage_id})"
+                )
         return {}, None
 
     def get_agents_in_region(self, simulation_id, region):
