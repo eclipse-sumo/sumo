@@ -1,2 +1,2 @@
 add_executable(testrouter LogitCalculatorTest.cpp)
-setTestProperties(testrouter)
+setTestProperties(testrouter utils_options)
