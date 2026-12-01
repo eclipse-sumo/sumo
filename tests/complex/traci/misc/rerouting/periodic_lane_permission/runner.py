@@ -29,11 +29,11 @@ subprocess.run([
     "--node-files", "input_nodes.nod.xml",
     "--edge-files", "input_edges.edg.xml",
     "--connection-files", "input_connections.con.xml",
-    "--no-internal-links", "--output-file", "net.net.xml",
+    "--no-internal-links", "--output-file", "generated.net.xml",
 ], check=True, stdout=subprocess.DEVNULL)
 traci.start([
     sumolib.checkBinary("sumo"),
-    "--net-file", "net.net.xml", "--route-files", "input_routes.rou.xml",
+    "--net-file", "generated.net.xml", "--route-files", "input_routes.rou.xml",
     "--routing-algorithm", "dijkstra", "--device.rerouting.probability", "1",
     "--device.rerouting.period", "1", "--device.rerouting.pre-period", "0",
     "--device.rerouting.adaptation-interval", "300",
