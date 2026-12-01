@@ -47,6 +47,7 @@
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/WrappingCommand.h>
 #include <utils/common/RGBColor.h>
+#include <utils/geom/GeomHelper.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/xml/SUMOXMLDefinitions.h>
 #include <utils/xml/XMLSubSys.h>
@@ -614,7 +615,16 @@ NLTriggerBuilder::parseAndAddLotEntry(const SUMOSAXAttributes& attrs) {
     double z = attrs.getOpt<double>(SUMO_ATTR_Z, "", ok, 0.);
     double width = attrs.getOpt<double>(SUMO_ATTR_WIDTH, "", ok, myParkingArea->getWidth());
     double length = attrs.getOpt<double>(SUMO_ATTR_LENGTH, "", ok, myParkingArea->getLength());
-    double angle = attrs.getOpt<double>(SUMO_ATTR_ANGLE, "", ok, myParkingArea->getAngle());
+    double angle = myParkingArea->getAngle();
+    if (attrs.hasAttribute(SUMO_ATTR_ANGLE)) {
+        angle = attrs.get<double>(SUMO_ATTR_ANGLE, "", ok);
+    } else {
+        const MSLane& lane = myParkingArea->getLane();
+        const double lanePos = (myParkingArea->getBeginLanePosition() + myParkingArea->getEndLanePosition()) / 2;
+        const double geometryPos = lane.interpolateLanePosToGeometryPos(lanePos);
+        // Lot rotation is measured counterclockwise from south.
+        angle = 90 + RAD2DEG(lane.getShape().rotationAtOffset(geometryPos)) - angle;
+    }
     double slope = attrs.getOpt<double>(SUMO_ATTR_SLOPE, "", ok, 0.);
     // add the lot entry
     addLotEntry(x, y, z, width, length, angle, slope);

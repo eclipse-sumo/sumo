@@ -74,8 +74,10 @@ The space element supports the following attributes:
 | z              | float          |             | 0                                                                        | The z-position in meters of the parking vehicle |
 | width          | float          |             | width value of the parent parking area                                   | The width of the parking space                  |
 | length         | float          |             | length value of the parent parking area                                  | The length of the parking space                 |
-| angle          | float (degree) |             | absolute angle of the parent parking area (lane angle + angle attribute) | Absolute angle of the parking space             |
+| angle          | float (degree) |             | orientation inherited from the parent area                               | Absolute angle of the parking space, measured counterclockwise from south |
 | slope          | float (degree) |             | 0                                                                        | Slope angle of the parking space                |
+
+A space without an explicit angle uses the lane direction at the center of the parking area and the relative angle of the parent area.
 
 !!! caution
     Please note that parking areas must be added to a config via the *--additional-files* parameter (see {{AdditionalFile}}).
