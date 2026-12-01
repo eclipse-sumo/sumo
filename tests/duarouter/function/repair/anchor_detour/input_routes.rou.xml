@@ -1,0 +1,20 @@
+<routes>
+    <vehicle id="gap" depart="0">
+        <route edges="start left2 left right right2 finish"/>
+    </vehicle>
+    <vehicle id="stop" depart="1">
+        <route edges="start left2 left right right2 finish"/>
+        <stop lane="right2_0" endPos="5" duration="10"/>
+    </vehicle>
+    <vehicle id="connected" depart="2">
+        <route edges="start left2 medium right2 finish"/>
+    </vehicle>
+    <vehicle id="absentStop" depart="3">
+        <route edges="start left2 left right right2 finish"/>
+        <stop lane="medium_0" endPos="5" duration="10"/>
+    </vehicle>
+    <vehicle id="jump" depart="4">
+        <route edges="start left2 medium right2 stranded"/>
+        <stop lane="start_0" endPos="5" duration="10" jump="1"/>
+    </vehicle>
+</routes>
