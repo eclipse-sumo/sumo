@@ -51,8 +51,6 @@ jobs:
 
     - name: Installing dependencies
       run: |
-        sudo apt-get update
-        sudo apt-get install libunwind-dev  # to work around https://bugs.launchpad.net/ubuntu/+source/google-glog/+bug/1991919
         touch jupedsim.marker
         # the script also builds and installs jupedsim (to /usr/local)
         sudo sumo/build_config/install_dependencies.sh
@@ -159,8 +157,6 @@ jobs:
 
     - name: Installing dependencies
       run: |
-        sudo apt-get update
-        sudo apt-get install libunwind-dev
         # jupedsim comes from the build artifact
         sudo SKIP_JUPEDSIM=1 sumo/build_config/install_dependencies.sh
         sudo apt-get install $(cat sumo/build_config/tools_req_deb.txt)
