@@ -838,12 +838,23 @@ MSEdge::validateDepartSpeed(SUMOVehicle& v) const {
 bool
 MSEdge::insertVehicle(SUMOVehicle& v, SUMOTime time, const bool checkOnly, const bool forceCheck) const {
     // when vaporizing, no vehicles are inserted, but checking needs to be successful to trigger removal
-    if (isVaporizing() || isTazConnector()
-            || v.getRouteValidity(true, checkOnly) != MSBaseVehicle::ROUTE_VALID) {
+    if (isVaporizing() || isTazConnector()) {
         return checkOnly;
     }
     const SUMOVehicleParameter& pars = v.getParameter();
-    if (!validateDepartSpeed(v)) {
+    const bool explicitSpeed = pars.departSpeedProcedure == DepartSpeedDefinition::GIVEN;
+    const bool useMeso = MSGlobals::gUseMesoSim;
+    const bool mesoBlocked = useMeso && !forceCheck && myLastFailedInsertionTime == time;
+    // A blocked segment needs no further insertion checks for a validated departure.
+    // Check the current route edge permissions because they can change during simulation.
+    if (mesoBlocked && !explicitSpeed && v.getRouteValidity(false) == MSBaseVehicle::ROUTE_VALID
+            && !v.getRoute().getEdges().empty() && !v.getEdge()->prohibits(&v)) {
+        return false;
+    }
+    if (v.getRouteValidity(true, checkOnly) != MSBaseVehicle::ROUTE_VALID) {
+        return checkOnly;
+    }
+    if (explicitSpeed && !validateDepartSpeed(v)) {
         if (MSGlobals::gCheckRoutes) {
             throw ProcessError(TLF("Departure speed for vehicle '%' is too high for the departure edge '%', time=%.",
                                    pars.id, getID(), time2string(time)));
@@ -852,8 +863,8 @@ MSEdge::insertVehicle(SUMOVehicle& v, SUMOTime time, const bool checkOnly, const
                            pars.id, getID(), time2string(time));
         }
     }
-    if (MSGlobals::gUseMesoSim) {
-        if (!forceCheck && myLastFailedInsertionTime == time) {
+    if (useMeso) {
+        if (mesoBlocked) {
             return false;
         }
         double pos = 0.0;
