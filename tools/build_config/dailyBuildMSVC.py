@@ -63,14 +63,20 @@ MSVC_DEFAULT = "msvc18"
 def repositoryUpdate(options):
     gitrev = ""
     cwd = os.getcwd()
-    for d in options.repositories.split(","):
-        os.chdir(os.path.join(options.rootDir, d))
-        status.log_subprocess(["git", "clean", "-f", "-x", "-d", "-q"])
-        status.log_subprocess(["git", "pull"])
-        status.log_subprocess(["git", "submodule", "update"])
-        if gitrev == "":
-            gitrev = sumolib.version.gitDescribe()
-    os.chdir(cwd)
+    try:
+        for d in options.repositories.split(","):
+            os.chdir(os.path.join(options.rootDir, d))
+            clean_result = status.log_subprocess(["git", "clean", "-f", "-x", "-d", "-q"])
+            if clean_result:
+                message = "Error: git clean failed in %s (exit code %s)." % (os.getcwd(), clean_result)
+                status.printLog(message)
+                raise RuntimeError(message)
+            status.log_subprocess(["git", "pull"])
+            status.log_subprocess(["git", "submodule", "update"])
+            if gitrev == "":
+                gitrev = sumolib.version.gitDescribe()
+    finally:
+        os.chdir(cwd)
     return gitrev
 
 
