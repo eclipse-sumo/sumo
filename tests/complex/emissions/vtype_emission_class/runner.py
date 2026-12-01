@@ -15,10 +15,13 @@
 # @author  Josh
 # @date    2026-11-26
 
+import os
 from pathlib import Path
 import subprocess
+import sys
 
-import sumolib
+sys.path.append(os.path.join(os.environ["SUMO_HOME"], "tools"))
+from sumolib import checkBinary  # noqa
 
 
 Path("cycle.csv").write_text("0;0\n1;5\n2;10\n3;10\n", encoding="utf-8")
@@ -26,7 +29,7 @@ Path("types.add.xml").write_text(
     '<additional><vType id="other" emissionClass="HBEFA4/default"/>'
     '<vType id="electric" emissionClass="Energy/unknown"/></additional>',
     encoding="utf-8")
-command = [sumolib.checkBinary("emissionsDrivingCycle"), "--timeline-file", "cycle.csv",
+command = [checkBinary("emissionsDrivingCycle"), "--timeline-file", "cycle.csv",
            "--compute-a", "--quiet", "--additional-files", "types.add.xml", "--vtype", "electric"]
 
 
