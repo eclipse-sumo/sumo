@@ -52,6 +52,8 @@ MSDispatch_Greedy::computeDispatch(SUMOTime now, const std::vector<MSDevice_Taxi
     SUMOAbstractRouter<MSEdge, SUMOVehicle>& router = getRouter();
     std::vector<Reservation*> reservations = getReservations();
     std::sort(reservations.begin(), reservations.end(), time_sorter());
+    const bool checkSharedReachability = myRoutingMode == 1 && router.getType() == "DijkstraRouter"
+                                         && !router.hasProhibitions() && !MSRoutingEngine::haveExtras();
     const bool deterministicRouting = gWeightsRandomFactor == 1.;
 #ifdef DEBUG_DISPATCH
     std::cout << SIMTIME << " computeDispatch fleet=" << fleet.size() << " available=" << available.size() << " reservations=" << toString(reservations) << "\n";
@@ -72,6 +74,7 @@ MSDispatch_Greedy::computeDispatch(SUMOTime now, const std::vector<MSDevice_Taxi
         bool tooEarly = false;
         bool unreachable = false;
         bool unreachableDest = false;
+        const SUMOVehicle* lastReachableVehicle = nullptr;
         const bool mayAbort = now - res->pickupTime > myKeepUnreachableResTime;
         for (auto* taxi : available) {
             if (remainingCapacity(taxi, res) < 0 || !taxi->compatibleLine(res)) {
@@ -82,7 +85,18 @@ MSDispatch_Greedy::computeDispatch(SUMOTime now, const std::vector<MSDevice_Taxi
             if (deterministicRouting && !mayAbort && travelTime >= closestTime) {
                 continue;
             }
-            const bool destConnected = isReachable(now, taxi, *res, router);
+            const SUMOVehicle& vehicle = taxi->getHolder();
+            // With the same edge permissions, a taxi can use any route that a slower taxi could reach.
+            const bool alreadyReachable = checkSharedReachability && lastReachableVehicle != nullptr
+                                          && vehicle.getVClass() == lastReachableVehicle->getVClass()
+                                          && vehicle.ignoreTransientPermissions() == lastReachableVehicle->ignoreTransientPermissions()
+                                          && vehicle.getMaxSpeed() >= lastReachableVehicle->getMaxSpeed()
+                                          && vehicle.getChosenSpeedFactor() >= lastReachableVehicle->getChosenSpeedFactor();
+            const bool destConnected = alreadyReachable || isReachable(now, taxi, *res, router);
+            if (checkSharedReachability && destConnected && !alreadyReachable
+                    && vehicle.getMaxSpeed() > 0 && vehicle.getChosenSpeedFactor() > 0) {
+                lastReachableVehicle = &vehicle;
+            }
 #ifdef DEBUG_TRAVELTIME
             if (DEBUG_COND2(res)) {
                 std::cout << SIMTIME << " taxi=" << taxi->getHolder().getID() << " person=" << toString(res->persons) << " traveltime=" << time2string(travelTime) << " reachable=" << destConnected << "\n";
