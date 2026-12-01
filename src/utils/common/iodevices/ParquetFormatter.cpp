@@ -232,8 +232,7 @@ ParquetFormatter::~ParquetFormatter() = default;
 
 bool
 ParquetFormatter::writeXMLHeader(std::ostream& into, const std::string& rootElement,
-                                 const std::map<SumoXMLAttr, std::string>& attrs, bool /* writeMetadata */,
-                                 bool /* includeConfig */) {
+                                 const std::map<SumoXMLAttr, std::string>& attrs, bool /* includeConfig */) {
     if (attrs.size() > 2) {
         myImpl->myHaveRootAttrs = true;
         openTag(into, rootElement);
