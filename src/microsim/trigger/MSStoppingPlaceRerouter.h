@@ -21,7 +21,11 @@
 /****************************************************************************/
 #pragma once
 #include <config.h>
+#include <array>
+#include <bitset>
+#include <initializer_list>
 #include <map>
+#include <utility>
 #include <functional>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/Named.h>
@@ -128,13 +132,32 @@ private:
 class MSStoppingPlaceRerouter {
 public:
     typedef std::map<std::string, double> StoppingPlaceParamMap_t;
-    typedef std::map<std::string, bool> StoppingPlaceParamSwitchMap_t;
-    typedef std::map<MSStoppingPlace*, StoppingPlaceParamMap_t, ComparatorIdLess> StoppingPlaceMap_t;
+protected:
+    // Match the order of the parameter names to preserve floating-point score sums.
+    enum Component {
+        ABS_FREE_SPACE,
+        CAPACITY,
+        CHARGING_TIME,
+        DISTANCE_FROM,
+        DISTANCE_TO,
+        PROBABILITY,
+        REL_FREE_SPACE,
+        TIME_FROM,
+        TIME_TO,
+        WAITING_TIME,
+        COMPONENT_COUNT,
+    };
+    using ComponentValues = std::array<double, COMPONENT_COUNT>;
+    using StoppingPlaceMap_t = std::map<MSStoppingPlace*, ComponentValues, ComparatorIdLess>;
+    static const std::array<std::string, COMPONENT_COUNT> COMPONENT_NAMES;
+
+public:
     typedef std::pair<MSStoppingPlace*, bool> StoppingPlaceVisible;
     typedef std::map<const MSEdge*, RouterProhibition> Prohibitions;
 
     ///@brief Constructor
-    MSStoppingPlaceRerouter(std::string paramPrefix = "", bool checkValidity = false, StoppingPlaceParamMap_t addEvalParams = {}, StoppingPlaceParamSwitchMap_t addInvertParams = {});
+    MSStoppingPlaceRerouter(std::string paramPrefix, bool checkValidity = false,
+                           std::initializer_list<std::pair<Component, double>> customWeights = {});
 
     // Destructor
     virtual ~MSStoppingPlaceRerouter() {}
@@ -178,7 +201,7 @@ public:
                                      SUMOAbstractRouter<MSEdge, SUMOVehicle>& router, StoppingPlaceMap_t& stoppingPlaces,
                                      std::map<MSStoppingPlace*, ConstMSEdgeVector>& newRoutes,
                                      std::map<MSStoppingPlace*, ConstMSEdgeVector>& stoppingPlaceApproaches,
-                                     StoppingPlaceParamMap_t& maxValues,
+                                     ComponentValues& maxValues,
                                      StoppingPlaceParamMap_t& addInput,
                                      const int insertStopIndex = 0,
                                      const bool keepCurrentStop = true);
@@ -200,14 +223,14 @@ public:
      */
     virtual bool evaluateCustomComponents(SUMOVehicle& veh, double brakeGap, bool newDestination,
                                           MSStoppingPlace* alternative, double occupancy, double prob,
-                                          SUMOAbstractRouter<MSEdge, SUMOVehicle>& router, StoppingPlaceParamMap_t& stoppingPlaceValues,
+                                          SUMOAbstractRouter<MSEdge, SUMOVehicle>& router, ComponentValues& stoppingPlaceValues,
                                           ConstMSEdgeVector& newRoute,
                                           ConstMSEdgeVector& stoppingPlaceApproach,
-                                          StoppingPlaceParamMap_t& maxValues,
+                                          ComponentValues& maxValues,
                                           StoppingPlaceParamMap_t& addInput);
 
     /// @brief Whether the stopping place should be discarded due to its results from the component evaluation (allows to check for min/max thresholds and other non-linear relations)
-    virtual bool validComponentValues(StoppingPlaceParamMap_t& stoppingPlaceValues);
+    virtual bool validComponentValues(ComponentValues& stoppingPlaceValues);
 
     /// @brief Whether the stopping place should be included in the search (can be used to add an additional filter)
     virtual bool useStoppingPlace(MSStoppingPlace* stoppingPlace);
@@ -243,7 +266,7 @@ public:
     virtual void setNumberStoppingPlaceReroutes(SUMOVehicle& veh, int value) = 0;
 
     /// @brief read target function weights for this vehicle
-    virtual StoppingPlaceParamMap_t collectWeights(SUMOVehicle& veh);
+    virtual ComponentValues collectWeights(SUMOVehicle& veh);
 
     /** @brief read the value of a stopping place search param, e.g. a component weight factor
      *
@@ -260,30 +283,7 @@ public:
      * @param[in] stoppingPlaceValues the target function component values of a vehicle
      * @param[in,out] maxValues stores the maximum values of the given stoppingPlaceValues and previously given maxValues
      */
-    static void updateMaxValues(StoppingPlaceParamMap_t& stoppingPlaceValues, StoppingPlaceParamMap_t& maxValues);
-
-    /** @brief compute the scalar target function value by means of a linear combination of all components/weights after normalising and optionally inverting the values
-     *
-     * @param[in] absValues the component values
-     * @param[in] maxValues max values for all components
-     * @param[in] weights weight factors for all components
-     * @param[in] norm which component should be normalised
-     * @param[in] invert which component should be inverted
-     * @return target function value for a single stopping place and vehicle
-     */
-    static double getTargetValue(const StoppingPlaceParamMap_t& absValues, const StoppingPlaceParamMap_t& maxValues, const StoppingPlaceParamMap_t& weights, const StoppingPlaceParamSwitchMap_t& norm, const StoppingPlaceParamSwitchMap_t& invert);
-
-protected:
-    /// @brief Ask the vehicle about the relevant rerouting parameters and initiate the maximum value data structure
-    void readEvaluationWeights(SUMOVehicle& veh, StoppingPlaceParamMap_t& stoppingPlaceParams, StoppingPlaceParamMap_t& stoppingPlaceDefaults, StoppingPlaceParamMap_t& maxValues) {
-        for (auto& it : stoppingPlaceParams) {
-            const double value = getWeight(veh, it.first, stoppingPlaceDefaults[it.first]);
-            it.second = value;
-            if (value > maxValues[it.first]) {
-                maxValues[it.first] = value;
-            }
-        }
-    }
+    static void updateMaxValues(const ComponentValues& stoppingPlaceValues, ComponentValues& maxValues);
 
     /// @brief Determine the rerouting origin edge (not necessarily the current edge of the vehicle!)
     const MSRouteIterator determineRerouteOrigin(SUMOVehicle& veh, int insertStopIndex) {
@@ -300,14 +300,14 @@ protected:
     }
 
 private:
+    double getTargetValue(const ComponentValues& values, const ComponentValues& maxValues, const ComponentValues& weights) const;
 
-    ///@brief Constructor
-    MSStoppingPlaceRerouter() = delete;
+    void copyScores(const ComponentValues& values, StoppingPlaceParamMap_t& scores) const;
+
+    std::bitset<COMPONENT_COUNT> myEnabledComponents;
+    const std::string myParamPrefix;
+    ComponentValues myDefaultWeights = {};
 
 protected:
-    const std::string myParamPrefix;
     bool myCheckValidity;
-    StoppingPlaceParamMap_t myEvalParams;
-    StoppingPlaceParamSwitchMap_t myNormParams;
-    StoppingPlaceParamSwitchMap_t myInvertParams;
 };

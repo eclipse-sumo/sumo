@@ -35,19 +35,25 @@
 //#define DEBUGCOND (true)
 
 
-///@brief Constructor
-MSStoppingPlaceRerouter::MSStoppingPlaceRerouter(std::string paramPrefix, bool checkValidity, StoppingPlaceParamMap_t addEvalParams, StoppingPlaceParamSwitchMap_t addInvertParams) :
+const std::array<std::string, MSStoppingPlaceRerouter::COMPONENT_COUNT> MSStoppingPlaceRerouter::COMPONENT_NAMES = {
+    "absfreespace", "capacity", "chargingTime", "distancefrom", "distanceto",
+    "probability", "relfreespace", "timefrom", "timeto", "waitingTime",
+};
+
+
+MSStoppingPlaceRerouter::MSStoppingPlaceRerouter(std::string paramPrefix, bool checkValidity,
+        std::initializer_list<std::pair<Component, double>> customWeights) :
     myParamPrefix(paramPrefix), myCheckValidity(checkValidity) {
-    myEvalParams = { {"probability", 0.}, {"capacity", 0.}, {"timefrom", 0.}, {"timeto", 0.}, {"distancefrom", 0.}, {"distanceto", 1.}, {"absfreespace", 0.}, {"relfreespace", 0.}, };
-    myInvertParams = { {"probability", false}, { "capacity", true }, { "timefrom", false }, { "timeto", false }, { "distancefrom", false }, { "distanceto", false }, { "absfreespace", true }, { "relfreespace", true } };
-    for (auto param : addEvalParams) {
-        myEvalParams[param.first] = param.second;
-        myInvertParams[param.first] = (addInvertParams.count(param.first) > 0) ? addInvertParams[param.first] : false;
-    }
-    for (auto param : myEvalParams) {
-        myNormParams.insert({param.first, param.first != "probability"});
+    myDefaultWeights[DISTANCE_TO] = 1.;
+    myEnabledComponents.set();
+    myEnabledComponents.reset(CHARGING_TIME);
+    myEnabledComponents.reset(WAITING_TIME);
+    for (const auto& item : customWeights) {
+        myEnabledComponents.set(item.first);
+        myDefaultWeights[item.first] = item.second;
     }
 }
+
 
 MSStoppingPlace*
 MSStoppingPlaceRerouter::rerouteStoppingPlace(MSStoppingPlace* destStoppingPlace, const std::vector<StoppingPlaceVisible>& stoppingPlaceCandidates, const std::vector<double>& probs, SUMOVehicle& veh, bool& newDestination, ConstMSEdgeVector& newRoute, StoppingPlaceParamMap_t& scores,
@@ -148,11 +154,8 @@ MSStoppingPlaceRerouter::rerouteStoppingPlace(MSStoppingPlace* destStoppingPlace
 #endif
         std::map<MSStoppingPlace*, ConstMSEdgeVector> newRoutes;
         std::map<MSStoppingPlace*, ConstMSEdgeVector> stopApproaches;
-        StoppingPlaceParamMap_t weights = collectWeights(veh); // add option to patch values for interdependent values
-        StoppingPlaceParamMap_t maxValues;
-        for (auto param : weights) {
-            maxValues[param.first] = 0.;
-        }
+        const ComponentValues weights = collectWeights(veh);
+        ComponentValues maxValues = {};
 
         // a map stores elegible stopping places
         StoppingPlaceMap_t stoppingPlaces;
@@ -293,7 +296,9 @@ MSStoppingPlaceRerouter::rerouteStoppingPlace(MSStoppingPlace* destStoppingPlace
 
 #ifdef DEBUG_STOPPINGPLACE
         if (DEBUGCOND) {
-            std::cout << "  maxValues=" << joinToString(maxValues, " ", ":") << "\n";
+            StoppingPlaceParamMap_t components;
+            copyScores(maxValues, components);
+            std::cout << "  maxValues=" << joinToString(components, " ", ":") << "\n";
         }
 #endif
 
@@ -302,9 +307,9 @@ MSStoppingPlaceRerouter::rerouteStoppingPlace(MSStoppingPlace* destStoppingPlace
 
         for (StoppingPlaceMap_t::iterator it = stoppingPlaces.begin(); it != stoppingPlaces.end(); ++it) {
             // get the parking values
-            StoppingPlaceParamMap_t stoppingPlaceValues = it->second;
+            ComponentValues stoppingPlaceValues = it->second;
 
-            if (weights["probability"] > 0. && maxValues["probability"] > 0.) {
+            if (weights[PROBABILITY] > 0. && maxValues[PROBABILITY] > 0.) {
                 // random search should not drive past a usable parking area
                 bool dominated = false;
                 double endPos = it->first->getEndLanePosition();
@@ -332,19 +337,19 @@ MSStoppingPlaceRerouter::rerouteStoppingPlace(MSStoppingPlace* destStoppingPlace
                 }
                 double prob = 0;
                 if (!dominated) {
-                    prob = RandHelper::rand(stoppingPlaceValues["probability"], veh.getRNG());
-                    stoppingPlaceValues["probability"] = 1.0 - prob / maxValues["probability"];
+                    prob = RandHelper::rand(stoppingPlaceValues[PROBABILITY], veh.getRNG());
+                    stoppingPlaceValues[PROBABILITY] = 1.0 - prob / maxValues[PROBABILITY];
                 } else {
                     // worst probability score
-                    stoppingPlaceValues["probability"] = 1.0;
+                    stoppingPlaceValues[PROBABILITY] = 1.0;
                 }
             } else {
                 // value takes no effect due to weight=0
-                stoppingPlaceValues["probability"] = 0;
+                stoppingPlaceValues[PROBABILITY] = 0;
             }
 
             // get the parking area cost
-            double stoppingPlaceCost = getTargetValue(stoppingPlaceValues, maxValues, weights, myNormParams, myInvertParams);
+            double stoppingPlaceCost = getTargetValue(stoppingPlaceValues, maxValues, weights);
             rememberStoppingPlaceScore(veh, it->first, toString(stoppingPlaceCost));
 
             // get the parking area with minimum cost
@@ -355,15 +360,15 @@ MSStoppingPlaceRerouter::rerouteStoppingPlace(MSStoppingPlace* destStoppingPlace
             }
 #ifdef DEBUG_STOPPINGPLACE
             if (DEBUGCOND) {
-                std::cout << "    altStoppingPlace=" << it->first->getID() << " score=" << stoppingPlaceCost << " vals=" << joinToString(stoppingPlaceValues, " ", ":") << "\n";
+                StoppingPlaceParamMap_t components;
+                copyScores(stoppingPlaceValues, components);
+                std::cout << "    altStoppingPlace=" << it->first->getID() << " score=" << stoppingPlaceCost << " vals=" << joinToString(components, " ", ":") << "\n";
             }
 #endif
         }
         // expose the scores of the best solution
         if (nearStoppingPlace != nullptr) {
-            for (auto component : stoppingPlaces[nearStoppingPlace]) {
-                scores[component.first] = component.second;
-            }
+            copyScores(stoppingPlaces[nearStoppingPlace], scores);
         }
         setNumberStoppingPlaceReroutes(veh, getNumberStoppingPlaceReroutes(veh) + 1);
     } else {
@@ -387,10 +392,9 @@ bool
 MSStoppingPlaceRerouter::evaluateDestination(SUMOVehicle& veh, double brakeGap, bool newDestination, MSStoppingPlace* alternative,
         double occupancy, double prob, SUMOAbstractRouter<MSEdge, SUMOVehicle>& router, StoppingPlaceMap_t& stoppingPlaces,
         std::map<MSStoppingPlace*, ConstMSEdgeVector>& newRoutes, std::map<MSStoppingPlace*, ConstMSEdgeVector>& stoppingPlaceApproaches,
-        StoppingPlaceParamMap_t& maxValues, StoppingPlaceParamMap_t& addInput, const int insertStopIndex, const bool keepCurrentStop) {
+        ComponentValues& maxValues, StoppingPlaceParamMap_t& addInput, const int insertStopIndex, const bool keepCurrentStop) {
 
-    // a map stores the stopping place values
-    StoppingPlaceParamMap_t stoppingPlaceValues;
+    ComponentValues stoppingPlaceValues = {};
     const SUMOTime now = SIMSTEP;
 
     const MSRoute& route = veh.getRoute();
@@ -446,14 +450,14 @@ MSStoppingPlaceRerouter::evaluateDestination(SUMOVehicle& veh, double brakeGap, 
             router.compute(stoppingPlaceEdge, targetPos, nextDestination, nextPos, &veh, now, edgesFromStop, true);
         }
         if (edgesFromStop.size() > 0 || newDestination) {
-            stoppingPlaceValues["probability"] = prob;
-            if (stoppingPlaceValues["probability"] > maxValues["probability"]) {
-                maxValues["probability"] = stoppingPlaceValues["probability"];
+            stoppingPlaceValues[PROBABILITY] = prob;
+            if (stoppingPlaceValues[PROBABILITY] > maxValues[PROBABILITY]) {
+                maxValues[PROBABILITY] = stoppingPlaceValues[PROBABILITY];
             }
-            stoppingPlaceValues["capacity"] = getStoppingPlaceCapacity(alternative);
-            stoppingPlaceValues["absfreespace"] = stoppingPlaceValues["capacity"] - occupancy;
+            stoppingPlaceValues[CAPACITY] = getStoppingPlaceCapacity(alternative);
+            stoppingPlaceValues[ABS_FREE_SPACE] = stoppingPlaceValues[CAPACITY] - occupancy;
             // if capacity = 0 then absfreespace and relfreespace are also 0
-            stoppingPlaceValues["relfreespace"] = stoppingPlaceValues["absfreespace"] / MAX2(1.0, stoppingPlaceValues["capacity"]);
+            stoppingPlaceValues[REL_FREE_SPACE] = stoppingPlaceValues[ABS_FREE_SPACE] / MAX2(1.0, stoppingPlaceValues[CAPACITY]);
             MSRoute routeToPark(route.getID() + "!to" + myParamPrefix + "#1", edgesToStop, false,
                                 &c == &RGBColor::DEFAULT_COLOR ? nullptr : new RGBColor(c), route.getStops());
 
@@ -462,15 +466,15 @@ MSStoppingPlaceRerouter::evaluateDestination(SUMOVehicle& veh, double brakeGap, 
             if (&alternative->getLane().getEdge() == veh.getEdge()) {
                 toPos = MAX2(veh.getPositionOnLane(), toPos);
             }
-            stoppingPlaceValues["distanceto"] = routeToPark.getDistanceBetween(veh.getPositionOnLane(), toPos,
+            stoppingPlaceValues[DISTANCE_TO] = routeToPark.getDistanceBetween(veh.getPositionOnLane(), toPos,
                                                 routeToPark.begin(), routeToPark.end() - 1, includeInternalLengths);
 
-            if (stoppingPlaceValues["distanceto"] == std::numeric_limits<double>::max()) {
+            if (stoppingPlaceValues[DISTANCE_TO] == std::numeric_limits<double>::max()) {
                 WRITE_WARNINGF(TL("Invalid distance computation for vehicle '%' to stopping place '%' at time=%."),
                                veh.getID(), alternative->getID(), time2string(now));
             }
             const double endPos = alternative->getLastFreePos(veh, veh.getPositionOnLane() + brakeGap);
-            const double distToEnd = stoppingPlaceValues["distanceto"] - toPos + endPos;
+            const double distToEnd = stoppingPlaceValues[DISTANCE_TO] - toPos + endPos;
 
             if (distToEnd < brakeGap) {
                 rememberStoppingPlaceScore(veh, alternative, "tooClose");
@@ -481,23 +485,23 @@ MSStoppingPlaceRerouter::evaluateDestination(SUMOVehicle& veh, double brakeGap, 
             const double correctionLastEdge = ((alternative->getLane().getLength() - alternative->getEndLanePosition()) / alternative->getLane().getVehicleMaxSpeed(&veh));
             const double correctionFirstEdge = veh.getPositionOnLane() / edgesToStop.front()->getVehicleMaxSpeed(&veh);
 
-            stoppingPlaceValues["timeto"] = router.recomputeCosts(edgesToStop, &veh, SIMSTEP) - correctionLastEdge - correctionFirstEdge;
+            stoppingPlaceValues[TIME_TO] = router.recomputeCosts(edgesToStop, &veh, SIMSTEP) - correctionLastEdge - correctionFirstEdge;
             ConstMSEdgeVector newEdges = edgesToStop;
             if (newDestination) {
-                stoppingPlaceValues["distancefrom"] = 0;
-                stoppingPlaceValues["timefrom"] = 0;
+                stoppingPlaceValues[DISTANCE_FROM] = 0;
+                stoppingPlaceValues[TIME_FROM] = 0;
             } else {
                 MSRoute routeFromPark(route.getID() + "!from" + myParamPrefix + "#1", edgesFromStop, false,
                                       &c == &RGBColor::DEFAULT_COLOR ? nullptr : new RGBColor(c), route.getStops());
                 // The distance from the new parking area to the end of the route
-                stoppingPlaceValues["distancefrom"] = routeFromPark.getDistanceBetween(alternative->getBeginLanePosition(), routeFromPark.getLastEdge()->getLength(),
+                stoppingPlaceValues[DISTANCE_FROM] = routeFromPark.getDistanceBetween(alternative->getBeginLanePosition(), routeFromPark.getLastEdge()->getLength(),
                                                       routeFromPark.begin(), routeFromPark.end() - 1, includeInternalLengths);
-                if (stoppingPlaceValues["distancefrom"] == std::numeric_limits<double>::max()) {
+                if (stoppingPlaceValues[DISTANCE_FROM] == std::numeric_limits<double>::max()) {
                     WRITE_WARNINGF(TL("Invalid distance computation for vehicle '%' from stopping place '%' at time=%."),
                                    veh.getID(), alternative->getID(), time2string(SIMSTEP));
                 }
                 // The time to reach this area
-                stoppingPlaceValues["timefrom"] = router.recomputeCosts(edgesFromStop, &veh, SIMSTEP) - (alternative->getEndLanePosition() / alternative->getLane().getSpeedLimit());
+                stoppingPlaceValues[TIME_FROM] = router.recomputeCosts(edgesFromStop, &veh, SIMSTEP) - (alternative->getEndLanePosition() / alternative->getLane().getSpeedLimit());
                 newEdges.insert(newEdges.end(), edgesFromStop.begin() + 1, edgesFromStop.end());
                 newEdges.insert(newEdges.end(), route.begin() + nextDestinationIndex + 1, route.end());
             }
@@ -528,14 +532,14 @@ MSStoppingPlaceRerouter::evaluateDestination(SUMOVehicle& veh, double brakeGap, 
 bool
 MSStoppingPlaceRerouter::evaluateCustomComponents(SUMOVehicle& /*veh*/, double /*brakeGap*/, bool /*newDestination*/,
         MSStoppingPlace* /*alternative*/, double /*occupancy*/, double /*prob*/, SUMOAbstractRouter<MSEdge, SUMOVehicle>& /*router*/,
-        StoppingPlaceParamMap_t& /*stoppingPlaceValues*/, ConstMSEdgeVector& /*newRoute*/, ConstMSEdgeVector& /*stoppingPlaceApproach*/,
-        StoppingPlaceParamMap_t& /*maxValues*/, StoppingPlaceParamMap_t& /*addInput*/) {
+        ComponentValues& /*stoppingPlaceValues*/, ConstMSEdgeVector& /*newRoute*/, ConstMSEdgeVector& /*stoppingPlaceApproach*/,
+        ComponentValues& /*maxValues*/, StoppingPlaceParamMap_t& /*addInput*/) {
     return true;
 }
 
 
 bool
-MSStoppingPlaceRerouter::validComponentValues(StoppingPlaceParamMap_t& /* stoppingPlaceValues */) {
+MSStoppingPlaceRerouter::validComponentValues(ComponentValues& /* stoppingPlaceValues */) {
     return true;
 }
 
@@ -552,15 +556,17 @@ MSStoppingPlaceRerouter::getRouter(SUMOVehicle& veh, const Prohibitions& prohibi
 }
 
 
-MSStoppingPlaceRerouter::StoppingPlaceParamMap_t
+MSStoppingPlaceRerouter::ComponentValues
 MSStoppingPlaceRerouter::collectWeights(SUMOVehicle& veh) {
-    MSStoppingPlaceRerouter::StoppingPlaceParamMap_t result;
-    myEvalParams["distanceto"] = getWeight(veh, "distance.weight", myEvalParams["distanceto"]);
-    for (auto evalParam : myEvalParams) {
-        result[evalParam.first] = getWeight(veh, evalParam.first + ".weight", evalParam.second);
+    ComponentValues weights = {};
+    myDefaultWeights[DISTANCE_TO] = getWeight(veh, "distance.weight", myDefaultWeights[DISTANCE_TO]);
+    for (int i = 0; i < COMPONENT_COUNT; ++i) {
+        if (myEnabledComponents.test(i)) {
+            weights[i] = getWeight(veh, COMPONENT_NAMES[i] + ".weight", myDefaultWeights[i]);
+        }
     }
-    result["probability"] = getWeight(veh, "probability.weight", 0.);
-    return result;
+    weights[PROBABILITY] = getWeight(veh, "probability.weight", 0.);
+    return weights;
 }
 
 
@@ -592,27 +598,37 @@ MSStoppingPlaceRerouter::getWeight(SUMOVehicle& veh, const std::string param, co
 
 
 void
-MSStoppingPlaceRerouter::updateMaxValues(StoppingPlaceParamMap_t& stoppingPlaceValues, StoppingPlaceParamMap_t& maxValues) {
-    for (auto it = maxValues.begin(); it != maxValues.end(); ++it) {
-        if (stoppingPlaceValues[it->first] > it->second) {
-            it->second = stoppingPlaceValues[it->first];
-        }
+MSStoppingPlaceRerouter::updateMaxValues(const ComponentValues& stoppingPlaceValues, ComponentValues& maxValues) {
+    for (int i = 0; i < COMPONENT_COUNT; ++i) {
+        maxValues[i] = std::max(maxValues[i], stoppingPlaceValues[i]);
     }
 }
 
 
 double
-MSStoppingPlaceRerouter::getTargetValue(const StoppingPlaceParamMap_t& absValues, const StoppingPlaceParamMap_t& maxValues, const StoppingPlaceParamMap_t& weights, const StoppingPlaceParamSwitchMap_t& norm, const StoppingPlaceParamSwitchMap_t& invert) {
+MSStoppingPlaceRerouter::getTargetValue(const ComponentValues& values, const ComponentValues& maxValues, const ComponentValues& weights) const {
     double cost = 0.;
-    for (StoppingPlaceParamMap_t::const_iterator sc = absValues.begin(); sc != absValues.end(); ++sc) {
-        double weight = weights.at(sc->first);
-        double val = sc->second;
-        if (norm.at(sc->first) && maxValues.at(sc->first) > 0.) {
-            val /= maxValues.at(sc->first);
+    for (int i = 0; i < COMPONENT_COUNT; ++i) {
+        if (myEnabledComponents.test(i)) {
+            double val = values[i];
+            if (i != PROBABILITY && maxValues[i] > 0.) {
+                val /= maxValues[i];
+            }
+            const bool invert = i == CAPACITY || i == ABS_FREE_SPACE || i == REL_FREE_SPACE;
+            cost += invert ? weights[i] * (1. - val) : weights[i] * val;
         }
-        cost += (invert.at(sc->first)) ? weight * (1. - val) : weight * val;
     }
     return cost;
+}
+
+
+void
+MSStoppingPlaceRerouter::copyScores(const ComponentValues& values, StoppingPlaceParamMap_t& scores) const {
+    for (int i = 0; i < COMPONENT_COUNT; ++i) {
+        if (myEnabledComponents.test(i)) {
+            scores[COMPONENT_NAMES[i]] = values[i];
+        }
+    }
 }
 
 

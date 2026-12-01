@@ -205,14 +205,14 @@ public:
      */
     bool evaluateCustomComponents(SUMOVehicle& veh, double brakeGap, bool newDestination,
                                   MSStoppingPlace* alternative, double occupancy, double prob,
-                                  SUMOAbstractRouter<MSEdge, SUMOVehicle>& router, StoppingPlaceParamMap_t& stoppingPlaceValues,
+                                  SUMOAbstractRouter<MSEdge, SUMOVehicle>& router, ComponentValues& stoppingPlaceValues,
                                   ConstMSEdgeVector& newRoute,
                                   ConstMSEdgeVector& stoppingPlaceApproach,
-                                  StoppingPlaceParamMap_t& maxValues,
+                                  ComponentValues& maxValues,
                                   StoppingPlaceParamMap_t& addInput) override;
 
     /// @brief Whether the stopping place should be discarded due to its results from the component evaluation
-    bool validComponentValues(StoppingPlaceParamMap_t& stoppingPlaceValues) override;
+    bool validComponentValues(ComponentValues& stoppingPlaceValues) override;
 
     /// @brief Whether the stopping place should be included in the search (can be used to add an additional filter)
     bool useStoppingPlace(MSStoppingPlace* stoppingPlace) override;
