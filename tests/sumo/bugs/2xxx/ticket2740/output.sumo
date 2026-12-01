@@ -6,10 +6,10 @@ Simulation ended at time: 560.00.
 Reason: All vehicles have left the simulation.
 Statistics (avg of 300):
  RouteLength: 1395.00
- Speed: 12.79
- Duration: 109.06
+ Speed: 12.80
+ Duration: 109.03
  WaitingTime: 0.01
- TimeLoss: 8.19
+ TimeLoss: 8.16
  DepartDelay: 223.85
 DijkstraRouter answered 558 queries and explored 2.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
