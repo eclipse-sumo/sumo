@@ -7,6 +7,7 @@ add_subdirectory(importio)
 add_subdirectory(iodevices)
 add_subdirectory(options)
 add_subdirectory(shapes)
+add_subdirectory(sysframe)
 add_subdirectory(router)
 add_subdirectory(traci)
 add_subdirectory(traction_wire)
@@ -19,7 +20,7 @@ if (FOX_FOUND)
 endif ()
 
 if (SUMO_UTILS)
-    set(utillibs utils_distribution utils_handlers utils_shapes utils_options utils_xml
+    set(utillibs utils_sysframe utils_distribution utils_handlers utils_shapes utils_options utils_xml
         utils_geom utils_common utils_importio utils_iodevices foreign_tcpip ${PROJ_LIBRARY})
     file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/empty_cmake_dummy.cpp "")
     set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/empty_cmake_dummy.cpp PROPERTIES GENERATED TRUE)

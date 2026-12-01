@@ -50,7 +50,7 @@ OutputDevice_File::OutputDevice_File(const std::string& fullName, const bool bin
         return;
 #endif
     }
-    const std::string& localName = XMLSubSys::transcodeToLocal(fullName);
+    const std::string& localName = StringUtils::transcodeLocal(fullName, true);
     std::ios_base::openmode mode = std::ios_base::out;
     if (binary) {
         mode |= std::ios_base::binary;

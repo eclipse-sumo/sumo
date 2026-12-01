@@ -91,6 +91,9 @@ set(microsim_STAT_SRCS
 )
 
 add_library(microsim STATIC ${microsim_STAT_SRCS})
-target_link_libraries(microsim foreign_routingkit)
+target_link_libraries(microsim PUBLIC foreign_routingkit mesosim microsim_cfmodels microsim_devices microsim_lcmodels
+                      microsim_output microsim_traffic_lights microsim_transportables microsim_trigger netload traciserver
+                      utils_common utils_distribution utils_emissions utils_geom utils_iodevices utils_options
+                      utils_shapes utils_sysframe utils_traction_wire utils_vehicle utils_xml)
 add_dependencies(microsim generate-version-h)
 set_property(TARGET microsim PROPERTY PROJECT_LABEL "z_microsim")
