@@ -45,6 +45,10 @@ else()
 endif()
 
 add_library(libtracicpp SHARED ${libtracistatic_STAT_SRCS})
+if (FMT_LIBRARY)
+    target_link_libraries(libtracistatic PRIVATE ${FMT_LIBRARY})
+    target_link_libraries(libtracicpp PRIVATE ${FMT_LIBRARY})
+endif ()
 set_target_properties(libtracicpp PROPERTIES FOLDER "libtraci" PREFIX ""
     OUTPUT_NAME libtracicpp${BINARY_SUFFIX}
     OUTPUT_NAME_DEBUG libtracicpp${BINARY_SUFFIX}D)
