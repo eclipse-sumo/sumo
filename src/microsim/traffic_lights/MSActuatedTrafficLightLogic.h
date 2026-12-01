@@ -26,6 +26,7 @@
 #include <vector>
 #include <bitset>
 #include <map>
+#include <unordered_map>
 #include <microsim/MSEventControl.h>
 #include <microsim/traffic_lights/MSTrafficLightLogic.h>
 #include <microsim/output/MSDetectorControl.h>
@@ -329,6 +330,9 @@ protected:
 
     /// @brief The loaded functions
     FunctionMap myFunctions;
+
+    /// @brief Tokens for expression text declared in this program.
+    std::unordered_map<std::string, std::vector<std::string> > myExpressionTokens;
 
     /// @brief The function call stack;
     mutable std::vector<std::map<std::string, double> > myStack;
