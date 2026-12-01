@@ -259,7 +259,10 @@ NIXMLConnectionsHandler::parseLaneBound(const SUMOSAXAttributes& attrs, NBEdge* 
             con.updateParameters(defaultCon.getParametersMap());
             myLastParameterised = &con;
             if (!tlID.empty()) {
-                from->setControllingTLInformation(NBConnection(from, fromLane, to, toLane, linkIndex, linkIndex2), tlID);
+                const NBConnection link(from, fromLane, to, toLane, linkIndex, linkIndex2);
+                if (from->setControllingTLInformation(link, tlID)) {
+                    mySignalLinks.emplace(from, fromLane, to, toLane);
+                }
             }
         }
     } catch (NumberFormatException&) {

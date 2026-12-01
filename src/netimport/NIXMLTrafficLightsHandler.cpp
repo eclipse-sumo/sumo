@@ -125,6 +125,45 @@ NIXMLTrafficLightsHandler::myEndElement(int element) {
 }
 
 
+void
+NIXMLTrafficLightsHandler::applyPlainSignalLinks(const std::set<NBConnection>& links) {
+    for (const NBConnection& link : links) {
+        NBEdge* from = link.getFrom();
+        const auto& connections = from->getConnections();
+        const auto con = std::find_if(connections.begin(), connections.end(),
+                                      NBEdge::connections_finder(link.getFromLane(), link.getTo(), link.getToLane()));
+        if (con == connections.end() || con->tlID.empty() || con->tlLinkIndex < 0
+                || myLegacySignalLinks.count(std::make_pair(con->tlID, link)) != 0) {
+            continue;
+        }
+        // A connection can move to another controller in a plain patch.
+        for (NBTrafficLightDefinition* controller : from->getToNode()->getControllingTLS()) {
+            if (controller->getID() != con->tlID) {
+                NBLoadedSUMOTLDef* previous = dynamic_cast<NBLoadedSUMOTLDef*>(controller);
+                if (previous != nullptr) {
+                    previous->removeConnection(link, false);
+                }
+            }
+        }
+        for (const auto& program : myTLLCont.getPrograms(con->tlID)) {
+            NBLoadedSUMOTLDef* loaded = dynamic_cast<NBLoadedSUMOTLDef*>(program.second);
+            if (loaded == nullptr) {
+                continue;
+            }
+            const auto& previous = loaded->getControlledLinks();
+            const auto old = std::find_if(previous.begin(), previous.end(), [&link](const NBConnection& current) {
+                return !(current < link) && !(link < current);
+            });
+            if (old != previous.end() && old->getTLIndex() == con->tlLinkIndex
+                    && old->getTLIndex2() == con->tlLinkIndex2) {
+                continue;
+            }
+            loaded->addConnection(from, con->toEdge, con->fromLane, con->toLane, con->tlLinkIndex, con->tlLinkIndex2, false);
+        }
+    }
+}
+
+
 NBLoadedSUMOTLDef*
 NIXMLTrafficLightsHandler::initTrafficLightLogic(const SUMOSAXAttributes& attrs, NBLoadedSUMOTLDef* currentTL) {
     if (currentTL) {
@@ -269,6 +308,7 @@ NIXMLTrafficLightsHandler::addTlConnection(const SUMOSAXAttributes& attrs) {
         // we are updating an existing tl-controlled connection
         tlIndex = c.tlLinkIndex;
     }
+    myLegacySignalLinks.emplace(tlID, NBConnection(from, fromLane, to, toLane));
     int tlIndex2 = attrs.getOpt<int>(SUMO_ATTR_TLLINKINDEX2, nullptr, ok, -1);
     if (tlIndex2 == -1) {
         // we are updating an existing tl-controlled connection or index2 is not used
@@ -313,6 +353,7 @@ NIXMLTrafficLightsHandler::removeTlConnection(const SUMOSAXAttributes& attrs) {
         int tlIndex = attrs.get<int>(SUMO_ATTR_TLLINKINDEX, nullptr, ok);
 
         NBConnection conn(from, fromLane, to, toLane, tlIndex);
+        myLegacySignalLinks.emplace(tlID, conn);
         // remove the connection from all definitions
         std::map<std::string, NBTrafficLightDefinition*>::const_iterator it;
         for (it = programs.begin(); it != programs.end(); it++) {

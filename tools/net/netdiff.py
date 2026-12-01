@@ -129,6 +129,8 @@ TAG_NODE = 'node'
 TAG_PARAM = 'param'
 TAG_LOCATION = 'location'
 
+TLS_LINK_ATTRIBUTES = frozenset(("tl", "linkIndex", "linkIndex2"))
+
 # see CAVEAT1
 IDATTRS = defaultdict(lambda: ('id',))
 IDATTRS[TAG_TLL] = ('id', 'programID')
@@ -343,13 +345,18 @@ class AttributeStore:
         if snames == dnames:
             values = tuple([self.diff(tag, n, s, d)
                             for n, s, d in zip(snames, svalues, dvalues)])
-            return snames, values, dchildren
+            names = snames
         else:
             sdict = defaultdict(lambda: None, zip(snames, svalues))
             ddict = defaultdict(lambda: None, zip(dnames, dvalues))
             names = tuple(set(snames + dnames))
             values = tuple([self.diff(tag, n, sdict[n], ddict[n]) for n in names])
-            return names, values, dchildren
+        if (self.type == TYPE_CONNECTIONS and tag == TAG_CONNECTION and 'linkIndex' in dnames
+                and any(n in TLS_LINK_ATTRIBUTES and v is not None for n, v in zip(names, values))):
+            # Netconvert reads the signal indices with the primary link index.
+            dest = dict(zip(dnames, dvalues))
+            values = tuple(dest.get(n) if n in TLS_LINK_ATTRIBUTES else v for n, v in zip(names, values))
+        return names, values, dchildren
 
     def diff(self, tag, name, sourceValue, destValue):
         if sourceValue == destValue:

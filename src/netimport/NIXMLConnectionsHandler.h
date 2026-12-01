@@ -22,6 +22,8 @@
 #pragma once
 #include <config.h>
 
+#include <set>
+
 #include <utils/xml/SUMOSAXHandler.h>
 #include <netbuild/NBConnection.h>
 
@@ -57,6 +59,11 @@ public:
 
     /// @brief Destructor
     ~NIXMLConnectionsHandler();
+
+    /// @brief Explicit plain connection links to apply to loaded signal programs
+    const std::set<NBConnection>& getSignalLinks() const {
+        return mySignalLinks;
+    }
 
 
 protected:
@@ -177,6 +184,9 @@ private:
 
     /// @brief last item the could receive parameters
     Parameterised* myLastParameterised;
+
+    /// @brief Connections with signal linkage to apply after reading signal programs
+    std::set<NBConnection> mySignalLinks;
 
 private:
     /// @brief invalidated copy constructor
