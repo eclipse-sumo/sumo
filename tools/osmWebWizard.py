@@ -36,6 +36,9 @@ from zipfile import ZipFile
 import base64
 import ssl
 import collections
+from concurrent.futures import ProcessPoolExecutor
+from contextlib import nullcontext
+from multiprocessing import get_context
 import gettext
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlsplit, parse_qs
@@ -141,6 +144,14 @@ def quoted_str(s):
         return '"' + s.replace('"', '\\"') + '"'
     else:
         return s
+
+
+def _generate_trips(options):
+    try:
+        randomTrips.main(randomTrips.get_options(options))
+    except ValueError:
+        return False
+    return True
 
 
 class Builder(object):
@@ -359,19 +370,17 @@ class Builder(object):
             # be used by sumo-gui
             randomTripsCalls = []
 
-            self.edges = sumolib.net.readNet(os.path.join(self.tmp, self.files["net"])).getEdges()
-
+            jobs = []
             seed = 42
             for vehicle in sorted(self.data["vehicles"].keys()):
                 options = self.data["vehicles"][vehicle]
-                self.report(self.TL("Processing %s") % self.TL(vehicleNames[vehicle]))
-
                 self.filename("route", ".%s.rou.xml" % vehicle)
                 self.filename("trips", ".%s.trips.xml" % vehicle)
 
                 try:
                     options = self.parseTripOpts(vehicle, options, self.data["publicTransport"])
                 except ZeroDivisionError:
+                    jobs.append((vehicle, None, None, None))
                     continue
 
                 if vehicle == "pedestrian" and self.data["publicTransport"]:
@@ -385,21 +394,31 @@ class Builder(object):
                 options += ["--seed", str(seed)]
                 seed += 1
 
-                try:
-                    randomTrips.main(randomTrips.get_options(options))
-                except ValueError:
-                    print("Could not generate %s traffic" % vehicle, file=sys.stderr)
-                    continue
+                jobs.append((vehicle, options, self.files["route"], self.files["trips"]))
 
-                randomTripsCalls.append(options)
+            # Use separate processes for randomTrips' global RNG. Spawn is safe from server threads.
+            trip_options = [options for _, options, _, _ in jobs if options is not None]
+            parallel = len(trip_options) > 1 and (os.cpu_count() or 1) > 1
+            pool_context = (ProcessPoolExecutor(max_workers=2, mp_context=get_context("spawn"))
+                            if parallel else nullcontext())
+            with pool_context as pool:
+                results = pool.map(_generate_trips, trip_options) if pool else map(_generate_trips, trip_options)
+                for vehicle, options, route, trips in jobs:
+                    self.report(self.TL("Processing %s") % self.TL(vehicleNames[vehicle]))
+                    if options is None:
+                        continue
+                    if not next(results):
+                        print("Could not generate %s traffic" % vehicle, file=sys.stderr)
+                        continue
 
-                # --validate is not called for pedestrians
-                if vehicle == "pedestrian":
-                    self.routenames.append(self.files["route"])
-                else:
-                    self.routenames.append(self.files["trips"])
-                    # clean up unused route file (was only used for validation)
-                    os.remove(self.files["route"])
+                    randomTripsCalls.append(options)
+                    # --validate is not called for pedestrians
+                    if vehicle == "pedestrian":
+                        self.routenames.append(route)
+                    else:
+                        self.routenames.append(trips)
+                        # clean up unused route file (was only used for validation)
+                        os.remove(route)
 
             # add generated PT flows to route list only if at least one pt mode was selected
             if hasPTFlows:
