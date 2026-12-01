@@ -620,6 +620,13 @@ protected:
     /// @brief Running number of the segment in the edge
     const int myIndex;
 
+private:
+    friend class MELoop;
+
+    /// @brief Position in the interpolation list while the segment is occupied
+    int myPositionUpdateIndex = -1;
+
+protected:
     /// @name Model constants that may be reset once via additional file
     /// @{
 

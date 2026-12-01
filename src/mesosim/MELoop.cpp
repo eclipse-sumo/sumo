@@ -47,9 +47,8 @@ long long int MELoop::LeaderEvent::myEventCounter(0);
 // method definitions
 // ===========================================================================
 MELoop::MELoop(const SUMOTime recheckInterval) : myFullRecheckInterval(recheckInterval), myLinkRecheckInterval(TIME2STEPS(1)) {
-    myInterpolateMesoPos = MSGlobals::gMesoInterpolatePos && (
-                               OptionsCont::getOptions().isSet("fcd-output") ||
-                               OptionsCont::getOptions().isSet("queue-output"));
+    const OptionsCont& oc = OptionsCont::getOptions();
+    myInterpolateMesoPos = MSGlobals::gMesoInterpolatePos && (oc.isSet("fcd-output") || oc.isSet("queue-output"));
 }
 
 MELoop::~MELoop() {
@@ -65,11 +64,15 @@ MELoop::~MELoop() {
 
 void
 MELoop::simulate(SUMOTime tMax) {
-    if (myInterpolateMesoPos) {
-        MSEdgeControl& ec = MSNet::getInstance()->getEdgeControl();
-        for (const MSEdge* const edge : ec.getEdges()) {
-            // needs to be called every stop because meso position one step t+1 depends on the position computed in step t
-            for (MESegment* segment = MSGlobals::gMesoNet->getSegmentForEdge(*edge);
+    // The next interpolated position depends on the one computed this step.
+    if (myTrackOccupiedSegments) {
+        for (const MESegment* segment : myOccupiedSegments) {
+            segment->updateMesoPositions();
+        }
+    } else if (myInterpolateMesoPos) {
+        const MSEdgeControl& ec = MSNet::getInstance()->getEdgeControl();
+        for (const MSEdge* edge : ec.getEdges()) {
+            for (MESegment* segment = getSegmentForEdge(*edge);
                     segment != nullptr; segment = segment->getNextSegment()) {
                 if (segment->getCarNumber() > 0) {
                     segment->updateMesoPositions();
@@ -396,7 +399,12 @@ MELoop::numSegmentsFor(const double length, const double sLength) {
 
 void
 MELoop::buildSegmentsFor(const MSEdge& e, const OptionsCont& oc) {
-    const MESegment::MesoEdgeType& edgeType = MSNet::getInstance()->getMesoType(e.getEdgeType());
+    MSNet* const net = MSNet::getInstance();
+    if (myEdges2FirstSegments.empty() && myInterpolateMesoPos) {
+        // The GUI can remove vehicles outside the simulation thread.
+        myTrackOccupiedSegments = !net->isGUINet();
+    }
+    const MESegment::MesoEdgeType& edgeType = net->getMesoType(e.getEdgeType());
     const double length = e.getLength();
     const int numSegments = numSegmentsFor(length, edgeType.edgeLength);
     const double slength = length / (double)numSegments;
@@ -420,6 +428,26 @@ MELoop::buildSegmentsFor(const MSEdge& e, const OptionsCont& oc) {
     for (MSLane* lane : e.getLanes()) {
         lane->updateMesoGUISegments();
     }
+}
+
+
+void
+MELoop::addOccupiedSegment(MESegment* segment) {
+    assert(segment->myPositionUpdateIndex == -1);
+    myOccupiedSegments.push_back(segment);
+    segment->myPositionUpdateIndex = (int)myOccupiedSegments.size() - 1;
+}
+
+
+void
+MELoop::removeOccupiedSegment(MESegment* segment) {
+    const int index = segment->myPositionUpdateIndex;
+    assert(index >= 0 && myOccupiedSegments[index] == segment);
+    MESegment* last = myOccupiedSegments.back();
+    myOccupiedSegments[index] = last;
+    last->myPositionUpdateIndex = index;
+    myOccupiedSegments.pop_back();
+    segment->myPositionUpdateIndex = -1;
 }
 
 
