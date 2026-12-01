@@ -246,6 +246,29 @@ PositionVector::operator[](int index) {
 }
 
 
+namespace {
+Position
+positionAtOffsetWithLength(const Position& p1, const Position& p2, double pos, double lateralOffset, double dist) {
+    if (pos < 0. || dist < pos) {
+        return Position::INVALID;
+    }
+    if (lateralOffset != 0) {
+        if (dist == 0.) {
+            return Position::INVALID;
+        }
+        const Position offset = PositionVector::sideOffset(p1, p2, -lateralOffset); // move in the same direction as Position::move2side
+        if (pos == 0.) {
+            return p1 + offset;
+        }
+        return p1 + (p2 - p1) * (pos / dist) + offset;
+    }
+    if (pos == 0.) {
+        return p1;
+    }
+    return p1 + (p2 - p1) * (pos / dist);
+}
+}
+
 Position
 PositionVector::positionAtOffset(double pos, double lateralOffset) const {
     if (size() == 0) {
@@ -256,17 +279,18 @@ PositionVector::positionAtOffset(double pos, double lateralOffset) const {
     }
     const_iterator i = begin();
     double seenLength = 0;
+    double nextLength;
     do {
-        const double nextLength = (*i).distanceTo(*(i + 1));
+        nextLength = i->distanceTo(*(i + 1));
         if (seenLength + nextLength > pos) {
-            return positionAtOffset(*i, *(i + 1), pos - seenLength, lateralOffset);
+            return positionAtOffsetWithLength(*i, *(i + 1), pos - seenLength, lateralOffset, nextLength);
         }
         seenLength += nextLength;
     } while (++i != end() - 1);
-    if (lateralOffset == 0 || size() < 2) {
+    if (lateralOffset == 0) {
         return back();
     } else {
-        return positionAtOffset(*(end() - 2), *(end() - 1), (*(end() - 2)).distanceTo(*(end() - 1)), lateralOffset);
+        return positionAtOffsetWithLength(*(end() - 2), back(), nextLength, lateralOffset, nextLength);
     }
 }
 
@@ -371,24 +395,7 @@ PositionVector::slopeDegreeAtOffset(double pos) const {
 
 Position
 PositionVector::positionAtOffset(const Position& p1, const Position& p2, double pos, double lateralOffset) {
-    const double dist = p1.distanceTo(p2);
-    if (pos < 0. || dist < pos) {
-        return Position::INVALID;
-    }
-    if (lateralOffset != 0) {
-        if (dist == 0.) {
-            return Position::INVALID;
-        }
-        const Position offset = sideOffset(p1, p2, -lateralOffset); // move in the same direction as Position::move2side
-        if (pos == 0.) {
-            return p1 + offset;
-        }
-        return p1 + (p2 - p1) * (pos / dist) + offset;
-    }
-    if (pos == 0.) {
-        return p1;
-    }
-    return p1 + (p2 - p1) * (pos / dist);
+    return positionAtOffsetWithLength(p1, p2, pos, lateralOffset, p1.distanceTo(p2));
 }
 
 
