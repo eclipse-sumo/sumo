@@ -2920,15 +2920,14 @@ MSLane::addIncomingLane(MSLane* lane, MSLink* viaLink) {
 void
 MSLane::addApproachingLane(MSLane* lane, bool warnMultiCon) {
     MSEdge* approachingEdge = &lane->getEdge();
-    if (myApproachingLanes.find(approachingEdge) == myApproachingLanes.end()) {
-        myApproachingLanes[approachingEdge] = std::vector<MSLane*>();
-    } else if (!approachingEdge->isInternal() && warnMultiCon) {
+    const auto entry = myApproachingLanes.try_emplace(approachingEdge);
+    if (!entry.second && !approachingEdge->isInternal() && warnMultiCon) {
         // whenever a normal edge connects twice, there is a corresponding
         // internal edge which connects twice, one warning is sufficient
         WRITE_WARNINGF(TL("Lane '%' is approached multiple times from edge '%'. This may cause collisions."),
                        getID(), approachingEdge->getID());
     }
-    myApproachingLanes[approachingEdge].push_back(lane);
+    entry.first->second.push_back(lane);
 }
 
 
