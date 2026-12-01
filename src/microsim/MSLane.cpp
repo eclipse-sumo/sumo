@@ -170,7 +170,14 @@ MSLane::StoringVisitor::add(const MSLane* const l) const {
 
 MSLane::AnyVehicleIterator&
 MSLane::AnyVehicleIterator::operator++() {
-    if (nextIsMyVehicles()) {
+    advance(nextIsMyVehicles());
+    return *this;
+}
+
+
+void
+MSLane::AnyVehicleIterator::advance(const bool useOwnVehicles) {
+    if (useOwnVehicles) {
         if (myI1 != myI1End) {
             myI1 += myDirection;
         } else if (myI3 != myI3End) {
@@ -181,13 +188,27 @@ MSLane::AnyVehicleIterator::operator++() {
         myI2 += myDirection;
     }
     //if (DEBUG_COND2(myLane)) std::cout << SIMTIME << "          AnyVehicleIterator::operator++ lane=" << myLane->getID() << " myI1=" << myI1 << " myI2=" << myI2 << "\n";
-    return *this;
 }
 
 
 const MSVehicle*
 MSLane::AnyVehicleIterator::operator*() {
-    if (nextIsMyVehicles()) {
+    return getVehicle(nextIsMyVehicles());
+}
+
+
+const MSVehicle*
+MSLane::AnyVehicleIterator::getAndAdvance() {
+    const bool useOwnVehicles = nextIsMyVehicles();
+    const MSVehicle* vehicle = getVehicle(useOwnVehicles);
+    advance(useOwnVehicles);
+    return vehicle;
+}
+
+
+const MSVehicle*
+MSLane::AnyVehicleIterator::getVehicle(const bool useOwnVehicles) const {
+    if (useOwnVehicles) {
         if (myI1 != myI1End) {
             return myLane->myVehicles[myI1];
         } else if (myI3 != myI3End) {
@@ -3896,8 +3917,9 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
 #endif
     }
     /// XXX iterate in reverse and abort when there are no more freeSublanes
-    for (AnyVehicleIterator last = anyVehiclesBegin(); last != anyVehiclesEnd(); ++last) {
-        const MSVehicle* veh = *last;
+    const auto end = anyVehiclesEnd();
+    for (auto vehicles = anyVehiclesBegin(); vehicles != end;) {
+        const MSVehicle* veh = vehicles.getAndAdvance();
 #ifdef DEBUG_CONTEXT
         if (DEBUG_COND2(ego)) {
             std::cout << "  veh=" << veh->getID() << " lane=" << veh->getLane()->getID() << " pos=" << veh->getPositionOnLane(this) << "\n";
