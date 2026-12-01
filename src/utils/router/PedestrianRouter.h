@@ -94,9 +94,12 @@ public:
         _IntermodalTrip trip(from, to, departPos, arrivalPos, speed, msTime, onlyNode, pars);
         std::vector<const _IntermodalEdge*> intoPed;
         const bool silent = allEdges; // no warning is needed when called from MSPModel_Striping
-        const bool success = myInternalRouter->compute(myPedNet->getDepartConnector(from),
-                             myPedNet->getArrivalConnector(to),
-                             &trip, msTime, intoPed, silent);
+        const _IntermodalEdge* iFrom = myPedNet->getDepartConnector(from);
+        const _IntermodalEdge* iTo = myPedNet->getArrivalConnector(to);
+        if (gWeightsRandomFactor <= 1 && !this->myBulkMode && !this->myAutoBulkMode) {
+            trip.pruneArrivalConnectors(iFrom->getNumericalID(), iTo->getNumericalID());
+        }
+        const bool success = myInternalRouter->compute(iFrom, iTo, &trip, msTime, intoPed, silent);
         double time = 0.;
         if (success) {
             for (const _IntermodalEdge* pedEdge : intoPed) {
