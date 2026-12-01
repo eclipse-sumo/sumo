@@ -31,7 +31,7 @@
 #include <sstream>
 #include <tuple>
 #include <unordered_map>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/RandHelper.h>
 #include <utils/common/StringTokenizer.h>
 #ifdef HAVE_FOX

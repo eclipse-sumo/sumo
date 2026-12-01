@@ -324,8 +324,8 @@ GNETagPropertiesDatabase::getHierarchyDepth() const {
 void
 GNETagPropertiesDatabase::writeAttributeHelp() const {
     const std::string opt = "attribute-help-output";
-    OutputDevice::createDeviceByOption(opt);
-    OutputDevice& dev = OutputDevice::getDeviceByOption(opt);
+    OptionsCont::createDeviceByOption(opt);
+    OutputDevice& dev = OptionsCont::getDeviceByOption(opt);
     dev << "# Netedit attribute help\n";
     for (const auto& tagProperty : myTagProperties) {
         if (tagProperty.second->getAttributeProperties().begin() == tagProperty.second->getAttributeProperties().end()) {
@@ -1314,13 +1314,6 @@ GNETagPropertiesDatabase::fillAdditionalElements() {
                                    GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
                                    TL("Total power in W"),
                                    "0");
-
-        auto chargingStrategy = new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_CHARGINGSTRATEGY,
-                GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::DISCRETE | GNEAttributeProperties::Property::DEFAULTVALUE,
-                GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
-                TL("Strategy for distributing total power among charging vehicles"),
-                SUMOXMLDefinitions::ChargingStationStrategies.getString(ChargingStationStrategy::PROPORTIONAL));
-        chargingStrategy->setDiscreteValues(SUMOXMLDefinitions::ChargingStationStrategies.getStrings());
 
         auto efficiency = new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_EFFICIENCY,
                 GNEAttributeProperties::Property::FLOAT | GNEAttributeProperties::Property::RANGE | GNEAttributeProperties::Property::DEFAULTVALUE,
