@@ -136,20 +136,26 @@ MSInsertionControl::emitVehicles(SUMOTime time) {
     //  for this, we have two lists; one contains previously refused emits, the second
     //  will be used to append those vehicles that will not be able to depart in this
     //  time step
-    MSVehicleContainer::VehicleVector refusedEmits;
+    myRefusedEmits.clear();
 
     // go through the list of previously refused vehicles, first
     MSNet::getInstance()->lockPendingEmits();
-    MSVehicleContainer::VehicleVector::const_iterator veh;
-    for (veh = myPendingEmits.begin(); veh != myPendingEmits.end(); veh++) {
-        if (havePreChecked && (myEmitCandidates.count(*veh) == 0)) {
-            refusedEmits.push_back(*veh);
-        } else {
-            numEmitted += tryInsert(time, *veh, refusedEmits);
+    if (havePreChecked) {
+        for (SUMOVehicle* veh : myPendingEmits) {
+            if (myEmitCandidates.count(veh) == 0) {
+                myRefusedEmits.push_back(veh);
+            } else {
+                numEmitted += tryInsert(time, veh, myRefusedEmits);
+            }
+        }
+    } else {
+        for (SUMOVehicle* veh : myPendingEmits) {
+            numEmitted += tryInsert(time, veh, myRefusedEmits);
         }
     }
     myEmitCandidates.clear();
-    myPendingEmits = refusedEmits;
+    myPendingEmits.swap(myRefusedEmits);
+    myRefusedEmits.clear();
     MSNet::getInstance()->unlockPendingEmits();
     return numEmitted;
 }
