@@ -22,6 +22,7 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <mutex>
 #include <utils/common/StdDefs.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/MSEdge.h>
@@ -538,6 +539,9 @@ MESegment::resetCachedSpeeds() {
 
 void
 MESegment::updateMesoPositions() const {
+#ifdef HAVE_FOX
+    const std::lock_guard<const MSEdge> lock(myEdge);
+#endif
     if (myMesoPositionUpdateTime == SIMSTEP) {
         return;
     }
@@ -551,7 +555,7 @@ MESegment::updateMesoPositions() const {
                                 ? std::round(getCapacity() / segLength) : 1.;
     const double now = SIMTIME;
     for (int qIdx = 0; qIdx < numQueues(); ++qIdx) {
-        const std::vector<MEVehicle*> queue = getQueue(qIdx);
+        const std::vector<MEVehicle*>& queue = getQueue(qIdx);
         const int queueSize = (int)queue.size();
         SUMOTime earliestExitTime = getQueueBlockTime(qIdx);
         int overlap = 0;
@@ -1025,6 +1029,9 @@ MESegment::saveState(OutputDevice& out) const {
 
 void
 MESegment::clearState() {
+#ifdef HAVE_FOX
+    const std::lock_guard<const MSEdge> lock(myEdge);
+#endif
     invalidateMesoPositions();
     for (Queue& q : myQueues) {
         for (MEVehicle* veh : q.getModifiableVehicles()) {
@@ -1036,6 +1043,9 @@ MESegment::clearState() {
 
 void
 MESegment::loadState(const std::vector<SUMOVehicle*>& vehs, const SUMOTime blockTime, const SUMOTime entryBlockTime, const int queIdx) {
+#ifdef HAVE_FOX
+    const std::lock_guard<const MSEdge> lock(myEdge);
+#endif
     invalidateMesoPositions();
     Queue& q = myQueues[queIdx];
     for (SUMOVehicle* veh : vehs) {
