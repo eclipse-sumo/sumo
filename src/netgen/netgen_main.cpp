@@ -49,7 +49,7 @@
 #include <utils/distribution/RandomDistributor.h>
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/xml/XMLSubSys.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 
 
 // ===========================================================================
