@@ -131,6 +131,8 @@ crossings_no_barrier
 
 # read highway=busway
 busway
+busway_lanes
+turning_restrictions_prefix
 bugs
 
 join_separate

@@ -41,7 +41,7 @@
 #include <utils/common/StringUtils.h>
 #include <utils/common/IDSupplier.h>
 #include <utils/xml/SUMOXMLDefinitions.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/iodevices/OutputDevice.h>
 #include "NBHelpers.h"
 #include "NBAlgorithms.h"

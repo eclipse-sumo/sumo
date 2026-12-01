@@ -21,16 +21,18 @@
 // Exporter writing networks using the SUMO format
 /****************************************************************************/
 #include <config.h>
+
 #include <cmath>
 #include <algorithm>
 #include <utils/options/OptionsCont.h>
 #include <utils/iodevices/OutputDevice.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/common/ToString.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/SUMOVehicleClass.h>
 #include <utils/geom/GeomConvHelper.h>
+#include <utils/sysframe/XMLHelpers.h>
 #include <netbuild/NBEdge.h>
 #include <netbuild/NBEdgeCont.h>
 #include <netbuild/NBNode.h>
@@ -534,7 +536,7 @@ NWWriter_SUMO::writeEdge(OutputDevice& into, const NBEdge& e, bool noNames, Lane
                   length, i, l.oppositeID, l.type, l.accelRamp, l.customShape.size() > 0);
     }
     // close the edge
-    e.writeParams(into);
+    XMLHelpers::writeParams(into, e);
     into.closeTag();
 }
 
@@ -557,9 +559,9 @@ NWWriter_SUMO::writeLane(OutputDevice& into, const std::string& lID,
     into.writeAttr(SUMO_ATTR_INDEX, index);
     // write the list of allowed/disallowed vehicle classes
     if (permissions != SVC_UNSPECIFIED) {
-        writePermissions(into, permissions);
+        XMLHelpers::writePermissions(into, permissions);
     }
-    writePreferences(into, preferred);
+    XMLHelpers::writePreferences(into, preferred);
     // some further information
     into.writeAttr(SUMO_ATTR_SPEED, MAX2(0.0, speed));
     if (friction != NBEdge::UNSPECIFIED_FRICTION) {
@@ -608,7 +610,7 @@ NWWriter_SUMO::writeLane(OutputDevice& into, const std::string& lID,
     }
 
     if (params != nullptr) {
-        params->writeParams(into);
+        XMLHelpers::writeParams(into, *params);
     }
 
     into.closeTag();
@@ -689,7 +691,7 @@ NWWriter_SUMO::writeJunction(OutputDevice& into, const NBNode& n) {
         // write right-of-way logics
         n.writeLogic(into);
     }
-    n.writeParams(into);
+    XMLHelpers::writeParams(into, n);
     into.closeTag();
 }
 
@@ -764,7 +766,7 @@ NWWriter_SUMO::writeConnection(OutputDevice& into, const NBEdge& from, const NBE
         into.writeOptionalAttr(SUMO_ATTR_PASS, c.mayDefinitelyPass, !c.mayDefinitelyPass);
         into.writeOptionalAttr<bool>(SUMO_ATTR_KEEP_CLEAR, false, c.keepClear != KEEPCLEAR_FALSE);
         into.writeOptionalAttr(SUMO_ATTR_CONTPOS, c.contPos, c.contPos == NBEdge::UNSPECIFIED_CONTPOS);
-        writePermissions(into, c.permissions);
+        XMLHelpers::writePermissions(into, c.permissions);
         const bool changeLeft = (c.changeLeft != SVC_UNSPECIFIED && c.changeLeft != SVCAll);
         into.writeOptionalAttr(SUMO_ATTR_CHANGE_LEFT, getLaneChangeClassNames(c.changeLeft), !changeLeft);
         const bool changeRight = (c.changeRight != SVC_UNSPECIFIED && c.changeRight != SVCAll);
@@ -815,7 +817,7 @@ NWWriter_SUMO::writeConnection(OutputDevice& into, const NBEdge& from, const NBE
     if (style == PLAIN_NAVTEQ) {
         NWWriter_DlrNavteq::writeConnectionAttrs(into, c);
     }
-    c.writeParams(into);
+    XMLHelpers::writeParams(into, c);
     into.closeTag();
 }
 
@@ -1064,7 +1066,7 @@ NWWriter_SUMO::writeTrafficLight(OutputDevice& into, const NBTrafficLightLogic* 
         into.closeTag();
     }
     // write params
-    logic->writeParams(into);
+    XMLHelpers::writeParams(into, *logic);
     into.closeTag();
 }
 

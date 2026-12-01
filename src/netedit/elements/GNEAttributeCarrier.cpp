@@ -921,7 +921,7 @@ bool
 GNEAttributeCarrier::isCommonAttributeValid(SumoXMLAttr key, const std::string& value) const {
     switch (key) {
         case GNE_ATTR_SAVEFILE:
-            if (SUMOXMLDefinitions::isValidFilename(value)) {
+            if (StringUtils::isValidFilename(value)) {
                 return myNet->getGNEApplicationWindow()->getFileBucketHandler()->checkFilename(this, value);
             } else {
                 return false;
