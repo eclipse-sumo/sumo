@@ -116,6 +116,7 @@
             <xsd:element name="persontrip.taxi.waiting-time" type="timeOptionType" minOccurs="0"/>
             <xsd:element name="persontrip.ride-public-line" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="railway.max-train-length" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="repair.max-anchor-detour-factor" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="max-traveltime" type="timeOptionType" minOccurs="0"/>
         </xsd:all>
     </xsd:complexType>

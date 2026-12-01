@@ -24,6 +24,7 @@
 #include <string>
 #include <iterator>
 #include <algorithm>
+#include <utility>
 #include <utils/common/StringUtils.h>
 #include <utils/common/ToString.h>
 #include <utils/common/Named.h>
@@ -44,6 +45,162 @@
 // ===========================================================================
 bool RORouteDef::myUsingJTRR(false);
 bool RORouteDef::mySkipNewRoutes(false);
+
+// ===========================================================================
+// helper functions
+// ===========================================================================
+namespace {
+
+bool
+connectRepairEdges(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
+                   const ROEdge* from, double fromPos, const ROEdge* to, double toPos,
+                   const ROVehicle& veh, SUMOTime begin, ConstROEdgeVector& result) {
+    if (fromPos >= 0 && toPos >= 0) {
+        return router.compute(from, fromPos, to, toPos, &veh, begin, result, true);
+    }
+    return router.compute(from, to, &veh, begin, result, true);
+}
+
+
+bool
+repairBetweenAnchors(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
+                     SUMOTime begin, const ROVehicle& veh, const ConstROEdgeVector& targets,
+                     size_t first, size_t last, const ROVehicle::Mandatory& from,
+                     const ROVehicle::Mandatory& to, double factor, ConstROEdgeVector& result) {
+    ConstROEdgeVector section{from.edge};
+    std::vector<size_t> inputEdgeIndices{0};
+    ConstROEdgeVector direct;
+    double limit = 0;
+    // A stop upstream of the previous stop on the same edge requires a loop.
+    const bool loop = from.edge == to.edge && from.pos >= 0 && to.pos >= 0 && from.pos > to.pos;
+    if (first == last && loop) {
+        if (from.isJump) {
+            result.push_back(to.edge);
+            return true;
+        }
+        if (!connectRepairEdges(router, from.edge, from.pos, to.edge, to.pos, veh, begin, direct)) {
+            return false;
+        }
+        result.insert(result.end(), direct.begin() + 1, direct.end());
+        return true;
+    }
+    for (size_t i = first + 1; i <= last; ++i) {
+        const ROEdge* const prev = section.back();
+        const ROEdge* const next = targets[i];
+        if (prev->isConnectedTo(*next, veh.getVClass())
+                && (!isRailway(veh.getVClass()) || prev->getBidiEdge() != next)) {
+            section.push_back(next);
+            inputEdgeIndices.push_back(section.size() - 1);
+            continue;
+        }
+        if (from.isJump) {
+            section.push_back(to.edge);
+            break;
+        }
+        if (direct.empty()) {
+            if (!connectRepairEdges(router, from.edge, from.pos, to.edge, to.pos, veh, begin, direct)) {
+                return false;
+            }
+            if (factor > 0) {
+                limit = factor * router.recomputeCosts(direct, &veh, begin);
+            }
+        }
+        if (factor == 0) {
+            section.swap(direct);
+            break;
+        }
+
+        size_t left = inputEdgeIndices.size() - 1;
+        size_t right = i;
+        while (left != 0 || right != last) {
+            ConstROEdgeVector connection;
+            if (connectRepairEdges(router,
+                                   section[inputEdgeIndices[left]], left == 0 ? from.pos : -1,
+                                   targets[right], right == last ? to.pos : -1,
+                                   veh, begin, connection)
+                    && router.recomputeCosts(connection, &veh, begin) <= limit) {
+                section.resize(inputEdgeIndices[left]);
+                section.insert(section.end(), connection.begin(), connection.end());
+                inputEdgeIndices.resize(left + 1);
+                inputEdgeIndices.push_back(section.size() - 1);
+                i = right;
+                break;
+            }
+            if (left > 0) {
+                --left;
+            }
+            if (right < last) {
+                ++right;
+            }
+        }
+        if (left == 0 && right == last) {
+            section.swap(direct);
+            break;
+        }
+    }
+    result.insert(result.end(), section.begin() + 1, section.end());
+    return true;
+}
+
+
+bool
+repairWithAnchorDetour(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
+                       SUMOTime begin, const ROVehicle& veh, ConstROEdgeVector targets,
+                       const std::vector<ROVehicle::Mandatory>& mandatory, double factor,
+                       ConstROEdgeVector& result, MsgHandler* mh) {
+    std::vector<size_t> anchors{0};
+    for (size_t i = 1; i + 1 < mandatory.size(); ++i) {
+        auto start = targets.begin() + anchors.back();
+        if (mandatory[i].edge == *start && mandatory[i].pos >= 0 && mandatory[i].pos < mandatory[i - 1].pos) {
+            ++start;
+        }
+        const auto found = std::find(start, targets.end(), mandatory[i].edge);
+        if (found == targets.end()) {
+            // A mandatory edge can be outside an explicit route. Connect the mandatory sequence in that case.
+            targets.clear();
+            anchors.clear();
+            for (const auto& anchor : mandatory) {
+                anchors.push_back(targets.size());
+                targets.push_back(anchor.edge);
+            }
+            break;
+        }
+        anchors.push_back(found - targets.begin());
+    }
+    if (anchors.size() < mandatory.size()) {
+        anchors.push_back(targets.size() - 1);
+    }
+
+    result.push_back(mandatory.front().edge);
+    for (size_t i = 1; i < mandatory.size(); ++i) {
+        if (!repairBetweenAnchors(router, begin, veh, targets, anchors[i - 1], anchors[i],
+                                  mandatory[i - 1], mandatory[i], factor, result)) {
+            mh->informf(TL("Mandatory edge '%' not reachable by vehicle '%'."), mandatory[i].edge->getID(), veh.getID());
+            return false;
+        }
+    }
+    return true;
+}
+
+bool
+checkStopConsistency(const ROVehicle& veh, const ConstROEdgeVector& edges, MsgHandler* mh) {
+    if (veh.getParameter().via.size() > 0 && veh.getParameter().stops.size() > 0) {
+        // check consistency of stops and vias
+        auto it = edges.begin();
+        const RONet* net = RONet::getInstance();
+        for (const auto& stop : veh.getParameter().stops) {
+            const ROEdge* e = net->getEdge(stop.edge);
+            it = std::find(it, edges.end(), e);
+            if (it == edges.end()) {
+                mh->informf(TL("Stop edge '%' is inconsistent with via edges for vehicle '%'."), e->getID(), veh.getID());
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+} // namespace
 
 // ===========================================================================
 // method definitions
@@ -233,6 +390,14 @@ RORouteDef::repairCurrentRoute(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
         if (mandatory.size() > oldEdges.size() && initialSize > 2) {
             WRITE_MESSAGEF(TL("There are stop edges which were not part of the original route for vehicle '%'."), veh.getID());
         }
+        const OptionsCont& oc = OptionsCont::getOptions();
+        const double anchorDetourFactor = !myMayBeDisconnected && !isTrip
+                                          && oc.exists("repair.max-anchor-detour-factor")
+                                          ? oc.getFloat("repair.max-anchor-detour-factor") : -1;
+        if (anchorDetourFactor >= 0) {
+            return repairWithAnchorDetour(router, begin, veh, std::move(oldEdges), mandatory, anchorDetourFactor, newEdges, mh)
+                   && checkStopConsistency(veh, newEdges, mh);
+        }
         ConstROEdgeVector targets;
         bool checkPositions = false;
         if (mandatory.size() >= oldEdges.size()) {
@@ -336,18 +501,7 @@ RORouteDef::repairCurrentRoute(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
                 lastMandatory = (int)newEdges.size() - 1;
             }
         }
-        if (veh.getParameter().via.size() > 0 && veh.getParameter().stops.size() > 0) {
-            // check consistency of stops and vias
-            auto it = newEdges.begin();
-            for (const auto& stop : veh.getParameter().stops) {
-                const ROEdge* e = net->getEdge(stop.edge);
-                it = std::find(it, newEdges.end(), e);
-                if (it == newEdges.end()) {
-                    mh->informf(TL("Stop edge '%' is inconsistent with via edges for vehicle '%'."), e->getID(), veh.getID());
-                    return false;
-                }
-            }
-        }
+        return checkStopConsistency(veh, newEdges, mh);
     }
     return true;
 }
