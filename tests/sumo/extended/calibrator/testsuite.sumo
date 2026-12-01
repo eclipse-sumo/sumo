@@ -17,6 +17,9 @@ simple_output
 # Also tests that removed vehicles do not count as arrivals
 simple_remove
 
+# A calibrator removal must decrement the running vehicle count.
+pending_removal
+
 # Tests whether calibrators can reduce vehicle speed to 0
 speed_0
 
