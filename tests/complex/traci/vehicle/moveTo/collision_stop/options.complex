@@ -1,0 +1,1 @@
+tests/complex/traci/vehicle/moveTo/collision_stop/runner.py "$TEXTTEST_HOME/sumo/sublane_model/1edge_2lanes/net.net.xml"
