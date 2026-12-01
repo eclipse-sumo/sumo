@@ -1071,16 +1071,21 @@ if (GIT_FOUND)
     set_property(TARGET dist PROPERTY FOLDER "CMake")
     set_property(TARGET dist PROPERTY EXCLUDE_FROM_DEFAULT_BUILD TRUE)
 
+    set(DISTCHECK_BUILD_DIR sumo-${PACKAGE_VERSION}/_cmake_build)
     add_custom_target(distcheck
         COMMAND rm -rf sumo-${PACKAGE_VERSION}
         COMMAND unzip -q sumo-src-${PACKAGE_VERSION}.zip
-        COMMAND cd sumo-${PACKAGE_VERSION} && mkdir _cmake_build _cmake_install && cd _cmake_build
-                && cmake -DCMAKE_INSTALL_PREFIX=../_cmake_install -DCHECK_OPTIONAL_LIBS=${CHECK_OPTIONAL_LIBS} .. || (echo "ERROR: the cmake configuration failed." && false)
-                && make -j8 || (echo "ERROR: the compilation failed." && false)
-                && make test || (echo "ERROR: the test suite failed." && false)
-                && make install || (echo "ERROR: the install target failed." && false)
+        COMMAND ${CMAKE_COMMAND} -E make_directory ${DISTCHECK_BUILD_DIR}
+        COMMAND ${CMAKE_COMMAND} -E chdir ${DISTCHECK_BUILD_DIR}
+                ${CMAKE_COMMAND} -DCMAKE_INSTALL_PREFIX=../_cmake_install -DCHECK_OPTIONAL_LIBS=${CHECK_OPTIONAL_LIBS} ..
+        COMMAND ${CMAKE_COMMAND} -E env CMAKE_BUILD_PARALLEL_LEVEL=8
+                ${CMAKE_COMMAND} --build ${DISTCHECK_BUILD_DIR} --config Release
+        COMMAND ${CMAKE_COMMAND} -E chdir ${DISTCHECK_BUILD_DIR}
+                ${CMAKE_CTEST_COMMAND} -C Release --output-on-failure
+        COMMAND ${CMAKE_COMMAND} --build ${DISTCHECK_BUILD_DIR} --config Release --target install
         COMMAND rm -rf sumo-${PACKAGE_VERSION}
-        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+        VERBATIM)
     add_dependencies(distcheck dist)
     set_property(TARGET distcheck PROPERTY FOLDER "CMake")
     set_property(TARGET distcheck PROPERTY EXCLUDE_FROM_DEFAULT_BUILD TRUE)
