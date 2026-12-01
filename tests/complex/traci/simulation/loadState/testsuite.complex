@@ -41,3 +41,6 @@ calibrator
 
 # test error messages on loading a simulation state
 errors
+
+# restore occupied mesoscopic queues repeatedly from a checkpoint
+meso_queue_reset
