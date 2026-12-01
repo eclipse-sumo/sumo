@@ -178,6 +178,8 @@ jobs:
           sumo/tests/runTests.sh -b ci -a netconvert.gdal.ci,polyconvert.gdal.ci
           exit 0
         fi
+        # FOX registers GUI settings on first use. Create the directories before parallel tests.
+        mkdir -p "$HOME/.foxrc/sumo-gui" "$HOME/.foxrc/netedit"
         case "${{ matrix.shard }}" in
           complex) APPS=complex ;;
           tools-traci) APPS=tools,traci ;;
