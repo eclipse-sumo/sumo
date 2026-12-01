@@ -1,0 +1,23 @@
+<routes>
+    <person id="forward" depart="0" departPos="20">
+        <personTrip from="a" to="b" arrivalPos="30"/>
+    </person>
+    <person id="backward" depart="0" departPos="30">
+        <personTrip from="b" to="a" arrivalPos="20"/>
+    </person>
+    <person id="same_forward" depart="0" departPos="20">
+        <personTrip from="a" to="a" arrivalPos="70"/>
+    </person>
+    <person id="same_backward" depart="0" departPos="70">
+        <personTrip from="a" to="a" arrivalPos="20"/>
+    </person>
+    <person id="same_zero" depart="0" departPos="20">
+        <personTrip from="a" to="a" arrivalPos="20"/>
+    </person>
+    <person id="same_near_zero" depart="0" departPos="20">
+        <personTrip from="a" to="a" arrivalPos="20.0000000000001"/>
+    </person>
+    <person id="explicit" depart="0" departPos="0">
+        <walk edges="a b" arrivalPos="100"/>
+    </person>
+</routes>

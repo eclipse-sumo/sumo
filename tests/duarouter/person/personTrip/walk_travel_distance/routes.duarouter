@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-01T04:09:15.913736+00:00 by Eclipse SUMO duarouter v1.28.0
+<duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
+
+    <input>
+        <net-file value="input_net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <output-file value="routes.rou.xml"/>
+        <route-length value="true"/>
+    </output>
+
+    <report>
+        <no-step-log value="true"/>
+    </report>
+
+</duarouterConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="forward" depart="0.00" departPos="20.00">
+        <walk edges="a b" routeLength="110.00" arrivalPos="30.00"/>
+    </person>
+    <person id="backward" depart="0.00" departPos="30.00">
+        <walk edges="b a" routeLength="110.00" arrivalPos="20.00"/>
+    </person>
+    <person id="same_forward" depart="0.00" departPos="20.00">
+        <walk edges="a" routeLength="50.00" arrivalPos="70.00"/>
+    </person>
+    <person id="same_backward" depart="0.00" departPos="70.00">
+        <walk edges="a" routeLength="50.00" arrivalPos="20.00"/>
+    </person>
+    <person id="same_zero" depart="0.00" departPos="20.00">
+        <walk edges="a" routeLength="0.00" arrivalPos="20.00"/>
+    </person>
+    <person id="same_near_zero" depart="0.00" departPos="20.00">
+        <walk edges="a" routeLength="0.00" arrivalPos="20.00"/>
+    </person>
+    <person id="explicit" depart="0.00" departPos="0.00">
+        <walk edges="a b" routeLength="200.00" arrivalPos="100.00"/>
+    </person>
+</routes>
