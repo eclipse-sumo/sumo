@@ -164,7 +164,7 @@ jobs:
     - name: Compressing test results
       if: failure()
       shell: bash
-      run: 7z a -bso0 -bsp0 -mx=1 texttesttmp-${{ matrix.os }}-${{ matrix.manylinux }}-${{ matrix.python_version }}-${{ matrix.shard }}.zip ~/.texttest/tmp
+      run: 7z a -bso0 -bsp0 -mx=1 -ssw texttesttmp-${{ matrix.os }}-${{ matrix.manylinux }}-${{ matrix.python_version }}-${{ matrix.shard }}.zip ~/.texttest/tmp
 
     - name: Uploading test results
       if: failure()
