@@ -811,6 +811,12 @@ MESegment::addReminders(MEVehicle* veh) const {
 }
 
 
+SUMOTime
+MESegment::getFreeFlowTravelTime(const MEVehicle& veh, int queueIndex) const {
+    return TIME2STEPS(myLength / MAX2(getVehicleMaxSpeed(veh, queueIndex), MESO_MIN_SPEED));
+}
+
+
 double
 MESegment::getVehicleMaxSpeed(const MEVehicle& veh, int queueIndex) const {
     const auto& routeLanes = veh.getEdge()->getLanes();

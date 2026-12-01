@@ -31,6 +31,7 @@
 #include <microsim/MSLane.h>
 #include <microsim/MSVehicle.h>
 #include <microsim/MSVehicleControl.h>
+#include <microsim/cfmodels/MSCFModel.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/common/ToString.h>
 #include <utils/common/FileHelpers.h>
@@ -256,17 +257,38 @@ MELoop::checkCar(MEVehicle* veh) {
                 newEventTime = MIN2(newEventTime, recheck);
             }
         }
-        if (myFullRecheckInterval > 1 && newEventTime > MAX2(nextExitCheck, leaveTime + 1)
-                && toSegment->getEdge().isNormal() && toSegment->getIndex() == 0
-                && toSegment->getNextSegment() == nullptr && toSegment->numQueues() == 1) {
-            const std::vector<MEVehicle*>& vehicles = toSegment->getQueue(0);
+        const SUMOTime firstCheck = MAX2(nextExitCheck, leaveTime + 1);
+        const bool recheckDelay = myFullRecheckInterval > 1 && newEventTime > firstCheck;
+        if ((recheckDelay || myFullRecheckInterval <= 1) && toSegment->getEdge().isNormal()
+                && toSegment->getIndex() == 0 && toSegment->getNextSegment() == nullptr
+                && toSegment->numQueues() == 1) {
+            const auto& vehicles = toSegment->getQueue(0);
             if (vehicles.size() == 1) {
                 const MEVehicle& leader = *vehicles.front();
-                const double combinedLength = leader.getVehicleType().getLengthWithGap() + veh->getVehicleType().getLengthWithGap();
-                if (!leader.isStopped() && leader.getBlockTime() == SUMOTime_MAX && combinedLength > toSegment->getCapacity()
-                        && myWarnedRecheckEdges.insert(toSegment->getEdge().getNumericalID()).second) {
-                    WRITE_WARNINGF(TL("Option --meso-recheck delays checking entry to short edge '%' by %s after its vehicle's scheduled exit."),
-                                   toSegment->getEdge().getID(), time2string(newEventTime - MAX2(nextExitCheck, leaveTime + 1)));
+                const MSVehicleType& type = leader.getVehicleType();
+                const double combinedLength = type.getLengthWithGap() + veh->getVehicleType().getLengthWithGap();
+                if (!leader.isStopped() && leader.getBlockTime() == SUMOTime_MAX
+                        && combinedLength > toSegment->getCapacity()) {
+                    const MSEdge& edge = toSegment->getEdge();
+                    if (recheckDelay) {
+                        if (myWarnedShortEdges.insert(edge.getNumericalID()).second) {
+                            WRITE_WARNINGF(TL("Option --meso-recheck delays checking entry to short edge '%' by %s after its vehicle's scheduled exit."),
+                                           edge.getID(), time2string(newEventTime - firstCheck));
+                        }
+                    } else if (myWarnedShortEdges.count(edge.getNumericalID()) == 0
+                               && toSegment->getLinkPenalty(&leader) == 0) {
+                        const SUMOTime headway = toSegment->getMinTauWithVehLength(
+                            type.getLengthWithGap(), type.getCarFollowModel().getHeadwayTime());
+                        const SUMOTime entered = leader.getLastEntryTime();
+                        const SUMOTime freeEntry = MAX2(leaveTime, entered + headway);
+                        const SUMOTime freeExit = MIN2(entered + toSegment->getFreeFlowTravelTime(leader, 0),
+                                                      leader.getEventTime());
+                        const SUMOTime storageDelay = freeExit - freeEntry;
+                        if (storageDelay > 1 && myWarnedShortEdges.insert(edge.getNumericalID()).second) {
+                            WRITE_WARNINGF(TL("Short mesoscopic edge '%' delays the next entry by %s beyond the free-flow headway because it still holds one vehicle."),
+                                           edge.getID(), time2string(storageDelay));
+                        }
+                    }
                 }
             }
         }

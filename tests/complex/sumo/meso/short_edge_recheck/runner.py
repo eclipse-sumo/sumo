@@ -30,11 +30,17 @@ cmd = [sumolib.checkBinary("sumo"), "-n", str(net), "-r", "input_routes.rou.xml"
        "--mesosim", "--no-step-log", "--duration-log.disable"]
 
 
-def count_warnings(recheck):
+def warnings(recheck):
     result = subprocess.run(cmd + ["--meso-recheck", recheck], text=True, capture_output=True, check=True)
-    return result.stderr.count("Option --meso-recheck delays checking entry to short edge '-E0'")
+    return result.stderr
 
 
-assert count_warnings("0") == 0
-assert count_warnings("5") == 1
-print("Short-edge recheck warning was emitted once.")
+recheck_warning = "Option --meso-recheck delays checking entry to short edge '-E0'"
+storage_warning = "Short mesoscopic edge '-E0' delays the next entry by"
+immediate = warnings("0")
+assert immediate.count(recheck_warning) == 0
+assert immediate.count(storage_warning) == 1
+delayed = warnings("5")
+assert delayed.count(recheck_warning) == 1
+assert delayed.count(storage_warning) == 0
+print("Short-edge recheck and storage warnings were each emitted once.")

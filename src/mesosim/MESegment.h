@@ -333,6 +333,9 @@ public:
     /// @brief Maximum vehicle speed for the given queue, accounting for internal junction segments.
     double getVehicleMaxSpeed(const MEVehicle& veh, int queueIndex) const;
 
+    /// @brief Travel time at the vehicle and queue speed limit, excluding stops and junction penalties.
+    SUMOTime getFreeFlowTravelTime(const MEVehicle& veh, int queueIndex) const;
+
     /// @brief reset myLastMeanSpeedUpdate
     void resetCachedSpeeds();
 
