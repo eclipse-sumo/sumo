@@ -30,6 +30,8 @@ The generated XML file looks like this:
 
 The following output attributes are generated:
 
+With the default precision, very small event durations can round to zero. Use **--precision** to show more decimal places.
+
 ## performance
 
 | Attribute Name              | Value Type | Description                                                                  |
@@ -38,6 +40,7 @@ The following output attributes are generated:
 | **clockEnd**                | time       | Unix time (or hh:mm:ss if `--human-readable-time` is set) when simulation ended                                                 |
 | **clockDuration**           | time       | Time spent executing the simulation (clockEnd - clockBegin)              |
 | **traciDuration**           | s          | Time spent using TraCI |
+| **eventHandlingDuration**   | s          | Wall time spent executing scheduled events and updating road and rail signals |
 | **realTimeFactor**          | #          | Factor describing the (simulated / real) time relation |
 | **vehicleUpdatesPerSecond** | #          | Vehicles present in the simulation per second |
 | **personUpdatesPerSecond**  | #          | Persons present in the simulation per second |
