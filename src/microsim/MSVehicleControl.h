@@ -449,6 +449,9 @@ public:
     */
     const std::set<std::string> getVTypeDistributionMembership(const std::string& id) const;
 
+    /// @brief Return whether the vehicle type belongs to any of the given distributions.
+    bool hasVTypeDistributionMembership(const std::string& id, const std::set<std::string>& distributionIDs) const;
+
     /// @brief return the vehicle type distribution with the given id
     const RandomDistributor<MSVehicleType*>* getVTypeDistribution(const std::string& typeDistID) const;
 
