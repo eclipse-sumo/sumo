@@ -1461,23 +1461,17 @@ GNEVType::setAttribute(SumoXMLAttr key, const std::string& value) {
             /* case SUMO_ATTR_LCA_EXPERIMENTAL1: */
             // empty values means that value isn't set
             if (value.empty()) {
-                const auto it = lcParameter.find(key);
-                if (it != lcParameter.end()) {
-                    lcParameter.erase(it);
-                }
+                unsetLCParam(key);
             } else {
-                lcParameter[key] = value;
+                setLCParam(key, value);
             }
             break;
         case SUMO_ATTR_LCA_KEEPRIGHT_ACCEPTANCE_TIME:
             // empty or -1 value means that value isn't set
             if (value.empty() || (canParse<double>(value) && (parse<double>(value) == -1))) {
-                const auto it = lcParameter.find(key);
-                if (it != lcParameter.end()) {
-                    lcParameter.erase(it);
-                }
+                unsetLCParam(key);
             } else {
-                lcParameter[key] = value;
+                setLCParam(key, value);
             }
             break;
         case SUMO_ATTR_LCA_TURN_ALIGNMENT_DISTANCE:
@@ -1486,12 +1480,9 @@ GNEVType::setAttribute(SumoXMLAttr key, const std::string& value) {
         case SUMO_ATTR_LCA_OVERTAKE_DELTASPEED_FACTOR:
             // empty or null values means that value isn't set
             if (value.empty() || (canParse<double>(value) && (parse<double>(value) == 0))) {
-                const auto it = lcParameter.find(key);
-                if (it != lcParameter.end()) {
-                    lcParameter.erase(it);
-                }
+                unsetLCParam(key);
             } else {
-                lcParameter[key] = value;
+                setLCParam(key, value);
             }
             break;
         //

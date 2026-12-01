@@ -1665,8 +1665,7 @@ SUMOVehicleParserHelper::parseLCParams(SUMOVTypeParameter* into, LaneChangeModel
                 default:
                     break;
             }
-            // add parsedLCMAttribute to cfParameter
-            into->lcParameter[it] = parsedLCMAttribute;
+            into->setLCParam(it, parsedLCMAttribute, LCMAttribute);
         }
     }
     // all LCM parsed ok, then return true
