@@ -278,8 +278,10 @@ class Builder(object):
         if self.data.get("verbose"):
             netconvertOptions += ",--verbose"
         if self.data["decal"] and not tileGet.HAVE_GDAL:
-            # change projection to web-mercator to match the background image projection
-            netconvertOptions += ",--proj,+proj=merc +a=6378137 +b=6378137 +lat_ts=0.0 +lon_0=0.0 +x_0=0.0 +y_0=0 +k=1.0 +units=m +nadgrids=@null +wktext +no_defs"  # noqa
+            print("GDAL tools are not available, background image will be distorted.", file=sys.stderr)
+            # we used to change projection to web-mercator to match the background image projection
+            # the line below is kept for reference (or to be re-enabled via an option)
+            # netconvertOptions += ",--proj,+proj=merc +a=6378137 +b=6378137 +lat_ts=0.0 +lon_0=0.0 +x_0=0.0 +y_0=0 +k=1.0 +units=m +nadgrids=@null +wktext +no_defs"  # noqa
 
         if self.data["carOnlyNetwork"]:
             if self.data["publicTransport"]:

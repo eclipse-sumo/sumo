@@ -37,7 +37,7 @@
 #include <utils/options/OptionsIO.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/UtilExceptions.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/common/RandHelper.h>
 #include <utils/common/ToString.h>
 #include <utils/xml/XMLSubSys.h>
@@ -185,7 +185,7 @@ fillOptions() {
     oc.addDescription("arrivalspeed", "Defaults", TL("Assigns a default arrival speed"));
 
     // add rand options
-    RandHelper::insertRandOptions(oc);
+    SystemFrame::insertRandOptions(oc);
 }
 
 bool
@@ -266,11 +266,11 @@ main(int argc, char** argv) {
             return 0;
         }
         XMLSubSys::setValidation(oc.getString("xml-validation"), "never", "never");
-        MsgHandler::initOutputOptions();
+        SystemFrame::initOutputOptions();
         if (!checkOptions()) {
             throw ProcessError();
         }
-        RandHelper::initRandGlobal();
+        SystemFrame::initRandGlobal();
         // load the districts
         // check whether the user gave a net filename
         if (!oc.isSet("taz-files")) {

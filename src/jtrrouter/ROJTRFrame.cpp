@@ -32,7 +32,7 @@
 #include "ROJTRFrame.h"
 #include <router/ROFrame.h>
 #include <utils/common/RandHelper.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/vehicle/SUMOVehicleParameter.h>
 
 
@@ -88,7 +88,7 @@ ROJTRFrame::fillOptions() {
     oc.addDescription("discount-sources", "Processing", TL("Subtract upstream flow when inserting a new flow. When option --sources-are-sinks is set, the upstream flow is limited to the value of the source flow and the remaining part terminates."));
 
     // add rand options
-    RandHelper::insertRandOptions(oc);
+    SystemFrame::insertRandOptions(oc);
 }
 
 
