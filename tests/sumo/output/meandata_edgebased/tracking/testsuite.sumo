@@ -10,3 +10,5 @@ interval60s
 # Two outputs; one sampling at 15s, one at 60s
 interval15s60s
 
+# Track each pass over an edge and exclude other vehicle types
+looped_route
