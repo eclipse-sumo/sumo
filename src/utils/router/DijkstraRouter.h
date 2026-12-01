@@ -105,6 +105,34 @@ public:
         The definition of the effort depends on the wished routing scheme */
     bool compute(const E* from, const E* to, const V* const vehicle,
                  SUMOTime msTime, std::vector<const E*>& into, bool silent = false) {
+        return computeImpl<false>(from, to, vehicle, msTime, into, silent, [](double) { return true; }, nullptr);
+    }
+
+
+    /// @brief Whether a fresh query uses the requested nonnegative effort operation.
+    bool canLimitEffort(typename SUMOAbstractRouter<E, V>::Operation effort) const {
+        return this->myOperation == effort && this->myTTOperation == nullptr
+               && myExternalEffort == nullptr && this->myProhibited.empty()
+               && !this->myBulkMode && !this->myAutoBulkMode;
+    }
+
+
+    /// @brief Search until the smallest frontier effort cannot meet the caller's limit.
+    template<class CanImprove>
+    bool computeWithLimit(const E* from, const E* to, const V* const vehicle,
+                          SUMOTime msTime, std::vector<const E*>& into, bool silent,
+                          CanImprove canImprove, bool& exceeded) {
+        assert(canLimitEffort(this->myOperation));
+        exceeded = false;
+        return computeImpl<true>(from, to, vehicle, msTime, into, silent, canImprove, &exceeded);
+    }
+
+
+private:
+    template<bool bounded, class CanImprove>
+    bool computeImpl(const E* from, const E* to, const V* const vehicle,
+                     SUMOTime msTime, std::vector<const E*>& into, bool silent,
+                     CanImprove canImprove, bool* exceeded) {
         assert(from != nullptr && (vehicle == nullptr || to != nullptr));
         // check whether from and to can be used
         if (this->isProhibited(from, vehicle, STEPS2TIME(msTime))) {
@@ -170,6 +198,17 @@ public:
             num_visited += 1;
             // use the node with the minimal length
             auto* const minimumInfo = this->myFrontierList.front();
+            if constexpr (bounded) {
+                // Nonnegative edge costs make the heap minimum a lower bound.
+                if (!canImprove(minimumInfo->effort)) {
+                    *exceeded = true;
+                    this->endQuery(num_visited - 1);
+#ifdef DijkstraRouter_DEBUG_QUERY_VISITED
+                    DijkstraRouter_DEBUG_QUERY_VISITED_OUT << " </interval>\n</edgeData>\n";
+#endif
+                    return false;
+                }
+            }
             const E* const minEdge = minimumInfo->edge;
 #ifdef DijkstraRouter_DEBUG_QUERY
             std::cout << "DEBUG: hit=" << minEdge->getID()
