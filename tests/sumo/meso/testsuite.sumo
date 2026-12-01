@@ -33,3 +33,6 @@ lane_queue
 ignore_lanes
 interpolate
 bugs
+
+# Odometer distance across an internal edge
+internal_edge_odometer
