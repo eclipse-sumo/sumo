@@ -58,3 +58,6 @@ edgeType
 save_config
 load_config
 ignore_attributes
+
+# Preserve an unchanged primary index when changing a secondary index.
+signal_linkage

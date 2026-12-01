@@ -25,7 +25,7 @@
 #include <microsim/output/MSDetectorControl.h>
 #include <utils/common/SUMOTime.h>
 #include <utils/common/ToString.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include "MSMeanData_Harmonoise.h"
 #include <utils/emissions/HelpersHarmonoise.h>
 #include <limits>

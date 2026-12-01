@@ -55,8 +55,7 @@ public:
      * @return whether something has been written
      */
     bool writeXMLHeader(std::ostream& into, const std::string& rootElement,
-                        const std::map<SumoXMLAttr, std::string>& attrs, bool /* writeMetadata */,
-                        bool /* includeConfig */) override;
+                        const std::map<SumoXMLAttr, std::string>& attrs, bool /* includeConfig */) override;
 
     /** @brief Keeps track of an open XML tag by adding a new element to the stack
      *
