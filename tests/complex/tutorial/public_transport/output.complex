@@ -36,8 +36,8 @@ Ride Statistics (avg of 641 rides):
  Duration: 42.29
  Bus: 239
  Train: 402
-DijkstraRouter answered 2520 queries and explored 7.18 edges on average.
+DijkstraRouter answered 2520 queries and explored 6.21 edges on average.
 DijkstraRouter spent 0.01s answering queries (0.00ms on average).
-DijkstraRouter answered 729 queries and explored 77.93 edges on average.
+DijkstraRouter answered 729 queries and explored 70.06 edges on average.
 DijkstraRouter spent 0.03s answering queries (0.04ms on average).
 >> Simulation closed with status 0
