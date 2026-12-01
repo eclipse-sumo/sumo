@@ -1,0 +1,5 @@
+# Both vehicles yielded inside the junction. The earlier one can leave.
+clear_exit
+
+# A wider vehicle cannot clear the continuation lane without a collision.
+blocked_exit
