@@ -21,6 +21,7 @@
 #pragma once
 #include <config.h>
 
+#include <functional>
 #include "OutputFormatter.h"
 
 
@@ -41,6 +42,19 @@ public:
     /// @brief Destructor
     virtual ~PlainXMLFormatter() { }
 
+    /** @brief Sets the functions which write the file header and the metadata block
+     *
+     * They are provided by the options subsystem (see SystemFrame) so that this class does not depend on it.
+     *
+     * @param[in] headerWriter writes the XML declaration and optionally the configuration comment
+     * @param[in] metadataWriter writes the metadata block including the configuration
+     */
+    static void setHeaderWriters(std::function<void(std::ostream&, bool)> headerWriter,
+                                 std::function<void(std::ostream&)> metadataWriter) {
+        myHeaderWriter = headerWriter;
+        myMetadataWriter = metadataWriter;
+    }
+
     /** @brief Writes an XML header with optional configuration
      *
      * If something has been written (myXMLStack is not empty), nothing
@@ -54,8 +68,7 @@ public:
      * @todo Describe what is saved
      */
     bool writeXMLHeader(std::ostream& into, const std::string& rootElement,
-                        const std::map<SumoXMLAttr, std::string>& attrs, bool writeMetadata,
-                        bool includeConfig);
+                        const std::map<SumoXMLAttr, std::string>& attrs, bool includeConfig);
 
     /** @brief Opens an XML tag
      *
@@ -134,6 +147,12 @@ public:
     }
 
 private:
+    /// @brief writes the XML declaration and optionally the configuration comment
+    static std::function<void(std::ostream&, bool)> myHeaderWriter;
+
+    /// @brief writes the metadata block
+    static std::function<void(std::ostream&)> myMetadataWriter;
+
     /// @brief The stack of begun xml elements
     std::vector<std::string> myXMLStack;
 
