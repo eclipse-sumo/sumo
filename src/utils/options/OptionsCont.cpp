@@ -711,7 +711,7 @@ OptionsCont::processMetaOptions(bool missingOptions) {
             writeConfiguration(std::cout, true, false, getBool("save-commented"));
             return true;
         }
-        std::ofstream out(XMLSubSys::transcodeToLocal(configPath).c_str());
+        std::ofstream out(StringUtils::transcodeLocal(configPath, true).c_str());
         if (!out.good()) {
             throw ProcessError(TLF("Could not save configuration to '%'", configPath));
         } else {
@@ -728,7 +728,7 @@ OptionsCont::processMetaOptions(bool missingOptions) {
             writeConfiguration(std::cout, false, true, getBool("save-commented"));
             return true;
         }
-        std::ofstream out(XMLSubSys::transcodeToLocal(getString("save-template")).c_str());
+        std::ofstream out(StringUtils::transcodeLocal(getString("save-template"), true).c_str());
         if (!out.good()) {
             throw ProcessError(TLF("Could not save template to '%'", getString("save-template")));
         } else {
@@ -744,7 +744,7 @@ OptionsCont::processMetaOptions(bool missingOptions) {
             writeSchema(std::cout);
             return true;
         }
-        std::ofstream out(XMLSubSys::transcodeToLocal(getString("save-schema")).c_str());
+        std::ofstream out(StringUtils::transcodeLocal(getString("save-schema"), true).c_str());
         if (!out.good()) {
             throw ProcessError(TLF("Could not save schema to '%'", getString("save-schema")));
         } else {

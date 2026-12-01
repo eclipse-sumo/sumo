@@ -23,8 +23,6 @@
 #include <array>
 #include <cstdint>
 #include <ctime>
-#include <utils/options/OptionsCont.h>
-#include <utils/common/SysUtils.h>
 #include "StdDefs.h"
 #include "Translation.h"
 #include "UtilExceptions.h"
@@ -161,21 +159,6 @@ RandHelper::loadState(const std::string& state, SumoRNG* rng) {
 
 
 void
-RandHelper::insertRandOptions(OptionsCont& oc) {
-    // registers random number options
-    oc.addOptionSubTopic("Random Number");
-
-    oc.doRegister("random", new Option_Bool(false));
-    oc.addSynonyme("random", "abs-rand", true);
-    oc.addDescription("random", "Random Number", TL("Initialises the random number generator with the current system time"));
-
-    oc.doRegister("seed", new Option_Integer(23423));
-    oc.addSynonyme("seed", "srand", true);
-    oc.addDescription("seed", "Random Number", TL("Initialises the random number generator with the given value"));
-}
-
-
-void
 RandHelper::initRand(SumoRNG* which, const bool random, const int seed) {
     if (which == nullptr) {
         which = &myRandomNumberGenerator;
@@ -187,12 +170,6 @@ RandHelper::initRand(SumoRNG* which, const bool random, const int seed) {
     }
 }
 
-
-void
-RandHelper::initRandGlobal(SumoRNG* which) {
-    OptionsCont& oc = OptionsCont::getOptions();
-    initRand(which, oc.getBool("random"), oc.getInt("seed"));
-}
 
 int
 RandHelper::getSeed(SumoRNG* which) {
