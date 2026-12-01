@@ -44,6 +44,7 @@
 #include <microsim/devices/MSRoutingEngine.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSEdge.h>
+#include <microsim/MSEdgeControl.h>
 #include <microsim/MSVehicle.h>
 #include <microsim/MSStoppingPlace.h>
 
@@ -326,16 +327,17 @@ MSTransportableControl::processPendingRouting(MSNet* net, const SUMOTime time) {
             };
             // Vehicle creation can fail. Finish all preparations before starting workers.
             try {
+                std::vector<std::unique_ptr<MFXWorkerThread::Task>> tasks;
+                tasks.reserve(pending.size());
                 for (const PendingRouting& request : pending) {
                     request.stage->prepareRouting(net, request.transportable);
+                    tasks.push_back(request.stage->createRoutingTask(request.transportable));
                 }
+                net->getEdgeControl().getThreadPool().addBatch(std::move(tasks));
             } catch (...) {
                 cancelPrepared();
                 myPendingRouting.insert(myPendingRouting.begin(), pending.begin(), pending.end());
                 throw;
-            }
-            for (const PendingRouting& request : pending) {
-                request.stage->scheduleRouting(net, request.transportable);
             }
             try {
                 MSRoutingEngine::waitForAll();

@@ -500,9 +500,9 @@ MSStageTrip::prepareRouting(MSNet* net, MSTransportable* transportable) {
 }
 
 
-void
-MSStageTrip::scheduleRouting(MSNet* net, MSTransportable* transportable) {
-    net->getEdgeControl().getThreadPool().add(new TripRoutingTask(*this, transportable));
+std::unique_ptr<MFXWorkerThread::Task>
+MSStageTrip::createRoutingTask(const MSTransportable* transportable) {
+    return std::make_unique<TripRoutingTask>(*this, transportable);
 }
 
 

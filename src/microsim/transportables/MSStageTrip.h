@@ -190,8 +190,8 @@ public:
     /// @brief Prepare the candidate vehicles on the simulation thread.
     void prepareRouting(MSNet* net, MSTransportable* transportable);
 
-    /// @brief Submit this prepared query to a routing worker.
-    void scheduleRouting(MSNet* net, MSTransportable* transportable);
+    /// @brief Create a worker task for this prepared query.
+    std::unique_ptr<MFXWorkerThread::Task> createRoutingTask(const MSTransportable* transportable);
 
     /// @brief Release candidate vehicles after a failed batch.
     void cancelRouting();
