@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-01 16:19:03.424599 by Eclipse SUMO cutRoutes.py v1.28.0-0000000000
+<configuration>
+    <routes-output value="out.rou.xml"/>
+    <additional-input value="input_additional.add.xml"/>
+    <orig-net value="net.net.xml"/>
+    <network value="input_net.net.xml"/>
+    <routeFiles value="input_routes.rou.xml"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="shared" edges="end">
+        <stop edge="end" endPos="60" until="250"/>
+    </route>
+    <vehicle id="inline" depart="116.00" departLane="best" departSpeed="max">
+        <route edges="end"/>
+    </vehicle>
+    <vehicle id="shared" depart="315.00" route="shared"/>
+    <vehicle id="child" depart="516.00" departLane="best" departSpeed="max">
+        <route edges="end">
+        </route>
+    </vehicle>
+    <vehicle id="shared-next" depart="902.00" route="shared">
+    </vehicle>
+    <vehicle id="observed" depart="1107.00" departLane="best" departSpeed="max">
+        <route edges="end"/>
+    </vehicle>
+    <vehicle id="missing-exit" depart="1316.00" departLane="best" departSpeed="max">
+        <route edges="end"/>
+    </vehicle>
+    <vehicle id="repeated-edge" depart="2108.00" departLane="best" departSpeed="max">
+        <route edges="end"/>
+    </vehicle>
+</routes>
