@@ -1901,53 +1901,67 @@ MSLane::detectCollisions(SUMOTime timestep, const std::string& stage) {
             }
         }
     } else {
-        // The minimum rear position in a suffix bounds every remaining lead vehicle
-        // when all vehicles are ordered and travel forward on their primary lane.
-        std::vector<double> minRearPositions;
-        const size_t numVehicles = myVehicles.size();
-        if (myPartialVehicles.empty() && numVehicles > 8) {
-            minRearPositions.resize(numVehicles);
-            double nextFront = std::numeric_limits<double>::infinity();
-            double minRear = nextFront;
-            for (size_t i = numVehicles; i > 0; --i) {
-                const MSVehicle* vehicle = myVehicles[i - 1];
-                const double front = vehicle->getPositionOnLane();
-                const auto& laneChange = vehicle->getLaneChangeModel();
-                if (vehicle->getLane() != this || laneChange.getShadowLane() != nullptr
-                        || laneChange.isOpposite() || vehicle->isBidiOn(this) || !(front <= nextFront)) {
-                    minRearPositions.clear();
+        const auto end = anyVehiclesEnd();
+        const size_t count = myVehicles.size() + myPartialVehicles.size() + myTmpVehicles.size();
+        struct CollisionCandidate {
+            MSVehicle* vehicle;
+            double front;
+            double minRear;
+            bool unscaledForward;
+        };
+        std::vector<CollisionCandidate> candidates;
+        bool ordered = true;
+        // Collision stops can change positions and lane occupancy during this scan.
+        if (myCollisionStopTime <= 0 && count > 8) {
+            candidates.reserve(count);
+            for (auto it = anyVehiclesBegin(); it != end; ++it) {
+                auto* vehicle = const_cast<MSVehicle*>(*it);
+                const MSLane* primary = vehicle->getLane();
+                if (primary == nullptr) {
+                    candidates.clear();
                     break;
                 }
-                nextFront = front;
-                minRear = std::min(minRear, vehicle->getBackPositionOnLane(this));
-                minRearPositions[i - 1] = minRear;
+                const double front = vehicle->getPositionOnLane(this);
+                if (!candidates.empty() && !(candidates.back().front <= front)) {
+                    ordered = false;
+                }
+                const bool opposite = vehicle->getLaneChangeModel().isOpposite() || vehicle->isBidiOn(this);
+                const double rear = opposite ? front : vehicle->getBackPositionOnLane(this);
+                const bool canScale = primary != this && &primary->getEdge() == myEdge && primary->getLength() > getLength();
+                candidates.push_back({vehicle, front,
+                                      std::isnan(rear) ? -std::numeric_limits<double>::infinity() : rear,
+                                      !opposite && !canScale});
             }
         }
-        if (!minRearPositions.empty()) {
+        if (!candidates.empty()) {
+            // Each suffix bounds all remaining leaders in the original collision order.
+            double minRear = std::numeric_limits<double>::infinity();
+            for (auto it = candidates.rbegin(); it != candidates.rend(); ++it) {
+                minRear = std::min(minRear, it->minRear);
+                it->minRear = minRear;
+            }
             size_t firstLead = 0;
-            double previousFront = myVehicles.front()->getPositionOnLane();
-            for (size_t i = 0; i < numVehicles; ++i) {
-                MSVehicle* follow = myVehicles[i];
-                const double front = follow->getPositionOnLane();
-                if (front > previousFront) {
+            for (size_t i = 0; i < candidates.size(); ++i) {
+                const auto& follow = candidates[i];
+                if (ordered && candidates[firstLead].front < follow.front) {
                     firstLead = i;
-                    previousFront = front;
                 }
-                const double gapFactor = myCollisionMinGapFactor >= 0
-                                         ? myCollisionMinGapFactor : follow->getCarFollowModel().getCollisionMinGapFactor();
-                const double minGap = gapFactor * follow->getVehicleType().getMinGap();
-                for (size_t j = firstLead; j < numVehicles; ++j) {
-                    if (minRearPositions[j] - front - minGap >= 0) {
+                const double minGap = follow.unscaledForward
+                                      ? (myCollisionMinGapFactor >= 0 ? myCollisionMinGapFactor
+                                         : follow.vehicle->getCarFollowModel().getCollisionMinGapFactor())
+                                      * follow.vehicle->getVehicleType().getMinGap() : 0.;
+                for (size_t j = firstLead; j < candidates.size(); ++j) {
+                    const auto& lead = candidates[j];
+                    if (follow.unscaledForward && lead.minRear - follow.front - minGap >= 0) {
                         break;
                     }
-                    MSVehicle* lead = myVehicles[j];
-                    if (lead != follow && detectCollisionBetween(timestep, stage, follow, lead, toRemove, toTeleport)) {
+                    if (lead.vehicle != follow.vehicle && (ordered || !(lead.front < follow.front))
+                            && detectCollisionBetween(timestep, stage, follow.vehicle, lead.vehicle, toRemove, toTeleport)) {
                         break;
                     }
                 }
             }
         } else {
-            // Partial occupancy, opposite traffic and unordered lists need the full check.
             for (AnyVehicleIterator veh = anyVehiclesBegin(); veh != anyVehiclesEnd(); ++veh) {
                 MSVehicle* follow = (MSVehicle*)*veh;
                 for (AnyVehicleIterator veh2 = anyVehiclesBegin(); veh2 != anyVehiclesEnd(); ++veh2) {
