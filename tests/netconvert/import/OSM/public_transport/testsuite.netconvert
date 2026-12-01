@@ -61,3 +61,6 @@ highway.service_speed
 
 # see ticket #16764
 highway.service_route
+
+# preserve selected OSM tags on exported bus stops
+stop_attributes
