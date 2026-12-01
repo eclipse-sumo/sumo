@@ -1,0 +1,9 @@
+<additional>
+    <parkingArea id="omitted" lane="beg_0" startPos="40" endPos="60" angle="30">
+        <space x="50" y="-8"/>
+    </parkingArea>
+    <parkingArea id="explicit" lane="beg_0" startPos="80" endPos="100" angle="30">
+        <space x="90" y="-8" angle="30"/>
+    </parkingArea>
+    <parkingArea id="roadside" lane="beg_0" startPos="120" endPos="140" angle="30" roadsideCapacity="1"/>
+</additional>
