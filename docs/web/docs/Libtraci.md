@@ -40,17 +40,18 @@ The following things currently do not work (or work differently than with the Tr
 
 # Building and Installing it
 
-The binary windows release already contains the readily compiled libtraci
-for C++ and Java. For Python you should prefer the pure Python implementation
-anyway (`pip install traci`) but if you must you can install it via `pip install libtraci`.
-Only if your platform or language is not supported follow the steps below.
+The Windows binary release includes Libtraci for C++ and Java. For Python, use the [TraCI client](TraCI/Interfacing_TraCI_from_Python.md) (`pip install traci`). PyPI only provides older `libtraci` releases.
 
-If swig and the developer packages for your target language (e.g. Python or Java)
-are installed the build should be enabled by default.
-For the Python bindings you will get a libtraci.py and a
-_libtraci.so (or .pyd on Windows) in SUMO_HOME/tools/libtraci.
-For Java the jar and .so (or .dlls) are placed in the bin dir.
-Please add the bin or tools dir to your relevant search paths.
+To use the native Python bindings, build Libtraci from the source for your SUMO version. Install the [build dependencies for your platform](Installing/index.md), SWIG, and the development headers for your Python interpreter. Run these commands from the source checkout.
+
+```sh
+cmake -S . -B build -DISOLATED_BUILD=ON -DCMAKE_BUILD_TYPE=Release -DENABLE_PYTHON_BINDINGS=ON
+cmake --build build --target libtraci --config Release
+```
+
+The generated Python bindings are in `build/tools/libtraci`. Add `build/tools` to `PYTHONPATH` to import `libtraci`.
+
+For Java, the build places the JAR and native library in the binary directory when SWIG and the Java development tools are available. Add that directory to your Java search paths.
 If you want to enable the experimental C# support, make sure that
 you have `ENABLE_CS_BINDINGS` set in your cmake configuration.
 
