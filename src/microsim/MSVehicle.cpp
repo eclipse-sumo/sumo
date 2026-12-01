@@ -2274,7 +2274,7 @@ MSVehicle::brakeForOverlap(const MSLink* link, const MSLane* lane) const {
 
 
 void
-MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVector& lfLinks, double& newStopDist, double& newStopSpeed, std::pair<double, const MSLink*>& nextTurn) const {
+MSVehicle::planMoveInternal(const SUMOTime t, const MSLeaderInfo& initialLeaders, DriveItemVector& lfLinks, double& newStopDist, double& newStopSpeed, std::pair<double, const MSLink*>& nextTurn) const {
     lfLinks.clear();
     newStopDist = std::numeric_limits<double>::max();
     //
@@ -2375,12 +2375,10 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
     }
     auto stopIt = myStops.begin();
     while (true) {
-        // check leader on lane
-        //  leader is given for the first edge only
+        // The leaders passed by the caller describe the current lane only.
         if (opposite &&
                 (leaderLane->getVehicleNumberWithPartials() > 1
                  || (leaderLane != myLane && leaderLane->getVehicleNumber() > 0))) {
-            ahead.clear();
             // find opposite-driving leader that must be respected on the currently looked at lane
             // (only looking at one lane at a time)
             const double backOffset = leaderLane == myLane ? getPositionOnLane() : leaderLane->getLength();
@@ -2456,7 +2454,14 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
                     }
                 }
             }
-            adaptToLeaders(ahead, lateralShift, seen, lastLink, leaderLane, v, vLinkPass);
+            if (lastLink == nullptr) {
+                adaptToLeaders(initialLeaders, lateralShift, seen, lastLink, leaderLane, v, vLinkPass);
+            } else {
+                // Keep the lane-wide lookup eligible for the current-step cache.
+                const MSLeaderInfo leaders = opposite ? MSLeaderInfo(leaderLane->getWidth())
+                                             : leaderLane->getLastVehicleInformation(nullptr, 0);
+                adaptToLeaders(leaders, lateralShift, seen, lastLink, leaderLane, v, vLinkPass);
+            }
         }
         if (lastLink != nullptr) {
             lastLink->myVLinkWait = MIN2(lastLink->myVLinkWait, v);
@@ -3101,13 +3106,10 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
         } else {
             seenNonInternal += lane->getLength();
         }
-        // do not restrict results to the current vehicle to allow caching for the current time step
         leaderLane = opposite ? lane->getParallelOpposite() : lane;
         if (leaderLane == nullptr) {
-
             break;
         }
-        ahead = opposite ? MSLeaderInfo(leaderLane->getWidth()) : leaderLane->getLastVehicleInformation(nullptr, 0);
         seen += lane->getLength();
         vLinkPass = MIN2(cfModel.estimateSpeedAfterDistance(lane->getLength(), v, cfModel.getMaxAccel()), laneMaxV); // upper bound
         lastLink = &lfLinks.back();
