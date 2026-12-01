@@ -1851,8 +1851,16 @@ MSNet::quickReload() {
             PROGRESS_TIME_MESSAGE(before);
         }
     }
+    if (oc.isSet("route-files") && !oc.getBool("ignore.routeelements")
+            && string2time(oc.getString("route-steps")) <= 0) {
+        MSRouteHandler routeHandler("", true);
+        if (!NLBuilder::loadFiles(oc, routeHandler, "route-files")) {
+            throw ProcessError();
+        }
+    }
+    SUMORouteLoaderControl* routeLoaders = NLBuilder::buildRouteLoaderControl(oc);
     delete myRouteLoaders;
-    myRouteLoaders = NLBuilder::buildRouteLoaderControl(OptionsCont::getOptions());
+    myRouteLoaders = routeLoaders;
     updateGUI();
 }
 
