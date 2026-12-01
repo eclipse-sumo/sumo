@@ -139,12 +139,23 @@ MSLane::StoringVisitor::add(const MSLane* const l) const {
         }
         break;
         case libsumo::CMD_GET_PERSON_VARIABLE: {
-            l->getVehiclesSecure();
-            std::vector<MSTransportable*> persons = l->getEdge().getSortedPersons(MSNet::getInstance()->getCurrentTimeStep(), true);
-            for (auto p : persons) {
-                if (myShape.distance2D(p->getPosition()) <= myRange) {
-                    myObjects.insert(p);
+            const auto addPerson = [this](const MSTransportable* person) {
+                if (myShape.distance2D(person->getPosition()) <= myRange) {
+                    myObjects.insert(person);
                 }
+            };
+            // The result set does not depend on the order in which persons are visited.
+            l->getVehiclesSecure();
+            for (const MSTransportable* person : l->getEdge().getPersons()) {
+                addPerson(person);
+            }
+            for (const MSLane* lane : l->getEdge().getLanes()) {
+                for (const MSVehicle* vehicle : lane->getVehiclesSecure()) {
+                    for (const MSTransportable* person : vehicle->getPersons()) {
+                        addPerson(person);
+                    }
+                }
+                lane->releaseVehicles();
             }
             l->releaseVehicles();
         }
