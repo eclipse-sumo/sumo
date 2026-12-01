@@ -110,8 +110,8 @@ getTravelTime(const ROEdge* const edge, const ROVehicle* const /* veh */, double
  */
 void
 computeAllPairs(RONet& net, OptionsCont& oc) {
-    OutputDevice::createDeviceByOption("all-pairs-output");
-    OutputDevice& outFile = OutputDevice::getDeviceByOption("all-pairs-output");
+    OptionsCont::createDeviceByOption("all-pairs-output");
+    OutputDevice& outFile = OptionsCont::getDeviceByOption("all-pairs-output");
     // build the router
     typedef DijkstraRouter<ROEdge, ROVehicle> Dijkstra;
     Dijkstra router(ROEdge::getAllEdges(), oc.getBool("ignore-errors"), &getTravelTime);
@@ -239,11 +239,11 @@ computeRoutes(RONet& net, OptionsCont& oc, ODMatrix& matrix) {
             matrix.applyCurve(matrix.parseTimeLine(oc.getStringVector("timeline"), oc.getBool("timeline.day-in-hours")));
         }
         matrix.sortByBeginTime();
-        bool haveOutput = OutputDevice::createDeviceByOption("netload-output", "meandata");
+        bool haveOutput = OptionsCont::createDeviceByOption("netload-output", "meandata");
         ROVehicle defaultVehicle(SUMOVehicleParameter(), nullptr, net.getVehicleTypeSecure(DEFAULT_VTYPE_ID), &net);
         ROMAAssignments a(begin, end, oc.getBool("additive-traffic"), oc.getFloat("weight-adaption"),
                           oc.getInt("max-alternatives"), oc.getBool("capacities.default"), net, matrix, *router,
-                          haveOutput ? &OutputDevice::getDeviceByOption("netload-output") : nullptr);
+                          haveOutput ? &OptionsCont::getDeviceByOption("netload-output") : nullptr);
         a.resetFlows();
 #ifdef HAVE_FOX
         // this is just to init the CHRouter with the default vehicle

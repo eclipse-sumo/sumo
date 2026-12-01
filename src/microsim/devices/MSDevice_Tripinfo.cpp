@@ -414,7 +414,7 @@ void
 MSDevice_Tripinfo::generateOutputForUnfinished() {
     MSNet* net = MSNet::getInstance();
     OutputDevice* tripinfoOut = (OptionsCont::getOptions().isSet("tripinfo-output") ?
-                                 &OutputDevice::getDeviceByOption("tripinfo-output") : nullptr);
+                                 &OptionsCont::getDeviceByOption("tripinfo-output") : nullptr);
     myWaitingDepartDelay = 0;
     myUndepartedVehicleCount = 0;
     const bool writeUndeparted = OptionsCont::getOptions().getBool("tripinfo-output.write-undeparted");
@@ -438,7 +438,7 @@ MSDevice_Tripinfo::generateOutputForUnfinished() {
                     }
                     dev->generateOutput(tripinfoOut);
                 }
-                OutputDevice::getDeviceByOption("tripinfo-output").closeTag();
+                OptionsCont::getDeviceByOption("tripinfo-output").closeTag();
             }
         } else {
             myPendingOutput.erase(d);

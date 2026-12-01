@@ -196,10 +196,10 @@ main(int argc, char** argv) {
         } else {
             attributes = ~(((long long int)1 << SUMO_ATTR_AMOUNT));
         }
-        OutputDevice::createDeviceByOption("emission-output", "emission-export", "emission_file.xsd");
+        OptionsCont::createDeviceByOption("emission-output", "emission-export", "emission_file.xsd");
         OutputDevice* xmlOut = nullptr;
         if (oc.isSet("emission-output")) {
-            xmlOut = &OutputDevice::getDeviceByOption("emission-output");
+            xmlOut = &OptionsCont::getDeviceByOption("emission-output");
         } else if (out == nullptr) {
             out = &std::cout;
         }

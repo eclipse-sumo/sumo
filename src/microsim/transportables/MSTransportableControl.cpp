@@ -84,14 +84,14 @@ MSTransportableControl::MSTransportableControl(const bool isPerson):
         }
     }
     if (oc.isSet("vehroute-output")) {
-        myRouteInfos.routeOut = &OutputDevice::getDeviceByOption("vehroute-output");
+        myRouteInfos.routeOut = &OptionsCont::getDeviceByOption("vehroute-output");
     }
     if (oc.isSet("personroute-output")) {
-        OutputDevice::createDeviceByOption("personroute-output", "routes", "routes_file.xsd");
-        myRouteInfos.routeOut = &OutputDevice::getDeviceByOption("personroute-output");
+        OptionsCont::createDeviceByOption("personroute-output", "routes", "routes_file.xsd");
+        myRouteInfos.routeOut = &OptionsCont::getDeviceByOption("personroute-output");
     }
     if (oc.isSet("personinfo-output")) {
-        OutputDevice::createDeviceByOption("personinfo-output", "tripinfos", "tripinfo_file.xsd");
+        OptionsCont::createDeviceByOption("personinfo-output", "tripinfos", "tripinfo_file.xsd");
     }
     myAbortWaitingTimeout = string2time(oc.getString("time-to-teleport.ride"));
     myMaxTransportableNumber = isPerson ? oc.getInt("max-num-persons") : -1;
@@ -154,9 +154,9 @@ void
 MSTransportableControl::erase(MSTransportable* transportable) {
     const OptionsCont& oc = OptionsCont::getOptions();
     if (oc.isSet("personinfo-output")) {
-        transportable->tripInfoOutput(OutputDevice::getDeviceByOption("personinfo-output"));
+        transportable->tripInfoOutput(OptionsCont::getDeviceByOption("personinfo-output"));
     } else if (oc.isSet("tripinfo-output")) {
-        transportable->tripInfoOutput(OutputDevice::getDeviceByOption("tripinfo-output"));
+        transportable->tripInfoOutput(OptionsCont::getDeviceByOption("tripinfo-output"));
     } else if (oc.getBool("duration-log.statistics")) {
         // collecting statistics is a sideffect
         OutputDevice_String dev;

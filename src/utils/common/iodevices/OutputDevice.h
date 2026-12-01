@@ -105,44 +105,6 @@ public:
     static OutputDevice& getDevice(const std::string& name, bool usePrefix = true);
 
 
-    /** @brief Creates the device using the output definition stored in the named option
-     *
-     * Creates and returns the device named by the option. Asks whether the option
-     *  and retrieves the name from the option if so. Optionally the XML header
-     *  gets written as well. Returns whether a device was created (option was set).
-     *
-     * Please note, that we do not have to consider the "application base" herein,
-     *  because this call is only used to get file names of files referenced
-     *  within XML-declarations of structures which paths already is aware of the
-     *  cwd.
-     *
-     * @param[in] optionName   The name of the option to use for retrieving the output definition
-     * @param[in] rootElement  The root element to use (XML-output)
-     * @param[in] schemaFile   The basename of the schema file to use (XML-output)
-     * @param[in] maximumDepth The expected maximum nested depth (Parquet output)
-     * @return Whether a device was built (the option was set)
-     * @exception IOError If the output could not be built for any reason (error message is supplied)
-     */
-    static bool createDeviceByOption(const std::string& optionName,
-                                     const std::string& rootElement = "",
-                                     const std::string& schemaFile = "",
-                                     const int maximumDepth = 2);
-
-
-    /** @brief Returns the device described by the option
-     *
-     * Returns the device named by the option. If the option is unknown, unset
-     * or the device was not created before, InvalidArgument is thrown.
-     *
-     * Please note, that we do not have to consider the "application base" herein.
-     *
-     * @param[in] name The name of the option to use for retrieving the output definition
-     * @return The corresponding (built or existing) device
-     * @exception IOError If the output could not be built for any reason (error message is supplied)
-     * @exception InvalidArgument If the option with the given name does not exist
-     */
-    static OutputDevice& getDeviceByOption(const std::string& name);
-
     /// @brief Returns whether a device with the given name has already been created
     static bool deviceExists(const std::string& name) {
         return myOutputDevices.find(name) != myOutputDevices.end();

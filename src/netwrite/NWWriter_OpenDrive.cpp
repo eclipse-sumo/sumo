@@ -79,7 +79,7 @@ NWWriter_OpenDrive::writeNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     StringBijection<int> nodeMap;
     //
     OutputDevice& device = OutputDevice::getDevice(oc.getString("opendrive-output"));
-    OutputDevice::createDeviceByOption("opendrive-output", "OpenDRIVE");
+    OptionsCont::createDeviceByOption("opendrive-output", "OpenDRIVE");
     time_t now = time(nullptr);
     std::string dstr(ctime(&now));
     const Boundary& b = GeoConvHelper::getFinal().getConvBoundary();

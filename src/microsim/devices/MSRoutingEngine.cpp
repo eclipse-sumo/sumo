@@ -116,7 +116,7 @@ MSRoutingEngine::initWeightUpdate(SUMOTime lastAdaptation) {
         } else if (period > 0) {
             WRITE_WARNING(TL("Rerouting is useless if the edge weights do not get updated!"));
         }
-        OutputDevice::createDeviceByOption("device.rerouting.output", "weights", "meandata_file.xsd");
+        OptionsCont::createDeviceByOption("device.rerouting.output", "weights", "meandata_file.xsd");
     }
 }
 
@@ -312,7 +312,7 @@ MSRoutingEngine::adaptEdgeEfforts(SUMOTime currentTime) {
         myCCHLive->atBarrier(STEPS2TIME(currentTime), cchEdgeMoved);
     }
     if (OptionsCont::getOptions().isSet("device.rerouting.output")) {
-        OutputDevice& dev = OutputDevice::getDeviceByOption("device.rerouting.output");
+        OutputDevice& dev = OptionsCont::getDeviceByOption("device.rerouting.output");
         dev.openTag(SUMO_TAG_INTERVAL);
         dev.writeAttr(SUMO_ATTR_ID, "device.rerouting");
         dev.writeAttr(SUMO_ATTR_BEGIN, STEPS2TIME(currentTime));
