@@ -1363,7 +1363,11 @@ MSLCM_LC2013::_wantsChange(
             && curr->bestContinuations.size() == 2 && neigh->bestContinuations.size() > 2) {
         const MSLane* after = curr->bestContinuations[1];
         const MSLane* targetAfter = neigh->bestContinuations[1];
-        if (after != nullptr && targetAfter != nullptr && after->getParallelLane(laneOffset, false) == targetAfter) {
+        const MSLane* downstream = neigh->bestContinuations[2];
+        if (after != nullptr && targetAfter != nullptr && downstream != nullptr
+                && after->getParallelLane(laneOffset, false) == targetAfter
+                && after->getEdge().getLanes().size() > downstream->getEdge().getLanes().size()
+                && after->getLinkCont().empty()) {
             const SUMOVehicleClass vClass = myVehicle.getVClass();
             const MSLink* entry = myVehicle.getLane()->getLinkTo(after);
             const MSLink* targetEntry = neighLane.getLinkTo(targetAfter);
