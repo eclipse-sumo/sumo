@@ -738,6 +738,20 @@ MSEdge::getDepartLane(MSVehicle& veh) const {
             veh.updateBestLanes(false, myLanes->front());
             const std::vector<MSVehicle::LaneQ>& bl = veh.getBestLanes();
             double bestLength = -1;
+            if (myLanes->size() == 1 && bl.size() == 1 && bl.front().lane == myLanes->front() && isNormal()) {
+                const double length = bl.front().length;
+                if (length >= bestLength
+                        && (length <= BEST_LANE_LOOKAHEAD || std::isfinite(length - getDepartPosBound(veh)))) {
+                    MSLane* lane = bl.front().lane;
+                    if (!lane->allowsVehicleClass(veh.getVClass())) {
+                        return nullptr;
+                    }
+                    if (lane->getBruttoOccupancy() < std::numeric_limits<double>::max()) {
+                        // Gap and speed scoring cannot change the only eligible departure lane.
+                        return lane;
+                    }
+                }
+            }
             for (std::vector<MSVehicle::LaneQ>::const_iterator i = bl.begin(); i != bl.end(); ++i) {
                 if ((*i).length > bestLength) {
                     bestLength = (*i).length;
