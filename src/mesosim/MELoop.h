@@ -176,7 +176,11 @@ private:
 
 
     /// @brief leader cars in the segments sorted by exit time
-    typedef std::priority_queue<LeaderEvent> LeaderEventQueue;
+    class LeaderEventQueue : public std::priority_queue<LeaderEvent> {
+    public:
+        /// @brief Remove the first event and insert its replacement in one sift.
+        void replaceTop(const LeaderEvent& replacement);
+    };
     LeaderEventQueue myLeaderCars;
     LeaderEventQueue myInvalidatedLeaderCars;
 
@@ -190,6 +194,12 @@ private:
     const SUMOTime myLinkRecheckInterval;
 
     bool myInterpolateMesoPos;
+
+    /// @brief Whether the current heap root still represents an event being processed.
+    bool myReplaceLeader = false;
+
+    /// @brief Preserve heap ordering from snapshots without event indexes.
+    bool myKeepLegacyLeaderOrder = false;
 
 private:
     /// @brief Invalidated copy constructor.
