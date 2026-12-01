@@ -188,6 +188,12 @@ public:
     void show();
     using FXTopWindow::show; // to silence the warning C4266 about a hidden function
 
+    /// @brief Select the Background tab with the decal editor.
+    void selectBackground();
+
+    /// @brief Update the center of the selected decal and refresh its controls.
+    bool moveSelectedDecal(const Position& position);
+
     /// @brief get GUISUMOAbstractView parent
     GUISUMOAbstractView* getSUMOAbstractView();
 
@@ -286,6 +292,7 @@ protected:
     FXRealSpinner* myGridXSizeDialer = nullptr;
     FXRealSpinner* myGridYSizeDialer = nullptr;
 
+    FXTabBook* myTabBook = nullptr;
     FXColorWell* myBackgroundColor = nullptr;
     MFXDecalsTable* myDecalsTable = nullptr;
 

@@ -1667,7 +1667,7 @@ GUISUMOAbstractView::getCurrentTimeStep() const {
 
 
 void
-GUISUMOAbstractView::showViewschemeEditor() {
+GUISUMOAbstractView::showViewschemeEditor(bool editDecals) {
     if (myGUIDialogViewSettings == nullptr) {
         myGUIDialogViewSettings = new GUIDialog_ViewSettings(this, myVisualizationSettings);
         myGUIDialogViewSettings->create();
@@ -1676,6 +1676,15 @@ GUISUMOAbstractView::showViewschemeEditor() {
     }
     setFocus();
     myGUIDialogViewSettings->show();
+    if (editDecals) {
+        myGUIDialogViewSettings->selectBackground();
+    }
+}
+
+
+bool
+GUISUMOAbstractView::moveSelectedDecal(const Position& position) {
+    return myGUIDialogViewSettings != nullptr && myGUIDialogViewSettings->moveSelectedDecal(position);
 }
 
 

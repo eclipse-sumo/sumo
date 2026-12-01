@@ -244,8 +244,11 @@ public:
     /// @brief show viewport editor
     virtual void showViewportEditor();
 
-    /// @brief show viewsscheme editor
-    void showViewschemeEditor();
+    /// @brief Show the view settings dialog.
+    void showViewschemeEditor(bool editDecals = false);
+
+    /// @brief Move the selected world-coordinate decal to a point on the map.
+    bool moveSelectedDecal(const Position& position);
 
     /// @brief set color scheme
     virtual bool setColorScheme(const std::string&);

@@ -107,6 +107,7 @@ GUIDialog_ViewSettings::GUIDialog_ViewSettings(GUISUMOAbstractView* parent, GUIV
     buildHeader(contentFrame);
     // create tabbook for every section
     FXTabBook* tabbook = new FXTabBook(contentFrame, nullptr, 0, GUIDesignViewSettingsTabBook1);
+    myTabBook = tabbook;
     // build background frame
     buildBackgroundFrame(tabbook);
     // build streets frame
@@ -214,6 +215,35 @@ GUIDialog_ViewSettings::show() {
     myDecalsTable->create();
     myDecalsTable->fillTable();
     FXTopWindow::show();
+}
+
+
+void
+GUIDialog_ViewSettings::selectBackground() {
+    myTabBook->setCurrent(0);
+}
+
+
+bool
+GUIDialog_ViewSettings::moveSelectedDecal(const Position& position) {
+    const int row = myDecalsTable->getCurrentSelectedRow();
+    {
+        FXMutexLock lock(myParent->getDecalsLockMutex());
+        auto& decals = myParent->getDecals();
+        if (row < 0 || row >= static_cast<int>(decals.size())) {
+            return false;
+        }
+        auto& decal = decals[row];
+        if (decal.filename.empty() || decal.screenRelative) {
+            return false;
+        }
+        decal.centerX = position.x();
+        decal.centerY = position.y();
+    }
+    myDecalsTable->fillTable();
+    myDecalsTable->selectRow(row);
+    myParent->update();
+    return true;
 }
 
 

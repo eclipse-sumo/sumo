@@ -236,6 +236,10 @@ Right clicking over an element will open a popup-menu with functions and operati
 - [Creating pedestrian infrastructure](neteditUsageExamples.md#building_pedestrian_infrastructure)
 - [**+ many others**](neteditUsageExamples.md).
 
+# Placing Background Images
+
+In Network supermode, press **U** to open Decals mode. Choose **Edit decals** to add an image or adjust an existing one in the Background tab. Select an image row, close the dialog, and Shift-click the map to place its center. Use world coordinates for decals you want to position on the map.
+
 # Planned Features
 
 - Support for editing features already supported by [netconvert](../netconvert.md)
@@ -246,5 +250,4 @@ Right clicking over an element will open a popup-menu with functions and operati
     Currently, you may either switching on **--opposites.guess** via the [F10-menu](#processing_menu_options) or set lane attribute 'oppositeID'.
 
 - Editing [walkingarea shapes](../Networks/PlainXML.md#walking_areas)
-- Ability to graphically edit decals in the "Decals"-Mode
 - Adding / merging of sub-networks to the existing network

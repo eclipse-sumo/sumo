@@ -19,9 +19,17 @@
 /****************************************************************************/
 
 
+#include <netedit/GNEViewNet.h>
 #include <utils/common/Translation.h>
+#include <utils/gui/div/GUIDesigns.h>
 
 #include "GNEDecalFrame.h"
+
+FXDEFMAP(GNEDecalFrame) GNEDecalFrameMap[] = {
+    FXMAPFUNC(SEL_COMMAND, GNEDecalFrame::ID_EDIT_DECALS, GNEDecalFrame::onCmdEditDecals)
+};
+
+FXIMPLEMENT(GNEDecalFrame, GNEFrame, GNEDecalFrameMap, ARRAYNUMBER(GNEDecalFrameMap))
 
 // ===========================================================================
 // method definitions
@@ -29,11 +37,22 @@
 
 GNEDecalFrame::GNEDecalFrame(GNEViewParent* viewParent, GNEViewNet* viewNet) :
     GNEFrame(viewParent, viewNet, TL("Decals")) {
+    GUIDesigns::buildFXButton(getContentFrame(), TL("Edit decals"), "", "", nullptr,
+                             this, ID_EDIT_DECALS, GUIDesignButton);
+    new FXLabel(getContentFrame(), TL("Select a decal in the editor.\nShift-click the map to place it."),
+                nullptr, JUSTIFY_LEFT | LAYOUT_FILL_X);
 }
 
 
 GNEDecalFrame::~GNEDecalFrame() {
 
+}
+
+
+long
+GNEDecalFrame::onCmdEditDecals(FXObject*, FXSelector, void*) {
+    getViewNet()->showViewschemeEditor(true);
+    return 1;
 }
 
 /****************************************************************************/
