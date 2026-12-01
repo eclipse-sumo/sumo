@@ -57,7 +57,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <device id="vehroute_b" state="0 0.00 15.98 120.00 -1.00 0"/>
     </vehicle>
     <lane id="1fi_0">
-        <link to="2o_0" state="6455 0.52000000000000002 &quot;a&quot; &quot;deterministic&quot; "/>
+        <link to="2o_0" state="6506 0.52000000000000002 &quot;a&quot; &quot;deterministic&quot; "/>
     </lane>
     <lane id="2o_0">
         <vehicles value="a"/>
