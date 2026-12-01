@@ -30,5 +30,5 @@ Ride Statistics (avg of 10 rides):
  RouteLength: 930.34
  Duration: 146.70
  Taxi: 10
-DijkstraRouter answered 46 queries and explored 25.74 edges on average.
+DijkstraRouter answered 44 queries and explored 25.41 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
