@@ -28,7 +28,7 @@
 #include <utils/common/FileHelpers.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/geom/GeomHelper.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/xml/SUMOSAXAttributes.h>
 #include <utils/sysframe/XMLHelpers.h>
 #include <microsim/devices/MSDevice_Tripinfo.h>
