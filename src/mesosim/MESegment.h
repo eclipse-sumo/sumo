@@ -22,6 +22,7 @@
 
 #include <vector>
 #include <cassert>
+#include <map>
 #include <utils/common/SUMOVehicleClass.h>
 #include <utils/common/Named.h>
 #include <utils/common/SUMOTime.h>
@@ -597,15 +598,18 @@ protected:
     /// @brief the (distance, depth) pairs at which a downstream edge was searched with a given lane reach
     typedef std::map<std::pair<const MSEdge*, std::vector<int> >, std::vector<std::pair<double, int> > > SearchedMap;
 
-    /** @brief add the queues leading to the successors of the given downstream edge to myFollowerMap
+    using FollowerMasks = std::map<const MSEdge*, int>;
+
+    /** @brief Collect the queues leading to successors of the given downstream edge
      * @param[in] edge The downstream edge
      * @param[in] reach For every lane of myEdge, the lanes of edge that can be reached without changing lanes
      * @param[in] dist The distance between the end of myEdge and the start of edge
      * @param[in] lookahead The lookahead distance from the end of myEdge
      * @param[in] depth The position of edge after myEdge
      * @param[in, out] searched The searches so far, to skip those that cannot add anything
+     * @param[in, out] followers The queue masks found so far
      */
-    void addDownstreamFollowers(const MSEdge& edge, const std::vector<int>& reach, const double dist, const double lookahead, const int depth, SearchedMap& searched);
+    void addDownstreamFollowers(const MSEdge& edge, const std::vector<int>& reach, const double dist, const double lookahead, const int depth, SearchedMap& searched, FollowerMasks& followers);
 
 protected:
     /// @brief The microsim edge this segment belongs to
@@ -661,10 +665,10 @@ protected:
     /// @brief The cached value for the number of vehicles
     int myNumVehicles;
 
-    /// @brief The follower edge to allowed que index mapping for multi queue segments
-    std::map<const MSEdge*, int> myFollowerMap;
+    /// @brief Queue masks for reachable edges, sorted by edge pointer
+    std::vector<std::pair<const MSEdge*, int> > myFollowerMasks;
 
-    /// @brief The number of route edges after myEdge to look up in myFollowerMap
+    /// @brief The number of route edges after myEdge to look up in myFollowerMasks
     int myLookahead = 1;
 
     /// @brief the last headway

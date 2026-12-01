@@ -21,6 +21,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <functional>
 #include <limits>
 #include <utils/common/StdDefs.h>
 #include <microsim/MSGlobals.h>
@@ -143,6 +144,7 @@ MESegment::MESegment(const std::string& id,
         const double distToEnd = parent.getLength() - (idx + 1) * length;
         if (next == nullptr || distToEnd < edgeType.lookahead) {
             SearchedMap searched;
+            FollowerMasks followers;
             for (const MSEdge* const edge : parent.getSuccessors()) {
                 if (edge->isTazConnector()) {
                     continue;
@@ -152,7 +154,7 @@ MESegment::MESegment(const std::string& id,
                 assert(allowed->size() > 0);
                 for (MSLane* const l : *allowed) {
                     std::vector<MSLane*>::const_iterator it = std::find(lanes.begin(), lanes.end(), l);
-                    myFollowerMap[edge] |= (1 << distance(lanes.begin(), it));
+                    followers[edge] |= (1 << distance(lanes.begin(), it));
                 }
                 if (edgeType.lookahead > 0) {
                     // follow the lanes of this edge into later edges whose turns are within the lookahead distance
@@ -164,9 +166,10 @@ MESegment::MESegment(const std::string& id,
                             }
                         }
                     }
-                    addDownstreamFollowers(*edge, reach, 0., edgeType.lookahead - MAX2(0., distToEnd), 1, searched);
+                    addDownstreamFollowers(*edge, reach, 0., edgeType.lookahead - MAX2(0., distToEnd), 1, searched, followers);
                 }
             }
+            myFollowerMasks.assign(followers.begin(), followers.end());
         }
         myQueueCapacity = length;
     } else {
@@ -183,7 +186,7 @@ MESegment::MESegment(const std::string& id,
 }
 
 void
-MESegment::addDownstreamFollowers(const MSEdge& edge, const std::vector<int>& reach, const double dist, const double lookahead, const int depth, SearchedMap& searched) {
+MESegment::addDownstreamFollowers(const MSEdge& edge, const std::vector<int>& reach, const double dist, const double lookahead, const int depth, SearchedMap& searched, FollowerMasks& followers) {
     if (dist + edge.getLength() >= lookahead) {
         return;
     }
@@ -223,10 +226,10 @@ MESegment::addDownstreamFollowers(const MSEdge& edge, const std::vector<int>& re
         }
         if (queues != 0) {
             if (queues != usable) {
-                myFollowerMap[succ] |= queues;
+                followers[succ] |= queues;
                 myLookahead = MAX2(myLookahead, depth + 1);
             }
-            addDownstreamFollowers(*succ, succReach, dist + edge.getLength(), lookahead, depth + 1, searched);
+            addDownstreamFollowers(*succ, succReach, dist + edge.getLength(), lookahead, depth + 1, searched, followers);
         }
     }
 }
@@ -405,7 +408,7 @@ MESegment::hasSpaceFor(const MEVehicle* const veh, const SUMOTime entryTime, int
     int minSize = std::numeric_limits<int>::max();
     // the queues leading to the next edges of the vehicle's route
     int usable = -1;
-    if (!myFollowerMap.empty()) {
+    if (!myFollowerMasks.empty()) {
         // the lane chain to a later route edge may run through lanes the vehicle may not use
         int permitted = -1;
         if (myLookahead > 1) {
@@ -422,8 +425,11 @@ MESegment::hasSpaceFor(const MEVehicle* const veh, const SUMOTime entryTime, int
             if (succ == nullptr) {
                 break;
             }
-            const auto it = myFollowerMap.find(succ);
-            if (it != myFollowerMap.end() && (k == 0 || (usable & it->second & permitted) != 0)) {
+            const auto it = std::lower_bound(myFollowerMasks.begin(), myFollowerMasks.end(), succ,
+            [](const std::pair<const MSEdge*, int>& follower, const MSEdge* edge) {
+                return std::less<const MSEdge*>()(follower.first, edge);
+            });
+            if (it != myFollowerMasks.end() && it->first == succ && (k == 0 || (usable & it->second & permitted) != 0)) {
                 usable &= it->second;
             }
         }
