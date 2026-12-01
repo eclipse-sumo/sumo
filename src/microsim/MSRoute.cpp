@@ -371,6 +371,20 @@ MSRoute::getDistanceBetween(double fromPos, double toPos,
 double
 MSRoute::getDistanceBetween(double fromPos, double toPos,
                             const MSRouteIterator& fromEdge, const MSRouteIterator& toEdge, bool includeInternal) const {
+    return getDistanceBetween(fromPos, toPos, fromEdge, toEdge, end(), includeInternal);
+}
+
+
+double
+MSRoute::getDistanceBetween(double fromPos, double toPos, const ConstMSEdgeVector& edges, bool includeInternal) {
+    assert(!edges.empty());
+    return getDistanceBetween(fromPos, toPos, edges.begin(), edges.end() - 1, edges.end(), includeInternal);
+}
+
+
+double
+MSRoute::getDistanceBetween(double fromPos, double toPos, const MSRouteIterator& fromEdge,
+                            const MSRouteIterator& toEdge, const MSRouteIterator& routeEnd, bool includeInternal) {
     bool isFirstIteration = true;
     double distance = -fromPos;
     MSRouteIterator it = fromEdge;
@@ -386,13 +400,13 @@ MSRoute::getDistanceBetween(double fromPos, double toPos,
         // we don't visit the edge again
         return std::numeric_limits<double>::max();
     }
-    for (; it != end(); ++it) {
+    for (; it != routeEnd; ++it) {
         if (it == toEdge && !isFirstIteration) {
             distance += toPos;
             break;
         } else {
             distance += (*it)->getLength();
-            if (includeInternal && (it + 1) != end()) {
+            if (includeInternal && (it + 1) != routeEnd) {
                 // XXX the length may be wrong if there are parallel internal edges for different vClasses
                 distance += (*it)->getInternalFollowingLengthTo(*(it + 1), SVC_IGNORING);
             }

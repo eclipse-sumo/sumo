@@ -163,6 +163,10 @@ public:
     double getDistanceBetween(double fromPos, double toPos, const MSRouteIterator& fromEdge, const MSRouteIterator& toEdge, bool includeInternal = true) const;
 
 
+    /// @brief Distance from the first edge to the last edge of a nonempty route.
+    static double getDistanceBetween(double fromPos, double toPos, const ConstMSEdgeVector& edges, bool includeInternal);
+
+
     /// @brief Returns the color
     const RGBColor& getColor() const;
 
@@ -283,6 +287,9 @@ public:
     static void insertIDs(std::vector<std::string>& into);
 
 private:
+    static double getDistanceBetween(double fromPos, double toPos, const MSRouteIterator& fromEdge,
+                                     const MSRouteIterator& toEdge, const MSRouteIterator& routeEnd, bool includeInternal);
+
     /// The list of edges to pass
     ConstMSEdgeVector myEdges;
 
