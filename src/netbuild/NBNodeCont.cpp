@@ -42,7 +42,7 @@
 #include <utils/common/IDSupplier.h>
 #include <utils/xml/SUMOXMLDefinitions.h>
 #include <utils/sysframe/GeoConvHelper.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include "NBHelpers.h"
 #include "NBAlgorithms.h"
 #include "NBDistrict.h"

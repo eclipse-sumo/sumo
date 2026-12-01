@@ -31,7 +31,7 @@
 #include <utils/common/MsgHandler.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/router/DijkstraRouter.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/emissions/PollutantsInterface.h>
 #include <utils/emissions/HelpersHarmonoise.h>
 #include <libsumo/TraCIConstants.h>
@@ -3042,7 +3042,7 @@ MSBaseVehicle::initMoveReminderOutput(const OptionsCont& oc) {
 
 void
 MSBaseVehicle::traceMoveReminder(const std::string& type, MSMoveReminder* rem, double pos, bool keep) const {
-    OutputDevice& od = OutputDevice::getDeviceByOption("movereminder-output");
+    OutputDevice& od = OptionsCont::getDeviceByOption("movereminder-output");
     od.openTag("movereminder");
     od.writeAttr(SUMO_ATTR_TIME, STEPS2TIME(MSNet::getInstance()->getCurrentTimeStep()));
     od.writeAttr("veh", getID());
