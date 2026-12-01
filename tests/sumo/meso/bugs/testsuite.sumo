@@ -48,6 +48,9 @@ ticket15751
 # problems with tls-penalty and short tls edges
 ticket16014
 
+# use upstream storage for average signal delay on a short unbranched approach
+ticket18136
+
 # too early entry into resolving queue
 ticket18388
 
