@@ -187,8 +187,8 @@ private:
     /// @brief the interval at which to recheck at full segments (<=0 means asap)
     const SUMOTime myFullRecheckInterval;
 
-    /// @brief Edges where a full-segment recheck delay has been reported
-    std::set<int> myWarnedRecheckEdges;
+    /// @brief Edges where a full-segment delay has been reported
+    std::set<int> myWarnedShortEdges;
 
     /// @brief the interval at which to recheck at blocked junctions (<=0 means asap)
     const SUMOTime myLinkRecheckInterval;
