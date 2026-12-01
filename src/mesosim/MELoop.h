@@ -179,30 +179,24 @@ private:
             }
         };
 
-        bool empty() const {
-            return myEvents.empty();
-        }
-        const Key& top() const {
-            return myEvents.begin()->first;
-        }
-        /// @brief Drop all records for the oldest key once its time has passed.
-        void pop() {
-            myEvents.erase(myEvents.begin());
+        SUMOTime firstTime() const {
+            return myFirstTime;
         }
         void add(SUMOTime time, long long int nid) {
             ++myEvents[{time, nid}];
+            myFirstTime = MIN2(myFirstTime, time);
         }
         void clear() {
             myEvents.clear();
+            myFirstTime = SUMOTime_MAX;
         }
+        /// @brief Discard older invalidations and consume one matching event.
         bool consume(SUMOTime time, long long int nid);
 
     private:
         std::map<Key, std::size_t> myEvents;
+        SUMOTime myFirstTime = SUMOTime_MAX;
     };
-
-    /// @brief check whether the current car was invalidated and remove it from myInvalidatedLeaderCars
-    bool wasInvalidated(const LeaderEvent& e);
 
 
     /// @brief leader cars in the segments sorted by exit time

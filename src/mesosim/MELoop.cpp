@@ -84,24 +84,13 @@ MELoop::simulate(SUMOTime tMax) {
             return;
         }
         myLeaderCars.pop();
-        while (!myInvalidatedLeaderCars.empty() && e.time > myInvalidatedLeaderCars.top().time) {
-            myInvalidatedLeaderCars.pop();
-        }
-        if (!myInvalidatedLeaderCars.empty()) {
-            if (wasInvalidated(e)) {
-                continue;
-            }
+        if (e.time >= myInvalidatedLeaderCars.firstTime() && myInvalidatedLeaderCars.consume(e.time, e.nid)) {
+            continue;
         }
         //std::cout << SIMTIME << " checkChar " << e.veh->getID() << " on=" << e.veh->getSegment()->getID() << " t=" << e.time << " nid=" << e.veh->getNumericalID() << "\n";
         checkCar(e.veh);
         assert(myLeaderCars.empty() || myLeaderCars.top().time >= e.time);
     }
-}
-
-
-bool
-MELoop::wasInvalidated(const LeaderEvent& e) {
-    return e.time == myInvalidatedLeaderCars.top().time && myInvalidatedLeaderCars.consume(e.time, e.nid);
 }
 
 
@@ -440,12 +429,25 @@ MELoop::isEnteringRoundabout(const MSEdge& e) {
 
 bool
 MELoop::InvalidatedLeaderEvents::consume(SUMOTime time, long long int nid) {
-    const auto invalidated = myEvents.find({time, nid});
-    if (invalidated == myEvents.end()) {
+    auto first = myEvents.begin();
+    const auto end = myEvents.end();
+    while (first != end && first->first.time < time) {
+        first = myEvents.erase(first);
+    }
+    myFirstTime = first == end ? SUMOTime_MAX : first->first.time;
+    if (first == end || first->first.time != time || first->first.nid > nid) {
+        return false;
+    }
+    const auto invalidated = first->first.nid == nid ? first : myEvents.find({time, nid});
+    if (invalidated == end) {
         return false;
     }
     if (--invalidated->second == 0) {
-        myEvents.erase(invalidated);
+        const bool wasFirst = invalidated == first;
+        const auto following = myEvents.erase(invalidated);
+        if (wasFirst) {
+            myFirstTime = following == end ? SUMOTime_MAX : following->first.time;
+        }
     }
     return true;
 }
