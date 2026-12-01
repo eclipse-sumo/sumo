@@ -171,6 +171,7 @@ MSRoutingEngine::_initEdgeWeights(std::vector<double>& edgeSpeeds, std::vector<s
     if (edgeSpeeds.empty()) {
         const OptionsCont& oc = OptionsCont::getOptions();
         const bool useLoaded = oc.getBool("device.rerouting.init-with-loaded-weights");
+        const bool initTurnTravelTimes = MSGlobals::gWeightsSeparateTurns && &edgeSpeeds == &myEdgeSpeeds;
         const double currentSecond = SIMTIME;
         for (const MSEdge* const edge : MSNet::getInstance()->getEdgeControl().getEdges()) {
             while (edge->getNumericalID() >= (int)edgeSpeeds.size()) {
@@ -178,7 +179,7 @@ MSRoutingEngine::_initEdgeWeights(std::vector<double>& edgeSpeeds, std::vector<s
                 if (myAdaptationSteps > 0) {
                     pastEdgeSpeeds.push_back(std::vector<double>());
                 }
-                if (MSGlobals::gWeightsSeparateTurns && edgeSpeeds == myEdgeSpeeds) {
+                if (initTurnTravelTimes) {
                     myEdgeTravelTimes.push_back(TimeAndCount(0, 0));
                 }
             }
