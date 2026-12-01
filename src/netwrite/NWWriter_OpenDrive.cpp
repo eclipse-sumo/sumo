@@ -34,7 +34,7 @@
 #include <utils/common/StdDefs.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/StringTokenizer.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <regex>
 
 #define INVALID_ID -1

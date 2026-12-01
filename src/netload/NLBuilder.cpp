@@ -27,8 +27,9 @@
 #include <map>
 
 #include <utils/common/MsgHandler.h>
+#include <utils/common/RandHelper.h>
 #include <utils/common/StringTokenizer.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/options/Option.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/options/OptionsIO.h>
@@ -360,7 +361,7 @@ NLBuilder::init(const bool isLibsumo) {
         MsgHandler::setFactory(&MsgHandlerSynchronized::create);
     }
 #endif
-    MsgHandler::initOutputOptions();
+    SystemFrame::initOutputOptions();
     initRandomness();
     MSFrame::setMSGlobals(oc);
     MSVehicleControl* vc = nullptr;
@@ -398,7 +399,7 @@ NLBuilder::init(const bool isLibsumo) {
 
 void
 NLBuilder::initRandomness() {
-    RandHelper::initRandGlobal();
+    SystemFrame::initRandGlobal();
     OptionsCont& options = OptionsCont::getOptions();
     const int seed = RandHelper::getSeed();
     if (options.getBool("random")) {

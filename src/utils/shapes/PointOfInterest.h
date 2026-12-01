@@ -27,7 +27,7 @@
 #include <utils/common/Parameterised.h>
 #include <utils/common/StringBijection.h>
 #include <utils/common/StringUtils.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/geom/Position.h>
 #include <utils/iodevices/OutputDevice.h>
 

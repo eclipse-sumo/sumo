@@ -28,10 +28,11 @@
 #include <utils/common/ToString.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/MsgHandler.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/vehicle/SUMOVTypeParameter.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/iodevices/OutputDevice.h>
+#include <utils/sysframe/XMLHelpers.h>
 #include "RORouteDef.h"
 #include "RORoute.h"
 #include "ROVehicle.h"
@@ -196,7 +197,7 @@ ROPerson::Stop::saveAsXML(OutputDevice& os, const bool /*extended*/, const bool 
     if (comment != "") {
         comment =  " <!-- " + comment + " -->";
     }
-    stopDesc.writeParams(os);
+    XMLHelpers::writeParams(os, stopDesc);
     os.closeTag(comment);
 }
 
@@ -585,7 +586,7 @@ ROPerson::saveAsXML(OutputDevice& os, OutputDevice* const typeos, bool asAlterna
     }
 
     // write params
-    getParameter().writeParams(os);
+    XMLHelpers::writeParams(os, getParameter());
     os.closeTag();
 }
 

@@ -30,7 +30,7 @@
 #include <microsim/MSVehicleControl.h>
 #include <microsim/MSLane.h>
 #include <utils/iodevices/OutputDevice.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 
 #include "MSVTypeProbe.h"
 
