@@ -94,6 +94,8 @@ edge is by setting its maximum speed using **--ramps.max-ramp-speed** {{DT_FLOAT
 in m/s). Furthermore, **--ramps.ramp-length** tells [netconvert](../netconvert.md) how
 long the added ramp shall be in meters.
 
+If a mapped ramp already runs directly alongside the highway, ramp guessing can move the junction so the parallel section becomes part of the widened highway. Vehicles can then change lanes along that section.
+
 !!! note
     Normally, we keep **--ramps.ramp-length** unset and let the geometry computation do the rest.
 

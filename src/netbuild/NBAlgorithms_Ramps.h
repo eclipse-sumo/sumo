@@ -93,7 +93,8 @@ private:
      * @param[in] dontSplit Whether no edges shall be split
      * @param[in, filled] incremented The list of edges which lane number was already incremented
      */
-    void buildOnRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDistrictCont& dc, double rampLength, bool dontSplit, bool addLanes);
+    void buildOnRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDistrictCont& dc, double rampLength, bool dontSplit, bool addLanes,
+                     const std::set<std::string>* noramps = nullptr);
 
 
     /** @brief Builds an off-ramp ending at the given node
@@ -106,7 +107,12 @@ private:
      * @param[in, filled] incremented The list of edges which lane number was already incremented
      */
     void buildOffRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDistrictCont& dc, double rampLength, bool dontSplit, bool addLanes,
-                      const std::set<NBNode*, ComparatorIdLess>& potOnRamps);
+                      const std::set<NBNode*, ComparatorIdLess>& potOnRamps, const std::set<std::string>* noramps = nullptr);
+
+
+    /// @brief Reuse the parallel part of a mapped ramp as lanes of the adjacent highway.
+    static double moveExistingRampJunction(NBNodeCont& nodes, NBNode* node, NBEdge* highway, NBEdge* ramp, NBEdge* continuation,
+                                          bool onRamp, const std::set<std::string>& noramps);
 
 
     static void getOnRampEdges(NBNode* n, NBEdge** potHighway, NBEdge** potRamp, NBEdge** other);
