@@ -43,12 +43,15 @@ s.bind(('', PORT))
 
 sumoProc = subprocess.Popen([sumoBinary, "--remote-port", str(PORT)] + addOption + sumoOptions,
                             stdout=sys.stdout)
+error = None
 try:
     traci.init(PORT, numRetries=5)
     traci.close()
 except traci.FatalTraCIError as e:
-    print(e, file=sys.stderr)
+    error = str(e)
 sumoProc.wait()
+if error is not None:
+    print(error, file=sys.stderr)
 sys.stdout.flush()
 if os.path.exists("lastrun.stderr"):
     f = open("lastrun.stderr")
