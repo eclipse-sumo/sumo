@@ -21,6 +21,10 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <iomanip>
+#include <locale>
+#include <sstream>
+
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/common/StringUtils.h>
@@ -110,7 +114,7 @@ SUMOVehicleParameter::write(OutputDevice& dev, const OptionsCont& oc, const Sumo
             if (repetitionOffset >= 0 && !wasSet(VEHPARS_POISSON_SET)) {
                 dev.writeAttr(SUMO_ATTR_PERIOD, StringUtils::adjustDecimalValue(STEPS2TIME(repetitionOffset), 20));
             } else {
-                dev.writeAttr(SUMO_ATTR_PERIOD, "exp(" + StringUtils::adjustDecimalValue(poissonRate, 20) + ")");
+                dev.writeAttr(SUMO_ATTR_PERIOD, formatPoissonPeriod(poissonRate));
             }
         }
         if (wasSet(VEHPARS_PROB_SET) && repetitionProbability > 0) {
@@ -1106,6 +1110,15 @@ SUMOVehicleParameter::getArrivalSpeed() const {
 }
 
 
+std::string
+SUMOVehicleParameter::formatPoissonPeriod(double rate) {
+    std::ostringstream period;
+    period.imbue(std::locale::classic());
+    period << "exp(" << std::setprecision(std::numeric_limits<double>::max_digits10) << rate << ')';
+    return period.str();
+}
+
+
 void
 SUMOVehicleParameter::incrementFlow(double scale, SumoRNG* rng) {
     repetitionsDone++;
@@ -1115,9 +1128,12 @@ SUMOVehicleParameter::incrementFlow(double scale, SumoRNG* rng) {
             repetitionTotalOffset += (SUMOTime)((double)repetitionOffset / scale);
         } else {
             assert(poissonRate > 0);
-            // we need to cache this do avoid double generation of the rng in the TIME2STEPS macro
-            const double r = RandHelper::randExp(poissonRate, rng);
-            repetitionTotalOffset += TIME2STEPS(r / scale);
+            const double gap = RandHelper::randExp(poissonRate, rng) / scale;
+            // A very sparse flow can sample a gap beyond the representable time range.
+            const SUMOTime offset = gap >= STEPS2TIME(SUMOTime_MAX) ? SUMOTime_MAX : TIME2STEPS(gap);
+            const SUMOTime maximumOffset = SUMOTime_MAX - MAX2(0LL, depart);
+            repetitionTotalOffset = offset > 0 && repetitionTotalOffset > maximumOffset - offset
+                                    ? maximumOffset : repetitionTotalOffset + offset;
         }
     }
 }

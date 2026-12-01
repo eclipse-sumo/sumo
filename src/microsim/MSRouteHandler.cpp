@@ -933,12 +933,14 @@ MSRouteHandler::closeTransportableFlow() {
             }
         } else {
             SUMOTime depart = myVehicleParameter->depart;
-            if (myVehicleParameter->repetitionOffset < 0) {
+            const bool poisson = myVehicleParameter->repetitionOffset < 0;
+            if (poisson) {
                 // poisson: randomize first depart
                 myVehicleParameter->incrementFlow(1, &myParsingRNG);
             }
-            for (; i < myVehicleParameter->repetitionNumber && (myVehicleParameter->repetitionNumber != std::numeric_limits<long long int>::max()
-                    || depart + myVehicleParameter->repetitionTotalOffset <= myVehicleParameter->repetitionEnd); i++) {
+            const SUMOTime latestDeparture = myVehicleParameter->repetitionEnd - (poisson ? 1 : 0);
+            for (; i < myVehicleParameter->repetitionNumber && ((!poisson && myVehicleParameter->repetitionNumber != std::numeric_limits<long long int>::max())
+                    || depart + myVehicleParameter->repetitionTotalOffset <= latestDeparture); i++) {
                 // type existence has been checked on opening
                 MSVehicleType* const type = MSNet::getInstance()->getVehicleControl().getVType(myVehicleParameter->vtypeid, &myParsingRNG);
                 addFlowTransportable(depart + myVehicleParameter->repetitionTotalOffset, type, baseID, i);

@@ -831,6 +831,9 @@ public:
     mutable long long int parametersSet;
 
 public:
+    /// @brief Serialize an exponential arrival rate without loss of precision.
+    static std::string formatPoissonPeriod(double rate);
+
     /// @brief increment flow
     void incrementFlow(double scale, SumoRNG* rng = nullptr);
 

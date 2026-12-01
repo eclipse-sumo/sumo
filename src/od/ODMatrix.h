@@ -304,9 +304,10 @@ protected:
      * @param[in] uniform Information whether departure times shallbe uniformly spread or random
      * @param[in] differSourceSink whether source and sink shall be different edges
      * @param[in] prefix A prefix for the vehicle names
+     * @param[in] demand The cell demand including any residual from preceding cells
      * @return The number of left vehicles to insert
      */
-    double computeDeparts(ODCell* cell,
+    double computeDeparts(ODCell* cell, double demand,
                           int& vehName, std::vector<ODVehicle>& into,
                           const bool uniform, const bool differSourceSink,
                           const std::string& prefix);
