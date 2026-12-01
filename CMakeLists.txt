@@ -525,11 +525,11 @@ if (ENABLE_FMT)
         if (fmt_FOUND)
             message(STATUS "Found FMT (SUMOLibraries): " ${fmt_DIR})
         endif ()
-    else()
+    else ()
         find_package(fmt 8.0 QUIET)
     endif ()
     if (fmt_FOUND)
-        link_libraries(fmt::fmt)
+        set(FMT_LIBRARY fmt::fmt)
         set(HAVE_FMT 1)
         set(ENABLED_FEATURES "${ENABLED_FEATURES} FMT")
     endif ()
@@ -698,19 +698,6 @@ endif ()
 
 include_directories(${CMAKE_CURRENT_BINARY_DIR}/src)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src)
-
-set(commonlibs
-        utils_distribution utils_handlers utils_shapes utils_options
-        utils_xml utils_geom utils_common utils_importio utils_iodevices utils_traction_wire foreign_tcpip
-        ${XercesC_LIBRARIES} ${ZLIB_LIBRARIES} ${PROJ_LIBRARY} ${Intl_LIBRARIES} ${PARQUET_LIBRARY} ${CMAKE_DL_LIBS})
-if (WIN32)
-    set(commonlibs ${commonlibs} ws2_32)
-endif ()
-if (PPROF)
-    set(commonlibs ${commonlibs} profiler)
-endif ()
-set(commonvehiclelibs
-        utils_emissions foreign_phemlight foreign_phemlight_V5 utils_vehicle ${commonlibs} ${FOX_LIBRARY})
 
 # set custom name and folder for ALL_BUILD and ZERO_CHECK in visual studio solutions
 set_property(GLOBAL PROPERTY USE_FOLDERS ON)

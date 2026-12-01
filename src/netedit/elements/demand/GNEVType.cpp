@@ -882,7 +882,7 @@ GNEVType::isValid(SumoXMLAttr key, const std::string& value) {
         case SUMO_ATTR_HEIGHT:
             return canParse<double>(value);
         case SUMO_ATTR_IMGFILE:
-            return SUMOXMLDefinitions::isValidFilename(value);
+            return StringUtils::isValidFilename(value);
         case SUMO_ATTR_LANE_CHANGE_MODEL:
             return SUMOXMLDefinitions::LaneChangeModels.hasString(value);
         case SUMO_ATTR_CAR_FOLLOW_MODEL:
@@ -906,7 +906,7 @@ GNEVType::isValid(SumoXMLAttr key, const std::string& value) {
         case SUMO_ATTR_PROB:
             return canParse<double>(value) && (parse<double>(value) >= 0);
         case SUMO_ATTR_OSGFILE:
-            return SUMOXMLDefinitions::isValidFilename(value);
+            return StringUtils::isValidFilename(value);
         case SUMO_ATTR_CARRIAGE_LENGTH:
             return canParse<double>(value) && (parse<double>(value) >= -1);
         case SUMO_ATTR_LOCOMOTIVE_LENGTH:

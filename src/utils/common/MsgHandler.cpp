@@ -31,7 +31,6 @@
 #else
 #include <unistd.h>
 #endif
-#include <utils/options/OptionsCont.h>
 #include <utils/iodevices/OutputDevice.h>
 #include <utils/common/UtilExceptions.h>
 #include "MsgHandler.h"
@@ -284,49 +283,6 @@ MsgHandler::setupI18n(const std::string& locale) {
     myWarningPrefix = TL("Warning: ");
     myErrorPrefix = TL("Error: ");
     gLocaleInitialized = true;
-}
-
-
-void
-MsgHandler::initOutputOptions() {
-    // initialize console properly
-    OutputDevice::getDevice("stdout");
-    OutputDevice::getDevice("stderr");
-    OptionsCont& oc = OptionsCont::getOptions();
-    getWarningInstance()->setAggregationThreshold(oc.getInt("aggregate-warnings"));
-    getErrorInstance()->setAggregationThreshold(oc.getInt("aggregate-warnings"));
-    if (oc.getBool("no-warnings")) {
-        getWarningInstance()->removeRetriever(&OutputDevice::getDevice("stderr"));
-    }
-    // build the logger if possible
-    if (oc.isSet("log", false)) {
-        OutputDevice* logFile = &OutputDevice::getDevice(oc.getString("log"));
-        getErrorInstance()->addRetriever(logFile);
-        if (!oc.getBool("no-warnings")) {
-            getWarningInstance()->addRetriever(logFile);
-        }
-        getMessageInstance()->addRetriever(logFile);
-        if (oc.getBool("log.timestamps")) {
-            myWriteTimestamps = true;
-        }
-        if (oc.getBool("log.processid")) {
-            myWriteProcessId = true;
-        }
-    }
-    if (oc.isSet("message-log", false)) {
-        OutputDevice* logFile = &OutputDevice::getDevice(oc.getString("message-log"));
-        getMessageInstance()->addRetriever(logFile);
-    }
-    if (oc.isSet("error-log", false)) {
-        OutputDevice* logFile = &OutputDevice::getDevice(oc.getString("error-log"));
-        getErrorInstance()->addRetriever(logFile);
-        getWarningInstance()->addRetriever(logFile);
-    }
-    if (oc.getBool("verbose")) {
-        getErrorInstance()->myInitialMessages.push_back("Repeating initial error messages:");
-    } else {
-        getMessageInstance()->removeRetriever(&OutputDevice::getDevice("stdout"));
-    }
 }
 
 
