@@ -31,7 +31,7 @@
 #include <netbuild/NBTrafficLightDefinition.h>
 #include <netbuild/NBNode.h>
 #include <netbuild/NBNetBuilder.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/xml/SUMOXMLDefinitions.h>
 #include <utils/common/StringTokenizer.h>

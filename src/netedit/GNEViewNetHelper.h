@@ -29,7 +29,7 @@
 #include <utils/gui/div/GUIGlobalViewObjectsHandler.h>
 #include <utils/gui/globjects/GUIGlObject.h>
 #include <utils/gui/globjects/GUIGlObjectTypes.h>
-#include <utils/xml/CommonXMLStructure.h>
+#include <utils/handlers/CommonXMLStructure.h>
 
 // ===========================================================================
 // enum
