@@ -68,6 +68,83 @@ const std::string MESegment::OVERRIDE_TLS_PENALTIES("meso.tls.control");
 
 
 // ===========================================================================
+// MESegment::VehicleQueue method definitions
+// ===========================================================================
+void
+MESegment::VehicleQueue::grow() {
+    assert((std::size_t)mySize == myCapacity);
+    const std::size_t capacity = std::max(std::size_t(1), myCapacity * 2);
+    auto storage = std::make_unique<MEVehicle*[]>(capacity);
+    if (mySize != 0) {
+        const int firstSize = mySize - myHead;
+        std::copy_n(myStorage.get() + myHead, firstSize, storage.get());
+        std::copy_n(myStorage.get(), myHead, storage.get() + firstSize);
+    }
+    myStorage = std::move(storage);
+    myCapacity = capacity;
+    myHead = 0;
+}
+
+
+void
+MESegment::VehicleQueue::push_front(MEVehicle* veh) {
+    if ((std::size_t)mySize == myCapacity) {
+        grow();
+    }
+    myStorage[physicalIndex(mySize)] = veh;
+    ++mySize;
+}
+
+
+void
+MESegment::VehicleQueue::push_back(MEVehicle* veh) {
+    if ((std::size_t)mySize == myCapacity) {
+        grow();
+    }
+    myHead = (int)((myHead + myCapacity - 1) & (myCapacity - 1));
+    myStorage[myHead] = veh;
+    ++mySize;
+}
+
+
+void
+MESegment::VehicleQueue::insertAfterFront(MEVehicle* veh) {
+    assert(!empty());
+    push_front(veh);
+    std::swap(myStorage[physicalIndex(mySize - 1)], myStorage[physicalIndex(mySize - 2)]);
+}
+
+
+void
+MESegment::VehicleQueue::pop_back() {
+    assert(!empty());
+    myHead = physicalIndex(1);
+    --mySize;
+}
+
+
+void
+MESegment::VehicleQueue::erase(const_iterator vehicle) {
+    assert(vehicle.myQueue == this && vehicle != end());
+    for (int offset = mySize - 1 - vehicle.myIndex; offset < mySize - 1; ++offset) {
+        myStorage[physicalIndex(offset)] = myStorage[physicalIndex(offset + 1)];
+    }
+    --mySize;
+}
+
+
+std::vector<MEVehicle*>
+MESegment::VehicleQueue::toVector() const {
+    std::vector<MEVehicle*> result;
+    result.reserve(mySize);
+    for (MEVehicle* veh : *this) {
+        result.push_back(veh);
+    }
+    return result;
+}
+
+
+// ===========================================================================
 // MESegment::Queue method definitions
 // ===========================================================================
 MEVehicle*
@@ -372,7 +449,7 @@ MESegment::prepareDetectorForWriting(MSMoveReminder& data, int queueIndex) {
     if (queueIndex == -1) {
         for (const Queue& q : myQueues) {
             SUMOTime earliestExitTime = currentTime;
-            for (std::vector<MEVehicle*>::const_reverse_iterator i = q.getVehicles().rbegin(); i != q.getVehicles().rend(); ++i) {
+            for (auto i = q.getVehicles().rbegin(); i != q.getVehicles().rend(); ++i) {
                 const SUMOTime exitTime = MAX2(earliestExitTime, (*i)->getEventTime());
                 (*i)->updateDetectorForWriting(&data, currentTime, exitTime);
                 earliestExitTime = exitTime + tauWithVehLength(myTau_ff, (*i)->getVehicleType().getLengthWithGap(), (*i)->getVehicleType().getCarFollowModel().getHeadwayTime());
@@ -380,7 +457,7 @@ MESegment::prepareDetectorForWriting(MSMoveReminder& data, int queueIndex) {
         }
     } else {
         SUMOTime earliestExitTime = currentTime;
-        for (std::vector<MEVehicle*>::const_reverse_iterator i = myQueues[queueIndex].getVehicles().rbegin(); i != myQueues[queueIndex].getVehicles().rend(); ++i) {
+        for (auto i = myQueues[queueIndex].getVehicles().rbegin(); i != myQueues[queueIndex].getVehicles().rend(); ++i) {
             const SUMOTime exitTime = MAX2(earliestExitTime, (*i)->getEventTime());
             (*i)->updateDetectorForWriting(&data, currentTime, exitTime);
             earliestExitTime = exitTime + tauWithVehLength(myTau_ff, (*i)->getVehicleType().getLengthWithGap(), (*i)->getVehicleType().getCarFollowModel().getHeadwayTime());
@@ -515,7 +592,7 @@ MESegment::getMeanSpeed(bool useCached) const {
             const SUMOTime tau = q.getOccupancy() < myJamThreshold ? myTau_ff : myTau_jf;
             SUMOTime earliestExitTime = currentTime;
             count += q.size();
-            for (std::vector<MEVehicle*>::const_reverse_iterator veh = q.getVehicles().rbegin(); veh != q.getVehicles().rend(); ++veh) {
+            for (auto veh = q.getVehicles().rbegin(); veh != q.getVehicles().rend(); ++veh) {
                 v += (*veh)->getConservativeSpeed(earliestExitTime); // earliestExitTime is updated!
                 earliestExitTime += tauWithVehLength(tau, (*veh)->getVehicleType().getLengthWithGap(), (*veh)->getVehicleType().getCarFollowModel().getHeadwayTime());
             }
@@ -551,7 +628,7 @@ MESegment::updateMesoPositions() const {
                                 ? std::round(getCapacity() / segLength) : 1.;
     const double now = SIMTIME;
     for (int qIdx = 0; qIdx < numQueues(); ++qIdx) {
-        const std::vector<MEVehicle*> queue = getQueue(qIdx);
+        const std::vector<MEVehicle*> queue = getQueue(qIdx).toVector();
         const int queueSize = (int)queue.size();
         SUMOTime earliestExitTime = getQueueBlockTime(qIdx);
         int overlap = 0;
@@ -846,7 +923,7 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
     Queue& q = myQueues[qIdx];
     const double maxSpeedOnEdge = getVehicleMaxSpeed(*veh, qIdx);
     const double uspeed = MAX2(maxSpeedOnEdge, MESO_MIN_SPEED);
-    std::vector<MEVehicle*>& cars = q.getModifiableVehicles();
+    VehicleQueue& cars = q.getModifiableVehicles();
     MEVehicle* newLeader = nullptr; // first vehicle in the current queue
     const SUMOTime stopTime = veh->checkStop(time);
     SUMOTime tleave = MAX2(stopTime + TIME2STEPS(myLength / uspeed) + getLinkPenalty(veh), q.getBlockTime());
@@ -861,7 +938,7 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
     } else {
         myEdge.lock();
         if (cars.empty()) {
-            cars.push_back(veh);
+            cars.push_front(veh);
             newLeader = veh;
         } else {
             SUMOTime leaderOut = cars[0]->getEventTime();
@@ -875,10 +952,10 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
                     MSGlobals::gMesoNet->removeLeaderCar(cars[0]);
                     newLeader = veh;
                 }
-                cars.insert(cars.begin() + 1, veh);
+                cars.insertAfterFront(veh);
             } else {
                 tleave = MAX2(leaderOut + tauWithVehLength(myTau_ff, cars[0]->getVehicleType().getLengthWithGap(), cars[0]->getVehicleType().getCarFollowModel().getHeadwayTime()), tleave);
-                cars.insert(cars.begin(), veh);
+                cars.push_front(veh);
             }
         }
         invalidateMesoPositions();
@@ -931,7 +1008,7 @@ MESegment::vaporizeAnyCar(SUMOTime currentTime, const MSDetectorFileOutput* filt
 
 
 void
-MESegment::setSpeedForQueue(double newSpeed, SUMOTime currentTime, SUMOTime blockTime, const std::vector<MEVehicle*>& vehs) {
+MESegment::setSpeedForQueue(double newSpeed, SUMOTime currentTime, SUMOTime blockTime, const VehicleQueue& vehs) {
     MEVehicle* v = vehs.back();
     SUMOTime oldEarliestExitTime = currentTime;
     const SUMOTime oldExit = MAX2(oldEarliestExitTime, v->getEventTime());
@@ -943,7 +1020,7 @@ MESegment::setSpeedForQueue(double newSpeed, SUMOTime currentTime, SUMOTime bloc
         v->setEventTime(newEvent);
         MSGlobals::gMesoNet->addLeaderCar(v, getLink(v));
     }
-    for (std::vector<MEVehicle*>::const_reverse_iterator i = vehs.rbegin() + 1; i != vehs.rend(); ++i) {
+    for (auto i = std::next(vehs.rbegin()); i != vehs.rend(); ++i) {
         const SUMOTime oldExitTime = MAX2(oldEarliestExitTime, (*i)->getEventTime());
         (*i)->updateDetectors(currentTime, oldExitTime, false);
         const SUMOTime minTau = tauWithVehLength(myTau_ff, (*i)->getVehicleType().getLengthWithGap(), (*i)->getVehicleType().getCarFollowModel().getHeadwayTime());
@@ -1011,7 +1088,7 @@ MESegment::saveState(OutputDevice& out) const {
             out.openTag(SUMO_TAG_VIEWSETTINGS_VEHICLES);
             out.writeAttr(SUMO_ATTR_TIME, toString<SUMOTime>(q.getBlockTime()));
             out.writeAttr(SUMO_ATTR_BLOCKTIME, toString<SUMOTime>(q.getEntryBlockTime()));
-            out.writeAttr(SUMO_ATTR_VALUE, q.getVehicles());
+            out.writeAttr(SUMO_ATTR_VALUE, q.getVehicles().toVector());
             const std::string extra = getQueueExtraState(i);
             if (extra != "") {
                 out.writeAttr(SUMO_ATTR_STATE, extra);

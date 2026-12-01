@@ -302,7 +302,7 @@ GUIMEVehicle::getCenteringBoundary() const {
     const int queIdx = getQueIndex();
     if (segment != nullptr && queIdx != MESegment::PARKING_QUEUE) {
         vehiclePosition = segment->getLength();
-        const std::vector<MEVehicle*>& queue = segment->getQueue(queIdx);
+        const auto& queue = segment->getQueue(queIdx);
         for (auto it = queue.rbegin(); it != queue.rend(); ++it) {
             const MEVehicle* const v = *it;
             const double intendedLeave = MIN2(v->getEventTimeSeconds(), v->getBlockTimeSeconds());

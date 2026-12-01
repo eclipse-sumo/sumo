@@ -20,7 +20,10 @@
 #pragma once
 #include <config.h>
 
+#include <cstddef>
 #include <vector>
+#include <iterator>
+#include <memory>
 #include <cassert>
 #include <utils/common/SUMOVehicleClass.h>
 #include <utils/common/Named.h>
@@ -85,17 +88,119 @@ public:
 
 
 protected:
+    // A circular queue ordered from the latest arrival to the departing vehicle.
+    class VehicleQueue {
+    public:
+        class const_iterator {
+        public:
+            using iterator_category = std::bidirectional_iterator_tag;
+            using value_type = MEVehicle*;
+            using difference_type = std::ptrdiff_t;
+            using reference = MEVehicle* const&;
+            using pointer = MEVehicle* const*;
+
+            const_iterator() = default;
+            reference operator*() const {
+                return (*myQueue)[myIndex];
+            }
+            pointer operator->() const {
+                return &**this;
+            }
+            const_iterator& operator++() {
+                ++myIndex;
+                return *this;
+            }
+            const_iterator operator++(int) {
+                const_iterator previous = *this;
+                ++*this;
+                return previous;
+            }
+            const_iterator& operator--() {
+                --myIndex;
+                return *this;
+            }
+            const_iterator operator--(int) {
+                const_iterator previous = *this;
+                --*this;
+                return previous;
+            }
+            bool operator==(const const_iterator& other) const {
+                return myQueue == other.myQueue && myIndex == other.myIndex;
+            }
+            bool operator!=(const const_iterator& other) const {
+                return !(*this == other);
+            }
+
+        private:
+            friend class VehicleQueue;
+            const_iterator(const VehicleQueue* queue, int index) : myQueue(queue), myIndex(index) {}
+            const VehicleQueue* myQueue = nullptr;
+            int myIndex = 0;
+        };
+
+        int size() const {
+            return mySize;
+        }
+        bool empty() const {
+            return mySize == 0;
+        }
+        MEVehicle* const& operator[](int index) const {
+            assert(index >= 0 && index < mySize);
+            return myStorage[physicalIndex(mySize - 1 - index)];
+        }
+        MEVehicle* back() const {
+            assert(!empty());
+            return myStorage[myHead];
+        }
+        const_iterator begin() const {
+            return const_iterator(this, 0);
+        }
+        const_iterator end() const {
+            return const_iterator(this, mySize);
+        }
+        auto rbegin() const {
+            return std::make_reverse_iterator(end());
+        }
+        auto rend() const {
+            return std::make_reverse_iterator(begin());
+        }
+        void clear() {
+            myHead = 0;
+            mySize = 0;
+        }
+        void push_front(MEVehicle* veh);
+        void push_back(MEVehicle* veh);
+        void insertAfterFront(MEVehicle* veh);
+        void pop_back();
+        void erase(const_iterator vehicle);
+
+        std::vector<MEVehicle*> toVector() const;
+
+    private:
+        void grow();
+        int physicalIndex(int offset) const {
+            // The storage capacity is always a power of two.
+            return (int)((myHead + (std::size_t)offset) & (myCapacity - 1));
+        }
+
+        std::unique_ptr<MEVehicle*[]> myStorage;
+        std::size_t myCapacity = 0;
+        int myHead = 0;
+        int mySize = 0;
+    };
+
+
     class Queue {
     public:
         Queue(const SVCPermissions permissions) : myPermissions(permissions) {}
         inline int size() const {
             return (int)myVehicles.size();
         }
-        inline const std::vector<MEVehicle*>& getVehicles() const {
+        inline const VehicleQueue& getVehicles() const {
             return myVehicles;
         }
         MEVehicle* remove(MEVehicle* v);
-        inline std::vector<MEVehicle*>& getModifiableVehicles() {
+        inline VehicleQueue& getModifiableVehicles() {
             return myVehicles;
         }
         inline double getOccupancy() const {
@@ -137,7 +242,7 @@ protected:
         /// The vClass permissions for this queue
         SVCPermissions myPermissions;
 
-        std::vector<MEVehicle*> myVehicles;
+        VehicleQueue myVehicles;
 
         /// @brief The occupied space (in m) in the queue
         double myOccupancy = 0.;
@@ -241,7 +346,7 @@ public:
     /** @brief Returns the cars in the queue with the given index for visualization
      * @return the Queue (XXX not thread-safe!)
      */
-    inline const std::vector<MEVehicle*>& getQueue(int index) const {
+    inline const VehicleQueue& getQueue(int index) const {
         assert(index < (int)myQueues.size());
         return myQueues[index].getVehicles();
     }
@@ -555,7 +660,7 @@ protected:
     bool overtake(const MEVehicle* veh) const;
 
     void setSpeedForQueue(double newSpeed, SUMOTime currentTime,
-                          SUMOTime blockTime, const std::vector<MEVehicle*>& vehs);
+                          SUMOTime blockTime, const VehicleQueue& vehs);
 
     /** @brief compute the new arrival time when switching speed
      */
@@ -655,7 +760,7 @@ protected:
     /// @brief The space (in m) which needs to be occupied before the segment is considered jammed
     double myJamThreshold;
 
-    /// @brief The car queues. Vehicles are inserted in the front and removed in the back
+    /// @brief The car queues. Vehicles are normally inserted at the front and removed at the back
     std::vector<Queue> myQueues;
 
     /// @brief The cached value for the number of vehicles
