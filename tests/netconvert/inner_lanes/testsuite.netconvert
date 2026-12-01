@@ -38,3 +38,6 @@ bidi_unequal
 
 # networks that have dedicated bicycle lanes
 bicycle_lanes
+
+# Keep adjacent movements on the same internal edge despite a turn between them.
+parallel_split_connections

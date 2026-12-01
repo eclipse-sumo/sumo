@@ -1,0 +1,5 @@
+<edges>
+    <edge id="in" from="start" to="J" numLanes="2"/>
+    <edge id="out" from="J" to="end" numLanes="2"/>
+    <edge id="right" from="J" to="turn" numLanes="1"/>
+</edges>
