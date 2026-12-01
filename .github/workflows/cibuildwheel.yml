@@ -40,10 +40,14 @@ jobs:
           # to work around actions/checkout#1467
           ref: ${{ github.ref }}
 
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
       - name: Building sumolib and traci wheels
         run: |
-          sudo apt-get update
-          sudo apt-get install $(cat build_config/build_req_deb.txt)
+          python -m pip install build
           python tools/build_config/version.py --pep440 build_config/pyproject/sumolib.toml pyproject.toml
           python -m build
           python tools/build_config/version.py --pep440 build_config/pyproject/traci.toml pyproject.toml
