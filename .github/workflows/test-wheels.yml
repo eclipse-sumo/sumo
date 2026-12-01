@@ -111,11 +111,10 @@ jobs:
           $TEXTTEST_CALL -a complex,tools
         fi
 
-    - name: Cleaning up test environment
+    - name: Clearing SUMO_HOME for libsumo tests
+      if: ${{ matrix.shard == 'python' }}
       shell: bash
-      run: |
-        rm -rf testenv
-        echo 'SUMO_HOME=' >> $GITHUB_ENV
+      run: echo 'SUMO_HOME=' >> "$GITHUB_ENV"
 
     - name: Preparing Python environment for libsumo
       if: ${{ matrix.shard == 'python' }}
@@ -158,6 +157,10 @@ jobs:
       if: ${{ matrix.shard == 'python' }}
       shell: bash
       run: |
+        # Some libsumo tests also start the SUMO executable from the CLI wheel.
+        source testenv/*/activate
+        export SUMO_BIN_DIR=$(python -c "import os,sys; print(os.path.dirname(sys.executable))")
+        deactivate
         source libsumo_testenv/*/activate
         tests/runTests.sh -b ci -v ci -a complex.libsumo
 
