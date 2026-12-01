@@ -20,7 +20,7 @@
 #include <config.h>
 
 #include <utils/common/Parameterised.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include "XMLHelpers.h"
 
 

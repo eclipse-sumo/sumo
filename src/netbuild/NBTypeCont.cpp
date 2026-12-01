@@ -27,7 +27,7 @@
 #include <iostream>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/ToString.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/sysframe/XMLHelpers.h>
 
 #include "NBTypeCont.h"

@@ -2,8 +2,9 @@ name: windows-wheels
 
 on:
   push:            # run on push events
-    paths-ignore:  # but ignore everything in the docs subfolder
+    paths-ignore:  # but ignore documentation and markdown files
       - 'docs/**'
+      - '**/*.md'
       - 'src/gui*/**'
       - 'src/netedit/**'
       - 'tests/netedit/**'

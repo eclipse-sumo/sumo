@@ -1134,7 +1134,9 @@ MSLCM_LC2013::_wantsChange(
     assert(laneOffset == 1 || laneOffset == -1);
     const SUMOTime currentTime = MSNet::getInstance()->getCurrentTimeStep();
     // compute bestLaneOffset
-    MSVehicle::LaneQ curr, neigh, best;
+    const MSVehicle::LaneQ* curr = nullptr;
+    const MSVehicle::LaneQ* neigh = nullptr;
+    const MSVehicle::LaneQ* best = nullptr;
     int bestLaneOffset = 0;
     // What do these "dists" mean? Please comment. (Leo) Ad: I now think the following:
     // currentDist is the distance that the vehicle can go on its route without having to
@@ -1161,11 +1163,11 @@ MSLCM_LC2013::_wantsChange(
         //}
         if (preb[p].lane == prebLane && p + laneOffset >= 0) {
             assert(p + prebOffset < (int)preb.size());
-            curr = preb[p];
-            neigh = preb[p + prebOffset];
-            currentDist = curr.length;
-            neighDist = neigh.length;
-            bestLaneOffset = curr.bestLaneOffset;
+            curr = &preb[p];
+            neigh = &preb[p + prebOffset];
+            currentDist = curr->length;
+            neighDist = neigh->length;
+            bestLaneOffset = curr->bestLaneOffset;
             if (bestLaneOffset == 0 && preb[p + prebOffset].bestLaneOffset == 0 && !checkOpposite) {
 #ifdef DEBUG_WANTS_CHANGE
                 if (DEBUG_COND) {
@@ -1178,14 +1180,14 @@ MSLCM_LC2013::_wantsChange(
 #endif
                 bestLaneOffset = prebOffset;
             }
-            best = preb[p + bestLaneOffset];
+            best = &preb[p + bestLaneOffset];
             currIdx = p;
             break;
         }
     }
-    assert(curr.lane != nullptr);
-    assert(neigh.lane != nullptr);
-    assert(best.lane != nullptr);
+    assert(curr->lane != nullptr);
+    assert(neigh->lane != nullptr);
+    assert(best->lane != nullptr);
     // direction specific constants
     const bool right = (laneOffset == -1);
     const double posOnLane = getForwardPos();
@@ -1269,8 +1271,8 @@ MSLCM_LC2013::_wantsChange(
     double laDist = myLookAheadSpeed * LOOK_FORWARD * myStrategicParam * (right ? 1 : myLookaheadLeft);
     laDist += myVehicle.getVehicleType().getLengthWithGap() *  2.;
     const bool hasStoppedLeader = leader.first != 0 && leader.first->isStopped() && leader.second < (currentDist - posOnLane);
-    const bool hasBidiLeader = myVehicle.getLane()->getBidiLane() != nullptr && MSLCHelper::isBidiLeader(leader.first, curr.bestContinuations);
-    const bool hasBidiNeighLeader = neighLane.getBidiLane() != nullptr && MSLCHelper::isBidiLeader(neighLead.first, neigh.bestContinuations);
+    const bool hasBidiLeader = myVehicle.getLane()->getBidiLane() != nullptr && MSLCHelper::isBidiLeader(leader.first, curr->bestContinuations);
+    const bool hasBidiNeighLeader = neighLane.getBidiLane() != nullptr && MSLCHelper::isBidiLeader(neighLead.first, neigh->bestContinuations);
     const bool hasJunctionLeader = leader.first != nullptr && leader.first == neighLead.first;
 
     if (bestLaneOffset == 0 && hasBidiLeader) {
@@ -1313,11 +1315,11 @@ MSLCM_LC2013::_wantsChange(
 
     // Next we assign to roundabout edges a larger distance than to normal edges
     // in order to decrease sense of lc urgency and induce higher usage of inner roundabout lanes.
-    const double roundaboutBonus = MSLCHelper::getRoundaboutDistBonus(myVehicle, myRoundaboutBonus, curr, neigh, best);
+    const double roundaboutBonus = MSLCHelper::getRoundaboutDistBonus(myVehicle, myRoundaboutBonus, *curr, *neigh, *best);
     currentDist += roundaboutBonus;
     neighDist += roundaboutBonus;
 
-    const double usableDist = MAX2(currentDist - posOnLane - best.occupation * JAM_FACTOR, driveToNextStop);
+    const double usableDist = MAX2(currentDist - posOnLane - best->occupation * JAM_FACTOR, driveToNextStop);
     //- (best.lane->getVehicleNumber() * neighSpeed)); // VARIANT 9 jfSpeed
     const double maxJam = MAX2(preb[currIdx + prebOffset].occupation, preb[currIdx].occupation);
     const double vMax = myVehicle.getLane()->getVehicleMaxSpeed(&myVehicle);
@@ -1340,8 +1342,8 @@ MSLCM_LC2013::_wantsChange(
                   << " currentDist=" << currentDist
                   << " usableDist=" << usableDist
                   << " bestLaneOffset=" << bestLaneOffset
-                  << " best.occupation=" << best.occupation
-                  << " best.length=" << best.length
+                  << " best.occupation=" << best->occupation
+                  << " best.length=" << best->length
                   << "\n roundaboutBonus=" << roundaboutBonus
                   << " maxJam=" << maxJam
                   << " neighDist=" << neighDist
@@ -1352,15 +1354,15 @@ MSLCM_LC2013::_wantsChange(
     }
 #endif
 
-    const bool needsStrategic = changeToBest && bestLaneOffset == curr.bestLaneOffset
+    const bool needsStrategic = changeToBest && bestLaneOffset == curr->bestLaneOffset
                                 && currentDistDisallows(usableDist, bestLaneOffset, laDist);
     bool deferStrategic = false;
     if (needsStrategic && (blocked & LCA_BLOCKED) != 0
             && abs(bestLaneOffset) == 1 && !checkOpposite && !isOpposite()
             && !myVehicle.getLane()->getEdge().isInternal() && !myVehicle.hasStops()
-            && curr.bestContinuations.size() == 2 && neigh.bestContinuations.size() > 2) {
-        const MSLane* after = curr.bestContinuations[1];
-        const MSLane* targetAfter = neigh.bestContinuations[1];
+            && curr->bestContinuations.size() == 2 && neigh->bestContinuations.size() > 2) {
+        const MSLane* after = curr->bestContinuations[1];
+        const MSLane* targetAfter = neigh->bestContinuations[1];
         if (after != nullptr && targetAfter != nullptr && after->getParallelLane(laneOffset, false) == targetAfter) {
             const SUMOVehicleClass vClass = myVehicle.getVClass();
             const MSLink* entry = myVehicle.getLane()->getLinkTo(after);
@@ -1478,7 +1480,7 @@ MSLCM_LC2013::_wantsChange(
         } else if (bestLaneOffset == 0
                    && (leader.first == 0 || !leader.first->isStopped())
                    && !hasBidiLeader
-                   && neigh.bestContinuations.back()->getLinkCont().size() != 0
+                   && neigh->bestContinuations.back()->getLinkCont().size() != 0
                    && roundaboutBonus == 0
                    && !checkOpposite
                    && ((myStrategicParam >= 0 && neighDist < TURN_LANE_DIST)
@@ -1536,7 +1538,7 @@ MSLCM_LC2013::_wantsChange(
 
         // letting vehicles merge in at the end of the lane in case of counter-lane change, step#1
         //   if there is a leader and he wants to change to the opposite direction
-        const bool canContinue = curr.bestContinuations.size() > 1;
+        const bool canContinue = curr->bestContinuations.size() > 1;
         bool canReserve = MSLCHelper::updateBlockerLength(myVehicle, neighLead.first, lcaCounter, myLeftSpace - POSITION_EPS, canContinue, myLeadingBlockerLength);
         if (firstBlocked != neighLead.first) {
             canReserve &= MSLCHelper::updateBlockerLength(myVehicle, firstBlocked, lcaCounter, myLeftSpace - POSITION_EPS, canContinue, myLeadingBlockerLength);
@@ -1621,7 +1623,7 @@ MSLCM_LC2013::_wantsChange(
     inconvenience = MIN2(1.0, inconvenience);
 
     const bool speedGainInconvenient = inconvenience > myCooperativeParam;
-    const bool neighOccupancyInconvenient = neigh.lane->getBruttoOccupancy() > curr.lane->getBruttoOccupancy();
+    const bool neighOccupancyInconvenient = neigh->lane->getBruttoOccupancy() > curr->lane->getBruttoOccupancy();
 #ifdef DEBUG_WANTS_CHANGE
     if (DEBUG_COND) {
         std::cout << STEPS2TIME(currentTime)
@@ -1924,7 +1926,7 @@ MSLCM_LC2013::_wantsChange(
         }
     }
     // --------
-    if (changeToBest && bestLaneOffset == curr.bestLaneOffset
+    if (changeToBest && bestLaneOffset == curr->bestLaneOffset
             && myStrategicParam >= 0
             && relativeGain >= 0
             && (right ? mySpeedGainProbabilityRight : mySpeedGainProbabilityLeft) > 0) {
