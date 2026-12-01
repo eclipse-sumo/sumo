@@ -37,7 +37,7 @@
 #include <utils/common/StringUtils.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/UtilExceptions.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/common/ToString.h>
 #include <utils/common/FileHelpers.h>
 #include <utils/options/Option.h>
@@ -263,11 +263,11 @@ main(int argc, char** argv) {
         }
         SystemFrame::checkOptions(oc);
         XMLSubSys::setValidation(oc.getString("xml-validation"), oc.getString("xml-validation.net"), "never");
-        MsgHandler::initOutputOptions();
+        SystemFrame::initOutputOptions();
         if (!RODFFrame::checkOptions()) {
             throw ProcessError();
         }
-        RandHelper::initRandGlobal();
+        SystemFrame::initRandGlobal();
         // load data
         ROLoader loader(oc, false, !oc.getBool("no-step-log"));
         net = new RODFNet(oc.getBool("highway-mode"));
