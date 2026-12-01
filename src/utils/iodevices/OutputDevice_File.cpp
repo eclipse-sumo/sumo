@@ -52,7 +52,7 @@ OutputDevice_File::OutputDevice_File(const std::string& fullName, const bool bin
         return;
 #endif
     }
-    const std::string& localName = XMLSubSys::transcodeToLocal(fullName);
+    const std::string& localName = StringUtils::transcodeLocal(fullName, true);
     const OptionsCont& oc = OptionsCont::getOptions();
     if (!myAmNull && oc.exists("create-folders") && oc.getBool("create-folders")) {
         const auto parent = std::filesystem::path(localName).parent_path();
