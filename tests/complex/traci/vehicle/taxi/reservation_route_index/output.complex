@@ -1,0 +1,5 @@
+19 reservations
+Initial ride 18 ('shared.0', 'shared.1', 'shared.2', 'shared.3')
+Split ride 19
+Rides after split and dispatch [('18', ('lateShared', 'shared.2', 'shared.3')), ('19', ('shared.0', 'shared.1'))]
+Ride after cancellation [('20', ('replacement',))]
