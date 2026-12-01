@@ -120,12 +120,20 @@ jobs:
         if [[ "${{ github.event_name }}" != "pull_request" ]]; then APPS=$APPS,traci; fi
         sumo/tests/runTests.sh -b ci -v ci -a $APPS -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
 
-    - name: Compressing test results
+    - name: Checking for TextTest results
+      id: test-results
       if: failure()
+      run: |
+        if [[ -d ~/.texttest/tmp ]]; then
+          echo "available=true" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: Compressing test results
+      if: failure() && steps.test-results.outputs.available == 'true'
       run: 7z a -bso0 -bsp0 -mx=1 texttesttmp-${{ matrix.os }}.zip ~/.texttest/tmp
 
     - name: Uploading test results
-      if: failure()
+      if: failure() && steps.test-results.outputs.available == 'true'
       uses: actions/upload-artifact@v7
       with:
         path: texttesttmp-${{ matrix.os }}.zip
