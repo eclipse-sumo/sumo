@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-01T19:44:14.535854+00:00 by Eclipse SUMO duarouter v1.28.0-0000000000
+<!-- generated on 2026-12-01T19:45:41.107142+00:00 by Eclipse SUMO duarouter v1.28.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -132,7 +132,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <edge id="left2end_car250.00" traveltime="9.24" effort="0.00"/>
         <edge id="left2end_depart_connector250.00" traveltime="0.00" effort="0.00"/>
         <edge id="left2end_arrival_connector250.00" traveltime="0.00" effort="0.00"/>
-        <edge id="train:left2end" traveltime="152.00" effort="0.00"/>
+        <edge id="train:left2end" traveltime="150.00" effort="0.00"/>
         <edge id="beg_fwd-1.00:beg_car-1.00:taxi" traveltime="300.00" effort="0.00"/>
         <edge id="beg2left_fwd-1.00:beg2left_car-1.00:taxi" traveltime="300.00" effort="0.00"/>
         <edge id="end_fwd-1.00:end_car-1.00:taxi" traveltime="300.00" effort="0.00"/>
