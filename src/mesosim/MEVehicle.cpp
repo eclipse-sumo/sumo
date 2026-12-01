@@ -548,7 +548,8 @@ MEVehicle::updateDetectors(const SUMOTime currentTime, const SUMOTime exitTime, 
         }
     }
     if (reason == MSMoveReminder::NOTIFICATION_JUNCTION || reason == MSMoveReminder::NOTIFICATION_TELEPORT) {
-        myOdometer += getEdge()->getLength();
+        // The route edge still points to the incoming road while crossing an internal edge.
+        myOdometer += getCurrentEdge()->getLength();
     }
 }
 
