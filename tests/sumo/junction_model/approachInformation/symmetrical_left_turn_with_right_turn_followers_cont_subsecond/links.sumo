@@ -1928,7 +1928,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <approaching id="NW" impatience="0.0014" arrivalTime="15.092" leaveTime="34.939" arrivalSpeed="1.2102" arrivalSpeedBraking="1.2102" leaveSpeed="0.0000" willPass="1"/>
         </link>
         <link from=":C_15_0" via="" to="CW_0">
-            <approaching id="NW" impatience="0.0014" arrivalTime="86.110" leaveTime="5086.110" arrivalSpeed="0.0000" arrivalSpeedBraking="0.0000" leaveSpeed="0.0000" willPass="1"/>
+            <approaching id="NW" impatience="0.0014" arrivalTime="18.373" leaveTime="5018.373" arrivalSpeed="0.0000" arrivalSpeedBraking="0.0000" leaveSpeed="0.0000" willPass="1"/>
         </link>
         <link from=":C_16_0" via="" to="CE_0">
             <approaching id="NE" impatience="0.0000" arrivalTime="15.806" leaveTime="16.743" arrivalSpeed="5.3348" arrivalSpeedBraking="5.3348" leaveSpeed="5.3348" willPass="1"/>
@@ -1937,7 +1937,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <approaching id="SE" impatience="0.0014" arrivalTime="15.092" leaveTime="34.939" arrivalSpeed="1.2102" arrivalSpeedBraking="1.2102" leaveSpeed="0.0000" willPass="1"/>
         </link>
         <link from=":C_17_0" via="" to="CE_0">
-            <approaching id="SE" impatience="0.0014" arrivalTime="86.110" leaveTime="5086.110" arrivalSpeed="0.0000" arrivalSpeedBraking="0.0000" leaveSpeed="0.0000" willPass="1"/>
+            <approaching id="SE" impatience="0.0014" arrivalTime="18.373" leaveTime="5018.373" arrivalSpeed="0.0000" arrivalSpeedBraking="0.0000" leaveSpeed="0.0000" willPass="1"/>
         </link>
         <link from=":C_18_0" via="" to="CW_0">
             <approaching id="SW" impatience="0.0000" arrivalTime="15.806" leaveTime="16.743" arrivalSpeed="5.3348" arrivalSpeedBraking="5.3348" leaveSpeed="5.3348" willPass="1"/>
@@ -1948,7 +1948,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <approaching id="NW" impatience="0.0028" arrivalTime="15.379" leaveTime="40.760" arrivalSpeed="0.9464" arrivalSpeedBraking="0.9464" leaveSpeed="0.0000" willPass="1"/>
         </link>
         <link from=":C_15_0" via="" to="CW_0">
-            <approaching id="NW" impatience="0.0028" arrivalTime="86.360" leaveTime="5086.360" arrivalSpeed="0.0000" arrivalSpeedBraking="0.0000" leaveSpeed="0.0000" willPass="1"/>
+            <approaching id="NW" impatience="0.0028" arrivalTime="18.623" leaveTime="5018.623" arrivalSpeed="0.0000" arrivalSpeedBraking="0.0000" leaveSpeed="0.0000" willPass="1"/>
         </link>
         <link from=":C_16_0" via="" to="CE_0">
             <approaching id="NE" impatience="0.0000" arrivalTime="15.815" leaveTime="16.750" arrivalSpeed="5.3479" arrivalSpeedBraking="5.3479" leaveSpeed="5.3479" willPass="1"/>
@@ -1957,7 +1957,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <approaching id="SE" impatience="0.0028" arrivalTime="15.379" leaveTime="40.760" arrivalSpeed="0.9464" arrivalSpeedBraking="0.9464" leaveSpeed="0.0000" willPass="1"/>
         </link>
         <link from=":C_17_0" via="" to="CE_0">
-            <approaching id="SE" impatience="0.0028" arrivalTime="86.360" leaveTime="5086.360" arrivalSpeed="0.0000" arrivalSpeedBraking="0.0000" leaveSpeed="0.0000" willPass="1"/>
+            <approaching id="SE" impatience="0.0028" arrivalTime="18.623" leaveTime="5018.623" arrivalSpeed="0.0000" arrivalSpeedBraking="0.0000" leaveSpeed="0.0000" willPass="1"/>
         </link>
         <link from=":C_18_0" via="" to="CW_0">
             <approaching id="SW" impatience="0.0000" arrivalTime="15.815" leaveTime="16.750" arrivalSpeed="5.3479" arrivalSpeedBraking="5.3479" leaveSpeed="5.3479" willPass="1"/>
@@ -1968,7 +1968,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <approaching id="NW" impatience="0.0042" arrivalTime="15.629" leaveTime="41.010" arrivalSpeed="0.9464" arrivalSpeedBraking="0.9464" leaveSpeed="0.0000" willPass="1"/>
         </link>
         <link from=":C_15_0" via="" to="CW_0">
-            <approaching id="NW" impatience="0.0042" arrivalTime="86.610" leaveTime="5086.610" arrivalSpeed="0.0000" arrivalSpeedBraking="0.0000" leaveSpeed="0.0000" willPass="1"/>
+            <approaching id="NW" impatience="0.0042" arrivalTime="18.873" leaveTime="5018.873" arrivalSpeed="0.0000" arrivalSpeedBraking="0.0000" leaveSpeed="0.0000" willPass="1"/>
         </link>
         <link from=":C_16_0" via="" to="CE_0">
             <approaching id="NE" impatience="0.0000" arrivalTime="15.824" leaveTime="16.757" arrivalSpeed="5.3611" arrivalSpeedBraking="5.3611" leaveSpeed="5.3611" willPass="1"/>
@@ -1977,7 +1977,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <approaching id="SE" impatience="0.0042" arrivalTime="15.629" leaveTime="41.010" arrivalSpeed="0.9464" arrivalSpeedBraking="0.9464" leaveSpeed="0.0000" willPass="1"/>
         </link>
         <link from=":C_17_0" via="" to="CE_0">
-            <approaching id="SE" impatience="0.0042" arrivalTime="86.610" leaveTime="5086.610" arrivalSpeed="0.0000" arrivalSpeedBraking="0.0000" leaveSpeed="0.0000" willPass="1"/>
+            <approaching id="SE" impatience="0.0042" arrivalTime="18.873" leaveTime="5018.873" arrivalSpeed="0.0000" arrivalSpeedBraking="0.0000" leaveSpeed="0.0000" willPass="1"/>
         </link>
         <link from=":C_18_0" via="" to="CW_0">
             <approaching id="SW" impatience="0.0000" arrivalTime="15.824" leaveTime="16.757" arrivalSpeed="5.3611" arrivalSpeedBraking="5.3611" leaveSpeed="5.3611" willPass="1"/>
