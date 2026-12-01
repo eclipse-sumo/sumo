@@ -43,7 +43,7 @@ MSStopOut* MSStopOut::myInstance = nullptr;
 void
 MSStopOut::init() {
     if (OptionsCont::getOptions().isSet("stop-output")) {
-        myInstance = new MSStopOut(OutputDevice::getDeviceByOption("stop-output"));
+        myInstance = new MSStopOut(OptionsCont::getDeviceByOption("stop-output"));
     }
 }
 
