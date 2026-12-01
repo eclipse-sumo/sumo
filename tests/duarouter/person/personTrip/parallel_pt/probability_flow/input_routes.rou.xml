@@ -1,0 +1,12 @@
+<routes>
+    <vType id="train" vClass="rail_urban"/>
+    <route id="trainRoute" edges="train">
+        <stop busStop="beg2left" until="100"/>
+        <stop busStop="left2end" until="150"/>
+    </route>
+    <flow id="line" type="train" route="trainRoute" line="train" begin="0" end="4" probability="1"/>
+    <trip id="early" depart="0" from="beg" to="end"/>
+    <person id="p" depart="8">
+        <personTrip from="beg" to="end" modes="public"/>
+    </person>
+</routes>

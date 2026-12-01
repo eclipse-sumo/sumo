@@ -1,0 +1,4 @@
+--net-file=input_net.net.xml --additional-files=input_additional.add.xml
+--route-files=input_routes.rou.xml -o routes.rou.xml
+--route-steps 2 --routing-threads 2
+--ptline-routing --intermodal-weight-output weights.xml
