@@ -1,3 +1,36 @@
+# Collects the given targets and all their (transitive) static library dependencies into <result>,
+# everything else they link (system libraries, imported targets, flags) goes to <result>_OTHERS
+function(sumo_static_closure result)
+    set(visited)
+    set(others)
+    set(todo ${ARGN})
+    while (todo)
+        list(GET todo 0 item)
+        list(REMOVE_AT todo 0)
+        set(is_static FALSE)
+        if (TARGET ${item})
+            get_target_property(item_type ${item} TYPE)
+            get_target_property(item_imported ${item} IMPORTED)
+            if (item_type STREQUAL "STATIC_LIBRARY" AND NOT item_imported)
+                set(is_static TRUE)
+            endif ()
+        endif ()
+        if (is_static)
+            if (NOT item IN_LIST visited)
+                list(APPEND visited ${item})
+                get_target_property(item_deps ${item} INTERFACE_LINK_LIBRARIES)
+                if (item_deps)
+                    list(APPEND todo ${item_deps})
+                endif ()
+            endif ()
+        elseif (NOT item IN_LIST others)
+            list(APPEND others ${item})
+        endif ()
+    endwhile ()
+    set(${result} ${visited} PARENT_SCOPE)
+    set(${result}_OTHERS ${others} PARENT_SCOPE)
+endfunction()
+
 set(libsumostatic_STAT_SRCS
     Edge.cpp
     Edge.h
@@ -63,6 +96,15 @@ add_dependencies(libsumostatic generate-version-h install_dll)
 set_target_properties(libsumostatic PROPERTIES FOLDER "libsumo" PREFIX ""
     OUTPUT_NAME libsumostatic${BINARY_SUFFIX}
     OUTPUT_NAME_DEBUG libsumostatic${BINARY_SUFFIX}D)
+target_link_libraries(libsumostatic PUBLIC traciserver netload microsim mesosim utils_sysframe)
+
+# libsumo and the simulation libraries reference each other, so executables have to include all of libsumo*static
+# (not only the referenced objects), which is done by linking it as a whole archive on ELF platforms
+if ((GNU_COMPILER OR CLANG_COMPILER) AND NOT APPLE)
+    set(sumo_exe_libs -Wl,--whole-archive libsumostatic -Wl,--no-whole-archive PARENT_SCOPE)
+else ()
+    set(sumo_exe_libs libsumostatic PARENT_SCOPE)
+endif ()
 
 if (FOX_FOUND)
     # libsumoguistatic contains a compiled version of src/libsumo with HAVE_LIBSUMOGUI being defined
@@ -73,17 +115,33 @@ if (FOX_FOUND)
         OUTPUT_NAME libsumoguistatic${BINARY_SUFFIX}
         OUTPUT_NAME_DEBUG libsumoguistatic${BINARY_SUFFIX}D)
     target_compile_definitions(libsumoguistatic PUBLIC HAVE_LIBSUMOGUI)
+    target_link_libraries(libsumoguistatic PUBLIC gui guinetload guisim mesogui utils_tests utils_gui_shortcuts
+                          traciserver netload microsim mesosim utils_sysframe)
+    if ((GNU_COMPILER OR CLANG_COMPILER) AND NOT APPLE)
+        set(sumo_gui_exe_libs -Wl,--whole-archive libsumoguistatic -Wl,--no-whole-archive PARENT_SCOPE)
+    else ()
+        set(sumo_gui_exe_libs libsumoguistatic PARENT_SCOPE)
+    endif ()
 
     # for libsumocpp we need to recompile a third time to make sure everything is in the public interface
     add_library(libsumocpp SHARED ${libsumostatic_STAT_SRCS} GUI.cpp GUI.h)
     target_compile_definitions(libsumocpp PUBLIC HAVE_LIBSUMOGUI)
-    set(sumo_link_libraries ${sumoguilibs} libsumoguistatic)
-    target_link_libraries(libsumocpp PRIVATE ${sumoguilibs})
+    set(sumo_main_lib libsumoguistatic)
+    set(sumo_cpp_deps gui guinetload guisim mesogui utils_tests utils_gui_shortcuts traciserver netload microsim mesosim utils_sysframe)
 else ()
     add_library(libsumocpp SHARED ${libsumostatic_STAT_SRCS})
-    set(sumo_link_libraries ${sumolibs} libsumostatic)
-    target_link_libraries(libsumocpp PRIVATE ${sumolibs})
+    set(sumo_main_lib libsumostatic)
+    set(sumo_cpp_deps traciserver netload microsim mesosim utils_sysframe)
 endif()
+# the shared library has to contain every object file of its (static) dependencies
+sumo_static_closure(sumo_closure ${sumo_cpp_deps})
+if ((GNU_COMPILER OR CLANG_COMPILER) AND NOT APPLE)
+    set(sumo_whole_archive -Wl,--whole-archive ${sumo_closure} -Wl,--no-whole-archive ${sumo_closure_OTHERS})
+else ()
+    set(sumo_whole_archive ${sumo_cpp_deps})
+endif ()
+set(sumo_link_libraries ${sumo_whole_archive} ${sumo_main_lib})
+target_link_libraries(libsumocpp PRIVATE ${sumo_whole_archive})
 # TODO libsumocpp may contain GUI or not, you cannot tell from the name
 add_dependencies(libsumocpp generate-version-h install_dll)
 

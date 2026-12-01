@@ -19,6 +19,7 @@
 /****************************************************************************/
 
 #include <algorithm>
+#include <utils/sysframe/XMLHelpers.h>
 
 #include <microsim/devices/MSDevice_BTreceiver.h>
 #include <netedit/changes/GNEChange_Attribute.h>
@@ -222,7 +223,7 @@ GNEPerson::writeDemandElement(OutputDevice& device) const {
         write(device, OptionsCont::getOptions(), myTagProperty->getXMLTag(), getTypeParent()->getID());
     }
     // write parameters
-    writeParams(device);
+    XMLHelpers::writeParams(device, *this);
     // write child demand elements associated to this person (Rides, Walks...)
     for (const auto& i : getChildDemandElements()) {
         i->writeDemandElement(device);

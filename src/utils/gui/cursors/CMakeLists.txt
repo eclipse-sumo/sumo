@@ -6,3 +6,4 @@ set(utils_gui_cursors_STAT_SRCS
 
 add_library(utils_gui_cursors STATIC ${utils_gui_cursors_STAT_SRCS})
 set_property(TARGET utils_gui_cursors PROPERTY PROJECT_LABEL "z_utils_gui_cursors")
+target_link_libraries(utils_gui_cursors PUBLIC utils_common utils_foxtools)

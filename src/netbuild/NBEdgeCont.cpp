@@ -29,7 +29,7 @@
 #include <cmath>
 #include <utils/geom/Boundary.h>
 #include <utils/geom/GeomHelper.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/geom/GeomConvHelper.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/ToString.h>

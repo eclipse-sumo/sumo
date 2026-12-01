@@ -22,6 +22,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/sysframe/XMLHelpers.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSLane.h>
@@ -442,7 +443,7 @@ MSDevice_Vehroutes::writeOutput(const bool hasArrived) const {
     if (routeOut.isXML()) {
         od << myStopOut.getString();
     }
-    myHolder.getParameter().writeParams(od);
+    XMLHelpers::writeParams(od, myHolder.getParameter());
     od.closeTag();
     od.lf();
     if (mySorted && routeOut.isXML()) {
