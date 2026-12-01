@@ -115,10 +115,10 @@ SUMOSAXReader::parse(std::string systemID) {
     }
     ensureSAXReader();
 #ifdef HAVE_ZLIB
-    zstr::ifstream istream(XMLSubSys::transcodeToLocal(systemID).c_str(), std::fstream::in | std::fstream::binary);
+    zstr::ifstream istream(StringUtils::transcodeLocal(systemID, true).c_str(), std::fstream::in | std::fstream::binary);
     myXMLReader->parse(IStreamInputSource(istream));  // NOSONAR
 #else
-    myXMLReader->parse(XMLSubSys::transcodeToLocal(systemID).c_str());  // NOSONAR
+    myXMLReader->parse(StringUtils::transcodeLocal(systemID, true).c_str());  // NOSONAR
 #endif
 }
 
@@ -142,11 +142,11 @@ SUMOSAXReader::parseFirst(std::string systemID) {
     ensureSAXReader();
     myToken = XERCES_CPP_NAMESPACE::XMLPScanToken();
 #ifdef HAVE_ZLIB
-    myIStream = std::unique_ptr<zstr::ifstream>(new zstr::ifstream(XMLSubSys::transcodeToLocal(systemID).c_str(), std::fstream::in | std::fstream::binary));
+    myIStream = std::unique_ptr<zstr::ifstream>(new zstr::ifstream(StringUtils::transcodeLocal(systemID, true).c_str(), std::fstream::in | std::fstream::binary));
     myInputStream = std::unique_ptr<IStreamInputSource>(new IStreamInputSource(*myIStream));
     return myXMLReader->parseFirst(*myInputStream, myToken);  // NOSONAR
 #else
-    return myXMLReader->parseFirst(XMLSubSys::transcodeToLocal(systemID).c_str(), myToken);  // NOSONAR
+    return myXMLReader->parseFirst(StringUtils::transcodeLocal(systemID, true).c_str(), myToken);  // NOSONAR
 #endif
 }
 

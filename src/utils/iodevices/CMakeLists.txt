@@ -28,4 +28,6 @@ add_library(utils_iodevices STATIC ${utils_iodevices_STAT_SRCS})
 add_dependencies(utils_iodevices generate-version-h)
 set_property(TARGET utils_iodevices PROPERTY PROJECT_LABEL "z_utils_iodevices")
 target_link_libraries(utils_iodevices PUBLIC utils_common utils_options utils_xml foreign_tcpip
-                      ${ZLIB_LIBRARIES} ${FMT_LIBRARY} ${PARQUET_LIBRARY})
+                      ${ZLIB_LIBRARIES} ${FMT_LIBRARY})
+# PRIVATE keeps the link dependency but does not spread the C++20 requirement of Parquet to dependent libs
+target_link_libraries(utils_iodevices PRIVATE ${PARQUET_LIBRARY})
