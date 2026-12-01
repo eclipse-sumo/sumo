@@ -20,4 +20,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <containerStop id="ct_1" lane="Edge1_0" startPos="10.00" endPos="20.00"/>
     <chargingStation id="cs_0" lane="Edge0_1" startPos="28.51" endPos="38.51"/>
     <chargingStation id="cs_1" lane="Edge2_1" startPos="22.85" endPos="32.85"/>
+    <preference routingType="fast" priority="2" vClasses="passenger"/>
+    <preference routingType="fast" priority="3" vTypes=""/>
+    <preference routingType="fast" priority="0.0000000001"/>
+    <preference routingType="a&amp;b" priority="1.2" vTypes="low&amp;high"/>
+    <preference routingType="fast" priority="4" vClasses="passenger"/>
+    <preference routingType="fast" priority="5" vClasses="passenger"/>
+    <preference routingType="fast" priority="6" vClasses="passenger"/>
+    <preference routingType="fast" priority="7" vClasses="passenger"/>
+    <preference routingType="fast" priority="8" vClasses="passenger"/>
+    <preference routingType="fast" priority="9" vClasses="passenger"/>
+    <preference routingType="fast" priority="10" vClasses="passenger"/>
+    <preference routingType="fast" priority="11" vClasses="passenger"/>
+    <preference routingType="fast" priority="12" vClasses="passenger"/>
+    <preference routingType="fast" priority="13" vClasses="passenger"/>
+    <preference routingType="fast" priority="14" vClasses="passenger"/>
 </additional>
