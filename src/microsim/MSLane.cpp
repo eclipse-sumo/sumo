@@ -2762,23 +2762,13 @@ MSLane::succLinkSec(const SUMOVehicle& veh, int nRouteSuccs,
         // assert(succLinkSource.myLinks[0]->getLane()->allowsVehicleClass(veh.getVehicleType().getVehicleClass()));
         return succLinkSource.myLinks.begin();
     }
-    // a link may be used if
-    //  1) there is a destination lane ((*link)->getLane()!=0)
-    //  2) the destination lane belongs to the next edge in route ((*link)->getLane()->myEdge == nRouteEdge)
-    //  3) the destination lane allows the vehicle's class ((*link)->getLane()->allowsVehicleClass(veh.getVehicleClass()))
-
-    // there should be a link which leads to the next desired lane our route in "conts" (built in "getBestLanes")
-    // "conts" stores the best continuations of our current lane
-    // we should never return an arbitrary link since this may cause collisions
-
     if (nRouteSuccs < (int)conts.size()) {
-        // we go through the links in our list and return the matching one
-        for (std::vector<MSLink*>::const_iterator link = succLinkSource.myLinks.begin(); link != succLinkSource.myLinks.end(); ++link) {
-            if ((*link)->getLane() != nullptr && (*link)->getLane()->myEdge == nRouteEdge
-                    && (*link)->getLane()->allowsVehicleClass(veh.getVClass())
-                    && ((*link)->getViaLane() == nullptr || (*link)->getViaLane()->allowsVehicleClass(veh.getVClass()))) {
-                // we should use the link if it connects us to the best lane
-                if ((*link)->getLane() == conts[nRouteSuccs]) {
+        const MSLane* const target = conts[nRouteSuccs];
+        for (auto link = succLinkSource.myLinks.begin(); link != succLinkSource.myLinks.end(); ++link) {
+            if ((*link)->getLane() == target && target != nullptr && target->myEdge == nRouteEdge) {
+                const SUMOVehicleClass vClass = veh.getVClass();
+                const MSLane* const via = (*link)->getViaLane();
+                if (target->allowsVehicleClass(vClass) && (via == nullptr || via->allowsVehicleClass(vClass))) {
                     return link;
                 }
             }
