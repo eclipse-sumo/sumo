@@ -46,6 +46,7 @@
 #include <utils/common/RandHelper.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/StdDefs.h>
+#include <utils/geom/Boundary.h>
 #include <utils/geom/GeomHelper.h>
 #include <utils/common/iodevices/OutputDevice.h>
 #include <utils/xml/SUMOSAXAttributes.h>
@@ -3627,7 +3628,7 @@ MSVehicle::checkLinkLeader(const MSLink* link, const MSLane* lane, double seen,
                 }
 #endif
             }
-        } else if (isLeader(link, leader, (*it).vehAndGap.second) || (*it).inTheWay()) {
+        } else if (isLeader(link, leader, (*it).vehAndGap.second, !isShadowLink) || (*it).inTheWay()) {
             if (getVehicleType().getParameter().getJMParam(SUMO_ATTR_JM_IGNORE_JUNCTION_FOE_PROB, 0) > 0
                     && getVehicleType().getParameter().getJMParam(SUMO_ATTR_JM_IGNORE_JUNCTION_FOE_PROB, 0) >= RandHelper::rand(getRNG())) {
 #ifdef DEBUG_PLAN_MOVE
@@ -7710,8 +7711,68 @@ MSVehicle::passingMinor() const {
     return false;
 }
 
+
+static bool
+canLeaveJunctionBefore(const MSVehicle& earlier, const MSVehicle& later) {
+    const MSLane* const lane = earlier.getLane();
+    const MSLane* const foeLane = later.getLane();
+    const auto& links = lane->getLinkCont();
+    const auto& foeLinks = foeLane->getLinkCont();
+    const auto* const earlierControl = earlier.getInfluencer();
+    const auto* const laterControl = later.getInfluencer();
+    if (MSGlobals::gSublane || links.size() != 1 || foeLinks.size() != 1
+            || std::abs(earlier.getLateralPositionOnLane()) > NUMERICAL_EPS
+            || std::abs(later.getLateralPositionOnLane()) > NUMERICAL_EPS
+            || earlier.getLaneChangeModel().hasBlueLight() || later.getLaneChangeModel().hasBlueLight()
+            || (earlierControl != nullptr && !earlierControl->getRespectJunctionLeaderPriority())
+            || (laterControl != nullptr && !laterControl->getRespectJunctionLeaderPriority())
+            || earlier.getActionStepLength() != DELTA_T || later.getActionStepLength() != DELTA_T
+            || earlier.getLaneChangeModel().isChangingLanes() || later.getLaneChangeModel().isChangingLanes()
+            || earlier.getLaneChangeModel().isOpposite() || later.getLaneChangeModel().isOpposite()
+            || later.getSpeed() >= SUMO_const_haltingSpeed
+            || earlier.getPositionOnLane() < earlier.getLength()
+            || later.getPositionOnLane() < later.getLength()) {
+        return false;
+    }
+    const MSLane* const exit = links.front()->getViaLaneOrLane();
+    if (exit->isInternal() || exit->getLength() < earlier.getLength()
+            || !foeLinks.front()->getViaLaneOrLane()->isInternal()) {
+        return false;
+    }
+    // Enclose the earlier vehicle's lane and enough of the exit for its rear to clear the junction.
+    Boundary path = lane->getShape().getBoxBoundary();
+    path.add(exit->getShape().getSubpart2D(0, exit->interpolateLanePosToGeometryPos(earlier.getLength())).getBoxBoundary());
+    path.grow(0.5 * earlier.getVehicleType().getWidth());
+    const Position front = foeLane->geometryPositionAtOffset(later.getPositionOnLane());
+    const Position back = later.getBackPosition();
+    if (front == Position::INVALID || back == Position::INVALID || front.distanceTo2D(back) < POSITION_EPS) {
+        return false;
+    }
+    PositionVector left(front, back);
+    PositionVector right = left;
+    const double halfWidth = 0.5 * later.getVehicleType().getWidth();
+    left.move2side(halfWidth);
+    right.move2side(-halfWidth);
+    Boundary occupied = left.getBoxBoundary();
+    occupied.add(right.getBoxBoundary());
+    // The later vehicle can still move up to the crossing or the internal stop line.
+    const double crossing = foeLinks.front()->getLengthBeforeCrossing(lane);
+    const double stopPos = crossing == INVALID_DOUBLE ? foeLane->getLength() : MIN2(crossing, foeLane->getLength());
+    const double remaining = MAX2(0.0, stopPos - later.getPositionOnLane());
+    occupied.grow(foeLane->interpolateLanePosToGeometryPos(remaining) + POSITION_EPS);
+    return !path.overlapsWith(occupied);
+}
+
+
+
 bool
 MSVehicle::isLeader(const MSLink* link, const MSVehicle* veh, const double gap) const {
+    return isLeader(link, veh, gap, false);
+}
+
+
+bool
+MSVehicle::isLeader(const MSLink* link, const MSVehicle* veh, const double gap, bool checkJunctionExit) const {
     assert(link->fromInternalLane());
     if (veh == nullptr) {
         return false;
@@ -7809,6 +7870,19 @@ MSVehicle::isLeader(const MSLink* link, const MSVehicle* veh, const double gap) 
                     // in a mutual conflict scenario, use entry time to avoid deadlock
                     foeET = veh->myJunctionConflictEntryTime;
                     egoET = myJunctionConflictEntryTime;
+                    if (checkJunctionExit && egoET == SUMOTime_MAX && foeET == SUMOTime_MAX
+                            && myJunctionEntryTimeNeverYield != SUMOTime_MAX
+                            && veh->myJunctionEntryTimeNeverYield != SUMOTime_MAX
+                            && myJunctionEntryTimeNeverYield != veh->myJunctionEntryTimeNeverYield) {
+                        // Both vehicles yielded their requests. The earlier vehicle may leave first
+                        // if the waiting vehicle does not physically obstruct its way out.
+                        const bool egoEnteredEarlier = myJunctionEntryTimeNeverYield < veh->myJunctionEntryTimeNeverYield;
+                        const MSVehicle& earlier = egoEnteredEarlier ? *this : *veh;
+                        const MSVehicle& later = egoEnteredEarlier ? *veh : *this;
+                        if (canLeaveJunctionBefore(earlier, later)) {
+                            return !egoEnteredEarlier;
+                        }
+                    }
                 }
             }
             if (egoET == foeET) {
