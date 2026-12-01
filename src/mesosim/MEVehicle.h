@@ -430,6 +430,10 @@ public:
     //@}
 
 
+private:
+    /// @brief Return the lane used to evaluate geometry for the current queue.
+    const MSLane* getGeometryLane() const;
+
 protected:
     /// @brief The segment the vehicle is at
     MESegment* mySegment;
