@@ -47,7 +47,7 @@
 #include <utils/common/RandHelper.h>
 #include <utils/common/ToString.h>
 #include <utils/distribution/RandomDistributor.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/xml/XMLSubSys.h>
 #include <utils/iodevices/OutputDevice.h>
 
@@ -242,7 +242,7 @@ main(int argc, char** argv) {
             return 0;
         }
         XMLSubSys::setValidation(oc.getString("xml-validation"), "never", "never");
-        MsgHandler::initOutputOptions();
+        SystemFrame::initOutputOptions();
         if (!checkOptions()) {
             throw ProcessError();
         }

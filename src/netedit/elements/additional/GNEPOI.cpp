@@ -18,6 +18,8 @@
 // A class for visualizing and editing POIS in netedit
 /****************************************************************************/
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/elements/moving/GNEMoveElementLaneSingle.h>
 #include <netedit/elements/moving/GNEMoveElementViewResizable.h>
@@ -185,7 +187,7 @@ GNEPOI::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_ICON, SUMOXMLDefinitions::POIIcons.getString(myPOIIcon));
     }
     // params
-    writeParams(device);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 
@@ -579,7 +581,7 @@ GNEPOI::isValid(SumoXMLAttr key, const std::string& value) {
         case SUMO_ATTR_ANGLE:
             return canParse<double>(value);
         case SUMO_ATTR_NAME:
-            return SUMOXMLDefinitions::isValidAttribute(value);
+            return StringUtils::isValidAttribute(value);
         default:
             if (getTagProperty()->getTag() == GNE_TAG_POILANE) {
                 return myMoveElementLaneSingle->isMovingAttributeValid(key, value);

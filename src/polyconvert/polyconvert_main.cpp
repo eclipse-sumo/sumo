@@ -39,7 +39,7 @@
 #include <utils/common/ToString.h>
 #include <utils/iodevices/OutputDevice.h>
 #include <utils/importio/LineReader.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/geom/GeomConvHelper.h>
 #include <utils/geom/Boundary.h>
 #include <utils/xml/SUMOSAXReader.h>
@@ -260,7 +260,7 @@ main(int argc, char** argv) {
         if (oc.isDefault("aggregate-warnings")) {
             oc.setDefault("aggregate-warnings", "5");
         }
-        MsgHandler::initOutputOptions();
+        SystemFrame::initOutputOptions();
         // build the projection
         double scale = 1.0;
         if ((oc.isSet("dlr-navteq-poly-files") || oc.isSet("dlr-navteq-poi-files")) && oc.isDefault("proj.scale")) {

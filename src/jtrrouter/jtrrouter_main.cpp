@@ -195,7 +195,7 @@ main(int argc, char** argv) {
         }
         SystemFrame::checkOptions(oc);
         XMLSubSys::setValidation(oc.getString("xml-validation"), oc.getString("xml-validation.net"), oc.getString("xml-validation.routes"));
-        MsgHandler::initOutputOptions();
+        SystemFrame::initOutputOptions();
         if (!ROJTRFrame::checkOptions()) {
             throw ProcessError();
         }

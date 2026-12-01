@@ -179,6 +179,49 @@ SystemFrame::checkOptions(OptionsCont& oc) {
 
 
 void
+SystemFrame::initOutputOptions() {
+    // initialize console properly
+    OutputDevice::getDevice("stdout");
+    OutputDevice::getDevice("stderr");
+    OptionsCont& oc = OptionsCont::getOptions();
+    MsgHandler::getWarningInstance()->setAggregationThreshold(oc.getInt("aggregate-warnings"));
+    MsgHandler::getErrorInstance()->setAggregationThreshold(oc.getInt("aggregate-warnings"));
+    if (oc.getBool("no-warnings")) {
+        MsgHandler::getWarningInstance()->removeRetriever(&OutputDevice::getDevice("stderr"));
+    }
+    // build the logger if possible
+    if (oc.isSet("log", false)) {
+        OutputDevice* logFile = &OutputDevice::getDevice(oc.getString("log"));
+        MsgHandler::getErrorInstance()->addRetriever(logFile);
+        if (!oc.getBool("no-warnings")) {
+            MsgHandler::getWarningInstance()->addRetriever(logFile);
+        }
+        MsgHandler::getMessageInstance()->addRetriever(logFile);
+        if (oc.getBool("log.timestamps")) {
+            MsgHandler::setWriteTimestamps(true);
+        }
+        if (oc.getBool("log.processid")) {
+            MsgHandler::setWriteProcessId(true);
+        }
+    }
+    if (oc.isSet("message-log", false)) {
+        OutputDevice* logFile = &OutputDevice::getDevice(oc.getString("message-log"));
+        MsgHandler::getMessageInstance()->addRetriever(logFile);
+    }
+    if (oc.isSet("error-log", false)) {
+        OutputDevice* logFile = &OutputDevice::getDevice(oc.getString("error-log"));
+        MsgHandler::getErrorInstance()->addRetriever(logFile);
+        MsgHandler::getWarningInstance()->addRetriever(logFile);
+    }
+    if (oc.getBool("verbose")) {
+        MsgHandler::getErrorInstance()->addInitialMessage("Repeating initial error messages:");
+    } else {
+        MsgHandler::getMessageInstance()->removeRetriever(&OutputDevice::getDevice("stdout"));
+    }
+}
+
+
+void
 SystemFrame::close() {
     // flush aggregated warnings
     MsgHandler::getWarningInstance()->clear();

@@ -51,5 +51,8 @@ set(utils_common_STAT_SRCS
 
 add_library(utils_common STATIC ${utils_common_STAT_SRCS})
 set_property(TARGET utils_common PROPERTY PROJECT_LABEL "z_utils_common")
-target_link_libraries(utils_common PUBLIC utils_options utils_iodevices utils_xml
-                      ${Intl_LIBRARIES} ${FMT_LIBRARY} ${FOX_LIBRARY} ${CMAKE_DL_LIBS})
+target_link_libraries(utils_common PUBLIC utils_iodevices
+                      ${Intl_LIBRARIES} ${FMT_LIBRARY} ${FOX_LIBRARY} ${BOOST_LIBRARIES} ${CMAKE_DL_LIBS})
+if (PPROF)
+    target_link_libraries(utils_common PUBLIC profiler)
+endif ()

@@ -293,7 +293,7 @@ main(int argc, char** argv) {
             MsgHandler::setFactory(&MsgHandlerSynchronized::create);
         }
 #endif
-        MsgHandler::initOutputOptions();
+        SystemFrame::initOutputOptions();
         if (!RODUAFrame::checkOptions()) {
             throw ProcessError();
         }
