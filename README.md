@@ -28,6 +28,13 @@ Where to get it
 
 You can download SUMO via our [downloads site](https://sumo.dlr.de/docs/Downloads.html).
 
+You can also install a published release from [PyPI](https://pypi.org/project/eclipse-sumo/).
+
+```sh
+python -m pip install eclipse-sumo
+sumo --version
+```
+
 As the program is still under development (and is being extended continuously), we advice you to
 use the latest sources from our GitHub repository. Using a command line client,
 execute the following command:
@@ -57,7 +64,18 @@ Use the latest release if you are developing, if not use the release matching yo
 If you're using Linux, you should have a look whether your distribution already contains sumo.
 There is also a [ppa for ubuntu users](https://launchpad.net/~sumo) and an
 [open build service instance](https://build.opensuse.org/project/show/science:dlr).
-If you want to build SUMO yourself, the steps for ubuntu are:
+
+For a minimal command-line build on Ubuntu, run these commands from the repository root.
+
+```sh
+sudo apt-get install cmake g++ make libxerces-c-dev python3
+cmake -S . -B build-minimal -DCMAKE_BUILD_TYPE=Release \
+    -DCHECK_OPTIONAL_LIBS=OFF -DENABLE_FOX=OFF \
+    -DENABLE_PYTHON_BINDINGS=OFF -DENABLE_JAVA_BINDINGS=OFF -DENABLE_CS_BINDINGS=OFF
+cmake --build build-minimal --target sumo -j"$(nproc)"
+```
+
+For a full Ubuntu build with the GUI and optional dependencies, use the package lists below.
 
 ```
 cd <SUMO_DIR> # please insert the correct directory name here
@@ -73,10 +91,7 @@ For [detailed build instructions, have a look at our documentation](https://sumo
 Getting started
 ---------------
 
-To get started with SUMO, take a look at the docs/tutorial and examples directories,
-which contain some example networks with routing data and configuration files.
-There is also user documentation provided in the docs/ directory and on the
-homepage.
+Start with the [SUMO tutorials](https://sumo.dlr.de/docs/Tutorials/index.html). The repository contains the [tutorial source files](docs/web/docs/Tutorials) and [example scenarios](tests/complex/tutorial) with networks, routes, and configuration files.
 
 Documentation
 ---------------
