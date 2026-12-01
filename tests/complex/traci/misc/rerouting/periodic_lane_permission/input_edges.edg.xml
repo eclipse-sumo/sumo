@@ -1,0 +1,9 @@
+<edges>
+    <edge id="origin" from="start" to="split" length="12" speed="1" numLanes="2"/>
+    <edge id="aFast" from="split" to="fast" length="10" speed="1"/>
+    <edge id="bSlow" from="split" to="slow" length="30" speed="1"/>
+    <edge id="cFast" from="fast" to="merge" length="10" speed="1"/>
+    <edge id="dSlow" from="slow" to="merge" length="30" speed="1"/>
+    <edge id="target" from="merge" to="end" length="8" speed="1"/>
+    <edge id="deadEnd" from="split" to="exit" length="50" speed="1"/>
+</edges>
