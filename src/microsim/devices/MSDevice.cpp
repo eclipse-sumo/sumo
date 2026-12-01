@@ -58,7 +58,7 @@
 // ===========================================================================
 const std::string MSDevice::LOADSTATE_DEVICENAMES("LOADSTATE_DEVICENAMES");
 std::map<std::string, std::set<std::string> > MSDevice::myExplicitIDs;
-std::map<std::string, MSDevice::DefaultAssignment> MSDevice::myDefaultAssignments[2];
+std::unordered_map<std::string, MSDevice::DefaultAssignment> MSDevice::myDefaultAssignments[2];
 SumoRNG MSDevice::myEquipmentRNG("deviceEquipment");
 
 
@@ -160,7 +160,7 @@ MSDevice::cleanupAll() {
 const MSDevice::DefaultAssignment&
 MSDevice::getDefaultAssignment(const OptionsCont& oc, const std::string& deviceName, const bool isPerson) {
     // the options do not change during a run, the cache is cleared in cleanupAll
-    std::map<std::string, DefaultAssignment>& cache = myDefaultAssignments[isPerson ? 1 : 0];
+    auto& cache = myDefaultAssignments[isPerson ? 1 : 0];
     auto it = cache.find(deviceName);
     if (it == cache.end()) {
         DefaultAssignment d;
