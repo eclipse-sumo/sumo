@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-01T20:13:10.474420+00:00 by Eclipse SUMO netconvert v1.28.0-0000000000
+<!-- generated on 2026-12-01T20:17:14.601217+00:00 by Eclipse SUMO netconvert v1.28.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -48,41 +48,41 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="0.00,0.00" convBoundary="-400.00,-45.00,400.00,0.00" origBoundary="-400.00,-45.00,400.00,0.00" projParameter="!"/>
 
     <edge id=":junction_0" function="internal">
-        <lane id=":junction_0_0" index="0" allow="passenger" speed="25.00" length="3.00" width="3.20" shape="-1.50,-4.80 1.50,-4.80"/>
+        <lane id=":junction_0_0" index="0" allow="passenger" speed="25.00" length="3.39" width="3.20" shape="-243.60,-5.22 -242.63,-4.98 -241.95,-4.85 -241.26,-4.81 -240.25,-4.80"/>
     </edge>
     <edge id=":junction_1" function="internal">
-        <lane id=":junction_1_0" index="0" allow="passenger" speed="30.00" length="3.00" width="3.20" shape="-1.50,-1.60 1.50,-1.60"/>
-        <lane id=":junction_1_1" index="1" allow="passenger" speed="30.00" length="3.00" width="3.20" shape="-1.50,1.60 1.50,1.60"/>
+        <lane id=":junction_1_0" index="0" allow="passenger" speed="30.00" length="3.40" width="3.20" shape="-243.65,-1.60 -240.25,-1.60"/>
+        <lane id=":junction_1_1" index="1" allow="passenger" speed="30.00" length="3.40" width="3.20" shape="-243.65,1.60 -240.25,1.60"/>
     </edge>
     <edge id=":outgoing-AddedOnRampNode_0" function="internal">
-        <lane id=":outgoing-AddedOnRampNode_0_0" index="0" allow="passenger" speed="30.00" length="8.00" width="3.20" shape="96.00,-1.60 104.00,-1.60"/>
-        <lane id=":outgoing-AddedOnRampNode_0_1" index="1" allow="passenger" speed="30.00" length="8.00" width="3.20" shape="96.00,1.60 104.00,1.60"/>
+        <lane id=":outgoing-AddedOnRampNode_0_0" index="0" allow="passenger" speed="30.00" length="8.00" width="3.20" shape="-4.00,-1.60 4.00,-1.60"/>
+        <lane id=":outgoing-AddedOnRampNode_0_1" index="1" allow="passenger" speed="30.00" length="8.00" width="3.20" shape="-4.00,1.60 4.00,1.60"/>
     </edge>
 
     <edge id="incoming" from="west" to="junction" priority="-1" spreadType="center">
-        <lane id="incoming_0" index="0" allow="passenger" speed="30.00" length="398.50" width="3.20" shape="-400.00,-1.60 -1.50,-1.60"/>
-        <lane id="incoming_1" index="1" allow="passenger" speed="30.00" length="398.50" width="3.20" shape="-400.00,1.60 -1.50,1.60"/>
+        <lane id="incoming_0" index="0" allow="passenger" speed="30.00" length="156.35" width="3.20" shape="-400.00,-1.60 -243.65,-1.60"/>
+        <lane id="incoming_1" index="1" allow="passenger" speed="30.00" length="156.35" width="3.20" shape="-400.00,1.60 -243.65,1.60"/>
     </edge>
     <edge id="outgoing" from="outgoing-AddedOnRampNode" to="east" priority="-1" spreadType="center">
-        <lane id="outgoing_0" index="0" allow="passenger" speed="30.00" length="296.00" width="3.20" shape="104.00,-1.60 400.00,-1.60"/>
-        <lane id="outgoing_1" index="1" allow="passenger" speed="30.00" length="296.00" width="3.20" shape="104.00,1.60 400.00,1.60"/>
+        <lane id="outgoing_0" index="0" allow="passenger" speed="30.00" length="396.00" width="3.20" shape="4.00,-1.60 400.00,-1.60"/>
+        <lane id="outgoing_1" index="1" allow="passenger" speed="30.00" length="396.00" width="3.20" shape="4.00,1.60 400.00,1.60"/>
     </edge>
-    <edge id="outgoing-AddedOnRampEdge" from="junction" to="outgoing-AddedOnRampNode" priority="-1" spreadType="center" shape="0.00,-1.60 100.00,-1.60">
-        <lane id="outgoing-AddedOnRampEdge_0" index="0" allow="passenger" speed="30.00" length="94.50" width="3.20" acceleration="1" shape="1.50,-4.80 96.00,-4.80"/>
-        <lane id="outgoing-AddedOnRampEdge_1" index="1" allow="passenger" speed="30.00" length="94.50" width="3.20" shape="1.50,-1.60 96.00,-1.60"/>
-        <lane id="outgoing-AddedOnRampEdge_2" index="2" allow="passenger" speed="30.00" length="94.50" width="3.20" shape="1.50,1.60 96.00,1.60"/>
+    <edge id="outgoing-AddedOnRampEdge" from="junction" to="outgoing-AddedOnRampNode" priority="-1" spreadType="center" shape="-241.95,-1.60 0.00,-1.60">
+        <lane id="outgoing-AddedOnRampEdge_0" index="0" allow="passenger" speed="30.00" length="236.25" width="3.20" acceleration="1" shape="-240.25,-4.80 -4.00,-4.80"/>
+        <lane id="outgoing-AddedOnRampEdge_1" index="1" allow="passenger" speed="30.00" length="236.25" width="3.20" shape="-240.25,-1.60 -4.00,-1.60"/>
+        <lane id="outgoing-AddedOnRampEdge_2" index="2" allow="passenger" speed="30.00" length="236.25" width="3.20" shape="-240.25,1.60 -4.00,1.60"/>
     </edge>
-    <edge id="ramp" from="ramp" to="junction" priority="-1" spreadType="center" shape="-400.00,-45.00 -240.00,-4.80 -100.00,-4.80 -25.00,-4.80 0.00,-4.80">
-        <lane id="ramp_0" index="0" allow="passenger" speed="20.00" length="403.47" width="3.20" shape="-400.00,-45.00 -240.00,-4.80 -100.00,-4.80 -25.00,-4.80 -1.50,-4.80"/>
+    <edge id="ramp" from="ramp" to="junction" priority="-1" spreadType="center" shape="-400.00,-45.00 -241.95,-4.80">
+        <lane id="ramp_0" index="0" allow="passenger" speed="20.00" length="161.38" width="3.20" shape="-400.00,-45.00 -243.60,-5.22"/>
     </edge>
 
     <junction id="east" type="dead_end" x="400.00" y="0.00" incLanes="outgoing_0 outgoing_1" intLanes="" shape="400.00,-3.20 400.00,3.20"/>
-    <junction id="junction" type="priority" x="0.00" y="0.00" incLanes="ramp_0 incoming_0 incoming_1" intLanes=":junction_0_0 :junction_1_0 :junction_1_1" shape="1.50,3.20 1.50,-6.40 -1.50,-6.40 -1.50,3.20">
+    <junction id="junction" type="priority" x="-241.95" y="0.00" incLanes="ramp_0 incoming_0 incoming_1" intLanes=":junction_0_0 :junction_1_0 :junction_1_1" shape="-240.25,3.20 -240.25,-6.40 -241.36,-6.41 -241.75,-6.45 -242.13,-6.51 -242.59,-6.61 -243.21,-6.77 -244.00,-3.67 -243.65,-3.20 -243.65,3.20">
         <request index="0" response="000" foes="000" cont="0"/>
         <request index="1" response="000" foes="000" cont="0"/>
         <request index="2" response="000" foes="000" cont="0"/>
     </junction>
-    <junction id="outgoing-AddedOnRampNode" type="priority" x="100.00" y="0.00" incLanes="outgoing-AddedOnRampEdge_0 outgoing-AddedOnRampEdge_1 outgoing-AddedOnRampEdge_2" intLanes=":outgoing-AddedOnRampNode_0_0 :outgoing-AddedOnRampNode_0_1" shape="104.00,3.20 104.00,-3.20 100.97,-4.03 99.03,-5.57 97.79,-6.16 96.00,-6.40 96.00,3.20">
+    <junction id="outgoing-AddedOnRampNode" type="priority" x="0.00" y="0.00" incLanes="outgoing-AddedOnRampEdge_0 outgoing-AddedOnRampEdge_1 outgoing-AddedOnRampEdge_2" intLanes=":outgoing-AddedOnRampNode_0_0 :outgoing-AddedOnRampNode_0_1" shape="4.00,3.20 4.00,-3.20 0.97,-4.03 -0.97,-5.57 -2.21,-6.16 -4.00,-6.40 -4.00,3.20">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
