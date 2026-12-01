@@ -2339,7 +2339,8 @@ MSLane::executeMovements(const SUMOTime t) {
         // length is needed later when the vehicle may not exist anymore
         const double length = veh->getVehicleType().getLengthWithGap();
         const double nettoLength = veh->getVehicleType().getLength();
-        const bool moved = veh->executeMove();
+        bool pointTypeChanged;
+        const bool moved = veh->executeMove(pointTypeChanged);
         MSLane* const target = veh->getMutableLane();
         if (veh->hasArrived()) {
             // vehicle has reached its arrival position
@@ -2398,6 +2399,9 @@ MSLane::executeMovements(const SUMOTime t) {
                                veh->getID(), veh->getLane()->getID(), time2string(t));
                 MSVehicleTransfer::getInstance()->add(t, veh);
             } else {
+                if (pointTypeChanged && target == this) {
+                    updateVehicleLengthSums(*veh, nettoLength, length);
+                }
                 if (firstNotStopped == nullptr && !(*i)->isStopped() && (*i)->getLane() == this) {
                     firstNotStopped = *i;
                 }
@@ -2405,6 +2409,9 @@ MSLane::executeMovements(const SUMOTime t) {
                 continue;
             }
         } else {
+            if (pointTypeChanged && target == this) {
+                updateVehicleLengthSums(*veh, nettoLength, length);
+            }
             if (firstNotStopped == nullptr && !(*i)->isStopped() && (*i)->getLane() == this) {
                 firstNotStopped = *i;
             }
@@ -3414,6 +3421,13 @@ void
 MSLane::enteredByLaneChange(MSVehicle* v) {
     myBruttoVehicleLengthSum += v->getVehicleType().getLengthWithGap();
     myNettoVehicleLengthSum += v->getVehicleType().getLength();
+}
+
+
+void
+MSLane::updateVehicleLengthSums(const MSVehicle& vehicle, double oldLength, double oldLengthWithGap) {
+    myBruttoVehicleLengthSum += vehicle.getVehicleType().getLengthWithGap() - oldLengthWithGap;
+    myNettoVehicleLengthSum += vehicle.getLength() - oldLength;
 }
 
 

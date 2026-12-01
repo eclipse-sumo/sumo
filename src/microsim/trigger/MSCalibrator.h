@@ -106,6 +106,18 @@ public:
 
     AspiredState getCurrentStateInterval() const;
 
+    static bool hasPointTypes() {
+        return myHasPointTypes;
+    }
+
+    /// @brief Extend approach history when TraCI increases a target type length.
+    static void refreshPointHistory(const std::string& typeID);
+
+    static bool applyPointTypes(MSVehicle& vehicle, double from, double to, const MSLane* nextLane,
+                                std::vector<MSLane*>& passedLanes);
+    static MSMoveReminder* getPointHistoryReminder(const MSLane* lane);
+    static bool isPointHistoryReminder(const MSMoveReminder* reminder);
+
     const MSEdge* getEdge() const {
         return myEdge;
     }
@@ -238,6 +250,12 @@ protected:
 protected:
 
     void intervalEnd();
+
+    /// @brief Register a microscopic type interval and retain any incoming lanes its target may occupy.
+    void registerPointType(const AspiredState& interval);
+    const MSVehicleType& resolveType(const SUMOTrafficObject& vehicle, const std::string& typeID,
+                                     SumoRNG* rng = nullptr) const;
+    static bool myHasPointTypes;
 
     bool isCurrentStateActive(SUMOTime time);
 

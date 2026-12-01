@@ -22,6 +22,7 @@
 #include <microsim/MSNet.h>
 #include <microsim/MSVehicleControl.h>
 #include <microsim/MSVehicleType.h>
+#include <microsim/trigger/MSCalibrator.h>
 #include <libsumo/TraCIConstants.h>
 #include <utils/emissions/PollutantsInterface.h>
 #include <utils/vehicle/SUMOVehicleParserHelper.h>
@@ -235,7 +236,12 @@ VehicleType::getImpatience(const std::string& typeID) {
 
 void
 VehicleType::setLength(const std::string& typeID, double length)  {
-    getVType(typeID)->setLength(length);
+    MSVehicleType* type = getVType(typeID);
+    const double oldLength = type->getLength();
+    type->setLength(length);
+    if (MSCalibrator::hasPointTypes() && type->getLength() > oldLength) {
+        MSCalibrator::refreshPointHistory(typeID);
+    }
 }
 
 

@@ -62,6 +62,7 @@
 #include <microsim/devices/MSDevice_ElecHybrid.h>
 #include <microsim/devices/MSDevice_GLOSA.h>
 #include <microsim/output/MSStopOut.h>
+#include <microsim/trigger/MSCalibrator.h>
 #include <microsim/trigger/MSChargingStation.h>
 #include <microsim/trigger/MSOverheadWire.h>
 #include <microsim/traffic_lights/MSTrafficLightLogic.h>
@@ -4470,7 +4471,7 @@ MSVehicle::checkReversal(bool& canReverse, double speedThreshold, double seen) c
 }
 
 
-void
+bool
 MSVehicle::processLaneAdvances(std::vector<MSLane*>& passedLanes, std::string& emergencyReason) {
     for (std::vector<MSLane*>::reverse_iterator i = myFurtherLanes.rbegin(); i != myFurtherLanes.rend(); ++i) {
         passedLanes.push_back(*i);
@@ -4493,6 +4494,9 @@ MSVehicle::processLaneAdvances(std::vector<MSLane*>& passedLanes, std::string& e
         }
 #endif
     }
+    const bool checkPoints = MSCalibrator::hasPointTypes() && !reverseTrain && !myLaneChangeModel->isOpposite();
+    double startPos = checkPoints ? myState.myPos - myState.myLastCoveredDist : 0;
+    bool typeChanged = false;
     // move on lane(s)
     if (myState.myPos > myLane->getLength()) {
         // The vehicle has moved at least to the next lane (maybe it passed even more than one)
@@ -4562,6 +4566,13 @@ MSVehicle::processLaneAdvances(std::vector<MSLane*>& passedLanes, std::string& e
                     break;
                 }
                 if (approachedLane != myLane && approachedLane != nullptr) {
+                    if (checkPoints) {
+                        typeChanged |= MSCalibrator::applyPointTypes(*this, startPos, myLane->getLength(), approachedLane, passedLanes);
+                        if (MSMoveReminder* reminder = MSCalibrator::getPointHistoryReminder(myLane); reminder != nullptr) {
+                            addReminder(reminder);
+                        }
+                        startPos = 0;
+                    }
                     leaveLane(MSMoveReminder::NOTIFICATION_JUNCTION, approachedLane);
                     myState.myPos -= myLane->getLength();
                     assert(myState.myPos > 0);
@@ -4630,12 +4641,24 @@ MSVehicle::processLaneAdvances(std::vector<MSLane*>& passedLanes, std::string& e
         }
 
     }
+    if (checkPoints && !myLane->getEdge().isVaporizing()) {
+        double endPos = MIN2(myState.myPos, myLane->getLength());
+        if (hasArrivedInternal()) {
+            endPos = MIN2(endPos, getArrivalPos());
+        }
+        if (passedLanes.back() != myLane) {
+            passedLanes.push_back(myLane);
+        }
+        typeChanged |= MSCalibrator::applyPointTypes(*this, startPos, endPos, nullptr, passedLanes);
+    }
+    return typeChanged;
 }
 
 
 
 bool
-MSVehicle::executeMove() {
+MSVehicle::executeMove(bool& pointTypeChanged) {
+    pointTypeChanged = false;
 #ifdef DEBUG_EXEC_MOVE
     if (DEBUG_COND) {
         std::cout << "\nEXECUTE_MOVE\n"
@@ -4780,7 +4803,7 @@ MSVehicle::executeMove() {
     const MSLane* oldLane = myLane;
     // Reason for a possible emergency stop
     std::string emergencyReason;
-    processLaneAdvances(passedLanes, emergencyReason);
+    pointTypeChanged = processLaneAdvances(passedLanes, emergencyReason);
 
     updateTimeLoss(vNext);
     myCollisionImmunity = MAX2((SUMOTime) - 1, myCollisionImmunity - DELTA_T);
@@ -4819,7 +4842,7 @@ MSVehicle::executeMove() {
         }
         // bestLanes need to be updated before lane changing starts. NOTE: This call is also a presumption for updateDriveItems()
         updateBestLanes();
-        if (myLane != oldLane || oldBackLane != getBackLane()) {
+        if (pointTypeChanged || myLane != oldLane || oldBackLane != getBackLane()) {
             if (myLaneChangeModel->getShadowLane() != nullptr || getLateralOverlap() > POSITION_EPS) {
                 // shadow lane must be updated if the front or back lane changed
                 // either if we already have a shadowLane or if there is lateral overlap
@@ -4911,6 +4934,8 @@ MSVehicle::executeMove() {
 
 void
 MSVehicle::executeFractionalMove(double dist) {
+    const double oldLength = getLength();
+    const double oldLengthWithGap = myType->getLengthWithGap();
     myState.myPos += dist;
     myState.myLastCoveredDist = dist;
     myCachedPosition = Position::INVALID;
@@ -4938,7 +4963,7 @@ MSVehicle::executeFractionalMove(double dist) {
         myLane->removeVehicle(this, MSMoveReminder::NOTIFICATION_JUNCTION, false);
     }
     std::string emergencyReason;
-    processLaneAdvances(passedLanes, emergencyReason);
+    const bool pointTypeChanged = processLaneAdvances(passedLanes, emergencyReason);
 #ifdef DEBUG_EXTRAPOLATE_DEPARTPOS
     if (DEBUG_COND) {
         std::cout << SIMTIME << " veh=" << getID() << " executeFractionalMove dist=" << dist
@@ -4962,6 +4987,12 @@ MSVehicle::executeFractionalMove(double dist) {
         myFurtherLanes.clear();
         myFurtherLanesPosLat.clear();
         myLane->forceVehicleInsertion(this, getPositionOnLane(), MSMoveReminder::NOTIFICATION_JUNCTION, getLateralPositionOnLane());
+    } else if (pointTypeChanged) {
+        myLane->updateVehicleLengthSums(*this, oldLength, oldLengthWithGap);
+    }
+    if (pointTypeChanged) {
+        myState.myBackPos = updateFurtherLanes(myFurtherLanes, myFurtherLanesPosLat, passedLanes);
+        updateBestLanes();
     }
 }
 
@@ -5043,6 +5074,71 @@ MSVehicle::replaceVehicleType(const MSVehicleType* type) {
     MSBaseVehicle::replaceVehicleType(type);
     delete myCFVariables;
     myCFVariables = type->getCarFollowModel().createVehicleVariables();
+}
+
+
+bool
+MSVehicle::canAdvanceWithType(const MSVehicleType& type, const MSLane* nextLane) const {
+    const SUMOVehicleClass vClass = type.getVehicleClass();
+    if (vClass == getVClass()) {
+        return true;
+    }
+    if (!myLane->allowsVehicleClass(vClass)) {
+        return false;
+    }
+    if (nextLane == nullptr) {
+        return true;
+    }
+    // These lane choices were planned with the current class, before the type change.
+    auto drive = myNextDriveItem;
+    double remaining = myState.myPos - myLane->getLength();
+    while (nextLane != nullptr) {
+        if (!nextLane->allowsVehicleClass(vClass)) {
+            return false;
+        }
+        remaining -= nextLane->getLength();
+        if (remaining <= 0 || drive == myLFLinkLanes.end() || drive->myLink == nullptr) {
+            break;
+        }
+        nextLane = drive->myLink->getViaLaneOrLane();
+        ++drive;
+    }
+    return true;
+}
+
+
+bool
+MSVehicle::extendPassedLaneHistory(std::vector<MSLane*>& passedLanes, double position, double length) const {
+    // No approach is needed before the lane on which the vehicle began its journey.
+    const double required = MIN2(myOdometer, length - position);
+    if (required <= 0) {
+        return true;
+    }
+    double known = 0;
+    for (auto lane = passedLanes.rbegin() + 1; lane != passedLanes.rend(); ++lane) {
+        known += (*lane)->getLength();
+    }
+    if (known + POSITION_EPS >= required) {
+        return true;
+    }
+    std::vector<MSLane*> additional;
+    for (auto rem = myMoveReminders.rbegin(); rem != myMoveReminders.rend(); ++rem) {
+        if (!MSCalibrator::isPointHistoryReminder(rem->first)) {
+            continue;
+        }
+        MSLane* lane = const_cast<MSLane*>(rem->first->getLane());
+        const double offset = known + lane->getLength();
+        if (fabs(rem->second - offset) >= POSITION_EPS) {
+            continue;
+        }
+        additional.push_back(lane);
+        known = offset;
+        if (known + POSITION_EPS >= required) {
+            passedLanes.insert(passedLanes.begin(), additional.rbegin(), additional.rend());
+            return true;
+        }
+    }
+    return false;
 }
 
 
@@ -7871,6 +7967,14 @@ MSVehicle::saveState(OutputDevice& out) {
     internals.push_back(toString(myJunctionEntryTime));
     internals.push_back(toString(myJunctionConflictEntryTime));
     internals.push_back(toString(myJunctionEntryTimeNeverYield));
+    if (MSCalibrator::hasPointTypes()) {
+        for (const auto& reminder : myMoveReminders) {
+            if (MSCalibrator::isPointHistoryReminder(reminder.first)) {
+                internals.push_back(reminder.first->getLane()->getID());
+                internals.push_back(toString(reminder.second, std::numeric_limits<double>::max_digits10));
+            }
+        }
+    }
     out.writeAttr(SUMO_ATTR_STATE, internals);
     out.writeAttr(SUMO_ATTR_POSITION, std::vector<double> { myState.myPos, myState.myBackPos, myState.myLastCoveredDist });
     out.writeAttr(SUMO_ATTR_SPEED, std::vector<double> { myState.mySpeed, myState.myPreviousSpeed });
@@ -7934,6 +8038,14 @@ MSVehicle::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
     bis >> myJunctionEntryTime;
     bis >> myJunctionConflictEntryTime;
     bis >> myJunctionEntryTimeNeverYield;
+    // Older states end here. Positional calibrators may save actual lane IDs and offsets.
+    std::string laneID;
+    double laneOffset;
+    while (bis >> laneID >> laneOffset) {
+        if (MSMoveReminder* reminder = MSCalibrator::getPointHistoryReminder(MSLane::dictionary(laneID)); reminder != nullptr) {
+            addReminder(reminder, laneOffset);
+        }
+    }
 
     if (attrs.hasAttribute(SUMO_ATTR_ARRIVALPOS_RANDOMIZED)) {
         myArrivalPos = attrs.get<double>(SUMO_ATTR_ARRIVALPOS_RANDOMIZED, getID().c_str(), ok);
