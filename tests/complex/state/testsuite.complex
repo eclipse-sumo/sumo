@@ -183,6 +183,9 @@ edge_length_different
 # replicate probabilistic device assignment after loading
 device_prob
 
+# Preserve device assignments for vehicles from additional files (#15521).
+device_prob_additional
+
 # flow saved and loaded with meandata output
 meandata
 sortedVehroutes
