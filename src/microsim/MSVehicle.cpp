@@ -1675,10 +1675,20 @@ MSVehicle::processNextStop(double currentVelocity) {
 #endif
 
     MSStop& stop = myStops.front();
-    const SUMOTime time = MSNet::getInstance()->getCurrentTimeStep();
+    MSNet* const net = MSNet::getInstance();
+    const SUMOTime time = net->getCurrentTimeStep();
     if (stop.reached) {
         stop.duration -= getActionStepLength();
-        if (getSpeed() > 0) {
+        const double speed = getSpeed();
+        // A continuing timed dwell without boarding has no further stop work.
+        if (stop.duration > 0 && speed == 0 && stop.getSpeed() <= 0
+                && stop.pars.parking == ParkingType::ONROAD && !stop.isOpposite
+                && !stop.triggered && !stop.containerTriggered && !stop.joinTriggered
+                && !stop.pars.collision && !stop.pars.breakDown
+                && time <= stop.endBoarding && !net->hasPersons() && !net->hasContainers()) {
+            return MSGlobals::gSemiImplicitEulerUpdate ? 0. : speed - getCarFollowModel().getMaxDecel();
+        }
+        if (speed > 0) {
             // re-enter stopping places to correct waiting position (except for parkingArea since it's place-based)
             if (stop.busstop != nullptr) {
                 // let the bus stop know the vehicle
@@ -1826,7 +1836,6 @@ MSVehicle::processNextStop(double currentVelocity) {
 #endif
         //std::cout << SIMTIME <<  " myStopDist=" << myStopDist << " bGap=" << getBrakeGap(myLane->getVehicleMaxSpeed(this)) << "\n";
         if (stop.pars.onDemand && !stop.skipOnDemand && myStopDist <= getCarFollowModel().brakeGap(myLane->getVehicleMaxSpeed(this))) {
-            MSNet* const net = MSNet::getInstance();
             const bool noExits = ((myPersonDevice == nullptr || !myPersonDevice->anyLeavingAtStop(stop))
                                   && (myContainerDevice == nullptr || !myContainerDevice->anyLeavingAtStop(stop)));
             const bool noEntries = ((!net->hasPersons() || !net->getPersonControl().hasAnyWaiting(stop.getEdge(), this))
