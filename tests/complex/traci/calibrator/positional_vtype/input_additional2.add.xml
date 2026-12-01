@@ -1,0 +1,20 @@
+<additional>
+    <calibrator id="lengthen" lane="middle_0" pos="20">
+        <flow begin="0" end="80" type="long"/>
+    </calibrator>
+    <calibrator id="sameStepRestore" lane="middle_0" pos="55" vTypes="temporary">
+        <flow begin="0" end="80" type="adjusted"/>
+    </calibrator>
+    <calibrator id="sameStepSwitch" lane="middle_0" pos="45">
+        <flow begin="0" end="80" type="temporary"/>
+    </calibrator>
+    <calibrator id="blockedOnLane" lane="middle_0" pos="70">
+        <flow begin="0" end="80" type="truck"/>
+    </calibrator>
+    <calibrator id="edgeRestore" edge="middle" pos="300">
+        <flow begin="0" end="80" type="short"/>
+    </calibrator>
+    <calibrator id="blockedOnNextLane" lane="middle_0" pos="995">
+        <flow begin="0" end="80" type="bus"/>
+    </calibrator>
+</additional>

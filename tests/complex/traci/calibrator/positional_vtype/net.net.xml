@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-01T18:15:43.701423+00:00 by Eclipse SUMO netconvert v1.28.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+        <connection-files value="input_connections.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,2000.00,0.00" origBoundary="0.00,0.00,2000.00,0.00" projParameter="!"/>
+
+    <edge id="beg" from="n0" to="n1" priority="-1">
+        <lane id="beg_0" index="0" allow="passenger bus" speed="27.80" length="500.00" shape="0.00,-8.00 496.00,-8.00"/>
+        <lane id="beg_1" index="1" allow="passenger bus" speed="27.80" length="500.00" shape="0.00,-4.80 496.00,-4.80"/>
+        <lane id="beg_2" index="2" allow="passenger bus" speed="27.80" length="500.00" shape="0.00,-1.60 496.00,-1.60"/>
+    </edge>
+    <edge id="end" from="n2" to="n3" priority="-1">
+        <lane id="end_0" index="0" allow="passenger" speed="27.80" length="500.00" shape="1500.00,-1.60 2000.00,-1.60"/>
+    </edge>
+    <edge id="middle" from="n1" to="n2" priority="-1">
+        <lane id="middle_0" index="0" allow="passenger bus" speed="27.80" length="1000.00" shape="504.00,-1.60 1500.00,-1.60"/>
+    </edge>
+
+    <junction id="n0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-9.60"/>
+    <junction id="n1" type="priority" x="500.00" y="0.00" incLanes="beg_0 beg_1 beg_2" intLanes="" shape="504.00,0.00 504.00,-3.20 501.98,-3.67 500.79,-4.86 499.21,-7.94 498.02,-9.13 496.00,-9.60 496.00,0.00">
+        <request index="0" response="110" foes="110"/>
+        <request index="1" response="100" foes="101"/>
+        <request index="2" response="000" foes="011"/>
+    </junction>
+    <junction id="n2" type="priority" x="1500.00" y="0.00" incLanes="middle_0" intLanes="" shape="1500.00,0.00 1500.00,-3.20 1500.00,0.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="n3" type="dead_end" x="2000.00" y="0.00" incLanes="end_0" intLanes="" shape="2000.00,-3.20 2000.00,0.00"/>
+
+    <connection from="beg" to="middle" fromLane="0" toLane="0" dir="s" state="m"/>
+    <connection from="beg" to="middle" fromLane="1" toLane="0" dir="s" state="m"/>
+    <connection from="beg" to="middle" fromLane="2" toLane="0" keepClear="0" dir="s" state="M"/>
+    <connection from="middle" to="end" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

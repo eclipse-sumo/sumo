@@ -1,0 +1,5 @@
+<edges>
+    <edge id="beg" from="n0" to="n1" numLanes="3" speed="27.8" allow="passenger bus"/>
+    <edge id="middle" from="n1" to="n2" numLanes="1" speed="27.8" allow="passenger bus"/>
+    <edge id="end" from="n2" to="n3" numLanes="1" speed="27.8" allow="passenger"/>
+</edges>
