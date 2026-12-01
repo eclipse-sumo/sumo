@@ -795,7 +795,11 @@ install(CODE "
     execute_process(COMMAND ${Python_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/build_config/version.py --pep440 \$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${DATA_PATH}tools/sumolib/version.py)
 " COMPONENT tools)
 if (NOT WIN32)
-    install(CODE "execute_process(COMMAND ${CMAKE_COMMAND} -E create_symlink ../../bin \$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${DATA_PATH}bin)" COMPONENT runtime)
+    install(CODE "
+        file(MAKE_DIRECTORY \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${DATA_PATH}\")
+        execute_process(COMMAND \"${CMAKE_COMMAND}\" -E create_symlink ../../bin
+            \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${DATA_PATH}bin\")
+    " COMPONENT runtime)
 endif ()
 
 # Older CMake counts a leading "./" when computing the exported import prefix.

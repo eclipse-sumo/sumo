@@ -56,6 +56,7 @@ jobs:
         touch jupedsim.marker
         # the script also builds and installs jupedsim (to /usr/local)
         sudo sumo/build_config/install_dependencies.sh
+        sudo ldconfig
 
     - name: ccache
       # the SonarQube build wrapper needs an uncached build
