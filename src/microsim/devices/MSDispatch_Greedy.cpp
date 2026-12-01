@@ -20,6 +20,7 @@
 #include <config.h>
 
 #include <limits>
+#include <utils/common/StdDefs.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSEdge.h>
 #include <microsim/transportables/MSTransportable.h>
@@ -51,6 +52,7 @@ MSDispatch_Greedy::computeDispatch(SUMOTime now, const std::vector<MSDevice_Taxi
     SUMOAbstractRouter<MSEdge, SUMOVehicle>& router = getRouter();
     std::vector<Reservation*> reservations = getReservations();
     std::sort(reservations.begin(), reservations.end(), time_sorter());
+    const bool deterministicRouting = gWeightsRandomFactor == 1.;
 #ifdef DEBUG_DISPATCH
     std::cout << SIMTIME << " computeDispatch fleet=" << fleet.size() << " available=" << available.size() << " reservations=" << toString(reservations) << "\n";
 #endif
@@ -70,11 +72,16 @@ MSDispatch_Greedy::computeDispatch(SUMOTime now, const std::vector<MSDevice_Taxi
         bool tooEarly = false;
         bool unreachable = false;
         bool unreachableDest = false;
+        const bool mayAbort = now - res->pickupTime > myKeepUnreachableResTime;
         for (auto* taxi : available) {
             if (remainingCapacity(taxi, res) < 0 || !taxi->compatibleLine(res)) {
                 continue;
             }
             SUMOTime travelTime = computePickupTime(now, taxi, *res, router);
+            // Slower candidates only matter when diagnosing an expired reservation.
+            if (deterministicRouting && !mayAbort && travelTime >= closestTime) {
+                continue;
+            }
             const bool destConnected = isReachable(now, taxi, *res, router);
 #ifdef DEBUG_TRAVELTIME
             if (DEBUG_COND2(res)) {
