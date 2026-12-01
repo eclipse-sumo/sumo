@@ -209,7 +209,12 @@ void
 MSVehicle::WaitingTimeCollector::passTime(SUMOTime dt, bool waiting) {
     auto i = myWaitingIntervals.begin();
     const auto end = myWaitingIntervals.end();
-    const bool startNewInterval = i == end || (i->first != 0);
+    const bool continueWaiting = waiting && i != end && i->first == 0;
+    if (continueWaiting) {
+        // Extend the current wait before expiring past intervals.
+        i->second += dt;
+        ++i;
+    }
     while (i != end) {
         i->first += dt;
         if (i->first >= myMemorySize) {
@@ -226,14 +231,9 @@ MSVehicle::WaitingTimeCollector::passTime(SUMOTime dt, bool waiting) {
         d--;
     }
 
-    if (!waiting) {
-        return;
-    } else if (!startNewInterval) {
-        myWaitingIntervals.begin()->first = 0;
-    } else {
-        myWaitingIntervals.push_front(std::make_pair(0, dt));
+    if (waiting && !continueWaiting) {
+        myWaitingIntervals.emplace_front(0, dt);
     }
-    return;
 }
 
 
