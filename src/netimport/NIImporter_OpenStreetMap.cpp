@@ -203,14 +203,15 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
         int numRemoved = 0;
         PROGRESS_BEGIN_MESSAGE(TL("Removing duplicate edges"));
         if (myEdges.size() > 1) {
-            std::set<const Edge*, CompareEdges> dupsFinder;
+            std::set<Edge*, CompareEdges> dupsFinder;
             for (auto it = myEdges.begin(); it != myEdges.end();) {
-                if (dupsFinder.count(it->second) > 0) {
+                const auto [duplicate, inserted] = dupsFinder.insert(it->second);
+                if (!inserted) {
+                    (*duplicate)->myHasFootTag |= it->second->myHasFootTag;
                     numRemoved++;
                     delete it->second;
                     myEdges.erase(it++);
                 } else {
-                    dupsFinder.insert(it->second);
                     it++;
                 }
             }
@@ -929,8 +930,8 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
         to->setRoundaboutType(RoundaboutType::NO);
     }
     const bool markOSMDirection =  from->getType() == SumoXMLNodeType::RAIL_SIGNAL || to->getType() == SumoXMLNodeType::RAIL_SIGNAL;
-    const bool excludeSidewalkGuessing = myImportSidewalks && (e->mySidewalkType != WAY_UNKNOWN
-            || ((e->myExtraAllowed | e->myExtraDisallowed) & SVC_PEDESTRIAN) != 0);
+    const bool excludeSidewalkGuessing = myImportSidewalks && (e->mySidewalkType != WAY_UNKNOWN || e->myHasFootTag
+                                         || ((e->myExtraAllowed | e->myExtraDisallowed) & SVC_PEDESTRIAN) != 0);
     if (addForward) {
         assert(numLanesForward > 0);
         NBEdge* nbe = new NBEdge(id, from, to, type, speed, NBEdge::UNSPECIFIED_FRICTION, numLanesForward, tc.getEdgeTypePriority(type),
@@ -2174,6 +2175,7 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
                 WRITE_WARNINGF(TL("Using default width for edge '%' as value '%' could not be parsed."), toString(myCurrentEdge->id), value);
             }
         } else if (key == "foot") {
+            myCurrentEdge->myHasFootTag = true;
             if (value == "use_sidepath" || value == "no") {
                 myCurrentEdge->myExtraDisallowed |= SVC_PEDESTRIAN;
             } else if (value == "yes" || value == "designated" || value == "permissive") {
@@ -2524,6 +2526,7 @@ NIImporter_OpenStreetMap::EdgesHandler::myEndElement(int element) {
                 // assume we are loading multiple files, so we won't report duplicate edges
                 myEdgeMap.emplace_hint(insertionIt, myCurrentEdge->id, myCurrentEdge);
             } else {
+                insertionIt->second->myHasFootTag |= myCurrentEdge->myHasFootTag;
                 delete myCurrentEdge;
             }
         } else if (myCurrentEdge->myExtraTags.count("platform") != 0) {
