@@ -49,11 +49,26 @@ MSLCHelper::isDivergingLane(const MSVehicle& veh, const MSVehicle::LaneQ& curr, 
     if (nextEdge == nullptr) {
         return false;
     }
+    // The lane being left must provide the dedicated straight continuation.
+    bool hasStraightLink = false;
+    for (const MSLink* link : curr.lane->getLinkCont()) {
+        const MSLane* successor = link->getLane();
+        if (successor != nullptr) {
+            if (&successor->getEdge() != nextEdge || link->getDirection() != LinkDirection::STRAIGHT) {
+                return false;
+            }
+            hasStraightLink = true;
+        }
+    }
+    if (!hasStraightLink) {
+        return false;
+    }
     bool hasSuccessor = false;
     for (const MSLink* link : neigh.lane->getLinkCont()) {
         const MSLane* successor = link->getLane();
         if (successor != nullptr) {
-            if (&successor->getEdge() == nextEdge) {
+            if (&successor->getEdge() == nextEdge || link->getDirection() == LinkDirection::STRAIGHT
+                    || link->getDirection() == LinkDirection::NODIR) {
                 return false;
             }
             hasSuccessor = true;

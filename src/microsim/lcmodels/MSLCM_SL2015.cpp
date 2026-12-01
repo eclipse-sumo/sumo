@@ -1709,6 +1709,13 @@ MSLCM_SL2015::_wantsChangeSublane(
                                    << "\n";
 #endif
 
+    const auto allowsSpeedGain = [&] {
+        const double targetPosition = myVehicle.getLateralPositionOnLane() + latDist;
+        return std::abs(targetPosition) < myVehicle.getLane()->getWidth() * 0.5
+               || laneOffset == 0 || myStrategicParam < 0 || bestLaneOffset != 0
+               || roundaboutBonus != 0 || checkOpposite || leaders.hasStoppedVehicle()
+               || !MSLCHelper::isDivergingLane(myVehicle, curr, neigh);
+    };
     if (!left) {
         // ONLY FOR CHANGING TO THE RIGHT
         // start keepRight maneuver when no speed loss is expected and continue
@@ -1816,6 +1823,7 @@ MSLCM_SL2015::_wantsChangeSublane(
 
         // make changing on the right more attractive on bidi edges
         if (latDist < 0 && mySpeedGainProbabilityRight >= myChangeProbThresholdRight * bidiRightFactor
+                && allowsSpeedGain()
                 && neighDist / MAX2(.1, myVehicle.getSpeed()) > mySpeedGainRemainTime) {
             ret |= LCA_SPEEDGAIN;
             if (!cancelRequest(ret | getLCA(ret, latDist), laneOffset)) {
@@ -1851,7 +1859,7 @@ MSLCM_SL2015::_wantsChangeSublane(
         }
 #endif
 
-        if (latDist > 0 && mySpeedGainProbabilityLeft > myChangeProbThresholdLeft &&
+        if (latDist > 0 && mySpeedGainProbabilityLeft > myChangeProbThresholdLeft && allowsSpeedGain() &&
                 // if we leave our lane, we should be able to stay in the new
                 // lane for some time
                 (stayInLane || neighDist / MAX2(.1, myVehicle.getSpeed()) > mySpeedGainRemainTime)) {
@@ -3065,7 +3073,7 @@ MSLCM_SL2015::checkStrategicChange(int ret,
             && neigh.bestContinuations.back()->getLinkCont().size() != 0
             && roundaboutBonus == 0
             && !checkOpposite
-            && (neighDist < TURN_LANE_DIST || MSLCHelper::isDivergingLane(myVehicle, curr, neigh))
+            && neighDist < TURN_LANE_DIST
             && myStrategicParam >= 0) {
             // VARIANT_21 (stayOnBest)
             // we do not want to leave the best lane for a lane which leads elsewhere
