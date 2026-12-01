@@ -21,6 +21,7 @@
 #include <config.h>
 
 #include <vector>
+#include <optional>
 #include <cassert>
 #include <utils/common/SUMOVehicleClass.h>
 #include <utils/common/Named.h>
@@ -587,7 +588,8 @@ protected:
     virtual SUMOTime computeHeadway(Queue& q, const Queue& qNext, const MESegment* const next, const MEVehicle* veh) const;
 
     /// @brief check jam-avoidance constraints during insertion
-    virtual bool hasSpaceForInsertion(const Queue& q, int qIdx, double newOccupancy, SUMOTime entryTime) const;
+    virtual bool hasSpaceForInsertion(const Queue& q, int qIdx, double newOccupancy, SUMOTime entryTime,
+                                      std::optional<double>& congestedThreshold) const;
 
     /// @brief whether space vacated by vehicles that left the given queue has not yet reached the upstream end
     virtual bool hasTravelingGaps(int /*qIdx*/, SUMOTime /*time*/) const {
