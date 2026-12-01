@@ -695,4 +695,10 @@ private:
 
     /// @brief constructor for dummy segment
     MESegment(const std::string& id);
+
+    /// @brief The controlled connection on the short, unbranched approach after this segment.
+    const MSLink* myNextShortTLSLink = nullptr;
+
+    /// @brief The portion of the downstream signal penalty that fits on this segment.
+    SUMOTime getUpstreamTLSPenalty(const MEVehicle& veh, SUMOTime travelTime) const;
 };

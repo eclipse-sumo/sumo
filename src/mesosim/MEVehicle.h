@@ -377,6 +377,14 @@ public:
     /// @brief Returns the delay that is accrued due to option --meso-tls-penalty or --meso-minor-penalty
     double getCurrentLinkPenaltySeconds() const;
 
+    SUMOTime getTLSPenaltyAdjustment() const {
+        return myTLSPenaltyAdjustment;
+    }
+
+    void setTLSPenaltyAdjustment(SUMOTime adjustment) {
+        myTLSPenaltyAdjustment = adjustment;
+    }
+
     /// @brief Returns the delay that is accrued due to option --meso-tls-penalty or --meso-minor-penalty
     double getCurrentStoppingTimeSeconds() const;
 
@@ -463,5 +471,8 @@ protected:
 
     /// @brief An instance of a velocity/lane influencing instance; built in "getInfluencer"
     BaseInfluencer* myInfluencer;
+
+    /// @brief Delay added upstream (positive) or deducted on the short TLS approach (negative).
+    SUMOTime myTLSPenaltyAdjustment = 0;
 
 };

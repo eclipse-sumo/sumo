@@ -268,6 +268,21 @@ MESegment::initSegment(const MesoEdgeType& edgeType, const MSEdge& parent, const
                            parent.getToJunction()->getType() != SumoXMLNodeType::TRAFFIC_LIGHT_RIGHT_ON_RED &&
                            parent.hasMinorLink());
     myMinorPenalty = edgeType.minorPenalty;
+    if (myNextSegment == nullptr && !myTLSPenalty && !myCheckMinorPenalty && parent.isNormal()
+            && parent.getNumLanes() == 1 && parent.getNumSuccessors() == 1
+            && parent.getToJunction()->getIncoming().size() == 1) {
+        // Only shift a delay through an unambiguous approach without intervening traffic streams.
+        const MSEdge& downstream = *parent.getSuccessors().front();
+        if (downstream.isNormal() && downstream.getNumLanes() == 1
+                && downstream.getPredecessors().size() == 1 && downstream.getNumSuccessors() == 1
+                && downstream.getLength() < 2 * DEFAULT_VEH_LENGTH_WITH_GAP
+                && MSNet::getInstance()->getMesoType(downstream.getEdgeType()).tlsPenalty > 0) {
+            const auto& links = downstream.getLanes().front()->getLinkCont();
+            if (links.size() == 1) {
+                myNextShortTLSLink = links.front();
+            }
+        }
+    }
     myOvertaking = edgeType.overtaking && myCapacity > myLength;
     // keyed by the edge id because adding or removing edges elsewhere renumbers the numerical ids
     myOvertakeKey = (long long int)((uint64_t)RandHelper::murmur3_32(parent.getID(), myIndex) << 32);
@@ -849,7 +864,23 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
     std::vector<MEVehicle*>& cars = q.getModifiableVehicles();
     MEVehicle* newLeader = nullptr; // first vehicle in the current queue
     const SUMOTime stopTime = veh->checkStop(time);
-    SUMOTime tleave = MAX2(stopTime + TIME2STEPS(myLength / uspeed) + getLinkPenalty(veh), q.getBlockTime());
+    const SUMOTime travelTime = TIME2STEPS(myLength / uspeed);
+    const SUMOTime linkPenalty = getLinkPenalty(veh);
+    SUMOTime penaltyAdjustment = 0;
+    if (myNextShortTLSLink != nullptr || veh->getTLSPenaltyAdjustment() != 0) {
+        if (!veh->isParking() && !myEdge.isInternal()) {
+            if (myNextShortTLSLink != nullptr) {
+                penaltyAdjustment = getUpstreamTLSPenalty(*veh, travelTime);
+            } else if (myTLSPenalty && !isTeleport) {
+                // Keep delay already incurred upstream when a program changes en route.
+                penaltyAdjustment = -MIN2(linkPenalty, MAX2(SUMOTime(0), veh->getTLSPenaltyAdjustment()));
+            }
+            veh->setTLSPenaltyAdjustment(penaltyAdjustment);
+        } else if (isTeleport) {
+            veh->setTLSPenaltyAdjustment(0);
+        }
+    }
+    SUMOTime tleave = MAX2(stopTime + travelTime + linkPenalty + penaltyAdjustment, q.getBlockTime());
     if (veh->isStopped()) {
         myEdge.addWaiting(veh);
     }
@@ -1085,6 +1116,31 @@ MESegment::hasBlockedLeader() const {
 double
 MESegment::getFlow() const {
     return 3600 * getCarNumber() * getMeanSpeed() / myLength;
+}
+
+
+SUMOTime
+MESegment::getUpstreamTLSPenalty(const MEVehicle& veh, SUMOTime travelTime) const {
+    const MSLink& link = *myNextShortTLSLink;
+    const MSLane& lane = *link.getLaneBefore();
+    const MSEdge& downstream = lane.getEdge();
+    if (!link.isTLSControlled() || veh.succEdge(1) != &downstream || veh.succEdge(2) != &link.getLane()->getEdge()
+            || (veh.getParameter().arrivalEdge >= 0 && veh.getRoutePosition() + 1 >= veh.getParameter().arrivalEdge)) {
+        return 0;
+    }
+    const MESegment& target = *MSGlobals::gMesoNet->getSegmentForEdge(downstream);
+    const double vehicleLength = veh.getVehicleType().getLengthWithGap();
+    const SUMOTime slots = static_cast<SUMOTime>(myQueueCapacity / vehicleLength);
+    if (!target.myTLSPenalty || target.myNextSegment != nullptr
+            || target.myQueueCapacity >= 2 * vehicleLength || slots < 2) {
+        return 0;
+    }
+    const double tau = veh.getVehicleType().getCarFollowModel().getHeadwayTime();
+    // A one-vehicle segment can sustain its headway while its traversal fits within that headway.
+    const SUMOTime downstreamTravel = TIME2STEPS(target.myLength / MAX2(lane.getVehicleMaxSpeed(&veh), MESO_MIN_SPEED));
+    const SUMOTime retain = MAX2(SUMOTime(0), target.getMinTauWithVehLength(vehicleLength, tau) - downstreamTravel);
+    const SUMOTime upstreamSpace = slots * getMinTauWithVehLength(vehicleLength, tau) - travelTime;
+    return MAX2(SUMOTime(0), MIN2(upstreamSpace, link.getMesoTLSPenalty() - retain));
 }
 
 
