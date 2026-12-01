@@ -1,4 +1,4 @@
 Classic fresh load matches continuous simulation True
-Classic live reload matches fresh load False
+Classic live reload matches fresh load True
 LTM fresh load matches continuous simulation True
-LTM live reload matches fresh load False
+LTM live reload matches fresh load True
