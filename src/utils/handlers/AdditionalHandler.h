@@ -627,6 +627,9 @@ public:
 
     /// @}
 
+    /// @brief Build a routing preference.
+    virtual bool buildPreference(const CommonXMLStructure::SumoBaseObject* sumoBaseObject) = 0;
+
 private:
     /// @name parse additional attributes
     /// @{
@@ -713,6 +716,9 @@ private:
 
     /// @brief parse route probe attributes
     void parseRouteProbeAttributes(const SUMOSAXAttributes& attrs);
+
+    /// @brief Parse a routing preference.
+    void parsePreferenceAttributes(const SUMOSAXAttributes& attrs);
 
     /// @brief parse vaporizer attributes
     void parseVaporizerAttributes(const SUMOSAXAttributes& attrs);

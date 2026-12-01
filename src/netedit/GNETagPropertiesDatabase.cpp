@@ -2145,6 +2145,17 @@ GNETagPropertiesDatabase::fillAdditionalElements() {
                                    TL("SUMO Probability"),
                                    "1");
     }
+    currentTag = SUMO_TAG_PREFERENCE;
+    {
+        myTagProperties[currentTag] = new GNETagProperties(currentTag, mySetTagProperties.at(SUMO_TAG_VIEWSETTINGS_ADDITIONALS),
+                GNETagProperties::Type::ADDITIONALELEMENT,
+                GNETagProperties::Property::NOTDRAWABLE | GNETagProperties::Property::NOTSELECTABLE |
+                GNETagProperties::Property::NOPARAMETERS | GNETagProperties::Property::LISTED,
+                GNETagProperties::Over::VIEW,
+                FileBucket::Type::ADDITIONAL,
+                GNETagProperties::Conflicts::NO_CONFLICTS,
+                GUIIcon::ROUTE, GUIGlObjectType::GLO_PREFERENCE, currentTag, TL("Routing preference"));
+    }
     currentTag = SUMO_TAG_VAPORIZER;
     {
         // set values of tag

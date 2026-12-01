@@ -50,6 +50,7 @@
 #include "GNEParkingAreaReroute.h"
 #include "GNEParkingSpace.h"
 #include "GNEPoly.h"
+#include "GNEPreference.h"
 #include "GNERerouter.h"
 #include "GNERerouterInterval.h"
 #include "GNERerouterSymbol.h"
@@ -1258,6 +1259,33 @@ GNEAdditionalHandler::buildVariableSpeedSignStep(const CommonXMLStructure::SumoB
         VSS->updateCenteringBoundary(true);
         return true;
     }
+}
+
+
+bool
+GNEAdditionalHandler::buildPreference(const CommonXMLStructure::SumoBaseObject* object) {
+    const auto& routingType = object->getStringAttribute(SUMO_ATTR_ROUTINGTYPE);
+    const auto& priority = object->getStringAttribute(SUMO_ATTR_PRIORITY);
+    if (!GNEAttributeCarrier::canParse<double>(priority) || !(GNEAttributeCarrier::parse<double>(priority) > 0)) {
+        return writeError(TLF("Priority for routing type '%' must be positive.", routingType));
+    }
+    const auto readFilter = [object](SumoXMLAttr key) -> std::optional<std::string> {
+        if (object->hasStringAttribute(key)) {
+            return object->getStringAttribute(key);
+        }
+        return std::nullopt;
+    };
+    auto* preference = new GNEPreference(myNet, myFileBucket, routingType, priority,
+                                         readFilter(SUMO_ATTR_VCLASSES), readFilter(SUMO_ATTR_VTYPES));
+    if (myAllowUndoRedo) {
+        myNet->getUndoList()->begin(preference, TL("add routing preference"));
+        myNet->getUndoList()->add(new GNEChange_Additional(preference, true), true);
+        myNet->getUndoList()->end();
+    } else {
+        myNet->getAttributeCarriers()->insertAdditional(preference);
+        preference->incRef("buildPreference");
+    }
+    return true;
 }
 
 

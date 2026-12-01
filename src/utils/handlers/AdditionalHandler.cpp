@@ -149,6 +149,9 @@ AdditionalHandler::beginParseAttributes(SumoXMLTag tag, const SUMOSAXAttributes&
             case SUMO_TAG_VAPORIZER:
                 parseVaporizerAttributes(attrs);
                 break;
+            case SUMO_TAG_PREFERENCE:
+                parsePreferenceAttributes(attrs);
+                break;
             // wires
             case SUMO_TAG_TRACTION_SUBSTATION:
                 parseTractionSubstation(attrs);
@@ -225,6 +228,7 @@ AdditionalHandler::endParseAttributes() {
             case SUMO_TAG_ROUTEPROBE:
             // Vaporizer (deprecated)
             case SUMO_TAG_VAPORIZER:
+            case SUMO_TAG_PREFERENCE:
             // wires
             case SUMO_TAG_TRACTION_SUBSTATION:
             case SUMO_TAG_OVERHEAD_WIRE_SECTION:
@@ -657,6 +661,11 @@ AdditionalHandler::parseSumoBaseObject(CommonXMLStructure::SumoBaseObject* obj) 
                                    obj->getTimeAttribute(SUMO_ATTR_END),
                                    obj->getStringAttribute(SUMO_ATTR_NAME),
                                    obj->getParameters())) {
+                    obj->markAsCreated();
+                }
+                break;
+            case SUMO_TAG_PREFERENCE:
+                if (buildPreference(obj)) {
                     obj->markAsCreated();
                 }
                 break;
@@ -1771,6 +1780,25 @@ AdditionalHandler::parseRouteProbeAttributes(const SUMOSAXAttributes& attrs) {
     } else {
         myCommonXMLStructure.getCurrentSumoBaseObject()->setTag(SUMO_TAG_ERROR);
     }
+}
+
+
+void
+AdditionalHandler::parsePreferenceAttributes(const SUMOSAXAttributes& attrs) {
+    bool ok = true;
+    const auto routingType = attrs.get<std::string>(SUMO_ATTR_ROUTINGTYPE, nullptr, ok);
+    const auto priority = attrs.get<std::string>(SUMO_ATTR_PRIORITY, routingType.c_str(), ok);
+    auto* object = myCommonXMLStructure.getCurrentSumoBaseObject();
+    if (ok) {
+        object->addStringAttribute(SUMO_ATTR_ROUTINGTYPE, routingType);
+        object->addStringAttribute(SUMO_ATTR_PRIORITY, priority);
+        for (const auto filter : {SUMO_ATTR_VCLASSES, SUMO_ATTR_VTYPES}) {
+            if (attrs.hasAttribute(filter)) {
+                object->addStringAttribute(filter, attrs.getStringSecure(filter, ""));
+            }
+        }
+    }
+    object->setTag(ok ? SUMO_TAG_PREFERENCE : SUMO_TAG_ERROR);
 }
 
 

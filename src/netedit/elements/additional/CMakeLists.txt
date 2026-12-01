@@ -49,6 +49,8 @@ set(netedit_elements_additional_SRCS
    GNEPOI.h
    GNEPoly.cpp
    GNEPoly.h
+   GNEPreference.cpp
+   GNEPreference.h
    GNERerouter.cpp
    GNERerouter.h
    GNERerouterInterval.cpp
