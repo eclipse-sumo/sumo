@@ -1,5 +1,7 @@
 # Working on Eclipse SUMO
 
+Eclipse SUMO (Simulation of Urban MObility) is an open source, microscopic traffic simulation suite written in C++ with Python tooling.
+
 Follow [CONTRIBUTING.md](CONTRIBUTING.md) and the [code style guide](docs/web/docs/Developer/CodeStyle.md). Consult the [source contribution notes](src/README_Contributing.md) when changing a public interface.
 
 ## Find the relevant code
@@ -38,6 +40,9 @@ Existing test and code coverage is limited, so passing current suites alone does
 
 Prioritize shared testing resources. Run targeted builds, unit tests, and focused TextTest selections locally first rather than relying on full CI matrices for iteration, and avoid unnecessary pushes that re-trigger multi-platform workflows.
 
+Other useful test commands: `cd tests && ./runTests.sh -a sumo` (all simulation tests), `./runToolTests.sh` (Python tools), `./runNeteditInternalTests.sh` (netedit), `--gui` as first argument to run with GUI. Extract a single test without texttest with `python tools/extractTest.py <path/to/test>`. Key CMake options: `ENABLE_NETEDIT`, `ENABLE_PYTHON_BINDINGS`, `ENABLE_GTEST`, `ENABLE_FOX`; `SUMO_HOME` must point to the repo root.
+
+
 ## Keep interfaces and documentation aligned
 
 - Preserve the units used by `SUMOTime` and use the repository's time conversion helpers.
@@ -55,3 +60,44 @@ Prioritize shared testing resources. Run targeted builds, unit tests, and focuse
 - Use context-based rebasing on open pull requests. Rebasing and force-pushing clears completed CI check results, requires workflows to run again, and disrupts the review flow. Inspect upstream `main` changes first and rebase only when semantically needed, such as for merge conflicts, upstream changes that affect the touched code, interfaces, schemas, or expected test outputs, or an explicit maintainer request.
 - Link the relevant issue and report the reproduction and verification in the PR. Sign off the commits, complete the Eclipse Contributor Agreement, and allow maintainer edits.
 - Declare co-authorship on every commit by adding option `--trailer "Co-authored-by: <Agent Name> <email>"` (i.e. `--trailer "Co-authored-by: Claude <noreply@anthropic.com>"`)
+
+## Architecture
+
+### C++ Source (`src/`)
+
+- `microsim/` — core microscopic simulation engine (vehicles, lanes, traffic lights, devices)
+  - `cfmodels/` — car-following models (IDM, Krauss, etc.)
+  - `lcmodels/` — lane-change models
+  - `devices/` — vehicle device modules (emissions, routing, communication)
+  - `output/` — simulation output writers
+  - `traffic_lights/` — TLS logic
+- `netbuild/` — network building/processing shared by netconvert and netedit
+- `netimport/` — network import formats
+- `netwrite/` — network export formats
+- `router/` — routing algorithms shared by duarouter, jtrrouter, etc.
+- `mesosim/` — mesoscopic simulation engine
+- `netedit/` — GUI network editor (FOX toolkit)
+- `gui/`, `guisim/` — sumo-gui graphical frontend
+- `utils/` — shared utilities: geometry (`geom/`), options, XML handlers, emissions, GUI widgets
+- `traci-server/` — TraCI protocol server (in-process with sumo)
+- `libsumo/` — libsumo API (same interface as TraCI but as a library)
+
+Main entry points: `sumo_main.cpp`, `netconvert_main.cpp`, `guisim_main.cpp`, `od2trips_main.cpp`.
+
+### Python Tools (`tools/`)
+
+- `traci/` — Python TraCI client library for controlling a running SUMO simulation
+- `sumolib/` — Python library for reading/processing SUMO networks, routes, and outputs
+- Many standalone scripts: `randomTrips.py`, `osmBuild.py`, `routeSampler.py`, `ptlines2flows.py`, etc.
+
+### Tests (`tests/`)
+
+Each subdirectory (e.g., `tests/sumo/`, `tests/netconvert/`, `tests/tools/`) is a texttest application. Test cases consist of input files plus expected output files. `config.*` files define texttest app configurations.
+
+### Key Concepts
+
+- **SUMO_HOME**: environment variable pointing to the repo root; required by Python tools and test scripts
+- **Network files** (`.net.xml`): compiled road networks; produced by `netconvert` or `netedit`
+- **Route files** (`.rou.xml`): vehicle definitions and routes
+- **TraCI**: protocol for external control of running simulations (Python client in `tools/traci/`, C++ server in `src/traci-server/`)
+- **libsumo**: alternative to TraCI — same API but used as a linked library instead of a socket connection

@@ -129,7 +129,7 @@ GNENetgenerateDialog::onCmdSetOutput(FXObject*, FXSelector, void*) {
     auto& generateOptions = myApplicationWindow->getNetgenerateOptions();
     generateOptions.resetWritable();
     // check if filename is valid
-    if (SUMOXMLDefinitions::isValidFilename(myOutputTextField->getText().text()) == false) {
+    if (StringUtils::isValidFilename(myOutputTextField->getText().text()) == false) {
         myOutputTextField->setTextColor(GUIDesignTextColorRed);
     } else {
         generateOptions.set("output-file", myOutputTextField->getText().text());

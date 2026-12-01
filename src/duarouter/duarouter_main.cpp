@@ -35,7 +35,7 @@
 #include <utils/common/StringUtils.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/UtilExceptions.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/common/RandHelper.h>
 #include <utils/common/ToString.h>
 #include <utils/vehicle/SUMORouteHandler.h>
@@ -293,11 +293,11 @@ main(int argc, char** argv) {
             MsgHandler::setFactory(&MsgHandlerSynchronized::create);
         }
 #endif
-        MsgHandler::initOutputOptions();
+        SystemFrame::initOutputOptions();
         if (!RODUAFrame::checkOptions()) {
             throw ProcessError();
         }
-        RandHelper::initRandGlobal();
+        SystemFrame::initRandGlobal();
         // load data
         ROLoader loader(oc, false, !oc.getBool("no-step-log"));
         net = new RONet();
