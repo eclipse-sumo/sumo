@@ -28,6 +28,7 @@
 #include <fstream>
 #include <geos_c.h>
 #include <jupedsim/jupedsim.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSLink.h>
@@ -68,7 +69,7 @@ MSPModel_JuPedSim_legacy::MSPModel_JuPedSim_legacy(const OptionsCont& oc, MSNet*
     myRNG("JuPedSim_legacy"), myNetwork(net), myShapeContainer(net->getShapeContainer()), myJPSDeltaT(string2time(oc.getString("pedestrian.jupedsim.step-length"))),
     myExitTolerance(oc.getFloat("pedestrian.jupedsim.exit-tolerance")), myGEOSPedestrianNetworkLargestComponent(nullptr),
     myHaveAdditionalWalkableAreas(false) {
-    RandHelper::initRandGlobal(&myRNG);
+    SystemFrame::initRandGlobal(&myRNG);
     const std::string model = oc.getString("pedestrian.jupedsim.model");
     if (model == "CollisionFreeSpeed" || model == "CollisionFreeSpeedModel") {
         myJPSModel = JPS_Model::CollisionFreeSpeed;

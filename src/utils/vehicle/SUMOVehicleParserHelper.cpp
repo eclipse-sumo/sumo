@@ -59,7 +59,7 @@ SUMOVehicleParserHelper::parseFlowAttributes(SumoXMLTag tag, const SUMOSAXAttrib
     const std::string id = attrs.hasAttribute(SUMO_ATTR_ID) ? parseID(attrs, tag) : "";
     // check if ID is valid
     if (!needID || !id.empty()) {
-        if (needID && !SUMOXMLDefinitions::isValidVehicleID(id)) {
+        if (needID && !StringUtils::isValidVehicleID(id)) {
             return handleVehicleError(hardFail, nullptr, "Invalid flow id '" + id + "'.");
         }
         // declare flags
@@ -395,7 +395,7 @@ SUMOVehicleParserHelper::parseID(const SUMOSAXAttributes& attrs, const SumoXMLTa
     // first check if attrs contain an ID
     if (attrs.hasAttribute(SUMO_ATTR_ID)) {
         id = attrs.get<std::string>(SUMO_ATTR_ID, nullptr, ok);
-        if (SUMOXMLDefinitions::isValidVehicleID(id)) {
+        if (StringUtils::isValidVehicleID(id)) {
             return id;
         } else if (id.empty()) {
             // add extra information for empty IDs

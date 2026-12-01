@@ -427,7 +427,13 @@ public:
                     }
                 }
                 if (changed > 0) {
-                    c->partial->customize(*c->metric[back]);
+                    if (changed * 64 > applied.size()) {
+                        // the partial customization costs much more per changed arc than the full one per arc,
+                        // so above about 1/64 of the arcs the full one is faster (and gives the same metric)
+                        c->metric[back]->customize();
+                    } else {
+                        c->partial->customize(*c->metric[back]);
+                    }
                 }
             }
             // publish lock-free: release store at the barrier, worker

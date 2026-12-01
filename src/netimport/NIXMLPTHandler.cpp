@@ -31,7 +31,7 @@
 #include <utils/geom/GeomConvHelper.h>
 #include <utils/common/ToString.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <netbuild/NBNodeCont.h>
 #include <netbuild/NBTypeCont.h>
 #include <netbuild/NBNetBuilder.h>

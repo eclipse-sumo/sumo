@@ -42,12 +42,12 @@
 #include <utils/options/OptionsIO.h>
 #include <utils/options/Option.h>
 #include <utils/common/MsgHandler.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/RandHelper.h>
 #include <utils/common/ToString.h>
 #include <utils/distribution/RandomDistributor.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/xml/XMLSubSys.h>
 #include <utils/iodevices/OutputDevice.h>
 
@@ -85,7 +85,7 @@ fillOptions() {
     NGFrame::fillOptions();
     NBFrame::fillOptions(oc, true);
     NWFrame::fillOptions(oc, true);
-    RandHelper::insertRandOptions(oc);
+    SystemFrame::insertRandOptions(oc);
 
     oc.doRegister("tls.discard-simple", new Option_Bool(false));
     oc.addDescription("tls.discard-simple", "TLS Building", "Does not instantiate traffic lights at geometry-like nodes");
@@ -242,14 +242,14 @@ main(int argc, char** argv) {
             return 0;
         }
         XMLSubSys::setValidation(oc.getString("xml-validation"), "never", "never");
-        MsgHandler::initOutputOptions();
+        SystemFrame::initOutputOptions();
         if (!checkOptions()) {
             throw ProcessError();
         }
         GeoConvHelper::init("!",
                             Position(oc.getFloat("offset.x"), oc.getFloat("offset.y")),
                             Boundary(), Boundary());
-        RandHelper::initRandGlobal();
+        SystemFrame::initRandGlobal();
         NBNetBuilder nb;
         nb.applyOptions(oc);
         if (oc.isSet("type-files")) {
