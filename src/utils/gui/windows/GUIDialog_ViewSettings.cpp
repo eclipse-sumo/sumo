@@ -360,6 +360,9 @@ GUIDialog_ViewSettings::onCmdNameChange(FXObject*, FXSelector, void* ptr) {
     myScaleLength->setCheck(mySettings->scaleLength);
     myDrawReversed->setCheck(mySettings->drawReversed);
     myShowParkingInfo->setCheck(mySettings->showParkingInfo);
+    if (myHideParkedVehicles != nullptr) {
+        myHideParkedVehicles->setCheck(mySettings->hideParkedVehicles);
+    }
     myShowChargingInfo->setCheck(mySettings->showChargingInfo);
     /*
     myShowLaneChangePreference->setCheck(mySettings->drawLaneChangePreference);
@@ -682,6 +685,9 @@ GUIDialog_ViewSettings::onCmdColorChange(FXObject* sender, FXSelector, void* /*v
     tmpSettings.scaleLength = (myScaleLength->getCheck() != FALSE);
     tmpSettings.drawReversed = (myDrawReversed->getCheck() != FALSE);
     tmpSettings.showParkingInfo = (myShowParkingInfo->getCheck() != FALSE);
+    if (myHideParkedVehicles != nullptr) {
+        tmpSettings.hideParkedVehicles = (myHideParkedVehicles->getCheck() != FALSE);
+    }
     tmpSettings.showChargingInfo = (myShowChargingInfo->getCheck() != FALSE);
     /*
     tmpSettings.drawLaneChangePreference = (myShowLaneChangePreference->getCheck() != FALSE);
@@ -2086,6 +2092,10 @@ GUIDialog_ViewSettings::buildVehiclesFrame(FXTabBook* tabbook) {
     myShowChargingInfo->setCheck(mySettings->showChargingInfo);
     myDrawReversed = new FXCheckButton(matrixShow, TL("Draw reversed vehicles in reverse"), this, MID_SIMPLE_VIEW_COLORCHANGE);
     myDrawReversed->setCheck(mySettings->drawReversed);
+    if (!mySettings->netedit) {
+        myHideParkedVehicles = new FXCheckButton(matrixShow, TL("Hide off-road parked vehicles"), this, MID_SIMPLE_VIEW_COLORCHANGE);
+        myHideParkedVehicles->setCheck(mySettings->hideParkedVehicles);
+    }
     //new FXLabel(matrixShow, " ", nullptr, GUIDesignViewSettingsLabel1);
     //myShowLaneChangePreference = new FXCheckButton(matrixShow, TL("Show lane change preference"), this, MID_SIMPLE_VIEW_COLORCHANGE);
     //myShowLaneChangePreference->setCheck(mySettings->drawLaneChangePreference);

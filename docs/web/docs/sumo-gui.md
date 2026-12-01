@@ -664,6 +664,7 @@ value/range
 - Show brake gap
 - Show route index: When activating *show route* in the vehicle context menu, each highlighted edge is annotated with its index along the route (permitting to analyze looped routes)
 - Show parking info: When activating *show route* in the vehicle context menu, the vehicle is annotated with the number of failed parking attempts and each parking area is annotated with the last target selection score
+- Hide off-road parked vehicles: Skip drawing parked vehicles outside the road so they do not interfere with selecting crowded parking areas. The parking areas and their occupancy remain visible.
 - Show minimum gap
 - Show [Bluetooth range](Simulation/Bluetooth.md)
 - Scale length with geometry (see [length-geometry-mismatch](Simulation/Distances.md#vehicle_lengths_in_sumo-gui))

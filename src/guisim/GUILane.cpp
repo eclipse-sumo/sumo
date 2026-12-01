@@ -818,9 +818,10 @@ GUILane::drawGL(const GUIVisualizationSettings& s) const {
             }
         }
         myPartialOccupatorMutex.unlock();
-        // draw parking vehicles
-        for (const MSBaseVehicle* const v : myParkingVehicles) {
-            dynamic_cast<const GUIBaseVehicle*>(v)->drawGL(s);
+        if (!s.hideParkedVehicles) {
+            for (const MSBaseVehicle* const v : myParkingVehicles) {
+                dynamic_cast<const GUIBaseVehicle*>(v)->drawGL(s);
+            }
         }
         // allow lane simulation
         releaseVehicles();
