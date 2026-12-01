@@ -1731,16 +1731,70 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
     const double defaultContPos = oc.getFloat("default.connection.cont-pos");
     const bool fromRail = isRailway(getPermissions());
     std::string innerID = ":" + n.getID();
-    NBEdge* toEdge = nullptr;
-    int edgeIndex = linkIndex;
-    int internalLaneIndex = 0;
-    int numLanes = 0; // number of lanes that share the same edge
-    double lengthSum = 0; // total shape length of all lanes that share the same edge
+    struct InternalEdge {
+        int index;
+        bool joinable;
+        bool averageLength = false;
+        double lengthSum = 0.;
+        std::vector<Connection*> lanes;
+    };
+    const auto permissions = [this](const Connection& con) {
+        return con.permissions == SVC_UNSPECIFIED
+               ? getPermissions(con.fromLane) & con.toEdge->getPermissions(con.toLane)
+               : con.permissions;
+    };
+    const auto parallel = [&permissions](const Connection& right, const Connection& left) {
+        return right.fromLane + 1 == left.fromLane && right.toLane + 1 == left.toLane
+               && permissions(right) == permissions(left) && right.edgeType == left.edgeType;
+    };
+    const auto regular = [](const Connection& con) {
+        return !con.indirectLeft && con.customShape.empty();
+    };
+
+    // Group complete runs of parallel movements without changing the order of junction links.
+    std::vector<InternalEdge> internalEdges;
+    std::map<const NBEdge*, size_t> lastEdge;
+    std::vector<size_t> edgeByConnection(myConnections.size());
+    int nextIndex = linkIndex;
+    size_t begin = 0;
+    while (begin < myConnections.size()) {
+        Connection& first = myConnections[begin];
+        if (first.toEdge == nullptr) {
+            ++begin;
+            continue;
+        }
+        size_t end = begin + 1;
+        bool joinable = regular(first);
+        while (end < myConnections.size() && myConnections[end].toEdge == first.toEdge) {
+            joinable = joinable && regular(myConnections[end]) && parallel(myConnections[end - 1], myConnections[end]);
+            ++end;
+        }
+        const auto previous = lastEdge.find(first.toEdge);
+        size_t group = internalEdges.size();
+        if (joinable && previous != lastEdge.end()) {
+            const InternalEdge& candidate = internalEdges[previous->second];
+            if (candidate.joinable && parallel(*candidate.lanes.back(), first)) {
+                group = previous->second;
+            }
+        }
+        if (group == internalEdges.size()) {
+            internalEdges.push_back({nextIndex, joinable, false, 0., {}});
+            lastEdge[first.toEdge] = group;
+        }
+        InternalEdge& edge = internalEdges[group];
+        while (begin < end) {
+            Connection& con = myConnections[begin];
+            con.internalLaneIndex = (int)edge.lanes.size();
+            edgeByConnection[begin++] = group;
+            edge.lanes.push_back(&con);
+            ++nextIndex;
+        }
+    }
+    linkIndex = nextIndex;
+
     int avoidedIntersectingLeftOriginLane = std::numeric_limits<int>::max();
-    bool averageLength = true;
-    double maxCross = 0.;
-    for (std::vector<Connection>::iterator i = myConnections.begin(); i != myConnections.end(); ++i) {
-        Connection& con = *i;
+    for (size_t i = 0; i < myConnections.size(); ++i) {
+        Connection& con = myConnections[i];
         con.haveVia = false; // reset first since this may be called multiple times
         if (con.toEdge == nullptr) {
             continue;
@@ -1748,18 +1802,9 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
         LinkDirection dir = n.getDirection(this, con.toEdge);
         const bool isRightTurn = (dir == LinkDirection::RIGHT || dir == LinkDirection::PARTRIGHT);
         const bool isTurn = (isRightTurn || dir == LinkDirection::LEFT || dir == LinkDirection::PARTLEFT);
-        // put turning internal lanes on separate edges
-        if (con.toEdge != toEdge) {
-            // skip indices to keep some correspondence between edge ids and link indices:
-            // internalEdgeIndex + internalLaneIndex = linkIndex
-            edgeIndex = linkIndex;
-            toEdge = con.toEdge;
-            internalLaneIndex = 0;
-            maxCross = MAX2(maxCross, assignInternalLaneLength(i, numLanes, lengthSum, averageLength));
-            numLanes = 0;
-            lengthSum = 0;
-        }
-        averageLength = !isTurn || joinTurns; // legacy behavior
+        InternalEdge& internalEdge = internalEdges[edgeByConnection[i]];
+        internalEdge.averageLength = !isTurn || joinTurns;
+        const Connection* previousLane = con.internalLaneIndex == 0 ? nullptr : internalEdge.lanes[con.internalLaneIndex - 1];
         SVCPermissions conPermissions = getPermissions(con.fromLane) & con.toEdge->getPermissions(con.toLane);
         const int conShapeFlag = (conPermissions & ~SVC_PEDESTRIAN) != 0 ? 0 : NBNode::SCURVE_IGNORE;
         PositionVector shape = n.computeInternalLaneShape(this, con, numPoints, myTo, conShapeFlag);
@@ -1998,7 +2043,7 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
         //
         assert(shape.size() >= 2);
         // get internal splits if any
-        con.id = innerID + "_" + toString(edgeIndex);
+        con.id = innerID + "_" + toString(internalEdge.index);
         const double shapeLength = shape.length();
         double firstLength = shapeLength;
         con.internalViaLaneIndex = 0; // reset to default for netedit
@@ -2007,45 +2052,42 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
             con.shape = split.first;
             con.foeIncomingLanes = std::vector<std::string>(tmpFoeIncomingLanes.begin(), tmpFoeIncomingLanes.end());
             con.foeInternalLinks = foeInternalLinks; // resolve link indices to lane ids later
-            if (i != myConnections.begin() && (i - 1)->toEdge == con.toEdge && (i - 1)->haveVia)  {
-                --splitIndex;
-                con.internalViaLaneIndex = (i - 1)->internalViaLaneIndex + 1;
+            if (previousLane != nullptr && previousLane->haveVia) {
+                con.viaID = previousLane->viaID;
+                con.internalViaLaneIndex = previousLane->internalViaLaneIndex + 1;
+            } else {
+                con.viaID = innerID + "_" + toString(splitIndex++ + noInternalNoSplits);
             }
-            con.viaID = innerID + "_" + toString(splitIndex + noInternalNoSplits);
-            ++splitIndex;
             con.viaShape = split.second;
             con.haveVia = true;
             firstLength = con.shape.length();
         } else {
             con.shape = shape;
         }
-        con.internalLaneIndex = internalLaneIndex;
-        ++internalLaneIndex;
-        ++linkIndex;
-        ++numLanes;
         if (con.customLength != UNSPECIFIED_LOADED_LENGTH) {
             // split length proportionally
-            lengthSum += (shapeLength != 0 ? firstLength / shapeLength : 1) * con.customLength;
+            internalEdge.lengthSum += (shapeLength != 0 ? firstLength / shapeLength : 1) * con.customLength;
         } else {
-            lengthSum += firstLength;
+            internalEdge.lengthSum += firstLength;
         }
     }
-    return MAX2(maxCross, assignInternalLaneLength(myConnections.end(), numLanes, lengthSum, averageLength));
+    double maxCross = 0.;
+    for (const InternalEdge& edge : internalEdges) {
+        maxCross = MAX2(maxCross, assignInternalLaneLength(edge.lanes, edge.lengthSum, edge.averageLength));
+    }
+    return maxCross;
 }
 
 
 double
-NBEdge::assignInternalLaneLength(std::vector<Connection>::iterator i, int numLanes, double lengthSum, bool averageLength) {
-    // assign average length to all lanes of the same internal edge if averageLength is set
-    // the lengthSum only covers the part up to the first internal junction
+NBEdge::assignInternalLaneLength(const std::vector<Connection*>& lanes, double lengthSum, bool averageLength) {
+    // The lengthSum only covers the part up to the first internal junction.
     // TODO This code assumes that either all connections in question have a via or none
     double maxCross = 0.;
-    assert(i - myConnections.begin() >= numLanes);
-    for (int prevIndex = 1; prevIndex <= numLanes; prevIndex++) {
-        //std::cout << " con=" << (*(i - prevIndex)).getDescription(this) << " numLanes=" << numLanes << " avgLength=" << lengthSum / numLanes << "\n";
-        Connection& c = (*(i - prevIndex));
+    for (Connection* lane : lanes) {
+        Connection& c = *lane;
         const double minLength = c.customLength != UNSPECIFIED_LOADED_LENGTH ? pow(10, -gPrecision) : POSITION_EPS;
-        c.length = MAX2(minLength, averageLength ? lengthSum / numLanes : c.shape.length());
+        c.length = MAX2(minLength, averageLength ? lengthSum / lanes.size() : c.shape.length());
         if (c.haveVia) {
             c.viaLength = MAX2(minLength, c.viaShape.length());
         }

@@ -1745,7 +1745,7 @@ private:
     void restoreRestrictedLane(SUMOVehicleClass vclass, std::vector<NBEdge::Lane> oldLanes, PositionVector oldGeometry, std::vector<NBEdge::Connection> oldConnections);
 
     /// @brief assign length to all lanes of an internal edge
-    double assignInternalLaneLength(std::vector<Connection>::iterator i, int numLanes, double lengthSum, bool averageLength);
+    double assignInternalLaneLength(const std::vector<Connection*>& lanes, double lengthSum, bool averageLength);
 
     /// @brief decode bitset
     static std::vector<LinkDirection> decodeTurnSigns(int turnSigns, int shift = 0);
