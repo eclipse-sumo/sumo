@@ -30,6 +30,7 @@
 #include <netedit/templates.h>
 #include <netedit/tools/GNENetDiffTool.h>
 #include <utils/common/FileHelpers.h>
+#include <utils/common/StringUtils.h>
 #include <utils/foxtools/MFXMenuCheckIcon.h>
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/handlers/TemplateHandler.h>
@@ -2288,7 +2289,7 @@ GNEApplicationWindowHelper::GNESumoConfigHandler::loadSumoConfig() {
     try {
         parser.setDocumentHandler(&handler);
         parser.setErrorHandler(&handler);
-        parser.parse(XMLSubSys::transcodeToLocal(mySumoConfigFile).c_str());
+        parser.parse(StringUtils::transcodeLocal(mySumoConfigFile, true).c_str());
         // allow to load with invalid options
         if (handler.errorOccurred()) {
             WRITE_WARNING(TLF("There are invalid options in sumo configuration '%'.", mySumoConfigFile));
@@ -2343,7 +2344,7 @@ GNEApplicationWindowHelper::GNENetconvertConfigHandler::loadNetconvertConfig() {
     try {
         parser.setDocumentHandler(&handler);
         parser.setErrorHandler(&handler);
-        parser.parse(XMLSubSys::transcodeToLocal(myNetconvertConfigFile).c_str());
+        parser.parse(StringUtils::transcodeLocal(myNetconvertConfigFile, true).c_str());
         // allow to load with invalid options
         if (handler.errorOccurred()) {
             WRITE_WARNING(TLF("There are invalid options in netconvert configuration '%'.", myNetconvertConfigFile));
@@ -2397,7 +2398,7 @@ GNEApplicationWindowHelper::GNENeteditConfigHandler::loadNeteditConfig() {
     try {
         parser.setDocumentHandler(&handler);
         parser.setErrorHandler(&handler);
-        parser.parse(XMLSubSys::transcodeToLocal(myNeteditConfigFile).c_str());
+        parser.parse(StringUtils::transcodeLocal(myNeteditConfigFile, true).c_str());
         // allow to load with invalid options
         if (handler.errorOccurred()) {
             WRITE_WARNING(TLF("There are invalid options in netedit configuration '%'.", myNeteditConfigFile));

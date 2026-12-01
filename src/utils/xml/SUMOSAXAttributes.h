@@ -41,6 +41,7 @@ class Position;
 class PositionVector;
 class Boundary;
 class RGBColor;
+class StopOffset;
 
 // ===========================================================================
 // class definitions
@@ -216,6 +217,11 @@ public:
      * @return Whether the attribute is within the attributes
      */
     virtual bool hasAttribute(int id) const = 0;
+
+    /** @brief Parses a stop offset definition (vClasses/exceptions and value) from the attributes
+     * @param[in, out] ok Whether the parsing succeeded
+     */
+    StopOffset getStopOffset(bool& ok) const;
 
 
     /** @brief Returns the information whether the named attribute is within the current list

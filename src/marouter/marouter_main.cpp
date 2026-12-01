@@ -37,7 +37,7 @@
 #include <utils/common/StringUtils.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/UtilExceptions.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/common/RandHelper.h>
 #include <utils/common/ToString.h>
 #include <utils/distribution/Distribution_Points.h>
@@ -372,11 +372,11 @@ main(int argc, char** argv) {
         }
         SystemFrame::checkOptions(oc);
         XMLSubSys::setValidation(oc.getString("xml-validation"), oc.getString("xml-validation.net"), oc.getString("xml-validation.routes"));
-        MsgHandler::initOutputOptions();
+        SystemFrame::initOutputOptions();
         if (!ROMAFrame::checkOptions()) {
             throw ProcessError();
         }
-        RandHelper::initRandGlobal();
+        SystemFrame::initRandGlobal();
         // load data
         ROLoader loader(oc, false, false);
         net = new RONet();

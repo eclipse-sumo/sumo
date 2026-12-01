@@ -22,8 +22,8 @@
 #include <fstream>
 #include <iterator>
 #include <random>
+#include <utils/common/StringUtils.h>
 #include <utils/common/SysUtils.h>
-#include <utils/xml/XMLSubSys.h>
 
 #ifdef HAVE_BOOST
 #ifdef _MSC_VER
@@ -242,7 +242,7 @@ GNEExternalRunner::run() {
     }
     // open process showing std::err in console
 #ifdef WIN32
-    myPipe = _popen(XMLSubSys::transcodeToLocal(shellCommand(runCommand + " 2>&1")).c_str(), "r");
+    myPipe = _popen(StringUtils::transcodeLocal(shellCommand(runCommand + " 2>&1"), true).c_str(), "r");
 #else
     myPipe = popen((runCommand + " 2>&1").c_str(), "r");
 #endif
