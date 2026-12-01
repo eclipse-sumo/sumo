@@ -24,7 +24,6 @@ libgoogle-perftools-dev
 libgrpc++-dev
 libgtest-dev
 libproj-dev
-libunwind-dev
 libv8-dev
 libxerces-c-dev
 libxrandr-dev
