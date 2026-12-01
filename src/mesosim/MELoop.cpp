@@ -417,7 +417,7 @@ MELoop::buildSegmentsFor(const MSEdge& e, const OptionsCont& oc) {
         // Accumulate in edge order to preserve the interpolated positions.
         double offset = 0;
         for (MESegment* segment = newSegment; segment != nullptr; segment = segment->getNextSegment()) {
-            segment->myStartOffset = offset;
+            segment->setStartOffset(offset);
             offset += segment->getLength();
         }
     }

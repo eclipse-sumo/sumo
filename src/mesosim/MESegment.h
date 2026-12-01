@@ -538,6 +538,10 @@ public:
         myTLSPenalty = false;
     }
 
+    void setStartOffset(double offset) {
+        myStartOffset = offset;
+    }
+
     /// @brief convert net time gap (leader back to follower front) to gross time gap (leader front to follower front)
     inline SUMOTime getMinTauWithVehLength(double lengthWithGap, double vehicleTau) const {
         return (SUMOTime)((double)myTau_ff * vehicleTau + lengthWithGap * myTau_length);
@@ -687,8 +691,6 @@ protected:
     mutable SUMOTime myMesoPositionUpdateTime = SUMOTime_MIN;
 
 private:
-    friend class MELoop;
-
     /// @brief Distance from the start of the edge for position interpolation
     double myStartOffset = 0;
 
