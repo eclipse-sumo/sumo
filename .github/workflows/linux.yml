@@ -24,6 +24,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'schedule' || github.repository == 'eclipse-sumo/sumo'
     runs-on: ${{ matrix.os }}
     # the nightly Sonar build takes up to 150 min, everything else less than 70 min
     timeout-minutes: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 180 || 100 }}

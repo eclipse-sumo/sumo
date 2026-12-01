@@ -25,6 +25,7 @@ concurrency:
 
 jobs:
   test:
+    if: github.repository == 'eclipse-sumo/sumo'
     runs-on: [self-hosted]
 
     steps:
