@@ -3,3 +3,6 @@ fcd-geo
 
 # small jam to have a valid queue in front of a tls
 queue_small_jam
+
+# Keep netstate interpolation independent of other position outputs
+netstate_only
