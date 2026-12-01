@@ -250,7 +250,7 @@ computeRoutes(RONet& net, OptionsCont& oc, ODMatrix& matrix) {
         router->reset(&defaultVehicle);
         const int maxNumThreads = oc.getInt("routing-threads");
         while ((int)net.getThreadPool().size() < maxNumThreads) {
-            new RONet::WorkerThread(net.getThreadPool(), provider);
+            new RONet::WorkerThread(net.getThreadPool(), provider, false);
         }
 #endif
         std::string assignMethod = oc.getString("assignment-method");
