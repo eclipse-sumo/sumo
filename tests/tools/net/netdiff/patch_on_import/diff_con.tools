@@ -12,10 +12,11 @@
 <connections version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
     <!-- Deleted Elements -->
     <!-- Created Elements -->
-    <connection from="SC" fromLane="0" to="CE" toLane="0" />
-    <connection from="SC" fromLane="0" to="CN" toLane="0" />
-    <connection from="SC" fromLane="1" to="CN" toLane="1" />
-    <connection from="SC" fromLane="1" to="CW" toLane="0" />
-    <connection from="SC" fromLane="1" to="CS" toLane="1" />
+    <connection from="SC" fromLane="0" to="CE" toLane="0" linkIndex="10"/>
+    <connection from="SC" fromLane="0" to="CN" toLane="0" linkIndex="11"/>
+    <connection from="SC" fromLane="1" to="CN" toLane="1" linkIndex="12"/>
+    <connection from="SC" fromLane="1" to="CW" toLane="0" linkIndex="13"/>
+    <connection from="SC" fromLane="1" to="CS" toLane="1" linkIndex="14"/>
     <!-- Changed Elements -->
+    <connection from="SC" fromLane="1" to="CW" toLane="1" linkIndex="13"/>
 </connections>

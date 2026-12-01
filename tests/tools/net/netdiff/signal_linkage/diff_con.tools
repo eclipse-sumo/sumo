@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-01 08:15:25.136624 by Eclipse SUMO netdiff.py v1.28.0
+<configuration>
+    <source value="source"/>
+    <dest value="dest"/>
+    <outprefix value="diff"/>
+    <use-prefix value="True"/>
+</configuration>
+-->
+
+<connections version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
+    <!-- Deleted Elements -->
+    <!-- Created Elements -->
+    <!-- Changed Elements -->
+    <connection from="a" fromLane="0" to="b" toLane="0" linkIndex="1" linkIndex2="7" tl="joined"/>
+    <connection from="a" fromLane="0" to="c" toLane="0" linkIndex="2"/>
+</connections>

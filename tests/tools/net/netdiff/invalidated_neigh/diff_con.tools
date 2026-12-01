@@ -11,6 +11,8 @@
 
 <connections version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
     <!-- Copied Elements -->
+    <connection from="NC" fromLane="0" to="CS" toLane="0" linkIndex="2"/>
+    <connection from="NC" fromLane="1" to="CS" toLane="1" linkIndex="3"/>
     <!-- Deleted Elements -->
     <delete from="CE" fromLane="1" to="EC" toLane="1"/>
     <delete from="CN" fromLane="1" to="NC" toLane="1"/>
@@ -34,13 +36,15 @@
     <delete from="WC" fromLane="1" to="CW" toLane="1"/>
     <!-- Created Elements -->
     <connection from="CN" fromLane="0" to="NC" toLane="1" />
-    <connection from="NC" fromLane="0" to="CW" toLane="1" />
-    <connection from="NC" fromLane="1" to="CN" toLane="0" />
+    <connection from="NC" fromLane="0" to="CW" toLane="1" linkIndex="1"/>
+    <connection from="NC" fromLane="1" to="CN" toLane="0" linkIndex="4"/>
     <connection from="WC" fromLane="0" to="WC.42" toLane="0" />
     <connection from="WC" fromLane="1" to="WC.42" toLane="1" />
-    <connection from="WC.42" fromLane="0" to="CS" toLane="0" />
-    <connection from="WC.42" fromLane="1" to="CS" toLane="1" />
-    <connection from="WC.42" fromLane="1" to="CN" toLane="0" />
-    <connection from="WC.42" fromLane="1" to="CW" toLane="1" />
+    <connection from="WC.42" fromLane="0" to="CS" toLane="0" linkIndex="5"/>
+    <connection from="WC.42" fromLane="1" to="CS" toLane="1" linkIndex="6"/>
+    <connection from="WC.42" fromLane="1" to="CN" toLane="0" linkIndex="7"/>
+    <connection from="WC.42" fromLane="1" to="CW" toLane="1" linkIndex="8"/>
     <!-- Changed Elements -->
+    <connection from="NC" fromLane="0" to="CS" toLane="0" linkIndex="2"/>
+    <connection from="NC" fromLane="1" to="CS" toLane="1" linkIndex="3"/>
 </connections>
