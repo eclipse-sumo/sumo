@@ -15,6 +15,10 @@
     <node id="14" lon="13.001" lat="52.014" />
     <node id="15" lon="13.000" lat="52.016" />
     <node id="16" lon="13.001" lat="52.016" />
+    <node id="17" lon="13.000" lat="52.003" />
+    <node id="18" lon="13.001" lat="52.003" />
+    <node id="19" lon="13.000" lat="52.011" />
+    <node id="20" lon="13.001" lat="52.011" />
     <way id="100">
         <nd ref="1" />
         <nd ref="2" />
@@ -69,5 +73,31 @@
         <tag k="highway" v="residential" />
         <tag k="maxspeed" v="70" />
         <tag k="foot" v="yes" />
+    </way>
+    <way id="900">
+        <nd ref="17" />
+        <nd ref="18" />
+        <tag k="highway" v="residential" />
+        <tag k="maxspeed" v="30" />
+        <tag k="foot" v="private" />
+    </way>
+    <way id="901">
+        <nd ref="17" />
+        <nd ref="18" />
+        <tag k="highway" v="residential" />
+        <tag k="maxspeed" v="30" />
+    </way>
+    <way id="999">
+        <nd ref="19" />
+        <nd ref="20" />
+        <tag k="highway" v="residential" />
+        <tag k="maxspeed" v="30" />
+    </way>
+    <way id="1000">
+        <nd ref="19" />
+        <nd ref="20" />
+        <tag k="highway" v="residential" />
+        <tag k="maxspeed" v="30" />
+        <tag k="foot" v="destination" />
     </way>
 </osm>
