@@ -29,7 +29,6 @@
 #include <foreign/zstr/zstr.hpp>
 #endif
 #include <utils/common/StringUtils.h>
-#include <utils/xml/XMLSubSys.h>
 #include <utils/common/UtilExceptions.h>
 #include "OutputDevice_File.h"
 

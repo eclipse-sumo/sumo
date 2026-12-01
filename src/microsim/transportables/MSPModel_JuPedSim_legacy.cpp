@@ -1281,8 +1281,8 @@ MSPModel_JuPedSim_legacy::initialize(const OptionsCont& oc) {
     for (const auto& polygonWithID : myNetwork->getShapeContainer().getPolygons()) {
         polygonChanged(polygonWithID.second, true, false);
     }
-    if (OutputDevice::createDeviceByOption("pedestrian.jupedsim.py")) {
-        myPythonScript = &OutputDevice::getDeviceByOption("pedestrian.jupedsim.py");
+    if (OptionsCont::createDeviceByOption("pedestrian.jupedsim.py")) {
+        myPythonScript = &OptionsCont::getDeviceByOption("pedestrian.jupedsim.py");
         myPythonScript->setPrecision(10);
         (*myPythonScript) << "import jupedsim as jps\nimport shapely\n\n"
                           "with open('" << filename << "') as f: geom = shapely.from_wkt(f.read())\n"

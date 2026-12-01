@@ -2917,17 +2917,16 @@ MSLane::addIncomingLane(MSLane* lane, MSLink* viaLink) {
 }
 
 
-void
-MSLane::addApproachingLane(MSLane* lane, bool warnMultiCon) {
-    MSEdge* approachingEdge = &lane->getEdge();
-    const auto entry = myApproachingLanes.try_emplace(approachingEdge);
-    if (!entry.second && !approachingEdge->isInternal() && warnMultiCon) {
-        // whenever a normal edge connects twice, there is a corresponding
-        // internal edge which connects twice, one warning is sufficient
-        WRITE_WARNINGF(TL("Lane '%' is approached multiple times from edge '%'. This may cause collisions."),
-                       getID(), approachingEdge->getID());
+bool
+MSLane::isApproachedFrom(const MSEdge* edge) const {
+    for (const MSLane* lane : edge->getLanes()) {
+        for (const MSLink* link : lane->getLinkCont()) {
+            if (link->getLane() == this) {
+                return true;
+            }
+        }
     }
-    entry.first->second.push_back(lane);
+    return false;
 }
 
 
@@ -3390,13 +3389,35 @@ MSLane::getOutgoingViaLanes() const {
 
 std::vector<const MSLane*>
 MSLane::getNormalIncomingLanes() const {
-    std::vector<const MSLane*> result = {};
-    for (std::map<MSEdge*, std::vector<MSLane*> >::const_iterator it = myApproachingLanes.begin(); it != myApproachingLanes.end(); ++it) {
-        for (std::vector<MSLane*>::const_iterator it_lane = (*it).second.begin(); it_lane != (*it).second.end(); ++it_lane) {
-            if (!((*it_lane)->isInternal())) {
-                result.push_back(*it_lane);
+    // The edge index includes logical links through internal lanes. Before
+    // it is built, look through the partial network's links instead.
+    const bool indexed = MSNet::hasInstance() && MSNet::getInstance()->hasEdgeControl();
+    const auto& edges = indexed && !myHasLateApproach
+                        ? myEdge->getPredecessors() : MSEdge::getAllEdges();
+    std::vector<const MSLink*> approaches;
+    for (const MSEdge* edge : edges) {
+        if (edge == nullptr || edge->isInternal()) {
+            continue;
+        }
+        for (const MSLane* lane : edge->getLanes()) {
+            for (const MSLink* link : lane->getLinkCont()) {
+                if (link->getLane() == this) {
+                    approaches.push_back(link);
+                }
             }
         }
+    }
+    // Keep the existing grouping by predecessor edge and the input order within each edge.
+    std::sort(approaches.begin(), approaches.end(), [](const MSLink* a, const MSLink* b) {
+        const MSEdge* fromA = &a->getLaneBefore()->getEdge();
+        const MSEdge* fromB = &b->getLaneBefore()->getEdge();
+        return fromA != fromB ? std::less<const MSEdge*>()(fromA, fromB)
+               : a->getRegistrationIndex() < b->getRegistrationIndex();
+    });
+    std::vector<const MSLane*> result;
+    result.reserve(approaches.size());
+    for (const MSLink* link : approaches) {
+        result.push_back(link->getLaneBefore());
     }
     return result;
 }

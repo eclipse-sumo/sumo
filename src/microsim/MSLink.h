@@ -241,6 +241,7 @@ public:
      * @param[in] dir The direction of this link
      * @param[in] state The state of this link
      * @param[in] length The length of this link
+     * @param[in] registrationIndex The order in which this connection was read
      */
     MSLink(MSLane* predLane,
            MSLane* succLane,
@@ -252,7 +253,8 @@ public:
            bool keepClear,
            MSTrafficLightLogic* logic,
            int tlLinkIdx,
-           bool indirect);
+           bool indirect,
+           unsigned int registrationIndex);
 
 
     /// @brief Destructor
@@ -461,6 +463,11 @@ public:
      */
     inline int getIndex() const {
         return myIndex;
+    }
+
+    /// @brief Returns this connection's position in the load order.
+    unsigned int getRegistrationIndex() const {
+        return myRegistrationIndex;
     }
 
     /** @brief Returns the TLS index */
@@ -842,6 +849,9 @@ private:
 
     // @brief whether vehicles must keep the intersection clear if there is a downstream jam
     bool myKeepClear;
+
+    /// @brief Order in which connections were read, used when enumerating approaches.
+    const unsigned int myRegistrationIndex;
 
     /// @brief The following junction-internal lane if used
     MSLane* const myInternalLane;

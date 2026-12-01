@@ -446,6 +446,11 @@ public:
         return *myEdges;
     }
 
+    /// @brief Whether the edge and lane network has been built.
+    bool hasEdgeControl() const {
+        return myEdges != nullptr;
+    }
+
 
     /** @brief Returns the insertion control
      * @return The insertion control

@@ -48,7 +48,7 @@
 #include <microsim/traffic_lights/MSRailSignalControl.h>
 #include <microsim/traffic_lights/MSRailSignalConstraint.h>
 #include <mesosim/MESegment.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/shapes/ShapeContainer.h>
@@ -1499,13 +1499,21 @@ NLHandler::addConnection(const SUMOSAXAttributes& attrs) {
         } else {
             length = fromLane->getShape()[-1].distanceTo(toLane->getShape()[0]);
         }
-        myCurrentLink = new MSLink(fromLane, toLane, via, dir, state, length, foeVisibilityDistance, keepClear, logic, tlLinkIdx, indirect);
+        myCurrentLink = new MSLink(fromLane, toLane, via, dir, state, length, foeVisibilityDistance, keepClear,
+                                   logic, tlLinkIdx, indirect, myLinkRegistrationIndex++);
         if (via != nullptr) {
             via->addIncomingLane(fromLane, myCurrentLink);
         } else {
             toLane->addIncomingLane(fromLane, myCurrentLink);
         }
-        toLane->addApproachingLane(fromLane, myNetworkVersion < MMVersion(0, 25));
+        if (!from->isInternal() && myNetworkVersion < MMVersion(0, 25) && toLane->isApproachedFrom(from)) {
+            // A normal edge can have a corresponding repeated internal connection.
+            WRITE_WARNINGF(TL("Lane '%' is approached multiple times from edge '%'. This may cause collisions."),
+                           toLane->getID(), from->getID());
+        }
+        if (myNetIsLoaded) {
+            toLane->noteLateApproach();
+        }
 
         // if a traffic light is responsible for it, inform the traffic light
         // check whether this link is controlled by a traffic light
