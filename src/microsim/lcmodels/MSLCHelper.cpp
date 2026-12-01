@@ -43,7 +43,7 @@
 const MSLane*
 MSLCHelper::getDedicatedLane(const MSVehicle& veh, const MSVehicle::LaneQ& current,
                              const std::vector<MSVehicle::LaneQ>& lanes) {
-    if (lanes.size() < 2 || current.lane == nullptr || !current.lane->isNormal()) {
+    if (lanes.size() < 2 || current.lane == nullptr || current.lane != veh.getLane() || !current.lane->isNormal()) {
         return nullptr;
     }
     const int currentIndex = current.lane->getIndex();
