@@ -31,7 +31,7 @@
 #include <utils/geom/GeomConvHelper.h>
 #include <utils/gui/div/GUIGlobalSelection.h>
 #include <utils/gui/images/VClassIcons.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/shapes/PointOfInterest.h>
 

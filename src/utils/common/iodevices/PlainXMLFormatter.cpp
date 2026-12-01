@@ -22,8 +22,14 @@
 
 #include <utils/common/ToString.h>
 #include <utils/common/StringUtils.h>
-#include <utils/options/OptionsCont.h>
 #include "PlainXMLFormatter.h"
+
+
+// ===========================================================================
+// static member definitions
+// ===========================================================================
+std::function<void(std::ostream&, bool)> PlainXMLFormatter::myHeaderWriter;
+std::function<void(std::ostream&)> PlainXMLFormatter::myMetadataWriter;
 
 
 // ===========================================================================
@@ -37,19 +43,18 @@ PlainXMLFormatter::PlainXMLFormatter(const int defaultIndentation)
 bool
 PlainXMLFormatter::writeXMLHeader(std::ostream& into, const std::string& rootElement,
                                   const std::map<SumoXMLAttr, std::string>& attrs,
-                                  bool writeMetadata, bool includeConfig) {
+                                  bool includeConfig) {
     if (myXMLStack.empty()) {
-        const OptionsCont& oc = OptionsCont::getOptions();
-        oc.writeXMLHeader(into, includeConfig);
+        if (myHeaderWriter) {
+            myHeaderWriter(into, includeConfig);
+        }
         openTag(into, rootElement);
         for (std::map<SumoXMLAttr, std::string>::const_iterator it = attrs.begin(); it != attrs.end(); ++it) {
             writeAttr(into, it->first, it->second, false);
         }
         into << ">\n";
-        if (writeMetadata) {
-            into << "    <metadata created_at=\"" << StringUtils::isoTimeString() << "\" created_by=\"" << oc.getFullName() << "\">\n";
-            oc.writeConfiguration(into, true, false, false, "", false, true, "        ");
-            into << "    </metadata>\n";
+        if (myMetadataWriter) {
+            myMetadataWriter(into);
         }
         myHavePendingOpener = false;
         return true;

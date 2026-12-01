@@ -26,7 +26,7 @@
 #include <microsim/MSNet.h>
 #include <microsim/MSVehicle.h>
 #include <utils/common/SUMOTime.h>
-#include <utils/iodevices/OutputDevice_String.h>
+#include <utils/common/iodevices/OutputDevice_String.h>
 
 
 // ===========================================================================

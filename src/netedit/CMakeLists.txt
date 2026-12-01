@@ -65,7 +65,7 @@ target_link_libraries(netedit gui_dialogs utils_gui_cursors utils_gui_shortcuts 
         netedit_dialogs_tools netedit_dialogs_basic netedit_dialogs_file netedit_dialogs_fix netedit_dialogs_elements
         netedit_dialogs_elements_lists netedit_dialogs_options netedit_tools netedit_dialogs utils_gui_windows utils_gui_globjects
         utils_gui_tracker utils_foxtools utils_vehicle utils_emissions utils_handlers utils_sysframe utils_options utils_xml
-        utils_iodevices utils_geom utils_shapes utils_common netwrite netimport netbuild
+        utils_geom utils_shapes utils_common netwrite netimport netbuild
         ${TCMALLOC_LIBRARY} ${FOX_LIBRARY} ${GL2PS_LIBRARIES} ${BOOST_LIBRARIES})
 
 # if we're compiling using Visual Studio, add extra options

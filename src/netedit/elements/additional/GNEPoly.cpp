@@ -19,6 +19,8 @@
 // GUIPolygon and NLHandler)
 /****************************************************************************/
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/elements/moving/GNEMoveElementShape.h>
 #include <netedit/frames/common/GNEMoveFrame.h>
@@ -217,7 +219,7 @@ GNEPoly::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_IMGFILE, getShapeImgFile());
     }
 
-    device.writeParams(*this);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 

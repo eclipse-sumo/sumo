@@ -85,4 +85,8 @@ public:
      * @see MsgHandler::cleanupOnEnd()
      */
     static void close();
+
+private:
+    /// @brief hands the output related option values and the XML header writers over to the output devices
+    static void updateOutputSettings(const OptionsCont& oc);
 };

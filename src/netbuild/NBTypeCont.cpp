@@ -27,7 +27,8 @@
 #include <iostream>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/ToString.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
+#include <utils/sysframe/XMLHelpers.h>
 
 #include "NBTypeCont.h"
 
@@ -393,7 +394,7 @@ NBTypeCont::writeEdgeTypes(OutputDevice& into,  const std::set<std::string>& typ
         write(SUMO_ATTR_FRICTION, edgeType.second->friction);
         // write permissions
         if ((edgeType.second->attrs.count(SUMO_ATTR_DISALLOW) > 0) || (edgeType.second->attrs.count(SUMO_ATTR_ALLOW) > 0)) {
-            into.writePermissions(edgeType.second->permissions);
+            XMLHelpers::writePermissions(into, edgeType.second->permissions);
         }
         // write spreadType (unless default)
         if ((edgeType.second->attrs.count(SUMO_ATTR_SPREADTYPE) > 0) && edgeType.second->spreadType != LaneSpreadFunction::RIGHT) {
@@ -433,7 +434,7 @@ NBTypeCont::writeEdgeTypes(OutputDevice& into,  const std::set<std::string>& typ
                 }
                 // write permissions
                 if (laneType.attrs.count(SUMO_ATTR_DISALLOW) > 0 || laneType.attrs.count(SUMO_ATTR_ALLOW) > 0) {
-                    into.writePermissions(laneType.permissions);
+                    XMLHelpers::writePermissions(into, laneType.permissions);
                 }
                 // write width
                 if (laneType.attrs.count(SUMO_ATTR_WIDTH) > 0 && laneType.width != edgeType.second->width

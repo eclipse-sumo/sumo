@@ -25,9 +25,9 @@
 
 #include <string>
 #include <map>
+#include <chrono>
 #include <cassert>
 #include <utils/common/ToString.h>
-#include <utils/common/SUMOVehicleClass.h>
 #include <utils/xml/SUMOXMLDefinitions.h>
 #include "CSVFormatter.h"
 #ifdef HAVE_PARQUET
@@ -38,9 +38,6 @@
 // ===========================================================================
 // class declarations
 // ===========================================================================
-class Parameterised;
-
-
 // ===========================================================================
 // class definitions
 // ===========================================================================
@@ -70,6 +67,27 @@ class Parameterised;
  */
 class OutputDevice {
 public:
+    /// @brief values of the output related options, handed over by SystemFrame so that this class does not depend on the options subsystem
+    struct Settings {
+        /// @brief the default output format ("xml", "csv" or "parquet")
+        std::string format;
+        /// @brief the prefix to prepend to all output file names
+        std::string prefix;
+        /// @brief the suffix to append to all output file names
+        std::string suffix;
+        /// @brief how to derive column headers (CSV and Parquet)
+        std::string columnHeader = "auto";
+        /// @brief the separator for CSV output
+        std::string columnSeparator = ";";
+        /// @brief the compression algorithm for Parquet output
+        std::string compression;
+        /// @brief the time the configuration was loaded, used to replace TIME in prefix, suffix and file names
+        std::chrono::time_point<std::chrono::system_clock> loadTime;
+    };
+
+    /// @brief the output related option values, set by SystemFrame so that this class does not depend on the options subsystem
+    static Settings mySettings;
+
     /// @name static access methods to OutputDevices
     /// @{
 
@@ -87,43 +105,10 @@ public:
     static OutputDevice& getDevice(const std::string& name, bool usePrefix = true);
 
 
-    /** @brief Creates the device using the output definition stored in the named option
-     *
-     * Creates and returns the device named by the option. Asks whether the option
-     *  and retrieves the name from the option if so. Optionally the XML header
-     *  gets written as well. Returns whether a device was created (option was set).
-     *
-     * Please note, that we do not have to consider the "application base" herein,
-     *  because this call is only used to get file names of files referenced
-     *  within XML-declarations of structures which paths already is aware of the
-     *  cwd.
-     *
-     * @param[in] optionName   The name of the option to use for retrieving the output definition
-     * @param[in] rootElement  The root element to use (XML-output)
-     * @param[in] schemaFile   The basename of the schema file to use (XML-output)
-     * @param[in] maximumDepth The expected maximum nested depth (Parquet output)
-     * @return Whether a device was built (the option was set)
-     * @exception IOError If the output could not be built for any reason (error message is supplied)
-     */
-    static bool createDeviceByOption(const std::string& optionName,
-                                     const std::string& rootElement = "",
-                                     const std::string& schemaFile = "",
-                                     const int maximumDepth = 2);
-
-
-    /** @brief Returns the device described by the option
-     *
-     * Returns the device named by the option. If the option is unknown, unset
-     * or the device was not created before, InvalidArgument is thrown.
-     *
-     * Please note, that we do not have to consider the "application base" herein.
-     *
-     * @param[in] name The name of the option to use for retrieving the output definition
-     * @return The corresponding (built or existing) device
-     * @exception IOError If the output could not be built for any reason (error message is supplied)
-     * @exception InvalidArgument If the option with the given name does not exist
-     */
-    static OutputDevice& getDeviceByOption(const std::string& name);
+    /// @brief Returns whether a device with the given name has already been created
+    static bool deviceExists(const std::string& name) {
+        return myOutputDevices.find(name) != myOutputDevices.end();
+    }
 
     /**  Flushes all registered devices
      */
@@ -221,15 +206,6 @@ public:
      */
     OutputDevice& openTag(const SumoXMLTag& xmlElement);
 
-    /// @brief write the parameters of the given object as param tags
-    OutputDevice& writeParams(const Parameterised& params);
-
-    /// @brief writes allowed disallowed attributes if needed;
-    OutputDevice& writePermissions(SVCPermissions permissions);
-
-    /// @brief writes the prefer attribute if needed;
-    OutputDevice& writePreferences(SVCPermissions preferred);
-
     /** @brief Closes the most recently opened tag and optionally adds a comment
      *
      * The topmost xml-element from the stack is written into the stream
@@ -273,18 +249,6 @@ public:
         }
         return *this;
     }
-
-    /** @brief Parses a list of strings for attribute names and sets the relevant bits in the returned mask.
-     *
-     * It honors the special value "all" to set all bits and other special values for predefined bit sets given as parameter
-     *
-     * @param[in] attrList The attribute names and special values
-     * @param[in] desc A descriptive string for the error message if the attribute is unknown
-     * @param[in] special special values for predefined bitsets
-     * @return The corresponding mask of bits being set
-     */
-    static const SumoXMLAttrMask parseWrittenAttributes(const std::vector<std::string>& attrList, const std::string& desc,
-            const std::map<std::string, SumoXMLAttrMask>& special = std::map<std::string, SumoXMLAttrMask>());
 
     /** @brief writes a named attribute unless null
      *
@@ -440,8 +404,6 @@ private:
 
 protected:
     const std::string myFilename;
-
-    bool myWriteMetadata;
 
     /// @brief The formatter for XML, CSV or Parquet
     OutputFormatter* myFormatter;

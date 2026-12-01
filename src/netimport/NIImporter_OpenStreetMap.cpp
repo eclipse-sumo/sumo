@@ -717,7 +717,7 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
             numLanesBackward = -e->myNoLanesForward;
         } else if ((e->myBuswayType & WAY_BACKWARD) != 0 && (extraDis & SVC_PASSENGER) == 0) {
             // if we have a busway lane, yet cars may drive this implies at least two lanes
-            numLanesBackward = MAX2(numLanesForward, 2);
+            numLanesBackward = MAX2(numLanesBackward, 2);
         }
         if (myAnnotateDefaults && e->myNoLanesForward == 0) {
             defaults.push_back(SUMO_ATTR_NUMLANES);
@@ -1909,16 +1909,12 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
     if (element == SUMO_TAG_TAG && myCurrentEdge != nullptr) {
         bool ok = true;
         std::string key = attrs.get<std::string>(SUMO_ATTR_K, toString(myCurrentEdge->id).c_str(), ok, false);
+        std::string buswaySpec;
         if (key.size() > 6 && StringUtils::startsWith(key, "busway:")) {
             // handle special busway keys
-            const std::string buswaySpec = key.substr(7);
-            key = "busway";
-            if (buswaySpec == "right") {
-                myCurrentEdge->myBuswayType = (WayType)(myCurrentEdge->myBuswayType | WAY_FORWARD);
-            } else if (buswaySpec == "left") {
-                myCurrentEdge->myBuswayType = (WayType)(myCurrentEdge->myBuswayType | WAY_BACKWARD);
-            } else if (buswaySpec == "both") {
-                myCurrentEdge->myBuswayType = (WayType)(myCurrentEdge->myBuswayType | WAY_BOTH);
+            buswaySpec = key.substr(7);
+            if (buswaySpec == "right" || buswaySpec == "left" || buswaySpec == "both") {
+                key = "busway";
             } else {
                 key = "ignore";
             }
@@ -2095,13 +2091,17 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
             }
             // special busway stuff
             if (key == "busway") {
-                if (value == "no") {
+                if (value == "no" || value == "none") {
                     return;
                 }
-                if (value == "opposite_track") {
-                    myCurrentEdge->myBuswayType = WAY_BACKWARD;
-                } else if (value == "opposite_lane") {
-                    myCurrentEdge->myBuswayType = WAY_BACKWARD;
+                if (value == "opposite_track" || value == "opposite_lane") {
+                    myCurrentEdge->myBuswayType = (WayType)(myCurrentEdge->myBuswayType | WAY_BACKWARD);
+                } else if (buswaySpec == "right") {
+                    myCurrentEdge->myBuswayType = (WayType)(myCurrentEdge->myBuswayType | WAY_FORWARD);
+                } else if (buswaySpec == "left") {
+                    myCurrentEdge->myBuswayType = (WayType)(myCurrentEdge->myBuswayType | WAY_BACKWARD);
+                } else if (buswaySpec == "both") {
+                    myCurrentEdge->myBuswayType = (WayType)(myCurrentEdge->myBuswayType | WAY_BOTH);
                 }
                 // no need to extend the type id
                 return;
@@ -2400,10 +2400,13 @@ NIImporter_OpenStreetMap::EdgesHandler::interpretSpeed(const std::string& key, s
     if (mySpeedMap.find(value) != mySpeedMap.end()) {
         return mySpeedMap[value];
     } else {
-        // handle symbolic names of the form DE:30 / DE:zone30
+        // handle symbolic names of the form DE:30 / DE:zone30 / DE:zone:30
         if (value.size() > 3 && value[2] == ':') {
             if (value.substr(3, 4) == "zone") {
                 value = value.substr(7);
+                if (!value.empty() && (value[0] == ':' || value[0] == '_')) {
+                    value = value.substr(1);
+                }
             } else {
                 value = value.substr(3);
             }
@@ -2976,8 +2979,10 @@ NIImporter_OpenStreetMap::RelationHandler::findEdgeRef(long long int wayRef,
     NBEdge* result = nullptr;
     int found = 0;
     for (auto candidate : candidates) {
-        if ((candidate->getID().substr(0, prefix.size()) == prefix) ||
-                (candidate->getID().substr(0, backPrefix.size()) == backPrefix)) {
+        const std::string& cid = candidate->getID();
+        const bool matchFwd = (cid == prefix) || (cid.size() > prefix.size() && cid.compare(0, prefix.size(), prefix) == 0 && cid[prefix.size()] == '#');
+        const bool matchBwd = (cid == backPrefix) || (cid.size() > backPrefix.size() && cid.compare(0, backPrefix.size(), backPrefix) == 0 && cid[backPrefix.size()] == '#');
+        if (matchFwd || matchBwd) {
             result = candidate;
             found++;
         }

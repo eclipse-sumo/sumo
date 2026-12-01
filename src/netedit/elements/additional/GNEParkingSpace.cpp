@@ -18,6 +18,8 @@
 // A lane area vehicles can halt at (GNE version)
 /****************************************************************************/
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/elements/moving/GNEMoveElementViewResizable.h>
 #include <netedit/GNENet.h>
@@ -110,7 +112,7 @@ GNEParkingSpace::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_SLOPE, mySlope);
     }
     // write parameters (Always after children to avoid problems with additionals.xsd)
-    device.writeParams(*this);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 

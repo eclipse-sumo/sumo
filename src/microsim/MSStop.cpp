@@ -20,6 +20,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/sysframe/XMLHelpers.h>
 #include <mesosim/MESegment.h>
 #include <mesosim/MELoop.h>
 #include "MSLane.h"
@@ -143,7 +144,7 @@ MSStop::write(OutputDevice& dev) const {
     if (pars.started >= 0 && (pars.parametersSet & STOP_STARTED_SET) == 0) {
         dev.writeAttr(SUMO_ATTR_STARTED, time2string(pars.started));
     }
-    dev.writeParams(pars);
+    XMLHelpers::writeParams(dev, pars);
     dev.closeTag();
 }
 
