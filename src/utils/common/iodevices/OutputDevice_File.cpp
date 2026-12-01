@@ -30,9 +30,7 @@
 #include <foreign/zstr/zstr.hpp>
 #endif
 #include <utils/common/StringUtils.h>
-#include <utils/xml/XMLSubSys.h>
 #include <utils/common/UtilExceptions.h>
-#include <utils/options/OptionsCont.h>
 #include "OutputDevice_File.h"
 
 
@@ -53,8 +51,7 @@ OutputDevice_File::OutputDevice_File(const std::string& fullName, const bool bin
 #endif
     }
     const std::string& localName = StringUtils::transcodeLocal(fullName, true);
-    const OptionsCont& oc = OptionsCont::getOptions();
-    if (!myAmNull && oc.exists("create-folders") && oc.getBool("create-folders")) {
+    if (!myAmNull && mySettings.createFolders) {
         const auto parent = std::filesystem::path(localName).parent_path();
         if (!parent.empty()) {
             std::error_code error;

@@ -26,7 +26,7 @@
 #include <functional>
 #include <microsim/output/MSDetectorFileOutput.h>
 #include <microsim/output/MSMeanData_Net.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/Named.h>
 
 

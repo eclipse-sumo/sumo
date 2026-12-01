@@ -48,8 +48,7 @@ CSVFormatter::CSVFormatter(const std::string& columnNames, const char separator)
 
 bool
 CSVFormatter::writeXMLHeader(std::ostream& into, const std::string& rootElement,
-                             const std::map<SumoXMLAttr, std::string>& attrs, bool /* writeMetadata */,
-                             bool /* includeConfig */) {
+                             const std::map<SumoXMLAttr, std::string>& attrs, bool /* includeConfig */) {
     if (attrs.size() > 2) {
         myHaveRootAttrs = true;
         openTag(into, rootElement);

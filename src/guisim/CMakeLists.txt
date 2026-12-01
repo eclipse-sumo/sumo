@@ -58,5 +58,5 @@ set_property(TARGET guisim PROPERTY PROJECT_LABEL "z_guisim")
 target_link_libraries(guisim PUBLIC gui mesogui mesosim microsim microsim_devices microsim_lcmodels microsim_output
                       microsim_traffic_lights microsim_transportables microsim_trigger utils_common utils_emissions
                       utils_foxtools utils_geom utils_gui_div utils_gui_globjects utils_gui_images utils_gui_settings
-                      utils_gui_windows utils_iodevices utils_options utils_shapes utils_traction_wire utils_vehicle utils_xml
+                      utils_gui_windows utils_options utils_shapes utils_traction_wire utils_vehicle utils_xml
                       ${OPENSCENEGRAPH_LIBRARIES})
