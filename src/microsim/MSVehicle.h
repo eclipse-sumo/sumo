@@ -2167,7 +2167,7 @@ protected:
     bool hasArrivedInternal(bool oppositeTransformed = true) const;
 
 
-    SUMOTime getArrivalTime(SUMOTime t, double seen, double v, double arrivalSpeed) const;
+    SUMOTime getArrivalTime(SUMOTime t, double seen, double v, double arrivalSpeed, double requestedSpeedLimit = 0.) const;
 
     /// @brief whether the give lane is reverse direction of the current route or not
     bool isOppositeLane(const MSLane* lane) const;
