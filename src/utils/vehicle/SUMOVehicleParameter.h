@@ -694,6 +694,15 @@ public:
     /// @brief The vehicle's departure time
     SUMOTime depart;
 
+    /// @brief (optional) The position the vehicle shall depart from
+    double departPos;
+
+    /// @brief (optional) The lateral position the vehicle shall depart from
+    double departPosLat;
+
+    /// @brief (optional) The initial speed of the vehicle
+    double departSpeed;
+
     /// @brief Information how the vehicle shall choose the depart time
     DepartDefinition departProcedure;
 
@@ -703,20 +712,11 @@ public:
     /// @brief Information how the vehicle shall choose the lane to depart from
     DepartLaneDefinition departLaneProcedure;
 
-    /// @brief (optional) The position the vehicle shall depart from
-    double departPos;
-
     /// @brief Information how the vehicle shall choose the departure position
     DepartPosDefinition departPosProcedure;
 
-    /// @brief (optional) The lateral position the vehicle shall depart from
-    double departPosLat;
-
     /// @brief Information how the vehicle shall choose the lateral departure position
     DepartPosLatDefinition departPosLatProcedure;
-
-    /// @brief (optional) The initial speed of the vehicle
-    double departSpeed;
 
     /// @brief Information how the vehicle's initial speed shall be chosen
     DepartSpeedDefinition departSpeedProcedure;
@@ -731,26 +731,26 @@ public:
 
     /// @name Arrival definition
     /// @{
+    /// @brief (optional) The position the vehicle shall arrive on
+    double arrivalPos;
+
+    /// @brief (optional) The lateral position the vehicle shall arrive on
+    double arrivalPosLat;
+
+    /// @brief (optional) The final speed of the vehicle (not used yet)
+    double arrivalSpeed;
+
     /// @brief (optional) The lane the vehicle shall arrive on (not used yet)
     int arrivalLane;
 
     /// @brief Information how the vehicle shall choose the lane to arrive on
     ArrivalLaneDefinition arrivalLaneProcedure;
 
-    /// @brief (optional) The position the vehicle shall arrive on
-    double arrivalPos;
-
     /// @brief Information how the vehicle shall choose the arrival position
     ArrivalPosDefinition arrivalPosProcedure;
 
-    /// @brief (optional) The lateral position the vehicle shall arrive on
-    double arrivalPosLat;
-
     /// @brief Information how the vehicle shall choose the lateral arrival position
     ArrivalPosLatDefinition arrivalPosLatProcedure;
-
-    /// @brief (optional) The final speed of the vehicle (not used yet)
-    double arrivalSpeed;
 
     /// @brief Information how the vehicle's end speed shall be chosen
     ArrivalSpeedDefinition arrivalSpeedProcedure;

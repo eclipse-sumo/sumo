@@ -1897,8 +1897,6 @@ protected:
     /// @brief This vehicle's friction perception
     MSDevice_Friction* myFrictionDevice;
 
-    /// @brief The flag myActionStep indicates whether the current time step is an action point for the vehicle.
-    bool myActionStep;
     /// @brief Action offset (actions are taken at time myActionOffset + N*getActionStepLength())
     ///        Initialized to 0, to be set at insertion.
     SUMOTime myLastActionTime;
@@ -1950,6 +1948,9 @@ protected:
 
     bool myHaveToWaitOnNextLink;
 
+    /// @brief The flag myActionStep indicates whether the current time step is an action point for the vehicle.
+    bool myActionStep;
+
     /// @brief the angle in radians (@todo consider moving this into myState)
     double myAngle;
     /// @brief the angle in radians before lane changing
@@ -1986,25 +1987,25 @@ protected:
         MSLink* myLink;
         double myVLinkPass;
         double myVLinkWait;
-        bool mySetRequest;
         SUMOTime myArrivalTime;
         double myArrivalSpeed;
         double myArrivalSpeedBraking;
         double myDistance;
         double accelV;
-        bool hadStoppedVehicle;
         double availableSpace;
+        bool mySetRequest;
+        bool hadStoppedVehicle;
 
         DriveProcessItem(MSLink* link, double vPass, double vWait, bool setRequest,
                          SUMOTime arrivalTime, double arrivalSpeed,
                          double arrivalSpeedBraking,
                          double distance,
                          double leaveSpeed) :
-            myLink(link), myVLinkPass(vPass), myVLinkWait(vWait), mySetRequest(setRequest),
+            myLink(link), myVLinkPass(vPass), myVLinkWait(vWait),
             myArrivalTime(arrivalTime), myArrivalSpeed(arrivalSpeed),
             myArrivalSpeedBraking(arrivalSpeedBraking),
             myDistance(distance),
-            accelV(leaveSpeed), hadStoppedVehicle(false), availableSpace(0) {
+            accelV(leaveSpeed), availableSpace(0), mySetRequest(setRequest), hadStoppedVehicle(false) {
             assert(vWait >= 0 || !MSGlobals::gSemiImplicitEulerUpdate);
             assert(vPass >= 0 || !MSGlobals::gSemiImplicitEulerUpdate);
         };
@@ -2012,11 +2013,11 @@ protected:
 
         /// @brief constructor if the link shall not be passed
         DriveProcessItem(double vWait, double distance, double _availableSpace = 0) :
-            myLink(0), myVLinkPass(vWait), myVLinkWait(vWait), mySetRequest(false),
+            myLink(0), myVLinkPass(vWait), myVLinkWait(vWait),
             myArrivalTime(0), myArrivalSpeed(0),
             myArrivalSpeedBraking(0),
             myDistance(distance),
-            accelV(-1), hadStoppedVehicle(false), availableSpace(_availableSpace) {
+            accelV(-1), availableSpace(_availableSpace), mySetRequest(false), hadStoppedVehicle(false) {
             assert(vWait >= 0 || !MSGlobals::gSemiImplicitEulerUpdate);
         };
 
