@@ -30,7 +30,7 @@
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/vehicle/SUMOVTypeParameter.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/sysframe/XMLHelpers.h>
 #include "RORouteDef.h"
 #include "RORoute.h"

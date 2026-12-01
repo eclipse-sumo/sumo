@@ -212,6 +212,7 @@ title: ChangeLog
 - Wheels for Python 3.15 have been added
 - CI builds on GitHub only run a reduced set of platforms and python versions for PRs now #18694
 - local docs avoid internet access until user request #17247
+- We do not provide [manylinux2014](https://github.com/pypa/manylinux#manylinux2014-centos-7-based-glibc-217) wheels anymore #18438
 
 
 ## Version 1.28.0 (08.10.2026)

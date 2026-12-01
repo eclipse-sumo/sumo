@@ -148,8 +148,8 @@ def rebase(options, pr, runs):
                 body={"expected_head_sha": sha, "update_method": "rebase"})
     except urllib.error.HTTPError as e:
         # e.g. conflicts or no permission to push
-        if options.verbose or e.code != 503:
-            print("  could not rebase PR #%s, not approving: %s" % (pr["number"], e), file=sys.stderr)
+        if options.verbose or e.code not in (422, 503):
+            print("  could not rebase PR #%s, not approving runs: %s" % (pr["number"], e), file=sys.stderr)
         return []
     if options.verbose:
         print("  rebased PR #%s, waiting for the new runs." % pr["number"])
@@ -213,7 +213,7 @@ def main():
             continue
         if not options.no_rebase:
             if options.dry_run:
-                print("PR #%s: would rebase if behind before approving." % pr["number"])
+                print("PR #%s: would rebase if behind before approving runs." % pr["number"])
             else:
                 runs = rebase(options, pr, runs)
                 if not runs:
@@ -230,12 +230,12 @@ def main():
             continue
         if options.verbose:
             action = "Would approve" if options.dry_run else "Approving"
-            print("%s PR #%s by %s (%s workflow runs, about %s jobs, opened %s)." %
+            print("%s runs for PR #%s by %s (%s workflow runs, about %s jobs, opened %s)." %
                   (action, pr["number"], author, len(runs), sum(estimate.values()), pr["created_at"]))
         all_approved = not options.dry_run
         for run in runs:
             if options.dry_run:
-                print("  would approve %s (%s)" % (run["name"], run["html_url"]))
+                print("  would approve run %s (%s)" % (run["name"], run["html_url"]))
                 continue
             try:
                 request(options, "/repos/%s/actions/runs/%s/approve" % (options.repo, run["id"]), method="POST")
@@ -243,7 +243,7 @@ def main():
                 all_approved = False
                 # e.g. the run has already been approved or cancelled in the meantime
                 if options.verbose or e.code != 503:
-                    print("  could not approve %s: %s" % (run["name"], e), file=sys.stderr)
+                    print("  could not approve run %s: %s" % (run["name"], e), file=sys.stderr)
         if all_approved:
             approved += 1
         # Preserve the budget reservation for every selected PR, including in dry runs.
@@ -254,7 +254,7 @@ def main():
             stopped = True
     if options.verbose:
         print("%s pull requests approved." % approved)
-        print("%s pull requests are still waiting for approval (%s of them from whitelisted authors)." %
+        print("%s pull requests are still waiting for run approval (%s of them from whitelisted authors)." %
               (waiting - approved, waiting_allowed - approved))
     return 0
 
@@ -262,7 +262,7 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except urllib.error.HTTPError as err:
+    except urllib.error.URLError as err:
         # temporary GitHub outage, the next periodic run will try again
-        if err.code != 503:
+        if '503' not in str(err):
             raise

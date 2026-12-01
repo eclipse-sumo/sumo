@@ -1,16 +1,16 @@
 Both approvals succeeded
 Requested runs [101, 102]
 1 pull requests approved.
-1 pull requests are still waiting for approval (1 of them from whitelisted authors).
+1 pull requests are still waiting for run approval (1 of them from whitelisted authors).
 Both approvals failed
 Requested runs [101, 102]
 0 pull requests approved.
-2 pull requests are still waiting for approval (2 of them from whitelisted authors).
+2 pull requests are still waiting for run approval (2 of them from whitelisted authors).
 One approval failed
 Requested runs [101, 102]
 0 pull requests approved.
-2 pull requests are still waiting for approval (2 of them from whitelisted authors).
+2 pull requests are still waiting for run approval (2 of them from whitelisted authors).
 Dry run
 Requested runs []
 0 pull requests approved.
-2 pull requests are still waiting for approval (2 of them from whitelisted authors).
+2 pull requests are still waiting for run approval (2 of them from whitelisted authors).
