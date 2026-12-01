@@ -8,9 +8,7 @@ title: Downloads
 
 ## Windows
 
-Binaries (64 bit), all dlls needed, the examples,
-tools, and documentation in HTML format. For an explanation of the contents and the
-licensing (especially concerning the "extra" build which contains GPL code to support GeoTIFFs, shapefiles and 3D models), see [the notes below](Downloads.md#note_on_licensing).
+The 64-bit Windows downloads contain executables, DLLs, examples, tools, and HTML documentation. See the [Windows package features and licensing](Downloads.md#note_on_licensing).
 
 <ul>
 <li>64-bit installer: <a class="no-arrow-link" href="https://sumo.dlr.de/releases/{{Version}}/sumo-win64-{{Version}}.msi">sumo-win64-{{Version}}.msi</a><?php getInfo("sumo-win64-{{Version}}.msi","r",false);?></li>
@@ -109,7 +107,7 @@ To find out which versions are available on ubuntu use `apt show sumo -a`.
 
 ## macOS
 
-SUMO can be easily installed on macOS by using the provided package file:
+The macOS installer includes GDAL, Parquet, and JuPedSim support.
 
 <ul>
 <li>pkg installer: <a class="no-arrow-link" href="https://sumo.dlr.de/releases/{{Version}}/sumo-{{Version}}.pkg">sumo-{{Version}}.pkg</a><?php getInfo("sumo-{{Version}}.pkg","r",false);?></li>
@@ -136,8 +134,7 @@ Starting with SUMO 1.8.0 (for macOS since 1.12.0) the installation is also possi
 
 You can install either the applications: `pip install eclipse-sumo` or only traci (`pip install traci`), libsumo (`pip install libsumo`) or sumolib (`pip install sumolib`).
 
-This should work for Windows, macOS and all Linux distributions with `glibc >= 2.28` (e.g. Ubuntu 18.10+, Debian 10+, AlmaLinux/RHEL 8+, Fedora 29+). Linux wheels are provided as
-[manylinux_2_28](https://github.com/pypa/manylinux) packages for `x86_64` and `aarch64`. The wheels have full feature support (including GDAL, Parquet, Eigen, and JuPedSim) but no GUI extras (3D views with OpenSceneGraph, video recording with ffmpeg).
+The [manylinux_2_28](https://github.com/pypa/manylinux) wheels support `x86_64` and `aarch64` Linux systems with `glibc >= 2.28` (e.g. Ubuntu 18.10+, Debian 10+, AlmaLinux/RHEL 8+, Fedora 29+). The Windows, macOS, and `manylinux_2_28` wheels include GDAL, Parquet, Eigen, and JuPedSim. The Windows 1.28.0 wheels also include OpenSceneGraph 3D views and FFmpeg video recording. Beginning with 1.29.0, the Windows wheels omit those two GUI features.
 
 The applications (eclipse-sumo) are available for all Python 3 versions, libsumo only for Python 3.9 and above. This gives an easy way to test
 a new SUMO version via [virtual environments](https://docs.python.org/3/library/venv.html) or a nightly build using the following commands (on Linux):
@@ -172,10 +169,7 @@ appropriate file for your platform (you may need to sign in to GitHub).
 
 <div><span class="badge badge-pill badge-dark"><?php getNightlyFreshness("sumo-win64-git.zip");?></span></div>
 
-The code within the repository is [compiled each
-night](Developer/Nightly_Build.md). All Windows builds are for the 64bit platform. For an explanation of the contents and the
-licensing (especially concerning the "extra" build which contains GPL code to support GeoTIFFs, shapefiles and 3D models),
-see [the notes below](Downloads.md#note_on_licensing). The following packages can be obtained:
+SUMO is [built nightly](Developer/Nightly_Build.md). The Windows builds target 64-bit systems. See the [Windows package features and licensing](Downloads.md#note_on_licensing).
 
 <ul>
 <li>Sources: <a class="no-arrow-link" href="https://sumo.dlr.de/daily/sumo-src-git.tar.gz">https://sumo.dlr.de/daily/sumo-src-git.tar.gz</a><?php getInfo("sumo-src-git.tar.gz","d",true);?></li>
@@ -270,10 +264,9 @@ SUMO is licensed under the
 [EPL-2.0](https://www.eclipse.org/legal/epl-2.0/) with GPL v2 or later as a secondary license option using only [open
 source libraries](Libraries_Licenses.md).
 
-The standard Windows build only contains code and Windows binaries with Eclipse
-approved licenses (especially no GPL code). If you need
-features like shapefile import, GeoTIFF processing, the OpenSceneGraph 3D GUI, or
-video generation, download the "extra" build.
+The standard Windows build includes Parquet support and uses Eclipse-approved dependencies. The Windows extra build ships with the GNU GPL and adds JuPedSim, GDAL support for shapefiles and GeoTIFFs, OpenSceneGraph 3D views, and FFmpeg video recording.
+
+GDAL is primarily [MIT-licensed](https://gdal.org/en/stable/license.html). GDAL binary builds can include dependencies under other licenses. Run `sumo --version` and check the build features to see what your installation supports.
 
 The Linux packages do not contain external libraries at all.
 
