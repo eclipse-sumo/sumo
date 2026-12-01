@@ -24,6 +24,9 @@
 #include <string>
 #include <vector>
 #include <algorithm>
+#include <memory>
+#include <mutex>
+#include <utility>
 #include <assert.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/SUMOTime.h>
@@ -64,6 +67,11 @@ private:
     typedef DijkstraRouter<_IntermodalEdge, _IntermodalTrip> _InternalDijkstra;
     typedef AStarRouter<_IntermodalEdge, _IntermodalTrip, _MapMatcher> _InternalAStar;
 
+    struct NetworkState {
+        std::once_flag initialized;
+        std::unique_ptr<Network> network;
+    };
+
 public:
     struct TripItem {
         TripItem(const std::string& _line = "") :
@@ -87,7 +95,7 @@ public:
     IntermodalRouter(CreateNetCallback callback, const int carWalkTransfer, double taxiWait, const std::string& routingAlgorithm,
                      const int routingMode = 0, EffortCalculator* calc = nullptr) :
         SUMOAbstractRouter<E, _IntermodalTrip>("IntermodalRouter", true, nullptr, nullptr, false, false),
-        myAmClone(false), myInternalRouter(nullptr), myIntermodalNet(nullptr),
+        myNetworkState(std::make_shared<NetworkState>()), myInternalRouter(nullptr), myIntermodalNet(nullptr),
         myCallback(callback), myCarWalkTransfer(carWalkTransfer), myTaxiWait(taxiWait),
         myRoutingAlgorithm(routingAlgorithm),
         myRoutingMode(routingMode), myExternalEffort(calc) {
@@ -96,14 +104,21 @@ public:
     /// Destructor
     virtual ~IntermodalRouter() {
         delete myInternalRouter;
-        if (!myAmClone) {
-            delete myIntermodalNet;
-        }
     }
 
-    SUMOAbstractRouter<E, _IntermodalTrip>* clone() {
-        createNet();
-        return new IntermodalRouter<E, L, N, V>(myIntermodalNet, myCarWalkTransfer, myTaxiWait, myRoutingAlgorithm, myRoutingMode, myExternalEffort);
+    IntermodalRouter* clone() override {
+        return clone(false);
+    }
+
+    /// @brief Clone the router with a shared network, optionally delaying its construction until use.
+    IntermodalRouter* clone(const bool deferNetwork) {
+        std::unique_ptr<IntermodalRouter> copy(new IntermodalRouter(myNetworkState, myCallback, myCarWalkTransfer,
+                                               myTaxiWait, myRoutingAlgorithm, myRoutingMode, myExternalEffort));
+        if (!deferNetwork) {
+            createNet();
+            copy->createNet();
+        }
+        return copy.release();
     }
 
     int getCarWalkTransfer() const {
@@ -290,14 +305,14 @@ public:
     }
 
 private:
-    IntermodalRouter(Network* net, const int carWalkTransfer, double taxiWait, const std::string& routingAlgorithm,
+    IntermodalRouter(const std::shared_ptr<NetworkState>& networkState, CreateNetCallback callback,
+                     const int carWalkTransfer, double taxiWait, const std::string& routingAlgorithm,
                      const int routingMode, EffortCalculator* calc) :
         SUMOAbstractRouter<E, _IntermodalTrip>("IntermodalRouterClone", true, nullptr, nullptr, false, false),
-        myAmClone(true), myInternalRouter(nullptr), myIntermodalNet(net),
-        myCarWalkTransfer(carWalkTransfer),
+        myNetworkState(networkState), myInternalRouter(nullptr), myIntermodalNet(nullptr),
+        myCallback(callback), myCarWalkTransfer(carWalkTransfer),
         myTaxiWait(taxiWait),
         myRoutingAlgorithm(routingAlgorithm), myRoutingMode(routingMode), myExternalEffort(calc) {
-        createNet();
     }
 
     static inline double getCombined(const _IntermodalEdge* const edge, const _IntermodalTrip* const trip, double time) {
@@ -306,9 +321,20 @@ private:
 
     inline void createNet() {
         if (myIntermodalNet == nullptr) {
-            myIntermodalNet = new Network(E::getAllEdges(), false, myCarWalkTransfer);
-            myIntermodalNet->addCarEdges(E::getAllEdges(), myTaxiWait);
-            myCallback(*this);
+            std::call_once(myNetworkState->initialized, [this]() {
+                auto network = std::make_unique<Network>(E::getAllEdges(), false, myCarWalkTransfer);
+                network->addCarEdges(E::getAllEdges(), myTaxiWait);
+                // The callback populates the network via getNetwork().
+                myIntermodalNet = network.get();
+                try {
+                    myCallback(*this);
+                } catch (...) {
+                    myIntermodalNet = nullptr;
+                    throw;
+                }
+                myNetworkState->network = std::move(network);
+            });
+            myIntermodalNet = myNetworkState->network.get();
         }
         if (myInternalRouter == nullptr) {
             switch (myRoutingMode) {
@@ -338,6 +364,9 @@ private:
                     myInternalRouter = new _InternalDijkstra(myIntermodalNet->getAllEdges(), true, &getCombined, &_IntermodalEdge::getTravelTimeStatic, false, myExternalEffort, true);
                     break;
             }
+            if (myInternalRouter != nullptr && this->myBulkMode) {
+                myInternalRouter->setBulkMode(true);
+            }
         }
     }
 
@@ -356,7 +385,7 @@ private:
     }
 
 private:
-    const bool myAmClone;
+    const std::shared_ptr<NetworkState> myNetworkState;
     _InternalRouter* myInternalRouter;
     Network* myIntermodalNet;
     CreateNetCallback myCallback;
