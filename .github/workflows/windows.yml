@@ -69,9 +69,17 @@ jobs:
       uses: compnerd/gha-setup-vsdevenv@v7
 
     - name: Set up Python
+      id: python
       uses: actions/setup-python@v7
       with:
         python-version: '3.12'
+
+    - name: Cache locally built Python wheels
+      uses: actions/cache@v6
+      continue-on-error: true
+      with:
+        path: ~/AppData/Local/pip/Cache/wheels
+        key: windows-pip-wheels-${{ runner.arch }}-${{ steps.python.outputs.python-version }}-${{ hashFiles('tools/req_ci.txt', 'tools/requirements.txt', 'docs/web/requirements.txt') }}
 
     - name: Setup Python dependencies
       # the pipdeptree below is just for debugging but often comes handy so keep it enabled
@@ -172,9 +180,17 @@ jobs:
       uses: ./.github/actions/fetch-sumo-libraries
 
     - name: Set up Python
+      id: python
       uses: actions/setup-python@v7
       with:
         python-version: '3.12'
+
+    - name: Cache locally built Python wheels
+      uses: actions/cache@v6
+      continue-on-error: true
+      with:
+        path: ~/AppData/Local/pip/Cache/wheels
+        key: windows-pip-wheels-${{ runner.arch }}-${{ steps.python.outputs.python-version }}-${{ hashFiles('tools/req_ci.txt', 'tools/requirements.txt', 'docs/web/requirements.txt') }}
 
     - name: Setup Python dependencies
       run: |
