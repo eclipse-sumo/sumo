@@ -187,9 +187,10 @@ public:
      * @param[in] junction The junction controlled by this tls
      * @param[in] offset The offset of the plan
      * @param[in] type The algorithm type for the computed traffic light
+     * @param[in] combineSignalGroups Whether to combine the states of groups controlling the same connection
      */
     NBLoadedTLDef(const NBEdgeCont& ec, const std::string& id, NBNode* junction, SUMOTime offset,
-                  TrafficLightType type);
+                  TrafficLightType type, bool combineSignalGroups = false);
 
 
     /** @brief Constructor
@@ -337,7 +338,7 @@ private:
      * @param[in] time The time to build the phase for
      * @return The phase of this tls for the given time
      */
-    std::string buildPhaseState(const SUMOTime time) const;
+    std::string buildPhaseState(const SUMOTime time, const std::vector<int>& firstSignalIndices) const;
 
     // pointer to the NBEdgeCont for checking edges
     const NBEdgeCont* myEdgeCont;
@@ -349,6 +350,9 @@ private:
 
     /// @brief The duration of a single cycle
     SUMOTime myCycleDuration;
+
+    /// @brief Whether to combine signal group states for the same movement
+    bool myCombineSignalGroups = false;
 
 
 };

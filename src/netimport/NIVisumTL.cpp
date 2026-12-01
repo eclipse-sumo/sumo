@@ -77,7 +77,7 @@ NIVisumTL::build(NBEdgeCont& ec, NBTrafficLightLogicCont& tlc) {
             continue;
         }
         TrafficLightType type = SUMOXMLDefinitions::TrafficLightTypes.get(OptionsCont::getOptions().getString("tls.default-type"));
-        NBLoadedTLDef* def = new NBLoadedTLDef(ec, node->getID(), node, myOffset, type);
+        NBLoadedTLDef* def = new NBLoadedTLDef(ec, node->getID(), node, myOffset, type, true);
         tlc.insert(def);
         def->setCycleDuration(myCycleTime);
         // signalgroups
