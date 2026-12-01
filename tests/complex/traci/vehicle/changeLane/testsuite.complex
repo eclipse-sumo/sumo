@@ -21,3 +21,6 @@ lane_deadend
 
 # test changeLane and behavior of surrounding traffic
 changed_while_blocked
+
+# Check dedicated lane preferences and fallback to ordinary lane-changing behavior.
+dedicated_lane_preference
