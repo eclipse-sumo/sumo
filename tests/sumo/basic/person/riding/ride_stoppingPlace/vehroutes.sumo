@@ -60,12 +60,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <ride from="beg" to="beg" trainStop="ts" lines="v4"/>
     </person>
 
-    <vehicle id="v0" depart="0.00" arrival="69.00">
+    <vehicle id="v0" depart="0.00" arrival="68.00">
         <route edges="beg beg2left"/>
         <stop busStop="bs" duration="5.00"/>
     </vehicle>
 
-    <vehicle id="v1" depart="10.00" arrival="80.00">
+    <vehicle id="v1" depart="10.00" arrival="79.00">
         <route edges="beg beg2left"/>
         <stop parkingArea="pa" duration="5.00"/>
     </vehicle>
@@ -75,12 +75,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <stop chargingStation="cs" duration="5.00"/>
     </vehicle>
 
-    <vehicle id="v3" depart="30.00" arrival="103.00">
+    <vehicle id="v3" depart="30.00" arrival="102.00">
         <route edges="beg beg2left"/>
         <stop containerStop="cts" duration="5.00"/>
     </vehicle>
 
-    <vehicle id="v4" depart="40.00" arrival="114.00">
+    <vehicle id="v4" depart="40.00" arrival="113.00">
         <route edges="beg beg2left"/>
         <stop busStop="ts" duration="5.00"/>
     </vehicle>

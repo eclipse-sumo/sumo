@@ -112,14 +112,14 @@ SPDX-License-Identifier: EPL-2.0
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="canReroute.3" type="canReroute" depart="35.00" arrival="244.00">
+    <vehicle id="canReroute.3" type="canReroute" depart="35.00" arrival="242.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="35.00" probability="0" edges="beg middle end rend"/>
             <route edges="beg beg2left left left2end end rend"/>
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="canReroute.4" type="canReroute" depart="45.00" arrival="254.00">
+    <vehicle id="canReroute.4" type="canReroute" depart="45.00" arrival="252.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="45.00" probability="0" edges="beg middle end rend"/>
             <route edges="beg beg2left left left2end end rend"/>
@@ -133,7 +133,7 @@ SPDX-License-Identifier: EPL-2.0
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="canReroute.8" type="canReroute" depart="85.00" arrival="294.00">
+    <vehicle id="canReroute.8" type="canReroute" depart="85.00" arrival="292.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="85.00" probability="0" edges="beg middle end rend"/>
             <route edges="beg beg2left left left2end end rend"/>

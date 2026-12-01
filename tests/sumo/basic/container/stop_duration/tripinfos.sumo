@@ -38,8 +38,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
     <containerinfo id="c1" depart="0.00" type="DEFAULT_CONTAINERTYPE" duration="1459.00" waitingTime="0.00" timeLoss="0.00" traveltime="1439.00">
-        <tranship depart="0.00" departPos="0.00" arrival="1076.00" arrivalPos="1000.00" duration="1076.00" routeLength="1494.44" maxSpeed="1.39"/>
-        <stop duration="20.00" arrival="1096.00" arrivalPos="1000.00" actType="waiting"/>
-        <tranship depart="1096.00" departPos="1000.00" arrival="1459.00" arrivalPos="500.00" duration="363.00" routeLength="504.17" maxSpeed="1.39"/>
+        <tranship depart="0.00" departPos="0.00" arrival="1075.00" arrivalPos="1000.00" duration="1075.00" routeLength="1493.06" maxSpeed="1.39"/>
+        <stop duration="20.00" arrival="1095.00" arrivalPos="1000.00" actType="waiting"/>
+        <tranship depart="1095.00" departPos="1000.00" arrival="1459.00" arrivalPos="500.00" duration="364.00" routeLength="505.56" maxSpeed="1.39"/>
     </containerinfo>
 </tripinfos>
