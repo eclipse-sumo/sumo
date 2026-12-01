@@ -823,17 +823,20 @@ MESegment::getVehicleMaxSpeed(const MEVehicle& veh, int queueIndex) const {
 
 void
 MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isDepart, const bool isTeleport, const bool newEdge) {
-    const double speed = isDepart ? -1 : MAX2(veh->getSpeed(), MESO_MIN_SPEED); // on the previous segment
+    const bool advancesRoute = !isDepart && newEdge && myEdge.isNormal();
+    const bool mayArrive = !isDepart && veh->mayArriveOnSegmentEntry(advancesRoute);
+    const double arrivalSpeed = mayArrive ? MAX2(veh->getSpeed(), MESO_MIN_SPEED) : -1;
     veh->setSegment(this); // for arrival checking
     veh->setLastEntryTime(time);
     veh->setBlockTime(SUMOTime_MAX);
     if (!isDepart && (
                 // arrival on entering a new edge
-                (newEdge && myEdge.isNormal() && veh->moveRoutePointer())
+                (advancesRoute && veh->moveRoutePointer())
                 // arrival on entering a new segment
-                || veh->hasArrived())) {
+                || (mayArrive && veh->hasArrived()))) {
         // route has ended
-        veh->setEventTime(time + TIME2STEPS(myLength / speed)); // for correct arrival speed
+        assert(mayArrive);
+        veh->setEventTime(time + TIME2STEPS(myLength / arrivalSpeed)); // for correct arrival speed
         addReminders(veh);
         veh->activateReminders(MSMoveReminder::NOTIFICATION_JUNCTION);
         veh->updateDetectors(time, veh->getEventTime(), true,
