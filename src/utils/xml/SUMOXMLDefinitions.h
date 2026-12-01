@@ -25,6 +25,9 @@
 #pragma once
 #include <config.h>
 #include <bitset>
+#include <map>
+#include <string>
+#include <vector>
 
 #include <utils/common/StringBijection.h>
 #include <utils/common/SequentialStringBijection.h>
@@ -1030,8 +1033,6 @@ enum SumoXMLAttr {
     SUMO_ATTR_CHARGINGPOWER,
     /// @brief total charge in W/s of the Charging Stations
     SUMO_ATTR_TOTALPOWER,
-    /// @brief Strategy for distributing totalPower among charging vehicles
-    SUMO_ATTR_CHARGINGSTRATEGY,
     /// @brief Eficiency of the charge in Charging Stations
     SUMO_ATTR_EFFICIENCY,
     /// @brief Allow/disallow charge in transit in Charging Stations
@@ -2030,16 +2031,6 @@ enum class ChargeType {
     FUEL = 2,
 };
 
-/**
- * @enum ChargingStationStrategy
- * @brief Strategies for distributing a charging station's total power
- */
-enum class ChargingStationStrategy {
-    PROPORTIONAL = 0,
-    MAX_MIN = 1,
-    FLAT = 2,
-};
-
 /// @brief algorithms for computing right of way
 enum class RightOfWay {
     DEFAULT,
@@ -2571,9 +2562,6 @@ public:
     /// @brief charge type
     static StringBijection<ChargeType> ChargeTypes;
 
-    /// @brief charging station total power distribution strategy
-    static StringBijection<ChargingStationStrategy> ChargingStationStrategies;
-
     /// @brief righ of way algorithms
     static StringBijection<RightOfWay> RightOfWayValues;
 
@@ -2699,6 +2687,18 @@ public:
     /// @name Helper functions for ID-string manipulations
     /// @{
 
+    /** @brief Parses a list of strings for attribute names and sets the relevant bits in the returned mask.
+     *
+     * It honors the special value "all" to set all bits and other special values for predefined bit sets given as parameter
+     *
+     * @param[in] attrList The attribute names and special values
+     * @param[in] desc A descriptive string for the error message if the attribute is unknown
+     * @param[in] special special values for predefined bitsets
+     * @return The corresponding mask of bits being set
+     */
+    static const SumoXMLAttrMask parseWrittenAttributes(const std::vector<std::string>& attrList, const std::string& desc,
+            const std::map<std::string, SumoXMLAttrMask>& special = std::map<std::string, SumoXMLAttrMask>());
+
     /// @brief return the junction id when given an edge of type internal, crossing or WalkingArea
     static std::string getJunctionIDFromInternalEdge(const std::string internalEdge);
 
@@ -2731,9 +2731,6 @@ private:
 
     /// @brief charge type values
     static StringBijection<ChargeType>::Entry chargeTypeValues[];
-
-    /// @brief charging station total power distribution strategy values
-    static StringBijection<ChargingStationStrategy>::Entry chargingStationStrategyValues[];
 
     /// @brief lane spread function values
     static StringBijection<RightOfWay>::Entry rightOfWayValuesInitializer[];

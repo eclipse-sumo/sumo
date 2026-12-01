@@ -20,7 +20,7 @@
 #pragma once
 #include <config.h>
 
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/vehicle/SUMOVehicleParameter.h>
 
 #include "GNEMoveElement.h"

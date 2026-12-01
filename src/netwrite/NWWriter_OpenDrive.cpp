@@ -22,14 +22,14 @@
 
 #include <ctime>
 #include "NWWriter_OpenDrive.h"
-#include <utils/iodevices/OutputDevice_String.h>
+#include <utils/common/iodevices/OutputDevice_String.h>
 #include <utils/common/MsgHandler.h>
 #include <netbuild/NBEdgeCont.h>
 #include <netbuild/NBNode.h>
 #include <netbuild/NBNodeCont.h>
 #include <netbuild/NBNetBuilder.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StdDefs.h>
 #include <utils/common/StringUtils.h>
@@ -79,7 +79,7 @@ NWWriter_OpenDrive::writeNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     StringBijection<int> nodeMap;
     //
     OutputDevice& device = OutputDevice::getDevice(oc.getString("opendrive-output"));
-    OutputDevice::createDeviceByOption("opendrive-output", "OpenDRIVE");
+    OptionsCont::createDeviceByOption("opendrive-output", "OpenDRIVE");
     time_t now = time(nullptr);
     std::string dstr(ctime(&now));
     const Boundary& b = GeoConvHelper::getFinal().getConvBoundary();

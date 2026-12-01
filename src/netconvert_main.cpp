@@ -40,7 +40,7 @@
 #include <utils/common/MsgHandler.h>
 #include <utils/distribution/DistributionCont.h>
 #include <utils/xml/XMLSubSys.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/sysframe/GeoConvHelper.h>
 
 

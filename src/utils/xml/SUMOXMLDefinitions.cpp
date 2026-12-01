@@ -26,6 +26,7 @@
 
 #include <algorithm>
 #include <cassert>
+#include <utils/common/MsgHandler.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/Translation.h>
@@ -792,7 +793,6 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::attrs[] = {
     // Charging Station
     { "power",                  SUMO_ATTR_CHARGINGPOWER },
     { "totalPower",             SUMO_ATTR_TOTALPOWER },
-    { "chargingStrategy",       SUMO_ATTR_CHARGINGSTRATEGY },
     { "efficiency",             SUMO_ATTR_EFFICIENCY },
     { "chargeInTransit",        SUMO_ATTR_CHARGEINTRANSIT },
     { "chargeDelay",            SUMO_ATTR_CHARGEDELAY},
@@ -1499,12 +1499,6 @@ StringBijection<ChargeType>::Entry SUMOXMLDefinitions::chargeTypeValues[] = {
     {"fuel",                ChargeType::FUEL }              // use fuel for charging
 };
 
-StringBijection<ChargingStationStrategy>::Entry SUMOXMLDefinitions::chargingStationStrategyValues[] = {
-    {"proportional",    ChargingStationStrategy::PROPORTIONAL},
-    {"max-min",         ChargingStationStrategy::MAX_MIN},
-    {"flat",            ChargingStationStrategy::FLAT}
-};
-
 StringBijection<RightOfWay>::Entry SUMOXMLDefinitions::rightOfWayValuesInitializer[] = {
     {"edgePriority",  RightOfWay::EDGEPRIORITY }, // use only edge priority values
     {"mixedPriority", RightOfWay::MIXEDPRIORITY }, // use the default behavior but encode this explicitly (only needed for overriding the NEMA fallback behavior)
@@ -1903,10 +1897,6 @@ StringBijection<ParkingType> SUMOXMLDefinitions::ParkingTypes(
 StringBijection<ChargeType> SUMOXMLDefinitions::ChargeTypes(
     SUMOXMLDefinitions::chargeTypeValues, ChargeType::FUEL);
 
-// The second argument terminates the entry list; the charging station default is PROPORTIONAL.
-StringBijection<ChargingStationStrategy> SUMOXMLDefinitions::ChargingStationStrategies(
-    SUMOXMLDefinitions::chargingStationStrategyValues, ChargingStationStrategy::FLAT);
-
 StringBijection<RightOfWay> SUMOXMLDefinitions::RightOfWayValues(
     SUMOXMLDefinitions::rightOfWayValuesInitializer, RightOfWay::DEFAULT);
 
@@ -2026,6 +2016,32 @@ StringBijection<EdgeDataFileExtension> SUMOXMLDefinitions::EdgeDataFileExtension
 
 StringBijection<MeanDataFileExtension> SUMOXMLDefinitions::MeanDataFileExtensions(
     SUMOXMLDefinitions::meanDataFileExtensionsValues, MeanDataFileExtension::ALL, false);
+
+
+const SumoXMLAttrMask
+SUMOXMLDefinitions::parseWrittenAttributes(const std::vector<std::string>& attrList, const std::string& desc, const std::map<std::string, SumoXMLAttrMask>& special) {
+    SumoXMLAttrMask result;
+    for (std::string attrName : attrList) {
+        if (attrName == "all") {
+            result.set();
+        } else if (special.count(attrName) > 0) {
+            result |= special.find(attrName)->second;
+        } else {
+            if (Attrs.hasString(attrName)) {
+                int attrNr = Attrs.get(attrName);
+                if (attrNr < (int)result.size()) {
+                    result.set(attrNr);
+                } else {
+                    WRITE_ERRORF(TL("Attribute '%' is not supported for filtering written attributes in %."), attrName, desc);
+                }
+            } else {
+                WRITE_ERRORF(TL("Unknown attribute '%' to write in %."), attrName, desc);
+            }
+        }
+    }
+    return result;
+}
+
 
 std::string
 SUMOXMLDefinitions::getJunctionIDFromInternalEdge(const std::string internalEdge) {

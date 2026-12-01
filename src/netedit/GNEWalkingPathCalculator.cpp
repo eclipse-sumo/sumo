@@ -27,7 +27,7 @@
 #include <router/RONetHandler.h>
 #include <router/RONode.h>
 #include <router/ROVehicle.h>
-#include <utils/iodevices/OutputDevice_String.h>
+#include <utils/common/iodevices/OutputDevice_String.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/router/PedestrianRouter.h>
 #include <utils/xml/SUMOSAXReader.h>
