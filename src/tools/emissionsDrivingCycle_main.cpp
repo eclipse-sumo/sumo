@@ -41,7 +41,7 @@
 #include <utils/common/StringUtils.h>
 #include <utils/emissions/PollutantsInterface.h>
 #include <utils/emissions/EnergyParams.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/importio/LineReader.h>
 #include "TrajectoriesHandler.h"
 #include "VTypesHandler.h"
@@ -162,6 +162,8 @@ main(int argc, char** argv) {
             SystemFrame::close();
             return 0;
         }
+        SystemFrame::checkOptions(oc);
+        SystemFrame::initOutputOptions();
 
         quiet = oc.getBool("quiet");
         if (!oc.isSet("timeline-file") && !oc.isSet("netstate-file")) {

@@ -9,6 +9,7 @@ set(utils_options_STAT_SRCS
    OptionsLoader.h
    OptionsParser.cpp
    OptionsParser.h
+   OutputDeviceOptions.cpp
 )
 
 add_library(utils_options STATIC ${utils_options_STAT_SRCS})

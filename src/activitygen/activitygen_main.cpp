@@ -43,7 +43,7 @@
 #include <utils/common/RandHelper.h>
 #include <utils/sysframe/SystemFrame.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 //ActivityGen
 #include "AGFrame.h"
 #include "AGActivityGen.h"

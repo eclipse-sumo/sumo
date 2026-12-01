@@ -51,7 +51,7 @@
 #include <utils/common/FileHelpers.h>
 #include <utils/vehicle/SUMOVehicleParameter.h>
 #include <utils/importio/LineReader.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 
 
 // ===========================================================================

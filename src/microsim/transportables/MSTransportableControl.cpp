@@ -24,8 +24,8 @@
 
 #include <vector>
 #include <algorithm>
-#include <utils/iodevices/OutputDevice.h>
-#include <utils/iodevices/OutputDevice_String.h>
+#include <utils/common/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice_String.h>
 #include <utils/options/OptionsCont.h>
 #include <microsim/transportables/MSPerson.h>
 #include <microsim/transportables/MSStageDriving.h>

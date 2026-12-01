@@ -25,6 +25,7 @@
 
 #include <string>
 #include <map>
+#include <chrono>
 #include <cassert>
 #include <utils/common/ToString.h>
 #include <utils/xml/SUMOXMLDefinitions.h>
@@ -66,6 +67,27 @@
  */
 class OutputDevice {
 public:
+    /// @brief values of the output related options, handed over by SystemFrame so that this class does not depend on the options subsystem
+    struct Settings {
+        /// @brief the default output format ("xml", "csv" or "parquet")
+        std::string format;
+        /// @brief the prefix to prepend to all output file names
+        std::string prefix;
+        /// @brief the suffix to append to all output file names
+        std::string suffix;
+        /// @brief how to derive column headers (CSV and Parquet)
+        std::string columnHeader = "auto";
+        /// @brief the separator for CSV output
+        std::string columnSeparator = ";";
+        /// @brief the compression algorithm for Parquet output
+        std::string compression;
+        /// @brief the time the configuration was loaded, used to replace TIME in prefix, suffix and file names
+        std::chrono::time_point<std::chrono::system_clock> loadTime;
+    };
+
+    /// @brief the output related option values, set by SystemFrame so that this class does not depend on the options subsystem
+    static Settings mySettings;
+
     /// @name static access methods to OutputDevices
     /// @{
 
@@ -120,6 +142,11 @@ public:
      * @exception InvalidArgument If the option with the given name does not exist
      */
     static OutputDevice& getDeviceByOption(const std::string& name);
+
+    /// @brief Returns whether a device with the given name has already been created
+    static bool deviceExists(const std::string& name) {
+        return myOutputDevices.find(name) != myOutputDevices.end();
+    }
 
     /**  Flushes all registered devices
      */
@@ -260,18 +287,6 @@ public:
         }
         return *this;
     }
-
-    /** @brief Parses a list of strings for attribute names and sets the relevant bits in the returned mask.
-     *
-     * It honors the special value "all" to set all bits and other special values for predefined bit sets given as parameter
-     *
-     * @param[in] attrList The attribute names and special values
-     * @param[in] desc A descriptive string for the error message if the attribute is unknown
-     * @param[in] special special values for predefined bitsets
-     * @return The corresponding mask of bits being set
-     */
-    static const SumoXMLAttrMask parseWrittenAttributes(const std::vector<std::string>& attrList, const std::string& desc,
-            const std::map<std::string, SumoXMLAttrMask>& special = std::map<std::string, SumoXMLAttrMask>());
 
     /** @brief writes a named attribute unless null
      *
@@ -427,8 +442,6 @@ private:
 
 protected:
     const std::string myFilename;
-
-    bool myWriteMetadata;
 
     /// @brief The formatter for XML, CSV or Parquet
     OutputFormatter* myFormatter;

@@ -30,7 +30,7 @@
 #include <microsim/transportables/MSTransportableControl.h>
 #include <mesosim/MEVehicle.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/xml/SUMOSAXAttributes.h>
 #include "MSDevice_Vehroutes.h"
 #include "MSDevice_Tripinfo.h"

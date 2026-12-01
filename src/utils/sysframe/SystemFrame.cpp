@@ -26,7 +26,9 @@
 #include <utils/common/StdDefs.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/options/OptionsIO.h>
+#include <utils/common/StringUtils.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/RandHelper.h>
 #include "SystemFrame.h"
 
@@ -179,7 +181,37 @@ SystemFrame::checkOptions(OptionsCont& oc) {
 
 
 void
+SystemFrame::updateOutputSettings(const OptionsCont& oc) {
+    OutputDevice::Settings& settings = OutputDevice::mySettings;
+    settings.format = oc.exists("output.format") ? oc.getString("output.format") : "";
+    settings.prefix = oc.exists("output-prefix") && oc.isSet("output-prefix") ? oc.getString("output-prefix") : "";
+    settings.suffix = oc.exists("output-suffix") && oc.isSet("output-suffix") ? oc.getString("output-suffix") : "";
+    if (oc.exists("output.column-header")) {
+        settings.columnHeader = oc.getString("output.column-header");
+    }
+    if (oc.exists("output.column-separator")) {
+        settings.columnSeparator = oc.getString("output.column-separator");
+    }
+    settings.compression = oc.exists("output.compression") ? oc.getString("output.compression") : "";
+    settings.loadTime = OptionsIO::getLoadTime();
+    std::function<void(std::ostream&)> metadataWriter;
+    if (oc.exists("write-metadata") && oc.getBool("write-metadata")) {
+        metadataWriter = [](std::ostream & into) {
+            const OptionsCont& oc = OptionsCont::getOptions();
+            into << "    <metadata created_at=\"" << StringUtils::isoTimeString() << "\" created_by=\"" << oc.getFullName() << "\">\n";
+            oc.writeConfiguration(into, true, false, false, "", false, true, "        ");
+            into << "    </metadata>\n";
+        };
+    }
+    PlainXMLFormatter::setHeaderWriters([](std::ostream & into, bool includeConfig) {
+        OptionsCont::getOptions().writeXMLHeader(into, includeConfig);
+    }, metadataWriter);
+}
+
+
+void
 SystemFrame::initOutputOptions() {
+    updateOutputSettings(OptionsCont::getOptions());
     // initialize console properly
     OutputDevice::getDevice("stdout");
     OutputDevice::getDevice("stderr");

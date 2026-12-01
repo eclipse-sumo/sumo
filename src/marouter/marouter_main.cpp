@@ -41,8 +41,8 @@
 #include <utils/common/RandHelper.h>
 #include <utils/common/ToString.h>
 #include <utils/distribution/Distribution_Points.h>
-#include <utils/iodevices/OutputDevice.h>
-#include <utils/iodevices/OutputDevice_String.h>
+#include <utils/common/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice_String.h>
 #include <utils/options/Option.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/options/OptionsIO.h>

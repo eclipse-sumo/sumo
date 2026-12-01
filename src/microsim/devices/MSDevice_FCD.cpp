@@ -24,7 +24,7 @@
 #include <bitset>
 #include <utils/common/StringUtils.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/vehicle/SUMOVehicle.h>
 #include <utils/shapes/ShapeContainer.h>
 #include <utils/shapes/SUMOPolygon.h>
@@ -223,7 +223,7 @@ MSDevice_FCD::initOnce() {
     misc.set(SUMO_ATTR_BLOCKTIME);
     const std::map<std::string, SumoXMLAttrMask> special = {{"location", getDefaultMask()}, {"emissions", emissions}, {"misc", misc}};
     if (oc.isSet("fcd-output.attributes")) {
-        myWrittenAttributes = OutputDevice::parseWrittenAttributes(oc.getStringVector("fcd-output.attributes"), "fcd output", special);
+        myWrittenAttributes = SUMOXMLDefinitions::parseWrittenAttributes(oc.getStringVector("fcd-output.attributes"), "fcd output", special);
     } else {
         myWrittenAttributes = getDefaultMask();
     }
