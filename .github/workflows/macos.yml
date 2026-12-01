@@ -109,7 +109,9 @@ jobs:
 
     - name: Running texttest
       run: |
-        nproc; lscpu | grep -E 'Model name|MHz|Thread|Hypervisor'; uptime
+        /usr/sbin/sysctl hw.logicalcpu hw.physicalcpu
+        uname -m
+        uptime
         export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
         python3 -m venv testenv
         source testenv/bin/activate
