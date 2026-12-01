@@ -69,7 +69,12 @@ MELoop::simulate(SUMOTime tMax) {
         MSEdgeControl& ec = MSNet::getInstance()->getEdgeControl();
         for (const MSEdge* const edge : ec.getEdges()) {
             // needs to be called every stop because meso position one step t+1 depends on the position computed in step t
-            edge->getMesoPositions();
+            for (MESegment* segment = MSGlobals::gMesoNet->getSegmentForEdge(*edge);
+                    segment != nullptr; segment = segment->getNextSegment()) {
+                if (segment->getCarNumber() > 0) {
+                    segment->updateMesoPositions();
+                }
+            }
         }
     }
     while (!myLeaderCars.empty()) {

@@ -33,12 +33,6 @@
 
 
 // ===========================================================================
-// class declarations
-// ===========================================================================
-class OutputDevice;
-class SUMOSAXAttributes;
-
-// ===========================================================================
 // enum definitions
 // ===========================================================================
 /**
@@ -52,6 +46,8 @@ enum class SUMOVehicleShape {
     PEDESTRIAN,
     /// @brief render as a bicycle
     BICYCLE,
+    /// @brief render as a front-loading cargo bicycle
+    BICYCLE_CARGO,
     /// @brief render as a moped
     MOPED,
     /// @brief render as a motorcycle
@@ -106,10 +102,16 @@ enum class SUMOVehicleShape {
     POLICE,
     /// @brief render as a rickshaw
     RICKSHAW,
+    /// @brief render as a cable car
+    CABLE_CAR,
+    /// @brief render as aircraft
+    AIRCRAFT,
+    /// @brief render as a wheelchair
+    WHEELCHAIR,
     /// @brief render as a scooter
     SCOOTER,
-    /// @brief render as aircraft
-    AIRCRAFT
+    /// @brief render as a drone
+    DRONE
 };
 
 
@@ -134,7 +136,7 @@ enum class SUMOVehicleShape {
  * @arg [8] Bicycle
  * @arg [9] Pedestrian
  *
- * enum type decleration to work around visual studio non-compliance
+ * enum type declaration to work around visual studio non-compliance
  * see https://gist.github.com/NTimmons/a7229b1dacf8280be2292ebd6b2b8b5d#file-enum-h
  */
 enum SUMOVehicleClass : int64_t {
@@ -264,8 +266,8 @@ public:
     /// @brief constructor
     StopOffset();
 
-    /// @brief constructor (parser)
-    StopOffset(const SUMOSAXAttributes& attrs, bool& ok);
+    /// @brief constructor
+    StopOffset(SVCPermissions permissions, double offset);
 
     /// @brief check if stopOffset was defined
     bool isDefined() const;
@@ -320,6 +322,9 @@ private:
  */
 extern const std::string& getVehicleClassNames(SVCPermissions permissions, bool expand = false);
 
+/// @brief returns the number of (non-grouping) vehicle classes
+extern int getNumVehicleClasses();
+
 /** @brief Returns the ids of the given classes, divided using a ' '
  * @param[in] the permissions to encode
  * @return The string representation of these classes as a vector
@@ -372,12 +377,6 @@ extern SVCPermissions extraDisallowed(SVCPermissions disallowed, const MMVersion
 
 /// @brief negate the given permissions and ensure that only relevant bits are set
 extern SVCPermissions invertPermissions(SVCPermissions permissions);
-
-/// @brief writes allowed disallowed attributes if needed;
-extern void writePermissions(OutputDevice& into, SVCPermissions permissions);
-
-/// @brief writes allowed disallowed attributes if needed;
-extern void writePreferences(OutputDevice& into, SVCPermissions preferred);
 
 /// @brief resets parsing cache
 extern void clearParseVehicleClassesCache();

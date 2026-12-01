@@ -22,7 +22,7 @@
 
 #include <iostream>
 #include <cassert>
-#include <map>
+#include <limits>
 #include <vector>
 #include <microsim/MSBaseVehicle.h>
 #include <microsim/MSEdge.h>
@@ -248,8 +248,15 @@ public:
      * @param[in] q The current que
      */
     inline virtual void setSegment(MESegment* s, int idx = 0) {
+        if (!MESegment::isInvalid(mySegment)) {
+            mySegment->invalidateMesoPositions();
+        }
+        invalidateMesoPosition();
         mySegment = s;
         myQueIndex = idx;
+        if (!MESegment::isInvalid(mySegment)) {
+            mySegment->invalidateMesoPositions();
+        }
     }
 
 
@@ -267,6 +274,27 @@ public:
      */
     inline int getQueIndex() const {
         return myQueIndex;
+    }
+
+    /// @brief Returns the cached interpolated mesoscopic position
+    double getMesoPosition() const {
+        return myMesoPosition;
+    }
+
+    /// @brief Sets the interpolated position and lateral overlap offset
+    void setMesoPosition(double pos, int overlap) {
+        myMesoPosition = pos;
+        myMesoPositionOverlap = overlap;
+    }
+
+    /// @brief Returns the lateral offset used to visualize overlapping mesoscopic vehicles
+    int getMesoPositionOverlap() const {
+        return myMesoPositionOverlap;
+    }
+
+    /// @brief Invalidates the cached interpolated position
+    void invalidateMesoPosition() {
+        myMesoPosition = -std::numeric_limits<double>::max();
     }
 
     /** @brief Get the vehicle's lateral position on the edge of the given lane
@@ -426,6 +454,12 @@ protected:
 
     /// @brief Whether this vehicle was jammed on it's previous normal segment
     bool myWasJammed;
+
+    /// @brief The interpolated mesoscopic position on the current edge (-maxdouble when invalid)
+    double myMesoPosition = -std::numeric_limits<double>::max();
+
+    /// @brief The lateral offset used to visualize overlapping mesoscopic vehicles
+    int myMesoPositionOverlap = 0;
 
     /// @brief An instance of a velocity/lane influencing instance; built in "getInfluencer"
     BaseInfluencer* myInfluencer;

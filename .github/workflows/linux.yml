@@ -2,15 +2,17 @@ name: linux
 
 on:
   push:            # run on push events
-    paths-ignore:  # but ignore everything in the docs subfolder
+    paths-ignore:  # but ignore documentation and markdown files
       - 'docs/**'
+      - '**/*.md'
     branches:
       - '**'
     tags:
       - '*'
   pull_request:    # run on pull requests
-    paths-ignore:  # but ignore everything in the docs subfolder
+    paths-ignore:  # but ignore documentation and markdown files
       - 'docs/**'
+      - '**/*.md'
   workflow_dispatch:
   schedule:
     - cron:  '5 0 * * *'
@@ -28,14 +30,12 @@ jobs:
     strategy:
       # Allow all other matrix-jobs to continue running, even if one of the jobs fails
       fail-fast: false
-      # pull requests only build full+gcc and minimal+clang
+      # pull requests only build full+gcc and minimal+clang on x64
       matrix: >-
         ${{ fromJSON(github.event_name == 'pull_request' &&
         '{"include": [
           {"os": "ubuntu-latest", "build_type": "full", "compiler": "gcc"},
-          {"os": "ubuntu-24.04-arm", "build_type": "full", "compiler": "gcc"},
-          {"os": "ubuntu-latest", "build_type": "minimal", "compiler": "clang"},
-          {"os": "ubuntu-24.04-arm", "build_type": "minimal", "compiler": "clang"}
+          {"os": "ubuntu-latest", "build_type": "minimal", "compiler": "clang"}
         ]}' ||
         '{"os": ["ubuntu-latest", "ubuntu-24.04-arm"],
           "build_type": ["full", "minimal"],
@@ -62,7 +62,7 @@ jobs:
     - name: ccache
       # the SonarQube build wrapper needs an uncached build
       if: ${{ !(matrix.os == 'ubuntu-latest' && matrix.build_type == 'full' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && matrix.compiler == 'gcc') }}
-      uses: hendrikmuhs/ccache-action@v1.2.25
+      uses: hendrikmuhs/ccache-action@v1.2
       with:
         key: ${{ matrix.os }}-${{ matrix.build_type }}-${{ matrix.compiler }}
         save: ${{ github.ref == 'refs/heads/main' }}
@@ -134,10 +134,10 @@ jobs:
     strategy:
       fail-fast: false
       # texttest applications are split into shards, the extra tests need the gcc build on x64
-      # pull requests only test the full+gcc builds
+      # pull requests only test the x64 full+gcc build
       matrix: >-
         ${{ fromJSON(github.event_name == 'pull_request' &&
-        '{"os": ["ubuntu-latest", "ubuntu-24.04-arm"],
+        '{"os": ["ubuntu-latest"],
           "compiler": ["gcc"],
           "shard": ["complex", "tools-traci", "other"],
           "include": [{"os": "ubuntu-latest", "compiler": "gcc", "shard": "extra"}]}' ||
@@ -183,7 +183,7 @@ jobs:
         case "${{ matrix.shard }}" in
           complex) APPS=complex ;;
           tools-traci) APPS=tools,traci ;;
-          other) APPS=sumo,netconvert,duarouter,dfrouter,jtrrouter,marouter,od2trips,netgen,polyconvert,activitygen,netedit,neteditoutput ;;
+          other) APPS=sumo,netconvert,duarouter,dfrouter,jtrrouter,marouter,od2trips,netgen,polyconvert,activitygen,netedit,neteditoutput,sumo.gui,netedit.internal ;;
         esac
         if [[ "${{ matrix.os }}" == "ubuntu-24.04-arm" ]]; then TEXTTEST_FILTER="-finverse $PWD/sumo/tests/filter_files/linux_arm_failures.txt"; fi
         sumo/tests/runTests.sh -b ci -v ci -a $APPS $TEXTTEST_FILTER

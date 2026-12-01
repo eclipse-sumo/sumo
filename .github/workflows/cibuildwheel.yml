@@ -86,9 +86,11 @@ jobs:
         uses: compnerd/gha-setup-vsdevenv@v7
 
       - name: ccache
-        uses: hendrikmuhs/ccache-action@v1.2.25
+        id: ccache
+        continue-on-error: ${{ startsWith(matrix.os, 'windows') }}
+        uses: hendrikmuhs/ccache-action@v1.2
         with:
-          key: ${{ matrix.os }}-${{ matrix.manylinux }}
+          key: wheel-${{ matrix.os }}-${{ matrix.manylinux }}
           variant: ${{ startsWith(matrix.os, 'windows') && 'sccache' || 'ccache' }}
           save: ${{ github.ref == 'refs/heads/main' }}
           # ccache only, sccache has no eviction option
@@ -120,7 +122,9 @@ jobs:
         uses: pypa/cibuildwheel@v4.3.5
         env:
           CIBW_ENVIRONMENT_LINUX: CCACHE_DIR=/host/home/runner/work/sumo/sumo/.ccache
-          CIBW_ENVIRONMENT_WINDOWS: CMAKE_GENERATOR=Ninja PATH="D:\\a\\sumo\\sumo\\bin;$PATH"
+          CIBW_ENVIRONMENT_WINDOWS: >-
+            CMAKE_GENERATOR=Ninja PATH="D:\\a\\sumo\\sumo\\bin;$PATH"
+            ${{ steps.ccache.outcome == 'failure' && 'SKBUILD_CMAKE_ARGS=-DCCACHE_SUPPORT=OFF' || '' }}
           CIBW_MANYLINUX_X86_64_IMAGE: ${{ matrix.manylinux }}
           CIBW_MANYLINUX_AARCH64_IMAGE: ${{ matrix.manylinux }}
 
@@ -137,6 +141,8 @@ jobs:
         if: ${{ startsWith(matrix.os, 'ubuntu') }}
         uses: pypa/cibuildwheel@v4.3.5
         env:
+          # sumo-data only contains data files, so there is no need to build JuPedSim
+          CIBW_ENVIRONMENT_LINUX: SKIP_JUPEDSIM=1
           CIBW_MANYLINUX_X86_64_IMAGE: ${{ matrix.manylinux }}
           CIBW_MANYLINUX_AARCH64_IMAGE: ${{ matrix.manylinux }}
 
@@ -151,7 +157,9 @@ jobs:
         uses: pypa/cibuildwheel@v4.3.5
         env:
           CIBW_ENVIRONMENT_LINUX: CCACHE_DIR=/host/home/runner/work/sumo/sumo/.ccache
-          CIBW_ENVIRONMENT_WINDOWS: CMAKE_GENERATOR=Ninja PATH="D:\\a\\sumo\\sumo\\bin;$PATH"
+          CIBW_ENVIRONMENT_WINDOWS: >-
+            CMAKE_GENERATOR=Ninja PATH="D:\\a\\sumo\\sumo\\bin;$PATH"
+            ${{ steps.ccache.outcome == 'failure' && 'SKBUILD_CMAKE_ARGS=-DCCACHE_SUPPORT=OFF' || '' }}
           CIBW_MANYLINUX_X86_64_IMAGE: ${{ matrix.manylinux }}
           CIBW_MANYLINUX_AARCH64_IMAGE: ${{ matrix.manylinux }}
           # CIBW_REPAIR_WHEEL_COMMAND: ""  # disable repair process to inspect the wheel

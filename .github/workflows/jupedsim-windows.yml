@@ -2,22 +2,16 @@ name: jupedsim-windows
 
 on:
   push:            # run on push events
-    paths-ignore:  # but ignore everything in the docs subfolder
+    paths-ignore:  # but ignore documentation and markdown files
       - 'docs/**'
+      - '**/*.md'
     branches:
       - '**'
     tags:
       - '*'
-  pull_request:    # run on pull requests
-    paths-ignore:  # but ignore everything in the docs subfolder
-      - 'docs/**'
   schedule:
     - cron:  '5 0 * * *'
-
-concurrency:
-  # a push to a branch with a pull request is cancelled by the pull request run
-  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref || (github.event_name == 'push' && github.ref_type == 'branch' && github.ref_name != 'main' && github.ref_name) || github.run_id }}
-  cancel-in-progress: true
+  # this does not run on PRs because it mainly checks whether there were changes on the jupedsim side affecting sumo
 
 jobs:
   build:
@@ -69,10 +63,11 @@ jobs:
     - name: ccache
       # do a clean build once a day
       if: github.event_name != 'schedule'
-      uses: hendrikmuhs/ccache-action@v1.2.25
+      uses: hendrikmuhs/ccache-action@v1.2
       with:
         key: ${{ matrix.build_config }}-${{ matrix.jps_version }}
         variant: sccache
+        save: ${{ github.ref == 'refs/heads/main' }}
 
     - name: Building jupedsim C API
       run: |
@@ -93,10 +88,14 @@ jobs:
         name: jupedsim-${{ matrix.jps_version }}-${{ matrix.build_config }}
         path: jupedsim-install-${{ matrix.build_config }}
 
+    # compiler launchers (sccache) are ignored by the Visual Studio generators, so use Ninja like windows.yml
+    - name: "Set up MSVC Developer Command Prompt"
+      uses: compnerd/gha-setup-vsdevenv@v7
+
     - name: Configuring and building SUMO
       run: |
-        cmake -B sumo/build-${{ matrix.build_config }} -DJUPEDSIM_CUSTOMDIR=jupedsim-install-${{ matrix.build_config }} sumo
-        cmake --build sumo/build-${{ matrix.build_config }} -j4 --config ${{ matrix.build_config }} --target sumo
+        cmake -B sumo/build-${{ matrix.build_config }} -GNinja -DCMAKE_BUILD_TYPE=${{ matrix.build_config }} -DJUPEDSIM_CUSTOMDIR=jupedsim-install-${{ matrix.build_config }} sumo
+        cmake --build sumo/build-${{ matrix.build_config }} --target sumo
 
     - name: Running sumo.extra tests
       # Tests in Debug hit a timeout
@@ -106,7 +105,7 @@ jobs:
         cd jupedsim
         python -m pip install -U --no-deps .
         cd ..
-        $env:TEXTTEST_CI_APPS = "-a sumo.extra.${{ matrix.jps_version }},sumo.extra.legacy.${{ matrix.jps_version }},sumo.extra.sf,sumo.extra.gcf.${{ matrix.jps_version }}"
+        $env:TEXTTEST_CI_APPS = "-a sumo.extra.${{ matrix.jps_version }},sumo.extra.legacy.${{ matrix.jps_version }},sumo.extra.sf.${{ matrix.jps_version }},sumo.extra.gcf.${{ matrix.jps_version }}"
         sumo\tests\runCiTests.bat
 
     - name: Compressing test results

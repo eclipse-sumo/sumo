@@ -21,6 +21,7 @@
 #include <config.h>
 #include <utils/foxtools/fxheader.h>
 
+#include <utils/geom/GeomHelper.h>
 #include <utils/geom/PositionVector.h>
 #include <utils/gui/globjects/GLIncludes.h>
 #include <utils/gui/images/GUITexturesHelper.h>
@@ -76,6 +77,13 @@ static const double vehiclePoly_ShipDeck[] =  { 0.5, 0,  0.25, 0.4,  0.95, 0.4, 
 static const double vehiclePoly_ShipSuperStructure[] =  { 0.8, 0,  0.5, 0.3,  0.85, 0.3,  0.85, -0.3, 0.5, -0.3,  0.5, 0.3,  -10000 };
 
 static const double vehiclePoly_Cyclist[] =  { 0.5, 0,  0.25, 0.45,  0.25, 0.5, 0.8, 0.15,     0.8, -0.15, 0.25, -0.5, 0.25, -0.45,     -10000 };
+static const double vehiclePoly_CargoCyclist[] =  { 0.7, 0,  0.47, 0.45,  0.47, 0.5, 0.92, 0.15,     0.92, -0.15, 0.47, -0.5, 0.47, -0.45,     -10000 };
+static const double vehiclePoly_CargoBicycleBox[] = {
+    .265, 0,  .09, -.27,  .44, -.40,  .44, .40,  .09, .27,  .09, -.27, -10000
+};
+static const double vehiclePoly_CargoBicycleBoxInterior[] = {
+    .265, 0,  .12, -.22,  .41, -.32,  .41, .32,  .12, .22,  .12, -.22, -10000
+};
 static const double vehiclePoly_BicycleSeat[] = { 0.565, 0,  0.570, 0.03,  0.575, 0.05,  0.585, 0.06,  0.645, 0.06,  0.665, 0.07,  0.685, 0.10,  0.695, 0.13,  0.715, 0.16,  0.735, 0.18,  0.742, 0.17,  0.745, 0.16,  0.755, 0.13,  0.76, 0.11,  0.765, 0,  0.76, -0.11,  0.755, -0.13,  0.745, -0.16,  0.742, -0.17,  0.735, -0.18,  0.715, -0.16,  0.695, -0.13,  0.685, -0.10,  0.665, -0.07,  0.645, -0.06,  0.585, -0.06,  0.575, -0.05,  0.57, -0.03,     -10000 };
 static const double vehiclePoly_MotorcycleSeat[] = { 0.5, 0,  0.503, 0.072,  0.506, 0.097,  0.518, 0.135,  0.539, 0.162,  0.567, 0.183,  0.641, 0.194,  0.698, 0.202,  0.706, 0.194,  0.713, 0.189,  0.721, 0.162,  0.729, 0.132,  0.732, 0.097,  0.734, 0.051,  0.735, 0,  0.734, -0.051,  0.732, -0.097,  0.729, -0.132,  0.721, -0.162,  0.713, -0.189,  0.706, -0.194,  0.698, -0.202,  0.641, -0.194,  0.567, -0.183,  0.539, -0.162,  0.518, -0.135,  0.506, -0.097,  0.503, -0.072,     -10000 };
 
@@ -96,12 +104,34 @@ static const double vehiclePoly_scooterBase2[] = { .98, .05, 1., .05, 1., -.05, 
 static const double vehiclePoly_scooterBase3[] = { -.32, .6, .32, .6, .32, -.6, -.32, -.6, -10000 };
 
 static const double vehiclePoly_aircraft[] = {0.633, -0.500, 0.609, -0.465, 0.563, -0.460, 0.517, -0.168, 0.413, -0.156, 0.509, -0.053, 0.509, 0.053, 0.413, -0.156, 0.413, 0.156, 0.385, -0.101, 0.385, 0.101, 0.354, -0.058, 0.354, 0.058, 0.109, -0.050, 0.109, 0.050, 0, -0.003, 0, 0.003, 0, 0.003, 0.633, 0.500, 0.633, 0.500, 0.609, 0.465, 0.563, 0.460, 0.517, 0.168, 0.413, 0.156, 0.509, 0.053, 0.385, 0.101, 0.326, 0.158, 0.326, 0.108, 0.413, 0.156, 0.385, 0.101, 0.509, 0.053, 0.509, -0.053, 0.761, 0.043, 0.761, -0.043, 0.830, 0.030, 0.830, -0.030, 0.952, -0.196, 0.933, -0.196, 0.907, -0.008, 0.830, 0.030, 0.933, 0.196, 0.952, 0.196, 0.907, 0.008, 0.830, 0.030, 0.907, -0.008, 1.000, 0.003, 0.907, 0.008, 0.354, -0.058, 0.509, -0.053, 0.413, -0.156, 0.385, -0.101, 0.326, -0.158, 0.326, -0.108, 0.385, -0.101, -10000};
+static const double vehiclePoly_WheelchairFootrest[] = { 0.053, -0.324,  0.003, -0.259,  0.003, -0.056,  0.102, -0.056,  0.102, -0.259,  0.083, -0.286,  -10000 };
+static const double vehiclePoly_WheelchairArm[] = { 0.75, -0.30,  0.75, -0.44,  0.62, -0.50,  0.47, -0.50,  0.44, -0.47,  0.44, -0.38,  -10000 };
+static const double vehiclePoly_WheelchairLeg[] = { 0.45, -0.26,  0.40, -0.01,  0.03, -0.06,  0., -0.09,  0., -0.19,  0.03, -0.215,  -10000 };
 static const double vehiclePoly_aircraftEngines[] = {0.326, -0.158, 0.413, -0.156, 0.326, -0.108, 0.385, -0.101, 0.385, -0.101, 0.385, 0.101, 0.385, 0.101, 0.326, 0.108, 0.413, 0.156, 0.326, 0.158, -10000};
 //static const double vehiclePoly_Rickshaw[] = { 0.5, 0,  0.25, 0.45,  0.25, 0.5, 0.8, 0.15,     0.8, -0.15, 0.25, -0.5, 0.25, -0.45,     -10000 };
 
 // ===========================================================================
 // method definitions
 // ===========================================================================
+
+/// @brief draw a filled rectangle with rounded corners centered at (cx, cy)
+static void
+drawRoundedRect(const double cx, const double cy, const double halfX, const double halfY, const double radius, const int stepsPerCorner = 6) {
+    const double ix = halfX - radius;
+    const double iy = halfY - radius;
+    glBegin(GL_TRIANGLE_FAN);
+    glVertex2d(cx, cy);
+    const double cornerX[] = { ix, -ix, -ix, ix };
+    const double cornerY[] = { iy, iy, -iy, -iy };
+    for (int c = 0; c < 4; c++) {
+        for (int i = 0; i <= stepsPerCorner; i++) {
+            const double a = DEG2RAD(90. * c + 90. * i / stepsPerCorner);
+            glVertex2d(cx + cornerX[c] + radius * cos(a), cy + cornerY[c] + radius * sin(a));
+        }
+    }
+    glVertex2d(cx + ix + radius, cy + iy);
+    glEnd();
+}
 
 void
 GUIBaseVehicleHelper::drawPoly(const double* poses, const double offset) {
@@ -209,27 +239,41 @@ GUIBaseVehicleHelper::drawAction_drawVehicleAsPoly(const GUIVisualizationSetting
             glTranslated(0, 0, -.04);
             break;
         case SUMOVehicleShape::BICYCLE:
+        case SUMOVehicleShape::BICYCLE_CARGO:
         case SUMOVehicleShape::MOPED:
         case SUMOVehicleShape::MOTORCYCLE: {
             darker = current.changedBrightness(-50);
+            // the cargo bicycle carries its load in front, so the rider sits further back
+            const bool cargo = shape == SUMOVehicleShape::BICYCLE_CARGO;
+            const double riderOffset = cargo ? 0.2 : 0.;
+            const double seatOffset = cargo ? 0.1 : 0.;
             if (!isStopped) {
                 // body
-                drawPoly(vehiclePoly_Cyclist, 4);
+                drawPoly(cargo ? vehiclePoly_CargoCyclist : vehiclePoly_Cyclist, 4);
                 // head
                 GLHelper::pushMatrix();
-                glTranslated(0.4, 0, .5);
+                glTranslated(0.4 + riderOffset, 0, .5);
                 glScaled(0.1, 0.2, 1);
                 GLHelper::setColor(darker);
                 GLHelper::drawFilledCircle(1);
                 GLHelper::popMatrix();
-            } else if (shape == SUMOVehicleShape::BICYCLE) {
+            } else if ((shape == SUMOVehicleShape::BICYCLE) || cargo) {
                 // seat
                 GLHelper::setColor(darker);
+                GLHelper::pushMatrix();
+                glTranslated(seatOffset, 0, 0);
                 drawPoly(vehiclePoly_BicycleSeat, 4);
+                GLHelper::popMatrix();
             } else {
                 // seat
                 GLHelper::setColor(darker);
                 drawPoly(vehiclePoly_MotorcycleSeat, 4);
+            }
+            if (cargo) {
+                GLHelper::setColor(current);
+                drawPoly(vehiclePoly_CargoBicycleBox, 5);
+                GLHelper::setColor(darker);
+                drawPoly(vehiclePoly_CargoBicycleBoxInterior, 5.1);
             }
             // bike frame
             GLHelper::setColor(RGBColor::GREY);
@@ -240,7 +284,7 @@ GUIBaseVehicleHelper::drawAction_drawVehicleAsPoly(const GUIVisualizationSetting
             GLHelper::popMatrix();
             // handle bar
             GLHelper::pushMatrix();
-            glTranslated(0.25, 0, .3);
+            glTranslated(cargo ? 0.47 : 0.25, 0, .3);
             glScaled(0.02, 0.5, 1);
             GLHelper::drawFilledCircle(1);
             GLHelper::popMatrix();
@@ -535,6 +579,176 @@ GUIBaseVehicleHelper::drawAction_drawVehicleAsPoly(const GUIVisualizationSetting
             GLHelper::popMatrix();
             break;
 
+        case SUMOVehicleShape::WHEELCHAIR: {
+            const RGBColor tyreColor(102, 102, 102);
+            // left and right side are mirrored
+            for (const double side : {
+                        -1., 1.
+                        }) {
+                GLHelper::pushMatrix();
+                glScaled(1, side, 1);
+                // tyres
+                GLHelper::setColor(tyreColor);
+                drawRoundedRect(0.670, -0.447, 0.290, 0.026, 0.026);
+                drawRoundedRect(0.650, -0.4605, 0.254, 0.0395, 0.03);
+                // frame: side rail, push handle, front leg and footrest
+                GLHelper::setColor(current);
+                glRectd(0.359, -0.417, 1., -0.358);
+                glRectd(0.826, -0.324, 0.939, -0.282);
+                glRectd(0.05, -0.324, 0.273, -0.286);
+                drawPoly(vehiclePoly_WheelchairFootrest, 1);
+                GLHelper::popMatrix();
+            }
+            // seat
+            glRectd(0.273, -0.36, 0.826, 0.36);
+            if (!isStopped) {
+                // person
+                GLHelper::setColor(darker);
+                for (const double side : {
+                            -1., 1.
+                            }) {
+                    GLHelper::pushMatrix();
+                    glScaled(1, side, 1);
+                    drawPoly(vehiclePoly_WheelchairArm, 2);
+                    drawPoly(vehiclePoly_WheelchairLeg, 2);
+                    GLHelper::popMatrix();
+                }
+                GLHelper::pushMatrix();
+                glTranslated(0, 0, 0.2);
+                drawRoundedRect(0.686, 0, 0.083, 0.46, 0.05);
+                drawRoundedRect(0.575, 0, 0.195, 0.26, 0.05);
+                // head
+                glTranslated(0.674, 0, 0.1);
+                glScaled(0.094, 0.157, 1);
+                GLHelper::setColor(RGBColor::BLACK);
+                GLHelper::drawFilledCircle(1, 24);
+                GLHelper::popMatrix();
+            }
+            break;
+        }
+        case SUMOVehicleShape::CABLE_CAR: {
+            // draw in units of the vehicle width so that the cabin ends keep their designed
+            // proportions and only the middle section stretches with the vehicle length
+            GLHelper::pushMatrix();
+            const double len = length / width;
+            glScaled(1. / len, 1., 1.);
+            // length/width ratio of the reference design, cabin ends shrink for shorter vehicles
+            const double k = MIN2(1., len / 1.64);
+            const double cap = 0.254 * k;
+            const double body[] = {
+                0., -0.245,  0.044 * k, -0.341,  cap, -0.5,  len - cap, -0.5,  len - 0.044 * k, -0.341,  len, -0.245,
+                len, 0.245,  len - 0.044 * k, 0.341,  len - cap, 0.5,  cap, 0.5,  0.044 * k, 0.341,  0., 0.245,  -10000
+            };
+            drawPoly(body, 1);
+            // windows at both ends
+            const double window[] = {
+                0.195 * k, -0.402,  0.057 * k, -0.305,  0.041 * k, -0.235,  0.041 * k, 0.235,  0.057 * k, 0.305,  0.195 * k, 0.402,  -10000
+            };
+            GLHelper::setColor(RGBColor::BLACK);
+            drawPoly(window, 2);
+            GLHelper::pushMatrix();
+            glTranslated(len, 0, 0);
+            glScaled(-1, 1, 1);
+            drawPoly(window, 2);
+            GLHelper::popMatrix();
+            glTranslated(0, 0, 0.2);
+            // roof grills are repeated along the cabin so that they keep roughly their designed length
+            const double gap = 0.033;
+            const double grillStart = 0.3115 * k;
+            const double grillRange = len - 2 * grillStart;
+            const int numGrills = MAX2(1, (int)(grillRange / (1.0165 * k) + 0.5));
+            const double grillLength = (grillRange - (numGrills - 1) * gap) / numGrills;
+            // rails on the long sides, split in the middle or between the grills
+            const double railStart = 0.279 * k;
+            const double railRange = len - 2 * railStart;
+            const int numRails = MAX2(2, numGrills);
+            const double railLength = (railRange - (numRails - 1) * gap) / numRails;
+            for (int i = 0; i < numRails; i++) {
+                const double x = railStart + railLength / 2 + i * (railLength + gap);
+                drawRoundedRect(x, -0.459, railLength / 2, 0.016, 0.016);
+                drawRoundedRect(x, 0.459, railLength / 2, 0.016, 0.016);
+            }
+            GLHelper::setColor(darker);
+            for (int i = 0; i < numGrills; i++) {
+                const double x = grillStart + grillLength / 2 + i * (grillLength + gap);
+                for (const double offset : {
+                            -0.265, 0., 0.265
+                            }) {
+                    drawRoundedRect(x, offset, grillLength / 2, 0.116, 0.02);
+                }
+            }
+            GLHelper::popMatrix();
+            break;
+        }
+        case SUMOVehicleShape::DRONE: {
+            // draw within a centered square so that the rotors stay circular
+            const double size = MIN2(length, width);
+            glScaled(1. / length, 1. / width, 1.);
+            glTranslated(length / 2., 0, 0);
+            glScaled(size, size, 1.);
+            const RGBColor bladeColor(90, 90, 90);
+            const RGBColor hubColor(150, 150, 150);
+            const double rotor = 0.3;
+            // arms
+            GLHelper::setColor(current);
+            for (const double angle : {
+                        45., -45.
+                    }) {
+                GLHelper::pushMatrix();
+                glTranslated(0, 0, 0.1);
+                glRotated(angle, 0, 0, 1);
+                glRectd(-rotor * sqrt(2.), -0.035, rotor * sqrt(2.), 0.035);
+                GLHelper::popMatrix();
+            }
+            // motor mounts
+            for (const double sx : {
+                        -1., 1.
+                        }) {
+                for (const double sy : {
+                            -1., 1.
+                            }) {
+                    GLHelper::pushMatrix();
+                    glTranslated(sx * rotor, sy * rotor, 0.15);
+                    GLHelper::drawFilledCircle(0.065, 16);
+                    GLHelper::popMatrix();
+                }
+            }
+            // body with camera at the front
+            GLHelper::pushMatrix();
+            glTranslated(0, 0, 0.2);
+            drawRoundedRect(-0.2, 0, 0.06, 0.07, 0.03);
+            drawRoundedRect(0, 0, 0.2, 0.14, 0.06);
+            glTranslated(0, 0, 0.05);
+            GLHelper::setColor(darker);
+            drawRoundedRect(0, 0, 0.15, 0.09, 0.04);
+            drawRoundedRect(-0.23, 0, 0.02, 0.04, 0.015);
+            GLHelper::popMatrix();
+            // propellers (perpendicular to the arms)
+            for (const double sx : {
+                        -1., 1.
+                        }) {
+                for (const double sy : {
+                            -1., 1.
+                            }) {
+                    GLHelper::pushMatrix();
+                    glTranslated(sx * rotor, sy * rotor, 0.3);
+                    GLHelper::pushMatrix();
+                    glRotated(-45. * sx * sy, 0, 0, 1);
+                    glScaled(0.19, 0.03, 1.);
+                    GLHelper::setColor(bladeColor);
+                    GLHelper::drawFilledCircle(1, 24);
+                    GLHelper::popMatrix();
+                    glTranslated(0, 0, 0.05);
+                    GLHelper::setColor(hubColor);
+                    GLHelper::drawFilledCircle(0.04, 16);
+                    glTranslated(0, 0, 0.05);
+                    GLHelper::setColor(bladeColor);
+                    GLHelper::drawFilledCircle(0.018, 12);
+                    GLHelper::popMatrix();
+                }
+            }
+            break;
+        }
         case SUMOVehicleShape::SCOOTER: {
             RGBColor darker2 = current.changedBrightness(-25);
             GLHelper::pushMatrix();
@@ -593,6 +807,7 @@ GUIBaseVehicleHelper::drawAction_drawVehicleAsPoly(const GUIVisualizationSetting
         case SUMOVehicleShape::PEDESTRIAN:
             break;
         case SUMOVehicleShape::BICYCLE:
+        case SUMOVehicleShape::BICYCLE_CARGO:
             //glScaled(length, 1, 1.);
             glBegin(GL_TRIANGLE_FAN);
             glVertex2d(1 / 2., 0);
@@ -725,6 +940,9 @@ GUIBaseVehicleHelper::drawAction_drawVehicleAsPoly(const GUIVisualizationSetting
         case SUMOVehicleShape::RICKSHAW:
         case SUMOVehicleShape::AIRCRAFT:
         case SUMOVehicleShape::SCOOTER:
+        case SUMOVehicleShape::DRONE:
+        case SUMOVehicleShape::WHEELCHAIR:
+        case SUMOVehicleShape::CABLE_CAR:
             break;
         default: // same as passenger/sedan
             drawPoly(vehiclePoly_PassengerSedanRightGlass, 4.5);
