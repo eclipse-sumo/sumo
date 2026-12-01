@@ -41,5 +41,5 @@ Ride Statistics (avg of 2 rides):
  Duration: 106.94
  Train: 1
  Bike: 1
-DijkstraRouter answered 1 queries and explored 55.00 edges on average.
+DijkstraRouter answered 1 queries and explored 46.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
