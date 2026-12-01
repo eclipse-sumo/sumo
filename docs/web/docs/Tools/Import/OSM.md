@@ -11,7 +11,7 @@ the simulation network for the selected area is built based on [OSM data](../../
 generated and [sumo-gui](../../sumo-gui.md) is started.
 
 !!! note
-    A [usage tutorial is available](../../Tutorials/OSMWebWizard.md).
+    A [usage tutorial is available](../../Tutorials/OSMWebWizard.md) which also explains several options.
 
 All files that make up the scenario are created in a subfolder of the
 working directory with the current timestamp (i.e.

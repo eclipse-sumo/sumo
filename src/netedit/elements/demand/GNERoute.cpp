@@ -18,6 +18,8 @@
 // A class for visualizing routes in Netedit
 /****************************************************************************/
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/changes/GNEChange_DemandElement.h>
 #include <netedit/frames/demand/GNEVehicleFrame.h>
@@ -229,7 +231,7 @@ GNERoute::writeDemandElement(OutputDevice& device) const {
         }
     }
     // write parameters
-    writeParams(device);
+    XMLHelpers::writeParams(device, *this);
     // close tag
     device.closeTag();
 }

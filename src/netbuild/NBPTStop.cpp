@@ -19,8 +19,9 @@
 /****************************************************************************/
 #include <config.h>
 
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/StringUtils.h>
+#include <utils/sysframe/XMLHelpers.h>
 #include "NBEdge.h"
 #include "NBEdgeCont.h"
 #include "NBPTPlatform.h"
@@ -129,7 +130,7 @@ NBPTStop::write(OutputDevice& device) {
             device.closeTag();
         }
     }
-    writeParams(device);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 

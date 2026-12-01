@@ -26,3 +26,11 @@ set(gui_STAT_SRCS
 add_library(gui STATIC ${gui_STAT_SRCS})
 add_dependencies(gui generate-version-h)
 set_property(TARGET gui PROPERTY PROJECT_LABEL "z_gui")
+target_link_libraries(gui PUBLIC foreign_tcpip gui_dialogs guinetload guisim mesogui microsim microsim_devices microsim_output
+                      microsim_traffic_lights microsim_transportables netload traciserver utils_common utils_distribution
+                      utils_foxtools utils_geom utils_gui_cursors utils_gui_div utils_gui_globjects utils_gui_images
+                      utils_gui_settings utils_gui_shortcuts utils_gui_windows utils_options utils_shapes
+                      utils_sysframe utils_xml ${FFMPEG_LIBRARIES} ${OPENSCENEGRAPH_LIBRARIES})
+if (OPENSCENEGRAPH_FOUND)
+    target_link_libraries(gui PUBLIC osgview)
+endif ()
