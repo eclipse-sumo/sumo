@@ -700,6 +700,8 @@ private:
     /// @brief allow undo/redo
     const bool myAllowUndoRedo;
 
+    bool buildSpeedRestrictions(const CommonXMLStructure::SumoBaseObject* sumoBaseObject) override;
+
     /// @brief invalidate default constructo
     GNEAdditionalHandler() = delete;
 

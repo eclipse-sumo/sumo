@@ -731,6 +731,15 @@ private:
     /// @brief parse POI attributes
     void parsePOIAttributes(const SUMOSAXAttributes& attrs);
 
+    /// @brief Build speed restrictions for an edge type.
+    virtual bool buildSpeedRestrictions(const CommonXMLStructure::SumoBaseObject* sumoBaseObject) = 0;
+
+    /// @brief Parse the edge type containing speed restrictions.
+    void parseSpeedRestrictionType(const SUMOSAXAttributes& attrs);
+
+    /// @brief Parse one vehicle class and its speed limit.
+    void parseSpeedRestriction(const SUMOSAXAttributes& attrs);
+
     /// @brief parse juPedSim walkable area attributes
     void parseJpsWalkableAreaAttributes(const SUMOSAXAttributes& attrs);
 

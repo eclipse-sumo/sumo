@@ -2166,6 +2166,17 @@ GNETagPropertiesDatabase::fillAdditionalElements() {
                                    TL("End Time"),
                                    "3600");
     }
+    currentTag = SUMO_TAG_RESTRICTION;
+    {
+        myTagProperties[currentTag] = new GNETagProperties(currentTag, mySetTagProperties.at(SUMO_TAG_VIEWSETTINGS_ADDITIONALS),
+                GNETagProperties::Type::ADDITIONALELEMENT,
+                GNETagProperties::Property::NOTDRAWABLE | GNETagProperties::Property::NOTSELECTABLE |
+                GNETagProperties::Property::NOPARAMETERS | GNETagProperties::Property::LISTED,
+                GNETagProperties::Over::VIEW,
+                FileBucket::Type::ADDITIONAL,
+                GNETagProperties::Conflicts::NO_CONFLICTS,
+                GUIIcon::EDGETYPE, GUIGlObjectType::GLO_SPEED_RESTRICTION, SUMO_TAG_TYPE, TL("Class-specific speed restrictions"));
+    }
 }
 
 
