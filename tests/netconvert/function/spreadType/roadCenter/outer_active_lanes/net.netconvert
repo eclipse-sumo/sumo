@@ -51,26 +51,26 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="BA_1" index="1" allow="taxi" speed="13.89" length="150.00" width="3.00" shape="148.50,1.55 0.00,1.55"/>
     </edge>
     <edge id="BC" from="B" to="C" priority="2" spreadType="roadCenter">
-        <lane id="BC_0" index="0" allow="pedestrian" speed="13.89" length="150.00" width="2.00" shape="151.50,-8.35 300.00,-8.35"/>
-        <lane id="BC_1" index="1" allow="bicycle" speed="13.89" length="150.00" width="1.50" shape="151.50,-6.60 300.00,-6.60"/>
-        <lane id="BC_2" index="2" speed="13.89" length="150.00" width="3.20" shape="151.50,-4.25 300.00,-4.25"/>
-        <lane id="BC_3" index="3" allow="taxi bus" speed="13.89" length="150.00" width="3.40" shape="151.50,-0.95 300.00,-0.95"/>
+        <lane id="BC_0" index="0" allow="pedestrian" speed="13.89" length="150.00" width="2.00" shape="151.50,-9.05 300.00,-9.05"/>
+        <lane id="BC_1" index="1" allow="bicycle" speed="13.89" length="150.00" width="1.50" shape="151.50,-7.30 300.00,-7.30"/>
+        <lane id="BC_2" index="2" speed="13.89" length="150.00" width="3.20" shape="151.50,-4.95 300.00,-4.95"/>
+        <lane id="BC_3" index="3" allow="taxi bus" speed="13.89" length="150.00" width="3.40" shape="151.50,-1.65 300.00,-1.65"/>
     </edge>
     <edge id="CB" from="C" to="B" priority="2" spreadType="roadCenter">
-        <lane id="CB_0" index="0" allow="pedestrian bicycle" speed="13.89" length="150.00" width="2.10" shape="300.00,8.30 151.50,8.30"/>
-        <lane id="CB_1" index="1" speed="13.89" length="150.00" width="3.50" shape="300.00,5.50 151.50,5.50"/>
-        <lane id="CB_2" index="2" allow="taxi" speed="13.89" length="150.00" width="3.00" shape="300.00,2.25 151.50,2.25"/>
+        <lane id="CB_0" index="0" allow="pedestrian bicycle" speed="13.89" length="150.00" width="2.10" shape="300.00,7.60 151.50,7.60"/>
+        <lane id="CB_1" index="1" speed="13.89" length="150.00" width="3.50" shape="300.00,4.80 151.50,4.80"/>
+        <lane id="CB_2" index="2" allow="taxi" speed="13.89" length="150.00" width="3.00" shape="300.00,1.55 151.50,1.55"/>
     </edge>
 
     <junction id="A" type="dead_end" x="0.00" y="0.00" incLanes="BA_0 BA_1" intLanes="" shape="0.00,0.05 0.00,6.55 0.00,0.05"/>
-    <junction id="B" type="priority" x="150.00" y="0.00" incLanes="CB_0 CB_1 CB_2 AB_0 AB_1" intLanes="" shape="151.50,9.35 151.50,-9.35 148.50,-6.55 148.50,6.55">
+    <junction id="B" type="priority" x="150.00" y="0.00" incLanes="CB_0 CB_1 CB_2 AB_0 AB_1" intLanes="" shape="151.50,8.65 151.50,-10.05 148.50,-6.55 148.50,6.55">
         <request index="0" response="00000" foes="00000"/>
         <request index="1" response="00000" foes="00000"/>
         <request index="2" response="00000" foes="00000"/>
         <request index="3" response="00000" foes="00000"/>
         <request index="4" response="00000" foes="00000"/>
     </junction>
-    <junction id="C" type="dead_end" x="300.00" y="0.00" incLanes="BC_0 BC_1 BC_2 BC_3" intLanes="" shape="300.00,0.75 300.00,-9.35 300.00,0.75"/>
+    <junction id="C" type="dead_end" x="300.00" y="0.00" incLanes="BC_0 BC_1 BC_2 BC_3" intLanes="" shape="300.00,0.05 300.00,-10.05 300.00,0.05"/>
 
     <connection from="AB" to="BC" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from="AB" to="BC" fromLane="0" toLane="2" dir="s" state="M"/>
