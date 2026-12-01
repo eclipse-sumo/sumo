@@ -22,6 +22,7 @@ minLength
 # keep stops in routes
 with_stops
 stops_departure
+stops_departure_travel
 
 # keep bus stops in routes
 with_busstops
