@@ -336,7 +336,7 @@ public:
     static bool usesJunctionPassages();
 
     /// @brief record a completed movement across a virtual junction
-    void recordJunctionPassage(const SUMOVehicle* veh) const;
+    void recordJunctionPassage(const SUMOVehicle* veh, SUMOTime entryTime) const;
 
     /// @brief publish crossings after all movements for this step have completed
     static void updateJunctionPassages(SUMOTime time);

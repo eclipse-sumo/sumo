@@ -121,7 +121,7 @@ blocksVirtualCrossing(const MSLink* foeLink, SUMOTime arrivalTime, const SUMOTra
         return false;
     }
     for (const JunctionPassage& passage : found->second) {
-        if (arrivalTime > passage.clearTime
+        if (MAX2(arrivalTime, SIMSTEP) >= passage.clearTime
                 || (ego != nullptr && (ego->getID() == passage.vehicleID
                     || (ego->getParameter().wasSet(VEHPARS_JUNCTIONMODEL_PARAMS_SET)
                         && ignoreFoeByID(ego->getParameter(), passage.vehicleID, passage.typeID))))) {
@@ -1111,6 +1111,23 @@ MSLink::opened(SUMOTime arrivalTime, double arrivalSpeed, double leaveSpeed, dou
         }
     }
     const bool lastWasContRed = lastWasContState(LINKSTATE_TL_RED);
+    if (myState == LINKSTATE_STOP && getTLIndex() >= 0 && myJunction != nullptr
+            && myJunction->getLogic() != nullptr && myIndex >= 0 && usesJunctionPassages()) {
+        // A manually configured right turn on red can lack a response bit to
+        // a currently protected movement into the same lane.
+        const auto& physicalFoes = myJunction->getLogic()->getFoesFor(myIndex);
+        for (const auto& approach : myLane->getIncomingLanes()) {
+            const MSLink* foe = approach.viaLink;
+            if (foe != nullptr && foe != this && foe->getJunction() == myJunction
+                    && foe->getState() == LINKSTATE_TL_GREEN_MAJOR && foe->getIndex() >= 0
+                    && physicalFoes.test(foe->getIndex())
+                    && std::find(foeLinks.begin(), foeLinks.end(), foe) == foeLinks.end()
+                    && foe->blockedAtTime(arrivalTime, leaveTime, arrivalSpeed, leaveSpeed, true,
+                                         impatience, decel, waitingTime, collectFoes, ego, lastWasContRed, dist)) {
+                return false;
+            }
+        }
+    }
     bool blockedByPassage = false;
     for (const MSLink* const link : foeLinks) {
         if (MSGlobals::gUseMesoSim) {
@@ -1152,7 +1169,7 @@ MSLink::usesJunctionPassages() {
 
 
 void
-MSLink::recordJunctionPassage(const SUMOVehicle* veh) const {
+MSLink::recordJunctionPassage(const SUMOVehicle* veh, SUMOTime entryTime) const {
     if (myLength <= POSITION_EPS) {
         return;
     }
@@ -1161,7 +1178,6 @@ MSLink::recordJunctionPassage(const SUMOVehicle* veh) const {
         return;
     }
     // With no internal lanes, approximate the conflict point at mid-junction.
-    const SUMOTime entryTime = MAX2(approach->arrivalTime, SIMSTEP - DELTA_T);
     const SUMOTime clearTime = entryTime + (approach->leavingTime - approach->arrivalTime) / 2;
     if (clearTime > SIMSTEP) {
         JunctionPassage passage{clearTime, veh->getSpeed(), veh->getID(), veh->getVehicleType().getID()};
@@ -1177,7 +1193,7 @@ MSLink::updateJunctionPassages(SUMOTime time) {
     for (auto item = junctionPassages.begin(); item != junctionPassages.end();) {
         auto& passages = item->second;
         passages.erase(std::remove_if(passages.begin(), passages.end(), [time](const JunctionPassage& passage) {
-            return passage.clearTime < time;
+            return passage.clearTime <= time;
         }), passages.end());
         if (passages.empty()) {
             item = junctionPassages.erase(item);
@@ -1213,6 +1229,9 @@ MSLink::getJunctionPassageState() const {
     out.imbue(std::locale::classic());
     out << std::setprecision(std::numeric_limits<double>::max_digits10);
     for (const JunctionPassage& passage : found->second) {
+        if (passage.clearTime <= SIMSTEP) {
+            continue;
+        }
         out << passage.clearTime << ' ' << passage.speed << ' '
             << std::quoted(passage.vehicleID) << ' ' << std::quoted(passage.typeID) << ' ';
     }
