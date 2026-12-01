@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-01T21:32:24.772533+00:00 by Eclipse SUMO netconvert v1.28.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <dlr-navteq-prefix value="elmar"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <junctions>
+        <no-internal-links value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-638694.47,-5785868.91" convBoundary="0.00,0.00,360.90,190.21" origBoundary="1102980.000000,5220570.000000,1103500.000000,5220750.000000" projParameter="+proj=utm +zone=32 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <edge id="0" from="0" to="1" priority="-1" spreadType="center">
+        <lane id="0_0" index="0" allow="pedestrian" speed="22.22" length="174.32" shape="-0.00,190.21 111.44,56.86"/>
+    </edge>
+    <edge id="1" from="1" to="2" priority="-1" spreadType="center">
+        <lane id="1_0" index="0" allow="pedestrian" speed="22.22" length="114.73" shape="112.29,56.33 223.18,29.56"/>
+    </edge>
+    <edge id="2" from="2" to="3" priority="-1" spreadType="center">
+        <lane id="2_0" index="0" allow="pedestrian" speed="22.22" length="140.72" shape="223.44,29.50 360.90,0.00"/>
+    </edge>
+
+    <junction id="0" type="dead_end" x="0.00" y="190.21" incLanes="" intLanes="" shape="1.23,191.24 -1.23,189.18"/>
+    <junction id="1" type="dead_end" x="111.78" y="56.45" incLanes="0_0" intLanes="" shape="112.67,57.88 111.92,54.77 111.19,54.98 110.94,55.10 110.72,55.27 110.50,55.50 110.21,55.83"/>
+    <junction id="2" type="dead_end" x="223.31" y="29.53" incLanes="1_0" intLanes="" shape="223.78,31.07 223.11,27.94 222.80,28.01 223.56,31.12"/>
+    <junction id="3" type="dead_end" x="360.90" y="0.00" incLanes="2_0" intLanes="" shape="360.56,-1.56 361.24,1.56"/>
+
+</net>
