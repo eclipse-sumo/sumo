@@ -255,7 +255,7 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except urllib.error.HTTPError as err:
+    except urllib.error.URLError as err:
         # temporary GitHub outage, the next periodic run will try again
-        if err.code != 503:
+        if '503' in str(err):
             raise

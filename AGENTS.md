@@ -17,7 +17,7 @@ Follow [CONTRIBUTING.md](CONTRIBUTING.md) and the [code style guide](docs/web/do
 
 ## Build and test
 
-Use CMake and the platform dependencies described in the build guides for [Linux](docs/web/docs/Installing/Linux_Build.md), [macOS](docs/web/docs/Installing/MacOS_Build.md), and [Windows](docs/web/docs/Installing/Windows_Build.md). Configure a separate build directory and build the application affected by the change.
+Use CMake and the platform dependencies described in the build guides for [Linux](docs/web/docs/Installing/Linux_Build.md), [macOS](docs/web/docs/Installing/MacOS_Build.md), and [Windows](docs/web/docs/Installing/Windows_Build.md). Configure a separate build directory and build the application affected by the change. Reuse the same build directory across iterations instead of creating a new one each time, so that builds stay incremental and `ccache` hits (the cache key includes the absolute build path).
 
 ```sh
 cmake -S . -B build -DISOLATED_BUILD=ON -DCMAKE_BUILD_TYPE=Release

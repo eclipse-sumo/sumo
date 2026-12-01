@@ -38,7 +38,7 @@
 #include <microsim/lcmodels/MSAbstractLaneChangeModel.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/transportables/MSTransportable.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include "MSXMLRawOut.h"
 
 #include <mesosim/MELoop.h>
