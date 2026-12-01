@@ -622,6 +622,12 @@ MSRouteHandler::closeRouteDistribution() {
 
 void
 MSRouteHandler::closeVehicle() {
+    closeVehicle(true);
+}
+
+
+void
+MSRouteHandler::closeVehicle(const bool checkDepart, const bool preserveDepart) {
     // get nested route
     const std::string embeddedRouteID = "!" + myVehicleParameter->id;
     ConstMSRoutePtr route = nullptr;
@@ -635,7 +641,7 @@ MSRouteHandler::closeVehicle() {
         route = MSRoute::dictionary(embeddedRouteID, &myParsingRNG);
     }
     MSVehicleControl& vehControl = MSNet::getInstance()->getVehicleControl();
-    if (myVehicleParameter->departProcedure == DepartDefinition::GIVEN) {
+    if (checkDepart && myVehicleParameter->departProcedure == DepartDefinition::GIVEN) {
         // let's check whether this vehicle had to depart before the simulation starts
         if (!(myAddVehiclesDirectly || checkLastDepart()) || (myVehicleParameter->depart <= MSNet::getInstance()->getStateLoaderTime() && !myAmLoadingState)) {
             mySkippedVehicles.insert(myVehicleParameter->id);
@@ -739,7 +745,9 @@ MSRouteHandler::closeVehicle() {
         int quota = myAmLoadingState ? 1 : vehControl.getQuota(vehControl.getScale() * vtype->getParameter().scale);
         if (quota > 0) {
             registerLastDepart();
-            myVehicleParameter->depart += MSNet::getInstance()->getInsertionControl().computeRandomDepartOffset();
+            if (!preserveDepart) {
+                myVehicleParameter->depart += MSNet::getInstance()->getInsertionControl().computeRandomDepartOffset();
+            }
             vehControl.addVehicle(myVehicleParameter->id, vehicle);
             if (myReplayRerouting) {
                 RandomDistributor<ConstMSRoutePtr>* rDist = MSRoute::distDictionary(embeddedRouteID);
