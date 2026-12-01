@@ -40,13 +40,13 @@
 #include <utils/common/FileHelpers.h>
 #include <utils/common/ToString.h>
 #include <utils/common/MsgHandler.h>
-#include <utils/options/OptionsCont.h>
-#include <utils/options/OptionsIO.h>
+#include <utils/common/Parameterised.h>
 
 
 // ===========================================================================
 // static member definitions
 // ===========================================================================
+OutputDevice::Settings OutputDevice::mySettings;
 std::map<std::string, OutputDevice*> OutputDevice::myOutputDevices;
 int OutputDevice::myPrevConsoleCP = -1;
 
@@ -68,10 +68,9 @@ OutputDevice::getDevice(const std::string& name, bool usePrefix) {
         return *myOutputDevices[name];
     }
     // build the device
-    const OptionsCont& oc = OptionsCont::getOptions();
     const int len = (int)name.length();
-    bool isCSV = (oc.exists("output.format") && oc.getString("output.format") == "csv") || (len > 4 && name.substr(len - 4) == ".csv") || (len > 7 && name.substr(len - 7) == ".csv.gz");
-    bool isParquet = (oc.exists("output.format") && oc.getString("output.format") == "parquet") || (len > 8 && name.substr(len - 8) == ".parquet");
+    bool isCSV = mySettings.format == "csv" || (len > 4 && name.substr(len - 4) == ".csv") || (len > 7 && name.substr(len - 7) == ".csv.gz");
+    bool isParquet = mySettings.format == "parquet" || (len > 8 && name.substr(len - 8) == ".parquet");
 #ifndef HAVE_PARQUET
     if (isParquet) {
         WRITE_WARNING("Compiled without Parquet support, falling back to XML.")
@@ -99,11 +98,11 @@ OutputDevice::getDevice(const std::string& name, bool usePrefix) {
         }
     } else {
         std::string name2 = (name == "nul" || name == "NUL") ? "/dev/null" : name;
-        if (usePrefix && oc.isSet("output-prefix") && name2 != "/dev/null") {
-            std::string prefix = oc.getString("output-prefix");
+        if (usePrefix && !mySettings.prefix.empty() && name2 != "/dev/null") {
+            std::string prefix = mySettings.prefix;
             const std::string::size_type metaTimeIndex = prefix.find("TIME");
             if (metaTimeIndex != std::string::npos) {
-                const time_t rawtime = std::chrono::system_clock::to_time_t(OptionsIO::getLoadTime());
+                const time_t rawtime = std::chrono::system_clock::to_time_t(mySettings.loadTime);
                 char buffer [80];
                 struct tm* timeinfo = localtime(&rawtime);
                 strftime(buffer, 80, "%Y-%m-%d-%H-%M-%S", timeinfo);
@@ -111,11 +110,11 @@ OutputDevice::getDevice(const std::string& name, bool usePrefix) {
             }
             name2 = FileHelpers::prependToLastPathComponent(prefix, name);
         }
-        if (usePrefix && oc.isSet("output-suffix") && name2 != "/dev/null") {
-            std::string suffix = oc.getString("output-suffix");
+        if (usePrefix && !mySettings.suffix.empty() && name2 != "/dev/null") {
+            std::string suffix = mySettings.suffix;
             const std::string::size_type metaTimeIndex = suffix.find("TIME");
             if (metaTimeIndex != std::string::npos) {
-                const time_t rawtime = std::chrono::system_clock::to_time_t(OptionsIO::getLoadTime());
+                const time_t rawtime = std::chrono::system_clock::to_time_t(mySettings.loadTime);
                 char buffer [80];
                 struct tm* timeinfo = localtime(&rawtime);
                 strftime(buffer, 80, "%Y-%m-%d-%H-%M-%S", timeinfo);
@@ -123,49 +122,21 @@ OutputDevice::getDevice(const std::string& name, bool usePrefix) {
             }
             name2 = FileHelpers::appendBeforeExtension(name2, suffix);
         }
-        name2 = StringUtils::substituteEnvironment(name2, &OptionsIO::getLoadTime());
+        name2 = StringUtils::substituteEnvironment(name2, &mySettings.loadTime);
         dev = new OutputDevice_File(name2, isParquet);
     }
     if (isCSV) {
-        dev->setFormatter(new CSVFormatter(oc.getString("output.column-header"), oc.getString("output.column-separator")[0]));
+        dev->setFormatter(new CSVFormatter(mySettings.columnHeader, mySettings.columnSeparator.empty() ? ';' : mySettings.columnSeparator[0]));
     }
 #ifdef HAVE_PARQUET
     if (isParquet) {
-        dev->setFormatter(new ParquetFormatter(oc.getString("output.column-header"), oc.getString("output.compression")));
+        dev->setFormatter(new ParquetFormatter(mySettings.columnHeader, mySettings.compression));
     }
 #endif
     dev->setPrecision();
     dev->getOStream() << std::setiosflags(std::ios::fixed);
-    dev->myWriteMetadata = oc.exists("write-metadata") && oc.getBool("write-metadata");
     myOutputDevices[name] = dev;
     return *dev;
-}
-
-
-bool
-OutputDevice::createDeviceByOption(const std::string& optionName,
-                                   const std::string& rootElement,
-                                   const std::string& schemaFile,
-                                   const int maximumDepth) {
-    if (!OptionsCont::getOptions().isSet(optionName)) {
-        return false;
-    }
-    OutputDevice& dev = OutputDevice::getDevice(OptionsCont::getOptions().getString(optionName));
-    dev.setExpectedAttributes(0, maximumDepth);
-    if (rootElement != "") {
-        dev.writeXMLHeader(rootElement, schemaFile);
-    }
-    return true;
-}
-
-
-OutputDevice&
-OutputDevice::getDeviceByOption(const std::string& optionName) {
-    std::string devName = OptionsCont::getOptions().getString(optionName);
-    if (myOutputDevices.find(devName) == myOutputDevices.end()) {
-        throw InvalidArgument("Output device '" + devName + "' for option '" + optionName + "' has not been created.");
-    }
-    return OutputDevice::getDevice(devName);
 }
 
 
@@ -267,7 +238,7 @@ OutputDevice::writeXMLHeader(const std::string& rootElement,
         attrs[SUMO_ATTR_XMLNS] = "http://www.w3.org/2001/XMLSchema-instance";
         attrs[SUMO_ATTR_SCHEMA_LOCATION] = "http://sumo.dlr.de/xsd/" + schemaFile;
     }
-    return myFormatter->writeXMLHeader(getOStream(), rootElement, attrs, myWriteMetadata, includeConfig);
+    return myFormatter->writeXMLHeader(getOStream(), rootElement, attrs, includeConfig);
 }
 
 
@@ -307,31 +278,6 @@ OutputDevice::inform(const std::string& msg, const bool progress) {
         getOStream() << msg << '\n';
     }
     postWriteHook();
-}
-
-
-const SumoXMLAttrMask
-OutputDevice::parseWrittenAttributes(const std::vector<std::string>& attrList, const std::string& desc, const std::map<std::string, SumoXMLAttrMask>& special) {
-    SumoXMLAttrMask result;
-    for (std::string attrName : attrList) {
-        if (attrName == "all") {
-            result.set();
-        } else if (special.count(attrName) > 0) {
-            result |= special.find(attrName)->second;
-        } else {
-            if (SUMOXMLDefinitions::Attrs.hasString(attrName)) {
-                int attrNr = SUMOXMLDefinitions::Attrs.get(attrName);
-                if (attrNr < (int)result.size()) {
-                    result.set(attrNr);
-                } else {
-                    WRITE_ERRORF(TL("Attribute '%' is not supported for filtering written attributes in %."), attrName, desc);
-                }
-            } else {
-                WRITE_ERRORF(TL("Unknown attribute '%' to write in %."), attrName, desc);
-            }
-        }
-    }
-    return result;
 }
 
 

@@ -33,7 +33,7 @@
 #include <utils/common/SUMOVehicleClass.h>
 #include <utils/common/SysUtils.h>
 #include <utils/common/ToString.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include "NBAlgorithms.h"
 #include "NBAlgorithms_Ramps.h"
 #include "NBAlgorithms_Railway.h"
