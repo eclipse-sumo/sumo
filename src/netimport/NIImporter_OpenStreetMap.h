@@ -40,6 +40,7 @@ class NBEdgeCont;
 class NBNetBuilder;
 class NBNode;
 class NBNodeCont;
+class NBPTStop;
 class NBTrafficLightLogicCont;
 class NBTypeCont;
 class OptionsCont;
@@ -369,6 +370,9 @@ private:
 
     /// @brief extra attributes to import
     static std::set<std::string> myExtraAttributes;
+
+    /// @brief Copy the selected OSM node tags to an imported stop.
+    static void copyStopTags(const NIOSMNode& node, NBPTStop& stop);
 
     /** @brief Builds an NBNode
      *
