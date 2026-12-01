@@ -109,6 +109,7 @@
         <persontrip.taxi.waiting-time value="300" type="TIME" help="Estimated time for taxi pickup"/>
         <persontrip.ride-public-line value="false" type="BOOL" help="Only use the intended public transport line rather than any alternative line that stops at the destination"/>
         <railway.max-train-length value="1000" type="FLOAT" help="Use FLOAT as a maximum train length when initializing the railway router"/>
+        <repair.max-anchor-detour-factor value="-1" type="FLOAT" help="Bound route repairs by the cost of routing between mandatory edges (0 routes directly between them)"/>
         <max-traveltime value="-1" type="TIME" help="Declare routing failure if traveltime exceeds the given positive TIME"/>
     </processing>
 

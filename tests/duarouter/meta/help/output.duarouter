@@ -199,6 +199,9 @@ Processing Options:
                                        that stops at the destination
   --railway.max-train-length FLOAT    Use FLOAT as a maximum train length when
                                        initializing the railway router
+  --repair.max-anchor-detour-factor FLOAT  Bound route repairs by the cost of
+                                       routing between mandatory edges (0 routes
+                                       directly between them)
   --max-traveltime TIME               Declare routing failure if traveltime
                                        exceeds the given positive TIME
 
