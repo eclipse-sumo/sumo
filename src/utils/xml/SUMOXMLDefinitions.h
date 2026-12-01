@@ -2207,6 +2207,8 @@ enum LaneChangeAction {
     LCA_SPEEDGAIN = 1 << 5,
     /// @brief The action is due to the default of keeping right "Rechtsfahrgebot"
     LCA_KEEPRIGHT = 1 << 6,
+    /// @brief The action is due to a preference for a dedicated lane
+    LCA_DEDICATED = 1 << 25,
     /// @brief The action is due to a TraCI request
     LCA_TRACI = 1 << 7,
     /// @brief The action is urgent (to be defined by lc-model)
@@ -2248,7 +2250,7 @@ enum LaneChangeAction {
     /// @brief blocked in all directions
     LCA_BLOCKED = LCA_BLOCKED_LEFT | LCA_BLOCKED_RIGHT | LCA_INSUFFICIENT_SPACE | LCA_INSUFFICIENT_SPEED,
     /// @brief reasons of lane change
-    LCA_CHANGE_REASONS = (LCA_STRATEGIC | LCA_COOPERATIVE | LCA_SPEEDGAIN | LCA_KEEPRIGHT | LCA_SUBLANE | LCA_TRACI),
+    LCA_CHANGE_REASONS = (LCA_STRATEGIC | LCA_COOPERATIVE | LCA_SPEEDGAIN | LCA_DEDICATED | LCA_KEEPRIGHT | LCA_SUBLANE | LCA_TRACI),
     // LCA_BLOCKED_BY_CURRENT_LEADER = 1 << 28
     // LCA_BLOCKED_BY_CURRENT_FOLLOWER = 1 << 29
     /// @}
@@ -2265,7 +2267,6 @@ enum LaneChangeAction {
     // !!! never used LCA_AMBLOCKINGSECONDFOLLOWER = 1 << 22,
     LCA_CHANGE_TO_HELP = 1 << 23,
     // !!! never read LCA_KEEP1 = 1 << 24,
-    // !!! never used LCA_KEEP2 = 1 << 25,
     LCA_AMBACKBLOCKER = 1 << 26,
     LCA_AMBACKBLOCKER_STANDING = 1 << 27
                                  /// @}

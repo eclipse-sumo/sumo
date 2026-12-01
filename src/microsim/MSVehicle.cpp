@@ -725,7 +725,7 @@ MSVehicle::Influencer::influenceChangeDecision(const SUMOTime currentTime, const
             mode = myCooperativeLC;
         } else if ((state & LCA_SPEEDGAIN) != 0) {
             mode = mySpeedGainLC;
-        } else if ((state & LCA_KEEPRIGHT) != 0) {
+        } else if ((state & (LCA_KEEPRIGHT | LCA_DEDICATED)) != 0) {
             mode = myRightDriveLC;
         } else if ((state & LCA_SUBLANE) != 0) {
             mode = mySublaneLC;

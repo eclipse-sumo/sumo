@@ -1216,7 +1216,7 @@ MSLCM_LC2013::_wantsChange(
     const int lcaCounter = (right ? LCA_LEFT : LCA_RIGHT);
     bool changeToBest = (right && bestLaneOffset < 0) || (!right && bestLaneOffset > 0);
     // keep information about being a leader/follower
-    int ret = (myOwnState & 0xffff0000);
+    int ret = (myOwnState & 0xffff0000 & ~LCA_DEDICATED);
     int req = 0; // the request to change or stay
 
     ret = slowDownForBlocked(lastBlocked, ret);
@@ -1719,6 +1719,8 @@ MSLCM_LC2013::_wantsChange(
         adaptSpeedToPedestrians(&neighLane, neighLaneVSafe);
     }
 
+    const MSLane* dedicated = checkOpposite || roundaboutBonus != 0
+        ? nullptr : MSLCHelper::getDedicatedLane(myVehicle, curr, preb);
     const double relativeGain = (neighLaneVSafe - thisLaneVSafe) / MAX2(neighLaneVSafe,
                                 RELGAIN_NORMALIZATION_MIN_SPEED);
 
@@ -1809,7 +1811,8 @@ MSLCM_LC2013::_wantsChange(
                           << "\n";
             }
 #endif
-            if ((long long int)((double)myKeepRightProbability * myKeepRightParam) < -myKeepRightProbThreshold) {
+            if (dedicated == nullptr
+                    && (long long int)((double)myKeepRightProbability * myKeepRightParam) < -myKeepRightProbThreshold) {
                 req = ret | lca | LCA_KEEPRIGHT;
                 if (!cancelRequest(req, laneOffset)) {
                     return ret | req;
@@ -1921,6 +1924,14 @@ MSLCM_LC2013::_wantsChange(
     }
 #endif
 
+    if (dedicated != nullptr && dedicated != curr.lane
+            && laneOffset * (dedicated->getIndex() - curr.lane->getIndex()) > 0
+            && neighLaneVSafe + NUMERICAL_EPS >= thisLaneVSafe) {
+        req = ret | lca | LCA_DEDICATED;
+        if (!cancelRequest(req, laneOffset)) {
+            return ret | req;
+        }
+    }
     return ret;
 }
 
