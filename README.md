@@ -91,7 +91,7 @@ For [detailed build instructions, have a look at our documentation](https://sumo
 Getting started
 ---------------
 
-Start with the [SUMO tutorials](https://sumo.dlr.de/docs/Tutorials/index.html). The repository contains the [tutorial source files](docs/web/docs/Tutorials) and [example scenarios](tests/complex/tutorial) with networks, routes, and configuration files.
+Start with the [SUMO tutorials](https://sumo.dlr.de/docs/Tutorials/index.html). The source release archives include runnable scenarios in the `docs/examples` directory.
 
 Documentation
 ---------------
