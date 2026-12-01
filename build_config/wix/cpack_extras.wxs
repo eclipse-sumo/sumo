@@ -225,43 +225,45 @@
                 <CreateFolder/>
 
                 <!-- "Set Program Access and Defaults" / default-program registration -->
-                <RegistryValue Root="HKLM" Key="Software\[Manufacturer]\[ProductName]Netedit\Capabilities"
+                <RegistryValue Root="HKMU" Key="Software\[Manufacturer]\[ProductName]Netedit\Capabilities"
                             Name="ApplicationDescription" Value="SUMO Network Editor" Type="string" />
-                <RegistryValue Root="HKLM" Key="Software\[Manufacturer]\[ProductName]Netedit\Capabilities"
+                <RegistryValue Root="HKMU" Key="Software\[Manufacturer]\[ProductName]Netedit\Capabilities"
                             Name="ApplicationIcon" Value="[INSTALL_ROOT]bin\netedit.exe,0" Type="string" />
-                <RegistryValue Root="HKLM" Key="Software\[Manufacturer]\[ProductName]Netedit\Capabilities"
+                <RegistryValue Root="HKMU" Key="Software\[Manufacturer]\[ProductName]Netedit\Capabilities"
                             Name="ApplicationName" Value="SUMO Netedit" Type="string" />
-                <RegistryValue Root="HKLM" Key="Software\[Manufacturer]\[ProductName]Netedit\Capabilities\DefaultIcon"
+                <RegistryValue Root="HKMU" Key="Software\[Manufacturer]\[ProductName]Netedit\Capabilities\DefaultIcon"
                             Value="[INSTALL_ROOT]bin\netedit.exe,1" Type="string" />
-                <RegistryValue Root="HKLM" Key="Software\[Manufacturer]\[ProductName]Netedit\Capabilities\FileAssociations"
+                <RegistryValue Root="HKMU" Key="Software\[Manufacturer]\[ProductName]Netedit\Capabilities\FileAssociations"
                             Name=".netecfg" Value="SumoNetedit.Document" Type="string" />
-                <RegistryValue Root="HKLM" Key="Software\[Manufacturer]\[ProductName]Netedit\Capabilities\MIMEAssociations"
+                <RegistryValue Root="HKMU" Key="Software\[Manufacturer]\[ProductName]Netedit\Capabilities\MIMEAssociations"
                             Name="application/sumo-netedit" Value="SumoNetedit.Document" Type="string" />
-                <RegistryValue Root="HKLM" Key="Software\[Manufacturer]\[ProductName]Netedit\Capabilities\shell\Open\command"
+                <RegistryValue Root="HKMU" Key="Software\[Manufacturer]\[ProductName]Netedit\Capabilities\shell\Open\command"
                             Value="&quot;[INSTALL_ROOT]bin\netedit.exe&quot; -c &quot;%1&quot;" Type="string" />
-                <RegistryValue Root="HKLM" Key="Software\[Manufacturer]\[ProductName]\RegisteredApplications"
-                            Name="SumoNetedit" Value="Software\[Manufacturer]\[ProductName]Netedit\Capabilities" Type="string" />
+                <RegistryValue Root="HKMU" Key="Software\RegisteredApplications"
+                            Name="SUMO Netedit" Value="Software\[Manufacturer]\[ProductName]Netedit\Capabilities" Type="string" />
 
                 <!-- App Paths so Start->Run "netedit" works -->
-                <RegistryValue Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\netedit.exe"
+                <RegistryValue Root="HKMU" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\netedit.exe"
                             Value="[INSTALL_ROOT]bin\netedit.exe" Type="string" />
-                <RegistryValue Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\netedit.exe"
+                <RegistryValue Root="HKMU" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\netedit.exe"
                             Name="Path" Value="[INSTALL_ROOT]bin" Type="string" />
 
                 <!-- "Open with" list / Win7 jump menu pinning -->
-                <RegistryValue Root="HKLM" Key="SOFTWARE\Classes\Applications\netedit.exe"
+                <RegistryValue Root="HKMU" Key="SOFTWARE\Classes\Applications\netedit.exe"
                             Name="FriendlyAppName" Value="SUMO Netedit" Type="string" />
-                <RegistryValue Root="HKLM" Key="SOFTWARE\Classes\Applications\netedit.exe\shell\open\command"
+                <RegistryValue Root="HKMU" Key="SOFTWARE\Classes\Applications\netedit.exe\shell\open\command"
                             Value="&quot;[INSTALL_ROOT]bin\netedit.exe&quot; -c &quot;%1&quot;" Type="string" />
-                <RegistryValue Root="HKLM" Key="SOFTWARE\Classes\Applications\netedit.exe\SupportedTypes"
+                <RegistryValue Root="HKMU" Key="SOFTWARE\Classes\Applications\netedit.exe\SupportedTypes"
                             Name=".netecfg" Value="" Type="string" />
 
                 <!-- SumoNetedit.Document ProgId: registry entries for the netecfg -->
-                <RegistryValue Root="HKLM" Key="SOFTWARE\Classes\.netecfg" Value="SumoNetedit.Document" Type="string" />
-                <RegistryValue Root="HKLM" Key="SOFTWARE\Classes\SumoNetedit.Document" Value="Sumo Netedit Configuration File" Type="string" />
-                <RegistryValue Root="HKLM" Key="SOFTWARE\Classes\SumoNetedit.Document\DefaultIcon"
+                <RegistryValue Root="HKMU" Key="SOFTWARE\Classes\.netecfg" Value="SumoNetedit.Document" Type="string" />
+                <RegistryValue Root="HKMU" Key="SOFTWARE\Classes\.netecfg\OpenWithProgIds"
+                            Name="SumoNetedit.Document" Value="" Type="string" />
+                <RegistryValue Root="HKMU" Key="SOFTWARE\Classes\SumoNetedit.Document" Value="Sumo Netedit Configuration File" Type="string" />
+                <RegistryValue Root="HKMU" Key="SOFTWARE\Classes\SumoNetedit.Document\DefaultIcon"
                             Value="[INSTALL_ROOT]bin\netedit.exe,0" Type="string" />
-                <RegistryValue Root="HKLM" Key="SOFTWARE\Classes\SumoNetedit.Document\shell\open\command"
+                <RegistryValue Root="HKMU" Key="SOFTWARE\Classes\SumoNetedit.Document\shell\open\command"
                             Value="&quot;[INSTALL_ROOT]bin\netedit.exe&quot; -c &quot;%1&quot;" Type="string" />
             </Component>
         </ComponentGroup>
