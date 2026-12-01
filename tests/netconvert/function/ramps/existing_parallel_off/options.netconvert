@@ -1,0 +1,2 @@
+--node-files input_nodes.nod.xml --edge-files input_edges.edg.xml --output-file net.net.xml
+--ramps.guess --ramps.ramp-length 100 --no-turnarounds --offset.disable-normalization

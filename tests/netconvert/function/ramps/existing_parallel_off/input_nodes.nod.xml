@@ -1,0 +1,6 @@
+<nodes>
+    <node id="west" x="-400" y="0"/>
+    <node id="junction" x="0" y="0"/>
+    <node id="east" x="400" y="0"/>
+    <node id="ramp" x="400" y="-45" z="0"/>
+</nodes>
