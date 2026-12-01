@@ -139,7 +139,7 @@ MSDispatch_TraCI::splitReservation(std::string resID, std::vector<std::string> p
                                               res->from, res->fromPos, res->fromStop,
                                               res->to, res->toPos, res->toStop,
                                               res->group, res->line);
-        myGroupReservations[res->group].push_back(newRes);
+        myGroupReservations[res->group].add(newRes);
         myReservationLookup.insert(newRes->id, newRes);
         return newRes->id;
     } else {

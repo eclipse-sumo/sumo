@@ -19,6 +19,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cassert>
+#include <functional>
 #include <limits>
 #include <utils/xml/SUMOSAXAttributes.h>
 #include <microsim/MSNet.h>
@@ -39,6 +41,67 @@
 // ===========================================================================
 
 // ===========================================================================
+// MSDispatch::PendingReservations methods
+// ===========================================================================
+bool
+MSDispatch::PendingReservations::RouteLess::operator()(const Route& a, const Route& b) const {
+    const std::less<const MSEdge*> less;
+    return a.first == b.first ? less(a.second, b.second) : less(a.first, b.first);
+}
+
+
+const std::vector<Reservation*>*
+MSDispatch::PendingReservations::findRoute(const MSEdge* from, const MSEdge* to) const {
+    if (!myRouteIndex) {
+        return &myReservations;
+    }
+    const auto it = myRouteIndex->find({from, to});
+    return it == myRouteIndex->end() ? nullptr : &it->second;
+}
+
+
+void
+MSDispatch::PendingReservations::add(Reservation* res) {
+    // Keep the linear scan for small groups to avoid an extra allocation.
+    constexpr size_t INDEX_THRESHOLD = 16;
+    if (!myRouteIndex && myReservations.size() == INDEX_THRESHOLD) {
+        auto index = std::make_unique<RouteIndex>();
+        for (Reservation* queued : myReservations) {
+            (*index)[{queued->from, queued->to}].push_back(queued);
+        }
+        myRouteIndex = std::move(index);
+    }
+    myReservations.push_back(res);
+    if (myRouteIndex) {
+        try {
+            (*myRouteIndex)[{res->from, res->to}].push_back(res);
+        } catch (...) {
+            myReservations.pop_back();
+            throw;
+        }
+    }
+}
+
+
+void
+MSDispatch::PendingReservations::erase(std::vector<Reservation*>::const_iterator pos) {
+    if (myRouteIndex) {
+        const Reservation* res = *pos;
+        auto it = myRouteIndex->find({res->from, res->to});
+        assert(it != myRouteIndex->end());
+        auto& routeReservations = it->second;
+        const auto routePos = std::find(routeReservations.begin(), routeReservations.end(), res);
+        assert(routePos != routeReservations.end());
+        routeReservations.erase(routePos);
+        if (routeReservations.empty()) {
+            myRouteIndex->erase(it);
+        }
+    }
+    myReservations.erase(pos);
+}
+
+
+// ===========================================================================
 // MSDispatch methods
 // ===========================================================================
 
@@ -56,8 +119,8 @@ MSDispatch::MSDispatch(const Parameterised::Map& params) :
 }
 
 MSDispatch::~MSDispatch() {
-    for (auto item : myGroupReservations) {
-        for (Reservation* res : item.second) {
+    for (const auto& item : myGroupReservations) {
+        for (Reservation* res : item.second.all()) {
             delete res;
         }
     }
@@ -118,14 +181,14 @@ MSDispatch::addReservation(MSTransportable* person,
         }
     }
     Reservation* result = nullptr;
-    bool added = false;
-    auto it = myGroupReservations.find(group);
-    if (it != myGroupReservations.end()) {
+    PendingReservations& pending = myGroupReservations[group];
+    const auto* candidates = pending.findRoute(from, to);
+    if (candidates != nullptr) {
         // try to add to existing reservation
-        for (Reservation* res : it->second) {
-            if (res->persons.count(person) == 0
-                    && res->from == from
+        for (Reservation* res : *candidates) {
+            if (res->from == from
                     && res->to == to
+                    && res->persons.count(person) == 0
                     && (res->fromPos == fromPos || res->fromStop == fromStop)
                     && (res->toPos == toPos || res->toStop == toStop)
                     && (resID.empty() || res->id == resID)) {
@@ -140,18 +203,19 @@ MSDispatch::addReservation(MSTransportable* person,
                 }
                 res->persons.insert(person);
                 result = res;
-                added = true;
                 break;
             }
         }
     }
+    const bool added = result != nullptr;
     if (!added) {
         if (resID.empty()) {
             resID = toString(myReservationCount++);
         }
-        Reservation* newRes = new Reservation(resID, {person}, reservationTime, pickupTime, earliestPickupTime, from, fromPos, fromStop, to, toPos, toStop, group, line);
-        myGroupReservations[group].push_back(newRes);
-        result = newRes;
+        auto newRes = std::make_unique<Reservation>(resID, std::vector<const MSTransportable*>{person},
+                      reservationTime, pickupTime, earliestPickupTime, from, fromPos, fromStop, to, toPos, toStop, group, line);
+        pending.add(newRes.get());
+        result = newRes.release();
     }
     myHasServableReservations = true;
 #ifdef DEBUG_RESERVATION
@@ -183,7 +247,8 @@ MSDispatch::removeReservation(MSTransportable* person,
     std::string removedID = "";
     auto it = myGroupReservations.find(group);
     if (it != myGroupReservations.end()) {
-        for (auto itRes = it->second.begin(); itRes != it->second.end(); itRes++) {
+        const auto& reservations = it->second.all();
+        for (auto itRes = reservations.begin(); itRes != reservations.end(); ++itRes) {
             Reservation* res = *itRes;
             if (res->persons.count(person) != 0
                     && res->from == from
@@ -196,7 +261,7 @@ MSDispatch::removeReservation(MSTransportable* person,
                     it->second.erase(itRes);
                     // cleans up MSDispatch_Greedy
                     fulfilledReservation(res);
-                    if (it->second.empty()) {
+                    if (reservations.empty()) {
                         myGroupReservations.erase(it);
                     }
                 }
@@ -251,8 +316,7 @@ MSDispatch::updateReservationFromPos(MSTransportable* person,
     std::string updatedID = "";
     auto it = myGroupReservations.find(group);
     if (it != myGroupReservations.end()) {
-        for (auto itRes = it->second.begin(); itRes != it->second.end(); itRes++) {
-            Reservation* res = *itRes;
+        for (Reservation* res : it->second.all()) {
             // TODO: if there is already a reservation with the newFromPos, add to this reservation
             // TODO: if there are other persons in this reservation, create a new reservation for the updated one
             if (res->persons.count(person) != 0
@@ -286,7 +350,8 @@ std::vector<Reservation*>
 MSDispatch::getReservations() {
     std::vector<Reservation*> reservations;
     for (const auto& it : myGroupReservations) {
-        reservations.insert(reservations.end(), it.second.begin(), it.second.end());
+        const auto& group = it.second.all();
+        reservations.insert(reservations.end(), group.begin(), group.end());
     }
     return reservations;
 }
@@ -320,14 +385,15 @@ MSDispatch::servedReservation(const Reservation* res, MSDevice_Taxi* taxi) {
     if (it == myGroupReservations.end()) {
         throw ProcessError(TL("Inconsistent group reservations."));
     }
-    auto it2 = std::find(it->second.begin(), it->second.end(), res);
-    if (it2 == it->second.end()) {
+    const auto& reservations = it->second.all();
+    const auto it2 = std::find(reservations.begin(), reservations.end(), res);
+    if (it2 == reservations.end()) {
         throw ProcessError(TL("Inconsistent group reservations (2)."));
     }
     myRunningReservations[res->group][res] = taxi;
     const_cast<Reservation*>(*it2)->state = Reservation::ASSIGNED;
     it->second.erase(it2);
-    if (it->second.empty()) {
+    if (reservations.empty()) {
         myGroupReservations.erase(it);
     }
 }
@@ -448,7 +514,7 @@ MSDispatch::saveState(OutputDevice& out, SUMOTime nextDispatch) const {
         }
     }
     for (const auto& it : myGroupReservations) {
-        for (const Reservation* res : it.second) {
+        for (const Reservation* res : it.second.all()) {
             for (const MSTransportable* t : res->persons) {
                 internals << t->getID() << " " << res->id << " ";
             }
