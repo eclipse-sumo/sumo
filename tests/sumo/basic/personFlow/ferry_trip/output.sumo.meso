@@ -18,7 +18,7 @@ Pedestrian Statistics (avg of 320 walks):
  TimeLoss: 0.65
 Ride Statistics (avg of 160 rides):
  WaitingTime: 299.06
- RouteLength: 1479.93
+ RouteLength: 742.95
  Duration: 180.13
  Bus: 160
 DijkstraRouter answered 160 queries and explored 29.50 edges on average.
