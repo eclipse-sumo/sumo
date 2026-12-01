@@ -166,6 +166,8 @@ NIImporter_SUMO::_loadNetwork(OptionsCont& oc) {
                                (int) ed->lanes.size(),
                                ed->priority, NBEdge::UNSPECIFIED_WIDTH, NBEdge::UNSPECIFIED_OFFSET,
                                ed->shape, ed->lsf, ed->streetName, "", true); // always use tryIgnoreNodePositions to keep original shape
+        // Use the XML ID as the edge key so lane and connection references resolve.
+        e->setID(ed->id);
         e->setLoadedLength(ed->length);
         e->updateParameters(ed->getParametersMap());
         e->setDistance(ed->distance);
