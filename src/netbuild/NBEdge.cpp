@@ -469,7 +469,7 @@ NBEdge::init(int noLanes, bool tryIgnoreNodePositions, const std::string& origID
     if (myFrom == nullptr || myTo == nullptr) {
         throw ProcessError(TLF("At least one of edge's '%' nodes is not known.", myID));
     }
-    if (!SUMOXMLDefinitions::isValidNetID(myID)) {
+    if (!StringUtils::isValidNetID(myID)) {
         throw ProcessError(TLF("Invalid edge id '%'.", myID));
     }
     // revisit geometry

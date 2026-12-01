@@ -39,7 +39,7 @@
 #include <utils/geom/GeomConvHelper.h>
 #include <utils/common/ToString.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include "NIXMLNodesHandler.h"
 #include "NIXMLEdgesHandler.h"
 #include "NIImporter_SUMO.h"
@@ -118,7 +118,7 @@ NIXMLEdgesHandler::myStartElement(int element,
             break;
         case SUMO_TAG_STOPOFFSET: {
             bool ok = true;
-            const StopOffset stopOffset(attrs, ok);
+            const StopOffset stopOffset = attrs.getStopOffset(ok);
             if (!ok) {
                 std::stringstream ss;
                 ss << "(Error encountered at lane " << myCurrentLaneIndex << " of edge '" << myCurrentID << "' while parsing stopOffsets.)";

@@ -2685,44 +2685,6 @@ public:
     /// @name Helper functions for ID-string manipulations
     /// @{
 
-    /// @brief whether the given string is a valid id for a network element
-    static bool isValidNetID(const std::string& value);
-
-    /// @brief whether the given string is a valid id for a vehicle or flow
-    static bool isValidVehicleID(const std::string& value);
-
-    /// @brief whether the given string is a valid id for an edge or vehicle type
-    static bool isValidTypeID(const std::string& value);
-
-    /// @brief whether the given string is a valid id for an additional object
-    static bool isValidAdditionalID(const std::string& value);
-
-    /// @brief whether the given string is a valid id for an detector
-    static bool isValidDetectorID(const std::string& value);
-
-    /// @brief whether the given string is a valid attribute for a certain key (for example, a name)
-    static bool isValidAttribute(const std::string& value);
-
-    /// @brief whether the given string is a valid attribute for a filename (for example, a name)
-    static bool isValidFilename(const std::string& value);
-
-    /// @brief whether the given string is a valid list of id for a network (empty aren't allowed)
-    static bool isValidListOfNetIDs(const std::string& value);
-
-    /// @brief whether the given string is a valid list of ids for an edge or vehicle type (empty aren't allowed)
-    static bool isValidListOfTypeID(const std::string& value);
-
-    /// @brief whether the given list of strings is a valid list of ids for an edge or vehicle type (empty aren't allowed)
-    static bool isValidListOfTypeID(const std::vector<std::string>& typeIDs);
-
-    /// @brief whether the given string is a valid key for a parameter
-    static bool isValidParameterKey(const std::string& value);
-
-    /// @brief transform the given string into a valid id for a network element (or any other id)
-    // Replaces all invalid characters for a netID by an underscore, this may violate uniqueness!
-    // Since the netID has the most restrictions, the resulting ID should be valid for the other use cases too
-    static std::string makeValidID(const std::string& value);
-
     /// @brief return the junction id when given an edge of type internal, crossing or WalkingArea
     static std::string getJunctionIDFromInternalEdge(const std::string internalEdge);
 

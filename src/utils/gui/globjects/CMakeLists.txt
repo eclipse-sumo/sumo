@@ -21,3 +21,6 @@ set(utils_gui_globjects_STAT_SRCS
 
 add_library(utils_gui_globjects STATIC ${utils_gui_globjects_STAT_SRCS})
 set_property(TARGET utils_gui_globjects PROPERTY PROJECT_LABEL "z_utils_gui_globjects")
+target_link_libraries(utils_gui_globjects PUBLIC utils_common utils_foxtools utils_geom utils_gui_div utils_gui_images
+                      utils_gui_settings utils_gui_windows utils_options utils_shapes utils_sysframe utils_xml
+                      ${OPENSCENEGRAPH_LIBRARIES})
