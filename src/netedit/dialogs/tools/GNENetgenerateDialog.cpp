@@ -265,7 +265,7 @@ GNENetgenerateDialog::onCmdAdvanced(FXObject*, FXSelector, void*) {
 void
 GNENetgenerateDialog::updateRunButtons() {
     const std::string filename = myOutputTextField->getText().text();
-    const bool valid = SUMOXMLDefinitions::isValidFilename(filename);
+    const bool valid = StringUtils::isValidFilename(filename);
     myOutputTextField->setTextColor(valid ? GUIDesignTextColorBlack : GUIDesignTextColorRed);
     if (!filename.empty() && valid && mySelectedNetworktypeFlag) {
         myRunButton->enable();
