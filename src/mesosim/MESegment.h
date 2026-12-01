@@ -687,6 +687,11 @@ protected:
     mutable SUMOTime myMesoPositionUpdateTime = SUMOTime_MIN;
 
 private:
+    friend class MELoop;
+
+    /// @brief Distance from the start of the edge for position interpolation
+    double myStartOffset = 0;
+
     /// @brief Invalidated copy constructor.
     MESegment(const MESegment&);
 

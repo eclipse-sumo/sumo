@@ -541,11 +541,7 @@ MESegment::updateMesoPositions() const {
     if (myMesoPositionUpdateTime == SIMSTEP) {
         return;
     }
-    double segmentOffset = 0;
-    for (MESegment* segment = MSGlobals::gMesoNet->getSegmentForEdge(myEdge);
-            segment != this; segment = segment->getNextSegment()) {
-        segmentOffset += segment->getLength();
-    }
+    const double segmentOffset = myStartOffset;
     const double segLength = getLength();
     const double lanesCovered = numQueues() == 1
                                 ? std::round(getCapacity() / segLength) : 1.;
