@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-01T03:01:36.542148-05:00 by Eclipse SUMO netconvert v1_27_1+1885-39503968bc
+<!-- generated on 2026-12-01T03:04:50.747202-05:00 by Eclipse SUMO netconvert v1_27_1+1886-b29969b0c7
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -55,13 +55,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="-1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="67.90" shape="67.92,1.60 0.04,3.10"/>
     </edge>
     <edge id="-2" from="4" to="3" priority="11" type="highway.secondary">
-        <lane id="-2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="67.90" shape="70.38,112.82 2.50,114.32"/>
+        <lane id="-2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="19.44" length="67.90" shape="70.38,112.82 2.50,114.32"/>
     </edge>
     <edge id="1" from="1" to="2" priority="11" type="highway.secondary">
-        <lane id="1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="67.90" shape="-0.04,-0.10 67.84,-1.60"/>
+        <lane id="1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="19.44" length="67.90" shape="-0.04,-0.10 67.84,-1.60"/>
     </edge>
     <edge id="2" from="3" to="4" priority="11" type="highway.secondary">
-        <lane id="2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="67.90" shape="2.42,111.12 70.30,109.62"/>
+        <lane id="2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="19.44" length="67.90" shape="2.42,111.12 70.30,109.62"/>
     </edge>
 
     <junction id="1" type="priority" x="0.00" y="1.50" incLanes="-1_0" intLanes=":1_0_0" shape="0.00,1.50 0.07,4.70 0.00,1.50">
