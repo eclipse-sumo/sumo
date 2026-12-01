@@ -21,6 +21,7 @@ on:
 
 jobs:
   generate-matrix:
+    if: github.event_name != 'schedule' || github.repository == 'eclipse-sumo/sumo'
     uses: ./.github/workflows/generate-matrix.yml
     with:
       os: ${{ inputs.os }}
@@ -29,6 +30,7 @@ jobs:
   # building pure python wheels
   ###################
   pure-python-wheels:
+    if: github.event_name != 'schedule' || github.repository == 'eclipse-sumo/sumo'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
