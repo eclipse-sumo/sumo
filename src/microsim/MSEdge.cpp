@@ -726,13 +726,30 @@ MSEdge::getDepartLane(MSVehicle& veh) const {
         case DepartLaneDefinition::RANDOM:
             return RandHelper::getRandomFrom(*allowedLanes(veh.getVehicleType().getVehicleClass()));
         case DepartLaneDefinition::FREE:
-            return getFreeLane(nullptr, veh.getVehicleType().getVehicleClass(), getDepartPosBound(veh, false));
-        case DepartLaneDefinition::ALLOWED_FREE:
-            if (veh.getRoute().size() == 1) {
-                return getFreeLane(nullptr, veh.getVehicleType().getVehicleClass(), getDepartPosBound(veh, false));
-            } else {
-                return getFreeLane(allowedLanes(**(veh.getRoute().begin() + 1), veh.getVehicleType().getVehicleClass()), veh.getVehicleType().getVehicleClass(), getDepartPosBound(veh, false));
+        case DepartLaneDefinition::ALLOWED_FREE: {
+            const SUMOVehicleClass vClass = veh.getVehicleType().getVehicleClass();
+            const std::vector<MSLane*>* allowed = nullptr;
+            if (dld == DepartLaneDefinition::ALLOWED_FREE && veh.getRoute().size() != 1) {
+                allowed = allowedLanes(**(veh.getRoute().begin() + 1), vClass);
             }
+            if (allowed == nullptr) {
+                allowed = allowedLanes(vClass);
+            }
+            if (allowed == nullptr) {
+                return nullptr;
+            }
+            const double departPos = getDepartPosBound(veh, false);
+            if (allowed->size() == 1) {
+                MSLane* lane = allowed->front();
+                const MSVehicle* last = lane->getLastFullVehicle();
+                const double gap = (last != nullptr ? last->getPositionOnLane() : myLength) - departPos;
+                if (gap > 0 || lane->getBruttoOccupancy() < std::numeric_limits<double>::max()) {
+                    return lane;
+                }
+                return nullptr;
+            }
+            return getFreeLane(allowed, vClass, departPos);
+        }
         case DepartLaneDefinition::BEST_FREE:
         case DepartLaneDefinition::BEST_PROB: {
             veh.updateBestLanes(false, myLanes->front());
