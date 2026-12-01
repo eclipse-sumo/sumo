@@ -61,6 +61,8 @@ jobs:
         Add-Content -Path $PROFILE.CurrentUserAllHosts -Value '$ErrorActionPreference = "Stop"'
 
     - name: ccache
+      id: ccache
+      continue-on-error: true
       # do a clean build once a day
       if: github.event_name != 'schedule'
       uses: hendrikmuhs/ccache-action@v1.2
@@ -94,7 +96,7 @@ jobs:
 
     - name: Configuring and building SUMO
       run: |
-        cmake -B sumo/build-${{ matrix.build_config }} -GNinja -DCMAKE_BUILD_TYPE=${{ matrix.build_config }} -DJUPEDSIM_CUSTOMDIR=jupedsim-install-${{ matrix.build_config }} sumo
+        cmake -B sumo/build-${{ matrix.build_config }} -GNinja -DCMAKE_BUILD_TYPE=${{ matrix.build_config }} -DJUPEDSIM_CUSTOMDIR=jupedsim-install-${{ matrix.build_config }} -DCCACHE_SUPPORT=${{ steps.ccache.outcome == 'success' && 'ON' || 'OFF' }} sumo
         cmake --build sumo/build-${{ matrix.build_config }} --target sumo
 
     - name: Running sumo.extra tests
@@ -109,13 +111,21 @@ jobs:
         sumo\tests\runCiTests.bat
 
     - name: Compressing test results
+      id: test-results
       if: failure()
-      run: Compress-Archive -Path D:/texttest -DestinationPath D:/texttest/tt.zip
+      run: |
+        if (Test-Path -LiteralPath $env:TEXTTEST_TMP -PathType Container) {
+          $archive = Join-Path $env:RUNNER_TEMP 'tt.zip'
+          Compress-Archive -LiteralPath $env:TEXTTEST_TMP -DestinationPath $archive -Force
+          if (Test-Path -LiteralPath $archive -PathType Leaf) {
+            Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value "path=$archive"
+          }
+        }
 
     - name: Uploading test results
-      if: failure()
+      if: failure() && steps.test-results.outputs.path != ''
       uses: actions/upload-artifact@v7
       with:
         name: texttesttmp-${{ matrix.jps_version }}-${{ matrix.build_config }}
-        path: D:/texttest/tt.zip
+        path: ${{ steps.test-results.outputs.path }}
         if-no-files-found: warn
