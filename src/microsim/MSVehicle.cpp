@@ -6041,6 +6041,50 @@ MSVehicle::getBestLanes() const {
 }
 
 
+// A one-to-one subdivision preserves the lane choices on the existing approach.
+static bool
+hasParallelContinuations(const MSEdge& from, const MSEdge& to) {
+    const MSJunction* junction = from.getToJunction();
+    if (junction == nullptr) {
+        return false;
+    }
+    for (const MSEdge* approach : junction->getIncoming()) {
+        if (approach != &from && !approach->isInternal()) {
+            return false;
+        }
+    }
+    for (const MSEdge* exit : junction->getOutgoing()) {
+        if (exit != &to && !exit->isInternal()) {
+            return false;
+        }
+    }
+    const auto& fromLanes = from.getLanes();
+    const auto& toLanes = to.getLanes();
+    if (fromLanes.size() != toLanes.size()) {
+        return false;
+    }
+    for (size_t i = 0; i < fromLanes.size(); ++i) {
+        const MSLane* continuation = nullptr;
+        for (const MSLink* link : fromLanes[i]->getLinkCont()) {
+            const MSLane* target = link->getLane();
+            if (target != nullptr && &target->getEdge() == &to) {
+                const MSLane* via = link->getViaLane();
+                if (continuation != nullptr || target != toLanes[i]
+                        || via == nullptr || via->getShape().length2D() <= POSITION_EPS
+                        || link->getTLIndex() >= 0) {
+                    return false;
+                }
+                continuation = target;
+            }
+        }
+        if (continuation == nullptr) {
+            return false;
+        }
+    }
+    return true;
+}
+
+
 void
 MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
 #ifdef DEBUG_BESTLANES
@@ -6114,8 +6158,16 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
                     }
                 }
                 assert(lanes.size() == startLane->getEdge().getLanes().size());
+                const bool parallel = hasParallelContinuations(*startLane->getEdge().getNormalBefore(), *nextEdge);
+                const double internalLength = parallel ? startLane->getEdge().getLength() + startLane->getEdge().getInternalFollowingLengthTo(nextEdge, SVC_IGNORING) : 0.;
+                const double prevInternalLength = (parallel && oldLanes[0].bestContinuations[0] == nullptr && myLastBestLanesInternalLane != nullptr)
+                                                  ? myLastBestLanesInternalLane->getEdge().getLength() + myLastBestLanesInternalLane->getEdge().getInternalFollowingLengthTo(nextEdge, SVC_IGNORING)
+                                                  : 0.;
                 // patch invalid bestLaneOffset and updated myCurrentLaneInBestLanes
                 for (int i = 0; i < (int)lanes.size(); ++i) {
+                    if (lanes[i].length > 0) {
+                        lanes[i].length += internalLength - prevInternalLength;
+                    }
                     if (i + lanes[i].bestLaneOffset < 0) {
                         lanes[i].bestLaneOffset = -i;
                     }
@@ -6241,6 +6293,13 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
             progress &= (seen <= 8 || seenLength < MAX2(maxBrakeDist, 200.0) || isRailway(getVClass()));  // urban
         }
         progress &= ce != myRoute->end();
+        if (progress && !nextEdge->isInternal() && hasParallelContinuations(**(ce - 1), *nextEdge)) {
+            double internalLength = (*(ce - 1))->getInternalFollowingLengthTo(nextEdge, getVClass());
+            if (internalLength == 0.) {
+                internalLength = (*(ce - 1))->getInternalFollowingLengthTo(nextEdge, SVC_IGNORING);
+            }
+            seenLength += internalLength;
+        }
         /*
         if(progress) {
           progress &= (currentLanes.size()!=1||(*ce)->getLanes().size()!=1);
@@ -6326,6 +6385,14 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
         int bestThisIndex = 0;
         int bestThisMaxIndex = 0;
         if (bestConnectedLength > 0) {
+            const MSEdge* const nextEdge = &nextLanes[0].lane->getEdge();
+            double internalLength = 0.;
+            if (!nextEdge->isInternal() && hasParallelContinuations(*cE, *nextEdge)) {
+                internalLength = cE->getInternalFollowingLengthTo(nextEdge, getVClass());
+                if (internalLength == 0.) {
+                    internalLength = cE->getInternalFollowingLengthTo(nextEdge, SVC_IGNORING);
+                }
+            }
             index = 0;
             for (LaneQ& j : clanes) {
                 const LaneQ* bestConnectedNext = nullptr;
@@ -6340,9 +6407,10 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
                     }
                     if (bestConnectedNext != nullptr) {
                         if (bestConnectedNext->length == bestConnectedLength && abs(bestConnectedNext->bestLaneOffset) < 2) {
-                            j.length += bestLength;
+                            j.length += bestLength + internalLength;
                         } else {
-                            j.length += bestConnectedNext->length;
+                            const double continuationLength = bestConnectedNext->length;
+                            j.length += continuationLength > 0 ? continuationLength + internalLength : continuationLength;
                         }
                         j.bestLaneOffset = bestConnectedNext->bestLaneOffset;
                     }
