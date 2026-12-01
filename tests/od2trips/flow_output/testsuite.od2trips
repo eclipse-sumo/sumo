@@ -12,3 +12,5 @@ om
 
 # Tests for importing O(R)-format without trip output
 o_without_tripoutput
+
+fractional_poisson
