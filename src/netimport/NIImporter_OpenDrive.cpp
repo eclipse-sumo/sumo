@@ -44,7 +44,7 @@
 #include <netbuild/NBLoadedSUMOTLDef.h>
 #include <netbuild/NBTrafficLightLogicCont.h>
 #include <utils/xml/SUMOXMLDefinitions.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/geom/GeomConvHelper.h>
 #include <foreign/eulerspiral/odrSpiral.h>
 #include <utils/options/OptionsCont.h>
