@@ -30,7 +30,7 @@ import copy
 import itertools
 import io
 
-from collections import defaultdict
+from collections import defaultdict, namedtuple
 import sort_routes
 
 if 'SUMO_HOME' in os.environ:
@@ -59,6 +59,9 @@ class Statistics:
 
     def total(self):
         return self.num_vehicles + self.num_persons + self.num_flows
+
+
+StopCut = namedtuple("StopCut", "edges start entry end net speedFactor stopPositions observed")
 
 
 def get_options(args=None):
@@ -139,7 +142,7 @@ def hasMinLength(fromIndex, toIndex, edges, orig_net, options):
 
 
 def _cutEdgeList(areaEdges, oldDepart, exitTimes, edges, orig_net, options, stats, disconnected_action,
-                 startIdx=None, endIdx=None, cutStarts=None):
+                 startIdx=None, endIdx=None, cutEntries=None):
     startIdx = 0 if startIdx is None else int(startIdx)
     endIdx = len(edges) - 1 if endIdx is None else int(endIdx)
     firstIndex = getFirstIndex(areaEdges, edges[startIdx:endIdx + 1])
@@ -170,7 +173,8 @@ def _cutEdgeList(areaEdges, oldDepart, exitTimes, edges, orig_net, options, stat
             stats.teleportFactorSum += teleportFactor
             # assume teleports were spread evenly across the vehicles route
             newDepart = parseTime(departTimes[int(fromIndex * teleportFactor)])
-        if (exitTimes is None) or (newDepart == -1):
+        observed = exitTimes is not None and newDepart != -1
+        if not observed:
             if orig_net is not None:
                 # extrapolate new departure using default speed
                 newDepart = parseTime(oldDepart)
@@ -184,17 +188,18 @@ def _cutEdgeList(areaEdges, oldDepart, exitTimes, edges, orig_net, options, stat
             else:
                 newDepart = parseTime(oldDepart)
         result.append((newDepart, edges[fromIndex:toIndex + 1]))
-        if cutStarts is not None:
-            cutStarts.append(fromIndex)
+        if cutEntries is not None:
+            cutEntries.append((fromIndex, observed))
         stats.num_returned += 1
     return result
 
 
-def cut_routes(aEdges, orig_net, options, busStopEdges=None, ptRoutes=None, oldPTRoutes=None, collectPT=False):
+def cut_routes(aEdges, orig_net, options, busStopEdges=None, ptRoutes=None, oldPTRoutes=None, collectPT=False,
+               stopPositions=None):
     areaEdges = set(aEdges)
     stats = Statistics()
     standaloneRoutes = {}  # routeID -> routeObject
-    standaloneRouteCuts = {}  # routeID -> (departure shift, edges before entry) or 'discard'
+    standaloneRouteCuts = {}  # routeID -> (departure shift, stop cut) or 'discard'
     vehicleTypes = {}
     if options.additional_input:
         for addFile in options.additional_input.split(","):
@@ -340,9 +345,8 @@ def cut_routes(aEdges, orig_net, options, busStopEdges=None, ptRoutes=None, oldP
                         continue
                     elif cachedCut is not None:
                         # route was already treated
-                        departShift, before = cachedCut
-                        retainedEdges = set(standaloneRoutes[moving.route].edges.split())
-                        until = cut_stops(moving, busStopEdges, retainedEdges, before=before)
+                        departShift, stopCut = cachedCut
+                        until = cut_stops(moving, busStopEdges, stopCut=stopCut)
                         newDepart = max(oldDepart + departShift, until)
                         if moving.name == 'vehicle':
                             moving.depart = "%.2f" % newDepart
@@ -363,10 +367,10 @@ def cut_routes(aEdges, orig_net, options, busStopEdges=None, ptRoutes=None, oldP
                 if collectPT and moving.line and moving.line not in oldPTRoutes:
                     oldPTRoutes[moving.line] = old_route.edges.split()
                 edges = old_route.edges.split()
-                cutStarts = []
+                cutEntries = []
                 routeParts = _cutEdgeList(areaEdges, oldDepart, old_route.exitTimes, edges, orig_net, options,
                                           stats, options.disconnected_action, moving.departEdge, moving.arrivalEdge,
-                                          cutStarts)
+                                          cutEntries)
                 if options.verbose and routeParts and old_route.exitTimes is None and orig_net is None:
                     print("Could not reconstruct new departure time for %s '%s'. Using old departure time." %
                           (moving.name, moving.id))
@@ -382,16 +386,18 @@ def cut_routes(aEdges, orig_net, options, busStopEdges=None, ptRoutes=None, oldP
                 for ix_part, (newDepart, remaining) in enumerate(routeParts or []):
                     part = copy.deepcopy(moving) if split else moving
                     partRoute = routeRef if routeRef else part.route[0]
-                    before = set(edges[startIndex:cutStarts[ix_part]])
-                    until = cut_stops(part, busStopEdges, remaining, before=before)
+                    entry, observed = cutEntries[ix_part]
+                    stopCut = StopCut(edges, startIndex, entry, entry + len(remaining), orig_net,
+                                      options.speed_factor, stopPositions, observed)
+                    until = cut_stops(part, busStopEdges, stopCut=stopCut)
                     # Inline-route stops use the vehicle's time base.
                     routeStopOffset = oldDepart if routeRef else 0
-                    departShift = cut_stops(partRoute, busStopEdges, remaining,
-                                            newDepart - routeStopOffset, options.defaultStopDuration,
-                                            bool(routeRef), before)
+                    departShift = cut_stops(partRoute, busStopEdges, departShift=newDepart - routeStopOffset,
+                                            defaultDuration=options.defaultStopDuration, isStandalone=bool(routeRef),
+                                            stopCut=stopCut)
                     newDepart = max(newDepart, routeStopOffset + departShift, until)
                     if routeRef:
-                        standaloneRouteCuts[moving.route] = departShift, before
+                        standaloneRouteCuts[moving.route] = departShift, stopCut
                         routeRef.edges = " ".join(remaining)
                         yield -1, routeRef
                     else:
@@ -432,35 +438,82 @@ def cut_routes(aEdges, orig_net, options, busStopEdges=None, ptRoutes=None, oldP
             print(count, edge)
 
 
-def cut_stops(vehicle, busStopEdges, remaining, departShift=0, defaultDuration=0, isStandalone=False, before=None):
+def _getStopPosition(stop, busStopID, edge, stopCut):
+    if stopCut.net is None or not stopCut.net.hasEdge(edge):
+        return None
+    length = stopCut.net.getEdge(edge).getLength()
+    endPos = stop.endPos
+    if busStopID is None:
+        endPos = stop.pos if stop.pos is not None else endPos
+    elif endPos is None and stopCut.stopPositions is not None:
+        endPos = stopCut.stopPositions.get(busStopID)
+    if endPos is None:
+        return length
+    position = float(endPos)
+    if position < 0:
+        position += length
+    return min(length, max(0, position))
+
+
+def _getStopTravelTime(stopCut, index, position):
+    if stopCut.observed or position is None:
+        return 0
+    time = 0
+    for edgeID in stopCut.edges[index:stopCut.entry]:
+        edge = stopCut.net.getEdge(edgeID)
+        time += (edge.getLength() - position) / (edge.getSpeed() * stopCut.speedFactor)
+        position = 0
+    return time
+
+
+def cut_stops(vehicle, busStopEdges, remaining=None, departShift=0, defaultDuration=0, isStandalone=False, stopCut=None):
     if vehicle.stop:
         skippedStopDuration = 0
         haveStop = False
+        stopIndex = stopCut.start if stopCut else 0
+        previousPosition = None
         for stop in list(vehicle.stop):
             until = None if stop.until is None else parseTime(stop.until)
-            if stop.busStop:
-                stopEdge = busStopEdges.get(stop.busStop) if busStopEdges else None
+            busStopID = stop.busStop or stop.trainStop
+            if busStopID:
+                stopEdge = busStopEdges.get(busStopID) if busStopEdges else None
                 if not busStopEdges:
-                    print("No bus stop locations parsed, skipping bus stop '%s'." % stop.busStop)
-                elif stop.busStop not in busStopEdges:
-                    print("Skipping bus stop '%s', which could not be located." % stop.busStop)
-                elif stopEdge in remaining:
-                    if departShift > 0 and until is not None and isStandalone:
-                        stop.until = max(0, until - departShift)
-                    haveStop = True
-                    continue
-                elif stop.duration is not None:
+                    print("No bus stop locations parsed, skipping bus stop '%s'." % busStopID)
+                elif stopEdge is None:
+                    print("Skipping bus stop '%s', which could not be located." % busStopID)
+            else:
+                stopEdge = stop.edge or (sumolib.net.lane2edge(stop.lane) if stop.lane else None)
+            if stopCut is None:
+                retained = stopEdge in remaining
+                upstream = not haveStop
+            else:
+                position = _getStopPosition(stop, busStopID, stopEdge, stopCut)
+                try:
+                    index = stopCut.edges.index(stopEdge, stopIndex, stopCut.end)
+                    # A stop behind the previous one on the same edge belongs to a later visit.
+                    if (index == stopIndex and position is not None and previousPosition is not None
+                            and position < previousPosition):
+                        index = stopCut.edges.index(stopEdge, index + 1, stopCut.end)
+                except ValueError:
+                    retained = upstream = False
+                else:
+                    stopIndex, previousPosition = index, position
+                    retained = index >= stopCut.entry
+                    upstream = not retained
+            if retained:
+                if busStopID and departShift > 0 and until is not None and isStandalone:
+                    stop.until = max(0, until - departShift)
+                haveStop = True
+                continue
+            if busStopID and busStopEdges and stopEdge is not None:
+                if stop.duration is not None:
                     skippedStopDuration += parseTime(stop.duration)
                 else:
                     skippedStopDuration += defaultDuration
-            else:
-                stopEdge = sumolib.net.lane2edge(stop.lane) if stop.lane else stop.edge
-                if stopEdge in remaining:
-                    haveStop = True
-                    continue
-            if until is not None and not haveStop and (before is None or stopEdge in before):
-                if departShift < until:
-                    departShift = until
+            if until is not None and upstream:
+                if stopCut is not None:
+                    until += _getStopTravelTime(stopCut, stopIndex, previousPosition)
+                departShift = max(departShift, until)
             vehicle.removeChild(stop)
     return departShift
 
@@ -543,6 +596,7 @@ def main(options):
     print("Valid area contains %s edges" % len(edges))
 
     busStopEdges = {}
+    stopPositions = {}
     if options.stops_output:
         busStops = io.open(options.stops_output, 'w', encoding="utf8")
         writeHeader(busStops, os.path.basename(__file__), 'additional', options=options)
@@ -554,8 +608,9 @@ def main(options):
         for addFile in options.additional_input.split(","):
             for busStop in parse(addFile, ('busStop', 'trainStop')):
                 num_busstops += 1
-                edge = busStop.lane[:-2]
+                edge = sumolib.net.lane2edge(busStop.lane)
                 busStopEdges[busStop.id] = edge
+                stopPositions[busStop.id] = busStop.endPos
                 if options.stops_output and edge in edges:
                     kept_busstops += 1
                     if busStop.access:
@@ -605,7 +660,7 @@ def main(options):
         ptExternalRoutes = {}
         with io.open(options.pt_output if options.pt_output else options.pt_input + ".cut", 'w', encoding="utf8") as f:
             writeHeader(f, os.path.basename(__file__), 'routes', options=options)
-            for _, v in cut_routes(edges, orig_net, options, busStopEdges, None, oldPTRoutes, True):
+            for _, v in cut_routes(edges, orig_net, options, busStopEdges, None, oldPTRoutes, True, stopPositions):
                 f.write(v.toXML(u'    '))
                 if v.name == "route":
                     ptExternalRoutes[v.id] = v.edges.split()
@@ -621,12 +676,14 @@ def main(options):
             # write output unsorted
             tmpname = options.output + ".unsorted"
             with io.open(tmpname, 'w', encoding="utf8") as f:
-                write_to_file(cut_routes(edges, orig_net, options, busStopEdges, ptRoutes, oldPTRoutes), f)
+                write_to_file(cut_routes(edges, orig_net, options, busStopEdges, ptRoutes, oldPTRoutes,
+                                         stopPositions=stopPositions), f)
             # sort out of memory
             sort_routes.main([tmpname, '--big', '--outfile', options.output] +
                              (['--verbose'] if options.verbose else []))
         else:
-            routes = list(cut_routes(edges, orig_net, options, busStopEdges, ptRoutes, oldPTRoutes))
+            routes = list(cut_routes(edges, orig_net, options, busStopEdges, ptRoutes, oldPTRoutes,
+                                     stopPositions=stopPositions))
             routes.sort(key=lambda v: v[0])
             with io.open(options.output, 'w', encoding="utf8") as f:
                 write_to_file(routes, f)
