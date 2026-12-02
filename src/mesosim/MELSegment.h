@@ -90,10 +90,12 @@ private:
     /// @brief the length of a segment filled with jammed (default) vehicles
     const double myJamLength;
 
-    /// @brief upstream arrival times of traveling gaps between cars (for each queue)
-    // @note: could be slightly faster as a double-index ring-buffer
-    typedef std::vector<SUMOTime> GapTimes;
-    std::vector<GapTimes> myGapTimes;
+    /// @brief Gap arrival times in the order vehicles leave the segment
+    struct GapTimes {
+        std::vector<SUMOTime> times;
+        std::vector<SUMOTime>::size_type firstActive = 0;
+    };
+    mutable std::vector<GapTimes> myGapTimes;
 
     /// @brief upstream arrival time of the latest gap left by a queued vehicle (for each queue, -1 if there is none)
     std::vector<SUMOTime> myJamGapTimes;
