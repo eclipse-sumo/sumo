@@ -4,6 +4,8 @@ chargingPower
 
 efficiency
 
+external_energy_model
+
 discharge
 
 session_ramps
