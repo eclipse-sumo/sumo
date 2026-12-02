@@ -1,34 +1,83 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<net version="1.20">
-    <edge id="e0" from="origin" to="grouped" priority="1">
-        <lane id="e0_0" index="0" speed="13.89" length="100.00" shape="0,0 100,0"/>
+
+<!-- generated on 2026-12-02T13:01:16.733771+00:00 by Eclipse SUMO netconvert v1.28.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="rail_controllers.nod.xml"/>
+        <edge-files value="rail_controllers.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="input_net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,100.00" convBoundary="0.00,0.00,500.00,200.00" origBoundary="0.00,-100.00,500.00,100.00" projParameter="!"/>
+
+    <edge id="e0" from="origin" to="grouped" priority="-1">
+        <lane id="e0_0" index="0" speed="13.89" length="100.00" shape="0.00,98.40 100.00,98.40"/>
     </edge>
-    <edge id="e1" from="grouped" to="road" priority="1">
-        <lane id="e1_0" index="0" speed="13.89" length="100.00" shape="100,0 200,0"/>
+    <edge id="e1" from="grouped" to="road" priority="-1">
+        <lane id="e1_0" index="0" speed="13.89" length="100.00" shape="100.00,98.40 200.00,98.40"/>
     </edge>
-    <edge id="e2" from="road" to="rail-crossing" priority="1">
-        <lane id="e2_0" index="0" speed="13.89" length="100.00" shape="200,0 300,0"/>
+    <edge id="e2" from="road" to="rail-crossing" priority="-1">
+        <lane id="e2_0" index="0" allow="rail" speed="13.89" length="100.00" shape="200.00,98.40 298.50,98.40"/>
     </edge>
-    <edge id="e3" from="rail-crossing" to="rail-signal" priority="1">
-        <lane id="e3_0" index="0" speed="13.89" length="100.00" shape="300,0 400,0"/>
+    <edge id="e3" from="rail-crossing" to="rail-signal" priority="-1">
+        <lane id="e3_0" index="0" allow="rail" speed="13.89" length="100.00" shape="304.70,98.40 400.00,98.40"/>
     </edge>
-    <edge id="e4" from="rail-signal" to="destination" priority="1">
-        <lane id="e4_0" index="0" speed="13.89" length="100.00" shape="400,0 500,0"/>
+    <edge id="e4" from="rail-signal" to="destination" priority="-1">
+        <lane id="e4_0" index="0" allow="rail" speed="13.89" length="100.00" shape="400.00,98.40 500.00,98.40"/>
     </edge>
-    <tlLogic id="road-group" type="static" programID="0" offset="0">
-        <phase duration="30" state="G"/>
-    </tlLogic>
+    <edge id="north-out" from="rail-crossing" to="north" priority="-1">
+        <lane id="north-out_0" index="0" allow="passenger" speed="13.89" length="100.00" shape="301.60,101.50 301.60,200.00"/>
+    </edge>
+    <edge id="south-in" from="south" to="rail-crossing" priority="-1">
+        <lane id="south-in_0" index="0" allow="passenger" speed="13.89" length="100.00" shape="301.60,0.00 301.60,95.30"/>
+    </edge>
+
     <tlLogic id="road" type="static" programID="0" offset="0">
-        <phase duration="30" state="G"/>
+        <phase duration="82" state="G"/>
+        <phase duration="3"  state="y"/>
+        <phase duration="5"  state="r"/>
     </tlLogic>
-    <junction id="origin" type="dead_end" x="0" y="0" incLanes="" intLanes=""/>
-    <junction id="grouped" type="traffic_light" x="100" y="0" incLanes="e0_0" intLanes=""/>
-    <junction id="road" type="traffic_light" x="200" y="0" incLanes="e1_0" intLanes=""/>
-    <junction id="rail-crossing" type="rail_crossing" x="300" y="0" incLanes="e2_0" intLanes=""/>
-    <junction id="rail-signal" type="rail_signal" x="400" y="0" incLanes="e3_0" intLanes=""/>
-    <junction id="destination" type="dead_end" x="500" y="0" incLanes="e4_0" intLanes=""/>
-    <connection from="e0" to="e1" fromLane="0" toLane="0" tl="road-group" linkIndex="0" dir="s" state="o"/>
-    <connection from="e1" to="e2" fromLane="0" toLane="0" tl="road" linkIndex="0" dir="s" state="o"/>
-    <connection from="e2" to="e3" fromLane="0" toLane="0" tl="rail-crossing" linkIndex="0" dir="s" state="o"/>
-    <connection from="e3" to="e4" fromLane="0" toLane="0" tl="rail-signal" linkIndex="0" dir="s" state="o"/>
+    <tlLogic id="road-group" type="static" programID="0" offset="0">
+        <phase duration="82" state="G"/>
+        <phase duration="3"  state="y"/>
+        <phase duration="5"  state="r"/>
+    </tlLogic>
+
+    <junction id="destination" type="dead_end" x="500.00" y="100.00" incLanes="e4_0" intLanes="" shape="500.00,96.80 500.00,100.00"/>
+    <junction id="grouped" type="traffic_light" x="100.00" y="100.00" incLanes="e0_0" intLanes="" shape="100.00,100.00 100.00,96.80 100.00,100.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="north" type="dead_end" x="300.00" y="200.00" incLanes="north-out_0" intLanes="" shape="303.20,200.00 300.00,200.00"/>
+    <junction id="origin" type="dead_end" x="0.00" y="100.00" incLanes="" intLanes="" shape="0.00,100.00 0.00,96.80"/>
+    <junction id="rail-crossing" type="rail_crossing" x="300.00" y="100.00" incLanes="south-in_0 e2_0" intLanes="" shape="300.00,101.50 303.20,101.50 303.37,100.67 303.58,100.38 303.87,100.17 304.24,100.04 304.70,100.00 304.70,96.80 303.87,96.63 303.58,96.43 303.37,96.13 303.24,95.76 303.20,95.30 300.00,95.30 299.83,96.13 299.62,96.43 299.33,96.63 298.96,96.76 298.50,96.80 298.50,100.00 299.33,100.17 299.62,100.38 299.83,100.67 299.96,101.04">
+        <request index="0" response="00" foes="10"/>
+        <request index="1" response="01" foes="01"/>
+    </junction>
+    <junction id="rail-signal" type="rail_signal" x="400.00" y="100.00" incLanes="e3_0" intLanes="" shape="400.00,100.00 400.00,96.80 400.00,100.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="road" type="traffic_light" x="200.00" y="100.00" incLanes="e1_0" intLanes="" shape="200.00,100.00 200.00,96.80 200.00,100.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="south" type="dead_end" x="300.00" y="0.00" incLanes="" intLanes="" shape="300.00,0.00 303.20,0.00"/>
+
+    <connection from="e0" to="e1" fromLane="0" toLane="0" tl="road-group" linkIndex="0" dir="s" state="O"/>
+    <connection from="e1" to="e2" fromLane="0" toLane="0" tl="road" linkIndex="0" dir="s" state="O"/>
+    <connection from="e2" to="e3" fromLane="0" toLane="0" tl="rail-crossing" linkIndex="-1" dir="s" state="M"/>
+    <connection from="e3" to="e4" fromLane="0" toLane="0" tl="rail-signal" linkIndex="0" dir="s" state="O"/>
+    <connection from="south-in" to="north-out" fromLane="0" toLane="0" tl="rail-crossing" linkIndex="0" dir="s" state="O"/>
+
 </net>

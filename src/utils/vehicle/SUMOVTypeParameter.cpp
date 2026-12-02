@@ -28,10 +28,11 @@
 #include <utils/common/StringTokenizer.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/FileHelpers.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/xml/SUMOXMLDefinitions.h>
 #include <utils/emissions/PollutantsInterface.h>
+#include <utils/sysframe/XMLHelpers.h>
 
 #define EMPREFIX std::string("HBEFA4/")
 #define TTT_UNSET SUMOTime_MIN
@@ -632,7 +633,7 @@ SUMOVTypeParameter::write(OutputDevice& dev) const {
         dev.closeTag();
     }
     // Write rest of parameters
-    writeParams(dev);
+    XMLHelpers::writeParams(dev, *this);
     // close tag
     dev.closeTag();
 }

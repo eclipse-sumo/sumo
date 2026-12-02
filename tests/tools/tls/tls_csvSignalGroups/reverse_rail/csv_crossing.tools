@@ -4,7 +4,7 @@ key;rail-crossing
 subkey;planned
 offset;0
 [links]
-SG0;e2;e3
+SG0;south-in;north-out
 [signal groups]
 id;on1;off1;on2;off2;transOn;transOff
 SG0;0;30;;;0;0

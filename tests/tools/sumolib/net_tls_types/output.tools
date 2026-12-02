@@ -1,8 +1,8 @@
 withPrograms=False
-Traffic lights road-group road
+Traffic lights road road-group
 Rail crossings rail-crossing
 Rail signals rail-signal
 withPrograms=True
-Traffic lights road-group road
+Traffic lights road road-group
 Rail crossings rail-crossing
 Rail signals rail-signal

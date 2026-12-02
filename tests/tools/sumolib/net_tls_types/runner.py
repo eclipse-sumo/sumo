@@ -32,4 +32,4 @@ for withPrograms in (False, True):
                                ("Rail signals", net.getRailSignals())):
         for controller in controllers:
             assert net.getTLS(controller.getID()) is controller
-        print(label, " ".join(controller.getID() for controller in controllers))
+        print(label, " ".join(sorted(controller.getID() for controller in controllers)))
