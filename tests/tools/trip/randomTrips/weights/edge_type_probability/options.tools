@@ -1,0 +1,1 @@
+-n net3.net.xml -e 4 --seed 42 --no-validate --length --weights-output-prefix weights --edge-type-file input_edge_types.txt --edge-type-probability-file data.txt

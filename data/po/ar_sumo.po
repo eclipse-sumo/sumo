@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sumo\n"
 "Report-Msgid-Bugs-To: sumo-dev@eclipse.org\n"
-"POT-Creation-Date: 2026-11-23 16:23+0100\n"
+"POT-Creation-Date: 2026-12-02 16:54+0100\n"
 "PO-Revision-Date: 2026-07-02 13:01+0000\n"
 "Last-Translator: aya-samy-aly <aya.aly@univ-cotedazur.fr>\n"
 "Language-Team: Arabic <https://hosted.weblate.org/projects/eclipse-sumo/"
@@ -734,7 +734,7 @@ msgid "Routing algorithm '%' does not support restriction-params"
 msgstr ""
 
 #: src/duarouter/duarouter_main.cpp:214
-#: src/microsim/devices/MSRoutingEngine.cpp:643
+#: src/microsim/devices/MSRoutingEngine.cpp:645
 msgid "Unknown routing algorithm '%'!"
 msgstr ""
 
@@ -742,7 +742,13 @@ msgstr ""
 msgid "No weight data was loaded for attribute '%'."
 msgstr ""
 
-#: src/duarouter/duarouter_main.cpp:275
+#: src/duarouter/duarouter_main.cpp:243
+msgid ""
+"Routing algorithm '%' does not support dynamic edge or lane closures. Use "
+"'dijkstra', 'astar' or 'CCH'."
+msgstr ""
+
+#: src/duarouter/duarouter_main.cpp:279
 msgid ""
 "Shortest path router and DUE computer for the microscopic, multi-modal "
 "traffic simulation SUMO."
@@ -954,7 +960,7 @@ msgid "Ignoring indexOffset % for vehicle '%' on laneIndex %."
 msgstr ""
 
 #: src/libsumo/Vehicle.cpp:1625 src/libsumo/Vehicle.cpp:2071
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:423
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:424
 msgid ""
 "Internal routes receive an ID starting with '!' and must not be referenced "
 "in other vehicle or flow definitions. Please remove all references to route "
@@ -1173,20 +1179,20 @@ msgstr ""
 msgid "Loading failed."
 msgstr ""
 
-#: src/mesosim/MELoop.cpp:135 src/microsim/MSVehicleTransfer.cpp:67
+#: src/mesosim/MELoop.cpp:140 src/microsim/MSVehicleTransfer.cpp:67
 #: src/microsim/MSVehicleTransfer.cpp:193
 msgid "Vehicle '%' teleports beyond arrival edge '%', time=%."
 msgstr ""
 
-#: src/mesosim/MELoop.cpp:181
+#: src/mesosim/MELoop.cpp:186
 msgid "Vehicle '%' ends teleporting on edge '%':%, time=%."
 msgstr ""
 
-#: src/mesosim/MELoop.cpp:267 src/mesosim/MELoop.cpp:298
+#: src/mesosim/MELoop.cpp:272 src/mesosim/MELoop.cpp:303
 msgid "Teleporting vehicle '%'; waited too long, from edge '%':%, time=%."
 msgstr ""
 
-#: src/mesosim/MELoop.cpp:288
+#: src/mesosim/MELoop.cpp:293
 msgid ""
 "Teleporting vehicle '%'; waited too long%, from edge '%':% to edge '%':%, "
 "time=%."
@@ -1215,32 +1221,32 @@ msgstr ""
 msgid "Route '%' in calibrator '%' does not contain edge '%'."
 msgstr ""
 
-#: src/mesosim/MEVehicle.cpp:256
+#: src/mesosim/MEVehicle.cpp:258
 msgid "Join stops are not available in meso yet (vehicle '%', segment '%')."
 msgstr ""
 
-#: src/mesosim/MEVehicle.cpp:289
+#: src/mesosim/MEVehicle.cpp:291
 msgid ""
 "Vehicle '%' has multiple stops on segment '%', time=% (stop-output will be "
 "merged)."
 msgstr ""
 
-#: src/mesosim/MEVehicle.cpp:428 src/microsim/MSVehicle.cpp:1761
+#: src/mesosim/MEVehicle.cpp:430 src/microsim/MSVehicle.cpp:1762
 msgid ""
 "Vehicle '%' ignores triggered stop on lane '%' due to capacity constraints."
 msgstr ""
 
-#: src/mesosim/MEVehicle.cpp:445 src/microsim/MSVehicle.cpp:1776
+#: src/mesosim/MEVehicle.cpp:447 src/microsim/MSVehicle.cpp:1777
 msgid ""
 "Vehicle '%' ignores container triggered stop on lane '%' due to capacity "
 "constraints."
 msgstr ""
 
-#: src/mesosim/MEVehicle.cpp:648
+#: src/mesosim/MEVehicle.cpp:650
 msgid "Error: Invalid vehicles in state (may be a micro state)!"
 msgstr ""
 
-#: src/mesosim/MEVehicle.cpp:701
+#: src/mesosim/MEVehicle.cpp:703
 msgid "Unknown segment '%:%' for vehicle '%' in loaded state."
 msgstr ""
 
@@ -2803,7 +2809,7 @@ msgid ""
 "length was specified."
 msgstr ""
 
-#: src/microsim/MSInsertionControl.cpp:300 src/router/RONet.cpp:527
+#: src/microsim/MSInsertionControl.cpp:301 src/router/RONet.cpp:527
 msgid "Another vehicle with the id '%' exists."
 msgstr ""
 
@@ -2947,7 +2953,7 @@ msgstr ""
 msgid "Method not supported"
 msgstr ""
 
-#: src/microsim/MSLink.cpp:260
+#: src/microsim/MSLink.cpp:263
 msgid "Internal lane '%' has % predecessors"
 msgstr ""
 
@@ -3009,18 +3015,18 @@ msgstr ""
 msgid "Unknown reason."
 msgstr ""
 
-#: src/microsim/MSNet.cpp:1679
+#: src/microsim/MSNet.cpp:1683
 msgid ""
 "TraCI and Triggers cannot use routing algorithm '%'. using 'astar' instead."
 msgstr ""
 
-#: src/microsim/MSNet.cpp:1849 src/netload/NLBuilder.cpp:472
-#: src/router/ROLoader.cpp:247 src/tools/emissionsDrivingCycle_main.cpp:223
+#: src/microsim/MSNet.cpp:1874 src/netload/NLBuilder.cpp:472
+#: src/router/ROLoader.cpp:247 src/tools/emissionsDrivingCycle_main.cpp:225
 #: src/tools/emissionsMap_main.cpp:84
 msgid "Loading of % failed."
 msgstr ""
 
-#: src/microsim/MSNet.cpp:1870
+#: src/microsim/MSNet.cpp:1895
 msgid "Loading state from '%' failed."
 msgstr ""
 
@@ -3042,242 +3048,250 @@ msgstr ""
 msgid "Taz usage was requested but no taz present in % '%'!"
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:320
+#: src/microsim/MSRouteHandler.cpp:340
 msgid "Vehicle type distribution '%' is empty."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:324 src/microsim/MSRouteHandler.cpp:1010
+#: src/microsim/MSRouteHandler.cpp:344 src/microsim/MSRouteHandler.cpp:1030
 msgid "Another vehicle type (or distribution) with the id '%' exists."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:345 src/router/RORouteHandler.cpp:360
+#: src/microsim/MSRouteHandler.cpp:365 src/router/RORouteHandler.cpp:363
 msgid "Ids of internal routes are ignored (vehicle '%')."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:364
+#: src/microsim/MSRouteHandler.cpp:384
 msgid "Invalid reference to route '%' in route %."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:376
+#: src/microsim/MSRouteHandler.cpp:396
 msgid "Attribute 'period' is deprecated for route. Use 'cycleTime' instead."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:380
+#: src/microsim/MSRouteHandler.cpp:400
 msgid "Invalid cost for route '%'."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:437
+#: src/microsim/MSRouteHandler.cpp:457
 msgid "Route '%' has no edges."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:456
+#: src/microsim/MSRouteHandler.cpp:476
 msgid " for vehicle '%' with vClass %."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:461
+#: src/microsim/MSRouteHandler.cpp:481
 msgid ""
 "Disconnected route '%' when repeating. Last edge '%' is not connected to "
 "first edge '%'%"
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:474 src/router/RORouteHandler.cpp:490
+#: src/microsim/MSRouteHandler.cpp:494 src/router/RORouteHandler.cpp:493
 msgid ""
 "Cannot repeat stops with 'until' in route % because no cycleTime is defined."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:483
+#: src/microsim/MSRouteHandler.cpp:503
 msgid ""
 "Cannot repeat stops with 'arrival' in route % because no cycleTime is "
 "defined."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:511
+#: src/microsim/MSRouteHandler.cpp:531
 msgid "A vehicle with id '%' already exists."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:514 src/microsim/MSRouteHandler.cpp:591
+#: src/microsim/MSRouteHandler.cpp:534 src/microsim/MSRouteHandler.cpp:611
 msgid "Another route (or distribution) with the id '%' exists."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:595
+#: src/microsim/MSRouteHandler.cpp:615
 msgid "Route distribution '%' is empty."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:639 src/router/RORouteHandler.cpp:647
+#: src/microsim/MSRouteHandler.cpp:659 src/router/RORouteHandler.cpp:650
 msgid ""
 "Vehicle type '%' with vClass=pedestrian should only be used for persons and "
 "not for vehicle '%'."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:648
+#: src/microsim/MSRouteHandler.cpp:668
 msgid ""
 "Ignoring child element 'route' for vehicle '%' because attribute 'route' is "
 "set."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:657
+#: src/microsim/MSRouteHandler.cpp:677
 msgid "Vehicle '%' has no route."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:694
+#: src/microsim/MSRouteHandler.cpp:714
 msgid "Vehicle '%' ignores unreachable arrivalPos %."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:814
+#: src/microsim/MSRouteHandler.cpp:834
 msgid ""
 "Could not merge vehicle stops for vehicle '%' into implicitly defined route "
 "'%'"
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:845
-#: src/microsim/transportables/MSTransportable.cpp:463
+#: src/microsim/MSRouteHandler.cpp:865
+#: src/microsim/transportables/MSTransportable.cpp:464
 msgid ""
 "Person '%' receives type '%' which implicitly uses unsuitable vClass '%'."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:989
+#: src/microsim/MSRouteHandler.cpp:1009
 msgid ""
 "There exists a person and a container with the same id '%'. Starting with "
 "SUMO 1.9.0 this is an error."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1101
+#: src/microsim/MSRouteHandler.cpp:1121
 msgid "Another flow with the id '%' exists."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1129
+#: src/microsim/MSRouteHandler.cpp:1149
 msgid "Cannot define % stage without %."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1186
+#: src/microsim/MSRouteHandler.cpp:1206
 msgid ""
 "Skipping % '%' with triggered departure because vehicle '%' was removed by "
 "scaling."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1264
+#: src/microsim/MSRouteHandler.cpp:1284
 msgid "The % '%' is not known%."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1268
+#: src/microsim/MSRouteHandler.cpp:1288
 msgid "Invalid stop definition%."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1325
+#: src/microsim/MSRouteHandler.cpp:1345
 msgid "The edge '%' for a stop is not known%."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1339
+#: src/microsim/MSRouteHandler.cpp:1359
 msgid "The lane '%' for a stop is not known%."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1371
+#: src/microsim/MSRouteHandler.cpp:1391
 msgid "Could not map stop position '%' to the network%."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1389
+#: src/microsim/MSRouteHandler.cpp:1409
 msgid ""
 "A stop must be placed on a busStop, a chargingStation, an "
 "overheadWireSegment, a containerStop, a parkingArea, an edge or a lane%."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1400
+#: src/microsim/MSRouteHandler.cpp:1420
 msgid "Deprecated attribute 'pos' in description of stop%."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1411
+#: src/microsim/MSRouteHandler.cpp:1431
 msgid "Invalid start or end position for stop on %'%."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1428
+#: src/microsim/MSRouteHandler.cpp:1448
 msgid "Disconnected plan for % '%' (%!=%)."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1439
+#: src/microsim/MSRouteHandler.cpp:1459
 msgid ""
 "Disconnected plan for % '%' (stop range %-% does not cover previous arrival "
 "position %)."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1475
+#: src/microsim/MSRouteHandler.cpp:1495
 msgid "Stop edge '%' missing in attribute 'via' for % '%'."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1496 src/router/RORouteHandler.cpp:1156
-#: src/router/RORouteHandler.cpp:1275
+#: src/microsim/MSRouteHandler.cpp:1516 src/router/RORouteHandler.cpp:1159
+#: src/router/RORouteHandler.cpp:1278
 msgid ""
 "The attribute departPos is no longer supported for walks, please use the "
 "person attribute, the arrivalPos of the previous step or explicit stops."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1522
+#: src/microsim/MSRouteHandler.cpp:1534
+msgid "Bus stop '%' is not connected to arrival edge '%' for %."
+msgstr ""
+
+#: src/microsim/MSRouteHandler.cpp:1539
+msgid "% Skipping this plan."
+msgstr ""
+
+#: src/microsim/MSRouteHandler.cpp:1551
 msgid "Ignoring arrivalPos for % because it is outside the given stop '%'."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1528 src/router/RORouteHandler.cpp:1177
+#: src/microsim/MSRouteHandler.cpp:1557 src/router/RORouteHandler.cpp:1180
 msgid "No destination edge for %."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1547 src/microsim/MSRouteHandler.cpp:1646
+#: src/microsim/MSRouteHandler.cpp:1576 src/microsim/MSRouteHandler.cpp:1678
 msgid "Cannot define person stage without person."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1563 src/router/RORouteHandler.cpp:1197
+#: src/microsim/MSRouteHandler.cpp:1592 src/router/RORouteHandler.cpp:1200
 msgid "Start edge not defined for person '%'."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1570
+#: src/microsim/MSRouteHandler.cpp:1599
 msgid "Person '%' jumps from edge '%' to personTrip origin edge '%'."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1581 src/microsim/MSRouteHandler.cpp:1655
-#: src/router/RORouteHandler.cpp:1208 src/router/RORouteHandler.cpp:1266
+#: src/microsim/MSRouteHandler.cpp:1610 src/microsim/MSRouteHandler.cpp:1687
+#: src/router/RORouteHandler.cpp:1211 src/router/RORouteHandler.cpp:1269
 msgid "Non-positive walking duration for '%'."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1613 src/microsim/MSRouteHandler.cpp:1661
-#: src/router/RORouteHandler.cpp:1270
+#: src/microsim/MSRouteHandler.cpp:1645 src/microsim/MSRouteHandler.cpp:1693
+#: src/router/RORouteHandler.cpp:1273
 msgid "Non-positive walking speed for '%'."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1686
+#: src/microsim/MSRouteHandler.cpp:1721
 msgid "No edges to walk for person '%'."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1735
+#: src/microsim/MSRouteHandler.cpp:1770
 msgid ""
 "Could not find departure lane for walk of person '%' when interpreting "
 "departPosLat"
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1769
+#: src/microsim/MSRouteHandler.cpp:1804
 msgid "The type '%' for % '%' is not known."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1792
+#: src/microsim/MSRouteHandler.cpp:1827
 msgid "Could not read tranship speed for container '%'."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1800
+#: src/microsim/MSRouteHandler.cpp:1835
 msgid "Non-positive tranship speed for container '%'."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1826
+#: src/microsim/MSRouteHandler.cpp:1861
 msgid "The start edge for container '%' is not known."
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1843
+#: src/microsim/MSRouteHandler.cpp:1878
 msgid ""
 "Inconsistent tranship for container '%', needs either: 'edges', 'to', "
 "'containerStop' (or any other stopping place)"
 msgstr ""
 
-#: src/microsim/MSRouteHandler.cpp:1850
+#: src/microsim/MSRouteHandler.cpp:1885
 msgid "No edges to tranship container '%'."
 msgstr ""
 
 #: src/microsim/MSStateHandler.cpp:79
-#: src/microsim/devices/MSDevice_FCDReplay.cpp:115
+#: src/microsim/devices/MSDevice_FCDReplay.cpp:116
 #: src/polyconvert/PCNetProjectionLoader.cpp:64
 #: src/utils/options/OptionsIO.cpp:165 src/utils/vehicle/SUMORouteLoader.cpp:37
 msgid "Can not read XML-file '%'."
@@ -3292,7 +3306,7 @@ msgid "State was written with sumo version % (present: %)!"
 msgstr ""
 
 #: src/microsim/MSStateHandler.cpp:258 src/microsim/MSStateHandler.cpp:359
-#: src/microsim/traffic_lights/MSRailSignalConstraint.cpp:154
+#: src/microsim/traffic_lights/MSRailSignalConstraint.cpp:156
 msgid "Unknown lane '%' in loaded state."
 msgstr ""
 
@@ -3322,75 +3336,75 @@ msgstr ""
 msgid "Could not load vehicle '%' from state"
 msgstr ""
 
-#: src/microsim/MSVehicle.cpp:329
+#: src/microsim/MSVehicle.cpp:330
 msgid "No gap control available for meso."
 msgstr ""
 
-#: src/microsim/MSVehicle.cpp:734
+#: src/microsim/MSVehicle.cpp:735
 msgid ""
 "Lane change model did not provide a reason for changing (state=%, time=%\n"
 msgstr ""
 
-#: src/microsim/MSVehicle.cpp:779
+#: src/microsim/MSVehicle.cpp:780
 msgid "should not happen"
 msgstr ""
 
-#: src/microsim/MSVehicle.cpp:980
+#: src/microsim/MSVehicle.cpp:981
 msgid ""
 "Vehicle '%' moved by TraCI from % to % (dist %) with implied speed of % "
 "(exceeding maximum speed %). time=%."
 msgstr ""
 
-#: src/microsim/MSVehicle.cpp:1793
+#: src/microsim/MSVehicle.cpp:1794
 msgid "Vehicle '%' aborts joining after extension of %s at time %."
 msgstr ""
 
-#: src/microsim/MSVehicle.cpp:1957
+#: src/microsim/MSVehicle.cpp:1958
 msgid "Vehicle '%' to split from vehicle '%' is not known. time=%."
 msgstr ""
 
-#: src/microsim/MSVehicle.cpp:2089 src/microsim/MSVehicle.cpp:2096
+#: src/microsim/MSVehicle.cpp:2090 src/microsim/MSVehicle.cpp:2097
 msgid ""
 "Cannot join vehicle '%' to vehicle '%' due to incompatible routes. time=%."
 msgstr ""
 
-#: src/microsim/MSVehicle.cpp:3013
+#: src/microsim/MSVehicle.cpp:3014
 msgid "Suspicious right_before_left junction '%'."
 msgstr ""
 
-#: src/microsim/MSVehicle.cpp:4790
+#: src/microsim/MSVehicle.cpp:4791
 msgid " for unknown reasons"
 msgstr ""
 
-#: src/microsim/MSVehicle.cpp:4792
+#: src/microsim/MSVehicle.cpp:4793
 msgid ""
 "Vehicle '%' performs emergency stop at the end of lane '%'% (decel=%, "
 "offset=%), time=%."
 msgstr ""
 
-#: src/microsim/MSVehicle.cpp:4875
+#: src/microsim/MSVehicle.cpp:4876
 msgid "Unexpected end of opposite lane for vehicle '%' at lane '%', time=%."
 msgstr ""
 
-#: src/microsim/MSVehicle.cpp:4998
+#: src/microsim/MSVehicle.cpp:4999
 msgid ""
 "Vehicle '%' performs emergency braking on lane '%' with decel=%, wished=%, "
 "severity=%, time=%."
 msgstr ""
 
-#: src/microsim/MSVehicle.cpp:5856 src/microsim/MSVehicle.cpp:5949
+#: src/microsim/MSVehicle.cpp:5857 src/microsim/MSVehicle.cpp:5950
 msgid "Vehicle '%' skips stop on lane '%' time=%."
 msgstr ""
 
-#: src/microsim/MSVehicle.cpp:5943
+#: src/microsim/MSVehicle.cpp:5944
 msgid "Vehicle '%' aborts stop."
 msgstr ""
 
-#: src/microsim/MSVehicle.cpp:7914
+#: src/microsim/MSVehicle.cpp:7915
 msgid "Error: Invalid vehicles in state (may be a meso state)!"
 msgstr ""
 
-#: src/microsim/MSVehicle.cpp:7974
+#: src/microsim/MSVehicle.cpp:7975
 msgid "Action steps are out of sync for loaded vehicle '%'."
 msgstr ""
 
@@ -3511,45 +3525,45 @@ msgstr ""
 msgid "Unknown train type: %. Exiting!"
 msgstr ""
 
-#: src/microsim/cfmodels/MSCFModel_Rail.cpp:197
+#: src/microsim/cfmodels/MSCFModel_Rail.cpp:198
 msgid "Undefined maxPower for vType '%'."
 msgstr ""
 
-#: src/microsim/cfmodels/MSCFModel_Rail.cpp:199
+#: src/microsim/cfmodels/MSCFModel_Rail.cpp:200
 msgid "Undefined maxTraction for vType '%'."
 msgstr ""
 
-#: src/microsim/cfmodels/MSCFModel_Rail.cpp:202
+#: src/microsim/cfmodels/MSCFModel_Rail.cpp:203
 msgid ""
 "Ignoring tractionTable because maxPower and maxTraction are set for vType "
 "'%'."
 msgstr ""
 
-#: src/microsim/cfmodels/MSCFModel_Rail.cpp:211
+#: src/microsim/cfmodels/MSCFModel_Rail.cpp:212
 msgid ""
 "Some undefined resistance coefficients for vType '%' (requires "
 "resCoef_constant, resCoef_linear and resCoef_quadratic)"
 msgstr ""
 
-#: src/microsim/cfmodels/MSCFModel_Rail.cpp:214
+#: src/microsim/cfmodels/MSCFModel_Rail.cpp:215
 msgid ""
 "Ignoring resistanceTable because resistance coefficients are set for vType "
 "'%'."
 msgstr ""
 
-#: src/microsim/cfmodels/MSCFModel_Rail.cpp:218
+#: src/microsim/cfmodels/MSCFModel_Rail.cpp:219
 msgid ""
 "Either tractionTable or maxPower must be defined for vType '%' with Rail "
 "model type '%'."
 msgstr ""
 
-#: src/microsim/cfmodels/MSCFModel_Rail.cpp:221
+#: src/microsim/cfmodels/MSCFModel_Rail.cpp:222
 msgid ""
 "Either resistanceTable or resCoef_constant must be defined for vType '%' "
 "with Rail model type '%'."
 msgstr ""
 
-#: src/microsim/cfmodels/MSCFModel_Rail.cpp:412
+#: src/microsim/cfmodels/MSCFModel_Rail.cpp:416
 msgid ""
 "Anything else than semi implicit euler update is not yet implemented. "
 "Exiting!"
@@ -3567,26 +3581,26 @@ msgstr ""
 msgid "Device '%' cannot save state"
 msgstr ""
 
-#: src/microsim/devices/MSDevice_BTreceiver.cpp:65
+#: src/microsim/devices/MSDevice_BTreceiver.cpp:67
 msgid "The range of the bt receiver"
 msgstr ""
 
-#: src/microsim/devices/MSDevice_BTreceiver.cpp:68
+#: src/microsim/devices/MSDevice_BTreceiver.cpp:70
 msgid "Whether all recognition point shall be written"
 msgstr ""
 
-#: src/microsim/devices/MSDevice_BTreceiver.cpp:71
+#: src/microsim/devices/MSDevice_BTreceiver.cpp:73
 msgid "The offtime used for calculating detection probability (in seconds)"
 msgstr ""
 
-#: src/microsim/devices/MSDevice_BTreceiver.cpp:295
+#: src/microsim/devices/MSDevice_BTreceiver.cpp:300
 msgid ""
 "The vehicle '%' cannot be in the range of vehicle '%', leave, and enter it "
 "in one step."
 msgstr ""
 
-#: src/microsim/devices/MSDevice_BTreceiver.cpp:420
-#: src/microsim/devices/MSDevice_BTreceiver.cpp:435
+#: src/microsim/devices/MSDevice_BTreceiver.cpp:425
+#: src/microsim/devices/MSDevice_BTreceiver.cpp:440
 msgid ""
 "btreceiver: Can not update position of vehicle '%' which is not on the road."
 msgstr ""
@@ -3798,35 +3812,35 @@ msgid ""
 "'lane', 'speed', 'position', 'angle', 'type')"
 msgstr ""
 
-#: src/microsim/devices/MSDevice_FCDReplay.cpp:265
+#: src/microsim/devices/MSDevice_FCDReplay.cpp:278
 msgid "Unknown edge '%' in fcd replay file for person '%'."
 msgstr ""
 
-#: src/microsim/devices/MSDevice_FCDReplay.cpp:265
+#: src/microsim/devices/MSDevice_FCDReplay.cpp:278
 msgid "Unknown lane '%' in fcd replay file for vehicle '%'."
 msgstr ""
 
-#: src/microsim/devices/MSDevice_FCDReplay.cpp:401
+#: src/microsim/devices/MSDevice_FCDReplay.cpp:414
 msgid "Unknown vType '%'."
 msgstr ""
 
-#: src/microsim/devices/MSDevice_FCDReplay.cpp:405
+#: src/microsim/devices/MSDevice_FCDReplay.cpp:418
 msgid "No edge in fcd replay file for person '%' at time %."
 msgstr ""
 
-#: src/microsim/devices/MSDevice_FCDReplay.cpp:407
+#: src/microsim/devices/MSDevice_FCDReplay.cpp:420
 msgid "No lane in fcd replay file for vehicle '%' at time %."
 msgstr ""
 
-#: src/microsim/devices/MSDevice_FCDReplay.cpp:419
+#: src/microsim/devices/MSDevice_FCDReplay.cpp:432
 msgid "Duplicate person '%'."
 msgstr ""
 
-#: src/microsim/devices/MSDevice_FCDReplay.cpp:432
+#: src/microsim/devices/MSDevice_FCDReplay.cpp:445
 msgid "Could not add route '%'."
 msgstr ""
 
-#: src/microsim/devices/MSDevice_FCDReplay.cpp:441
+#: src/microsim/devices/MSDevice_FCDReplay.cpp:454
 msgid "Duplicate vehicle '%'."
 msgstr ""
 
@@ -4627,17 +4641,17 @@ msgstr ""
 msgid "Vehicle type '%' in parameter '%' of vehicle '%' is not known."
 msgstr ""
 
-#: src/microsim/devices/MSDispatch.cpp:133
+#: src/microsim/devices/MSDispatch.cpp:134
 msgid ""
 "Mixing reservations of persons and containers with the same group is not "
 "supported for % and %"
 msgstr ""
 
-#: src/microsim/devices/MSDispatch.cpp:321
+#: src/microsim/devices/MSDispatch.cpp:322
 msgid "Inconsistent group reservations."
 msgstr ""
 
-#: src/microsim/devices/MSDispatch.cpp:325
+#: src/microsim/devices/MSDispatch.cpp:326
 msgid "Inconsistent group reservations (2)."
 msgstr ""
 
@@ -4658,15 +4672,15 @@ msgstr ""
 msgid "Could not determine taxi stand for vehicle '%' at time=%"
 msgstr ""
 
-#: src/microsim/devices/MSRoutingEngine.cpp:117
+#: src/microsim/devices/MSRoutingEngine.cpp:119
 msgid "Rerouting is useless if the edge weights do not get updated!"
 msgstr ""
 
-#: src/microsim/devices/MSRoutingEngine.cpp:150
+#: src/microsim/devices/MSRoutingEngine.cpp:152
 msgid "weights.priority-factor cannot be negative."
 msgstr ""
 
-#: src/microsim/devices/MSRoutingEngine.cpp:160
+#: src/microsim/devices/MSRoutingEngine.cpp:162
 msgid ""
 "Option weights.priority-factor does not take effect because all edges have "
 "the same priority"
@@ -4879,7 +4893,7 @@ msgstr ""
 msgid "Rail signal at junction '%' does not control any links"
 msgstr ""
 
-#: src/microsim/traffic_lights/MSRailSignalConstraint.cpp:157
+#: src/microsim/traffic_lights/MSRailSignalConstraint.cpp:159
 msgid "Unknown tracker lane '%' in loaded state."
 msgstr ""
 
@@ -4943,31 +4957,31 @@ msgid ""
 " The program is not known."
 msgstr ""
 
-#: src/microsim/traffic_lights/MSTLLogicControl.cpp:503
+#: src/microsim/traffic_lights/MSTLLogicControl.cpp:508
 msgid ""
 "The computed factor sum in WAUT '%' at time '%' equals zero;\n"
 " assuming an error in WAUT definition."
 msgstr ""
 
-#: src/microsim/traffic_lights/MSTLLogicControl.cpp:658
+#: src/microsim/traffic_lights/MSTLLogicControl.cpp:663
 msgid "Could not switch tls '%' to program '%': No such tls exists."
 msgstr ""
 
-#: src/microsim/traffic_lights/MSTLLogicControl.cpp:670
+#: src/microsim/traffic_lights/MSTLLogicControl.cpp:675
 msgid "Waut '%' was already defined."
 msgstr ""
 
-#: src/microsim/traffic_lights/MSTLLogicControl.cpp:687
-#: src/microsim/traffic_lights/MSTLLogicControl.cpp:709
-#: src/microsim/traffic_lights/MSTLLogicControl.cpp:744
+#: src/microsim/traffic_lights/MSTLLogicControl.cpp:692
+#: src/microsim/traffic_lights/MSTLLogicControl.cpp:714
+#: src/microsim/traffic_lights/MSTLLogicControl.cpp:749
 msgid "Waut '%' was not yet defined."
 msgstr ""
 
-#: src/microsim/traffic_lights/MSTLLogicControl.cpp:714
+#: src/microsim/traffic_lights/MSTLLogicControl.cpp:719
 msgid "TLS '%' to switch in WAUT '%' was not yet defined."
 msgstr ""
 
-#: src/microsim/traffic_lights/MSTLLogicControl.cpp:875
+#: src/microsim/traffic_lights/MSTLLogicControl.cpp:880
 msgid "Unknown WAUT '%' in loaded state."
 msgstr ""
 
@@ -5072,229 +5086,233 @@ msgstr ""
 msgid "moveToXY is ignored by the current movement model"
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:102
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:103
 msgid ""
 "No boost process support, you will need to start the JuPedSim server "
 "manually using %."
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:108
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:109
 msgid "Connected to JuPedSim gRPC server on '%'."
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:111
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:112
 msgid ""
 "Could not connect to JuPedSim gRPC server on '%' (will retry on demand)."
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:193
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:168
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:194
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:169
 msgid "Error while adding person '%' as JuPedSim agent: %"
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:229
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:230
 msgid "Error while adding waypoint for person '%': "
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:244
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:244
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:245
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:245
 #: src/microsim/transportables/MSPModel_Striping.cpp:175
 msgid "Person '%' could not find sidewalk on edge '%', time=%."
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:258
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:258
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:259
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:259
 msgid "FromTaz '%' for person '%' has no shape information."
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:323
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:323
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:324
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:324
 msgid "No waiting set for crossing at %."
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:362
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:363
 msgid "Error while adding journey for agent '%': "
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:394
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:395
 msgid "Error while switching journey for agent '%': "
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:422
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:423
 msgid "JuPedSim gRPC Iterate failed: "
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:432
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:433
 msgid "JuPedSim gRPC GetCorePropertiesOfAllAgents failed: "
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:465
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:466
 msgid "JuPedSim gRPC unknown agent: %"
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:513
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:514
 msgid "Error while setting desired speed for %: "
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:542
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:543
 msgid "Error while setting waiting status for %:"
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:573
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:574
 msgid "Error while retrieving agents in area: "
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:594
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:597
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:595
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:598
 msgid "Person '%' in vanishing area '%' was removed from the simulation."
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:614
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:615
 msgid "Error while setting desired speed for area: "
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:674
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:704
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:675
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:705
 msgid "Error while generating geometry for carriages."
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:685
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:1175
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:715
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:1202
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:686
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:1206
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:716
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:1203
 #, c-format
 msgid ""
 "While generating geometry % connected components were detected, %% of total "
 "pedestrian area is covered by the largest."
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:694
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:695
 msgid "While switching to train geometry: "
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:706
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:707
 msgid "While switching to default geometry: "
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:725
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:726
 msgid "Error while removing agent: "
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:752
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:778
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:753
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:779
 msgid "Polygon '%' at junction '%' will be skipped as it is just a point."
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:771
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:797
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:772
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:798
 msgid ""
 "Polygon '%' at junction '%' had some equal consecutive points removed: %"
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:780
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:806
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:781
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:807
 msgid "Polygon '%' at junction '%' has been dilated as it is just a segment."
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:782
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:808
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:783
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:809
 msgid "Polygon '%' has been dilated as it is just a segment."
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:790
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:816
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:791
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:817
 msgid ""
 "Polygon '%' at junction '%' has been replaced by its convex hull as it is "
 "not simple."
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:795
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:821
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:796
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:822
 msgid "Polygon '%' at junction '%' will be skipped as it is not simple."
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:917
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:943
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:816
+msgid "Simplification step failed."
+msgstr ""
+
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:946
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:944
 msgid ""
 "Union of walkable areas minus union of obstacles is not a simple polygon."
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:1053
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:1084
 msgid "JuPedSim gRPC CreateGeometry failed: %"
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:1148
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:1179
 msgid "Error while adding waiting set for % on '%':"
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:1158
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:1189
 msgid "Error while setting waiting status for % on '%':"
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:1195
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:1223
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:1226
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:1224
 msgid ""
 "Adapting geometry repulsion default values for jupedsim timestep of 0.02."
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim.cpp:1227
+#: src/microsim/transportables/MSPModel_JuPedSim.cpp:1265
 msgid "JuPedSim gRPC CreateSimulation failed: %"
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:82
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:83
 msgid "Unknown JuPedSim model '%'."
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:182
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:183
 msgid "Error while creating fixed transition for person '%': %"
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:188
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:189
 msgid "Error while setting transition for person '%': %"
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:207
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:208
 msgid "Error while adding waypoint for person '%': %"
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:363
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:364
 msgid "Error while adding a journey for person '%': %"
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:397
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:398
 msgid "Error while switching to a new journey for person '%': %"
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:429
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:430
 msgid "Error during iteration %: %"
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:724
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:725
 msgid "While switching to train geometry: %"
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:737
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:738
 msgid "While switching to default geometry: %"
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:1079
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:1080
 msgid "Error while generating geometry: %"
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:1173
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:1174
 msgid "Error while adding waiting set for % on '%': %"
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:1269
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:1273
 msgid "Error creating the pedestrian model: %"
 msgstr ""
 
-#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:1275
+#: src/microsim/transportables/MSPModel_JuPedSim_legacy.cpp:1279
 msgid "Error creating the simulation: %"
 msgstr ""
 
 #: src/microsim/transportables/MSPModel_Striping.cpp:124
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:924
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:925
 msgid ""
 "Pedestrian vType '%' width % is larger than pedestrian.striping.stripe-width "
 "and this may cause collisions with vehicles."
@@ -5350,21 +5368,21 @@ msgstr ""
 msgid "Adjusting departLane for cloned walk with routeDistribution '%'"
 msgstr ""
 
-#: src/microsim/transportables/MSStageWalking.cpp:265
+#: src/microsim/transportables/MSStageWalking.cpp:278
 msgid ""
 "The pedestrian model uses infrastructure which is not in the network, "
 "timeLoss and routeLength may be invalid."
 msgstr ""
 
-#: src/microsim/transportables/MSTransportable.cpp:160
+#: src/microsim/transportables/MSTransportable.cpp:161
 msgid "Changing a transportable ID is not permitted"
 msgstr ""
 
-#: src/microsim/transportables/MSTransportable.cpp:315
+#: src/microsim/transportables/MSTransportable.cpp:316
 msgid "Teleporting % '%'; waited too long, from edge '%', time=%."
 msgstr ""
 
-#: src/microsim/transportables/MSTransportable.cpp:542
+#: src/microsim/transportables/MSTransportable.cpp:543
 msgid "parkingAreaReroute not supported for containers"
 msgstr ""
 
@@ -5611,7 +5629,7 @@ msgid "Converting invalid rail_crossing to traffic_light at junction '%'."
 msgstr ""
 
 #: src/netbuild/NBAlgorithms.cpp:378 src/netbuild/NBNodeCont.cpp:1874
-#: src/netimport/NIImporter_OpenStreetMap.cpp:462
+#: src/netimport/NIImporter_OpenStreetMap.cpp:465
 #: src/netimport/NIXMLNodesHandler.cpp:364
 msgid "Could not allocate tls '%'."
 msgstr ""
@@ -5752,204 +5770,204 @@ msgstr ""
 msgid "For edge '%': could not compute shape."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:440 src/netbuild/NBEdge.cpp:468
+#: src/netbuild/NBEdge.cpp:441 src/netbuild/NBEdge.cpp:469
 msgid "At least one of edge's '%' nodes is not known."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:465
+#: src/netbuild/NBEdge.cpp:466
 msgid "Edge '%' needs at least one lane."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:471
+#: src/netbuild/NBEdge.cpp:472
 msgid "Invalid edge id '%'."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:501 src/netbuild/NBEdge.cpp:670
+#: src/netbuild/NBEdge.cpp:502 src/netbuild/NBEdge.cpp:671
 msgid "Edge's '%' from- and to-node are at the same position."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:1077
+#: src/netbuild/NBEdge.cpp:1078
 msgid "Removing sharp angle of % degrees at edge '%', segment %."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:1086
+#: src/netbuild/NBEdge.cpp:1087
 msgid "Found angle of % degrees at edge '%', segment %."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:1099
+#: src/netbuild/NBEdge.cpp:1100
 msgid "Removing sharp turn with radius % at the % of edge '%'."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:1100 src/netbuild/NBEdge.cpp:1109
+#: src/netbuild/NBEdge.cpp:1101 src/netbuild/NBEdge.cpp:1110
 msgid "start"
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:1100 src/netbuild/NBEdge.cpp:1109
+#: src/netbuild/NBEdge.cpp:1101 src/netbuild/NBEdge.cpp:1110
 msgid "end"
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:1108
+#: src/netbuild/NBEdge.cpp:1109
 msgid "Found sharp turn with radius % at the % of edge '%'."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:1247
+#: src/netbuild/NBEdge.cpp:1248
 msgid "Could not set connection from '%' to '%'."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:1768
+#: src/netbuild/NBEdge.cpp:1769
 msgid "Connection '%_%->%_%' is only %m short."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:1871
+#: src/netbuild/NBEdge.cpp:1872
 msgid ""
 "Intersecting left turns at junction '%' from lane '%' and lane '%' (increase "
 "junction radius to avoid this)."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:1976
+#: src/netbuild/NBEdge.cpp:1977
 msgid ""
 "Speed of % connection '%' reduced by % due to turning radius of % (length=%, "
 "angle=%)."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:2319
+#: src/netbuild/NBEdge.cpp:2320
 msgid "In lane '%': lane shape could not be determined (%)."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:2332
+#: src/netbuild/NBEdge.cpp:2333
 msgid "In lane '%': Could not build shape (%)."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:2772
+#: src/netbuild/NBEdge.cpp:2773
 msgid ""
 "Cannot apply turn sign information for edge '%' because there are % signed "
 "directions but only % targets"
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:2813
+#: src/netbuild/NBEdge.cpp:2814
 msgid ""
 "Cannot apply turn sign information for edge '%' because there are % signed "
 "directions and % targets (after target pruning)"
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:2830
+#: src/netbuild/NBEdge.cpp:2831
 msgid ""
 "Cannot apply turn sign information for edge '%' because the target edge '%' "
 "has no suitable lanes"
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:2836
+#: src/netbuild/NBEdge.cpp:2837
 msgid ""
 "Cannot apply turn sign information for edge '%' because there are % signed "
 "connections with directions '%' but target edge '%' has only % suitable lanes"
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:2863
+#: src/netbuild/NBEdge.cpp:2864
 msgid ""
 "Cannot apply turn sign information for edge '%' because not enough target "
 "lanes could be determined for direction '%'"
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:3126
+#: src/netbuild/NBEdge.cpp:3127
 msgid "Edge '%' is not connected to outgoing edges at junction '%'."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:3140
+#: src/netbuild/NBEdge.cpp:3141
 msgid "Lane '%' is not connected from any incoming edge at junction '%'."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:3157
+#: src/netbuild/NBEdge.cpp:3158
 msgid "Ignoring changeLeft prohibition for '%' to avoid dead-end"
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:3160
+#: src/netbuild/NBEdge.cpp:3161
 msgid "Ignoring changeRight prohibition for '%' to avoid dead-end"
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:3213
+#: src/netbuild/NBEdge.cpp:3214
 msgid "Moving opposite lane '%' from invalid lane '%' to lane index %."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:3215
+#: src/netbuild/NBEdge.cpp:3216
 msgid "Removing opposite lane '%' for invalid lane '%'."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:3224
+#: src/netbuild/NBEdge.cpp:3225
 msgid "Removing unknown opposite lane '%' for edge '%'."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:3228
+#: src/netbuild/NBEdge.cpp:3229
 msgid "Opposite lane '%' does not reverse-connect the same nodes as edge '%'!"
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:3233 src/netbuild/NBEdge.cpp:3245
+#: src/netbuild/NBEdge.cpp:3234 src/netbuild/NBEdge.cpp:3246
 msgid "Adapting invalid opposite lane '%' for edge '%' to '%'."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:3239
+#: src/netbuild/NBEdge.cpp:3240
 msgid "Adapting missing opposite lane '%' for edge '%'."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:3249
+#: src/netbuild/NBEdge.cpp:3250
 msgid "Opposite edge '%' does not reverse-connect the same nodes as edge '%'!"
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:3251
+#: src/netbuild/NBEdge.cpp:3252
 msgid "Adapting inconsistent opposite lanes for edges '%', '%' and '%'."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:3263
+#: src/netbuild/NBEdge.cpp:3264
 msgid "Averaging edge lengths for lane '%' (length %) and edge '%' (length %)."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:3287
+#: src/netbuild/NBEdge.cpp:3288
 msgid "Invalid endOffset % at lane '%' with length % (startOffset %)."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:3290
+#: src/netbuild/NBEdge.cpp:3291
 msgid ""
 "Negative allowed speed (%) on lane '%', use --speed.minimum to prevent this."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:3292
+#: src/netbuild/NBEdge.cpp:3293
 msgid "Lane '%' has a maximum allowed speed of 0."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:3922
+#: src/netbuild/NBEdge.cpp:3923
 msgid "The lane '%' on edge '%' already had a traffic light signal."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:3928
+#: src/netbuild/NBEdge.cpp:3929
 msgid "Could not set any signal of the tlLogic '%' (unknown group)."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:4436
+#: src/netbuild/NBEdge.cpp:4438
 msgid "Ignoring invalid stopOffset for edge '%' (negative offset)."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:4445
+#: src/netbuild/NBEdge.cpp:4447
 msgid "Ignoring invalid stopOffset for lane '%' (negative offset)."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:4451
+#: src/netbuild/NBEdge.cpp:4453
 msgid "Ignoring invalid stopOffset for lane '%' (invalid lane index)."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:4715
+#: src/netbuild/NBEdge.cpp:4717
 msgid "Edge % allows pedestrians on all lanes"
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:4773
+#: src/netbuild/NBEdge.cpp:4775
 #, c-format
 msgid "Edge '%' already has a dedicated lane for %s. Not adding another one."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:4813
+#: src/netbuild/NBEdge.cpp:4815
 #, c-format
 msgid "Edge '%' doesn't have a dedicated lane for %s. Cannot be restored."
 msgstr ""
 
-#: src/netbuild/NBEdge.cpp:4875
+#: src/netbuild/NBEdge.cpp:4877
 msgid "Could not avoid overlapping shape at node '%' for edge '%'."
 msgstr ""
 
@@ -5987,44 +6005,44 @@ msgstr ""
 msgid "Could not insert edge '%' after split of edge '%'."
 msgstr ""
 
-#: src/netbuild/NBEdgeCont.cpp:1433
+#: src/netbuild/NBEdgeCont.cpp:1483
 msgid "Replacing loaded roundabout '%' with '%'."
 msgstr ""
 
-#: src/netbuild/NBEdgeCont.cpp:1867
+#: src/netbuild/NBEdgeCont.cpp:1917
 msgid "Edge '%' overlaps with edge '%' by %."
 msgstr ""
 
-#: src/netbuild/NBEdgeCont.cpp:1883
+#: src/netbuild/NBEdgeCont.cpp:1933
 msgid "Edge '%' has a vertical jump of %m."
 msgstr ""
 
-#: src/netbuild/NBEdgeCont.cpp:1885
+#: src/netbuild/NBEdgeCont.cpp:1935
 msgid "Edge '%' has a grade of %%."
 msgstr ""
 
-#: src/netbuild/NBEdgeCont.cpp:1895
+#: src/netbuild/NBEdgeCont.cpp:1945
 msgid "Connection '%' has a vertical jump of %m."
 msgstr ""
 
-#: src/netbuild/NBEdgeCont.cpp:1897
+#: src/netbuild/NBEdgeCont.cpp:1947
 msgid "Connection '%' has a grade of %%."
 msgstr ""
 
-#: src/netbuild/NBEdgeCont.cpp:1937
+#: src/netbuild/NBEdgeCont.cpp:1987
 msgid "Not joining tram edge '%' with % lanes."
 msgstr ""
 
-#: src/netbuild/NBEdgeCont.cpp:2020
+#: src/netbuild/NBEdgeCont.cpp:2070
 msgid "Ambiguous tram edges '%' and '%' for lane '%'."
 msgstr ""
 
-#: src/netbuild/NBEdgeCont.cpp:2175 src/netimport/NIImporter_SUMO.cpp:146
+#: src/netbuild/NBEdgeCont.cpp:2225 src/netimport/NIImporter_SUMO.cpp:146
 #: src/netimport/NIXMLEdgesHandler.cpp:554
 msgid "Edge's '%' from-node '%' is not known."
 msgstr ""
 
-#: src/netbuild/NBEdgeCont.cpp:2179 src/netimport/NIImporter_SUMO.cpp:150
+#: src/netbuild/NBEdgeCont.cpp:2229 src/netimport/NIImporter_SUMO.cpp:150
 #: src/netimport/NIXMLEdgesHandler.cpp:566
 msgid "Edge's '%' to-node '%' is not known."
 msgstr ""
@@ -7101,7 +7119,7 @@ msgstr ""
 msgid "Could not patch tlLogic '%' for changed crossings"
 msgstr ""
 
-#: src/netbuild/NBLoadedSUMOTLDef.cpp:916
+#: src/netbuild/NBLoadedSUMOTLDef.cpp:917
 msgid "Unused state in tlLogic '%', program '%' at tl-index %"
 msgstr ""
 
@@ -7790,11 +7808,11 @@ msgstr ""
 msgid "Could not build program '%' for traffic light '%'"
 msgstr ""
 
-#: src/netbuild/NBTrafficLightLogicCont.cpp:395
+#: src/netbuild/NBTrafficLightLogicCont.cpp:394
 msgid "Guessing signalID for link index % at traffic light '%'."
 msgstr ""
 
-#: src/netbuild/NBTrafficLightLogicCont.cpp:502
+#: src/netbuild/NBTrafficLightLogicCont.cpp:501
 msgid ""
 "Was not able to apply the OpenDRIVE signal group information onto the signal "
 "program of traffic light % generated by SUMO."
@@ -7816,7 +7834,7 @@ msgid ""
 msgstr ""
 
 #: src/netconvert_main.cpp:124 src/polyconvert/polyconvert_main.cpp:291
-#: src/utils/geom/GeoConvHelper.cpp:97
+#: src/utils/sysframe/GeoConvHelper.cpp:97
 msgid "Could not build projection!"
 msgstr ""
 
@@ -8676,7 +8694,7 @@ msgstr ""
 #: src/netimport/NIImporter_DlrNavteq.cpp:420
 #: src/netimport/NIImporter_OpenDrive.cpp:581
 #: src/netimport/NIImporter_OpenDrive.cpp:639
-#: src/netimport/NIImporter_OpenStreetMap.cpp:989
+#: src/netimport/NIImporter_OpenStreetMap.cpp:1014
 msgid "Could not add edge '%'."
 msgstr ""
 
@@ -8973,257 +8991,263 @@ msgstr ""
 msgid "Double geometry information for road '%'"
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:168
+#: src/netimport/NIImporter_OpenStreetMap.cpp:171
 #: src/polyconvert/PCLoaderOSM.cpp:110
 msgid "Could not open osm-file '%'."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:180
+#: src/netimport/NIImporter_OpenStreetMap.cpp:183
 msgid "Found and substituted % osm nodes."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:204
+#: src/netimport/NIImporter_OpenStreetMap.cpp:207
 msgid "Removing duplicate edges"
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:219
+#: src/netimport/NIImporter_OpenStreetMap.cpp:222
 msgid "Removed % duplicate osm edges."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:255
+#: src/netimport/NIImporter_OpenStreetMap.cpp:258
 msgid "Discarding way '%' because it has only % node(s)"
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:283
+#: src/netimport/NIImporter_OpenStreetMap.cpp:286
 msgid ""
 "Skipped applying OSM placement on % edge(s): % due to non-explicit one-way "
 "and % due to opposite-direction auxiliary edges."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:433
+#: src/netimport/NIImporter_OpenStreetMap.cpp:436
 msgid "Could not insert junction '%'."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:506
+#: src/netimport/NIImporter_OpenStreetMap.cpp:509
 msgid ""
 "Discarding edge '%' which connects two identical nodes without geometry."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:672
+#: src/netimport/NIImporter_OpenStreetMap.cpp:678
 msgid "New value for oneway found: %"
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:706
+#: src/netimport/NIImporter_OpenStreetMap.cpp:692
 msgid "Skipping edge '%' because it has zero lanes."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:758
+#: src/netimport/NIImporter_OpenStreetMap.cpp:778
 msgid "Skipping edge '%' because it has speed %."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:851
+#: src/netimport/NIImporter_OpenStreetMap.cpp:871
 msgid "Ignoring placement for edge '%' because lane count is invalid."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:866
+#: src/netimport/NIImporter_OpenStreetMap.cpp:886
 msgid ""
 "Ignoring placement for edge '%' because lane index '%' is out of range [1, "
 "%]."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:895
+#: src/netimport/NIImporter_OpenStreetMap.cpp:915
 msgid ""
 "Ignoring placement for edge '%' because offset shape computation failed."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:971
+#: src/netimport/NIImporter_OpenStreetMap.cpp:996
 msgid ""
 "Forward lanes count for edge '%' ('%') is not matching the number of lanes "
 "defined in width:lanes:forward key ('%'). Using default width values."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:1029
+#: src/netimport/NIImporter_OpenStreetMap.cpp:1055
 msgid ""
 "Backward lanes count for edge '%' ('%') is not matching the number of lanes "
 "defined in width:lanes:backward key ('%'). Using default width values."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:1047
+#: src/netimport/NIImporter_OpenStreetMap.cpp:1073
 msgid "Could not add edge '-%'."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:1322
+#: src/netimport/NIImporter_OpenStreetMap.cpp:1348
 msgid ""
 "Discarding unknown compound '%' in type '%' (first occurrence for edge '%')."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:1328
+#: src/netimport/NIImporter_OpenStreetMap.cpp:1354
 msgid "Discarding unusable type '%' (first occurrence for edge '%')."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:1373
+#: src/netimport/NIImporter_OpenStreetMap.cpp:1399
 msgid "Discarding compound type '%' (first occurrence for edge '%')."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:1388
+#: src/netimport/NIImporter_OpenStreetMap.cpp:1414
 msgid "Adding new type '%' (first occurrence for edge '%')."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:1423
+#: src/netimport/NIImporter_OpenStreetMap.cpp:1449
 msgid "Ambiguous railway kilometrage direction for way '%' (assuming forward)"
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:1430
+#: src/netimport/NIImporter_OpenStreetMap.cpp:1456
 msgid "Inconsistent railway kilometrage direction for way '%': % (skipping)"
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:1475
+#: src/netimport/NIImporter_OpenStreetMap.cpp:1501
 msgid "Value of railway:position is not numeric ('%') in node '%'."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:1583
+#: src/netimport/NIImporter_OpenStreetMap.cpp:1617
 msgid ""
 "Ignoring turn sign information for % lanes on edge % with % driving lanes"
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:1658
+#: src/netimport/NIImporter_OpenStreetMap.cpp:1692
 msgid ""
 "Attribute 'id' in the definition of a node is not of type long long int."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:1664
+#: src/netimport/NIImporter_OpenStreetMap.cpp:1698
 msgid "Tag element on wrong XML hierarchy level."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:1729
+#: src/netimport/NIImporter_OpenStreetMap.cpp:1763
 msgid "Value of key '%' is invalid ('%') in node '%'."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:1734
+#: src/netimport/NIImporter_OpenStreetMap.cpp:1768
 msgid "Value of key '%' is not numeric ('%') in node '%'."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:1891
+#: src/netimport/NIImporter_OpenStreetMap.cpp:1926
 #: src/polyconvert/PCLoaderOSM.cpp:624
 msgid "The referenced geometry information (ref='%') is not known"
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2148
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2189
 msgid "Using default lane width for edge '%' as key '%' could not be parsed."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2151
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2192
 msgid "Using default lane width for edge '%' as value '%' could not be parsed."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2157
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2198
 msgid "Using default width for edge '%' as value '%' could not be parsed."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2180
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2237
 msgid "Ignoring unsupported placement value '%' for edge '%'."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2197
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2254
 msgid "Using minimum lane number from list (%) for edge '%'."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2199
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2203
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2214
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2226
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2252
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2262
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2256
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2260
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2269
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2278
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2326
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2336
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2600
 msgid "Value of key '%' is not numeric ('%') in edge '%'."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2259
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2333
 msgid "Ignoring track count % for edge '%'."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2488
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2581
 msgid "Unknown lane use specifier '%' ignored for way '%'"
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2598
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2691
+msgid ""
+"Lane count (%) does not match sum of directional lanes (%) for edge '%'."
+msgstr ""
+
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2806
 msgid "No node found for reference '%' in relation '%'."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2669
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2877
 msgid "Found unknown restriction type '%' in relation '%'"
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2707
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2915
 msgid "Invalid color value '%' in relation %"
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2725
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2933
 msgid "No way found for reference '%' in relation '%'"
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2737
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2945
 msgid "Ignoring restriction relation '%' with unknown type."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2741
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2949
 msgid "Ignoring restriction relation '%' with unknown from-way."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2745
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2953
 msgid "Ignoring restriction relation '%' with unknown to-way."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2749
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2957
 msgid "Ignoring restriction relation '%' with unknown via."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2753
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2961
 msgid "Ignoring restriction relation '%'."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2778
+#: src/netimport/NIImporter_OpenStreetMap.cpp:2986
 msgid ""
 "Platform '%' in relation: '%' is given as polygon, which currently is not "
 "supported."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2799
+#: src/netimport/NIImporter_OpenStreetMap.cpp:3007
 msgid ""
 "Referenced platform: '%' in relation: '%' is corrupt. Probably OSM file is "
 "incomplete."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2854
+#: src/netimport/NIImporter_OpenStreetMap.cpp:3062
 msgid ""
 "PT line '%' in relation % has a gap of % stops, only keeping first part."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2892
+#: src/netimport/NIImporter_OpenStreetMap.cpp:3100
 msgid ""
 "PT line in relation % with no stops ignored. Probably OSM file is incomplete."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2898
+#: src/netimport/NIImporter_OpenStreetMap.cpp:3106
 msgid "Ignoring duplicate PT line '%'."
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2913
+#: src/netimport/NIImporter_OpenStreetMap.cpp:3121
 msgid "Via-node '%' was not instantiated"
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2919
+#: src/netimport/NIImporter_OpenStreetMap.cpp:3127
 msgid "from-edge '%' of restriction relation could not be determined"
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2923
+#: src/netimport/NIImporter_OpenStreetMap.cpp:3131
 msgid "to-edge '%' of restriction relation could not be determined"
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2953
+#: src/netimport/NIImporter_OpenStreetMap.cpp:3161
 msgid "direction of restriction relation could not be determined%"
 msgstr ""
 
-#: src/netimport/NIImporter_OpenStreetMap.cpp:2974
+#: src/netimport/NIImporter_OpenStreetMap.cpp:3184
 msgid "Ambiguous way reference '%' in restriction relation"
 msgstr ""
 
@@ -9605,54 +9629,54 @@ msgstr ""
 msgid "Could not set loaded connection from lane '%' to lane '%'."
 msgstr ""
 
-#: src/netimport/NIXMLConnectionsHandler.cpp:312
+#: src/netimport/NIXMLConnectionsHandler.cpp:316
 msgid ""
 "Target edge '%' is not connected with '%'; the connection cannot be reset."
 msgstr ""
 
-#: src/netimport/NIXMLConnectionsHandler.cpp:326
+#: src/netimport/NIXMLConnectionsHandler.cpp:330
 msgid "Edge '%' has no connection to lane '%'; the connection cannot be reset."
 msgstr ""
 
-#: src/netimport/NIXMLConnectionsHandler.cpp:390
+#: src/netimport/NIXMLConnectionsHandler.cpp:394
 msgid "Node '%' in crossing is not known."
 msgstr ""
 
-#: src/netimport/NIXMLConnectionsHandler.cpp:399
+#: src/netimport/NIXMLConnectionsHandler.cpp:403
 msgid "No edges specified for crossing at node '%'."
 msgstr ""
 
-#: src/netimport/NIXMLConnectionsHandler.cpp:407
+#: src/netimport/NIXMLConnectionsHandler.cpp:411
 msgid "Edge '%' for crossing at node '%' is not known."
 msgstr ""
 
-#: src/netimport/NIXMLConnectionsHandler.cpp:415
-#: src/netimport/NIXMLConnectionsHandler.cpp:494
-#: src/netimport/NIXMLConnectionsHandler.cpp:499
+#: src/netimport/NIXMLConnectionsHandler.cpp:419
+#: src/netimport/NIXMLConnectionsHandler.cpp:498
+#: src/netimport/NIXMLConnectionsHandler.cpp:503
 msgid "Edge '%' does not touch node '%'."
 msgstr ""
 
-#: src/netimport/NIXMLConnectionsHandler.cpp:428
+#: src/netimport/NIXMLConnectionsHandler.cpp:432
 msgid "Crossing at controlled node '%' must be prioritized"
 msgstr ""
 
-#: src/netimport/NIXMLConnectionsHandler.cpp:433
+#: src/netimport/NIXMLConnectionsHandler.cpp:437
 msgid "Unable to project shape for crossing at node '%'."
 msgstr ""
 
-#: src/netimport/NIXMLConnectionsHandler.cpp:446
+#: src/netimport/NIXMLConnectionsHandler.cpp:450
 msgid "Crossing with edges '%' already exists at node '%'."
 msgstr ""
 
-#: src/netimport/NIXMLConnectionsHandler.cpp:479
+#: src/netimport/NIXMLConnectionsHandler.cpp:483
 msgid "No edges specified for walkingArea at node '%'."
 msgstr ""
 
-#: src/netimport/NIXMLConnectionsHandler.cpp:485
+#: src/netimport/NIXMLConnectionsHandler.cpp:489
 msgid "Edge '%' for walkingArea at node '%' is not known."
 msgstr ""
 
-#: src/netimport/NIXMLConnectionsHandler.cpp:511
+#: src/netimport/NIXMLConnectionsHandler.cpp:515
 msgid "Unable to project shape for walkingArea at node '%'."
 msgstr ""
 
@@ -9772,15 +9796,19 @@ msgstr ""
 msgid "Found route outside line definition"
 msgstr ""
 
-#: src/netimport/NIXMLPTHandler.cpp:332 src/netimport/NIXMLPTHandler.cpp:350
+#: src/netimport/NIXMLPTHandler.cpp:338
 msgid "Edge '%' in route of line '%' not found"
 msgstr ""
 
-#: src/netimport/NIXMLPTHandler.cpp:368
+#: src/netimport/NIXMLPTHandler.cpp:362
+msgid "Edge '%' in route '%' not found"
+msgstr ""
+
+#: src/netimport/NIXMLPTHandler.cpp:380
 msgid "Stop '%' within line '%' not found"
 msgstr ""
 
-#: src/netimport/NIXMLPTHandler.cpp:384
+#: src/netimport/NIXMLPTHandler.cpp:396
 msgid "Stop '%' within route '%' not found"
 msgstr ""
 
@@ -10482,21 +10510,21 @@ msgid ""
 "Uneven stop line at lane '%' (dist=%) cannot be represented in OpenDRIVE."
 msgstr ""
 
-#: src/netwrite/NWWriter_SUMO.cpp:240
+#: src/netwrite/NWWriter_SUMO.cpp:242
 msgid ""
 "Embedding TAZ-data inside the network is deprecated. Use option --taz-output "
 "instead"
 msgstr ""
 
-#: src/netwrite/NWWriter_SUMO.cpp:471
+#: src/netwrite/NWWriter_SUMO.cpp:473
 msgid "Could not find bidi-connection for edge '%'"
 msgstr ""
 
-#: src/netwrite/NWWriter_XML.cpp:107 src/utils/options/OptionsCont.cpp:716
+#: src/netwrite/NWWriter_XML.cpp:109 src/utils/options/OptionsCont.cpp:717
 msgid "Could not save configuration to '%'"
 msgstr ""
 
-#: src/netwrite/NWWriter_XML.cpp:121 src/polyconvert/PCPolyContainer.cpp:105
+#: src/netwrite/NWWriter_XML.cpp:123 src/polyconvert/PCPolyContainer.cpp:105
 msgid ""
 "Ignoring option \"proj.plain-geo\" because no geo-conversion has been defined"
 msgstr ""
@@ -11315,11 +11343,26 @@ msgstr ""
 msgid "Ignoring invalid access from non-pedestrian edge '%'."
 msgstr ""
 
-#: src/router/ROPerson.cpp:414
+#: src/router/ROPerson.cpp:415
 msgid "No route for trip in person '%'."
 msgstr ""
 
-#: src/router/ROPerson.cpp:469
+#: src/router/ROPerson.cpp:475
+msgid "Person '%' is not allowed to walk on edge '%'."
+msgstr ""
+
+#: src/router/ROPerson.cpp:504
+msgid ""
+"Invalid walk route for person '%' (edge '%' is not connected to edge '%')."
+msgstr ""
+
+#: src/router/ROPerson.cpp:533
+msgid ""
+"Bus stop '%' is not connected to arrival edge '%' for person '%' walking "
+"from edge '%'."
+msgstr ""
+
+#: src/router/ROPerson.cpp:546
 msgid "Person '%' has no valid route (traveltime % exceeds max-traveltime)."
 msgstr ""
 
@@ -11374,63 +11417,63 @@ msgstr ""
 msgid "Found % outside container element"
 msgstr ""
 
-#: src/router/RORouteHandler.cpp:382
+#: src/router/RORouteHandler.cpp:385
 msgid "No probability for route %, using default."
 msgstr ""
 
-#: src/router/RORouteHandler.cpp:536
+#: src/router/RORouteHandler.cpp:539
 msgid "Ids of internal route distributions are ignored (vehicle '%')."
 msgstr ""
 
-#: src/router/RORouteHandler.cpp:714
+#: src/router/RORouteHandler.cpp:717
 msgid "Discarding person '%' because her plan is empty"
 msgstr ""
 
-#: src/router/RORouteHandler.cpp:741
+#: src/router/RORouteHandler.cpp:744
 msgid "Discarding personFlow '%' because their plan is empty"
 msgstr ""
 
-#: src/router/RORouteHandler.cpp:751
+#: src/router/RORouteHandler.cpp:754
 msgid "probabilistic personFlow '%' must specify end time"
 msgstr ""
 
-#: src/router/RORouteHandler.cpp:826
+#: src/router/RORouteHandler.cpp:829
 msgid "Discarding container '%' because its plan is empty"
 msgstr ""
 
-#: src/router/RORouteHandler.cpp:843
+#: src/router/RORouteHandler.cpp:846
 msgid "Discarding containerFlow '%' because its plan is empty"
 msgstr ""
 
-#: src/router/RORouteHandler.cpp:917
+#: src/router/RORouteHandler.cpp:920
 msgid "The % '%' is not known%"
 msgstr ""
 
-#: src/router/RORouteHandler.cpp:1110
+#: src/router/RORouteHandler.cpp:1113
 msgid "Triggered departure for container '%' requires a unique lines value."
 msgstr ""
 
-#: src/router/RORouteHandler.cpp:1318
+#: src/router/RORouteHandler.cpp:1321
 msgid "Unknown vehicle type '%'."
 msgstr ""
 
-#: src/router/ROVehicle.cpp:75
+#: src/router/ROVehicle.cpp:76
 msgid "Stop edge '%' does not allow vehicle '%'."
 msgstr ""
 
-#: src/router/ROVehicle.cpp:96
+#: src/router/ROVehicle.cpp:97
 msgid "Jumps are not supported from internal stop edge '%'."
 msgstr ""
 
-#: src/router/ROVehicle.cpp:124 src/router/ROVehicle.cpp:137
+#: src/router/ROVehicle.cpp:125 src/router/ROVehicle.cpp:138
 msgid "The vehicle '%' has no valid route."
 msgstr ""
 
-#: src/router/ROVehicle.cpp:155
+#: src/router/ROVehicle.cpp:156
 msgid "The vehicle '%' has no valid route (after removing loops)."
 msgstr ""
 
-#: src/router/ROVehicle.cpp:163
+#: src/router/ROVehicle.cpp:164
 msgid ""
 "The vehicle '%' has no valid route (traveltime % exceeds max-traveltime)."
 msgstr ""
@@ -11564,43 +11607,43 @@ msgstr ""
 msgid "Not writing anything."
 msgstr ""
 
-#: src/tools/emissionsDrivingCycle_main.cpp:168
+#: src/tools/emissionsDrivingCycle_main.cpp:170
 msgid "Either a timeline or a netstate / amitran file must be given."
 msgstr ""
 
-#: src/tools/emissionsDrivingCycle_main.cpp:171
+#: src/tools/emissionsDrivingCycle_main.cpp:173
 msgid "The output file must be given."
 msgstr ""
 
-#: src/tools/emissionsDrivingCycle_main.cpp:186
+#: src/tools/emissionsDrivingCycle_main.cpp:188
 msgid "Unknown attribute '%' to write in output."
 msgstr ""
 
-#: src/tools/emissionsDrivingCycle_main.cpp:215
+#: src/tools/emissionsDrivingCycle_main.cpp:217
 #: src/tools/emissionsMap_main.cpp:76
 msgid ""
 "Option --vtype requires option --additional-files for loading vehicle types"
 msgstr ""
 
-#: src/tools/emissionsDrivingCycle_main.cpp:227
+#: src/tools/emissionsDrivingCycle_main.cpp:229
 #: src/tools/emissionsMap_main.cpp:88
 msgid "Vehicle type is not unique."
 msgstr ""
 
-#: src/tools/emissionsDrivingCycle_main.cpp:231
+#: src/tools/emissionsDrivingCycle_main.cpp:233
 #: src/tools/emissionsMap_main.cpp:92
 msgid "Vehicle type '%' is not defined."
 msgstr ""
 
-#: src/tools/emissionsDrivingCycle_main.cpp:258
+#: src/tools/emissionsDrivingCycle_main.cpp:260
 msgid "Unreadable file '%'."
 msgstr ""
 
-#: src/tools/emissionsDrivingCycle_main.cpp:289
+#: src/tools/emissionsDrivingCycle_main.cpp:291
 msgid "Missing an entry in line '%'."
 msgstr ""
 
-#: src/tools/emissionsDrivingCycle_main.cpp:291
+#: src/tools/emissionsDrivingCycle_main.cpp:293
 msgid "Not numeric entry in line '%'."
 msgstr ""
 
@@ -11667,11 +11710,11 @@ msgid ""
 "Defines the file (or the path if --iterate was set) to write the map(s) into."
 msgstr ""
 
-#: src/tools/emissionsMap_main.cpp:206
+#: src/tools/emissionsMap_main.cpp:208
 msgid "The emission class (-e) must be given."
 msgstr ""
 
-#: src/tools/emissionsMap_main.cpp:209
+#: src/tools/emissionsMap_main.cpp:211
 msgid "The output file (-o) must be given."
 msgstr ""
 
@@ -11697,7 +11740,7 @@ msgid ""
 "pre-execution phase."
 msgstr ""
 
-#: src/utils/common/FileHelpers.cpp:74
+#: src/utils/common/FileHelpers.cpp:73
 msgid "Cannot get file attributes for file '%'!"
 msgstr ""
 
@@ -11726,227 +11769,83 @@ msgstr ""
 msgid "Cannot convert geo-positions because the network has no geo-reference"
 msgstr ""
 
-#: src/utils/common/MsgHandler.cpp:167
+#: src/utils/common/MsgHandler.cpp:166
 #, c-format
 msgid " done (%ms)."
 msgstr ""
 
-#: src/utils/common/MsgHandler.cpp:169
+#: src/utils/common/MsgHandler.cpp:168
 msgid " done."
 msgstr ""
 
-#: src/utils/common/MsgHandler.cpp:172
+#: src/utils/common/MsgHandler.cpp:171
 msgid " failed."
 msgstr ""
 
-#: src/utils/common/MsgHandler.cpp:261
+#: src/utils/common/MsgHandler.cpp:260
 msgid "Could not set locale to '%'."
 msgstr ""
 
-#: src/utils/common/MsgHandler.cpp:266
+#: src/utils/common/MsgHandler.cpp:265
 msgid ""
 "Environment variable SUMO_HOME is not set, could not find localized messages."
 msgstr ""
 
-#: src/utils/common/MsgHandler.cpp:272
+#: src/utils/common/MsgHandler.cpp:271
 msgid "Could not find localized messages."
 msgstr ""
 
-#: src/utils/common/MsgHandler.cpp:284
+#: src/utils/common/MsgHandler.cpp:283
 msgid "Warning: "
 msgstr ""
 
-#: src/utils/common/MsgHandler.cpp:285
+#: src/utils/common/MsgHandler.cpp:284
 msgid "Error: "
 msgstr ""
 
-#: src/utils/common/Parameterised.cpp:106
+#: src/utils/common/Parameterised.cpp:105
 msgid "Invalid conversion from string to double (%)"
 msgstr ""
 
-#: src/utils/common/Parameterised.cpp:109
+#: src/utils/common/Parameterised.cpp:108
 msgid "Invalid conversion from string to double (empty value)"
 msgstr ""
 
-#: src/utils/common/Parameterised.cpp:196
+#: src/utils/common/Parameterised.cpp:183
 msgid "Invalid format of parameter (%)"
 msgstr ""
 
-#: src/utils/common/Parameterised.cpp:221
+#: src/utils/common/Parameterised.cpp:208
 msgid "Invalid format of attribute '%'. Attribute must start with a letter"
 msgstr ""
 
-#: src/utils/common/Parameterised.cpp:228
+#: src/utils/common/Parameterised.cpp:215
 msgid "Invalid format of attribute (%)"
 msgstr ""
 
-#: src/utils/common/RandHelper.cpp:66
-msgid "Initialises the random number generator with the current system time"
-msgstr ""
-
-#: src/utils/common/RandHelper.cpp:70
-msgid "Initialises the random number generator with the given value"
-msgstr ""
-
-#: src/utils/common/SUMOVehicleClass.cpp:203
-msgid "Simultaneous specification of vClasses and exceptions is not allowed"
-msgstr ""
-
-#: src/utils/common/SUMOVehicleClass.cpp:207
-msgid "StopOffset requires an offset value"
-msgstr ""
-
-#: src/utils/common/SUMOVehicleClass.cpp:358
+#: src/utils/common/SUMOVehicleClass.cpp:342
 msgid "Invalid character in vehicle class '%' encountered."
 msgstr ""
 
-#: src/utils/common/SUMOVehicleClass.cpp:360
+#: src/utils/common/SUMOVehicleClass.cpp:344
 msgid "Unknown vehicle class '%' ignored."
 msgstr ""
 
-#: src/utils/common/SUMOVehicleClass.cpp:362
+#: src/utils/common/SUMOVehicleClass.cpp:346
 msgid "Unknown vehicle class '%' encountered."
 msgstr ""
 
-#: src/utils/common/SUMOVehicleClass.cpp:409
+#: src/utils/common/SUMOVehicleClass.cpp:393
 msgid ""
 "SVCPermissions must be specified either via 'allow' or 'disallow'. Ignoring "
 "'disallow'"
 msgstr ""
 
-#: src/utils/common/SUMOVehicleClass.cpp:449
+#: src/utils/common/SUMOVehicleClass.cpp:433
 msgid "The vehicle class '%' is deprecated, use '%' instead."
 msgstr ""
 
-#: src/utils/common/SystemFrame.cpp:43
-msgid "Loads the named config on startup"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:48
-msgid "Saves current configuration into FILE"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:52
-msgid "Enforce relative paths when saving the configuration"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:55
-msgid "Saves a configuration template (empty) into FILE"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:58
-msgid "Saves the configuration schema into FILE"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:62
-msgid "Adds comments to saved template, configuration, or schema"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:71
-msgid "Switches to verbose output"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:74
-msgid "Prints option values before processing"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:77
-msgid "Prints this screen or selected topics"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:80
-msgid "Prints the current version"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:97
-msgid "Disables output of warnings"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:100
-msgid "Aggregate warnings of the same type whenever more than INT occur"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:104
-msgid "Writes all messages to FILE (implies verbose)"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:107
-msgid "Writes all non-error messages to FILE (implies verbose)"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:110
-msgid "Writes all warnings and errors to FILE"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:113
-msgid "Writes timestamps in front of all messages"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:116
-msgid "Writes process ID in front of all messages"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:119
-msgid "Language to use in messages"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:122
-msgid "Include license info into every output file"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:125
-msgid "Write parsable metadata (configuration etc.) instead of comments"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:128
-msgid ""
-"Prefix which is applied to all output files. The special string 'TIME' is "
-"replaced by the current time."
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:131
-msgid ""
-"Suffix which is applied to all output files. The special string 'TIME' is "
-"replaced by the current time."
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:134
-msgid "Defines the number of digits after the comma for floating point output"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:137
-msgid "Defines the number of digits after the comma for lon,lat output"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:140
-msgid ""
-"Defines the standard compression algorithm (currently only for parquet "
-"output)"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:143
-msgid ""
-"Defines the standard output format if not derivable from the file name "
-"('xml', 'csv', 'parquet')"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:146
-msgid ""
-"How to derive column headers from attribute names ('none', 'tag', 'auto', "
-"'plain', 'full')"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:149
-msgid "Separator in CSV output"
-msgstr ""
-
-#: src/utils/common/SystemFrame.cpp:152
-msgid ""
-"Write time values as hour:minute:second or day:hour:minute:second rather "
-"than seconds"
-msgstr ""
-
-#: src/utils/common/UtilExceptions.cpp:51 src/utils/xml/XMLSubSys.cpp:180
+#: src/utils/common/UtilExceptions.cpp:51 src/utils/xml/XMLSubSys.cpp:178
 msgid "Process Error"
 msgstr ""
 
@@ -11972,6 +11871,33 @@ msgstr ""
 
 #: src/utils/common/UtilExceptions.cpp:150
 msgid "Unknown Element"
+msgstr ""
+
+#: src/utils/common/iodevices/CSVFormatter.h:177
+msgid ""
+"Unexpected attribute '%', this file format does not support CSV output yet."
+msgstr ""
+
+#: src/utils/common/iodevices/OutputDevice.cpp:97
+msgid "No port number given."
+msgstr ""
+
+#: src/utils/common/iodevices/OutputDevice.cpp:166
+msgid "Error on closing output devices."
+msgstr ""
+
+#: src/utils/common/iodevices/OutputDevice_File.cpp:47
+msgid "Could not redirect to NUL device (%)."
+msgstr ""
+
+#: src/utils/common/iodevices/ParquetFormatter.cpp:161
+msgid ""
+"Unexpected attribute '%', this file format does not support Parquet output "
+"yet."
+msgstr ""
+
+#: src/utils/common/iodevices/ParquetFormatter.cpp:313
+msgid "Error writing attribute '%' (index: %, value: '%'): %"
 msgstr ""
 
 #: src/utils/distribution/Distribution_Parameterized.cpp:87
@@ -12085,69 +12011,6 @@ msgstr ""
 #: src/utils/foxtools/MFXUtils.cpp:47
 #, c-format
 msgid "Overwrite '%s'?"
-msgstr ""
-
-#: src/utils/geom/GeoConvHelper.cpp:92
-msgid "Ignoring geoidgrids and vgridshift in projection"
-msgstr ""
-
-#: src/utils/geom/GeoConvHelper.cpp:267
-msgid "Inverse projection works only with explicit proj parameters."
-msgstr ""
-
-#: src/utils/geom/GeoConvHelper.cpp:272
-msgid "The projection method needs to be uniquely defined."
-msgstr ""
-
-#: src/utils/geom/GeoConvHelper.cpp:323
-msgid "Uses a simple method for projection"
-msgstr ""
-
-#: src/utils/geom/GeoConvHelper.cpp:326
-msgid "Scaling factor for input coordinates"
-msgstr ""
-
-#: src/utils/geom/GeoConvHelper.cpp:329
-msgid "Rotation (clockwise degrees) for input coordinates"
-msgstr ""
-
-#: src/utils/geom/GeoConvHelper.cpp:333
-msgid ""
-"Determine the UTM zone (for a universal transversal mercator projection "
-"based on the WGS84 ellipsoid)"
-msgstr ""
-
-#: src/utils/geom/GeoConvHelper.cpp:339
-msgid "Uses STR as proj.4 definition for projection"
-msgstr ""
-
-#: src/utils/geom/GeoConvHelper.cpp:342
-msgid "Inverses projection"
-msgstr ""
-
-#: src/utils/geom/GeoConvHelper.cpp:345
-msgid "Convert from Gauss-Krueger to UTM"
-msgstr ""
-
-#: src/utils/geom/GeoConvHelper.cpp:413
-msgid "Failed to create transformation, reason unknown."
-msgstr ""
-
-#: src/utils/geom/GeoConvHelper.cpp:415
-msgid "Failed to create transformation, %."
-msgstr ""
-
-#: src/utils/geom/GeoConvHelper.cpp:420
-msgid "Failed to transform, %."
-msgstr ""
-
-#: src/utils/geom/GeoConvHelper.cpp:503
-msgid "Could not transform (%,%)"
-msgstr ""
-
-#: src/utils/geom/GeoConvHelper.cpp:645
-msgid ""
-"Ignoring loaded location attribute nr. % for tracking of original location"
 msgstr ""
 
 #: src/utils/geom/GeomHelper.cpp:238
@@ -12360,6 +12223,32 @@ msgstr ""
 msgid " or "
 msgstr ""
 
+#: src/utils/handlers/CommonXMLStructure.cpp:958
+msgid ""
+"Ignoring from % '%' used in % '%' and using instead the previous end element "
+"% '%'"
+msgstr ""
+
+#: src/utils/handlers/CommonXMLStructure.cpp:1220
+msgid "Trying to get undefined parent '%' in SUMOBaseObject '%'"
+msgstr ""
+
+#: src/utils/handlers/CommonXMLStructure.cpp:1237
+msgid "Undefined vehicleType parameter"
+msgstr ""
+
+#: src/utils/handlers/CommonXMLStructure.cpp:1247
+msgid "Undefined vehicle parameter"
+msgstr ""
+
+#: src/utils/handlers/CommonXMLStructure.cpp:1257
+msgid "Undefined stop parameter"
+msgstr ""
+
+#: src/utils/handlers/CommonXMLStructure.cpp:1524
+msgid "Trying to get undefined % attribute '%' in SUMOBaseObject '%'"
+msgstr ""
+
 #: src/utils/handlers/DataHandler.cpp:124
 msgid "Data elements cannot load attributes as params"
 msgstr ""
@@ -12429,41 +12318,6 @@ msgstr ""
 msgid "Could not load template '%'."
 msgstr ""
 
-#: src/utils/iodevices/CSVFormatter.h:178
-msgid ""
-"Unexpected attribute '%', this file format does not support CSV output yet."
-msgstr ""
-
-#: src/utils/iodevices/OutputDevice.cpp:98
-msgid "No port number given."
-msgstr ""
-
-#: src/utils/iodevices/OutputDevice.cpp:195
-msgid "Error on closing output devices."
-msgstr ""
-
-#: src/utils/iodevices/OutputDevice.cpp:327
-msgid "Attribute '%' is not supported for filtering written attributes in %."
-msgstr ""
-
-#: src/utils/iodevices/OutputDevice.cpp:330
-msgid "Unknown attribute '%' to write in %."
-msgstr ""
-
-#: src/utils/iodevices/OutputDevice_File.cpp:48
-msgid "Could not redirect to NUL device (%)."
-msgstr ""
-
-#: src/utils/iodevices/ParquetFormatter.cpp:161
-msgid ""
-"Unexpected attribute '%', this file format does not support Parquet output "
-"yet."
-msgstr ""
-
-#: src/utils/iodevices/ParquetFormatter.cpp:314
-msgid "Error writing attribute '%' (index: %, value: '%'): %"
-msgstr ""
-
 #: src/utils/options/Option.cpp:367
 msgid "'%' is not a valid float."
 msgstr ""
@@ -12482,107 +12336,107 @@ msgstr ""
 msgid "'%' is not a valid integer vector."
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:68
+#: src/utils/options/OptionsCont.cpp:69
 msgid ""
 "Copyright (C) 2001-2026 German Aerospace Center (DLR) and others; https://"
 "sumo.dlr.de"
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:154
+#: src/utils/options/OptionsCont.cpp:155
 msgid "Internal request for unknown option '%'!"
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:177
+#: src/utils/options/OptionsCont.cpp:178
 msgid "No option with the name '%' exists."
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:194
+#: src/utils/options/OptionsCont.cpp:195
 msgid ""
 "Please note that '%' is deprecated.\n"
 " Use '%' instead."
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:392
+#: src/utils/options/OptionsCont.cpp:393
 msgid "The file list for '%' is empty."
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:398
+#: src/utils/options/OptionsCont.cpp:399
 msgid "File '%' is not accessible (%)."
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:401
+#: src/utils/options/OptionsCont.cpp:402
 msgid "Empty file name given; ignoring."
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:422
+#: src/utils/options/OptionsCont.cpp:423
 msgid "Option '%' needs option '%'."
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:436
+#: src/utils/options/OptionsCont.cpp:437
 msgid ""
 "A value for the option '%' was already set.\n"
 " Possible synonymes: "
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:664 src/utils/options/OptionsCont.cpp:685
+#: src/utils/options/OptionsCont.cpp:665 src/utils/options/OptionsCont.cpp:686
 msgid " Build features: "
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:668
+#: src/utils/options/OptionsCont.cpp:669
 msgid ""
 " License EPL-2.0: Eclipse Public License Version 2 <https://eclipse.org/"
 "legal/epl-v20.html>"
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:669
+#: src/utils/options/OptionsCont.cpp:670
 msgid " Use --help to get the list of options."
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:720
+#: src/utils/options/OptionsCont.cpp:721
 msgid "Written configuration to '%'"
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:733
+#: src/utils/options/OptionsCont.cpp:734
 msgid "Could not save template to '%'"
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:737
+#: src/utils/options/OptionsCont.cpp:738
 msgid "Written template to '%'"
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:749
+#: src/utils/options/OptionsCont.cpp:750
 msgid "Could not save schema to '%'"
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:753
+#: src/utils/options/OptionsCont.cpp:754
 msgid "Written schema to '%'"
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:872
+#: src/utils/options/OptionsCont.cpp:873
 msgid "Help Topics:"
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:880
+#: src/utils/options/OptionsCont.cpp:881
 msgid "Usage: "
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:880
+#: src/utils/options/OptionsCont.cpp:881
 msgid " [OPTION]*"
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:892
+#: src/utils/options/OptionsCont.cpp:893
 msgid "Examples:"
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:899
+#: src/utils/options/OptionsCont.cpp:900
 msgid "Report bugs at %."
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:900
+#: src/utils/options/OptionsCont.cpp:901
 msgid "Get in contact via %."
 msgstr ""
 
-#: src/utils/options/OptionsCont.cpp:906
+#: src/utils/options/OptionsCont.cpp:907
 msgid "% Options:"
 msgstr ""
 
@@ -12684,7 +12538,7 @@ msgid "Saving new matrix to '%'."
 msgstr ""
 
 #: src/utils/router/AStarRouter.h:277 src/utils/router/CCHRouter.h:240
-#: src/utils/router/CHRouter.h:336 src/utils/router/DijkstraRouter.h:248
+#: src/utils/router/CHRouter.h:335 src/utils/router/DijkstraRouter.h:248
 #: src/utils/router/SUMOAbstractRouter.h:246
 msgid "No connection between edge '%' and edge '%' found."
 msgstr ""
@@ -12693,19 +12547,8 @@ msgstr ""
 msgid "Routing algorithm CH does not support dynamic closing of edges%"
 msgstr ""
 
-#: src/utils/router/CHRouter.h:277
-msgid ""
-"Routing algorithm CH does not support dynamic closing of edges and lanes%"
-msgstr ""
-
 #: src/utils/router/CHRouterWrapper.h:85
 msgid "Routing algorithm CHWrapper does not support dynamic closing of edges%"
-msgstr ""
-
-#: src/utils/router/CHRouterWrapper.h:90
-msgid ""
-"Routing algorithm CHWrapper does not support dynamic closing of edges and "
-"lanes%"
 msgstr ""
 
 #: src/utils/router/IntermodalNetwork.h:306
@@ -12798,6 +12641,205 @@ msgstr ""
 
 #: src/utils/shapes/ShapeHandler.cpp:287
 msgid "Loading of shapes from % failed."
+msgstr ""
+
+#: src/utils/sysframe/GeoConvHelper.cpp:92
+msgid "Ignoring geoidgrids and vgridshift in projection"
+msgstr ""
+
+#: src/utils/sysframe/GeoConvHelper.cpp:267
+msgid "Inverse projection works only with explicit proj parameters."
+msgstr ""
+
+#: src/utils/sysframe/GeoConvHelper.cpp:272
+msgid "The projection method needs to be uniquely defined."
+msgstr ""
+
+#: src/utils/sysframe/GeoConvHelper.cpp:323
+msgid "Uses a simple method for projection"
+msgstr ""
+
+#: src/utils/sysframe/GeoConvHelper.cpp:326
+msgid "Scaling factor for input coordinates"
+msgstr ""
+
+#: src/utils/sysframe/GeoConvHelper.cpp:329
+msgid "Rotation (clockwise degrees) for input coordinates"
+msgstr ""
+
+#: src/utils/sysframe/GeoConvHelper.cpp:333
+msgid ""
+"Determine the UTM zone (for a universal transversal mercator projection "
+"based on the WGS84 ellipsoid)"
+msgstr ""
+
+#: src/utils/sysframe/GeoConvHelper.cpp:339
+msgid "Uses STR as proj.4 definition for projection"
+msgstr ""
+
+#: src/utils/sysframe/GeoConvHelper.cpp:342
+msgid "Inverses projection"
+msgstr ""
+
+#: src/utils/sysframe/GeoConvHelper.cpp:345
+msgid "Convert from Gauss-Krueger to UTM"
+msgstr ""
+
+#: src/utils/sysframe/GeoConvHelper.cpp:413
+msgid "Failed to create transformation, reason unknown."
+msgstr ""
+
+#: src/utils/sysframe/GeoConvHelper.cpp:415
+msgid "Failed to create transformation, %."
+msgstr ""
+
+#: src/utils/sysframe/GeoConvHelper.cpp:420
+msgid "Failed to transform, %."
+msgstr ""
+
+#: src/utils/sysframe/GeoConvHelper.cpp:503
+msgid "Could not transform (%,%)"
+msgstr ""
+
+#: src/utils/sysframe/GeoConvHelper.cpp:645
+msgid ""
+"Ignoring loaded location attribute nr. % for tracking of original location"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:45
+msgid "Loads the named config on startup"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:50
+msgid "Saves current configuration into FILE"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:54
+msgid "Enforce relative paths when saving the configuration"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:57
+msgid "Saves a configuration template (empty) into FILE"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:60
+msgid "Saves the configuration schema into FILE"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:64
+msgid "Adds comments to saved template, configuration, or schema"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:73
+msgid "Switches to verbose output"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:76
+msgid "Prints option values before processing"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:79
+msgid "Prints this screen or selected topics"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:82
+msgid "Prints the current version"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:99
+msgid "Disables output of warnings"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:102
+msgid "Aggregate warnings of the same type whenever more than INT occur"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:106
+msgid "Writes all messages to FILE (implies verbose)"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:109
+msgid "Writes all non-error messages to FILE (implies verbose)"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:112
+msgid "Writes all warnings and errors to FILE"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:115
+msgid "Writes timestamps in front of all messages"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:118
+msgid "Writes process ID in front of all messages"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:121
+msgid "Language to use in messages"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:124
+msgid "Include license info into every output file"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:127
+msgid "Write parsable metadata (configuration etc.) instead of comments"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:130
+msgid ""
+"Prefix which is applied to all output files. The special string 'TIME' is "
+"replaced by the current time."
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:133
+msgid ""
+"Suffix which is applied to all output files. The special string 'TIME' is "
+"replaced by the current time."
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:136
+msgid "Defines the number of digits after the comma for floating point output"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:139
+msgid "Defines the number of digits after the comma for lon,lat output"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:142
+msgid ""
+"Defines the standard compression algorithm (currently only for parquet "
+"output)"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:145
+msgid ""
+"Defines the standard output format if not derivable from the file name "
+"('xml', 'csv', 'parquet')"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:148
+msgid ""
+"How to derive column headers from attribute names ('none', 'tag', 'auto', "
+"'plain', 'full')"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:151
+msgid "Separator in CSV output"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:154
+msgid ""
+"Write time values as hour:minute:second or day:hour:minute:second rather "
+"than seconds"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:278
+msgid "Initialises the random number generator with the current system time"
+msgstr ""
+
+#: src/utils/sysframe/SystemFrame.cpp:282
+msgid "Initialises the random number generator with the given value"
 msgstr ""
 
 #: src/utils/tests/InternalTest.cpp:319
@@ -12959,175 +13001,149 @@ msgstr ""
 msgid "Missing parameter '%' for % '%'."
 msgstr ""
 
-#: src/utils/vehicle/SUMOTrafficObject.cpp:65
+#: src/utils/vehicle/SUMOTrafficObject.cpp:67
 msgid "Invalid float value '%' for parameter '%' in % '%' (%)."
 msgstr ""
 
-#: src/utils/vehicle/SUMOTrafficObject.cpp:78
+#: src/utils/vehicle/SUMOTrafficObject.cpp:80
 msgid "Invalid distribution / float value '%' for parameter '%' in % '%' (%)."
 msgstr ""
 
-#: src/utils/vehicle/SUMOTrafficObject.cpp:91
+#: src/utils/vehicle/SUMOTrafficObject.cpp:93
 msgid "Invalid boolean value '%' for parameter '%' in % '%'."
 msgstr ""
 
-#: src/utils/vehicle/SUMOTrafficObject.cpp:104
+#: src/utils/vehicle/SUMOTrafficObject.cpp:106
 msgid "Invalid time value '%' for parameter '%' in % '%'."
 msgstr ""
 
-#: src/utils/vehicle/SUMOVTypeParameter.cpp:675
+#: src/utils/vehicle/SUMOVTypeParameter.cpp:682
 msgid "Invalid size of % table for vType '%' (at least 2 values are required)."
 msgstr ""
 
-#: src/utils/vehicle/SUMOVTypeParameter.cpp:677
+#: src/utils/vehicle/SUMOVTypeParameter.cpp:684
 msgid "Mismatching size of speedTable (%) and % table (%) for vType '%'."
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParameter.cpp:720
+#: src/utils/vehicle/SUMOVehicleParameter.cpp:722
 msgid "Invalid % % given for %. Using edge end instead."
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParameter.cpp:770
+#: src/utils/vehicle/SUMOVehicleParameter.cpp:772
 msgid ""
 "Value of stop attribute 'trigger' must be 'person', 'container', 'join' or a "
 "boolean"
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:268
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:269
 msgid "Undefined end for % '%', defaulting to 24hour duration."
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:402
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:403
 msgid "Invalid % id '%'."
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:404
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:405
 msgid "Invalid % id '%'. Contains invalid characters."
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1000
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1001
 msgid "Lane change model 'JE2013' is deprecated. Using default model instead."
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1216
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1217
 msgid "maneuverAngleTimes format for vType '%' % contains an invalid triplet."
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1225
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1226
 msgid ""
 "Triplet '%' for vType '%' maneuverAngleTimes cannot be parsed as 'int double "
 "double'"
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1251
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1252
 msgid "Unknown car-following model % when parsing vType '%'"
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1253
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1254
 msgid "Unknown car-following model when parsing vType '%'"
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1288
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1311
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1289
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1312
 msgid "Invalid Car-Following-Model Attribute %. Cannot be parsed to float"
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1292
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1322
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1293
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1323
 msgid "Invalid Car-Following-Model Attribute %. Must be greater than 0"
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1301
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1302
 msgid ""
 "Invalid Car-Following-Model Attribute %. Cannot be parsed as a vector of "
 "<speed accel> pairs"
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1333
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1334
 msgid ""
 "Invalid Car-Following-Model Attribute %. Only values between [0-1] are "
 "allowed"
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1622
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1623
 msgid "Invalid Lane-Change-Model Attribute %. Cannot be parsed to float"
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1639
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1640
 msgid "Invalid Lane-Change-Model Attribute %. Must be equal or greater than 0"
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1650
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1651
 msgid "Invalid Lane-Change-Model Attribute %. Must be greater than 0"
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1661
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1662
 msgid "Invalid Lane-Change-Model Attribute %. Must be between -1 and 1"
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1693
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1694
 msgid "Invalid Junction-Model Attribute %. Cannot be parsed to float"
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1702
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1703
 msgid ""
 "Invalid Junction-Model Attribute %. Only values between [0-1] are allowed"
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1713
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1714
 msgid "Invalid Junction-Model Attribute %. Must be equal or greater than 0"
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1743
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1744
 msgid "The vehicle class '%' for % '%' is not known."
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1761
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1762
 msgid "The shape '%' for % '%' is not known."
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1819
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1820
 msgid ""
 "Invalid Car-Following-Model Attribute %. An acceleration profile value "
 "cannot be negative"
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1823
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1824
 msgid "Entry '%' of % table for vType '%' cannot be parsed as 'double'"
 msgstr ""
 
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1842
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1858
-#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1873
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1843
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1859
+#: src/utils/vehicle/SUMOVehicleParserHelper.cpp:1874
 msgid ""
 "Invalid transfer option '%'. Must be one of 'parkingAreas', 'ptStops' and "
 "'allJunctions'"
-msgstr ""
-
-#: src/utils/xml/CommonXMLStructure.cpp:958
-msgid ""
-"Ignoring from % '%' used in % '%' and using instead the previous end element "
-"% '%'"
-msgstr ""
-
-#: src/utils/xml/CommonXMLStructure.cpp:1220
-msgid "Trying to get undefined parent '%' in SUMOBaseObject '%'"
-msgstr ""
-
-#: src/utils/xml/CommonXMLStructure.cpp:1237
-msgid "Undefined vehicleType parameter"
-msgstr ""
-
-#: src/utils/xml/CommonXMLStructure.cpp:1247
-msgid "Undefined vehicle parameter"
-msgstr ""
-
-#: src/utils/xml/CommonXMLStructure.cpp:1257
-msgid "Undefined stop parameter"
-msgstr ""
-
-#: src/utils/xml/CommonXMLStructure.cpp:1524
-msgid "Trying to get undefined % attribute '%' in SUMOBaseObject '%'"
 msgstr ""
 
 #: src/utils/xml/GenericHandler.cpp:83 src/utils/xml/GenericSAXHandler.cpp:105
@@ -13153,6 +13169,14 @@ msgid ""
 "The value '%' of attribute '%' should be numeric in edge '%' at time step %."
 msgstr ""
 
+#: src/utils/xml/SUMOSAXAttributes.cpp:456
+msgid "Simultaneous specification of vClasses and exceptions is not allowed"
+msgstr ""
+
+#: src/utils/xml/SUMOSAXAttributes.cpp:460
+msgid "StopOffset requires an offset value"
+msgstr ""
+
 #: src/utils/xml/SUMOSAXReader.cpp:111 src/utils/xml/SUMOSAXReader.cpp:137
 msgid "Cannot read file '%'!"
 msgstr ""
@@ -13169,31 +13193,8 @@ msgstr ""
 msgid "The XML-parser could not be build."
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1712
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1780
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1792
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1798
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1804
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1810
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1816
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1822
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1828
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1834
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1840
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1846
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1852
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1857
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1863
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1874
-msgid "XML files"
-msgstr ""
-
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1713
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1718
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1723
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1728
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1782
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1787
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1781
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1793
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1799
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1805
@@ -13207,240 +13208,271 @@ msgstr ""
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1853
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1858
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1864
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1869
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1875
+msgid "XML files"
+msgstr ""
+
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1714
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1719
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1724
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1729
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1783
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1788
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1794
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1800
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1806
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1812
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1818
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1824
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1830
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1836
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1842
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1848
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1854
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1859
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1865
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1870
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1876
 msgid "All files"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1717
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1718
 msgid "Plain text files"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1722
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1723
 msgid "CSV files"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1727
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1728
 msgid "Open scene graph files"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1732
-msgid "All Image Files"
-msgstr ""
-
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1733
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1759
-msgid "GIF Image"
+msgid "All Image Files"
 msgstr ""
 
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1734
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1760
-msgid "BMP Image"
+msgid "GIF Image"
 msgstr ""
 
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1735
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1761
-msgid "XPM Image"
+msgid "BMP Image"
 msgstr ""
 
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1736
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1762
-msgid "PCX Image"
+msgid "XPM Image"
 msgstr ""
 
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1737
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1763
-msgid "ICO Image"
+msgid "PCX Image"
 msgstr ""
 
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1738
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1764
-msgid "RGB Image"
+msgid "ICO Image"
 msgstr ""
 
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1739
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1765
-msgid "XBM Image"
+msgid "RGB Image"
 msgstr ""
 
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1740
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1766
-msgid "TARGA Image"
+msgid "XBM Image"
 msgstr ""
 
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1741
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1767
-msgid "PNG Image"
+msgid "TARGA Image"
 msgstr ""
 
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1742
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1768
-msgid "JPEG Image"
+msgid "PNG Image"
 msgstr ""
 
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1743
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1769
-msgid "TIFF Image"
+msgid "JPEG Image"
 msgstr ""
 
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1744
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1770
-msgid "Postscript"
+msgid "TIFF Image"
 msgstr ""
 
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1745
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1771
-msgid "Encapsulated Postscript"
+msgid "Postscript"
 msgstr ""
 
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1746
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1772
-msgid "Portable Document Format"
+msgid "Encapsulated Postscript"
 msgstr ""
 
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1747
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1773
-msgid "Scalable Vector Graphics"
+msgid "Portable Document Format"
 msgstr ""
 
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1748
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1774
-msgid "LATEX text strings"
+msgid "Scalable Vector Graphics"
 msgstr ""
 
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1749
-msgid "Portable LaTeX Graphics"
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1775
+msgid "LATEX text strings"
 msgstr ""
 
 #: src/utils/xml/SUMOXMLDefinitions.cpp:1750
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1776
+msgid "Portable LaTeX Graphics"
+msgstr ""
+
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1751
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1777
 msgid "All Files"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1754
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1755
 msgid "All Image and Video Files"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1755
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1756
 msgid "All Video Files"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1756
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1757
 msgid "G264 Video"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1757
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1758
 msgid "HEVC Video"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1758
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1759
 msgid "MP4 Video"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1775
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1776
 msgid "Portable"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1781
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1782
 msgid "Plain text"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1786
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1787
 msgid "View settings files"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1791
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1792
 msgid "State GZipped XML files"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1797
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1798
 msgid "Sumo config"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1803
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1804
 msgid "Netedit config files"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1809
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1810
 msgid "Netconvert config files"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1815
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1816
 msgid "Netconvert plain-xml files"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1821
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1822
 msgid "OSM network files"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1827
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1828
 msgid "SUMO network files"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1833
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1834
 msgid "TLS files"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1839
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1840
 msgid "Junction files"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1845
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1846
 msgid "Edge type files"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1851
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1852
 msgid "Additional files"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1862
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1863
 msgid "Route files"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1868
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1869
 msgid "Edge data files"
 msgstr ""
 
-#: src/utils/xml/SUMOXMLDefinitions.cpp:1873
+#: src/utils/xml/SUMOXMLDefinitions.cpp:1874
 msgid "Mean data files"
 msgstr ""
 
-#: src/utils/xml/XMLSubSys.cpp:78
+#: src/utils/xml/SUMOXMLDefinitions.cpp:2035
+msgid "Attribute '%' is not supported for filtering written attributes in %."
+msgstr ""
+
+#: src/utils/xml/SUMOXMLDefinitions.cpp:2038
+msgid "Unknown attribute '%' to write in %."
+msgstr ""
+
+#: src/utils/xml/XMLSubSys.cpp:77
 msgid ""
 "Environment variable SUMO_HOME is not set properly, disabling XML "
 "validation. Set 'auto' or 'always' for web lookups."
 msgstr ""
 
-#: src/utils/xml/XMLSubSys.cpp:100
+#: src/utils/xml/XMLSubSys.cpp:99
 msgid ""
 "Environment variable SUMO_HOME is not set properly, XML validation will fail "
 "or use slow website lookups."
 msgstr ""
 
-#: src/utils/xml/XMLSubSys.cpp:115
+#: src/utils/xml/XMLSubSys.cpp:114
 msgid "Cannot read local schema '%'."
 msgstr ""
 
-#: src/utils/xml/XMLSubSys.cpp:163
+#: src/utils/xml/XMLSubSys.cpp:161
 msgid ""
 "Disabling XML validation for external file '%'. Use 'auto' or 'always' to "
 "enable."
 msgstr ""
 
-#: src/utils/xml/XMLSubSys.cpp:185
+#: src/utils/xml/XMLSubSys.cpp:183
 msgid "Runtime error: % while parsing '%'"
 msgstr ""
 
-#: src/utils/xml/XMLSubSys.cpp:187
+#: src/utils/xml/XMLSubSys.cpp:185
 msgid "Error occurred: % while parsing '%'"
 msgstr ""
 
-#: src/utils/xml/XMLSubSys.cpp:189
+#: src/utils/xml/XMLSubSys.cpp:187
 msgid ""
 "SAX error occurred while parsing '%':\n"
 " %"
 msgstr ""
 
-#: src/utils/xml/XMLSubSys.cpp:191
+#: src/utils/xml/XMLSubSys.cpp:189
 msgid "Unspecified error occurred while parsing '%'"
 msgstr ""
