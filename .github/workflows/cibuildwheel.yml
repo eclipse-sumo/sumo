@@ -45,9 +45,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install $(cat build_config/build_req_deb.txt)
           python tools/build_config/version.py --pep440 build_config/pyproject/sumolib.toml pyproject.toml
-          python -m build
+          python -m build ${{ github.event_name == 'pull_request' && '--wheel' || '' }}
           python tools/build_config/version.py --pep440 build_config/pyproject/traci.toml pyproject.toml
-          python -m build
+          python -m build ${{ github.event_name == 'pull_request' && '--wheel' || '' }}
 
       - uses: actions/upload-artifact@v7
         with:
