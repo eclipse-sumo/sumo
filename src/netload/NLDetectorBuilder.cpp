@@ -26,6 +26,7 @@
 
 #include <string>
 #include <iostream>
+#include <memory>
 #include <microsim/MSNet.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSEdge.h>
@@ -371,18 +372,18 @@ NLDetectorBuilder::endE3Detector() {
     // If E3 own entry or exit detectors
     if (myE3Definition->myEntries.size() > 0 || myE3Definition->myExits.size() > 0) {
         // create E3 detector
-        MSDetectorFileOutput* det = createE3Detector(myE3Definition->myID,
-                                    myE3Definition->myEntries, myE3Definition->myExits,
-                                    myE3Definition->myHaltingSpeedThreshold, myE3Definition->myHaltingTimeThreshold,
-                                    myE3Definition->myName,
-                                    myE3Definition->myVehicleTypes,
-                                    myE3Definition->myNextEdges,
-                                    myE3Definition->myDetectPersons,
-                                    myE3Definition->myOpenEntry,
-                                    myE3Definition->myExpectArrival);
+        std::unique_ptr<MSDetectorFileOutput> det(createE3Detector(myE3Definition->myID,
+                myE3Definition->myEntries, myE3Definition->myExits,
+                myE3Definition->myHaltingSpeedThreshold, myE3Definition->myHaltingTimeThreshold,
+                myE3Definition->myName,
+                myE3Definition->myVehicleTypes,
+                myE3Definition->myNextEdges,
+                myE3Definition->myDetectPersons,
+                myE3Definition->myOpenEntry,
+                myE3Definition->myExpectArrival));
         det->updateParameters(myE3Definition->getParametersMap());
         // add to net
-        myNet.getDetectorControl().add(SUMO_TAG_ENTRY_EXIT_DETECTOR, det, myE3Definition->myDevice, myE3Definition->mySampleInterval);
+        myNet.getDetectorControl().add(SUMO_TAG_ENTRY_EXIT_DETECTOR, det.release(), myE3Definition->myDevice, myE3Definition->mySampleInterval);
     } else {
         WRITE_WARNING(toString(SUMO_TAG_E3DETECTOR) + " with id = '" + myE3Definition->myID + "' will not be created because is empty (no " + toString(SUMO_TAG_DET_ENTRY) + " or " + toString(SUMO_TAG_DET_EXIT) + " was defined)")
     }

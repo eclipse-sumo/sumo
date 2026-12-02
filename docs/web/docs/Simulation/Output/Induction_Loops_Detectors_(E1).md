@@ -50,6 +50,16 @@ The attributes:
 | length         | float    | length of the detection zone downstream of **pos** (default *0*)                       |
 | mesoTLS        | bool     | If set to *true*, this inductionLoop will be usable by actuated traffic lights when running [meso](../Meso.md) |
 
+### Limit gaps between route edges
+
+The `nextEdges` filter allows any number of intervening route edges by default. Set the detector parameter `nextEdges.maxGap` to a non-negative integer to limit intervening edges between consecutive matches. The first listed edge can occur anywhere on the remaining route. Set the parameter to `0` to require consecutive route edges, or to `-1` to allow gaps of any length. A single internal edge still uses the regular next-edge check.
+
+```xml
+<inductionLoop id="loop" lane="approach_0" pos="10" file="detectors.xml" nextEdges="first second">
+    <param key="nextEdges.maxGap" value="0"/>
+</inductionLoop>
+```
+
 ## Generated Output
 
 A single data line within the output of a simulated induction loop looks
