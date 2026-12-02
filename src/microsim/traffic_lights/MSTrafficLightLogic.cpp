@@ -473,11 +473,15 @@ MSTrafficLightLogic::setCurrentDurationIncrement(SUMOTime delay) {
 
 
 void MSTrafficLightLogic::initMesoTLSPenalties() {
-    if (myLogicType == TrafficLightType::RAIL_SIGNAL) {
+    if (myLogicType == TrafficLightType::RAIL_SIGNAL
+            || (MSGlobals::gUseMesoSim && !MSNet::getInstance()->getTLSControl().isActive(this))) {
         return;
     }
     // set mesoscopic time penalties
     const Phases& phases = getPhases();
+    if (phases.empty()) {
+        return;
+    }
     const int numLinks = (int)myLinks.size();
     // warning already given if not all states are used
     assert(numLinks <= (int)phases.front()->getState().size());
@@ -542,9 +546,9 @@ void MSTrafficLightLogic::initMesoTLSPenalties() {
                     shortEdges.insert(&edge);
                     WRITE_WARNINGF(TL("Edge '%' is shorter than %m (%m) and will cause incorrect flow reduction with option --meso-tls-penalty"), edge.getID(), SHORT_EDGE, edge.getLength());
                 }
-                if (overridePenalty) {
-                    MESegment* last = MSGlobals::gMesoNet->getSegmentForEdge(edge, std::numeric_limits<double>::max()); 
-                    last->overrideTLSPenalty();
+                if (MSGlobals::gMesoNet->getSegmentForEdge(edge) != nullptr) {
+                    MESegment* last = MSGlobals::gMesoNet->getSegmentForEdge(edge, std::numeric_limits<double>::max());
+                    last->updateTLSPenalty(edgeType, overridePenalty);
                 }
             }
             link->setMesoTLSPenalty(TIME2STEPS(tlsPenalty * penalty[j] / durationSeconds));
@@ -653,6 +657,9 @@ MSTrafficLightLogic::loadState(MSTLLogicControl& tlcontrol, SUMOTime t, int step
     if (myAmActive) {
         setTrafficLightSignals(t - spentDuration);
         tlcontrol.get(getID()).switchToLoaded(this);
+        if (MSGlobals::gUseMesoSim) {
+            initMesoTLSPenalties();
+        }
     }
 }
 
