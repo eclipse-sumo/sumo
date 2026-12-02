@@ -455,7 +455,7 @@ private:
     void addLane(GNELane* lane, const NBEdge::Lane& laneAttrs, bool recomputeConnections);
 
     /// @briefdecrease the number of lanes by one. argument is only used to increase robustness (assertions)
-    void removeLane(GNELane* lane, bool recomputeConnections);
+    void removeLane(GNELane* lane, bool recomputeConnections, bool undoUnconnectedInsertion = false);
 
     /// @brief adds a connection
     void addConnection(NBEdge::Connection nbCon, bool selectAfterCreation = false);
