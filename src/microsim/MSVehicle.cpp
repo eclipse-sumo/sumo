@@ -5258,7 +5258,8 @@ MSVehicle::isFrontOnLane(const MSLane* lane) const {
 
 void
 MSVehicle::checkRewindLinkLanes(const double lengthsInFront, DriveItemVector& lfLinks) const {
-    if (MSGlobals::gUsingInternalLanes && !myLane->getEdge().isRoundabout() && !myLaneChangeModel->isOpposite()) {
+    // Check downstream space for both internal and direct junction links.
+    if (!myLane->getEdge().isRoundabout() && !myLaneChangeModel->isOpposite()) {
         double seenSpace = -lengthsInFront;
 #ifdef DEBUG_CHECKREWINDLINKLANES
         if (DEBUG_COND) {
