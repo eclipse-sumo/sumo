@@ -70,6 +70,8 @@ This can greatly speed up search as it restricts candidates to all loaded stops 
 
 A stop in a **--stops** file can carry a technical reference such as `<param key="ref:IFOPT" value="de:11000:900193002:1:50"/>`. If exactly one eligible candidate on the mapped route has a reference matching the GTFS `stop_id`, gtfs2pt uses its stop position. Otherwise it selects a position by proximity.
 
+When importing an OSM network, netconvert retains a stop node's `ref:IFOPT` in the stop file. It can also copy a platform's technical ID when a single platform and a single stop position in the same stop area share a reference.
+
 !!! note
     When obtaining stops from **--ptstop-output** the option **--ptline-output** should be set as well because this improves the OSM based stop-to-edge mapping if the OSM stop locations are themselves ambiguous.
 
