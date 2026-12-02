@@ -964,6 +964,7 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
         applyChangeProhibition(nbe, e->myChangeForward);
         applyLaneUse(nbe, e, true);
         applyTurnSigns(nbe, e->myTurnSignsForward);
+        applyMaxSpeedLanes(nbe, e->myMaxSpeedLanesForward, "maxspeed:lanes:forward");
         nbe->setTurnSignTarget(last->getID());
         if (addBikeLane && (cyclewayType == WAY_UNKNOWN || (cyclewayType & WAY_FORWARD) != 0)) {
             nbe->addBikeLane(bikeLaneWidth * offsetFactor);
@@ -1029,6 +1030,7 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
         applyChangeProhibition(nbe, e->myChangeBackward);
         applyLaneUse(nbe, e, false);
         applyTurnSigns(nbe, e->myTurnSignsBackward);
+        applyMaxSpeedLanes(nbe, e->myMaxSpeedLanesBackward, "maxspeed:lanes:backward");
         nbe->setTurnSignTarget(first->getID());
         if (addBikeLane && (cyclewayType == WAY_UNKNOWN || (cyclewayType & WAY_BACKWARD) != 0)) {
             nbe->addBikeLane(bikeLaneWidth * offsetFactor);
@@ -1620,6 +1622,29 @@ NIImporter_OpenStreetMap::applyTurnSigns(NBEdge* e, const std::vector<int>& turn
 }
 
 
+void
+NIImporter_OpenStreetMap::applyMaxSpeedLanes(NBEdge* e, const std::vector<double>& speedLanes, const std::string& key) {
+    if (speedLanes.empty()) {
+        return;
+    }
+    // no sidewalks and bike lanes have been added yet
+    const int numLanes = e->getNumLanes();
+    if ((int)speedLanes.size() != numLanes) {
+        WRITE_WARNINGF(TL("Lane count for edge '%' ('%') does not match the number of lanes defined in % ('%'). Using default speed values."),
+                       e->getID(), numLanes, key, speedLanes.size());
+        return;
+    }
+    const bool lefthand = OptionsCont::getOptions().getBool("lefthand");
+    for (int i = 0; i < numLanes; i++) {
+        if (speedLanes[i] > 0) {
+            // speedLanes stores left-to-right in direction of travel
+            const int laneIndex = lefthand ? i : numLanes - 1 - i;
+            e->setSpeed(laneIndex, speedLanes[i]);
+        }
+    }
+}
+
+
 // ---------------------------------------------------------------------------
 // definitions of NIImporter_OpenStreetMap::NodesHandler-methods
 // ---------------------------------------------------------------------------
@@ -1958,6 +1983,7 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
                 && key != "maxspeed" && key != "maxspeed:type"
                 && key != "zone:maxspeed"
                 && key != "maxspeed:forward" && key != "maxspeed:backward"
+                && key != "maxspeed:lanes" && key != "maxspeed:lanes:forward" && key != "maxspeed:lanes:backward"
                 && key != "junction" && key != "name" && key != "tracks" && key != "layer"
                 && key != "route"
                 && !StringUtils::startsWith(key, "cycleway")
@@ -2302,6 +2328,34 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
             myMaxSpeedFallbackValue = value;
         } else if (key == "maxspeed:backward" && myCurrentEdge->myMaxSpeedBackward == MAXSPEED_UNGIVEN) {
             myCurrentEdge->myMaxSpeedBackward = interpretSpeed(key, value);
+        } else if (key == "maxspeed:lanes" || key == "maxspeed:lanes:forward" || key == "maxspeed:lanes:backward") {
+            const std::vector<std::string> values = StringTokenizer(value, "|").getVector();
+            std::vector<double> speedLanes;
+            speedLanes.reserve(values.size());
+            bool anyValid = false;
+            for (const std::string& raw : values) {
+                const std::string tok = StringUtils::prune(raw);
+                if (tok.empty() || tok == "default") {
+                    speedLanes.push_back(MAXSPEED_UNGIVEN);
+                } else {
+                    const double parsed = interpretSpeed(key, tok);
+                    if (parsed > 0) {
+                        speedLanes.push_back(parsed);
+                        anyValid = true;
+                    } else {
+                        speedLanes.push_back(MAXSPEED_UNGIVEN);
+                    }
+                }
+            }
+            if (anyValid) {
+                if (key == "maxspeed:lanes") {
+                    myUnsuffixedMaxSpeedLanes = std::move(speedLanes);
+                } else if (key == "maxspeed:lanes:forward") {
+                    myCurrentEdge->myMaxSpeedLanesForward = std::move(speedLanes);
+                } else {
+                    myCurrentEdge->myMaxSpeedLanesBackward = std::move(speedLanes);
+                }
+            }
         } else if (key == "junction") {
             if ((value == "roundabout" || value == "circular") && myCurrentEdge->myIsOneWay.empty()) {
                 myCurrentEdge->myIsOneWay = "yes";
@@ -2606,6 +2660,7 @@ NIImporter_OpenStreetMap::EdgesHandler::parseBusLaneCount(const std::string& key
 void
 NIImporter_OpenStreetMap::EdgesHandler::resetWayStaging() {
     myUnsuffixedWidthLanes.clear();
+    myUnsuffixedMaxSpeedLanes.clear();
     myUnsuffixedTurnSigns.clear();
     myUnsuffixedLaneUse.clear();
     myUnsuffixedBusLanesCount = 0;
@@ -2635,6 +2690,12 @@ NIImporter_OpenStreetMap::EdgesHandler::resolveEdgeTags() {
         std::vector<double>& target = reverseOneway ? myCurrentEdge->myWidthLanesBackward : myCurrentEdge->myWidthLanesForward;
         if (target.empty()) {
             target = std::move(myUnsuffixedWidthLanes);
+        }
+    }
+    if (!myUnsuffixedMaxSpeedLanes.empty()) {
+        std::vector<double>& target = reverseOneway ? myCurrentEdge->myMaxSpeedLanesBackward : myCurrentEdge->myMaxSpeedLanesForward;
+        if (target.empty()) {
+            target = std::move(myUnsuffixedMaxSpeedLanes);
         }
     }
     if (!myUnsuffixedTurnSigns.empty()) {

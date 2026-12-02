@@ -300,6 +300,9 @@ protected:
         /// @brief Information on lane width
         std::vector<double> myWidthLanesForward;
         std::vector<double> myWidthLanesBackward;
+        /// @brief Per-lane maximum speeds (m/s, left-to-right in direction of travel; MAXSPEED_UNGIVEN inherits edge speed)
+        std::vector<double> myMaxSpeedLanesForward;
+        std::vector<double> myMaxSpeedLanesBackward;
         double myWidth;
 
     private:
@@ -458,6 +461,7 @@ protected:
 
     static void mergeTurnSigns(std::vector<int>& signs, std::vector<int> signs2);
     void applyTurnSigns(NBEdge* e, const std::vector<int>& turnSigns);
+    static void applyMaxSpeedLanes(NBEdge* e, const std::vector<double>& speedLanes, const std::string& key);
 
     /**
      * @class NodesHandler
@@ -633,6 +637,7 @@ protected:
 
         /// @brief Per-way staging cleared on <way> and resolved in resolveEdgeTags()
         std::vector<double> myUnsuffixedWidthLanes;
+        std::vector<double> myUnsuffixedMaxSpeedLanes;
         std::vector<int> myUnsuffixedTurnSigns;
         std::vector<StagedLaneUse> myUnsuffixedLaneUse;
         int myUnsuffixedBusLanesCount = 0;
