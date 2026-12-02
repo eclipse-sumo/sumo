@@ -19,6 +19,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/common/FileHelpers.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/shapes/Shape.h>
@@ -28,6 +29,21 @@
 #include <utils/xml/SUMOXMLDefinitions.h>
 
 #include "AdditionalHandler.h"
+
+
+namespace {
+
+std::string
+resolveImagePath(const std::string& image, const std::string& filename) {
+    if (image.empty() || filename.empty() || FileHelpers::isAbsolute(image)) {
+        return image;
+    }
+    // Keep loaded relative paths relative to the editor's working directory.
+    return FileHelpers::fixRelativeFileReference(FileHelpers::getConfigurationRelative(filename, image),
+                                    FileHelpers::getFileFromPath(filename, false), true);
+}
+
+} // namespace
 
 
 // ===========================================================================
@@ -43,7 +59,7 @@ AdditionalHandler::~AdditionalHandler() {}
 
 
 bool
-AdditionalHandler::beginParseAttributes(SumoXMLTag tag, const SUMOSAXAttributes& attrs) {
+AdditionalHandler::beginParseAttributes(SumoXMLTag tag, const SUMOSAXAttributes& attrs, const std::string& sourceFile) {
     // open SUMOBaseOBject
     myCommonXMLStructure.openSUMOBaseOBject();
     // check tag
@@ -161,10 +177,10 @@ AdditionalHandler::beginParseAttributes(SumoXMLTag tag, const SUMOSAXAttributes&
                 break;
             // Poly
             case SUMO_TAG_POLY:
-                parsePolyAttributes(attrs);
+                parsePolyAttributes(attrs, sourceFile);
                 break;
             case SUMO_TAG_POI:
-                parsePOIAttributes(attrs);
+                parsePOIAttributes(attrs, sourceFile);
                 break;
             // JuPedSim
             case GNE_TAG_JPS_WALKABLEAREA:
@@ -1876,7 +1892,7 @@ AdditionalHandler::parseOverheadWireClamp(const SUMOSAXAttributes& attrs) {
 
 
 void
-AdditionalHandler::parsePolyAttributes(const SUMOSAXAttributes& attrs) {
+AdditionalHandler::parsePolyAttributes(const SUMOSAXAttributes& attrs, const std::string& sourceFile) {
     // declare Ok Flag
     bool parsedOk = true;
     // needed attributes
@@ -1889,7 +1905,8 @@ AdditionalHandler::parsePolyAttributes(const SUMOSAXAttributes& attrs) {
     const double lineWidth = attrs.getOpt<double>(SUMO_ATTR_LINEWIDTH, id.c_str(), parsedOk, Shape::DEFAULT_LINEWIDTH);
     const double layer = attrs.getOpt<double>(SUMO_ATTR_LAYER, id.c_str(), parsedOk, Shape::DEFAULT_LAYER);
     const std::string type = attrs.getOpt<std::string>(SUMO_ATTR_TYPE, id.c_str(), parsedOk, Shape::DEFAULT_TYPE);
-    const std::string imgFile = attrs.getOpt<std::string>(SUMO_ATTR_IMGFILE, id.c_str(), parsedOk, Shape::DEFAULT_IMG_FILE);
+    const std::string imgFile = resolveImagePath(
+        attrs.getOpt<std::string>(SUMO_ATTR_IMGFILE, id.c_str(), parsedOk, Shape::DEFAULT_IMG_FILE), sourceFile);
     const double angle = attrs.getOpt<double>(SUMO_ATTR_ANGLE, id.c_str(), parsedOk, Shape::DEFAULT_ANGLE);
     const std::string name = attrs.getOpt<std::string>(SUMO_ATTR_NAME, id.c_str(), parsedOk, Shape::DEFAULT_NAME);
     const double height = attrs.getOpt<double>(SUMO_ATTR_HEIGHT, id.c_str(), parsedOk, Shape::DEFAULT_HEIGHT);
@@ -1917,7 +1934,7 @@ AdditionalHandler::parsePolyAttributes(const SUMOSAXAttributes& attrs) {
 
 
 void
-AdditionalHandler::parsePOIAttributes(const SUMOSAXAttributes& attrs) {
+AdditionalHandler::parsePOIAttributes(const SUMOSAXAttributes& attrs, const std::string& sourceFile) {
     // declare Ok Flag
     bool parsedOk = true;
     // check that x and y are defined together
@@ -1954,7 +1971,8 @@ AdditionalHandler::parsePOIAttributes(const SUMOSAXAttributes& attrs) {
     const std::string type = attrs.getOpt<std::string>(SUMO_ATTR_TYPE, "", parsedOk, Shape::DEFAULT_TYPE);
     std::string icon = attrs.getOpt<std::string>(SUMO_ATTR_ICON, "", parsedOk, SUMOXMLDefinitions::POIIcons.getString(POIIcon::NONE));
     const double layer = attrs.getOpt<double>(SUMO_ATTR_LAYER, id.c_str(), parsedOk, Shape::DEFAULT_LAYER_POI);
-    const std::string imgFile = attrs.getOpt<std::string>(SUMO_ATTR_IMGFILE, "", parsedOk, Shape::DEFAULT_IMG_FILE);
+    const std::string imgFile = resolveImagePath(
+        attrs.getOpt<std::string>(SUMO_ATTR_IMGFILE, "", parsedOk, Shape::DEFAULT_IMG_FILE), sourceFile);
     const double width = attrs.getOpt<double>(SUMO_ATTR_WIDTH, id.c_str(), parsedOk, Shape::DEFAULT_IMG_WIDTH);
     const double height = attrs.getOpt<double>(SUMO_ATTR_HEIGHT, id.c_str(), parsedOk, Shape::DEFAULT_IMG_HEIGHT);
     const double angle = attrs.getOpt<double>(SUMO_ATTR_ANGLE, id.c_str(), parsedOk, Shape::DEFAULT_ANGLE);
