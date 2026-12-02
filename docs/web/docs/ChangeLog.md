@@ -1,7 +1,7 @@
 ---
 title: ChangeLog
 ---
-## Git Main ([nightly development builds](https://sumo.dlr.de/docs/Downloads.php#nightly_snapshots))
+## Version 1.29.0 (03.12.2026)
 
 ### Bugfixes
 

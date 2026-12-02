@@ -149,8 +149,8 @@ keywords:
   - simulation
   - microscopic
   - traffic
-date-released: "2026-10-08"
-version: 1.28.0
+date-released: "2026-12-03"
+version: 1.29.0
 doi: 10.5281/zenodo.24760539
 repository-code: "https://github.com/eclipse-sumo/sumo"
 type: software
@@ -158,10 +158,10 @@ url: "https://www.eclipse.dev/sumo/"
 identifiers:
   - description: "The GitHub tag"
     type: url
-    value: "https://github.com/eclipse-sumo/sumo/releases/tag/v1_28_0"
+    value: "https://github.com/eclipse-sumo/sumo/releases/tag/v1_29_0"
   - description: "The download folder"
     type: url
-    value: "https://sumo.dlr.de/releases/1.28.0/"
+    value: "https://sumo.dlr.de/releases/1.29.0/"
 license:
   - "EPL-2.0"
   - "GPL-2.0-or-later"
