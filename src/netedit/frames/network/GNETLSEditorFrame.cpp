@@ -1061,7 +1061,7 @@ GNETLSEditorFrame::TLSJunction::onCmdRenameTLS(FXObject*, FXSelector, void*) {
         myTLSEditorParent->myTLSAttributes->showTLSAttributes();
         myTLSEditorParent->myTLSPhases->showTLSPhases();
         myTLSEditorParent->myTLSFile->showTLSFile();
-    } else if (!SUMOXMLDefinitions::isValidNetID(newTLID) || myCurrentJunction->getNet()->getTLLogicCont().exist(newTLID)) {
+    } else if (!StringUtils::isValidNetID(newTLID) || myCurrentJunction->getNet()->getTLLogicCont().exist(newTLID)) {
         // set invalid color
         myTLSIDTextField->setTextColor(GUIDesignTextColorRed);
         // hide moduls

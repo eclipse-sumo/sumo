@@ -24,6 +24,7 @@
 #include <vector>
 #include <bitset>
 #include <microsim/MSNet.h>
+#include <utils/options/OptionsCont.h>
 #include <microsim/MSRoute.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
@@ -180,7 +181,7 @@ MSRailSignalControl::haveDeadlock(const SUMOVehicle* veh) const {
                 // rotate signals so their are aligned with the vehicle waiting
                 // at that signal instead of the foe that is blocking the signal
                 std::rotate(signals.begin(), signals.begin() + 1, signals.end());
-                OutputDevice& od = OutputDevice::getDeviceByOption("deadlock-output");
+                OutputDevice& od = OptionsCont::getDeviceByOption("deadlock-output");
                 if (constraints.empty()) {
                     od.openTag(SUMO_TAG_DEADLOCK);
                 } else {
