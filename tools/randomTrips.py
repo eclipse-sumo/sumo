@@ -1117,7 +1117,6 @@ def createTrips(options, trip_generator, rerunFactor=None, skipValidation=False)
         except Exception as exc:
             print(exc, file=sys.stderr)
 
-        return idx + 1
 
     with openz(options.tripfile, 'w') as fouttrips:
         sumolib.writeXMLHeader(fouttrips, "$Id$", "routes", options=options)
@@ -1174,7 +1173,8 @@ def createTrips(options, trip_generator, rerunFactor=None, skipValidation=False)
                             try:
                                 origin, destination, intermediate = generate_origin_destination(
                                     trip_generator, options, time)
-                                idx = generate_one(idx, time, arrivalTime, period, origin, destination, intermediate)
+                                generate_one(idx, time, arrivalTime, period, origin, destination, intermediate)
+                                idx += 1
                             except Exception as exc:
                                 print(exc, file=sys.stderr)
                     else:
@@ -1188,8 +1188,8 @@ def createTrips(options, trip_generator, rerunFactor=None, skipValidation=False)
                                     try:
                                         origin, destination, intermediate = generate_origin_destination(
                                             trip_generator, options, time)
-                                        idx = generate_one(idx, time, arrivalTime, period,
-                                                           origin, destination, intermediate)
+                                        generate_one(idx, time, arrivalTime, period, origin, destination, intermediate)
+                                        idx += 1
                                     except Exception as exc:
                                         print(exc, file=sys.stderr)
                             time += 1.0
