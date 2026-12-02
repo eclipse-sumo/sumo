@@ -164,7 +164,7 @@ jobs:
         sudo apt-get update
         sudo apt-get install libunwind-dev
         # jupedsim comes from the build artifact
-        sudo SKIP_JUPEDSIM=1 sumo/build_config/install_dependencies.sh
+        sudo SKIP_JUPEDSIM=1 SKIP_DOCS_PACKAGING=1 sumo/build_config/install_dependencies.sh
         sudo apt-get install $(cat sumo/build_config/tools_req_deb.txt)
         python3 -m venv testenv --system-site-packages
         source testenv/bin/activate
