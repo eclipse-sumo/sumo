@@ -3,6 +3,7 @@ of all contributors. Please note that the emails may be outdated but are kept he
 unique identification.
 The last entry is the sourceforge / github / weblate account name used when contributing. A * denotes
 entries which have been added by automated retrieval and still may need review.
+This file only lists human authors. Changes authored entirely by AI agents do not qualify.
 If you find missing or duplicate authors please open
 an issue or pull request at https://github.com/eclipse-sumo/sumo/issues
 
@@ -39,6 +40,7 @@ David C. *
 David Rusu <davidrusu.me@gmail.com> *
 Dominik Buse <buse@ccs-labs.org>
 Dominik Salles <dominik.salles@fkfs.de> Domsall
+Dong Kemu <> NearCai
 Edson Pereira <edson.pereira@joinville.sc.gov.br>
 Eric Melde <eric.melde@dlr.de> melde
 Eric Nicolay <Eric.Nicolay@dlr.de> ericnicolay
@@ -96,10 +98,12 @@ Marek Heinrich <marek.heinrich@dlr.de> mahei
 Maria Giuliana Armellini <maria.armellini@dlr.de> ArmelliniMG
 Mario Krumnow <Mario.Krumnow@tu-dresden.de> mkrumnow
 Marius Dupuis *
+Mark Colley <m.colley (at) ucl.ac.uk> M-Colley
 Markus Hartinger <Markus.Hartinger@dlr.de>
 Martin Dippold <dippold@ivt.tugraz.at>
 Martin Taraz <martin@taraz.de> martintaraz
 Mathew Robertson
+Matteo Felder <matteo.felder@gmail.com> MatteoFel
 Matthew Fullerton <matthew.fullerton@tum.de> fullerton
 Matthias Heppner <matthias@highmarket.de> heppa
 Matthias Roeckl <mroeckl@users.sf.net> mroeckl
@@ -128,15 +132,18 @@ Philip Ritzer <philip.ritzer@mailbox.org> ritzerp
 Philippe <extern.philippe.kaeufer@porsche.de> *
 Pieter Loof *
 Piotr Woznica <piwoz@users.sf.net> piwoz
+Pranav Sateesh <pranav.sateesh@transcality.com> stprnvsh
 Qichao Wang <qichao@vt.edu>
 Quentin Bragard *
 Raphael Riebl <raphael.riebl@thi.de>
 Riccardo Belletti <riccardo.belletti2@studio.unibo.it> rickybo89
 Robbin Blokpoel <robbin.blokpoel@imtech.com> rblokpoel
+Robert Alms <> robertalms
 Robert Hilbrich <robert.hilbrich@dlr.de> RobertHilbrich
 Ronald Nippold <Ronald.Nippold@dlr.de> RNippold
 sabrib <> sab-inf
 Sandesh Uppoor <suppoor@gmail.com> suppoor
+Sasan Amini <sasan.amini@transcality.com> aminissn
 Sascha Krieg <sascha.krieg@dlr.de> SaschaKrieg saschaKrieg
 Sebastian Ehmann <sebastian@dipolmoment.de>
 Simon Levente *
@@ -162,5 +169,6 @@ Walid *
 Walter Bamberger <w.bamberger@arcor.de> simsiem w-bamberger
 William Harrison Davis
 Wolfgang Schnerring <wosc@wosc.de> wosc
+wpenistone
 Xiaoxu Bei <Xiaoxu.Bei@dlr.de>
 Yun-Pang Flötteröd <Yun-Pang.Floetteroed@dlr.de> yunpangfloetteroed
