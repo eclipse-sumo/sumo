@@ -350,27 +350,33 @@ By setting option **--device.battery.track-fuel**, equipped vehicles with a conv
 
 # Coupling with an external energy simulator
 
-## Record fixed trips and charging stops
+SUMO models when vehicles travel and connect to chargers. An external energy simulator can model how those connections affect charger demand and the electricity grid. A recorded schedule supports comparisons across charging policies with fixed trips and stop times. A live TraCI connection allows charging decisions to affect how long vehicles stay at a charger.
 
-Run microscopic SUMO once with `--stop-output stops.xml --battery-output battery.xml --battery-output.precision 6`. The [stop output](../Simulation/Output/StopOutput.md) gives the vehicle ID, charging station ID, and arrival and departure times in seconds for each completed scheduled stop. Run until the relevant stops end. Use a stable mapping from SUMO vehicle and station IDs to vehicles and chargers in the energy simulator.
+## Recording fixed trips and charging stops
 
-The battery output records cumulative `totalEnergyConsumed` and `totalEnergyRegenerated` in Wh. Subtract regeneration from consumption at each point, then subtract the value at the previous departure boundary from the value at the next arrival. Use the initial battery state and a zero counter before the first trip. Divide the difference by 1000 for kWh and retain its sign. Use the consumption counters for this calculation because changes in `actualBatteryCapacity` also include charging. When the energy simulator uses a coarser time step, assign each connection to its schedule using an explicit rule for partial intervals. The schedule and trip-energy values then support repeated runs with fixed mobility.
+The [stop output](../Simulation/Output/StopOutput.md) records the vehicle ID, charging station ID, and the start and end times of each completed charging stop. A microscopic simulation can record stops and battery levels together with `--stop-output stops.xml --battery-output battery.xml --battery-output.precision 6`. A stable mapping between the vehicle and station IDs in the two simulators lets the energy simulator reproduce the connections.
 
-## Control charging stops during the simulation
+A reference run with fixed trips can record travel energy with zero charging power if the vehicles start with enough charge. The departure reading is the last battery level before the vehicle resumes driving. The first departure uses the vehicle's initial charge. The arrival reading comes from the step in which the vehicle reaches the next charging stop. If native charging is enabled, the arrival row may already include a charging transfer, so it is important to sample the arrival level before that transfer. The stored energy in Wh is available from `traci.vehicle.getParameter(vehicleID, "device.battery.chargeLevel")` or the `actualBatteryCapacity` field in the battery output.
 
-Use [TraCI](../TraCI/Interfacing_TraCI_from_Python.md) to exchange state after a completed traffic step and apply decisions before the next one. A charger managed by an external energy simulator can have its native transfer disabled with `traci.chargingstation.setChargingPower(stationID, 0)`. Use `traci.vehicle.isStoppedParking(vehicleID)` and the current stop from `traci.vehicle.getStops(vehicleID, 1)` to verify that a vehicle is parked at the intended charging station. This example uses a charging station attached to a parking area.
+The recorded trip energy is the departure charge minus the arrival charge. Dividing the difference in Wh by 1000 gives kWh. For example, a decrease from 20,000 Wh to 17,500 Wh is 2.5 kWh of net energy use. A rise in stored charge gives a negative difference. This difference captures the change in stored energy, including the battery's capacity limits. If the vehicle also charges while driving, the measurements include that transfer. The replay needs separate trip and charging intervals when the energy simulator accounts for that transfer separately.
 
-Read `device.battery.chargeLevel` and `device.battery.capacity` in Wh with `traci.vehicle.getParameter`. Add the external simulator's signed **battery-side** energy transfer to the current charge level, clamp to the battery's bounds, and write back `device.battery.chargeLevel` with `traci.vehicle.setParameter`. The external simulator records its own grid-side transfer. Update the live parking duration with `traci.vehicle.setStopParameter(vehicleID, 0, "duration", "8")` to give the active stop eight seconds of remaining dwell.
+When the energy simulator uses a coarser time step, an explicit rule for partial intervals determines which intervals contain a connection.
 
-The [runnable TraCI example](https://github.com/eclipse-sumo/sumo/tree/main/tests/complex/traci/chargingstation/external_energy_model) applies a 10 Wh transfer and increases the duration of a scheduled charging stop from four to eight seconds. In a SUMO source checkout, run:
+## Controlling charging stops during the simulation
+
+In a live coupling, SUMO supplies the vehicle's location and parking state, and the energy simulator determines how much energy the charger transfers. The energy simulator can also adjust the stop duration, for example when available charging power changes. With [TraCI](../TraCI/Interfacing_TraCI_from_Python.md), the simulators exchange state after each completed traffic step and apply decisions before the next step.
+
+For a charger attached to a parking area, `traci.vehicle.isStoppedParking(vehicleID)` and `traci.vehicle.getStops(vehicleID, 1)` identify a vehicle parked at the intended station. Calling `traci.chargingstation.setChargingPower(stationID, 0)` makes the external simulator responsible for energy transfer at that charger.
+
+The current charge and battery capacity are available in Wh as `device.battery.chargeLevel` and `device.battery.capacity`. The controller adds its signed battery-side transfer to the current charge, limits the result to the battery's bounds, and writes the result with `traci.vehicle.setParameter`. The energy simulator records the grid-side transfer separately. At the start of a charging stop, `traci.vehicle.setStopParameter(vehicleID, 0, "duration", "8")` sets the dwell time to eight seconds.
+
+The [runnable TraCI example](https://github.com/eclipse-sumo/sumo/tree/main/tests/complex/traci/chargingstation/external_energy_model) demonstrates a 10 Wh transfer and a stop that increases from four to eight seconds. In a SUMO source checkout, the following commands extract and run the example with `SUMO_HOME` set to the SUMO installation.
 
 ```sh
 python tools/extractTest.py -o ev-cosim tests/complex/traci/chargingstation/external_energy_model
 cd ev-cosim/_traci_chargingstation_external_energy_model
 python runner.py
 ```
-
-Set `SUMO_HOME` to your SUMO installation before running the example.
 
 # TraCI
 
