@@ -1243,7 +1243,14 @@ MSPModel_JuPedSim::initialize(const OptionsCont& oc) {
     } else if (myJPSModel == "CollisionFreeSpeedModelV2") {
         // Empty - did not set any parameters in old implementation
     } else if (myJPSModel == "GeneralizedCentrifugalForceModel") {
-        modelParams["strength_neighbor_repulsion"].set_number_value(oc.getFloat("pedestrian.jupedsim.strength-neighbor-repulsion"));
+        if (oc.isDefault("pedestrian.jupedsim.strength-neighbor-repulsion")) {
+            modelParams["strength_neighbor_repulsion"].set_number_value(0.3);
+        } else {
+            modelParams["strength_neighbor_repulsion"].set_number_value(oc.getFloat("pedestrian.jupedsim.strength-neighbor-repulsion"));
+        }
+        if (oc.isDefault("pedestrian.jupedsim.strength-geometry-repulsion")) {
+            strengthGeometryRepulsion = 0.2;
+        }
         modelParams["strength_geometry_repulsion"].set_number_value(strengthGeometryRepulsion);
     } else if (myJPSModel == "SocialForceModel") {
         modelParams["body_force"].set_number_value(120000.0);
