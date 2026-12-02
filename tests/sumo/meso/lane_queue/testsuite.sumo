@@ -7,6 +7,9 @@ no_queue
 # only one lane is usable for passenger cars
 laneDisallowed
 
+# Independent departure queues for passenger cars and bicycles.
+independent_departures
+
 # only one lane is usable for passenger cars
 no_queues_laneDisallowed
 

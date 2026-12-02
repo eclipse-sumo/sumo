@@ -1,0 +1,11 @@
+<routes>
+    <vType id="long_car" vClass="passenger" length="95" sigma="0" speedDev="0"/>
+    <vType id="car" vClass="passenger" sigma="0" speedDev="0"/>
+    <vType id="bike" vClass="bicycle" sigma="0" speedDev="0"/>
+    <route id="r" edges="E1"/>
+    <vehicle id="blocker" type="long_car" route="r" depart="0" departLane="1">
+        <stop lane="E1_1" endPos="98" duration="10"/>
+    </vehicle>
+    <vehicle id="queued_car" type="car" route="r" depart="0" departLane="1"/>
+    <vehicle id="independent_bike" type="bike" route="r" depart="0" departLane="0"/>
+</routes>
