@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-02T09:59:46.880158+00:00 by Eclipse SUMO sumo v1.28.0-0000000000
+<!-- generated on 2026-12-02T09:59:47.440720+00:00 by Eclipse SUMO sumo v1.28.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -47,7 +47,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <tripinfo id="ego" depart="0.00" departLane="beg_0" departPos="5.10" departPosLat="0.00" departSpeed="0.00" departDelay="0.00" arrival="-1.00" arrivalLane="" arrivalPos="-1.00" arrivalPosLat="0.00" arrivalSpeed="-1.00" duration="45.00" routeLength="12.46" waitingTime="41.00" waitingCount="1" stopTime="0.00" timeLoss="43.10" rerouteNo="0" devices="tripinfo_ego" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized="end"/>
+    <tripinfo id="across" depart="0.00" departLane="across1_0" departPos="93.75" departPosLat="0.00" departSpeed="1.50" departDelay="0.00" arrival="3.00" arrivalLane="across2_0" arrivalPos="18.55" arrivalPosLat="0.00" arrivalSpeed="9.30" duration="3.00" routeLength="20.05" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.55" rerouteNo="0" devices="tripinfo_across" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="ego" depart="0.00" departLane="beg_0" departPos="5.10" departPosLat="0.00" departSpeed="0.00" departDelay="0.00" arrival="-1.00" arrivalLane="" arrivalPos="-1.00" arrivalPosLat="0.00" arrivalSpeed="-1.00" duration="45.00" routeLength="12.45" waitingTime="41.00" waitingCount="1" stopTime="0.00" timeLoss="43.10" rerouteNo="0" devices="tripinfo_ego" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized="end"/>
     <tripinfo id="blocker" depart="0.00" departLane="middle_0" departPos="6.50" departPosLat="0.00" departSpeed="0.00" departDelay="0.00" arrival="-1.00" arrivalLane="" arrivalPos="-1.00" arrivalPosLat="0.00" arrivalSpeed="-1.00" duration="45.00" routeLength="0.01" waitingTime="0.00" waitingCount="0" stopTime="44.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_blocker" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
-    <tripinfo id="across" depart="0.00" departLane="across1_0" departPos="93.75" departPosLat="0.00" departSpeed="1.50" departDelay="0.00" arrival="-1.00" arrivalLane="" arrivalPos="-1.00" arrivalPosLat="0.00" arrivalSpeed="-1.00" duration="45.00" routeLength="1.40" waitingTime="43.00" waitingCount="1" stopTime="0.00" timeLoss="43.90" rerouteNo="0" devices="tripinfo_across" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized="end"/>
 </tripinfos>
