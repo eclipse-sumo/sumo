@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-30T08:14:42.238010-05:00 by Eclipse SUMO netconvert v1_27_1+1866-4039280d67
+<!-- generated on 2026-12-02T06:51:37.577291-05:00 by Eclipse SUMO netconvert v1_27_1+1950-b3768e2cb79
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -53,28 +53,28 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
 
     <edge id="-2" from="4" to="3" priority="11" type="highway.secondary">
-        <lane id="-2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="16.67" length="67.90" shape="70.45,116.02 2.57,117.52"/>
-        <lane id="-2_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="16.67" length="67.90" shape="70.38,112.82 2.50,114.32"/>
+        <lane id="-2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.33" length="67.90" shape="70.45,116.02 2.57,117.52"/>
+        <lane id="-2_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="22.35" length="67.90" shape="70.38,112.82 2.50,114.32"/>
     </edge>
     <edge id="-3" from="6" to="5" priority="11" type="highway.secondary">
         <lane id="-3_0" index="0" allow="pedestrian" speed="13.89" length="67.89" width="2.00" shape="72.96,229.84 5.09,231.35"/>
-        <lane id="-3_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="67.89" shape="72.91,227.24 5.04,228.75"/>
-        <lane id="-3_2" index="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="67.89" shape="72.84,224.04 4.97,225.55"/>
+        <lane id="-3_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="11.11" length="67.89" shape="72.91,227.24 5.04,228.75"/>
+        <lane id="-3_2" index="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="16.67" length="67.89" shape="72.84,224.04 4.97,225.55"/>
     </edge>
     <edge id="1" from="1" to="2" priority="10" type="highway.tertiary" spreadType="center">
-        <lane id="1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="22.22" length="67.90" shape="-0.04,-0.10 67.84,-1.60"/>
-        <lane id="1_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="22.22" length="67.90" shape="0.04,3.10 67.92,1.60"/>
+        <lane id="1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.33" length="67.90" shape="-0.04,-0.10 67.84,-1.60"/>
+        <lane id="1_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="67.90" shape="0.04,3.10 67.92,1.60"/>
     </edge>
     <edge id="2" from="3" to="4" priority="11" type="highway.secondary">
         <lane id="2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="16.67" length="67.90" shape="2.35,107.92 70.23,106.42"/>
-        <lane id="2_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="16.67" length="67.90" shape="2.42,111.12 70.30,109.62"/>
+        <lane id="2_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="22.22" length="67.90" shape="2.42,111.12 70.30,109.62"/>
     </edge>
     <edge id="3" from="5" to="6" priority="11" type="highway.secondary">
         <lane id="3_0" index="0" allow="pedestrian" speed="13.89" length="67.89" shape="4.89,222.35 72.76,220.84"/>
     </edge>
     <edge id="4" from="7" to="8" priority="14" type="highway.motorway" spreadType="center">
-        <lane id="4_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="67.90" shape="7.35,333.57 75.23,332.06"/>
-        <lane id="4_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="67.90" shape="7.43,336.77 75.31,335.26"/>
+        <lane id="4_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="22.22" length="67.90" shape="7.35,333.57 75.23,332.06"/>
+        <lane id="4_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="36.39" length="67.90" shape="7.43,336.77 75.31,335.26"/>
     </edge>
     <edge id="5" from="9" to="10" priority="11" type="highway.secondary" spreadType="center">
         <lane id="5_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="67.89" shape="9.82,444.79 77.69,443.28"/>
