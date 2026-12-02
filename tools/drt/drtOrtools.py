@@ -29,7 +29,6 @@ import os
 import sys
 import argparse
 
-import ortools_pdp
 import orToolsDataModel
 
 # we need to import python modules from the $SUMO_HOME/tools directory
@@ -55,6 +54,8 @@ TranslatedSolutions = Dict[int, Tuple[RequestOrder, Cost, NodeOrder]]
 def dispatch(time_limit: int, solution_requests: TranslatedSolutions,
              data: orToolsDataModel.ORToolsDataModel, verbose: bool) -> TranslatedSolutions | None:
     """Dispatch using ortools."""
+    import ortools_pdp
+
     if verbose:
         print('Start solving the problem.')
     solution_ortools = ortools_pdp.main(data, time_limit, verbose)
@@ -173,7 +174,7 @@ def get_max_time() -> int:
         return max_sim_time
 
 
-def solution_by_requests(solution_ortools: ortools_pdp.ORToolsSolution | None,
+def solution_by_requests(solution_ortools: Dict[int, Tuple[NodeOrder, Cost]] | None,
                          data: orToolsDataModel.ORToolsDataModel, verbose: bool = False) -> TranslatedSolutions | None:
     """Translate solution from ortools to SUMO requests."""
     if solution_ortools is None:
@@ -389,6 +390,8 @@ def check_set_arguments(arguments: argparse.Namespace):
 if __name__ == "__main__":
 
     arguments = get_arguments()
+    # Require the solver before starting SUMO.
+    import ortools_pdp  # noqa: F401
     check_set_arguments(arguments)
     # this script has been called from the command line. It will start sumo as a
     # server, then connect and run
