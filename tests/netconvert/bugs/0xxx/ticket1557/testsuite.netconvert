@@ -1,0 +1,8 @@
+# Filtering the east approach preserves the loaded signal program.
+filtered_approach
+
+# A state with no associated connection still produces a warning.
+unrelated_unused_state
+
+# Grouping changes state indices and keeps its own diagnostics.
+grouped_after_filtering
