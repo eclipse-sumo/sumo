@@ -84,7 +84,7 @@ title: ChangeLog
   - Fixed invalid track direction when processing OSM data with option **--railway.topology.repair** #18349
   - Options **--railway.topology.repair.stop-turn** now takes effect during initial network import #18452
   - OSM: fixed missing public transport stops #18454
-  - OSM: various minor fixes when parsing turn restriction, speed units and busway lane counts #19410
+  - OSM: various minor fixes when parsing turn restriction, speed units, directional speeds, oneway streets and busway lane counts #19410, #19415
   - OSM: Disallow pedestrians on sidewalk:left=separate #19412
   - Fixed non-deterministic roundabout guessing #18375  
   - Fixed missing traffic light signal at pedestrian crossing #18599
@@ -180,6 +180,7 @@ title: ChangeLog
   - Added options for setting default actuated tls params #10836
   - OSM: default typemap now imports railway=narrow_gauge #18447
   - OSM: now importing ETCS2 block signals. When setting option **--osm.etcs-moving-block** the corresponding tracks default to moving-block behavior. #18492
+  - OSM: now warning about inconsistent lane number information, using the lower value #10315
   - Option **--railway.signal.guess.by-stops** no longer creates useless signals at terminal stops #18531
   - Added option **--keep-edges.components.keep-ptstops**. Settings this to `false` allows dropping rail components despite having public transport stops #18535
   - Connections and crossings now support user-defined params #4360
@@ -220,6 +221,8 @@ title: ChangeLog
   - netdiff.py: added option **--ignore-attributes** to limit difference detection #11824
   - xml2csv.py: added option **--decimal-separator** to simplify output that the German version of Excel can read #1497
   - randomTrips.py: avoid superfluous calls to duarouter to speed up processing #18113
+  - randomTrips.py: Added option **--fringe-probability** to generate a defined proportion of trips on the network boundary (**--fringe-factor** is relative to the total number of fringe edges so it may require multiple attempts to set a proportion#19685
+  - randomTrips.py: Added option **--edge-type-probability-file** to generate a defined proportion of trips on specific edge types (or routingTypes). This is the same simplification as for **--fringe-probability** #15882
   - duaIterate.py: Added option **--max-teleport-ratio** which adapts traffic scaling to congestion and avoids gridlook #1408
   - cutRoutes.py: now compatible with persons #12246
   - osmMapReview.py: new tool to help prepare OpenStreetMap review reports from SUMO diagnostics #19153
@@ -242,6 +245,7 @@ title: ChangeLog
 - CI builds on GitHub only run a reduced set of platforms and python versions for PRs now #18694
 - local docs avoid internet access until user request #17247
 - We do not provide [manylinux2014](https://github.com/pypa/manylinux#manylinux2014-centos-7-based-glibc-217) wheels anymore #18438
+- Added [tutorial](Tutorials/Cutting_a_Scenario.md) for cutting a smaller scenario from a bigger one #19722
 
 
 ## Version 1.28.0 (08.10.2026)
