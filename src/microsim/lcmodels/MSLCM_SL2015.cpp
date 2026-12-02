@@ -19,7 +19,6 @@
 /****************************************************************************/
 #include <config.h>
 
-#include <cmath>
 #include <iostream>
 #include <utils/common/RandHelper.h>
 #include <utils/common/StringUtils.h>
@@ -374,11 +373,6 @@ MSLCM_SL2015::_patchSpeed(double min, const double wanted, double max, const MSC
     for (auto i : myLCAccelerationAdvices) {
         double accel = i.first;
         double v = myVehicle.getSpeed() + ACCEL2SPEED(accel);
-
-        // Converting between speed and acceleration can round advice below the minimum.
-        if (v < min && v == std::nextafter(min, -std::numeric_limits<double>::infinity())) {
-            v = min;
-        }
         if (v >= min && v <= max) {
             if (i.second & LCA_CHANGE_TO_HELP) {
                 nVSafe = MIN2(v * coopWeight + (1 - coopWeight) * wanted, nVSafe);
@@ -3020,7 +3014,7 @@ MSLCM_SL2015::checkStrategicChange(int ret,
             double deltaV = 0.;
             double vSafe = 0.;
             if (canOvertakeRight(nv, cld.second, myVehicle.getLane()->getVehicleMaxSpeed(&myVehicle) - neighLane.getVehicleMaxSpeed(nv), HELP_OVERTAKE, vSafe, deltaV)) {
-                addLCSpeedAdvice(vSafe, LCA_MLEFT);
+                addNoOvertakeRightSpeedAdvice(vSafe, LCA_MLEFT);
                 if (vSafe < myVehicle.getSpeed()) {
                     mySpeedGainProbabilityRight += myVehicle.getActionStepLengthSecs() * myChangeProbThresholdLeft / 3;
                 }
