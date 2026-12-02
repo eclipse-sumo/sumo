@@ -39,7 +39,7 @@
 // ===========================================================================
 // constants
 // ===========================================================================
-const std::string GUINewsFeed::DEFAULT_URL = "https://bsky.app/profile/eclipse-sumo.bsky.social/rss";
+const std::string GUINewsFeed::DEFAULT_URL = "https://eclipse.dev/sumo/feed/news.xml";
 const time_t GUINewsFeed::MIN_INTERVAL = 30 * 24 * 60 * 60;
 
 #define NEWS_REG_SECTION "NEWS"
@@ -63,9 +63,8 @@ FXIMPLEMENT(GUINewsFeed, FXObject, GUINewsFeedMap, ARRAYNUMBER(GUINewsFeedMap))
 // ===========================================================================
 // helpers
 // ===========================================================================
-namespace {
 #ifdef HAVE_CURL
-size_t
+static size_t
 collect(char* data, size_t size, size_t nmemb, void* userdata) {
     std::string* result = static_cast<std::string*>(userdata);
     const size_t bytes = size * nmemb;
@@ -76,14 +75,14 @@ collect(char* data, size_t size, size_t nmemb, void* userdata) {
     return bytes;
 }
 
-int
+static int
 checkAbort(void* userdata, curl_off_t, curl_off_t, curl_off_t, curl_off_t) {
     return static_cast<std::atomic<bool>*>(userdata)->load() ? 1 : 0;
 }
 #endif
 
 /// @brief inserts line breaks at spaces so that lines have at most the given number of bytes (if possible)
-std::string
+static std::string
 wrapLine(const std::string& line, const size_t width) {
     std::string result;
     size_t lineStart = 0;
@@ -101,8 +100,8 @@ wrapLine(const std::string& line, const size_t width) {
     return result + line.substr(lineStart);
 }
 
-/// @brief returns the text of the first <tag> element in xml (starting at pos), unwrapping CDATA
-bool
+/// @brief returns the text of the first <tag> element in xml (starting at pos), the feed is created by tools/newsfeed.py
+static bool
 getElement(const std::string& xml, const std::string& tag, size_t& pos, std::string& result) {
     const std::string open = "<" + tag;
     size_t start = pos;
@@ -122,39 +121,27 @@ getElement(const std::string& xml, const std::string& tag, size_t& pos, std::str
         return false;
     }
     result = StringUtils::trim(xml.substr(contentStart + 1, end - contentStart - 1));
-    if (result.compare(0, 9, "<![CDATA[") == 0 && result.size() >= 12) {
-        result = result.substr(9, result.size() - 12);
-    } else {
-        result = StringUtils::replace(result, "&lt;", "<");
-        result = StringUtils::replace(result, "&gt;", ">");
-        result = StringUtils::replace(result, "&quot;", "\"");
-        result = StringUtils::replace(result, "&apos;", "'");
-        result = StringUtils::replace(result, "&#xA;", "\n");
-        result = StringUtils::replace(result, "&#34;", "\"");
-        result = StringUtils::replace(result, "&#39;", "'");
-        result = StringUtils::replace(result, "&amp;", "&");
-    }
+    result = StringUtils::replace(result, "&lt;", "<");
+    result = StringUtils::replace(result, "&gt;", ">");
+    result = StringUtils::replace(result, "&amp;", "&");
     pos = end;
     return true;
 }
 
-/// @brief parses an RFC 822 date like "Thu, 19 Nov 2026 10:00:00 +0000" or "19 Nov 2026 10:00 +0000" (the time zone is treated as UTC)
-time_t
+/// @brief parses an RFC 822 date like "Thu, 19 Nov 2026 10:00:00 +0000" (always UTC)
+static time_t
 parseDate(const std::string& text) {
-    for (const char* format : {"%a, %d %b %Y %H:%M:%S", "%d %b %Y %H:%M"}) {
-        std::tm tm = {};
-        std::istringstream in(text);
-        in >> std::get_time(&tm, format);
-        if (!in.fail()) {
-#ifdef _MSC_VER
-            return _mkgmtime(&tm);
-#else
-            return timegm(&tm);
-#endif
-        }
+    std::tm tm = {};
+    std::istringstream in(text);
+    in >> std::get_time(&tm, "%a, %d %b %Y %H:%M:%S");
+    if (in.fail()) {
+        return 0;
     }
-    return 0;
-}
+#ifdef _MSC_VER
+    return _mkgmtime(&tm);
+#else
+    return timegm(&tm);
+#endif
 }
 
 
@@ -315,9 +302,8 @@ GUINewsFeed::onFetched(FXObject*, FXSelector, void*) {
 }
 
 
-namespace {
 /// @brief adds a row of labels to parent, words that look like URLs (with or without scheme) become clickable links
-void
+static void
 addRichLine(FXComposite* parent, const std::string& line) {
     static const std::regex urlRegex("^(https?://\\S+|([A-Za-z0-9-]+\\.)+[A-Za-z]{2,}(/\\S*)?)$");
     const char* const leadChars = "(\"'";
@@ -350,7 +336,6 @@ addRichLine(FXComposite* parent, const std::string& line) {
         first = false;
     }
     flush();
-}
 }
 
 
