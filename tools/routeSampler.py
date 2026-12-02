@@ -251,6 +251,7 @@ class Routes:
         self.vehAttrs = []
         self.namedRoutes = {}  # id -> index in all
         namedRouteStops = {}  # id -> stops
+        namedRouteDistributions = {}  # id -> distribution
         self.vTypes = []
         self.originalDemand = [] if keepDemand else None
         self.demandDefinitions = []
@@ -264,6 +265,50 @@ class Routes:
                 self.routeStops[edges].append([stop.toXML() for stop in stops])
             if self.originalDemand is not None:
                 self.originalDemand.append(demand)
+
+        def addNamedDistribution(distribution, attrs, depart, vehStops, demand):
+            routeIDs = (distribution.routes or '').split()
+            probabilities = (distribution.probabilities or '').split()
+            alternatives = [(routeID, None, probabilities[i] if i < len(probabilities) else None)
+                            for i, routeID in enumerate(routeIDs)]
+            for route in distribution.route or []:
+                routeID = route.refId if not route.edges else None
+                alternatives.append((routeID, route, route.probability))
+
+            activeIdx = int(distribution.last) if distribution.last is not None else len(alternatives) - 1
+            for index, (routeID, route, probability) in enumerate(alternatives):
+                if routeID is None:
+                    edges = tuple(route.edges.split())
+                    routeStops = list(route.stop or [])
+                else:
+                    edges = self.all[self.namedRoutes[routeID]]
+                    routeStops = list(namedRouteStops.get(routeID, []))
+                if not edges:
+                    continue
+
+                weight = 1
+                if probability is not None:
+                    self.withProb += 1
+                    weight = float(probability)
+                if weight <= 0:
+                    print("Warning: probability must be positive for route in distribution '%s'" % distribution.id,
+                          file=sys.stderr)
+                    weight = 0
+
+                vehicle = ET.fromstring(demand)
+                if routeID is not None:
+                    vehicle.set('route', routeID)
+                else:
+                    del vehicle.attrib['route']
+                    routeElement = ET.fromstring(route.toXML())
+                    # Distribution membership metadata has no field in a vehicle route.
+                    for attr in ('id', 'refId', 'reason', 'replacedOnEdge', 'replacedOnIndex', 'replacedAtTime'):
+                        routeElement.attrib.pop(attr, None)
+                    routeElement.tail = vehicle.text
+                    vehicle.insert(0, routeElement)
+                routeDemand = ET.tostring(vehicle, encoding="unicode")
+                addEntry(edges, attrs, depart if index == activeIdx else None, weight,
+                         routeStops + vehStops, routeDemand)
 
         for routefile in routefiles:
             warned = False
@@ -290,6 +335,8 @@ class Routes:
                     if prob <= 0:
                         print("Warning: probability must be positive for route '%s'" % tag.id, file=sys.stderr)
                         prob = 0
+                elif tag.name == 'routeDistribution' and keepDemand:
+                    namedRouteDistributions[tag.id] = tag
                 elif tag.name == 'vehicle' or tag.name == 'flow':
                     attrs = tuple(tag.getAttributes())
                     if tag.hasAttribute('depart'):
@@ -303,6 +350,9 @@ class Routes:
                         except ValueError:
                             depart = None
                     vehStops = list(tag.stop) if tag.stop else []
+                    if demand is not None and tag.hasAttribute('route') and tag.route in namedRouteDistributions:
+                        addNamedDistribution(namedRouteDistributions[tag.route], attrs, depart, vehStops, demand)
+                        continue
                     if tag.hasAttribute('route'):
                         edges = self.all[self.namedRoutes[tag.route]]
                         stops = list(namedRouteStops.get(tag.route, []))
