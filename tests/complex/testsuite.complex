@@ -1,6 +1,9 @@
 # whether broken networks are handled correctly
 broken_nets
 
+# Workflow approval uses bounded searches for waiting runs.
+workflow_approval_pagination
+
 # complex sumo tests
 sumo
 
