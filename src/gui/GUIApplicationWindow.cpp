@@ -1749,7 +1749,7 @@ GUIApplicationWindow::onCmdFullScreen(FXObject*, FXSelector, void*) {
     }
     myAmFullScreen = !myAmFullScreen;
     if (myAmFullScreen) {
-        myWasMaximizedBeforeFullScreen = isMaximized();
+        myWasMaximizedBeforeFullScreen = isMaximized() == TRUE;
         getApp()->reg().writeIntEntry("SETTINGS", "x", getX());
         getApp()->reg().writeIntEntry("SETTINGS", "y", getY());
         getApp()->reg().writeIntEntry("SETTINGS", "width", getWidth());

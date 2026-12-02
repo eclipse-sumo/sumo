@@ -229,6 +229,10 @@ GUINewsFeed::fetch() {
         curl_easy_setopt(curl, CURLOPT_TIMEOUT, 15L);
         curl_easy_setopt(curl, CURLOPT_NOSIGNAL, 1L);
         curl_easy_setopt(curl, CURLOPT_FAILONERROR, 1L);
+#if defined(WIN32) && LIBCURL_VERSION_NUM >= 0x074700
+        // OpenSSL builds have no CA bundle on Windows, use the system store; do not fail if revocation servers are unreachable (Schannel)
+        curl_easy_setopt(curl, CURLOPT_SSL_OPTIONS, (long)(CURLSSLOPT_NATIVE_CA | CURLSSLOPT_REVOKE_BEST_EFFORT));
+#endif
         curl_easy_setopt(curl, CURLOPT_USERAGENT, "sumo-gui-news");
         curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, collect);
         curl_easy_setopt(curl, CURLOPT_WRITEDATA, &document);
@@ -370,7 +374,9 @@ GUINewsFeed::onCmdShow(FXObject*, FXSelector, void*) {
         }
         // the title (if any) is followed by the description
         std::vector<std::string> lines;
-        for (const std::string& part : {item.title, item.description}) {
+        for (const std::string& part : {
+                    item.title, item.description
+                }) {
             std::istringstream in(part);
             std::string line;
             while (std::getline(in, line)) {
