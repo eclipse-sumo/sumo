@@ -1341,7 +1341,10 @@ TraCIServer::postProcessSimulationStep() {
                                     || find(myVehicleStateChanges[MSNet::VehicleState::ARRIVED].begin(), myVehicleStateChanges[MSNet::VehicleState::ARRIVED].end(), s.id) != myVehicleStateChanges[MSNet::VehicleState::ARRIVED].end());
 
         bool isArrivedPerson = (s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_CONTEXT) && MSNet::getInstance()->getPersonControl().get(s.id) == nullptr;
-        if ((s.endTime < t) || isArrivedVehicle || isArrivedPerson) {
+        const ShapeContainer& shapes = MSNet::getInstance()->getShapeContainer();
+        const bool isRemovedShape = ((s.commandId == libsumo::CMD_SUBSCRIBE_POI_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_POI_CONTEXT) && shapes.getPOIs().get(s.id) == nullptr)
+                                    || ((s.commandId == libsumo::CMD_SUBSCRIBE_POLYGON_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_POLYGON_CONTEXT) && shapes.getPolygons().get(s.id) == nullptr);
+        if ((s.endTime < t) || isArrivedVehicle || isArrivedPerson || isRemovedShape) {
             i = eraseSubscription(i);
             continue;
         }
