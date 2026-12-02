@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-10-16T15:19:56.148024+01:00 by Eclipse SUMO sumo v1_24_0+1462-92869d8c101
+<!-- generated on 2026-12-01T13:08:53.532192+01:00 by Eclipse SUMO sumo v1_28_0+0961-1c1141bc7d2
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -29,10 +29,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </time>
 
     <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
+    </processing>
+
+    <persons>
         <pedestrian.model value="jupedsim"/>
         <pedestrian.jupedsim.model value="GeneralizedCentrifugalForce"/>
-    </processing>
+    </persons>
 
     <report>
         <xml-validation value="never"/>
@@ -470,74 +475,32 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <person id="p_0" x="195.37" y="-1.60" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="95.37" edge="E1" slope="0.00"/>
     </timestep>
     <timestep time="142.00">
-        <person id="p_0" x="196.72" y="-1.60" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.35" pos="96.72" edge="E1" slope="0.00"/>
+        <person id="p_0" x="196.73" y="-1.60" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.36" pos="96.73" edge="E1" slope="0.00"/>
     </timestep>
     <timestep time="143.00">
-        <person id="p_0" x="197.41" y="-1.60" angle="90.00" type="DEFAULT_PEDTYPE" speed="0.69" pos="97.41" edge="E1" slope="0.00"/>
+        <person id="p_0" x="197.69" y="-1.60" angle="90.00" type="DEFAULT_PEDTYPE" speed="0.96" pos="97.69" edge="E1" slope="0.00"/>
     </timestep>
-    <timestep time="144.00">
-        <person id="p_0" x="197.66" y="-1.60" angle="90.00" type="DEFAULT_PEDTYPE" speed="0.26" pos="97.66" edge="E1" slope="0.00"/>
-    </timestep>
-    <timestep time="145.00">
-        <person id="p_0" x="197.73" y="-1.60" angle="173.90" type="DEFAULT_PEDTYPE" speed="0.06" pos="97.73" edge="E1" slope="0.00"/>
-    </timestep>
-    <timestep time="146.00">
-        <person id="p_0" x="197.75" y="-1.60" angle="173.94" type="DEFAULT_PEDTYPE" speed="0.02" pos="97.75" edge="E1" slope="0.00"/>
-    </timestep>
-    <timestep time="147.00">
-        <person id="p_0" x="197.77" y="-1.60" angle="174.00" type="DEFAULT_PEDTYPE" speed="0.02" pos="97.77" edge="E1" slope="0.00"/>
-    </timestep>
-    <timestep time="148.00">
-        <person id="p_0" x="197.79" y="-1.60" angle="174.06" type="DEFAULT_PEDTYPE" speed="0.02" pos="97.79" edge="E1" slope="0.00"/>
-    </timestep>
-    <timestep time="149.00">
-        <person id="p_0" x="197.81" y="-1.60" angle="174.12" type="DEFAULT_PEDTYPE" speed="0.02" pos="97.81" edge="E1" slope="0.00"/>
-    </timestep>
-    <timestep time="150.00">
-        <person id="p_0" x="197.83" y="-1.60" angle="174.18" type="DEFAULT_PEDTYPE" speed="0.02" pos="97.83" edge="E1" slope="0.00"/>
-    </timestep>
-    <timestep time="151.00">
-        <person id="p_0" x="197.85" y="-1.60" angle="174.24" type="DEFAULT_PEDTYPE" speed="0.02" pos="97.85" edge="E1" slope="0.00"/>
-    </timestep>
-    <timestep time="152.00">
-        <person id="p_0" x="197.87" y="-1.60" angle="174.31" type="DEFAULT_PEDTYPE" speed="0.02" pos="97.87" edge="E1" slope="0.00"/>
-    </timestep>
-    <timestep time="153.00">
-        <person id="p_0" x="197.89" y="-1.60" angle="174.37" type="DEFAULT_PEDTYPE" speed="0.02" pos="97.89" edge="E1" slope="0.00"/>
-    </timestep>
-    <timestep time="154.00">
-        <person id="p_0" x="197.91" y="-1.60" angle="174.43" type="DEFAULT_PEDTYPE" speed="0.02" pos="97.91" edge="E1" slope="0.00"/>
-    </timestep>
-    <timestep time="155.00">
-        <person id="p_0" x="197.93" y="-1.60" angle="174.49" type="DEFAULT_PEDTYPE" speed="0.02" pos="97.93" edge="E1" slope="0.00"/>
-    </timestep>
-    <timestep time="156.00">
-        <person id="p_0" x="197.95" y="-1.60" angle="174.55" type="DEFAULT_PEDTYPE" speed="0.02" pos="97.95" edge="E1" slope="0.00"/>
-    </timestep>
-    <timestep time="157.00">
-        <person id="p_0" x="197.97" y="-1.60" angle="174.61" type="DEFAULT_PEDTYPE" speed="0.02" pos="97.97" edge="E1" slope="0.00"/>
-    </timestep>
-    <timestep time="158.00">
-        <person id="p_0" x="197.98" y="-1.60" angle="174.67" type="DEFAULT_PEDTYPE" speed="0.02" pos="97.98" edge="E1" slope="0.00"/>
-    </timestep>
-    <timestep time="159.00">
-        <person id="p_0" x="198.00" y="-1.60" angle="174.73" type="DEFAULT_PEDTYPE" speed="0.02" pos="98.00" edge="E1" slope="0.00"/>
-    </timestep>
-    <timestep time="160.00">
-        <person id="p_0" x="198.02" y="-1.60" angle="174.78" type="DEFAULT_PEDTYPE" speed="0.02" pos="98.02" edge="E1" slope="0.00"/>
-    </timestep>
-    <timestep time="161.00">
-        <person id="p_0" x="198.04" y="-1.60" angle="174.84" type="DEFAULT_PEDTYPE" speed="0.02" pos="98.04" edge="E1" slope="0.00"/>
-    </timestep>
-    <timestep time="162.00">
-        <person id="p_0" x="198.06" y="-1.60" angle="174.90" type="DEFAULT_PEDTYPE" speed="0.02" pos="98.06" edge="E1" slope="0.00"/>
-    </timestep>
-    <timestep time="163.00">
-        <person id="p_0" x="198.07" y="-1.60" angle="174.95" type="DEFAULT_PEDTYPE" speed="0.02" pos="98.07" edge="E1" slope="0.00"/>
-    </timestep>
-    <timestep time="164.00">
-        <person id="p_0" x="198.09" y="-1.60" angle="175.01" type="DEFAULT_PEDTYPE" speed="0.02" pos="98.09" edge="E1" slope="0.00"/>
-    </timestep>
+    <timestep time="144.00"/>
+    <timestep time="145.00"/>
+    <timestep time="146.00"/>
+    <timestep time="147.00"/>
+    <timestep time="148.00"/>
+    <timestep time="149.00"/>
+    <timestep time="150.00"/>
+    <timestep time="151.00"/>
+    <timestep time="152.00"/>
+    <timestep time="153.00"/>
+    <timestep time="154.00"/>
+    <timestep time="155.00"/>
+    <timestep time="156.00"/>
+    <timestep time="157.00"/>
+    <timestep time="158.00"/>
+    <timestep time="159.00"/>
+    <timestep time="160.00"/>
+    <timestep time="161.00"/>
+    <timestep time="162.00"/>
+    <timestep time="163.00"/>
+    <timestep time="164.00"/>
     <timestep time="165.00"/>
     <timestep time="166.00"/>
     <timestep time="167.00"/>

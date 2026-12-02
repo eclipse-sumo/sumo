@@ -14,3 +14,4 @@ set(utils_traction_wire_STAT_SRCS
 
 add_library(utils_traction_wire STATIC ${utils_traction_wire_STAT_SRCS})
 set_property(TARGET utils_traction_wire PROPERTY PROJECT_LABEL "z_utils_traction_wire")
+target_link_libraries(utils_traction_wire PUBLIC utils_common)
