@@ -31,6 +31,8 @@
 #include <utils/router/IntermodalRouter.h>
 #include <utils/sysframe/SystemFrame.h>
 #include <microsim/devices/MSDevice_Routing.h>
+#include <mesosim/MELoop.h>
+#include <mesosim/MESegment.h>
 #include <microsim/devices/MSRoutingEngine.h>
 #include "MSGlobals.h"
 #include "MSVehicle.h"
@@ -137,6 +139,7 @@ MSInsertionControl::emitVehicles(SUMOTime time) {
     //  will be used to append those vehicles that will not be able to depart in this
     //  time step
     MSVehicleContainer::VehicleVector refusedEmits;
+    std::unordered_map<const MSEdge*, SVCPermissions> refusedMesoClasses;
 
     // go through the list of previously refused vehicles, first
     MSNet::getInstance()->lockPendingEmits();
@@ -145,7 +148,7 @@ MSInsertionControl::emitVehicles(SUMOTime time) {
         if (havePreChecked && (myEmitCandidates.count(*veh) == 0)) {
             refusedEmits.push_back(*veh);
         } else {
-            numEmitted += tryInsert(time, *veh, refusedEmits);
+            numEmitted += tryInsert(time, *veh, refusedEmits, refusedMesoClasses);
         }
     }
     myEmitCandidates.clear();
@@ -157,16 +160,32 @@ MSInsertionControl::emitVehicles(SUMOTime time) {
 
 int
 MSInsertionControl::tryInsert(SUMOTime time, SUMOVehicle* veh,
-                              MSVehicleContainer::VehicleVector& refusedEmits) {
+                              MSVehicleContainer::VehicleVector& refusedEmits,
+                              std::unordered_map<const MSEdge*, SVCPermissions>& refusedMesoClasses) {
     assert(veh->getParameter().depart <= time);
     const MSEdge& edge = *veh->getEdge();
     if (veh->isOnRoad()) {
         return 1;
     }
+    bool forceCheck = myEagerInsertionCheck || veh->getParameter().departProcedure == DepartDefinition::SPLIT;
+    const MESegment* firstSegment = MSGlobals::gUseMesoSim && !myEagerInsertionCheck && edge.getNumLanes() > 1
+                                   ? MSGlobals::gMesoNet->getSegmentForEdge(edge) : nullptr;
+    const bool separateQueues = firstSegment != nullptr && firstSegment->numQueues() > 1;
+    // A refused class cannot block a departure in queues it is unable to use.
+    if (!forceCheck && separateQueues && edge.getLastFailedInsertionTime() == time) {
+        const auto refused = refusedMesoClasses.find(&edge);
+        if (refused != refusedMesoClasses.end()) {
+            forceCheck = firstSegment->hasIndependentInsertionQueue(veh->getVClass(), refused->second);
+        }
+    }
     if ((myMaxVehicleNumber < 0 || (int)MSNet::getInstance()->getVehicleControl().getRunningVehicleNo() < myMaxVehicleNumber)
-            && edge.insertVehicle(*veh, time, false, myEagerInsertionCheck || veh->getParameter().departProcedure == DepartDefinition::SPLIT)) {
+            && edge.insertVehicle(*veh, time, false, forceCheck)) {
         // Successful insertion
         return 1;
+    }
+    if (separateQueues) {
+        const SVCPermissions vClass = veh->getVClass();
+        refusedMesoClasses[&edge] |= vClass == SVC_IGNORING ? SVCAll : vClass;
     }
     if (myMaxDepartDelay >= 0 && time - veh->getParameter().depart > myMaxDepartDelay) {
         // remove vehicles waiting too long for departure
