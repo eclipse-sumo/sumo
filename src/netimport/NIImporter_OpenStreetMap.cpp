@@ -137,6 +137,114 @@ NIImporter_OpenStreetMap::~NIImporter_OpenStreetMap() {
     }
 }
 
+namespace {
+
+// OSM ways are linked before the network builder computes turnarounds.
+NBEdge*
+getTurnSignContinuation(const NBEdge* edge) {
+    const NBNode* const node = edge->getToNode();
+    const auto& incoming = node->getIncomingEdges();
+    const auto& outgoing = node->getOutgoingEdges();
+    const NBNode* const previous = edge->getFromNode();
+    if (incoming.size() == 1 && outgoing.size() == 1) {
+        return outgoing.front()->getToNode() != previous ? outgoing.front() : nullptr;
+    }
+    if (incoming.size() == 2 && outgoing.size() == 2) {
+        const NBEdge* const other = incoming.front() == edge ? incoming.back() : incoming.front();
+        const NBNode* const following = other->getFromNode();
+        if (following != previous) {
+            if (outgoing.front()->getToNode() == previous && outgoing.back()->getToNode() == following) {
+                return outgoing.back();
+            }
+            if (outgoing.back()->getToNode() == previous && outgoing.front()->getToNode() == following) {
+                return outgoing.front();
+            }
+        }
+    }
+    return nullptr;
+}
+
+
+// An OSM way may end where its turn markings end, before the junction
+// that the markings describe.
+void
+moveTurnSignsToJunctions(NBEdgeCont& edges) {
+    const unsigned int turnMask = (int)LinkDirection::RIGHT | (int)LinkDirection::PARTRIGHT
+                                  | (int)LinkDirection::PARTLEFT | (int)LinkDirection::LEFT;
+    const unsigned int stopMask = (int)LinkDirection::NODIR | (int)LinkDirection::TURN | (int)LinkDirection::TURN_LEFTHAND;
+    const auto allModes = [](unsigned int mask) {
+        return mask | (mask << NBEdge::TURN_SIGN_SHIFT_BUS) | (mask << NBEdge::TURN_SIGN_SHIFT_TAXI)
+               | (mask << NBEdge::TURN_SIGN_SHIFT_BICYCLE);
+    };
+    const unsigned int allTurns = allModes(turnMask);
+    const unsigned int allStops = allModes(stopMask);
+    for (const auto& item : edges) {
+        NBEdge* const source = item.second;
+        if (source->getTurnSignTarget() != source->getToNode()->getID()) {
+            continue;
+        }
+        unsigned int signs = 0;
+        for (const auto& lane : source->getLanes()) {
+            signs |= static_cast<unsigned int>(lane.turnSigns);
+        }
+        if ((signs & allTurns) == 0 || (signs & allStops) != 0) {
+            continue;
+        }
+
+        std::set<const NBEdge*> visited;
+        NBEdge* target = source;
+        while (true) {
+            if (!target->getConnections().empty() || target->hasPendingConnectionRemovals()
+                    || !visited.insert(target).second) {
+                target = nullptr;
+                break;
+            }
+            NBEdge* const next = getTurnSignContinuation(target);
+            if (next == nullptr) {
+                break;
+            }
+            const NBNode* const node = target->getToNode();
+            if (node->isTLControlled() || node->isRoundabout()) {
+                target = nullptr;
+                break;
+            }
+            if (next->getTurnSignTarget().empty()
+                    || next->getStreetName() != source->getStreetName()
+                    || next->getTypeID() != source->getTypeID()
+                    || !std::equal(source->getLanes().begin(), source->getLanes().end(),
+                                   next->getLanes().begin(), next->getLanes().end(),
+                                   [](const NBEdge::Lane& from, const NBEdge::Lane& to) {
+                return from.permissions == to.permissions && to.turnSigns == 0;
+            })) {
+                target = nullptr;
+                break;
+            }
+            target = next;
+        }
+        if (target == nullptr || target == source) {
+            continue;
+        }
+        const SVCPermissions permissions = target->getPermissions() & ~SVC_PEDESTRIAN;
+        std::set<const NBNode*> exits;
+        for (const NBEdge* exit : target->getToNode()->getOutgoingEdges()) {
+            if (exit->getToNode() != target->getFromNode() && (exit->getPermissions() & permissions) != 0) {
+                exits.insert(exit->getToNode());
+            }
+        }
+        if (exits.size() < 2) {
+            continue;
+        }
+        for (int i = 0; i < source->getNumLanes(); ++i) {
+            target->getLaneStruct(i).turnSigns = source->getLaneStruct(i).turnSigns;
+            source->getLaneStruct(i).turnSigns = 0;
+        }
+        target->setTurnSignTarget(target->getToNode()->getID());
+    }
+}
+
+}
+
+
 void
 NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
     if (!oc.isSet("osm-files")) {
@@ -396,6 +504,10 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
             delete readers[idx];
         }
         idx++;
+    }
+
+    if (myImportTurnSigns) {
+        moveTurnSignsToJunctions(nb.getEdgeCont());
     }
 
     // declare additional stops that are not anchored to a (road)-way or route relation
