@@ -60,7 +60,7 @@ def res_res_pair(options, res1, res2, veh_type, veh_time_pickup,
         # if earliest drop off of req 2 before latest drop off of req 1
 
         # calculate travel times for each pair
-        res1p_res2p = pairs_dua_times.get("%s%s%s" % (res1.fromEdge, SEP, res2.fromEdge))
+        res1p_res2p = pairs_dua_times.get((res1.fromEdge, res2.fromEdge))
         if res1p_res2p is None:
             res1p_res2p = int(findRoute(res1.fromEdge, res2.fromEdge, veh_type,
                               routingMode=options.routing_mode).travelTime)
@@ -73,7 +73,7 @@ def res_res_pair(options, res1, res2, veh_type, veh_time_pickup,
         else:
             res2p_res2d = res2p_res2d[0]
 
-        res2d_res1d = pairs_dua_times.get("%s%s%s" % (res2.toEdge, SEP, res1.toEdge))
+        res2d_res1d = pairs_dua_times.get((res2.toEdge, res1.toEdge))
         if res2d_res1d is None:
             res2d_res1d = int(findRoute(res2.toEdge, res1.toEdge, veh_type,
                               routingMode=options.routing_mode).travelTime)
@@ -103,7 +103,7 @@ def res_res_pair(options, res1, res2, veh_type, veh_time_pickup,
         # calculate travel times for each pair
         res1p_res2p = rv_dict.get('%sy%s%sy' % (res1.id, SEP, res2.id))
         if res1p_res2p is None:
-            res1p_res2p = pairs_dua_times.get("%s%s%s" % (res1.fromEdge, SEP, res2.fromEdge))
+            res1p_res2p = pairs_dua_times.get((res1.fromEdge, res2.fromEdge))
             if res1p_res2p is None:
                 res1p_res2p = int(findRoute(res1.fromEdge, res2.fromEdge, veh_type,
                                             routingMode=options.routing_mode).travelTime)
@@ -111,13 +111,13 @@ def res_res_pair(options, res1, res2, veh_type, veh_time_pickup,
         else:
             res1p_res2p = res1p_res2p[0]
 
-        res2p_res1d = pairs_dua_times.get("%s%s%s" % (res2.fromEdge, SEP, res1.toEdge))
+        res2p_res1d = pairs_dua_times.get((res2.fromEdge, res1.toEdge))
         if res2p_res1d is None:
             res2p_res1d = int(findRoute(res2.fromEdge, res1.toEdge, veh_type,
                                         routingMode=options.routing_mode).travelTime)
         res2p_res1d += veh_time_dropoff
 
-        res1d_res2d = pairs_dua_times.get("%s%s%s" % (res1.toEdge, SEP, res2.toEdge))
+        res1d_res2d = pairs_dua_times.get((res1.toEdge, res2.toEdge))
         if res1d_res2d is None:
             res1d_res2d = int(findRoute(res1.toEdge, res2.toEdge, veh_type,
                                         routingMode=options.routing_mode).travelTime)
@@ -148,13 +148,13 @@ def res_res_pair(options, res1, res2, veh_type, veh_time_pickup,
         # if earliest drop off of req 2 before latest drop off of req 1
 
         # calculate travel times for each pair
-        res2p_res1p = pairs_dua_times.get("%s%s%s" % (res2.fromEdge, SEP, res1.fromEdge))
+        res2p_res1p = pairs_dua_times.get((res2.fromEdge, res1.fromEdge))
         if res2p_res1p is None:
             res2p_res1p = int(findRoute(res2.fromEdge, res1.fromEdge, veh_type,
                               routingMode=options.routing_mode).travelTime)
         res2p_res1p += veh_time_pickup
 
-        res1p_res2d = pairs_dua_times.get("%s%s%s" % (res1.fromEdge, SEP, res2.toEdge))
+        res1p_res2d = pairs_dua_times.get((res1.fromEdge, res2.toEdge))
         if res1p_res2d is None:
             res1p_res2d = int(findRoute(res1.fromEdge, res2.toEdge, veh_type,
                               routingMode=options.routing_mode).travelTime)
@@ -163,7 +163,7 @@ def res_res_pair(options, res1, res2, veh_type, veh_time_pickup,
         res2d_res1d = rv_dict.get('%sz%s%sz' % (res2.id, SEP, res1.id))
         if res2d_res1d is None:
             # if 2d1d not added to dict in steps before
-            res2d_res1d = pairs_dua_times.get("%s%s%s" % (res2.toEdge, SEP, res1.toEdge))
+            res2d_res1d = pairs_dua_times.get((res2.toEdge, res1.toEdge))
             if res2d_res1d is None:
                 res2d_res1d = int(findRoute(res2.toEdge, res1.toEdge, veh_type,
                                   routingMode=options.routing_mode).travelTime)
@@ -209,7 +209,7 @@ def res_res_pair(options, res1, res2, veh_type, veh_time_pickup,
         if not res2p_res1p or not res1d_res2d:
             # if 2p1p 1d2d not added to dict in steps before
             if not res2p_res1p:
-                res2p_res1p = pairs_dua_times.get("%s%s%s" % (res2.fromEdge, SEP, res1.fromEdge))
+                res2p_res1p = pairs_dua_times.get((res2.fromEdge, res1.fromEdge))
                 if res2p_res1p is None:
                     res2p_res1p = int(findRoute(res2.fromEdge, res1.fromEdge,
                                       veh_type, routingMode=options.routing_mode).travelTime)
@@ -217,7 +217,7 @@ def res_res_pair(options, res1, res2, veh_type, veh_time_pickup,
             else:
                 res2p_res1p = res2p_res1p[0]
             if not res1d_res2d:
-                res1d_res2d = pairs_dua_times.get("%s%s%s" % (res1.toEdge, SEP, res2.toEdge))
+                res1d_res2d = pairs_dua_times.get((res1.toEdge, res2.toEdge))
                 if res1d_res2d is None:
                     res1d_res2d = int(findRoute(res1.toEdge, res2.toEdge,
                                       veh_type, routingMode=options.routing_mode).travelTime)
@@ -248,7 +248,7 @@ def res_res_pair(options, res1, res2, veh_type, veh_time_pickup,
         # if earliest drop off of req 1 before latest pick up of req 2
 
         # calculate travel times for each pair
-        res1d_res2p = pairs_dua_times.get("%s%s%s" % (res1.toEdge, SEP, res2.fromEdge))
+        res1d_res2p = pairs_dua_times.get((res1.toEdge, res2.fromEdge))
         if res1d_res2p is None:
             res1d_res2p = int(findRoute(res1.toEdge, res2.fromEdge, veh_type,
                                         routingMode=options.routing_mode).travelTime)
@@ -264,7 +264,7 @@ def res_res_pair(options, res1, res2, veh_type, veh_time_pickup,
         # if earliest drop off of req 2 before latest pick up of req 1
 
         # calculate travel times for each pair
-        res2d_res1p = pairs_dua_times.get("%s%s%s" % (res2.toEdge, SEP, res1.fromEdge))
+        res2d_res1p = pairs_dua_times.get((res2.toEdge, res1.fromEdge))
         if res2d_res1p is None:
             res2d_res1p = int(findRoute(res2.toEdge, res1.fromEdge, veh_type,
                                         routingMode=options.routing_mode).travelTime)
@@ -302,7 +302,7 @@ def get_rv(options, res_id_new, res_id_picked, res_all,
             res_possible = False
             # add vehicle-reservation pairs
             for edge, vehicles in veh_edges.items():
-                pickup_time = pairs_dua_times.get("%s%s%s" % (edge, SEP, res.fromEdge))
+                pickup_time = pairs_dua_times.get((edge, res.fromEdge))
                 if pickup_time is None:
                     pickup_time = findRoute(edge, res.fromEdge, veh_type,
                                             routingMode=options.routing_mode).travelTime
@@ -354,7 +354,7 @@ def get_rv(options, res_id_new, res_id_picked, res_all,
 
             remove = True
             for edge, vehicles in veh_edges.items():
-                pickup_time = pairs_dua_times.get("%s%s%s" % (edge, SEP, res.fromEdge))
+                pickup_time = pairs_dua_times.get((edge, res.fromEdge))
                 if pickup_time is None:
                     pickup_time = findRoute(edge, res.fromEdge, veh_type,
                                             routingMode=options.routing_mode).travelTime
@@ -392,7 +392,7 @@ def get_rv(options, res_id_new, res_id_picked, res_all,
                     from_edge = traci.vehicle.getRoute(res.vehicle)[edge_index]
                 else:
                     from_edge = traci.vehicle.getRoadID(res.vehicle)
-                pickup_time = pairs_dua_times.get("%s%s%s" % (from_edge, SEP, res.fromEdge))
+                pickup_time = pairs_dua_times.get((from_edge, res.fromEdge))
                 if pickup_time is None:
                     pickup_time = findRoute(from_edge, res.fromEdge, veh_type,
                                             routingMode=options.routing_mode).travelTime
@@ -410,7 +410,7 @@ def get_rv(options, res_id_new, res_id_picked, res_all,
                 from_edge = traci.vehicle.getRoute(res.vehicle)[edge_index]
             else:
                 from_edge = traci.vehicle.getRoadID(res.vehicle)
-            dropoff_time = pairs_dua_times.get("%s%s%s" % (from_edge, SEP, res.toEdge))
+            dropoff_time = pairs_dua_times.get((from_edge, res.toEdge))
             if dropoff_time is None:
                 dropoff_time = int(findRoute(from_edge, res.toEdge, veh_type,
                                              routingMode=options.routing_mode).travelTime)

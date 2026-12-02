@@ -24,7 +24,7 @@ Track progress https://github.com/eclipse/sumo/issues/8256
 from __future__ import print_function
 import os
 import sys
-from itertools import combinations
+from itertools import permutations
 import subprocess
 import shutil
 
@@ -86,7 +86,7 @@ def initOptions():
     ap.add_argument("--routing-mode", type=int, default=0, help="Mode for shortest path routing. Support: 0 (default) "
                     "for routing with loaded or default speeds and 1 for routing with averaged historical speeds")
     ap.add_argument("--dua-times", action='store_true',
-                    help="Calculate travel time between edges with duarouter")
+                    help="Use empty-network travel times precomputed by duarouter")
     ap.add_argument("--tracefile", category="output", type=ArgumentParser.file,
                     help="log traci commands to the given FILE")
     ap.add_argument("--tracegetters", action='store_true',
@@ -98,30 +98,30 @@ def initOptions():
     return ap
 
 
-def find_dua_times(options):
+def find_dua_times(options, vehicle_class, max_speed, speed_factor):
     """
-    Get all combinations between start and end reservation edges and calculates
-    the travel time between all combinations with duarouter in an empty net.
+    Return empty-network travel times for directed pairs of reservation edges.
     """
 
     edge_pair_time = {}
     os.mkdir('temp_dua')
 
     # define trips between all edge combinations
-    route_edges = []
-    for person, reservation in parse_fast_nested(options.reservations,
-                                                 "person", "depart", "ride",
-                                                 ("from", "to", "lines")):
-        route_edges.extend((reservation.attr_from, reservation.to))
+    route_edges = set()
+    for _, reservation in parse_fast_nested(options.reservations,
+                                            "person", "depart", "ride",
+                                            ("from", "to", "lines")):
+        route_edges.update((reservation.attr_from, reservation.to))
+    route_edges = sorted(route_edges)
 
-    combination_edges = combinations(set(route_edges), 2)
     with open("temp_dua/dua_file.xml", "w+") as dua_file:
         dua_file.write("<routes>\n")
-        for comb_edges in list(combination_edges):
-            dua_file.write('    <trip id="%s_%s" depart="0" from="%s" to="%s"/>\n'
-                           % (comb_edges[0], comb_edges[1], comb_edges[0], comb_edges[1]))
-            dua_file.write('    <trip id="%s_%s" depart="0" from="%s" to="%s"/>\n'
-                           % (comb_edges[1], comb_edges[0], comb_edges[1], comb_edges[0]))
+        dua_file.write('    <vType id="drt" vClass="%s" maxSpeed="%s" speedFactor="%s" speedDev="0"/>\n'
+                       % (vehicle_class, max_speed, speed_factor))
+        # Use edge indices as trip IDs, since edge IDs can contain underscores.
+        for start, end in permutations(range(len(route_edges)), 2):
+            dua_file.write('    <trip id="%s_%s" type="drt" depart="0" from="%s" to="%s"/>\n'
+                           % (start, end, route_edges[start], route_edges[end]))
         dua_file.write("</routes>\n")
 
     # run duarouter:
@@ -138,9 +138,12 @@ def find_dua_times(options):
                                              "vehicle", "id", "route", "cost",
                                              optional=True):
             if route.cost:
-                edge_pair_time[trip.id] = float(route.cost)
-                pair_file.write('<pair id="%s" cost="%s"/>\n'
-                                % (trip.id, float(route.cost)))
+                start, end = map(int, trip.id.split("_"))
+                pair = (route_edges[start], route_edges[end])
+                cost = float(route.cost)
+                edge_pair_time[pair] = cost
+                pair_file.write('<pair id="%s_%s" from="%s" to="%s" cost="%s"/>\n'
+                                % (pair[0], pair[1], pair[0], pair[1], cost))
 
     # remove extra dua files
     shutil.rmtree('temp_dua')
@@ -232,16 +235,12 @@ def main():
         if options.gui_settings:
             run_traci.extend(['-g', '%s' % options.gui_settings])
 
+    pairs_dua_times = {}
     if options.dua_times:
-        if options.verbose:
-            print('Calculate travel time between edges with duarouter')
-            if not options.reservations:
-                sys.exit("please specify the reservation file with the option '--reservations'")
-            if not options.network:
-                sys.exit("please specify the sumo network file with the option '--network'")
-        pairs_dua_times = find_dua_times(options)
-    else:
-        pairs_dua_times = {}
+        if not options.reservations:
+            sys.exit("please specify the reservation file with the option '--reservations'")
+        if not options.network:
+            sys.exit("please specify the sumo network file with the option '--network'")
 
     traci.start(run_traci, traceFile=options.tracefile, traceGetters=options.tracegetters)
 
@@ -265,13 +264,19 @@ def main():
                                     'device.taxi.pickUpDuration'))
             veh_time_dropoff = float(traci.vehicle.getParameter(fleet[0],
                                      'device.taxi.dropOffDuration'))
+            if options.dua_times:
+                if options.verbose:
+                    print('Calculate travel time between edges with duarouter')
+                pairs_dua_times = find_dua_times(options, traci.vehicletype.getVehicleClass(veh_type),
+                                                 traci.vehicletype.getMaxSpeed(veh_type),
+                                                 traci.vehicletype.getSpeedFactor(veh_type))
 
         # get new reservations
         res_id_new = []
         for res in traci.person.getTaxiReservations(1):
 
             # search direct travel time
-            direct = pairs_dua_times.get("%s%s%s" % (res.fromEdge, SEP, res.toEdge))
+            direct = pairs_dua_times.get((res.fromEdge, res.toEdge))
             if direct is None:
                 direct = int(findRoute(res.fromEdge, res.toEdge, veh_type,
                              res.depart, routingMode=options.routing_mode).travelTime)
@@ -504,7 +509,7 @@ def main():
                     edges.insert(0, veh_edge)
                     # calculate travel time
                     for idx, edge in enumerate(edges[:-1]):
-                        tt_pair = pairs_dua_times.get("%s%s%s" % (edge, SEP, edges[idx+1]))
+                        tt_pair = pairs_dua_times.get((edge, edges[idx+1]))
                         if tt_pair is None:
                             tt_pair = int(findRoute(edge, edges[idx+1],
                                           veh_type, step, routingMode=options.routing_mode).travelTime)
