@@ -36,6 +36,7 @@
 #include <sstream>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/FileHelpers.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StdDefs.h>
 #include <utils/common/StringTokenizer.h>
@@ -1123,6 +1124,33 @@ OptionsCont::clone() const {
         addr.second = addr.second->clone();
     }
     return oc;
+}
+
+
+bool
+OptionsCont::createDeviceByOption(const std::string& optionName,
+                                  const std::string& rootElement,
+                                  const std::string& schemaFile,
+                                  const int maximumDepth) {
+    if (!getOptions().isSet(optionName)) {
+        return false;
+    }
+    OutputDevice& dev = OutputDevice::getDevice(getOptions().getString(optionName));
+    dev.setExpectedAttributes(0, maximumDepth);
+    if (rootElement != "") {
+        dev.writeXMLHeader(rootElement, schemaFile);
+    }
+    return true;
+}
+
+
+OutputDevice&
+OptionsCont::getDeviceByOption(const std::string& optionName) {
+    std::string devName = getOptions().getString(optionName);
+    if (!OutputDevice::deviceExists(devName)) {
+        throw InvalidArgument("Output device '" + devName + "' for option '" + optionName + "' has not been created.");
+    }
+    return OutputDevice::getDevice(devName);
 }
 
 

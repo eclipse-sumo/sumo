@@ -45,5 +45,5 @@ set(utils_gui_div_STAT_SRCS
 add_library(utils_gui_div STATIC ${utils_gui_div_STAT_SRCS})
 set_property(TARGET utils_gui_div PROPERTY PROJECT_LABEL "z_utils_gui_div")
 target_link_libraries(utils_gui_div PUBLIC utils_common utils_foxtools utils_geom utils_gui_globjects utils_gui_images
-                      utils_gui_settings utils_gui_tracker utils_gui_windows utils_iodevices utils_options utils_shapes
+                      utils_gui_settings utils_gui_tracker utils_gui_windows utils_options utils_shapes
                       ${GL2PS_LIBRARIES})

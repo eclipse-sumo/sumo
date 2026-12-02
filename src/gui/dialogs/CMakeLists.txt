@@ -16,5 +16,5 @@ set(gui_dialogs_STAT_SRCS
 add_library(gui_dialogs STATIC ${gui_dialogs_STAT_SRCS})
 set_property(TARGET gui_dialogs PROPERTY PROJECT_LABEL "z_gui_dialogs")
 target_link_libraries(gui_dialogs PUBLIC gui utils_common utils_foxtools utils_gui_div utils_gui_globjects utils_gui_images
-                      utils_gui_settings utils_gui_windows utils_iodevices utils_options)
+                      utils_gui_settings utils_gui_windows utils_options)
 add_dependencies(gui_dialogs generate-version-h)

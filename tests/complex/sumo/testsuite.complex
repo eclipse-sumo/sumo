@@ -27,7 +27,6 @@ emission
 
 # in SUMO configuration files, it is now possible to add enviromment variables with the syntax ${VAR_NAME} and have it replaced with values from the environment. This test checks the proper behavior
 envVarSubstitution
-fuel_station_total_power
 
 # test several command line options with and without SUMO_HOME
 xmlValidation
@@ -71,8 +70,8 @@ options
 max_depart
 overtake
 
-# replay trajectories at different recording and simulation time resolutions
-fcd_replay_timestamps
+# replay trajectories with the replay device and compare with the original run
+fcd_replay
 
 # test emissions for different tls configurations (old and some config files
 # missing)

@@ -49,7 +49,7 @@ namespace fs = std::experimental::filesystem;
 #include <utils/common/ToString.h>
 #include <utils/xml/XMLSubSys.h>
 #include <utils/common/FileHelpers.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include "VTypesHandler.h"
 
 
@@ -191,6 +191,8 @@ main(int argc, char** argv) {
             SystemFrame::close();
             return 0;
         }
+        SystemFrame::checkOptions(oc);
+        SystemFrame::initOutputOptions();
 
         double vMin = oc.getFloat("v-min");
         double vMax = oc.getFloat("v-max");

@@ -24,7 +24,7 @@
 
 #include <string>
 #include <utils/common/Command.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/Named.h>
 #include <utils/common/SUMOTime.h>
 

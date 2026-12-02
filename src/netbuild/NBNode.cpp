@@ -39,7 +39,7 @@
 #include <utils/common/StdDefs.h>
 #include <utils/common/ToString.h>
 #include <utils/sysframe/GeoConvHelper.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <iomanip>
 #include "NBNode.h"
 #include "NBAlgorithms.h"
