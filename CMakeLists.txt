@@ -766,8 +766,23 @@ install(DIRECTORY ${SUMO_BIN_DIR} DESTINATION bin COMPONENT runtime
 file(GLOB SUMO_ROOT_MD_FILES "*.md")
 install(FILES LICENSE AUTHORS ChangeLog CITATION.cff ${SUMO_ROOT_MD_FILES}
         DESTINATION ${DATA_PATH} COMPONENT docs OPTIONAL)
-# Documentation produced by the `userdoc`, `pydoc`, `javadoc`, `examples` targets.
-foreach (_sumo_doc_dir userdoc pydoc javadoc tutorial examples)
+# Prefer freshly generated documentation to prebuilt copies in source releases.
+set(SUMO_USERDOC_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/docs")
+if (ISOLATED_BUILD)
+    set(SUMO_USERDOC_ROOT "${CMAKE_CURRENT_BINARY_DIR}/docs")
+endif ()
+foreach (_sumo_doc_dir userdoc pydoc)
+    install(CODE "
+        set(_sumo_doc_source \"${SUMO_USERDOC_ROOT}/${_sumo_doc_dir}\")
+        if (NOT IS_DIRECTORY \"\${_sumo_doc_source}\")
+            set(_sumo_doc_source \"${CMAKE_CURRENT_SOURCE_DIR}/docs/${_sumo_doc_dir}\")
+        endif ()
+        file(INSTALL DESTINATION \"\${CMAKE_INSTALL_PREFIX}/${DATA_PATH}docs\"
+            TYPE DIRECTORY OPTIONAL FILES \"\${_sumo_doc_source}\" PATTERN \"web\" EXCLUDE)
+    " COMPONENT docs)
+endforeach ()
+# Documentation produced by the `javadoc` and `examples` targets.
+foreach (_sumo_doc_dir javadoc tutorial examples)
     install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/docs/${_sumo_doc_dir}
             DESTINATION ${DATA_PATH}docs COMPONENT docs OPTIONAL
             PATTERN "web" EXCLUDE)
@@ -959,9 +974,11 @@ set_property(TARGET doxygen PROPERTY EXCLUDE_FROM_DEFAULT_BUILD TRUE)
 set_property(TARGET doxygen PROPERTY FOLDER "doc")
 
 add_custom_target(userdoc
-    COMMAND ${Python_EXECUTABLE} ../../tools/build_config/buildPyDoc.py ../pydoc --clean
-    COMMAND mkdocs build -d ../userdoc
-    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/docs/web)
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${SUMO_USERDOC_ROOT}"
+    COMMAND ${Python_EXECUTABLE} -B ../../tools/build_config/buildPyDoc.py "${SUMO_USERDOC_ROOT}/pydoc" --clean
+    COMMAND ${CMAKE_COMMAND} -E env PYTHONDONTWRITEBYTECODE=1 mkdocs build -d "${SUMO_USERDOC_ROOT}/userdoc"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}/docs/web"
+    VERBATIM)
 set_property(TARGET userdoc PROPERTY EXCLUDE_FROM_DEFAULT_BUILD TRUE)
 set_property(TARGET userdoc PROPERTY FOLDER "doc")
 
@@ -1074,7 +1091,7 @@ if (GIT_FOUND)
         COMMAND cp ${CMAKE_BINARY_DIR}/src/version.h sumo-${PACKAGE_VERSION}/include
         COMMAND zip -rq sumo-src-${PACKAGE_VERSION}.zip sumo-${PACKAGE_VERSION}
         COMMAND tar -czf sumo-src-${PACKAGE_VERSION}.tar.gz sumo-${PACKAGE_VERSION}
-        COMMAND cp -a docs/userdoc docs/pydoc docs/javadoc docs/man sumo-${PACKAGE_VERSION}/docs
+        COMMAND cp -a "${SUMO_USERDOC_ROOT}/userdoc" "${SUMO_USERDOC_ROOT}/pydoc" docs/javadoc docs/man sumo-${PACKAGE_VERSION}/docs
         COMMAND rm -r sumo-${PACKAGE_VERSION}/docs/web/docs/images
         COMMAND ln -s ../../userdoc/images sumo-${PACKAGE_VERSION}/docs/web/docs/images
         COMMAND tar -czf sumo_${PACKAGE_VERSION}.orig.tar.gz --exclude "*.jar" sumo-${PACKAGE_VERSION}
