@@ -181,6 +181,12 @@ the offsets given).
 | **--fringe.guess.speed-threshold** {{DT_FLOAT}} | Guess disconnected edges above the given speed as outer fringe; *default:* **13.8889** |
 | **--lefthand** {{DT_BOOL}} | Assumes left-hand traffic on the network; *default:* **false** |
 | **--edges.join** {{DT_BOOL}} | Merges edges which connect the same nodes and are close to each other (recommended for VISSIM import); *default:* **false** |
+| **--tls.actuated.jam-threshold** {{DT_FLOAT}} | Sets default jam-threshold parameter for all actuation detectors; *default:* **-1** |
+| **--tls.actuated.show-detectors** {{DT_BOOL}} | Sets default show-detectors parameter for all actuation detectors; *default:* **false** |
+| **--tls.actuated.passing-time** {{DT_FLOAT}} | Sets default passing-time parameter for all actuation detectors; *default:* **-1** |
+| **--tls.actuated.detector-gap** {{DT_FLOAT}} | Sets default detector-gap parameter for all actuation detectors; *default:* **0** |
+| **--tls.actuated.detector-length** {{DT_FLOAT}} | Sets default detector-length parameter for all actuation detectors; *default:* **-1** |
+| **--tls.actuated.inactive-threshold** {{DT_FLOAT}} | Sets default inactive-threshold parameter for all actuation detectors; *default:* **-1** |
 
 ### Building Defaults
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-09-30T07:28:39.826759+01:00 by Eclipse SUMO netgenerate v1_27_1+0821-1b97e1932a8
+<!-- generated on 2026-12-02T20:52:09.038760+01:00 by Eclipse SUMO netgenerate v1_28_0+1048-adc5a290b7b9
 -->
 
 <xsd:schema elementFormDefault="qualified" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
@@ -151,6 +151,12 @@
             <xsd:element name="fringe.guess.speed-threshold" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="lefthand" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="edges.join" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="tls.actuated.jam-threshold" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="tls.actuated.show-detectors" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="tls.actuated.passing-time" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="tls.actuated.detector-gap" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="tls.actuated.detector-length" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="tls.actuated.inactive-threshold" type="floatOptionType" minOccurs="0"/>
         </xsd:all>
     </xsd:complexType>
 

@@ -163,6 +163,7 @@ this boundary are discarded in these cases.
 | **--ignore-errors** {{DT_BOOL}} | Continue on broken input; *default:* **false** |
 | **--poi-layer-offset** {{DT_FLOAT}} | Adds FLOAT to the layer value for each poi (i.e. to raise it above polygons); *default:* **0** |
 | **--flatten** {{DT_BOOL}} | Remove all z-data; *default:* **false** |
+| **--discard-overrides** {{DT_STR_LIST}} | Discard polygons if any of the given types are present and the typemape is set to discard it (even if other types match); *default:* **highway** |
 
 ### Building Defaults
 
