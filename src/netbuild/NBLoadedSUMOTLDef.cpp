@@ -69,6 +69,7 @@ NBLoadedSUMOTLDef::NBLoadedSUMOTLDef(const NBTrafficLightDefinition& def, const 
     if (sumoDef != nullptr) {
         myReconstructAddedConnections = sumoDef->myReconstructAddedConnections;
         myReconstructRemovedConnections = sumoDef->myReconstructRemovedConnections;
+        myFilteredConnectionIndices = sumoDef->myFilteredConnectionIndices;
     }
 }
 
@@ -369,6 +370,8 @@ NBLoadedSUMOTLDef::patchIfCrossingsAdded() {
 
             delete myTLLogic;
             myTLLogic = newLogic;
+            myFilteredConnectionIndices.erase(myFilteredConnectionIndices.lower_bound(numNormalLinks),
+                                              myFilteredConnectionIndices.end());
         } else if (phases.size() == 0) {
             WRITE_WARNINGF(TL("Could not patch tlLogic '%' for changed crossings"), getID());
         }
@@ -518,6 +521,7 @@ NBLoadedSUMOTLDef::reconstructLogic() {
             }
             delete myTLLogic;
             myTLLogic = newLogic;
+            myFilteredConnectionIndices.clear();
             if (newLogic != nullptr) {
                 newLogic->setID(getID());
                 newLogic->setType(getType());
@@ -573,6 +577,7 @@ NBLoadedSUMOTLDef::reconstructLogic() {
                         }
                         delete myTLLogic;
                         myTLLogic = newLogic;
+                        shiftFilteredConnectionIndices(removed);
                     }
                 }
             }
@@ -724,6 +729,7 @@ NBLoadedSUMOTLDef::groupSignals() {
     }
     for (int i = (int)unusedIndices.size() - 1; i >= 0; i--) {
         myTLLogic->deleteStateIndex(unusedIndices[i]);
+        shiftFilteredConnectionIndices(unusedIndices[i]);
     }
     cleanupStates();
     //std::cout << "oldMaxIndex=" << maxIndex << " newMaxIndex=" << getMaxIndex() << " unused=" << toString(unusedIndices) << "\n";
@@ -765,6 +771,7 @@ NBLoadedSUMOTLDef::ungroupSignals() {
         }
     }
     myTLLogic->setStateLength(index);
+    myFilteredConnectionIndices.clear();
     for (int i = 0; i < (int)states.size(); i++) {
         for (int p = 0; p < (int)states[i].size(); p++) {
             myTLLogic->setPhaseState(p, i, (LinkState)states[i][p]);
@@ -794,6 +801,7 @@ NBLoadedSUMOTLDef::copyIndices(NBTrafficLightDefinition* def) {
     }
     const int maxIndex = getMaxIndex();
     myTLLogic->setStateLength(maxIndex + 1);
+    myFilteredConnectionIndices.clear();
     for (int i = 0; i < (int)newStates.size(); i++) {
         for (int p = 0; p < (int)newStates[i].size(); p++) {
             myTLLogic->setPhaseState(p, i, (LinkState)newStates[i][p]);
@@ -818,6 +826,7 @@ NBLoadedSUMOTLDef::cleanupStates() {
     }
     for (int i = (int)unusedIndices.size() - 1; i >= 0; i--) {
         myTLLogic->deleteStateIndex(unusedIndices[i]);
+        shiftFilteredConnectionIndices(unusedIndices[i]);
     }
     if (unusedIndices.size() > 0) {
         myTLLogic->setStateLength(maxIndex + 1 - (int)unusedIndices.size());
@@ -911,9 +920,34 @@ NBLoadedSUMOTLDef::guessMinMaxDuration() {
 
 
 void
+NBLoadedSUMOTLDef::noteFilteredConnection(int linkIndex, int linkIndex2) {
+    myFilteredConnectionIndices.insert(linkIndex);
+    if (linkIndex2 != NBConnection::InvalidTlIndex) {
+        myFilteredConnectionIndices.insert(linkIndex2);
+    }
+}
+
+
+void
+NBLoadedSUMOTLDef::shiftFilteredConnectionIndices(int removedIndex) {
+    auto first = myFilteredConnectionIndices.lower_bound(removedIndex);
+    if (first != myFilteredConnectionIndices.end()) {
+        std::set<int> shifted;
+        for (auto it = first; it != myFilteredConnectionIndices.end(); ++it) {
+            if (*it > removedIndex) {
+                shifted.insert(*it - 1);
+            }
+        }
+        myFilteredConnectionIndices.erase(first, myFilteredConnectionIndices.end());
+        myFilteredConnectionIndices.merge(shifted);
+    }
+}
+
+
+void
 NBLoadedSUMOTLDef::finalChecks() const {
     for (int i = 0; i < myTLLogic->getNumLinks(); i++) {
-        if (!isUsed(i)) {
+        if (myFilteredConnectionIndices.count(i) == 0 && !isUsed(i)) {
             WRITE_WARNINGF(TL("Unused state in tlLogic '%', program '%' at tl-index %"), getID(), getProgramID(), i);
             break;
         }
