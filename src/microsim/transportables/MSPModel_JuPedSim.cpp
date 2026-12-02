@@ -436,6 +436,8 @@ MSPModel_JuPedSim::execute(SUMOTime time) {
     myStopWatch[2].stop();
 #endif
 
+    sumo_jupedsim_api::SetDesiredSpeedRequest laneSpeedRequest;
+    auto& laneSpeeds = *laneSpeedRequest.mutable_desired_speeds();
     for (auto stateIt = myPedestrianStates.begin(); stateIt != myPedestrianStates.end();) {
         PState* const state = *stateIt;
 
@@ -502,19 +504,7 @@ MSPModel_JuPedSim::execute(SUMOTime time) {
             UNUSED_PARAMETER(arrived);
             assert(!arrived); // The person has not arrived yet.
             stage->activateEntryReminders(person);
-            // Adapt speed to lane's speed limit.
-            // TODO make this a bulk request
-            sumo_jupedsim_api::SetDesiredSpeedRequest desiredSpeedRequest;
-            auto speeds = desiredSpeedRequest.mutable_desired_speeds();
-            (*speeds)[state->getAgentId()] = MIN2(candidateLane->getSpeedLimit(), person->getMaxSpeed());
-#ifdef DEBUG_GRPC_TIMING
-            myStopWatch[7].start();
-#endif
-            callGrpc(&sumo_jupedsim_api::JuPedSimService::Stub::SetDesiredSpeedOfAgents, desiredSpeedRequest,
-                     TLF("Error while setting desired speed for %: ", person->getID()));
-#ifdef DEBUG_GRPC_TIMING
-            myStopWatch[7].stop();
-#endif
+            laneSpeeds[state->getAgentId()] = MIN2(candidateLane->getSpeedLimit(), person->getMaxSpeed());
         }
         const double speed = person->getSpeed();
         for (int offset = 0; offset < 2; offset++) {
@@ -557,6 +547,7 @@ MSPModel_JuPedSim::execute(SUMOTime time) {
                 const JPS_AgentId agentID = state->getAgentId();
                 while (!stage->moveToNextEdge(person, time, 1, nullptr));
                 if (finalStage) {
+                    laneSpeeds.erase(agentID);
                     registerArrived(agentID);
                     stateIt = myPedestrianStates.erase(stateIt);
                     continue;
@@ -564,6 +555,18 @@ MSPModel_JuPedSim::execute(SUMOTime time) {
             }
         }
         ++stateIt;
+    }
+
+    // Apply lane speed changes before the influencer areas override them.
+    if (!laneSpeeds.empty()) {
+#ifdef DEBUG_GRPC_TIMING
+        myStopWatch[7].start();
+#endif
+        callGrpc(&sumo_jupedsim_api::JuPedSimService::Stub::SetDesiredSpeedOfAgents, laneSpeedRequest,
+                 TL("Error while setting pedestrian lane speeds: "));
+#ifdef DEBUG_GRPC_TIMING
+        myStopWatch[7].stop();
+#endif
     }
 
     // Remove pedestrians that are in a predefined area, at a predefined rate.
