@@ -1,0 +1,2 @@
+Warning: Vehicle 'boundaryFollower'; collision with vehicle 'boundaryLeader', lane='beg_0', gap=-3.47, latGap=-0.00, time=0.10, stage=move.
+Warning: Vehicle 'overlapFollower'; collision with vehicle 'overlapLeader', lane='beg_0', gap=-3.47, latGap=-0.00, time=0.10, stage=move.

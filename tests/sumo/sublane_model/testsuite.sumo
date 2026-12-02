@@ -95,3 +95,6 @@ calibrate_alignment
 
 # tests for various tickets
 bugs
+
+# Threshold contact and genuine overlap on a sublane
+collision_tolerance
