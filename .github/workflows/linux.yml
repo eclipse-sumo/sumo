@@ -78,6 +78,7 @@ jobs:
         if [[ "${{ matrix.build_type }}" == "minimal" ]]; then cmake -DFOX_CONFIG= -DPROJ_LIBRARY= -DCHECK_OPTIONAL_LIBS=OFF -DFMI=OFF ..; fi
 
     - name: Building Traas
+      if: github.event_name != 'pull_request' || matrix.build_type == 'full'
       run: |
         cd sumo/cmake-build
         make traas
