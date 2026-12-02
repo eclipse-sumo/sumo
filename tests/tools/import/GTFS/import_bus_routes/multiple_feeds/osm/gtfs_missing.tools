@@ -3,6 +3,7 @@
 <!-- generated on 2026-11-26 14:19:11.493429 by Eclipse SUMO gtfs2pt.py v0.0.0
 <configuration>
     <gtfs value="data/feed A.zip,data/feed B.zip"/>
+    <merged-csv-output value="out.csv"/>
     <date value="20201111"/>
     <modes value="bus"/>
     <vtype-output value="vehtypes.xml"/>
@@ -13,6 +14,6 @@
 -->
 
 <missingElements>
-    <stop id="feed1.120010007513" name="Braunschweig Schloss" ptLine="620" direction_id="1"/>
-    <stop id="feed1.120010034205" name="Braunschweig Rathaus" ptLine="620" direction_id="1"/>
+    <stop id="120010007513" name="Braunschweig Schloss" ptLine="620" direction_id="1"/>
+    <stop id="120010034205" name="Braunschweig Rathaus" ptLine="620" direction_id="1"/>
 </missingElements>
