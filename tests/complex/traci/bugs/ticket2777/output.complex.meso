@@ -1,0 +1,65 @@
+ Retrying in 1 seconds
+1.0 vehicle v0 on lane= pos=0.0 speed=13.89
+1.0 setStop for v0
+1.0 vehicle v0 on lane= pos=0.0 speed=13.89
+2.0 vehicle v0 on lane= pos=0.0 speed=13.89
+3.0 vehicle v0 on lane= pos=0.0 speed=13.89
+4.0 vehicle v0 on lane= pos=0.0 speed=13.89
+5.0 vehicle v0 on lane= pos=0.0 speed=13.89
+6.0 vehicle v0 on lane= pos=0.0 speed=13.89
+7.0 vehicle v0 on lane= pos=0.0 speed=13.89
+8.0 vehicle v0 on lane= pos=0.0 speed=13.89
+9.0 vehicle v0 on lane= pos=0.0 speed=13.89
+10.0 vehicle v0 on lane= pos=0.0 speed=13.89
+
+21.0 vehicle v1 on lane= pos=0.0 speed=13.88888888888889
+21.0 setStop for v1
+21.0 vehicle v1 on lane= pos=0.0 speed=13.88888888888889
+22.0 vehicle v1 on lane= pos=0.0 speed=0.0
+23.0 vehicle v1 on lane= pos=0.0 speed=0.0
+24.0 vehicle v1 on lane= pos=0.0 speed=0.0
+25.0 vehicle v1 on lane= pos=0.0 speed=0.0
+26.0 vehicle v1 on lane= pos=0.0 speed=0.0
+27.0 vehicle v1 on lane= pos=0.0 speed=0.0
+28.0 vehicle v1 on lane= pos=0.0 speed=0.0
+29.0 vehicle v1 on lane= pos=0.0 speed=0.0
+30.0 vehicle v1 on lane= pos=0.0 speed=0.0
+
+41.0 vehicle v2 on lane= pos=0.0 speed=13.89
+41.0 setStop for v2
+41.0 vehicle v2 on lane= pos=0.0 speed=13.89
+42.0 vehicle v2 on lane= pos=0.0 speed=13.89
+43.0 vehicle v2 on lane= pos=0.0 speed=13.89
+44.0 vehicle v2 on lane= pos=0.0 speed=13.89
+45.0 vehicle v2 on lane= pos=0.0 speed=13.89
+46.0 vehicle v2 on lane= pos=0.0 speed=13.89
+47.0 vehicle v2 on lane= pos=0.0 speed=13.89
+48.0 vehicle v2 on lane= pos=0.0 speed=13.89
+49.0 vehicle v2 on lane= pos=0.0 speed=0.0
+50.0 vehicle v2 on lane= pos=0.0 speed=0.0
+
+61.0 vehicle v3 on lane= pos=0.0 speed=13.89
+61.0 setStop for v3
+61.0 vehicle v3 on lane= pos=0.0 speed=13.89
+62.0 vehicle v3 on lane= pos=0.0 speed=13.89
+63.0 vehicle v3 on lane= pos=0.0 speed=13.89
+64.0 vehicle v3 on lane= pos=0.0 speed=13.89
+65.0 vehicle v3 on lane= pos=0.0 speed=13.89
+66.0 vehicle v3 on lane= pos=0.0 speed=13.89
+67.0 vehicle v3 on lane= pos=0.0 speed=13.89
+68.0 vehicle v3 on lane= pos=0.0 speed=13.89
+69.0 vehicle v3 on lane= pos=0.0 speed=0.0
+70.0 vehicle v3 on lane= pos=0.0 speed=0.0
+
+81.0 vehicle v4 on lane= pos=0.0 speed=13.89
+81.0 setStop for v4
+81.0 vehicle v4 on lane= pos=0.0 speed=13.89
+82.0 vehicle v4 on lane= pos=0.0 speed=13.89
+83.0 vehicle v4 on lane= pos=0.0 speed=13.89
+84.0 vehicle v4 on lane= pos=0.0 speed=13.89
+85.0 vehicle v4 on lane= pos=0.0 speed=13.89
+86.0 vehicle v4 on lane= pos=0.0 speed=13.89
+87.0 vehicle v4 on lane= pos=0.0 speed=13.89
+88.0 vehicle v4 on lane= pos=0.0 speed=13.89
+89.0 vehicle v4 on lane= pos=0.0 speed=0.0
+90.0 vehicle v4 on lane= pos=0.0 speed=0.0
