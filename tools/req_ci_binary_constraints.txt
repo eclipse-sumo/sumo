@@ -1,0 +1,5 @@
+# Constraints shared by the binary wheel and full CI tests.
+# Keep NumPy compatible with the system packages on the reference platform.
+numpy<2; python_version < '3.13'
+pandas<2.2.0; python_version < '3.13'
+pyarrow<24.0.0; python_version < '3.15' and (sys_platform != 'darwin' or python_version < '3.13')
