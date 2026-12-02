@@ -22,6 +22,7 @@
 #include <queue>
 #include <vector>
 #include <map>
+#include <algorithm>
 #include <cmath>
 
 #include <microsim/MSNet.h>
@@ -383,6 +384,12 @@ MELoop::nextSegment(MESegment* s, MEVehicle* v) {
 }
 
 
+namespace {
+constexpr int POSITION_INDEX_STRIDE = 8;
+constexpr int POSITION_INDEX_MIN_SEGMENTS = 16;
+}
+
+
 int
 MELoop::numSegmentsFor(const double length, const double sLength) {
     int no = (int)floor(length / sLength + 0.5);
@@ -413,11 +420,21 @@ MELoop::buildSegmentsFor(const MSEdge& e, const OptionsCont& oc) {
         multiQueue = laneQueue;
         nextSegment = newSegment;
     }
-    if (MSGlobals::gMesoInterpolatePos) {
-        // Accumulate in edge order to preserve the interpolated positions.
+    std::vector<SegmentPosition>* positions = nullptr;
+    if (numSegments > POSITION_INDEX_MIN_SEGMENTS) {
+        positions = &myEdgeSegmentPositions[e.getNumericalID()];
+        positions->reserve((numSegments - 1) / POSITION_INDEX_STRIDE + 1);
+    }
+    if (MSGlobals::gMesoInterpolatePos || positions != nullptr) {
+        // Accumulate in edge order to preserve positions at segment boundaries.
         double offset = 0;
         for (MESegment* segment = newSegment; segment != nullptr; segment = segment->getNextSegment()) {
-            segment->setStartOffset(offset);
+            if (MSGlobals::gMesoInterpolatePos) {
+                segment->setStartOffset(offset);
+            }
+            if (positions != nullptr && segment->getIndex() % POSITION_INDEX_STRIDE == 0) {
+                positions->push_back({offset, segment});
+            }
             offset += segment->getLength();
         }
     }
@@ -439,6 +456,20 @@ MELoop::getSegmentForEdge(const MSEdge& e, double pos) {
     MESegment* s = myEdges2FirstSegments[e.getNumericalID()];
     if (pos > 0) {
         double cpos = 0;
+        if (pos > POSITION_INDEX_MIN_SEGMENTS * s->getLength()) {
+            const auto indexed = myEdgeSegmentPositions.find(e.getNumericalID());
+            if (indexed != myEdgeSegmentPositions.end()) {
+                const auto& positions = indexed->second;
+                const auto bound = std::lower_bound(positions.begin(), positions.end(), pos,
+                [](const SegmentPosition& entry, double position) {
+                    return entry.offset < position;
+                });
+                // A position exactly at the offset belongs to the preceding segment.
+                const SegmentPosition& previous = *(bound - 1);
+                s = previous.segment;
+                cpos = previous.offset;
+            }
+        }
         while (s->getNextSegment() != nullptr && cpos + s->getLength() < pos) {
             cpos += s->getLength();
             s = s->getNextSegment();
