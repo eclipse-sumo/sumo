@@ -755,7 +755,11 @@ install(FILES LICENSE AUTHORS ChangeLog CITATION.cff ${SUMO_ROOT_MD_FILES}
         DESTINATION ${DATA_PATH} COMPONENT docs OPTIONAL)
 # Documentation produced by the `userdoc`, `pydoc`, `javadoc`, `examples` targets.
 foreach (_sumo_doc_dir userdoc pydoc javadoc tutorial examples)
-    install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/docs/${_sumo_doc_dir}
+    set(_sumo_doc_paths "${CMAKE_CURRENT_SOURCE_DIR}/docs/${_sumo_doc_dir}")
+    if (ISOLATED_BUILD AND _sumo_doc_dir MATCHES "^(tutorial|examples)$")
+        list(APPEND _sumo_doc_paths "${CMAKE_CURRENT_BINARY_DIR}/docs/${_sumo_doc_dir}")
+    endif ()
+    install(DIRECTORY ${_sumo_doc_paths}
             DESTINATION ${DATA_PATH}docs COMPONENT docs OPTIONAL
             PATTERN "web" EXCLUDE)
 endforeach ()
@@ -1026,10 +1030,28 @@ if (GTEST_FOUND)
 endif ()
 
 # example and dist targets
+set(SUMO_EXAMPLE_TARGETS sumo netconvert dfrouter duarouter jtrrouter)
+set(SUMO_EXAMPLES_ROOT "${CMAKE_CURRENT_SOURCE_DIR}")
+set(SUMO_EXAMPLES_PYTHON "${Python_EXECUTABLE}")
+if (ISOLATED_BUILD)
+    set(SUMO_EXAMPLES_ROOT "${CMAKE_CURRENT_BINARY_DIR}")
+    # The Manhattan tutorial also runs netgenerate.
+    list(APPEND SUMO_EXAMPLE_TARGETS netgenerate)
+    set(SUMO_EXAMPLES_PYTHON "${CMAKE_COMMAND}" -E env
+        "SUMO_HOME=${CMAKE_CURRENT_SOURCE_DIR}" PYTHONDONTWRITEBYTECODE=1)
+    foreach (_target IN LISTS SUMO_EXAMPLE_TARGETS)
+        string(TOUPPER "${_target}" _binary)
+        list(APPEND SUMO_EXAMPLES_PYTHON "${_binary}_BINARY=$<TARGET_FILE:${_target}>")
+    endforeach ()
+    list(APPEND SUMO_EXAMPLES_PYTHON "${Python_EXECUTABLE}")
+endif ()
+set(SUMO_EXAMPLE_RUNNER "${SUMO_EXAMPLES_ROOT}/docs/examples/runAll.py")
 add_custom_target(examples
-    COMMAND ${Python_EXECUTABLE} tools/extractTest.py -x -f tests/examples.txt -p docs/examples/runAll.py
-    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
-add_dependencies(examples sumo netconvert dfrouter duarouter jtrrouter)
+    COMMAND ${SUMO_EXAMPLES_PYTHON} tools/extractTest.py -x -f tests/examples.txt
+        -o "${SUMO_EXAMPLES_ROOT}" -p "${SUMO_EXAMPLE_RUNNER}"
+    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+    VERBATIM)
+add_dependencies(examples ${SUMO_EXAMPLE_TARGETS})
 set_property(TARGET examples PROPERTY EXCLUDE_FROM_DEFAULT_BUILD TRUE)
 set_property(TARGET examples PROPERTY FOLDER "doc")
 
@@ -1043,7 +1065,7 @@ if (PYINSTALLER_FOUND AND EXISTS ${CMAKE_SOURCE_DIR}/tools/game/runner.spec)
     )
 endif()
 
-add_test(exampletest ${Python_EXECUTABLE} ${CMAKE_SOURCE_DIR}/docs/examples/runAll.py)
+add_test(NAME exampletest COMMAND ${SUMO_EXAMPLES_PYTHON} "${SUMO_EXAMPLE_RUNNER}")
 set_tests_properties(exampletest PROPERTIES TIMEOUT 300)
 find_package(Git)
 if (GIT_FOUND)
