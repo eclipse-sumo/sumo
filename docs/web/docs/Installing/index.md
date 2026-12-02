@@ -80,60 +80,17 @@ Send bug reports regarding SUMO packaged as Flatpak [here](https://github.com/fl
 
 # macOS
 
-SUMO can be easily installed on macOS by using the provided package file:
+Download and open the official [sumo-{{Version}}.pkg](https://sumo.dlr.de/releases/{{Version}}/sumo-{{Version}}.pkg) installer.
 
-- [sumo-{{Version}}.pkg](https://sumo.dlr.de/releases/{{Version}}/sumo-{{Version}}.pkg)
+Install [Python](https://www.python.org/downloads/macos/) for the Python tools and [XQuartz](https://www.xquartz.org/) for `sumo-gui` and `netedit`. If XQuartz prompts you to log out and back in, do so before starting the graphical applications.
 
-[Homebrew](https://brew.sh) is no longer considered a good alternative but may still be used.
-If you did not already install homebrew, you can do so by invoking the following command in a macOS Terminal:
-```
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-```
-Please make sure your homebrew installation is up-to-date:
-```
-brew update
-```
-If you want to use sumo-gui and/or netedit, you need to install XQuartz as a requirement:
-```
-brew install --cask xquartz
-```
-It may be necessary to logout and login again or even reboot to activate the XQuartz integration.
-You can then install the latest stable release of SUMO (with minimal requirements: ```fox```, ```proj```, ```xerces-c```) with the following commands:
-```
-brew tap dlr-ts/sumo
-brew install sumo
-```
-!!! note
-    It is possible to install older versions of SUMO using Homebrew. Running `brew search sumo` will list all available versions (v1.0.1 or newer). To install a specific version (e.g. version 1.9.0), just run `brew install sumo@1.9.0`.
+To compile SUMO with dependencies from Homebrew or MacPorts, see [building SUMO on macOS](MacOS_Build.md).
 
-If you need to compile SUMO with support for other libraries, such as GDAL, you need to provide further command line options [as described here](https://github.com/DLR-TS/homebrew-sumo#usage).
-To finalize your setup, please make sure to set the **SUMO_HOME** environment variable and have it point to the directory of your SUMO installation. Depending on your shell, you may set this variable either in `.bashrc` or `.zshrc`. To set this variable in `.bashrc` you can use the following commands.
-```
-touch ~/.bashrc; open ~/.bashrc
-```
-Just insert the following new line at the end of the file:
-```
-export SUMO_HOME=/your/path/to/sumo
-```
-where `/your/path/to/sumo` is the path stated in the caveats section of the `brew install sumo` command. Restart the Terminal (or run `source ~/.bashrc`) and test the newly added variable:
-```
-echo $SUMO_HOME
-```
-After the installation you need to log out/in in order to let X11 start automatically, when calling a gui-based application like ```sumo-gui```. (Alternatively, you may start X11 manually by pressing *cmd-space* and entering ```XQuartz```).
+## Older Homebrew releases
 
-Additionally, SUMO provides native **macOS application bundles** for its graphical applications, so they can be added to the macOS dock. There is a separate brew cask that will copy these bundles to the `Applications` folder:
-```
-brew install --cask sumo-gui
-```
+The [SUMO Homebrew tap](https://github.com/DLR-TS/homebrew-sumo) was archived on September 8, 2025. Its last bottled release was [SUMO 1.20.0](https://github.com/DLR-TS/homebrew-sumo/releases/tag/sumo-1.20.0). The archive contains [formulae for older versions](https://github.com/DLR-TS/homebrew-sumo/tree/main/Formula), such as `sumo@1.9.0`, and [the former macOS launcher casks](https://github.com/DLR-TS/homebrew-sumo/tree/main/Casks).
 
-In case this process fails, it can also be manually achieved by copying these application bundles from `$SUMO_HOME/build/osx/sumo-gui`, `$SUMO_HOME/build/osx/netedit` and `$SUMO_HOME/build/osx/osm-web-wizard` to the `/Applications` folder.
-
-These application bundles determine the location of your SUMO installation by evaluating your `$SUMO_HOME` variable setting and start the programs accordingly. Multiple SUMO installations may be used by changing the `$SUMO_HOME` variable.
-
-!!! note
-    When using these launchers for the first time, macOS may need you to authorize them to run.
-
-For building SUMO from its sources see [building SUMO on macOS](MacOS_Build.md).
+For an existing Homebrew installation, use the `SUMO_HOME` path printed in the formula's caveats. The [online tutorials](../Tutorials/index.md) and examples in the [source release archives](../Downloads.md#sources) are available separately.
 
 ## macOS Troubleshooting
 
