@@ -1,3 +1,6 @@
+# Export the filter options without lxml
+save_template
+
 all
 keepValues
 removeValues
