@@ -24,6 +24,7 @@
 
 #include <optional>
 #include <tuple>
+#include <utils/common/StdDefs.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/geom/GeomHelper.h>
 #include <utils/options/OptionsCont.h>
@@ -245,6 +246,7 @@ MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTrans
         const double speed = transportable->getMaxSpeed() * myWalkFactor;
         const SUMOVTypeParameter& type = transportable->getVTypeParameter();
         const bool cacheable = walkingRouteCache.enabled
+                && gWeightsRandomFactor == 1.
                 && previous->getStageType() == MSStageType::WAITING_FOR_DEPART
                 && vehicle == nullptr && myModeSet == 0 && myVTypes.empty()
                 && prevStop == nullptr && myDestinationStop == nullptr && router.getExternalEffort() == nullptr
