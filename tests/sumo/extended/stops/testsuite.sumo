@@ -115,3 +115,6 @@ long_stop
 
 # stop with lateral offset
 posLat
+
+# waypoint without an extra speed cap
+waypoint_max
