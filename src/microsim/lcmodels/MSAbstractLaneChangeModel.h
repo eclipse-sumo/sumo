@@ -597,6 +597,9 @@ public:
     /// @note  Effective only for continuous lane-changing when using attributes myMaxSpeedLatFactor and myMaxSpeedLatStanding. See #3771
     virtual double getAssumedDecelForLaneChangeDuration() const;
 
+    /// @brief Reload the current type's parameters while preserving the lane-change state.
+    void refreshTypeParameters();
+
     /// @brief try to retrieve the given parameter from this laneChangeModel. Throw exception for unsupported key
     virtual std::string getParameter(const std::string& key) const {
         throw InvalidArgument("Parameter '" + key + "' is not supported for laneChangeModel of type '" + toString(myModel) + "'");
@@ -645,9 +648,14 @@ public:
     static const double NO_NEIGHBOR;
     static const double UNDEFINED_LOOKAHEAD;
 
-    virtual bool avoidOvertakeRight(const MSVehicle* const neighLeader, const bool allowProb=false) const;
+    virtual bool avoidOvertakeRight(const MSVehicle* const neighLeader, const bool allowProb = false) const;
 
 protected:
+    /// @brief Initialize model-specific parameters from the current vehicle type.
+    virtual void initModelParameters() {}
+
+    void initCommonParameters();
+
     virtual bool congested(const MSVehicle* const neighLeader);
 
     virtual bool predInteraction(const std::pair<MSVehicle*, double>& leader);

@@ -5040,9 +5040,15 @@ MSVehicle::updateParkingState() {
 
 void
 MSVehicle::replaceVehicleType(const MSVehicleType* type) {
+    // A vehicle-specific clone keeps the current lane-change parameters.
+    const bool refreshLaneChange = type != myType
+                                   && (!type->isVehicleSpecific() || type->getOriginalID() != myType->getID());
     MSBaseVehicle::replaceVehicleType(type);
     delete myCFVariables;
     myCFVariables = type->getCarFollowModel().createVehicleVariables();
+    if (refreshLaneChange && myLaneChangeModel != nullptr) {
+        myLaneChangeModel->refreshTypeParameters();
+    }
 }
 
 

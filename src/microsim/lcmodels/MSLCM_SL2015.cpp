@@ -124,33 +124,39 @@ MSLCM_SL2015::MSLCM_SL2015(MSVehicle& v) :
     myCanChangeFully(true),
     mySafeLatDistRight(0),
     mySafeLatDistLeft(0),
-    myStrategicParam(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_STRATEGIC_PARAM, 1)),
-    myCooperativeParam(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_COOPERATIVE_PARAM, 1)),
-    mySpeedGainParam(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_SPEEDGAIN_PARAM, 1)),
-    myKeepRightParam(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_KEEPRIGHT_PARAM, 1)),
-    myOppositeParam(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_OPPOSITE_PARAM, 1)),
-    mySublaneParam(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_SUBLANE_PARAM, 1)),
-    // by default use SUMO_ATTR_LCA_PUSHY. If that is not set, try SUMO_ATTR_LCA_PUSHYGAP
-    myMinGapLat(v.getVehicleType().getMinGapLat()),
-    myPushy(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_PUSHY,
-            1 - (v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_PUSHYGAP,
-                    MAX2(NUMERICAL_EPS, myMinGapLat)) /
-                 MAX2(NUMERICAL_EPS, myMinGapLat)))),
-    myImpatience(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_IMPATIENCE, 0)),
-    myMinImpatience(myImpatience),
-    myTimeToImpatience(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_TIME_TO_IMPATIENCE, std::numeric_limits<double>::max())),
-    myAccelLat(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_ACCEL_LAT, 1.0)),
-    myTurnAlignmentDist(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_TURN_ALIGNMENT_DISTANCE, 0.0)),
-    myLookaheadLeft(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_LOOKAHEADLEFT, 2.0)),
-    mySpeedGainRight(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_SPEEDGAINRIGHT, 0.1)),
-    myLaneDiscipline(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_LANE_DISCIPLINE, 0.0)),
-    mySpeedGainLookahead(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_SPEEDGAIN_LOOKAHEAD, 5)),
-    mySpeedGainRemainTime(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_SPEEDGAIN_REMAIN_TIME, 20)),
-    myRoundaboutBonus(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_COOPERATIVE_ROUNDABOUT, myCooperativeParam)),
-    myCooperativeSpeed(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_COOPERATIVE_SPEED, myCooperativeParam)),
-    myKeepRightAcceptanceTime(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_KEEPRIGHT_ACCEPTANCE_TIME, -1)),
-    myOvertakeDeltaSpeedFactor(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_OVERTAKE_DELTASPEED_FACTOR, 0)),
     mySigmaState(0) {
+    initModelParameters();
+}
+
+
+void
+MSLCM_SL2015::initModelParameters() {
+    const auto& type = myVehicle.getVehicleType();
+    const auto& params = type.getParameter();
+    myStrategicParam = params.getLCParam(SUMO_ATTR_LCA_STRATEGIC_PARAM, 1);
+    myCooperativeParam = params.getLCParam(SUMO_ATTR_LCA_COOPERATIVE_PARAM, 1);
+    mySpeedGainParam = params.getLCParam(SUMO_ATTR_LCA_SPEEDGAIN_PARAM, 1);
+    myKeepRightParam = params.getLCParam(SUMO_ATTR_LCA_KEEPRIGHT_PARAM, 1);
+    myOppositeParam = params.getLCParam(SUMO_ATTR_LCA_OPPOSITE_PARAM, 1);
+    mySublaneParam = params.getLCParam(SUMO_ATTR_LCA_SUBLANE_PARAM, 1);
+    myMinGapLat = type.getMinGapLat();
+    // Use lcPushyGap as the fallback when lcPushy is absent.
+    const double gap = MAX2(NUMERICAL_EPS, myMinGapLat);
+    myPushy = params.getLCParam(SUMO_ATTR_LCA_PUSHY, 1 - params.getLCParam(SUMO_ATTR_LCA_PUSHYGAP, gap) / gap);
+    myImpatience = params.getLCParam(SUMO_ATTR_LCA_IMPATIENCE, 0);
+    myMinImpatience = myImpatience;
+    myTimeToImpatience = params.getLCParam(SUMO_ATTR_LCA_TIME_TO_IMPATIENCE, std::numeric_limits<double>::max());
+    myAccelLat = params.getLCParam(SUMO_ATTR_LCA_ACCEL_LAT, 1.0);
+    myTurnAlignmentDist = params.getLCParam(SUMO_ATTR_LCA_TURN_ALIGNMENT_DISTANCE, 0.0);
+    myLookaheadLeft = params.getLCParam(SUMO_ATTR_LCA_LOOKAHEADLEFT, 2.0);
+    mySpeedGainRight = params.getLCParam(SUMO_ATTR_LCA_SPEEDGAINRIGHT, 0.1);
+    myLaneDiscipline = params.getLCParam(SUMO_ATTR_LCA_LANE_DISCIPLINE, 0.0);
+    mySpeedGainLookahead = params.getLCParam(SUMO_ATTR_LCA_SPEEDGAIN_LOOKAHEAD, 5);
+    mySpeedGainRemainTime = params.getLCParam(SUMO_ATTR_LCA_SPEEDGAIN_REMAIN_TIME, 20);
+    myRoundaboutBonus = params.getLCParam(SUMO_ATTR_LCA_COOPERATIVE_ROUNDABOUT, myCooperativeParam);
+    myCooperativeSpeed = params.getLCParam(SUMO_ATTR_LCA_COOPERATIVE_SPEED, myCooperativeParam);
+    myKeepRightAcceptanceTime = params.getLCParam(SUMO_ATTR_LCA_KEEPRIGHT_ACCEPTANCE_TIME, -1);
+    myOvertakeDeltaSpeedFactor = params.getLCParam(SUMO_ATTR_LCA_OVERTAKE_DELTASPEED_FACTOR, 0);
     initDerivedParameters();
 }
 
