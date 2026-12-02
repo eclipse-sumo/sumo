@@ -553,8 +553,7 @@ class CountData:
             if permitted > self.assignedCount:
                 self.count = permitted - self.assignedCount
                 for rI in self.routeSet:
-                    if rI not in openRoutes:
-                        openRoutes.append(rI)
+                    openRoutes[rI] = None
                 if self.index not in openCounts:
                     openCounts.append(self.index)
             if updateSiblings:
@@ -1233,6 +1232,9 @@ def sampleRoutes(options, rng, routes, countData, routeUsage, openRoutes, openCo
                  ratioIndices, numSampled, intervalCount, routeCounts, remove=False):
     """pick a random counting location and select a new route that passes it until
        all counts are satisfied or no routes can be used anymore """
+    if ratioIndices:
+        # Keep sampling order while making reopening a route a keyed update.
+        openRoutes = dict.fromkeys(openRoutes)
     while openCounts:
         if intervalCount is not None and numSampled >= intervalCount:
             break
@@ -1268,8 +1270,7 @@ def sampleRoutes(options, rng, routes, countData, routeUsage, openRoutes, openCo
             for dataIndex in routeUsage[routeIndex]:
                 countData[dataIndex].updateTurnRatioCounts(openRoutes, openCounts, True)
 
-            # this is the old and slow way to update things
-            openRoutes = updateOpenRoutes(openRoutes, routeUsage, countData)
+            openRoutes = dict.fromkeys(updateOpenRoutes(openRoutes, routeUsage, countData))
             openCounts = updateOpenCounts(openCounts, countData, openRoutes)
 
         else:
