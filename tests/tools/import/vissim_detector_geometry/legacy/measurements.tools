@@ -1,0 +1,4 @@
+<?xml version="1.0" ?>
+<additional>
+    <inductionLoop id="1_loop" lane="1_0" pos="1.9985446152376332" file="ind_out.xml" freq="900"/>
+</additional>
