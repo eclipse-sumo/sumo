@@ -160,3 +160,6 @@ ticket15603
 
 # closing and re-opening a lane should also affect vehicles on the same edge
 ticket16721
+
+# removing a POI or polygon with an active subscription must not cause an error
+ticket7115
