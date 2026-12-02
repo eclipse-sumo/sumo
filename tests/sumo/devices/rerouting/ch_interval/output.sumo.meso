@@ -1,0 +1,26 @@
+Loading net-file from 'three_split.net.xml' ... done (0ms).
+Loading route-files incrementally from 'input_trips.trips.xml'
+Loading done.
+Simulation version v1.28.0-0000000000 started with time: 0.00.
+Building Contraction Hierarchy for all vehicle classes and time=0.00 (10 edges)
+ ...
+Created 4 shortcuts.
+Recomputed priority 16 times.
+done (0ms).
+ done.
+Building Contraction Hierarchy for all vehicle classes and time=6.00 (10 edges)
+ ...
+Created 4 shortcuts.
+Recomputed priority 16 times.
+done (0ms).
+ done.
+Building Contraction Hierarchy for all vehicle classes and time=12.00 (10 edges)
+ ...
+Created 4 shortcuts.
+Recomputed priority 16 times.
+done (0ms).
+ done.
+Simulation ended at time: 13.00.
+Reason: The final simulation step has been reached.
+CHRouter answered 28 queries and explored 7.00 edges on average.
+CHRouter spent 0.00s answering queries (0.00ms on average).
