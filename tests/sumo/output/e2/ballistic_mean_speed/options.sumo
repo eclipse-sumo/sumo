@@ -1,0 +1,2 @@
+--net-file net.net.xml --route-files input_routes.rou.xml --additional-files input_additional.add.xml
+--step-method.ballistic true --end 6 --no-step-log --no-duration-log
