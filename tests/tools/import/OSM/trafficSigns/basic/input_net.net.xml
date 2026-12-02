@@ -1,12 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<net version="1.20">
-    <location netOffset="-391390.73,-5817855.24" convBoundary="0.00,-10.00,100.00,10.00"
-              origBoundary="13.4000,52.4999,13.4015,52.5001"
-              projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
-    <edge id="e0" from="n0" to="n1" priority="1">
+
+<!-- generated on 2026-12-02T13:03:14.442389+00:00 by Eclipse SUMO netconvert v1.28.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="input_net.net.xml"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-391390.73,-5817855.24" convBoundary="0.00,0.00,100.00,0.00" origBoundary="13.400000,52.500000,13.401473,52.500020" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <edge id="e0" from="n0" to="n1" priority="1" spreadType="center">
         <lane id="e0_0" index="0" speed="13.89" length="100.00" shape="0.00,0.00 100.00,0.00"/>
     </edge>
+
     <junction id="n0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,1.60 0.00,-1.60"/>
-    <junction id="n1" type="dead_end" x="100.00" y="0.00" incLanes="e0_0" intLanes=""
-              shape="100.00,-1.60 100.00,1.60"/>
+    <junction id="n1" type="dead_end" x="100.00" y="0.00" incLanes="e0_0" intLanes="" shape="100.00,-1.60 100.00,1.60"/>
+
 </net>
