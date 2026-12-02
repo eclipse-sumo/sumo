@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-01-28T19:23:48.804887+01:00 by Eclipse SUMO polyconvert v1_25_0+1221-39583a3f647
+<!-- generated on 2026-12-02T20:52:10.578645+01:00 by Eclipse SUMO polyconvert v1_28_0+1048-adc5a290b7b9
 -->
 
 <xsd:schema elementFormDefault="qualified" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
@@ -92,6 +92,7 @@
             <xsd:element name="ignore-errors" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="poi-layer-offset" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="flatten" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="discard-overrides" type="strArrayOptionType" minOccurs="0"/>
         </xsd:all>
     </xsd:complexType>
 
