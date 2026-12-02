@@ -65,11 +65,6 @@ jobs:
         python -m pip install wheel  # need to do this separately because the texttest install wants it
         python -m pip install texttest
 
-    - name: Installing dependencies (windows)
-      if: matrix.os == 'windows-latest'
-      # texttest has a hard time finding dependencies
-      run: python -m pip install -r tools/req_ci.txt
-
     - name: Installing sumo wheels (macos / windows)
       if: ${{ !startsWith(matrix.os, 'ubuntu') || inputs.wheel_source != 'python-wheels' }}
       shell: bash
@@ -88,6 +83,32 @@ jobs:
         DATA_WHEEL=$(ls python-wheels/sumo_data*${{ matrix.manylinux }}*$(uname -m).whl)
         python -m pip install $WHEEL $DATA_WHEEL
         python -c "import sumo; print('SUMO_HOME=' + sumo.SUMO_HOME)" >> $GITHUB_ENV
+
+    - name: Checking out tests for the daily wheel
+      if: ${{ inputs.wheel_source == '' }}
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        source testenv/*/activate
+        wheel_version=$(python -c 'from importlib.metadata import version; print(version("eclipse-sumo"))')
+        python -m pip install --no-index -f "$WHEEL_SOURCE" "sumo-data==$wheel_version"
+        echo "DAILY_WHEEL_VERSION=$wheel_version" >> "$GITHUB_ENV"
+        wheel_revision=$(sumo --version | tr -d '\r' | sed -nE '1s/^Eclipse SUMO sumo [^[:space:]]+-([0-9a-f]{7,40})$/\1/p')
+        if [[ -z "$wheel_revision" || "$wheel_revision" =~ ^0+$ ]]; then
+          echo "::error::The daily SUMO wheel does not identify its source revision."
+          exit 1
+        fi
+        if [[ "$(git rev-parse HEAD)" != "$wheel_revision"* ]]; then
+          test_revision=$(gh api "repos/eclipse-sumo/sumo/commits/$wheel_revision" --jq .sha)
+          git fetch --depth=1 --no-tags https://github.com/eclipse-sumo/sumo.git "$test_revision"
+          git checkout --detach FETCH_HEAD
+        fi
+
+    - name: Installing dependencies (windows)
+      if: matrix.os == 'windows-latest'
+      # texttest has a hard time finding dependencies
+      run: python -m pip install -r tools/req_ci.txt
 
     - name: Running tests with sumo wheel
       # we do not test all applications at once to fail earlier and to have a better readable report
@@ -132,7 +153,11 @@ jobs:
       shell: bash
       run: |
         if [[ "${{ matrix.os }}" != "windows-latest" ]]; then source libsumo_testenv/*/activate; fi
-        python -m pip install --no-index -f $WHEEL_SOURCE libsumo
+        packages=(libsumo)
+        if [[ -n "${DAILY_WHEEL_VERSION:-}" ]]; then
+          packages=("libsumo==$DAILY_WHEEL_VERSION" "traci==$DAILY_WHEEL_VERSION" "sumo-data==$DAILY_WHEEL_VERSION")
+        fi
+        python -m pip install --no-index -f "$WHEEL_SOURCE" "${packages[@]}"
 
     - name: Installing libsumo wheels (linux)
       if: ${{ matrix.shard == 'python' && (startsWith(matrix.os, 'ubuntu') && inputs.wheel_source == 'python-wheels') }}
