@@ -527,6 +527,26 @@ if (ENABLE_FMT)
         endif ()
     else ()
         find_package(fmt 8.0 QUIET)
+        if (fmt_FOUND AND CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT CMAKE_CROSSCOMPILING
+                AND NOT CMAKE_TRY_COMPILE_TARGET_TYPE STREQUAL "STATIC_LIBRARY")
+            # WSL can find a Windows fmt package through PATH. Check the linker before using it.
+            function(sumo_check_fmt_link)
+                include(CheckCXXSourceCompiles)
+                set(CMAKE_REQUIRED_LIBRARIES fmt::fmt)
+                unset(SUMO_FMT_LINKS CACHE)
+                check_cxx_source_compiles([[
+                    #include <fmt/format.h>
+                    int main() {
+                        return fmt::format("{}", 42).empty();
+                    }
+                ]] SUMO_FMT_LINKS)
+            endfunction()
+            sumo_check_fmt_link()
+            if (NOT SUMO_FMT_LINKS)
+                message(WARNING "Ignoring {fmt} from '${fmt_DIR}' because it cannot be linked for Linux.")
+                set(fmt_FOUND FALSE)
+            endif ()
+        endif ()
     endif ()
     if (fmt_FOUND)
         set(FMT_LIBRARY fmt::fmt)
