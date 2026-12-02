@@ -17,6 +17,9 @@ overtaking_default
 # enable overtaking via option
 overtaking_option
 
+# A faster vehicle can pass consecutive slower vehicles in one segment
+overtake_multiple
+
 # enable overtaking via edge type
 overtaking
 
