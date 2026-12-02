@@ -6307,6 +6307,7 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
     }
     // go backward through the lanes
     // track back best lane and compute the best prior lane(s)
+    const bool hasElecHybrid = myBestLanes.size() > 1 && getDevice(typeid(MSDevice_ElecHybrid)) != nullptr;
     for (std::vector<std::vector<LaneQ> >::reverse_iterator i = myBestLanes.rbegin() + 1; i != myBestLanes.rend(); ++i) {
         std::vector<LaneQ>& nextLanes = (*(i - 1));
         std::vector<LaneQ>& clanes = (*i);
@@ -6352,23 +6353,25 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
                 } else {
                     j.allowsContinuation = false;
                 }
-                if (clanes[bestThisIndex].length < j.length
-                        || (clanes[bestThisIndex].length == j.length && abs(clanes[bestThisIndex].bestLaneOffset) > abs(j.bestLaneOffset))
-                        || (clanes[bestThisIndex].length == j.length && abs(clanes[bestThisIndex].bestLaneOffset) == abs(j.bestLaneOffset) &&
-                            nextLinkPriority(clanes[bestThisIndex].bestContinuations) < nextLinkPriority(j.bestContinuations))
-                   ) {
+                const LaneQ& best = clanes[bestThisIndex];
+                const bool equalLength = best.length == j.length;
+                const int bestOffset = abs(best.bestLaneOffset);
+                const int currentOffset = abs(j.bestLaneOffset);
+                const bool comparePriority = index != bestThisIndex && equalLength && bestOffset == currentOffset;
+                const int priorityDifference = comparePriority
+                                               ? nextLinkPriority(j.bestContinuations) - nextLinkPriority(best.bestContinuations)
+                                               : 0;
+                if (best.length < j.length || (equalLength && bestOffset > currentOffset) || priorityDifference > 0) {
                     bestThisIndex = index;
                     bestThisMaxIndex = index;
-                } else if (clanes[bestThisIndex].length == j.length
-                           && abs(clanes[bestThisIndex].bestLaneOffset) == abs(j.bestLaneOffset)
-                           && nextLinkPriority(clanes[bestThisIndex].bestContinuations) == nextLinkPriority(j.bestContinuations)) {
+                } else if (comparePriority && priorityDifference == 0) {
                     bestThisMaxIndex = index;
                 }
                 index++;
             }
 
             //vehicle with elecHybrid device prefers running under an overhead wire
-            if (getDevice(typeid(MSDevice_ElecHybrid)) != nullptr) {
+            if (hasElecHybrid) {
                 index = 0;
                 for (const LaneQ& j : clanes) {
                     std::string overheadWireSegmentID = MSNet::getInstance()->getStoppingPlaceID(j.lane, j.currentLength / 2., SUMO_TAG_OVERHEAD_WIRE_SEGMENT);
@@ -6405,20 +6408,22 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
 
         }
         // set bestLaneOffset for all lanes
+        const LaneQ& best = clanes[bestThisIndex];
+        const int bestPriority = clanes.size() > 1 ? nextLinkPriority(best.bestContinuations) : -1;
         index = 0;
         bool requiredChangeRightForbidden = false;
         int requireChangeToLeftForbidden = -1;
         for (std::vector<LaneQ>::iterator j = clanes.begin(); j != clanes.end(); ++j, ++index) {
-            if ((*j).length < clanes[bestThisIndex].length
-                    || ((*j).length == clanes[bestThisIndex].length && abs((*j).bestLaneOffset) > abs(clanes[bestThisIndex].bestLaneOffset))
-                    || (nextLinkPriority((*j).bestContinuations)) < nextLinkPriority(clanes[bestThisIndex].bestContinuations)
-               ) {
+            const bool lowerPriority = index != bestThisIndex && nextLinkPriority((*j).bestContinuations) < bestPriority;
+            if ((*j).length < best.length
+                    || ((*j).length == best.length && abs((*j).bestLaneOffset) > abs(best.bestLaneOffset))
+                    || lowerPriority) {
                 if (abs(bestThisIndex - index) < abs(bestThisMaxIndex - index)) {
                     (*j).bestLaneOffset = bestThisIndex - index;
                 } else {
                     (*j).bestLaneOffset = bestThisMaxIndex - index;
                 }
-                if ((nextLinkPriority((*j).bestContinuations)) < nextLinkPriority(clanes[bestThisIndex].bestContinuations)) {
+                if (lowerPriority) {
                     // try to move away from the lower-priority lane before it ends
                     (*j).length = (*j).currentLength;
                 }
@@ -6448,7 +6453,7 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
         }
 
         //vehicle with elecHybrid device prefers running under an overhead wire
-        if (static_cast<MSDevice_ElecHybrid*>(getDevice(typeid(MSDevice_ElecHybrid))) != 0) {
+        if (hasElecHybrid) {
             index = 0;
             std::string overheadWireID = MSNet::getInstance()->getStoppingPlaceID(clanes[bestThisIndex].lane, (clanes[bestThisIndex].currentLength) / 2, SUMO_TAG_OVERHEAD_WIRE_SEGMENT);
             if (overheadWireID != "") {
