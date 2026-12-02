@@ -1020,6 +1020,10 @@ FCD Replay Device Options:
   --device.fcd-replay.deterministic    The 'fcd-replay' devices are set
                                         deterministic using a fraction of 1000
   --device.fcd-replay.files FILE       FCD files to read
+  --device.fcd-replay.geo              Read FCD positions as longitude and
+                                        latitude
+  --device.fcd-replay.utm              Read FCD vehicle positions as unshifted
+                                        network coordinates
   --device.fcd-replay.consistency STR[]  Values to use when replaying ('all' or
                                         any combination of 'x', 'y', 'edge',
                                         'lane', 'speed', 'position', 'angle',

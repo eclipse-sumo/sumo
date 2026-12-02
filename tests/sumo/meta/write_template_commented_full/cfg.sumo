@@ -1395,6 +1395,12 @@
         <!-- FCD files to read -->
         <device.fcd-replay.files value="" synonymes="device.fcd-replay.file" type="FILE"/>
 
+        <!-- Read FCD positions as longitude and latitude -->
+        <device.fcd-replay.geo value="false" type="BOOL"/>
+
+        <!-- Read FCD vehicle positions as unshifted network coordinates -->
+        <device.fcd-replay.utm value="false" type="BOOL"/>
+
         <!-- Values to use when replaying (&apos;all&apos; or any combination of &apos;x&apos;, &apos;y&apos;, &apos;edge&apos;, &apos;lane&apos;, &apos;speed&apos;, &apos;position&apos;, &apos;angle&apos;, &apos;type&apos;) -->
         <device.fcd-replay.consistency value="all" type="STR[]"/>
 
