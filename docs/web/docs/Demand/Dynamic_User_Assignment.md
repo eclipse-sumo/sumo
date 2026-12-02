@@ -166,6 +166,26 @@ There are several options to mitigate this:
 
 ## Usage Examples
 
+### Steering assignment away from a parallel bottleneck
+
+When a fast, narrow edge runs beside a slower, wider edge, the fastest route on the empty network can overload the narrow edge. If the queue forms on an approach shared by both routes, the measured delay on the approach increases the estimated cost of both routes. Subsequent iterations can therefore keep choosing the narrow edge.
+
+Add `routingType="narrow"` to the narrow edge in your [plain edge definitions](../Networks/PlainXML.md#edge_descriptions) and build the network with [netconvert](../netconvert.md). Create a file named `preferences.add.xml` with this [routing preference](../Simulation/Routing.md#routing_by_travel_time_and_routingtype).
+
+```xml
+<additional>
+    <preference routingType="narrow" vClasses="passenger" priority="0.5"/>
+</additional>
+```
+
+Pass the file to the router in each assignment iteration.
+
+```bash
+python tools/assign/duaIterate.py -n network.net.xml -t demand.trips.xml -l 4 duarouter--additional-files preferences.add.xml
+```
+
+A preference of `0.5` doubles the estimated travel time of the tagged edge for passenger cars during route choice. Edge priorities still determine junction right-of-way. Compare the use of each branch and the travel time on the approach when tuning the preference. To apply the preference to a subset of passenger cars, define a vehicle type for that group and replace `vClasses="passenger"` with `vTypes="yourVehicleType"` in the preference.
+
 ### Loading vehicle types from an additional file
 
 By default, vehicle types are taken from the input trip file and are

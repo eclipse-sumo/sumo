@@ -1,1 +1,1 @@
---threshold 3 --unused-output output_data.txt -r input_restrictions.txt input_flows.flows.xml input_routes.rou.xml tools/detector/routeUsage.py
+input_additional.add.xml --threshold 2 --unused-output output_data.txt tools/detector/routeUsage.py
