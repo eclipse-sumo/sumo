@@ -41,3 +41,6 @@ ticket8899
 ticket9810
 ticket9874
 ticket9874b
+
+# edges which allow all classes need to say so when their type restricts the permissions
+ticket5861

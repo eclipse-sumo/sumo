@@ -1,0 +1,1 @@
+--node-files input_plain.nod.xml --edge-files input_plain.edg.xml --type-files input_plain.typ.xml --plain-output-prefix plain
