@@ -2047,9 +2047,14 @@ MSLane::detectCollisionBetween(SUMOTime timestep, const std::string& stage, MSVe
     if (gap < -NUMERICAL_EPS) {
         double latGap = 0;
         if (MSGlobals::gSublane) {
-            latGap = (fabs(victim->getCenterOnEdge(this) - collider->getCenterOnEdge(this))
-                      - 0.5 * fabs(victim->getVehicleType().getWidth() + collider->getVehicleType().getWidth()));
-            if (latGap + NUMERICAL_EPS > 0) {
+            const double victimCenter = victim->getCenterOnEdge(this);
+            const double colliderCenter = collider->getCenterOnEdge(this);
+            const double halfWidths = 0.5 * fabs(victim->getVehicleType().getWidth() + collider->getVehicleType().getWidth());
+            latGap = fabs(victimCenter - colliderCenter) - halfWidths;
+            // Lane offsets and widths can round a gap just below the collision tolerance.
+            const double roundoff = std::numeric_limits<double>::epsilon()
+                                    * (fabs(victimCenter) + fabs(colliderCenter) + halfWidths);
+            if (latGap >= -NUMERICAL_EPS - roundoff) {
                 return false;
             }
             // account for ambiguous gap computation related to partial

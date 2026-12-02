@@ -3354,6 +3354,38 @@ MSVehicle::adaptToLeader(const std::pair<const MSVehicle*, double> leaderInfo,
         if (backOnRoute) {
             vsafeLeader = cfModel.followSpeed(this, getSpeed(), leaderInfo.second, leaderInfo.first->getSpeed(), leaderInfo.first->getCurrentApparentDecel(), leaderInfo.first);
         }
+        if (MSGlobals::gSublane && backOnRoute && myLane->isNormal()
+                && lastLink != nullptr && lastLink->myLink != nullptr
+                && lastLink->myLink->getViaLane() == leaderInfo.first->getLane()
+                && leaderInfo.first->getLaneChangeModel().getShadowLane() != nullptr) {
+            const MSVehicle* const leader = leaderInfo.first;
+            const double leaderDecel = leader->getCarFollowModel().getEmergencyDecel();
+            const double safeDist = MAX2(0., leaderInfo.second + leader->getDeltaPos(-leaderDecel));
+            double safeSpeed = DIST2SPEED(safeDist);
+            if (!MSGlobals::gSemiImplicitEulerUpdate) {
+                const double accel = MSCFModel::avoidArrivalAccel(safeDist, TS, getSpeed(), cfModel.getEmergencyDecel());
+                safeSpeed = getSpeed() + ACCEL2SPEED(accel);
+            }
+            const MSLane* const leaderLane = leader->getLane();
+            const auto& leaderLinks = leaderLane->getLinkCont();
+            if (safeSpeed < MIN2(v, vsafeLeader) && !leaderLinks.empty()) {
+                const MSLink* const shadowExit = leaderLinks.front()->getParallelLink(leader->getLaneChangeModel().getShadowDirection());
+                if (shadowExit != nullptr) {
+                    const double leaderSeen = leaderLane->getLength() - leader->getPositionOnLane();
+                    // A shadow-lane divergence can require immediate braking for a foe our route does not encounter.
+                    for (const auto& foe : shadowExit->getLeaderInfo(leader, leaderSeen, nullptr, true)) {
+                        const auto& vehAndGap = foe.vehAndGap;
+                        const MSVehicle* const foeVehicle = vehAndGap.first;
+                        if (foeVehicle != nullptr && foe.sameSource() && foe.distToCrossing < 0 && vehAndGap.second < 0
+                                && !leader->ignoreFoe(foeVehicle)
+                                && (foe.inTheWay() || leader->isLeader(shadowExit, foeVehicle, vehAndGap.second))) {
+                            vsafeLeader = safeSpeed;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
         if (lastLink != nullptr) {
             const double futureVSafe = cfModel.followSpeed(this, lastLink->accelV, leaderInfo.second, leaderInfo.first->getSpeed(), leaderInfo.first->getCurrentApparentDecel(), leaderInfo.first, MSCFModel::CalcReason::FUTURE);
             lastLink->adaptLeaveSpeed(futureVSafe);
