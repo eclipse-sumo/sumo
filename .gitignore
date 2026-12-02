@@ -84,6 +84,7 @@ __pycache__
 /bin/testlibsumo*
 /bin/testlibtraci*
 /bin/testthreadpool*
+/bin/testxmlhelpers*
 /bin/*.dll
 /bin/*.dylib
 /bin/*.so
