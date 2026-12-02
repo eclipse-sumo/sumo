@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02T02:08:45.703275+00:00 by Eclipse SUMO sumo v1.28.0-0000000000
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <vehroute-output value="vehroutes.xml"/>
+        <vehroute-output.exit-times value="true"/>
+    </output>
+
+    <report>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+        <meso-edgelength value="500"/>
+        <meso-overtaking value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="fast_third" type="fast" depart="20.00" arrival="37.00">
+        <route edges="launch passing tail" exitTimes="22.00 35.00 37.00"/>
+    </vehicle>
+
+    <vehicle id="slow_first" type="slow" depart="0.00" arrival="81.00">
+        <route edges="launch passing tail" exitTimes="10.00 71.00 81.00"/>
+    </vehicle>
+
+    <vehicle id="slow_second" type="slow" depart="10.00" arrival="91.00">
+        <route edges="launch passing tail" exitTimes="20.00 81.00 91.00"/>
+    </vehicle>
+
+</routes>
