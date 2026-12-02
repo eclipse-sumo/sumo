@@ -118,6 +118,10 @@ find . -name "*.py" -o -name "*.pyw" -o -name hybridpy | xargs sed -i 's,^#!%{_b
 find . -name "*.py" -o -name "*.pyw" | xargs sed -i 's,^#!%{_bindir}/env python3$,#!%{_bindir}/python3,'
 
 %build
+%if 0%{?fedora_version}
+# Fedora packages strip their debug info during installation.
+export CXXFLAGS="$CXXFLAGS -fno-var-tracking-assignments"
+%endif
 mkdir cmake-build
 cd cmake-build
 %if 0%{?centos_version} && 0%{?centos_version} < 800
