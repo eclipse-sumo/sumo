@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02T03:56:28.465567+00:00 by Eclipse SUMO netedit v1.28.0-0000000000
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <!-- Shapes -->
+    <poly id="included_poly" color="white" fill="1" layer="0.00" shape="-28.000000,-28.000000 -12.000000,-28.000000 -12.000000,-12.000000 -28.000000,-12.000000 -28.000000,-28.000000" imgFile="../../berlin_icon.ico"/>
+    <poly id="poly" color="white" fill="1" layer="0.00" shape="-8.000000,-8.000000 8.000000,-8.000000 8.000000,8.000000 -8.000000,8.000000 -8.000000,-8.000000" imgFile="../../berlin_icon.ico"/>
+    <poi id="included_poi" x="-23.00" y="-18.00" color="white" imgFile="../../berlin_icon.ico" width="9.00" height="9.00"/>
+    <poi id="poi" x="23.00" y="18.00" color="white" imgFile="../../berlin_icon.ico" width="9.00" height="9.00"/>
+</additional>
