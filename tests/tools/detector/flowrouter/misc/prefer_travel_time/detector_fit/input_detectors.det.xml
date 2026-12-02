@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<detectors>
+    <detectorDefinition id="e35" lane="e35_0" pos="5" type="sink" />
+    <detectorDefinition id="e12" lane="e12_0" pos="5" />
+    <detectorDefinition id="e13" lane="e13_0" pos="5" />
+    <detectorDefinition id="e01" lane="e01_0" pos="5" type="source" />
+    <detectorDefinition id="e15" lane="e15_0" pos="5" type="sink" />
+</detectors>

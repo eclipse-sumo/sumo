@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<nodes>
+    <node id="0" x="0" y="0" />
+    <node id="1" x="100" y="0" />
+    <node id="2" x="200" y="50" />
+    <node id="3" x="300" y="0" />
+    <node id="5" x="500" y="100" />
+</nodes>
