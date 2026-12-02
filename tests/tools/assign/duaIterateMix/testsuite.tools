@@ -1,5 +1,8 @@
 # straight call of the script
 simple
 
+# Keep the legacy ZIP option while using compressed route files
+legacy_zip_gzip
+
 # straight call of the script
 save_config
