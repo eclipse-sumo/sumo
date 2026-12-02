@@ -1,0 +1,4 @@
+<routes>
+    <route id="edge" edges="A B"/>
+    <route id="turn" edges="C D"/>
+</routes>
