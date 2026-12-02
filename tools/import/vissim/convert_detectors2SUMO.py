@@ -221,7 +221,8 @@ def get_vissim_data(inpxdoc):
         for lane in link.getElementsByTagName('lane'):
             link_d['lanes'].append({'width': lane.getAttribute('width')})
         link_tab.append(link_d)
-        for point in link.getElementsByTagName('point3D'):
+        points = link.getElementsByTagName('linkPolyPoint') or link.getElementsByTagName('point3D')
+        for point in points:
             link_d['points'].append([point.getAttribute('x'),
                                      point.getAttribute('y')])
 
