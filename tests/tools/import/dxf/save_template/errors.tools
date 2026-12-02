@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "sumo/tools/import/dxf/dxf2jupedsim.py", line 25, in <module>
+    import numpy
+  File "data/sitecustomize.py", line 7, in find_spec
+    raise ModuleNotFoundError("No module named '%s'" % fullname, name=fullname)
+ModuleNotFoundError: No module named 'numpy'
