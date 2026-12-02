@@ -29,20 +29,18 @@ import traci  # noqa
 import sumolib  # noqa
 
 
-def check(vehID, steps=1):
+def check(vehID, steps=1, separator=True):
     for i in range(steps):
         if i > 0:
             traci.simulationStep()
-        try:
+        if vehID in traci.vehicle.getIDList():
             print("%s vehicle %s on lane=%s pos=%s speed=%s" % (
                 traci.simulation.getTime(),
                 vehID,
                 traci.vehicle.getLaneID(vehID),
                 traci.vehicle.getLanePosition(vehID),
                 traci.vehicle.getSpeed(vehID)))
-        except traci.TraCIException:
-            pass
-    if steps > 1:
+    if steps > 1 and separator:
         print()
 
 
@@ -87,4 +85,27 @@ except traci.TraCIException:
     pass
 check(vehID, 10)
 
+traci.simulationStep(81)
+vehID = "v4"
+check(vehID)
+print("%s setStop for %s" % (traci.simulation.getTime(), vehID))
+traci.vehicle.setStop(vehID, "end", pos=25.0, laneIndex=0, duration=5)
+check(vehID, 10, separator=False)
+
 traci.close()
+
+
+if "--mesosim" not in sys.argv[1:]:
+    traci.start([sumolib.checkBinary("sumo"), "-n", "input_net3.net.xml",
+                 "--no-step-log", "--default.speeddev", "0"] + sys.argv[1:])
+    traci.trafficlight.setRedYellowGreenState("C", "G" * len(traci.trafficlight.getRedYellowGreenState("C")))
+    traci.route.add("turn", ["SC", "CE"])
+    vehID = "v"
+    traci.vehicle.add(vehID, "turn", departLane="3", departPos="30", departSpeed="max")
+    traci.simulationStep()
+    # The connector from SC_3 to CE_3 is longer than the parallel connector from SC_2.
+    traci.vehicle.moveTo(vehID, "SC_3", traci.lane.getLength("SC_3") - 0.2)
+    traci.vehicle.setStop(vehID, "CE", pos=1, duration=4, laneIndex=3)
+    traci.simulationStep(8)
+    print("Stop after longer connector reached:", traci.vehicle.isStopped(vehID))
+    traci.close()
