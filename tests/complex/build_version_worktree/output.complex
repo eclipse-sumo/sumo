@@ -1,4 +1,6 @@
 Regular checkout matches revision: True
+Regular checkout follows a tag change without an index update: True
+Unchanged revision keeps header timestamp: True
 Linked worktree matches revision: True
 Linked worktree header follows a new commit: True
 Source archive uses bundled version: True
