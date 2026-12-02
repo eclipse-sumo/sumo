@@ -284,9 +284,11 @@ ptlines-file will be used, rather than creating new shortest path routes between
 A *ptlines-file* is typically created by [netconvert](../netconvert.md) option **--ptline-output** when importing OSM data.
 However it can also be customized or created from scratch for a non OSM network.
 
-Use **--stop-poi-output** {{DT_FILE}} to write the stops in each input line as points of interest. Load the file as additional data in SUMO-GUI. Each marker uses the line's color and an ID made from the stop number and the input line ID, such as `2_0` for the second stop in line `0`.
+Use **--stop-poi-output** {{DT_FILE}} to write the stops in each input line as points of interest. Load the file as additional data in SUMO-GUI. Each marker uses the line's color and an ID made from the stop number and the reference used by the generated flow, such as `2_104:0` for the second stop in line `104:0`.
 
 Use **--warn-stop-distance** {{DT_FLOAT}} to report consecutive stops whose centers are farther apart than the given straight-line distance in meters. The diagnostic options preserve the stop order used for scheduling.
+
+Use **--fix-stop-order** to sort consecutive stops on the same edge by their positions on that edge before routing the trips. If the input route explicitly visits an edge more than once, its stop order for that edge takes precedence.
 
 !!! note
     A [tutorial](../Tutorials/PT_from_OpenStreetMap.md) for using this tool with OSM data is also available
