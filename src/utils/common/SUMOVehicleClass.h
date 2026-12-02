@@ -33,12 +33,6 @@
 
 
 // ===========================================================================
-// class declarations
-// ===========================================================================
-class OutputDevice;
-class SUMOSAXAttributes;
-
-// ===========================================================================
 // enum definitions
 // ===========================================================================
 /**
@@ -272,8 +266,8 @@ public:
     /// @brief constructor
     StopOffset();
 
-    /// @brief constructor (parser)
-    StopOffset(const SUMOSAXAttributes& attrs, bool& ok);
+    /// @brief constructor
+    StopOffset(SVCPermissions permissions, double offset);
 
     /// @brief check if stopOffset was defined
     bool isDefined() const;
@@ -328,6 +322,9 @@ private:
  */
 extern const std::string& getVehicleClassNames(SVCPermissions permissions, bool expand = false);
 
+/// @brief returns the number of (non-grouping) vehicle classes
+extern int getNumVehicleClasses();
+
 /** @brief Returns the ids of the given classes, divided using a ' '
  * @param[in] the permissions to encode
  * @return The string representation of these classes as a vector
@@ -380,12 +377,6 @@ extern SVCPermissions extraDisallowed(SVCPermissions disallowed, const MMVersion
 
 /// @brief negate the given permissions and ensure that only relevant bits are set
 extern SVCPermissions invertPermissions(SVCPermissions permissions);
-
-/// @brief writes allowed disallowed attributes if needed;
-extern void writePermissions(OutputDevice& into, SVCPermissions permissions);
-
-/// @brief writes allowed disallowed attributes if needed;
-extern void writePreferences(OutputDevice& into, SVCPermissions preferred);
 
 /// @brief resets parsing cache
 extern void clearParseVehicleClassesCache();

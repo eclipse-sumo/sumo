@@ -19,6 +19,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/GNENet.h>
 #include <netedit/GNETagProperties.h>
@@ -122,7 +124,7 @@ GNECalibratorFlow::writeAdditional(OutputDevice& device) const {
             device.writeAttr(SUMO_ATTR_ROUTEPROBE, getParentAdditionals().front()->getID());
         }
         // write parameters
-        SUMOVehicleParameter::writeParams(device);
+        XMLHelpers::writeParams(device, *this);
         // close vehicle tag
         device.closeTag();
     } else {

@@ -25,6 +25,9 @@
 #pragma once
 #include <config.h>
 #include <bitset>
+#include <map>
+#include <string>
+#include <vector>
 
 #include <utils/common/StringBijection.h>
 #include <utils/common/SequentialStringBijection.h>
@@ -2684,43 +2687,17 @@ public:
     /// @name Helper functions for ID-string manipulations
     /// @{
 
-    /// @brief whether the given string is a valid id for a network element
-    static bool isValidNetID(const std::string& value);
-
-    /// @brief whether the given string is a valid id for a vehicle or flow
-    static bool isValidVehicleID(const std::string& value);
-
-    /// @brief whether the given string is a valid id for an edge or vehicle type
-    static bool isValidTypeID(const std::string& value);
-
-    /// @brief whether the given string is a valid id for an additional object
-    static bool isValidAdditionalID(const std::string& value);
-
-    /// @brief whether the given string is a valid id for an detector
-    static bool isValidDetectorID(const std::string& value);
-
-    /// @brief whether the given string is a valid attribute for a certain key (for example, a name)
-    static bool isValidAttribute(const std::string& value);
-
-    /// @brief whether the given string is a valid attribute for a filename (for example, a name)
-    static bool isValidFilename(const std::string& value);
-
-    /// @brief whether the given string is a valid list of id for a network (empty aren't allowed)
-    static bool isValidListOfNetIDs(const std::string& value);
-
-    /// @brief whether the given string is a valid list of ids for an edge or vehicle type (empty aren't allowed)
-    static bool isValidListOfTypeID(const std::string& value);
-
-    /// @brief whether the given list of strings is a valid list of ids for an edge or vehicle type (empty aren't allowed)
-    static bool isValidListOfTypeID(const std::vector<std::string>& typeIDs);
-
-    /// @brief whether the given string is a valid key for a parameter
-    static bool isValidParameterKey(const std::string& value);
-
-    /// @brief transform the given string into a valid id for a network element (or any other id)
-    // Replaces all invalid characters for a netID by an underscore, this may violate uniqueness!
-    // Since the netID has the most restrictions, the resulting ID should be valid for the other use cases too
-    static std::string makeValidID(const std::string& value);
+    /** @brief Parses a list of strings for attribute names and sets the relevant bits in the returned mask.
+     *
+     * It honors the special value "all" to set all bits and other special values for predefined bit sets given as parameter
+     *
+     * @param[in] attrList The attribute names and special values
+     * @param[in] desc A descriptive string for the error message if the attribute is unknown
+     * @param[in] special special values for predefined bitsets
+     * @return The corresponding mask of bits being set
+     */
+    static const SumoXMLAttrMask parseWrittenAttributes(const std::vector<std::string>& attrList, const std::string& desc,
+            const std::map<std::string, SumoXMLAttrMask>& special = std::map<std::string, SumoXMLAttrMask>());
 
     /// @brief return the junction id when given an edge of type internal, crossing or WalkingArea
     static std::string getJunctionIDFromInternalEdge(const std::string internalEdge);

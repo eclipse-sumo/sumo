@@ -22,7 +22,7 @@
 #include <config.h>
 #include <string>
 #include <sstream>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include "MsgHandler.h"
 
 

@@ -3,6 +3,8 @@ set(utils_handlers_STAT_SRCS
    AdditionalHandler.cpp
    CommonHandler.h
    CommonHandler.cpp
+   CommonXMLStructure.h
+   CommonXMLStructure.cpp
    DataHandler.h
    DataHandler.cpp
    GeneralHandler.h

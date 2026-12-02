@@ -28,7 +28,7 @@
 #include "RODFNet.h"
 #include <router/ROEdge.h>
 #include <utils/common/ToString.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 
 
 // ===========================================================================
