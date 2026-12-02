@@ -25,6 +25,7 @@
 #include <utils/geom/GeomHelper.h>
 #include <utils/sysframe/GeoConvHelper.h>
 #include <microsim/MSNet.h>
+#include <utils/shapes/ShapeContainer.h>
 #include <microsim/MSVehicleControl.h>
 #include <microsim/MSEdgeControl.h>
 #include <microsim/MSInsertionControl.h>
@@ -180,7 +181,10 @@ Helper::handleSubscriptions(const SUMOTime t) {
                                           || find(getVehicleStateChanges(MSNet::VehicleState::ARRIVED).begin(), getVehicleStateChanges(MSNet::VehicleState::ARRIVED).end(), s.id) != getVehicleStateChanges(MSNet::VehicleState::ARRIVED).end());
         const bool isArrivedPerson = (s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_CONTEXT)
                                      && MSNet::getInstance()->getPersonControl().get(s.id) == nullptr;
-        if (s.endTime < t || isArrivedVehicle || isArrivedPerson) {
+        const ShapeContainer& shapes = MSNet::getInstance()->getShapeContainer();
+        const bool isRemovedShape = ((s.commandId == libsumo::CMD_SUBSCRIBE_POI_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_POI_CONTEXT) && shapes.getPOIs().get(s.id) == nullptr)
+                                    || ((s.commandId == libsumo::CMD_SUBSCRIBE_POLYGON_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_POLYGON_CONTEXT) && shapes.getPolygons().get(s.id) == nullptr);
+        if (s.endTime < t || isArrivedVehicle || isArrivedPerson || isRemovedShape) {
             i = eraseSubscription(mySubscriptions, i, myLastContextSubscription);
             continue;
         }
