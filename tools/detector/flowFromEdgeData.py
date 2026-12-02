@@ -23,6 +23,7 @@ import sys
 import os
 
 from collections import defaultdict
+from decimal import Decimal
 
 import detector
 from detector import relError
@@ -88,6 +89,7 @@ def readEdgeData(edgeDataFile, begin, end, detReader, flowout):
             # store data
             if flowout:
                 f = open(flowout, 'a')
+                outputTime = max(begin, interval.begin) / 60
             if interval.edge is None:
                 continue
             for edge in interval.edge:
@@ -96,8 +98,9 @@ def readEdgeData(edgeDataFile, begin, end, detReader, flowout):
                 # print(interval.begin, interval.end, edge.id, edge.departed, edge.entered, scale, edgeFlow[edge.id])
                 if flowout:
                     for group in detReader.getEdgeDetGroups(edge.id):
-                        f.write(";".join(map(str, [group.ids[0], interval.begin / 60,
-                                                   flow, edge.speed])) + "\n")
+                        speed = Decimal(edge.speed) * Decimal("3.6") if edge.speed is not None else None
+                        f.write(";".join(map(str, [group.ids[0], outputTime,
+                                                   flow, speed])) + "\n")
             if flowout:
                 f.close()
             if DEBUG:
