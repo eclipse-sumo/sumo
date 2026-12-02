@@ -1,10 +1,13 @@
 #!/usr/bin/env python
 # Eclipse SUMO, Simulation of Urban MObility; see https://eclipse.dev/sumo
-# Copyright (C) 2026-2026 German Aerospace Center (DLR) and others.
+# Copyright (C) 2010-2026 German Aerospace Center (DLR) and others.
 # This program and the accompanying materials are made available under the
 # terms of the Eclipse Public License 2.0 which is available at
-# https://www.eclipse.org/legal/epl-2.0/ or later under the terms of the
-# GNU General Public License, version 2 or later which is available at
+# https://www.eclipse.org/legal/epl-2.0/
+# This Source Code may also be made available under the following Secondary
+# Licenses when the conditions for such availability set forth in the Eclipse
+# Public License 2.0 are satisfied: GNU General Public License, version 2
+# or later which is available at
 # https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 # SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
@@ -138,7 +141,8 @@ def all_waiting_runs(options):
 
 
 def rebase(options, pr, runs):
-    """rebases the pull request if it is behind its base branch, returns the runs waiting for approval on the new head"""
+    """rebases the pull request if it is behind its base branch,
+    returns the runs waiting for approval on the new head"""
     sha = pr["head"]["sha"]
     cmp = request(options, "/repos/%s/compare/%s...%s" % (options.repo, pr["base"]["ref"], pr["head"]["label"]))
     if cmp["behind_by"] == 0:

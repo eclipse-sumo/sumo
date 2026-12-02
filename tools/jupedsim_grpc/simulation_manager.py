@@ -132,8 +132,7 @@ class SimulationManager:
             script.written_geometries.add(geometry_id)
             if jps.__version__ >= '2':
                 script.write("geo_builder = jps.GeometryBuilder()")
-                script.write(f'region = geo_builder.add_region(polygon=shapely.from_wkt("{
-                             self._region.polygon().as_wkt()}"), height=0.0)')
+                script.write(f'region = geo_builder.add_region(polygon=shapely.from_wkt("{self._region.polygon().as_wkt()}"), height=0.0)')  # noqa
                 script.write(f"geometry_{geometry_id} = geo_builder.build()")
             else:
                 script.write(f"geometry_{geometry_id} = {_geometry_construction(self._geometries[geometry_id])}")
@@ -402,7 +401,7 @@ class SimulationManager:
             stages = ", ".join(f"stage_{s}" for s in stage_ids)
             if jps.__version__ >= '2':
                 lines = [f"rt = [simulation.target(id) for id in [{stages}]]",
-                         "route = [jps.FixedTransition(source, target) for source, target in zip([jps.AGENT_LOCATION] + rt, rt)]",
+                         "route = [jps.FixedTransition(source, target) for source, target in zip([jps.AGENT_LOCATION] + rt, rt)]",  # noqa
                          f"journey_{journey_id} = simulation.add_route(route).id"]
             else:
                 lines = [f"journey_description_{journey_id} = jps.JourneyDescription(stage_ids=[{stages}])"]
