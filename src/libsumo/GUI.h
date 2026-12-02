@@ -69,6 +69,12 @@ public:
     static void addView(const std::string& viewID, const std::string& schemeName = "", bool in3D = false);
     static void removeView(const std::string& viewID);
 
+    /// @brief Queue a change to a named 2D decal. The GUI reports an unknown view when applying it.
+    static void setDecal(const std::string& viewID, const std::string& decalID, const std::string& filename,
+                         double x, double y, double width, double height, double layer = 0, double rotation = 0);
+    static void removeDecal(const std::string& viewID, const std::string& decalID);
+    static void setDecalLayer(const std::string& viewID, const std::string& decalID, double layer);
+
     LIBSUMO_ID_PARAMETER_API
     LIBSUMO_SUBSCRIPTION_API
 

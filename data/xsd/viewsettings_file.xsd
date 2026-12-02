@@ -41,6 +41,7 @@
     </xsd:complexType>
 
     <xsd:complexType name="decalType">
+        <xsd:attribute name="id" type="xsd:string" use="optional"/>
         <xsd:attribute name="file" type="xsd:string" use="required"/>
         <xsd:attribute name="centerX" type="floatType" use="optional"/>
         <xsd:attribute name="centerY" type="floatType" use="optional"/>
