@@ -56,6 +56,7 @@
 #include "MSVehicleType.h"
 #include "MSEdge.h"
 #include "MSLane.h"
+#include "MSLink.h"
 #include "MSMoveReminder.h"
 #include "MSEdgeWeightsStorage.h"
 #include "MSNet.h"
@@ -1445,6 +1446,13 @@ MSBaseVehicle::interpretOppositeStop(SUMOVehicleParameter::Stop& stop) {
 bool
 MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& errorMsg, SUMOTime untilOffset,
                        MSRouteIterator* searchStart) {
+    return addStop(stopPar, errorMsg, untilOffset, searchStart, false);
+}
+
+
+bool
+MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& errorMsg, SUMOTime untilOffset,
+                       MSRouteIterator* searchStart, bool checkDownstreamBraking) {
     MSStop stop(stopPar);
     if (stopPar.lane == "") {
         MSEdge* e = MSEdge::dictionary(stopPar.edge);
@@ -1625,18 +1633,45 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
     const bool tooClose = (prevStopEdge == stop.edge && prevEdge == &stop.lane->getEdge() &&
                            prevStopPos + (iter == myStops.begin() && !instantStopping() ? getBrakeGap() : 0) > stop.pars.endPos + POSITION_EPS);
 
+    bool tooCloseDownstream = false;
+    if (checkDownstreamBraking && iter == myStops.begin() && !instantStopping() && hasDeparted()
+            && myCurrEdge < stop.edge && getLane() != nullptr && prevEdge == *myCurrEdge
+            && prevEdge->isNormal() && stopLaneEdge->isNormal() && !stop.isOpposite) {
+        const double brakeGap = getBrakeGap();
+        const double currentLaneLength = getLane()->getLength();
+        double maxStopDistance = currentLaneLength - prevStopPos + stop.pars.endPos;
+        // The vehicle can change lanes before reaching the stop. Include the longest
+        // connector for each transition so a shorter parallel connector cannot rule out the stop.
+        for (auto edge = myCurrEdge; edge != stop.edge && maxStopDistance + POSITION_EPS < brakeGap; ++edge) {
+            const MSEdge* next = *(edge + 1);
+            double maxLaneLength = 0;
+            double maxInternalLength = 0;
+            for (const MSLane* lane : (*edge)->getLanes()) {
+                maxLaneLength = MAX2(maxLaneLength, lane->getLength());
+                for (const MSLink* link : lane->getLinkCont()) {
+                    if (&link->getLane()->getEdge() == next) {
+                        maxInternalLength = MAX2(maxInternalLength, link->getInternalLengthsAfter());
+                    }
+                }
+            }
+            const double countedLength = edge == myCurrEdge ? currentLaneLength : 0;
+            maxStopDistance += maxLaneLength - countedLength + maxInternalLength;
+        }
+        tooCloseDownstream = maxStopDistance + POSITION_EPS < brakeGap;
+    }
+
     if (prevStopEdge > stop.edge ||
             // a collision-stop happens after vehicle movement and may move the
             // vehicle backwards on its lane (prevStopPos is the vehicle position)
-            (tooClose && !stop.pars.collision)
+            ((tooClose || tooCloseDownstream) && !stop.pars.collision)
             || (stop.lane->getEdge().isInternal() && stop.lane->getNextNormal() != *(stop.edge + 1))) {
         // check if the edge occurs again later in the route
         //std::cout << " could not add stop " << errorMsgStart << " prevStops=" << myStops.size() << " searchStart=" << (*searchStart - myRoute->begin()) << " route=" << toString(myRoute->getEdges())  << "\n";
-        if (tooClose && prevStopPos <= stop.pars.endPos + POSITION_EPS) {
+        if (tooCloseDownstream || (tooClose && prevStopPos <= stop.pars.endPos + POSITION_EPS)) {
             errorMsg = errorMsgStart + " for vehicle '" + myParameter->id + "' on lane '" + stop.pars.lane + "' is too close to brake.";
         }
         MSRouteIterator next = stop.edge + 1;
-        return addStop(stopPar, errorMsg, untilOffset, &next);
+        return addStop(stopPar, errorMsg, untilOffset, &next, checkDownstreamBraking);
     }
     // David.C:
     //if (!stop.parking && (myCurrEdge == stop.edge && myState.myPos > stop.endPos - getCarFollowModel().brakeGap(myState.mySpeed))) {
@@ -1660,7 +1695,7 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
             if (stop.edge != myRoute->end()) {
                 // check if the edge occurs again later in the route
                 MSRouteIterator next = stop.edge + 1;
-                return addStop(stopPar, errorMsg, untilOffset, &next);
+                return addStop(stopPar, errorMsg, untilOffset, &next, checkDownstreamBraking);
             }
             errorMsg = errorMsgStart + " for vehicle '" + myParameter->id + "' on lane '" + stop.lane->getID() + "' is before departPos.";
             return false;
@@ -2005,7 +2040,7 @@ MSBaseVehicle::addTraciStop(SUMOVehicleParameter::Stop stop, std::string& errorM
             return true;
         }
     }
-    const bool result = addStop(stop, errorMsg);
+    const bool result = addStop(stop, errorMsg, 0, nullptr, true);
     if (result) {
         /// XXX handle stops added out of order
         myParameter->stops.push_back(stop);

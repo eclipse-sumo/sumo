@@ -111,6 +111,8 @@ The stop flags are a bitset with the following additive components
 - 32 : chargingStation (Edge ID is re-purposed as chargingStation ID)
 - 64 : parkingArea (Edge ID is re-purposed as parkingArea ID)
 
+In microscopic simulation, a new first stop on a downstream normal edge may be rejected when even the longest possible lane distances along the route fall short of the vehicle's braking distance. This check applies when the vehicle is on a normal route edge and its [speed mode](#speed-mode-0xb3) respects the maximum deceleration.
+
 ### change lane (0x13)
 
 |         byte          |       integer        |       byte        |    byte    |        byte         |       double        |             byte             |             byte              |
