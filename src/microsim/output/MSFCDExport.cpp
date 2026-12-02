@@ -90,8 +90,7 @@ MSFCDExport::write(OutputDevice& of, const SUMOTime timestep, const SumoXMLTag t
     if (!MSDevice_FCD::skipEmpty()) {
         openTimestep();
     }
-    for (MSVehicleControl::constVehIt it = vc.loadedVehBegin(); it != vc.loadedVehEnd(); ++it) {
-        const SUMOVehicle* const veh = it->second;
+    const auto writeVehicle = [&](const SUMOVehicle* const veh) {
         if (isVisible(veh)) {
             const bool hasOutput = (tag == SUMO_TAG_NOTHING || tag == SUMO_TAG_VEHICLE) && hasOwnOutput(veh, filter, shapeFilter, (radius > 0 && inRadius.count(veh) > 0));
             if (hasOutput) {
@@ -260,6 +259,16 @@ MSFCDExport::write(OutputDevice& of, const SUMOTime timestep, const SumoXMLTag t
                     }
                 }
             }
+        }
+    };
+    const auto* vehicles = radius > 0 ? nullptr : vc.getFCDVehicleSubset();
+    if (vehicles != nullptr) {
+        for (const SUMOVehicle* veh : *vehicles) {
+            writeVehicle(veh);
+        }
+    } else {
+        for (auto it = vc.loadedVehBegin(); it != vc.loadedVehEnd(); ++it) {
+            writeVehicle(it->second);
         }
     }
     if (tag == SUMO_TAG_NOTHING || tag == SUMO_TAG_PERSON) {
