@@ -23,6 +23,7 @@ import sys
 import datetime
 import time
 import hashlib
+from collections import Counter
 
 # from pprint import pprint
 
@@ -133,19 +134,64 @@ def sha256hash(s):
     return hashlib.sha256(s.encode('utf-8')).hexdigest()
 
 
-def gtfsFiles(options):
-    """Pair each archive with a prefix for its feed-local IDs."""
-    files = options.gtfs.split(',')
-    return [(filename, 'feed%d.' % index if len(files) > 1 else '')
-            for index, filename in enumerate(files, 1)]
+MERGED_ID_COLUMNS = ("trip_id", "route_id", "stop_id", "block_id")
 
 
-def namespaceIDs(frame, prefix, *columns):
-    if prefix:
+def getJoinedBlockIDs(feeds, joinBlocks):
+    if not joinBlocks or len(feeds) == 1:
+        return None
+    return [
+        set(frame.groupby("block_id").trip_id.nunique().loc[lambda sizes: sizes > 1].index) - {""}
+        if "block_id" in frame else set()
+        for frame in feeds
+    ]
+
+
+def getFeedIDMaps(feeds, columns, joinedBlocks=None):
+    """Find IDs shared by feeds and allocate distinct replacements in input order."""
+    if len(feeds) == 1:
+        return [{}]
+    ids = [
+        {column: {value for frame in frames if column in frame
+                  for value in frame[column].dropna().unique() if value}
+         for column in columns}
+        for frames in feeds
+    ]
+    counts = {column: Counter(value for feed in ids for value in feed[column]) for column in columns}
+    used = {column: set(counts[column]) for column in columns}
+    if joinedBlocks is not None:
+        # Joined blocks can become vehicle IDs, just like trips.
+        blockCounts = Counter(value for blocks in joinedBlocks for value in blocks)
+        used["trip_id"].update(used["block_id"])
+        used["block_id"] = used["trip_id"]
+    maps = []
+    for index, feed in enumerate(ids):
+        mapping = {}
         for column in columns:
-            if column in frame:
-                frame[column] = frame[column].map(
-                    lambda value: prefix + value if isinstance(value, str) and value else value)
+            shared = {value for value in feed[column] if counts[column][value] > 1}
+            if joinedBlocks is not None and column == "trip_id":
+                shared.update(value for value in feed[column] if blockCounts[value] > (value in joinedBlocks[index]))
+            if joinedBlocks is not None and column == "block_id":
+                shared.update(value for value in joinedBlocks[index]
+                              if counts["trip_id"][value] > (value in feed["trip_id"]))
+            if shared:
+                prefix = "feed%d." % (index + 1)
+                replacements = {}
+                for value in sorted(shared):
+                    replacement = prefix + value
+                    while replacement in used[column]:
+                        replacement = prefix + replacement
+                    used[column].add(replacement)
+                    replacements[value] = replacement
+                mapping[column] = replacements
+        maps.append(mapping)
+    return maps
+
+
+def applyFeedIDMap(frame, mapping):
+    for column, replacements in mapping.items():
+        if column in frame:
+            frame[column] = frame[column].map(lambda value: replacements.get(value, value))
 
 
 @benchmark
@@ -439,14 +485,22 @@ def joinBlocks(data):
 
 
 def get_merged_data(options):
-    feeds = [_get_merged_feed(options, filename, prefix) for filename, prefix in gtfsFiles(options)]
+    feeds = readMergedFeeds(options)
+    mappings = getFeedIDMaps([(frame,) for frame in feeds], MERGED_ID_COLUMNS,
+                             getJoinedBlockIDs(feeds, options.joinBlocks))
+    for frame, mapping in zip(feeds, mappings):
+        applyFeedIDMap(frame, mapping)
     merged = feeds[0] if len(feeds) == 1 else pd.concat(feeds, ignore_index=True)
     if "block_id" not in merged:
         options.joinBlocks = False
     return merged
 
 
-def _get_merged_feed(options, filename, prefix):
+def readMergedFeeds(options):
+    return [_get_merged_feed(options, filename) for filename in options.gtfs.split(',')]
+
+
+def _get_merged_feed(options, filename):
     with sumolib.openz(filename, mode="rb", tryGZip=False, printErrors=True) as stream:
         with zipfile.ZipFile(stream) as gtfsZip:
             routes, trips_on_day, _, stops, stop_times = import_gtfs(options, gtfsZip, filename)
@@ -479,9 +533,7 @@ def _get_merged_feed(options, filename, prefix):
     # 'block_id' is optional
     if 'block_id' not in merged.columns:
         cols.remove('block_id')
-    merged = merged[cols]
-    namespaceIDs(merged, prefix, 'trip_id', 'block_id', 'route_id', 'stop_id')
-    return merged
+    return merged[cols]
 
 
 def getBestLane(net, lon, lat, radius, stop_length, center, edge_set, pt_class, last_pos=None):

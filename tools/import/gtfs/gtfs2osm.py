@@ -466,28 +466,50 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
 
 
 def process(options, net):
-    if options.mergedCSVOutput:
-        full_data_merged = gtfsutils.get_merged_data(options)
-        full_data_merged.sort_values(by=['trip_id', 'stop_sequence'], inplace=True)
-        full_data_merged.to_csv(options.mergedCSVOutput, sep=";", index=False)
-
+    csvFeeds = gtfsutils.readMergedFeeds(options) if options.mergedCSVOutput else None
     feeds = []
-    shapes_dict = {}
-    for filename, prefix in gtfsutils.gtfsFiles(options):
+    for filename in options.gtfs.split(','):
         with sumolib.openz(filename, mode="rb", tryGZip=False, printErrors=True) as stream:
             with zipfile.ZipFile(stream) as gtfsZip:
                 routes, trips_on_day, shapes, stops, stop_times = gtfsutils.import_gtfs(options, gtfsZip, filename)
         if routes.empty or trips_on_day.empty:
+            feeds.append(None)
             continue
         if shapes is None:
             print("Warning: GTFS shapes file not found! Continuing mapping without shapes.", file=sys.stderr)
-        gtfs_data, trip_list, filtered_stops, shapes, shapeMap = gtfsutils.filter_gtfs(
-            options, routes, trips_on_day, shapes, stops, stop_times)
-        for table in (gtfs_data, trip_list, filtered_stops, shapes):
-            gtfsutils.namespaceIDs(table, prefix, "route_id", "trip_id", "stop_id", "shape_id")
-        shapes_dict.update((prefix + key, prefix + value) for key, value in shapeMap.items())
-        feeds.append((gtfs_data, trip_list, filtered_stops, shapes))
+        feeds.append(gtfsutils.filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times))
 
+    # Use the same ID mapping for OSM routes and the optional merged CSV.
+    idFrames = [[feed[0]] if feed is not None else [] for feed in feeds]
+    if csvFeeds is not None:
+        for frames, csv in zip(idFrames, csvFeeds):
+            frames.append(csv)
+    mappings = gtfsutils.getFeedIDMaps(idFrames, gtfsutils.MERGED_ID_COLUMNS + ("shape_id",),
+                                       gtfsutils.getJoinedBlockIDs(csvFeeds, options.joinBlocks)
+                                       if csvFeeds is not None else None)
+    if csvFeeds is not None:
+        for csv, mapping in zip(csvFeeds, mappings):
+            gtfsutils.applyFeedIDMap(csv, mapping)
+        full_data_merged = csvFeeds[0] if len(csvFeeds) == 1 else pd.concat(csvFeeds, ignore_index=True)
+        full_data_merged.sort_values(by=['trip_id', 'stop_sequence'], inplace=True)
+        full_data_merged.to_csv(options.mergedCSVOutput, sep=";", index=False)
+
+    shapes_dict = {}
+    mappedFeeds = []
+    for feed, mapping in zip(feeds, mappings):
+        if feed is None:
+            continue
+        gtfs_data, trip_list, filtered_stops, shapes, shapeMap = feed
+        if len(feeds) > 1:
+            # Unused shapes from another feed must not supply geometry for this feed's trips.
+            shapes = shapes[shapes.shape_id.isin(gtfs_data.shape_id)].copy()
+        for table in (gtfs_data, trip_list, filtered_stops, shapes):
+            gtfsutils.applyFeedIDMap(table, mapping)
+        shapeIDs = mapping.get("shape_id", {})
+        shapes_dict.update((shapeIDs.get(key, key), shapeIDs.get(value, value)) for key, value in shapeMap.items())
+        mappedFeeds.append((gtfs_data, trip_list, filtered_stops, shapes))
+
+    feeds = mappedFeeds
     if not feeds:
         return
     if len(feeds) == 1:
