@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<osm version="0.6" generator="SUMO OSM turn lane regression">
+    <node id="1" lon="13.0000" lat="52.0000" />
+    <node id="2" lon="13.0010" lat="52.0000" />
+    <node id="3" lon="13.0020" lat="52.0000" />
+    <node id="4" lon="13.0030" lat="52.0000" />
+    <node id="5" lon="13.0020" lat="52.0010" />
+    <node id="6" lon="13.0020" lat="51.9990" />
+    <way id="101">
+        <nd ref="1" />
+        <nd ref="2" />
+        <tag k="highway" v="primary" />
+        <tag k="oneway" v="yes" />
+        <tag k="name" v="Main Road" />
+        <tag k="lanes" v="2" />
+        <tag k="turn:lanes" v="left;through|right" />
+    </way>
+    <way id="102">
+        <nd ref="2" />
+        <nd ref="3" />
+        <tag k="highway" v="primary" />
+        <tag k="oneway" v="yes" />
+        <tag k="name" v="Main Road" />
+        <tag k="lanes" v="2" />
+    </way>
+    <way id="103">
+        <nd ref="3" />
+        <nd ref="4" />
+        <tag k="highway" v="primary" />
+        <tag k="oneway" v="yes" />
+        <tag k="name" v="Main Road" />
+        <tag k="lanes" v="1" />
+    </way>
+    <way id="104">
+        <nd ref="3" />
+        <nd ref="5" />
+        <tag k="highway" v="primary" />
+        <tag k="oneway" v="yes" />
+        <tag k="name" v="Main Road" />
+        <tag k="lanes" v="1" />
+    </way>
+    <way id="105">
+        <nd ref="3" />
+        <nd ref="6" />
+        <tag k="highway" v="primary" />
+        <tag k="oneway" v="yes" />
+        <tag k="name" v="Main Road" />
+        <tag k="lanes" v="1" />
+    </way>
+    <relation id="999">
+        <member type="way" ref="101" role="from" />
+        <member type="node" ref="2" role="via" />
+        <member type="way" ref="102" role="to" />
+        <tag k="type" v="restriction" />
+        <tag k="restriction" v="no_straight_on" />
+    </relation>
+</osm>
