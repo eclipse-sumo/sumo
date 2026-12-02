@@ -255,6 +255,10 @@ The simulation could then be called like this:
 In this stage, routes are selected randomly within the limits imposed by the input counts.
 Only routes that pass a minimum number of counting locations (option **--min-count**, default *1*) are eligible for sampling.
 
+### Count uncertainty
+
+The option **--count-noise** sets a maximum absolute change for edge and turn counts. Each draw selects an integer uniformly from the supplied count plus or minus this value, with the lower bound limited to zero. The draw uses the aggregated count for each location and sampling interval. The same **--seed** gives the same count draws for a given input, including when using multiple workers. The mismatch report compares routes against the sampled counts.
+
 ### Default Sampling
 
 By default, sampling will be performed iteratively by:
