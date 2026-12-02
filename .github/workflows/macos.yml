@@ -109,6 +109,8 @@ jobs:
 
     - name: Running texttest
       run: |
+        sysctl -n hw.ncpu
+        sysctl machdep.cpu.brand_string hw.physicalcpu hw.logicalcpu hw.cpufrequency kern.hv_vmm_present 2>/dev/null
         export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
         python3 -m venv testenv
         source testenv/bin/activate

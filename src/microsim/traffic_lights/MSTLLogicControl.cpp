@@ -233,9 +233,14 @@ MSTLLogicControl::TLSLogicVariants::getDefault() const {
 void
 MSTLLogicControl::TLSLogicVariants::switchTo(MSTLLogicControl& tlc, const std::string& programID) {
     // set the found wished sub-program as this tls' current one
-    const std::string state = myCurrentProgram->getCurrentPhaseDef().getState();
-    myCurrentProgram->deactivateProgram();
-    myCurrentProgram = getLogicInstantiatingOff(tlc, programID);
+    MSTrafficLightLogic* const previous = myCurrentProgram;
+    const std::string state = previous->getCurrentPhaseDef().getState();
+    MSTrafficLightLogic* const next = getLogicInstantiatingOff(tlc, programID);
+    // Creating the "off" program can already replace the active program.
+    if (myCurrentProgram == previous) {
+        previous->deactivateProgram();
+    }
+    myCurrentProgram = next;
     myCurrentProgram->activateProgram();
     myCurrentProgram->setTrafficLightSignals(MSNet::getInstance()->getCurrentTimeStep());
     if (state != myCurrentProgram->getCurrentPhaseDef().getState()) {
