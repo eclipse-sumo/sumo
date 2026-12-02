@@ -1,0 +1,13 @@
+<configuration>
+    <route-file value="None" type="string" help="Input route file" category="processing"/>
+    <stop-file value="None" type="string" help="Input stop-output file" category="processing"/>
+    <xml-output value="None" type="string" help="xml output file" category="processing"/>
+    <statistic-type value="d" type="string" help="Code for statistic type from dict_keys(['d', 'a', 'de', 'as', 's', 't', 'T'])" category="processing"/>
+    <group-by value="None" type="string" help="Code for grouping results" category="processing"/>
+    <histogram value="None" type="float" help="histogram bin size" category="processing"/>
+    <group-histogram value="None" type="float" help="group histogram bin size" category="processing"/>
+    <group-statistic-type value="mean" type="string" help="attribute for group statistic from dict_keys(['mean', 'median', 'min', 'max'])" category="processing"/>
+    <precision value="1" type="int" help="output precision" category="processing"/>
+    <human-readable-time value="False" type="bool" help="Write time values as hour:minute:second or day:hour:minute:second rathern than seconds" category="processing"/>
+    <verbose value="False" type="bool" help="tell me what you are doing" category="processing"/>
+</configuration>
