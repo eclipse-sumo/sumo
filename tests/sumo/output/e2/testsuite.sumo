@@ -30,3 +30,6 @@ nextEdges
 
 # freq is missing
 freq_missing
+
+# interval mean speed during ballistic acceleration and partial crossings
+ballistic_mean_speed
