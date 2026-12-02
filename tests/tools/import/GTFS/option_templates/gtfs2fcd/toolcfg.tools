@@ -1,0 +1,21 @@
+<configuration>
+    <region value="gtfs" type="string" help="define the region to process" category="input"/>
+    <gtfs value="None" type="data_file" help="define gtfs zip file to load (mandatory)" category="input"/>
+    <merged-csv value="None" type="data_file" help="define csv file for loading merged data (instead of gtfs data)" category="input"/>
+    <merged-csv-output value="None" type="data_file" help="define csv file for saving merged GTFS data" category="output"/>
+    <date value="None" type="string" help="define the day to import, format: 'YYYYMMDD'" category="input"/>
+    <fcd value="None" type="data_file" help="directory to write / read the generated FCD files to / from" category="input"/>
+    <gpsdat value="None" type="data_file" help="directory to write / read the generated gpsdat files to / from" category="input"/>
+    <modes value="None" type="string" help="comma separated list of modes to import (bus, train, tram, light_rail, monorail, subway, aerialway, funicular, ferry, aeroway, taxi, trolleybus)" category="input"/>
+    <sbahn-is-light-rail value="False" type="bool" help="interpret GTFS mode 109 (S-Bahn) as light_rail instead of train (Berlin, Hamburg)" category="input"/>
+    <vtype-output value="vtypes.xml" type="file" help="file to write the generated vehicle types to" category="output"/>
+    <write-terminals value="False" type="bool" help="Write vehicle parameters that describe terminal stops and times" category="processing"/>
+    <original-lines value="False" type="bool" help="Do not distinguish line ids that have distinct stop sequences" category="processing"/>
+    <join-blocks value="False" type="bool" help="Do not concatenate trips by block_id" category="processing"/>
+    <coupling value="None" type="string" help="Set procedure for handling coupled trips. Possible values: [remove]" category="processing"/>
+    <human-readable-time value="False" type="bool" help="write times as h:m:s" category="output"/>
+    <verbose value="False" type="bool" help="tell me what you are doing" category="processing"/>
+    <begin value="0" type="time" help="Defines the begin time to export" category="time"/>
+    <end value="86400" type="time" help="Defines the end time for the export" category="time"/>
+    <bbox value="None" type="string" help="define the bounding box to filter the gtfs data, format: W,S,E,N" category="input"/>
+</configuration>
