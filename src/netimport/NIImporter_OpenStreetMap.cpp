@@ -164,8 +164,18 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
         myExtraAttributes.clear();
     }
 
+    int constructionDate = 0;
+    if (!oc.isDefault("construction-date")) {
+        const std::string rawDate = StringUtils::prune(oc.getString("construction-date"));
+        constructionDate = (rawDate.size() == 10) ? parseOSMDate(rawDate, false) : 0;
+        if (constructionDate <= 0) {
+            WRITE_ERRORF(TL("Could not parse YYYY-MM-DD date '%'"), oc.getString("construction-date"));
+            return;
+        }
+    }
+
     // load nodes, first
-    NodesHandler nodesHandler(myOSMNodes, myUniqueNodes, oc);
+    NodesHandler nodesHandler(myOSMNodes, myUniqueNodes, oc, constructionDate);
     for (const std::string& file : files) {
         if (!FileHelpers::isReadable(file)) {
             WRITE_ERRORF(TL("Could not open osm-file '%'."), file);
@@ -186,7 +196,7 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
     }
 
     // load edges, then
-    EdgesHandler edgesHandler(myOSMNodes, myEdges, myPlatformShapes, nb.getTypeCont());
+    EdgesHandler edgesHandler(myOSMNodes, myEdges, myPlatformShapes, nb.getTypeCont(), constructionDate);
     int idx = 0;
     for (const std::string& file : files) {
         edgesHandler.setFileName(file);
@@ -1504,6 +1514,73 @@ NIImporter_OpenStreetMap::interpretDistance(NIOSMNode* node) {
     return std::numeric_limits<double>::max();
 }
 
+
+int
+NIImporter_OpenStreetMap::parseOSMDate(const std::string& dateStr, bool endOfRange) {
+    const std::string s = StringUtils::prune(dateStr);
+    try {
+        int year = 0;
+        int month = endOfRange ? 12 : 1;
+        int day = endOfRange ? 31 : 1;
+        if (s.size() == 10 && s[4] == '-' && s[7] == '-') {
+            year = StringUtils::toInt(s.substr(0, 4));
+            month = StringUtils::toInt(s.substr(5, 2));
+            day = StringUtils::toInt(s.substr(8, 2));
+        } else if (s.size() == 7 && s[4] == '-') {
+            year = StringUtils::toInt(s.substr(0, 4));
+            month = StringUtils::toInt(s.substr(5, 2));
+        } else if (s.size() == 4) {
+            year = StringUtils::toInt(s);
+        } else {
+            return 0;
+        }
+        if (year < 1000 || year > 9999 || month < 1 || month > 12 || day < 1 || day > 31) {
+            return 0;
+        }
+        return year * 10000 + month * 100 + day;
+    } catch (...) {
+        return 0;
+    }
+}
+
+
+bool
+NIImporter_OpenStreetMap::LifecycleState::parseTag(const std::string& key, const std::string& value) {
+    if (key == "opening_date") {
+        openingDate = parseOSMDate(value, false);
+        return true;
+    }
+    if (key == "start_date") {
+        startDate = parseOSMDate(value, false);
+        return true;
+    }
+    if (key == "end_date") {
+        endDate = parseOSMDate(value, true);
+        return true;
+    }
+    if (key == "construction" || key == "proposed") {
+        if (targetType.empty()) {
+            targetType = value;
+        }
+        return true;
+    }
+    return false;
+}
+
+
+bool
+NIImporter_OpenStreetMap::stripPendingPrefix(const std::string& key, std::string& baseKey) {
+    if (StringUtils::startsWith(key, "construction:")) {
+        baseKey = key.substr(13);
+        return true;
+    }
+    if (StringUtils::startsWith(key, "proposed:")) {
+        baseKey = key.substr(9);
+        return true;
+    }
+    return false;
+}
+
 SUMOVehicleClass
 NIImporter_OpenStreetMap::interpretTransportType(const std::string& type, NIOSMNode* toSet) {
     SUMOVehicleClass result = SVC_IGNORING;
@@ -1624,7 +1701,7 @@ NIImporter_OpenStreetMap::applyTurnSigns(NBEdge* e, const std::vector<int>& turn
 // definitions of NIImporter_OpenStreetMap::NodesHandler-methods
 // ---------------------------------------------------------------------------
 NIImporter_OpenStreetMap::NodesHandler::NodesHandler(std::map<long long int, NIOSMNode*>& toFill,
-        std::set<NIOSMNode*, CompareNodes>& uniqueNodes, const OptionsCont& oc) :
+        std::set<NIOSMNode*, CompareNodes>& uniqueNodes, const OptionsCont& oc, int constructionDate) :
     SUMOSAXHandler("osm - file"),
     myToFill(toFill),
     myCurrentNode(nullptr),
@@ -1633,7 +1710,8 @@ NIImporter_OpenStreetMap::NodesHandler::NodesHandler(std::map<long long int, NIO
     myUniqueNodes(uniqueNodes),
     myImportElevation(oc.getBool("osm.elevation")),
     myDuplicateNodes(0),
-    myOptionsCont(oc) {
+    myOptionsCont(oc),
+    myConstructionDate(constructionDate) {
     // init rail signal rules
     for (std::string kv : oc.getStringVector("osm.railsignals")) {
         if (kv == "DEFAULT") {
@@ -1708,6 +1786,10 @@ NIImporter_OpenStreetMap::NodesHandler::myStartElement(int element, const SUMOSA
                 || key == "railway:ref"
                 || StringUtils::startsWith(key, "railway:signal")
                 || StringUtils::startsWith(key, "railway:position")
+                || (myConstructionDate > 0 && (key == "opening_date" || key == "start_date" || key == "end_date"
+                                               || key == "construction" || key == "proposed"
+                                               || StringUtils::startsWith(key, "construction:")
+                                               || StringUtils::startsWith(key, "proposed:")))
            ) {
             const std::string& value = attrs.get<std::string>(SUMO_ATTR_V, myLastNodeID.c_str(), ok, false);
             if (key == "highway" && value.find("traffic_signal") != std::string::npos) {
@@ -1750,6 +1832,7 @@ NIImporter_OpenStreetMap::NodesHandler::myStartElement(int element, const SUMOSA
             } else if ((key == "public_transport" && value == "stop_position") ||
                        (key == "highway" && value == "bus_stop")) {
                 myCurrentNode->ptStopPosition = true;
+                myNodeLiveStop = true;
                 if (myCurrentNode->ptStopLength == 0) {
                     // default length
                     myCurrentNode->ptStopLength = myOptionsCont.getFloat("osm.stop-output.length");
@@ -1772,6 +1855,23 @@ NIImporter_OpenStreetMap::NodesHandler::myStartElement(int element, const SUMOSA
                 myIsStation = true;
             } else if (key == "railway:ref") {
                 myRailwayRef = value;
+            } else if (myConstructionDate > 0 && myLifecycle.parseTag(key, value)) {
+                if ((key == "construction" || key == "proposed")
+                        && (value == "stop_position" || value == "bus_stop")) {
+                    myNodePendingStop = true;
+                }
+            } else if (myConstructionDate > 0 && (key == "public_transport" || key == "highway" || key == "railway")
+                       && (value == "construction" || value == "proposed")) {
+                myNodePending = true;
+            } else if (myConstructionDate > 0 && (StringUtils::startsWith(key, "construction:") || StringUtils::startsWith(key, "proposed:"))) {
+                std::string baseKey;
+                if (stripPendingPrefix(key, baseKey) && (baseKey == "public_transport" || baseKey == "highway" || baseKey == "railway")) {
+                    myNodePending = true;
+                    if ((baseKey == "public_transport" && value == "stop_position")
+                            || (baseKey == "highway" && value == "bus_stop")) {
+                        myNodePendingStop = true;
+                    }
+                }
             } else {
                 // v="yes"
                 interpretTransportType(key, myCurrentNode);
@@ -1788,12 +1888,39 @@ NIImporter_OpenStreetMap::NodesHandler::myStartElement(int element, const SUMOSA
 void
 NIImporter_OpenStreetMap::NodesHandler::myEndElement(int element) {
     if (element == SUMO_TAG_NODE && myHierarchyLevel == 2) {
-        if (myIsStation && myRailwayRef != "") {
-            myCurrentNode->setParameter("railway:ref", myRailwayRef);
+        if (myCurrentNode != nullptr) {
+            if (myIsStation && myRailwayRef != "") {
+                myCurrentNode->setParameter("railway:ref", myRailwayRef);
+            }
+            if (myConstructionDate > 0) {
+                if (myLifecycle.isClosed(myConstructionDate)) {
+                    myCurrentNode->ptStopPosition = false;
+                    myCurrentNode->ptStopExcluded = true;
+                } else if (myNodePending) {
+                    if (myLifecycle.isReady(myConstructionDate)) {
+                        if (myNodePendingStop) {
+                            myCurrentNode->ptStopPosition = true;
+                            if (myCurrentNode->ptStopLength == 0) {
+                                myCurrentNode->ptStopLength = myOptionsCont.getFloat("osm.stop-output.length");
+                            }
+                        }
+                    } else if (!myNodeLiveStop) {
+                        myCurrentNode->ptStopPosition = false;
+                        myCurrentNode->ptStopExcluded = true;
+                    }
+                } else if (myLifecycle.isNotYetOpen(myConstructionDate)) {
+                    myCurrentNode->ptStopPosition = false;
+                    myCurrentNode->ptStopExcluded = true;
+                }
+            }
         }
         myCurrentNode = nullptr;
         myIsStation = false;
         myRailwayRef = "";
+        myLifecycle.reset();
+        myNodeLiveStop = false;
+        myNodePending = false;
+        myNodePendingStop = false;
     }
     --myHierarchyLevel;
 }
@@ -1805,12 +1932,13 @@ NIImporter_OpenStreetMap::NodesHandler::myEndElement(int element) {
 NIImporter_OpenStreetMap::EdgesHandler::EdgesHandler(
     const std::map<long long int, NIOSMNode*>& osmNodes,
     std::map<long long int, Edge*>& toFill, std::map<long long int, Edge*>& platformShapes,
-    const NBTypeCont& tc):
+    const NBTypeCont& tc, int constructionDate):
     SUMOSAXHandler("osm - file"),
     myOSMNodes(osmNodes),
     myEdgeMap(toFill),
     myPlatformShapesMap(platformShapes),
-    myTypeCont(tc) {
+    myTypeCont(tc),
+    myConstructionDate(constructionDate) {
 
     const double unlimitedSpeed = OptionsCont::getOptions().getFloat("osm.speedlimit-none");
 
@@ -1994,7 +2122,9 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
                 && key != "bicycle:lanes:backward"
                 && !StringUtils::startsWith(key, "width")
                 && !(StringUtils::startsWith(key, "turn:") && key.find(":lanes") != std::string::npos)
-                && key != "public_transport") {
+                && key != "public_transport"
+                && (myConstructionDate == 0 || (key != "opening_date" && key != "start_date" && key != "end_date"
+                                                && key != "construction" && key != "proposed"))) {
             return;
         }
         const std::string value = attrs.get<std::string>(SUMO_ATTR_V, toString(myCurrentEdge->id).c_str(), ok, false);
@@ -2449,6 +2579,14 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
             } else if (StringUtils::endsWith(key, "lanes")) {
                 mergeTurnSigns(myUnsuffixedTurnSigns, turnCodes);
             }
+        } else if (myConstructionDate > 0) {
+            if (!myLifecycle.parseTag(key, value)) {
+                std::string baseKey;
+                if (stripPendingPrefix(key, baseKey)
+                        && (baseKey == "highway" || baseKey == "railway")) {
+                    myPendingTypes.push_back(baseKey + "." + value);
+                }
+            }
         }
     }
 }
@@ -2614,6 +2752,8 @@ NIImporter_OpenStreetMap::EdgesHandler::resetWayStaging() {
     myMaxSpeedForward = MAXSPEED_UNGIVEN;
     myMaxSpeedFallbackKey.clear();
     myMaxSpeedFallbackValue.clear();
+    myLifecycle.reset();
+    myPendingTypes.clear();
 }
 
 
@@ -2702,6 +2842,77 @@ NIImporter_OpenStreetMap::EdgesHandler::resolveEdgeTags() {
 void
 NIImporter_OpenStreetMap::EdgesHandler::myEndElement(int element) {
     if (element == SUMO_TAG_WAY && myCurrentEdge != nullptr) {
+        if (myConstructionDate > 0) {
+            if (myLifecycle.isClosed(myConstructionDate)) {
+                myCurrentEdge->myCurrentIsRoad = false;
+                myCurrentEdge->myExtraTags.erase("platform");
+            } else {
+                const std::vector<std::string> origTypes = myCurrentEdge->myHighWayType.empty()
+                        ? std::vector<std::string>()
+                        : StringTokenizer(myCurrentEdge->myHighWayType, compoundTypeSeparator).getVector();
+                auto isPendingToken = [](const std::string& t) {
+                    return t == "highway.construction" || t == "highway.proposed"
+                           || t == "railway.construction" || t == "railway.proposed";
+                };
+                bool hasPending = !myPendingTypes.empty();
+                for (const std::string& t : origTypes) {
+                    if (isPendingToken(t)) {
+                        hasPending = true;
+                        break;
+                    }
+                }
+                if (hasPending) {
+                    const bool ready = myLifecycle.isReady(myConstructionDate);
+                    std::vector<std::string> rebuilt;
+                    for (const std::string& t : origTypes) {
+                        if (isPendingToken(t)) {
+                            if (ready) {
+                                const bool isRail = StringUtils::startsWith(t, "railway.");
+                                const std::string prefix = isRail ? "railway." : "highway.";
+                                const std::string fallback = isRail ? "railway.rail" : "highway.unclassified";
+                                std::string target = fallback;
+                                if (!myLifecycle.targetType.empty()) {
+                                    const std::string candidate = prefix + myLifecycle.targetType;
+                                    if (!isPendingToken(candidate) && myTypeCont.knows(candidate)) {
+                                        target = candidate;
+                                    }
+                                }
+                                rebuilt.push_back(target);
+                            }
+                        } else {
+                            rebuilt.push_back(t);
+                        }
+                    }
+                    if (ready) {
+                        for (const std::string& pt : myPendingTypes) {
+                            if (!isPendingToken(pt) && myTypeCont.knows(pt)) {
+                                rebuilt.push_back(pt);
+                            } else {
+                                rebuilt.push_back(StringUtils::startsWith(pt, "railway.") ? "railway.rail" : "highway.unclassified");
+                            }
+                        }
+                    }
+                    if (rebuilt.empty()) {
+                        myCurrentEdge->myHighWayType.clear();
+                        myCurrentEdge->myCurrentIsRoad = false;
+                    } else {
+                        std::sort(rebuilt.begin(), rebuilt.end());
+                        rebuilt.erase(std::unique(rebuilt.begin(), rebuilt.end()), rebuilt.end());
+                        for (const std::string& t : rebuilt) {
+                            if (t == "highway.service"
+                                    || (StringUtils::startsWith(t, "highway.") && StringUtils::endsWith(t, "_link"))) {
+                                myCurrentEdge->myRoundaboutGuessExcluded = true;
+                            }
+                        }
+                        myCurrentEdge->myHighWayType = joinToString(rebuilt, compoundTypeSeparator);
+                        myCurrentEdge->myCurrentIsRoad = true;
+                    }
+                } else if (myLifecycle.isNotYetOpen(myConstructionDate)) {
+                    myCurrentEdge->myCurrentIsRoad = false;
+                    myCurrentEdge->myExtraTags.erase("platform");
+                }
+            }
+        }
         if (myCurrentEdge->myCurrentIsRoad) {
             resolveEdgeTags();
             const auto insertionIt = myEdgeMap.lower_bound(myCurrentEdge->id);
@@ -3018,6 +3229,9 @@ NIImporter_OpenStreetMap::RelationHandler::myEndElement(int element) {
                             continue;
                         }
                         NIOSMNode* pNode = myOSMNodes.find(myPlatform.ref)->second;
+                        if (pNode->ptStopExcluded) {
+                            continue;
+                        }
                         Position platformPos(pNode->lon, pNode->lat, pNode->ele);
                         if (!NBNetBuilder::transformCoordinate(platformPos)) {
                             WRITE_ERRORF("Unable to project coordinates for node '%'.", pNode->id);
@@ -3048,7 +3262,7 @@ NIImporter_OpenStreetMap::RelationHandler::myEndElement(int element) {
             int missingAfter = 0;
             for (long long ref : myStops) {
                 const auto& nodeIt = myOSMNodes.find(ref);
-                if (nodeIt == myOSMNodes.end()) {
+                if (nodeIt == myOSMNodes.end() || nodeIt->second->ptStopExcluded) {
                     if (ptLine->getStops().empty()) {
                         missingBefore++;
                     } else {
