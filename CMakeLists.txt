@@ -773,8 +773,21 @@ install(DIRECTORY ${SUMO_BIN_DIR} DESTINATION bin COMPONENT runtime
 file(GLOB SUMO_ROOT_MD_FILES "*.md")
 install(FILES LICENSE AUTHORS ChangeLog CITATION.cff ${SUMO_ROOT_MD_FILES}
         DESTINATION ${DATA_PATH} COMPONENT docs OPTIONAL)
-# Documentation produced by the `userdoc`, `pydoc`, `javadoc`, `examples` targets.
-foreach (_sumo_doc_dir userdoc pydoc javadoc tutorial examples)
+set(SUMO_JAVADOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/docs/javadoc")
+if (ISOLATED_BUILD)
+    set(SUMO_JAVADOC_DIR "${CMAKE_CURRENT_BINARY_DIR}/docs/javadoc")
+endif ()
+# Prefer generated Javadoc and fall back to the copies in source releases.
+install(CODE "
+    set(_sumo_javadoc_dir \"${SUMO_JAVADOC_DIR}\")
+    if (NOT EXISTS \"\${_sumo_javadoc_dir}/traas/index.html\")
+        set(_sumo_javadoc_dir \"${CMAKE_CURRENT_SOURCE_DIR}/docs/javadoc\")
+    endif ()
+    file(INSTALL DESTINATION \"\${CMAKE_INSTALL_PREFIX}/${DATA_PATH}docs\"
+        TYPE DIRECTORY OPTIONAL FILES \"\${_sumo_javadoc_dir}\" PATTERN \"web\" EXCLUDE)
+" COMPONENT docs)
+# Documentation produced by the `userdoc`, `pydoc`, `examples` targets.
+foreach (_sumo_doc_dir userdoc pydoc tutorial examples)
     install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/docs/${_sumo_doc_dir}
             DESTINATION ${DATA_PATH}docs COMPONENT docs OPTIONAL
             PATTERN "web" EXCLUDE)
@@ -972,13 +985,22 @@ add_custom_target(userdoc
 set_property(TARGET userdoc PROPERTY EXCLUDE_FROM_DEFAULT_BUILD TRUE)
 set_property(TARGET userdoc PROPERTY FOLDER "doc")
 
+set(SUMO_DIST_JAVADOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/docs/javadoc")
 if (MVN_EXECUTABLE)
+    set(SUMO_DIST_JAVADOC_DIR "${SUMO_JAVADOC_DIR}")
+    set(TRAAS_JAVADOC_BUILD_DIR "${CMAKE_CURRENT_SOURCE_DIR}/tools/contributed/traas/target")
+    if (ISOLATED_BUILD)
+        set(TRAAS_JAVADOC_BUILD_DIR "${CMAKE_CURRENT_BINARY_DIR}/traas-javadoc")
+        set(MVN_JAVADOC_OPTS "-Dsumo.traas.build.directory=${TRAAS_JAVADOC_BUILD_DIR}")
+    endif ()
     add_custom_target(javadoc
-        COMMAND rm -rf docs/javadoc
-        COMMAND mkdir docs/javadoc
-        COMMAND ${MVN_EXECUTABLE} ${MVN_OPTS} --batch-mode -f tools/contributed/traas/pom.xml javadoc:javadoc
-        COMMAND mv tools/contributed/traas/target/site/apidocs docs/javadoc/traas
-        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+        COMMAND "${MVN_EXECUTABLE}" ${MVN_OPTS} ${MVN_JAVADOC_OPTS}
+            --batch-mode -f tools/contributed/traas/pom.xml javadoc:javadoc
+        COMMAND ${CMAKE_COMMAND} -E remove_directory "${SUMO_JAVADOC_DIR}"
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${SUMO_JAVADOC_DIR}"
+        COMMAND ${CMAKE_COMMAND} -E rename "${TRAAS_JAVADOC_BUILD_DIR}/site/apidocs" "${SUMO_JAVADOC_DIR}/traas"
+        WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+        VERBATIM)
     set_property(TARGET javadoc PROPERTY EXCLUDE_FROM_DEFAULT_BUILD TRUE)
     set_property(TARGET javadoc PROPERTY FOLDER "doc")
     set(JAVADOC_TARGET javadoc)
@@ -1081,7 +1103,7 @@ if (GIT_FOUND)
         COMMAND cp ${CMAKE_BINARY_DIR}/src/version.h sumo-${PACKAGE_VERSION}/include
         COMMAND zip -rq sumo-src-${PACKAGE_VERSION}.zip sumo-${PACKAGE_VERSION}
         COMMAND tar -czf sumo-src-${PACKAGE_VERSION}.tar.gz sumo-${PACKAGE_VERSION}
-        COMMAND cp -a docs/userdoc docs/pydoc docs/javadoc docs/man sumo-${PACKAGE_VERSION}/docs
+        COMMAND cp -a docs/userdoc docs/pydoc "${SUMO_DIST_JAVADOC_DIR}" docs/man sumo-${PACKAGE_VERSION}/docs
         COMMAND rm -r sumo-${PACKAGE_VERSION}/docs/web/docs/images
         COMMAND ln -s ../../userdoc/images sumo-${PACKAGE_VERSION}/docs/web/docs/images
         COMMAND tar -czf sumo_${PACKAGE_VERSION}.orig.tar.gz --exclude "*.jar" sumo-${PACKAGE_VERSION}
