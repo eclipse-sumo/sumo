@@ -1498,6 +1498,14 @@ NLHandler::addConnection(const SUMOSAXAttributes& attrs) {
             length = toLane->getLength();
         } else {
             length = fromLane->getShape()[-1].distanceTo(toLane->getShape()[0]);
+            if (viaID != "") {
+                const MSLane* const ignoredVia = MSLane::dictionary(viaID);
+                if (ignoredVia != nullptr) {
+                    // Keep the curve length when the simulation bypasses a loaded internal lane.
+                    // A split connection's first lane may be shorter than the direct distance.
+                    length = MAX2(length, ignoredVia->getLength());
+                }
+            }
         }
         myCurrentLink = new MSLink(fromLane, toLane, via, dir, state, length, foeVisibilityDistance, keepClear, logic, tlLinkIdx, indirect);
         if (via != nullptr) {
