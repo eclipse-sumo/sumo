@@ -113,11 +113,22 @@ esac
 # building jupedsim from source (can be skipped by setting SKIP_JUPEDSIM, e.g. if it is already installed)
 if [[ -z "$SKIP_JUPEDSIM" ]]; then
     retry curl -fLOs --proto =https https://github.com/PedestrianDynamics/jupedsim/archive/refs/tags/v$JUPEDSIM_VERSION.tar.gz
-    tar xf v$JUPEDSIM_VERSION.tar.gz
-    cmake -B jupedsim-build -DCMAKE_BUILD_TYPE=Release jupedsim-$JUPEDSIM_VERSION
-    cmake --build jupedsim-build -j2
-    $SUDO cmake --install jupedsim-build
-    rm -rf v$JUPEDSIM_VERSION.tar.gz jupedsim-$JUPEDSIM_VERSION jupedsim-build
+    jupedsim_cmake_args=()
+    if [[ "$ID" == "macOS" ]]; then
+        # JuPedSim 1.4.2 bundles fmt 10.2.1, whose consteval path fails with AppleClang 21.
+        jupedsim_cmake_args+=(-DCMAKE_CXX_FLAGS_INIT=-DFMT_CONSTEVAL=)
+    fi
+    jupedsim_status=0
+    {
+        tar xf "v$JUPEDSIM_VERSION.tar.gz" &&
+            cmake -B jupedsim-build -DCMAKE_BUILD_TYPE=Release "${jupedsim_cmake_args[@]}" "jupedsim-$JUPEDSIM_VERSION" &&
+            cmake --build jupedsim-build -j2 &&
+            $SUDO cmake --install jupedsim-build
+    } || jupedsim_status=$?
+    rm -rf "v$JUPEDSIM_VERSION.tar.gz" "jupedsim-$JUPEDSIM_VERSION" jupedsim-build
+    if (( jupedsim_status != 0 )); then
+        exit "$jupedsim_status"
+    fi
 fi
 
 if [[ "$ID" != "macOS" ]]; then

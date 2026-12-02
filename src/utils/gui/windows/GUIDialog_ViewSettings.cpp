@@ -39,7 +39,7 @@
 #include <utils/gui/div/GUIIOGlobals.h>
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/importio/LineReader.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/gui/settings/GUISettingsHandler.h>
 #include <utils/gui/div/GUIGlobalViewObjectsHandler.h>
 
