@@ -1,0 +1,2 @@
+--node-files input_plain.nod.xml --edge-files input_plain.edg.xml --connection-files input_plain.con.xml
+--output-file net.net.xml --no-turnarounds --offset.disable-normalization
