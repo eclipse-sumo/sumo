@@ -37,3 +37,7 @@ edge-types-file
 
 # load extra probability factors from file making use of edge routingType
 routingType
+
+# set absolute fringe probabilities with generated and loaded weights
+fringe_probability
+fringe_probability_loaded

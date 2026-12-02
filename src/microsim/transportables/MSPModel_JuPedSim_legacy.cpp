@@ -1245,8 +1245,11 @@ MSPModel_JuPedSim_legacy::initialize(const OptionsCont& oc) {
             break;
         }
         case JPS_Model::GeneralizedCentrifugalForce: {
+            if (oc.isDefault("pedestrian.jupedsim.strength-geometry-repulsion")) {
+                strengthGeometryRepulsion = 0.2;
+            }
             JPS_GeneralizedCentrifugalForceModelBuilder modelBuilder = JPS_GeneralizedCentrifugalForceModelBuilder_Create(
-                        oc.getFloat("pedestrian.jupedsim.strength-neighbor-repulsion"),
+                        oc.isDefault("pedestrian.jupedsim.strength-neighbor-repulsion") ? 0.3 : oc.getFloat("pedestrian.jupedsim.strength-neighbor-repulsion"),
                         strengthGeometryRepulsion,
                         2.0,
                         2.0,
@@ -1281,8 +1284,8 @@ MSPModel_JuPedSim_legacy::initialize(const OptionsCont& oc) {
     for (const auto& polygonWithID : myNetwork->getShapeContainer().getPolygons()) {
         polygonChanged(polygonWithID.second, true, false);
     }
-    if (OutputDevice::createDeviceByOption("pedestrian.jupedsim.py")) {
-        myPythonScript = &OutputDevice::getDeviceByOption("pedestrian.jupedsim.py");
+    if (OptionsCont::createDeviceByOption("pedestrian.jupedsim.py")) {
+        myPythonScript = &OptionsCont::getDeviceByOption("pedestrian.jupedsim.py");
         myPythonScript->setPrecision(10);
         (*myPythonScript) << "import jupedsim as jps\nimport shapely\n\n"
                           "with open('" << filename << "') as f: geom = shapely.from_wkt(f.read())\n"

@@ -12,3 +12,6 @@ zones
 
 # zone separator variants and case-insensitive / knot speed units
 units_and_zones
+
+# maxspeed:forward > maxspeed > maxspeed:type precedence independent of tag order
+precedence
