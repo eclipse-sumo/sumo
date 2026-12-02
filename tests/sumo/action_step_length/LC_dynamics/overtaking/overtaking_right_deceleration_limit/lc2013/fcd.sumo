@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02T05:44:32.381575+00:00 by Eclipse SUMO sumo v1.28.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="motorway.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <fcd-output value="fcd.xml"/>
+        <fcd-output.attributes value="lane,speed,acceleration"/>
+    </output>
+
+    <time>
+        <end value="4.6"/>
+        <step-length value="0.1"/>
+    </time>
+
+    <processing>
+        <step-method.ballistic value="true"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.action-step-length value="1.0"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <fcd_device>
+        <device.fcd.begin value="2.5"/>
+    </fcd_device>
+
+</sumoConfiguration>
+-->
+
+<fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
+    <timestep time="2.50">
+        <vehicle id="overtaking" speed="33.78" lane="beg_0" acceleration="0.00"/>
+        <vehicle id="slow_middle" speed="25.00" lane="beg_1" acceleration="0.00"/>
+    </timestep>
+    <timestep time="2.60">
+        <vehicle id="overtaking" speed="33.33" lane="beg_0" acceleration="-4.50"/>
+        <vehicle id="slow_middle" speed="25.00" lane="beg_1" acceleration="0.00"/>
+    </timestep>
+    <timestep time="2.70">
+        <vehicle id="overtaking" speed="32.88" lane="beg_0" acceleration="-4.50"/>
+        <vehicle id="slow_middle" speed="25.00" lane="beg_1" acceleration="0.00"/>
+    </timestep>
+    <timestep time="2.80">
+        <vehicle id="overtaking" speed="32.43" lane="beg_0" acceleration="-4.50"/>
+        <vehicle id="slow_middle" speed="25.00" lane="beg_1" acceleration="0.00"/>
+    </timestep>
+    <timestep time="2.90">
+        <vehicle id="overtaking" speed="31.98" lane="beg_0" acceleration="-4.50"/>
+        <vehicle id="slow_middle" speed="25.00" lane="beg_1" acceleration="0.00"/>
+    </timestep>
+    <timestep time="3.00">
+        <vehicle id="overtaking" speed="31.53" lane="beg_0" acceleration="-4.50"/>
+        <vehicle id="slow_middle" speed="25.00" lane="beg_1" acceleration="0.00"/>
+    </timestep>
+    <timestep time="3.10">
+        <vehicle id="overtaking" speed="31.08" lane="beg_0" acceleration="-4.50"/>
+        <vehicle id="slow_middle" speed="25.00" lane="beg_1" acceleration="0.00"/>
+    </timestep>
+    <timestep time="3.20">
+        <vehicle id="overtaking" speed="30.63" lane="beg_0" acceleration="-4.50"/>
+        <vehicle id="slow_middle" speed="25.00" lane="beg_1" acceleration="0.00"/>
+    </timestep>
+    <timestep time="3.30">
+        <vehicle id="overtaking" speed="30.18" lane="beg_0" acceleration="-4.50"/>
+        <vehicle id="slow_middle" speed="25.00" lane="beg_1" acceleration="0.00"/>
+    </timestep>
+    <timestep time="3.40">
+        <vehicle id="overtaking" speed="29.73" lane="beg_0" acceleration="-4.50"/>
+        <vehicle id="slow_middle" speed="25.00" lane="beg_1" acceleration="0.00"/>
+    </timestep>
+    <timestep time="3.50">
+        <vehicle id="overtaking" speed="29.28" lane="beg_0" acceleration="-4.50"/>
+        <vehicle id="slow_middle" speed="25.00" lane="beg_1" acceleration="0.00"/>
+    </timestep>
+    <timestep time="3.60">
+        <vehicle id="overtaking" speed="29.54" lane="beg_0" acceleration="2.60"/>
+        <vehicle id="slow_middle" speed="25.00" lane="beg_1" acceleration="0.00"/>
+    </timestep>
+    <timestep time="3.70">
+        <vehicle id="overtaking" speed="29.80" lane="beg_0" acceleration="2.60"/>
+        <vehicle id="slow_middle" speed="25.00" lane="beg_1" acceleration="0.00"/>
+    </timestep>
+    <timestep time="3.80">
+        <vehicle id="overtaking" speed="30.06" lane="beg_0" acceleration="2.60"/>
+        <vehicle id="slow_middle" speed="25.00" lane="beg_1" acceleration="0.00"/>
+    </timestep>
+    <timestep time="3.90">
+        <vehicle id="overtaking" speed="30.32" lane="beg_0" acceleration="2.60"/>
+        <vehicle id="slow_middle" speed="25.00" lane="beg_1" acceleration="0.00"/>
+    </timestep>
+    <timestep time="4.00">
+        <vehicle id="overtaking" speed="30.58" lane="beg_0" acceleration="2.60"/>
+        <vehicle id="slow_middle" speed="25.00" lane="beg_1" acceleration="0.00"/>
+    </timestep>
+    <timestep time="4.10">
+        <vehicle id="overtaking" speed="30.84" lane="beg_0" acceleration="2.60"/>
+        <vehicle id="slow_middle" speed="25.00" lane="beg_1" acceleration="0.00"/>
+    </timestep>
+    <timestep time="4.20">
+        <vehicle id="overtaking" speed="31.10" lane="beg_0" acceleration="2.60"/>
+        <vehicle id="slow_middle" speed="25.00" lane="beg_1" acceleration="0.00"/>
+    </timestep>
+    <timestep time="4.30">
+        <vehicle id="overtaking" speed="31.36" lane="beg_0" acceleration="2.60"/>
+        <vehicle id="slow_middle" speed="25.00" lane="beg_1" acceleration="0.00"/>
+    </timestep>
+    <timestep time="4.40">
+        <vehicle id="overtaking" speed="31.62" lane="beg_0" acceleration="2.60"/>
+        <vehicle id="slow_middle" speed="25.00" lane="beg_1" acceleration="0.00"/>
+    </timestep>
+    <timestep time="4.50">
+        <vehicle id="overtaking" speed="31.88" lane="beg_0" acceleration="2.60"/>
+        <vehicle id="slow_middle" speed="25.00" lane="beg_1" acceleration="0.00"/>
+    </timestep>
+</fcd-export>

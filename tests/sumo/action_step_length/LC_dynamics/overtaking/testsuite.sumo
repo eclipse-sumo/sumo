@@ -18,3 +18,6 @@ overtaking_right_emergency
 
 # when there is a slower leader vehicle on the left lane, small speed differences do not triggere immediate braking
 #overtaking_right_smallDifference
+
+# speed advice at the braking limit during an extended action step
+overtaking_right_deceleration_limit
