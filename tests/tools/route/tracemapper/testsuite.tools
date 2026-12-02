@@ -1,5 +1,9 @@
 # map two traces
 basic
+
+# each trace file keeps its own outputs even when prefixes match
+multiple_same_prefix
+
 geo
 offset
 internal
