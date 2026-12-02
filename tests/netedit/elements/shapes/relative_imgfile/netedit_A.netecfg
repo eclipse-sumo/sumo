@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<neteditConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                      xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/neteditConfiguration.xsd">
+    <input>
+        <sumo-net-file value="input_net_A.net.xml"/>
+        <additional-files value="assets/nested/shapes.add.xml"/>
+    </input>
+    <netedit>
+        <force-saving value="true"/>
+    </netedit>
+    <visualisation>
+        <window-size value="1280,960"/>
+        <window-pos value="50,50"/>
+        <gui-testing value="true"/>
+    </visualisation>
+</neteditConfiguration>
