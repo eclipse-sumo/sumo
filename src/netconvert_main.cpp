@@ -42,7 +42,7 @@
 #include <utils/xml/XMLSubSys.h>
 #include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/FileHelpers.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 
 
 // ===========================================================================
@@ -76,10 +76,6 @@ fillOptions() {
     NBFrame::fillOptions(oc, false);
     NWFrame::fillOptions(oc, false);
     SystemFrame::insertRandOptions(oc);
-    oc.doRegister("plain-input-prefix", 'q', new Option_String());
-    oc.addDescription("plain-input-prefix", "Input",
-                      TL("Read plain XML input files PREFIX.nod.xml, PREFIX.edg.xml, PREFIX.con.xml, "
-                         "PREFIX.tll.xml and PREFIX.typ.xml"));
 }
 
 
