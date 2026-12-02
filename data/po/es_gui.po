@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: sumo\n"
 "Report-Msgid-Bugs-To: sumo-dev@eclipse.org\n"
 "POT-Creation-Date: 2026-12-02 16:54+0100\n"
-"PO-Revision-Date: 2026-12-02 15:45+0000\n"
+"PO-Revision-Date: 2026-12-02 16:11+0000\n"
 "Last-Translator: Angelo Banse <Olaf.BanseBueno@dlr.de>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/eclipse-sumo/"
 "sumo-gui-netedit/es/>\n"
@@ -581,12 +581,12 @@ msgstr "Mostrar/ocultar ventana de mensajes."
 #: src/gui/GUIApplicationWindow.cpp:705
 #: src/netedit/GNEApplicationWindowHelper.cpp:2171
 msgid "Toggle Message Window and Status Line"
-msgstr ""
+msgstr "Mostrar/ocultar la ventana de mensajes y barra de estado"
 
 #: src/gui/GUIApplicationWindow.cpp:705
 #: src/netedit/GNEApplicationWindowHelper.cpp:2171
 msgid "Show or hide both the Message Window and the Status Line."
-msgstr ""
+msgstr "Muestra u oculta tanto la ventana de mensajes como la barra de estado."
 
 #: src/gui/GUIApplicationWindow.cpp:707
 msgid "Show Simulation Time"
@@ -664,12 +664,12 @@ msgstr "Abrir un diálogo con los canales para proveer feedback."
 
 #: src/gui/GUIApplicationWindow.cpp:733
 msgid "&News"
-msgstr ""
+msgstr "&Noticias"
 
 #: src/gui/GUIApplicationWindow.cpp:733
 #: src/netedit/GNEApplicationWindowHelper.cpp:2202
 msgid "Show the latest SUMO news."
-msgstr ""
+msgstr "Mostrar las últimas noticias y novedades de SUMO."
 
 #: src/gui/GUIApplicationWindow.cpp:736
 msgid "&About"
@@ -4394,7 +4394,7 @@ msgstr "Abrir un diálogo con los canales para proveer feedback."
 
 #: src/netedit/GNEApplicationWindowHelper.cpp:2202
 msgid "News"
-msgstr ""
+msgstr "Noticias"
 
 #: src/netedit/GNEApplicationWindowHelper.cpp:2205
 msgid "About"
@@ -17824,27 +17824,27 @@ msgstr "En desarrollo. Puedes ayudar a mejorar la traducción aquí:"
 #: src/utils/gui/windows/GUINewsFeed.cpp:289
 #: src/utils/gui/windows/GUINewsFeed.cpp:348
 msgid "SUMO news"
-msgstr ""
+msgstr "Noticias de SUMO"
 
 #: src/utils/gui/windows/GUINewsFeed.cpp:187
 msgid "The news feed is not available."
-msgstr ""
+msgstr "El canal de noticias no está disponible."
 
 #: src/utils/gui/windows/GUINewsFeed.cpp:271
 msgid "The news feed is currently not available."
-msgstr ""
+msgstr "El canal de noticias no está disponible actualmente."
 
 #: src/utils/gui/windows/GUINewsFeed.cpp:289
 msgid "There is currently no news."
-msgstr ""
+msgstr "Actualmente no hay noticias."
 
 #: src/utils/gui/windows/GUINewsFeed.cpp:297
 msgid "Show the latest SUMO news"
-msgstr ""
+msgstr "Mostrar las últimas noticias y novedades de SUMO"
 
 #: src/utils/gui/windows/GUINewsFeed.cpp:392
 msgid "Check for news automatically"
-msgstr ""
+msgstr "Buscar noticias automáticamente"
 
 #: src/utils/gui/windows/GUISUMOAbstractView.cpp:976
 msgid "Full Screen Mode. Press Ctrl+F to exit."
