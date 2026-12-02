@@ -2,8 +2,9 @@ name: jupedsim-windows
 
 on:
   push:            # run on push events
-    paths-ignore:  # but ignore everything in the docs subfolder
+    paths-ignore:  # but ignore documentation and markdown files
       - 'docs/**'
+      - '**/*.md'
     branches:
       - '**'
     tags:
@@ -24,8 +25,6 @@ jobs:
         exclude:
           - jps_version: master
             build_config: Debug
-    env:
-      TEXTTEST_TMP: D:/texttest
 
     steps:
     - name: Cloning jupedsim
@@ -60,10 +59,11 @@ jobs:
         Add-Content -Path $PROFILE.CurrentUserAllHosts -Value '$ErrorActionPreference = "Stop"'
 
     - name: ccache
-      # do a clean build once a day
-      if: github.event_name != 'schedule'
+      id: ccache
+      continue-on-error: true
       uses: hendrikmuhs/ccache-action@v1.2
       with:
+        restore: ${{ github.event_name != 'schedule' }}
         key: ${{ matrix.build_config }}-${{ matrix.jps_version }}
         variant: sccache
         save: ${{ github.ref == 'refs/heads/main' }}
@@ -93,7 +93,7 @@ jobs:
 
     - name: Configuring and building SUMO
       run: |
-        cmake -B sumo/build-${{ matrix.build_config }} -GNinja -DCMAKE_BUILD_TYPE=${{ matrix.build_config }} -DJUPEDSIM_CUSTOMDIR=jupedsim-install-${{ matrix.build_config }} sumo
+        cmake -B sumo/build-${{ matrix.build_config }} -GNinja -DCMAKE_BUILD_TYPE=${{ matrix.build_config }} -DJUPEDSIM_CUSTOMDIR=jupedsim-install-${{ matrix.build_config }} -DCCACHE_SUPPORT=${{ steps.ccache.outcome == 'success' && 'ON' || 'OFF' }} sumo
         cmake --build sumo/build-${{ matrix.build_config }} --target sumo
 
     - name: Running sumo.extra tests
@@ -109,12 +109,13 @@ jobs:
 
     - name: Compressing test results
       if: failure()
-      run: Compress-Archive -Path D:/texttest -DestinationPath D:/texttest/tt.zip
+      shell: bash
+      run: 7z a -bso0 -bsp0 texttesttmp-${{ matrix.build_config }}-${{ matrix.jps_version }}.zip ~/.texttest/tmp
 
     - name: Uploading test results
       if: failure()
       uses: actions/upload-artifact@v7
       with:
-        name: texttesttmp-${{ matrix.jps_version }}-${{ matrix.build_config }}
-        path: D:/texttest/tt.zip
+        path: texttesttmp-${{ matrix.build_config }}-${{ matrix.jps_version }}.zip
+        archive: false
         if-no-files-found: warn

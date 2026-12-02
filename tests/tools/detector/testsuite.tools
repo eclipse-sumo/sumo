@@ -7,6 +7,9 @@ mapDetectors
 plotFlows
 flow2POI
 flowConservation
+filterFlows
+routeUsage
+validate
 
 # compare simulation E1/E2 detector XML output to reference flows (#10584)
 flowFromDetectorOutput
