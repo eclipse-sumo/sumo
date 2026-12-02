@@ -1,0 +1,6 @@
+<data>
+    <interval id="sample" begin="0" end="60">
+        <edge id="beg" departed="2" arrived="1"/>
+        <edge id="end" departed="0" arrived="1"/>
+    </interval>
+</data>
