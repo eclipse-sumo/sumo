@@ -21,7 +21,7 @@
 #include <config.h>
 
 #include <utils/gui/globjects/GUIGlObjectTypes.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 
 #include "Shape.h"
 
