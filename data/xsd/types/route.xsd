@@ -840,6 +840,16 @@
         <xsd:attribute name="routeLength" type="nonNegativeFloatType" use="optional"/>
     </xsd:complexType>
 
+    <xsd:simpleType name="waypointSpeedType">
+        <xsd:union memberTypes="nonNegativeFloatType">
+            <xsd:simpleType>
+                <xsd:restriction base="xsd:string">
+                    <xsd:enumeration value="max"/>
+                </xsd:restriction>
+            </xsd:simpleType>
+        </xsd:union>
+    </xsd:simpleType>
+
     <xsd:complexType name="stopType">
         <xsd:sequence>
             <xsd:element name="param" type="paramType" minOccurs="0" maxOccurs="unbounded"/>
@@ -883,7 +893,7 @@
         <xsd:attribute name="split" type="xsd:string"/>
         <xsd:attribute name="join" type="xsd:string"/>
         <xsd:attribute name="line" type="xsd:string"/>
-        <xsd:attribute name="speed" type="nonNegativeFloatType"/>
+        <xsd:attribute name="speed" type="waypointSpeedType"/>
         <xsd:attribute name="priorEdges" type="xsd:string"/>
         <xsd:attribute name="priorEdgesLength" type="floatType"/>
         <xsd:attribute name="started" type="timeTypeWithErrorValue"/>

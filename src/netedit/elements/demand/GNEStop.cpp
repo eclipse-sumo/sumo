@@ -562,7 +562,7 @@ GNEStop::getAttribute(SumoXMLAttr key) const {
             }
         // only for waypoints
         case SUMO_ATTR_SPEED:
-            return toString(speed);
+            return getSpeedString();
         // specific of Stops over stoppingPlaces
         case SUMO_ATTR_BUS_STOP:
         case SUMO_ATTR_TRAIN_STOP:
@@ -789,7 +789,9 @@ GNEStop::isValid(SumoXMLAttr key, const std::string& value) {
             }
         // only for waypoints
         case SUMO_ATTR_SPEED:
-            if (canParse<double>(value)) {
+            if (value == "max") {
+                return true;
+            } else if (canParse<double>(value)) {
                 return (parse<double>(value) >= 0);
             } else {
                 return false;
@@ -1195,7 +1197,13 @@ GNEStop::setAttribute(SumoXMLAttr key, const std::string& value) {
             break;
         // only for waypoints
         case SUMO_ATTR_SPEED:
-            speed = parse<double>(value);
+            if (value == "max") {
+                speed = UNBOUNDED_SPEED;
+                parametersSet |= STOP_MAX_SPEED_SET;
+            } else {
+                speed = parse<double>(value);
+                parametersSet &= ~STOP_MAX_SPEED_SET;
+            }
             break;
         // specific of Stops over stoppingPlaces
         case SUMO_ATTR_BUS_STOP:

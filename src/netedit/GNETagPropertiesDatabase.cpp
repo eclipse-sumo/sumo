@@ -7217,9 +7217,9 @@ GNETagPropertiesDatabase::fillCommonStopAttributes(GNETagProperties* tagProperti
 
     if (waypoint) {
         new GNEAttributeProperties(tagProperties, SUMO_ATTR_SPEED,
-                                   GNEAttributeProperties::Property::FLOAT | GNEAttributeProperties::Property::POSITIVE | GNEAttributeProperties::Property::DEFAULTVALUE,
+                                   GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::DEFAULTVALUE,
                                    GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
-                                   TL("Speed to be kept while driving between startPos and endPos"),
+                                   TL("Speed cap between startPos and endPos, or 'max' for no extra cap"),
                                    "0");
     } else {
         new GNEAttributeProperties(tagProperties, SUMO_ATTR_ONDEMAND,

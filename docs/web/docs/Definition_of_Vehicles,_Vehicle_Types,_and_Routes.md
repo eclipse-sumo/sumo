@@ -1244,7 +1244,7 @@ Stops can be children of vehicles, routes, persons or containers.
 | actType            | string            | arbitrary |  | activity description in GUI and output files  |
 | tripId             | string            | arbitrary |  | parameter to be applied to the vehicle to track the trip id within a cyclical public transport route  |
 | line               | string            | arbitrary |  | new line attribute to be set on the vehicle when reaching this stop (for cyclical public transport route)  |
-| speed              | float            | positive | - | speed to be kept while driving between startPos and endPos. This turns the stop into a waypoint. |
+| speed              | float or `max`   | positive or `max` | - | waypoint speed cap between startPos and endPos. Use `max` to follow the usual speed limits. |
 | posLat             | float            |  | - | lateral offset while stopped |
 | onDemand           | bool             |  | false | whether stopping may be skipped if no person wants to embark or disembark there |
 | jump           | float(s) or HH:MM:SS |  | -1 | when set to a non-negative value, jump to the next *mandatory* route edge (next stop or arrival edge) and spend the given time for the *jump* |
@@ -1288,7 +1288,7 @@ However, it is also possible to set other requirements that must be met for the 
 - `"false"`: alias for not defining any trigger conditions
 
 ## Waypoints
-By defining attribute 'speed' with a positive value, the stop definition is turned into a waypoint. The vehicle will drive past the given lane and keep at most the defined speed while between startPos end endPos. The actual [vehicle speed](Simulation/VehicleSpeed.md) cannot be higher than it would be without a waypoint.
+By defining attribute 'speed' with a positive value, the stop definition is turned into a waypoint. The vehicle will drive past the given lane and keep at most the defined speed while between startPos end endPos. The actual [vehicle speed](Simulation/VehicleSpeed.md) cannot be higher than it would be without a waypoint. Use `speed="max"` to create a waypoint without an additional speed cap.
 
 Special handling of other attributes:
 
