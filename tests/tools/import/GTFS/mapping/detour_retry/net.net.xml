@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02T19:52:01.536363+00:00 by Eclipse SUMO netconvert v1_28_0+0757-ef241747b
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-602398.28,-5789904.46" convBoundary="0.00,0.00,273.05,225.26" origBoundary="10.500000,52.250000,10.504000,52.252000" projParameter="+proj=utm +zone=32 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <edge id="around" from="p" to="r" priority="-1">
+        <lane id="around_0" index="0" allow="bus" speed="10.00" length="66.68" shape="66.88,222.32 129.22,223.60"/>
+    </edge>
+    <edge id="away" from="b" to="p" priority="-1">
+        <lane id="away_0" index="0" allow="bus" speed="10.00" length="221.78" shape="69.78,5.44 65.32,220.68"/>
+    </edge>
+    <edge id="back" from="r" to="s" priority="-1">
+        <lane id="back_0" index="0" allow="bus" speed="10.00" length="213.25" shape="130.83,222.29 168.85,14.37"/>
+    </edge>
+    <edge id="direct" from="b" to="c" priority="-1">
+        <lane id="direct_0" index="0" allow="bus" speed="10.00" length="68.27" shape="75.49,-0.04 136.55,1.23"/>
+    </edge>
+    <edge id="end" from="d" to="f" priority="-1">
+        <lane id="end_0" index="0" allow="bus" speed="10.00" length="68.28" shape="206.31,2.67 273.08,4.06"/>
+    </edge>
+    <edge id="known" from="s" to="d" priority="-1">
+        <lane id="known_0" index="0" allow="bus" speed="10.00" length="35.91" shape="169.96,13.13 193.49,5.99"/>
+    </edge>
+    <edge id="middle" from="c" to="d" priority="-1">
+        <lane id="middle_0" index="0" allow="bus" speed="10.00" length="68.27" shape="136.55,1.23 192.99,2.40"/>
+    </edge>
+    <edge id="start" from="a" to="b" priority="-1">
+        <lane id="start_0" index="0" allow="bus" speed="10.00" length="68.27" shape="0.03,-1.60 64.29,-0.27"/>
+    </edge>
+
+    <junction id="a" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.07,-3.20"/>
+    <junction id="b" type="priority" x="68.26" y="1.41" incLanes="start_0" intLanes="" shape="75.46,1.56 75.52,-1.64 64.33,-1.87 64.26,1.33 66.47,1.82 67.24,2.39 67.78,3.18 68.09,4.19 68.18,5.41 71.38,5.48 71.87,3.26 72.44,2.50 73.23,1.96 74.23,1.65">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="c" type="priority" x="136.52" y="2.83" incLanes="direct_0" intLanes="" shape="136.52,2.83 136.59,-0.37 136.52,2.83">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="d" type="right_before_left" x="204.78" y="4.24" incLanes="middle_0 known_0" intLanes="" shape="206.28,4.27 206.35,1.07 193.02,0.80 192.96,4.00 193.02,4.46 193.95,7.52 196.54,6.63 198.44,5.83 200.01,5.15 201.61,4.64 203.58,4.34">
+        <request index="0" response="00" foes="10"/>
+        <request index="1" response="01" foes="01"/>
+    </junction>
+    <junction id="f" type="dead_end" x="273.05" y="5.66" incLanes="end_0" intLanes="" shape="273.12,2.46 273.05,5.66"/>
+    <junction id="p" type="priority" x="63.65" y="223.85" incLanes="away_0" intLanes="" shape="66.85,223.92 66.92,220.72 63.72,220.65 64.03,222.44 64.47,223.07 65.08,223.52 65.87,223.81">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="r" type="priority" x="131.91" y="225.26" incLanes="around_0" intLanes="" shape="132.40,222.58 129.25,222.00 129.19,225.20 130.75,224.94 131.35,224.58 131.83,224.06 132.17,223.40">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="s" type="priority" x="170.42" y="14.66" incLanes="back_0" intLanes="" shape="170.42,14.66 169.49,11.60 168.41,12.13 168.00,12.50 167.67,12.95 167.43,13.48 167.27,14.08">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+
+    <connection from="around" to="back" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from="away" to="around" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from="back" to="known" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from="direct" to="middle" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="known" to="end" fromLane="0" toLane="0" dir="s" state="="/>
+    <connection from="middle" to="end" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="start" to="direct" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="start" to="away" fromLane="0" toLane="0" dir="l" state="M"/>
+
+</net>
