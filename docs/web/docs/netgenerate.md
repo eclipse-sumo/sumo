@@ -309,6 +309,7 @@ See the [docs](Networks/PlainXML.md) for more info on [junction types](Networks/
 | **--rectangular-lane-cut** {{DT_BOOL}} | Forces rectangular cuts between lanes and intersections; *default:* **false** |
 | **--check-lane-foes.roundabout** {{DT_BOOL}} | Allow driving onto a multi-lane road if there are foes on other lanes (at roundabouts); *default:* **true** |
 | **--check-lane-foes.all** {{DT_BOOL}} | Allow driving onto a multi-lane road if there are foes on other lanes (everywhere); *default:* **false** |
+| **--check-lane-foes.no-change-distance** {{DT_FLOAT}} | Prohibit lane changes within this distance (m) on priority approaches affected by lane-specific foes; *default:* **0** |
 
 ### Pedestrian
 

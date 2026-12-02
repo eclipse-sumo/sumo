@@ -122,6 +122,7 @@ MSLaneChanger::ChangeElem::registerHop(MSVehicle* vehicle) {
 // ===========================================================================
 MSLaneChanger::MSLaneChanger(const std::vector<MSLane*>* lanes, bool allowChanging) :
     myAllowsChanging(allowChanging),
+    myNoChangeDistance(lanes->front()->getEdge().getDouble(SUMO_PARAM_LANE_CHANGE_PROHIBIT_DISTANCE, 0)),
     myChangeToOpposite(lanes->front()->getEdge().canChangeToOpposite()) {
 
     // Fill the changer with the lane-data.
@@ -315,7 +316,17 @@ MSLaneChanger::mayChange(int direction) const {
     if (!myAllowsChanging) {
         return false;
     }
-    SUMOVehicleClass svc = veh(myCandi)->getVClass();
+    const MSVehicle* vehicle = veh(myCandi);
+    if (isInsideNoChangeZone(vehicle)) {
+        // Let a sublane vehicle clear a lane boundary that it already spans.
+        // A request still entirely within the source lane cannot start crossing.
+        const MSLane* shadow = vehicle->getLaneChangeModel().getShadowLane();
+        if (MSGlobals::gLateralResolution <= 0 || shadow == nullptr
+                || shadow != myCandi->lane->getParallelLane(direction, false)) {
+            return false;
+        }
+    }
+    SUMOVehicleClass svc = vehicle->getVClass();
     if (direction == -1) {
         return myCandi->mayChangeRight && (myCandi - 1)->lane->allowsVehicleClass(svc) && myCandi->lane->allowsChangingRight(svc);
     } else if (direction == 1) {
@@ -481,7 +492,7 @@ MSLaneChanger::applyTraCICommands(MSVehicle* vehicle) {
     bool changed = false;
     const int state = vehicle->getLaneChangeModel().getOwnState();
     const int dir = (state & LCA_RIGHT) != 0 ? -1 : ((state & LCA_LEFT) != 0 ? 1 : 0);
-    const bool execute = dir != 0 && ((state & LCA_BLOCKED) == 0);
+    const bool execute = dir != 0 && (state & LCA_BLOCKED) == 0 && !isInsideNoChangeZone(vehicle);
     if (execute) {
         ChangerIt to = myCandi + dir;
         bool continuous = vehicle->getLaneChangeModel().startLaneChangeManeuver(myCandi->lane, to->lane, dir);
@@ -1276,6 +1287,9 @@ MSLaneChanger::changeOpposite(MSVehicle* vehicle, std::pair<MSVehicle*, double> 
         return false;
     }
     const bool isOpposite = vehicle->getLaneChangeModel().isOpposite();
+    if (!isOpposite && isInsideNoChangeZone(vehicle)) {
+        return false;
+    }
     MSLane* source = vehicle->getMutableLane();
     MSLane* opposite = isOpposite ? source->getParallelLane(1) : source->getOpposite();
 
@@ -2627,8 +2641,8 @@ MSLaneChanger::getLastBlocked(int index) const {
         return std::make_pair(-1, -1);
     } else {
         return std::make_pair(
-                myChanger[index].lastBlockedBackPos,
-                myChanger[index].lastBlockedWaitingTime);
+                   myChanger[index].lastBlockedBackPos,
+                   myChanger[index].lastBlockedWaitingTime);
     }
 }
 

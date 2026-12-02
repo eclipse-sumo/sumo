@@ -1445,6 +1445,7 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::attrs[] = {
 };
 
 
+const std::string SUMO_PARAM_LANE_CHANGE_PROHIBIT_DISTANCE("laneChange.prohibitNearJunction");
 const std::string SUMO_PARAM_ORIGID("origId");
 const std::string SUMO_PARAM_REMOVED_NODES("removedNodeIds");
 

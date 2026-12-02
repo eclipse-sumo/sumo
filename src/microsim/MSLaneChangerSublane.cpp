@@ -368,7 +368,8 @@ MSLaneChangerSublane::startChangeSublane(MSVehicle* vehicle, ChangerIt& from, do
 #endif
     if (mayChange(changerDirection)) {
         to = from + changerDirection;
-    } else if (changerDirection == 1 && source->getOpposite() != nullptr) {
+    } else if (changerDirection == 1 && source->getOpposite() != nullptr
+               && (vehicle->getLaneChangeModel().isOpposite() || !isInsideNoChangeZone(vehicle))) {
         // change to the opposite direction lane
         to = (source->getOpposite()->getEdge().myLaneChanger->getChanger().end() - 1);
     } else {
