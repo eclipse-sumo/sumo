@@ -29,7 +29,7 @@
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/StringTokenizer.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/foxtools/MFXImageHelper.h>
 #include <utils/foxtools/MFXLinkLabel.h>
 #include <utils/foxtools/MFXStaticToolTip.h>
@@ -40,6 +40,7 @@
 #include <regex>
 #include "GUIMainWindow.h"
 #include "GUIGlChildWindow.h"
+#include "GUINewsFeed.h"
 #include "GUISUMOAbstractView.h"
 
 
@@ -90,6 +91,7 @@ GUIMainWindow::GUIMainWindow(FXApp* app) :
 
 
 GUIMainWindow::~GUIMainWindow() {
+    delete myNewsFeed;
     delete myStaticTooltipMenu;
     delete myStaticTooltipView;
     delete myNormalFont;
@@ -100,6 +102,29 @@ GUIMainWindow::~GUIMainWindow() {
     delete myLeftDock;
     delete myRightDock;
     myInstance = nullptr;
+}
+
+
+void
+GUIMainWindow::checkNews() {
+    const OptionsCont& oc = OptionsCont::getOptions();
+    if (oc.exists("gui-testing") && oc.getBool("gui-testing")) {
+        return;
+    }
+    if (myNewsFeed == nullptr) {
+        myNewsFeed = new GUINewsFeed(getApp(), this, myStatusbar);
+    }
+    myNewsFeed->startCheck();
+}
+
+
+long
+GUIMainWindow::onCmdNews(FXObject*, FXSelector, void*) {
+    if (myNewsFeed == nullptr) {
+        myNewsFeed = new GUINewsFeed(getApp(), this, myStatusbar);
+    }
+    myNewsFeed->showLatest();
+    return 1;
 }
 
 

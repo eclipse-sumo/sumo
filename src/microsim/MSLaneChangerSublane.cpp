@@ -116,7 +116,6 @@ MSLaneChangerSublane::change() {
     // variant of change() for the sublane case
     myCandi = findCandidate();
     MSVehicle* vehicle = veh(myCandi);
-    vehicle->getLaneChangeModel().clearNeighbors();
 #ifdef DEBUG_ACTIONSTEPS
     if (DEBUG_COND) {
         std::cout << "\n" << SIMTIME << " CHANGE veh=" << vehicle->getID() << " lane=" << vehicle->getLane()->getID() << "\n";
@@ -761,9 +760,6 @@ MSLaneChangerSublane::checkChangeSublane(
 #endif
     vehicle->getLaneChangeModel().getCanceledState(laneOffset) |= blocked;
     vehicle->getLaneChangeModel().saveLCState(laneOffset, oldstate, state);
-    if (laneOffset != 0) {
-        vehicle->getLaneChangeModel().saveNeighbors(laneOffset, neighFollowers, neighLeaders);
-    }
     return state;
 }
 
@@ -855,9 +851,6 @@ MSLaneChangerSublane::checkChangeOpposite(
     }
 #endif
     vehicle->getLaneChangeModel().saveLCState(laneOffset, oldstate, state);
-    if (laneOffset != 0) {
-        vehicle->getLaneChangeModel().saveNeighbors(laneOffset, neighFollowers, neighLeaders);
-    }
 
     if ((state & LCA_WANTS_LANECHANGE) != 0 && (state & LCA_BLOCKED) == 0) {
         // change if the vehicle wants to and is allowed to change

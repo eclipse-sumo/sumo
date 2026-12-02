@@ -28,6 +28,7 @@
 #include <fstream>
 #include <geos_c.h>
 #include <foreign/tcpip/socket.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSLink.h>
@@ -70,7 +71,7 @@ MSPModel_JuPedSim::MSPModel_JuPedSim(const OptionsCont& oc, MSNet* net) :
     myStopWatch(10), myRNG("JuPedSim"), myNetwork(net), myShapeContainer(net->getShapeContainer()), myJPSDeltaT(string2time(oc.getString("pedestrian.jupedsim.step-length"))),
     myExitTolerance(oc.getFloat("pedestrian.jupedsim.exit-tolerance")), myGEOSPedestrianNetworkLargestComponent(nullptr),
     myHaveAdditionalWalkableAreas(false) {
-    RandHelper::initRandGlobal(&myRNG);
+    SystemFrame::initRandGlobal(&myRNG);
     myJPSModel = oc.getString("pedestrian.jupedsim.model");
     if (myJPSModel.find("Model") == std::string::npos) {
         // TODO warn about outdated model name
@@ -809,6 +810,34 @@ MSPModel_JuPedSim::createGeometryFromShape(PositionVector shape, std::string jun
 }
 
 
+static GEOSGeometry*
+checkGeometry(GEOSGeometry* old, GEOSGeometry* g) {
+    if (g == nullptr) {
+        throw ProcessError(TL("Simplification step failed."));
+    }
+    GEOSGeom_destroy(old);
+    return g;
+}
+
+
+static GEOSGeometry*
+simplifyMinDist(GEOSGeometry* g, double d, int maxIter) {
+    for (int i = 0; i < maxIter; i++) {
+        g = checkGeometry(g, GEOSTopologyPreserveSimplify(g, d / 2.));
+        /* flags = 0: make output valid, remove collapsed parts */
+        g = checkGeometry(g, GEOSGeom_setPrecision(g, d, 0));
+        double clearance;
+        GEOSMinimumClearance(g, &clearance);
+        if (clearance >= d) {
+            break;
+        }
+        g = checkGeometry(g, GEOSBufferWithStyle(g, -d / 2., 8, GEOSBUF_CAP_FLAT, GEOSBUF_JOIN_MITRE, 5.0));
+        g = checkGeometry(g, GEOSBufferWithStyle(g, d / 2., 8, GEOSBUF_CAP_FLAT, GEOSBUF_JOIN_MITRE, 5.0));
+    }
+    return g;
+}
+
+
 GEOSGeometry*
 MSPModel_JuPedSim::buildPedestrianNetwork(MSNet* network) {
     std::vector<GEOSGeometry*> walkableAreas;
@@ -917,6 +946,8 @@ MSPModel_JuPedSim::buildPedestrianNetwork(MSNet* network) {
         throw ProcessError(TL("Union of walkable areas minus union of obstacles is not a simple polygon."));
     }
 
+    // TODO this does not simplify correctly for maxIter > 1 on the waypoints test network
+    // return simplifyMinDist(finalWalkableAreas, 0.03, 1);
     return finalWalkableAreas;
 }
 
@@ -1212,7 +1243,14 @@ MSPModel_JuPedSim::initialize(const OptionsCont& oc) {
     } else if (myJPSModel == "CollisionFreeSpeedModelV2") {
         // Empty - did not set any parameters in old implementation
     } else if (myJPSModel == "GeneralizedCentrifugalForceModel") {
-        modelParams["strength_neighbor_repulsion"].set_number_value(oc.getFloat("pedestrian.jupedsim.strength-neighbor-repulsion"));
+        if (oc.isDefault("pedestrian.jupedsim.strength-neighbor-repulsion")) {
+            modelParams["strength_neighbor_repulsion"].set_number_value(0.3);
+        } else {
+            modelParams["strength_neighbor_repulsion"].set_number_value(oc.getFloat("pedestrian.jupedsim.strength-neighbor-repulsion"));
+        }
+        if (oc.isDefault("pedestrian.jupedsim.strength-geometry-repulsion")) {
+            strengthGeometryRepulsion = 0.2;
+        }
         modelParams["strength_geometry_repulsion"].set_number_value(strengthGeometryRepulsion);
     } else if (myJPSModel == "SocialForceModel") {
         modelParams["body_force"].set_number_value(120000.0);
