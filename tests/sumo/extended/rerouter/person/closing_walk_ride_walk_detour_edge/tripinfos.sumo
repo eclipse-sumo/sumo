@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-02T09:23:25.065257+00:00 by Eclipse SUMO sumo v1.28.0-0000000000
+<!-- generated on 2026-12-02T09:23:26.344910+00:00 by Eclipse SUMO sumo v1.28.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -44,8 +44,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <personinfo id="p" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="238.00" waitingTime="0.00" timeLoss="-149.54" traveltime="238.00">
+    <personinfo id="p" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="414.00" waitingTime="44.00" timeLoss="-132.04" traveltime="370.00">
         <walk depart="0.00" departPos="0.00" arrival="80.00" arrivalPos="48.66" duration="80.00" routeLength="335.11" timeLoss="-161.28" maxSpeed="1.39" waitingTime="0.00"/>
-        <walk depart="80.00" departPos="1.12" arrival="238.00" arrivalPos="99.25" duration="158.00" routeLength="203.14" timeLoss="11.74" maxSpeed="1.39" waitingTime="0.00"/>
+        <walk depart="80.00" departPos="1.12" arrival="316.00" arrivalPos="48.66" duration="236.00" routeLength="293.63" timeLoss="24.58" maxSpeed="1.39" waitingTime="0.00"/>
+        <ride waitingTime="44.00" vehicle="bus.1" depart="360.00" arrival="397.00" arrivalPos="119.99" duration="37.00" routeLength="380.33" timeLoss="2.59"/>
+        <walk depart="397.00" departPos="119.99" arrival="414.00" arrivalPos="99.25" duration="17.00" routeLength="20.74" timeLoss="2.07" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
 </tripinfos>
