@@ -31,6 +31,8 @@ import urllib.error
 import urllib.request
 
 API = "https://api.github.com"
+PAGE_SIZE = 100
+MAX_WORKFLOW_RUN_PAGES = 10
 
 # maximum number of parallel macOS jobs of a pull request run (the macos-wheels build is followed by the test jobs)
 MACOS_JOBS = {"macos": 1, "macos-wheels": 4}
@@ -85,16 +87,16 @@ def request(options, path, method="GET", params=None, body=None):
     return json.loads(body) if body else {}
 
 
-def paginate(options, path, key, params=None):
+def paginate(options, path, key, params=None, max_pages=None):
     page = 1
     while True:
-        query = dict(params or {}, per_page=100, page=page)
+        query = dict(params or {}, per_page=PAGE_SIZE, page=page)
         items = request(options, path, params=query)
         if key:
             items = items[key]
         for item in items:
             yield item
-        if len(items) < 100:
+        if len(items) < PAGE_SIZE or page == max_pages:
             return
         page += 1
 
@@ -123,18 +125,22 @@ def all_waiting_runs(options):
     seen = set()
     end = None
     while True:
+        previous_end = end
         params = {"status": "action_required", "event": "pull_request"}
         if end:
             params["created"] = "<=" + end
         count = 0
-        for run in paginate(options, "/repos/%s/actions/runs" % options.repo, "workflow_runs", params):
+        for run in paginate(options, "/repos/%s/actions/runs" % options.repo, "workflow_runs",
+                            params, MAX_WORKFLOW_RUN_PAGES):
             count += 1
             end = run["created_at"]
             if run["id"] not in seen:
                 seen.add(run["id"])
                 by_sha.setdefault(run["head_sha"], []).append(run)
-        if count < 1000:
+        if count < PAGE_SIZE * MAX_WORKFLOW_RUN_PAGES:
             return by_sha
+        if end == previous_end:
+            raise RuntimeError("GitHub returned a full page range without advancing beyond %s." % end)
 
 
 def rebase(options, pr, runs):
