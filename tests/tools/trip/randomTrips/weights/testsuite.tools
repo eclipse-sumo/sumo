@@ -51,3 +51,6 @@ edge_type_probability_invalid
 
 # load interval-dependent source and destination weights
 loaded_weights_intervals
+
+# split flows at loaded weight interval boundaries
+loaded_weights_intervals_flows
