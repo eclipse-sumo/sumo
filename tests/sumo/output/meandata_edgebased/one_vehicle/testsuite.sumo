@@ -21,3 +21,6 @@ writeAttributes_invalid
 
 # set option to define edgeData without additional file
 via_option
+
+# reference capacity for the observed edge flow
+relative_capacity
