@@ -22,7 +22,7 @@
 /****************************************************************************/
 #include <config.h>
 
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/geom/GeomHelper.h>

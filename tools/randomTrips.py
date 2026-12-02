@@ -127,6 +127,8 @@ def get_options(args=None):
     op.add_argument("--fringe-factor", category="weights", dest="fringe_factor", default="1.0",
                     help="multiply weight of fringe edges by 'FLOAT' (default 1)" +
                     " or set value 'max' to force all traffic to start/end at the fringe.")
+    op.add_argument("--fringe-probability", category="weights", type=float,
+                    help="Set the fringe sampling probability for departures and arrivals (0 to 1)")
     op.add_argument("--fringe-threshold", category="weights", dest="fringe_threshold", default=0.0, type=float,
                     help="only consider edges with speed above 'FLOAT' as fringe edges (default 0)")
     op.add_argument("--allow-fringe", category="weights", dest="allow_fringe", action="store_true", default=False,
@@ -302,6 +304,9 @@ def get_options(args=None):
         except ValueError:
             raise ValueError("--fringe-factor argument must be a float or 'max'.")
 
+    if options.fringe_probability is not None and not 0 <= options.fringe_probability <= 1:
+        raise ValueError("--fringe-probability requires a value between 0 and 1.")
+
     options.typeFactors = defaultdict(lambda: 1.0)
     if options.typeFactorFile:
         with openz(options.typeFactorFile) as tff:
@@ -469,6 +474,11 @@ class CachedTripGenerator:
         return result
 
 
+def is_weighted_fringe(edge, connections, options):
+    return (edge.getSpeed() > options.fringe_threshold and
+            edge.is_fringe(connections, checkJunctions=options.fringeJunctions))
+
+
 def get_prob_fun(options, fringe_bonus, fringe_forbidden, max_length):
     # fringe_bonus None generates intermediate way points
     randomProbs = defaultdict(lambda: 1)
@@ -522,8 +532,7 @@ def get_prob_fun(options, fringe_bonus, fringe_forbidden, max_length):
         else:
             prob *= (edge.getSpeed() ** options.speed_exponent)
         if options.fringe_factor != 1.0 and fringe_bonus is not None:
-            isFringe = (edge.getSpeed() > options.fringe_threshold and
-                        edge.is_fringe(bonus_connections, checkJunctions=options.fringeJunctions))
+            isFringe = is_weighted_fringe(edge, bonus_connections, options)
             if isFringe and options.fringe_factor != MAXIMIZE_FACTOR:
                 prob *= options.fringe_factor
             elif not isFringe and options.fringe_factor == MAXIMIZE_FACTOR:
@@ -563,6 +572,29 @@ class LoadedProps:
         return self.weights[edge.getID()]
 
 
+def normalize_fringe_weights(net, weight_fun, options, connections, endpoint):
+    interior = {}
+    fringe = {}
+    for edge in net.getEdges():
+        weight = weight_fun(edge)
+        if not math.isfinite(weight) or weight < 0:
+            raise InvalidGenerator("invalid weight for %s edge '%s' with --fringe-probability" % (
+                endpoint, edge.getID()))
+        group = fringe if is_weighted_fringe(edge, getattr(edge, connections), options) else interior
+        group[edge] = weight
+
+    normalized = {}
+    probability = options.fringe_probability
+    for name, weights, share in (("fringe", fringe, probability), ("interior", interior, 1 - probability)):
+        if share > 0:
+            total = math.fsum(weights.values())
+            if total == 0:
+                raise InvalidGenerator("--fringe-probability %s requires positive %s weight for %ss" % (
+                    probability, name, endpoint))
+            normalized.update((edge, weight / total * share) for edge, weight in weights.items())
+    return lambda edge: normalized.get(edge, 0.)
+
+
 def buildTripGenerator(net, options):
     try:
         max_length = 0
@@ -579,13 +611,17 @@ def buildTripGenerator(net, options):
             if os.path.isfile(options.weightsprefix + DEST_SUFFIX):
                 sink_weight_fun = LoadedProps(options.weightsprefix + DEST_SUFFIX)
 
+        if options.fringe_probability is not None:
+            source_weight_fun = normalize_fringe_weights(net, source_weight_fun, options, "_incoming", "departure")
         source_generator = RandomEdgeGenerator(net, source_weight_fun)
         sink_generator = None
         if not options.returnToOrigin or options.weights_outprefix:
+            if options.fringe_probability is not None:
+                sink_weight_fun = normalize_fringe_weights(net, sink_weight_fun, options, "_outgoing", "arrival")
             sink_generator = RandomEdgeGenerator(net, sink_weight_fun)
-    except InvalidGenerator:
-        print("Error: no valid edges for generating source or destination. Try using option --allow-fringe",
-              file=sys.stderr)
+    except InvalidGenerator as error:
+        message = str(error) or "no valid edges for generating source or destination. Try using option --allow-fringe"
+        print("Error: " + message, file=sys.stderr)
         return None
 
     try:

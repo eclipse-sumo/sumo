@@ -26,6 +26,7 @@
 
 #include <algorithm>
 #include <cassert>
+#include <utils/common/MsgHandler.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/Translation.h>
@@ -2016,6 +2017,32 @@ StringBijection<EdgeDataFileExtension> SUMOXMLDefinitions::EdgeDataFileExtension
 
 StringBijection<MeanDataFileExtension> SUMOXMLDefinitions::MeanDataFileExtensions(
     SUMOXMLDefinitions::meanDataFileExtensionsValues, MeanDataFileExtension::ALL, false);
+
+
+const SumoXMLAttrMask
+SUMOXMLDefinitions::parseWrittenAttributes(const std::vector<std::string>& attrList, const std::string& desc, const std::map<std::string, SumoXMLAttrMask>& special) {
+    SumoXMLAttrMask result;
+    for (std::string attrName : attrList) {
+        if (attrName == "all") {
+            result.set();
+        } else if (special.count(attrName) > 0) {
+            result |= special.find(attrName)->second;
+        } else {
+            if (Attrs.hasString(attrName)) {
+                int attrNr = Attrs.get(attrName);
+                if (attrNr < (int)result.size()) {
+                    result.set(attrNr);
+                } else {
+                    WRITE_ERRORF(TL("Attribute '%' is not supported for filtering written attributes in %."), attrName, desc);
+                }
+            } else {
+                WRITE_ERRORF(TL("Unknown attribute '%' to write in %."), attrName, desc);
+            }
+        }
+    }
+    return result;
+}
+
 
 std::string
 SUMOXMLDefinitions::getJunctionIDFromInternalEdge(const std::string internalEdge) {

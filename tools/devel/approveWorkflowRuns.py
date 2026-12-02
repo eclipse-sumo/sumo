@@ -1,10 +1,13 @@
 #!/usr/bin/env python
 # Eclipse SUMO, Simulation of Urban MObility; see https://eclipse.dev/sumo
-# Copyright (C) 2026-2026 German Aerospace Center (DLR) and others.
+# Copyright (C) 2010-2026 German Aerospace Center (DLR) and others.
 # This program and the accompanying materials are made available under the
 # terms of the Eclipse Public License 2.0 which is available at
-# https://www.eclipse.org/legal/epl-2.0/ or later under the terms of the
-# GNU General Public License, version 2 or later which is available at
+# https://www.eclipse.org/legal/epl-2.0/
+# This Source Code may also be made available under the following Secondary
+# Licenses when the conditions for such availability set forth in the Eclipse
+# Public License 2.0 are satisfied: GNU General Public License, version 2
+# or later which is available at
 # https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 # SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
@@ -138,7 +141,8 @@ def all_waiting_runs(options):
 
 
 def rebase(options, pr, runs):
-    """rebases the pull request if it is behind its base branch, returns the runs waiting for approval on the new head"""
+    """rebases the pull request if it is behind its base branch,
+    returns the runs waiting for approval on the new head"""
     sha = pr["head"]["sha"]
     cmp = request(options, "/repos/%s/compare/%s...%s" % (options.repo, pr["base"]["ref"], pr["head"]["label"]))
     if cmp["behind_by"] == 0:
@@ -148,8 +152,8 @@ def rebase(options, pr, runs):
                 body={"expected_head_sha": sha, "update_method": "rebase"})
     except urllib.error.HTTPError as e:
         # e.g. conflicts or no permission to push
-        if options.verbose or e.code != 503:
-            print("  could not rebase PR #%s, not approving: %s" % (pr["number"], e), file=sys.stderr)
+        if options.verbose or e.code not in (422, 503):
+            print("  could not rebase PR #%s, not approving runs: %s" % (pr["number"], e), file=sys.stderr)
         return []
     if options.verbose:
         print("  rebased PR #%s, waiting for the new runs." % pr["number"])
@@ -212,7 +216,7 @@ def main():
             continue
         if not options.no_rebase:
             if options.dry_run:
-                print("PR #%s: would rebase if behind before approving." % pr["number"])
+                print("PR #%s: would rebase if behind before approving runs." % pr["number"])
             else:
                 runs = rebase(options, pr, runs)
                 if not runs:
@@ -228,26 +232,26 @@ def main():
             stopped = True
             continue
         if options.verbose:
-            print("Approving PR #%s by %s (%s workflow runs, about %s jobs, opened %s)." %
+            print("Approving runs for PR #%s by %s (%s workflow runs, about %s jobs, opened %s)." %
                   (pr["number"], author, len(runs), sum(estimate.values()), pr["created_at"]))
         for run in runs:
             if options.dry_run:
-                print("  would approve %s (%s)" % (run["name"], run["html_url"]))
+                print("  would approve run %s (%s)" % (run["name"], run["html_url"]))
                 continue
             try:
                 request(options, "/repos/%s/actions/runs/%s/approve" % (options.repo, run["id"]), method="POST")
             except urllib.error.HTTPError as e:
                 # e.g. the run has already been approved or cancelled in the meantime
                 if options.verbose or e.code != 503:
-                    print("  could not approve %s: %s" % (run["name"], e), file=sys.stderr)
+                    print("  could not approve run %s: %s" % (run["name"], e), file=sys.stderr)
         approved += 1
         for pool in active:
             active[pool] += estimate[pool]
         if any(active[pool] >= limits[pool] for pool in active):
             stopped = True
     if options.verbose:
-        print("%s pull requests approved." % approved)
-        print("%s pull requests are still waiting for approval (%s of them from whitelisted authors)." %
+        print("%s pull request runs approved." % approved)
+        print("%s pull requests are still waiting for run approval (%s of them from whitelisted authors)." %
               (waiting - approved, waiting_allowed - approved))
     return 0
 
@@ -255,7 +259,7 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except urllib.error.HTTPError as err:
+    except urllib.error.URLError as err:
         # temporary GitHub outage, the next periodic run will try again
-        if err.code != 503:
+        if '503' not in str(err):
             raise

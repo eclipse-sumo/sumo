@@ -546,7 +546,6 @@
         <xsd:attribute name="toJunction" type="xsd:string"/>
         <xsd:attribute name="viaJunctions" type="xsd:string"/>
         <xsd:attribute name="type" type="xsd:string"/>
-        <xsd:attribute name="begin" type="timeType"/>
         <xsd:attribute name="end" type="timeType"/>
         <xsd:attribute name="period" type="periodType"/>
         <xsd:attribute name="vehsPerHour" type="nonNegativeFloatType"/>
@@ -582,6 +581,7 @@
         <xsd:complexContent>
             <xsd:extension base="flowWithoutIDType">
                 <xsd:attribute name="speed" type="nonNegativeFloatTypeWithErrorValue"/>
+                <xsd:attribute name="begin" type="timeType"/>
             </xsd:extension>
         </xsd:complexContent>
     </xsd:complexType>
@@ -593,6 +593,7 @@
                 <xsd:attribute name="reroute" type="boolType" use="optional"/>
                 <xsd:attribute name="departEdge" type="routeIndexType"/>
                 <xsd:attribute name="arrivalEdge" type="routeIndexType"/>
+                <xsd:attribute name="begin" type="departType"/>
             </xsd:extension>
         </xsd:complexContent>
     </xsd:complexType>
