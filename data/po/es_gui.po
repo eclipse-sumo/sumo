@@ -8,9 +8,8 @@ msgstr ""
 "Project-Id-Version: sumo\n"
 "Report-Msgid-Bugs-To: sumo-dev@eclipse.org\n"
 "POT-Creation-Date: 2026-11-23 16:23+0100\n"
-"PO-Revision-Date: 2026-11-19 10:51+0000\n"
-"Last-Translator: Angelo Banse "
-"<angelobanse@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-02 15:45+0000\n"
+"Last-Translator: Angelo Banse <Olaf.BanseBueno@dlr.de>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/eclipse-sumo/"
 "sumo-gui-netedit/es/>\n"
 "Language: es\n"
@@ -18,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 #: src/gui/GUIApplicationWindow.cpp:332
 #: src/netedit/GNEApplicationWindow.cpp:597
@@ -6249,7 +6248,7 @@ msgstr "Ángulo de renderizado de la imagen en grados"
 
 #: src/netedit/GNETagPropertiesDatabase.cpp:2233
 msgid "Height of polygon in meters"
-msgstr ""
+msgstr "La altura del polígono, en metros"
 
 #: src/netedit/GNETagPropertiesDatabase.cpp:2239
 #: src/netedit/GNETagPropertiesDatabase.cpp:2560
@@ -9444,7 +9443,7 @@ msgstr "Alternar entre mostrar o no burbujas sobre la forma de los cruces."
 
 #: src/netedit/GNEViewNetHelper.cpp:2831
 msgid "Show polygon symbols."
-msgstr ""
+msgstr "Mostrar símbolos de polígonos."
 
 #: src/netedit/GNEViewNetHelper.cpp:2838
 msgid "Draw filled walking areas"
@@ -12658,11 +12657,11 @@ msgstr "Eliminar"
 
 #: src/netedit/elements/network/GNELane.cpp:547
 msgid "Show lane Parameter"
-msgstr ""
+msgstr "Mostrar parámetro de carril"
 
 #: src/netedit/elements/network/GNELane.cpp:548
 msgid "Show edge Parameter"
-msgstr ""
+msgstr "Mostrar parámetro de arista"
 
 #: src/netedit/elements/network/GNELane.cpp:557
 msgid "Reset edge end points"
@@ -14762,7 +14761,7 @@ msgstr "restablecer conexiones de los carriles seleccionados"
 
 #: src/netedit/frames/network/GNEConnectorFrame.cpp:328
 msgid "Show in inspect mode"
-msgstr ""
+msgstr "Mostrar en el modo para inspeccionar"
 
 #: src/netedit/frames/network/GNEConnectorFrame.cpp:331
 msgid "Hide other sources"
@@ -14770,7 +14769,7 @@ msgstr ""
 
 #: src/netedit/frames/network/GNEConnectorFrame.cpp:335
 msgid "Inspect connections"
-msgstr ""
+msgstr "Inspeccionar conexiones"
 
 #: src/netedit/frames/network/GNEConnectorFrame.cpp:396
 msgid ""
@@ -15972,15 +15971,15 @@ msgstr "segmento de catenaria"
 
 #: src/utils/gui/div/GUIMessageWindow.cpp:375
 msgid "Copy selection to clipboard"
-msgstr ""
+msgstr "Copiar la selección al portapapeles"
 
 #: src/utils/gui/div/GUIMessageWindow.cpp:377
 msgid "Select all text"
-msgstr ""
+msgstr "Seleccionar todo el texto"
 
 #: src/utils/gui/div/GUIMessageWindow.cpp:386
 msgid "Clear message window"
-msgstr ""
+msgstr "Limpiar la ventana de mensajes"
 
 #: src/utils/gui/div/GUIParameterTableWindow.cpp:81
 msgid "Value"
@@ -16957,7 +16956,7 @@ msgstr "&Ocultar no seleccionados"
 #: src/utils/gui/windows/GUIDialog_ChooserAbstract.cpp:120
 #: src/utils/gui/windows/GUIDialog_ChooserAbstract.cpp:121
 msgid "Hide unselected items"
-msgstr ""
+msgstr "Ocultar elementos no seleccionados"
 
 #: src/utils/gui/windows/GUIDialog_ChooserAbstract.cpp:122
 msgid "By &Name"
@@ -16975,7 +16974,7 @@ msgstr "&Filtrar subcadena"
 #: src/utils/gui/windows/GUIDialog_ChooserAbstract.cpp:126
 #: src/utils/gui/windows/GUIDialog_ChooserAbstract.cpp:127
 msgid "Filter list by substring"
-msgstr ""
+msgstr "Filtrar la lista por subcadena"
 
 #: src/utils/gui/windows/GUIDialog_ChooserAbstract.cpp:128
 msgid "case-sensitive search"
@@ -17447,11 +17446,11 @@ msgstr "símbolo"
 
 #: src/utils/gui/windows/GUIDialog_ViewSettings.cpp:2259
 msgid "parking area"
-msgstr ""
+msgstr "zona de estacionamiento"
 
 #: src/utils/gui/windows/GUIDialog_ViewSettings.cpp:2262
 msgid "parking space"
-msgstr ""
+msgstr "espacio de estacionamiento"
 
 #: src/utils/gui/windows/GUIDialog_ViewSettings.cpp:2278
 msgid "element"
@@ -17647,7 +17646,7 @@ msgstr "Tomar una instantánea de la vista."
 
 #: src/utils/gui/windows/GUIMainWindow.cpp:354
 msgid "No projection defined"
-msgstr ""
+msgstr "No se ha definido ninguna proyección"
 
 #: src/utils/gui/windows/GUIMainWindow.cpp:355
 #: src/utils/gui/windows/GUISUMOAbstractView.cpp:285
@@ -17656,19 +17655,19 @@ msgstr "(Sin proyección definida)"
 
 #: src/utils/gui/windows/GUIMainWindow.cpp:369
 msgid "Centered view on %. Geo coordinates: lat %, lon %"
-msgstr ""
+msgstr "Se centró la vista en %. Coordenadas geográficas: lat %, lon %"
 
 #: src/utils/gui/windows/GUIMainWindow.cpp:374
 msgid "Invalid geo coordinate. Use 'lat, lon' or 'lat:... lon:...'"
-msgstr ""
+msgstr "Coordenada geográfica no válida. Use 'lat, lon' o 'lat:... lon:...'"
 
 #: src/utils/gui/windows/GUIMainWindow.cpp:392
 msgid "Centered view on x: %, y: %"
-msgstr ""
+msgstr "Se centró la vista en x: %, y: %"
 
 #: src/utils/gui/windows/GUIMainWindow.cpp:396
 msgid "Invalid cartesian coordinate. Use 'x, y' or 'x:... y:...'"
-msgstr ""
+msgstr "Coordenada cartesiana no válida. Use 'x, y' o 'x:... y:...'"
 
 #: src/utils/gui/windows/GUIMainWindow.cpp:489
 msgid "option window-size requires INT,INT"
@@ -17797,7 +17796,7 @@ msgstr "En desarrollo. Puedes ayudar a mejorar la traducción aquí:"
 
 #: src/utils/gui/windows/GUISUMOAbstractView.cpp:976
 msgid "Full Screen Mode. Press Ctrl+F to exit."
-msgstr ""
+msgstr "Modo pantalla completa. Ctrl+F para salir."
 
 #: src/utils/gui/windows/GUISUMOAbstractView.cpp:1866
 msgid "Could not transform coordinates from WGS84 in decal %, assuming UTM."
