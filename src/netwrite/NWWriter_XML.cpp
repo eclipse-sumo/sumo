@@ -128,6 +128,22 @@ NWWriter_XML::writeNodes(const OptionsCont& oc, const std::string& prefix, NBNod
     OutputDevice& device = OutputDevice::getDevice(prefix + ".nod." + ext);
     std::map<SumoXMLAttr, std::string> attrs;
     attrs[SUMO_ATTR_VERSION] = toString(NETWORK_VERSION);
+    // global network attributes which are otherwise only kept in the net-file
+    if (!oc.isDefault("junctions.corner-detail")) {
+        attrs[SUMO_ATTR_CORNERDETAIL] = toString(oc.getInt("junctions.corner-detail"));
+    }
+    if (!oc.isDefault("junctions.internal-link-detail")) {
+        attrs[SUMO_ATTR_LINKDETAIL] = toString(oc.getInt("junctions.internal-link-detail"));
+    }
+    if (oc.getBool("lefthand")) {
+        attrs[SUMO_ATTR_LEFTHAND] = "true";
+    }
+    if (oc.getBool("rectangular-lane-cut")) {
+        attrs[SUMO_ATTR_RECTANGULAR_LANE_CUT] = "true";
+    }
+    if (oc.getBool("walkingareas")) {
+        attrs[SUMO_ATTR_WALKINGAREAS] = "true";
+    }
     device.writeXMLHeader("nodes", "nodes_file.xsd", attrs);
 
     // write network offsets and projection to allow reconstruction of original coordinates

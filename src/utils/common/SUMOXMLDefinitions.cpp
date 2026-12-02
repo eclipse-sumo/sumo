@@ -154,6 +154,7 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::tags[] = {
     { "node",                                   SUMO_TAG_NODE },
     { "type",                                   SUMO_TAG_TYPE },
     { "types",                                  SUMO_TAG_TYPES },
+    { "nodes",                                  SUMO_TAG_NODES },
     { "laneType",                               SUMO_TAG_LANETYPE },
     { "detectorDefinition",                     SUMO_TAG_DETECTOR_DEFINITION },
     { "routeDistribution",                      SUMO_TAG_ROUTE_DISTRIBUTION },
