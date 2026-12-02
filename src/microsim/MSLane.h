@@ -559,7 +559,11 @@ public:
     /* @brief fit the given lane position to a visibly suitable geometry position
      * and return the coordinates */
     inline const Position geometryPositionAtOffset(double offset, double lateralOffset = 0) const {
-        return myShape.positionAtOffset(interpolateLanePosToGeometryPos(offset), lateralOffset);
+        const double geometryOffset = interpolateLanePosToGeometryPos(offset);
+        if (myShape.size() > 4 * SHAPE_CHECKPOINT_STRIDE) {
+            return geometryPositionAtOffsetIndexed(geometryOffset, lateralOffset);
+        }
+        return myShape.positionAtOffset(geometryOffset, lateralOffset);
     }
 
     /* @brief fit the given geometry position to a valid lane position
@@ -1837,6 +1841,12 @@ private:
     std::vector<StopWatch<std::chrono::nanoseconds> > myStopWatch;
 
 private:
+    /// @brief Cumulative 3D lengths every eighth segment for long lane shapes.
+    static constexpr std::size_t SHAPE_CHECKPOINT_STRIDE = 8;
+    std::unique_ptr<double[]> myShapeCheckpoints;
+
+    Position geometryPositionAtOffsetIndexed(double offset, double lateralOffset) const;
+
     /// @brief invalidated copy constructor
     MSLane(const MSLane&) = delete;
 
