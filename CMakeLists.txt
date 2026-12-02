@@ -957,11 +957,23 @@ if (MVN_EXECUTABLE AND Java_FOUND)
 endif ()
 
 # doc targets
+set(DOXYGEN_OUTPUT_ROOT "${CMAKE_SOURCE_DIR}")
+set(DOXYGEN_CONFIG "${CMAKE_SOURCE_DIR}/sumo.doxyconf")
+if (ISOLATED_BUILD)
+    set(DOXYGEN_OUTPUT_ROOT "${CMAKE_BINARY_DIR}")
+    set(DOXYGEN_CONFIG "${DOXYGEN_OUTPUT_ROOT}/sumo-isolated.doxyconf")
+    string(CONCAT DOXYGEN_CONFIG_CONTENT
+        "@INCLUDE = \"${CMAKE_SOURCE_DIR}/sumo.doxyconf\"\n"
+        "OUTPUT_DIRECTORY = \"${DOXYGEN_OUTPUT_ROOT}\"\n"
+        "WARN_LOGFILE = \"${DOXYGEN_OUTPUT_ROOT}/sumo_doxygen_lastrun.log\"\n")
+    file(GENERATE OUTPUT "${DOXYGEN_CONFIG}" CONTENT "${DOXYGEN_CONFIG_CONTENT}")
+endif ()
 add_custom_target(doxygen
-    COMMAND rm -rf docs/doxygen
-    COMMAND mkdir docs/doxygen
-    COMMAND doxygen sumo.doxyconf > doxygen.log 2>&1
-    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+    COMMAND ${CMAKE_COMMAND} -E remove_directory "${DOXYGEN_OUTPUT_ROOT}/docs/doxygen"
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${DOXYGEN_OUTPUT_ROOT}/docs/doxygen"
+    COMMAND doxygen "${DOXYGEN_CONFIG}" > "${DOXYGEN_OUTPUT_ROOT}/doxygen.log" 2>&1
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    VERBATIM)
 set_property(TARGET doxygen PROPERTY EXCLUDE_FROM_DEFAULT_BUILD TRUE)
 set_property(TARGET doxygen PROPERTY FOLDER "doc")
 
