@@ -31,6 +31,9 @@ xml_validation_root
 # Tests xml validation for the net
 xml_validation_net
 
+# Tests that the selected XML validation mode applies after reading the network
+xml_validation_schema_switch
+
 # Tests xml validation with invalid schema
 xml_invalid_schema
 

@@ -27,6 +27,7 @@
 #include <cstdio>
 #include <cstring>
 #include <regex>
+#include <algorithm>
 #ifdef WIN32
 #include <windows.h>
 #else
@@ -666,7 +667,7 @@ StringUtils::parseSpeed(const std::string& sData, const bool defaultKmph) {
         size_t idx = 0;
         const double result = std::stod(sData, &idx);
         if (idx != sData.size()) {
-            const std::string unit = prune(sData.substr(idx));
+            const std::string unit = to_lower_case(prune(sData.substr(idx)));
             if (unit == "km/h" || unit == "kph" || unit == "kmh" || unit == "kmph") {
                 return result / 3.6;
             }
@@ -676,7 +677,7 @@ StringUtils::parseSpeed(const std::string& sData, const bool defaultKmph) {
             if (unit == "mph") {
                 return result * KM_PER_MILE / 3.6;
             }
-            if (unit == "knots") {
+            if (unit == "knots" || unit == "knot" || unit == "kts" || unit == "kt") {
                 return result * 1.852 / 3.6;
             }
             throw NumberFormatException("(speed format) " + sData);
@@ -765,6 +766,143 @@ StringUtils::adjustDecimalValue(double value, int precision) {
         }
     }
     return valueStr;
+}
+
+
+bool
+StringUtils::isValidNetID(const std::string& value) {
+    return (value.size() > 0) && value.find_first_of(" \t\n\r|\\'\";,<>&") == std::string::npos && value[0] != ':';
+}
+
+
+bool
+StringUtils::isValidVehicleID(const std::string& value) {
+    return (value.size() > 0) && value.find_first_of(" \t\n\r|\\'\";,<>&") == std::string::npos;
+}
+
+
+bool
+StringUtils::isValidTypeID(const std::string& value) {
+    return (value.size() > 0) && value.find_first_of(" \t\n\r|\\'\";,<>&") == std::string::npos;
+}
+
+
+bool
+StringUtils::isValidAdditionalID(const std::string& value) {
+    return (value.size() > 0) && value.find_first_of(" \t\n\r|\\'\";,<>&") == std::string::npos;
+}
+
+
+bool
+StringUtils::isValidDetectorID(const std::string& value) {
+    // special case: ' ' allowed
+    return (value.size() > 0) && value.find_first_of("\t\n\r|\\'\";,<>&") == std::string::npos;
+}
+
+
+bool
+StringUtils::isValidAttribute(const std::string& value) {
+    return value.find_first_of("\t\n\r&|\\'\"<>") == std::string::npos;
+}
+
+
+bool
+StringUtils::isValidFilename(const std::string& value) {
+    return (value.find_first_of("\t\n\r@$%^&|{}*'\";<>") == std::string::npos);
+}
+
+
+bool
+StringUtils::isValidListOfNetIDs(const std::string& value) {
+    const std::vector<std::string>& typeIDs = StringTokenizer(value).getVector();
+    if (typeIDs.empty()) {
+        return false;
+    } else {
+        // check that gives IDs are valid
+        for (auto i : typeIDs) {
+            if (!isValidNetID(i)) {
+                return false;
+            }
+        }
+        return true;
+    }
+}
+
+
+bool
+StringUtils::isValidListOfTypeID(const std::string& value) {
+    return isValidListOfTypeID(StringTokenizer(value).getVector());
+}
+
+
+bool
+StringUtils::isValidListOfTypeID(const std::vector<std::string>& typeIDs) {
+    if (typeIDs.empty()) {
+        return false;
+    } else {
+        // check that gives IDs are valid
+        for (const auto& typeID : typeIDs) {
+            if (!isValidTypeID(typeID)) {
+                return false;
+            }
+        }
+        return true;
+    }
+}
+
+
+bool
+StringUtils::isValidParameterKey(const std::string& value) {
+    // Generic parameters keys cannot be empty
+    if (value.empty()) {
+        return false;
+    } else {
+        return isValidAttribute(value);
+    }
+}
+
+
+std::string
+StringUtils::makeValidID(const std::string& value) {
+    if (value.empty()) {
+        return "_";
+    }
+    std::string result(value);
+    if (result[0] == ':') {
+        result[0] = '_';
+    }
+    for (const char c : " \t\n\r|\\'\";,<>&") {
+        std::replace(result.begin(), result.end(), c, '_');
+    }
+    return result;
+}
+
+
+std::string
+StringUtils::transcodeLocal(const std::string& str, bool toLocal) {
+#ifdef WIN32
+    if (str.empty()) {
+        return str;
+    }
+    const UINT fromCodepage = toLocal ? CP_UTF8 : CP_ACP;
+    const UINT toCodepage = toLocal ? CP_ACP : CP_UTF8;
+    const int wideSize = MultiByteToWideChar(fromCodepage, 0, str.c_str(), (int)str.size(), nullptr, 0);
+    if (wideSize <= 0) {
+        return str;
+    }
+    std::wstring wide(wideSize, L'\0');
+    MultiByteToWideChar(fromCodepage, 0, str.c_str(), (int)str.size(), &wide[0], wideSize);
+    const int resultSize = WideCharToMultiByte(toCodepage, 0, wide.c_str(), wideSize, nullptr, 0, nullptr, nullptr);
+    if (resultSize <= 0) {
+        return str;
+    }
+    std::string result(resultSize, '\0');
+    WideCharToMultiByte(toCodepage, 0, wide.c_str(), wideSize, &result[0], resultSize, nullptr, nullptr);
+    return result;
+#else
+    UNUSED_PARAMETER(toLocal);
+    return str;
+#endif
 }
 
 

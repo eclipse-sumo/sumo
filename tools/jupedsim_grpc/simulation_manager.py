@@ -130,10 +130,12 @@ class SimulationManager:
         """Emit a geometry's construction once per simulation script."""
         if geometry_id not in script.written_geometries:
             script.written_geometries.add(geometry_id)
-            script.write(
-                f"geometry_{geometry_id} = "
-                f"{_geometry_construction(self._geometries[geometry_id])}"
-            )
+            if jps.__version__ >= '2':
+                script.write("geo_builder = jps.GeometryBuilder()")
+                script.write(f'region = geo_builder.add_region(polygon=shapely.from_wkt("{self._region.polygon().as_wkt()}"), height=0.0)')  # noqa
+                script.write(f"geometry_{geometry_id} = geo_builder.build()")
+            else:
+                script.write(f"geometry_{geometry_id} = {_geometry_construction(self._geometries[geometry_id])}")
 
     def generate_geometry_id(self):
         with self._lock:
@@ -290,11 +292,19 @@ class SimulationManager:
             agent_id = simulation.add_agent(agent_params)
         self._agents[agent_id] = simulation_id
         if (script := self._script(simulation_id)) is not None:
-            script.write(
-                f"agent_{agent_id} = simulation.add_agent("
-                f"jps.{agent_model_class}AgentParameters("
-                f"{_render_agent_kwargs(param_dict)}))"
-            )
+            if jps.__version__ >= '2':
+                script.write(
+                    f"agent_{agent_id} = simulation.add_agent(region.at({position[0]}, {position[1]}),"
+                    f"route=simulation.route({journey_id}),"
+                    f"state=jps.{agent_model_class}State("
+                    f"{_render_agent_kwargs(param_dict)}))"
+                )
+            else:
+                script.write(
+                    f"agent_{agent_id} = simulation.add_agent("
+                    f"jps.{agent_model_class}AgentParameters("
+                    f"{_render_agent_kwargs(param_dict)}))"
+                )
         return dict(agent_id=agent_id), None
 
     def remove_agents(self, simulation_id, agent_ids):
@@ -368,10 +378,11 @@ class SimulationManager:
         except (RuntimeError, AttributeError) as e:
             return None, str(e)
         if (script := self._script(simulation_id)) is not None:
-            script.write(*(
-                f"simulation.agent(agent_{agent_id}).model.desired_speed = {speed!r}"
-                for agent_id, speed in desired_speeds.items()
-            ))
+            for agent_id, speed in desired_speeds.items():
+                if jps.__version__ >= '2':
+                    script.write(f"agent_{agent_id}.state.desired_speed = {speed!r}")
+                else:
+                    script.write(f"simulation.agent(agent_{agent_id}).model.desired_speed = {speed!r}")
         return {}, None
 
     def add_journey(self, simulation_id, stage_ids):
@@ -380,26 +391,30 @@ class SimulationManager:
         if jps.__version__ >= '2':
             rt = [simulation.target(id) for id in stage_ids]
             route = [jps.FixedTransition(source, target) for source, target in zip([jps.AGENT_LOCATION] + rt, rt)]
-            return dict(journey_id=simulation.add_route(route).id), None
-        journey = jps.JourneyDescription(stage_ids=stage_ids)
-        for i in range(1, len(stage_ids)):
-            journey.set_transition_for_stage(stage_ids[i-1], jps.Transition.create_fixed_transition(stage_ids[i]))
-        journey_id = simulation.add_journey(journey)
+            journey_id = simulation.add_route(route).id
+        else:
+            journey = jps.JourneyDescription(stage_ids=stage_ids)
+            for i in range(1, len(stage_ids)):
+                journey.set_transition_for_stage(stage_ids[i-1], jps.Transition.create_fixed_transition(stage_ids[i]))
+            journey_id = simulation.add_journey(journey)
         if (script := self._script(simulation_id)) is not None:
             stages = ", ".join(f"stage_{s}" for s in stage_ids)
-            lines = [
-                f"journey_description_{journey_id} = jps.JourneyDescription(stage_ids=[{stages}])"
-            ]
-            for i in range(1, len(stage_ids)):
+            if jps.__version__ >= '2':
+                lines = [f"rt = [simulation.target(id) for id in [{stages}]]",
+                         "route = [jps.FixedTransition(source, target) for source, target in zip([jps.AGENT_LOCATION] + rt, rt)]",  # noqa
+                         f"journey_{journey_id} = simulation.add_route(route).id"]
+            else:
+                lines = [f"journey_description_{journey_id} = jps.JourneyDescription(stage_ids=[{stages}])"]
+                for i in range(1, len(stage_ids)):
+                    lines.append(
+                        f"journey_description_{journey_id}"
+                        f".set_transition_for_stage(stage_{stage_ids[i - 1]}, "
+                        f"jps.Transition.create_fixed_transition("
+                        f"stage_{stage_ids[i]}))"
+                    )
                 lines.append(
-                    f"journey_description_{journey_id}"
-                    f".set_transition_for_stage(stage_{stage_ids[i - 1]}, "
-                    f"jps.Transition.create_fixed_transition("
-                    f"stage_{stage_ids[i]}))"
+                    f"journey_{journey_id} = simulation.add_journey(journey_description_{journey_id})"
                 )
-            lines.append(
-                f"journey_{journey_id} = simulation.add_journey(journey_description_{journey_id})"
-            )
             script.write(*lines)
         return dict(journey_id=journey_id), None
 
@@ -413,9 +428,11 @@ class SimulationManager:
             waypoint_id = simulation.add_waypoint_stage((x, y), distance)
         self._stages[waypoint_id] = simulation_id
         if (script := self._script(simulation_id)) is not None:
-            script.write(
-                f"stage_{waypoint_id} = simulation.add_waypoint_stage(({x!r}, {y!r}), {distance!r})"
-            )
+            if jps.__version__ >= '2':
+                script.write(f"wp = [(jps.circle_to_polygon(center=({x!r}, {y!r}), radius={distance!r}), region)]")
+                script.write(f"stage_{waypoint_id} = simulation.add_target(jps.Waypoint(wp)).id")
+            else:
+                script.write(f"stage_{waypoint_id} = simulation.add_waypoint_stage(({x!r}, {y!r}), {distance!r})")
         return dict(stage_id=waypoint_id), None
 
     def add_exit_stage(self, simulation_id, polygon):
