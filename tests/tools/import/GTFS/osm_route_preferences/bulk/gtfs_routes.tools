@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02 05:08:36.224372 by Eclipse SUMO gtfs2pt.py v0.0.0
+<configuration>
+    <gtfs value="gtfs.zip"/>
+    <date value="20260402"/>
+    <modes value="bus,trolleybus"/>
+    <bbox value="8.9,51,9.1,52"/>
+    <network value="net.net.xml"/>
+    <skip-access value="True"/>
+    <stops value="input_stops.xml"/>
+    <radius value="30.0"/>
+    <use-gtfs-stopids value="True"/>
+    <bulk-threads value="1"/>
+    <osm-routes value="ptlines.xml"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="bus" edges="start fast end">
+        <stop busStop="gtfs_first" duration="10" until="0"/> <!-- Origin -->
+        <stop busStop="gtfs_last" duration="10" until="300"/> <!-- Destination -->
+    </route>
+    <route id="trolleybus" edges="start fast end">
+        <stop busStop="gtfs_first" duration="10" until="0"/> <!-- Origin -->
+        <stop busStop="gtfs_last" duration="10" until="300"/> <!-- Destination -->
+    </route>
+    <vehicle id="bus.0" route="bus" type="bus" depart="25190" line="B">
+        <param key="gtfs.route_name" value="B"/>
+    </vehicle>
+    <vehicle id="trolleybus.0" route="trolleybus" type="trolleybus" depart="25250" line="T">
+        <param key="gtfs.route_name" value="T"/>
+    </vehicle>
+</routes>
