@@ -862,16 +862,33 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
         } else {
             SUMOTime leaderOut = cars[0]->getEventTime();
             if (!isDepart && leaderOut > tleave && overtake(veh)) {
-                if (cars.size() == 1) {
-                    // the overtaken car is no longer the leader and must not block foes
-                    MSLink* const link = getLink(cars[0]);
+                auto insertAt = cars.begin() + 1;
+                if (myQueueCapacity > myLength && !myTLSPenalty
+                        && (!myJunctionControl || myEdge.getToJunction()->getIncoming().size() == 1)) {
+                    // Additional passes need room for the overtaking vehicle
+                    // and its headway at the free-flow exit.
+                    const MSVehicleType& type = veh->getVehicleType();
+                    const SUMOTime earliestFollow = tleave + getMinTauWithVehLength(type.getLengthWithGap(),
+                                                    type.getCarFollowModel().getHeadwayTime());
+                    insertAt = std::find_if(insertAt, cars.end(), [this, qIdx, earliestFollow](const MEVehicle * predecessor) {
+                        if (predecessor->getEventTime() <= earliestFollow) {
+                            return true;
+                        }
+                        const double predecessorSpeed = MAX2(getVehicleMaxSpeed(*predecessor, qIdx), MESO_MIN_SPEED);
+                        return predecessor->getLastEntryTime() + TIME2STEPS(myLength / predecessorSpeed) <= earliestFollow;
+                    });
+                }
+                if (insertAt == cars.end()) {
+                    // The overtaken leader must no longer block foe approaches.
+                    MEVehicle* const previousLeader = cars.back();
+                    MSLink* const link = getLink(previousLeader);
                     if (link != nullptr) {
-                        link->removeApproaching(cars[0]);
+                        link->removeApproaching(previousLeader);
                     }
-                    MSGlobals::gMesoNet->removeLeaderCar(cars[0]);
+                    MSGlobals::gMesoNet->removeLeaderCar(previousLeader);
                     newLeader = veh;
                 }
-                cars.insert(cars.begin() + 1, veh);
+                cars.insert(insertAt, veh);
             } else {
                 tleave = MAX2(leaderOut + tauWithVehLength(myTau_ff, cars[0]->getVehicleType().getLengthWithGap(), cars[0]->getVehicleType().getCarFollowModel().getHeadwayTime()), tleave);
                 cars.insert(cars.begin(), veh);
