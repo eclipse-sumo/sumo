@@ -173,11 +173,13 @@ public:
      * @param[in] closedEdges edges to avoid during routing
      * @param[in] insertStopIndex the stop index where the new StoppingPlace should be inserted
      * @param[in] keepCurrentStop whether the current stop at the given stopp index should still be served after the new one
+     * @param[in] omitUnweightedTimes whether the caller may discard unused travel-time components
      * @return the best stopping place according to the target function or nullptr
      */
     MSStoppingPlace* rerouteStoppingPlace(MSStoppingPlace* destStoppingPlace, const std::vector<StoppingPlaceVisible>& stoppingPlaceCandidates, const std::vector<double>& probs, SUMOVehicle& veh,
                                           bool& newDestination, ConstMSEdgeVector& newRoute, StoppingPlaceParamMap_t& scores, const Prohibitions& closedEdges = {},
-                                          const int insertStopIndex = 0, const bool keepCurrentStop = true);
+                                          const int insertStopIndex = 0, const bool keepCurrentStop = true,
+                                          const bool omitUnweightedTimes = false);
     /** @brief compute the target function for a single alternative
      *
      * @param[in] veh the concerned vehicle
@@ -194,6 +196,7 @@ public:
      * @param[in] addInput external input data
      * @param[in] insertStopIndex the stop index where the new StoppingPlace should be inserted
      * @param[in] keepCurrentStop whether the current stop at the given stopp index should still be served after the new one
+     * @param[in] omitTimeCosts whether zero-weight travel-time components can be omitted
      * @return false if the stopping place cannot be used
      */
     virtual bool evaluateDestination(SUMOVehicle& veh, double brakeGap, bool newDestination,
@@ -204,7 +207,7 @@ public:
                                      ComponentValues& maxValues,
                                      StoppingPlaceParamMap_t& addInput,
                                      const int insertStopIndex = 0,
-                                     const bool keepCurrentStop = true);
+                                     const bool keepCurrentStop = true, const bool omitTimeCosts = false);
 
     /** @brief Compute some custom target function components
      *
