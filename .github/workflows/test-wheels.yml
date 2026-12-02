@@ -49,6 +49,9 @@ jobs:
       uses: actions/download-artifact@v8
       with:
         path: python-wheels
+        pattern: >-
+          ${{ startsWith(matrix.os, 'ubuntu') && inputs.wheel_source == 'python-wheels' &&
+              format('cibw-{{pure-wheels,wheels-{0}-{1}}}', matrix.os, matrix.manylinux) || '' }}
         merge-multiple: true
 
     - name: Configuring Python
