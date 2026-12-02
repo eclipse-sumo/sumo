@@ -3936,20 +3936,20 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
             }
 #endif
         }
-        std::set<const MSEdge*> egoFurther;
+        std::vector<const MSEdge*> egoFurther;
         for (MSLane* further : ego->getFurtherLanes()) {
-            egoFurther.insert(&further->getEdge());
+            egoFurther.push_back(&further->getEdge());
         }
         if (ego->getPositionOnLane() < ego->getVehicleType().getLength() && egoFurther.size() == 0
                 && ego->getLane()->getLogicalPredecessorLane() != nullptr) {
             // on insertion
-            egoFurther.insert(&ego->getLane()->getLogicalPredecessorLane()->getEdge());
+            egoFurther.push_back(&ego->getLane()->getLogicalPredecessorLane()->getEdge());
         }
 
         // avoid loops
-        std::set<const MSLane*> visited(myEdge->getLanes().begin(), myEdge->getLanes().end());
+        std::vector<const MSLane*> visited(myEdge->getLanes().begin(), myEdge->getLanes().end());
         if (myEdge->getBidiEdge() != nullptr) {
-            visited.insert(myEdge->getBidiEdge()->getLanes().begin(), myEdge->getBidiEdge()->getLanes().end());
+            visited.insert(visited.end(), myEdge->getBidiEdge()->getLanes().begin(), myEdge->getBidiEdge()->getLanes().end());
         }
         std::vector<MSLane::IncomingLaneInfo> newFound;
         std::vector<MSLane::IncomingLaneInfo> toExamine = myIncomingLanes;
@@ -3968,7 +3968,7 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
                 }
 #endif
                 if (backOffset + (*it).length - next->getLength() < 0
-                        && egoFurther.count(&next->getEdge()) != 0
+                        && std::find(egoFurther.begin(), egoFurther.end(), &next->getEdge()) != egoFurther.end()
                    )  {
                     // check for junction foes that would interfere with lane changing
                     // @note: we are passing the back of ego as its front position so
@@ -4049,7 +4049,7 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
                             } else {
                                 agap = (*it).length - v->getPositionOnLane() + backOffset - v->getVehicleType().getMinGap();
                             }
-                            if (!(*it).viaLink->havePriority() && egoFurther.count(&(*it).lane->getEdge()) == 0
+                            if (!(*it).viaLink->havePriority() && std::find(egoFurther.begin(), egoFurther.end(), &(*it).lane->getEdge()) == egoFurther.end()
                                     && ego->isOnRoad() // during insertion, this can lead to collisions because ego's further lanes are not set (see #3053)
                                     && !ego->getLaneChangeModel().isOpposite()
                                     && v->getSpeed() < SUMO_const_haltingSpeed
@@ -4069,10 +4069,10 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
                 if ((*it).length < searchDist) {
                     const std::vector<MSLane::IncomingLaneInfo>& followers = next->getIncomingLanes();
                     for (std::vector<MSLane::IncomingLaneInfo>::const_iterator j = followers.begin(); j != followers.end(); ++j) {
-                        if (visited.find((*j).lane) == visited.end() && (((*j).viaLink->havePriority() && !(*j).viaLink->isTurnaround())
+                        if (std::find(visited.begin(), visited.end(), (*j).lane) == visited.end() && (((*j).viaLink->havePriority() && !(*j).viaLink->isTurnaround())
                                 || mLinkMode == MinorLinkMode::FOLLOW_ALWAYS
                                 || (mLinkMode == MinorLinkMode::FOLLOW_ONCOMING && (*j).viaLink->getDirection() == LinkDirection::STRAIGHT))) {
-                            visited.insert((*j).lane);
+                            visited.push_back((*j).lane);
                             MSLane::IncomingLaneInfo ili;
                             ili.lane = (*j).lane;
                             ili.length = (*j).length + (*it).length;

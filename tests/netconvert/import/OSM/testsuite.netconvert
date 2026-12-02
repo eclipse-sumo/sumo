@@ -131,9 +131,17 @@ crossings_no_barrier
 
 # read highway=busway
 busway
+busway_lanes
+turning_restrictions_prefix
 bugs
 
 join_separate
 
 join_split_street
 join_distinct_parallel_streets
+
+# directional lane counts (#10315), lanes:both_ways, and lanes:bus*/lanes:psv* (#10406)
+lanes_directional
+
+# reverse oneway (-1) unsuffixed :lanes routing and contraflow exemptions
+oneway_reverse_lanes
