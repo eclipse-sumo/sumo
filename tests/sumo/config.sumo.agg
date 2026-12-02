@@ -21,6 +21,7 @@ stopinfos:^.*$
 vtypeprobe:^.*$
 vehroutes:^.*$
 vehroutes_ignore_arrival:^.*$
+vehroutes_ignore_exit_times:^.*$
 tls_state:^.*$
 tls_switch:^.*
 tls_state_switch:^.*
