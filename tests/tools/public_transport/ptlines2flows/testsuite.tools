@@ -36,3 +36,6 @@ missing_edges
 
 # join opposite lines at the terminal stops
 join
+
+# report long gaps and export numbered stops
+stop_diagnostics
