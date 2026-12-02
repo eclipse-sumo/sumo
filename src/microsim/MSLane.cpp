@@ -37,6 +37,7 @@
 #include <iterator>
 #include <exception>
 #include <climits>
+#include <optional>
 #include <set>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/StdDefs.h>
@@ -3960,10 +3961,16 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
                              ? MAX2(searchDist, next->getMaximumBrakeDist() - backOffset)
                              : MIN2(searchDist, next->getMaximumBrakeDist() - backOffset);
                 MSLeaderInfo first = next->getFirstVehicleInformation(nullptr, 0, false, std::numeric_limits<double>::max(), false);
-                MSLeaderInfo firstFront = next->getFirstVehicleInformation(nullptr, 0, true);
+                std::optional<MSLeaderInfo> firstFront;
+                const auto getFirstFront = [&]() -> const MSLeaderInfo& {
+                    if (!firstFront) {
+                        firstFront.emplace(next->getFirstVehicleInformation(nullptr, 0, true));
+                    }
+                    return *firstFront;
+                };
 #ifdef DEBUG_CONTEXT
                 if (DEBUG_COND2(ego)) {
-                    std::cout << "   next=" << next->getID() << " seen=" << (*it).length << " first=" << first.toString() << " firstFront=" << firstFront.toString() << " backOffset=" << backOffset << "\n";
+                    std::cout << "   next=" << next->getID() << " seen=" << (*it).length << " first=" << first.toString() << " firstFront=" << getFirstFront().toString() << " backOffset=" << backOffset << "\n";
                     gDebugFlag1 = true; // for calling getLeaderInfo
                 }
 #endif
@@ -4004,7 +4011,7 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
 #endif
 
                 for (int i = 0; i < first.numSublanes(); ++i) {
-                    const MSVehicle* v = first[i] == ego ? firstFront[i] : first[i];
+                    const MSVehicle* v = first[i] == ego ? getFirstFront()[i] : first[i];
                     double agap = 0;
 
                     if (v != nullptr && v != ego) {
@@ -4032,7 +4039,7 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
                                     // even if the vehicle is not a real
                                     // follower, it still forms a real
                                     // obstruction in opposite direction driving
-                                    v = firstFront[i];
+                                    v = getFirstFront()[i];
                                     if (v != nullptr && v != ego) {
                                         agap = (*it).length - v->getPositionOnLane() + backOffset - v->getVehicleType().getMinGap();
                                     } else {
