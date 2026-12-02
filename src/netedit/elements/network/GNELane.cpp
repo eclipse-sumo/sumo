@@ -1472,25 +1472,20 @@ GNELane::setLaneColor(const GUIVisualizationSettings& s) const {
             color = c.getScheme().getColor(getColorValue(s, c.getActive()));
         }
     }
-    // special color for conflicted candidate edges
-    if (getParentEdges().front()->isConflictedCandidate()) {
-        // extra check for route frame
-        if (myNet->getViewParent()->getRouteFrame()->getPathCreator()->drawCandidateEdgesWithSpecialColor()) {
-            color = s.candidateColorSettings.conflict;
-        }
-    }
-    // special color for special candidate edges
-    if (getParentEdges().front()->isSpecialCandidate()) {
-        // extra check for route frame
-        if (myNet->getViewParent()->getRouteFrame()->getPathCreator()->drawCandidateEdgesWithSpecialColor()) {
-            color = s.candidateColorSettings.special;
-        }
-    }
-    // special color for candidate edges
-    if (getParentEdges().front()->isPossibleCandidate()) {
-        // extra check for route frame
-        if (myNet->getViewParent()->getRouteFrame()->getPathCreator()->drawCandidateEdgesWithSpecialColor()) {
-            color = s.candidateColorSettings.possible;
+    // special colors from the route creator or the inspector's via picker
+    const auto parentEdge = getParentEdges().front();
+    if (parentEdge->isPossibleCandidate() || parentEdge->isSpecialCandidate() || parentEdge->isConflictedCandidate()) {
+        const auto viaCreator = myNet->getViewParent()->getInspectorFrame()->getViaPathCreator();
+        const bool drawCandidates = viaCreator->isEditingVia() ? viaCreator->drawCandidateEdgesWithSpecialColor() :
+                                    myNet->getViewParent()->getRouteFrame()->getPathCreator()->drawCandidateEdgesWithSpecialColor();
+        if (drawCandidates) {
+            if (parentEdge->isPossibleCandidate()) {
+                color = s.candidateColorSettings.possible;
+            } else if (parentEdge->isSpecialCandidate()) {
+                color = s.candidateColorSettings.special;
+            } else {
+                color = s.candidateColorSettings.conflict;
+            }
         }
     }
     // special color for source candidate edges

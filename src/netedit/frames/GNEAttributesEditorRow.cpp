@@ -169,6 +169,9 @@ GNEAttributesEditorRow::showAttributeRow(GNEAttributesEditorType* attributeTable
         showAttributeFile(attrProperty, attributeEnabled);
     } else if (attribute == GNE_ATTR_PARENT) {
         showAttributeReparent(attributeEnabled);
+    } else if ((attribute == SUMO_ATTR_VIA) && !multipleEditedACs && tagPropertyParent->vehicleEdges()
+               && myAttributeTable->getFrameParent() == myAttributeTable->getFrameParent()->getViewNet()->getViewParent()->getInspectorFrame()) {
+        showAttributeReparent(attributeEnabled, true);
     } else if ((attribute == SUMO_ATTR_TYPE) && tagPropertyParent->hasTypeParent()) {
         showAttributeInspectParent(attrProperty, attributeEnabled);
     } else if (attrProperty->isVClass() && (attribute != SUMO_ATTR_DISALLOW)) {
@@ -450,7 +453,11 @@ GNEAttributesEditorRow::onCmdOpenFileDialog(FXObject*, FXSelector, void*) {
 
 long
 GNEAttributesEditorRow::onCmdReparent(FXObject*, FXSelector, void*) {
-    myAttributeTable->enableReparent();
+    if (myAttrProperty->getAttr() == SUMO_ATTR_VIA) {
+        myAttributeTable->getFrameParent()->getViewNet()->getViewParent()->getInspectorFrame()->startViaSelection();
+    } else {
+        myAttributeTable->enableReparent();
+    }
     return 1;
 }
 
@@ -627,10 +634,10 @@ GNEAttributesEditorRow::showAttributeToggleEnable(const GNEAttributeProperties* 
 
 
 void
-GNEAttributesEditorRow::showAttributeReparent(const bool enabled) {
+GNEAttributesEditorRow::showAttributeReparent(const bool enabled, const bool via) {
     // update attribute button
-    myAttributeButton->setText(TL("Reparent"));
-    myAttributeButton->setHelpText(TL("Change parent of this element"));
+    myAttributeButton->setText(via ? "via" : TL("Reparent"));
+    myAttributeButton->setHelpText(via ? TL("Click to select replacement via edges on the network") : TL("Change parent of this element"));
     myAttributeButton->setTipText(myAttributeButton->getHelpText());
     myAttributeButton->setIcon(nullptr);
     myAttributeButton->setSelector(MID_GNE_ATTRIBUTESEDITORROW_REPARENT);
