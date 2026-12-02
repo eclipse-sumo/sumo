@@ -3,3 +3,6 @@ terminal
 
 # replay trajectories at different recording and simulation time resolutions
 timestamps
+
+# Replay geographic and unshifted FCD coordinates
+coordinates
