@@ -22,6 +22,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <optional>
+#include <tuple>
 #include <utils/common/StringTokenizer.h>
 #include <utils/geom/GeomHelper.h>
 #include <utils/options/OptionsCont.h>
@@ -43,6 +45,20 @@
 #include <microsim/transportables/MSTransportableControl.h>
 #include <microsim/transportables/MSPerson.h>
 #include <microsim/transportables/MSStageTrip.h>
+
+
+namespace {
+using WalkingRouteKey = std::tuple<const MSTransportableRouter*, const MSEdge*, const MSEdge*,
+      double, double, SUMOTime, double, const SUMOVTypeParameter*>;
+
+struct WalkingRouteCache {
+    bool enabled = false;
+    std::optional<WalkingRouteKey> key;
+    std::vector<MSTransportableRouter::TripItem> route;
+};
+
+thread_local WalkingRouteCache walkingRouteCache;
+}
 
 
 // ===========================================================================
@@ -181,6 +197,21 @@ MSStageTrip::getVehicles(MSVehicleControl& vehControl, MSTransportable* transpor
 }
 
 
+MSStageTrip::WalkingDepartureBatch::WalkingDepartureBatch(const bool enabled)
+    : myPreviousEnabled(walkingRouteCache.enabled) {
+    walkingRouteCache.key.reset();
+    walkingRouteCache.route.clear();
+    walkingRouteCache.enabled = enabled;
+}
+
+
+MSStageTrip::WalkingDepartureBatch::~WalkingDepartureBatch() {
+    walkingRouteCache.key.reset();
+    walkingRouteCache.route.clear();
+    walkingRouteCache.enabled = myPreviousEnabled;
+}
+
+
 const std::string
 MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTransportable* const transportable,
                      MSStage* previous, const MSEdge* origin, const MSEdge* destination, std::vector<MSStage*>& stages) {
@@ -211,9 +242,28 @@ MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTrans
         if (MSGlobals::gUseMesoSim && prevStop != nullptr) {
             departPos = (prevStop->getBeginLanePosition() + prevStop->getEndLanePosition()) / 2.;
         }
-        if (router.compute(origin, destination, departPos, prevStop == nullptr ? "" : prevStop->getID(),
+        const double speed = transportable->getMaxSpeed() * myWalkFactor;
+        const SUMOVTypeParameter& type = transportable->getVTypeParameter();
+        const bool cacheable = walkingRouteCache.enabled
+                && previous->getStageType() == MSStageType::WAITING_FOR_DEPART
+                && vehicle == nullptr && myModeSet == 0 && myVTypes.empty()
+                && prevStop == nullptr && myDestinationStop == nullptr && router.getExternalEffort() == nullptr
+                && !transportable->getVehicleType().isVehicleSpecific();
+        const WalkingRouteKey key(&router, origin, destination, departPos, myArrivalPos, time, speed, &type);
+        const bool reuse = cacheable && walkingRouteCache.key == key;
+        const bool found = reuse || router.compute(origin, destination, departPos, prevStop == nullptr ? "" : prevStop->getID(),
                            myArrivalPos, myDestinationStop == nullptr ? "" : myDestinationStop->getID(),
-                           transportable->getMaxSpeed() * myWalkFactor, vehicle, transportable->getVTypeParameter(), myModeSet, time, result)) {
+                           speed, vehicle, type, myModeSet, time, result);
+        if (reuse) {
+            result = walkingRouteCache.route;
+        } else if (walkingRouteCache.enabled) {
+            walkingRouteCache.key.reset();
+            if (cacheable && found) {
+                walkingRouteCache.key = key;
+                walkingRouteCache.route = result;
+            }
+        }
+        if (found) {
             double totalCost = 0;
             for (const MSTransportableRouter::TripItem& item : result) {
                 totalCost += item.cost;
