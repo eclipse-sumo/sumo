@@ -588,6 +588,8 @@ configuration:
 | **--device.fcd-replay.explicit** {{DT_STR_LIST}} | Assign a 'fcd-replay' device to named vehicles |
 | **--device.fcd-replay.deterministic** {{DT_BOOL}} | The 'fcd-replay' devices are set deterministic using a fraction of 1000; *default:* **false** |
 | **--device.fcd-replay.files** {{DT_FILE}} | FCD files to read |
+| **--device.fcd-replay.geo** {{DT_BOOL}} | Read FCD positions as longitude and latitude; *default:* **false** |
+| **--device.fcd-replay.utm** {{DT_BOOL}} | Read FCD vehicle positions as unshifted network coordinates; *default:* **false** |
 | **--device.fcd-replay.consistency** {{DT_STR_LIST}} | Values to use when replaying ('all' or any combination of 'x', 'y', 'edge', 'lane', 'speed', 'position', 'angle', 'type'); *default:* **all** |
 
 ### Traci Server

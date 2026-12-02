@@ -574,6 +574,8 @@
             <xsd:element name="device.fcd-replay.explicit" type="strArrayOptionType" minOccurs="0"/>
             <xsd:element name="device.fcd-replay.deterministic" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="device.fcd-replay.files" type="fileOptionType" minOccurs="0"/>
+            <xsd:element name="device.fcd-replay.geo" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="device.fcd-replay.utm" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="device.fcd-replay.consistency" type="strArrayOptionType" minOccurs="0"/>
         </xsd:all>
     </xsd:complexType>
