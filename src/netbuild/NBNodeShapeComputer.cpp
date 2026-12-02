@@ -30,7 +30,7 @@
 #include <utils/common/MsgHandler.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/ToString.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include "NBNode.h"
 #include "NBAlgorithms.h"
 #include "NBNodeShapeComputer.h"
