@@ -110,9 +110,9 @@ ParkingArea::getParameter(const std::string& stopID, const std::string& param) {
         return toString(pa->getCapacity());
     } else if (param == "occupancy") {
         return toString(pa->getOccupancy());
-    } else if (param == "reservations" || param == "reservationCount") {
+    } else if (param == "reservationCount") {
         return toString(pa->getRemoteReservedVehicles().size());
-    } else if (param == "reservationIDs" || param == "reservedVehicles") {
+    } else if (param == "reservationIDs") {
         std::vector<std::string> ids;
         for (const SUMOVehicle* veh : pa->getRemoteReservedVehicles()) {
             ids.push_back(veh->getID());

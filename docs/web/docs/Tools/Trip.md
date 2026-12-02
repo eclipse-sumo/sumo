@@ -52,6 +52,8 @@ By default, all edges without successors or without predecessors are considered 
 If the value *10* is given, edges that such edges will be 10 times more likely to be chosen as start- or endpoint of a trip.
 The special value **--fringe-factor max** may be used to force all traffic to enter and exit at the fringe.
 
+Use **--fringe-probability 0.7** to assign 70% of each independent departure or arrival draw to the network fringe. The tool applies this share after computing the edge weights. Each group assigned a positive probability needs at least one edge with positive weight. Trip validation and distance restrictions may change the fringe share in the output.
+
 Further options relating to the fringe:
 
  - **--fringe-speed-exponent** {{DT_FLOAT}}: can be used to further differentiate fringe edges according to the speed limit.
