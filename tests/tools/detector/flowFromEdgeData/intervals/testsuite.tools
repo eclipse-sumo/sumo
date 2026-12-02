@@ -6,3 +6,6 @@
 
 # aggregate hourly
 1st_h
+
+# preserve the time of each prorated edgeData count
+flow_output_split
