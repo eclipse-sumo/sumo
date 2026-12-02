@@ -52,12 +52,29 @@ By default, all edges without successors or without predecessors are considered 
 If the value *10* is given, edges that such edges will be 10 times more likely to be chosen as start- or endpoint of a trip.
 The special value **--fringe-factor max** may be used to force all traffic to enter and exit at the fringe.
 
+Use **--fringe-probability 0.7** to assign 70% of each independent departure or arrival draw to the network fringe. The tool applies this share after computing the edge weights. Each group assigned a positive probability needs at least one edge with positive weight. Trip validation and distance restrictions may change the fringe share in the output.
+
 Further options relating to the fringe:
 
  - **--fringe-speed-exponent** {{DT_FLOAT}}: can be used to further differentiate fringe edges according to the speed limit.
  - **--fringe-threshold** {{DT_FLOAT}}: Only edges with speed above {{DT_FLOAT}} are considered as fringe
  - **--allow-fringe**: Allow departure on edges that have no successor and arriving on edges that have no predecessor (i.e. if the scenario has a single long edge).
  - **--fringe-junctions**: Classify edges as fringe only if the their from-junction (for departures) or to-junction (for arrivals) has set a value for attribute `fringe` ("inner" our "outer").
+
+### Edge-type probabilities
+
+Use **--edge-type-probability-file** to set the probability of drawing departure and arrival edges by routing type. The file contains one `TYPE PROBABILITY` pair per line. Blank lines and lines starting with `#` are allowed. Each type can appear once. The values must be between 0 and 1 and sum to at most 1. Edges use their `routingType` if set, or their `type` otherwise.
+
+For example, the following file assigns 35% of each independent draw to primary roads, 25% to residential roads, and the remaining 40% to unlisted types.
+
+```text
+highway.primary 0.35
+highway.residential 0.25
+```
+
+The tool sets these shares after computing or loading the edge weights. Each group assigned a positive share needs at least one eligible edge with positive weight. Relative weights within each type and among unlisted edges determine which edge is drawn. **--edge-type-file** still applies relative factors when computing the base weights. These probability targets apply to departures and arrivals. Intermediate waypoints retain their base weights.
+
+You can also set **--fringe-probability**. Types with eligible edges both on and off the fringe can shift probability between those two groups. The tool transfers the same fraction of the available probability in each mixed type to meet the fringe target. It preserves the requested type shares and the relative weights within each resulting group. The tool reports an error if types available only on or off the fringe make the requested combination impossible. Trip validation and distance restrictions can change these shares in the output.
 
 ### Further options
 

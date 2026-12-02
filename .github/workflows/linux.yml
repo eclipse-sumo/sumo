@@ -2,15 +2,17 @@ name: linux
 
 on:
   push:            # run on push events
-    paths-ignore:  # but ignore everything in the docs subfolder
+    paths-ignore:  # but ignore documentation and markdown files
       - 'docs/**'
+      - '**/*.md'
     branches:
       - '**'
     tags:
       - '*'
   pull_request:    # run on pull requests
-    paths-ignore:  # but ignore everything in the docs subfolder
+    paths-ignore:  # but ignore documentation and markdown files
       - 'docs/**'
+      - '**/*.md'
   workflow_dispatch:
   schedule:
     - cron:  '5 0 * * *'
@@ -76,6 +78,7 @@ jobs:
         if [[ "${{ matrix.build_type }}" == "minimal" ]]; then cmake -DFOX_CONFIG= -DPROJ_LIBRARY= -DCHECK_OPTIONAL_LIBS=OFF -DFMI=OFF ..; fi
 
     - name: Building Traas
+      if: matrix.os == 'ubuntu-latest' && matrix.build_type == 'full' && matrix.compiler == 'gcc'
       run: |
         cd sumo/cmake-build
         make traas
@@ -174,7 +177,7 @@ jobs:
         source testenv/bin/activate
         nproc; lscpu | grep -E 'Model name|MHz|Thread|Hypervisor'; uptime
         if [[ "${{ matrix.shard }}" == "extra" ]]; then
-          sumo/tests/runTests.sh -b ci -a sumo.meso.ci,sumo.extra.ci
+          sumo/tests/runTests.sh -b ci -a sumo.meso.ci,sumo.extra.ci,duarouter.astar.ci,duarouter.cch.ci,sumo.cch.ci
           sumo/tests/runTests.sh -b ci -a netconvert.gdal.ci,polyconvert.gdal.ci
           exit 0
         fi

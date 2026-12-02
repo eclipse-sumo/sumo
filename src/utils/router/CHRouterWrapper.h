@@ -27,6 +27,7 @@
 #include <vector>
 #include <set>
 #include <tuple>
+#include <memory>
 #include <limits>
 #include <algorithm>
 #include <iterator>
@@ -36,6 +37,7 @@
 #include <utils/router/SUMOAbstractRouter.h>
 #include <utils/common/SUMOVehicleClass.h>
 #include "CHRouter.h"
+#include "DijkstraRouter.h"
 
 #ifdef HAVE_FOX
 #include <utils/foxtools/MFXWorkerThread.h>
@@ -66,7 +68,7 @@ public:
      */
     CHRouterWrapper(const std::vector<E*>& edges, const bool ignoreErrors, typename SUMOAbstractRouter<E, V>::Operation operation,
                     const SUMOTime begin, const SUMOTime end, const SUMOTime weightPeriod, bool havePermissions, const int numThreads,
-                    const bool haveRestrictions = false, const bool ignoreVClass = false) :
+                    const bool haveRestrictions = false, const bool ignoreVClass = false, const bool separateSpeedFactors = false) :
         SUMOAbstractRouter<E, V>("CHRouterWrapper", ignoreErrors, operation, nullptr, havePermissions, haveRestrictions),
         myEdges(edges),
         myIgnoreErrors(ignoreErrors),
@@ -74,7 +76,7 @@ public:
         myEnd(end),
         myWeightPeriod(weightPeriod),
         myMaxNumInstances(numThreads),
-        myIgnoreVClass(ignoreVClass) {
+        myIgnoreVClass(ignoreVClass), mySeparateSpeedFactors(separateSpeedFactors) {
     }
 
     ~CHRouterWrapper() {
@@ -83,20 +85,19 @@ public:
         }
     }
 
-    virtual void prohibit(const std::map<const E*, RouterProhibition>& toProhibit) {
+    virtual void prohibit(const std::map<const E*, RouterProhibition>& toProhibit) override {
         if (toProhibit.size() > 0) {
             WRITE_WARNINGF(TL("Routing algorithm CHWrapper does not support dynamic closing of edges%"), "");
         }
     }
 
-    virtual bool supportsProhibitions() const {
-        WRITE_WARNINGF(TL("Routing algorithm CHWrapper does not support dynamic closing of edges and lanes%"), "");
+    bool supportsProhibitions() const override {
         return false;
     }
 
-    virtual SUMOAbstractRouter<E, V>* clone() {
+    virtual SUMOAbstractRouter<E, V>* clone() override {
         CHRouterWrapper<E, V>* clone = new CHRouterWrapper<E, V>(myEdges, myIgnoreErrors, this->myOperation, myBegin, myEnd, myWeightPeriod,
-                this->myHavePermissions, myMaxNumInstances, this->myHaveRestrictions, myIgnoreVClass);
+                this->myHavePermissions, myMaxNumInstances, this->myHaveRestrictions, myIgnoreVClass, mySeparateSpeedFactors);
         for (const auto& item : myRouters) {
             clone->myRouters[item.first] = static_cast<CHRouterType*>(item.second->clone());
         }
@@ -104,26 +105,41 @@ public:
     }
 
 
-    void setMsgHandler(MsgHandler* const errorMsgHandler) {
+    void setMsgHandler(MsgHandler* const errorMsgHandler) override {
         this->myErrorMsgHandler = errorMsgHandler;
         for (auto item : myRouters) {
             item.second->setMsgHandler(errorMsgHandler);
+        }
+        if (myFallback != nullptr) {
+            myFallback->setMsgHandler(errorMsgHandler);
         }
     }
 
 
     bool compute(const E* from, const E* to, const V* const vehicle,
-                 SUMOTime msTime, std::vector<const E*>& into, bool silent = false) {
+                 SUMOTime msTime, std::vector<const E*>& into, bool silent = false) override {
         const SUMOVehicleClass vClass = myIgnoreVClass || vehicle == nullptr ? SVC_IGNORING : vehicle->getVClass();
         const double maxSpeed = vehicle == nullptr ? std::numeric_limits<double>::max() : vehicle->getMaxSpeed();
-        const double speedFactor = vehicle == nullptr ? 1.0 : vehicle->getChosenSpeedFactor();
+        const double speedFactor = mySeparateSpeedFactors && vehicle != nullptr ? vehicle->getChosenSpeedFactor() : 1.0;
         const RouterKey key(vClass, maxSpeed, speedFactor);
-        if (myRouters.count(key) == 0) {
-            // create new router for the given permissions, maximum speed and speed factor
-            myRouters[key] = new CHRouterType(myEdges, myIgnoreErrors, this->myOperation, vClass, myWeightPeriod, false, this->myHaveRestrictions);
-            myRouters[key]->setMsgHandler(this->myErrorMsgHandler);
+        const auto existing = myRouters.find(key);
+        if (existing != myRouters.end()) {
+            return existing->second->compute(from, to, vehicle, msTime, into, silent);
         }
-        return myRouters[key]->compute(from, to, vehicle, msTime, into, silent);
+        // An individual speed factor may belong to a single vehicle. Avoid building a full hierarchy for it.
+        if (mySeparateSpeedFactors && (myRouters.size() >= MAX_SPEED_HIERARCHIES
+                || (vehicle != nullptr && vehicle->getParameter().wasSet(VEHPARS_SPEEDFACTOR_SET)))) {
+            if (myFallback == nullptr) {
+                myFallback = std::make_unique<DijkstraRouter<E, V>>(myEdges, myIgnoreErrors, this->myOperation,
+                             nullptr, false, nullptr, this->myHavePermissions, this->myHaveRestrictions);
+                myFallback->setMsgHandler(this->myErrorMsgHandler);
+            }
+            return myFallback->compute(from, to, vehicle, msTime, into, silent);
+        }
+        CHRouterType*& router = myRouters[key];
+        router = new CHRouterType(myEdges, myIgnoreErrors, this->myOperation, vClass, myWeightPeriod, false, this->myHaveRestrictions);
+        router->setMsgHandler(this->myErrorMsgHandler);
+        return router->compute(from, to, vehicle, msTime, into, silent);
     }
 
 
@@ -134,7 +150,11 @@ private:
     typedef std::tuple<const SUMOVehicleClass, const double, const double> RouterKey;
     typedef std::map<RouterKey, CHRouterType*> RouterMap;
 
+    /// @brief Maximum hierarchy count per duarouter instance with speed-specific routing.
+    static constexpr size_t MAX_SPEED_HIERARCHIES = 8;
+
     RouterMap myRouters;
+    std::unique_ptr<DijkstraRouter<E, V>> myFallback;
 
     /// @brief all edges with numerical ids
     const std::vector<E*>& myEdges;
@@ -146,4 +166,5 @@ private:
     const SUMOTime myWeightPeriod;
     const int myMaxNumInstances;
     const bool myIgnoreVClass;
+    const bool mySeparateSpeedFactors;
 };

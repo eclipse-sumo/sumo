@@ -1,15 +1,19 @@
 #!/usr/bin/env python
 # Eclipse SUMO, Simulation of Urban MObility; see https://eclipse.dev/sumo
-# Copyright (C) 2026 German Aerospace Center (DLR) and others.
+# Copyright (C) 2010-2026 German Aerospace Center (DLR) and others.
 # This program and the accompanying materials are made available under the
 # terms of the Eclipse Public License 2.0 which is available at
 # https://www.eclipse.org/legal/epl-2.0/
 # This Source Code may also be made available under the following Secondary
 # Licenses when the conditions for such availability set forth in the Eclipse
-# Public License, v. 2.0 are satisfied: GNU General Public License, version 2
+# Public License 2.0 are satisfied: GNU General Public License, version 2
 # or later which is available at
 # https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 # SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+
+# @file    osmMapReview.py
+# @author  Mark Colley
+# @date    2026-11-26
 
 """Prepare a local OpenStreetMap review report from a SUMO diagnostic."""
 
@@ -200,7 +204,8 @@ def report(options):
     origins, locations, unresolved = from_network(net, selected)
     found = read_osm(options.osm_file, origins)
     pin = review_location(options, net, list(dict.fromkeys(locations)), found)
-    lines = ["# OpenStreetMap review", "", "Review category is **%s**." % options.category, "", CATEGORIES[options.category]]
+    lines = ["# OpenStreetMap review", "", "Review category is **%s**." % options.category,
+             "", CATEGORIES[options.category]]
     if entry:
         lines.extend(["", "## SUMO diagnostic (log line %s)" % entry[0], "", text_block(entry[1])])
     selected_net = ["%s %s" % (kind, identifier) for kind in ("edge", "lane", "junction")
@@ -225,7 +230,7 @@ def report(options):
         lines.extend(["", "Unresolved identifiers", "",
                       text_block("\n".join("%s %s" % item for item in dict.fromkeys(unresolved)))])
     lines.extend(["", "## Observation", "",
-                  text_block(options.observation) if options.observation else "Record the mapped fact that needs review.",
+                  text_block(options.observation) if options.observation else "Record the mapped fact that needs review.",  # noqa
                   "", "## Independent evidence", "",
                   text_block(options.evidence) if options.evidence else "Record what you verified and how.",
                   "", "## Review on OpenStreetMap", ""])
@@ -244,18 +249,22 @@ def report(options):
 
 def main():
     parser = sumolib.options.ArgumentParser(description=__doc__)
-    parser.add_argument("--osm-file", type=Path, action="append", required=True, help="Local OSM XML extract (repeatable)")
+    parser.add_argument("--osm-file", type=Path, action="append", required=True,
+                        help="Local OSM XML extract (repeatable)")
     parser.add_argument("--net-file", type=Path, help="Local SUMO network imported from the extract")
     parser.add_argument("--log-file", type=Path, help="Local SUMO or netconvert log")
     parser.add_argument("--log-line", type=int, help="One-based diagnostic line when several errors are present")
     for kind in ("edge", "lane", "junction", "way", "node"):
-        parser.add_argument("--" + kind, action="append", default=[], help="Include a %s identifier (repeatable)" % kind)
-    parser.add_argument("--category", choices=CATEGORIES, default="unclassified", help="Reviewer's preliminary classification")
+        parser.add_argument("--" + kind, action="append", default=[],
+                            help="Include a %s identifier (repeatable)" % kind)
+    parser.add_argument("--category", choices=CATEGORIES, default="unclassified",
+                        help="Reviewer's preliminary classification")
     parser.add_argument("--latitude", type=float, help="Latitude for the review pin")
     parser.add_argument("--longitude", type=float, help="Longitude for the review pin")
     parser.add_argument("--observation", help="Your description of the map detail to verify (optional)")
     parser.add_argument("--evidence", help="What you verified and the source you used (optional)")
-    parser.add_argument("-o", "--output-file", type=Path, required=True, help="Write the local Markdown report to this file")
+    parser.add_argument("-o", "--output-file", type=Path, required=True,
+                        help="Write the local Markdown report to this file")
     options = parser.parse_args()
     if (options.latitude is None) != (options.longitude is None) or (
             options.latitude is not None and not valid_location(options.latitude, options.longitude)):

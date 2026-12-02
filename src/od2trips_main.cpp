@@ -37,7 +37,7 @@
 #include <utils/options/OptionsIO.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/UtilExceptions.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/common/RandHelper.h>
 #include <utils/common/ToString.h>
 #include <utils/xml/XMLSubSys.h>
@@ -51,7 +51,7 @@
 #include <utils/common/FileHelpers.h>
 #include <utils/vehicle/SUMOVehicleParameter.h>
 #include <utils/importio/LineReader.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 
 
 // ===========================================================================
@@ -185,7 +185,7 @@ fillOptions() {
     oc.addDescription("arrivalspeed", "Defaults", TL("Assigns a default arrival speed"));
 
     // add rand options
-    RandHelper::insertRandOptions(oc);
+    SystemFrame::insertRandOptions(oc);
 }
 
 bool
@@ -266,11 +266,11 @@ main(int argc, char** argv) {
             return 0;
         }
         XMLSubSys::setValidation(oc.getString("xml-validation"), "never", "never");
-        MsgHandler::initOutputOptions();
+        SystemFrame::initOutputOptions();
         if (!checkOptions()) {
             throw ProcessError();
         }
-        RandHelper::initRandGlobal();
+        SystemFrame::initRandGlobal();
         // load the districts
         // check whether the user gave a net filename
         if (!oc.isSet("taz-files")) {
@@ -300,9 +300,9 @@ main(int argc, char** argv) {
         // write
         bool haveOutput = false;
         const SUMOTime end = oc.isDefault("end") ? SUMOTime_MAX : string2time(oc.getString("end"));
-        if (OutputDevice::createDeviceByOption("output-file", "routes", "routes_file.xsd")) {
+        if (OptionsCont::createDeviceByOption("output-file", "routes", "routes_file.xsd")) {
             matrix.write(string2time(oc.getString("begin")), end,
-                         OutputDevice::getDeviceByOption("output-file"),
+                         OptionsCont::getDeviceByOption("output-file"),
                          oc.getBool("spread.uniform"), oc.getBool("different-source-sink"),
                          oc.getBool("ignore-vehicle-type"),
                          oc.getString("prefix"), !oc.getBool("no-step-log"),
@@ -310,9 +310,9 @@ main(int argc, char** argv) {
                          oc.getBool("persontrips"), modes);
             haveOutput = true;
         }
-        if (OutputDevice::createDeviceByOption("flow-output", "routes", "routes_file.xsd")) {
+        if (OptionsCont::createDeviceByOption("flow-output", "routes", "routes_file.xsd")) {
             matrix.writeFlows(string2time(oc.getString("begin")), end,
-                              OutputDevice::getDeviceByOption("flow-output"),
+                              OptionsCont::getDeviceByOption("flow-output"),
                               oc.getBool("ignore-vehicle-type"), oc.getString("prefix"),
                               oc.getBool("flow-output.probability"),
                               oc.getBool("flow-output.poisson"),
