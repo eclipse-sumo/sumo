@@ -1,5 +1,39 @@
-<net>
-    <junction id="j0" x="100.0" y="100.0"/>
-    <junction id="j1" x="200.0" y="100.0"/>
-    <junction id="j2" x="100.0" y="200.0"/>
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02T10:08:15.341961+00:00 by Eclipse SUMO netconvert v1.28.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="anchors.nod.xml"/>
+        <edge-files value="anchors.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <offset.disable-normalization value="true"/>
+        <offset.x value="100"/>
+        <offset.y value="100"/>
+    </processing>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="100.00,100.00" convBoundary="100.00,100.00,200.00,200.00" origBoundary="0.00,0.00,100.00,100.00" projParameter="!"/>
+
+    <edge id="east" from="j0" to="j1" priority="-1">
+        <lane id="east_0" index="0" speed="13.89" length="95.30" shape="104.70,98.40 200.00,98.40"/>
+    </edge>
+    <edge id="north" from="j0" to="j2" priority="-1">
+        <lane id="north_0" index="0" speed="13.89" length="98.50" shape="101.60,101.50 101.60,200.00"/>
+    </edge>
+
+    <junction id="j0" type="dead_end" x="100.00" y="100.00" incLanes="" intLanes="" shape="100.00,101.50 103.20,101.50 103.37,100.67 103.57,100.38 103.87,100.17 104.24,100.04 104.70,100.00 104.70,96.80 102.09,97.32 101.17,97.98 100.52,98.89 100.13,100.06"/>
+    <junction id="j1" type="dead_end" x="200.00" y="100.00" incLanes="east_0" intLanes="" shape="200.00,96.80 200.00,100.00"/>
+    <junction id="j2" type="dead_end" x="100.00" y="200.00" incLanes="north_0" intLanes="" shape="103.20,200.00 100.00,200.00"/>
+
 </net>
