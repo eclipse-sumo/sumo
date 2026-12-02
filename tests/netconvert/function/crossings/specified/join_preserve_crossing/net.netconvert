@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-02T12:33:29.010502+00:00 by Eclipse SUMO netconvert v1.28.0-0000000000
+<!-- generated on 2026-12-02T12:33:27.399250+00:00 by Eclipse SUMO netconvert v1.28.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -43,8 +43,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <location netOffset="0.00,0.00" convBoundary="-80.00,-75.00,115.00,75.00" origBoundary="-80.00,-75.00,115.00,75.00" projParameter="!"/>
 
+    <edge id=":e_w0" function="walkingarea">
+        <lane id=":e_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="115.00,3.20 115.00,5.20 115.00,-5.20 115.00,-3.20"/>
+    </edge>
     <edge id=":joined_0" function="internal">
-        <lane id=":joined_0_0" index="0" disallow="pedestrian" speed="6.51" length="9.03" shape="-1.60,7.20 -1.95,4.75 -3.00,3.00 -4.75,1.95 -7.20,1.60"/>
+        <lane id=":joined_0_0" index="0" disallow="pedestrian" speed="6.51" length="5.05" shape="-1.60,7.20 -1.95,4.75 -3.00,3.00 -3.45,2.73"/>
     </edge>
     <edge id=":joined_1" function="internal">
         <lane id=":joined_1_0" index="0" disallow="pedestrian" speed="13.89" length="39.34" shape="-1.60,7.20 3.87,2.14 15.90,0.00 27.93,-2.14 33.40,-7.20"/>
@@ -53,7 +56,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":joined_2_0" index="0" disallow="pedestrian" speed="13.89" length="5.89" shape="-1.60,7.20 3.78,4.81"/>
     </edge>
     <edge id=":joined_12" function="internal">
-        <lane id=":joined_12_0" index="0" disallow="pedestrian" speed="13.89" length="39.00" shape="3.78,4.81 3.99,4.72 16.97,1.82 31.61,-0.59 42.20,-1.60"/>
+        <lane id=":joined_12_0" index="0" disallow="pedestrian" speed="6.51" length="3.99" shape="-3.45,2.73 -4.75,1.95 -7.20,1.60"/>
+    </edge>
+    <edge id=":joined_13" function="internal">
+        <lane id=":joined_13_0" index="0" disallow="pedestrian" speed="13.89" length="39.00" shape="3.78,4.81 3.99,4.72 16.97,1.82 31.61,-0.59 42.20,-1.60"/>
     </edge>
     <edge id=":joined_3" function="internal">
         <lane id=":joined_3_0" index="0" disallow="pedestrian" speed="13.42" length="41.84" shape="42.20,1.60 24.44,1.95 11.75,3.00 4.14,4.75 1.60,7.20"/>
@@ -73,8 +79,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <edge id=":joined_8" function="internal">
         <lane id=":joined_8_0" index="0" disallow="pedestrian" speed="13.89" length="5.89" shape="36.60,-7.20 31.22,-4.81"/>
     </edge>
-    <edge id=":joined_13" function="internal">
-        <lane id=":joined_13_0" index="0" disallow="pedestrian" speed="13.89" length="39.00" shape="31.22,-4.81 31.01,-4.72 18.03,-1.82 3.39,0.59 -7.20,1.60"/>
+    <edge id=":joined_14" function="internal">
+        <lane id=":joined_14_0" index="0" disallow="pedestrian" speed="13.89" length="39.00" shape="31.22,-4.81 31.01,-4.72 18.03,-1.82 3.39,0.59 -7.20,1.60"/>
     </edge>
     <edge id=":joined_9" function="internal">
         <lane id=":joined_9_0" index="0" disallow="pedestrian" speed="13.42" length="41.84" shape="-7.20,-1.60 10.56,-1.95 23.25,-3.00 30.86,-4.75 33.40,-7.20"/>
@@ -84,6 +90,32 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
     <edge id=":joined_11" function="internal">
         <lane id=":joined_11_0" index="0" disallow="pedestrian" speed="8.00" length="14.19" shape="-7.20,-1.60 -3.35,-1.05 -0.60,0.60 1.05,3.35 1.60,7.20"/>
+    </edge>
+    <edge id=":joined_c0" function="crossing" crossingEdges="westOut westIn">
+        <lane id=":joined_c0_0" index="0" allow="pedestrian" speed="2.78" length="6.40" width="3.75" customShape="1" shape="-5.33,3.20 -5.33,-3.20" outlineShape="-7.21,3.20 -7.21,-3.20 -7.20,-3.30 -7.20,-3.20 -3.46,-3.23 -3.46,5.55 -3.64,4.98 -4.20,4.20 -4.98,3.64 -5.98,3.31">
+            <param key="source" value="loaded"/>
+        </lane>
+    </edge>
+    <edge id=":joined_w0" function="walkingarea">
+        <lane id=":joined_w0_0" index="0" allow="pedestrian" speed="2.78" length="3.51" width="3.75" shape="-7.20,3.20 -7.20,5.20 -5.20,7.20 -3.20,7.20 -3.31,5.98 -3.64,4.98 -4.20,4.20 -4.98,3.64 -5.98,3.31"/>
+    </edge>
+    <edge id=":joined_w1" function="walkingarea">
+        <lane id=":joined_w1_0" index="0" allow="pedestrian" speed="2.78" length="38.12" width="2.00" shape="3.20,7.20 5.20,7.20 42.20,5.20 42.20,3.20 30.28,3.31 20.53,3.64 12.95,4.20 7.53,4.98 4.28,5.98"/>
+    </edge>
+    <edge id=":joined_w2" function="walkingarea">
+        <lane id=":joined_w2_0" index="0" allow="pedestrian" speed="2.78" length="4.24" width="2.00" shape="42.20,-3.20 42.20,-5.20 40.20,-7.20 38.20,-7.20 38.31,-5.98 38.64,-4.98 39.20,-4.20 39.98,-3.64 40.98,-3.31"/>
+    </edge>
+    <edge id=":joined_w3" function="walkingarea">
+        <lane id=":joined_w3_0" index="0" allow="pedestrian" speed="2.78" length="25.53" width="3.75" shape="31.80,-7.20 29.80,-7.20 -7.20,-5.20 -7.20,-3.20 4.72,-3.31 14.47,-3.64 22.05,-4.20 27.47,-4.98 30.72,-5.98"/>
+    </edge>
+    <edge id=":n_w0" function="walkingarea">
+        <lane id=":n_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="-3.20,75.00 -5.20,75.00 5.20,75.00 3.20,75.00"/>
+    </edge>
+    <edge id=":s_w0" function="walkingarea">
+        <lane id=":s_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="38.20,-75.00 40.20,-75.00 29.80,-75.00 31.80,-75.00"/>
+    </edge>
+    <edge id=":w_w0" function="walkingarea">
+        <lane id=":w_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="-80.00,-3.20 -80.00,-5.20 -80.00,5.20 -80.00,3.20"/>
     </edge>
 
     <edge id="eastIn" from="e" to="joined" priority="-1" shape="115.00,0.00 35.00,0.00">
@@ -120,31 +152,33 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
 
     <junction id="e" type="dead_end" x="115.00" y="0.00" incLanes="eastOut_0 eastOut_1" intLanes="" shape="115.00,0.00 115.00,-5.20 115.00,0.00"/>
-    <junction id="joined" type="priority" x="17.50" y="0.00" incLanes="northIn_0 northIn_1 eastIn_0 eastIn_1 southIn_0 southIn_1 westIn_0 westIn_1" intLanes=":joined_0_0 :joined_1_0 :joined_12_0 :joined_3_0 :joined_4_0 :joined_5_0 :joined_6_0 :joined_7_0 :joined_13_0 :joined_9_0 :joined_10_0 :joined_11_0" shape="-5.20,7.20 5.20,7.20 9.31,6.09 14.45,5.70 21.64,5.42 30.89,5.26 42.20,5.20 42.20,-5.20 41.09,-5.42 40.70,-5.70 40.42,-6.09 40.26,-6.59 40.20,-7.20 29.80,-7.20 25.69,-6.09 20.55,-5.70 13.36,-5.42 4.11,-5.26 -7.20,-5.20 -7.20,5.20 -6.09,5.42 -5.70,5.70 -5.42,6.09 -5.26,6.59">
-        <request index="0"  response="000000000000" foes="000100010000" cont="0"/>
-        <request index="1"  response="000000000000" foes="111100110000" cont="0"/>
-        <request index="2"  response="000011000000" foes="110011110000" cont="1"/>
-        <request index="3"  response="000010000000" foes="100010000000" cont="0"/>
-        <request index="4"  response="000110000111" foes="100110000111" cont="0"/>
-        <request index="5"  response="011110000110" foes="011110000110" cont="0"/>
-        <request index="6"  response="000000000000" foes="010000000100" cont="0"/>
-        <request index="7"  response="000000000000" foes="110000111100" cont="0"/>
-        <request index="8"  response="000000000011" foes="110000110011" cont="1"/>
-        <request index="9"  response="000000000010" foes="000000100010" cont="0"/>
-        <request index="10" response="000111000110" foes="000111100110" cont="0"/>
-        <request index="11" response="000110011110" foes="000110011110" cont="0"/>
+    <junction id="joined" type="priority" x="17.50" y="0.00" incLanes="northIn_0 northIn_1 eastIn_0 eastIn_1 southIn_0 southIn_1 westIn_0 westIn_1 :joined_w0_0" intLanes=":joined_12_0 :joined_1_0 :joined_13_0 :joined_3_0 :joined_4_0 :joined_5_0 :joined_6_0 :joined_7_0 :joined_14_0 :joined_9_0 :joined_10_0 :joined_11_0 :joined_c0_0" shape="-5.20,7.20 5.20,7.20 9.31,6.09 14.45,5.70 21.64,5.42 30.89,5.26 42.20,5.20 42.20,-5.20 41.09,-5.42 40.70,-5.70 40.42,-6.09 40.26,-6.59 40.20,-7.20 29.80,-7.20 25.69,-6.09 20.55,-5.70 13.36,-5.42 4.11,-5.26 -7.20,-5.20 -7.20,5.20 -6.09,5.42 -5.70,5.70 -5.42,6.09 -5.26,6.59">
+        <request index="0"  response="1000000000000" foes="1000100010000" cont="1"/>
+        <request index="1"  response="0000000000000" foes="0111100110000" cont="0"/>
+        <request index="2"  response="0000011000000" foes="0110011110000" cont="1"/>
+        <request index="3"  response="0000010000000" foes="0100010000000" cont="0"/>
+        <request index="4"  response="1000110000111" foes="1100110000111" cont="0"/>
+        <request index="5"  response="0011110000110" foes="0011110000110" cont="0"/>
+        <request index="6"  response="0000000000000" foes="0010000000100" cont="0"/>
+        <request index="7"  response="0000000000000" foes="0110000111100" cont="0"/>
+        <request index="8"  response="1000000000011" foes="1110000110011" cont="1"/>
+        <request index="9"  response="1000000000010" foes="1000000100010" cont="0"/>
+        <request index="10" response="1000111000110" foes="1000111100110" cont="0"/>
+        <request index="11" response="1000110011110" foes="1000110011110" cont="0"/>
+        <request index="12" response="0000000000000" foes="0111100010001" cont="0"/>
     </junction>
     <junction id="n" type="dead_end" x="0.00" y="75.00" incLanes="northOut_0 northOut_1" intLanes="" shape="0.00,75.00 5.20,75.00 0.00,75.00"/>
     <junction id="s" type="dead_end" x="35.00" y="-75.00" incLanes="southOut_0 southOut_1" intLanes="" shape="35.00,-75.00 29.80,-75.00 35.00,-75.00"/>
     <junction id="w" type="dead_end" x="-80.00" y="0.00" incLanes="westOut_0 westOut_1" intLanes="" shape="-80.00,0.00 -80.00,5.20 -80.00,0.00"/>
 
-    <junction id=":joined_12_0" type="internal" x="3.78" y="4.81" incLanes=":joined_2_0 southIn_1" intLanes=":joined_4_0 :joined_5_0 :joined_6_0 :joined_7_0 :joined_10_0 :joined_11_0"/>
-    <junction id=":joined_13_0" type="internal" x="31.22" y="-4.81" incLanes=":joined_8_0 northIn_1" intLanes=":joined_0_0 :joined_1_0 :joined_4_0 :joined_5_0 :joined_10_0 :joined_11_0"/>
+    <junction id=":joined_12_0" type="internal" x="-3.45" y="2.73" incLanes=":joined_0_0" intLanes=":joined_4_0 :joined_8_0 :joined_c0_0"/>
+    <junction id=":joined_13_0" type="internal" x="3.78" y="4.81" incLanes=":joined_2_0 southIn_1" intLanes=":joined_4_0 :joined_5_0 :joined_6_0 :joined_7_0 :joined_10_0 :joined_11_0"/>
+    <junction id=":joined_14_0" type="internal" x="31.22" y="-4.81" incLanes=":joined_8_0 northIn_1" intLanes=":joined_0_0 :joined_1_0 :joined_4_0 :joined_5_0 :joined_10_0 :joined_11_0 :joined_c0_0"/>
 
     <connection from="eastIn" to="northOut" fromLane="1" toLane="1" via=":joined_3_0" dir="r" state="m"/>
     <connection from="eastIn" to="westOut" fromLane="1" toLane="1" via=":joined_4_0" dir="s" state="m"/>
     <connection from="eastIn" to="southOut" fromLane="1" toLane="1" via=":joined_5_0" dir="l" state="m"/>
-    <connection from="northIn" to="westOut" fromLane="1" toLane="1" via=":joined_0_0" dir="r" state="M"/>
+    <connection from="northIn" to="westOut" fromLane="1" toLane="1" via=":joined_0_0" dir="r" state="m"/>
     <connection from="northIn" to="southOut" fromLane="1" toLane="1" via=":joined_1_0" dir="s" state="M"/>
     <connection from="northIn" to="eastOut" fromLane="1" toLane="1" via=":joined_2_0" dir="l" state="m"/>
     <connection from="southIn" to="eastOut" fromLane="1" toLane="1" via=":joined_6_0" dir="r" state="M"/>
@@ -154,19 +188,38 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="westIn" to="eastOut" fromLane="1" toLane="1" via=":joined_10_0" dir="s" state="m"/>
     <connection from="westIn" to="northOut" fromLane="1" toLane="1" via=":joined_11_0" dir="l" state="m"/>
 
-    <connection from=":joined_0" to="westOut" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":joined_0" to="westOut" fromLane="0" toLane="1" via=":joined_12_0" dir="r" state="m"/>
+    <connection from=":joined_12" to="westOut" fromLane="0" toLane="1" dir="r" state="m"/>
     <connection from=":joined_1" to="southOut" fromLane="0" toLane="1" dir="s" state="M"/>
-    <connection from=":joined_2" to="eastOut" fromLane="0" toLane="1" via=":joined_12_0" dir="l" state="m"/>
-    <connection from=":joined_12" to="eastOut" fromLane="0" toLane="1" dir="l" state="M"/>
+    <connection from=":joined_2" to="eastOut" fromLane="0" toLane="1" via=":joined_13_0" dir="l" state="m"/>
+    <connection from=":joined_13" to="eastOut" fromLane="0" toLane="1" dir="l" state="M"/>
     <connection from=":joined_3" to="northOut" fromLane="0" toLane="1" dir="r" state="M"/>
     <connection from=":joined_4" to="westOut" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from=":joined_5" to="southOut" fromLane="0" toLane="1" dir="l" state="M"/>
     <connection from=":joined_6" to="eastOut" fromLane="0" toLane="1" dir="r" state="M"/>
     <connection from=":joined_7" to="northOut" fromLane="0" toLane="1" dir="s" state="M"/>
-    <connection from=":joined_8" to="westOut" fromLane="0" toLane="1" via=":joined_13_0" dir="l" state="m"/>
-    <connection from=":joined_13" to="westOut" fromLane="0" toLane="1" dir="l" state="M"/>
+    <connection from=":joined_8" to="westOut" fromLane="0" toLane="1" via=":joined_14_0" dir="l" state="m"/>
+    <connection from=":joined_14" to="westOut" fromLane="0" toLane="1" dir="l" state="m"/>
     <connection from=":joined_9" to="southOut" fromLane="0" toLane="1" dir="r" state="M"/>
     <connection from=":joined_10" to="eastOut" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from=":joined_11" to="northOut" fromLane="0" toLane="1" dir="l" state="M"/>
 
+    <connection from=":e_w0" to="eastIn" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="eastOut" to=":e_w0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":joined_c0" to=":joined_w3" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":joined_w0" to=":joined_c0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":joined_w0" to="westOut" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="northIn" to=":joined_w0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":joined_w1" to="northOut" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="eastIn" to=":joined_w1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":joined_w2" to="eastOut" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="southIn" to=":joined_w2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":joined_w3" to="southOut" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="westIn" to=":joined_w3" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":n_w0" to="northIn" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="northOut" to=":n_w0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":s_w0" to="southIn" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="southOut" to=":s_w0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":w_w0" to="westIn" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="westOut" to=":w_w0" fromLane="0" toLane="0" dir="s" state="M"/>
 </net>
