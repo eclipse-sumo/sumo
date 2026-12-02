@@ -27,6 +27,7 @@
 #include <version.h>
 #endif
 
+#include <chrono>
 #include <fxkeys.h>
 
 #include <guisim/GUILane.h>
@@ -252,6 +253,7 @@ FXDEFMAP(GUIApplicationWindow) GUIApplicationWindowMap[] = {
     FXMAPFUNC(FXEX::SEL_THREAD_EVENT, ID_RUNTHREAD_EVENT,   GUIApplicationWindow::onRunThreadEvent),
     FXMAPFUNC(FXEX::SEL_THREAD,       ID_LOADTHREAD_EVENT,  GUIApplicationWindow::onLoadThreadEvent),
     FXMAPFUNC(FXEX::SEL_THREAD,       ID_RUNTHREAD_EVENT,   GUIApplicationWindow::onRunThreadEvent),
+    FXMAPFUNC(SEL_TIMEOUT,            ID_RUNTHREAD_EVENT,   GUIApplicationWindow::onRunThreadEvent),
 };
 
 // Object implementation
@@ -277,6 +279,8 @@ GUIApplicationWindow::GUIApplicationWindow(FXApp* a) :
     myRecentNetworks(a, "networks"),
     myRecentConfigs(a, "configs"),
     myLastStepEventMillis(SysUtils::getCurrentMillis() - MIN_DRAW_DELAY) {
+    // The run thread can signal while holding the simulation lock.
+    myRunThreadEvent.setNonBlocking();
     // init icons
     GUIIconSubSys::initIcons(a);
     // init Textures
@@ -458,6 +462,7 @@ GUIApplicationWindow::create() {
 
 
 GUIApplicationWindow::~GUIApplicationWindow() {
+    getApp()->removeTimeout(this, ID_RUNTHREAD_EVENT);
     myRunThread->prepareDestruction();
     myRunThread->join();
     closeAllWindows();
@@ -1907,14 +1912,19 @@ GUIApplicationWindow::onLoadThreadEvent(FXObject*, FXSelector, void*) {
 
 
 long
-GUIApplicationWindow::onRunThreadEvent(FXObject*, FXSelector, void*) {
-    eventOccurred();
+GUIApplicationWindow::onRunThreadEvent(FXObject*, FXSelector sel, void*) {
+    // Consume redundant worker wakeups while the continuation is pending.
+    if (FXSELTYPE(sel) == SEL_TIMEOUT || !getApp()->hasTimeout(this, ID_RUNTHREAD_EVENT)) {
+        eventOccurred();
+    }
     return 1;
 }
 
 
 void
 GUIApplicationWindow::eventOccurred() {
+    using Clock = std::chrono::steady_clock;
+    const auto deadline = Clock::now() + std::chrono::milliseconds(10);
     while (!myEvents.empty()) {
         // get the next event
         GUIEvent* e = myEvents.top();
@@ -1941,7 +1951,7 @@ GUIApplicationWindow::eventOccurred() {
             case GUIEventType::ADD_VIEW: {
                 GUIEvent_AddView* ave = dynamic_cast<GUIEvent_AddView*>(e);
                 auto v = openNewView(ave->in3D() ? GUISUMOViewParent::VIEW_3D_OSG : GUISUMOViewParent::VIEW_2D_OPENGL, ave->getCaption());
-                if (ave->getSchemeName() != "") {
+                if (v != nullptr && ave->getSchemeName() != "") {
                     MFXComboBoxIcon* sCombo = v->getColoringSchemesCombo();
                     int index = sCombo->findItem(ave->getSchemeName().c_str());
                     if (index >= 0) {
@@ -1957,12 +1967,19 @@ GUIApplicationWindow::eventOccurred() {
                 break;
             }
             case GUIEventType::SIMULATION_ENDED:
-                handleEvent_SimulationEnded(e);
+                if (myRunThread->networkAvailable()) {
+                    handleEvent_SimulationEnded(e);
+                }
                 break;
             default:
                 break;
         }
         delete e;
+        if (Clock::now() >= deadline && myRunThread->networkAvailable() && !myEvents.empty()) {
+            // Give FOX a chance to handle input before draining more worker events.
+            getApp()->addTimeout(this, ID_RUNTHREAD_EVENT, 5);
+            break;
+        }
     }
     myToolBar2->forceRefresh();
     myToolBar3->forceRefresh();
@@ -2280,7 +2297,7 @@ GUIApplicationWindow::handleEvent_SimulationEnded(GUIEvent* e) {
         FXuint answer = FXMessageBox::question(this, MBOX_YES_NO, TL("Simulation ended"), "%s", text.c_str());
         if (answer == 1) { //1:yes, 2:no, 4:esc
             closeAllWindows();
-        } else {
+        } else if (myRunThread->networkAvailable()) {
             GUINet::getGUIInstance()->flushOutputsAtEnd();
             updateChildren();
             update();
