@@ -480,19 +480,23 @@ def getAccess(net, lon, lat, radius, lane_id, max_access=10):
     x, y = net.convertLonLat2XY(lon, lat)
     lane = net.getLane(lane_id)
     access = []
-    if not lane.getEdge().allows("pedestrian"):
-        for access_edge, _ in sorted(net.getNeighboringEdges(x, y, radius), key=lambda i: (i[1], i[0].getID())):
-            if access_edge.allows("pedestrian"):
-                access_lane_idx, access_pos, access_dist = access_edge.getClosestLanePosDist((x, y))
-                if not access_edge.getLane(access_lane_idx).allows("pedestrian"):
-                    for idx, lane in enumerate(access_edge.getLanes()):
-                        if lane.allows("pedestrian"):
-                            access_lane_idx = idx
-                            break
-                access.append((u'        <access friendlyPos="true" lane="%s_%s" pos="%.2f" length="%.2f"/>\n') %
-                              (access_edge.getID(), access_lane_idx, access_pos, 1.5 * access_dist))
-                if len(access) == max_access:
-                    break
+    if lane.getEdge().allows("pedestrian"):
+        return access
+
+    seen_edges = set()
+    neighboring_lanes = [(lane, dist) for lane, dist in net.getNeighboringLanes(x, y, radius, includeJunctions=False)
+                         if lane.allows("pedestrian")]
+    for access_lane, _ in sorted(neighboring_lanes,
+                                 key=lambda item: (item[1], item[0].getEdge().getID(), item[0].getIndex())):
+        edge_id = access_lane.getEdge().getID()
+        if edge_id in seen_edges:
+            continue
+        seen_edges.add(edge_id)
+        access_pos, access_dist = access_lane.getClosestLanePosAndDist((x, y))
+        access.append(u'        <access friendlyPos="true" lane="%s" pos="%.2f" length="%.2f"/>\n' %
+                      (access_lane.getID(), access_pos, 1.5 * access_dist))
+        if len(access) == max_access:
+            break
     return access
 
 
