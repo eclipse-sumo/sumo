@@ -24,6 +24,7 @@
 #include <config.h>
 
 #include <string>
+#include <utility>
 #include <algorithm>
 #ifdef HAVE_FOX
 #include <utils/common/ScopedLocker.h>
@@ -363,11 +364,13 @@ MSTriggeredRerouter::myEndElement(int element) {
             // the start of the simulation
             myParsedRerouteInterval.begin = simBegin;
         }
-        myIntervals.push_back(myParsedRerouteInterval);
-        myIntervals.back().id = (long long int)&myIntervals.back();
-        if (!(myParsedRerouteInterval.closed.empty() && myParsedRerouteInterval.closedLanes.empty())) {
+        // Transfer the parsed rules into the completed interval.
+        myIntervals.push_back(std::move(myParsedRerouteInterval));
+        RerouteInterval& interval = myIntervals.back();
+        interval.id = (long long int)&interval;
+        if (!interval.closed.empty() || !interval.closedLanes.empty()) {
             MSNet::getInstance()->getBeginOfTimestepEvents()->addEvent(
-                new WrappingCommand<MSTriggeredRerouter>(this, &MSTriggeredRerouter::setPermissions), myParsedRerouteInterval.begin);
+                new WrappingCommand<MSTriggeredRerouter>(this, &MSTriggeredRerouter::setPermissions), interval.begin);
         }
     }
 }
