@@ -15,6 +15,9 @@ changeLane_subLane
 # various tests for changeSublane (using sublane model)
 changeSublane
 
+# see #1089
+lane_foe_no_change_zone
+
 # Tests the openGap() method.
 openGap
 
