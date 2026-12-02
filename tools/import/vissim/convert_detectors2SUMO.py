@@ -29,7 +29,6 @@ import sys
 from xml.dom import minidom
 from xml.dom.minidom import Document
 
-import numpy as np
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
@@ -43,6 +42,8 @@ def dict_from_node_attributes(node):
 
 def nparr_from_dict_list(dicl_tab, col_ns, col_ts):
     """converts a dictionary into an np array table structure"""
+    import numpy as np
+
     return np.array([tuple(rd.get(cn, '-1') for cn in col_ns) for rd in
                      dicl_tab], dtype=np.dtype(list(zip(col_ns, col_ts))))
 
@@ -174,6 +175,8 @@ def create_measurement_file(induction_tab, travel_time_tab,
 
 
 def get_point_on_polyline(points, pathlen):
+    import numpy as np
+
     points = np.array(points, dtype=float)
     index, rem_len = get_segment_of_polyline(points, pathlen)
     # check if index is reasonable value
@@ -194,6 +197,8 @@ def get_segment_of_polyline(points, pathlen):
     """take a polyline and return the segment index where pathlen along the polyline lies
     """
     # check if pathlen is < 0
+    import numpy as np
+
     if pathlen < 0:
         return 0, None
     seg_lens = get_segment_lengths(points)
@@ -207,6 +212,8 @@ def get_segment_of_polyline(points, pathlen):
 
 
 def get_segment_lengths(points):
+    import numpy as np
+
     dxyz = np.diff(points, axis=0)
     return np.linalg.norm(dxyz, axis=1)
 
