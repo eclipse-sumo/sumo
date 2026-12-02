@@ -275,6 +275,9 @@ protected:
         /// @brief turning direction (arrows printed on the road)
         std::vector<int> myTurnSignsForward;
         std::vector<int> myTurnSignsBackward;
+        /// @brief Positions of dedicated bicycle lanes in OSM's left-to-right lane lists
+        std::vector<bool> myBicycleLaneSlotsForward;
+        std::vector<bool> myBicycleLaneSlotsBackward;
         /// @brief placement of the OSM way geometry relative to lanes
         PlacementType myPlacement;
         /// @brief 1-based lane index for placement specification
@@ -439,7 +442,8 @@ protected:
     void applyLaneUse(NBEdge* e, NIImporter_OpenStreetMap::Edge* nie, const bool forward);
 
     static void mergeTurnSigns(std::vector<int>& signs, std::vector<int> signs2);
-    void applyTurnSigns(NBEdge* e, const std::vector<int>& turnSigns);
+    static std::vector<int> getMotorLaneIndices(const Edge& e, bool forward, int laneCount, size_t valueCount);
+    void applyTurnSigns(NBEdge* e, const Edge& osmEdge, bool forward);
 
     /**
      * @class NodesHandler
