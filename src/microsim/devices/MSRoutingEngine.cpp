@@ -77,6 +77,8 @@ SUMOTime MSRoutingEngine::myLastAdaptation = -1;
 bool MSRoutingEngine::myWithTaz;
 bool MSRoutingEngine::myBikeSpeeds;
 MSRouterProvider* MSRoutingEngine::myRouterProvider = nullptr;
+std::atomic<bool> MSRoutingEngine::myRouterReady(false);
+std::mutex MSRoutingEngine::myRouterInitLock;
 std::map<std::pair<const MSEdge*, const MSEdge*>, ConstMSRoutePtr> MSRoutingEngine::myCachedRoutes;
 double MSRoutingEngine::myPriorityFactor(0);
 double MSRoutingEngine::myMinEdgePriority(std::numeric_limits<double>::max());
@@ -116,7 +118,7 @@ MSRoutingEngine::initWeightUpdate(SUMOTime lastAdaptation) {
         } else if (period > 0) {
             WRITE_WARNING(TL("Rerouting is useless if the edge weights do not get updated!"));
         }
-        OutputDevice::createDeviceByOption("device.rerouting.output", "weights", "meandata_file.xsd");
+        OptionsCont::createDeviceByOption("device.rerouting.output", "weights", "meandata_file.xsd");
     }
 }
 
@@ -312,7 +314,7 @@ MSRoutingEngine::adaptEdgeEfforts(SUMOTime currentTime) {
         myCCHLive->atBarrier(STEPS2TIME(currentTime), cchEdgeMoved);
     }
     if (OptionsCont::getOptions().isSet("device.rerouting.output")) {
-        OutputDevice& dev = OutputDevice::getDeviceByOption("device.rerouting.output");
+        OutputDevice& dev = OptionsCont::getDeviceByOption("device.rerouting.output");
         dev.openTag(SUMO_TAG_INTERVAL);
         dev.writeAttr(SUMO_ATTR_ID, "device.rerouting");
         dev.writeAttr(SUMO_ATTR_BEGIN, STEPS2TIME(currentTime));
@@ -672,8 +674,12 @@ MSRoutingEngine::initRouter(SUMOVehicle* vehicle) {
 void
 MSRoutingEngine::reroute(SUMOVehicle& vehicle, const SUMOTime currentTime, const std::string& info,
                          const bool onInit, const bool silent, const Prohibitions& prohibited) {
-    if (myRouterProvider == nullptr) {
-        initRouter(&vehicle);
+    if (!myRouterReady.load(std::memory_order_acquire)) {
+        std::lock_guard<std::mutex> lock(myRouterInitLock);
+        if (myRouterProvider == nullptr) {
+            initRouter(&vehicle);
+        }
+        myRouterReady.store(true, std::memory_order_release);
     }
     auto& router = myRouterProvider->getVehicleRouter(vehicle.getVClass());
 #ifndef THREAD_POOL
@@ -751,10 +757,15 @@ MSRoutingEngine::addEdgeTravelTime(const MSEdge& edge, const SUMOTime travelTime
 
 MSVehicleRouter&
 MSRoutingEngine::getRouterTT(const int rngIndex, SUMOVehicleClass svc, const Prohibitions& prohibited) {
-    if (myRouterProvider == nullptr) {
-        initWeightUpdate();
-        initEdgeWeights(svc);
-        initRouter();
+    if (!myRouterReady.load(std::memory_order_acquire)) {
+        // rerouters may query from several simulation threads at once
+        std::lock_guard<std::mutex> lock(myRouterInitLock);
+        if (myRouterProvider == nullptr) {
+            initWeightUpdate();
+            initEdgeWeights(svc);
+            initRouter();
+        }
+        myRouterReady.store(true, std::memory_order_release);
     }
 #ifndef THREAD_POOL
 #ifdef HAVE_FOX
@@ -775,10 +786,14 @@ MSRoutingEngine::getRouterTT(const int rngIndex, SUMOVehicleClass svc, const Pro
 
 MSTransportableRouter&
 MSRoutingEngine::getIntermodalRouterTT(const int rngIndex, const Prohibitions& prohibited) {
-    if (myRouterProvider == nullptr) {
-        initWeightUpdate();
-        initEdgeWeights(SVC_PEDESTRIAN);
-        initRouter();
+    if (!myRouterReady.load(std::memory_order_acquire)) {
+        std::lock_guard<std::mutex> lock(myRouterInitLock);
+        if (myRouterProvider == nullptr) {
+            initWeightUpdate();
+            initEdgeWeights(SVC_PEDESTRIAN);
+            initRouter();
+        }
+        myRouterReady.store(true, std::memory_order_release);
     }
 #ifndef THREAD_POOL
 #ifdef HAVE_FOX
@@ -839,11 +854,13 @@ MSRoutingEngine::cleanup() {
     if (MSGlobals::gNumThreads > 1) {
         // router deletion is done in thread destructor
         myRouterProvider = nullptr;
+        myRouterReady.store(false, std::memory_order_release);
         return;
     }
 #endif
     delete myRouterProvider;
     myRouterProvider = nullptr;
+    myRouterReady.store(false, std::memory_order_release);
 }
 
 

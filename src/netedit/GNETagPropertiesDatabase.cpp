@@ -324,8 +324,8 @@ GNETagPropertiesDatabase::getHierarchyDepth() const {
 void
 GNETagPropertiesDatabase::writeAttributeHelp() const {
     const std::string opt = "attribute-help-output";
-    OutputDevice::createDeviceByOption(opt);
-    OutputDevice& dev = OutputDevice::getDeviceByOption(opt);
+    OptionsCont::createDeviceByOption(opt);
+    OutputDevice& dev = OptionsCont::getDeviceByOption(opt);
     dev << "# Netedit attribute help\n";
     for (const auto& tagProperty : myTagProperties) {
         if (tagProperty.second->getAttributeProperties().begin() == tagProperty.second->getAttributeProperties().end()) {
