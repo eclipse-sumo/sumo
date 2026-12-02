@@ -28,8 +28,8 @@
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/common/ToString.h>
-#include <utils/geom/GeoConvHelper.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/sysframe/GeoConvHelper.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/xml/SUMOXMLDefinitions.h>
 
 #include "NBFrame.h"

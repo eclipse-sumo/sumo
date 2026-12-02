@@ -32,6 +32,7 @@
     <angle-factor value="1.0" type="float" help="maximum weight factor for angle" category="weights"/>
     <random-factor value="1.0" type="float" help="edge weights are dynamically disturbed by a random factor drawn uniformly from [1,FLOAT]" category="weights"/>
     <fringe-factor value="1.0" type="string" help="multiply weight of fringe edges by 'FLOAT' (default 1) or set value 'max' to force all traffic to start/end at the fringe." category="weights"/>
+    <fringe-probability value="None" type="float" help="Set the fringe sampling probability for departures and arrivals (0 to 1)" category="weights"/>
     <fringe-threshold value="0.0" type="float" help="only consider edges with speed above 'FLOAT' as fringe edges (default 0)" category="weights"/>
     <allow-fringe value="False" type="bool" help="Allow departing on edges that leave the network and arriving on edges that enter the network (via turnarounds or as 1-edge trips" category="weights"/>
     <allow-fringe.min-length value="None" type="float" help="Allow departing on edges that leave the network and arriving on edges that enter the network, if they have at least the given length" category="weights"/>
