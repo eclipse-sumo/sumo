@@ -746,9 +746,10 @@ if (SKBUILD OR MSVC)
 else ()
     set(DATA_PATH "share/sumo/")
 endif ()
-# Pre-built Java archives sitting in the source tree's bin/ directory.
+# Install Java archives except the standalone TraaS library.
 install(DIRECTORY ${SUMO_BIN_DIR} DESTINATION bin COMPONENT runtime
-        FILES_MATCHING PATTERN "*.jar")
+        FILES_MATCHING PATTERN "*.jar"
+        PATTERN "TraaS.jar" EXCLUDE)
 # Root-level documentation files (LICENSE, AUTHORS, README*, ChangeLog, CITATION.cff)
 file(GLOB SUMO_ROOT_MD_FILES "*.md")
 install(FILES LICENSE AUTHORS ChangeLog CITATION.cff ${SUMO_ROOT_MD_FILES}

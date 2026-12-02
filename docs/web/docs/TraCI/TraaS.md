@@ -39,7 +39,7 @@ double timeSeconds = (double)conn.do_job_get(Simulation.getTime());
 
 ## Examples
 
-The examples must be compiled using
+Build the TraaS JAR with the [CMake target](#building-traas) before compiling the examples.
 
 ```
  javac -cp sumo/bin/TraaS.jar ExampleName.java
@@ -81,6 +81,10 @@ JavaDoc for TraaS can be found at <https://sumo.dlr.de/javadoc/traas/>
 
 # Building TraaS
 
-The file {{SUMO}}*/bin/TraaS.jar* is included in every SUMO release. To build
-TraaS locally, Apache [Maven](https://maven.apache.org/) is required. To build,
-simply call *mvn package* within the traas folder or call make traas when you have a configured cmake build.
+Build the standalone TraaS JAR from a SUMO source distribution or checkout using a JDK and Apache [Maven](https://maven.apache.org/). From the source directory, build the CMake target to create `bin/TraaS.jar`.
+
+```sh
+cmake --build build --target traas
+```
+
+For a Maven-only build, run `mvn package` in `tools/contributed/traas` and use the resulting `target/traas-1.1.jar`.
