@@ -1,0 +1,4 @@
+<routes>
+    <vehicle id="manual" type="original" depart="0"><route edges="a d2"/></vehicle>
+    <vehicle id="calibrated" type="original" depart="0"><route edges="b d1"/></vehicle>
+</routes>
