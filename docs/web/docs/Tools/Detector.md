@@ -67,6 +67,10 @@ name of a typeDistribution).
 
 In many cases, the solutions for a given input is not unique. It is often the case, that a large proportion of the solution space contains "implausible" (i.e. looped / detour) routes. Some strategies for mitigation are described below. In some cases it may be better to use the [routeSampler tool instead](../Demand/Routes_from_Observation_Points.md#choosing_the_right_tool).
 
+### Preferring lower travel times
+
+Use **--prefer-travel-time** to prioritize paths with lower estimated free-flow travel time. Flowrouter uses the shortest eligible lane travel time on each road edge and assigns zero time to junction links. Flowrouter computes both assignments for each interval. It uses the travel-time assignment if it preserves or increases the total assigned flow and the assigned flow on every detector-constrained edge or lane.
+
 ### Distribution among candidate successors
 
 By setting the option **--limit** {{DT_INT}}, the flow is assigned in multiple iterations. This can increase running time but causes

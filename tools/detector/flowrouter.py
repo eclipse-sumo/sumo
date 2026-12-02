@@ -58,15 +58,19 @@ class Vertex:
         self.inPathEdge = None
         self.flowDelta = sys.maxsize
         self.gain = 0
+        self.travelTime = 0.0
         self.value = 0
         if self.outEdges:
             for e in self.outEdges:
                 self.value += (e.flow / e.numLanes if e.flow > 0 else -e.numLanes)
             self.value /= len(self.outEdges)
 
-    def update(self, edge, flow, isForward):
+    def update(self, edge, flow, isForward, preferTravelTime):
         self.inPathEdge = edge
         self.flowDelta = flow
+        if preferTravelTime:
+            previous = edge.source if isForward else edge.target
+            self.travelTime = previous.travelTime + edge.travelTime
         if isForward:
             numSatEdges = edge.source.gain // edge.source.flowDelta
             self.gain = numSatEdges * flow
@@ -82,6 +86,8 @@ class Vertex:
         return "<%s,%s,%s>" % (self.inPathEdge, self.flowDelta, self.gain)
 
     def __lt__(self, other):
+        if self.travelTime != other.travelTime:
+            return self.travelTime < other.travelTime
         return self.value < other.value
 
 
@@ -99,6 +105,7 @@ class Edge:
         self.maxSpeed = 0.0
         self.linkDir = linkDir
         self.length = 0.0
+        self.travelTime = float("inf") if kind == "real" else 0.0
         self.numLanes = 0
         self.isOnSourcePath = False
         self.isOnSinkPath = False
@@ -525,7 +532,7 @@ class Net:
             else:
                 currVertex = edge.source
 
-    def findPath(self, startVertex, pathStart, limitedSource=True, limitedSink=True, allowBackward=True):
+    def findPath(self, startVertex, pathStart, limitedSource, limitedSink, allowBackward, preferTravelTime):
         queue = [startVertex]
         if DEBUG:
             print("  findPath start=%s pathStart=%s limits(%s, %s)" %
@@ -545,17 +552,17 @@ class Net:
                     continue
                 if not edge.target.inPathEdge and edge.flow < edge.capacity:
                     if edge.target != self._sink or currVertex.gain > 0:
-                        heapq.heappush(queue, edge.target)
                         edge.target.update(edge, min(currVertex.flowDelta,
                                                      edge.capacity - edge.flow),
-                                           True)
+                                           True, preferTravelTime)
+                        heapq.heappush(queue, edge.target)
             if allowBackward:
                 for edge in currVertex.inEdges:
                     if not edge.source.inPathEdge and edge.flow > 0:
                         if edge.source != self._source or currVertex.gain > 0:
-                            heapq.heappush(queue, edge.source)
                             edge.source.update(edge, min(currVertex.flowDelta,
-                                                         edge.flow), False)
+                                                         edge.flow), False, preferTravelTime)
+                            heapq.heappush(queue, edge.source)
         return False
 
     def savePulledPath(self, startVertex, unsatEdge, pred):
@@ -577,7 +584,15 @@ class Net:
         unsatEdge.target.flowDelta = startVertex.flowDelta
         unsatEdge.target.gain = startVertex.flowDelta * numSatEdges
 
-    def pullFlow(self, unsatEdge, limitSource, limitSink, allowBackward):
+    @staticmethod
+    def addToPullQueue(queue, currVertex, nextVertex, edge, preferTravelTime):
+        if preferTravelTime:
+            nextVertex.travelTime = currVertex.travelTime + edge.travelTime
+            heapq.heappush(queue, nextVertex)
+        else:
+            queue.append(nextVertex)
+
+    def pullFlow(self, unsatEdge, limitSource, limitSink, allowBackward, preferTravelTime):
         if DEBUG:
             print("Trying to increase flow on", unsatEdge)
         for vertex in self._vertices:
@@ -587,14 +602,15 @@ class Net:
         unsatEdge.source.flowDelta = unsatEdge.capacity - unsatEdge.flow
         queue = [unsatEdge.source]
         while len(queue) > 0:
-            currVertex = queue.pop(0)
+            currVertex = heapq.heappop(queue) if preferTravelTime else queue.pop(0)
             if ((currVertex == self._source and (not limitSource or pred[currVertex].isOnSourcePath)) or
                     currVertex == self._sink):
                 self.savePulledPath(currVertex, unsatEdge, pred)
-                return self.findPath(unsatEdge.target, currVertex, limitSource, limitSink, allowBackward)
+                return self.findPath(unsatEdge.target, currVertex, limitSource, limitSink,
+                                     allowBackward, preferTravelTime)
             for edge in currVertex.inEdges:
                 if edge.source not in pred and edge.flow < edge.capacity:
-                    queue.append(edge.source)
+                    self.addToPullQueue(queue, currVertex, edge.source, edge, preferTravelTime)
                     pred[edge.source] = edge
                     edge.source.flowDelta = min(
                         currVertex.flowDelta, edge.capacity - edge.flow)
@@ -602,7 +618,7 @@ class Net:
                 # inverse find path semantics
                 for edge in currVertex.outEdges:
                     if edge.target not in pred and edge.flow > 0:
-                        queue.append(edge.target)
+                        self.addToPullQueue(queue, currVertex, edge.target, edge, preferTravelTime)
                         pred[edge.target] = edge
                         edge.target.flowDelta = min(
                             currVertex.flowDelta, edge.flow)
@@ -627,20 +643,27 @@ class Net:
                 assert totalEdgeFlow == succEdge.flow
             assert vertex == self._source or vertex == self._sink or flowSum == 0
 
-    def calcRoutes(self, allowBackward=True):
+    def calcRoutes(self, allowBackward=True, preferTravelTime=False):
+        searchModes = (True, False) if preferTravelTime else (False,)
         for limitSource, limitSink in ((True, True), (True, False), (False, True), (False, False)):
             pathFound = True
             while pathFound:
-                for vertex in self._vertices:
-                    vertex.reset()
-                pathFound = self.findPath(self._source, self._source, limitSource, limitSink, allowBackward)
+                for preferTravelTime in searchModes:
+                    for vertex in self._vertices:
+                        vertex.reset()
+                    pathFound = self.findPath(self._source, self._source, limitSource, limitSink,
+                                              allowBackward, preferTravelTime)
+                    if pathFound:
+                        break
                 if not pathFound and PULL_FLOW and not limitSource and not limitSink:
                     for i, edge in enumerate(sorted(self._edges.values())):
                         if DEBUG and options.verbose and i > 0 and i % 100 == 0:
                             print("pullFlow %.2f%%" % (100 * i / len(self._edges)))
                         if edge.startCapacity < sys.maxsize:
-                            while (edge.flow < edge.capacity and
-                                   self.pullFlow(edge, limitSource, limitSink, allowBackward)):
+                            while edge.flow < edge.capacity:
+                                if not any(self.pullFlow(edge, limitSource, limitSink, allowBackward, preferTravelTime)
+                                           for preferTravelTime in searchModes):
+                                    break
                                 pathFound = True
                     if DEBUG:
                         totalDetFlow = 0
@@ -651,6 +674,31 @@ class Net:
         if DEBUG:
             self.testFlowInvariants()
         self.consolidateRoutes()
+        self.testFlowInvariants()
+
+    def solveFlows(self, preferTravelTime=False):
+        self.initNet()
+        self.calcRoutes(preferTravelTime=preferTravelTime)
+        # Refill in forward-only mode if restricted routes lost flow.
+        if self.applyRouteRestrictions():
+            self.calcRoutes(False, preferTravelTime)
+
+    def routeInterval(self):
+        self.solveFlows()
+        if not options.prefer_travel_time:
+            return
+        baselineFlow = sum(edge.flow for edge in self._source.outEdges)
+        # initNet replaces each route list, so the saved solution stays intact.
+        baseline = [(edge, edge.flow, edge.routes)
+                    for edge in list(self._edges.values()) + self._internalEdges]
+        self.solveFlows(preferTravelTime=True)
+        assignedFlow = sum(edge.flow for edge in self._source.outEdges)
+        if assignedFlow >= baselineFlow and all(edge.flow >= flow for edge, flow, _ in baseline
+                                               if edge.startCapacity < sys.maxsize):
+            return
+        for edge, flow, routes in baseline:
+            edge.flow = flow
+            edge.routes = routes
         self.testFlowInvariants()
 
     def consolidateRoutes(self):
@@ -844,11 +892,14 @@ class NetDetectorFlowReader(handler.ContentHandler):
                 self._edge = attrs['id']
             self._lane2edge[attrs['id']] = self._edge
             edgeObj = self._net.getEdge(self._edge)
-            edgeObj.maxSpeed = max(edgeObj.maxSpeed, float(attrs['speed']))
+            speed = float(attrs['speed'])
+            edgeObj.maxSpeed = max(edgeObj.maxSpeed, speed)
             edgeObj.length = float(attrs['length'])
             if (options.vclass == "ignoring" or
                     options.vclass in get_allowed(attrs.get('allow'), attrs.get('disallow'))):
                 edgeObj.numLanes += 1
+                if options.prefer_travel_time and speed > 0:
+                    edgeObj.travelTime = min(edgeObj.travelTime, edgeObj.length / speed)
 
     def endElement(self, name):
         if name == 'edge':
@@ -967,6 +1018,8 @@ parser.add_argument("-i", "--interval", type=ArgumentParser.time, help="aggregat
 parser.add_argument("-b", "--begin", type=ArgumentParser.time, help="begin time in minutes")
 parser.add_argument("--pedestrians", action="store_true",
                     default=False, help="write pedestrian flows instead of vehicles flows")
+parser.add_argument("--prefer-travel-time", action="store_true",
+                    help="prefer lower free-flow travel times when searching for paths")
 parser.add_argument("--limit", type=int, help="limit the amount of flow assigned in a single step")
 parser.add_argument("--vclass", default="passenger",
                     help="only consider lanes that allow the given vehicle class (default 'passenger')")
@@ -1051,11 +1104,7 @@ if net.detectSourceSink(sources, sinks):
                 reader.readSyntheticFlows(start, start + options.interval)
                 if options.verbose:
                     print("Calculating routes")
-                net.initNet()
-                net.calcRoutes()
-                # run again (in forward only mode) if restricted routes were removed
-                if net.applyRouteRestrictions():
-                    net.calcRoutes(False)
+                net.routeInterval()
                 net.writeRoutes(routeOut, suffix)
                 net.writeEmitters(
                     emitOut, 60 * start, 60 * (start + options.interval), suffix)
@@ -1073,11 +1122,7 @@ if net.detectSourceSink(sources, sinks):
         reader.readSyntheticFlows()
         if options.verbose:
             print("Calculating routes")
-        net.initNet()
-        net.calcRoutes()
-        # run again (in forward only mode) if restricted routes were removed
-        if net.applyRouteRestrictions():
-            net.calcRoutes(False)
+        net.routeInterval()
         net.writeRoutes(routeOut, "." + options.flowcol)
         net.writeEmitters(emitOut, suffix=options.flowcol)
         net.writeFlowPOIs(poiOut)
