@@ -126,6 +126,10 @@ public:
                    const int numLanes, const double speedLimit, const double defaultTravelTime,
                    const int numVehicles = -1) const;
 
+        void writeEdge(OutputDevice& dev, const SumoXMLAttrMask& attributeMask,
+                       SUMOTime period, const MSEdge& edge, double defaultTravelTime,
+                       int numVehicles = -1) const override;
+
         /// @brief return attribute value
         double getAttributeValue(SumoXMLAttr a, const SUMOTime period, const double numLanes, const double speedLimit) const;
 

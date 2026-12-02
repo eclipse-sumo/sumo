@@ -31,6 +31,8 @@
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSVehicle.h>
+#include <microsim/MSVehicleControl.h>
+#include <microsim/MSNet.h>
 #include <microsim/MSGlobals.h>
 #include <mesosim/MELoop.h>
 #include <mesosim/MESegment.h>
@@ -368,6 +370,66 @@ MSMeanData_Net::MSLaneMeanDataValues::write(OutputDevice& dev, const SumoXMLAttr
 }
 
 
+namespace {
+
+/** @brief Reference free-flow capacity in vehicles per second. */
+double
+getReferenceCapacity(const MSEdge& edge) {
+    MSVehicleControl& vehicles = MSNet::getInstance()->getVehicleControl();
+    if (vehicles.getVTypeDistribution(DEFAULT_VTYPE_ID) != nullptr) {
+        // Querying a type distribution would consume a simulation random draw.
+        return 0.;
+    }
+    const MSVehicleType* reference = vehicles.getVType(DEFAULT_VTYPE_ID, nullptr, true);
+    if (reference == nullptr) {
+        return 0.;
+    }
+    if (MSGlobals::gUseMesoSim) {
+        const MESegment* segment = MSGlobals::gMesoNet->getSegmentForEdge(edge);
+        if (segment == nullptr) {
+            return 0.;
+        }
+        double capacity = segment->getFreeFlowCapacity(*reference);
+        for (segment = segment->getNextSegment(); segment != nullptr; segment = segment->getNextSegment()) {
+            capacity = MIN2(capacity, segment->getFreeFlowCapacity(*reference));
+        }
+        return capacity;
+    }
+
+    const SUMOVehicleClass vClass = reference->getVehicleClass();
+    const double tau = reference->getCarFollowModel().getHeadwayTime();
+    const double length = reference->getLengthWithGap();
+    const double speedFactor = reference->getSpeedFactor().getParameter(0);
+    double capacity = 0.;
+    for (const MSLane* lane : edge.getLanes()) {
+        if (lane->allowsVehicleClass(vClass)) {
+            const double speed = MIN2(lane->getSpeedLimit(vClass) * speedFactor, reference->getMaxSpeed());
+            if (speed > 0.) {
+                capacity += speed / (length + speed * tau);
+            }
+        }
+    }
+    return capacity;
+}
+
+}
+
+
+void
+MSMeanData_Net::MSLaneMeanDataValues::writeEdge(OutputDevice& dev, const SumoXMLAttrMask& attributeMask,
+        SUMOTime period, const MSEdge& edge, double defaultTravelTime, int numVehicles) const {
+    MeanDataValues::writeEdge(dev, attributeMask, period, edge, defaultTravelTime, numVehicles);
+    if (attributeMask.test(SUMO_ATTR_RELATIVECAPACITY)) {
+        const bool detectPersons = myParent != nullptr && myParent->detectsPersons();
+        const double capacity = detectPersons ? 0. : getReferenceCapacity(edge);
+        const double edgeLength = edge.getLength();
+        const bool valid = capacity > 0. && edgeLength > 0. && period > 0;
+        const double relative = valid ? frontTravelledDistance / edgeLength / STEPS2TIME(period) / capacity : 0.;
+        dev.writeOptionalAttr(SUMO_ATTR_RELATIVECAPACITY, relative, !valid);
+    }
+}
+
+
 double
 MSMeanData_Net::MSLaneMeanDataValues::getAttributeValue(SumoXMLAttr a,
         const SUMOTime period, const double numLanes, const double speedLimit) const {
@@ -492,6 +554,7 @@ MSMeanData_Net::supports(const SumoXMLAttrMask& attributeMask) {
         attributeMask.test(SUMO_ATTR_TIMELOSS) ||
         attributeMask.test(SUMO_ATTR_SPEED) ||
         attributeMask.test(SUMO_ATTR_SPEEDREL) ||
+        attributeMask.test(SUMO_ATTR_RELATIVECAPACITY) ||
         attributeMask.test(SUMO_ATTR_DEPARTED) ||
         attributeMask.test(SUMO_ATTR_ARRIVED) ||
         attributeMask.test(SUMO_ATTR_ENTERED) ||

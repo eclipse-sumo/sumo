@@ -36,6 +36,7 @@ class MSEdge;
 class MSLink;
 class MSDetectorFileOutput;
 class MSVehicleControl;
+class MSVehicleType;
 class MEVehicle;
 class OutputDevice;
 
@@ -546,6 +547,9 @@ public:
     inline SUMOTime getMinTauWithVehLength(double lengthWithGap, double vehicleTau) const {
         return (SUMOTime)((double)myTau_ff * vehicleTau + lengthWithGap * myTau_length);
     }
+
+    /// @brief Returns free-flow capacity for the vehicle type in vehicles per second.
+    double getFreeFlowCapacity(const MSVehicleType& type) const;
 
     /// @brief like getMinTauWithVehLength but using the jam-state dependent net time gap of the given queue (as in getMeanSpeed)
     inline SUMOTime getTauWithVehLength(int qIdx, double lengthWithGap, double vehicleTau) const {

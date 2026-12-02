@@ -37,6 +37,7 @@
         <xsd:attribute name="timeLoss" use="optional" type="floatType"/>
         <xsd:attribute name="speed" use="optional" type="nonNegativeFloatType"/>
         <xsd:attribute name="speedRelative" use="optional" type="nonNegativeFloatType"/>
+        <xsd:attribute name="relativeCapacity" use="optional" type="nonNegativeFloatType"/>
         <xsd:attribute name="departed" use="optional" type="xsd:integer"/>
         <xsd:attribute name="arrived" use="optional" type="xsd:integer"/>
         <xsd:attribute name="entered" use="optional" type="nonNegativeFloatType"/>

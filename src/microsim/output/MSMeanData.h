@@ -145,6 +145,11 @@ public:
                            const int numLanes, const double speedLimit, const double defaultTravelTime,
                            const int numVehicles = -1) const = 0;
 
+        /// @brief Writes measurements for a single edge.
+        virtual void writeEdge(OutputDevice& dev, const SumoXMLAttrMask& attributeMask,
+                               SUMOTime period, const MSEdge& edge, double defaultTravelTime,
+                               int numVehicles = -1) const;
+
         /** @brief Returns the number of collected sample seconds.
         * @return the number of collected sample seconds
         */
@@ -276,6 +281,10 @@ public:
         void write(OutputDevice& dev, const SumoXMLAttrMask& attributeMask, const SUMOTime period,
                    const int numLanes, const double speedLimit, const double defaultTravelTime,
                    const int numVehicles = -1) const;
+
+        void writeEdge(OutputDevice& dev, const SumoXMLAttrMask& attributeMask,
+                       SUMOTime period, const MSEdge& edge, double defaultTravelTime,
+                       int numVehicles = -1) const override;
 
         int getNumReady() const;
 
