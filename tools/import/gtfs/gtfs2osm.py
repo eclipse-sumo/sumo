@@ -401,10 +401,12 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
                                     ":" + str(stop.arrival_fixed).split(' ')[2]))
                         break
 
+                line_id = (row.route_short_name.replace(" ", "_") if options.origLines
+                           else "%s_%s" % (row.route_id, seqs[stopSeq]))
                 veh_attr = (row.trip_id, day,
-                            main_shape, row.route_id, seqs[stopSeq], depart,
+                            main_shape, sumolib.xml.quoteattr(line_id, True), depart,
                             min(stop_index), max(stop_index), pt_type, pt_color)
-                output_file.write(u'    <vehicle id="%s.%s" route="%s" line="%s_%s" depart="%s" departEdge="%s" arrivalEdge="%s" type="%s"%s>\n' % veh_attr)  # noqa
+                output_file.write(u'    <vehicle id="%s.%s" route="%s" line=%s depart="%s" departEdge="%s" arrivalEdge="%s" type="%s"%s>\n' % veh_attr)  # noqa
                 params = [("gtfs.route_name", row.route_short_name)]
                 if row.trip_headsign:
                     params.append(("gtfs.trip_headsign", row.trip_headsign))
