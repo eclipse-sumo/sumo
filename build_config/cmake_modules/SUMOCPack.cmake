@@ -26,24 +26,32 @@ endif ()
 # ---------------------------------------------------------------------------
 # Version handling
 # ---------------------------------------------------------------------------
-# CPack/WIX requires a strict W.X.Y[.Z] numeric version. The repository
-# default `PACKAGE_VERSION=git` is only good for human-readable paths,
-# so derive a numeric version from `tools/build_config/version.py` and
-# fall back to a sensible default if the helper cannot be executed.
-set(SUMO_CPACK_VERSION "0.0.0")
+# WiX requires a numeric version. Use the source tree's Python version helper
+# for Git versions, and the configured release version when it is unavailable.
+set(SUMO_CPACK_VERSION "")
 if (Python_EXECUTABLE)
     execute_process(
-        COMMAND ${Python_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/build_config/version.py --pep440 -
+        COMMAND "${CMAKE_COMMAND}" -E env "PYTHONPATH=${CMAKE_SOURCE_DIR}/tools"
+                "${Python_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/build_config/version.py" --pep440 -
         OUTPUT_VARIABLE _version_pep440
         OUTPUT_STRIP_TRAILING_WHITESPACE
         RESULT_VARIABLE _version_pep440_res)
-    if (_version_pep440_res EQUAL 0)
-        if (_version_pep440 MATCHES "^([0-9]+)\\.([0-9]+)\\.([0-9]+)$")
-            set(SUMO_CPACK_VERSION "${CMAKE_MATCH_1}.${CMAKE_MATCH_2}.${CMAKE_MATCH_3}")
-        elseif (_version_pep440 MATCHES "^([0-9]+)\\.([0-9]+)\\.([0-9]+)\\.post([0-9]+)")
-            set(SUMO_CPACK_VERSION "${CMAKE_MATCH_1}.${CMAKE_MATCH_2}.${CMAKE_MATCH_3}.${CMAKE_MATCH_4}")
+    if (_version_pep440_res EQUAL 0 AND _version_pep440 MATCHES "^v?([0-9]+\\.[0-9]+\\.[0-9]+)(\\.post([0-9]+))?$")
+        set(SUMO_CPACK_VERSION "${CMAKE_MATCH_1}")
+        if (CMAKE_MATCH_3 GREATER 0)
+            string(APPEND SUMO_CPACK_VERSION ".${CMAKE_MATCH_3}")
         endif ()
     endif ()
+endif ()
+if (NOT SUMO_CPACK_VERSION AND EXISTS "${CMAKE_SOURCE_DIR}/src/config.h.cmake")
+    file(STRINGS "${CMAKE_SOURCE_DIR}/src/config.h.cmake" _version_define
+         REGEX "^[ \t]*#define[ \t]+VERSION_STRING[ \t]+\"[0-9]+\\.[0-9]+\\.[0-9]+\"")
+    if (_version_define MATCHES "\"([0-9]+\\.[0-9]+\\.[0-9]+)\"")
+        set(SUMO_CPACK_VERSION "${CMAKE_MATCH_1}")
+    endif ()
+endif ()
+if (NOT SUMO_CPACK_VERSION)
+    set(SUMO_CPACK_VERSION "0.0.0")
 endif ()
 
 # ---------------------------------------------------------------------------
