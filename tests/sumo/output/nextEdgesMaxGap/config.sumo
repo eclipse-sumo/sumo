@@ -1,0 +1,8 @@
+[collate_file]
+detector4:detector4.xml
+
+[run_dependent_text]
+detector4:<!--{[->]}-->
+
+[floating_point_tolerance]
+detector4:0.0101

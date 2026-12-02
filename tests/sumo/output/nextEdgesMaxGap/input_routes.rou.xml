@@ -1,0 +1,12 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="car" sigma="0" speedFactor="1"/>
+    <vehicle id="contiguous" type="car" depart="0">
+        <route edges="SC CE EC CN"/>
+    </vehicle>
+    <vehicle id="gapped" type="car" depart="30">
+        <route edges="SC CE EC CW WC CN"/>
+    </vehicle>
+    <vehicle id="laterMatch" type="car" depart="60">
+        <route edges="SC CE EC CW WC CE EC CN"/>
+    </vehicle>
+</routes>
