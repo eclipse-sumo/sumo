@@ -595,6 +595,11 @@ MSRoutingEngine::initRouter(SUMOVehicle* vehicle) {
     myBikeSpeeds = oc.getBool("device.rerouting.bike-speeds");
     myEffortFunc = ((myHaveExtras || myBikeSpeeds) ? &MSRoutingEngine::getEffortExtra : &MSRoutingEngine::getEffort);
 
+    SUMOTime chWeightPeriod = string2time(oc.getString("device.rerouting.ch-interval"));
+    if (chWeightPeriod == 0) {
+        chWeightPeriod = myAdaptationInterval > 0 ? myAdaptationInterval : SUMOTime_MAX;
+    }
+
     SUMOAbstractRouter<MSEdge, SUMOVehicle>* router = nullptr;
     if (routingAlgorithm == "dijkstra") {
         router = new DijkstraRouter<MSEdge, SUMOVehicle>(MSEdge::getAllEdges(), true, myEffortFunc, nullptr, false, nullptr, true);
@@ -616,15 +621,13 @@ MSRoutingEngine::initRouter(SUMOVehicle* vehicle) {
         }
         router = new AStar(MSEdge::getAllEdges(), true, myEffortFunc, lookup, true);
     } else if (routingAlgorithm == "CH" && !hasPermissions) {
-        const SUMOTime weightPeriod = myAdaptationInterval > 0 ? myAdaptationInterval : SUMOTime_MAX;
         router = new CHRouter<MSEdge, SUMOVehicle>(
-            MSEdge::getAllEdges(), true, myEffortFunc, vehicle == nullptr ? SVC_PASSENGER : vehicle->getVClass(), weightPeriod, true, false);
+            MSEdge::getAllEdges(), true, myEffortFunc, vehicle == nullptr ? SVC_PASSENGER : vehicle->getVClass(), chWeightPeriod, true, false);
     } else if (routingAlgorithm == "CHWrapper" || routingAlgorithm == "CH") {
         // use CHWrapper instead of CH if the net has permissions
-        const SUMOTime weightPeriod = myAdaptationInterval > 0 ? myAdaptationInterval : SUMOTime_MAX;
         router = new CHRouterWrapper<MSEdge, SUMOVehicle>(
             MSEdge::getAllEdges(), true, myEffortFunc,
-            string2time(oc.getString("begin")), string2time(oc.getString("end")), weightPeriod, hasPermissions, oc.getInt("device.rerouting.threads"));
+            string2time(oc.getString("begin")), string2time(oc.getString("end")), chWeightPeriod, hasPermissions, oc.getInt("device.rerouting.threads"));
     } else if (routingAlgorithm == "CCH") {
         // CCH metrics are keyed by vehicle TYPE and filled with a reference
         // vehicle of the type (customizeCCH), mirroring duarouter's

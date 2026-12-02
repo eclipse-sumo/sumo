@@ -315,6 +315,7 @@ configuration:
 | **--device.rerouting.adaptation-weight** {{DT_FLOAT}} | The weight of prior edge weights for exponential moving average; *default:* **0** |
 | **--device.rerouting.adaptation-steps** {{DT_INT}} | The number of steps for moving average weight of prior edge weights; *default:* **180** |
 | **--device.rerouting.adaptation-interval** {{DT_TIME}} | The interval for updating the edge weights; *default:* **1** |
+| **--device.rerouting.ch-interval** {{DT_TIME}} | The period for rebuilding CH and CHWrapper routing hierarchies (0 uses the adaptation interval); *default:* **0** |
 | **--device.rerouting.cch-update-threshold.factor** {{DT_FLOAT}} | Only propagate an arc weight into the CCH metric if it changed by more than the given factor; *default:* **1** |
 | **--device.rerouting.cch-update-threshold.constant** {{DT_TIME}} | Only propagate an arc weight into the CCH metric if it changed by more than the given TIME; *default:* **0** |
 | **--device.rerouting.cch-ensemble** {{DT_INT}} | Keep this many frozen weights.random-factor realizations (CCH metrics) per vehicle type and assign vehicles to them by a stable id hash; *default:* **1** |

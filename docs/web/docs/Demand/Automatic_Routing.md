@@ -39,6 +39,7 @@ The options related to this routing are:
 | **--device.rerouting.period** {{DT_STR}}        | 0              | The period with which the vehicle shall be rerouted                                       |
 | **--device.rerouting.pre-period** {{DT_STR}}    | 60             | The rerouting period before insertion/depart                                              |
 | **--device.rerouting.adaptation-interval** {{DT_INT}} | 1              | The interval for updating the edge weights.                                               |
+| **--device.rerouting.ch-interval** {{DT_TIME}} | 0 | The period for rebuilding CH and CHWrapper routing hierarchies. The default uses the adaptation interval. |
 | **--device.rerouting.adaptation-weight** {{DT_FLOAT}} | 0.0 (disabled) | The weight of prior edge weights for exponential averaging from [0, 1].                   |
 | **--device.rerouting.adaptation-steps** {{DT_INT}}    | 180            | The number of adaptation steps for averaging (enable for values > 0).                     |
 | **--device.rerouting.with-taz**                  | false          | Use [traffic assignment zones (TAZ/districts)](../Demand/Importing_O/D_Matrices.md#describing_the_taz) as routing end points                        |
@@ -62,6 +63,13 @@ does not simply overwrite the old value but is computed as a weighted
 average as described below. Since updating the weights of all edges in
 each simulation step means a major slowdown for the simulation this
 interval may be altered using the ".adaptation-interval" option.
+
+Set **--device.rerouting.ch-interval** to rebuild the CH or CHWrapper
+hierarchy less frequently while keeping frequent travel-time samples.
+For example, a 10 s adaptation interval and a 300 s CH interval sample
+edge weights every 10 s. The next routing query after each 300 s boundary
+rebuilds the hierarchy from the latest samples. Routes can reflect older
+weights between rebuilds.
 
 !!! note
     these weights are also used when using [TraCI](../TraCI/index.md) functions *vehicle.rerouteTraveltime* and *vehicle.changeTarget* if the routing mode was set to *ROUTING_MODE_AGGREGATED* using *vehicle.setRoutingMode*. Likewise, the function *simulation.findRoute* can be switched to using these weights by setting the argument routingMode=*ROUTING_MODE_AGGREGATED*.

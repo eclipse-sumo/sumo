@@ -294,6 +294,7 @@
             <xsd:element name="device.rerouting.adaptation-weight" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="device.rerouting.adaptation-steps" type="intOptionType" minOccurs="0"/>
             <xsd:element name="device.rerouting.adaptation-interval" type="timeOptionType" minOccurs="0"/>
+            <xsd:element name="device.rerouting.ch-interval" type="timeOptionType" minOccurs="0"/>
             <xsd:element name="device.rerouting.cch-update-threshold.factor" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="device.rerouting.cch-update-threshold.constant" type="timeOptionType" minOccurs="0"/>
             <xsd:element name="device.rerouting.cch-ensemble" type="intOptionType" minOccurs="0"/>
