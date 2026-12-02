@@ -1,0 +1,5 @@
+Routes before replacement: ('r0',)
+Routes after disconnected replacement: ('!ego!var#1', '!ego!var#2', 'r0')
+Routes in saved state: ['!ego!var#1', '!ego!var#2', 'r0']
+Accepted replacement: !ego!var#3
+Routes after vehicle removal: ('!ego!var#1', '!ego!var#2', 'r0')
