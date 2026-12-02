@@ -143,18 +143,18 @@ Currently, the following context subscription filter types are implemented:
 
 ### Intercompatibility
 
-SUMO evaluates context subscription filters in two stages. First, search-geometry filters (`lanes`, `no-opposite`, `downstream distance`, `upstream distance`, `leader/follower`, `turn`, and `lateral distance`) determine the candidate vehicle set along the road network, or SUMO uses the radial context range `dist` when none of those search-geometry filters are active. Second, post-selection filters (`vClass`, `vType`, and `field of vision`) restrict the resulting candidate set by set intersection.
+SUMO collects candidates before applying filters that narrow the result. A subscription without a road-network search uses the geographic context radius. The `lanes`, `downstream distance`, `upstream distance`, `leader/follower`, `turn`, and `lateral distance` filters select candidates along lanes or near junctions. They can return vehicles outside the geographic radius. The `vClass`, `vType`, and `field of vision` filters then narrow either candidate set.
 
-The following compatibility rules govern filter combinations:
+For example, a subscription with a 1 m context radius and a 70 m downstream lane search can return a vehicle 25 m away. A `vType` filter keeps only candidates of the specified types. Read the results after the next simulation step to see the effect of the filters.
 
-| Filter / Combination | Behavior |
+| Filter or combination | Behavior |
 | --- | --- |
-| `vClass`, `vType`, `field of vision` | Compatible with radial context searches and with any search-geometry filter; applied sequentially as intersections on the candidate set. |
-| `downstream distance`, `upstream distance` | Compatible with `lanes`, `leader/follower`, `turn`, and `lateral distance`. If neither `lanes` nor `lateral distance` is set, `lanes=[0]` is enabled implicitly. |
-| `no-opposite` | Takes effect with `lanes` (including implicit `lanes=[0]` from distance filters); has no effect on standalone radial searches or `lateral distance`. |
-| `leader/follower` | Requires `lanes` (added automatically by Python and C++ client helpers). Incompatible with `turn` and `lateral distance` (`leader/follower` is ignored with a warning). |
-| `lanes` + `lateral distance` | Incompatible; SUMO emits a warning, ignores `lanes` and `no-opposite`, and evaluates `lateral distance`. |
-| `turn` + `lanes` or `lateral distance` | Compatible; returns the union of conflict foes found by `turn` (using `upstream distance` as foe distance to the junction) and vehicles matched by `lanes` or `lateral distance`. |
+| `downstream distance`, `upstream distance` | A distance filter can start a search on the ego vehicle's lane. For lane, leader/follower, and lateral searches, an unspecified upstream or downstream limit defaults to the context range. |
+| `no-opposite` | Excludes opposing lanes in lane and leader/follower searches. A geographic search ignores this setting and issues a warning. |
+| `leader/follower` | Requires lane offsets. The Python and C++ helpers set them. |
+| `lanes` + `lateral distance` | With no maneuver filter, SUMO uses the lateral search. |
+| `leader/follower` + `lateral distance` | With no `turn` filter, SUMO uses the leader and follower search. |
+| `turn` with other road-network filters | Combines junction foes with candidates from the applicable lane, leader/follower, or lateral searches. The `foeDistToJunction` parameter limits which vehicles approaching the junction count as foes. |
 
 # Client library methods
 
