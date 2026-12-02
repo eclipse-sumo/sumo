@@ -2560,7 +2560,30 @@ MSLCM_SL2015::checkBlockingVehicles(
     int result = 0;
     for (int i = 0; i < vehicles.numSublanes(); ++i) {
         CLeaderDist vehDist = vehicles[i];
-        if (vehDist.first != 0 && myCFRelated.count(vehDist.first) == 0) {
+        if (vehDist.first != nullptr) {
+            const bool cfRelated = myCFRelated.count(vehDist.first) != 0;
+            if (cfRelated) {
+                if (leaderLane == nullptr || isOpposite() || !vehDist.first->isBidiOn(leaderLane)) {
+                    continue;
+                }
+                // An occupied stripe can overlap a vehicle whose actual footprint is still clear.
+                const double foeCenter = vehDist.first->getCenterOnEdge(leaderLane);
+                const double foeHalfWidth = 0.5 * vehDist.first->getVehicleType().getWidth();
+                const double foeRight = foeCenter - foeHalfWidth;
+                const double foeLeft = foeCenter + foeHalfWidth;
+                if (overlap(rightVehSide, leftVehSide, foeRight, foeLeft)
+                        || !overlap(rightNoOverlap, leftNoOverlap, foeRight, foeLeft)) {
+                    continue;
+                }
+                // The car-following response needs enough physical space even at emergency deceleration.
+                const MSCFModel& egoModel = ego->getCarFollowModel();
+                const MSCFModel& foeModel = vehDist.first->getCarFollowModel();
+                const double brakeGap = egoModel.brakeGap(ego->getSpeed(), egoModel.getEmergencyDecel(), 0)
+                                        + foeModel.brakeGap(vehDist.first->getSpeed(), foeModel.getEmergencyDecel(), 0);
+                if (vehDist.second + ego->getVehicleType().getMinGap() >= brakeGap) {
+                    continue;
+                }
+            }
             const MSVehicle* leader = vehDist.first;
             const MSVehicle* follower = ego;
             if (!leaders) {
@@ -2586,9 +2609,9 @@ MSLCM_SL2015::checkBlockingVehicles(
             }
 #endif
             if (overlapAny) {
-                const bool oncoming = leaderLane != nullptr && !isOpposite() && leader->isBidiOn(leaderLane);
+                const bool oncoming = cfRelated || (leaderLane != nullptr && !isOpposite() && leader->isBidiOn(leaderLane));
                 // A newly shared sublane must leave room for both vehicles to brake.
-                const bool unsafeOncoming = oncoming && !overlapBefore
+                const bool unsafeOncoming = oncoming && (!overlapBefore || cfRelated)
                                             && vehDist.second < leader->getBrakeGap() + ego->getBrakeGap();
                 if (vehDist.second < 0 || unsafeOncoming) {
                     if (overlapBefore && !overlapDest && !outsideEdge()) {
