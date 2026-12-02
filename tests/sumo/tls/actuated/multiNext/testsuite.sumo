@@ -32,6 +32,9 @@ request_or_skip_blocked_left
 # the stalled arm has robust detection due to increased detector length
 request_or_skip_blocked_left_detLength
 
+# Preserve real requests and clear served ones when the detector reaches the stop line
+request_stopline_after_green
+
 # This test checks that the dynamic phase skipping feature works correctly relatively to detected traffic on a bicycle lane.
 bike_skip
 

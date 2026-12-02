@@ -1,0 +1,12 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <inductionLoop id="stopline" lane="SC_0" pos="-20" length="20" file="NUL" mesoTLS="true"/>
+    <tlLogic id="C" type="actuated" programID="requests" offset="0">
+        <phase duration="10" minDur="10" maxDur="11" state="GgrrGgrr"/>
+        <phase duration="3" state="yyrryyrr"/>
+        <phase duration="5" state="rrrrrrrr" next="3 0"/>
+        <phase duration="10" state="rrGgrrGg"/>
+        <phase duration="3" state="rryyrryy"/>
+        <phase duration="5" state="rrrrrrrr" next="3 0"/>
+        <param key="SC_0" value="stopline"/>
+    </tlLogic>
+</additional>
