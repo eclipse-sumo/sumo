@@ -58,6 +58,8 @@ def get_options(args=None):
                     "'prefix'.src.xml, 'prefix'.dst.xml and 'prefix'.via.xml")
     op.add_argument("--edge-type-file", category="input", dest="typeFactorFile",
                     help="Load a file that defines probability factors for specific edge types (each line with 'TYPE FLOAT')")  # noqa
+    op.add_argument("--edge-type-probability-file", category="input", dest="typeProbabilityFile", type=op.file,
+                    help="load target endpoint probabilities by routing type (each line with 'TYPE PROBABILITY')")
     # output
     op.add_argument("-o", "--output-trip-file", category="output", dest="tripfile", type=op.route_file,
                     default="trips.trips.xml",
@@ -314,6 +316,9 @@ def get_options(args=None):
                 typeID, factor = line.split()
                 options.typeFactors[typeID] = float(factor)
 
+    options.typeProbabilities = (read_type_probabilities(options.typeProbabilityFile)
+                                 if options.typeProbabilityFile else None)
+
     if options.modes is not None:
         if 'modes' in options.tripattrs:
             print("Warning: ignoring --persontrip.modes because modes are set in --trip-attributes", file=sys.stderr)
@@ -327,6 +332,36 @@ def get_options(args=None):
         options.threads = os.cpu_count() // 2
 
     return options
+
+
+def read_type_probabilities(filename):
+    probabilities = {}
+    try:
+        with openz(filename) as stream:
+            for lineno, line in enumerate(stream, 1):
+                parts = line.split()
+                if not parts or parts[0].startswith("#"):
+                    continue
+                if len(parts) != 2:
+                    raise ValueError("%s:%s: expected TYPE PROBABILITY" % (filename, lineno))
+                edge_type, value = parts
+                if edge_type in probabilities:
+                    raise ValueError("%s:%s: duplicate routing type '%s'" % (filename, lineno, edge_type))
+                try:
+                    probability = float(value)
+                except ValueError:
+                    raise ValueError("%s:%s: invalid probability '%s'" % (filename, lineno, value))
+                if not 0 <= probability <= 1:
+                    raise ValueError("%s:%s: probability for routing type '%s' must be between 0 and 1" % (
+                        filename, lineno, edge_type))
+                probabilities[edge_type] = probability
+    except OSError as error:
+        raise ValueError("cannot read --edge-type-probability-file: %s" % error)
+    if not probabilities:
+        raise ValueError("%s: expected at least one routing type probability" % filename)
+    if math.fsum(probabilities.values()) > 1:
+        raise ValueError("%s: routing type probabilities must sum to at most 1" % filename)
+    return probabilities
 
 
 class InvalidGenerator(Exception):
@@ -657,10 +692,90 @@ def normalize_fringe_weights(net, weight_fun, options, connections, endpoint):
     return lambda edge: normalized.get(edge, 0.)
 
 
+def adjust_type_fringe_probability(type_shares, weights, shares, probability, endpoint):
+    mixed = [edge_type for edge_type in shares if all(weights[edge_type])]
+    min_fringe = math.fsum(type_shares[edge_type] for edge_type in shares if not weights[edge_type][0])
+    max_fringe = math.fsum(type_shares[edge_type] for edge_type in shares if weights[edge_type][1])
+    fixed_interior = any(not weights[edge_type][1] for edge_type in shares)
+    # Allow round-off in the sums of requested probabilities at the feasible boundaries.
+    tolerance = 4 * sys.float_info.epsilon
+    if ((probability < min_fringe and not math.isclose(probability, min_fringe, rel_tol=tolerance)) or
+            (probability > max_fringe and not math.isclose(probability, max_fringe, rel_tol=tolerance)) or
+            (probability == 1 and fixed_interior)):
+        raise InvalidGenerator("--fringe-probability %s is incompatible with routing type probabilities for %ss "
+                               "(feasible fringe share %.15g to %.15g)" % (
+                                   probability, endpoint, min_fringe, max_fringe))
+
+    if probability <= min_fringe:
+        donor, remaining = 1, 0.
+    elif probability >= max_fringe:
+        donor, remaining = 0, 0.
+    else:
+        current_fringe = math.fsum(cell_shares[1] for cell_shares in shares.values())
+        if probability == current_fringe:
+            return
+        if probability > current_fringe:
+            donor, remaining = 0, max_fringe - probability
+        else:
+            donor, remaining = 1, probability - min_fringe
+    movable = math.fsum(shares[edge_type][donor] for edge_type in mixed)
+    if movable > 0:
+        # Keep the same fraction of the donor mass in each mixed type.
+        fraction = max(0., min(1., remaining / movable))
+        for edge_type in mixed:
+            shares[edge_type][donor] *= fraction
+            shares[edge_type][1 - donor] = type_shares[edge_type] - shares[edge_type][donor]
+
+
+def normalize_type_weights(net, weight_fun, options, connections, endpoint):
+    type_shares = dict(options.typeProbabilities)
+    type_shares[None] = 1 - math.fsum(type_shares.values())
+    weights = defaultdict(lambda: ([], []))
+    for edge in net.getEdges():
+        weight = weight_fun(edge)
+        if not math.isfinite(weight) or weight < 0:
+            raise InvalidGenerator("invalid weight for %s edge '%s' with --edge-type-probability-file" % (
+                endpoint, edge.getID()))
+        edge_type = edge.getRoutingType()
+        group = edge_type if edge_type in type_shares else None
+        if weight > 0 and type_shares[group] > 0:
+            fringe = options.fringe_probability is not None and is_weighted_fringe(
+                edge, getattr(edge, connections), options)
+            weights[group][fringe].append((edge, weight))
+
+    shares = {}
+    for edge_type, share in type_shares.items():
+        if share > 0:
+            cells = weights[edge_type]
+            peak = max((weight for cell in cells for _, weight in cell), default=0.)
+            if peak == 0:
+                group = "unlisted routing types" if edge_type is None else "routing type '%s'" % edge_type
+                raise InvalidGenerator("--edge-type-probability-file requires positive %s weight for %s" % (
+                    endpoint, group))
+            totals = [math.fsum(weight / peak for _, weight in cell) for cell in cells]
+            total = math.fsum(totals)
+            shares[edge_type] = [share * (mass / total) for mass in totals]
+
+    if options.fringe_probability is not None:
+        adjust_type_fringe_probability(type_shares, weights, shares, options.fringe_probability, endpoint)
+
+    normalized = {}
+    for edge_type, cell_shares in shares.items():
+        for cell, share in zip(weights[edge_type], cell_shares):
+            if share > 0:
+                peak = max(weight for _, weight in cell)
+                total = math.fsum(weight / peak for _, weight in cell)
+                normalized.update((edge, ((weight / peak) / total) * share) for edge, weight in cell)
+    return lambda edge: normalized.get(edge, 0.)
+
+
 def buildEdgeGenerator(net, weight_fun, options, connections=None, endpoint=None):
     def build_generator(weights):
-        if connections is not None and options.fringe_probability is not None:
-            weights = normalize_fringe_weights(net, weights, options, connections, endpoint)
+        if connections is not None:
+            if options.typeProbabilities is not None:
+                weights = normalize_type_weights(net, weights, options, connections, endpoint)
+            elif options.fringe_probability is not None:
+                weights = normalize_fringe_weights(net, weights, options, connections, endpoint)
         return RandomEdgeGenerator(net, weights)
 
     intervals = getattr(weight_fun, 'intervals', None)

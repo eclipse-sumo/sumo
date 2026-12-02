@@ -42,5 +42,12 @@ routingType
 fringe_probability
 fringe_probability_loaded
 
+# Set endpoint probabilities by routing type and verify joint fringe targets
+edge_type_probability
+edge_type_fringe_probability
+edge_type_probability_unavailable
+edge_type_fringe_probability_incompatible
+edge_type_probability_invalid
+
 # load interval-dependent source and destination weights
 loaded_weights_intervals
