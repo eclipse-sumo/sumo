@@ -88,29 +88,11 @@ export(EXPORT SUMOConfig NAMESPACE SUMO:: FILE "${CMAKE_BINARY_DIR}/SUMOConfig.c
 
 configure_file(config.h.cmake config.h)
 
-# Find the Git index in regular checkouts and linked worktrees.
-if (EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../.git")
-    execute_process(COMMAND git rev-parse --git-path index
-                    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/.."
-                    OUTPUT_VARIABLE VERSION_DEP
-                    OUTPUT_STRIP_TRAILING_WHITESPACE
-                    ERROR_QUIET)
-    if (VERSION_DEP)
-        get_filename_component(VERSION_DEP "${VERSION_DEP}" ABSOLUTE
-                               BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
-    endif()
-    if (NOT EXISTS "${VERSION_DEP}")
-        unset(VERSION_DEP)
-    endif()
-endif()
-list(APPEND VERSION_DEP "${CMAKE_CURRENT_SOURCE_DIR}/../tools/build_config/version.py")
-
-# define version.h dependency
-add_custom_command(OUTPUT version.h
-                   COMMAND ${Python_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../tools/build_config/version.py ${CMAKE_CURRENT_BINARY_DIR}
-                   DEPENDS ${VERSION_DEP}
-                  )
-add_custom_target(generate-version-h DEPENDS version.h)
+# Check the Git version independently of index or tag file timestamps.
+add_custom_target(generate-version-h
+                  COMMAND ${Python_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/../tools/build_config/version.py" "${CMAKE_CURRENT_BINARY_DIR}"
+                  BYPRODUCTS version.h
+                  VERBATIM)
 set_property(TARGET generate-version-h PROPERTY FOLDER "CMake")
 
 # make the executable link line of libsumo*static available to the unit tests

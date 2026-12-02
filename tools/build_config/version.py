@@ -22,15 +22,13 @@ This script rebuilds "<BUILD_DIR>/src/version.h", the file which
  lets the applications know the version of their build.
 It does this by parsing the output of git describe where the function is
  implemented in sumolib.
-If the version file is newer than the .git index file or the revision cannot be
-determined any existing version.h is kept.
+The generated header is updated only when its version changes.
 """
 from __future__ import absolute_import
 from __future__ import print_function
 
-import os
 import sys
-from os.path import dirname, exists, getmtime, join, abspath
+from os.path import dirname, exists, join, abspath
 
 sys.path.append(dirname(dirname(abspath(__file__))))
 import sumolib  # noqa
@@ -56,8 +54,13 @@ def get_pep440_version():
 
 
 def create_version_file(versionFile, revision):
+    contents = '#define VERSION_STRING "%s"\n' % revision
+    if exists(versionFile):
+        with open(versionFile) as f:
+            if f.read() == contents:
+                return
     with open(versionFile, 'w') as f:
-        print('#define VERSION_STRING "%s"' % revision, file=f)
+        f.write(contents)
 
 
 def filter_pep440(input_name, output_name):
@@ -86,19 +89,13 @@ def main():
     versionFile = join(versionDir, 'version.h')
 
     gitDir = join(SUMO_ROOT, ".git")
-    vcsFile = join(gitDir, "index")
     try:
-        if os.path.isfile(gitDir):
-            # Linked worktrees store their index outside the source tree.
-            create_version_file(versionFile, get_version())
-        elif exists(vcsFile):
-            if not exists(versionFile) or getmtime(versionFile) < getmtime(vcsFile):
-                # vcsFile is newer. lets update the revision number
-                print('generating %s from revision in %s' % (versionFile, vcsFile))
-                create_version_file(versionFile, get_version())
-        else:
-            print("version control file '%s' not found" % vcsFile)
-        if not exists(versionFile):
+        if exists(gitDir):
+            revision = get_version()
+            # The fallback may identify only the last release. Preserve a known build revision.
+            if "+" in revision or not exists(versionFile):
+                create_version_file(versionFile, revision)
+        elif not exists(versionFile):
             print('trying to generate version file %s from existing header' % versionFile)
             create_version_file(versionFile, sumolib.version.fromVersionHeader())
     except Exception as e:
