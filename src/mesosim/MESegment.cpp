@@ -840,7 +840,9 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
     assert(veh->getEdge() == &getEdge() || getEdge().isInternal());
     // route continues
     Queue& q = myQueues[qIdx];
-    const double maxSpeedOnEdge = getVehicleMaxSpeed(*veh, qIdx);
+    const double maxSpeedOnEdge = myEdge.isInternal()
+                                  ? getVehicleMaxSpeed(*veh, qIdx)
+                                  : myEdge.getLanes()[qIdx]->getVehicleMaxSpeed(veh);
     const double uspeed = MAX2(maxSpeedOnEdge, MESO_MIN_SPEED);
     std::vector<MEVehicle*>& cars = q.getModifiableVehicles();
     MEVehicle* newLeader = nullptr; // first vehicle in the current queue
