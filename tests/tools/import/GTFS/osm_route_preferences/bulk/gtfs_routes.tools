@@ -17,7 +17,7 @@
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <route id="bus" edges="start fast end">
+    <route id="bus" edges="start preferred end">
         <stop busStop="gtfs_first" duration="10" until="0"/> <!-- Origin -->
         <stop busStop="gtfs_last" duration="10" until="300"/> <!-- Destination -->
     </route>
