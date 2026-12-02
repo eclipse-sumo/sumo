@@ -206,10 +206,8 @@ MSDevice_Bluelight::notifyMove(SUMOTrafficObject& veh, double /* oldPos */,
             if (distanceDelta <= 10 && veh.getID() != veh2->getID() && myInfluencedVehicles.count(veh2->getID()) > 0 && veh2->getSpeed() < 1) {
                 // set ev speed to 20 km/h 0 5.56 m/s
                 const double redSpeed = ego.getVehicleType().getParameter().getJMParam(SUMO_ATTR_JM_DRIVE_RED_SPEED, 5.56);
-                std::vector<std::pair<SUMOTime, double> > speedTimeLine;
-                speedTimeLine.push_back(std::make_pair(MSNet::getInstance()->getCurrentTimeStep(), veh.getSpeed()));
-                speedTimeLine.push_back(std::make_pair(MSNet::getInstance()->getCurrentTimeStep() + TIME2STEPS(2), redSpeed));
-                redLight.setSpeedTimeLine(speedTimeLine);
+                const SUMOTime now = MSNet::getInstance()->getCurrentTimeStep();
+                redLight.setSpeedTimeLine(now, veh.getSpeed(), now + TIME2STEPS(2), redSpeed);
             }
 
             // the perception of the sound of the siren should be around 25 meters
@@ -297,10 +295,8 @@ MSDevice_Bluelight::notifyMove(SUMOTrafficObject& veh, double /* oldPos */,
                 if (timeToArrival < TIME2STEPS(timeToBrake + 1)) {
                     // trigger emergency braking
                     const double decel = 0.5 * foe->getSpeed() * foe->getSpeed() / avi.dist;
-                    std::vector<std::pair<SUMOTime, double> > speedTimeLine;
-                    speedTimeLine.push_back(std::make_pair(SIMSTEP, foe->getSpeed()));
-                    speedTimeLine.push_back(std::make_pair(SIMSTEP + TIME2STEPS(foe->getSpeed() / decel), 0));
-                    microFoe->getInfluencer().setSpeedTimeLine(speedTimeLine);
+                    const double speed = foe->getSpeed();
+                    microFoe->getInfluencer().setSpeedTimeLine(SIMSTEP, speed, SIMSTEP + TIME2STEPS(speed / decel), 0);
                     //std::cout << SIMTIME << " foe=" << foe->getID() << " timeToBrake=" << timeToBrake << " timeToArrival=" << STEPS2TIME(timeToArrival) << " decel=" << decel << "\n";
                 }
             }
