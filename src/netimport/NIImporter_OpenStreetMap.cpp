@@ -3140,7 +3140,7 @@ NIImporter_OpenStreetMap::RelationHandler::applyRestriction() const {
                     if (myRestrictionException == SVC_IGNORING) {
                         from->removeFromConnections(cand, -1, -1, true);
                     } else {
-                        from->addEdge2EdgeConnection(cand, true, myRestrictionException);
+                        from->addEdge2EdgeConnection(cand, true, myRestrictionException, true);
                     }
                 }
             }
@@ -3148,7 +3148,7 @@ NIImporter_OpenStreetMap::RelationHandler::applyRestriction() const {
             if (myRestrictionException == SVC_IGNORING) {
                 from->removeFromConnections(to, -1, -1, true);
             } else {
-                from->addEdge2EdgeConnection(to, true, myRestrictionException);
+                from->addEdge2EdgeConnection(to, true, myRestrictionException, true);
                 for (NBEdge* cand : from->getToNode()->getOutgoingEdges()) {
                     if (!from->isConnectedTo(cand)) {
                         from->addEdge2EdgeConnection(cand, true);
