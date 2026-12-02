@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Reduced from TWLT_insertion2 seed 28 at time 692, before the oncoming collision. -->
+<snapshot xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="micro" version="v1.28.0-0000000000" time="692.00" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+    <rngState default="0" routeHandler="586" insertionControl="229" device="0" device.btreceiver="0" driverState="0" device.toc="0">
+        <rngLane index="0" state="0" />
+        <rngLane index="1" state="0" />
+        <rngLane index="2" state="9" />
+        <rngLane index="3" state="10" />
+        <rngLane index="4" state="0" />
+        <rngLane index="5" state="0" />
+        <rngLane index="6" state="0" />
+        <rngLane index="7" state="102" />
+        <rngLane index="8" state="0" />
+        <rngLane index="9" state="0" />
+        <rngLane index="10" state="0" />
+        <rngLane index="11" state="0" />
+        <rngLane index="12" state="19" />
+        <rngLane index="13" state="1" />
+        <rngLane index="14" state="113" />
+        <rngLane index="15" state="0" />
+        <rngLane index="16" state="632" />
+        <rngLane index="17" state="20" />
+        <rngLane index="18" state="0" />
+        <rngLane index="19" state="0" />
+        <rngLane index="20" state="454" />
+        <rngLane index="21" state="634" />
+        <rngLane index="22" state="363" />
+        <rngLane index="23" state="2240" />
+        <rngLane index="24" state="0" />
+        <rngLane index="25" state="0" />
+        <rngLane index="26" state="291" />
+        <rngLane index="27" state="0" />
+        <rngLane index="28" state="352" />
+        <rngLane index="29" state="764" />
+        <rngLane index="30" state="287" />
+        <rngLane index="31" state="0" />
+        <rngLane index="32" state="33" />
+        <rngLane index="33" state="48" />
+        <rngLane index="34" state="0" />
+        <rngLane index="35" state="0" />
+        <rngLane index="36" state="0" />
+        <rngLane index="37" state="0" />
+        <rngLane index="38" state="0" />
+        <rngLane index="39" state="0" />
+        <rngLane index="40" state="0" />
+        <rngLane index="41" state="0" />
+        <rngLane index="42" state="0" />
+        <rngLane index="43" state="0" />
+        <rngLane index="44" state="0" />
+        <rngLane index="45" state="0" />
+        <rngLane index="46" state="0" />
+        <rngLane index="47" state="0" />
+        <rngLane index="48" state="0" />
+        <rngLane index="49" state="0" />
+        <rngLane index="50" state="0" />
+        <rngLane index="51" state="0" />
+        <rngLane index="52" state="0" />
+        <rngLane index="53" state="0" />
+        <rngLane index="54" state="0" />
+        <rngLane index="55" state="0" />
+        <rngLane index="56" state="0" />
+        <rngLane index="57" state="0" />
+        <rngLane index="58" state="0" />
+        <rngLane index="59" state="0" />
+        <rngLane index="60" state="0" />
+        <rngLane index="61" state="0" />
+        <rngLane index="62" state="0" />
+        <rngLane index="63" state="0" />
+    </rngState>
+    <edgeControl lanes=":J2_7_0 -E2_1 E3_0 -E2_0 E2_0 -E1_0" />
+    <route id="!a" state="0" edges="-E2 -E1 E3" />
+    <route id="!b" state="0" edges="E1 E4" />
+    <delay number="16" begin="226" end="106" depart="10028.00" time="4133.00" speedFactor="1.21" decel="4.50" />
+    <vType id="DEFAULT_VEHTYPE" />
+    <vehicle id="a.14" depart="132.74" route="!a" distance="57.20 0" speedFactor="1.0304" state="192 674000 1 5.10 0 10.89 691000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="35.40 30.40 0.30" speed="0.30 3.76" angle="268.94" posLat="0.10" waitingTime="100000 1 8000 9000" lcStateBase="9762.00" />
+    <vehicle id="a.15" depart="147.94" route="!a" distance="57.20 0" speedFactor="1.1655" state="192 677000 1 5.10 0 9.50 691000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="20.73 15.73 8.68" speed="8.68 8.55" angle="270.00" posLat="0.00" waitingTime="100000 2 6000 7000 8000 10000" lcStateBase="32769.00" />
+    <vehicle id="a.16" depart="148.42" route="!a" distance="57.20 0" speedFactor="0.9381" state="192 679000 1 5.10 0 7.75 691000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="3.31 12.71 8.00" speed="8.00 7.39" angle="270.00" posLat="0.00" waitingTime="100000 0" lcStateBase="32769.00" />
+    <vehicle id="b.13" depart="170.38" departLane="1" route="!b" distance="0.00 0" speedFactor="1.0057" state="196 9223372036854774807 0 -1.00 0 0.00 0 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="5.10 0.10 0.00" speed="0.00 0.00" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" departSpeed="13.89" />
+    <lane id=":J2_3_0">
+        <link to="-E1_0">
+            <approaching id="a.16" arrivalTime="690444" arrivalSpeed="11.15" departSpeed="8.89" request="1" arrivalSpeedBraking="11.15" waitingTime="0" distance="4.69" />
+        </link>
+    </lane>
+    <lane id="-E1_0">
+        <vehicles value="a.16 a.15 a.14" />
+    </lane>
+</snapshot>

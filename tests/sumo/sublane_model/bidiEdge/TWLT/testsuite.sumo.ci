@@ -35,3 +35,6 @@ TWLT_overtaking
 # successive vehicles driving on the shared median lane to overtake multiple vehicles
 # 
 TWLT_overtaking2
+
+# opposing vehicle enters physical overlap across an already occupied sublane stripe
+TWLT_oncoming_footprint
