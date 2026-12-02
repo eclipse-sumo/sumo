@@ -62,7 +62,22 @@ with TemporaryDirectory() as temp:
     git(source, "add", ".")
     git(source, "commit", "--quiet", "-m", "Test release")
     git(source, "tag", "-a", "v1_29_0", "-m", "Test release")
-    print("Regular checkout matches revision:", version(source, root / "build") == expected(source))
+    regular = root / "build"
+    first = version(source, regular)
+    print("Regular checkout matches revision:", first == expected(source))
+
+    index = source / ".git/index"
+    before_tag = index.stat().st_mtime_ns
+    git(source, "tag", "--delete", "v1_29_0")
+    git(source, "tag", "-a", "v1_29_1", "-m", "New test release tag")
+    tagged = version(source, regular)
+    print("Regular checkout follows a tag change without an index update:",
+          before_tag == index.stat().st_mtime_ns and tagged != first and tagged == expected(source))
+
+    header = regular / "version.h"
+    unchanged = header.stat().st_mtime_ns
+    version(source, regular)
+    print("Unchanged revision keeps header timestamp:", unchanged == header.stat().st_mtime_ns)
 
     worktree = root / "linked source"
     git(source, "worktree", "add", "--quiet", "--detach", worktree)
