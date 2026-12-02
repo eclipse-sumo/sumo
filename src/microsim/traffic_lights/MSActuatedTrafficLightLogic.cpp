@@ -252,6 +252,9 @@ MSActuatedTrafficLightLogic::init(NLDetectorBuilder& nb) {
                 WRITE_WARNINGF(TL("At actuated tlLogic '%', minDur % is too short for a detector gap of %m."), getID(), time2string(minDur), toString(inductLoopPosition));
                 warn = false;
             }
+            // Mesoscopic loops measure a segment. Only use physical coverage for microscopic loops.
+            myInductLoops.back().coversStopLine = !MSGlobals::gUseMesoSim && loop->getLane() == lane
+                                                  && loop->getEndPosition() >= lane->getLength() - POSITION_EPS;
         }
     }
     // assign loops to phase index (myInductLoopsForPhase)
@@ -781,10 +784,29 @@ MSActuatedTrafficLightLogic::deactivateProgram() {
 }
 
 void
+MSActuatedTrafficLightLogic::recordDetectorGreenEnd(SUMOTime time) {
+    if (myShowDetectors || myHasMultiTarget) {
+        for (InductLoopInfo* loopInfo : myInductLoopsForPhase[myStep]) {
+            if (loopInfo->coversStopLine) {
+                loopInfo->lastGreenTime = time;
+            }
+        }
+    }
+}
+
+
+SUMOTime
+MSActuatedTrafficLightLogic::getDetectorLastGreen(const InductLoopInfo& loopInfo) const {
+    return loopInfo.coversStopLine && loopInfo.servedPhase[myStep] ? SIMSTEP : loopInfo.lastGreenTime;
+}
+
+
+void
 MSActuatedTrafficLightLogic::changeStepAndDuration(MSTLLogicControl& tlcontrol,
         SUMOTime simStep, int step, SUMOTime stepDuration) {
     // do not change timing if the phase changes
     if (step >= 0 && step != myStep) {
+        recordDetectorGreenEnd(simStep);
         myStep = step;
         myPhases[myStep]->myLastSwitch = MSNet::getInstance()->getCurrentTimeStep();
         setTrafficLightSignals(simStep);
@@ -888,6 +910,9 @@ MSActuatedTrafficLightLogic::trySwitch() {
             return multiTarget ? TIME2STEPS(1) : linkMinDur;
         }
     }
+    if (nextStep != myStep) {
+        recordDetectorGreenEnd(now);
+    }
     myStep = nextStep;
     assert(myStep <= (int)myPhases.size());
     assert(myStep >= 0);
@@ -952,7 +977,7 @@ MSActuatedTrafficLightLogic::gapControl() {
     // switch off active colors
     if (myShowDetectors) {
         for (InductLoopInfo& loopInfo : myInductLoops) {
-            if (loopInfo.lastGreenTime < loopInfo.loop->getLastDetectionTime()) {
+            if (getDetectorLastGreen(loopInfo) < loopInfo.loop->getLastDetectionTime()) {
                 loopInfo.loop->setSpecialColor(&RGBColor::RED);
             } else {
                 loopInfo.loop->setSpecialColor(nullptr);
@@ -1067,14 +1092,15 @@ int
 MSActuatedTrafficLightLogic::getDetectorPriority(const InductLoopInfo& loopInfo) const {
     MSInductLoop* loop = loopInfo.loop;
     const double actualGap = loop->getTimeSinceLastDetection();
+    const SUMOTime lastGreen = getDetectorLastGreen(loopInfo);
     if ((actualGap < loopInfo.maxGap && !loopInfo.isJammed())
-            || loopInfo.lastGreenTime < loop->getLastDetectionTime()) {
-        SUMOTime inactiveTime = MSNet::getInstance()->getCurrentTimeStep() - loopInfo.lastGreenTime;
+            || lastGreen < loop->getLastDetectionTime()) {
+        const SUMOTime inactiveTime = SIMSTEP - lastGreen;
         // @note. Inactive time could also be tracked regardless of current activity (to increase robustness in case of detection failure
         if (inactiveTime > myInactiveThreshold) {
 #ifdef DEBUG_PHASE_SELECTION
             if (DEBUG_COND) {
-                std::cout << "    loop=" << loop->getID() << " gap=" << loop->getTimeSinceLastDetection() << " lastGreen=" << STEPS2TIME(loopInfo.lastGreenTime)
+                std::cout << "    loop=" << loop->getID() << " gap=" << loop->getTimeSinceLastDetection() << " lastGreen=" << STEPS2TIME(lastGreen)
                           << " lastDetection=" << STEPS2TIME(loop->getLastDetectionTime()) << " inactive=" << STEPS2TIME(inactiveTime) << "\n";
             }
 #endif
