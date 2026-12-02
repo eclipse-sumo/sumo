@@ -1,0 +1,12 @@
+<pair id="A_A_B" from="A" to="A_B" cost="36.67"/>
+<pair id="A_B_C" from="A" to="B_C" cost="76.67"/>
+<pair id="A_C" from="A" to="C" cost="56.67"/>
+<pair id="A_B_A" from="A_B" to="A" cost="76.67"/>
+<pair id="A_B_B_C" from="A_B" to="B_C" cost="56.67"/>
+<pair id="A_B_C" from="A_B" to="C" cost="36.67"/>
+<pair id="B_C_A" from="B_C" to="A" cost="40.0"/>
+<pair id="B_C_A_B" from="B_C" to="A_B" cost="56.67"/>
+<pair id="B_C_C" from="B_C" to="C" cost="76.67"/>
+<pair id="C_A" from="C" to="A" cost="60.0"/>
+<pair id="C_A_B" from="C" to="A_B" cost="76.67"/>
+<pair id="C_B_C" from="C" to="B_C" cost="40.0"/>
