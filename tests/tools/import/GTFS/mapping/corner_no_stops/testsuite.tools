@@ -1,2 +1,6 @@
 default
 reduced_access_radius
+
+# Search near the boundary of the pedestrian-lane radius.
+access_radius_87
+access_radius_88
