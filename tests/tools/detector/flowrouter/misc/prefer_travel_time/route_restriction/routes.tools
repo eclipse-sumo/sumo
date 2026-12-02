@@ -1,0 +1,4 @@
+<routes>
+    <route id="begin_end.qPKW.0" edges="begin fast1 fast2 end"/>
+    <route id="begin_end.1.qPKW.0" edges="begin slow end"/>
+</routes>
