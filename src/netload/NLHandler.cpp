@@ -48,9 +48,9 @@
 #include <microsim/traffic_lights/MSRailSignalControl.h>
 #include <microsim/traffic_lights/MSRailSignalConstraint.h>
 #include <mesosim/MESegment.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/UtilExceptions.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/shapes/ShapeContainer.h>
 #include <utils/shapes/Shape.h>
 
@@ -283,7 +283,7 @@ NLHandler::myStartElement(int element,
             }
             case SUMO_TAG_STOPOFFSET: {
                 bool ok = true;
-                const StopOffset stopOffset(attrs, ok);
+                const StopOffset stopOffset = attrs.getStopOffset(ok);
                 if (!ok) {
                     WRITE_ERROR(myEdgeControlBuilder.reportCurrentEdgeOrLane());
                 } else {

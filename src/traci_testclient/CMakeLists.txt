@@ -24,9 +24,9 @@ set_target_properties(testlibsumostatic PROPERTIES OUTPUT_NAME testlibsumostatic
 set_target_properties(testlibsumostatic PROPERTIES OUTPUT_NAME_DEBUG testlibsumostatic${BINARY_SUFFIX}D)
 set_property(TARGET testlibsumostatic PROPERTY FOLDER "test_exe")
 if (FOX_FOUND)
-    target_link_libraries(testlibsumostatic ${sumoguilibs} libsumoguistatic)
+    target_link_libraries(testlibsumostatic ${sumo_gui_exe_libs})
 else ()
-    target_link_libraries(testlibsumostatic ${sumolibs} libsumostatic)
+    target_link_libraries(testlibsumostatic ${sumo_exe_libs})
 endif()
 add_test(NAME libsumostatictest COMMAND $<TARGET_FILE:testlibsumostatic>)
 

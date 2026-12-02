@@ -42,7 +42,8 @@ with TemporaryDirectory() as temp, redirect_stdout(io.StringIO()):
         (tools / name).write_text(stub, encoding="utf-8")
 
     builder = Builder({"outputDir": str(scenario), "publicTransport": True, "vehicles": {}, "poly": False}, True)
-    for artifact in ("net", "guisettings", "config", "run.bat"):
+    builder.routenames = []
+    for artifact in ("net", "guisettings", "config", "run.bat", "wizardcfg"):
         builder.filename(artifact, artifact, False)
         Path(builder.files[artifact]).touch()
     options = ["--trip-attributes", 'departLane="best"', "--seed", 43]
