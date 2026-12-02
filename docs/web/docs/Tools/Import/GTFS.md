@@ -68,6 +68,8 @@ Running time and mapping quality depends on testing the right candidate edges fo
 If some or all stops are known (i.e. from importing an OSM network with netconvert option **--ptstop-output** then these stops can be used as candidate locations by setting option **--stops** 
 This can greatly speed up search as it restricts candidates to all loaded stops within option **--radius** (default 150m) of the stop coordinate. If no loaded candidates exist, then all edges with suitable permissions are considered.
 
+A stop in a **--stops** file can carry a technical reference such as `<param key="ref:IFOPT" value="de:11000:900193002:1:50"/>`. If exactly one eligible candidate on the mapped route has a reference matching the GTFS `stop_id`, gtfs2pt uses its stop position. Otherwise it selects a position by proximity.
+
 !!! note
     When obtaining stops from **--ptstop-output** the option **--ptline-output** should be set as well because this improves the OSM based stop-to-edge mapping if the OSM stop locations are themselves ambiguous.
 
