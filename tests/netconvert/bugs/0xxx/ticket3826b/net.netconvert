@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02T20:04:26.780772+00:00 by Eclipse SUMO netconvert v1.28.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+    </output>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,200.00,100.00" origBoundary="0.00,0.00,200.00,100.00" projParameter="!"/>
+
+    <edge id=":b_0" function="internal">
+        <lane id=":b_0_0" index="0" disallow="pedestrian" speed="6.51" length="9.03" shape="98.40,4.00 98.75,1.55 99.80,-0.20 101.55,-1.25 104.00,-1.60"/>
+    </edge>
+    <edge id=":b_1" function="internal">
+        <lane id=":b_1_0" index="0" disallow="pedestrian" speed="13.89" length="11.20" shape="92.80,-4.80 104.00,-4.80"/>
+        <lane id=":b_1_1" index="1" disallow="pedestrian" speed="13.89" length="11.20" shape="92.80,-1.60 104.00,-1.60"/>
+    </edge>
+
+    <edge id="ab" from="a" to="b" priority="-1">
+        <lane id="ab_0" index="0" allow="pedestrian" speed="13.89" length="92.80" width="2.00" shape="0.00,-7.40 92.80,-7.40"/>
+        <lane id="ab_1" index="1" disallow="pedestrian" speed="13.89" length="92.80" shape="0.00,-4.80 92.80,-4.80"/>
+        <lane id="ab_2" index="2" disallow="pedestrian" speed="13.89" length="92.80" shape="0.00,-1.60 92.80,-1.60"/>
+    </edge>
+    <edge id="bc" from="b" to="c" priority="-1">
+        <lane id="bc_0" index="0" allow="pedestrian" speed="13.89" length="96.00" width="2.00" shape="104.00,-7.40 200.00,-7.40"/>
+        <lane id="bc_1" index="1" disallow="pedestrian" speed="13.89" length="96.00" shape="104.00,-4.80 200.00,-4.80"/>
+        <lane id="bc_2" index="2" disallow="pedestrian" speed="13.89" length="96.00" shape="104.00,-1.60 200.00,-1.60"/>
+    </edge>
+    <edge id="db" from="d" to="b" priority="-1">
+        <lane id="db_0" index="0" speed="13.89" length="96.00" shape="98.40,100.00 98.40,4.00"/>
+    </edge>
+
+    <junction id="a" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-8.40"/>
+    <junction id="b" type="priority" x="100.00" y="0.00" incLanes="db_0 ab_0 ab_1 ab_2" intLanes=":b_0_0 :b_1_0 :b_1_1" shape="96.80,4.00 100.00,4.00 100.44,1.78 101.00,1.00 101.78,0.44 102.78,0.11 104.00,0.00 104.00,-8.40 92.80,-8.40 92.80,0.00 95.02,0.44 95.80,1.00 96.36,1.78 96.69,2.78">
+        <request index="0" response="110" foes="110" cont="0"/>
+        <request index="1" response="000" foes="001" cont="0"/>
+        <request index="2" response="000" foes="001" cont="0"/>
+    </junction>
+    <junction id="c" type="dead_end" x="200.00" y="0.00" incLanes="bc_0 bc_1 bc_2" intLanes="" shape="200.00,-8.40 200.00,0.00"/>
+    <junction id="d" type="dead_end" x="100.00" y="100.00" incLanes="" intLanes="" shape="100.00,100.00 96.80,100.00"/>
+
+    <connection from="ab" to="bc" fromLane="1" toLane="1" via=":b_1_0" dir="s" state="M"/>
+    <connection from="ab" to="bc" fromLane="2" toLane="2" via=":b_1_1" dir="s" state="M"/>
+    <connection from="db" to="bc" fromLane="0" toLane="2" via=":b_0_0" dir="l" state="m"/>
+
+    <connection from=":b_0" to="bc" fromLane="0" toLane="2" dir="l" state="M"/>
+    <connection from=":b_1" to="bc" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from=":b_1" to="bc" fromLane="1" toLane="2" dir="s" state="M"/>
+
+</net>
