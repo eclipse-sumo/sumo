@@ -26,6 +26,7 @@ from __future__ import absolute_import
 import os
 import sys
 import io
+import math
 from xml.sax import saxutils
 from collections import defaultdict, namedtuple
 import pandas as pd
@@ -67,6 +68,9 @@ def add_options():
     op.add_argument("--original-lines", action="store_true", default=False,
                     dest="origLines", category="processing",
                     help="Do not distinguish line ids that have distinct stop sequences")
+    op.add_argument("--line-time-tolerance", type=op.time, default=0, dest="lineTimeTolerance",
+                    category="processing", help="Maximum deviation from a representative trip "
+                    "for grouping line IDs with the same stops (seconds)")
     op.add_argument("--join-blocks", action="store_true", default=False, dest="joinBlocks",
                     help="Do not concatenate trips by block_id")
     op.add_argument("--coupling",
@@ -84,6 +88,9 @@ def add_options():
 
 
 def check_options(options):
+    lineTolerance = getattr(options, "lineTimeTolerance", 0)
+    if not math.isfinite(lineTolerance) or lineTolerance < 0:
+        raise ValueError("--line-time-tolerance must be finite and nonnegative")
     if options.fcd is None:
         options.fcd = os.path.join('fcd', options.region)
     if options.gpsdat is None:
@@ -112,9 +119,11 @@ def groupRoutes(options, full_data_merged):
 
     modes = options.modes.split(",")
     timeIndex = 0
+    lineTolerance = 0 if options.origLines else getattr(options, "lineTimeTolerance", 0)
     lines = set()  # unique line ids
     for _, trip_data in full_data_merged.groupby('route_id'):
         seqs = {}  # stop sequence -> routeID, lineID
+        lineProfiles = defaultdict(list) if lineTolerance else None
         for trip_id, data in trip_data.groupby('trip_id'):
             stopSeq = []
             currentRoute = []
@@ -167,10 +176,23 @@ def groupRoutes(options, full_data_merged):
                     lineID = d.route_short_name.replace(" ", "_")
                     if not options.origLines:
                         baseLine = lineID
-                        i = 0
-                        while lineID in lines:
-                            i += 1
-                            lineID = "%s#%s" % (baseLine, i)
+                        matchingLine = None
+                        if lineProfiles is not None:
+                            stopIDs, departureTimes = zip(*stopSeq)
+                            profiles = lineProfiles[baseLine, stopIDs]
+                            for referenceTimes, referenceLine in profiles:
+                                if all(abs(a - b) <= lineTolerance for a, b in zip(departureTimes, referenceTimes)):
+                                    matchingLine = referenceLine
+                                    break
+                        if matchingLine is None:
+                            i = 0
+                            while lineID in lines:
+                                i += 1
+                                lineID = "%s#%s" % (baseLine, i)
+                            if lineProfiles is not None:
+                                profiles.append((departureTimes, lineID))
+                        else:
+                            lineID = matchingLine
                     lines.add(lineID)
                     seqs[stopSeq] = trip_id, lineID
                     routes[mode][trip_id] = currentRoute
