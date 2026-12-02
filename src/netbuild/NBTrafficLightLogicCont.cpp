@@ -26,7 +26,7 @@
 #include <utils/common/MsgHandler.h>
 #include <utils/common/ToString.h>
 #include <utils/common/IDSupplier.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/options/OptionsCont.h>
 #include "NBTrafficLightLogic.h"
 #include "NBTrafficLightLogicCont.h"
@@ -378,7 +378,6 @@ NBTrafficLightLogicCont::setTLControllingInformation(const NBEdgeCont& ec, const
 
 void
 NBTrafficLightLogicCont::setOpenDriveSignalParameters() {
-    Definitions definitions = getDefinitions();
     for (NBTrafficLightDefinition* def : getDefinitions()) {
         std::map<NBEdge*, std::string> defaultSignalIDs;
         for (const NBConnection& con : def->getControlledLinks()) {

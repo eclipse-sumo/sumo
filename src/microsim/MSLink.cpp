@@ -25,9 +25,12 @@
 #include <iostream>
 #include <algorithm>
 #include <limits>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/RandHelper.h>
 #include <utils/common/StringTokenizer.h>
+#ifdef HAVE_FOX
+#include <utils/common/ScopedLocker.h>
+#endif
 #include "MSNet.h"
 #include "MSJunction.h"
 #include "MSJunctionLogic.h"
@@ -738,6 +741,9 @@ MSLink::setApproaching(const SUMOVehicle* approaching, const SUMOTime arrivalTim
         std::cout << "\n";
     }
 #endif
+#ifdef HAVE_FOX
+    ScopedLocker<> lock(myApproachingVehiclesMutex, MSGlobals::gNumSimThreads > 1);
+#endif
     if (MSGlobals::gUseMesoSim) {
         // - in meso, setApproaching may be called multiple times without intermediate removeApproaching (whenever a vehicle is blocked in MELoop::checkCar)
         // explicit erasure is necessary because emplace does nothing if the key already exists
@@ -748,6 +754,26 @@ MSLink::setApproaching(const SUMOVehicle* approaching, const SUMOTime arrivalTim
     myApproachingVehicles.emplace(approaching,
                                   ApproachingVehicleInformation(arrivalTime, leaveTime, arrivalSpeed, leaveSpeed, setRequest,
                                           arrivalSpeedBraking, waitingTime, dist, approaching->getSpeed(), latOffset));
+}
+
+
+void
+MSLink::updateApproaching(const SUMOVehicle* approaching, const SUMOTime arrivalTime, const double arrivalSpeed, const double leaveSpeed,
+                          const bool setRequest, const double arrivalSpeedBraking, const SUMOTime waitingTime, double dist, double latOffset) {
+    {
+#ifdef HAVE_FOX
+        ScopedLocker<> lock(myApproachingVehiclesMutex, MSGlobals::gNumSimThreads > 1);
+#endif
+        auto it = myApproachingVehicles.find(approaching);
+        if (it != myApproachingVehicles.end()) {
+            const SUMOTime leaveTime = getLeaveTime(arrivalTime, arrivalSpeed, leaveSpeed, approaching->getVehicleType().getLength());
+            it->second = ApproachingVehicleInformation(arrivalTime, leaveTime, arrivalSpeed, leaveSpeed, setRequest,
+                         arrivalSpeedBraking, waitingTime, dist, approaching->getSpeed(), latOffset);
+            return;
+        }
+    }
+    // setApproaching locks itself
+    setApproaching(approaching, arrivalTime, arrivalSpeed, leaveSpeed, setRequest, arrivalSpeedBraking, waitingTime, dist, latOffset);
 }
 
 
@@ -764,6 +790,9 @@ MSLink::setApproaching(const SUMOVehicle* approaching, ApproachingVehicleInforma
         }
         std::cout << "\n";
     }
+#endif
+#ifdef HAVE_FOX
+    ScopedLocker<> lock(myApproachingVehiclesMutex, MSGlobals::gNumSimThreads > 1);
 #endif
     myApproachingVehicles.emplace(approaching, ai);
 }
@@ -789,6 +818,9 @@ MSLink::removeApproaching(const SUMOVehicle* veh) {
         }
         std::cout << "\n";
     }
+#endif
+#ifdef HAVE_FOX
+    ScopedLocker<> lock(myApproachingVehiclesMutex, MSGlobals::gNumSimThreads > 1);
 #endif
     myApproachingVehicles.erase(veh);
 }
@@ -1424,7 +1456,9 @@ MSLink::writeApproaching(OutputDevice& od, const std::string fromLaneID) const {
         for (auto it : myApproachingVehicles) {
             toSort.push_back(std::make_pair(it.second.arrivalTime, it.first));
         }
-        std::sort(toSort.begin(), toSort.end());
+        std::sort(toSort.begin(), toSort.end(), [](const std::pair<SUMOTime, const SUMOVehicle*>& a, const std::pair<SUMOTime, const SUMOVehicle*>& b) {
+            return a.first < b.first || (a.first == b.first && a.second->getNumericalID() < b.second->getNumericalID());
+        });
         for (std::vector<std::pair<SUMOTime, const SUMOVehicle*> >::const_iterator it = toSort.begin(); it != toSort.end(); ++it) {
             od.openTag("approaching");
             const ApproachingVehicleInformation& avi = myApproachingVehicles.find(it->second)->second;
@@ -1620,8 +1654,13 @@ MSLink::getLeaderInfo(const MSVehicle* ego, double dist, std::vector<const MSPer
     }
     // this is an exit link
     const double extraGap = ego != nullptr ? ego->getVehicleType().getParameter().getJMParam(SUMO_ATTR_JM_EXTRA_GAP, 0) : 0;
+    const bool checkPersons = ego != nullptr && MSNet::getInstance()->hasPersons();
     for (int i = 0; i < (int)myFoeLanes.size(); ++i) {
         const MSLane* foeLane = myFoeLanes[i];
+        if (!checkPersons && foeLane->anyVehiclesBegin() == foeLane->anyVehiclesEnd()) {
+            // no vehicle and no person can be a leader here
+            continue;
+        }
         const MSLink* foeExitLink = foeLane->getLinkCont()[0];
         // distance from the querying vehicle to the crossing point with foeLane
         double distToCrossing = dist - myConflicts[i].getLengthBehindCrossing(this);

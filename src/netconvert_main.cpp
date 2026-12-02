@@ -36,11 +36,11 @@
 #include <utils/options/OptionsCont.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/RandHelper.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/distribution/DistributionCont.h>
 #include <utils/xml/XMLSubSys.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/FileHelpers.h>
 #include <utils/geom/GeoConvHelper.h>
 
@@ -75,7 +75,7 @@ fillOptions() {
     NIFrame::fillOptions(oc);
     NBFrame::fillOptions(oc, false);
     NWFrame::fillOptions(oc, false);
-    RandHelper::insertRandOptions(oc);
+    SystemFrame::insertRandOptions(oc);
     oc.doRegister("plain-input-prefix", 'q', new Option_String());
     oc.addDescription("plain-input-prefix", "Input",
                       TL("Read plain XML input files PREFIX.nod.xml, PREFIX.edg.xml, PREFIX.con.xml, "
@@ -145,11 +145,11 @@ main(int argc, char** argv) {
         if (oc.isDefault("aggregate-warnings")) {
             oc.setDefault("aggregate-warnings", "5");
         }
-        MsgHandler::initOutputOptions();
+        SystemFrame::initOutputOptions();
         if (!checkOptions()) {
             throw ProcessError();
         }
-        RandHelper::initRandGlobal();
+        SystemFrame::initRandGlobal();
         // build the projection
         if (!GeoConvHelper::init(oc)) {
             throw ProcessError(TL("Could not build projection!"));

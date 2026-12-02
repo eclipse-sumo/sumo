@@ -1,3 +1,7 @@
+# Vehicle flows triggered by containers
+ride_triggeredFlow
+ride_triggeredFlow_mixed
+
 # containers with a single transport
 transport
 tranship_containersPerHour

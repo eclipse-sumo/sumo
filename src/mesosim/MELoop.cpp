@@ -69,7 +69,12 @@ MELoop::simulate(SUMOTime tMax) {
         MSEdgeControl& ec = MSNet::getInstance()->getEdgeControl();
         for (const MSEdge* const edge : ec.getEdges()) {
             // needs to be called every stop because meso position one step t+1 depends on the position computed in step t
-            edge->getMesoPositions();
+            for (MESegment* segment = MSGlobals::gMesoNet->getSegmentForEdge(*edge);
+                    segment != nullptr; segment = segment->getNextSegment()) {
+                if (segment->getCarNumber() > 0) {
+                    segment->updateMesoPositions();
+                }
+            }
         }
     }
     while (!myLeaderCars.empty()) {
@@ -407,6 +412,14 @@ MELoop::buildSegmentsFor(const MSEdge& e, const OptionsCont& oc) {
                      : new MESegment(id, e, nextSegment, slength, e.getLanes()[0]->getSpeedLimit(), s, multiQueue, edgeType);
         multiQueue = laneQueue;
         nextSegment = newSegment;
+    }
+    if (MSGlobals::gMesoInterpolatePos) {
+        // Accumulate in edge order to preserve the interpolated positions.
+        double offset = 0;
+        for (MESegment* segment = newSegment; segment != nullptr; segment = segment->getNextSegment()) {
+            segment->setStartOffset(offset);
+            offset += segment->getLength();
+        }
     }
     while (e.getNumericalID() >= static_cast<int>(myEdges2FirstSegments.size())) {
         myEdges2FirstSegments.push_back(0);

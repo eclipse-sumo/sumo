@@ -246,6 +246,14 @@ public:
         return myQueues[index].getVehicles();
     }
 
+    /// @brief Update interpolated positions for all vehicles on this segment
+    void updateMesoPositions() const;
+
+    /// @brief Invalidate the cached interpolated positions
+    void invalidateMesoPositions() const {
+        myMesoPositionUpdateTime = SUMOTime_MIN;
+    }
+
     inline SUMOTime getQueueBlockTime(int index) const {
         assert(index < (int)myQueues.size());
         return myQueues[index].getBlockTime();
@@ -321,6 +329,9 @@ public:
      * @return the average speed on the segment
      */
     double getMeanSpeed(bool useCache) const;
+
+    /// @brief Maximum vehicle speed for the given queue, accounting for internal junction segments.
+    double getVehicleMaxSpeed(const MEVehicle& veh, int queueIndex) const;
 
     /// @brief reset myLastMeanSpeedUpdate
     void resetCachedSpeeds();
@@ -527,6 +538,10 @@ public:
         myTLSPenalty = false;
     }
 
+    void setStartOffset(double offset) {
+        myStartOffset = offset;
+    }
+
     /// @brief convert net time gap (leader back to follower front) to gross time gap (leader front to follower front)
     inline SUMOTime getMinTauWithVehLength(double lengthWithGap, double vehicleTau) const {
         return (SUMOTime)((double)myTau_ff * vehicleTau + lengthWithGap * myTau_length);
@@ -672,7 +687,13 @@ protected:
     /// @brief the time at which myMeanSpeed was last updated
     mutable SUMOTime myLastMeanSpeedUpdate;
 
+    /// @brief The time step of the last interpolated position update
+    mutable SUMOTime myMesoPositionUpdateTime = SUMOTime_MIN;
+
 private:
+    /// @brief Distance from the start of the edge for position interpolation
+    double myStartOffset = 0;
+
     /// @brief Invalidated copy constructor.
     MESegment(const MESegment&);
 

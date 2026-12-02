@@ -124,6 +124,7 @@ FXDEFMAP(GUIApplicationWindow) GUIApplicationWindowMap[] = {
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_J_TOGGLEDRAWJUNCTIONSHAPE,      GUIApplicationWindow::onCmdToggleDrawJunctionShape),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_K_OPENTLSPROGRAMS,              GUIApplicationWindow::onCmdToggleSecondaryShape),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_F_FULSCREENMODE,                GUIApplicationWindow::onCmdFullScreen),
+    FXMAPFUNC(SEL_CHORE,    MID_HOTKEY_CTRL_F_FULSCREENMODE,                GUIApplicationWindow::onChoreLeaveFullScreen),
     FXMAPFUNC(SEL_COMMAND,  MID_LISTINTERNAL,                               GUIApplicationWindow::onCmdListInternal),
     FXMAPFUNC(SEL_COMMAND,  MID_LISTPARKING,                                GUIApplicationWindow::onCmdListParking),
     FXMAPFUNC(SEL_COMMAND,  MID_LISTTELEPORTING,                            GUIApplicationWindow::onCmdListTeleporting),
@@ -151,6 +152,7 @@ FXDEFMAP(GUIApplicationWindow) GUIApplicationWindowMap[] = {
     FXMAPFUNC(SEL_COMMAND,  MID_DELAY_TOGGLE,                                           GUIApplicationWindow::onCmdDelayToggle),
     FXMAPFUNC(SEL_COMMAND,  MID_DEMAND_SCALE,                                           GUIApplicationWindow::onCmdDemandScale),
     FXMAPFUNC(SEL_COMMAND,  MID_CLEARMESSAGEWINDOW,                                     GUIApplicationWindow::onCmdClearMsgWindow),
+    FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_SHIFT_W_TOGGLEMESSAGEWINDOW,                GUIApplicationWindow::onCmdToggleMessageWindow),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_B_BREAKPOINT,                                    GUIApplicationWindow::onCmdBreakpoint),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_ALT_B_BREAKPOINT_EARLY,                          GUIApplicationWindow::onCmdBreakpointEarly),
     // Stats
@@ -192,6 +194,7 @@ FXDEFMAP(GUIApplicationWindow) GUIApplicationWindowMap[] = {
     FXMAPFUNC(SEL_COMMAND,  MID_TUTORIAL,                                               GUIApplicationWindow::onCmdTutorial),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_SHIFT_F11_HALLOFFAME,                            GUIApplicationWindow::onCmdHallOfFame),
     FXMAPFUNC(SEL_COMMAND,  MID_FEEDBACK,                                               GUIApplicationWindow::onCmdFeedback),
+    FXMAPFUNC(SEL_COMMAND,  MID_NEWS,                                                   GUIMainWindow::onCmdNews),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_F12_ABOUT,                                       GUIApplicationWindow::onCmdAbout),
     // forward requests to the active view
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_SHIFT_J_LOCATEJUNCTION,      GUIApplicationWindow::onCmdLocate),
@@ -452,6 +455,7 @@ GUIApplicationWindow::create() {
         myOnlineMaps["OSM"] = "https://www.openstreetmap.org/?mlat=%lat&mlon=%lon&zoom=18&layers=M";
     }
     updateTimeLCDTooltip();
+    checkNews();
 }
 
 
@@ -600,11 +604,11 @@ GUIApplicationWindow::fillMenuBar() {
     GUIDesigns::buildFXMenuCommandShortcut(mySettingsMenu,
                                            TL("Application Settings"), "Ctrl+H", TL("Open a Dialog for Application Settings editing."),
                                            nullptr, this, MID_HOTKEY_CTRL_H_APPSETTINGS_OPENEDGETYPES);
-    myGamingModeCheckbox = new FXMenuCheck(mySettingsMenu,
-                                           TL("Gaming Mode\tCtrl+G\tToggle gaming mode on/off."),
-                                           this, MID_HOTKEY_CTRL_G_GAMINGMODE_TOGGLEGRID);
     GUIDesigns::buildFXMenuCommandShortcut(mySettingsMenu,
-                                           TL("Full Screen Mode"), "Ctrl+F", TL("Toggle full screen mode on/off."),
+                                           TL("Gaming Mode"), "Ctrl+G", TL("Toggle gaming mode on/off."),
+                                           nullptr, this, MID_HOTKEY_CTRL_G_GAMINGMODE_TOGGLEGRID);
+    GUIDesigns::buildFXMenuCommandShortcut(mySettingsMenu,
+                                           TL("Full Screen Mode"), "Ctrl+F or F11", TL("Toggle full screen mode on/off."),
                                            GUIIconSubSys::getIcon(GUIIcon::FULL_SCREEN), this, MID_HOTKEY_CTRL_F_FULSCREENMODE);
     // build Locate menu
     myLocatorMenu = new FXMenuPane(this);
@@ -647,10 +651,10 @@ GUIApplicationWindow::fillMenuBar() {
     myControlMenu = new FXMenuPane(this);
     GUIDesigns::buildFXMenuTitle(myMenuBar, TL("Simulation"), nullptr, myControlMenu);
     GUIDesigns::buildFXMenuCommandShortcut(myControlMenu,
-                                           TL("Run"), "A,space", TL("Start/ Resume the simulation."),
+                                           TL("Run"), "A or Spacebar", TL("Start/ Resume the simulation."),
                                            GUIIconSubSys::getIcon(GUIIcon::START), this, MID_HOTKEY_CTRL_A_STARTSIMULATION_OPENADDITIONALELEMENTS);
     GUIDesigns::buildFXMenuCommandShortcut(myControlMenu,
-                                           TLC("Simulation", "Stop"), "S,space", TL("Halt the simulation."),
+                                           TLC("Simulation", "Stop"), "S or Spacebar", TL("Halt the simulation."),
                                            GUIIconSubSys::getIcon(GUIIcon::STOP), this, MID_HOTKEY_CTRL_S_STOPSIMULATION_SAVENETWORK);
     GUIDesigns::buildFXMenuCommandShortcut(myControlMenu,
                                            TL("Step"), "D", TL("Perform one simulation step."),
@@ -698,6 +702,8 @@ GUIApplicationWindow::fillMenuBar() {
     new FXMenuSeparator(myWindowMenu);
     GUIDesigns::buildFXMenuCheckbox(myWindowMenu, TL("Show Status Line"), TL("Toggle the Status Bar on/off."), myStatusbar, FXWindow::ID_TOGGLESHOWN);
     GUIDesigns::buildFXMenuCheckbox(myWindowMenu, TL("Show Message Window"), TL("Toggle the Message Window on/off."), myMessageWindow, FXWindow::ID_TOGGLESHOWN);
+    GUIDesigns::buildFXMenuCommandShortcut(myWindowMenu, TL("Toggle Message Window and Status Line"), "Ctrl+Shift+W", TL("Show or hide both the Message Window and the Status Line."),
+                                           nullptr, this, MID_HOTKEY_CTRL_SHIFT_W_TOGGLEMESSAGEWINDOW);
     GUIDesigns::buildFXMenuCheckbox(myWindowMenu, TL("Show Simulation Time"), TL("Toggle the Simulation Time on/off."), myToolBar3, FXWindow::ID_TOGGLESHOWN);
     GUIDesigns::buildFXMenuCheckbox(myWindowMenu, TL("Show Simulation Delay"), TL("Toggle the Simulation Delay Entry on/off."), myToolBar4, FXWindow::ID_TOGGLESHOWN);
     addToWindowsMenu(myWindowMenu);
@@ -724,6 +730,8 @@ GUIApplicationWindow::fillMenuBar() {
                                            nullptr, this, MID_TUTORIAL);
     GUIDesigns::buildFXMenuCommandShortcut(myHelpMenu, TL("&Feedback"), "", TL("Open feedback dialog."),
                                            nullptr, this, MID_FEEDBACK);
+    GUIDesigns::buildFXMenuCommandShortcut(myHelpMenu, TL("&News"), "", TL("Show the latest SUMO news."),
+                                           nullptr, this, MID_NEWS);
     new FXMenuSeparator(myHelpMenu);
     GUIDesigns::buildFXMenuCommandShortcut(myHelpMenu, TL("&About"), "F12", TL("About sumo-gui."),
                                            GUIIconSubSys::getIcon(GUIIcon::SUMO_MINI), this, MID_HOTKEY_F12_ABOUT);
@@ -1279,7 +1287,7 @@ GUIApplicationWindow::onCmdSaveConfig(FXObject*, FXSelector, void*) {
         return 1;
     }
     const std::string file = MFXUtils::assureExtension(opendialog).text();
-    std::ofstream out(XMLSubSys::transcodeToLocal(file));
+    std::ofstream out(StringUtils::transcodeLocal(file, true));
     if (out.good()) {
         OptionsCont::getOptions().writeConfiguration(out, true, false, false, file, true);
         setStatusBarText(TLF("Configuration saved to %.", file));
@@ -1509,6 +1517,13 @@ GUIApplicationWindow::onCmdClearMsgWindow(FXObject*, FXSelector, void*) {
 
 
 long
+GUIApplicationWindow::onCmdToggleMessageWindow(FXObject*, FXSelector, void*) {
+    toggleMessageWindowAndStatusBar(myMessageWindow);
+    return 1;
+}
+
+
+long
 GUIApplicationWindow::onCmdBreakpoint(FXObject*, FXSelector, void*) {
     // see updateTimeLCD for the DELTA_T
     if (myRunThread->networkAvailable()) {
@@ -1644,13 +1659,15 @@ GUIApplicationWindow::onCmdAppSettings(FXObject*, FXSelector, void*) {
 
 long
 GUIApplicationWindow::onCmdGaming(FXObject*, FXSelector, void*) {
-    if (myGLWindows.empty()) {
+    // without a view, the gaming mode can only be left
+    if (myGLWindows.empty() && !myAmGaming) {
         return 1;
     }
     myAmGaming = !myAmGaming;
-    myGLWindows[0]->getView()->editVisualisationSettings()->gaming = myAmGaming;
+    if (!myGLWindows.empty()) {
+        myGLWindows[0]->getView()->editVisualisationSettings()->gaming = myAmGaming;
+    }
     if (myAmGaming) {
-        myGamingModeCheckbox->setCheck(TRUE);
         myMenuBar->hide();
         myStatusbar->hide();
         myToolBar1->hide();
@@ -1672,7 +1689,6 @@ GUIApplicationWindow::onCmdGaming(FXObject*, FXSelector, void*) {
         myEmergencyVehicleLabel->setFgColor(MFXUtils::getFXColor(RGBColor::RED));
         myTotalDistanceLabel->setFgColor(MFXUtils::getFXColor(RGBColor::RED));
     } else {
-        myGamingModeCheckbox->setCheck(FALSE);
         myMenuBar->show();
         myStatusbar->show();
         myToolBar1->show();
@@ -1728,11 +1744,12 @@ GUIApplicationWindow::onCmdToggleSecondaryShape(FXObject*, FXSelector, void*) {
 
 long
 GUIApplicationWindow::onCmdFullScreen(FXObject*, FXSelector, void*) {
-    if (myGLWindows.empty()) {
+    if (myGLWindows.empty() && !myAmFullScreen) {
         return 1;
     }
     myAmFullScreen = !myAmFullScreen;
     if (myAmFullScreen) {
+        myWasMaximizedBeforeFullScreen = isMaximized();
         getApp()->reg().writeIntEntry("SETTINGS", "x", getX());
         getApp()->reg().writeIntEntry("SETTINGS", "y", getY());
         getApp()->reg().writeIntEntry("SETTINGS", "width", getWidth());
@@ -1759,20 +1776,32 @@ GUIApplicationWindow::onCmdFullScreen(FXObject*, FXSelector, void*) {
         }
         update();
     } else {
-        place(PLACEMENT_VISIBLE);
         setDecorations(DECOR_ALL);
-        restore();
         myToolBar3->show();
-        myAmGaming = !myAmGaming;
+        // re-apply the gaming mode (it is left if no view remains)
+        myAmGaming = myGLWindows.empty() || !myAmGaming;
         onCmdGaming(nullptr, 0, nullptr);
-        setWidth(getApp()->reg().readIntEntry("SETTINGS", "width", 600));
-        setHeight(getApp()->reg().readIntEntry("SETTINGS", "height", 400));
-        setX(getApp()->reg().readIntEntry("SETTINGS", "x", 150));
-        setY(getApp()->reg().readIntEntry("SETTINGS", "y", 150));
+        if (!myWasMaximizedBeforeFullScreen) {
+            restore();
+            position(getApp()->reg().readIntEntry("SETTINGS", "x", 150),
+                     getApp()->reg().readIntEntry("SETTINGS", "y", 150),
+                     getApp()->reg().readIntEntry("SETTINGS", "width", 600),
+                     getApp()->reg().readIntEntry("SETTINGS", "height", 400));
+        }
     }
     // show or hide the full screen hint
     for (GUIGlChildWindow* const window : myGLWindows) {
         window->getView()->update();
+    }
+    return 1;
+}
+
+
+long
+GUIApplicationWindow::onChoreLeaveFullScreen(FXObject*, FXSelector, void*) {
+    // a (re)load opens a new view, so the full screen mode is kept
+    if (myAmFullScreen && myGLWindows.empty() && !myAmLoading) {
+        onCmdFullScreen(nullptr, 0, nullptr);
     }
     return 1;
 }

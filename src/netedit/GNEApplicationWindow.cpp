@@ -20,6 +20,7 @@
 /****************************************************************************/
 
 #include <gui/dialogs/GUIDialog_Feedback.h>
+#include <utils/common/StringUtils.h>
 #include <netbuild/NBFrame.h>
 #include <netedit/changes/GNEChange_EdgeType.h>
 #include <netedit/dialogs/basic/GNEQuestionBasicDialog.h>
@@ -53,7 +54,7 @@
 #include <netimport/NITypeLoader.h>
 #include <netimport/NIXMLTypesHandler.h>
 #include <netwrite/NWFrame.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <fxkeys.h>
 #include <utils/foxtools/MFXLinkLabel.h>
 #include <utils/foxtools/MFXMenuCheckIcon.h>
@@ -417,12 +418,14 @@ FXDEFMAP(GNEApplicationWindow) GNEApplicationWindowMap[] = {
     FXMAPFUNC(SEL_COMMAND, MID_GNE_POSTPROCESSINGPYTHONTOOL,    GNEApplicationWindow::onCmdPostProcessingPythonTool),
     // toolbar windows
     FXMAPFUNC(SEL_COMMAND,  MID_CLEARMESSAGEWINDOW, GNEApplicationWindow::onCmdClearMsgWindow),
+    FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_SHIFT_W_TOGGLEMESSAGEWINDOW, GNEApplicationWindow::onCmdToggleMessageWindow),
     // toolbar help
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_F1_ONLINEDOCUMENTATION,  GNEApplicationWindow::onCmdHelp),
     FXMAPFUNC(SEL_COMMAND,  MID_CHANGELOG,                      GNEApplicationWindow::onCmdChangelog),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEYS,                        GNEApplicationWindow::onCmdHotkeys),
     FXMAPFUNC(SEL_COMMAND,  MID_TUTORIAL,                       GNEApplicationWindow::onCmdTutorial),
     FXMAPFUNC(SEL_COMMAND,  MID_FEEDBACK,                       GNEApplicationWindow::onCmdFeedback),
+    FXMAPFUNC(SEL_COMMAND,  MID_NEWS,                           GUIMainWindow::onCmdNews),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_F12_ABOUT,               GNEApplicationWindow::onCmdAbout),
     // alt + <number>
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_ALT_0_TOGGLEEDITOPTION,  GNEApplicationWindow::onCmdToggleEditOptions),
@@ -669,6 +672,7 @@ GNEApplicationWindow::create() {
             maximize();
         }
     }
+    checkNews();
 }
 
 
@@ -1338,6 +1342,13 @@ GNEApplicationWindow::onUpdOpen(FXObject* sender, FXSelector, void*) {
 long
 GNEApplicationWindow::onCmdClearMsgWindow(FXObject*, FXSelector, void*) {
     myMessageWindow->clear();
+    return 1;
+}
+
+
+long
+GNEApplicationWindow::onCmdToggleMessageWindow(FXObject*, FXSelector, void*) {
+    toggleMessageWindowAndStatusBar(myMessageWindow);
     return 1;
 }
 
@@ -3747,7 +3758,7 @@ GNEApplicationWindow::onCmdSaveNeteditConfig(FXObject* sender, FXSelector sel, v
         // get netedit config file
         auto neteditConfigFile = myFileBucketHandler->getDefaultFilename(FileBucket::Type::NETEDIT_CONFIG);
         // configuration
-        std::ofstream out(XMLSubSys::transcodeToLocal(neteditConfigFile));
+        std::ofstream out(StringUtils::transcodeLocal(neteditConfigFile, true));
         if (out.good()) {
             const auto& neteditOptions = OptionsCont::getOptions();
             // write netedit config
@@ -3762,7 +3773,7 @@ GNEApplicationWindow::onCmdSaveNeteditConfig(FXObject* sender, FXSelector sel, v
             if (myFileBucketHandler->isFilenameDefined(FileBucket::Type::SUMO_CONFIG)) {
                 // get SumoConfig file
                 const auto sumoConfigFile = myFileBucketHandler->getDefaultFilename(FileBucket::Type::SUMO_CONFIG);
-                std::ofstream sumoCfg(XMLSubSys::transcodeToLocal(sumoConfigFile));
+                std::ofstream sumoCfg(StringUtils::transcodeLocal(sumoConfigFile, true));
                 if (sumoCfg.good()) {
                     // before saving sumo config, check if force enable option junction-taz
                     if (myNet->getAttributeCarriers()->requireJunctionTazOption()) {
@@ -3888,7 +3899,7 @@ GNEApplicationWindow::onCmdSaveSumoConfig(FXObject* sender, FXSelector sel, void
         // get SumoConfig file
         const auto sumoConfigFile = myFileBucketHandler->getDefaultFilename(FileBucket::Type::SUMO_CONFIG);
         // confinguration
-        std::ofstream out(XMLSubSys::transcodeToLocal(sumoConfigFile));
+        std::ofstream out(StringUtils::transcodeLocal(sumoConfigFile, true));
         if (out.good()) {
             // before saving sumo config, check if force enable option junction-taz
             if (myNet->getAttributeCarriers()->requireJunctionTazOption()) {
@@ -3905,7 +3916,7 @@ GNEApplicationWindow::onCmdSaveSumoConfig(FXObject* sender, FXSelector sel, void
                 // get netedit config file
                 auto neteditConfigFile = myFileBucketHandler->getDefaultFilename(FileBucket::Type::NETEDIT_CONFIG);
                 // configuration
-                std::ofstream neteditCfg(XMLSubSys::transcodeToLocal(neteditConfigFile));
+                std::ofstream neteditCfg(StringUtils::transcodeLocal(neteditConfigFile, true));
                 if (neteditCfg.good()) {
                     // write netedit config
                     neteditOptions.writeConfiguration(neteditCfg, true, false, false, myFileBucketHandler->getDefaultFolder(FileBucket::Type::NETEDIT_CONFIG), true);

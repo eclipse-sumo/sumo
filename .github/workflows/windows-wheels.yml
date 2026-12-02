@@ -2,8 +2,9 @@ name: windows-wheels
 
 on:
   push:            # run on push events
-    paths-ignore:  # but ignore everything in the docs subfolder
+    paths-ignore:  # but ignore documentation and markdown files
       - 'docs/**'
+      - '**/*.md'
       - 'src/gui*/**'
       - 'src/netedit/**'
       - 'tests/netedit/**'
@@ -11,9 +12,18 @@ on:
       - '**'
     tags:
       - '*'
-  pull_request:    # run on pull requests
-    paths-ignore:  # but ignore everything in the docs subfolder
-      - 'docs/**'
+  pull_request:    # run on pull requests, but only if something relevant for the wheels changed
+    paths:
+      - 'CMakeLists.txt'
+      - 'build_config/**'
+      - 'pysrc/**'
+      - 'src/libsumo/**'
+      - 'src/libtraci/**'
+      - 'tests/complex/traci/**'
+      - 'tools/traci/**'
+      - 'tools/sumolib/**'
+      - '.github/workflows/*wheels.yml'
+      - '.github/workflows/generate-matrix.yml'
   workflow_dispatch:
   schedule:
     - cron:  '5 1 * * *'

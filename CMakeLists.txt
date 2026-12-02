@@ -24,6 +24,7 @@ option(ENABLE_EIGEN "Enable Eigen for overhead wire simulation" ON)
 option(ENABLE_FMT "Enable {fmt} library" ON)
 option(ENABLE_GTEST "Enable Google Test for unit testing" ON)
 option(ENABLE_GDAL "Enable GDAL for shapefile and geotiff support" ${CHECK_OPTIONAL_LIBS})
+option(ENABLE_CURL "Enable libcurl for fetching the release news in sumo-gui and netedit" ${CHECK_OPTIONAL_LIBS})
 option(ENABLE_FFMPEG "Enable FFMPEG for video recording" ${CHECK_OPTIONAL_LIBS})
 option(ENABLE_OSG "Enable OpenSceneGraph for 3D view" ${CHECK_OPTIONAL_LIBS})
 option(ENABLE_GL2PS "Enable GL2PS for vector graphics export" ${CHECK_OPTIONAL_LIBS})
@@ -93,6 +94,8 @@ if (CCACHE_SUPPORT)
             message(STATUS "Found sccache: ${SCCACHE_PROGRAM}")
             set(CMAKE_C_COMPILER_LAUNCHER "${SCCACHE_PROGRAM}")
             set(CMAKE_CXX_COMPILER_LAUNCHER "${SCCACHE_PROGRAM}")
+            # sccache cannot cache /Zi (shared pdb), so embed the debug information (policy CMP0141 NEW uses this variable)
+            set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<$<CONFIG:Debug,RelWithDebInfo>:Embedded>")
             if (CMAKE_BUILD_TYPE STREQUAL "Debug")
                 string(REPLACE "/Zi" "/Z7" CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG}")
                 string(REPLACE "/Zi" "/Z7" CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG}")
@@ -365,6 +368,7 @@ if (SUMO_LIBRARIES AND WIN32)
     file(GLOB GEOS_PATH "${SUMO_LIBRARIES}/geos-*")
     file(GLOB GRPC_PATH "${SUMO_LIBRARIES}/grpc-*")
     file(GLOB BOOST_PATH "${SUMO_LIBRARIES}/boost-*")
+    file(GLOB CURL_PATH "${SUMO_LIBRARIES}/dependencies/curl-*")
     if (MSVC_VERSION GREATER 1919)
         # fmt and gettext in SUMOLibraries only work with MSVC 2019 and later
         file(GLOB FMT_PATH "${SUMO_LIBRARIES}/fmt-*")
@@ -374,7 +378,7 @@ if (SUMO_LIBRARIES AND WIN32)
     set(ZLIB_ROOT "${ZLIB_PATH}")
 
     # set all paths in prefix
-    set(CMAKE_PREFIX_PATH "${CMAKE_PREFIX_PATH};${ZLIB_PATH};${GRPC_PATH};${EIGEN3_PATH};${XERCES_PATH};${PROJ_PATH};${FOX_PATH};${FREETYPE_PATH};${GETTEXT_PATH};${GETTEXT_PATH}/tools/gettext;${ARROW_PATH};${LZ4_PATH};${ZSTD_PATH};${BZIP2_PATH};${THRIFT_PATH};${GDAL_PATH};${FFMPEG_PATH};${OSG_PATH};${GL2PS_PATH};${GEOS_PATH};${BOOST_PATH}")
+    set(CMAKE_PREFIX_PATH "${CMAKE_PREFIX_PATH};${ZLIB_PATH};${GRPC_PATH};${EIGEN3_PATH};${XERCES_PATH};${PROJ_PATH};${FOX_PATH};${FREETYPE_PATH};${GETTEXT_PATH};${GETTEXT_PATH}/tools/gettext;${ARROW_PATH};${LZ4_PATH};${ZSTD_PATH};${BZIP2_PATH};${THRIFT_PATH};${GDAL_PATH};${FFMPEG_PATH};${OSG_PATH};${GL2PS_PATH};${GEOS_PATH};${BOOST_PATH};${CURL_PATH}")
     # save in variable SUMO_LIBRARIES_DLL all paths to dll files
     file(GLOB SUMO_LIBRARIES_DLL "${XERCES_PATH}/bin/*.dll"
                                  "${ZLIB_PATH}/bin/*.dll"
@@ -624,6 +628,17 @@ if (ENABLE_GDAL)
     endif (GDAL_FOUND)
 endif ()
 
+if (ENABLE_CURL AND HAVE_FOX)
+    # libcurl (for the news feed of the GUI applications)
+    find_package(CURL)
+    if (CURL_FOUND)
+        include_directories(SYSTEM ${CURL_INCLUDE_DIRS})
+        set(HAVE_CURL 1)
+        set(CURL_LIBRARY CURL::libcurl)
+        set(ENABLED_FEATURES "${ENABLED_FEATURES} CURL")
+    endif (CURL_FOUND)
+endif ()
+
 if (ENABLE_FFMPEG AND HAVE_FOX)
     # FFMPEG (for recording videos)
     find_package(FFMPEG)
@@ -704,19 +719,6 @@ endif ()
 include_directories(${CMAKE_CURRENT_BINARY_DIR}/src)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src)
 
-set(commonlibs
-        utils_distribution utils_handlers utils_shapes utils_options
-        utils_xml utils_geom utils_common utils_importio utils_iodevices utils_traction_wire foreign_tcpip
-        ${XercesC_LIBRARIES} ${ZLIB_LIBRARIES} ${PROJ_LIBRARY} ${Intl_LIBRARIES} ${FMT_LIBRARY} ${PARQUET_LIBRARY} ${CMAKE_DL_LIBS})
-if (WIN32)
-    set(commonlibs ${commonlibs} ws2_32)
-endif ()
-if (PPROF)
-    set(commonlibs ${commonlibs} profiler)
-endif ()
-set(commonvehiclelibs
-        utils_emissions foreign_phemlight foreign_phemlight_V5 utils_vehicle ${commonlibs} ${FOX_LIBRARY})
-
 # set custom name and folder for ALL_BUILD and ZERO_CHECK in visual studio solutions
 set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 set_property(GLOBAL PROPERTY PREDEFINED_TARGETS_FOLDER "CMake")
@@ -782,7 +784,6 @@ endif ()
 install(DIRECTORY data/ DESTINATION ${DATA_PATH}data COMPONENT data)
 install(DIRECTORY tools/ DESTINATION ${DATA_PATH}tools
         USE_SOURCE_PERMISSIONS COMPONENT tools
-        PATTERN "build_config/sumo" EXCLUDE  # needed for the scikit build
         PATTERN "calibration" EXCLUDE
         PATTERN "lisum-core" EXCLUDE
         PATTERN "lisum-gui" EXCLUDE
@@ -795,8 +796,7 @@ install(DIRECTORY tools/ DESTINATION ${DATA_PATH}tools
         PATTERN "*.pyc" EXCLUDE
         PATTERN "*.egg-info" EXCLUDE
         PATTERN ".git" EXCLUDE)
-# this is a hack which works only with a non-isolated build
-install(DIRECTORY tools/libsumo/ DESTINATION libsumo COMPONENT tools_libsumo EXCLUDE_FROM_ALL
+install(DIRECTORY ${CMAKE_BINARY_DIR}/tools/libsumo/ DESTINATION libsumo COMPONENT tools_libsumo EXCLUDE_FROM_ALL
         PATTERN "__pycache__" EXCLUDE
         PATTERN "*.pyc" EXCLUDE)
 if (PROJ_DATA_DIR)
@@ -1069,7 +1069,7 @@ if (GIT_FOUND)
         COMMAND find tools/contributed/saga/ tools/contributed/traci4matlab -type f | grep -v .git | xargs cp --parents --target-dir sumo-${PACKAGE_VERSION}
         COMMAND ${Python_EXECUTABLE} tools/build_config/version.py --pep440 sumo-${PACKAGE_VERSION}/tools/sumolib/version.py
         COMMAND ${Python_EXECUTABLE} tools/build_config/version.py --pep440 sumo-${PACKAGE_VERSION}/tools/traci/__init__.py
-        COMMAND ${Python_EXECUTABLE} tools/build_config/version.py --pep440 sumo-${PACKAGE_VERSION}/tools/libsumo/__init__.py
+        COMMAND ${Python_EXECUTABLE} tools/build_config/version.py --pep440 sumo-${PACKAGE_VERSION}/pysrc/libsumo/__init__.py
         COMMAND mkdir sumo-${PACKAGE_VERSION}/include
         COMMAND cp ${CMAKE_BINARY_DIR}/src/version.h sumo-${PACKAGE_VERSION}/include
         COMMAND zip -rq sumo-src-${PACKAGE_VERSION}.zip sumo-${PACKAGE_VERSION}

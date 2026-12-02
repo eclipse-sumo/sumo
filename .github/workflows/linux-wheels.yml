@@ -2,8 +2,9 @@ name: linux-wheels
 
 on:
   push:            # run on push events
-    paths-ignore:  # but ignore everything in the docs subfolder
+    paths-ignore:  # but ignore documentation and markdown files
       - 'docs/**'
+      - '**/*.md'
       - 'src/gui*/**'
       - 'src/netedit/**'
       - 'tests/netedit/**'
@@ -11,9 +12,18 @@ on:
       - '**'
     tags:
       - '*'
-  pull_request:    # run on pull requests
-    paths-ignore:  # but ignore everything in the docs subfolder
-      - 'docs/**'
+  pull_request:    # run on pull requests, but only if something relevant for the wheels changed
+    paths:
+      - 'CMakeLists.txt'
+      - 'build_config/**'
+      - 'pysrc/**'
+      - 'src/libsumo/**'
+      - 'src/libtraci/**'
+      - 'tests/complex/traci/**'
+      - 'tools/traci/**'
+      - 'tools/sumolib/**'
+      - '.github/workflows/*wheels.yml'
+      - '.github/workflows/generate-matrix.yml'
   workflow_dispatch:
 
 concurrency:
@@ -25,4 +35,5 @@ jobs:
   call-cibuildwheel:
     uses: ./.github/workflows/cibuildwheel.yml
     with:
-      os: "ubuntu-latest,ubuntu-24.04-arm"
+      # ARM wheels are built and tested on pushes and manual runs.
+      os: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'ubuntu-latest,ubuntu-24.04-arm' }}

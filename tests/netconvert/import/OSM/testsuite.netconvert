@@ -112,6 +112,7 @@ tostmannplatz
 
 # import key junction=circular
 junction_circular
+roundabout_guess_tags
 
 # one incoming arm doesn't have a tls but the central junction should still be considered as controlled
 guess-signals.slack
@@ -130,6 +131,14 @@ crossings_no_barrier
 
 # read highway=busway
 busway
+busway_lanes
+turning_restrictions_prefix
 bugs
 
 join_separate
+
+# directional lane counts (#10315), lanes:both_ways, and lanes:bus*/lanes:psv* (#10406)
+lanes_directional
+
+# reverse oneway (-1) unsuffixed :lanes routing and contraflow exemptions
+oneway_reverse_lanes
