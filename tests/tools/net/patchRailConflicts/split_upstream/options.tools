@@ -1,1 +1,2 @@
 --split-offset 50 --split-range 80
+--net-file "$TEXTTEST_HOME/tools/net/patchRailConflicts/split_range/input_net.net.xml"
