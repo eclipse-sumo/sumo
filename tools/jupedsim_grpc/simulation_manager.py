@@ -416,7 +416,7 @@ class SimulationManager:
             stages = ", ".join(f"stage_{s}" for s in stage_ids)
             if jps.__version__ >= '2':
                 lines = [f"rt = [simulation.target(id) for id in [{stages}]]",
-                         "route = [jps.FixedTransition(source, target) for source, target in zip([jps.AGENT_LOCATION] + rt, rt)]",
+                         "route = [jps.FixedTransition(source, target) for source, target in zip([jps.AGENT_LOCATION] + rt, rt)]",  # noqa
                          f"journey_{journey_id} = simulation.add_route(route).id"]
             else:
                 lines = [f"journey_description_{journey_id} = jps.JourneyDescription(stage_ids=[{stages}])"]

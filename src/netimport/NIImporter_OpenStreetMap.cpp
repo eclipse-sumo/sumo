@@ -83,8 +83,11 @@ public:
         if (e1->myNoLanes != e2->myNoLanes) {
             return e1->myNoLanes > e2->myNoLanes;
         }
-        if (e1->myNoLanesForward != e2->myNoLanesForward) {
-            return e1->myNoLanesForward > e2->myNoLanesForward;
+        if (e1->myDirForward.lanes != e2->myDirForward.lanes) {
+            return e1->myDirForward.lanes > e2->myDirForward.lanes;
+        }
+        if (e1->myDirBackward.lanes != e2->myDirBackward.lanes) {
+            return e1->myDirBackward.lanes > e2->myDirBackward.lanes;
         }
         if (e1->myMaxSpeed != e2->myMaxSpeed) {
             return e1->myMaxSpeed > e2->myMaxSpeed;
@@ -643,14 +646,17 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
         }
     }
     double bikeLaneWidth = tc.getEdgeTypeBikeLaneWidth(type);
+    const bool reverseOneway = (e->myIsOneWay == "-1" || e->myIsOneWay == "reverse");
     const std::string& onewayBike = e->myExtraTags["oneway:bicycle"];
     if (onewayBike == "false" || onewayBike == "no" || onewayBike == "0") {
-        e->myCyclewayType = e->myCyclewayType == WAY_UNKNOWN ? WAY_BACKWARD : (WayType)(e->myCyclewayType | WAY_BACKWARD);
+        const WayType contraBike = reverseOneway ? WAY_FORWARD : WAY_BACKWARD;
+        e->myCyclewayType = e->myCyclewayType == WAY_UNKNOWN ? contraBike : (WayType)(e->myCyclewayType | contraBike);
     }
 
     const bool addBikeLane = bikeLaneWidth != NBEdge::UNSPECIFIED_WIDTH ||
                              (myImportBikeAccess && (((e->myCyclewayType & WAY_BOTH) != 0 || e->myExtraTags.count("segregated") != 0) &&
-                                     !(e->myCyclewayType == WAY_BACKWARD && (e->myBuswayType & WAY_BOTH) != 0)));
+                                     !(e->myCyclewayType == WAY_BACKWARD && (e->myBuswayType & WAY_BOTH) != 0) &&
+                                     !(reverseOneway && e->myCyclewayType == WAY_FORWARD && (e->myBuswayType & WAY_BOTH) != 0)));
     if (addBikeLane && bikeLaneWidth == NBEdge::UNSPECIFIED_WIDTH) {
         bikeLaneWidth = OptionsCont::getOptions().getFloat("default.bikelane-width");
     }
@@ -682,58 +688,72 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
             addBackward = true;
         }
     }
+    if (e->myNoLanes == 0) {
+        WRITE_WARNINGF(TL("Skipping edge '%' because it has zero lanes."), id);
+        return newIndex;
+    }
+    const Edge::DirLaneInfo& dirFwd = e->myDirForward;
+    const Edge::DirLaneInfo& dirBwd = e->myDirBackward;
+    const bool hasForwardBusLanes = myImportLaneAccess && dirFwd.busLanes > 0;
+    const bool hasBackwardBusLanes = myImportLaneAccess && dirBwd.busLanes > 0;
     // if we had been able to extract the number of lanes, override the highway type default
     if (e->myNoLanes > 0) {
         if (addForward && !addBackward) {
-            numLanesForward = e->myNoLanesForward > 0 ? e->myNoLanesForward : e->myNoLanes;
+            numLanesForward = dirFwd.lanes > 0 ? dirFwd.lanes : (dirBwd.lanes > 0 ? MAX2(1, e->myNoLanes - dirBwd.lanes) : e->myNoLanes);
         } else if (!addForward && addBackward) {
-            numLanesBackward = e->myNoLanesForward < 0 ? -e->myNoLanesForward : e->myNoLanes;
+            numLanesBackward = dirBwd.lanes > 0 ? dirBwd.lanes : (dirFwd.lanes > 0 ? MAX2(1, e->myNoLanes - dirFwd.lanes) : e->myNoLanes);
         } else {
-            if (e->myNoLanesForward > 0) {
-                numLanesForward = e->myNoLanesForward;
-            } else if (e->myNoLanesForward < 0) {
-                numLanesForward = e->myNoLanes + e->myNoLanesForward;
+            if (dirFwd.lanes > 0 && dirBwd.lanes > 0) {
+                numLanesForward = dirFwd.lanes;
+                numLanesBackward = dirBwd.lanes;
+            } else if (dirFwd.lanes > 0) {
+                numLanesForward = dirFwd.lanes;
+                numLanesBackward = MAX2(1, e->myNoLanes - dirFwd.lanes - e->myNoLanesBothWays);
+            } else if (dirBwd.lanes > 0) {
+                numLanesBackward = dirBwd.lanes;
+                numLanesForward = MAX2(1, e->myNoLanes - dirBwd.lanes - e->myNoLanesBothWays);
             } else {
-                numLanesForward = (int) std::ceil(e->myNoLanes / 2.0);
+                const int effectiveLanes = e->myNoLanesBothWays > 0 ? MAX2(2, e->myNoLanes - e->myNoLanesBothWays) : e->myNoLanes;
+                numLanesForward = MAX2(1, (int)std::ceil(effectiveLanes / 2.0));
+                numLanesBackward = MAX2(1, effectiveLanes - numLanesForward);
             }
-            numLanesBackward = e->myNoLanes - numLanesForward;
-            // sometimes ways are tagged according to their physical width of a single
-            // lane but they are intended for traffic in both directions
-            numLanesForward = MAX2(1, numLanesForward);
-            numLanesBackward = MAX2(1, numLanesBackward);
         }
-    } else if (e->myNoLanes == 0) {
-        WRITE_WARNINGF(TL("Skipping edge '%' because it has zero lanes."), id);
-        return newIndex;
     } else {
-        // the total number of lanes is not known but at least one direction
-        if (e->myNoLanesForward > 0) {
-            numLanesForward = e->myNoLanesForward;
-        } else if ((e->myBuswayType & WAY_FORWARD) != 0 && (extraDis & SVC_PASSENGER) == 0) {
-            // if we have a busway lane, yet cars may drive this implies at least two lanes
-            numLanesForward = MAX2(numLanesForward, 2);
-        }
-        if (e->myNoLanesForward < 0) {
-            numLanesBackward = -e->myNoLanesForward;
-        } else if ((e->myBuswayType & WAY_BACKWARD) != 0 && (extraDis & SVC_PASSENGER) == 0) {
-            // if we have a busway lane, yet cars may drive this implies at least two lanes
-            numLanesBackward = MAX2(numLanesBackward, 2);
-        }
-        if (myAnnotateDefaults && e->myNoLanesForward == 0) {
+        auto resolveUnmarked = [&](const Edge::DirLaneInfo& dir, WayType buswayBit, bool hasBus, int& numLanes) {
+            if (dir.lanes > 0) {
+                numLanes = dir.lanes;
+            } else if (((e->myBuswayType & buswayBit) != 0 || hasBus) && (extraDis & SVC_PASSENGER) == 0) {
+                // if we have a busway lane, yet cars may drive this implies at least two lanes
+                numLanes = MAX2(numLanes, MAX2(2, (hasBus ? dir.busLanes : 1) + 1));
+            } else if (hasBus) {
+                numLanes = MAX2(numLanes, dir.busLanes);
+            }
+        };
+        resolveUnmarked(dirFwd, WAY_FORWARD, hasForwardBusLanes, numLanesForward);
+        resolveUnmarked(dirBwd, WAY_BACKWARD, hasBackwardBusLanes, numLanesBackward);
+        if (myAnnotateDefaults && dirFwd.lanes == 0 && dirBwd.lanes == 0) {
             defaults.push_back(SUMO_ATTR_NUMLANES);
         }
     }
-    // deal with busways that run in the opposite direction of a one-way street
-    if (!addForward && (e->myBuswayType & WAY_FORWARD) != 0) {
-        addForward = true;
-        forwardPermissions = SVC_BUS;
-        numLanesForward = 1;
-    }
-    if (!addBackward && (e->myBuswayType & WAY_BACKWARD) != 0) {
-        addBackward = true;
-        backwardPermissions = SVC_BUS;
-        numLanesBackward = 1;
-    }
+    // deal with busways / contraflow exemptions (oneway:<mode>=no) running opposite a one-way street
+    const SVCPermissions motorContra = e->myOnewayContraPermissions & ~SVC_BICYCLE;
+    auto openContra = [&](bool& addDir, SVCPermissions& dirPerms, int& numLanes,
+                          const Edge::DirLaneInfo& dir, WayType buswayBit, bool hasBus, bool isContraSide) {
+        if (!addDir && ((e->myBuswayType & buswayBit) != 0
+                        || (isContraSide && motorContra != 0)
+                        || (hasBus && dir.hasExplicitDirBus))) {
+            addDir = true;
+            SVCPermissions perms = (isContraSide ? e->myOnewayContraPermissions : (SVCPermissions)0)
+                                   | (hasBus ? dir.busClasses : (SVCPermissions)0);
+            if ((e->myBuswayType & buswayBit) != 0) {
+                perms |= SVC_BUS;
+            }
+            dirPerms = perms != 0 ? perms : (SVCPermissions)SVC_BUS;
+            numLanes = dir.lanes > 0 ? dir.lanes : (hasBus ? dir.busLanes : 1);
+        }
+    };
+    openContra(addForward, forwardPermissions, numLanesForward, dirFwd, WAY_FORWARD, hasForwardBusLanes, reverseOneway);
+    openContra(addBackward, backwardPermissions, numLanesBackward, dirBwd, WAY_BACKWARD, hasBackwardBusLanes, !reverseOneway);
     // width is meant for raw lane count before adding sidewalks or cycleways
     const int taggedLanes = (addForward ? numLanesForward : 0) + (addBackward ? numLanesBackward : 0);
     if (e->myWidth > 0 && e->myWidthLanesForward.size() == 0 && e->myWidthLanesBackward.size() == 0 && taggedLanes != 0
@@ -749,7 +769,7 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
     } else if (myAnnotateDefaults) {
         defaults.push_back(SUMO_ATTR_SPEED);
     }
-    double speedBackward = speed;
+    double speedBackward = (e->myMaxSpeedBase != MAXSPEED_UNGIVEN) ? e->myMaxSpeedBase : speed;
     if (e->myMaxSpeedBackward != MAXSPEED_UNGIVEN) {
         speedBackward = e->myMaxSpeedBackward;
         addBackward = true;
@@ -938,7 +958,7 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
             nbe->setParameter(NBTrafficLightDefinition::OSM_DIRECTION, "forward");
         }
         nbe->setPermissions(forwardPermissions, -1);
-        if ((e->myBuswayType & WAY_FORWARD) != 0) {
+        if ((e->myBuswayType & WAY_FORWARD) != 0 && (forwardPermissions & SVC_PASSENGER) != 0) {
             nbe->setPermissions(SVC_BUS, 0);
         }
         applyChangeProhibition(nbe, e->myChangeForward);
@@ -1003,7 +1023,7 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
             nbe->setParameter(NBTrafficLightDefinition::OSM_DIRECTION, "backward");
         }
         nbe->setPermissions(backwardPermissions);
-        if ((e->myBuswayType & WAY_BACKWARD) != 0) {
+        if ((e->myBuswayType & WAY_BACKWARD) != 0 && (backwardPermissions & SVC_PASSENGER) != 0) {
             nbe->setPermissions(SVC_BUS, 0);
         }
         applyChangeProhibition(nbe, e->myChangeBackward);
@@ -1544,6 +1564,14 @@ NIImporter_OpenStreetMap::applyLaneUse(NBEdge* e, NIImporter_OpenStreetMap::Edge
         const std::vector<bool>& designated = forward ? nie->myDesignatedLaneForward : nie->myDesignatedLaneBackward;
         const std::vector<SVCPermissions>& allowed = forward ? nie->myAllowedLaneForward : nie->myAllowedLaneBackward;
         const std::vector<SVCPermissions>& disallowed = forward ? nie->myDisallowedLaneForward : nie->myDisallowedLaneBackward;
+        // lanes:bus* / lanes:psv* fallback on curb lane(s) when no explicit bus:lanes* / psv:lanes* tag was present (#10406)
+        const Edge::DirLaneInfo& dir = forward ? nie->myDirForward : nie->myDirBackward;
+        if (dir.busLanes > 0 && !dir.hasBusSpec && dir.busClasses != 0) {
+            for (int lane = 0; lane < MIN2(numLanes, dir.busLanes); lane++) {
+                e->setPermissions(dir.busClasses, lane);
+                e->preferVehicleClass(lane, dir.busClasses);
+            }
+        }
         for (int lane = 0; lane < numLanes; lane++) {
             // laneUse stores from left to right
             const int i = lefthand ? lane : numLanes - 1 - lane;
@@ -1886,6 +1914,7 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
             return;
         }
         myCurrentEdge = new Edge(id);
+        resetWayStaging();
     }
     // parse "nd" (node) elements
     if (element == SUMO_TAG_ND && myCurrentEdge != nullptr) {
@@ -1952,9 +1981,7 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
                 && key != "psv"
                 && key != "foot"
                 && key != "bicycle"
-                && key != "oneway:bicycle"
-                && key != "oneway:bus"
-                && key != "oneway:psv"
+                && !StringUtils::startsWith(key, "oneway:")
                 && key != "placement"
                 && key != "bus:lanes"
                 && key != "bus:lanes:forward"
@@ -2060,6 +2087,9 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
                 if (value == "yes") {
                     myCurrentEdge->mySidewalkType = (WayType)(myCurrentEdge->mySidewalkType | WAY_BACKWARD);
                 }
+                if (value == "separate") {
+                    myCurrentEdge->myExtraDisallowed |= SVC_PEDESTRIAN;
+                }
             }
             if (key == "sidewalk:right") {
                 if (myCurrentEdge->mySidewalkType == WAY_UNKNOWN) {
@@ -2149,7 +2179,9 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
                     widthLanes.push_back(parsedWidth);
                 }
 
-                if (key == "width:lanes" || key == "width:lanes:forward") {
+                if (key == "width:lanes") {
+                    myUnsuffixedWidthLanes = widthLanes;
+                } else if (key == "width:lanes:forward") {
                     myCurrentEdge->myWidthLanesForward = widthLanes;
                 } else if (key == "width:lanes:backward") {
                     myCurrentEdge->myWidthLanesBackward = widthLanes;
@@ -2177,12 +2209,28 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
             } else if (value == "yes" || value == "designated" || value == "permissive") {
                 myCurrentEdge->myExtraAllowed |= SVC_BICYCLE;
             }
-        } else if (key == "oneway:bicycle") {
-            myCurrentEdge->myExtraTags["oneway:bicycle"] = value;
-        } else if (key == "oneway:bus" || key == "oneway:psv") {
-            if (value == "no") {
-                // need to add a bus way in reversed direction of way
-                myCurrentEdge->myBuswayType = WAY_BACKWARD;
+        } else if (StringUtils::startsWith(key, "oneway:")) {
+            const std::string mode = key.substr(7);
+            if (mode == "bicycle") {
+                myCurrentEdge->myExtraTags["oneway:bicycle"] = value;
+            }
+            if (value == "no" || value == "false" || value == "0") {
+                static const std::pair<const char*, SVCPermissions> onewayModes[] = {
+                    {"bus", SVC_BUS},
+                    {"psv", SVC_BUS},
+                    {"taxi", SVC_TAXI},
+                    {"bicycle", SVC_BICYCLE},
+                    {"moped", SVC_MOPED},
+                    {"motorcycle", SVC_MOTORCYCLE},
+                    {"hgv", SVC_TRUCK | SVC_TRAILER},
+                    {"emergency", SVC_EMERGENCY | SVC_AUTHORITY}
+                };
+                for (const auto& entry : onewayModes) {
+                    if (mode == entry.first) {
+                        myCurrentEdge->myOnewayContraPermissions |= entry.second;
+                        break;
+                    }
+                }
             }
         } else if (key == "placement") {
             if (!interpretPlacement(value, myCurrentEdge->myPlacement, myCurrentEdge->myPlacementLane)) {
@@ -2211,33 +2259,47 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
             } catch (EmptyData&) {
                 WRITE_WARNINGF(TL("Value of key '%' is not numeric ('%') in edge '%'."), key, value, myCurrentEdge->id);
             }
-        } else if (key == "lanes:forward") {
+        } else if (key == "lanes:forward" || key == "lanes:backward") {
             try {
-                const int numLanes = StringUtils::toInt(value);
-                if (myCurrentEdge->myNoLanesForward < 0 && myCurrentEdge->myNoLanes < 0) {
-                    // fix lane count in case only lanes:forward and lanes:backward are set
-                    myCurrentEdge->myNoLanes = numLanes - myCurrentEdge->myNoLanesForward;
+                const int val = StringUtils::toInt(value);
+                if (val > 0) {
+                    (key == "lanes:forward" ? myCurrentEdge->myDirForward : myCurrentEdge->myDirBackward).lanes = val;
                 }
-                myCurrentEdge->myNoLanesForward = numLanes;
             } catch (...) {
                 WRITE_WARNINGF(TL("Value of key '%' is not numeric ('%') in edge '%'."), key, value, myCurrentEdge->id);
             }
-        } else if (key == "lanes:backward") {
+        } else if (key == "lanes:both_ways") {
             try {
-                const int numLanes = StringUtils::toInt(value);
-                if (myCurrentEdge->myNoLanesForward > 0 && myCurrentEdge->myNoLanes < 0) {
-                    // fix lane count in case only lanes:forward and lanes:backward are set
-                    myCurrentEdge->myNoLanes = numLanes + myCurrentEdge->myNoLanesForward;
+                const int val = StringUtils::toInt(value);
+                if (val > 0) {
+                    myCurrentEdge->myNoLanesBothWays = val;
                 }
-                // denote backwards count with a negative sign
-                myCurrentEdge->myNoLanesForward = -numLanes;
             } catch (...) {
                 WRITE_WARNINGF(TL("Value of key '%' is not numeric ('%') in edge '%'."), key, value, myCurrentEdge->id);
             }
-        } else if (myCurrentEdge->myMaxSpeed == MAXSPEED_UNGIVEN &&
-                   (key == "maxspeed" || key == "maxspeed:type" || key == "maxspeed:forward" || key == "zone:maxspeed")) {
-            // both 'maxspeed' and 'maxspeed:type' may be given so we must take care not to overwrite an already seen value
-            myCurrentEdge->myMaxSpeed = interpretSpeed(key, value);
+        } else if (key == "lanes:bus" || key == "lanes:psv") {
+            const int cnt = parseBusLaneCount(key, value);
+            if (cnt > 0) {
+                myUnsuffixedBusLanesCount = MAX2(myUnsuffixedBusLanesCount, cnt);
+                myUnsuffixedBusLanesClasses |= (key == "lanes:psv") ? (SVC_BUS | SVC_TAXI) : (SVCPermissions)SVC_BUS;
+            }
+        } else if (key == "lanes:bus:forward" || key == "lanes:psv:forward"
+                   || key == "lanes:bus:backward" || key == "lanes:psv:backward") {
+            const int cnt = parseBusLaneCount(key, value);
+            if (cnt > 0) {
+                const bool fwd = StringUtils::endsWith(key, ":forward");
+                Edge::DirLaneInfo& dir = fwd ? myCurrentEdge->myDirForward : myCurrentEdge->myDirBackward;
+                dir.busLanes = MAX2(dir.busLanes, cnt);
+                dir.busClasses |= StringUtils::startsWith(key, "lanes:psv") ? (SVC_BUS | SVC_TAXI) : (SVCPermissions)SVC_BUS;
+                dir.hasExplicitDirBus = true;
+            }
+        } else if (key == "maxspeed:forward" && myMaxSpeedForward == MAXSPEED_UNGIVEN) {
+            myMaxSpeedForward = interpretSpeed(key, value);
+        } else if (key == "maxspeed" && myMaxSpeedExplicit == MAXSPEED_UNGIVEN) {
+            myMaxSpeedExplicit = interpretSpeed(key, value);
+        } else if ((key == "maxspeed:type" || key == "zone:maxspeed") && myMaxSpeedFallbackValue.empty()) {
+            myMaxSpeedFallbackKey = key;
+            myMaxSpeedFallbackValue = value;
         } else if (key == "maxspeed:backward" && myCurrentEdge->myMaxSpeedBackward == MAXSPEED_UNGIVEN) {
             myCurrentEdge->myMaxSpeedBackward = interpretSpeed(key, value);
         } else if (key == "junction") {
@@ -2305,23 +2367,37 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
             myCurrentEdge->myChangeForward = interpretChangeType(value);
         } else if (key == "change:backward" || key == "change:lanes:backward") {
             myCurrentEdge->myChangeBackward = interpretChangeType(value);
-        } else if (key == "vehicle:lanes" || key == "vehicle:lanes:forward") {
+        } else if (key == "vehicle:lanes") {
+            myUnsuffixedLaneUse.push_back({value, SVC_PASSENGER, false});
+            myUnsuffixedLaneUse.push_back({value, SVC_PRIVATE, false});
+        } else if (key == "vehicle:lanes:forward") {
             interpretLaneUse(value, SVC_PASSENGER, true);
             interpretLaneUse(value, SVC_PRIVATE, true);
         } else if (key == "vehicle:lanes:backward") {
             interpretLaneUse(value, SVC_PASSENGER, false);
             interpretLaneUse(value, SVC_PRIVATE, false);
-        } else if (key == "bus:lanes" || key == "bus:lanes:forward") {
+        } else if (key == "bus:lanes") {
+            myUnsuffixedLaneUse.push_back({value, SVC_BUS, true});
+        } else if (key == "bus:lanes:forward") {
             interpretLaneUse(value, SVC_BUS, true);
+            myCurrentEdge->myDirForward.hasBusSpec = true;
         } else if (key == "bus:lanes:backward") {
             interpretLaneUse(value, SVC_BUS, false);
-        } else if (key == "psv:lanes" || key == "psv:lanes:forward") {
+            myCurrentEdge->myDirBackward.hasBusSpec = true;
+        } else if (key == "psv:lanes") {
+            myUnsuffixedLaneUse.push_back({value, SVC_BUS, true});
+            myUnsuffixedLaneUse.push_back({value, SVC_TAXI, true});
+        } else if (key == "psv:lanes:forward") {
             interpretLaneUse(value, SVC_BUS, true);
             interpretLaneUse(value, SVC_TAXI, true);
+            myCurrentEdge->myDirForward.hasBusSpec = true;
         } else if (key == "psv:lanes:backward") {
             interpretLaneUse(value, SVC_BUS, false);
             interpretLaneUse(value, SVC_TAXI, false);
-        } else if (key == "bicycle:lanes" || key == "bicycle:lanes:forward") {
+            myCurrentEdge->myDirBackward.hasBusSpec = true;
+        } else if (key == "bicycle:lanes") {
+            myUnsuffixedLaneUse.push_back({value, SVC_BICYCLE, false});
+        } else if (key == "bicycle:lanes:forward") {
             interpretLaneUse(value, SVC_BICYCLE, true);
         } else if (key == "bicycle:lanes:backward") {
             interpretLaneUse(value, SVC_BICYCLE, false);
@@ -2363,13 +2439,15 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
                 }
                 turnCodes.push_back(turnCode);
             }
-            if (StringUtils::endsWith(key, "lanes") || StringUtils::endsWith(key, "lanes:forward")) {
+            if (StringUtils::endsWith(key, "lanes:forward")) {
                 mergeTurnSigns(myCurrentEdge->myTurnSignsForward, turnCodes);
             } else if (StringUtils::endsWith(key, "lanes:backward")) {
                 mergeTurnSigns(myCurrentEdge->myTurnSignsBackward, turnCodes);
             } else if (StringUtils::endsWith(key, "lanes:both_ways")) {
                 mergeTurnSigns(myCurrentEdge->myTurnSignsForward, turnCodes);
                 mergeTurnSigns(myCurrentEdge->myTurnSignsBackward, turnCodes);
+            } else if (StringUtils::endsWith(key, "lanes")) {
+                mergeTurnSigns(myUnsuffixedTurnSigns, turnCodes);
             }
         }
     }
@@ -2507,10 +2585,125 @@ NIImporter_OpenStreetMap::EdgesHandler::interpretLaneUse(const std::string& valu
 }
 
 
+int
+NIImporter_OpenStreetMap::EdgesHandler::parseBusLaneCount(const std::string& key, const std::string& value) const {
+    if (value == "yes") {
+        return 1;
+    }
+    if (value == "no" || value == "none") {
+        return 0;
+    }
+    try {
+        const int cnt = StringUtils::toInt(value);
+        return cnt > 0 ? cnt : 0;
+    } catch (...) {
+        WRITE_WARNINGF(TL("Value of key '%' is not numeric ('%') in edge '%'."), key, value, myCurrentEdge->id);
+        return 0;
+    }
+}
+
+
+void
+NIImporter_OpenStreetMap::EdgesHandler::resetWayStaging() {
+    myUnsuffixedWidthLanes.clear();
+    myUnsuffixedTurnSigns.clear();
+    myUnsuffixedLaneUse.clear();
+    myUnsuffixedBusLanesCount = 0;
+    myUnsuffixedBusLanesClasses = 0;
+    myMaxSpeedExplicit = MAXSPEED_UNGIVEN;
+    myMaxSpeedForward = MAXSPEED_UNGIVEN;
+    myMaxSpeedFallbackKey.clear();
+    myMaxSpeedFallbackValue.clear();
+}
+
+
+void
+NIImporter_OpenStreetMap::EdgesHandler::resolveEdgeTags() {
+    const bool reverseOneway = (myCurrentEdge->myIsOneWay == "-1" || myCurrentEdge->myIsOneWay == "reverse");
+    const bool explicitOneway = StringUtils::isBool(myCurrentEdge->myIsOneWay) && StringUtils::toBool(myCurrentEdge->myIsOneWay);
+    const bool defaultOneway = myCurrentEdge->myIsOneWay.empty()
+                               && myTypeCont.knows(myCurrentEdge->myHighWayType)
+                               && myTypeCont.getEdgeTypeIsOneWay(myCurrentEdge->myHighWayType);
+    Edge::DirLaneInfo& dirFwd = myCurrentEdge->myDirForward;
+    Edge::DirLaneInfo& dirBwd = myCurrentEdge->myDirBackward;
+    const int explicitBusFwd = dirFwd.busLanes;
+    const int explicitBusBwd = dirBwd.busLanes;
+    const int explicitBusSum = explicitBusFwd + explicitBusBwd;
+
+    // 1. Route unsuffixed :lanes tags to forward or backward now that oneway is final
+    if (!myUnsuffixedWidthLanes.empty()) {
+        std::vector<double>& target = reverseOneway ? myCurrentEdge->myWidthLanesBackward : myCurrentEdge->myWidthLanesForward;
+        if (target.empty()) {
+            target = std::move(myUnsuffixedWidthLanes);
+        }
+    }
+    if (!myUnsuffixedTurnSigns.empty()) {
+        mergeTurnSigns(reverseOneway ? myCurrentEdge->myTurnSignsBackward : myCurrentEdge->myTurnSignsForward, myUnsuffixedTurnSigns);
+    }
+    for (const auto& entry : myUnsuffixedLaneUse) {
+        interpretLaneUse(entry.value, entry.svc, !reverseOneway);
+        if (entry.isBusOrPsv) {
+            (reverseOneway ? dirBwd : dirFwd).hasBusSpec = true;
+        }
+    }
+    if (myUnsuffixedBusLanesCount > 0) {
+        auto applyBus = [&](Edge::DirLaneInfo& dir, int count) {
+            dir.busLanes = MAX2(dir.busLanes, count);
+            dir.busClasses |= myUnsuffixedBusLanesClasses;
+        };
+        if (reverseOneway) {
+            applyBus(dirBwd, myUnsuffixedBusLanesCount);
+        } else if (explicitOneway || defaultOneway) {
+            applyBus(dirFwd, myUnsuffixedBusLanesCount);
+        } else if (myUnsuffixedBusLanesCount >= 2 && myUnsuffixedBusLanesCount % 2 == 0) {
+            applyBus(dirFwd, myUnsuffixedBusLanesCount / 2);
+            applyBus(dirBwd, myUnsuffixedBusLanesCount / 2);
+        } else {
+            applyBus(dirFwd, myUnsuffixedBusLanesCount);
+        }
+    }
+
+    // 2. Direction-aware contraflow busway mark for bus/psv exemptions (suppresses redundant bike lane)
+    if ((explicitOneway || defaultOneway || reverseOneway) && (myCurrentEdge->myOnewayContraPermissions & SVC_BUS) != 0) {
+        const WayType contra = reverseOneway ? WAY_FORWARD : WAY_BACKWARD;
+        myCurrentEdge->myBuswayType = (WayType)(myCurrentEdge->myBuswayType | contra);
+    }
+
+    // 3. Speed precedence: maxspeed:forward > maxspeed > maxspeed:type / zone:maxspeed
+    double baseSpeed = myMaxSpeedExplicit;
+    if (baseSpeed == MAXSPEED_UNGIVEN && !myMaxSpeedFallbackValue.empty()) {
+        baseSpeed = interpretSpeed(myMaxSpeedFallbackKey, myMaxSpeedFallbackValue);
+    }
+    myCurrentEdge->myMaxSpeedBase = baseSpeed;
+    myCurrentEdge->myMaxSpeed = (myMaxSpeedForward != MAXSPEED_UNGIVEN) ? myMaxSpeedForward : baseSpeed;
+
+    // 4. Lane count reconciliation when both directional counts are given (#10315)
+    if (dirFwd.lanes > 0 && dirBwd.lanes > 0) {
+        const int dirSum = dirFwd.lanes + dirBwd.lanes + myCurrentEdge->myNoLanesBothWays;
+        if (myCurrentEdge->myNoLanes < 0) {
+            myCurrentEdge->myNoLanes = dirSum;
+        } else if (myCurrentEdge->myNoLanes != dirSum) {
+            if (explicitBusSum > 0 && myCurrentEdge->myNoLanes == dirSum + explicitBusSum) {
+                // Some mappers exclude directional lanes:bus* / lanes:psv* from lanes:forward / lanes:backward
+                dirFwd.lanes += explicitBusFwd;
+                dirBwd.lanes += explicitBusBwd;
+            } else {
+                WRITE_WARNINGF(TL("Lane count (%) does not match sum of directional lanes (%) for edge '%'."),
+                               myCurrentEdge->myNoLanes, dirSum, myCurrentEdge->id);
+                if (myCurrentEdge->myNoLanes > dirSum) {
+                    myCurrentEdge->myNoLanes = dirSum;
+                }
+            }
+        }
+    }
+}
+
+
 void
 NIImporter_OpenStreetMap::EdgesHandler::myEndElement(int element) {
     if (element == SUMO_TAG_WAY && myCurrentEdge != nullptr) {
         if (myCurrentEdge->myCurrentIsRoad) {
+            resolveEdgeTags();
             const auto insertionIt = myEdgeMap.lower_bound(myCurrentEdge->id);
             if (insertionIt == myEdgeMap.end() || insertionIt->first != myCurrentEdge->id) {
                 // assume we are loading multiple files, so we won't report duplicate edges
