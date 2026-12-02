@@ -19,6 +19,8 @@
 // GUIPolygon and NLHandler)
 /****************************************************************************/
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/elements/moving/GNEMoveElementShape.h>
 #include <netedit/frames/common/GNEMoveFrame.h>
@@ -217,7 +219,7 @@ GNEPoly::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_IMGFILE, getShapeImgFile());
     }
 
-    writeParams(device);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 
@@ -686,7 +688,7 @@ GNEPoly::isValid(SumoXMLAttr key, const std::string& value) {
         case SUMO_ATTR_GEO:
             return canParse<bool>(value);
         case SUMO_ATTR_NAME:
-            return SUMOXMLDefinitions::isValidAttribute(value);
+            return StringUtils::isValidAttribute(value);
         case SUMO_ATTR_HEIGHT:
             return canParse<double>(value) && (parse<double>(value) >= 0);
         case GNE_ATTR_CLOSE_SHAPE:

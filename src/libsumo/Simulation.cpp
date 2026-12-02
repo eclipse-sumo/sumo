@@ -29,7 +29,7 @@
 #include <utils/common/StringTokenizer.h>
 #include <utils/common/StringUtils.h>
 #include <utils/sysframe/SystemFrame.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/options/OptionsIO.h>
 #include <utils/router/IntermodalRouter.h>
 #include <utils/router/PedestrianRouter.h>

@@ -26,6 +26,7 @@
 
 #include <algorithm>
 #include <cassert>
+#include <utils/common/MsgHandler.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/Translation.h>
@@ -2017,6 +2018,32 @@ StringBijection<EdgeDataFileExtension> SUMOXMLDefinitions::EdgeDataFileExtension
 StringBijection<MeanDataFileExtension> SUMOXMLDefinitions::MeanDataFileExtensions(
     SUMOXMLDefinitions::meanDataFileExtensionsValues, MeanDataFileExtension::ALL, false);
 
+
+const SumoXMLAttrMask
+SUMOXMLDefinitions::parseWrittenAttributes(const std::vector<std::string>& attrList, const std::string& desc, const std::map<std::string, SumoXMLAttrMask>& special) {
+    SumoXMLAttrMask result;
+    for (std::string attrName : attrList) {
+        if (attrName == "all") {
+            result.set();
+        } else if (special.count(attrName) > 0) {
+            result |= special.find(attrName)->second;
+        } else {
+            if (Attrs.hasString(attrName)) {
+                int attrNr = Attrs.get(attrName);
+                if (attrNr < (int)result.size()) {
+                    result.set(attrNr);
+                } else {
+                    WRITE_ERRORF(TL("Attribute '%' is not supported for filtering written attributes in %."), attrName, desc);
+                }
+            } else {
+                WRITE_ERRORF(TL("Unknown attribute '%' to write in %."), attrName, desc);
+            }
+        }
+    }
+    return result;
+}
+
+
 std::string
 SUMOXMLDefinitions::getJunctionIDFromInternalEdge(const std::string internalEdge) {
     assert(internalEdge[0] == ':');
@@ -2032,112 +2059,6 @@ SUMOXMLDefinitions::getEdgeIDFromLane(const std::string laneID) {
 int
 SUMOXMLDefinitions::getIndexFromLane(const std::string laneID) {
     return StringUtils::toInt(laneID.substr(laneID.rfind('_') + 1));
-}
-
-
-bool
-SUMOXMLDefinitions::isValidNetID(const std::string& value) {
-    return (value.size() > 0) && value.find_first_of(" \t\n\r|\\'\";,<>&") == std::string::npos && value[0] != ':';
-}
-
-
-bool
-SUMOXMLDefinitions::isValidVehicleID(const std::string& value) {
-    return (value.size() > 0) && value.find_first_of(" \t\n\r|\\'\";,<>&") == std::string::npos;
-}
-
-
-bool
-SUMOXMLDefinitions::isValidTypeID(const std::string& value) {
-    return (value.size() > 0) && value.find_first_of(" \t\n\r|\\'\";,<>&") == std::string::npos;
-}
-
-bool
-SUMOXMLDefinitions::isValidAdditionalID(const std::string& value) {
-    return (value.size() > 0) && value.find_first_of(" \t\n\r|\\'\";,<>&") == std::string::npos;
-}
-
-bool
-SUMOXMLDefinitions::isValidDetectorID(const std::string& value) {
-    // special case: ' ' allowed
-    return (value.size() > 0) && value.find_first_of("\t\n\r|\\'\";,<>&") == std::string::npos;
-}
-
-bool
-SUMOXMLDefinitions::isValidAttribute(const std::string& value) {
-    return value.find_first_of("\t\n\r&|\\'\"<>") == std::string::npos;
-}
-
-
-bool
-SUMOXMLDefinitions::isValidFilename(const std::string& value) {
-    return (value.find_first_of("\t\n\r@$%^&|{}*'\";<>") == std::string::npos);
-}
-
-
-bool
-SUMOXMLDefinitions::isValidListOfNetIDs(const std::string& value) {
-    const std::vector<std::string>& typeIDs = StringTokenizer(value).getVector();
-    if (typeIDs.empty()) {
-        return false;
-    } else {
-        // check that gives IDs are valid
-        for (auto i : typeIDs) {
-            if (!SUMOXMLDefinitions::isValidNetID(i)) {
-                return false;
-            }
-        }
-        return true;
-    }
-}
-
-
-bool
-SUMOXMLDefinitions::isValidListOfTypeID(const std::string& value) {
-    return isValidListOfTypeID(StringTokenizer(value).getVector());
-}
-
-
-bool
-SUMOXMLDefinitions::isValidListOfTypeID(const std::vector<std::string>& typeIDs) {
-    if (typeIDs.empty()) {
-        return false;
-    } else {
-        // check that gives IDs are valid
-        for (const auto& typeID : typeIDs) {
-            if (!SUMOXMLDefinitions::isValidTypeID(typeID)) {
-                return false;
-            }
-        }
-        return true;
-    }
-}
-
-
-bool
-SUMOXMLDefinitions::isValidParameterKey(const std::string& value) {
-    // Generic parameters keys cannot be empty
-    if (value.empty()) {
-        return false;
-    } else {
-        return isValidAttribute(value);
-    }
-}
-
-
-std::string
-SUMOXMLDefinitions::makeValidID(const std::string& value) {
-    if (value.empty()) {
-        return "_";
-    }
-    std::string result(value);
-    if (result[0] == ':') {
-        result[0] = '_';
-    }
-    for (const char c : " \t\n\r|\\'\";,<>&") {
-        std::replace(result.begin(), result.end(), c, '_');
-    }
-    return result;
 }
 
 

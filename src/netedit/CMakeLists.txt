@@ -64,8 +64,9 @@ target_link_libraries(netedit gui_dialogs utils_gui_cursors utils_gui_shortcuts 
         netedit_elements_data netedit_changes utils_gui_div utils_gui_settings utils_gui_images netedit_dialogs_run
         netedit_dialogs_tools netedit_dialogs_basic netedit_dialogs_file netedit_dialogs_fix netedit_dialogs_elements
         netedit_dialogs_elements_lists netedit_dialogs_options netedit_tools netedit_dialogs utils_gui_windows utils_gui_globjects
-        utils_gui_tracker utils_foxtools utils_vehicle utils_emissions foreign_phemlight foreign_phemlight_V5
-        ${netconvertlibs} ${FOX_LIBRARY} ${GL2PS_LIBRARIES} ${BOOST_LIBRARIES})
+        utils_gui_tracker utils_foxtools utils_vehicle utils_emissions utils_handlers utils_sysframe utils_options utils_xml
+        utils_geom utils_shapes utils_common netwrite netimport netbuild
+        ${TCMALLOC_LIBRARY} ${FOX_LIBRARY} ${GL2PS_LIBRARIES} ${BOOST_LIBRARIES})
 
 # if we're compiling using Visual Studio, add extra options
 if (MSVC)
@@ -100,7 +101,7 @@ file(GLOB_RECURSE SUMO_TEMPLATE_DEPS "${SUMO_TOOLS_DIR}/*.py"
 list(APPEND SUMO_TEMPLATE_DEPS
      ${CMAKE_SOURCE_DIR}/src/microsim/MSFrame.cpp
      ${CMAKE_SOURCE_DIR}/src/utils/sysframe/SystemFrame.cpp
-     ${CMAKE_SOURCE_DIR}/src/utils/geom/GeoConvHelper.cpp)
+     ${CMAKE_SOURCE_DIR}/src/utils/sysframe/GeoConvHelper.cpp)
 
 # The stamp file lets the generator run whenever its inputs change while templates.h is only touched
 # (and netedit only recompiled) if the generated content really differs.

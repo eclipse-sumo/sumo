@@ -43,7 +43,7 @@
 #include <utils/options/Option.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/options/OptionsIO.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/xml/XMLSubSys.h>
 #include <router/ROLoader.h>
 #include <router/RONet.h>
@@ -263,7 +263,7 @@ main(int argc, char** argv) {
         }
         SystemFrame::checkOptions(oc);
         XMLSubSys::setValidation(oc.getString("xml-validation"), oc.getString("xml-validation.net"), "never");
-        MsgHandler::initOutputOptions();
+        SystemFrame::initOutputOptions();
         if (!RODFFrame::checkOptions()) {
             throw ProcessError();
         }
