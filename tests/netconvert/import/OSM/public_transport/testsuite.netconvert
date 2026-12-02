@@ -61,3 +61,6 @@ highway.service_speed
 
 # see ticket #16764
 highway.service_route
+
+# technical IDs of stops and uniquely matched platform members
+stop_ifopt
