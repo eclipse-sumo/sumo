@@ -19,6 +19,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/GNENet.h>
 #include <netedit/GNETagProperties.h>
@@ -106,7 +108,7 @@ GNEChargingStation::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_CHARGESTOPDELAY, time2string(myChargeStopDelay));
     }
     // write parameters (Always after children to avoid problems with additionals.xsd)
-    writeParams(device);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 
