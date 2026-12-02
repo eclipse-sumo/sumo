@@ -1,0 +1,12 @@
+Reading up to time step: 0.00
+Calculate travel time between edges with duarouter
+
+Run dispatcher
+New reservations: ['0', '1']
+Pending reservations: []
+Solve DARP with simple_rerouting
+Solve ILP
+Dispatch: taxi0_0y_1y_1z_0z
+
+Approximate solution found.
+DRT simulation ended
