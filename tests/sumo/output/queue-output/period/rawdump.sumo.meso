@@ -80,34 +80,38 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lanes/>
     </data>
     <data timestep="45.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="3.50" queueing_length="5.00" queueing_count="1"/>
+        </lanes>
     </data>
     <data timestep="50.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="8.50" queueing_length="5.00" queueing_count="1"/>
+        </lanes>
     </data>
     <data timestep="55.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="5.35" queueing_length="5.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="13.50" queueing_length="5.00" queueing_count="1"/>
         </lanes>
     </data>
     <data timestep="60.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="10.35" queueing_length="5.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="18.50" queueing_length="5.00" queueing_count="1"/>
         </lanes>
     </data>
     <data timestep="65.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="15.35" queueing_length="5.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="23.50" queueing_length="50.00" queueing_count="10"/>
         </lanes>
     </data>
     <data timestep="70.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="20.35" queueing_length="5.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="28.50" queueing_length="50.00" queueing_count="10"/>
         </lanes>
     </data>
     <data timestep="75.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="25.35" queueing_length="25.00" queueing_count="5"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="33.50" queueing_length="50.00" queueing_count="10"/>
         </lanes>
     </data>
     <data timestep="80.00">
@@ -120,6 +124,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lanes/>
     </data>
     <data timestep="95.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="4.09" queueing_length="15.00" queueing_count="3"/>
+        </lanes>
     </data>
 </queue-export>
