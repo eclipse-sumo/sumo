@@ -332,6 +332,14 @@ protected:
      * (finishing a change in progress is always permitted) */
     const bool myAllowsChanging;
 
+    /// @brief length of the lane-change prohibition near junctions in meters
+    const double myNoChangeDistance;
+
+    bool isInsideNoChangeZone(const MSVehicle* vehicle) const {
+        return myNoChangeDistance > 0
+               && vehicle->getLane()->getLength() - vehicle->getPositionOnLane() <= myNoChangeDistance;
+    }
+
     /// @brief whether this edge allows changing to the opposite direction edge
     const bool myChangeToOpposite;
 
