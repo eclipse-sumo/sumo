@@ -26,6 +26,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cmath>
 #include <iostream>
 #include <utils/xml/SUMOSAXAttributes.h>
 #include <utils/common/RandHelper.h>
@@ -290,6 +291,12 @@ MSLCM_LC2013::_patchSpeed(double min, const double wanted, double max, const MSC
     for (auto i : myLCAccelerationAdvices) {
         double a = i.first;
         double v = myVehicle.getSpeed() + ACCEL2SPEED(a);
+
+        // Converting between speed and acceleration can round advice below the minimum.
+        if (v < min && (MSGlobals::gSemiImplicitEulerUpdate || v != -1)
+                && v == std::nextafter(min, -std::numeric_limits<double>::infinity())) {
+            v = min;
+        }
 
         if (v >= min && v <= max && (MSGlobals::gSemiImplicitEulerUpdate
                                      // ballistic update: (negative speeds may appear, e.g. min<0, v<0), BUT:

@@ -19,6 +19,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cmath>
 #include <iostream>
 #include <utils/common/RandHelper.h>
 #include <utils/common/StringUtils.h>
@@ -373,6 +374,11 @@ MSLCM_SL2015::_patchSpeed(double min, const double wanted, double max, const MSC
     for (auto i : myLCAccelerationAdvices) {
         double accel = i.first;
         double v = myVehicle.getSpeed() + ACCEL2SPEED(accel);
+
+        // Converting between speed and acceleration can round advice below the minimum.
+        if (v < min && v == std::nextafter(min, -std::numeric_limits<double>::infinity())) {
+            v = min;
+        }
         if (v >= min && v <= max) {
             if (i.second & LCA_CHANGE_TO_HELP) {
                 nVSafe = MIN2(v * coopWeight + (1 - coopWeight) * wanted, nVSafe);
