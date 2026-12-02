@@ -954,20 +954,22 @@ MSLane::isInsertionSuccess(MSVehicle* aVehicle,
     if (aVehicle->hasStops()) {
         const MSStop& nextStop = aVehicle->getNextStop();
         if (nextStop.lane == this) {
-            std::stringstream msg;
-            double distToStop, safeSpeed;
-            if (nextStop.pars.speed > 0) {
-                msg << "scheduled waypoint on lane '" << myID << "' too close";
-                distToStop = MAX2(0.0, nextStop.pars.startPos - pos);
+            const bool waypoint = nextStop.pars.speed > 0;
+            double safeSpeed;
+            if (waypoint) {
+                const double distToStop = MAX2(0.0, nextStop.pars.startPos - pos);
                 safeSpeed = cfModel.freeSpeed(aVehicle, speed, distToStop, nextStop.pars.speed, true, MSCFModel::CalcReason::FUTURE);
             } else {
-                msg << "scheduled stop on lane '" << myID << "' too close";
-                distToStop = nextStop.pars.endPos - pos;
+                const double distToStop = nextStop.pars.endPos - pos;
                 safeSpeed = cfModel.stopSpeed(aVehicle, speed, distToStop, MSCFModel::CalcReason::FUTURE);
             }
-            if (checkFailure(aVehicle, speed, dist, MAX2(0.0, safeSpeed), patchSpeedSpecial, msg.str(), InsertionCheck::STOP)) {
-                // we may not drive with the given velocity - we cannot stop at the stop
-                return false;
+            safeSpeed = MAX2(0.0, safeSpeed);
+            if (safeSpeed < speed) {
+                const std::string msg = patchSpeedSpecial ? "" :
+                                        (waypoint ? "scheduled waypoint on lane '" : "scheduled stop on lane '") + myID + "' too close";
+                if (checkFailure(aVehicle, speed, dist, safeSpeed, patchSpeedSpecial, msg, InsertionCheck::STOP)) {
+                    return false;
+                }
             }
         }
     }
