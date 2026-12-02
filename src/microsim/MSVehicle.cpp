@@ -6248,12 +6248,53 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
         */
     }
 
+    const auto extremeBestLane = [](int index, int first, int last) {
+        return abs(first - index) < abs(last - index) ? first : last;
+    };
+    const auto findReachableBestLanes = [&](const std::vector<LaneQ>& lanes, int first, int last, int count, const auto& isBest) {
+        // Only separated groups with an interior best lane can need a new choice.
+        std::vector<int> targets;
+        if (count > 2 && last - first > 3 && last - first + 1 > count) {
+            const SUMOVehicleClass vClass = getVClass();
+            const int laneCount = (int)lanes.size();
+            targets.resize(laneCount, -1);
+
+            // Search both directions so a prohibition invalidates only paths that cross it.
+            int bestRight = -1;
+            for (int index = first; index < laneCount; ++index) {
+                if (index <= last && isBest(index)) {
+                    bestRight = index;
+                } else if (bestRight >= 0 && (!lanes[index].lane->allowsChangingRight(vClass)
+                                              || !lanes[index - 1].lane->allowsVehicleClass(vClass))) {
+                    bestRight = -1;
+                }
+                targets[index] = bestRight;
+            }
+            int bestLeft = -1;
+            for (int index = last; index >= 0; --index) {
+                if (index >= first && isBest(index)) {
+                    bestLeft = index;
+                } else if (bestLeft >= 0 && (!lanes[index].lane->allowsChangingLeft(vClass)
+                                             || !lanes[index + 1].lane->allowsVehicleClass(vClass))) {
+                    bestLeft = -1;
+                }
+                const int right = targets[index];
+                if (bestLeft >= 0 && (right < 0 || bestLeft - index < index - right
+                                      || (bestLeft - index == index - right && right != extremeBestLane(index, first, last)))) {
+                    targets[index] = bestLeft;
+                }
+            }
+        }
+        return targets;
+    };
+
     // we are examining the last lane explicitly
     if (myBestLanes.size() != 0) {
         double bestLength = -1;
         // minimum and maximum lane index with best length
         int bestThisIndex = 0;
         int bestThisMaxIndex = 0;
+        int bestLaneCount = 0;
         int index = 0;
         std::vector<LaneQ>& last = myBestLanes.back();
         for (std::vector<LaneQ>::iterator j = last.begin(); j != last.end(); ++j, ++index) {
@@ -6261,22 +6302,29 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
                 bestLength = (*j).length;
                 bestThisIndex = index;
                 bestThisMaxIndex = index;
+                bestLaneCount = 1;
             } else if ((*j).length == bestLength) {
                 bestThisMaxIndex = index;
+                ++bestLaneCount;
             }
         }
+        const auto targets = findReachableBestLanes(last, bestThisIndex, bestThisMaxIndex, bestLaneCount, [&](int laneIndex) {
+            return last[laneIndex].length == bestLength;
+        });
         index = 0;
         bool requiredChangeRightForbidden = false;
         int requireChangeToLeftForbidden = -1;
         for (std::vector<LaneQ>::iterator j = last.begin(); j != last.end(); ++j, ++index) {
             if ((*j).length < bestLength) {
-                if (abs(bestThisIndex - index) < abs(bestThisMaxIndex - index)) {
-                    (*j).bestLaneOffset = bestThisIndex - index;
-                } else {
-                    (*j).bestLaneOffset = bestThisMaxIndex - index;
-                }
+                const bool reachable = !targets.empty() && targets[index] >= 0;
+                const int target = reachable ? targets[index] : extremeBestLane(index, bestThisIndex, bestThisMaxIndex);
+                (*j).bestLaneOffset = target - index;
                 if (!(*j).allowsContinuation) {
-                    if ((*j).bestLaneOffset < 0 && (!(*j).lane->allowsChangingRight(getVClass())
+                    if (!targets.empty()) {
+                        if (!reachable) {
+                            (*j).length = 0;
+                        }
+                    } else if ((*j).bestLaneOffset < 0 && (!(*j).lane->allowsChangingRight(getVClass())
                                 || !(*j).lane->getParallelLane(-1, false)->allowsVehicleClass(getVClass())
                                 || requiredChangeRightForbidden)) {
                         // this lane and all further lanes to the left cannot be used
@@ -6325,6 +6373,7 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
         // compute index of the best lane (highest length and least offset from the best next lane)
         int bestThisIndex = 0;
         int bestThisMaxIndex = 0;
+        int bestLaneCount = 0;
         if (bestConnectedLength > 0) {
             index = 0;
             for (LaneQ& j : clanes) {
@@ -6359,10 +6408,12 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
                    ) {
                     bestThisIndex = index;
                     bestThisMaxIndex = index;
+                    bestLaneCount = 1;
                 } else if (clanes[bestThisIndex].length == j.length
                            && abs(clanes[bestThisIndex].bestLaneOffset) == abs(j.bestLaneOffset)
                            && nextLinkPriority(clanes[bestThisIndex].bestContinuations) == nextLinkPriority(j.bestContinuations)) {
                     bestThisMaxIndex = index;
+                    ++bestLaneCount;
                 }
                 index++;
             }
@@ -6404,6 +6455,12 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
             copy(nextLanes[bestNextIndex].bestContinuations.begin(), nextLanes[bestNextIndex].bestContinuations.end(), back_inserter(clanes[bestThisIndex].bestContinuations));
 
         }
+        const auto targets = findReachableBestLanes(clanes, bestThisIndex, bestThisMaxIndex, bestLaneCount, [&](int laneIndex) {
+            const LaneQ& best = clanes[bestThisIndex];
+            const LaneQ& candidate = clanes[laneIndex];
+            return candidate.length == best.length && abs(candidate.bestLaneOffset) == abs(best.bestLaneOffset)
+                   && nextLinkPriority(candidate.bestContinuations) == nextLinkPriority(best.bestContinuations);
+        });
         // set bestLaneOffset for all lanes
         index = 0;
         bool requiredChangeRightForbidden = false;
@@ -6413,17 +6470,19 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
                     || ((*j).length == clanes[bestThisIndex].length && abs((*j).bestLaneOffset) > abs(clanes[bestThisIndex].bestLaneOffset))
                     || (nextLinkPriority((*j).bestContinuations)) < nextLinkPriority(clanes[bestThisIndex].bestContinuations)
                ) {
-                if (abs(bestThisIndex - index) < abs(bestThisMaxIndex - index)) {
-                    (*j).bestLaneOffset = bestThisIndex - index;
-                } else {
-                    (*j).bestLaneOffset = bestThisMaxIndex - index;
-                }
+                const bool reachable = !targets.empty() && targets[index] >= 0;
+                const int target = reachable ? targets[index] : extremeBestLane(index, bestThisIndex, bestThisMaxIndex);
+                (*j).bestLaneOffset = target - index;
                 if ((nextLinkPriority((*j).bestContinuations)) < nextLinkPriority(clanes[bestThisIndex].bestContinuations)) {
                     // try to move away from the lower-priority lane before it ends
                     (*j).length = (*j).currentLength;
                 }
                 if (!(*j).allowsContinuation) {
-                    if ((*j).bestLaneOffset < 0 && (!(*j).lane->allowsChangingRight(getVClass())
+                    if (!targets.empty()) {
+                        if (!reachable && (*j).length == (*j).currentLength) {
+                            (*j).length = 0;
+                        }
+                    } else if ((*j).bestLaneOffset < 0 && (!(*j).lane->allowsChangingRight(getVClass())
                                 || !(*j).lane->getParallelLane(-1, false)->allowsVehicleClass(getVClass())
                                 || requiredChangeRightForbidden)) {
                         // this lane and all further lanes to the left cannot be used
