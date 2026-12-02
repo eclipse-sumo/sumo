@@ -136,7 +136,7 @@ jobs:
 
     - name: Packaging build for test jobs
       shell: bash
-      run: 7z a -bso0 -bsp0 -mx=1 D:/windows-${{ matrix.build_type }}-build.7z . -xr'!.git' -xr'!build_msvc' -xr'!build_msvc_debug' -xr'!SUMOLibraries*' -xr'!Dependencies'
+      run: 7z a -bso0 -bsp0 -mx=1 D:/windows-${{ matrix.build_type }}-build.7z . -xr'!.git' -xr'!build_msvc' -xr'!build_msvc_debug' -xr'!.sccache' -xr'!SUMOLibraries*' -xr'!Dependencies'
 
     - name: Uploading build for test jobs
       uses: actions/upload-artifact@v7
