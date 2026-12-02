@@ -34,6 +34,7 @@
 #include <microsim/MSEventControl.h>
 #include <microsim/MSStoppingPlace.h>
 #include <microsim/MSVehicleControl.h>
+#include <microsim/devices/MSDevice_Taxi.h>
 #include <microsim/devices/MSTransportableDevice.h>
 #include <microsim/transportables/MSTransportableControl.h>
 #include <microsim/transportables/MSPerson.h>
@@ -338,6 +339,30 @@ MSTransportable::appendStage(MSStage* stage, int next) {
         myPlan->insert(myPlan->begin() + stepIndex + next, stage);
     }
     myStep = myPlan->begin() + stepIndex;
+}
+
+
+void
+MSTransportable::replaceStage(std::unique_ptr<MSStage> stage, int next) {
+    if (next == 0 && (*myStep)->getStageType() == MSStageType::DRIVING
+            && stage->getStageType() == MSStageType::DRIVING) {
+        auto* const currentRide = static_cast<MSStageDriving*>(*myStep);
+        const auto* const newRide = static_cast<MSStageDriving*>(stage.get());
+        // Taxi dispatch keeps its own destination in the reservation.
+        if (currentRide->getVehicle() != nullptr && currentRide->getLines() == newRide->getLines()
+                && !MSDevice_Taxi::isReservation(currentRide->getLines())
+                && (currentRide->getDestination() != newRide->getDestination()
+                    || currentRide->getDestinationStop() != newRide->getDestinationStop()
+                    || currentRide->getArrivalPos() != newRide->getArrivalPos())) {
+            currentRide->setDestination(newRide->getDestination(), newRide->getDestinationStop());
+            currentRide->setArrivalPos(newRide->getArrivalPos());
+            return;
+        }
+    }
+    // Removing the current stage starts the next one immediately.
+    appendStage(stage.get(), next + 1);
+    stage.release();
+    removeStage(next);
 }
 
 

@@ -75,6 +75,8 @@ A depart time value of -3 is interpreted as immediate departure
 |---------------------|-----------------|----------------|-------------------|---------------------|------------------|----------------|------------|-------------------|----------------------|-------------------|---------------------|-------------------|-------------------------|-----------------------|------------|-------------------|------------|-------------------|--------|-------------------|--------|-------------------|-------------------------|-------------------|--------|-------------------|-----------|-------------------|------------|-------------------|----------------------------|
 | value type compound | item number (2) | value type int | replacement index | value type compound | item number (13) | value type int | stage type | value type string | vType (may be empty) | value type string | line (may be empty) | value type string | destStop (may be empty) | value type stringList | edges      | value type double | travelTime | value type double | cost   | value type double | length | value type string | intended (may be empty) | value type double | depart | value type double | departPos | value type double | arrivalPos | value type string | description (may be empty) |
 
+For an onboard passenger without a taxi reservation, replacing the current ride with one that uses the same lines updates the drop-off when the destination changes. The passenger stays on the vehicle. Adjust the vehicle's route and stops through the vehicle API.
+
 
 ### move to XY (0xb4)
 
