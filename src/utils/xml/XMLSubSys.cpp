@@ -50,6 +50,7 @@ std::string XMLSubSys::myValidationScheme = "local";
 std::string XMLSubSys::myNetValidationScheme = "local";
 std::string XMLSubSys::myRouteValidationScheme = "local";
 XERCES_CPP_NAMESPACE::XMLGrammarPool* XMLSubSys::myGrammarPool = nullptr;
+bool XMLSubSys::myHavePreloadedGrammars = false;
 bool XMLSubSys::myNeedsValidationWarning = true;
 
 
@@ -102,6 +103,9 @@ XMLSubSys::setValidation(const std::string& validationScheme, const std::string&
             return;
         }
         myGrammarPool = new XERCES_CPP_NAMESPACE::XMLGrammarPoolImpl(XMLPlatformUtils::fgMemoryManager);
+    }
+    if (myGrammarPool != nullptr && haveSUMO_HOME && !myHavePreloadedGrammars &&
+            (myValidationScheme == "always" || myNetValidationScheme == "always" || myRouteValidationScheme == "always")) {
         SAX2XMLReader* parser(XMLReaderFactory::createXMLReader(XMLPlatformUtils::fgMemoryManager, myGrammarPool));
 #if _XERCES_VERSION >= 30100
         parser->setFeature(XERCES_CPP_NAMESPACE::XMLUni::fgXercesHandleMultipleImports, true);
@@ -115,6 +119,7 @@ XMLSubSys::setValidation(const std::string& validationScheme, const std::string&
             }
         }
         delete parser;
+        myHavePreloadedGrammars = true;
     }
 }
 
@@ -127,6 +132,7 @@ XMLSubSys::close() {
     myReaders.clear();
     delete myGrammarPool;
     myGrammarPool = nullptr;
+    myHavePreloadedGrammars = false;
     XMLPlatformUtils::Terminate();
 }
 
