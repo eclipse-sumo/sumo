@@ -73,6 +73,10 @@ button and moving the mouse up and down. For fine grained zooming (half
 zoom speed) press the "Control" key while using the mouse wheel, for
 double speed use "Shift".
 
+## Release news
+
+In builds with libcurl, sumo-gui checks for release news in the background at startup. A successful background check postpones the next automatic check for 30 days. When new items arrive, a button in the status bar opens the news dialog. Open **Help > News** to view the feed on demand. To disable automatic checks, clear **Check for news automatically** in the dialog and select **OK**.
+
 # Interaction with the View
 
 ## Basic Navigation
