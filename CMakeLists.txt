@@ -1023,16 +1023,20 @@ set_property(TARGET doc PROPERTY FOLDER "doc")
 if (COVERAGE)
     find_program(LCOV_EXECUTABLE lcov)
     if (LCOV_EXECUTABLE)
+        set(LCOV_OUTPUT_DIR "${CMAKE_SOURCE_DIR}/docs/lcov")
+        if (ISOLATED_BUILD)
+            set(LCOV_OUTPUT_DIR "${CMAKE_BINARY_DIR}/docs/lcov")
+        endif ()
         add_custom_target(lcov
-            COMMAND rm -rf docs/lcov
-            COMMAND mkdir docs/lcov
-            COMMAND ${LCOV_EXECUTABLE} -d . --capture --output-file docs/lcov/lcov.info
-            COMMAND ${LCOV_EXECUTABLE} --remove docs/lcov/lcov.info '/usr/*' --output-file docs/lcov/lcov.info
-            COMMAND genhtml -o docs/lcov/html docs/lcov/lcov.info
-            WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+            COMMAND ${CMAKE_COMMAND} -E ${remove_command} "${LCOV_OUTPUT_DIR}"
+            COMMAND ${CMAKE_COMMAND} -E make_directory "${LCOV_OUTPUT_DIR}"
+            COMMAND ${LCOV_EXECUTABLE} -d "${CMAKE_BINARY_DIR}" --capture --output-file "${LCOV_OUTPUT_DIR}/lcov.info"
+            COMMAND ${LCOV_EXECUTABLE} --remove "${LCOV_OUTPUT_DIR}/lcov.info" "/usr/*" --output-file "${LCOV_OUTPUT_DIR}/lcov.info"
+            COMMAND genhtml -o "${LCOV_OUTPUT_DIR}/html" "${LCOV_OUTPUT_DIR}/lcov.info"
+            VERBATIM)
         add_custom_target(lcov-reset
-            COMMAND ${LCOV_EXECUTABLE} -d . -z
-            WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+            COMMAND ${LCOV_EXECUTABLE} -d "${CMAKE_BINARY_DIR}" -z
+            VERBATIM)
     else ()
         message(WARNING "COVERAGE is enabled but lcov was not found.")
     endif ()
