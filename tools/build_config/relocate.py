@@ -21,6 +21,8 @@ import os
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
+from tempfile import TemporaryDirectory
 if sys.platform == "darwin":
     from delocate.delocating import filter_system_libs
     from delocate.libsana import tree_libs_from_directory
@@ -90,6 +92,22 @@ def fix_links_and_strip(binaries, lib_dir_prefix, up_levels=1):
     return lib_dir
 
 
+def pack_wheels(pack_dirs, dest_dir):
+    with TemporaryDirectory(dir=dest_dir) as staging:
+        def pack_wheel(item):
+            index, pack_dir = item
+            wheel_dir = os.path.join(staging, str(index))
+            os.mkdir(wheel_dir)
+            subprocess.check_call(["wheel", "pack", "-d", wheel_dir, pack_dir])
+            wheel, = glob.glob(os.path.join(wheel_dir, "*.whl"))
+            return wheel
+
+        # Keep the original overwrite order if two wheels have the same filename.
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            for wheel in workers.map(pack_wheel, enumerate(pack_dirs)):
+                os.replace(wheel, os.path.join(dest_dir, os.path.basename(wheel)))
+
+
 if __name__ == "__main__":
     root = sys.argv[1]
     # preparing sumo_data wheel
@@ -133,5 +151,4 @@ if __name__ == "__main__":
     # packing resulting wheels
     dest_dir = os.path.join(root, "relocate")
     os.makedirs(dest_dir)
-    for pd in pack_dirs:
-        subprocess.check_call(["wheel", "pack", "-d", dest_dir, pd])
+    pack_wheels(pack_dirs, dest_dir)
