@@ -1,0 +1,13 @@
+<routes>
+    <route id="sharedSplit" edges="beg beg2left left left2end end rend"/>
+    <vehicle type="DEFAULT_VEHTYPE" id="inline" depart="0">
+        <route edges="beg beg2left left left2end end rend" exitTimes="26 63 138 178 200 219"/>
+    </vehicle>
+    <vehicle type="DEFAULT_VEHTYPE" id="shared" route="sharedSplit" depart="5"/>
+    <person id="inlineRider" depart="63">
+        <ride from="left" to="rend" lines="inline" intended="inline" depart="70"/>
+    </person>
+    <person id="sharedRider" depart="64">
+        <ride from="left" to="rend" lines="shared" intended="shared" depart="71"/>
+    </person>
+</routes>
