@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T16:54:17.555249+00:00 by Eclipse SUMO sumo 1.29.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <time>
+        <end value="12"/>
+    </time>
+
+    <report>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+        <meso-lane-queue value="true"/>
+        <meso-lookahead value="500"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<detector xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/det_e1meso_file.xsd">
+    <interval begin="0.00" end="6.00" id="loop0" sampledSeconds="11.00" density="18.00" laneDensity="9.00" occupancy="4.50" waitingTime="0.00" timeLoss="0.00" speed="15.45" speedRelative="0.56" departed="3" arrived="0" entered="0" left="0" flow="1001.18" distance="170.00"/>
+    <interval begin="0.00" end="6.00" id="loop1" sampledSeconds="11.00" density="18.00" laneDensity="9.00" occupancy="4.50" waitingTime="0.00" timeLoss="0.00" speed="15.45" speedRelative="0.56" departed="3" arrived="0" entered="0" left="0" flow="1001.18" distance="170.00"/>
+    <interval begin="6.00" end="12.00" id="loop0" sampledSeconds="9.38" density="15.34" laneDensity="7.67" occupancy="3.83" waitingTime="0.00" timeLoss="0.00" speed="14.47" speedRelative="0.52" departed="0" arrived="0" entered="0" left="3" flow="798.82" distance="135.64"/>
+    <interval begin="6.00" end="12.00" id="loop1" sampledSeconds="9.38" density="15.34" laneDensity="7.67" occupancy="3.83" waitingTime="0.00" timeLoss="0.00" speed="14.47" speedRelative="0.52" departed="0" arrived="0" entered="0" left="3" flow="798.82" distance="135.64"/>
+</detector>
