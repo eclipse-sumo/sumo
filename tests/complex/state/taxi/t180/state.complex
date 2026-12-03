@@ -134,10 +134,10 @@
     </vehicle>
     <transportables type="person" state="10 10 0 0 0 0 0 8 0">
         <person id="p0" type="DEFAULT_PEDTYPE" depart="0.000" speedFactor="1.0104000000000000" state="0 1 0 6678 -1 1 60000 trip_0 701.647">
-            <ride from="C1C2" to="B0C0" lines="taxi" routeLength="701.6472902556439522" vehicle="trip_0" started="60.000" ended="-1"/>
+            <ride from="C1C2" to="B0C0" lines="taxi" routeLength="701.6472902556439522" modes="taxi" vehicle="trip_0" started="60.000" ended="-1"/>
         </person>
         <person id="p1" type="DEFAULT_PEDTYPE" depart="10.000" speedFactor="1.0827000000000000" state="0 1 10000 6702 -1 1 69000 trip_1 296.529">
-            <ride from="B2B1" to="C2D2" lines="taxi" routeLength="296.5287127776834950" vehicle="trip_1" started="69.000" ended="-1"/>
+            <ride from="B2B1" to="C2D2" lines="taxi" routeLength="296.5287127776834950" modes="taxi" vehicle="trip_1" started="69.000" ended="-1"/>
         </person>
         <person id="p2" type="DEFAULT_PEDTYPE" depart="20.000" speedFactor="1.0303000000000000" state="0 1 20000 -1 -1 0">
             <ride from="C2C1" to="E1E2" lines="taxi"/>
