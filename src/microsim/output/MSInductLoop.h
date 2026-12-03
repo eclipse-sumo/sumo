@@ -222,6 +222,8 @@ public:
     double getIntervalMeanSpeed(bool lastInterval = false) const;
     int getIntervalVehicleNumber(bool lastInterval = false) const;
     std::vector<std::string> getIntervalVehicleIDs(bool lastInterval = false) const;
+    int getIntervalPassedVehicleNumber(bool lastInterval = false) const;
+    std::vector<std::string> getIntervalPassedVehicleIDs(bool lastInterval = false) const;
 
     /** @brief Returns the time since the last vehicle left the detector
      *
