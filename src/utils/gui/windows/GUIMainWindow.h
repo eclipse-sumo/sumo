@@ -66,6 +66,12 @@ public:
     /// @brief removes the given child window from the list (FXMainWindow)
     void removeChild(FXMainWindow* child);
 
+    /// @brief add entries for the installed manual and its folder
+    void buildOfflineDocumentationMenu(FXMenuPane* menu);
+
+    /// @brief open the installed manual or its folder
+    long onCmdOpenOfflineDocumentation(FXObject*, FXSelector, void*);
+
     /// @brief get top dock
     FXDockSite* getTopDock();
 

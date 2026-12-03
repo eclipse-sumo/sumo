@@ -39,6 +39,7 @@
 #include <utils/options/OptionsCont.h>
 #include <regex>
 #include "GUIMainWindow.h"
+#include "GUIOfflineDocumentation.h"
 #include "GUIGlChildWindow.h"
 #include "GUINewsFeed.h"
 #include "GUISUMOAbstractView.h"
@@ -569,6 +570,35 @@ GUIMainWindow::toggleMessageWindowAndStatusBar(FXWindow* messageWindow) {
         myStatusbar->show();
     }
     recalc();
+}
+
+
+void
+GUIMainWindow::buildOfflineDocumentationMenu(FXMenuPane* menu) {
+    GUIDesigns::buildFXMenuCommandShortcut(menu, TL("Offline Documentation"), "", TL("Open the installed SUMO manual."),
+                                           nullptr, this, MID_OPEN_OFFLINE_DOCUMENTATION);
+    GUIDesigns::buildFXMenuCommandShortcut(menu, TL("Open Documentation Folder"), "", TL("Open the local SUMO documentation directory."),
+                                           nullptr, this, MID_OPEN_DOCUMENTATION_FOLDER);
+}
+
+
+long
+GUIMainWindow::onCmdOpenOfflineDocumentation(FXObject*, FXSelector selector, void*) {
+    const bool openFolder = FXSELID(selector) == MID_OPEN_DOCUMENTATION_FOLDER;
+    const FXString program = getApp()->getArgv()[0];
+    const FXString executable = FXPath::directory(program).empty() ? FXPath::search(FXSystem::getExecPath(), program) : program;
+    const FXString prefix = executable.empty() ? FXString::null : FXPath::directory(FXPath::directory(FXPath::absolute(executable)));
+    const FXString path = GUIOfflineDocumentation::findPath(prefix, FXSystem::getEnvironment("SUMO_HOME"), openFolder);
+    if (!path.empty()) {
+        if (!MFXLinkLabel::fxexecute(path)) {
+            FXMessageBox::warning(this, MBOX_OK, TL("SUMO Documentation"), "%s",
+                                  TLF("Could not open '%'.", path.text()).c_str());
+        }
+        return 1;
+    }
+    FXMessageBox::information(this, MBOX_OK, TL("SUMO Documentation"), "%s",
+                              TL("The local documentation is unavailable. Install the SUMO documentation package or set SUMO_HOME to an installation that includes it."));
+    return 1;
 }
 
 
