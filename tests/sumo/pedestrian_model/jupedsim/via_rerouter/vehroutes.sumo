@@ -53,7 +53,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <person id="p" depart="0.00" arrival="245.00">
+    <person id="p" depart="0.00" arrival="428.00">
         <walk edges="E1 E4 E3"/>
         <walk edges="E4 E2 E3"/>
         <walk edges="E2 E1 E3"/>
