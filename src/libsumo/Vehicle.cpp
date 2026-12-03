@@ -1670,14 +1670,20 @@ Vehicle::add(const std::string& vehID,
     } else if (vehicleParams.departProcedure == DepartDefinition::NOW) {
         vehicleParams.depart = MSNet::getInstance()->getCurrentTimeStep();
     }
-    if (!SUMOVehicleParameter::parseDepartLane(departLane, "vehicle", vehID, vehicleParams.departLane, vehicleParams.departLaneProcedure, error)) {
-        throw TraCIException(error);
+    if (!departLane.empty()) {
+        if (!SUMOVehicleParameter::parseDepartLane(departLane, "vehicle", vehID, vehicleParams.departLane, vehicleParams.departLaneProcedure, error)) {
+            throw TraCIException(error);
+        }
+        vehicleParams.parametersSet |= VEHPARS_DEPARTLANE_SET;
     }
     if (!SUMOVehicleParameter::parseDepartPos(departPos, "vehicle", vehID, vehicleParams.departPos, vehicleParams.departPosProcedure, error)) {
         throw TraCIException(error);
     }
-    if (!SUMOVehicleParameter::parseDepartSpeed(departSpeed, "vehicle", vehID, vehicleParams.departSpeed, vehicleParams.departSpeedProcedure, error)) {
-        throw TraCIException(error);
+    if (!departSpeed.empty()) {
+        if (!SUMOVehicleParameter::parseDepartSpeed(departSpeed, "vehicle", vehID, vehicleParams.departSpeed, vehicleParams.departSpeedProcedure, error)) {
+            throw TraCIException(error);
+        }
+        vehicleParams.parametersSet |= VEHPARS_DEPARTSPEED_SET;
     }
     if (!SUMOVehicleParameter::parseArrivalLane(arrivalLane, "vehicle", vehID, vehicleParams.arrivalLane, vehicleParams.arrivalLaneProcedure, error)) {
         throw TraCIException(error);
@@ -1713,14 +1719,8 @@ Vehicle::add(const std::string& vehID,
         }
     }
     // mark non-default attributes
-    if (departLane != "first") {
-        vehicleParams.parametersSet |= VEHPARS_DEPARTLANE_SET;
-    }
     if (departPos != "base") {
         vehicleParams.parametersSet |= VEHPARS_DEPARTPOS_SET;
-    }
-    if (departSpeed != "0") {
-        vehicleParams.parametersSet |= VEHPARS_DEPARTSPEED_SET;
     }
     if (arrivalLane != "current") {
         vehicleParams.parametersSet |= VEHPARS_ARRIVALLANE_SET;

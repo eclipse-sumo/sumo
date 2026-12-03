@@ -1460,12 +1460,14 @@ class VehicleDomain(VTypeDomain):
         self.addFull(vehID, routeID, typeID, depart, lane, str(pos), str(speed))
 
     def add(self, vehID, routeID, typeID="DEFAULT_VEHTYPE", depart="now",
-            departLane="first", departPos="base", departSpeed="0",
+            departLane="", departPos="base", departSpeed="",
             arrivalLane="current", arrivalPos="max", arrivalSpeed="current",
             fromTaz="", toTaz="", line="", personCapacity=0, personNumber=0,
             departPosLat="", arrivalPosLat="", speedFactor=-1, insertionChecks=""):
         """
         Add a new vehicle (new style with all possible parameters)
+        An empty departLane or departSpeed uses the corresponding simulation
+        option (--default.departlane or --default.departspeed).
         If routeID is "", the vehicle will be inserted on a random network edge
         if route consists of two disconnected edges, the vehicle will be treated
         like a <trip> and use the fastest route between the two edges.
