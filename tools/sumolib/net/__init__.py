@@ -927,6 +927,7 @@ class NetReader(handler.ContentHandler):
             sys.stderr.write("Warning: Option withPedestrianConnections requires withInternal\n")
             self._withInternal = True
         self._bidiEdgeIDs = {}
+        self._internalLanePermissions = {}
 
     def startElement(self, name, attrs):
         if name == 'net':
@@ -974,16 +975,22 @@ class NetReader(handler.ContentHandler):
                 elif function == 'connector':
                     self._net._macroConnectors.add(attrs['id'])
                 self._currentEdge = None
-        elif name == 'lane' and self._currentEdge is not None:
-            self._currentLane = self._net.addLane(
-                self._currentEdge,
-                float(attrs['speed']),
-                float(attrs['length']),
-                float(attrs.get('width', 3.2)),
-                attrs.get('allow'),
-                attrs.get('disallow'),
-                attrs.get('acceleration') == "1")
-            self._currentLane.setShape(convertShape(attrs.get('shape', '')))
+        elif name == 'lane':
+            allow = attrs.get('allow')
+            disallow = attrs.get('disallow')
+            if self._withConnections and (allow is not None or disallow is not None) and attrs['id'].startswith(':'):
+                # A turn can be restricted by its internal lane even when the connection has no restriction.
+                self._internalLanePermissions[attrs['id']] = (allow, disallow)
+            if self._currentEdge is not None:
+                self._currentLane = self._net.addLane(
+                    self._currentEdge,
+                    float(attrs['speed']),
+                    float(attrs['length']),
+                    float(attrs.get('width', 3.2)),
+                    allow,
+                    disallow,
+                    attrs.get('acceleration') == "1")
+                self._currentLane.setShape(convertShape(attrs.get('shape', '')))
         elif name == 'neigh' and self._currentLane is not None:
             self._currentLane.setNeigh(attrs['lane'])
         elif name == 'junction':
@@ -1062,6 +1069,9 @@ class NetReader(handler.ContentHandler):
                 self._currentConnection = self._net.addConnection(
                     fromEdge, toEdge, fromLane, toLane, attrs['dir'], tl,
                     tllink, tllink2, attrs.get('allow'), attrs.get('disallow'), attrs['state'], viaLaneID)
+                if viaLaneID in self._internalLanePermissions:
+                    viaPermissions = lane.get_allowed(*self._internalLanePermissions[viaLaneID])
+                    self._currentConnection._allowed = self._currentConnection._allowed.intersection(viaPermissions)
 
         # 'row-logic' is deprecated!!!
         elif self._withFoes and name == 'ROWLogic':
