@@ -916,7 +916,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":1553912623_1_0" index="0" disallow="pedestrian" speed="11.11" length="3.99" shape="3317.02,775.60 3320.86,774.53"/>
     </edge>
     <edge id=":1553912623_c0" function="crossing" crossingEdges="141968830#0 -141968830#0">
-        <lane id=":1553912623_c0_0" index="0" allow="pedestrian" speed="2.78" length="6.40" width="4.00" shape="3318.53,773.48 3320.13,779.68" outlineShape="3320.46,772.98 3322.07,779.17 3318.19,780.18 3316.59,773.98 3320.44,772.88 3319.71,770.07 3315.70,771.19 3316.56,774.07"/>
+        <lane id=":1553912623_c0_0" index="0" allow="pedestrian" speed="2.78" length="6.40" width="4.00" shape="3318.53,773.48 3320.13,779.68" outlineShape="3320.46,772.98 3322.07,779.17 3322.09,779.27 3318.19,780.18 3316.59,773.98 3320.46,772.98 3319.71,770.07 3315.70,771.19 3316.56,774.07"/>
     </edge>
     <edge id=":1553912623_w0" function="walkingarea">
         <lane id=":1553912623_w0_0" index="0" allow="pedestrian" speed="2.78" length="2.87" width="4.00" shape="3318.39,780.20 3319.25,783.07 3322.82,782.08 3322.07,779.17 3318.19,780.18"/>
@@ -2058,7 +2058,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":1568241231_1_0" index="0" disallow="pedestrian" speed="7.10" length="12.12" shape="4482.15,151.24 4485.43,150.40 4488.06,150.89 4490.02,152.70 4491.33,155.83"/>
     </edge>
     <edge id=":1568241231_c0" function="crossing" crossingEdges="-73058506#1 73058506#1">
-        <lane id=":1568241231_c0_0" index="0" allow="pedestrian" speed="2.78" length="6.40" width="4.00" shape="4492.38,153.49 4486.18,155.09" outlineShape="4492.88,155.43 4486.68,157.02 4486.45,156.37 4486.13,155.88 4485.72,155.57 4485.23,155.43 4484.65,155.47 4484.34,155.56 4485.68,153.15 4491.88,151.56 4491.26,151.72 4491.90,152.67"/>
+        <lane id=":1568241231_c0_0" index="0" allow="pedestrian" speed="2.78" length="6.40" width="4.00" shape="4492.38,153.49 4486.18,155.09" outlineShape="4492.98,155.41 4486.58,157.05 4486.45,156.37 4486.13,155.88 4485.72,155.57 4485.23,155.43 4484.65,155.47 4484.34,155.56 4485.68,153.15 4491.88,151.56 4491.26,151.72 4491.90,152.67"/>
     </edge>
     <edge id=":1568241231_w0" function="walkingarea">
         <lane id=":1568241231_w0_0" index="0" allow="pedestrian" speed="2.78" length="2.04" width="4.00" shape="4483.98,155.67 4484.74,157.52 4486.68,157.02 4486.45,156.37 4486.13,155.88 4485.72,155.57 4485.23,155.43 4484.65,155.47"/>
@@ -2998,16 +2998,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
     <edge id=":1906766909_2" function="internal">
         <lane id=":1906766909_2_0" index="0" disallow="pedestrian" speed="13.89" length="3.80" shape="3862.42,434.71 3866.12,434.29"/>
-        <lane id=":1906766909_2_1" index="1" disallow="pedestrian" speed="13.89" length="3.80" shape="3862.72,437.90 3866.56,437.46"/>
+        <lane id=":1906766909_2_1" index="1" disallow="pedestrian" speed="13.89" length="3.80" shape="3862.72,437.90 3866.57,437.46"/>
     </edge>
     <edge id=":1906766909_c0" function="crossing" crossingEdges="16942869 180239847">
-        <lane id=":1906766909_c0_0" index="0" allow="pedestrian" speed="2.78" length="12.79" width="4.00" shape="3863.92,432.98 3865.63,445.66" outlineShape="3865.89,432.61 3867.62,445.49 3867.61,445.39 3863.65,445.92 3861.94,433.25"/>
+        <lane id=":1906766909_c0_0" index="0" allow="pedestrian" speed="2.78" length="12.79" width="4.00" shape="3863.92,432.98 3865.63,445.66" outlineShape="3865.89,432.61 3867.63,445.49 3863.65,445.92 3861.94,433.25 3865.90,432.65 3865.49,429.73 3861.99,430.13 3862.28,433.12 3861.94,433.25"/>
     </edge>
     <edge id=":1906766909_w0" function="walkingarea">
         <lane id=":1906766909_w0_0" index="0" allow="pedestrian" speed="2.78" length="3.18" width="4.00" shape="3863.47,445.87 3863.75,448.85 3868.04,448.43 3867.74,445.44 3867.61,445.39 3863.65,445.92"/>
     </edge>
     <edge id=":1906766909_w1" function="walkingarea">
-        <lane id=":1906766909_w1_0" index="0" allow="pedestrian" speed="2.78" length="2.78" width="4.00" shape="3861.94,433.25 3865.90,432.70 3865.49,429.73 3861.99,430.13 3862.27,433.12"/>
+        <lane id=":1906766909_w1_0" index="0" allow="pedestrian" speed="2.78" length="2.78" width="4.00" shape="3861.94,433.25 3865.90,432.70 3865.49,429.73 3861.99,430.13 3862.28,433.12"/>
     </edge>
     <edge id=":1906766923_0" function="internal">
         <lane id=":1906766923_0_0" index="0" disallow="pedestrian" speed="13.89" length="5.54" shape="3965.71,438.94 3965.72,440.58 3965.76,441.71 3965.73,442.84 3965.52,444.46"/>
@@ -5159,25 +5159,25 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":473482331_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="3275.64,1221.09 3273.88,1220.14 3283.04,1225.06 3281.28,1224.11"/>
     </edge>
     <edge id=":473482356_0" function="internal">
-        <lane id=":473482356_0_0" index="0" disallow="pedestrian" speed="13.89" length="3.87" shape="3557.34,707.04 3553.66,708.27"/>
+        <lane id=":473482356_0_0" index="0" disallow="pedestrian" speed="13.89" length="3.87" shape="3557.37,707.03 3553.70,708.26"/>
     </edge>
     <edge id=":473482356_1" function="internal">
-        <lane id=":473482356_1_0" index="0" disallow="pedestrian" speed="13.89" length="4.06" shape="3552.50,705.12 3556.40,703.98"/>
+        <lane id=":473482356_1_0" index="0" disallow="pedestrian" speed="13.89" length="4.06" shape="3552.54,705.11 3556.43,703.97"/>
     </edge>
     <edge id=":473482356_c0" function="crossing" crossingEdges="141968823">
-        <lane id=":473482356_c0_0" index="0" allow="pedestrian" speed="2.78" length="3.20" width="4.00" shape="3554.85,706.14 3554.01,703.05" outlineShape="3552.95,706.76 3552.05,703.48 3555.94,702.52 3556.73,705.44 3553.11,706.77"/>
+        <lane id=":473482356_c0_0" index="0" allow="pedestrian" speed="2.78" length="3.20" width="4.00" shape="3554.89,706.13 3554.04,703.04" outlineShape="3552.98,706.75 3552.09,703.47 3555.97,702.51 3556.77,705.42 3553.14,706.76"/>
     </edge>
     <edge id=":473482356_c1" function="crossing" crossingEdges="141968814">
-        <lane id=":473482356_c1_0" index="0" allow="pedestrian" speed="2.78" length="3.20" width="4.00" shape="3556.09,709.08 3554.99,706.08" outlineShape="3554.25,709.87 3553.08,706.68 3556.86,705.39 3553.11,706.77 3552.92,706.66 3553.06,706.62 3556.86,705.39 3557.97,708.39 3554.22,709.77 3555.25,712.59 3558.68,711.44 3558.35,710.36"/>
+        <lane id=":473482356_c1_0" index="0" allow="pedestrian" speed="2.78" length="3.20" width="4.00" shape="3556.13,709.07 3555.02,706.07" outlineShape="3554.28,709.86 3553.11,706.67 3556.90,705.38 3553.14,706.76 3552.96,706.65 3553.09,706.62 3556.90,705.38 3558.00,708.38 3554.25,709.76 3555.29,712.58 3558.72,711.43 3558.39,710.35"/>
     </edge>
     <edge id=":473482356_w0" function="walkingarea">
-        <lane id=":473482356_w0_0" index="0" allow="pedestrian" speed="2.78" length="2.85" width="4.00" shape="3557.97,708.39 3554.22,709.77 3555.25,712.59 3558.68,711.44 3557.80,708.57"/>
+        <lane id=":473482356_w0_0" index="0" allow="pedestrian" speed="2.78" length="2.85" width="4.00" shape="3558.00,708.38 3554.25,709.76 3555.29,712.58 3558.72,711.43 3557.84,708.56"/>
     </edge>
     <edge id=":473482356_w1" function="walkingarea">
-        <lane id=":473482356_w1_0" index="0" allow="pedestrian" speed="2.78" length="3.15" width="4.00" shape="3555.93,702.45 3555.05,699.58 3551.03,700.75 3551.82,703.64 3552.08,703.57 3555.94,702.52"/>
+        <lane id=":473482356_w1_0" index="0" allow="pedestrian" speed="2.78" length="3.15" width="4.00" shape="3555.96,702.44 3555.08,699.57 3551.07,700.74 3551.86,703.64 3552.11,703.56 3555.97,702.51"/>
     </edge>
     <edge id=":473482356_w2" function="walkingarea">
-        <lane id=":473482356_w2_0" index="0" allow="pedestrian" speed="2.78" length="0.15" width="4.00" shape="3556.86,705.39 3553.11,706.77 3552.92,706.66 3556.78,705.61"/>
+        <lane id=":473482356_w2_0" index="0" allow="pedestrian" speed="2.78" length="0.15" width="4.00" shape="3556.90,705.38 3553.14,706.76 3552.96,706.65 3556.82,705.60"/>
     </edge>
     <edge id=":493585714_0" function="internal">
         <lane id=":493585714_0_0" index="0" disallow="pedestrian" speed="13.89" length="6.69" shape="3976.76,420.21 3983.29,419.56"/>
@@ -6912,8 +6912,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="-141968830#1_1" index="1" disallow="pedestrian" speed="13.89" length="92.22" shape="3474.92,732.36 3401.48,755.86 3387.07,760.38"/>
     </edge>
     <edge id="-141968853#0" from="663353215" to="473482356" name="Eisenhutweg" priority="6" type="highway.tertiary" shape="3652.18,676.29 3595.42,693.69 3554.95,706.10">
-        <lane id="-141968853#0_0" index="0" allow="pedestrian" speed="13.89" length="96.59" width="3.00" shape="3650.60,681.69 3596.80,698.18 3558.24,710.01"/>
-        <lane id="-141968853#0_1" index="1" disallow="pedestrian" speed="13.89" length="96.59" shape="3649.69,678.73 3595.89,695.22 3557.34,707.04"/>
+        <lane id="-141968853#0_0" index="0" allow="pedestrian" speed="13.89" length="96.56" width="3.00" shape="3650.60,681.69 3596.80,698.18 3558.28,710.00"/>
+        <lane id="-141968853#0_1" index="1" disallow="pedestrian" speed="13.89" length="96.56" shape="3649.69,678.73 3595.89,695.22 3557.37,707.03"/>
     </edge>
     <edge id="-141968853#1" from="663353216" to="663353215" name="Eisenhutweg" priority="6" type="highway.tertiary" shape="3727.53,653.19 3662.25,673.21 3652.18,676.29">
         <lane id="-141968853#1_0" index="0" allow="pedestrian" speed="13.89" length="72.47" width="3.00" shape="3725.81,658.63 3663.63,677.70 3656.52,679.88"/>
@@ -7914,12 +7914,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="141968810_1" index="1" disallow="pedestrian" speed="13.89" length="10.54" shape="3479.61,727.14 3485.59,723.97 3488.94,722.67"/>
     </edge>
     <edge id="141968814" from="473482356" to="456893971" name="Eisenhutweg" priority="6" type="highway.tertiary" spreadType="center" shape="3556.19,708.94 3530.22,718.52 3520.65,723.67">
-        <lane id="141968814_0" index="0" allow="pedestrian" speed="13.89" length="28.79" width="3.00" shape="3554.74,711.18 3530.88,719.98 3528.11,721.47"/>
-        <lane id="141968814_1" index="1" disallow="pedestrian" speed="13.89" length="28.79" shape="3553.66,708.27 3529.60,717.15 3526.64,718.74"/>
+        <lane id="141968814_0" index="0" allow="pedestrian" speed="13.89" length="28.83" width="3.00" shape="3554.77,711.17 3530.88,719.98 3528.11,721.47"/>
+        <lane id="141968814_1" index="1" disallow="pedestrian" speed="13.89" length="28.83" shape="3553.70,708.26 3529.60,717.15 3526.64,718.74"/>
     </edge>
     <edge id="141968823" from="456893967" to="473482356" name="Eisenhutweg" priority="6" type="highway.tertiary" spreadType="center" shape="3516.26,709.83 3527.53,710.37 3554.31,703.07">
-        <lane id="141968823_0" index="0" allow="pedestrian" speed="13.89" length="28.16" width="3.00" shape="3524.78,708.64 3527.35,708.76 3551.43,702.20"/>
-        <lane id="141968823_1" index="1" disallow="pedestrian" speed="13.89" length="28.16" shape="3524.63,711.73 3527.70,711.88 3552.50,705.12"/>
+        <lane id="141968823_0" index="0" allow="pedestrian" speed="13.89" length="28.19" width="3.00" shape="3524.78,708.64 3527.35,708.76 3551.46,702.19"/>
+        <lane id="141968823_1" index="1" disallow="pedestrian" speed="13.89" length="28.19" shape="3524.63,711.73 3527.70,711.88 3552.54,705.11"/>
     </edge>
     <edge id="141968830#0" from="1553912623" to="1552842740" name="Eisenhutweg" priority="6" type="highway.tertiary">
         <lane id="141968830#0_0" index="0" allow="pedestrian" speed="13.89" length="54.43" width="3.00" shape="3320.09,771.53 3372.77,757.89"/>
@@ -7954,8 +7954,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="141968844#5_1" index="1" disallow="pedestrian" speed="13.89" length="3.30" shape="3503.77,731.92 3501.21,730.90"/>
     </edge>
     <edge id="141968853#0" from="473482356" to="663353215" name="Eisenhutweg" priority="6" type="highway.tertiary" shape="3554.95,706.10 3595.42,693.69 3652.18,676.29">
-        <lane id="141968853#0_0" index="0" allow="pedestrian" speed="13.89" length="96.60" width="3.00" shape="3555.49,701.02 3594.04,689.20 3647.84,672.70"/>
-        <lane id="141968853#0_1" index="1" disallow="pedestrian" speed="13.89" length="96.60" shape="3556.40,703.98 3594.95,692.16 3648.75,675.67"/>
+        <lane id="141968853#0_0" index="0" allow="pedestrian" speed="13.89" length="96.56" width="3.00" shape="3555.52,701.01 3594.04,689.20 3647.84,672.70"/>
+        <lane id="141968853#0_1" index="1" disallow="pedestrian" speed="13.89" length="96.56" shape="3556.43,703.97 3594.95,692.16 3648.75,675.67"/>
     </edge>
     <edge id="141968853#1" from="663353215" to="663353216" name="Eisenhutweg" priority="6" type="highway.tertiary" shape="3652.18,676.29 3662.25,673.21 3727.53,653.19">
         <lane id="141968853#1_0" index="0" allow="pedestrian" speed="13.89" length="72.47" width="3.00" shape="3653.78,670.89 3660.87,668.72 3723.06,649.65"/>
@@ -8533,9 +8533,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="169076556#3_1" index="1" disallow="pedestrian" speed="13.89" length="26.28" shape="4431.45,173.24 4419.42,175.51 4405.60,175.78"/>
     </edge>
     <edge id="16942869" from="1906766909" to="57343510" name="Ernst-Ruska-Ufer" priority="9" type="highway.primary" spreadType="center" shape="3864.10,434.67 3946.47,423.17">
-        <lane id="16942869_0" index="0" allow="pedestrian" speed="13.89" length="77.39" width="3.00" shape="3865.69,431.22 3942.34,420.52"/>
-        <lane id="16942869_1" index="1" disallow="pedestrian" speed="13.89" length="77.39" shape="3866.12,434.29 3942.77,423.59"/>
-        <lane id="16942869_2" index="2" disallow="pedestrian" speed="13.89" length="77.39" shape="3866.56,437.46 3943.21,426.76"/>
+        <lane id="16942869_0" index="0" allow="pedestrian" speed="13.89" length="77.38" width="3.00" shape="3865.70,431.22 3942.34,420.52"/>
+        <lane id="16942869_1" index="1" disallow="pedestrian" speed="13.89" length="77.38" shape="3866.12,434.29 3942.77,423.59"/>
+        <lane id="16942869_2" index="2" disallow="pedestrian" speed="13.89" length="77.38" shape="3866.57,437.46 3943.21,426.76"/>
     </edge>
     <edge id="172014854#0" from="294168972" to="1560592097" name="Albert-Einstein-Straße" priority="5" type="highway.unclassified" shape="4648.00,486.30 4589.78,436.91 4582.26,428.58">
         <lane id="172014854#0_0" index="0" allow="pedestrian" speed="13.89" length="82.65" width="2.00" shape="4645.28,489.50 4586.85,439.93 4582.69,435.33"/>
@@ -8576,9 +8576,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="180239835_0" index="0" allow="pedestrian" speed="2.78" length="26.42" shape="3949.61,411.12 3975.90,408.55"/>
     </edge>
     <edge id="180239842" from="1906766909" to="158710664" name="Ernst-Ruska-Ufer" priority="9" type="highway.primary" shape="3864.93,439.30 3839.92,441.65 3661.38,473.00 3584.89,489.56 3551.76,501.07 3536.89,510.28 3525.99,520.82 3517.90,530.25 3512.01,544.35 3506.97,568.07">
-        <lane id="180239842_0" index="0" allow="pedestrian" speed="13.89" length="387.90" width="3.00" shape="3863.61,447.36 3840.97,449.49 3662.90,480.75 3587.03,497.18 3555.18,508.25 3541.77,516.55 3531.75,526.24 3524.71,534.45 3519.58,546.71 3516.42,561.60"/>
-        <lane id="180239842_1" index="1" disallow="pedestrian" speed="13.89" length="387.90" shape="3863.32,444.27 3840.56,446.41 3662.30,477.71 3586.19,494.19 3553.84,505.43 3539.86,514.09 3529.49,524.12 3522.04,532.80 3516.61,545.79 3513.39,560.95"/>
-        <lane id="180239842_2" index="2" disallow="pedestrian" speed="13.89" length="387.90" shape="3863.02,441.09 3840.13,443.24 3661.69,474.57 3585.32,491.10 3552.45,502.52 3537.88,511.55 3527.16,521.92 3519.28,531.10 3513.54,544.83 3510.26,560.29"/>
+        <lane id="180239842_0" index="0" allow="pedestrian" speed="13.89" length="387.91" width="3.00" shape="3863.61,447.36 3840.97,449.49 3662.90,480.75 3587.03,497.18 3555.18,508.25 3541.77,516.55 3531.75,526.24 3524.71,534.45 3519.58,546.71 3516.42,561.60"/>
+        <lane id="180239842_1" index="1" disallow="pedestrian" speed="13.89" length="387.91" shape="3863.32,444.27 3840.56,446.41 3662.30,477.71 3586.19,494.19 3553.84,505.43 3539.86,514.09 3529.49,524.12 3522.04,532.80 3516.61,545.79 3513.39,560.95"/>
+        <lane id="180239842_2" index="2" disallow="pedestrian" speed="13.89" length="387.91" shape="3863.02,441.09 3840.13,443.24 3661.69,474.57 3585.32,491.10 3552.45,502.52 3537.88,511.55 3527.16,521.92 3519.28,531.10 3513.54,544.83 3510.26,560.29"/>
     </edge>
     <edge id="180239843" from="1906766907" to="1906766908" name="Ernst-Ruska-Ufer" priority="9" type="highway.primary" spreadType="center" shape="3964.94,433.87 3946.30,435.86">
         <lane id="180239843_0" index="0" allow="pedestrian" speed="13.89" length="0.20" width="3.00" shape="3957.20,437.92 3957.00,437.94"/>
@@ -10308,7 +10308,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="1906766897" type="dead_end" x="3979.02" y="408.24" incLanes="180239835_0" intLanes="" shape="3977.70,411.93 3980.89,411.68 3980.99,410.87 3981.18,410.62 3981.45,410.46 3981.81,410.41 3982.25,410.44 3982.82,407.29 3980.22,406.85 3979.30,406.76 3978.37,406.75 3977.25,406.82 3975.75,406.95 3976.06,410.14 3976.91,410.27 3977.22,410.51 3977.45,410.87 3977.62,411.34"/>
-    <junction id="1906766898" type="priority" x="4046.47" y="415.67" incLanes="-190083610#0_0 -190083610#0_1 -190083610#0_2 224769559_0 224769559_1 224769559_2 :1906766898_w1_0" intLanes=":1906766898_0_0 :1906766898_0_1 :1906766898_2_0 :1906766898_2_1 :1906766898_c0_0" shape="4047.71,424.99 4045.83,406.29 4044.18,406.50">
+    <junction id="1906766898" type="priority" x="4046.47" y="415.67" incLanes="-190083610#0_0 -190083610#0_1 -190083610#0_2 224769559_0 224769559_1 224769559_2 :1906766898_w1_0" intLanes=":1906766898_0_0 :1906766898_0_1 :1906766898_2_0 :1906766898_2_1 :1906766898_c0_0" shape="4047.71,424.99 4045.83,406.29 4044.19,406.50">
         <request index="0" response="00000" foes="10000" cont="0"/>
         <request index="1" response="00000" foes="10000" cont="0"/>
         <request index="2" response="00000" foes="10000" cont="0"/>
@@ -10342,7 +10342,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="100" cont="0"/>
         <request index="2" response="011" foes="011" cont="0"/>
     </junction>
-    <junction id="1906766909" type="priority" x="3864.93" y="439.30" incLanes="180239847_0 180239847_1 180239847_2 -206579059_0 -206579059_1 -206579059_2 :1906766909_w1_0" intLanes=":1906766909_0_0 :1906766909_0_1 :1906766909_2_0 :1906766909_2_1 :1906766909_c0_0" shape="3868.09,448.42 3865.49,429.73 3861.99,430.13 3863.75,448.85">
+    <junction id="1906766909" type="priority" x="3864.93" y="439.30" incLanes="180239847_0 180239847_1 180239847_2 -206579059_0 -206579059_1 -206579059_2 :1906766909_w1_0" intLanes=":1906766909_0_0 :1906766909_0_1 :1906766909_2_0 :1906766909_2_1 :1906766909_c0_0" shape="3868.10,448.42 3865.49,429.73 3861.99,430.13 3863.75,448.85">
         <request index="0" response="00000" foes="10000" cont="0"/>
         <request index="1" response="00000" foes="10000" cont="0"/>
         <request index="2" response="00000" foes="10000" cont="0"/>
@@ -11157,7 +11157,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="473482331" type="priority" x="3278.46" y="1222.60" incLanes="-52460499#0_0 -52460499#0_1" intLanes=":473482331_0_0" shape="3278.46,1222.60 3283.04,1225.06 3278.46,1222.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="473482356" type="priority" x="3554.95" y="706.10" incLanes="-141968853#0_0 -141968853#0_1 141968823_0 141968823_1 :473482356_w2_0 :473482356_w0_0" intLanes=":473482356_0_0 :473482356_1_0 :473482356_c0_0 :473482356_c1_0" shape="3558.68,711.44 3555.05,699.58 3550.91,700.78 3555.25,712.59">
+    <junction id="473482356" type="priority" x="3554.95" y="706.10" incLanes="-141968853#0_0 -141968853#0_1 141968823_0 141968823_1 :473482356_w2_0 :473482356_w0_0" intLanes=":473482356_0_0 :473482356_1_0 :473482356_c0_0 :473482356_c1_0" shape="3558.72,711.43 3555.08,699.57 3550.94,700.78 3555.29,712.58">
         <request index="0" response="0000" foes="1000" cont="0"/>
         <request index="1" response="0000" foes="0100" cont="0"/>
         <request index="2" response="0010" foes="0010" cont="0"/>
