@@ -1,0 +1,8 @@
+<configuration>
+    <orig value="None" type="string" help="the first tripinfo file" category="input" required="true" positional="true"/>
+    <new value="None" type="string" help="the second tripinfo file" category="input" required="true" positional="true"/>
+    <output value="None" type="string" help="the output file" category="output" required="true" positional="true"/>
+    <filter-ids value="None" type="string" help="only use trip ids with the given substring" category="processing"/>
+    <persons value="False" type="bool" help="compute personinfo differences" category="processing"/>
+    <histogram-scale value="None" type="float" help="compute data histogram with the FLOAT granularity" category="processing"/>
+</configuration>

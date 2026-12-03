@@ -1,0 +1,7 @@
+<configuration>
+    <tripinfo-file value="None" type="string" help="tripinfo file written by the simulation" category="input"/>
+    <attribute value="duration" type="string" help="attribute to use for statistics" category="processing"/>
+    <output value="None" type="string" help="the output file" category="output"/>
+    <interval value="None" type="string" help="custom aggregation interval (seconds or H:M:S)" category="time"/>
+    <by-arrivals value="False" type="bool" help="When using --interval, aggregated by arrival time instead of depart time" category="time"/>
+</configuration>
