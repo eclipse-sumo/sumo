@@ -76,6 +76,8 @@ input to the simulation which lets the vehicle travel its final route.
 For proper simulation input the file should be also sorted by departure
 time. This can be accomplished by also setting option **--vehroute-output.sorted**.
 
+By default, the output omits vehicles with an invalid final route and omits invalid route alternatives. Enable **--vehroute-output.incomplete** to include these records.
+
 ## Output only for selected vehicles or vehicle types
 By default all vehicles will generate vehroute-output. By [assigning a vehroute device](../../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#assignment_by_generic_parameters) to selected vehicles or vehicle types, this can be changed.
 As an example, the following definition enables the device for the vehicle type **t1**:
