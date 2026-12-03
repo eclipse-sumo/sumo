@@ -796,11 +796,15 @@ public:
 
     /* @brief get the router, initialize on first use
      * @param[in] prohibited The vector of forbidden edges (optional)
+     * @param[in] vClass The vehicle class, used to select railway routing
      */
-    MSVehicleRouter& getRouterTT(int rngIndex, const Prohibitions& prohibited = {}) const;
+    MSVehicleRouter& getRouterTT(int rngIndex, const Prohibitions& prohibited = {}, SUMOVehicleClass vClass = SVC_IGNORING) const;
     MSVehicleRouter& getRouterEffort(int rngIndex, const Prohibitions& prohibited = {}) const;
     MSPedestrianRouter& getPedestrianRouter(int rngIndex, const Prohibitions& prohibited = {}) const;
     MSTransportableRouter& getIntermodalRouter(int rngIndex, const int routingMode = 0, const Prohibitions& prohibited = {}) const;
+
+    /// @brief Creates a router with another effort source on the shared railway graph.
+    RailwayRouter<MSEdge, SUMOVehicle>* cloneRailwayRouter(RouterOperation<MSEdge, SUMOVehicle> effortOperation) const;
 
     /// @brief force reconstruction of intermodal network
     void resetIntermodalRouter() const;
@@ -1068,7 +1072,7 @@ protected:
      * @note we provide one member for every switchable router type
      * because the class structure makes it inconvenient to use a superclass
      */
-    mutable std::map<int, MSVehicleRouter*> myRouterTT;
+    mutable std::map<std::pair<int, bool>, MSVehicleRouter*> myRouterTT;
     mutable std::map<int, MSVehicleRouter*> myRouterEffort;
     mutable std::map<int, MSPedestrianRouter*> myPedestrianRouter;
     mutable std::map<int, MSTransportableRouter*> myIntermodalRouter;
@@ -1084,6 +1088,12 @@ protected:
     std::unique_ptr<MSDynamicShapeUpdater> myDynamicShapeUpdater;
 
 private:
+    /// @brief Source of the shared graph for default and aggregated railway routers.
+    mutable std::unique_ptr<RailwayRouter<MSEdge, SUMOVehicle>> myRailwayRouter;
+
+    /// @brief Returns the shared graph owner while holding myRouterMutex.
+    RailwayRouter<MSEdge, SUMOVehicle>& getRailwayRouter() const;
+
     /// @brief Invalidated copy constructor.
     MSNet(const MSNet&);
 
