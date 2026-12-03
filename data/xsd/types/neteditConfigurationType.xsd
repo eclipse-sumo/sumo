@@ -85,6 +85,7 @@
             <xsd:element name="prefix.edge" type="strOptionType" minOccurs="0"/>
             <xsd:element name="amitran-output" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="matsim-output" type="fileOptionType" minOccurs="0"/>
+            <xsd:element name="matsim-output.geometry" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="opendrive-output" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="dlr-navteq-output" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="dlr-navteq.version" type="strOptionType" minOccurs="0"/>

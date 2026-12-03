@@ -20,12 +20,15 @@
 // Importer for networks stored in MATSim format
 /****************************************************************************/
 #include <config.h>
+#include <algorithm>
+#include <cmath>
 #include <set>
 #include <functional>
 #include <sstream>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/common/ToString.h>
 #include <utils/common/MsgHandler.h>
+#include <utils/geom/GeomConvHelper.h>
 #include <netbuild/NBEdge.h>
 #include <netbuild/NBEdgeCont.h>
 #include <netbuild/NBNode.h>
@@ -51,6 +54,7 @@ SequentialStringBijection::Entry NIImporter_MATSim::matsimTags[] = {
     { "node",             NIImporter_MATSim::MATSIM_TAG_NODE },
     { "link",             NIImporter_MATSim::MATSIM_TAG_LINK },
     { "links",            NIImporter_MATSim::MATSIM_TAG_LINKS },
+    { "attribute",        NIImporter_MATSim::MATSIM_TAG_ATTRIBUTE },
     { "",                 NIImporter_MATSim::MATSIM_TAG_NOTHING }
 };
 
@@ -70,6 +74,8 @@ SequentialStringBijection::Entry NIImporter_MATSim::matsimAttrs[] = {
     { "origid",         NIImporter_MATSim::MATSIM_ATTR_ORIGID },
     { "capperiod",      NIImporter_MATSim::MATSIM_ATTR_CAPPERIOD },
     { "capDivider",     NIImporter_MATSim::MATSIM_ATTR_CAPDIVIDER },
+    { "name",           NIImporter_MATSim::MATSIM_ATTR_NAME },
+    { "z",              NIImporter_MATSim::MATSIM_ATTR_Z },
 
     { "",               NIImporter_MATSim::MATSIM_ATTR_NOTHING }
 };
@@ -135,10 +141,11 @@ NIImporter_MATSim::NodesHandler::myStartElement(int element, const SUMOSAXAttrib
     const std::string id = StringUtils::makeValidID(attrs.get<std::string>(MATSIM_ATTR_ID, nullptr, ok));
     const double x = attrs.get<double>(MATSIM_ATTR_X, id.c_str(), ok);
     const double y = attrs.get<double>(MATSIM_ATTR_Y, id.c_str(), ok);
+    const double z = attrs.getOpt<double>(MATSIM_ATTR_Z, id.c_str(), ok, 0);
     if (!ok) {
         return;
     }
-    Position pos(x, y);
+    Position pos(x, y, z);
     if (!NBNetBuilder::transformCoordinate(pos)) {
         WRITE_ERRORF(TL("Unable to project coordinates for node '%'."), id);
     }
@@ -170,8 +177,10 @@ NIImporter_MATSim::EdgesHandler::~EdgesHandler() {
 
 
 void
-NIImporter_MATSim::EdgesHandler::insertEdge(const std::string& id, NBNode* fromNode, NBNode* toNode, double freeSpeed, int numLanes, double capacity, double length, SVCPermissions perm) {
-    NBEdge* edge = new NBEdge(id, fromNode, toNode, "", freeSpeed, NBEdge::UNSPECIFIED_FRICTION, numLanes, -1, NBEdge::UNSPECIFIED_WIDTH, NBEdge::UNSPECIFIED_OFFSET, LaneSpreadFunction::RIGHT);
+NIImporter_MATSim::EdgesHandler::insertEdge(const std::string& id, NBNode* fromNode, NBNode* toNode, double freeSpeed, int numLanes,
+                                         double capacity, double length, SVCPermissions perm, const PositionVector& shape) {
+    NBEdge* edge = new NBEdge(id, fromNode, toNode, "", freeSpeed, NBEdge::UNSPECIFIED_FRICTION, numLanes, -1,
+                             NBEdge::UNSPECIFIED_WIDTH, NBEdge::UNSPECIFIED_OFFSET, shape, LaneSpreadFunction::RIGHT, "", "", true);
     edge->setParameter("capacity", toString(capacity));
     edge->setPermissions(perm, -1);
     if (myKeepEdgeLengths) {
@@ -248,7 +257,13 @@ NIImporter_MATSim::EdgesHandler::myStartElement(int element,
         return;
     }
 
-    // parse "link" elements
+    if (element == MATSIM_TAG_ATTRIBUTE && myLink.from != nullptr) {
+        bool ok = true;
+        myReadingShape = attrs.getOpt<std::string>(MATSIM_ATTR_NAME, nullptr, ok, "") == "sumo:shape";
+        myShapeText.clear();
+        needsCharacterData(myReadingShape);
+        return;
+    }
     if (element != MATSIM_TAG_LINK) {
         return;
     }
@@ -281,18 +296,69 @@ NIImporter_MATSim::EdgesHandler::myStartElement(int element,
         WRITE_WARNINGF(TL("Ignoring edge % which has no lanes."), id);
         return;
     }
-    if (fromNode == toNode) {
-        // adding node and edge with a different naming scheme to keep the original edge id for easier route repair
-        NBNode* intermediate = new NBNode(id + ".0", toNode->getPosition() + Position(POSITION_EPS, POSITION_EPS));
-        if (myNodeCont.insert(intermediate)) {
-            insertEdge(id + ".0", intermediate, toNode, freeSpeed, (int)(permLanes + 0.5), capacity, length, computePermission(modes));
-            toNode = intermediate;
-        } else {
-            delete intermediate;
-            WRITE_ERRORF(TL("Could not add intermediate node to split loop edge '%'."), id);
-        }
+    myLink = {id, fromNode, toNode, freeSpeed, (int)(permLanes + 0.5), capacity, length, computePermission(modes), {}};
+}
+
+
+void
+NIImporter_MATSim::EdgesHandler::myCharacters(int element, const std::string& chars) {
+    if (element == MATSIM_TAG_ATTRIBUTE && myReadingShape) {
+        myShapeText = chars;
     }
-    insertEdge(id, fromNode, toNode, freeSpeed, (int)(permLanes + 0.5), capacity, length, computePermission(modes));
+}
+
+
+void
+NIImporter_MATSim::EdgesHandler::myEndElement(int element) {
+    if (element == MATSIM_TAG_ATTRIBUTE && myReadingShape) {
+        myReadingShape = false;
+        needsCharacterData(false);
+        const std::string coordinates = joinToString(StringTokenizer(myShapeText).getVector(), " ");
+        bool ok = true;
+        PositionVector shape = GeomConvHelper::parseShapeReporting(coordinates, "MATSim link", myLink.id.c_str(), ok, false);
+        if (!ok) {
+            return;
+        }
+        if (shape.size() < 2 || std::any_of(shape.begin(), shape.end(), [](const Position& p) {
+            return !std::isfinite(p.x()) || !std::isfinite(p.y()) || !std::isfinite(p.z());
+        })) {
+            WRITE_ERRORF(TL("MATSim link '%' needs at least two finite shape coordinates."), myLink.id);
+            return;
+        }
+        if (!NBNetBuilder::transformCoordinates(shape)) {
+            WRITE_ERRORF(TL("Unable to project coordinates for edge '%'."), myLink.id);
+            return;
+        }
+        myLink.shape = std::move(shape);
+    } else if (element == MATSIM_TAG_LINK && myLink.from != nullptr) {
+        // Split a loop while retaining its original link ID for route repair.
+        if (myLink.from == myLink.to) {
+            Position midpoint = myLink.to->getPosition() + Position(POSITION_EPS, POSITION_EPS);
+            PositionVector endShape;
+            double length = myLink.length;
+            const double shapeLength = myLink.shape.length2D();
+            if (shapeLength > POSITION_EPS) {
+                auto parts = myLink.shape.splitAt(shapeLength * 0.5, true);
+                midpoint = parts.second.front();
+                myLink.shape = std::move(parts.first);
+                endShape = std::move(parts.second);
+                length *= 0.5;
+            }
+            NBNode* intermediate = new NBNode(myLink.id + ".0", midpoint);
+            if (myNodeCont.insert(intermediate)) {
+                insertEdge(myLink.id + ".0", intermediate, myLink.to, myLink.freeSpeed, myLink.numLanes,
+                           myLink.capacity, length, myLink.permissions, endShape);
+                myLink.to = intermediate;
+                myLink.length = length;
+            } else {
+                delete intermediate;
+                WRITE_ERRORF(TL("Could not add intermediate node to split loop edge '%'."), myLink.id);
+            }
+        }
+        insertEdge(myLink.id, myLink.from, myLink.to, myLink.freeSpeed, myLink.numLanes, myLink.capacity,
+                   myLink.length, myLink.permissions, myLink.shape);
+        myLink = {};
+    }
 }
 
 
