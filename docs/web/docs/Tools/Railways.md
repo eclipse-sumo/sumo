@@ -265,10 +265,12 @@ opposite directions. For found sidings
 
 Example call
 ```
-<SUMO_HOME>/tools/net/patchRailConflicts.py -n input_net.net.xml -r input_routes.rou.xml -s input_stops.add.xml -o output_net.net.xml -O output_stops.add.xml --add-stop-signals
+<SUMO_HOME>/tools/net/patchRailPriorities.py -n input_net.net.xml -r input_routes.rou.xml -s input_stops.add.xml -o output_net.net.xml -O output_stops.add.xml --add-stop-signals
 ```
 
 The algorithm for finding and filtering sidings uses the same options as [createOvertakingReroutes.py](#createovertakingreroutespy). If option **--add-stop-signals** is set, sidings are also accepted if they do not have a signal yet.
+
+`gtfs2pt.py` applies the patched `routingType` values when you set `--rail-priority-factor`. The tutorial uses a factor of `5` with the patched network and generated stops. [Importing GTFS in the railway scenario tutorial](../Tutorials/RailwayScenario.md#importing-gtfs)
 
 # abstractRail.py
 
