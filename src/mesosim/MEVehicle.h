@@ -422,7 +422,7 @@ public:
     //@{
 
     /// Saves the states of a vehicle
-    void saveState(OutputDevice& out);
+    void saveState(OutputDevice& out, bool saveSchedule = false) override;
 
     /** @brief Loads the state of this vehicle from the given description
      */
