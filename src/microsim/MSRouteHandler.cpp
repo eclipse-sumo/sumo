@@ -1844,7 +1844,14 @@ MSRouteHandler::addTranship(const SUMOSAXAttributes& attrs) {
         // set depart position as given attribute value, arrival position of preceding stage or default (=0)
         double departPos = attrs.getOpt<double>(SUMO_ATTR_DEPARTPOS, cid.c_str(), ok, prePos);
 
-        if (attrs.hasAttribute(SUMO_ATTR_EDGES)) {
+        if (attrs.hasAttribute(SUMO_ATTR_ROUTE)) {
+            const std::string routeID = attrs.get<std::string>(SUMO_ATTR_ROUTE, cid.c_str(), ok);
+            const ConstMSRoutePtr route = MSRoute::dictionary(routeID, &myParsingRNG);
+            if (route == nullptr) {
+                throw ProcessError(TLF("The route '%' for tranship of container '%' is not known.", routeID, cid));
+            }
+            myActiveRoute = route->getEdges();
+        } else if (attrs.hasAttribute(SUMO_ATTR_EDGES)) {
             MSEdge::parseEdgesList(attrs.get<std::string>(SUMO_ATTR_EDGES, cid.c_str(), ok), myActiveRoute, myActiveRouteID);
         } else {
             // set 'from':
@@ -1875,7 +1882,7 @@ MSRouteHandler::addTranship(const SUMOSAXAttributes& attrs) {
                 if (cs != nullptr) {
                     to = &cs->getLane().getEdge();
                 } else {
-                    throw ProcessError(TLF("Inconsistent tranship for container '%', needs either: 'edges', 'to', 'containerStop' (or any other stopping place)", cid));
+                    throw ProcessError(TLF("Inconsistent tranship for container '%', needs either: 'route', 'edges', 'to', 'containerStop' (or any other stopping place)", cid));
                 }
             }
             myActiveRoute.push_back(from);

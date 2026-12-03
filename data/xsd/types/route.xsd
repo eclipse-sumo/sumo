@@ -1117,6 +1117,7 @@
             <xsd:element name="tranship">
                 <xsd:complexType>
                     <xsd:attribute name="edges" type="xsd:string"/>
+                    <xsd:attribute name="route" type="xsd:string"/>
                     <xsd:attribute name="from" type="xsd:string"/>
                     <xsd:attribute name="to" type="xsd:string"/>
                     <xsd:attribute name="fromTaz" type="xsd:string"/>

@@ -1026,10 +1026,11 @@ GNERouteHandler::buildContainerFlow(const CommonXMLStructure::SumoBaseObject* /*
 
 
 bool
-GNERouteHandler::buildTransport(const CommonXMLStructure::SumoBaseObject* sumoBaseObject, const CommonXMLStructure::PlanParameters& planParameters,
+GNERouteHandler::buildTransport(const CommonXMLStructure::SumoBaseObject* sumoBaseObject, const CommonXMLStructure::PlanParameters& parameters,
                                 const double arrivalPos, const std::vector<std::string>& lines, const std::string& group) {
     // get values
     GNEDemandElement* containerParent = getContainerParent(sumoBaseObject);
+    const auto planParameters = resolveContainerPlanOrigin(parameters);
     const auto transportTag = planParameters.getTransportTag();
     GNEPlanParents planParents = GNEPlanParents(planParameters, myNet->getAttributeCarriers());
     // check conditions
@@ -1060,10 +1061,11 @@ GNERouteHandler::buildTransport(const CommonXMLStructure::SumoBaseObject* sumoBa
 
 
 bool
-GNERouteHandler::buildTranship(const CommonXMLStructure::SumoBaseObject* sumoBaseObject, const CommonXMLStructure::PlanParameters& planParameters,
+GNERouteHandler::buildTranship(const CommonXMLStructure::SumoBaseObject* sumoBaseObject, const CommonXMLStructure::PlanParameters& parameters,
                                const double arrivalPosition, const double departPosition, const double speed, const SUMOTime duration) {
     // get values
     GNEDemandElement* containerParent = getContainerParent(sumoBaseObject);
+    const auto planParameters = resolveContainerPlanOrigin(parameters);
     const auto transhipTag = planParameters.getTranshipTag();
     GNEPlanParents planParents = GNEPlanParents(planParameters, myNet->getAttributeCarriers());
     // check conditions
@@ -1095,6 +1097,20 @@ GNERouteHandler::buildTranship(const CommonXMLStructure::SumoBaseObject* sumoBas
     } else {
         return false;
     }
+}
+
+
+CommonXMLStructure::PlanParameters
+GNERouteHandler::resolveContainerPlanOrigin(const CommonXMLStructure::PlanParameters& planParameters) const {
+    auto resolvedParameters = planParameters;
+    if (!planParameters.fromRoute.empty()) {
+        const auto route = myNet->getAttributeCarriers()->retrieveDemandElement(SUMO_TAG_ROUTE, planParameters.fromRoute, false);
+        if (route != nullptr && !route->getParentEdges().empty()) {
+            resolvedParameters.fromEdge = route->getParentEdges().back()->getID();
+            resolvedParameters.fromRoute.clear();
+        }
+    }
+    return resolvedParameters;
 }
 
 

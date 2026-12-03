@@ -3328,6 +3328,15 @@ GNENetHelper::ACTemplate::fillPlanTemplates() {
                                        GNETagProperties::Conflicts::NO_CONFLICTS,
                                        GUIIcon::EMPTY, GUIGlObjectType::GLO_TRANSPORT, SUMO_TAG_PERSONTRIP, "Tranship (edges)");
     myPlanTemplates[SUMO_TAG_CONTAINER].push_back(std::make_pair(tagProperty, new GNETranship(GNE_TAG_TRANSHIP_EDGES, myNet)));
+    // tranship (route)
+    tagProperty = new GNETagProperties(GNE_TAG_TRANSHIP_ROUTE, nullptr,
+                                       GNETagProperties::Type::CONTAINERPLAN,
+                                       GNETagProperties::Property::NO_PROPERTY,
+                                       GNETagProperties::Over::ROUTE,
+                                       FileBucket::Type::DEMAND | FileBucket::Type::ADDITIONAL,
+                                       GNETagProperties::Conflicts::NO_CONFLICTS,
+                                       GUIIcon::EMPTY, GUIGlObjectType::GLO_TRANSHIP, SUMO_TAG_TRANSHIP, "Tranship (route)");
+    myPlanTemplates[SUMO_TAG_CONTAINER].push_back(std::make_pair(tagProperty, new GNETranship(GNE_TAG_TRANSHIP_ROUTE, myNet)));
     // stop
     tagProperty = new GNETagProperties(GNE_TAG_CONTAINERSTOPS, nullptr,
                                        GNETagProperties::Type::CONTAINERPLAN,

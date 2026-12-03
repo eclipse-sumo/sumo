@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T15:03:24.129749+00:00 by Eclipse SUMO netedit 1.29.0
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <!-- Routes -->
+    <route id="r0" edges="Edge0 Edge1"/>
+    <route id="r1" edges="Edge1 Edge2"/>
+    <!-- Vehicles, persons and containers (sorted by depart) -->
+    <container id="valid" depart="0.00">
+        <tranship route="r0" departPos="3.00" speed="5.00"/>
+        <tranship route="r1" departPos="0.00" arrivalPos="0.00" duration="12.00"/>
+        <transport to="Edge2" arrivalPos="40.00" lines="ANY"/>
+    </container>
+    <container id="unknown" depart="1.00">
+        <tranship edges="Edge0 Edge1"/>
+    </container>
+</routes>

@@ -3821,6 +3821,16 @@ GNETagPropertiesDatabase::fillContainerTranshipElements() {
         fillPlanParentAttributes(myTagProperties[currentTag]);
         fillTranshipCommonAttributes(myTagProperties[currentTag]);
     }
+    currentTag = GNE_TAG_TRANSHIP_ROUTE;
+    {
+        // set values of tag
+        myTagProperties[currentTag] = new GNETagProperties(currentTag, mySetTagProperties.at(GNE_TAG_TRANSHIPS), tagType, tagProperty,
+                GNETagProperties::Over::ROUTE,
+                files, conflicts, icon, GLType, xmlTag, StringUtils::format("%: %", TL("Tranship"), TL("route")), parents, color);
+        // set values of attributes
+        fillPlanParentAttributes(myTagProperties[currentTag]);
+        fillTranshipCommonAttributes(myTagProperties[currentTag]);
+    }
     // from edge
     currentTag = GNE_TAG_TRANSHIP_EDGE_EDGE;
     {
@@ -7263,6 +7273,14 @@ GNETagPropertiesDatabase::fillPlanParentAttributes(GNETagProperties* tagProperti
                                    GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::LIST | GNEAttributeProperties::Property::UNIQUE | GNEAttributeProperties::Property::UPDATEGEOMETRY,
                                    GNEAttributeProperties::Edit::EDITMODE,
                                    TL("Route ID"));
+
+        if (tagProperties->isPlanTranship()) {
+            new GNEAttributeProperties(tagProperties, SUMO_ATTR_DEPARTPOS,
+                                       GNEAttributeProperties::Property::FLOAT | GNEAttributeProperties::Property::POSITIVE | GNEAttributeProperties::Property::DEFAULTVALUE,
+                                       GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
+                                       TL("The position at which the tranship shall enter the net"),
+                                       "0");
+        }
 
         new GNEAttributeProperties(tagProperties, SUMO_ATTR_ARRIVALPOS,
                                    GNEAttributeProperties::Property::FLOAT | GNEAttributeProperties::Property::DEFAULTVALUE,
