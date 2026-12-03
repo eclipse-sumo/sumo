@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-03T14:32:07.434694+00:00 by Eclipse SUMO sumo 1.29.0
+<!-- generated on 2026-12-03T14:35:34.870606+00:00 by Eclipse SUMO sumo 1.29.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -9,6 +19,7 @@
     </input>
 
     <output>
+        <write-license value="true"/>
         <tripinfo-output value="tripinfos.xml"/>
     </output>
 
@@ -17,9 +28,13 @@
         <time-to-teleport value="100"/>
         <time-to-teleport.disconnected value="20"/>
         <time-to-teleport.remove value="true"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
     </processing>
 
     <report>
+        <xml-validation value="never"/>
         <duration-log.disable value="true"/>
         <no-step-log value="true"/>
     </report>
@@ -28,7 +43,7 @@
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <tripinfo id="disconnected" depart="0.00" departLane="beg_0" departPos="5.10" departSpeed="27.80" departDelay="0.00" arrival="41.00" arrivalLane="beg_0" arrivalPos="500.00" arrivalSpeed="0.00" duration="41.00" routeLength="494.90" waitingTime="21.00" waitingCount="1" stopTime="0.00" timeLoss="24.21" rerouteNo="0" devices="tripinfo_disconnected" vType="DEFAULT_VEHTYPE" speedFactor="1.06" vaporized="teleport"/>
-    <tripinfo id="connected" depart="0.00" departLane="middle_0" departPos="5.10" departSpeed="13.04" departDelay="0.00" arrival="179.00" arrivalLane="middle_0" arrivalPos="500.00" arrivalSpeed="0.00" duration="179.00" routeLength="494.90" waitingTime="101.00" waitingCount="1" stopTime="0.00" timeLoss="102.91" rerouteNo="0" devices="tripinfo_connected" vType="DEFAULT_VEHTYPE" speedFactor="0.94" vaporized="teleport"/>
-    <tripinfo id="blocker" depart="0.00" departLane="end_0" departPos="5.00" departSpeed="0.00" departDelay="0.00" arrival="423.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="28.09" duration="423.00" routeLength="495.00" waitingTime="0.00" waitingCount="0" stopTime="400.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_blocker routing_blocker" vType="DEFAULT_VEHTYPE" speedFactor="1.01" vaporized=""/>
+    <tripinfo id="disconnected" depart="0.00" departLane="beg_0" departPos="5.10" departSpeed="0.00" departDelay="0.00" arrival="83.00" arrivalLane="rend_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="83.00" routeLength="1494.90" waitingTime="21.00" waitingCount="1" stopTime="0.00" timeLoss="29.20" rerouteNo="0" devices="tripinfo_disconnected" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="connected" depart="0.00" departLane="middle_0" departPos="5.10" departSpeed="0.00" departDelay="0.00" arrival="176.00" arrivalLane="middle_0" arrivalPos="500.00" arrivalSpeed="0.00" duration="176.00" routeLength="494.90" waitingTime="101.00" waitingCount="1" stopTime="0.00" timeLoss="104.60" rerouteNo="0" devices="tripinfo_connected" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized="teleport"/>
+    <tripinfo id="blocker" depart="0.00" departLane="end_0" departPos="5.00" departSpeed="0.00" departDelay="0.00" arrival="423.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="423.00" routeLength="495.00" waitingTime="0.00" waitingCount="0" stopTime="400.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_blocker routing_blocker" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
 </tripinfos>

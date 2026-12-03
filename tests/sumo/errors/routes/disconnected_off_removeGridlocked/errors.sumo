@@ -1,2 +1,3 @@
-Warning: Teleporting vehicle 'disconnected'; waited too long (wrong lane, disconnected), lane='beg_0', time=41.00.
-Warning: Teleporting vehicle 'connected'; waited too long (yield), lane='middle_0', time=179.00.
+Warning: Teleporting vehicle 'disconnected'; waited too long (wrong lane, disconnected), lane='beg_0', time=47.00.
+Warning: Vehicle 'disconnected' ends teleporting on edge 'end', time=47.00.
+Warning: Teleporting vehicle 'connected'; waited too long (yield), lane='middle_0', time=176.00.
