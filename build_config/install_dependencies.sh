@@ -53,7 +53,11 @@ case "$ID" in
     ubuntu|debian)
         export DEBIAN_FRONTEND=noninteractive
         retry apt-get -qq update
-        retry apt-get -y install curl $(cat $SCRIPT_DIR/build_req_deb.txt)
+        build_requirements=$(cat "$SCRIPT_DIR/build_req_deb.txt")
+        if [[ "${SKIP_JAVA_BUILD:-}" == "1" ]]; then
+            build_requirements=$(grep -vxE 'default-jdk|maven' <<< "$build_requirements")
+        fi
+        retry apt-get -y install curl $build_requirements
         apt-get install -y libboost-process-dev || true
         # Adding parquet support libraries
         retry curl -fLOs https://packages.apache.org/artifactory/arrow/$(lsb_release --id --short | tr 'A-Z' 'a-z')/apache-arrow-apt-source-latest-$(lsb_release --codename --short).deb

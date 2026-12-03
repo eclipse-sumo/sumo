@@ -160,11 +160,14 @@ jobs:
         sudo ldconfig
 
     - name: Installing dependencies
+      env:
+        # Only the complex shard compiles Java test clients.
+        SKIP_JAVA_BUILD: ${{ contains(fromJSON('["tools-traci","other","extra"]'), matrix.shard) && '1' || '' }}
       run: |
         sudo apt-get update
         sudo apt-get install libunwind-dev
         # jupedsim comes from the build artifact
-        sudo SKIP_JUPEDSIM=1 sumo/build_config/install_dependencies.sh
+        sudo SKIP_JUPEDSIM=1 SKIP_JAVA_BUILD="$SKIP_JAVA_BUILD" sumo/build_config/install_dependencies.sh
         sudo apt-get install $(cat sumo/build_config/tools_req_deb.txt)
         python3 -m venv testenv --system-site-packages
         source testenv/bin/activate
