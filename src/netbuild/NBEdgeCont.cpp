@@ -2153,6 +2153,14 @@ NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc
                     erasedLast = true;
                 }
                 road->setPermissions(road->getPermissions(laneIndex) | SVC_TRAM, laneIndex);
+                // Adjacent matched lanes represent separate tracks. Preserve road lane changes.
+                const NBEdge::Lane& lane = road->getLanes()[laneIndex];
+                const SVCPermissions nonTram = SVCAll & ~SVC_TRAM;
+                const SVCPermissions changeLeft = matches.count({road, laneIndex + 1}) > 0
+                                                 ? lane.changeLeft & nonTram : lane.changeLeft;
+                const SVCPermissions changeRight = matches.count({road, laneIndex - 1}) > 0
+                                                  ? lane.changeRight & nonTram : lane.changeRight;
+                road->setPermittedChanging(laneIndex, changeLeft, changeRight);
                 if (origNames) {
                     road->setOrigID(tramEdgeID, true, laneIndex);
                 }
