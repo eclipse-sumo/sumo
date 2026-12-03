@@ -1,0 +1,2 @@
+Error: Disconnected plan for person 'midpoint_to_adjacent' (edge 'middle' to edge 'end'). Use stops with 'jump' to bridge the gap.
+Quitting (on error).
