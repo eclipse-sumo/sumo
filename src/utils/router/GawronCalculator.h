@@ -58,13 +58,19 @@ public:
             std::shared_ptr<R> pR = *i;
             for (typename std::vector<std::shared_ptr<R> >::const_iterator j = i + 1; j != alternatives.end(); j++) {
                 std::shared_ptr<R> pS = *j;
-                // see [Gawron, 1998] (4.2)
-                const double delta =
-                    (pS->getCosts() - pR->getCosts()) /
-                    (pS->getCosts() + pR->getCosts());
+                const double oldPR = pR->getProbability();
+                const double oldPS = pS->getProbability();
+                // Gawron's update transfers mass only between positive probabilities.
+                double newPR = oldPR;
+                if (oldPR != 0 && oldPS != 0) {
+                    // see [Gawron, 1998] (4.2)
+                    const double delta =
+                        (pS->getCosts() - pR->getCosts()) /
+                        (pS->getCosts() + pR->getCosts());
+                    newPR = gawronF(oldPR, oldPS, delta);
+                }
                 // see [Gawron, 1998] (4.3a, 4.3b)
-                double newPR = gawronF(pR->getProbability(), pS->getProbability(), delta);
-                double newPS = pR->getProbability() + pS->getProbability() - newPR;
+                double newPS = oldPR + oldPS - newPR;
                 if (std::isnan(newPR) || std::isnan(newPS)) {
                     newPR = pS->getCosts() > pR->getCosts()
                             ? (double) 1. : 0;
