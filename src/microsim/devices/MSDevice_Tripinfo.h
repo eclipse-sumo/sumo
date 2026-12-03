@@ -71,6 +71,9 @@ public:
     static void addRideTransportData(const bool isPerson, const double distance, const SUMOTime duration,
                                      const SUMOVehicleClass vClass, const std::string& line, const SUMOTime waitingTime);
 
+    /// @brief format a trip interval using clock notation for magnitudes of at least one hour
+    static std::string formatTimeInterval(SUMOTime time);
+
     /// @brief get statistics for printing to stdout
     static std::string printStatistics();
 
