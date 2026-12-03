@@ -388,6 +388,7 @@ MSEdge::rebuildAllowedLanes(const bool onInit, bool updateVehicles) {
             pred->rebuildAllowedTargets(updateVehicles);
         }
         if (MSGlobals::gUseMesoSim) {
+            MSGlobals::gMesoNet->invalidateLaneQueuePlans();
             for (MESegment* s = MSGlobals::gMesoNet->getSegmentForEdge(*this); s != nullptr; s = s->getNextSegment()) {
                 s->updatePermissions();
             }
