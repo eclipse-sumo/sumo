@@ -1,0 +1,5 @@
+Vehicle records ['keepVehicle']
+Person records ['p2', 'p3', 'p5']
+Walk count 6
+Before loading ['p0', 'p2', 'p3', 'p5']
+After loading ['p0', 'p2', 'p3', 'p5']
