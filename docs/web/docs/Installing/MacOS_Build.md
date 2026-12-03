@@ -75,6 +75,8 @@ SUMO is usually build as an out-of-source build. You need to create a directory 
 cd $SUMO_HOME
 cmake -B build .
 ```
+For a command-line build, omit `fox` from the Homebrew dependency command and add `-DENABLE_FOX=OFF` to the CMake command above. This excludes `sumo-gui`, Netedit, and FOX-based simulation multithreading.
+
 The output of the CMake configuration process will show you which libraries have been found on your system and which SUMO features have been enabled accordingly.
 The build process can now be triggered with the following command
 ```
