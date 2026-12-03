@@ -31,3 +31,7 @@ busstop_parkingLength_mixed2
 # custom departPos at parkingArea
 parkingArea_departPos
 parkingArea_parkingFalse
+
+# generated rows of roadside parking spaces
+roadside_grid
+roadside_grid_onroad
