@@ -1,6 +1,9 @@
 # Tests the gui API
 gui
 
+# Compare mesoscopic vehicle drawing with and without interpolated output positions.
+meso_vehicle_positions
+
 # Tests adding polygon dynamics with gui enabled
 polygon_dynamics_gui
 
