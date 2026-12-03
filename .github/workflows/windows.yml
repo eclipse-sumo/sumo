@@ -114,6 +114,7 @@ jobs:
       uses: actions/upload-artifact@v7
       with:
         name: windows-${{ matrix.build_type }}-installers
+        compression-level: 0
         path: |
           D:/cpkg/sumo-*
           D:/cpkg/_CPack_Packages/win64/WIX/wix.log
