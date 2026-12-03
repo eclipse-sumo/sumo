@@ -1167,7 +1167,7 @@ MSLCM_SL2015::_wantsChangeSublane(
     const bool changeToBest = (right && bestLaneOffset < 0) || (left && bestLaneOffset > 0) || (laneOffset == 0 && bestLaneOffset == 0);
     // keep information about being a leader/follower but remove information
     // about previous lane change request or urgency
-    int ret = (myOwnState & 0xffff0000);
+    int ret = (myOwnState & 0xffff0000 & ~LCA_DEDICATED);
 
     // compute the distance when changing to the neighboring lane
     // (ensure we do not lap into the line behind neighLane since there might be unseen blockers)
@@ -1709,6 +1709,8 @@ MSLCM_SL2015::_wantsChangeSublane(
                                    << "\n";
 #endif
 
+    const MSLane* dedicated = laneOffset == 0 || checkOpposite || roundaboutBonus != 0
+        ? nullptr : MSLCHelper::getDedicatedLane(myVehicle, curr, preb);
     if (!left) {
         // ONLY FOR CHANGING TO THE RIGHT
         // start keepRight maneuver when no speed loss is expected and continue
@@ -1782,7 +1784,7 @@ MSLCM_SL2015::_wantsChangeSublane(
                           << "\n";
             }
 #endif
-            if (wantsKeepRight(myKeepRightProbability)
+            if (dedicated == nullptr && wantsKeepRight(myKeepRightProbability)
                     /*&& latLaneDist <= -NUMERICAL_EPS * myVehicle.getActionStepLengthSecs()*/) {
                 ret |= LCA_KEEPRIGHT;
                 assert(myVehicle.getLane()->getIndex() > neighLane.getIndex() || isOpposite());
@@ -1869,6 +1871,20 @@ MSLCM_SL2015::_wantsChangeSublane(
                 latDist = 0;
                 ret &= ~LCA_SPEEDGAIN;
             }
+        }
+    }
+
+    if (dedicated != nullptr && dedicated != curr.lane
+            && laneOffset * (dedicated->getIndex() - curr.lane->getIndex()) > 0
+            && computeSpeedGain(latLaneDist, defaultNextSpeed) >= -NUMERICAL_EPS) {
+        const int motive = ret | LCA_DEDICATED;
+        if (!cancelRequest(motive | getLCA(motive, latLaneDist), laneOffset)) {
+            latDist = latLaneDist;
+            maneuverDist = latLaneDist;
+            blocked = checkBlocking(neighLane, latDist, maneuverDist, laneOffset,
+                                    leaders, followers, blockers,
+                                    neighLeaders, neighFollowers, neighBlockers);
+            return motive;
         }
     }
 
@@ -1989,7 +2005,7 @@ MSLCM_SL2015::_wantsChangeSublane(
         }
         // Ignore preferred lateral alignment if we are in the middle of an unfinished non-alignment maneuver into the opposite direction
         if (!myCanChangeFully
-                && (myPreviousState & (LCA_STRATEGIC | LCA_COOPERATIVE | LCA_KEEPRIGHT | LCA_SPEEDGAIN)) != 0
+                && (myPreviousState & (LCA_STRATEGIC | LCA_COOPERATIVE | LCA_KEEPRIGHT | LCA_SPEEDGAIN | LCA_DEDICATED)) != 0
                 && ((getManeuverDist() < 0 && latDistSublane > 0) || (getManeuverDist() > 0 && latDistSublane < 0))) {
 #if defined(DEBUG_WANTSCHANGE)
             if (gDebugFlag2) {
@@ -2767,6 +2783,9 @@ MSLCM_SL2015::lowest_bit(int changeReason) {
     if ((changeReason & LCA_SPEEDGAIN) != 0) {
         return LCA_SPEEDGAIN;
     }
+    if ((changeReason & LCA_DEDICATED) != 0) {
+        return LCA_DEDICATED;
+    }
     if ((changeReason & LCA_KEEPRIGHT) != 0) {
         return LCA_KEEPRIGHT;
     }
@@ -2792,6 +2811,9 @@ MSLCM_SL2015::decideDirection(StateAndDist sd1, StateAndDist sd2) const {
     const bool can2 = ((sd2.state & LCA_BLOCKED) == 0);
     int reason1 = lowest_bit(sd1.state & LCA_CHANGE_REASONS);
     int reason2 = lowest_bit(sd2.state & LCA_CHANGE_REASONS);
+    // Keep the protocol flag separate from the priority used for arbitration.
+    const int priority1 = reason1 == LCA_DEDICATED ? LCA_SPEEDGAIN + 1 : reason1;
+    const int priority2 = reason2 == LCA_DEDICATED ? LCA_SPEEDGAIN + 1 : reason2;
 #ifdef DEBUG_DECISION
     if (DEBUG_COND) std::cout << SIMTIME
                                   << " veh=" << myVehicle.getID()
@@ -2817,12 +2839,12 @@ MSLCM_SL2015::decideDirection(StateAndDist sd1, StateAndDist sd2) const {
                     return sd1;
                 }
             }
-            // decide whether right or left has higher priority (lower value in enum LaneChangeAction)
-            if (reason1 < reason2) {
+            // Decide whether the right or left request has the higher priority.
+            if (priority1 < priority2) {
                 //if (DEBUG_COND) std::cout << "   " << (sd1.state & LCA_CHANGE_REASONS) << " < " << (sd2.state & LCA_CHANGE_REASONS) << "\n";
                 return (!can1 && can2 && sd1.sameDirection(sd2)) ? sd2 : sd1;
                 //return sd1;
-            } else if (reason1 > reason2) {
+            } else if (priority1 > priority2) {
                 //if (DEBUG_COND) std::cout << "   " << (sd1.state & LCA_CHANGE_REASONS) << " > " << (sd2.state & LCA_CHANGE_REASONS) << "\n";
                 return (!can2 && can1 && sd1.sameDirection(sd2)) ? sd1 : sd2;
                 //return sd2;
@@ -3436,7 +3458,7 @@ MSLCM_SL2015::keepLatGap(int state,
 #endif
     }
     // if we cannot move in the desired direction, consider the maneuver blocked anyway
-    const bool nonSublaneChange = (state & (LCA_STRATEGIC | LCA_COOPERATIVE | LCA_SPEEDGAIN | LCA_KEEPRIGHT)) != 0;
+    const bool nonSublaneChange = (state & (LCA_STRATEGIC | LCA_COOPERATIVE | LCA_SPEEDGAIN | LCA_KEEPRIGHT | LCA_DEDICATED)) != 0;
     const bool traciChange = ((state | traciState) & LCA_TRACI) != 0;
     if (nonSublaneChange && !traciChange) {
         if ((latDist < NUMERICAL_EPS * myVehicle.getActionStepLengthSecs()) && (oldLatDist > 0)) {

@@ -392,12 +392,18 @@ MSLaneChanger::change() {
     const std::vector<MSVehicle::LaneQ>& preb = vehicle->getBestLanes();
     // check whether the vehicle wants and is able to change to right lane
     int stateRight = 0;
+    bool deferRight = false;
+    MSAbstractLaneChangeModel::CandidateGaps rightGaps{};
     if (mayChange(-1)) {
         stateRight = checkChangeWithinEdge(-1, leader, preb);
         // change if the vehicle wants to and is allowed to change
         if ((stateRight & LCA_RIGHT) != 0 && (stateRight & LCA_BLOCKED) == 0) {
-            vehicle->getLaneChangeModel().setOwnState(stateRight);
-            return startChange(vehicle, myCandi, -1);
+            deferRight = (stateRight & (LCA_DEDICATED | LCA_TRACI)) == LCA_DEDICATED && mayChange(1);
+            if (!deferRight) {
+                vehicle->getLaneChangeModel().setOwnState(stateRight);
+                return startChange(vehicle, myCandi, -1);
+            }
+            rightGaps = vehicle->getLaneChangeModel().getCandidateGaps();
         }
         if ((stateRight & LCA_RIGHT) != 0 && (stateRight & LCA_URGENT) != 0) {
             (myCandi - 1)->lastBlocked = vehicle;
@@ -411,6 +417,15 @@ MSLaneChanger::change() {
     int stateLeft = 0;
     if (mayChange(1)) {
         stateLeft = checkChangeWithinEdge(1, leader, preb);
+        if (deferRight) {
+            const int higherMotives = LCA_STRATEGIC | LCA_COOPERATIVE | LCA_SPEEDGAIN | LCA_TRACI;
+            if ((stateLeft & LCA_LEFT) == 0 || (stateLeft & higherMotives) == 0) {
+                vehicle->getLaneChangeModel().setCandidateGaps(rightGaps);
+                vehicle->getLaneChangeModel().setOwnState(stateRight);
+                return startChange(vehicle, myCandi, -1);
+            }
+            stateRight = 0;
+        }
         // change if the vehicle wants to and is allowed to change
         if ((stateLeft & LCA_LEFT) != 0 && (stateLeft & LCA_BLOCKED) == 0) {
             vehicle->getLaneChangeModel().setOwnState(stateLeft);
