@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T23:14:09.630703+00:00 by Eclipse SUMO sumo v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="$SUMO_HOME/tests/sumo/pedestrian_model/jupedsim/rerouter/optional/net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <fcd-output value="fcd.xml"/>
+        <vehroute-output value="vehroutes.xml"/>
+    </output>
+
+    <time>
+        <end value="2000"/>
+    </time>
+
+    <processing>
+        <ignore-route-errors value="true"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <persons>
+        <pedestrian.model value="jupedsim"/>
+    </persons>
+
+    <report>
+        <xml-validation value="never"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <fcd_device>
+        <device.fcd.period value="10"/>
+    </fcd_device>
+
+</sumoConfiguration>
+-->
+
+<fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
+    <timestep time="0.00">
+        <person id="p" x="-9.57" y="62.77" angle="90.22" type="DEFAULT_PEDTYPE" speed="0.00" pos="0.34" edge="E1" slope="0.00"/>
+    </timestep>
+    <timestep time="10.00">
+        <person id="p" x="-0.81" y="51.99" angle="140.87" type="DEFAULT_PEDTYPE" speed="1.39" pos="9.15" edge="E1" slope="0.00"/>
+    </timestep>
+    <timestep time="20.00">
+        <person id="p" x="7.96" y="41.22" angle="140.87" type="DEFAULT_PEDTYPE" speed="1.39" pos="17.95" edge="E1" slope="0.00"/>
+    </timestep>
+    <timestep time="30.00">
+        <person id="p" x="16.72" y="30.45" angle="140.87" type="DEFAULT_PEDTYPE" speed="1.39" pos="26.76" edge="E1" slope="0.00"/>
+    </timestep>
+    <timestep time="40.00">
+        <person id="p" x="25.49" y="19.67" angle="140.87" type="DEFAULT_PEDTYPE" speed="1.39" pos="35.57" edge="E1" slope="0.00"/>
+    </timestep>
+    <timestep time="50.00">
+        <person id="p" x="34.25" y="8.90" angle="140.87" type="DEFAULT_PEDTYPE" speed="1.39" pos="44.37" edge="E1" slope="0.00"/>
+    </timestep>
+    <timestep time="60.00">
+        <person id="p" x="43.02" y="-1.88" angle="140.87" type="DEFAULT_PEDTYPE" speed="1.39" pos="53.18" edge="E1" slope="0.00"/>
+    </timestep>
+    <timestep time="70.00">
+        <person id="p" x="44.99" y="-9.32" angle="271.42" type="DEFAULT_PEDTYPE" speed="1.39" pos="0.00" edge="E4" slope="0.00"/>
+    </timestep>
+    <timestep time="80.00">
+        <person id="p" x="40.06" y="-4.72" angle="37.76" type="DEFAULT_PEDTYPE" speed="1.39" pos="50.23" edge="E1" slope="0.00"/>
+    </timestep>
+    <timestep time="90.00">
+        <person id="p" x="48.56" y="6.26" angle="37.76" type="DEFAULT_PEDTYPE" speed="1.39" pos="58.69" edge="E1" slope="0.00"/>
+    </timestep>
+    <timestep time="100.00">
+        <person id="p" x="57.07" y="17.24" angle="37.76" type="DEFAULT_PEDTYPE" speed="1.39" pos="67.16" edge="E1" slope="0.00"/>
+    </timestep>
+    <timestep time="110.00">
+        <person id="p" x="65.57" y="28.22" angle="37.76" type="DEFAULT_PEDTYPE" speed="1.39" pos="75.62" edge="E1" slope="0.00"/>
+    </timestep>
+    <timestep time="120.00">
+        <person id="p" x="74.08" y="39.20" angle="37.76" type="DEFAULT_PEDTYPE" speed="1.39" pos="84.08" edge="E1" slope="0.00"/>
+    </timestep>
+    <timestep time="130.00">
+        <person id="p" x="82.59" y="50.18" angle="37.76" type="DEFAULT_PEDTYPE" speed="1.39" pos="92.54" edge="E1" slope="0.00"/>
+    </timestep>
+    <timestep time="140.00">
+        <person id="p" x="91.11" y="61.09" angle="117.50" type="DEFAULT_PEDTYPE" speed="1.34" pos="101.02" edge="E1" slope="0.00"/>
+    </timestep>
+    <timestep time="150.00">
+        <person id="p" x="103.43" y="54.68" angle="117.50" type="DEFAULT_PEDTYPE" speed="1.39" pos="113.37" edge="E1" slope="0.00"/>
+    </timestep>
+    <timestep time="160.00">
+        <person id="p" x="115.75" y="48.26" angle="117.50" type="DEFAULT_PEDTYPE" speed="1.39" pos="125.71" edge="E1" slope="0.00"/>
+    </timestep>
+    <timestep time="170.00">
+        <person id="p" x="128.06" y="41.85" angle="117.50" type="DEFAULT_PEDTYPE" speed="1.39" pos="138.05" edge="E1" slope="0.00"/>
+    </timestep>
+    <timestep time="180.00">
+        <person id="p" x="140.38" y="35.43" angle="117.50" type="DEFAULT_PEDTYPE" speed="1.39" pos="150.40" edge="E1" slope="0.00"/>
+    </timestep>
+    <timestep time="190.00">
+        <person id="p" x="152.70" y="29.02" angle="117.50" type="DEFAULT_PEDTYPE" speed="1.39" pos="162.74" edge="E1" slope="0.00"/>
+    </timestep>
+    <timestep time="200.00">
+        <person id="p" x="165.02" y="22.61" angle="117.50" type="DEFAULT_PEDTYPE" speed="1.39" pos="175.09" edge="E1" slope="0.00"/>
+    </timestep>
+    <timestep time="210.00">
+        <person id="p" x="177.34" y="16.19" angle="117.50" type="DEFAULT_PEDTYPE" speed="1.39" pos="187.43" edge="E1" slope="0.00"/>
+    </timestep>
+    <timestep time="220.00">
+        <person id="p" x="189.66" y="9.78" angle="117.50" type="DEFAULT_PEDTYPE" speed="1.39" pos="0.00" edge="E3" slope="0.00"/>
+    </timestep>
+    <timestep time="230.00">
+        <person id="p" x="201.98" y="3.36" angle="117.50" type="DEFAULT_PEDTYPE" speed="1.39" pos="0.00" edge="E3" slope="0.00"/>
+    </timestep>
+    <timestep time="240.00">
+        <person id="p" x="214.30" y="-3.05" angle="117.50" type="DEFAULT_PEDTYPE" speed="1.39" pos="0.00" edge="E3" slope="0.00"/>
+    </timestep>
+</fcd-export>
