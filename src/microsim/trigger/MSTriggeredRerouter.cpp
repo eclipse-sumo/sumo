@@ -35,7 +35,7 @@
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/ToString.h>
 #include <utils/common/StringUtils.h>
-#include <utils/xml/SUMOSAXHandler.h>
+#include <utils/xml/SUMOSAXAttributes.h>
 #include <utils/router/DijkstraRouter.h>
 #include <utils/common/RandHelper.h>
 #include <utils/common/WrappingCommand.h>
@@ -131,8 +131,8 @@ MSTriggeredRerouter::~MSTriggeredRerouter() {
 
 // ------------ loading begin
 void
-MSTriggeredRerouter::myStartElement(int element,
-                                    const SUMOSAXAttributes& attrs) {
+MSTriggeredRerouter::parseStartElement(int element,
+        const SUMOSAXAttributes& attrs, RerouteInterval& myParsedRerouteInterval) {
     if (element == SUMO_TAG_INTERVAL) {
         bool ok = true;
         myParsedRerouteInterval = RerouteInterval();
@@ -333,7 +333,7 @@ MSTriggeredRerouter::myStartElement(int element,
 
 
 void
-MSTriggeredRerouter::myEndElement(int element) {
+MSTriggeredRerouter::parseEndElement(int element, RerouteInterval& myParsedRerouteInterval) {
     if (element == SUMO_TAG_INTERVAL) {
         // precompute permissionsAllowAll
         bool allowAll = true;

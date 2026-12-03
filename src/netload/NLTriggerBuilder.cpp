@@ -49,9 +49,34 @@
 #include <utils/common/RGBColor.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/xml/SUMOSAXHandler.h>
 #include <utils/xml/XMLSubSys.h>
 #include "NLHandler.h"
 #include "NLTriggerBuilder.h"
+
+
+class NLTriggerBuilder::RerouterLoader : public SUMOSAXHandler {
+public:
+    void attach(MSTriggeredRerouter& rerouter, NLHandler& parent) {
+        myRerouter = &rerouter;
+        setFileName("");
+        myParsedInterval = MSTriggeredRerouter::RerouteInterval();
+        registerParent(SUMO_TAG_REROUTER, &parent);
+    }
+
+protected:
+    void myStartElement(int element, const SUMOSAXAttributes& attrs) override {
+        myRerouter->parseStartElement(element, attrs, myParsedInterval);
+    }
+
+    void myEndElement(int element) override {
+        myRerouter->parseEndElement(element, myParsedInterval);
+    }
+
+private:
+    MSTriggeredRerouter* myRerouter = nullptr;
+    MSTriggeredRerouter::RerouteInterval myParsedInterval;
+};
 
 
 // ===========================================================================
@@ -756,8 +781,10 @@ NLTriggerBuilder::parseAndBuildRerouter(MSNet& net, const SUMOSAXAttributes& att
         throw InvalidArgument("Could not parse rerouter '" + id + "'.");
     }
     MSTriggeredRerouter* trigger = buildRerouter(net, id, edges, prob, off, optional, timeThreshold, vTypes, p, radius);
-    // read in the trigger description
-    trigger->registerParent(SUMO_TAG_REROUTER, myHandler);
+    if (myRerouterLoader == nullptr) {
+        myRerouterLoader = std::make_unique<RerouterLoader>();
+    }
+    myRerouterLoader->attach(*trigger, *myHandler);
 }
 
 
