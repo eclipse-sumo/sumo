@@ -1,0 +1,10 @@
+Current edge: -E4
+Downstream route accepted: ('-E4', '-E8', '-E7', '-E6')
+same step rejected
+Route unchanged: True
+Route IDs unchanged: True
+next step rejected
+Route unchanged: True
+Route IDs unchanged: True
+Arrived trains: ['v_0', 'v_1']
+Colliding trains: []
