@@ -1,0 +1,10 @@
+<edges>
+    <edge id="source" from="start" to="near" length="50" allow="rail" spreadType="center" speed="13.89" />
+    <edge id="beforeChoice" from="near" to="fork1" length="50" allow="rail" spreadType="center" speed="13.89" />
+    <edge id="beforeSlow" from="fork1" to="safe" length="300" allow="rail" spreadType="center" speed="13.89" />
+    <edge id="beforeFast" from="fork1" to="safe" length="140" allow="rail" spreadType="center" speed="13.89" />
+    <edge id="afterSafe" from="safe" to="fork2" length="110" allow="rail" spreadType="center" speed="13.89" />
+    <edge id="afterSlow" from="fork2" to="join" length="300" allow="rail" spreadType="center" speed="13.89" />
+    <edge id="afterFast" from="fork2" to="join" length="140" allow="rail" spreadType="center" speed="13.89" />
+    <edge id="sink" from="join" to="end" length="260" allow="rail" spreadType="center" speed="13.89" />
+</edges>
