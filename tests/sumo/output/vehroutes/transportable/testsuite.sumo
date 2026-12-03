@@ -4,6 +4,9 @@ with_person
 # output of person route
 with_person_sorted
 
+# a vehicle and a person depart together
+mixed_same_departure
+
 # output of person route
 write_unfinished_person
 
