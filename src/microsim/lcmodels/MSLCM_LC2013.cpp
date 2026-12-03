@@ -1403,6 +1403,7 @@ MSLCM_LC2013::_wantsChange(
         const double overtakeDist2 = (neighLead.first == 0 || !neighLead.first->isStopped() ? -1 :
                                       neighLead.second + myVehicle.getVehicleType().getLength() + neighLead.first->getVehicleType().getLengthWithGap());
         if (leader.first != 0 && (leader.first->isStopped() || hasBidiLeader) && leader.second < REACT_TO_STOPPED_DISTANCE
+                && !MSLCHelper::isQueueingForSameStop(myVehicle, *leader.first)
                 // current destination leaves enough space to overtake the leader
                 && MIN2(neighDist, currentDist) - posOnLane > overtakeDist
                 // maybe do not overtake on the right at high speed
