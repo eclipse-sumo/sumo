@@ -1,2 +1,5 @@
+# Export options without Matplotlib
+save_template
+
 # Copy of plain
 plain
