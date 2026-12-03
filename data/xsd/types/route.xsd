@@ -86,6 +86,7 @@
         <xsd:attribute name="lcSpeedGainLookahead" type="nonNegativeFloatType"/>
         <xsd:attribute name="lcSpeedGainRemainTime" type="nonNegativeFloatType"/>
         <xsd:attribute name="lcSpeedGainUrgency" type="nonNegativeFloatType"/>
+        <xsd:attribute name="lcKeepRightUrgency" type="nonNegativeFloatType"/>
         <xsd:attribute name="lcCooperativeRoundabout" type="nonNegativeFloatType"/>
         <xsd:attribute name="lcCooperativeSpeed" type="nonNegativeFloatTypeWithErrorValue"/>
         <xsd:attribute name="lcCooperativeHelpTime" type="floatType"/>
