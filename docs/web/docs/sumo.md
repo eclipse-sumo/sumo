@@ -571,6 +571,9 @@ configuration:
 | **--device.tripinfo.probability** {{DT_FLOAT}} | The probability for a vehicle to have a 'tripinfo' device; *default:* **-1** |
 | **--device.tripinfo.explicit** {{DT_STR_LIST}} | Assign a 'tripinfo' device to named vehicles |
 | **--device.tripinfo.deterministic** {{DT_BOOL}} | The 'tripinfo' devices are set deterministic using a fraction of 1000; *default:* **false** |
+| **--person-device.tripinfo.probability** {{DT_FLOAT}} | The probability for a person to have a 'tripinfo' device; *default:* **-1** |
+| **--person-device.tripinfo.explicit** {{DT_STR_LIST}} | Assign a 'tripinfo' device to named persons |
+| **--person-device.tripinfo.deterministic** {{DT_BOOL}} | The 'tripinfo' devices are set deterministic using a fraction of 1000; *default:* **false** |
 
 ### Vehroutes Device
 | Option | Description |

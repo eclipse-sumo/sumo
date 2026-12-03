@@ -22,11 +22,13 @@
 #include <config.h>
 
 #include <utils/common/StringTokenizer.h>
+#include <utils/common/iodevices/OutputDevice_String.h>
 #include <utils/geom/GeomHelper.h>
 #include <utils/vehicle/SUMOVehicleParameter.h>
 #include <utils/router/PedestrianRouter.h>
 #include <utils/router/IntermodalRouter.h>
 #include <utils/sysframe/XMLHelpers.h>
+#include <utils/xml/SUMOSAXAttributes.h>
 #include <libsumo/TraCIConstants.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
@@ -56,6 +58,9 @@ MSTransportable::MSTransportable(const SUMOVehicleParameter* pars, MSVehicleType
     myNumericalID(myCurrentNumericalIndex++),
     myRandomSeed(RandHelper::murmur3_32(pars->id, RandHelper::getSeed())) {
     myStep = myPlan->begin();
+    if (isPerson) {
+        myTripinfoSelection = MSDevice::getPersonTripinfoAssignment(*this);
+    }
     // init devices
     MSDevice::buildTransportableDevices(*this, myDevices);
     for (MSStage* const stage : * myPlan) {
@@ -225,6 +230,14 @@ MSTransportable::getSpeed() const {
 
 void
 MSTransportable::tripInfoOutput(OutputDevice& os) const {
+    if (!myTripinfoSelection.value_or(true)) {
+        // Stage output also collects pedestrian and ride statistics.
+        OutputDevice_String unusedOutput;
+        for (const MSStage* stage : *myPlan) {
+            stage->tripInfoOutput(unusedOutput, this);
+        }
+        return;
+    }
     SUMOTime departure = myPlan->front()->getDeparted();
     os.openTag(isPerson() ? "personinfo" : "containerinfo");
     os.writeAttr(SUMO_ATTR_ID, getID());
@@ -705,6 +718,9 @@ MSTransportable::saveState(OutputDevice& out) {
     state << myParameter->parametersSet << " " << (isAccess ? toString(stepIdx - 0.5, 1) : toString(stepIdx));
     (*myStep)->saveState(state, this);
     out.writeAttr(SUMO_ATTR_STATE, state.str());
+    if (myTripinfoSelection.has_value()) {
+        out.writeAttr(SUMO_ATTR_TRIPINFO, myTripinfoSelection.value());
+    }
     const MSStage* previous = nullptr;
     for (const MSStage* const stage : *myPlan) {
         const bool routeLength = stage->getDeparted() >= 0 && stage->getStageType() == MSStageType::DRIVING;
@@ -717,8 +733,11 @@ MSTransportable::saveState(OutputDevice& out) {
 
 
 void
-MSTransportable::loadState(const std::string& state) {
-    std::istringstream iss(state);
+MSTransportable::loadState(const SUMOSAXAttributes& attrs) {
+    if (attrs.hasAttribute(SUMO_ATTR_TRIPINFO)) {
+        myTripinfoSelection = attrs.getBool(SUMO_ATTR_TRIPINFO);
+    }
+    std::istringstream iss(attrs.getString(SUMO_ATTR_STATE));
     double step;
     iss >> myParameter->parametersSet >> step;
     myPlan->front()->setDeparted(myParameter->depart);
