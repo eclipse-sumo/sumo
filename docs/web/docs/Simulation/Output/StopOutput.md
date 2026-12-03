@@ -12,6 +12,8 @@ time of arrival and departure, stopping place and number of persons or
 container that were loaded and unloaded. The information is generated
 every time a stop ends.
 
+Enable **--stop-output.write-skipped** to record planned stops that rerouting removes before arrival. These records have `state="skippedRerouter"` and identify the planned lane (edge in mesoscopic simulations) and position. Both `started` and `ended` are `-1`.
+
 ## Generated Output
 
 The format is the following:

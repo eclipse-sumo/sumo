@@ -332,6 +332,8 @@ MSFrame::fillOptions() {
     oc.addDescription("stop-output", "Output", TL("Record stops and loading/unloading of passenger and containers for all vehicles into FILE"));
     oc.doRegister("stop-output.write-unfinished", new Option_Bool(false));
     oc.addDescription("stop-output.write-unfinished", "Output", TL("Write stop output for stops which have not ended at simulation end"));
+    oc.doRegister("stop-output.write-skipped", new Option_Bool(false));
+    oc.addDescription("stop-output.write-skipped", "Output", TL("Write stop output for stops skipped during rerouting"));
 
     oc.doRegister("collision-output", new Option_FileName());
     oc.addDescription("collision-output", "Output", TL("Write collision information into FILE"));
