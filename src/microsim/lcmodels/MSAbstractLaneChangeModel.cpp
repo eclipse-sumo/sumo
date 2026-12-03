@@ -63,6 +63,17 @@ bool MSAbstractLaneChangeModel::myLCXYOutput(false);
 const double MSAbstractLaneChangeModel::NO_NEIGHBOR(std::numeric_limits<double>::max());
 const double MSAbstractLaneChangeModel::UNDEFINED_LOOKAHEAD(-1);
 
+namespace {
+struct DownstreamSpeedSample {
+    SUMOTime time = SUMOTime_MIN;
+    double speed = 0.;
+};
+
+bool useDownstreamForecast = false;
+std::vector<DownstreamSpeedSample> downstreamSpeeds;
+}
+
+
 #define LC_ASSUMED_DECEL 1.0 // the minimal constant deceleration assumed to estimate the duration of a continuous lane-change at its initiation.
 
 /* -------------------------------------------------------------------------
@@ -76,6 +87,21 @@ MSAbstractLaneChangeModel::initGlobalOptions(const OptionsCont& oc) {
     myLCStartedOutput = oc.getBool("lanechange-output.started");
     myLCEndedOutput = oc.getBool("lanechange-output.ended");
     myLCXYOutput = oc.getBool("lanechange-output.xy");
+    useDownstreamForecast = false;
+    downstreamSpeeds.clear();
+}
+
+
+void
+MSAbstractLaneChangeModel::captureDownstreamSpeeds(SUMOTime time, const std::list<MSLane*>& activeLanes) {
+    if (useDownstreamForecast) {
+        downstreamSpeeds.resize(MSLane::dictSize());
+        for (const MSLane* lane : activeLanes) {
+            if (!lane->isInternal()) {
+                downstreamSpeeds[lane->getNumericalID()] = {time, lane->getMeanSpeed()};
+            }
+        }
+    }
 }
 
 
@@ -137,6 +163,7 @@ MSAbstractLaneChangeModel::MSAbstractLaneChangeModel(MSVehicle& v, const LaneCha
     myLastOrigLeaderSpeed(0),
     myDontResetLCGaps(false),
     myStrategicLookahead(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_STRATEGIC_LOOKAHEAD, UNDEFINED_LOOKAHEAD)),
+    mySpeedGainDownstreamLookahead(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_SPEEDGAIN_DOWNSTREAM_LOOKAHEAD, 0)),
     myMaxSpeedLatStanding(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_MAXSPEEDLATSTANDING, v.getVehicleType().getMaxSpeedLat())),
     myMaxSpeedLatFactor(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_MAXSPEEDLATFACTOR, 1)),
     myMaxDistLatStanding(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_MAXDISTLATSTANDING,
@@ -153,6 +180,7 @@ MSAbstractLaneChangeModel::MSAbstractLaneChangeModel(MSVehicle& v, const LaneCha
     myAmOpposite(false),
     myManeuverDist(0.),
     myPreviousManeuverDist(0.) {
+    useDownstreamForecast = useDownstreamForecast || mySpeedGainDownstreamLookahead > 0;
     saveLCState(-1, LCA_UNKNOWN, LCA_UNKNOWN);
     saveLCState(0, LCA_UNKNOWN, LCA_UNKNOWN);
     saveLCState(1, LCA_UNKNOWN, LCA_UNKNOWN);
@@ -161,6 +189,74 @@ MSAbstractLaneChangeModel::MSAbstractLaneChangeModel(MSVehicle& v, const LaneCha
 
 MSAbstractLaneChangeModel::~MSAbstractLaneChangeModel() {
 }
+
+double
+MSAbstractLaneChangeModel::forecastDownstreamSpeed(const MSLane& lane, double freeSpeed) const {
+    if (downstreamSpeeds.empty() || freeSpeed <= SPEED_EPS || lane.isInternal() || isOpposite()) {
+        return freeSpeed;
+    }
+    double remaining = mySpeedGainDownstreamLookahead - MAX2(0.0, lane.getLength() - getForwardPos()) / freeSpeed;
+    if (remaining <= 0) {
+        return freeSpeed;
+    }
+    const auto& continuation = myVehicle.getBestLanesContinuation(&lane);
+    const SUMOVehicleClass vClass = myVehicle.getVClass();
+    double expectedSpeed = freeSpeed;
+    const MSLane* previous = &lane;
+    for (size_t i = 1; i < continuation.size() && remaining > 0; ++i) {
+        const MSLane* next = continuation[i];
+        if (next == nullptr) {
+            break;
+        }
+        const auto link = MSLane::succLinkSec(myVehicle, (int)i, *previous, continuation);
+        if (link == previous->getLinkCont().end()) {
+            // A known closure limits progress to the end of the current lane.
+            expectedSpeed -= freeSpeed * (remaining / mySpeedGainDownstreamLookahead);
+            break;
+        }
+        // Include travel time across the junction, and stop at a closed internal lane.
+        const MSLink* connector = *link;
+        while (connector != nullptr && (connector->getPermissions() & vClass) == vClass) {
+            const MSLane* via = connector->getViaLane();
+            if (via == nullptr) {
+                break;
+            }
+            if (!via->allowsVehicleClass(vClass) || via->getLinkCont().empty()) {
+                connector = nullptr;
+                break;
+            }
+            remaining -= via->getLength() / freeSpeed;
+            connector = via->getLinkCont().front();
+        }
+        if (remaining <= 0) {
+            break;
+        }
+        if (connector == nullptr || connector->getLane() != next
+                || (connector->getPermissions() & vClass) != vClass) {
+            expectedSpeed -= freeSpeed * (remaining / mySpeedGainDownstreamLookahead);
+            break;
+        }
+        const DownstreamSpeedSample& observation = downstreamSpeeds[next->getNumericalID()];
+        const double observedSpeed = observation.time == SIMSTEP ? observation.speed : next->getSpeedLimit();
+        const double speed = MIN3(freeSpeed, next->getVehicleMaxSpeed(&myVehicle), observedSpeed);
+        const double duration = MIN2(remaining, next->getLength() / MAX2(speed, SPEED_EPS));
+        expectedSpeed -= (freeSpeed - speed) * (duration / mySpeedGainDownstreamLookahead);
+        remaining -= duration;
+        previous = next;
+    }
+    return MAX2(0.0, expectedSpeed);
+}
+
+
+void
+MSAbstractLaneChangeModel::setSpeedGainDownstreamLookahead(double seconds) {
+    if (!std::isfinite(seconds) || seconds < 0) {
+        throw InvalidArgument("lcSpeedGainDownstreamLookahead must be finite and non-negative");
+    }
+    mySpeedGainDownstreamLookahead = seconds;
+    useDownstreamForecast = useDownstreamForecast || seconds > 0;
+}
+
 
 void
 MSAbstractLaneChangeModel::setOwnState(const int state) {
