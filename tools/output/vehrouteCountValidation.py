@@ -34,7 +34,6 @@ else:
 
 import sumolib  # noqa
 from sumolib.miscutils import parseTime  # noqa
-from routeSampler import getIntervals, parseCounts  # noqa
 
 
 def get_options(args=None):
@@ -114,6 +113,9 @@ class Routes:
 
 
 def main(options):
+    # Keep template export independent of routeSampler's NumPy dependency.
+    from routeSampler import getIntervals
+
     intervals = getIntervals(options)
 
     if len(intervals) == 0:
@@ -151,6 +153,8 @@ def main(options):
 
 
 def checkInterval(options, begin, end, intervalPrefix, mismatchf):
+    from routeSampler import parseCounts
+
     routes = Routes()
     countData = parseCounts(options, routes, begin, end, False, 1.0)
 
