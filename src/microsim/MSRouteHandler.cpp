@@ -443,10 +443,7 @@ MSRouteHandler::closeRoute(const bool mayBeDisconnected) {
             delete myActiveRouteColor;
             myActiveRouteColor = nullptr;
             if (myActiveRouteRefID != "" && myCurrentRouteDistribution != nullptr) {
-                ConstMSRoutePtr route = MSRoute::dictionary(myActiveRouteRefID, &myParsingRNG);
-                if (route != nullptr) {
-                    myCurrentRouteDistribution->add(route, myActiveRouteProbability);
-                }
+                addRouteDistributionReference(myActiveRouteRefID, myActiveRouteProbability, true);
                 myActiveRouteID = "";
                 myActiveRouteRefID = "";
                 return;
@@ -550,6 +547,28 @@ MSRouteHandler::closeRoute(const bool mayBeDisconnected) {
 }
 
 
+bool
+MSRouteHandler::addRouteDistributionReference(const std::string& routeID, double weight, bool checkDuplicates) {
+    const auto* distribution = MSRoute::distDictionary(routeID);
+    if (distribution != nullptr && distribution->getOverallProb() > 0) {
+        // Retain the total weight of the reference and sample its alternatives per vehicle.
+        const auto& routes = distribution->getVals();
+        const auto& probabilities = distribution->getProbs();
+        const double total = distribution->getOverallProb();
+        for (size_t i = 0; i < routes.size(); ++i) {
+            myCurrentRouteDistribution->add(routes[i], weight * (probabilities[i] / total));
+        }
+        return true;
+    }
+    const ConstMSRoutePtr route = MSRoute::dictionary(routeID, &myParsingRNG);
+    if (route == nullptr) {
+        return false;
+    }
+    myCurrentRouteDistribution->add(route, weight, checkDuplicates);
+    return true;
+}
+
+
 void
 MSRouteHandler::openRouteDistribution(const SUMOSAXAttributes& attrs) {
     // check whether the id is really necessary
@@ -580,13 +599,11 @@ MSRouteHandler::openRouteDistribution(const SUMOSAXAttributes& attrs) {
         StringTokenizer st(attrs.get<std::string>(SUMO_ATTR_ROUTES, myCurrentRouteDistributionID.c_str(), ok));
         int probIndex = 0;
         while (st.hasNext()) {
-            std::string routeID = st.next();
-            ConstMSRoutePtr route = MSRoute::dictionary(routeID, &myParsingRNG);
-            if (route == nullptr) {
+            const std::string routeID = st.next();
+            const double prob = ((int)probs.size() > probIndex ? probs[probIndex] : 1.0);
+            if (!addRouteDistributionReference(routeID, prob, false)) {
                 throw ProcessError("Unknown route '" + routeID + "' in distribution '" + myCurrentRouteDistributionID + "'.");
             }
-            const double prob = ((int)probs.size() > probIndex ? probs[probIndex] : 1.0);
-            myCurrentRouteDistribution->add(route, prob, false);
             probIndex++;
         }
         if (probs.size() > 0 && probIndex != (int)probs.size()) {
