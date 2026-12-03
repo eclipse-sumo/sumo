@@ -28,7 +28,6 @@ from collections import defaultdict
 from math import ceil, modf
 # multiprocessing imports
 import multiprocessing
-import numpy as np
 
 try:
     from StringIO import StringIO
@@ -42,6 +41,17 @@ from sumolib.miscutils import parseTime, humanReadableTime, Benchmarker, getFlow
 from sumolib.statistics import setPrecision  # noqa
 
 PRESERVE_INPUT_COUNT = 'input'
+
+
+class _LazyNumpy:
+    """Load NumPy on first use by the numerical routines."""
+    def __getattr__(self, name):
+        global np
+        import numpy as np
+        return getattr(np, name)
+
+
+np = _LazyNumpy()
 
 
 def get_options(args=None):
