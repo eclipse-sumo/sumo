@@ -116,7 +116,7 @@
             <xsd:attribute name="speedFactor" type="positiveFloatType"/>
             <xsd:attribute name="duration" type="timeTypeWithErrorValue"/>
             <xsd:attribute name="waitingTime" type="timeTypeWithErrorValue"/>
-            <xsd:attribute name="timeLoss" type="timeTypeWithErrorValue"/>
+            <xsd:attribute name="timeLoss" type="signedTimeType"/>
             <xsd:attribute name="traveltime" type="timeTypeWithErrorValue"/>
         </xsd:complexType>
     </xsd:element>
