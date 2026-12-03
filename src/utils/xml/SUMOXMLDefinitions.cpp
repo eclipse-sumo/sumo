@@ -1140,6 +1140,7 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::attrs[] = {
     { "containerStop",          SUMO_ATTR_CONTAINER_STOP },
     { "parkingArea",            SUMO_ATTR_PARKING_AREA },
     { "roadsideCapacity",       SUMO_ATTR_ROADSIDE_CAPACITY },
+    { "roadsideRows",           SUMO_ATTR_ROADSIDE_ROWS },
     { "acceptedBadges",         SUMO_ATTR_ACCEPTED_BADGES },
     { "onRoad",                 SUMO_ATTR_ONROAD },
     { "chargingStation",        SUMO_ATTR_CHARGING_STATION },

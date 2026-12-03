@@ -1357,7 +1357,7 @@ GNETagPropertiesDatabase::fillAdditionalElements() {
         // set values of tag
         myTagProperties[currentTag] = new GNETagProperties(currentTag, mySetTagProperties.at(GNE_TAG_STOPPINGPLACES),
                 GNETagProperties::Type::ADDITIONALELEMENT | GNETagProperties::Type::STOPPINGPLACE,
-                GNETagProperties::Property::NO_PROPERTY,
+                GNETagProperties::Property::RTREE,
                 GNETagProperties::Over::LANE,
                 FileBucket::Type::ADDITIONAL,
                 GNETagProperties::Conflicts::POS_LANE_START | GNETagProperties::Conflicts::POS_LANE_END,
@@ -1378,13 +1378,19 @@ GNETagPropertiesDatabase::fillAdditionalElements() {
                                    TL("Accepted badges to access this parkingArea"));
 
         new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_ROADSIDE_CAPACITY,
-                                   GNEAttributeProperties::Property::INT | GNEAttributeProperties::Property::POSITIVE | GNEAttributeProperties::Property::DEFAULTVALUE,
+                                   GNEAttributeProperties::Property::INT | GNEAttributeProperties::Property::POSITIVE | GNEAttributeProperties::Property::DEFAULTVALUE | GNEAttributeProperties::Property::UPDATEGEOMETRY,
                                    GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
                                    TL(" The number of parking spaces for road-side parking"),
                                    "0");
 
+        new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_ROADSIDE_ROWS,
+                                   GNEAttributeProperties::Property::INT | GNEAttributeProperties::Property::POSITIVE | GNEAttributeProperties::Property::DEFAULTVALUE | GNEAttributeProperties::Property::UPDATEGEOMETRY,
+                                   GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
+                                   TL("Number of rows of generated parking spaces. On-road parking supports one row."),
+                                   "1");
+
         new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_ONROAD,
-                                   GNEAttributeProperties::Property::BOOL | GNEAttributeProperties::Property::DEFAULTVALUE,
+                                   GNEAttributeProperties::Property::BOOL | GNEAttributeProperties::Property::DEFAULTVALUE | GNEAttributeProperties::Property::UPDATEGEOMETRY,
                                    GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
                                    TL("If set, vehicles will park on the road lane and thereby reducing capacity"),
                                    "0");
@@ -1398,7 +1404,7 @@ GNETagPropertiesDatabase::fillAdditionalElements() {
         new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_LENGTH,
                                    GNEAttributeProperties::Property::FLOAT | GNEAttributeProperties::Property::POSITIVE | GNEAttributeProperties::Property::DEFAULTVALUE | GNEAttributeProperties::Property::UPDATEGEOMETRY,
                                    GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
-                                   TL("The length of the road-side parking spaces. By default (endPos - startPos) / roadsideCapacity"),
+                                   TL("The length of the road-side parking spaces. By default, the parking area length is divided by the number of columns."),
                                    "", "0");
 
         new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_LEFTHAND,

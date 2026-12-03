@@ -48,11 +48,13 @@
 // ===========================================================================
 MSParkingArea::MSParkingArea(const std::string& id, const std::vector<std::string>& lines,
                              const std::vector<std::string>& badges, MSLane& lane,
-                             double begPos, double endPos, int capacity, double width, double length,
+                             double begPos, double endPos, int capacity, int roadsideRows, double width, double length,
                              double angle, const std::string& name, bool onRoad,
                              const std::string& departPos, bool lefthand, bool reservable) :
     MSStoppingPlace(id, SUMO_TAG_PARKING_AREA, lines, lane, begPos, endPos, name),
     myRoadSideCapacity(capacity),
+    myRoadsideRows(roadsideRows),
+    myRoadsideSide((MSGlobals::gLefthand != lefthand) ? -1 : 1),
     myCapacity(0),
     myOnRoad(onRoad),
     myReservable(reservable),
@@ -91,12 +93,11 @@ MSParkingArea::MSParkingArea(const std::string& id, const std::vector<std::strin
         }
     }
 
-    const double offset = (MSGlobals::gLefthand != lefthand) ? -1 : 1;
     myShape = lane.getShape().getSubpart(
                   lane.interpolateLanePosToGeometryPos(begPos),
                   lane.interpolateLanePosToGeometryPos(endPos));
     if (!myOnRoad) {
-        myShape.move2side((lane.getWidth() / 2. + myWidth / 2.) * offset);
+        myShape.move2side((lane.getWidth() / 2. + myWidth / 2.) * myRoadsideSide);
     }
     setRoadsideCapacity(capacity);
 }
@@ -737,22 +738,25 @@ MSParkingArea::setRoadsideCapacity(int capacity) {
 
     // Initialize space occupancies if there is a road-side capacity
     // The overall number of lots is fixed and each lot accepts one vehicle regardless of size
-    const double spaceDim = myRoadSideCapacity > 0 ? myLane.interpolateLanePosToGeometryPos((myEndPos - myBegPos) / myRoadSideCapacity) : 7.5;
-    const double spaceOffset = myRoadSideCapacity > 0 ? (myEndPos - myBegPos) / myRoadSideCapacity : 7.5;
+    const int columns = GeomHelper::calculateParkingColumns(myRoadSideCapacity, myRoadsideRows);
+    const double spaceOffset = columns > 0 ? (myEndPos - myBegPos) / columns : 7.5;
+    const double laneSpaceDim = columns > 0 ? myLane.interpolateLanePosToGeometryPos(spaceOffset) : 7.5;
+    const double spaceDim = myRoadsideRows > 1 && columns > 0 ? myShape.length() / columns : laneSpaceDim;
     if (myLength == 0) {
-        myLength = spaceDim;
+        myLength = laneSpaceDim;
     }
     mySpaceOccupancies.clear();
     myCapacity = 0;
     for (int i = 0; i < myRoadSideCapacity; ++i) {
-        // calculate pos, angle and slope of parking lot space
-        const Position pos = GeomHelper::calculateLotSpacePosition(myShape, i, spaceDim, myAngle, myWidth, myLength);
-        double spaceAngle = GeomHelper::calculateLotSpaceAngle(myShape, i, spaceDim, myAngle);
-        double spaceSlope = GeomHelper::calculateLotSpaceSlope(myShape, i, spaceDim);
+        const int column = i / myRoadsideRows;
+        const int row = (i % myRoadsideRows) * myRoadsideSide;
+        const Position pos = GeomHelper::calculateLotSpacePosition(myShape, column, spaceDim, myAngle, myWidth, myLength, row);
+        const double spaceAngle = GeomHelper::calculateLotSpaceAngle(myShape, column, spaceDim, myAngle);
+        const double spaceSlope = GeomHelper::calculateLotSpaceSlope(myShape, column, spaceDim);
         // add lotEntry
         addLotEntry(pos.x(), pos.y(), pos.z(), myWidth, myLength, spaceAngle, spaceSlope);
         // update endPos
-        mySpaceOccupancies.back().endPos = MIN2(myEndPos, myBegPos + MAX2(POSITION_EPS, spaceOffset * (i + 1)));
+        mySpaceOccupancies.back().endPos = MIN2(myEndPos, myBegPos + MAX2(POSITION_EPS, spaceOffset * (column + 1)));
     }
     // recompute after modifying the last endPos
     computeLastFreePos();

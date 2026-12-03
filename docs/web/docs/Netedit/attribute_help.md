@@ -183,9 +183,10 @@ child element of [busStop](#busstop), [trainStop](#trainstop), [containerStop](#
 |departPos|string|Lane position in that vehicle must depart when leaves parkingArea|
 |acceptedBadges|list of strings|Accepted badges to access this parkingArea|
 |roadsideCapacity|non-negative integer| The number of parking spaces for road-side parking *default:* **0**|
+|roadsideRows|non-negative integer|Number of rows of generated parking spaces. On-road parking supports one row. *default:* **1**|
 |onRoad|boolean|If set, vehicles will park on the road lane and thereby reducing capacity *default:* **0**|
 |width|non-negative float|The width of the road-side parking spaces *default:* **3.20**|
-|length|non-negative float|The length of the road-side parking spaces. By default (endPos - startPos) / roadsideCapacity|
+|length|non-negative float|The length of the road-side parking spaces. By default, the parking area length is divided by the number of columns.|
 |lefthand|boolean|Visual placement to the left of the lane (in righthand networks) *default:* **0**|
 
 ### space

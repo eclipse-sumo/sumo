@@ -22,9 +22,11 @@
 #include <utils/sysframe/XMLHelpers.h>
 
 #include <netedit/changes/GNEChange_Attribute.h>
+#include <netedit/elements/moving/GNEMoveElementLaneDouble.h>
 #include <netedit/GNENet.h>
 #include <netedit/GNETagProperties.h>
 #include <utils/gui/div/GLHelper.h>
+#include <utils/gui/div/GUIGlobalViewObjectsHandler.h>
 #include <utils/options/OptionsCont.h>
 
 #include "GNEParkingArea.h"
@@ -40,19 +42,19 @@ GNEParkingArea::GNEParkingArea(GNENet* net) :
 
 GNEParkingArea::GNEParkingArea(const std::string& id, GNENet* net, FileBucket* fileBucket, GNELane* lane, const double startPos, const double endPos,
                                const std::string& departPos, const std::string& name, const std::vector<std::string>& badges,
-                               const bool friendlyPosition, const int roadSideCapacity, const bool onRoad, const double width,
+                               const bool friendlyPosition, const int roadSideCapacity, const int roadsideRows, const bool onRoad, const double width,
                                const double length, const double angle, const bool lefthand, const Parameterised::Map& parameters) :
     GNEStoppingPlace(id, net, fileBucket, SUMO_TAG_PARKING_AREA, lane, startPos,
                      endPos, name, friendlyPosition, RGBColor::INVISIBLE, angle, parameters),
     myDepartPos(departPos),
     myRoadSideCapacity(roadSideCapacity),
+    myRoadsideRows(roadsideRows),
     myOnRoad(onRoad),
     myWidth(width),
     myLength(length),
     myLefthand(lefthand),
     myAcceptedBadges(badges) {
-    // update centering boundary without updating grid
-    updateCenteringBoundary(false);
+    updateGeometry();
 }
 
 
@@ -67,6 +69,9 @@ GNEParkingArea::writeAdditional(OutputDevice& device) const {
     // write specific attributes
     if (myRoadSideCapacity != myTagProperty->getDefaultIntValue(SUMO_ATTR_ROADSIDE_CAPACITY)) {
         device.writeAttr(SUMO_ATTR_ROADSIDE_CAPACITY, myRoadSideCapacity);
+    }
+    if (myRoadsideRows != myTagProperty->getDefaultIntValue(SUMO_ATTR_ROADSIDE_ROWS)) {
+        device.writeAttr(SUMO_ATTR_ROADSIDE_ROWS, myRoadsideRows);
     }
     if (myOnRoad != myTagProperty->getDefaultBoolValue(SUMO_ATTR_ONROAD)) {
         device.writeAttr(SUMO_ATTR_ONROAD, myOnRoad);
@@ -100,14 +105,25 @@ GNEParkingArea::writeAdditional(OutputDevice& device) const {
 
 void
 GNEParkingArea::updateGeometry() {
+    if (getParentLanes().empty()) {
+        return;
+    }
     // Get value of option "lefthand"
-    const double offsetSign = OptionsCont::getOptions().getBool("lefthand") != myLefthand ? -1 : 1;
-    // calculate spaceDim
-    const double spaceDim = myRoadSideCapacity > 0 ? (getAttributeDouble(SUMO_ATTR_ENDPOS) - getAttributeDouble(SUMO_ATTR_STARTPOS)) / myRoadSideCapacity * getParentLanes().front()->getLengthGeometryFactor() : 7.5;
-    // calculate length
-    const double length = (myLength > 0) ? myLength : spaceDim;
-    // Update common geometry of stopping place
-    setStoppingPlaceGeometry((myOnRoad) ? 0 : myWidth);
+    const int offsetSign = OptionsCont::getOptions().getBool("lefthand") != myLefthand ? -1 : 1;
+    const int columns = GeomHelper::calculateParkingColumns(myRoadSideCapacity, myRoadsideRows);
+    const double laneSpaceDim = columns > 0 ? (getAttributeDouble(SUMO_ATTR_ENDPOS) - getAttributeDouble(SUMO_ATTR_STARTPOS)) / columns * getParentLanes().front()->getLengthGeometryFactor() : 7.5;
+    const double length = (myLength > 0) ? myLength : laneSpaceDim;
+    if (myRoadsideRows > 1) {
+        const GNELane* lane = getParentLanes().front();
+        const double laneWidth = lane->getParentEdge()->getNBEdge()->getLaneWidth(lane->getIndex());
+        PositionVector shape = lane->getLaneShape().getSubpart(myMoveElementLaneDouble->getStartFixedPositionOverLane(true),
+                               myMoveElementLaneDouble->getEndFixedPositionOverLane(true));
+        shape.move2side(offsetSign * (laneWidth + myWidth) / 2 + myMoveElementLaneDouble->myMovingLateralOffset);
+        myAdditionalGeometry.updateGeometry(shape);
+    } else {
+        setStoppingPlaceGeometry(myOnRoad ? 0 : myWidth);
+    }
+    const double spaceDim = myRoadsideRows > 1 && columns > 0 ? myAdditionalGeometry.getShape().length() / columns : laneSpaceDim;
     // Obtain a copy of the shape
     PositionVector tmpShape = myAdditionalGeometry.getShape();
     // Move shape to side
@@ -117,13 +133,29 @@ GNEParkingArea::updateGeometry() {
     // clear LotSpaceDefinitions
     myLotSpaceDefinitions.clear();
     // iterate over
+    const double lotAngle = myRoadsideRows > 1 && myLefthand ? -myAngle : myAngle;
     for (int i = 0; i < myRoadSideCapacity; ++i) {
-        // calculate pos
-        const Position pos = GeomHelper::calculateLotSpacePosition(myAdditionalGeometry.getShape(), i, spaceDim, myAngle, myWidth, length);
-        // calculate angle
-        const double angle = GeomHelper::calculateLotSpaceAngle(myAdditionalGeometry.getShape(), i, spaceDim, myAngle);
+        const int column = i / myRoadsideRows;
+        const int row = (i % myRoadsideRows) * offsetSign;
+        const Position pos = GeomHelper::calculateLotSpacePosition(myAdditionalGeometry.getShape(), column, spaceDim, lotAngle, myWidth, length, row);
+        const double angle = GeomHelper::calculateLotSpaceAngle(myAdditionalGeometry.getShape(), column, spaceDim, lotAngle);
         // add GNElotEntry
         myLotSpaceDefinitions.push_back(GNELotSpaceDefinition(pos.x(), pos.y(), pos.z(), angle, myWidth, length));
+    }
+    const bool updateGrid = inGrid();
+    if (updateGrid) {
+        myNet->removeGLObjectFromGrid(this);
+    }
+    myAdditionalBoundary = myAdditionalGeometry.getShape().getBoxBoundary();
+    if (myRoadsideRows > 1) {
+        for (const auto& space : myLotSpaceDefinitions) {
+            myAdditionalBoundary.add(GeomHelper::calculateLotSpaceShape(space.position, space.rotation, space.width, space.length).getBoxBoundary());
+        }
+    }
+    myAdditionalBoundary.add(mySymbolPosition);
+    myAdditionalBoundary.grow(5);
+    if (updateGrid) {
+        myNet->addGLObjectIntoGrid(this);
     }
 }
 
@@ -201,6 +233,14 @@ GNEParkingArea::drawGL(const GUIVisualizationSettings& s) const {
         drawDemandElementChildren(s);
         // calculate contours
         calculateStoppingPlaceContour(s, d, myWidth * 0.5, parkingAreaExaggeration, movingGeometryPoints);
+        if (myRoadsideRows > 1 && s.drawForViewObjectsHandler && d <= GUIVisualizationSettings::Detail::AdditionalDetails && !gViewObjectsHandler.isObjectSelected(this)) {
+            for (const auto& space : myLotSpaceDefinitions) {
+                const auto outline = GeomHelper::calculateLotSpaceShape(space.position, space.rotation, space.width, space.length);
+                if (gViewObjectsHandler.checkShapeObject(s, this, outline, outline.getBoxBoundary(), getType(), nullptr)) {
+                    break;
+                }
+            }
+        }
     }
 }
 
@@ -214,6 +254,8 @@ GNEParkingArea::getAttribute(SumoXMLAttr key) const {
             return joinToString(myAcceptedBadges, " ");
         case SUMO_ATTR_ROADSIDE_CAPACITY:
             return toString(myRoadSideCapacity);
+        case SUMO_ATTR_ROADSIDE_ROWS:
+            return toString(myRoadsideRows);
         case SUMO_ATTR_ONROAD:
             return toString(myOnRoad);
         case SUMO_ATTR_WIDTH:
@@ -235,7 +277,8 @@ GNEParkingArea::getAttributeDouble(SumoXMLAttr key) const {
             return myWidth;
         case SUMO_ATTR_LENGTH: {
             // calculate spaceDim
-            const double spaceDim = myRoadSideCapacity > 0 ? (getAttributeDouble(SUMO_ATTR_ENDPOS) - getAttributeDouble(SUMO_ATTR_STARTPOS)) / myRoadSideCapacity * getParentLanes().front()->getLengthGeometryFactor() : 7.5;
+            const int columns = GeomHelper::calculateParkingColumns(myRoadSideCapacity, myRoadsideRows);
+            const double spaceDim = columns > 0 ? (getAttributeDouble(SUMO_ATTR_ENDPOS) - getAttributeDouble(SUMO_ATTR_STARTPOS)) / columns * getParentLanes().front()->getLengthGeometryFactor() : 7.5;
             return (myLength > 0) ? myLength : spaceDim;
         }
         default:
@@ -250,6 +293,7 @@ GNEParkingArea::setAttribute(SumoXMLAttr key, const std::string& value, GNEUndoL
         case SUMO_ATTR_DEPARTPOS:
         case SUMO_ATTR_ACCEPTED_BADGES:
         case SUMO_ATTR_ROADSIDE_CAPACITY:
+        case SUMO_ATTR_ROADSIDE_ROWS:
         case SUMO_ATTR_ONROAD:
         case SUMO_ATTR_WIDTH:
         case SUMO_ATTR_LENGTH:
@@ -288,8 +332,10 @@ GNEParkingArea::isValid(SumoXMLAttr key, const std::string& value) {
             return true;
         case SUMO_ATTR_ROADSIDE_CAPACITY:
             return canParse<int>(value) && (parse<int>(value) >= 0);
+        case SUMO_ATTR_ROADSIDE_ROWS:
+            return canParse<int>(value) && parse<int>(value) > 0 && (!myOnRoad || parse<int>(value) == 1);
         case SUMO_ATTR_ONROAD:
-            return canParse<bool>(value);
+            return canParse<bool>(value) && (!parse<bool>(value) || myRoadsideRows == 1);
         case SUMO_ATTR_WIDTH:
             return canParse<double>(value) && (parse<double>(value) > 0);
         case SUMO_ATTR_LENGTH:
@@ -338,7 +384,12 @@ GNEParkingArea::setAttribute(SumoXMLAttr key, const std::string& value) {
             break;
         case SUMO_ATTR_ROADSIDE_CAPACITY:
             myRoadSideCapacity = parse<int>(value);
-            updateCenteringBoundary(false);
+            break;
+        case SUMO_ATTR_ROADSIDE_ROWS:
+            myRoadsideRows = parse<int>(value);
+            for (const auto& space : getChildAdditionals()) {
+                space->updateGeometry();
+            }
             break;
         case SUMO_ATTR_ONROAD:
             myOnRoad = parse<bool>(value);
@@ -348,10 +399,6 @@ GNEParkingArea::setAttribute(SumoXMLAttr key, const std::string& value) {
             // update geometry of all spaces
             for (const auto& space : getChildAdditionals()) {
                 space->updateGeometry();
-            }
-            updateCenteringBoundary(false);
-            if (!isTemplate()) {
-                getParentLanes().front()->getParentEdge()->updateCenteringBoundary(true);
             }
             break;
         case SUMO_ATTR_LENGTH:
