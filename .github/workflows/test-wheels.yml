@@ -56,6 +56,18 @@ jobs:
       with:
         python-version: ${{ matrix.python_version }}
 
+    - name: Check clean Windows libsumo import
+      if: >-
+        github.event_name == 'pull_request' &&
+        matrix.os == 'windows-latest' && matrix.shard == 'python' &&
+        inputs.wheel_source == 'python-wheels'
+      shell: bash
+      run: |
+        smoke_dir="$RUNNER_TEMP/libsumo_smoke"
+        python -m venv "$smoke_dir"
+        "$smoke_dir/Scripts/python.exe" -m pip install --no-index -f "$WHEEL_SOURCE" libsumo
+        "$smoke_dir/Scripts/python.exe" -c "import libsumo; print(libsumo.__file__)"
+
     - name: Preparing Python environment
       shell: bash
       run: |

@@ -40,12 +40,14 @@ jobs:
       os: "windows-latest"
 
   check-dependencies:
+    # Pull requests check a clean libsumo import inside each Windows Python test job.
+    if: github.event_name != 'pull_request'
     needs: [call-cibuildwheel]
     runs-on: windows-latest
     strategy:
       fail-fast: false
       matrix:
-        python_version: ${{ github.event_name == 'pull_request' && fromJSON('["3.10", "3.12", "3.15"]') || fromJSON('["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]') }}
+        python_version: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
 
     steps:
     - name: Downloading Wheels artifact
