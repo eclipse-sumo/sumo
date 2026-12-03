@@ -1,3 +1,6 @@
+# Aggregate trip output with an importable sumolib and SUMO_HOME unset
+without_sumo_home
+
 # aggregated tripinfos by type
 timeLoss
 
