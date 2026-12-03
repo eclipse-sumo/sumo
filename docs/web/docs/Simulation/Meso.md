@@ -88,7 +88,7 @@ The headways are scaled according to the inverse of the lane number
 Each of these values is multiplied with the 'tau' configure in the vehicle type (`vType`) of the considered vehicle (default 'tau' is *1*).
 
 !!! note
-    The values tauff, taufj and taujf denote net-time gaps (vehicle front bumper to leader back-bumper). The actual gross time gap is computed from this by taking into account the vehicle length.
+    The values tauff, taufj and taujf denote net-time gaps (vehicle front bumper to leader back-bumper). The gross time gap adds the time needed to cover the vehicle length and minimum gap at that vehicle's free-flow speed.
 
 The value taujj configures the speed with which the jam front moves
 upstream when a multi-segment jam clears.
