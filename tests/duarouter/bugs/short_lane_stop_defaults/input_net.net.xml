@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+Generated with netconvert -c net.netccfg.
+
+net.netccfg:
+<configuration>
+    <input>
+        <node-files value="net.nod.xml"/>
+        <edge-files value="net.edg.xml"/>
+    </input>
+    <output>
+        <output-file value="input_net.net.xml"/>
+    </output>
+    <junctions>
+        <no-turnarounds value="true"/>
+        <no-internal-links value="true"/>
+    </junctions>
+</configuration>
+
+net.nod.xml:
+<nodes>
+    <node id="0" x="0" y="0" type="priority"/>
+    <node id="1" x="0.15" y="0" type="priority"/>
+    <node id="2" x="100" y="0" type="priority"/>
+</nodes>
+
+net.edg.xml:
+<edges>
+    <edge id="short" from="0" to="1" length="0.15"/>
+    <edge id="long" from="1" to="2"/>
+</edges>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,100.00,0.00" origBoundary="0.00,0.00,100.00,0.00" projParameter="!"/>
+
+    <edge id="long" from="1" to="2" priority="-1">
+        <lane id="long_0" index="0" speed="13.89" length="99.85" shape="0.15,-1.60 100.00,-1.60"/>
+    </edge>
+    <edge id="short" from="0" to="1" priority="-1" length="0.15">
+        <lane id="short_0" index="0" speed="13.89" length="0.15" shape="0.00,-1.60 0.15,-1.60"/>
+    </edge>
+
+    <junction id="0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
+    <junction id="1" type="priority" x="0.15" y="0.00" incLanes="short_0" intLanes="" shape="0.15,0.00 0.15,-3.20 0.15,0.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="2" type="dead_end" x="100.00" y="0.00" incLanes="long_0" intLanes="" shape="100.00,-3.20 100.00,0.00"/>
+
+    <connection from="short" to="long" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
