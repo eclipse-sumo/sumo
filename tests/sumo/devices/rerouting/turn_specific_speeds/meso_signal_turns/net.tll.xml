@@ -1,0 +1,12 @@
+<tlLogics>
+    <tlLogic id="J" type="static" programID="0" offset="0">
+        <phase duration="57" state="Gr"/>
+        <phase duration="3"  state="yr"/>
+        <phase duration="2"  state="rr"/>
+        <phase duration="8"  state="rG"/>
+        <phase duration="3"  state="ry"/>
+        <phase duration="17" state="rr"/>
+    </tlLogic>
+    <connection from="WJ" to="JE" fromLane="0" toLane="0" tl="J" linkIndex="0"/>
+    <connection from="WJ" to="JN" fromLane="1" toLane="0" tl="J" linkIndex="1"/>
+</tlLogics>

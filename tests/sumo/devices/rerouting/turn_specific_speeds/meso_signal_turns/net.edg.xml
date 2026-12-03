@@ -1,0 +1,9 @@
+<edges>
+    <edge id="AW" from="A" to="W" numLanes="2" speed="13.89"/>
+    <edge id="WJ" from="W" to="J" numLanes="2" speed="300" length="0.1"/>
+    <edge id="JE" from="J" to="E" numLanes="1" speed="13.89"/>
+    <edge id="JN" from="J" to="N" numLanes="1" speed="13.89"/>
+    <edge id="ED" from="E" to="D" numLanes="1" speed="13.89" length="600"/>
+    <edge id="ND" from="N" to="D" numLanes="1" speed="13.89"/>
+    <edge id="DX" from="D" to="X" numLanes="1" speed="13.89"/>
+</edges>
