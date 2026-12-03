@@ -255,8 +255,8 @@ GUITriggeredRerouter::~GUITriggeredRerouter() {
 
 
 void
-GUITriggeredRerouter::myEndElement(int element) {
-    MSTriggeredRerouter::myEndElement(element);
+GUITriggeredRerouter::parseEndElement(int element, RerouteInterval& interval) {
+    MSTriggeredRerouter::parseEndElement(element, interval);
     if (element == SUMO_TAG_INTERVAL) {
         // add visualisation objects for closed edges
         const RerouteInterval& ri = myIntervals.back();
