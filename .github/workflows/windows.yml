@@ -182,9 +182,14 @@ jobs:
         python-version: '3.12'
 
     - name: Setup Python dependencies
+      if: matrix.shard != 'routers-netbuild'
       run: |
         python -m pip install -r tools/req_ci.txt texttest
         python -m pip install -U --no-deps jupedsim
+
+    - name: Install TextTest for native routing and network tests
+      if: matrix.shard == 'routers-netbuild'
+      run: python -m pip install texttest
 
     - name: Tests
       run: |
