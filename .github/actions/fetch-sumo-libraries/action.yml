@@ -3,8 +3,7 @@ description: Downloads the current release zip (or a given commit) of SUMOLibrar
 inputs:
   commit:
     required: false
-    default: '1.29.0.dev'
-    description: 'tag or full commit hash to fetch'
+    description: 'Release tag or full commit hash. Defaults to the latest release.'
 runs:
   using: composite
   steps:
@@ -12,17 +11,26 @@ runs:
       shell: bash
       run: |
         repo="DLR-TS/SUMOLibraries"
-        if gh release download "${{ inputs.commit }}" --repo "$repo" --pattern "SUMOLibraries*.zip" --output "$RUNNER_TEMP/SUMOLibraries.zip"; then
-          unzip -q -o $RUNNER_TEMP/SUMOLibraries.zip
-        else
-          run_id=$(gh run list --repo "$repo" --workflow "package.yml" --commit "${{ inputs.commit }}" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+        release=()
+        if [ -n "$SUMO_LIBRARIES_COMMIT" ]; then
+          release=("$SUMO_LIBRARIES_COMMIT")
+        fi
+        archive="$RUNNER_TEMP/SUMOLibraries.zip"
+        if gh release download "${release[@]}" --repo "$repo" --pattern "SUMOLibraries*.zip" --output "$archive"; then
+          unzip -q -o "$archive"
+        elif [ -n "$SUMO_LIBRARIES_COMMIT" ]; then
+          run_id=$(gh run list --repo "$repo" --workflow "package.yml" --commit "$SUMO_LIBRARIES_COMMIT" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
           if [ -z "$run_id" ]; then
-            echo "No successful run for ${{ inputs.commit }} in $repo" >&2
+            echo "No successful run for $SUMO_LIBRARIES_COMMIT in $repo" >&2
             exit 1
           fi
           gh run download "$run_id" --repo "$repo" --pattern 'SUMOLibraries*'
           mv SUMOLibraries*.zip/* . && rmdir SUMOLibraries*.zip
+        else
+          echo "Could not download the latest SUMOLibraries release from $repo" >&2
+          exit 1
         fi
-        echo "SUMO_LIBRARIES=$(cygpath -m $PWD/SUMOLibraries*)" >> "$GITHUB_ENV"
+        echo "SUMO_LIBRARIES=$(cygpath -m "$PWD"/SUMOLibraries*)" >> "$GITHUB_ENV"
       env:
+        SUMO_LIBRARIES_COMMIT: ${{ inputs.commit }}
         GH_TOKEN: ${{ github.token }}
