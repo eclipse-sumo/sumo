@@ -1,0 +1,9 @@
+<edges>
+    <edge id="road" from="A" to="B" numLanes="2" spreadType="center" allow="passenger bus">
+        <lane index="1" changeRight="passenger tram"/>
+    </edge>
+    <edge id="track0" from="T0A" to="T0B" allow="tram" spreadType="center"/>
+    <edge id="track1" from="T1A" to="T1B" allow="tram" spreadType="center"/>
+    <edge id="roadSingle" from="C" to="D" numLanes="2" spreadType="center" allow="passenger bus"/>
+    <edge id="track2" from="T2C" to="T2D" allow="tram" spreadType="center"/>
+</edges>

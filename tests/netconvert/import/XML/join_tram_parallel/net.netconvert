@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T18:08:38.988495+00:00 by Eclipse SUMO netconvert v1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <edges.join-tram-dist value="0.3"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,100.00,100.00" origBoundary="0.00,-1.60,100.00,100.00" projParameter="!"/>
+
+    <edge id="road" from="A" to="B" priority="-1" spreadType="center">
+        <lane id="road_0" index="0" allow="passenger bus tram" speed="13.89" length="100.00" shape="0.00,-1.60 100.00,-1.60"/>
+        <lane id="road_1" index="1" allow="passenger bus tram" speed="13.89" length="100.00" shape="0.00,1.60 100.00,1.60" changeRight="passenger tram"/>
+    </edge>
+    <edge id="roadSingle" from="C" to="D" priority="-1" spreadType="center">
+        <lane id="roadSingle_0" index="0" allow="passenger bus tram" speed="13.89" length="100.00" shape="0.00,98.40 100.00,98.40"/>
+        <lane id="roadSingle_1" index="1" allow="passenger bus" speed="13.89" length="100.00" shape="0.00,101.60 100.00,101.60"/>
+    </edge>
+
+    <junction id="A" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,3.20 0.00,-3.20"/>
+    <junction id="B" type="dead_end" x="100.00" y="0.00" incLanes="road_0 road_1" intLanes="" shape="100.00,-3.20 100.00,3.20"/>
+    <junction id="C" type="dead_end" x="0.00" y="100.00" incLanes="" intLanes="" shape="0.00,103.20 0.00,96.80"/>
+    <junction id="D" type="dead_end" x="100.00" y="100.00" incLanes="roadSingle_0 roadSingle_1" intLanes="" shape="100.00,96.80 100.00,103.20"/>
+
+</net>
