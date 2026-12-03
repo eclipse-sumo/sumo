@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <tripinfo id="right-to-left" depart="0.00" departLane="WC_0" departPos="91.00" departPosLat="-1.05" departSpeed="4.00" departDelay="0.00" arrival="14.00" arrivalLane="CN_0" arrivalPos="96.00" arrivalPosLat="-1.05" arrivalSpeed="8.00" duration="14.00" routeLength="109.53" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.08" rerouteNo="0" devices="tripinfo_right-to-left" vType="bike" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="left-to-right" depart="0.00" departLane="WC_0" departPos="91.00" departPosLat="1.05" departSpeed="4.00" departDelay="0.00" arrival="15.00" arrivalLane="CS_0" arrivalPos="92.80" arrivalPosLat="1.05" arrivalSpeed="8.00" duration="15.00" routeLength="103.63" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.55" rerouteNo="0" devices="tripinfo_left-to-right" vType="bike" speedFactor="1.00" vaporized=""/>
+</tripinfos>
