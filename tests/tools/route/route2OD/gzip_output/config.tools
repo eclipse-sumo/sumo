@@ -1,0 +1,8 @@
+[collate_file]
+gzod:od.xml.gz
+
+[collate_script]
+gzod:$SUMO_HOME/tests/unzip.py
+
+[run_dependent_text]
+gzod:<!-- generated on{[->]}-->
