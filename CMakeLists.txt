@@ -191,10 +191,13 @@ elseif (MSVC)
     add_compile_options(/bigobj)
     # backward compatible mutex API, see https://github.com/actions/runner-images/issues/10004
     add_compile_options(/D_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR)
-    # exporting symbols for shared libraries needs to enabled explicitly
-    set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
     # add option for enabling console in release mode
     option(CONSOLE_RELEASE "Enable console in SUMO-GUI and NETEDIT in release (use only for debug purposes)" false)
+endif ()
+
+# Export Windows DLL symbols for all MSVC-compatible compilers, including clang-cl.
+if (MSVC)
+    set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
 endif ()
 
 # special debug flags
