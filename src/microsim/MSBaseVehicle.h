@@ -23,8 +23,10 @@
 #include <config.h>
 
 #include <iostream>
+#include <memory>
 #include <vector>
 #include <set>
+#include <list>
 #include <utils/common/StdDefs.h>
 #include <utils/emissions/EnergyParams.h>
 #include <utils/emissions/PollutantsInterface.h>
@@ -32,6 +34,7 @@
 #include <utils/foxtools/MFXOptionalLock.h>
 #include "MSRoute.h"
 #include "MSMoveReminder.h"
+#include "MSStop.h"
 #include "MSVehicleType.h"
 
 
@@ -39,7 +42,6 @@
 // class declarations
 // ===========================================================================
 class MSLane;
-class MSStop;
 class MSDevice_Transportable;
 class MSDevice_Emissions;
 class MSVehicleDevice;
@@ -743,7 +745,7 @@ public:
     * @return the list of upcoming stops
     */
     inline const std::list<MSStop>& getStops() const {
-        return myStops;
+        return myStops.get();
     }
 
     inline const StopParVector& getPastStops() const {
@@ -1128,8 +1130,77 @@ protected:
     /// @brief A precomputed factor by which the driver wants to be faster than the speed limit
     double myChosenSpeedFactor;
 
-    /// @brief The vehicle's list of stops
-    std::list<MSStop> myStops;
+private:
+    /// @brief Allocate the list when the first stop is added.
+    /// Some standard libraries allocate a sentinel node even for an empty list.
+    class PendingStops {
+    public:
+        using List = std::list<MSStop>;
+
+        bool empty() const {
+            return !myList || myList->empty();
+        }
+
+        size_t size() const {
+            return myList ? myList->size() : 0;
+        }
+
+        List::iterator begin() {
+            return myList ? myList->begin() : List::iterator();
+        }
+
+        List::const_iterator begin() const {
+            return myList ? myList->cbegin() : List::const_iterator();
+        }
+
+        List::iterator end() {
+            return myList ? myList->end() : List::iterator();
+        }
+
+        List::const_iterator end() const {
+            return myList ? myList->cend() : List::const_iterator();
+        }
+
+        MSStop& front() {
+            return myList->front();
+        }
+
+        const MSStop& front() const {
+            return myList->front();
+        }
+
+        MSStop& back() {
+            return myList->back();
+        }
+
+        List::iterator insert(List::const_iterator position, const MSStop& stop);
+
+        List::iterator erase(List::const_iterator position) {
+            return myList->erase(position);
+        }
+
+        void pop_front() {
+            myList->pop_front();
+        }
+
+        void clear() {
+            if (myList) {
+                myList->clear();
+            }
+        }
+
+        const List& get() const {
+            return myList ? *myList : myEmptyList;
+        }
+
+    private:
+        static const List myEmptyList;
+        std::unique_ptr<List> myList;
+    };
+
+protected:
+    /// @brief The vehicle's list of upcoming stops
+    PendingStops myStops;
 
     /// @brief The list of stops that the vehicle has already reached
     StopParVector myPastStops;
