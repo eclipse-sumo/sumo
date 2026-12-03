@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T17:24:24.851740+00:00 by Eclipse SUMO sumo v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net2.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <tripinfo-output.write-unfinished value="true"/>
+        <personinfo-output value="personinfos.xml"/>
+    </output>
+
+    <time>
+        <end value="400"/>
+    </time>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <personinfo id="stopOnly" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="2.00" waitingTime="0.00" timeLoss="0.00" traveltime="0.00" routeLength="0.00" modes="">
+        <stop duration="2.00" arrival="2.00" arrivalPos="0.00" actType="waiting"/>
+    </personinfo>
+    <personinfo id="bicycle" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="35.00" waitingTime="0.00" timeLoss="4.69" traveltime="35.00" routeLength="156.31" modes="bicycle">
+        <ride waitingTime="0.00" vehicle="bike" depart="0.00" arrival="35.00" arrivalPos="49.96" duration="35.00" routeLength="156.31" timeLoss="4.69"/>
+    </personinfo>
+    <personinfo id="carWalk" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="50.00" waitingTime="0.00" timeLoss="25.55" traveltime="50.00" routeLength="167.95" modes="car walk">
+        <walk depart="0.00" departPos="5.00" arrival="4.00" arrivalPos="10.00" duration="4.00" routeLength="5.00" timeLoss="0.40" maxSpeed="1.39" waitingTime="0.00"/>
+        <ride waitingTime="0.00" vehicle="car" depart="4.00" arrival="42.00" arrivalPos="49.95" duration="38.00" routeLength="152.90" timeLoss="24.39"/>
+        <walk depart="42.00" departPos="49.95" arrival="50.00" arrivalPos="60.00" duration="8.00" routeLength="10.05" timeLoss="0.77" maxSpeed="1.39" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="public" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="101.00" waitingTime="36.00" timeLoss="50.98" traveltime="65.00" routeLength="138.11" modes="public">
+        <ride waitingTime="36.00" vehicle="bus" depart="36.00" arrival="101.00" arrivalPos="50.00" duration="65.00" routeLength="138.11" timeLoss="50.98"/>
+    </personinfo>
+    <personinfo id="taxi" depart="210.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="148.00" waitingTime="71.00" timeLoss="4.88" traveltime="77.00" routeLength="121.77" modes="taxi">
+        <ride waitingTime="71.00" vehicle="taxi" depart="281.00" arrival="358.00" arrivalPos="50.00" duration="77.00" routeLength="121.77" timeLoss="4.88"/>
+    </personinfo>
+    <personinfo id="waiting" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="395.00" timeLoss="-1" traveltime="-1" routeLength="-1.00" modes="walk">
+        <walk depart="0.00" departPos="5.00" arrival="5.00" arrivalPos="10.00" duration="5.00" routeLength="5.00" timeLoss="1.40" maxSpeed="1.39" waitingTime="0.00"/>
+        <ride waitingTime="395.00" vehicle="NULL" depart="-1" arrival="-1" arrivalPos="-1" duration="-1" routeLength="-1" timeLoss="-1"/>
+        <walk depart="-1" departPos="91.95" arrival="-1" arrivalPos="-1" duration="-1" routeLength="-1" timeLoss="0.00" maxSpeed="1.39" waitingTime="0.00"/>
+    </personinfo>
+</tripinfos>

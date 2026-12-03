@@ -47,10 +47,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <personinfo id="0" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="230.00" waitingTime="16.00" timeLoss="21.40" traveltime="214.00">
+    <personinfo id="0" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="230.00" waitingTime="16.00" timeLoss="21.40" traveltime="214.00" routeLength="1669.45" modes="taxi">
         <ride waitingTime="16.00" vehicle="taxi" depart="16.00" arrival="230.00" arrivalPos="285.60" duration="214.00" routeLength="1669.45" timeLoss="21.40"/>
     </personinfo>
-    <personinfo id="1" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="231.00" waitingTime="83.00" timeLoss="12.20" traveltime="148.00">
+    <personinfo id="1" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="231.00" waitingTime="83.00" timeLoss="12.20" traveltime="148.00" routeLength="975.02" modes="taxi">
         <ride waitingTime="83.00" vehicle="taxi" depart="83.00" arrival="231.00" arrivalPos="285.60" duration="148.00" routeLength="975.02" timeLoss="12.20"/>
     </personinfo>
     <tripinfo id="taxi" depart="0.00" departLane="A2A1_1" departPos="5.10" departSpeed="0.00" departDelay="0.00" arrival="-1.00" arrivalLane="" arrivalPos="-1.00" arrivalSpeed="-1.00" duration="233.00" routeLength="1771.13" waitingTime="4.00" waitingCount="1" stopTime="65.00" timeLoss="25.65" rerouteNo="3" devices="tripinfo_taxi routing_taxi fcd_taxi taxi_taxi person_taxi" vType="taxi" speedFactor="1.00" vaporized="">

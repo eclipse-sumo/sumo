@@ -37,16 +37,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <personinfo id="forward_turn_left" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="16.00" waitingTime="0.00" timeLoss="1.60" traveltime="16.00">
+    <personinfo id="forward_turn_left" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="16.00" waitingTime="0.00" timeLoss="1.60" traveltime="16.00" routeLength="20.00" modes="walk">
         <walk depart="0.00" departPos="81.95" arrival="16.00" arrivalPos="10.00" duration="16.00" routeLength="20.00" timeLoss="1.60" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
-    <personinfo id="backward_change_side" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="16.00" waitingTime="0.00" timeLoss="1.60" traveltime="16.00">
+    <personinfo id="backward_change_side" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="16.00" waitingTime="0.00" timeLoss="1.60" traveltime="16.00" routeLength="20.00" modes="walk">
         <walk depart="0.00" departPos="10.00" arrival="16.00" arrivalPos="10.00" duration="16.00" routeLength="20.00" timeLoss="1.60" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
-    <personinfo id="forward_change_side" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="16.00" waitingTime="0.00" timeLoss="1.60" traveltime="16.00">
+    <personinfo id="forward_change_side" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="16.00" waitingTime="0.00" timeLoss="1.60" traveltime="16.00" routeLength="20.00" modes="walk">
         <walk depart="0.00" departPos="81.95" arrival="16.00" arrivalPos="81.95" duration="16.00" routeLength="20.00" timeLoss="1.60" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
-    <personinfo id="backward_turn_left" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="16.00" waitingTime="0.00" timeLoss="1.60" traveltime="16.00">
+    <personinfo id="backward_turn_left" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="16.00" waitingTime="0.00" timeLoss="1.60" traveltime="16.00" routeLength="20.00" modes="walk">
         <walk depart="0.00" departPos="10.00" arrival="16.00" arrivalPos="81.95" duration="16.00" routeLength="20.00" timeLoss="1.60" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
 </tripinfos>
