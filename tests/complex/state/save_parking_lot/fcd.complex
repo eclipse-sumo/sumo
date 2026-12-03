@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T05:34:09.217315+00:00 by Eclipse SUMO sumo v1.28.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <fcd-output value="fcd.xml"/>
+        <fcd-output.attributes value="id,x,y,angle"/>
+        <save-state.times value="30"/>
+        <save-state.files value="state.xml"/>
+    </output>
+
+    <time>
+        <end value="58"/>
+    </time>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+    </processing>
+
+    <report>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <fcd_device>
+        <device.fcd.explicit value="second,next"/>
+        <device.fcd.begin value="30"/>
+    </fcd_device>
+
+</sumoConfiguration>
+-->
+
+<fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
+    <timestep time="30.00">
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="31.00">
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="32.00">
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="33.00">
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="34.00">
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="35.00">
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="36.00">
+        <vehicle id="next" x="-1.90" y="-1.65" angle="90.00"/>
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="37.00">
+        <vehicle id="next" x="-0.89" y="-1.65" angle="90.00"/>
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="38.00">
+        <vehicle id="next" x="0.12" y="-1.65" angle="90.00"/>
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="39.00">
+        <vehicle id="next" x="3.73" y="-1.65" angle="90.00"/>
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="40.00">
+        <vehicle id="next" x="9.94" y="-1.65" angle="90.00"/>
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="41.00">
+        <vehicle id="next" x="18.75" y="-1.65" angle="90.00"/>
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="42.00">
+        <vehicle id="next" x="30.16" y="-1.65" angle="90.00"/>
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="43.00">
+        <vehicle id="next" x="44.17" y="-1.65" angle="90.00"/>
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="44.00">
+        <vehicle id="next" x="58.21" y="-1.65" angle="90.00"/>
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="45.00">
+        <vehicle id="next" x="69.97" y="-1.65" angle="90.00"/>
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="46.00">
+        <vehicle id="next" x="77.24" y="-1.65" angle="90.00"/>
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="47.00">
+        <vehicle id="next" x="80.00" y="-1.65" angle="90.00"/>
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="48.00">
+        <vehicle id="next" x="60.00" y="-18.00" angle="150.00"/>
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="49.00">
+        <vehicle id="next" x="60.00" y="-18.00" angle="150.00"/>
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="50.00">
+        <vehicle id="next" x="60.00" y="-18.00" angle="150.00"/>
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="51.00">
+        <vehicle id="next" x="60.00" y="-18.00" angle="150.00"/>
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="52.00">
+        <vehicle id="next" x="60.00" y="-18.00" angle="150.00"/>
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="53.00">
+        <vehicle id="next" x="60.00" y="-18.00" angle="150.00"/>
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="54.00">
+        <vehicle id="next" x="60.00" y="-18.00" angle="150.00"/>
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="55.00">
+        <vehicle id="next" x="60.00" y="-18.00" angle="150.00"/>
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="56.00">
+        <vehicle id="next" x="60.00" y="-18.00" angle="150.00"/>
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+    <timestep time="57.00">
+        <vehicle id="next" x="60.00" y="-18.00" angle="150.00"/>
+        <vehicle id="second" x="80.00" y="-25.00" angle="122.00"/>
+    </timestep>
+</fcd-export>
