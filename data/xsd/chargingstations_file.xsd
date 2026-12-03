@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+    <xsd:include schemaLocation="types/base.xsd"/>
+
+    <xsd:element name="chargingstations-export">
+        <xsd:complexType>
+            <xsd:choice minOccurs="0">
+                <xsd:element name="chargingStation" type="chargingStationOutputType" maxOccurs="unbounded"/>
+                <xsd:element name="chargingEvent" type="chargingEventOutputType" maxOccurs="unbounded"/>
+            </xsd:choice>
+        </xsd:complexType>
+    </xsd:element>
+
+    <xsd:complexType name="chargingStationOutputType">
+        <xsd:sequence>
+            <xsd:element name="vehicle" type="chargingVehicleOutputType" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" use="required" type="xsd:string"/>
+        <xsd:attribute name="totalEnergyCharged" use="required" type="floatType"/>
+        <xsd:attribute name="chargingSteps" use="required" type="nonNegativeIntType"/>
+    </xsd:complexType>
+
+    <xsd:complexType name="chargingVehicleOutputType">
+        <xsd:sequence>
+            <xsd:element name="step" type="chargingStepOutputType" maxOccurs="unbounded"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" use="required" type="xsd:string"/>
+        <xsd:attribute name="type" use="required" type="xsd:string"/>
+        <xsd:attribute name="totalEnergyChargedIntoVehicle" use="required" type="floatType"/>
+        <xsd:attribute name="chargingBegin" use="required" type="timeType"/>
+        <xsd:attribute name="chargingEnd" use="required" type="timeType"/>
+    </xsd:complexType>
+
+    <xsd:complexType name="chargingStepOutputType">
+        <xsd:attribute name="time" use="required" type="timeType"/>
+        <xsd:attribute name="chargingStatus" use="required" type="xsd:string"/>
+        <xsd:attribute name="energyCharged" use="required" type="floatType"/>
+        <xsd:attribute name="partialCharge" use="required" type="floatType"/>
+        <xsd:attribute name="power" use="required" type="floatType"/>
+        <xsd:attribute name="efficiency" use="required" type="floatType"/>
+        <xsd:attribute name="actualBatteryCapacity" use="required" type="floatType"/>
+        <xsd:attribute name="maximumBatteryCapacity" use="required" type="floatType"/>
+    </xsd:complexType>
+
+    <xsd:complexType name="chargingEventOutputType">
+        <xsd:attribute name="chargingStationId" use="required" type="xsd:string"/>
+        <xsd:attribute name="vehicle" use="required" type="xsd:string"/>
+        <xsd:attribute name="type" use="required" type="xsd:string"/>
+        <xsd:attribute name="totalEnergyChargedIntoVehicle" use="required" type="floatType"/>
+        <xsd:attribute name="chargingBegin" use="required" type="timeType"/>
+        <xsd:attribute name="chargingEnd" type="timeType"/>
+        <xsd:attribute name="actualBatteryCapacity" use="required" type="floatType"/>
+        <xsd:attribute name="maximumBatteryCapacity" use="required" type="floatType"/>
+        <xsd:attribute name="minPower" use="required" type="floatType"/>
+        <xsd:attribute name="maxPower" use="required" type="floatType"/>
+        <xsd:attribute name="minCharge" use="required" type="floatType"/>
+        <xsd:attribute name="maxCharge" use="required" type="floatType"/>
+        <xsd:attribute name="minEfficiency" use="required" type="floatType"/>
+        <xsd:attribute name="maxEfficiency" use="required" type="floatType"/>
+    </xsd:complexType>
+</xsd:schema>

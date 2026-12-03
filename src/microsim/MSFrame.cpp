@@ -920,7 +920,7 @@ MSFrame::buildStreams() {
         OptionsCont::createDeviceByOption("elechybrid-output", "elecHybrid-export-aggregated", "\" recuperationEnabled=\"" + toString(MSGlobals::gOverheadWireRecuperation));
     }
     //OptionsCont::createDeviceByOption("elecHybrid-output", "elecHybrid-export");
-    OptionsCont::createDeviceByOption("chargingstations-output", "chargingstations-export");
+    OptionsCont::createDeviceByOption("chargingstations-output", "chargingstations-export", "chargingstations_file.xsd");
     OptionsCont::createDeviceByOption("overheadwiresegments-output", "overheadWireSegments-export");
     OptionsCont::createDeviceByOption("substations-output", "substations-export");
     OptionsCont::createDeviceByOption("full-output", "full-export", "full_file.xsd");
