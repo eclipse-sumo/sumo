@@ -21,6 +21,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <string>
 #include <iostream>
 #include <utils/common/Named.h>
@@ -52,6 +53,7 @@ RORoute::RORoute(const RORoute& src)
     if (src.myColor != nullptr) {
         myColor = new RGBColor(*src.myColor);
     }
+    myDiscardedEdgeIndices = src.myDiscardedEdgeIndices;
 }
 
 
@@ -137,6 +139,41 @@ RORoute::getNormalEdges() const {
         }
     }
     return tempRoute;
+}
+
+
+void
+RORoute::setDiscardedEdgeIndices(std::shared_ptr<const std::vector<int>> indices) {
+    myDiscardedEdgeIndices = std::move(indices);
+}
+
+
+bool
+RORoute::remapDiscardedEdgeIndices(SUMOVehicleParameter& parameters) const {
+    const bool departGiven = parameters.departEdgeProcedure == RouteIndexDefinition::GIVEN;
+    const bool arrivalGiven = parameters.arrivalEdgeProcedure == RouteIndexDefinition::GIVEN;
+    if (myDiscardedEdgeIndices == nullptr || (!departGiven && !arrivalGiven)) {
+        return true;
+    }
+    const auto& discarded = *myDiscardedEdgeIndices;
+    const int numEdges = (int)std::count_if(myRoute.begin(), myRoute.end(), [](const ROEdge* edge) {
+        return !edge->isInternal() && !edge->isTazConnector();
+    });
+    // If an endpoint was discarded, depart on the next edge and arrive on the previous one.
+    const auto beforeDepart = std::lower_bound(discarded.begin(), discarded.end(), parameters.departEdge);
+    const auto throughArrival = std::upper_bound(discarded.begin(), discarded.end(), parameters.arrivalEdge);
+    const int depart = departGiven ? parameters.departEdge - (int)(beforeDepart - discarded.begin()) : 0;
+    const int arrival = arrivalGiven ? parameters.arrivalEdge - (int)(throughArrival - discarded.begin()) : numEdges - 1;
+    if (depart > arrival || arrival >= numEdges) {
+        return false;
+    }
+    if (departGiven) {
+        parameters.departEdge = depart;
+    }
+    if (arrivalGiven) {
+        parameters.arrivalEdge = arrival;
+    }
+    return true;
 }
 
 

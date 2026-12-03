@@ -132,6 +132,7 @@ ROVehicle::computeRoute(const RORouterProvider& provider,
         myRoutingSuccess = false;
         return;
     }
+    const auto routeBeforeRouting = routeDef->getUsedRoute();
     std::shared_ptr<RORoute> current = routeDef->buildCurrentRoute(router, getDepartureTime(), *this);
     if (current == nullptr || current->size() == 0) {
         if (current == nullptr || !routeDef->discardSilent()) {
@@ -168,21 +169,34 @@ ROVehicle::computeRoute(const RORouterProvider& provider,
     }
     // add built route
     std::shared_ptr<RORoute> replaced = routeDef->addAlternative(router, this, current, getDepartureTime(), errorHandler);
-    if (replaced != nullptr) {
-        if (getParameter().departEdge > 0) {
-            updateIndex(replaced, current, getParameterMutable().departEdge);
-        }
-        if (getParameter().arrivalEdge >= 0) {
-            updateIndex(replaced, current, getParameterMutable().arrivalEdge);
+    const auto usedRoute = routeDef->getUsedRoute();
+    auto indexedRoute = replaced != nullptr ? replaced : usedRoute;
+    if (indexedRoute->getDiscardedEdgeIndices() == nullptr
+            && routeBeforeRouting->getDiscardedEdgeIndices() != nullptr) {
+        indexedRoute = routeBeforeRouting;
+    }
+    bool indicesValid = indexedRoute->remapDiscardedEdgeIndices(getParameterMutable());
+    if (indicesValid && indexedRoute != usedRoute) {
+        const bool departValid = getParameter().departEdgeProcedure != RouteIndexDefinition::GIVEN
+                                 || updateIndex(*indexedRoute, *usedRoute, getParameterMutable().departEdge);
+        const bool arrivalValid = getParameter().arrivalEdgeProcedure != RouteIndexDefinition::GIVEN
+                                  || updateIndex(*indexedRoute, *usedRoute, getParameterMutable().arrivalEdge);
+        if (indexedRoute->getDiscardedEdgeIndices() != nullptr) {
+            indicesValid = departValid && arrivalValid && (getParameter().departEdge <= getParameter().arrivalEdge
+                           || getParameter().arrivalEdge < 0);
         }
     }
-    myRoutingSuccess = true;
+    if (!indicesValid) {
+        errorHandler->informf(TL("No valid route remains between departEdge and arrivalEdge for vehicle '%'."),
+                              getID());
+    }
+    myRoutingSuccess = indicesValid;
 }
 
 
-void
-ROVehicle::updateIndex(const std::shared_ptr<RORoute> replaced, const std::shared_ptr<RORoute> current, int& attr) {
-    const ConstROEdgeVector& oldRoute = replaced->getEdgeVector();
+bool
+ROVehicle::updateIndex(const RORoute& replaced, const RORoute& current, int& attr) {
+    const ConstROEdgeVector oldRoute = replaced.getNormalEdges();
     if ((int)oldRoute.size() > attr) {
         const ROEdge* old = oldRoute[attr];
         int skips = 0;
@@ -192,17 +206,19 @@ ROVehicle::updateIndex(const std::shared_ptr<RORoute> replaced, const std::share
             }
         }
         int i = 0;
-        for (const ROEdge* cand : current->getEdgeVector()) {
+        for (const ROEdge* cand : current.getNormalEdges()) {
             if (cand == old) {
                 if (skips > 0) {
                     skips--;
                 } else {
                     attr = i;
+                    return true;
                 }
             }
             i++;
         }
     }
+    return false;
 }
 
 
