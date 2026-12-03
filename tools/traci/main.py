@@ -213,7 +213,7 @@ def simulationStepLegacy(step=0):
 
 def executeMove():
     """executeMove() -> None
-    Make "half" a simulation step.
+    Move vehicles and refresh subscription results without completing the simulation step.
     """
     connection.check().simulation.executeMove()
 
