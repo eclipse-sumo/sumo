@@ -157,7 +157,7 @@ MSTransportableControl::erase(MSTransportable* transportable) {
         transportable->tripInfoOutput(OptionsCont::getDeviceByOption("personinfo-output"));
     } else if (oc.isSet("tripinfo-output")) {
         transportable->tripInfoOutput(OptionsCont::getDeviceByOption("tripinfo-output"));
-    } else if (oc.getBool("duration-log.statistics")) {
+    } else if (oc.getBool("duration-log.statistics") || oc.isSet("statistic-output")) {
         // collecting statistics is a sideffect
         OutputDevice_String dev;
         transportable->tripInfoOutput(dev);
