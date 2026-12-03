@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T15:44:22.225397+00:00 by Eclipse SUMO netconvert 1.29.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.netconvert"/>
+    </output>
+
+    <processing>
+        <opposites.guess value="true"/>
+    </processing>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,100.00,100.00" origBoundary="0.00,0.00,100.00,100.00" projParameter="!"/>
+
+    <edge id=":east_0" function="internal">
+        <lane id=":east_0_0" index="0" allow="tram" speed="2.73" length="1.60" shape="100.00,-1.60 100.00,0.00"/>
+    </edge>
+    <edge id=":east_1" function="internal">
+        <lane id=":east_1_0" index="0" allow="passenger truck tram" speed="3.65" length="2.34" shape="100.00,-1.60 101.20,-0.80 101.60,0.00"/>
+    </edge>
+    <edge id=":east_3" function="internal">
+        <lane id=":east_3_0" index="0" allow="passenger truck tram" speed="3.65" length="2.34" shape="101.60,0.00 101.20,0.80 100.00,1.60"/>
+    </edge>
+    <edge id=":east_2" function="internal">
+        <lane id=":east_2_0" index="0" allow="tram" speed="2.81" length="1.60" shape="100.00,0.00 100.00,1.60"/>
+    </edge>
+    <edge id=":eastMixed_0" function="internal">
+        <lane id=":eastMixed_0_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="100.00,98.40 101.20,99.20 101.60,100.00 101.20,100.80 100.00,101.60"/>
+    </edge>
+    <edge id=":eastMixed_1" function="internal">
+        <lane id=":eastMixed_1_0" index="0" allow="tram" speed="0.10" length="0.10" shape="100.00,100.00 100.00,100.00"/>
+    </edge>
+    <edge id=":west_0" function="internal">
+        <lane id=":west_0_0" index="0" allow="tram" speed="2.73" length="1.60" shape="-0.03,1.60 0.00,0.00"/>
+    </edge>
+    <edge id=":west_1" function="internal">
+        <lane id=":west_1_0" index="0" allow="passenger truck tram" speed="3.65" length="2.34" shape="-0.03,1.60 -1.23,0.80 -1.63,0.00"/>
+    </edge>
+    <edge id=":west_3" function="internal">
+        <lane id=":west_3_0" index="0" allow="passenger truck tram" speed="3.65" length="2.34" shape="-1.63,0.00 -1.23,-0.80 -0.03,-1.60"/>
+    </edge>
+    <edge id=":west_2" function="internal">
+        <lane id=":west_2_0" index="0" allow="tram" speed="2.81" length="1.60" shape="0.00,0.00 -0.03,-1.60"/>
+    </edge>
+    <edge id=":westMixed_0" function="internal">
+        <lane id=":westMixed_0_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="-0.03,101.60 -1.23,100.80 -1.63,100.00 -1.23,99.20 -0.03,98.40"/>
+    </edge>
+    <edge id=":westMixed_1" function="internal">
+        <lane id=":westMixed_1_0" index="0" allow="tram" speed="0.10" length="0.10" shape="0.00,100.00 0.00,100.00"/>
+    </edge>
+
+    <edge id="aRoad" from="west" to="east" priority="-1" spreadType="center" length="100.01" shape="-0.03,-1.60 100.00,-1.60">
+        <lane id="aRoad_0" index="0" allow="passenger truck tram" speed="13.89" length="100.01" shape="-0.03,-1.60 100.00,-1.60">
+            <neigh lane="dTram_0"/>
+        </lane>
+    </edge>
+    <edge id="bTram" from="west" to="east" priority="-1" spreadType="center" bidi="dTram">
+        <lane id="bTram_0" index="0" allow="tram" speed="13.89" length="100.01" shape="0.00,0.00 100.00,0.00"/>
+    </edge>
+    <edge id="cRoad" from="east" to="west" priority="-1" spreadType="center" shape="100.00,1.60 -0.03,1.60">
+        <lane id="cRoad_0" index="0" allow="passenger truck tram" speed="13.89" length="100.03" shape="100.00,1.60 -0.03,1.60"/>
+    </edge>
+    <edge id="dTram" from="east" to="west" priority="-1" spreadType="center" length="100.01" bidi="bTram">
+        <lane id="dTram_0" index="0" allow="tram" speed="13.89" length="100.01" shape="100.00,0.00 0.00,0.00">
+            <neigh lane="aRoad_0"/>
+        </lane>
+    </edge>
+    <edge id="eRoad" from="westMixed" to="eastMixed" priority="-1" spreadType="center" length="100.01" shape="-0.03,98.40 100.00,98.40">
+        <lane id="eRoad_0" index="0" allow="passenger truck" speed="13.89" length="100.01" shape="-0.03,98.40 100.00,98.40">
+            <neigh lane="hTram_0"/>
+        </lane>
+    </edge>
+    <edge id="fTram" from="westMixed" to="eastMixed" priority="-1" spreadType="center" bidi="hTram">
+        <lane id="fTram_0" index="0" allow="tram rail_urban" speed="13.89" length="100.01" shape="0.00,100.00 100.00,100.00"/>
+    </edge>
+    <edge id="gRoad" from="eastMixed" to="westMixed" priority="-1" spreadType="center" shape="100.00,101.60 -0.03,101.60">
+        <lane id="gRoad_0" index="0" allow="passenger bus" speed="13.89" length="100.03" shape="100.00,101.60 -0.03,101.60"/>
+    </edge>
+    <edge id="hTram" from="eastMixed" to="westMixed" priority="-1" spreadType="center" length="100.01" bidi="fTram">
+        <lane id="hTram_0" index="0" allow="tram rail" speed="13.89" length="100.01" shape="100.00,100.00 0.00,100.00">
+            <neigh lane="eRoad_0"/>
+        </lane>
+    </edge>
+
+    <junction id="east" type="priority" x="100.00" y="0.00" incLanes="aRoad_0 bTram_0" intLanes=":east_0_0 :east_3_0 :east_2_0" shape="100.00,-3.20 100.00,-1.60 100.00,1.60">
+        <request index="0" response="100" foes="100" cont="0"/>
+        <request index="1" response="100" foes="100" cont="1"/>
+        <request index="2" response="000" foes="010" cont="0"/>
+    </junction>
+    <junction id="eastMixed" type="priority" x="100.00" y="100.00" incLanes="eRoad_0 fTram_0" intLanes=":eastMixed_0_0 :eastMixed_1_0" shape="100.00,96.80 100.00,98.40 100.00,101.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="west" type="priority" x="0.00" y="0.00" incLanes="cRoad_0 dTram_0" intLanes=":west_0_0 :west_3_0 :west_2_0" shape="0.00,3.20 0.00,1.60 0.00,-1.60">
+        <request index="0" response="100" foes="100" cont="0"/>
+        <request index="1" response="100" foes="100" cont="1"/>
+        <request index="2" response="000" foes="010" cont="0"/>
+    </junction>
+    <junction id="westMixed" type="priority" x="0.00" y="100.00" incLanes="gRoad_0 hTram_0" intLanes=":westMixed_0_0 :westMixed_1_0" shape="0.00,103.20 0.00,101.60 0.00,98.40">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+
+    <junction id=":east_3_0" type="internal" x="101.60" y="0.00" incLanes=":east_1_0 bTram_0" intLanes=":east_2_0"/>
+    <junction id=":west_3_0" type="internal" x="-1.63" y="0.00" incLanes=":west_1_0 dTram_0" intLanes=":west_2_0"/>
+
+    <connection from="aRoad" to="dTram" fromLane="0" toLane="0" via=":east_0_0" dir="l" state="m"/>
+    <connection from="aRoad" to="cRoad" fromLane="0" toLane="0" via=":east_1_0" dir="t" state="m"/>
+    <connection from="bTram" to="cRoad" fromLane="0" toLane="0" keepClear="0" via=":east_2_0" dir="l" state="M"/>
+    <connection from="cRoad" to="bTram" fromLane="0" toLane="0" via=":west_0_0" dir="l" state="m"/>
+    <connection from="cRoad" to="aRoad" fromLane="0" toLane="0" via=":west_1_0" dir="t" state="m"/>
+    <connection from="dTram" to="aRoad" fromLane="0" toLane="0" keepClear="0" via=":west_2_0" dir="l" state="M"/>
+    <connection from="eRoad" to="gRoad" fromLane="0" toLane="0" via=":eastMixed_0_0" dir="t" state="M"/>
+    <connection from="fTram" to="hTram" fromLane="0" toLane="0" speed="0.10" via=":eastMixed_1_0" dir="t" state="M"/>
+    <connection from="gRoad" to="eRoad" fromLane="0" toLane="0" via=":westMixed_0_0" dir="t" state="M"/>
+    <connection from="hTram" to="fTram" fromLane="0" toLane="0" speed="0.10" via=":westMixed_1_0" dir="t" state="M"/>
+
+    <connection from=":east_0" to="dTram" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":east_1" to="cRoad" fromLane="0" toLane="0" via=":east_3_0" dir="t" state="m"/>
+    <connection from=":east_3" to="cRoad" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":east_2" to="cRoad" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":eastMixed_0" to="gRoad" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":eastMixed_1" to="hTram" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":west_0" to="bTram" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":west_1" to="aRoad" fromLane="0" toLane="0" via=":west_3_0" dir="t" state="m"/>
+    <connection from=":west_3" to="aRoad" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":west_2" to="aRoad" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":westMixed_0" to="eRoad" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":westMixed_1" to="fTram" fromLane="0" toLane="0" dir="t" state="M"/>
+
+</net>
