@@ -31,6 +31,7 @@ from matplotlib.collections import LineCollection
 from packaging import version
 
 from .._plot_options import addInteractionOptions as addInteractionOptions
+from .._plot_options import addNetOptions as addNetOptions
 from .._plot_options import addPlotOptions as addPlotOptions
 mpl_version = version.parse(matplotlib.__version__)
 
@@ -69,13 +70,6 @@ def m2hm2(x, i):
     m = int((x % 3600) / 60)
     s = int(x % 60)
     return '%(h)02d:%(m)02d:%(s)02d' % {'h': h, 'm': m, 's': s}
-
-
-def addNetOptions(optParser):
-    optParser.add_option("-w", "--default-width", dest="defaultWidth",
-                         type=float, default=.1, help="Defines the default edge width")
-    optParser.add_option("--default-color", dest="defaultColor",
-                         default='k', help="Defines the default edge color")
 
 
 def applyPlotOptions(fig, ax, options):
