@@ -33,7 +33,6 @@
 #include <microsim/MSLink.h>
 #include <microsim/MSStoppingPlace.h>
 #include <microsim/MSVehicle.h>
-#include <microsim/output/MSE3Collector.h>
 #include <microsim/transportables/MSTransportable.h>
 #include <microsim/transportables/MSTransportableControl.h>
 #include <microsim/transportables/MSPerson.h>
@@ -724,6 +723,7 @@ Helper::cleanup() {
     InductionLoop::cleanup();
     Junction::cleanup();
     LaneArea::cleanup();
+    MultiEntryExit::cleanup();
     POI::cleanup();
     Polygon::cleanup();
     Helper::clearStateChanges();
@@ -812,16 +812,9 @@ Helper::findObjectShape(int domain, const std::string& id, PositionVector& shape
         case libsumo::CMD_SUBSCRIBE_LANEAREA_CONTEXT:
             LaneArea::storeShape(id, shape);
             break;
-        case libsumo::CMD_SUBSCRIBE_MULTIENTRYEXIT_CONTEXT: {
-            MSE3Collector* const det = MultiEntryExit::getDetector(id);
-            for (const MSCrossSection& cs : det->getEntries()) {
-                shape.push_back(cs.myLane->getShape().positionAtOffset(cs.myPosition));
-            }
-            for (const MSCrossSection& cs : det->getExits()) {
-                shape.push_back(cs.myLane->getShape().positionAtOffset(cs.myPosition));
-            }
+        case libsumo::CMD_SUBSCRIBE_MULTIENTRYEXIT_CONTEXT:
+            MultiEntryExit::storeShape(id, shape);
             break;
-        }
         case libsumo::CMD_SUBSCRIBE_PARKINGAREA_CONTEXT: {
             MSStoppingPlace* const stop = getStoppingPlace(id, SUMO_TAG_PARKING_AREA);
             shape.push_back(stop->getLane().getShape().positionAtOffset(stop->getBeginLanePosition()));
@@ -892,6 +885,9 @@ Helper::collectObjectsInRange(int domain, const PositionVector& shape, double ra
             break;
         case libsumo::CMD_GET_LANEAREA_VARIABLE:
             LaneArea::getTree()->Search(cmin, cmax, Named::StoringVisitor(into));
+            break;
+        case libsumo::CMD_GET_MULTIENTRYEXIT_VARIABLE:
+            MultiEntryExit::getTree()->Search(cmin, cmax, Named::StoringVisitor(into));
             break;
         case libsumo::CMD_GET_PARKINGAREA_VARIABLE: {
             for (const auto& stop : MSNet::getInstance()->getStoppingPlaces(SUMO_TAG_PARKING_AREA)) {
