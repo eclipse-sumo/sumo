@@ -27,9 +27,11 @@ endif ()
 # Version handling
 # ---------------------------------------------------------------------------
 # WiX requires a numeric version. Use the source tree's Python version helper
-# for Git versions, and the configured release version when it is unavailable.
+# for development builds. A configured release version takes precedence.
 set(SUMO_CPACK_VERSION "")
-if (Python_EXECUTABLE)
+if (PACKAGE_VERSION MATCHES "^[0-9]+\\.[0-9]+\\.[0-9]+$")
+    set(SUMO_CPACK_VERSION "${PACKAGE_VERSION}")
+elseif (Python_EXECUTABLE)
     execute_process(
         COMMAND "${CMAKE_COMMAND}" -E env "PYTHONPATH=${CMAKE_SOURCE_DIR}/tools"
                 "${Python_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/build_config/version.py" --pep440 -
