@@ -1,2 +1,16 @@
 # two trains approach the same stop from different tracks
 basic
+
+# Match station identifiers while preserving the physical platform and signal.
+observed_order
+shared_delay
+switch_arrival_order
+different_station
+two_stops_one_approach
+
+# Track only guarded approaches and count passing trains on the station clock.
+unsignalled_intermediary
+departure_after_signal
+continuation_after_stop
+signal_passage_limit
+downstream_insertion_history
