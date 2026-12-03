@@ -1,0 +1,1 @@
+$SUMO_HOME/tests/sumo/tls/actuated/param_vTypes/detector.sumo.meso tools/build_config/schemaCheck.py
