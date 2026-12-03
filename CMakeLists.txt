@@ -53,6 +53,12 @@ cmake_minimum_required(VERSION 3.8...3.31 FATAL_ERROR)
 project("${PROJECT_NAME}" CXX C)
 set(PACKAGE_VERSION "git")
 
+# An optimized MSVC build with symbols needs release-compatible imported libraries.
+# Keep configuration-independent imports such as Python::Module available.
+if (MSVC AND NOT DEFINED CMAKE_MAP_IMPORTED_CONFIG_RELWITHDEBINFO)
+    set(CMAKE_MAP_IMPORTED_CONFIG_RELWITHDEBINFO "RelWithDebInfo;Release;MinSizeRel;NOCONFIG;")
+endif ()
+
 # The command and parameters for rm / remove_directory change in cmake
 if (CMAKE_VERSION VERSION_GREATER 3.17.0)
     set(remove_command "rm" "-rf")
