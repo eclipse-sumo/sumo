@@ -94,6 +94,7 @@ void single(const OptionsCont& oc, const std::string& of, const std::string& cla
         if (oc.isDefault("emission-class")) {
             c = vTypeIt->second->emissionClass;
         }
+        vTypeIt->second->applyLegacyMass();
         energyParams = std::unique_ptr<EnergyParams>(new EnergyParams(vTypeIt->second));
     } else {
         energyParams = std::unique_ptr<EnergyParams>(new EnergyParams());

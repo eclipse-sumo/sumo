@@ -210,6 +210,9 @@ public:
         return (parametersSet & what) != 0;
     }
 
+    /// @brief Resolves the deprecated vehicleMass parameter before constructing a vehicle type.
+    void applyLegacyMass();
+
     /** @brief Writes the vtype
      *
      * @param[in, out] dev The device to write into
