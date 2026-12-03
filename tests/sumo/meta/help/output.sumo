@@ -562,6 +562,9 @@ Persons Options:
                                         crossings and walkingareas
   --pedestrian.striping.reserve-oncoming.max FLOAT  Maximum width in m to
                                         reserve for oncoming pedestrians
+  --pedestrian.striping.bidi-keep-side  Prefer the driving side when walking on
+                                        clear bidirectional lanes shared with
+                                        vehicles
   --pedestrian.striping.legacy-departposlat  Interpret departPosLat for walks
                                         in legacy style
   --pedestrian.striping.walkingarea-detail INT  Generate INT intermediate

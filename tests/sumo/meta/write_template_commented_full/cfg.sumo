@@ -765,6 +765,9 @@
         <!-- Maximum width in m to reserve for oncoming pedestrians -->
         <pedestrian.striping.reserve-oncoming.max value="1.28" type="FLOAT"/>
 
+        <!-- Prefer the driving side when walking on clear bidirectional lanes shared with vehicles -->
+        <pedestrian.striping.bidi-keep-side value="true" type="BOOL"/>
+
         <!-- Interpret departPosLat for walks in legacy style -->
         <pedestrian.striping.legacy-departposlat value="false" type="BOOL"/>
 
