@@ -152,6 +152,10 @@ if (SWIG_FOUND)
             if (NOT ISOLATED_BUILD)
                 add_custom_command(TARGET libtraci POST_BUILD COMMAND ${CMAKE_COMMAND} -E
                                    $<IF:$<CONFIG:Release>,copy_directory,echo> ${CMAKE_SWIG_OUTDIR} ${CMAKE_SOURCE_DIR}/tools/libtraci)
+                set_property(TARGET libtraci APPEND PROPERTY ADDITIONAL_CLEAN_FILES
+                    "$<$<CONFIG:Release>:${CMAKE_SOURCE_DIR}/tools/libtraci/__init__.py>"
+                    "$<$<CONFIG:Release>:${CMAKE_SOURCE_DIR}/tools/libtraci/libtraci.py>"
+                    "$<$<CONFIG:Release>:${CMAKE_SOURCE_DIR}/tools/libtraci/$<TARGET_FILE_NAME:libtraci>>")
             endif()
         endif()
     endif(ENABLE_PYTHON_BINDINGS)
