@@ -1269,6 +1269,35 @@ MSLaneChanger::getBestLanesOpposite(MSVehicle* vehicle, const MSLane* stopLane, 
 }
 
 
+// The oncoming follower search skips turnarounds on the opposite lane.
+// Consider approaching vehicles that are already registered for that movement.
+static bool
+hasConflictingTurnaround(const MSVehicle* vehicle, const MSLane* opposite,
+                           double timeToOvertake, double spaceToOvertake) {
+    const double distanceToEntrance = opposite->getOppositePos(vehicle->getPositionOnLane());
+    const double minGap = vehicle->getVehicleType().getMinGap();
+    const SUMOTime now = MSNet::getInstance()->getCurrentTimeStep();
+    for (const MSLane::IncomingLaneInfo& incoming : opposite->getIncomingLanes()) {
+        const MSLink* link = incoming.viaLink;
+        if (!link->isTurnaround()) {
+            continue;
+        }
+        for (const auto& item : link->getApproaching()) {
+            const SUMOVehicle* foe = item.first;
+            const MSLink::ApproachingVehicleInformation& approach = item.second;
+            if (foe == vehicle || foe->getLane() == opposite || !approach.willPass) {
+                continue;
+            }
+            const double timeAfterEntry = timeToOvertake - STEPS2TIME(MAX2(SUMOTime(0), approach.arrivalTime - now));
+            if (timeAfterEntry >= 0
+                    && spaceToOvertake + timeAfterEntry * opposite->getVehicleMaxSpeed(foe) + minGap >= distanceToEntrance) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 bool
 MSLaneChanger::changeOpposite(MSVehicle* vehicle, std::pair<MSVehicle*, double> leader, MSVehicle* lastStopped) {
     // Evaluate lane-changing between opposite direction lanes
@@ -1657,6 +1686,11 @@ MSLaneChanger::changeOpposite(MSVehicle* vehicle, std::pair<MSVehicle*, double> 
             std::cout << "   cannot changeOpposite due to insufficient space (seen=" << usableDist << " spaceToOvertake=" << spaceToOvertake << ")\n";
         }
 #endif
+        return false;
+    }
+    if (!isOpposite && !oppositeChangeByTraci
+            && vehicle->getLaneChangeModel().getShadowLane() != opposite
+            && hasConflictingTurnaround(vehicle, opposite, timeToOvertake, spaceToOvertake)) {
         return false;
     }
     if (!isOpposite && MSNet::getInstance()->hasElevation() && !overtaken.first->isStopped()) {
