@@ -72,7 +72,8 @@ movement, then the following value is generated additionally:
 | occupancy | s    | The time the vehicle was on the detector. |
 
 If the vehicle leaves the detector because it arrived, changed lanes or
-teleported a leave event without occupancy is generated.
+teleported a leave event without occupancy is generated. The detector uses this leave time when
+computing the next gap.
 
 !!! note
     The timing values are of sub-step resolution, computed by interpolating from the last two simulation steps. This interpolation takes into account **--step-method**.
@@ -96,5 +97,5 @@ teleported a leave event without occupancy is generated.
   data](../../TraCI/Induction_Loop_Value_Retrieval.md#response_to_last_steps_vehicle_data_0x17)"
   variable.
 
-  !!! caution
-      As the order of simulating lanes is not deterministic, it may happen that within a simulation step a vehicle enters a detector before the one which is already on the detector is moved. The leave/entry times are correctly computed - the leaving vehicle will have a lower time than the entering - but the order of reports is wrong. Also, it may happen that the "gap"/"occupancy" values are wrong.
+  Within each simulation step, events from each detector are written in
+  time order. Detectors sharing an output file write their events separately.
