@@ -1,0 +1,8 @@
+<edges>
+    <edge id="a" from="start" to="merge" numLanes="2" speed="20" allow="passenger truck"/>
+    <edge id="b" from="merge" to="split" numLanes="2" speed="20" allow="passenger truck">
+        <lane index="0" changeLeft="truck"/>
+    </edge>
+    <edge id="c" from="split" to="continue" speed="20" allow="passenger truck"/>
+    <edge id="d" from="split" to="exit" speed="20" allow="passenger truck"/>
+</edges>

@@ -160,3 +160,6 @@ ticket15603
 
 # closing and re-opening a lane should also affect vehicles on the same edge
 ticket16721
+
+# mesoscopic lane queues must respect directional lane-change permissions
+ticket16985
