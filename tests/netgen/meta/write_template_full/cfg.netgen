@@ -79,6 +79,7 @@
         <prefix.edge value="" type="STR" help="Defines a prefix for edge IDs"/>
         <amitran-output value="" type="FILE" help="The generated net will be written to FILE using Amitran format"/>
         <matsim-output value="" type="FILE" help="The generated net will be written to FILE using MATSim format"/>
+        <matsim-output.geometry value="false" type="BOOL" help="Include edge geometry in MATSim version 2 output"/>
         <opendrive-output value="" type="FILE" help="The generated net will be written to FILE using OpenDRIVE format"/>
         <dlr-navteq-output value="" type="FILE" help="The generated net will be written to dlr-navteq files with the given PREFIX"/>
         <dlr-navteq.version value="6.5" type="STR" help="The dlr-navteq output format version to write"/>
