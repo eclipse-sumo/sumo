@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T14:32:08.098095+00:00 by Eclipse SUMO sumo 1.29.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <tripinfo-output value="tripinfos.xml"/>
+    </output>
+
+    <processing>
+        <ignore-route-errors value="true"/>
+        <time-to-teleport value="100"/>
+        <time-to-teleport.disconnected value="20"/>
+        <time-to-teleport.remove value="true"/>
+    </processing>
+
+    <report>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <tripinfo id="disconnected" depart="0.00" departLane="beg_0" departPos="0.00" departSpeed="29.46" departDelay="0.00" arrival="37.00" arrivalLane="beg_0" arrivalPos="500.00" arrivalSpeed="0.00" duration="37.00" routeLength="500.00" waitingTime="20.00" waitingCount="1" stopTime="0.00" timeLoss="20.00" rerouteNo="0" devices="tripinfo_disconnected" vType="DEFAULT_VEHTYPE" speedFactor="1.06" vaporized="teleport"/>
+    <tripinfo id="blocker" depart="0.00" departLane="end_0" departPos="0.00" departSpeed="0.00" departDelay="0.00" arrival="418.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="28.09" duration="418.00" routeLength="500.00" waitingTime="0.00" waitingCount="0" stopTime="400.00" timeLoss="400.00" rerouteNo="0" devices="tripinfo_blocker routing_blocker" vType="DEFAULT_VEHTYPE" speedFactor="1.01" vaporized=""/>
+    <tripinfo id="connected" depart="0.00" departLane="middle_0" departPos="0.00" departSpeed="13.04" departDelay="0.00" arrival="421.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="26.08" duration="421.00" routeLength="1500.00" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="324.46" rerouteNo="0" devices="tripinfo_connected" vType="DEFAULT_VEHTYPE" speedFactor="0.94" vaporized=""/>
+</tripinfos>
