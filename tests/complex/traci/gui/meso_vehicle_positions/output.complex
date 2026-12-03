@@ -1,0 +1,4 @@
+Non-interpolated simulation positions use the segment start: True
+Interpolated simulation positions are separated: True
+Both vehicles appear in the screenshot: True
+Vehicle drawing is independent of the output option: True
