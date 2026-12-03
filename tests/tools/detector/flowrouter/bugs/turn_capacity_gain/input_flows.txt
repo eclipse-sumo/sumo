@@ -1,0 +1,5 @@
+Detector;Time;qPKW
+A;0;1
+B;0;1
+C;0;3
+D;0;1
