@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<battery-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/battery_file.xsd"><timestep time="00:00:00.50">
+        <vehicle id="veh0" energyConsumed="8.15" totalEnergyConsumed="8.15" totalEnergyRegenerated="0.00" actualBatteryCapacity="12991.85" maximumBatteryCapacity="35000.00" chargingStationId="NULL" energyCharged="0.00" energyChargedInTransit="0.00" energyChargedStopped="0.00" speed="14.39" acceleration="1.00" x="-980.71" y="995.05" lane="D2_0" posOnLane="19.30" timeStopped="0"/>
+    </timestep>
+    </battery-export>
