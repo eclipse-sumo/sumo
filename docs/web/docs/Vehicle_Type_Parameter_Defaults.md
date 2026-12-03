@@ -12,17 +12,13 @@ vehicle types).
     The correct setting may be dependent on the car-following model in use. This is especially true for `accel` and `decel` which
     usually do *not* denote the maximum values achievable by the vehicle but rather the convenient values. If you use a different model than Krauss you should probably revisit the values.
 
-Please note that `personCapacity` and `mass` do usually not include a driver in the tables below.
-(So a bicycle has a capacity of 1 and this does not mean the children's seat but the driver; and a mass of 10kg
-obviously does not include the driver.) The only exception here is the default passenger car which has
-a capacity of 4 while the average car out there has probably rather 5 places. But using all 5 places is
-probably rather exceptional so the historic default has been kept and it is maybe the better value for taxi scenarios as well.
-Please also note that the mass in the handbook
-of a private car usually *includes* the average driver's weight.
+### Passenger capacity
 
-Whether the exclusion is correct or not also depends on the way you set up the simulation. If persons are
-modeled explicitly it is right, if not, you probably do not care about personCapacity and variable mass anyway,
-but if you do please revisit your vType settings.
+`personCapacity` is the maximum number of people a vehicle can carry. Seated and standing passengers count toward the same limit. An explicit driver occupies one place when they board or when you count them in `personNumber`. The default passenger car has four places for passengers when the driver is implicit.
+
+The default `mass` values generally describe empty vehicles. Manufacturer specifications may include the driver, as in the EU definition of mass in running order. When the driver boards as a simulated person, SUMO adds the driver's mass to its energy calculations. Subtract any driver allowance from the manufacturer value before using it as `mass` in that case. [EU definition of mass in running order](https://eur-lex.europa.eu/eli/reg_impl/2021/535/2024-04-11/eng/pdf#page=131)
+
+Set `length`, `mass`, and `personCapacity` for the whole train when one SUMO vehicle represents it. Use the combined empty mass of the locomotive and carriages in kilograms. The `rail` and `rail_electric` defaults use locomotive mass.
 
 ### On default emission classes
 Note that with the transition to [HBEFA4](Models/Emissions/HBEFA4-based.md) there are no more aggregated emission classes like `HDV` available.
