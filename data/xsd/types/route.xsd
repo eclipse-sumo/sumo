@@ -1007,6 +1007,7 @@
                     <xsd:attribute name="intended" type="xsd:string" use="optional"/>
                     <xsd:attribute name="depart" type="timeType" use="optional"/>
                     <xsd:attribute name="routeLength" type="floatType"/>
+                    <xsd:attribute name="modes" type="xsd:string"/>
                     <xsd:attribute name="group" type="xsd:string" use="optional"/>
                     <xsd:attribute name="vehicle" type="xsd:string" use="optional"/>
                     <xsd:attribute name="started" type="timeTypeWithErrorValue"/>

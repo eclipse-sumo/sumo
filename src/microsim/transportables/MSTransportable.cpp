@@ -21,6 +21,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <set>
+
 #include <utils/common/StringTokenizer.h>
 #include <utils/geom/GeomHelper.h>
 #include <utils/vehicle/SUMOVehicleParameter.h>
@@ -271,6 +273,37 @@ MSTransportable::tripInfoOutput(OutputDevice& os) const {
     os.writeAttr(SUMO_ATTR_WAITINGTIME, waitingTimeOK ? time2string(waitingTime) : "-1");
     os.writeAttr(SUMO_ATTR_TIMELOSS, timeLossOK ? time2string(timeLoss) : "-1");
     os.writeAttr(SUMO_ATTR_TRAVELTIME, travelTimeOK ? time2string(travelTime) : "-1");
+    if (isPerson()) {
+        double routeLength = 0;
+        bool routeLengthOK = true;
+        std::set<std::string> modes;
+        for (const MSStage* stage : *myPlan) {
+            const MSStageType type = stage->getStageType();
+            if (type == MSStageType::WALKING || type == MSStageType::ACCESS) {
+                if (stage->getDeparted() >= 0) {
+                    modes.insert("walk");
+                }
+                if (stage->getArrived() >= 0) {
+                    routeLength += stage->getDistance();
+                } else {
+                    routeLengthOK = false;
+                }
+            } else if (type == MSStageType::DRIVING) {
+                const MSStageDriving& ride = static_cast<const MSStageDriving&>(*stage);
+                if (ride.getDeparted() >= 0 && !ride.getTripInfoMode().empty()) {
+                    modes.insert(ride.getTripInfoMode());
+                }
+                const double distance = ride.hasTripInfoDistance() ? ride.getDistance() : -1.;
+                if (distance >= 0) {
+                    routeLength += distance;
+                } else {
+                    routeLengthOK = false;
+                }
+            }
+        }
+        os.writeAttr(SUMO_ATTR_ROUTELENGTH, routeLengthOK ? routeLength : -1.);
+        os.writeAttr(SUMO_ATTR_MODES, modes);
+    }
     for (MSStage* const i : *myPlan) {
         i->tripInfoOutput(os, this);
     }
