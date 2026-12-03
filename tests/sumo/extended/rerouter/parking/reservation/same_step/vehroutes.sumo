@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="second" type="v" depart="0.00" departPos="42.00" arrival="231.00">
+        <routeDistribution>
+            <route cost="28.94" savings="0.00" replacedOnEdge="E1" reason="rr_0:parkingAreaReroute" replacedAtTime="0.00" probability="0" edges="E1 E2 E3 E4"/>
+            <route cost="27.44" savings="1.50" edges="E1 E5 E6 E4"/>
+        </routeDistribution>
+        <stop parkingArea="pa_1" duration="200.00"/>
+    </vehicle>
+
+    <vehicle id="first" type="v" depart="0.00" departPos="12.00" arrival="234.00">
+        <route cost="-1.00" savings="0.00" edges="E1 E2 E3 E4"/>
+        <stop parkingArea="pa_0" duration="200.00"/>
+    </vehicle>
+
+</routes>
