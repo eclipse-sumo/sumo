@@ -294,6 +294,8 @@ private:
         double distance;
         /// @brief the bidi edge
         std::string bidi;
+        /// @brief Whether to subdivide geometry from the end of this rail edge
+        bool reverseSegments = false;
     };
 
 
