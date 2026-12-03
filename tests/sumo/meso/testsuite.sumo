@@ -17,6 +17,9 @@ jamming
 # tls_penalty should affect empty-network travel times
 tls_penalty_routing
 
+# weights.tls-penalty should give each turn at a traffic light its own routing penalty
+tls_penalty_routing_turns
+
 # minor_penalty should affect empty-network travel times
 minor_penalty_routing
 
