@@ -323,7 +323,7 @@ GNEAdditionalHandler::buildChargingStation(const CommonXMLStructure::SumoBaseObj
 bool
 GNEAdditionalHandler::buildParkingArea(const CommonXMLStructure::SumoBaseObject* /*sumoBaseObject*/, const std::string& id, const std::string& laneID,
                                        const double startPos, const double endPos, const std::string& departPos, const std::string& name,
-                                       const std::vector<std::string>& badges, const bool friendlyPosition, const int roadSideCapacity, const bool onRoad,
+                                       const std::vector<std::string>& badges, const bool friendlyPosition, const int roadSideCapacity, const int roadsideRows, const bool onRoad,
                                        const double width, const double length, const double angle, const bool lefthand, const Parameterised::Map& parameters) {
     // check conditions
     const auto element = retrieveAdditionalElement({SUMO_TAG_PARKING_AREA}, id);
@@ -343,6 +343,10 @@ GNEAdditionalHandler::buildParkingArea(const CommonXMLStructure::SumoBaseObject*
             return writeErrorInvalidPosition(SUMO_TAG_PARKING_AREA, id);
         } else if (!checkNegative(SUMO_TAG_PARKING_AREA, id, SUMO_ATTR_ROADSIDE_CAPACITY, roadSideCapacity, true)) {
             return false;
+        } else if (roadsideRows < 1) {
+            return writeError(TLF("roadsideRows must be positive for parking area '%'.", id));
+        } else if (onRoad && roadsideRows > 1) {
+            return writeError(TLF("Parking area '%' cannot have multiple roadside rows with onRoad enabled.", id));
         } else if (!checkNegative(SUMO_TAG_PARKING_AREA, id, SUMO_ATTR_WIDTH, width, true)) {
             return false;
         } else if (!checkNegative(SUMO_TAG_PARKING_AREA, id, SUMO_ATTR_LENGTH, length, true)) {
@@ -352,7 +356,7 @@ GNEAdditionalHandler::buildParkingArea(const CommonXMLStructure::SumoBaseObject*
         } else {
             // build parkingArea
             GNEAdditional* parkingArea = new GNEParkingArea(id, myNet, myFileBucket, lane, startPos, endPos, GNEAttributeCarrier::canParse<double>(departPos) ? departPos : "",
-                    name, badges, friendlyPosition, roadSideCapacity, onRoad,
+                    name, badges, friendlyPosition, roadSideCapacity, roadsideRows, onRoad,
                     (width == 0) ? SUMO_const_laneWidth : width, length, angle, lefthand, parameters);
             // insert depending of allowUndoRedo
             if (myAllowUndoRedo) {

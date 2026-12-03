@@ -1108,7 +1108,8 @@ void
 GNELane::drawChildren(const GUIVisualizationSettings& s) const {
     // draw additional children
     for (const auto& additional : getChildAdditionals()) {
-        if (!additional->getTagProperty()->isListedElement()) {
+        if (!additional->getTagProperty()->isListedElement() &&
+                (additional->getTagProperty()->getTag() != SUMO_TAG_PARKING_AREA || !additional->inGrid())) {
             additional->drawGL(s);
         }
     }
