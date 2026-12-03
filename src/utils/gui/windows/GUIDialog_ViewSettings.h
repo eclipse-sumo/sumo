@@ -210,6 +210,9 @@ public:
     /// @brief Called if the Cancel-button was pressed
     long onCmdCancel(FXObject*, FXSelector, void*);
 
+    /// @brief Open the color chooser from a color well
+    long onColorWellDoubleClick(FXObject*, FXSelector, void*);
+
     /// @brief Called if something (color, width, etc.) has been changed
     long onCmdColorChange(FXObject*, FXSelector, void*);
 
