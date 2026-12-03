@@ -52,14 +52,13 @@ string2time(const std::string& r) {
         }
         return TIME2STEPS(time);
     } else {
-        // try to parse dd:hh:mm:ss.s
-        std::vector<std::string> hrt = StringTokenizer(r, ":").getVector();
+        // The leading field includes the sign. Apply it to the remaining fields as well.
+        const int sign = r[r.find_first_not_of(" \t\n\r\f\v")] == '-' ? -1 : 1;
+        const std::vector<std::string> hrt = StringTokenizer(r, ":").getVector();
         if (hrt.size() == 3) {
-            //std::cout << "parsed '" << r << "' as " << (3600 * string2time(hrt[0]) + 60 * string2time(hrt[1]) + string2time(hrt[2])) << "\n";
-            return 3600 * string2time(hrt[0]) + 60 * string2time(hrt[1]) + string2time(hrt[2]);
+            return 3600 * string2time(hrt[0]) + sign * (60 * string2time(hrt[1]) + string2time(hrt[2]));
         } else if (hrt.size() == 4) {
-            //std::cout << "parsed '" << r << "' as " << (24 * 3600 * string2time(hrt[0]) + 3600 * string2time(hrt[1]) + 60 * string2time(hrt[2]) + string2time(hrt[3])) << "\n";
-            return 24 * 3600 * string2time(hrt[0]) + 3600 * string2time(hrt[1]) + 60 * string2time(hrt[2]) + string2time(hrt[3]);
+            return 24 * 3600 * string2time(hrt[0]) + sign * (3600 * string2time(hrt[1]) + 60 * string2time(hrt[2]) + string2time(hrt[3]));
         }
         throw TimeFormatException("Input string '" + r + "' is not a valid time format (jj:HH:MM:SS.S).");
     }
