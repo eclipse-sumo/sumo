@@ -61,6 +61,8 @@ travelTime = edge->getLength() / edge->getSpeedLimit() * (1. + 1.*(flow / (capac
 
 ## Microscopic Outputs
 
+When a timeline redistributes trips into flows, the output uses edge, junction, or TAZ attributes according to how those endpoints were defined.
+
 One of the main usages of marouter is to compute a
 [User Assignment](Demand/Dynamic_User_Assignment.md).
 To this end it generates `<flow>` definitions with fully specified routes that

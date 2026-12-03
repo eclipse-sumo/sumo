@@ -31,6 +31,7 @@
 #include <algorithm>
 #include <set>
 #include <string>
+#include <tuple>
 #include <utils/common/SUMOTime.h>
 #include "ODCell.h"
 #include "ODDistrictCont.h"
@@ -103,7 +104,7 @@ public:
     bool add(double vehicleNumber, const std::pair<SUMOTime, SUMOTime>& beginEnd,
              const std::string& origin, const std::string& destination,
              const std::string& vehicleType,
-             const bool originIsEdge = false, const bool destinationIsEdge = false,
+             SumoXMLAttr originAttribute = SUMO_ATTR_FROM_TAZ, SumoXMLAttr destinationAttribute = SUMO_ATTR_TO_TAZ,
              bool noScaling = false);
 
     /** @brief Adds a single vehicle with departure time
@@ -117,7 +118,7 @@ public:
      * @param[in] vehicleType The vehicle type to use for the cell's flows
      * @return whether the vehicle could be added
      */
-    bool add(const SUMOVehicleParameter& veh, bool originIsEdge = false, bool destinationIsEdgeconst = false);
+    bool add(const SUMOVehicleParameter& veh, SumoXMLAttr originAttribute, SumoXMLAttr destinationAttribute);
 
     /** @brief Helper function for flow and trip output writing the depart
      *   and arrival attributes
@@ -397,21 +398,16 @@ private:
         /** @brief Comparing operator
          *
          * Compares two cells by the begin of the time they describe. The sort is stabilized
-         * (with secondary sort keys being origin and destination) to get comparable results
+         * (with secondary sort keys being endpoint IDs and types) to get comparable results
          * with different platforms / compilers.
          *
          * @param[in] p1 First cell to compare
          * @param[in] p2 Second cell to compare
          * @return Whether the begin time of the first cell is lower than the one of the second
          */
-        int operator()(ODCell* p1, ODCell* p2) const {
-            if (p1->begin == p2->begin) {
-                if (p1->origin == p2->origin) {
-                    return p1->destination < p2->destination;
-                }
-                return p1->origin < p2->origin;
-            }
-            return p1->begin < p2->begin;
+        bool operator()(const ODCell* p1, const ODCell* p2) const {
+            return std::tie(p1->begin, p1->origin, p1->destination, p1->originAttribute, p1->destinationAttribute)
+                   < std::tie(p2->begin, p2->origin, p2->destination, p2->originAttribute, p2->destinationAttribute);
         }
 
     };
