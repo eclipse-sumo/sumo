@@ -28,8 +28,8 @@
 -->
 
 <detector xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/det_e1meso_file.xsd">
-    <interval begin="0.00" end="6.00" id="loop0" sampledSeconds="11.00" density="18.00" laneDensity="9.00" occupancy="4.50" waitingTime="0.00" timeLoss="0.00" speed="15.45" speedRelative="0.56" departed="3" arrived="0" entered="0" left="0" flow="1001.18" distance="170.00"/>
-    <interval begin="0.00" end="6.00" id="loop1" sampledSeconds="11.00" density="18.00" laneDensity="9.00" occupancy="4.50" waitingTime="0.00" timeLoss="0.00" speed="15.45" speedRelative="0.56" departed="3" arrived="0" entered="0" left="0" flow="1001.18" distance="170.00"/>
-    <interval begin="6.00" end="12.00" id="loop0" sampledSeconds="9.38" density="15.34" laneDensity="7.67" occupancy="3.83" waitingTime="0.00" timeLoss="0.00" speed="14.47" speedRelative="0.52" departed="0" arrived="0" entered="0" left="3" flow="798.82" distance="135.64"/>
-    <interval begin="6.00" end="12.00" id="loop1" sampledSeconds="9.38" density="15.34" laneDensity="7.67" occupancy="3.83" waitingTime="0.00" timeLoss="0.00" speed="14.47" speedRelative="0.52" departed="0" arrived="0" entered="0" left="3" flow="798.82" distance="135.64"/>
+    <interval begin="0.00" end="6.00" id="loop0" sampledSeconds="5.00" density="8.18" laneDensity="8.18" occupancy="4.09" waitingTime="0.00" timeLoss="0.00" speed="10.00" speedRelative="0.36" departed="1" arrived="0" entered="0" left="0" flow="294.46" distance="50.00"/>
+    <interval begin="0.00" end="6.00" id="loop1" sampledSeconds="6.00" density="9.82" laneDensity="9.82" occupancy="4.91" waitingTime="0.00" timeLoss="0.00" speed="20.00" speedRelative="0.72" departed="2" arrived="0" entered="0" left="0" flow="706.71" distance="120.00"/>
+    <interval begin="6.00" end="12.00" id="loop0" sampledSeconds="5.19" density="8.49" laneDensity="8.49" occupancy="4.24" waitingTime="0.00" timeLoss="0.00" speed="10.00" speedRelative="0.36" departed="0" arrived="0" entered="0" left="1" flow="305.54" distance="51.88"/>
+    <interval begin="6.00" end="12.00" id="loop1" sampledSeconds="4.19" density="6.85" laneDensity="6.85" occupancy="3.43" waitingTime="0.00" timeLoss="0.00" speed="20.00" speedRelative="0.72" departed="0" arrived="0" entered="0" left="2" flow="493.29" distance="83.76"/>
 </detector>
