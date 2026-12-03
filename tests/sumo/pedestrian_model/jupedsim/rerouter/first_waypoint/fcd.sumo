@@ -75,48 +75,54 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <person id="p" x="30.95" y="-12.63" angle="61.99" type="DEFAULT_PEDTYPE" speed="1.39" pos="0.00" edge="E4" slope="0.00"/>
     </timestep>
     <timestep time="70.00">
-        <person id="p" x="37.85" y="-5.02" angle="336.61" type="DEFAULT_PEDTYPE" speed="1.39" pos="0.00" edge="E2" slope="0.00"/>
+        <person id="p" x="40.59" y="-12.86" angle="164.83" type="DEFAULT_PEDTYPE" speed="1.39" pos="2.84" edge="E4" slope="0.00"/>
     </timestep>
     <timestep time="80.00">
-        <person id="p" x="32.33" y="7.73" angle="336.61" type="DEFAULT_PEDTYPE" speed="1.39" pos="0.00" edge="E2" slope="0.00"/>
+        <person id="p" x="43.23" y="-23.36" angle="337.22" type="DEFAULT_PEDTYPE" speed="1.39" pos="1.49" edge="E2" slope="0.00"/>
     </timestep>
     <timestep time="90.00">
-        <person id="p" x="26.82" y="20.48" angle="336.61" type="DEFAULT_PEDTYPE" speed="1.39" pos="0.00" edge="E2" slope="0.00"/>
+        <person id="p" x="37.85" y="-10.56" angle="337.22" type="DEFAULT_PEDTYPE" speed="1.39" pos="0.00" edge="E2" slope="0.00"/>
     </timestep>
     <timestep time="100.00">
-        <person id="p" x="21.30" y="33.22" angle="336.61" type="DEFAULT_PEDTYPE" speed="1.39" pos="0.00" edge="E2" slope="0.00"/>
+        <person id="p" x="32.47" y="2.25" angle="337.22" type="DEFAULT_PEDTYPE" speed="1.39" pos="0.00" edge="E2" slope="0.00"/>
     </timestep>
     <timestep time="110.00">
-        <person id="p" x="15.79" y="45.97" angle="336.61" type="DEFAULT_PEDTYPE" speed="1.39" pos="0.00" edge="E2" slope="0.00"/>
+        <person id="p" x="27.09" y="15.05" angle="337.22" type="DEFAULT_PEDTYPE" speed="1.39" pos="0.00" edge="E2" slope="0.00"/>
     </timestep>
     <timestep time="120.00">
-        <person id="p" x="10.28" y="58.72" angle="336.61" type="DEFAULT_PEDTYPE" speed="1.39" pos="0.00" edge="E2" slope="0.00"/>
+        <person id="p" x="21.71" y="27.86" angle="337.22" type="DEFAULT_PEDTYPE" speed="1.39" pos="0.00" edge="E2" slope="0.00"/>
     </timestep>
     <timestep time="130.00">
-        <person id="p" x="4.76" y="71.46" angle="336.61" type="DEFAULT_PEDTYPE" speed="1.39" pos="0.00" edge="E2" slope="0.00"/>
+        <person id="p" x="16.33" y="40.67" angle="337.22" type="DEFAULT_PEDTYPE" speed="1.39" pos="0.00" edge="E2" slope="0.00"/>
     </timestep>
     <timestep time="140.00">
-        <person id="p" x="-0.75" y="84.21" angle="336.61" type="DEFAULT_PEDTYPE" speed="1.39" pos="5.00" edge="E3" slope="0.00"/>
+        <person id="p" x="10.95" y="53.47" angle="337.22" type="DEFAULT_PEDTYPE" speed="1.39" pos="0.00" edge="E2" slope="0.00"/>
     </timestep>
     <timestep time="150.00">
-        <person id="p" x="-6.27" y="96.96" angle="336.61" type="DEFAULT_PEDTYPE" speed="1.39" pos="5.00" edge="E3" slope="0.00"/>
+        <person id="p" x="5.58" y="66.28" angle="337.22" type="DEFAULT_PEDTYPE" speed="1.39" pos="0.00" edge="E2" slope="0.00"/>
     </timestep>
     <timestep time="160.00">
-        <person id="p" x="-11.78" y="109.71" angle="336.61" type="DEFAULT_PEDTYPE" speed="1.39" pos="5.00" edge="E3" slope="0.00"/>
+        <person id="p" x="0.20" y="79.08" angle="337.22" type="DEFAULT_PEDTYPE" speed="1.39" pos="5.00" edge="E3" slope="0.00"/>
     </timestep>
     <timestep time="170.00">
-        <person id="p" x="-17.30" y="122.45" angle="336.61" type="DEFAULT_PEDTYPE" speed="1.39" pos="5.00" edge="E3" slope="0.00"/>
+        <person id="p" x="-5.18" y="91.89" angle="337.22" type="DEFAULT_PEDTYPE" speed="1.39" pos="5.00" edge="E3" slope="0.00"/>
     </timestep>
     <timestep time="180.00">
-        <person id="p" x="-22.81" y="135.20" angle="336.61" type="DEFAULT_PEDTYPE" speed="1.39" pos="5.00" edge="E3" slope="0.00"/>
+        <person id="p" x="-10.56" y="104.69" angle="337.22" type="DEFAULT_PEDTYPE" speed="1.39" pos="5.00" edge="E3" slope="0.00"/>
     </timestep>
     <timestep time="190.00">
-        <person id="p" x="-28.33" y="147.95" angle="336.61" type="DEFAULT_PEDTYPE" speed="1.39" pos="5.00" edge="E3" slope="0.00"/>
+        <person id="p" x="-15.94" y="117.50" angle="337.22" type="DEFAULT_PEDTYPE" speed="1.39" pos="5.00" edge="E3" slope="0.00"/>
     </timestep>
     <timestep time="200.00">
-        <person id="p" x="-33.84" y="160.69" angle="336.61" type="DEFAULT_PEDTYPE" speed="1.39" pos="5.00" edge="E3" slope="0.00"/>
+        <person id="p" x="-21.32" y="130.30" angle="337.22" type="DEFAULT_PEDTYPE" speed="1.39" pos="5.00" edge="E3" slope="0.00"/>
     </timestep>
     <timestep time="210.00">
-        <person id="p" x="-39.35" y="173.44" angle="336.61" type="DEFAULT_PEDTYPE" speed="1.39" pos="5.00" edge="E3" slope="0.00"/>
+        <person id="p" x="-26.69" y="143.11" angle="337.22" type="DEFAULT_PEDTYPE" speed="1.39" pos="5.00" edge="E3" slope="0.00"/>
+    </timestep>
+    <timestep time="220.00">
+        <person id="p" x="-32.07" y="155.91" angle="337.22" type="DEFAULT_PEDTYPE" speed="1.39" pos="5.00" edge="E3" slope="0.00"/>
+    </timestep>
+    <timestep time="230.00">
+        <person id="p" x="-37.45" y="168.72" angle="337.22" type="DEFAULT_PEDTYPE" speed="1.39" pos="5.00" edge="E3" slope="0.00"/>
     </timestep>
 </fcd-export>
