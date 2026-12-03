@@ -1,6 +1,9 @@
 # Testing configuration files
 cfgs
 
+# Testing simulation stop output
+stopinfo_output
+
 # Testing netconvert input files
 netconvert
 
