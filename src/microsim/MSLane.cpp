@@ -3876,6 +3876,34 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
     }
 #endif
     MSCriticalFollowerDistanceInfo result(myWidth, allSublanes ? nullptr : ego, allSublanes ? 0 : egoLatDist, getOppositeLeaders);
+    const MSLane* oldConnector = nullptr;
+    const MSLane* newConnector = nullptr;
+    if (MSGlobals::gComputeLC && !MSGlobals::gSublane && MSGlobals::gLaneChangeDuration <= DELTA_T
+            && backOffset < 0 && isNormal() && ego->getLane() != this
+            && &ego->getLane()->getEdge() == &getEdge() && !ego->getLaneChangeModel().isOpposite()
+            && !ego->getFurtherLanes().empty() && ego->getFurtherLanes().front()->isInternal()) {
+        oldConnector = ego->getFurtherLanes().front();
+        newConnector = getLogicalPredecessorLane(oldConnector->getEdge());
+    }
+    // At a merge the ego's rear follows its mapped approach. A stopped vehicle
+    // on another connector can follow only up to the first conflict with either lane.
+    const auto junctionGap = [&](const MSVehicle* follower, const MSLink* exit, double gap) {
+        if (gap < 0 && newConnector != nullptr && newConnector != oldConnector && exit != nullptr && exit->isExitLink()
+                && exit->getLane() == this && exit->getLaneBefore() != newConnector
+                && follower->isFrontOnLane(exit->getLaneBefore()) && follower->getSpeed() < SUMO_const_haltingSpeed) {
+            const MSLink* entry = exit->getCorrespondingEntryLink();
+            if (entry->havePriority() || &entry->getLaneBefore()->getEdge() == &oldConnector->getNormalPredecessorLane()->getEdge()) {
+                return gap;
+            }
+            const double from = exit->getLengthBeforeCrossing(oldConnector);
+            const double to = exit->getLengthBeforeCrossing(newConnector);
+            if (MIN2(from, to) >= 0 && MAX2(from, to) <= exit->getLaneBefore()->getLength()) {
+                const double conflictGap = MIN2(from, to) - follower->getPositionOnLane() - follower->getVehicleType().getMinGap();
+                return MAX2(gap, conflictGap);
+            }
+        }
+        return gap;
+    };
     if (MSGlobals::gLateralResolution > 0 && egoLatDist == 0) {
         // check whether ego is outside lane bounds far enough so that another vehicle might
         // be between itself and the first "actual" sublane
@@ -3980,9 +4008,12 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
                             const bool egoIsLeader = !bidiFoe && ll.vehAndGap.first->isLeader((*it).viaLink, ego, ll.vehAndGap.second);
                             // if ego is leader the returned gap still assumes that ego follows the leader
                             // if the foe vehicle follows ego we need to deduce that gap
-                            const double gap = (egoIsLeader
+                            double gap = (egoIsLeader
                                                 ? -ll.vehAndGap.second - ll.vehAndGap.first->getVehicleType().getLengthWithGap() - ego->getVehicleType().getMinGap()
                                                 : ll.vehAndGap.second + ego->getVehicleType().getLength());
+                            if (newConnector != nullptr && egoIsLeader && ll.sameTarget() && !ll.inTheWay()) {
+                                gap = junctionGap(ll.vehAndGap.first, ll.vehAndGap.first->getLane()->getLinkTo(this), gap);
+                            }
                             result.addFollower(ll.vehAndGap.first, ego, gap);
 #ifdef DEBUG_CONTEXT
                             if (DEBUG_COND2(ego)) {
@@ -4048,6 +4079,7 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
                                 agap = v->getPositionOnLane() + backOffset - v->getVehicleType().getLengthWithGap();
                             } else {
                                 agap = (*it).length - v->getPositionOnLane() + backOffset - v->getVehicleType().getMinGap();
+                                agap = junctionGap(v, (*it).viaLink, agap);
                             }
                             if (!(*it).viaLink->havePriority() && std::find(egoFurther.begin(), egoFurther.end(), &(*it).lane->getEdge()) == egoFurther.end()
                                     && ego->isOnRoad() // during insertion, this can lead to collisions because ego's further lanes are not set (see #3053)
