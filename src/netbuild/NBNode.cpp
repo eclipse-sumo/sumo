@@ -2937,6 +2937,10 @@ NBNode::guessCrossings() {
     }
 #endif
     if (numGuessed > 0 && isSimpleContinuation(true, true)) {
+        // Recompute from the uncut lane shapes, as when loading an existing crossing.
+        for (NBEdge* e : myAllEdges) {
+            e->resetLaneShapes();
+        }
         // avoid narrow node shape when there is a crossing
         computeNodeShape(-1);
         for (NBEdge* e : myAllEdges) {
