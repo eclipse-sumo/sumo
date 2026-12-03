@@ -1,0 +1,9 @@
+<nodes>
+    <node id="start" x="0" y="0" />
+    <node id="near" x="50" y="0" type="rail_signal" />
+    <node id="fork1" x="100" y="0" />
+    <node id="safe" x="240" y="0" type="rail_signal" />
+    <node id="fork2" x="350" y="0" />
+    <node id="join" x="490" y="0" />
+    <node id="end" x="750" y="0" />
+</nodes>
