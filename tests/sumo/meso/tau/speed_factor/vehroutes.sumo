@@ -62,8 +62,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route edges="a b" exitTimes="20.00 40.00"/>
     </vehicle>
 
-    <vehicle id="slow2" type="slow" depart="0.00" arrival="41.50">
-        <route edges="a b" exitTimes="21.50 41.50"/>
+    <vehicle id="slow2" type="slow" depart="0.00" arrival="42.00">
+        <route edges="a b" exitTimes="22.00 42.00"/>
     </vehicle>
 
 </routes>

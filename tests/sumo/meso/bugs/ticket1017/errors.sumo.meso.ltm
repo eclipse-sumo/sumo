@@ -1,4 +1,0 @@
-Warning: Teleporting vehicle 'flow.13'; waited too long, from edge 'beg':1, time=336.40.
-Warning: Vehicle 'flow.13' ends teleporting on edge 'end':1, time=350.80.
-Warning: Teleporting vehicle 'flow.14'; waited too long, from edge 'middle':0 to edge 'end':1, time=661.76.
-Warning: Teleporting vehicle 'flow.15'; waited too long, from edge 'middle':0 to edge 'end':1, time=964.03.
