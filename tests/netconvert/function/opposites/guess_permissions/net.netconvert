@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-03T15:44:22.225397+00:00 by Eclipse SUMO netconvert 1.29.0
+<!-- generated on 2026-12-03T15:48:09.875668+00:00 by Eclipse SUMO netconvert v1.28.0
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -9,7 +9,7 @@
     </input>
 
     <output>
-        <output-file value="net.netconvert"/>
+        <output-file value="net.net.xml"/>
     </output>
 
     <processing>
@@ -60,36 +60,44 @@
         <lane id=":westMixed_1_0" index="0" allow="tram" speed="0.10" length="0.10" shape="0.00,100.00 0.00,100.00"/>
     </edge>
 
-    <edge id="aRoad" from="west" to="east" priority="-1" spreadType="center" length="100.01" shape="-0.03,-1.60 100.00,-1.60">
-        <lane id="aRoad_0" index="0" allow="passenger truck tram" speed="13.89" length="100.01" shape="-0.03,-1.60 100.00,-1.60">
-            <neigh lane="dTram_0"/>
+    <edge id="aRoad" from="west" to="east" priority="-1" spreadType="center" shape="-0.03,-1.60 100.00,-1.60">
+        <lane id="aRoad_0" index="0" allow="passenger truck tram" speed="13.89" length="100.03" shape="-0.03,-1.60 100.00,-1.60">
+            <neigh lane="cRoad_0"/>
         </lane>
     </edge>
     <edge id="bTram" from="west" to="east" priority="-1" spreadType="center" bidi="dTram">
-        <lane id="bTram_0" index="0" allow="tram" speed="13.89" length="100.01" shape="0.00,0.00 100.00,0.00"/>
+        <lane id="bTram_0" index="0" allow="tram" speed="13.89" length="100.00" shape="0.00,0.00 100.00,0.00">
+            <neigh lane="dTram_0"/>
+        </lane>
     </edge>
     <edge id="cRoad" from="east" to="west" priority="-1" spreadType="center" shape="100.00,1.60 -0.03,1.60">
-        <lane id="cRoad_0" index="0" allow="passenger truck tram" speed="13.89" length="100.03" shape="100.00,1.60 -0.03,1.60"/>
-    </edge>
-    <edge id="dTram" from="east" to="west" priority="-1" spreadType="center" length="100.01" bidi="bTram">
-        <lane id="dTram_0" index="0" allow="tram" speed="13.89" length="100.01" shape="100.00,0.00 0.00,0.00">
+        <lane id="cRoad_0" index="0" allow="passenger truck tram" speed="13.89" length="100.03" shape="100.00,1.60 -0.03,1.60">
             <neigh lane="aRoad_0"/>
         </lane>
     </edge>
-    <edge id="eRoad" from="westMixed" to="eastMixed" priority="-1" spreadType="center" length="100.01" shape="-0.03,98.40 100.00,98.40">
-        <lane id="eRoad_0" index="0" allow="passenger truck" speed="13.89" length="100.01" shape="-0.03,98.40 100.00,98.40">
-            <neigh lane="hTram_0"/>
+    <edge id="dTram" from="east" to="west" priority="-1" spreadType="center" bidi="bTram">
+        <lane id="dTram_0" index="0" allow="tram" speed="13.89" length="100.00" shape="100.00,0.00 0.00,0.00">
+            <neigh lane="bTram_0"/>
+        </lane>
+    </edge>
+    <edge id="eRoad" from="westMixed" to="eastMixed" priority="-1" spreadType="center" shape="-0.03,98.40 100.00,98.40">
+        <lane id="eRoad_0" index="0" allow="passenger truck" speed="13.89" length="100.03" shape="-0.03,98.40 100.00,98.40">
+            <neigh lane="gRoad_0"/>
         </lane>
     </edge>
     <edge id="fTram" from="westMixed" to="eastMixed" priority="-1" spreadType="center" bidi="hTram">
-        <lane id="fTram_0" index="0" allow="tram rail_urban" speed="13.89" length="100.01" shape="0.00,100.00 100.00,100.00"/>
+        <lane id="fTram_0" index="0" allow="tram rail_urban" speed="13.89" length="100.00" shape="0.00,100.00 100.00,100.00">
+            <neigh lane="hTram_0"/>
+        </lane>
     </edge>
     <edge id="gRoad" from="eastMixed" to="westMixed" priority="-1" spreadType="center" shape="100.00,101.60 -0.03,101.60">
-        <lane id="gRoad_0" index="0" allow="passenger bus" speed="13.89" length="100.03" shape="100.00,101.60 -0.03,101.60"/>
-    </edge>
-    <edge id="hTram" from="eastMixed" to="westMixed" priority="-1" spreadType="center" length="100.01" bidi="fTram">
-        <lane id="hTram_0" index="0" allow="tram rail" speed="13.89" length="100.01" shape="100.00,100.00 0.00,100.00">
+        <lane id="gRoad_0" index="0" allow="passenger bus" speed="13.89" length="100.03" shape="100.00,101.60 -0.03,101.60">
             <neigh lane="eRoad_0"/>
+        </lane>
+    </edge>
+    <edge id="hTram" from="eastMixed" to="westMixed" priority="-1" spreadType="center" bidi="fTram">
+        <lane id="hTram_0" index="0" allow="tram rail" speed="13.89" length="100.00" shape="100.00,100.00 0.00,100.00">
+            <neigh lane="fTram_0"/>
         </lane>
     </edge>
 

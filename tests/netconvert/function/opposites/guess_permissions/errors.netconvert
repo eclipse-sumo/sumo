@@ -2,7 +2,3 @@ Warning: Ambiguity in turnarounds computation at junction 'east'.
 Warning: Ambiguity in turnarounds computation at junction 'eastMixed'.
 Warning: Ambiguity in turnarounds computation at junction 'west'.
 Warning: Ambiguity in turnarounds computation at junction 'westMixed'.
-Warning: Adapting inconsistent opposite lanes for edges 'aRoad', 'dTram' and 'bTram'.
-Warning: Averaging edge lengths for lane 'dTram_0' (length 100.01) and edge 'aRoad' (length 100.02).
-Warning: Adapting inconsistent opposite lanes for edges 'eRoad', 'hTram' and 'fTram'.
-Warning: Averaging edge lengths for lane 'hTram_0' (length 100.01) and edge 'eRoad' (length 100.02).
