@@ -75,6 +75,7 @@
             <xsd:element name="weights.turnaround-penalty" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="weights.reversal-penalty" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="max-edges-factor" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="max-route-length" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="turn-defaults" type="strArrayOptionType" minOccurs="0"/>
             <xsd:element name="sink-edges" type="strArrayOptionType" minOccurs="0"/>
             <xsd:element name="accept-all-destinations" type="boolOptionType" minOccurs="0"/>

@@ -31,12 +31,13 @@
 // method definitions
 // ===========================================================================
 ROJTRRouter::ROJTRRouter(bool unbuildIsWarningOnly, bool acceptAllDestinations,
-                         int maxEdges, bool ignoreClasses,
+                         int maxEdges, double maxRouteLength, bool ignoreClasses,
                          bool allowLoops,
                          bool discountSources) :
     SUMOAbstractRouter<ROEdge, ROVehicle>("JTRRouter", unbuildIsWarningOnly, &ROEdge::getTravelTimeStatic, nullptr, false, false),
     myUnbuildIsWarningOnly(unbuildIsWarningOnly),
     myAcceptAllDestination(acceptAllDestinations), myMaxEdges(maxEdges),
+    myMaxRouteLength(maxRouteLength),
     myIgnoreClasses(ignoreClasses),
     myAllowLoops(allowLoops),
     myDiscountSources(discountSources)
@@ -55,13 +56,20 @@ ROJTRRouter::compute(const ROEdge* from, const ROEdge* to,
         return true;
     }
     double timeS = STEPS2TIME(time);
+    double routeLength = 0;
     std::set<const ROEdge*> avoidEdges;
-    // route until a sinks has been found
+    // Route until a sink or the length limit has been reached.
     while (current != nullptr && current != to &&
             (!current->isSink() || current == from || current->getSourceFlow() > 0) &&
             (int)into.size() < myMaxEdges) {
         into.push_back(current);
         const_cast<ROJTREdge*>(current)->changeSourceFlow(-1);
+        if (myMaxRouteLength > 0) {
+            routeLength += current->getLength();
+            if (routeLength >= myMaxRouteLength) {
+                return true;
+            }
+        }
         if (!myAllowLoops) {
             avoidEdges.insert(current);
         }
