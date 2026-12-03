@@ -1,0 +1,7 @@
+<routes>
+    <vType id="car" vClass="passenger" speedDev="0" sigma="0" lcPushy="1" latAlignment="-1.5" lcStrategic="0" lcSpeedGain="0" lcKeepRight="0"/>
+    <vType id="moped" vClass="moped" speedDev="0" sigma="0" lcPushy="1" latAlignment="1" lcStrategic="0" lcSpeedGain="0" lcKeepRight="0"/>
+    <route id="r0" edges="beg end"/>
+    <vehicle id="ego" type="car" route="r0" depart="0" departLane="1" departPos="110" departPosLat="-0.6" departSpeed="3.8"/>
+    <vehicle id="follower" type="moped" route="r0" depart="0" departLane="0" departPos="101" departPosLat="0.9" departSpeed="9"/>
+</routes>
