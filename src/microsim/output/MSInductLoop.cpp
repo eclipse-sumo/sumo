@@ -82,7 +82,8 @@ MSInductLoop::MSInductLoop(const std::string& id, MSLane* const lane,
     myOverrideEntryTime(-1),
     myVehicleDataCont(),
     myVehiclesOnDet(),
-    myLastIntervalEnd(-1),
+    myIntervalBegin(SIMSTEP),
+    myLastIntervalOccupancy(0.),
     mySegment(nullptr) {
     assert(length >= 0);
     assert(myPosition >= 0 && myEndPosition <= myLane->getLength());
@@ -102,14 +103,27 @@ MSInductLoop::~MSInductLoop() {
 
 void
 MSInductLoop::reset() {
+    reset(SIMSTEP, 0.);
+}
+
+
+void
+MSInductLoop::reset(SUMOTime stopTime, double occupancy) {
 #ifdef HAVE_FOX
     ScopedLocker<> lock(myNotificationMutex, myNeedLock);
 #endif
+    myLastIntervalOccupants.clear();
+    const double end = STEPS2TIME(stopTime);
+    for (const auto& occupant : myVehiclesOnDet) {
+        if (occupant.second < end) {
+            myLastIntervalOccupants.push_back(activeVehicleData(*occupant.first, occupant.second));
+        }
+    }
     myEnteredVehicleNumber = 0;
     myLastVehicleDataCont = myVehicleDataCont;
     myVehicleDataCont.clear();
-    myLastIntervalBegin = myLastIntervalEnd;
-    myLastIntervalEnd = SIMSTEP;
+    myIntervalBegin = stopTime;
+    myLastIntervalOccupancy = occupancy;
 }
 
 
@@ -464,41 +478,33 @@ MSInductLoop::getLastDetectionTime() const {
 
 double
 MSInductLoop::getIntervalOccupancy(bool lastInterval) const {
-    double occupancy = 0;
-    const double csecond = lastInterval ? STEPS2TIME(myLastIntervalEnd) : SIMTIME;
-    const double aggTime = csecond - STEPS2TIME(lastInterval ? myLastIntervalBegin : myLastIntervalEnd);
-    if (aggTime == 0) {
-        return 0;
-    }
-    for (const VehicleData& i : collectVehiclesOnDet(myLastIntervalEnd, false, false, true, lastInterval)) {
-        const double leaveTime = i.leaveTimeM == HAS_NOT_LEFT_DETECTOR ? csecond : MIN2(i.leaveTimeM, csecond);
-        const double entryTime = MAX2(i.entryTimeM, STEPS2TIME(lastInterval ? myLastIntervalBegin : myLastIntervalEnd));
-        occupancy += MIN2(leaveTime - entryTime, aggTime);
-    }
-    return occupancy / aggTime * 100.;
+#ifdef HAVE_FOX
+    ScopedLocker<> lock(myNotificationMutex, myNeedLock);
+#endif
+    return lastInterval ? myLastIntervalOccupancy : intervalOccupancy(myIntervalBegin, SIMSTEP);
 }
 
 
 double
 MSInductLoop::getIntervalMeanSpeed(bool lastInterval) const {
-    const std::vector<VehicleData>& d = collectVehiclesOnDet(myLastIntervalEnd, false, false, false, lastInterval);
-    return d.empty() ? -1. : std::accumulate(d.begin(), d.end(), 0.0, speedSum) / (double) d.size();
+    const auto data = collectIntervalVehicles(lastInterval);
+    return data.empty() ? -1. : std::accumulate(data.begin(), data.end(), 0.0, speedSum) / (double) data.size();
 }
 
 
 int
 MSInductLoop::getIntervalVehicleNumber(bool lastInterval) const {
-    return (int)collectVehiclesOnDet(myLastIntervalEnd, false, false, false, lastInterval).size();
+    return (int)collectIntervalVehicles(lastInterval).size();
 }
 
 
 std::vector<std::string>
 MSInductLoop::getIntervalVehicleIDs(bool lastInterval) const {
-    std::vector<std::string> ret;
-    for (const VehicleData& i : collectVehiclesOnDet(myLastIntervalEnd, false, false, false, lastInterval)) {
-        ret.push_back(i.idM);
+    std::vector<std::string> ids;
+    for (const VehicleData& vehicle : collectIntervalVehicles(lastInterval)) {
+        ids.push_back(vehicle.idM);
     }
-    return ret;
+    return ids;
 }
 
 
@@ -524,22 +530,40 @@ MSInductLoop::writeXMLDetectorProlog(OutputDevice& dev) const {
 }
 
 
+double
+MSInductLoop::intervalOccupancy(SUMOTime startTime, SUMOTime stopTime) const {
+    if (stopTime <= startTime) {
+        return 0.;
+    }
+    const double duration = STEPS2TIME(stopTime - startTime);
+    const double begin = STEPS2TIME(startTime);
+    const double end = STEPS2TIME(stopTime);
+    double occupiedTime = 0.;
+    // TraCI can query before the clock advances after moving the vehicles.
+    for (const VehicleData& vehicle : myVehicleDataCont) {
+        occupiedTime += MAX2(0., MIN2(end, vehicle.leaveTimeM) - MAX2(begin, vehicle.entryTimeM));
+    }
+    for (const auto& vehicle : myVehiclesOnDet) {
+        occupiedTime += MAX2(0., end - MAX2(begin, vehicle.second));
+    }
+    return occupiedTime * (100. / duration);
+}
+
+
 void
 MSInductLoop::writeXMLOutput(OutputDevice& dev, SUMOTime startTime, SUMOTime stopTime) {
+    const double occupancy = intervalOccupancy(startTime, stopTime);
     if (dev.isNull()) {
-        reset();
+        reset(stopTime, occupancy);
         return;
     }
     const double t(STEPS2TIME(stopTime - startTime));
-    double occupancy = 0.;
     double speedSum = 0.;
     double lengthSum = 0.;
     int contrib = 0;
     // to approximate the space mean speed
     double inverseSpeedSum = 0.;
     for (const VehicleData& vData : myVehicleDataCont) {
-        const double timeOnDetDuringInterval = vData.leaveTimeM - MAX2(STEPS2TIME(startTime), vData.entryTimeM);
-        occupancy += MIN2(timeOnDetDuringInterval, t);
         if (!vData.leftEarlyM) {
             speedSum += vData.speedM;
             assert(vData.speedM > 0.);
@@ -552,10 +576,6 @@ MSInductLoop::writeXMLOutput(OutputDevice& dev, SUMOTime startTime, SUMOTime sto
         contrib = myEnteredVehicleNumber;
     }
     const double flow = (double)contrib / t * 3600.;
-    for (std::map< SUMOTrafficObject*, double >::const_iterator i = myVehiclesOnDet.begin(); i != myVehiclesOnDet.end(); ++i) {
-        occupancy += STEPS2TIME(stopTime) - MAX2(STEPS2TIME(startTime), i->second);
-    }
-    occupancy *= 100. / t;
     const double meanSpeed = contrib != 0 ? speedSum / (double)contrib : -1;
     const double harmonicMeanSpeed = contrib != 0 ? (double)contrib / inverseSpeedSum : -1;
     const double meanLength = contrib != 0 ? lengthSum / (double)contrib : -1;
@@ -563,7 +583,7 @@ MSInductLoop::writeXMLOutput(OutputDevice& dev, SUMOTime startTime, SUMOTime sto
     dev.writeAttr(SUMO_ATTR_ID, StringUtils::escapeXML(getID())).writeAttr("nVehContrib", contrib);
     dev.writeAttr("flow", flow).writeAttr("occupancy", occupancy).writeAttr("speed", meanSpeed).writeAttr("harmonicMeanSpeed", harmonicMeanSpeed);
     dev.writeAttr("length", meanLength).writeAttr("nVehEntered", myEnteredVehicleNumber).closeTag();
-    reset();
+    reset(stopTime, occupancy);
 }
 
 
@@ -600,37 +620,60 @@ MSInductLoop::notifyMovePerson(MSTransportable* p, int dir, double pos) {
 
 
 std::vector<MSInductLoop::VehicleData>
-MSInductLoop::collectVehiclesOnDet(SUMOTime tMS, bool includeEarly, bool leaveTime, bool forOccupancy, bool lastInterval) const {
+MSInductLoop::collectVehiclesOnDet(SUMOTime tMS, bool includeEarly, bool leaveTime, bool forOccupancy) const {
 #ifdef HAVE_FOX
     ScopedLocker<> lock(myNotificationMutex, myNeedLock);
 #endif
     const double t = STEPS2TIME(tMS);
     std::vector<VehicleData> ret;
     for (const VehicleData& i : myVehicleDataCont) {
-        if ((includeEarly || !i.leftEarlyM) && (!lastInterval || i.entryTimeM < t)) {
-            if (i.entryTimeM >= t || (leaveTime && i.leaveTimeM >= t)) {
-                ret.push_back(i);
-            }
+        if ((includeEarly || !i.leftEarlyM) && (i.entryTimeM >= t || (leaveTime && i.leaveTimeM >= t))) {
+            ret.push_back(i);
         }
     }
     for (const VehicleData& i : myLastVehicleDataCont) {
-        if (includeEarly || !i.leftEarlyM) {
-            if ((!lastInterval && (i.entryTimeM >= t || (leaveTime && i.leaveTimeM >= t)))
-                    || (lastInterval && i.leaveTimeM <= t + STEPS2TIME(myLastIntervalEnd - myLastIntervalBegin))) { // TODO: check duration of last interval
-                ret.push_back(i);
-            }
+        if ((includeEarly || !i.leftEarlyM) && (i.entryTimeM >= t || (leaveTime && i.leaveTimeM >= t))) {
+            ret.push_back(i);
         }
     }
     for (const auto& i : myVehiclesOnDet) {
-        if ((!lastInterval && (i.second >= t || leaveTime || forOccupancy))
-                || (lastInterval && i.second < t && t - i.second < STEPS2TIME(DELTA_T))) { // no need to check leave time, they are still on the detector
-            SUMOTrafficObject* const v = i.first;
-            VehicleData d(*v, i.second, HAS_NOT_LEFT_DETECTOR, false);
-            d.speedM = v->getSpeed();
-            ret.push_back(d);
+        if (i.second >= t || leaveTime || forOccupancy) {
+            ret.push_back(activeVehicleData(*i.first, i.second));
         }
     }
     return ret;
+}
+
+
+std::vector<MSInductLoop::VehicleData>
+MSInductLoop::collectIntervalVehicles(bool lastInterval) const {
+#ifdef HAVE_FOX
+    ScopedLocker<> lock(myNotificationMutex, myNeedLock);
+#endif
+    const VehicleDataCont& ended = lastInterval ? myLastVehicleDataCont : myVehicleDataCont;
+    std::vector<VehicleData> observations;
+    observations.reserve(ended.size() + (lastInterval ? myLastIntervalOccupants.size() : myVehiclesOnDet.size()));
+    for (const VehicleData& vehicle : ended) {
+        if (!vehicle.leftEarlyM) {
+            observations.push_back(vehicle);
+        }
+    }
+    if (lastInterval) {
+        observations.insert(observations.end(), myLastIntervalOccupants.begin(), myLastIntervalOccupants.end());
+    } else {
+        for (const auto& occupant : myVehiclesOnDet) {
+            observations.push_back(activeVehicleData(*occupant.first, occupant.second));
+        }
+    }
+    return observations;
+}
+
+
+MSInductLoop::VehicleData
+MSInductLoop::activeVehicleData(const SUMOTrafficObject& vehicle, double entryTime) {
+    VehicleData data(vehicle, entryTime, HAS_NOT_LEFT_DETECTOR, false);
+    data.speedM = vehicle.getSpeed();
+    return data;
 }
 
 
@@ -646,8 +689,11 @@ MSInductLoop::clearState(SUMOTime time) {
     myLastLeaveTime = STEPS2TIME(time);
     myEnteredVehicleNumber = 0;
     myLastVehicleDataCont.clear();
+    myLastIntervalOccupants.clear();
     myVehicleDataCont.clear();
     myVehiclesOnDet.clear();
+    myIntervalBegin = time;
+    myLastIntervalOccupancy = 0.;
     myNextMesoLeaveTimes = TimeQueue();
     myLastMesoLeaveTimes = TimeQueue();
 }
