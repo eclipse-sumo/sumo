@@ -77,7 +77,15 @@ public:
 
     double getSpeedAfterMaxDecel(double v) const;
 
-    double finalizeSpeed(MSVehicle* const veh, double vPos) const;
+    double patchSpeedBeforeLC(const MSVehicle* veh, double vMin, double vMax) const override;
+
+    double getImperfection() const override {
+        return myImperfection;
+    }
+
+    void setImperfection(double imperfection) override {
+        myImperfection = imperfection;
+    }
 
     double freeSpeed(const MSVehicle* const veh, double speed, double seen, double maxSpeed,
                      const bool onInsertion, const CalcReason usage = CalcReason::CURRENT) const;
@@ -134,6 +142,8 @@ protected:
     double getCurveResistance(const MSVehicle* veh) const;
 
 private:
+
+    double myImperfection;
 
     TrainParams myTrainParams;
 
