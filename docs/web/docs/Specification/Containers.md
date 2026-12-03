@@ -77,6 +77,7 @@ are child elements of plan definitions.
 | Attribute  | Type       | Range          | Default | Remark                                  |
 | ---------- | ---------- | -------------- | ------- | --------------------------------------- |
 | edges      | list       | valid edge ids | \-      | id of the edges to tranship             |
+| route      | string     | valid route id | \-      | id of a previously defined route         |
 | from       | string     | valid edge ids | \-      | id of the start edge (optional, if it is a subsequent movement) |
 | to         | string     | valid edge ids | \-      | id of the destination edge              |
 | containerStop | string  | valid containerStop ids | \- | id of the destination container stop|
@@ -84,13 +85,7 @@ are child elements of plan definitions.
 | departPos  | float(m)   |                | 0       | initial position on the starting edge   |
 | arrivalPos | float(m)   | [0,toEdge.length] | toEdge.length  | arrival position on the destination edge|
 
-You can define either a list of "edges" to travel or a "from" and a "to"
-edge. In the former case, only the first and the last edge will be
-considered. Instead of a "to" edge a container stop can be defined.
-If there is a move entry before, the "from" edge can be left out.
-The container will move straight from the first edge to last
-edge. In the latter case, the container will from straight from the edge
-"from" to the edge "to" or the container stop "containerStop".
+Use `edges`, a named `route`, or a pair of `from` and `to` edges to define the transfer. With `edges` or `route`, the first and last edges determine the endpoints of the straight transfer. A `containerStop` can supply the destination in place of `to`. A subsequent stage can omit `from` to start at the preceding stage's destination.
 
 ## Stops
 
