@@ -36,6 +36,8 @@
 #include <microsim/MSLane.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSJunctionLogic.h>
+#include <microsim/transportables/MSPModel_NonInteracting.h>
+#include <microsim/transportables/MSTransportableControl.h>
 #include <netload/NLDetectorBuilder.h>
 #include "MSActuatedTrafficLightLogic.h"
 
@@ -73,6 +75,21 @@ const std::vector<std::string> MSActuatedTrafficLightLogic::OPERATOR_PRECEDENCE(
 // ===========================================================================
 // method definitions
 // ===========================================================================
+namespace {
+int
+getPedestrianDemand(const MSLink* link) {
+    const auto* approaching = link->getApproachingPersons();
+    int demand = approaching == nullptr ? 0 : (int)approaching->size();
+    MSNet* net = MSNet::getInstance();
+    if (net->hasPersons()) {
+        const auto* model = static_cast<const MSPModel_NonInteracting*>(net->getPersonControl().getNonInteractingModel());
+        demand += model->getSignalRequestCount(link);
+    }
+    return demand;
+}
+}
+
+
 MSActuatedTrafficLightLogic::MSActuatedTrafficLightLogic(MSTLLogicControl& tlcontrol,
         const std::string& id, const std::string& programID,
         const SUMOTime offset,
@@ -330,7 +347,8 @@ MSActuatedTrafficLightLogic::init(NLDetectorBuilder& nb) {
                     }
 
                     for (MSLink* link : getLinksAt(i)) {
-                        if (link->getLane()->isCrossing()) {
+                        const MSLane* fromLane = link->getLaneBefore();
+                        if (link->getLane()->isCrossing() || (fromLane != nullptr && fromLane->isCrossing())) {
                             while (myCrossingsForPhase.size() < myPhases.size()) {
                                 myCrossingsForPhase.push_back(std::vector<const MSLink*>());
                             }
@@ -1114,8 +1132,7 @@ MSActuatedTrafficLightLogic::getPhasePriority(int step) const {
     }
     if (myCrossingsForPhase.size() > 0) {
         for (const MSLink* crossingEntry : myCrossingsForPhase[step]) {
-            auto* aPersons = crossingEntry->getApproachingPersons();
-            if (aPersons != nullptr && aPersons->size() > 0) {
+            if (getPedestrianDemand(crossingEntry) > 0) {
                 result += DEFAULT_CROSSING_PRIORITY;
             }
         }
@@ -1461,10 +1478,7 @@ MSActuatedTrafficLightLogic::evalAtomicExpression(const std::string& expr) const
                     if (linkIndex >= 0 && linkIndex < myNumLinks) {
                         double approachingPersons = 0;
                         for (const MSLink* link : getLinksAt(linkIndex)) {
-                            auto* aPersons = link->getApproachingPersons();
-                            if (aPersons != nullptr) {
-                                approachingPersons += (double)aPersons->size();
-                            }
+                            approachingPersons += getPedestrianDemand(link);
                         }
                         return approachingPersons;
                     }
