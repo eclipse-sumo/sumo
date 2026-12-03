@@ -2,7 +2,7 @@
 set(Python_FIND_REGISTRY LAST)
 # Options
 option(CHECK_OPTIONAL_LIBS "Try to download / enable all optional libraries (use only EPL clean libraries, if set to false)" ON)
-option(MULTITHREADED_BUILD "Use all available cores for building (applies to Visual Studio only)")
+option(MULTITHREADED_BUILD "Use all available cores for building (applies to Visual Studio only)" ON)
 option(ISOLATED_BUILD "Do not pollute the source directory on building")
 option(INSTALL_DLL_RUNTIMES "Copy debug and release runtimes for MSVC" ON)
 option(PROFILING "Enable output of profiling data (applies to gcc/clang builds only)")
@@ -184,7 +184,7 @@ elseif (MSVC)
         set(CMAKE_SHARED_LINKER_FLAGS_DEBUG "${CMAKE_SHARED_LINKER_FLAGS_DEBUG} /PDBPAGESIZE:8192")
     endif ()
     if (MULTITHREADED_BUILD)
-        add_compile_options(/MP)
+        set(CMAKE_VS_GLOBALS "UseMultiToolTask=true" "EnforceProcessCountAcrossBuilds=true")
     endif ()
     # SWIG generates large obj files
     add_compile_options(/bigobj)
