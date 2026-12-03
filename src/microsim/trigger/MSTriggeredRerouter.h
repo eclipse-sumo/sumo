@@ -28,7 +28,7 @@
 #include <map>
 #include <utils/common/Command.h>
 #include <utils/common/Named.h>
-#include <utils/xml/SUMOSAXHandler.h>
+#include <utils/xml/SUMOSAXAttributes.h>
 #include <utils/distribution/RandomDistributor.h>
 #include <microsim/MSMoveReminder.h>
 #include "MSStoppingPlaceRerouter.h"
@@ -44,6 +44,7 @@ class SUMOVehicle;
 class MSBaseVehicle;
 class MSParkingArea;
 class MSRailSignal;
+class NLTriggerBuilder;
 
 
 // ===========================================================================
@@ -61,10 +62,10 @@ class MSRailSignal;
  *  the old destination or by choosing a new one from a set of existing ones.
  */
 class MSTriggeredRerouter :
-    public Named, public MSMoveReminder,
-    public SUMOSAXHandler, MSStoppingPlaceRerouter {
+    public Named, public MSMoveReminder, MSStoppingPlaceRerouter {
 
     friend class GUIEdge; // dynamic instantiation
+    friend class NLTriggerBuilder;
 
 public:
     /** @brief Constructor
@@ -304,28 +305,11 @@ public:
     static const double DEFAULT_MAXDELAY;
 
 protected:
-    /// @name inherited from GenericSAXHandler
-    //@{
+    /// @brief Parse a child of the rerouter definition
+    void parseStartElement(int element, const SUMOSAXAttributes& attrs, RerouteInterval& interval);
 
-    /** @brief Called on the opening of a tag;
-     *
-     * @param[in] element ID of the currently opened element
-     * @param[in] attrs Attributes within the currently opened element
-     * @exception ProcessError If something fails
-     * @see GenericSAXHandler::myStartElement
-     */
-    virtual void myStartElement(int element,
-                                const SUMOSAXAttributes& attrs);
-
-
-    /** @brief Called when a closing tag occurs
-     *
-     * @param[in] element ID of the currently opened element
-     * @exception ProcessError If something fails
-     * @see GenericSAXHandler::myEndElement
-     */
-    virtual void myEndElement(int element);
-    //@}
+    /// @brief Complete a parsed rerouting interval
+    virtual void parseEndElement(int element, RerouteInterval& interval);
 
     /** @brief Checks whether the detector measures objects of the given type.
     *
@@ -366,9 +350,6 @@ protected:
 
     /// @brief The vehicle types to look for (empty means all)
     std::set<std::string> myVehicleTypes;
-
-    /// used during loading
-    RerouteInterval myParsedRerouteInterval;
 
     /// whether this rerouter has loaded parkingReroute definitions
     bool myHaveParkProbs;
