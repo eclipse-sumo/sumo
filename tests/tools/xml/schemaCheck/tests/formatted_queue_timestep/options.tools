@@ -1,0 +1,1 @@
+$SUMO_HOME/tests/tools/xml/schemaCheck/tests/formatted_queue_timestep/queue.xml tools/build_config/schemaCheck.py
