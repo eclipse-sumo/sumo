@@ -83,6 +83,8 @@ def get_options(args=None):
                     help="files with candidate stops (selected by proximity)")
     ap.add_argument("--patched-stops", category="input", dest="patchedStops", type=ap.file,
                     help="file with replacement stops (based on stop ids)")
+    ap.add_argument("--deconflict-rail-stops", action="store_true", default=False, category="processing",
+                    help="Try alternate platforms when rail trips are scheduled to stop on the same track")
     ap.add_argument("--rail-priority-factor", type=float, dest="rpFactor",
                     help="Take into account edge routingType values scaled by FLOAT (routingTypes must correspond to integers in [0,4])")  # noqa
     ap.add_argument("--radius", default=150, category="input", type=float,
@@ -151,6 +153,8 @@ def get_options(args=None):
     options = ap.parse_args(args)
 
     options = gtfs2fcd.check_options(options)
+    if options.deconflict_rail_stops and options.osm_routes and not options.stops:
+        ap.error("--deconflict-rail-stops requires GTFS stop-based routing")
 
     if options.additional_output is None:
         options.additional_output = options.region + "_pt_stops.add.xml"
@@ -310,8 +314,10 @@ def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedSto
 
 
 @benchmark
-def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, radius, geoRoutes):
-    if options.poiOut is not None:
+def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, radius, geoRoutes,
+             stopAvailable=None):
+    writePOI = options.poiOut is not None and stopAvailable is None
+    if writePOI:
         colorgen = sumolib.miscutils.Colorgen(('random', 1, 1))
         outf = open(options.poiOut, 'w')
         sumolib.writeXMLHeader(outf, "$Id$", "additional", options=options)
@@ -330,7 +336,7 @@ def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, ra
         traceCache = {}
         for tid, stops in geoRoutes[mode].items():
             trace = tuple(net.convertLonLat2XY(s.lon, s.lat) for s in stops)
-            if options.poiOut is not None:
+            if writePOI:
                 for idx, pos in enumerate(trace):
                     outf.write('    <poi id="%s:%s" x="%.2f" y="%.2f" color="%s"/>\n' % (
                         tid, idx, pos[0], pos[1], colorgen()))
@@ -347,8 +353,18 @@ def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, ra
                             vias[idx] = [e for e in all_edges if e in mode_edges]
                 for idx in range(len(trace)):
                     fixed = fixedStops.get("%s.%s" % (tid, idx))
+                    if options.use_gtfs_stopids and stopAvailable is not None:
+                        fixed = fixedStops.get("gtfs_%s" % stops[idx].gtfsid, fixed)
                     if fixed:
                         vias[idx] = [sumolib._laneID2edgeID(fixed.lane)]
+                    elif stopAvailable is not None:
+                        candidates = vias.get(idx)
+                        if candidates is None:
+                            candidates = [e.getID() for e, _ in net.getNeighboringEdges(*trace[idx], radius, False)
+                                          if not e.isSpecial() and e.getID() in mode_edges]
+                        available = [eid for eid in candidates if stopAvailable(idx, eid)]
+                        if available:
+                            vias[idx] = available
                 if trace in traceCache:
                     mappedRoute, indices = traceCache[trace]
                     # use an indepedent copy in case the route gets repaired and indices updated later in map_stops
@@ -378,8 +394,11 @@ def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, ra
                             if options.detourRemoveFactor > 0 and detour > options.detourRemoveFactor:
                                 msgStart = "Removing trip"
                                 mappedRoute = ()
-                            print("%s %s (%s): detour (factor %.2f) to stop index %s, fromPos=%.2f,%.2f toPos=%.2f,%.2f (airLine=%.2f path=%.2f)" %  # noqa
-                                  (msgStart, tid, mode, detour, i, fx, fy, tx, ty, airLine, detour * airLine), file=sys.stderr)  # noqa
+                            if stopAvailable is None:
+                                message = ("%s %s (%s): detour (factor %.2f) to stop index %s, "
+                                           "fromPos=%.2f,%.2f toPos=%.2f,%.2f (airLine=%.2f path=%.2f)")
+                                print(message % (msgStart, tid, mode, detour, i, fx, fy, tx, ty, airLine,
+                                                 detour * airLine), file=sys.stderr)
 
                     traceCache[trace] = mappedRoute, indices
 
@@ -391,7 +410,7 @@ def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, ra
             print("mapped %s traces to %s routes (%s cacheHits)" % (
                 numTraces, numRoutes, cacheHits))
 
-    if options.poiOut is not None:
+    if writePOI:
         outf.write('</additional>\n')
         outf.close()
     return routes
@@ -427,11 +446,13 @@ def estimateTime(net, decel, time, edges):
 
 
 def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes):
-    MappedStop = namedtuple("MappedStop", ["id", "arrival", "until", "name", "block", "isParking"])
+    MappedStop = namedtuple("MappedStop", ["id", "arrival", "until", "name", "block", "isParking",
+                                         "sourceIndex", "edge"])
     stops = collections.defaultdict(list)
     stopDesc = collections.defaultdict(list)  # laneID -> [(typ, id, start, end, stopName, childs)]
     stopID2Lane = dict()
     rid = None
+    preview = rout is None
     for mode in sorted(geoRoutes.keys()):
         vclass = OSM2SUMO_MODES.get(mode)
         decel = SUMO_DECEL[vclass]
@@ -441,7 +462,7 @@ def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes):
         lastStop = None
         for rid, locations in geoRoutes[mode].items():
             if rid not in routes:
-                if options.warn_unmapped and rid not in seen:
+                if not preview and options.warn_unmapped and rid not in seen:
                     print("Warning! Not mapped", rid, file=sys.stderr)
                     seen.add(rid)
                 continue
@@ -464,8 +485,10 @@ def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes):
                                                       vClass=vclass)
                         if path is None or len(path) > options.fill_gaps + 2:
                             error = "no path found" if path is None else "path too long (%s)" % len(path)
-                            print("Warning! Disconnected route '%s' between '%s' and '%s', %s. Keeping longer part." %
-                                  (rid, routeFixed[-1], routeEdgeID, error), file=sys.stderr)
+                            if not preview:
+                                message = "Warning! Disconnected route '%s' between '%s' and '%s', %s. Keeping longer part."
+                                print(message %
+                                      (rid, routeFixed[-1], routeEdgeID, error), file=sys.stderr)
                             if len(routeFixed) > len(route) // 2:
                                 break
                             routeFixed = [routeEdgeID]
@@ -473,9 +496,9 @@ def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes):
                         else:
                             added = len(path) - 2
                             if len(path) > 2:
-                                print("Warning! Fixed route %s between %s and %s (added edges: %s)" % (
-                                    rid, routeFixed[-1], routeEdgeID, len(path)),
-                                    file=sys.stderr)
+                                if not preview:
+                                    print("Warning! Fixed route %s between %s and %s (added edges: %s)" % (
+                                        rid, routeFixed[-1], routeEdgeID, len(path)), file=sys.stderr)
                                 if added > 0:
                                     for j, index in enumerate(indices):
                                         if index is not None and index >= i:
@@ -532,10 +555,14 @@ def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes):
                                     if not lane.allows(vclass):
                                         for lane2 in lane.getEdge().getLanes():
                                             if lane2.allows(vclass):
-                                                print("Warning! Fixed lane of loaded stop", stopObj.id, file=sys.stderr)
+                                                if not preview:
+                                                    print("Warning! Fixed lane of loaded stop", stopObj.id,
+                                                          file=sys.stderr)
                                                 lane = lane2
                                     if not lane.allows(vclass):
-                                        print("Warning! Unable to fix lane of loaded stop", stopObj.id, file=sys.stderr)
+                                        if not preview:
+                                            print("Warning! Unable to fix lane of loaded stop", stopObj.id,
+                                                  file=sys.stderr)
                                         continue
 
                                     endPos = float(stopObj.endPos)
@@ -552,11 +579,11 @@ def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes):
                         result = gtfsutils.getBestLane(net, s.lon, s.lat, options.radius, stopLength,
                                                        options.center_stops, candidate_edges, OSM2SUMO_MODES[mode],
                                                        (route[lastIndex], lastPos))
-                        if options.warn_unmapped and result is not None and stopLookup.hasCandidates():
+                        if not preview and options.warn_unmapped and result is not None and stopLookup.hasCandidates():
                             print("Warning! Adding stop at index %s that was not loaded for %s %s." % (
                                 stopIndex, rid, s), file=sys.stderr)
                     if result is None:
-                        if options.warn_unmapped:
+                        if not preview and options.warn_unmapped:
                             print("Warning! No stop at index %s for %s %s." % (stopIndex, rid, s), file=sys.stderr)
                         continue
                     laneID, start, end = result
@@ -604,9 +631,10 @@ def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes):
                             stop = "%s#%s" % (stop.rsplit('#')[0], int(stop.rsplit('#')[-1]) + 1)
                         else:
                             stop += "#1"
-                        print("Warning: GTFS stop_id '%s' occurs on lane '%s' and '%s', assigning new id '%s'." % (
-                            oldID, stopID2Lane[oldID], laneID, stop), file=sys.stderr)
-                    if not options.skip_access:
+                        if not preview:
+                            print("Warning: GTFS stop_id '%s' occurs on lane '%s' and '%s', assigning new id '%s'." % (
+                                oldID, stopID2Lane[oldID], laneID, stop), file=sys.stderr)
+                    if not preview and not options.skip_access:
                         childs += gtfsutils.getAccess(net, s.lon, s.lat, options.access_radius, laneID)
                     if not options.overtake_right:
                         lane = net.getLane(laneID)
@@ -616,9 +644,11 @@ def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes):
                             childs.append(u'        <param key="allowOvertakeRight" value="false"/>\n')
                     stopDesc[laneID].append([typ, stop, start, end, s.name, childs, isParking])
                     stopID2Lane[stop] = laneID
-                stops[rid].append(MappedStop(stop, s.arrival, s.until, s.name, s.block, isParking))
+                stops[rid].append(MappedStop(stop, s.arrival, s.until, s.name, s.block, isParking, stopIndex, edgeID))
                 lastUntil = s.until
                 lastStop = stop
+    if preview:
+        return stops
     for laneID, stopList in stopDesc.items():
         for typ, stop, start, end, stopName, childs, isParking in stopList:
             parkingLength = ''
@@ -633,11 +663,10 @@ def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes):
     return stops
 
 
-def filter_trips(options, routes, stops, outf, begin, end, vehicles):
+def iter_departures(options, routes, stops, begin, end, vehicles):
     numDays = int(end) // 86400
     if end % 86400 != 0:
         numDays += 1
-    vehDeparts = collections.defaultdict(lambda: [])
     for mode in sorted(vehicles.keys()):
         for veh in vehicles[mode]:
             tripID, routeID, orig_depart, line, params = veh
@@ -649,18 +678,122 @@ def filter_trips(options, routes, stops, outf, begin, end, vehicles):
                         if d != 0 and tripID.endswith(".trimmed"):
                             # only add trimmed trips the first day
                             continue
-                        vehDeparts[depart].append((mode, "%s.%s" % (tripID, d), routeID, orig_depart, line, params))
+                        yield mode, tripID, d, routeID, depart, orig_depart, line, params
+
+
+def filter_trips(options, routes, stops, outf, begin, end, vehicles, routeVariants=None):
+    vehDeparts = collections.defaultdict(list)
+    for mode, tripID, day, routeID, depart, _, line, params in iter_departures(
+            options, routes, stops, begin, end, vehicles):
+        if routeVariants is not None:
+            routeID = routeVariants.get((mode, tripID, day), routeID)
+        vehDeparts[depart].append((mode, "%s.%s" % (tripID, day), routeID, line, params))
 
     vehDeparts = list(vehDeparts.items())
     if options.sort:
         vehDeparts.sort()
     for depart, vehs in vehDeparts:
-        for mode, tripID, routeID, orig_depart, line, params in vehs:
+        for mode, tripID, routeID, line, params in vehs:
             outf.write(u'    <vehicle id="%s" route="%s" type="%s" depart="%s" line="%s">\n' %
                        (tripID, routeID, mode, options.ft(depart), line))
             for k, v in params:
                 outf.write(u'        <param key="%s" value=%s/>\n' % (k, sumolib.xml.quoteattr(str(v), True)))
             outf.write(u'    </vehicle>\n')
+
+
+def deconflictRailStops(options, net, origNet, routes, vehicles, geoRoutes, tripSchedules,
+                       modePreferences, fixedStops, stopLookup):
+    railModes = {'train', 'light_rail', 'monorail', 'subway', 'tram'}
+    railRoutes = {mode: group for mode, group in geoRoutes.items() if mode in railModes}
+    if not railRoutes:
+        return {}
+
+    # Stop mapping can repair routes in place. Keep the ordinary mapping intact until writing outputs.
+    paths = {rid: (routes[rid][0][:], routes[rid][1][:])
+             for group in railRoutes.values() for rid in group if rid in routes}
+    mapped = map_stops(options, origNet, paths, None, fixedStops, stopLookup, railRoutes)
+    trips = sorted((depart, mode, tripID, day, routeID)
+                   for mode, tripID, day, routeID, depart, _, _, _ in iter_departures(
+                       options, paths, mapped, options.begin, options.end, vehicles)
+                   if mode in railModes)
+    occupancy = collections.defaultdict(list)
+    variantIDs = {}
+
+    tracks = {}
+    for graph in (net, origNet):
+        for edge in graph.getEdges():
+            eid = edge.getID()
+            bidi = edge.getBidi()
+            tracks[eid] = min(eid, bidi.getID()) if bidi is not None else tracks.get(eid, eid)
+
+    def occupancyWindow(scheduled, stopIndex):
+        arrival, departure = scheduled[stopIndex]
+        return min(arrival, departure - options.duration), departure
+
+    def reserve(trip, scheduled, stop):
+        begin, end = occupancyWindow(scheduled, stop.sourceIndex)
+        if begin < end:
+            offset = trip[2] * 86400
+            occupancy[tracks[stop.edge]].append((begin + offset, end + offset, trip))
+
+    # Reserve explicit choices first, even for trips that are processed later.
+    for _, mode, tripID, day, routeID in trips:
+        locations, scheduled = tripSchedules[tripID]
+        trip = (mode, tripID, day)
+        for stop in mapped[routeID]:
+            idx = stop.sourceIndex
+            stopID = 'gtfs_%s' % locations[idx].gtfsid if options.use_gtfs_stopids else '%s.%s' % (routeID, idx)
+            if stopID in fixedStops:
+                reserve(trip, scheduled, stop)
+
+    for _, mode, tripID, day, routeID in trips:
+        trip = (mode, tripID, day)
+        locations, scheduled = tripSchedules[tripID]
+        offset = day * 86400
+
+        def available(idx, edgeID):
+            begin, end = occupancyWindow(scheduled, idx)
+            return begin >= end or not any(other != trip and begin + offset < stopEnd and stopBegin < end + offset
+                                           for stopBegin, stopEnd, other in occupancy[tracks[edgeID]])
+
+        selected = mapped[routeID]
+        newRoute = None
+        conflicts = {s.sourceIndex for s in selected if not available(s.sourceIndex, s.edge)}
+        if conflicts:
+            candidates = {mode: {routeID: locations}}
+            retraced = traceMap(options, net, modePreferences, {}, fixedStops, stopLookup, options.radius,
+                                candidates, stopAvailable=available)
+            if routeID in retraced and all(origNet.hasEdge(e) for e in retraced[routeID][0]):
+                repaired = {routeID: (retraced[routeID][0][:], retraced[routeID][1][:])}
+                candidate = map_stops(options, origNet, repaired, None, fixedStops, stopLookup, candidates)[routeID]
+                remaining = {s.sourceIndex for s in candidate if not available(s.sourceIndex, s.edge)}
+                if (remaining < conflicts
+                        and [s.sourceIndex for s in candidate] == [s.sourceIndex for s in selected]
+                        and all(s.edge in repaired[routeID][0] for s in candidate)):
+                    newRoute = retraced[routeID]
+                    selected = candidate
+
+        template = railRoutes[mode][routeID]
+        timingChanged = options.writeArrival and any(locations[s.sourceIndex].arrival != template[s.sourceIndex].arrival
+                                                    for s in selected)
+        if newRoute is not None or timingChanged:
+            variant = '%s.%s#%s' % (tripID, day, 'platform' if newRoute is not None else 'schedule')
+            while variant in routes:
+                variant += '#'
+            edges, indices = newRoute if newRoute is not None else routes[routeID]
+            variantIDs[trip] = variant
+            routes[variant] = edges[:], indices[:]
+            geoRoutes[mode][variant] = locations
+            if not options.use_gtfs_stopids:
+                for idx in range(len(locations)):
+                    fixed = fixedStops.get('%s.%s' % (routeID, idx))
+                    if fixed:
+                        fixedStops['%s.%s' % (variant, idx)] = fixed
+
+        for stop in selected:
+            reserve(trip, scheduled, stop)
+
+    return variantIDs
 
 
 class StopLookup:
@@ -729,7 +862,8 @@ def main(options):
             print("Warning! GTFS data did not contain any trips with stops within the given bounding box area.",
                   file=sys.stderr)
             return
-        vehicles, geoRoutes = gtfs2fcd.groupRoutes(options, full_data_merged)
+        tripSchedules = {} if options.deconflict_rail_stops else None
+        vehicles, geoRoutes = gtfs2fcd.groupRoutes(options, full_data_merged, tripSchedules)
 
         if not geoRoutes:
             print("Warning! No infrastructure for the given modes %s." % options.modes, file=sys.stderr)
@@ -746,6 +880,10 @@ def main(options):
             precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode,
                              fixedStops, stopLookup, options.radius, geoRoutes)
         routes = traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, options.radius, geoRoutes)
+        routeVariants = None
+        if tripSchedules is not None:
+            routeVariants = deconflictRailStops(options, net, orignet, routes, vehicles, geoRoutes, tripSchedules,
+                                               modePreferences, fixedStops, stopLookup)
 
         if options.poly_output:
             generate_polygons(net, routes, options.poly_output)
@@ -763,7 +901,7 @@ def main(options):
                         writeRoute(options, rout, vehID, edges, stops)
                 else:
                     print("Warning! Empty route for %s." % vehID, file=sys.stderr)
-            filter_trips(options, routes, stops, rout, options.begin, options.end, vehicles)
+            filter_trips(options, routes, stops, rout, options.begin, options.end, vehicles, routeVariants)
             rout.write(u'</routes>\n')
 
 
