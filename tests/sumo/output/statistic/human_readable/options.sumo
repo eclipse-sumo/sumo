@@ -1,0 +1,3 @@
+--net-file net2.net.xml --route-files input_routes.rou.xml
+--human-readable-time --step-length 0.5 --no-step-log --duration-log.statistics --time-to-teleport -1
+--statistic-output statistic.xml --tripinfo-output tripinfos.xml
