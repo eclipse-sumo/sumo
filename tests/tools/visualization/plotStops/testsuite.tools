@@ -6,3 +6,6 @@ schedule_times
 
 # plot stopinfos 
 actual_times
+
+# Generate the tool template without Matplotlib
+save_template
