@@ -28,8 +28,8 @@
     <location netOffset="0.00,0.00" convBoundary="0.00,0.00,100.00,100.00" origBoundary="0.00,-1.60,100.00,100.00" projParameter="!"/>
 
     <edge id="road" from="A" to="B" priority="-1" spreadType="center">
-        <lane id="road_0" index="0" allow="passenger bus tram" speed="13.89" length="100.00" shape="0.00,-1.60 100.00,-1.60"/>
-        <lane id="road_1" index="1" allow="passenger bus tram" speed="13.89" length="100.00" shape="0.00,1.60 100.00,1.60" changeRight="passenger tram"/>
+        <lane id="road_0" index="0" allow="passenger bus tram" speed="13.89" length="100.00" shape="0.00,-1.60 100.00,-1.60" changeLeft="private emergency authority army vip pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle moped bicycle evehicle rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone custom1 custom2"/>
+        <lane id="road_1" index="1" allow="passenger bus tram" speed="13.89" length="100.00" shape="0.00,1.60 100.00,1.60" changeRight="passenger"/>
     </edge>
     <edge id="roadSingle" from="C" to="D" priority="-1" spreadType="center">
         <lane id="roadSingle_0" index="0" allow="passenger bus tram" speed="13.89" length="100.00" shape="0.00,98.40 100.00,98.40"/>
