@@ -1071,6 +1071,7 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::attrs[] = {
     { "color",                  SUMO_ATTR_COLOR },
     { "dir",                    SUMO_ATTR_DIR },
     { "state",                  SUMO_ATTR_STATE },
+    { "tripinfo",               SUMO_ATTR_TRIPINFO },
     { "lcState",                SUMO_ATTR_LCSTATE },
     { "lcState2",               SUMO_ATTR_LCSTATE2 },
     { "lcStateBase",            SUMO_ATTR_LCSTATE_BASE },

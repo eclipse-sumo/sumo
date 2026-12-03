@@ -1,0 +1,27 @@
+<routes>
+    <vType id="recordWalk" vClass="pedestrian">
+        <param key="person-device.tripinfo.probability" value="1"/>
+    </vType>
+    <trip id="keepVehicle" from="WC" to="CE" depart="0"/>
+    <trip id="skipVehicle" from="WC" to="CE" depart="0"/>
+    <person id="p0" depart="0">
+        <walk from="WC" to="CE"/>
+    </person>
+    <person id="p1" depart="0">
+        <walk from="WC" to="CE"/>
+    </person>
+    <person id="p2" depart="0">
+        <walk from="WC" to="CE"/>
+    </person>
+    <person id="p3" depart="0">
+        <walk from="WC" to="CE"/>
+        <param key="has.tripinfo.device" value="true"/>
+    </person>
+    <person id="p4" depart="0">
+        <walk from="WC" to="CE"/>
+        <param key="has.tripinfo.device" value="false"/>
+    </person>
+    <person id="p5" type="recordWalk" depart="0">
+        <walk from="WC" to="CE"/>
+    </person>
+</routes>

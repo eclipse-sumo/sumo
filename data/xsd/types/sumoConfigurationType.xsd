@@ -556,6 +556,9 @@
             <xsd:element name="device.tripinfo.probability" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="device.tripinfo.explicit" type="strArrayOptionType" minOccurs="0"/>
             <xsd:element name="device.tripinfo.deterministic" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="person-device.tripinfo.probability" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="person-device.tripinfo.explicit" type="strArrayOptionType" minOccurs="0"/>
+            <xsd:element name="person-device.tripinfo.deterministic" type="boolOptionType" minOccurs="0"/>
         </xsd:all>
     </xsd:complexType>
 

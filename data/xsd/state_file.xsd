@@ -180,6 +180,7 @@
         <xsd:complexContent>
             <xsd:extension base="personType">
                 <xsd:attribute name="state" type="xsd:string" use="required"/>
+                <xsd:attribute name="tripinfo" type="boolType"/>
             </xsd:extension>
         </xsd:complexContent>
     </xsd:complexType>
