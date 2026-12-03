@@ -1223,7 +1223,7 @@ NBOwnTLDef::allowFollowers(std::string state, const EdgeVector& fromEdges, const
             }
             bool followsChosen = false;
             for (int i2 = 0; i2 < (int)fromEdges.size(); ++i2) {
-                if (state[i2] == 'G' && fromEdges[i1] == toEdges[i2]) {
+                if (state[i2] == 'G' && fromEdges[i1] == getInnerEdgeContinuation(toEdges[i2])) {
                     followsChosen = true;
                     break;
                 }
@@ -1255,7 +1255,7 @@ NBOwnTLDef::allowPredecessors(std::string state, const EdgeVector& fromEdges, co
             }
             bool preceedsChosen = false;
             for (int i2 = 0; i2 < (int)fromEdges.size(); ++i2) {
-                if (state[i2] == 'G' && fromEdges[i2] == toEdges[i1]
+                if (state[i2] == 'G' && fromEdges[i2] == getInnerEdgeContinuation(toEdges[i1])
                         && fromLanes[i2] == toLanes[i1]) {
                     preceedsChosen = true;
                     break;
