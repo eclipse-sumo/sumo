@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-900.00,-1000.00" convBoundary="0.00,0.00,290.00,100.00" origBoundary="900.00,1000.00,1190.00,1100.00" projParameter="!"/>
+
+    <edge id=":M_0" function="internal">
+        <lane id=":M_0_0" index="0" speed="12.00" length="24.40" width="4.00" shape="212.00,102.00 205.44,102.62 200.00,104.00 194.56,105.38 188.00,106.00"/>
+        <lane id=":M_0_1" index="1" speed="12.00" length="24.40" width="4.00" shape="212.00,98.00 205.44,98.62 200.00,100.00 194.56,101.38 188.00,102.00"/>
+    </edge>
+    <edge id=":M_2" function="internal">
+        <lane id=":M_2_0" index="0" speed="9.34" length="19.46" width="4.00" shape="212.00,98.00 205.88,97.38 201.50,95.50 198.88,92.38 198.00,88.00"/>
+    </edge>
+    <edge id=":M_3" function="internal">
+        <lane id=":M_3_0" index="0" speed="11.29" length="29.03" width="4.00" shape="206.00,88.00 204.88,95.88 201.50,101.50 195.88,104.88 188.00,106.00"/>
+        <lane id=":M_3_1" index="1" speed="10.02" length="22.58" width="4.00" shape="202.00,88.00 201.12,94.12 198.50,98.50 194.12,101.12 188.00,102.00"/>
+    </edge>
+    <edge id=":M_5" function="internal">
+        <lane id=":M_5_0" index="0" speed="6.79" length="9.68" width="4.00" shape="188.00,94.00 190.62,93.62 192.50,92.50 193.62,90.62 194.00,88.00"/>
+        <lane id=":M_5_1" index="1" speed="8.56" length="16.13" width="4.00" shape="188.00,98.00 192.38,97.38 195.50,95.50 197.38,92.38 198.00,88.00"/>
+    </edge>
+    <edge id=":S_0" function="internal">
+        <lane id=":S_0_0" index="0" speed="11.29" length="29.03" width="4.00" shape="94.00,12.00 95.12,4.12 98.50,-1.50 104.12,-4.88 112.00,-6.00"/>
+        <lane id=":S_0_1" index="1" speed="10.02" length="22.58" width="4.00" shape="98.00,12.00 98.88,5.87 101.50,1.50 105.88,-1.13 112.00,-2.00"/>
+    </edge>
+    <edge id=":S_2" function="internal">
+        <lane id=":S_2_0" index="0" speed="6.79" length="9.68" width="4.00" shape="112.00,6.00 109.38,6.38 107.50,7.50 106.38,9.37 106.00,12.00"/>
+        <lane id=":S_2_1" index="1" speed="8.56" length="16.13" width="4.00" shape="112.00,2.00 107.62,2.62 104.50,4.50 102.62,7.62 102.00,12.00"/>
+    </edge>
+    <edge id=":S_4" function="internal">
+        <lane id=":S_4_0" index="0" speed="12.00" length="24.40" width="4.00" shape="88.00,-2.00 94.56,-2.62 100.00,-4.00 105.44,-5.38 112.00,-6.00"/>
+        <lane id=":S_4_1" index="1" speed="12.00" length="24.40" width="4.00" shape="88.00,2.00 94.56,1.38 100.00,0.00 105.44,-1.38 112.00,-2.00"/>
+    </edge>
+    <edge id=":S_6" function="internal">
+        <lane id=":S_6_0" index="0" speed="9.34" length="19.46" width="4.00" shape="88.00,2.00 94.12,2.62 98.50,4.50 101.12,7.62 102.00,12.00"/>
+    </edge>
+
+    <edge id="-loop" from="M" to="S" priority="0" length="260.00" shape="200.00,100.00 100.00,100.00 100.00,0.00">
+        <lane id="-loop_0" index="0" speed="12.00" length="260.00" width="4.00" shape="188.00,106.00 94.00,106.00 94.00,12.00">
+            <param key="origId" value="loop"/>
+        </lane>
+        <lane id="-loop_1" index="1" speed="12.00" length="260.00" width="4.00" shape="188.00,102.00 98.00,102.00 98.00,12.00">
+            <param key="origId" value="loop"/>
+        </lane>
+        <param key="NOTE" value="loop-note"/>
+    </edge>
+    <edge id="-loop[1]" from="S" to="M" priority="0" length="260.00" shape="100.00,0.00 200.00,0.00 200.00,100.00">
+        <lane id="-loop[1]_0" index="0" speed="12.00" length="260.00" width="4.00" shape="112.00,-6.00 206.00,-6.00 206.00,88.00">
+            <param key="origId" value="loop"/>
+        </lane>
+        <lane id="-loop[1]_1" index="1" speed="12.00" length="260.00" width="4.00" shape="112.00,-2.00 202.00,-2.00 202.00,88.00">
+            <param key="origId" value="loop"/>
+        </lane>
+        <param key="NOTE" value="loop-note"/>
+    </edge>
+    <edge id="entry" from="E" to="S" priority="0" spreadType="center" length="100.00">
+        <lane id="entry_0" index="0" speed="12.00" length="100.00" width="4.00" shape="0.00,-2.00 88.00,-2.00">
+            <param key="origId" value="entry"/>
+        </lane>
+        <lane id="entry_1" index="1" speed="12.00" length="100.00" width="4.00" shape="0.00,2.00 88.00,2.00">
+            <param key="origId" value="entry"/>
+        </lane>
+        <param key="NOTE" value="entry-note"/>
+    </edge>
+    <edge id="loop" from="S" to="M" priority="0" length="260.00" shape="100.00,0.00 100.00,100.00 200.00,100.00">
+        <lane id="loop_0" index="0" speed="12.00" length="260.00" width="4.00" shape="106.00,12.00 106.00,94.00 188.00,94.00">
+            <param key="origId" value="loop"/>
+        </lane>
+        <lane id="loop_1" index="1" speed="12.00" length="260.00" width="4.00" shape="102.00,12.00 102.00,98.00 188.00,98.00">
+            <param key="origId" value="loop"/>
+        </lane>
+        <param key="NOTE" value="loop-note"/>
+    </edge>
+    <edge id="loop[1]" from="M" to="S" priority="0" length="260.00" shape="200.00,100.00 200.00,0.00 100.00,0.00">
+        <lane id="loop[1]_0" index="0" speed="12.00" length="260.00" width="4.00" shape="194.00,88.00 194.00,6.00 112.00,6.00">
+            <param key="origId" value="loop"/>
+        </lane>
+        <lane id="loop[1]_1" index="1" speed="12.00" length="260.00" width="4.00" shape="198.00,88.00 198.00,2.00 112.00,2.00">
+            <param key="origId" value="loop"/>
+        </lane>
+        <param key="NOTE" value="loop-note"/>
+    </edge>
+    <edge id="spoke" from="T" to="M" priority="0" spreadType="center" length="100.00">
+        <lane id="spoke_0" index="0" speed="12.00" length="100.00" width="4.00" shape="290.00,102.00 212.00,102.00">
+            <param key="origId" value="spoke"/>
+        </lane>
+        <lane id="spoke_1" index="1" speed="12.00" length="100.00" width="4.00" shape="290.00,98.00 212.00,98.00">
+            <param key="origId" value="spoke"/>
+        </lane>
+        <param key="NOTE" value="spoke-note"/>
+    </edge>
+
+    <junction id="E" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,4.00 0.00,-4.00"/>
+    <junction id="M" type="right_before_left" x="200.00" y="100.00" incLanes="spoke_0 spoke_1 -loop[1]_0 -loop[1]_1 loop_0 loop_1" intLanes=":M_0_0 :M_0_1 :M_2_0 :M_3_0 :M_3_1 :M_5_0 :M_5_1" shape="212.00,104.00 212.00,96.00 209.78,95.11 209.00,94.00 208.44,92.44 208.11,90.44 208.00,88.00 192.00,88.00 191.56,90.22 191.00,91.00 190.22,91.56 189.22,91.89 188.00,92.00 188.00,108.00 193.16,107.70 196.93,106.96 203.07,105.04 206.84,104.30">
+        <request index="0" response="0000000" foes="0011000" cont="0"/>
+        <request index="1" response="0000000" foes="0011000" cont="0"/>
+        <request index="2" response="1100000" foes="1111000" cont="0"/>
+        <request index="3" response="0000111" foes="0000111" cont="0"/>
+        <request index="4" response="0000111" foes="0000111" cont="0"/>
+        <request index="5" response="0000000" foes="0000100" cont="0"/>
+        <request index="6" response="0000000" foes="0000100" cont="0"/>
+    </junction>
+    <junction id="S" type="right_before_left" x="100.00" y="0.00" incLanes="-loop_0 -loop_1 loop[1]_0 loop[1]_1 entry_0 entry_1" intLanes=":S_0_0 :S_0_1 :S_2_0 :S_2_1 :S_4_0 :S_4_1 :S_6_0" shape="92.00,12.00 108.00,12.00 108.44,9.78 109.00,9.00 109.78,8.44 110.78,8.11 112.00,8.00 112.00,-8.00 106.84,-7.70 103.07,-6.96 96.93,-5.04 93.16,-4.30 88.00,-4.00 88.00,4.00 90.22,4.89 91.00,6.00 91.56,7.56 91.89,9.56">
+        <request index="0" response="1110000" foes="1110000" cont="0"/>
+        <request index="1" response="1110000" foes="1110000" cont="0"/>
+        <request index="2" response="0000000" foes="1000000" cont="0"/>
+        <request index="3" response="0000000" foes="1000000" cont="0"/>
+        <request index="4" response="0000000" foes="0000011" cont="0"/>
+        <request index="5" response="0000000" foes="0000011" cont="0"/>
+        <request index="6" response="0001100" foes="0001111" cont="0"/>
+    </junction>
+    <junction id="T" type="dead_end" x="290.00" y="100.00" incLanes="" intLanes="" shape="290.00,96.00 290.00,104.00"/>
+
+    <connection from="-loop" to="-loop[1]" fromLane="0" toLane="0" via=":S_0_0" dir="l" state="="/>
+    <connection from="-loop" to="-loop[1]" fromLane="1" toLane="1" via=":S_0_1" dir="l" state="="/>
+    <connection from="-loop[1]" to="-loop" fromLane="0" toLane="0" via=":M_3_0" dir="l" state="="/>
+    <connection from="-loop[1]" to="-loop" fromLane="1" toLane="1" via=":M_3_1" dir="l" state="="/>
+    <connection from="entry" to="-loop[1]" fromLane="0" toLane="0" via=":S_4_0" dir="s" state="M"/>
+    <connection from="entry" to="-loop[1]" fromLane="1" toLane="1" via=":S_4_1" dir="s" state="M"/>
+    <connection from="entry" to="loop" fromLane="1" toLane="1" via=":S_6_0" dir="l" state="="/>
+    <connection from="loop" to="loop[1]" fromLane="0" toLane="0" via=":M_5_0" dir="r" state="M"/>
+    <connection from="loop" to="loop[1]" fromLane="1" toLane="1" via=":M_5_1" dir="r" state="M"/>
+    <connection from="loop[1]" to="loop" fromLane="0" toLane="0" via=":S_2_0" dir="r" state="M"/>
+    <connection from="loop[1]" to="loop" fromLane="1" toLane="1" via=":S_2_1" dir="r" state="M"/>
+    <connection from="spoke" to="-loop" fromLane="0" toLane="0" via=":M_0_0" dir="s" state="M"/>
+    <connection from="spoke" to="-loop" fromLane="1" toLane="1" via=":M_0_1" dir="s" state="M"/>
+    <connection from="spoke" to="loop[1]" fromLane="1" toLane="1" via=":M_2_0" dir="l" state="="/>
+
+    <connection from=":M_0" to="-loop" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":M_0" to="-loop" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":M_2" to="loop[1]" fromLane="0" toLane="1" dir="l" state="M"/>
+    <connection from=":M_3" to="-loop" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":M_3" to="-loop" fromLane="1" toLane="1" dir="l" state="M"/>
+    <connection from=":M_5" to="loop[1]" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":M_5" to="loop[1]" fromLane="1" toLane="1" dir="r" state="M"/>
+    <connection from=":S_0" to="-loop[1]" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":S_0" to="-loop[1]" fromLane="1" toLane="1" dir="l" state="M"/>
+    <connection from=":S_2" to="loop" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":S_2" to="loop" fromLane="1" toLane="1" dir="r" state="M"/>
+    <connection from=":S_4" to="-loop[1]" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":S_4" to="-loop[1]" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":S_6" to="loop" fromLane="0" toLane="1" dir="l" state="M"/>
+
+</net>
