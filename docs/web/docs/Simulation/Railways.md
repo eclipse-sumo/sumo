@@ -510,6 +510,8 @@ Parameter *moving-block* may also be updated at runtime with `traci.trafficlight
 
 ## Schedule Constraints
 Additionally, rail signals can enforce train ordering to ensure that a [scheduled order at stations](Public_Transport.md#public_transport_schedules) can be kept.
+
+When generating constraints for a station with several platforms, give its stopping places IDs with a shared station suffix. For example, `1@Central` and `2@Central` identify separate tracks at Central. The generator compares the trains at their common merging switch, taking the travel time from the switch to each platform into account. Recorded stop times take precedence over planned times. Delays measured at the station also adjust planned times at its other platforms.
 To make use of this, the following elements can be loaded from an additional file:
 
 ```xml
