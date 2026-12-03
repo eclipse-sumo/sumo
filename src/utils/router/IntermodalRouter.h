@@ -33,6 +33,7 @@
 #include "SUMOAbstractRouter.h"
 #include "DijkstraRouter.h"
 #include "AStarRouter.h"
+#include "AccessEdge.h"
 #include "IntermodalNetwork.h"
 #include "EffortCalculator.h"
 #include "CarEdge.h"
@@ -58,6 +59,7 @@ public:
 private:
     typedef void(*CreateNetCallback)(IntermodalRouter <E, L, N, V>&);
     typedef IntermodalEdge<E, L, N, V> _IntermodalEdge;
+    typedef AccessEdge<E, L, N, V> _AccessEdge;
     typedef IntermodalTrip<E, N, V> _IntermodalTrip;
     typedef SUMOAbstractRouter<_IntermodalEdge, _IntermodalTrip> _InternalRouter;
     typedef MapMatcher<E, L, N> _MapMatcher;
@@ -74,6 +76,7 @@ public:
         std::string intended; // intended public transport vehicle id
         double depart = -1.; // intended public transport departure
         std::vector<const E*> edges;
+        bool hasTaxiPickupDelay = false;
         double traveltime = 0.;
         double cost = 0.;
         double length = 0.;
@@ -134,10 +137,14 @@ public:
             double effort = 0.;
             double length = 0.;
             const _IntermodalEdge* prev = nullptr;
+            const bool isTaxi = vehicle != nullptr && vehicle->getVClass() == SVC_TAXI;
             for (const _IntermodalEdge* iEdge : intoEdges) {
                 bool addedEdge = false;
-                if (iEdge->includeInRoute(false)) {
-                    if (iEdge->getLine() == "!stop") {
+                const std::string& line = iEdge->getLine();
+                const auto* access = isTaxi && line == "!access" ? dynamic_cast<const _AccessEdge*>(iEdge) : nullptr;
+                const bool taxiPickup = access != nullptr && access->hasTaxiPickupDelay();
+                if (taxiPickup || iEdge->includeInRoute(false)) {
+                    if (line == "!stop") {
                         if (into.size() > 0) {
                             // previous stage ends at stop
                             into.back().destStop = iEdge->getID();
@@ -154,22 +161,25 @@ public:
                             into.back().destStop = iEdge->getID();
                         }
                     } else {
-                        if (iEdge->getLine() != lastLine || loopedLineTransfer(lastLineEdge, iEdge, lastLineTime, time)) {
-                            lastLine = iEdge->getLine();
+                        if (taxiPickup || line != lastLine || loopedLineTransfer(lastLineEdge, iEdge, lastLineTime, time)) {
+                            lastLine = taxiPickup ? "!car" : line;
                             lastLineEdge = iEdge;
                             lastLineTime = time;
                             if (lastLine == "!car") {
                                 into.push_back(TripItem(vehicle->getID()));
                                 into.back().vType = vehicle->getParameter().vtypeid;
+                                into.back().hasTaxiPickupDelay = taxiPickup;
                             } else if (lastLine == "!ped") {
                                 into.push_back(TripItem());
                             } else {
                                 into.push_back(TripItem(lastLine));
                                 into.back().depart = iEdge->getIntended(time, into.back().intended);
                             }
-                            into.back().departPos = iEdge->getStartPos();
                         }
-                        if (into.back().edges.empty() || into.back().edges.back() != iEdge->getEdge()) {
+                        if (!taxiPickup && (into.back().edges.empty() || into.back().edges.back() != iEdge->getEdge())) {
+                            if (into.back().edges.empty()) {
+                                into.back().departPos = iEdge->getStartPos();
+                            }
                             into.back().edges.push_back(iEdge->getEdge());
                             into.back().arrivalPos = iEdge->getEndPos();
                             addedEdge = true;
