@@ -1,0 +1,3 @@
+--net-file=$SUMO_HOME/tests/duarouter/input_net.net.xml
+--route-files=input_routes.rou.xml -o routes.rou.xml
+--route-choice-method logit --logit.beta 0 --logit.theta 55
