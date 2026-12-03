@@ -38,6 +38,10 @@ begin_after_end
 # the value for --begin is negative
 begin_negative
 
+# the human-readable value for --begin is negative
+begin_negative_clock
+begin_negative_clock_days
+
 # the value for --end is negative
 end_negative
 
