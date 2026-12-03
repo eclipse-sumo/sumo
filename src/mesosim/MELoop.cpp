@@ -139,6 +139,8 @@ MELoop::changeSegment(MEVehicle* veh, SUMOTime leaveTime, MESegment* const toSeg
         } else {
             WRITE_WARNINGF(TL("Vehicle '%' teleports beyond arrival edge '%', time=%."),
                            veh->getID(), veh->getEdge()->getID(), time2string(leaveTime));
+            // Notify arrival without sampling movement while the vehicle is off the network.
+            veh->updateDetectors(veh->getLastEntryTime(), leaveTime, true, MSMoveReminder::NOTIFICATION_TELEPORT_ARRIVED);
         }
         veh->setSegment(toSegment); // signal arrival
         MSNet::getInstance()->getVehicleControl().scheduleVehicleRemoval(veh);
