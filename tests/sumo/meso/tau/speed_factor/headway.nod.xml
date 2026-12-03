@@ -1,0 +1,8 @@
+<nodes>
+    <node id="entSlow" x="0" y="0"/>
+    <node id="midSlow" x="200" y="0"/>
+    <node id="endSlow" x="400" y="0"/>
+    <node id="entNormal" x="0" y="100"/>
+    <node id="midNormal" x="200" y="100"/>
+    <node id="endNormal" x="400" y="100"/>
+</nodes>
