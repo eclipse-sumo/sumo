@@ -268,7 +268,7 @@ void
 MELoop::teleportVehicle(MEVehicle* veh, MESegment* const toSegment, bool disconnected) {
     const SUMOTime leaveTime = veh->getEventTime();
     MESegment* const onSegment = veh->getSegment();
-    if (MSGlobals::gRemoveGridlocked) {
+    if (MSGlobals::gRemoveGridlocked && !disconnected) {
         WRITE_WARNINGF(TL("Teleporting vehicle '%'; waited too long, from edge '%':%, time=%."),
                        veh->getID(), onSegment->getEdge().getID(), onSegment->getIndex(),
                        time2string(leaveTime));

@@ -77,7 +77,7 @@ Related options are
 - **--time-to-teleport.remove-constraint**: resolve a constraint-based [railsignal-deadlock](Railways.md#deadlocks) by removing a constraint
 - **--time-to-teleport.railsignal-deadlock**: teleport earlier when stopped due to a [railsignal-deadlock](Railways.md#deadlocks)
 - **--time-to-teleport.ride**: teleports [persons that are waiting for a ride](../Specification/Persons.md#riding) rather than vehicles.
-- **--time-to-teleport.remove**: remove teleporting vehicles directly
+- **--time-to-teleport.remove**: remove gridlocked vehicles. Vehicles using **--time-to-teleport.disconnected** still teleport.
 
 Unfortunately, grid-locks are rather common in congested simulation
 scenarios. You can solve this only by [improving traffic flow, either by
