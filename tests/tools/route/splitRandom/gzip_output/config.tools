@@ -1,0 +1,11 @@
+[collate_file]
+gzroutesA:outA.rou.xml.gz
+gzroutesB:outB.rou.xml.gz
+
+[collate_script]
+gzroutesA:$SUMO_HOME/tests/unzip.py
+gzroutesB:$SUMO_HOME/tests/unzip.py
+
+[run_dependent_text]
+gzroutesA:<!-- generated on{[->]}-->
+gzroutesB:<!-- generated on{[->]}-->
