@@ -31,6 +31,7 @@
 #include <utility>
 #include <cmath>
 #include <limits>
+#include <fxkeys.h>
 #include <foreign/rtree/SUMORTree.h>
 #include <gui/GUIApplicationWindow.h>
 #include <gui/GUIGlobals.h>
@@ -50,6 +51,7 @@
 #include <microsim/traffic_lights/MSSimpleTrafficLightLogic.h>
 #include <microsim/traffic_lights/MSTLLogicControl.h>
 #include <utils/common/RGBColor.h>
+#include <utils/common/ToString.h>
 #include <utils/foxtools/MFXButtonTooltip.h>
 #include <utils/foxtools/MFXCheckableButton.h>
 #include <utils/foxtools/MFXImageHelper.h>
@@ -70,6 +72,18 @@
 
 #include "GUISUMOViewParent.h"
 #include "GUIViewTraffic.h"
+
+// ===========================================================================
+// FOX callback mapping
+// ===========================================================================
+static constexpr FXSelector MID_MEASURE_DISTANCE = MID_LAST;
+
+FXDEFMAP(GUIViewTraffic) GUIViewTrafficMap[] = {
+    FXMAPFUNC(SEL_COMMAND, MID_MEASURE_DISTANCE, GUIViewTraffic::onCmdToggleMeasureDistance),
+};
+
+FXIMPLEMENT(GUIViewTraffic, GUISUMOAbstractView, GUIViewTrafficMap, ARRAYNUMBER(GUIViewTrafficMap))
+
 
 // ===========================================================================
 // member method definitions
@@ -151,6 +165,108 @@ GUIViewTraffic::buildViewToolBars(GUIGlChildWindow* v) {
                          (std::string("\t") + TL("Locate Polygon") + std::string("\t") + TL("Locate a Polygon within the network.")).c_str(),
                          GUIIconSubSys::getIcon(GUIIcon::LOCATEPOLY), v, MID_HOTKEY_SHIFT_L_LOCATEPOLY,
                          GUIDesignButtonPopup);
+    myMeasureButton = new MFXCheckableButton(false, v->getNavigationToolBar(*this), myApp->getStaticTooltipMenu(),
+                      (std::string(TL("Measure")) + "\t" + TL("Measure straight-line distance between two map points.")).c_str(),
+                      nullptr, this, MID_MEASURE_DISTANCE, GUIDesignButtonToolbarWithText);
+}
+
+
+long
+GUIViewTraffic::onCmdToggleMeasureDistance(FXObject*, FXSelector, void*) {
+    if (myApp->isGaming()) {
+        return 0;
+    }
+    const bool enabled = !myMeasureButton->amChecked();
+    myMeasureButton->setChecked(enabled);
+    myMeasureStart = Position::INVALID;
+    myMeasureEnd = Position::INVALID;
+    myApp->setStatusBarText(enabled ? TL("Click the first point to measure distance.") : TL("Ready."));
+    if (enabled) {
+        setFocus();
+    }
+    update();
+    return 1;
+}
+
+
+long
+GUIViewTraffic::onLeftBtnPress(FXObject* sender, FXSelector sel, void* ptr) {
+    const FXEvent* event = static_cast<FXEvent*>(ptr);
+    myMeasureClick = !myApp->isGaming() && myMeasureButton != nullptr && myMeasureButton->amChecked()
+                     && (event->state & (CONTROLMASK | SHIFTMASK | ALTMASK)) == 0;
+    if (!myMeasureClick) {
+        return GUISUMOAbstractView::onLeftBtnPress(sender, sel, ptr);
+    }
+    destroyPopup();
+    setFocus();
+    grab();
+    return 1;
+}
+
+
+long
+GUIViewTraffic::onLeftBtnRelease(FXObject* sender, FXSelector sel, void* ptr) {
+    if (!std::exchange(myMeasureClick, false)) {
+        return GUISUMOAbstractView::onLeftBtnRelease(sender, sel, ptr);
+    }
+    ungrab();
+    if (!myApp->isGaming() && myMeasureButton->amChecked()) {
+        const FXEvent* event = static_cast<FXEvent*>(ptr);
+        const Position clicked = screenPos2NetPos(event->win_x, event->win_y);
+        if (myMeasureStart == Position::INVALID || myMeasureEnd != Position::INVALID) {
+            myMeasureStart = clicked;
+            myMeasureEnd = Position::INVALID;
+            myApp->setStatusBarText(TL("Click the second point to measure distance."));
+        } else {
+            myMeasureEnd = clicked;
+            updateMeasurement(myMeasureEnd);
+        }
+        update();
+    }
+    return 1;
+}
+
+
+long
+GUIViewTraffic::onMouseMove(FXObject* sender, FXSelector sel, void* ptr) {
+    const long result = GUISUMOAbstractView::onMouseMove(sender, sel, ptr);
+    if (!myApp->isGaming() && myMeasureStart != Position::INVALID && myMeasureEnd == Position::INVALID) {
+        updateMeasurement(getPositionInformation());
+        update();
+    }
+    return result;
+}
+
+
+long
+GUIViewTraffic::onKeyPress(FXObject* sender, FXSelector sel, void* ptr) {
+    const FXEvent* event = static_cast<FXEvent*>(ptr);
+    if (event->code == FX::KEY_Escape && myMeasureButton != nullptr && myMeasureButton->amChecked()
+            && getPopup() == nullptr) {
+        return onCmdToggleMeasureDistance(sender, sel, ptr);
+    }
+    return GUISUMOAbstractView::onKeyPress(sender, sel, ptr);
+}
+
+
+void
+GUIViewTraffic::updateMeasurement(const Position& end) {
+    myApp->setStatusBarText(TLF("Distance % m", toString(myMeasureStart.distanceTo2D(end), 2)));
+}
+
+
+void
+GUIViewTraffic::drawMeasurement() const {
+    const Position end = myMeasureEnd == Position::INVALID ? getPositionInformation() : myMeasureEnd;
+    glPushAttrib(GL_CURRENT_BIT | GL_ENABLE_BIT | GL_LINE_BIT);
+    glDisable(GL_DEPTH_TEST);
+    glLineWidth(3);
+    GLHelper::setColor(RGBColor::BLACK);
+    GLHelper::drawLine(myMeasureStart, end);
+    glLineWidth(1);
+    GLHelper::setColor(RGBColor::WHITE);
+    GLHelper::drawLine(myMeasureStart, end);
+    glPopAttrib();
 }
 
 
@@ -381,6 +497,9 @@ GUIViewTraffic::doPaintGL(int mode, const Boundary& bound) {
         }
         GUINet::getGUIInstance()->unlock();
         glTranslated(0, 0, .01);
+    }
+    if (mode == GL_RENDER && !myApp->isGaming() && myMeasureStart != Position::INVALID) {
+        drawMeasurement();
     }
     GLHelper::popMatrix();
     /*
