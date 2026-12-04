@@ -4120,6 +4120,7 @@ MSLane::getLeadersOnConsecutive(double dist, double seen, double speed, const MS
     }
 #endif
     const MSLane* nextLane = this;
+    double skippedJunctionLength = 0;
     int view = 1;
     // loop over following lanes
     while ((seen < dist && result.numFreeSublanes() > 0) || nextLane->isInternal()) {
@@ -4177,10 +4178,21 @@ MSLane::getLeadersOnConsecutive(double dist, double seen, double speed, const MS
                     }
                 } // XXX else, deal with pedestrians
             }
+            const MSLane* previousLane = nextLane;
             nextInternal = (*link)->getViaLane() != nullptr;
             nextLane = (*link)->getViaLaneOrLane();
             if (nextLane == nullptr) {
                 break;
+            }
+            if (MSGlobals::gLateralResolution > 0 && !nextInternal && previousLane->isNormal() && nextLane->isNormal()) {
+                const auto& incoming = nextLane->getIncomingLanes();
+                const MSEdge& previousEdge = previousLane->getEdge();
+                if (std::any_of(incoming.begin(), incoming.end(), [&previousEdge](const IncomingLaneInfo& info) {
+                    return &info.lane->getEdge() != &previousEdge;
+                })) {
+                    // A leader from another approach may be physically separated by the unmodeled junction.
+                    skippedJunctionLength += (*link)->getLength();
+                }
             }
         }
 
@@ -4195,15 +4207,16 @@ MSLane::getLeadersOnConsecutive(double dist, double seen, double speed, const MS
         for (int i = 0; i < iMax; ++i) {
             const MSVehicle* veh = leaders[i];
             if (veh != nullptr) {
+                const double gap = seen + skippedJunctionLength - ego->getVehicleType().getMinGap() + veh->getBackPositionOnLane(nextLane);
 #ifdef DEBUG_CONTEXT
                 if (DEBUG_COND2(ego)) std::cout << "   lead=" << veh->getID()
                                                     << " seen=" << seen
                                                     << " minGap=" << ego->getVehicleType().getMinGap()
                                                     << " backPos=" << veh->getBackPositionOnLane(nextLane)
-                                                    << " gap=" << seen - ego->getVehicleType().getMinGap() + veh->getBackPositionOnLane(nextLane)
+                                                    << " gap=" << gap
                                                     << "\n";
 #endif
-                result.addLeader(veh, seen - ego->getVehicleType().getMinGap() + veh->getBackPositionOnLane(nextLane), 0, i);
+                result.addLeader(veh, gap, 0, i);
             }
         }
 
