@@ -7,8 +7,6 @@ sumo/extended/rerouter/person/closing_walk_ride_walk/tripinfos.sumo:47:0:ERROR:S
 sumo/extended/rerouter/person/closing_walk_ride_walk/tripinfos.sumo.meso:51:0:ERROR:SCHEMASV:SCHEMAV_CVC_DATATYPE_VALID_1_2_3: Element 'personinfo', attribute 'timeLoss': '-178.92' is not a valid value of the union type 'timeTypeWithErrorValue'.
 sumo/extended/rerouter/person/closing_walk_ride_walk_detour/tripinfos.sumo:47:0:ERROR:SCHEMASV:SCHEMAV_CVC_DATATYPE_VALID_1_2_3: Element 'personinfo', attribute 'timeLoss': '-149.54' is not a valid value of the union type 'timeTypeWithErrorValue'.
 sumo/extended/rerouter/person/closing_walk_ride_walk_detour/tripinfos.sumo.meso:51:0:ERROR:SCHEMASV:SCHEMAV_CVC_DATATYPE_VALID_1_2_3: Element 'personinfo', attribute 'timeLoss': '-168.09' is not a valid value of the union type 'timeTypeWithErrorValue'.
-sumo/extended/state/load_shifted/tripinfos.sumo.meso:51:0:ERROR:SCHEMASV:SCHEMAV_CVC_DATATYPE_VALID_1_2_3: Element 'tripinfo', attribute 'depart': '-10.00' is not a valid value of the union type 'timeTypeWithErrorValue'.
-sumo/extended/state/load_shifted/tripinfos.sumo:49:0:ERROR:SCHEMASV:SCHEMAV_CVC_DATATYPE_VALID_1_2_3: Element 'tripinfo', attribute 'depart': '-10.00' is not a valid value of the union type 'timeTypeWithErrorValue'.
 sumo/output/emission-output/attributes/rawdump.sumo:50:0:ERROR:SCHEMASV:SCHEMAV_CVC_COMPLEX_TYPE_4: Element 'vehicle': The attribute 'eclass' is required but missing.
 sumo/output/emission-output/attributes/rawdump.sumo:50:0:ERROR:SCHEMASV:SCHEMAV_CVC_COMPLEX_TYPE_4: Element 'vehicle': The attribute 'CO' is required but missing.
 sumo/output/emission-output/attributes/rawdump.sumo:50:0:ERROR:SCHEMASV:SCHEMAV_CVC_COMPLEX_TYPE_4: Element 'vehicle': The attribute 'HC' is required but missing.
