@@ -967,10 +967,6 @@ MSFrame::checkOptions() {
         WRITE_ERROR(TL("Invalid scaling factor."));
         ok = false;
     }
-    if (oc.getBool("vehroute-output.exit-times") && !oc.isSet("vehroute-output")) {
-        WRITE_ERROR(TL("A vehroute-output file is needed for exit times."));
-        ok = false;
-    }
     if (oc.isSet("gui-settings-file") &&
             oc.getString("gui-settings-file") != "" &&
             !oc.isUsableFileList("gui-settings-file")) {
