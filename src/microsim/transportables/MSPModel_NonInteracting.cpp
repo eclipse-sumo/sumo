@@ -19,6 +19,9 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <iomanip>
+#include <limits>
+
 #include <cmath>
 #include <algorithm>
 #include <utils/common/RandHelper.h>
@@ -70,6 +73,9 @@ MSPModel_NonInteracting::loadState(MSTransportable* transportable, MSStageMoving
     myNumActivePedestrians++;
     MoveToNextEdge* const cmd = new MoveToNextEdge(transportable, *stage, this);
     PState* const state = transportable->isPerson() ? new PState(cmd, &in) : new CState(cmd, &in);
+    if (transportable->isPerson()) {
+        state->loadWalkingState(*stage, in);
+    }
     myNet->getBeginOfTimestepEvents()->addEvent(cmd, state->getEventTime());
     return state;
 }
@@ -120,9 +126,22 @@ MSPModel_NonInteracting::PState::PState(MoveToNextEdge* cmd, std::istringstream*
 }
 
 
-SUMOTime
-MSPModel_NonInteracting::PState::computeDuration(const MSEdge* prev, const MSStageMoving& stage, SUMOTime currentTime) {
-    myLastEntryTime = currentTime;
+void
+MSPModel_NonInteracting::PState::loadWalkingState(const MSStageMoving& stage, std::istringstream& in) {
+    if (in >> myWalkingDuration >> myScheduledExit >> myCurrentBeginPos >> myCurrentEndPos) {
+        return;
+    }
+    // Older states padded off-grid walking durations by an entire timestep.
+    myWalkingDuration = myCurrentDuration % DELTA_T == 0
+                        ? myCurrentDuration : MAX2(SUMOTime(1), myCurrentDuration - DELTA_T);
+    myScheduledExit = myLastEntryTime + myCurrentDuration;
+    const auto step = stage.getRouteStep();
+    updateEdgePositions(step == stage.getRoute().begin() ? nullptr : *(step - 1), stage);
+}
+
+
+void
+MSPModel_NonInteracting::PState::updateEdgePositions(const MSEdge* prev, const MSStageMoving& stage) {
     const MSEdge* edge = stage.getEdge();
     const MSEdge* next = stage.getNextRouteEdge();
     int dir = UNDEFINED_DIRECTION;
@@ -142,22 +161,30 @@ MSPModel_NonInteracting::PState::computeDuration(const MSEdge* prev, const MSSta
         }
         myCurrentEndPos = dir == FORWARD ? edge->getLength() : 0;
     }
-    // ensure that a result > 0 is returned even if the walk ends immediately
-    // adding 0.5ms is done to ensure proper rounding
-    myCurrentDuration = MAX2((SUMOTime)1, TIME2STEPS(fabs(myCurrentEndPos - myCurrentBeginPos) / stage.getMaxSpeed(myCommand->getTransportable())));
-    //std::cout << std::setprecision(8) << SIMTIME << " curBeg=" << myCurrentBeginPos << " curEnd=" << myCurrentEndPos << " speed=" << stage.getMaxSpeed(myCommand->getTransportable()) << " dur=" << myCurrentDuration << "\n";
-    // round to the next timestep to avoid systematic higher walking speed
-    if ((myCurrentDuration % DELTA_T) > 0) {
-        myCurrentDuration += DELTA_T;
-    }
+}
+
+
+SUMOTime
+MSPModel_NonInteracting::PState::computeDuration(const MSEdge* prev, const MSStageMoving& stage, SUMOTime currentTime) {
+    myLastEntryTime = currentTime;
+    updateEdgePositions(prev, stage);
+    const double distance = fabs(myCurrentEndPos - myCurrentBeginPos);
+    myWalkingDuration = MAX2(SUMOTime(1), TIME2STEPS(distance / stage.getMaxSpeed(myCommand->getTransportable())));
+    // Pad off-grid transitions because the event queue rounds execution down.
+    myCurrentDuration = myWalkingDuration + (myWalkingDuration % DELTA_T == 0 ? 0 : DELTA_T);
+    myScheduledExit = (myScheduledExit < 0 ? currentTime : myScheduledExit) + myCurrentDuration;
     return myCurrentDuration;
 }
 
 
 double
 MSPModel_NonInteracting::PState::getEdgePos(SUMOTime now) const {
-    //std::cout << SIMTIME << " lastEntryTime=" << myLastEntryTime << " pos=" << (myCurrentBeginPos + (myCurrentEndPos - myCurrentBeginPos) / myCurrentDuration * (now - myLastEntryTime)) << "\n";
-    return myCurrentBeginPos + (myCurrentEndPos - myCurrentBeginPos) / (double)myCurrentDuration * (double)(now - myLastEntryTime);
+    const double elapsed = (double)(now - myLastEntryTime);
+    if (myWalkingDuration == 0) {
+        return myCurrentBeginPos + (myCurrentEndPos - myCurrentBeginPos) / (double)myCurrentDuration * elapsed;
+    }
+    const double progress = MIN2(1., MAX2(0., elapsed / myWalkingDuration));
+    return myCurrentBeginPos + (myCurrentEndPos - myCurrentBeginPos) * progress;
 }
 
 int
@@ -213,6 +240,11 @@ MSPModel_NonInteracting::PState::getNextEdge(const MSStageMoving& stage) const {
 void
 MSPModel_NonInteracting::PState::saveState(std::ostringstream& out) {
     out << " " << myLastEntryTime << " " << myCurrentDuration;
+    if (myWalkingDuration > 0) {
+        out << " " << myWalkingDuration << " " << myScheduledExit
+            << std::setprecision(std::numeric_limits<double>::max_digits10)
+            << " " << myCurrentBeginPos << " " << myCurrentEndPos;
+    }
 }
 
 
