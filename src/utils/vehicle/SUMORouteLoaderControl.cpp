@@ -65,7 +65,8 @@ SUMORouteLoaderControl::loadNext(SUMOTime step) {
     if (STEPFLOOR(myCurrentLoadTime) > step) {
         return;
     }
-    const SUMOTime loadMaxTime = myLoadAll ? SUMOTime_MAX : MAX2(myCurrentLoadTime + myInAdvanceStepNo, step);
+    const SUMOTime loadFromTime = myCurrentLoadTime == -SUMOTime_MAX ? step : myCurrentLoadTime;
+    const SUMOTime loadMaxTime = myLoadAll ? SUMOTime_MAX : MAX2(loadFromTime + myInAdvanceStepNo, step);
     myCurrentLoadTime = SUMOTime_MAX;
     // load all routes for the specified time period
     bool furtherAvailable = false;
