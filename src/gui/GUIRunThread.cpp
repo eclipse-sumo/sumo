@@ -182,7 +182,7 @@ GUIRunThread::tryStep() {
             if (myAccumulatedWait > myMinWait) {
 #ifdef WIN32
                 if (mySimDelay < myMinWait) {
-                    myAccumulatedWait *= 0.5;
+                    myAccumulatedWait /= 2;
                 }
 #endif
                 sleep(myAccumulatedWait);
