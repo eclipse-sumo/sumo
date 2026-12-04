@@ -15,7 +15,7 @@
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <route id="feed1.14781_3_1" edges="-171756596 -37976103#3 -314841164#1 -37976385#1 -615184925 -198087353#0 -5148300 22978949#0 54684975#0 54684975#11 23386846#0 37983000 28381788 28509534#0 28509534#1 28509707#0 307200571 409312582#1 30425275#0 291686198 210624811#0 210624811#2 210624811#3 210624811#4 409312580 8108069 -376915189 -8107411#2 -320399277#2 -320814805#1 -59873991 -8118981 -320814798 -59873992 -25087143 -25290640 -283066855"/>
-    <vehicle id="feed1.feed1.132185783.0" route="feed1.14781_3_1" line="feed1.14781_3_feed1.feed1.132185783" depart="18900" departEdge="6" arrivalEdge="28" type="bus">
+    <vehicle id="feed1.132185783.1.0" route="feed1.14781_3_1" line="feed1.14781_3_feed1.132185783.1" depart="18900" departEdge="6" arrivalEdge="28" type="bus">
         <param key="gtfs.route_name" value="418"/>
         <param key="gtfs.trip_headsign" value="Westpark"/>
         <stop busStop="feed1.120010034202_0" arrival="18900" duration="10" until="18900"/><!--stopSequence="0.0/4.0" "Braunschweig Rathaus"-->
