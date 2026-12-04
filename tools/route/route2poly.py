@@ -256,11 +256,13 @@ def parseRoutes(options):
         if not raw_edges:
             return False
         if from_taz_set is not None:
-            ok_from = (veh_from_taz in from_taz_set) or (bool(options.tazfiles) and raw_edges[0] in allowed_src_edges)
+            ok_from = (veh_from_taz in from_taz_set if veh_from_taz is not None
+                       else raw_edges[0] in allowed_src_edges)
             if not ok_from:
                 return False
         if to_taz_set is not None:
-            ok_to = (veh_to_taz in to_taz_set) or (bool(options.tazfiles) and raw_edges[-1] in allowed_dst_edges)
+            ok_to = (veh_to_taz in to_taz_set if veh_to_taz is not None
+                     else raw_edges[-1] in allowed_dst_edges)
             if not ok_to:
                 return False
         return True
