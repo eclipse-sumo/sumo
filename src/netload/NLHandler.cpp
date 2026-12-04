@@ -975,6 +975,7 @@ NLHandler::addE1Detector(const SUMOSAXAttributes& attrs) {
         return;
     }
     const SUMOTime period = attrs.getOptPeriod(id.c_str(), ok, SUMOTime_MAX_PERIOD);
+    const SUMOTime begin = attrs.getOptSUMOTimeReporting(SUMO_ATTR_BEGIN, id.c_str(), ok, -1);
     const double position = attrs.get<double>(SUMO_ATTR_POSITION, id.c_str(), ok);
     const double length = attrs.getOpt<double>(SUMO_ATTR_LENGTH, id.c_str(), ok, 0);
     const bool friendlyPos = attrs.getOpt<bool>(SUMO_ATTR_FRIENDLY_POS, id.c_str(), ok, false);
@@ -986,12 +987,16 @@ NLHandler::addE1Detector(const SUMOSAXAttributes& attrs) {
     const std::string file = attrs.get<std::string>(SUMO_ATTR_FILE, id.c_str(), ok);
     const std::string detectPersonsString = attrs.getOpt<std::string>(SUMO_ATTR_DETECT_PERSONS, id.c_str(), ok, "");
     const int detectPersons = parseDetectPersons(detectPersonsString, id, ok);
+    if (ok && begin < 0 && attrs.hasAttribute(SUMO_ATTR_BEGIN)) {
+        WRITE_ERRORF(TL("The begin time for induction loop '%' must be non-negative."), id);
+        ok = false;
+    }
     if (!ok) {
         myCurrentIsBroken = true;
         return;
     }
     try {
-        Parameterised* det = myDetectorBuilder.buildInductLoop(id, lane, position, length, period,
+        Parameterised* det = myDetectorBuilder.buildInductLoop(id, lane, position, length, period, begin,
                              FileHelpers::checkForRelativity(file, getFileName()),
                              friendlyPos, name, vTypes, nextEdges, mesoTLS, detectPersons);
         myLastParameterised.push_back(det);
