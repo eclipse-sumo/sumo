@@ -41,8 +41,6 @@ sumoBinary = sumolib.checkBinary(positionalArgs[0])
 def traciLoop(port, traciEndTime, index, steplength=0):
     if steplength == 0:
         steplength = DELTA_T / 1000.
-    print("Starting process %s with steplength %s" % (index, steplength))
-    sys.stdout.flush()
     traci.init(port)
     traci.setOrder(index)
     step = 1
@@ -80,13 +78,19 @@ def runSingle(sumoEndTime, traciEndTime, numClients, steplengths, runNr):
     fdo.write(fdi.read() % {"end": sumoEndTime, "steplength": DELTA_T / 1000.})
     fdi.close()
     fdo.close()
+    # Alternate the client step lengths and print the startup messages before
+    # SUMO starts writing its progress output.
+    stepIndices = range(numClients) if runNr % 2 == 0 else reversed(range(numClients))
+    procs = []
+    for index, stepIndex in enumerate(stepIndices, 1):
+        steplength = steplengths[stepIndex]
+        print("Starting process %s with steplength %s" % (index, steplength))
+        procs.append(multiprocessing.Process(target=traciLoop, args=(
+            PORT, 20 if index == 1 else traciEndTime, index, steplength)))
+    sys.stdout.flush()
     sumoProcess = subprocess.Popen(
         [sumoBinary, "-v", "--num-clients", str(numClients),
          "-c", "used.sumocfg", "-S", "-Q", "--remote-port", str(PORT)] + sumoOptions, stdout=sys.stdout)
-    # Alternate ordering
-    indexRange = range(numClients) if (runNr % 2 == 0) else list(reversed(range(numClients)))
-    procs = [multiprocessing.Process(target=traciLoop, args=(
-        PORT, (traciEndTime if i != 0 else 20), i + 1, steplengths[indexRange[i]])) for i in range(numClients)]
     for p in procs:
         p.start()
     for p in procs:
