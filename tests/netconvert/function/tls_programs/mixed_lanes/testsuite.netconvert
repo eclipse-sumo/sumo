@@ -16,3 +16,6 @@
 # mixed lane is green due to lack of oncoming traffic
 mixed_lane_green
 2lanes_3arm
+
+# Warn about high-speed signal approaches
+speed_warning
