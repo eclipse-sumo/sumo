@@ -1,0 +1,3 @@
+Generated detectors report at phase changes when the frequency is omitted
+Restoring the simulation restarts the interval at the snapshot time
+An explicit detector frequency keeps periodic output

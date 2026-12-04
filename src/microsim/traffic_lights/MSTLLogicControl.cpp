@@ -269,6 +269,14 @@ MSTLLogicControl::TLSLogicVariants::executeOnSwitchActions() const {
 
 
 void
+MSTLLogicControl::TLSLogicVariants::clearSwitchActionState(SUMOTime time) const {
+    for (OnSwitchAction* action : mySwitchActions) {
+        action->clearState(time);
+    }
+}
+
+
+void
 MSTLLogicControl::TLSLogicVariants::addLink(MSLink* link, MSLane* lane, int pos) {
     for (std::map<std::string, MSTrafficLightLogic*>::iterator i = myVariants.begin(); i != myVariants.end(); ++i) {
         (*i).second->addLink(link, lane, pos);
@@ -894,8 +902,9 @@ MSTLLogicControl::clearState(SUMOTime time, bool quickReload) {
         delete p.proc;
     }
     myCurrentlySwitched.clear();
-    if (quickReload) {
-        for (const auto& variants : myLogics) {
+    for (const auto& variants : myLogics) {
+        variants.second->clearSwitchActionState(time);
+        if (quickReload) {
             for (auto& logic : variants.second->getAllLogics()) {
                 if (logic->getLogicType() == TrafficLightType::OFF
                         || logic->getLogicType() == TrafficLightType::RAIL_SIGNAL

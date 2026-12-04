@@ -1599,6 +1599,11 @@ MSE2Collector::clearState(SUMOTime /* step */) {
         delete j->second;
     }
     myVehicleInfos.clear();
+    myLeftVehicles.clear();
+    myHaltingVehicleDurations.clear();
+    myIntervalHaltingVehicleDurations.clear();
+    reset();
+    myNumberOfSeenVehicles = 0;
 }
 
 /****************************************************************************/
