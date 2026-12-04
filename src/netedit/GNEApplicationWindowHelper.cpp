@@ -2677,8 +2677,7 @@ GNEApplicationWindowHelper::FileBucketHandler::updateOptions() {
     // set default filename depending of type
     myNeteditOptions.resetWritable();
     mySumoOptions.resetWritable();
-    // check if save sumo additionals
-    const bool sumoAdditionals = (myApplicationWindow->getEditMenuCommands().loadAdditionalsInSUMOGUI->getCheck() == TRUE);
+    // check if save SUMO demand elements
     const bool sumoDemandElements = (myApplicationWindow->getEditMenuCommands().loadDemandInSUMOGUI->getCheck() == TRUE);
     // sumo config (only netedit)
     if (sumoconfig.size() > 0) {
@@ -2731,7 +2730,7 @@ GNEApplicationWindowHelper::FileBucketHandler::updateOptions() {
         myNeteditOptions.resetDefault("meandata-files");
     }
     // additional + meanData files (only sumo)
-    if (sumoAdditionals && (additionalMeanData.size() > 0)) {
+    if (additionalMeanData.size() > 0) {
         mySumoOptions.set("additional-files", additionalMeanData);
     } else {
         mySumoOptions.resetDefault("additional-files");
