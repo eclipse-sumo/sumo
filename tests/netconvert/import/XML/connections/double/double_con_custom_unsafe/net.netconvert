@@ -48,12 +48,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="WC_2" index="2" speed="13.89" length="200.00" shape="0.00,3.20 196.00,3.20"/>
     </edge>
 
-    <junction id="C" type="priority" x="200.00" y="0.00" incLanes="WC_0 WC_1 WC_2" intLanes="" shape="204.00,1.60 204.00,-1.60 200.97,-2.43 199.03,-3.97 197.79,-4.56 196.00,-4.80 196.00,4.80 199.03,3.97 200.97,2.43 202.21,1.84">
+    <junction id="C" type="priority" x="200.00" y="0.00" incLanes="WC_0 WC_1 WC_2" shape="204.00,1.60 204.00,-1.60 200.97,-2.43 199.03,-3.97 197.79,-4.56 196.00,-4.80 196.00,4.80 199.03,3.97 200.97,2.43 202.21,1.84">
         <request index="0" response="00" foes="10"/>
         <request index="1" response="00" foes="01"/>
     </junction>
-    <junction id="E" type="dead_end" x="400.00" y="0.00" incLanes="CE_0" intLanes="" shape="400.00,-1.60 400.00,1.60"/>
-    <junction id="W" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,4.80 0.00,-4.80"/>
+    <junction id="E" type="dead_end" x="400.00" y="0.00" incLanes="CE_0" shape="400.00,-1.60 400.00,1.60"/>
+    <junction id="W" type="dead_end" x="0.00" y="0.00" incLanes="" shape="0.00,4.80 0.00,-4.80"/>
 
     <connection from="WC" to="CE" fromLane="0" toLane="0" pass="1" keepClear="0" dir="s" state="M"/>
     <connection from="WC" to="CE" fromLane="1" toLane="0" pass="1" keepClear="0" dir="s" state="M"/>
