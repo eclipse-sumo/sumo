@@ -70,8 +70,7 @@ for index, logic in enumerate(logics):
         # the position within the cycle determines the current phase and the next switch
         now = traci.simulation.getTime()
         cycleTime = sum(phase_.duration for phase_ in logic.phases)
-        inCycle = ((cycleTime - (logic.offset % cycleTime)) % cycleTime
-                   if logic.offset >= 0 else ((-logic.offset) % cycleTime))
+        inCycle = (now - logic.offset) % cycleTime
         expectedStep = 0
         while inCycle >= logic.phases[expectedStep].duration:
             inCycle -= logic.phases[expectedStep].duration
