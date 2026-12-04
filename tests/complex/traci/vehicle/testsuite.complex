@@ -44,6 +44,9 @@ vehicle_asl
 # Test traci advices while action-step > simstep. The second command is triggered in between actionsteps and should take effect immediately.
 vehicle_sublane_asl
 
+# Test accumulated waiting with memory no longer than one step
+waitingTimeMemory
+
 # simple context subscription test (less generic than then the contextSubscriptions suite)
 vehicle_context
 
