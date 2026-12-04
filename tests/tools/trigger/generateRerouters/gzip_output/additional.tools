@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04 08:33:00.767018 by Eclipse SUMO generateRerouters.py v1_29_0+0013-892bb6a2b060
+<configuration>
+    <net-file value="net.net.xml"/>
+    <output-file value="out.add.xml.gz"/>
+    <closed-edges value="E0"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+   <rerouter id="rr" edges="E5">
+      <interval begin="0" end="86400">
+          <closingReroute id="E0" allow="authority"/>
+       </interval>
+   </rerouter>
+</additional>
