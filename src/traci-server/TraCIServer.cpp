@@ -1334,23 +1334,31 @@ TraCIServer::postProcessSimulationStep() {
 #endif
     writeStatusCmd(libsumo::CMD_SIMSTEP, libsumo::RTYPE_OK, "");
     int noActive = 0;
-    for (std::vector<libsumo::Subscription>::iterator i = mySubscriptions.begin(); i != mySubscriptions.end();) {
-        const libsumo::Subscription& s = *i;
-        bool isArrivedVehicle = (s.commandId == libsumo::CMD_SUBSCRIBE_VEHICLE_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_VEHICLE_CONTEXT)
-                                && (MSNet::getInstance()->getVehicleControl().getVehicle(s.id) == nullptr
-                                    || find(myVehicleStateChanges[MSNet::VehicleState::ARRIVED].begin(), myVehicleStateChanges[MSNet::VehicleState::ARRIVED].end(), s.id) != myVehicleStateChanges[MSNet::VehicleState::ARRIVED].end());
+    std::size_t retainedCount = 0;
+    libsumo::Subscription* retainedContext = nullptr;
+    for (libsumo::Subscription& s : mySubscriptions) {
+        const bool isArrivedVehicle = (s.commandId == libsumo::CMD_SUBSCRIBE_VEHICLE_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_VEHICLE_CONTEXT)
+                                      && (MSNet::getInstance()->getVehicleControl().getVehicle(s.id) == nullptr
+                                          || find(myVehicleStateChanges[MSNet::VehicleState::ARRIVED].begin(), myVehicleStateChanges[MSNet::VehicleState::ARRIVED].end(), s.id) != myVehicleStateChanges[MSNet::VehicleState::ARRIVED].end());
 
-        bool isArrivedPerson = (s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_CONTEXT) && MSNet::getInstance()->getPersonControl().get(s.id) == nullptr;
-        if ((s.endTime < t) || isArrivedVehicle || isArrivedPerson) {
-            i = eraseSubscription(i);
+        const bool isArrivedPerson = (s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_CONTEXT)
+                                     && MSNet::getInstance()->getPersonControl().get(s.id) == nullptr;
+        if (s.endTime < t || isArrivedVehicle || isArrivedPerson) {
             continue;
         }
-        ++i;
-        if (s.beginTime > t) {
-            continue;
+        if (s.beginTime <= t) {
+            ++noActive;
         }
-        ++noActive;
+        libsumo::Subscription& retained = mySubscriptions[retainedCount++];
+        if (&s == myLastContextSubscription) {
+            retainedContext = &retained;
+        }
+        if (&s != &retained) {
+            retained = std::move(s);
+        }
     }
+    mySubscriptions.erase(mySubscriptions.begin() + retainedCount, mySubscriptions.end());
+    myLastContextSubscription = retainedContext;
     mySubscriptionCache.reset();
 #ifdef DEBUG_SUBSCRIPTIONS
     std::cout << "   Initial size of mySubscriptionCache is " << mySubscriptionCache.size()
