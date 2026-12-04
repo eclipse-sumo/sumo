@@ -212,6 +212,7 @@ GUINewsFeed::startCheck(const bool force) {
     myThread = std::thread(&GUINewsFeed::fetch, this);
     return true;
 #else
+    UNUSED_PARAMETER(force);
     return false;
 #endif
 }
