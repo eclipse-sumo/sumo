@@ -12,14 +12,17 @@ SUMO's netedit tests use
   - openSUSE: `sudo zypper in python3-PyAutoGUI python3-pyperclip scrot python3-opencv`
   - Windows / ubuntu: [follow the docs](https://pyautogui.readthedocs.io/en/latest/install.html)
   - ubuntu: add `sudo apt in python3-opencv`
-- Running on Linux without visual display will need Xvfb and fluxbox too´
+- Running on Linux without visual display will need Xvfb and fluxbox tooÃ‚Â´
   - openSUSE: `sudo zypper in xorg-x11-server fluxbox`
   - ubuntu: `sudo apt in xvfb fluxbox`
 
 ## Startup
 
-- run $SUMO_HOME/tests/runNeteditTests.sh (Linux) or
-  %SUMO_HOME%\\tests\\runNeteditTests.bat (Windows)
+Use `tests/runNeteditExternalTests.sh` on Linux or `tests\runNeteditExternalTests.bat` on Windows to start the PyAutoGUI suite. Use `runNeteditInternalTests.sh` or `runNeteditInternalTests.bat` in the same directory to start the internal suite.
+
+### Internal tests in other languages
+
+On Windows, `tests\runNeteditLanguageTests.bat` runs the network-save test in English and in each language with a compiled SUMO translation under `%SUMO_HOME%\data\locale`. To run another case, pass its TextTest selector, for example `tests\runNeteditLanguageTests.bat -ts basic/files/reload/network`. TextTest uses a separate version for each language, so translated diagnostics can have language-specific expected results.
 
 ## Setting up a test
 
