@@ -86,13 +86,9 @@ To make a debug build, you should ***not*** change CMAKE_BUILD_TYPE in the cache
 
 ## Libraries
 
-We provide a central location for getting all dependent libraries at
-<https://github.com/DLR-TS/SUMOLibraries>. The easiest way is to clone
-this repository and define an environment variable `SUMO_LIBRARIES`
-pointing to the resulting directory. They are build using Visual Studio
-2019, but may be used with earlier and later versions as well. You may
-need to install the Visual C++ 2019 Runtime Distributable for running
-SUMO (tested with Visual Studio 2019).
+Download the [SUMOLibraries release](https://github.com/DLR-TS/SUMOLibraries/releases) for your SUMO version. Extract it and set `SUMO_LIBRARIES` to the extracted directory.
+
+Use an MSVC toolset at least as recent as the toolset used to build the libraries you link. The SUMOLibraries `1.29.0.dev` bundle includes libraries built with the Visual Studio 2026 toolset (`v145`). Use Visual Studio 2026 with this bundle. Consult [Microsoft's C++ binary compatibility guide](https://learn.microsoft.com/en-us/cpp/porting/binary-compat-2015-2017) for linker and Redistributable requirements.
 
 For details on building your
 own and also on how to use different versions and additional libraries
@@ -163,8 +159,8 @@ Generated solution
 
 - Go to the source path (e.g. `cd D:\projects\sumo`)
 - Create a build directory (e.g. `mkdir cmake-build && cd cmake-build`)
-- Run CMake with the correct Visual Studio version (e.g. `cmake .. -G "Visual Studio 16 2019 Win64"`)
-  - For a list of all possible generators run `cmake --help`
+- Run CMake with the generator that matches your Visual Studio version. For Visual Studio 2026, use CMake 4.2 or newer and run `cmake .. -G "Visual Studio 18 2026" -A x64`.
+  - For a list of available generators, run `cmake --help`.
 - Open the solution *D:\\projects\\sumo\\cmake-build\\SUMO.sln*
   - Or build from the command line using `cmake --build . --config Release`
 
