@@ -93,10 +93,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="2" response="0000" foes="0011" cont="0"/>
         <request index="3" response="0000" foes="0011" cont="0"/>
     </junction>
-    <junction id="E" type="priority" x="100.00" y="100.00" incLanes="CE_0 CE_1" intLanes=":E_0_0" shape="100.00,100.00 100.00,93.05 100.00,100.00">
+    <junction id="E" type="priority" x="100.00" y="100.00" incLanes="CE_0 CE_1" intLanes=":E_0_0" shape="99.11,93.05 103.20,93.05 103.20,102.93 99.11,102.93">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="S" type="priority" x="0.00" y="0.00" incLanes="CS_0 CS_1" intLanes=":S_0_0" shape="0.00,0.00 -6.20,0.00 0.00,0.00">
+    <junction id="S" type="priority" x="0.00" y="0.00" incLanes="CS_0 CS_1" intLanes=":S_0_0" shape="-6.20,0.89 -6.20,-3.20 2.93,-3.20 2.93,0.89">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

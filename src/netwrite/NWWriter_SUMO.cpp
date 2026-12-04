@@ -31,7 +31,9 @@
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/SUMOVehicleClass.h>
+#include <utils/geom/Boundary.h>
 #include <utils/geom/GeomConvHelper.h>
+#include <utils/common/StdDefs.h>
 #include <utils/sysframe/XMLHelpers.h>
 #include <netbuild/NBEdge.h>
 #include <netbuild/NBEdgeCont.h>
@@ -617,6 +619,95 @@ NWWriter_SUMO::writeLane(OutputDevice& into, const std::string& lID,
 }
 
 
+static PositionVector
+getJunctionShapeForOutput(const NBNode& node, bool writeInternalLanes) {
+    PositionVector shape = node.getShape().simplified();
+    const auto& incoming = node.getIncomingEdges();
+    const auto& outgoing = node.getOutgoingEdges();
+    const bool opposingEdges = incoming.size() == 1 && outgoing.size() == 1
+                              && incoming.front()->getFromNode() == outgoing.front()->getToNode();
+    if (node.hasCustomShape() || shape.size() < 2 || (node.getEdges().size() != 1 && !opposingEdges)) {
+        return shape;
+    }
+
+    // The small junction shape has already served as the boundary for cutting the edges.
+    const auto& lane = (incoming.empty() ? outgoing.front() : incoming.front())->getLaneShape(0);
+    if (lane.size() < 2) {
+        return shape;
+    }
+    const Position direction = incoming.empty() ? lane[0] - lane[1] : lane[-1] - lane[-2];
+    const double directionLength = direction.length2D();
+    if (directionLength < NUMERICAL_EPS) {
+        return shape;
+    }
+    const Position outward(direction.x() / directionLength, direction.y() / directionLength);
+    const Position across(-outward.y(), outward.x());
+    const Position& origin = node.getPosition();
+    Boundary bounds;
+    const auto include = [&](const Position& point) {
+        const Position offset = point - origin;
+        bounds.add(offset.dotProduct(outward), offset.dotProduct(across));
+    };
+    for (const Position& point : shape) {
+        include(point);
+    }
+    if (bounds.getWidth() > POSITION_EPS || bounds.getHeight() < NUMERICAL_EPS) {
+        return shape;
+    }
+
+    const double outwardLimit = bounds.xmin() + POSITION_EPS;
+    if (opposingEdges && writeInternalLanes) {
+        const NBEdge* source = incoming.front();
+        for (const auto& turn : source->getConnections()) {
+            if (turn.toEdge != outgoing.front()) {
+                continue;
+            }
+            const NBEdge::Lane& successor = turn.toEdge->getLanes()[turn.toLane];
+            const auto includeLane = [&](const PositionVector& center, bool isVia) {
+                if (center.size() < 2) {
+                    return;
+                }
+                const double width = source->getInternalLaneWidth(node, turn, successor, isVia);
+                const double halfWidth = (width == NBEdge::UNSPECIFIED_WIDTH ? SUMO_const_laneWidth : width) / 2;
+                // Cover each flat-sided segment and the round joins between segments.
+                include(center.front());
+                for (int i = 1; i < (int)center.size(); i++) {
+                    const Position& from = center[i - 1];
+                    const Position& to = center[i];
+                    include(to);
+                    if (from.distanceTo2D(to) > 0) {
+                        const Position side = PositionVector::sideOffset(from, to, halfWidth);
+                        include(from - side);
+                        include(from + side);
+                        include(to - side);
+                        include(to + side);
+                    }
+                    if (i + 1 < (int)center.size()) {
+                        const Position offset = to - origin;
+                        const double depth = offset.dotProduct(outward);
+                        const double lateral = offset.dotProduct(across);
+                        bounds.add(depth - halfWidth, lateral - halfWidth);
+                        bounds.add(depth + halfWidth, lateral + halfWidth);
+                    }
+                }
+            };
+            includeLane(turn.shape, false);
+            if (turn.haveVia) {
+                includeLane(turn.viaShape, true);
+            }
+        }
+    }
+
+    const double far = MAX2(bounds.xmax(), outwardLimit);
+    return PositionVector({
+        origin + outward * bounds.xmin() + across * bounds.ymin(),
+        origin + outward * far + across * bounds.ymin(),
+        origin + outward * far + across * bounds.ymax(),
+        origin + outward * bounds.xmin() + across * bounds.ymax()
+    });
+}
+
+
 void
 NWWriter_SUMO::writeJunction(OutputDevice& into, const NBNode& n) {
     // write the attributes
@@ -666,7 +757,7 @@ NWWriter_SUMO::writeJunction(OutputDevice& into, const NBNode& n) {
     }
     into.writeAttr(SUMO_ATTR_INTLANES, intLanes);
     // close writing
-    into.writeAttr(SUMO_ATTR_SHAPE, n.getShape().simplified());
+    into.writeAttr(SUMO_ATTR_SHAPE, getJunctionShapeForOutput(n, !OptionsCont::getOptions().getBool("no-internal-links")));
     // write optional radius
     if (n.getRadius() != NBNode::UNSPECIFIED_RADIUS) {
         into.writeAttr(SUMO_ATTR_RADIUS, n.getRadius());

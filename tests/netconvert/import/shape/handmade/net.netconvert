@@ -45,7 +45,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="fancyedge_0" index="0" speed="13.89" length="1356.22" shape="0.00,59.00 339.00,216.00 570.00,0.00 894.00,196.00 1116.00,13.00"/>
     </edge>
 
-    <junction id="0" type="dead_end" x="0.00" y="59.00" incLanes="" intLanes="" shape="-0.67,60.45 0.67,57.55"/>
-    <junction id="1" type="dead_end" x="1116.00" y="13.00" incLanes="fancyedge_0" intLanes="" shape="1114.98,11.77 1117.02,14.23"/>
+    <junction id="0" type="dead_end" x="0.00" y="59.00" incLanes="" intLanes="" shape="-0.67,60.45 -0.76,60.41 0.58,57.51 0.67,57.55"/>
+    <junction id="1" type="dead_end" x="1116.00" y="13.00" incLanes="fancyedge_0" intLanes="" shape="1114.98,11.77 1115.06,11.70 1117.09,14.17 1117.02,14.23"/>
 
 </net>

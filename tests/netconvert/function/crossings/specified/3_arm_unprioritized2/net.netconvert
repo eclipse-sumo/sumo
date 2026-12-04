@@ -63,9 +63,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="37356409_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="11.11" length="94.69" shape="100.00,0.00 100.00,94.69"/>
     </edge>
 
-    <junction id="338538580" type="dead_end" x="0.00" y="100.00" incLanes="" intLanes="" shape="0.00,101.89 0.00,96.69"/>
-    <junction id="432715440" type="dead_end" x="200.00" y="100.00" incLanes="30616907#1_0 30616907#1_1" intLanes="" shape="200.00,96.69 200.00,101.89"/>
-    <junction id="436051053" type="dead_end" x="100.00" y="0.00" incLanes="" intLanes="" shape="98.40,0.00 101.60,0.00"/>
+    <junction id="338538580" type="dead_end" x="0.00" y="100.00" incLanes="" intLanes="" shape="0.00,101.89 -0.10,101.89 -0.10,96.69 0.00,96.69"/>
+    <junction id="432715440" type="dead_end" x="200.00" y="100.00" incLanes="30616907#1_0 30616907#1_1" intLanes="" shape="200.00,96.69 200.10,96.69 200.10,101.89 200.00,101.89"/>
+    <junction id="436051053" type="dead_end" x="100.00" y="0.00" incLanes="" intLanes="" shape="98.40,0.00 98.40,-0.10 101.60,-0.10 101.60,0.00"/>
     <junction id="436051055" type="priority" x="100.00" y="100.00" incLanes="37356409_0 30616907#0_0 30616907#0_1 :436051055_w1_0" intLanes=":436051055_0_0 :436051055_1_0 :436051055_c0_0" shape="103.60,101.89 103.60,96.69 102.49,96.47 102.10,96.19 101.82,95.80 101.66,95.30 101.60,94.69 98.40,94.69 98.18,95.80 97.90,96.19 97.51,96.47 97.01,96.63 96.40,96.69 96.40,101.89">
         <request index="0" response="000" foes="110" cont="0"/>
         <request index="1" response="001" foes="001" cont="0"/>

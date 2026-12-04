@@ -70,7 +70,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="4014_0" index="0" speed="13.90" length="70.67" shape="133.08,246.96 144.99,261.82 161.27,300.48"/>
     </edge>
 
-    <junction id="10724" type="priority" x="61.75" y="0.00" incLanes="-10575_0" intLanes="" shape="61.81,-0.01 65.00,-0.29 58.52,0.28">
+    <junction id="10724" type="priority" x="61.75" y="0.00" incLanes="-10575_0" intLanes="" shape="58.52,0.28 58.51,0.18 64.99,-0.38 65.00,-0.28">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="10731" type="priority" x="126.88" y="241.87" incLanes="-4014_0 10573_0" intLanes="" shape="129.25,250.02 134.32,245.95 132.27,242.84 131.65,241.36 131.29,239.95 131.21,238.60 131.40,237.31 128.29,236.52 127.62,239.07 127.01,240.99 126.28,242.49 125.27,243.80 123.82,245.17 121.76,246.80 123.70,249.35 125.70,248.36 126.64,248.33 127.55,248.59 128.42,249.15">
@@ -78,10 +78,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="001"/>
     </junction>
-    <junction id="10732" type="priority" x="159.75" y="301.12" incLanes="4014_0" intLanes="" shape="159.71,301.14 162.75,299.86 159.80,301.10">
+    <junction id="10732" type="priority" x="159.75" y="301.12" incLanes="4014_0" intLanes="" shape="162.75,299.86 162.79,299.95 159.75,301.23 159.71,301.14">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="13439" type="priority" x="0.00" y="260.50" incLanes="-10404_0" intLanes="" shape="0.02,260.47 1.80,257.81 -1.80,263.20">
+    <junction id="13439" type="priority" x="0.00" y="260.50" incLanes="-10404_0" intLanes="" shape="-1.80,263.20 -1.88,263.15 1.72,257.75 1.80,257.81">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="17394" type="priority" x="100.31" y="250.25" incLanes="-10405_0 10404_0" intLanes="" shape="104.25,254.83 105.17,251.76 102.02,250.90 99.54,250.27 97.54,249.57 95.81,248.52 94.16,246.83 92.39,244.20 90.26,246.89 90.99,248.64 91.00,249.35 90.78,249.93 90.33,250.41 89.65,250.76 91.92,256.85 94.45,255.82 96.39,254.96 98.04,254.35 99.69,254.07 101.67,254.20">

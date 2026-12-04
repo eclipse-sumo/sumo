@@ -136,7 +136,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="gneJ13" type="rail_signal" x="-50.00" y="50.00" incLanes="gneE14_0" intLanes=":gneJ13_0_0" shape="-49.34,51.60 -49.34,48.40 -51.60,50.66 -50.93,51.18 -50.57,51.37 -50.18,51.50 -49.77,51.57">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="gneJ17" type="dead_end" x="-150.00" y="0.00" incLanes="" intLanes="" shape="-150.00,1.60 -150.00,-1.60"/>
+    <junction id="gneJ17" type="dead_end" x="-150.00" y="0.00" incLanes="" intLanes="" shape="-150.00,1.60 -150.10,1.60 -150.10,-1.60 -150.00,-1.60"/>
     <junction id="gneJ18" type="priority" x="-100.00" y="0.00" incLanes="gneE18_0" intLanes=":gneJ18_0_0 :gneJ18_1_0" shape="-97.34,4.92 -95.08,2.66 -95.50,2.07 -95.50,1.87 -95.35,1.72 -95.07,1.63 -94.64,1.60 -94.64,-1.60 -102.16,-1.60 -102.16,1.60 -100.96,1.97 -100.21,2.43 -99.35,3.08 -98.40,3.91">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>

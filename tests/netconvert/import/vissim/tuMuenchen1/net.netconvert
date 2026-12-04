@@ -130,7 +130,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="000" cont="0"/>
         <request index="2" response="000" foes="000" cont="0"/>
     </junction>
-    <junction id="10-begin" type="dead_end" x="442.24" y="1182.40" incLanes="" intLanes="" shape="443.75,1181.86 440.74,1182.94"/>
+    <junction id="10-begin" type="dead_end" x="442.24" y="1182.40" incLanes="" intLanes="" shape="443.75,1181.86 443.78,1181.95 440.77,1183.04 440.73,1182.94"/>
     <junction id="2" type="priority" x="98.18" y="281.57" incLanes="2_0 2_1" intLanes=":2_0_0 :2_0_1" shape="95.79,284.92 101.95,283.20 99.57,275.48 90.43,278.44 92.14,280.99 93.17,281.66 94.19,282.33 95.09,283.31">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
@@ -151,12 +151,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="000" cont="0"/>
         <request index="2" response="000" foes="000" cont="0"/>
     </junction>
-    <junction id="5-end" type="dead_end" x="0.00" y="0.00" incLanes="5_0 5_1 5_2" intLanes="" shape="-4.21,2.31 4.21,-2.31"/>
+    <junction id="5-end" type="dead_end" x="0.00" y="0.00" incLanes="5_0 5_1 5_2" intLanes="" shape="-4.21,2.31 -4.26,2.22 4.16,-2.39 4.21,-2.31"/>
     <junction id="6" type="priority" x="408.42" y="1088.56" incLanes="10_0" intLanes=":6_0_0" shape="407.96,1092.01 410.97,1090.92 410.74,1088.82 411.47,1087.25 412.68,1085.95 413.87,1084.65 414.55,1083.10 414.22,1081.04 405.36,1084.73">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="8-end" type="dead_end" x="17.50" y="59.06" incLanes="8_0 8_1 8_2" intLanes="" shape="13.12,61.02 21.88,57.10"/>
-    <junction id="9-begin" type="dead_end" x="418.94" y="1165.16" incLanes="" intLanes="" shape="420.45,1164.62 417.43,1165.69"/>
+    <junction id="8-end" type="dead_end" x="17.50" y="59.06" incLanes="8_0 8_1 8_2" intLanes="" shape="13.12,61.02 13.08,60.93 21.84,57.01 21.88,57.10"/>
+    <junction id="9-begin" type="dead_end" x="418.94" y="1165.16" incLanes="" intLanes="" shape="420.45,1164.62 420.48,1164.72 417.47,1165.79 417.43,1165.70"/>
 
     <connection from="1" to="2" fromLane="0" toLane="0" via=":1_0_0" dir="s" state="M"/>
     <connection from="1" to="2" fromLane="1" toLane="1" via=":1_0_1" dir="s" state="M"/>

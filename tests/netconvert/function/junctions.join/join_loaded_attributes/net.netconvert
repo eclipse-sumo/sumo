@@ -144,14 +144,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="1"  state="rrrrrrrrrrrrrrrr"/>
     </tlLogic>
 
-    <junction id="gneJ10" type="dead_end" x="119.19" y="53.02" incLanes="" intLanes="" shape="119.15,51.42 119.23,54.62"/>
-    <junction id="gneJ12" type="dead_end" x="54.61" y="101.64" incLanes="gneE6_0" intLanes="" shape="56.20,101.80 53.02,101.48"/>
-    <junction id="gneJ13" type="dead_end" x="38.48" y="100.14" incLanes="" intLanes="" shape="40.08,100.24 36.88,100.04"/>
-    <junction id="gneJ15" type="dead_end" x="0.00" y="46.27" incLanes="gneE8_0" intLanes="" shape="-0.23,47.85 0.23,44.69"/>
-    <junction id="gneJ2" type="dead_end" x="62.89" y="0.71" incLanes="" intLanes="" shape="61.31,0.45 64.47,0.97"/>
-    <junction id="gneJ6" type="dead_end" x="110.29" y="36.45" incLanes="gneE2_0" intLanes="" shape="110.33,34.85 110.25,38.05"/>
-    <junction id="gneJ7" type="dead_end" x="1.68" y="29.85" incLanes="" intLanes="" shape="1.53,31.44 1.83,28.26"/>
-    <junction id="gneJ8" type="dead_end" x="49.04" y="0.00" incLanes="gneE4_0" intLanes="" shape="47.44,-0.05 50.64,0.05"/>
+    <junction id="gneJ10" type="dead_end" x="119.19" y="53.02" incLanes="" intLanes="" shape="119.15,51.42 119.25,51.42 119.33,54.62 119.23,54.62"/>
+    <junction id="gneJ12" type="dead_end" x="54.61" y="101.64" incLanes="gneE6_0" intLanes="" shape="56.20,101.80 56.19,101.90 53.01,101.58 53.02,101.48"/>
+    <junction id="gneJ13" type="dead_end" x="38.48" y="100.14" incLanes="" intLanes="" shape="40.08,100.24 40.07,100.33 36.88,100.14 36.88,100.04"/>
+    <junction id="gneJ15" type="dead_end" x="0.00" y="46.27" incLanes="gneE8_0" intLanes="" shape="-0.23,47.85 -0.33,47.84 0.14,44.67 0.23,44.69"/>
+    <junction id="gneJ2" type="dead_end" x="62.89" y="0.71" incLanes="" intLanes="" shape="61.31,0.45 61.33,0.35 64.49,0.87 64.47,0.97"/>
+    <junction id="gneJ6" type="dead_end" x="110.29" y="36.45" incLanes="gneE2_0" intLanes="" shape="110.33,34.85 110.43,34.85 110.35,38.05 110.25,38.05"/>
+    <junction id="gneJ7" type="dead_end" x="1.68" y="29.85" incLanes="" intLanes="" shape="1.53,31.44 1.43,31.43 1.73,28.25 1.83,28.26"/>
+    <junction id="gneJ8" type="dead_end" x="49.04" y="0.00" incLanes="gneE4_0" intLanes="" shape="47.44,-0.05 47.44,-0.15 50.64,-0.05 50.64,0.05"/>
     <junction id="joinedNode" type="traffic_light" x="50.91" y="43.61" z="2.00" incLanes="gneE5_0 gneE0_0 gneE3_0 gneE7_0" intLanes=":joinedNode_0_0 :joinedNode_1_0 :joinedNode_16_0 :joinedNode_17_0 :joinedNode_4_0 :joinedNode_5_0 :joinedNode_18_0 :joinedNode_19_0 :joinedNode_8_0 :joinedNode_9_0 :joinedNode_20_0 :joinedNode_21_0 :joinedNode_12_0 :joinedNode_13_0 :joinedNode_22_0 :joinedNode_23_0" shape="64.73,55.91,2.00 65.25,33.81,2.00 61.93,33.19,2.00 60.84,32.50,2.00 60.14,31.54,2.00 59.83,30.33,2.00 59.90,28.85,2.00 46.52,28.37,2.00 45.62,30.52,2.00 44.55,31.20,2.00 43.07,31.62,2.00 41.18,31.78,2.00 38.88,31.68,2.00 35.68,53.18,2.00 37.85,53.97,2.00 38.59,54.66,2.00 39.09,55.54,2.00 39.35,56.63,2.00 39.39,57.91,2.00 60.34,59.99,2.00 61.00,57.76,2.00 61.63,56.98,2.00 62.47,56.41,2.00 63.50,56.05,2.00">
         <request index="0"  response="0000000000100000" foes="1000010000100000" cont="0"/>
         <request index="1"  response="0111000001100000" foes="0111110001100000" cont="0"/>

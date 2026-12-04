@@ -138,8 +138,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="5"  state="rr"/>
     </tlLogic>
 
-    <junction id="J0" type="dead_end" x="0.00" y="188.21" incLanes="" intLanes="" shape="1.43,191.07 -1.43,185.35"/>
-    <junction id="J1" type="dead_end" x="14.30" y="217.89" incLanes="E6_0 E6_1" intLanes="" shape="15.73,220.75 12.87,215.03"/>
+    <junction id="J0" type="dead_end" x="0.00" y="188.21" incLanes="" intLanes="" shape="1.43,191.07 1.34,191.12 -1.52,185.39 -1.43,185.35"/>
+    <junction id="J1" type="dead_end" x="14.30" y="217.89" incLanes="E6_0 E6_1" intLanes="" shape="15.73,220.75 15.65,220.80 12.78,215.07 12.87,215.03"/>
     <junction id="J10" type="traffic_light" x="255.48" y="62.73" incLanes="E18_0 E18_1" intLanes="" shape="257.06,65.51 254.11,59.84 254.01,59.89 256.74,65.67">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
@@ -151,10 +151,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="J12" type="traffic_light" x="296.49" y="86.23" incLanes="E11_0" intLanes="" shape="297.34,87.59 295.90,84.74 295.66,84.86 297.06,87.73">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="J13" type="dead_end" x="393.71" y="5.17" incLanes="E10_0 E10_1" intLanes="" shape="392.24,2.33 395.18,8.01"/>
-    <junction id="J14" type="dead_end" x="381.27" y="0.00" incLanes="E13_0 E13_1" intLanes="" shape="379.85,-2.87 382.69,2.87"/>
-    <junction id="J15" type="dead_end" x="417.11" y="17.18" incLanes="" intLanes="" shape="415.69,14.31 418.53,20.05"/>
-    <junction id="J16" type="dead_end" x="420.57" y="23.45" incLanes="" intLanes="" shape="419.84,22.03 421.30,24.87"/>
+    <junction id="J13" type="dead_end" x="393.71" y="5.17" incLanes="E10_0 E10_1" intLanes="" shape="392.24,2.33 392.32,2.28 395.27,7.96 395.18,8.01"/>
+    <junction id="J14" type="dead_end" x="381.27" y="0.00" incLanes="E13_0 E13_1" intLanes="" shape="379.85,-2.87 379.94,-2.91 382.78,2.82 382.69,2.87"/>
+    <junction id="J15" type="dead_end" x="417.11" y="17.18" incLanes="" intLanes="" shape="415.69,14.31 415.78,14.27 418.62,20.00 418.53,20.05"/>
+    <junction id="J16" type="dead_end" x="420.57" y="23.45" incLanes="" intLanes="" shape="419.84,22.03 419.93,21.98 421.39,24.83 421.30,24.87"/>
     <junction id="J17" type="priority" x="267.64" y="80.17" incLanes="E8_0 E8_1 E7_0 E7_1 E17_0 E9_0 E9_1" intLanes="" shape="262.87,101.83 286.76,93.37 290.22,84.17 276.69,60.34 274.56,61.04 273.64,60.93 272.81,60.50 272.08,59.77 271.44,58.73 268.57,60.14 266.88,63.81 263.73,66.29 259.05,69.21 252.83,72.57 245.08,76.35 257.30,100.19 259.50,99.56 260.47,99.69 261.36,100.11 262.16,100.82">
         <request index="0"  response="0000000110000" foes="0001100110000"/>
         <request index="1"  response="1110011110000" foes="1110011110000"/>
@@ -170,8 +170,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="11" response="0000000000000" foes="0001111000110"/>
         <request index="12" response="0000000111000" foes="0001110111110"/>
     </junction>
-    <junction id="J2" type="dead_end" x="18.92" y="228.20" incLanes="E4_0" intLanes="" shape="19.65,229.62 18.19,226.78"/>
-    <junction id="J3" type="dead_end" x="5.17" y="198.87" incLanes="" intLanes="" shape="6.60,201.73 3.74,196.01"/>
+    <junction id="J2" type="dead_end" x="18.92" y="228.20" incLanes="E4_0" intLanes="" shape="19.65,229.62 19.56,229.67 18.10,226.82 18.19,226.78"/>
+    <junction id="J3" type="dead_end" x="5.17" y="198.87" incLanes="" intLanes="" shape="6.60,201.73 6.51,201.78 3.65,196.05 3.74,196.01"/>
     <junction id="J4" type="priority" x="266.06" y="100.96" incLanes="E2_0 E5_0 E5_1" intLanes="" shape="268.35,108.08 271.12,106.48 270.52,104.34 270.76,103.37 271.37,102.48 272.34,101.66 273.67,100.91 270.94,95.12 268.73,95.68 267.76,95.53 266.87,95.10 266.08,94.38 265.37,93.38 259.83,96.59 260.92,99.34 260.96,100.50 260.65,101.52 260.01,102.39 259.03,103.11 260.61,105.89 263.63,104.91 264.98,105.06 266.21,105.64 267.34,106.65">
         <request index="0" response="00000" foes="01000"/>
         <request index="1" response="00000" foes="11000"/>

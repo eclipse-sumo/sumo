@@ -249,7 +249,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="e_x1_1" index="1" speed="60.00" length="500.00" shape="3698.40,500.00 3698.40,0.00"/>
     </edge>
 
-    <junction id="n_m0" type="dead_end" x="0.00" y="500.00" incLanes="" intLanes="" shape="0.00,500.00 0.00,490.40"/>
+    <junction id="n_m0" type="dead_end" x="0.00" y="500.00" incLanes="" intLanes="" shape="0.00,500.00 -0.10,500.00 -0.10,490.40 0.00,490.40"/>
     <junction id="n_m1" type="priority" x="500.00" y="500.00" incLanes="e_m0_0 e_m0_1 e_m0_2" intLanes=":n_m1_0_0 :n_m1_0_1 :n_m1_0_2" shape="500.00,500.00 500.00,490.40 500.00,500.00">
         <request index="0" response="000" foes="000" cont="0"/>
         <request index="1" response="000" foes="000" cont="0"/>
@@ -336,12 +336,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="3" response="00000" foes="00000" cont="0"/>
         <request index="4" response="00000" foes="00000" cont="0"/>
     </junction>
-    <junction id="n_x0" type="dead_end" x="3700.00" y="1000.00" incLanes="" intLanes="" shape="3700.00,1000.00 3693.60,1000.00"/>
+    <junction id="n_x0" type="dead_end" x="3700.00" y="1000.00" incLanes="" intLanes="" shape="3700.00,1000.00 3700.00,1000.10 3693.60,1000.10 3693.60,1000.00"/>
     <junction id="n_x1" type="priority" x="3700.00" y="500.00" incLanes="e_x0_0 e_x0_1" intLanes=":n_x1_0_0 :n_x1_0_1" shape="3693.60,500.00 3700.00,500.00 3693.60,500.00">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="n_x2" type="dead_end" x="3700.00" y="0.00" incLanes="e_x1_0 e_x1_1" intLanes="" shape="3693.60,0.00 3700.00,0.00"/>
+    <junction id="n_x2" type="dead_end" x="3700.00" y="0.00" incLanes="e_x1_0 e_x1_1" intLanes="" shape="3693.60,0.00 3693.60,-0.10 3700.00,-0.10 3700.00,0.00"/>
 
     <connection from="e_m0" to="e_m1" fromLane="0" toLane="0" via=":n_m1_0_0" dir="s" state="M"/>
     <connection from="e_m0" to="e_m1" fromLane="1" toLane="1" via=":n_m1_0_1" dir="s" state="M"/>

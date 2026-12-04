@@ -56,8 +56,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="d_1" index="1" disallow="pedestrian bicycle tram rail_urban rail rail_electric ship" speed="27.78" length="1724.97" shape="1473.30,957.84,5.00 1374.99,930.72,5.00 1261.39,898.23,5.00 1125.63,862.34,5.00 1061.59,838.94,5.00 989.01,806.80,5.00 930.25,771.70,5.00 875.58,733.77,5.00 830.69,694.17,5.00 620.25,497.50,5.00 496.74,382.81,5.00 410.59,302.79,5.00 231.76,151.61,5.00 123.00,58.15,5.00 80.38,28.02,5.00 79.44,27.65,5.00"/>
     </edge>
 
-    <junction id="V" type="dead_end" x="1473.73" y="956.30" z="5.00" incLanes="" intLanes="" shape="1473.73,956.30,5.00 1472.03,962.47,5.00"/>
-    <junction id="W" type="dead_end" x="183.37" y="124.33" z="5.00" incLanes="" intLanes="" shape="183.37,124.33,5.00 179.28,129.25,5.00"/>
+    <junction id="V" type="dead_end" x="1473.73" y="956.30" z="5.00" incLanes="" intLanes="" shape="1473.73,956.30,5.00 1473.83,956.33,5.00 1472.12,962.50,5.00 1472.03,962.47,5.00"/>
+    <junction id="W" type="dead_end" x="183.37" y="124.33" z="5.00" incLanes="" intLanes="" shape="183.37,124.33,5.00 183.45,124.39,5.00 179.36,129.32,5.00 179.28,129.25,5.00"/>
     <junction id="X" type="priority" x="69.80" y="30.01" z="5.00" incLanes="a_0 a_1" intLanes="" shape="68.50,37.25,5.00 72.59,32.33,5.00 70.48,30.60,5.00 69.72,30.03,5.00 68.93,29.49,5.00 67.95,28.87,5.00 66.62,28.05,5.00 64.94,30.77,5.00 66.63,32.79,5.00 66.83,33.85,5.00 67.01,34.95,5.00 67.47,36.08,5.00">
         <request index="0" response="0" foes="0"/>
     </junction>
@@ -66,7 +66,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="Z" type="dead_end" x="0.00" y="0.00" z="5.00" incLanes="c_0 c_1 c_2" intLanes="" shape="-2.30,9.32,5.00 -0.00,-0.00,5.00"/>
+    <junction id="Z" type="dead_end" x="0.00" y="0.00" z="5.00" incLanes="c_0 c_1 c_2" intLanes="" shape="-2.30,9.32,5.00 -2.40,9.30,5.00 -0.10,-0.02,5.00 0.00,0.00,5.00"/>
 
     <connection from="a" to="b" fromLane="1" toLane="0" dir="s" state="M"/>
     <connection from="b" to="c" fromLane="0" toLane="0" dir="s" state="M"/>

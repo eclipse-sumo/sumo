@@ -196,14 +196,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="19" response="000010110000000100100" foes="000011111111000110110" cont="0"/>
         <request index="20" response="000010010000100100100" foes="000011010000110110110" cont="1"/>
     </junction>
-    <junction id="gneJ10" type="dead_end" x="583.53" y="166.27" incLanes="" intLanes="" shape="583.53,166.27 583.24,174.61"/>
-    <junction id="gneJ13" type="dead_end" x="352.15" y="286.25" incLanes="SN2_0" intLanes="" shape="355.65,286.39 352.15,286.25"/>
-    <junction id="gneJ14" type="dead_end" x="352.32" y="278.93" incLanes="" intLanes="" shape="352.32,278.93 345.83,278.67"/>
-    <junction id="gneJ16" type="dead_end" x="25.85" y="152.39" incLanes="" intLanes="" shape="25.85,152.39 26.06,144.04"/>
-    <junction id="gneJ19" type="dead_end" x="0.00" y="152.03" incLanes="EW2_0 EW2_1" intLanes="" shape="-0.13,157.03 0.00,152.03"/>
-    <junction id="gneJ5" type="dead_end" x="359.21" y="29.22" incLanes="NS2_0" intLanes="" shape="355.71,29.07 359.21,29.22"/>
-    <junction id="gneJ6" type="dead_end" x="360.47" y="0.00" incLanes="" intLanes="" shape="360.47,0.00 366.96,0.27"/>
-    <junction id="gneJ9" type="dead_end" x="600.07" y="166.42" incLanes="WE2_0 WE2_1" intLanes="" shape="600.23,161.42 600.07,166.42"/>
+    <junction id="gneJ10" type="dead_end" x="583.53" y="166.27" incLanes="" intLanes="" shape="583.53,166.27 583.63,166.27 583.34,174.62 583.24,174.61"/>
+    <junction id="gneJ13" type="dead_end" x="352.15" y="286.25" incLanes="SN2_0" intLanes="" shape="355.65,286.39 355.64,286.49 352.15,286.35 352.15,286.25"/>
+    <junction id="gneJ14" type="dead_end" x="352.32" y="278.93" incLanes="" intLanes="" shape="352.32,278.93 352.32,279.03 345.82,278.77 345.83,278.67"/>
+    <junction id="gneJ16" type="dead_end" x="25.85" y="152.39" incLanes="" intLanes="" shape="25.85,152.39 25.75,152.39 25.96,144.04 26.06,144.04"/>
+    <junction id="gneJ19" type="dead_end" x="0.00" y="152.03" incLanes="EW2_0 EW2_1" intLanes="" shape="-0.13,157.03 -0.23,157.03 -0.10,152.03 0.00,152.03"/>
+    <junction id="gneJ5" type="dead_end" x="359.21" y="29.22" incLanes="NS2_0" intLanes="" shape="355.71,29.07 355.72,28.97 359.21,29.12 359.21,29.22"/>
+    <junction id="gneJ6" type="dead_end" x="360.47" y="0.00" incLanes="" intLanes="" shape="360.47,0.00 360.47,-0.10 366.97,0.17 366.96,0.27"/>
+    <junction id="gneJ9" type="dead_end" x="600.07" y="166.42" incLanes="WE2_0 WE2_1" intLanes="" shape="600.23,161.42 600.33,161.43 600.17,166.42 600.07,166.42"/>
 
     <junction id=":_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_21_0" type="internal" x="350.80" y="166.79" incLanes=":_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_2_0 EW1_1 EW1_2 NS1_1 SN1_1 WE1_0 WE1_1" intLanes=":_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_4_0 :_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_5_0 :_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_8_0 :_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_9_0 :_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_9_1 :_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_11_0 :_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_12_0 :_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_13_0 :_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_14_0 :_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_15_0 :_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_16_0 :_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_19_0 :_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_20_0"/>
     <junction id=":_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_22_0" type="internal" x="365.49" y="165.37" incLanes=":_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_3_0 EW1_0" intLanes=":_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_0_0 :_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_1_0 :_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_2_0 :_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_8_0 :_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_13_0 :_gneJ11_gneJ12_gneJ15_gneJ17_gneJ18_gneJ4_gneJ7_gneJ8_16_0"/>
