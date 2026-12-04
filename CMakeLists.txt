@@ -1058,9 +1058,29 @@ if (PYINSTALLER_FOUND AND EXISTS ${CMAKE_SOURCE_DIR}/tools/game/runner.spec)
     if (OPENSCENEGRAPH_FOUND)
         set(PYINSTALLER_ARGS -- osg)
     endif()
-    add_custom_target(game
-        COMMAND pyinstaller --noconfirm ${CMAKE_SOURCE_DIR}/tools/game/runner.spec ${PYINSTALLER_ARGS}
-    )
+    if (ISOLATED_BUILD)
+        if (WIN32 AND TARGET sumo-gui)
+            set(GAME_STAGE "${CMAKE_CURRENT_BINARY_DIR}/game")
+            add_custom_target(game
+                COMMAND ${CMAKE_COMMAND} -E remove_directory "${GAME_STAGE}"
+                COMMAND ${CMAKE_COMMAND} -E make_directory "${GAME_STAGE}/bin" "${SUMO_BIN_DIR}" "${CMAKE_BINARY_DIR}/data"
+                COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_SOURCE_DIR}/tools/game" "${GAME_STAGE}/tools/game"
+                COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_SOURCE_DIR}/tools/sumolib" "${GAME_STAGE}/tools/sumolib"
+                COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_SOURCE_DIR}/data" "${GAME_STAGE}/data"
+                COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_BINARY_DIR}/data" "${GAME_STAGE}/data"
+                COMMAND ${CMAKE_COMMAND} -E copy_directory "${SUMO_BIN_DIR}" "${GAME_STAGE}/bin"
+                COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:sumo>" "${GAME_STAGE}/bin/sumo.exe"
+                COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:sumo-gui>" "${GAME_STAGE}/bin/sumo-gui.exe"
+                COMMAND ${CMAKE_COMMAND} -E env "SUMO_HOME=${GAME_STAGE}" "SUMO_BINARY=${GAME_STAGE}/bin/sumo.exe"
+                    "${PYINSTALLER_FOUND}" --noconfirm "${GAME_STAGE}/tools/game/runner.spec" ${PYINSTALLER_ARGS}
+                VERBATIM
+            )
+        endif()
+    else()
+        add_custom_target(game
+            COMMAND pyinstaller --noconfirm "${CMAKE_SOURCE_DIR}/tools/game/runner.spec" ${PYINSTALLER_ARGS}
+        )
+    endif()
 endif()
 
 add_test(exampletest ${Python_EXECUTABLE} ${CMAKE_SOURCE_DIR}/docs/examples/runAll.py)
