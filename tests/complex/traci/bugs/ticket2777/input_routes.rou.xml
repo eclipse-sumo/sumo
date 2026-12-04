@@ -19,4 +19,8 @@
     <vehicle id="v3" depart="60" departSpeed="max" departPos="-1">
         <route edges="beg middle"/>
     </vehicle>
+    <!-- enough braking distance across two edge boundaries -->
+    <vehicle id="v4" depart="80" departSpeed="max" departPos="90">
+        <route edges="beg middle end"/>
+    </vehicle>
 </routes>
