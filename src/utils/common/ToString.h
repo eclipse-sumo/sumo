@@ -45,6 +45,13 @@
 #include <utils/vehicle/SUMOVTypeParameter.h>
 #include "StdDefs.h"
 
+#if defined(HAVE_FLOAT_TO_CHARS) && !defined(HAVE_FMT)
+#include <cfenv>
+#include <charconv>
+#include <cmath>
+#include <locale>
+#endif
+
 
 // ===========================================================================
 // class definitions
@@ -69,6 +76,18 @@ inline std::string toString(const double& val, std::streamsize accuracy) {
     // for the runtime wrapper see https://github.com/fmtlib/fmt/issues/3107
     return fmt::format(fmt::runtime("{:.{}f}"), val, accuracy);
 #else
+#ifdef HAVE_FLOAT_TO_CHARS
+    // Preserve stream formatting for custom locales, rounding modes and large values.
+    if (accuracy >= 0 && accuracy <= 32 && std::isfinite(val)
+            && std::fegetround() == FE_TONEAREST && std::locale() == std::locale::classic()) {
+        char buffer[64];
+        const auto result = std::to_chars(buffer, buffer + sizeof(buffer), val,
+                                         std::chars_format::fixed, static_cast<int>(accuracy));
+        if (result.ec == std::errc()) {
+            return std::string(buffer, result.ptr);
+        }
+    }
+#endif
     std::ostringstream oss;
     oss.setf(std::ios::fixed, std::ios::floatfield);
     oss << std::setprecision(accuracy);

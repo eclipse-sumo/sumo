@@ -186,6 +186,9 @@
 /* defined if fmt is available */
 #cmakedefine HAVE_FMT
 
+/* defined if std::to_chars supports floating-point values */
+#cmakedefine HAVE_FLOAT_TO_CHARS
+
 /* defined if FOX is available */
 #cmakedefine HAVE_FOX
 
