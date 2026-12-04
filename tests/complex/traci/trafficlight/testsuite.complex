@@ -45,3 +45,6 @@ getSpentDuration2
 
 # the function should reset when switching between programs
 getSpentDuration3
+
+# Preserve precedence when conflicting green streams turn yellow
+yellow_clearance_priority
