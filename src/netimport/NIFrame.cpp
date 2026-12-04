@@ -427,7 +427,7 @@ NIFrame::checkOptions(OptionsCont& oc) {
     if (oc.isSet("sumo-net-file")) {
         if (oc.isWriteable("no-turnarounds")) {
             // changed default since turnarounds are loaded from the net file.
-            oc.set("no-turnarounds", "true");
+            oc.setDefault("no-turnarounds", "true");
         }
         if (oc.isWriteable("offset.disable-normalization")) {
             // changed default since we wish to preserve the network as far as possible
