@@ -1,0 +1,7 @@
+type accel decel emergencyDecel
+subway 1.10 1.10 1.20
+cable 0.50 0.50 1.00
+passenger 2.60 4.50 9.00
+urbanRail 1.00 3.00 7.00
+highDecel 1.10 2.00 2.00
+explicit 0.40 0.60 1.50

@@ -937,6 +937,10 @@ SUMOVTypeParameter::getDefaultAccel(const SUMOVehicleClass vc) {
             return 1.;
         case SVC_RAIL_URBAN:
             return 1.;
+        case SVC_SUBWAY:
+            return 1.1;
+        case SVC_CABLE_CAR:
+            return 0.5;
         case SVC_RAIL:
             return 0.25;
         case SVC_RAIL_ELECTRIC:
@@ -971,6 +975,10 @@ SUMOVTypeParameter::getDefaultDecel(const SUMOVehicleClass vc) {
         case SVC_TRAM:
         case SVC_RAIL_URBAN:
             return 3.;
+        case SVC_SUBWAY:
+            return 1.1;
+        case SVC_CABLE_CAR:
+            return 0.5;
         case SVC_RAIL:
         case SVC_RAIL_ELECTRIC:
         case SVC_RAIL_FAST:
@@ -1007,6 +1015,12 @@ SUMOVTypeParameter::getDefaultEmergencyDecel(const SUMOVehicleClass vc, double d
             case SVC_TRAM:
             case SVC_RAIL_URBAN:
                 vcDecel = 7.;
+                break;
+            case SVC_SUBWAY:
+                vcDecel = 1.2;
+                break;
+            case SVC_CABLE_CAR:
+                vcDecel = 1.;
                 break;
             case SVC_RAIL:
             case SVC_RAIL_ELECTRIC:

@@ -6,3 +6,5 @@ save_and_load_vtype_params
 
 # Different ways of defining, setting and getting the vehicle (type) mass
 mass
+
+rail_class_dynamics
