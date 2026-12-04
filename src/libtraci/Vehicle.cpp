@@ -731,6 +731,12 @@ Vehicle::setStop(const std::string& vehID,
 
 
 void
+Vehicle::stopNow(const std::string& vehID, double duration, double until) {
+    setStop(vehID, "", libsumo::INVALID_DOUBLE_VALUE, 0, duration, libsumo::STOP_DEFAULT, libsumo::INVALID_DOUBLE_VALUE, until);
+}
+
+
+void
 Vehicle::replaceStop(const std::string& vehID,
                      int nextStopIndex,
                      const std::string& edgeID,
