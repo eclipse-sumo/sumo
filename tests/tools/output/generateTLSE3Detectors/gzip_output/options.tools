@@ -1,0 +1,2 @@
+-n "$SUMO_HOME/tests/tools/output/generateTLSE3Detectors/cross1ltl/input_net.net.xml"
+-o e3.add.xml.gz
