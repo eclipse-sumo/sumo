@@ -5138,6 +5138,19 @@ MSVehicle::updateFurtherLanes(std::vector<MSLane*>& furtherLanes, std::vector<do
 
 double
 MSVehicle::getBackPositionOnLane(const MSLane* lane, bool calledByGetPosition) const {
+#ifndef DEBUG_FURTHER
+    if (lane == myLane && !myLaneChangeModel->isOpposite()) {
+        // Preserve the lane length offset, including non-finite lengths.
+        const double laneLength = lane->getLength();
+        return myState.myPos - myType->getLength() + MIN2(0.0, laneLength - laneLength);
+    }
+#endif
+    return computeBackPositionOnLane(lane, calledByGetPosition);
+}
+
+
+double
+MSVehicle::computeBackPositionOnLane(const MSLane* lane, bool calledByGetPosition) const {
 #ifdef DEBUG_FURTHER
     if (DEBUG_COND) {
         std::cout << SIMTIME
