@@ -1324,12 +1324,13 @@ class attrs:
             timeThreshold = 15
             speedThreshold = 16
             expectArrival = 17
-            parameters = 19
-            parametersButton = 20
-            additionalFileButton = 22
-            additionalFile = 23
-            helpDialog = 24
-            reset = 25
+            detectInsertedLength = 18
+            parameters = 20
+            parametersButton = 21
+            additionalFileButton = 23
+            additionalFile = 24
+            helpDialog = 25
+            reset = 26
 
         class inspect:
             id = 2
@@ -1345,13 +1346,14 @@ class attrs:
             timeThreshold = 13
             speedThreshold = 14
             expectArrival = 15
-            parameters = 17
-            parametersButton = 18
-            frontButton = 20
-            additionalFileButton = 21
-            additionalFile = 22
-            helpDialog = 23
-            reset = 24
+            detectInsertedLength = 16
+            parameters = 18
+            parametersButton = 19
+            frontButton = 21
+            additionalFileButton = 22
+            additionalFile = 23
+            helpDialog = 24
+            reset = 25
 
         class inspectSelection:
             name = 2
@@ -1365,13 +1367,14 @@ class attrs:
             timeThreshold = 10
             speedThreshold = 11
             expectArrival = 12
-            parameters = 14
-            parametersButton = 15
-            frontButton = 17
-            additionalFileButton = 18
-            additionalFile = 19
-            helpDialog = 20
-            reset = 21
+            detectInsertedLength = 13
+            parameters = 15
+            parametersButton = 16
+            frontButton = 18
+            additionalFileButton = 19
+            additionalFile = 20
+            helpDialog = 21
+            reset = 22
 
     # entryExit
 
