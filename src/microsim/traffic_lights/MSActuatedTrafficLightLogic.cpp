@@ -254,6 +254,33 @@ MSActuatedTrafficLightLogic::init(NLDetectorBuilder& nb) {
             }
         }
     }
+    std::vector<std::set<MSInductLoop*> > additionalLoops(myPhases.size());
+    const std::string phaseDetectorPrefix = "phase-detectors:";
+    for (const auto& item : getParametersMap()) {
+        if (!StringUtils::startsWith(item.first, phaseDetectorPrefix)) {
+            continue;
+        }
+        const std::string phaseName = item.first.substr(phaseDetectorPrefix.size());
+        const int phase = StringUtils::isInt(phaseName) ? StringUtils::toInt(phaseName) : -1;
+        if (phase < 0 || phase >= (int)myPhases.size() || !myPhases[phase]->isGreenPhase()) {
+            throw ProcessError(TLF("Invalid green phase '%' in parameter '%' for actuated traffic light '%'.", phaseName, item.first, getID()));
+        }
+        auto& detectors = MSNet::getInstance()->getDetectorControl().getTypedDetectors(SUMO_TAG_INDUCTION_LOOP);
+        for (const std::string& id : StringTokenizer(item.second).getVector()) {
+            auto* loop = dynamic_cast<MSInductLoop*>(detectors.get(id));
+            if (loop == nullptr) {
+                loop = dynamic_cast<MSInductLoop*>(detectors.get(myDetectorPrefix + id));
+            }
+            if (loop == nullptr) {
+                throw ProcessError(TLF("Unknown induction loop '%' in parameter '%' for actuated traffic light '%'.", id, item.first, getID()));
+            }
+            if (inductLoopInfoMap.emplace(loop, (int)myInductLoops.size()).second) {
+                myInductLoops.emplace_back(loop, loop->getLane(), (int)myPhases.size(), myMaxGap, myJamThreshold);
+            }
+            additionalLoops[phase].insert(loop);
+        }
+        myAdditionalLoopsForPhase.resize(myPhases.size());
+    }
     // assign loops to phase index (myInductLoopsForPhase)
     //  check1: loops may not be used for a phase if there are other connections from the same lane that may not drive in that phase
     //            greenMinor is ambiguous as vehicles may not be able to drive
@@ -452,6 +479,13 @@ MSActuatedTrafficLightLogic::init(NLDetectorBuilder& nb) {
                     myInductLoopsForPhase.back().push_back(&loopInfo);
                     loopInfo.servedPhase[phaseIndex] = true;
                 }
+            }
+        }
+        for (MSInductLoop* loop : additionalLoops[phaseIndex]) {
+            if (loops.count(loop) == 0) {
+                InductLoopInfo& info = myInductLoops[inductLoopInfoMap.at(loop)];
+                myAdditionalLoopsForPhase[phaseIndex].push_back(&info);
+                info.servedPhase[phaseIndex] = true;
             }
         }
     }
@@ -909,6 +943,11 @@ MSActuatedTrafficLightLogic::trySwitch() {
             }
             loopInfo->lastGreenTime = now;
         }
+        if (!myAdditionalLoopsForPhase.empty()) {
+            for (InductLoopInfo* loopInfo : myAdditionalLoopsForPhase[myStep]) {
+                loopInfo->lastGreenTime = now;
+            }
+        }
     }
     // set the next event
 #ifdef DEBUG_PHASE_SELECTION
@@ -1118,6 +1157,11 @@ MSActuatedTrafficLightLogic::getPhasePriority(int step) const {
             if (aPersons != nullptr && aPersons->size() > 0) {
                 result += DEFAULT_CROSSING_PRIORITY;
             }
+        }
+    }
+    if (!myAdditionalLoopsForPhase.empty()) {
+        for (const InductLoopInfo* loopInfo : myAdditionalLoopsForPhase[step]) {
+            result += getDetectorPriority(*loopInfo);
         }
     }
     return result;
