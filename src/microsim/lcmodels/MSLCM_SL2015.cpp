@@ -1709,6 +1709,31 @@ MSLCM_SL2015::_wantsChangeSublane(
                                    << "\n";
 #endif
 
+    // A stopped leader beyond the next scheduled stop may skew the speed forecast.
+    bool stoppedBeyondNextStop = false;
+    if (laneOffset != 0 && !isOpposite() && leaders.hasStoppedVehicle() && myVehicle.hasStops()) {
+        const MSStop& stop = myVehicle.getNextStop();
+        if (stop.lane == myVehicle.getLane() && !stop.reached && !stop.pars.collision
+                && !stop.pars.breakDown && !stop.pars.onDemand && stop.getSpeed() <= SUMO_const_haltingSpeed) {
+            const double stopDist = stop.getEndPos(myVehicle) - getForwardPos();
+            if (stopDist >= 0) {
+                int rightmost;
+                int leftmost;
+                leaders.getSubLanes(&myVehicle, 0, rightmost, leftmost);
+                for (int i = rightmost; i <= leftmost; ++i) {
+                    const CLeaderDist leader = leaders[i];
+                    if (leader.first != nullptr) {
+                        if (leader.second < stopDist) {
+                            // A nearer leader can still make a speed-gain maneuver worthwhile.
+                            stoppedBeyondNextStop = false;
+                            break;
+                        }
+                        stoppedBeyondNextStop |= leader.first->isStopped();
+                    }
+                }
+            }
+        }
+    }
     if (!left) {
         // ONLY FOR CHANGING TO THE RIGHT
         // start keepRight maneuver when no speed loss is expected and continue
@@ -1815,7 +1840,7 @@ MSLCM_SL2015::_wantsChangeSublane(
 #endif
 
         // make changing on the right more attractive on bidi edges
-        if (latDist < 0 && mySpeedGainProbabilityRight >= myChangeProbThresholdRight * bidiRightFactor
+        if (!stoppedBeyondNextStop && latDist < 0 && mySpeedGainProbabilityRight >= myChangeProbThresholdRight * bidiRightFactor
                 && neighDist / MAX2(.1, myVehicle.getSpeed()) > mySpeedGainRemainTime) {
             ret |= LCA_SPEEDGAIN;
             if (!cancelRequest(ret | getLCA(ret, latDist), laneOffset)) {
@@ -1851,7 +1876,7 @@ MSLCM_SL2015::_wantsChangeSublane(
         }
 #endif
 
-        if (latDist > 0 && mySpeedGainProbabilityLeft > myChangeProbThresholdLeft &&
+        if (!stoppedBeyondNextStop && latDist > 0 && mySpeedGainProbabilityLeft > myChangeProbThresholdLeft &&
                 // if we leave our lane, we should be able to stay in the new
                 // lane for some time
                 (stayInLane || neighDist / MAX2(.1, myVehicle.getSpeed()) > mySpeedGainRemainTime)) {
