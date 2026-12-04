@@ -23,6 +23,8 @@
 #include <set>
 #include <vector>
 #include <map>
+#include <memory>
+#include <utility>
 #include <utils/common/Parameterised.h>
 #include <utils/common/SUMOTime.h>
 #include "MSDevice_Taxi.h"
@@ -230,7 +232,26 @@ protected:
     /// @brief the duration before canceling unreachable reservations
     SUMOTime myKeepUnreachableResTime;
 
-    std::map<std::string, std::vector<Reservation*> > myGroupReservations;
+    /// @brief Pending reservations in insertion order, with a route index for large groups.
+    class PendingReservations {
+    public:
+        const std::vector<Reservation*>& all() const {
+            return myReservations;
+        }
+        const std::vector<Reservation*>* findRoute(const MSEdge* from, const MSEdge* to) const;
+        void add(Reservation* res);
+        void erase(std::vector<Reservation*>::const_iterator pos);
+
+    private:
+        using Route = std::pair<const MSEdge*, const MSEdge*>;
+        struct RouteLess {
+            bool operator()(const Route& a, const Route& b) const;
+        };
+        using RouteIndex = std::map<Route, std::vector<Reservation*>, RouteLess>;
+        std::vector<Reservation*> myReservations;
+        std::unique_ptr<RouteIndex> myRouteIndex;
+    };
+    std::map<std::string, PendingReservations> myGroupReservations;
 
     /// @brief which router/edge weights to use
     const int myRoutingMode;
