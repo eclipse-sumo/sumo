@@ -24,8 +24,10 @@
 #pragma once
 #include <config.h>
 
+#include <memory>
 #include <string>
 #include <map>
+#include <optional>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/Parameterised.h>
@@ -158,15 +160,32 @@ public:
 protected:
 
 
-    enum ParkingType {
-        PARKING_NONE = 0,
-        PARKING_LEFT = 1,
-        PARKING_RIGHT = 2,
-        PARKING_BOTH = WAY_FORWARD | WAY_BACKWARD,
-        PARKING_UNKNOWN = 4,
-        PARKING_FORBIDDEN = 8,
-        PARKING_PERPENDICULAR = 16,
-        PARKING_DIAGONAL = 32
+    struct ParkingSide {
+        std::optional<bool> present;
+        std::optional<bool> legacyPresent;
+        std::optional<bool> backIn;
+        int mappedCapacity = -1;
+        int legacyCapacity = -1;
+        int angle = -1;
+        int legacyAngle = -1;
+
+        bool isPresent(bool fallback) const {
+            return present.value_or(legacyPresent.value_or(fallback));
+        }
+
+        int capacity() const {
+            return mappedCapacity >= 0 ? mappedCapacity : legacyCapacity;
+        }
+
+        int orientation(int fallback) const {
+            return angle >= 0 ? angle : (legacyAngle >= 0 ? legacyAngle : fallback);
+        }
+    };
+
+    struct StreetParking {
+        ParkingSide left;
+        ParkingSide right;
+        ParkingSide both;
     };
 
     enum ChangeType {
@@ -208,7 +227,6 @@ protected:
             myBuswayType(WAY_NONE), // buslanes are always built when declared
             mySidewalkType(WAY_UNKNOWN), // building of extra lanes depends on sidewalkWidth of loaded typemap
             myRailDirection(WAY_UNKNOWN), // store direction(s) of railway usage
-            myParkingType(PARKING_NONE), // parking areas exported optionally
             myChangeForward(CHANGE_YES),
             myChangeBackward(CHANGE_YES),
             myLayer(0), // layer is non-zero only in conflict areas
@@ -259,7 +277,7 @@ protected:
         /// @brief Information about the direction(s) of railway usage
         int myRailDirection;
         /// @brief Information about road-side parking
-        int myParkingType;
+        std::unique_ptr<StreetParking> myParking;
         /// @brief Information about change prohibitions (forward direction
         int myChangeForward;
         /// @brief Information about change prohibitions (backward direction
