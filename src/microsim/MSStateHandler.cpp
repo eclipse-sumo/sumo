@@ -400,6 +400,9 @@ MSStateHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
             if (myCurrentLink == nullptr) {
                 throw ProcessError("Unknown link from lane '" + myCurrentLane->getID() + "' to lane '" + toLaneID + "' in loaded state");
             }
+            if (attrs.hasAttribute(SUMO_ATTR_STATE) && MSLink::usesJunctionPassages()) {
+                myCurrentLink->loadJunctionPassageState(attrs.getString(SUMO_ATTR_STATE), myOffset);
+            }
             break;
         }
         case SUMO_TAG_APPROACHING: {
