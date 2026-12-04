@@ -1,0 +1,3 @@
+Cannot check vehicle 'v' stop 2 (missing 'until')
+Cannot check vehicle 'v' stop 4 (invalid 'duration' value 'invalid')
+Cannot check vehicle 'v' stop 5 (invalid 'until' value 'triggered')
