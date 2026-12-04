@@ -143,9 +143,18 @@ Currently, the following context subscription filter types are implemented:
 
 ### Intercompatibility
 
-While the context subscription filters can - in principal - be combined, be aware that not all combinations will work (or at least not as expected).
-This is due to the fact that a sub-class of the filters (see last column 'uses context range' above) does not operate on the set of objects collected within the context subscription's range but operates on the set of objects defined by their respective filter parameters instead.
-Consequently, a combination of, e.g., the field-of-vision and lateral distance filter is infeasible.
+SUMO collects candidates before applying filters that narrow the result. A subscription without a road-network search uses the geographic context radius. The `lanes`, `downstream distance`, `upstream distance`, `leader/follower`, `turn`, and `lateral distance` filters select candidates along lanes or near junctions. They can return vehicles outside the geographic radius. The `vClass`, `vType`, and `field of vision` filters then narrow either candidate set.
+
+For example, a subscription with a 1 m context radius and a 70 m downstream lane search can return a vehicle 25 m away. A `vType` filter keeps only candidates of the specified types. Read the results after the next simulation step to see the effect of the filters.
+
+| Filter or combination | Behavior |
+| --- | --- |
+| `downstream distance`, `upstream distance` | A distance filter can start a search on the ego vehicle's lane. For lane, leader/follower, and lateral searches, an unspecified upstream or downstream limit defaults to the context range. |
+| `no-opposite` | Excludes opposing lanes in lane and leader/follower searches. A geographic search ignores this setting and issues a warning. |
+| `leader/follower` | Requires lane offsets. The Python and C++ helpers set them. |
+| `lanes` + `lateral distance` | With no maneuver filter, SUMO uses the lateral search. |
+| `leader/follower` + `lateral distance` | With no `turn` filter, SUMO uses the leader and follower search. |
+| `turn` with other road-network filters | Combines junction foes with candidates from the applicable lane, leader/follower, or lateral searches. The `foeDistToJunction` parameter limits which vehicles approaching the junction count as foes. |
 
 # Client library methods
 
