@@ -20,27 +20,27 @@
         <stop busStop="132244371.3" duration="10" until="360"/> <!-- Braunschweig Friedrich-Wilhelm-Platz -->
         <stop busStop="132244371.4" duration="10" until="480"/> <!-- Braunschweig Europaplatz -->
     </route>
-    <route id="feed1.132185783.1" edges="-198087353#0 -5148300 22978949#0 54684975#0 54684975#11 23386846#0 37983000 28381788 28509534#0 28509534#1 28509707#0 307200571 409312582#1 30425275#0 291686198 210624811#0 210624811#2 210624811#3 210624811#4 409312580 8108069 -376915189 -8107411#2 -320399277#2 -320814805#1 -59873991 -8118981 -320814798 -59873992 -25087143 -25290640 -283066855">
-        <stop busStop="feed1.132185783.1.0" duration="10" until="0"/> <!-- Braunschweig Rathaus -->
-        <stop busStop="feed1.132185783.1.1" duration="10" until="60"/> <!-- Braunschweig Packhof -->
-        <stop busStop="feed1.132185783.1.2" duration="10" until="120"/> <!-- Braunschweig Hintern Brüdern -->
-        <stop busStop="feed1.132185783.1.3" duration="10" until="180"/> <!-- Braunschweig Altstadtmarkt -->
-        <stop busStop="feed1.132185783.1.4" duration="10" until="300"/> <!-- Braunschweig Güldenstraße -->
-        <stop busStop="feed1.132185783.1.5" duration="10" until="360"/> <!-- Braunschweig Goslarsche Straße -->
+    <route id="132185783" edges="-198087353#0 -5148300 22978949#0 54684975#0 54684975#11 23386846#0 37983000 28381788 28509534#0 28509534#1 28509707#0 307200571 409312582#1 30425275#0 291686198 210624811#0 210624811#2 210624811#3 210624811#4 409312580 8108069 -376915189 -8107411#2 -320399277#2 -320814805#1 -59873991 -8118981 -320814798 -59873992 -25087143 -25290640 -283066855">
+        <stop busStop="132185783.0" duration="10" until="0"/> <!-- Braunschweig Rathaus -->
+        <stop busStop="132185783.1" duration="10" until="60"/> <!-- Braunschweig Packhof -->
+        <stop busStop="132185783.2" duration="10" until="120"/> <!-- Braunschweig Hintern Brüdern -->
+        <stop busStop="132185783.3" duration="10" until="180"/> <!-- Braunschweig Altstadtmarkt -->
+        <stop busStop="132185783.4" duration="10" until="300"/> <!-- Braunschweig Güldenstraße -->
+        <stop busStop="132185783.5" duration="10" until="360"/> <!-- Braunschweig Goslarsche Straße -->
     </route>
     <route id="feed1.132185783" edges="-198087353#0 -5148300 22978949#0 54684975#0 54684975#11 23386846#0 37983000 28381788 28509534#0 28509534#1 28509707#0 307200571 409312582#1 30425275#0 291686198 210624811#0 210624811#2 210624811#3 210624811#4 409312580 8108069 -376915189 -8107411#2 -320399277#2 -320814805#1 -59873991 -8118981 -320814798 -59873992 -25087143 -25290640 -283066855">
-        <stop busStop="feed1.132185783.1.0" duration="10" until="0"/> <!-- Braunschweig Rathaus -->
-        <stop busStop="feed1.132185783.1.1" duration="10" until="60"/> <!-- Braunschweig Packhof -->
-        <stop busStop="feed1.132185783.1.2" duration="10" until="120"/> <!-- Braunschweig Hintern Brüdern -->
-        <stop busStop="feed1.132185783.1.3" duration="10" until="180"/> <!-- Braunschweig Altstadtmarkt -->
-        <stop busStop="feed1.132185783.1.4" duration="10" until="300"/> <!-- Braunschweig Güldenstraße -->
-        <stop busStop="feed1.132185783.1.5" duration="10" until="360"/> <!-- Braunschweig Goslarsche Straße -->
+        <stop busStop="132185783.0" duration="10" until="0"/> <!-- Braunschweig Rathaus -->
+        <stop busStop="132185783.1" duration="10" until="60"/> <!-- Braunschweig Packhof -->
+        <stop busStop="132185783.2" duration="10" until="120"/> <!-- Braunschweig Hintern Brüdern -->
+        <stop busStop="132185783.3" duration="10" until="180"/> <!-- Braunschweig Altstadtmarkt -->
+        <stop busStop="132185783.4" duration="10" until="300"/> <!-- Braunschweig Güldenstraße -->
+        <stop busStop="132185783.5" duration="10" until="360"/> <!-- Braunschweig Goslarsche Straße -->
     </route>
     <vehicle id="132244371.0" route="132244371" type="bus" depart="19970" line="620">
         <param key="gtfs.route_name" value="620"/>
         <param key="gtfs.trip_headsign" value="Steterburg(Salzgitter) Danziger Straße"/>
     </vehicle>
-    <vehicle id="feed1.132185783.1.0" route="feed1.132185783.1" type="bus" depart="18890" line="418">
+    <vehicle id="feed1.132185783.1.0" route="132185783" type="bus" depart="18890" line="418">
         <param key="gtfs.route_name" value="418"/>
         <param key="gtfs.trip_headsign" value="Westpark"/>
     </vehicle>

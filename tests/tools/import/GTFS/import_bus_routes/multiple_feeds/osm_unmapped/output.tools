@@ -1,0 +1,17 @@
+function import_gtfs called at Fri, 04 Dec 2026 21:02:04 +0000
+function import_gtfs finished after 0.009203 seconds
+function import_gtfs called at Fri, 04 Dec 2026 21:02:04 +0000
+function import_gtfs finished after 0.006664 seconds
+function import_gtfs called at Fri, 04 Dec 2026 21:02:04 +0000
+function import_gtfs finished after 0.006099 seconds
+function filter_gtfs called at Fri, 04 Dec 2026 21:02:04 +0000
+function filter_gtfs finished after 0.005600 seconds
+function import_gtfs called at Fri, 04 Dec 2026 21:02:04 +0000
+function import_gtfs finished after 0.007714 seconds
+function filter_gtfs called at Fri, 04 Dec 2026 21:02:04 +0000
+function filter_gtfs finished after 0.008147 seconds
+function import_osm called at Fri, 04 Dec 2026 21:02:04 +0000
+function import_osm finished after 0.023009 seconds
+function map_gtfs_osm called at Fri, 04 Dec 2026 21:02:04 +0000
+function map_gtfs_osm finished after 0.026540 seconds
+Not all given gtfs elements have been mapped, see gtfs_missing.xml for more information
