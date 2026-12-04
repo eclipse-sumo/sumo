@@ -211,6 +211,7 @@ NWWriter_SUMO::writeNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                     assert(nextCrossing.tlLinkIndex >= 0);
                     device.writeAttr(SUMO_ATTR_TLLINKINDEX, nextCrossing.tlLinkIndex);
                 }
+                device.writeOptionalAttr(SUMO_ATTR_UNCONTROLLED, nextCrossing.uncontrolled, !nextCrossing.uncontrolled);
                 device.writeAttr(SUMO_ATTR_DIR, LinkDirection::STRAIGHT);
                 device.writeAttr(SUMO_ATTR_STATE, nextCrossing.priority ? LINKSTATE_MAJOR : LINKSTATE_MINOR);
                 device.closeTag();
