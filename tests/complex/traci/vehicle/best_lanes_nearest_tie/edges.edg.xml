@@ -1,0 +1,4 @@
+<edges>
+    <edge id="approach" from="a" to="b" numLanes="5"/>
+    <edge id="out" from="b" to="c" numLanes="3"/>
+</edges>
