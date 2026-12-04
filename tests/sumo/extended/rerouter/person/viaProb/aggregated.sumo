@@ -45,7 +45,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
-    <interval begin="0.00" end="2307.00" id="ed0">
+    <interval begin="0.00" end="2305.00" id="ed0">
         <edge id="beg" arrived="0" entered="0"/>
         <edge id="beg2left" arrived="0" entered="30"/>
         <edge id="beg2right" arrived="0" entered="36"/>
