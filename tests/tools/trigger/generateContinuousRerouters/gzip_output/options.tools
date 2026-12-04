@@ -1,0 +1,2 @@
+-n net.net.xml -o out.add.xml.gz -b 10 -e 2500
+tools/generateContinuousRerouters.py

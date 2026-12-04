@@ -1,0 +1,2 @@
+-n net.net.xml -o out.add.xml.gz -x E0
+tools/generateRerouters.py
