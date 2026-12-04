@@ -579,35 +579,63 @@ MSEdge::decVaporization(SUMOTime) {
 }
 
 
+namespace {
+
+// Insertion prefers the largest usable gap, then falls back to occupancy.
+template<bool CheckSpeed>
+class DepartureLaneSelection {
+public:
+    DepartureLaneSelection(const MSEdge& edge, double departPos, double maxSpeed = 0.) :
+        myEdge(edge), myDepartPos(departPos), myMaxSpeed(maxSpeed) {}
+
+    void consider(MSLane* lane) {
+        const double occupancy = lane->getBruttoOccupancy();
+        if (occupancy < myLeastOccupancy) {
+            myLeastOccupancy = occupancy;
+            myLaneByOccupancy = lane;
+        }
+        const MSVehicle* last = lane->getLastFullVehicle();
+        const double lastGap = (last != nullptr ? last->getPositionOnLane() : myEdge.getLength()) - myDepartPos;
+        // Probable insertion avoids overtaking a faster vehicle at the insertion point.
+        if (lastGap > myLargestGap && (!CheckSpeed || myMaxSpeed >= myLargestSpeed)) {
+            myLargestGap = lastGap;
+            myLaneByGap = lane;
+        }
+        if (CheckSpeed && last != nullptr) {
+            myLargestSpeed = MAX2(myLargestSpeed, myEdge.getVehicleMaxSpeed(last));
+        }
+    }
+
+    MSLane* getLane() const {
+        return myLaneByGap != nullptr ? myLaneByGap : myLaneByOccupancy;
+    }
+
+private:
+    const MSEdge& myEdge;
+    const double myDepartPos;
+    const double myMaxSpeed;
+    double myLargestGap = 0.;
+    double myLargestSpeed = 0.;
+    double myLeastOccupancy = std::numeric_limits<double>::max();
+    MSLane* myLaneByGap = nullptr;
+    MSLane* myLaneByOccupancy = nullptr;
+};
+
+}
+
+
 MSLane*
 MSEdge::getFreeLane(const std::vector<MSLane*>* allowed, const SUMOVehicleClass vclass, double departPos) const {
     if (allowed == nullptr) {
         allowed = allowedLanes(vclass);
     }
-    MSLane* res = nullptr;
+    DepartureLaneSelection<false> selection(*this, departPos);
     if (allowed != nullptr) {
-        double largestGap = 0;
-        MSLane* resByGap = nullptr;
-        double leastOccupancy = std::numeric_limits<double>::max();
-        for (std::vector<MSLane*>::const_iterator i = allowed->begin(); i != allowed->end(); ++i) {
-            const double occupancy = (*i)->getBruttoOccupancy();
-            if (occupancy < leastOccupancy) {
-                res = (*i);
-                leastOccupancy = occupancy;
-            }
-            const MSVehicle* last = (*i)->getLastFullVehicle();
-            const double lastGap = (last != nullptr ? last->getPositionOnLane() : myLength) - departPos;
-            if (lastGap > largestGap) {
-                largestGap = lastGap;
-                resByGap = (*i);
-            }
-        }
-        if (resByGap != nullptr) {
-            //if (res != resByGap) std::cout << SIMTIME << " edge=" << getID() << " departPos=" << departPos << " res=" << Named::getIDSecure(res) << " resByGap=" << Named::getIDSecure(resByGap) << " largestGap=" << largestGap << "\n";
-            res = resByGap;
+        for (MSLane* lane : *allowed) {
+            selection.consider(lane);
         }
     }
-    return res;
+    return selection.getLane();
 }
 
 
@@ -616,36 +644,13 @@ MSEdge::getProbableLane(const std::vector<MSLane*>* allowed, const SUMOVehicleCl
     if (allowed == nullptr) {
         allowed = allowedLanes(vclass);
     }
-    MSLane* res = nullptr;
+    DepartureLaneSelection<true> selection(*this, departPos, maxSpeed);
     if (allowed != nullptr) {
-        double largestGap = 0;
-        double largestSpeed = 0;
-        MSLane* resByGap = nullptr;
-        double leastOccupancy = std::numeric_limits<double>::max();
-        int aIndex = 0;
-        for (std::vector<MSLane*>::const_iterator i = allowed->begin(); i != allowed->end(); ++i, aIndex++) {
-            const double occupancy = (*i)->getBruttoOccupancy();
-            if (occupancy < leastOccupancy) {
-                res = (*i);
-                leastOccupancy = occupancy;
-            }
-            const MSVehicle* last = (*i)->getLastFullVehicle();
-            double lastGap = (last != nullptr ? last->getPositionOnLane() : myLength) - departPos;
-            // never insert to the left of a vehicle with a larger speedFactor
-            if (lastGap > largestGap && maxSpeed >= largestSpeed) {
-                largestGap = lastGap;
-                resByGap = (*i);
-            }
-            if (last != nullptr) {
-                largestSpeed = MAX2(largestSpeed, getVehicleMaxSpeed(last));
-            }
-        }
-        if (resByGap != nullptr) {
-            //if (res != resByGap) std::cout << SIMTIME << " edge=" << getID() << " departPos=" << departPos << " res=" << Named::getIDSecure(res) << " resByGap=" << Named::getIDSecure(resByGap) << " largestGap=" << largestGap << "\n";
-            res = resByGap;
+        for (MSLane* lane : *allowed) {
+            selection.consider(lane);
         }
     }
-    return res;
+    return selection.getLane();
 }
 
 
@@ -751,28 +756,30 @@ MSEdge::getDepartLane(MSVehicle& veh) const {
                 departPos = getDepartPosBound(veh);
                 bestLength = MIN2(bestLength - departPos, BEST_LANE_LOOKAHEAD);
             }
-            std::vector<MSLane*>* bestLanes = new std::vector<MSLane*>();
-            for (std::vector<MSVehicle::LaneQ>::const_iterator i = bl.begin(); i != bl.end(); ++i) {
-                if (((*i).length - departPos) >= bestLength) {
-                    if (isInternal()) {
-                        for (MSLane* lane : *myLanes) {
-                            if (lane->getNormalSuccessorLane() == (*i).lane && lane->allowsVehicleClass(veh.getVClass())) {
-                                bestLanes->push_back(lane);
+            const auto select = [&](auto& selection) {
+                const SUMOVehicleClass vClass = veh.getVClass();
+                for (const MSVehicle::LaneQ& entry : bl) {
+                    if (entry.length - departPos >= bestLength) {
+                        if (isInternal()) {
+                            for (MSLane* lane : *myLanes) {
+                                if (lane->getNormalSuccessorLane() == entry.lane && lane->allowsVehicleClass(vClass)) {
+                                    selection.consider(lane);
+                                }
                             }
+                        } else if (entry.lane->allowsVehicleClass(vClass)) {
+                            selection.consider(entry.lane);
                         }
-                    } else if ((*i).lane->allowsVehicleClass(veh.getVClass())) {
-                        bestLanes->push_back((*i).lane);
                     }
                 }
-            }
-            MSLane* ret = nullptr;
+                return selection.getLane();
+            };
+            const double insertionPos = getDepartPosBound(veh, false);
             if (veh.getParameter().departLaneProcedure == DepartLaneDefinition::BEST_FREE) {
-                ret = getFreeLane(bestLanes, veh.getVehicleType().getVehicleClass(), getDepartPosBound(veh, false));
-            } else {
-                ret = getProbableLane(bestLanes, veh.getVehicleType().getVehicleClass(), getDepartPosBound(veh, false), getVehicleMaxSpeed(&veh));
+                DepartureLaneSelection<false> selection(*this, insertionPos);
+                return select(selection);
             }
-            delete bestLanes;
-            return ret;
+            DepartureLaneSelection<true> selection(*this, insertionPos, getVehicleMaxSpeed(&veh));
+            return select(selection);
         }
         case DepartLaneDefinition::DEFAULT:
         case DepartLaneDefinition::FIRST_ALLOWED:
