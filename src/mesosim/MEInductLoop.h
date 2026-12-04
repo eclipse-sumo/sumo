@@ -46,7 +46,7 @@ class MEInductLoop : public MSDetectorFileOutput {
 public:
     MEInductLoop(const std::string& id,
                  MESegment* s,
-                 double positionInMeters,
+                 double positionInMeters, double length,
                  const std::string name, const std::string& vTypes,
                  const std::string& nextEdges,
                  int detectPersons);
@@ -92,6 +92,11 @@ public:
 
     const MSEdge& getEdge() const;
 
+    /// @brief The configured length of the detector in meters
+    double getLength() const {
+        return myLength;
+    }
+
 protected:
     /// @brief name
     const std::string myName;
@@ -101,6 +106,8 @@ protected:
 
     /// @brief position from the start of the edge / lane
     const double myPosition;
+
+    const double myLength;
 
     /// @brief data collector for the loop
     MSMeanData_Net::MSLaneMeanDataValues myMeanData;
