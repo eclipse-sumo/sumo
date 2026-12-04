@@ -395,7 +395,7 @@ MSDispatch::computeDetourTime(SUMOTime t, SUMOTime viaTime, const MSDevice_Taxi*
                               const MSEdge* via, double viaPos,
                               const MSEdge* to, double toPos,
                               SUMOAbstractRouter<MSEdge, SUMOVehicle>& router,
-                              double& timeDirect) {
+                              double& timeDirect, double* timeFirstLeg) {
     ConstMSEdgeVector edges;
     if (timeDirect < 0) {
         router.compute(from, fromPos, to, toPos, &taxi->getHolder(), t, edges, true);
@@ -403,12 +403,18 @@ MSDispatch::computeDetourTime(SUMOTime t, SUMOTime viaTime, const MSDevice_Taxi*
         edges.clear();
     }
 
-    router.compute(from, fromPos, via, viaPos, &taxi->getHolder(), t, edges, true);
-    const double start = STEPS2TIME(t);
-    const double leg1 = router.recomputeCostsPos(edges, &taxi->getHolder(), fromPos, viaPos, t);
+    double leg1 = timeFirstLeg == nullptr ? -1 : *timeFirstLeg;
+    if (!(leg1 >= 0.)) {
+        router.compute(from, fromPos, via, viaPos, &taxi->getHolder(), t, edges, true);
+        leg1 = router.recomputeCostsPos(edges, &taxi->getHolder(), fromPos, viaPos, t);
+        if (timeFirstLeg != nullptr) {
+            *timeFirstLeg = leg1;
+        }
 #ifdef DEBUG_DETOUR
-    std::cout << "        leg1=" << toString(edges) << " startPos=" << fromPos << " toPos=" << viaPos << " time=" << leg1 << "\n";
+        std::cout << "        leg1=" << toString(edges) << " startPos=" << fromPos << " toPos=" << viaPos << " time=" << leg1 << "\n";
 #endif
+    }
+    const double start = STEPS2TIME(t);
     const double wait = MAX2(0.0, STEPS2TIME(viaTime) - (start + leg1));
     edges.clear();
     const SUMOTime timeContinue = TIME2STEPS(start + leg1 + wait);
