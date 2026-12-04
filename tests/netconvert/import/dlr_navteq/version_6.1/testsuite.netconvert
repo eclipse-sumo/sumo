@@ -3,3 +3,6 @@ roundtrip
 
 # parse netconvert-generated elmar files and spit them back out
 roundtrip_twice
+
+# equivalent shortened and full vehicle masks
+short_vehicle_type
