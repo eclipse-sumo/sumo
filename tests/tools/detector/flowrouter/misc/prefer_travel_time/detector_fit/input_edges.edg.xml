@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<edges>
+    <edge id="e35" from="3" to="5" length="100" speed="10.0" />
+    <edge id="e12" from="1" to="2" length="100" speed="4.166666666666667" />
+    <edge id="e23" from="2" to="3" length="100" speed="6.25" />
+    <edge id="e13" from="1" to="3" length="100" speed="4.3478260869565215" />
+    <edge id="e01" from="0" to="1" length="100" speed="5.2631578947368425" />
+    <edge id="e15" from="1" to="5" length="100" speed="2.4390243902439024" />
+</edges>
