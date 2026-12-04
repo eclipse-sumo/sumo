@@ -12,7 +12,7 @@
     </xsd:element>
     <xsd:element name="step">
         <xsd:complexType>
-            <xsd:attribute name="time" type="nonNegativeFloat" use="required"/>
+            <xsd:attribute name="time" type="timeType" use="required"/>
             <xsd:attribute name="loaded" type="xsd:nonNegativeInteger" use="required"/>
             <xsd:attribute name="inserted" type="xsd:nonNegativeInteger" use="required"/>
             <xsd:attribute name="walking" type="xsd:nonNegativeInteger" use="required"/>
@@ -20,6 +20,7 @@
             <xsd:attribute name="riding" type="xsd:nonNegativeInteger" use="required"/>
             <xsd:attribute name="stopping" type="xsd:nonNegativeInteger" use="required"/>
             <xsd:attribute name="jammed" type="xsd:nonNegativeInteger" use="required"/>
+            <xsd:attribute name="discarded" type="xsd:nonNegativeInteger" use="optional"/>
             <xsd:attribute name="ended" type="xsd:nonNegativeInteger" use="required"/>
             <xsd:attribute name="arrived" type="xsd:nonNegativeInteger" use="required"/>
             <xsd:attribute name="teleports" type="xsd:nonNegativeInteger" use="required"/>
