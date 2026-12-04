@@ -269,6 +269,7 @@
         <xsd:attribute name="duration" type="xsd:integer" use="required"/>
         <xsd:attribute name="until" type="xsd:integer" use="required"/>
         <xsd:attribute name="cycleTime" type="xsd:integer" use="required"/>
+        <xsd:attribute name="signals" type="xsd:string"/>
         <xsd:attribute name="active" type="boolType"/>
     </xsd:complexType>
 

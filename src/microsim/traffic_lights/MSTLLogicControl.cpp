@@ -41,8 +41,6 @@
 #include <utils/common/ToString.h>
 #include <utils/common/MsgHandler.h>
 
-#define TRACI_PROGRAM "online"
-
 // ===========================================================================
 // method definitions
 // ===========================================================================
@@ -173,27 +171,36 @@ MSTLLogicControl::TLSLogicVariants::getLogicInstantiatingOff(MSTLLogicControl& t
 }
 
 
-void
+MSTrafficLightLogic*
 MSTLLogicControl::TLSLogicVariants::setStateInstantiatingOnline(MSTLLogicControl& tlc,
-        const std::string& state) {
-    // build only once...
-    MSTrafficLightLogic* logic = getLogic(TRACI_PROGRAM);
+        const std::string& state, bool activate) {
+    MSTrafficLightLogic* logic = getLogic(ONLINE_PROGRAM);
+    if (!activate && (state.size() < myCurrentProgram->getLinks().size()
+                      || (logic != nullptr && (logic->getLogicType() != TrafficLightType::STATIC || logic->getPhaseNumber() != 1)))) {
+        throw ProcessError(TLF("Invalid online program in saved state for traffic light '%'.", myCurrentProgram->getID()));
+    }
     if (logic == nullptr) {
         MSPhaseDefinition* phase = new MSPhaseDefinition(SUMOTime_DAY, state);
         phase->earliestEnd = SUMOTime_DAY; // prevent immediate switch
         std::vector<MSPhaseDefinition*> phases;
         phases.push_back(phase);
-        logic = new MSSimpleTrafficLightLogic(tlc, myCurrentProgram->getID(), TRACI_PROGRAM, 0, TrafficLightType::STATIC, phases, 0,
+        logic = new MSSimpleTrafficLightLogic(tlc, myCurrentProgram->getID(), ONLINE_PROGRAM, 0, TrafficLightType::STATIC, phases, 0,
                                               MSNet::getInstance()->getCurrentTimeStep() + DELTA_T,
                                               Parameterised::Map());
-        if (addLogic(TRACI_PROGRAM, logic, true, true)) {
-            MSNet::getInstance()->createTLWrapper(logic);
+        if (!addLogic(ONLINE_PROGRAM, logic, true, activate)) {
+            return nullptr;
         }
+        MSNet::getInstance()->createTLWrapper(logic);
     } else {
-        MSPhaseDefinition nphase(SUMOTime_DAY, state);
-        *(dynamic_cast<MSSimpleTrafficLightLogic*>(logic)->getPhases()[0]) = nphase;
-        switchTo(tlc, TRACI_PROGRAM);
+        MSPhaseDefinition* const phase = dynamic_cast<MSSimpleTrafficLightLogic*>(logic)->getPhases()[0];
+        if (activate) {
+            *phase = MSPhaseDefinition(SUMOTime_DAY, state);
+            switchTo(tlc, ONLINE_PROGRAM);
+        } else {
+            phase->setState(state);
+        }
     }
+    return logic;
 }
 
 
@@ -829,7 +836,7 @@ MSTLLogicControl::check2Switch(SUMOTime step) {
         if (proc.proc->trySwitch(step)) {
             delete proc.proc;
             // do not switch away from TraCI control
-            if (getActive(proc.to->getID())->getProgramID() != TRACI_PROGRAM) {
+            if (getActive(proc.to->getID())->getProgramID() != ONLINE_PROGRAM) {
                 switchTo(proc.to->getID(), proc.to->getProgramID());
             }
             i = myCurrentlySwitched.erase(i);
