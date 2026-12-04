@@ -279,6 +279,10 @@ if not useMeso:
                                                   traci.vehicle.getDecel(leaderID),
                                                   leaderID))
 
+    for speed in (0, 10):
+        gap = traci.vehicle.getBrakeGap("2", speed)
+        assert gap == traci.vehicle.getSecureGap("2", speed, 0, 1)
+        assert gap == 0 if speed == 0 else gap > 0
     print("stopSpeed", traci.vehicle.getStopSpeed("2", 15, 20))
 
 traci.vehicle.subscribeLeader("2")
