@@ -2159,8 +2159,8 @@ NBNode::mustBrake(const NBEdge* const from, const NBEdge* const to, int fromLane
     if (to == nullptr) {
         return true;
     }
-    // maybe we need to brake due to entering a bidi-edge
-    if (to->isBidiEdge() && !from->isBidiEdge()) {
+    // Use the same bidirectional edge definition as the network writer.
+    if (to->getBidiEdge() != nullptr && from->getBidiEdge() == nullptr) {
         return true;
     }
     // check whether any other connection on this node prohibits this connection
