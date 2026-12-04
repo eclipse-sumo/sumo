@@ -34,5 +34,5 @@
     <delay number="0" begin="0" end="0" depart="0.00" time="0.00" speedFactor="1.00" decel="4.50"/>
     <vType id="t0"/>
     <tlLogic id="C" programID="0" phase="0" duration="0" until="33000" cycleTime="0" active="0"/>
-    <tlLogic id="C" programID="online" phase="0" duration="0" until="86400000" cycleTime="0" active="1"/>
+    <tlLogic id="C" programID="online" phase="0" duration="0" until="86400000" cycleTime="0" active="1" signals="GGGGGGGGGGGGGGGGGGGG"/>
 </snapshot>
