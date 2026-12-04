@@ -1,0 +1,6 @@
+<nodes>
+    <node id="start" x="-180" y="0"/>
+    <node id="ramp" x="-100" y="-80"/>
+    <node id="merge" x="0" y="0" type="priority"/>
+    <node id="end" x="150" y="0"/>
+</nodes>

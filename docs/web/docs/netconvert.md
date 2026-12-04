@@ -454,6 +454,7 @@ Files](Basics/Using_the_Command_Line_Applications.md#configuration_files).
 | **--rectangular-lane-cut** {{DT_BOOL}} | Forces rectangular cuts between lanes and intersections; *default:* **false** |
 | **--check-lane-foes.roundabout** {{DT_BOOL}} | Allow driving onto a multi-lane road if there are foes on other lanes (at roundabouts); *default:* **true** |
 | **--check-lane-foes.all** {{DT_BOOL}} | Allow driving onto a multi-lane road if there are foes on other lanes (everywhere); *default:* **false** |
+| **--check-lane-foes.no-change-distance** {{DT_FLOAT}} | Prohibit lane changes within this distance (m) on priority approaches affected by lane-specific foes; *default:* **0** |
 
 ### Pedestrian
 
@@ -603,6 +604,12 @@ Files](Basics/Using_the_Command_Line_Applications.md#configuration_files).
 |--------|-------------|
 | **--random** {{DT_BOOL}} | Initialises the random number generator with the current system time; *default:* **false** |
 | **--seed** {{DT_INT}} | Initialises the random number generator with the given value; *default:* **23423** |
+
+# Lane-change prohibitions at priority merges
+
+The options **--check-lane-foes.all** and **--check-lane-foes.roundabout** let a yielding driver enter a lane while priority traffic enters a different lane. **--check-lane-foes.no-change-distance** adds a lane-change prohibition at the end of affected priority approaches. Set the distance in meters for the speeds and lane-change durations at the junction. An approach shorter than the distance has a restriction along its full length.
+
+Netconvert saves the distance in the edge parameter `laneChange.prohibitNearJunction`. Reimporting with the option omitted preserves the stored distance. An explicit zero clears the restriction. SUMO keeps the original edge IDs and route definitions. A sublane vehicle that already spans a lane divider can finish crossing it.
 
 # Lefthand Networks
 

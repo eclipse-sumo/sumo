@@ -23,6 +23,7 @@
 
 #include <string>
 #include <fstream>
+#include <cmath>
 #include <utils/options/OptionsCont.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/UtilExceptions.h>
@@ -463,6 +464,10 @@ NBFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
     oc.addDescription("check-lane-foes.all", "Junctions",
                       TL("Allow driving onto a multi-lane road if there are foes on other lanes (everywhere)"));
 
+    oc.doRegister("check-lane-foes.no-change-distance", new Option_Float(0.));
+    oc.addDescription("check-lane-foes.no-change-distance", "Junctions",
+                      TL("Prohibit lane changes within this distance (m) on priority approaches affected by lane-specific foes"));
+
     oc.doRegister("sidewalks.guess", new Option_Bool(false));
     oc.addDescription("sidewalks.guess", "Pedestrian",
                       TL("Guess pedestrian sidewalks based on edge speed"));
@@ -791,6 +796,11 @@ NBFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
 bool
 NBFrame::checkOptions(OptionsCont& oc) {
     bool ok = true;
+    const double noChangeDistance = oc.getFloat("check-lane-foes.no-change-distance");
+    if (!std::isfinite(noChangeDistance) || noChangeDistance < 0) {
+        WRITE_ERROR(TL("Option 'check-lane-foes.no-change-distance' must be finite and nonnegative"));
+        ok = false;
+    }
     //
     if (!SUMOXMLDefinitions::TrafficLightTypes.hasString(oc.getString("tls.default-type"))) {
         WRITE_ERRORF(TL("unsupported value '%' for option '--tls.default-type'"), oc.getString("tls.default-type"));

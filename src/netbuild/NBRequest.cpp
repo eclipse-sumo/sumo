@@ -473,6 +473,51 @@ NBRequest::computeLogic(const bool checkLaneFoes) {
     }
 }
 
+EdgeSet
+NBRequest::getLaneFoeApproaches() const {
+    std::vector<std::pair<NBEdge*, NBEdge::Connection> > movements;
+    for (NBEdge* edge : myIncoming) {
+        for (int lane = 0; lane < edge->getNumLanes(); ++lane) {
+            for (const NBEdge::Connection& connection : edge->getConnectionsFromLane(lane)) {
+                movements.emplace_back(edge, connection);
+            }
+        }
+    }
+    EdgeSet approaches;
+    for (int index = 0; index < (int)movements.size(); ++index) {
+        NBEdge* from = movements[index].first;
+        const NBEdge::Connection& connection = movements[index].second;
+        const std::string& relaxed = myResponse[index];
+        if (relaxed.find('1') == std::string::npos) {
+            continue;
+        }
+        const std::string strict = getResponseString(from, connection, false);
+        for (int foeIndex = 0; foeIndex < (int)movements.size(); ++foeIndex) {
+            NBEdge* priority = movements[foeIndex].first;
+            const NBEdge::Connection& released = movements[foeIndex].second;
+            const size_t bit = relaxed.size() - foeIndex - 1;
+            if (priority == from || priority->getNumLanes() < 2 || released.toEdge != connection.toEdge
+                    || relaxed[bit] != '0' || strict[bit] != '1' || approaches.count(priority) != 0) {
+                continue;
+            }
+            // An incoming priority movement previously ignored by the yielding
+            // driver can become a foe by changing to a different incoming lane.
+            for (int conflictIndex = 0; conflictIndex < (int)movements.size(); ++conflictIndex) {
+                const NBEdge::Connection& conflict = movements[conflictIndex].second;
+                if (movements[conflictIndex].first == priority && conflict.fromLane != released.fromLane
+                        && conflict.toEdge == connection.toEdge && relaxed[relaxed.size() - conflictIndex - 1] == '1'
+                        && (priority->getPermissions(conflict.fromLane) & priority->getPermissions(released.fromLane)
+                            & ~SVC_PEDESTRIAN) != 0) {
+                    approaches.insert(priority);
+                    break;
+                }
+            }
+        }
+    }
+    return approaches;
+}
+
+
 void
 NBRequest::resetSignalised() {
     // go through possible prohibitions

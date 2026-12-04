@@ -400,7 +400,7 @@ public:
     void computeLogic(const NBEdgeCont& ec);
 
     /// @brief compute right-of-way logic for all lane-to-lane connections
-    void computeLogic2(bool checkLaneFoes);
+    void computeLogic2(bool checkLaneFoes, const std::string& noChangeDistance);
 
     /// @brief compute keepClear status for all connections
     void computeKeepClear();

@@ -2576,6 +2576,13 @@ NBNodeCont::computeLogics(const NBEdgeCont& ec) {
 void
 NBNodeCont::computeLogics2(const NBEdgeCont& ec, OptionsCont& oc) {
     std::set<NBNode*> roundaboutNodes;
+    const std::string distanceOption = "check-lane-foes.no-change-distance";
+    const std::string noChangeDistance = oc.getFloat(distanceOption) > 0 ? oc.getValueString(distanceOption) : "";
+    if (!oc.isDefault(distanceOption)) {
+        for (const auto& edge : ec) {
+            edge.second->unsetParameter(SUMO_PARAM_LANE_CHANGE_PROHIBIT_DISTANCE);
+        }
+    }
     const bool checkLaneFoesAll = oc.getBool("check-lane-foes.all");
     const bool checkLaneFoesRoundabout = !checkLaneFoesAll && oc.getBool("check-lane-foes.roundabout");
     if (checkLaneFoesRoundabout) {
@@ -2588,7 +2595,7 @@ NBNodeCont::computeLogics2(const NBEdgeCont& ec, OptionsCont& oc) {
     }
     for (NodeCont::iterator i = myNodes.begin(); i != myNodes.end(); i++) {
         const bool checkLaneFoes = checkLaneFoesAll || (checkLaneFoesRoundabout && roundaboutNodes.count((*i).second) > 0);
-        (*i).second->computeLogic2(checkLaneFoes);
+        (*i).second->computeLogic2(checkLaneFoes, noChangeDistance);
     }
 }
 

@@ -1940,6 +1940,7 @@ enum SumoXMLAttr {
  * SumoXMLParam Key Constants. Since all usage contexts needs strings rather
  * than enum values we do not bother with a StringBijection
  */
+extern const std::string SUMO_PARAM_LANE_CHANGE_PROHIBIT_DISTANCE;
 extern const std::string SUMO_PARAM_ORIGID;
 extern const std::string SUMO_PARAM_REMOVED_NODES;
 
