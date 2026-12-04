@@ -6,3 +6,6 @@ one_no_vehicles_id_with_space
 
 # Two detectors, same file, no traffic
 two_no_vehicles
+
+# Clock-form aggregation periods and the legacy freq spelling
+clock_period
