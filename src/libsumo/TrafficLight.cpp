@@ -947,6 +947,9 @@ TrafficLight::setProgramLogic(const std::string& tlsID, const TraCILogic& logic)
         tlLogic->catchUp();
         tlLogic->setPhases(phases, logic.currentPhaseIndex);
         tlLogic->setTrafficLightSignals(MSNet::getInstance()->getCurrentTimeStep());
+        if (MSGlobals::gUseMesoSim) {
+            tlLogic->initMesoTLSPenalties(false);
+        }
         vars.executeOnSwitchActions();
     }
 }

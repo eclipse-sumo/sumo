@@ -103,7 +103,7 @@ public:
     virtual void init(NLDetectorBuilder& nb);
 
     /// @brief initialize optional meso penalties
-    void initMesoTLSPenalties();
+    void initMesoTLSPenalties(bool warn = true);
 
     /// @brief Destructor
     virtual ~MSTrafficLightLogic();
