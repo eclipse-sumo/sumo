@@ -118,6 +118,8 @@ Warning: 19 total messages of type: The vehicle '%' has no valid route.
 Warning: 8 total messages of type: No connection between % '%' and % '%' found%.
 Warning: 8 total messages of type: No route for trip in person '%'.
 Warning: 7 total messages of type: Not using public transport line '%' for routing persons. It has less than two usable stops.
+Warning: All intervals are empty.
+Could not generate truck traffic
 Warning: Person 'ped151' aborted waiting for ANY at busStop '-3867910429'.
 Warning: Person 'ped121' aborted waiting for ANY at busStop '-3867910429'.
 Warning: Person 'ped135' aborted waiting for ANY at busStop '-3867910429'.
