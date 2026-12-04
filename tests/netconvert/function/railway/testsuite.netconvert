@@ -3,6 +3,9 @@ repair
 signals
 topology.output
 
+# guess dedicated railway crossings
+guess_crossings
+
 # make all tracks usable in both directions
 all-bidi
 
