@@ -87,16 +87,35 @@ MEVehicle::getPositionOnLane() const {
 }
 
 
+const MSLane*
+MEVehicle::getGeometryLane() const {
+    const int index = MAX2(0, getQueIndex());
+    const auto& routeLanes = getEdge()->getLanes();
+    if (index < (int)routeLanes.size()) {
+        return routeLanes[index];
+    }
+    // While traversing an internal edge, the route iterator still points to the incoming edge.
+    const MESegment* const segment = mySegment;
+    if (!MESegment::isInvalid(segment)) {
+        const auto& occupiedLanes = segment->getEdge().getLanes();
+        if (index < (int)occupiedLanes.size()) {
+            return occupiedLanes[index];
+        }
+    }
+    return routeLanes.front();
+}
+
+
 double
 MEVehicle::getAngle() const {
-    const MSLane* const lane = getEdge()->getLanes()[MAX2(0, getQueIndex())];
+    const MSLane* const lane = getGeometryLane();
     return lane->getShape().rotationAtOffset(lane->interpolateLanePosToGeometryPos(getPositionOnLane()));
 }
 
 
 double
 MEVehicle::getSlope() const {
-    const MSLane* const lane = getEdge()->getLanes()[MAX2(0, getQueIndex())];
+    const MSLane* const lane = getGeometryLane();
     return lane->getShape().slopeDegreeAtOffset(lane->interpolateLanePosToGeometryPos(getPositionOnLane()
                 - (MSGlobals::gSlopeCentered ? getLength() / 2 : 0)));
 }
@@ -110,7 +129,7 @@ MEVehicle::getCurrentEdge() const {
 
 Position
 MEVehicle::getPosition(const double offset) const {
-    const MSLane* const lane = getEdge()->getLanes()[MAX2(0, getQueIndex())];
+    const MSLane* const lane = getGeometryLane();
     return lane->geometryPositionAtOffset(getPositionOnLane() + offset);
 }
 
