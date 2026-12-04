@@ -2398,7 +2398,14 @@ NBEdge::computeAngle() {
     }
 #endif
 
-    if (suspiciousFromShape && shape.length() > 1) {
+    // A short edge can sit at the far end of a joined junction.
+    // Its position is more reliable for sorting than its local direction.
+    const double minAngleDistance = 1;
+    const bool longShape = shape.length() > minAngleDistance;
+    const bool shortEdge = !longShape && myGeom.length() <= minAngleDistance;
+    const bool displacedStart = shortEdge && myGeom.front().distanceTo2D(myFrom->getPosition()) > minAngleDistance;
+    const bool displacedEnd = shortEdge && myGeom.back().distanceTo2D(myTo->getPosition()) > minAngleDistance;
+    if (suspiciousFromShape && (longShape || displacedStart)) {
         myStartAngle = myStartAngle2;
     } else if (suspiciousToShape && fabs(NBHelpers::normRelAngle(myStartAngle, myStartAngle3)) > 90
                // don't trust footpath angles
@@ -2409,7 +2416,7 @@ NBEdge::computeAngle() {
         }
     }
 
-    if (suspiciousToShape && shape.length() > 1) {
+    if (suspiciousToShape && (longShape || displacedEnd)) {
         myEndAngle = myEndAngle2;
     } else if (suspiciousToShape && fabs(NBHelpers::normRelAngle(myEndAngle, myEndAngle3)) > 90
                // don't trust footpath angles
