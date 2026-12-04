@@ -27,7 +27,6 @@ sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 from sumolib.xml import parse  # noqa
 from sumolib.miscutils import Statistics, geh, short_names, parseTime  # noqa
 from sumolib.options import ArgumentParser  # noqa
-from routeSampler import getHourFraction  # noqa
 
 
 def get_options(args=None):
@@ -61,6 +60,7 @@ def getIntervalTime(i):
 
 
 def write_diff(options):
+    from routeSampler import getHourFraction
 
     diffStats = defaultdict(Statistics)
     attrList = None
