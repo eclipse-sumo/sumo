@@ -733,7 +733,11 @@ public:
      * @return The vehicle's current angle
      */
     double getAngle() const {
-        return myAngle;
+        double angle = myAngle;
+        if (myInfluencer != nullptr) {
+            myInfluencer->getAngleOverride(angle);
+        }
+        return angle;
     }
 
     /** @brief Returns the vehicle's current curve radius in m
