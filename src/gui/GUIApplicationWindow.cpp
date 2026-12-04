@@ -189,6 +189,8 @@ FXDEFMAP(GUIApplicationWindow) GUIApplicationWindowMap[] = {
     FXMAPFUNC(SEL_UPDATE,   MID_HOTKEY_CTRL_F_FULSCREENMODE,                            GUIApplicationWindow::onUpdNeedsNetwork),
     FXMAPFUNC(SEL_UPDATE,   MID_TRACI_STATUS,                                           GUIApplicationWindow::onUpdTraCIStatus),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_F1_ONLINEDOCUMENTATION,                          GUIApplicationWindow::onCmdHelp),
+    FXMAPFUNC(SEL_COMMAND,  MID_OPEN_OFFLINE_DOCUMENTATION,                           GUIApplicationWindow::onCmdOpenOfflineDocumentation),
+    FXMAPFUNC(SEL_COMMAND,  MID_OPEN_DOCUMENTATION_FOLDER,                            GUIApplicationWindow::onCmdOpenOfflineDocumentation),
     FXMAPFUNC(SEL_COMMAND,  MID_CHANGELOG,                                              GUIApplicationWindow::onCmdChangelog),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEYS,                                                GUIApplicationWindow::onCmdHotkeys),
     FXMAPFUNC(SEL_COMMAND,  MID_TUTORIAL,                                               GUIApplicationWindow::onCmdTutorial),
@@ -719,8 +721,9 @@ GUIApplicationWindow::fillMenuBar() {
     GUIDesigns::buildFXMenuTitle(myMenuBar,
                                  TL("&Help"),
                                  nullptr, myHelpMenu);
-    GUIDesigns::buildFXMenuCommandShortcut(myHelpMenu, TL("&Online Documentation"), "F1", TL("Open Online documentation."),
+    GUIDesigns::buildFXMenuCommandShortcut(myHelpMenu, TL("&Online Documentation (dev)"), "F1", TL("Open the development version of the SUMO manual."),
                                            nullptr, this, MID_HOTKEY_F1_ONLINEDOCUMENTATION);
+    buildOfflineDocumentationMenu(myHelpMenu);
     new FXMenuSeparator(myHelpMenu);
     GUIDesigns::buildFXMenuCommandShortcut(myHelpMenu, TL("&Changelog"), "", TL("Open Changelog."),
                                            nullptr, this, MID_CHANGELOG);

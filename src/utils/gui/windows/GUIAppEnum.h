@@ -1800,6 +1800,11 @@ enum {
 
     /// @{
 
+    /// @brief open the installed documentation
+    MID_OPEN_OFFLINE_DOCUMENTATION,
+    /// @brief open the installed documentation folder
+    MID_OPEN_DOCUMENTATION_FOLDER,
+
     /// @brief last element of enum (not used)
     MID_LAST
 };

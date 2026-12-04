@@ -73,6 +73,10 @@ button and moving the mouse up and down. For fine grained zooming (half
 zoom speed) press the "Control" key while using the mouse wheel, for
 double speed use "Shift".
 
+## Documentation
+
+Select **Help > Offline Documentation** to open the installed SUMO manual. **Help > Open Documentation Folder** opens the folder containing the manual and other installed documentation. Both commands check the running installation first and then look under `SUMO_HOME`. **Help > Online Documentation (dev)** opens the current development manual.
+
 ## Release news
 
 In builds with libcurl, sumo-gui checks for release news in the background at startup. A successful background check postpones the next automatic check for 30 days. When new items arrive, a button in the status bar opens the news dialog. Open **Help > News** to view the feed on demand. To disable automatic checks, clear **Check for news automatically** in the dialog and select **OK**.
