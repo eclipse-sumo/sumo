@@ -1,6 +1,9 @@
 # test loading a simulation state
 repeat
 
+# test that rewinding RNG state reproduces probabilistic vehicle sampling
+probability_flow_rng
+
 # test that rail_signal switches correctly after loading a simulation state
 railSignal
 
