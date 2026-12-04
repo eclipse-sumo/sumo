@@ -46,7 +46,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <personinfo id="p0" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="467.00" waitingTime="144.80" timeLoss="1.30" traveltime="322.20">
         <walk depart="0.00" departPos="0.00" arrival="59.00" arrivalPos="81.39" duration="59.00" routeLength="81.39" timeLoss="0.40" maxSpeed="1.39" waitingTime="0.00"/>
         <access stop="stopA_E" depart="59.00" arrival="133.00" duration="74.00" routeLength="103.29"/>
-        <ride waitingTime="144.80" vehicle="trainAC.0" depart="277.80" arrival="364.00" arrivalPos="300.00" duration="86.20" routeLength="2400.00" timeLoss="0.00"/>
+        <ride waitingTime="144.80" vehicle="trainAC.0" depart="277.80" arrival="364.00" arrivalPos="300.00" duration="86.20" routeLength="1200.10" timeLoss="0.00"/>
         <access stop="stopC_E" depart="364.00" arrival="459.00" duration="95.00" routeLength="132.38"/>
         <walk depart="459.00" departPos="109.86" arrival="467.00" arrivalPos="100.00" duration="8.00" routeLength="9.86" timeLoss="0.90" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
