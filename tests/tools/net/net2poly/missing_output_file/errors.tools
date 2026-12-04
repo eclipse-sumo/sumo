@@ -1,0 +1,2 @@
+usage: net2poly.py -n <net> -o <output> [options]
+net2poly.py: error: the following arguments are required: -o/--output-file
