@@ -160,7 +160,13 @@ public:
     void mirrorX();
 
     /// @brief replace the stop edge with the closest edge on the given edge list in all stops
-    bool replaceEdge(const std::string& edgeID, const std::vector<NBEdge*>& replacement);
+    bool replaceEdge(const std::string& edgeID, const std::vector<NBEdge*>& replacement, bool isSplit = false);
+
+    /// @brief Move access positions to the corresponding parts of a split edge.
+    void replaceSplitAccesses(const std::string& edgeID, const std::vector<NBEdge*>& parts);
+
+    /// @brief Update access lanes after renaming network edges.
+    void remapAccessEdges(const std::map<std::string, const NBEdge*>& oldEdges);
 
     const std::map<std::string, std::string>& getAdditionalEdgeCandidates() const {
         return myAdditionalEdgeCandidates;

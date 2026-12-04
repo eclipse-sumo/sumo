@@ -24,8 +24,12 @@
 /****************************************************************************/
 #include <config.h>
 
-#include <string>
+#include <algorithm>
+#include <cmath>
 #include <fstream>
+#include <limits>
+#include <map>
+#include <string>
 #include <utils/options/OptionsCont.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/UtilExceptions.h>
@@ -413,13 +417,65 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     // check whether any not previously setable connections may be set now
     myEdgeCont.recheckPostProcessConnections();
 
+    const double maxEdgeLength = oc.getFloat("max-edge-length");
+    if (mayAddOrRemove && maxEdgeLength > 0) {
+        before = PROGRESS_BEGIN_TIME_MESSAGE(TL("Splitting long edges"));
+        splitLongEdges(maxEdgeLength);
+        NBTurningDirectionsComputer::computeTurnDirections(myNodeCont, false);
+        PROGRESS_TIME_MESSAGE(before);
+    }
+
     // remap ids if wished
     if (mayAddOrRemove) {
         const bool numericalIDs = oc.getBool("numerical-ids");
         const bool reservedIDs = oc.isSet("reserved-ids");
         const bool keptIDs = oc.isSet("kept-ids");
-        int numChangedEdges = myEdgeCont.remapIDs(numericalIDs, reservedIDs, keptIDs, oc.getString("prefix.edge"), myPTStopCont);
+        const std::string prefix = oc.getString("prefix.edge");
+        std::map<std::string, const NBEdge*> oldEdges;
+        std::vector<std::pair<std::shared_ptr<NBPTStop>, const NBEdge*> > stopsOnRenamedEdges;
+        std::vector<std::pair<NBEdge*, const NBEdge*> > oppositeEdges;
+        if (maxEdgeLength > 0 && (numericalIDs || reservedIDs || !prefix.empty() || !oc.isDefault("numerical-ids.edge-start"))) {
+            const bool hasAdditions = !myParkingCont.empty() || !myPTStopCont.getStops().empty();
+            for (const auto& item : myEdgeCont) {
+                if (hasAdditions) {
+                    oldEdges.emplace(item.first, item.second);
+                }
+                const std::string& oppositeID = item.second->getLanes().back().oppositeID;
+                if (!oppositeID.empty()) {
+                    const NBEdge* opposite = myEdgeCont.getByID(SUMOXMLDefinitions::getEdgeIDFromLane(oppositeID));
+                    if (opposite != nullptr && oppositeID == opposite->getLaneID(opposite->getNumLanes() - 1)) {
+                        oppositeEdges.emplace_back(item.second, opposite);
+                    }
+                }
+            }
+            if (!prefix.empty()) {
+                for (const auto& item : myPTStopCont.getStops()) {
+                    const auto edge = oldEdges.find(item.second->getEdgeId());
+                    if (edge != oldEdges.end()) {
+                        stopsOnRenamedEdges.emplace_back(item.second, edge->second);
+                    }
+                }
+            }
+        }
+        int numChangedEdges = myEdgeCont.remapIDs(numericalIDs, reservedIDs, keptIDs, prefix, myPTStopCont);
         int numChangedNodes = myNodeCont.remapIDs(numericalIDs, reservedIDs, keptIDs, oc.getString("prefix.junction"), myTLLCont);
+        for (const auto& item : oppositeEdges) {
+            item.first->getLaneStruct(item.first->getNumLanes() - 1).oppositeID = item.second->getLaneID(item.second->getNumLanes() - 1);
+        }
+        if (!oldEdges.empty()) {
+            for (const auto& item : stopsOnRenamedEdges) {
+                item.first->findLaneAndComputeBusStopExtent(item.second);
+            }
+            for (NBParking& parking : myParkingCont) {
+                const auto edge = oldEdges.find(parking.getEdgeID());
+                if (edge != oldEdges.end()) {
+                    parking.setEdgeID(edge->second->getID());
+                }
+            }
+            for (const auto& stop : myPTStopCont.getStops()) {
+                stop.second->remapAccessEdges(oldEdges);
+            }
+        }
         if (numChangedEdges + numChangedNodes > 0) {
             WRITE_MESSAGEF(TL("Remapped % edge IDs and % node IDs."), toString(numChangedEdges), toString(numChangedNodes));
         }
@@ -846,6 +902,133 @@ NBNetBuilder::transformCoordinate(Position& from, bool includeInBoundary, GeoCon
     const double eps = 1e-6;
     from.set(std::round(from.x() / eps) * eps, std::round(from.y() / eps) * eps, std::round(from.z() / eps) * eps);
     return ok;
+}
+
+
+void
+NBNetBuilder::splitLongEdges(double maximum) {
+    EdgeVector edges;
+    for (const auto& item : myEdgeCont) {
+        edges.push_back(item.second);
+    }
+    std::set<const NBEdge*> splitReverse;
+    for (NBEdge* edge : edges) {
+        if (splitReverse.count(edge) != 0) {
+            continue;
+        }
+        double count = std::ceil(edge->getLoadedLength() / maximum);
+        NBEdge* reverse = edge->getTurnDestination(true);
+        if (reverse != nullptr && myEdgeCont.retrieve(reverse->getID()) == reverse
+                && reverse->getTurnDestination(true) == edge
+                && reverse->getGeometry() == edge->getGeometry().reverse()) {
+            if (edge->getBidiEdge() == reverse) {
+                count = std::ceil((edge->getLoadedLength() + reverse->getLoadedLength()) / (2 * maximum));
+            } else if (count != std::ceil(reverse->getLoadedLength() / maximum)) {
+                reverse = nullptr;
+            }
+        } else {
+            reverse = nullptr;
+        }
+        if (count <= 1) {
+            continue;
+        }
+        if (count > std::numeric_limits<int>::max()) {
+            throw ProcessError(TLF("Option 'max-edge-length' would create too many parts for edge '%'.", edge->getID()));
+        }
+        const PositionVector& geometry = edge->getGeometry();
+        const double geometryLength = geometry.length();
+        std::vector<NBNode*> nodes;
+        for (int i = 1; i < static_cast<int>(count); ++i) {
+            const std::string nodeID = myNodeCont.createUnusedID(edge->getID() + "." + toString(i), ".");
+            const Position position = geometry.positionAtOffset(geometryLength * i / count);
+            myNodeCont.insert(nodeID, position);
+            NBNode* node = myNodeCont.retrieve(nodeID);
+            myNodeCont.markAsSplit(node);
+            nodes.push_back(node);
+        }
+        if (reverse != nullptr && edge->getBidiEdge() == reverse) {
+            // SUMO exports a common length for the pair.
+            const double length = (edge->getLoadedLength() + reverse->getLoadedLength()) / 2;
+            edge->setLoadedLength(length);
+            reverse->setLoadedLength(length);
+        }
+        const EdgeVector parts = splitEdgeAtNodes(edge, nodes);
+        if (reverse != nullptr) {
+            std::reverse(nodes.begin(), nodes.end());
+            const EdgeVector reverseParts = splitEdgeAtNodes(reverse, nodes);
+            for (size_t i = 0; i < parts.size(); ++i) {
+                NBEdge* part = parts[i];
+                NBEdge* opposite = reverseParts[parts.size() - 1 - i];
+                // A split close to an existing vertex can snap differently in the reverse direction.
+                const PositionVector reversedGeometry = part->getGeometry().reverse();
+                if (reversedGeometry != opposite->getGeometry()) {
+                    opposite->setGeometry(reversedGeometry);
+                }
+                const int lane = part->getNumLanes() - 1;
+                const int oppositeLane = opposite->getNumLanes() - 1;
+                if (edge->getLanes().back().oppositeID == reverse->getLaneID(oppositeLane)) {
+                    part->getLaneStruct(lane).oppositeID = opposite->getLaneID(oppositeLane);
+                }
+                if (reverse->getLanes().back().oppositeID == edge->getLaneID(lane)) {
+                    opposite->getLaneStruct(oppositeLane).oppositeID = part->getLaneID(lane);
+                }
+            }
+            splitReverse.insert(reverse);
+        }
+    }
+}
+
+
+EdgeVector
+NBNetBuilder::splitEdgeAtNodes(NBEdge* edge, const std::vector<NBNode*>& nodes) {
+    const std::string id = edge->getID();
+    const double partLength = edge->getLoadedLength() / static_cast<double>(nodes.size() + 1);
+    const double distance = edge->getDistance();
+    const int lanes = edge->getNumLanes();
+    std::vector<std::pair<NBDistrict*, double>> sources;
+    std::vector<std::pair<NBDistrict*, double>> sinks;
+    for (const auto& item : myDistrictCont) {
+        NBDistrict* district = item.second;
+        const auto& sourceEdges = district->getSourceEdges();
+        const auto source = std::find(sourceEdges.begin(), sourceEdges.end(), edge);
+        if (source != sourceEdges.end()) {
+            sources.emplace_back(district, district->getSourceWeights()[source - sourceEdges.begin()]);
+        }
+        const auto& sinkEdges = district->getSinkEdges();
+        const auto sink = std::find(sinkEdges.begin(), sinkEdges.end(), edge);
+        if (sink != sinkEdges.end()) {
+            sinks.emplace_back(district, district->getSinkWeights()[sink - sinkEdges.begin()]);
+        }
+    }
+    EdgeVector parts;
+    for (size_t i = 0; i < nodes.size(); ++i) {
+        const std::string beforeID = edge->getID();
+        const std::string afterID = myEdgeCont.createUnusedID(id + "#" + toString(i + 1), ".");
+        const double geometryOffset = edge->getGeometry().length() / static_cast<double>(nodes.size() + 1 - i);
+        if (!myEdgeCont.splitAt(myDistrictCont, edge, partLength, nodes[i], beforeID, afterID, lanes, lanes,
+                                -1., -1., 0, geometryOffset)) {
+            throw ProcessError(TLF("Could not split edge '%' at the requested maximum length.", id));
+        }
+        parts.push_back(myEdgeCont.retrieve(beforeID));
+        edge = myEdgeCont.retrieve(afterID);
+    }
+    parts.push_back(edge);
+    for (size_t i = 0; i < parts.size(); ++i) {
+        parts[i]->setLoadedLength(partLength);
+        if (distance != 0) {
+            parts[i]->setDistance(distance + static_cast<double>(i) * partLength);
+        }
+    }
+    for (const auto& source : sources) {
+        source.first->addSource(parts.front(), source.second);
+    }
+    for (const auto& sink : sinks) {
+        sink.first->addSink(parts.back(), sink.second);
+    }
+    myPTStopCont.replaceEdge(id, parts, true);
+    myPTLineCont.replaceEdge(id, parts);
+    myParkingCont.splitEdge(id, parts);
+    return parts;
 }
 
 
