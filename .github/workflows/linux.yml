@@ -30,18 +30,17 @@ jobs:
     strategy:
       # Allow all other matrix-jobs to continue running, even if one of the jobs fails
       fail-fast: false
-      # pull requests only build full+gcc and minimal+clang on x64
+      # Only full builds provide artifacts for test jobs.
       matrix: >-
         ${{ fromJSON(github.event_name == 'pull_request' &&
         '{"include": [
-          {"os": "ubuntu-latest", "build_type": "full", "compiler": "gcc"},
-          {"os": "ubuntu-latest", "build_type": "minimal", "compiler": "clang"}
+          {"os": "ubuntu-latest", "build_type": "full", "compiler": "gcc"}
         ]}' ||
         '{"os": ["ubuntu-latest", "ubuntu-24.04-arm"],
-          "build_type": ["full", "minimal"],
+          "build_type": ["full"],
           "compiler": ["gcc", "clang"]}') }}
 
-    steps:
+    steps: &build_steps
     - name: Cloning SUMO
       uses: actions/checkout@v7
       with:
@@ -126,6 +125,22 @@ jobs:
       with:
         path: ${{ matrix.os }}-${{ matrix.compiler }}-build.tar.zst
         archive: false
+
+  build-minimal:
+    name: build (${{ matrix.os }}, ${{ matrix.build_type }}, ${{ matrix.compiler }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 180 || 100 }}
+    strategy:
+      fail-fast: false
+      matrix: >-
+        ${{ fromJSON(github.event_name == 'pull_request' &&
+        '{"include": [
+          {"os": "ubuntu-latest", "build_type": "minimal", "compiler": "clang"}
+        ]}' ||
+        '{"os": ["ubuntu-latest", "ubuntu-24.04-arm"],
+          "build_type": ["minimal"],
+          "compiler": ["gcc", "clang"]}') }}
+    steps: *build_steps
 
   test:
     needs: build
