@@ -56,10 +56,8 @@ NWWriter_XML::writeNetwork(const OptionsCont& oc, const std::string& prefix, NBN
     if (prefix != "") {
         const bool haveTypes = nb.getTypeCont().size() > 0;
         writeNodes(oc, prefix, nb.getNodeCont());
-        if (haveTypes) {
-            writeTypes(prefix, nb.getEdgeCont(), nb.getTypeCont());
-        }
-        writeEdgesAndConnections(oc, prefix, nb.getNodeCont(), nb.getEdgeCont());
+        const bool haveTypeLanes = haveTypes && writeTypes(prefix, nb.getEdgeCont(), nb.getTypeCont());
+        writeEdgesAndConnections(oc, prefix, nb.getNodeCont(), nb.getEdgeCont(), haveTypeLanes);
         writeTrafficLights(prefix, nb.getTLLogicCont(), nb.getEdgeCont());
         writeConfig(oc, prefix, haveTypes);
     }
@@ -184,21 +182,25 @@ NWWriter_XML::writeNodes(const OptionsCont& oc, const std::string& prefix, NBNod
 }
 
 
-void
-NWWriter_XML::writeTypes(const std::string& prefix, NBEdgeCont& ec, NBTypeCont& tc) {
+bool
+NWWriter_XML::writeTypes(const std::string& prefix, const NBEdgeCont& ec, const NBTypeCont& tc) {
     const std::string ext = OptionsCont::getOptions().getString("output.format");
     OutputDevice& device = OutputDevice::getDevice(prefix + ".typ." + ext);
     std::map<SumoXMLAttr, std::string> attrs;
     attrs[SUMO_ATTR_VERSION] = toString(NETWORK_VERSION);
     device.writeXMLHeader(toString(SUMO_TAG_TYPES), "types_file.xsd", attrs);
-    std::set<std::string> usedTypes = ec.getUsedTypes();
+    const std::set<std::string> usedTypes = ec.getUsedTypes();
     tc.writeEdgeTypes(device, usedTypes);
     device.close();
+    return std::any_of(usedTypes.begin(), usedTypes.end(), [&](const std::string& id) {
+        return tc.knows(id) && (tc.getEdgeTypeSidewalkWidth(id) != NBEdge::UNSPECIFIED_WIDTH
+                               || tc.getEdgeTypeBikeLaneWidth(id) != NBEdge::UNSPECIFIED_WIDTH);
+    });
 }
 
 
 void
-NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string& prefix, NBNodeCont& nc, NBEdgeCont& ec) {
+NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string& prefix, NBNodeCont& nc, NBEdgeCont& ec, bool haveTypeLanes) {
     const std::string ext = oc.getString("output.format");
     const GeoConvHelper& gch = GeoConvHelper::getFinal();
     bool useGeo = oc.exists("proj.plain-geo") && oc.getBool("proj.plain-geo");
@@ -207,10 +209,14 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
 
     std::map<SumoXMLAttr, std::string> attrs;
     attrs[SUMO_ATTR_VERSION] = toString(NETWORK_VERSION);
-    OutputDevice& edevice = OutputDevice::getDevice(prefix + ".edg." + ext);
-    edevice.writeXMLHeader("edges", "edges_file.xsd", attrs);
     OutputDevice& cdevice = OutputDevice::getDevice(prefix + ".con." + ext);
     cdevice.writeXMLHeader("connections", "connections_file.xsd", attrs);
+    if (haveTypeLanes) {
+        // The exported lane indices already account for any sidewalks and bicycle lanes.
+        attrs[SUMO_ATTR_INFERTYPELANES] = "false";
+    }
+    OutputDevice& edevice = OutputDevice::getDevice(prefix + ".edg." + ext);
+    edevice.writeXMLHeader("edges", "edges_file.xsd", attrs);
     const bool writeNames = oc.getBool("output.street-names");
     const bool writeLanes = oc.getBool("plain-output.lanes");
 

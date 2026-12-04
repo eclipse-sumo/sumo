@@ -473,7 +473,9 @@ the edge making more lanes yielding in it or making vehicles coming from
 this edge into the junction not wait.
 
 Also the definitions of edges must be embedded into an opening and a
-closing tag and for the example
+closing `<edges>` tag. Set `inferTypeLanes="false"` on the opening `<edges>` tag to use the lanes listed in the file without adding sidewalks or bicycle lanes from the edge types. The `sidewalkWidth` and `bikeLaneWidth` attributes of individual edges still apply. Plain exports set `inferTypeLanes="false"` when a used type defines one of these widths.
+
+For the example
 "{{SUMO}}/data/examples/netbuild/types/cross_notypes/" the whole edges-file
 looks like this ("cross3l.edg.xml"):
 

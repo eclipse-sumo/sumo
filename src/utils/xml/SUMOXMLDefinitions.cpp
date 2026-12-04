@@ -1441,6 +1441,7 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::attrs[] = {
     // @}
 
     // Other
+    { "inferTypeLanes",         SUMO_ATTR_INFERTYPELANES },
     { "",                       SUMO_ATTR_NOTHING } //< must be the last one
 };
 
