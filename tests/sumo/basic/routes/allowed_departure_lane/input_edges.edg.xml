@@ -1,0 +1,6 @@
+<edges>
+    <edge id="before" from="start" to="junction1" numLanes="2" speed="13.9"/>
+    <edge id="middle" from="junction1" to="junction2" numLanes="2" speed="13.9"/>
+    <edge id="after" from="junction2" to="finish" numLanes="2" speed="13.9"/>
+    <edge id="return" from="junction2" to="junction1" numLanes="2" speed="13.9"/>
+</edges>

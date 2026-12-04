@@ -1,0 +1,15 @@
+<routes>
+    <vType id="car" sigma="0" speedDev="0"/>
+    <vehicle id="offset" type="car" depart="0" departEdge="1" departPos="97" departLane="allowed">
+        <route edges="before middle after"/>
+    </vehicle>
+    <vehicle id="direct" type="car" depart="30" departPos="97" departLane="allowed">
+        <route edges="middle after"/>
+    </vehicle>
+    <vehicle id="repeated" type="car" depart="60" departEdge="2" departPos="97" departLane="allowed">
+        <route edges="middle return middle after"/>
+    </vehicle>
+    <vehicle id="last" type="car" depart="90" departEdge="1" departPos="97" departLane="allowed">
+        <route edges="before middle"/>
+    </vehicle>
+</routes>

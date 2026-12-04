@@ -727,12 +727,12 @@ MSEdge::getDepartLane(MSVehicle& veh) const {
             return RandHelper::getRandomFrom(*allowedLanes(veh.getVehicleType().getVehicleClass()));
         case DepartLaneDefinition::FREE:
             return getFreeLane(nullptr, veh.getVehicleType().getVehicleClass(), getDepartPosBound(veh, false));
-        case DepartLaneDefinition::ALLOWED_FREE:
-            if (veh.getRoute().size() == 1) {
-                return getFreeLane(nullptr, veh.getVehicleType().getVehicleClass(), getDepartPosBound(veh, false));
-            } else {
-                return getFreeLane(allowedLanes(**(veh.getRoute().begin() + 1), veh.getVehicleType().getVehicleClass()), veh.getVehicleType().getVehicleClass(), getDepartPosBound(veh, false));
-            }
+        case DepartLaneDefinition::ALLOWED_FREE: {
+            const MSEdge* nextEdge = veh.succEdge(1);
+            const SUMOVehicleClass vClass = veh.getVClass();
+            const auto* allowed = nextEdge == nullptr ? nullptr : allowedLanes(*nextEdge, vClass);
+            return getFreeLane(allowed, vClass, getDepartPosBound(veh, false));
+        }
         case DepartLaneDefinition::BEST_FREE:
         case DepartLaneDefinition::BEST_PROB: {
             veh.updateBestLanes(false, myLanes->front());
