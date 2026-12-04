@@ -94,6 +94,7 @@ MFXDecalsTable::clearTable() {
     // drop rows and columns
     myRows.clear();
     myColumns.clear();
+    myCurrentSelectedRow = -1;
 }
 
 

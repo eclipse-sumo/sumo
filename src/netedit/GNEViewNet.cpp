@@ -6210,7 +6210,11 @@ GNEViewNet::processLeftButtonPressNetwork(void* eventData) {
             break;
         }
         case NetworkEditMode::NETWORK_DECAL: {
-            // process click
+            if (myMouseButtonKeyPressed.shiftKeyPressed() && !myMouseButtonKeyPressed.controlKeyPressed()) {
+                if (!moveSelectedDecal(snapToActiveGrid(getPositionInformation()))) {
+                    setStatusBarText(TL("Select a world-coordinate decal in the editor to place it on the map."));
+                }
+            }
             processClick(eventData);
             break;
         }

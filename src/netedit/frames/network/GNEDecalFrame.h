@@ -31,8 +31,13 @@
 * The Widget for setting decals
 */
 class GNEDecalFrame : public GNEFrame {
+    FXDECLARE(GNEDecalFrame)
 
 public:
+    enum {
+        ID_EDIT_DECALS = GNEFrame::ID_LAST
+    };
+
     /**@brief Constructor
     * @brief viewParent GNEViewParent in which this GNEFrame is placed
     * @brief viewNet viewNet that uses this GNEFrame
@@ -42,8 +47,9 @@ public:
     /// @brief Destructor
     ~GNEDecalFrame();
 
+    /// @brief Open the decal editor.
+    long onCmdEditDecals(FXObject*, FXSelector, void*);
+
 protected:
-
-private:
-
+    FOX_CONSTRUCTOR(GNEDecalFrame)
 };
