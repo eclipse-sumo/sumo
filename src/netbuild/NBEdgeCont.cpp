@@ -2080,6 +2080,18 @@ NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc
         return 0;
     }
     const bool origNames = OptionsCont::getOptions().getBool("output.original-names");
+    const auto keepTramJunction = [](const NBEdge* track, bool atStart) {
+        const NBNode* node = atStart ? track->getFromNode() : track->getToNode();
+        const EdgeVector& continuations = atStart ? node->getIncomingEdges() : node->getOutgoingEdges();
+        const EdgeVector& branches = atStart ? node->getOutgoingEdges() : node->getIncomingEdges();
+        const bool hasBranch = std::any_of(branches.begin(), branches.end(), [track](const NBEdge* edge) {
+            return edge != track && (edge->getPermissions() & SVC_TRAM) != 0;
+        });
+        return std::any_of(continuations.begin(), continuations.end(), [hasBranch](const NBEdge* edge) {
+            const SVCPermissions permissions = edge->getPermissions();
+            return (permissions & SVC_TRAM) != 0 && (hasBranch || !isTram(permissions));
+        });
+    };
     // find continous runs of matched edges for each tramEdge
     for (NBEdge* tramEdge : tramEdges) {
         std::vector<std::pair<double, std::pair<NBEdge*, int> > > roads;
@@ -2117,16 +2129,30 @@ NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc
             const double tramLength = tramShape.length();
             EdgeVector incoming = tramFrom->getIncomingEdges();
             bool erasedLast = false;
+            NBEdge* lastRoad = nullptr;
             for (const auto& item : roads) {
                 const double gap = item.first - pos;
                 NBEdge* road = item.second.first;
                 int laneIndex = item.second.second;
-                if (gap >= JOIN_TRAM_MIN_LENGTH && road->getFromNode() != tramEdge->getFromNode()) {
+                const double nextPos = item.first + road->getGeometry().length();
+                const double remainder = tramLength - nextPos;
+                const bool newFrom = road->getFromNode() != tramEdge->getFromNode();
+                const bool newTo = road->getToNode() != tramEdge->getToNode();
+                const bool keepFrom = newFrom && keepTramJunction(tramEdge, true);
+                const bool keepTo = newTo && keepTramJunction(tramEdge, false);
+                // A short joining section can stay between the old junction and the road.
+                // Without room for that section, preserve the existing tram connections.
+                if ((keepFrom && gap <= POSITION_EPS) || (keepTo && remainder <= POSITION_EPS)) {
+                    continue;
+                }
+                if (newFrom && (gap >= JOIN_TRAM_MIN_LENGTH || keepFrom)) {
 #ifdef DEBUG_JOIN_TRAM
                     std::cout << "    splitting tramEdge=" << tramEdge->getID() << " at " << item.first << " (gap=" << gap << ")\n";
 #endif
                     const std::string firstPartID = tramEdgeID + "#" + toString(tramPart++);
-                    splitAt(dc, tramEdge, gap, road->getFromNode(), firstPartID, tramEdgeID, 1, 1);
+                    if (!splitAt(dc, tramEdge, gap, road->getFromNode(), firstPartID, tramEdgeID, 1, 1)) {
+                        continue;
+                    }
                     tramEdge = retrieve(tramEdgeID); // second part;
                     NBEdge* firstPart = retrieve(firstPartID);
                     firstPart->invalidateConnections(true);
@@ -2134,11 +2160,12 @@ NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc
                     incoming.push_back(firstPart);
                     replacement.push_back(firstPart);
                 }
-                pos = item.first + road->getGeometry().length();
+                pos = nextPos;
+                lastRoad = road;
                 numJoined++;
                 replacement.push_back(road);
                 // merge section of tramEdge into road lane
-                if (road->getToNode() != tramEdge->getToNode() && (tramLength - pos) >= JOIN_TRAM_MIN_LENGTH) {
+                if (newTo && (remainder >= JOIN_TRAM_MIN_LENGTH || keepTo)) {
                     tramEdge->reinitNodes(road->getToNode(), tramEdge->getToNode());
                     tramEdge->setGeometry(tramShape.getSubpart(pos, tramShape.length()));
                     erasedLast = false;
@@ -2170,7 +2197,9 @@ NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc
                 }
                 incoming.clear();
             }
-            NBEdge* lastRoad = roads.back().second.first;
+            if (lastRoad == nullptr) {
+                continue;
+            }
             if (erasedLast) {
                 // copy to avoid concurrent modification
                 auto outEdges = tramEdge->getToNode()->getOutgoingEdges();
