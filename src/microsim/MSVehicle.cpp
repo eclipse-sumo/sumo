@@ -3796,7 +3796,12 @@ MSVehicle::processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeM
             }
             const bool influencerPrio = (myInfluencer != nullptr && !myInfluencer->getRespectJunctionPriority());
             MSLink::BlockingFoes collectFoes;
-            bool opened = (yellow || influencerPrio
+            // A major link without sublane conflicts always opens. Keep normal
+            // approach handling even when the passing and waiting speeds match.
+            const bool unconditionallyOpen = MSGlobals::gLateralResolution <= 0
+                && dpi.myVLinkPass == dpi.myVLinkWait
+                && (ls == LINKSTATE_MAJOR || ls == LINKSTATE_TL_GREEN_MAJOR);
+            bool opened = (yellow || influencerPrio || unconditionallyOpen
                            || link->opened(dpi.myArrivalTime, dpi.myArrivalSpeed, dpi.getLeaveSpeed(),
                                            getVehicleType().getLength(),
                                            canBrake ? getImpatience() : 1,
