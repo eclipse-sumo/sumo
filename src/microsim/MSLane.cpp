@@ -3923,7 +3923,7 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
         std::cout << "  result.numFreeSublanes=" << result.numFreeSublanes() << "\n";
     }
 #endif
-    if (result.numFreeSublanes() > 0) {
+    if (result.numFreeSublanes() > 0 && !myIncomingLanes.empty()) {
         // do a tree search among all follower lanes and check for the most
         // important vehicle (the one requiring the largest reargap)
         // to get a safe bound on the necessary search depth, we need to consider the maximum speed and minimum
@@ -3947,14 +3947,13 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
         }
 
         // avoid loops
-        std::vector<const MSLane*> visited(myEdge->getLanes().begin(), myEdge->getLanes().end());
-        if (myEdge->getBidiEdge() != nullptr) {
-            visited.insert(visited.end(), myEdge->getBidiEdge()->getLanes().begin(), myEdge->getBidiEdge()->getLanes().end());
-        }
+        const MSEdge* const bidiEdge = myEdge->getBidiEdge();
+        std::vector<const MSLane*> visited;
         std::vector<MSLane::IncomingLaneInfo> newFound;
-        std::vector<MSLane::IncomingLaneInfo> toExamine = myIncomingLanes;
-        while (toExamine.size() != 0) {
-            for (std::vector<MSLane::IncomingLaneInfo>::iterator it = toExamine.begin(); it != toExamine.end(); ++it) {
+        std::vector<MSLane::IncomingLaneInfo> currentFound;
+        const auto* toExamine = &myIncomingLanes;
+        while (!toExamine->empty()) {
+            for (auto it = toExamine->begin(); it != toExamine->end(); ++it) {
                 MSLane* next = (*it).lane;
                 searchDist = maxSearchDist
                              ? MAX2(searchDist, next->getMaximumBrakeDist() - backOffset)
@@ -4069,7 +4068,10 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
                 if ((*it).length < searchDist) {
                     const std::vector<MSLane::IncomingLaneInfo>& followers = next->getIncomingLanes();
                     for (std::vector<MSLane::IncomingLaneInfo>::const_iterator j = followers.begin(); j != followers.end(); ++j) {
-                        if (std::find(visited.begin(), visited.end(), (*j).lane) == visited.end() && (((*j).viaLink->havePriority() && !(*j).viaLink->isTurnaround())
+                        const MSEdge* const followerEdge = &(*j).lane->getEdge();
+                        if (followerEdge != myEdge && followerEdge != bidiEdge
+                                && std::find(visited.begin(), visited.end(), (*j).lane) == visited.end()
+                                && (((*j).viaLink->havePriority() && !(*j).viaLink->isTurnaround())
                                 || mLinkMode == MinorLinkMode::FOLLOW_ALWAYS
                                 || (mLinkMode == MinorLinkMode::FOLLOW_ONCOMING && (*j).viaLink->getDirection() == LinkDirection::STRAIGHT))) {
                             visited.push_back((*j).lane);
@@ -4082,8 +4084,9 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
                     }
                 }
             }
-            toExamine.clear();
-            swap(newFound, toExamine);
+            currentFound.clear();
+            currentFound.swap(newFound);
+            toExamine = &currentFound;
         }
         //return result;
 
