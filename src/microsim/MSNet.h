@@ -31,6 +31,7 @@
 #include <vector>
 #include <map>
 #include <mutex>
+#include <set>
 #include <string>
 #include <fstream>
 #include <iostream>
@@ -78,6 +79,7 @@ class IntermodalRouter;
 template<class E, class L, class N, class V>
 class PedestrianRouter;
 class OptionsCont;
+class OutputDevice;
 
 
 // ===========================================================================
@@ -963,6 +965,9 @@ protected:
     bool myLogStepNumber;
     /// @brief Period between successive step-log outputs
     int myLogStepPeriod;
+
+    /// @brief Log and summary streams to flush after each step
+    std::set<OutputDevice*> myReportsToFlush;
 
     /// @brief The last simulation step duration
     long myTraCIStepDuration = 0, mySimStepDuration = 0;
