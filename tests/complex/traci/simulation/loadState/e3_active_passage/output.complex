@@ -3,20 +3,20 @@ Before checkpoint
 area ('v',) 5.00
 exitLine ('v',) 5.00
 After quick reload
-area () -1.00
-exitLine () -1.00
+area ('v',) 5.00
+exitLine ('v',) 5.00
 Uninterrupted passage
 area 1 38.00 42.00 5.00
 exitLine 1 27.60 31.60 5.00
 Quick replay completed
-area 0 -1.00 -1.00 -1.00
-exitLine 0 -1.00 -1.00 -1.00
+area 1 38.00 42.00 5.00
+exitLine 1 27.60 31.60 5.00
 After startup reload
-area () 0.00
-exitLine () 0.00
+area ('v',) 5.00
+exitLine ('v',) 5.00
 Startup replay completed
-area 0 -1.00 -1.00 -1.00
-exitLine 0 -1.00 -1.00 -1.00
+area 1 38.00 42.00 5.00
+exitLine 1 27.60 31.60 5.00
 After removing the restored vehicle
 area () -1.00
 exitLine () -1.00
