@@ -108,7 +108,11 @@ jobs:
     - name: Building installers
       run: |
         cd build_msvc
-        cpack -B D:/cpkg
+        if ($env:GITHUB_EVENT_NAME -eq 'pull_request') {
+          cpack -G WIX -B D:/cpkg
+        } else {
+          cpack -B D:/cpkg
+        }
 
     - name: Uploading artifacts (SUMO installers)
       uses: actions/upload-artifact@v7
