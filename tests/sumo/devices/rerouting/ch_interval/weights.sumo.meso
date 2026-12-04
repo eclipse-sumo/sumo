@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02T13:13:45.238765+00:00 by Eclipse SUMO sumo v1.28.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="three_split.net.xml"/>
+        <route-files value="input_trips.trips.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+    </output>
+
+    <time>
+        <end value="13"/>
+    </time>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <routing>
+        <routing-algorithm value="CH"/>
+        <device.rerouting.period value="2"/>
+        <device.rerouting.adaptation-interval value="2"/>
+        <device.rerouting.ch-interval value="6"/>
+        <device.rerouting.output value="weights.xml"/>
+    </routing>
+
+    <report>
+        <verbose value="true"/>
+        <xml-validation value="never"/>
+        <message-log value="ch-rebuilds.txt"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<weights xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
+    <interval id="device.rerouting" begin="0.00" end="2.00">
+        <edge id="beg" traveltime="17.99"/>
+        <edge id="beg2left" traveltime="36.19"/>
+        <edge id="beg2right" traveltime="35.97"/>
+        <edge id="end" traveltime="17.99"/>
+        <edge id="left" traveltime="72.39"/>
+        <edge id="left2end" traveltime="36.19"/>
+        <edge id="middle" traveltime="35.97"/>
+        <edge id="rend" traveltime="17.99"/>
+        <edge id="right" traveltime="71.94"/>
+        <edge id="right2end" traveltime="35.97"/>
+    </interval>
+    <interval id="device.rerouting" begin="2.00" end="4.00">
+        <edge id="beg" traveltime="17.99"/>
+        <edge id="beg2left" traveltime="36.19"/>
+        <edge id="beg2right" traveltime="35.97"/>
+        <edge id="end" traveltime="17.99"/>
+        <edge id="left" traveltime="72.39"/>
+        <edge id="left2end" traveltime="36.19"/>
+        <edge id="middle" traveltime="35.97"/>
+        <edge id="rend" traveltime="17.99"/>
+        <edge id="right" traveltime="71.94"/>
+        <edge id="right2end" traveltime="35.97"/>
+    </interval>
+    <interval id="device.rerouting" begin="4.00" end="6.00">
+        <edge id="beg" traveltime="17.99"/>
+        <edge id="beg2left" traveltime="36.19"/>
+        <edge id="beg2right" traveltime="35.97"/>
+        <edge id="end" traveltime="17.99"/>
+        <edge id="left" traveltime="72.39"/>
+        <edge id="left2end" traveltime="36.19"/>
+        <edge id="middle" traveltime="35.97"/>
+        <edge id="rend" traveltime="17.99"/>
+        <edge id="right" traveltime="71.94"/>
+        <edge id="right2end" traveltime="35.97"/>
+    </interval>
+    <interval id="device.rerouting" begin="6.00" end="8.00">
+        <edge id="beg" traveltime="17.99"/>
+        <edge id="beg2left" traveltime="36.19"/>
+        <edge id="beg2right" traveltime="35.97"/>
+        <edge id="end" traveltime="17.99"/>
+        <edge id="left" traveltime="72.39"/>
+        <edge id="left2end" traveltime="36.19"/>
+        <edge id="middle" traveltime="35.97"/>
+        <edge id="rend" traveltime="17.99"/>
+        <edge id="right" traveltime="71.94"/>
+        <edge id="right2end" traveltime="35.97"/>
+    </interval>
+    <interval id="device.rerouting" begin="8.00" end="10.00">
+        <edge id="beg" traveltime="17.99"/>
+        <edge id="beg2left" traveltime="36.19"/>
+        <edge id="beg2right" traveltime="35.97"/>
+        <edge id="end" traveltime="17.99"/>
+        <edge id="left" traveltime="72.39"/>
+        <edge id="left2end" traveltime="36.19"/>
+        <edge id="middle" traveltime="35.97"/>
+        <edge id="rend" traveltime="17.99"/>
+        <edge id="right" traveltime="71.94"/>
+        <edge id="right2end" traveltime="35.97"/>
+    </interval>
+    <interval id="device.rerouting" begin="10.00" end="12.00">
+        <edge id="beg" traveltime="17.99"/>
+        <edge id="beg2left" traveltime="36.19"/>
+        <edge id="beg2right" traveltime="35.97"/>
+        <edge id="end" traveltime="17.99"/>
+        <edge id="left" traveltime="72.39"/>
+        <edge id="left2end" traveltime="36.19"/>
+        <edge id="middle" traveltime="35.97"/>
+        <edge id="rend" traveltime="17.99"/>
+        <edge id="right" traveltime="71.94"/>
+        <edge id="right2end" traveltime="35.97"/>
+    </interval>
+    <interval id="device.rerouting" begin="12.00" end="14.00">
+        <edge id="beg" traveltime="17.99"/>
+        <edge id="beg2left" traveltime="36.19"/>
+        <edge id="beg2right" traveltime="35.97"/>
+        <edge id="end" traveltime="17.99"/>
+        <edge id="left" traveltime="72.39"/>
+        <edge id="left2end" traveltime="36.19"/>
+        <edge id="middle" traveltime="35.97"/>
+        <edge id="rend" traveltime="17.99"/>
+        <edge id="right" traveltime="71.94"/>
+        <edge id="right2end" traveltime="35.97"/>
+    </interval>
+</weights>

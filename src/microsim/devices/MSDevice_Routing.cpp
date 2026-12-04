@@ -68,6 +68,9 @@ MSDevice_Routing::insertOptions(OptionsCont& oc) {
     oc.addSynonyme("device.rerouting.adaptation-interval", "device.routing.adaptation-interval", true);
     oc.addDescription("device.rerouting.adaptation-interval", "Routing", TL("The interval for updating the edge weights"));
 
+    oc.doRegister("device.rerouting.ch-interval", new Option_String("0", "TIME"));
+    oc.addDescription("device.rerouting.ch-interval", "Routing", TL("The period for rebuilding CH and CHWrapper routing hierarchies (0 uses the adaptation interval)"));
+
     oc.doRegister("device.rerouting.cch-update-threshold.factor", new Option_Float(1));
     oc.addDescription("device.rerouting.cch-update-threshold.factor", "Routing", TL("Only propagate an arc weight into the CCH metric if it changed by more than the given factor"));
 
@@ -127,6 +130,10 @@ MSDevice_Routing::checkOptions(OptionsCont& oc) {
     }
     if (string2time(oc.getString("device.rerouting.adaptation-interval")) < 0) {
         WRITE_ERROR(TL("Negative value for device.rerouting.adaptation-interval!"));
+        ok = false;
+    }
+    if (string2time(oc.getString("device.rerouting.ch-interval")) < 0) {
+        WRITE_ERROR(TL("Negative value for device.rerouting.ch-interval!"));
         ok = false;
     }
     if (oc.getFloat("device.rerouting.adaptation-weight") < 0.  ||
