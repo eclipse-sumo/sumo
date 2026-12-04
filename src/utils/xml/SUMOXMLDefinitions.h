@@ -269,6 +269,8 @@ enum SumoXMLTag {
     SUMO_TAG_TYPE,
     /// @brief types (edge)
     SUMO_TAG_TYPES,
+    /// @brief root element of a plain-xml nodes file
+    SUMO_TAG_NODES,
     /// @brief lane type
     SUMO_TAG_LANETYPE,
     /// @brief definition of a detector
