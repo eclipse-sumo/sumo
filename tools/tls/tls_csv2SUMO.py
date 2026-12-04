@@ -35,6 +35,7 @@ time;<PHASE_LENGTH>[;<PHASE_LENGTH>]+
 from __future__ import absolute_import
 from __future__ import print_function
 
+import io
 import os
 import sys
 
@@ -151,11 +152,18 @@ for tlsFile in args.TLS_CSV.split(","):
         allLogics.append(logic)
     fd.close()
 
-net1 = sumolib.net.readNet(args.NET)
+if not allLogics:
+    sys.exit("Error: No traffic light definitions to convert.")
 
-print('<?xml version="1.0" encoding="UTF-8"?>\n<add>')
+net1 = sumolib.net.readNet(args.NET)
+# Buffer the XML so a failure in a later program leaves stdout empty.
+output = io.StringIO()
+print('<?xml version="1.0" encoding="UTF-8"?>\n<add>', file=output)
 for logic in allLogics:
-    tls = net1._id2tls[logic.key]
+    try:
+        tls = net1.getTLS(logic.key)
+    except KeyError:
+        sys.exit("Error: Traffic light '%s' is missing from the network." % logic.key)
     noConnections = tls._maxConnectionNo + 1
     linkMap = [0] * noConnections
     laneMap = [None] * noConnections
@@ -212,14 +220,12 @@ for logic in allLogics:
 
     for li in range(len(linkMap)):
         if linkMap[li] not in logic.links2index:
-            print("Error: Link %s is not described (%s)!" % (li, linkMap[li]),
-                  file=sys.stderr)
-            sys.exit()
+            sys.exit("Error: Link %s is not described (%s)!" % (li, linkMap[li]))
 
     print('    <tlLogic id="' + logic.key + '" type="static" programID="' +
-          logic.subkey + '" offset="' + logic.offset + '">')
+          logic.subkey + '" offset="' + logic.offset + '">', file=output)
     for p in logic.params:
-        print('        <param key="' + p[0] + '" value="' + p[1] + '"/>')
+        print('        <param key="' + p[0] + '" value="' + p[1] + '"/>', file=output)
 
     for i in range(len(logic.normTimes)):
         state = ""
@@ -264,6 +270,7 @@ for logic in allLogics:
         if len(logic.maxTimes) == len(logic.normTimes):
             pd = pd + ' maxDur="' + logic.maxTimes[i] + '"'
         pd = pd + '/>'
-        print(pd)
-    print("    </tlLogic>")
-print("</add>\n")
+        print(pd, file=output)
+    print("    </tlLogic>", file=output)
+print("</add>\n", file=output)
+sys.stdout.write(output.getvalue())
