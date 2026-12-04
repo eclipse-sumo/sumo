@@ -18,3 +18,6 @@ matsim_roundtrip
 opendrive_roundtrip
 
 plain_roundtrip
+
+# Round-trip networks written without internal links
+no_internal_lane_attributes
