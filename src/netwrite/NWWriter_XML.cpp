@@ -437,9 +437,7 @@ void NWWriter_XML::writePTLines(const OptionsCont& oc, NBPTLineCont& lc) {
 void NWWriter_XML::writeParkingAreas(const OptionsCont& oc, NBParkingCont& pc, NBEdgeCont& ec) {
     OutputDevice& device = OutputDevice::getDevice(oc.getString("parking-output"));
     device.writeXMLHeader("additional", "additional_file.xsd");
-    for (NBParking& p : pc) {
-        p.write(device, ec);
-    }
+    pc.write(device, ec);
     device.close();
 }
 
