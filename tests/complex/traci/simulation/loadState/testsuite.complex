@@ -36,7 +36,7 @@ persons2
 # then load the state 
 persons_include
 
-# test that calibrator is reset when loading a simulation state	
+# test that vehicle insertion continues after reloading calibrator state
 calibrator
 
 # test error messages on loading a simulation state
