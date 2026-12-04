@@ -3023,7 +3023,7 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
             }
         }
 
-        const SUMOTime arrivalTime = getArrivalTime(t, seen, v, arrivalSpeed);
+        const SUMOTime arrivalTime = getArrivalTime(t, seen, v, arrivalSpeed, setRequest ? laneMaxV : 0.);
         if (couldBrakeForMinor && determinedFoePresence && (*link)->getLane()->getEdge().isRoundabout()) {
             const bool wasOpened = (*link)->opened(arrivalTime, arrivalSpeed, arrivalSpeed,
                                                    getLength(), getImpatience(),
@@ -3169,17 +3169,19 @@ MSVehicle::slowDownForSchedule(double vMinComfortable) const {
 }
 
 SUMOTime
-MSVehicle::getArrivalTime(SUMOTime t, double seen, double v, double arrivalSpeed) const {
+MSVehicle::getArrivalTime(SUMOTime t, double seen, double v, double arrivalSpeed, double requestedSpeedLimit) const {
     const MSCFModel& cfModel = getCarFollowModel();
-    SUMOTime arrivalTime;
-    if (MSGlobals::gSemiImplicitEulerUpdate) {
-        // @note intuitively it would make sense to compare arrivalSpeed with getSpeed() instead of v
-        // however, due to the current position update rule (ticket #860) the vehicle moves with v in this step
-        // subtract DELTA_T because t is the time at the end of this step and the movement is not carried out yet
-        arrivalTime = t - DELTA_T + cfModel.getMinimalArrivalTime(seen, v, arrivalSpeed);
-    } else {
-        arrivalTime = t - DELTA_T + cfModel.getMinimalArrivalTime(seen, myState.mySpeed, arrivalSpeed);
-    }
+    const double startSpeed = MSGlobals::gSemiImplicitEulerUpdate ? v : myState.mySpeed;
+    const double resumeAccel = startSpeed <= 0. && arrivalSpeed <= 0. && seen > 0.
+                               && requestedSpeedLimit >= SUMO_const_haltingSpeed
+                               ? MIN2(cfModel.getMaxAccel(), cfModel.getMaxDecel()) : 0.;
+    // A stopped vehicle may reach a requested link once its leader clears it.
+    // Estimate symmetric acceleration and braking between rest and rest.
+    const SUMOTime travelTime = resumeAccel >= NUMERICAL_EPS
+                               ? TIME2STEPS(2 * MSCFModel::estimateArrivalTime(seen * 0.5, 0., requestedSpeedLimit, resumeAccel))
+                               : cfModel.getMinimalArrivalTime(seen, startSpeed, arrivalSpeed);
+    // Movement for this step starts at t - DELTA_T.
+    SUMOTime arrivalTime = t - DELTA_T + travelTime;
     if (isStopped()) {
         arrivalTime += MAX2((SUMOTime)0, myStops.front().duration);
     }
