@@ -1,6 +1,7 @@
 Loading net ... done.
 Loading precomputed net weights from 'input_weights.dump.xml' ... done.
 Skipped until: 0.00
+Vehicles loaded: 200, written: 200.
 AStarRouter answered 100 queries and explored 6.00 edges on average.
 AStarRouter spent 0.00s answering queries (0.00ms on average).
 AStarRouter answered 99 queries and explored 6.00 edges on average.
