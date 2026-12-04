@@ -253,8 +253,9 @@ computeRoutes(RONet& net, ROLoader& loader, OptionsCont& oc) {
                 oc.getFloat("railway.max-train-length"),
                 oc.getFloat("weights.reversal-penalty"));
     }
+    const bool pruneArrivalConnectors = !oc.getBool("bulk-routing");
     RORouterProvider provider(router, new PedestrianRouter<ROEdge, ROLane, RONode, ROVehicle>(),
-                              new ROIntermodalRouter(RONet::adaptIntermodalRouter, carWalk, taxiWait, routingAlgorithm),
+                              new ROIntermodalRouter(RONet::adaptIntermodalRouter, carWalk, taxiWait, routingAlgorithm, 0, nullptr, pruneArrivalConnectors),
                               railRouter);
     // process route definitions
     try {

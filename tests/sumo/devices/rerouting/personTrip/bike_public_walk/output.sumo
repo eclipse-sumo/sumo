@@ -43,5 +43,5 @@ Ride Statistics (avg of 2 rides):
  Bike: 1
 DijkstraRouter answered 1 queries and explored 4.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
-DijkstraRouter answered 1 queries and explored 55.00 edges on average.
+DijkstraRouter answered 1 queries and explored 46.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).

@@ -27,5 +27,5 @@ Pedestrian Statistics (avg of 60 walks):
  RouteLength: 66.99
  Duration: 54.43
  TimeLoss: 6.20
-DijkstraRouter answered 647 queries and explored 22.79 edges on average.
+DijkstraRouter answered 647 queries and explored 19.07 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).

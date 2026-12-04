@@ -91,6 +91,16 @@ public:
         return vehicle != nullptr ? vehicle->getChosenSpeedFactor() : 1.0;
     }
 
+    /// @brief Skip terminal arrival connectors outside the endpoints of this query.
+    void pruneArrivalConnectors(int fromID, int toID) {
+        myFromID = fromID;
+        myToID = toID;
+    }
+
+    bool canSkipArrivalConnector(int id) const {
+        return myToID != -1 && id != myFromID && id != myToID;
+    }
+
     const E* const from;
     const E* const to;
     const double departPos;
@@ -105,6 +115,9 @@ public:
     const double externalFactor;
 
 private:
+    int myFromID = -1;
+    int myToID = -1;
+
     /// @brief Invalidated assignment operator.
     IntermodalTrip& operator=(const IntermodalTrip&);
 };
