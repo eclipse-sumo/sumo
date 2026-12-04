@@ -423,6 +423,9 @@ public:
     /// @brief called when the command/FXCall load thread is executed
     long onLoadThreadEvent(FXObject*, FXSelector, void*);
 
+    /// @brief Keep copied tool output available after closing the run dialog
+    void copyToolOutput(const FXString& text);
+
     /// @brief called when the command/FXCall clipboard request is executed
     long onClipboardRequest(FXObject* sender, FXSelector sel, void* ptr);
 
