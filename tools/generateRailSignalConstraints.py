@@ -1512,7 +1512,7 @@ def findBidiConflicts(options, net, stopEdges, uniqueRoutes, stopRoutes, vehicle
                     vehID = stop.vehID
                     stopRoute = vehicleStopRoutes[vehID]
                     stopIndex = stopRoute.index((edgesBefore, stop))
-                    arrivals = defaultdict(list)  # (bidiStart, bidiEnd) -> (pArrival, pStop, sIb, sI2)
+                    arrivals = defaultdict(list)  # (bidiStart, bidiEnd) -> (pArrival, pStop, sIb, sI2, atInsertion)
                     for route in sorted(oRoutes):
                         for vehID2 in uniqueRoutes[route]:
                             if vehID2 == vehID:
@@ -1625,7 +1625,7 @@ def collectBidiConflicts(options, net, vehicleStopRoutes, stop, stopRoute, edges
                   humanReadableTime(nStopArrival),
                   stop.tripId, stop.vehID, e1Start, e1End))
 
-        for pArrival, pStop, sIb, sI2 in arrivalList:
+        for pArrival, pStop, sIb, sI2, atInsertion in arrivalList:
             if pArrival >= nArrival:
                 continue
             if conflictArrival:
@@ -1642,8 +1642,12 @@ def collectBidiConflicts(options, net, vehicleStopRoutes, stop, stopRoute, edges
                 continue
 
             stopRoute2 = vehicleStopRoutes[pStop.vehID]
-            # signal before vehID enters the conflict section
-            nSignal = findSignal(net, getEdges(stopRoute, sIb, e1Start, False, noIndex=True), True)
+            if atInsertion:
+                # An inserting train waits on the first signal along its route.
+                nSignal = findSignal(net, getEdges(stopRoute, 0, e1Start, True, noIndex=True))
+            else:
+                # Signal before the train enters the conflict section.
+                nSignal = findSignal(net, getEdges(stopRoute, sIb, e1Start, False, noIndex=True), True)
             # signal before vehID2 enters the conflict section (in the opposite direction)
             pSignal = findSignal(net, getEdges(stopRoute2, sI2, e2Start, False, noIndex=True), True)
 
@@ -1702,6 +1706,7 @@ def collectBidiConflicts(options, net, vehicleStopRoutes, stop, stopRoute, edges
                                     times, None,
                                     stop.busStop,
                                     info, active,
+                                    tag="insertionPredecessor" if atInsertion else None,
                                     busStop2=busStop2)
                 conflict.signal = nSignal
                 yield conflict
@@ -1822,19 +1827,26 @@ def getEdges(stopRoute, index, startEdge, forward, noIndex=False):
 def findDivergence(net, arrivals, backwardGen, forwardGen, stopRoute2, sI2, e2Start, ignoreConflict, visited=None):
     e1prev = None
     e2prev = None
-    for (e1, sIb), (e2, sI2b) in zip(backwardGen, forwardGen):
+    backward = next(backwardGen, None)
+    for e2, sI2b in forwardGen:
+        if backward is None:
+            break
+        e1, sIb = backward
+        backward = next(backwardGen, None)
         if visited is not None:
             visited.append(e2)
-        if e2 != getBidiID(net, e1):
+        diverged = e2 != getBidiID(net, e1)
+        atInsertion = not diverged and backward is None
+        if diverged or atInsertion:
             if e2 == e1prev or ignoreConflict:
                 # opposite train has a reversal. This leads to a different kind of conflict
                 return None
             # found divergence
             edgesBefore, stop2b = stopRoute2[sI2b]
             arrival = getArrivalSecure(stop2b)
-            arrivalConflictEnd = arrival - getTravelTimeToStop(net, e2, edgesBefore, stop2b, False)
-            # both e2Start and e2Prev are part of the bidi section (e2 is already diverged)
-            arrivals[(e2Start, e2prev)].append((arrivalConflictEnd, stop2b, sIb, sI2))
+            arrivalConflictEnd = arrival - getTravelTimeToStop(net, e2, edgesBefore, stop2b, atInsertion)
+            e2End = e2 if atInsertion else e2prev
+            arrivals[(e2Start, e2End)].append((arrivalConflictEnd, stop2b, sIb, sI2, atInsertion))
             return sI2
         e1prev = e1
         e2prev = e2
