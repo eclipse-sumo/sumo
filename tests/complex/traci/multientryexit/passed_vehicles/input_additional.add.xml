@@ -1,0 +1,8 @@
+<additional>
+    <e3Detector id="det" period="1" file="NUL" expectArrival="true">
+        <detEntry lane="SC_0" pos="12"/>
+        <detEntry lane="SC_1" pos="12"/>
+        <detExit lane="SC_0" pos="35"/>
+        <detExit lane="SC_1" pos="35"/>
+    </e3Detector>
+</additional>
