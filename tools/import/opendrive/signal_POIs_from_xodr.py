@@ -30,9 +30,6 @@
 
 import os
 import sys
-import numpy as np
-# import pandas as pd         # want to drop that dep
-import lxml.etree as lET
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
@@ -66,6 +63,8 @@ def find_upstream_lin_m(lm_soff, lim_lin_m):
     """for a linear metrage array lm_soff, find the index
     of the max value, smaller lim_lin_m
     """
+    import numpy as np
+
     # NOTE: more elegant; np.digitize()
     sel_ls_s = lm_soff < lin_m
     sel_ls_s &= lm_soff == lm_soff[sel_ls_s].max()
@@ -77,6 +76,8 @@ def calculate_lin_m_width(wr_attribs, lin_m):
     wr_attribs hold parameters (sOffset, a,b,c,d)
     lin_m is relative to last lane section offset
     """
+    import numpy as np
+
     wr_attribs = {k: float(v) for k, v in wr_attribs.items()}
     ds = lin_m - wr_attribs['sOffset']
     pa = np.r_[[wr_attribs[k] for k in 'abcd']]
@@ -88,6 +89,8 @@ def get_OD_lane_widths(lane_sec, cur_ls_sOff):
     """takes a lane section element and its offest against the road
     returns [(lane_id, width), ...]
     """
+    import numpy as np
+
     global xodr_ns
 
     # get width record for each lane
@@ -120,6 +123,8 @@ def extract_lanes_width_data(rte, ):
     rte usually is a road or lane section
     return data as recarray with columns (id, sOffset, a,b,c,d)
     """
+    import numpy as np
+
     global xodr_ns
 
     # get the lanes
@@ -155,6 +160,9 @@ if __name__ == "__main__":
                     help="file path of net file")
     # op.add_argument("workLog", type=str, help="work log file")
     args = op.parse_args()
+
+    import numpy as np
+    import lxml.etree as lET
 
     net_Fp = args.net_file  # td_Dp+'/sumo/net.net.xml'
     xodr_Fp = args.xodr_file  # td_Dp+'/OpenDrive/scen_T01.02.xodr'
