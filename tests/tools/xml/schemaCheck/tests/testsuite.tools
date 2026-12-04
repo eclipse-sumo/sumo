@@ -22,6 +22,9 @@ tls
 # Testing jtrrouter files
 jtrrouter
 
+# Testing battery output timestamps
+battery_clock
+
 # Testing simulation outputs
 sim_outputs
 
