@@ -132,6 +132,8 @@ NIImporter_SUMO::_loadNetwork(OptionsCont& oc) {
         PROGRESS_TIME_MESSAGE(before);
     }
     // build edges
+    NBEdgeCont& edgeCont = myNetBuilder.getEdgeCont();
+    bool filteredEdges = false;
     const double maxSegmentLength = oc.getFloat("geometry.max-segment-length");
     for (std::map<std::string, EdgeAttrs*>::const_iterator i = myEdges.begin(); i != myEdges.end(); ++i) {
         EdgeAttrs* ed = (*i).second;
@@ -179,6 +181,8 @@ NIImporter_SUMO::_loadNetwork(OptionsCont& oc) {
             ed->builtEdge->setEdgeStopOffset(-1, ed->edgeStopOffset);
             ed->builtEdge->setBidi(ed->bidi != "");
             ed->builtEdge->setRoutingType(ed->routingType);
+        } else if (!filteredEdges) {
+            filteredEdges = edgeCont.wasIgnored(ed->id);
         }
     }
     // assign further lane attributes (edges are built)
@@ -287,6 +291,20 @@ NIImporter_SUMO::_loadNetwork(OptionsCont& oc) {
     for (EdgeVector::iterator i = toRemove.begin(); i != toRemove.end(); ++i) {
         myNetBuilder.getEdgeCont().erase(myNetBuilder.getDistrictCont(), *i);
     }
+    if (filteredEdges || !toRemove.empty()) {
+        // Keep signal states and indices intact when filtering out a controlled connection.
+        for (const auto& item : myEdges) {
+            const EdgeAttrs* edge = item.second;
+            const bool filteredFrom = edgeCont.wasIgnored(edge->id);
+            for (const LaneAttrs* lane : edge->lanes) {
+                for (const Connection& c : lane->connections) {
+                    if (!c.tlID.empty() && (filteredFrom || edgeCont.wasIgnored(c.toEdgeID))) {
+                        noteFilteredConnection(c.tlID, c.tlLinkIndex, c.tlLinkIndex2);
+                    }
+                }
+            }
+        }
+    }
     // insert loaded prohibitions
     for (std::vector<Prohibition>::const_iterator it = myProhibitions.begin(); it != myProhibitions.end(); it++) {
         NBEdge* prohibitedFrom = myEdges[it->prohibitedFrom]->builtEdge;
@@ -376,6 +394,12 @@ NIImporter_SUMO::_loadNetwork(OptionsCont& oc) {
                 if (!edges.empty()) {
                     node->addCrossing(edges, crossing.width, crossing.priority,
                                       crossing.customTLIndex, crossing.customTLIndex2, crossing.customShape, true, &crossing);
+                } else if (!crossing.tlID.empty() && !crossing.crossingEdges.empty()
+                           && std::all_of(crossing.crossingEdges.begin(), crossing.crossingEdges.end(),
+                                          [&edgeCont](const std::string& id) {
+                    return edgeCont.wasIgnored(id);
+                })) {
+                    noteFilteredConnection(crossing.tlID, crossing.customTLIndex, crossing.customTLIndex2);
                 }
             }
         }
@@ -423,6 +447,17 @@ NIImporter_SUMO::_loadNetwork(OptionsCont& oc) {
             }
         }
         myNetBuilder.getEdgeCont().addRoundabout(roundabout);
+    }
+}
+
+
+void
+NIImporter_SUMO::noteFilteredConnection(const std::string& tlID, int linkIndex, int linkIndex2) {
+    for (const auto& program : myTLLCont.getPrograms(tlID)) {
+        auto* definition = dynamic_cast<NBLoadedSUMOTLDef*>(program.second);
+        if (definition != nullptr) {
+            definition->noteFilteredConnection(linkIndex, linkIndex2);
+        }
     }
 }
 
@@ -874,6 +909,7 @@ NIImporter_SUMO::addConnection(const SUMOSAXAttributes& attrs) {
                 if (conn.toEdgeID == (*it).edgeID) {
                     if (conn.tlID != "") {
                         (*it).priority = true;
+                        (*it).tlID = conn.tlID;
                         (*it).customTLIndex = conn.tlLinkIndex;
                     } else {
                         LinkState state = SUMOXMLDefinitions::LinkStates.get(attrs.get<std::string>(SUMO_ATTR_STATE, nullptr, ok));

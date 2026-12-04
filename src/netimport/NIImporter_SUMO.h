@@ -115,6 +115,9 @@ private:
     /// @brief load the network
     void _loadNetwork(OptionsCont& oc);
 
+    /// @brief mark an imported signal connection discarded by edge filtering
+    void noteFilteredConnection(const std::string& tlID, int linkIndex, int linkIndex2);
+
     /// @name Object instance parsing methods
     //@{
 
@@ -319,6 +322,7 @@ private:
         double width;
         bool priority;
         PositionVector customShape;
+        std::string tlID;
         int customTLIndex;
         int customTLIndex2;
     };

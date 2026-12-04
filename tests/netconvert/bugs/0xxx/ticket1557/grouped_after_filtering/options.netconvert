@@ -1,0 +1,1 @@
+--sumo-net-file input_net.net.xml --remove-edges.explicit CE,EC --tls.group-signals --output-file filtered.net.xml
