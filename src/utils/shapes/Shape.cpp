@@ -88,10 +88,6 @@ Shape::writeShapeAttributes(OutputDevice& device, const RGBColor& defaultColor, 
     if (myNaviDegreeAngle != Shape::DEFAULT_ANGLE) {
         device.writeAttr(SUMO_ATTR_ANGLE, myNaviDegreeAngle);
     }
-    // img file
-    if (myImgFile != Shape::DEFAULT_IMG_FILE) {
-        device.writeAttr(SUMO_ATTR_IMGFILE, myImgFile);
-    }
 }
 
 

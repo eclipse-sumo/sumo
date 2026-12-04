@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poly id="included_poly" shape="-28,-28 -12,-28 -12,-12 -28,-12 -28,-28" fill="true" color="white" imgFile="../../../berlin_icon.ico"/>
+    <poi id="included_poi" x="-23" y="-18" width="9" height="9" color="white" imgFile="../../../berlin_icon.ico"/>
+</additional>

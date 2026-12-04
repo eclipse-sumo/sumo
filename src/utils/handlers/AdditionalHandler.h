@@ -38,7 +38,7 @@ public:
     virtual ~AdditionalHandler();
 
     /// @brief begin parse attributes
-    bool beginParseAttributes(SumoXMLTag tag, const SUMOSAXAttributes& attrs);
+    bool beginParseAttributes(SumoXMLTag tag, const SUMOSAXAttributes& attrs, const std::string& sourceFile);
 
     /// @brief end parse attributes
     void endParseAttributes();
@@ -726,10 +726,10 @@ private:
     void parseOverheadWireClamp(const SUMOSAXAttributes& attrs);
 
     // @brief parse poly attributes
-    void parsePolyAttributes(const SUMOSAXAttributes& attrs);
+    void parsePolyAttributes(const SUMOSAXAttributes& attrs, const std::string& sourceFile);
 
     /// @brief parse POI attributes
-    void parsePOIAttributes(const SUMOSAXAttributes& attrs);
+    void parsePOIAttributes(const SUMOSAXAttributes& attrs, const std::string& sourceFile);
 
     /// @brief parse juPedSim walkable area attributes
     void parseJpsWalkableAreaAttributes(const SUMOSAXAttributes& attrs);
