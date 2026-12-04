@@ -670,7 +670,7 @@ GUIBaseVehicle::drawGL(const GUIVisualizationSettings& s) const {
 
 void
 GUIBaseVehicle::drawGLAdditional(GUISUMOAbstractView* const parent, const GUIVisualizationSettings& s) const {
-    if (!myVehicle.isOnRoad()) {
+    if (!myVehicle.isOnRoad() && (!s.hideParkedVehicles || !myVehicle.isParking())) {
         drawGL(s);
     }
     GLHelper::pushName(getGlID());

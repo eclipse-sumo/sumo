@@ -604,6 +604,7 @@ GUIVisualizationSettings::GUIVisualizationSettings(FXApp* app, const std::string
     scaleLength(true),
     drawReversed(false),
     showParkingInfo(false),
+    hideParkedVehicles(false),
     showChargingInfo(false),
     vehicleSize(1),
     vehicleName(false, 60, RGBColor(204, 153, 0, 255)),
@@ -2140,6 +2141,9 @@ GUIVisualizationSettings::save(OutputDevice& dev) const {
     dev.writeAttr("scaleLength", scaleLength);
     dev.writeAttr("drawReversed", drawReversed);
     dev.writeAttr("showParkingInfo", showParkingInfo);
+    if (!netedit) {
+        dev.writeAttr("hideParkedVehicles", hideParkedVehicles);
+    }
     dev.writeAttr("showChargingInfo", showChargingInfo);
     dev.writeAttr("vehicleParam", vehicleParam);
     dev.writeAttr("vehicleScaleParam", vehicleScaleParam);
@@ -2529,6 +2533,9 @@ GUIVisualizationSettings::operator==(const GUIVisualizationSettings& v2) const {
         return false;
     }
     if (showParkingInfo != v2.showParkingInfo) {
+        return false;
+    }
+    if (hideParkedVehicles != v2.hideParkedVehicles) {
         return false;
     }
     if (showChargingInfo != v2.showChargingInfo) {
