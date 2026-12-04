@@ -269,6 +269,14 @@ The following outputs are not supported:
 - [Lane area detectors (E2)](../Simulation/Output/Lanearea_Detectors_(E2).md)
 - [Multi-Entry-Exit detectors (E3)](../Simulation/Output/Multi-Entry-Exit_Detectors_(E3).md)
 
+### Vehicle positions and runtime
+
+By default, mesoscopic [floating car data](Output/FCDOutput.md) reports the start position of each vehicle's segment. Enable **--meso-interpolate-pos** to estimate positions within the segment using the vehicle's place in its queue. With FCD or [queue output](Output/QueueOutput.md) enabled, SUMO updates these positions every simulation step, even when the output interval covers several steps.
+
+To measure the cost for a scenario, run it twice with the same inputs, seed, simulation horizon and output periods. Set **--meso-interpolate-pos false** for the first run and **--meso-interpolate-pos true** for the second. Write a separate [statistic output](Output/StatisticOutput.md) for each run. Compare `performance.clockDuration` across repeated runs and check that the `vehicles` counts match.
+
+For example, SUMO 1.29.0 simulated 7,200 seconds with seed 42 and an FCD period of 300 seconds on Windows 11 with an Intel Core Ultra 7 155H. With interpolation enabled, the [Grid6 game scenario](https://github.com/eclipse-sumo/sumo/tree/v1_29_0/tools/game/grid6) took 1.09 times as long across 12 paired runs (median ratio, range 0.72 to 1.47). The [1,000 km edge stress test](https://github.com/eclipse-sumo/sumo/tree/v1_29_0/tests/sumo/extended/stops/stress) took 3.56 times as long (range 1.29 to 6.87). The stress test had 3,323 vehicles on the network at the end of the run.
+
 ## Limitations compared to SUMO
 
 The following SUMO features are not supported:
