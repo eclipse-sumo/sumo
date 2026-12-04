@@ -220,8 +220,9 @@ SystemFrame::initOutputOptions() {
     OutputDevice::getDevice("stdout");
     OutputDevice::getDevice("stderr");
     OptionsCont& oc = OptionsCont::getOptions();
-    MsgHandler::getWarningInstance()->setAggregationThreshold(oc.getInt("aggregate-warnings"));
-    MsgHandler::getErrorInstance()->setAggregationThreshold(oc.getInt("aggregate-warnings"));
+    const int agg = oc.getInt("aggregate-warnings");
+    MsgHandler::getWarningInstance()->setAggregationThreshold(agg);
+    MsgHandler::getErrorInstance()->setAggregationThreshold(agg == 0 ? 1 : agg);
     if (oc.getBool("no-warnings")) {
         MsgHandler::getWarningInstance()->removeRetriever(&OutputDevice::getDevice("stderr"));
     }
