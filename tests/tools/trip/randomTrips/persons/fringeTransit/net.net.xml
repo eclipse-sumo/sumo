@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T07:11:19.544630+00:00 by Eclipse SUMO netconvert v1_28_0+1050-61fcd72db
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="nodes.nod.xml"/>
+        <edge-files value="edges.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,2000.00,0.00" origBoundary="0.00,0.00,2000.00,0.00" projParameter="!"/>
+
+    <edge id="entry" from="n0" to="n1" priority="-1">
+        <lane id="entry_0" index="0" allow="pedestrian" speed="15.00" length="150.00" width="2.00" shape="0.00,-4.20 150.00,-4.20"/>
+        <lane id="entry_1" index="1" disallow="pedestrian" speed="15.00" length="150.00" shape="0.00,-1.60 150.00,-1.60"/>
+    </edge>
+    <edge id="exit" from="n3" to="n4" priority="-1">
+        <lane id="exit_0" index="0" allow="pedestrian" speed="15.00" length="200.00" width="2.00" shape="1800.00,-4.20 2000.00,-4.20"/>
+        <lane id="exit_1" index="1" disallow="pedestrian" speed="15.00" length="200.00" shape="1800.00,-1.60 2000.00,-1.60"/>
+    </edge>
+    <edge id="main" from="n2" to="n3" priority="-1">
+        <lane id="main_0" index="0" allow="pedestrian" speed="15.00" length="1250.00" width="2.00" shape="550.00,-4.20 1800.00,-4.20"/>
+        <lane id="main_1" index="1" disallow="pedestrian" speed="15.00" length="1250.00" shape="550.00,-1.60 1800.00,-1.60"/>
+    </edge>
+    <edge id="near" from="n1" to="n2" priority="-1">
+        <lane id="near_0" index="0" allow="pedestrian" speed="15.00" length="400.00" width="2.00" shape="150.00,-4.20 550.00,-4.20"/>
+        <lane id="near_1" index="1" disallow="pedestrian" speed="15.00" length="400.00" shape="150.00,-1.60 550.00,-1.60"/>
+    </edge>
+
+    <junction id="n0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-5.20"/>
+    <junction id="n1" type="priority" x="150.00" y="0.00" incLanes="entry_0 entry_1" intLanes="" shape="150.00,0.00 150.00,-5.20 150.00,0.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="n2" type="priority" x="550.00" y="0.00" incLanes="near_0 near_1" intLanes="" shape="550.00,0.00 550.00,-5.20 550.00,0.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="n3" type="priority" x="1800.00" y="0.00" incLanes="main_0 main_1" intLanes="" shape="1800.00,0.00 1800.00,-5.20 1800.00,0.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="n4" type="dead_end" x="2000.00" y="0.00" incLanes="exit_0 exit_1" intLanes="" shape="2000.00,-5.20 2000.00,0.00"/>
+
+    <connection from="entry" to="near" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="main" to="exit" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="near" to="main" fromLane="1" toLane="1" dir="s" state="M"/>
+
+</net>

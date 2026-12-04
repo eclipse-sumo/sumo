@@ -1185,16 +1185,22 @@ MSRouteHandler::addRideOrTransport(const SUMOSAXAttributes& attrs, const SumoXML
             const std::string vehID = st.front();
             SUMOVehicle* sVeh = vehControl.getVehicle(vehID);
             if (sVeh == nullptr) {
-                if (MSNet::getInstance()->hasFlow(vehID)) {
-                    startVeh = MSNet::getInstance()->getInsertionControl().getFlowPars(vehID);
+                const MSInsertionControl& insertion = MSNet::getInstance()->getInsertionControl();
+                SUMOTime depart = 0;
+                if (insertion.hasFlow(vehID)) {
+                    startVeh = insertion.getFlowPars(vehID);
                     if (startVeh != nullptr) {
-                        ConstMSRoutePtr const route = MSRoute::dictionary(startVeh->routeid);
-                        startVehFrom = route->getEdges().front();
-                        // flows are inserted at the end of the time step so we
-                        // do delay the pedestrian event by one time step
-                        myVehicleParameter->depart = startVeh->depart + DELTA_T;
-                        myStartTriggeredInFlow = true;
+                        depart = startVeh->depart;
                     }
+                } else {
+                    startVeh = insertion.getFlowVehiclePars(vehID, depart);
+                }
+                if (startVeh != nullptr) {
+                    ConstMSRoutePtr const route = MSRoute::dictionary(startVeh->routeid);
+                    startVehFrom = route->getEdges().front();
+                    // Flow vehicles are created after processing transportable departures.
+                    myVehicleParameter->depart = depart + DELTA_T;
+                    myStartTriggeredInFlow = true;
                 }
             } else {
                 startVeh = &sVeh->getParameter();
