@@ -2296,9 +2296,26 @@ NBEdge::computeLaneShapes() {
         offset = laneWidth / 2.;
     }
     if (myLaneSpreadFunction == LaneSpreadFunction::ROADCENTER) {
+        // Outer sidewalks and cycle lanes extend outward from the road.
+        const auto roadWidth = [](const NBEdge& edge) {
+            const int firstLane = edge.getFirstNonPedestrianNonBicycleLaneIndex(NBNode::FORWARD, true);
+            double width = 0;
+            if (firstLane >= 0) {
+                for (int i = firstLane; i < edge.getNumLanes(); ++i) {
+                    width += edge.getLaneWidth(i);
+                }
+            }
+            return width;
+        };
         for (NBEdge* e : myTo->getOutgoingEdges()) {
             if (e->getToNode() == myFrom && getInnerGeometry().reverse() == e->getInnerGeometry()) {
-                offset += (e->getTotalWidth() - getTotalWidth()) / 2;
+                const double ownRoadWidth = roadWidth(*this);
+                const double oppositeRoadWidth = roadWidth(*e);
+                if (ownRoadWidth > 0 && oppositeRoadWidth > 0) {
+                    offset += (oppositeRoadWidth - ownRoadWidth) / 2;
+                } else {
+                    offset += (e->getTotalWidth() - getTotalWidth()) / 2;
+                }
                 break;
             }
         }

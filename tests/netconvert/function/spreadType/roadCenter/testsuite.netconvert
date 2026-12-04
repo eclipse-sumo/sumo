@@ -1,1 +1,4 @@
 basic
+
+# keep motor lane geometry when outer walking and cycling lanes change
+outer_active_lanes
