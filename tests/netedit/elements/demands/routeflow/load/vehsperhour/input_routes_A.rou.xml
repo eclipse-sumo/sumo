@@ -66,7 +66,7 @@
 
     <flow id="flow_5" end="100.00" vehsPerHour="0" route="route_0"/>
 
-    <flow id="flow_6" end="100.00" vehsPerHour="20.30" route="route_0"/>
+    <flow id="flow_6" end="100.00" perHour="20.30" route="route_0"/>
 
     <flow id="flow_7" end="100.00" vehsPerHour="50" route="route_0"/>
 
