@@ -8262,6 +8262,37 @@ MSVehicle::estimateTimeToNextStop() const {
             lane = getEdge()->getLanes()[0];
         }
         const MSStop& stop = myStops.front();
+        if (myLane == stop.lane && stop.edge == myCurrEdge && !lane->isInternal()
+                && (!isRail() || myFurtherLanes.empty())) {
+            const double distance = stop.pars.endPos - getPositionOnLane();
+            const double accel = getCarFollowModel().getMaxAccel();
+            const double decel = getCarFollowModel().getMaxDecel();
+            const double limit = lane->getVehicleMaxSpeed(this);
+            if (distance > 0 && accel > 0 && decel > 0 && limit > 0) {
+                const double entry = getSpeed();
+                const double target = MIN2(MAX2(0., stop.getSpeed()), limit);
+                const double entrySquared = entry * entry;
+                const double targetSquared = target * target;
+                const double speedSquaredChange = targetSquared - entrySquared;
+                double travelTime;
+                if (speedSquaredChange < -2 * decel * distance || speedSquaredChange > 2 * accel * distance) {
+                    // Estimate when the vehicle reaches the stop position at the closest reachable speed.
+                    const double rate = speedSquaredChange < 0 ? -decel : accel;
+                    const double endSpeed = sqrt(entrySquared + 2 * rate * distance);
+                    travelTime = 2 * distance / (entry + endSpeed);
+                } else {
+                    // Acceleration and braking use (v^2 - v0^2) / (2 * a) of the available distance.
+                    const double peak = MIN2(limit, sqrt((2 * distance * accel * decel
+                                             + decel * entrySquared + accel * targetSquared) / (accel + decel)));
+                    const double entryTime = (peak - entry) / (peak >= entry ? accel : -decel);
+                    const double brakeTime = (peak - target) / decel;
+                    const double cruiseDistance = MAX2(0., distance - entryTime * (entry + peak) / 2
+                                                       - brakeTime * (peak + target) / 2);
+                    travelTime = entryTime + cruiseDistance / peak + brakeTime;
+                }
+                return {travelTime + lane->getEdge().getTimePenalty() * distance / lane->getLength(), distance};
+            }
+        }
         auto it = myCurrEdge + 1;
         // drive to end of current edge
         double dist = (lane->getLength() - getPositionOnLane());
