@@ -50,4 +50,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <stop busStop="B" until="100.00"/>
     </vehicle>
 
+    <person id="carPassenger" depart="0.00" departPos="240.00" arrival="195.00">
+        <ride from="gneE0" to="gneE0" trainStop="B" lines="train"/>
+        <ride from="left2end" to="end" arrivalPos="495.30" lines="car.0"/>
+    </person>
+
+    <vehicle id="car.0" depart="triggered" departPos="250.00" arrival="195.00">
+        <route edges="left2end end"/>
+    </vehicle>
+
+    <person id="p0" depart="0.00" arrival="295.00">
+        <ride from="beg" to="beg2left" trainStop="A" lines="p0_0"/>
+        <ride from="gneE0" to="gneE0" trainStop="B" lines="train" intended="train.1" depart="310.00"/>
+        <ride from="left2end" to="end" arrivalPos="495.30" lines="taxi"/>
+    </person>
+
 </routes>
