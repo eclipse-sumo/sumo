@@ -151,6 +151,8 @@ def get_options(args=None):
     options = ap.parse_args(args)
 
     options = gtfs2fcd.check_options(options)
+    if options.lineTimeTolerance and not options.origLines and options.osm_routes and not options.stops:
+        ap.error("--line-time-tolerance is only supported when matching GTFS stops to the network")
 
     if options.additional_output is None:
         options.additional_output = options.region + "_pt_stops.add.xml"
