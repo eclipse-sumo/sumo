@@ -31,6 +31,11 @@ recorded change-set. Note, that for any modified elements (i.e. modified
 speed limit for an edge), the file ***diff.edg.xml*** only contains to
 modified attributes.
 
+For Cartesian networks with different location offsets, use **--copy location**
+when generating the diff. Netdiff compares the coordinates in the same frame
+and includes the destination location. Netconvert applies the patch in the
+base network's coordinate frame.
+
 A typical use case for ```netdiff.py``` is this:
 
 1.  [Import a network from
