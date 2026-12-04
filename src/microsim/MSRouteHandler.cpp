@@ -1221,8 +1221,12 @@ MSRouteHandler::addRideOrTransport(const SUMOSAXAttributes& attrs, const SumoXML
                 throw ProcessError("The from edge '" + fromID + "' within a " + mode + " of " + agent + " '" + aid + "' is not known.");
             }
             if (!myActiveTransportablePlan->empty() && myActiveTransportablePlan->back()->getDestination() != from) {
-                const bool stopWithAccess = (myActiveTransportablePlan->back()->getDestinationStop() != nullptr
-                                             && &myActiveTransportablePlan->back()->getDestinationStop()->getLane().getEdge() == from);
+                const MSStage* priorStage = myActiveTransportablePlan->back();
+                const MSStoppingPlace* priorStop = priorStage->getDestinationStop();
+                const bool stopWithAccess = priorStop != nullptr
+                                            && (&priorStop->getLane().getEdge() == from
+                                                || (modeTag == SUMO_TAG_RIDE && priorStage->getStageType() == MSStageType::DRIVING
+                                                    && priorStop->getAccess(from) != nullptr));
                 const bool transferAtJunction = (from->getFromJunction() == myActiveTransportablePlan->back()->getDestination()->getFromJunction()
                                                  || from->getFromJunction() == myActiveTransportablePlan->back()->getDestination()->getToJunction());
                 if (!(stopWithAccess || transferAtJunction)) {

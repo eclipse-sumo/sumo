@@ -48,10 +48,23 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route edges="beg beg2left"/>
     </vehicle>
 
+    <vehicle id="taxi.0" type="taxiType" depart="100.00" departPos="196.52" line="taxi" arrival="129.00">
+        <route edges="left2end end"/>
+    </vehicle>
+
     <vehicle id="train.0" type="train" depart="0.00" line="train" arrival="150.00">
         <route edges="gneE0"/>
         <stop busStop="A" until="60.00"/>
         <stop busStop="B" until="100.00"/>
+    </vehicle>
+
+    <person id="carPassenger" depart="0.00" departPos="240.00" arrival="177.00">
+        <ride from="gneE0" to="gneE0" trainStop="B" lines="train"/>
+        <ride from="left2end" to="end" arrivalPos="495.30" lines="car.0"/>
+    </person>
+
+    <vehicle id="car.0" depart="triggered" departPos="196.52" arrival="177.00">
+        <route edges="left2end end"/>
     </vehicle>
 
 </routes>

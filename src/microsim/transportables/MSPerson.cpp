@@ -42,6 +42,7 @@
 #include <microsim/devices/MSDevice_Taxi.h>
 #include <microsim/trigger/MSTriggeredRerouter.h>
 #include "MSPModel_Striping.h"
+#include "MSStageDriving.h"
 #include "MSStageTrip.h"
 #include "MSStageWalking.h"
 #include "MSPerson.h"
@@ -185,7 +186,16 @@ MSPerson::checkAccess(const MSStage* const prior, const bool waitAtStop) {
         prevStop = prior->getOriginStop();
     }
     if (prevStop != nullptr) {
-        const MSEdge* const accessEdge = waitAtStop ? prior->getDestination() : (*myStep)->getFromEdge();
+        const MSEdge* accessEdge = waitAtStop ? prior->getDestination() : (*myStep)->getFromEdge();
+        if (!waitAtStop && (*myStep)->getStageType() == MSStageType::DRIVING) {
+            const bool afterRide = prior->getStageType() == MSStageType::DRIVING
+                                   || (prior->getStageType() == MSStageType::ACCESS && myStep - myPlan->begin() >= 2
+                                       && (*(myStep - 2))->getStageType() == MSStageType::DRIVING);
+            if (!afterRide || prior->getDestination() != &prevStop->getLane().getEdge()) {
+                return false;
+            }
+            accessEdge = static_cast<const MSStageDriving*>(*myStep)->getAccessEdge(*prevStop);
+        }
         const MSStoppingPlace::Access* const access = prevStop->getAccess(accessEdge);
         if (access != nullptr) {
             const MSLane* const lane = accessEdge->getLanes()[0];
