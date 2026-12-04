@@ -21,6 +21,9 @@
 /// @date    Sept 2002
 ///
 // Definitions of elements and attributes known by SUMO
+//  Although the name suggests otherwise, this file does not contain any
+//  XML specific functions using xerces etc. But since the string bijections
+//  defined here are used "everywhere" it lives in utils/common to avoid link cycles.
 /****************************************************************************/
 #pragma once
 #include <config.h>
@@ -31,6 +34,7 @@
 
 #include <utils/common/StringBijection.h>
 #include <utils/common/SequentialStringBijection.h>
+
 
 // ===========================================================================
 // definitions

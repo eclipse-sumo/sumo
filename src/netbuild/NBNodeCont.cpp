@@ -40,7 +40,7 @@
 #include <utils/common/ToString.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/IDSupplier.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/common/iodevices/OutputDevice.h>
 #include "NBHelpers.h"

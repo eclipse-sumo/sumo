@@ -31,7 +31,7 @@
 #include <utils/common/StringUtils.h>
 #include <utils/common/Translation.h>
 
-#include "SUMOXMLDefinitions.h"
+#include <utils/common/SUMOXMLDefinitions.h>
 
 // ===========================================================================
 // definitions
