@@ -591,10 +591,6 @@ Helper::buildStopParameters(const std::string& edgeOrStoppingPlaceID,
     if (newStop.until >= 0) {
         newStop.parametersSet |= STOP_UNTIL_SET;
     }
-    if ((flags & 1) != 0) {
-        newStop.parking = ParkingType::OFFROAD;
-        newStop.parametersSet |= STOP_PARKING_SET;
-    }
     if ((flags & 2) != 0) {
         newStop.triggered = true;
         newStop.parametersSet |= STOP_TRIGGER_SET;
@@ -614,11 +610,15 @@ Helper::buildStopParameters(const std::string& edgeOrStoppingPlaceID,
     if ((flags & 32) != 0) {
         stoppingPlaceType = SUMO_TAG_CHARGING_STATION;
     }
-    if ((flags & 64) != 0) {
+    if ((flags & STOP_PARKING_AREA) != 0) {
         stoppingPlaceType = SUMO_TAG_PARKING_AREA;
     }
     if ((flags & 128) != 0) {
         stoppingPlaceType = SUMO_TAG_OVERHEAD_WIRE_SEGMENT;
+    }
+    if ((flags & STOP_PARKING) != 0 || stoppingPlaceType == SUMO_TAG_PARKING_AREA) {
+        newStop.parking = ParkingType::OFFROAD;
+        newStop.parametersSet |= STOP_PARKING_SET;
     }
 
     if (stoppingPlaceType != SUMO_TAG_NOTHING) {
