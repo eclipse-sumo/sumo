@@ -394,7 +394,6 @@ MSStoppingPlaceRerouter::evaluateDestination(SUMOVehicle& veh, double brakeGap, 
     const SUMOTime now = SIMSTEP;
 
     const MSRoute& route = veh.getRoute();
-    const RGBColor& c = route.getColor();
     const MSEdge* stoppingPlaceEdge = &(alternative->getLane().getEdge());
 
     const bool includeInternalLengths = MSGlobals::gUsingInternalLanes && MSNet::getInstance()->hasInternalLinks();
@@ -454,16 +453,12 @@ MSStoppingPlaceRerouter::evaluateDestination(SUMOVehicle& veh, double brakeGap, 
             stoppingPlaceValues["absfreespace"] = stoppingPlaceValues["capacity"] - occupancy;
             // if capacity = 0 then absfreespace and relfreespace are also 0
             stoppingPlaceValues["relfreespace"] = stoppingPlaceValues["absfreespace"] / MAX2(1.0, stoppingPlaceValues["capacity"]);
-            MSRoute routeToPark(route.getID() + "!to" + myParamPrefix + "#1", edgesToStop, false,
-                                &c == &RGBColor::DEFAULT_COLOR ? nullptr : new RGBColor(c), route.getStops());
-
             // The distance from the current edge to the new parking area
             double toPos = alternative->getBeginLanePosition();
             if (&alternative->getLane().getEdge() == veh.getEdge()) {
                 toPos = MAX2(veh.getPositionOnLane(), toPos);
             }
-            stoppingPlaceValues["distanceto"] = routeToPark.getDistanceBetween(veh.getPositionOnLane(), toPos,
-                                                routeToPark.begin(), routeToPark.end() - 1, includeInternalLengths);
+            stoppingPlaceValues["distanceto"] = MSRoute::getDistanceBetween(veh.getPositionOnLane(), toPos, edgesToStop, includeInternalLengths);
 
             if (stoppingPlaceValues["distanceto"] == std::numeric_limits<double>::max()) {
                 WRITE_WARNINGF(TL("Invalid distance computation for vehicle '%' to stopping place '%' at time=%."),
@@ -487,11 +482,9 @@ MSStoppingPlaceRerouter::evaluateDestination(SUMOVehicle& veh, double brakeGap, 
                 stoppingPlaceValues["distancefrom"] = 0;
                 stoppingPlaceValues["timefrom"] = 0;
             } else {
-                MSRoute routeFromPark(route.getID() + "!from" + myParamPrefix + "#1", edgesFromStop, false,
-                                      &c == &RGBColor::DEFAULT_COLOR ? nullptr : new RGBColor(c), route.getStops());
                 // The distance from the new parking area to the end of the route
-                stoppingPlaceValues["distancefrom"] = routeFromPark.getDistanceBetween(alternative->getBeginLanePosition(), routeFromPark.getLastEdge()->getLength(),
-                                                      routeFromPark.begin(), routeFromPark.end() - 1, includeInternalLengths);
+                stoppingPlaceValues["distancefrom"] = MSRoute::getDistanceBetween(alternative->getBeginLanePosition(),
+                                                     edgesFromStop.back()->getLength(), edgesFromStop, includeInternalLengths);
                 if (stoppingPlaceValues["distancefrom"] == std::numeric_limits<double>::max()) {
                     WRITE_WARNINGF(TL("Invalid distance computation for vehicle '%' from stopping place '%' at time=%."),
                                    veh.getID(), alternative->getID(), time2string(SIMSTEP));
