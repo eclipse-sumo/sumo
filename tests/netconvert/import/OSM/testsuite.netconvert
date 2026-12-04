@@ -142,3 +142,6 @@ lanes_directional
 
 # reverse oneway (-1) unsuffixed :lanes routing and contraflow exemptions
 oneway_reverse_lanes
+
+# Apply restrictions across a connector when its junctions are joined.
+joined_turn_restrictions
