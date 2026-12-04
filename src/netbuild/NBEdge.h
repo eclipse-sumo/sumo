@@ -1048,6 +1048,11 @@ public:
         return myConnections;
     }
 
+    /// @brief Whether a connection is marked for removal during connection guessing.
+    bool hasPendingConnectionRemovals() const {
+        return !myConnectionsToDelete.empty();
+    }
+
     /** @brief Returns the connections
      * @return This edge's connections to following edges
      */
