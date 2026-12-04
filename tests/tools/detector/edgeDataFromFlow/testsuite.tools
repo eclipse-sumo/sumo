@@ -25,3 +25,5 @@ timeFormat
 
 # warn about suspicious input
 duplicate_lane
+
+invalid_options
