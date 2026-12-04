@@ -4,13 +4,13 @@ title: macOS Build
 
 This document describes how to install and build SUMO on macOS from its source code. If you don't want to **extend** SUMO, but just **use** it, you may want to simply download the installer [here](../Downloads.md#macos) instead.
 
-You may use one of two ways to build and install SUMO on macOS: **Homebrew** (recommended) and **MacPorts**.
+Use Homebrew or MacPorts to install the build dependencies. This guide uses CMake to build SUMO.
 
 # The Homebrew Approach
 
 ## Prerequisites
 
-The installation requires [Homebrew](https://brew.sh). If you did not already install homebrew, do so by invoking
+This approach uses [Homebrew](https://brew.sh) for build dependencies. Install Homebrew if needed.
 ```
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
 ```
