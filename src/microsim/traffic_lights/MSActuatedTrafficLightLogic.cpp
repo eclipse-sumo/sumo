@@ -226,8 +226,10 @@ MSActuatedTrafficLightLogic::init(NLDetectorBuilder& nb) {
                 if (ilpos < 0) {
                     ilpos = 0;
                 }
+                const double placementLength = placementLane->getLength();
+                const double detLength = MIN2(getDouble("detector-length:" + lane->getID(), detDefaultLength), placementLength);
+                ilpos = MIN2(ilpos, placementLength - detLength);
                 // Build the induct loop and set it into the container
-                const double detLength = getDouble("detector-length:" + lane->getID(), detDefaultLength);
                 std::string id = myDetectorPrefix + "D" + toString(detEdgeIndex) + "." + toString(detLaneIndex);
                 loop = static_cast<MSInductLoop*>(nb.createInductLoop(id, placementLane, ilpos, detLength, "", myVehicleTypes, "", (int)PersonMode::NONE, myShowDetectors, true));
                 MSNet::getInstance()->getDetectorControl().add(SUMO_TAG_INDUCTION_LOOP, loop, myFile, myFreq);
