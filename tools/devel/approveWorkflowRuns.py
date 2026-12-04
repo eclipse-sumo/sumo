@@ -152,7 +152,7 @@ def rebase(options, pr, runs):
                 body={"expected_head_sha": sha, "update_method": "rebase"})
     except urllib.error.HTTPError as e:
         # e.g. conflicts or no permission to push
-        if options.verbose or e.code not in (422, 503):
+        if options.verbose or e.code not in (403, 422, 503):
             print("  could not rebase PR #%s, not approving runs: %s" % (pr["number"], e), file=sys.stderr)
         return []
     if options.verbose:
