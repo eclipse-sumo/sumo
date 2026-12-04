@@ -47,6 +47,9 @@ save_template
 # using edgedata as input
 edgedata
 
+# vary measured edge and turn counts before sampling
+count_noise
+
 # read multiple attributes from the same edge
 edgedata_entered_departed
 

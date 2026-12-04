@@ -1,0 +1,3 @@
+-r input_routes2.rou.xml -d input_edgedata.xml --edgedata-attribute count
+-t input_turns.xml --count-noise 2 --seed 42 --write-flows number
+--mismatch-output edgedata.xml -o out.rou.xml

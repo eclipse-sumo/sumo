@@ -26,6 +26,7 @@ import os
 import sys
 from collections import defaultdict
 from math import ceil, modf
+from random import Random
 # multiprocessing imports
 import multiprocessing
 import numpy as np
@@ -119,6 +120,8 @@ def get_options(args=None):
                     help="Permit traffic between OD-pairs that did not occur in the input")
     op.add_argument("-s", "--seed", type=int, default=42,
                     help="random seed")
+    op.add_argument("--count-noise", dest="countNoise", type=int, default=0,
+                    help="Maximum absolute change when randomly varying edge and turn counts")
     op.add_argument("--weighted", dest="weighted", action="store_true", default=False,
                     help="Sample routes according to their probability (or count)")
     op.add_argument("--optimize",
@@ -156,6 +159,8 @@ def get_options(args=None):
                     help="how to merge different data points for the same location and interval")
 
     options = op.parse_args(args=args)
+    if options.countNoise < 0:
+        op.error("--count-noise must be non-negative")
     if (options.routeFiles is None or
             (options.turnFiles is None
              and options.turnRatioFiles is None
@@ -1069,6 +1074,13 @@ def getHourFraction(options, begin, end):
 
 def solveInterval(options, routes, begin, end, intervalPrefix, outf, mismatchf, rng, intervalCount, intervalScale=1.0):
     countData = parseCounts(options, routes, begin, end, False, intervalScale)
+    if options.countNoise:
+        countRng = Random("count-noise:%s:%s:%s" % (options.seed, begin, end))
+        for cd in countData:
+            if not cd.isRatio and not (cd.isOrigin and cd.isDest):
+                count = countRng.randint(max(0, cd.origCount - options.countNoise),
+                                         cd.origCount + options.countNoise)
+                cd.addCount(count - cd.origCount)
 
     ratioIndices = None
     if options.turnRatioFiles:
@@ -1308,6 +1320,8 @@ def writeRoutes(options, rng, outf, routes, routeCounts, begin, end, intervalPre
     for r, usage in enumerate(routeCounts):
         usedRoutes += [r] * usage
     rng.shuffle(usedRoutes)
+    if options.writeRouteDist and not usedRoutes:
+        return
 
     if options.writeRouteIDs:
         for routeIndex in sorted(set(usedRoutes)):
