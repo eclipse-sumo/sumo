@@ -143,6 +143,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <edge id=":182_0" function="internal">
         <lane id=":182_0_0" index="0" speed="13.89" length="0.29" shape="505.89,134.67 505.73,134.43"/>
     </edge>
+    <edge id=":193442944[split]_0" function="internal">
+        <lane id=":193442944[split]_0_0" index="0" speed="3.90" length="2.58" shape="525.24,50.73 525.87,50.41 526.45,50.37 526.99,50.60 527.47,51.11"/>
+    </edge>
     <edge id=":2_0" function="internal">
         <lane id=":2_0_0" index="0" speed="3.93" length="2.19" shape="352.01,413.86 351.43,413.97 350.93,413.89 350.50,413.62 350.14,413.16"/>
     </edge>
@@ -296,6 +299,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <edge id=":9_1" function="internal">
         <lane id=":9_1_0" index="0" speed="13.89" length="11.27" shape="129.32,57.96 139.55,53.22"/>
     </edge>
+    <edge id=":92_0" function="internal">
+        <lane id=":92_0_0" index="0" speed="3.90" length="2.58" shape="529.15,81.79 528.52,82.11 527.94,82.15 527.40,81.92 526.92,81.41"/>
+    </edge>
 
     <edge id="119515110" from="50" to="51" priority="0" spreadType="center">
         <lane id="119515110_0" index="0" speed="13.89" length="2.79" shape="383.82,2.54 381.53,4.13"/>
@@ -359,6 +365,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
     <edge id="193442943" from="90" to="91" priority="0" spreadType="center">
         <lane id="193442943_0" index="0" speed="13.89" length="19.72" shape="542.49,72.42 553.86,88.53"/>
+    </edge>
+    <edge id="193442944" from="92" to="193442944[split]" priority="0" spreadType="center" shape="527.84,82.71 511.89,60.10 526.55,49.81">
+        <lane id="193442944_0" index="0" speed="13.89" length="42.39" shape="526.92,81.41 511.89,60.10 525.24,50.73"/>
+    </edge>
+    <edge id="193442944[1]" from="193442944[split]" to="92" priority="0" spreadType="center" shape="526.55,49.81 542.49,72.42 527.84,82.71">
+        <lane id="193442944[1]_0" index="0" speed="13.89" length="42.37" shape="527.47,51.11 542.49,72.42 529.15,81.79"/>
     </edge>
     <edge id="194559650" from="94" to="95" priority="0" spreadType="center">
         <lane id="194559650_0" index="0" speed="13.89" length="30.67" shape="486.59,9.41 461.94,27.66"/>
@@ -781,6 +793,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="191" type="dead_end" x="419.03" y="433.14" incLanes="474640024_0" intLanes="" shape="419.91,434.47 418.15,431.81"/>
     <junction id="192" type="dead_end" x="466.98" y="388.46" incLanes="" intLanes="" shape="466.09,387.13 467.87,389.79"/>
     <junction id="193" type="dead_end" x="411.91" y="416.88" incLanes="474640025_0" intLanes="" shape="412.79,418.22 411.03,415.54"/>
+    <junction id="193442944[split]" type="priority" x="526.55" y="49.81" incLanes="193442944_0" intLanes=":193442944[split]_0_0" shape="526.16,52.04 528.78,50.19 527.47,48.95 526.74,48.69 525.98,48.69 525.17,48.93 524.32,49.42">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
     <junction id="194" type="dead_end" x="382.28" y="349.98" incLanes="" intLanes="" shape="380.76,350.47 383.80,349.49"/>
     <junction id="195" type="dead_end" x="425.20" y="390.52" incLanes="474640027_0" intLanes="" shape="424.73,388.99 425.67,392.05"/>
     <junction id="196" type="dead_end" x="410.48" y="367.51" incLanes="" intLanes="" shape="411.36,368.85 409.60,366.17"/>
@@ -919,6 +934,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </junction>
     <junction id="90" type="dead_end" x="542.49" y="72.42" incLanes="" intLanes="" shape="541.18,73.34 543.80,71.50"/>
     <junction id="91" type="dead_end" x="553.86" y="88.53" incLanes="193442943_0" intLanes="" shape="555.17,87.61 552.55,89.45"/>
+    <junction id="92" type="priority" x="527.84" y="82.71" incLanes="193442944[1]_0" intLanes=":92_0_0" shape="530.07,83.10 528.23,80.48 525.61,82.33 526.93,83.57 527.65,83.83 528.41,83.83 529.22,83.59">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
     <junction id="94" type="dead_end" x="486.59" y="9.41" incLanes="" intLanes="" shape="485.64,8.12 487.54,10.70"/>
     <junction id="95" type="dead_end" x="461.94" y="27.66" incLanes="194559650_0" intLanes="" shape="462.89,28.95 460.99,26.37"/>
     <junction id="96" type="dead_end" x="454.70" y="17.50" incLanes="" intLanes="" shape="455.71,18.74 453.69,16.26"/>
@@ -956,6 +974,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="188865522" to="195332166" fromLane="0" toLane="0" via=":3_3_0" dir="l" state="m"/>
     <connection from="188865524" to="188865521" fromLane="0" toLane="0" via=":63_0_0" dir="r" state="M"/>
     <connection from="188865524" to="188865525" fromLane="0" toLane="0" via=":63_1_0" dir="s" state="M"/>
+    <connection from="193442944" to="193442944[1]" fromLane="0" toLane="0" via=":193442944[split]_0_0" dir="l" state="M"/>
+    <connection from="193442944[1]" to="193442944" fromLane="0" toLane="0" via=":92_0_0" dir="l" state="M"/>
     <connection from="195332166" to="98850969" fromLane="0" toLane="0" via=":27_0_0" dir="s" state="m"/>
     <connection from="195332166" to="63013582" fromLane="0" toLane="0" via=":27_1_0" dir="l" state="m"/>
     <connection from="195332174" to="66514425" fromLane="0" toLane="0" via=":31_0_0" dir="r" state="M"/>
@@ -1047,6 +1067,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from=":172_0" to="451919397" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":175_0" to="468374061" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":182_0" to="468374060" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":193442944[split]_0" to="193442944[1]" fromLane="0" toLane="0" dir="l" state="M"/>
     <connection from=":2_0" to="4686491" fromLane="0" toLane="0" dir="l" state="M"/>
     <connection from=":206_0" to="684979701" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":21_0" to="48200190" fromLane="0" toLane="0" via=":21_2_0" dir="l" state="m"/>
@@ -1098,5 +1119,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from=":9_0" to="188865519" fromLane="0" toLane="0" via=":9_2_0" dir="l" state="m"/>
     <connection from=":9_2" to="188865519" fromLane="0" toLane="0" dir="l" state="M"/>
     <connection from=":9_1" to="188865519" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":92_0" to="193442944" fromLane="0" toLane="0" dir="l" state="M"/>
 
 </net>
