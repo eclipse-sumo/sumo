@@ -1,0 +1,6 @@
+<nodes>
+    <node id="start" x="0" y="0"/>
+    <node id="merge" x="50" y="0"/>
+    <node id="split" x="350" y="0"/>
+    <node id="end" x="400" y="0"/>
+</nodes>

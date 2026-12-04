@@ -1,0 +1,8 @@
+<routes>
+    <vType id="slow" maxSpeed="5" speedFactor="1" speedDev="0" length="10"/>
+    <vType id="fast" maxSpeed="25" speedFactor="1" speedDev="0"/>
+    <route id="route" edges="launch passing tail"/>
+    <vehicle id="slow_first" type="slow" route="route" depart="0"/>
+    <vehicle id="slow_second" type="slow" route="route" depart="1"/>
+    <vehicle id="fast_third" type="fast" route="route" depart="12"/>
+</routes>
