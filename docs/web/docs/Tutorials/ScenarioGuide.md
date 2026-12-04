@@ -124,17 +124,17 @@ yourplain.con.xml
 yourplain.tll.xml
 ```
 
-You can edit these files and then reassemble the network by loading
-some or all of them:
+To reuse the exported connections and traffic light programs, load all four files.
 
+```bash
+netconvert --edge-files yourplain.edg.xml --node-files yourplain.nod.xml \
+    --connection-files yourplain.con.xml --tllogic-files yourplain.tll.xml -o new.net.xml
 ```
+
+If you want netconvert to generate connections and traffic light programs, load only the edge and node files.
+
+```bash
 netconvert --edge-files yourplain.edg.xml --node-files yourplain.nod.xml -o new.net.xml
-```
-
-or
-
-```
-netconvert --edge-files yourplain.edg.xml --node-files yourplain.nod.xml --connection-files yourplain.con.xml -o new.net.xml
 ```
 
 !!! note
