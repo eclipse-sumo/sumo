@@ -1,0 +1,10 @@
+Walk through the station
+trainstop1 260.00 m 260.00 s
+beg2left2 279.19 m 80.00 s
+Walk back through the station
+trainstop1 110.00 m 110.00 s
+beg2left 480.00 m 230.00 s
+Train and access paths
+trainstop1 240.00 m 240.00 s
+trainstop2 1040.00 m 120.00 s
+left2end 260.00 m 10.00 s
