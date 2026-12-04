@@ -110,6 +110,7 @@
         <geometry.remove.width-tolerance value="0" type="FLOAT" help="Allow merging edges with differing lane widths if the difference is below FLOAT"/>
         <geometry.remove.max-junction-size value="-1" type="FLOAT" help="Prevent removal of junctions with a size above FLOAT as defined by custom edge endpoints"/>
         <geometry.max-segment-length value="0" type="FLOAT" help="splits geometry to restrict segment length"/>
+        <max-edge-length value="0" type="FLOAT" help="Splits edges longer than FLOAT meters into equal parts"/>
         <geometry.min-dist value="-1" type="FLOAT" help="reduces too similar geometry points"/>
         <geometry.max-angle value="99" type="FLOAT" help="Warn about edge geometries with an angle above DEGREES in successive segments"/>
         <geometry.max-angle.fix value="false" type="BOOL" help="Straighten edge geometries with an angle above max-angle successive segments"/>

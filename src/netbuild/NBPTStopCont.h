@@ -89,7 +89,7 @@ public:
     void addEdges2Keep(const OptionsCont& oc, std::set<std::string>& into);
 
     /// @brief replace the edge with the closes edge on the given edge list in all stops
-    void replaceEdge(const std::string& edgeID, const std::vector<NBEdge*>& replacement);
+    void replaceEdge(const std::string& edgeID, const std::vector<NBEdge*>& replacement, bool isSplit = false);
 
 
     std::shared_ptr<NBPTStop> findStop(const std::string& origEdgeID, Position pos, double threshold = 1) const;

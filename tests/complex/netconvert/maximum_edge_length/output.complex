@@ -1,0 +1,4 @@
+Even splits preserve lanes, reverse connectivity and short edges.
+Loaded stops and rail kilometrage use positions on the split edges.
+Parking areas extend along both parts of the split road.
+Traffic assignment zones retain their source and sink weights.

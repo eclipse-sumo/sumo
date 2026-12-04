@@ -260,6 +260,12 @@ private:
     /// @brief ensure consistency between input and output geometries and speeds
     void roundInputs();
 
+    /// @brief Divide long edges at evenly spaced junctions.
+    void splitLongEdges(double maximum);
+
+    /// @brief Divide one edge at the given ordered junctions and remap its references.
+    std::vector<NBEdge*> splitEdgeAtNodes(NBEdge* edge, const std::vector<NBNode*>& nodes);
+
     /// @brief mirror the network along the X-axis
     void mirrorX();
 

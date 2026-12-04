@@ -22,6 +22,7 @@
 #include <config.h>
 
 #include <string>
+#include <cmath>
 #include <fstream>
 #include <utils/options/OptionsCont.h>
 #include <utils/common/MsgHandler.h>
@@ -200,6 +201,9 @@ NBFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
 
     oc.doRegister("geometry.max-segment-length", new Option_Float(0));
     oc.addDescription("geometry.max-segment-length", "Processing", TL("splits geometry to restrict segment length"));
+
+    oc.doRegister("max-edge-length", new Option_Float(0));
+    oc.addDescription("max-edge-length", "Processing", TL("Splits edges longer than FLOAT meters into equal parts"));
 
     if (!forNetgen) {
         oc.doRegister("geometry.min-dist", new Option_Float(-1));
@@ -791,6 +795,11 @@ NBFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
 bool
 NBFrame::checkOptions(OptionsCont& oc) {
     bool ok = true;
+    const double maxEdgeLength = oc.getFloat("max-edge-length");
+    if (!std::isfinite(maxEdgeLength) || (maxEdgeLength != 0 && maxEdgeLength < POSITION_EPS)) {
+        WRITE_ERRORF(TL("Option 'max-edge-length' must be zero or at least % meters."), toString(POSITION_EPS));
+        ok = false;
+    }
     //
     if (!SUMOXMLDefinitions::TrafficLightTypes.hasString(oc.getString("tls.default-type"))) {
         WRITE_ERRORF(TL("unsupported value '%' for option '--tls.default-type'"), oc.getString("tls.default-type"));

@@ -182,6 +182,8 @@ Processing Options:
                                         edge endpoints
   --geometry.max-segment-length FLOAT  splits geometry to restrict segment
                                         length
+  --max-edge-length FLOAT              Splits edges longer than FLOAT meters
+                                        into equal parts
   --geometry.min-dist FLOAT            reduces too similar geometry points
   --geometry.max-angle FLOAT           Warn about edge geometries with an angle
                                         above DEGREES in successive segments
