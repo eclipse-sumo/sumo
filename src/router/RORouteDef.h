@@ -59,7 +59,7 @@ public:
      * @param[in] color The color of the route
      */
     RORouteDef(const std::string& id, const int lastUsed,
-               const bool tryRepair, const bool mayBeDisconnected);
+               const bool tryRepair, const bool mayBeDisconnected, const bool isDistribution = false);
 
 
     /// @brief Destructor
@@ -72,8 +72,12 @@ public:
         myAlternatives.push_back(alternative);
     }
 
-    /** @brief Adds an alternative loaded from the file */
-    void addAlternativeDef(const RORouteDef* alternative);
+    /// @brief Adds referenced alternatives and returns whether their weights were scaled
+    /// @param[in] weight The total reference weight, or a negative value for the default
+    bool addAlternativeDef(const RORouteDef* alternative, double weight = -1.);
+
+    /// @brief Normalize initial probabilities while preserving unmodified referenced routes
+    void normalizeLoadedProbabilities(double totalWeight);
 
     /** @brief removes invalid alternatives and raise an error or warning **/
     void validateAlternatives(const ROVehicle* veh, MsgHandler* errorHandler);
@@ -178,6 +182,7 @@ protected:
 
     const bool myTryRepair;
     const bool myMayBeDisconnected;
+    const bool myIsDistribution;
 
     /// @brief Whether this route should be silently discarded
     mutable bool myDiscardSilent;

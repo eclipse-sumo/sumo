@@ -36,5 +36,11 @@ implicit_route_repeat
 # let flows sample from a route distribution
 routeDistribution_skipNew
 
+# preserves weights on referenced route distributions
+weighted_distribution_references
+
+# weighted embedded routes own their mutable alternatives
+weighted_embedded_references
+
 # Tests for false user input
 errors

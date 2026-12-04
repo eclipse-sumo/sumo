@@ -49,18 +49,49 @@ bool RORouteDef::mySkipNewRoutes(false);
 // method definitions
 // ===========================================================================
 RORouteDef::RORouteDef(const std::string& id, const int lastUsed,
-                       const bool tryRepair, const bool mayBeDisconnected) :
+                       const bool tryRepair, const bool mayBeDisconnected, const bool isDistribution) :
     Named(StringUtils::convertUmlaute(id)),
     myPrecomputed(nullptr), myLastUsed(lastUsed), myTryRepair(tryRepair),
-    myMayBeDisconnected(mayBeDisconnected),
+    myMayBeDisconnected(mayBeDisconnected), myIsDistribution(isDistribution),
     myDiscardSilent(false) {
 }
 
 
+namespace {
+std::shared_ptr<RORoute>
+copyRoute(const RORoute& route, const std::string& id, double probability) {
+    RGBColor* color = route.getColor() != nullptr ? new RGBColor(*route.getColor()) : nullptr;
+    return std::make_shared<RORoute>(id, route.getCosts(), probability, route.getEdgeVector(), color, route.getStops());
+}
+}
+
+
+bool
+RORouteDef::addAlternativeDef(const RORouteDef* alt, double weight) {
+    if (weight < 0 && !alt->myIsDistribution) {
+        std::copy(alt->myAlternatives.begin(), alt->myAlternatives.end(), back_inserter(myAlternatives));
+        return false;
+    }
+    const double referenceWeight = weight < 0 ? 1. : weight;
+    const double sum = alt->getOverallProb();
+    for (const auto& route : alt->myAlternatives) {
+        const double share = alt->myAlternatives.size() == 1 ? 1. : route->getProbability() / sum;
+        myAlternatives.push_back(copyRoute(*route, route->getID(), referenceWeight * share));
+    }
+    return true;
+}
+
+
 void
-RORouteDef::addAlternativeDef(const RORouteDef* alt) {
-    std::copy(alt->myAlternatives.begin(), alt->myAlternatives.end(),
-              back_inserter(myAlternatives));
+RORouteDef::normalizeLoadedProbabilities(double totalWeight) {
+    for (auto& route : myAlternatives) {
+        const double probability = route->getProbability() / totalWeight;
+        if (route.use_count() == 1) {
+            route->setProbability(probability);
+        } else {
+            route = copyRoute(*route, route->getID(), probability);
+        }
+    }
 }
 
 
@@ -516,10 +547,9 @@ RORouteDef::writeXMLDefinition(OutputDevice& dev, const ROVehicle* const veh,
 
 RORouteDef*
 RORouteDef::copy(const std::string& id, const SUMOTime stopOffset) const {
-    RORouteDef* result = new RORouteDef(id, 0, myTryRepair, myMayBeDisconnected);
-    for (const std::shared_ptr<const RORoute> route : myAlternatives) {
-        RGBColor* col = route->getColor() != nullptr ? new RGBColor(*route->getColor()) : nullptr;
-        std::shared_ptr<RORoute> newRoute = std::make_shared<RORoute>(id, route->getCosts(), route->getProbability(), route->getEdgeVector(), col, route->getStops());
+    RORouteDef* result = new RORouteDef(id, 0, myTryRepair, myMayBeDisconnected, myIsDistribution);
+    for (const auto& route : myAlternatives) {
+        std::shared_ptr<RORoute> newRoute = copyRoute(*route, id, route->getProbability());
         newRoute->addStopOffset(stopOffset);
         result->addLoadedAlternative(newRoute);
     }

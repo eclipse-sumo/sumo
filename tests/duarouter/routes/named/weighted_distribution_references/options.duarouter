@@ -1,0 +1,2 @@
+-n input_net.net.xml -r input_routes.rou.xml -o routes.rou.xml
+--skip-new-routes --keep-all-routes --gawron.a 0 --max-alternatives 10
