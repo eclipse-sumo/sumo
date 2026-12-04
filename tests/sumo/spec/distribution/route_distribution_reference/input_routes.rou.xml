@@ -1,0 +1,13 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="short" edges="beg"/>
+    <route id="long" edges="beg end"/>
+    <route id="exit" edges="end"/>
+    <routeDistribution id="inner" routes="short long" probabilities="4 12"/>
+    <routeDistribution id="compact" routes="inner exit" probabilities="2 3"/>
+    <routeDistribution id="nested">
+        <route refId="compact" probability="4"/>
+        <route refId="short" probability="1"/>
+        <route refId="inner" probability="0"/>
+    </routeDistribution>
+    <vehicle id="later" route="nested" depart="10"/>
+</routes>
