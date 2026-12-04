@@ -45,3 +45,6 @@ getSpentDuration2
 
 # the function should reset when switching between programs
 getSpentDuration3
+
+# avoid a circular yield between disjoint connections during a right-on-red phase
+right_on_red_disjoint
