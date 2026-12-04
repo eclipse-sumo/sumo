@@ -159,6 +159,16 @@ jobs:
         sudo tar -xPf jupedsim.tar
         sudo ldconfig
 
+    - name: Fetching the OpenDRIVE schema for the round-trip test
+      if: matrix.shard == 'complex'
+      uses: actions/checkout@v7
+      with:
+        repository: asam-ev/qc-opendrive
+        ref: 7d9e4188a57b34c4a1bc9791120421e24f2717cd # v1.0.0
+        path: opendrive-schema
+        sparse-checkout: qc_opendrive/schema/1.6.1
+        persist-credentials: false
+
     - name: Installing dependencies
       run: |
         sudo apt-get update
@@ -181,7 +191,10 @@ jobs:
           exit 0
         fi
         case "${{ matrix.shard }}" in
-          complex) APPS=complex ;;
+          complex)
+            APPS=complex
+            export OPENDRIVE_SCHEMA="$PWD/opendrive-schema/qc_opendrive/schema/1.6.1/opendrive_16_core.xsd"
+            ;;
           tools-traci) APPS=tools,traci ;;
           other) APPS=sumo,netconvert,duarouter,dfrouter,jtrrouter,marouter,od2trips,netgen,polyconvert,activitygen,netedit,neteditoutput,sumo.gui,netedit.internal ;;
         esac
