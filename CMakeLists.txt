@@ -737,8 +737,10 @@ endif ()
 include(GNUInstallDirs)
 if (ISOLATED_BUILD)
     set(SUMO_BIN_DIR ${CMAKE_CURRENT_BINARY_DIR}/bin/)
+    set(SUMO_MAN_DIR "${CMAKE_CURRENT_BINARY_DIR}/docs/man")
 else()
     set(SUMO_BIN_DIR ${CMAKE_CURRENT_SOURCE_DIR}/bin/)
+    set(SUMO_MAN_DIR "${CMAKE_CURRENT_SOURCE_DIR}/docs/man")
 endif()
 if (MSVC)
     if (CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
@@ -987,29 +989,30 @@ endif ()
 find_program(HELPMAN_EXECUTABLE help2man)
 if (HELPMAN_EXECUTABLE)
     add_custom_target(man
-        COMMAND rm -rf docs/man
-        COMMAND mkdir docs/man
-        COMMAND ${HELPMAN_EXECUTABLE} -N -n "A microscopic, multi-modal traffic simulation" bin/sumo > docs/man/sumo.1
-        COMMAND ${HELPMAN_EXECUTABLE} -N -n "GUI version of the simulation SUMO" bin/sumo-gui > docs/man/sumo-gui.1
-        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Builds vehicle routes for SUMO using detector values" bin/dfrouter > docs/man/dfrouter.1
-        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Shortest path router and DUE computer for the microscopic traffic simulation SUMO" bin/duarouter > docs/man/duarouter.1
-        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Router for the microscopic traffic simulation SUMO based on junction turning ratios" bin/jtrrouter > docs/man/jtrrouter.1
-        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Import O/D-matrices and trips using macroscopic traffic assignment for SUMO" bin/marouter > docs/man/marouter.1
-        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Generates routes of persons throughout a day for the microscopic traffic simulation SUMO" bin/activitygen > docs/man/activitygen.1
-        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Importer of O/D-matrices for the traffic simulation SUMO" bin/od2trips > docs/man/od2trips.1
-        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Road network importer / builder for the traffic simulation SUMO" bin/netconvert > docs/man/netconvert.1
-        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Road network editor for the traffic simulation SUMO" bin/netedit > docs/man/netedit.1
-        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Road network generator for the microscopic traffic simulation SUMO" bin/netgenerate > docs/man/netgenerate.1
-        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Importer of polygons and POIs for the traffic simulation SUMO" bin/polyconvert > docs/man/polyconvert.1
-        COMMAND ${HELPMAN_EXECUTABLE} -N -n "TraCITestClient for the traffic simulation SUMO" bin/TraCITestClient > docs/man/TraCITestClient.1
-        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Builds and writes an emissions map for SUMO\\\'s emission models" bin/emissionsMap > docs/man/emissionsMap.1
-        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Computes emissions by driving a time line using SUMO\\\'s emission models" bin/emissionsDrivingCycle > docs/man/emissionsDrivingCycle.1
-        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+        COMMAND ${CMAKE_COMMAND} -E remove_directory "${SUMO_MAN_DIR}"
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${SUMO_MAN_DIR}"
+        COMMAND ${HELPMAN_EXECUTABLE} -N -n "A microscopic, multi-modal traffic simulation" ./sumo -o "${SUMO_MAN_DIR}/sumo.1"
+        COMMAND ${HELPMAN_EXECUTABLE} -N -n "GUI version of the simulation SUMO" ./sumo-gui -o "${SUMO_MAN_DIR}/sumo-gui.1"
+        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Builds vehicle routes for SUMO using detector values" ./dfrouter -o "${SUMO_MAN_DIR}/dfrouter.1"
+        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Shortest path router and DUE computer for the microscopic traffic simulation SUMO" ./duarouter -o "${SUMO_MAN_DIR}/duarouter.1"
+        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Router for the microscopic traffic simulation SUMO based on junction turning ratios" ./jtrrouter -o "${SUMO_MAN_DIR}/jtrrouter.1"
+        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Import O/D-matrices and trips using macroscopic traffic assignment for SUMO" ./marouter -o "${SUMO_MAN_DIR}/marouter.1"
+        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Generates routes of persons throughout a day for the microscopic traffic simulation SUMO" ./activitygen -o "${SUMO_MAN_DIR}/activitygen.1"
+        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Importer of O/D-matrices for the traffic simulation SUMO" ./od2trips -o "${SUMO_MAN_DIR}/od2trips.1"
+        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Road network importer / builder for the traffic simulation SUMO" ./netconvert -o "${SUMO_MAN_DIR}/netconvert.1"
+        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Road network editor for the traffic simulation SUMO" ./netedit -o "${SUMO_MAN_DIR}/netedit.1"
+        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Road network generator for the microscopic traffic simulation SUMO" ./netgenerate -o "${SUMO_MAN_DIR}/netgenerate.1"
+        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Importer of polygons and POIs for the traffic simulation SUMO" ./polyconvert -o "${SUMO_MAN_DIR}/polyconvert.1"
+        COMMAND ${HELPMAN_EXECUTABLE} -N -n "TraCITestClient for the traffic simulation SUMO" ./TraCITestClient -o "${SUMO_MAN_DIR}/TraCITestClient.1"
+        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Builds and writes an emissions map for SUMO's emission models" ./emissionsMap -o "${SUMO_MAN_DIR}/emissionsMap.1"
+        COMMAND ${HELPMAN_EXECUTABLE} -N -n "Computes emissions by driving a time line using SUMO's emission models" ./emissionsDrivingCycle -o "${SUMO_MAN_DIR}/emissionsDrivingCycle.1"
+        WORKING_DIRECTORY "${SUMO_BIN_DIR}"
+        VERBATIM)
     set_property(TARGET man PROPERTY EXCLUDE_FROM_DEFAULT_BUILD TRUE)
     set_property(TARGET man PROPERTY FOLDER "doc")
     set(MAN_TARGET man)
     if (CMAKE_SYSTEM_NAME STREQUAL "Linux")
-        install(DIRECTORY docs/man/ DESTINATION ${CMAKE_INSTALL_MANDIR}/man1
+        install(DIRECTORY "${SUMO_MAN_DIR}/" DESTINATION ${CMAKE_INSTALL_MANDIR}/man1
                 COMPONENT linux_integration EXCLUDE_FROM_ALL)
     endif()
 endif ()
@@ -1081,7 +1084,7 @@ if (GIT_FOUND)
         COMMAND cp ${CMAKE_BINARY_DIR}/src/version.h sumo-${PACKAGE_VERSION}/include
         COMMAND zip -rq sumo-src-${PACKAGE_VERSION}.zip sumo-${PACKAGE_VERSION}
         COMMAND tar -czf sumo-src-${PACKAGE_VERSION}.tar.gz sumo-${PACKAGE_VERSION}
-        COMMAND cp -a docs/userdoc docs/pydoc docs/javadoc docs/man sumo-${PACKAGE_VERSION}/docs
+        COMMAND cp -a docs/userdoc docs/pydoc docs/javadoc "${SUMO_MAN_DIR}" sumo-${PACKAGE_VERSION}/docs
         COMMAND rm -r sumo-${PACKAGE_VERSION}/docs/web/docs/images
         COMMAND ln -s ../../userdoc/images sumo-${PACKAGE_VERSION}/docs/web/docs/images
         COMMAND tar -czf sumo_${PACKAGE_VERSION}.orig.tar.gz --exclude "*.jar" sumo-${PACKAGE_VERSION}
