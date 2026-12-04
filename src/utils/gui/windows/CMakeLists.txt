@@ -28,4 +28,7 @@ endif ()
 target_link_libraries(utils_gui_windows PUBLIC utils_common utils_foxtools utils_geom utils_gui_cursors utils_gui_div
                       utils_gui_globjects utils_gui_images utils_gui_settings utils_importio utils_options
                       utils_shapes utils_sysframe ${FFMPEG_LIBRARIES} ${GL2PS_LIBRARIES} ${GDAL_LIBRARY}
-                      ${OPENSCENEGRAPH_LIBRARIES} ${CURL_LIBRARY})
+                      ${OPENSCENEGRAPH_LIBRARIES})
+if (HAVE_CURL)
+    target_link_libraries(utils_gui_windows PUBLIC CURL::libcurl)
+endif ()

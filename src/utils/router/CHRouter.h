@@ -256,7 +256,7 @@ public:
     }
 
 
-    virtual SUMOAbstractRouter<E, V>* clone() {
+    virtual SUMOAbstractRouter<E, V>* clone() override {
         if (myWeightPeriod == SUMOTime_MAX && myHierarchy != nullptr) {
             // we only need one hierarchy
             return new CHRouter<E, V>(myEdges, this->myErrorMsgHandler == MsgHandler::getWarningInstance(), this->myOperation,
@@ -267,7 +267,7 @@ public:
     }
 
 
-    virtual void prohibit(const std::map<const E*, RouterProhibition>& toProhibit) {
+    virtual void prohibit(const std::map<const E*, RouterProhibition>& toProhibit) override {
         if (toProhibit.size() > 0) {
             WRITE_WARNINGF(TL("Routing algorithm CH does not support dynamic closing of edges%"), "");
         }
@@ -278,7 +278,7 @@ public:
     }
 
     /// trigger hierarchy rebuild
-    virtual void reset(const V* const vehicle) {
+    virtual void reset(const V* const vehicle) override {
         if (myValidUntil == 0) {
             myValidUntil = myWeightPeriod;
         }
@@ -296,7 +296,7 @@ public:
      * the computed routes only approximated shortest paths in the real graph
      * */
     virtual bool compute(const E* from, const E* to, const V* const vehicle,
-                         SUMOTime msTime, std::vector<const E*>& into, bool silent = false) {
+                         SUMOTime msTime, std::vector<const E*>& into, bool silent = false) override {
         assert(from != nullptr && to != nullptr);
         // assert(myHierarchyBuilder.mySPTree->validatePermissions() || vehicle->getVClass() == mySVC || mySVC == SVC_IGNORING);
         // do we need to rebuild the hierarchy?

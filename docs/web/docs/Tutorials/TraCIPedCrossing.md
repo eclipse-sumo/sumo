@@ -39,10 +39,9 @@ python runner.py
 ## Code
 
 The control logic resides in the python script *runner.py*. It builds
-the network (via [netconvert](../netconvert.md)) generates the
-pedestrian routes (via
-[\[1\]](https://sumo.dlr.de/wiki/Tools/Trip#randomTrips.py%7CrandomTrips.py),
-and interacts with the simulation to controls the traffic light. It
+the network with [netconvert](../netconvert.md), generates pedestrian
+routes with [randomTrips.py](../Tools/Trip.md#randomtripspy), and
+controls the traffic light. It
 makes use of the TraCI python API bundled with SUMO. A description of
 the API can be found at
 [TraCI/Interfacing_TraCI_from_Python](../TraCI/Interfacing_TraCI_from_Python.md).

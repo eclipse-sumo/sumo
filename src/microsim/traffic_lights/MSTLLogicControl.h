@@ -346,6 +346,11 @@ public:
      */
     void check2Switch(SUMOTime step);
 
+    /// @brief whether the begin-of-step events (and thus the tls switches) of the given step have run
+    bool switchEventsDone(SUMOTime step) const {
+        return myLastSwitchCheck >= step;
+    }
+
 
     /** @brief return the complete phase definition for a named traffic lights logic
      *
@@ -766,6 +771,9 @@ protected:
 
     /// @brief Information whether the net was completely loaded
     bool myNetWasLoaded;
+
+    /// @brief The last step for which check2Switch was called
+    SUMOTime myLastSwitchCheck;
 
 
 private:

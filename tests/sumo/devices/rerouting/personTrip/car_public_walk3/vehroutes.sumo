@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-04-23 23:19:34 by Eclipse SUMO sumo Version v1_22_0+1676-989a5715aeb
+<!-- generated on 2026-12-04T07:34:36.279042+01:00 by Eclipse SUMO sumo v1_29_0+0007-a2d0287f519
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -27,12 +27,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </output>
 
     <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
     </processing>
 
-    <routing>
+    <persons>
         <persontrip.transfer.car-walk value="allJunctions"/>
-    </routing>
+    </persons>
 
     <report>
         <xml-validation value="never"/>
@@ -47,7 +49,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route edges="beg"/>
     </vehicle>
 
-    <person id="p0" depart="0.00" arrival="822.00">
+    <person id="p0" depart="0.00" arrival="828.00">
         <ride from="beg" to="beg" arrivalPos="500.00" lines="p0_0"/>
         <walk edges="beg2left" trainStop="beg2left"/>
         <ride from="gneE0" to="gneE0" trainStop="left2end" intended="train.1" depart="310.00"/>
