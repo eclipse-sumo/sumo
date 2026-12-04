@@ -1,0 +1,8 @@
+Matching direct links
+Mismatched direct links
+Error: Unknown link from lane 'a_0' to lane 'b_0' in loaded state
+Matching internal links
+Mismatched internal links
+Error: Unknown link from lane ':A_2_0' to lane 'b_0' in loaded state
+Missing link with matching topology
+Error: Unknown link from lane 'a_0' to lane 'missing_0' in loaded state
