@@ -78,7 +78,8 @@ protected:
     SUMOTime computeHeadway(Queue& q, const Queue& qNext, const MESegment* const next, const MEVehicle* veh) const override;
 
     /// @brief check jam-avoidance constraints during insertion
-    bool hasSpaceForInsertion(const Queue& q, int qIdx, double newOccupancy, SUMOTime entryTime) const override;
+    bool hasSpaceForInsertion(const Queue& q, int qIdx, double newOccupancy, SUMOTime entryTime,
+                              std::optional<double>& congestedThreshold) const override;
 
     /// @brief whether space vacated by vehicles that left the given queue has not yet reached the upstream end
     bool hasTravelingGaps(int qIdx, SUMOTime time) const override;

@@ -155,7 +155,8 @@ MELSegment::updateEntryBlockTime(SUMOTime time) {
 
 
 bool
-MELSegment::hasSpaceForInsertion(const Queue& /*q*/, int qIdx, double newOccupancy, SUMOTime entryTime) const {
+MELSegment::hasSpaceForInsertion(const Queue& /*q*/, int qIdx, double newOccupancy, SUMOTime entryTime,
+                                 std::optional<double>& /*congestedThreshold*/) const {
     return newOccupancy + (double)numTravelingGaps(qIdx, entryTime) * DEFAULT_VEH_LENGTH_WITH_GAP <= myQueueCapacity;
 }
 

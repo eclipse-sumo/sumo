@@ -428,6 +428,7 @@ MESegment::hasSpaceFor(const MEVehicle* const veh, const SUMOTime entryTime, int
             }
         }
     }
+    std::optional<double> congestedThreshold;
     for (int i = 0; i < (int)myQueues.size(); i++) {
         const Queue& q = myQueues[i];
         const double newOccupancy = q.size() == 0 ? 0. : q.getOccupancy() + veh->getVehicleType().getLengthWithGap();
@@ -436,7 +437,7 @@ MESegment::hasSpaceFor(const MEVehicle* const veh, const SUMOTime entryTime, int
                 if (q.allows(svc) && q.size() < minSize) {
                     if (init) {
                         // regular insertions and initial insertions must respect different constraints:
-                        if (veh->getInsertionChecks() == (int)InsertionCheck::NONE || hasSpaceForInsertion(q, i, newOccupancy, entryTime)) {
+                        if (veh->getInsertionChecks() == (int)InsertionCheck::NONE || hasSpaceForInsertion(q, i, newOccupancy, entryTime, congestedThreshold)) {
                             qIdx = i;
                             minSize = q.size();
                         }
@@ -458,15 +459,19 @@ MESegment::hasSpaceFor(const MEVehicle* const veh, const SUMOTime entryTime, int
 
 
 bool
-MESegment::hasSpaceForInsertion(const Queue& q, int /*qIdx*/, double newOccupancy, SUMOTime /*entryTime*/) const {
+MESegment::hasSpaceForInsertion(const Queue& q, int /*qIdx*/, double newOccupancy, SUMOTime /*entryTime*/,
+                                std::optional<double>& congestedThreshold) const {
     // - regular insertions must respect entryBlockTime
     // - initial insertions should not cause additional jamming
     // - inserted vehicle should be able to continue at the current speed
-    if (q.getOccupancy() <= myJamThreshold && !hasBlockedLeader() && !myTLSPenalty) {
+    if (!myTLSPenalty && q.getOccupancy() <= myJamThreshold && !hasBlockedLeader()) {
         return newOccupancy <= myJamThreshold;
-    } else {
-        return newOccupancy <= jamThresholdForSpeed(getMeanSpeed(false), -1);
     }
+    if (!congestedThreshold.has_value()) {
+        // Queue contents do not change while selecting an insertion queue.
+        congestedThreshold = jamThresholdForSpeed(getMeanSpeed(false), -1);
+    }
+    return newOccupancy <= *congestedThreshold;
 }
 
 
