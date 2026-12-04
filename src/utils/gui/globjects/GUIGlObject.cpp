@@ -98,6 +98,7 @@ StringBijection<GUIGlObjectType>::Entry GUIGlObject::GUIGlObjectTypeNamesInitial
     {"calibratorFlow",          GLO_CALIBRATOR_FLOW},
     {"routeProbe",              GLO_ROUTEPROBE},
     {"vaporizer",               GLO_VAPORIZER},
+    {"preference",              GLO_PREFERENCE},
     {"wire",                    GLO_WIRE},
     {"overheadWireSegment",     GLO_OVERHEAD_WIRE_SEGMENT},
     {"tractionsubstation",      GLO_TRACTIONSUBSTATION},
