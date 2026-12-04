@@ -24,6 +24,7 @@ Maps GTFS data to a given network, generating routes, stops and vehicles
 from __future__ import print_function
 from __future__ import absolute_import
 from __future__ import division
+import math
 import os
 import sys
 import random
@@ -59,6 +60,8 @@ def get_options(args=None):
                     help="file to write the generated public transport stops and routes to")
     ap.add_argument("--duration", default=10, category="input",
                     type=int, help="minimum time to wait on a stop")
+    ap.add_argument("--stop-priority", category="processing", type=float,
+                    help="priority to assign to every generated vehicle stop")
     ap.add_argument("--write-arrival", action="store_true", default=False, dest="writeArrival",
                     help="write stop arrival times (estimated from duration if GTFS gives arrival_time equal to departure_time)")  # noqa
     ap.add_argument("--bus-parking", action="store_true", default=False, dest="busParking",
@@ -149,6 +152,8 @@ def get_options(args=None):
                     help="random seed for coloring of pois and polygons")
 
     options = ap.parse_args(args)
+    if options.stop_priority is not None and not math.isfinite(options.stop_priority):
+        ap.error("--stop-priority must be finite")
 
     options = gtfs2fcd.check_options(options)
 
@@ -769,6 +774,7 @@ def main(options):
 
 def writeRoute(options, rout, vehID, edges, stops):
     ft = options.ft
+    priority = gtfsutils.stop_priority_attr(options)
     rout.write(u'    <route id="%s" edges="%s">\n' % (vehID, " ".join(edges)))
     # trip arrival/until times are already shift to be zero-based in groupRoutes().
     # However, when the network bounding box does not contain the first stop(s)
@@ -790,8 +796,8 @@ def writeRoute(options, rout, vehID, edges, stops):
         until = s.until - offset
         arrival = 'arrival="%s" ' % ft(
             max(0, min(s.arrival - offset, until - options.duration))) if options.writeArrival else ""
-        rout.write(u'        <stop busStop="%s" %sduration="%s" until="%s"%s%s/> <!-- %s -->\n' %
-                   (s.id, arrival, ft(options.duration), ft(until), parking, tripId,
+        rout.write(u'        <stop busStop="%s" %sduration="%s" until="%s"%s%s%s/> <!-- %s -->\n' %
+                   (s.id, arrival, ft(options.duration), ft(until), parking, tripId, priority,
                     removeDoubleHypen(s.name)))
     rout.write(u'    </route>\n')
 

@@ -381,6 +381,11 @@ def filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times):
     return gtfs_data, trip_list, filtered_stops, shapes, shapes_dict
 
 
+def stop_priority_attr(options):
+    priority = getattr(options, "stop_priority", None)
+    return ' priority="%s"' % priority if priority is not None else ""
+
+
 def write_vtypes(options, seen=None):
     if options.vtype_output:
         with sumolib.openz(options.vtype_output, mode='w') as vout:

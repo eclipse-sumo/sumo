@@ -339,6 +339,7 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
                 output_file.write(u'    </%s>\n' % typ)
         output_file.write(u'</additional>\n')
 
+    priority = gtfsutils.stop_priority_attr(options)
     sequence_errors = []
     gtfsutils.write_vtypes(options)
 
@@ -438,9 +439,11 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
                                      ft(options.duration) if options.duration > 60 else options.duration,
                                      ft(parseTime(str(stop.departure_fixed.days + day) +
                                         ":" + str(stop.departure_fixed).split(' ')[2])),
-                                     stop.stop_sequence, stop_list.stop_sequence.max(),
+                                     priority, stop.stop_sequence, stop_list.stop_sequence.max(),
                                      sumolib.xml.quoteattr(stop.stop_name, True))
-                        output_file.write(u'        <stop busStop="%s" arrival="%s" duration="%s" until="%s"/><!--stopSequence="%s/%s" %s-->\n' % stop_attr)  # noqa
+                        output_file.write(
+                            u'        <stop busStop="%s" arrival="%s" duration="%s" until="%s"%s/>'
+                            u'<!--stopSequence="%s/%s" %s-->\n' % stop_attr)
                     elif stop_index < check_seq:
                         # stop not downstream
                         sequence_errors.append((stop.stop_item_id, sumolib.xml.quoteattr(stop.stop_name, True),
