@@ -1,0 +1,5 @@
+<additional>
+    <busStop id="132185783.0" lane="-5148300_0" startPos="1.00" endPos="14.00" friendlyPos="true" name="Braunschweig Rathaus">
+        <param key="gtfs.original_id" value="feed1.132185783.1.0"/>
+    </busStop>
+</additional>
