@@ -23,6 +23,7 @@ sumo/extended/variable_speed_signs/b0_offset_100;../docs/examples/sumo/variable_
 sumo/extended/stops/simple_stop;../docs/examples/sumo/vehicle_stops
 sumo/extended/busses/three_busses;../docs/examples/sumo/busses
 sumo/extended/rerouter/parking/angled_roadside_parking;../docs/examples/sumo/angled_roadside_parking
+sumo/output/vehroutes/circle_reroute;../docs/examples/sumo/circle_reroute;sumo
 sumo/gui/visualization/parade;../docs/examples/sumo/visualization/parade
 sumo/gui/visualization/paradePersons;../docs/examples/sumo/visualization/paradePersons
 sumo/gui/visualization/paradeContainers;../docs/examples/sumo/visualization/paradeContainers
