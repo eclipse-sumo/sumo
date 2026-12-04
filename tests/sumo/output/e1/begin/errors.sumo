@@ -1,0 +1,5 @@
+Error: attribute 'begin' is not declared for element 'inductionLoop'
+ In file 'input_additional.add.xml'
+ At line/column 4/107.
+
+Quitting (on error).
