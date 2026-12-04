@@ -78,33 +78,34 @@ MSMoveReminder::updateDetector(SUMOTrafficObject& veh, double entryPos, double l
     if (entryTime > currentTime) {
         return; // calibrator may insert vehicles a tiny bit into the future; ignore those
     }
-    auto j = myLastVehicleUpdateValues.find(veh.getNumericalID());
-    if (j != myLastVehicleUpdateValues.end()) {
-        // the vehicle already has reported its values before; use these
-        // however, if this was called from prepareDetectorForWriting the time
-        // only has a resolution of DELTA_T and might be invalid
-        const SUMOTime previousUpdateTime = j->second.first;
-        if (previousUpdateTime <= currentTime) {
-            entryTime = previousUpdateTime;
-            entryPos = j->second.second;
-        }
+    const auto id = veh.getNumericalID();
+    auto previous = myLastVehicleUpdateValues.lower_bound(id);
+    const bool hasPrevious = previous != myLastVehicleUpdateValues.end() && previous->first == id;
+    if (hasPrevious && previous->second.first <= currentTime) {
+        // An update from prepareDetectorForWriting may have coarser time resolution.
+        entryTime = previous->second.first;
+        entryPos = previous->second.second;
     }
     assert(entryTime <= currentTime);
-    if ((entryTime < leaveTime) && (entryPos <= leavePos)) {
-        const double timeOnLane = STEPS2TIME(currentTime - entryTime);
-        const double speed = (leavePos - entryPos) / STEPS2TIME(leaveTime - entryTime);
-        myLastVehicleUpdateValues[veh.getNumericalID()] = std::pair<SUMOTime, double>(currentTime, entryPos + speed * timeOnLane);
+    const bool moved = entryTime < leaveTime && entryPos <= leavePos;
+    const double timeOnLane = moved ? STEPS2TIME(currentTime - entryTime) : 0;
+    const double speed = moved ? (leavePos - entryPos) / STEPS2TIME(leaveTime - entryTime) : 0;
+    if (!cleanUp) {
+        // Calibrators can advance the vehicle without producing a movement increment.
+        const auto sample = moved ? std::make_pair(currentTime, entryPos + speed * timeOnLane)
+                            : std::make_pair(leaveTime, leavePos);
+        if (hasPrevious) {
+            previous->second = sample;
+        } else {
+            myLastVehicleUpdateValues.emplace_hint(previous, id, sample);
+        }
+    }
+    if (moved) {
         assert(timeOnLane >= 0);
         notifyMoveInternal(veh, timeOnLane, timeOnLane, speed, speed, speed * timeOnLane, speed * timeOnLane, 0.);
-    } else {
-        // it would be natural to
-        // assert(entryTime == leaveTime);
-        // assert(entryPos == leavePos);
-        // However, in the presence of calibrators, vehicles may jump a bit
-        myLastVehicleUpdateValues[veh.getNumericalID()] = std::pair<SUMOTime, double>(leaveTime, leavePos);
     }
     if (cleanUp) {
-        // clean up after the vehicle has left the area of this reminder
+        // The final update leaves no sample to interpolate from.
         removeFromVehicleUpdateValues(veh);
     }
 }
