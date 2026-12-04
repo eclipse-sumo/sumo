@@ -3,6 +3,7 @@ grid_default
 
 # input network is a grid
 grid_300m
+gzip_output
 
 # input network is random
 random_400
