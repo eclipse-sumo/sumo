@@ -556,6 +556,12 @@ public:
         return lanePos * myLengthGeometryFactor;
     }
 
+    /// @brief Slope in degrees at the given logical lane position.
+    double getSlopeAtPosition(double pos) const;
+
+    /// @brief Horizontal run and vertical rise between two logical lane positions.
+    std::pair<double, double> getGradeRunAndRise(double from, double to) const;
+
     /* @brief fit the given lane position to a visibly suitable geometry position
      * and return the coordinates */
     inline const Position geometryPositionAtOffset(double offset, double lateralOffset = 0) const {

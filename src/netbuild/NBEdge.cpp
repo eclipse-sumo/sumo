@@ -28,6 +28,8 @@
 #include <string>
 #include <algorithm>
 #include <cmath>
+#include <functional>
+#include <iterator>
 #include <iomanip>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringTokenizer.h>
@@ -354,8 +356,13 @@ NBEdge::NBEdge(const std::string& id, NBNode* from, NBNode* to, const NBEdge* tp
             setEdgeStopOffset(i, tpl->myLanes[tplIndex].laneStopOffset);
         }
     }
-    if (tpl->myLoadedLength > 0 && to == tpl->getFromNode() && from == tpl->getToNode() && geom == tpl->getGeometry().reverse()) {
-        myLoadedLength = tpl->myLoadedLength;
+    if (to == tpl->getFromNode() && from == tpl->getToNode() && geom == tpl->getGeometry().reverse()) {
+        if (tpl->myLoadedLength > 0) {
+            myLoadedLength = tpl->myLoadedLength;
+        }
+        if (!tpl->myGrade.empty()) {
+            std::transform(tpl->myGrade.rbegin(), tpl->myGrade.rend(), std::back_inserter(myGrade), std::negate<double>());
+        }
     }
     updateParameters(tpl->getParametersMap());
 }
@@ -658,14 +665,55 @@ NBEdge::resetEndpointAtNode(const NBNode* node) {
 }
 
 void
+NBEdge::setGrade(const std::vector<double>& grade) {
+    if (!grade.empty() && (grade.size() + 1 != myGeom.size()
+            || std::any_of(grade.begin(), grade.end(), [](double value) {
+                return !std::isfinite(value);
+            }))) {
+        WRITE_ERRORF(TL("Edge '%' must specify one finite grade per shape segment."), getID());
+        return;
+    }
+    myGrade = grade;
+}
+
+
+bool
+NBEdge::hasValidGrade() const {
+    return myGrade.empty() || (myGrade.size() + 1 == myGeom.size()
+           && std::adjacent_find(myGeom.begin(), myGeom.end(), [](const Position& a, const Position& b) {
+               return !(a.distanceTo2D(b) > 0);
+           }) == myGeom.end());
+}
+
+
+void
 NBEdge::setGeometry(const PositionVector& s, bool inner) {
     Position begin = myGeom.front(); // may differ from node position
     Position end = myGeom.back(); // may differ from node position
-    myGeom = s;
+    PositionVector geometry = s;
     if (inner) {
-        myGeom.insert(myGeom.begin(), begin);
-        myGeom.push_back(end);
+        geometry.insert(geometry.begin(), begin);
+        geometry.push_back(end);
     }
+    if (!myGrade.empty()) {
+        if (geometry.size() != myGeom.size()) {
+            const auto match = std::search(geometry.begin(), geometry.end(), myGeom.begin(), myGeom.end());
+            if (match == geometry.end()) {
+                WRITE_WARNINGF(TL("Keeping shape of edge '%' to preserve its grade profile."), getID());
+                return;
+            }
+            const auto before = match - geometry.begin();
+            const auto after = geometry.end() - match - (int)myGeom.size();
+            const double first = myGrade.front();
+            const double last = myGrade.back();
+            myGrade.insert(myGrade.begin(), before, first);
+            myGrade.insert(myGrade.end(), after, last);
+        } else if (geometry != myGeom && geometry == myGeom.reverse()) {
+            std::reverse(myGrade.begin(), myGrade.end());
+            std::transform(myGrade.begin(), myGrade.end(), myGrade.begin(), std::negate<double>());
+        }
+    }
+    myGeom = std::move(geometry);
     // ensure non-zero length (see ::init)
     if (myGeom.size() == 2 && myGeom[0] == myGeom[1]) {
         WRITE_WARNINGF(TL("Edge's '%' from- and to-node are at the same position."), myID);
@@ -697,6 +745,7 @@ NBEdge::extendGeometryAtNode(const NBNode* node, double maxExtent) {
             myGeom = myGeom.getSubpart2D(0, MAX2(offset, 2 * POSITION_EPS));
         }
     }
+    trimGradeAtNode(node);
     //std::cout << " geom3=" << myGeom << "\n";
 }
 
@@ -710,8 +759,22 @@ NBEdge::shortenGeometryAtNode(const NBNode* node, double reduction) {
     } else {
         myGeom = myGeom.getSubpart2D(0, myGeom.length2D() - reduction);
     }
+    trimGradeAtNode(node);
     computeLaneShapes();
     //std::cout << " geom2=" << myGeom << "\n";
+}
+
+
+void
+NBEdge::trimGradeAtNode(const NBNode* node) {
+    if (myGeom.size() >= 2 && myGrade.size() >= myGeom.size()) {
+        const size_t count = myGeom.size() - 1;
+        if (node == myFrom) {
+            myGrade.erase(myGrade.begin(), myGrade.end() - count);
+        } else {
+            myGrade.resize(count);
+        }
+    }
 }
 
 
@@ -907,7 +970,7 @@ NBEdge::cutAtIntersection(const PositionVector& old) const {
 
 void
 NBEdge::computeEdgeShape(double smoothElevationThreshold) {
-    if (smoothElevationThreshold > 0 && myGeom.hasElevation()) {
+    if (smoothElevationThreshold > 0 && myGeom.hasElevation() && myGrade.empty()) {
         PositionVector cut = cutAtIntersection(myGeom);
         // cutting and patching z-coordinate may cause steep grades which should be smoothed
         if (!myFrom->geometryLike()) {
@@ -1026,6 +1089,12 @@ NBEdge::getLaneSpreadFunction() const {
 
 void
 NBEdge::addGeometryPoint(int index, const Position& p) {
+    if (!myGrade.empty()) {
+        const int insertAt = index < 0 ? (int)myGeom.size() + index : index;
+        const int gradeIndex = std::clamp(insertAt - 1, 0, (int)myGrade.size() - 1);
+        const double grade = myGrade[gradeIndex];
+        myGrade.insert(myGrade.begin() + std::min(insertAt, (int)myGrade.size()), grade);
+    }
     if (index >= 0) {
         myGeom.insert(myGeom.begin() + index, p);
     } else {
@@ -1036,6 +1105,10 @@ NBEdge::addGeometryPoint(int index, const Position& p) {
 
 void
 NBEdge::reduceGeometry(const double minDist) {
+    const NBEdge* bidi = getBidiEdge();
+    if (!myGrade.empty() || (bidi != nullptr && !bidi->myGrade.empty())) {
+        return;
+    }
     // attempt symmetrical removal for forward and backward direction
     // (very important for bidiRail)
     if (myFrom->getID() < myTo->getID()) {
@@ -1070,6 +1143,10 @@ NBEdge::checkGeometry(const double maxAngle, bool fixAngle, const double minRadi
     }
     //std::cout << "\n  relative angles: ";
     NBEdge* bidi = const_cast<NBEdge*>(getBidiEdge());
+    if (!myGrade.empty() || (bidi != nullptr && !bidi->myGrade.empty())) {
+        fixAngle = false;
+        fix = false;
+    }
     for (int i = 0; i < (int)angles.size() - 1; ++i) {
         const double relAngle = fabs(GeomHelper::angleDiff(angles[i], angles[i + 1]));
         //std::cout << relAngle << " ";
@@ -3978,6 +4055,10 @@ NBEdge::getCCWBoundaryLine(const NBNode& n) const {
 
 bool
 NBEdge::expandableBy(NBEdge* possContinuation, std::string& reason) const {
+    if (!myGrade.empty() || !possContinuation->myGrade.empty()) {
+        reason = "grade profile";
+        return false;
+    }
     // ok, the number of lanes must match
     if (myLanes.size() != possContinuation->myLanes.size()) {
         reason = "laneNumber";

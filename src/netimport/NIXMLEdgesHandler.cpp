@@ -24,6 +24,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
+#include <functional>
 #include <string>
 #include <iostream>
 #include <map>
@@ -293,7 +295,20 @@ NIXMLEdgesHandler::addEdge(const SUMOSAXAttributes& attrs) {
         return;
     }
     // try to get the shape
-    myShape = tryGetShape(attrs);
+    const bool hasGrade = attrs.hasAttribute(SUMO_ATTR_GRADE);
+    auto grade = attrs.getOpt<std::vector<double> >(SUMO_ATTR_GRADE, myCurrentID.c_str(), ok, {});
+    if (!hasGrade && myCurrentEdge != nullptr && !myCurrentEdge->getGrade().empty()) {
+        grade = myCurrentEdge->getGrade();
+    }
+    if (!grade.empty() && myCurrentEdge != nullptr
+            && myFromNode == myCurrentEdge->getToNode() && myToNode == myCurrentEdge->getFromNode()) {
+        if (!hasGrade) {
+            std::reverse(grade.begin(), grade.end());
+            std::transform(grade.begin(), grade.end(), grade.begin(), std::negate<double>());
+        }
+        myShape = myShape.reverse();
+    }
+    myShape = tryGetShape(attrs, grade);
     // try to get the spread type
     myLanesSpread = tryGetLaneSpread(attrs);
     // try to get the length
@@ -367,6 +382,19 @@ NIXMLEdgesHandler::addEdge(const SUMOSAXAttributes& attrs) {
     // try to get the kilometrage/mileage
     myCurrentEdge->setDistance(attrs.getOpt<double>(SUMO_ATTR_DISTANCE, myCurrentID.c_str(), ok, myCurrentEdge->getDistance()));
     myCurrentEdge->setRoutingType(attrs.getOpt<std::string>(SUMO_ATTR_ROUTINGTYPE, myCurrentID.c_str(), ok, myCurrentEdge->getRoutingType()));
+    if ((hasGrade || !grade.empty()) && ok) {
+        const PositionVector& geometry = myCurrentEdge->getGeometry();
+        if (!grade.empty() && !myShape.empty() && geometry.size() > myShape.size()) {
+            const auto match = std::search(geometry.begin(), geometry.end(), myShape.begin(), myShape.end());
+            if (match != geometry.end()) {
+                const double first = grade.front();
+                const double last = grade.back();
+                grade.insert(grade.begin(), match - geometry.begin(), first);
+                grade.insert(grade.end(), geometry.end() - match - (int)myShape.size(), last);
+            }
+        }
+        myCurrentEdge->setGrade(grade);
+    }
     // preserve bidi edge (only as bool, the actual edge will be recomputed)
     const std::string bidi = attrs.getOpt<std::string>(SUMO_ATTR_BIDI, myCurrentID.c_str(), ok, "");
     myCurrentEdge->setBidi(myCurrentEdge->getBidiEdge() != nullptr || myCurrentEdge->isBidi() || bidi != "");
@@ -575,20 +603,23 @@ NIXMLEdgesHandler::setNodes(const SUMOSAXAttributes& attrs) {
 
 
 PositionVector
-NIXMLEdgesHandler::tryGetShape(const SUMOSAXAttributes& attrs) {
+NIXMLEdgesHandler::tryGetShape(const SUMOSAXAttributes& attrs, std::vector<double>& grade) {
     if (!attrs.hasAttribute(SUMO_ATTR_SHAPE) && myShape.size() > 0) {
         return myShape;
     }
     // try to build shape
     bool ok = true;
     if (!attrs.hasAttribute(SUMO_ATTR_SHAPE)) {
+        if (grade.size() > 1) {
+            WRITE_ERRORF(TL("Edge '%' must specify a shape for multiple grades."), myCurrentID);
+        }
         const double maxSegmentLength = OptionsCont::getOptions().getFloat("geometry.max-segment-length");
         if (maxSegmentLength > 0) {
             PositionVector shape;
             shape.push_back(myFromNode->getPosition());
             shape.push_back(myToNode->getPosition());
             // shape is already cartesian but we must use a copy because the original will be modified
-            NBNetBuilder::addGeometrySegments(shape, PositionVector(shape), maxSegmentLength);
+            NBNetBuilder::addGeometrySegments(shape, PositionVector(shape), maxSegmentLength, &grade);
             return shape;
         } else {
             myReinitKeepEdgeShape = false;
@@ -596,7 +627,10 @@ NIXMLEdgesHandler::tryGetShape(const SUMOSAXAttributes& attrs) {
         }
     }
     PositionVector shape = attrs.getOpt<PositionVector>(SUMO_ATTR_SHAPE, nullptr, ok, PositionVector());
-    if (!NBNetBuilder::transformCoordinates(shape, true, myLocation)) {
+    if (!grade.empty() && grade.size() + 1 != shape.size()) {
+        WRITE_ERRORF(TL("Edge '%' must specify one grade per input shape segment."), myCurrentID);
+    }
+    if (!NBNetBuilder::transformCoordinates(shape, true, myLocation, &grade)) {
         WRITE_ERRORF(TL("Unable to project coordinates for edge '%'."), myCurrentID);
     }
     myReinitKeepEdgeShape = myKeepEdgeShape;

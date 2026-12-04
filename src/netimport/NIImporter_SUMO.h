@@ -274,6 +274,8 @@ private:
         std::string toNode;
         /// @brief This edges's shape
         PositionVector shape;
+        /// @brief Explicit grade in percent for each shape segment.
+        std::vector<double> grade;
         /// @brief The length of the edge if set explicitly
         double length;
         /// @brief This edge's priority

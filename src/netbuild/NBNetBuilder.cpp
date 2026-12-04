@@ -304,6 +304,11 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
         moveToOrigin(geoConvHelper, lefthand);
     }
     roundInputs();
+    for (const auto& item : myEdgeCont) {
+        if (!item.second->hasValidGrade()) {
+            throw ProcessError(TLF("Edge '%' has a grade profile that does not match its rounded shape.", item.first));
+        }
+    }
     geoConvHelper.computeFinal(lefthand); // information needed for location element fixed at this point
 
     // reset shapes and angles for stable re-computation
@@ -735,6 +740,11 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     }
 
     NBRequest::reportWarnings();
+    for (const auto& item : myEdgeCont) {
+        if (!item.second->hasValidGrade()) {
+            WRITE_ERRORF(TL("Edge '%' has a grade profile that does not match its final shape."), item.first);
+        }
+    }
     // report on very large networks
     if (MAX2(geoConvHelper.getConvBoundary().xmax(), geoConvHelper.getConvBoundary().ymax()) > 1000000 ||
             MIN2(geoConvHelper.getConvBoundary().xmin(), geoConvHelper.getConvBoundary().ymin()) < -1000000) {
@@ -850,7 +860,7 @@ NBNetBuilder::transformCoordinate(Position& from, bool includeInBoundary, GeoCon
 
 
 bool
-NBNetBuilder::transformCoordinates(PositionVector& from, bool includeInBoundary, GeoConvHelper* from_srs) {
+NBNetBuilder::transformCoordinates(PositionVector& from, bool includeInBoundary, GeoConvHelper* from_srs, std::vector<double>* grades) {
     const double maxLength = OptionsCont::getOptions().getFloat("geometry.max-segment-length");
     if (maxLength > 0 && from.size() > 1) {
         // transformation to cartesian coordinates must happen before we can check segment length
@@ -858,7 +868,7 @@ NBNetBuilder::transformCoordinates(PositionVector& from, bool includeInBoundary,
         for (int i = 0; i < (int) from.size(); i++) {
             transformCoordinate(copy[i], false);
         }
-        addGeometrySegments(from, copy, maxLength);
+        addGeometrySegments(from, copy, maxLength, grades);
     }
     bool ok = true;
     for (int i = 0; i < (int) from.size(); i++) {
@@ -869,10 +879,11 @@ NBNetBuilder::transformCoordinates(PositionVector& from, bool includeInBoundary,
 
 
 int
-NBNetBuilder::addGeometrySegments(PositionVector& from, const PositionVector& cartesian, const double maxLength) {
+NBNetBuilder::addGeometrySegments(PositionVector& from, const PositionVector& cartesian, const double maxLength, std::vector<double>* grades) {
     // check lengths and insert new points where needed (in the original
     // coordinate system)
     int inserted = 0;
+    const bool extendGrades = grades != nullptr && grades->size() + 1 == cartesian.size();
     for (int i = 0; i < (int)cartesian.size() - 1; i++) {
         Position start = from[i + inserted];
         Position end = from[i + inserted + 1];
@@ -883,6 +894,10 @@ NBNetBuilder::addGeometrySegments(PositionVector& from, const PositionVector& ca
             length -= maxLength;
             steps++;
             from.insert(from.begin() + i + inserted + 1, start + (step * steps));
+            if (extendGrades) {
+                const double grade = (*grades)[i + inserted];
+                grades->insert(grades->begin() + i + inserted + 1, grade);
+            }
             inserted++;
         }
     }

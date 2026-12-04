@@ -2866,6 +2866,27 @@ MSLane::setLength(double val) {
 }
 
 
+double
+MSLane::getSlopeAtPosition(double pos) const {
+    if (myEdge->hasGrade()) {
+        return myEdge->getSlopeAt(myEdge->getGradeFraction(myIndex, pos / myLength));
+    }
+    return myShape.slopeDegreeAtOffset(interpolateLanePosToGeometryPos(pos));
+}
+
+
+std::pair<double, double>
+MSLane::getGradeRunAndRise(double from, double to) const {
+    if (myEdge->hasGrade()) {
+        return myEdge->getGradeRunAndRise(myEdge->getGradeFraction(myIndex, from / myLength),
+                                         myEdge->getGradeFraction(myIndex, to / myLength));
+    }
+    const Position start = geometryPositionAtOffset(from);
+    const Position end = geometryPositionAtOffset(to);
+    return {start.distanceTo2D(end), end.z() - start.z()};
+}
+
+
 void
 MSLane::swapAfterLaneChange(SUMOTime) {
     //if (getID() == "disabled_lane") std::cout << SIMTIME << " swapAfterLaneChange lane=" << getID() << " myVehicles=" << toString(myVehicles) << " myTmpVehicles=" << toString(myTmpVehicles) << "\n";

@@ -464,6 +464,9 @@ Let's list an edge's attributes again:
 | distance       | float                                 | [Kilometrage](../Simulation/Distances.md#defining_and_using_linear_coordinates) at the start of this edge. If the value is positive, kilometrage increases in driving direction; if the value is negative, kilometrage decreases. Kilometrage along the edge is computed as abs(*distance* + *offsetFromStart*).  |
 | bidi           | id                                    | Declares the opposite-direction edge that should form a pair of bidi-edges with this edge |
 | routingType    | id                                    | Used together with [preference](../Simulation/Routing.md#routing_by_travel_time_and_routingtype) to set custom edge preferences for routing |
+| grade          | space-separated numbers               | Explicit grade in percent for each segment of the directed edge shape |
+
+For example, `shape="0,0 30,0 80,0"` with `grade="10 -5"` gives an uphill grade of 10% followed by a downhill grade of 5%. A value of `0` makes the corresponding segment level for slope calculations. The simulation uses these values to override the slope derived from coordinates, and TraCI continues to report slope in degrees.
 
 The priority plays a role during the computation of the way-giving rules
 of a node. Normally, the allowed speed on the edge and the edge's number
