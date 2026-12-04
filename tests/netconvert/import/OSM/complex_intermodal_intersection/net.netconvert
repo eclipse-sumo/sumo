@@ -126,7 +126,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":3815833413_0_0" index="0" allow="pedestrian bicycle" speed="2.89" length="2.92" width="2.00" shape="391.14,229.41 391.94,229.00 392.50,229.03 392.81,229.50 392.88,230.40"/>
     </edge>
     <edge id=":3815833414_0" function="internal">
-        <lane id=":3815833414_0_0" index="0" allow="bicycle" speed="5.56" length="18.88" width="2.00" shape="349.52,229.72 358.06,228.24 363.86,227.67 366.91,228.01 367.22,229.28"/>
+        <lane id=":3815833414_0_0" index="0" allow="bicycle" speed="5.56" length="19.17" width="2.00" shape="349.52,229.72 355.30,230.00 359.89,231.69 363.72,232.29 367.22,229.28"/>
     </edge>
     <edge id=":3815833414_1" function="internal">
         <lane id=":3815833414_1_0" index="0" allow="bicycle" speed="3.10" length="3.11" width="2.00" shape="349.52,229.72 350.37,230.17 350.70,230.66 350.49,231.22 349.76,231.84"/>

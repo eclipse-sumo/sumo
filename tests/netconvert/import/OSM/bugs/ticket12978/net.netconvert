@@ -140,7 +140,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":26114443_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="10.42" length="5.26" shape="409.99,282.35 408.59,281.68 407.69,281.08 406.96,280.29 406.06,279.02"/>
     </edge>
     <edge id=":26114443_3" function="internal">
-        <lane id=":26114443_3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="3.47" length="2.00" shape="409.99,282.35 409.63,282.09 409.43,281.71 409.40,281.21 409.53,280.60"/>
+        <lane id=":26114443_3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="3.57" length="2.19" shape="409.99,282.35 409.61,281.80 409.55,281.01 409.60,280.45 409.53,280.60"/>
     </edge>
     <edge id=":26114443_4" function="internal">
         <lane id=":26114443_4_0" index="0" allow="bus bicycle" prefer="bus" speed="7.63" length="6.23" shape="411.35,275.42 412.24,276.98 412.76,278.47 412.89,279.92 412.66,281.30"/>

@@ -92,6 +92,7 @@ const int NBNode::FOUR_CONTROL_POINTS(4);
 const int NBNode::AVOID_INTERSECTING_LEFT_TURNS(8);
 const int NBNode::SCURVE_IGNORE(16);
 const int NBNode::INDIRECT_LEFT(32);
+const int NBNode::FORWARD_CONTROL_POINTS(64);
 
 SVCPermissions NBNode::myHaveRailSignalClasses;
 SVCPermissions NBNode::myPermitUnsignalizedClasses;
@@ -617,9 +618,31 @@ NBNode::computeSmoothShape(const PositionVector& begShape,
         ret.push_back(begShape.back());
         ret.push_back(endShape.front());
         return ret;
-    } else {
-        return init.bezier(numPoints).smoothedZFront();
     }
+
+    PositionVector shape = init.bezier(numPoints).smoothedZFront();
+    if ((shapeFlag & FORWARD_CONTROL_POINTS) != 0 && !isTurnaround && init.size() == 3 && shape.size() > 2 && getShape().size() > 2) {
+        const auto pointsBackward = [&begShape, &endShape](const PositionVector& laneShape) {
+            return fabs(GeomHelper::angleDiff(begShape.angleAt2D(-2), laneShape.angleAt2D(0))) > M_PI / 2 + NUMERICAL_EPS
+                   || fabs(GeomHelper::angleDiff(laneShape.angleAt2D(-2), endShape.angleAt2D(0))) > M_PI / 2 + NUMERICAL_EPS;
+        };
+        if (pointsBackward(shape)) {
+            // The quadratic starts or ends by pointing back along an adjacent lane.
+            const double controlLength = MIN2(10.0, begShape.back().distanceTo2D(endShape.front()) / 2);
+            PositionVector controls = bezierControlPoints(begShape, endShape, false, controlLength, controlLength,
+                                      ok, nullptr, DEG2RAD(5), shapeFlag | FOUR_CONTROL_POINTS);
+            if (controls.size() == 4) {
+                PositionVector replacement = controls.bezier(numPoints).smoothedZFront();
+                if (replacement.size() > 2 && !pointsBackward(replacement)
+                        && std::all_of(replacement.begin() + 1, replacement.end() - 1, [this](const Position& p) {
+                    return getShape().around(p);
+                })) {
+                    return replacement;
+                }
+            }
+        }
+    }
+    return shape;
 }
 
 PositionVector
@@ -909,7 +932,7 @@ NBNode::computeInternalLaneShape(const NBEdge* fromE, const NBEdge::Connection& 
 #endif
         ret = computeSmoothShape(fromShape, toShape,
                                  numPoints, fromE->getTurnDestination() == con.toEdge,
-                                 extrapolateBeg, extrapolateEnd, recordError, shapeFlag);
+                                 extrapolateBeg, extrapolateEnd, recordError, shapeFlag | FORWARD_CONTROL_POINTS);
     }
     const NBEdge::Lane& lane = fromE->getLaneStruct(con.fromLane);
     if (lane.endOffset > 0) {

@@ -963,7 +963,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":454088908_0_0" index="0" allow="bus bicycle" speed="13.41" length="6.39" shape="363.98,365.64 357.62,365.01"/>
     </edge>
     <edge id=":454088908_1" function="internal">
-        <lane id=":454088908_1_0" index="0" allow="bicycle" speed="9.23" length="13.86" shape="363.98,365.64 364.23,364.84 363.87,362.32 362.92,358.09 361.38,352.14"/>
+        <lane id=":454088908_1_0" index="0" allow="bicycle" speed="9.48" length="15.49" shape="363.98,365.64 360.94,364.17 360.79,361.12 361.58,356.95 361.38,352.14"/>
     </edge>
     <edge id=":454088908_2" function="internal">
         <lane id=":454088908_2_0" index="0" allow="bus" speed="3.65" length="4.67" shape="363.98,365.64 362.87,364.72 362.56,363.89 363.03,363.13 364.31,362.46"/>
