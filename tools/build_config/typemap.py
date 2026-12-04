@@ -23,7 +23,7 @@ It does this by parsing the data from the sumo data dir.
 
 from __future__ import print_function
 from __future__ import absolute_import
-import sys
+import argparse
 from os.path import dirname, exists, getmtime, join
 
 
@@ -39,7 +39,7 @@ def writeTypeMap(typemapFile, typemap):
             print(";", file=f)
 
 
-def generateTypeMap(typemapFile, formats, suffix):
+def generateTypeMap(typemapFile, formats, suffix, force=False):
     typemapDataDir = join(dirname(__file__), '..', '..', 'data', 'typemap')
     typemap = {}
     maxTime = 0
@@ -47,13 +47,19 @@ def generateTypeMap(typemapFile, formats, suffix):
         typemap[format] = join(typemapDataDir, format + suffix)
         if exists(typemap[format]):
             maxTime = max(maxTime, getmtime(typemap[format]))
-    if not exists(typemapFile) or maxTime > getmtime(typemapFile):
+    if force or not exists(typemapFile) or maxTime > getmtime(typemapFile):
         writeTypeMap(typemapFile, typemap)
 
 
 if __name__ == "__main__":
-    srcDir = join(dirname(__file__), '..', '..', 'src')
-    if len(sys.argv) > 1:
-        srcDir = sys.argv[1]
-    generateTypeMap(join(srcDir, 'netimport', 'typemap.h'), ("opendrive", "osm", "visum"), "Netconvert.typ.xml")
-    generateTypeMap(join(srcDir, 'polyconvert', 'pc_typemap.h'), ("navteq", "osm", "visum"), "Polyconvert.typ.xml")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("srcDir", nargs="?", default=join(dirname(__file__), '..', '..', 'src'))
+    parser.add_argument("target", nargs="?", choices=("netconvert", "polyconvert"))
+    args = parser.parse_args()
+    # CMake tracks the input and generator timestamps for a single target.
+    if args.target in (None, "netconvert"):
+        generateTypeMap(join(args.srcDir, 'netimport', 'typemap.h'), ("opendrive", "osm", "visum"),
+                        "Netconvert.typ.xml", force=args.target is not None)
+    if args.target in (None, "polyconvert"):
+        generateTypeMap(join(args.srcDir, 'polyconvert', 'pc_typemap.h'), ("navteq", "osm", "visum"),
+                        "Polyconvert.typ.xml", force=args.target is not None)
