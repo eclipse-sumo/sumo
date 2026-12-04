@@ -21,6 +21,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cmath>
+
 #include <iostream>
 #include <fstream>
 #include <ctime>
@@ -194,6 +196,9 @@ RODUAFrame::addDUAOptions() {
     oc.doRegister("railway.max-train-length", new Option_Float(1000.0));
     oc.addDescription("railway.max-train-length", "Processing", TL("Use FLOAT as a maximum train length when initializing the railway router"));
 
+    oc.doRegister("repair.max-anchor-detour-factor", new Option_Float(-1));
+    oc.addDescription("repair.max-anchor-detour-factor", "Processing", TL("Bound route repairs by the cost of routing between mandatory edges (0 routes directly between them)"));
+
     oc.doRegister("max-traveltime", new Option_String("-1", "TIME"));
     oc.addDescription("max-traveltime", "Processing", TL("Declare routing failure if traveltime exceeds the given positive TIME"));
 }
@@ -203,6 +208,12 @@ bool
 RODUAFrame::checkOptions() {
     OptionsCont& oc = OptionsCont::getOptions();
     bool ok = ROFrame::checkOptions(oc);
+
+    const double anchorDetourFactor = oc.getFloat("repair.max-anchor-detour-factor");
+    if (!std::isfinite(anchorDetourFactor) || (anchorDetourFactor < 0 && anchorDetourFactor != -1)) {
+        WRITE_ERROR(TL("Option --repair.max-anchor-detour-factor must be -1 or a finite, non-negative factor."));
+        return false;
+    }
 
     SUMOVehicleParameter p;
     std::string error;

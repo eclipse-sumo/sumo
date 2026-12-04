@@ -1,0 +1,11 @@
+Loading net ... done.
+Skipped until: 0.00
+Building Contraction Hierarchy for vClass='ignoring' and time=0.00 (10 edges)
+ ...
+Created 3 shortcuts.
+Recomputed priority 14 times.
+done (0ms).
+ done.
+CHRouter answered 4 queries and explored 5.50 edges on average.
+CHRouter spent 0.00s answering queries (0.00ms on average).
+Success.
