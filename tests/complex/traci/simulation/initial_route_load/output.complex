@@ -1,0 +1,4 @@
+begin 0 initial routes ('!v0', '!v1')
+time 31.0 new vehicles ()
+begin 15 initial routes ('!v2',)
+time 41.0 new vehicles ()
