@@ -28,7 +28,6 @@ from itertools import combinations
 import subprocess
 import shutil
 
-import pulp as pl
 import darpSolvers
 from darpSolvers import SEP
 
@@ -154,6 +153,8 @@ def ilp_solve(options, veh_num, res_num, costs, veh_constraints,
     Solves the integer linear programming to define the best routes for each
     vehicle. Only implemented for problems with multiple vehicles.
     """
+    import pulp as pl
+
     # founds the combination of trips that minimize the costs function
 
     # req_costs = [reservation.cost for reservation in reservations] # TODO to implement req with diff costs/priorities
@@ -208,6 +209,8 @@ def main():
     # read inputs
     ap = initOptions()
     options = ap.parse_args()
+    # Require the solver before starting SUMO.
+    import pulp  # noqa: F401
 
     res_all = {}
 
