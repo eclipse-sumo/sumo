@@ -24,7 +24,7 @@
 #include <vector>
 #include <utils/gui/div/GUIDesigns.h>
 
-#include "fxheader.h"
+#include <utils/foxtools/fxheader.h>
 
 // ===========================================================================
 // class definitions

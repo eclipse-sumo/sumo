@@ -11,16 +11,18 @@
 // https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 // SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 /****************************************************************************/
-/// @file    MFXCheckButtonTooltip.h
-/// @author  Pablo Alvarez Lopez
-/// @date    May 23
+/// @file    MFXButtonTooltip.h
+/// @author  Angelo Banse
+/// @date    2022-06-21
 ///
-// CheckButton similar to FXCheckButton but with the possibility of showing tooltips
+// Button similar to FXButton but with the possibility of showing tooltips
 /****************************************************************************/
 #pragma once
 #include <config.h>
 
-#include "fxheader.h"
+#include <string>
+
+#include <utils/foxtools/fxheader.h>
 
 // ===========================================================================
 // class declaration
@@ -32,49 +34,44 @@ class MFXStaticToolTip;
 // class definitions
 // ===========================================================================
 
-class MFXCheckButtonTooltip : public FXCheckButton {
+class MFXButtonTooltip : public FXButton {
     /// @brief fox declaration
-    FXDECLARE(MFXCheckButtonTooltip)
+    FXDECLARE(MFXButtonTooltip)
 
 public:
-    /// @brief constructor (Exactly like the FXCheckButton constructor)
-    MFXCheckButtonTooltip(FXComposite* p, MFXStaticToolTip* staticToolTip, const FXString& text, FXObject* tgt, FXSelector sel,
-                          FXuint opts = TEXTFIELD_NORMAL, FXint x = 0, FXint y = 0, FXint w = 0, FXint h = 0,
-                          FXint pl = DEFAULT_PAD, FXint pr = DEFAULT_PAD, FXint pt = DEFAULT_PAD, FXint pb = DEFAULT_PAD);
+    /// @brief constructor (Exactly like the FXButton constructor)
+    MFXButtonTooltip(FXComposite* p, MFXStaticToolTip* staticToolTip, const std::string& text, FXIcon* ic = NULL,
+                     FXObject* tgt = NULL, FXSelector sel = 0, FXuint opts = BUTTON_NORMAL,
+                     FXint x = 0, FXint y = 0, FXint w = 0, FXint h = 0,
+                     FXint pl = DEFAULT_PAD, FXint pr = DEFAULT_PAD, FXint pt = DEFAULT_PAD, FXint pb = DEFAULT_PAD);
 
     /// @brief destructor (Called automatically)
-    ~MFXCheckButtonTooltip();
-
-    /// @brief set toolTip
-    void setToolTipText(const FXString& toolTip);
+    ~MFXButtonTooltip();
 
     /// @name FOX callbacks
     /// @{
-    /// @brief called when mouse enter in MFXCheckButtonTooltip
+    /// @brief called when mouse enter in MFXButtonTooltip
     long onEnter(FXObject*, FXSelector, void*);
 
-    /// @brief called when mouse leaves in MFXCheckButtonTooltip
+    /// @brief called when mouse leaves in MFXButtonTooltip
     long onLeave(FXObject*, FXSelector, void*);
 
-    /// @brief called when mouse motion in MFXCheckButtonTooltip
+    /// @brief called when mouse motion in MFXButtonTooltip
     long onMotion(FXObject*, FXSelector, void*);
 
     /// @}
 
 protected:
     /// @brief FOX needs this
-    FOX_CONSTRUCTOR(MFXCheckButtonTooltip)
+    FOX_CONSTRUCTOR(MFXButtonTooltip)
 
     /// @brief static tooltip
     MFXStaticToolTip* myStaticToolTip = nullptr;
 
-    /// @brief toolTip text (if set, tooltip will be always show)
-    FXString myToolTipText;
-
 private:
     /// @brief Invalidated copy constructor.
-    MFXCheckButtonTooltip(const MFXCheckButtonTooltip&) = delete;
+    MFXButtonTooltip(const MFXButtonTooltip&) = delete;
 
     /// @brief Invalidated assignment operator.
-    MFXCheckButtonTooltip& operator=(const MFXCheckButtonTooltip&) = delete;
+    MFXButtonTooltip& operator=(const MFXButtonTooltip&) = delete;
 };

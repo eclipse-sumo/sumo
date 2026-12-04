@@ -21,7 +21,7 @@
 #pragma once
 #include <config.h>
 
-#include "fxheader.h"
+#include <utils/foxtools/fxheader.h>
 
 /// @brief MFXStaticToolTip (based on FXToolTip)
 class MFXStaticToolTip : protected FXToolTip {

@@ -25,8 +25,8 @@
 #include <utils/gui/windows/GUIAppEnum.h>
 
 #include "MFXComboBoxIcon.h"
-#include "MFXListIcon.h"
-#include "MFXListIconItem.h"
+#include <utils/foxtools/MFXListIcon.h>
+#include <utils/foxtools/MFXListIconItem.h>
 #include "MFXTextFieldSearch.h"
 
 // ===========================================================================

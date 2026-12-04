@@ -22,7 +22,7 @@
 
 #include <string>
 
-#include "fxheader.h"
+#include <utils/foxtools/fxheader.h>
 
 // ===========================================================================
 // class declaration

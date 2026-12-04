@@ -23,7 +23,7 @@
 #include <vector>
 
 #include <utils/common/UtilExceptions.h>
-#include <utils/foxtools/MFXLabelTooltip.h>
+#include <utils/gui/foxwidgets/MFXLabelTooltip.h>
 
 // ===========================================================================
 // class declaration

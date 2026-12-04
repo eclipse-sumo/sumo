@@ -11,18 +11,18 @@
 // https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 // SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 /****************************************************************************/
-/// @file    MFXButtonTooltip.h
-/// @author  Angelo Banse
-/// @date    2022-06-21
+/// @file    MFXToggleButtonTooltip.h
+/// @author  Pablo Alvarez Lopez
+/// @date    Sep 2022
 ///
-// Button similar to FXButton but with the possibility of showing tooltips
+// Button similar to FXToggleButton but with the possibility of showing tooltips
 /****************************************************************************/
 #pragma once
 #include <config.h>
 
-#include <string>
+#include <iostream>
 
-#include "fxheader.h"
+#include <utils/foxtools/fxheader.h>
 
 // ===========================================================================
 // class declaration
@@ -34,44 +34,44 @@ class MFXStaticToolTip;
 // class definitions
 // ===========================================================================
 
-class MFXButtonTooltip : public FXButton {
+class MFXToggleButtonTooltip : public FXToggleButton {
     /// @brief fox declaration
-    FXDECLARE(MFXButtonTooltip)
+    FXDECLARE(MFXToggleButtonTooltip)
 
 public:
-    /// @brief constructor (Exactly like the FXButton constructor)
-    MFXButtonTooltip(FXComposite* p, MFXStaticToolTip* staticToolTip, const std::string& text, FXIcon* ic = NULL,
-                     FXObject* tgt = NULL, FXSelector sel = 0, FXuint opts = BUTTON_NORMAL,
-                     FXint x = 0, FXint y = 0, FXint w = 0, FXint h = 0,
-                     FXint pl = DEFAULT_PAD, FXint pr = DEFAULT_PAD, FXint pt = DEFAULT_PAD, FXint pb = DEFAULT_PAD);
+    /// @brief constructor (Exactly like the FXToggleButton constructor)
+    MFXToggleButtonTooltip(FXComposite* p, MFXStaticToolTip* staticToolTip, const std::string& text1, const std::string& text2,
+                           FXIcon* ic1, FXIcon* ic2, FXObject* tgt = NULL, FXSelector sel = 0,
+                           FXuint opts = BUTTON_NORMAL, FXint x = 0, FXint y = 0, FXint w = 0, FXint h = 0,
+                           FXint pl = DEFAULT_PAD, FXint pr = DEFAULT_PAD, FXint pt = DEFAULT_PAD, FXint pb = DEFAULT_PAD);
 
     /// @brief destructor (Called automatically)
-    ~MFXButtonTooltip();
+    ~MFXToggleButtonTooltip();
 
     /// @name FOX callbacks
     /// @{
-    /// @brief called when mouse enter in MFXButtonTooltip
+    /// @brief called when mouse enter in MFXToggleButtonTooltip
     long onEnter(FXObject*, FXSelector, void*);
 
-    /// @brief called when mouse leaves in MFXButtonTooltip
+    /// @brief called when mouse leaves in MFXToggleButtonTooltip
     long onLeave(FXObject*, FXSelector, void*);
 
-    /// @brief called when mouse motion in MFXButtonTooltip
+    /// @brief called when mouse motion in MFXToggleButtonTooltip
     long onMotion(FXObject*, FXSelector, void*);
 
     /// @}
 
 protected:
     /// @brief FOX needs this
-    FOX_CONSTRUCTOR(MFXButtonTooltip)
+    FOX_CONSTRUCTOR(MFXToggleButtonTooltip)
 
     /// @brief static tooltip
     MFXStaticToolTip* myStaticToolTip = nullptr;
 
 private:
     /// @brief Invalidated copy constructor.
-    MFXButtonTooltip(const MFXButtonTooltip&) = delete;
+    MFXToggleButtonTooltip(const MFXToggleButtonTooltip&) = delete;
 
     /// @brief Invalidated assignment operator.
-    MFXButtonTooltip& operator=(const MFXButtonTooltip&) = delete;
+    MFXToggleButtonTooltip& operator=(const MFXToggleButtonTooltip&) = delete;
 };

@@ -21,7 +21,7 @@
 #pragma once
 #include <config.h>
 
-#include "fxheader.h"
+#include <utils/foxtools/fxheader.h>
 
 /** A label which points to a link.
 * This class behaves very much like the FXLabel class but it

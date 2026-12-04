@@ -23,7 +23,7 @@
 #pragma once
 #include <config.h>
 
-#include "fxheader.h"
+#include <utils/foxtools/fxheader.h>
 
 /// @brief Seven-segment (eg LCD/watch style) widget
 class MFXSevenSegment : public FXFrame {

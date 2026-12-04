@@ -11,18 +11,16 @@
 // https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 // SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 /****************************************************************************/
-/// @file    MFXMenuButtonTooltip.h
+/// @file    MFXLabelTooltip.h
 /// @author  Pablo Alvarez Lopez
-/// @date    2022-07-27
+/// @date    2022-08-10
 ///
-// MenuButton similar to FXMenuButton but with the possibility of showing tooltips
+// Label similar to FXLabel but with the possibility of showing tooltips
 /****************************************************************************/
 #pragma once
 #include <config.h>
 
-#include <string>
-
-#include "fxheader.h"
+#include <utils/foxtools/fxheader.h>
 
 // ===========================================================================
 // class declaration
@@ -34,57 +32,46 @@ class MFXStaticToolTip;
 // class definitions
 // ===========================================================================
 
-class MFXMenuButtonTooltip : public FXMenuButton {
+class MFXLabelTooltip : public FXButton {
     /// @brief fox declaration
-    FXDECLARE(MFXMenuButtonTooltip)
+    FXDECLARE(MFXLabelTooltip)
 
 public:
-    /// @brief constructor (Exactly like the FXMenuButton constructor)
-    MFXMenuButtonTooltip(FXComposite* p, MFXStaticToolTip* staticToolTip, const std::string& text, FXIcon* ic,
-                         FXPopup* pup, FXObject* optionalTarget,
-                         FXuint opts = JUSTIFY_NORMAL | ICON_BEFORE_TEXT | MENUBUTTON_DOWN,
-                         FXint x = 0, FXint y = 0, FXint w = 0, FXint h = 0,
-                         FXint pl = DEFAULT_PAD, FXint pr = DEFAULT_PAD, FXint pt = DEFAULT_PAD, FXint pb = DEFAULT_PAD);
+    /// @brief constructor (Exactly like the FXButton constructor)
+    MFXLabelTooltip(FXComposite* p, MFXStaticToolTip* staticToolTip, const FXString& text, FXIcon* ic,
+                    FXuint opts = BUTTON_NORMAL, FXint x = 0, FXint y = 0, FXint w = 0, FXint h = 0,
+                    FXint pl = DEFAULT_PAD, FXint pr = DEFAULT_PAD, FXint pt = DEFAULT_PAD, FXint pb = DEFAULT_PAD);
 
     /// @brief destructor (Called automatically)
-    ~MFXMenuButtonTooltip();
+    ~MFXLabelTooltip();
 
     /// @name FOX callbacks
     /// @{
-    /// @brief called when mouse enter in MFXMenuButtonTooltip
+    /// @brief called when paint
+    long onPaint(FXObject*, FXSelector, void*);
+
+    /// @brief called when mouse enter in MFXLabelTooltip
     long onEnter(FXObject*, FXSelector, void*);
 
-    /// @brief called when mouse leaves in MFXMenuButtonTooltip
+    /// @brief called when mouse leaves in MFXLabelTooltip
     long onLeave(FXObject*, FXSelector, void*);
 
-    /// @brief called when mouse motion in MFXMenuButtonTooltip
+    /// @brief called when mouse motion in MFXLabelTooltip
     long onMotion(FXObject*, FXSelector, void*);
-
-    /// @brief called when left mouse button is press
-    long onLeftBtnPress(FXObject*, FXSelector, void*);
-
-    /// @brief called when key is press
-    long onKeyPress(FXObject*, FXSelector, void*);
-
-    /// @brief called when button is press
-    long onCmdPost(FXObject*, FXSelector, void*);
 
     /// @}
 
 protected:
     /// @brief FOX needs this
-    FOX_CONSTRUCTOR(MFXMenuButtonTooltip)
+    FOX_CONSTRUCTOR(MFXLabelTooltip)
 
     /// @brief static tooltip
     MFXStaticToolTip* myStaticToolTip = nullptr;
 
-    /// @brief optional target
-    FXObject* myOptionalTarget = nullptr;
-
 private:
     /// @brief Invalidated copy constructor.
-    MFXMenuButtonTooltip(const MFXMenuButtonTooltip&) = delete;
+    MFXLabelTooltip(const MFXLabelTooltip&) = delete;
 
     /// @brief Invalidated assignment operator.
-    MFXMenuButtonTooltip& operator=(const MFXMenuButtonTooltip&) = delete;
+    MFXLabelTooltip& operator=(const MFXLabelTooltip&) = delete;
 };

@@ -22,7 +22,7 @@
 
 #include "MFXStaticToolTip.h"
 #include "MFXSevenSegment.h"
-#include "MFXBaseObject.h"
+#include <utils/foxtools/MFXBaseObject.h>
 #include "MFXLCDLabel.h"
 
 // ===========================================================================
