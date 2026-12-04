@@ -190,7 +190,7 @@ jobs:
 
     - name: Compressing test results
       if: failure()
-      run: 7z a -bso0 -bsp0 texttesttmp-${{ matrix.os }}-${{ matrix.compiler }}-${{ matrix.shard }}.zip ~/.texttest/tmp
+      run: 7z a -bso0 -bsp0 -mx=1 texttesttmp-${{ matrix.os }}-${{ matrix.compiler }}-${{ matrix.shard }}.zip ~/.texttest/tmp
 
     - name: Uploading test results
       if: failure()
