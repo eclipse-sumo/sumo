@@ -272,6 +272,9 @@ NBFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
         oc.doRegister("railway.geometry.straighten", new Option_Bool(false));
         oc.addDescription("railway.geometry.straighten", "Railway", TL("Move junctions to straighten a sequence of rail edges"));
 
+        oc.doRegister("railway.crossing.guess", new Option_Bool(true));
+        oc.addDescription("railway.crossing.guess", "Railway", TL("Guess grade crossings between a road and a dedicated railway when loading plain XML nodes"));
+
         oc.doRegister("railway.signal.guess.by-stops", new Option_Bool(false));
         oc.addDescription("railway.signal.guess.by-stops", "Railway", TL("Guess signals that guard public transport stops"));
         oc.doRegister("railway.signal.guess.by-stops.split", new Option_Bool(false));

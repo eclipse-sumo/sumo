@@ -270,6 +270,8 @@ the crossings may have to be specified [via additional xml
 files](../Tutorials/ScenarioGuide.md#modifying_an_imported_network_via_plainxml)
 or set via [netedit](../Netedit/index.md) after importing.
 
+When loading plain XML nodes, **--railway.crossing.guess** infers crossings at untyped junctions where a road and a dedicated railway each have a through movement. The road must allow motor traffic and its permissions must exclude rail classes. If a movement from another road approach conflicts with the through road, netconvert can infer a regular traffic light. Set **--railway.crossing.guess false** to disable inference.
+
 ### Rail Crossing Parameters
 
 The following parameters may be defined in an additional file to configure timing and behavior of a rail crossing (example below).

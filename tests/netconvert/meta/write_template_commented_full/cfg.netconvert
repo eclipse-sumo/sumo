@@ -891,6 +891,9 @@
         <!-- Move junctions to straighten a sequence of rail edges -->
         <railway.geometry.straighten value="false" type="BOOL"/>
 
+        <!-- Guess grade crossings between a road and a dedicated railway when loading plain XML nodes -->
+        <railway.crossing.guess value="true" type="BOOL"/>
+
         <!-- Guess signals that guard public transport stops -->
         <railway.signal.guess.by-stops value="false" type="BOOL"/>
 
