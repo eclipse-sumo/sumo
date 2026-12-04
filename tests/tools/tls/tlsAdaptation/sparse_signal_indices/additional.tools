@@ -12,3 +12,10 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <tlLogic id="1036849914" type="static" programID="newProg" offset="0">
+        <phase duration="12" state="GGrrrrrrGGGG"/>
+        <phase duration="4" state="GGrrrrrryyyy"/>
+        <phase duration="4" state="GGGGGGggrrrr"/>
+        <phase duration="4" state="GGyyyyyyrrrr"/>
+    </tlLogic>
+</additional>
