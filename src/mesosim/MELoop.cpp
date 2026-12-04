@@ -84,45 +84,13 @@ MELoop::simulate(SUMOTime tMax) {
             return;
         }
         myLeaderCars.pop();
-        while (!myInvalidatedLeaderCars.empty() && e.time > myInvalidatedLeaderCars.top().time) {
-            myInvalidatedLeaderCars.pop();
-        }
-        if (!myInvalidatedLeaderCars.empty()) {
-            if (wasInvalidated(e)) {
-                continue;
-            }
+        if (e.time >= myInvalidatedLeaderCars.firstTime() && myInvalidatedLeaderCars.consume(e.time, e.nid)) {
+            continue;
         }
         //std::cout << SIMTIME << " checkChar " << e.veh->getID() << " on=" << e.veh->getSegment()->getID() << " t=" << e.time << " nid=" << e.veh->getNumericalID() << "\n";
         checkCar(e.veh);
         assert(myLeaderCars.empty() || myLeaderCars.top().time >= e.time);
     }
-}
-
-
-bool
-MELoop::wasInvalidated(const LeaderEvent& e) {
-    if (e.time == myInvalidatedLeaderCars.top().time) {
-        // we need to check whether any of the events with the same time
-        // is our current vehicle because the order in which
-        // removeLeaderCar was called is unrelated to the order of addLeaderCar
-        std::vector<LeaderEvent> tmp;
-        bool curInvalid = false;
-        while (!myInvalidatedLeaderCars.empty() && e.time == myInvalidatedLeaderCars.top().time) {
-            if (e == myInvalidatedLeaderCars.top()) {
-                myInvalidatedLeaderCars.pop();
-                curInvalid = true;
-                break;
-            } else {
-                tmp.push_back(myInvalidatedLeaderCars.top());
-                myInvalidatedLeaderCars.pop();
-            }
-        }
-        for (LeaderEvent& le : tmp) {
-            myInvalidatedLeaderCars.push(le);
-        }
-        return curInvalid;
-    }
-    return false;
 }
 
 
@@ -340,13 +308,13 @@ MELoop::addLeaderCar(MEVehicle* veh, MSLink* link, const bool fromState) {
 void
 MELoop::clearState() {
     myLeaderCars = LeaderEventQueue();
-    myInvalidatedLeaderCars = LeaderEventQueue();
+    myInvalidatedLeaderCars.clear();
 }
 
 
 void
 MELoop::removeLeaderCar(MEVehicle* v) {
-    myInvalidatedLeaderCars.push(LeaderEvent(v));
+    myInvalidatedLeaderCars.add(v->getEventTime(), v->getNumericalID());
 }
 
 
@@ -456,6 +424,32 @@ MELoop::isEnteringRoundabout(const MSEdge& e) {
         }
     }
     return false;
+}
+
+
+bool
+MELoop::InvalidatedLeaderEvents::consume(SUMOTime time, long long int nid) {
+    auto first = myEvents.begin();
+    const auto end = myEvents.end();
+    while (first != end && first->first.time < time) {
+        first = myEvents.erase(first);
+    }
+    myFirstTime = first == end ? SUMOTime_MAX : first->first.time;
+    if (first == end || first->first.time != time || first->first.nid > nid) {
+        return false;
+    }
+    const auto invalidated = first->first.nid == nid ? first : myEvents.find({time, nid});
+    if (invalidated == end) {
+        return false;
+    }
+    if (--invalidated->second == 0) {
+        const bool wasFirst = invalidated == first;
+        const auto following = myEvents.erase(invalidated);
+        if (wasFirst) {
+            myFirstTime = following == end ? SUMOTime_MAX : following->first.time;
+        }
+    }
+    return true;
 }
 
 
