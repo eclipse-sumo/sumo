@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02 17:39:35.334653 by Eclipse SUMO - v1.28.0-0000000000
+<configuration>
+    <net-file value="input_net.net.xml"/>
+    <output value="gen.add.xml"/>
+    <prefix value="e3_"/>
+    <detector-type value="E3"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <entryExitDetector id="e3_1fi" period="60" file="det.out.xml">
+        <detEntry lane="1fi_0" pos="124.25"/>
+        <detExit lane="1fi_0" pos="125.25"/>
+    </entryExitDetector>
+    <entryExitDetector id="e3_1o" period="60" file="det.out.xml">
+        <detEntry lane="1o_0" pos="244.325"/>
+        <detExit lane="1o_0" pos="245.325"/>
+    </entryExitDetector>
+    <entryExitDetector id="e3_1si" period="60" file="det.out.xml">
+        <detEntry lane="1si_0" pos="118.575"/>
+        <detEntry lane="1si_1" pos="118.575"/>
+        <detEntry lane="1si_2" pos="118.575"/>
+        <detExit lane="1si_0" pos="119.575"/>
+        <detExit lane="1si_1" pos="119.575"/>
+        <detExit lane="1si_2" pos="119.575"/>
+    </entryExitDetector>
+    <entryExitDetector id="e3_2fi" period="60" file="det.out.xml">
+        <detEntry lane="2fi_0" pos="124.25"/>
+        <detExit lane="2fi_0" pos="125.25"/>
+    </entryExitDetector>
+    <entryExitDetector id="e3_2o" period="60" file="det.out.xml">
+        <detEntry lane="2o_0" pos="244.325"/>
+        <detExit lane="2o_0" pos="245.325"/>
+    </entryExitDetector>
+    <entryExitDetector id="e3_2si" period="60" file="det.out.xml">
+        <detEntry lane="2si_0" pos="118.575"/>
+        <detEntry lane="2si_1" pos="118.575"/>
+        <detEntry lane="2si_2" pos="118.575"/>
+        <detExit lane="2si_0" pos="119.575"/>
+        <detExit lane="2si_1" pos="119.575"/>
+        <detExit lane="2si_2" pos="119.575"/>
+    </entryExitDetector>
+    <entryExitDetector id="e3_3fi" period="60" file="det.out.xml">
+        <detEntry lane="3fi_0" pos="124.25"/>
+        <detExit lane="3fi_0" pos="125.25"/>
+    </entryExitDetector>
+    <entryExitDetector id="e3_3o" period="60" file="det.out.xml">
+        <detEntry lane="3o_0" pos="244.325"/>
+        <detExit lane="3o_0" pos="245.325"/>
+    </entryExitDetector>
+    <entryExitDetector id="e3_3si" period="60" file="det.out.xml">
+        <detEntry lane="3si_0" pos="118.575"/>
+        <detEntry lane="3si_1" pos="118.575"/>
+        <detEntry lane="3si_2" pos="118.575"/>
+        <detExit lane="3si_0" pos="119.575"/>
+        <detExit lane="3si_1" pos="119.575"/>
+        <detExit lane="3si_2" pos="119.575"/>
+    </entryExitDetector>
+    <entryExitDetector id="e3_4fi" period="60" file="det.out.xml">
+        <detEntry lane="4fi_0" pos="124.25"/>
+        <detExit lane="4fi_0" pos="125.25"/>
+    </entryExitDetector>
+    <entryExitDetector id="e3_4o" period="60" file="det.out.xml">
+        <detEntry lane="4o_0" pos="244.325"/>
+        <detExit lane="4o_0" pos="245.325"/>
+    </entryExitDetector>
+    <entryExitDetector id="e3_4si" period="60" file="det.out.xml">
+        <detEntry lane="4si_0" pos="118.575"/>
+        <detEntry lane="4si_1" pos="118.575"/>
+        <detEntry lane="4si_2" pos="118.575"/>
+        <detExit lane="4si_0" pos="119.575"/>
+        <detExit lane="4si_1" pos="119.575"/>
+        <detExit lane="4si_2" pos="119.575"/>
+    </entryExitDetector>
+</additional>
