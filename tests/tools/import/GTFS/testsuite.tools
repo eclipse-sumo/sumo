@@ -21,3 +21,6 @@ block_id
 
 # handling of coupled trains
 coupling
+
+# prefer OSM routes while retaining imported stop positions
+osm_route_preferences

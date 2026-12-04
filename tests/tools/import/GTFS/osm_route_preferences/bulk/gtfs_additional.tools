@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02 05:08:36.223878 by Eclipse SUMO gtfs2pt.py v0.0.0
+<configuration>
+    <gtfs value="gtfs.zip"/>
+    <date value="20260402"/>
+    <modes value="bus,trolleybus"/>
+    <bbox value="8.9,51,9.1,52"/>
+    <network value="net.net.xml"/>
+    <skip-access value="True"/>
+    <stops value="input_stops.xml"/>
+    <radius value="30.0"/>
+    <use-gtfs-stopids value="True"/>
+    <bulk-threads value="1"/>
+    <osm-routes value="ptlines.xml"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <busStop id="gtfs_first" lane="start_0" startPos="19.00" endPos="31.00" friendlyPos="true" name="Origin"/>
+    <busStop id="gtfs_last" lane="end_0" startPos="69.00" endPos="81.00" friendlyPos="true" name="Destination"/>
+</additional>

@@ -29,6 +29,11 @@ import sys
 import random
 import subprocess
 import collections
+import tempfile
+import xml.sax
+from contextlib import ExitStack
+from xml.sax.saxutils import XMLGenerator
+from xml.sax.xmlreader import AttributesImpl
 import rtree
 import pandas as pd
 from collections import namedtuple
@@ -45,6 +50,10 @@ import gtfs2fcd  # noqa
 import gtfs2osm  # noqa
 import gtfsutils  # noqa
 from gtfsutils import OSM2SUMO_MODES, GTFS2OSM_MODES, SUMO_DECEL  # noqa
+
+
+# Prefer known OSM infrastructure without excluding alternate routes.
+OSM_ROUTE_PRIORITY = 1.25
 
 
 def get_options(args=None):
@@ -135,7 +144,8 @@ def get_options(args=None):
                     help="skip network mapping")
 
     # ----------------------- osm options -------------------------------------
-    ap.add_argument("--osm-routes", category="input", type=ap.route_file, help="osm routes file")
+    ap.add_argument("--osm-routes", category="input", type=ap.route_file,
+                    help="OSM public transport lines file. With --stops, prefer edges used by lines of the same mode.")
     ap.add_argument("--warning-output", category="output", type=ap.file,
                     help="file to write the unmapped elements from gtfs")
     ap.add_argument("--dua-repair-output", category="output", type=ap.file,
@@ -191,6 +201,59 @@ def ensureNoInternal(options):
     else:
         subprocess.call(netcCall + ["-s", options.network, "-o", noIntNet])
     return noIntNet
+
+
+def getOSMRoutingTypes(osmRoutes, net, modes, modePreferences):
+    edgeModes = collections.defaultdict(set)
+    for line in sumolib.xml.parse(osmRoutes, "ptLine"):
+        mode = line.type
+        if mode not in modes:
+            continue
+        for route in line.route or []:
+            for edgeID in (route.edges or "").split():
+                if net.hasEdge(edgeID) and net.getEdge(edgeID).allows(OSM2SUMO_MODES[mode]):
+                    edgeModes[edgeID].add(mode)
+    if not edgeModes:
+        return {}
+
+    usedTypes = {edge.getRoutingType() for edge in net.getEdges()}
+    knownModes = sorted(modes)
+    aliases = {}
+    routingTypes = {}
+    typeIndex = 0
+    for edgeID, edgeModeSet in edgeModes.items():
+        routingType = net.getEdge(edgeID).getRoutingType()
+        group = (routingType, frozenset(edgeModeSet))
+        if group not in aliases:
+            # Each alias retains existing priorities for every mode.
+            alias = "gtfs2pt.osm.%s" % typeIndex
+            while alias in usedTypes:
+                typeIndex += 1
+                alias = "gtfs2pt.osm.%s" % typeIndex
+            typeIndex += 1
+            aliases[group] = alias
+            for mode in knownModes:
+                preferences = modePreferences[mode]
+                priority = preferences.get(routingType, 1.)
+                if mode in edgeModeSet:
+                    priority *= OSM_ROUTE_PRIORITY
+                if priority != 1.:
+                    preferences[alias] = priority
+        routingTypes[edgeID] = aliases[group]
+    return routingTypes
+
+
+def writeOSMRoutingNet(source, destination, routingTypes):
+    class RoutingTypeWriter(XMLGenerator):
+        def startElement(self, name, attrs):
+            if name == "edge" and attrs.get("id") in routingTypes:
+                attrs = dict(attrs.items())
+                attrs["routingType"] = routingTypes[attrs["id"]]
+                attrs = AttributesImpl(attrs)
+            super().startElement(name, attrs)
+
+    with sumolib.openz(source, mode="rb") as infile, open(destination, "wb") as outfile:
+        xml.sax.parse(infile, RoutingTypeWriter(outfile, encoding="utf-8", short_empty_elements=True))
 
 
 @benchmark
@@ -302,11 +365,11 @@ def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedSto
             if prev is not None and prev == edge.getBidi():
                 cost += options.reversalPenalty
             prev = edge
-        net.cacheRoute(fromEdge, toEdge, True, vClass, cost, edges)
+        net.cacheRoute(fromEdge, toEdge, True, vClass, cost, edges, prefs)
 
     for fromEdge, toEdge, mode in disconnected:
         vClass = OSM2SUMO_MODES[mode]
-        net.cacheRoute(fromEdge, toEdge, True, vClass, PRACTICAL_INFINITY, None)
+        net.cacheRoute(fromEdge, toEdge, True, vClass, PRACTICAL_INFINITY, None, modePreferences[mode])
 
 
 @benchmark
@@ -742,10 +805,21 @@ def main(options):
                 for i in range(5):
                     alpha = (4 - i) / 4
                     modePreferences[mode][str(i)] = alpha * 1 / (1 + options.rpFactor) + (1 - alpha)
-        if options.bulkPrefix:
-            precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode,
-                             fixedStops, stopLookup, options.radius, geoRoutes)
-        routes = traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, options.radius, geoRoutes)
+        with ExitStack() as temporaryFiles:
+            if options.osm_routes:
+                routingTypes = getOSMRoutingTypes(options.osm_routes, net, geoRoutes, modePreferences)
+                # Apply the aliases before the first routing query initializes edge costs.
+                for edgeID, routingType in routingTypes.items():
+                    net.getEdge(edgeID)._routingType = routingType
+                if routingTypes and options.bulkPrefix:
+                    tempDir = temporaryFiles.enter_context(tempfile.TemporaryDirectory())
+                    osmNet = os.path.join(tempDir, "osm.net.xml")
+                    writeOSMRoutingNet(noIntNet, osmNet, routingTypes)
+                    noIntNet = osmNet
+            if options.bulkPrefix:
+                precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode,
+                                 fixedStops, stopLookup, options.radius, geoRoutes)
+            routes = traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, options.radius, geoRoutes)
 
         if options.poly_output:
             generate_polygons(net, routes, options.poly_output)
