@@ -3795,6 +3795,8 @@ MSVehicle::processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeM
                 break;
             }
             const bool influencerPrio = (myInfluencer != nullptr && !myInfluencer->getRespectJunctionPriority());
+            const DriveProcessItem* keepClearEntry = ls == LINKSTATE_MINOR && !influencerPrio
+                    ? findUpstreamKeepClearEntry(myLFLinkLanes, dpi) : nullptr;
             MSLink::BlockingFoes collectFoes;
             bool opened = (yellow || influencerPrio
                            || link->opened(dpi.myArrivalTime, dpi.myArrivalSpeed, dpi.getLeaveSpeed(),
@@ -3804,6 +3806,14 @@ MSVehicle::processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeM
                                            getWaitingTimeFor(link), getLateralPositionOnLane(),
                                            ls == LINKSTATE_ZIPPER ? &collectFoes : nullptr,
                                            ignoreRedLink, this, dpi.myDistance));
+            if (opened && keepClearEntry != nullptr && keepClearEntry->myArrivalTime < dpi.myArrivalTime) {
+                // Entering the upstream junction commits the vehicle to the short approach.
+                // Check for foes during that manoeuvre as well as at the planned arrival.
+                opened = link->opened(keepClearEntry->myArrivalTime, dpi.myArrivalSpeed, dpi.getLeaveSpeed(),
+                                      getVehicleType().getLength(), canBrake ? getImpatience() : 1,
+                                      cfModel.getMaxDecel(), getWaitingTimeFor(link), getLateralPositionOnLane(),
+                                      nullptr, ignoreRedLink, this, dpi.myDistance);
+            }
             if (opened && myLaneChangeModel->getShadowLane() != nullptr) {
                 const MSLink* const parallelLink = dpi.myLink->getParallelLink(myLaneChangeModel->getShadowDirection());
                 if (parallelLink != nullptr) {
@@ -3911,6 +3921,14 @@ MSVehicle::processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeM
                 vSafe = dpi.myVLinkPass;
             } else {
                 vSafe = dpi.myVLinkWait;
+                if (keepClearEntry != nullptr) {
+                    // A foe may have registered after planMove checked the downstream link.
+                    vSafe = MIN2(vSafe, keepClearEntry->myVLinkWait);
+                    if (vSafeMinDist >= keepClearEntry->myDistance) {
+                        vSafeMin = -std::numeric_limits<double>::max();
+                        vSafeMinDist = 0;
+                    }
+                }
                 myHaveToWaitOnNextLink = true;
 #ifdef DEBUG_CHECKREWINDLINKLANES
                 if (DEBUG_COND) {
@@ -5256,6 +5274,36 @@ MSVehicle::isFrontOnLane(const MSLane* lane) const {
 }
 
 
+const MSVehicle::DriveProcessItem*
+MSVehicle::findUpstreamKeepClearEntry(const DriveItemVector& links, const DriveProcessItem& downstream) const {
+    const double requiredSpace = getVehicleType().getLengthWithGap();
+    if (!MSGlobals::gUsingInternalLanes || !downstream.myLink->isEntryLink()
+            || downstream.myLink->getLaneBefore()->getLength() >= requiredSpace
+            || myLane->getEdge().isRoundabout() || myLaneChangeModel->isOpposite()) {
+        return nullptr;
+    }
+
+    const double brakeGap = getCarFollowModel().brakeGap(getSpeed(), getCarFollowModel().getMaxDecel(), 0.);
+    const DriveProcessItem* keepClearEntry = nullptr;
+    double stopDistance = downstream.myDistance;
+    for (const DriveProcessItem* previous = &downstream; previous != links.data();) {
+        --previous;
+        const MSLink* previousLink = previous->myLink;
+        if (previousLink->isExitLink() && stopDistance - previous->myDistance >= requiredSpace) {
+            break;
+        }
+        if (previousLink->isEntryLink() && keepClear(previousLink)) {
+            if (previous->myDistance < brakeGap + POSITION_EPS) {
+                break;
+            }
+            keepClearEntry = previous;
+            stopDistance = previous->myDistance;
+        }
+    }
+    return keepClearEntry;
+}
+
+
 void
 MSVehicle::checkRewindLinkLanes(const double lengthsInFront, DriveItemVector& lfLinks) const {
     if (MSGlobals::gUsingInternalLanes && !myLane->getEdge().isRoundabout() && !myLaneChangeModel->isOpposite()) {
@@ -5387,17 +5435,26 @@ MSVehicle::checkRewindLinkLanes(const double lengthsInFront, DriveItemVector& lf
             DriveProcessItem& item = lfLinks[i - 1];
             DriveProcessItem& nextItem = lfLinks[i];
             const bool canLeaveJunction = item.myLink->getViaLane() == nullptr || nextItem.myLink == nullptr || nextItem.mySetRequest;
-            const bool opened = (item.myLink != nullptr
-                                 && (canLeaveJunction || (
-                                         // indirect bicycle turn
-                                         nextItem.myLink != nullptr && nextItem.myLink->isInternalJunctionLink() && nextItem.myLink->haveRed()))
-                                 && (
-                                     item.myLink->havePriority()
-                                     || i == 1 // the upcoming link (item 0) is checked in executeMove anyway. No need to use outdata approachData here
-                                     || (myInfluencer != nullptr && !myInfluencer->getRespectJunctionPriority())
-                                     || item.myLink->opened(item.myArrivalTime, item.myArrivalSpeed,
-                                             item.getLeaveSpeed(), getVehicleType().getLength(),
-                                             getImpatience(), getCarFollowModel().getMaxDecel(), getWaitingTime(), getLateralPositionOnLane(), nullptr, false, this)));
+            bool opened = (item.myLink != nullptr
+                           && (canLeaveJunction || (
+                                   // indirect bicycle turn
+                                   nextItem.myLink != nullptr && nextItem.myLink->isInternalJunctionLink() && nextItem.myLink->haveRed()))
+                           && (
+                               item.myLink->havePriority()
+                               || i == 1 // the upcoming link (item 0) is checked in executeMove anyway. No need to use outdata approachData here
+                               || (myInfluencer != nullptr && !myInfluencer->getRespectJunctionPriority())
+                               || item.myLink->opened(item.myArrivalTime, item.myArrivalSpeed,
+                                       item.getLeaveSpeed(), getVehicleType().getLength(),
+                                       getImpatience(), getCarFollowModel().getMaxDecel(), getWaitingTime(), getLateralPositionOnLane(), nullptr, false, this)));
+            if (opened && item.myLink->getState() == LINKSTATE_MINOR
+                    && !(myInfluencer != nullptr && !myInfluencer->getRespectJunctionPriority())) {
+                const DriveProcessItem* keepClearEntry = findUpstreamKeepClearEntry(lfLinks, item);
+                if (keepClearEntry != nullptr && keepClearEntry->myArrivalTime < item.myArrivalTime) {
+                    opened = item.myLink->opened(keepClearEntry->myArrivalTime, item.myArrivalSpeed, item.getLeaveSpeed(),
+                                                 getVehicleType().getLength(), getImpatience(), getCarFollowModel().getMaxDecel(),
+                                                 getWaitingTimeFor(item.myLink), getLateralPositionOnLane(), nullptr, false, this);
+                }
+            }
             bool allowsContinuation = (item.myLink == nullptr || item.myLink->isCont() || opened) && !item.hadStoppedVehicle;
 #ifdef DEBUG_CHECKREWINDLINKLANES
             if (DEBUG_COND) std::cout
