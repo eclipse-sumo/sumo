@@ -37,6 +37,7 @@
 #include "MSDriveWay.h"
 #include <microsim/MSEventControl.h>
 #include <microsim/MSNet.h>
+#include <microsim/MSGlobals.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/ToString.h>
 #include <utils/common/MsgHandler.h>
@@ -245,6 +246,10 @@ MSTLLogicControl::TLSLogicVariants::switchTo(MSTLLogicControl& tlc, const std::s
     myCurrentProgram->wakeUp(tlc);
     myCurrentProgram->activateProgram();
     myCurrentProgram->setTrafficLightSignals(MSNet::getInstance()->getCurrentTimeStep());
+    // The online program uses a synthetic phase duration for immediate signal states.
+    if (MSGlobals::gUseMesoSim && tlc.myNetWasLoaded && next != previous && programID != TRACI_PROGRAM) {
+        myCurrentProgram->initMesoTLSPenalties();
+    }
     if (state != myCurrentProgram->getCurrentPhaseDef().getState()) {
         myCurrentProgram->resetLastSwitch(SIMSTEP);
     };

@@ -533,10 +533,8 @@ public:
     /// @brief called when permissions change due to Rerouter or TraCI
     void updatePermissions();
 
-    /// @brief whether the traffic light should use normal junction control despite penalty options
-    void overrideTLSPenalty() {
-        myTLSPenalty = false;
-    }
+    /// @brief Update penalty use based on the edge type and the active signal program.
+    void updateTLSPenalty(const MesoEdgeType& edgeType, bool overridePenalty = false);
 
     void setStartOffset(double offset) {
         myStartOffset = offset;
