@@ -233,3 +233,6 @@ pt_looped_need_transfer2
 # Copy of basic
 max-traveltime
 errors
+
+# Report the distance travelled between walking positions
+walk_travel_distance
