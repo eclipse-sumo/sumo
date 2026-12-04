@@ -628,6 +628,8 @@ The following data is imported:
 - Public transport stops
 - Public transport lines that service these stops
 
+By default, **--ptstop-output** uses the original stop IDs. Set **--ptstop-output.id-source** to `name` to use stop names or to a stop parameter key such as `railway:ref`, `ref:IFOPT` or `uic_ref`. The exporter uses underscores to replace spaces and other characters that stop IDs cannot contain. Stops without a usable value for the selected source keep their original IDs. The exporter adds numeric suffixes to keep IDs unique. Set **--ptstop-output.id-index** to add a zero-based suffix to every ID derived from the selected source. If you export lines with **--ptline-output**, their stop references use the same IDs.
+
 Public transport schedules which are needed to make use of the above data
 are generated with a user-defined service period based on a simulation
 of the lines.

@@ -23,6 +23,7 @@
 #include <config.h>
 
 #include <algorithm>
+#include <set>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/ToString.h>
 #include <utils/common/StringUtils.h>
@@ -69,11 +70,13 @@ NWWriter_XML::writeNetwork(const OptionsCont& oc, const std::string& prefix, NBN
     if (oc.isSet("street-sign-output") && (oc.getString("street-sign-output").size() > 0)) {
         writeStreetSigns(oc, nb.getEdgeCont());
     }
+    std::map<std::string, std::string> stopIDs;
     if (oc.exists("ptstop-output") && oc.isSet("ptstop-output") && (oc.getString("ptstop-output").size() > 0)) {
-        writePTStops(oc, nb.getPTStopCont());
+        stopIDs = getPTStopOutputIDs(oc, nb.getPTStopCont());
+        writePTStops(oc, nb.getPTStopCont(), stopIDs);
     }
     if (oc.exists("ptline-output") && oc.isSet("ptline-output") && (oc.getString("ptline-output").size() > 0)) {
-        writePTLines(oc, nb.getPTLineCont());
+        writePTLines(oc, nb.getPTLineCont(), stopIDs);
     }
     if (oc.exists("parking-output") && oc.isSet("parking-output") && (oc.getString("parking-output").size() > 0)) {
         writeParkingAreas(oc, nb.getParkingCont(), nb.getEdgeCont());
@@ -413,22 +416,68 @@ NWWriter_XML::writeStreetSigns(const OptionsCont& oc, NBEdgeCont& ec) {
 }
 
 
+std::map<std::string, std::string>
+NWWriter_XML::getPTStopOutputIDs(const OptionsCont& oc, const NBPTStopCont& sc) {
+    const std::string& source = oc.getString("ptstop-output.id-source");
+    std::map<std::string, std::string> stopIDs;
+    if (source.empty()) {
+        return stopIDs;
+    }
+    const bool alwaysIndex = oc.getBool("ptstop-output.id-index");
+    std::set<std::string> usedIDs;
+    for (const auto& item : sc.getStops()) {
+        usedIDs.insert(item.first);
+    }
+    std::map<std::string, int> nextIndex;
+    for (const auto& item : sc.getStops()) {
+        const NBPTStop& stop = *item.second;
+        const std::string value = source == "name" ? stop.getName() : stop.getParameter(source);
+        std::string base;
+        bool separator = false;
+        for (char c : value) {
+            if (StringUtils::isValidAdditionalID(std::string(1, c))) {
+                if (separator) {
+                    base += '_';
+                    separator = false;
+                }
+                base += c;
+            } else {
+                separator = !base.empty();
+            }
+        }
+        if (base.empty()) {
+            continue;
+        }
+        std::string id = base;
+        if (alwaysIndex || (base != item.first && usedIDs.count(base) != 0)) {
+            int& index = nextIndex[base];
+            do {
+                id = base + "_" + toString(index++);
+            } while (id != item.first && usedIDs.count(id) != 0);
+        }
+        usedIDs.insert(id);
+        stopIDs.emplace(item.first, id);
+    }
+    return stopIDs;
+}
+
+
 void
-NWWriter_XML::writePTStops(const OptionsCont& oc, NBPTStopCont& sc) {
+NWWriter_XML::writePTStops(const OptionsCont& oc, const NBPTStopCont& sc, const std::map<std::string, std::string>& stopIDs) {
     OutputDevice& device = OutputDevice::getDevice(oc.getString("ptstop-output"));
     device.writeXMLHeader("additional", "additional_file.xsd");
     for (const auto& stopIt : sc.getStops()) {
-        stopIt.second->write(device);
+        stopIt.second->write(device, stopIDs);
     }
     device.close();
 }
 
 
-void NWWriter_XML::writePTLines(const OptionsCont& oc, NBPTLineCont& lc) {
+void NWWriter_XML::writePTLines(const OptionsCont& oc, NBPTLineCont& lc, const std::map<std::string, std::string>& stopIDs) {
     OutputDevice& device = OutputDevice::getDevice(oc.getString("ptline-output"));
     device.writeXMLHeader("ptLines", "ptlines_file.xsd");
     for (const auto& item : lc.getLines()) {
-        item.second->write(device);
+        item.second->write(device, stopIDs);
     }
     device.close();
 }
