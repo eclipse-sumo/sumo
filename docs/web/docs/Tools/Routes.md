@@ -120,6 +120,8 @@ python tools/route/cutRoutes.py reduced.net.xml orig.rou.xml
   --routes-output output.rou.xml --orig-net orig.net.xml
 ```
 
+When cutting vehicle route output, the tool uses the final route in a rerouting history. For vehicle route output written in DUA style, it uses the route identified by the recorded last index. Recorded edge exit times determine when a vehicle enters the reduced network.
+
 Filtering stopping places is also supported by setting the options **--additional-input** and **--stops-output**.
 
 # cutTrips.py
