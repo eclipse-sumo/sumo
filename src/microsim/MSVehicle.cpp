@@ -5940,7 +5940,7 @@ MSVehicle::leaveLane(const MSMoveReminder::Notification reason, const MSLane* ap
     }
     if (reason != MSMoveReminder::NOTIFICATION_PARKING && resumeFromStopping()) {
         myStopDist = std::numeric_limits<double>::max();
-        if (myPastStops.back().speed <= 0) {
+        if (getPastStops().back().speed <= 0) {
             WRITE_WARNINGF(TL("Vehicle '%' aborts stop."), getID());
         }
     }
@@ -7536,8 +7536,7 @@ MSVehicle::resumeFromStopping() {
             myState.myPosLat = 0;
         }
         const bool wasWaypoint = stop.getSpeed() > 0;
-        myPastStops.push_back(stop.pars);
-        myPastStops.back().routeIndex = (int)(stop.edge - myRoute->begin());
+        recordPastStop(stop);
         myStops.pop_front();
         myStopDist = std::numeric_limits<double>::max();
         // do not count the stopping time towards gridlock time.
@@ -7867,7 +7866,7 @@ MSVehicle::saveState(OutputDevice& out) {
     internals.push_back(toString(myLastActionTime));
     internals.push_back(toString(isStopped()));
     internals.push_back(toString(isStopped() ? myStops.front().duration : 0));
-    internals.push_back(toString(myPastStops.size()));
+    internals.push_back(toString(getPastStops().size()));
     internals.push_back(toString(myJunctionEntryTime));
     internals.push_back(toString(myJunctionConflictEntryTime));
     internals.push_back(toString(myJunctionEntryTimeNeverYield));
@@ -7882,7 +7881,7 @@ MSVehicle::saveState(OutputDevice& out) {
     }
     myLaneChangeModel->saveState(out);
     // save past stops
-    for (SUMOVehicleParameter::Stop stop : myPastStops) {
+    for (SUMOVehicleParameter::Stop stop : getPastStops()) {
         stop.write(out, false);
         // do not write started and ended twice
         if ((stop.parametersSet & STOP_STARTED_SET) == 0) {
@@ -7958,8 +7957,7 @@ MSVehicle::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
             for (const auto& rem : myMoveReminders) {
                 rem.first->notifyStopEnded();
             }
-            myPastStops.push_back(myStops.front().pars);
-            myPastStops.back().routeIndex = (int)(myStops.front().edge - myRoute->begin());
+            recordPastStop(myStops.front());
             myStops.pop_front();
             pastStops--;
         }

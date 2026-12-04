@@ -75,6 +75,7 @@
 // ===========================================================================
 // static members
 // ===========================================================================
+const StopParVector MSBaseVehicle::myEmptyPastStops;
 const SUMOTime MSBaseVehicle::NOT_YET_DEPARTED = SUMOTime_MAX;
 std::vector<MSTransportable*> MSBaseVehicle::myEmptyTransportableVector;
 #ifdef _DEBUG
@@ -695,12 +696,14 @@ MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, b
     }
 #endif
     // remove past stops which are not on the route anymore
-    for (StopParVector::iterator it = myPastStops.begin(); it != myPastStops.end();) {
-        const MSEdge* stopEdge = (it->edge.empty()) ? &MSLane::dictionary(it->lane)->getEdge() : MSEdge::dictionary(it->edge);
-        if (std::find(myRoute->begin(), myRoute->end(), stopEdge) == myRoute->end()) {
-            it = myPastStops.erase(it);
-        } else {
-            ++it;
+    if (myPastStops) {
+        for (StopParVector::iterator it = myPastStops->begin(); it != myPastStops->end();) {
+            const MSEdge* stopEdge = (it->edge.empty()) ? &MSLane::dictionary(it->lane)->getEdge() : MSEdge::dictionary(it->edge);
+            if (std::find(myRoute->begin(), myRoute->end(), stopEdge) == myRoute->end()) {
+                it = myPastStops->erase(it);
+            } else {
+                ++it;
+            }
         }
     }
     // if we did not drive yet it may be best to simply reassign the stops from scratch
@@ -732,7 +735,7 @@ MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, b
                     // loop requested at duplicate pos
                     || (endPos == lastPos && iter->pars.index == STOP_INDEX_REPEAT)
                     // index encodes a skip
-                    || (iter->pars.index > (int)myPastStops.size() + stopIndex
+                    || (iter->pars.index > (int)getPastStops().size() + stopIndex
                         // and we are not already past the skipped edge
                         && lastToSkip < (int)iter->skips.size()
                         && searchStart - myRoute->begin() <= iter->skips[lastToSkip])) {
@@ -1306,7 +1309,8 @@ MSBaseVehicle::isParking() const {
 
 bool
 MSBaseVehicle::isJumping() const {
-    return myPastStops.size() > 0 && myPastStops.back().jump >= 0 && getEdge()->getID() == myPastStops.back().edge && myPastStops.back().ended == SIMSTEP;
+    return myPastStops && !myPastStops->empty() && myPastStops->back().jump >= 0
+           && getEdge()->getID() == myPastStops->back().edge && myPastStops->back().ended == SIMSTEP;
 }
 
 
@@ -1718,10 +1722,21 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
 
 
 void
+MSBaseVehicle::recordPastStop(const MSStop& stop) {
+    if (!myPastStops) {
+        myPastStops = std::make_unique<StopParVector>();
+    }
+    myPastStops->push_back(stop.pars);
+    myPastStops->back().routeIndex = (int)(stop.edge - myRoute->begin());
+}
+
+
+void
 MSBaseVehicle::setSkips(MSStop& stop, int prevActiveStops) {
     if (hasDeparted() && stop.edge > myRoute->begin()) {
         // if the route is looped we must patch the index to ensure that state
         // loading (and vehroute-output) encode the correct number of skips
+        const StopParVector& pastStops = getPastStops();
         stop.skips.clear();
         MSRouteIterator itPrev;
         double prevEndPos;
@@ -1732,9 +1747,9 @@ MSBaseVehicle::setSkips(MSStop& stop, int prevActiveStops) {
             const MSStop& prev = *prevStopIt;
             itPrev = prev.edge;
             prevEndPos = prev.pars.endPos;
-        } else if (myPastStops.size() > 0) {
-            itPrev = myRoute->begin() + myPastStops.back().routeIndex;
-            prevEndPos = myPastStops.back().endPos;
+        } else if (!pastStops.empty()) {
+            itPrev = myRoute->begin() + pastStops.back().routeIndex;
+            prevEndPos = pastStops.back().endPos;
         } else {
             itPrev = myRoute->begin() + myParameter->departEdge;
             prevEndPos = myDepartPos;
@@ -1753,13 +1768,13 @@ MSBaseVehicle::setSkips(MSStop& stop, int prevActiveStops) {
         int newIndex = STOP_INDEX_END;
         if (!stop.skips.empty()) {
             //if (getID() == "77_0_0") {
-            //    std::cout << SIMTIME << " veh=" << getID() << " past=" << myPastStops.size() << " prevActive=" << prevActiveStops
+            //    std::cout << SIMTIME << " veh=" << getID() << " past=" << pastStops.size() << " prevActive=" << prevActiveStops
             //        << " edge=" << (*stop.edge)->getID() << " routeIndex=" << (stop.edge - myRoute->begin())
             //        << " prevEdge=" << (*itPrevOrig)->getID()
             //        << " prevIndex=" << (itPrevOrig - myRoute->begin())
             //        << " skips=" << foundSkips << "\n";
             //}
-            newIndex = (int)myPastStops.size() + prevActiveStops + (int)stop.skips.size();
+            newIndex = (int)pastStops.size() + prevActiveStops + (int)stop.skips.size();
         }
         const_cast<SUMOVehicleParameter::Stop&>(stop.pars).index = newIndex;
     }
