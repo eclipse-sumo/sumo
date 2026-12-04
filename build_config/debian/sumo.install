@@ -21,3 +21,5 @@ usr/bin/marouter
 usr/bin/netedit
 usr/lib/*/*libsumo*
 usr/lib/*/*libtraci*
+tools/libsumo usr/share/sumo/tools
+tools/libtraci usr/share/sumo/tools
