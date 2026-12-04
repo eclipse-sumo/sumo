@@ -61,3 +61,6 @@ depart_closed_sidewalk
 
 # see #11206
 disconnectedPersonTrip
+
+# Create a person at a stopping place and board from it
+add_at_stop
