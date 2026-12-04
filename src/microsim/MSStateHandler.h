@@ -100,6 +100,9 @@ private:
     /// @brief offset
     const SUMOTime myOffset;
 
+    /// @brief Whether the snapshot may replace the active random number generator states
+    const bool myLoadRNG;
+
     /// @brief time
     SUMOTime myTime;
 
