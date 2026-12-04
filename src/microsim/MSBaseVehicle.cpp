@@ -2871,6 +2871,13 @@ MSBaseVehicle::getPrefixedParameter(const std::string& key, std::string& error) 
             return "";
         }
         return hasDevice(tok.get(1)) ? "true" : "false";
+    } else if (microVeh == nullptr && (key == "meso.entryTime" || key == "meso.blockTime")) {
+        const MEVehicle* mesoVeh = static_cast<const MEVehicle*>(this);
+        const SUMOTime time = key == "meso.entryTime" ? mesoVeh->getLastEntryTime() : mesoVeh->getBlockTime();
+        if (!mesoVeh->isOnRoad() || time == SUMOTime_MIN || time == SUMOTime_MAX) {
+            return "-1";
+        }
+        return toString(STEPS2TIME(time), 3);
         // parking related parameters start here
     } else if (key == "parking.rerouteCount") {
         return toString(getNumberParkingReroutes());

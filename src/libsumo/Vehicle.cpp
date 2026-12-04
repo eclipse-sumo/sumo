@@ -2635,6 +2635,8 @@ Vehicle::setParameter(const std::string& vehID, const std::string& key, const st
         } catch (InvalidArgument& e) {
             throw TraCIException("Cannot create vehicle device (" + std::string(e.what()) + ").");
         }
+    } else if (microVeh == nullptr && (key == "meso.entryTime" || key == "meso.blockTime")) {
+        throw TraCIException("Vehicle parameter '" + key + "' is read-only.");
     } else {
         ((SUMOVehicleParameter&)veh->getParameter()).setParameter(key, value);
     }
