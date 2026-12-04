@@ -1,0 +1,3 @@
+<edges>
+    <edge id="authored" from="A" to="B" type="cycleway.lane|highway.residential"/>
+</edges>

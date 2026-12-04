@@ -87,16 +87,21 @@ private:
     static void writeNodes(const OptionsCont& oc, const std::string& prefix, NBNodeCont& nc);
 
     /** @brief Writes the types file
-     * @param[in] oc The options to use
-     * @param[in] nc The type-container from which to read data
+     * @param[in] prefix The file name prefix
+     * @param[in] ec The edges that determine which types to write
+     * @param[in] tc The edge types to write
+     * @return Whether a used edge type can add a sidewalk or bicycle lane
      */
-    static void writeTypes(const std::string& prefix, NBEdgeCont& ec, NBTypeCont& tc);
+    static bool writeTypes(const std::string& prefix, const NBEdgeCont& ec, const NBTypeCont& tc);
 
     /** @brief Writes the edges and connections files
      * @param[in] oc The options to use
-     * @param[in] nb The network build from which to read data
+     * @param[in] prefix The file name prefix
+     * @param[in] nc The nodes of the network
+     * @param[in] ec The edges and connections to write
+     * @param[in] haveTypeLanes Whether a used edge type can add a sidewalk or bicycle lane
      */
-    static void writeEdgesAndConnections(const OptionsCont& oc, const std::string& prefix, NBNodeCont& nc, NBEdgeCont& ec);
+    static void writeEdgesAndConnections(const OptionsCont& oc, const std::string& prefix, NBNodeCont& nc, NBEdgeCont& ec, bool haveTypeLanes);
 
 
     /** @brief Writes the traffic lights file

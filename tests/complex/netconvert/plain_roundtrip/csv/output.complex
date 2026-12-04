@@ -5,9 +5,9 @@ Success.
 +<?xml version="1.0" encoding="UTF-8"?>
 +<connections version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
 @@ -1 +1,2 @@
--<edges version="1.20">
+-<edges version="1.20" inferTypeLanes="false">
 +<?xml version="1.0" encoding="UTF-8"?>
-+<edges version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
++<edges version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd" inferTypeLanes="false">
 @@ -1 +1,2 @@
 -<nodes version="1.20">
 +<?xml version="1.0" encoding="UTF-8"?>

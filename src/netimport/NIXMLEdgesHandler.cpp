@@ -81,10 +81,13 @@ void
 NIXMLEdgesHandler::myStartElement(int element,
                                   const SUMOSAXAttributes& attrs) {
     switch (element) {
-        case SUMO_TAG_VIEWSETTINGS_EDGES:
+        case SUMO_TAG_VIEWSETTINGS_EDGES: {
+            bool ok = true;
+            myInferTypeLanes = attrs.getOpt<bool>(SUMO_ATTR_INFERTYPELANES, nullptr, ok, true);
             // infer location for legacy networks that don't have location information
             myLocation = GeoConvHelper::getLoadedPlain(getFileName());
             break;
+        }
         case SUMO_TAG_LOCATION:
             delete myLocation;
             myLocation = NIImporter_SUMO::loadLocation(attrs, false);
@@ -209,8 +212,8 @@ NIXMLEdgesHandler::addEdge(const SUMOSAXAttributes& attrs) {
         if (myLanesSpread == LaneSpreadFunction::SPREAD_UNKNOWN) {
             myLanesSpread = SUMOXMLDefinitions::LaneSpreadFunctions.get(myOptions.getString("default.spreadtype"));
         }
-        mySidewalkWidth = myTypeCont.getEdgeTypeSidewalkWidth(myCurrentType);
-        myBikeLaneWidth = myTypeCont.getEdgeTypeBikeLaneWidth(myCurrentType);
+        mySidewalkWidth = myInferTypeLanes ? myTypeCont.getEdgeTypeSidewalkWidth(myCurrentType) : NBEdge::UNSPECIFIED_WIDTH;
+        myBikeLaneWidth = myInferTypeLanes ? myTypeCont.getEdgeTypeBikeLaneWidth(myCurrentType) : NBEdge::UNSPECIFIED_WIDTH;
     }
     myShape = PositionVector();
     myLength = NBEdge::UNSPECIFIED_LOADED_LENGTH;

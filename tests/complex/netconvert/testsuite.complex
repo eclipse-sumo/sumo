@@ -21,3 +21,6 @@ opendrive_roundtrip
 osm_sidewalk_access
 
 plain_roundtrip
+
+# preserve dedicated lane indices and connections across a plain XML round trip
+plain_exclusive_lanes
