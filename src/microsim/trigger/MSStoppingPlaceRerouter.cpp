@@ -19,6 +19,7 @@
 // to the best StoppingPlace according to the evaluation components and
 // associated weights.
 /****************************************************************************/
+#include <utility>
 #include <utils/vehicle/SUMOVehicle.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSGlobals.h>
@@ -169,7 +170,7 @@ MSStoppingPlaceRerouter::rerouteStoppingPlace(MSStoppingPlace* destStoppingPlace
                     WRITE_WARNINGF(TL("Stopping place '%' along the way cannot be used by vehicle '%' for unknown reason"), onTheWay->getID(), veh.getID());
                     return nullptr;
                 }
-                newRoute = newRoutes[onTheWay];
+                newRoute = std::move(newRoutes[onTheWay]);
             }
             return onTheWay;
         }
@@ -351,7 +352,7 @@ MSStoppingPlaceRerouter::rerouteStoppingPlace(MSStoppingPlace* destStoppingPlace
             if (nearStoppingPlace == nullptr || stoppingPlaceCost < minStoppingPlaceCost) {
                 minStoppingPlaceCost = stoppingPlaceCost;
                 nearStoppingPlace = it->first;
-                newRoute = newRoutes[nearStoppingPlace];
+                newRoute = std::move(newRoutes[nearStoppingPlace]);
             }
 #ifdef DEBUG_STOPPINGPLACE
             if (DEBUGCOND) {
@@ -509,7 +510,7 @@ MSStoppingPlaceRerouter::evaluateDestination(SUMOVehicle& veh, double brakeGap, 
             if (!myCheckValidity || validComponentValues(stoppingPlaceValues)) {
                 updateMaxValues(stoppingPlaceValues, maxValues);
                 stoppingPlaces[alternative] = stoppingPlaceValues;
-                newRoutes[alternative] = newEdges;
+                newRoutes[alternative] = std::move(newEdges);
                 return true;
             } else {
                 return false;
