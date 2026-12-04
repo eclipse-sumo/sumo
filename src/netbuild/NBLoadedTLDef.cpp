@@ -22,6 +22,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <map>
 #include <vector>
 #include <set>
 #include <cassert>
@@ -246,9 +247,11 @@ NBLoadedTLDef::NBLoadedTLDef(const NBEdgeCont& ec, const std::string& id,
 }
 
 
-NBLoadedTLDef::NBLoadedTLDef(const NBEdgeCont& ec, const std::string& id, NBNode* junction, SUMOTime offset, TrafficLightType type) :
+NBLoadedTLDef::NBLoadedTLDef(const NBEdgeCont& ec, const std::string& id, NBNode* junction, SUMOTime offset, TrafficLightType type,
+                             bool combineSignalGroups) :
     NBTrafficLightDefinition(id, junction, DefaultProgramID, offset, type),
-    myEdgeCont(&ec) {
+    myEdgeCont(&ec),
+    myCombineSignalGroups(combineSignalGroups) {
 }
 
 
@@ -271,6 +274,8 @@ NBLoadedTLDef::myCompute(int brakingTimeSeconds) {
     // compute the switching times and count the signals
     std::set<SUMOTime> switchTimes;
     int numSignals = 0;
+    std::map<NBConnection, int> firstSignalByConnection;
+    std::vector<int> firstSignalIndices;
     for (const auto& i : mySignalGroups) {
         NBLoadedTLDef::SignalGroup* const group = i.second;
         // needed later
@@ -283,6 +288,15 @@ NBLoadedTLDef::myCompute(int brakingTimeSeconds) {
         const std::vector<SUMOTime> gtimes = group->getTimes(myCycleDuration);
         switchTimes.insert(gtimes.begin(), gtimes.end());
         numSignals += group->getLinkNo();
+        if (myCombineSignalGroups) {
+            for (int link = 0; link < group->getLinkNo(); ++link) {
+                NBConnection connection = group->getConnection(link);
+                if (connection.check(*myEdgeCont)) {
+                    const auto first = firstSignalByConnection.emplace(connection, (int)firstSignalIndices.size());
+                    firstSignalIndices.push_back(first.first->second);
+                }
+            }
+        }
     }
 
     // build the phases
@@ -290,11 +304,11 @@ NBLoadedTLDef::myCompute(int brakingTimeSeconds) {
     SUMOTime prev = -1;
     for (const SUMOTime l : switchTimes) {
         if (prev != -1) {
-            logic->addStep(l - prev, buildPhaseState(prev));
+            logic->addStep(l - prev, buildPhaseState(prev, firstSignalIndices));
         }
         prev = l;
     }
-    logic->addStep(myCycleDuration + (*switchTimes.begin()) - prev, buildPhaseState(prev));
+    logic->addStep(myCycleDuration + (*switchTimes.begin()) - prev, buildPhaseState(prev, firstSignalIndices));
     // check whether any warnings were printed
     if (MsgHandler::getWarningInstance()->wasInformed()) {
         WRITE_WARNINGF(TL("During computation of traffic light '%'."), getID());
@@ -348,7 +362,7 @@ NBLoadedTLDef::setTLControllingInformation() const {
 
 
 std::string
-NBLoadedTLDef::buildPhaseState(const SUMOTime time) const {
+NBLoadedTLDef::buildPhaseState(const SUMOTime time, const std::vector<int>& firstSignalIndices) const {
     int pos = 0;
     std::string state;
     // set the green and yellow information first;
@@ -371,7 +385,14 @@ NBLoadedTLDef::buildPhaseState(const SUMOTime time) const {
             NBConnection assConn(conn);
             // assert that the connection really exists
             if (assConn.check(*myEdgeCont)) {
-                state = state + c;
+                if (!firstSignalIndices.empty() && firstSignalIndices[pos] != pos) {
+                    // The physical link uses its first index even when several groups release it.
+                    char& combined = state[firstSignalIndices[pos]];
+                    if (c == 'g' || (c == 'y' && combined == 'r')) {
+                        combined = c;
+                    }
+                }
+                state += c;
                 ++pos;
             }
         }
