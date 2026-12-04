@@ -168,6 +168,17 @@ Generated solution
 - Open the solution *D:\\projects\\sumo\\cmake-build\\SUMO.sln*
   - Or build from the command line using `cmake --build . --config Release`
 
+### Stack traces in optimized builds
+
+Use the `RelWithDebInfo` configuration for an optimized build with function names and source locations in stack traces. The build needs Boost from [SUMOLibraries](#libraries). From the SUMO source directory, configure a separate build for your Visual Studio version. This example uses Visual Studio 2022.
+
+```bat
+cmake -S . -B build-symbols -G "Visual Studio 17 2022" -A x64 -DENABLE_BOOST=ON -DISOLATED_BUILD=ON
+cmake --build build-symbols --config RelWithDebInfo --target netedit
+```
+
+Check the CMake output for `enabling stacktrace support`. Use the name of the application you are debugging in place of `netedit` if needed. When you run the application, keep the executable and its matching `.pdb` file from the same build together.
+
 ## Tests
 
 If you plan to extend SUMO yourself, or just want to know whether
