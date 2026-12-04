@@ -32,6 +32,7 @@
 #include <utils/common/ScopedLocker.h>
 #endif
 #include "MSNet.h"
+#include "MSEdgeControl.h"
 #include "MSJunction.h"
 #include "MSJunctionLogic.h"
 #include "MSLink.h"
@@ -1070,17 +1071,18 @@ MSLink::opened(SUMOTime arrivalTime, double arrivalSpeed, double leaveSpeed, dou
 
 
 bool
-MSLink::blockedAtTime(SUMOTime arrivalTime, SUMOTime leaveTime, double arrivalSpeed, double leaveSpeed,
-                      bool sameTargetLane, double impatience, double decel, SUMOTime waitingTime,
-                      BlockingFoes* collectFoes, const SUMOTrafficObject* ego, bool lastWasContRed, double dist) const {
-    for (const auto& it : myApproachingVehicles) {
+MSLink::blockedByApproaches(const ApproachInfos& approaches, SUMOTime arrivalTime, SUMOTime leaveTime,
+                            double arrivalSpeed, double leaveSpeed, bool sameTargetLane, double impatience,
+                            double decel, SUMOTime waitingTime, BlockingFoes* collectFoes,
+                            const SUMOTrafficObject* ego, bool lastWasContRed) const {
+    for (const auto& it : approaches) {
 #ifdef MSLink_DEBUG_OPENED
         if (gDebugFlag1) {
             if (ego != nullptr
                     && ego->getVehicleType().getParameter().getJMParam(SUMO_ATTR_JM_IGNORE_FOE_SPEED, 0) >= it.second.speed
                     && ego->getVehicleType().getParameter().getJMParam(SUMO_ATTR_JM_IGNORE_FOE_PROB, 0) > 0) {
                 std::stringstream stream; // to reduce output interleaving from different threads
-                stream << SIMTIME << " " << myApproachingVehicles.size() << "   foe link=" << getViaLaneOrLane()->getID()
+                stream << SIMTIME << " " << approaches.size() << "   foe link=" << getViaLaneOrLane()->getID()
                        << " foeVeh=" << it.first->getID() << " (below ignore speed)"
                        << " ignoreFoeProb=" << ego->getVehicleType().getParameter().getJMParam(SUMO_ATTR_JM_IGNORE_FOE_PROB, 0)
                        << "\n";
@@ -1103,6 +1105,48 @@ MSLink::blockedAtTime(SUMOTime arrivalTime, SUMOTime leaveTime, double arrivalSp
                 collectFoes->push_back(it.first);
             }
         }
+    }
+    return false;
+}
+
+
+void
+MSLink::setLaneChangeApproach(const SUMOVehicle* vehicle, SUMOTime arrivalTime, double arrivalSpeed,
+                              double leaveSpeed, double arrivalSpeedBraking, double dist) {
+    const SUMOTime leaveTime = getLeaveTime(arrivalTime, arrivalSpeed, leaveSpeed, vehicle->getLength());
+    MSNet::getInstance()->getEdgeControl().addLaneChangeApproach(*this, *vehicle, ApproachingVehicleInformation(
+        arrivalTime, leaveTime, arrivalSpeed, leaveSpeed, true, arrivalSpeedBraking, 0, dist, vehicle->getSpeed(), 0));
+}
+
+
+bool
+MSLink::blockedByLaneChangeApproaches(SUMOTime arrivalTime, double arrivalSpeed, double leaveSpeed,
+                                      double impatience, const SUMOVehicle& ego) const {
+    const auto& approaches = MSNet::getInstance()->getEdgeControl().getLaneChangeApproaches();
+    if (approaches.empty()) {
+        return false;
+    }
+    const SUMOTime leaveTime = getLeaveTime(arrivalTime, arrivalSpeed, leaveSpeed, ego.getLength());
+    const double decel = ego.getVehicleType().getCarFollowModel().getMaxDecel();
+    for (const MSLink* foe : myFoeLinks) {
+        const auto forecast = approaches.find(foe);
+        if (forecast != approaches.end() && foe->getState() == LINKSTATE_MAJOR
+                && foe->blockedByApproaches(forecast->second, arrivalTime, leaveTime, arrivalSpeed, leaveSpeed,
+                                           myLane == foe->getLane(), impatience, decel, 0, nullptr, &ego, false)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+
+bool
+MSLink::blockedAtTime(SUMOTime arrivalTime, SUMOTime leaveTime, double arrivalSpeed, double leaveSpeed,
+                      bool sameTargetLane, double impatience, double decel, SUMOTime waitingTime,
+                      BlockingFoes* collectFoes, const SUMOTrafficObject* ego, bool lastWasContRed, double dist) const {
+    if (blockedByApproaches(myApproachingVehicles, arrivalTime, leaveTime, arrivalSpeed, leaveSpeed,
+                            sameTargetLane, impatience, decel, waitingTime, collectFoes, ego, lastWasContRed)) {
+        return true;
     }
     if (myApproachingPersons != nullptr && !haveRed()) {
         const SUMOTime lookAhead = (ego == nullptr

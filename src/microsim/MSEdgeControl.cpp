@@ -186,7 +186,16 @@ MSEdgeControl::planMovements(SUMOTime t) {
 
 
 void
+MSEdgeControl::addLaneChangeApproach(const MSLink& link, const SUMOVehicle& vehicle,
+                                    const MSLink::ApproachingVehicleInformation& approach) {
+    const std::lock_guard<std::mutex> guard(myLaneChangeApproachesMutex);
+    myLaneChangeApproaches[&link].emplace(&vehicle, approach);
+}
+
+
+void
 MSEdgeControl::setJunctionApproaches() {
+    myLaneChangeApproaches.clear();
     // each vehicle only touches its own entries in the (locked) link maps, so the order does not matter
 #ifdef THREAD_POOL
     if (MSGlobals::gNumSimThreads > 1) {
@@ -264,6 +273,7 @@ MSEdgeControl::executeMovements(SUMOTime t) {
     for (MSLane* lane : wasActive) {
         lane->updateLengthSum();
     }
+    myLaneChangeApproaches.clear();
     // arrived vehicles should not influence lane changing
     MSNet::getInstance()->getVehicleControl().removePending();
     std::vector<MSLane*>& toIntegrate = myWithVehicles2Integrate.getContainer();
