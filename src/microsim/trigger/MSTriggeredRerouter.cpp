@@ -911,9 +911,15 @@ MSTriggeredRerouter::getStoppingPlaceOccupancy(MSStoppingPlace* sp, const SUMOVe
 
 double
 MSTriggeredRerouter::getLastStepStoppingPlaceOccupancy(MSStoppingPlace* sp, const SUMOVehicle* veh) {
-    return (sp->getElement() == SUMO_TAG_PARKING_AREA
-                    ? (double)dynamic_cast<MSParkingArea*>(sp)->getLastStepOccupancyIncludingRemoteReservations(veh)
-                    : (double)sp->getStoppedVehicles().size());
+    if (sp->getElement() == SUMO_TAG_PARKING_AREA) {
+        const auto* parkingArea = dynamic_cast<MSParkingArea*>(sp);
+        if (parkingArea->isReservable() && MSGlobals::gNumSimThreads <= 1) {
+            // Include reservations made earlier in this step when decisions are serial.
+            return parkingArea->getOccupancyIncludingRemoteReservations(veh);
+        }
+        return parkingArea->getLastStepOccupancyIncludingRemoteReservations(veh);
+    }
+    return (double)sp->getStoppedVehicles().size();
 }
 
 
