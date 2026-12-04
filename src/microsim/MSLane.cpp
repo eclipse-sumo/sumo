@@ -38,6 +38,8 @@
 #include <exception>
 #include <climits>
 #include <set>
+#include <optional>
+#include <unordered_set>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/StdDefs.h>
 #include <utils/common/MsgHandler.h>
@@ -3951,6 +3953,22 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
         if (myEdge->getBidiEdge() != nullptr) {
             visited.insert(visited.end(), myEdge->getBidiEdge()->getLanes().begin(), myEdge->getBidiEdge()->getLanes().end());
         }
+        std::optional<std::unordered_set<const MSLane*>> visitedIndex;
+        const auto markVisited = [&visited, &visitedIndex](const MSLane* lane) {
+            // Small searches use a compact list. An index avoids scanning every
+            // visited lane when the search spans many junctions.
+            if (visited.size() >= 64) {
+                if (!visitedIndex) {
+                    visitedIndex.emplace(visited.begin(), visited.end());
+                }
+                return visitedIndex->insert(lane).second;
+            }
+            if (std::find(visited.begin(), visited.end(), lane) != visited.end()) {
+                return false;
+            }
+            visited.push_back(lane);
+            return true;
+        };
         std::vector<MSLane::IncomingLaneInfo> newFound;
         std::vector<MSLane::IncomingLaneInfo> toExamine = myIncomingLanes;
         while (toExamine.size() != 0) {
@@ -4069,10 +4087,10 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
                 if ((*it).length < searchDist) {
                     const std::vector<MSLane::IncomingLaneInfo>& followers = next->getIncomingLanes();
                     for (std::vector<MSLane::IncomingLaneInfo>::const_iterator j = followers.begin(); j != followers.end(); ++j) {
-                        if (std::find(visited.begin(), visited.end(), (*j).lane) == visited.end() && (((*j).viaLink->havePriority() && !(*j).viaLink->isTurnaround())
+                        if ((((*j).viaLink->havePriority() && !(*j).viaLink->isTurnaround())
                                 || mLinkMode == MinorLinkMode::FOLLOW_ALWAYS
-                                || (mLinkMode == MinorLinkMode::FOLLOW_ONCOMING && (*j).viaLink->getDirection() == LinkDirection::STRAIGHT))) {
-                            visited.push_back((*j).lane);
+                                || (mLinkMode == MinorLinkMode::FOLLOW_ONCOMING && (*j).viaLink->getDirection() == LinkDirection::STRAIGHT))
+                                && markVisited((*j).lane)) {
                             MSLane::IncomingLaneInfo ili;
                             ili.lane = (*j).lane;
                             ili.length = (*j).length + (*it).length;
