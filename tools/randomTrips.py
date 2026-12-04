@@ -20,6 +20,7 @@
 
 from __future__ import print_function
 from __future__ import absolute_import
+
 import os
 import sys
 import random
@@ -1158,7 +1159,8 @@ def createTrips(options, trip_generator, rerunFactor=None, skipValidation=False)
         args += ['--routing-threads', str(options.threads)]
     if options.verbose:
         args += ['-v', '--aggregate-warnings', '5']
-    if options.errorlog:
+    # Keep the first validation pass's diagnostics when retrying with rejected pairs removed.
+    if options.errorlog and rerunFactor is None and not skipValidation:
         args += ['--error-log', options.errorlog]
 
     duargs = [DUAROUTER, '--alternatives-output', 'NUL'] + args
@@ -1188,6 +1190,7 @@ def createTrips(options, trip_generator, rerunFactor=None, skipValidation=False)
                                      option[0], router))
 
     redirect = None if options.verbose else subprocess.DEVNULL
+    warningLimit = '5' if options.errorlog else '0'
     useRoutefileForValidation = bool(options.routefile and not options.marouter
                                      and options.validate and not skipValidation and rerunFactor is None)
 
@@ -1195,8 +1198,8 @@ def createTrips(options, trip_generator, rerunFactor=None, skipValidation=False)
         args2 = (maargs if options.marouter else duargs)[:]
         args2 += ['-o', options.routefile]
         if useRoutefileForValidation:
-            if not options.verbose:
-                args2 += ['--aggregate-warnings', '0']
+            if '--aggregate-warnings' not in args2:
+                args2 += ['--aggregate-warnings', warningLimit]
         else:
             args2 += ['--no-warnings']
         if options.verbose:
@@ -1205,8 +1208,6 @@ def createTrips(options, trip_generator, rerunFactor=None, skipValidation=False)
         subprocess.call(args2, stdout=redirect)
         sys.stdout.flush()
         sumolib.xml.insertOptionsHeader(options.routefile, options)
-    elif skipValidation and options.errorlog:
-        open(options.errorlog, 'w').close()
 
     if options.validate and not skipValidation:
         tmpTrips = options.tripfile + ".tmp"
@@ -1221,10 +1222,10 @@ def createTrips(options, trip_generator, rerunFactor=None, skipValidation=False)
             if options.verbose:
                 print("calling", " ".join(args2))
                 sys.stdout.flush()
-            elif rerunFactor is None:
-                args2 += ['--aggregate-warnings', '0']
-            else:
+            elif rerunFactor is not None:
                 args2 += ['--no-warnings']
+            elif '--aggregate-warnings' not in args2:
+                args2 += ['--aggregate-warnings', warningLimit]
             subprocess.call(args2, stdout=redirect)
             sys.stdout.flush()
             validLabels = set([t.id for t in sumolib.xml.parse_fast(tmpTrips, getElement(options), ['id'])])
