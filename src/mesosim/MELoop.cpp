@@ -29,6 +29,7 @@
 #include <microsim/MSEdgeControl.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/MSLane.h>
+#include <microsim/MSLink.h>
 #include <microsim/MSVehicle.h>
 #include <microsim/MSVehicleControl.h>
 #include <utils/options/OptionsCont.h>
@@ -374,9 +375,18 @@ MELoop::nextSegment(MESegment* s, MEVehicle* v) {
         return nullptr;
     }
     if (MSGlobals::gUsingInternalLanes && s != nullptr && s->getEdge().isNormal()) {
-        const MSEdge* internal = s->getEdge().getInternalFollowingEdge(nextEdge, v->getVClass());
-        if (internal) {
-            nextEdge = internal;
+        const MSEdge& edge = s->getEdge();
+        const MSLink* const link = mySingleConnectorLinks[edge.getNumericalID()];
+        if (link != nullptr) {
+            const MSLane* const via = link->getViaLane();
+            if (&link->getLane()->getEdge() == nextEdge && via->allowsVehicleClass(v->getVClass())) {
+                nextEdge = &via->getEdge();
+            }
+        } else {
+            const MSEdge* const internal = edge.getInternalFollowingEdge(nextEdge, v->getVClass());
+            if (internal != nullptr) {
+                nextEdge = internal;
+            }
         }
     }
     return myEdges2FirstSegments[nextEdge->getNumericalID()];
@@ -425,6 +435,15 @@ MELoop::buildSegmentsFor(const MSEdge& e, const OptionsCont& oc) {
         myEdges2FirstSegments.push_back(0);
     }
     myEdges2FirstSegments[e.getNumericalID()] = newSegment;
+    if (MSGlobals::gUsingInternalLanes) {
+        mySingleConnectorLinks.resize(myEdges2FirstSegments.size(), nullptr);
+        if (e.isNormal() && e.getLanes().size() == 1) {
+            const auto& links = e.getLanes().front()->getLinkCont();
+            if (links.size() == 1 && links.front()->getViaLane() != nullptr) {
+                mySingleConnectorLinks[e.getNumericalID()] = links.front();
+            }
+        }
+    }
     for (MSLane* lane : e.getLanes()) {
         lane->updateMesoGUISegments();
     }
