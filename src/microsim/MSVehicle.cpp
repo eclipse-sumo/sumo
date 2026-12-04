@@ -6310,16 +6310,34 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
     for (std::vector<std::vector<LaneQ> >::reverse_iterator i = myBestLanes.rbegin() + 1; i != myBestLanes.rend(); ++i) {
         std::vector<LaneQ>& nextLanes = (*(i - 1));
         std::vector<LaneQ>& clanes = (*i);
-        MSEdge* const cE = &clanes[0].lane->getEdge();
         int index = 0;
         double bestConnectedLength = -1;
         double bestLength = -1;
         for (const LaneQ& j : nextLanes) {
-            if (j.lane->isApproachedFrom(cE) && bestConnectedLength < j.length) {
-                bestConnectedLength = j.length;
+            bestLength = std::max(bestLength, j.length);
+        }
+        // Read each outgoing link once to find the reachable next lanes.
+        const MSEdge& nextEdge = nextLanes.front().lane->getEdge();
+        for (const LaneQ& q : clanes) {
+            for (const MSLink* link : q.lane->getLinkCont()) {
+                const MSLane* target = link->getLane();
+                if (&target->getEdge() == &nextEdge) {
+                    const auto targetIndex = static_cast<std::size_t>(target->getIndex());
+                    if (targetIndex < nextLanes.size() && nextLanes[targetIndex].lane == target) {
+                        bestConnectedLength = std::max(bestConnectedLength, nextLanes[targetIndex].length);
+                    } else {
+                        // Manually edited networks can specify lane indices out of order.
+                        const auto next = std::find_if(nextLanes.begin(), nextLanes.end(), [target](const LaneQ& lane) {
+                            return lane.lane == target;
+                        });
+                        if (next != nextLanes.end()) {
+                            bestConnectedLength = std::max(bestConnectedLength, next->length);
+                        }
+                    }
+                }
             }
-            if (bestLength < j.length) {
-                bestLength = j.length;
+            if (bestConnectedLength == bestLength) {
+                break;
             }
         }
         // compute index of the best lane (highest length and least offset from the best next lane)
@@ -6460,7 +6478,7 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
 
 #ifdef DEBUG_BESTLANES
         if (DEBUG_COND) {
-            std::cout << "   edge=" << cE->getID() << " (bestIndex=" << bestThisIndex << " bestMaxIndex=" << bestThisMaxIndex << "):\n";
+            std::cout << "   edge=" << clanes.front().lane->getEdge().getID() << " (bestIndex=" << bestThisIndex << " bestMaxIndex=" << bestThisMaxIndex << "):\n";
             std::vector<LaneQ>& laneQs = clanes;
             for (std::vector<LaneQ>::iterator j = laneQs.begin(); j != laneQs.end(); ++j) {
                 std::cout << "     lane=" << (*j).lane->getID() << " length=" << (*j).length << " bestOffset=" << (*j).bestLaneOffset << " allowCont=" << (*j).allowsContinuation << "\n";

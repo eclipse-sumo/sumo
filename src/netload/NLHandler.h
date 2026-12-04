@@ -384,6 +384,9 @@ protected:
     /// @brief the link element for the connection currently being parsed
     MSLink* myCurrentLink = nullptr;
 
+    /// @brief The next logical connection's position in the load order.
+    unsigned int myLinkRegistrationIndex = 0;
+
     /// @brief temporary data for building the junction graph after network parsing is finished
     typedef std::map<std::string, std::pair<std::string, std::string> > JunctionGraph;
     JunctionGraph myJunctionGraph;

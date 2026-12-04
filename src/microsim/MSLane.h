@@ -986,9 +986,12 @@ public:
     }
 
 
-    void addApproachingLane(MSLane* lane, bool warnMultiCon);
-    inline bool isApproachedFrom(MSEdge* const edge) {
-        return myApproachingLanes.find(edge) != myApproachingLanes.end();
+    /// @brief Whether a lane on the given edge has a logical link to this lane.
+    bool isApproachedFrom(const MSEdge* edge) const;
+
+    /// @brief Record a logical approach added after the edge predecessor index was built.
+    void noteLateApproach() {
+        myHasLateApproach = true;
     }
     bool isApproachedFrom(MSLane* const lane, SUMOVehicleClass svc);
 
@@ -1618,9 +1621,6 @@ protected:
         right-of-way rule, i.e. blocked or not blocked. */
     std::vector<MSLink*> myLinks;
 
-    /// All direct internal and direct (disregarding internal predecessors) non-internal predecessor lanes of this lane
-    std::map<MSEdge*, std::vector<MSLane*> > myApproachingLanes;
-
     /// @brief leaders on all sublanes as seen by approaching vehicles (cached)
     mutable MSLeaderInfo myLeaderInfo;
     /// @brief followers on all sublanes as seen by vehicles on consecutive lanes (cached)
@@ -1647,6 +1647,9 @@ protected:
 
     /// @brief whether a collision check is currently needed
     bool myNeedsCollisionCheck;
+
+    /// @brief An approach added after network loading may be absent from the edge predecessor index.
+    bool myHasLateApproach = false;
 
     // @brief the neighboring opposite direction or nullptr
     MSLane* myOpposite;
