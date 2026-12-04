@@ -160,3 +160,6 @@ cch_vTypeDistribution
 
 # vehicles waiting for insertion do not repeat their pre-insertion reroute after loading state (#18366)
 preinsertion_reroute
+
+# A repeated save retains inline routes from loaded vehicles
+repeat_inline_route_snapshot

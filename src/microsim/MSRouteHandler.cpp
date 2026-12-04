@@ -639,7 +639,9 @@ MSRouteHandler::closeVehicle() {
         // let's check whether this vehicle had to depart before the simulation starts
         if (!(myAddVehiclesDirectly || checkLastDepart()) || (myVehicleParameter->depart <= MSNet::getInstance()->getStateLoaderTime() && !myAmLoadingState)) {
             mySkippedVehicles.insert(myVehicleParameter->id);
-            if (route != nullptr && route->getID() == embeddedRouteID) {
+            // Keep a route that is still referenced by a restored vehicle.
+            // An unused route is owned only by the dictionary and this lookup.
+            if (route != nullptr && route->getID() == embeddedRouteID && route.use_count() == 2) {
                 route->checkRemoval();
             }
             return;
