@@ -21,3 +21,5 @@ opendrive_roundtrip
 osm_sidewalk_access
 
 plain_roundtrip
+
+maximum_edge_length

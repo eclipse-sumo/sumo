@@ -1,0 +1,16 @@
+<edges>
+    <edge id="road" from="a0" to="a1" numLanes="2" speed="20">
+        <lane index="0" shape="0,-2 1000,-4 2000,-4 3000,-2"/>
+        <neigh lane="return_1"/>
+    </edge>
+    <edge id="return" from="a1" to="a0" numLanes="2" speed="20">
+        <neigh lane="road_1"/>
+    </edge>
+    <edge id="short" from="short0" to="short1" shape="0,500 500,600 1000,500"/>
+    <edge id="loaded" from="loaded0" to="loaded1" length="3000"/>
+    <edge id="curve" from="curve0" to="curve1" shape="0,2000 1600,2000 1600,4100 2400,4100"/>
+    <edge id="eastbound" from="rail0" to="rail1" allow="rail" spreadType="center"
+          length="6800" bidi="westbound" distance="1000" shape="0,6000 100,6000 250,6050 400,6040 600,6080"/>
+    <edge id="westbound" from="rail1" to="rail0" allow="rail" spreadType="center"
+          length="2800" bidi="eastbound" distance="-5800" shape="600,6080 400,6040 250,6050 100,6000 0,6000"/>
+</edges>
