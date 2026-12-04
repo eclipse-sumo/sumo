@@ -45,6 +45,9 @@ public:
      */
     GNEChange_Children(GNEDemandElement* demandElementParent, GNEDemandElement* demandElementChild, const Operation operation);
 
+    /// @brief Reorder all demand children in one undoable operation.
+    GNEChange_Children(GNEDemandElement* demandElementParent, const std::vector<GNEDemandElement*>& orderedChildren);
+
     /// @brief Destructor
     ~GNEChange_Children();
 
