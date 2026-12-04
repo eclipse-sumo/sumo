@@ -48,3 +48,9 @@ edge_type_fringe_probability
 edge_type_probability_unavailable
 edge_type_fringe_probability_incompatible
 edge_type_probability_invalid
+
+# load interval-dependent source and destination weights
+loaded_weights_intervals
+
+# split flows at loaded weight interval boundaries
+loaded_weights_intervals_flows
