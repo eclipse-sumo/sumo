@@ -30,8 +30,7 @@ SUMO communicates with the LISA+ virtual controller through LiSuM
 Two versions of LiSuM are provided: A graphical version called
 [\#LiSuM-GUI](#lisum-gui) and a command line version suitable
 for batch processing called [\#LiSuM-Core](#lisum-core)
-The graphical interface needs at least Java 11 to run,
-LiSuM-Core (the command line version) works with Java 8 as well.
+LiSuM-GUI requires Java 17 or later. LiSuM-Core requires Java 8 or later.
 
 # LiSuM-GUI
 
@@ -42,14 +41,16 @@ LiSuM-Core (the command line version) works with Java 8 as well.
 
 For running LiSuM it is required to have the following software installed on your computer:
 
-- Java SE Runtime Environment (version 17 and later for lisum-gui and version 7 and later for lisum-core)
+- Java 17 or later for LiSuM-GUI
+- Java 8 or later for LiSuM-Core
 - SUMO (version 1.0.1 or later)
 - openjfx (for lisum-gui, Linux only)
 
-If you downloaded the Windows installer or the Windows zip, LiSuM should already be included and you just need to run:
+If your Windows installation includes the LiSuM JARs, run the corresponding application:
 
 ```
 java -jar "%SUMO_HOME%\bin\lisum-gui.jar"
+java -jar "%SUMO_HOME%\bin\lisum-core.jar"
 ```
 
 You can also try to download and run this on Linux but you
@@ -57,9 +58,14 @@ might be better off self-compiling as described below due to Java version mismat
 
 ### Compiling LiSuM
 
-This will require [Apache Maven](https://maven.apache.org/) and a source distribution or a git repository clone of SUMO.
-In a command or terminal window execute `mvn install` in the tools/contributed/traas, and the tools/contributed/lisum folders (in that order).
-For starting lisum-core or lisum-gui, seek the *jar* file, open a terminal and execute it using the `java -jar` command, for example:
+Use [Apache Maven](https://maven.apache.org/), JDK 17 or later, and the SUMO source distribution or a Git checkout. From the source directory, build TraaS first and then LiSuM.
+
+```sh
+mvn -f tools/contributed/traas/pom.xml install
+mvn -f tools/contributed/lisum/pom.xml install
+```
+
+Run the generated JAR for the application you want to launch.
 ```
 java -jar $SUMO_HOME/tools/contributed/lisum/lisum-core/target/lisum-core-1.0.2-jar-with-dependencies.jar
 java -jar $SUMO_HOME/tools/contributed/lisum/lisum-gui/target/lisum-gui-1.1.jar
@@ -247,9 +253,10 @@ the overhead sign.
 
 ## Compiling LiSuM
 
-If you want to contribute to the source or want to build for another reason
-make sure you have maven and a compatible JDK (11 or above) on your system.
-The cmake configuration step will create a "lisum" target to build LiSuM-Core
-and LiSuM-GUI. Just run this target either
-using make (in a Linux or macOS like environment) or by running the target from
-your IDE (e.g. Visual Studio on Windows).
+When CMake finds Maven and a JDK, it creates a target for both LiSuM applications.
+
+```sh
+cmake --build build --target lisum --config Release
+```
+
+Run `bin/lisum-core.jar` or `bin/lisum-gui.jar` with `java -jar`.
