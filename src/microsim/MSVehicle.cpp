@@ -5508,9 +5508,16 @@ MSVehicle::setApproachingForAllLinks() {
         }
         return false;
     };
-    for (const DriveProcessItem& dpi : myLFLinkLanesPrev) {
-        if (dpi.myLink != nullptr && !approaches(myLFLinkLanes, myLFLinkLanes.end(), dpi.myLink)) {
-            dpi.myLink->removeApproaching(this);
+    // A matching prefix already proves these links appear in both plans.
+    const auto sameLink = [](const DriveProcessItem & current, const DriveProcessItem & previous) {
+        return current.myLink == previous.myLink;
+    };
+    const auto [firstChanged, firstPreviousChanged] = std::mismatch(
+                myLFLinkLanes.cbegin(), myLFLinkLanes.cend(),
+                myLFLinkLanesPrev.cbegin(), myLFLinkLanesPrev.cend(), sameLink);
+    for (auto previous = firstPreviousChanged; previous != myLFLinkLanesPrev.cend(); ++previous) {
+        if (previous->myLink != nullptr && !approaches(myLFLinkLanes, myLFLinkLanes.end(), previous->myLink)) {
+            previous->myLink->removeApproaching(this);
         }
     }
     myLaneChangeModel->removeShadowApproachingInformation();
@@ -5521,7 +5528,8 @@ MSVehicle::setApproachingForAllLinks() {
                 dpi.myArrivalTime += (SUMOTime)RandHelper::rand((int)2, getRNG()); // tie braker
             }
             // only the first registration counts on looped routes (emplace keeps it)
-            if (approaches(myLFLinkLanesPrev, myLFLinkLanesPrev.end(), dpi.myLink) && !approaches(myLFLinkLanes, it, dpi.myLink)) {
+            if ((it < firstChanged || approaches(myLFLinkLanesPrev, myLFLinkLanesPrev.end(), dpi.myLink))
+                    && !approaches(myLFLinkLanes, it, dpi.myLink)) {
                 dpi.myLink->updateApproaching(this, dpi.myArrivalTime, dpi.myArrivalSpeed, dpi.getLeaveSpeed(),
                                               dpi.mySetRequest, dpi.myArrivalSpeedBraking, getWaitingTimeFor(dpi.myLink), dpi.myDistance, getLateralPositionOnLane());
             } else {
