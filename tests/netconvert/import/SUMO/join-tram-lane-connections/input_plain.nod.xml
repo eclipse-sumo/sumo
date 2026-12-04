@@ -1,0 +1,16 @@
+<nodes>
+    <node id="west" x="-40" y="1.6"/>
+    <node id="tramStart" x="0" y="1.6"/>
+    <node id="tramEnd" x="100" y="1.6"/>
+    <node id="east" x="140" y="1.6"/>
+    <node id="roadStart" x="0" y="0"/>
+    <node id="roadEnd" x="100" y="0"/>
+    <node id="roadSideEnd" x="125" y="-20"/>
+
+    <node id="signalWest" x="-40" y="101.6"/>
+    <node id="signal" x="0" y="101.6" type="traffic_light"/>
+    <node id="signalTramEnd" x="100" y="101.6"/>
+    <node id="signalEast" x="140" y="101.6"/>
+    <node id="signalRoadStart" x="0" y="100"/>
+    <node id="signalRoadEnd" x="100" y="100"/>
+</nodes>
