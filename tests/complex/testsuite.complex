@@ -42,5 +42,8 @@ traas
 # FMI related tests
 fmi
 
+# replay scripts emitted by the JuPedSim gRPC server
+jupedsim_replay_route
+
 # tests involving sumo-gui
 sumo-gui

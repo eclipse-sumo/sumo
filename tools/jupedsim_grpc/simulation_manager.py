@@ -295,7 +295,7 @@ class SimulationManager:
             if jps.__version__ >= '2':
                 script.write(
                     f"agent_{agent_id} = simulation.add_agent(region.at({position[0]}, {position[1]}),"
-                    f"route=simulation.route({journey_id}),"
+                    f"route=simulation.route(journey_{journey_id}),"
                     f"state=jps.{agent_model_class}State("
                     f"{_render_agent_kwargs(param_dict)}))"
                 )
