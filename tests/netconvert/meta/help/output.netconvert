@@ -608,6 +608,9 @@ Railway Options:
                                         on estimated main direction
   --railway.geometry.straighten        Move junctions to straighten a sequence
                                         of rail edges
+  --railway.crossing.guess             Guess grade crossings between a road and
+                                        a dedicated railway when loading plain
+                                        XML nodes
   --railway.signal.guess.by-stops      Guess signals that guard public
                                         transport stops
   --railway.signal.guess.by-stops.split  Split edges to improve positioning of
