@@ -19,6 +19,5 @@
     <trip id="5" depart="1.10" from="1si" to="3o"/>
     <trip id="6" depart="1.30" from="1fi" to="1si"/>
     <trip id="7" depart="1.50" from="3si" to="3o"/>
-    <trip id="8" depart="1.50" from="1si" to="3o"/>
-    <trip id="9" depart="2.20" from="4fi" to="1o"/>
+    <trip id="8" depart="2.20" from="1si" to="3o"/>
 </routes>

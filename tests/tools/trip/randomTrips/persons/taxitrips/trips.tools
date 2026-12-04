@@ -34,12 +34,12 @@
         <personTrip from="CE" to="CE" modes="taxi"/>
     </person>
     <person id="7" depart="70.00">
-        <personTrip from="EC" to="CW" modes="taxi"/>
-    </person>
-    <person id="8" depart="80.00">
         <personTrip from="EC" to="EC" modes="taxi"/>
     </person>
-    <person id="9" depart="90.00">
+    <person id="8" depart="80.00">
         <personTrip from="WC" to="CE" modes="taxi"/>
+    </person>
+    <person id="9" depart="90.00">
+        <personTrip from="CE" to="CE" modes="taxi"/>
     </person>
 </routes>

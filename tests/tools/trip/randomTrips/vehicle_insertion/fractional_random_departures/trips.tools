@@ -11,15 +11,14 @@
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <trip id="0" depart="0.00" from="3si" to="2o"/>
-    <trip id="1" depart="0.00" from="1si" to="4si"/>
-    <trip id="2" depart="0.00" from="2fi" to="1o"/>
-    <trip id="3" depart="0.00" from="1fi" to="4o"/>
-    <trip id="4" depart="0.00" from="3fi" to="4o"/>
-    <trip id="5" depart="0.00" from="3si" to="3o"/>
-    <trip id="6" depart="0.00" from="4si" to="2si"/>
-    <trip id="7" depart="1.00" from="3fi" to="4o"/>
-    <trip id="8" depart="1.00" from="3fi" to="4o"/>
-    <trip id="9" depart="1.00" from="3fi" to="3si"/>
-    <trip id="10" depart="1.20" from="1fi" to="1si"/>
+    <trip id="0" depart="0.00" from="4fi" to="1o"/>
+    <trip id="1" depart="0.00" from="4fi" to="3si"/>
+    <trip id="2" depart="0.00" from="2fi" to="1si"/>
+    <trip id="3" depart="0.00" from="4si" to="2o"/>
+    <trip id="4" depart="0.00" from="1fi" to="1o"/>
+    <trip id="5" depart="0.00" from="4fi" to="3o"/>
+    <trip id="6" depart="1.00" from="4fi" to="3si"/>
+    <trip id="7" depart="1.00" from="3fi" to="4si"/>
+    <trip id="8" depart="1.00" from="2si" to="3o"/>
+    <trip id="9" depart="1.20" from="4fi" to="3o"/>
 </routes>
