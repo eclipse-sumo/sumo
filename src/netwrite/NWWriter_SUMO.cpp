@@ -644,7 +644,8 @@ NWWriter_SUMO::writeJunction(OutputDevice& into, const NBNode& n) {
     into.writeAttr(SUMO_ATTR_INCLANES, incLanes);
     // write the internal lanes
     std::vector<std::string> intLanes;
-    if (!OptionsCont::getOptions().getBool("no-internal-links")) {
+    const bool includeInternal = !OptionsCont::getOptions().getBool("no-internal-links");
+    if (includeInternal) {
         for (EdgeVector::const_iterator i = incoming.begin(); i != incoming.end(); i++) {
             const std::vector<NBEdge::Connection>& elv = (*i)->getConnections();
             for (std::vector<NBEdge::Connection>::const_iterator k = elv.begin(); k != elv.end(); ++k) {
@@ -664,7 +665,9 @@ NWWriter_SUMO::writeJunction(OutputDevice& into, const NBNode& n) {
             intLanes.push_back(c->id + "_0");
         }
     }
-    into.writeAttr(SUMO_ATTR_INTLANES, intLanes);
+    if (includeInternal || !intLanes.empty()) {
+        into.writeAttr(SUMO_ATTR_INTLANES, intLanes);
+    }
     // close writing
     into.writeAttr(SUMO_ATTR_SHAPE, n.getShape().simplified());
     // write optional radius
