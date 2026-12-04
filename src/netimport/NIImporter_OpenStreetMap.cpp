@@ -384,7 +384,7 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
     // load relations (after edges are built since we want to apply
     // turn-restrictions directly to NBEdges)
     RelationHandler relationHandler(myOSMNodes, myEdges, &(nb.getPTStopCont()), myPlatformShapes,
-                                    &nb.getPTLineCont(), oc);
+                                    &nb.getPTLineCont(), nodesHandler.getPTReferenceTags(), edgesHandler.getPlatformIFOPTs(), oc);
     idx = 0;
     for (const std::string& file : files) {
         if (readers[idx] != nullptr) {
@@ -415,6 +415,7 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
             nb.getPTStopCont().insert(ptStop, true);
         }
     }
+    relationHandler.applyIFOPTReferences();
 }
 
 // ---------------------------------------------------------------------------
@@ -1777,6 +1778,12 @@ NIImporter_OpenStreetMap::NodesHandler::myStartElement(int element, const SUMOSA
                 interpretTransportType(key, myCurrentNode);
             }
         }
+        if (key == "ref:IFOPT" || key == "local_ref" || key == "ref" || key == "railway:track_ref") {
+            const std::string value = attrs.get<std::string>(SUMO_ATTR_V, myLastNodeID.c_str(), ok, false);
+            if (ok && !value.empty()) {
+                myPTReferenceTags[StringUtils::toLong(myLastNodeID)].setParameter(key, value);
+            }
+        }
         if (myAllAttributes && (myExtraAttributes.count(key) != 0 || myExtraAttributes.size() == 0)) {
             const std::string info = "node=" + toString(myCurrentNode->id) + ", k=" + key;
             myCurrentNode->setParameter(key, attrs.get<std::string>(SUMO_ATTR_V, info.c_str(), ok, false));
@@ -1914,6 +1921,7 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
             return;
         }
         myCurrentEdge = new Edge(id);
+        myCurrentPlatformIFOPT.clear();
         resetWayStaging();
     }
     // parse "nd" (node) elements
@@ -1951,6 +1959,10 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
         if (myAllAttributes && (myExtraAttributes.count(key) != 0 || myExtraAttributes.size() == 0)) {
             const std::string info = "way=" + toString(myCurrentEdge->id) + ", k=" + key;
             myCurrentEdge->setParameter(key, attrs.get<std::string>(SUMO_ATTR_V, info.c_str(), ok, false));
+        }
+        if (key == "ref:IFOPT") {
+            myCurrentPlatformIFOPT = attrs.get<std::string>(SUMO_ATTR_V, nullptr, ok, false);
+            return;
         }
         // we check whether the key is relevant (and we really need to transcode the value) to avoid hitting #1636
         if (!StringUtils::endsWith(key, "way")
@@ -2716,6 +2728,9 @@ NIImporter_OpenStreetMap::EdgesHandler::myEndElement(int element) {
             if (insertionIt == myPlatformShapesMap.end() || insertionIt->first != myCurrentEdge->id) {
                 // assume we are loading multiple files, so we won't report duplicate platforms
                 myPlatformShapesMap.emplace_hint(insertionIt, myCurrentEdge->id, myCurrentEdge);
+                if (!myCurrentPlatformIFOPT.empty()) {
+                    myPlatformIFOPTs.emplace(myCurrentEdge->id, myCurrentPlatformIFOPT);
+                }
             } else {
                 delete myCurrentEdge;
             }
@@ -2735,11 +2750,15 @@ NIImporter_OpenStreetMap::RelationHandler::RelationHandler(
     const std::map<long long int, Edge*>& osmEdges, NBPTStopCont* nbptStopCont,
     const std::map<long long int, Edge*>& platformShapes,
     NBPTLineCont* nbptLineCont,
+    const PTReferenceTags& nodeReferences,
+    const IFOPTReferences& platformIFOPTs,
     const OptionsCont& oc) :
     SUMOSAXHandler("osm - file"),
     myOSMNodes(osmNodes),
     myOSMEdges(osmEdges),
     myPlatformShapes(platformShapes),
+    myNodeReferences(nodeReferences),
+    myPlatformIFOPTs(platformIFOPTs),
     myNBPTStopCont(nbptStopCont),
     myNBPTLineCont(nbptLineCont),
     myOptionsCont(oc) {
@@ -2748,6 +2767,94 @@ NIImporter_OpenStreetMap::RelationHandler::RelationHandler(
 
 
 NIImporter_OpenStreetMap::RelationHandler::~RelationHandler() = default;
+
+
+void
+NIImporter_OpenStreetMap::RelationHandler::addIFOPTReference(IFOPTReferences& into, long long int stop, const std::string& ifopt) {
+    const auto result = into.emplace(stop, ifopt);
+    if (!result.second && result.first->second != ifopt) {
+        result.first->second.clear();
+    }
+}
+
+
+void
+NIImporter_OpenStreetMap::RelationHandler::matchIFOPTReferences() {
+    std::map<std::string, std::set<long long int>> stopsByRef;
+    for (const long long int stop : myStops) {
+        const auto tags = myNodeReferences.find(stop);
+        if (myPlatformStops.count(stop) == 0 && tags != myNodeReferences.end()) {
+            const std::string ref = tags->second.getParameter("local_ref",
+                                    tags->second.getParameter("railway:track_ref", tags->second.getParameter("ref")));
+            if (!ref.empty()) {
+                stopsByRef[ref].insert(stop);
+            }
+        }
+    }
+    if (stopsByRef.empty()) {
+        return;
+    }
+    std::map<std::string, std::map<std::pair<bool, long long int>, std::string>> platformsByRef;
+    for (const NIIPTPlatform& platform : myPlatforms) {
+        std::string ref;
+        std::string ifopt;
+        if (platform.isWay) {
+            const Edge* way = myPlatformShapes.at(platform.ref);
+            ref = way->getParameter("ref", way->getParameter("railway:track_ref"));
+            const auto found = myPlatformIFOPTs.find(platform.ref);
+            if (found != myPlatformIFOPTs.end()) {
+                ifopt = found->second;
+            }
+        } else {
+            const auto tags = myNodeReferences.find(platform.ref);
+            if (tags != myNodeReferences.end()) {
+                ref = tags->second.getParameter("ref", tags->second.getParameter("railway:track_ref"));
+                ifopt = tags->second.getParameter("ref:IFOPT");
+            }
+        }
+        if (stopsByRef.count(ref) > 0) {
+            platformsByRef[ref].emplace(std::make_pair(platform.isWay, platform.ref), ifopt);
+        }
+    }
+    for (const auto& item : platformsByRef) {
+        const auto& stops = stopsByRef.at(item.first);
+        const auto& platforms = item.second;
+        const std::string ifopt = stops.size() == 1 && platforms.size() == 1 ? platforms.begin()->second : "";
+        for (const long long int id : stops) {
+            const auto stop = myOSMNodes.find(id);
+            if (stop != myOSMNodes.end() && stop->second != nullptr) {
+                addIFOPTReference(myMatchedIFOPTs, stop->second->id, ifopt);
+            }
+        }
+    }
+}
+
+
+void
+NIImporter_OpenStreetMap::RelationHandler::applyIFOPTReferences() {
+    IFOPTReferences direct;
+    for (const auto& item : myNodeReferences) {
+        const std::string ifopt = item.second.getParameter("ref:IFOPT");
+        if (!ifopt.empty()) {
+            const auto node = myOSMNodes.find(item.first);
+            if (node != myOSMNodes.end() && node->second != nullptr) {
+                addIFOPTReference(direct, node->second->id, ifopt);
+            }
+        }
+    }
+    // Direct tags take precedence over inferred references, including when merged nodes disagree.
+    for (const auto& item : direct) {
+        myMatchedIFOPTs[item.first] = item.second;
+    }
+    for (const auto& item : myMatchedIFOPTs) {
+        if (!item.second.empty()) {
+            const auto stop = myNBPTStopCont->get(toString(item.first));
+            if (stop != nullptr) {
+                stop->setParameter("ref:IFOPT", item.second);
+            }
+        }
+    }
+}
 
 
 void
@@ -2961,6 +3068,7 @@ NIImporter_OpenStreetMap::RelationHandler::myEndElement(int element) {
                 WRITE_WARNINGF(TL("Ignoring restriction relation '%'."), toString(myCurrentRelation));
             }
         } else if (myIsStopArea) {
+            matchIFOPTReferences();
             for (long long ref : myStops) {
                 myStopAreas[ref] = myCurrentRelation;
                 if (myOSMNodes.find(ref) == myOSMNodes.end()) {
