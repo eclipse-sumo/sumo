@@ -12888,16 +12888,16 @@ msgid "Green verge (back)"
 msgstr "Grünstreifen (rechts)"
 
 #: src/netedit/elements/network/GNELane.cpp:2153
-msgid "Add restricted %"
-msgstr "Beschränkten % hinzufügen"
+msgid "Add restricted lane"
+msgstr "Beschränkten Fahrstreifen hinzufügen"
 
 #: src/netedit/elements/network/GNELane.cpp:2154
-msgid "Remove restricted %"
-msgstr "Beschränkten % entfernen"
+msgid "Remove restricted lane"
+msgstr "Beschränkten Fahrstreifen entfernen"
 
 #: src/netedit/elements/network/GNELane.cpp:2155
-msgid "Transform to restricted %"
-msgstr "In beschränkten % umwandeln"
+msgid "Transform to restricted lane"
+msgstr "In einen beschränkten Fahrstreifen umwandeln"
 
 #: src/netedit/elements/network/GNELane.cpp:2196
 msgid "Template operations (% selected)"

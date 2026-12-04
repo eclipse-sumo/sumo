@@ -2009,7 +2009,7 @@ GNEEdge::setAttribute(SumoXMLAttr key, const std::string& value) {
 void
 GNEEdge::setNumLanes(int numLanes, GNEUndoList* undoList) {
     // begin undo list
-    undoList->begin(this, "change number of " + toString(SUMO_TAG_LANE) +  "s");
+    undoList->begin(this, TL("change number of lanes"));
     // invalidate logic of source/destination edges
     getFromJunction()->setLogicValid(false, undoList);
     getToJunction()->setLogicValid(false, undoList);
@@ -2125,7 +2125,7 @@ GNEEdge::addLane(GNELane* lane, const NBEdge::Lane& laneAttrs, bool recomputeCon
 void
 GNEEdge::removeLane(GNELane* lane, bool recomputeConnections) {
     if (getChildLanes().size() == 0) {
-        throw ProcessError("Should not remove the last " + toString(SUMO_TAG_LANE) + " from an " + getTagStr());
+        throw ProcessError(TL("Should not remove the last lane from an edge"));
     }
     if (lane == nullptr) {
         lane = getChildLanes().back();
