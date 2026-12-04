@@ -173,7 +173,7 @@ jobs:
 
     - name: Fetching SUMO Libraries
       # The complex shard uses the development bundle for its protobuf test.
-      if: github.event_name != 'pull_request' || matrix.shard == 'complex'
+      if: matrix.shard == 'complex'
       uses: ./.github/actions/fetch-sumo-libraries
 
     - name: Set up Python
