@@ -28,6 +28,9 @@ Build-Depends: cmake,
                libproj-dev,
                libxerces-c-dev | libxerces-c2-dev,
                libxrandr-dev,
+# libpopt-dev is only a placeholder alternative for systems without libparquet-dev (e.g. Ubuntu 18.04)
+# so that the resolver pulls in libparquet-dev whenever it is available
+               libparquet-dev | libpopt-dev,
                swig,
                maven,
                default-jdk,
