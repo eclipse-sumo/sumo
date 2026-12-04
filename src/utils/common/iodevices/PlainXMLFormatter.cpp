@@ -69,7 +69,15 @@ PlainXMLFormatter::openTag(std::ostream& into, const std::string& xmlElement) {
         into << ">\n";
     }
     myHavePendingOpener = true;
-    into << std::string(4 * (myXMLStack.size() + myDefaultIndentation), ' ') << "<" << xmlElement;
+    const size_t indent = 4 * (myXMLStack.size() + myDefaultIndentation);
+    if (into.width() == 0) {
+        myTagText.assign(indent, ' ');
+        myTagText += '<';
+        myTagText += xmlElement;
+        into << myTagText;
+    } else {
+        into << std::string(indent, ' ') << "<" << xmlElement;
+    }
     myXMLStack.push_back(xmlElement);
 }
 
@@ -84,11 +92,23 @@ bool
 PlainXMLFormatter::closeTag(std::ostream& into, const std::string& comment) {
     if (!myXMLStack.empty()) {
         if (myHavePendingOpener) {
-            into << "/>" << comment << "\n";
+            if (comment.empty() && into.width() == 0) {
+                into << "/>\n";
+            } else {
+                into << "/>" << comment << "\n";
+            }
             myHavePendingOpener = false;
         } else {
-            const std::string indent(4 * (myXMLStack.size() + myDefaultIndentation - 1), ' ');
-            into << indent << "</" << myXMLStack.back() << ">" << comment << "\n";
+            const size_t indent = 4 * (myXMLStack.size() + myDefaultIndentation - 1);
+            if (comment.empty() && into.width() == 0) {
+                myTagText.assign(indent, ' ');
+                myTagText += "</";
+                myTagText += myXMLStack.back();
+                myTagText += ">\n";
+                into << myTagText;
+            } else {
+                into << std::string(indent, ' ') << "</" << myXMLStack.back() << ">" << comment << "\n";
+            }
         }
         myXMLStack.pop_back();
         return true;
