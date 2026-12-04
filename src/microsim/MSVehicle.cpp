@@ -372,7 +372,6 @@ MSVehicle::Influencer::Influencer() :
     myGapControlState(nullptr),
     myOriginalSpeed(-1),
     myLatDist(0),
-    mySpeedAdaptationStarted(true),
     myConsiderSafeVelocity(true),
     myConsiderSpeedLimit(true),
     myConsiderMaxAcceleration(true),
@@ -404,9 +403,12 @@ MSVehicle::Influencer::cleanup() {
 }
 
 void
-MSVehicle::Influencer::setSpeedTimeLine(const std::vector<std::pair<SUMOTime, double> >& speedTimeLine) {
-    mySpeedAdaptationStarted = true;
-    mySpeedTimeLine = speedTimeLine;
+MSVehicle::Influencer::setSpeedTimeLine(SUMOTime startTime, double startSpeed, SUMOTime endTime, double endSpeed) {
+    mySpeedStartTime = startTime;
+    mySpeedEndTime = endTime;
+    mySpeedStart = startSpeed;
+    mySpeedEnd = endSpeed;
+    mySpeedTimeLineActive = true;
 }
 
 void
@@ -492,21 +494,18 @@ MSVehicle::Influencer::getLaneTimeLineEnd() {
 
 double
 MSVehicle::Influencer::influenceSpeed(SUMOTime currentTime, double speed, double vSafe, double vMin, double vMax) {
-    // remove leading commands which are no longer valid
-    while (mySpeedTimeLine.size() == 1 || (mySpeedTimeLine.size() > 1 && currentTime > mySpeedTimeLine[1].first)) {
-        mySpeedTimeLine.erase(mySpeedTimeLine.begin());
+    if (!mySpeedTimeLineActive) {
+        return speed;
     }
-
-    if (!(mySpeedTimeLine.size() < 2 || currentTime < mySpeedTimeLine[0].first)) {
-        // Speed advice is active -> compute new speed according to speedTimeLine
-        if (!mySpeedAdaptationStarted) {
-            mySpeedTimeLine[0].second = speed;
-            mySpeedAdaptationStarted = true;
-        }
+    if (currentTime > mySpeedEndTime) {
+        clearSpeedTimeLine();
+        return speed;
+    }
+    if (currentTime >= mySpeedStartTime) {
         currentTime += DELTA_T; // start slowing down in the step in which this command was issued (the input value of currentTime still reflects the previous step)
-        const double td = MIN2(1.0, STEPS2TIME(currentTime - mySpeedTimeLine[0].first) / MAX2(TS, STEPS2TIME(mySpeedTimeLine[1].first - mySpeedTimeLine[0].first)));
+        const double td = MIN2(1.0, STEPS2TIME(currentTime - mySpeedStartTime) / MAX2(TS, STEPS2TIME(mySpeedEndTime - mySpeedStartTime)));
 
-        speed = mySpeedTimeLine[0].second - (mySpeedTimeLine[0].second - mySpeedTimeLine[1].second) * td;
+        speed = mySpeedStart - (mySpeedStart - mySpeedEnd) * td;
         if (myConsiderSafeVelocity) {
             speed = MIN2(speed, vSafe);
         }
@@ -2650,10 +2649,7 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
                         // regular stops are not emergencies
                         stopSpeed = MAX2(stopSpeed, vMinComfortable);
                     } else if (myInfluencer && !myInfluencer->hasSpeedTimeLine(SIMSTEP)) {
-                        std::vector<std::pair<SUMOTime, double> > speedTimeLine;
-                        speedTimeLine.push_back(std::make_pair(SIMSTEP, getSpeed()));
-                        speedTimeLine.push_back(std::make_pair(SIMSTEP + DELTA_T, stopSpeed));
-                        myInfluencer->setSpeedTimeLine(speedTimeLine);
+                        myInfluencer->setSpeedTimeLine(SIMSTEP, getSpeed(), SIMSTEP + DELTA_T, stopSpeed);
                     }
                     if (lastLink != nullptr) {
                         lastLink->adaptLeaveSpeed(cfModel.stopSpeed(this, vLinkPass, endPos, MSCFModel::CalcReason::FUTURE));
