@@ -182,7 +182,6 @@ TOOLS = [
     "turn-defs/turnFile2EdgeRelations.py",
 
     # visualization
-    # "visualization/mpl_dump_onNet.py",              NO CONFIG
     # "visualization/mpl_dump_timeline.py",           NO CONFIG
     # "visualization/mpl_dump_twoAgainst.py",         NO CONFIG
     # "visualization/mpl_tripinfos_twoAgainst.py",    NO CONFIG
