@@ -570,6 +570,9 @@ RONet::addFlow(SUMOVehicleParameter* flow, const bool randomize) {
     const bool added = myFlows.add(flow->id, flow);
     if (added) {
         myHaveActiveFlows = true;
+        if (myDoPTRouting && !flow->line.empty() && flow->repetitionProbability > 0) {
+            myPTFlowDepartures.emplace(flow, flow->depart);
+        }
     }
     return added;
 }
@@ -775,12 +778,14 @@ RONet::saveAndRemoveRoutesUntil(OptionsCont& options, const RORouterProvider& pr
     const bool removeLoops = options.getBool("remove-loops");
 #ifdef HAVE_FOX
     const int maxNumThreads = options.getInt("routing-threads");
+    // Lane closures can change permissions and successors while workers route vehicles.
+    const bool deferIntermodalNetwork = myLaneProhibitions.empty();
 #endif
     if (myRoutables.size() != 0) {
         if (options.getBool("bulk-routing")) {
 #ifdef HAVE_FOX
             while ((int)myThreadPool.size() < maxNumThreads) {
-                new WorkerThread(myThreadPool, provider);
+                new WorkerThread(myThreadPool, provider, deferIntermodalNetwork);
             }
 #endif
             createBulkRouteRequests(provider, time, removeLoops);
@@ -798,11 +803,11 @@ RONet::saveAndRemoveRoutesUntil(OptionsCont& options, const RORouterProvider& pr
                             // This is the very first routing. Since at least the CHRouter needs initialization
                             // before it gets cloned, we do not do this in parallel
                             routable->computeRoute(provider, removeLoops, myErrorHandler);
-                            new WorkerThread(myThreadPool, provider);
+                            new WorkerThread(myThreadPool, provider, deferIntermodalNetwork);
                         } else {
                             // add thread if necessary
                             if (numThreads < maxNumThreads && myThreadPool.isFull()) {
-                                new WorkerThread(myThreadPool, provider);
+                                new WorkerThread(myThreadPool, provider, deferIntermodalNetwork);
                             }
                             myThreadPool.add(new RoutingTask(routable, removeLoops, myErrorHandler));
                         }
@@ -934,7 +939,14 @@ RONet::adaptIntermodalRouter(ROIntermodalRouter& router) {
             if (route != nullptr && route->getFirstRoute() != nullptr) {
                 addStops = &route->getFirstRoute()->getStops();
             }
-            router.getNetwork()->addSchedule(*i.second, addStops);
+            const auto depart = myInstance->myPTFlowDepartures.find(i.second);
+            if (depart == myInstance->myPTFlowDepartures.end()) {
+                router.getNetwork()->addSchedule(*i.second, addStops);
+            } else {
+                SUMOVehicleParameter schedule = *i.second;
+                schedule.depart = depart->second;
+                router.getNetwork()->addSchedule(schedule, addStops);
+            }
         }
     }
     for (const RORoutable* const veh : myInstance->myPTVehicles) {

@@ -507,8 +507,8 @@ public:
     class WorkerThread : public MFXWorkerThread, public RORouterProvider {
     public:
         WorkerThread(MFXWorkerThread::Pool& pool,
-                     const RORouterProvider& original)
-            : MFXWorkerThread(pool), RORouterProvider(original) {}
+                     const RORouterProvider& original, const bool deferIntermodalNetwork)
+            : MFXWorkerThread(pool), RORouterProvider(original, deferIntermodalNetwork) {}
         virtual ~WorkerThread() {
             stop();
         }
@@ -584,6 +584,9 @@ private:
 
     /// @brief Known flows
     NamedObjectCont<SUMOVehicleParameter*> myFlows;
+
+    /// @brief Original timetables for public transport flows with a moving departure cursor
+    std::map<const SUMOVehicleParameter*, SUMOTime> myPTFlowDepartures;
 
     /// @brief whether any flows are still active
     bool myHaveActiveFlows;
