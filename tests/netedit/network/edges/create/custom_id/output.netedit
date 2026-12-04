@@ -1,0 +1,25 @@
+TestFunctions: Netedit opened successfully
+Finding reference
+TestFunctions: 'reference.png' found. Position: 304 - 168
+bad id
+TestFunctions: Clicked over position 561 - 592
+TestFunctions: Clicked over position 1038 - 594
+north
+TestFunctions: Clicked over position 561 - 592
+TestFunctions: Clicked over position 1038 - 594
+north
+TestFunctions: Clicked over position 560 - 403
+TestFunctions: Clicked over position 1043 - 403
+
+TestFunctions: Clicked over position 1041 - 210
+TestFunctions: Clicked over position 563 - 210
+south
+TestFunctions: Clicked over position 1038 - 594
+TestFunctions: Clicked over position 561 - 592
+-:paired
+TestFunctions: Clicked over position 560 - 403
+TestFunctions: Clicked over position 1043 - 403
+TestFunctions: Clicked over position 304 - 168
+TestFunctions: Clicked over position 304 - 168
+input_net_B.net.xml
+TestFunctions: Netedit closed successfully
