@@ -409,51 +409,49 @@ SUMOVTypeParameter::SUMOVTypeParameter(const std::string& vtid, const SUMOVehicl
 
 void
 SUMOVTypeParameter::setManoeuverAngleTimes(const SUMOVehicleClass vclass) {
-
-    myManoeuverAngleTimes.clear();
-    /**
-     * Defaults assume:   approaching at angles between 0-10 and 171-180 (will never be > 180) are approaching a space roughly parallel to the road
-     *                    approaching at angles between 11-80 are approaching an acute angled space that is easiest to drive straight in
-     *                    approaching at angles between 81-110 are approaching a space at approximately right angles to the road so the driver has a choice
-     *                    approaching at angles between 111 and 170 are approaching an obtuse angled space that is easiest to drive past and reverse in
-     *              More (or less) granular angle ranges can be used - configurable as a vType parameter
-     */
+    // The angle limits are upper bounds, in degrees. Each pair contains entry and exit times.
+    static const auto car = std::make_shared<const ManoeuvreAngleTimes>(ManoeuvreAngleTimes{
+        {10, {3000, 4000}},
+        {80, {1000, 11000}},
+        {110, {11000, 2000}},
+        {170, {8000, 3000}},
+        {181, {3000, 4000}}
+    });
+    static const auto truck = std::make_shared<const ManoeuvreAngleTimes>(ManoeuvreAngleTimes{
+        {10, {6000, 8000}},
+        {80, {2000, 21000}},
+        {110, {21000, 2000}},
+        {170, {14000, 5000}},
+        {181, {6000, 8000}}
+    });
+    static const auto small = std::make_shared<const ManoeuvreAngleTimes>(ManoeuvreAngleTimes{
+        {181, {1000, 1000}}
+    });
     switch (vclass) {
-        case SVC_PASSENGER:
-        case SVC_HOV:
-        case SVC_TAXI:
-        case SVC_E_VEHICLE:
-            myManoeuverAngleTimes.insert(std::pair<int, std::pair<SUMOTime, SUMOTime>>(10, std::pair< SUMOTime, SUMOTime>(3000, 4000)));     // straight in but potentially needing parallel parking
-            myManoeuverAngleTimes.insert(std::pair<int, std::pair<SUMOTime, SUMOTime>>(80, std::pair< SUMOTime, SUMOTime>(1000, 11000)));    // straight in
-            myManoeuverAngleTimes.insert(std::pair<int, std::pair<SUMOTime, SUMOTime>>(110, std::pair< SUMOTime, SUMOTime>(11000, 2000)));   // optional forwards/backwards
-            myManoeuverAngleTimes.insert(std::pair<int, std::pair<SUMOTime, SUMOTime>>(170, std::pair< SUMOTime, SUMOTime>(8000, 3000)));    // backwards into obtuse space
-            myManoeuverAngleTimes.insert(std::pair<int, std::pair<SUMOTime, SUMOTime>>(181, std::pair< SUMOTime, SUMOTime>(3000, 4000)));    // straight in but potentially needing parallel parking
-            break;
         case SVC_TRUCK:
         case SVC_TRAILER:
         case SVC_BUS:
         case SVC_COACH:
         case SVC_DELIVERY:
-            myManoeuverAngleTimes.insert(std::pair<int, std::pair<SUMOTime, SUMOTime>>(10, std::pair< SUMOTime, SUMOTime>(6000, 8000)));    // straight in but potentially needing parallel parking
-            myManoeuverAngleTimes.insert(std::pair<int, std::pair<SUMOTime, SUMOTime>>(80, std::pair< SUMOTime, SUMOTime>(2000, 21000)));   // straight in
-            myManoeuverAngleTimes.insert(std::pair<int, std::pair<SUMOTime, SUMOTime>>(110, std::pair< SUMOTime, SUMOTime>(21000, 2000)));  // optional forwards/backwards
-            myManoeuverAngleTimes.insert(std::pair<int, std::pair<SUMOTime, SUMOTime>>(170, std::pair< SUMOTime, SUMOTime>(14000, 5000)));  // backwards into obtuse space
-            myManoeuverAngleTimes.insert(std::pair<int, std::pair<SUMOTime, SUMOTime>>(181, std::pair< SUMOTime, SUMOTime>(6000, 8000)));   // straight in but potentially needing parallel parking
+            myManoeuverAngleTimes = truck;
             break;
         case SVC_PEDESTRIAN:
         case SVC_MOPED:
         case SVC_BICYCLE:
-            myManoeuverAngleTimes.insert(std::pair<int, std::pair<SUMOTime, SUMOTime>>(181, std::pair< SUMOTime, SUMOTime>(1000, 1000)));  // no dependence on angle
+            myManoeuverAngleTimes = small;
             break;
         default:
-            myManoeuverAngleTimes.insert(std::pair<int, std::pair<SUMOTime, SUMOTime>>(10, std::pair< SUMOTime, SUMOTime>(3000, 4000)));    // straight in but potentially needing parallel parking
-            myManoeuverAngleTimes.insert(std::pair<int, std::pair<SUMOTime, SUMOTime>>(80, std::pair< SUMOTime, SUMOTime>(1000, 11000)));   // straight in
-            myManoeuverAngleTimes.insert(std::pair<int, std::pair<SUMOTime, SUMOTime>>(110, std::pair< SUMOTime, SUMOTime>(11000, 2000)));  // optional forwards/backwards
-            myManoeuverAngleTimes.insert(std::pair<int, std::pair<SUMOTime, SUMOTime>>(170, std::pair< SUMOTime, SUMOTime>(8000, 3000)));   // backwards into obtuse space
-            myManoeuverAngleTimes.insert(std::pair<int, std::pair<SUMOTime, SUMOTime>>(181, std::pair< SUMOTime, SUMOTime>(3000, 4000)));   // straight in but potentially needing parallel parking
+            myManoeuverAngleTimes = car;
             break;
     }
 }
+
+
+void
+SUMOVTypeParameter::setManoeuvreAngleTimes(ManoeuvreAngleTimes&& angleTimes) {
+    myManoeuverAngleTimes = std::make_shared<const ManoeuvreAngleTimes>(std::move(angleTimes));
+}
+
 
 void
 SUMOVTypeParameter::write(OutputDevice& dev) const {
@@ -742,7 +740,7 @@ SUMOVTypeParameter::getJMParamString(const SumoXMLAttr attr, const std::string d
 SUMOTime
 SUMOVTypeParameter::getEntryManoeuvreTime(const int angle) const {
     SUMOTime last = 0;
-    for (std::pair<int, std::pair<SUMOTime, SUMOTime>> angleTime : myManoeuverAngleTimes) {
+    for (const auto& angleTime : *myManoeuverAngleTimes) {
         if (angle <= angleTime.first) {
             return (angleTime.second.first);
         } else {
@@ -755,7 +753,7 @@ SUMOVTypeParameter::getEntryManoeuvreTime(const int angle) const {
 SUMOTime
 SUMOVTypeParameter::getExitManoeuvreTime(const int angle) const {
     SUMOTime last = 0;
-    for (std::pair<int, std::pair<SUMOTime, SUMOTime>> angleTime : myManoeuverAngleTimes) {
+    for (const auto& angleTime : *myManoeuverAngleTimes) {
         if (angle <= angleTime.first) {
             return (angleTime.second.second);
         } else {
@@ -771,7 +769,7 @@ SUMOVTypeParameter::getManoeuverAngleTimesS() const {
 
     stream << std::fixed << std::setprecision(1);
     int count = 0;
-    for (std::pair<int, std::pair<SUMOTime, SUMOTime>> angleTime : myManoeuverAngleTimes) {
+    for (const auto& angleTime : *myManoeuverAngleTimes) {
         if (count++ > 0) {
             stream << ",";
         }
