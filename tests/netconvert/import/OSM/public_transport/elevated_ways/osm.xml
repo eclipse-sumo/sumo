@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6">
+    <node id="1" lat="52.0000" lon="13.0000">
+        <tag k="aerialway" v="yes"/>
+        <tag k="name" v="West"/>
+        <tag k="public_transport" v="stop_position"/>
+    </node>
+    <node id="2" lat="52.0000" lon="13.0010">
+        <tag k="aerialway" v="yes"/>
+        <tag k="name" v="Middle"/>
+        <tag k="public_transport" v="stop_position"/>
+    </node>
+    <node id="3" lat="52.0000" lon="13.0020">
+        <tag k="aerialway" v="yes"/>
+        <tag k="name" v="East"/>
+        <tag k="public_transport" v="stop_position"/>
+    </node>
+    <node id="4" lat="52.0005" lon="13.0010"/>
+    <node id="5" lat="51.9995" lon="13.0011"/>
+    <node id="11" lat="52.0020" lon="13.0000"/>
+    <node id="12" lat="52.0020" lon="13.0010">
+        <tag k="railway" v="signal"/>
+    </node>
+    <node id="13" lat="52.0020" lon="13.0020"/>
+    <node id="14" lat="52.0025" lon="13.0010"/>
+    <node id="15" lat="52.0015" lon="13.0011"/>
+    <node id="21" lat="52.0040" lon="13.0000"/>
+    <node id="22" lat="52.0040" lon="13.0010">
+        <tag k="railway" v="level_crossing"/>
+        <tag k="crossing:barrier" v="yes"/>
+    </node>
+    <node id="23" lat="52.0040" lon="13.0020"/>
+    <node id="24" lat="52.0045" lon="13.0010"/>
+    <node id="25" lat="52.0035" lon="13.0010"/>
+    <way id="101">
+        <nd ref="1"/><nd ref="2"/>
+        <tag k="aerialway" v="gondola"/>
+    </way>
+    <way id="102">
+        <nd ref="2"/><nd ref="3"/>
+        <tag k="aerialway" v="gondola"/>
+    </way>
+    <way id="201">
+        <nd ref="4"/><nd ref="2"/><nd ref="5"/>
+        <tag k="highway" v="footway"/>
+    </way>
+    <way id="301">
+        <nd ref="11"/><nd ref="12"/><nd ref="13"/>
+        <tag k="railway" v="monorail"/>
+    </way>
+    <way id="401">
+        <nd ref="14"/><nd ref="12"/><nd ref="15"/>
+        <tag k="highway" v="footway"/>
+    </way>
+    <way id="501">
+        <nd ref="21"/><nd ref="22"/><nd ref="23"/>
+        <tag k="railway" v="rail"/>
+    </way>
+    <way id="601">
+        <nd ref="24"/><nd ref="22"/><nd ref="25"/>
+        <tag k="highway" v="residential"/>
+    </way>
+    <relation id="1001">
+        <member type="way" ref="101" role=""/>
+        <member type="way" ref="102" role=""/>
+        <member type="node" ref="1" role="stop"/>
+        <member type="node" ref="2" role="stop"/>
+        <member type="node" ref="3" role="stop"/>
+        <tag k="type" v="route"/>
+        <tag k="route" v="aerialway"/>
+        <tag k="ref" v="G"/>
+        <tag k="name" v="Gondola"/>
+    </relation>
+</osm>
