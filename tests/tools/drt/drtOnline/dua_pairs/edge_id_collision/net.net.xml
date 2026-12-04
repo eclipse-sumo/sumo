@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02T05:13:47.968724+00:00 by Eclipse SUMO netconvert v1_28_0+0988-f91ca9f32
+To regenerate, save the node and edge inputs below as nodes.nod.xml and edges.edg.xml.
+Save the netconvert configuration below as netconvertConfiguration.xml.
+Run netconvert -c netconvertConfiguration.xml in that directory.
+
+Generator inputs:
+<nodes>
+    <node id="n0" x="0" y="0"/>
+    <node id="n1" x="100" y="0"/>
+    <node id="n2" x="100" y="100"/>
+    <node id="n3" x="0" y="100"/>
+</nodes>
+<edges>
+    <edge id="A" from="n0" to="n1" speed="10"/>
+    <edge id="A_B" from="n1" to="n2" speed="20"/>
+    <edge id="C" from="n2" to="n3" speed="10"/>
+    <edge id="B_C" from="n3" to="n0" speed="10" allow="taxi"/>
+</edges>
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="nodes.nod.xml"/>
+        <edge-files value="edges.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,100.00,100.00" origBoundary="0.00,0.00,100.00,100.00" projParameter="!"/>
+
+    <edge id="A" from="n0" to="n1" priority="-1">
+        <lane id="A_0" index="0" speed="10.00" length="100.00" shape="0.00,-1.60 100.00,-1.60"/>
+    </edge>
+    <edge id="A_B" from="n1" to="n2" priority="-1">
+        <lane id="A_B_0" index="0" speed="20.00" length="100.00" shape="101.60,0.00 101.60,100.00"/>
+    </edge>
+    <edge id="B_C" from="n3" to="n0" priority="-1">
+        <lane id="B_C_0" index="0" allow="taxi" speed="10.00" length="100.00" shape="-1.60,100.00 -1.60,0.00"/>
+    </edge>
+    <edge id="C" from="n2" to="n3" priority="-1">
+        <lane id="C_0" index="0" speed="10.00" length="100.00" shape="100.00,101.60 0.00,101.60"/>
+    </edge>
+
+    <junction id="n0" type="priority" x="0.00" y="0.00" incLanes="B_C_0" intLanes="" shape="-3.20,0.00 0.00,0.00 0.00,-3.20 -1.78,-2.84 -2.40,-2.40 -2.84,-1.78 -3.11,-0.98">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="n1" type="priority" x="100.00" y="0.00" incLanes="A_0" intLanes="" shape="100.00,0.00 103.20,0.00 102.84,-1.78 102.40,-2.40 101.78,-2.84 100.98,-3.11 100.00,-3.20">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="n2" type="priority" x="100.00" y="100.00" incLanes="A_B_0" intLanes="" shape="103.20,100.00 100.00,100.00 100.00,103.20 101.78,102.84 102.40,102.40 102.84,101.78 103.11,100.98">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="n3" type="priority" x="0.00" y="100.00" incLanes="C_0" intLanes="" shape="0.00,103.20 0.00,100.00 -3.20,100.00 -2.84,101.78 -2.40,102.40 -1.78,102.84 -0.98,103.11">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+
+    <connection from="A" to="A_B" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from="A_B" to="C" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from="B_C" to="A" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from="C" to="B_C" fromLane="0" toLane="0" dir="l" state="M"/>
+
+</net>
