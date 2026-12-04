@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2022-09-06 08:54:06 by Eclipse SUMO sumo Version v1_14_1+0851-e3ca057
+<!-- generated on 2026-12-04T07:33:39.094990+01:00 by Eclipse SUMO sumo v1_29_0+0007-a2d0287f519
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
         <net-file value="net.net.xml"/>
@@ -26,9 +26,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </output>
 
     <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
-        <pedestrian.model value="nonInteracting"/>
     </processing>
+
+    <persons>
+        <pedestrian.model value="nonInteracting"/>
+    </persons>
 
     <report>
         <xml-validation value="never"/>
@@ -36,7 +41,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <no-step-log value="true"/>
     </report>
 
-</configuration>
+</sumoConfiguration>
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
@@ -44,19 +49,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route edges="beg beg2left"/>
     </vehicle>
 
-    <vehicle id="train.0" type="train" depart="0.00" line="train" arrival="128.00">
+    <vehicle id="train.0" type="train" depart="0.00" line="train" arrival="134.00">
         <route edges="gneE0"/>
         <stop busStop="beg2left" until="10.00"/>
         <stop busStop="left2end" until="60.00"/>
     </vehicle>
 
-    <vehicle id="train.1" type="train" depart="300.00" line="train" arrival="428.00">
+    <vehicle id="train.1" type="train" depart="300.00" line="train" arrival="434.00">
         <route edges="gneE0"/>
         <stop busStop="beg2left" until="310.00"/>
         <stop busStop="left2end" until="360.00"/>
     </vehicle>
 
-    <person id="p0" depart="0.00" arrival="779.00">
+    <person id="p0" depart="0.00" arrival="785.00">
         <ride from="beg" to="beg2left" trainStop="beg2left" lines="p0_0"/>
         <ride from="gneE0" to="gneE0" trainStop="left2end" lines="train" intended="train.1" depart="310.00"/>
         <walk edges="left2end end"/>

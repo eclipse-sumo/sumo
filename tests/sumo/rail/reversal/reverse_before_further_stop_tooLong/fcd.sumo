@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-02T22:13:29.575758+01:00 by Eclipse SUMO sumo v1_28_0+0399-6a877122b51
+<!-- generated on 2026-12-04T07:34:13.074189+01:00 by Eclipse SUMO sumo v1_29_0+0007-a2d0287f519
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -203,52 +203,52 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="light_rail_S46:0.0" x="100.00" y="-242.84" angle="180.00" type="light_rail" speed="20.00" pos="40.96" lane="h_0" slope="0.00"/>
     </timestep>
     <timestep time="52.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-263.84" angle="180.00" type="light_rail" speed="21.00" pos="61.96" lane="h_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-262.42" angle="180.00" type="light_rail" speed="19.58" pos="60.54" lane="h_0" slope="0.00"/>
     </timestep>
     <timestep time="53.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-285.84" angle="180.00" type="light_rail" speed="22.00" pos="83.96" lane="h_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-280.70" angle="180.00" type="light_rail" speed="18.28" pos="78.82" lane="h_0" slope="0.00"/>
     </timestep>
     <timestep time="54.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-308.74" angle="180.00" type="light_rail" speed="23.00" pos="8.74" lane="branch_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-297.68" angle="180.00" type="light_rail" speed="16.98" pos="95.80" lane="h_0" slope="0.00"/>
     </timestep>
     <timestep time="55.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-330.65" angle="180.00" type="light_rail" speed="21.91" pos="30.65" lane="branch_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-313.25" angle="180.00" type="light_rail" speed="15.68" pos="13.25" lane="branch_0" slope="0.00"/>
     </timestep>
     <timestep time="56.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-349.55" angle="180.00" type="light_rail" speed="18.91" pos="49.55" lane="branch_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-327.63" angle="180.00" type="light_rail" speed="14.38" pos="27.63" lane="branch_0" slope="0.00"/>
     </timestep>
     <timestep time="57.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-365.46" angle="180.00" type="light_rail" speed="15.91" pos="65.46" lane="branch_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-340.71" angle="180.00" type="light_rail" speed="13.08" pos="40.71" lane="branch_0" slope="0.00"/>
     </timestep>
     <timestep time="58.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-378.37" angle="180.00" type="light_rail" speed="12.91" pos="78.37" lane="branch_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-352.49" angle="180.00" type="light_rail" speed="11.78" pos="52.49" lane="branch_0" slope="0.00"/>
     </timestep>
     <timestep time="59.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-388.28" angle="180.00" type="light_rail" speed="9.91" pos="88.28" lane="branch_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-362.97" angle="180.00" type="light_rail" speed="10.48" pos="62.97" lane="branch_0" slope="0.00"/>
     </timestep>
     <timestep time="60.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-395.18" angle="180.00" type="light_rail" speed="6.91" pos="95.18" lane="branch_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-372.15" angle="180.00" type="light_rail" speed="9.18" pos="72.15" lane="branch_0" slope="0.00"/>
     </timestep>
     <timestep time="61.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-399.09" angle="180.00" type="light_rail" speed="3.91" pos="99.09" lane="branch_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-380.03" angle="180.00" type="light_rail" speed="7.88" pos="80.03" lane="branch_0" slope="0.00"/>
     </timestep>
     <timestep time="62.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-400.00" angle="180.00" type="light_rail" speed="0.91" pos="100.00" lane="branch_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-386.60" angle="180.00" type="light_rail" speed="6.58" pos="86.60" lane="branch_0" slope="0.00"/>
     </timestep>
     <timestep time="63.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-400.00" angle="180.00" type="light_rail" speed="0.00" pos="100.00" lane="branch_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-391.88" angle="180.00" type="light_rail" speed="5.28" pos="91.88" lane="branch_0" slope="0.00"/>
     </timestep>
     <timestep time="64.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-250.00" angle="0.00" type="light_rail" speed="0.00" pos="50.00" lane="-h_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-395.86" angle="180.00" type="light_rail" speed="3.98" pos="95.86" lane="branch_0" slope="0.00"/>
     </timestep>
     <timestep time="65.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-250.00" angle="0.00" type="light_rail" speed="0.00" pos="50.00" lane="-h_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-398.54" angle="180.00" type="light_rail" speed="2.68" pos="98.54" lane="branch_0" slope="0.00"/>
     </timestep>
     <timestep time="66.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-250.00" angle="0.00" type="light_rail" speed="0.00" pos="50.00" lane="-h_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-399.92" angle="180.00" type="light_rail" speed="1.38" pos="99.92" lane="branch_0" slope="0.00"/>
     </timestep>
     <timestep time="67.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-250.00" angle="0.00" type="light_rail" speed="0.00" pos="50.00" lane="-h_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-400.00" angle="180.00" type="light_rail" speed="0.08" pos="100.00" lane="branch_0" slope="0.00"/>
     </timestep>
     <timestep time="68.00">
         <vehicle id="light_rail_S46:0.0" x="100.00" y="-250.00" angle="0.00" type="light_rail" speed="0.00" pos="50.00" lane="-h_0" slope="0.00"/>
@@ -332,109 +332,109 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="light_rail_S46:0.0" x="100.00" y="-250.00" angle="0.00" type="light_rail" speed="0.00" pos="50.00" lane="-h_0" slope="0.00"/>
     </timestep>
     <timestep time="95.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-249.00" angle="0.00" type="light_rail" speed="1.00" pos="51.00" lane="-h_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-250.00" angle="0.00" type="light_rail" speed="0.00" pos="50.00" lane="-h_0" slope="0.00"/>
     </timestep>
     <timestep time="96.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-247.00" angle="0.00" type="light_rail" speed="2.00" pos="53.00" lane="-h_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-250.00" angle="0.00" type="light_rail" speed="0.00" pos="50.00" lane="-h_0" slope="0.00"/>
     </timestep>
     <timestep time="97.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-244.00" angle="0.00" type="light_rail" speed="3.00" pos="56.00" lane="-h_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-250.00" angle="0.00" type="light_rail" speed="0.00" pos="50.00" lane="-h_0" slope="0.00"/>
     </timestep>
     <timestep time="98.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-240.00" angle="0.00" type="light_rail" speed="4.00" pos="60.00" lane="-h_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-250.00" angle="0.00" type="light_rail" speed="0.00" pos="50.00" lane="-h_0" slope="0.00"/>
     </timestep>
     <timestep time="99.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-235.00" angle="0.00" type="light_rail" speed="5.00" pos="65.00" lane="-h_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-249.00" angle="0.00" type="light_rail" speed="1.00" pos="51.00" lane="-h_0" slope="0.00"/>
     </timestep>
     <timestep time="100.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-229.00" angle="0.00" type="light_rail" speed="6.00" pos="71.00" lane="-h_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-247.00" angle="0.00" type="light_rail" speed="2.00" pos="53.00" lane="-h_0" slope="0.00"/>
     </timestep>
     <timestep time="101.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-222.00" angle="0.00" type="light_rail" speed="7.00" pos="78.00" lane="-h_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-244.00" angle="0.00" type="light_rail" speed="3.00" pos="56.00" lane="-h_0" slope="0.00"/>
     </timestep>
     <timestep time="102.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-214.00" angle="0.00" type="light_rail" speed="8.00" pos="86.00" lane="-h_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-240.00" angle="0.00" type="light_rail" speed="4.00" pos="60.00" lane="-h_0" slope="0.00"/>
     </timestep>
     <timestep time="103.00">
-        <vehicle id="light_rail_S46:0.0" x="100.00" y="-205.00" angle="0.00" type="light_rail" speed="9.00" pos="95.00" lane="-h_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-235.00" angle="0.00" type="light_rail" speed="5.00" pos="65.00" lane="-h_0" slope="0.00"/>
     </timestep>
     <timestep time="104.00">
-        <vehicle id="light_rail_S46:0.0" x="102.25" y="-195.50" angle="7.16" type="light_rail" speed="10.00" pos="0.33" lane="g_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-229.00" angle="0.00" type="light_rail" speed="6.00" pos="71.00" lane="-h_0" slope="0.00"/>
     </timestep>
     <timestep time="105.00">
-        <vehicle id="light_rail_S46:0.0" x="107.17" y="-185.66" angle="23.19" type="light_rail" speed="11.00" pos="11.33" lane="g_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-222.00" angle="0.00" type="light_rail" speed="7.00" pos="78.00" lane="-h_0" slope="0.00"/>
     </timestep>
     <timestep time="106.00">
-        <vehicle id="light_rail_S46:0.0" x="112.54" y="-174.93" angle="26.57" type="light_rail" speed="12.00" pos="23.33" lane="g_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-214.00" angle="0.00" type="light_rail" speed="8.00" pos="86.00" lane="-h_0" slope="0.00"/>
     </timestep>
     <timestep time="107.00">
-        <vehicle id="light_rail_S46:0.0" x="118.35" y="-163.30" angle="26.57" type="light_rail" speed="13.00" pos="36.33" lane="g_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="100.00" y="-205.00" angle="0.00" type="light_rail" speed="9.00" pos="95.00" lane="-h_0" slope="0.00"/>
     </timestep>
     <timestep time="108.00">
-        <vehicle id="light_rail_S46:0.0" x="124.61" y="-150.78" angle="26.57" type="light_rail" speed="14.00" pos="50.33" lane="g_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="102.25" y="-195.50" angle="7.16" type="light_rail" speed="10.00" pos="0.33" lane="g_0" slope="0.00"/>
     </timestep>
     <timestep time="109.00">
-        <vehicle id="light_rail_S46:0.0" x="134.99" y="-140.01" angle="40.75" type="light_rail" speed="15.00" pos="65.33" lane="g_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="107.17" y="-185.66" angle="23.19" type="light_rail" speed="11.00" pos="11.33" lane="g_0" slope="0.00"/>
     </timestep>
     <timestep time="110.00">
-        <vehicle id="light_rail_S46:0.0" x="146.31" y="-128.69" angle="45.00" type="light_rail" speed="16.00" pos="81.33" lane="g_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="112.54" y="-174.93" angle="26.57" type="light_rail" speed="12.00" pos="23.33" lane="g_0" slope="0.00"/>
     </timestep>
     <timestep time="111.00">
-        <vehicle id="light_rail_S46:0.0" x="160.54" y="-119.73" angle="56.82" type="light_rail" speed="17.00" pos="98.33" lane="g_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="118.35" y="-163.30" angle="26.57" type="light_rail" speed="13.00" pos="36.33" lane="g_0" slope="0.00"/>
     </timestep>
     <timestep time="112.00">
-        <vehicle id="light_rail_S46:0.0" x="176.64" y="-111.68" angle="63.43" type="light_rail" speed="18.00" pos="116.33" lane="g_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="124.61" y="-150.78" angle="26.57" type="light_rail" speed="14.00" pos="50.33" lane="g_0" slope="0.00"/>
     </timestep>
     <timestep time="113.00">
-        <vehicle id="light_rail_S46:0.0" x="193.60" y="-103.12" angle="63.22" type="light_rail" speed="19.00" pos="1.15" lane=":2_0_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="134.99" y="-140.01" angle="40.75" type="light_rail" speed="15.00" pos="65.33" lane="g_0" slope="0.00"/>
     </timestep>
     <timestep time="114.00">
-        <vehicle id="light_rail_S46:0.0" x="212.84" y="-100.00" angle="82.59" type="light_rail" speed="20.00" pos="10.96" lane="end_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="146.31" y="-128.69" angle="45.00" type="light_rail" speed="16.00" pos="81.33" lane="g_0" slope="0.00"/>
     </timestep>
     <timestep time="115.00">
-        <vehicle id="light_rail_S46:0.0" x="231.71" y="-100.00" angle="90.00" type="light_rail" speed="18.86" pos="29.83" lane="end_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="160.54" y="-119.73" angle="56.82" type="light_rail" speed="17.00" pos="98.33" lane="g_0" slope="0.00"/>
     </timestep>
     <timestep time="116.00">
-        <vehicle id="light_rail_S46:0.0" x="247.57" y="-100.00" angle="90.00" type="light_rail" speed="15.86" pos="45.69" lane="end_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="176.15" y="-111.93" angle="63.43" type="light_rail" speed="17.45" pos="115.79" lane="g_0" slope="0.00"/>
     </timestep>
     <timestep time="117.00">
-        <vehicle id="light_rail_S46:0.0" x="260.43" y="-100.00" angle="90.00" type="light_rail" speed="12.86" pos="58.55" lane="end_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="190.59" y="-104.70" angle="63.43" type="light_rail" speed="16.15" pos="131.94" lane="g_0" slope="0.00"/>
     </timestep>
     <timestep time="118.00">
-        <vehicle id="light_rail_S46:0.0" x="270.29" y="-100.00" angle="90.00" type="light_rail" speed="9.86" pos="68.41" lane="end_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="204.30" y="-100.00" angle="69.56" type="light_rail" speed="14.85" pos="2.42" lane="end_0" slope="0.00"/>
     </timestep>
     <timestep time="119.00">
-        <vehicle id="light_rail_S46:0.0" x="277.16" y="-100.00" angle="90.00" type="light_rail" speed="6.86" pos="75.28" lane="end_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="217.85" y="-100.00" angle="89.33" type="light_rail" speed="13.55" pos="15.97" lane="end_0" slope="0.00"/>
     </timestep>
     <timestep time="120.00">
-        <vehicle id="light_rail_S46:0.0" x="281.02" y="-100.00" angle="90.00" type="light_rail" speed="3.86" pos="79.14" lane="end_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="230.11" y="-100.00" angle="90.00" type="light_rail" speed="12.25" pos="28.23" lane="end_0" slope="0.00"/>
     </timestep>
     <timestep time="121.00">
-        <vehicle id="light_rail_S46:0.0" x="281.88" y="-100.00" angle="90.00" type="light_rail" speed="0.86" pos="80.00" lane="end_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="241.06" y="-100.00" angle="90.00" type="light_rail" speed="10.95" pos="39.18" lane="end_0" slope="0.00"/>
     </timestep>
     <timestep time="122.00">
-        <vehicle id="light_rail_S46:0.0" x="281.88" y="-100.00" angle="90.00" type="light_rail" speed="0.00" pos="80.00" lane="end_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="250.71" y="-100.00" angle="90.00" type="light_rail" speed="9.65" pos="48.83" lane="end_0" slope="0.00"/>
     </timestep>
     <timestep time="123.00">
-        <vehicle id="light_rail_S46:0.0" x="281.88" y="-100.00" angle="90.00" type="light_rail" speed="0.00" pos="80.00" lane="end_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="259.06" y="-100.00" angle="90.00" type="light_rail" speed="8.35" pos="57.18" lane="end_0" slope="0.00"/>
     </timestep>
     <timestep time="124.00">
-        <vehicle id="light_rail_S46:0.0" x="281.88" y="-100.00" angle="90.00" type="light_rail" speed="0.00" pos="80.00" lane="end_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="266.12" y="-100.00" angle="90.00" type="light_rail" speed="7.05" pos="64.24" lane="end_0" slope="0.00"/>
     </timestep>
     <timestep time="125.00">
-        <vehicle id="light_rail_S46:0.0" x="281.88" y="-100.00" angle="90.00" type="light_rail" speed="0.00" pos="80.00" lane="end_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="271.87" y="-100.00" angle="90.00" type="light_rail" speed="5.75" pos="69.99" lane="end_0" slope="0.00"/>
     </timestep>
     <timestep time="126.00">
-        <vehicle id="light_rail_S46:0.0" x="281.88" y="-100.00" angle="90.00" type="light_rail" speed="0.00" pos="80.00" lane="end_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="276.32" y="-100.00" angle="90.00" type="light_rail" speed="4.45" pos="74.44" lane="end_0" slope="0.00"/>
     </timestep>
     <timestep time="127.00">
-        <vehicle id="light_rail_S46:0.0" x="281.88" y="-100.00" angle="90.00" type="light_rail" speed="0.00" pos="80.00" lane="end_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="279.47" y="-100.00" angle="90.00" type="light_rail" speed="3.15" pos="77.59" lane="end_0" slope="0.00"/>
     </timestep>
     <timestep time="128.00">
-        <vehicle id="light_rail_S46:0.0" x="281.88" y="-100.00" angle="90.00" type="light_rail" speed="0.00" pos="80.00" lane="end_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="281.33" y="-100.00" angle="90.00" type="light_rail" speed="1.85" pos="79.45" lane="end_0" slope="0.00"/>
     </timestep>
     <timestep time="129.00">
-        <vehicle id="light_rail_S46:0.0" x="281.88" y="-100.00" angle="90.00" type="light_rail" speed="0.00" pos="80.00" lane="end_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="281.88" y="-100.00" angle="90.00" type="light_rail" speed="0.55" pos="80.00" lane="end_0" slope="0.00"/>
     </timestep>
     <timestep time="130.00">
         <vehicle id="light_rail_S46:0.0" x="281.88" y="-100.00" angle="90.00" type="light_rail" speed="0.00" pos="80.00" lane="end_0" slope="0.00"/>
@@ -506,27 +506,41 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="light_rail_S46:0.0" x="281.88" y="-100.00" angle="90.00" type="light_rail" speed="0.00" pos="80.00" lane="end_0" slope="0.00"/>
     </timestep>
     <timestep time="153.00">
-        <vehicle id="light_rail_S46:0.0" x="282.88" y="-100.00" angle="90.00" type="light_rail" speed="1.00" pos="81.00" lane="end_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="281.88" y="-100.00" angle="90.00" type="light_rail" speed="0.00" pos="80.00" lane="end_0" slope="0.00"/>
     </timestep>
     <timestep time="154.00">
-        <vehicle id="light_rail_S46:0.0" x="284.88" y="-100.00" angle="90.00" type="light_rail" speed="2.00" pos="83.00" lane="end_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="281.88" y="-100.00" angle="90.00" type="light_rail" speed="0.00" pos="80.00" lane="end_0" slope="0.00"/>
     </timestep>
     <timestep time="155.00">
-        <vehicle id="light_rail_S46:0.0" x="287.88" y="-100.00" angle="90.00" type="light_rail" speed="3.00" pos="86.00" lane="end_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="281.88" y="-100.00" angle="90.00" type="light_rail" speed="0.00" pos="80.00" lane="end_0" slope="0.00"/>
     </timestep>
     <timestep time="156.00">
-        <vehicle id="light_rail_S46:0.0" x="291.88" y="-100.00" angle="90.00" type="light_rail" speed="4.00" pos="90.00" lane="end_0" slope="0.00"/>
+        <vehicle id="light_rail_S46:0.0" x="281.88" y="-100.00" angle="90.00" type="light_rail" speed="0.00" pos="80.00" lane="end_0" slope="0.00"/>
     </timestep>
     <timestep time="157.00">
+        <vehicle id="light_rail_S46:0.0" x="281.88" y="-100.00" angle="90.00" type="light_rail" speed="0.00" pos="80.00" lane="end_0" slope="0.00"/>
+    </timestep>
+    <timestep time="158.00">
+        <vehicle id="light_rail_S46:0.0" x="281.88" y="-100.00" angle="90.00" type="light_rail" speed="0.00" pos="80.00" lane="end_0" slope="0.00"/>
+    </timestep>
+    <timestep time="159.00">
+        <vehicle id="light_rail_S46:0.0" x="281.88" y="-100.00" angle="90.00" type="light_rail" speed="0.00" pos="80.00" lane="end_0" slope="0.00"/>
+    </timestep>
+    <timestep time="160.00">
+        <vehicle id="light_rail_S46:0.0" x="282.88" y="-100.00" angle="90.00" type="light_rail" speed="1.00" pos="81.00" lane="end_0" slope="0.00"/>
+    </timestep>
+    <timestep time="161.00">
+        <vehicle id="light_rail_S46:0.0" x="284.88" y="-100.00" angle="90.00" type="light_rail" speed="2.00" pos="83.00" lane="end_0" slope="0.00"/>
+    </timestep>
+    <timestep time="162.00">
+        <vehicle id="light_rail_S46:0.0" x="287.88" y="-100.00" angle="90.00" type="light_rail" speed="3.00" pos="86.00" lane="end_0" slope="0.00"/>
+    </timestep>
+    <timestep time="163.00">
+        <vehicle id="light_rail_S46:0.0" x="291.88" y="-100.00" angle="90.00" type="light_rail" speed="4.00" pos="90.00" lane="end_0" slope="0.00"/>
+    </timestep>
+    <timestep time="164.00">
         <vehicle id="light_rail_S46:0.0" x="296.88" y="-100.00" angle="90.00" type="light_rail" speed="5.00" pos="95.00" lane="end_0" slope="0.00"/>
     </timestep>
-    <timestep time="158.00"/>
-    <timestep time="159.00"/>
-    <timestep time="160.00"/>
-    <timestep time="161.00"/>
-    <timestep time="162.00"/>
-    <timestep time="163.00"/>
-    <timestep time="164.00"/>
     <timestep time="165.00"/>
     <timestep time="166.00"/>
     <timestep time="167.00"/>
