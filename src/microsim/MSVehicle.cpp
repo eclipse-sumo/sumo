@@ -3218,7 +3218,6 @@ MSVehicle::adaptToLeaders(const MSLeaderInfo& ahead, double latOffset,
     for (int sublane = rightmost; sublane <= leftmost; ++sublane) {
         const MSVehicle* pred = ahead[sublane];
         if (pred != nullptr && pred != this) {
-            // @todo avoid multiple adaptations to the same leader
             const double predBack = pred->getBackPositionOnLane(lane);
             double gap = (lastLink == nullptr
                           ? predBack - myState.myPos - getVehicleType().getMinGap()
@@ -3262,6 +3261,14 @@ MSVehicle::adaptToLeaders(const MSLeaderInfo& ahead, double latOffset,
                 adaptToOncomingLeader(std::make_pair(pred, gap), lastLink, v, vLinkPass);
             } else {
                 adaptToLeader(std::make_pair(pred, gap), seen, lastLink, v, vLinkPass);
+            }
+            // With Krauss and no perception errors or future speed update, the same
+            // leader imposes the same restriction in every consecutive sublane.
+            if (sublane < leftmost && ahead[sublane + 1] == pred && lastLink == nullptr
+                    && !hasDriverState() && getCarFollowModel().getModelID() == SUMO_TAG_CF_KRAUSS) {
+                do {
+                    ++sublane;
+                } while (sublane < leftmost && ahead[sublane + 1] == pred);
             }
         }
     }
