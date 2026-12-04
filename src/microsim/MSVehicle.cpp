@@ -4472,12 +4472,6 @@ MSVehicle::checkReversal(bool& canReverse, double speedThreshold, double seen) c
 
 void
 MSVehicle::processLaneAdvances(std::vector<MSLane*>& passedLanes, std::string& emergencyReason) {
-    for (std::vector<MSLane*>::reverse_iterator i = myFurtherLanes.rbegin(); i != myFurtherLanes.rend(); ++i) {
-        passedLanes.push_back(*i);
-    }
-    if (passedLanes.size() == 0 || passedLanes.back() != myLane) {
-        passedLanes.push_back(myLane);
-    }
     // let trains reverse direction
     bool reverseTrain = false;
     checkReversal(reverseTrain);
@@ -4493,8 +4487,18 @@ MSVehicle::processLaneAdvances(std::vector<MSLane*>& passedLanes, std::string& e
         }
 #endif
     }
+    const bool pastLaneEnd = myState.myPos > myLane->getLength();
+    // The current lane alone cannot contribute to further lane occupation.
+    if (pastLaneEnd || !myFurtherLanes.empty()) {
+        for (auto i = myFurtherLanes.rbegin(); i != myFurtherLanes.rend(); ++i) {
+            passedLanes.push_back(*i);
+        }
+        if (passedLanes.empty() || passedLanes.back() != myLane) {
+            passedLanes.push_back(myLane);
+        }
+    }
     // move on lane(s)
-    if (myState.myPos > myLane->getLength()) {
+    if (pastLaneEnd) {
         // The vehicle has moved at least to the next lane (maybe it passed even more than one)
         if (myCurrEdge != myRoute->end() - 1) {
             MSLane* approachedLane = myLane;
