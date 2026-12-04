@@ -197,4 +197,12 @@ private:
 
     /// @brief Invalidated assignment operator.
     MELoop& operator=(const MELoop&);
+
+    struct SegmentPosition {
+        double offset;
+        MESegment* segment;
+    };
+
+    /// @brief Periodic segment positions for edges with many segments
+    std::map<int, std::vector<SegmentPosition>> myEdgeSegmentPositions;
 };
