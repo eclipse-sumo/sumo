@@ -30,10 +30,9 @@ import os
 import sys
 import csv
 
-sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
-from sumolib.visualization import helpers  # noqa
+sys.path.insert(0, os.path.join(os.environ['SUMO_HOME'], 'tools'))
+from sumolib._plot_options import addInteractionOptions, addPlotOptions  # noqa
 from sumolib.options import ArgumentParser  # noqa
-import matplotlib.pyplot as plt  # noqa
 
 
 def readValues(file, verbose, columns):
@@ -63,10 +62,13 @@ def main(args=None):
     ap.add_argument("--columns", dest="columns",
                     default=None, help="Defines which columns shall be plotted")
     # standard plot options
-    helpers.addInteractionOptions(ap)
-    helpers.addPlotOptions(ap)
+    addInteractionOptions(ap)
+    addPlotOptions(ap)
     # parse
     options = ap.parse_args(args=args)
+
+    import matplotlib.pyplot as plt
+    from sumolib.visualization import helpers
 
     if options.input is None:
         print("Error: an input file must be given")

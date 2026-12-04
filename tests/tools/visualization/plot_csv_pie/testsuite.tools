@@ -1,3 +1,6 @@
+# Export options without Matplotlib
+save_template
+
 # a somehow basic example (colormap is changed and no legend is shown)
 paradigm
 

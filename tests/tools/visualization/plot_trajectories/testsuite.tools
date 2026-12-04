@@ -17,3 +17,6 @@ kilometrage
 # handle missing distance attrs
 kilometrage_missing
 leaderGap
+
+# Generate the tool template without Matplotlib
+save_template

@@ -42,7 +42,6 @@ import re
 import sys
 from collections import defaultdict
 import fnmatch
-import matplotlib.pyplot as plt
 
 try:
     import xml.etree.cElementTree as ET
@@ -50,11 +49,11 @@ except ImportError as e:
     print("recovering from ImportError '%s'" % e)
     import xml.etree.ElementTree as ET
 
-sys.path.append(os.path.join(os.path.dirname(sys.argv[0]), '..'))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
 from sumolib import openz  # noqa
 from sumolib.miscutils import uMin, uMax, parseTime, short_names  # noqa
 from sumolib.options import ArgumentParser, RawDescriptionHelpFormatter  # noqa
-import sumolib.visualization.helpers  # noqa
+from sumolib._plot_options import addInteractionOptions, addPlotOptions  # noqa
 
 INDEX_ATTR = "@INDEX"
 RANK_ATTR = "@RANK"
@@ -129,8 +128,8 @@ def getOptions(args=None):
                          category="visualization",
                          help="Use a standard XML-parser instead of a faster regex-based parser")
     optParser.add_option("-v", "--verbose", action="store_true", default=False, help="tell me what you are doing")
-    sumolib.visualization.helpers.addPlotOptions(optParser)
-    sumolib.visualization.helpers.addInteractionOptions(optParser)
+    addPlotOptions(optParser)
+    addInteractionOptions(optParser)
 
     options = optParser.parse_args(args=args)
 
@@ -579,8 +578,10 @@ def makeNumeric(val):
 
 
 def applyTicks(d, xyIndex, ticksFile):
+    from sumolib.visualization.helpers import parseTicks
+
     mapping = dict()
-    offsets, labels = sumolib.visualization.helpers.parseTicks(ticksFile, mapping)
+    offsets, labels = parseTicks(ticksFile, mapping)
     l2o = dict(zip(labels, offsets))
     if mapping:
         l2oMapped = {}
@@ -615,6 +616,8 @@ def applyTicks(d, xyIndex, ticksFile):
 
 
 def main(options):
+    import matplotlib.pyplot as plt
+    from sumolib.visualization.helpers import closeFigure
 
     dataStream = getDataStream(options)
 
@@ -807,7 +810,7 @@ def main(options):
         write_csv(data, options.csv_output)
 
     ax = fig.axes[0]
-    sumolib.visualization.helpers.closeFigure(fig, ax, options)
+    closeFigure(fig, ax, options)
 
 
 if __name__ == "__main__":
