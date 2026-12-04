@@ -26,8 +26,7 @@ root element of the input file such as
 <routes xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://sumo.dlr.de/xsd/routes_file.xsd">
 ```
 
-When setting the validation options to *always* the schemata for networks, additional files and routes
-are pre-parsed from the local [schema file](#schema_files). For all other file types a missing declaration will lead to an error in this case.
+With *always*, SUMO preloads the bundled [schemas](#schema_files) for networks, additional files and routes when they are available. It uses those cached schemas for these file types regardless of the schema declaration in the input. Other file types require a schema declaration in *always* mode.
 
 The validation option *auto* (which was the default before SUMO 1.15.0) in contrast only validates the file
 if the schema declaration is present. It tries to parse the schema first from the local path,
