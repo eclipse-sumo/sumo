@@ -1,0 +1,13 @@
+<edges>
+    <edge id="divergeApproach" from="divergeStart" to="divergeSwitch" allow="tram" spreadType="center"/>
+    <edge id="divergeTrack" from="divergeSwitch" to="divergeTrackEnd" allow="tram" spreadType="center"/>
+    <edge id="divergeExit" from="divergeTrackEnd" to="divergeEnd" allow="tram" spreadType="center"/>
+    <edge id="divergeBranch" from="divergeSwitch" to="divergeBranchEnd" allow="tram" spreadType="center"/>
+    <edge id="divergeRoad" from="divergeRoadStart" to="divergeRoadEnd" allow="passenger" spreadType="center"/>
+
+    <edge id="mergeApproach" from="mergeStart" to="mergeTrackStart" allow="tram" spreadType="center"/>
+    <edge id="mergeTrack" from="mergeTrackStart" to="mergeSwitch" allow="tram" spreadType="center"/>
+    <edge id="mergeExit" from="mergeSwitch" to="mergeEnd" allow="tram" spreadType="center"/>
+    <edge id="mergeBranch" from="mergeBranchStart" to="mergeSwitch" allow="tram" spreadType="center"/>
+    <edge id="mergeRoad" from="mergeRoadStart" to="mergeRoadEnd" allow="passenger" spreadType="center"/>
+</edges>

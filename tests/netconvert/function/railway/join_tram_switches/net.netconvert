@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04T10:27:34.915950+00:00 by Eclipse SUMO netconvert v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <edges.join-tram-dist value="2"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="50.00,0.00" convBoundary="0.00,0.00,200.00,101.00" origBoundary="-50.00,0.00,150.00,101.00" projParameter="!"/>
+
+    <edge id=":divergeRoadEnd_0" function="internal">
+        <lane id=":divergeRoadEnd_0_0" index="0" allow="tram" speed="13.89" length="1.00" shape="150.00,1.00 150.00,0.00"/>
+    </edge>
+    <edge id=":divergeRoadStart_0" function="internal">
+        <lane id=":divergeRoadStart_0_0" index="0" allow="tram" speed="13.89" length="3.87" shape="54.74,0.00 51.00,1.00"/>
+    </edge>
+    <edge id=":divergeSwitch_0" function="internal">
+        <lane id=":divergeSwitch_0_0" index="0" allow="tram" speed="13.89" length="6.42" shape="48.12,0.00 54.54,0.00"/>
+    </edge>
+    <edge id=":divergeSwitch_1" function="internal">
+        <lane id=":divergeSwitch_1_0" index="0" allow="tram" speed="13.89" length="10.19" shape="48.12,0.00 51.05,0.26 52.96,1.01 54.77,2.18 57.40,3.70"/>
+    </edge>
+    <edge id=":mergeRoadEnd_0" function="internal">
+        <lane id=":mergeRoadEnd_0_0" index="0" allow="tram" speed="13.89" length="3.87" shape="149.00,101.00 145.26,100.00"/>
+    </edge>
+    <edge id=":mergeRoadStart_0" function="internal">
+        <lane id=":mergeRoadStart_0_0" index="0" allow="tram" speed="13.89" length="1.00" shape="50.00,100.00 50.00,101.00"/>
+    </edge>
+    <edge id=":mergeSwitch_0" function="internal">
+        <lane id=":mergeSwitch_0_0" index="0" allow="tram" speed="13.89" length="10.19" shape="142.60,96.30 145.23,97.82 147.04,98.99 148.95,99.74 151.88,100.00"/>
+    </edge>
+    <edge id=":mergeSwitch_1" function="internal">
+        <lane id=":mergeSwitch_1_0" index="0" allow="tram" speed="13.89" length="6.42" shape="145.46,100.00 151.88,100.00"/>
+    </edge>
+
+    <edge id="divergeApproach" from="divergeStart" to="divergeSwitch" priority="-1" spreadType="center">
+        <lane id="divergeApproach_0" index="0" allow="tram" speed="13.89" length="48.12" shape="0.00,0.00 48.12,0.00"/>
+    </edge>
+    <edge id="divergeBranch" from="divergeSwitch" to="divergeBranchEnd" priority="-1" spreadType="center">
+        <lane id="divergeBranch_0" index="0" allow="tram" speed="13.89" length="47.62" shape="57.40,3.70 100.00,25.00"/>
+    </edge>
+    <edge id="divergeExit" from="divergeRoadEnd" to="divergeEnd" priority="-1" spreadType="center" shape="150.00,0.00 200.00,0.00">
+        <lane id="divergeExit_0" index="0" allow="tram" speed="13.89" length="50.00" shape="150.00,0.00 200.00,0.00"/>
+    </edge>
+    <edge id="divergeRoad" from="divergeRoadStart" to="divergeRoadEnd" priority="-1" spreadType="center">
+        <lane id="divergeRoad_0" index="0" allow="passenger tram" speed="13.89" length="99.00" shape="51.00,1.00 150.00,1.00"/>
+    </edge>
+    <edge id="divergeTrack#0" from="divergeSwitch" to="divergeRoadStart" priority="-1" spreadType="center" shape="50.00,0.00 51.00,0.00">
+        <lane id="divergeTrack#0_0" index="0" allow="tram" speed="13.89" length="0.20" shape="54.54,0.00 54.74,0.00"/>
+    </edge>
+    <edge id="mergeApproach" from="mergeStart" to="mergeRoadStart" priority="-1" spreadType="center" shape="0.00,100.00 50.00,100.00">
+        <lane id="mergeApproach_0" index="0" allow="tram" speed="13.89" length="50.00" shape="0.00,100.00 50.00,100.00"/>
+    </edge>
+    <edge id="mergeBranch" from="mergeBranchStart" to="mergeSwitch" priority="-1" spreadType="center">
+        <lane id="mergeBranch_0" index="0" allow="tram" speed="13.89" length="47.62" shape="100.00,75.00 142.60,96.30"/>
+    </edge>
+    <edge id="mergeExit" from="mergeSwitch" to="mergeEnd" priority="-1" spreadType="center">
+        <lane id="mergeExit_0" index="0" allow="tram" speed="13.89" length="48.12" shape="151.88,100.00 200.00,100.00"/>
+    </edge>
+    <edge id="mergeRoad" from="mergeRoadStart" to="mergeRoadEnd" priority="-1" spreadType="center">
+        <lane id="mergeRoad_0" index="0" allow="passenger tram" speed="13.89" length="99.00" shape="50.00,101.00 149.00,101.00"/>
+    </edge>
+    <edge id="mergeTrack" from="mergeRoadEnd" to="mergeSwitch" priority="-1" spreadType="center" shape="149.00,100.00 150.00,100.00">
+        <lane id="mergeTrack_0" index="0" allow="tram" speed="13.89" length="0.20" shape="145.26,100.00 145.46,100.00"/>
+    </edge>
+
+    <junction id="divergeBranchEnd" type="dead_end" x="100.00" y="25.00" incLanes="divergeBranch_0" intLanes="" shape="100.72,23.57 99.28,26.43"/>
+    <junction id="divergeEnd" type="dead_end" x="200.00" y="0.00" incLanes="divergeExit_0" intLanes="" shape="200.00,-1.60 200.00,1.60"/>
+    <junction id="divergeRoadEnd" type="priority" x="150.00" y="1.00" incLanes="divergeRoad_0" intLanes=":divergeRoadEnd_0_0" shape="150.00,1.60 150.00,-0.60 150.00,2.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="divergeRoadStart" type="priority" x="51.00" y="1.00" incLanes="divergeTrack#0_0" intLanes=":divergeRoadStart_0_0" shape="51.00,2.60 51.00,-1.60 51.00,1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="divergeStart" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,1.60 0.00,-1.60"/>
+    <junction id="divergeSwitch" type="priority" x="50.00" y="0.00" incLanes="divergeApproach_0" intLanes=":divergeSwitch_0_0 :divergeSwitch_1_0" shape="56.69,5.13 58.12,2.27 58.28,1.60 58.28,-1.60 48.12,-1.60 48.12,1.60 51.48,2.06 52.59,2.59 53.66,3.30 54.94,4.15">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="mergeBranchStart" type="dead_end" x="100.00" y="75.00" incLanes="" intLanes="" shape="99.28,76.43 100.72,73.57"/>
+    <junction id="mergeEnd" type="dead_end" x="200.00" y="100.00" incLanes="mergeExit_0" intLanes="" shape="200.00,98.40 200.00,101.60"/>
+    <junction id="mergeRoadEnd" type="priority" x="149.00" y="101.00" incLanes="mergeRoad_0" intLanes=":mergeRoadEnd_0_0" shape="149.00,101.60 149.00,99.40 149.00,102.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="mergeRoadStart" type="priority" x="50.00" y="101.00" incLanes="mergeApproach_0" intLanes=":mergeRoadStart_0_0" shape="50.00,102.60 50.00,98.40 50.00,101.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="mergeStart" type="dead_end" x="0.00" y="100.00" incLanes="" intLanes="" shape="0.00,101.60 0.00,98.40"/>
+    <junction id="mergeSwitch" type="zipper" x="150.00" y="100.00" incLanes="mergeBranch_0 mergeTrack_0" intLanes=":mergeSwitch_0_0 :mergeSwitch_1_0" shape="151.88,101.60 151.88,98.40 148.52,97.94 147.41,97.41 146.34,96.70 145.06,95.85 143.31,94.87 141.88,97.73 141.72,98.40 141.72,101.60">
+        <request index="0" response="10" foes="10" cont="0"/>
+        <request index="1" response="01" foes="01" cont="0"/>
+    </junction>
+
+    <connection from="divergeApproach" to="divergeTrack#0" fromLane="0" toLane="0" via=":divergeSwitch_0_0" dir="s" state="M"/>
+    <connection from="divergeApproach" to="divergeBranch" fromLane="0" toLane="0" via=":divergeSwitch_1_0" dir="L" state="M"/>
+    <connection from="divergeRoad" to="divergeExit" fromLane="0" toLane="0" via=":divergeRoadEnd_0_0" dir="s" state="M"/>
+    <connection from="divergeTrack#0" to="divergeRoad" fromLane="0" toLane="0" via=":divergeRoadStart_0_0" dir="s" state="M"/>
+    <connection from="mergeApproach" to="mergeRoad" fromLane="0" toLane="0" via=":mergeRoadStart_0_0" dir="s" state="M"/>
+    <connection from="mergeBranch" to="mergeExit" fromLane="0" toLane="0" via=":mergeSwitch_0_0" dir="s" state="Z"/>
+    <connection from="mergeRoad" to="mergeTrack" fromLane="0" toLane="0" via=":mergeRoadEnd_0_0" dir="s" state="M"/>
+    <connection from="mergeTrack" to="mergeExit" fromLane="0" toLane="0" via=":mergeSwitch_1_0" dir="s" state="Z"/>
+
+    <connection from=":divergeRoadEnd_0" to="divergeExit" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":divergeRoadStart_0" to="divergeRoad" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":divergeSwitch_0" to="divergeTrack#0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":divergeSwitch_1" to="divergeBranch" fromLane="0" toLane="0" dir="L" state="M"/>
+    <connection from=":mergeRoadEnd_0" to="mergeTrack" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":mergeRoadStart_0" to="mergeRoad" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":mergeSwitch_0" to="mergeExit" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":mergeSwitch_1" to="mergeExit" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
