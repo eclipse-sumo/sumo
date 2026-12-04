@@ -525,6 +525,136 @@ GNEVType::getAttribute(SumoXMLAttr key) const {
 }
 
 
+bool
+GNEVType::isAttributeComputed(SumoXMLAttr key) const {
+    switch (key) {
+        case SUMO_ATTR_IMPATIENCE:
+            return !wasSet(VTYPEPARS_IMPATIENCE_SET);
+        case SUMO_ATTR_LENGTH:
+            return !wasSet(VTYPEPARS_LENGTH_SET);
+        case SUMO_ATTR_MINGAP:
+            return !wasSet(VTYPEPARS_MINGAP_SET);
+        case SUMO_ATTR_MAXSPEED:
+            return !wasSet(VTYPEPARS_MAXSPEED_SET);
+        case SUMO_ATTR_SPEEDFACTOR:
+            return !wasSet(VTYPEPARS_SPEEDFACTOR_SET);
+        case SUMO_ATTR_DESIRED_MAXSPEED:
+            return !wasSet(VTYPEPARS_DESIRED_MAXSPEED_SET);
+        case SUMO_ATTR_PARKING_BADGES:
+            return !wasSet(VTYPEPARS_PARKING_BADGES_SET);
+        case SUMO_ATTR_PERSON_CAPACITY:
+            return !wasSet(VTYPEPARS_PERSON_CAPACITY);
+        case SUMO_ATTR_CONTAINER_CAPACITY:
+            return !wasSet(VTYPEPARS_CONTAINER_CAPACITY);
+        case SUMO_ATTR_OSGFILE:
+            return !wasSet(VTYPEPARS_OSGFILE_SET);
+        case SUMO_ATTR_COLOR:
+            return !wasSet(VTYPEPARS_COLOR_SET);
+        case SUMO_ATTR_EMISSIONCLASS:
+            return !wasSet(VTYPEPARS_EMISSIONCLASS_SET);
+        case SUMO_ATTR_GUISHAPE:
+            return !wasSet(VTYPEPARS_SHAPE_SET);
+        case SUMO_ATTR_WIDTH:
+            return !wasSet(VTYPEPARS_WIDTH_SET);
+        case SUMO_ATTR_HEIGHT:
+            return !wasSet(VTYPEPARS_HEIGHT_SET);
+        case SUMO_ATTR_IMGFILE:
+            return !wasSet(VTYPEPARS_IMGFILE_SET);
+        case SUMO_ATTR_LANE_CHANGE_MODEL:
+            return !wasSet(VTYPEPARS_LANE_CHANGE_MODEL_SET);
+        case SUMO_ATTR_CAR_FOLLOW_MODEL:
+            return !wasSet(VTYPEPARS_CAR_FOLLOW_MODEL);
+        case SUMO_ATTR_BOARDING_DURATION:
+            return !wasSet(VTYPEPARS_BOARDING_DURATION);
+        case SUMO_ATTR_LOADING_DURATION:
+            return !wasSet(VTYPEPARS_LOADING_DURATION);
+        case SUMO_ATTR_LATALIGNMENT:
+            return !wasSet(VTYPEPARS_LATALIGNMENT_SET);
+        case SUMO_ATTR_MINGAP_LAT:
+            return !wasSet(VTYPEPARS_MINGAP_LAT_SET);
+        case SUMO_ATTR_MAXSPEED_LAT:
+            return !wasSet(VTYPEPARS_MAXSPEED_LAT_SET);
+        case SUMO_ATTR_ACTIONSTEPLENGTH:
+            return !wasSet(VTYPEPARS_ACTIONSTEPLENGTH_SET);
+        case SUMO_ATTR_PROB:
+            return !wasSet(VTYPEPARS_PROBABILITY_SET);
+        case SUMO_ATTR_CARRIAGE_LENGTH:
+            return !wasSet(VTYPEPARS_CARRIAGE_LENGTH_SET);
+        case SUMO_ATTR_LOCOMOTIVE_LENGTH:
+            return !wasSet(VTYPEPARS_LOCOMOTIVE_LENGTH_SET);
+        case SUMO_ATTR_CARRIAGE_GAP:
+            return !wasSet(VTYPEPARS_CARRIAGE_GAP_SET);
+        case SUMO_ATTR_VCLASS:
+            return !wasSet(VTYPEPARS_VEHICLECLASS_SET);
+        case SUMO_ATTR_ACCEL:
+        case SUMO_ATTR_DECEL:
+        case SUMO_ATTR_APPARENTDECEL:
+        case SUMO_ATTR_EMERGENCYDECEL:
+        case SUMO_ATTR_SIGMA:
+        case SUMO_ATTR_TAU:
+            return cfParameter.count(key) == 0;
+        case SUMO_ATTR_CF_EIDM_USEVEHDYNAMICS:
+        case SUMO_ATTR_CF_EIDM_MAX_VEH_PREVIEW:
+        case SUMO_ATTR_CF_EIDM_T_LOOK_AHEAD:
+        case SUMO_ATTR_CF_EIDM_T_PERSISTENCE_DRIVE:
+        case SUMO_ATTR_CF_EIDM_T_REACTION:
+        case SUMO_ATTR_CF_EIDM_T_PERSISTENCE_ESTIMATE:
+        case SUMO_ATTR_CF_EIDM_C_COOLNESS:
+        case SUMO_ATTR_CF_EIDM_SIG_LEADER:
+        case SUMO_ATTR_CF_EIDM_SIG_GAP:
+        case SUMO_ATTR_CF_EIDM_SIG_ERROR:
+        case SUMO_ATTR_CF_EIDM_JERK_MAX:
+        case SUMO_ATTR_CF_EIDM_EPSILON_ACC:
+        case SUMO_ATTR_CF_EIDM_T_ACC_MAX:
+        case SUMO_ATTR_CF_EIDM_M_FLATNESS:
+        case SUMO_ATTR_CF_EIDM_M_BEGIN:
+        case SUMO_ATTR_CF_W99_CC1:
+        case SUMO_ATTR_CF_W99_CC2:
+        case SUMO_ATTR_CF_W99_CC3:
+        case SUMO_ATTR_CF_W99_CC4:
+        case SUMO_ATTR_CF_W99_CC5:
+        case SUMO_ATTR_CF_W99_CC6:
+        case SUMO_ATTR_CF_W99_CC7:
+        case SUMO_ATTR_CF_W99_CC8:
+        case SUMO_ATTR_CF_W99_CC9:
+            return cfParameter.count(key) == 0;
+        case SUMO_ATTR_JM_CROSSING_GAP:
+        case SUMO_ATTR_JM_IGNORE_KEEPCLEAR_TIME:
+        case SUMO_ATTR_JM_DRIVE_AFTER_YELLOW_TIME:
+        case SUMO_ATTR_JM_DRIVE_AFTER_RED_TIME:
+        case SUMO_ATTR_JM_DRIVE_RED_SPEED:
+        case SUMO_ATTR_JM_IGNORE_FOE_PROB:
+        case SUMO_ATTR_JM_IGNORE_FOE_SPEED:
+        case SUMO_ATTR_JM_SIGMA_MINOR:
+        case SUMO_ATTR_JM_TIMEGAP_MINOR:
+            return jmParameter.count(key) == 0;
+        case SUMO_ATTR_LCA_STRATEGIC_PARAM:
+        case SUMO_ATTR_LCA_COOPERATIVE_PARAM:
+        case SUMO_ATTR_LCA_SPEEDGAIN_PARAM:
+        case SUMO_ATTR_LCA_KEEPRIGHT_PARAM:
+        case SUMO_ATTR_LCA_SUBLANE_PARAM:
+        case SUMO_ATTR_LCA_OPPOSITE_PARAM:
+        case SUMO_ATTR_LCA_PUSHY:
+        case SUMO_ATTR_LCA_PUSHYGAP:
+        case SUMO_ATTR_LCA_ASSERTIVE:
+        case SUMO_ATTR_LCA_IMPATIENCE:
+        case SUMO_ATTR_LCA_TIME_TO_IMPATIENCE:
+        case SUMO_ATTR_LCA_ACCEL_LAT:
+        case SUMO_ATTR_LCA_LOOKAHEADLEFT:
+        case SUMO_ATTR_LCA_SPEEDGAINRIGHT:
+        case SUMO_ATTR_LCA_MAXSPEEDLATSTANDING:
+        case SUMO_ATTR_LCA_MAXSPEEDLATFACTOR:
+        case SUMO_ATTR_LCA_TURN_ALIGNMENT_DISTANCE:
+        case SUMO_ATTR_LCA_OVERTAKE_RIGHT:
+        case SUMO_ATTR_LCA_KEEPRIGHT_ACCEPTANCE_TIME:
+        case SUMO_ATTR_LCA_OVERTAKE_DELTASPEED_FACTOR:
+            return lcParameter.count(key) == 0;
+        default:
+            return false;
+    }
+}
+
+
 double
 GNEVType::getAttributeDouble(SumoXMLAttr key) const {
     // obtain default values depending of vehicle class
