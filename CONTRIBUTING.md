@@ -34,7 +34,7 @@ as an entry point see the [contribution README in the src dir](src/README_Contri
 
 ## Pull Requests
 
-We are happily reviewing pull requests against the master of this repository.
+Open pull requests against the `main` branch of this repository.
 For details see below and https://sumo.dlr.de/docs/FAQ.html#how_do_code_contributions_work.
 
 In order to facilitate PR review please try to structure pull requests that modify application behavior in the following manner:
