@@ -126,6 +126,9 @@ oerlikon
 width_lane
 crossings
 
+# respect explicit crossing markings
+crossing_markings
+
 # see #14786
 crossings_no_barrier
 
