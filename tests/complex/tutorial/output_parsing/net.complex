@@ -44,19 +44,19 @@
         <lane id="top_1" index="1" speed="36.10" length="1250.00" shape="1250.00,1251.60 0.00,1251.60"/>
     </edge>
 
-    <junction id="bottom-left" type="priority" x="0.00" y="0.00" incLanes="left_0 left_1" intLanes="" shape="-6.40,0.00 0.00,0.00 0.00,-6.40 -3.56,-5.69 -4.80,-4.80 -5.69,-3.56 -6.22,-1.96">
+    <junction id="bottom-left" type="priority" x="0.00" y="0.00" incLanes="left_0 left_1" shape="-6.40,0.00 0.00,0.00 0.00,-6.40 -3.56,-5.69 -4.80,-4.80 -5.69,-3.56 -6.22,-1.96">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="bottom-right" type="priority" x="1250.00" y="0.00" incLanes="bottom_0 bottom_1" intLanes="" shape="1250.00,0.00 1256.40,0.00 1255.69,-3.56 1254.80,-4.80 1253.56,-5.69 1251.96,-6.22 1250.00,-6.40">
+    <junction id="bottom-right" type="priority" x="1250.00" y="0.00" incLanes="bottom_0 bottom_1" shape="1250.00,0.00 1256.40,0.00 1255.69,-3.56 1254.80,-4.80 1253.56,-5.69 1251.96,-6.22 1250.00,-6.40">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="top-left" type="priority" x="0.00" y="1250.00" incLanes="top_0 top_1" intLanes="" shape="0.00,1256.40 0.00,1250.00 -6.40,1250.00 -5.69,1253.56 -4.80,1254.80 -3.56,1255.69 -1.96,1256.22">
+    <junction id="top-left" type="priority" x="0.00" y="1250.00" incLanes="top_0 top_1" shape="0.00,1256.40 0.00,1250.00 -6.40,1250.00 -5.69,1253.56 -4.80,1254.80 -3.56,1255.69 -1.96,1256.22">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="top-right" type="priority" x="1250.00" y="1250.00" incLanes="right_0 right_1" intLanes="" shape="1256.40,1250.00 1250.00,1250.00 1250.00,1256.40 1253.56,1255.69 1254.80,1254.80 1255.69,1253.56 1256.22,1251.96">
+    <junction id="top-right" type="priority" x="1250.00" y="1250.00" incLanes="right_0 right_1" shape="1256.40,1250.00 1250.00,1250.00 1250.00,1256.40 1253.56,1255.69 1254.80,1254.80 1255.69,1253.56 1256.22,1251.96">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
