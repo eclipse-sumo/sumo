@@ -24,6 +24,7 @@
 #include <config.h>
 
 #include <utils/common/StringTokenizer.h>
+#include <utils/common/StringUtils.h>
 #include <microsim/MSVehicleType.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSRoute.h>
@@ -53,6 +54,20 @@ MSDetectorFileOutput::MSDetectorFileOutput(const std::string& id,
             throw ProcessError("Unknown edge '" + edgeID + "' given as nextEdges in detector '" + id + "'");
         }
     }
+}
+
+
+void
+MSDetectorFileOutput::setParameter(const std::string& key, const std::string& value) {
+    if (key == "nextEdges.maxGap") {
+        const int gap = StringUtils::isInt(value) ? StringUtils::toInt(value) : -2;
+        if (gap < -1) {
+            throw ProcessError(TLF("Invalid value '%' for parameter '%' of detector '%'. Expected -1 or a non-negative integer.",
+                                   value, key, getID()));
+        }
+        myNextEdgesMaxGap = gap;
+    }
+    Parameterised::setParameter(key, value);
 }
 
 
@@ -87,6 +102,29 @@ MSDetectorFileOutput::vehicleApplies(const SUMOTrafficObject& veh) const {
             route = p.getCurrentStage()->getEdges();
             it = route.begin() + p.getRoutePosition();
             end = route.end();
+        }
+        if (myNextEdgesMaxGap >= 0 && myNextEdges.size() > 1) {
+            // The latest match for each prefix leaves the most room before the next edge.
+            std::vector<MSRouteIterator> lastMatches(myNextEdges.size() - 1, end);
+            for (; it != end; ++it) {
+                // Match longer prefixes first so each route edge is used only once.
+                for (size_t length = myNextEdges.size(); length > 0; --length) {
+                    if (*it != myNextEdges[length - 1]) {
+                        continue;
+                    }
+                    if (length > 1) {
+                        const auto previous = lastMatches[length - 2];
+                        if (previous == end || it - previous - 1 > myNextEdgesMaxGap) {
+                            continue;
+                        }
+                    }
+                    if (length == myNextEdges.size()) {
+                        return true;
+                    }
+                    lastMatches[length - 1] = it;
+                }
+            }
+            return false;
         }
         for (const MSEdge* e : myNextEdges) {
             it = std::find(it, end, e);

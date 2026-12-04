@@ -13,6 +13,9 @@ e2multilane
 # Tests for e3Detectors (areal)
 e3
 
+# Bound the gaps between route edges matched by detectors
+nextEdgesMaxGap
+
 # Tests for e2Detectors (lane-areal) couppled to a tls
 e2_tls
 

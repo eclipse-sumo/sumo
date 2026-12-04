@@ -1032,11 +1032,12 @@ NLHandler::addInstantE1Detector(const SUMOSAXAttributes& attrs) {
         Parameterised* det = myDetectorBuilder.buildInstantInductLoop(id, lane, position, FileHelpers::checkForRelativity(file, getFileName()), friendlyPos, name, vTypes, nextEdges, detectPersons);
         myLastParameterised.push_back(det);
     } catch (InvalidArgument& e) {
+        myCurrentIsBroken = true;
         WRITE_ERROR(e.what());
     } catch (IOError& e) {
+        myCurrentIsBroken = true;
         WRITE_ERROR(e.what());
     }
-    myCurrentIsBroken = true;
 }
 
 
