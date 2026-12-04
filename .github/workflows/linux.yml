@@ -160,6 +160,7 @@ jobs:
         sudo ldconfig
 
     - name: Installing dependencies
+      id: test-python
       run: |
         sudo apt-get update
         sudo apt-get install libunwind-dev
@@ -167,9 +168,33 @@ jobs:
         sudo SKIP_JUPEDSIM=1 sumo/build_config/install_dependencies.sh
         sudo apt-get install $(cat sumo/build_config/tools_req_deb.txt)
         python3 -m venv testenv --system-site-packages
+        source /etc/os-release
+        echo "cache-platform=${VERSION_ID}-$(testenv/bin/python -c 'import importlib.metadata as metadata, platform; print(platform.python_version(), metadata.version("pip"), sep="-")')" >> "$GITHUB_OUTPUT"
+
+    - name: Restoring locally built Python wheels
+      id: test-wheel-cache
+      uses: actions/cache/restore@v6
+      continue-on-error: true
+      with:
+        path: ~/.cache/pip/wheels
+        key: linux-test-pip-wheels-${{ runner.arch }}-${{ steps.test-python.outputs.cache-platform }}-${{ hashFiles('sumo/tools/req_ci.txt', 'sumo/tools/requirements.txt', 'sumo/build_config/*_req_deb*.txt', 'sumo/build_config/install_dependencies.sh', 'sumo/build_config/list_debian_dependencies.sh') }}
+
+    - name: Installing Python test dependencies
+      run: |
         source testenv/bin/activate
         python3 -m pip install -r sumo/tools/req_ci.txt texttest pipdeptree
         python3 -m pip install -U --no-deps jupedsim
+
+    - name: Saving locally built Python wheels
+      if: >-
+        github.ref == 'refs/heads/main' && matrix.compiler == 'gcc' && matrix.shard == 'tools-traci' &&
+        steps.test-wheel-cache.outcome == 'success' && steps.test-wheel-cache.outputs.cache-hit != 'true' &&
+        steps.test-wheel-cache.outputs.cache-primary-key != ''
+      uses: actions/cache/save@v6
+      continue-on-error: true
+      with:
+        path: ~/.cache/pip/wheels
+        key: ${{ steps.test-wheel-cache.outputs.cache-primary-key }}
 
     - name: Tests
       run: |
