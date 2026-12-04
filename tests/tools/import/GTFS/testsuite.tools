@@ -21,3 +21,5 @@ block_id
 
 # handling of coupled trains
 coupling
+
+option_templates

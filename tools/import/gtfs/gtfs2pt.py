@@ -29,10 +29,7 @@ import sys
 import random
 import subprocess
 import collections
-import rtree
-import pandas as pd
 from collections import namedtuple
-pd.options.mode.chained_assignment = None  # default='warn'
 
 sys.path += [os.path.join(os.environ["SUMO_HOME"], "tools"),
              os.path.join(os.environ['SUMO_HOME'], 'tools', 'route')]
@@ -42,9 +39,7 @@ from sumolib.miscutils import euclidean, getBaseName, flattenPath, PRACTICAL_INF
 from sumolib.miscutils import benchmark  # noqa
 
 import gtfs2fcd  # noqa
-import gtfs2osm  # noqa
-import gtfsutils  # noqa
-from gtfsutils import OSM2SUMO_MODES, GTFS2OSM_MODES, SUMO_DECEL  # noqa
+from gtfsmodes import OSM2SUMO_MODES, GTFS2OSM_MODES, SUMO_DECEL  # noqa
 
 
 def get_options(args=None):
@@ -427,6 +422,8 @@ def estimateTime(net, decel, time, edges):
 
 
 def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes):
+    import gtfsutils
+
     MappedStop = namedtuple("MappedStop", ["id", "arrival", "until", "name", "block", "isParking"])
     stops = collections.defaultdict(list)
     stopDesc = collections.defaultdict(list)  # laneID -> [(typ, id, start, end, stopName, childs)]
@@ -665,6 +662,8 @@ def filter_trips(options, routes, stops, outf, begin, end, vehicles):
 
 class StopLookup:
     def __init__(self, fnames, net):
+        import rtree
+
         self._candidates = []
         self._net = net
         self._rtree = rtree.index.Index()
@@ -721,8 +720,12 @@ def main(options):
             fixedStops[stop.id] = stop
     if legacy_osm_routes:
         # Import PT from GTFS and OSM routes
+        import gtfs2osm
+
         gtfs2osm.process(options, orignet)
     else:
+        import gtfsutils
+
         veh2mode = {}
         full_data_merged = gtfsutils.loadGTFS(options)
         if full_data_merged.empty:
