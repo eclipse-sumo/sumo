@@ -1,1 +1,1 @@
-Missing required options: --output-file
+mapDetectors.py: error: the following arguments are required: -o/--output-file
