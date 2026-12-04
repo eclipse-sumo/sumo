@@ -19,10 +19,12 @@
 // GUIJunctionWrapper)
 /****************************************************************************/
 
+#include <map>
 #include <netbuild/NBAlgorithms.h>
 #include <netbuild/NBLoadedSUMOTLDef.h>
 #include <netbuild/NBNetBuilder.h>
 #include <netbuild/NBOwnTLDef.h>
+#include <netbuild/NBTrafficLightLogic.h>
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/changes/GNEChange_Connection.h>
 #include <netedit/changes/GNEChange_TLS.h>
@@ -1040,12 +1042,47 @@ GNEJunction::markAsModified(GNEUndoList* undoList) {
 }
 
 
+static bool
+hasDirectionalCrossingSignals(NBLoadedSUMOTLDef& definition) {
+    const int numLinks = definition.getLogic()->getNumLinks();
+    for (const auto* node : definition.getNodes()) {
+        for (const auto* crossing : node->getCrossings()) {
+            const int primary = crossing->customTLIndex;
+            const int secondary = crossing->customTLIndex2;
+            if (primary >= 0 && primary < numLinks && secondary >= 0 && secondary < numLinks && primary != secondary) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+
 void
 GNEJunction::invalidateTLS(GNEUndoList* undoList, const NBConnection& deletedConnection, const NBConnection& addedConnection) {
     assert(undoList->hasCommandGroup());
-    // NBLoadedSUMOTLDef becomes invalid, replace with NBOwnTLDef which will be dynamically recomputed
-    const std::set<NBTrafficLightDefinition*> coypOfTls = myNBNode->getControllingTLS(); // make a copy!
-    for (const auto& TLS : coypOfTls) {
+    const std::set<NBTrafficLightDefinition*> copyOfTLS = myNBNode->getControllingTLS();
+    const int invalidIndex = NBConnection::InvalidTlIndex;
+    const bool unassigned = addedConnection != NBConnection::InvalidConnection
+                            && addedConnection.getTLIndex() == invalidIndex
+                            && addedConnection.getTLIndex2() == invalidIndex;
+    // Every program of a controller must assign the same index to a connection.
+    std::map<std::string, int> nextSignalIndex;
+    if (unassigned || deletedConnection != NBConnection::InvalidConnection) {
+        for (auto* definition : copyOfTLS) {
+            int& next = nextSignalIndex[definition->getID()];
+            auto* loaded = dynamic_cast<NBLoadedSUMOTLDef*>(definition);
+            if (next != invalidIndex) {
+                if (loaded != nullptr && hasDirectionalCrossingSignals(*loaded)) {
+                    next = MAX2(next, loaded->getLogic()->getNumLinks());
+                } else {
+                    next = invalidIndex;
+                }
+            }
+        }
+    }
+    bool addedRedSignal = false;
+    for (const auto& TLS : copyOfTLS) {
         NBLoadedSUMOTLDef* tlDef = dynamic_cast<NBLoadedSUMOTLDef*>(TLS);
         if (tlDef != nullptr) {
             // the removed traffic light may have controlled more than one junction. These too have become invalid now
@@ -1063,13 +1100,16 @@ GNEJunction::invalidateTLS(GNEUndoList* undoList, const NBConnection& deletedCon
             }
             NBTrafficLightDefinition* replacementDef = nullptr;
             std::string newID = tlDef->getID(); // + "_reguessed"; // changes due to reguessing will be visible in diff
+            const auto proposedIndex = nextSignalIndex.find(newID);
+            const bool preserveSignals = proposedIndex != nextSignalIndex.end() && proposedIndex->second != invalidIndex;
             if (deletedConnection != NBConnection::InvalidConnection) {
                 // create replacement before deleting the original because deletion will mess up saving original nodes
                 NBLoadedSUMOTLDef* repl = new NBLoadedSUMOTLDef(*tlDef, *tlDef->getLogic());
-                repl->removeConnection(deletedConnection);
+                repl->removeConnection(deletedConnection, !preserveSignals);
                 replacementDef = repl;
             } else if (addedConnection != NBConnection::InvalidConnection) {
-                if (addedConnection.getTLIndex() == NBConnection::InvalidTlIndex) {
+                const bool appendRedSignal = unassigned && preserveSignals;
+                if (!appendRedSignal && addedConnection.getTLIndex() == invalidIndex) {
                     // custom tl indices of crossings might become invalid upon recomputation so we must save them
                     // however, they could remain valid so we register a change but keep them at their old value
                     for (const auto& crossing : myGNECrossings) {
@@ -1082,8 +1122,15 @@ GNEJunction::invalidateTLS(GNEUndoList* undoList, const NBConnection& deletedCon
                     }
                 }
                 NBLoadedSUMOTLDef* repl = new NBLoadedSUMOTLDef(*tlDef, *tlDef->getLogic());
+                int linkIndex = addedConnection.getTLIndex();
+                if (appendRedSignal) {
+                    linkIndex = proposedIndex->second;
+                    repl->getLogic()->setStateLength(linkIndex + 1, LINKSTATE_TL_RED);
+                    addedRedSignal = true;
+                }
                 repl->addConnection(addedConnection.getFrom(), addedConnection.getTo(),
-                                    addedConnection.getFromLane(), addedConnection.getToLane(), addedConnection.getTLIndex(), addedConnection.getTLIndex2());
+                                    addedConnection.getFromLane(), addedConnection.getToLane(),
+                                    linkIndex, addedConnection.getTLIndex2(), !appendRedSignal);
                 replacementDef = repl;
             } else {
                 // recompute crossing indices along with everything else
@@ -1113,6 +1160,9 @@ GNEJunction::invalidateTLS(GNEUndoList* undoList, const NBConnection& deletedCon
                 }
             }
         }
+    }
+    if (addedRedSignal) {
+        myNet->getViewNet()->setStatusBarText(TL("New connection is red in all phases. Configure its signal in traffic light mode."));
     }
 }
 
