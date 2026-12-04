@@ -72,6 +72,9 @@ public:
          */
         virtual void execute() = 0;
 
+        /// @brief Reset any time-dependent state when the simulation is loaded.
+        virtual void clearState(SUMOTime /*time*/) {}
+
     };
 
 
@@ -136,6 +139,7 @@ public:
 
 
         void executeOnSwitchActions() const;
+        void clearSwitchActionState(SUMOTime time) const;
         void addLink(MSLink* link, MSLane* lane, int pos);
         void ignoreLinkIndex(int pos);
 

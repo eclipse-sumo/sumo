@@ -70,6 +70,8 @@ public:
      */
     virtual void execute();
 
+    /// @brief Start the next interval at the loaded simulation time.
+    void clearState(SUMOTime time) override;
 
 protected:
     /// @brief The file to write the output to
