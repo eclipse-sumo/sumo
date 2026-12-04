@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02T13:40:47.033335+00:00 by Eclipse SUMO netconvert 1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="original.net.xml"/>
+    </input>
+
+    <output>
+        <output-file value="roundtrip.net.xml"/>
+        <plain-output-prefix value="split_fixture"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<tlLogics version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tllogic_file.xsd">
+    <tlLogic id="C" type="static" programID="0" offset="0">
+        <phase duration="42" state="GGrr"/>
+        <phase duration="3"  state="yyrr"/>
+        <phase duration="42" state="rrGG"/>
+        <phase duration="3"  state="rryy"/>
+    </tlLogic>
+
+    <connection from="E0" to="E3" fromLane="0" toLane="0" tl="C" linkIndex="2"/>
+    <connection from="E0" to="E1" fromLane="0" toLane="0" tl="C" linkIndex="3"/>
+    <connection from="E0_pre" to="E0_up" fromLane="0" toLane="0" tl="S1" linkIndex="0"/>
+    <connection from="E2" to="E3" fromLane="0" toLane="0" tl="C" linkIndex="0"/>
+    <connection from="E2" to="E1" fromLane="0" toLane="0" tl="C" linkIndex="1"/>
+</tlLogics>
