@@ -590,8 +590,8 @@ SUMOVTypeParameter::write(OutputDevice& dev) const {
         dev.writeAttr(SUMO_ATTR_LANE_CHANGE_MODEL, lcModel);
     }
     // Write Lane Change Model parameters
-    for (const auto& lcParam : lcParameter) {
-        dev.writeAttr(lcParam.first, lcParam.second);
+    for (const auto& lcParam : myLCParameters) {
+        dev.writeAttr(lcParam.first, lcParam.second.text);
     }
     // Write Junction Model parameter
     for (const auto& jmParam : jmParameter) {
@@ -696,27 +696,37 @@ SUMOVTypeParameter::getCFProfile(const SumoXMLAttr attr, const LinearApproxHelpe
 
 double
 SUMOVTypeParameter::getLCParam(const SumoXMLAttr attr, const double defaultValue) const {
-    if (lcParameter.count(attr)) {
-        return StringUtils::toDouble(lcParameter.find(attr)->second);
-    } else {
+    const auto it = myLCParameters.find(attr);
+    if (it == myLCParameters.end()) {
         return defaultValue;
     }
+    const LCParam& param = it->second;
+    return param.value.has_value() ? *param.value : StringUtils::toDouble(param.text);
 }
 
 
 std::string
 SUMOVTypeParameter::getLCParamString(const SumoXMLAttr attr, const std::string& defaultValue) const {
-    if (lcParameter.count(attr)) {
-        return lcParameter.find(attr)->second;
-    } else {
-        return defaultValue;
-    }
+    const auto it = myLCParameters.find(attr);
+    return it == myLCParameters.end() ? defaultValue : it->second.text;
 }
 
 
-const SUMOVTypeParameter::SubParams&
+const SUMOVTypeParameter::LCParams&
 SUMOVTypeParameter::getLCParams() const {
-    return lcParameter;
+    return myLCParameters;
+}
+
+
+void
+SUMOVTypeParameter::setLCParam(SumoXMLAttr attr, const std::string& text, std::optional<double> value) {
+    myLCParameters.insert_or_assign(attr, LCParam{text, value});
+}
+
+
+void
+SUMOVTypeParameter::unsetLCParam(SumoXMLAttr attr) {
+    myLCParameters.erase(attr);
 }
 
 
