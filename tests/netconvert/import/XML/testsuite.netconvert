@@ -114,3 +114,6 @@ merge_geo
 
 # merge 2 geo-referenced networks	with exlicit location data in edges file
 merge_geo2
+
+# merge adjacent parallel tram tracks and one single track into road lanes
+join_tram_parallel
