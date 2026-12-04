@@ -109,7 +109,7 @@ protected:
     void showAttributeToggleEnable(const GNEAttributeProperties* attrProperty, const bool value);
 
     /// @brief show attribute button reparent
-    void showAttributeReparent(const bool enabled);
+    void showAttributeReparent(const bool enabled, const bool via = false);
 
     /// @brief show attribute button inspect parent
     void showAttributeInspectParent(const GNEAttributeProperties* attrProperty, const bool enabled);

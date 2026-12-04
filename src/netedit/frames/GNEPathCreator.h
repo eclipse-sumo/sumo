@@ -97,7 +97,16 @@ public:
     /// @brief show GNEPathCreator for the given tag
     void showPathCreatorModule(const GNETagProperties* tagProperty, const bool consecutives);
 
-    /// @brief show GNEPathCreator
+    /// @brief edit intermediate edges between fixed trip or flow endpoints
+    void showViaEditor(const GNETagProperties* tagProperty, SUMOVehicleClass vClass, GNEEdge* from, GNEEdge* to);
+
+    /// @brief whether the inspector is currently picking intermediate edges
+    bool isEditingVia() const;
+
+    /// @brief whether the trip or flow still has the endpoints and class used by the picker
+    bool matchesViaRoute(GNEEdge* from, GNEEdge* to, SUMOVehicleClass vClass) const;
+
+    /// @brief hide GNEPathCreator
     void hidePathCreatorModule();
 
     /// @brief get vClass
@@ -238,6 +247,9 @@ protected:
 
     /// @brief route (usually a busStop)
     GNEDemandElement* myRoute;
+
+    /// @brief fixed destination while editing the via attribute in the inspector
+    GNEEdge* myViaDestination = nullptr;
 
     /// @brief vector with current path
     std::vector<Path> myPath;
