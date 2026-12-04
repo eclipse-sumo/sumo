@@ -126,6 +126,9 @@ public:
     }
     void addAccess(std::string laneID, double offset, double length);
 
+    /// @brief Return whether an access leads to a lane that allows pedestrians.
+    bool hasPedestrianAccess(const NBEdgeCont& cont) const;
+
     /// @brief remove all access definitions
     void clearAccess();
 

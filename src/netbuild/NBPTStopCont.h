@@ -83,6 +83,9 @@ public:
 
     void findAccessEdgesForRailStops(NBEdgeCont& cont, double maxRadius, int maxCount, double accessFactor);
 
+    /// @brief Warn about retained rail stops near a pedestrian network that lack access.
+    void warnAboutInaccessibleRailStops(const NBEdgeCont& cont) const;
+
     void postprocess(std::set<std::string>& usedStops);
 
     /// @brief add edges that must be kept
