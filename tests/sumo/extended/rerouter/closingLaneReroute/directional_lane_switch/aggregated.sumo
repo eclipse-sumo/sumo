@@ -42,11 +42,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
     <interval begin="0.00" end="100.00" id="lcCount">
-        <edge id="E1" laneChangedFrom="15" laneChangedTo="15"/>
+        <edge id="E1" laneChangedFrom="16" laneChangedTo="16"/>
         <edge id="-E1" laneChangedFrom="0" laneChangedTo="0"/>
     </interval>
     <interval begin="100.00" end="200.00" id="lcCount">
-        <edge id="E1" laneChangedFrom="1" laneChangedTo="1"/>
-        <edge id="-E1" laneChangedFrom="22" laneChangedTo="22"/>
+        <edge id="E1" laneChangedFrom="2" laneChangedTo="2"/>
+        <edge id="-E1" laneChangedFrom="23" laneChangedTo="23"/>
     </interval>
 </meandata>

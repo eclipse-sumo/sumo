@@ -14,15 +14,15 @@ Vehicles:
  Waiting: 0
 Statistics (avg of 35):
  RouteLength: 194.90
- Speed: 7.01
- Duration: 33.77
- WaitingTime: 11.23
- TimeLoss: 19.20
+ Speed: 7.04
+ Duration: 33.69
+ WaitingTime: 11.17
+ TimeLoss: 19.21
  DepartDelay: 0.20
 Bike Statistics (avg of 38):
  RouteLength: 198.30
- Speed: 2.82
- Duration: 77.39
- WaitingTime: 28.89
- TimeLoss: 41.27
- DepartDelay: 0.21
+ Speed: 2.72
+ Duration: 79.53
+ WaitingTime: 30.74
+ TimeLoss: 43.39
+ DepartDelay: 0.18
