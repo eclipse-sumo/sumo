@@ -19,3 +19,6 @@ sublane
 
 # retrieve bidi lane
 bidi
+
+# Preserve the length of curved connections when internal lanes are disabled
+linkLengthWithoutInternal
