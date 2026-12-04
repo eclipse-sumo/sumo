@@ -35,6 +35,9 @@ cfmodel
 # Tests the vehicle API
 vehicle
 
+# best-lane distances before and after a topology-preserving road split
+best_lanes_internal_length
+
 # Tests the vehicle API for the sublane-case. This uses the same runner as the 'vehicle' test case
 vehicle_sublane
 
