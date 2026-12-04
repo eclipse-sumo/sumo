@@ -534,7 +534,7 @@ MSInductLoop::writeXMLOutput(OutputDevice& dev, SUMOTime startTime, SUMOTime sto
     double occupancy = 0.;
     double speedSum = 0.;
     double lengthSum = 0.;
-    int contrib = 0;
+    int sampled = 0;
     // to approximate the space mean speed
     double inverseSpeedSum = 0.;
     for (const VehicleData& vData : myVehicleDataCont) {
@@ -545,20 +545,19 @@ MSInductLoop::writeXMLOutput(OutputDevice& dev, SUMOTime startTime, SUMOTime sto
             assert(vData.speedM > 0.);
             inverseSpeedSum += 1. / vData.speedM;
             lengthSum += vData.lengthM;
-            contrib++;
+            sampled++;
         }
     }
-    if (MSGlobals::gUseMesoSim) {
-        contrib = myEnteredVehicleNumber;
-    }
+    // Mesoscopic actuated detectors count passages without sampling speeds or lengths.
+    const int contrib = MSGlobals::gUseMesoSim ? myEnteredVehicleNumber : sampled;
     const double flow = (double)contrib / t * 3600.;
     for (std::map< SUMOTrafficObject*, double >::const_iterator i = myVehiclesOnDet.begin(); i != myVehiclesOnDet.end(); ++i) {
         occupancy += STEPS2TIME(stopTime) - MAX2(STEPS2TIME(startTime), i->second);
     }
     occupancy *= 100. / t;
-    const double meanSpeed = contrib != 0 ? speedSum / (double)contrib : -1;
-    const double harmonicMeanSpeed = contrib != 0 ? (double)contrib / inverseSpeedSum : -1;
-    const double meanLength = contrib != 0 ? lengthSum / (double)contrib : -1;
+    const double meanSpeed = sampled != 0 ? speedSum / (double)sampled : -1;
+    const double harmonicMeanSpeed = sampled != 0 ? (double)sampled / inverseSpeedSum : -1;
+    const double meanLength = sampled != 0 ? lengthSum / (double)sampled : -1;
     dev.openTag(SUMO_TAG_INTERVAL).writeTime(SUMO_ATTR_BEGIN, startTime).writeTime(SUMO_ATTR_END, stopTime);
     dev.writeAttr(SUMO_ATTR_ID, StringUtils::escapeXML(getID())).writeAttr("nVehContrib", contrib);
     dev.writeAttr("flow", flow).writeAttr("occupancy", occupancy).writeAttr("speed", meanSpeed).writeAttr("harmonicMeanSpeed", harmonicMeanSpeed);
