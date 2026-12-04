@@ -1,0 +1,3 @@
+<additional>
+    <busStop id="stop" lane="1fi_0" startPos="10" endPos="20" name="Main"/>
+</additional>
