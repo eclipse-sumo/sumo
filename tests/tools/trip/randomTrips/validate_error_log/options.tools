@@ -1,0 +1,2 @@
+-n net2.net.xml -s 42 -e 20 --threads 1
+--error-log errorlog.txt -r out.rou.xml

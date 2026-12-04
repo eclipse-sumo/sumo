@@ -317,7 +317,12 @@ GNEOverheadWire::getAttribute(SumoXMLAttr key) const {
         case SUMO_ATTR_ID:
             return getMicrosimID();
         case SUMO_ATTR_SUBSTATIONID:
-            return getParentAdditionals().front()->getID();
+            // template wires don't have a substation
+            if (getParentAdditionals().size() > 0) {
+                return getParentAdditionals().front()->getID();
+            } else {
+                return "";
+            }
         case SUMO_ATTR_LANES:
             return parseIDs(getParentLanes());
         case SUMO_ATTR_STARTPOS:

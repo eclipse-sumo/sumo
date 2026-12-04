@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02 12:16:05.441712 by Eclipse SUMO randomTrips.py v0.0.0
+<configuration>
+    <net-file value="net3.net.xml"/>
+    <edge-type-probability-file value="data.txt"/>
+    <fringe-probability value="0.35"/>
+    <validate value="False"/>
+    <end value="4.0"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+</routes>

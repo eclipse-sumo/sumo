@@ -10,6 +10,8 @@ set(utils_gui_windows_STAT_SRCS
    GUIGlChildWindow.h
    GUIMainWindow.cpp
    GUIMainWindow.h
+   GUINewsFeed.cpp
+   GUINewsFeed.h
    GUIPerspectiveChanger.cpp
    GUIPerspectiveChanger.h
    GUISUMOAbstractView.cpp
@@ -27,3 +29,6 @@ target_link_libraries(utils_gui_windows PUBLIC utils_common utils_foxtools utils
                       utils_gui_globjects utils_gui_images utils_gui_settings utils_importio utils_options
                       utils_shapes utils_sysframe ${FFMPEG_LIBRARIES} ${GL2PS_LIBRARIES} ${GDAL_LIBRARY}
                       ${OPENSCENEGRAPH_LIBRARIES})
+if (HAVE_CURL)
+    target_link_libraries(utils_gui_windows PUBLIC CURL::libcurl)
+endif ()

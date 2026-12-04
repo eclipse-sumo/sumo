@@ -101,6 +101,9 @@ SystemFrame::addReportOptions(OptionsCont& oc) {
     oc.doRegister("aggregate-warnings", new Option_Integer(-1));
     oc.addDescription("aggregate-warnings", "Report", TL("Aggregate warnings of the same type whenever more than INT occur"));
 
+    oc.doRegister("create-folders", new Option_Bool(false));
+    oc.addDescription("create-folders", "Report", TL("Create missing output directories"));
+
     oc.doRegister("log", 'l', new Option_FileName());
     oc.addSynonyme("log", "log-file");
     oc.addDescription("log", "Report", TL("Writes all messages to FILE (implies verbose)"));
@@ -194,6 +197,7 @@ SystemFrame::updateOutputSettings(const OptionsCont& oc) {
     }
     settings.compression = oc.exists("output.compression") ? oc.getString("output.compression") : "";
     settings.loadTime = OptionsIO::getLoadTime();
+    settings.createFolders = oc.exists("create-folders") && oc.getBool("create-folders");
     std::function<void(std::ostream&)> metadataWriter;
     if (oc.exists("write-metadata") && oc.getBool("write-metadata")) {
         metadataWriter = [](std::ostream & into) {
