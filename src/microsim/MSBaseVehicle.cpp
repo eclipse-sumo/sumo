@@ -555,17 +555,6 @@ MSBaseVehicle::replaceRouteEdges(ConstMSEdgeVector& edges, double cost, double s
         }
         return false;
     }
-    // build a new id, first
-    std::string id = getID();
-    if (id[0] != '!') {
-        id = "!" + id;
-    }
-    const std::string idSuffix = id + "!var#";
-    int varIndex = 1;
-    id = idSuffix + toString(varIndex);
-    while (MSRoute::hasRoute(id)) {
-        id = idSuffix + toString(++varIndex);
-    }
     int oldSize = (int)edges.size();
     if (!onInit) {
         const MSEdge* const origin = *getRerouteOrigin();
@@ -579,21 +568,8 @@ MSBaseVehicle::replaceRouteEdges(ConstMSEdgeVector& edges, double cost, double s
         // re-assign stop iterators when rerouting to a new parkingArea / insertStop
         return true;
     }
-    const RGBColor& c = myRoute->getColor();
-    MSRoute* newRoute = new MSRoute(id, edges, false, &c == &RGBColor::DEFAULT_COLOR ? nullptr : new RGBColor(c), StopParVector());
-    newRoute->setCosts(cost);
-    newRoute->setSavings(savings);
-    ConstMSRoutePtr constRoute = std::shared_ptr<MSRoute>(newRoute);
-    if (!MSRoute::dictionary(id, constRoute)) {
-        delete newRoute;
-        if (msgReturn != nullptr) {
-            *msgReturn = "duplicate routeID '" + id + "'";
-        }
-        return false;
-    }
-
     std::string msg;
-    if (check && !hasValidRoute(msg, constRoute)) {
+    if (check && !hasValidRoute(msg, edges.begin(), edges.end(), false)) {
         WRITE_WARNINGF(TL("Invalid route replacement for vehicle '%'. %"), getID(), msg);
         if (MSGlobals::gCheckRoutes) {
             if (msgReturn != nullptr) {
@@ -602,7 +578,30 @@ MSBaseVehicle::replaceRouteEdges(ConstMSEdgeVector& edges, double cost, double s
             return false;
         }
     }
-    if (!replaceRoute(constRoute, info, onInit, (int)edges.size() - oldSize, false, removeStops, msgReturn)) {
+    // build a new id
+    std::string id = getID();
+    if (id[0] != '!') {
+        id = "!" + id;
+    }
+    const std::string idSuffix = id + "!var#";
+    int varIndex = 1;
+    id = idSuffix + toString(varIndex);
+    while (MSRoute::hasRoute(id)) {
+        id = idSuffix + toString(++varIndex);
+    }
+    const RGBColor& c = myRoute->getColor();
+    const auto newRoute = std::make_shared<MSRoute>(id, edges, false, &c == &RGBColor::DEFAULT_COLOR ? nullptr : new RGBColor(c), StopParVector());
+    newRoute->setCosts(cost);
+    newRoute->setSavings(savings);
+    if (!MSRoute::dictionary(id, newRoute)) {
+        if (msgReturn != nullptr) {
+            *msgReturn = "duplicate routeID '" + id + "'";
+        }
+        return false;
+    }
+
+    if (!replaceRoute(newRoute, info, onInit, (int)edges.size() - oldSize, false, removeStops, msgReturn)) {
+        newRoute->checkRemoval();
         return false;
     }
     return true;
