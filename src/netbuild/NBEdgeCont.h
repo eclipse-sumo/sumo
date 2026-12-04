@@ -579,6 +579,9 @@ public:
     /// @brief check whether edges are to steep
     void checkGrade(double threshold) const;
 
+    /// @brief Warn once per edge with a signal-controlled lane above the speed threshold.
+    void checkSignalApproachSpeeds(double threshold) const;
+
     /** @brief Returns the edges which have been built by splitting the edge of the given id
      *
      * @param[in] id The id of the original edge
