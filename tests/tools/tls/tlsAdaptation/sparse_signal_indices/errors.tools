@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "sumo/tools/tlsCycleAdaptation.py", line 683, in <module>
+    main(options)
+  File "sumo/tools/tlsCycleAdaptation.py", line 652, in main
+    r = getLaneGroupFlows(tl, connFlowsMap, phases, options.greenFilter,
+                          multiOwnGreenMap, getmultiOwnGreen)
+  File "sumo/tools/tlsCycleAdaptation.py", line 320, in getLaneGroupFlows
+    inEdge = connsList[j][0]._edge._id
+IndexError: list index out of range

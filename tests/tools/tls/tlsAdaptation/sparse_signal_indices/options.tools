@@ -1,0 +1,2 @@
+-n net.net.xml -r routes.rou.xml -b 0 -o out.add.xml --program newProg --write-critical-flows
+tools/tlsCycleAdaptation.py
