@@ -11,7 +11,7 @@ A [traffic analysis zone (TAZ)](../Demand/Importing_O/D_Matrices.md#describing_t
 1. Select **Network** supermode (<kbd>F2</kbd>) and **TAZ** mode ![](../images/icon_modetaz.png) (<kbd>Z</kbd>).
 2. Leave **edges within** enabled to add the edges inside the polygon as sources and sinks. Clear it to start with an empty zone.
 3. Click **Start drawing** or press <kbd>Enter</kbd>. Click at least three points on the map to mark the vertices. Hold <kbd>Shift</kbd> and click to remove the last vertex.
-4. Click **Stop drawing** or press <kbd>Enter</kbd> again to finish. NETEDIT closes the polygon. Click **Abort drawing** or press <kbd>Esc</kbd> to discard an unfinished zone.
+4. Click **Stop drawing** or press <kbd>Enter</kbd> again to finish. netedit closes the polygon. Click **Abort drawing** or press <kbd>Esc</kbd> to discard an unfinished zone.
 
 ## Editing edges and weights
 
