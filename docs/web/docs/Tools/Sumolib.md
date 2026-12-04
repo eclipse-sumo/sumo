@@ -283,6 +283,8 @@ for interval in sumolib.xml.parse("edgedata.xml", "interval"):
 
 ## Manipulating and writing xml
 
+Assigning a scalar to a parsed object creates or updates an XML attribute. Assigning a single parsed element or a list of elements with the same tag replaces the corresponding child list. For example, `vehicle.stop = [firstStop, nextStop]` replaces the vehicle's stops. Assign an empty list to clear existing children with that tag. Use bracket access when a child and an attribute share a name.
+
 ```python
 with open("patched.nod.xml", 'w') as outf:
     # setting attrs is optional, it results in a cleaner patch file
