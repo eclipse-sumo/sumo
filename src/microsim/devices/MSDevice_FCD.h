@@ -111,6 +111,11 @@ public:
         return myEdgeFilter;
     }
 
+    /// @brief The selected edges in the network's iteration order
+    static inline const std::vector<MSEdge*>& getOrderedEdgeFilter() {
+        return myOrderedEdgeFilter;
+    }
+
     static inline const SumoXMLAttrMask& getWrittenAttributes() {
         return myWrittenAttributes;
     }
@@ -152,6 +157,7 @@ private:
 
     /// @brief edge filter for FCD output
     static std::set<const MSEdge*> myEdgeFilter;
+    static std::vector<MSEdge*> myOrderedEdgeFilter;
     static bool myEdgeFilterInitialized;
 
     /// @brief polygon spatial filter for FCD output
