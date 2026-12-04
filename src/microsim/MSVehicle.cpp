@@ -2368,7 +2368,8 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
     // optionally slow down to match arrival time
     const double sfp = getVehicleType().getParameter().speedFactorPremature;
     if (v > vMinComfortable && hasStops() && myStops.front().pars.arrival >= 0 && sfp > 0
-            && v > myLane->getSpeedLimit() * sfp
+            && v + (v - getSpeed()) * static_cast<double>(getActionStepLength() - DELTA_T)
+            / static_cast<double>(DELTA_T) > myLane->getSpeedLimit() * sfp
             && !myStops.front().reached) {
         const double vSlowDown = slowDownForSchedule(vMinComfortable);
         v = MIN2(v, vSlowDown);
@@ -3142,7 +3143,7 @@ MSVehicle::slowDownForSchedule(double vMinComfortable) const {
     }
     if (arrivalDelay < 0 && sfp < getChosenSpeedFactor()) {
         // we can slow down to better match the schedule (and increase energy efficiency)
-        const double vSlowDownMin = MAX2(myLane->getSpeedLimit() * sfp, vMinComfortable);
+        const double vSlowDownMin = myLane->getSpeedLimit() * sfp;
         const double s = timeDist.second;
         const double b = getCarFollowModel().getMaxDecel();
         // x = speed for arriving in t seconds
@@ -3152,7 +3153,13 @@ MSVehicle::slowDownForSchedule(double vMinComfortable) const {
         // eliminate u, solve x
         const double radicand = 4 * t * t * b * b - 8 * s * b;
         const double x = radicand >= 0 ? t * b - sqrt(radicand) * 0.5 : vSlowDownMin;
-        double vSlowDown = x < vSlowDownMin ? vSlowDownMin : x;
+        double scheduledSpeed = MAX2(x, vSlowDownMin);
+        if (getActionStepLength() > DELTA_T) {
+            // Acceleration stays constant until the next action. Reach the scheduled speed at its end.
+            scheduledSpeed = getSpeed() + (scheduledSpeed - getSpeed()) * static_cast<double>(DELTA_T)
+                             / static_cast<double>(getActionStepLength());
+        }
+        const double vSlowDown = MAX2(scheduledSpeed, vMinComfortable);
 #ifdef DEBUG_PLAN_MOVE
         if (DEBUG_COND) {
             std::cout << SIMTIME << " veh=" << getID() << " ad=" << arrivalDelay << " t=" << t << " vsm=" << vSlowDownMin
