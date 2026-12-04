@@ -22,6 +22,11 @@
 #include <config.h>
 
 #include <cassert>
+#include <cstdlib>
+#include <filesystem>
+#include <fstream>
+#include <limits>
+#include <memory>
 #include <utils/geom/GeomHelper.h>
 #include <utils/common/StdDefs.h>
 #include <utils/common/MsgHandler.h>
@@ -704,12 +709,45 @@ GLHelper::drawSpaceOccupancies(const double exaggeration, const Position& pos, c
 }
 
 
+#ifdef FONS_USE_FREETYPE_FALLBACK
+static int
+loadMapFont(FONScontext* context, const std::string& filename) {
+    std::ifstream input(std::filesystem::u8path(filename), std::ios::binary | std::ios::ate);
+    const std::streamoff size = input.tellg();
+    if (size <= 0 || size > std::numeric_limits<int>::max()) {
+        return FONS_INVALID;
+    }
+    input.seekg(0);
+    std::unique_ptr<unsigned char, decltype(&std::free)> bytes(
+        static_cast<unsigned char*>(std::malloc(static_cast<size_t>(size))), std::free);
+    if (!bytes || !input.read(reinterpret_cast<char*>(bytes.get()), size)) {
+        return FONS_INVALID;
+    }
+    return fonsAddFallbackFontMem(context, "map-fallback", bytes.release(), static_cast<int>(size));
+}
+#endif
+
+
 bool
 GLHelper::initFont() {
     if (myFont == nullptr) {
         myFont = glfonsCreate(2048, 2048, FONS_ZERO_BOTTOMLEFT);
         if (myFont != nullptr) {
             const int fontNormal = fonsAddFontMem(myFont, "medium", data_font_Roboto_Medium_ttf, data_font_Roboto_Medium_ttf_len, 0);
+            const OptionsCont& options = OptionsCont::getOptions();
+            if (fontNormal != FONS_INVALID && options.exists("gui-map-font") && !options.getString("gui-map-font").empty()) {
+                const std::string& filename = options.getString("gui-map-font");
+#ifdef FONS_USE_FREETYPE_FALLBACK
+                const int fallback = loadMapFont(myFont, filename);
+                if (fallback != FONS_INVALID) {
+                    fonsAddFallbackFont(myFont, fontNormal, fallback);
+                } else {
+                    WRITE_WARNINGF(TL("Could not load map fallback font '%'. The default map font is still available."), filename);
+                }
+#else
+                WRITE_WARNINGF(TL("Could not load map fallback font '%'. This build lacks FreeType support."), filename);
+#endif
+            }
             fonsSetFont(myFont, fontNormal);
             fonsSetSize(myFont, (float)myFontSize);
         }

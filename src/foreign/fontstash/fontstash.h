@@ -263,8 +263,18 @@ static void fons__tmpfree(void* ptr, void* up);
 #define STBTT_free(x,u)      fons__tmpfree(x,u)
 #include "stb_truetype.h"
 
+#ifdef FONS_USE_FREETYPE_FALLBACK
+#include <ft2build.h>
+#include FT_FREETYPE_H
+#include FT_ADVANCES_H
+#endif
+
 struct FONSttFontImpl {
 	stbtt_fontinfo font;
+#ifdef FONS_USE_FREETYPE_FALLBACK
+	FT_Library fallbackLibrary;
+	FT_Face fallback;
+#endif
 };
 typedef struct FONSttFontImpl FONSttFontImpl;
 
@@ -286,16 +296,32 @@ static int fons__tt_loadFont(FONScontext *context, FONSttFontImpl *font, unsigne
 
 static void fons__tt_getFontVMetrics(FONSttFontImpl *font, int *ascent, int *descent, int *lineGap)
 {
+#ifdef FONS_USE_FREETYPE_FALLBACK
+	if (font->fallback != NULL) {
+		*ascent = font->fallback->ascender;
+		*descent = font->fallback->descender;
+		*lineGap = font->fallback->height - (*ascent - *descent);
+		return;
+	}
+#endif
 	stbtt_GetFontVMetrics(&font->font, ascent, descent, lineGap);
 }
 
 static float fons__tt_getPixelHeightScale(FONSttFontImpl *font, float size)
 {
+#ifdef FONS_USE_FREETYPE_FALLBACK
+	if (font->fallback != NULL)
+		return size / (font->fallback->ascender - font->fallback->descender);
+#endif
 	return stbtt_ScaleForPixelHeight(&font->font, size);
 }
 
 static int fons__tt_getGlyphIndex(FONSttFontImpl *font, int codepoint)
 {
+#ifdef FONS_USE_FREETYPE_FALLBACK
+	if (font->fallback != NULL)
+		return (int)FT_Get_Char_Index(font->fallback, codepoint);
+#endif
 	return stbtt_FindGlyphIndex(&font->font, codepoint);
 }
 
@@ -303,6 +329,25 @@ static int fons__tt_buildGlyphBitmap(FONSttFontImpl *font, int glyph, float size
 							  int *advance, int *lsb, int *x0, int *y0, int *x1, int *y1)
 {
 	FONS_NOTUSED(size);
+#ifdef FONS_USE_FREETYPE_FALLBACK
+	if (font->fallback != NULL) {
+		FT_Face face = font->fallback;
+		FT_Fixed unscaledAdvance;
+		if (FT_Set_Char_Size(face, 0, (FT_F26Dot6)(scale * face->units_per_EM * 64.0f), 72, 72)
+			|| FT_Get_Advance(face, glyph, FT_LOAD_NO_SCALE, &unscaledAdvance)
+			|| FT_Load_Glyph(face, glyph, FT_LOAD_RENDER | FT_LOAD_NO_BITMAP)) {
+			return 0;
+		}
+		FT_GlyphSlot slot = face->glyph;
+		*advance = (int)unscaledAdvance;
+		*lsb = slot->bitmap_left;
+		*x0 = slot->bitmap_left;
+		*x1 = *x0 + (int)slot->bitmap.width;
+		*y0 = -slot->bitmap_top;
+		*y1 = *y0 + (int)slot->bitmap.rows;
+		return slot->bitmap.pixel_mode == FT_PIXEL_MODE_GRAY || *x0 == *x1 || *y0 == *y1;
+	}
+#endif
 	stbtt_GetGlyphHMetrics(&font->font, glyph, advance, lsb);
 	stbtt_GetGlyphBitmapBox(&font->font, glyph, scale, scale, x0, y0, x1, y1);
 	return 1;
@@ -311,6 +356,19 @@ static int fons__tt_buildGlyphBitmap(FONSttFontImpl *font, int glyph, float size
 static void fons__tt_renderGlyphBitmap(FONSttFontImpl *font, unsigned char *output, int outWidth, int outHeight, int outStride,
 								float scaleX, float scaleY, int glyph)
 {
+#ifdef FONS_USE_FREETYPE_FALLBACK
+	if (font->fallback != NULL) {
+		const FT_Bitmap* bitmap = &font->fallback->glyph->bitmap;
+		if (outWidth > 0 && outHeight > 0) {
+			const unsigned char* row = bitmap->buffer;
+			if (bitmap->pitch < 0)
+				row -= (outHeight - 1) * bitmap->pitch;
+			for (int y = 0; y < outHeight; ++y)
+				memcpy(output + y * outStride, row + y * bitmap->pitch, outWidth);
+		}
+		return;
+	}
+#endif
 	stbtt_MakeGlyphBitmap(&font->font, output, outWidth, outHeight, outStride, scaleX, scaleY, glyph);
 }
 
@@ -855,6 +913,10 @@ static void fons__freeFont(FONSfont* font)
 {
 	if (font == NULL) return;
 	if (font->glyphs) free(font->glyphs);
+#ifdef FONS_USE_FREETYPE_FALLBACK
+	if (font->font.fallback) FT_Done_Face(font->font.fallback);
+	if (font->font.fallbackLibrary) FT_Done_FreeType(font->font.fallbackLibrary);
+#endif
 	if (font->freeData && font->data) free(font->data);
 	free(font);
 }
@@ -913,14 +975,16 @@ error:
 	return FONS_INVALID;
 }
 
-int fonsAddFontMem(FONScontext* stash, const char* name, unsigned char* data, int dataSize, int freeData)
+static int fons__addFontMem(FONScontext* stash, const char* name, unsigned char* data, int dataSize, int freeData, int fallback)
 {
 	int i, ascent, descent, fh, lineGap;
 	FONSfont* font;
 
 	int idx = fons__allocFont(stash);
-	if (idx == FONS_INVALID)
+	if (idx == FONS_INVALID) {
+		if (freeData) free(data);
 		return FONS_INVALID;
+	}
 
 	font = stash->fonts[idx];
 
@@ -938,7 +1002,20 @@ int fonsAddFontMem(FONScontext* stash, const char* name, unsigned char* data, in
 
 	// Init font
 	stash->nscratch = 0;
-	if (!fons__tt_loadFont(stash, &font->font, data, dataSize)) goto error;
+#ifdef FONS_USE_FREETYPE_FALLBACK
+	if (fallback) {
+		if (FT_Init_FreeType(&font->font.fallbackLibrary)
+			|| FT_New_Memory_Face(font->font.fallbackLibrary, data, dataSize, 0, &font->font.fallback)
+			|| !FT_IS_SCALABLE(font->font.fallback)
+			|| font->font.fallback->units_per_EM == 0
+			|| font->font.fallback->ascender <= font->font.fallback->descender
+			|| FT_Select_Charmap(font->font.fallback, FT_ENCODING_UNICODE)) goto error;
+	} else
+#endif
+	{
+		FONS_NOTUSED(fallback);
+		if (!fons__tt_loadFont(stash, &font->font, data, dataSize)) goto error;
+	}
 
 	// Store normalized line height. The real line height is got
 	// by multiplying the lineh by font size.
@@ -955,6 +1032,18 @@ error:
 	stash->nfonts--;
 	return FONS_INVALID;
 }
+
+int fonsAddFontMem(FONScontext* stash, const char* name, unsigned char* data, int dataSize, int freeData)
+{
+	return fons__addFontMem(stash, name, data, dataSize, freeData, 0);
+}
+
+#ifdef FONS_USE_FREETYPE_FALLBACK
+int fonsAddFallbackFontMem(FONScontext* stash, const char* name, unsigned char* data, int dataSize)
+{
+	return fons__addFontMem(stash, name, data, dataSize, 1, 1);
+}
+#endif
 
 int fonsGetFontByName(FONScontext* s, const char* name)
 {
@@ -1090,7 +1179,8 @@ static FONSglyph* fons__getGlyph(FONScontext* stash, FONSfont* font, unsigned in
 		// In that case the glyph index 'g' is 0, and we'll proceed below and cache empty glyph.
 	}
 	scale = fons__tt_getPixelHeightScale(&renderFont->font, size);
-	fons__tt_buildGlyphBitmap(&renderFont->font, g, size, scale, &advance, &lsb, &x0, &y0, &x1, &y1);
+	if (!fons__tt_buildGlyphBitmap(&renderFont->font, g, size, scale, &advance, &lsb, &x0, &y0, &x1, &y1))
+		return NULL;
 	gw = x1-x0 + pad*2;
 	gh = y1-y0 + pad*2;
 
@@ -1108,7 +1198,8 @@ static FONSglyph* fons__getGlyph(FONScontext* stash, FONSfont* font, unsigned in
 	glyph->codepoint = codepoint;
 	glyph->size = isize;
 	glyph->blur = iblur;
-	glyph->index = g;
+	// Negative indices distinguish fallback glyphs from base-font kerning pairs.
+	glyph->index = renderFont == font ? g : -g - 1;
 	glyph->x0 = (short)gx;
 	glyph->y0 = (short)gy;
 	glyph->x1 = (short)(glyph->x0+gw);
@@ -1169,7 +1260,8 @@ static void fons__getQuad(FONScontext* stash, FONSfont* font,
 	float rx,ry,xoff,yoff,x0,y0,x1,y1;
 
 	if (prevGlyphIndex != -1) {
-		float adv = fons__tt_getGlyphKernAdvance(&font->font, prevGlyphIndex, glyph->index) * scale;
+		float adv = (prevGlyphIndex >= 0 && glyph->index >= 0)
+			? fons__tt_getGlyphKernAdvance(&font->font, prevGlyphIndex, glyph->index) * scale : 0;
 		*x += (int)(adv + spacing + 0.5f);
 	}
 
