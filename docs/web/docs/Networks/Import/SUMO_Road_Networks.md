@@ -52,3 +52,5 @@ a second call to netconvert. You can sometimes to avoid this second step (see th
 explanations to netdiff) but in the following situations it is probably unavoidable:
 
 - correction of merged tram and road edges together with analysis of railway topology (ptline-output)
+
+When using **--edges.join-tram-dist** on a loaded network, netconvert transfers the tram connections to the selected road lanes. It leaves tracks separate at controlled junctions to preserve the loaded signal programs.

@@ -1,0 +1,7 @@
+<connections>
+    <connection from="approach" to="track" fromLane="0" toLane="0"/>
+    <connection from="track" to="exit" fromLane="0" toLane="0"/>
+    <connection from="road" to="roadSide" fromLane="1" toLane="0"/>
+    <connection from="signalApproach" to="signalTrack" fromLane="0" toLane="0"/>
+    <connection from="signalTrack" to="signalExit" fromLane="0" toLane="0"/>
+</connections>
