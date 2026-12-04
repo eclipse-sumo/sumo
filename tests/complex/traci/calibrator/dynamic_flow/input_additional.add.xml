@@ -1,0 +1,4 @@
+<additional>
+    <route id="r" edges="beg middle end rend"/>
+    <calibrator id="source" edge="beg" pos="0"/>
+</additional>
