@@ -291,6 +291,20 @@ MESegment::MESegment(const std::string& id):
 }
 
 
+double
+MESegment::getFreeFlowCapacity(const MSVehicleType& type) const {
+    const SUMOTime headway = getMinTauWithVehLength(type.getLengthWithGap(), type.getCarFollowModel().getHeadwayTime());
+    if (headway <= 0) {
+        return 0.;
+    }
+    const SUMOVehicleClass vClass = type.getVehicleClass();
+    const auto usableQueues = std::count_if(myQueues.begin(), myQueues.end(), [vClass](const Queue& q) {
+        return q.allows(vClass);
+    });
+    return static_cast<double>(usableQueues) / STEPS2TIME(headway);
+}
+
+
 void
 MESegment::updatePermissions() {
     if (myQueues.size() > 1) {

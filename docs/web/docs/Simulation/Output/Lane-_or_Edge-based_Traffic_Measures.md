@@ -167,6 +167,7 @@ The meanings of the written values are given in the following table.
 | timeLoss         | s                     | The total number of seconds vehicles lost due to driving slower than desired (summed up over all vehicles)    |
 | speed             | m/s                  | The mean speed on the edge/lane within the reported interval.<br><br>**Caution:** This is an average over time and space (space-mean-speed), rather than a local average over the vehicles (time-mean-speed). Since slow vehicles spend more time on the edge they will have a proportionally bigger influence on average speed.     |
 | speedRelative     | -                    | quotient of mean speed value (see above) and the lane speed limit |
+| relativeCapacity  | -                    | ratio of distance-based vehicle flow to a reference free-flow capacity, available for individual edges when requested in writeAttributes |
 | departed          | \#veh                | The number of vehicles that have been emitted onto the edge/lane within the described interval    |
 | arrived           | \#veh                | The number of vehicles that have finished their route on the edge lane    |
 | entered           | \#veh                | The number of vehicles that have entered the edge/lane by moving from upstream      |
@@ -185,6 +186,14 @@ changes from lane 1 to lane 3 it will generate two lane change counts.
 
 You can also add [emission](Lane-_or_Edge-based_Emissions_Measures.md) and [noise](Lane-_or_Edge-based_Noise_Measures.md)
 values directly in the same output by adding the needed attributes to the `writeAttributes`.
+
+## Relative capacity
+
+Add `relativeCapacity` to the `writeAttributes` list of an `edgeData` definition to write this ratio for individual edges. The numerator divides the distance travelled by vehicle fronts by the edge length and the interval duration.
+
+For microscopic simulations, capacity is the sum of the capacities of lanes available to `DEFAULT_VEHTYPE`. Each lane's capacity is the reciprocal of its gross headway. Gross headway adds the type's time headway to its length with gap divided by its free-flow speed. Scale the current lane speed limit for that vehicle class by the type's mean speed factor and cap the result at its maximum speed. For mesoscopic simulations, the calculation uses each segment's configured free-flow headway and the number of its queues that allow the reference type. The segment with the smallest capacity sets the edge reference.
+
+The ratio describes a free-flow reference. Signal delays, merges, and the mix of vehicle types can affect the observed flow. Values can exceed one. The value is unavailable for person detectors, edges without capacity for the reference type and default type distributions. XML omits unavailable values. Tabular output uses null.
 
 ## How to aggregate / derive further values
 
