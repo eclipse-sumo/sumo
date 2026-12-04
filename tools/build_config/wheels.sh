@@ -15,6 +15,23 @@
 # @author  Michael Behrisch
 # @date    2024-06-13
 
+publish_wheel_log() (
+    local log=${LOG:-}
+    [[ -n "$log" ]] || return 0
+    [[ "$log" == /* ]] || log=$start_dir/$log
+    cd -- "${log%/*}" 2>/dev/null || return 0
+    [[ -d sumo && -x sumo && -f wheel.log && -e upload.sh ]] || return 0
+
+    # The daily report upload extracts the log into the daily directory.
+    local report="wheel-$(uname -s)-$(uname -m)"
+    cp wheel.log "$report.log" &&
+        COPYFILE_DISABLE=1 tar -czf "$report-report.tar.gz" "$report.log" &&
+        ./upload.sh "$report-report.tar.gz"
+)
+
+start_dir=$PWD
+trap 'publish_wheel_log || echo "Could not upload the wheel build log: $LOG" >&2' EXIT
+
 # Does the nightly git pull on the Linux / macOS server and then runs the wheel build
 PREFIX=$1
 LOG=$PREFIX/wheel.log
