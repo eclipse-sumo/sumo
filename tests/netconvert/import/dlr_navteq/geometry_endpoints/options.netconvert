@@ -1,0 +1,2 @@
+--dlr-navteq-prefix elmar --dlr-navteq.geometry-endpoints --dlr-navteq-output elmar_output -o net.net.xml
+--proj ! --proj.scale 0.01 --offset.disable-normalization --no-turnarounds --no-internal-links --geometry.avoid-overlap false
