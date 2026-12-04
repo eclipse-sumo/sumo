@@ -195,7 +195,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from=":C_8" to="CE" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from=":C_9" to="CN" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":C_9" to="CN" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from=":C_11" to="CW" fromLane="0" toLane="1" via=":C_17_0" dir="l" state="m" visibility="40.00"/>
+    <connection from=":C_11" to="CW" fromLane="0" toLane="1" via=":C_17_0" dir="l" state="m" visibility="45.01"/>
     <connection from=":C_17" to="CW" fromLane="0" toLane="1" dir="l" state="M"/>
     <connection from=":C_12" to="CS" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from=":C_13" to="CE" fromLane="0" toLane="0" dir="s" state="M"/>
