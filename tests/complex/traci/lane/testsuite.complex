@@ -19,3 +19,6 @@ sublane
 
 # retrieve bidi lane
 bidi
+
+# Query conflicting traffic over the time needed to cross a junction
+link_clearance
