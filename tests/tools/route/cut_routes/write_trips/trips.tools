@@ -8,4 +8,5 @@
     <vType id="fast" maxSpeed="50"/>
     <vType id="slow" maxSpeed="5"/>
     <trip depart="0.00" id="straight" from="middle" to="end" type="slow" departLane="best" departSpeed="max"/>
+    <trip depart="10.00" id="default_type" from="middle" to="end" departLane="best" departSpeed="max"/>
 </routes>
