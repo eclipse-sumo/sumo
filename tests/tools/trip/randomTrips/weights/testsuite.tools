@@ -23,6 +23,9 @@ weights_output
 # load some weights
 loaded_weights
 
+# Compare weighted destinations against a uniformly drawn direction from the origin
+direction_candidates
+
 # scale probability by edge param
 edge_param
 
