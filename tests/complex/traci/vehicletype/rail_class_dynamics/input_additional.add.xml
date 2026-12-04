@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<additional>
+    <vType id="subway" vClass="subway"/>
+    <vType id="cable" vClass="cable_car"/>
+    <vType id="passenger" vClass="passenger"/>
+    <vType id="urbanRail" vClass="rail_urban"/>
+    <vType id="highDecel" vClass="subway" decel="2"/>
+    <vType id="explicit" vClass="cable_car" accel="0.4" decel="0.6" emergencyDecel="1.5"/>
+</additional>
