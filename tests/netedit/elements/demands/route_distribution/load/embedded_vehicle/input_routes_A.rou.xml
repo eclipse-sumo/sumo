@@ -1,0 +1,11 @@
+<routes>
+    <route id="r_0" edges="Edge0 Edge1 Edge2"/>
+    <routeDistribution id="rd_0" routes="r_0" probabilities="1"/>
+    <vehicle id="driver" depart="0" departLane="1">
+        <routeDistribution>
+            <route refId="r_0" probability="0"/>
+            <route edges="Edge3 Edge4 Edge5" probability="0.1234567"/>
+            <route edges="Edge0 Edge1 Edge2" probability="0"/>
+        </routeDistribution>
+    </vehicle>
+</routes>
