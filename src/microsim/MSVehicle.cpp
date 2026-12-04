@@ -2374,6 +2374,9 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
         v = MIN2(v, vSlowDown);
     }
     auto stopIt = myStops.begin();
+    // The vehicle's current speed stays fixed while planning across links.
+    double lastStopDecel = std::numeric_limits<double>::quiet_NaN();
+    double brakeDist = 0.;
     while (true) {
         // check leader on lane
         //  leader is given for the first edge only
@@ -2803,7 +2806,10 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
         const double majorStopOffset = MAX2(getVehicleType().getParameter().getJMParam(SUMO_ATTR_JM_STOPLINE_GAP, DIST_TO_STOPLINE_EXPECT_PRIORITY), lane->getVehicleStopOffset(this));
         // override low desired decel at yellow and red
         const double stopDecel = yellowOrRed && !isRail() ? MAX2(MIN2(MSGlobals::gTLSYellowMinDecel, cfModel.getEmergencyDecel()), cfModel.getMaxDecel()) : cfModel.getMaxDecel();
-        const double brakeDist = cfModel.brakeGap(myState.mySpeed, stopDecel, 0);
+        if (stopDecel != lastStopDecel) {
+            brakeDist = cfModel.brakeGap(myState.mySpeed, stopDecel, 0);
+            lastStopDecel = stopDecel;
+        }
         const bool canBrakeBeforeLaneEnd = seen >= brakeDist;
         const bool canBrakeBeforeStopLine = seen - lane->getVehicleStopOffset(this) >= brakeDist;
         if (yellowOrRed) {
