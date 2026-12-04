@@ -37,6 +37,8 @@ set(utils_common_STAT_SRCS
    SUMOTime.h
    SUMOVehicleClass.cpp
    SUMOVehicleClass.h
+   SUMOXMLDefinitions.cpp
+   SUMOXMLDefinitions.h
    SysUtils.cpp
    SysUtils.h
    ToString.h

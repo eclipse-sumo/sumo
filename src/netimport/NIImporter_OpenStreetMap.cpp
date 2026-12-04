@@ -41,7 +41,7 @@
 #include <utils/options/OptionsCont.h>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/xml/SUMOSAXReader.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/xml/XMLSubSys.h>
 #include <netbuild/NBEdge.h>
 #include <netbuild/NBEdgeCont.h>
@@ -719,7 +719,7 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
             }
         }
     } else {
-        auto resolveUnmarked = [&](const Edge::DirLaneInfo& dir, WayType buswayBit, bool hasBus, int& numLanes) {
+        auto resolveUnmarked = [&](const Edge::DirLaneInfo & dir, WayType buswayBit, bool hasBus, int& numLanes) {
             if (dir.lanes > 0) {
                 numLanes = dir.lanes;
             } else if (((e->myBuswayType & buswayBit) != 0 || hasBus) && (extraDis & SVC_PASSENGER) == 0) {
@@ -737,8 +737,8 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
     }
     // deal with busways / contraflow exemptions (oneway:<mode>=no) running opposite a one-way street
     const SVCPermissions motorContra = e->myOnewayContraPermissions & ~SVC_BICYCLE;
-    auto openContra = [&](bool& addDir, SVCPermissions& dirPerms, int& numLanes,
-                          const Edge::DirLaneInfo& dir, WayType buswayBit, bool hasBus, bool isContraSide) {
+    auto openContra = [&](bool & addDir, SVCPermissions & dirPerms, int& numLanes,
+    const Edge::DirLaneInfo & dir, WayType buswayBit, bool hasBus, bool isContraSide) {
         if (!addDir && ((e->myBuswayType & buswayBit) != 0
                         || (isContraSide && motorContra != 0)
                         || (hasBus && dir.hasExplicitDirBus))) {
@@ -922,8 +922,8 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
     const bool lefthand = OptionsCont::getOptions().getBool("lefthand");
     const int offsetFactor = lefthand ? -1 : 1;
     LaneSpreadFunction lsf = ((addBackward || OptionsCont::getOptions().getBool("osm.oneway-spread-right")) &&
-            ((!isRailway(permissions) || (permissions == SVC_CABLE_CAR && e->myRailDirection == WAY_UNKNOWN)))
-            ? LaneSpreadFunction::RIGHT : LaneSpreadFunction::CENTER);
+                              ((!isRailway(permissions) || (permissions == SVC_CABLE_CAR && e->myRailDirection == WAY_UNKNOWN)))
+                              ? LaneSpreadFunction::RIGHT : LaneSpreadFunction::CENTER);
     if (addBackward && lsf == LaneSpreadFunction::RIGHT && OptionsCont::getOptions().getString("default.spreadtype") == toString(LaneSpreadFunction::ROADCENTER)) {
         lsf = LaneSpreadFunction::ROADCENTER;
     }
@@ -2708,7 +2708,7 @@ NIImporter_OpenStreetMap::EdgesHandler::resolveEdgeTags() {
         }
     }
     if (myUnsuffixedBusLanesCount > 0) {
-        auto applyBus = [&](Edge::DirLaneInfo& dir, int count) {
+        auto applyBus = [&](Edge::DirLaneInfo & dir, int count) {
             dir.busLanes = MAX2(dir.busLanes, count);
             dir.busClasses |= myUnsuffixedBusLanesClasses;
         };

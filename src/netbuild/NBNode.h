@@ -36,7 +36,7 @@
 #include <utils/common/VectorHelper.h>
 #include <utils/geom/Position.h>
 #include <utils/geom/PositionVector.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include "NBEdge.h"
 #include "NBConnection.h"
 #include "NBConnectionDefs.h"
