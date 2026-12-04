@@ -69,9 +69,11 @@ def get_options(args=None):
     ap.add_argument("-v", "--verbose", action="store_true", default=False,
                     help="tell me what you are doing")
     options = ap.parse_args(args=args)
-    if not options.netfile or not options.detfile or not options.outfile:
-        ap.print_help()
-        sys.exit(1)
+    missingOptions = [name for name, value in (("--net-file", options.netfile),
+                                               ("--detector-file", options.detfile),
+                                               ("--output-file", options.outfile)) if not value]
+    if missingOptions:
+        sys.exit("Missing required options: " + ", ".join(missingOptions))
 
     return options
 
