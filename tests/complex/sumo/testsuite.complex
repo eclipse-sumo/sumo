@@ -55,6 +55,9 @@ parallel
 # test insertion capacity for different options and departure attributes
 insertionCapacity
 
+# same-step rail departures at conflicting driveways
+rail_insertion_commitment
+
 # test insertion capacity for different options and departure attributes on a 2-lane road
 insertionCapacity_2lane
 
