@@ -2812,19 +2812,19 @@ GNEEdge::drawChildrens(const GUIVisualizationSettings& s) const {
             additional->drawGL(s);
         }
     }
-    // draw person stops
-    if (myNet->getViewNet()->getNetworkViewOptions().showDemandElements() && myNet->getViewNet()->getDataViewOptions().showDemandElements()) {
+    // draw visible demand children
+    if (!getChildDemandElements().empty() &&
+            myNet->getViewNet()->getNetworkViewOptions().showDemandElements() &&
+            myNet->getViewNet()->getDataViewOptions().showDemandElements()) {
         for (const auto& stopEdge : getChildDemandElements()) {
             if ((stopEdge->getTagProperty()->getTag() == GNE_TAG_STOPPERSON_EDGE) || (stopEdge->getTagProperty()->getTag() == GNE_TAG_STOPCONTAINER_EDGE)) {
                 stopEdge->drawGL(s);
             }
         }
-    }
-    // draw vehicles
-    const std::map<const GNELane*, std::vector<GNEDemandElement*> > vehiclesMap = getVehiclesOverEdgeMap();
-    for (const auto& vehicleMap : vehiclesMap) {
-        for (const auto& vehicle : vehicleMap.second) {
-            vehicle->drawGL(s);
+        for (const auto& vehicleMap : getVehiclesOverEdgeMap()) {
+            for (const auto& vehicle : vehicleMap.second) {
+                vehicle->drawGL(s);
+            }
         }
     }
     // draw TAZ elements
