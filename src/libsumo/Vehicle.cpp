@@ -698,7 +698,7 @@ Vehicle::getStopState(const std::string& vehID) {
     int result = 0;
     if (veh->isStopped()) {
         const MSStop& stop = veh->getNextStop();
-        result = stop.getStateFlagsOld();
+        result = stop.getStateFlagsOld() | (stop.pars.collision ? STOPSTATE_COLLISION : 0);
     }
     return result;
 }
