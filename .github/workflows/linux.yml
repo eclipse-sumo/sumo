@@ -59,6 +59,12 @@ jobs:
         # the script also builds and installs jupedsim (to /usr/local)
         sudo sumo/build_config/install_dependencies.sh
 
+    - name: Recording JuPedSim files for test jobs
+      if: matrix.build_type == 'full'
+      run: |
+        # Save the dependency before SUMO also installs into /usr/local.
+        find /usr/local \( -type f -o -type l \) -newer jupedsim.marker > jupedsim-files.txt
+
     - name: ccache
       # the SonarQube build wrapper needs an uncached build
       if: ${{ !(matrix.os == 'ubuntu-latest' && matrix.build_type == 'full' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && matrix.compiler == 'gcc') }}
@@ -115,8 +121,6 @@ jobs:
     - name: Packaging build for test jobs
       if: matrix.build_type == 'full'
       run: |
-        # jupedsim was installed into /usr/local by the dependency script
-        find /usr/local \( -type f -o -type l \) -newer jupedsim.marker > jupedsim-files.txt
         tar -cPf jupedsim.tar -T jupedsim-files.txt
         tar -I zstd -cf ${{ matrix.os }}-${{ matrix.compiler }}-build.tar.zst --exclude=sumo/.git --exclude=sumo/cmake-build sumo jupedsim.tar
 
