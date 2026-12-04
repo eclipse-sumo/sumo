@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04 09:38:29.897732 by Eclipse SUMO randomTrips.py v1_29_0+0014-590d3ca630d4
+<configuration>
+    <net-file value="net2.net.xml"/>
+    <route-file value="out.rou.xml"/>
+    <error-log value="errorlog.txt"/>
+    <threads value="1"/>
+    <end value="20.0"/>
+</configuration>
+-->
+
+<!-- generated on 2026-12-04T09:38:29.822843+00:00 by Eclipse SUMO duarouter 1.29.0
+<duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
+
+    <input>
+        <net-file value="net2.net.xml"/>
+        <route-files value="trips.trips.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.rou.xml"/>
+        <alternatives-output value="NUL"/>
+    </output>
+
+    <report>
+        <no-warnings value="true"/>
+        <ignore-errors value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</duarouterConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="0" depart="0.00">
+        <route edges="beg2left left left2end end"/>
+    </vehicle>
+    <vehicle id="1" depart="1.00">
+        <route edges="beg2left left left2end"/>
+    </vehicle>
+    <vehicle id="2" depart="2.00">
+        <route edges="beg middle end"/>
+    </vehicle>
+    <vehicle id="3" depart="3.00">
+        <route edges="left left2end"/>
+    </vehicle>
+    <vehicle id="4" depart="4.00">
+        <route edges="beg2left left left2end"/>
+    </vehicle>
+    <vehicle id="5" depart="5.00">
+        <route edges="beg beg2left"/>
+    </vehicle>
+    <vehicle id="6" depart="6.00">
+        <route edges="left left2end end rend"/>
+    </vehicle>
+    <vehicle id="7" depart="7.00">
+        <route edges="left2end"/>
+    </vehicle>
+    <vehicle id="8" depart="8.00">
+        <route edges="beg2left left left2end end"/>
+    </vehicle>
+    <vehicle id="9" depart="9.00">
+        <route edges="beg middle end"/>
+    </vehicle>
+    <vehicle id="10" depart="10.00">
+        <route edges="beg middle end"/>
+    </vehicle>
+    <vehicle id="11" depart="11.00">
+        <route edges="left"/>
+    </vehicle>
+    <vehicle id="12" depart="12.00">
+        <route edges="end"/>
+    </vehicle>
+    <vehicle id="13" depart="13.00">
+        <route edges="beg2left left left2end end rend"/>
+    </vehicle>
+    <vehicle id="14" depart="14.00">
+        <route edges="left left2end"/>
+    </vehicle>
+    <vehicle id="15" depart="15.00">
+        <route edges="beg beg2left left"/>
+    </vehicle>
+    <vehicle id="16" depart="16.00">
+        <route edges="middle"/>
+    </vehicle>
+    <vehicle id="17" depart="17.00">
+        <route edges="beg2left"/>
+    </vehicle>
+    <vehicle id="18" depart="18.00">
+        <route edges="beg2left left left2end end"/>
+    </vehicle>
+    <vehicle id="19" depart="19.00">
+        <route edges="beg2left left left2end end rend"/>
+    </vehicle>
+</routes>
