@@ -81,6 +81,9 @@ public:
      */
     double compute(const SUMOEmissionClass c, const PollutantsInterface::EmissionType e, const double v, const double a, const double slope, const EnergyParams* param) const;
 
+    /// @brief Calculate all emission values using the same power and coasting calculation
+    PollutantsInterface::Emissions computeAll(SUMOEmissionClass c, double v, double a, double slope, const EnergyParams* param) const;
+
     /** @brief Returns the adapted acceleration value, useful for comparing with external PHEMlight references.
      * @param[in] c the emission class
      * @param[in] v the speed value
@@ -101,6 +104,21 @@ public:
     virtual double getCoastingDecel(const SUMOEmissionClass c, const double v, const double a, const double slope, const EnergyParams* param) const;
 
 private:
+    struct EmissionInput {
+        PHEMlightdllV5::CEP* cep;
+        double speed;
+        double power;
+        double drivingPower;
+        double ratedPower;
+        bool isBEV;
+    };
+
+    /// @brief Prepare the values shared by all pollutants and energy consumption
+    EmissionInput prepareEmissionInput(SUMOEmissionClass c, double v, double a, double slope, const EnergyParams* param) const;
+
+    /// @brief Evaluate one emission from the prepared values
+    double computeEmission(const EmissionInput& input, PollutantsInterface::EmissionType e, const EnergyParams* param) const;
+
     /** @brief Returns the amount of emitted pollutant given the vehicle type and state (in mg/s or in ml/s for fuel)
     * @param[in] currCep The vehicle emission class
     * @param[in] e The emission type
