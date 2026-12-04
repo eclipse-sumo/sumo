@@ -639,9 +639,11 @@ public:
             return false;
         }
         const SUMOVehicleClass svc = vehicle->getVClass();
-        return (vehicle->ignoreTransientPermissions()
-                ? (myOriginalCombinedPermissions & svc) != svc
-                : (myCombinedPermissions & svc) != svc);
+        const SVCPermissions permissions = myOriginalCombinedPermissions != myCombinedPermissions
+                                           && vehicle->ignoreTransientPermissions()
+                                           ? myOriginalCombinedPermissions
+                                           : myCombinedPermissions;
+        return (permissions & svc) != svc;
     }
 
     bool hasTransientPermissions() const;
