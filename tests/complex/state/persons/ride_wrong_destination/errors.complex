@@ -1,0 +1,2 @@
+Warning: Teleporting person 'p1' from vehicle destination edge 'middle' to intended destination edge 'end' time=86.00
+Warning: Invalid arrivalPos 1000.00 given for person 'p1' takes a ride to edge 'end'. Using edge end instead.
