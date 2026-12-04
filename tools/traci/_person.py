@@ -18,6 +18,7 @@
 from __future__ import absolute_import
 from ._vehicletype import VTypeDomain
 from . import constants as tc
+from . import exceptions
 from . import _simulation as simulation
 
 
@@ -262,10 +263,17 @@ class PersonDomain(VTypeDomain):
         """removeStages(string)
         Removes all stages of the person. If no new phases are appended,
         the person will be removed from the simulation in the next simulationStep().
+        Raises a TraCIException if the current ride is on a moving vehicle.
         """
-        # remove all stages after the current and then abort the current stage
-        while self.getRemainingStages(personID) > 1:
+        # Check the active ride before removing any future stages.
+        remaining = self.getRemainingStages(personID)
+        if remaining > 1:
+            vehicle = self.getVehicle(personID)
+            if vehicle and self.getSpeed(personID) > 0:
+                raise exceptions.TraCIException("Cannot abort a riding stage while vehicle '%s' is moving." % vehicle)
+        while remaining > 1:
             self.removeStage(personID, 1)
+            remaining = self.getRemainingStages(personID)
         self.removeStage(personID, 0)
 
     def add(self, personID, edgeID, pos, depart=tc.DEPARTFLAG_NOW, typeID="DEFAULT_PEDTYPE"):
@@ -317,7 +325,8 @@ class PersonDomain(VTypeDomain):
 
     def replaceStage(self, personID, stageIndex, stage):
         """replaceStage(string, int, stage)
-        Replaces the nth subsequent stage with the given stage object
+        Replaces the nth subsequent stage with the given stage object.
+        Raises a TraCIException for stage 0 if the current ride is on a moving vehicle.
         Such an object is obtainable using getStage
         """
         format, values = simulation._writeStage(stage)
@@ -329,7 +338,8 @@ class PersonDomain(VTypeDomain):
         """removeStage(string, int)
         Removes the nth next stage
         nextStageIndex must be lower then value of getRemainingStages(personID)
-        nextStageIndex 0 immediately aborts the current stage and proceeds to the next stage
+        nextStageIndex 0 immediately aborts the current stage and proceeds to the next stage.
+        Raises a TraCIException for stage 0 if the current ride is on a moving vehicle.
         """
         self._setCmd(tc.REMOVE_STAGE, personID, "i", nextStageIndex)
 

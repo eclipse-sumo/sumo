@@ -170,11 +170,8 @@ print("persons on edge %s at time %s: %s" % (
     traci.simulation.getTime(),
     traci.edge.getLastStepPersonIDs(traci.person.getRoadID("newPerson"))))
 
-print_remaining_plan("newPerson", "remaining plan before jump")
-traci.person.removeStages("newPerson")
-traci.person.appendWaitingStage("newPerson", 10, "Jumped out of a moving vehicle. Ouch!")
-print_prior_plan("newPerson", "past plan")
-print_remaining_plan("newPerson", "remaining plan after jump")
+print_prior_plan("newPerson", "past plan while riding")
+print_remaining_plan("newPerson", "remaining plan while riding")
 
 step()
 # change plan on junction
