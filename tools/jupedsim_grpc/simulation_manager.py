@@ -233,6 +233,9 @@ class SimulationManager:
             )
         return dict(simulation_id=simulation_id), None
 
+    def get_version(self):
+        return dict(version=str(jps.__version__)), None
+
     def get_model_classes(self):
         # Reflect model classes and their parameters from JuPedSim.
         models = []

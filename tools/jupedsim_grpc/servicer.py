@@ -74,6 +74,13 @@ class JuPedSimServiceServicer(jupedsim_pb2_grpc.JuPedSimServiceServicer):
         )
         return self._handleResponse(jupedsim_pb2.CreateSimulationResponse, context, response, error)
 
+    def GetVersion(  # noqa: N802
+        self, request, context
+    ) -> jupedsim_pb2.GetVersionResponse:
+        """gRPC RPC method."""
+        response, error = self._manager.get_version()
+        return self._handleResponse(jupedsim_pb2.GetVersionResponse, context, response, error)
+
     def GetModelClasses(  # noqa: N802
         self, request, context
     ) -> jupedsim_pb2.GetModelClassesResponse:
