@@ -24,6 +24,7 @@
 #include <config.h>
 
 #include <utils/geom/Boundary.h>
+#include <utils/geom/PositionVector.h>
 #include <utils/shapes/ShapeHandler.h>
 #include <microsim/MSRouteHandler.h>
 #include "NLDiscreteEventBuilder.h"
@@ -352,6 +353,8 @@ protected:
     bool myHaveWarnedAboutInvalidTLType;
 
     Parameterised myLastEdgeParameters;
+    PositionVector myLastEdgeGradeShape;
+    std::vector<double> myLastEdgeGrade;
     std::vector<Parameterised*> myLastParameterised;
 
     /// @brief whether the loaded network contains internal lanes

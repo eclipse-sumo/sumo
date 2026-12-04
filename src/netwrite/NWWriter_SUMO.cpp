@@ -501,9 +501,10 @@ NWWriter_SUMO::writeEdge(OutputDevice& into, const NBEdge& e, bool noNames, Lane
     if (e.hasLoadedLength()) {
         into.writeAttr(SUMO_ATTR_LENGTH, e.getLoadedLength());
     }
-    if (!e.hasDefaultGeometry()) {
+    if (!e.hasDefaultGeometry() || !e.getGrade().empty()) {
         into.writeAttr(SUMO_ATTR_SHAPE, e.getGeometry());
     }
+    into.writeOptionalAttr(SUMO_ATTR_GRADE, e.getGrade(), e.getGrade().empty());
     if (e.getEdgeStopOffset().isDefined()) {
         writeStopOffsets(into, e.getEdgeStopOffset());
     }

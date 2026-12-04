@@ -198,10 +198,12 @@ public:
      * @note These methods are located outside of GeoConvHelper to avoid linker-dependencies on GDAL for libgeom
      */
     static bool transformCoordinate(Position& from, bool includeInBoundary = true, GeoConvHelper* from_srs = nullptr);
-    static bool transformCoordinates(PositionVector& from, bool includeInBoundary = true, GeoConvHelper* from_srs = nullptr);
+    static bool transformCoordinates(PositionVector& from, bool includeInBoundary = true, GeoConvHelper* from_srs = nullptr,
+                                     std::vector<double>* grades = nullptr);
 
     /// @brief insertion geometry points to ensure maximum segment length between points
-    static int addGeometrySegments(PositionVector& from, const PositionVector& cartesian, const double maxLength);
+    static int addGeometrySegments(PositionVector& from, const PositionVector& cartesian, const double maxLength,
+                                   std::vector<double>* grades = nullptr);
 
     /// @brief whether netbuilding takes place in the context of netedit
     static bool runningNetedit();

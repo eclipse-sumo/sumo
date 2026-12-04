@@ -1930,6 +1930,8 @@ enum SumoXMLAttr {
     SUMO_ATTR_MESO_LOOKAHEAD,
     // @}
 
+    SUMO_ATTR_GRADE,
+
     /// @brief invalid attribute, must be the last one
     SUMO_ATTR_NOTHING,
 };

@@ -252,7 +252,7 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::tags[] = {
     { "container",                              SUMO_TAG_CONTAINER },
     { "transport",                              SUMO_TAG_TRANSPORT },
     { "tranship",                               SUMO_TAG_TRANSHIP },
-    { "containerFlow",					        SUMO_TAG_CONTAINERFLOW },
+    { "containerFlow",                          SUMO_TAG_CONTAINERFLOW },
     //Trajectories
     { "trajectories",                           SUMO_TAG_TRAJECTORIES },
     { "timestep",                               SUMO_TAG_TIMESTEP },
@@ -1166,9 +1166,9 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::attrs[] = {
     { "controlledInner",        SUMO_ATTR_CONTROLLED_INNER },
     { "vehsPerHour",            SUMO_ATTR_VEHSPERHOUR },
     { "personsPerHour",         SUMO_ATTR_PERSONSPERHOUR },
-    { "containersPerHour",		SUMO_ATTR_CONTAINERSPERHOUR },
-    { "perHour",				SUMO_ATTR_PERHOUR },
-    { "done",	  			    SUMO_ATTR_DONE },
+    { "containersPerHour",      SUMO_ATTR_CONTAINERSPERHOUR },
+    { "perHour",                SUMO_ATTR_PERHOUR },
+    { "done",                   SUMO_ATTR_DONE },
     { "output",                 SUMO_ATTR_OUTPUT },
     { "height",                 SUMO_ATTR_HEIGHT },
     { "guiShape",               SUMO_ATTR_GUISHAPE },
@@ -1441,6 +1441,7 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::attrs[] = {
     // @}
 
     // Other
+    { "grade",                  SUMO_ATTR_GRADE },
     { "",                       SUMO_ATTR_NOTHING } //< must be the last one
 };
 

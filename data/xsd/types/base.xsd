@@ -6,6 +6,22 @@
 ]>
 <xsd:schema elementFormDefault="qualified" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
 
+    <xsd:simpleType name="gradeType">
+        <xsd:restriction base="xsd:double">
+            <xsd:minExclusive value="-INF"/>
+            <xsd:maxExclusive value="INF"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:simpleType name="gradeListType">
+        <xsd:restriction>
+            <xsd:simpleType>
+                <xsd:list itemType="gradeType"/>
+            </xsd:simpleType>
+            <xsd:minLength value="1"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
     <xsd:simpleType name="floatType">
         <xsd:restriction base="xsd:string">
             <xsd:pattern value="&FloatPattern;"/>
