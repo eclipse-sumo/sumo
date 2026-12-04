@@ -329,13 +329,15 @@ NBNodeCont::removeIsolatedRoads(NBDistrictCont& dc, NBEdgeCont& ec) {
 
 
 int
-NBNodeCont::removeComponents(NBDistrictCont& dc, NBEdgeCont& ec, const int numKeep, bool hasPTStops) {
+NBNodeCont::removeComponents(NBDistrictCont& dc, NBEdgeCont& ec, int numKeep, bool hasPTStops, SUMOVehicleClass vClass) {
     myRailComponents.clear();
     std::vector<std::set<NBEdge*> > components;
     // need to use ids here to have the same ordering on all platforms
     std::set<std::string> edgesLeft;
     for (std::map<std::string, NBEdge*>::const_iterator edgeIt = ec.begin(); edgeIt != ec.end(); ++edgeIt) {
-        edgesLeft.insert(edgeIt->first);
+        if (vClass == SVC_IGNORING || (edgeIt->second->getPermissions() & vClass) == vClass) {
+            edgesLeft.insert(edgeIt->first);
+        }
     }
     EdgeVector queue;
     std::set<NBEdge*> toRemove;
