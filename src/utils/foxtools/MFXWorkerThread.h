@@ -26,6 +26,7 @@
 #define WORKLOAD_INTERVAL 100
 
 #include <list>
+#include <memory>
 #include <vector>
 #include "fxheader.h"
 #ifdef WORKLOAD_PROFILING
@@ -147,15 +148,36 @@ public:
                 index = myRunningIndex % myWorkers.size();
             }
 #ifdef WORKLOAD_PROFILING
-            if (myRunningIndex == 0) {
-                for (MFXWorkerThread* const worker : myWorkers) {
-                    worker->startProfile();
-                }
-                myProfileStart = std::chrono::high_resolution_clock::now();
-            }
+            startProfile();
 #endif
             t->setIndex(myRunningIndex++);
             myWorkers[index]->add(t);
+        }
+
+        /// @brief Assign tasks in round-robin order and wake each worker once.
+        void addBatch(std::vector<std::unique_ptr<Task>> tasks) {
+            if (tasks.empty()) {
+                return;
+            }
+            // Allocate every queue node before publishing work to any worker.
+            std::vector<std::list<Task*>> queues(myWorkers.size());
+            int next = myRunningIndex;
+            for (const auto& task : tasks) {
+                queues[next % myWorkers.size()].push_back(task.get());
+                task->setIndex(next++);
+            }
+#ifdef WORKLOAD_PROFILING
+            startProfile();
+#endif
+            myRunningIndex = next;
+            for (auto& task : tasks) {
+                task.release();
+            }
+            for (std::size_t i = 0; i < queues.size(); ++i) {
+                if (!queues[i].empty()) {
+                    myWorkers[i]->add(queues[i]);
+                }
+            }
         }
 
         /** @brief Adds the given tasks to the list of finished tasks.
@@ -258,6 +280,17 @@ public:
             return myWorkers;
         }
     private:
+#ifdef WORKLOAD_PROFILING
+        void startProfile() {
+            if (myRunningIndex == 0) {
+                for (MFXWorkerThread* const worker : myWorkers) {
+                    worker->startProfile();
+                }
+                myProfileStart = std::chrono::high_resolution_clock::now();
+            }
+        }
+#endif
+
         /// @brief the current worker threads
         std::vector<MFXWorkerThread*> myWorkers;
         /// @brief the internal mutex for the task list
@@ -321,6 +354,14 @@ public:
     void add(Task* t) {
         myMutex.lock();
         myTasks.push_back(t);
+        myCondition.signal();
+        myMutex.unlock();
+    }
+
+    /// @brief Append a prepared list to this worker's FIFO queue.
+    void add(std::list<Task*>& tasks) {
+        myMutex.lock();
+        myTasks.splice(myTasks.end(), tasks);
         myCondition.signal();
         myMutex.unlock();
     }
