@@ -389,6 +389,24 @@ MESegment::prepareDetectorForWriting(MSMoveReminder& data, int queueIndex) {
 }
 
 
+bool
+MESegment::hasIndependentInsertionQueue(SUMOVehicleClass vClass, SVCPermissions refusedClasses) const {
+    if (vClass == SVC_IGNORING || (vClass & refusedClasses) != 0) {
+        return false;
+    }
+    bool usableQueue = false;
+    for (const Queue& queue : myQueues) {
+        if (queue.allows(vClass)) {
+            if (queue.allowsAny(refusedClasses)) {
+                return false;
+            }
+            usableQueue = true;
+        }
+    }
+    return usableQueue;
+}
+
+
 SUMOTime
 MESegment::hasSpaceFor(const MEVehicle* const veh, const SUMOTime entryTime, int& qIdx, const bool init) const {
     SUMOTime earliestEntry = SUMOTime_MAX;

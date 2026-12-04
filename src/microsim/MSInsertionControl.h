@@ -27,6 +27,8 @@
 #include <map>
 #include <string>
 #include <set>
+#include <unordered_map>
+#include <utils/common/SUMOVehicleClass.h>
 #include <utils/foxtools/MFXSynchSet.h>
 #include <microsim/MSRouterDefs.h>
 #include "MSVehicleContainer.h"
@@ -200,10 +202,12 @@ private:
      * @param[in] time The current simulation time
      * @param[in] veh The vehicle to emit
      * @param[in] refusedEmits Container to insert vehicles that could not be emitted into
+     * @param[in,out] refusedMesoClasses Classes refused on each mesoscopic edge in this timestep
      * @return The number of emitted vehicles (0 or 1)
      */
     int tryInsert(SUMOTime time, SUMOVehicle* veh,
-                  MSVehicleContainer::VehicleVector& refusedEmits);
+                  MSVehicleContainer::VehicleVector& refusedEmits,
+                  std::unordered_map<const MSEdge*, SVCPermissions>& refusedMesoClasses);
 
 
     /** @brief Adds all vehicles that should have been emitted earlier to the refuse container

@@ -108,6 +108,10 @@ protected:
             return (myPermissions & vclass) == vclass;
         }
 
+        inline bool allowsAny(SVCPermissions classes) const {
+            return (myPermissions & classes) != 0;
+        }
+
         /// @brief return the next time at which a vehicle may enter this queue
         inline SUMOTime getEntryBlockTime() const {
             return myEntryBlockTime;
@@ -233,6 +237,9 @@ public:
     inline int getCarNumber() const {
         return myNumVehicles;
     }
+
+    /// @brief Whether this class has queues that cannot admit any previously refused class.
+    bool hasIndependentInsertionQueue(SUMOVehicleClass vClass, SVCPermissions refusedClasses) const;
 
     /// @brief return the number of queues
     inline int numQueues() const {
