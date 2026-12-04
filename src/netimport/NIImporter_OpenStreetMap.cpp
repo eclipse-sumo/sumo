@@ -963,7 +963,7 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
         }
         applyChangeProhibition(nbe, e->myChangeForward);
         applyLaneUse(nbe, e, true);
-        applyTurnSigns(nbe, e->myTurnSignsForward);
+        applyTurnSigns(nbe, *e, true);
         nbe->setTurnSignTarget(last->getID());
         if (addBikeLane && (cyclewayType == WAY_UNKNOWN || (cyclewayType & WAY_FORWARD) != 0)) {
             nbe->addBikeLane(bikeLaneWidth * offsetFactor);
@@ -1028,7 +1028,7 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
         }
         applyChangeProhibition(nbe, e->myChangeBackward);
         applyLaneUse(nbe, e, false);
-        applyTurnSigns(nbe, e->myTurnSignsBackward);
+        applyTurnSigns(nbe, *e, false);
         nbe->setTurnSignTarget(first->getID());
         if (addBikeLane && (cyclewayType == WAY_UNKNOWN || (cyclewayType & WAY_BACKWARD) != 0)) {
             nbe->addBikeLane(bikeLaneWidth * offsetFactor);
@@ -1556,6 +1556,35 @@ NIImporter_OpenStreetMap::applyChangeProhibition(NBEdge* e, int changeProhibitio
 }
 
 
+std::vector<int>
+NIImporter_OpenStreetMap::getMotorLaneIndices(const Edge& e, bool forward, int laneCount, size_t valueCount) {
+    // OSM's lane count excludes bicycle-only lanes, but lane lists can include them.
+    const std::vector<bool>& bicycleSlots = forward ? e.myBicycleLaneSlotsForward : e.myBicycleLaneSlotsBackward;
+    if (bicycleSlots.size() != valueCount || valueCount <= (size_t)laneCount) {
+        return {};
+    }
+    const std::vector<SVCPermissions>& allowed = forward ? e.myAllowedLaneForward : e.myAllowedLaneBackward;
+    const std::vector<SVCPermissions>& disallowed = forward ? e.myDisallowedLaneForward : e.myDisallowedLaneBackward;
+    if (allowed.size() != valueCount || disallowed.size() != valueCount) {
+        return {};
+    }
+    std::vector<int> indices;
+    const SVCPermissions motorVehicles = SVC_PASSENGER | SVC_PRIVATE;
+    for (int slot = 0; slot < (int)bicycleSlots.size(); ++slot) {
+        // A cycling designation alone does not exclude motor traffic.
+        const bool bicycleOnly = bicycleSlots[slot] && (disallowed[slot] & (motorVehicles | SVC_BICYCLE)) == motorVehicles
+                                 && (allowed[slot] & ~SVC_BICYCLE) == 0;
+        if (!bicycleOnly) {
+            indices.push_back(slot);
+        }
+    }
+    if ((int)indices.size() != laneCount) {
+        return {};
+    }
+    return indices;
+}
+
+
 void
 NIImporter_OpenStreetMap::applyLaneUse(NBEdge* e, NIImporter_OpenStreetMap::Edge* nie, const bool forward) {
     if (myImportLaneAccess) {
@@ -1572,9 +1601,11 @@ NIImporter_OpenStreetMap::applyLaneUse(NBEdge* e, NIImporter_OpenStreetMap::Edge
                 e->preferVehicleClass(lane, dir.busClasses);
             }
         }
+        const std::vector<int> indices = getMotorLaneIndices(*nie, forward, numLanes, allowed.size());
         for (int lane = 0; lane < numLanes; lane++) {
             // laneUse stores from left to right
-            const int i = lefthand ? lane : numLanes - 1 - lane;
+            const int position = lefthand ? lane : numLanes - 1 - lane;
+            const int i = indices.empty() ? position : indices[position];
             // Extra allowed SVCs for this lane or none if no info was present for the lane
             const SVCPermissions extraAllowed = i < (int)allowed.size() ? allowed[i] : (SVCPermissions)SVC_IGNORING;
             // Extra disallowed SVCs for this lane or none if no info was present for the lane
@@ -1602,19 +1633,19 @@ NIImporter_OpenStreetMap::mergeTurnSigns(std::vector<int>& signs, std::vector<in
 
 
 void
-NIImporter_OpenStreetMap::applyTurnSigns(NBEdge* e, const std::vector<int>& turnSigns) {
-    if (myImportTurnSigns && turnSigns.size() > 0) {
-        // no sidewalks and bike lanes have been added yet
-        if ((int)turnSigns.size() == e->getNumLanes()) {
-            //std::cout << "apply turnSigns for " << e->getID() << " turnSigns=" << toString(turnSigns) << "\n";
-            for (int i = 0; i < (int)turnSigns.size(); i++) {
-                // laneUse stores from left to right
-                const int laneIndex = e->getNumLanes() - 1 - i;
-                NBEdge::Lane& lane = e->getLaneStruct(laneIndex);
-                lane.turnSigns = turnSigns[i];
+NIImporter_OpenStreetMap::applyTurnSigns(NBEdge* e, const Edge& osmEdge, bool forward) {
+    const std::vector<int>& turnSigns = forward ? osmEdge.myTurnSignsForward : osmEdge.myTurnSignsBackward;
+    if (myImportTurnSigns && !turnSigns.empty()) {
+        // No sidewalks or bicycle lanes have been added yet.
+        const int numLanes = e->getNumLanes();
+        const std::vector<int> indices = getMotorLaneIndices(osmEdge, forward, numLanes, turnSigns.size());
+        if ((int)turnSigns.size() == numLanes || !indices.empty()) {
+            for (int i = 0; i < numLanes; ++i) {
+                const int slot = indices.empty() ? i : indices[i];
+                e->getLaneStruct(numLanes - 1 - i).turnSigns = turnSigns[slot];
             }
         } else {
-            WRITE_WARNINGF(TL("Ignoring turn sign information for % lanes on edge % with % driving lanes"), turnSigns.size(), e->getID(), e->getNumLanes());
+            WRITE_WARNINGF(TL("Ignoring turn sign information for % lanes on edge % with % driving lanes"), turnSigns.size(), e->getID(), numLanes);
         }
     }
 }
@@ -2010,6 +2041,15 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
                 myCurrentEdge->myCurrentIsRoad = true;
             }
             // special cycleway stuff https://wiki.openstreetmap.org/wiki/Key:cycleway
+            if (key == "cycleway:lanes" || key == "cycleway:lanes:forward" || key == "cycleway:lanes:backward") {
+                std::vector<bool>& slots = key == "cycleway:lanes:backward"
+                                           ? myCurrentEdge->myBicycleLaneSlotsBackward : myCurrentEdge->myBicycleLaneSlotsForward;
+                slots.clear();
+                for (const std::string& lane : StringTokenizer(value, "|").getVector()) {
+                    slots.push_back(lane == "lane");
+                }
+                return;
+            }
             if (key == "cycleway") {
                 if (value == "no" || value == "none" || value == "separate") {
                     myCurrentEdge->myCyclewayType = WAY_NONE;

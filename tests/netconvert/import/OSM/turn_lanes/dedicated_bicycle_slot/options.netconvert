@@ -1,0 +1,6 @@
+--osm-files osm.xml
+--osm.turn-lanes
+--osm.lane-access
+--osm.bike-access
+--simple-projection
+--no-turnarounds
