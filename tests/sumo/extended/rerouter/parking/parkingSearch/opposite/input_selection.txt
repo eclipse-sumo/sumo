@@ -1,0 +1,2 @@
+edge:A1A2
+edge:A2A1
