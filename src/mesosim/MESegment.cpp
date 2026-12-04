@@ -45,7 +45,6 @@
 #include "MELoop.h"
 #include "MESegment.h"
 
-#define DEFAULT_VEH_LENGTH_WITH_GAP (SUMOVTypeParameter::getDefault().length + SUMOVTypeParameter::getDefault().minGap)
 // avoid division by zero when driving very slowly
 #define MESO_MIN_SPEED (0.05)
 
@@ -327,13 +326,16 @@ MESegment::jamThresholdForSpeed(double speed, double jamThresh) const {
     if (speed == 0) {
         return std::numeric_limits<double>::max();  // never jam. Irrelevant at speed 0 anyway
     }
+    const double defaultLength = SUMOVTypeParameter::getDefaultLengthWithGap();
+    const double headway = STEPS2TIME(tauWithVehLength(myTau_ff, defaultLength, 1.));
+    const double count = std::ceil(myLength / (-jamThresh * speed * headway));
 #ifdef DEBUG_JAMTHRESHOLD
     if (true || DEBUG_COND) {
-        std::cout << "jamThresholdForSpeed seg=" << getID() << " speed=" << speed << " jamThresh=" << jamThresh << " ffVehs=" << std::ceil(myLength / (-jamThresh * speed * STEPS2TIME(tauWithVehLength(myTau_ff, DEFAULT_VEH_LENGTH_WITH_GAP)))) << " thresh=" << std::ceil(myLength / (-jamThresh * speed * STEPS2TIME(tauWithVehLength(myTau_ff, DEFAULT_VEH_LENGTH_WITH_GAP)))) * DEFAULT_VEH_LENGTH_WITH_GAP
-                  << "\n";
+        std::cout << "jamThresholdForSpeed seg=" << getID() << " speed=" << speed << " jamThresh=" << jamThresh
+                  << " ffVehs=" << count << " thresh=" << count * defaultLength << "\n";
     }
 #endif
-    return std::ceil(myLength / (-jamThresh * speed * STEPS2TIME(tauWithVehLength(myTau_ff, DEFAULT_VEH_LENGTH_WITH_GAP, 1.)))) * DEFAULT_VEH_LENGTH_WITH_GAP;
+    return count * defaultLength;
 }
 
 
@@ -775,9 +777,10 @@ MESegment::getTauJJ(double nextQueueSize, double nextQueueCapacity, double nextJ
     // f(n_jam_threshold) = tau_jf_withLength (for continuity)
     // f(headwayCapacity) = myTau_jj * headwayCapacity
 
-    const SUMOTime tau_jf_withLength = tauWithVehLength(myTau_jf, DEFAULT_VEH_LENGTH_WITH_GAP, 1.);
-    // number of vehicles that fit into the NEXT queue (could be larger than expected with DEFAULT_VEH_LENGTH_WITH_GAP!)
-    const double headwayCapacity = MAX2(nextQueueSize, nextQueueCapacity / DEFAULT_VEH_LENGTH_WITH_GAP);
+    const double defaultLength = SUMOVTypeParameter::getDefaultLengthWithGap();
+    const SUMOTime tau_jf_withLength = tauWithVehLength(myTau_jf, defaultLength, 1.);
+    // Vehicles shorter than the reference length can increase the downstream queue capacity.
+    const double headwayCapacity = MAX2(nextQueueSize, nextQueueCapacity / defaultLength);
     // number of vehicles above which the NEXT queue is jammed
     const double n_jam_threshold = headwayCapacity * nextJamThreshold / nextQueueCapacity;
 
