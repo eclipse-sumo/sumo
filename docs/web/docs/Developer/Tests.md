@@ -128,6 +128,12 @@ Tests should be as small as possible for the given use case. Tests with more tha
   - gzip large input files (i.e. osm.xml.gz)
   - reduce OSM input files if a smaller boundary will do: `osmconvert osm.xml -b=13.596785,52.501895,13.683731,52.534760 --out-osm --complete-ways | gzip > osm.xml.gz`
 
+## Comparing routes without exit times
+
+Set `--vehroute-output vehroutes_ignore_exit_times.xml` and save the expected
+output as `vehroutes_ignore_exit_times.sumo`. TextTest removes the `exitTimes`
+attribute and compares the ordered edge sequence and all other route data.
+
 # Adding an Application Test Suite
 
 To add a test suite for a new application, you have to perform the
