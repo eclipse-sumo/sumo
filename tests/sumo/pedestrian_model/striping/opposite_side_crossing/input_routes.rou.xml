@@ -1,0 +1,8 @@
+<routes>
+    <person id="red" depart="0" departPos="0.1">
+        <personTrip from="E0" to="-E1" arrivalPos="12"/>
+    </person>
+    <person id="green" depart="0" departPos="32.2">
+        <personTrip from="-E0" to="E1" arrivalPos="12"/>
+    </person>
+</routes>

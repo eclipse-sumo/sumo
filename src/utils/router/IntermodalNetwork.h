@@ -25,6 +25,7 @@
 #include <string>
 #include <vector>
 #include <algorithm>
+#include <set>
 #include <assert.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/Named.h>
@@ -80,6 +81,47 @@ private:
     typedef PedestrianEdge<E, L, N, V> _PedestrianEdge;
     typedef PublicTransportEdge<E, L, N, V> _PTEdge;
     typedef std::pair<_IntermodalEdge*, _IntermodalEdge*> EdgePair;
+
+    /// @brief Reach the original area for an explicit arrival or a junction-local movement query.
+    class WalkingAreaAccess : public _IntermodalEdge {
+    public:
+        WalkingAreaAccess(int numericalID, const E* area) :
+            _IntermodalEdge(area->getID() + "_arrival_connector", numericalID, area, "!connector", 0) {}
+
+        bool prohibits(const IntermodalTrip<E, N, V>* const trip) const override {
+            return trip->node == nullptr && trip->to != this->getEdge();
+        }
+    };
+
+    class WalkingAreaMovement : public _PedestrianEdge {
+    public:
+        WalkingAreaMovement(int numericalID, const E* area, const L* lane, double length) :
+            _PedestrianEdge(numericalID, area, lane, true) {
+            this->setID(area->getID() + "_connection_" + toString(numericalID));
+            this->setLength(length);
+        }
+
+        bool prohibits(const IntermodalTrip<E, N, V>* const trip) const override {
+            // Junction-local queries take part in the pedestrian model's moving state.
+            // Keep their original walking-area costs.
+            return trip->node != nullptr;
+        }
+    };
+
+    /// @brief Get the physical sidewalk endpoint used to enter or leave a walking area.
+    static const Position* getWalkingAreaEndpoint(const _IntermodalEdge* edge, bool entering) {
+        if (edge == nullptr || edge->getLine() != "!ped" || edge->getEdge()->isWalkingArea()) {
+            return nullptr;
+        }
+        const L* lane = getSidewalk<E, L>(edge->getEdge());
+        // On shared lanes the centerline does not identify where pedestrians walk.
+        if (lane == nullptr || lane->getPermissions() != SVC_PEDESTRIAN || lane->getShape().size() < 2) {
+            return nullptr;
+        }
+        const auto& shape = lane->getShape();
+        const bool forward = edge->getStartPos() <= edge->getEndPos();
+        return entering == forward ? &shape.back() : &shape.front();
+    }
 
 public:
     /* @brief build the pedestrian part of the intermodal network (once)
@@ -269,6 +311,75 @@ public:
         }
     }
 
+    /// @brief Build connection-specific routes across walking areas after adding stop access.
+    void addWalkingAreaTransitions() {
+        struct WalkingAreaConnections {
+            std::vector<std::pair<_IntermodalEdge*, const Position*>> exits;
+            _IntermodalEdge* access = nullptr;
+        };
+        const int originalEdges = myNumericalID;
+        std::map<const _IntermodalEdge*, WalkingAreaConnections> areas;
+        for (int i = 0; i < originalEdges; ++i) {
+            auto* incoming = myEdges[i];
+            const Position* enter = getWalkingAreaEndpoint(incoming, true);
+            if (enter == nullptr) {
+                continue;
+            }
+            const auto successors = incoming->getSuccessors();
+            for (auto* area : successors) {
+                if (area->getLine() != "!ped" || !area->getEdge()->isWalkingArea()) {
+                    continue;
+                }
+                auto [areaIt, inserted] = areas.try_emplace(area);
+                auto& connections = areaIt->second;
+                if (inserted) {
+                    // Preserve explicit via links and count only distinct physical endpoints.
+                    const auto& viaExits = area->getViaSuccessors();
+                    if (std::any_of(viaExits.begin(), viaExits.end(),
+                    [](const auto& exit) { return exit.second != nullptr; })) {
+                        continue;
+                    }
+                    std::set<const _IntermodalEdge*> uniqueExits;
+                    std::set<Position> endpoints;
+                    for (auto* outgoing : area->getSuccessors()) {
+                        if (uniqueExits.insert(outgoing).second) {
+                            const Position* exit = getWalkingAreaEndpoint(outgoing, false);
+                            if (exit != nullptr) {
+                                endpoints.insert(*exit);
+                            }
+                            connections.exits.emplace_back(outgoing, exit);
+                        }
+                    }
+                    // With two endpoints the original average already gives the through distance.
+                    if (endpoints.size() < 3) {
+                        connections.exits.clear();
+                    }
+                }
+                if (connections.exits.empty() || !incoming->removeSuccessor(area)) {
+                    continue;
+                }
+                while (incoming->removeSuccessor(area)) {
+                    // Remove duplicate links to the same original area.
+                }
+                if (connections.access == nullptr) {
+                    connections.access = new WalkingAreaAccess(myNumericalID++, area->getEdge());
+                    addEdge(connections.access);
+                    connections.access->addSuccessor(area);
+                }
+                incoming->addSuccessor(connections.access);
+                const L* areaLane = getSidewalk<E, L>(area->getEdge());
+                for (const auto& [outgoing, exit] : connections.exits) {
+                    const double length = exit == nullptr || *enter == *exit
+                                          ? area->getLength() : MAX2(POSITION_EPS, enter->distanceTo2D(*exit));
+                    auto* movement = new WalkingAreaMovement(myNumericalID++, area->getEdge(), areaLane, length);
+                    addEdge(movement);
+                    incoming->addSuccessor(movement);
+                    movement->addSuccessor(outgoing);
+                }
+            }
+        }
+    }
+
     ~IntermodalNetwork() {
         for (typename std::vector<_IntermodalEdge*>::iterator it = myEdges.begin(); it != myEdges.end(); ++it) {
             delete *it;
@@ -306,6 +417,24 @@ public:
             throw ProcessError(TLF("Edge '%' not found in intermodal network.'", e->getID()));
         }
         return (*it).second;
+    }
+
+    /// @brief Return every routing representation of a physical pedestrian edge for closures.
+    std::vector<const _IntermodalEdge*> getPedestrianEdges(const E* edge) const {
+        if (edge->isWalkingArea()) {
+            std::vector<const _IntermodalEdge*> movements;
+            for (const auto* routingEdge : myEdges) {
+                if (routingEdge != nullptr && routingEdge->getEdge() == edge && routingEdge->getLine() == "!ped") {
+                    movements.push_back(routingEdge);
+                }
+            }
+            return movements;
+        }
+        if (hasBothDirections(edge)) {
+            const auto& pair = getBothDirections(edge);
+            return {pair.first, pair.second};
+        }
+        return {};
     }
 
     /// @brief Returns the departing intermodal edge
