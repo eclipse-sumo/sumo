@@ -97,7 +97,7 @@ def main(options):
             if dw.id in options.filterFoes:
                 permittedFoes.update(dw.foes[0].driveWays.split())
 
-    with open(options.output, 'w') as outf:
+    with sumolib.openz(options.output, 'w') as outf:
         sumolib.xml.writeHeader(outf, root='polygons', rootAttrs=None, options=options)
         for signal, dw in getDriveWays(options.driveways):
             if options.filterSignals and signal not in options.filterSignals:
