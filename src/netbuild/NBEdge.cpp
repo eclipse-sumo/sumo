@@ -4896,10 +4896,14 @@ double
 NBEdge::getFinalLength() const {
     double result = getLoadedLength();
     if (OptionsCont::getOptions().getBool("no-internal-links") && !hasLoadedLength()) {
-        // use length to junction center even if a modified geometry was given
         PositionVector geom = cutAtIntersection(myGeom);
-        geom.push_back_noDoublePos(getToNode()->getCenter());
-        geom.push_front_noDoublePos(getFromNode()->getCenter());
+        // A geometry that reaches the declared node already includes its junction approach.
+        if (!geom.back().almostSame(myTo->getPosition())) {
+            geom.push_back_noDoublePos(myTo->getCenter());
+        }
+        if (!geom.front().almostSame(myFrom->getPosition())) {
+            geom.push_front_noDoublePos(myFrom->getCenter());
+        }
         result = geom.length();
     }
     double avgEndOffset = 0;
