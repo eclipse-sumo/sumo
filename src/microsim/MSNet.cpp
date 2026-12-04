@@ -693,6 +693,37 @@ MSNet::writeStatistics(const SUMOTime start, const long now) const {
 }
 
 
+libsumo::TraCISimulationSummary
+MSNet::getSummary() const {
+    libsumo::TraCISimulationSummary summary;
+    summary.time = STEPS2TIME(myLastCompletedStep == SUMOTime_MIN ? myStep : myLastCompletedStep);
+    summary.loaded = myVehicleControl->getLoadedVehicleNo();
+    summary.inserted = myVehicleControl->getDepartedVehicleNo();
+    summary.running = myVehicleControl->getRunningVehicleNo();
+    summary.waiting = myInserter->getWaitingVehicleNo();
+    summary.ended = myVehicleControl->getEndedVehicleNo();
+    summary.arrived = myVehicleControl->getArrivedVehicleNo();
+    summary.collisions = myVehicleControl->getCollisionCount();
+    summary.teleports = myVehicleControl->getTeleportCount();
+    summary.halting = myVehicleControl->getHaltingVehicleNo();
+    summary.stopped = myVehicleControl->getStoppedVehiclesCount();
+    if (summary.inserted > 0) {
+        summary.meanWaitingTime = myVehicleControl->getTotalDepartureDelay() / (double)summary.inserted;
+    }
+    if (summary.ended > 0) {
+        summary.meanTravelTime = myVehicleControl->getTotalTravelTime() / (double)summary.ended;
+    }
+    const auto meanSpeed = myVehicleControl->getVehicleMeanSpeeds();
+    summary.meanSpeed = meanSpeed.first;
+    summary.meanSpeedRelative = meanSpeed.second;
+    summary.discarded = myVehicleControl->getDiscardedVehicleNo();
+    if (myLogExecutionTime) {
+        summary.duration = myLastCompletedStep == SUMOTime_MIN ? 0 : mySimStepDuration;
+    }
+    return summary;
+}
+
+
 void
 MSNet::writeSummaryOutput(bool finalStep) {
     // summary output
@@ -710,28 +741,24 @@ MSNet::writeSummaryOutput(bool finalStep) {
     }
     if (hasOutput) {
         OutputDevice& od = OptionsCont::getDeviceByOption("summary-output");
-        int departedVehiclesNumber = myVehicleControl->getDepartedVehicleNo();
-        const double meanWaitingTime = departedVehiclesNumber != 0 ? myVehicleControl->getTotalDepartureDelay() / (double) departedVehiclesNumber : -1.;
-        int endedVehicleNumber = myVehicleControl->getEndedVehicleNo();
-        const double meanTravelTime = endedVehicleNumber != 0 ? myVehicleControl->getTotalTravelTime() / (double) endedVehicleNumber : -1.;
+        const auto summary = getSummary();
         od.openTag("step");
         od.writeAttr("time", time2string(myStep));
-        od.writeAttr("loaded", myVehicleControl->getLoadedVehicleNo());
-        od.writeAttr("inserted", myVehicleControl->getDepartedVehicleNo());
-        od.writeAttr("running", myVehicleControl->getRunningVehicleNo());
-        od.writeAttr("waiting", myInserter->getWaitingVehicleNo());
-        od.writeAttr("ended", myVehicleControl->getEndedVehicleNo());
-        od.writeAttr("arrived", myVehicleControl->getArrivedVehicleNo());
-        od.writeAttr("collisions", myVehicleControl->getCollisionCount());
-        od.writeAttr("teleports", myVehicleControl->getTeleportCount());
-        od.writeAttr("halting", myVehicleControl->getHaltingVehicleNo());
-        od.writeAttr("stopped", myVehicleControl->getStoppedVehiclesCount());
-        od.writeAttr("meanWaitingTime", meanWaitingTime);
-        od.writeAttr("meanTravelTime", meanTravelTime);
-        std::pair<double, double> meanSpeed = myVehicleControl->getVehicleMeanSpeeds();
-        od.writeAttr("meanSpeed", meanSpeed.first);
-        od.writeAttr("meanSpeedRelative", meanSpeed.second);
-        od.writeAttr("discarded", myVehicleControl->getDiscardedVehicleNo());
+        od.writeAttr("loaded", summary.loaded);
+        od.writeAttr("inserted", summary.inserted);
+        od.writeAttr("running", summary.running);
+        od.writeAttr("waiting", summary.waiting);
+        od.writeAttr("ended", summary.ended);
+        od.writeAttr("arrived", summary.arrived);
+        od.writeAttr("collisions", summary.collisions);
+        od.writeAttr("teleports", summary.teleports);
+        od.writeAttr("halting", summary.halting);
+        od.writeAttr("stopped", summary.stopped);
+        od.writeAttr("meanWaitingTime", summary.meanWaitingTime);
+        od.writeAttr("meanTravelTime", summary.meanTravelTime);
+        od.writeAttr("meanSpeed", summary.meanSpeed);
+        od.writeAttr("meanSpeedRelative", summary.meanSpeedRelative);
+        od.writeAttr("discarded", summary.discarded);
         if (myLogExecutionTime) {
             od.writeAttr("duration", mySimStepDuration);
         }
@@ -840,7 +867,7 @@ MSNet::simulationStep(const bool onlyMove) {
 #endif
     // execute beginOfTimestepEvents
     if (myLogExecutionTime) {
-        mySimStepDuration = SysUtils::getCurrentMillis();
+        mySimStepStartMillis = SysUtils::getCurrentMillis();
     }
     // simulation state output
     std::vector<SUMOTime>::iterator timeIt = std::find(myStateDumpTimes.begin(), myStateDumpTimes.end(), myStep);
@@ -970,7 +997,10 @@ MSNet::postMoveStep() {
         removeOutdatedCollisions();
     }
     // update and write (if needed) detector values
-    mySimStepDuration = SysUtils::getCurrentMillis() - mySimStepDuration;
+    if (myLogExecutionTime) {
+        mySimStepDuration = SysUtils::getCurrentMillis() - mySimStepStartMillis;
+    }
+    myLastCompletedStep = myStep;
     writeOutput();
 
     if (myLogExecutionTime) {
@@ -1144,7 +1174,7 @@ MSNet::clearState(const SUMOTime step, bool quickReload) {
     myInsertionEvents->clearState(myStep, step);
     MSRailSignalControl::clearState();
     MSDriveWay::clearState();
-    myStep = step;
+    setCurrentTimeStep(step);
     MSGlobals::gClearState = false;
 }
 

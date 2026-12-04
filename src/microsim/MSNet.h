@@ -78,6 +78,9 @@ class IntermodalRouter;
 template<class E, class L, class N, class V>
 class PedestrianRouter;
 class OptionsCont;
+namespace libsumo {
+struct TraCISimulationSummary;
+}
 
 
 // ===========================================================================
@@ -298,6 +301,9 @@ public:
     /// @brief write summary-output to (xml) file
     void writeSummaryOutput(bool finalStep = false);
 
+    /// @brief Collects the vehicle summary for the current network state
+    libsumo::TraCISimulationSummary getSummary() const;
+
     /** @brief Closes the simulation (all files, connections, etc.)
      *
      * Writes also performance output
@@ -342,6 +348,7 @@ public:
      */
     inline void setCurrentTimeStep(const SUMOTime step) {
         myStep = step;
+        myLastCompletedStep = SUMOTime_MIN;
     }
 
 
@@ -900,6 +907,9 @@ protected:
     /// @brief Current time step
     SUMOTime myStep;
 
+    /// @brief Start time of the most recently completed simulation step
+    SUMOTime myLastCompletedStep = SUMOTime_MIN;
+
     /* @brief the time for rejecting vehicle that departed in the past are were already loaded.
      * When not loading state, this value is the simulation begin time.
      * When loading state, this is the time up to which vehicles have been
@@ -966,6 +976,9 @@ protected:
 
     /// @brief The last simulation step duration
     long myTraCIStepDuration = 0, mySimStepDuration = 0;
+
+    /// @brief Wall-clock start of a possibly unfinished simulation step
+    long mySimStepStartMillis = 0;
 
     /// @brief The overall simulation duration
     long mySimBeginMillis;

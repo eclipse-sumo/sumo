@@ -355,6 +355,17 @@ Simulation::getPendingVehicles() {
 }
 
 
+libsumo::TraCISimulationSummary
+Simulation::getSummary() {
+    std::unique_lock<std::mutex> lock{libtraci::Connection::getActive().getMutex()};
+    tcpip::Storage& ret = Dom::get(libsumo::VAR_SIMULATION_SUMMARY, "");
+    const int size = ret.readInt();
+    libsumo::TraCISimulationSummary result;
+    StoHelp::readSimulationSummary(ret, size, result);
+    return result;
+}
+
+
 std::vector<libsumo::TraCICollision>
 Simulation::getCollisions() {
     std::unique_lock<std::mutex> lock{ libtraci::Connection::getActive().getMutex() };

@@ -269,6 +269,13 @@ static PyObject* parseSubscriptionMap(const std::map<int, std::shared_ptr<libsum
             }
         }
         if (pyVal == nullptr) {
+            const auto* summary = dynamic_cast<const libsumo::TraCISimulationSummary*>(traciVal);
+            if (summary != nullptr) {
+                auto* result = new libsumo::TraCISimulationSummary(*summary);
+                pyVal = SWIG_NewPointerObj(result, SWIGTYPE_p_libsumo__TraCISimulationSummary, SWIG_POINTER_OWN);
+            }
+        }
+        if (pyVal == nullptr) {
             pyVal = SWIG_NewPointerObj(SWIG_as_voidptr(traciVal), SWIGTYPE_p_libsumo__TraCIResult, 0);
         }
         PyObject* const pyKey = PyLong_FromLong(iter->first);
@@ -567,6 +574,7 @@ SUBSCRIBE_HELPER(RouteProbe)
 %shared_ptr(libsumo::TraCIBestLanesData)
 %shared_ptr(libsumo::TraCIBestLanesDataVectorWrapped)
 %shared_ptr(libsumo::TraCIStage)
+%shared_ptr(libsumo::TraCISimulationSummary)
 %shared_ptr(libsumo::TraCIReservation)
 %shared_ptr(libsumo::TraCIReservationVectorWrapped)
 %shared_ptr(libsumo::TraCICollision)
@@ -701,6 +709,7 @@ SELF_NULL_CHECKER(TraCINextStopData)
 SELF_NULL_CHECKER(TraCINextStopDataVectorWrapped)
 SELF_NULL_CHECKER(TraCIBestLanesData)
 SELF_NULL_CHECKER(TraCIStage)
+SELF_NULL_CHECKER(TraCISimulationSummary)
 SELF_NULL_CHECKER(TraCIReservation)
 SELF_NULL_CHECKER(TraCICollision)
 SELF_NULL_CHECKER(TraCISignalConstraint)

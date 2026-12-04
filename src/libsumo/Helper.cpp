@@ -2067,6 +2067,13 @@ Helper::SubscriptionWrapper::wrapStage(const std::string& objID, const int varia
 
 
 bool
+Helper::SubscriptionWrapper::wrapSimulationSummary(const std::string& objID, const int variable, const TraCISimulationSummary& value) {
+    (*myActiveResults)[objID][variable] = std::make_shared<TraCISimulationSummary>(value);
+    return true;
+}
+
+
+bool
 Helper::SubscriptionWrapper::wrapReservationVector(const std::string& objID, const int variable, const std::vector<libsumo::TraCIReservation>& value) {
     auto sl = std::make_shared<TraCIReservationVectorWrapped>();
     sl->value = value;

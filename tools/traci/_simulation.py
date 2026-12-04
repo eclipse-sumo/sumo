@@ -18,6 +18,7 @@
 # @date    2011-03-15
 
 from __future__ import absolute_import
+from collections import namedtuple
 import warnings
 from . import constants as tc
 from .domain import Domain
@@ -229,9 +230,25 @@ def _readCollisions(result):
     return tuple(values)
 
 
+SimulationSummary = namedtuple("SimulationSummary", (
+    "time loaded inserted running waiting ended arrived collisions teleports halting stopped "
+    "meanWaitingTime meanTravelTime meanSpeed meanSpeedRelative discarded duration"))
+
+
+def _readSummary(result):
+    if result.readInt() != len(SimulationSummary._fields):
+        raise FatalTraCIError("Unexpected number of fields in the simulation summary")
+    values = [result.readTypedDouble()]
+    values.extend(result.readTypedInt() for _ in range(10))
+    values.extend(result.readTypedDouble() for _ in range(4))
+    values.extend((result.readTypedInt(), result.readTypedDouble()))
+    return SimulationSummary(*values)
+
+
 _RETURN_VALUE_FUNC = {
     tc.FIND_ROUTE: _readStage,
-    tc.VAR_COLLISIONS: _readCollisions
+    tc.VAR_COLLISIONS: _readCollisions,
+    tc.VAR_SIMULATION_SUMMARY: _readSummary,
 }
 
 
@@ -505,6 +522,15 @@ class SimulationDomain(Domain):
         Returns a tuple of ids of vehicles which ended to be teleported in this time step.
         """
         return self._getUniversal(tc.VAR_TELEPORT_ENDING_VEHICLES_IDS)
+
+    def getSummary(self):
+        """getSummary() -> SimulationSummary
+
+        Returns the vehicle counts and means used by summary-output. The time is the start
+        of the last completed step, or the starting time before the first step.
+        The duration is measured in milliseconds or -1 when duration logging is disabled.
+        """
+        return self._getUniversal(tc.VAR_SIMULATION_SUMMARY)
 
     def getCollisions(self):
         """getCollisions() -> tuple(Collision)
