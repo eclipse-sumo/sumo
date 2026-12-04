@@ -136,26 +136,42 @@ MSAbstractLaneChangeModel::MSAbstractLaneChangeModel(MSVehicle& v, const LaneCha
     myLastFollowerSpeed(0),
     myLastOrigLeaderSpeed(0),
     myDontResetLCGaps(false),
-    myStrategicLookahead(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_STRATEGIC_LOOKAHEAD, UNDEFINED_LOOKAHEAD)),
-    myMaxSpeedLatStanding(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_MAXSPEEDLATSTANDING, v.getVehicleType().getMaxSpeedLat())),
-    myMaxSpeedLatFactor(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_MAXSPEEDLATFACTOR, 1)),
-    myMaxDistLatStanding(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_MAXDISTLATSTANDING,
-                         // prevent lateral sliding for cars but permit for two-wheelers due to better maneuverability
-                         (v.getVClass() & (SVC_BICYCLE | SVC_MOTORCYCLE | SVC_MOPED)) != 0 ? std::numeric_limits<double>::max() : 1.6)),
-    mySigma(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_SIGMA, 0.0)),
-    myOvertakeRightParam(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_OVERTAKE_RIGHT, 0)),
-    myAssertive(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_ASSERTIVE, 1)),
-    myCooperativeHelpTime(TIME2STEPS(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_COOPERATIVE_HELPTIME, 60))),
-    myCooperativeHelpThreshold(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_COOPERATIVE_HELPTHRESHOLD, -1)),
-    myCooperativeMinSpeed(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_COOPERATIVE_MINSPEED, 0)),
     myHaveBlueLight(v.getDevice(typeid(MSDevice_Bluelight)) != nullptr), // see MSVehicle::initDevices
     myLastLaneChangeOffset(0),
     myAmOpposite(false),
     myManeuverDist(0.),
     myPreviousManeuverDist(0.) {
+    initCommonParameters();
     saveLCState(-1, LCA_UNKNOWN, LCA_UNKNOWN);
     saveLCState(0, LCA_UNKNOWN, LCA_UNKNOWN);
     saveLCState(1, LCA_UNKNOWN, LCA_UNKNOWN);
+}
+
+
+void
+MSAbstractLaneChangeModel::refreshTypeParameters() {
+    initCommonParameters();
+    initModelParameters();
+}
+
+
+void
+MSAbstractLaneChangeModel::initCommonParameters() {
+    const auto& type = myVehicle.getVehicleType();
+    const auto& params = type.getParameter();
+    myStrategicLookahead = params.getLCParam(SUMO_ATTR_LCA_STRATEGIC_LOOKAHEAD, UNDEFINED_LOOKAHEAD);
+    myMaxSpeedLatStanding = params.getLCParam(SUMO_ATTR_LCA_MAXSPEEDLATSTANDING, type.getMaxSpeedLat());
+    myMaxSpeedLatFactor = params.getLCParam(SUMO_ATTR_LCA_MAXSPEEDLATFACTOR, 1);
+    // Two-wheelers can slide laterally while standing.
+    myMaxDistLatStanding = params.getLCParam(SUMO_ATTR_LCA_MAXDISTLATSTANDING,
+                           (myVehicle.getVClass() & (SVC_BICYCLE | SVC_MOTORCYCLE | SVC_MOPED)) != 0
+                           ? std::numeric_limits<double>::max() : 1.6);
+    mySigma = params.getLCParam(SUMO_ATTR_LCA_SIGMA, 0.0);
+    myOvertakeRightParam = params.getLCParam(SUMO_ATTR_LCA_OVERTAKE_RIGHT, 0);
+    myAssertive = params.getLCParam(SUMO_ATTR_LCA_ASSERTIVE, 1);
+    myCooperativeHelpTime = TIME2STEPS(params.getLCParam(SUMO_ATTR_LCA_COOPERATIVE_HELPTIME, 60));
+    myCooperativeHelpThreshold = params.getLCParam(SUMO_ATTR_LCA_COOPERATIVE_HELPTHRESHOLD, -1);
+    myCooperativeMinSpeed = params.getLCParam(SUMO_ATTR_LCA_COOPERATIVE_MINSPEED, 0);
 }
 
 
