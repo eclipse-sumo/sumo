@@ -1,0 +1,10 @@
+<routes>
+    <vehicle id="v" depart="0">
+        <route edges="a b c d e"/>
+        <stop busStop="A" until="20" duration="10"/>
+        <stop busStop="B" arrival="25" duration="5"/>
+        <stop busStop="C" arrival="30" until="40"/>
+        <stop busStop="D" until="50" duration="invalid"/>
+        <stop busStop="E" arrival="55" until="triggered"/>
+    </vehicle>
+</routes>
