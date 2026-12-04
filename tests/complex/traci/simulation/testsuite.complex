@@ -3,6 +3,9 @@ loadState
 # Tests the simulation API
 simulation
 
+# cumulative arrivals remain available after the last step with arrivals
+cumulative_arrivals
+
 # test collision retrieval
 collisions
 
