@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04 06:40:49.691995 by Eclipse SUMO flow2POI.py v1_29_0+0009-aa6132d6ffaa
+<configuration>
+    <detector-file value="input_detectors.add.xml"/>
+    <detector-flow-file value="input_flows.txt"/>
+    <output-file value="pois.add.xml"/>
+    <interval value="30.0"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poi id="legacy" type="20.0" lane="downstream_0" pos="10">
+        <param key="0" value="14.0"/>
+        <param key="30" value="6.0"/>
+    </poi>
+</additional>
