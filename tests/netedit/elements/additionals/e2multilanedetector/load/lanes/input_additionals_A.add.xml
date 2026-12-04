@@ -37,6 +37,9 @@
     <!-- invalid -->
     <laneAreaDetector id="multiLaneAreaDetector_1" lanes="dunmmyLane1 dunmmyLane2" pos="15" period="900.00" file="multiLaneAreaDetector_1.xml" endPos="15"/>
 
+    <!-- Preserve percent signs in identifiers when formatting a missing-lane diagnostic. -->
+    <laneAreaDetector id="detector%5" lanes="Edge0_1 missing%lane_1" pos="15" period="900" file="out.xml" endPos="15"/>
+
     <!-- single -->
     <laneAreaDetector id="multiLaneAreaDetector_2" lanes="EdgeCenter1_1" pos="15" period="900.00" file="multiLaneAreaDetector_2.xml" endPos="15"/>
 
