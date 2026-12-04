@@ -40,6 +40,8 @@
 #include <utils/geom/GeomConvHelper.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/MSLane.h>
+#include <microsim/MSRoute.h>
+#include <microsim/MSVehicleControl.h>
 #include <microsim/MSJunction.h>
 #include <microsim/MSJunctionLogic.h>
 #include <microsim/MSStoppingPlace.h>
@@ -82,6 +84,56 @@ NLHandler::NLHandler(const std::string& file, MSNet& net,
 
 
 NLHandler::~NLHandler() {}
+
+
+void
+NLHandler::closeVehicle() {
+    if (!myDeferVehicles || (myVehicleParameter->departProcedure == DepartDefinition::GIVEN
+                             && myVehicleParameter->depart <= myNet.getStateLoaderTime())) {
+        MSRouteHandler::closeVehicle();
+        return;
+    }
+    // Keep checking that additional-file routes and types are defined before use.
+    const std::string routeID = myVehicleParameter->wasSet(VEHPARS_ROUTE_SET)
+                                ? myVehicleParameter->routeid : "!" + myVehicleParameter->id;
+    if ((!myVehicleParameter->vtypeid.empty() && !myNet.getVehicleControl().hasVType(myVehicleParameter->vtypeid))
+            || (!MSRoute::hasRoute(routeID) && MSRoute::distDictionary(routeID) == nullptr)) {
+        MSRouteHandler::closeVehicle();
+        return;
+    }
+    if (myDeferredVehicleIndices.emplace(myVehicleParameter->id, myDeferredVehicles.size()).second) {
+        myDeferredVehicles.emplace_back(myVehicleParameter);
+        myVehicleParameter = nullptr;
+    }
+}
+
+
+bool
+NLHandler::discardDeferredVehicle(const std::string& id) {
+    const auto entry = myDeferredVehicleIndices.find(id);
+    if (entry == myDeferredVehicleIndices.end()) {
+        return false;
+    }
+    myDeferredVehicles[entry->second].reset();
+    myDeferredVehicleIndices.erase(entry);
+    return true;
+}
+
+
+void
+NLHandler::loadDeferredVehicles() {
+    myDeferVehicles = false;
+    for (auto& parameters : myDeferredVehicles) {
+        if (parameters != nullptr) {
+            myVehicleParameter = parameters.release();
+            MSRouteHandler::closeVehicle(false);
+            delete myVehicleParameter;
+            myVehicleParameter = nullptr;
+        }
+    }
+    myDeferredVehicles.clear();
+    myDeferredVehicleIndices.clear();
+}
 
 
 void
