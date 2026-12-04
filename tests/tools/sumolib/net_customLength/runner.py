@@ -39,7 +39,10 @@ for edge in net.getEdges():
     fromXY = edge.getFromNode().getCoord()
     toXY = edge.getToNode().getCoord()
     mid = (fromXY[0] + toXY[0]) / 2, (fromXY[1] + toXY[1]) / 2
+    before = (2 * fromXY[0] - toXY[0], 2 * fromXY[1] - toXY[1])
     for lane in edge.getLanes():
         print("%s mid=%s halfLength=%s getClosestLanePosAndDist=%s" % (
             lane.getID(), mid, lane.getLength() / 2,
             lane.getClosestLanePosAndDist(mid)))
+        pos, _ = lane.getClosestLanePosAndDist(before, perpendicular=True)
+        print("%s perpendicular offset=%g" % (lane.getID(), pos))
