@@ -22,6 +22,7 @@ from __future__ import print_function
 
 import os
 import sys
+from collections import Counter
 from xml.sax.handler import ContentHandler
 
 if 'SUMO_HOME' in os.environ:
@@ -55,6 +56,13 @@ class WeightsReader(ContentHandler):
             if self._value in attrs:
                 self._edge2value[self._time][id] = float(attrs[self._value])
 
+    def join(self):
+        totals, counts = Counter(), Counter()
+        for edges in self._edge2value.values():
+            totals.update(edges)
+            counts.update(edges.keys())
+        self._edge2value = {"joined": {edge: total / counts[edge] for edge, total in totals.items()}}
+
 
 def main(args=None):
     """The main function; parses options and plots"""
@@ -66,6 +74,8 @@ def main(args=None):
                   help="Defines the dump-output files to use as input")
     ap.add_option("-m", "--measures", dest="measures",
                   default="speed,entered", help="Define which measure to plot")
+    ap.add_option("-j", "--join", action="store_true", default=False,
+                  help="Plot the per-edge mean of each measure across intervals that report it")
     ap.add_option("--min-width", dest="minWidth", type=float, default=.5,
                   help="Defines the minimum edge width")
     ap.add_option("--max-width", dest="maxWidth",
@@ -141,6 +151,12 @@ def main(args=None):
         sumolib.output.parse_sax(widthDump, hw)
         times = hw._edge2value
 
+    if options.join:
+        for reader in (hc, hw):
+            if reader is not None:
+                reader.join()
+        times = ("joined",) if any(r and r._edge2value["joined"] for r in (hc, hw)) else ()
+
     # Should we also save the figure to a file / list of files (comma
     # separated)? Then we need to check the output filename(s)
     if options.output:
@@ -165,7 +181,10 @@ def main(args=None):
     # Now go through each time interval and create the figures
     for t in times:
         if options.verbose:
-            print("Processing interval with a beginning of %s" % t)
+            if options.join:
+                print("Processing joined intervals")
+            else:
+                print("Processing interval with a beginning of %s" % t)
         colors = {}
         maxColorValue = None
         minColorValue = None
@@ -228,7 +247,7 @@ def main(args=None):
         if options.verbose:
             print("Width values are between %s and %s" %
                   (minWidthValue, maxWidthValue))
-        if hw and (minWidthValue is None or maxWidthValue is None):
+        if hw and (minWidthValue is None or maxWidthValue is None) and not (options.join and colors):
             print("Skipping interval %s without data" % t)
             continue
 
