@@ -582,6 +582,7 @@ def splitNet(options):
                      '-n', options.netfile,
                      '-s', options.stopfile,
                      '-o', options.regionfile,
+                     '--split-crossings',
                      '--split-output', splitfile])
 
     # 2. optionally split the network if regions have shared edges
@@ -612,7 +613,8 @@ def splitNet(options):
         subprocess.call([sys.executable, STATION_DISTRICTS,
                          '-n', options.netfile,
                          '-s', options.stopfile,
-                         '-o', options.regionfile])
+                         '-o', options.regionfile,
+                         '--split-crossings'])
 
 
 def main(options):

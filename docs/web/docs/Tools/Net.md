@@ -243,6 +243,8 @@ It is also possible to automatically segment the network:
 python tools/net/abstractRail.py -n input_net.net.xml --stop-file input_additional.add.xml --split --output-prefix abstract
 ```
 
+With **--split**, crossing lines that serve platforms with the same station name can form separate regions based on their track alignment.
+
 ## Further options
 
 - **--filter-regions**: Only convert the given list of regions and delete everything else
