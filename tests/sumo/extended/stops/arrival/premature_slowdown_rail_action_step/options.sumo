@@ -1,0 +1,3 @@
+--no-step-log --no-duration-log --net-file net.net.xml --route-files input_routes.rou.xml
+--default.action-step-length 5 --step-method.ballistic false --end 41
+--fcd-output fcd.xml --fcd-output.attributes speed
