@@ -12,6 +12,7 @@
                         <xsd:attribute name="clockEnd" use="required" type="timeType"/>
                         <xsd:attribute name="clockDuration" use="required" type="timeType"/>
                         <xsd:attribute name="traciDuration" use="required" type="timeType"/>
+                        <xsd:attribute name="eventHandlingDuration" type="nonNegativeFloatType"/>
                         <xsd:attribute name="realTimeFactor" use="required" type="nonNegativeFloatTypeWithErrorValue"/>
                         <xsd:attribute name="vehicleUpdatesPerSecond" use="required" type="nonNegativeFloatTypeWithErrorValue"/>
                         <xsd:attribute name="personUpdatesPerSecond" use="required" type="nonNegativeFloatTypeWithErrorValue"/>

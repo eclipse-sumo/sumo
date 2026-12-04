@@ -76,3 +76,6 @@ fcd_replay
 # test emissions for different tls configurations (old and some config files
 # missing)
 #tls_emissions
+
+# Statistics report elapsed event handling in both duration log modes.
+event_handling_statistics
