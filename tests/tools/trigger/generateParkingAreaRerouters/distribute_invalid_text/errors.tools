@@ -1,0 +1,2 @@
+usage: generateParkingAreaRerouters.py [options]
+generateParkingAreaRerouters.py: error: --distribute requires comma-separated numeric weights
