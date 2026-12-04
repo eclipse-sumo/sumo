@@ -2724,11 +2724,86 @@ NBEdge::updateTurnPermissions(SVCPermissions& perm, LinkDirection dir, SVCPermis
     }
 }
 
+static std::vector<int>
+getConnectionTurnSigns(const NBEdge& edge) {
+    constexpr unsigned int merge = static_cast<unsigned int>(LinkDirection::NODIR);
+    constexpr unsigned int through = static_cast<unsigned int>(LinkDirection::STRAIGHT);
+    constexpr unsigned int mergeMask = merge | (merge << NBEdge::TURN_SIGN_SHIFT_BUS)
+                                       | (merge << NBEdge::TURN_SIGN_SHIFT_TAXI) | (merge << NBEdge::TURN_SIGN_SHIFT_BICYCLE);
+    std::vector<int> signs;
+    signs.reserve(edge.getLanes().size());
+    unsigned int allSigns = 0;
+    for (const NBEdge::Lane& lane : edge.getLanes()) {
+        signs.push_back(lane.turnSigns);
+        allSigns |= static_cast<unsigned int>(lane.turnSigns);
+    }
+    if ((allSigns & mergeMask) == 0) {
+        return signs;
+    }
+
+    const NBEdge* continuation = nullptr;
+    for (const NBEdge::Connection& connection : edge.getConnections()) {
+        if (connection.toEdge != continuation && edge.getToNode()->getDirection(&edge, connection.toEdge) == LinkDirection::STRAIGHT) {
+            if (continuation != nullptr) {
+                return signs;
+            }
+            continuation = connection.toEdge;
+        }
+    }
+    if (continuation == nullptr) {
+        return signs;
+    }
+
+    // Match marked lanes by order, excluding added sidewalks and bike lanes.
+    std::vector<int> nextLanes;
+    for (int lane = 0; lane < continuation->getNumLanes(); ++lane) {
+        if (continuation->getLaneStruct(lane).turnSigns != 0) {
+            nextLanes.push_back(lane);
+        }
+    }
+    const auto marked = std::count_if(signs.begin(), signs.end(), [](int sign) { return sign != 0; });
+    if (static_cast<std::size_t>(marked) != nextLanes.size()) {
+        return signs;
+    }
+    auto next = nextLanes.begin();
+    for (int lane = 0; lane < edge.getNumLanes(); ++lane) {
+        int& sign = signs[lane];
+        if (sign == 0) {
+            continue;
+        }
+        const int toLane = *next++;
+        auto effective = static_cast<unsigned int>(sign);
+        const auto repeated = effective & static_cast<unsigned int>(continuation->getLaneStruct(toLane).turnSigns);
+        if ((repeated & mergeMask) == 0) {
+            continue;
+        }
+        // Equal lane counts can also occur where a lane ends and a new lane begins.
+        const SVCPermissions allowed = edge.getPermissions(lane) & continuation->getPermissions(toLane);
+        const auto sameLaneConnection = [&](const NBEdge::Connection& connection) {
+            return connection.toEdge == continuation && connection.fromLane == lane && connection.toLane == toLane
+                   && (connection.permissions == SVC_UNSPECIFIED || (connection.permissions & allowed) == allowed);
+        };
+        if (allowed == 0 || std::none_of(edge.getConnections().begin(), edge.getConnections().end(), sameLaneConnection)) {
+            continue;
+        }
+        for (int shift : {0, NBEdge::TURN_SIGN_SHIFT_BUS, NBEdge::TURN_SIGN_SHIFT_TAXI, NBEdge::TURN_SIGN_SHIFT_BICYCLE}) {
+            const unsigned int mergeSign = merge << shift;
+            if ((repeated & mergeSign) != 0) {
+                effective = (effective & ~mergeSign) | (through << shift);
+            }
+        }
+        sign = static_cast<int>(effective);
+    }
+    return signs;
+}
+
+
 bool
 NBEdge::applyTurnSigns() {
 #ifdef DEBUG_TURNSIGNS
     std::cout << "applyTurnSigns edge=" << getID() << "\n";
 #endif
+    const std::vector<int> connectionTurnSigns = getConnectionTurnSigns(*this);
     // build a map of target edges and lanes
     std::vector<const NBEdge*> targets;
     std::map<const NBEdge*, std::vector<int> > toLaneMap;
@@ -2748,9 +2823,9 @@ NBEdge::applyTurnSigns() {
     // check number of distinct signed directions and count the number of signs for each direction
     std::map<LinkDirection, int> signCons;
     int allDirs = 0;
-    for (const Lane& lane : myLanes) {
-        allDirs |= lane.turnSigns;
-        for (LinkDirection dir : decodeTurnSigns(lane.turnSigns)) {
+    for (int turnSigns : connectionTurnSigns) {
+        allDirs |= turnSigns;
+        for (LinkDirection dir : decodeTurnSigns(turnSigns)) {
             signCons[dir]++;
         }
     }
@@ -2869,7 +2944,7 @@ NBEdge::applyTurnSigns() {
     }
     std::map<const NBEdge*, int> toLaneIndex;
     for (int i = 0; i < getNumLanes(); i++) {
-        const int turnSigns = myLanes[i].turnSigns;
+        const int turnSigns = connectionTurnSigns[i];
         // no turnSigns are given for bicycle lanes and sidewalks
         if (turnSigns != 0) {
             // clear existing connections
