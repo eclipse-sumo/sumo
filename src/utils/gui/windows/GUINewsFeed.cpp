@@ -148,6 +148,10 @@ parseDate(const std::string& text) {
 // ===========================================================================
 // member method definitions
 // ===========================================================================
+#ifdef _MSC_VER
+#pragma warning(push)
+#pragma warning(disable: 4355) // mask warning about "this" in initializers
+#endif
 GUINewsFeed::GUINewsFeed(FXApp* app, FXWindow* owner, FXStatusBar* statusBar, const std::string& url) :
     myApp(app),
     myOwner(owner),
@@ -156,6 +160,9 @@ GUINewsFeed::GUINewsFeed(FXApp* app, FXWindow* owner, FXStatusBar* statusBar, co
     myAbort(false),
     myThreadEvent(this, ID_FETCHED) {
 }
+#ifdef _MSC_VER
+#pragma warning(pop)
+#endif
 
 
 GUINewsFeed::~GUINewsFeed() {
@@ -205,6 +212,7 @@ GUINewsFeed::startCheck(const bool force) {
     myThread = std::thread(&GUINewsFeed::fetch, this);
     return true;
 #else
+    UNUSED_PARAMETER(force);
     return false;
 #endif
 }
@@ -219,9 +227,9 @@ GUINewsFeed::fetch() {
     if (curl != nullptr) {
         curl_easy_setopt(curl, CURLOPT_URL, myURL.c_str());
 #if LIBCURL_VERSION_NUM >= 0x075500
-        curl_easy_setopt(curl, CURLOPT_PROTOCOLS_STR, "http,https");
+        curl_easy_setopt(curl, CURLOPT_PROTOCOLS_STR, "https");
 #else
-        curl_easy_setopt(curl, CURLOPT_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
+        curl_easy_setopt(curl, CURLOPT_PROTOCOLS, CURLPROTO_HTTPS);
 #endif
         curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L);
         curl_easy_setopt(curl, CURLOPT_MAXREDIRS, 3L);
@@ -233,6 +241,7 @@ GUINewsFeed::fetch() {
         // OpenSSL builds have no CA bundle on Windows, use the system store; do not fail if revocation servers are unreachable (Schannel)
         curl_easy_setopt(curl, CURLOPT_SSL_OPTIONS, (long)(CURLSSLOPT_NATIVE_CA | CURLSSLOPT_REVOKE_BEST_EFFORT));
 #endif
+        curl_easy_setopt(curl, CURLOPT_SSLVERSION, CURL_SSLVERSION_TLSv1_2);
         curl_easy_setopt(curl, CURLOPT_USERAGENT, "sumo-gui-news");
         curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, collect);
         curl_easy_setopt(curl, CURLOPT_WRITEDATA, &document);
@@ -394,7 +403,7 @@ GUINewsFeed::onCmdShow(FXObject*, FXSelector, void*) {
         }
     }
     // automatic checking is disabled by a last access far in the future
-    const bool wasEnabled = getLastAccess() < NEWS_DISABLED;
+    const FXbool wasEnabled = getLastAccess() < NEWS_DISABLED ? TRUE : FALSE;
     FXCheckButton* autoCheck = new FXCheckButton(dialog, TL("Check for news automatically"), nullptr, 0, CHECKBUTTON_NORMAL | LAYOUT_LEFT);
     autoCheck->setCheck(wasEnabled);
     FXHorizontalFrame* buttonFrame = new FXHorizontalFrame(dialog, GUIDesignHorizontalFrame);

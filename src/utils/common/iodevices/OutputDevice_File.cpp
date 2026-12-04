@@ -25,6 +25,7 @@
 #include <fstream>
 #include <cstring>
 #include <cerrno>
+#include <filesystem>
 #ifdef HAVE_ZLIB
 #include <foreign/zstr/zstr.hpp>
 #endif
@@ -50,6 +51,16 @@ OutputDevice_File::OutputDevice_File(const std::string& fullName, const bool bin
 #endif
     }
     const std::string& localName = StringUtils::transcodeLocal(fullName, true);
+    if (!myAmNull && mySettings.createFolders) {
+        const auto parent = std::filesystem::path(localName).parent_path();
+        if (!parent.empty()) {
+            std::error_code error;
+            std::filesystem::create_directories(parent, error);
+            if (error) {
+                throw IOError(TLF("Could not create output directory for '%' (%).", fullName, error.message()));
+            }
+        }
+    }
     std::ios_base::openmode mode = std::ios_base::out;
     if (binary) {
         mode |= std::ios_base::binary;
