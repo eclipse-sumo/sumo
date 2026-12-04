@@ -1737,6 +1737,12 @@ MSLCM_LC2013::_wantsChange(
     }
 #endif
 
+    const auto allowsSpeedGain = [&] {
+        return myStrategicParam < 0 || bestLaneOffset != 0 || roundaboutBonus != 0 || checkOpposite
+               || hasBidiLeader || (leader.first != nullptr && leader.first->isStopped())
+               || !MSLCHelper::isDivergingLane(myVehicle, curr, neigh);
+    };
+
     if (right) {
         // ONLY FOR CHANGING TO THE RIGHT
         if (thisLaneVSafe - 5 / 3.6 > neighLaneVSafe) {
@@ -1835,6 +1841,7 @@ MSLCM_LC2013::_wantsChange(
 #endif
 
         if (mySpeedGainProbabilityRight > myChangeProbThresholdRight
+                && allowsSpeedGain()
                 && neighDist / MAX2(.1, myVehicle.getSpeed()) > mySpeedGainRemainTime) { //./MAX2( .1, myVehicle.getSpeed())) { // -.1
             req = ret | lca | LCA_SPEEDGAIN;
             if (mySpeedGainProbabilityRight > (long long int)(mySpeedGainUrgency * HYST_PRECISION)) {
@@ -1880,6 +1887,7 @@ MSLCM_LC2013::_wantsChange(
 #endif
 
         if (mySpeedGainProbabilityLeft > myChangeProbThresholdLeft
+                && allowsSpeedGain()
                 && (relativeGain > NUMERICAL_EPS || changeLeftToAvoidOvertakeRight)
                 && neighDist / MAX2(.1, myVehicle.getSpeed()) > mySpeedGainRemainTime) { // .1
             req = ret | lca | LCA_SPEEDGAIN;
