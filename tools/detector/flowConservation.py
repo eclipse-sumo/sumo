@@ -64,7 +64,7 @@ def get_options(args=None):
     if options.output is None:
         options.outfile = sys.stdout
     else:
-        options.outfile = open(options.output, 'w')
+        options.outfile = sumolib.openz(os.path.abspath(options.output), 'w')
 
     return options
 
