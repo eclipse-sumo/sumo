@@ -472,7 +472,7 @@ MEVehicle::mayProceed() {
     if (mySegment == nullptr) {
         return MESegment::PROCEED_YES;
     }
-    if (!endTriggeredStop()) {
+    if (hasStops() && !endTriggeredStop()) {
         return MESegment::PROCEED_NO | MESegment::PROCEED_NO_STOP;
     }
     return mySegment->isOpen(this);
