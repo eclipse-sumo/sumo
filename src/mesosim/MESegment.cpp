@@ -1086,6 +1086,9 @@ MESegment::getFlow() const {
 
 SUMOTime
 MESegment::getLinkPenalty(const MEVehicle* veh) const {
+    if (!myTLSPenalty && myMinorPenalty == 0) {
+        return 0;
+    }
     const MSLink* link = getLink(veh, myTLSPenalty || myCheckMinorPenalty);
     if (link != nullptr) {
         SUMOTime result = 0;
