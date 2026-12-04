@@ -20,5 +20,4 @@
     <trip id="7" depart="0.70" from="3si" to="3o"/>
     <trip id="8" depart="0.80" from="1si" to="3o"/>
     <trip id="9" depart="0.90" from="4fi" to="1o"/>
-    <trip id="10" depart="1.00" from="4fi" to="3si"/>
 </routes>
