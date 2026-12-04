@@ -159,14 +159,13 @@ A more practical and efficient way to improve your traffic lights is to
 [give the program explicitly with a *tls.xml*
 file](../Networks/PlainXML.md#traffic_light_program_definition).
 
-As of now, [netconvert](../netconvert.md) only supports the
-creation of static traffic light programs. For dynamic traffic lights
-see
-[Tutorials/TraCI4Traffic_Lights](../Tutorials/TraCI4Traffic_Lights.md).
-Furthermore, actuated traffic control can also be set, either based on
-time gaps or time loss. More information about actuated traffic control
-and settings can be found at
-[Simulation/Traffic_Lights\#Actuated_Traffic_Lights](../Simulation/Traffic_Lights.md#type_actuated)).
+By default, [netconvert](../netconvert.md) generates static programs for
+traffic lights with no specified type. Set **--tls.default-type actuated** for
+[gap-based control](../Simulation/Traffic_Lights.md#type_actuated) or
+**--tls.default-type delay_based** for
+[delay-based control](../Simulation/Traffic_Lights.md#type_delay_based).
+For external signal control from Python, see the
+[TraCI traffic lights tutorial](TraCI4Traffic_Lights.md).
 
 # Manage Scenarios
 
