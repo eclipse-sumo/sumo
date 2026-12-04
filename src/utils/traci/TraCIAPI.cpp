@@ -2250,6 +2250,11 @@ TraCIAPI::VehicleScope::getSecureGap(const std::string& vehicleID, double speed,
 }
 
 double
+TraCIAPI::VehicleScope::getBrakeGap(const std::string& vehicleID, double speed) const {
+    return getSecureGap(vehicleID, speed, 0, 1);
+}
+
+double
 TraCIAPI::VehicleScope::getStopSpeed(const std::string& vehicleID, double speed, double gap) const {
     tcpip::Storage content;
     content.writeUnsignedByte(libsumo::TYPE_COMPOUND);
