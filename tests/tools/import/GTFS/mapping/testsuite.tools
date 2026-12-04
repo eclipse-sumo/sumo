@@ -106,3 +106,5 @@ stop_before_reversal
 
 # mapping without --stops should not create large detours for a short increase in placement accuracy (#18341)
 corner_no_stops
+# route buses around a turn restricted on its internal lane
+restricted_turn
