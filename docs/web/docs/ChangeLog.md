@@ -5,6 +5,28 @@ title: ChangeLog
 
 ### Bugfixes
 
+- sumo
+  - Reduced unrealistic default acceleration and deceleration values for subway, rail_urban, tram and cable_car #20125
+
+- netedit
+  - Fixed crash when attempting to create an overheadWire #20180
+
+- meso
+  - fixed positioning of vehicles in sumo-gui without option **--meso-interpolate-pos** #20196 (regression in 1.29.0)
+
+- tools
+  - randomTrips.py: Option **--error-log** now preserves routing errors from the initial random sampling #20161
+
+### Enhancements
+
+- sumo
+  - speedup #19398
+ 
+- netconvert
+  - OSM now parsing maxspeed:lanes #6879
+
+- all applications
+  - Added option **--create-folders**. If this is set, output paths with missing folders will create the folders automatically #11977
 
 ## Version 1.29.0 (03.12.2026)
 
