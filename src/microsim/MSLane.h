@@ -1438,7 +1438,7 @@ protected:
                                     MSMoveReminder::Notification notification = MSMoveReminder::NOTIFICATION_DEPARTED);
 
     /// @brief detect whether a vehicle collids with pedestrians on the junction
-    void detectPedestrianJunctionCollision(const MSVehicle* collider, const PositionVector& colliderBoundary, const MSLane* foeLane,
+    void detectPedestrianJunctionCollision(const MSVehicle* collider, PositionVector& colliderBoundary, const MSLane* foeLane,
                                            SUMOTime timestep, const std::string& stage,
                                            std::set<const MSVehicle*, ComparatorNumericalIdLess>& toRemove,
                                            std::set<const MSVehicle*, ComparatorNumericalIdLess>& toTeleport);
