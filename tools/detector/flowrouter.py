@@ -45,6 +45,8 @@ import detector  # noqa
 
 DEBUG = False
 PULL_FLOW = True
+# Ordered readers keep their input files open between intervals.
+MAX_ORDERED_FLOW_READERS = 32
 
 
 class Vertex:
@@ -809,6 +811,26 @@ class Net:
                 edge.label, edge.flow, cap, suffix, color, lane, random.random() * edge.length), file=poiOut)
 
 
+class OrderedFlowReader:
+    """Read consecutive intervals from a flow file sorted by time."""
+
+    def __init__(self, values):
+        self.values = iter(values)
+        self.pending = None
+
+    def read(self, end, addFlow):
+        hadFlow = False
+        while True:
+            if self.pending is None:
+                self.pending = next(self.values, None)
+            if self.pending is None or self.pending[1] >= end:
+                return hadFlow
+            det, _, flow, speed = self.pending
+            addFlow(det, flow, speed)
+            self.pending = None
+            hadFlow = True
+
+
 # The class for parsing the XML and CSV input files. The data parsed is
 # written into the net. All members are "private".
 class NetDetectorFlowReader(handler.ContentHandler):
@@ -881,6 +903,9 @@ class NetDetectorFlowReader(handler.ContentHandler):
             return self._detReader.readFlows(flowFile, flow=options.flowcol)
         else:
             return self._detReader.readFlows(flowFile, flow=options.flowcol, time="Time", timeVal=t, timeMax=tMax)
+
+    def readOrderedFlows(self, flowReader, end):
+        return flowReader.read(end, self._detReader.addFlow)
 
     def clearFlows(self):
         self._detReader.clearFlows()
@@ -1032,8 +1057,10 @@ if net.detectSourceSink(sources, sinks):
     if options.interval:
         tMin = None
         tMax = None
+        ordered = []
         for flow in options.flowfiles:
-            tMin, tMax = reader._detReader.findTimes(flow, tMin, tMax)
+            tMin, tMax, inTimeOrder = reader._detReader.findTimes(flow, tMin, tMax, returnOrder=True)
+            ordered.append(inTimeOrder)
         if tMin is None:
             print("No flows in '%s'" % flow)
             sys.exit(1)
@@ -1042,11 +1069,23 @@ if net.detectSourceSink(sources, sinks):
         if options.verbose:
             print("Reading flows between %s and %s" % (tMin, tMax))
         start = int(tMin - (tMin % options.interval))
+        flowReaders = []
+        openReaders = 0
+        for flow, inTimeOrder in zip(options.flowfiles, ordered):
+            flowReader = None
+            if inTimeOrder and openReaders < MAX_ORDERED_FLOW_READERS:
+                flowReader = OrderedFlowReader(detector.parseFlowFile(
+                    flow, flowCol=options.flowcol, speedCol=None, begin=start, end=float("inf")))
+                openReaders += 1
+            flowReaders.append(flowReader)
         while start <= tMax:
             suffix = ".%s.%s" % (options.flowcol, start)
-            for flow in options.flowfiles:
-                haveFlows = reader.readFlows(
-                    flow, start, start + options.interval)
+            stop = start + options.interval
+            for flow, flowReader in zip(options.flowfiles, flowReaders):
+                if flowReader is None:
+                    haveFlows = reader.readFlows(flow, start, stop)
+                else:
+                    haveFlows = reader.readOrderedFlows(flowReader, stop)
             if haveFlows:
                 reader.readSyntheticFlows(start, start + options.interval)
                 if options.verbose:
