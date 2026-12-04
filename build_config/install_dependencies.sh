@@ -40,6 +40,17 @@ retry() {
     exit 1
 }
 
+find_apt_parquet_version() {
+    local arrow_versions version
+    arrow_versions=$(apt-cache madison libarrow-dev | cut -d '|' -f 2 | tr -d '[:blank:]')
+    while IFS= read -r version; do
+        if [[ "$version" =~ ^([0-9]+:)?23\. ]] && grep -Fxq -- "$version" <<< "$arrow_versions"; then
+            printf '%s\n' "$version"
+            return
+        fi
+    done < <(apt-cache madison libparquet-dev | cut -d '|' -f 2 | tr -d '[:blank:]')
+}
+
 SCRIPT_DIR=$(dirname $0)
 case "$ID" in
     macOS)
@@ -55,13 +66,20 @@ case "$ID" in
         retry apt-get -qq update
         retry apt-get -y install curl $(cat $SCRIPT_DIR/build_req_deb.txt)
         apt-get install -y libboost-process-dev || true
-        # Adding parquet support libraries
-        retry curl -fLOs https://packages.apache.org/artifactory/arrow/$(lsb_release --id --short | tr 'A-Z' 'a-z')/apache-arrow-apt-source-latest-$(lsb_release --codename --short).deb
-        retry apt-get -y install ./apache-arrow-apt-source-latest-*.deb
-        rm ./apache-arrow-apt-source-latest-*.deb
-        retry apt-get -qq update
-        PARQUET_VERSION=$(apt-cache policy libparquet-dev | grep -o '23[0-9.-]*' | head -1)
-        retry apt-get -y install libarrow-dev=$PARQUET_VERSION libparquet-dev=$PARQUET_VERSION
+        # Use matching Arrow and Parquet packages from the configured repositories.
+        PARQUET_VERSION=$(find_apt_parquet_version)
+        if [[ -z "$PARQUET_VERSION" ]]; then
+            retry curl -fLOs https://packages.apache.org/artifactory/arrow/$(lsb_release --id --short | tr 'A-Z' 'a-z')/apache-arrow-apt-source-latest-$(lsb_release --codename --short).deb
+            retry apt-get -y install ./apache-arrow-apt-source-latest-*.deb
+            rm ./apache-arrow-apt-source-latest-*.deb
+            retry apt-get -qq update
+            PARQUET_VERSION=$(find_apt_parquet_version)
+        fi
+        if [[ -z "$PARQUET_VERSION" ]]; then
+            echo "No matching Arrow and Parquet 23 development packages are available." >&2
+            exit 1
+        fi
+        retry apt-get -y install "libarrow-dev=$PARQUET_VERSION" "libparquet-dev=$PARQUET_VERSION"
         ;;
     centos)
         if [[ "$VERSION_ID" == "7" ]]; then
