@@ -992,6 +992,12 @@ GNETagPropertiesDatabase::fillNetworkElements() {
                                    GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::POSITION | GNEAttributeProperties::Property::LIST | GNEAttributeProperties::Property::UNIQUE | GNEAttributeProperties::Property::DEFAULTVALUE | GNEAttributeProperties::Property::UPDATEGEOMETRY,
                                    GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
                                    TL("Overrides default shape of pedestrian crossing"));
+
+        new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_UNCONTROLLED,
+                                   GNEAttributeProperties::Property::BOOL | GNEAttributeProperties::Property::DEFAULTVALUE,
+                                   GNEAttributeProperties::Edit::EDITMODE,
+                                   TL("Exclude this crossing from the traffic light program"),
+                                   GNEAttributeCarrier::FALSE_STR);
     }
     currentTag = SUMO_TAG_WALKINGAREA;
     {
