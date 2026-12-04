@@ -1,0 +1,14 @@
+<routes>
+    <vehicle id="v" depart="5" type="DEFAULT_VEHTYPE">
+        <route edges="beg middle end" exitTimes="10 20 30"/>
+    </vehicle>
+    <vehicle id="peer" depart="10" type="DEFAULT_VEHTYPE"><route edges="middle end"/></vehicle>
+    <person id="p0" depart="triggered">
+        <ride to="end" lines="v"/>
+    </person>
+    <person id="p1" depart="triggered">
+        <ride from="beg" to="end" lines="v"/>
+    </person>
+    <vehicle id="removed" depart="12" type="DEFAULT_VEHTYPE"><route edges="beg"/></vehicle>
+    <person id="dropped" depart="triggered"><ride to="beg" lines="removed"/></person>
+</routes>
