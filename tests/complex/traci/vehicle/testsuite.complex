@@ -116,6 +116,9 @@ getParameter
 getFollower
 getLeader
 
+# speed-gain motivation under small leader speed variations
+lc_speedgain_stable
+
 # different setup w.r.t. junction leader
 getLeader2
 
