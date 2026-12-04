@@ -73,9 +73,9 @@ only for non-zero offsets. The server accepts both five and six elements.
 Phases and parameters use the same structure as the
 [complete program retrieval](Traffic_Lights_Value_Retrieval.md#structure_of_compound_object_traffic_light_program_0x2b).
 The offset defaults to zero in the clients and is used when creating a new program.
-For static programs, a non-zero offset shifts the program in the same way as the `offset` attribute of a
-`tlLogic`: it determines the position within the cycle and therefore the current phase
-as well as the time of the next switch. For actuated, NEMA and delay-based programs the
+For static programs, a non-zero offset shifts the program relative to the simulation clock, as in a
+`tlLogic` definition. It determines the initial phase and the time of the first switch.
+For actuated, NEMA and delay-based programs the
 offset is stored and passed to the controller unchanged.
 
 !!! note
