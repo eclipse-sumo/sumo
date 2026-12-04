@@ -764,11 +764,11 @@ Person::replaceStage(const std::string& personID, const int stageIndex, const Tr
     if (stageIndex >= p->getNumRemainingStages()) {
         throw TraCIException("Specified stage index:  is not valid for person " + personID);
     }
-    MSStage* personStage = convertTraCIStage(stage, personID);
-    // removing the current stage triggers abort+proceed so the replacement
-    // stage must be ready beforehand
-    p->appendStage(personStage, stageIndex + 1);
-    p->removeStage(stageIndex);
+    std::unique_ptr<MSStage> replacement(convertTraCIStage(stage, personID));
+    if (replacement == nullptr) {
+        throw TraCIException("Unsupported replacement stage type for person '" + personID + "'");
+    }
+    p->replaceStage(std::move(replacement), stageIndex);
 }
 
 
