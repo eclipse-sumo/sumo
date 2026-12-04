@@ -1,0 +1,33 @@
+Description: Support CMake < 3.13 (e.g. 3.10 on Ubuntu 18.04)
+ The COMPARE and ORDER options of list(SORT) need CMake 3.13, sorting
+ ascending and reversing gives the same result. FindCURL only provides the
+ imported target CURL::libcurl since CMake 3.12, so define it if missing.
+Author: Michael Behrisch <behrisch@users.sourceforge.net>
+Forwarded: not-needed
+---
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -79,7 +79,8 @@
+             list(APPEND SUMO_LIBRARIES_SORTED "${CANDIDATE}")
+         endif ()
+     endforeach ()
+-    list(SORT SUMO_LIBRARIES_SORTED COMPARE STRING ORDER DESCENDING)
++    list(SORT SUMO_LIBRARIES_SORTED)
++    list(REVERSE SUMO_LIBRARIES_SORTED)
+     if (SUMO_LIBRARIES_SORTED)
+         list(GET SUMO_LIBRARIES_SORTED 0 SUMO_LIBRARIES)
+         string(REGEX REPLACE "~$" "" SUMO_LIBRARIES "${SUMO_LIBRARIES}")
+@@ -633,6 +634,13 @@
+     find_package(CURL)
+     if (CURL_FOUND)
+         include_directories(SYSTEM ${CURL_INCLUDE_DIRS})
++        if (NOT TARGET CURL::libcurl)
++            # FindCURL only provides the imported target since CMake 3.12
++            add_library(CURL::libcurl UNKNOWN IMPORTED)
++            set_target_properties(CURL::libcurl PROPERTIES
++                IMPORTED_LOCATION "${CURL_LIBRARY}"
++                INTERFACE_INCLUDE_DIRECTORIES "${CURL_INCLUDE_DIRS}")
++        endif ()
+         set(HAVE_CURL 1)
+         set(CURL_LIBRARY CURL::libcurl)
+         set(ENABLED_FEATURES "${ENABLED_FEATURES} CURL")
