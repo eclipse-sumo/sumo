@@ -882,6 +882,9 @@
         <!-- Number of simulation steps between step-log outputs -->
         <step-log.period value="100" type="INT"/>
 
+        <!-- Flush log and summary files after each simulation step -->
+        <flush-reports value="false" type="BOOL"/>
+
     </report>
 
     <emissions>

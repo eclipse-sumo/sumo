@@ -312,6 +312,7 @@
         <duration-log.statistics value="false" synonymes="t" type="BOOL" help="Enable statistics on vehicle trips"/>
         <no-step-log value="false" type="BOOL" help="Disable console output of current simulation step"/>
         <step-log.period value="100" type="INT" help="Number of simulation steps between step-log outputs"/>
+        <flush-reports value="false" type="BOOL" help="Flush log and summary files after each simulation step"/>
     </report>
 
     <emissions>
