@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-06-15 08:58:20 by Eclipse SUMO sumo Version v1_20_0+0555-fbf9c930d35
+<!-- generated on 2026-12-04T12:00:05.539535+01:00 by Eclipse SUMO sumo v1_29_0+0016-3033e2d13a5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -29,8 +29,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <processing>
         <default.speeddev value="0"/>
-        <pedestrian.model value="nonInteracting"/>
     </processing>
+
+    <persons>
+        <pedestrian.model value="nonInteracting"/>
+    </persons>
 
     <report>
         <verbose value="true"/>
