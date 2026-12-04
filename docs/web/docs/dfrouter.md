@@ -28,6 +28,8 @@ A high level description can be found at
 [Demand/Routes_from_Observation_Points](Demand/Routes_from_Observation_Points.md).
 The complete list of options is given in the following.
 
+Use `--calibrator-output` with `--emitters-output` to add a [calibrator](Simulation/Calibrator.md) for each in-between detector with measurements. Each calibrator flow covers one measurement interval and uses the combined passenger car and truck count. An explicit zero count sets the target to zero. Periods with missing measurements have no flow. Source detectors continue to produce individual vehicles. Load the routes file before the emitters file when passing these files to SUMO with `--additional-files`.
+
 ## Options
 
 You may use a XML schema definition file for setting up a dfrouter
@@ -106,7 +108,7 @@ Applications\#Configuration Files](Basics/Using_the_Command_Line_Applications.md
 | **--time-factor** {{DT_TIME}} | Multiply flow times with TIME to get seconds; *default:* **60** |
 | **--time-offset** {{DT_TIME}} | Subtracts TIME seconds from (scaled) flow times; *default:* **0** |
 | **--time-step** {{DT_TIME}} | Expected distance between two successive data sets; *default:* **60** |
-| **--calibrator-output** {{DT_BOOL}} | Write calibrators to FILE; *default:* **false** |
+| **--calibrator-output** {{DT_BOOL}} | Add calibrator flows for in-between detectors to the emitters output; *default:* **false** |
 | **--include-unused-routes** {{DT_BOOL}} | Include routes in the output which have no vehicles; *default:* **false** |
 | **--revalidate-flows** {{DT_BOOL}} | Checks whether detectors with calculated flow 0 can attract additional traffic; *default:* **false** |
 | **--remove-empty-detectors** {{DT_BOOL}} | Removes empty detectors from the list; *default:* **false** |
