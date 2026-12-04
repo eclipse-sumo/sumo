@@ -119,6 +119,7 @@ title: ChangeLog
   - Now validating walks with edges #18598
 
 - traci / libsumo
+  - `vehicle.getParameter` with key `laneChangeModel.<ATTR>` no longer fails in meso if the vType defines the attribute (error: 'Mesoscopic vehicle does not support laneChangeModel parameters')
   - functions `trafficlight.setNemaMaxGreens` and `trafficlight.setNemaSplits` now work again in free mode #18513 (regression in 1.13.0)
   - some retrieved laneChangeModel parameters (for querying internal model state) with floating point values are no longer rounded to ints #18463 (regression in 1.27.0)
   - Fixed crash in `simulation.loadState` with meso #18389 (regression in 1.28.0)
