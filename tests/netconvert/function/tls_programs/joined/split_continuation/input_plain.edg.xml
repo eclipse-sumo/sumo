@@ -1,0 +1,20 @@
+<edges>
+    <edge id="WL" from="W" to="L" speed="14" priority="2"/>
+    <edge id="LW" from="L" to="W" speed="14" priority="2"/>
+    <edge id="RE" from="R" to="E" speed="14" priority="2"/>
+    <edge id="ER" from="E" to="R" speed="14" priority="2"/>
+    <edge id="N1L" from="N1" to="L" speed="14" priority="1"/>
+    <edge id="LN1" from="L" to="N1" speed="14" priority="1"/>
+    <edge id="LS1" from="L" to="S1" speed="14" priority="1"/>
+    <edge id="S1L" from="S1" to="L" speed="14" priority="1"/>
+    <edge id="N2R" from="N2" to="R" speed="14" priority="1"/>
+    <edge id="RN2" from="R" to="N2" speed="14" priority="1"/>
+    <edge id="RS2" from="R" to="S2" speed="14" priority="1"/>
+    <edge id="S2R" from="S2" to="R" speed="14" priority="1"/>
+    <edge id="LU" from="L" to="U" speed="14" priority="2"/>
+    <edge id="UL" from="U" to="L" speed="14" priority="2"/>
+    <edge id="UV" from="U" to="V" speed="14" priority="2"/>
+    <edge id="VU" from="V" to="U" speed="14" priority="2"/>
+    <edge id="VR" from="V" to="R" speed="14" priority="2"/>
+    <edge id="RV" from="R" to="V" speed="14" priority="2"/>
+</edges>
