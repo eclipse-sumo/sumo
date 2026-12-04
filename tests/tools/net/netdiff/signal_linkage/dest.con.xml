@@ -1,0 +1,5 @@
+<connections version="1.20">
+    <connection from="a" to="b" fromLane="0" toLane="0" tl="joined" linkIndex="1" linkIndex2="7"/>
+    <connection from="a" to="c" fromLane="0" toLane="0" linkIndex="2"/>
+    <connection from="d" to="e" fromLane="0" toLane="0" linkIndex="3" linkIndex2="4"/>
+</connections>
