@@ -1,0 +1,5 @@
+Detector;Time;qPKW;;vPKW
+untyped;0;14;;36
+source;0;14;;36
+modern;0;14;;36
+e1;0;14;;54
