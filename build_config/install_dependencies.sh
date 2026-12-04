@@ -40,7 +40,9 @@ retry() {
     exit 1
 }
 
-SCRIPT_DIR=$(dirname $0)
+SCRIPT_DIR=$(dirname "$0")
+# Keep the module path valid after the dependency build changes directories.
+CMAKE_MODULE_DIR="$(cd -- "$SCRIPT_DIR" && pwd)/cmake_modules"
 case "$ID" in
     macOS)
         # with SKIP_BREW_UPDATE homebrew is only updated if the installation fails without it
@@ -113,7 +115,7 @@ esac
 # building jupedsim from source (can be skipped by setting SKIP_JUPEDSIM, e.g. if it is already installed)
 if [[ -z "$SKIP_JUPEDSIM" ]]; then
     retry curl -fLOs --proto =https https://github.com/PedestrianDynamics/jupedsim/archive/refs/tags/v$JUPEDSIM_VERSION.tar.gz
-    jupedsim_cmake_args=()
+    jupedsim_cmake_args=("-DCMAKE_PROJECT_JuPedSim_INCLUDE=$CMAKE_MODULE_DIR/JuPedSimCompilerOptions.cmake")
     if [[ "$ID" == "macOS" ]]; then
         # JuPedSim 1.4.2 bundles fmt 10.2.1, whose consteval path fails with AppleClang 21.
         jupedsim_cmake_args+=(-DCMAKE_CXX_FLAGS_INIT=-DFMT_CONSTEVAL=)
