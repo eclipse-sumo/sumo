@@ -4218,22 +4218,7 @@ NBEdge::addLane(int index, bool recomputeShape, bool recomputeConnections, bool 
         }
         invalidateConnections(true);
     } else if (shiftIndices) {
-        // shift outgoing connections above the added lane to the left
-        for (Connection& c : myConnections) {
-            if (c.fromLane >= index) {
-                c.fromLane += 1;
-            }
-        }
-        // shift incoming connections above the added lane to the left
-        for (NBEdge* inc : myFrom->getIncomingEdges()) {
-            for (Connection& c : inc->myConnections) {
-                if (c.toEdge == this && c.toLane >= index) {
-                    c.toLane += 1;
-                }
-            }
-        }
-        myFrom->shiftTLConnectionLaneIndex(this, +1, index - 1);
-        myTo->shiftTLConnectionLaneIndex(this, +1, index - 1);
+        shiftLaneIndices(index - 1, 1, getEndpointTrafficLights());
     }
 }
 
@@ -4263,6 +4248,72 @@ NBEdge::deleteLane(int index, bool recompute, bool shiftIndices) {
         removeFromConnections(nullptr, index, -1, false, true);
         for (NBEdge* inc : myFrom->getIncomingEdges()) {
             inc->removeFromConnections(this, -1, index, false, true);
+        }
+    }
+}
+
+
+bool
+NBEdge::removeUnconnectedLane(int index) {
+    assert(index >= 0 && index < (int)myLanes.size());
+    for (const auto& connection : myConnections) {
+        if (connection.fromLane == index) {
+            return false;
+        }
+    }
+    for (const auto* incoming : myFrom->getIncomingEdges()) {
+        if (incoming->hasConnectionTo(this, index)) {
+            return false;
+        }
+    }
+    const auto controllers = getEndpointTrafficLights();
+    for (const auto* controller : controllers) {
+        for (const auto& link : controller->getControlledLinks()) {
+            if ((link.getFrom() == this && link.getFromLane() == index)
+                    || (link.getTo() == this && link.getToLane() == index)) {
+                return false;
+            }
+        }
+    }
+    myLanes.erase(myLanes.begin() + index);
+    shiftLaneIndices(index, -1, controllers);
+    return true;
+}
+
+
+std::set<NBTrafficLightDefinition*>
+NBEdge::getEndpointTrafficLights() const {
+    const auto& fromTLS = myFrom->getControllingTLS();
+    const auto& toTLS = myTo->getControllingTLS();
+    std::set<NBTrafficLightDefinition*> controllers(fromTLS.begin(), fromTLS.end());
+    controllers.insert(toTLS.begin(), toTLS.end());
+    return controllers;
+}
+
+
+void
+NBEdge::shiftLaneIndices(int threshold, int offset, const std::set<NBTrafficLightDefinition*>& controllers) {
+    for (auto& connection : myConnections) {
+        if (connection.fromLane > threshold) {
+            connection.fromLane += offset;
+        }
+    }
+    for (auto* incoming : myFrom->getIncomingEdges()) {
+        for (auto& connection : incoming->myConnections) {
+            if (connection.toEdge == this && connection.toLane > threshold) {
+                connection.toLane += offset;
+            }
+        }
+    }
+    // A joined controller may cover both ends of the edge.
+    for (auto* controller : controllers) {
+        for (auto& link : controller->getControlledLinks()) {
+            if (link.getFrom() == this && link.getFromLane() > threshold) {
+                link.replaceFrom(this, link.getFromLane(), this, link.getFromLane() + offset);
+            }
+            if (link.getTo() == this && link.getToLane() > threshold) {
+                link.replaceTo(this, link.getToLane(), this, link.getToLane() + offset);
+            }
         }
     }
 }
