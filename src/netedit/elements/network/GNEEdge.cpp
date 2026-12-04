@@ -2439,37 +2439,31 @@ GNEEdge::setShapeEndPos(const Position& pos) {
 
 const std::map<const GNELane*, std::vector<GNEDemandElement*> >
 GNEEdge::getVehiclesOverEdgeMap() const {
-    // declare vehicles over edge vector
-    std::vector<GNEDemandElement*> vehiclesOverEdge;
-    // declare solution map
-    std::map<const GNELane*, std::vector<GNEDemandElement*> > vehiclesOverEdgeMap;
-    // declare a set of vehicles (to avoid duplicates)
-    std::set<std::pair<double, GNEDemandElement*> > vehicles;
-    // first obtain all vehicles of this edge
+    // Collect vehicles with their departure times for sorting and deduplication.
+    std::vector<std::pair<double, GNEDemandElement*> > vehicles;
     for (const auto& edgeChild : getChildDemandElements()) {
-        if (((edgeChild->getTagProperty()->getTag() == SUMO_TAG_TRIP) || (edgeChild->getTagProperty()->getTag() == SUMO_TAG_FLOW)) &&
+        const auto tag = edgeChild->getTagProperty()->getTag();
+        if (((tag == SUMO_TAG_TRIP) || (tag == SUMO_TAG_FLOW)) &&
                 (edgeChild->getParentEdges().front() == this)) {
-            vehicles.insert(std::make_pair(edgeChild->getAttributeDouble(SUMO_ATTR_DEPART), edgeChild));
-            vehicles.insert(std::make_pair(edgeChild->getAttributeDouble(SUMO_ATTR_DEPART), edgeChild));
-        } else if ((edgeChild->getTagProperty()->getTag() == SUMO_TAG_ROUTE) && (edgeChild->getParentEdges().front() == this)) {
+            vehicles.emplace_back(edgeChild->getAttributeDouble(SUMO_ATTR_DEPART), edgeChild);
+        } else if ((tag == SUMO_TAG_ROUTE) && (edgeChild->getParentEdges().front() == this)) {
             for (const auto& routeChild : edgeChild->getChildDemandElements()) {
                 if (routeChild->getTagProperty()->vehicleRoute()) {
-                    vehicles.insert(std::make_pair(routeChild->getAttributeDouble(SUMO_ATTR_DEPART), routeChild));
+                    vehicles.emplace_back(routeChild->getAttributeDouble(SUMO_ATTR_DEPART), routeChild);
                 }
             }
-        } else if ((edgeChild->getTagProperty()->getTag() == GNE_TAG_ROUTE_EMBEDDED) && (edgeChild->getParentEdges().front() == this) && (edgeChild->getParentDemandElements().size() > 0)) {
-            vehicles.insert(std::make_pair(edgeChild->getParentDemandElements().front()->getAttributeDouble(SUMO_ATTR_DEPART), edgeChild->getParentDemandElements().front()));
+        } else if ((tag == GNE_TAG_ROUTE_EMBEDDED) && (edgeChild->getParentEdges().front() == this) && !edgeChild->getParentDemandElements().empty()) {
+            const auto vehicle = edgeChild->getParentDemandElements().front();
+            vehicles.emplace_back(vehicle->getAttributeDouble(SUMO_ATTR_DEPART), vehicle);
         }
     }
-    // reserve
-    vehiclesOverEdge.reserve(vehicles.size());
-    // iterate over vehicles
-    for (const auto& vehicle : vehicles) {
-        // add it over vehiclesOverEdge;
-        vehiclesOverEdge.push_back(vehicle.second);
-    }
-    // now split vehicles by lanes
-    for (const auto& vehicle : vehiclesOverEdge) {
+    std::sort(vehicles.begin(), vehicles.end());
+    const auto end = std::unique(vehicles.begin(), vehicles.end());
+
+    // Preserve departure order within each lane.
+    std::map<const GNELane*, std::vector<GNEDemandElement*> > vehiclesOverEdgeMap;
+    for (auto it = vehicles.begin(); it != end; ++it) {
+        const auto vehicle = it->second;
         const GNELane* vehicleLane = vehicle->getFirstPathLane();
         if (vehicleLane) {
             vehiclesOverEdgeMap[vehicleLane].push_back(vehicle);
