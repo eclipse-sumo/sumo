@@ -1611,6 +1611,10 @@ Vehicle::add(const std::string& vehID,
         throw TraCIException("The vehicle '" + vehID + "' to add already exists.");
     }
 
+    const bool insertImmediately = depart == "immediate";
+    if (insertImmediately && routeID.empty()) {
+        throw TraCIException("Immediate insertion requires a resolved route for vehicle '" + vehID + "'.");
+    }
     SUMOVehicleParameter vehicleParams;
     vehicleParams.id = vehID;
     MSVehicleType* vehicleType = MSNet::getInstance()->getVehicleControl().getVType(typeID);
@@ -1660,8 +1664,12 @@ Vehicle::add(const std::string& vehID,
     if (fromTaz != "" || toTaz != "") {
         vehicleParams.parametersSet |= VEHPARS_FORCE_REROUTE;
     }
+    if (insertImmediately && (vehicleParams.wasSet(VEHPARS_FORCE_REROUTE)
+                              || route->getEdges().front()->isTazConnector() || route->getLastEdge()->isTazConnector())) {
+        throw TraCIException("Immediate insertion requires a resolved route for vehicle '" + vehID + "'.");
+    }
     std::string error;
-    if (!SUMOVehicleParameter::parseDepart(depart, "vehicle", vehID, vehicleParams.depart, vehicleParams.departProcedure, error)) {
+    if (!SUMOVehicleParameter::parseDepart(insertImmediately ? "now" : depart, "vehicle", vehID, vehicleParams.depart, vehicleParams.departProcedure, error)) {
         throw TraCIException(error);
     }
     if (vehicleParams.departProcedure == DepartDefinition::GIVEN && vehicleParams.depart < MSNet::getInstance()->getCurrentTimeStep()) {
@@ -1764,11 +1772,19 @@ Vehicle::add(const std::string& vehID,
             throw TraCIException("Vehicle '" + vehID + "' has no valid route (" + msg + "). ");
         }
         MSNet::getInstance()->getVehicleControl().addVehicle(vehicleParams.id, vehicle);
-        if (vehicleParams.departProcedure != DepartDefinition::TRIGGERED && vehicleParams.departProcedure != DepartDefinition::CONTAINER_TRIGGERED) {
-            MSNet::getInstance()->getInsertionControl().add(vehicle);
+        auto& insertion = MSNet::getInstance()->getInsertionControl();
+        if (insertImmediately) {
+            if (!insertion.tryInsertImmediately(*vehicle, vehicleParams.depart)) {
+                throw ProcessError("Could not insert vehicle '" + vehID + "' immediately.");
+            }
+        } else if (vehicleParams.departProcedure != DepartDefinition::TRIGGERED && vehicleParams.departProcedure != DepartDefinition::CONTAINER_TRIGGERED) {
+            insertion.add(vehicle);
         }
     } catch (ProcessError& e) {
         if (vehicle != nullptr) {
+            if (insertImmediately) {
+                MSNet::getInstance()->getInsertionControl().retractDescheduleDeparture(vehicle);
+            }
             MSNet::getInstance()->getVehicleControl().deleteVehicle(vehicle, true);
         }
         throw TraCIException(e.what());

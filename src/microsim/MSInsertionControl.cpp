@@ -155,6 +155,19 @@ MSInsertionControl::emitVehicles(SUMOTime time) {
 }
 
 
+bool
+MSInsertionControl::hasVehicleCapacity() const {
+    return myMaxVehicleNumber < 0 || myVehicleControl.getRunningVehicleNo() < myMaxVehicleNumber;
+}
+
+
+bool
+MSInsertionControl::tryInsertImmediately(SUMOVehicle& veh, SUMOTime time) {
+    // Ignore the scheduled-insertion cache because this request is evaluated only once.
+    return hasVehicleCapacity() && veh.getEdge()->insertVehicle(veh, time, false, true);
+}
+
+
 int
 MSInsertionControl::tryInsert(SUMOTime time, SUMOVehicle* veh,
                               MSVehicleContainer::VehicleVector& refusedEmits) {
@@ -163,7 +176,7 @@ MSInsertionControl::tryInsert(SUMOTime time, SUMOVehicle* veh,
     if (veh->isOnRoad()) {
         return 1;
     }
-    if ((myMaxVehicleNumber < 0 || (int)MSNet::getInstance()->getVehicleControl().getRunningVehicleNo() < myMaxVehicleNumber)
+    if (hasVehicleCapacity()
             && edge.insertVehicle(*veh, time, false, myEagerInsertionCheck || veh->getParameter().departProcedure == DepartDefinition::SPLIT)) {
         // Successful insertion
         return 1;
