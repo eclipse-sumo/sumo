@@ -29,3 +29,6 @@ bidi_endOffset_invalid
 
 # test link states for rail tracks with taxi permissions
 rail_taxi
+
+# join tram tracks into roads without disconnecting adjacent tram movements
+join_tram_switches
