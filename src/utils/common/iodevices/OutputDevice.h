@@ -83,6 +83,8 @@ public:
         std::string compression;
         /// @brief the time the configuration was loaded, used to replace TIME in prefix, suffix and file names
         std::chrono::time_point<std::chrono::system_clock> loadTime;
+        /// @brief whether file outputs create missing parent directories
+        bool createFolders = false;
     };
 
     /// @brief the output related option values, set by SystemFrame so that this class does not depend on the options subsystem
