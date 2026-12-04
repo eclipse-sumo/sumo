@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04T22:22:52.267333+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net2.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <person-summary-output value="summary.xml"/>
+    </output>
+
+    <time>
+        <end value="5"/>
+    </time>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<personSummary xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/person_summary_file.xsd">
+    <step time="0.00" loaded="4" inserted="1" walking="0" waitingForRide="0" riding="1" bus="0" train="0" taxi="0" car="1" bike="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
+    <step time="1.00" loaded="4" inserted="2" walking="0" waitingForRide="0" riding="2" bus="1" train="0" taxi="0" car="1" bike="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
+    <step time="2.00" loaded="4" inserted="3" walking="0" waitingForRide="0" riding="3" bus="1" train="1" taxi="0" car="1" bike="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
+    <step time="3.00" loaded="4" inserted="4" walking="0" waitingForRide="0" riding="4" bus="1" train="1" taxi="1" car="1" bike="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
+    <step time="4.00" loaded="5" inserted="5" walking="0" waitingForRide="0" riding="5" bus="1" train="1" taxi="1" car="1" bike="1" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
+</personSummary>
