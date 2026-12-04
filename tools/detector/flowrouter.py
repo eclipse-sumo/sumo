@@ -167,6 +167,8 @@ class Net:
         self._sink = self.newVertex()
         self._edgeRestriction = {}
         self._routeRestriction = {}
+        self._odRestriction = {}
+        self._odFlow = defaultdict(int)
         if options.restrictionfile:
             for f in options.restrictionfile:
                 with open(f) as fp:
@@ -174,11 +176,13 @@ class Net:
                         ls = line.split()
                         if len(ls) == 2:
                             self._edgeRestriction[ls[1]] = int(ls[0])
+                        elif len(ls) == 3:
+                            self._odRestriction[tuple(ls[1:])] = int(ls[0])
                         else:
                             self._routeRestriction[tuple(ls[1:])] = int(ls[0])
             if options.verbose:
                 print("Loaded %s edge restrictions and %s route restrictions" %
-                      (len(self._edgeRestriction), len(self._routeRestriction)))
+                      (len(self._edgeRestriction), len(self._routeRestriction) + len(self._odRestriction)))
 
     def newVertex(self):
         v = Vertex()
@@ -304,6 +308,7 @@ class Net:
         return True
 
     def initNet(self):
+        self._odFlow.clear()
         for edge in self._internalEdges:
             edge.reset()
             flowRestriction = sys.maxsize
@@ -469,6 +474,8 @@ class Net:
             edge.flow += delta
         for route in alteredRoutes:
             if route.newFrequency is not None:  # otherwise it has been handled before
+                if self._odRestriction:
+                    self.updateODFlow(route, route.newFrequency - route.frequency)
                 if route.newFrequency == 0:
                     for edge in route.edges:
                         edge.routes.remove(route)
@@ -476,6 +483,8 @@ class Net:
                     route.frequency = route.newFrequency
                 route.newFrequency = None
         for route in stubs + newRoutes:
+            if self._odRestriction:
+                self.updateODFlow(route, route.frequency)
             for edge in route.edges:
                 edge.routes.append(route)
                 del edge.newRoutes[:]
@@ -483,36 +492,44 @@ class Net:
             self.testFlowInvariants()
         return True
 
+    @staticmethod
+    def getRouteKey(edges):
+        return tuple(edge.label.rsplit("_", 1)[0] if Edge.lanebased else edge.label
+                     for edge in edges if edge.kind == "real")
+
+    def updateODFlow(self, route, delta):
+        key = self.getRouteKey(route.edges)
+        if key:
+            od = (key[0], key[-1])
+            if od in self._odRestriction:
+                self._odFlow[od] += delta
+
     def endsRestrictedRoute(self, edge):
-        if not self._routeRestriction:
+        if not self._routeRestriction and not self._odRestriction:
             return False
         currVertex = edge.source
-        routeEdgeObj = [edge]
-        route = []
+        routeEdges = [edge]
         count = currVertex.flowDelta
         if options.limit and count > options.limit:
             count = options.limit
         while currVertex != self._source:
             edge = currVertex.inPathEdge
             if edge.target == currVertex:
-                if edge.kind == "real":
-                    if Edge.lanebased:
-                        edgeID = edge.label[:edge.label.rfind("_")]
-                        route.insert(0, edgeID)
-                    else:
-                        route.insert(0, edge.label)
-                routeEdgeObj.insert(0, edge)
+                routeEdges.append(edge)
                 currVertex = edge.source
             else:
                 return False
-        for r in edge.routes:
-            if r.edges == routeEdgeObj:
-                count += r.frequency
+        routeEdges.reverse()
+        key = self.getRouteKey(routeEdges)
+        od = (key[0], key[-1])
+        if od in self._odRestriction and self._odFlow[od] + count > self._odRestriction[od]:
+            return True
+        if key not in self._routeRestriction:
+            return False
+        count += sum(route.frequency for route in edge.routes if route.edges == routeEdges)
         if DEBUG:
-            print("    checking limit for route %s count %s" % (route, count))
-        return count > self._routeRestriction.get(tuple(route),
-                                                  # check origin-destination restriction
-                                                  self._routeRestriction.get((route[0], route[-1]), count))
+            print("    checking limit for route %s count %s" % (key, count))
+        return count > self._routeRestriction[key]
 
     def getBackEdges(self, pathStart, currVertex):
         cycleStartStep = (pathStart == currVertex)
@@ -667,13 +684,19 @@ class Net:
             edge.routes = sorted(routeByEdges.values())
 
     def applyRouteRestrictions(self):
+        if not self._routeRestriction and not self._odRestriction:
+            return False
         removed = False
         deleteRoute = []
+        self._odFlow.clear()
         for edge in self._source.outEdges:
             for route in edge.routes:
-                key = tuple([e.label for e in route.edges if e.kind == "real"])
-                restriction = self._routeRestriction.get(key,
-                                                         self._routeRestriction.get((key[0], key[-1]), sys.maxsize))
+                key = self.getRouteKey(route.edges)
+                od = (key[0], key[-1])
+                restriction = self._routeRestriction.get(key, sys.maxsize)
+                if od in self._odRestriction:
+                    restriction = min(restriction, self._odRestriction[od] - self._odFlow[od])
+                    self._odFlow[od] += min(route.frequency, restriction)
                 surplus = route.frequency - restriction
                 if surplus > 0:
                     if DEBUG:
