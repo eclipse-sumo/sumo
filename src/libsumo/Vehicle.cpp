@@ -1305,7 +1305,7 @@ Vehicle::getStopParameter(const std::string& vehID, int nextStopIndex, const std
         } else if (param == toString(SUMO_ATTR_LINE)) {
             return pars.line;
         } else if (param == toString(SUMO_ATTR_SPEED)) {
-            return toString(pars.speed);
+            return pars.getSpeedString();
         } else if (param == toString(SUMO_ATTR_STARTED)) {
             return pars.started < 0 ? "-1" : time2string(pars.started);
         } else if (param == toString(SUMO_ATTR_ENDED)) {
@@ -1433,11 +1433,18 @@ Vehicle::setStopParameter(const std::string& vehID, int nextStopIndex,
             pars.line = value;
             pars.parametersSet |= STOP_LINE_SET;
         } else if (param == toString(SUMO_ATTR_SPEED)) {
-            const double speed = StringUtils::toDouble(value);
+            const bool unbounded = value == "max";
+            const double speed = unbounded ? SUMOVehicleParameter::Stop::UNBOUNDED_SPEED : StringUtils::toDouble(value);
             if (speed > 0 && pars.getTriggers().size() > 0) {
-                throw ProcessError(TLF("Triggered stop at index % cannot be changed into a waypoint by setting speed to %", nextStopIndex, speed));
+                throw ProcessError(TLF("Triggered stop at index % cannot be changed into a waypoint by setting speed to %", nextStopIndex,
+                                       unbounded ? "max" : toString(speed)));
             }
             pars.speed = speed;
+            if (unbounded) {
+                pars.parametersSet |= STOP_MAX_SPEED_SET;
+            } else {
+                pars.parametersSet &= ~STOP_MAX_SPEED_SET;
+            }
             pars.parametersSet |= STOP_SPEED_SET;
         } else if (param == toString(SUMO_ATTR_STARTED)) {
             pars.started = string2time(value);

@@ -503,7 +503,7 @@ SUMORouteHandler::parseStop(SUMOVehicleParameter::Stop& stop, const SUMOSAXAttri
         errorSuffix = " at undefined location" + errorSuffix;
     }
     // speed for counting as stopped
-    stop.speed = attrs.getOpt<double>(SUMO_ATTR_SPEED, nullptr, ok, 0);
+    stop.readSpeed(attrs, ok);
     if (stop.speed < 0) {
         errorOutput->inform(TLF("Speed cannot be negative for stop%.", errorSuffix));
         return false;

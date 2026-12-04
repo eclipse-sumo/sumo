@@ -1010,7 +1010,7 @@ GUIBaseVehicle::drawStopLabels(const GUIVisualizationSettings& s, bool noLoop, c
             if (stop.skipOnDemand) {
                 label += " onDemand (skipped)";
             } else {
-                label += " speed:" + toString(stop.getSpeed());
+                label += " speed:" + stop.pars.getSpeedString();
             }
         }
         if (stop.pars.actType != "") {
