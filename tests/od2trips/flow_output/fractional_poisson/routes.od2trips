@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-01T21:52:00.224231+00:00 by Eclipse SUMO od2trips v1.28.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<od2tripsConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/od2tripsConfiguration.xsd">
+
+    <input>
+        <taz-files value="input_taz.taz.xml"/>
+        <od-amitran-files value="input_od.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <precision value="3"/>
+        <output-file value="trips.trips.xml"/>
+        <flow-output value="routes.rou.xml"/>
+        <flow-output.poisson value="true"/>
+    </output>
+
+    <processing>
+        <no-step-log value="true"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+    <random_number>
+        <seed value="17"/>
+    </random_number>
+
+</od2tripsConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <flow id="0" begin="0.000" end="60.000" period="exp(0.012500000000000001)" type="0" fromTaz="1" toTaz="2" departLane="free" departSpeed="max"/>
+    <flow id="1" begin="60.000" end="120.000" period="exp(0.0083333333333333332)" type="0" fromTaz="1" toTaz="2" departLane="free" departSpeed="max"/>
+    <flow id="2" begin="120.000" end="120.300" period="exp(3)" type="0" fromTaz="1" toTaz="2" departLane="free" departSpeed="max"/>
+    <flow id="3" begin="120.300" end="120.301" period="exp(9.9999999999999997e-48)" type="0" fromTaz="1" toTaz="2" departLane="free" departSpeed="max"/>
+</routes>
