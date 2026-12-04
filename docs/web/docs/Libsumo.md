@@ -194,8 +194,11 @@ py.libsumo.simulationStep()
 
 ## C#
 
+Build and install SUMO with SWIG and `ENABLE_CS_BINDINGS=ON`. Include the `*.cs` files from `include/Eclipse.Sumo.Libsumo` in your .NET project. The `include_files` install component contains these sources. The `runtime` component provides the native module.
+
+Use `bin/libsumocs.dll` on Windows and `lib/libsumocs.so` on Linux with the default install directories. Make the native module available through your application’s library search path or copy it next to the managed executable.
+
 ### Example Code (Program.cs)
-Make sure you have added the swig generated C# bindings to your solution, as well as the compiled libsumocs.dll if not present in your Sumo installation folder.
 
 ```c#
 using Eclipse.Sumo.Libsumo;
