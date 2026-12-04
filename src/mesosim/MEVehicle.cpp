@@ -484,7 +484,9 @@ MEVehicle::getCurrentLinkPenaltySeconds() const {
     if (mySegment == nullptr) {
         return 0;
     } else {
-        return STEPS2TIME(mySegment->getLinkPenalty(this));
+        const SUMOTime adjustment = mySegment->getEdge().isNormal() && myQueIndex != MESegment::PARKING_QUEUE
+                                    ? myTLSPenaltyAdjustment : 0;
+        return STEPS2TIME(MAX2(SUMOTime(0), mySegment->getLinkPenalty(this) + adjustment));
     }
 }
 
@@ -615,6 +617,9 @@ MEVehicle::saveState(OutputDevice& out) {
     internals.push_back(myWasJammed);
     internals.push_back(myEventIndex);
     internals.push_back(myUnqueuedEventTime);
+    if (myTLSPenaltyAdjustment != 0) {
+        internals.push_back(myTLSPenaltyAdjustment);
+    }
     out.writeAttr(SUMO_ATTR_STATE, toString(internals));
     // save past stops
     for (SUMOVehicleParameter::Stop stop : myPastStops) {
@@ -669,6 +674,8 @@ MEVehicle::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
     bis >> myWasJammed;
     bis >> myEventIndex;
     bis >> myUnqueuedEventTime;
+    myTLSPenaltyAdjustment = 0;
+    bis >> myTLSPenaltyAdjustment;
     myDepartPos /= 1000.; // was stored as mm
 
     if (attrs.hasAttribute(SUMO_ATTR_ARRIVALPOS_RANDOMIZED)) {
