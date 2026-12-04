@@ -137,6 +137,78 @@ NIImporter_OpenStreetMap::~NIImporter_OpenStreetMap() {
     }
 }
 
+
+static std::string
+getElevatedWayGroup(const NBEdge* edge) {
+    const std::string& type = edge->getTypeID();
+    if (type == "railway.monorail") {
+        return "monorail";
+    }
+    if (StringUtils::startsWith(type, "aerialway.") && type.find('|') == std::string::npos) {
+        return "aerialway";
+    }
+    return "";
+}
+
+
+static void
+separateElevatedWays(NBNode* node, NBNodeCont& nodes) {
+    const EdgeVector& edges = node->getEdges();
+    if (edges.size() < 2 || std::none_of(edges.begin(), edges.end(), [](const NBEdge* edge) {
+        return !getElevatedWayGroup(edge).empty();
+    })) {
+        return;
+    }
+    std::map<std::string, EdgeVector> groups;
+    for (NBEdge* edge : edges) {
+        groups[getElevatedWayGroup(edge)].push_back(edge);
+    }
+    if (groups.size() == 1) {
+        return;
+    }
+
+    // Retain the OSM junction ID on the ground network or on the track that owns its signal.
+    const auto ground = groups.find("");
+    const bool taggedRailNode = node->getType() == SumoXMLNodeType::RAIL_SIGNAL || node->hasParameter("buffer_stop");
+    std::string keep;
+    if (ground == groups.end()
+            || (taggedRailNode && std::none_of(ground->second.begin(), ground->second.end(), [](const NBEdge* edge) {
+                return isRailway(edge->getPermissions());
+            }))) {
+        keep = groups.count("monorail") > 0 ? "monorail" : "aerialway";
+    }
+
+    // Restrictions were read against OSM node IDs. Keep only their same-mode links.
+    for (NBEdge* incoming : node->getIncomingEdges()) {
+        const std::string group = getElevatedWayGroup(incoming);
+        const std::vector<NBEdge::Connection> connections = incoming->getConnections();
+        for (const NBEdge::Connection& connection : connections) {
+            if (connection.toEdge != nullptr && group != getElevatedWayGroup(connection.toEdge)) {
+                incoming->removeFromConnections(connection.toEdge, connection.fromLane, connection.toLane);
+            }
+        }
+    }
+    std::vector<std::string> joinExclusions;
+    for (const auto& group : groups) {
+        if (group.first == keep) {
+            continue;
+        }
+        const std::string suffix = group.first.empty() ? "ground" : group.first;
+        const std::string id = nodes.createUnusedID(node->getID() + "." + suffix, ".");
+        if (!nodes.insert(id, node->getPosition())) {
+            throw ProcessError(TLF("Could not insert junction '%'.", id));
+        }
+        NBNode* separate = nodes.retrieve(id);
+        for (NBEdge* edge : group.second) {
+            edge->reinitNodes(edge->getFromNode() == node ? separate : edge->getFromNode(),
+                              edge->getToNode() == node ? separate : edge->getToNode());
+        }
+        joinExclusions.push_back(id);
+    }
+    nodes.addJoinExclusion(joinExclusions);
+}
+
+
 void
 NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
     if (!oc.isSet("osm-files")) {
@@ -405,6 +477,9 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
     }
     for (const auto& item : myOSMNodes) {
         const NIOSMNode* n = item.second;
+        if (n->node != nullptr) {
+            separateElevatedWays(n->node, nc);
+        }
         if (n->ptStopPosition && stopNames.count(n->name) == 0) {
             Position ptPos(n->lon, n->lat, n->ele);
             if (!NBNetBuilder::transformCoordinate(ptPos)) {
