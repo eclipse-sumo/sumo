@@ -19,6 +19,7 @@
 /****************************************************************************/
 
 #include <netedit/GNENet.h>
+#include <netedit/GNETagPropertiesDatabase.h>
 #include <netedit/GNEUndoList.h>
 #include <netedit/GNEViewParent.h>
 #include <netedit/GNEApplicationWindow.h>
@@ -678,6 +679,17 @@ GNECreateEdgeFrame::GNECreateEdgeFrame(GNEViewParent* viewParent, GNEViewNet* vi
     myLaneTypeSelector = new LaneTypeSelector(this);
     // Create laneType parameters
     myLaneTypeAttributesEditor = new GNEAttributesEditor(this, GNEAttributesEditorType::EditorType::CREATOR);
+    auto junctionTypeRow = new FXHorizontalFrame(getContentFrame(), GUIDesignAuxiliarHorizontalFrame);
+    new FXLabel(junctionTypeRow, TL("New junction type"));
+    auto appWindow = viewParent->getGNEAppWindows();
+    myJunctionTypeComboBox = new MFXComboBoxIcon(junctionTypeRow, appWindow->getStaticTooltipMenu(),
+            false, GUIDesignComboBoxVisibleItems, nullptr, 0, GUIDesignComboBoxAttribute);
+    myJunctionTypeComboBox->appendIconItem(TL("Use configured default"));
+    const auto junctionTag = appWindow->getTagPropertiesDatabase()->getTagProperty(SUMO_TAG_JUNCTION, true);
+    for (const auto& type : junctionTag->getAttributeProperties(SUMO_ATTR_TYPE)->getDiscreteValues()) {
+        myJunctionTypeComboBox->appendIconItem(type.c_str());
+    }
+    myJunctionTypeComboBox->setCurrentItem(0);
     // create edge selector legend
     myLegend = new Legend(this);
 }
@@ -702,20 +714,23 @@ GNECreateEdgeFrame::processClick(const Position& clickedPosition, const GNEViewN
         }
         // obtain junction depending of gridEnabled
         GNEJunction* junction = viewObjects.getJunctionFront();
+        const int index = myJunctionTypeComboBox->getCurrentItem();
+        const std::string junctionType = index > 0 ? myJunctionTypeComboBox->getItemText(index) : "";
         // begin undo list
         if (!myViewNet->getUndoList()->hasCommandGroup()) {
             myViewNet->getUndoList()->begin(GUIIcon::EDGE, TL("create new edge"));
         }
         // if we didn't clicked over another junction, then create a new
         if (junction == nullptr) {
-            junction = myViewNet->getNet()->createJunction(myViewNet->snapToActiveGrid(clickedPosition), myViewNet->getUndoList());
+            junction = myViewNet->getNet()->createJunction(myViewNet->snapToActiveGrid(clickedPosition), myViewNet->getUndoList(), junctionType);
         }
         // now check if we have to create a new edge
         if (myJunctionSource == nullptr) {
             // check if create edge type short
             if (myEdgeTypeSelector->useDefaultEdgeTypeShort()) {
                 // create new junction
-                auto newJunction = myViewNet->getNet()->createJunction(myViewNet->snapToActiveGrid(clickedPosition) + Position(5, 0), myViewNet->getUndoList());
+                auto newJunction = myViewNet->getNet()->createJunction(myViewNet->snapToActiveGrid(clickedPosition) + Position(5, 0),
+                                   myViewNet->getUndoList(), junctionType);
                 // create new small edge
                 GNEEdge* newEdge = myViewNet->getNet()->createEdge(junction, newJunction, nullptr, myViewNet->getUndoList());
                 // set parameters

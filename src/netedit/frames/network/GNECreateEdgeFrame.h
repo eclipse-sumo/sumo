@@ -296,6 +296,9 @@ protected:
     /// @brief internal laneType attributes
     GNEAttributesEditor* myLaneTypeAttributesEditor = nullptr;
 
+    /// @brief junction type to use for new edge endpoints
+    MFXComboBoxIcon* myJunctionTypeComboBox = nullptr;
+
     /// @brief Legend
     GNECreateEdgeFrame::Legend* myLegend = nullptr;
 
