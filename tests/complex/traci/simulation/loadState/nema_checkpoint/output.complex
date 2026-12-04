@@ -1,10 +1,10 @@
 Simulated traffic
 Checkpoint program 01
 Uninterrupted controller switches states True
-Quick reload switches states False
-Startup reload reproduces signal states False
+Quick reload switches states True
+Startup reload reproduces signal states True
 Controlled detector inputs
 Checkpoint program 01
 Uninterrupted controller switches states True
-Quick reload reproduces signal states False
-Startup reload reproduces signal states False
+Quick reload reproduces signal states True
+Startup reload reproduces signal states True
