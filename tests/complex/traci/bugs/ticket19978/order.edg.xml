@@ -1,0 +1,4 @@
+<edges>
+    <edge id="approach" from="start" to="weave" numLanes="2" speed="25"/>
+    <edge id="downstream" from="weave" to="end" numLanes="2" speed="25"/>
+</edges>

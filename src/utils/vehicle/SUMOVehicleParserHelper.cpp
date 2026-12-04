@@ -1572,6 +1572,7 @@ SUMOVehicleParserHelper::parseLCParams(SUMOVTypeParameter* into, LaneChangeModel
         lc2013Params.insert(SUMO_ATTR_LCA_ASSERTIVE);
         lc2013Params.insert(SUMO_ATTR_LCA_STRATEGIC_LOOKAHEAD);
         lc2013Params.insert(SUMO_ATTR_LCA_SPEEDGAIN_LOOKAHEAD);
+        lc2013Params.insert(SUMO_ATTR_LCA_SPEEDGAIN_DOWNSTREAM_LOOKAHEAD);
         lc2013Params.insert(SUMO_ATTR_LCA_SPEEDGAIN_REMAIN_TIME);
         lc2013Params.insert(SUMO_ATTR_LCA_SPEEDGAIN_URGENCY);
         lc2013Params.insert(SUMO_ATTR_LCA_COOPERATIVE_ROUNDABOUT);
@@ -1621,6 +1622,10 @@ SUMOVehicleParserHelper::parseLCParams(SUMOVTypeParameter* into, LaneChangeModel
                 LCMAttribute = StringUtils::toDouble(parsedLCMAttribute);
             } catch (...) {
                 WRITE_ERRORF(TL("Invalid Lane-Change-Model Attribute %. Cannot be parsed to float"), toString(it));
+                return false;
+            }
+            if (it == SUMO_ATTR_LCA_SPEEDGAIN_DOWNSTREAM_LOOKAHEAD && (!std::isfinite(LCMAttribute) || LCMAttribute < 0)) {
+                WRITE_ERRORF(TL("Invalid Lane-Change-Model Attribute %. Must be finite and equal or greater than 0"), toString(it));
                 return false;
             }
             // check attributes of type "nonNegativeFloatType" (>= 0)
