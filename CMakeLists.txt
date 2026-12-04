@@ -825,16 +825,33 @@ if (NOT PYTHON_BUILD_MISSING)
     # no isolated build here because we need to be able to do it offline (on open build service, launchpad etc.)
     # furthermore several commands in the same execute_process are not guaranteed to be executed sequentially
     install(CODE "
-        execute_process(COMMAND ${Python_EXECUTABLE} tools/build_config/version.py --pep440 build_config/pyproject/sumolib.toml pyproject.toml
+        set(isolated_package_build \"${ISOLATED_BUILD}\")
+        set(package_source_dir \"${CMAKE_SOURCE_DIR}\")
+        if (isolated_package_build)
+            string(RANDOM LENGTH 16 package_stage_id)
+            set(package_source_dir \"${CMAKE_BINARY_DIR}/python-package-\${package_stage_id}\")
+            file(COPY \"${SUMO_TOOLS_DIR}/sumolib\" \"${SUMO_TOOLS_DIR}/traci\" \"${SUMO_TOOLS_DIR}/simpla\"
+                 DESTINATION \"\${package_source_dir}/tools\" PATTERN \"__pycache__\" EXCLUDE)
+            file(COPY \"${CMAKE_SOURCE_DIR}/build_config/pyproject/README_sumolib.md\"
+                      \"${CMAKE_SOURCE_DIR}/build_config/pyproject/README_traci.md\"
+                 DESTINATION \"\${package_source_dir}/build_config/pyproject\")
+            file(COPY \"${CMAKE_SOURCE_DIR}/AUTHORS\" \"${CMAKE_SOURCE_DIR}/LICENSE\"
+                      \"${CMAKE_SOURCE_DIR}/NOTICE.md\" \"${CMAKE_SOURCE_DIR}/.gitignore\"
+                 DESTINATION \"\${package_source_dir}\")
+        endif()
+        execute_process(COMMAND ${Python_EXECUTABLE} tools/build_config/version.py --pep440 build_config/pyproject/sumolib.toml \"\${package_source_dir}/pyproject.toml\"
                         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
-        execute_process(COMMAND ${Python_EXECUTABLE} -m build --no-isolation --wheel . -o ${CMAKE_BINARY_DIR}
+        execute_process(COMMAND ${Python_EXECUTABLE} -m build --no-isolation --wheel \"\${package_source_dir}\" -o ${CMAKE_BINARY_DIR}
                         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
-        execute_process(COMMAND ${Python_EXECUTABLE} tools/build_config/version.py --pep440 build_config/pyproject/traci.toml pyproject.toml
+        execute_process(COMMAND ${Python_EXECUTABLE} tools/build_config/version.py --pep440 build_config/pyproject/traci.toml \"\${package_source_dir}/pyproject.toml\"
                         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
-        execute_process(COMMAND ${Python_EXECUTABLE} -m build --no-isolation --wheel . -o ${CMAKE_BINARY_DIR}
+        execute_process(COMMAND ${Python_EXECUTABLE} -m build --no-isolation --wheel \"\${package_source_dir}\" -o ${CMAKE_BINARY_DIR}
                         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
         execute_process(COMMAND ${Python_EXECUTABLE} -m pip install --prefix=\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX} -f ${CMAKE_BINARY_DIR} --no-index traci
                         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+        if (isolated_package_build)
+            file(REMOVE_RECURSE \"\${package_source_dir}\")
+        endif()
     " COMPONENT python_package EXCLUDE_FROM_ALL)
 endif ()
 
