@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+    <xsd:include schemaLocation="types/base.xsd"/>
+
+    <xsd:element name="teleports">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="teleport" minOccurs="0" maxOccurs="unbounded">
+                    <xsd:complexType>
+                        <xsd:attribute name="time" type="timeType" use="required"/>
+                        <xsd:attribute name="id" type="xsd:string" use="required"/>
+                        <xsd:attribute name="edge" type="xsd:string" use="required"/>
+                        <xsd:attribute name="lane" type="xsd:string"/>
+                        <xsd:attribute name="segment" type="xsd:nonNegativeInteger"/>
+                        <xsd:attribute name="reason" type="xsd:string" use="required"/>
+                        <xsd:attribute name="removed" type="boolType" use="required"/>
+                    </xsd:complexType>
+                </xsd:element>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+</xsd:schema>

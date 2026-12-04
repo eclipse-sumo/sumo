@@ -292,6 +292,8 @@ public:
     /// @brief write collision output to (xml) file
     void writeCollisions() const;
 
+    void writeTeleports();
+
     /// @brief write statistic output to (xml) file
     void writeStatistics(const SUMOTime start, const long now) const;
 
@@ -769,6 +771,10 @@ public:
     /// @brief register collision and return whether it was the first one involving these vehicles
     bool registerCollision(const SUMOTrafficObject* collider, const SUMOTrafficObject* victim, const std::string& collisionType, const MSLane* lane, double pos);
 
+    /// @brief Record the start or immediate removal of a teleported vehicle.
+    void recordTeleport(SUMOTime time, const SUMOTrafficObject& vehicle, const MSEdge& edge,
+                        const char* reason, bool removed, const MSLane* lane = nullptr, int segment = -1);
+
     const CollisionMap& getCollisions() const {
         return myCollisions;
     }
@@ -1049,6 +1055,18 @@ protected:
 
     /// @brief collisions in the current time step
     CollisionMap myCollisions;
+
+    struct Teleport {
+        SUMOTime time;
+        std::string vehicle;
+        std::string edge;
+        std::string lane;
+        int segment;
+        std::string reason;
+        bool removed;
+    };
+    std::vector<Teleport> myTeleports;
+    std::mutex myTeleportMutex;
 
 #ifdef HAVE_FOX
     /// @brief to avoid concurrent access to the state update function
