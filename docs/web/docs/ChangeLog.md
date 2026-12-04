@@ -134,6 +134,7 @@ title: ChangeLog
   - Fixed transport failures and connection recovery #18495
   - Fixed inconsistent positioning when aborting walks on a walkingarea #19335
   - Calling `person.remove` now correctly registers with outputs #9245
+  - Fixed `vehicle.getStopState` returning 0 with a warning in meso
 
 - tools
   - gtfs2pt.py: fixed crash #18446 (regression in 1.27.1)
