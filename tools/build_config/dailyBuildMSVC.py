@@ -185,14 +185,20 @@ def main(options, platform="x64"):
         except Exception as ziperr:
             status.printLog("Warning: Could not create installer for %s (%s)!" % (binaryZip, ziperr))
 
-    gameZip = os.path.join(buildDir, "sumo-game-%s%s-%s.zip" % (plat, options.suffix, installBase[5:]))
-    status.printLog("Creating sumo-game.zip.")
-    try:
-        status.log_subprocess(["cmake", "--build", ".", "--target", "game"], cwd=buildDir)
-        shutil.move(os.path.join(buildDir, "sumo-game.zip"), gameZip)
-        shutil.copy(gameZip, options.remoteDir)
-    except Exception as e:
-        status.printLog("Warning: Could not create nightly sumo-game.zip! (%s)" % e)
+    if ret == 0:
+        gameZip = os.path.join(buildDir, "sumo-game-%s%s-%s.zip" % (plat, options.suffix, installBase[5:]))
+        status.printLog("Creating sumo-game.zip.")
+        try:
+            gameArchive = os.path.join(buildDir, "sumo-game.zip")
+            if os.path.isfile(gameArchive):
+                os.remove(gameArchive)
+            result = status.log_subprocess(["cmake", "--build", ".", "--config", "Release", "--target", "game"], cwd=buildDir)
+            if result != 0:
+                raise RuntimeError("Game build exited with status %s" % result)
+            shutil.move(gameArchive, gameZip)
+            shutil.copy(gameZip, options.remoteDir)
+        except Exception as e:
+            status.printLog("Warning: Could not create nightly sumo-game.zip! (%s)" % e)
 
     if options.suffix == "extra":
         try:
