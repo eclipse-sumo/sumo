@@ -77,26 +77,24 @@ lights. The recommended ways to perform the necessary changes include:
 
 ### Example: Patching the type of a node
 
-prepare a file like this:
-
-patch.nod.xml :
+Save the following XML as `patch.nod.xml`. Replace the placeholder ID with the ID of an existing junction.
 
 ```xml
 <nodes>
     <node id="id_of_the_node_you_want_to_modify" type="right_before_left"/>
-<nodes>
+</nodes>
 ```
 
-and patch the network like this:
+To apply the patch to an existing SUMO network, run the following command.
 
-```
+```bash
 netconvert --sumo-net-file your.net.xml --node-files patch.nod.xml -o yourpatched.net.xml
 ```
 
-or perform the patch during the initial import:
+To apply the patch while importing an OpenStreetMap network, run the following command.
 
-```
-netconvert --osm-file yourOSMfile.xml --node-files patch.nod.xml ...<other options>
+```bash
+netconvert --osm-files yourOSMfile.xml --node-files patch.nod.xml -o yourpatched.net.xml
 ```
 
 ### Modifying an imported network via plain.xml
