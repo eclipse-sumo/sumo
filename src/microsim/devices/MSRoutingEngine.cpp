@@ -124,18 +124,20 @@ MSRoutingEngine::initWeightUpdate(SUMOTime lastAdaptation) {
 
 
 void
-MSRoutingEngine::initEdgeWeights(SUMOVehicleClass svc, SUMOTime lastAdaption, int index) {
+MSRoutingEngine::initEdgeWeights(SUMOVehicleClass svc, SUMOTime lastAdaptation, int index) {
     const OptionsCont& oc = OptionsCont::getOptions();
     if (myAdaptationWeight == 0 || !oc.isDefault("device.rerouting.adaptation-steps")) {
         myAdaptationSteps = oc.getInt("device.rerouting.adaptation-steps");
     }
+    // With adaptation disabled, the saved timestamp identifies when the weights were initialized.
+    const double weightTime = myAdaptationInterval == 0 && lastAdaptation >= 0 ? STEPS2TIME(lastAdaptation) : SIMTIME;
     if (myBikeSpeeds && svc == SVC_BICYCLE) {
-        _initEdgeWeights(myEdgeBikeSpeeds, myPastEdgeBikeSpeeds);
+        _initEdgeWeights(myEdgeBikeSpeeds, myPastEdgeBikeSpeeds, weightTime);
     } else {
-        _initEdgeWeights(myEdgeSpeeds, myPastEdgeSpeeds);
+        _initEdgeWeights(myEdgeSpeeds, myPastEdgeSpeeds, weightTime);
     }
-    if (lastAdaption >= 0) {
-        myLastAdaptation = lastAdaption;
+    if (lastAdaptation >= 0) {
+        myLastAdaptation = lastAdaptation;
     }
     if (index >= 0 && myAdaptationSteps > 0) {
         assert(index < myAdaptationSteps);
@@ -169,11 +171,10 @@ MSRoutingEngine::initWeightConstants(const OptionsCont& oc) {
 
 
 void
-MSRoutingEngine::_initEdgeWeights(std::vector<double>& edgeSpeeds, std::vector<std::vector<double> >& pastEdgeSpeeds) {
+MSRoutingEngine::_initEdgeWeights(std::vector<double>& edgeSpeeds, std::vector<std::vector<double> >& pastEdgeSpeeds, double weightTime) {
     if (edgeSpeeds.empty()) {
         const OptionsCont& oc = OptionsCont::getOptions();
         const bool useLoaded = oc.getBool("device.rerouting.init-with-loaded-weights");
-        const double currentSecond = SIMTIME;
         for (const MSEdge* const edge : MSNet::getInstance()->getEdgeControl().getEdges()) {
             while (edge->getNumericalID() >= (int)edgeSpeeds.size()) {
                 edgeSpeeds.push_back(0);
@@ -185,7 +186,7 @@ MSRoutingEngine::_initEdgeWeights(std::vector<double>& edgeSpeeds, std::vector<s
                 }
             }
             if (useLoaded) {
-                edgeSpeeds[edge->getNumericalID()] = edge->getLength() / MSNet::getTravelTime(edge, nullptr, currentSecond);
+                edgeSpeeds[edge->getNumericalID()] = edge->getLength() / MSNet::getTravelTime(edge, nullptr, weightTime);
             } else {
                 edgeSpeeds[edge->getNumericalID()] = edge->getMeanSpeed();
             }
