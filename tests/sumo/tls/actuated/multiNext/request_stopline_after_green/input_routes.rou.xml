@@ -1,0 +1,6 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="car" sigma="0" speedFactor="1"/>
+    <route id="north" edges="SC CN"/>
+    <vehicle id="cleared" type="car" route="north" depart="0" departPos="60" departSpeed="max"/>
+    <vehicle id="waiting" type="car" route="north" depart="23" departPos="60" departSpeed="max"/>
+</routes>

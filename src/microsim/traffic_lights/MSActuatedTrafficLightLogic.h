@@ -172,6 +172,7 @@ protected:
         MSInductLoop* loop;
         const MSLane* lane;
         SUMOTime lastGreenTime = 0;
+        bool coversStopLine = false;
         std::vector<bool> servedPhase;
         double maxGap;
         double jamThreshold;
@@ -201,6 +202,11 @@ protected:
     /// @brief return whether there is a major link from the given lane in the given phase
     bool hasMajor(const std::string& state, const LaneVector& lanes) const;
     /// @}
+
+    /// @brief Keep the end of green for detectors that cover the stop line.
+    void recordDetectorGreenEnd(SUMOTime time);
+
+    SUMOTime getDetectorLastGreen(const InductLoopInfo& loopInfo) const;
 
     /// @brief select among candidate phases based on detector states
     int decideNextPhase();
