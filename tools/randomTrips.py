@@ -26,6 +26,7 @@ import random
 import bisect
 import subprocess
 from collections import defaultdict
+from fractions import Fraction
 import math
 
 if 'SUMO_HOME' in os.environ:
@@ -909,8 +910,10 @@ def createTrips(options, trip_generator, rerunFactor=None, skipValidation=False)
     generatedTrips = []  # (label, origin, destination, intermediate)
     validatedTrips = []  # (origin, destination, intermediate)
 
-    time_delta = (parseTime(options.end) - parseTime(options.begin)) / len(options.period)
-    times = [parseTime(options.begin) + i * time_delta for i in range(len(options.period) + 1)]
+    begin = parseTime(options.begin)
+    end = parseTime(options.end)
+    time_delta = (end - begin) / len(options.period)
+    times = [begin + i * time_delta for i in range(len(options.period) + 1)]
     times = list(map(intIfPossible, times))
 
     def generate_origin_destination(trip_generator, options):
@@ -1072,6 +1075,8 @@ def createTrips(options, trip_generator, rerunFactor=None, skipValidation=False)
 
         if trip_generator:
             if options.flows == 0:
+                if options.binomial is None:
+                    phaseDuration = (Fraction(str(end)) - Fraction(str(begin))) / len(options.period)
                 for i in range(len(times)-1):
                     time = departureTime = parseTime(times[i])
                     arrivalTime = parseTime(times[i+1])
@@ -1081,12 +1086,21 @@ def createTrips(options, trip_generator, rerunFactor=None, skipValidation=False)
                     if period == 0.0:
                         continue
                     if options.binomial is None:
-                        departures = []
+                        # Count departures in the half-open phase without floating-point drift.
+                        if options.insertionRate:
+                            count = phaseDuration * Fraction(str(options.insertionRate[i])) / 3600
+                        else:
+                            count = phaseDuration / Fraction(str(options.period[i]))
+                        if rerunFactor is not None:
+                            count *= Fraction(str(rerunFactor))
+                        whole, remaining = divmod(count.numerator, count.denominator)
+                        numDepartures = whole + bool(remaining)
+
                         if options.randomDepart:
+                            departures = []
                             subsecond = math.fmod(period, 1)
-                            while time < arrivalTime:
+                            for _ in range(numDepartures):
                                 rTime = random.randrange(int(departureTime), int(arrivalTime))
-                                time += period
                                 if subsecond != 0:
                                     # allow all multiples of subsecond to appear
                                     rSubSecond = math.fmod(
@@ -1095,10 +1109,7 @@ def createTrips(options, trip_generator, rerunFactor=None, skipValidation=False)
                                 departures.append(rTime)
                             departures.sort()
                         else:
-                            # generate with constant spacing
-                            while departureTime < arrivalTime:
-                                departures.append(departureTime)
-                                departureTime += period
+                            departures = [departureTime + j * period for j in range(numDepartures)]
 
                         for time in departures:
                             try:
