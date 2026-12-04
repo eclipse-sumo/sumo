@@ -79,6 +79,11 @@ case "$ID" in
     almalinux)
         # this is only tested with quay.io/pypa/manylinux_2_28_x86_64 and will probably not work with vanilla almalinux
         retry dnf install -y epel-release
+        if [[ "$SUMO_DATA_ONLY" == "1" ]]; then
+            # Build translations and stage PROJ data. CMake requires Xerces-C at configure time.
+            retry dnf install -y gettext proj-devel xerces-c-devel
+            exit 0
+        fi
         retry dnf -y update
         retry dnf install -y ccache xerces-c-devel proj-devel bzip2-devel gl2ps-devel swig gdal-devel eigen3-devel geos-devel
         # fox dependencies
