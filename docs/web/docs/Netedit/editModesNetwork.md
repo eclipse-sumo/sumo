@@ -160,7 +160,7 @@ Internally, crossing works as edges, and therefore they appear in the *net.xml* 
 
 ## Wires
 
-Use **Wire** mode (<kbd>W</kbd>) in **Network** supermode to add traction substations and overhead wire sections. NETEDIT displays an experimental-feature warning when you first open this mode.
+Use **Wire** mode (<kbd>W</kbd>) in **Network** supermode to add traction substations and overhead wire sections. netedit displays an experimental-feature warning when you first open this mode.
 
 1. Select `tractionSubstation` in the **Wires** panel. Set its voltage and current limit, then click the map to place it.
 2. Select `overheadWire` and choose the substation in the parent selector.
