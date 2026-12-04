@@ -495,6 +495,7 @@ NBNodeCont::removeUnwishedNodes(NBDistrictCont& dc, NBEdgeCont& ec,
         }
     }
     const bool outputRemoved = oc.getBool("output.removed-nodes");
+    const bool avoidOverlap = removeGeometryNodes && oc.exists("geometry.avoid-overlap") && oc.getBool("geometry.avoid-overlap");
     std::vector<NBNode*> toRemove;
     for (const auto& i : myNodes) {
         NBNode* const current = i.second;
@@ -514,7 +515,21 @@ NBNodeCont::removeUnwishedNodes(NBDistrictCont& dc, NBEdgeCont& ec,
         if (!remove) {
             continue;
         }
-        for (const std::pair<NBEdge*, NBEdge*>& j : current->getEdgesToJoin()) {
+        const auto edgesToJoin = current->getEdgesToJoin();
+        if (avoidOverlap && !edgesToJoin.empty()) {
+            // Joining adopts the first edge's spread function for the whole geometry.
+            if (edgesToJoin.size() == 2 && std::any_of(edgesToJoin.begin(), edgesToJoin.end(), [](const auto& pair) {
+                const bool firstCentered = pair.first->getLaneSpreadFunction() == LaneSpreadFunction::CENTER;
+                const bool secondCentered = pair.second->getLaneSpreadFunction() == LaneSpreadFunction::CENTER;
+                const bool railway = isRailway(pair.first->getPermissions()) && isRailway(pair.second->getPermissions());
+                return !railway && firstCentered != secondCentered;
+            })) {
+                continue;
+            }
+            // The later overlap correction can only reach junctions that remain in the network.
+            current->avoidOverlap();
+        }
+        for (const std::pair<NBEdge*, NBEdge*>& j : edgesToJoin) {
             NBEdge* const begin = j.first;
             NBEdge* const continuation = j.second;
             begin->append(continuation);
