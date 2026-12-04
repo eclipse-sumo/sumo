@@ -1480,6 +1480,12 @@ GNETagPropertiesDatabase::fillAdditionalElements() {
         fillDetectorNextEdgesAttribute(myTagProperties[currentTag]);
 
         fillDetectPersonsAttribute(myTagProperties[currentTag]);
+
+        new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_BEGIN,
+                                   GNEAttributeProperties::Property::SUMOTIME | GNEAttributeProperties::Property::DEFAULTVALUE,
+                                   GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
+                                   TL("Start time for detector output (defaults to the simulation begin time)"),
+                                   "", "-0.001");
     }
     currentTag = SUMO_TAG_LANE_AREA_DETECTOR;
     {
