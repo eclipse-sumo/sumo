@@ -106,6 +106,7 @@ ROPerson::addTrip(std::vector<PlanItem*>& plan, const std::string& id,
         if ((modeSet & SVC_TAXI) != 0) {
             // add dummy taxi for routing (never added to output)
             pars.id = "taxi"; // id is written as 'line'
+            pars.line = "taxi";
             pars.vtypeid = DEFAULT_TAXITYPE_ID;
             trip->addVehicle(new ROVehicle(pars, new RORouteDef("!" + pars.id, 0, false, false), net->getVehicleTypeSecure(DEFAULT_TAXITYPE_ID), net));
         }
