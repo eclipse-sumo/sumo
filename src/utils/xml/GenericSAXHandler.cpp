@@ -22,6 +22,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <cassert>
 #include "GenericSAXHandler.h"
 #include <utils/common/StringUtils.h>
@@ -36,36 +37,58 @@
 // ===========================================================================
 // class definitions
 // ===========================================================================
+struct GenericSAXHandler::Vocabulary {
+    Vocabulary(const SequentialStringBijection::Entry* tags, int terminatorTag,
+               const SequentialStringBijection::Entry* attrs, int terminatorAttr) {
+        for (int i = 0; tags[i].key != terminatorTag; ++i) {
+            tagIds.emplace(tags[i].str, tags[i].key);
+        }
+        for (int i = 0; attrs[i].key != terminatorAttr; ++i) {
+            assert(attrs[i].key >= 0);
+            const auto key = static_cast<std::size_t>(attrs[i].key);
+            if (key >= xmlAttributeNames.size()) {
+                attributeNames.resize(key + 1);
+                xmlAttributeNames.resize(key + 1);
+                xmlAttributeStorage.resize(key + 1);
+            }
+            attributeNames[key] = attrs[i].str;
+            const std::string& name = attributeNames[key];
+            auto converted = std::make_unique<XMLCh[]>(name.size() + 1);
+            std::copy(name.begin(), name.end(), converted.get());
+            xmlAttributeNames[key] = converted.get();
+            xmlAttributeStorage[key] = std::move(converted);
+        }
+    }
+
+    std::map<std::string, int> tagIds;
+    std::vector<std::string> attributeNames;
+    std::vector<XMLCh*> xmlAttributeNames;
+    std::vector<std::unique_ptr<XMLCh[]>> xmlAttributeStorage;
+};
+
+
+std::shared_ptr<const GenericSAXHandler::Vocabulary>
+GenericSAXHandler::makeVocabulary(const SequentialStringBijection::Entry* tags, int terminatorTag,
+                                  const SequentialStringBijection::Entry* attrs, int terminatorAttr) {
+    return std::make_shared<const Vocabulary>(tags, terminatorTag, attrs, terminatorAttr);
+}
+
+
 GenericSAXHandler::GenericSAXHandler(
     SequentialStringBijection::Entry* tags, int terminatorTag,
     SequentialStringBijection::Entry* attrs, int terminatorAttr,
     const std::string& file, const std::string& expectedRoot)
-    : myParentHandler(nullptr), myParentIndicator(SUMO_TAG_NOTHING), myFileName(file),
-      myExpectedRoot(expectedRoot), myNextSectionStart(-1, nullptr) {
-    int i = 0;
-    while (tags[i].key != terminatorTag) {
-        myTagMap.insert(TagMap::value_type(tags[i].str, tags[i].key));
-        i++;
-    }
-    i = 0;
-    while (attrs[i].key != terminatorAttr) {
-        int key = attrs[i].key;
-        assert(key >= 0);
-        while (key >= (int)myPredefinedTags.size()) {
-            myPredefinedTags.push_back(nullptr);
-            myPredefinedTagsMML.push_back("");
-        }
-        myPredefinedTags[key] = convert(attrs[i].str);
-        myPredefinedTagsMML[key] = attrs[i].str;
-        i++;
-    }
-}
+    : GenericSAXHandler(makeVocabulary(tags, terminatorTag, attrs, terminatorAttr), file, expectedRoot) {}
+
+
+GenericSAXHandler::GenericSAXHandler(std::shared_ptr<const Vocabulary> vocabulary,
+                                    const std::string& file, const std::string& expectedRoot)
+    : myVocabulary(std::move(vocabulary)), myParentHandler(nullptr),
+      myParentIndicator(SUMO_TAG_NOTHING), myFileName(file),
+      myExpectedRoot(expectedRoot), myNextSectionStart(-1, nullptr) {}
 
 
 GenericSAXHandler::~GenericSAXHandler() {
-    for (AttrMap::iterator i1 = myPredefinedTags.begin(); i1 != myPredefinedTags.end(); i1++) {
-        delete[](*i1);
-    }
     delete myNextSectionStart.second;
 }
 
@@ -79,19 +102,6 @@ GenericSAXHandler::setFileName(const std::string& name) {
 const std::string&
 GenericSAXHandler::getFileName() const {
     return myFileName;
-}
-
-
-XMLCh*
-GenericSAXHandler::convert(const std::string& name) const {
-    int len = (int)name.length();
-    XMLCh* ret = new XMLCh[len + 1];
-    int i = 0;
-    for (; i < len; i++) {
-        ret[i] = (XMLCh) name[i];
-    }
-    ret[i] = 0;
-    return ret;
 }
 
 
@@ -110,14 +120,14 @@ GenericSAXHandler::startElement(const XMLCh* const /*uri*/,
     if (mySectionSeen && !mySectionOpen && element != mySection) {
         mySectionEnded = true;
         myNextSectionStart.first = element;
-        myNextSectionStart.second = new SUMOSAXAttributesImpl_Xerces(attrs, myPredefinedTags, myPredefinedTagsMML, name);
+        myNextSectionStart.second = new SUMOSAXAttributesImpl_Xerces(attrs, myVocabulary->xmlAttributeNames, myVocabulary->attributeNames, name);
         return;
     }
     if (element == mySection) {
         mySectionSeen = true;
         mySectionOpen = true;
     }
-    SUMOSAXAttributesImpl_Xerces na(attrs, myPredefinedTags, myPredefinedTagsMML, name);
+    SUMOSAXAttributesImpl_Xerces na(attrs, myVocabulary->xmlAttributeNames, myVocabulary->attributeNames, name);
     if (element == SUMO_TAG_INCLUDE) {
         std::string file = na.getString(SUMO_ATTR_HREF);
         if (!FileHelpers::isAbsolute(file)) {
@@ -193,11 +203,8 @@ GenericSAXHandler::characters(const XMLCh* const chars,
 
 int
 GenericSAXHandler::convertTag(const std::string& tag) const {
-    TagMap::const_iterator i = myTagMap.find(tag);
-    if (i == myTagMap.end()) {
-        return SUMO_TAG_NOTHING;
-    }
-    return (*i).second;
+    const auto found = myVocabulary->tagIds.find(tag);
+    return found == myVocabulary->tagIds.end() ? SUMO_TAG_NOTHING : found->second;
 }
 
 
