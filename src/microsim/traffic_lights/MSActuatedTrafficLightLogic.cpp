@@ -23,6 +23,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -178,6 +179,7 @@ MSActuatedTrafficLightLogic::init(NLDetectorBuilder& nb) {
     int detLaneIndex = 0;
     const double detDefaultLength = StringUtils::toDouble(getParameter("detector-length",
                                     OptionsCont::getOptions().getValueString("tls.actuated.detector-length")));
+    const bool keepTurnLane = StringUtils::toBool(getParameter("detector-keep-turn-lane", "false"));
     MSEdge* prevDetEdge = nullptr;
     for (LaneVector& lanes : myLanes) {
         for (MSLane* lane : lanes) {
@@ -217,17 +219,41 @@ MSActuatedTrafficLightLogic::init(NLDetectorBuilder& nb) {
                 // check whether the lane is long enough
                 ilpos = length - inductLoopPosition;
                 MSLane* placementLane = lane;
-                while (ilpos < 0 && placementLane->getIncomingLanes().size() == 1
-                        && placementLane->getLogicalPredecessorLane() != nullptr
-                        && placementLane->getIncomingLanes().front().viaLink->getCorrespondingEntryLink()->getTLLogic() == nullptr) {
-                    placementLane = placementLane->getLogicalPredecessorLane();
+                bool stoppedAtSplit = false;
+                while (ilpos < 0 && placementLane->getIncomingLanes().size() == 1) {
+                    MSLane* const predecessor = placementLane->getLogicalPredecessorLane();
+                    if (predecessor == nullptr) {
+                        break;
+                    }
+                    const MSLink* const entry = placementLane->getIncomingLanes().front().viaLink->getCorrespondingEntryLink();
+                    if (entry->getTLLogic() != nullptr) {
+                        break;
+                    }
+                    if (keepTurnLane) {
+                        // Compare the junction approaches even when the predecessor is an internal lane.
+                        const MSLane& approach = *entry->getLaneBefore();
+                        const MSEdge& upstream = approach.getEdge();
+                        const MSEdge& downstream = entry->getLane()->getEdge();
+                        const auto& successors = upstream.getSuccessors();
+                        const bool hasFork = std::any_of(successors.begin(), successors.end(), [&downstream](const MSEdge* edge) {
+                            return edge != &downstream && !edge->isTazConnector();
+                        });
+                        if (hasFork || approach.getLinkCont().size() > 1 || upstream.getLanes().size() < downstream.getLanes().size()) {
+                            stoppedAtSplit = true;
+                            break;
+                        }
+                    }
+                    placementLane = predecessor;
                     ilpos += placementLane->getLength();
                 }
                 if (ilpos < 0) {
                     ilpos = 0;
                 }
                 // Build the induct loop and set it into the container
-                const double detLength = getDouble("detector-length:" + lane->getID(), detDefaultLength);
+                double detLength = getDouble("detector-length:" + lane->getID(), detDefaultLength);
+                if (stoppedAtSplit && detLength > placementLane->getLength()) {
+                    detLength = placementLane->getLength();
+                }
                 std::string id = myDetectorPrefix + "D" + toString(detEdgeIndex) + "." + toString(detLaneIndex);
                 loop = static_cast<MSInductLoop*>(nb.createInductLoop(id, placementLane, ilpos, detLength, "", myVehicleTypes, "", (int)PersonMode::NONE, myShowDetectors, true));
                 MSNet::getInstance()->getDetectorControl().add(SUMO_TAG_INDUCTION_LOOP, loop, myFile, myFreq);
@@ -1544,7 +1570,7 @@ void
 MSActuatedTrafficLightLogic::setParameter(const std::string& key, const std::string& value) {
     // some pre-defined parameters can be updated at runtime
     if (key == "detector-gap" || key == "passing-time" || key == "file" || key == "freq" || key == "vTypes"
-            || key == "build-all-detectors"
+            || key == "build-all-detectors" || key == "detector-keep-turn-lane"
             || StringUtils::startsWith(key, "linkMaxDur")
             || StringUtils::startsWith(key, "linkMinDur")) {
         throw InvalidArgument(key + " cannot be changed dynamically for actuated traffic light '" + getID() + "'");
