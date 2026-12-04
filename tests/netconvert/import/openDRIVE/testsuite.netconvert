@@ -50,3 +50,6 @@ offset
 
 # import stopLine and waitingLine (ticket #16682)
 signal_priority
+
+# keep driving signals when filtering misplaced OpenDRIVE 1.4 signals
+misplaced_signals
