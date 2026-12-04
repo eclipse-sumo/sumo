@@ -21,6 +21,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <cassert>
 #include <utils/common/WrappingCommand.h>
 #include <utils/vehicle/SUMOVehicle.h>
@@ -350,7 +351,13 @@ MSParkingArea::getLotIndex(const SUMOVehicle* veh) const {
 }
 
 void
-MSParkingArea::enter(SUMOVehicle* veh, const bool /* parking */) {
+MSParkingArea::enter(SUMOVehicle* veh, const bool parking) {
+    enter(veh, parking, -1);
+}
+
+
+void
+MSParkingArea::enter(SUMOVehicle* veh, const bool /* parking */, int parkingLot) {
     removeSpaceReservation(veh);
     double beg = veh->getPositionOnLane() + veh->getVehicleType().getMinGap();
     double end = veh->getPositionOnLane() - veh->getVehicleType().getLength();
@@ -358,7 +365,17 @@ MSParkingArea::enter(SUMOVehicle* veh, const bool /* parking */) {
         myUpdateEvent = new WrappingCommand<MSParkingArea>(this, &MSParkingArea::updateOccupancy);
         MSNet::getInstance()->getEndOfTimestepEvents()->addEvent(myUpdateEvent);
     }
-    int lotIndex = getLotIndex(veh);
+    int lotIndex = parkingLot >= 0 ? parkingLot : getLotIndex(veh);
+    if (parkingLot >= 0 && (parkingLot >= (int)mySpaceOccupancies.size() || mySpaceOccupancies[parkingLot].vehicle != nullptr)) {
+        const auto freeLot = std::find_if(mySpaceOccupancies.begin(), mySpaceOccupancies.end(), [](const LotSpaceDefinition& space) {
+            return space.vehicle == nullptr;
+        });
+        if (freeLot == mySpaceOccupancies.end()) {
+            throw ProcessError(TLF("No free lot to restore vehicle '%' at parking area '%'.", veh->getID(), getID()));
+        }
+        WRITE_WARNINGF(TL("Cannot restore lot '%' for vehicle '%' at parking area '%'. Using lot '%'."), parkingLot, veh->getID(), getID(), freeLot->index);
+        lotIndex = freeLot->index;
+    }
     if (lotIndex < 0) {
         WRITE_WARNING("Unsuitable parking position for vehicle '" + veh->getID() + "' at parkingArea '" + getID() + "' time=" + time2string(SIMSTEP));
         lotIndex = myLastFreeLot;
@@ -415,6 +432,30 @@ MSParkingArea::leaveFrom(SUMOVehicle* what) {
         }
     }
     myEndPositions.erase(myEndPositions.find(what));
+    computeLastFreePos();
+}
+
+
+
+void
+MSParkingArea::clearState() {
+    MSStoppingPlace::clearState();
+    for (auto& lot : mySpaceOccupancies) {
+        lot.vehicle = nullptr;
+    }
+    myReservationTime = -1;
+    myLastReservationTime = -1;
+    myReservations = 0;
+    myLastReservations = 0;
+    myReservationMaxLength = 0;
+    myLastReservationMaxLength = 0;
+    myReservedVehicles.clear();
+    myRemoteReservedVehicles.clear();
+    myLastRemoteReservedVehicles.clear();
+    myMaxVehLength = 0;
+    myLastStepOccupancy = 0;
+    // The event queue discards the pending occupancy update during reload.
+    myUpdateEvent = nullptr;
     computeLastFreePos();
 }
 
