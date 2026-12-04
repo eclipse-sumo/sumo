@@ -890,10 +890,12 @@ TrafficLight::setProgramLogic(const std::string& tlsID, const TraCILogic& logic)
                 cycleTime += phase->duration;
             }
             if (cycleTime > 0) {
-                const SUMOTime offsetSteps = TIME2STEPS(logic.offset);
-                SUMOTime positionInCycle = (offsetSteps > 0
-                                            ? (cycleTime - (offsetSteps % cycleTime)) % cycleTime
-                                            : ((-offsetSteps) % cycleTime));
+                const SUMOTime offsetSteps = TIME2STEPS(logic.offset) % cycleTime;
+                const SUMOTime offsetInCycle = offsetSteps < 0 ? offsetSteps + cycleTime : offsetSteps;
+                SUMOTime positionInCycle = now % cycleTime - offsetInCycle;
+                if (positionInCycle < 0) {
+                    positionInCycle += cycleTime;
+                }
                 step = 0;
                 while (positionInCycle >= phases[step]->duration) {
                     positionInCycle -= phases[step]->duration;
