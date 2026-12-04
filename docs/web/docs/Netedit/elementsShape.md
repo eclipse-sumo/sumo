@@ -6,7 +6,7 @@ title: elementsShape
 
 Use **Network** supermode (<kbd>F2</kbd>) and **Polygon** mode ![](../images/icon_modeshape.png) (<kbd>P</kbd>) to add polygons and points of interest (POIs). Select a shape type in the **Shapes** panel and set its attributes before placing it. Use [Inspect mode](editModesCommon.md#inspect) to change attributes after creation.
 
-<img src="../images/GNEShapes.png" alt="Shape creation controls in NETEDIT" width="700">
+<img src="../images/GNEShapes.png" alt="Shape creation controls in netedit" width="700">
 
 ## Polygon
 
@@ -16,7 +16,7 @@ Select `poly`. Set the color and choose whether to fill the polygon. Use the clo
 2. Click the map once for each vertex. Hold <kbd>Shift</kbd> and click to remove the last vertex.
 3. Click **Stop drawing** or press <kbd>Enter</kbd> to finish. Click **Abort drawing** or press <kbd>Esc</kbd> to discard the unfinished shape.
 
-![Drawing a polygon in NETEDIT](../images/GNEdrawpolygon.gif)
+![Drawing a polygon in netedit](../images/GNEdrawpolygon.gif)
 
 Use [Move mode](editModesCommon.md#move) to adjust vertices. The polygon's context menu offers operations such as opening, closing, and simplifying the shape.
 
@@ -28,7 +28,7 @@ For a location in geographic coordinates, select `poiGeo` in a network with a ge
 
 ## POI Lane
 
-Select `poiLane` and click the target lane. NETEDIT records the lane ID and the distance from the start of the lane. You can set `posLat` for a lateral offset from the lane center.
+Select `poiLane` and click the target lane. netedit records the lane ID and the distance from the start of the lane. You can set `posLat` for a lateral offset from the lane center.
 
 To move an existing marker onto a lane, right-click it and choose **Attach to nearest lane**. For a lane-based marker, **Release from lane** keeps the marker at its current location in network coordinates.
 
