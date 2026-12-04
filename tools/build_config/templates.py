@@ -29,7 +29,8 @@ import os
 import re
 import subprocess
 import io
-from os.path import dirname, join
+from os.path import abspath, dirname, join, relpath
+from xml.etree import ElementTree
 
 # list of folders and tools
 TOOLS = [
@@ -75,7 +76,6 @@ TOOLS = [
     "net/net2poly.py",
     "net/netcheck.py",
     "net/netdiff.py",
-    # "net/netduplicate.py",                  NO CONFIG
     "net/netmatch.py",
     "net/network_statistics.py",
     # "net/odConnectionsCheck.py",            NO CONFIG
@@ -298,6 +298,44 @@ TOOLS = [
 ]
 
 
+# Internal packages and tools that cannot run in the Netedit tools dialog.
+EXCLUDED_DIRECTORIES = {
+    "build_config", "contributed", "devel", "game", "jupedsim_grpc", "lib",
+    "neteditTestFunctions", "purgatory", "simpla", "sumolib", "traci", "webWizard",
+}
+# Paths are embedded in C++ strings and launched through Netedit's shell command.
+PORTABLE_TOOL_PATH = re.compile(r"[A-Za-z0-9_./ -]+\Z")
+EXCLUDED_TOOLS = {
+    "assign/cadytsIterate.py",
+    "extractTest.py",
+    "net/netduplicate.py",  # Template generation invokes netconvert.
+    "osmBuild.py",
+    "osmWebWizard.py",
+    "xml/addSchema.py",
+}
+
+
+def discoverAdditionalTools(toolDir):
+    toolDir = abspath(toolDir)
+    candidates = []
+    excluded = EXCLUDED_TOOLS.union(TOOLS)
+    for directory, subdirs, filenames in os.walk(toolDir):
+        if directory == toolDir:
+            subdirs[:] = [name for name in subdirs if name not in EXCLUDED_DIRECTORIES]
+        for filename in filenames:
+            if not filename.endswith(".py") or filename.startswith("_"):
+                continue
+            path = join(directory, filename)
+            tool = relpath(path, toolDir).replace(os.sep, "/")
+            if tool in excluded or not PORTABLE_TOOL_PATH.match(tool) or os.path.islink(path):
+                continue
+            with open(path, "rb") as stream:
+                source = stream.read()
+            if b"ArgumentParser" in source or b"--save-template" in source:
+                candidates.append(tool)
+    return sorted(candidates)
+
+
 PATH_MAPPING = {
     "import/dxf": "import",
     "import/osm": "import",
@@ -352,26 +390,65 @@ def generateTemplate(app, appBin):
     return u'\n\nconst std::string %sTemplate = std::string(R"xml~(%s)xml~");' % (app, template)
 
 
-def _collectOutput(procs, toolPaths, failed, verbose, testFailure):
+def _normalizeDiscoveredTemplate(template):
+    root = ElementTree.fromstring(template)
+    if root.tag != "configuration":
+        return None
+    cwd = os.getcwd()
+    prefixes = (cwd + os.sep, cwd.replace(os.sep, "/") + "/")
+    changed = False
+    for option in root.iter():
+        value = option.get("value")
+        if value is not None:
+            for prefix in prefixes:
+                if value.startswith(prefix):
+                    option.set("value", value[len(prefix):])
+                    changed = True
+                    break
+    return ElementTree.tostring(root, encoding="utf-8").decode("utf-8") if changed else template
+
+
+def _collectOutput(procs, toolPaths, failed, verbose, testFailure, skipFailed):
     result = u""
     for p, toolPath in zip(procs, toolPaths):
         toolName = os.path.basename(toolPath)[:-3]
-        d = os.path.dirname(toolPath)
-        result += '\nTemplateTool("%s", "tools/%s", "%s", R"xml~(' % (toolName, toolPath, PATH_MAPPING.get(d, d))
-        stdout, stderr = p.communicate()
-        if p.returncode or stdout == '' or stdout[0] != "<":
+        try:
+            if skipFailed and hasattr(subprocess, "TimeoutExpired"):
+                stdout, stderr = p.communicate(timeout=20)
+            else:
+                stdout, stderr = p.communicate()
+        except subprocess.TimeoutExpired:
+            p.kill()
+            stdout, stderr = p.communicate()
+        valid = not p.returncode and stdout.startswith("<")
+        template = ""
+        if valid and skipFailed:
+            try:
+                template = _normalizeDiscoveredTemplate(stdout)
+                valid = template is not None
+            except ElementTree.ParseError:
+                valid = False
+        elif valid:
+            # replace all current directory values (src/netedit)
+            template = re.sub("(?<=value)(.*)(?=netedit)", "", stdout).replace('netedit', '="')
+        if not valid:
             failed.append(toolPath if testFailure else toolName)
             if verbose:
                 print("Cannot generate tool template for %s: '%s'." % (toolName, stderr), file=sys.stderr)
-        else:
-            # replace all current directory values (src/netedit)
-            stdout = re.sub("(?<=value)(.*)(?=netedit)", "", stdout)
-            result += stdout.replace('netedit', '="')
-        result += ')xml~"),\n'
+            if skipFailed:
+                continue
+        d = os.path.dirname(toolPath)
+        delimiter = "xml~"
+        suffix = 0
+        while ')%s"' % delimiter in template:
+            delimiter = "xml~%s" % suffix
+            suffix += 1
+        result += '\nTemplateTool("%s", "tools/%s", "%s", R"%s(%s)%s"),\n' % (
+            toolName, toolPath, PATH_MAPPING.get(d, d), delimiter, template, delimiter)
     return result
 
 
-def generateToolTemplates(toolDir, toolPaths, verbose, testFailure=False):
+def generateToolTemplates(toolDir, toolPaths, verbose, testFailure=False, skipFailed=False):
     """
     @brief generate tool template
     """
@@ -391,13 +468,13 @@ def generateToolTemplates(toolDir, toolPaths, verbose, testFailure=False):
                                       stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True))
         paths.append(toolPath)
         if len(procs) == 32:
-            result += _collectOutput(procs, paths, failed, verbose, testFailure)
+            result += _collectOutput(procs, paths, failed, verbose, testFailure, skipFailed)
             procs = []
             paths = []
-    result += _collectOutput(procs, paths, failed, verbose, testFailure)
+    result += _collectOutput(procs, paths, failed, verbose, testFailure, skipFailed)
     if testFailure:
         return failed
-    if failed:
+    if failed and not skipFailed:
         print("Could not generate tool templates for %s." % (", ".join(failed)), file=sys.stderr)
     return result
 
@@ -412,6 +489,8 @@ def main():
         is_debug = sys.argv[2].endswith("D") or sys.argv[2].endswith("D.exe")
         print(u"const std::vector<TemplateTool> templateTools {", file=templateHeaderFile)
         print(generateToolTemplates(toolDir, TOOLS, is_debug), file=templateHeaderFile)
+        print(generateToolTemplates(toolDir, discoverAdditionalTools(toolDir), is_debug, skipFailed=True),
+              file=templateHeaderFile)
         print(u"};\n", file=templateHeaderFile)
         print(generateTemplate("sumo", sys.argv[2]), file=templateHeaderFile)
         print(generateTemplate("netconvert", sys.argv[3]), file=templateHeaderFile)
