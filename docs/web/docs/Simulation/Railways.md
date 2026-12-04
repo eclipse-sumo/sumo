@@ -301,6 +301,9 @@ When setting parameters, `id` indicates the id of the rail-crossing junction and
 
 Edges can be configured to take part in a [linear
 referencing scheme](https://en.wikipedia.org/wiki/Linear_referencing) by setting their [`distance`-attribute](Distances.md#defining_and_using_linear_coordinates).
+
+The netconvert option **--railway.kilometrage.extend** fills missing distance values by following unique rail predecessors and successors. It uses edge lengths to extend a loaded distance in either direction and keeps the original values. If estimates for an edge disagree by more than 0.1 m, its distance stays unset.
+
 The linear coordinates of a vehicle can be included in [fcd-output](Output/FCDOutput.md#further_options) using option **--fcd-output.distance**.
 
 # Modeling Trains
