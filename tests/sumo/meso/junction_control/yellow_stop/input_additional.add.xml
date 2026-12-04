@@ -1,0 +1,9 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <tlLogic id="0" type="static" programID="yellow_stop" offset="0">
+        <phase duration="30" state="rrrrGGggrrrrGGgg"/>
+        <phase duration="6" state="rrrryyyyrrrryyyy"/>
+        <phase duration="12" state="GGggrrrrGGggrrrr"/>
+        <phase duration="2" state="yyyyrrrryyyyrrrr"/>
+    </tlLogic>
+</additional>
