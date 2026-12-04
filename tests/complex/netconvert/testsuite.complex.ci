@@ -18,3 +18,5 @@ matsim_roundtrip
 opendrive_roundtrip
 
 plain_roundtrip
+
+maximum_edge_length
