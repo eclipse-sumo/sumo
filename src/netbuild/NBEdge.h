@@ -251,6 +251,9 @@ public:
         /// @brief List of vehicle types that are allowed on this connection
         SVCPermissions permissions = SVC_UNSPECIFIED;
 
+        /// @brief Turn restriction inherited from the edge-to-edge connection.
+        SVCPermissions edgePermissions = SVC_UNSPECIFIED;
+
         /// @brief List of vehicle types that are allowed to change Left from this connections internal lane(s)
         SVCPermissions changeLeft = SVC_UNSPECIFIED;
 
@@ -906,7 +909,8 @@ public:
      * @param[in] dest The connection's destination edge
      * @return Whether the connection was valid
      */
-    bool addEdge2EdgeConnection(NBEdge* dest, bool overrideRemoval = false, SVCPermissions permission = SVC_UNSPECIFIED);
+    bool addEdge2EdgeConnection(NBEdge* dest, bool overrideRemoval = false, SVCPermissions permission = SVC_UNSPECIFIED,
+                                bool restrictLanes = false);
 
     /** @brief Adds a connection between the specified this edge's lane and an approached one
      *

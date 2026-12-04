@@ -1118,7 +1118,7 @@ NBEdge::checkGeometry(const double maxAngle, bool fixAngle, const double minRadi
 
 // ----------- Setting and getting connections
 bool
-NBEdge::addEdge2EdgeConnection(NBEdge* dest, bool overrideRemoval, SVCPermissions permissions) {
+NBEdge::addEdge2EdgeConnection(NBEdge* dest, bool overrideRemoval, SVCPermissions permissions, bool restrictLanes) {
     if (myStep == EdgeBuildingStep::INIT_REJECT_CONNECTIONS) {
         return true;
     }
@@ -1135,6 +1135,9 @@ NBEdge::addEdge2EdgeConnection(NBEdge* dest, bool overrideRemoval, SVCPermission
     } else if (find_if(myConnections.begin(), myConnections.end(), connections_toedge_finder(dest)) == myConnections.end()) {
         myConnections.push_back(Connection(-1, dest, -1));
         myConnections.back().permissions = permissions;
+        if (restrictLanes) {
+            myConnections.back().edgePermissions = permissions;
+        }
     }
     if (overrideRemoval) {
         // override earlier delete decision
@@ -1248,19 +1251,28 @@ NBEdge::setConnection(int lane, NBEdge* destEdge,
         WRITE_WARNINGF(TL("Could not set connection from '%' to '%'."), getLaneID(lane), destEdge->getLaneID(destLane));
         return false;
     }
+    SVCPermissions edgePermissions = SVC_UNSPECIFIED;
     for (std::vector<Connection>::iterator i = myConnections.begin(); i != myConnections.end();) {
-        if ((*i).toEdge == destEdge && ((*i).fromLane == -1 || (*i).toLane == -1)) {
+        if (i->toEdge != destEdge) {
+            ++i;
+            continue;
+        }
+        // A previously assigned lane connection may already carry the edge-level restriction.
+        edgePermissions &= i->edgePermissions;
+        if (i->fromLane == -1 || i->toLane == -1) {
             if (permissions == SVC_UNSPECIFIED) {
-                // @note: in case we were to add multiple connections from the
-                // same lane the second one wouldn't get the special permissions!
-                permissions = (*i).permissions;
+                permissions = i->permissions;
             }
             i = myConnections.erase(i);
         } else {
             ++i;
         }
     }
+    if (type != Lane2LaneInfoType::USER) {
+        permissions &= edgePermissions;
+    }
     myConnections.push_back(Connection(lane, destEdge, destLane));
+    myConnections.back().edgePermissions = edgePermissions;
     if (mayDefinitelyPass) {
         myConnections.back().mayDefinitelyPass = true;
     }
@@ -2732,7 +2744,14 @@ NBEdge::applyTurnSigns() {
     // build a map of target edges and lanes
     std::vector<const NBEdge*> targets;
     std::map<const NBEdge*, std::vector<int> > toLaneMap;
+    std::map<const NBEdge*, SVCPermissions> edgeRestrictions;
     for (const Connection& c : myConnections) {
+        if (c.edgePermissions != SVC_UNSPECIFIED) {
+            const auto restriction = edgeRestrictions.emplace(c.toEdge, c.edgePermissions);
+            if (!restriction.second) {
+                restriction.first->second &= c.edgePermissions;
+            }
+        }
         if (myLanes[c.fromLane].turnSigns != 0) {
             if (std::find(targets.begin(), targets.end(), c.toEdge) == targets.end()) {
                 targets.push_back(c.toEdge);
@@ -2872,13 +2891,33 @@ NBEdge::applyTurnSigns() {
         const int turnSigns = myLanes[i].turnSigns;
         // no turnSigns are given for bicycle lanes and sidewalks
         if (turnSigns != 0) {
-            // clear existing connections
+            const std::vector<LinkDirection> bus = decodeTurnSigns(turnSigns, TURN_SIGN_SHIFT_BUS);
+            const std::vector<LinkDirection> taxi = decodeTurnSigns(turnSigns, TURN_SIGN_SHIFT_TAXI);
+            const std::vector<LinkDirection> bike = decodeTurnSigns(turnSigns, TURN_SIGN_SHIFT_BICYCLE);
+            // Keep explicitly restricted turns that have no signed destination.
+            // A class-specific sign still controls the turns for that class.
             for (auto it = myConnections.begin(); it != myConnections.end();) {
-                if (it->fromLane == i) {
-                    it = myConnections.erase(it);
-                } else {
-                    it++;
+                if (it->fromLane != i) {
+                    ++it;
+                    continue;
                 }
+                if (it->edgePermissions != SVC_UNSPECIFIED
+                        && std::find(targets.begin(), targets.end(), it->toEdge) == targets.end()) {
+                    if (!bus.empty()) {
+                        it->permissions &= ~SVC_BUS;
+                    }
+                    if (!taxi.empty()) {
+                        it->permissions &= ~SVC_TAXI;
+                    }
+                    if (!bike.empty()) {
+                        it->permissions &= ~SVC_BICYCLE;
+                    }
+                    if (it->permissions != 0) {
+                        ++it;
+                        continue;
+                    }
+                }
+                it = myConnections.erase(it);
             }
             // add new connections
             int allSigns = (turnSigns
@@ -2886,9 +2925,6 @@ NBEdge::applyTurnSigns() {
                             | turnSigns >> TURN_SIGN_SHIFT_TAXI
                             | turnSigns >> TURN_SIGN_SHIFT_BICYCLE);
             std::vector<LinkDirection> all = decodeTurnSigns(turnSigns);
-            std::vector<LinkDirection> bus = decodeTurnSigns(turnSigns, TURN_SIGN_SHIFT_BUS);
-            std::vector<LinkDirection> taxi = decodeTurnSigns(turnSigns, TURN_SIGN_SHIFT_TAXI);
-            std::vector<LinkDirection> bike = decodeTurnSigns(turnSigns, TURN_SIGN_SHIFT_BICYCLE);
             //std::cout << "  allSigns=" << allSigns << " turnSigns=" << turnSigns << " bus=" << bus.size() << "\n";
             SVCPermissions fromP = getPermissions(i);
             if ((fromP & SVC_PASSENGER) != 0) {
@@ -2907,6 +2943,15 @@ NBEdge::applyTurnSigns() {
                 //std::cout << "   lane=" << i << " dir=" << toString(dir) << " perm=" << getVehicleClassNames(perm) << "\n";
                 NBEdge* to = const_cast<NBEdge*>(dirMap[dir]);
                 if (to != nullptr) {
+                    const auto restriction = edgeRestrictions.find(to);
+                    const SVCPermissions edgePermissions = restriction == edgeRestrictions.end()
+                            ? SVC_UNSPECIFIED : restriction->second;
+                    perm &= edgePermissions;
+                    const bool restricted = edgePermissions != SVC_UNSPECIFIED;
+                    const SVCPermissions usablePermissions = restricted ? getPermissions(i) & perm : fromP;
+                    if (usablePermissions == 0) {
+                        continue;
+                    }
                     if (toLaneIndex.count(to) == 0) {
                         // initialize to rightmost feasible lane
                         int toLane = toLaneMap[to][0];
@@ -2930,17 +2975,34 @@ NBEdge::applyTurnSigns() {
 #ifdef DEBUG_TURNSIGNS
                     //std::cout << "  set fromLane=" << i << " to=" << to->getID() << " toLane=" << toLaneIndex[to] << "\n";
 #endif
-                    setConnection(i, to, toLaneIndex[to], Lane2LaneInfoType::VALIDATED, true,
-                                  false, KEEPCLEAR_UNSPECIFIED, UNSPECIFIED_CONTPOS,
-                                  UNSPECIFIED_VISIBILITY_DISTANCE, UNSPECIFIED_SPEED, UNSPECIFIED_FRICTION,
-                                  myDefaultConnectionLength, PositionVector::EMPTY,
-                                  UNSPECIFIED_CONNECTION_UNCONTROLLED,
-                                  perm);
+                    if (restricted) {
+                        const int start = toLaneIndex[to];
+                        int compatibleLane = -1;
+                        for (int offset = 0; offset < to->getNumLanes(); ++offset) {
+                            const int candidate = (start + offset) % to->getNumLanes();
+                            if ((to->getPermissions(candidate) & usablePermissions) != 0) {
+                                compatibleLane = candidate;
+                                break;
+                            }
+                        }
+                        if (compatibleLane < 0) {
+                            continue;
+                        }
+                        toLaneIndex[to] = compatibleLane;
+                    }
+                    if (setConnection(i, to, toLaneIndex[to], Lane2LaneInfoType::VALIDATED, true,
+                                      false, KEEPCLEAR_UNSPECIFIED, UNSPECIFIED_CONTPOS,
+                                      UNSPECIFIED_VISIBILITY_DISTANCE, UNSPECIFIED_SPEED, UNSPECIFIED_FRICTION,
+                                      myDefaultConnectionLength, PositionVector::EMPTY,
+                                      UNSPECIFIED_CONNECTION_UNCONTROLLED,
+                                      perm) && restricted) {
+                        getConnectionRef(i, to, toLaneIndex[to]).edgePermissions = edgePermissions;
+                    }
                     if (toLaneIndex[to] < to->getNumLanes() - 1
-                            && (to->getPermissions(toLaneIndex[to] + 1) & fromP) != 0) {
+                            && (to->getPermissions(toLaneIndex[to] + 1) & usablePermissions) != 0) {
                         toLaneIndex[to]++;
                     } else if (toLaneIndex[to] < to->getNumLanes() - 2
-                               && (to->getPermissions(toLaneIndex[to] + 2) & fromP) != 0) {
+                               && (to->getPermissions(toLaneIndex[to] + 2) & usablePermissions) != 0) {
                         // skip forbidden lane
                         toLaneIndex[to] += 2;
                     }
@@ -3420,17 +3482,20 @@ NBEdge::divideOnEdges(const EdgeVector* outgoing) {
     // clean up unassigned fromLanes
     bool explicitTurnaround = false;
     SVCPermissions turnaroundPermissions = SVC_UNSPECIFIED;
+    SVCPermissions turnaroundEdgePermissions = SVC_UNSPECIFIED;
     for (std::vector<Connection>::iterator i = myConnections.begin(); i != myConnections.end();) {
         if ((*i).fromLane == -1) {
             if ((*i).toEdge == myTurnDestination && myTurnDestination != nullptr) {
                 explicitTurnaround = true;
                 turnaroundPermissions = (*i).permissions;
+                turnaroundEdgePermissions = (*i).edgePermissions;
             }
             if ((*i).permissions != SVC_UNSPECIFIED) {
                 for (Connection& c : myConnections) {
                     if (c.toLane == -1 && c.toEdge == (*i).toEdge) {
                         // carry over loaded edge2edge permissions
                         c.permissions = (*i).permissions;
+                        c.edgePermissions = (*i).edgePermissions;
                     }
                 }
             }
@@ -3442,6 +3507,7 @@ NBEdge::divideOnEdges(const EdgeVector* outgoing) {
     if (explicitTurnaround) {
         myConnections.push_back(Connection((int)myLanes.size() - 1, myTurnDestination, myTurnDestination->getNumLanes() - 1));
         myConnections.back().permissions = turnaroundPermissions;
+        myConnections.back().edgePermissions = turnaroundEdgePermissions;
     }
     sortOutgoingConnectionsByIndex();
 }
