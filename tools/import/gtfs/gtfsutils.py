@@ -178,9 +178,12 @@ def getFeedIDMaps(feeds, columns, joinedBlocks=None):
                 prefix = "feed%d." % (index + 1)
                 replacements = {}
                 for value in sorted(shared):
-                    replacement = prefix + value
+                    base = prefix + value
+                    replacement = base
+                    suffix = 1
                     while replacement in used[column]:
-                        replacement = prefix + replacement
+                        replacement = "%s.%d" % (base, suffix)
+                        suffix += 1
                     used[column].add(replacement)
                     replacements[value] = replacement
                 mapping[column] = replacements
