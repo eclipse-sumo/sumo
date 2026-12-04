@@ -14,3 +14,6 @@ taxiStop
 
 # review a simulation diagnostic against the source map
 mapReview
+
+# import traffic signs from OSM as POIs
+trafficSigns
