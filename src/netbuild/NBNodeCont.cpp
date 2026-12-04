@@ -1953,6 +1953,22 @@ NBNodeCont::joinNodeCluster(NodeSet cluster, NBDistrictCont& dc, NBEdgeCont& ec,
 #endif
     }
 
+    // Keep crossings along the outside of the cluster before changing their edge references.
+    for (const NBNode* node : cluster) {
+        for (const NBNode::Crossing* crossing : node->getCrossings()) {
+            const bool crossesRemovedEdge = std::any_of(crossing->edges.begin(), crossing->edges.end(),
+                    [&inside](NBEdge* edge) {
+                return inside.count(edge) != 0;
+            });
+            if (!crossing->edges.empty() && !crossesRemovedEdge) {
+                // Signal link indices belong to the old junction and are assigned anew.
+                newNode->addCrossing(crossing->edges, crossing->customWidth,
+                                     crossing->priority || newNode->isTLControlled(),
+                                     -1, -1, crossing->customShape, false, crossing);
+            }
+        }
+    }
+
     // remap and remove edges which are completely within the new intersection
     if (origNames) {
         newNode->setParameter("origEdgeIds", joinNamedToString(inside, ' '));

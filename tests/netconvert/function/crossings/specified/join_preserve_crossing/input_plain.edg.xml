@@ -1,0 +1,12 @@
+<edges>
+    <edge id="westIn" from="w" to="a" sidewalkWidth="2" disallow="pedestrian"/>
+    <edge id="westOut" from="a" to="w" sidewalkWidth="2" disallow="pedestrian"/>
+    <edge id="middleIn" from="b" to="a" sidewalkWidth="2" disallow="pedestrian"/>
+    <edge id="middleOut" from="a" to="b" sidewalkWidth="2" disallow="pedestrian"/>
+    <edge id="eastIn" from="e" to="b" sidewalkWidth="2" disallow="pedestrian"/>
+    <edge id="eastOut" from="b" to="e" sidewalkWidth="2" disallow="pedestrian"/>
+    <edge id="northIn" from="n" to="a" sidewalkWidth="2" disallow="pedestrian"/>
+    <edge id="northOut" from="a" to="n" sidewalkWidth="2" disallow="pedestrian"/>
+    <edge id="southIn" from="s" to="b" sidewalkWidth="2" disallow="pedestrian"/>
+    <edge id="southOut" from="b" to="s" sidewalkWidth="2" disallow="pedestrian"/>
+</edges>
