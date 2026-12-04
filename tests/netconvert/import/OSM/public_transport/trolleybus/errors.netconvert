@@ -14,4 +14,6 @@ Warning: Removing pt stop '5635232641' on non existing edge ''.
 Warning: Removing pt stop '7064021220' on non existing edge ''.
 Warning: Removing pt stop '7064021221' on non existing edge ''.
 Warning: Removed 4 pt stops because they could not be assigned to the network
+Warning: Railway stop '2275377478' has no access to the nearby pedestrian network.
+Warning: Railway stop '29382367' has no access to the nearby pedestrian network.
 Warning: 23 total messages of type: PT line in relation % with no stops ignored. Probably OSM file is incomplete.
