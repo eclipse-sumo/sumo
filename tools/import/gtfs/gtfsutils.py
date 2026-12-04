@@ -197,6 +197,25 @@ def applyFeedIDMap(frame, mapping):
             frame[column] = frame[column].map(lambda value: replacements.get(value, value))
 
 
+def getFeedIDOrigins(mappings):
+    """Record which IDs were generated, separately for each GTFS column."""
+    origins = {}
+    for mapping in mappings:
+        for column, replacements in mapping.items():
+            origins.setdefault(column, {}).update((new, old) for old, new in replacements.items())
+    return origins
+
+
+def getOutputIDMap(ids, preferredIDs):
+    """Restore an original ID when exactly one emitted object can use it."""
+    if not preferredIDs:
+        return {}
+    ids = set(ids)
+    counts = Counter(preferredIDs.get(value, value) for value in ids)
+    return {value: original for value, original in preferredIDs.items()
+            if value in ids and original not in ids and counts[original] == 1}
+
+
 @benchmark
 def import_gtfs(options, gtfsZip, filename=None):
     """
@@ -487,10 +506,12 @@ def joinBlocks(data):
     return pd.concat(blocks)
 
 
-def get_merged_data(options):
+def get_merged_data(options, idOrigins=None):
     feeds = readMergedFeeds(options)
     mappings = getFeedIDMaps([(frame,) for frame in feeds], MERGED_ID_COLUMNS,
                              getJoinedBlockIDs(feeds, options.joinBlocks))
+    if idOrigins is not None:
+        idOrigins.update(getFeedIDOrigins(mappings))
     for frame, mapping in zip(feeds, mappings):
         applyFeedIDMap(frame, mapping)
     merged = feeds[0] if len(feeds) == 1 else pd.concat(feeds, ignore_index=True)
@@ -576,7 +597,7 @@ def getAccess(net, lon, lat, radius, lane_id, max_access=10):
     return access
 
 
-def loadGTFS(options):
+def loadGTFS(options, idOrigins=None):
     if options.mergedCSV:
         # Need everything except few columns as strings. The exceptions are:
         # - `arrival_time` and `departure_time` have to be integers,
@@ -592,7 +613,7 @@ def loadGTFS(options):
         if 'block_id' not in full_data_merged.columns:
             options.joinBlocks = False
     else:
-        full_data_merged = get_merged_data(options)
+        full_data_merged = get_merged_data(options, idOrigins)
     if options.joinBlocks and not full_data_merged.empty:
         full_data_merged = joinBlocks(full_data_merged)
     if options.coupling == "remove" and not full_data_merged.empty:

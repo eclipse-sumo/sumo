@@ -315,8 +315,91 @@ def map_gtfs_osm(options, net, osm_routes, gtfs_data, shapes, shapes_dict, filte
     return map_routes, map_stops, missing_stops, missing_lines
 
 
+def _plan_osm_vehicles(options, map_routes, gtfs_data, trip_list, shapes_dict, stop_rows, trip_origins):
+    numDays = int(options.end) // 86401
+    start_time = pd.to_timedelta(time.strftime('%H:%M:%S', time.gmtime(options.begin)))
+    rows = list(trip_list.sort_values("arrival_fixed").itertuples())
+    last_rows = rows
+    if options.end % 86400 > 0:
+        end_time = pd.to_timedelta(time.strftime('%H:%M:%S', time.gmtime(options.end - 86400 * numDays)))
+        last_trips = trip_list[trip_list["arrival_fixed"] <= end_time]
+        last_rows = list(last_trips.sort_values("arrival_fixed").itertuples())
+    stop_plans = {}
+    vehicles = []
+
+    for day in range(numDays + 1):
+        seqs = {}
+        for row in last_rows if day == numDays else rows:
+            if day != 0 and trip_origins.get(row.trip_id, row.trip_id).endswith(".trimmed"):
+                continue
+            if day == 0 and row.arrival_fixed < start_time:
+                continue
+
+            main_shape = shapes_dict.get(row.shape_id)
+            if main_shape not in map_routes:
+                continue
+
+            key = row.trip_id, main_shape
+            if key not in stop_plans:
+                edges = map_routes[main_shape][1]
+                stop_list = gtfs_data.iloc[stop_rows.get(row.trip_id, [])].sort_values("stop_sequence")
+                positions = [edges.index(edge) for edge in stop_list.edge_id if edge in edges]
+                if len(positions) < options.minStops:
+                    stop_plans[key] = None
+                else:
+                    stop_plans[key] = tuple(stop_list.stop_item_id), min(positions), max(positions)
+
+            plan = stop_plans[key]
+            if plan is None:
+                continue
+
+            stop_sequence, first_edge, last_edge = plan
+            line_trip = seqs.setdefault(stop_sequence, row.trip_id)
+            vehicles.append((day, row, main_shape, line_trip, first_edge, last_edge))
+
+    return vehicles
+
+
+def _get_osm_output_ids(map_stops, vehicles, id_origins):
+    if not id_origins:
+        return {}, {}, {}, {}
+
+    stop_origins = id_origins.get("stop_id", {})
+    shape_origins = id_origins.get("shape_id", {})
+    trip_origins = id_origins.get("trip_id", {})
+    route_origins = id_origins.get("route_id", {})
+    preferred_stops = {}
+    for stop in map_stops:
+        original, index = stop.rsplit("_", 1)
+        if original in stop_origins:
+            preferred_stops[stop] = "%s_%s" % (stop_origins[original], index)
+
+    vehicle_ids = set()
+    shape_ids = set()
+    preferred_vehicles = {}
+    line_candidates = defaultdict(set)
+    for day, row, shape, line_trip, _, _ in vehicles:
+        shape_ids.add(shape)
+        vehicle = "%s.%s" % (row.trip_id, day)
+        vehicle_ids.add(vehicle)
+        if row.trip_id in trip_origins:
+            preferred_vehicles[vehicle] = "%s.%s" % (trip_origins[row.trip_id], day)
+
+        line = "%s_%s" % (row.route_id, line_trip)
+        preferred_line = "%s_%s" % (route_origins.get(row.route_id, row.route_id),
+                                    trip_origins.get(line_trip, line_trip))
+        line_candidates[line].add(preferred_line)
+
+    preferred_lines = {line: next(iter(candidates)) for line, candidates in line_candidates.items()
+                       if len(candidates) == 1}
+    return (gtfsutils.getOutputIDMap(map_stops, preferred_stops),
+            gtfsutils.getOutputIDMap(shape_ids, shape_origins),
+            gtfsutils.getOutputIDMap(vehicle_ids, preferred_vehicles),
+            gtfsutils.getOutputIDMap(line_candidates, preferred_lines))
+
+
 def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missing_lines,
-                           gtfs_data, trip_list, shapes_dict, net):
+                           gtfs_data, trip_list, shapes_dict, id_origins):
     """
     Generates stops and routes for sumo and saves the unmapped elements.
     """
@@ -325,6 +408,10 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
 
     # determine if we need to format times (depart, duration, until) to be human readable or whole seconds
     ft = humanReadableTime if "hrtime" in options and options.hrtime else int
+    stop_rows = gtfs_data.groupby('trip_id', sort=False).indices
+    vehicles = _plan_osm_vehicles(options, map_routes, gtfs_data, trip_list, shapes_dict, stop_rows,
+                                  id_origins.get("trip_id", {}))
+    stop_ids, shape_ids, vehicle_ids, line_ids = _get_osm_output_ids(map_stops, vehicles, id_origins)
 
     with sumolib.openz(options.additional_output, mode='w') as output_file:
         sumolib.xml.writeHeader(output_file, root="additional", options=options)
@@ -332,7 +419,7 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
             name, lane, start_pos, end_pos, access, v_type = value[:6]
             typ = "busStop" if v_type == "bus" else "trainStop"
             output_file.write(u'    <%s id="%s" lane="%s" startPos="%.2f" endPos="%.2f" name=%s friendlyPos="true"%s>\n' %  # noqa
-                              (typ, stop, lane, start_pos, end_pos, name, "" if access else "/"))
+                              (typ, stop_ids.get(stop, stop), lane, start_pos, end_pos, name, "" if access else "/"))
             for a in access:
                 output_file.write(a)
             if access:
@@ -344,111 +431,78 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
 
     with sumolib.openz(options.route_output, mode='w') as output_file:
         sumolib.xml.writeHeader(output_file, root="routes", options=options)
-        numDays = int(options.end) // 86401
-        start_time = pd.to_timedelta(time.strftime('%H:%M:%S', time.gmtime(options.begin)))
         shapes_written = set()
 
-        for day in range(numDays+1):
-            if day == numDays and options.end % 86400 > 0:
-                # if last day, filter trips until given end time
-                end_time = pd.to_timedelta(time.strftime('%H:%M:%S', time.gmtime(options.end-86400*numDays)))
-                trip_list = trip_list[trip_list["arrival_fixed"] <= end_time]
+        for day, row, main_shape, line_trip, first_edge, last_edge in vehicles:
+            stop_list = gtfs_data.iloc[stop_rows.get(row.trip_id, [])].sort_values("stop_sequence")
+            stops = tuple(stop_list.itertuples())
+            last_sequence = stop_list.stop_sequence.max()
+            _, edges_list, color = map_routes[main_shape]
+            pt_color = ' color="%s"' % color if color is not None else ""
+            pt_type = GTFS2OSM_MODES[row.route_type]
 
-            seqs = {}
-            for row in trip_list.sort_values("arrival_fixed").itertuples():
+            if main_shape not in shapes_written:
+                output_file.write(u'    <route id="%s" edges="%s"/>\n' %
+                                  (shape_ids.get(main_shape, main_shape), " ".join(edges_list)))
+                shapes_written.add(main_shape)
 
-                if day != 0 and row.trip_id.endswith(".trimmed"):
-                    # only add trimmed trips the first day
+            # determine departure from first valid stop
+            depart = None
+            for stop in stops:
+                if stop.stop_item_id:
+                    depart = ft(parseTime(str(stop.arrival_fixed.days + day) +
+                                ":" + str(stop.arrival_fixed).split(' ')[2]))
+                    break
+
+            vehicle = "%s.%s" % (row.trip_id, day)
+            line = "%s_%s" % (row.route_id, line_trip)
+            veh_attr = (vehicle_ids.get(vehicle, vehicle), shape_ids.get(main_shape, main_shape),
+                        line_ids.get(line, line), depart, first_edge, last_edge, pt_type, pt_color)
+            output_file.write(u'    <vehicle id="%s" route="%s" line="%s" depart="%s" departEdge="%s" arrivalEdge="%s" type="%s"%s>\n' % veh_attr)  # noqa
+            params = [("gtfs.route_name", row.route_short_name)]
+            if row.trip_headsign:
+                params.append(("gtfs.trip_headsign", row.trip_headsign))
+            if options.writeTerminals:
+                firstStop = stops[0]
+                lastStop = stops[-1]
+                firstDepart = parseTime(str(firstStop.departure_fixed.days + day) +
+                                        ":" + str(firstStop.departure_fixed).split(' ')[2])
+                lastArrival = parseTime(str(lastStop.arrival_fixed.days + day) +
+                                        ":" + str(lastStop.arrival_fixed).split(' ')[2])
+                params += [("gtfs.origin_stop", firstStop.stop_name),
+                           ("gtfs.origin_depart", ft(firstDepart)),
+                           ("gtfs.destination_stop", lastStop.stop_name),
+                           ("gtfs.destination_arrrival", ft(lastArrival))]
+            for k, v in params:
+                output_file.write(u'        <param key="%s" value=%s/>\n' % (
+                    k, sumolib.xml.quoteattr(str(v), True)))
+
+            check_seq = -1
+            for stop in stops:
+                if not stop.stop_item_id:
+                    # if stop not mapped
                     continue
+                stop_index = edges_list.index(stop.edge_id)
+                if stop_index >= check_seq:
+                    check_seq = stop_index
+                    # TODO check stop position if we are on the same edge as before
+                    stop_attr = (stop_ids.get(stop.stop_item_id, stop.stop_item_id),
+                                 ft(parseTime(str(stop.arrival_fixed.days + day) +
+                                    ":" + str(stop.arrival_fixed).split(' ')[2])),
+                                 ft(options.duration) if options.duration > 60 else options.duration,
+                                 ft(parseTime(str(stop.departure_fixed.days + day) +
+                                    ":" + str(stop.departure_fixed).split(' ')[2])),
+                                 stop.stop_sequence, last_sequence,
+                                 sumolib.xml.quoteattr(stop.stop_name, True))
+                    output_file.write(u'        <stop busStop="%s" arrival="%s" duration="%s" until="%s"/><!--stopSequence="%s/%s" %s-->\n' % stop_attr)  # noqa
+                elif stop_index < check_seq:
+                    # stop not downstream
+                    sequence_errors.append((stop.stop_item_id, sumolib.xml.quoteattr(stop.stop_name, True),
+                                            row.route_short_name,
+                                            sumolib.xml.quoteattr(str(row.trip_headsign), True), row.direction_id,
+                                            stop.trip_id))
 
-                if day == 0 and row.arrival_fixed < start_time:
-                    # avoid writing first day trips that not applied
-                    continue
-
-                main_shape = shapes_dict.get(row.shape_id)
-                if main_shape not in map_routes:
-                    # if route not mapped
-                    continue
-                pt_color = map_routes[main_shape][2]
-                if pt_color is None:
-                    pt_color = ""
-                else:
-                    pt_color = ' color="%s"' % pt_color
-                pt_type = GTFS2OSM_MODES[row.route_type]
-                edges_list = map_routes[main_shape][1]
-                stop_list = gtfs_data[gtfs_data["trip_id"] == row.trip_id].sort_values("stop_sequence")
-                stop_index = [edges_list.index(stop.edge_id)
-                              for stop in stop_list.itertuples()
-                              if stop.edge_id in edges_list]
-
-                if len(stop_index) < options.minStops:
-                    # Not enough stops mapped
-                    continue
-
-                if main_shape not in shapes_written:
-                    output_file.write(u'    <route id="%s" edges="%s"/>\n' % (main_shape, " ".join(edges_list)))
-                    shapes_written.add(main_shape)
-
-                stopSeq = tuple([stop.stop_item_id for stop in stop_list.itertuples()])
-                if stopSeq not in seqs:
-                    seqs[stopSeq] = row.trip_id
-
-                # determine departure from first valid stop
-                depart = None
-                for stop in stop_list.itertuples():
-                    if stop.stop_item_id:
-                        depart = ft(parseTime(str(stop.arrival_fixed.days + day) +
-                                    ":" + str(stop.arrival_fixed).split(' ')[2]))
-                        break
-
-                veh_attr = (row.trip_id, day,
-                            main_shape, row.route_id, seqs[stopSeq], depart,
-                            min(stop_index), max(stop_index), pt_type, pt_color)
-                output_file.write(u'    <vehicle id="%s.%s" route="%s" line="%s_%s" depart="%s" departEdge="%s" arrivalEdge="%s" type="%s"%s>\n' % veh_attr)  # noqa
-                params = [("gtfs.route_name", row.route_short_name)]
-                if row.trip_headsign:
-                    params.append(("gtfs.trip_headsign", row.trip_headsign))
-                if options.writeTerminals:
-                    firstStop = stop_list.iloc[0]
-                    lastStop = stop_list.iloc[-1]
-                    firstDepart = parseTime(str(firstStop.departure_fixed.days + day) +
-                                            ":" + str(firstStop.departure_fixed).split(' ')[2])
-                    lastArrival = parseTime(str(lastStop.arrival_fixed.days + day) +
-                                            ":" + str(lastStop.arrival_fixed).split(' ')[2])
-                    params += [("gtfs.origin_stop", firstStop.stop_name),
-                               ("gtfs.origin_depart", ft(firstDepart)),
-                               ("gtfs.destination_stop", lastStop.stop_name),
-                               ("gtfs.destination_arrrival", ft(lastArrival))]
-                for k, v in params:
-                    output_file.write(u'        <param key="%s" value=%s/>\n' % (
-                        k, sumolib.xml.quoteattr(str(v), True)))
-
-                check_seq = -1
-                for stop in stop_list.itertuples():
-                    if not stop.stop_item_id:
-                        # if stop not mapped
-                        continue
-                    stop_index = edges_list.index(stop.edge_id)
-                    if stop_index >= check_seq:
-                        check_seq = stop_index
-                        # TODO check stop position if we are on the same edge as before
-                        stop_attr = (stop.stop_item_id,
-                                     ft(parseTime(str(stop.arrival_fixed.days + day) +
-                                        ":" + str(stop.arrival_fixed).split(' ')[2])),
-                                     ft(options.duration) if options.duration > 60 else options.duration,
-                                     ft(parseTime(str(stop.departure_fixed.days + day) +
-                                        ":" + str(stop.departure_fixed).split(' ')[2])),
-                                     stop.stop_sequence, stop_list.stop_sequence.max(),
-                                     sumolib.xml.quoteattr(stop.stop_name, True))
-                        output_file.write(u'        <stop busStop="%s" arrival="%s" duration="%s" until="%s"/><!--stopSequence="%s/%s" %s-->\n' % stop_attr)  # noqa
-                    elif stop_index < check_seq:
-                        # stop not downstream
-                        sequence_errors.append((stop.stop_item_id, sumolib.xml.quoteattr(stop.stop_name, True),
-                                                row.route_short_name,
-                                                sumolib.xml.quoteattr(str(row.trip_headsign), True), row.direction_id,
-                                                stop.trip_id))
-
-                output_file.write(u'    </vehicle>\n')
+            output_file.write(u'    </vehicle>\n')
         output_file.write(u'</routes>\n')
 
     # -----------------------   Save missing data ------------------
@@ -525,4 +579,4 @@ def process(options, net):
 
     write_gtfs_osm_outputs(options, mapped_routes, mapped_stops,
                            missing_stops, missing_lines,
-                           gtfs_data, trip_list, shapes_dict, net)
+                           gtfs_data, trip_list, shapes_dict, gtfsutils.getFeedIDOrigins(mappings))

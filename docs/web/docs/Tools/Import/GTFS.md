@@ -60,7 +60,7 @@ be repaired with the **--repair** option. When this option is enabled and by the
 repair some warnings and errors occurs, these are written in a new output file
 "invalid_osm_routes.txt".
 
-Pass a comma-separated list to **--gtfs** to import several feeds for the same date. The importer evaluates service IDs within each feed and keeps IDs that are unique across the imported data. It distinguishes conflicting IDs with prefixes based on feed order, such as `feed1.` and `feed2.`. If a generated ID is already in use, the importer appends a number.
+Pass a comma-separated list to **--gtfs** to import several feeds for the same date. The importer evaluates service IDs within each feed and keeps IDs that are unique across the imported data. It distinguishes conflicting IDs with prefixes based on feed order, such as `feed1.` and `feed2.`. If a generated ID is already in use, the importer appends a number. When filtering or stop merging leaves a single object with an original ID, the simulation output can use that ID again. The optional merged CSV retains qualified IDs for reimport. Renamed stops in the direct importer record the qualified ID as `gtfs.original_id` so the stop file can still be used with **--patched-stops**.
 
 If the option **--write-terminals** is set, then each vehicle will also record `<param>` elements that describe the terminal stop names and terminal depart/arrival times. This may be useful if the GTFS data has a scope that is larger than the loaded network.
 
