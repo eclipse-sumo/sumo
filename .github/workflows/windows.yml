@@ -136,12 +136,15 @@ jobs:
 
     - name: Packaging build for test jobs
       shell: bash
-      run: 7z a -bso0 -bsp0 -mx=1 D:/windows-${{ matrix.build_type }}-build.7z . -xr'!.git' -xr'!build_msvc' -xr'!build_msvc_debug' -xr'!SUMOLibraries*' -xr'!Dependencies'
+      run: |
+        tar.exe --exclude=.git --exclude=build_msvc --exclude=build_msvc_debug \
+          --exclude='SUMOLibraries*' --exclude=Dependencies -cf - . |
+          zstd.exe -q -T0 -9 -o "D:/windows-${{ matrix.build_type }}-build.tar.zst"
 
     - name: Uploading build for test jobs
       uses: actions/upload-artifact@v7
       with:
-        path: D:/windows-${{ matrix.build_type }}-build.7z
+        path: D:/windows-${{ matrix.build_type }}-build.tar.zst
         archive: false
 
   test:
@@ -164,12 +167,12 @@ jobs:
     - name: Downloading build
       uses: actions/download-artifact@v8
       with:
-        name: windows-${{ matrix.build_type }}-build.7z
+        name: windows-${{ matrix.build_type }}-build.tar.zst
         skip-decompress: true
 
     - name: Unpacking build
       shell: bash
-      run: 7z x -bso0 -bsp0 -y windows-${{ matrix.build_type }}-build.7z
+      run: zstd.exe -q -dc "windows-${{ matrix.build_type }}-build.tar.zst" | tar.exe -xf -
 
     - name: Fetching SUMO Libraries
       # The complex shard uses the development bundle for its protobuf test.
