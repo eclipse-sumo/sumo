@@ -46,3 +46,6 @@ multiple_conflicts
 
 # deduplicate bidi conflicts between the same tripIds (#12083)
 duplicate_tripids
+
+# prefer a recorded departure before the single-track section over a planned arrival after it
+departure_before_conflict
