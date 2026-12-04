@@ -34,7 +34,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </processing>
 
     <junctions>
-        <no-turnarounds value="true"/>
         <junctions.limit-turn-speed value="-1.00"/>
     </junctions>
 
@@ -68,6 +67,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
     <edge id=":2_3" function="internal">
         <lane id=":2_3_0" index="0" allow="rail_urban" speed="0.10" length="0.10" shape="-1.97,-100.00 -1.97,-100.00"/>
+    </edge>
+    <edge id=":23_0" function="internal">
+        <lane id=":23_0_0" index="0" allow="rail_urban" speed="0.10" length="0.10" shape="156.71,-63.94 156.71,-63.94"/>
     </edge>
     <edge id=":3_0" function="internal" bidi=":3_5">
         <lane id=":3_0_0" index="0" allow="rail_urban" speed="27.78" length="13.62" shape="105.91,-96.24 102.82,-97.96 99.76,-99.13 96.55,-99.79 93.02,-100.00"/>
@@ -155,7 +157,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="20" type="dead_end" x="61.23" y="-61.12" incLanes="m_0" intLanes="" shape="62.09,-62.47 60.37,-59.77"/>
     <junction id="21" type="dead_end" x="37.98" y="-139.60" incLanes="n_0" intLanes="" shape="37.12,-138.25 38.84,-140.95"/>
     <junction id="22" type="dead_end" x="136.00" y="-140.72" incLanes="" intLanes="" shape="135.14,-139.37 136.86,-142.07"/>
-    <junction id="23" type="dead_end" x="156.71" y="-63.94" incLanes="-p_0" intLanes="" shape="157.57,-65.29 155.85,-62.59 157.57,-65.29 155.85,-62.59"/>
+    <junction id="23" type="priority" x="156.71" y="-63.94" incLanes="-p_0" intLanes=":23_0_0" shape="157.57,-65.29 155.85,-62.59 157.57,-65.29 155.85,-62.59">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
     <junction id="3" type="priority" x="100.00" y="-100.00" incLanes="p_0 c_0 -b_0" intLanes=":3_0_0 :3_1_0 :3_2_0 :3_3_0 :3_4_0 :3_5_0" shape="105.05,-94.89 106.76,-97.60 107.00,-98.40 107.00,-101.60 104.30,-101.63 102.27,-101.76 100.62,-102.09 99.05,-102.70 97.27,-103.68 94.98,-105.10 93.26,-102.41 93.02,-101.60 93.02,-98.40 95.72,-98.37 97.75,-98.24 99.40,-97.91 100.97,-97.30 102.76,-96.32">
         <request index="0" response="000100" foes="000100" cont="0"/>
         <request index="1" response="111100" foes="111100" cont="0"/>
@@ -180,6 +184,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="-c" to="d" fromLane="0" toLane="0" via=":4_3_0" dir="s" state="M"/>
     <connection from="-d" to="c" fromLane="0" toLane="0" via=":4_0_0" dir="s" state="M"/>
     <connection from="-d" to="d" fromLane="0" toLane="0" speed="0.10" via=":4_1_0" dir="t" state="M"/>
+    <connection from="-p" to="p" fromLane="0" toLane="0" speed="0.10" via=":23_0_0" dir="t" state="M"/>
     <connection from="a" to="-b" fromLane="0" toLane="0" via=":2_1_0" dir="s" state="M"/>
     <connection from="a" to="m" fromLane="0" toLane="0" via=":2_2_0" dir="L" state="M"/>
     <connection from="a" to="-a" fromLane="0" toLane="0" speed="0.10" via=":2_3_0" dir="t" state="M"/>
@@ -196,6 +201,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from=":2_1" to="-b" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":2_2" to="m" fromLane="0" toLane="0" dir="L" state="M"/>
     <connection from=":2_3" to="-a" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":23_0" to="p" fromLane="0" toLane="0" dir="t" state="M"/>
     <connection from=":3_0" to="b" fromLane="0" toLane="0" dir="R" state="M"/>
     <connection from=":3_1" to="n" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":3_2" to="b" fromLane="0" toLane="0" dir="s" state="M"/>

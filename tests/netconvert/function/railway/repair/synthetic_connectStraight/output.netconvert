@@ -43,8 +43,8 @@ Building inner edges ... done (1ms).
 Summary:
  Node type statistics:
   Unregulated junctions       : 0
-  Dead-end junctions          : 17
-  Priority junctions          : 17
+  Dead-end junctions          : 10
+  Priority junctions          : 24
   Right-before-left junctions : 0
  Network boundaries:
   Original boundary  : -141.99,-267.85,409.02,87.76

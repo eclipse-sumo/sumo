@@ -37,8 +37,8 @@ Computing traffic light logics ... done (0ms).
 Summary:
  Node type statistics:
   Unregulated junctions       : 0
-  Dead-end junctions          : 6
-  Priority junctions          : 4
+  Dead-end junctions          : 1
+  Priority junctions          : 9
   Right-before-left junctions : 0
  Network boundaries:
   Original boundary  : -90.71,-151.36,267.88,-67.71
