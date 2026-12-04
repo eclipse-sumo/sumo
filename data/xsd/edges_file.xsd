@@ -45,6 +45,7 @@
         <xsd:attribute name="speed" type="positiveFloatType" use="optional"/>
         <xsd:attribute name="friction" type="positiveFloatType" use="optional"/>
         <xsd:attribute name="shape" type="shapeType" use="optional"/>
+        <xsd:attribute name="grade" type="gradeListType" use="optional"/>
         <xsd:attribute name="spreadType" use="optional">
             <xsd:simpleType>
                 <xsd:restriction base="xsd:string">

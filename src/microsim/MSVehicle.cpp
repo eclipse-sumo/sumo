@@ -1241,7 +1241,31 @@ MSVehicle::getSlope() const {
             centerPos += centerLane->getLength();
             furtherIndex++;
         }
-        return centerLane->getShape().slopeDegreeAtOffset(centerLane->interpolateLanePosToGeometryPos(centerPos));
+        return centerLane->getSlopeAtPosition(centerPos);
+    }
+    const double front = getPositionOnLane();
+    const double length = getLength();
+    const bool reachesFurtherLanes = front < length && !myLaneChangeModel->isChangingLanes();
+    if (myLane->getEdge().hasGrade() || (reachesFurtherLanes
+            && std::any_of(myFurtherLanes.begin(), myFurtherLanes.end(), [](const MSLane* lane) {
+        return lane->getEdge().hasGrade();
+    }))) {
+        const double back = std::min(front, std::max(0., front - length));
+        auto [run, rise] = myLane->getGradeRunAndRise(back, front);
+        if (reachesFurtherLanes) {
+            double remaining = length - front;
+            for (const MSLane* lane : myFurtherLanes) {
+                const double laneLength = lane->getLength();
+                const auto [laneRun, laneRise] = lane->getGradeRunAndRise(std::max(0., laneLength - remaining), laneLength);
+                run += laneRun;
+                rise += laneRise;
+                remaining -= laneLength;
+                if (remaining <= 0) {
+                    break;
+                }
+            }
+        }
+        return run > 0 ? RAD2DEG(std::atan2(rise, run)) : myLane->getSlopeAtPosition(front);
     }
     const double posLat = myState.myPosLat; // @todo get rid of the '-'
     Position p1 = getPosition();
@@ -1258,7 +1282,7 @@ MSVehicle::getSlope() const {
             p2 = myLane->geometryPositionAtOffset(0, posLat);
         }
     }
-    return (p1 != p2 ? RAD2DEG(p2.slopeTo2D(p1)) : myLane->getShape().slopeDegreeAtOffset(myLane->interpolateLanePosToGeometryPos(getPositionOnLane())));
+    return p1 != p2 ? RAD2DEG(p2.slopeTo2D(p1)) : myLane->getSlopeAtPosition(front);
 }
 
 

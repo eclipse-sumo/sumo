@@ -1441,6 +1441,7 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::attrs[] = {
     // @}
 
     // Other
+    { "grade",                  SUMO_ATTR_GRADE },
     { "",                       SUMO_ATTR_NOTHING } //< must be the last one
 };
 
