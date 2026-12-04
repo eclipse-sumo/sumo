@@ -438,3 +438,5 @@ python tools/runSeeds.py -k test.sumocfg --seeds 7,11,13
 - option **--output-prefix** (**-p**) can be used to define a prefix for all written output files. The string "SEED" is replaced by the current seed. (default prefix is "SEED.")
 - option **--threads INT** can be used to perform application runs in parallel
 - any additional options are forwarded to the application
+
+The tool reports failed simulations on stderr and exits with status 1 after the batch finishes. Invalid arguments exit with status 2.
