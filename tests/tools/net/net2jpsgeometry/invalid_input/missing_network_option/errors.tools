@@ -1,0 +1,2 @@
+usage: net2jpsgeometry.py -n <net-file> -s <selected-objects-file> [options]
+net2jpsgeometry.py: error: --net-file is required
