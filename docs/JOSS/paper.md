@@ -98,9 +98,9 @@ The following example has been picked as a use case where the simulation induces
 
 # AI usage disclosure
 
-Over more than 25 years of development, the vast majority of the SUMO code base was written without the assistance of generative AI. More recently, AI tools have begun to assist in fixing bugs, closing issues, improving documentation and translation[^4], and developing new features; such contributions, however, remain a small fraction of the overall code base. In 2026, we started requiring the declaration of AI co-authorship and have already accepted PRs co-authored by tools such as Google Antigravity, OpenAI Codex, GitHub's Copilot SWE agent. All AI-assisted contributions, whether from the development team or the community, undergo the same human review and automated testing as any other contribution before being merged. The project's [AGENTS.md](https://github.com/eclipse-sumo/sumo/blob/main/AGENTS.md) file provides guidance for AI-generated contributions. Qwen 3.8 (27B) assisted in revising this manuscript; all statements and stylistic choices are our own, and we take full responsibility for the final content.
+Over more than 25 years of development, the vast majority of the SUMO code base was written without the assistance of generative AI. More recently, AI tools have begun to assist in fixing bugs, closing issues, improving documentation and translation[^5], and developing new features; such contributions, however, remain a small fraction of the overall code base. In 2026, we started requiring the declaration of AI co-authorship and have already accepted PRs co-authored by tools such as Google Antigravity, OpenAI Codex, GitHub's Copilot SWE agent. All AI-assisted contributions, whether from the development team or the community, undergo the same human review and automated testing as any other contribution before being merged. The project's [AGENTS.md](https://github.com/eclipse-sumo/sumo/blob/main/AGENTS.md) file provides guidance for AI-generated contributions. Qwen 3.8 (27B) assisted in revising this manuscript; all statements and stylistic choices are our own, and we take full responsibility for the final content.
 
-[^4]: See: [SUMO Translating](https://sumo.dlr.de/docs/Developer/Translating.html)
+[^5]: See: [SUMO Translating](https://sumo.dlr.de/docs/Developer/Translating.html)
 
 # Acknowledgements
 
