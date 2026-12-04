@@ -12,3 +12,6 @@ cross3ltl_savetlsprogram
 
 # don't specify source junction, thus saving all
 allJunctions_savetlsswitchstates
+
+# Switch to a Stretch program configured with two ranges.
+waut_stretch_windows
