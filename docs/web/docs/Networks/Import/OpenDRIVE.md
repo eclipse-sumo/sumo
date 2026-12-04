@@ -146,6 +146,8 @@ exported as [loadable shapes](../../Simulation/Shapes.md). If the
 option **--proj.plain-geo true** is set and the input network is geo-referenced, generated shapes
 will be written with geo-coordinate as well.
 
+For objects with outlines, netconvert uses the `cornerLocal` or `cornerRoad` coordinates to write each outline. Open outlines are drawn as strokes. For objects with interior boundaries, the outer and inner boundaries are drawn as separate strokes.
+
 # Supported Versions and Features
 
 [netconvert](../../netconvert.md) aims to support as many features as possible across OpenDRIVE versions.

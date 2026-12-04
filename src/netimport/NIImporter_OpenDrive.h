@@ -114,6 +114,9 @@ protected:
         OPENDRIVE_TAG_GEOREFERENCE,
         OPENDRIVE_TAG_OFFSET,
         OPENDRIVE_TAG_OBJECT,
+        OPENDRIVE_TAG_OUTLINE,
+        OPENDRIVE_TAG_CORNER_LOCAL,
+        OPENDRIVE_TAG_CORNER_ROAD,
         OPENDRIVE_TAG_REPEAT,
         OPENDRIVE_TAG_INCLUDE
     };
@@ -146,7 +149,17 @@ protected:
         OPENDRIVE_ATTR_X,
         OPENDRIVE_ATTR_Y,
         OPENDRIVE_ATTR_Z,
+        OPENDRIVE_ATTR_U,
+        OPENDRIVE_ATTR_V,
+        OPENDRIVE_ATTR_DZ,
+        OPENDRIVE_ATTR_ZOFFSET,
+        OPENDRIVE_ATTR_ZOFFSET_START,
+        OPENDRIVE_ATTR_ZOFFSET_END,
+        OPENDRIVE_ATTR_CLOSED,
+        OPENDRIVE_ATTR_OUTER,
         OPENDRIVE_ATTR_HDG,
+        OPENDRIVE_ATTR_PITCH,
+        OPENDRIVE_ATTR_ROLL,
         OPENDRIVE_ATTR_CURVSTART,
         OPENDRIVE_ATTR_CURVEND,
         OPENDRIVE_ATTR_CURVATURE,
@@ -485,6 +498,13 @@ protected:
         }
     };
 
+    struct OpenDriveOutline {
+        PositionVector corners;
+        bool closed = true;
+        bool outer = true;
+        bool roadCoordinates = false;
+    };
+
     /**
      * @struct Object
      * @brief A road object (e.g. parkingSpace)
@@ -503,6 +523,7 @@ protected:
         double hdg;
         double pitch;
         double roll;
+        std::vector<OpenDriveOutline> outlines;
     };
 
     /**
@@ -681,6 +702,8 @@ private:
     const NBTypeCont& myTypeContainer;
     OpenDriveEdge myCurrentEdge;
     OpenDriveController myCurrentController;
+    OpenDriveObject myCurrentObject{};
+    std::vector<OpenDriveObject> myRepeatedObjects;
 
     std::map<std::string, OpenDriveEdge*>& myEdges;
     std::vector<int> myElementStack;
