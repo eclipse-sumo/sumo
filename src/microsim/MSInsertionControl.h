@@ -27,6 +27,7 @@
 #include <map>
 #include <string>
 #include <set>
+#include <unordered_set>
 #include <utils/foxtools/MFXSynchSet.h>
 #include <microsim/MSRouterDefs.h>
 #include "MSVehicleContainer.h"
@@ -232,7 +233,7 @@ private:
     MSVehicleContainer::VehicleVector myPendingEmits;
 
     /// @brief Buffer for vehicles that may be inserted in the current step
-    std::set<SUMOVehicle*> myEmitCandidates;
+    std::unordered_set<SUMOVehicle*> myEmitCandidates;
 
     /// @brief Set of vehicles which shall not be inserted anymore
 
@@ -287,5 +288,8 @@ private:
 
     /// @brief A random number generator for probabilistic flows
     SumoRNG myFlowRNG;
+
+    /// @brief Reusable buffer for departures that must be retried
+    MSVehicleContainer::VehicleVector myRefusedEmits;
 
 };
