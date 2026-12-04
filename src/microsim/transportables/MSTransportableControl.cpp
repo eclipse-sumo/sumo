@@ -404,6 +404,22 @@ MSTransportableControl::getRidingNumber() const {
     return myRunningNumber - myWaitingUntilNumber - myWaitingForVehicleNumber - getMovingNumber();
 }
 
+
+std::map<SUMOVehicleClass, int>
+MSTransportableControl::getRidingModes() const {
+    std::map<SUMOVehicleClass, int> modes;
+    if (getRidingNumber() > 0) {
+        for (const auto& item : myTransportables) {
+            const MSStageDriving* ride = dynamic_cast<const MSStageDriving*>(item.second->getCurrentStage());
+            if (ride != nullptr && ride->getVehicle() != nullptr) {
+                ++modes[ride->getRideMode()];
+            }
+        }
+    }
+    return modes;
+}
+
+
 int
 MSTransportableControl::getDepartedNumber() const {
     return myLoadedNumber - myWaitingForDepartureNumber - myDiscardedNumber;

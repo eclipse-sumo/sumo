@@ -384,7 +384,7 @@ MSStageDriving::tripInfoOutput(OutputDevice& os, const MSTransportable* const tr
     const SUMOTime now = MSNet::getInstance()->getCurrentTimeStep();
     const SUMOTime waitingTime = getWaitingTime();
     const SUMOTime duration = myArrived - myDeparted;
-    MSDevice_Tripinfo::addRideTransportData(transportable->isPerson(), myVehicleDistance, duration, myVehicleVClass, myVehicleLine, waitingTime);
+    MSDevice_Tripinfo::addRideTransportData(transportable->isPerson(), myVehicleDistance, duration, getRideMode(), waitingTime);
     os.openTag(transportable->isPerson() ? "ride" : "transport");
     os.writeAttr("waitingTime", waitingTime != SUMOTime_MAX ? time2string(waitingTime) : "-1");
     os.writeAttr("vehicle", myVehicleID.empty() ? "NULL" : myVehicleID);
@@ -574,6 +574,21 @@ MSStageDriving::setVehicle(SUMOVehicle* v) {
             myTimeLoss = 0;
         }
     }
+}
+
+
+SUMOVehicleClass
+MSStageDriving::getRideMode() const {
+    if (myVehicleVClass == SVC_BICYCLE) {
+        return SVC_BICYCLE;
+    }
+    if (myVehicleLine.empty()) {
+        return SVC_PASSENGER;
+    }
+    if (isRailway(myVehicleVClass)) {
+        return SVC_RAIL;
+    }
+    return myVehicleVClass == SVC_TAXI ? SVC_TAXI : SVC_BUS;
 }
 
 
