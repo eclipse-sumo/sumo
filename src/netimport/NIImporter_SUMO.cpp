@@ -375,7 +375,8 @@ NIImporter_SUMO::_loadNetwork(OptionsCont& oc) {
                 }
                 if (!edges.empty()) {
                     node->addCrossing(edges, crossing.width, crossing.priority,
-                                      crossing.customTLIndex, crossing.customTLIndex2, crossing.customShape, true, &crossing);
+                                      crossing.customTLIndex, crossing.customTLIndex2, crossing.customShape,
+                                      true, &crossing, crossing.uncontrolled);
                 }
             }
         }
@@ -878,6 +879,7 @@ NIImporter_SUMO::addConnection(const SUMOSAXAttributes& attrs) {
                     } else {
                         LinkState state = SUMOXMLDefinitions::LinkStates.get(attrs.get<std::string>(SUMO_ATTR_STATE, nullptr, ok));
                         (*it).priority = state == LINKSTATE_MAJOR;
+                        (*it).uncontrolled = conn.uncontrolled;
                     }
                 }
             }

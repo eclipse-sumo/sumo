@@ -318,6 +318,7 @@ private:
         std::vector<std::string> crossingEdges;
         double width;
         bool priority;
+        bool uncontrolled = false;
         PositionVector customShape;
         int customTLIndex;
         int customTLIndex2;
