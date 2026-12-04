@@ -68,15 +68,27 @@ MSFCDExport::write(OutputDevice& of, const SUMOTime timestep, const SumoXMLTag t
     const bool shapeFilter = MSDevice_FCD::hasShapeFilter();
     std::set<const Named*> inRadius;
     if (radius > 0) {
-        // collect all vehicles in radius around equipped vehicles
-        for (MSVehicleControl::constVehIt it = vc.loadedVehBegin(); it != vc.loadedVehEnd(); ++it) {
-            const SUMOVehicle* veh = it->second;
-            if (isVisible(veh) && hasOwnOutput(veh, filter, shapeFilter)) {
-                PositionVector shape;
-                shape.push_back(veh->getPosition());
+        const auto collectNearby = [&](const auto& search) {
+            for (MSVehicleControl::constVehIt it = vc.loadedVehBegin(); it != vc.loadedVehEnd(); ++it) {
+                const SUMOVehicle* veh = it->second;
+                if (isVisible(veh) && hasOwnOutput(veh, filter, shapeFilter)) {
+                    PositionVector shape;
+                    shape.push_back(veh->getPosition());
+                    search(shape);
+                }
+            }
+        };
+        if (tag == SUMO_TAG_NOTHING) {
+            collectNearby([&](const PositionVector& shape) {
                 libsumo::Helper::collectObjectsInRange(libsumo::CMD_GET_VEHICLE_VARIABLE, shape, radius, inRadius);
                 libsumo::Helper::collectObjectsInRange(libsumo::CMD_GET_PERSON_VARIABLE, shape, radius, inRadius);
-            }
+            });
+        } else {
+            const int domain = tag == SUMO_TAG_VEHICLE
+                               ? libsumo::CMD_GET_VEHICLE_VARIABLE : libsumo::CMD_GET_PERSON_VARIABLE;
+            collectNearby([&](const PositionVector& shape) {
+                libsumo::Helper::collectObjectsInRange(domain, shape, radius, inRadius);
+            });
         }
     }
 
