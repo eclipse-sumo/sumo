@@ -1,0 +1,4 @@
+<additional>
+    <e1Detector id="point" lane="2fi_0" pos="10" file="NUL"/>
+    <e1Detector id="long" lane="2fi_0" pos="20" length="2.5" file="NUL"/>
+</additional>
