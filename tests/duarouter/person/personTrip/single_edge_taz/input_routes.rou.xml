@@ -1,0 +1,44 @@
+<routes>
+    <person id="bothZones_walk" depart="0">
+        <personTrip fromTaz="origin-zone" toTaz="dest-zone" />
+    </person>
+    <person id="bothEdges_walk" depart="1">
+        <personTrip from="A0toB0" to="C1toC2" arrivalPos="90.5" />
+    </person>
+    <person id="directRoles_walk" depart="2">
+        <personTrip fromTaz="origin-source" toTaz="dest-sink" />
+    </person>
+    <person id="reverseRoles_walk" depart="3">
+        <personTrip fromTaz="origin-sink" toTaz="dest-source" />
+    </person>
+    <person id="reverseEdges_walk" depart="4" departPos="92">
+        <personTrip from="A0toB0" to="C1toC2" arrivalPos="0" />
+    </person>
+    <person id="multipleRoles_walk" depart="5">
+        <personTrip fromTaz="origin-multi" toTaz="dest-multi" />
+    </person>
+    <person id="bothZones_car" depart="6">
+        <personTrip fromTaz="origin-zone" toTaz="dest-zone" modes="car" />
+    </person>
+    <person id="bothEdges_car" depart="7">
+        <personTrip from="A0toB0" to="C1toC2" arrivalPos="90.5" modes="car" />
+    </person>
+    <person id="directRoles_car" depart="8">
+        <personTrip fromTaz="origin-source" toTaz="dest-sink" modes="car" />
+    </person>
+    <person id="reverseRoles_car" depart="9">
+        <personTrip fromTaz="origin-sink" toTaz="dest-source" modes="car" />
+    </person>
+    <person id="multipleRoles_car" depart="10">
+        <personTrip fromTaz="origin-multi" toTaz="dest-multi" modes="car" />
+    </person>
+    <person id="zoneToEdge_walk" depart="11">
+        <personTrip fromTaz="origin-zone" to="C1toC2" arrivalPos="90.5"/>
+    </person>
+    <person id="edgeToZone_car" depart="12">
+        <personTrip from="A0toB0" toTaz="dest-zone" modes="car"/>
+    </person>
+    <person id="startAtSource_walk" depart="13" departPos="random">
+        <personTrip fromTaz="origin-zone" toTaz="dest-zone"/>
+    </person>
+</routes>
