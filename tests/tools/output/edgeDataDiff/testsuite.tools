@@ -9,3 +9,5 @@ geh
 
 # see #17716
 mismatching_intervals
+
+gzip_output

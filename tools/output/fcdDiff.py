@@ -31,7 +31,7 @@ import pandas as pd
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
-from sumolib.miscutils import parseTime, humanReadableTime  # noqa
+from sumolib.miscutils import parseTime, humanReadableTime, openz  # noqa
 from sumolib.statistics import Statistics  # noqa
 from sumolib.xml import parse_fast_nested  # noqa
 
@@ -158,7 +158,7 @@ def main(options):
     # print(dfOuter)
 
     if options.output:
-        with open(options.output, "w") as outf:
+        with openz(os.path.abspath(options.output), "w") as outf:
             outf.write('<fcd-diff>\n')
             lastTime = None
             writtenTime = None
