@@ -287,6 +287,7 @@ Unsupported variable 0x80 specified
 Subscribing to poi.VAR_ANGLE.
 Subscribing to poi.VAR_COLOR.
 Subscribing to poi.VAR_HEIGHT.
+Subscribing to poi.VAR_HIGHLIGHT.
 Subscribing to poi.ID_COUNT.
 Subscribing to poi.TRACI_ID_LIST.
 Subscribing to poi.VAR_IMAGEFILE.
@@ -453,6 +454,7 @@ Subscribing to vehicle.VAR_FOLLOWER.
 Subscribing to vehicle.VAR_FUELCONSUMPTION.
 Subscribing to vehicle.VAR_HCEMISSION.
 Subscribing to vehicle.VAR_HEIGHT.
+Subscribing to vehicle.VAR_HIGHLIGHT.
 Subscribing to vehicle.ID_COUNT.
 Subscribing to vehicle.TRACI_ID_LIST.
 Subscribing to vehicle.VAR_IMPATIENCE.
@@ -1001,6 +1003,7 @@ Unsupported variable 0x80 specified
            69: <libsumo.libsumo.TraCIResult; proxy of <Swig Object of type 'libsumo::TraCIResult *' at 0x7f3fa87c01e0> >,
            77: 2.6,
            79: '',
+           108: (),
            126: '',
            147: '',
            188: 1.0}}
@@ -1172,6 +1175,7 @@ Unsupported variable 0x80 specified
                103: 0,
                104: ('', -1.0),
                105: 0,
+               108: (),
                112: <libsumo.libsumo.TraCIResult; proxy of <Swig Object of type 'libsumo::TraCIResult *' at 0x7f3f855363a0> >,
                113: 0.0,
                114: 1.750652830884792,

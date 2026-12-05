@@ -147,6 +147,7 @@ GUIShapeContainer::removePOI(const std::string& id) {
         return false;
     }
     myVis.removeAdditionalGLObject(p);
+    removeHighlights(SUMO_TAG_POI, id, -1, false);
     return myPOIs.remove(id);
 }
 
