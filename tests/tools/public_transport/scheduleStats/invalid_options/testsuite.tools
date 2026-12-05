@@ -1,0 +1,6 @@
+missing_route_file
+missing_stop_file
+invalid_statistic_type
+invalid_group_statistic_type
+zero_histogram_width
+nonfinite_group_histogram_width
