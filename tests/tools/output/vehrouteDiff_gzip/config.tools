@@ -1,0 +1,7 @@
+[collate_file]
+routes:out.rou.xml.gz
+earliest:earliest.txt.gz
+
+[collate_script]
+routes:$SUMO_HOME/tests/unzip.py
+earliest:$SUMO_HOME/tests/unzip.py

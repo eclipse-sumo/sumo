@@ -1,0 +1,4 @@
+"$SUMO_HOME/tests/tools/output/vehrouteDiff/routes.rou.xml"
+"$SUMO_HOME/tests/tools/output/vehrouteDiff/routes2.rou.xml"
+out.rou.xml.gz --earliest earliest.txt.gz
+tools/output/vehrouteDiff.py
