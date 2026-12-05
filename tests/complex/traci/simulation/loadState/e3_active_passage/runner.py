@@ -17,6 +17,7 @@
 # @date    2026-12-04
 
 import os
+from pathlib import Path
 import sys
 import xml.etree.ElementTree as ET
 
@@ -46,7 +47,8 @@ def completions(label, filename, intervalIndex):
               interval.get("meanOverlapTravelTime"), interval.get("meanSpeed"))
 
 
-net = os.path.join(os.environ["SUMO_HOME"], "tests", "complex", "state", "net.net.xml")
+# The test network belongs to the checkout, including when SUMO runs from a wheel.
+net = str(Path(__file__).resolve().parents[4] / "state" / "net.net.xml")
 cmd = [sumolib.checkBinary("sumo"), "-n", net, "-r", "input_routes.rou.xml", "-a", "input_additional.add.xml",
        "--no-step-log", "--save-state.precision", "9"] + sys.argv[1:]
 traci.start(cmd + ["--output-prefix", "quick-"])
