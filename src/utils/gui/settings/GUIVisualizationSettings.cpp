@@ -952,6 +952,16 @@ GUIVisualizationSettings::copy(const GUIVisualizationSettings& s) {
 }
 
 
+static GUIColorScheme
+edgeLengthColorScheme() {
+    GUIColorScheme scheme("by edge length", TL("by edge length"), RGBColor::RED);
+    scheme.addColor(RGBColor::YELLOW, 100.);
+    scheme.addColor(RGBColor::GREEN, 500.);
+    scheme.addColor(RGBColor::BLUE, 1000.);
+    return scheme;
+}
+
+
 void
 GUIVisualizationSettings::initSumoGuiDefaults() {
     /// add lane coloring schemes
@@ -1200,6 +1210,7 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
     scheme = GUIColorScheme(SCHEME_NAME_EDGEDATA_LIVE, TL(SCHEME_NAME_EDGEDATA_LIVE.c_str()), COL_MISSING_DATA, TL("missing data"), false, MISSING_DATA, COL_SCHEME_DYNAMIC);
     scheme.setAllowsNegativeValues(true);
     laneColorer.addScheme(scheme);
+    laneColorer.addScheme(edgeLengthColorScheme());
 
     /// add vehicle coloring schemes
     vehicleColorer.addScheme(GUIColorScheme("given vehicle/type/route color", TL("given vehicle/type/route color"), RGBColor::YELLOW, "", true));
@@ -1697,6 +1708,7 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
     scheme = GUIColorScheme(SCHEME_NAME_EDGEDATA_NUMERICAL, TL(SCHEME_NAME_EDGEDATA_NUMERICAL.c_str()), COL_MISSING_DATA, TL("missing data"), false, MISSING_DATA);
     scheme.setAllowsNegativeValues(true);
     edgeColorer.addScheme(scheme);
+    edgeColorer.addScheme(edgeLengthColorScheme());
 
     /// add edge scaling schemes
     {
@@ -1935,6 +1947,7 @@ GUIVisualizationSettings::initNeteditDefaults() {
     scheme = GUIColorScheme(SCHEME_NAME_EDGEDATA_NUMERICAL, TL(SCHEME_NAME_EDGEDATA_NUMERICAL.c_str()), COL_MISSING_DATA, TL("missing data"), false, MISSING_DATA);
     scheme.setAllowsNegativeValues(true);
     laneColorer.addScheme(scheme);
+    laneColorer.addScheme(edgeLengthColorScheme());
 
     /// add junction coloring schemes
     scheme = GUIColorScheme("uniform", TL("uniform"), RGBColor(102, 0, 0), "", true);

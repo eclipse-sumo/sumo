@@ -1497,6 +1497,8 @@ GUILane::getColorValue(const GUIVisualizationSettings& s, int activeScheme) cons
             // by live edge data value
             return GUINet::getGUIInstance()->getMeanData(this, s.edgeDataID, s.edgeData);
         }
+        case 40:
+            return myEdge->getLength();
     }
     return 0;
 }
