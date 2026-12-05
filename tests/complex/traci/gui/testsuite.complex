@@ -9,3 +9,6 @@ polygon_dynamics_remove
 
 # Test for many screenshots
 b50
+
+# Color short and long roads in microscopic and mesoscopic views
+edge_length_color
