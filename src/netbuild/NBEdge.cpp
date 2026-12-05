@@ -5069,6 +5069,7 @@ NBEdge::getStraightPredecessor(SVCPermissions permissions) const {
 NBEdge*
 NBEdge::guessOpposite(bool reguess) {
     NBEdge* opposite = nullptr;
+    std::pair<bool, bool> bestPermissionMatch{false, false};
     if (getNumLanes() > 0) {
         NBEdge::Lane& lastLane = myLanes.back();
         const double lastWidth = getLaneWidth(getNumLanes() - 1);
@@ -5077,6 +5078,12 @@ NBEdge::guessOpposite(bool reguess) {
                 if (cand->getToNode() == getFromNode() && !cand->getLanes().empty()) {
                     const NBEdge::Lane& candLastLane = cand->getLanes().back();
                     if (candLastLane.oppositeID == "" || candLastLane.oppositeID == getLaneID(getNumLanes() - 1)) {
+                        // Prefer matching permissions, then lanes that admit a common vehicle class.
+                        const auto permissionMatch = std::make_pair(lastLane.permissions == candLastLane.permissions,
+                                                     (lastLane.permissions & candLastLane.permissions) != 0);
+                        if (permissionMatch < bestPermissionMatch) {
+                            continue;
+                        }
                         const double lastWidthCand = cand->getLaneWidth(cand->getNumLanes() - 1);
                         // in sharp corners, the difference may be higher
                         // factor (sqrt(2) for 90 degree corners
@@ -5085,6 +5092,7 @@ NBEdge::guessOpposite(bool reguess) {
                         //std::cout << " distance=" << distance << " threshold=" << threshold << " distances=" << toString(lastLane.shape.distances(cand->getLanes().back().shape)) << "\n";
                         if (distance < threshold) {
                             opposite = cand;
+                            bestPermissionMatch = permissionMatch;
                         }
                     }
                 }
