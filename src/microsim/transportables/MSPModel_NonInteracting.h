@@ -112,6 +112,7 @@ private:
         /// @brief return the offset from the start of the current edge measured in its natural direction
         double getEdgePos(SUMOTime now) const;
         int getDirection() const;
+        double getPathDistance(SUMOTime now, bool completed) const override;
         virtual Position getPosition(const MSStageMoving& stage, SUMOTime now) const;
         virtual double getAngle(const MSStageMoving& stage, SUMOTime now) const;
         SUMOTime getWaitingTime() const {
@@ -123,6 +124,10 @@ private:
 
         /// @brief compute walking time on edge and update state members
         virtual SUMOTime computeDuration(const MSEdge* prev, const MSStageMoving& stage, SUMOTime currentTime);
+
+        /// @brief Reconstruct positions without changing the saved duration
+        void restorePositions(const MSStageMoving& stage);
+
         MoveToNextEdge* getCommand() const {
             return myCommand;
         }
