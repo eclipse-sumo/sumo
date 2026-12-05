@@ -1,0 +1,9 @@
+<configuration>
+    <vTypeMap original="car" leader="t_leader" follower="t_follower" catchup="t_catchup" catchupFollower="t_catchupFollower"/>
+    <vehicleSelectors value="car"/>
+    <verbosity value="0"/>
+    <maxVehicles value="2"/>
+    <catchupDist value="100"/>
+    <speedFactor leader="1" follower="1.2" catchup="1.2"/>
+    <useHeadway value="false"/>
+</configuration>
