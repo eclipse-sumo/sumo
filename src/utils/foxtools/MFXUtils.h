@@ -19,6 +19,7 @@
 /****************************************************************************/
 #pragma once
 #include <config.h>
+#include <vector>
 
 #include "fxheader.h"
 
@@ -36,6 +37,10 @@ class RGBColor;
  */
 class MFXUtils {
 public:
+    /// @brief Whether a validated command line contains only window-size/position options
+    static bool onlyWindowGeometryOptions(int argc, const char* const argv[]);
+
+
     /** @brief Deletes all children of the given window
      *
      * @param[in] w The window to delete all of his children

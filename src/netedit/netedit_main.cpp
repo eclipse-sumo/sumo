@@ -21,6 +21,7 @@
 
 #include <signal.h>
 #include <utils/sysframe/SystemFrame.h>
+#include <utils/foxtools/MFXUtils.h>
 #include <utils/foxtools/MsgHandlerSynchronized.h>
 #include <utils/gui/settings/GUICompleteSchemeStorage.h>
 #include <utils/options/OptionsIO.h>
@@ -104,7 +105,7 @@ main(int argc, char** argv) {
                         // Create app
                         application.create();
                         // Load configuration given on command line
-                        if (argc > 1) {
+                        if (!MFXUtils::onlyWindowGeometryOptions(argc, argv)) {
                             // Set default options
                             OptionsIO::setArgs(argc, argv);
                             // load options
