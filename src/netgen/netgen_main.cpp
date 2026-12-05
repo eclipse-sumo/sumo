@@ -263,6 +263,7 @@ main(int argc, char** argv) {
         // transfer to the netbuilding structures
         net->toNB();
         delete net;
+        nb.getEdgeCont().applyTypeParameters();
         // report generated structures
         WRITE_MESSAGE(TL(" Generation done;"));
         WRITE_MESSAGEF(TL("   % nodes generated."), toString<int>(nb.getNodeCont().size()));

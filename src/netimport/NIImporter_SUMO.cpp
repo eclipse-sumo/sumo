@@ -511,17 +511,19 @@ NIImporter_SUMO::myStartElement(int element,
         case SUMO_TAG_ROUNDABOUT:
             addRoundabout(attrs);
             break;
-        case SUMO_TAG_PARAM:
-            if (myLastParameterised.size() != 0) {
+        case SUMO_TAG_PARAM: {
+            Parameterised* target = myLastParameterised.empty() ? myTypesHandler.getParameterTarget() : myLastParameterised.back();
+            if (target != nullptr) {
                 bool ok = true;
                 const std::string key = attrs.get<std::string>(SUMO_ATTR_KEY, nullptr, ok);
-                if (myDiscardableParams.count(key) == 0) {
+                if (ok && myDiscardableParams.count(key) == 0) {
                     // circumventing empty string test
                     const std::string val = attrs.hasAttribute(SUMO_ATTR_VALUE) ? attrs.getString(SUMO_ATTR_VALUE) : "";
-                    myLastParameterised.back()->setParameter(key, val);
+                    target->setParameter(key, val);
                 }
             }
             break;
+        }
         default:
             myTypesHandler.myStartElement(element, attrs);
             break;
@@ -579,6 +581,7 @@ NIImporter_SUMO::myEndElement(int element) {
             }
             break;
         default:
+            myTypesHandler.myEndElement(element);
             break;
     }
 }
