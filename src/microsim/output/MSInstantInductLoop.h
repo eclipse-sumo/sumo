@@ -183,8 +183,13 @@ protected:
     /// @brief The last exit time
     double myLastExitTime;
 
-    /// @brief The last exit time
-    std::map<SUMOTrafficObject*, double> myEntryTimes;
+    struct Detection {
+        double entryTime;
+        double lastTime;
+    };
+
+    /// @brief Entry and latest observation time for vehicles still on the detector.
+    std::map<SUMOTrafficObject*, Detection> myDetections;
 
     /// @brief an event of this step, written in detectorUpdate
     struct Event {
