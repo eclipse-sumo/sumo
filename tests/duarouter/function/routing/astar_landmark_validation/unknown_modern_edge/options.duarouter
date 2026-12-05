@@ -1,0 +1,1 @@
+--net-file=${TEXTTEST_HOME}/duarouter/function/routing/astar_landmark_table_incomplete/input_net.net.xml --route-files=$TEXTTEST_HOME/duarouter/function/routing/astar_landmark_table_incomplete/input_trips.trips.xml -o routes.rou.xml --astar.landmark-distances lookuptable
