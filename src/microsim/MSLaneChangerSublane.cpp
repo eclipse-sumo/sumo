@@ -333,8 +333,49 @@ MSLaneChangerSublane::continueChangeSublane(MSVehicle* vehicle, ChangerIt& from)
     }
 #endif
 
-    const bool changed = startChangeSublane(vehicle, from, nextLatDist, remLatDist);
-    return changed;
+    double safeLatDist = nextLatDist;
+    if (safeLatDist != 0 && from->lane->isNormal() && !vehicle->getLaneChangeModel().isOpposite()
+            && (vehicle->getLaneChangeModel().getOwnState() & LCA_TRACI) == 0) {
+        // Recheck clearance before an automatic maneuver introduces a new lateral overlap.
+        // A vehicle can move into the planned gap between two action steps.
+        const double egoCenter = vehicle->getCenterOnEdge();
+        const double halfWidth = vehicle->getWidth() * 0.5;
+        const double egoFront = vehicle->getPositionOnLane();
+        const double egoBack = vehicle->getBackPositionOnLane();
+        const double sweptRight = egoCenter - halfWidth + MIN2(0.0, safeLatDist);
+        const double sweptLeft = egoCenter + halfWidth + MAX2(0.0, safeLatDist);
+        const double direction = safeLatDist > 0 ? 1.0 : -1.0;
+        double step = fabs(safeLatDist);
+        for (const auto& entry : myChanger) {
+            const MSLane* lane = entry.lane;
+            const double laneRight = lane->getRightSideOnEdge();
+            if (sweptRight > laneRight + lane->getWidth() || sweptLeft < laneRight) {
+                continue;
+            }
+            const auto end = lane->anyVehiclesEnd();
+            for (auto it = lane->anyVehiclesBegin(); it != end; ++it) {
+                const MSVehicle* foe = *it;
+                if (foe == vehicle || foe->getLaneChangeModel().isOpposite() || foe->isBidiOn(lane)) {
+                    continue;
+                }
+                const double gap = direction * (foe->getCenterOnEdge(lane) - egoCenter)
+                                   - halfWidth - 0.5 * foe->getWidth();
+                if (gap >= -NUMERICAL_EPS && gap < step
+                        && foe->getPositionOnLane(lane) + foe->getVehicleType().getMinGap() > egoBack
+                        && foe->getBackPositionOnLane(lane) < egoFront + vehicle->getVehicleType().getMinGap()) {
+                    step = MAX2(0.0, gap);
+                    if (step == 0) {
+                        break;
+                    }
+                }
+            }
+            if (step == 0) {
+                break;
+            }
+        }
+        safeLatDist = direction * step;
+    }
+    return startChangeSublane(vehicle, from, safeLatDist, remLatDist);
 }
 
 
