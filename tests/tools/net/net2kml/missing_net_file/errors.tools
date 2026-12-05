@@ -1,0 +1,2 @@
+usage: net2kml.py -n <net> -o <output> [options]
+net2kml.py: error: the following arguments are required: -n/--net-file
