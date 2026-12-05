@@ -304,7 +304,20 @@ RORouteDef::repairCurrentRoute(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
                         // we would then need to decide whether we have found a good
                         // tradeoff between faithfulness to the input data and detour-length
                         if (lastMandatory >= (int)newEdges.size() || last == newEdges[lastMandatory] || !backTrack(router, i, lastMandatory, nextMandatory->edge, newEdges, veh, begin)) {
-                            mh->informf(TL("Mandatory edge '%' not reachable by vehicle '%'."), (*i)->getID(), veh.getID());
+                            const ROEdge* const buffer = cur->getBidiEdge();
+                            const bool isStop = nextMandatory->edge == cur && nextMandatory->pos >= 0
+                                                && nextMandatory + 1 != mandatory.end();
+                            if (isStop && isRailway(veh.getVClass()) && buffer != nullptr
+                                    && veh.getLength() > buffer->getLength()
+                                    && cur->getPredecessors().size() == 1 && cur->getPredecessors().front() == buffer
+                                    && buffer->isConnectedTo(*cur, veh.getVClass())
+                                    && !buffer->prohibits(&veh, hasRestrictions)
+                                    && OptionsCont::getOptions().getFloat("weights.reversal-penalty") >= 0) {
+                                mh->informf(TL("Train '%' cannot reach the stop on edge '%'. Its only incoming connection reverses on edge '%' (% m), which is shorter than the train (% m)."),
+                                            veh.getID(), cur->getID(), buffer->getID(), toString(buffer->getLength()), toString(veh.getLength()));
+                            } else {
+                                mh->informf(TL("Mandatory edge '%' not reachable by vehicle '%'."), cur->getID(), veh.getID());
+                            }
                             return false;
                         }
                     } else if (!myMayBeDisconnected && !isTrip && last != (*i)) {
