@@ -26,15 +26,12 @@ from __future__ import print_function
 import sys
 import os
 import route_departOffset
+
 if 'SUMO_HOME' in os.environ:
-    tools = os.path.join(os.environ['SUMO_HOME'], 'tools')
-    sys.path.append(os.path.join(tools))
-    from sumolib.options import ArgumentParser  # noqa
-    from sumolib.xml import parse  # noqa
-    from sumolib.miscutils import openz  # noqa
-    import sumolib  # noqa
-else:
-    sys.exit("please declare environment variable 'SUMO_HOME'")
+    sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
+import sumolib  # noqa
+from sumolib.miscutils import openz  # noqa
+from sumolib.options import ArgumentParser  # noqa
 
 
 def get_options(args=None):
