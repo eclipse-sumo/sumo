@@ -52,3 +52,6 @@ departEdge
 # keeping params but removing emtpy plans
 param
 pt
+
+# clipping both ends of private rides and resolving named vehicles
+private_rides
