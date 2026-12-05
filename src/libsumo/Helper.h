@@ -67,7 +67,7 @@ public:
 
     static void clearSubscriptions();
 
-    static Subscription* addSubscriptionFilter(SubscriptionFilterType filter);
+    static Subscription* addSubscriptionFilter(SubscriptionFilterType filter, ContextSubscriptionResults& results);
 
     /// @brief helper functions
     static TraCIPositionVector makeTraCIPositionVector(const PositionVector& positionVector);

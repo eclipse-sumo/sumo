@@ -443,7 +443,7 @@ TraCIServer::getWrapperStorage() {
 
 
 TraCIServer::TraCIServer(const SUMOTime begin, const int port, const int numClients)
-    : myTargetTime(begin), myLastContextSubscription(nullptr) {
+    : myTargetTime(begin) {
 #ifdef DEBUG_MULTI_CLIENTS
     std::cout << "Creating new TraCIServer for " << numClients << " clients on port " << port << "." << std::endl;
 #endif
@@ -1069,10 +1069,10 @@ TraCIServer::processGet(const int commandID, tcpip::Storage& inputStorage, tcpip
 void
 TraCIServer::cleanup() {
     mySubscriptions.clear();
-    myLastContextSubscription = nullptr;
     myTargetTime = string2time(OptionsCont::getOptions().getString("begin"));
     for (myCurrentSocket = mySockets.begin(); myCurrentSocket != mySockets.end(); ++myCurrentSocket) {
         myCurrentSocket->second->targetTime = myTargetTime;
+        myCurrentSocket->second->filterSubscription = -1;
         myCurrentSocket->second->executeMove = false;
     }
     myOutputStorage.reset();
@@ -1466,10 +1466,10 @@ TraCIServer::initialiseSubscription(libsumo::Subscription& s) {
                         modifiedSubscription->isVehicleToVehicleContextSubscription()
                         || modifiedSubscription->isVehicleToPersonContextSubscription())) {
                 // Set last modified vehicle context subscription active for filter modifications
-                myLastContextSubscription = modifiedSubscription;
+                myCurrentSocket->second->filterSubscription = (int)(modifiedSubscription - mySubscriptions.data());
             } else {
                 // adding other subscriptions deactivates the activation for filter addition
-                myLastContextSubscription = nullptr;
+                myCurrentSocket->second->filterSubscription = -1;
             }
         } else {
             writeStatusCmd(s.commandId, libsumo::RTYPE_ERR, "Could not add subscription. " + errors);
@@ -1504,7 +1504,16 @@ TraCIServer::removeSubscription(int commandId, const std::string& id, int domain
 
 std::vector<libsumo::Subscription>::iterator
 TraCIServer::eraseSubscription(std::vector<libsumo::Subscription>::iterator position) {
-    return libsumo::Helper::eraseSubscription(mySubscriptions, position, myLastContextSubscription);
+    const int removed = (int)(position - mySubscriptions.begin());
+    for (const auto& entry : mySockets) {
+        int& active = entry.second->filterSubscription;
+        if (active == removed) {
+            active = -1;
+        } else if (active > removed) {
+            --active;
+        }
+    }
+    return mySubscriptions.erase(position);
 }
 
 
@@ -1711,7 +1720,7 @@ TraCIServer::addSubscriptionFilter() {
     // Read filter type
     int filterType = myInputStorage.readUnsignedByte();
 
-    if (myLastContextSubscription == nullptr) {
+    if (myCurrentSocket->second->filterSubscription < 0) {
         writeStatusCmd(libsumo::CMD_ADD_SUBSCRIPTION_FILTER, libsumo::RTYPE_ERR,
                        "No previous vehicle context subscription exists to apply filter type " + toHex(filterType, 2));
         return false;
@@ -1801,12 +1810,18 @@ TraCIServer::addSubscriptionFilter() {
 }
 
 
+libsumo::Subscription&
+TraCIServer::filterSubscription() {
+    return mySubscriptions[myCurrentSocket->second->filterSubscription];
+}
+
+
 void
 TraCIServer::removeFilters() {
 #ifdef DEBUG_SUBSCRIPTION_FILTERS
     std::cout << "Removing filters" << std::endl;
 #endif
-    myLastContextSubscription->activeFilters = libsumo::SUBS_FILTER_NONE;
+    filterSubscription().activeFilters = libsumo::SUBS_FILTER_NONE;
 }
 
 void
@@ -1814,8 +1829,8 @@ TraCIServer::addSubscriptionFilterLanes(std::vector<int> lanes) {
 #ifdef DEBUG_SUBSCRIPTION_FILTERS
     std::cout << "Adding lane filter (lanes=" << toString(lanes) << ")" << std::endl;
 #endif
-    myLastContextSubscription->activeFilters = myLastContextSubscription->activeFilters | libsumo::SUBS_FILTER_LANES;
-    myLastContextSubscription->filterLanes = lanes;
+    filterSubscription().activeFilters |= libsumo::SUBS_FILTER_LANES;
+    filterSubscription().filterLanes = lanes;
 }
 
 void
@@ -1823,7 +1838,7 @@ TraCIServer::addSubscriptionFilterNoOpposite() {
 #ifdef DEBUG_SUBSCRIPTION_FILTERS
     std::cout << "Adding no opposite filter" << std::endl;
 #endif
-    myLastContextSubscription->activeFilters = myLastContextSubscription->activeFilters | libsumo::SUBS_FILTER_NOOPPOSITE;
+    filterSubscription().activeFilters |= libsumo::SUBS_FILTER_NOOPPOSITE;
 }
 
 void
@@ -1831,8 +1846,8 @@ TraCIServer::addSubscriptionFilterDownstreamDistance(double dist) {
 #ifdef DEBUG_SUBSCRIPTION_FILTERS
     std::cout << "Adding downstream dist filter (dist=" << toString(dist) << ")" << std::endl;
 #endif
-    myLastContextSubscription->activeFilters = myLastContextSubscription->activeFilters | libsumo::SUBS_FILTER_DOWNSTREAM_DIST;
-    myLastContextSubscription->filterDownstreamDist = dist;
+    filterSubscription().activeFilters |= libsumo::SUBS_FILTER_DOWNSTREAM_DIST;
+    filterSubscription().filterDownstreamDist = dist;
 }
 
 void
@@ -1840,8 +1855,8 @@ TraCIServer::addSubscriptionFilterUpstreamDistance(double dist) {
 #ifdef DEBUG_SUBSCRIPTION_FILTERS
     std::cout << "Adding upstream dist filter (dist=" << toString(dist) << ")" << std::endl;
 #endif
-    myLastContextSubscription->activeFilters = myLastContextSubscription->activeFilters | libsumo::SUBS_FILTER_UPSTREAM_DIST;
-    myLastContextSubscription->filterUpstreamDist = dist;
+    filterSubscription().activeFilters |= libsumo::SUBS_FILTER_UPSTREAM_DIST;
+    filterSubscription().filterUpstreamDist = dist;
 }
 
 void
@@ -1849,7 +1864,7 @@ TraCIServer::addSubscriptionFilterLeadFollow() {
 #ifdef DEBUG_SUBSCRIPTION_FILTERS
     std::cout << "Adding Lead/Follow-maneuver filter" << std::endl;
 #endif
-    myLastContextSubscription->activeFilters = myLastContextSubscription->activeFilters | libsumo::SUBS_FILTER_LEAD_FOLLOW;
+    filterSubscription().activeFilters |= libsumo::SUBS_FILTER_LEAD_FOLLOW;
 }
 
 void
@@ -1857,8 +1872,8 @@ TraCIServer::addSubscriptionFilterTurn(double dist) {
 #ifdef DEBUG_SUBSCRIPTION_FILTERS
     std::cout << "Adding turn-maneuver filter" << std::endl;
 #endif
-    myLastContextSubscription->activeFilters = myLastContextSubscription->activeFilters | libsumo::SUBS_FILTER_TURN;
-    myLastContextSubscription->filterFoeDistToJunction = dist;
+    filterSubscription().activeFilters |= libsumo::SUBS_FILTER_TURN;
+    filterSubscription().filterFoeDistToJunction = dist;
 }
 
 void
@@ -1866,8 +1881,8 @@ TraCIServer::addSubscriptionFilterVClass(SVCPermissions vClasses) {
 #ifdef DEBUG_SUBSCRIPTION_FILTERS
     std::cout << "Adding vClass filter (vClasses=" << toString(vClasses) << ")" << std::endl;
 #endif
-    myLastContextSubscription->activeFilters = myLastContextSubscription->activeFilters | libsumo::SUBS_FILTER_VCLASS;
-    myLastContextSubscription->filterVClasses = vClasses;
+    filterSubscription().activeFilters |= libsumo::SUBS_FILTER_VCLASS;
+    filterSubscription().filterVClasses = vClasses;
 }
 
 void
@@ -1875,8 +1890,8 @@ TraCIServer::addSubscriptionFilterVType(std::set<std::string> vTypes) {
 #ifdef DEBUG_SUBSCRIPTION_FILTERS
     std::cout << "Adding vType filter (vTypes=" << toString(vTypes) << ")" << std::endl;
 #endif
-    myLastContextSubscription->activeFilters = myLastContextSubscription->activeFilters | libsumo::SUBS_FILTER_VTYPE;
-    myLastContextSubscription->filterVTypes = vTypes;
+    filterSubscription().activeFilters |= libsumo::SUBS_FILTER_VTYPE;
+    filterSubscription().filterVTypes = vTypes;
 }
 
 void
@@ -1884,8 +1899,8 @@ TraCIServer::addSubscriptionFilterFieldOfVision(double openingAngle) {
 #ifdef DEBUG_SUBSCRIPTION_FILTERS
     std::cout << "Adding FieldOfVision filter (openingAngle=" << toString(openingAngle) << ")" << std::endl;
 #endif
-    myLastContextSubscription->activeFilters = myLastContextSubscription->activeFilters | libsumo::SUBS_FILTER_FIELD_OF_VISION;
-    myLastContextSubscription->filterFieldOfVisionOpeningAngle = openingAngle;
+    filterSubscription().activeFilters |= libsumo::SUBS_FILTER_FIELD_OF_VISION;
+    filterSubscription().filterFieldOfVisionOpeningAngle = openingAngle;
 }
 
 void
@@ -1893,8 +1908,8 @@ TraCIServer::addSubscriptionFilterLateralDistance(double dist) {
 #ifdef DEBUG_SUBSCRIPTION_FILTERS
     std::cout << "Adding lateral dist filter (dist=" << toString(dist) << ")" << std::endl;
 #endif
-    myLastContextSubscription->activeFilters = myLastContextSubscription->activeFilters | libsumo::SUBS_FILTER_LATERAL_DIST;
-    myLastContextSubscription->filterLateralDist = dist;
+    filterSubscription().activeFilters |= libsumo::SUBS_FILTER_LATERAL_DIST;
+    filterSubscription().filterLateralDist = dist;
 }
 
 void
@@ -1914,6 +1929,7 @@ TraCIServer::stateLoaded(SUMOTime targetTime) {
     myTargetTime = targetTime;
     for (auto& s : mySockets) {
         s.second->targetTime = targetTime;
+        s.second->filterSubscription = -1;
         s.second->executeMove = false;
         for (auto& stateChange : s.second->vehicleStateChanges) {
             stateChange.second.clear();
@@ -1923,7 +1939,6 @@ TraCIServer::stateLoaded(SUMOTime targetTime) {
         }
     }
     mySubscriptions.clear();
-    myLastContextSubscription = nullptr;
     mySubscriptionCache.reset();
 }
 
