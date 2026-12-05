@@ -1,0 +1,4 @@
+<connections>
+    <connection from="WJ" to="JE" fromLane="0" toLane="0"/>
+    <connection from="WJ" to="JN" fromLane="1" toLane="0"/>
+</connections>
