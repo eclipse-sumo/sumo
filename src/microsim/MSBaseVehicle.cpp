@@ -268,6 +268,13 @@ MSBaseVehicle::stopsAtEdge(const MSEdge* edge) const {
 
 bool
 MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<MSEdge, SUMOVehicle>& router, const bool onInit, const bool withTaz, const bool silent, const MSEdge* sink) {
+    return reroute(t, info, router, onInit, withTaz, silent, sink, nullptr);
+}
+
+
+bool
+MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<MSEdge, SUMOVehicle>& router,
+                       bool onInit, bool withTaz, bool silent, const MSEdge* sink, const SUMOVehicleParameter* arrivalSettings) {
     // check whether to reroute
     const MSEdge* source = nullptr;
     if (onInit) {
@@ -288,6 +295,11 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
             sink = myRoute->getLastEdge();
         }
     }
+    const bool changePos = arrivalSettings != nullptr && arrivalSettings->wasSet(VEHPARS_ARRIVALPOS_SET);
+    // Routing on a repeated edge must use the same position that will end the trip.
+    const double sinkPos = changePos && !sink->isTazConnector() ? resolveArrivalPos(sink, *arrivalSettings) : myArrivalPos;
+    const ArrivalUpdate proposed{arrivalSettings, sink, sinkPos};
+    const ArrivalUpdate* update = arrivalSettings == nullptr ? nullptr : &proposed;
     // on insertion, the new route is compared against the complete loaded route
     ConstMSEdgeVector oldEdgesRemaining(onInit ? myRoute->begin() : (source == *myCurrEdge ? myCurrEdge : myCurrEdge + 1), myRoute->end());
     ConstMSEdgeVector edges;
@@ -373,9 +385,9 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
             }
         }
     }
-    if ((stops.size() == 0 && (source != sink || sourcePos > myArrivalPos))
-            || ((stops.size() != 0) && (stops.back().edge != sink || myArrivalPos < stops.back().pos))) {
-        stops.push_back(StopEdgeInfo(sink, -1, -1, myArrivalPos, true));
+    if ((stops.size() == 0 && (source != sink || sourcePos > sinkPos))
+            || ((stops.size() != 0) && (stops.back().edge != sink || sinkPos < stops.back().pos))) {
+        stops.push_back(StopEdgeInfo(sink, -1, -1, sinkPos, true));
     }
 #ifdef DEBUG_REROUTE
     if (DEBUG_COND) {
@@ -455,10 +467,10 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
             } else if (stopEdgeInfo.isSink) {
                 //error = TLF("Vehicle '%' has no valid route from edge '%' to destination edge '%'.", getID(), source->getID(), stopEdge->getID());
                 edges.clear();
-                if (source == stopEdge && stops.size() == 1 && sourcePos > myArrivalPos) {
+                if (source == stopEdge && stops.size() == 1 && sourcePos > sinkPos) {
                     edges.push_back(stopEdge);
                     WRITE_WARNING(TLF("Vehicle '%' ignores arrivalPos % when driving from edge '%' to edge '%' with departPos %.",
-                                getID(), myArrivalPos, source->getID(), stopEdge->getID(), sourcePos));
+                                getID(), sinkPos, source->getID(), stopEdge->getID(), sourcePos));
                 }
             } else if (source == stopEdge && stopEdgeInfo.stopPar != nullptr && stopEdgeInfo.stopPar->endPos >= sourcePos) {
                 // special case: no failure on dynamically computed stop position
@@ -526,7 +538,10 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
     //        << " newEdges=" << toString(edges)
     //        << "\n";
     if (savingsOk) {
-        replaceRouteEdges(edges, routeCost, savings, info, onInit, false, hasSkipped);
+        const bool replaced = replaceRouteEdges(edges, routeCost, savings, info, onInit, false, hasSkipped, nullptr, update);
+        if (arrivalSettings != nullptr && !replaced) {
+            return false;
+        }
     }
     // this must be called even if the route could not be replaced
     if (onInit) {
@@ -540,7 +555,9 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
             }
         }
         setDepartAndArrivalEdge();
-        calculateArrivalParams(onInit);
+        if (update == nullptr || myParameter->arrivalEdge >= 0) {
+            calculateArrivalParams(onInit, update);
+        }
     }
     return !edges.empty();
 }
@@ -548,6 +565,13 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
 
 bool
 MSBaseVehicle::replaceRouteEdges(ConstMSEdgeVector& edges, double cost, double savings, const std::string& info, bool onInit, bool check, bool removeStops, std::string* msgReturn) {
+    return replaceRouteEdges(edges, cost, savings, info, onInit, check, removeStops, msgReturn, nullptr);
+}
+
+
+bool
+MSBaseVehicle::replaceRouteEdges(ConstMSEdgeVector& edges, double cost, double savings, const std::string& info,
+                                 bool onInit, bool check, bool removeStops, std::string* msgReturn, const ArrivalUpdate* update) {
     if (edges.empty()) {
         WRITE_WARNINGF(TL("No route for vehicle '%' found."), getID());
         if (msgReturn != nullptr) {
@@ -577,6 +601,14 @@ MSBaseVehicle::replaceRouteEdges(ConstMSEdgeVector& edges, double cost, double s
     }
     if (edges == myRoute->getEdges() && haveValidStopEdges(true)) {
         // re-assign stop iterators when rerouting to a new parkingArea / insertStop
+        if (update != nullptr) {
+            calculateArrivalParams(onInit, update, true);
+            if (getLane() != nullptr) {
+                updateBestLanes(true, getLane());
+            } else if (!getEdge()->getLanes().empty()) {
+                updateBestLanes(true, getEdge()->getLanes().front());
+            }
+        }
         return true;
     }
     const RGBColor& c = myRoute->getColor();
@@ -602,7 +634,7 @@ MSBaseVehicle::replaceRouteEdges(ConstMSEdgeVector& edges, double cost, double s
             return false;
         }
     }
-    if (!replaceRoute(constRoute, info, onInit, (int)edges.size() - oldSize, false, removeStops, msgReturn)) {
+    if (!replaceRouteWithArrival(constRoute, info, onInit, (int)edges.size() - oldSize, false, removeStops, msgReturn, update)) {
         return false;
     }
     return true;
@@ -610,7 +642,15 @@ MSBaseVehicle::replaceRouteEdges(ConstMSEdgeVector& edges, double cost, double s
 
 
 bool
-MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, bool onInit, int offset, bool addRouteStops, bool removeStops, std::string* msgReturn) {
+MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, bool onInit, int offset,
+                            bool addRouteStops, bool removeStops, std::string* msgReturn) {
+    return replaceRouteWithArrival(newRoute, info, onInit, offset, addRouteStops, removeStops, msgReturn, nullptr);
+}
+
+
+bool
+MSBaseVehicle::replaceRouteWithArrival(ConstMSRoutePtr newRoute, const std::string& info, bool onInit, int offset,
+                                       bool addRouteStops, bool removeStops, std::string* msgReturn, const ArrivalUpdate* update) {
     const ConstMSEdgeVector& edges = newRoute->getEdges();
     // rebuild in-vehicle route information
     if (onInit) {
@@ -662,7 +702,7 @@ MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, b
     checkRouteRemoval();
     myRoute = newRoute;
     // update arrival definition
-    calculateArrivalParams(onInit);
+    calculateArrivalParams(onInit, update);
     // save information that the vehicle was rerouted
     myNumberReroutes++;
     myStopUntilOffset += myRoute->getPeriod();
@@ -1110,7 +1150,26 @@ MSBaseVehicle::isRail() const {
 }
 
 void
-MSBaseVehicle::calculateArrivalParams(bool onInit) {
+MSBaseVehicle::calculateArrivalParams(bool onInit, const ArrivalUpdate* update, bool sameRoute) {
+    const bool setPos = update != nullptr && update->settings->wasSet(VEHPARS_ARRIVALPOS_SET);
+    const bool setLane = update != nullptr && update->settings->wasSet(VEHPARS_ARRIVALLANE_SET);
+    const bool setSpeed = update != nullptr && update->settings->wasSet(VEHPARS_ARRIVALSPEED_SET);
+    if (update != nullptr) {
+        auto& pars = *const_cast<SUMOVehicleParameter*>(myParameter);
+        if (setPos) {
+            pars.arrivalPos = update->settings->arrivalPos;
+            pars.arrivalPosProcedure = update->settings->arrivalPosProcedure;
+        }
+        if (setLane) {
+            pars.arrivalLane = update->settings->arrivalLane;
+            pars.arrivalLaneProcedure = update->settings->arrivalLaneProcedure;
+        }
+        if (setSpeed) {
+            pars.arrivalSpeed = update->settings->arrivalSpeed;
+            pars.arrivalSpeedProcedure = update->settings->arrivalSpeedProcedure;
+        }
+        pars.parametersSet |= update->settings->parametersSet;
+    }
     if (myRoute->getLastEdge()->isTazConnector()) {
         return;
     }
@@ -1127,29 +1186,40 @@ MSBaseVehicle::calculateArrivalParams(bool onInit) {
         // ignore arrivalEdge parameter after rerouting
         const_cast<SUMOVehicleParameter*>(myParameter)->arrivalEdge = -1;
     }
-    const std::vector<MSLane*>& lanes = arrivalEdge->getLanes();
-    const double lastLaneLength = lanes[0]->getLength();
-    switch (myParameter->arrivalPosProcedure) {
+    if (!sameRoute || setPos) {
+        myArrivalPos = setPos && update->target == arrivalEdge ? update->position : resolveArrivalPos(arrivalEdge, *myParameter);
+    }
+    if (!sameRoute || setLane) {
+        calculateArrivalLane(arrivalEdge);
+    }
+    if (!sameRoute || setSpeed) {
+        checkArrivalSpeed(arrivalEdge);
+    }
+}
+
+
+double
+MSBaseVehicle::resolveArrivalPos(const MSEdge* edge, const SUMOVehicleParameter& pars) const {
+    const double length = edge->getLanes().front()->getLength();
+    switch (pars.arrivalPosProcedure) {
         case ArrivalPosDefinition::GIVEN:
-            if (fabs(myParameter->arrivalPos) > lastLaneLength) {
+            if (fabs(pars.arrivalPos) > length) {
                 WRITE_WARNINGF(TL("Vehicle '%' will not be able to arrive at the given position!"), getID());
             }
-            // Maybe we should warn the user about invalid inputs!
-            myArrivalPos = MIN2(myParameter->arrivalPos, lastLaneLength);
-            if (myArrivalPos < 0) {
-                myArrivalPos = MAX2(myArrivalPos + lastLaneLength, 0.);
-            }
-            break;
+            return pars.arrivalPos < 0 ? MAX2(0., length + pars.arrivalPos) : MIN2(length, pars.arrivalPos);
         case ArrivalPosDefinition::RANDOM:
-            myArrivalPos = RandHelper::rand(lastLaneLength);
-            break;
+            return RandHelper::rand(length);
         case ArrivalPosDefinition::CENTER:
-            myArrivalPos = lastLaneLength / 2.;
-            break;
+            return length / 2.;
         default:
-            myArrivalPos = lastLaneLength;
-            break;
+            return length;
     }
+}
+
+
+void
+MSBaseVehicle::calculateArrivalLane(const MSEdge* arrivalEdge) {
+    const std::vector<MSLane*>& lanes = arrivalEdge->getLanes();
     if (myParameter->arrivalLaneProcedure == ArrivalLaneDefinition::GIVEN) {
         if (myParameter->arrivalLane >= (int)lanes.size() || !lanes[myParameter->arrivalLane]->allowsVehicleClass(myType->getVehicleClass())) {
             WRITE_WARNINGF(TL("Vehicle '%' will not be able to arrive at the given lane '%_%'!"), getID(), arrivalEdge->getID(), toString(myParameter->arrivalLane));
@@ -1181,7 +1251,15 @@ MSBaseVehicle::calculateArrivalParams(bool onInit) {
         } else {
             myArrivalLane = usable[RandHelper::rand(0, (int)usable.size())]->getIndex();
         }
+    } else {
+        myArrivalLane = -1;
     }
+}
+
+
+void
+MSBaseVehicle::checkArrivalSpeed(const MSEdge* arrivalEdge) const {
+    const std::vector<MSLane*>& lanes = arrivalEdge->getLanes();
     if (myParameter->arrivalSpeedProcedure == ArrivalSpeedDefinition::GIVEN) {
         for (std::vector<MSLane*>::const_iterator l = lanes.begin(); l != lanes.end(); ++l) {
             if (myParameter->arrivalSpeed <= (*l)->getVehicleMaxSpeed(this)) {

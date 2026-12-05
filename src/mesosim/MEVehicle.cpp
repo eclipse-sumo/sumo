@@ -229,9 +229,10 @@ MEVehicle::setApproaching(MSLink* link) {
 
 
 bool
-MEVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info,  bool onInit, int offset, bool addRouteStops, bool removeStops, std::string* msgReturn) {
+MEVehicle::replaceRouteWithArrival(ConstMSRoutePtr newRoute, const std::string& info, bool onInit, int offset,
+                                   bool addRouteStops, bool removeStops, std::string* msgReturn, const ArrivalUpdate* update) {
     MSLink* const oldLink = mySegment != nullptr ? mySegment->getLink(this) : nullptr;
-    if (MSBaseVehicle::replaceRoute(newRoute, info, onInit, offset, addRouteStops, removeStops, msgReturn)) {
+    if (MSBaseVehicle::replaceRouteWithArrival(newRoute, info, onInit, offset, addRouteStops, removeStops, msgReturn, update)) {
         if (mySegment != nullptr) {
             MSLink* const newLink = mySegment->getLink(this);
             // update approaching vehicle information
