@@ -30,6 +30,7 @@
 #include <utils/common/StringUtils.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/RandHelper.h>
+#include <utils/distribution/RandomDistributor.h>
 #include <utils/common/iodevices/OutputDevice.h>
 #include <utils/options/OptionsCont.h>
 #include "ROEdge.h"
@@ -49,10 +50,10 @@ bool RORouteDef::mySkipNewRoutes(false);
 // method definitions
 // ===========================================================================
 RORouteDef::RORouteDef(const std::string& id, const int lastUsed,
-                       const bool tryRepair, const bool mayBeDisconnected) :
+                       const bool tryRepair, const bool mayBeDisconnected, const bool sampleDistribution) :
     Named(StringUtils::convertUmlaute(id)),
     myPrecomputed(nullptr), myLastUsed(lastUsed), myTryRepair(tryRepair),
-    myMayBeDisconnected(mayBeDisconnected),
+    myMayBeDisconnected(mayBeDisconnected), mySampleDistribution(sampleDistribution),
     myDiscardSilent(false) {
 }
 
@@ -129,7 +130,7 @@ RORouteDef::preComputeCurrentRoute(SUMOAbstractRouter<ROEdge, ROVehicle>& router
         }
         return;
     }
-    if (RouteCostCalculator<RORoute, ROEdge, ROVehicle>::getCalculator().skipRouteCalculation()
+    if (mySampleDistribution || RouteCostCalculator<RORoute, ROEdge, ROVehicle>::getCalculator().skipRouteCalculation()
             || OptionsCont::getOptions().getBool("remove-loops")) {
         if (skipTripRouting || myAlternatives[myLastUsed]->isValid(veh, ignoreErrors)) {
             myPrecomputed = myAlternatives[myLastUsed];
@@ -377,7 +378,7 @@ RORouteDef::addAlternative(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
                            const ROVehicle* const veh, std::shared_ptr<RORoute> current, SUMOTime begin,
                            MsgHandler* errorHandler) {
     std::shared_ptr<RORoute> replaced = nullptr;
-    if (myTryRepair || myUsingJTRR) {
+    if (myTryRepair || myUsingJTRR || mySampleDistribution) {
         if (myNewRoute) {
             replaced = myAlternatives[0];
             myAlternatives[0] = current;
@@ -516,12 +517,26 @@ RORouteDef::writeXMLDefinition(OutputDevice& dev, const ROVehicle* const veh,
 
 RORouteDef*
 RORouteDef::copy(const std::string& id, const SUMOTime stopOffset) const {
-    RORouteDef* result = new RORouteDef(id, 0, myTryRepair, myMayBeDisconnected);
-    for (const std::shared_ptr<const RORoute> route : myAlternatives) {
+    const bool sampleDistribution = mySampleDistribution && !myUsingJTRR;
+    RORouteDef* result = new RORouteDef(id, 0, myTryRepair, myMayBeDisconnected, sampleDistribution);
+    const auto copyRoute = [&](const std::shared_ptr<const RORoute>& route, double probability) {
         RGBColor* col = route->getColor() != nullptr ? new RGBColor(*route->getColor()) : nullptr;
-        std::shared_ptr<RORoute> newRoute = std::make_shared<RORoute>(id, route->getCosts(), route->getProbability(), route->getEdgeVector(), col, route->getStops());
+        std::shared_ptr<RORoute> newRoute = std::make_shared<RORoute>(id, route->getCosts(), probability, route->getEdgeVector(), col, route->getStops());
         newRoute->addStopOffset(stopOffset);
         result->addLoadedAlternative(newRoute);
+    };
+    if (sampleDistribution) {
+        RandomDistributor<std::shared_ptr<const RORoute>> distribution;
+        for (const auto& route : myAlternatives) {
+            if (route->getProbability() > 0) {
+                distribution.add(route, route->getProbability(), false);
+            }
+        }
+        copyRoute(distribution.get(), 1.);
+    } else {
+        for (const auto& route : myAlternatives) {
+            copyRoute(route, route->getProbability());
+        }
     }
     return result;
 }

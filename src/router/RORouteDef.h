@@ -56,10 +56,13 @@ public:
     /** @brief Constructor
      *
      * @param[in] id The id of the route
-     * @param[in] color The color of the route
+     * @param[in] lastUsed The index of the previously used alternative
+     * @param[in] tryRepair Whether to repair the loaded route
+     * @param[in] mayBeDisconnected Whether the loaded route is specified as a trip
+     * @param[in] sampleDistribution Whether vehicle copies sample the input weights
      */
     RORouteDef(const std::string& id, const int lastUsed,
-               const bool tryRepair, const bool mayBeDisconnected);
+               const bool tryRepair, const bool mayBeDisconnected, const bool sampleDistribution = false);
 
 
     /// @brief Destructor
@@ -128,10 +131,10 @@ public:
                                      bool asAlternatives, bool withExitTimes, bool withCost, bool withLength) const;
 
 
-    /** @brief Returns a deep copy of the route definition.
+    /** @brief Copies the route definition for a vehicle or flow.
      *
-     * The resulting route definition contains copies of all
-     * routes contained in this one
+     * Named distributions are sampled before the vehicle loads its route stops.
+     * Other definitions keep their alternatives for assignment.
      *
      * @param[in] id The id for the new route definition
      * @param[in] stopOffset The offset time for "until"-stops defined in the original route
@@ -178,6 +181,7 @@ protected:
 
     const bool myTryRepair;
     const bool myMayBeDisconnected;
+    const bool mySampleDistribution;
 
     /// @brief Whether this route should be silently discarded
     mutable bool myDiscardSilent;
