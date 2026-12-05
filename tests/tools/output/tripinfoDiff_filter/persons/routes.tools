@@ -1,0 +1,5 @@
+<tripDiffs>
+    <personinfo id="keep-shared" durationDiff="2.0" walkTimeLossDiff="2.0" rideWaitDiff="0" walksDiff="0" accessesDiff="0" ridesDiff="0" stopsDiff="0"/>
+    <personinfo id="keep-new" comment="new"/>
+    <personinfo id="keep-old" comment="missing"/>
+</tripDiffs>

@@ -1,0 +1,5 @@
+<tripDiffs>
+    <vehicle id="keep-shared" departDiff="0.0" arrivalDiff="2.0" timeLossDiff="2.0" durationDiff="2.0" routeLengthDiff="0.0"/>
+    <vehicle id="keep-new" comment="new"/>
+    <vehicle id="keep-old" comment="missing"/>
+</tripDiffs>

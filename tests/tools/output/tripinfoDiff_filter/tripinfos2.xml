@@ -1,0 +1,8 @@
+<tripinfos>
+    <tripinfo id="keep-shared" depart="0" arrival="12" duration="12" timeLoss="2" routeLength="100"/>
+    <tripinfo id="keep-new" depart="0" arrival="5" duration="5" timeLoss="0" routeLength="50"/>
+    <tripinfo id="unselected-new" depart="0" arrival="15" duration="15" timeLoss="0" routeLength="150"/>
+    <personinfo id="keep-shared"><walk duration="12" timeLoss="2"/></personinfo>
+    <personinfo id="keep-new"><walk duration="5" timeLoss="0"/></personinfo>
+    <personinfo id="unselected-new"><walk duration="15" timeLoss="0"/></personinfo>
+</tripinfos>
