@@ -207,6 +207,7 @@ train can only leave by reversing direction. [netconvert](../netconvert.md) prov
 - **--railway.topology.repair.minimal** : Apply automated fixes but only those which are needed for the operation of loaded public transport lines
 - **--railway.topology.repair.connect-straight** : Allow bidirectional rail use wherever rails with opposite directions meet at a straight angle
 - **--railway.topology.repair.stop-turn** : Add turn-around connections at all loaded stops (to enable direction reversal).
+- **--railway.topology.all-turnarounds** adds direction reversals on all bidirectional rail edges. Regular turn-around options still govern road connections.
 - **--railway.topology.all-bidi** : make all tracks usable in both directions.
 - **--railway.topology.all-bidi.input-file** : Load edge ids from text file and make those tracks usable in both directions. (one edge id per line, optionally prefixed with 'edge:' as in a [selection file created with netedit](../Netedit/editModesCommon.md#selection_operations)).
 

@@ -21,6 +21,9 @@ all-bidi_customLength
 # make all tracks usable in both directions, reduce geometry points
 all-bidi_simplifyGeometry
 
+# add train reversals at interior bidirectional edges
+all-bidi-turnarounds
+
 # apply endOffset to both directions
 bidi_endOffset
 

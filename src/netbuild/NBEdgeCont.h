@@ -414,8 +414,8 @@ public:
      */
     void appendTurnarounds(const std::set<std::string>& ids, bool noTLSControlled);
 
-    /// @brief Appends turnarounds to all bidiRail edges with stops
-    void appendRailwayTurnarounds(const NBPTStopCont& sc);
+    /// @brief Appends turnarounds to bidirectional rail edges, either at stops or throughout the network
+    void appendRailwayTurnarounds(const NBPTStopCont& sc, bool allBidi);
 
     /** @brief Computes the shapes of all edges stored in the container
      *
