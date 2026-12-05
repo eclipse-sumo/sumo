@@ -17,6 +17,7 @@
 # @date    2026-12-04
 
 import os
+from pathlib import Path
 import sys
 
 if "SUMO_HOME" in os.environ:
@@ -33,7 +34,8 @@ def observations(detectors):
             for detector in detectors]
 
 
-net = os.path.join(os.environ["SUMO_HOME"], "tests", "complex", "state", "net.net.xml")
+# The test network belongs to the checkout, including when SUMO runs from a wheel.
+net = str(Path(__file__).resolve().parents[4] / "state" / "net.net.xml")
 cmd = [sumolib.checkBinary("sumo"), "-n", net, "-a", "input_additional.add.xml", "-r", "input_routes.rou.xml",
        "--no-step-log", "--save-state.precision", "9"] + sys.argv[1:]
 for time, detectors in ((34, ["single", "multiple"]), (52, ["stop"])):
