@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<connections xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
+    <crossing node="C" edges="SC CS" width="4.5">
+        <param key="note" value="sidewalk &amp; crossing"/>
+        <param key="surface" value="asphalt"/>
+    </crossing>
+</connections>
