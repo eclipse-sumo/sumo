@@ -259,85 +259,85 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <param key="capacity" value="28"/>
         <param key="covered" value="no"/>
     </poi>
-    <poi id="5539752612" type="natural.tree" color="140,196,107" layer="1.00" lon="13.533096" lat="52.428594">
+    <poi id="5539752612" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.533096" lat="52.428594">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5539752613" type="natural.tree" color="140,196,107" layer="1.00" lon="13.533212" lat="52.428514">
+    <poi id="5539752613" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.533212" lat="52.428514">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5539752614" type="natural.tree" color="140,196,107" layer="1.00" lon="13.533314" lat="52.428443">
+    <poi id="5539752614" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.533314" lat="52.428443">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5539752615" type="natural.tree" color="140,196,107" layer="1.00" lon="13.533426" lat="52.428373">
+    <poi id="5539752615" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.533426" lat="52.428373">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5539752616" type="natural.tree" color="140,196,107" layer="1.00" lon="13.533534" lat="52.428294">
+    <poi id="5539752616" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.533534" lat="52.428294">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5539752617" type="natural.tree" color="140,196,107" layer="1.00" lon="13.533648" lat="52.428219">
+    <poi id="5539752617" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.533648" lat="52.428219">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5539752618" type="natural.tree" color="140,196,107" layer="1.00" lon="13.533741" lat="52.428149">
+    <poi id="5539752618" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.533741" lat="52.428149">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5539752619" type="natural.tree" color="140,196,107" layer="1.00" lon="13.533851" lat="52.428069">
+    <poi id="5539752619" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.533851" lat="52.428069">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5539752923" type="natural.tree" color="140,196,107" layer="1.00" lon="13.533939" lat="52.427837">
+    <poi id="5539752923" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.533939" lat="52.427837">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5539752926" type="natural.tree" color="140,196,107" layer="1.00" lon="13.533620" lat="52.427499">
+    <poi id="5539752926" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.533620" lat="52.427499">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5539752927" type="natural.tree" color="140,196,107" layer="1.00" lon="13.533754" lat="52.427674">
+    <poi id="5539752927" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.533754" lat="52.427674">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5539752928" type="natural.tree" color="140,196,107" layer="1.00" lon="13.533644" lat="52.427650">
+    <poi id="5539752928" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.533644" lat="52.427650">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5546255279" type="natural.tree" color="140,196,107" layer="1.00" lon="13.532040" lat="52.428595">
+    <poi id="5546255279" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.532040" lat="52.428595">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5546255280" type="natural.tree" color="140,196,107" layer="1.00" lon="13.531910" lat="52.428522">
+    <poi id="5546255280" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.531910" lat="52.428522">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5546255318" type="natural.tree" color="140,196,107" layer="1.00" lon="13.532611" lat="52.428347">
+    <poi id="5546255318" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.532611" lat="52.428347">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5546255319" type="natural.tree" color="140,196,107" layer="1.00" lon="13.532881" lat="52.428370">
+    <poi id="5546255319" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.532881" lat="52.428370">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5546255320" type="natural.tree" color="140,196,107" layer="1.00" lon="13.532931" lat="52.428546">
+    <poi id="5546255320" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.532931" lat="52.428546">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5546255321" type="natural.tree" color="140,196,107" layer="1.00" lon="13.533058" lat="52.428447">
+    <poi id="5546255321" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.533058" lat="52.428447">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5546255322" type="natural.tree" color="140,196,107" layer="1.00" lon="13.533125" lat="52.428400">
+    <poi id="5546255322" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.533125" lat="52.428400">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5546255323" type="natural.tree" color="140,196,107" layer="1.00" lon="13.533302" lat="52.428282">
+    <poi id="5546255323" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.533302" lat="52.428282">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5546255324" type="natural.tree" color="140,196,107" layer="1.00" lon="13.533532" lat="52.428115">
+    <poi id="5546255324" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.533532" lat="52.428115">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5546255325" type="natural.tree" color="140,196,107" layer="1.00" lon="13.533651" lat="52.428040">
+    <poi id="5546255325" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.533651" lat="52.428040">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5546255326" type="natural.tree" color="140,196,107" layer="1.00" lon="13.533761" lat="52.427967">
+    <poi id="5546255326" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.533761" lat="52.427967">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5546255446" type="natural.tree" color="140,196,107" layer="1.00" lon="13.530476" lat="52.427582">
+    <poi id="5546255446" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.530476" lat="52.427582">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5546255447" type="natural.tree" color="140,196,107" layer="1.00" lon="13.530688" lat="52.428047">
+    <poi id="5546255447" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.530688" lat="52.428047">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5546255448" type="natural.tree" color="140,196,107" layer="1.00" lon="13.531118" lat="52.428098">
+    <poi id="5546255448" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.531118" lat="52.428098">
         <param key="natural" value="tree"/>
     </poi>
-    <poi id="5546255458" type="natural.tree" color="140,196,107" layer="1.00" lon="13.530664" lat="52.427411">
+    <poi id="5546255458" type="natural.tree" icon="tree" color="140,196,107" layer="1.00" lon="13.530664" lat="52.427411">
         <param key="natural" value="tree"/>
     </poi>
 </additional>
