@@ -44,6 +44,14 @@ namespace libsumo {
 SubscriptionResults Lane::mySubscriptionResults;
 ContextSubscriptionResults Lane::myContextSubscriptionResults;
 
+static SUMOVehicleClass
+parseSpeedClass(const std::string& vClass) {
+    if (!SumoVehicleClassStrings.hasString(vClass)) {
+        throw TraCIException("Unknown vehicle class '" + vClass + "'.");
+    }
+    return SumoVehicleClassStrings.get(vClass);
+}
+
 
 // ===========================================================================
 // static member definitions
@@ -79,6 +87,12 @@ double
 Lane::getMaxSpeed(const std::string& laneID) {
     return getLane(laneID)->getSpeedLimit();
 }
+
+double
+Lane::getMaxSpeedForClass(const std::string& laneID, const std::string& vClass) {
+    return getLane(laneID)->getSpeedLimit(parseSpeedClass(vClass));
+}
+
 
 double
 Lane::getFriction(const std::string& laneID) {
@@ -404,6 +418,15 @@ Lane::setMaxSpeed(const std::string& laneID, double speed) {
 
 
 void
+Lane::setMaxSpeedForClass(const std::string& laneID, const std::string& vClass, double speed) {
+    if (!std::isfinite(speed) || (speed < 0 && speed != -1)) {
+        throw TraCIException("The speed must be finite and nonnegative, or -1 to restore the network limit.");
+    }
+    getLane(laneID)->setClassSpeedLimit(parseSpeedClass(vClass), speed);
+}
+
+
+void
 Lane::setLength(const std::string& laneID, double length) {
     getLane(laneID)->setLength(length);
 }
@@ -470,6 +493,12 @@ Lane::handleVariable(const std::string& objID, const int variable, VariableWrapp
             return wrapper->wrapDouble(objID, variable, getLength(objID));
         case VAR_MAXSPEED:
             return wrapper->wrapDouble(objID, variable, getMaxSpeed(objID));
+        case LANE_MAXSPEED_FOR_CLASS:
+            if (paramData == nullptr || !paramData->valid_pos()) {
+                throw TraCIException("A vehicle class string is required.");
+            }
+            return wrapper->wrapDouble(objID, variable, getMaxSpeedForClass(objID,
+                                       StoHelp::readTypedString(*paramData, "A vehicle class string is required.")));
         case VAR_FRICTION:
             return wrapper->wrapDouble(objID, variable, getFriction(objID));
         case LANE_ALLOWED:
