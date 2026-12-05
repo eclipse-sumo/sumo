@@ -1,0 +1,9 @@
+[collate_file]
+bicycles:vehroutes.bicycle.rou.xml
+persons:vehroutes.pedestrian.rou.xml
+cargo:vehroutes.cargo.rou.xml
+
+[run_dependent_text]
+bicycles:^<!--{[->]}-->
+persons:^<!--{[->]}-->
+cargo:^<!--{[->]}-->
