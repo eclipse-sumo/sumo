@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-05T03:07:36.795701+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <tripinfo-output value="tripinfos.xml"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <tripinfo id="bus" depart="0.00" departLane="beg_0" departPos="12.10" departSpeed="0.00" departDelay="0.00" arrival="123.00" arrivalLane="end_0" arrivalPos="498.55" arrivalSpeed="27.43" duration="123.00" routeLength="2984.26" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="14.62" rerouteNo="1" devices="tripinfo_bus routing_bus" vType="DEFAULT_BUS" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="truck" depart="15.00" departLane="beg_0" departPos="6.60" departSpeed="0.00" departDelay="0.00" arrival="132.00" arrivalLane="end_0" arrivalPos="498.55" arrivalSpeed="26.74" duration="117.00" routeLength="2989.76" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="8.80" rerouteNo="1" devices="tripinfo_truck routing_truck" vType="DEFAULT_TRUCK" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="coach" depart="30.00" departLane="beg_0" departPos="12.10" departSpeed="0.00" departDelay="0.00" arrival="155.00" arrivalLane="end_0" arrivalPos="498.55" arrivalSpeed="27.24" duration="125.00" routeLength="2984.26" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="16.95" rerouteNo="1" devices="tripinfo_coach routing_coach" vType="DEFAULT_BUS" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="long" depart="45.00" departLane="beg_0" departPos="14.10" departSpeed="0.00" departDelay="0.00" arrival="170.00" arrivalLane="end_0" arrivalPos="498.55" arrivalSpeed="27.34" duration="125.00" routeLength="2982.26" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="16.69" rerouteNo="1" devices="tripinfo_long routing_long" vType="longBus" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="unrestricted" depart="60.00" departLane="beg_0" departPos="5.10" departSpeed="0.00" departDelay="0.00" arrival="177.00" arrivalLane="end_0" arrivalPos="498.55" arrivalSpeed="27.19" duration="117.00" routeLength="2991.26" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="9.08" rerouteNo="1" devices="tripinfo_unrestricted routing_unrestricted" vType="DEFAULT_IGNORING" speedFactor="1.00" vaporized=""/>
+</tripinfos>
