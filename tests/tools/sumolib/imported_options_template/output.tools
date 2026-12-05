@@ -1,0 +1,3 @@
+net-file input string
+reverse processing bool
+offset processing float

@@ -75,9 +75,15 @@ class ConfigurationReader(handler.ContentHandler):
             else:
                 default = attrs["value"]
             if action is None:
-                self._group.add_argument("--" + name, help=help, default=default, type=oType)
+                option = self._group.add_argument("--" + name, help=help, default=default, type=oType)
             else:
-                self._group.add_argument("--" + name, help=help, action=action, default=default)
+                option = self._group.add_argument("--" + name, help=help, action=action, default=default)
+            if self._group is not self._opts:
+                # argparse groups add options without the SUMO template metadata.
+                option.category = self._group.title
+                option.boolean = action == "store_true"
+                option.isRequired = option.required
+                option.isPositional = False
 
     def endElement(self, name):
         if self._group != self._opts and name == self._group.title:
