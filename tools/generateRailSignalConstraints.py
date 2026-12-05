@@ -342,6 +342,15 @@ def getStopEdges(net, addFile):
     return stopEdges, stopEnds
 
 
+def getStationID(stopID):
+    platform, _, station = stopID.rpartition("@")
+    return station if platform and station else None
+
+
+def getStopGroup(stop):
+    return (stop.stationID is not None, stop.stationID or stop.busStop)
+
+
 def getNextStraight(edge, nextDict):
     """return successor edge if it is unique (excluding bidi)"""
     succs = list(nextDict.keys())
@@ -441,6 +450,8 @@ def getStopRoutes(net, options, stopEdges, stopEnds, bidiStops):
         line = vehicle.getAttributeSecure("line", "")
         for stop in vehicle.stop:
             numStops += 1
+            # The suffix belongs to a stopping-place ID, not a synthetic lane or edge stop.
+            stop.stationID = getStationID(stop.busStop) if stop.busStop is not None else None
             if stop.busStop is None:
                 if stop.edge is None:
                     stop.setAttribute("busStop", stop.lane)
@@ -455,6 +466,7 @@ def getStopRoutes(net, options, stopEdges, stopEnds, bidiStops):
                 routeIndex += 1
                 assert routeIndex < len(edges)
             edgesBefore = edges[lastIndex + 1: routeIndex + 1]
+            stop.previousRouteEdge = edges[lastIndex] if lastIndex >= 0 else None
             stop.setAttribute("prevTripId", tripId)
             stop.setAttribute("prevLine", line)
             stop.setAttribute("vehID", vehicle.id)
@@ -513,20 +525,19 @@ def findStopsAfterMerge(net, stopRoutes, mergeSwitches):
     """find stops at the same busStop that come directly after a the same merge switch (no prior stop before
     the switch). Returns filtered stopRoutes"""
     switchRoutes = defaultdict(lambda: defaultdict(list))  # mergeSwitch -> busStop -> [(edges, stopObj), ....]
-    mergeSignals = {}  # (switch, edges) -> signal
+    mergeSignals = {}  # (switch, stop) -> (signal, travel time)
     numFound = 0
     for busStop, stops in stopRoutes.items():
         for edgesBefore, stop in stops:
             signal = None
             signalEdgeIndex = 0
-            prevEdge = None
+            prevEdge = stop.previousRouteEdge
             for i, edge in enumerate(edgesBefore):
                 node = net.getEdge(edge).getFromNode()
-                if node.getType() == "rail_signal":
+                if prevEdge is not None and node.getType() == "rail_signal":
                     tls = net.getTLS(node.getID())
                     for inLane, outLane, _ in tls.getConnections():
-                        if (outLane.getEdge().getID() == edge
-                                and (prevEdge is None or prevEdge == inLane.getEdge().getID())):
+                        if (outLane.getEdge().getID() == edge and prevEdge == inLane.getEdge().getID()):
                             signal = tls.getID()
                             signalEdgeIndex = i
                             break
@@ -538,7 +549,7 @@ def findStopsAfterMerge(net, stopRoutes, mergeSwitches):
                             busStop, edge, ','.join(edgesBefore)), file=sys.stderr)
                     # travel time from signal to stop
                     ttSignalStop = getTravelTime(net, edgesBefore[signalEdgeIndex:])
-                    mergeSignals[(edge, edgesBefore)] = (signal, ttSignalStop)
+                    mergeSignals[(edge, stop)] = (signal, ttSignalStop)
                 prevEdge = edge
 
     print("Found %s stops after merging switches and %s signals that guard switches" % (
@@ -557,6 +568,7 @@ def getArrivalSecure(stop):
 
 def computeSignalTimes(options, net, stopRoutes):
     signalTimes = defaultdict(list)  # signal -> [(timeAtSignal, stop), ...]
+    platformSignalTimes = defaultdict(list)
     debugInfo = []
     for _, stops in stopRoutes.items():
         for edgesBefore, stop in stops:
@@ -566,6 +578,9 @@ def computeSignalTimes(options, net, stopRoutes):
                 arrival = parseTime(stop.until) - parseTime(stop.getAttributeSecure("duration", "0"))
             else:
                 continue
+            if not edgesBefore:
+                continue
+            tailTime = getTimeAfterStop(net, edgesBefore[-1], stop)
             for i, edge in enumerate(edgesBefore):
                 node = net.getEdge(edge).getFromNode()
                 if node.getType() == "rail_signal":
@@ -576,6 +591,7 @@ def computeSignalTimes(options, net, stopRoutes):
                             ttSignalStop = getTravelTime(net, edgesBefore[i:])
                             timeAtSignal = arrival - ttSignalStop
                             signalTimes[signal].append((timeAtSignal, stop))
+                            platformSignalTimes[signal].append((timeAtSignal + tailTime, stop))
                             if signal == options.debugSignal:
                                 debugInfo.append((timeAtSignal,
                                                   ("%s vehID=%s prevTripId=%s passes signal %s to stop %s " +
@@ -586,8 +602,9 @@ def computeSignalTimes(options, net, stopRoutes):
                                                       humanReadableTime(arrival), ttSignalStop,
                                                       edgesBefore)))
                             break
-    for signal in signalTimes.keys():
-        signalTimes[signal] = sorted(signalTimes[signal])
+    for times in (signalTimes, platformSignalTimes):
+        for passages in times.values():
+            passages.sort(key=itemgetter(0))
 
     if options.debugSignal in signalTimes:
         for _, info in sorted(debugInfo):
@@ -597,17 +614,17 @@ def computeSignalTimes(options, net, stopRoutes):
         print("Signal %s is passed %s times between %s and %s on approach to stops %s" % (
             options.debugSignal, len(arrivals), arrivals[0], arrivals[-1], ' '.join(busStops)))
 
-    return signalTimes
+    return signalTimes, platformSignalTimes
 
 
-def countPassingTrainsToOtherStops(options, signal, currentStop, begin, end, signalTimes):
+def countOtherSignalPassages(options, signal, comparedPlatforms, unguardedStops, begin, end, signalTimes):
     count = 0
     for timeAtSwitch, stop in signalTimes[signal]:
         if timeAtSwitch < begin:
             continue
         if timeAtSwitch > end:
             break
-        if stop.busStop == currentStop:
+        if stop.busStop in comparedPlatforms and stop not in unguardedStops:
             continue
         count += 1
         if options.debugSignal == signal:
@@ -734,7 +751,58 @@ def markOvertaken(options, vehicleStopRoutes, stopRoutes):
                 overtaken += 1
 
 
-def updateStartedEnded(options, net, stopEdges, stopRoutes, vehicleStopRoutes):
+def getScheduleShift(stops):
+    latestKnownTime = 0
+    shift = 0
+    for _, stop in stops:
+        if stop.hasAttribute("ended") and stop.hasAttribute("until"):
+            actual, planned = parseTime(stop.ended), parseTime(stop.until)
+        elif stop.hasAttribute("started") and stop.hasAttribute("arrival"):
+            actual, planned = parseTime(stop.started), parseTime(stop.arrival)
+        else:
+            continue
+        if actual > latestKnownTime:
+            latestKnownTime = actual
+            shift = max(shift, actual - planned)
+    return shift
+
+
+def applyStopTimes(options, stopRoutes, physicalStopRoutes):
+    stationShifts = defaultdict(float)
+    for stops in physicalStopRoutes.values():
+        station = stops[0][1].stationID
+        if station is not None:
+            stationShifts[station] = max(stationShifts[station], getScheduleShift(stops))
+
+    # Several bidirectional stop groups can contain the same vehicle stop.
+    # Compute all shifts before replacing the original times.
+    shifts = defaultdict(float)
+    for stops in stopRoutes.values():
+        shift = getScheduleShift(stops)
+        for _, stop in stops:
+            shifts[stop] = max(shifts[stop], shift, stationShifts.get(stop.stationID, 0))
+
+    scheduledEnds = {stop for stop in shifts if stop.hasAttribute("until")}
+    for stop, shift in shifts.items():
+        if stop.hasAttribute("started"):
+            stop.setAttribute("arrival", stop.started)
+        elif stop.hasAttribute("arrival"):
+            stop.arrival = str(parseTime(stop.arrival) + shift)
+        if stop.hasAttribute("ended"):
+            stop.setAttribute("until", stop.ended)
+        elif stop.hasAttribute("until"):
+            stop.until = str(parseTime(stop.until) + shift)
+
+    debugShift = max((shifts[stop] for _, stop in physicalStopRoutes.get(options.debugStop, [])), default=0)
+    if debugShift > 0:
+        print("Shifted stop times at %s by %s" % (options.debugStop, debugShift))
+    maxShift = max(shifts.values(), default=0)
+    if options.verbose and maxShift > 0:
+        print("Shifted stop times by up to %s" % maxShift)
+    return scheduledEnds
+
+
+def updateStartedEnded(options, net, stopEdges, stopRoutes, vehicleStopRoutes, physicalStopRoutes):
     """
     replace arrival,until information with started,ended
     At stops with parking=true, additional constraints are needed so that
@@ -748,49 +816,24 @@ def updateStartedEnded(options, net, stopEdges, stopRoutes, vehicleStopRoutes):
     numConflicts = 0
     numConflicts2 = 0
 
-    maxShift = 0
+    scheduledEnds = applyStopTimes(options, stopRoutes, physicalStopRoutes)
     for busStop in sorted(stopRoutes.keys()):
         stops = stopRoutes[busStop]
-        latestKnownTime = 0
-        shift = 0
         stopEdge = stopEdges[busStop]
         parkingEnded = []
 
         for edgesBefore, stop in stops:
-            if stop.hasAttribute("ended") and stop.hasAttribute("until"):
-                ended = parseTime(stop.ended)
-                if ended > latestKnownTime:
-                    latestKnownTime = ended
-                    shift = max(shift, ended - parseTime(stop.until))
+            if stop in scheduledEnds and stop.hasAttribute("ended") and parseBool(
+                    stop.getAttributeSecure("parking", "false")):
+                vehStops = vehicleStopRoutes[stop.vehID]
+                index = vehStops.index((edgesBefore, stop))
+                if index < len(vehStops) - 1:
+                    # Prevent overtaking by a train that has yet to leave the parking stop.
+                    parkingEnded.append((parseTime(stop.ended), stop, vehStops[index + 1][0]))
 
-                if parseBool(stop.getAttributeSecure("parking", "false")):
-                    vehStops = vehicleStopRoutes[stop.vehID]
-                    index = vehStops.index((edgesBefore, stop))
-                    isPassing = index < len(vehStops) - 1
-                    if isPassing:
-                        # prevent overtaking by a vehicle without "ended" and earlier "until"
-                        nextEdges = vehStops[index + 1][0]
-                        parkingEnded.append((ended, stop, nextEdges))
-
-            elif stop.hasAttribute("started") and stop.hasAttribute("arrival"):
-                started = parseTime(stop.started)
-                if started > latestKnownTime:
-                    latestKnownTime = started
-                    shift = max(shift, started - parseTime(stop.arrival))
-
-        maxShift = max(maxShift, shift)
         parkingEnded.sort(key=itemgetter(0))
-
         for edgesBefore, stop in stops:
-            if stop.hasAttribute("started"):
-                stop.arrival = stop.started
-            elif stop.hasAttribute("arrival"):
-                stop.arrival = str(parseTime(stop.arrival) + shift)
-            if stop.hasAttribute("ended"):
-                stop.until = stop.ended
-            elif stop.hasAttribute("until"):
-                stop.until = str(parseTime(stop.until) + shift)
-
+            if stop in scheduledEnds and not stop.hasAttribute("ended"):
                 if len(parkingEnded) > 0:
                     ended, pStop, pNextEdges = parkingEnded[-1]
 
@@ -861,11 +904,6 @@ def updateStartedEnded(options, net, stopEdges, stopRoutes, vehicleStopRoutes):
                                                                   active=False))
                             numConflicts2 += 1
 
-        if busStop == options.debugStop and shift > 0:
-            print("Shifted stop times at %s by %s" % (busStop, shift))
-
-    if options.verbose and maxShift > 0:
-        print("Shifted stop times by up to %s" % maxShift)
 
     if options.verbose and numConflicts > 0:
         print("Found %s parking insertion conflicts" % numConflicts)
@@ -884,8 +922,8 @@ def addCommonStop(options, switch, edgesBefore, stop, edgesBefore2, stop2, vehic
         return
     route = vehicleStopRoutes[stop.vehID]
     route2 = vehicleStopRoutes[stop2.vehID]
-    stopIndex = route.index((edgesBefore, stop))
-    stopIndex2 = route2.index((edgesBefore2, stop2))
+    firstStopIndex = stopIndex = route.index((edgesBefore, stop))
+    firstStopIndex2 = stopIndex2 = route2.index((edgesBefore2, stop2))
     routeIndex = edgesBefore.index(switch)
     routeIndex2 = edgesBefore2.index(switch)
     # advance both routes until the routes diverge, one route ends or a common stop is found
@@ -910,6 +948,9 @@ def addCommonStop(options, switch, edgesBefore, stop, edgesBefore2, stop2, vehic
                 s2copy.prevTripId = stop2.prevTripId
                 s2copy.setAttribute("intermediateStop", copy.copy(stop2))
                 s2copy.setAttribute("edgesBeforeCommon", eb2)
+                s2copy.firstStopAtSwitch = stop2
+                s2copy.edgesAfterIntermediate = tuple(
+                    edge for segment, _ in route2[firstStopIndex2 + 1:stopIndex2 + 1] for edge in segment)
                 s2copy.setAttribute("otherVeh", stop.vehID)
                 stopRoutes2[s.busStop].append((edgesBefore2, s2copy))
             if s.busStop != stop.busStop and ((edgesBefore, s) not in stopRoutes2[s.busStop]):
@@ -917,6 +958,9 @@ def addCommonStop(options, switch, edgesBefore, stop, edgesBefore2, stop2, vehic
                 scopy.prevTripId = stop.prevTripId
                 scopy.setAttribute("intermediateStop", copy.copy(stop))
                 scopy.setAttribute("edgesBeforeCommon", eb)
+                scopy.firstStopAtSwitch = stop
+                scopy.edgesAfterIntermediate = tuple(
+                    edge for segment, _ in route[firstStopIndex + 1:stopIndex + 1] for edge in segment)
                 scopy.setAttribute("otherVeh", stop2.vehID)
                 stopRoutes2[s.busStop].append((edgesBefore, scopy))
             return
@@ -950,7 +994,27 @@ def addCommonStop(options, switch, edgesBefore, stop, edgesBefore2, stop2, vehic
         ))
 
 
-def findConflicts(options, net, switchRoutes, mergeSignals, signalTimes, stopEdges, vehicleStopRoutes):
+def getStopEndPosition(stopEdge, stop):
+    endPos = float(stop.endPos)
+    if endPos < 0:
+        endPos += stopEdge.getLength()
+    return endPos
+
+
+def getTimeAfterStop(net, edge, stop):
+    stopEdge = net.getEdge(edge)
+    return (stopEdge.getLength() - getStopEndPosition(stopEdge, stop)) / stopEdge.getSpeed()
+
+
+def estimateSwitchArrival(net, switch, edges, stop, arrival):
+    edgesToStop = edges[edges.index(switch):]
+    stopEdge = net.getEdge(edgesToStop[-1])
+    travelTime = getTravelTime(net, edgesToStop[:-1]) + getStopEndPosition(stopEdge, stop) / stopEdge.getSpeed()
+    return arrival - travelTime
+
+
+def findConflicts(options, net, switchRoutes, mergeSignals, signalTimes, platformSignalTimes,
+                  stopEdges, vehicleStopRoutes):
     """find stops that target the same busStop from different branches of the
     prior merge switch and establish their ordering"""
 
@@ -1006,7 +1070,35 @@ def findConflicts(options, net, switchRoutes, mergeSignals, signalTimes, stopEdg
         for busStop, stops in stopRoutes2.items():
             stopRoutes3[busStop] += stops
 
-        for busStop, stops in stopRoutes3.items():
+        stationRoutes = defaultdict(list)
+        for stops in stopRoutes3.values():
+            for edges, stop in stops:
+                stationRoutes[getStopGroup(stop)].append((edges, stop))
+
+        for stopGroup, stops in stationRoutes.items():
+            isStation, busStop = stopGroup
+            if isStation:
+                approaches = {}
+                for edges, stop in stops:
+                    firstStop = stop.firstStopAtSwitch or stop
+                    if firstStop not in approaches or stop is firstStop:
+                        approaches[firstStop] = (edges, stop)
+                stops = list(approaches.values())
+            comparedPlatforms = {stop.busStop for _, stop in stops}
+            unguardedStops = set()
+            if isStation and len(comparedPlatforms) > 1:
+                # An unguarded approach cannot order trains, but a departure can enter tracked signal history.
+                guardedApproaches = []
+                for edges, stop in stops:
+                    firstStop = stop.firstStopAtSwitch or stop
+                    if mergeSignals[(switch, firstStop)][0] is None:
+                        unguardedStops.add(firstStop)
+                    else:
+                        guardedApproaches.append((edges, stop))
+                stops = guardedApproaches
+                comparedPlatforms = {stop.busStop for _, stop in stops}
+            multiplePlatforms = len(comparedPlatforms) > 1
+            passageTimes = platformSignalTimes if multiplePlatforms else signalTimes
             arrivals = []
             for edges, stop in stops:
                 if stop.hasAttribute("arrival"):
@@ -1021,12 +1113,27 @@ def findConflicts(options, net, switchRoutes, mergeSignals, signalTimes, stopEdg
                     numIgnoredStops += 1
                     if not options.writeInactive:
                         continue
-                arrivals.append((arrival, edges, stop))
+                firstStop = stop.firstStopAtSwitch or stop
+                signal, travelTime = mergeSignals[(switch, firstStop)]
+                orderTime = arrival
+                signalTime = arrival - travelTime
+                if multiplePlatforms:
+                    firstArrival = arrival if firstStop is stop else getArrivalSecure(firstStop)
+                    if firstArrival is not None:
+                        orderTime = estimateSwitchArrival(net, switch, edges, firstStop, firstArrival)
+                        signalTime = firstArrival - travelTime + getTimeAfterStop(net, edges[-1], firstStop)
+                    else:
+                        extraEdges = stop.edgesAfterIntermediate or ()
+                        routeToStop = edges + extraEdges
+                        orderTime = estimateSwitchArrival(net, switch, routeToStop, stop, arrival)
+                        signalTime = (arrival - (travelTime + getTravelTime(net, extraEdges))
+                                      + getTimeAfterStop(net, routeToStop[-1], stop))
+                arrivals.append((orderTime, arrival, signalTime, signal, stop))
             arrivals.sort(key=itemgetter(0))
             arrivalsBySignal = defaultdict(list)
-            for (pArrival, pEdges, pStop), (nArrival, nEdges, nStop) in zip(arrivals[:-1], arrivals[1:]):
-                pSignal, pTimeSiSt = mergeSignals[(switch, pEdges)]
-                nSignal, nTimeSiSt = mergeSignals[(switch, nEdges)]
+            for previous, following in zip(arrivals[:-1], arrivals[1:]):
+                pOrderTime, pArrival, pTimeAtSignal, pSignal, pStop = previous
+                _, nArrival, nTimeAtSignal, nSignal, nStop = following
                 if switch == options.debugSwitch:
                     print(pSignal, nSignal, pStop, nStop)
                 if (pSignal != nSignal and pSignal is not None and nSignal is not None
@@ -1056,8 +1163,6 @@ def findConflicts(options, net, switchRoutes, mergeSignals, signalTimes, stopEdg
                     # check for trains that pass the switch in between the
                     # current two trains (heading to another stop) and raise the limit
                     limit = 1
-                    pTimeAtSignal = pArrival - pTimeSiSt
-                    nTimeAtSignal = nArrival - nTimeSiSt
                     end = nTimeAtSignal + options.delay
                     if options.verbose and options.debugSignal == pSignal:
                         print("check vehicles between %s and %s (including delay %s) at signal %s pStop=%s nStop=%s" % (
@@ -1093,8 +1198,8 @@ def findConflicts(options, net, switchRoutes, mergeSignals, signalTimes, stopEdg
                                                                              info, active))
                     else:
                         info = getIntermediateInfo(pStop, nStop)
-                        limit += countPassingTrainsToOtherStops(options, pSignal,
-                                                                busStop, pTimeAtSignal, end, signalTimes)
+                        limit += countOtherSignalPassages(options, pSignal, comparedPlatforms, unguardedStops,
+                                                          pTimeAtSignal, end, passageTimes)
                         conflicts[nSignal].append(Conflict(nStop.prevTripId, pSignal, pStop.prevTripId, limit,
                                                            # attributes for adding comments
                                                            nStop.prevLine, pStop.prevLine,
@@ -1104,8 +1209,8 @@ def findConflicts(options, net, switchRoutes, mergeSignals, signalTimes, stopEdg
                                                            info, active))
                     if options.redundant >= 0:
                         prevBegin = pTimeAtSignal
-                        for p2Arrival, p2Stop in reversed(arrivalsBySignal[pSignal]):
-                            if pArrival - p2Arrival > options.redundant:
+                        for p2OrderTime, p2Arrival, p2TimeAtSignal, _, p2Stop in reversed(arrivalsBySignal[pSignal]):
+                            if pOrderTime - p2OrderTime > options.redundant:
                                 break
                             if (nStop.intermediateStop and pStop.intermediateStop
                                     and nStop.intermediateStop.busStop == pStop.intermediateStop.busStop):
@@ -1117,10 +1222,9 @@ def findConflicts(options, net, switchRoutes, mergeSignals, signalTimes, stopEdg
                                 continue
                             numRedundant += 1
                             numRedundantSwitchConflicts += 1
-                            p2TimeAtSignal = p2Arrival - pTimeSiSt
                             limit += 1
-                            limit += countPassingTrainsToOtherStops(options, pSignal,
-                                                                    busStop, p2TimeAtSignal, prevBegin, signalTimes)
+                            limit += countOtherSignalPassages(options, pSignal, comparedPlatforms, unguardedStops,
+                                                              p2TimeAtSignal, prevBegin, passageTimes)
                             info = getIntermediateInfo(p2Stop, nStop)
                             times = "arrival=%s foeArrival=%s " % (
                                 humanReadableTime(nArrival), humanReadableTime(p2Arrival))
@@ -1139,7 +1243,7 @@ def findConflicts(options, net, switchRoutes, mergeSignals, signalTimes, stopEdg
                 if pSignal is not None and not (
                         options.skipParking and
                         parseBool(pStop.getAttributeSecure("parking", "false"))):
-                    arrivalsBySignal[pSignal].append((pArrival, pStop))
+                    arrivalsBySignal[pSignal].append(previous)
 
         if options.verbose:
             print("Found %s conflicts at switch %s" % (numSwitchConflicts, switch))
@@ -1909,7 +2013,7 @@ def getStopTLS(stopEdges, net):
     # Generates a mapping from traffic lights to associated stop locations
     tls_to_stop = {}
     for key, val in stopEdges.items():
-        stop = key.split("@")[-1]
+        stop = getStationID(key) or key
         node = net.getEdge(val).getFromNode()
         if node.getType() == "rail_signal":
             tl = net.getTLS(node.getID()).getID()
@@ -1926,13 +2030,13 @@ def main(options):
     if options.abortUnordered:
         markOvertaken(options, vehicleStopRoutes, stopRoutes)
     parkingConflicts, foeParkingInsertionConflicts = updateStartedEnded(
-        options, net, stopEdges, stopRoutesBidi, vehicleStopRoutes)
+        options, net, stopEdges, stopRoutesBidi, vehicleStopRoutes, stopRoutes)
 
     mergeSwitches = findMergingSwitches(options, uniqueRoutes, net)
-    signalTimes = computeSignalTimes(options, net, stopRoutes)
+    signalTimes, platformSignalTimes = computeSignalTimes(options, net, stopRoutes)
     switchRoutes, mergeSignals = findStopsAfterMerge(net, stopRoutes, mergeSwitches)
     conflicts, intermediateParkingConflicts = findConflicts(
-        options, net, switchRoutes, mergeSignals, signalTimes, stopEdges, vehicleStopRoutes)
+        options, net, switchRoutes, mergeSignals, signalTimes, platformSignalTimes, stopEdges, vehicleStopRoutes)
 
     foeInsertionConflicts = findFoeInsertionConflicts(options, net, stopEdges, stopRoutesBidi, vehicleStopRoutes)
     insertionConflicts = findInsertionConflicts(options, net, stopEdges, stopRoutesBidi, vehicleStopRoutes, departTimes)
