@@ -52,7 +52,7 @@ if __name__ == "__main__":
     net = sumolib.net.readNet(options.netFile, withInternal=options.internal)
     geomType = 'lane' if options.lanes else 'edge'
 
-    with open(options.outFile, 'w') as outf:
+    with sumolib.openz(os.path.join(os.curdir, options.outFile), 'w') as outf:
         sumolib.xml.writeHeader(outf, root="additional")
         for id, geometry, width in net.getGeometries(options.lanes):
             color = options.iColor if id[0] == ":" else options.color
