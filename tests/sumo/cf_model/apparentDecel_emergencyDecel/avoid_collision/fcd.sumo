@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T09:12:26.814304+00:00 by Eclipse SUMO sumo 1.29.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <fcd-output value="fcd.xml"/>
+        <fcd-output.attributes value="id,pos,speed"/>
+    </output>
+
+    <time>
+        <end value="2"/>
+        <step-length value="0.1"/>
+    </time>
+
+    <processing>
+        <step-method.ballistic value="true"/>
+        <emergency-insert value="true"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
+    <timestep time="0.00">
+        <vehicle id="follower" speed="10.00" pos="91.00"/>
+        <vehicle id="leader" speed="6.00" pos="100.00"/>
+    </timestep>
+    <timestep time="0.10">
+        <vehicle id="follower" speed="9.60" pos="91.98"/>
+        <vehicle id="leader" speed="6.00" pos="100.60"/>
+    </timestep>
+    <timestep time="0.20">
+        <vehicle id="follower" speed="9.20" pos="92.92"/>
+        <vehicle id="leader" speed="6.00" pos="101.20"/>
+    </timestep>
+    <timestep time="0.30">
+        <vehicle id="follower" speed="8.80" pos="93.82"/>
+        <vehicle id="leader" speed="6.00" pos="101.80"/>
+    </timestep>
+    <timestep time="0.40">
+        <vehicle id="follower" speed="8.40" pos="94.68"/>
+        <vehicle id="leader" speed="6.00" pos="102.40"/>
+    </timestep>
+    <timestep time="0.50">
+        <vehicle id="follower" speed="8.00" pos="95.50"/>
+        <vehicle id="leader" speed="6.00" pos="103.00"/>
+    </timestep>
+    <timestep time="0.60">
+        <vehicle id="follower" speed="7.60" pos="96.28"/>
+        <vehicle id="leader" speed="6.00" pos="103.60"/>
+    </timestep>
+    <timestep time="0.70">
+        <vehicle id="follower" speed="7.20" pos="97.02"/>
+        <vehicle id="leader" speed="6.00" pos="104.20"/>
+    </timestep>
+    <timestep time="0.80">
+        <vehicle id="follower" speed="6.80" pos="97.72"/>
+        <vehicle id="leader" speed="6.00" pos="104.80"/>
+    </timestep>
+    <timestep time="0.90">
+        <vehicle id="follower" speed="6.40" pos="98.38"/>
+        <vehicle id="leader" speed="6.00" pos="105.40"/>
+    </timestep>
+    <timestep time="1.00">
+        <vehicle id="follower" speed="6.00" pos="99.00"/>
+        <vehicle id="leader" speed="6.00" pos="106.00"/>
+    </timestep>
+    <timestep time="1.10">
+        <vehicle id="follower" speed="5.60" pos="99.58"/>
+        <vehicle id="leader" speed="6.00" pos="106.60"/>
+    </timestep>
+    <timestep time="1.20">
+        <vehicle id="follower" speed="5.54" pos="100.14"/>
+        <vehicle id="leader" speed="6.00" pos="107.20"/>
+    </timestep>
+    <timestep time="1.30">
+        <vehicle id="follower" speed="5.49" pos="100.69"/>
+        <vehicle id="leader" speed="6.00" pos="107.80"/>
+    </timestep>
+    <timestep time="1.40">
+        <vehicle id="follower" speed="5.45" pos="101.24"/>
+        <vehicle id="leader" speed="6.00" pos="108.40"/>
+    </timestep>
+    <timestep time="1.50">
+        <vehicle id="follower" speed="5.41" pos="101.78"/>
+        <vehicle id="leader" speed="6.00" pos="109.00"/>
+    </timestep>
+    <timestep time="1.60">
+        <vehicle id="follower" speed="5.38" pos="102.32"/>
+        <vehicle id="leader" speed="6.00" pos="109.60"/>
+    </timestep>
+    <timestep time="1.70">
+        <vehicle id="follower" speed="5.35" pos="102.86"/>
+        <vehicle id="leader" speed="6.00" pos="110.20"/>
+    </timestep>
+    <timestep time="1.80">
+        <vehicle id="follower" speed="5.33" pos="103.39"/>
+        <vehicle id="leader" speed="6.00" pos="110.80"/>
+    </timestep>
+    <timestep time="1.90">
+        <vehicle id="follower" speed="5.31" pos="103.92"/>
+        <vehicle id="leader" speed="6.00" pos="111.40"/>
+    </timestep>
+</fcd-export>
