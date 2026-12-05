@@ -22,6 +22,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <utils/sysframe/XMLHelpers.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/MSNet.h>
@@ -163,6 +164,11 @@ MSDevice_Vehroutes::~MSDevice_Vehroutes() {
 bool
 MSDevice_Vehroutes::notifyEnter(SUMOTrafficObject& veh, MSMoveReminder::Notification reason, const MSLane* enteredLane) {
     if (reason == MSMoveReminder::NOTIFICATION_DEPARTED) {
+        if (!myCurrentValid) {
+            // The route's stops, including planned jumps, have been installed by departure.
+            std::string dummyMsg;
+            myCurrentValid = myHolder.hasValidRoute(dummyMsg, myCurrentRoute);
+        }
         if (mySorted && myStateListener.myDevices.count(static_cast<SUMOVehicle*>(&veh)) != 0
                 && myStateListener.myDevices[static_cast<SUMOVehicle*>(&veh)] == this) {
             const SUMOTime departure = myIntendedDepart ? myHolder.getParameter().depart : MSNet::getInstance()->getCurrentTimeStep();
@@ -344,10 +350,18 @@ void
 MSDevice_Vehroutes::writeOutput(const bool hasArrived) const {
     const OptionsCont& oc = OptionsCont::getOptions();
     OutputDevice& routeOut = OptionsCont::getDeviceByOption("vehroute-output");
+    const bool sorted = mySorted && routeOut.isXML();
+    const SUMOTime depart = myIntendedDepart ? myHolder.getParameter().depart : myHolder.getDeparture();
+    if (!myIncludeIncomplete && !myCurrentValid) {
+        if (sorted) {
+            writeSortedOutput(&myRouteInfos, depart, myHolder.getNumericalID(), "");
+        }
+        return;
+    }
     OutputDevice_String stringOut(1);
-    OutputDevice& od = mySorted && routeOut.isXML() ? stringOut : routeOut;
+    OutputDevice& od = sorted ? stringOut : routeOut;
     SUMOVehicleParameter tmp = myHolder.getParameter();
-    tmp.depart = myIntendedDepart ? myHolder.getParameter().depart : myHolder.getDeparture();
+    tmp.depart = depart;
     if (!MSGlobals::gUseMesoSim) {
         if (tmp.wasSet(VEHPARS_DEPARTLANE_SET)) {
             tmp.departLaneProcedure = DepartLaneDefinition::GIVEN;
@@ -394,15 +408,24 @@ MSDevice_Vehroutes::writeOutput(const bool hasArrived) const {
     }
     if (myDUAStyle) {
         const RandomDistributor<ConstMSRoutePtr>* const routeDist = MSRoute::distDictionary("!" + myHolder.getID());
+        std::vector<int> routeIndices;
         if (routeDist != nullptr) {
-            const std::vector<ConstMSRoutePtr>& routes = routeDist->getVals();
-            unsigned index = 0;
-            while (index < routes.size() && routes[index] != myCurrentRoute) {
-                ++index;
-            }
-            od.openTag(SUMO_TAG_ROUTE_DISTRIBUTION).writeAttr(SUMO_ATTR_LAST, index);
-            const std::vector<double>& probs = routeDist->getProbs();
+            const auto& routes = routeDist->getVals();
+            std::string dummyMsg;
             for (int i = 0; i < (int)routes.size(); ++i) {
+                if (myIncludeIncomplete || routes[i] == myCurrentRoute || myHolder.hasValidRoute(dummyMsg, routes[i])) {
+                    routeIndices.push_back(i);
+                }
+            }
+        }
+        if (!routeIndices.empty()) {
+            const auto& routes = routeDist->getVals();
+            const auto selected = std::find_if(routeIndices.begin(), routeIndices.end(), [&](int i) {
+                return routes[i] == myCurrentRoute;
+            });
+            od.openTag(SUMO_TAG_ROUTE_DISTRIBUTION).writeAttr(SUMO_ATTR_LAST, selected - routeIndices.begin());
+            const auto& probs = routeDist->getProbs();
+            for (const int i : routeIndices) {
                 od.setPrecision();
                 od.openTag(SUMO_TAG_ROUTE);
                 od.writeAttr(SUMO_ATTR_COST, routes[i]->getCosts());
@@ -424,15 +447,15 @@ MSDevice_Vehroutes::writeOutput(const bool hasArrived) const {
             writeXMLRoute(od);
         }
     } else {
-        std::string dummyMsg;
-        const int routesToSkip = (myHolder.getParameter().wasSet(VEHPARS_FORCE_REROUTE)
-                                  && !myIncludeIncomplete
-                                  && myReplacedRoutes.size() > 0
-                                  && !myReplacedRoutes[0].isValid ? 1 : 0);
-        if ((int)myReplacedRoutes.size() > routesToSkip) {
+        const auto includeReplacement = [this](const RouteReplaceInfo& replacement) {
+            return myIncludeIncomplete || replacement.isValid;
+        };
+        if (std::any_of(myReplacedRoutes.begin(), myReplacedRoutes.end(), includeReplacement)) {
             od.openTag(SUMO_TAG_ROUTE_DISTRIBUTION);
-            for (int i = routesToSkip; i < (int)myReplacedRoutes.size(); ++i) {
-                writeXMLRoute(od, i);
+            for (int i = 0; i < (int)myReplacedRoutes.size(); ++i) {
+                if (includeReplacement(myReplacedRoutes[i])) {
+                    writeXMLRoute(od, i);
+                }
             }
             writeXMLRoute(od);
             od.closeTag();
@@ -446,7 +469,7 @@ MSDevice_Vehroutes::writeOutput(const bool hasArrived) const {
     XMLHelpers::writeParams(od, myHolder.getParameter());
     od.closeTag();
     od.lf();
-    if (mySorted && routeOut.isXML()) {
+    if (sorted) {
         // numerical id reflects loading order
         writeSortedOutput(&myRouteInfos, tmp.depart, myHolder.getNumericalID(), stringOut.getString());
     }
@@ -624,11 +647,12 @@ MSDevice_Vehroutes::loadState(const SUMOSAXAttributes& attrs) {
         bis >> info;
         bis >> lastIndex;
         bis >> newIndex;
-        bis >> myCurrentValid;
+        bool isValid = false;
+        bis >> isValid;
 
         ConstMSRoutePtr route = MSRoute::dictionary(routeID);
         if (route != nullptr) {
-            myReplacedRoutes.push_back(RouteReplaceInfo(MSEdge::dictionary(edgeID), time, route, info, lastIndex, newIndex, myCurrentValid));
+            myReplacedRoutes.push_back(RouteReplaceInfo(MSEdge::dictionary(edgeID), time, route, info, lastIndex, newIndex, isValid));
         }
     }
     if (mySaveExits && attrs.hasAttribute(SUMO_ATTR_EXITTIMES)) {
@@ -642,6 +666,10 @@ MSDevice_Vehroutes::loadState(const SUMOSAXAttributes& attrs) {
     }
     if (myHolder.hasDeparted()) {
         myLastRouteIndex = myHolder.getRoutePosition();
+        if (!myCurrentValid) {
+            std::string dummyMsg;
+            myCurrentValid = myHolder.hasValidRoute(dummyMsg, myCurrentRoute);
+        }
     }
 }
 
