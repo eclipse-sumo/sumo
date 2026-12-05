@@ -739,6 +739,7 @@ void
 Helper::registerStateListener() {
     if (MSNet::hasInstance()) {
         MSNet::getInstance()->addVehicleStateListener(&myVehicleStateListener);
+        MSNet::getInstance()->enableWarningLog();
         MSNet::getInstance()->addTransportableStateListener(&myTransportableStateListener);
     }
 }
