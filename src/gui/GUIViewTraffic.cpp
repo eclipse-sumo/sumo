@@ -42,6 +42,8 @@
 #include <guisim/GUIVehicleControl.h>
 #include <mesogui/GUIMEVehicle.h>
 #include <mesogui/GUIMEVehicleControl.h>
+#include <mesosim/MELoop.h>
+#include <mesosim/MESegment.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/MSJunctionControl.h>
@@ -180,16 +182,20 @@ GUIViewTraffic::buildColorRainbow(const GUIVisualizationSettings& s, GUIColorSch
     // retrieve range
     bool hasMissingData = false;
     if (objectType == GLO_LANE) {
-        // XXX (see #3409) multi-colors are not currently handled. this is a quick hack
-        if (active == 22) {
-            active = 21; // segment height, fall back to start height
-        } else if (active == 24) {
-            active = 23; // segment incline, fall back to total incline
-        }
         const MSEdgeVector& edges = MSEdge::getAllEdges();
         for (MSEdgeVector::const_iterator it = edges.begin(); it != edges.end(); ++it) {
             if (MSGlobals::gUseMesoSim) {
-                const double val = static_cast<GUIEdge*>(*it)->getColorValue(s, active);
+                const GUIEdge* edge = static_cast<GUIEdge*>(*it);
+                if (active >= 12 && active <= 15) {
+                    for (MESegment* segment = MSGlobals::gMesoNet->getSegmentForEdge(*edge);
+                            segment != nullptr; segment = segment->getNextSegment()) {
+                        const double value = edge->getSegmentColorValue(*segment, active);
+                        minValue = MIN2(minValue, value);
+                        maxValue = MAX2(maxValue, value);
+                    }
+                    continue;
+                }
+                const double val = edge->getColorValue(s, active);
                 if (val == s.MISSING_DATA) {
                     hasMissingData = true;
                     continue;
@@ -199,7 +205,14 @@ GUIViewTraffic::buildColorRainbow(const GUIVisualizationSettings& s, GUIColorSch
             } else {
                 const std::vector<MSLane*>& lanes = (*it)->getLanes();
                 for (std::vector<MSLane*>::const_iterator it_l = lanes.begin(); it_l != lanes.end(); it_l++) {
-                    const double val = static_cast<GUILane*>(*it_l)->getColorValue(s, active);
+                    const GUILane* lane = static_cast<GUILane*>(*it_l);
+                    if (active == 22 || active == 24) {
+                        const auto range = lane->getShape(s.secondaryShape).getSegmentElevationRange(active == 24);
+                        minValue = MIN2(minValue, range.first);
+                        maxValue = MAX2(maxValue, range.second);
+                        continue;
+                    }
+                    const double val = lane->getColorValue(s, active);
                     if (val == s.MISSING_DATA) {
                         hasMissingData = true;
                         continue;

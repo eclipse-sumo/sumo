@@ -1562,7 +1562,7 @@ GNELane::setMultiColor(const GUIVisualizationSettings& s, const GUIColorer& c, R
             return true;
         case 11: // color by inclination  at segment start
             for (int ii = 1; ii < (int)myLaneGeometry.getShape().size(); ++ii) {
-                const double inc = (myLaneGeometry.getShape()[ii].z() - myLaneGeometry.getShape()[ii - 1].z()) / MAX2(POSITION_EPS, myLaneGeometry.getShape()[ii].distanceTo2D(myLaneGeometry.getShape()[ii - 1]));
+                const double inc = myLaneGeometry.getShape().getSegmentGrade(ii - 1);
                 myShapeColors.push_back(c.getScheme().getColor(inc));
             }
             col = c.getScheme().getColor(getColorValue(s, 10));
