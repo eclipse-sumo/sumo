@@ -18,3 +18,6 @@
 
 # The network from the "equil" example from MATSIM 0.3.0
 0_3_0_equil_validation_local
+
+# Preserve full edge shapes through MATSim v2 geometry metadata.
+geometry_roundtrip
