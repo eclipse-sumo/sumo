@@ -1,0 +1,7 @@
+--net-file=$SUMO_HOME/tests/sumo/tls/actuated/crossing/basic/net.net.xml
+--route-files=input_routes.rou.xml
+--additional-files=$SUMO_HOME/tests/sumo/tls/actuated/crossing/basic/input_additional.add.xml,input_additional2.add.xml
+--pedestrian.model=nonInteracting
+--end=65
+--tripinfo-output=tripinfos.xml
+--no-step-log

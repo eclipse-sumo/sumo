@@ -21,7 +21,8 @@
 #include <config.h>
 
 #include <string>
-#include <limits>
+#include <map>
+#include <vector>
 #include <utils/common/SUMOTime.h>
 #include <utils/common/Command.h>
 #include "MSPerson.h"
@@ -64,6 +65,9 @@ public:
     /// @brief remove the specified person from the pedestrian simulation
     void remove(MSTransportableStateAdapter* state);
 
+    /// @brief return the number of pedestrians requesting this traffic light link
+    int getSignalRequestCount(const MSLink* link) const;
+
     /// @brief whether movements on intersections are modelled
     bool usingInternalLanes() {
         return false;
@@ -84,17 +88,31 @@ private:
         MoveToNextEdge(MSTransportable* transportable, MSStageMoving& walk, MSPModel_NonInteracting* model) :
             myParent(walk), myTransportable(transportable), myModel(model) {}
         SUMOTime execute(SUMOTime currentTime);
-        void abortWalk() {
-            myTransportable = nullptr;
-        }
+        void abortWalk();
         const MSTransportable* getTransportable() const {
             return myTransportable;
         }
+        bool isWaitingForSignal() const {
+            return myWaitingLink != nullptr;
+        }
+        SUMOTime getWaitingTime() const;
+        SUMOTime getTotalWaitingTime() const {
+            return myTotalWaitingTime + getWaitingTime();
+        }
+        void saveState(std::ostringstream& out) const;
+        void loadState(std::istringstream& in);
 
     private:
+        void findCrossings(double endPos, SUMOTime currentTime);
+        void setWaitingLink(const MSLink* link);
+
         MSStageMoving& myParent;
         MSTransportable* myTransportable;
         MSPModel_NonInteracting* myModel;
+        std::vector<const MSLink*> myPendingCrossings;
+        const MSLink* myWaitingLink = nullptr;
+        SUMOTime myWaitingSince = -1;
+        SUMOTime myTotalWaitingTime = 0;
 
     private:
         /// @brief Invalidated assignment operator.
@@ -114,15 +132,18 @@ private:
         int getDirection() const;
         virtual Position getPosition(const MSStageMoving& stage, SUMOTime now) const;
         virtual double getAngle(const MSStageMoving& stage, SUMOTime now) const;
-        SUMOTime getWaitingTime() const {
-            return 0;
-        }
+        SUMOTime getWaitingTime() const override;
+        SUMOTime getTotalWaitingTime() const override;
         double getSpeed(const MSStageMoving& stage) const;
         const MSEdge* getNextEdge(const MSStageMoving& stage) const;
         /// @}
 
         /// @brief compute walking time on edge and update state members
         virtual SUMOTime computeDuration(const MSEdge* prev, const MSStageMoving& stage, SUMOTime currentTime);
+        void setEdgePositions(const MSEdge* prev, const MSStageMoving& stage);
+        double getEndPos() const {
+            return myCurrentEndPos;
+        }
         MoveToNextEdge* getCommand() const {
             return myCommand;
         }
@@ -169,5 +190,8 @@ private:
 
     /// @brief the total number of active pedestrians
     int myNumActivePedestrians;
+
+    /// @brief signal demand, independent of the link's pedestrian conflict tracking
+    std::map<const MSLink*, int> mySignalRequests;
 
 };
