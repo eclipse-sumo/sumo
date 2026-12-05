@@ -1,0 +1,74 @@
+TraCITestClient output file. Date: Thu Dec  3 14:39:38 2026
+
+
+-> Command sent: <GetVariable>:
+  domID=171 varID=35 objID=0
+.. Command acknowledged (171), [description: ]
+  CommandID=187  VariableID=35  ObjectID=0 valueDataType=15 compound value with 1 members: [ valueDataType=9 Int value: 0
+ ]
+
+-> Command sent: <SimulationStep>:
+.. Command acknowledged (2), [description: ]
+
+-> Command sent: <GetVariable>:
+  domID=164 varID=115 objID=leader
+.. Command acknowledged (164), [description: ]
+  CommandID=180  VariableID=115  ObjectID=leader valueDataType=15 compound value with 7 members: [ valueDataType=9 Int value: 1
+ valueDataType=12 string value: 4/1to3/1_0
+ valueDataType=11 Double value: 30.00
+ valueDataType=12 string value: ''
+ valueDataType=9 Int value: 0
+ valueDataType=11 Double value: 5.00
+ valueDataType=11 Double value: -1073741824.00
+ ]
+
+-> Command sent: <GetVariable>:
+  domID=164 varID=116 objID=leader
+.. Command acknowledged (164), [description: ]
+  CommandID=180  VariableID=116  ObjectID=leader valueDataType=15 compound value with 17 members: [ valueDataType=9 Int value: 1
+ valueDataType=12 string value: 4/1to3/1_0
+ valueDataType=11 Double value: 30.00
+ valueDataType=12 string value: ''
+ valueDataType=9 Int value: 0
+ valueDataType=11 Double value: 5.00
+ valueDataType=11 Double value: -1073741824.00
+ valueDataType=11 Double value: 29.80
+ valueDataType=11 Double value: -1073741824.00
+ valueDataType=11 Double value: -1073741824.00
+ valueDataType=11 Double value: -1073741824.00
+ valueDataType=12 string value: ''
+ valueDataType=12 string value: ''
+ valueDataType=12 string value: ''
+ valueDataType=12 string value: ''
+ valueDataType=12 string value: ''
+ valueDataType=11 Double value: 0.00
+ ]
+
+-> Command sent: <SetValue>:
+  domID=196 varID=179 objID=follower
+.. Command acknowledged (196), [description: ]
+
+-> Command sent: <SetValue>:
+  domID=196 varID=64 objID=follower
+.. Command acknowledged (196), [description: ]
+
+-> Command sent: <SimulationStep>:
+.. Command acknowledged (2), [description: ]
+
+-> Command sent: <GetVariable>:
+  domID=171 varID=35 objID=0
+.. Command acknowledged (171), [description: ]
+  CommandID=187  VariableID=35  ObjectID=0 valueDataType=15 compound value with 10 members: [ valueDataType=9 Int value: 1
+ valueDataType=12 string value: follower
+ valueDataType=12 string value: leader
+ valueDataType=12 string value: fast
+ valueDataType=12 string value: slow
+ valueDataType=11 Double value: 20.00
+ valueDataType=11 Double value: 1.00
+ valueDataType=12 string value: collision
+ valueDataType=12 string value: 4/1to3/1_0
+ valueDataType=11 Double value: 25.00
+ ]
+
+-> Command sent: <Close>:
+.. Command acknowledged (127), [description: ]
