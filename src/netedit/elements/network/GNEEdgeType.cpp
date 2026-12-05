@@ -51,35 +51,18 @@ GNEEdgeType::GNEEdgeType(GNENet* net, const std::string& ID) :
 
 GNEEdgeType::GNEEdgeType(const GNEEdgeType* edgeType) :
     GNENetworkElement(edgeType->getNet(), edgeType->getID(), SUMO_TAG_TYPE),
-    Parameterised(edgeType->getParametersMap()),
     NBTypeCont::EdgeTypeDefinition(edgeType) {
 }
 
 
 GNEEdgeType::GNEEdgeType(GNENet* net, const std::string& ID, const NBTypeCont::EdgeTypeDefinition* edgeType) :
-    GNENetworkElement(net, ID, SUMO_TAG_TYPE) {
+    GNENetworkElement(net, ID, SUMO_TAG_TYPE),
+    NBTypeCont::EdgeTypeDefinition(edgeType) {
     // create  laneTypes
     for (const auto& laneTypeDef : edgeType->laneTypeDefinitions) {
         GNELaneType* laneType = new GNELaneType(this, laneTypeDef);
         myLaneTypes.push_back(laneType);
     }
-    // copy parameters
-    speed = edgeType->speed;
-    friction = edgeType->friction;
-    priority = edgeType->priority;
-    permissions = edgeType->permissions;
-    spreadType = edgeType->spreadType;
-    oneWay = edgeType->oneWay;
-    discard = edgeType->discard;
-    width = edgeType->width;
-    widthResolution = edgeType->widthResolution;
-    maxWidth = edgeType->maxWidth;
-    minWidth = edgeType->minWidth;
-    sidewalkWidth = edgeType->sidewalkWidth;
-    bikeLaneWidth = edgeType->bikeLaneWidth;
-    restrictions = edgeType->restrictions;
-    attrs = edgeType->attrs;
-    laneTypeDefinitions = edgeType->laneTypeDefinitions;
 }
 
 

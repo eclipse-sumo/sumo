@@ -2216,6 +2216,21 @@ NBEdgeCont::getAllRouterEdges() const {
     return RouterEdgeVector(all.begin(), all.end());
 }
 
+void
+NBEdgeCont::applyTypeParameters() {
+    const auto hasParameters = [](const auto & item) {
+        return !item.second->getParametersMap().empty();
+    };
+    if (std::none_of(myTypeCont.begin(), myTypeCont.end(), hasParameters)) {
+        return;
+    }
+    for (const auto& item : myEdges) {
+        NBEdge* edge = item.second;
+        myTypeCont.getEdgeType(edge->getTypeID())->applyParametersTo(*edge);
+    }
+}
+
+
 bool
 NBEdgeCont::checkConsistency(const NBNodeCont& nc) {
     bool ok = true;

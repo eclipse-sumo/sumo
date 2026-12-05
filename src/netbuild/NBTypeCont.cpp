@@ -96,6 +96,7 @@ NBTypeCont::EdgeTypeDefinition::EdgeTypeDefinition() :
 
 
 NBTypeCont::EdgeTypeDefinition::EdgeTypeDefinition(const EdgeTypeDefinition* edgeType) :
+    Parameterised(edgeType->getParametersMap()),
     speed(edgeType->speed),
     friction(edgeType->friction),
     priority(edgeType->priority),
@@ -157,6 +158,16 @@ NBTypeCont::EdgeTypeDefinition::needsLaneType() const {
     return false;
 }
 
+void
+NBTypeCont::EdgeTypeDefinition::applyParametersTo(Parameterised& target) const {
+    for (const auto& item : getParametersMap()) {
+        if (!target.hasParameter(item.first)) {
+            target.setParameter(item.first, item.second);
+        }
+    }
+}
+
+
 // ---------------------------------------------------------------------------
 // NBTypeCont - methods
 // ---------------------------------------------------------------------------
@@ -201,7 +212,7 @@ NBTypeCont::setEdgeTypeDefaults(int defaultNumLanes,
 }
 
 
-void
+NBTypeCont::EdgeTypeDefinition*
 NBTypeCont::insertEdgeType(const std::string& id, int numLanes, double maxSpeed, int prio,
                            SVCPermissions permissions, LaneSpreadFunction spreadType, double width,
                            bool oneWayIsDefault, double sidewalkWidth, double bikeLaneWidth,
@@ -214,12 +225,14 @@ NBTypeCont::insertEdgeType(const std::string& id, int numLanes, double maxSpeed,
     TypesCont::iterator old = myEdgeTypes.find(id);
     // if exists, then update restrictions and attributes
     if (old != myEdgeTypes.end()) {
+        newType->setParameters(*old->second);
         newType->restrictions.insert(old->second->restrictions.begin(), old->second->restrictions.end());
         newType->attrs.insert(old->second->attrs.begin(), old->second->attrs.end());
         delete old->second;
     }
     // insert it in types
     myEdgeTypes[id] = newType;
+    return newType;
 }
 
 
@@ -348,6 +361,7 @@ NBTypeCont::copyEdgeTypeRestrictionsAndAttrs(const std::string& fromId, const st
     }
     to->second->restrictions.insert(from->second->restrictions.begin(), from->second->restrictions.end());
     to->second->attrs.insert(from->second->attrs.begin(), from->second->attrs.end());
+    from->second->applyParametersTo(*to->second);
     return true;
 }
 
@@ -456,6 +470,7 @@ NBTypeCont::writeEdgeTypes(OutputDevice& into,  const std::set<std::string>& typ
                 into.closeTag();
             }
         }
+        XMLHelpers::writeParams(into, *edgeType.second);
         // close edge type tag
         into.closeTag();
     }
