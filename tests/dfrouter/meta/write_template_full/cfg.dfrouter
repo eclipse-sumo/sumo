@@ -64,7 +64,7 @@
         <time-factor value="60" type="TIME" help="Multiply flow times with TIME to get seconds"/>
         <time-offset value="0" type="TIME" help="Subtracts TIME seconds from (scaled) flow times"/>
         <time-step value="60" type="TIME" help="Expected distance between two successive data sets"/>
-        <calibrator-output value="false" synonymes="write-calibrators" deprecated="write-calibrators" type="BOOL" help="Write calibrators to FILE"/>
+        <calibrator-output value="false" synonymes="write-calibrators" deprecated="write-calibrators" type="BOOL" help="Add calibrator flows for in-between detectors to the emitters output"/>
         <include-unused-routes value="false" type="BOOL" help="Include routes in the output which have no vehicles"/>
         <revalidate-flows value="false" type="BOOL" help="Checks whether detectors with calculated flow 0 can attract additional traffic"/>
         <remove-empty-detectors value="false" type="BOOL" help="Removes empty detectors from the list"/>
