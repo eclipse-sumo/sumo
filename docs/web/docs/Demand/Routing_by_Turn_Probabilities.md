@@ -139,3 +139,5 @@ have. With the default of 2.0, a route may contain twice as many edges
 as the network has. Any route longer than this size will be marked as
 invalid. We assume that for each network this number has to be chosen
 again.
+
+Set **--max-route-length** {{DT_FLOAT}} to end a route after the first whole edge that reaches the specified length in meters. The length includes the first edge. A route still ends at a sink if it reaches the sink first. The default value of 0 disables the distance limit.
