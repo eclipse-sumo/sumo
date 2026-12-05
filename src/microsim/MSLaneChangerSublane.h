@@ -89,7 +89,8 @@ protected:
     bool continueChangeSublane(MSVehicle* vehicle, ChangerIt& from);
 
     ///  @brief change by the specified amount and return whether a new lane was entered
-    bool startChangeSublane(MSVehicle* vehicle, ChangerIt& from, double latDist, double maneuverDist);
+    bool startChangeSublane(MSVehicle* vehicle, ChangerIt& from, double latDist, double maneuverDist,
+                            int previousState, double previousManeuverDist);
 
     /// @brief check whether the given vehicle has entered the new lane 'to->lane' during a sublane LC-step
     bool checkChangeToNewLane(MSVehicle* vehicle, const int direction, ChangerIt from, ChangerIt to);

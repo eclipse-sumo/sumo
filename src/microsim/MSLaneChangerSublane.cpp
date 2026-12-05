@@ -137,12 +137,8 @@ MSLaneChangerSublane::change() {
         }
 #endif
 
-        bool changed;
-        // let TraCI influence the wish to change lanes during non-actionsteps
-        checkTraCICommands(vehicle);
-
         // Resume change
-        changed = continueChangeSublane(vehicle, myCandi);
+        const bool changed = continueChangeSublane(vehicle, myCandi);
 #ifdef DEBUG_ACTIONSTEPS
         if (DEBUG_COND) {
             std::cout << SIMTIME << " veh '" << vehicle->getID() << "' lcm->maneuverDist=" << vehicle->getLaneChangeModel().getManeuverDist()
@@ -240,7 +236,8 @@ MSLaneChangerSublane::change() {
             std::cout << SIMTIME << " veh '" << vehicle->getID() << "' performing sublane change..." << std::endl;
         }
 #endif
-        const bool changed = startChangeSublane(vehicle, myCandi, decision.latDist, decision.maneuverDist);
+        const bool changed = startChangeSublane(vehicle, myCandi, decision.latDist, decision.maneuverDist,
+                                                vehicle->getLaneChangeModel().getPrevState(), vehicle->getLaneChangeModel().getPreviousManeuverDist());
         if (!changed) {
             registerUnchanged(vehicle);
         }
@@ -318,6 +315,10 @@ MSLaneChangerSublane::checkChangeHelper(MSVehicle* vehicle, int laneOffset, Lane
 //          (used to continue sublane changing in non-action steps).
 bool
 MSLaneChangerSublane::continueChangeSublane(MSVehicle* vehicle, ChangerIt& from) {
+    // A new TraCI request can replace the remaining distance before the next action step.
+    const int previousState = vehicle->getLaneChangeModel().getOwnState();
+    const double previousManeuverDist = vehicle->getLaneChangeModel().getPreviousManeuverDist();
+    checkTraCICommands(vehicle);
     // lateral distance to complete maneuver
     double remLatDist = vehicle->getLaneChangeModel().getManeuverDist();
     if (remLatDist == 0) {
@@ -333,13 +334,14 @@ MSLaneChangerSublane::continueChangeSublane(MSVehicle* vehicle, ChangerIt& from)
     }
 #endif
 
-    const bool changed = startChangeSublane(vehicle, from, nextLatDist, remLatDist);
+    const bool changed = startChangeSublane(vehicle, from, nextLatDist, remLatDist, previousState, previousManeuverDist);
     return changed;
 }
 
 
 bool
-MSLaneChangerSublane::startChangeSublane(MSVehicle* vehicle, ChangerIt& from, double latDist, double maneuverDist) {
+MSLaneChangerSublane::startChangeSublane(MSVehicle* vehicle, ChangerIt& from, double latDist, double maneuverDist,
+        int previousState, double previousManeuverDist) {
     if (vehicle->isRemoteControlled()) {
         return false;
     }
@@ -410,12 +412,12 @@ MSLaneChangerSublane::startChangeSublane(MSVehicle* vehicle, ChangerIt& from, do
                   << std::endl;
     }
 #endif
-    const bool completedPriorManeuver = fabs(vehicle->getLaneChangeModel().getPreviousManeuverDist()) < NUMERICAL_EPS;
+    const bool completedPriorManeuver = fabs(previousManeuverDist) < NUMERICAL_EPS;
     const bool completedManeuver = fabs(maneuverDist - latDist) < NUMERICAL_EPS;
     vehicle->getLaneChangeModel().updateSafeLatDist(latDist);
 
     // current maneuver is aborted when direction or reason changes
-    const int priorReason = vehicle->getLaneChangeModel().getPrevState() & LCA_CHANGE_REASONS & ~LCA_SUBLANE;
+    const int priorReason = previousState & LCA_CHANGE_REASONS & ~LCA_SUBLANE;
     const int reason = vehicle->getLaneChangeModel().getOwnState() & LCA_CHANGE_REASONS & ~LCA_SUBLANE;
 #ifdef DEBUG_MANEUVER
     if (DEBUG_COND) {
@@ -424,16 +426,15 @@ MSLaneChangerSublane::startChangeSublane(MSVehicle* vehicle, ChangerIt& from, do
                   << " completedManeuver=" << completedManeuver
                   << " priorReason=" << toString((LaneChangeAction)priorReason)
                   << " reason=" << toString((LaneChangeAction)reason)
-                  << " priorManeuverDist=" << vehicle->getLaneChangeModel().getPreviousManeuverDist()
+                  << " priorManeuverDist=" << previousManeuverDist
                   << " maneuverDist=" << maneuverDist
                   << " latDist=" << latDist
                   << std::endl;
     }
 #endif
-    if (!completedManeuver && !completedPriorManeuver && priorReason != 0 &&
-            (vehicle->getLaneChangeModel().getPreviousManeuverDist() * latDist < 0
-             || priorReason != reason)) {
-        const int priorDirection = vehicle->getLaneChangeModel().getPreviousManeuverDist() > 0 ? 1 : -1;
+    if (!completedManeuver && !completedPriorManeuver && priorReason != 0
+            && (previousManeuverDist * latDist < 0 || priorReason != reason)) {
+        const int priorDirection = previousManeuverDist > 0 ? 1 : -1;
         // original from cannot be reconstructed
 #ifdef DEBUG_MANEUVER
         if (DEBUG_COND) {
@@ -444,7 +445,12 @@ MSLaneChangerSublane::startChangeSublane(MSVehicle* vehicle, ChangerIt& from, do
         outputLCEnded(vehicle, from, from, priorDirection);
     }
 
-    outputLCStarted(vehicle, from, to, direction, maneuverDist);
+    const bool newTraCIManeuver = (reason & LCA_TRACI) != 0
+                                  && (completedPriorManeuver || previousManeuverDist * maneuverDist < 0);
+    if (newTraCIManeuver || priorReason != reason
+            || (previousState & (LCA_STAY | LCA_BLOCKED)) != 0) {
+        outputLCStarted(vehicle, from, to, direction, maneuverDist);
+    }
     vehicle->getLaneChangeModel().setManeuverDist(maneuverDist - latDist);
     const bool changedToNewLane = checkChangeToNewLane(vehicle, direction, from, to);
 
@@ -559,17 +565,10 @@ MSLaneChangerSublane::outputLCStarted(MSVehicle* vehicle, ChangerIt& from, Chang
     if (MSAbstractLaneChangeModel::haveLCOutput() && MSAbstractLaneChangeModel::enabledOutputLCStarted()
             // non-sublane change started
             && ((vehicle->getLaneChangeModel().getOwnState() & (LCA_CHANGE_REASONS & ~LCA_SUBLANE)) != 0)
-            && ((vehicle->getLaneChangeModel().getOwnState() & LCA_STAY) == 0)
-            // no changing for the same reason in previous step (either not wanted or blocked)
-            && ((vehicle->getLaneChangeModel().getPrevState() & LCA_CHANGE_REASONS & ~LCA_SUBLANE) !=
-                (vehicle->getLaneChangeModel().getOwnState() & LCA_CHANGE_REASONS & ~LCA_SUBLANE)
-                || ((vehicle->getLaneChangeModel().getPrevState() & LCA_STAY) != 0)
-                || ((vehicle->getLaneChangeModel().getPrevState() & LCA_BLOCKED) != 0))
-       ) {
+            && ((vehicle->getLaneChangeModel().getOwnState() & LCA_STAY) == 0)) {
 #ifdef DEBUG_STATE
         if (DEBUG_COND) {
             std::cout << SIMTIME << " veh=" << vehicle->getID() << " laneChangeStarted state=" << toString((LaneChangeAction)vehicle->getLaneChangeModel().getOwnState())
-                      << " prevState=" << toString((LaneChangeAction)vehicle->getLaneChangeModel().getPrevState())
                       << " filter=" << toString((LaneChangeAction)(LCA_CHANGE_REASONS & ~LCA_SUBLANE))
                       << " filtered=" << toString((LaneChangeAction)(vehicle->getLaneChangeModel().getOwnState() & (LCA_CHANGE_REASONS & ~LCA_SUBLANE)))
                       << "\n";
@@ -860,7 +859,8 @@ MSLaneChangerSublane::checkChangeOpposite(
         }
 #endif
         vehicle->getLaneChangeModel().setOwnState(state);
-        return startChangeSublane(vehicle, myCandi, latDist, maneuverDist);
+        return startChangeSublane(vehicle, myCandi, latDist, maneuverDist,
+                                  vehicle->getLaneChangeModel().getPrevState(), vehicle->getLaneChangeModel().getPreviousManeuverDist());
     } else {
         vehicle->getLaneChangeModel().setSpeedLat(0);
         return false;
