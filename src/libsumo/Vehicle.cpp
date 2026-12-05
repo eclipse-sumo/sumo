@@ -2737,7 +2737,7 @@ Vehicle::subscribeLeader(const std::string& vehID, double dist, double begin, do
 
 void
 Vehicle::addSubscriptionFilterLanes(const std::vector<int>& lanes, bool noOpposite, double downstreamDist, double upstreamDist) {
-    Subscription* s = Helper::addSubscriptionFilter(SUBS_FILTER_LANES);
+    Subscription* s = Helper::addSubscriptionFilter(SUBS_FILTER_LANES, myContextSubscriptionResults);
     if (s != nullptr) {
         s->filterLanes = lanes;
     }
@@ -2755,13 +2755,13 @@ Vehicle::addSubscriptionFilterLanes(const std::vector<int>& lanes, bool noOpposi
 
 void
 Vehicle::addSubscriptionFilterNoOpposite() {
-    Helper::addSubscriptionFilter(SUBS_FILTER_NOOPPOSITE);
+    Helper::addSubscriptionFilter(SUBS_FILTER_NOOPPOSITE, myContextSubscriptionResults);
 }
 
 
 void
 Vehicle::addSubscriptionFilterDownstreamDistance(double dist) {
-    Subscription* s = Helper::addSubscriptionFilter(SUBS_FILTER_DOWNSTREAM_DIST);
+    Subscription* s = Helper::addSubscriptionFilter(SUBS_FILTER_DOWNSTREAM_DIST, myContextSubscriptionResults);
     if (s != nullptr) {
         s->filterDownstreamDist = dist;
     }
@@ -2770,7 +2770,7 @@ Vehicle::addSubscriptionFilterDownstreamDistance(double dist) {
 
 void
 Vehicle::addSubscriptionFilterUpstreamDistance(double dist) {
-    Subscription* s = Helper::addSubscriptionFilter(SUBS_FILTER_UPSTREAM_DIST);
+    Subscription* s = Helper::addSubscriptionFilter(SUBS_FILTER_UPSTREAM_DIST, myContextSubscriptionResults);
     if (s != nullptr) {
         s->filterUpstreamDist = dist;
     }
@@ -2816,14 +2816,14 @@ Vehicle::addSubscriptionFilterLCManeuver(int direction, bool noOpposite, double 
 
 void
 Vehicle::addSubscriptionFilterLeadFollow(const std::vector<int>& lanes) {
-    Helper::addSubscriptionFilter(SUBS_FILTER_LEAD_FOLLOW);
+    Helper::addSubscriptionFilter(SUBS_FILTER_LEAD_FOLLOW, myContextSubscriptionResults);
     addSubscriptionFilterLanes(lanes);
 }
 
 
 void
 Vehicle::addSubscriptionFilterTurn(double downstreamDist, double foeDistToJunction) {
-    Subscription* s = Helper::addSubscriptionFilter(SUBS_FILTER_TURN);
+    Subscription* s = Helper::addSubscriptionFilter(SUBS_FILTER_TURN, myContextSubscriptionResults);
     if (downstreamDist != INVALID_DOUBLE_VALUE) {
         addSubscriptionFilterDownstreamDistance(downstreamDist);
     }
@@ -2835,16 +2835,17 @@ Vehicle::addSubscriptionFilterTurn(double downstreamDist, double foeDistToJuncti
 
 void
 Vehicle::addSubscriptionFilterVClass(const std::vector<std::string>& vClasses) {
-    Subscription* s = Helper::addSubscriptionFilter(SUBS_FILTER_VCLASS);
+    const SVCPermissions permissions = parseVehicleClasses(vClasses);
+    Subscription* s = Helper::addSubscriptionFilter(SUBS_FILTER_VCLASS, myContextSubscriptionResults);
     if (s != nullptr) {
-        s->filterVClasses = parseVehicleClasses(vClasses);
+        s->filterVClasses = permissions;
     }
 }
 
 
 void
 Vehicle::addSubscriptionFilterVType(const std::vector<std::string>& vTypes) {
-    Subscription* s = Helper::addSubscriptionFilter(SUBS_FILTER_VTYPE);
+    Subscription* s = Helper::addSubscriptionFilter(SUBS_FILTER_VTYPE, myContextSubscriptionResults);
     if (s != nullptr) {
         s->filterVTypes.insert(vTypes.begin(), vTypes.end());
     }
@@ -2853,7 +2854,7 @@ Vehicle::addSubscriptionFilterVType(const std::vector<std::string>& vTypes) {
 
 void
 Vehicle::addSubscriptionFilterFieldOfVision(double openingAngle) {
-    Subscription* s = Helper::addSubscriptionFilter(SUBS_FILTER_FIELD_OF_VISION);
+    Subscription* s = Helper::addSubscriptionFilter(SUBS_FILTER_FIELD_OF_VISION, myContextSubscriptionResults);
     if (s != nullptr) {
         s->filterFieldOfVisionOpeningAngle = openingAngle;
     }
@@ -2862,7 +2863,7 @@ Vehicle::addSubscriptionFilterFieldOfVision(double openingAngle) {
 
 void
 Vehicle::addSubscriptionFilterLateralDistance(double lateralDist, double downstreamDist, double upstreamDist) {
-    Subscription* s = Helper::addSubscriptionFilter(SUBS_FILTER_LATERAL_DIST);
+    Subscription* s = Helper::addSubscriptionFilter(SUBS_FILTER_LATERAL_DIST, myContextSubscriptionResults);
     if (s != nullptr) {
         s->filterLateralDist = lateralDist;
     }
