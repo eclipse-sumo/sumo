@@ -180,6 +180,7 @@
         <xsd:complexContent>
             <xsd:extension base="personType">
                 <xsd:attribute name="state" type="xsd:string" use="required"/>
+                <xsd:attribute name="origin" type="xsd:string" use="optional"/>
             </xsd:extension>
         </xsd:complexContent>
     </xsd:complexType>
@@ -188,6 +189,7 @@
         <xsd:complexContent>
             <xsd:extension base="containerType">
                 <xsd:attribute name="state" type="xsd:string" use="required"/>
+                <xsd:attribute name="origin" type="xsd:string" use="optional"/>
             </xsd:extension>
         </xsd:complexContent>
     </xsd:complexType>
