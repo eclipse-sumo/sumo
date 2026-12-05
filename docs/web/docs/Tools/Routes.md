@@ -457,6 +457,8 @@ vehicle2:363.66,497.79 1498.46,989.78 2008.64,498.82
 
 As an alternative input, [fcd-output](../Simulation/Output/FCDOutput.md) files (or similar files that contain attributes `id`, `x` and `y`) are supported.
 
+The tool also accepts SUMO `<poly>` elements, including exports from [route2poly.py](#route2polypy). Each polygon ID becomes a route ID, and the tool maps the vertices in order. Set `geo="true"` on geographic polygons or use `--geo` for an entire input. Use `--direction` to compare the polyline direction with candidate edges and `--fill-gaps` to connect sparse vertices across intermediate edges.
+
 The output is a standard sumo route file
 
 ```xml
