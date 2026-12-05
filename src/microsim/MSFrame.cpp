@@ -335,6 +335,8 @@ MSFrame::fillOptions() {
 
     oc.doRegister("collision-output", new Option_FileName());
     oc.addDescription("collision-output", "Output", TL("Write collision information into FILE"));
+    oc.doRegister("teleport-output", new Option_FileName());
+    oc.addDescription("teleport-output", "Output", TL("Write vehicle teleport information into FILE"));
 
     oc.doRegister("edgedata-output", new Option_FileName());
     oc.addDescription("edgedata-output", "Output", TL("Write aggregated traffic statistics for all edges into FILE"));
@@ -935,6 +937,7 @@ MSFrame::buildStreams() {
     OptionsCont::createDeviceByOption("lanechange-output", "lanechanges");
     OptionsCont::createDeviceByOption("stop-output", "stops", "stopinfo_file.xsd");
     OptionsCont::createDeviceByOption("collision-output", "collisions", "collision_file.xsd");
+    OptionsCont::createDeviceByOption("teleport-output", "teleports", "teleport_file.xsd");
     OptionsCont::createDeviceByOption("statistic-output", "statistics", "statistic_file.xsd");
     OptionsCont::createDeviceByOption("deadlock-output", "additional", "additional_file.xsd");
 

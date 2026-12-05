@@ -36,6 +36,7 @@
 #include <typeinfo>
 #include <algorithm>
 #include <cassert>
+#include <tuple>
 #include <vector>
 #include <ctime>
 
@@ -641,6 +642,47 @@ MSNet::writeCollisions() const {
             od.closeTag();
         }
     }
+}
+
+
+void
+MSNet::recordTeleport(SUMOTime time, const SUMOTrafficObject& vehicle, const MSEdge& edge,
+                      const char* reason, bool removed, const MSLane* lane, int segment) {
+    if (OptionsCont::getOptions().isSet("teleport-output")) {
+        std::lock_guard<std::mutex> lock(myTeleportMutex);
+        myTeleports.push_back({time, vehicle.getID(), edge.getID(), lane == nullptr ? "" : lane->getID(), segment, reason, removed});
+    }
+}
+
+
+void
+MSNet::writeTeleports() {
+    if (myTeleports.empty()) {
+        return;
+    }
+    // Movement workers can report teleports in any order.
+    std::sort(myTeleports.begin(), myTeleports.end(), [](const Teleport& a, const Teleport& b) {
+        return std::tie(a.time, a.vehicle, a.edge, a.lane, a.segment)
+               < std::tie(b.time, b.vehicle, b.edge, b.lane, b.segment);
+    });
+    OutputDevice& out = OptionsCont::getDeviceByOption("teleport-output");
+    for (const Teleport& event : myTeleports) {
+        out.openTag("teleport");
+        out.writeAttr(SUMO_ATTR_TIME, time2string(event.time));
+        out.writeAttr(SUMO_ATTR_ID, event.vehicle, false, true);
+        out.writeAttr(SUMO_ATTR_EDGE, event.edge, false, true);
+        if (!event.lane.empty()) {
+            out.writeAttr(SUMO_ATTR_LANE, event.lane, false, true);
+        }
+        if (event.segment >= 0) {
+            out.writeAttr(SUMO_ATTR_SEGMENT, event.segment);
+        }
+        out.writeAttr("reason", event.reason);
+        out.writeAttr("removed", event.removed);
+        out.closeTag();
+    }
+    myTeleports.clear();
+    out.flush();
 }
 
 
@@ -1304,6 +1346,7 @@ MSNet::writeOutput() {
     if (OptionsCont::getOptions().isSet("collision-output")) {
         writeCollisions();
     }
+    writeTeleports();
 }
 
 
