@@ -1,0 +1,7 @@
+<routes>
+    <route id="shared" edges="beg middle end rend"/>
+    <vehicle id="finished" depart="0" route="shared"/>
+    <flow id="service" begin="1" end="253" period="100" route="shared"/>
+    <vehicle id="active" depart="15" route="shared"/>
+    <vehicle id="future" depart="250" route="shared"/>
+</routes>
