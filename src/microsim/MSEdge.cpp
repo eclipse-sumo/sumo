@@ -59,6 +59,7 @@
 MSEdge::DictType MSEdge::myDict;
 std::unordered_map<std::string_view, MSEdge*> MSEdge::myHashDict;
 MSEdgeVector MSEdge::myEdges;
+std::vector<double> MSEdge::myParamRestrictions;
 SVCPermissions MSEdge::myMesoIgnoredVClasses(0);
 DepartLaneDefinition MSEdge::myDefaultDepartLaneDefinition(DepartLaneDefinition::DEFAULT);
 int MSEdge::myDefaultDepartLane(0);
@@ -1113,6 +1114,39 @@ MSEdge::getRoutingSpeed() const {
 }
 
 
+void
+MSEdge::setParameter(const std::string& key, const std::string& value) {
+    const auto& keys = MSGlobals::gRestrictionParams;
+    const auto it = std::find(keys.begin(), keys.end(), key);
+    if (it != keys.end()) {
+        const double limit = StringUtils::toDouble(value);
+        const size_t offset = (size_t)getNumericalID() * keys.size();
+        if (myParamRestrictions.size() < offset + keys.size()) {
+            myParamRestrictions.resize(offset + keys.size(), 1e40);
+        }
+        myParamRestrictions[offset + (it - keys.begin())] = limit;
+        MSRoutingEngine::invalidateCCHRestrictions();
+    }
+    Parameterised::setParameter(key, value);
+}
+
+
+bool
+MSEdge::restricts(const SUMOVehicle* const vehicle) const {
+    if (vehicle != nullptr) {
+        const auto& requirements = vehicle->getVehicleType().getParameter().paramRestrictions;
+        const size_t offset = (size_t)getNumericalID() * requirements.size();
+        for (size_t i = 0; i < requirements.size(); ++i) {
+            const double limit = offset + i < myParamRestrictions.size() ? myParamRestrictions[offset + i] : 1e40;
+            if (requirements[i] > limit) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+
 bool
 MSEdge::dictionary(const std::string& id, MSEdge* ptr) {
     const DictType::iterator it = myDict.lower_bound(id);
@@ -1168,6 +1202,7 @@ MSEdge::clear() {
     }
     myDict.clear();
     myEdges.clear();
+    std::vector<double>().swap(myParamRestrictions);
 }
 
 

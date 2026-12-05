@@ -25,6 +25,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
+
 #include <iostream>
 #include <iomanip>
 #include <fstream>
@@ -675,6 +677,9 @@ MSFrame::fillOptions() {
     oc.addDescription("routing-algorithm", "Routing",
                       "Select among routing algorithms ['dijkstra', 'astar', 'CH', 'CHWrapper', 'CCH']");
 
+    oc.doRegister("restriction-params", new Option_StringVector());
+    oc.addDescription("restriction-params", "Routing", TL("Comma separated list of param keys to compare for additional restrictions"));
+
     oc.doRegister("weights.random-factor", new Option_Float(1.));
     oc.addDescription("weights.random-factor", "Routing", TL("Edge weights for routing are dynamically disturbed by a random factor drawn uniformly from [1,FLOAT)"));
 
@@ -951,6 +956,11 @@ bool
 MSFrame::checkOptions() {
     OptionsCont& oc = OptionsCont::getOptions();
     bool ok = true;
+    const std::string algorithm = oc.getString("routing-algorithm");
+    if (oc.isSet("restriction-params") && (algorithm == "CH" || algorithm == "CHWrapper")) {
+        WRITE_ERRORF(TL("Routing algorithm '%' does not support restriction-params"), algorithm);
+        ok = false;
+    }
     if (oc.getBool("ignore.routeelements")) {
         oc.resetWritable("route-files");
         oc.resetDefault("route-files");
@@ -1200,6 +1210,13 @@ MSFrame::setMSGlobals(OptionsCont& oc) {
     MSGlobals::gRemoveGridlocked = oc.getBool("time-to-teleport.remove");
     MSGlobals::gCheck4Accidents = !oc.getBool("ignore-accidents");
     MSGlobals::gCheckRoutes = !oc.getBool("ignore-route-errors");
+    auto& keys = MSGlobals::gRestrictionParams;
+    keys.clear();
+    for (const std::string& key : oc.getStringVector("restriction-params")) {
+        if (std::find(keys.begin(), keys.end(), key) == keys.end()) {
+            keys.push_back(key);
+        }
+    }
     MSGlobals::gEmergencyInsert = oc.getBool("emergency-insert");
     MSGlobals::gWeightsSeparateTurns = oc.getFloat("weights.separate-turns");
     MSGlobals::gStartupWaitThreshold = string2time(oc.getString("startup-wait-threshold"));

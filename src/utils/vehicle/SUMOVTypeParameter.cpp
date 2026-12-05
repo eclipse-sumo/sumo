@@ -784,6 +784,7 @@ SUMOVTypeParameter::getManoeuverAngleTimesS() const {
 
 void
 SUMOVTypeParameter::cacheParamRestrictions(const std::vector<std::string>& restrictionKeys) {
+    paramRestrictions.clear();
     for (const std::string& key : restrictionKeys) {
         paramRestrictions.push_back(StringUtils::toDouble(getParameter(key, "0")));
     }

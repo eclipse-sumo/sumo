@@ -124,7 +124,7 @@ by some of the applications that implement CCH ([sumo](sumo.md),
 |---|---|---|---|---|---|
 | Time-dependent weights (**--weight-files**, **--weight-period**) | yes | yes | no (rebuilds per period) | no (rebuilds per period) | partial (duarouter only) |
 | Edge permissions / vClass restrictions | yes | yes | no (use CHWrapper) | yes | yes |
-| **--restriction-params** | yes | yes | no | yes | partial (duarouter only) |
+| **--restriction-params** | yes | yes | no | no | partial (sumo and duarouter) |
 | Per-query prohibitions (rerouter / TraCI closures not already reflected as a live permission change) | yes | yes | yes | yes | falls back to embedded A\* |
 | **--weights.priority-factor** | yes | yes | yes | yes | yes |
 | **--weights.random-factor** | yes (exact, per query) | yes (exact, per query) | not supported | not supported | approximated: one frozen realization per metric (sumo keeps several with **--device.rerouting.cch-ensemble**) |
