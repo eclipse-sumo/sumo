@@ -68,3 +68,6 @@ repeat_disconnected
 
 # see #14992
 repeat_reset
+
+# Vehicles and flows sharing a public ID use their own route definitions.
+shared_flow_vehicle_id
