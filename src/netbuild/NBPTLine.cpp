@@ -71,7 +71,7 @@ NBPTLine::getStops() {
 
 
 void
-NBPTLine::write(OutputDevice& device) {
+NBPTLine::write(OutputDevice& device, const std::map<std::string, std::string>& stopIDs) {
     device.openTag(SUMO_TAG_PT_LINE);
     device.writeAttr(SUMO_ATTR_ID, myPTLineId);
     if (!myName.empty()) {
@@ -108,7 +108,7 @@ NBPTLine::write(OutputDevice& device) {
 
     for (auto& myPTStop : myPTStops) {
         device.openTag(SUMO_TAG_BUS_STOP);
-        device.writeAttr(SUMO_ATTR_ID, myPTStop->getID());
+        device.writeAttr(SUMO_ATTR_ID, myPTStop->getOutputID(stopIDs));
         device.writeAttr(SUMO_ATTR_NAME, StringUtils::escapeXML(myPTStop->getName()));
         device.closeTag();
     }

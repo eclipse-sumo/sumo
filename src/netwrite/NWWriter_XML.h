@@ -106,12 +106,16 @@ private:
      */
     static void writeTrafficLights(const std::string& prefix, NBTrafficLightLogicCont& tc, NBEdgeCont& ec);
 
+    /// @brief Builds unique export IDs for stops with the selected name or parameter.
+    static std::map<std::string, std::string> getPTStopOutputIDs(const OptionsCont& oc, const NBPTStopCont& sc);
+
     /** @brief Writes the pt stops file
      * @param[in] oc The options to use
-     * @param[in] nc The pt stop container from which to read data
+     * @param[in] sc The pt stop container from which to read data
+     * @param[in] stopIDs Generated stop IDs keyed by original ID
      */
-    static void writePTStops(const OptionsCont& oc, NBPTStopCont& ec);
-    static void writePTLines(const OptionsCont& cont, NBPTLineCont& lc);
+    static void writePTStops(const OptionsCont& oc, const NBPTStopCont& sc, const std::map<std::string, std::string>& stopIDs);
+    static void writePTLines(const OptionsCont& oc, NBPTLineCont& lc, const std::map<std::string, std::string>& stopIDs);
 
     /// @brief writes imported parking areas to file
     static void writeParkingAreas(const OptionsCont& cont, NBParkingCont& pc, NBEdgeCont& ec);
