@@ -14,13 +14,15 @@
 
 import os
 import sys
+from pathlib import Path
 
 sys.path.append(os.path.join(os.environ["SUMO_HOME"], "tools"))
 import sumolib  # noqa
 import traci  # noqa
 
 
-net = os.path.join(os.environ["SUMO_HOME"], "tests", "sumo", "three_split.net.xml")
+# The test network belongs to the checkout, including when SUMO is installed from a wheel.
+net = str(Path(__file__).resolve().parents[4] / "sumo" / "three_split.net.xml")
 traci.start([sumolib.checkBinary("sumo"), "-n", net, "-a", "input_additional.add.xml",
              "--no-step-log", "--no-duration-log"] + sys.argv[1:])
 
