@@ -45,6 +45,7 @@ SUMOTime MSGlobals::gTimeToImpatience;
 bool MSGlobals::gCheck4Accidents;
 
 bool MSGlobals::gCheckRoutes;
+std::vector<std::string> MSGlobals::gRestrictionParams;
 bool MSGlobals::gEmergencyInsert;
 
 SUMOTime MSGlobals::gLaneChangeDuration;

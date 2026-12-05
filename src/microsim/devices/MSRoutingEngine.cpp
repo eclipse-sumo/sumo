@@ -209,6 +209,19 @@ MSRoutingEngine::getEffort(const MSEdge* const e, const SUMOVehicle* const v, do
 
 
 double
+MSRoutingEngine::getRestrictedEffort(const MSEdge* const e, const SUMOVehicle* const v, double t) {
+    // Dijkstra and A* test route edges. CCH also evaluates costs on internal junction links.
+    return !e->isInternal() && e->restricts(v) ? std::numeric_limits<double>::infinity() : myEffortFunc(e, v, t);
+}
+
+
+double
+MSRoutingEngine::getRestrictedTravelTime(const MSEdge* const e, const SUMOVehicle* const v, double t) {
+    return !e->isInternal() && e->restricts(v) ? std::numeric_limits<double>::infinity() : MSNet::getTravelTime(e, v, t);
+}
+
+
+double
 MSRoutingEngine::getEffortBike(const MSEdge* const e, const SUMOVehicle* const v, double) {
     const int id = e->getNumericalID();
     if (id < (int)myEdgeBikeSpeeds.size()) {
@@ -378,7 +391,7 @@ MSRoutingEngine::buildCCHLive() {
     ensureCCHGraph();
     const OptionsCont& oc = OptionsCont::getOptions();
     myCCHLive = new MSCCHMetricFamily(
-        myCCHGraph, myEffortFunc, &MSRoutingEngine::getEffort,
+        myCCHGraph, MSGlobals::gRestrictionParams.empty() ? myEffortFunc : &getRestrictedEffort, &MSRoutingEngine::getEffort,
         oc.getFloat("device.rerouting.cch-update-threshold.factor"),
         STEPS2TIME(string2time(oc.getString("device.rerouting.cch-update-threshold.constant"))),
         &MSRoutingEngine::buildCCHRefVehicle,
@@ -426,6 +439,17 @@ MSRoutingEngine::buildCCHRefVehicle(const MSVehicleType* type, int slot) {
     }
     return new MSVehicle(pars, route, const_cast<MSVehicleType*>(type),
                          type->getSpeedFactor().getParameter(0));
+}
+
+
+void
+MSRoutingEngine::invalidateCCHRestrictions() {
+    if (myCCHFreeflow != nullptr) {
+        myCCHFreeflow->flagStale();
+    }
+    if (myCCHLive != nullptr) {
+        myCCHLive->invalidateAll();
+    }
 }
 
 
@@ -497,7 +521,7 @@ MSRoutingEngine::getFreeflowCCHMetric(SUMOVehicleClass /* vClass */, SUMOTime /*
         // free-flow efforts are static: a STATIC family with a single weight
         // period, lazily customized per type on first query
         myCCHFreeflow = new MSCCHMetricFamily(
-            ensureCCHGraph(), &MSNet::getTravelTime, 0, SUMOTime_MAX,
+            ensureCCHGraph(), MSGlobals::gRestrictionParams.empty() ? &MSNet::getTravelTime : &getRestrictedTravelTime, 0, SUMOTime_MAX,
             &MSRoutingEngine::buildCCHRefVehicle, nullptr);
     }
     return myCCHFreeflow->get(type, type->getVehicleClass(),
@@ -1013,7 +1037,7 @@ MSRoutingEngine::RoutingTask::run(MFXWorkerThread* context) {
     }
     const MSEdge* source = *myVehicle.getRoute().begin();
     const MSEdge* dest = myVehicle.getRoute().getLastEdge();
-    if (source->isTazConnector() && dest->isTazConnector()) {
+    if (source->isTazConnector() && dest->isTazConnector() && MSGlobals::gRestrictionParams.empty()) {
         const std::pair<const MSEdge*, const MSEdge*> key = std::make_pair(source, dest);
         FXMutexLock lock(myRouteCacheMutex);
         if (MSRoutingEngine::myCachedRoutes.find(key) == MSRoutingEngine::myCachedRoutes.end()) {

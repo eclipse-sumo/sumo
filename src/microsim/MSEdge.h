@@ -41,6 +41,7 @@
 #include <utils/router/RailEdge.h>
 #include <utils/vehicle/SUMOVehicle.h>
 #include <utils/vehicle/SUMOTrafficObject.h>
+#include "MSGlobals.h"
 #include "MSNet.h"
 
 
@@ -641,19 +642,19 @@ public:
         const SUMOVehicleClass svc = vehicle->getVClass();
         return (vehicle->ignoreTransientPermissions()
                 ? (myOriginalCombinedPermissions & svc) != svc
-                : (myCombinedPermissions & svc) != svc);
+                : (myCombinedPermissions & svc) != svc)
+               || (!MSGlobals::gRestrictionParams.empty() && restricts(vehicle));
     }
 
     bool hasTransientPermissions() const;
 
     /** @brief Returns whether this edge has restriction parameters forbidding the given vehicle to pass it
-     * The restriction mechanism is not implemented yet for the microsim, so it always returns false.
      * @param[in] vehicle The vehicle for which the information has to be returned
      * @return Whether the vehicle must not enter this edge
      */
-    inline bool restricts(const SUMOVehicle* const /* vehicle */) const {
-        return false;
-    }
+    bool restricts(const SUMOVehicle* const vehicle) const;
+
+    void setParameter(const std::string& key, const std::string& value) override;
 
     /// @brief Returns the combined permissions of all lanes of this edge
     inline SVCPermissions getPermissions() const {
@@ -1055,6 +1056,9 @@ protected:
      * @deprecated Move to MSEdgeControl, make non-static
      */
     static MSEdgeVector myEdges;
+
+    /// Edge-major limits, allocated only for runs with configured restrictions
+    static std::vector<double> myParamRestrictions;
 
     static SVCPermissions myMesoIgnoredVClasses;
 
