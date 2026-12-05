@@ -294,8 +294,8 @@ public:
         std::vector<std::string> getFoes(const std::string& laneID, const std::string& toLaneID) const;
         std::vector<std::string> getInternalFoes(const std::string& laneID) const;
 
-        void setAllowed(const std::string& laneID, const std::vector<std::string>& allowedClasses) const;
-        void setDisallowed(const std::string& laneID, const std::vector<std::string>& disallowedClasses) const;
+        void setAllowed(const std::string& laneID, const std::vector<std::string>& allowedClasses, bool transient = false) const;
+        void setDisallowed(const std::string& laneID, const std::vector<std::string>& disallowedClasses, bool transient = false) const;
         void setMaxSpeed(const std::string& laneID, double speed) const;
         void setLength(const std::string& laneID, double length) const;
     };

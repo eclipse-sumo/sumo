@@ -672,9 +672,9 @@ public:
         return mySublaneSides;
     }
 
-    void rebuildAllowedLanes(const bool onInit = false, bool updateVehicles = false);
+    void rebuildAllowedLanes(const bool onInit = false, bool updateVehicles = false, bool permanentChange = false);
 
-    void rebuildAllowedTargets(const bool updateVehicles = true);
+    void rebuildAllowedTargets(const bool updateVehicles = true, bool original = false);
 
 
     /** @brief optimistic air distance heuristic for use in routing
@@ -1085,6 +1085,8 @@ protected:
 #endif
 
 private:
+
+    void buildLanePermissions(bool original);
 
     /// @brief the oppositing superposable edge
     const MSEdge* myBidiEdge;
