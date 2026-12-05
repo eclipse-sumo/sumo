@@ -78,6 +78,33 @@ const SUMOTime MSLink::myLookaheadTimeZipper = TIME2STEPS(16);
 std::set<std::pair<MSLink*, MSLink*> > MSLink::myRecheck;
 const double MSLink::NO_INTERSECTION(10000);
 
+namespace {
+
+int
+getTurnSide(const LinkDirection direction) {
+    switch (direction) {
+        case LinkDirection::RIGHT:
+        case LinkDirection::PARTRIGHT:
+            return -1;
+        case LinkDirection::LEFT:
+        case LinkDirection::PARTLEFT:
+            return 1;
+        default:
+            return 0;
+    }
+}
+
+
+std::pair<SUMOTime, SUMOTime>
+getApproachPriority(SUMOTime waitingTime, SUMOTime arrivalTime, SUMOTime actionDelta = 0) {
+    // At an all-way stop, the longest waiting vehicle goes first.
+    const SUMOTime updatedWait = waitingTime == SUMOTime_MAX ? SUMOTime_MAX : waitingTime + actionDelta;
+    const SUMOTime updatedArrival = arrivalTime == SUMOTime_MAX ? SUMOTime_MAX : arrivalTime + actionDelta;
+    return {-updatedWait, updatedArrival};
+}
+
+}
+
 // ===========================================================================
 // ConflictInfo member method definitions
 // ===========================================================================
@@ -512,8 +539,9 @@ MSLink::setRequestInformation(int index, bool hasFoes, bool isCont,
         }
     }
     if (MSGlobals::gLateralResolution > 0) {
-        // check for links with the same origin lane and the same destination edge
+        // Check for links from the same origin lane whose users may cross sublanes.
         const MSEdge* myTarget = &myLane->getEdge();
+        const int turnSide = getTurnSide(myDirection);
         // save foes for entry links
         for (MSLink* const it : myLaneBefore->getLinkCont()) {
             const MSEdge* target = &(it->getLane()->getEdge());
@@ -525,8 +553,8 @@ MSLink::setRequestInformation(int index, bool hasFoes, bool isCont,
 #ifdef MSLink_DEBUG_CROSSING_POINTS
                 std::cout << "  sublaneFoeLink (same target): " << it->getViaLaneOrLane()->getID() << "\n";
 #endif
-            } else if (myDirection != LinkDirection::STRAIGHT && it->getDirection() == LinkDirection::STRAIGHT) {
-                // potential turn conflict
+            } else if (turnSide != 0 && (it->getDirection() == LinkDirection::STRAIGHT
+                                         || turnSide * getTurnSide(it->getDirection()) < 0)) {
                 mySublaneFoeLinks2.push_back(it);
 #ifdef MSLink_DEBUG_CROSSING_POINTS
                 std::cout << "  sublaneFoeLink2 (other target: " << it->getViaLaneOrLane()->getID() << "\n";
@@ -933,20 +961,28 @@ MSLink::opened(SUMOTime arrivalTime, double arrivalSpeed, double leaveSpeed, dou
             }
         }
         // check for foes on the same lane with a different target edge
-        // (straight movers take precedence if the paths cross)
+        // Straight movers take precedence. For opposing turns, break priority ties by lateral order.
         const int lhSign = MSGlobals::gLefthand ? -1 : 1;
+        const int turnSide = getTurnSide(myDirection);
+        const bool allwayStop = myState == LINKSTATE_ALLWAY_STOP;
+        const auto priority = getApproachPriority(allwayStop ? waitingTime : 0, arrivalTime);
         for (const MSLink* foeLink : mySublaneFoeLinks2) {
-            assert(myDirection != LinkDirection::STRAIGHT);
             for (const auto& it : foeLink->myApproachingVehicles) {
                 const SUMOVehicle* foe = it.first;
+                const ApproachingVehicleInformation& approach = it.second;
+                const double foePosLat = foe->getLateralPositionOnLane() + approach.latOffset;
+                const double lateralDiff = (posLat - foePosLat) * lhSign;
+                const auto foePriority = allwayStop
+                                         ? getApproachPriority(approach.waitingTime, approach.arrivalTime, SIMSTEP - foe->getLastActionTime())
+                                         : getApproachPriority(0, approach.arrivalTime);
+                const bool yield = foeLink->getDirection() == LinkDirection::STRAIGHT
+                                   || priority > foePriority
+                                   || (priority == foePriority && lateralDiff > 0);
                 // there only is a conflict if the paths cross
                 // and if the vehicles are not currently in a car-following relationship
                 const double egoWidth = ego == nullptr ? 1.8 : ego->getVehicleType().getWidth();
-                if (!lateralOverlap(posLat, egoWidth, foe->getLateralPositionOnLane() + it.second.latOffset, foe->getVehicleType().getWidth())
-                        && (((myDirection == LinkDirection::RIGHT || myDirection == LinkDirection::PARTRIGHT)
-                             && (posLat * lhSign > (foe->getLateralPositionOnLane() + it.second.latOffset) * lhSign))
-                            || ((myDirection == LinkDirection::LEFT || myDirection == LinkDirection::PARTLEFT)
-                                && (posLat * lhSign < (foe->getLateralPositionOnLane() + it.second.latOffset) * lhSign)))) {
+                if (yield && turnSide * lateralDiff < 0
+                        && !lateralOverlap(posLat, egoWidth, foePosLat, foe->getVehicleType().getWidth())) {
                     if (blockedByFoe(foe, it.second, arrivalTime, leaveTime, arrivalSpeed, leaveSpeed, false,
                                      impatience, decel, waitingTime, ego)) {
 #ifdef MSLink_DEBUG_OPENED
@@ -1177,7 +1213,6 @@ MSLink::blockedByFoe(const SUMOVehicle* veh, const ApproachingVehicleInformation
         return false;
     }
     if (myState == LINKSTATE_ALLWAY_STOP) {
-        assert(waitingTime > 0);
 #ifdef MSLink_DEBUG_OPENED
         if (gDebugFlag1) {
             std::stringstream stream; // to reduce output interleaving from different threads
@@ -1191,10 +1226,7 @@ MSLink::blockedByFoe(const SUMOVehicle* veh, const ApproachingVehicleInformation
 #endif
         // when using actionSteps, the foe waiting time may be outdated
         const SUMOTime actionDelta = SIMSTEP - veh->getLastActionTime();
-        if (waitingTime > avi.waitingTime + actionDelta) {
-            return false;
-        }
-        if (waitingTime == (avi.waitingTime + actionDelta) && arrivalTime < avi.arrivalTime + actionDelta) {
+        if (getApproachPriority(waitingTime, arrivalTime) < getApproachPriority(avi.waitingTime, avi.arrivalTime, actionDelta)) {
             return false;
         }
     }
