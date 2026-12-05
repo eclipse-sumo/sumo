@@ -262,23 +262,21 @@ class EdgeDomain(Domain):
         else:
             raise TraCIException("Both, begin time and end time must be specified")
 
-    def setAllowed(self, edgeID, allowedClasses):
-        """setAllowed(string, list) -> None
+    def setAllowed(self, edgeID, allowedClasses, transient=False):
+        """setAllowed(string, list, bool) -> None
 
-        Sets a list of allowed vehicle classes. Setting an empty list means all vehicles are allowed.
+        Sets the allowed vehicle classes. An empty list prohibits every class.
+        Routing mode 8 ignores a transient change. Passing ["all"] with the flag clears it.
         """
-        if isinstance(allowedClasses, str):
-            allowedClasses = [allowedClasses]
-        self._setCmd(tc.LANE_ALLOWED, edgeID, "l", allowedClasses)
+        self._setPermissions(tc.LANE_ALLOWED, edgeID, allowedClasses, transient)
 
-    def setDisallowed(self, edgeID, disallowedClasses):
-        """setDisallowed(string, list) -> None
+    def setDisallowed(self, edgeID, disallowedClasses, transient=False):
+        """setDisallowed(string, list, bool) -> None
 
         Sets a list of disallowed vehicle classes.
+        Routing mode 8 ignores a transient change. Passing an empty list with the flag clears it.
         """
-        if isinstance(disallowedClasses, str):
-            disallowedClasses = [disallowedClasses]
-        self._setCmd(tc.LANE_DISALLOWED, edgeID, "l", disallowedClasses)
+        self._setPermissions(tc.LANE_DISALLOWED, edgeID, disallowedClasses, transient)
 
     def setMaxSpeed(self, edgeID, speed):
         """setMaxSpeed(string, double) -> None
