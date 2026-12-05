@@ -809,6 +809,12 @@ TRACI_CONST int VAR_MEANDATA_IDS = 0x18;
 // last step person list (get: edges, vehicles)
 TRACI_CONST int LAST_STEP_PERSON_ID_LIST = 0x1a;
 
+// walking persons in the last step (get: edge, lane)
+TRACI_CONST int LAST_STEP_PEDESTRIAN_NUMBER = 0x2d;
+
+// mean speed of walking persons in the last step (get: edge, lane)
+TRACI_CONST int LAST_STEP_PEDESTRIAN_MEAN_SPEED = 0x2e;
+
 // full name (get: edges, simulation, trafficlight)
 TRACI_CONST int VAR_NAME = 0x1b;
 
