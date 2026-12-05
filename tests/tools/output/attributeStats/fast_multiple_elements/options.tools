@@ -1,0 +1,1 @@
+-e tripinfo,vehicle -a timeLoss --fast input_data.xml tools/output/attributeStats.py
