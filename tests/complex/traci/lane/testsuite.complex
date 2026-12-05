@@ -19,3 +19,6 @@ sublane
 
 # retrieve bidi lane
 bidi
+
+# Override and restore one vehicle class speed on one lane.
+class_speed
