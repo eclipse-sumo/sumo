@@ -27,7 +27,7 @@ import traci  # noqa
 
 
 def speed_gain(variation):
-    network = sumo_home / "tests/sumo/sublane_model/speedGain/net.net.xml"
+    network = Path(__file__).resolve().parents[4] / "sumo/sublane_model/speedGain/net.net.xml"
     traci.start([
         sumolib.checkBinary("sumo"), "-n", str(network), "-r", "input_routes.rou.xml",
         "--step-length", "0.1", "--no-step-log",
