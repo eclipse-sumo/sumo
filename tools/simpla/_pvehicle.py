@@ -51,9 +51,8 @@ class pVehicleState(object):
         self.leaderInfo = traci.vehicle.getLeader(ID, cfg.CATCHUP_DIST)
         # must be set by vehicle creator (PlatoonManager._addVehicle()) to guarantee function in first step
         self.leader = None
-        # Whether a possible platooning partner for the vehicle is located further downstream within _catchupDistance
-        # (though not necessarily being the immediate leader)
-        self.connectedVehicleAhead = False
+        # The first connected vehicle within the catch-up distance, which may be beyond the immediate leader.
+        self.connectedVehicleAhead = None
 
 
 class PVehicle(object):
@@ -359,8 +358,7 @@ class PVehicle(object):
             return False
 
         if leader is None:
-            # This may occur if the leader is not connected, so no corresponding PVehicle exists
-            # I'm not sure if this is ever called, but wouldn't exclude the possibility
+            # Read the immediate unmanaged leader's motion from SUMO.
             leaderDecel = traci.vehicle.getDecel(self.state.leaderInfo[0])
             leaderSpeed = traci.vehicle.getSpeed(self.state.leaderInfo[0])
         else:
