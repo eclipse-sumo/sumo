@@ -1,0 +1,1 @@
+{CLEAR} Energy/unknown --vtype legacy --additional-files input_additional.add.xml --v-min 30 --a-min 1 --a-max 1 tests/complex/emissionsMap/energy_custom/runner.py
