@@ -25,6 +25,7 @@
 #include <fstream>
 #include <utils/options/OptionsCont.h>
 #include <utils/common/MsgHandler.h>
+#include <utils/common/SUMOVehicleClass.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/common/ToString.h>
@@ -720,6 +721,9 @@ NBFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
         oc.doRegister("keep-edges.components", new Option_Integer(0));
         oc.addDescription("keep-edges.components", "Edge Removal", TL("Only keep the INT largest weakly connected components"));
 
+        oc.doRegister("keep-edges.components.vclass", new Option_String());
+        oc.addDescription("keep-edges.components.vclass", "Edge Removal", TL("Apply component filtering only to edges that allow vehicle class STR"));
+
         oc.doRegister("keep-edges.components.keep-ptstops", new Option_Bool(true));
         oc.addDescription("keep-edges.components.keep-ptstops", "Edge Removal", TL("Keep rail/waterway components that contain public transport stops"));
 
@@ -798,6 +802,11 @@ NBFrame::checkOptions(OptionsCont& oc) {
     }
     if (oc.isSet("keep-edges.in-boundary") && oc.isSet("keep-edges.in-geo-boundary")) {
         WRITE_ERROR(TL("only one of the options 'keep-edges.in-boundary' or 'keep-edges.in-geo-boundary' may be given"));
+        ok = false;
+    }
+    if (oc.exists("keep-edges.components.vclass") && oc.isSet("keep-edges.components.vclass")
+            && !SumoVehicleClassStrings.hasString(oc.getString("keep-edges.components.vclass"))) {
+        WRITE_ERRORF(TL("Unknown vehicle class '%' for option '--keep-edges.components.vclass'."), oc.getString("keep-edges.components.vclass"));
         ok = false;
     }
     if (oc.getBool("no-internal-links") && oc.getBool("crossings.guess")) {
