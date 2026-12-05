@@ -45,3 +45,6 @@ getSpentDuration2
 
 # the function should reset when switching between programs
 getSpentDuration3
+
+# Change one phase in the active program (#10621)
+phase_total_duration

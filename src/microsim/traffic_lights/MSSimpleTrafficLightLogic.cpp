@@ -349,6 +349,19 @@ MSSimpleTrafficLightLogic::changeStepAndDuration(MSTLLogicControl& tlcontrol,
 
 
 void
+MSSimpleTrafficLightLogic::setPhaseTotalDuration(int index, SUMOTime duration) {
+    MSPhaseDefinition& phase = *myPhases[index];
+    if (!hasParameter(toString(SUMO_ATTR_CYCLETIME))) {
+        myDefaultCycleTime += duration - phase.duration;
+    }
+    if (phase.minDuration == phase.duration && phase.maxDuration == phase.duration) {
+        phase.minDuration = phase.maxDuration = duration;
+    }
+    phase.duration = duration;
+}
+
+
+void
 MSSimpleTrafficLightLogic::setPhases(const Phases& phases, int step) {
     assert(step < (int)phases.size());
     SUMOTime lastSwitch = myPhases[myStep]->getState() == phases[step]->getState() ? myPhases[myStep]->myLastSwitch : SIMSTEP;

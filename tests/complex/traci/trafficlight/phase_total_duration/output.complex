@@ -1,0 +1,8 @@
+pending switch preserved True
+fixed timings [(4.5, 4.5, 4.5), (2.5, 2.5, 2.5)]
+cycle adjusted True
+other program preserved True
+completed visits [4.5, 4.5] [2.5, 2.5]
+actuated timing (7.0, 3.0, 40.0)
+explicit cycle preserved True
+invalid edits preserved program True

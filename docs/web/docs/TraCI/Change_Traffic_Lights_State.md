@@ -21,6 +21,7 @@ given is also shown in the table.
 | phase index (0x22)                  | integer              | Sets the phase of the traffic light to the given. The given index must be valid for the current program of the traffic light, this means it must be between 0 and the number of phases known to the current program of the tls - 1.                                                                                                                                                                                            | [setPhase](https://sumo.dlr.de/pydoc/traci/_trafficlight.html#TrafficLightDomain.setPhase)                                                                                                                                |
 | program (0x23)                      | string               | Switches the traffic light to the given program. No WAUT algorithm is used, the program is directly instantiated. The index of the traffic light stays the same as before.                                                                                                                                                                                                                                                     | [setProgram](https://sumo.dlr.de/pydoc/traci/_trafficlight.html#TrafficLightDomain.setProgram)                                                                                                                            |
 | phase duration (0x24)               | double               | Sets the remaining duration of the current phase in seconds.                                                                                                                                                                                                                                                                                                                                                                   | [setPhaseDuration](https://sumo.dlr.de/pydoc/traci/_trafficlight.html#TrafficLightDomain.setPhaseDuration)                                                                                                                |
+| nominal phase duration (0x39) | compound (integer, double) | Changes the duration in seconds for the indexed phase of the active program. | [setPhaseTotalDuration](https://sumo.dlr.de/pydoc/traci/_trafficlight.html#TrafficLightDomain.setPhaseTotalDuration) |
 | complete program definition (0x2c)  | compound (see below) | Inserts a completely new program.                                                                                                                                                                                                                                                                                                                                                                                              | [setProgramLogic](https://sumo.dlr.de/pydoc/traci/_trafficlight.html#TrafficLightDomain.setProgramLogic)    |
 | add constraint (0x37)             | compound (tripId, foeSignal, foeId, type, limit)  | Add the given constraint  | [addConstraint](https://sumo.dlr.de/pydoc/traci/_trafficlight.html#TrafficLightDomain.addConstraint)      |
 | remove constraint (0x35)          | compound (tripId, foeSignal, foeId)  | Remove the given constraint  | [removeConstraint](https://sumo.dlr.de/pydoc/traci/_trafficlight.html#TrafficLightDomain.removeConstraint)      |
@@ -54,9 +55,11 @@ The message contents are as following:
 
 ### phase duration (0x24)
 
-|        integer        |
-| :-------------------: |
-| Phase Duration \[ms\] |
+Send the remaining time in seconds as a double.
+
+### nominal phase duration (0x39)
+
+Send a compound containing the zero-based phase index and its new duration in seconds. Subsequent visits to a fixed-duration phase use the new value. A pending switch keeps its scheduled time. Actuated phases retain their separate minimum and maximum durations. Rail signals, rail crossings, NEMA and switched-off controllers use controller-specific timing.
 
 ### complete program definition (0x2c)
 
