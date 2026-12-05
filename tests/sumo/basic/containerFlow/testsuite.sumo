@@ -13,3 +13,6 @@ trip_chain
 
 # 2 containers starting in the same vehicle
 triggered
+
+# Check the geometric tranship distance across rounded travel times
+tranship_distance
