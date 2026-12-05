@@ -1239,6 +1239,9 @@ GUIApplicationWindow::onCmdReload(FXObject* sender, FXSelector sel, void*) {
         // without a loaded simulation (failed load or closed simulation) this behaves like a fresh load
         myIsReload = (sender != nullptr && myRunThread->networkAvailable()) || sel == 1;
         closeAllWindows();
+        if (!myIsReload) {
+            gSchemeStorage.saveViewport(0, 0, -1, 0); // recenter view
+        }
         myLoadThread->start();
         if (sender == nullptr) {
             setStatusBarText(sel == 1 ? TL("Auto-Reloading.") : TL("TraCI-Loading."));
