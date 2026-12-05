@@ -558,6 +558,14 @@ Simulation::clearPending(const std::string& routeID) {
 
 
 void
+Simulation::resetIntermodalRouter() {
+    tcpip::Storage content;
+    StoHelp::writeCompound(content, 0);
+    Dom::set(libsumo::CMD_RESET_INTERMODAL_ROUTER, "", &content);
+}
+
+
+void
 Simulation::saveState(const std::string& fileName) {
     Dom::setString(libsumo::CMD_SAVE_SIMSTATE, "", fileName);
 }
