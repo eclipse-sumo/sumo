@@ -2023,7 +2023,7 @@ GNEAdditionalHandler::parseLanes(const SumoXMLTag tag, const std::string& id, co
         GNELane* lane = myNet->getAttributeCarriers()->retrieveLane(laneID, false);
         // empty lanes aren't allowed. If lane is empty, write error, clear lanes and stop
         if (lane == nullptr) {
-            writeError(TLF("Could not build % with ID '%' in netedit; % with ID '%' doesn't exist.", toString(tag), id, toString(SUMO_TAG_LANE), laneID));
+            writeError(TLF("Could not build % with ID '%' in netedit; lane with ID '%' doesn't exist.", toString(tag), id, laneID));
             lanes.clear();
             return lanes;
         } else {
