@@ -65,6 +65,8 @@ the drt service that a person can accept. The maximum travel time with the drt s
 cannot be greater than the direct travel time multiplied by this factor, which by
 default has a value equal to 2.
 
+Use **--no-rejection** to keep requests pending beyond pickup and drop-off deadlines, the direct route factor, and the processing limit. The dispatcher waits until an explicit `pickup_earliest` before assigning a request and includes predicted pickup waiting time in the dispatch cost. Capacity and network connectivity still constrain trips. The dispatcher reports unfinished reservations when it reaches **--end-time**.
+
 ## darpSolvers.py
 
 This is an auxiliary tool used by the drtOnline.py that contains the algorithms
