@@ -3,3 +3,6 @@ settings
 
 # Tests for gui features
 visualization
+
+# Check conflicting and unassigned custom hotkeys
+hotkeys
