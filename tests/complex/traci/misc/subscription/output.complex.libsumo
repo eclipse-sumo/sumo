@@ -67,6 +67,8 @@ Subscribing to edge.LAST_STEP_VEHICLE_HALTING_NUMBER.
 Subscribing to edge.LAST_STEP_LENGTH.
 Subscribing to edge.LAST_STEP_MEAN_SPEED.
 Subscribing to edge.LAST_STEP_OCCUPANCY.
+Subscribing to edge.LAST_STEP_PEDESTRIAN_MEAN_SPEED.
+Subscribing to edge.LAST_STEP_PEDESTRIAN_NUMBER.
 Subscribing to edge.LAST_STEP_PERSON_ID_LIST.
 Subscribing to edge.LAST_STEP_VEHICLE_ID_LIST.
 Subscribing to edge.LAST_STEP_VEHICLE_NUMBER.
@@ -135,6 +137,8 @@ Subscribing to lane.LAST_STEP_VEHICLE_HALTING_NUMBER.
 Subscribing to lane.LAST_STEP_LENGTH.
 Subscribing to lane.LAST_STEP_MEAN_SPEED.
 Subscribing to lane.LAST_STEP_OCCUPANCY.
+Subscribing to lane.LAST_STEP_PEDESTRIAN_MEAN_SPEED.
+Subscribing to lane.LAST_STEP_PEDESTRIAN_NUMBER.
 Subscribing to lane.LAST_STEP_VEHICLE_ID_LIST.
 Subscribing to lane.LAST_STEP_VEHICLE_NUMBER.
 Subscribing to lane.VAR_LENGTH.
@@ -636,6 +640,8 @@ Unsupported variable 0x80 specified
          21: 5.0,
          26: ('person_0',),
          27: '',
+         45: 1,
+         46: 1.376255716313608,
          61: 1.0,
          62: ('3o_0', ''),
          65: 13.89,
@@ -741,6 +747,8 @@ Unsupported variable 0x80 specified
            19: 0.02,
            20: 0,
            21: 5.0,
+           45: 1,
+           46: 1.376255716313608,
            48: 1,
            49: '1si',
            51: (('3o_0',

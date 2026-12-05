@@ -205,6 +205,20 @@ Lane::getElectricityConsumption(const std::string& laneID) {
 }
 
 
+int
+Lane::getLastStepPedestrianNumber(const std::string& laneID) {
+    const MSLane* lane = getLane(laneID);
+    return Helper::getPedestrianStats(lane->getEdge(), lane).first;
+}
+
+
+double
+Lane::getLastStepPedestrianMeanSpeed(const std::string& laneID) {
+    const MSLane* lane = getLane(laneID);
+    return Helper::getPedestrianStats(lane->getEdge(), lane).second;
+}
+
+
 double
 Lane::getLastStepMeanSpeed(const std::string& laneID) {
     return getLane(laneID)->getMeanSpeed();
@@ -496,6 +510,10 @@ Lane::handleVariable(const std::string& objID, const int variable, VariableWrapp
             return wrapper->wrapDouble(objID, variable, getElectricityConsumption(objID));
         case LAST_STEP_VEHICLE_NUMBER:
             return wrapper->wrapInt(objID, variable, getLastStepVehicleNumber(objID));
+        case LAST_STEP_PEDESTRIAN_NUMBER:
+            return wrapper->wrapInt(objID, variable, getLastStepPedestrianNumber(objID));
+        case LAST_STEP_PEDESTRIAN_MEAN_SPEED:
+            return wrapper->wrapDouble(objID, variable, getLastStepPedestrianMeanSpeed(objID));
         case LAST_STEP_MEAN_SPEED:
             return wrapper->wrapDouble(objID, variable, getLastStepMeanSpeed(objID));
         case LAST_STEP_VEHICLE_ID_LIST:

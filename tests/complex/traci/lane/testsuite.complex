@@ -19,3 +19,6 @@ sublane
 
 # retrieve bidi lane
 bidi
+
+# Walking-stage number and mean speed on shared edges and individual lanes.
+pedestrian_speed
