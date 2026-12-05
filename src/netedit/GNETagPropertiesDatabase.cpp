@@ -1636,6 +1636,12 @@ GNETagPropertiesDatabase::fillAdditionalElements() {
                                    GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
                                    TL("Whether no warning should be issued when a vehicle arrives within the detector area."),
                                    GNEAttributeCarrier::FALSE_STR);
+
+        new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_DETECT_INSERTED_LENGTH,
+                                   GNEAttributeProperties::Property::FLOAT | GNEAttributeProperties::Property::DEFAULTVALUE,
+                                   GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
+                                   TL("Distance downstream of each entry that detects vehicle departures. Use -1 for the rest of the lane or leave empty for the lane default."),
+                                   "", toString(INVALID_DOUBLE));
     }
     currentTag = SUMO_TAG_DET_ENTRY;
     {

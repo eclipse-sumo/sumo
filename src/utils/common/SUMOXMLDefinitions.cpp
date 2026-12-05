@@ -1124,6 +1124,7 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::attrs[] = {
     // E3 detector
     { "openEntry",              SUMO_ATTR_OPEN_ENTRY },
     { "expectArrival",          SUMO_ATTR_EXPECT_ARRIVAL },
+    { "detectInsertedLength",   SUMO_ATTR_DETECT_INSERTED_LENGTH },
 
     { "wautID",                 SUMO_ATTR_WAUT_ID },
     { "junctionID",             SUMO_ATTR_JUNCTION_ID },
