@@ -521,6 +521,7 @@ RORouteDef::copy(const std::string& id, const SUMOTime stopOffset) const {
         RGBColor* col = route->getColor() != nullptr ? new RGBColor(*route->getColor()) : nullptr;
         std::shared_ptr<RORoute> newRoute = std::make_shared<RORoute>(id, route->getCosts(), route->getProbability(), route->getEdgeVector(), col, route->getStops());
         newRoute->addStopOffset(stopOffset);
+        newRoute->setDiscardedEdgeIndices(route->getDiscardedEdgeIndices());
         result->addLoadedAlternative(newRoute);
     }
     return result;
