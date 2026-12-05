@@ -158,7 +158,7 @@ NIImporter_SUMO::_loadNetwork(OptionsCont& oc) {
             ed->shape.push_back(from->getPosition());
             ed->shape.push_back(to->getPosition());
             // shape is already cartesian but we must use a copy because the original will be modified
-            NBNetBuilder::addGeometrySegments(ed->shape, PositionVector(ed->shape), maxSegmentLength);
+            NBNetBuilder::addGeometrySegments(ed->shape, PositionVector(ed->shape), maxSegmentLength, ed->reverseSegments);
         }
         // build and insert the edge
         NBEdge* e = new NBEdge(ed->id, from, to,
@@ -534,6 +534,19 @@ NIImporter_SUMO::myEndElement(int element) {
     switch (element) {
         case SUMO_TAG_EDGE:
             if (myCurrentEdge != nullptr) {
+                if (myCurrentEdge->fromNode > myCurrentEdge->toNode && myCurrentEdge->lsf == LaneSpreadFunction::CENTER
+                        && OptionsCont::getOptions().getFloat("geometry.max-segment-length") > 0) {
+                    SVCPermissions permissions = 0;
+                    for (const LaneAttrs* lane : myCurrentEdge->lanes) {
+                        permissions |= parseVehicleClasses(lane->allow, lane->disallow, myNetworkVersion);
+                    }
+                    myCurrentEdge->reverseSegments = isRailway(permissions);
+                }
+                NBNetBuilder::transformCoordinates(myCurrentEdge->shape, true, myLocation, myCurrentEdge->reverseSegments);
+                // Lane coordinates are derived via lane spread and do not extend the boundary.
+                for (LaneAttrs* lane : myCurrentEdge->lanes) {
+                    NBNetBuilder::transformCoordinates(lane->shape, false, myLocation, myCurrentEdge->reverseSegments);
+                }
                 if (myEdges.find(myCurrentEdge->id) != myEdges.end()) {
                     WRITE_WARNINGF(TL("Edge '%' occurred at least twice in the input."), myCurrentEdge->id);
                     for (LaneAttrs* const lane : myCurrentEdge->lanes) {
@@ -615,7 +628,6 @@ NIImporter_SUMO::addEdge(const SUMOSAXAttributes& attrs) {
     myCurrentEdge->type = attrs.getOpt<std::string>(SUMO_ATTR_TYPE, id.c_str(), ok, "");
     myCurrentEdge->routingType = attrs.getOpt<std::string>(SUMO_ATTR_ROUTINGTYPE, id.c_str(), ok, "");
     myCurrentEdge->shape = attrs.getOpt<PositionVector>(SUMO_ATTR_SHAPE, id.c_str(), ok, PositionVector());
-    NBNetBuilder::transformCoordinates(myCurrentEdge->shape, true, myLocation);
     myCurrentEdge->length = attrs.getOpt<double>(SUMO_ATTR_LENGTH, id.c_str(), ok, NBEdge::UNSPECIFIED_LOADED_LENGTH);
     myCurrentEdge->maxSpeed = 0;
     myCurrentEdge->streetName = attrs.getOpt<std::string>(SUMO_ATTR_NAME, id.c_str(), ok, "");
@@ -700,9 +712,6 @@ NIImporter_SUMO::addLane(const SUMOSAXAttributes& attrs) {
     if (myChangeLefthand) {
         std::swap(myCurrentLane->changeLeft, myCurrentLane->changeRight);
     }
-
-    // lane coordinates are derived (via lane spread) do not include them in convex boundary
-    NBNetBuilder::transformCoordinates(myCurrentLane->shape, false, myLocation);
 }
 
 
