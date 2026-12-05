@@ -47,3 +47,6 @@ invalid_type
 
 # Testing copy of values when refid is used
 refid
+
+# Resolve a default type by vehicle class alongside explicit types and distributions
+class_defaults
