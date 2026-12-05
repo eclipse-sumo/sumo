@@ -27,7 +27,7 @@ sys.path.append(str(sumo_home / "tools"))
 import sumolib  # noqa
 import traci  # noqa
 
-network = sumo_home / "tests/sumo/tls/actuated/multiNext/dualring_simple/net.net.xml"
+network = Path(__file__).resolve().parents[4] / "sumo/tls/actuated/multiNext/dualring_simple/net.net.xml"
 
 
 def positions(gap, length, overrides=()):
