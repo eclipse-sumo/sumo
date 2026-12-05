@@ -30,6 +30,7 @@
 #include "RORoute.h"
 #include "ROHelper.h"
 #include <utils/common/iodevices/OutputDevice.h>
+#include <utils/sysframe/XMLHelpers.h>
 
 
 // ===========================================================================
@@ -146,7 +147,7 @@ RORoute::writeXMLDefinition(OutputDevice& dev, const ROVehicle* const veh,
                             const bool asAlternatives,
                             const bool withExitTimes,
                             const bool withLength,
-                            const std::string& id) const {
+                            const std::string& id, const StopParVector* stops) const {
     dev.openTag(SUMO_TAG_ROUTE);
     if (id != "") {
         dev.writeAttr(SUMO_ATTR_ID, id);
@@ -181,8 +182,27 @@ RORoute::writeXMLDefinition(OutputDevice& dev, const ROVehicle* const veh,
         }
         dev.writeAttr("routeLength", length);
     }
+    if (stops != nullptr) {
+        writeNamedRouteStops(dev, *stops);
+    }
     dev.closeTag();
     return dev;
+}
+
+
+void
+RORoute::writeNamedRouteStops(OutputDevice& dev, const StopParVector& stops) {
+    for (const auto& stop : stops) {
+        // An explicit zero matters when a vehicle stop is inserted before a route stop.
+        if (stop.index == 0) {
+            stop.write(dev, false);
+            dev.writeAttr(SUMO_ATTR_INDEX, 0);
+            XMLHelpers::writeParams(dev, stop);
+            dev.closeTag();
+        } else {
+            stop.write(dev);
+        }
+    }
 }
 
 
