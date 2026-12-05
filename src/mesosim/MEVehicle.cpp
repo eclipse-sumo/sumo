@@ -232,6 +232,7 @@ bool
 MEVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info,  bool onInit, int offset, bool addRouteStops, bool removeStops, std::string* msgReturn) {
     MSLink* const oldLink = mySegment != nullptr ? mySegment->getLink(this) : nullptr;
     if (MSBaseVehicle::replaceRoute(newRoute, info, onInit, offset, addRouteStops, removeStops, msgReturn)) {
+        myLaneQueuePlanVersion = 0;
         if (mySegment != nullptr) {
             MSLink* const newLink = mySegment->getLink(this);
             // update approaching vehicle information
@@ -243,6 +244,124 @@ MEVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info,  bool
             }
         }
         return true;
+    }
+    return false;
+}
+
+
+void
+MEVehicle::expandLaneQueueReach(const MSEdge& edge, SUMOVehicleClass vClass, std::vector<bool>& reachable, bool backwards) {
+    const auto& lanes = edge.getLanes();
+    // A path between two lanes need only change in one direction.
+    for (int i = 1; i < (int)lanes.size(); ++i) {
+        if (reachable[i - 1] && (MSEdge::getMesoPermissions(lanes[i]->getPermissions()) & vClass) == vClass
+                && (backwards ? lanes[i]->allowsChangingRight(vClass) : lanes[i - 1]->allowsChangingLeft(vClass))) {
+            reachable[i] = true;
+        }
+    }
+    for (int i = (int)lanes.size() - 2; i >= 0; --i) {
+        if (reachable[i + 1] && (MSEdge::getMesoPermissions(lanes[i]->getPermissions()) & vClass) == vClass
+                && (backwards ? lanes[i]->allowsChangingLeft(vClass) : lanes[i + 1]->allowsChangingRight(vClass))) {
+            reachable[i] = true;
+        }
+    }
+}
+
+
+void
+MEVehicle::buildLaneQueuePlan() const {
+    myLaneQueuePlan.clear();
+    const auto& edges = getRoute().getEdges();
+    const int last = myParameter->arrivalEdge >= 0 ? MIN2(myParameter->arrivalEdge, (int)edges.size() - 1) : (int)edges.size() - 1;
+    const int first = getRoutePosition();
+    const SUMOVehicleClass vClass = getVClass();
+    bool restricted = false;
+    for (int i = first; i <= last && !restricted; ++i) {
+        for (const MSLane* lane : edges[i]->getLanes()) {
+            restricted |= (lane->getRestrictedLaneChangeClasses() & vClass) != 0;
+        }
+    }
+    if (!restricted) {
+        return;
+    }
+    myLaneQueuePlan.resize(last + 1);
+    // Find viable exit lanes on each edge, then work backwards through permitted
+    // lane changes to find the queues from which those exit lanes can be reached.
+    for (int i = last; i >= first; --i) {
+        const auto& lanes = edges[i]->getLanes();
+        auto& plan = myLaneQueuePlan[i];
+        plan.exit.resize(lanes.size());
+        const MSEdge* next = i == last ? nullptr : edges[i + 1];
+        const auto findExits = [&](const std::vector<bool>* reachable) {
+            bool found = false;
+            for (int j = 0; j < (int)lanes.size(); ++j) {
+                if ((MSEdge::getMesoPermissions(lanes[j]->getPermissions()) & vClass) != vClass) {
+                    continue;
+                }
+                if (next == nullptr) {
+                    plan.exit[j] = true;
+                    found = true;
+                } else {
+                    for (const MSLink* link : lanes[j]->getLinkCont()) {
+                        const MSLane* target = link->getLane();
+                        if (&target->getEdge() == next
+                                && (reachable == nullptr ? (MSEdge::getMesoPermissions(target->getPermissions()) & vClass) == vClass
+                                    : (*reachable)[target->getIndex()])
+                                && allowsLaneQueueLink(*link)) {
+                            plan.exit[j] = true;
+                            found = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            return found;
+        };
+        if (!findExits(next == nullptr ? nullptr : &myLaneQueuePlan[i + 1].reachable) && next != nullptr) {
+            // A lane-level dead end downstream does not prevent choosing a legal exit here.
+            findExits(nullptr);
+        }
+        plan.reachable = plan.exit;
+        expandLaneQueueReach(*edges[i], vClass, plan.reachable, true);
+    }
+}
+
+
+const std::vector<bool>*
+MEVehicle::getLaneQueuePlan(const MSEdge& edge, bool last) const {
+    const MELoop& net = *MSGlobals::gMesoNet;
+    if (!edge.isNormal() || !net.hasLaneChangeRestrictions(getVClass())) {
+        return nullptr;
+    }
+    if (myLaneQueuePlanVersion != net.getLaneQueuePlanVersion() || myLaneQueuePlanClass != getVClass()) {
+        buildLaneQueuePlan();
+        myLaneQueuePlanVersion = net.getLaneQueuePlanVersion();
+        myLaneQueuePlanClass = getVClass();
+    }
+    const int pos = getRoutePosition() + (&edge == getEdge() ? 0 : 1);
+    if (pos >= (int)myLaneQueuePlan.size() || getRoute().getEdges()[pos] != &edge) {
+        return nullptr;
+    }
+    const auto& lanes = last ? myLaneQueuePlan[pos].exit : myLaneQueuePlan[pos].reachable;
+    // Leave edge-level route handling in charge where there is no permitted exit lane.
+    return std::any_of(lanes.begin(), lanes.end(), [](bool usable) { return usable; }) ? &lanes : nullptr;
+}
+
+
+bool
+MEVehicle::allowsLaneQueueLink(const MSLink& link) const {
+    const SUMOVehicleClass vClass = getVClass();
+    const MSLink* connection = &link;
+    while ((connection->getPermissions() & vClass) == vClass) {
+        const MSLane* via = connection->getViaLane();
+        if (via == nullptr) {
+            return connection->getLane()->allowsVehicleClass(vClass);
+        }
+        if (!via->allowsVehicleClass(vClass) || via->getLinkCont().empty()) {
+            return false;
+        }
+        // Each internal lane continues along its junction connection.
+        connection = via->getLinkCont().front();
     }
     return false;
 }
