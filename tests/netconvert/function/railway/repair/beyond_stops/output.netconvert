@@ -43,8 +43,7 @@ Find accesses for pt rail stops ... done (0ms).
 Summary:
  Node type statistics:
   Unregulated junctions       : 0
-  Dead-end junctions          : 2
-  Priority junctions          : 2
+  Priority junctions          : 4
   Right-before-left junctions : 0
  Network boundaries:
   Original boundary  : -100.00,-200.00,200.00,-200.00

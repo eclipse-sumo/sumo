@@ -44,14 +44,14 @@ Computing traffic light logics ... done (0ms).
 Building inner edges ... done (1ms).
 Added 2 stops for superposed rail edges.
 Find accesses for pt rail stops ... done (0ms).
-DijkstraRouter answered 6 queries and explored 7.50 edges on average.
+DijkstraRouter answered 6 queries and explored 9.50 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 -----------------------------------------------------
 Summary:
  Node type statistics:
   Unregulated junctions       : 0
-  Dead-end junctions          : 4
-  Priority junctions          : 5
+  Dead-end junctions          : 3
+  Priority junctions          : 6
   Right-before-left junctions : 0
  Network boundaries:
   Original boundary  : -100.00,-140.72,300.00,-61.12

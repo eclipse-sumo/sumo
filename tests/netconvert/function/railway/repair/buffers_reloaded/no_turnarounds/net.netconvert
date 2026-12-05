@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04T06:30:21.370921+00:00 by Eclipse SUMO netconvert v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="input_net.net.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <railway>
+        <railway.topology.repair value="true"/>
+    </railway>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,400.00,100.00" origBoundary="0.00,0.00,400.00,100.00" projParameter="!"/>
+
+    <edge id=":middle_0" function="internal" bidi=":middle_1">
+        <lane id=":middle_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="200.00,0.00 200.00,0.00"/>
+    </edge>
+    <edge id=":middle_1" function="internal" bidi=":middle_0">
+        <lane id=":middle_1_0" index="0" allow="rail" speed="13.89" length="0.10" shape="200.00,0.00 200.00,0.00"/>
+    </edge>
+
+    <edge id="-end" from="buffer" to="middle" priority="-1" spreadType="center" bidi="end">
+        <lane id="-end_0" index="0" allow="rail" speed="13.89" length="200.00" shape="400.00,0.00 200.00,0.00"/>
+    </edge>
+    <edge id="-existing" from="existingB" to="existingA" priority="-1" spreadType="center" bidi="existing">
+        <lane id="-existing_0" index="0" allow="rail" speed="13.89" length="200.00" shape="200.00,100.00 0.00,100.00"/>
+    </edge>
+    <edge id="-start" from="middle" to="begin" priority="-1" spreadType="center" bidi="start">
+        <lane id="-start_0" index="0" allow="rail" speed="13.89" length="200.00" shape="200.00,0.00 0.00,0.00"/>
+    </edge>
+    <edge id="end" from="middle" to="buffer" priority="-1" spreadType="center" bidi="-end">
+        <lane id="end_0" index="0" allow="rail" speed="13.89" length="200.00" shape="200.00,0.00 400.00,0.00"/>
+    </edge>
+    <edge id="existing" from="existingA" to="existingB" priority="-1" spreadType="center" bidi="-existing">
+        <lane id="existing_0" index="0" allow="rail" speed="13.89" length="200.00" shape="0.00,100.00 200.00,100.00"/>
+    </edge>
+    <edge id="start" from="begin" to="middle" priority="-1" spreadType="center" bidi="-start">
+        <lane id="start_0" index="0" allow="rail" speed="13.89" length="200.00" shape="0.00,0.00 200.00,0.00"/>
+    </edge>
+
+    <junction id="begin" type="dead_end" x="0.00" y="0.00" incLanes="-start_0" intLanes="" shape="0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60"/>
+    <junction id="buffer" type="dead_end" x="400.00" y="0.00" incLanes="end_0" intLanes="" shape="400.00,-1.60 400.00,1.60 400.00,-1.60 400.00,1.60">
+        <param key="buffer_stop" value="true"/>
+    </junction>
+    <junction id="existingA" type="dead_end" x="0.00" y="100.00" incLanes="-existing_0" intLanes="" shape="0.00,101.60 0.00,98.40 0.00,101.60 0.00,98.40"/>
+    <junction id="existingB" type="dead_end" x="200.00" y="100.00" incLanes="existing_0" intLanes="" shape="200.00,98.40 200.00,101.60 200.00,98.40 200.00,101.60"/>
+    <junction id="middle" type="priority" x="200.00" y="0.00" incLanes="-end_0 start_0" intLanes=":middle_0_0 :middle_1_0" shape="200.00,1.60 200.00,-1.60 200.00,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+
+    <connection from="-end" to="-start" fromLane="0" toLane="0" via=":middle_0_0" dir="s" state="M"/>
+    <connection from="start" to="end" fromLane="0" toLane="0" via=":middle_1_0" dir="s" state="M"/>
+
+    <connection from=":middle_0" to="-start" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":middle_1" to="end" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

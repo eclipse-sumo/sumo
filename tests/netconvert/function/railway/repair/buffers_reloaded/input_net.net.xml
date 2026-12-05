@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04T06:26:37.549530+00:00 by Eclipse SUMO netconvert v1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="input_net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,400.00,100.00" origBoundary="0.00,0.00,400.00,100.00" projParameter="!"/>
+
+    <edge id=":middle_0" function="internal">
+        <lane id=":middle_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="200.00,0.00 200.00,0.00"/>
+    </edge>
+
+    <edge id="-existing" from="existingB" to="existingA" priority="-1" spreadType="center" bidi="existing">
+        <lane id="-existing_0" index="0" allow="rail" speed="13.89" length="200.00" shape="200.00,100.00 0.00,100.00"/>
+    </edge>
+    <edge id="end" from="middle" to="buffer" priority="-1" spreadType="center">
+        <lane id="end_0" index="0" allow="rail" speed="13.89" length="200.00" shape="200.00,0.00 400.00,0.00"/>
+    </edge>
+    <edge id="existing" from="existingA" to="existingB" priority="-1" spreadType="center" bidi="-existing">
+        <lane id="existing_0" index="0" allow="rail" speed="13.89" length="200.00" shape="0.00,100.00 200.00,100.00"/>
+    </edge>
+    <edge id="start" from="begin" to="middle" priority="-1" spreadType="center">
+        <lane id="start_0" index="0" allow="rail" speed="13.89" length="200.00" shape="0.00,0.00 200.00,0.00"/>
+    </edge>
+
+    <junction id="begin" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,1.60 0.00,-1.60"/>
+    <junction id="buffer" type="dead_end" x="400.00" y="0.00" incLanes="end_0" intLanes="" shape="400.00,-1.60 400.00,1.60">
+        <param key="buffer_stop" value="true"/>
+    </junction>
+    <junction id="existingA" type="dead_end" x="0.00" y="100.00" incLanes="-existing_0" intLanes="" shape="0.00,101.60 0.00,98.40 0.00,101.60 0.00,98.40"/>
+    <junction id="existingB" type="dead_end" x="200.00" y="100.00" incLanes="existing_0" intLanes="" shape="200.00,98.40 200.00,101.60 200.00,98.40 200.00,101.60"/>
+    <junction id="middle" type="priority" x="200.00" y="0.00" incLanes="start_0" intLanes=":middle_0_0" shape="200.00,1.60 200.00,-1.60 200.00,1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+
+    <connection from="start" to="end" fromLane="0" toLane="0" via=":middle_0_0" dir="s" state="M"/>
+
+    <connection from=":middle_0" to="end" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

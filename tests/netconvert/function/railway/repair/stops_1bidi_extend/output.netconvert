@@ -49,8 +49,8 @@ DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 Summary:
  Node type statistics:
   Unregulated junctions       : 0
-  Dead-end junctions          : 3
-  Priority junctions          : 9
+  Dead-end junctions          : 2
+  Priority junctions          : 10
   Right-before-left junctions : 0
  Network boundaries:
   Original boundary  : -100.95,-200.00,300.00,-87.31
