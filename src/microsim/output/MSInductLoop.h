@@ -334,7 +334,7 @@ public:
      *            (the latter gives a more complete picture but may include vehicles in multiple steps even if they did not stay on the detector)
      * @return The list of vehicles
      */
-    std::vector<VehicleData> collectVehiclesOnDet(SUMOTime t, bool includeEarly = false, bool leaveTime = false, bool forOccupancy = false, bool lastInterval = false) const;
+    std::vector<VehicleData> collectVehiclesOnDet(SUMOTime t, bool includeEarly = false, bool leaveTime = false, bool forOccupancy = false) const;
 
     /// @brief allows for special color in the gui version
     virtual void setSpecialColor(const RGBColor* /*color*/) {};
@@ -408,8 +408,19 @@ protected:
     /// @brief Data for vehicles that have entered the detector (vehicle -> enter time)
     std::map<SUMOTrafficObject*, double> myVehiclesOnDet;
 
-    SUMOTime myLastIntervalEnd;
-    SUMOTime myLastIntervalBegin;
+    /// @brief Observations of occupants still crossing when the previous interval ended.
+    std::vector<VehicleData> myLastIntervalOccupants;
+
+    /// @brief Start time of the interval currently being collected.
+    SUMOTime myIntervalBegin;
+
+    /// @brief Occupancy of the most recently written interval.
+    double myLastIntervalOccupancy;
+
+    double intervalOccupancy(SUMOTime startTime, SUMOTime stopTime) const;
+    void reset(SUMOTime stopTime, double occupancy);
+    std::vector<VehicleData> collectIntervalVehicles(bool lastInterval) const;
+    static VehicleData activeVehicleData(const SUMOTrafficObject& vehicle, double entryTime);
 
     /// @brief current segment (for actuated tls in meso)
     MESegment* mySegment;

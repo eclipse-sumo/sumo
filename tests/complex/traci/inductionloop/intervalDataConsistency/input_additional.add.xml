@@ -1,0 +1,5 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <inductionLoop id="short" lane="2fi_0" pos="205" period="1" file="intervals.xml"/>
+    <inductionLoop id="long" lane="2fi_0" pos="205" period="4" file="intervals.xml"/>
+    <inductionLoop id="silent" lane="2fi_0" pos="205" period="1" file="NUL"/>
+</additional>
