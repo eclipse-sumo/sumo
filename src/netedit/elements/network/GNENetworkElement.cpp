@@ -284,8 +284,8 @@ GNENetworkElement::deleteGeometryPointShapeEdited(int index, GNEUndoList* undoLi
 
 
 void
-GNENetworkElement::resetShapeEdited(GNEUndoList* /*undoList*/) {
-
+GNENetworkElement::resetShapeEdited(GNEUndoList* undoList) {
+    setAttribute(SUMO_ATTR_SHAPE, "", undoList);
 }
 
 
@@ -330,6 +330,10 @@ GNENetworkElement::getShapeEditedPopUpMenu(GUIMainWindow& app, GUISUMOAbstractVi
     }
     // add separator
     new FXMenuSeparator(ret);
+    FXMenuCommand* resetShape = GUIDesigns::buildFXMenuCommand(ret, TL("Reset shape"), nullptr, &parent, MID_GNE_SHAPEEDITED_RESET);
+    if (shape.empty() || isAttributeComputed(SUMO_ATTR_SHAPE)) {
+        resetShape->disable();
+    }
     // only allow open/close for junctions
     if (myTagProperty->getTag() == SUMO_TAG_JUNCTION) {
         FXMenuCommand* simplifyShape = GUIDesigns::buildFXMenuCommand(ret, TL("Simplify shape"), TL("Replace current shape with a rectangle"), nullptr, &parent, MID_GNE_SHAPEEDITED_SIMPLIFY);

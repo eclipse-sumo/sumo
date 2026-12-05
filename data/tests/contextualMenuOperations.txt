@@ -109,6 +109,9 @@ netedit.contextualMenu.edges.templateOperations.applyTemplate.subMenuBPosition 0
 netedit.contextualMenu.edges.templateOperations.useEdgeAsTemplate.mainMenuPosition 16
 netedit.contextualMenu.edges.templateOperations.useEdgeAsTemplate.subMenuAPosition 1
 netedit.contextualMenu.edges.templateOperations.useEdgeAsTemplate.subMenuBPosition 0
+netedit.contextualMenu.editedShape.reset.mainMenuPosition 3
+netedit.contextualMenu.editedShape.reset.subMenuAPosition 0
+netedit.contextualMenu.editedShape.reset.subMenuBPosition 0
 netedit.contextualMenu.junction.addJoinedTLS.mainMenuPosition 12
 netedit.contextualMenu.junction.addJoinedTLS.subMenuAPosition 2
 netedit.contextualMenu.junction.addJoinedTLS.subMenuBPosition 0
