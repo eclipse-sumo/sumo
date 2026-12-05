@@ -36,6 +36,9 @@ CMD_LOAD = 0x01
 #  command: execute move (half step)
 CMD_EXECUTEMOVE = 0x7d
 
+#  command: retrieve subscription results without advancing the simulation
+CMD_GET_SUBSCRIPTION_SNAPSHOT = 0x7c
+
 #  command: simulation step
 CMD_SIMSTEP = 0x02
 
