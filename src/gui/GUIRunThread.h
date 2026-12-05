@@ -22,6 +22,7 @@
 #pragma once
 #include <config.h>
 
+#include <atomic>
 #include <string>
 #include <vector>
 #include <set>
@@ -55,7 +56,7 @@ class GUIRunThread : public MFXSingleEventThread {
 public:
     /// @brief constructor
     GUIRunThread(FXApp* app, MFXInterThreadEventClient* mw,
-                 double& simDelay, MFXSynchQue<GUIEvent*>& eq,
+                 const std::atomic<double>& simDelay, MFXSynchQue<GUIEvent*>& eq,
                  FXEX::MFXThreadEvent& ev);
 
     /// @brief destructor
@@ -175,7 +176,7 @@ protected:
     OutputDevice* myErrorRetriever, *myMessageRetriever, *myWarningRetriever;
 
     /// @brief simulation delay
-    double& mySimDelay;
+    const std::atomic<double>& mySimDelay;
 
     /// @brief event queue
     MFXSynchQue<GUIEvent*>& myEventQue;
