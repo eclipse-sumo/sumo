@@ -117,6 +117,7 @@ GNEVClassesDialog::GNEVClassesDialog(GNEApplicationWindow* applicationWindow, Su
                                      const std::string originalVClasses) :
     GNEDialog(applicationWindow, TLF("Edit vClasses of attribute '%'", toString(attr)), GUIIcon::GREENVEHICLE,
               DialogType::VCLASS, GNEDialog::Buttons::ACCEPT_CANCEL_RESET, OpenType::MODAL, ResizeMode::STATIC),
+    myLaneChangePermissions(attr == SUMO_ATTR_CHANGE_LEFT || attr == SUMO_ATTR_CHANGE_RIGHT),
     myOriginalVClasses(originalVClasses),
     myEditedVClasses(originalVClasses) {
     // build dialog
@@ -128,6 +129,7 @@ GNEVClassesDialog::GNEVClassesDialog(GNEApplicationWindow* applicationWindow, GN
                                      SumoXMLAttr attr, const std::string originalVClasses) :
     GNEDialog(applicationWindow, parentDialog, TLF("Edit vClasses of attribute '%'", toString(attr)), GUIIcon::GREENVEHICLE,
               DialogType::VCLASS, GNEDialog::Buttons::ACCEPT_CANCEL_RESET, OpenType::MODAL, ResizeMode::STATIC),
+    myLaneChangePermissions(attr == SUMO_ATTR_CHANGE_LEFT || attr == SUMO_ATTR_CHANGE_RIGHT),
     myOriginalVClasses(originalVClasses),
     myEditedVClasses(originalVClasses) {
     // build dialog
@@ -226,6 +228,8 @@ GNEVClassesDialog::onCmdAccept(FXObject*, FXSelector, void*) {
     }
     if (allSelected) {
         myEditedVClasses = "all";
+    } else if (myLaneChangePermissions && allowedVehicles.empty()) {
+        myEditedVClasses = getLaneChangeClassNames(SVC_IGNORING);
     } else {
         myEditedVClasses = joinToString(allowedVehicles, " ");
     }
