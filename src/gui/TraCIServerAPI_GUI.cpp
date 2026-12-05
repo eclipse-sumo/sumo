@@ -67,7 +67,7 @@ TraCIServerAPI_GUI::processSet(TraCIServer& server, tcpip::Storage& inputStorage
             && variable != libsumo::VAR_VIEW_SCHEMA && variable != libsumo::VAR_VIEW_BOUNDARY
             && variable != libsumo::VAR_SCREENSHOT && variable != libsumo::VAR_TRACK_VEHICLE
             && variable != libsumo::VAR_SELECT && variable != libsumo::VAR_ANGLE
-            && variable != libsumo::ADD && variable != libsumo::REMOVE
+            && variable != libsumo::ADD && variable != libsumo::REMOVE && variable != libsumo::VAR_VIEW_DELAY
        ) {
         return server.writeErrorStatusCmd(libsumo::CMD_SET_GUI_VARIABLE, "Change GUI State: unsupported variable " + toHex(variable, 2) + " specified", outputStorage);
     }
@@ -76,6 +76,10 @@ TraCIServerAPI_GUI::processSet(TraCIServer& server, tcpip::Storage& inputStorage
         switch (variable) {
             case libsumo::VAR_VIEW_ZOOM: {
                 libsumo::GUI::setZoom(id, StoHelp::readTypedDouble(inputStorage, "The zoom must be given as a double."));
+                break;
+            }
+            case libsumo::VAR_VIEW_DELAY: {
+                libsumo::GUI::setDelay(id, StoHelp::readTypedDouble(inputStorage, "The delay must be given as a double."));
                 break;
             }
             case libsumo::VAR_VIEW_OFFSET: {

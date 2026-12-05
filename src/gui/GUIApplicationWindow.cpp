@@ -144,6 +144,9 @@ FXDEFMAP(GUIApplicationWindow) GUIApplicationWindowMap[] = {
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_S_STOPSIMULATION_SAVENETWORK,               GUIApplicationWindow::onCmdStop),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_D_MODE_SINGLESIMULATIONSTEP_DELETE,              GUIApplicationWindow::onCmdStep),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_D_SINGLESIMULATIONSTEP_OPENDEMANDELEMENTS,  GUIApplicationWindow::onCmdStep),
+    FXMAPFUNC(SEL_COMMAND,  MID_SIMDELAY,                                               GUIApplicationWindow::onCmdDelay),
+    FXMAPFUNC(SEL_CHANGED,  MID_SIMDELAY,                                               GUIApplicationWindow::onCmdDelay),
+    FXMAPFUNC(SEL_UPDATE,   MID_SIMDELAY,                                               GUIApplicationWindow::onUpdDelay),
     FXMAPFUNC(SEL_COMMAND,  MID_DELAY_INC,                                              GUIApplicationWindow::onCmdDelayInc),
     FXMAPFUNC(SEL_COMMAND,  MID_DELAY_DEC,                                              GUIApplicationWindow::onCmdDelayDec),
     FXMAPFUNC(SEL_COMMAND,  MID_SIMSAVE,                                                GUIApplicationWindow::onCmdSaveState),
@@ -470,7 +473,6 @@ GUIApplicationWindow::~GUIApplicationWindow() {
     delete myGLVisual;
     // delete some non-parented windows
     delete myToolBarDrag1;
-    delete mySimDelayTarget;
     // delete rest of elements
     delete myFileMenuRecentNetworks;
     delete myFileMenuRecentConfigs;
@@ -790,17 +792,14 @@ GUIApplicationWindow::buildToolBars() {
         new MFXButtonTooltip(myToolBar4, myStaticTooltipMenu, TL("Delay (ms):\tDelay per simulated second\tDelay per simulated second. Click to toggle between the last two delay values."), nullptr, this, MID_DELAY_TOGGLE, GUIDesignButtonToolbarText);
         // create spinner for delay
         mySimDelay = 0;
-        mySimDelayTarget = new FXDataTarget(mySimDelay);
-        mySimDelaySpinner = new MFXRealSpinner(myToolBar4, 7, mySimDelayTarget, FXDataTarget::ID_VALUE, GUIDesignSpinDial);
+        mySimDelaySpinner = new MFXRealSpinner(myToolBar4, 7, this, MID_SIMDELAY, GUIDesignSpinDial);
         // create slider
-        mySimDelaySlider = new FXSlider(myToolBar4, mySimDelayTarget, FXDataTarget::ID_VALUE, GUIDesignSlider);
+        mySimDelaySlider = new FXSlider(myToolBar4, this, MID_SIMDELAY, GUIDesignSlider);
         mySimDelaySlider->setRange(0, 1000);
         mySimDelaySlider->setHeadSize(10);
         mySimDelaySlider->setIncrement(50);
         mySimDelaySlider->setTickDelta(100);
         mySimDelaySlider->setValue((int)mySimDelay);
-        //mySimDelayTarget->setNumberFormat(0);
-        //mySimDelayTarget->setIncrements(1, 10, 10);
         mySimDelaySpinner->setIncrement(10);
         mySimDelaySpinner->setRange(0, 10000);
         mySimDelaySpinner->setValue(mySimDelay);
@@ -1454,48 +1453,60 @@ GUIApplicationWindow::onCmdTimeToggle(FXObject*, FXSelector, void*) {
 
 
 long
+GUIApplicationWindow::onCmdDelay(FXObject* sender, FXSelector, void*) {
+    double delay = getDelay();
+    sender->handle(this, FXSEL(SEL_COMMAND, FXWindow::ID_GETREALVALUE), &delay);
+    setDelay(delay);
+    return 1;
+}
+
+
+long
+GUIApplicationWindow::onUpdDelay(FXObject* sender, FXSelector, void*) {
+    double delay = getDelay();
+    sender->handle(this, FXSEL(SEL_COMMAND, FXWindow::ID_SETREALVALUE), &delay);
+    return 1;
+}
+
+
+long
 GUIApplicationWindow::onCmdDelayInc(FXObject*, FXSelector, void*) {
-    if (mySimDelay < 10) {
-        mySimDelay = 10;
-    } else if (mySimDelay >= 20 && mySimDelay < 50) {
-        mySimDelay = 50;
-    } else if (mySimDelay >= 200 && mySimDelay < 500) {
-        mySimDelay = 500;
+    double delay = getDelay();
+    if (delay < 10) {
+        delay = 10;
+    } else if (delay >= 20 && delay < 50) {
+        delay = 50;
+    } else if (delay >= 200 && delay < 500) {
+        delay = 500;
     } else {
-        mySimDelay *= 2;
+        delay *= 2;
     }
-    if (mySimDelay > 1000) {
-        // setting high delay by pressing the key too often is hard to recover from
-        mySimDelay = 1000;
-    }
-    mySimDelaySlider->setValue((int)mySimDelay);
-    mySimDelaySpinner->setValue(mySimDelay);
+    // setting high delay by pressing the key too often is hard to recover from
+    setDelay(MIN2(delay, 1000.));
     return 1;
 }
 
 
 long
 GUIApplicationWindow::onCmdDelayDec(FXObject*, FXSelector, void*) {
-    if (mySimDelay <= 10) {
-        mySimDelay = 0;
-    } else if (mySimDelay > 20 && mySimDelay <= 50) {
-        mySimDelay = 20;
-    } else if (mySimDelay > 200 && mySimDelay <= 500) {
-        mySimDelay = 200;
+    double delay = getDelay();
+    if (delay <= 10) {
+        delay = 0;
+    } else if (delay > 20 && delay <= 50) {
+        delay = 20;
+    } else if (delay > 200 && delay <= 500) {
+        delay = 200;
     } else {
-        mySimDelay /= 2;
+        delay /= 2;
     }
-    mySimDelaySlider->setValue((int)mySimDelay);
-    mySimDelaySpinner->setValue(mySimDelay);
+    setDelay(delay);
     return 1;
 }
 
 
 long
 GUIApplicationWindow::onCmdDelayToggle(FXObject*, FXSelector, void*) {
-    const double tmp = myAlternateSimDelay;
-    myAlternateSimDelay = mySimDelay;
-    mySimDelay = tmp;
+    myAlternateSimDelay = mySimDelay.exchange(myAlternateSimDelay);
     return 1;
 }
 
