@@ -357,7 +357,7 @@ MSDevice_Tripinfo::generateOutput(OutputDevice* tripinfoOut) const {
         assert(param.depart <= SIMSTEP || param.departProcedure != DepartDefinition::GIVEN);
         departDelay = SIMSTEP - param.depart;
     }
-    os.writeAttr("departDelay", time2string(departDelay));
+    os.writeAttr("departDelay", formatTimeInterval(departDelay));
     os.writeAttr("arrival", time2string(myArrivalTime));
     os.writeAttr("arrivalLane", myArrivalLane);
     os.writeAttr("arrivalPos", myArrivalPos);
@@ -365,12 +365,12 @@ MSDevice_Tripinfo::generateOutput(OutputDevice* tripinfoOut) const {
         os.writeAttr("arrivalPosLat", myArrivalPosLat);
     }
     os.writeAttr("arrivalSpeed", myArrivalSpeed);
-    os.writeAttr("duration", time2string(duration));
+    os.writeAttr("duration", formatTimeInterval(duration));
     os.writeAttr("routeLength", routeLength);
-    os.writeAttr(SUMO_ATTR_WAITINGTIME, time2string(myWaitingTime));
+    os.writeAttr(SUMO_ATTR_WAITINGTIME, formatTimeInterval(myWaitingTime));
     os.writeAttr(SUMO_ATTR_WAITINGCOUNT, myWaitingCount);
-    os.writeAttr(SUMO_ATTR_STOPTIME, time2string(myStoppingTime));
-    os.writeAttr(SUMO_ATTR_TIMELOSS, time2string(timeLoss));
+    os.writeAttr(SUMO_ATTR_STOPTIME, formatTimeInterval(myStoppingTime));
+    os.writeAttr(SUMO_ATTR_TIMELOSS, formatTimeInterval(timeLoss));
     os.writeAttr("rerouteNo", myHolder.getNumberReroutes());
     os.writeAttr("devices", toString(myHolder.getDevices()));
     os.writeAttr("vType", myHolder.getVehicleType().getID());
@@ -488,6 +488,34 @@ MSDevice_Tripinfo::addRideTransportData(const bool isPerson, const double distan
 }
 
 
+static bool
+useHumanReadableStatisticTime(double seconds) {
+    return gHumanReadableTime && std::abs(seconds) >= STEPS2TIME(SUMOTime_HOUR);
+}
+
+
+static std::string
+formatStatisticTime(double seconds) {
+    return useHumanReadableStatisticTime(seconds) ? time2string(TIME2STEPS(seconds), true) : toString(seconds);
+}
+
+
+std::string
+MSDevice_Tripinfo::formatTimeInterval(SUMOTime time) {
+    return time2string(time, gHumanReadableTime && (time <= -SUMOTime_HOUR || time >= SUMOTime_HOUR));
+}
+
+
+static void
+writeStatisticTime(OutputDevice& out, const std::string& attribute, double seconds) {
+    if (useHumanReadableStatisticTime(seconds)) {
+        out.writeAttr(attribute, time2string(TIME2STEPS(seconds), true));
+    } else {
+        out.writeAttr(attribute, seconds);
+    }
+}
+
+
 std::string
 MSDevice_Tripinfo::printStatistics() {
     std::ostringstream msg;
@@ -497,31 +525,31 @@ MSDevice_Tripinfo::printStatistics() {
         msg << "Statistics (avg of " << myVehicleCount << "):\n";
         msg << " RouteLength: " << getAvgRouteLength() << "\n"
             << " Speed: " << getAvgTripSpeed() << "\n"
-            << " Duration: " << getAvgDuration() << "\n"
-            << " WaitingTime: " << getAvgWaitingTime() << "\n"
-            << " TimeLoss: " << getAvgTimeLoss() << "\n"
-            << " DepartDelay: " << getAvgDepartDelay() << "\n";
+            << " Duration: " << formatStatisticTime(getAvgDuration()) << "\n"
+            << " WaitingTime: " << formatStatisticTime(getAvgWaitingTime()) << "\n"
+            << " TimeLoss: " << formatStatisticTime(getAvgTimeLoss()) << "\n"
+            << " DepartDelay: " << formatStatisticTime(getAvgDepartDelay()) << "\n";
     }
     if (myBikeCount > 0) {
         msg << "Bike Statistics (avg of " << myBikeCount << "):\n"
             << " RouteLength: " << getAvgBikeRouteLength() << "\n"
             << " Speed: " << getAvgBikeTripSpeed() << "\n"
-            << " Duration: " << getAvgBikeDuration() << "\n"
-            << " WaitingTime: " << getAvgBikeWaitingTime() << "\n"
-            << " TimeLoss: " << getAvgBikeTimeLoss() << "\n"
-            << " DepartDelay: " << getAvgBikeDepartDelay() << "\n";
+            << " Duration: " << formatStatisticTime(getAvgBikeDuration()) << "\n"
+            << " WaitingTime: " << formatStatisticTime(getAvgBikeWaitingTime()) << "\n"
+            << " TimeLoss: " << formatStatisticTime(getAvgBikeTimeLoss()) << "\n"
+            << " DepartDelay: " << formatStatisticTime(getAvgBikeDepartDelay()) << "\n";
         if (myVehicleCount > 0 && myWaitingDepartDelay >= 0) {
             msg << "Statistics (avg of " << (myVehicleCount + myBikeCount) << "):\n";
         }
     }
     if (myWaitingDepartDelay >= 0) {
-        msg << " DepartDelayWaiting: " << getAvgDepartDelayWaiting() << "\n";
+        msg << " DepartDelayWaiting: " << formatStatisticTime(getAvgDepartDelayWaiting()) << "\n";
     }
     if (myWalkCount > 0) {
         msg << "Pedestrian Statistics (avg of " << myWalkCount << " walks):\n"
             << " RouteLength: " << getAvgWalkRouteLength() << "\n"
-            << " Duration: " << getAvgWalkDuration() << "\n"
-            << " TimeLoss: " << getAvgWalkTimeLoss() << "\n";
+            << " Duration: " << formatStatisticTime(getAvgWalkDuration()) << "\n"
+            << " TimeLoss: " << formatStatisticTime(getAvgWalkTimeLoss()) << "\n";
     }
     printRideStatistics(msg, "Ride", "rides", 0);
     printRideStatistics(msg, "Transport", "transports", 1);
@@ -532,9 +560,9 @@ void
 MSDevice_Tripinfo::printRideStatistics(std::ostringstream& msg, const std::string& category, const std::string& modeName, const int index) {
     if (myRideCount[index] > 0) {
         msg << category << " Statistics (avg of " << myRideCount[index] << " " << modeName << "):\n";
-        msg << " WaitingTime: " << STEPS2TIME(myTotalRideWaitingTime[index] / myRideCount[index]) << "\n";
+        msg << " WaitingTime: " << formatStatisticTime(STEPS2TIME(myTotalRideWaitingTime[index] / myRideCount[index])) << "\n";
         msg << " RouteLength: " << myTotalRideRouteLength[index] / myRideCount[index] << "\n";
-        msg << " Duration: " << STEPS2TIME(myTotalRideDuration[index] / myRideCount[index]) << "\n";
+        msg << " Duration: " << formatStatisticTime(STEPS2TIME(myTotalRideDuration[index] / myRideCount[index])) << "\n";
         if (myRideBusCount[index] > 0) {
             msg << " Bus: " << myRideBusCount[index] << "\n";
         }
@@ -562,31 +590,31 @@ MSDevice_Tripinfo::writeStatistics(OutputDevice& od) {
     od.writeAttr("count", myVehicleCount);
     od.writeAttr("routeLength", getAvgRouteLength());
     od.writeAttr("speed", getAvgTripSpeed());
-    od.writeAttr("duration", getAvgDuration());
-    od.writeAttr("waitingTime", getAvgWaitingTime());
-    od.writeAttr("timeLoss", getAvgTimeLoss());
-    od.writeAttr("departDelay", getAvgDepartDelay());
-    od.writeAttr("departDelayWaiting", getAvgDepartDelayWaiting());
-    od.writeAttr("totalTravelTime", time2string(myTotalDuration));
-    od.writeAttr("totalDepartDelay", time2string(TIME2STEPS(getTotalDepartDelay() + getTotalBikeDepartDelay())));
+    writeStatisticTime(od, "duration", getAvgDuration());
+    writeStatisticTime(od, "waitingTime", getAvgWaitingTime());
+    writeStatisticTime(od, "timeLoss", getAvgTimeLoss());
+    writeStatisticTime(od, "departDelay", getAvgDepartDelay());
+    writeStatisticTime(od, "departDelayWaiting", getAvgDepartDelayWaiting());
+    od.writeAttr("totalTravelTime", formatTimeInterval(myTotalDuration));
+    od.writeAttr("totalDepartDelay", formatTimeInterval(TIME2STEPS(getTotalDepartDelay() + getTotalBikeDepartDelay())));
     od.closeTag();
     if (myBikeCount > 0) {
         od.openTag("bikeTripStatistics");
         od.writeAttr("count", myBikeCount);
         od.writeAttr("routeLength", getAvgBikeRouteLength());
         od.writeAttr("speed", getAvgBikeTripSpeed());
-        od.writeAttr("duration", getAvgBikeDuration());
-        od.writeAttr("waitingTime", getAvgBikeWaitingTime());
-        od.writeAttr("timeLoss", getAvgBikeTimeLoss());
-        od.writeAttr("departDelay", getAvgBikeDepartDelay());
-        od.writeAttr("totalTravelTime", time2string(myTotalBikeDuration));
+        writeStatisticTime(od, "duration", getAvgBikeDuration());
+        writeStatisticTime(od, "waitingTime", getAvgBikeWaitingTime());
+        writeStatisticTime(od, "timeLoss", getAvgBikeTimeLoss());
+        writeStatisticTime(od, "departDelay", getAvgBikeDepartDelay());
+        od.writeAttr("totalTravelTime", formatTimeInterval(myTotalBikeDuration));
         od.closeTag();
     }
     od.openTag("pedestrianStatistics");
     od.writeAttr("number", myWalkCount);
     od.writeAttr("routeLength", getAvgWalkRouteLength());
-    od.writeAttr("duration", getAvgWalkDuration());
-    od.writeAttr("timeLoss", getAvgWalkTimeLoss());
+    writeStatisticTime(od, "duration", getAvgWalkDuration());
+    writeStatisticTime(od, "timeLoss", getAvgWalkTimeLoss());
     od.closeTag();
     writeRideStatistics(od, "rideStatistics", 0);
     writeRideStatistics(od, "transportStatistics", 1);
@@ -597,9 +625,9 @@ MSDevice_Tripinfo::writeRideStatistics(OutputDevice& od, const std::string& cate
     od.openTag(category);
     od.writeAttr("number", myRideCount[index]);
     if (myRideCount[index] > 0) {
-        od.writeAttr("waitingTime", STEPS2TIME(myTotalRideWaitingTime[index] / myRideCount[index]));
+        writeStatisticTime(od, "waitingTime", STEPS2TIME(myTotalRideWaitingTime[index] / myRideCount[index]));
         od.writeAttr("routeLength", myTotalRideRouteLength[index] / myRideCount[index]);
-        od.writeAttr("duration", STEPS2TIME(myTotalRideDuration[index] / myRideCount[index]));
+        writeStatisticTime(od, "duration", STEPS2TIME(myTotalRideDuration[index] / myRideCount[index]));
         od.writeAttr("bus", myRideBusCount[index]);
         od.writeAttr("train", myRideRailCount[index]);
         od.writeAttr("taxi", myRideTaxiCount[index]);
