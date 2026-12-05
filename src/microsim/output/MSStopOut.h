@@ -62,6 +62,11 @@ public:
         return myInstance;
     }
 
+    /// @brief Discard stop records before the vehicles are replaced on state load.
+    void clearState() {
+        myStopped.clear();
+    }
+
     /// @brief constructor.
     MSStopOut(OutputDevice& dev);
 

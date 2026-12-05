@@ -283,7 +283,7 @@ MEVehicle::checkStop(SUMOTime time) {
             reachedStop = true;
             stop.reached = true;
             stop.pars.started = myLastEntryTime;
-            stop.endBoarding = stop.pars.extension >= 0 ? time + stop.pars.extension : SUMOTime_MAX;
+            stop.endBoarding = stop.pars.extension >= 0 ? addDuration(time, stop.pars.extension) : SUMOTime_MAX;
             if (MSStopOut::active()) {
                 if (!hadStop) {
                     MSStopOut::getInstance()->stopStarted(this, getPersonNumber(), getContainerNumber(), myLastEntryTime);
@@ -351,7 +351,7 @@ MEVehicle::getCurrentStoppingTimeSeconds() const {
     SUMOTime time = myLastEntryTime;
     for (const MSStop& stop : myStops) {
         if (stop.reached) {
-            time += stop.duration;
+            time = addDuration(time, stop.duration);
             if (stop.pars.until > time) {
                 // @note: this assumes the stop is reached at time. With the way this is called in MESegment (time == entryTime),
                 // travel time is overestimated of the stop is not at the start of the segment
