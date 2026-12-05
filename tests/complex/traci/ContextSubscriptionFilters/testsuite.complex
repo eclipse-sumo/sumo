@@ -32,3 +32,6 @@ lanesUpDownDistance
 subscription_lifetime
 # Remove subscriptions when their reference vehicle is explicitly removed
 removed_reference_vehicle
+
+# Cached observations after changing context filters
+filter_cache
