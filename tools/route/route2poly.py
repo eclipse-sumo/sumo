@@ -29,7 +29,7 @@ from collections import defaultdict
 sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 from sumolib.output import parse  # noqa
 from sumolib.net import readNet  # noqa
-from sumolib.miscutils import Colorgen  # noqa
+from sumolib.miscutils import Colorgen, openz  # noqa
 from sumolib import geomhelper  # noqa
 from sumolib.options import ArgumentParser  # noqa
 
@@ -233,7 +233,7 @@ def main(args):
     options = parse_args(args)
     net = readNet(options.net, withInternal=options.internal)
 
-    with open(options.outfile, 'w') as outf:
+    with openz(options.outfile, 'w') as outf:
         outf.write('<polygons>\n')
         if options.scaleWidth is None:
             for route_id, edges, _ in parseRoutes(options):
