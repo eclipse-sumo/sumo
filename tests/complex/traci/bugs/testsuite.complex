@@ -160,3 +160,6 @@ ticket15603
 
 # closing and re-opening a lane should also affect vehicles on the same edge
 ticket16721
+
+# a context subscription to the id list (or count) must only return the vehicles in the context
+ticket3473

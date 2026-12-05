@@ -331,8 +331,17 @@ Helper::handleSingleSubscription(const Subscription& s) {
         if (!s.variables.empty()) {
             std::vector<std::shared_ptr<tcpip::Storage> >::const_iterator k = s.parameters.begin();
             for (const int variable : s.variables) {
-                if (s.contextDomain > 0 && variable == libsumo::TRACI_ID_LIST) {
+                if (s.contextDomain > 0 && variable == libsumo::TRACI_ID_LIST && s.variables.size() == 1) {
+                    // the keys of the result are already the ids
                     container->empty(objID);
+                    ++k;
+                } else if (s.contextDomain > 0 && variable == libsumo::TRACI_ID_LIST) {
+                    // within a context this refers to the objects in the context and not to the whole domain
+                    container->wrapStringList(objID, variable, std::vector<std::string>(objIDs.begin(), objIDs.end()));
+                    ++k;
+                } else if (s.contextDomain > 0 && variable == libsumo::ID_COUNT) {
+                    container->wrapInt(objID, variable, (int)objIDs.size());
+                    ++k;
                 } else {
                     (*k)->resetPos();
                     try {
