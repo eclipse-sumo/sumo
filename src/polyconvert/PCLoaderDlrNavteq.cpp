@@ -18,7 +18,7 @@
 /// @author  Michael Behrisch
 /// @date    Thu, 02.11.2006
 ///
-// A reader of pois and polygons stored in DLR-Navteq (Elmar)-format
+// A reader of pois and polygons stored in DLR-TDP (Elmar) format
 /****************************************************************************/
 #include <config.h>
 
@@ -53,10 +53,10 @@
 void
 PCLoaderDlrNavteq::loadIfSet(OptionsCont& oc, PCPolyContainer& toFill,
                              PCTypeMap& tm) {
-    if (oc.isSet("dlr-navteq-poly-files")) {
+    if (oc.isSet("dlr-tdp-poly-files")) {
         loadPolyFiles(oc, toFill, tm);
     }
-    if (oc.isSet("dlr-navteq-poi-files")) {
+    if (oc.isSet("dlr-tdp-poi-files")) {
         loadPOIFiles(oc, toFill, tm);
     }
 }
@@ -65,12 +65,12 @@ PCLoaderDlrNavteq::loadIfSet(OptionsCont& oc, PCPolyContainer& toFill,
 void
 PCLoaderDlrNavteq::loadPOIFiles(OptionsCont& oc, PCPolyContainer& toFill,
                                 PCTypeMap& tm) {
-    std::vector<std::string> files = oc.getStringVector("dlr-navteq-poi-files");
+    std::vector<std::string> files = oc.getStringVector("dlr-tdp-poi-files");
     for (std::vector<std::string>::const_iterator file = files.begin(); file != files.end(); ++file) {
         if (!FileHelpers::isReadable(*file)) {
-            throw ProcessError(TLF("Could not open dlr-navteq-poi-file '%'.", *file));
+            throw ProcessError(TLF("Could not open dlr-tdp-poi-file '%'.", *file));
         }
-        PROGRESS_BEGIN_MESSAGE("Parsing pois from dlr-navteq-poi-file '" + *file + "'");
+        PROGRESS_BEGIN_MESSAGE("Parsing pois from dlr-tdp-poi-file '" + *file + "'");
         loadPOIFile(*file, oc, toFill, tm);
         PROGRESS_DONE_MESSAGE();
     }
@@ -80,12 +80,12 @@ PCLoaderDlrNavteq::loadPOIFiles(OptionsCont& oc, PCPolyContainer& toFill,
 void
 PCLoaderDlrNavteq::loadPolyFiles(OptionsCont& oc, PCPolyContainer& toFill,
                                  PCTypeMap& tm) {
-    std::vector<std::string> files = oc.getStringVector("dlr-navteq-poly-files");
+    std::vector<std::string> files = oc.getStringVector("dlr-tdp-poly-files");
     for (std::vector<std::string>::const_iterator file = files.begin(); file != files.end(); ++file) {
         if (!FileHelpers::isReadable(*file)) {
-            throw ProcessError(TLF("Could not open dlr-navteq-poly-file '%'.", *file));
+            throw ProcessError(TLF("Could not open dlr-tdp-poly-file '%'.", *file));
         }
-        PROGRESS_BEGIN_MESSAGE("Parsing pois from dlr-navteq-poly-file '" + *file + "'");
+        PROGRESS_BEGIN_MESSAGE("Parsing polygons from dlr-tdp-poly-file '" + *file + "'");
         loadPolyFile(*file, oc, toFill, tm);
         PROGRESS_DONE_MESSAGE();
     }
@@ -120,7 +120,7 @@ PCLoaderDlrNavteq::loadPOIFile(const std::string& file,
         std::getline(stream, type, '\t');
         std::getline(stream, desc, '\t');
         if (stream.fail()) {
-            throw ProcessError("Invalid dlr-navteq-poi in line " + toString(l) + ":\n" + line);
+            throw ProcessError("Invalid dlr-tdp-poi in line " + toString(l) + ":\n" + line);
         }
         double x, y;
         stream >> x;
@@ -188,7 +188,7 @@ PCLoaderDlrNavteq::loadPolyFile(const std::string& file,
         StringTokenizer st(line, "\t");
         std::vector<std::string> values = st.getVector();
         if (values.size() < 6 || values.size() % 2 != 0) {
-            throw ProcessError(TLF("Invalid dlr-navteq-polygon - line: '%'.", line));
+            throw ProcessError(TLF("Invalid dlr-tdp-polygon - line: '%'.", line));
         }
         std::string id = values[0];
         std::string ort = values[1];

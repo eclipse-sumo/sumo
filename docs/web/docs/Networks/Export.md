@@ -111,9 +111,11 @@ MAXIMUM_FLOW = LANE_NUMBER * CAPACITY_NORM
 The value of CAPACITY_NORM is controlled via the option **--capacity-norm** {{DT_FLOAT}} (default: 1800).
 
 
-## DlrNavteq
+<a id="dlrnavteq"></a>
 
-The **--dlr-navteq-output** {{DT_FILE}} generates a links, a nodes and a traffic lights file matching extraction version 6.5 by default. The version can be set using the option **--dlr-navteq.version** {{DT_STR}}. A version of 7 or larger will trigger the output of additional attributes such as maximum height and width.
+## DLR-TDP
+
+The **--dlr-tdp-output** {{DT_FILE}} generates a links, a nodes and a traffic lights file matching extraction version 6.5 by default. The version can be set using the option **--dlr-tdp.version** {{DT_STR}}. A version of 7 or larger will trigger the output of additional attributes such as maximum height and width.
 
 
 ## Amitran
