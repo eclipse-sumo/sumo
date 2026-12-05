@@ -27,7 +27,10 @@ from __future__ import print_function
 import os
 import sys
 from collections import defaultdict
-sys.path.append(os.path.join(os.environ["SUMO_HOME"], 'tools'))
+
+if 'SUMO_HOME' in os.environ:
+    sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
+
 import sumolib  # noqa
 from sumolib.output import parse  # noqa
 from sumolib.options import ArgumentParser  # noqa
