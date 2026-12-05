@@ -550,6 +550,13 @@ Vehicle::getNextTLS(const std::string& vehID) {
                 seen += lane->getLength();
                 linkIt = MSLane::succLinkSec(*veh, view, *lane, bestLaneConts);
             }
+        } else if (!veh->hasDeparted() && veh->getParameter().departPosProcedure == DepartPosDefinition::GIVEN) {
+            const SUMOVehicleParameter& pars = veh->getParameter();
+            const MSEdge* edge = veh->getEdge();
+            const MSLane* lane = pars.departLaneProcedure == DepartLaneDefinition::GIVEN ? edge->getDepartLane(*veh) : nullptr;
+            const double length = lane == nullptr ? edge->getLength() : lane->getLength();
+            const double pos = pars.departPos < 0 ? pars.departPos + length : pars.departPos;
+            seen = pos >= 0 && pos <= length ? length - pos : 0;
         }
         // consider edges beyond bestLanes
         const int remainingEdges = (int)(veh->getRoute().end() - veh->getCurrentRouteEdge()) - view;
