@@ -952,6 +952,16 @@ GUIVisualizationSettings::copy(const GUIVisualizationSettings& s) {
 }
 
 
+GUIColorScheme
+GUIVisualizationSettings::getVehicleAngleScheme() {
+    GUIColorScheme scheme("by angle", TL("by angle"), RGBColor::RED);
+    for (int angle = 60; angle <= 360; angle += 60) {
+        scheme.addColor(RGBColor::fromHSV(angle, 1., 1.), angle);
+    }
+    return scheme;
+}
+
+
 void
 GUIVisualizationSettings::initSumoGuiDefaults() {
     /// add lane coloring schemes
@@ -1407,7 +1417,7 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
     scheme.setAllowsNegativeValues(true);
     vehicleColorer.addScheme(scheme);
     vehicleColorer.addScheme(GUIColorScheme("random", TL("random"), RGBColor::YELLOW, "", true));
-    vehicleColorer.addScheme(GUIColorScheme("by angle", TL("by angle"), RGBColor::YELLOW, "", true));
+    vehicleColorer.addScheme(getVehicleAngleScheme());
 
     /// add person coloring schemes
     personColorer.addScheme(GUIColorScheme("given person/type color", TL("given person/type color"), RGBColor::BLUE, "", true));

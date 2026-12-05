@@ -624,7 +624,7 @@ GUIVehicle::getColorValue(const GUIVisualizationSettings& s, int activeScheme) c
             return getStopArrivalDelay();
         case 33:
             return getLaneChangeModel().getSpeedLat();
-        case 34: // by numerical param value
+        case 34: { // by numerical param value
             std::string error;
             std::string val = getPrefixedParameter(s.vehicleParam, error);
             try {
@@ -642,6 +642,9 @@ GUIVehicle::getColorValue(const GUIVisualizationSettings& s, int activeScheme) c
                     return GUIVisualizationSettings::MISSING_DATA;
                 }
             }
+        }
+        case 36:
+            return getNaviDegree();
     }
     return 0;
 }
