@@ -7779,9 +7779,20 @@ MSVehicle::isLeader(const MSLink* link, const MSVehicle* veh, const double gap) 
                     response = !entry->havePriority();
                     response2 = !foeEntry->havePriority();
                 } else if (entry->haveYellow() && foeEntry->haveYellow()) {
-                    // let the faster vehicle keep moving
-                    response = veh->getSpeed() >= getSpeed();
-                    response2 = getSpeed() >= veh->getSpeed();
+                    const LinkState previous = entry->getStateBeforeYellow();
+                    const LinkState foePrevious = foeEntry->getStateBeforeYellow();
+                    const bool differentGreenPriority =
+                        (previous == LINKSTATE_TL_GREEN_MAJOR && foePrevious == LINKSTATE_TL_GREEN_MINOR)
+                        || (previous == LINKSTATE_TL_GREEN_MINOR && foePrevious == LINKSTATE_TL_GREEN_MAJOR);
+                    if (!entry->havePriority() && differentGreenPriority) {
+                        // Preserve protected green priority while both movements clear on yellow.
+                        response = previous == LINKSTATE_TL_GREEN_MINOR;
+                        response2 = foePrevious == LINKSTATE_TL_GREEN_MINOR;
+                    } else {
+                        // let the faster vehicle keep moving
+                        response = veh->getSpeed() >= getSpeed();
+                        response2 = getSpeed() >= veh->getSpeed();
+                    }
                 } else {
                     // fallback if pedestrian crossings are involved
                     response = logic->getResponseFor(link->getIndex()).test(foeLink->getIndex());

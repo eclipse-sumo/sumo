@@ -1,0 +1,11 @@
+<additional>
+    <tlLogic id="C" type="static" programID="clearance" offset="0">
+        <phase duration="100" state="rrrrGrrrrrrg"/>
+        <phase duration="100" state="rrrryrrrrrry"/>
+        <phase duration="100" state="rrrrrrrrrrrr"/>
+        <phase duration="100" state="GGgrrrGGgrrr"/>
+        <phase duration="100" state="yyyrrryyyrrr"/>
+        <phase duration="100" state="rrrGGgrrrGGg"/>
+        <phase duration="100" state="rrryyyrrryyy"/>
+    </tlLogic>
+</additional>

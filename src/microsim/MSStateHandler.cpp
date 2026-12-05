@@ -496,6 +496,21 @@ MSStateHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
             }
             // might not be set if the phase happens to match and there are multiple programs
             tl->loadState(tlc, myTime, phase, spentDuration, nextSwitch, timeInCycle, active);
+            if (active) {
+                const std::string statesBeforeYellow = attrs.getStringSecure("yellowFrom", "");
+                const auto& groups = tl->getLinks();
+                if (!statesBeforeYellow.empty() && (statesBeforeYellow.size() != groups.size()
+                        || statesBeforeYellow.find_first_not_of("rGg") != std::string::npos)) {
+                    throw ProcessError(TLF("Invalid yellow signal history for traffic light '%'.", tlID));
+                }
+                for (size_t i = 0; i < groups.size(); ++i) {
+                    const LinkState previous = statesBeforeYellow.empty() ? LINKSTATE_TL_RED
+                                               : static_cast<LinkState>(statesBeforeYellow[i]);
+                    for (MSLink* link : groups[i]) {
+                        link->loadStateBeforeYellow(previous);
+                    }
+                }
+            }
             break;
         }
         case SUMO_TAG_WAUT_SWITCH:

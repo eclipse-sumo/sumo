@@ -30,6 +30,7 @@
 #include <sstream>
 #include <utils/common/StringUtils.h>
 #include <microsim/MSEventControl.h>
+#include <microsim/MSLink.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSEventControl.h>
 #include "MSTLLogicControl.h"
@@ -377,6 +378,17 @@ MSSimpleTrafficLightLogic::saveStateAttrs(OutputDevice& out) const {
     out.writeAttr(SUMO_ATTR_UNTIL, getNextSwitchTime());
     out.writeAttr(SUMO_ATTR_CYCLETIME, getTimeInCycle());
     out.writeAttr(SUMO_ATTR_ACTIVE, myAmActive);
+    if (myAmActive) {
+        std::string statesBeforeYellow;
+        statesBeforeYellow.reserve(getLinks().size());
+        for (const LinkVector& group : getLinks()) {
+            const LinkState previous = group.empty() ? LINKSTATE_TL_RED : group.front()->getStateBeforeYellow();
+            statesBeforeYellow.push_back(static_cast<char>(previous));
+        }
+        if (statesBeforeYellow.find_first_not_of(static_cast<char>(LINKSTATE_TL_RED)) != std::string::npos) {
+            out.writeAttr("yellowFrom", statesBeforeYellow);
+        }
+    }
 }
 
 
