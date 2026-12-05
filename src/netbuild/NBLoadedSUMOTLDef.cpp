@@ -62,6 +62,7 @@ NBLoadedSUMOTLDef::NBLoadedSUMOTLDef(const NBTrafficLightDefinition& def, const 
     myReconstructRemovedConnections(false),
     myPhasesLoaded(false) {
     assert(def.getType() == logic.getType());
+    setLayout(def.getLayout());
     myControlledLinks = def.getControlledLinks();
     myControlledNodes = def.getNodes();
     const NBLoadedSUMOTLDef* sumoDef = dynamic_cast<const NBLoadedSUMOTLDef*>(&def);
