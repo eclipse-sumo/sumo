@@ -35,9 +35,7 @@ generated from this data into "berlin.net.xml":
 netconvert --osm-files berlin.osm.xml -o berlin.net.xml
 ```
 
-OSM-data always uses WGS84 geo coordinates, which are automatically
-transformed to UTM by netconvert (since sumo 0.11.1). Thus you only need
-explicit projection parameters if a different projection is needed.
+OpenStreetMap uses WGS84 coordinates. With PROJ support, netconvert transforms them to UTM by default. Builds without PROJ use the built-in simple projection and issue a warning. Use **--simple-projection** to select that projection explicitly.
 Refer to the [netconvert](../../netconvert.md) documentation for other
 conversion options.
 
