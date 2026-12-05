@@ -28,6 +28,7 @@
 #include <netedit/GNETagProperties.h>
 #include <netedit/GNEUndoList.h>
 #include <netedit/GNEViewParent.h>
+#include <utils/gui/foxwidgets/MFXLabelTooltip.h>
 #include <utils/gui/foxwidgets/MFXTextFieldIcon.h>
 #include <utils/gui/div/GUIDesigns.h>
 
@@ -311,6 +312,7 @@ GNEDistributionFrame::DistributionRow::DistributionRow(DistributionValuesEditor*
     // Create MFXTextFieldIcon for string attributes
     myProbabilityTextField = new MFXTextFieldIcon(this, staticTooltipMenu, GUIIcon::EMPTY, this, MID_GNE_SET_ATTRIBUTE,
             GUIDesignTextFieldRestricted(TEXTFIELD_REAL));
+    myNormalizedProbability = new MFXLabelTooltip(this, staticTooltipMenu, "", nullptr, GUIDesignLabelFixed(60));
     // create delete buton
     myDeleteRowButton = new MFXButtonTooltip(this, staticTooltipMenu, "", GUIIconSubSys::getIcon(GUIIcon::REMOVE),
             myDistributionValuesEditorParent, MID_GNE_BUTTON_REMOVE, GUIDesignButtonIcon);
@@ -355,6 +357,20 @@ GNEDistributionFrame::DistributionRow::getDeleteRowButton() const {
 }
 
 
+void
+GNEDistributionFrame::DistributionRow::updateNormalizedProbability(double totalWeight) {
+    if (totalWeight > 0) {
+        const double share = myDistributionReference->getAttributeDouble(SUMO_ATTR_PROB) / totalWeight;
+        FXString value;
+        myNormalizedProbability->setText(value.format("%.4g%%", share * 100));
+        myNormalizedProbability->setTipText(TLF("Normalized probability: %", value.format("%.6g", share).text()).c_str());
+    } else {
+        myNormalizedProbability->setText(TL("N/A"));
+        myNormalizedProbability->setTipText(TL("The total weight is zero."));
+    }
+}
+
+
 long
 GNEDistributionFrame::DistributionRow::onCmdSetProbability(FXObject*, FXSelector, void*) {
     // set default value if value is empty
@@ -364,7 +380,7 @@ GNEDistributionFrame::DistributionRow::onCmdSetProbability(FXObject*, FXSelector
     // if is valid, update value in AC
     if (myDistributionReference->isValid(SUMO_ATTR_PROB, myProbabilityTextField->getText().text())) {
         myDistributionReference->setAttribute(SUMO_ATTR_PROB, myProbabilityTextField->getText().text(), myDistributionReference->getNet()->getUndoList());
-        myDistributionValuesEditorParent->updateSumLabel();
+        myDistributionValuesEditorParent->updateProbabilityLabels();
         // update probability text field (needed for show the default value)
         myProbabilityTextField->setText(myDistributionReference->getAttribute(SUMO_ATTR_PROB).c_str(), FALSE);
         // set color depending if attribute is computed
@@ -460,8 +476,7 @@ GNEDistributionFrame::DistributionValuesEditor::refreshRows() {
     } else {
         myAddButton->disable();
     }
-    // update sum label
-    updateSumLabel();
+    updateProbabilityLabels();
     // reparent bot frame button (to place it at bottom)
     myBotFrame->reparent(getCollapsableFrame());
 }
@@ -498,7 +513,7 @@ GNEDistributionFrame::DistributionValuesEditor::onCmdRemoveRow(FXObject* obj, FX
 
 
 void
-GNEDistributionFrame::DistributionValuesEditor::updateSumLabel() {
+GNEDistributionFrame::DistributionValuesEditor::updateProbabilityLabels() {
     // update probability
     double sumProbability = 0;
     if (myDistributionSelector->getCurrentDistribution()) {
@@ -529,6 +544,9 @@ GNEDistributionFrame::DistributionValuesEditor::updateSumLabel() {
         myAddButton->disable();
     }
     mySumLabel->setText(toString(sumProbability).c_str());
+    for (auto row : myDistributionRows) {
+        row->updateNormalizedProbability(sumProbability);
+    }
 }
 
 /****************************************************************************/
