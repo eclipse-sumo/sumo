@@ -23,7 +23,8 @@ import sumolib  # noqa
 import traci  # noqa
 
 
-scenario = Path(os.environ["SUMO_HOME"]) / "tests/sumo/tls/NEMA/TS2"
+# The test fixtures belong to the checkout, including when SUMO runs from a wheel.
+scenario = Path(__file__).resolve().parents[5] / "sumo" / "tls" / "NEMA" / "TS2"
 input_dir = Path("nema-input")
 input_dir.mkdir(exist_ok=True)
 additionals = ("input_additional.add.xml", "input_additional2.add.xml")
