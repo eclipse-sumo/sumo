@@ -102,6 +102,7 @@
             <xsd:element name="full-output" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="queue-output" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="queue-output.period" type="timeOptionType" minOccurs="0"/>
+            <xsd:element name="queue-output.max-period" type="timeOptionType" minOccurs="0"/>
             <xsd:element name="queue-output.aggregation" type="timeOptionType" minOccurs="0"/>
             <xsd:element name="queue-output.speed-threshold" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="queue-output.percentile" type="floatOptionType" minOccurs="0"/>
