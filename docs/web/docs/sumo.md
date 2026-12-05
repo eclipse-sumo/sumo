@@ -122,6 +122,7 @@ configuration:
 | **--full-output** {{DT_FILE}} | Save a lot of information for each timestep (very redundant) |
 | **--queue-output** {{DT_FILE}} | Save the vehicle queues at the junctions (experimental) |
 | **--queue-output.period** {{DT_TIME}} | Save vehicle queues with the given period; *default:* **-1** |
+| **--queue-output.max-period** {{DT_TIME}} | Write each lane queue at its maximum length within the given period; *default:* **-1** |
 | **--queue-output.aggregation** {{DT_TIME}} | Write aggregated queue length statistics (max, median, 95th percentile) per edge for the given period (e.g. a traffic light cycle) instead of per-timestep data; *default:* **-1** |
 | **--queue-output.speed-threshold** {{DT_FLOAT}} | Maximum speed for counting a vehicle as queued; *default:* **1.38889** |
 | **--queue-output.percentile** {{DT_FLOAT}} | The percentile (0-100) to report as percentileQueueLength in aggregated queue output; *default:* **95** |

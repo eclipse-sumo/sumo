@@ -22,6 +22,7 @@
 
 #include <functional>
 #include <map>
+#include <string>
 #include <utility>
 #include <vector>
 #include <utils/common/SUMOTime.h>
@@ -92,6 +93,27 @@ private:
 
     /// @brief Returns the given percentile (with linear interpolation) of a sorted sample vector
     static double percentile(const std::vector<double>& sorted, double p);
+
+    /// @brief One observed lane or segment queue
+    struct QueueSample {
+        SUMOTime time;
+        double waiting;
+        double length;
+        double experimentalLength;
+        int count;
+
+        void write(OutputDevice& of, const std::string& laneID, int segment) const;
+    };
+
+    /// @brief Writes a queue immediately or keeps the first sample attaining its peak length
+    static void recordQueue(OutputDevice& of, const std::function<void()>& ensureOpen, const MSLane& lane, int segment, const QueueSample& sample);
+
+    /// @brief Writes peak observations in chronological order and clears the window
+    static void writePeaks(OutputDevice& of);
+
+    using PeakSamples = std::map<std::pair<std::string, int>, QueueSample>;
+    static PeakSamples myPeakSamples;
+    static SUMOTime myFirstPeakSample;
 
     /// @brief The begin of the current aggregation interval
     static SUMOTime myIntervalStart;
