@@ -74,6 +74,9 @@ rerouting_looped_stops
 # lots of vehicles with rerouting, insertion backlog and vehroute output
 rerouting_randWeights
 
+# a later departure finishes before a vehicle restored from a checkpoint
+vehroute_sorted_reload
+
 # flow saved and loaded
 flow
 

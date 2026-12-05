@@ -74,10 +74,16 @@ public:
     /// @brief generate vehroute output for pending vehicles at sim end, either due to sorting or because they are still in the net
     static void writePendingOutput(const bool includeUnfinished);
 
+    /// @brief Reset the shared sort buffer when the simulation state is replaced.
+    static void resetSortedOutput(bool writePending);
+
 
 public:
     /// @brief Destructor.
     ~MSDevice_Vehroutes();
+
+    /// @brief Register a new or restored departure with the sort buffer.
+    void registerDeparture(SUMOTime depart) const;
 
 
 
@@ -145,6 +151,9 @@ public:
 
     /// @brief Information needed to sort vehicle / transportable output by departure time
     struct SortedRouteInfo {
+        /// @brief Clear pending departures and optionally write routes that already finished.
+        void reset(bool writePending);
+
         /// @brief route output device
         OutputDevice* routeOut = nullptr;
 

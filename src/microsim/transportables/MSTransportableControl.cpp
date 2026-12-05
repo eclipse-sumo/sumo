@@ -136,6 +136,25 @@ MSTransportableControl::fixLoadCount(const MSTransportable* transportable) {
                 myWaiting4Departure.erase(step);
             }
         }
+        if (!transportable->hasArrived()) {
+            registerRouteDeparture(*transportable);
+        }
+    }
+}
+
+
+void
+MSTransportableControl::registerRouteDeparture(const MSTransportable& transportable) {
+    const OptionsCont& oc = OptionsCont::getOptions();
+    if (myRouteInfos.routeOut != nullptr && oc.getBool("vehroute-output.sorted")
+            && transportable.getBoolParam("has.vehroute.person-device", false, true)) {
+        const SUMOTime departure = oc.getBool("vehroute-output.intended-depart")
+                                   ? transportable.getParameter().depart : transportable.getDeparture();
+        if (oc.isSet("personroute-output")) {
+            myRouteInfos.departureCounts[departure]++;
+        } else {
+            MSDevice_Vehroutes::registerTransportableDepart(departure);
+        }
     }
 }
 
@@ -240,15 +259,7 @@ MSTransportableControl::checkWaiting(MSNet* net, const SUMOTime time) {
                 myRunningNumber++;
                 MSNet::getInstance()->informTransportableStateListener(t,
                         isPerson ? MSNet::TransportableState::PERSON_DEPARTED : MSNet::TransportableState::CONTAINER_DEPARTED);
-                const OptionsCont& oc = OptionsCont::getOptions();
-                if (oc.getBool("vehroute-output.sorted")) {
-                    const SUMOTime departure = oc.getBool("vehroute-output.intended-depart") ? t->getParameter().depart : time;
-                    if (oc.isSet("personroute-output")) {
-                        myRouteInfos.departureCounts[departure]++;
-                    } else {
-                        MSDevice_Vehroutes::registerTransportableDepart(departure);
-                    }
-                }
+                registerRouteDeparture(*t);
             } else {
                 erase(t);
             }
