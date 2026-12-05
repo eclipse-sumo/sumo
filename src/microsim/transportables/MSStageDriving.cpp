@@ -496,13 +496,12 @@ MSStageDriving::setArrived(MSNet* net, MSTransportable* transportable, SUMOTime 
         // distance was previously set to driven distance upon embarking
         myVehicleDistance = myVehicle->getOdometer() - myVehicleDistance;
         myTimeLoss = myVehicle->getTimeLoss() - myTimeLoss;
-        if (vehicleArrived) {
-            myArrivalPos = myVehicle->getArrivalPos();
-        } else {
-            myArrivalPos = myVehicle->getPositionOnLane();
+        const bool teleportedToDestination = vehicleArrived && myVehicle->getEdge() != getDestination();
+        if (!teleportedToDestination) {
+            myArrivalPos = vehicleArrived ? myVehicle->getArrivalPos() : myVehicle->getPositionOnLane();
         }
         const MSStoppingPlace* const stop = getDestinationStop();
-        if (stop != nullptr) {
+        if (!teleportedToDestination && stop != nullptr) {
             MSStoppingPlace::AccessExit exit = MSStoppingPlace::AccessExit::PLATFORM;
             for (const auto& access : stop->getAllAccessPos()) {
                 if (access.exit != exit) {

@@ -58,7 +58,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </person>
 
     <person id="p1" depart="0.00" arrival="452.00">
-        <ride from="beg" to="left2end" arrivalPos="1000.00" lines="p1_0"/>
+        <ride from="beg" to="left2end" lines="p1_0"/>
         <walk edges="middle"/>
     </person>
 
