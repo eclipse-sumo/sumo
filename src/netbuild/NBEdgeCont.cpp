@@ -1923,6 +1923,21 @@ NBEdgeCont::checkOverlap(double threshold, double zThreshold) const {
 
 
 void
+NBEdgeCont::checkSignalApproachSpeeds(double threshold) const {
+    for (const auto& item : myEdges) {
+        const NBEdge* edge = item.second;
+        for (const auto& con : edge->getConnections()) {
+            if (!con.tlID.empty() && con.fromLane >= 0 && edge->getLaneSpeed(con.fromLane) > threshold) {
+                WRITE_WARNINGF(TL("Lane '%' at traffic light '%' has a speed limit of % m/s above the threshold of % m/s."),
+                               edge->getLaneID(con.fromLane), con.tlID, edge->getLaneSpeed(con.fromLane), threshold);
+                break;
+            }
+        }
+    }
+}
+
+
+void
 NBEdgeCont::checkGrade(double threshold) const {
     for (EdgeCont::const_iterator it = myEdges.begin(); it != myEdges.end(); it++) {
         const NBEdge* edge = it->second;
