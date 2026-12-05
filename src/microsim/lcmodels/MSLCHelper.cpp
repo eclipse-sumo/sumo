@@ -21,6 +21,7 @@
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSLink.h>
+#include <microsim/MSStop.h>
 #include <microsim/MSVehicle.h>
 #include <microsim/lcmodels/MSAbstractLaneChangeModel.h>
 #include "MSLCHelper.h"
@@ -388,6 +389,23 @@ MSLCHelper::isBidiFollower(const MSVehicle* ego, const MSVehicle* follower) {
         result = std::find(route.begin(), route.end(), &lane2->getEdge()) != route.end();
     }
     return result;
+}
+
+
+bool
+MSLCHelper::isQueueingForSameStop(const MSVehicle& follower, const MSVehicle& leader) {
+    if (!follower.hasStops() || !leader.isStopped()) {
+        return false;
+    }
+    const MSStop& stop = follower.getNextStop();
+    const MSStop& leaderStop = leader.getNextStop();
+    // A stopping place may assign the follower a position ahead of the leader.
+    return stop.edge == follower.getCurrentRouteEdge()
+           && stop.lane == follower.getLane() && stop.lane == leaderStop.lane
+           && !stop.skipOnDemand && !stop.isOpposite && !leaderStop.isOpposite
+           && stop.getSpeed() == 0 && leaderStop.getSpeed() == 0
+           && stop.pars.startPos == leaderStop.pars.startPos && stop.pars.endPos == leaderStop.pars.endPos
+           && stop.getDescription(true).empty() && leaderStop.getDescription(true).empty();
 }
 
 
