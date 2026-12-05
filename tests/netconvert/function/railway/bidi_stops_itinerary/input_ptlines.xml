@@ -1,0 +1,22 @@
+<additional>
+  <ptLine id="fixed" name="Fixed" line="fixed" type="train" completeness="1">
+    <route edges="e1 e2"/>
+    <busStop id="s1"/>
+    <busStop id="s2"/>
+  </ptLine>
+  <ptLine id="reverse" name="Other track" line="reverse" type="train" completeness="1">
+    <route edges="-e1 ac -e2"/>
+    <busStop id="s1"/>
+    <busStop id="s2"/>
+  </ptLine>
+  <ptLine id="repeat" name="Repeated edge" line="repeat" type="train" completeness="1">
+    <route edges="e1 e2 -e2 -e1 e1 e2"/>
+    <busStop id="s1"/>
+    <busStop id="sEarly"/>
+    <busStop id="s2"/>
+  </ptLine>
+  <ptLine id="unrouted" name="Unrouted" line="unrouted" type="train" completeness="1">
+    <busStop id="s1"/>
+    <busStop id="s2"/>
+  </ptLine>
+</additional>
