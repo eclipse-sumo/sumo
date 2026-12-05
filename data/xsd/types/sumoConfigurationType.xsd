@@ -140,6 +140,7 @@
             <xsd:element name="lanechange-output.xy" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="stop-output" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="stop-output.write-unfinished" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="stop-output.write-skipped" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="collision-output" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="edgedata-output" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="lanedata-output" type="fileOptionType" minOccurs="0"/>

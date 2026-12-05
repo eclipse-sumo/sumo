@@ -11,6 +11,7 @@ detour_default
 # 
 # see #16421
 detour_skip
+detour_skip_stop_output
 
 # skip stops with priority if the detour is too high
 # (threshold is high enough to accept detour)
