@@ -17,6 +17,7 @@
 # @date    2026-12-04
 
 import os
+from pathlib import Path
 import sys
 
 if "SUMO_HOME" in os.environ:
@@ -33,7 +34,7 @@ def report(label, start, end, departPos, arrivalPos, modes=""):
         print(stage.destStop or stage.edges[-1], f"{stage.length:.2f} m", f"{stage.travelTime:.2f} s")
 
 
-net = os.path.join(os.environ["SUMO_HOME"], "tests", "complex", "traci", "bugs", "ticket4141", "input_net.net.xml")
+net = str(Path(__file__).resolve().parent.parent / "ticket4141" / "input_net.net.xml")
 traci.start([sumolib.checkBinary("sumo"), "-n", net, "-a", "input_additional.add.xml", "--no-step-log"] + sys.argv[1:])
 report("Walk through the station", "beg2left", "beg2left2", 20, 80)
 report("Walk back through the station", "beg2left2", "beg2left", 80, 20)
