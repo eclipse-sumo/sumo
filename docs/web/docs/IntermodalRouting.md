@@ -66,15 +66,17 @@ An example for a bus line and a person that may uses this line are given below:
 
 Not all places in a traffic network are suitable for transferring between walking and riding modes (i.e. parking facilities may be needed to switch from a private car to walking or public transport). The following options are provided for this purpose:
 
-- **--persontrip.transfer.car-walk**: set a list of any of the following values: parkingAreas, ptStops, allJunctions (default *parkingAreas*)
-- **--persontrip.transfer.taxi-walk**: set a list of any of the following values: ptStops, allJunctions (default *allJunctions*)
-- **--persontrip.transfer.walk-taxi**: set a list of any of the following values: ptStops, allJunctions (default *allJunctions*)
+- **--persontrip.transfer.car-walk**: set a list of any of the following values: parkingAreas, ptStops, all (default *parkingAreas*)
+- **--persontrip.transfer.taxi-walk**: set a list of any of the following values: parkingAreas, ptStops, all (default *all*)
+- **--persontrip.transfer.walk-taxi**: set a list of any of the following values: parkingAreas, ptStops, all (default *all*)
 
 The meaning of the argument values is as follows:
 
 - **parkingAreas**: transfer only at edges with a `<parkingArea>` element
 - **ptStops**: transfer only at public transport stops (i.e. `<busStop>`)
-- **allJunctions**: transfer on any edge that allows the vehicle as well as pedestrians, also transfer at any junction if it connects an edge that allows the vehicle with another edge that allows pedestrians.
+- **all**: transfer on any edge that allows the vehicle as well as pedestrians, also transfer at any junction if it connects an edge that allows the vehicle with another edge that allows pedestrians.
+
+Existing configurations may use **allJunctions** as an alias for **all**.
 
 
 # Intermodal Cost Function
