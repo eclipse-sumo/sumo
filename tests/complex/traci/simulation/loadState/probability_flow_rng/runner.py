@@ -14,6 +14,7 @@
 
 import os
 import sys
+from pathlib import Path
 
 sys.path.append(os.path.join(os.environ["SUMO_HOME"], "tools"))
 import sumolib  # noqa
@@ -28,7 +29,8 @@ def sampled_vehicles():
     return result
 
 
-net = os.path.join(os.environ["SUMO_HOME"], "tests", "sumo", "three_split.net.xml")
+# The test network belongs to the checkout, including when SUMO is installed from a wheel.
+net = str(Path(__file__).resolve().parents[5] / "sumo" / "three_split.net.xml")
 options = [sumolib.checkBinary("sumo"), "-n", net, "-r", "input_routes.rou.xml",
            "--no-step-log", "--no-duration-log", "--save-state.rng", "--route-steps", "0"] + sys.argv[1:]
 traci.start(options)
