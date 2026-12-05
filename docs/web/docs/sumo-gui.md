@@ -741,6 +741,7 @@ Each text can be configured with regard to its size color and background color. 
 | by thread index                          |       | Index of the thread that is computing this lane (when running with option **--threads**) |
 | free parking spaces                      |       | Total number of free parkingArea spaces on that edge |
 | by live edgeData                         |       | By the selected attribute value of the selected meanData id being recorded in the current simulation (configuration via two drop-down lists) |
+| by edge length                           | m     | The length of the edge used for routing and simulation. All lanes of the edge use the same color. |
 
 **Table 2.2 Lane scaling schemes**
 
