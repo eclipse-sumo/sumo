@@ -1,0 +1,12 @@
+<additional>
+    <calibrator id="timing" lane="beg_0" pos="0">
+        <route id="calibratorRoute" edges="beg middle end rend"/>
+        <flow begin="0" end="60" route="calibratorRoute" vehsPerHour="360"/>
+        <flow begin="80" end="140" route="calibratorRoute" vehsPerHour="360" period="10"/>
+        <flow begin="160" end="220" route="calibratorRoute" vehsPerHour="360" period="5"/>
+        <flow begin="240" end="300" route="calibratorRoute" vehsPerHour="360" period="24"/>
+        <flow begin="320" end="380" route="calibratorRoute" vehsPerHour="360" period="exp(0.15)"/>
+        <flow begin="400" end="460" route="calibratorRoute" period="20"/>
+        <flow begin="480" end="540" route="calibratorRoute" period="exp(0.05)"/>
+    </calibrator>
+</additional>
