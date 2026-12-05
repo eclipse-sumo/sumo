@@ -189,6 +189,9 @@ ride_trip_access
 trip_output
 trip_output_geo
 
+# geographic output for TAZ and junction connectors
+trip_output_geo_connectors
+
 # trip with fromTaz and toTaz
 taz
 
