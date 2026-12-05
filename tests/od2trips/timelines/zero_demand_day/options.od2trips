@@ -1,0 +1,2 @@
+--taz-files input_taz.taz.xml --od-matrix-files input_od_o.fma --output-file trips.trips.xml
+--flow-output routes.rou.xml --flow-output.probability --timeline 0:0,3600:0,7200:0 --no-step-log
