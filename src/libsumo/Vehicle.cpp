@@ -24,6 +24,7 @@
 
 #include <foreign/tcpip/storage.h>
 #include <utils/geom/GeomHelper.h>
+#include <utils/shapes/ShapeContainer.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/common/StringUtils.h>
@@ -2641,6 +2642,23 @@ Vehicle::setParameter(const std::string& vehID, const std::string& key, const st
 }
 
 
+std::vector<std::string>
+Vehicle::getHighlightIDs(const std::string& vehID) {
+    Helper::getVehicle(vehID);
+    return MSNet::getInstance()->getShapeContainer().getHighlightIDs(SUMO_TAG_VEHICLE, vehID);
+}
+
+
+void
+Vehicle::removeHighlight(const std::string& vehID, int type) {
+    Helper::getVehicle(vehID);
+    if (type < -1 || type > 255) {
+        throw TraCIException("Highlight type must be -1 or an integer from 0 to 255.");
+    }
+    MSNet::getInstance()->getShapeContainer().removeHighlights(SUMO_TAG_VEHICLE, vehID, type);
+}
+
+
 void
 Vehicle::highlight(const std::string& vehID, const TraCIColor& col, double size, const int alphaMax, const double duration, const int type) {
 
@@ -2920,6 +2938,8 @@ Vehicle::handleVariable(const std::string& objID, const int variable, VariableWr
             return wrapper->wrapString(objID, variable, getSegmentID(objID));
         case VAR_SEGMENT_INDEX:
             return wrapper->wrapInt(objID, variable, getSegmentIndex(objID));
+        case VAR_HIGHLIGHT:
+            return wrapper->wrapStringList(objID, variable, getHighlightIDs(objID));
         case VAR_TYPE:
             return wrapper->wrapString(objID, variable, getTypeID(objID));
         case VAR_ROUTE_ID:

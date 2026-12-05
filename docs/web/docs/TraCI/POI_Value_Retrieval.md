@@ -21,6 +21,7 @@ value is also shown in the table.
 | ----------------- | ----------------------- | ------------------------ | ------------------------------------------------------------ |
 | id list (0x00)    | stringList              | Returns a list of ids of all poi (the given poi ID is ignored) | [getIDList](https://sumo.dlr.de/pydoc/traci/_poi.html#PoiDomain.getIDList)       |
 | count (0x01)      | int                     | Returns the number of pois (the given poi ID is ignored)       | [getIDCount](https://sumo.dlr.de/pydoc/traci/_poi.html#PoiDomain.getIDCount)     |
+| highlight polygons (0x6c) | stringList | Returns the active highlight polygon IDs in ascending highlight type order. | [getHighlightIDs](https://sumo.dlr.de/pydoc/traci/_poi.html#PoiDomain.getHighlightIDs) |
 | type (0x4f)       | string                  | Returns the (abstract) type of the poi                         | [getType](https://sumo.dlr.de/pydoc/traci/_poi.html#PoiDomain.getType)           |
 | color (0x45)      | ubyte,ubyte,ubyte,ubyte | Returns the color of this poi (rgba)                           | [getColor](https://sumo.dlr.de/pydoc/traci/_poi.html#PoiDomain.getColor)         |
 | position (0x42)   | 2D-position             | Returns the position of this poi                               | [getPosition](https://sumo.dlr.de/pydoc/traci/_poi.html#PoiDomain.getPosition)   |

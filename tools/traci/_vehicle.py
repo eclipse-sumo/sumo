@@ -1399,6 +1399,14 @@ class VehicleDomain(VTypeDomain):
             edgeList = [edgeList]
         self._setCmd(tc.VAR_VIA, vehID, "l", edgeList)
 
+    def getHighlightIDs(self, vehID):
+        """Return the active highlight polygon IDs in highlight type order."""
+        return self._getUniversal(tc.VAR_HIGHLIGHT, vehID)
+
+    def removeHighlight(self, vehID, type=-1):
+        """Remove one highlight type (0 to 255), or all types with -1."""
+        self._setCmd(tc.VAR_HIGHLIGHT, vehID, "i", type)
+
     def highlight(self, vehID, color=(255, 0, 0, 255), size=-1, alphaMax=-1, duration=-1, type=0):
         """ highlight(string, color, float, ubyte, float, ubyte) -> None
             Adds a circle of the given color tracking the vehicle.
@@ -1416,8 +1424,8 @@ class VehicleDomain(VTypeDomain):
         if alphaMax > 0 and duration <= 0:
             raise TraCIException("vehicle.highlight(): alphaMax>0 requires duration>0")
 
-        if alphaMax > 0:
-            self._setCmd(tc.VAR_HIGHLIGHT, vehID, "tcdBdB", 5, color, size, alphaMax, duration, type)
+        if alphaMax > 0 or type != 0:
+            self._setCmd(tc.VAR_HIGHLIGHT, vehID, "tcdBdB", 5, color, size, max(0, alphaMax), duration, type)
         else:
             self._setCmd(tc.VAR_HIGHLIGHT, vehID, "tcd", 2, color, size)
 
