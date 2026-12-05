@@ -1031,6 +1031,7 @@ NWWriter_SUMO::writeTrafficLight(OutputDevice& into, const NBTrafficLightLogic* 
     into.writeAttr(SUMO_ATTR_TYPE, logic->getType());
     into.writeAttr(SUMO_ATTR_PROGRAMID, logic->getProgramID());
     into.writeAttr(SUMO_ATTR_OFFSET, logic->getOffset() == SUMOTime_MAX ? "begin" : writeSUMOTime(logic->getOffset()));
+    into.writeOptionalAttr(SUMO_ATTR_TLLAYOUT, toString(def->getLayout()), def->getLayout() == TrafficLightLayout::DEFAULT);
     if (style == PLAIN_NAVTEQ) {
         into.writeAttr(SUMO_ATTR_NODES, toString(def->getNodes()));
         PositionVector nodePos;

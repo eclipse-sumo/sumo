@@ -964,8 +964,11 @@ NIImporter_SUMO::initTrafficLightLogic(const SUMOSAXAttributes& attrs, NBLoadedS
         WRITE_ERRORF(TL("Unknown traffic light type '%' for tlLogic '%'."), typeS, id);
         return nullptr;
     }
+    const TrafficLightLayout layout = attrs.getOpt<TrafficLightLayout>(SUMO_ATTR_TLLAYOUT, id.c_str(), ok, TrafficLightLayout::DEFAULT);
     if (ok) {
-        return new NBLoadedSUMOTLDef(id, programID, offset, type);
+        NBLoadedSUMOTLDef* def = new NBLoadedSUMOTLDef(id, programID, offset, type);
+        def->setLayout(layout);
+        return def;
     } else {
         return nullptr;
     }
