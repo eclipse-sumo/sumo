@@ -271,6 +271,9 @@ protected:
     InductLoopMap myInductLoopsForPhase;
     std::vector<std::vector<const MSLink*> > myCrossingsForPhase;
 
+    /// @brief Additional induction loops that contribute to phase priority.
+    InductLoopMap myAdditionalLoopsForPhase;
+
     std::vector<InductLoopInfo> myInductLoops;
 
     /// @brief extra loops for output/tracking
