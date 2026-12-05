@@ -844,7 +844,7 @@ NLHandler::initTrafficLightLogic(const SUMOSAXAttributes& attrs) {
         myCurrentIsBroken = true;
         return;
     }
-    myJunctionControlBuilder.initTrafficLightLogic(id, programID, type, offset);
+    myJunctionControlBuilder.initTrafficLightLogic(id, programID, type, offset, attrs.hasAttribute(SUMO_ATTR_OFFSET));
 }
 
 
