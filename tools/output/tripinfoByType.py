@@ -34,13 +34,13 @@ from sumolib.options import ArgumentParser  # noqa
 
 def get_options(args=None):
     argParser = ArgumentParser()
-    argParser.add_argument("-t", "--tripinfo-file", dest="tripinfoFile",
+    argParser.add_argument("-t", "--tripinfo-file", dest="tripinfoFile", category="input",
                            help="tripinfo file written by the simulation")
-    argParser.add_argument("-a", "--attribute", default="duration",
+    argParser.add_argument("-a", "--attribute", default="duration", category="processing",
                            help="attribute to use for statistics")
-    argParser.add_argument("-o", "--output", help="the output file")
-    argParser.add_argument("-i", "--interval", help="custom aggregation interval (seconds or H:M:S)")
-    argParser.add_argument("--by-arrivals", action="store_true", default=False, dest="byArrivals",
+    argParser.add_argument("-o", "--output", category="output", help="the output file")
+    argParser.add_argument("-i", "--interval", category="time", help="custom aggregation interval (seconds or H:M:S)")
+    argParser.add_argument("--by-arrivals", action="store_true", default=False, dest="byArrivals", category="time",
                            help="When using --interval, aggregated by arrival time instead of depart time")
     options = argParser.parse_args(args=args)
     if not options.tripinfoFile:
