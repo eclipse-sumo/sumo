@@ -441,6 +441,8 @@ Edge Removal Options:
   --keep-edges.by-type STR[]           Only keep edges where type is in STR[]
   --keep-edges.components INT          Only keep the INT largest weakly
                                         connected components
+  --keep-edges.components.vclass STR   Apply component filtering only to edges
+                                        that allow vehicle class STR
   --keep-edges.components.keep-ptstops  Keep rail/waterway components that
                                         contain public transport stops
   --remove-edges.by-type STR[]         Remove edges where type is in STR[]
