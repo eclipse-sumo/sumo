@@ -1935,14 +1935,15 @@ Vehicle::openGap(const std::string& vehID, double newTimeHeadway, double newSpac
         refVeh = dynamic_cast<MSVehicle*>(Helper::getVehicle(referenceVehID));
     }
     const double originalTau = veh->getVehicleType().getCarFollowModel().getHeadwayTime();
-    if (newTimeHeadway == -1) {
+    if (newTimeHeadway == -1 || newTimeHeadway == INVALID_DOUBLE_VALUE) {
         newTimeHeadway = originalTau;
     }
     if (originalTau > newTimeHeadway) {
         WRITE_WARNING("Ignoring openGap(). New time headway must not be smaller than the original.");
         return;
     }
-    veh->getInfluencer().activateGapController(originalTau, newTimeHeadway, newSpaceHeadway, duration, changeRate, maxDecel, refVeh);
+    const double gapDuration = duration == -1 || duration == INVALID_DOUBLE_VALUE ? STEPS2TIME(SUMOTime_MAX) : duration;
+    veh->getInfluencer().activateGapController(originalTau, newTimeHeadway, newSpaceHeadway, gapDuration, changeRate, maxDecel, refVeh);
 }
 
 void
