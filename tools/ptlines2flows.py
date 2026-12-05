@@ -46,6 +46,8 @@ def get_options(args=None):
     ap.add_option("-r", "--routes-file", dest="routes", category="output", default="vehroutes.xml",
                   help="file from '--vehroute-output'")
     ap.add_option("-t", "--trips-file", dest="trips", default="trips.trips.xml", help="output trips file")
+    ap.add_option("--trips-only", action="store_true", default=False, category="processing",
+                  help="write the trips file and skip simulation and schedule generation")
     ap.add_option("-p", "--period", type=ap.time, default=600,
                   help="the default service period (in seconds) to use if none is specified in the ptlines file")
     ap.add_option("--period-aerialway", type=ap.time, default=60, dest="periodAerialway",
@@ -399,10 +401,15 @@ def writeTrips(options, tripList, trpMap):
         for tripID in tripList:
             ptl = trpMap[tripID]
             via = ' via="%s"' % ' '.join(ptl.vias) if ptl.vias else ""
+            line_attributes = ""
+            if options.trips_only:
+                line_attributes = ' line=%s' % quoteattr(ptl.ref)
+                if ptl.color is not None:
+                    line_attributes += ' color=%s' % quoteattr(ptl.color)
             fouttrips.write(
                 ('    <trip id="%s" type="%s" depart="%s" departLane="best" from="%s" ' +
-                 'to="%s"%s>\n') % (
-                    tripID, ptl.typeID, ptl.depart, ptl.fromEdge, ptl.toEdge, via))
+                 'to="%s"%s%s>\n') % (
+                    tripID, ptl.typeID, ptl.depart, ptl.fromEdge, ptl.toEdge, via, line_attributes))
             for i, stop in enumerate(ptl.stop_ids):
                 dur = options.stopduration + options.stopdurationSlack
                 comment = "  <!-- %s -->" % options.stopNames.get(stop)
@@ -411,6 +418,9 @@ def writeTrips(options, tripList, trpMap):
                 else:
                     jump = ""
                 fouttrips.write('        <stop busStop="%s" duration="%s"%s/>%s\n' % (stop, dur, jump, comment))
+            if options.trips_only:
+                writeParams(fouttrips, ptl)
+                fouttrips.write('        <param key="period" value=%s/>\n' % quoteattr(str(ptl.period)))
             fouttrips.write('    </trip>\n')
         fouttrips.write("</routes>\n")
 
@@ -602,8 +612,9 @@ def main(options):
 
     trpMap = createTrips(options)
     sys.stderr.flush()
-    runSimulation(options)
-    createRoutes(options, trpMap)
+    if not options.trips_only:
+        runSimulation(options)
+        createRoutes(options, trpMap)
 
 
 if __name__ == "__main__":
