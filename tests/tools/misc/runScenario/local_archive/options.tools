@@ -1,0 +1,1 @@
+--headless data/scenario.zip --output-directory scenarios
