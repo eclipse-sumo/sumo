@@ -57,8 +57,8 @@
         <!-- Read shapefiles (ArcView, Tiger, ...) from files starting with &apos;FILE&apos; -->
         <shapefile-prefix value="" synonymes="arcview shapefile tiger" deprecated="arcview tiger" type="FILE"/>
 
-        <!-- Read converted Navteq GDF data (unsplitted Elmar-network) from path &apos;FILE&apos; -->
-        <dlr-navteq-prefix value="" synonymes="dlr-navteq elmar2" deprecated="elmar2" type="FILE"/>
+        <!-- Read a DLR-TDP network converted from Navteq GDF data using FILE as the prefix -->
+        <dlr-tdp-prefix value="" synonymes="dlr-navteq dlr-navteq-prefix dlr-tdp elmar2" deprecated="elmar2" type="FILE"/>
 
         <!-- Read OSM-network from path &apos;FILE(s)&apos; -->
         <osm-files value="" synonymes="osm" type="FILE"/>
@@ -156,17 +156,17 @@
         <!-- The generated net will be written to FILE using OpenDRIVE format -->
         <opendrive-output value="" type="FILE"/>
 
-        <!-- The generated net will be written to dlr-navteq files with the given PREFIX -->
-        <dlr-navteq-output value="" type="FILE"/>
+        <!-- The generated net will be written to dlr-tdp files with the given PREFIX -->
+        <dlr-tdp-output value="" synonymes="dlr-navteq-output" type="FILE"/>
 
-        <!-- The dlr-navteq output format version to write -->
-        <dlr-navteq.version value="6.5" type="STR"/>
+        <!-- The dlr-tdp output format version to write -->
+        <dlr-tdp.version value="6.5" synonymes="dlr-navteq.version" type="STR"/>
 
         <!-- The network coordinates are written with the specified level of output precision -->
-        <dlr-navteq.precision value="2" type="INT"/>
+        <dlr-tdp.precision value="2" synonymes="dlr-navteq.precision" type="INT"/>
 
         <!-- Write extra attributes into plain output -->
-        <dlr-navteq.plain value="false" type="BOOL"/>
+        <dlr-tdp.plain value="false" synonymes="dlr-navteq.plain" type="BOOL"/>
 
         <!-- Street names will be included in the output (if available) -->
         <output.street-names value="false" type="BOOL"/>
@@ -1039,10 +1039,10 @@
         <shapefile.traditional-axis-mapping value="false" type="BOOL"/>
 
         <!-- Allow more vehicle classes by default -->
-        <dlr-navteq.tolerant-permissions value="false" type="BOOL"/>
+        <dlr-tdp.tolerant-permissions value="false" synonymes="dlr-navteq.tolerant-permissions" type="BOOL"/>
 
-        <!-- The edge lengths given in the DLR Navteq-file will be kept -->
-        <dlr-navteq.keep-length value="false" type="BOOL"/>
+        <!-- Keep the edge lengths given in the DLR-TDP file -->
+        <dlr-tdp.keep-length value="false" synonymes="dlr-navteq.keep-length" type="BOOL"/>
 
         <!-- Structure join offset -->
         <vissim.join-distance value="5" synonymes="vissim.offset" deprecated="vissim.offset" type="FLOAT"/>

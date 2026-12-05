@@ -28,9 +28,8 @@ Input Options:
                                         in network where applicable
   --shapefile-prefix FILE              Read shapefiles (ArcView, Tiger, ...)
                                         from files starting with 'FILE'
-  --dlr-navteq-prefix FILE             Read converted Navteq GDF data
-                                        (unsplitted Elmar-network) from path
-                                        'FILE'
+  --dlr-tdp-prefix FILE                Read a DLR-TDP network converted from
+                                        Navteq GDF data using FILE as the prefix
   --osm-files FILE                     Read OSM-network from path 'FILE(s)'
   --opendrive-files FILE               Read OpenDRIVE-network from FILE
   --visum-file FILE                    Read VISUM-net from FILE
@@ -92,13 +91,13 @@ Output Options:
                                         FILE using MATSim format
   --opendrive-output FILE              The generated net will be written to
                                         FILE using OpenDRIVE format
-  --dlr-navteq-output FILE             The generated net will be written to
-                                        dlr-navteq files with the given PREFIX
-  --dlr-navteq.version STR             The dlr-navteq output format version to
+  --dlr-tdp-output FILE                The generated net will be written to
+                                        dlr-tdp files with the given PREFIX
+  --dlr-tdp.version STR                The dlr-tdp output format version to
                                         write
-  --dlr-navteq.precision INT           The network coordinates are written with
+  --dlr-tdp.precision INT              The network coordinates are written with
                                         the specified level of output precision
-  --dlr-navteq.plain                   Write extra attributes into plain output
+  --dlr-tdp.plain                      Write extra attributes into plain output
   --output.street-names                Street names will be included in the
                                         output (if available)
   --output.original-names              Writes original names, if given, as
@@ -696,9 +695,9 @@ Formats Options:
   --shapefile.all-bidirectional        Insert edges in both directions
   --shapefile.guess-projection         Guess the proper projection
   --shapefile.traditional-axis-mapping  Use traditional axis order (lon, lat)
-  --dlr-navteq.tolerant-permissions    Allow more vehicle classes by default
-  --dlr-navteq.keep-length             The edge lengths given in the DLR
-                                        Navteq-file will be kept
+  --dlr-tdp.tolerant-permissions       Allow more vehicle classes by default
+  --dlr-tdp.keep-length                Keep the edge lengths given in the
+                                        DLR-TDP file
   --vissim.join-distance FLOAT         Structure join offset
   --vissim.default-speed FLOAT         Use FLOAT as default speed
   --vissim.speed-norm FLOAT            Factor for edge velocity
