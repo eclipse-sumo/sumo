@@ -506,6 +506,22 @@ GUIMainWindow::getActiveView() const {
 
 
 void
+GUIMainWindow::loadOnlineMaps(const std::string& onlineMaps) {
+    for (const std::string& entry : StringTokenizer(onlineMaps, "\n").getVector()) {
+        const std::vector<std::string> split = StringTokenizer(entry, "\t").getVector();
+        if (split.size() == 2) {
+            myOnlineMaps[split[0]] = split[1];
+        }
+    }
+    if (myOnlineMaps.empty()) {
+        myOnlineMaps["GeoHack"] = "https://geohack.toolforge.org/geohack.php?params=%lat;%lon_scale:1000";
+        myOnlineMaps["Google Maps"] = "https://www.google.com/maps/search/?api=1&query=%lat,%lon&zoom=19";
+        myOnlineMaps["OSM"] = "https://www.openstreetmap.org/?mlat=%lat&mlon=%lon&zoom=18&layers=M";
+    }
+}
+
+
+void
 GUIMainWindow::setWindowSizeAndPos() {
     int windowWidth = getApp()->reg().readIntEntry("SETTINGS", "width", 600);
     int windowHeight = getApp()->reg().readIntEntry("SETTINGS", "height", 400);
