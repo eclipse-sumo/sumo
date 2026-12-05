@@ -1,0 +1,6 @@
+<additional>
+    <inductionLoop id="untyped" lane="untyped_0" pos="10" file="counts.xml"/>
+    <e1Detector id="source" lane="source_0" pos="10" type="source" file="counts.xml"/>
+    <inductionLoop id="modern" lane="downstream_0" pos="10" type="sink" file="counts.xml"/>
+    <e1Detector id="e1" lane="downstream_1" pos="10" type="sink" file="counts.xml"/>
+</additional>
