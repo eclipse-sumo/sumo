@@ -2,7 +2,7 @@
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
 	
-    <vType id="car" sigma="0" speedDev="0.5">
+    <vType id="car" sigma="0" speedFactor="normc(1,0.5,0.2,2)">
         <param key="parking.probability.weight" value="1"/>
     </vType>
 
