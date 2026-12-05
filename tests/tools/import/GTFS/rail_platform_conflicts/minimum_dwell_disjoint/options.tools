@@ -1,0 +1,1 @@
+--bulk-prefix= --duration 5 tools/import/gtfs/gtfs2pt.py

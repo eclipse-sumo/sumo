@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03 15:35:25.326379 by Eclipse SUMO gtfs2pt.py v1_28_0+1057-c3036ec42607
+<configuration>
+    <gtfs value="gtfs.zip"/>
+    <date value="20260518"/>
+    <modes value="train"/>
+    <vtype-output value="vehtypes.xml"/>
+    <bbox value="8.9,50.4,9.1,50.7"/>
+    <network value="input_net.net.xml"/>
+    <duration value="5"/>
+    <write-arrival value="True"/>
+    <skip-access value="True"/>
+    <stops value="input_additional.add.xml"/>
+    <deconflict-rail-stops value="True"/>
+    <radius value="25.0"/>
+    <bulk-prefix value=""/>
+    <bulk-threads value="1"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="train1" edges="west_E A_E east_E">
+        <stop busStop="train1.0" arrival="0" duration="5" until="0"/> <!-- West -->
+        <stop busStop="train1.1" arrival="160" duration="5" until="165"/> <!-- Center -->
+        <stop busStop="train1.2" arrival="225" duration="5" until="240"/> <!-- East -->
+    </route>
+    <route id="train2" edges="east_W A_W west_W">
+        <stop busStop="train2.0" arrival="0" duration="5" until="0"/> <!-- East -->
+        <stop busStop="train2.1" arrival="136" duration="5" until="141"/> <!-- Center -->
+        <stop busStop="train2.2" arrival="225" duration="5" until="240"/> <!-- West -->
+    </route>
+    <vehicle id="train1.0" route="train1" type="train" depart="36010" line="L">
+        <param key="gtfs.route_name" value="L"/>
+    </vehicle>
+    <vehicle id="train2.0" route="train2" type="train" depart="36040" line="L#1">
+        <param key="gtfs.route_name" value="L"/>
+    </vehicle>
+</routes>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<edges>
+    <edge id="west_E" from="west" to="westJunction" allow="rail" speed="25" spreadType="center" bidi="west_W" />
+    <edge id="west_W" from="westJunction" to="west" allow="rail" speed="25" spreadType="center" bidi="west_E" />
+    <edge id="A_E" from="westJunction" to="eastJunction" allow="rail" speed="25" spreadType="center" bidi="A_W" shape="-200,0 -100,-8 100,-8 200,0" />
+    <edge id="A_W" from="eastJunction" to="westJunction" allow="rail" speed="25" spreadType="center" bidi="A_E" shape="200,0 100,-8 -100,-8 -200,0" />
+    <edge id="B_E" from="westJunction" to="eastJunction" allow="rail" speed="25" spreadType="center" bidi="B_W" shape="-200,0 -100,8 100,8 200,0" />
+    <edge id="B_W" from="eastJunction" to="westJunction" allow="rail" speed="25" spreadType="center" bidi="B_E" shape="200,0 100,8 -100,8 -200,0" />
+    <edge id="east_E" from="eastJunction" to="east" allow="rail" speed="25" spreadType="center" bidi="east_W" />
+    <edge id="east_W" from="east" to="eastJunction" allow="rail" speed="25" spreadType="center" bidi="east_E" />
+</edges>
