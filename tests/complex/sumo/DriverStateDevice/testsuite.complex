@@ -3,3 +3,5 @@ spec
 
 # Test whether driver state device and ToC device coexist peacefully.
 combined_with_ToC
+
+independent_perception_errors

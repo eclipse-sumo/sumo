@@ -28,6 +28,7 @@
 #include <map>
 #include <random>
 #include <sstream>
+#include <utility>
 #include <iostream>
 #include <algorithm>
 
@@ -203,6 +204,9 @@ public:
 
     /// @brief Access to a random number from a normal distribution
     static double randNorm(double mean, double variance, SumoRNG* rng = nullptr);
+
+    /// @brief Returns two independent normal samples from one polar draw
+    static std::pair<double, double> randNormPair(double mean, double variance, SumoRNG* rng = nullptr);
 
     /// @brief Access to a random number from an exponential distribution
     static double randExp(double rate, SumoRNG* rng = nullptr);

@@ -103,10 +103,15 @@ OUProcess::~OUProcess() {}
 
 void
 OUProcess::step(double dt, SumoRNG* rng) {
+    step(dt, RandHelper::randNorm(0, 1, rng));
+}
+
+void
+OUProcess::step(double dt, double innovation) {
 #ifdef DEBUG_OUPROCESS
     const double oldstate = myState;
 #endif
-    myState = exp(-dt / myTimeScale) * myState + myNoiseIntensity * sqrt(2 * dt / myTimeScale) * RandHelper::randNorm(0, 1, rng);
+    myState = exp(-dt / myTimeScale) * myState + myNoiseIntensity * sqrt(2 * dt / myTimeScale) * innovation;
 #ifdef DEBUG_OUPROCESS
     std::cout << "  OU-step (" << dt << " s.): " << oldstate << "->" << myState << std::endl;
 #endif
@@ -129,6 +134,7 @@ MSSimpleDriverState::MSSimpleDriverState(MSVehicle* veh) :
     myAwareness(1.),
     myMinAwareness(DriverStateDefaults::minAwareness),
     myError(0., 1., 1.),
+    mySpeedDifferenceError(0., 1., 1.),
     myErrorTimeScaleCoefficient(DriverStateDefaults::errorTimeScaleCoefficient),
     myErrorNoiseIntensityCoefficient(DriverStateDefaults::errorNoiseIntensityCoefficient),
     mySpeedDifferenceErrorCoefficient(DriverStateDefaults::speedDifferenceErrorCoefficient),
@@ -181,11 +187,13 @@ MSSimpleDriverState::updateStepDuration() {
 void
 MSSimpleDriverState::updateError() {
     if (myAwareness == 1.0 || myAwareness == 0.0) {
-        myError.setState(0.);
+        setErrorState(0.);
     } else {
-        myError.setTimeScale(myErrorTimeScaleCoefficient * myAwareness);
-        myError.setNoiseIntensity(myErrorNoiseIntensityCoefficient * (1. - myAwareness));
-        myError.step(myStepDuration, myVehicle->getRNG());
+        setErrorTimeScale(myErrorTimeScaleCoefficient * myAwareness);
+        setErrorNoiseIntensity(myErrorNoiseIntensityCoefficient * (1. - myAwareness));
+        const auto noise = RandHelper::randNormPair(0, 1, myVehicle->getRNG());
+        myError.step(myStepDuration, noise.first);
+        mySpeedDifferenceError.step(myStepDuration, noise.second);
     }
 }
 
@@ -214,7 +222,7 @@ MSSimpleDriverState::setAwareness(const double value) {
 #endif
     myAwareness = MAX2(value, myMinAwareness);
     if (myAwareness == 1.) {
-        myError.setState(0.);
+        setErrorState(0.);
     }
     updateReactionTime();
 }
@@ -294,7 +302,7 @@ MSSimpleDriverState::getPerceivedSpeedDifference(const double trueSpeedDifferenc
         }
     }
 #endif
-    const double perceivedSpeedDifference = trueSpeedDifference + mySpeedDifferenceErrorCoefficient * myError.getState() * trueGap;
+    const double perceivedSpeedDifference = trueSpeedDifference + mySpeedDifferenceErrorCoefficient * mySpeedDifferenceError.getState() * trueGap;
     const auto lastPerceivedSpeedDifference = myLastPerceivedSpeedDifference.find(objID);
     if (lastPerceivedSpeedDifference == myLastPerceivedSpeedDifference.end()
             || fabs(perceivedSpeedDifference - lastPerceivedSpeedDifference->second) > mySpeedDifferenceChangePerceptionThreshold * trueGap * (1.0 - myAwareness)) {
