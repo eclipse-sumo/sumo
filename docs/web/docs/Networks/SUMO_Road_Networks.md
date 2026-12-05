@@ -307,7 +307,7 @@ The junction itself is described by the following attributes:
 | **y**        | y-position (real) | The y-coordinate of the intersection                                                                                                                                   |
 | z            | z-position (real) | The (optional) z-coordinate of the intersection                                                                                                                        |
 | **incLanes** | id list           | The ids of the lanes that end at the intersection; sorted by direction, clockwise, with direction up = 0                                                               |
-| **intLanes** | id list           | The IDs of the lanes within the intersection                                                                                                                           |
+| **intLanes** | id list           | The IDs of the lanes within the intersection. Networks written without internal links may omit this attribute. |
 | **shape**    | position list     | A polygon describing the road boundaries of the intersection                                                                                                           |
 | customShape  | bool              | Whether the shape was customized by the user (and should thus not be rebuilt by [netconvert](../netconvert.md) or [netedit](../Netedit/index.md)), default *False* |
 

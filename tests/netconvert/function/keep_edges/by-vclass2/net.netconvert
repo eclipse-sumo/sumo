@@ -58,19 +58,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="rend_1" index="1" speed="27.80" length="500.00" shape="2000.00,-1.60 2500.00,-1.60"/>
     </edge>
 
-    <junction id="absBeg" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-6.40"/>
-    <junction id="absEnd" type="priority" x="2000.00" y="0.00" incLanes="end_0 end_1" intLanes="" shape="2000.00,0.00 2000.00,-6.40 2000.00,0.00">
+    <junction id="absBeg" type="dead_end" x="0.00" y="0.00" incLanes="" shape="0.00,0.00 0.00,-6.40"/>
+    <junction id="absEnd" type="priority" x="2000.00" y="0.00" incLanes="end_0 end_1" shape="2000.00,0.00 2000.00,-6.40 2000.00,0.00">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="beg" type="priority" x="500.00" y="0.00" incLanes="beg_0 beg_1" intLanes="" shape="504.00,0.00 504.00,-3.20 500.97,-4.03 499.03,-5.57 497.79,-6.16 496.00,-6.40 496.00,0.00">
+    <junction id="beg" type="priority" x="500.00" y="0.00" incLanes="beg_0 beg_1" shape="504.00,0.00 504.00,-3.20 500.97,-4.03 499.03,-5.57 497.79,-6.16 496.00,-6.40 496.00,0.00">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="end" type="priority" x="1500.00" y="0.00" incLanes="middle_0" intLanes="" shape="1504.00,0.00 1504.00,-6.40 1500.97,-5.57 1499.03,-4.03 1497.79,-3.44 1496.00,-3.20 1496.00,0.00">
+    <junction id="end" type="priority" x="1500.00" y="0.00" incLanes="middle_0" shape="1504.00,0.00 1504.00,-6.40 1500.97,-5.57 1499.03,-4.03 1497.79,-3.44 1496.00,-3.20 1496.00,0.00">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="rabsEnd" type="dead_end" x="2500.00" y="0.00" incLanes="rend_0 rend_1" intLanes="" shape="2500.00,-6.40 2500.00,0.00"/>
+    <junction id="rabsEnd" type="dead_end" x="2500.00" y="0.00" incLanes="rend_0 rend_1" shape="2500.00,-6.40 2500.00,0.00"/>
 
     <connection from="beg" to="middle" fromLane="1" toLane="0" dir="s" state="M"/>
     <connection from="end" to="rend" fromLane="0" toLane="0" dir="s" state="M"/>
