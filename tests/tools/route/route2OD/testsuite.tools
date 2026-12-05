@@ -19,3 +19,6 @@ edge
 
 # edge is part of two taz
 ambiguous_taz
+
+# Check process status independently of toolrunner.py
+exit_status
