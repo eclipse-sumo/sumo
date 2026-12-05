@@ -379,7 +379,12 @@ public:
      * @param[in] decel The maximum deceleration of the checking vehicle
      * @return Whether a foe of this link is approaching
      */
-    bool hasApproachingFoe(SUMOTime arrivalTime, SUMOTime leaveTime, double speed, double decel) const;
+    bool hasApproachingFoe(SUMOTime arrivalTime, SUMOTime leaveTime, double speed, double decel) const {
+        return hasApproachingFoe(arrivalTime, leaveTime, speed, speed, decel);
+    }
+
+    /// @brief Check for approaching foes with separate junction entry and exit speeds
+    bool hasApproachingFoe(SUMOTime arrivalTime, SUMOTime leaveTime, double arrivalSpeed, double leaveSpeed, double decel) const;
 
     /** @brief get the foe vehicle that is closest to the intersection or nullptr along with the foe link
      * This function is used for finding circular deadlock at right_before_left junctions
