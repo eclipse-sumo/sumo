@@ -4,6 +4,9 @@ matrix_test
 # test subscribing for every domain around every other domain with the default for varIDs
 matrix_test_defaults
 
+# subscribe to multi-entry/exit detectors within range
+multientryexit
+
 # Validation of the range
 range_100m
 range_200m
