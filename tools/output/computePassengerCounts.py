@@ -44,8 +44,7 @@ def get_options(args=None):
     parser.add_argument("-e", "--end", default=None, help="end time (when writting all steps)")
     options = parser.parse_args(args=args)
     if not options.stopOutput:
-        parser.print_help()
-        sys.exit()
+        sys.exit("Option --stop-output-file is required")
 
     if options.begin:
         options.begin = int(parseTime(options.begin))
