@@ -32,6 +32,8 @@ from sumolib import miscutils  # noqa
 class Test_Init(unittest.TestCase):
 
     def test_parseTime(self):
+        self.assertEqual(miscutils.parseTime('9223372036854774.807'), miscutils.parseTime('max'))
+        self.assertEqual(miscutils.SUMO_TIME_MAX * 2, miscutils.parseTime('max', factor=2))
         self.assertEqual(42, miscutils.parseTime('00:00:42'))
         self.assertEqual(3661, miscutils.parseTime('01:01:01'))
         self.assertEqual(25 * 3600 + 61, miscutils.parseTime('1:1:1:1'))
@@ -39,6 +41,7 @@ class Test_Init(unittest.TestCase):
 
     def test_humanReadableTime(self):
         hrt = miscutils.humanReadableTime
+        self.assertEqual(hrt(miscutils.parseTime('max')), 'max')
         self.assertEqual(hrt(42), '00:00:42')
         self.assertEqual(hrt(3661), '01:01:01')
         self.assertEqual(hrt(25 * 3600 + 61), '1:01:01:01')

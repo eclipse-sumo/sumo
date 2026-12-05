@@ -520,13 +520,18 @@ SUMORouteHandler::parseStop(SUMOVehicleParameter::Stop& stop, const SUMOSAXAttri
     stop.arrival = attrs.getOptSUMOTimeReporting(SUMO_ATTR_ARRIVAL, nullptr, ok, -1);
     if (attrs.hasAttribute(SUMO_ATTR_DURATION)) {
         const std::string durationStr = attrs.get<std::string>(SUMO_ATTR_DURATION, nullptr, ok);
-        std::string error;
-        if (!Distribution_Parameterized::isValidDescription(durationStr, error)) {
-            errorOutput->inform(TLF("Invalid duration for a stop% (%).", errorSuffix, error));
-            return false;
+        if (isTime(durationStr)) {
+            stop.duration = string2time(durationStr);
+            stop.durationDist = Distribution_Parameterized();
+        } else {
+            std::string error;
+            if (!Distribution_Parameterized::isValidDescription(durationStr, error)) {
+                errorOutput->inform(TLF("Invalid duration for a stop% (%).", errorSuffix, error));
+                return false;
+            }
+            stop.durationDist = Distribution_Parameterized(durationStr);
+            stop.duration = TIME2STEPS(stop.durationDist.sample(&myParsingRNG));
         }
-        stop.durationDist = Distribution_Parameterized(durationStr);
-        stop.duration = TIME2STEPS(stop.durationDist.sample(&myParsingRNG));
     }
     stop.until = attrs.getOptSUMOTimeReporting(SUMO_ATTR_UNTIL, nullptr, ok, -1);
     if (!expectTrigger && (!ok || (stop.duration < 0 && stop.until < 0 && stop.speed == 0))) {
