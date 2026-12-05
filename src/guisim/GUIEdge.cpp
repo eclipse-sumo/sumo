@@ -494,32 +494,34 @@ GUIEdge::setMultiColor(const GUIColorer& c) const {
                                            (segment->getRelativeOccupancy() * 2 < segment->getRelativeJamThreshold() ? 0 : 1)));
             }
             return true;
-        case 12: // by segment occupancy
+        case 12:
+        case 13:
+        case 14:
+        case 15:
             for (MESegment* segment = MSGlobals::gMesoNet->getSegmentForEdge(*this);
                     segment != nullptr; segment = segment->getNextSegment()) {
-                mySegmentColors.push_back(c.getScheme().getColor(segment->getRelativeOccupancy()));
-            }
-            return true;
-        case 13: // by segment speed
-            for (MESegment* segment = MSGlobals::gMesoNet->getSegmentForEdge(*this);
-                    segment != nullptr; segment = segment->getNextSegment()) {
-                mySegmentColors.push_back(c.getScheme().getColor(segment->getMeanSpeed()));
-            }
-            return true;
-        case 14: // by segment flow
-            for (MESegment* segment = MSGlobals::gMesoNet->getSegmentForEdge(*this);
-                    segment != nullptr; segment = segment->getNextSegment()) {
-                mySegmentColors.push_back(c.getScheme().getColor(3600 * segment->getCarNumber() * segment->getMeanSpeed() / segment->getLength()));
-            }
-            return true;
-        case 15: // by segment relative speed
-            for (MESegment* segment = MSGlobals::gMesoNet->getSegmentForEdge(*this);
-                    segment != nullptr; segment = segment->getNextSegment()) {
-                mySegmentColors.push_back(c.getScheme().getColor(segment->getMeanSpeed() / getAllowedSpeed()));
+                mySegmentColors.push_back(c.getScheme().getColor(getSegmentColorValue(*segment, activeScheme)));
             }
             return true;
         default:
             return false;
+    }
+}
+
+
+double
+GUIEdge::getSegmentColorValue(const MESegment& segment, int activeScheme) const {
+    switch (activeScheme) {
+        case 12: // occupancy
+            return segment.getRelativeOccupancy();
+        case 13: // speed
+            return segment.getMeanSpeed();
+        case 14: // flow
+            return 3600 * segment.getCarNumber() * segment.getMeanSpeed() / segment.getLength();
+        case 15: // relative speed
+            return segment.getMeanSpeed() / getAllowedSpeed();
+        default:
+            return GUIVisualizationSettings::MISSING_DATA;
     }
 }
 

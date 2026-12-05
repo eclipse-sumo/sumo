@@ -1975,6 +1975,27 @@ PositionVector::getMaxGrade(double& maxJump) const {
 
 
 double
+PositionVector::getSegmentGrade(int index) const {
+    const Position& start = (*this)[index];
+    const Position& end = (*this)[index + 1];
+    return (end.z() - start.z()) / MAX2(POSITION_EPS, start.distanceTo2D(end));
+}
+
+
+std::pair<double, double>
+PositionVector::getSegmentElevationRange(bool grades) const {
+    double minimum = std::numeric_limits<double>::infinity();
+    double maximum = -std::numeric_limits<double>::infinity();
+    for (int i = 0; i + 1 < (int)size(); ++i) {
+        const double value = grades ? getSegmentGrade(i) : (*this)[i].z();
+        minimum = MIN2(minimum, value);
+        maximum = MAX2(maximum, value);
+    }
+    return std::make_pair(minimum, maximum);
+}
+
+
+double
 PositionVector::getMinZ() const {
     double minZ = std::numeric_limits<double>::max();
     for (const Position& i : *this) {
