@@ -153,6 +153,10 @@ public:
         myUsingJTRR = true;
     }
 
+    static bool isUsingJTRR() {
+        return myUsingJTRR;
+    }
+
     static void setSkipNew() {
         mySkipNewRoutes = true;
     }

@@ -154,6 +154,7 @@ loadJTRDefinitions(RONet& net, OptionsCont& oc) {
 void
 computeRoutes(RONet& net, ROLoader& loader, OptionsCont& oc) {
     // initialise the loader
+    RORouteDef::setUsingJTRR();
     loader.openRoutes(net);
     // prepare the output
     net.openOutput(oc);
@@ -163,7 +164,6 @@ computeRoutes(RONet& net, ROLoader& loader, OptionsCont& oc) {
                                           oc.getBool("ignore-vclasses"),
                                           oc.getBool("allow-loops"),
                                           oc.getBool("discount-sources"));
-    RORouteDef::setUsingJTRR();
     RORouterProvider provider(router, new PedestrianRouter<ROEdge, ROLane, RONode, ROVehicle>(),
                               new ROIntermodalRouter(RONet::adaptIntermodalRouter, 0, 0, "dijkstra"), nullptr);
     const SUMOTime end = oc.isDefault("end") ? SUMOTime_MAX : string2time(oc.getString("end"));
