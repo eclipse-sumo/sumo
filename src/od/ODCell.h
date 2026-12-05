@@ -26,6 +26,7 @@
 #include <map>
 #include <utils/common/SUMOTime.h>
 #include <utils/vehicle/SUMOVehicleParameter.h>
+#include <utils/xml/SUMOXMLDefinitions.h>
 
 
 // ===========================================================================
@@ -56,10 +57,10 @@ struct ODCell {
     /// @brief The end time this cell describes
     SUMOTime end;
 
-    /// @brief Name of the origin district
+    /// @brief ID of the origin district, edge or junction
     std::string origin;
 
-    /// @brief Name of the destination district
+    /// @brief ID of the destination district, edge or junction
     std::string destination;
 
     /// @brief Name of the vehicle type
@@ -72,9 +73,9 @@ struct ODCell {
     typedef std::map<SUMOTime, std::vector<SUMOVehicleParameter> > Departures;
     Departures departures;
 
-    /// @brief the origin "district" is an edge id
-    bool originIsEdge = false;
+    /// @brief XML attribute identifying the type of origin
+    SumoXMLAttr originAttribute = SUMO_ATTR_FROM_TAZ;
 
-    /// @brief the destination "district" is an edge id
-    bool destinationIsEdge = false;
+    /// @brief XML attribute identifying the type of destination
+    SumoXMLAttr destinationAttribute = SUMO_ATTR_TO_TAZ;
 };
