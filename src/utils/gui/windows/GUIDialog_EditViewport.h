@@ -48,7 +48,9 @@ public:
         MID_OK,
         MID_CANCEL,
         MID_LOAD,
-        MID_SAVE
+        MID_SAVE,
+        MID_STORE,
+        MID_RESTORE
     };
 
 
@@ -82,6 +84,9 @@ public:
 
     /// Called when the user wants to save a viewport
     long onCmdSave(FXObject*, FXSelector, void*);
+
+    /// Store or restore the shared viewport used by SUMO GUI and Netedit.
+    long onCmdSharedViewport(FXObject*, FXSelector, void*);
     /// @}
 
     /// write the settings to the given device
