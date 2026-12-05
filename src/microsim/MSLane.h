@@ -30,6 +30,7 @@
 #include <memory>
 #include <vector>
 #include <map>
+#include <memory>
 #include <deque>
 #include <cassert>
 #include <utils/common/Named.h>
@@ -773,6 +774,9 @@ public:
      * @param[in] jamThreshold also set a new jamThreshold
      */
     void setMaxSpeed(const double val, const bool modified = true, const double jamThreshold = -1);
+
+    /// @brief Override one class speed on this lane, or restore its network value with -1.
+    void setClassSpeedLimit(SUMOVehicleClass vClass, double speed);
 
     /** @brief Sets a new friction coefficient for the lane [*to be later (used by TraCI and MSCalibrator)*]
     * @param[in] val the new friction coefficient [0..1]
@@ -1586,6 +1590,7 @@ protected:
 
     /// The vClass speed restrictions for this lane
     const std::map<SUMOVehicleClass, double>* myRestrictions;
+    std::unique_ptr<std::map<SUMOVehicleClass, double> > myLocalRestrictions;
 
     /// All direct predecessor lanes
     std::vector<IncomingLaneInfo> myIncomingLanes;

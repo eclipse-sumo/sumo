@@ -938,6 +938,9 @@ TRACI_CONST int LANE_ALLOWED = 0x34;
 // list of not allowed vehicle classes (get&set: lanes)
 TRACI_CONST int LANE_DISALLOWED = 0x35;
 
+// speed limit for one vehicle class (get/set: lane)
+TRACI_CONST int LANE_MAXSPEED_FOR_CLASS = 0x38;
+
 // list of allowed vehicle classes for lane changes (get&set: lanes)
 TRACI_CONST int LANE_CHANGES = 0x3c;
 

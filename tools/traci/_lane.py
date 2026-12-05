@@ -74,6 +74,10 @@ class LaneDomain(Domain):
         """
         return self._getUniversal(tc.VAR_MAXSPEED, laneID)
 
+    def getMaxSpeedForClass(self, laneID, vClass):
+        """Return the lane speed limit in m/s for a vehicle class, before its individual speed factor."""
+        return self._getUniversal(tc.LANE_MAXSPEED_FOR_CLASS, laneID, "s", vClass)
+
     def getFriction(self, laneID):
         """getFriction(string) -> double
 
@@ -341,6 +345,10 @@ class LaneDomain(Domain):
         Sets a new maximum allowed speed on the lane in m/s.
         """
         self._setCmd(tc.VAR_MAXSPEED, laneID, "d", speed)
+
+    def setMaxSpeedForClass(self, laneID, vClass, speed):
+        """Set the lane speed limit in m/s for one vehicle class. Pass -1 to restore the network limit."""
+        self._setCmd(tc.LANE_MAXSPEED_FOR_CLASS, laneID, "tsd", 2, vClass, speed)
 
     def setFriction(self, laneID, friction):
         """setFriction(string, double) -> None

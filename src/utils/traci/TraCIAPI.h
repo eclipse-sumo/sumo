@@ -269,6 +269,7 @@ public:
 
         double getLength(const std::string& laneID) const;
         double getMaxSpeed(const std::string& laneID) const;
+        double getMaxSpeedForClass(const std::string& laneID, const std::string& vClass) const;
         double getWidth(const std::string& laneID) const;
         std::vector<std::string> getAllowed(const std::string& laneID) const;
         std::vector<std::string> getDisallowed(const std::string& laneID) const;
@@ -297,6 +298,7 @@ public:
         void setAllowed(const std::string& laneID, const std::vector<std::string>& allowedClasses) const;
         void setDisallowed(const std::string& laneID, const std::vector<std::string>& disallowedClasses) const;
         void setMaxSpeed(const std::string& laneID, double speed) const;
+        void setMaxSpeedForClass(const std::string& laneID, const std::string& vClass, double speed) const;
         void setLength(const std::string& laneID, double length) const;
     };
 
