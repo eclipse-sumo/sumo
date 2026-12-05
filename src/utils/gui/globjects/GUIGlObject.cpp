@@ -334,7 +334,13 @@ GUIGlObject::buildPopUpMenuCommonOptions(GUIGLObjectPopupMenu* ret, GUIMainWindo
 
 void
 GUIGlObject::buildPopupHeader(GUIGLObjectPopupMenu* ret, GUIMainWindow& app, bool addSeparator) {
-    new MFXMenuHeader(ret, app.getBoldFont(), getFullName().c_str(), myIcon, nullptr, 0);
+    buildPopupHeader(ret, app, addSeparator, getFullName());
+}
+
+
+void
+GUIGlObject::buildPopupHeader(GUIGLObjectPopupMenu* ret, GUIMainWindow& app, bool addSeparator, const std::string& title) {
+    new MFXMenuHeader(ret, app.getBoldFont(), title.c_str(), myIcon, nullptr, 0);
     if (OptionsCont::getOptions().getBool("gui-testing")) {
         GUIDesigns::buildFXMenuCommand(ret, TL("Copy test coordinates to clipboard"), nullptr, ret, MID_COPY_TEST_COORDINATES);
     }
