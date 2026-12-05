@@ -3,6 +3,7 @@ unit_tests
 
 # Tests plain output of the generateTurnDefs.py script
 plain
+gzip_output
 
 # Tests whether the script reacts to missing input properly.
 missing_connections_file
