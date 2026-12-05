@@ -1,0 +1,9 @@
+<routes>
+    <vType id="DEFAULT_VEHTYPE" sigma="0" speedFactor="1" speedDev="0"/>
+    <person id="walker" depart="0" departPos="0">
+        <walk edges="1/0to2/0" arrivalPos="390" speed="1.5"/>
+    </person>
+    <vehicle id="driver" depart="0">
+        <route edges="1/2to0/2"/>
+    </vehicle>
+</routes>
