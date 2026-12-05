@@ -825,13 +825,13 @@ MSNet::simulationStep(const bool onlyMove) {
         }
         lastTraCICmd = t->processCommands(myStep);
 #ifdef DEBUG_SIMSTEP
-        bool loadRequested = !TraCI::getLoadArgs().empty();
+        bool loadRequested = t->hasLoadRequest();
         assert(t->getTargetTime() >= myStep || loadRequested || TraCIServer::wasClosed());
 #endif
         if (myLogExecutionTime) {
             myTraCIStepDuration = SysUtils::getCurrentMillis() - myTraCIStepDuration;
         }
-        if (TraCIServer::wasClosed() || !t->getLoadArgs().empty()) {
+        if (TraCIServer::wasClosed() || t->hasLoadRequest()) {
             return;
         }
     }
@@ -988,7 +988,7 @@ MSNet::simulationState(SUMOTime stopTime) const {
     if (TraCIServer::wasClosed()) {
         return SIMSTATE_CONNECTION_CLOSED;
     }
-    if (TraCIServer::getInstance() != nullptr && !TraCIServer::getInstance()->getLoadArgs().empty()) {
+    if (TraCIServer::getInstance() != nullptr && TraCIServer::getInstance()->hasLoadRequest()) {
         return SIMSTATE_LOADING;
     }
     if ((stopTime < 0 || myStep > stopTime) && TraCIServer::getInstance() == nullptr && (stopTime > 0 || myStep > myEdgeDataEndTime)) {
@@ -1016,8 +1016,10 @@ MSNet::simulationState(SUMOTime stopTime) const {
 MSNet::SimulationState
 MSNet::adaptToState(MSNet::SimulationState state, const bool isLibsumo) const {
     if (state == SIMSTATE_LOADING) {
-        OptionsIO::setArgs(TraCIServer::getInstance()->getLoadArgs());
-        TraCIServer::getInstance()->getLoadArgs().clear();
+        const auto args = TraCIServer::getInstance()->takeLoadArgs();
+        if (!args.empty()) {
+            OptionsIO::setArgs(args);
+        }
     } else if (state != SIMSTATE_RUNNING && ((TraCIServer::getInstance() != nullptr && !TraCIServer::wasClosed()) || isLibsumo)) {
         // overrides SIMSTATE_END_STEP_REACHED, e.g. (TraCI / Libsumo ignore SUMO's --end option)
         return SIMSTATE_RUNNING;
