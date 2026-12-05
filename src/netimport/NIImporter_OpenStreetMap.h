@@ -602,7 +602,8 @@ protected:
 
         int interpretChangeType(const std::string& value) const;
 
-        void interpretLaneUse(const std::string& value, SUMOVehicleClass svc, const bool forward) const;
+        void interpretLaneUse(const std::string& value, SUMOVehicleClass svc, bool forward,
+                              bool overrideExisting = false) const;
 
         bool interpretPlacement(const std::string& value, NIImporter_OpenStreetMap::PlacementType& placement, int& laneIndex) const;
 
@@ -646,6 +647,11 @@ protected:
         double myMaxSpeedForward = MAXSPEED_UNGIVEN;
         std::string myMaxSpeedFallbackKey;
         std::string myMaxSpeedFallbackValue;
+
+        /// @brief Specific bus permissions applied after general PSV permissions.
+        std::string myBusLaneUse;
+        std::string myBusLaneUseForward;
+        std::string myBusLaneUseBackward;
 
         /// @brief A map of non-numeric speed descriptions to their numeric values
         std::map<std::string, double> mySpeedMap;
