@@ -20,12 +20,22 @@
 #pragma once
 #include <config.h>
 
+#include <utils/vehicle/SUMOVehicleParameter.h>
 #include "IntermodalEdge.h"
 
 
 // ===========================================================================
 // class definitions
 // ===========================================================================
+/// @brief The full stop pattern and the calls served by a bounded trip.
+struct BoundedPublicTransportSchedule {
+    struct Stop {
+        SUMOVehicleParameter::Stop parameters;
+        bool served;
+    };
+    std::vector<Stop> stops;
+};
+
 /// @brief the public transport edge type connecting the stop edges
 template<class E, class L, class N, class V>
 class PublicTransportEdge : public IntermodalEdge<E, L, N, V> {

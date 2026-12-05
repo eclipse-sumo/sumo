@@ -19,6 +19,7 @@
 // A vehicle from the mesoscopic point of view
 /****************************************************************************/
 #include <config.h>
+#include <microsim/MSPublicTransportScheduleState.h>
 
 #include <iostream>
 #include <cassert>
@@ -593,7 +594,7 @@ MEVehicle::getRightSideOnEdge(const MSLane* /*lane*/) const {
 
 
 void
-MEVehicle::saveState(OutputDevice& out) {
+MEVehicle::saveState(OutputDevice& out, bool saveSchedule) {
     if (mySegment != nullptr && MESegment::isInvalid(mySegment)) {
         // segment is vaporization target, do not write this vehicle
         return;
@@ -615,7 +616,7 @@ MEVehicle::saveState(OutputDevice& out) {
     internals.push_back(myWasJammed);
     internals.push_back(myEventIndex);
     internals.push_back(myUnqueuedEventTime);
-    out.writeAttr(SUMO_ATTR_STATE, toString(internals));
+    out.writeAttr(SUMO_ATTR_STATE, toString(internals) + MSPublicTransportScheduleState::write(*this, saveSchedule), false, true);
     // save past stops
     for (SUMOVehicleParameter::Stop stop : myPastStops) {
         stop.write(out, false);
@@ -669,6 +670,7 @@ MEVehicle::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
     bis >> myWasJammed;
     bis >> myEventIndex;
     bis >> myUnqueuedEventTime;
+    myBoundedSchedule = MSPublicTransportScheduleState::read(bis, offset, const_cast<SUMOVehicleParameter*>(myParameter)->stops);
     myDepartPos /= 1000.; // was stored as mm
 
     if (attrs.hasAttribute(SUMO_ATTR_ARRIVALPOS_RANDOMIZED)) {

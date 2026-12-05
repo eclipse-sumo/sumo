@@ -668,10 +668,21 @@ public:
         return myHavePTSchedules;
     }
 
-    void addSchedule(const SUMOVehicleParameter& pars, const StopParVector* addStops = nullptr) {
+    void addSchedule(const SUMOVehicleParameter& pars, const StopParVector* addStops = nullptr,
+                     const BoundedPublicTransportSchedule* boundedSchedule = nullptr) {
         SUMOTime lastUntil = 0;
         StopParVector validStops;
-        if (addStops != nullptr) {
+        std::vector<bool> servedStops;
+        if (boundedSchedule != nullptr) {
+            for (const auto& call : boundedSchedule->stops) {
+                const auto& stop = call.parameters;
+                if (myStopConnections.count(stop.busstop) > 0 && stop.until >= lastUntil) {
+                    validStops.push_back(stop);
+                    servedStops.push_back(call.served);
+                    lastUntil = stop.until;
+                }
+            }
+        } else if (addStops != nullptr) {
             // stops are part of a stand-alone route. until times are offsets from vehicle departure
             for (const SUMOVehicleParameter::Stop& stop : *addStops) {
                 if (myStopConnections.count(stop.busstop) > 0) {
@@ -687,13 +698,13 @@ public:
                 }
             }
         }
-        for (const SUMOVehicleParameter::Stop& stop : pars.stops) {
-            // stops are part of the vehicle until times are absolute times for the first vehicle
-            if (myStopConnections.count(stop.busstop) > 0 && stop.until >= lastUntil) {
-                validStops.push_back(stop);
-                lastUntil = stop.until;
-            } else {
-                if (stop.busstop != "" && stop.until >= 0) {
+        if (boundedSchedule == nullptr) {
+            for (const SUMOVehicleParameter::Stop& stop : pars.stops) {
+                // stops are part of the vehicle until times are absolute times for the first vehicle
+                if (myStopConnections.count(stop.busstop) > 0 && stop.until >= lastUntil) {
+                    validStops.push_back(stop);
+                    lastUntil = stop.until;
+                } else if (stop.busstop != "" && stop.until >= 0) {
                     WRITE_WARNINGF(TL("Ignoring stop at '%' until % for vehicle '%'."), stop.busstop, time2string(stop.until), pars.id);
                 }
             }
@@ -704,28 +715,22 @@ public:
         }
 
         typename std::vector<_PTEdge*>& lineEdges = myPTLines[pars.line];
-        if (lineEdges.empty()) {
+        const bool newLine = lineEdges.empty();
+        if (newLine) {
             _IntermodalEdge* lastStop = nullptr;
             Position lastPos;
-            SUMOTime lastTime = 0;
             for (const SUMOVehicleParameter::Stop& s : validStops) {
                 _IntermodalEdge* currStop = myStopConnections[s.busstop];
                 Position stopPos = E::getStopPosition(s);
                 if (lastStop != nullptr) {
                     _PTEdge* const newEdge = new _PTEdge(s.busstop, myNumericalID++, lastStop, currStop->getEdge(), pars.line, lastPos.distanceTo(stopPos));
                     addEdge(newEdge);
-                    newEdge->addSchedule(pars.id, lastTime, pars.repetitionNumber, pars.repetitionOffset, s.until - lastTime);
-                    myHavePTSchedules = true;
                     lastStop->addSuccessor(newEdge);
                     newEdge->addSuccessor(currStop);
                     lineEdges.push_back(newEdge);
                 }
-                lastTime = s.until;
                 lastStop = currStop;
                 lastPos = stopPos;
-            }
-            if (pars.line != "taxi" && validStops.front().busstop == validStops.back().busstop) {
-                myLoopedLines.insert(pars.line);
             }
         } else {
             if (validStops.size() != lineEdges.size() + 1) {
@@ -744,14 +749,20 @@ public:
                     return;
                 }
             }
-            SUMOTime lastTime = validStops.front().until;
-            if (lineEdges.front()->hasSchedule(lastTime)) {
-                WRITE_WARNINGF("Duplicate schedule for '%' at time=%.", pars.line, time2string(lastTime));
-            }
-            for (lineEdge = lineEdges.begin(), s = validStops.begin() + 1; lineEdge != lineEdges.end(); ++lineEdge, ++s) {
-                (*lineEdge)->addSchedule(pars.id, lastTime, pars.repetitionNumber, pars.repetitionOffset, s->until - lastTime);
+        }
+        if (std::find(servedStops.begin(), servedStops.end(), false) != servedStops.end()
+                || (pars.line != "taxi" && validStops.front().busstop == validStops.back().busstop)) {
+            myLinesWithVehicleChanges.insert(pars.line);
+        }
+        if (!newLine && boundedSchedule == nullptr && lineEdges.front()->hasSchedule(validStops.front().until)) {
+            WRITE_WARNINGF("Duplicate schedule for '%' at time=%.", pars.line, time2string(validStops.front().until));
+        }
+        for (size_t index = 0; index < lineEdges.size(); ++index) {
+            if (boundedSchedule == nullptr || (servedStops[index] && servedStops[index + 1])) {
+                const SUMOTime depart = validStops[index].until;
+                lineEdges[index]->addSchedule(pars.id, depart, pars.repetitionNumber, pars.repetitionOffset,
+                                              validStops[index + 1].until - depart);
                 myHavePTSchedules = true;
-                lastTime = s->until;
             }
         }
     }
@@ -785,8 +796,8 @@ public:
         access->addSuccessor(to);
     }
 
-    bool isLooped(const std::string lineID) const {
-        return myLoopedLines.count(lineID) != 0;
+    bool needsVehicleChangeCheck(const std::string& lineID) const {
+        return myLinesWithVehicleChanges.count(lineID) != 0;
     }
 
 private:
@@ -913,8 +924,8 @@ private:
     /// @brief retrieve the splitted edges for the given "original"
     std::map<_IntermodalEdge*, std::vector<_IntermodalEdge*> > myAccessSplits;
 
-    /// @brief looped lines need extra checking when building itineraries
-    std::set<std::string > myLoopedLines;
+    /// @brief Looped and partial services can require transfers between vehicles on the same line.
+    std::set<std::string> myLinesWithVehicleChanges;
 
     int myNumericalID;
     const int myCarWalkTransfer;
