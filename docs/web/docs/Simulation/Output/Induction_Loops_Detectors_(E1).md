@@ -50,6 +50,8 @@ The attributes:
 | length         | float    | length of the detection zone downstream of **pos** (default *0*)                       |
 | mesoTLS        | bool     | If set to *true*, this inductionLoop will be usable by actuated traffic lights when running [meso](../Meso.md) |
 
+In [mesoscopic simulation](../Meso.md), the loop measures traffic over the segment that contains its position. With `--meso-lane-queue`, it measures the configured lane queue. With the option disabled, it measures all queues in the segment.
+
 ## Generated Output
 
 A single data line within the output of a simulated induction loop looks

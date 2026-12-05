@@ -46,6 +46,7 @@ class MEInductLoop : public MSDetectorFileOutput {
 public:
     MEInductLoop(const std::string& id,
                  MESegment* s,
+                 const MSLane& lane,
                  double positionInMeters,
                  const std::string name, const std::string& vTypes,
                  const std::string& nextEdges,
@@ -92,12 +93,17 @@ public:
 
     const MSEdge& getEdge() const;
 
+    int getNumLanes() const;
+
 protected:
     /// @brief name
     const std::string myName;
 
     /// @brief mesoscopic edge segment the loop lies on
     MESegment* const mySegment;
+
+    /// @brief Lane measured by the loop, or nullptr for segment-wide measurements.
+    const MSLane* const myLane;
 
     /// @brief position from the start of the edge / lane
     const double myPosition;
