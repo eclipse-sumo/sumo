@@ -290,6 +290,14 @@ MSNet::closeBuilding(const OptionsCont& oc, MSEdgeControl* edges, MSJunctionCont
     myStateDumpPrefix = oc.getString("save-state.prefix");
     myStateDumpSuffix = oc.getString("save-state.suffix");
 
+    if (oc.getBool("flush-reports")) {
+        for (const char* option : {"log", "error-log", "message-log", "summary-output", "person-summary-output"}) {
+            if (oc.isSet(option)) {
+                myReportsToFlush.insert(&OptionsCont::getDeviceByOption(option));
+            }
+        }
+    }
+
     // initialise performance computation
     mySimBeginMillis = SysUtils::getCurrentMillis();
     myTraCIMillis = 0;
@@ -972,6 +980,9 @@ MSNet::postMoveStep() {
     // update and write (if needed) detector values
     mySimStepDuration = SysUtils::getCurrentMillis() - mySimStepDuration;
     writeOutput();
+    for (OutputDevice* report : myReportsToFlush) {
+        report->flush();
+    }
 
     if (myLogExecutionTime) {
         myVehiclesMoved += myVehicleControl->getRunningVehicleNo();

@@ -367,6 +367,7 @@ configuration:
 | **-t** {{DT_BOOL}}<br> **--duration-log.statistics** {{DT_BOOL}} | Enable statistics on vehicle trips; *default:* **false** |
 | **--no-step-log** {{DT_BOOL}} | Disable console output of current simulation step; *default:* **false** |
 | **--step-log.period** {{DT_INT}} | Number of simulation steps between step-log outputs; *default:* **100** |
+| **--flush-reports** {{DT_BOOL}} | Flush log and summary files after each simulation step; *default:* **false** |
 
 ### Emissions
 

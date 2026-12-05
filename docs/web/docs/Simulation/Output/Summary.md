@@ -60,6 +60,10 @@ is given in the table below.
 
 Option **--summary-output.period {{DT_TIME}}** can be used to reduce the number of steps in which output is generated. When this option is set to FLOAT, only simulation steps were time is divisible by FLOAT will generate output. The final simulation step will always generate output even if it doesn't match the period.
 
+### Reading output during a simulation
+
+Enable **--flush-reports** to read each completed XML summary entry while SUMO is running. SUMO flushes the vehicle summary, person summary, and configured log files after each simulation step. By default, SUMO buffers file writes.
+
 ## Visualization examples
 
 ### Number of running and halting vehicles over time
