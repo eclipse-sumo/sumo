@@ -50,6 +50,7 @@ find intermodal route (0x87) and all bus stop functions.
 | parameter (0x7e)                                                | string     | Returns the value for the given string parameter.                                                                                                                                                            | [getParameter](https://sumo.dlr.de/pydoc/traci/_simulation.html#SimulationDomain.getParameter)                                                     |
 | scale (id 0x8e)                                                 | double     | Returns the traffic scaling factor.                                                                                                                                                                          | [getScale](https://sumo.dlr.de/pydoc/traci/_simulation.html#SimulationDomain.getScale)                                                             |
 | option (0x3f)                                                   | string     | Returns the value of one of the global SUMO options.                                                                                                                                                         | [getOption](https://sumo.dlr.de/pydoc/traci/_simulation.html#SimulationDomain.getOption)                                                           |
+| vehicle summary (0x2e) | compound | Vehicle counts and means from the current simulation state. | `getSummary()` |
 
 ## Response 0xbb: Simulation Variable
 
@@ -159,6 +160,20 @@ The response is a list of Collision objects:
 | type + string | type + string | type + string | type + string |  type + double | type + double | type + string | type + string |type + double |
 | :-----------: | :-----------: | :-----------: | :-----------: | :------------: | :-----------: |:------------: |:------------: |:-----------: |
 |  collider id  | victim id     | collider type | victim type   | collider speed | victim speed  | collision type| lane id       | pos on lane  |
+
+### Vehicle summary (0x2e)
+
+`traci.simulation.getSummary()` returns the vehicle counts and averages used by the [vehicle summary output](../Simulation/Output/Summary.md). The getter and subscriptions work without configuring an output file. `time` is the start of the last completed step in seconds. Before the first step, it is the simulation start time. `duration` is the computation time in milliseconds, or -1 when duration logging is disabled.
+
+The response compound contains 17 typed values in the following order.
+
+| Type | Fields |
+| --- | --- |
+| double | time |
+| integer | loaded, inserted, running, waiting, ended, arrived, collisions, teleports, halting, stopped |
+| double | meanWaitingTime, meanTravelTime, meanSpeed, meanSpeedRelative |
+| integer | discarded |
+| double | duration |
 
 ## Generic Parameter Retrieval 0x7e
 
