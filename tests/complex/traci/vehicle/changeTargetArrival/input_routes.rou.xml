@@ -1,0 +1,8 @@
+<routes>
+    <vType id="car" sigma="0" speedFactor="1" speedDev="0"/>
+    <route id="north" edges="WC CN"/>
+    <vehicle id="live" type="car" route="north" depart="0" departLane="1"/>
+    <vehicle id="loop" type="car" route="north" depart="0" departLane="1" departPos="65"/>
+    <vehicle id="pending" type="car" route="north" depart="60" arrivalLane="0" arrivalPos="12" arrivalSpeed="2"/>
+    <vehicle id="legacy" type="car" route="north" depart="120" arrivalLane="0" arrivalPos="20" arrivalSpeed="3"/>
+</routes>
