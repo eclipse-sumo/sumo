@@ -100,6 +100,9 @@ public:
      */
     void setOrder(int order);
 
+    /// @brief Loads a simulation and clears the previous subscription results on success.
+    void load(const std::vector<std::string>& args);
+
     /** @brief Sends a GetVariable / SetVariable request if mySocket is connected.
      * Otherwise writes to myOutput only.
      * @param[in] cmdID The command and domain of the variable
