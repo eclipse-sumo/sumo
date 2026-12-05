@@ -859,6 +859,28 @@ TrafficLight::setPhaseDuration(const std::string& tlsID, const double phaseDurat
 
 
 void
+TrafficLight::setPhaseTotalDuration(const std::string& tlsID, int index, double duration) {
+    MSSimpleTrafficLightLogic* logic = dynamic_cast<MSSimpleTrafficLightLogic*>(Helper::getTLS(tlsID).getActive());
+    if (logic == nullptr || logic->getLogicType() == TrafficLightType::RAIL_CROSSING
+            || logic->getLogicType() == TrafficLightType::NEMA) {
+        throw TraCIException("The active program at '" + tlsID + "' does not use editable phase durations.");
+    }
+    if (index < 0 || index >= logic->getPhaseNumber()) {
+        throw TraCIException("Invalid phase index " + toString(index) + " for traffic light '" + tlsID + "'.");
+    }
+    if (!(duration > 0 && duration < STEPS2TIME(SUMOTime_MAX - SIMSTEP)) || TIME2STEPS(duration) == 0) {
+        throw TraCIException("The phase duration must be positive and representable in simulation time.");
+    }
+    const SUMOTime steps = TIME2STEPS(duration);
+    if (!logic->hasParameter(toString(SUMO_ATTR_CYCLETIME))
+            && steps - logic->getPhase(index).duration > SUMOTime_MAX - logic->getDefaultCycleTime()) {
+        throw TraCIException("The resulting traffic light cycle is too long.");
+    }
+    logic->setPhaseTotalDuration(index, steps);
+}
+
+
+void
 TrafficLight::setProgramLogic(const std::string& tlsID, const TraCILogic& logic) {
     MSTLLogicControl::TLSLogicVariants& vars = Helper::getTLS(tlsID);
     // make sure index and phaseNo are consistent
