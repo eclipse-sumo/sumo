@@ -40,6 +40,7 @@
 #include <microsim/transportables/MSTransportableControl.h>
 #include <microsim/devices/MSDevice_Vehroutes.h>
 #include <microsim/devices/MSDevice_Taxi.h>
+#include <microsim/devices/MSDevice_Tripinfo.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSVehicle.h>
@@ -156,7 +157,7 @@ MSTransportableControl::erase(MSTransportable* transportable) {
     if (oc.isSet("personinfo-output")) {
         transportable->tripInfoOutput(OptionsCont::getDeviceByOption("personinfo-output"));
     } else if (oc.isSet("tripinfo-output")) {
-        transportable->tripInfoOutput(OptionsCont::getDeviceByOption("tripinfo-output"));
+        transportable->tripInfoOutput(*MSDevice_Tripinfo::getOutputDevice(*transportable));
     } else if (oc.getBool("duration-log.statistics")) {
         // collecting statistics is a sideffect
         OutputDevice_String dev;
