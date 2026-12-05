@@ -107,6 +107,7 @@ bool
 MSDevice::checkOptions(OptionsCont& oc) {
     bool ok = true;
     ok &= MSDevice_Routing::checkOptions(oc);
+    ok &= MSDevice_Tripinfo::checkOptions(oc);
     return ok;
 }
 
