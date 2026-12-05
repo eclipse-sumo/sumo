@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04 04:30:51.326623 by Eclipse SUMO stationDistricts.py v1_29_0+0009-1e87cc54fcc3
+<configuration>
+    <net-file value="input_net.net.xml"/>
+    <stop-file value="input_additional.add.xml"/>
+    <output value="net.taz.xml"/>
+    <split-output value="net.split.edg.xml"/>
+    <split-crossings value="True"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <taz id="0" name="Cross (1)" color="0,42,255" edges="-H H H2">
+       <param key="coord" value="150.0 150.0"/>
+    </taz>
+    <taz id="1" name="Cross (2)" color="255,38,0" edges="-V V">
+       <param key="coord" value="150.0 150.0"/>
+    </taz>
+</additional>

@@ -109,6 +109,8 @@ The following edges are considered part of the public transport network:
 - b) edges within a configurable radius around a station
 - c) edges that are connected to edges of category a) or b)
 
+Use **--split-crossings** to assign crossing lines that serve platforms with the same station name to separate station districts.
+
 If there are multiple stops with different names (stations) on the same edge, the following behaviors are possible:
 
 - **default**: the edge belongs to multiple stations (`<taz>`)
