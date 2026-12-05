@@ -166,14 +166,14 @@ FXDEFMAP(GUIApplicationWindow) GUIApplicationWindowMap[] = {
     FXMAPFUNC(SEL_UPDATE,   MID_HOTKEY_CTRL_P_OPENSHAPES,                               GUIApplicationWindow::onUpdNeedsNetwork),
     FXMAPFUNC(SEL_UPDATE,   MID_HOTKEY_CTRL_U_OPENEDGEDATA,                             GUIApplicationWindow::onUpdNeedsNetwork),
     FXMAPFUNC(SEL_UPDATE,   MID_HOTKEY_CTRL_R_RELOAD,                                   GUIApplicationWindow::onUpdReload),
-    FXMAPFUNC(SEL_UPDATE,   MID_HOTKEY_CTRL_QUICK_RELOAD,                               GUIApplicationWindow::onUpdQuickReload),
-    FXMAPFUNC(SEL_UPDATE,   MID_RECENTFILE,                                             GUIApplicationWindow::onUpdOpenRecent),
+    FXMAPFUNC(SEL_UPDATE,   MID_HOTKEY_CTRL_QUICK_RELOAD,                               GUIApplicationWindow::onUpdReloadSimulation),
+    FXMAPFUNC(SEL_UPDATE,   MID_RECENTFILE,                                             GUIApplicationWindow::onUpdOpen),
     FXMAPFUNC(SEL_UPDATE,   MID_NEW_MICROVIEW,                                          GUIApplicationWindow::onUpdAddView),
     FXMAPFUNC(SEL_UPDATE,   MID_HOTKEY_CTRL_A_STARTSIMULATION_OPENADDITIONALELEMENTS,   GUIApplicationWindow::onUpdStart),
     FXMAPFUNC(SEL_UPDATE,   MID_HOTKEY_CTRL_S_STOPSIMULATION_SAVENETWORK,               GUIApplicationWindow::onUpdStop),
     FXMAPFUNC(SEL_UPDATE,   MID_HOTKEY_CTRL_D_SINGLESIMULATIONSTEP_OPENDEMANDELEMENTS,  GUIApplicationWindow::onUpdStep),
     FXMAPFUNC(SEL_UPDATE,   MID_SIMSAVE,                                                GUIApplicationWindow::onUpdNeedsNetwork),
-    FXMAPFUNC(SEL_UPDATE,   MID_SIMLOAD,                                                GUIApplicationWindow::onUpdNeedsNetwork),
+    FXMAPFUNC(SEL_UPDATE,   MID_SIMLOAD,                                                GUIApplicationWindow::onUpdReloadSimulation),
     FXMAPFUNC(SEL_UPDATE,   MID_HOTKEY_CTRL_E_EDITSELECTION_LOADNETEDITCONFIG,          GUIApplicationWindow::onUpdNeedsNetwork),
     FXMAPFUNC(SEL_UPDATE,   MID_HOTKEY_CTRL_B_EDITBREAKPOINT_OPENDATAELEMENTS,          GUIApplicationWindow::onUpdNeedsNetwork),
     FXMAPFUNC(SEL_UPDATE,   MID_HOTKEY_B_BREAKPOINT,                                    GUIApplicationWindow::onUpdNeedsNetwork),
@@ -911,7 +911,9 @@ GUIApplicationWindow::buildRecentNetworks(FXMenuPane* fileMenu, FXMenuPane* file
     // set target
     myRecentNetworks.setTarget(this);
     myRecentNetworks.setSelector(MID_RECENTFILE);
-    new FXMenuCascade(fileMenu, TL("Recent Networks"), nullptr, fileMenuRecentNetworks);
+    auto* recent = new FXMenuCascade(fileMenu, TL("Recent Networks"), nullptr, fileMenuRecentNetworks);
+    recent->setTarget(this);
+    recent->setSelector(MID_RECENTFILE);
 }
 
 
@@ -934,7 +936,9 @@ GUIApplicationWindow::buildRecentConfigs(FXMenuPane* fileMenu, FXMenuPane* fileM
     // set target
     myRecentConfigs.setTarget(this);
     myRecentConfigs.setSelector(MID_RECENTFILE);
-    new FXMenuCascade(fileMenu, TL("Recent Configs"), nullptr, fileMenuRecentConfigs);
+    auto* recent = new FXMenuCascade(fileMenu, TL("Recent Configs"), nullptr, fileMenuRecentConfigs);
+    recent->setTarget(this);
+    recent->setSelector(MID_RECENTFILE);
 }
 
 
@@ -1133,6 +1137,9 @@ GUIApplicationWindow::onCmdNewWindow(FXObject*, FXSelector, void*) {
 
 long
 GUIApplicationWindow::onCmdOpenConfiguration(FXObject*, FXSelector, void*) {
+    if (!canLoadFromGUI()) {
+        return 1;
+    }
     // get the new file name
     FXFileDialog opendialog(this, TL("Open Simulation Configuration"));
     opendialog.setIcon(GUIIconSubSys::getIcon(GUIIcon::OPEN_SUMOCONFIG));
@@ -1153,6 +1160,9 @@ GUIApplicationWindow::onCmdOpenConfiguration(FXObject*, FXSelector, void*) {
 
 long
 GUIApplicationWindow::onCmdOpenNetwork(FXObject*, FXSelector, void*) {
+    if (!canLoadFromGUI()) {
+        return 1;
+    }
     // get the new file name
     FXFileDialog opendialog(this, TL("Open Network"));
     opendialog.setIcon(GUIIconSubSys::getIcon(GUIIcon::OPEN_NET));
@@ -1253,7 +1263,7 @@ GUIApplicationWindow::onCmdReload(FXObject* sender, FXSelector sel, void*) {
 
 long
 GUIApplicationWindow::onCmdQuickReload(FXObject*, FXSelector, void*) {
-    if (!myAmLoading && myRunThread->networkAvailable()) {
+    if (canLoadFromGUI() && myRunThread->networkAvailable()) {
         setStatusBarText(TL("Quick-Reloading."));
         MSNet::getInstance()->quickReload();
     }
@@ -1263,12 +1273,11 @@ GUIApplicationWindow::onCmdQuickReload(FXObject*, FXSelector, void*) {
 
 long
 GUIApplicationWindow::onCmdOpenRecent(FXObject* /* sender */, FXSelector, void* ptr) {
-    if (myAmLoading) {
+    if (canLoadFromGUI()) {
+        loadConfigOrNet(static_cast<const char*>(ptr));
+    } else if (myAmLoading) {
         myStatusbar->getStatusLine()->setText(TL("Already loading!"));
-        return 1;
     }
-    std::string file((const char*)ptr);
-    loadConfigOrNet(file);
     return 1;
 }
 
@@ -1306,10 +1315,16 @@ GUIApplicationWindow::onCmdClose(FXObject*, FXSelector, void*) {
 }
 
 
+bool
+GUIApplicationWindow::canLoadFromGUI() const {
+    return !myAmLoading && TraCIServer::getInstance() == nullptr;
+}
+
+
 long
 GUIApplicationWindow::onUpdOpen(FXObject* sender, FXSelector, void* ptr) {
     sender->handle(this,
-                   myAmLoading ? FXSEL(SEL_COMMAND, ID_DISABLE) : FXSEL(SEL_COMMAND, ID_ENABLE),
+                   canLoadFromGUI() ? FXSEL(SEL_COMMAND, ID_ENABLE) : FXSEL(SEL_COMMAND, ID_DISABLE),
                    ptr);
     return 1;
 }
@@ -1318,27 +1333,18 @@ GUIApplicationWindow::onUpdOpen(FXObject* sender, FXSelector, void* ptr) {
 long
 GUIApplicationWindow::onUpdReload(FXObject* sender, FXSelector, void* ptr) {
     sender->handle(this,
-                   myAmLoading || myLoadThread->getFileName() == "" || TraCIServer::getInstance() != nullptr
-                   ? FXSEL(SEL_COMMAND, ID_DISABLE) : FXSEL(SEL_COMMAND, ID_ENABLE),
+                   canLoadFromGUI() && myLoadThread->getFileName() != ""
+                   ? FXSEL(SEL_COMMAND, ID_ENABLE) : FXSEL(SEL_COMMAND, ID_DISABLE),
                    ptr);
     return 1;
 }
 
 
 long
-GUIApplicationWindow::onUpdQuickReload(FXObject* sender, FXSelector, void* ptr) {
+GUIApplicationWindow::onUpdReloadSimulation(FXObject* sender, FXSelector, void* ptr) {
     sender->handle(this,
-                   myAmLoading || !myRunThread->networkAvailable() || TraCIServer::getInstance() != nullptr
-                   ? FXSEL(SEL_COMMAND, ID_DISABLE) : FXSEL(SEL_COMMAND, ID_ENABLE),
-                   ptr);
-    return 1;
-}
-
-
-long
-GUIApplicationWindow::onUpdOpenRecent(FXObject* sender, FXSelector, void* ptr) {
-    sender->handle(this,
-                   myAmLoading ? FXSEL(SEL_COMMAND, ID_DISABLE) : FXSEL(SEL_COMMAND, ID_ENABLE),
+                   canLoadFromGUI() && myRunThread->networkAvailable()
+                   ? FXSEL(SEL_COMMAND, ID_ENABLE) : FXSEL(SEL_COMMAND, ID_DISABLE),
                    ptr);
     return 1;
 }
@@ -1419,6 +1425,9 @@ GUIApplicationWindow::onCmdSaveState(FXObject*, FXSelector, void*) {
 
 long
 GUIApplicationWindow::onCmdLoadState(FXObject*, FXSelector, void*) {
+    if (!canLoadFromGUI() || !myRunThread->networkAvailable()) {
+        return 1;
+    }
     // get the new file name
     FXFileDialog opendialog(this, TL("Load Simulation State"));
     opendialog.setIcon(GUIIconSubSys::getIcon(GUIIcon::OPEN));
