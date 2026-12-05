@@ -153,7 +153,6 @@ MSVehicleControl::isPendingRemoval(SUMOVehicle* veh) {
 
 void
 MSVehicleControl::removePending() {
-    OutputDevice* const tripinfoOut = OptionsCont::getOptions().isSet("tripinfo-output") ? &OptionsCont::getDeviceByOption("tripinfo-output") : nullptr;
 #ifdef HAVE_FOX
     std::vector<SUMOVehicle*>& vehs = myPendingRemovals.getContainer();
 #else
@@ -165,11 +164,12 @@ MSVehicleControl::removePending() {
         myRunningVehNo--;
         MSNet::getInstance()->informVehicleStateListener(veh, MSNet::VehicleState::ARRIVED);
         // vehicle is equipped with tripinfo device (not all vehicles are)
-        const bool hasTripinfo = veh->getDevice(typeid(MSDevice_Tripinfo)) != nullptr;
+        OutputDevice* const tripinfoOut = veh->getDevice(typeid(MSDevice_Tripinfo)) != nullptr
+                                          ? MSDevice_Tripinfo::getOutputDevice(*veh) : nullptr;
         for (MSVehicleDevice* const dev : veh->getDevices()) {
-            dev->generateOutput(hasTripinfo ? tripinfoOut : nullptr);
+            dev->generateOutput(tripinfoOut);
         }
-        if (tripinfoOut != nullptr && hasTripinfo) {
+        if (tripinfoOut != nullptr) {
             // close tag after tripinfo (possibly including emissions from another device) have been written
             tripinfoOut->closeTag();
         }
@@ -180,10 +180,7 @@ MSVehicleControl::removePending() {
         }
     }
     vehs.clear();
-    if (tripinfoOut != nullptr) {
-        // there seem to be people who think reading an unfinished xml is a good idea ;-)
-        tripinfoOut->flush();
-    }
+    MSDevice_Tripinfo::flushOutput();
 #ifdef HAVE_FOX
     myPendingRemovals.unlock();
 #endif

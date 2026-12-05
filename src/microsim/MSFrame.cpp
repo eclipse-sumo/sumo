@@ -31,6 +31,7 @@
 #include <ctime>
 #include <utils/options/OptionsCont.h>
 #include <utils/options/Option.h>
+#include <utils/common/FileHelpers.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/ToString.h>
@@ -240,6 +241,9 @@ MSFrame::fillOptions() {
     oc.doRegister("tripinfo-output", new Option_FileName());
     oc.addSynonyme("tripinfo-output", "tripinfo");
     oc.addDescription("tripinfo-output", "Output", TL("Save single vehicle trip info into FILE"));
+
+    oc.doRegister("tripinfo-output.split-by-type", new Option_Bool(false));
+    oc.addDescription("tripinfo-output.split-by-type", "Output", TL("Write trip information to a separate file for each type"));
 
     oc.doRegister("tripinfo-output.write-unfinished", new Option_Bool(false));
     oc.addDescription("tripinfo-output.write-unfinished", "Output", TL("Write tripinfo output for vehicles which have not arrived at simulation end"));
@@ -908,7 +912,9 @@ MSFrame::buildStreams() {
     }
     OptionsCont::createDeviceByOption("summary-output", "summary", "summary_file.xsd");
     OptionsCont::createDeviceByOption("person-summary-output", "personSummary", "person_summary_file.xsd");
-    OptionsCont::createDeviceByOption("tripinfo-output", "tripinfos", "tripinfo_file.xsd");
+    if (!OptionsCont::getOptions().getBool("tripinfo-output.split-by-type")) {
+        OptionsCont::createDeviceByOption("tripinfo-output", "tripinfos", "tripinfo_file.xsd");
+    }
 
     //extended
     OptionsCont::createDeviceByOption("fcd-output", "fcd-export", "fcd_file.xsd");
@@ -1074,6 +1080,13 @@ MSFrame::checkOptions() {
     }
     if (oc.isDefault("tracker-interval") && !oc.isDefault("step-length")) {
         oc.setDefault("tracker-interval", oc.getString("step-length"));
+    }
+    if (oc.getBool("tripinfo-output.split-by-type")) {
+        const std::string file = oc.isSet("tripinfo-output") ? oc.getString("tripinfo-output") : "";
+        if (file.empty() || file == "stdout" || file == "stderr" || file == "/dev/null" || FileHelpers::isSocket(file)) {
+            WRITE_ERROR(TL("The option tripinfo-output.split-by-type requires a tripinfo-output filename."));
+            ok = false;
+        }
     }
     if (oc.getBool("tripinfo-output.write-undeparted")) {
         if (!oc.isDefault("tripinfo-output.write-unfinished") && !oc.getBool("tripinfo-output.write-unfinished")) {
