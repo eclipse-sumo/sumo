@@ -873,6 +873,9 @@
         <!-- Add turn-around connections at all loaded stops. -->
         <railway.topology.repair.stop-turn value="false" type="BOOL"/>
 
+        <!-- Add turn-around connections at every bidirectional rail edge -->
+        <railway.topology.all-turnarounds value="false" type="BOOL"/>
+
         <!-- Penalty factor for adding new bidi edges to connect public transport stops -->
         <railway.topology.repair.bidi-penalty value="1.2" type="FLOAT"/>
 
