@@ -70,6 +70,7 @@ NLJunctionControlBuilder::NLJunctionControlBuilder(MSNet& net, NLDetectorBuilder
     myNet(net),
     myDetectorBuilder(db),
     myOffset(0),
+    myHasOffset(false),
     myJunctions(new MSJunctionControl()),
     myNetIsLoaded(false) {
     myLogicControl = new MSTLLogicControl();
@@ -205,6 +206,14 @@ NLJunctionControlBuilder::getTLLogic(const std::string& id) const {
 
 void
 NLJunctionControlBuilder::closeTrafficLightLogic(const std::string& basePath) {
+    MSTLLogicControl& control = getTLLogicControlToUse();
+    MSTrafficLightLogic* existing = control.get(myActiveKey, myActiveProgram);
+    if (myNetIsLoaded && existing != nullptr && !myHasOffset && myActivePhases.empty() && myAdditionalParameter.empty()) {
+        if (!control.isActive(existing)) {
+            control.switchTo(myActiveKey, myActiveProgram);
+        }
+        return;
+    }
     if (myActiveProgram == "off") {
         if (myAbsDuration > 0) {
             throw InvalidArgument("The off program for TLS '" + myActiveKey + "' has phases.");
@@ -218,7 +227,6 @@ NLJunctionControlBuilder::closeTrafficLightLogic(const std::string& basePath) {
     SUMOTime firstEventOffset = 0;
     int step = 0;
     MSSimpleTrafficLightLogic::Phases::const_iterator i = myActivePhases.begin();
-    MSTrafficLightLogic* existing = getTLLogicControlToUse().get(myActiveKey, myActiveProgram);
     if (existing != nullptr && (existing->getLogicType() == TrafficLightType::RAIL_SIGNAL || existing->getLogicType() == TrafficLightType::RAIL_CROSSING)) {
         existing->updateParameters(myAdditionalParameter);
         return;
@@ -413,7 +421,7 @@ NLJunctionControlBuilder::addLogicItem(int request,
 
 void
 NLJunctionControlBuilder::initTrafficLightLogic(const std::string& id, const std::string& programID,
-        TrafficLightType type, SUMOTime offset) {
+        TrafficLightType type, SUMOTime offset, bool hasOffset) {
     myActiveKey = id;
     myActiveProgram = programID;
     myActivePhases.clear();
@@ -424,6 +432,7 @@ NLJunctionControlBuilder::initTrafficLightLogic(const std::string& id, const std
     myRequestSize = NO_REQUEST_SIZE;
     myLogicType = type;
     myOffset = offset;
+    myHasOffset = hasOffset;
     myAdditionalParameter.clear();
 }
 
