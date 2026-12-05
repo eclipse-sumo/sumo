@@ -89,6 +89,11 @@ MultiEntryExit::getLastStepVehicleIDs(const std::string& detID) {
     return Dom::getStringVector(libsumo::LAST_STEP_VEHICLE_ID_LIST, detID);
 }
 
+std::vector<std::string>
+MultiEntryExit::getLastStepPassedVehicleIDs(const std::string& detID) {
+    return Dom::getStringVector(libsumo::LAST_STEP_PASSED_VEHICLE_ID_LIST, detID);
+}
+
 
 int
 MultiEntryExit::getLastStepHaltingNumber(const std::string& detID) {

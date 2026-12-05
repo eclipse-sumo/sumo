@@ -471,6 +471,7 @@ MSE3Collector::leave(const SUMOTrafficObject& veh, const double leaveTimestep, c
         }
         myEnteredContainer.erase(&veh);
         myLeftContainer.push_back(values);
+        myPendingPassedVehicleIDs.push_back(veh.getID());
     }
 }
 
@@ -648,6 +649,9 @@ MSE3Collector::detectorUpdate(const SUMOTime step) {
     } else {
         myCurrentMeanSpeed /= (double)myEnteredContainer.size();
     }
+    myLastStepPassedVehicleIDs.swap(myPendingPassedVehicleIDs);
+    myPendingPassedVehicleIDs.clear();
+    std::sort(myLastStepPassedVehicleIDs.begin(), myLastStepPassedVehicleIDs.end());
 }
 
 
@@ -695,6 +699,8 @@ void
 MSE3Collector::clearState(SUMOTime /* step */) {
     myEnteredContainer.clear();
     myLeftContainer.clear();
+    myPendingPassedVehicleIDs.clear();
+    myLastStepPassedVehicleIDs.clear();
 }
 
 /****************************************************************************/
