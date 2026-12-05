@@ -384,6 +384,9 @@ void
 MSSimpleTrafficLightLogic::saveState(OutputDevice& out) const {
     out.openTag(SUMO_TAG_TLLOGIC);
     saveStateAttrs(out);
+    if (getProgramID() == MSTLLogicControl::ONLINE_PROGRAM && getLogicType() == TrafficLightType::STATIC && getPhaseNumber() == 1) {
+        out.writeAttr(SUMO_ATTR_SIGNALS, getCurrentPhaseDef().getState());
+    }
     out.closeTag();
 }
 
