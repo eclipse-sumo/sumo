@@ -233,3 +233,7 @@ pt_looped_need_transfer2
 # Copy of basic
 max-traveltime
 errors
+
+# connection between successive person plan stages
+connected_stages
+disconnected_stages
