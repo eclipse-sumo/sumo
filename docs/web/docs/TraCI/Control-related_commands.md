@@ -98,7 +98,7 @@ shut down sumo.
 | :-----------: |:-----------: | :-----------: |
 | stringList     | Let sumo load a simulation using the given command line like options | [load](https://sumo.dlr.de/pydoc/traci.html#load) |
 
-Tells TraCI to reload the simulation with the given options.
+Tells TraCI to reload the simulation with the given options. An empty list reloads the active simulation using its current launch options. For example, `traci.load([])` restarts a scenario at its configured begin time.
 
 !!! caution
     Loading does not work when using multiple clients, currently.
