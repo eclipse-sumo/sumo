@@ -279,7 +279,7 @@ SystemFrame::insertRandOptions(OptionsCont& oc) {
 
     oc.doRegister("random", new Option_Bool(false));
     oc.addSynonyme("random", "abs-rand", true);
-    oc.addDescription("random", "Random Number", TL("Initialises the random number generator with the current system time"));
+    oc.addDescription("random", "Random Number", TL("Choose a random seed at startup"));
 
     oc.doRegister("seed", new Option_Integer(23423));
     oc.addSynonyme("seed", "srand", true);
@@ -290,7 +290,13 @@ SystemFrame::insertRandOptions(OptionsCont& oc) {
 void
 SystemFrame::initRandGlobal(SumoRNG* which) {
     OptionsCont& oc = OptionsCont::getOptions();
-    RandHelper::initRand(which, oc.getBool("random"), oc.getInt("seed"));
+    const bool random = oc.getBool("random");
+    if (random && which != nullptr) {
+        // Named simulation streams share the run seed chosen by the default generator.
+        RandHelper::initRand(which, false, RandHelper::getSeed());
+    } else {
+        RandHelper::initRand(which, random, oc.getInt("seed"));
+    }
 }
 
 

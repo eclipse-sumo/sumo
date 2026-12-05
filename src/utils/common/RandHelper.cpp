@@ -20,7 +20,7 @@
 /****************************************************************************/
 #include <config.h>
 
-#include <ctime>
+#include <random>
 #include "StdDefs.h"
 #include "RandHelper.h"
 
@@ -59,7 +59,9 @@ RandHelper::initRand(SumoRNG* which, const bool random, const int seed) {
         which = &myRandomNumberGenerator;
     }
     if (random) {
-        which->setSeed((unsigned long)time(nullptr));
+        std::random_device source;
+        std::uniform_int_distribution<int> seeds;
+        which->setSeed(seeds(source));
     } else {
         which->setSeed(seed);
     }

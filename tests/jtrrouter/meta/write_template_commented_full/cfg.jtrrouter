@@ -291,7 +291,7 @@
     </report>
 
     <random_number>
-        <!-- Initialises the random number generator with the current system time -->
+        <!-- Choose a random seed at startup -->
         <random value="false" synonymes="abs-rand" deprecated="abs-rand" type="BOOL"/>
 
         <!-- Initialises the random number generator with the given value -->

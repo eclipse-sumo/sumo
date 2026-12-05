@@ -115,7 +115,7 @@
     </report>
 
     <random_number>
-        <random value="false" synonymes="abs-rand" deprecated="abs-rand" type="BOOL" help="Initialises the random number generator with the current system time"/>
+        <random value="false" synonymes="abs-rand" deprecated="abs-rand" type="BOOL" help="Choose a random seed at startup"/>
         <seed value="23423" synonymes="srand" deprecated="srand" type="INT" help="Initialises the random number generator with the given value"/>
     </random_number>
 
