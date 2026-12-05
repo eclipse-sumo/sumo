@@ -30,5 +30,8 @@ actuated
 # tests interaction with actuated traffic light that uses custom switching conditions
 actuated_conditions
 
+# test detector placement near a turn-lane split
+detector_turn_lane
+
 # Overwrite signal program with TraCI-generated phases twice
 setLogic_repeated
