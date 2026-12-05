@@ -1111,6 +1111,8 @@ of the default vehicle type needs to occur before any reference to the
 type was made, so basically before any vehicle or vehicle type was
 defined. So it should always be at the top of the very first route file.
 
+Use `DEFAULT_<CLASS>` to select the [vehicle class defaults](Vehicle_Type_Parameter_Defaults.md) without declaring a `vType`. Use the uppercase class name, for example `<trip id="bus0" type="DEFAULT_BUS" from="a" to="b" depart="0"/>`. SUMO creates the type on first use. A vehicle type or distribution declared with that ID before its first use takes precedence. Netedit includes the resolved type definition when it saves the demand file.
+
 # Route and vehicle type distributions
 
 Instead of defining routes and vTypes explicitly for a vehicle

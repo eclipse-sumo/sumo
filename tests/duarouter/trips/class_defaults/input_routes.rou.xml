@@ -1,0 +1,10 @@
+<routes>
+    <vType id="DEFAULT_TRUCK" vClass="delivery" length="6.5"/>
+    <vType id="longBus" refId="DEFAULT_BUS" length="14"/>
+    <vTypeDistribution id="DEFAULT_COACH" vTypes="DEFAULT_BUS"/>
+    <trip id="bus" type="DEFAULT_BUS" depart="0" from="beg" to="end"/>
+    <trip id="truck" type="DEFAULT_TRUCK" depart="15" from="beg" to="end"/>
+    <trip id="coach" type="DEFAULT_COACH" depart="30" from="beg" to="end"/>
+    <trip id="long" type="longBus" depart="45" from="beg" to="end"/>
+    <trip id="unrestricted" type="DEFAULT_IGNORING" depart="60" from="beg" to="end"/>
+</routes>
