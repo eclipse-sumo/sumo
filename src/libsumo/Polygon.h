@@ -65,6 +65,9 @@ public:
 
 #ifndef LIBTRACI
 #ifndef SWIG
+    /// @brief Validate a vehicle or POI highlight before changing the shape container.
+    static void checkHighlightParameters(int alphaMax, double duration, int type);
+
     // currently only used as a Helper function by POI and Vehicle, not part of the public API (and the clients)
     static void addHighlightPolygon(const std::string& objectID, const int type, const std::string& polygonID, const libsumo::TraCIPositionVector& shape, const libsumo::TraCIColor& color, bool fill, const std::string& polygonType, int layer, double lineWidth);
 
