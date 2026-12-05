@@ -265,6 +265,10 @@ The following additional functions are available via right-click:
 - Switch programs (traffic lights)
 - [Visualize Signal Plans](Simulation/Traffic_Lights.md#signal_plan_visualization) (traffic lights)
 
+## Online map shortcuts
+
+For a network with geographic coordinates, the context menu can open the selected location in an online map. Configure the service names and URL templates in SUMO GUI's **Application Settings**. Use `%lat` and `%lon` for the selected coordinates. Netedit reads the saved services at startup. A Netedit-specific `onlineMaps` entry in the `gui` registry section takes precedence. Each line contains a service name and URL separated by a tab.
+
 ## Plotting object properties
 
 All objects support the *Show Parameter* item in their context menu.
