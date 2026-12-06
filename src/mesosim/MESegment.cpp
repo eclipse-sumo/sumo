@@ -389,8 +389,27 @@ MESegment::prepareDetectorForWriting(MSMoveReminder& data, int queueIndex) {
 }
 
 
+std::vector<bool>
+MESegment::getIncomingQueues(const MEVehicle& veh) const {
+    std::vector<bool> reachable(myQueues.size());
+    const SUMOVehicleClass vClass = veh.getVClass();
+    const MSLane* oldLane = veh.getSegment()->getEdge().getLanes()[veh.getQueIndex()];
+    for (const MSLink* link : oldLane->getLinkCont()) {
+        if (&link->getLane()->getEdge() == &myEdge && (link->getPermissions() & vClass) == vClass) {
+            reachable[link->getLane()->getIndex()] = true;
+        }
+    }
+    if (myNextSegment == nullptr) {
+        // A single segment represents the complete edge, including lane changes.
+        MEVehicle::expandLaneQueueReach(myEdge, vClass, reachable, false);
+    }
+    return reachable;
+}
+
+
 SUMOTime
-MESegment::hasSpaceFor(const MEVehicle* const veh, const SUMOTime entryTime, int& qIdx, const bool init) const {
+MESegment::hasSpaceFor(const MEVehicle* const veh, const SUMOTime entryTime, int& qIdx, const bool init,
+                      const bool teleporting, const MSLane* entryLane) const {
     SUMOTime earliestEntry = SUMOTime_MAX;
     qIdx = 0;
     if (myNumVehicles == 0 && myQueues.size() == 1 && (init || !hasTravelingGaps(0, entryTime))) {
@@ -403,9 +422,36 @@ MESegment::hasSpaceFor(const MEVehicle* const veh, const SUMOTime entryTime, int
     }
     const SUMOVehicleClass svc = veh->getVClass();
     int minSize = std::numeric_limits<int>::max();
+    const auto* plan = myQueues.size() > 1 && !teleporting ? veh->getLaneQueuePlan(myEdge, myNextSegment == nullptr) : nullptr;
+    int firstQueue = 0;
+    int lastQueue = (int)myQueues.size() - 1;
+    std::vector<bool> incoming;
+    const MESegment* previous = veh->getSegment();
+    bool mayChangeLane = false;
+    if (entryLane != nullptr) {
+        assert(&entryLane->getEdge() == &myEdge);
+        firstQueue = lastQueue = entryLane->getIndex();
+        mayChangeLane = myEdge.isNormal() && myNextSegment == nullptr;
+    } else if (plan != nullptr && !init && !isInvalid(previous) && veh->getQueIndex() >= 0) {
+        if (&previous->getEdge() == &myEdge) {
+            firstQueue = lastQueue = veh->getQueIndex();
+            mayChangeLane = true;
+        } else {
+            incoming = getIncomingQueues(*veh);
+        }
+    }
+    if (mayChangeLane) {
+        const auto& lanes = myEdge.getLanes();
+        while (firstQueue > 0 && lanes[firstQueue]->allowsChangingRight(svc) && myQueues[firstQueue - 1].allows(svc)) {
+            --firstQueue;
+        }
+        while (lastQueue + 1 < (int)myQueues.size() && lanes[lastQueue]->allowsChangingLeft(svc) && myQueues[lastQueue + 1].allows(svc)) {
+            ++lastQueue;
+        }
+    }
     // the queues leading to the next edges of the vehicle's route
     int usable = -1;
-    if (!myFollowerMap.empty()) {
+    if (!myFollowerMap.empty() && (entryLane == nullptr || !myEdge.isInternal())) {
         // the lane chain to a later route edge may run through lanes the vehicle may not use
         int permitted = -1;
         if (myLookahead > 1) {
@@ -428,11 +474,24 @@ MESegment::hasSpaceFor(const MEVehicle* const veh, const SUMOTime entryTime, int
             }
         }
     }
-    for (int i = 0; i < (int)myQueues.size(); i++) {
+    if (plan != nullptr && usable != -1) {
+        // Keep the configured lookahead preference when there is a feasible lane
+        // among the queues it selects.
+        bool compatible = false;
+        for (int i = firstQueue; i <= lastQueue && !compatible; ++i) {
+            compatible = (usable & (1 << i)) != 0 && (*plan)[i] && (incoming.empty() || incoming[i]) && myQueues[i].allows(svc);
+        }
+        if (!compatible) {
+            usable = -1;
+        }
+    }
+    for (int i = firstQueue; i <= lastQueue; ++i) {
         const Queue& q = myQueues[i];
         const double newOccupancy = q.size() == 0 ? 0. : q.getOccupancy() + veh->getVehicleType().getLengthWithGap();
         if (newOccupancy <= myQueueCapacity) { // we must ensure that occupancy remains below capacity
-            if ((usable & (1 << i)) != 0) {
+            const bool followsRoute = (usable == -1 || (usable & (1 << i)) != 0)
+                                      && (plan == nullptr || ((*plan)[i] && (incoming.empty() || incoming[i])));
+            if (followsRoute) {
                 if (q.allows(svc) && q.size() < minSize) {
                     if (init) {
                         // regular insertions and initial insertions must respect different constraints:
@@ -624,11 +683,30 @@ MESegment::getNextInsertionTime(SUMOTime earliestEntry) const {
 
 
 MSLink*
-MESegment::getLink(const MEVehicle* veh, bool penalty) const {
+MESegment::getLinkToLanePlan(const MEVehicle& veh, int queueIndex, const MSEdge& next, const std::vector<bool>& lanePlan) const {
+    for (MSLink* link : myEdge.getLanes()[queueIndex]->getLinkCont()) {
+        const MSLane* target = link->getLane();
+        if (&target->getEdge() == &next && lanePlan[target->getIndex()]
+                && veh.allowsLaneQueueLink(*link)) {
+            return link;
+        }
+    }
+    return nullptr;
+}
+
+
+MSLink*
+MESegment::getLink(const MEVehicle* veh, bool penalty, int queueIndex) const {
     if (myJunctionControl || penalty) {
         const MSEdge* const nextEdge = veh->succEdge(1);
         if (nextEdge == nullptr || veh->getQueIndex() == PARKING_QUEUE) {
             return nullptr;
+        }
+        if (MSGlobals::gUsingInternalLanes) {
+            const auto* lanePlan = veh->getLaneQueuePlan(*nextEdge, false);
+            if (lanePlan != nullptr) {
+                return getLinkToLanePlan(*veh, queueIndex < 0 ? veh->getQueIndex() : queueIndex, *nextEdge, *lanePlan);
+            }
         }
         // try to find any link leading to our next edge, start with the lane pointed to by the que index
         const MSLane* const bestLane = myEdge.getLanes()[veh->getQueIndex()];
@@ -845,7 +923,7 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
     std::vector<MEVehicle*>& cars = q.getModifiableVehicles();
     MEVehicle* newLeader = nullptr; // first vehicle in the current queue
     const SUMOTime stopTime = veh->checkStop(time);
-    SUMOTime tleave = MAX2(stopTime + TIME2STEPS(myLength / uspeed) + getLinkPenalty(veh), q.getBlockTime());
+    SUMOTime tleave = MAX2(stopTime + TIME2STEPS(myLength / uspeed) + getLinkPenalty(veh, qIdx), q.getBlockTime());
     if (veh->isStopped()) {
         myEdge.addWaiting(veh);
     }
@@ -1085,8 +1163,8 @@ MESegment::getFlow() const {
 
 
 SUMOTime
-MESegment::getLinkPenalty(const MEVehicle* veh) const {
-    const MSLink* link = getLink(veh, myTLSPenalty || myCheckMinorPenalty);
+MESegment::getLinkPenalty(const MEVehicle* veh, int queueIndex) const {
+    const MSLink* link = getLink(veh, myTLSPenalty || myCheckMinorPenalty, queueIndex);
     if (link != nullptr) {
         SUMOTime result = 0;
         if (link->isTLSControlled() && myTLSPenalty) {

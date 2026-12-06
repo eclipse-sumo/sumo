@@ -1,0 +1,7 @@
+<nodes>
+    <node id="start" x="0" y="0"/>
+    <node id="merge" x="250" y="0"/>
+    <node id="split" x="550" y="0"/>
+    <node id="continue" x="720" y="25"/>
+    <node id="exit" x="680" y="-70"/>
+</nodes>

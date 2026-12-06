@@ -967,10 +967,13 @@ public:
         return (myChangeLeft & vclass) == vclass;
     }
 
-    /** @brief Returns whether the given vehicle class may change left from this lane */
+    /** @brief Returns whether the given vehicle class may change right from this lane */
     inline bool allowsChangingRight(SUMOVehicleClass vclass) const {
         return (myChangeRight & vclass) == vclass;
     }
+
+    /// @brief Vehicle classes that cannot change to at least one neighboring lane.
+    SVCPermissions getRestrictedLaneChangeClasses() const;
 
     void addIncomingLane(MSLane* lane, MSLink* viaLink);
 

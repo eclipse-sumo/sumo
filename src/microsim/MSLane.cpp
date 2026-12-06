@@ -4656,13 +4656,29 @@ MSLane::hadPermissionChanges() const {
 
 void
 MSLane::setChangeLeft(SVCPermissions permissions) {
+    const bool changed = myChangeLeft != permissions;
     myChangeLeft = permissions;
+    if (changed && MSGlobals::gUseMesoSim) {
+        MSGlobals::gMesoNet->updateLaneChangePermissions(*this);
+    }
 }
 
 
 void
 MSLane::setChangeRight(SVCPermissions permissions) {
+    const bool changed = myChangeRight != permissions;
     myChangeRight = permissions;
+    if (changed && MSGlobals::gUseMesoSim) {
+        MSGlobals::gMesoNet->updateLaneChangePermissions(*this);
+    }
+}
+
+
+SVCPermissions
+MSLane::getRestrictedLaneChangeClasses() const {
+    const SVCPermissions left = myIndex + 1 < (int)getEdge().getLanes().size() ? myChangeLeft : SVCAll;
+    const SVCPermissions right = myIndex > 0 ? myChangeRight : SVCAll;
+    return SVCAll & ~(left & right);
 }
 
 
