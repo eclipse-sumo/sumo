@@ -12,6 +12,7 @@ fmi/vehicle_getIDCount
 fmi/model_validation
 sumo-gui/stateReplay
 sumo-gui/fcdReplay
+sumo-gui/measure_distance
 appdata=dfrouter
 appdata=duarouter
 appdata=jtrrouter
