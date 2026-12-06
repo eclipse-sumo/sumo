@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-06T11:52:50.239513+00:00 by Eclipse SUMO netconvert v1_29_0+0066-d12a6eb93b49
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <edges.join-tram-dist value="0.3"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="20.00,1.60" convBoundary="0.00,0.00,120.00,101.60" origBoundary="-20.00,-1.60,100.00,100.00" projParameter="!"/>
+
+    <edge id=":A_0" function="internal">
+        <lane id=":A_0_0" index="0" allow="tram" speed="13.89" length="3.69" shape="18.50,0.00 21.50,0.00"/>
+        <lane id=":A_0_1" index="1" allow="tram" speed="13.89" length="3.69" shape="18.50,0.00 21.50,3.20"/>
+    </edge>
+    <edge id=":A_2" function="internal">
+        <lane id=":A_2_0" index="0" allow="tram" speed="13.89" length="3.69" shape="18.50,3.20 21.50,0.00"/>
+        <lane id=":A_2_1" index="1" allow="tram" speed="13.89" length="3.69" shape="18.50,3.20 21.50,3.20"/>
+    </edge>
+
+    <edge id="road" from="A" to="B" priority="-1" spreadType="center">
+        <lane id="road_0" index="0" allow="passenger bus tram" speed="13.89" length="98.50" shape="21.50,0.00 120.00,0.00"/>
+        <lane id="road_1" index="1" allow="passenger bus tram" speed="13.89" length="98.50" shape="21.50,3.20 120.00,3.20" changeRight="passenger tram"/>
+    </edge>
+    <edge id="roadSingle" from="C" to="D" priority="-1" spreadType="center">
+        <lane id="roadSingle_0" index="0" allow="passenger bus tram" speed="13.89" length="100.00" shape="20.00,100.00 120.00,100.00"/>
+        <lane id="roadSingle_1" index="1" allow="passenger bus" speed="13.89" length="100.00" shape="20.00,103.20 120.00,103.20"/>
+    </edge>
+    <edge id="track0#0" from="T0A" to="A" priority="-1" spreadType="center" shape="0.00,0.00 20.00,0.00">
+        <lane id="track0#0_0" index="0" allow="tram" speed="13.89" length="18.50" shape="0.00,0.00 18.50,0.00"/>
+    </edge>
+    <edge id="track1#0" from="T1A" to="A" priority="-1" spreadType="center" shape="0.00,3.20 20.00,3.20">
+        <lane id="track1#0_0" index="0" allow="tram" speed="13.89" length="18.50" shape="0.00,3.20 18.50,3.20"/>
+    </edge>
+
+    <junction id="A" type="zipper" x="20.00" y="1.60" incLanes="track0#0_0 track1#0_0" intLanes=":A_0_0 :A_0_1 :A_2_0 :A_2_1" shape="21.50,4.80 21.50,-1.60 18.50,-1.60 18.50,4.80">
+        <request index="0" response="1100" foes="1100" cont="0"/>
+        <request index="1" response="1000" foes="1000" cont="0"/>
+        <request index="2" response="0011" foes="0011" cont="0"/>
+        <request index="3" response="0010" foes="0010" cont="0"/>
+    </junction>
+    <junction id="B" type="dead_end" x="120.00" y="1.60" incLanes="road_0 road_1" intLanes="" shape="120.00,-1.60 120.00,4.80"/>
+    <junction id="C" type="dead_end" x="20.00" y="101.60" incLanes="" intLanes="" shape="20.00,104.80 20.00,98.40"/>
+    <junction id="D" type="dead_end" x="120.00" y="101.60" incLanes="roadSingle_0 roadSingle_1" intLanes="" shape="120.00,98.40 120.00,104.80"/>
+    <junction id="T0A" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,1.60 0.00,-1.60"/>
+    <junction id="T1A" type="dead_end" x="0.00" y="3.20" incLanes="" intLanes="" shape="0.00,4.80 0.00,1.60"/>
+
+    <connection from="track0#0" to="road" fromLane="0" toLane="0" via=":A_0_0" dir="s" state="Z"/>
+    <connection from="track0#0" to="road" fromLane="0" toLane="1" via=":A_0_1" dir="s" state="Z"/>
+    <connection from="track1#0" to="road" fromLane="0" toLane="0" via=":A_2_0" dir="s" state="Z"/>
+    <connection from="track1#0" to="road" fromLane="0" toLane="1" via=":A_2_1" dir="s" state="Z"/>
+
+    <connection from=":A_0" to="road" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":A_0" to="road" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":A_2" to="road" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":A_2" to="road" fromLane="1" toLane="1" dir="s" state="M"/>
+
+</net>
