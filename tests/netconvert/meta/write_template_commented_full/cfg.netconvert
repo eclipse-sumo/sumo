@@ -183,6 +183,12 @@
         <!-- Writes public transport stops to FILE -->
         <ptstop-output value="" type="FILE"/>
 
+        <!-- Uses &apos;name&apos; or a stop parameter key as the source of exported stop IDs -->
+        <ptstop-output.id-source value="" type="STR"/>
+
+        <!-- Adds a zero-based index to each stop ID taken from the selected source -->
+        <ptstop-output.id-index value="false" type="BOOL"/>
+
         <!-- Writes public transport lines to FILE -->
         <ptline-output value="" type="FILE"/>
 
