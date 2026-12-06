@@ -733,6 +733,21 @@ class VehicleDomain(VTypeDomain):
         """
         return self._getUniversal(tc.VAR_STOP_SPEED, vehID, "tdd", 2, speed, gap)
 
+    def getMinNextSpeed(self, vehID, speed):
+        """getMinNextSpeed(string, double) -> double
+
+        Return the speed in m/s after one step of normal braking from speed (m/s).
+        With ballistic integration a negative value encodes a stop within the step.
+        """
+        return self._getUniversal(tc.VAR_MIN_NEXT_SPEED, vehID, "d", speed)
+
+    def getMaxNextSpeed(self, vehID, speed):
+        """getMaxNextSpeed(string, double) -> double
+
+        Return the maximum next-step speed in m/s for the vehicle's model and input speed (m/s).
+        """
+        return self._getUniversal(tc.VAR_MAX_NEXT_SPEED, vehID, "d", speed)
+
     def getStopDelay(self, vehID):
         """getStopDelay(string) -> double
         Returns the expected depart delay at the next stop (if that stop defines the

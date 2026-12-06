@@ -922,6 +922,33 @@ Vehicle::getNeighbors(const std::string& vehID, const int mode) {
 }
 
 
+static const MSVehicle&
+getVehicleForNextSpeed(const std::string& vehID, double speed) {
+    const MSVehicle* veh = dynamic_cast<const MSVehicle*>(Helper::getVehicle(vehID));
+    if (veh == nullptr) {
+        throw TraCIException("Next-step speed bounds require a microscopic vehicle.");
+    }
+    if (!std::isfinite(speed) || speed < 0) {
+        throw TraCIException("Speed must be finite and nonnegative.");
+    }
+    return *veh;
+}
+
+
+double
+Vehicle::getMinNextSpeed(const std::string& vehID, double speed) {
+    const MSVehicle& veh = getVehicleForNextSpeed(vehID, speed);
+    return veh.getCarFollowModel().minNextSpeed(speed, &veh);
+}
+
+
+double
+Vehicle::getMaxNextSpeed(const std::string& vehID, double speed) {
+    const MSVehicle& veh = getVehicleForNextSpeed(vehID, speed);
+    return veh.getCarFollowModel().maxNextSpeed(speed, &veh);
+}
+
+
 double
 Vehicle::getFollowSpeed(const std::string& vehID, double speed, double gap, double leaderSpeed, double leaderMaxDecel, const std::string& leaderID) {
     MSBaseVehicle* vehicle = Helper::getVehicle(vehID);
@@ -3028,6 +3055,15 @@ Vehicle::handleVariable(const std::string& objID, const int variable, VariableWr
             return wrapper->wrapStringList(objID, variable, getLoadedIDList());
         case VAR_TELEPORTING_LIST:
             return wrapper->wrapStringList(objID, variable, getTeleportingIDList());
+        case VAR_MIN_NEXT_SPEED:
+        case VAR_MAX_NEXT_SPEED: {
+            if (paramData == nullptr || !paramData->valid_pos()) {
+                throw TraCIException("Next-step speed queries require an input speed in m/s.");
+            }
+            const double speed = StoHelp::readTypedDouble(*paramData, "The input speed must be a double.");
+            return wrapper->wrapDouble(objID, variable, variable == VAR_MIN_NEXT_SPEED
+                                       ? getMinNextSpeed(objID, speed) : getMaxNextSpeed(objID, speed));
+        }
         case VAR_FOLLOW_SPEED: {
             StoHelp::readCompound(*paramData);
             const double speed = StoHelp::readTypedDouble(*paramData);
