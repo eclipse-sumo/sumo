@@ -1,0 +1,3 @@
+Optimization succeeded
+Wrote 14 routes (4 distinct) achieving total count 23 (82.14%) at 4 locations. GEH<5 for 100.00%
+Warning: underflow locations: count 2, min 2.00 (('S2C',)), max 3.00 (('E2C',)), mean 2.50, Q1 2.00, median 3.00, Q3 3.00 (total 5)
