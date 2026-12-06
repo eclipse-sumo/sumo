@@ -1,0 +1,1 @@
+-r input_routes.rou.xml -d input_edgedata.xml --edgedata-attribute count -n net.net.xml -o out.rou.xml -I --write-flows number --max-flow-types highway.residential:4 --max-turn-ratio 0.2 --optimize full
