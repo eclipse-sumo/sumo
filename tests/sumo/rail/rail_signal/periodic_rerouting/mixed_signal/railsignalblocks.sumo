@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-06T20:10:31.150924+00:00 by Eclipse SUMO sumo v1_29_0+0074-6ecfa7b9691c
+<!-- generated on 2026-12-06T20:16:34.276747+00:00 by Eclipse SUMO sumo v1_29_0+0074-6ecfa7b9691c
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -54,21 +54,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <bidi lanes=""/>
                 <flank lanes=""/>
                 <conflictLinks signals="safe_0 safe_1"/>
-                <foes driveWays="near.0 near.1.0 safe.0 safe.1"/>
+                <foes driveWays="near.0 safe.0"/>
             </driveWay>
-            <subDriveWay id="near.0.0" vehicle="" edges="beforeChoice beforeSlow">
-                <forward lanes="beforeChoice_0 beforeSlow_1"/>
-            </subDriveWay>
-            <driveWay id="near.1" vehicle="train" edges="beforeChoice beforeFast afterSafe afterFast sink">
-                <forward lanes="beforeChoice_0 beforeFast_0"/>
-                <bidi lanes=""/>
-                <flank lanes=""/>
-                <conflictLinks signals=""/>
-                <foes driveWays="near.0.0 near.1"/>
-            </driveWay>
-            <subDriveWay id="near.1.0" vehicle="" edges="beforeChoice">
-                <forward lanes="beforeChoice_0"/>
-            </subDriveWay>
         </link>
     </railSignal>
     <railSignal id="safe">
@@ -78,18 +65,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <bidi lanes=""/>
                 <flank lanes=""/>
                 <conflictLinks signals="near_0 safe_1"/>
-                <foes driveWays="near.0 safe.0 safe.1"/>
+                <foes driveWays="near.0 safe.0"/>
             </driveWay>
         </link>
-        <link linkIndex="1" from="beforeFast_0" to="afterSafe_0">
-            <driveWay id="safe.1" vehicle="train" edges="afterSafe afterFast sink">
-                <forward lanes="afterSafe_0 afterFast_0 sink_0"/>
-                <bidi lanes=""/>
-                <flank lanes=""/>
-                <conflictLinks signals="near_0 safe_0"/>
-                <foes driveWays="near.0 safe.0 safe.1"/>
-            </driveWay>
-        </link>
+        <link linkIndex="1" from="beforeFast_0" to="afterSafe_0"/>
     </railSignal>
     <departJunction id="start">
         <driveWay id="start.d0" vehicle="train" edges="source beforeChoice beforeSlow afterSafe afterSlow sink">
@@ -97,14 +76,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <bidi lanes=""/>
             <flank lanes=""/>
             <conflictLinks signals=""/>
-            <foes driveWays="start.d0 start.d1"/>
-        </driveWay>
-        <driveWay id="start.d1" vehicle="train" edges="source beforeChoice beforeFast afterSafe afterFast sink">
-            <forward lanes="source_0"/>
-            <bidi lanes=""/>
-            <flank lanes=""/>
-            <conflictLinks signals=""/>
-            <foes driveWays="start.d0 start.d1"/>
+            <foes driveWays="start.d0"/>
         </driveWay>
     </departJunction>
 </railsignal-block-output>
