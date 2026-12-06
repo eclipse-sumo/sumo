@@ -1,0 +1,14 @@
+<netconvertConfiguration>
+    <input>
+        <node-files value="../guard.nod.xml"/>
+        <edge-files value="../guard.edg.xml,patch.edg.xml"/>
+        <connection-files value="patch.con.xml"/>
+    </input>
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+</netconvertConfiguration>
