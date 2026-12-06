@@ -1333,8 +1333,8 @@ TraCIServer::postProcessSimulationStep() {
     std::cout << "   postProcessSimulationStep() at time=" << t << std::endl;
 #endif
     writeStatusCmd(libsumo::CMD_SIMSTEP, libsumo::RTYPE_OK, "");
-    int noActive = 0;
-    std::size_t retainedCount = 0;
+    int activeCount = 0;
+    int retainedCount = 0;
     libsumo::Subscription* retainedContext = nullptr;
     for (libsumo::Subscription& s : mySubscriptions) {
         const bool isArrivedVehicle = (s.commandId == libsumo::CMD_SUBSCRIBE_VEHICLE_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_VEHICLE_CONTEXT)
@@ -1347,7 +1347,7 @@ TraCIServer::postProcessSimulationStep() {
             continue;
         }
         if (s.beginTime <= t) {
-            ++noActive;
+            ++activeCount;
         }
         libsumo::Subscription& retained = mySubscriptions[retainedCount++];
         if (&s == myLastContextSubscription) {
@@ -1362,9 +1362,9 @@ TraCIServer::postProcessSimulationStep() {
     mySubscriptionCache.reset();
 #ifdef DEBUG_SUBSCRIPTIONS
     std::cout << "   Initial size of mySubscriptionCache is " << mySubscriptionCache.size()
-              << "\n   Nr. of active subscriptions = " << noActive << std::endl;
+              << "\n   Nr. of active subscriptions = " << activeCount << std::endl;
 #endif
-    mySubscriptionCache.writeInt(noActive);
+    mySubscriptionCache.writeInt(activeCount);
 #ifdef DEBUG_SUBSCRIPTIONS
     std::cout << "   Size after writing an int is " << mySubscriptionCache.size() << std::endl;
 #endif
@@ -1457,9 +1457,9 @@ TraCIServer::initialiseSubscription(libsumo::Subscription& s) {
                     // Add new subscription to subscription cache (note: seems a bit inefficient)
                     if (s.beginTime < MSNet::getInstance()->getCurrentTimeStep()) {
                         // copy new subscription into cache
-                        int noActive = 1 + (mySubscriptionCache.size() > 0 ? mySubscriptionCache.readInt() : 0);
+                        int activeCount = 1 + (mySubscriptionCache.size() > 0 ? mySubscriptionCache.readInt() : 0);
                         tcpip::Storage tmp;
-                        tmp.writeInt(noActive);
+                        tmp.writeInt(activeCount);
                         while (mySubscriptionCache.valid_pos()) {
                             tmp.writeByte(mySubscriptionCache.readByte());
                         }
