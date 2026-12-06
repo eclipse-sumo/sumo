@@ -385,6 +385,7 @@ Subscribing to simulation.VAR_STOP_ENDING_VEHICLES_IDS.
 Subscribing to simulation.VAR_STOP_ENDING_VEHICLES_NUMBER.
 Subscribing to simulation.VAR_STOP_STARTING_VEHICLES_IDS.
 Subscribing to simulation.VAR_STOP_STARTING_VEHICLES_NUMBER.
+Subscribing to simulation.VAR_SIMULATION_SUMMARY.
 Subscribing to simulation.VAR_TIME.
 Expecting failure for simulation.ADD subscription.
 Subscribing to trafficlight.TL_COMPLETE_DEFINITION_RYG.
@@ -1048,6 +1049,7 @@ Could not add subscription. Get Vehicle Type Variable: unsupported variable 0x80
       37: (),
       38: 0,
       39: (),
+      46: SimulationSummary(time=1.0, loaded=5, inserted=5, running=5, waiting=0, ended=0, arrived=0, collisions=0, teleports=0, halting=0, stopped=0, meanWaitingTime=0.0, meanTravelTime=-1.0, meanSpeed=8.970900521959177, meanSpeedRelative=0.6510192613821276, discarded=0, duration=-1.0),
       50: '-1',
       62: ('3o_0', ''),
       102: 2.0,
