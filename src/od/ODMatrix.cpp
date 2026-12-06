@@ -71,34 +71,36 @@ ODMatrix::~ODMatrix() {
 bool
 ODMatrix::add(double vehicleNumber, const std::pair<SUMOTime, SUMOTime>& beginEnd,
               const std::string& origin, const std::string& destination,
-              const std::string& vehicleType, const bool originIsEdge, const bool destinationIsEdge,
+              const std::string& vehicleType, SumoXMLAttr originAttribute, SumoXMLAttr destinationAttribute,
               bool noScaling) {
     if (vehicleNumber == 0) {
         return false;
     }
     myNumLoaded += vehicleNumber;
-    if (!originIsEdge && !destinationIsEdge && myDistricts.get(origin) == nullptr && myDistricts.get(destination) == nullptr) {
+    const bool originIsTaz = originAttribute == SUMO_ATTR_FROM_TAZ;
+    const bool destinationIsTaz = destinationAttribute == SUMO_ATTR_TO_TAZ;
+    if (originIsTaz && destinationIsTaz && myDistricts.get(origin) == nullptr && myDistricts.get(destination) == nullptr) {
         WRITE_WARNINGF(TL("Missing origin '%' and destination '%' (% vehicles)."), origin, destination, toString(vehicleNumber));
         myNumDiscarded += vehicleNumber;
         myMissingDistricts.insert(origin);
         myMissingDistricts.insert(destination);
         return false;
-    } else if (!originIsEdge && myDistricts.get(origin) == 0) {
+    } else if (originIsTaz && myDistricts.get(origin) == 0) {
         WRITE_ERRORF(TL("Missing origin '%' (% vehicles)."), origin, toString(vehicleNumber));
         myNumDiscarded += vehicleNumber;
         myMissingDistricts.insert(origin);
         return false;
-    } else if (!destinationIsEdge && myDistricts.get(destination) == 0) {
+    } else if (destinationIsTaz && myDistricts.get(destination) == 0) {
         WRITE_ERRORF(TL("Missing destination '%' (% vehicles)."), destination, toString(vehicleNumber));
         myNumDiscarded += vehicleNumber;
         myMissingDistricts.insert(destination);
         return false;
     }
-    if (!originIsEdge && myDistricts.get(origin)->sourceNumber() == 0) {
+    if (originIsTaz && myDistricts.get(origin)->sourceNumber() == 0) {
         WRITE_ERRORF(TL("District '%' has no source."), origin);
         myNumDiscarded += vehicleNumber;
         return false;
-    } else if (!destinationIsEdge && myDistricts.get(destination)->sinkNumber() == 0) {
+    } else if (destinationIsTaz && myDistricts.get(destination)->sinkNumber() == 0) {
         WRITE_ERRORF(TL("District '%' has no sink."), destination);
         myNumDiscarded += vehicleNumber;
         return false;
@@ -110,8 +112,8 @@ ODMatrix::add(double vehicleNumber, const std::pair<SUMOTime, SUMOTime>& beginEn
     cell->destination = destination;
     cell->vehicleType = vehicleType;
     cell->vehicleNumber = vehicleNumber * (noScaling ? 1 : myScale);
-    cell->originIsEdge = originIsEdge;
-    cell->destinationIsEdge = destinationIsEdge;
+    cell->originAttribute = originAttribute;
+    cell->destinationAttribute = destinationAttribute;
     myContainer.push_back(cell);
     if (myBegin == -1 || cell->begin < myBegin) {
         myBegin = cell->begin;
@@ -124,10 +126,11 @@ ODMatrix::add(double vehicleNumber, const std::pair<SUMOTime, SUMOTime>& beginEn
 
 
 bool
-ODMatrix::add(const SUMOVehicleParameter& veh, bool originIsEdge, bool destinationIsEdge) {
+ODMatrix::add(const SUMOVehicleParameter& veh, SumoXMLAttr originAttribute, SumoXMLAttr destinationAttribute) {
     const std::string fromTaz = veh.fromTaz;
     const std::string toTaz = veh.toTaz;
-    if (myMissingDistricts.count(fromTaz) > 0 || myMissingDistricts.count(toTaz) > 0) {
+    if ((originAttribute == SUMO_ATTR_FROM_TAZ && myMissingDistricts.count(fromTaz) > 0)
+            || (destinationAttribute == SUMO_ATTR_TO_TAZ && myMissingDistricts.count(toTaz) > 0)) {
         myNumLoaded += 1.;
         myNumDiscarded += 1.;
         return false;
@@ -136,7 +139,8 @@ ODMatrix::add(const SUMOVehicleParameter& veh, bool originIsEdge, bool destinati
     std::vector<ODCell*>& odList = myShortCut[std::make_pair(fromTaz, toTaz)];
     ODCell* cell = nullptr;
     for (std::vector<ODCell*>::const_reverse_iterator c = odList.rbegin(); c != odList.rend(); ++c) {
-        if ((*c)->begin <= veh.depart && (*c)->end > veh.depart && (*c)->vehicleType == veh.vtypeid) {
+        if ((*c)->begin <= veh.depart && (*c)->end > veh.depart && (*c)->vehicleType == veh.vtypeid
+                && (*c)->originAttribute == originAttribute && (*c)->destinationAttribute == destinationAttribute) {
             cell = *c;
             break;
         }
@@ -146,7 +150,7 @@ ODMatrix::add(const SUMOVehicleParameter& veh, bool originIsEdge, bool destinati
         const int intervalIdx = (int)(veh.depart / interval);
         // single vehicles are already scaled
         if (add(1., std::make_pair(intervalIdx * interval, (intervalIdx + 1) * interval),
-                fromTaz, toTaz, veh.vtypeid, originIsEdge, destinationIsEdge, true)) {
+                fromTaz, toTaz, veh.vtypeid, originAttribute, destinationAttribute, true)) {
             cell = myContainer.back();
             odList.push_back(cell);
         } else {
@@ -207,7 +211,7 @@ ODMatrix::writeDefaultAttrs(OutputDevice& dev, const bool noVtype,
     if (!noVtype && cell->vehicleType != "") {
         dev.writeAttr(SUMO_ATTR_TYPE, cell->vehicleType);
     }
-    dev.writeAttr(SUMO_ATTR_FROM_TAZ, cell->origin).writeAttr(SUMO_ATTR_TO_TAZ, cell->destination);
+    dev.writeAttr(cell->originAttribute, cell->origin).writeAttr(cell->destinationAttribute, cell->destination);
     if (oc.isSet("departlane") && oc.getString("departlane") != "default") {
         dev.writeAttr(SUMO_ATTR_DEPARTLANE, oc.getString("departlane"));
     }
@@ -630,6 +634,8 @@ ODMatrix::applyCurve(const Distribution_Points& ps, ODCell* cell, std::vector<OD
         ncell->end = TIME2STEPS(times[i + 1]);
         ncell->origin = cell->origin;
         ncell->destination = cell->destination;
+        ncell->originAttribute = cell->originAttribute;
+        ncell->destinationAttribute = cell->destinationAttribute;
         ncell->vehicleType = cell->vehicleType;
         ncell->vehicleNumber = cell->vehicleNumber * ps.getProbs()[i] / ps.getOverallProb();
         newCells.push_back(ncell);
