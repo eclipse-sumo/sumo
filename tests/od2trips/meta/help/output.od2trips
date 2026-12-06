@@ -113,8 +113,7 @@ Report Options:
   --ignore-errors                  Continue on broken input
 
 Random Number Options:
-  --random                         Initialises the random number generator with
-                                    the current system time
+  --random                         Choose a random seed at startup
   --seed INT                       Initialises the random number generator with
                                     the given value
 

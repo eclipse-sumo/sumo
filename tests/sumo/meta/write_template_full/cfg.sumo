@@ -548,7 +548,7 @@
     </mesoscopic>
 
     <random_number>
-        <random value="false" synonymes="abs-rand" deprecated="abs-rand" type="BOOL" help="Initialises the random number generator with the current system time"/>
+        <random value="false" synonymes="abs-rand" deprecated="abs-rand" type="BOOL" help="Choose a random seed at startup"/>
         <seed value="23423" synonymes="srand" deprecated="srand" type="INT" help="Initialises the random number generator with the given value"/>
         <thread-rngs value="64" type="INT" help="Number of pre-allocated random number generators to ensure repeatable multi-threaded simulations (should be at least the number of threads for repeatable simulations)."/>
     </random_number>

@@ -767,8 +767,7 @@ Report Options:
   --ignore-errors.edge-type            Continue on unknown edge types
 
 Random Number Options:
-  --random                             Initialises the random number generator
-                                        with the current system time
+  --random                             Choose a random seed at startup
   --seed INT                           Initialises the random number generator
                                         with the given value
 
