@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <vissim-input value="data/detectors.inpx"/>
+    <SUMO-net value="input_net.net.xml"/>
+    <output-file value="out"/>
+</configuration>

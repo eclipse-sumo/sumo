@@ -1,0 +1,5 @@
+[collate_file]
+additional:out.add.xml
+
+[run_dependent_text]
+output:Namespace

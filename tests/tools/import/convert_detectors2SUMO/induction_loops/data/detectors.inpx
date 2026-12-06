@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<network version="100">
+    <links>
+        <link no="1">
+            <geometry>
+                <points3D>
+                    <point3D x="-100.0" y="-50.0" z="0.0"/>
+                    <point3D x="-75.0" y="-49.0" z="0.0"/>
+                    <point3D x="-50.0" y="-50.0" z="0.0"/>
+                </points3D>
+            </geometry>
+            <lanes>
+                <lane width="3.50"/>
+                <lane width="3.50"/>
+            </lanes>
+        </link>
+        <link no="2">
+            <geometry>
+                <points3D>
+                    <point3D x="-50.0" y="-50.0" z="0.0"/>
+                    <point3D x="0.0" y="-50.0" z="0.0"/>
+                </points3D>
+            </geometry>
+            <lanes>
+                <lane width="3.50"/>
+                <lane width="3.50"/>
+            </lanes>
+        </link>
+        <link no="10001">
+            <fromLinkEndPt lane="1 1" pos="50.0"/>
+            <toLinkEndPt lane="2 1" pos="0.0"/>
+            <geometry>
+                <points3D>
+                    <point3D x="-54.0" y="-55.0" z="0.0"/>
+                    <point3D x="-42.5" y="-55.0" z="0.0"/>
+                </points3D>
+            </geometry>
+            <lanes>
+                <lane width="3.50"/>
+            </lanes>
+        </link>
+    </links>
+    <dataCollectionPoints>
+        <dataCollectionPoint no="1" name="entry" lane="1 1" pos="0.0"/>
+        <dataCollectionPoint no="2" name="mid" lane="1 2" pos="30.0"/>
+        <dataCollectionPoint no="3" name="out" lane="2 1" pos="20.0"/>
+    </dataCollectionPoints>
+</network>
