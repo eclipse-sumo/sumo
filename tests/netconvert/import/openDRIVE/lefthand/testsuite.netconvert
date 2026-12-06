@@ -1,0 +1,5 @@
+# auto-detect rule="LHT" on OpenDRIVE roads
+rule_lht
+
+# explicit --lefthand on OpenDRIVE 1.4 without rule attribute
+option_lefthand

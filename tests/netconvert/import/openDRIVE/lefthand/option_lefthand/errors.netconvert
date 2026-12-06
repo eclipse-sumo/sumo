@@ -1,0 +1,6 @@
+Warning: Custom shape has distance 3.50 to incoming lane for connection 2_0->1#1_1.
+Warning: Custom shape has distance 3.50 to outgoing lane for connection 2_0->1#1_1.
+Warning: Custom shape has distance 4.33 to incoming lane for connection 3_0->1#1_0.
+Warning: Custom shape has distance 10.51 to outgoing lane for connection 3_0->1#1_0.
+Warning: Custom shape has distance 3.50 to incoming lane for connection -1#1_0->-2_0.
+Warning: Custom shape has distance 3.50 to outgoing lane for connection -1#1_0->-2_0.
