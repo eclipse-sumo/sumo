@@ -1,0 +1,1 @@
+-n net.net.xml --gtfs "data/feed A.zip,data/feed B different days.zip" --date 20201111 --modes bus --begin 1230 --end 23000 --vtype-output vehtypes.xml tools/import/gtfs/gtfs2pt.py

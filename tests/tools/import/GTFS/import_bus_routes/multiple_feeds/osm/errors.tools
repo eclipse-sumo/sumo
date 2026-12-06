@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/dev/shm/agy/worktrees/pr-18936/tests/../tools/import/gtfs/gtfs2pt.py", line 800, in <module>
+    main(get_options())
+  File "/dev/shm/agy/worktrees/pr-18936/tests/../tools/import/gtfs/gtfs2pt.py", line 724, in main
+    gtfs2osm.process(options, orignet)
+  File "/dev/shm/agy/worktrees/pr-18936/tools/import/gtfs/gtfs2osm.py", line 469, in process
+    gtfsZip = zipfile.ZipFile(sumolib.openz(options.gtfs, mode="rb", tryGZip=False, printErrors=True))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/agy/worktrees/pr-18936/tools/sumolib/miscutils.py", line 425, in openz
+    return io.open(fileOrURL, mode=mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data/feed A.zip,feed B.zip'

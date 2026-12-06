@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/dev/shm/agy/worktrees/pr-18936/tests/../tools/import/gtfs/gtfs2pt.py", line 800, in <module>
+    main(get_options())
+  File "/dev/shm/agy/worktrees/pr-18936/tests/../tools/import/gtfs/gtfs2pt.py", line 727, in main
+    full_data_merged = gtfsutils.loadGTFS(options)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/agy/worktrees/pr-18936/tools/import/gtfs/gtfsutils.py", line 515, in loadGTFS
+    full_data_merged = get_merged_data(options)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/agy/worktrees/pr-18936/tools/import/gtfs/gtfsutils.py", line 427, in get_merged_data
+    gtfsZip = zipfile.ZipFile(sumolib.openz(options.gtfs, mode="rb", tryGZip=False, printErrors=True))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/agy/worktrees/pr-18936/tools/sumolib/miscutils.py", line 425, in openz
+    return io.open(fileOrURL, mode=mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data/feed A.zip,data/feed B different days.zip'
