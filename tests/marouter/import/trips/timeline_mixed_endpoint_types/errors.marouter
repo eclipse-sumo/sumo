@@ -1,0 +1,4 @@
+Warning: A TAZ with id 'beg' already exists. Not building junction TAZ.
+Warning: A TAZ with id 'end' already exists. Not building junction TAZ.
+Error: Unknown origin 'absBeg-source'.
+Quitting (on error).
