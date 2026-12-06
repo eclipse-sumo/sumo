@@ -453,6 +453,12 @@ Simulation::getPendingVehicles() {
 }
 
 
+libsumo::TraCISimulationSummary
+Simulation::getSummary() {
+    return MSNet::getInstance()->getSummary();
+}
+
+
 std::vector<libsumo::TraCICollision>
 Simulation::getCollisions() {
     std::vector<libsumo::TraCICollision> result;
@@ -1026,6 +1032,8 @@ Simulation::handleVariable(const std::string& objID, const int variable, Variabl
     switch (variable) {
         case VAR_TIME:
             return wrapper->wrapDouble(objID, variable, getTime());
+        case VAR_SIMULATION_SUMMARY:
+            return wrapper->wrapSimulationSummary(objID, variable, getSummary());
         case VAR_TIME_STEP:
             return wrapper->wrapInt(objID, variable, (int)getCurrentTime());
         case VAR_END:

@@ -128,6 +128,9 @@ public:
 
     static std::vector<libsumo::TraCICollision> getCollisions();
 
+    /// @brief Returns step-level vehicle counts and means using summary-output units
+    static libsumo::TraCISimulationSummary getSummary();
+
     static double getScale();
     static double getDeltaT();
 

@@ -221,6 +221,29 @@ public:
         return ret.readUnsignedByte() != 0;
     }
 
+    static inline void readSimulationSummary(tcpip::Storage& input, const int size, libsumo::TraCISimulationSummary& summary) {
+        if (size != 17) {
+            throw TraCIException("Unexpected number of fields in the simulation summary");
+        }
+        summary.time = readTypedDouble(input);
+        summary.loaded = readTypedInt(input);
+        summary.inserted = readTypedInt(input);
+        summary.running = readTypedInt(input);
+        summary.waiting = readTypedInt(input);
+        summary.ended = readTypedInt(input);
+        summary.arrived = readTypedInt(input);
+        summary.collisions = readTypedInt(input);
+        summary.teleports = readTypedInt(input);
+        summary.halting = readTypedInt(input);
+        summary.stopped = readTypedInt(input);
+        summary.meanWaitingTime = readTypedDouble(input);
+        summary.meanTravelTime = readTypedDouble(input);
+        summary.meanSpeed = readTypedDouble(input);
+        summary.meanSpeedRelative = readTypedDouble(input);
+        summary.discarded = readTypedInt(input);
+        summary.duration = readTypedDouble(input);
+    }
+
     static inline void readStage(tcpip::Storage& inputStorage, libsumo::TraCIStage& stage, const std::string& error = "") {
         stage.type = readTypedInt(inputStorage, error);
         stage.vType = readTypedString(inputStorage, error);
@@ -472,6 +495,27 @@ public:
             content.writeDouble(pos.x);
             content.writeDouble(pos.y);
         }
+    }
+
+    static inline void writeSimulationSummary(tcpip::Storage& content, const libsumo::TraCISimulationSummary& summary) {
+        writeCompound(content, 17);
+        writeTypedDouble(content, summary.time);
+        writeTypedInt(content, summary.loaded);
+        writeTypedInt(content, summary.inserted);
+        writeTypedInt(content, summary.running);
+        writeTypedInt(content, summary.waiting);
+        writeTypedInt(content, summary.ended);
+        writeTypedInt(content, summary.arrived);
+        writeTypedInt(content, summary.collisions);
+        writeTypedInt(content, summary.teleports);
+        writeTypedInt(content, summary.halting);
+        writeTypedInt(content, summary.stopped);
+        writeTypedDouble(content, summary.meanWaitingTime);
+        writeTypedDouble(content, summary.meanTravelTime);
+        writeTypedDouble(content, summary.meanSpeed);
+        writeTypedDouble(content, summary.meanSpeedRelative);
+        writeTypedInt(content, summary.discarded);
+        writeTypedDouble(content, summary.duration);
     }
 
     static inline void writeStage(tcpip::Storage& content, const libsumo::TraCIStage& stage) {
