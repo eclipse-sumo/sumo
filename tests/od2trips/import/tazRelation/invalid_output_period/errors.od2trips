@@ -1,10 +1,2 @@
-Error: On processing option '--tazrelation-output':
- No option with the name 'tazrelation-output' exists.
-Error: The parameter 'demand.tazrel.xml' is not allowed in this context.
- Switch or parameter name expected.
-Error: On processing option '--tazrelation-output.period':
- No option with the name 'tazrelation-output.period' exists.
-Error: The parameter '0' is not allowed in this context.
- Switch or parameter name expected.
-Error: Could not parse commandline options.
+Error: The 'tazrelation-output.period' option must be positive.
 Quitting (on error).
