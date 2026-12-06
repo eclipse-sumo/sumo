@@ -51,7 +51,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":B0_1_0" index="0" disallow="pedestrian" speed="13.89" length="4.00" shape="98.00,18.40 102.00,18.40"/>
     </edge>
     <edge id=":B0_c0" function="crossing" crossingEdges="B0C0 C0B0">
-        <lane id=":B0_c0_0" index="0" allow="pedestrian" speed="2.78" length="6.40" width="4.00" shape="100.00,16.80 100.00,23.20" outlineShape="102.00,16.80 102.00,23.20 98.00,25.20 102.00,25.20 102.00,23.20 98.00,23.20 98.00,16.80"/>
+        <lane id=":B0_c0_0" index="0" allow="pedestrian" speed="2.78" length="6.40" width="4.00" shape="100.00,16.80 100.00,23.20" outlineShape="102.00,16.80 102.00,23.20 98.00,24.20 98.00,25.20 102.00,25.20 102.00,23.20 98.00,23.20 98.00,16.80"/>
     </edge>
     <edge id=":B0_w0" function="walkingarea">
         <lane id=":B0_w0_0" index="0" allow="pedestrian" speed="2.78" length="2.82" width="4.00" shape="98.00,23.20 98.00,25.20 102.00,25.20 102.00,23.20 98.00,23.20"/>

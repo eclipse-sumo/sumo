@@ -228,7 +228,7 @@
         <param key="stationRef" value="BFSTT"/>
     </trainStop>
     <trainStop id="2071423334" name="U Französische Straße" lane="295255789_0" startPos="0.00" endPos="200.00" friendlyPos="true" lines="U6">
-        <access lane="196850608#0_0" pos="9.76" length="1.22" friendlyPos="1"/>
+        <access lane="196850608#0_0" pos="10.24" length="1.22" friendlyPos="1"/>
         <access lane="196850610_0" pos="0.00" length="16.89" friendlyPos="1"/>
         <access lane="373866702#0_0" pos="0.00" length="11.82" friendlyPos="1"/>
         <access lane="373866702#1_0" pos="0.00" length="16.26" friendlyPos="1"/>
