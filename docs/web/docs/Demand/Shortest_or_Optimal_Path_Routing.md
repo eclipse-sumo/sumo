@@ -190,6 +190,19 @@ route that goes through the given stop edges, then the route is not possible to 
 treated as mandatory. If duarouter cannot fix the connectivity problems between
 the specified edges, a warning appears and the route is not repairable.
 
+With **--repair.max-anchor-detour-factor 0**, duarouter repairs a gap by
+routing directly between the surrounding mandatory edges. A positive factor
+compares each gap repair's routing cost with the cost of the direct route
+between those mandatory edges multiplied by the factor. If the repair exceeds
+the limit or cannot connect, duarouter moves both endpoints outward one edge
+at a time until a repair fits. If none fits, duarouter uses the direct route
+between the mandatory edges. The first and last route edges, stop edges, and
+via edges provide the bounds for this search. If a mandatory edge is missing
+from the input route, duarouter connects the required edges in their specified
+order. The default factor of **-1**
+uses **--repair.max-detour-factor**, which compares the detour distance with
+the straight-line distance across the gap.
+
 Duarouter also has the **--repair.from** and **--repair.to** options, which allow
 to fix an invalid starting or ending edge using the first or last usable edge
 of the route.

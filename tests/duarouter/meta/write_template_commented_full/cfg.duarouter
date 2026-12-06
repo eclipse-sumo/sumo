@@ -297,6 +297,9 @@
         <!-- Use FLOAT as a maximum train length when initializing the railway router -->
         <railway.max-train-length value="1000" type="FLOAT"/>
 
+        <!-- Bound route repairs by the cost of routing between mandatory edges (0 routes directly between them) -->
+        <repair.max-anchor-detour-factor value="-1" type="FLOAT"/>
+
         <!-- Declare routing failure if traveltime exceeds the given positive TIME -->
         <max-traveltime value="-1" type="TIME"/>
 

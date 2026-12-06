@@ -181,6 +181,7 @@ Files](Basics/Using_the_Command_Line_Applications.md#configuration_files).
 | **--persontrip.taxi.waiting-time** {{DT_TIME}} | Estimated time for taxi pickup; *default:* **300** |
 | **--persontrip.ride-public-line** {{DT_BOOL}} | Only use the intended public transport line rather than any alternative line that stops at the destination; *default:* **false** |
 | **--railway.max-train-length** {{DT_FLOAT}} | Use FLOAT as a maximum train length when initializing the railway router; *default:* **1000** |
+| **--repair.max-anchor-detour-factor** {{DT_FLOAT}} | Bound route repairs by the cost of routing between mandatory edges (0 routes directly between them); *default:* **-1** |
 | **--max-traveltime** {{DT_TIME}} | Declare routing failure if traveltime exceeds the given positive TIME; *default:* **-1** |
 
 ### Defaults
