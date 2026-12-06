@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<SUMO_HOME>/tests/../tests/complex/traci/vehicle/next_speed/runner.py", line 28, in <module>
+    lower = traci.vehicle.getMinNextSpeed(vehicle, speed)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<SUMO_HOME>/tools/traci/domain.py", line 140, in __getattribute__
+    attribute = object.__getattribute__(self, name)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'VehicleDomain' object has no attribute 'getMinNextSpeed'
