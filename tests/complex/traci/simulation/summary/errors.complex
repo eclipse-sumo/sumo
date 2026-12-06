@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "tests/complex/traci/simulation/summary/runner.py", line 28, in <module>
+    initial = traci.simulation.getSummary()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/traci/domain.py", line 140, in __getattribute__
+    attribute = object.__getattribute__(self, name)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'SimulationDomain' object has no attribute 'getSummary'
