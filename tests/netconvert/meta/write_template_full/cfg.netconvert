@@ -25,7 +25,7 @@
         <ptline-files value="" type="FILE" help="Reads public transport lines from FILE"/>
         <polygon-files value="" type="FILE" help="Reads polygons from FILE for embedding in network where applicable"/>
         <shapefile-prefix value="" synonymes="arcview shapefile tiger" deprecated="arcview tiger" type="FILE" help="Read shapefiles (ArcView, Tiger, ...) from files starting with &apos;FILE&apos;"/>
-        <dlr-navteq-prefix value="" synonymes="dlr-navteq elmar2" deprecated="elmar2" type="FILE" help="Read converted Navteq GDF data (unsplitted Elmar-network) from path &apos;FILE&apos;"/>
+        <dlr-tdp-prefix value="" synonymes="dlr-navteq dlr-navteq-prefix dlr-tdp elmar2" deprecated="elmar2" type="FILE" help="Read a DLR-TDP network converted from Navteq GDF data using FILE as the prefix"/>
         <osm-files value="" synonymes="osm" type="FILE" help="Read OSM-network from path &apos;FILE(s)&apos;"/>
         <opendrive-files value="" synonymes="opendrive" type="FILE" help="Read OpenDRIVE-network from FILE"/>
         <visum-file value="" synonymes="visum" type="FILE" help="Read VISUM-net from FILE"/>
@@ -60,10 +60,10 @@
         <amitran-output value="" type="FILE" help="The generated net will be written to FILE using Amitran format"/>
         <matsim-output value="" type="FILE" help="The generated net will be written to FILE using MATSim format"/>
         <opendrive-output value="" type="FILE" help="The generated net will be written to FILE using OpenDRIVE format"/>
-        <dlr-navteq-output value="" type="FILE" help="The generated net will be written to dlr-navteq files with the given PREFIX"/>
-        <dlr-navteq.version value="6.5" type="STR" help="The dlr-navteq output format version to write"/>
-        <dlr-navteq.precision value="2" type="INT" help="The network coordinates are written with the specified level of output precision"/>
-        <dlr-navteq.plain value="false" type="BOOL" help="Write extra attributes into plain output"/>
+        <dlr-tdp-output value="" synonymes="dlr-navteq-output" type="FILE" help="The generated net will be written to dlr-tdp files with the given PREFIX"/>
+        <dlr-tdp.version value="6.5" synonymes="dlr-navteq.version" type="STR" help="The dlr-tdp output format version to write"/>
+        <dlr-tdp.precision value="2" synonymes="dlr-navteq.precision" type="INT" help="The network coordinates are written with the specified level of output precision"/>
+        <dlr-tdp.plain value="false" synonymes="dlr-navteq.plain" type="BOOL" help="Write extra attributes into plain output"/>
         <output.street-names value="false" type="BOOL" help="Street names will be included in the output (if available)"/>
         <output.original-names value="false" type="BOOL" help="Writes original names, if given, as parameter"/>
         <output.removed-nodes value="false" type="BOOL" help="Writes IDs of nodes remove with --geometry.remove into edge param"/>
@@ -378,8 +378,8 @@
         <shapefile.all-bidirectional value="false" synonymes="arcview.all-bidi shapefile.all-bidi" deprecated="arcview.all-bidi" type="BOOL" help="Insert edges in both directions"/>
         <shapefile.guess-projection value="false" synonymes="arcview.guess-projection" deprecated="arcview.guess-projection" type="BOOL" help="Guess the proper projection"/>
         <shapefile.traditional-axis-mapping value="false" type="BOOL" help="Use traditional axis order (lon, lat)"/>
-        <dlr-navteq.tolerant-permissions value="false" type="BOOL" help="Allow more vehicle classes by default"/>
-        <dlr-navteq.keep-length value="false" type="BOOL" help="The edge lengths given in the DLR Navteq-file will be kept"/>
+        <dlr-tdp.tolerant-permissions value="false" synonymes="dlr-navteq.tolerant-permissions" type="BOOL" help="Allow more vehicle classes by default"/>
+        <dlr-tdp.keep-length value="false" synonymes="dlr-navteq.keep-length" type="BOOL" help="Keep the edge lengths given in the DLR-TDP file"/>
         <vissim.join-distance value="5" synonymes="vissim.offset" deprecated="vissim.offset" type="FLOAT" help="Structure join offset"/>
         <vissim.default-speed value="50" type="FLOAT" help="Use FLOAT as default speed"/>
         <vissim.speed-norm value="1" type="FLOAT" help="Factor for edge velocity"/>
