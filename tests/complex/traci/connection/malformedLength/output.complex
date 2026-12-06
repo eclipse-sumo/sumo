@@ -1,0 +1,8 @@
+unread_trailing_bytes: got_err=False
+unread_trailing_bytes: server_hung
+truncated_command_followup: got_err=True closed_by_server=False
+truncated_command_followup: server_hung
+pipelined_load_error_then_close: got_load_err=True
+pipelined_load_error_then_close: closed_cleanly rc=0
+multiclient_malformed_close: got_err=False
+multiclient_malformed_close: server_hung
