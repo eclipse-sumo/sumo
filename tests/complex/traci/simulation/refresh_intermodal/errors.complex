@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "tests/complex/traci/simulation/refresh_intermodal/runner.py", line 41, in <module>
-    traci.simulation.resetIntermodalRouter()
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "tools/traci/domain.py", line 140, in __getattribute__
-    attribute = object.__getattribute__(self, name)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'SimulationDomain' object has no attribute 'resetIntermodalRouter'. Did you mean: 'findIntermodalRoute'?
