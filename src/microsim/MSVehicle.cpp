@@ -865,6 +865,16 @@ MSVehicle::Influencer::postProcessRemoteControl(MSVehicle* v) {
             // correct odometer which gets incremented via onRemovalFromNet->leaveLane
             v->myOdometer -= v->getLane()->getLength();
         }
+        if (v->getLaneChangeModel().isChangingLanes() || v->getLaneChangeModel().isOpposite()) {
+            v->getLaneChangeModel().endLaneChangeManeuver(MSMoveReminder::NOTIFICATION_TELEPORT);
+        } else {
+            v->getLaneChangeModel().cleanupShadowLane();
+            v->getLaneChangeModel().cleanupTargetLane();
+        }
+        if (MSGlobals::gLateralResolution > 0) {
+            v->getLaneChangeModel().setManeuverDist(0);
+        }
+        v->getLaneChangeModel().resetSpeedLat();
         v->onRemovalFromNet(MSMoveReminder::NOTIFICATION_TELEPORT);
         v->getMutableLane()->removeVehicle(v, MSMoveReminder::NOTIFICATION_TELEPORT, false);
     }
@@ -890,12 +900,35 @@ MSVehicle::Influencer::postProcessRemoteControl(MSVehicle* v) {
     }
     if (myRemoteLane != nullptr && withinLane) {
         if (keepLane) {
-            // TODO this handles only the case when the new vehicle is completely on the edge
-            const bool needFurtherUpdate = v->myState.myPos < v->getVehicleType().getLength() && myRemotePos >= v->getVehicleType().getLength();
+            if (v->getLaneChangeModel().isChangingLanes() || v->getLaneChangeModel().isOpposite()) {
+                v->getLaneChangeModel().endLaneChangeManeuver(MSMoveReminder::NOTIFICATION_TELEPORT);
+            }
+            if (MSGlobals::gLateralResolution > 0) {
+                v->getLaneChangeModel().setManeuverDist(0);
+            }
+            v->getLaneChangeModel().resetSpeedLat();
+            const double oldPos = v->myState.myPos;
             v->myState.myPos = myRemotePos;
             v->myState.myPosLat = myRemotePosLat;
-            if (needFurtherUpdate) {
-                v->myState.myBackPos = v->updateFurtherLanes(v->myFurtherLanes, v->myFurtherLanesPosLat, std::vector<MSLane*>());
+            if (myRemotePos >= v->getVehicleType().getLength()) {
+                if (!v->myFurtherLanes.empty()) {
+                    v->myState.myBackPos = v->updateFurtherLanes(v->myFurtherLanes, v->myFurtherLanesPosLat, std::vector<MSLane*>());
+                } else {
+                    v->myState.myBackPos = myRemotePos - v->getVehicleType().getLength();
+                }
+            } else if (myRemotePos >= oldPos && !v->myFurtherLanes.empty()) {
+                std::vector<MSLane*> passed(v->myFurtherLanes.rbegin(), v->myFurtherLanes.rend());
+                passed.push_back(myRemoteLane);
+                v->myState.myBackPos = v->updateFurtherLanes(v->myFurtherLanes, v->myFurtherLanesPosLat, passed);
+            } else {
+                v->updateFurtherLanes(v->myFurtherLanes, v->myFurtherLanesPosLat, std::vector<MSLane*>());
+                v->computeFurtherLanes(myRemoteLane, myRemotePos);
+            }
+            if (MSGlobals::gLateralResolution > 0) {
+                v->getLaneChangeModel().updateShadowLane();
+                v->getLaneChangeModel().updateTargetLane();
+            } else if (MSGlobals::gLaneChangeDuration > 0) {
+                v->getLaneChangeModel().updateShadowLane();
             }
         } else {
             MSMoveReminder::Notification notify = v->getDeparture() == NOT_YET_DEPARTED
