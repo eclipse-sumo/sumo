@@ -137,6 +137,8 @@ GUILoadThread::run() {
             throw ProcessError();
         }
         XMLSubSys::setValidation(oc.getString("xml-validation"), oc.getString("xml-validation.net"), oc.getString("xml-validation.routes"));
+        MsgHandler::enableDebugMessages(oc.getBool("gui-testing-debug"));
+        MsgHandler::enableDebugGLMessages(oc.getBool("gui-testing-debug-gl"));
         GUIGlobals::gRunAfterLoad = oc.getBool("start") || (myAmLibsumo && std::getenv("LIBSUMO_GUI") != nullptr);
         GUIGlobals::gQuitOnEnd = oc.getBool("quit-on-end");
         GUIGlobals::gDemoAutoReload = oc.getBool("demo");

@@ -894,6 +894,10 @@ MSFrame::fillOptions() {
     oc.doRegister("gui-testing-debug", new Option_Bool(false));
     oc.addDescription("gui-testing-debug", "GUI Only", TL("Enable output messages during GUI-Testing"));
 
+    // gui testing - debug gl
+    oc.doRegister("gui-testing-debug-gl", new Option_Bool(false));
+    oc.addDescription("gui-testing-debug-gl", "GUI Only", TL("Enable output messages during GUI-Testing specific of gl functions"));
+
     // gui testing - settings output
     oc.doRegister("gui-testing.setting-output", new Option_FileName());
     oc.addDescription("gui-testing.setting-output", "GUI Only", TL("Save gui settings in the given settings output file"));
