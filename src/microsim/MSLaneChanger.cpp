@@ -345,6 +345,10 @@ MSLaneChanger::change() {
     MSVehicle* vehicle = veh(myCandi);
 
     if (vehicle->getLaneChangeModel().isChangingLanes() && !vehicle->getLaneChangeModel().alreadyChanged()) {
+        if (vehicle->isRemoteControlled()) {
+            registerUnchanged(vehicle);
+            return false;
+        }
         return continueChange(vehicle, myCandi);
     }
     if (!myAllowsChanging || vehicle->getLaneChangeModel().alreadyChanged() || vehicle->isStoppedOnLane()) {
@@ -477,6 +481,9 @@ MSLaneChanger::checkTraCICommands(MSVehicle* vehicle) {
 
 bool
 MSLaneChanger::applyTraCICommands(MSVehicle* vehicle) {
+    if (vehicle->isRemoteControlled()) {
+        return false;
+    }
     // Execute request if not blocked
     bool changed = false;
     const int state = vehicle->getLaneChangeModel().getOwnState();
@@ -529,6 +536,15 @@ MSLaneChanger::continueChange(MSVehicle* vehicle, ChangerIt& from) {
     if (pastMidpoint) {
         MSLane* source = myCandi->lane;
         MSLane* target = source->getParallelLane(direction);
+        if (target == nullptr) {
+            WRITE_WARNINGF(TL("Vehicle '%' could not finish continuous lane change (lane disappeared) time=%."),
+                           vehicle->getID(), time2string(MSNet::getInstance()->getCurrentTimeStep()));
+            vehicle->myState.myPosLat = 0;
+            lcm.endLaneChangeManeuver();
+            from->registerHop(vehicle);
+            from->lane->requireCollisionCheck();
+            return false;
+        }
         vehicle->myState.myPosLat -= direction * 0.5 * (source->getWidth() + target->getWidth());
         lcm.primaryLaneChanged(source, target, direction);
         if (&source->getEdge() == &target->getEdge()) {
