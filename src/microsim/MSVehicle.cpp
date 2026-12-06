@@ -2588,7 +2588,9 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
             if (!stop.reached || (stop.getSpeed() > 0 && keepStopping())) {
                 // we are approaching a stop on the edge; must not drive further
                 bool isWaypoint = stop.getSpeed() > 0;
-                double endPos = stop.getEndPos(*this) + NUMERICAL_EPS;
+                const double stopEndPos = stop.getEndPos(*this);
+                // A stop at zero must cross the lane boundary even after the car-following model subtracts NUMERICAL_EPS.
+                double endPos = (stopEndPos >= 0. ? MAX2(NUMERICAL_EPS, stopEndPos) : stopEndPos) + NUMERICAL_EPS;
                 if (stop.parkingarea != nullptr) {
                     // leave enough space so parking vehicles can exit
                     const double brakePos = getBrakeGap() + lane->getLength() - seen;
