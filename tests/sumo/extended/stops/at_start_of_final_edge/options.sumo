@@ -1,0 +1,1 @@
+--net-file net.net.xml --route-files input_routes.rou.xml --end 30 --no-step-log --no-duration-log --stop-output stopinfos.xml
