@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-06T12:35:07.251201+00:00 by Eclipse SUMO duarouter v1_29_0+0066-d12a6eb93b49
+<!-- generated on 2026-12-06T12:40:55.785372+00:00 by Eclipse SUMO duarouter v1_29_0+0066-d12a6eb93b49
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -37,7 +37,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <person id="p_transfer" depart="850.00">
         <stop busStop="bs_0" duration="0.00"/>
-        <ride cost="650.00" busStop="bs_2" intended="v0" depart="900.00"/>
+        <ride cost="150.00" busStop="bs_1" intended="v0" depart="900.00"/>
+        <ride cost="500.00" busStop="bs_2" intended="v1" depart="1400.00"/>
     </person>
     <person id="p_flow_loop" depart="3850.00">
         <stop busStop="bs_0" duration="0.00"/>
