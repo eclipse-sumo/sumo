@@ -1,0 +1,8 @@
+Error: On processing option '--ptstop-output.id-source':
+ No option with the name 'ptstop-output.id-source' exists.
+Error: The parameter 'name' is not allowed in this context.
+ Switch or parameter name expected.
+Error: On processing option '--ptstop-output.id-index':
+ No option with the name 'ptstop-output.id-index' exists.
+Error: Could not parse commandline options.
+Quitting (on error).

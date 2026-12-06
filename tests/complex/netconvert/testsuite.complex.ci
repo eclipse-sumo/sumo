@@ -18,3 +18,6 @@ matsim_roundtrip
 opendrive_roundtrip
 
 plain_roundtrip
+
+# Exercise alternative public transport stop IDs
+pt_stop_output_ids

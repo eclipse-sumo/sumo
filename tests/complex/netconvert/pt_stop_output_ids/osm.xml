@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6">
+    <node id="1" lat="49.000000" lon="8.400000"/>
+    <node id="2" lat="49.000000" lon="8.401000">
+        <tag k="highway" v="bus_stop"/>
+        <tag k="bus" v="yes"/>
+        <tag k="name" v="Central &amp; Square"/>
+        <tag k="railway:ref" v="CS"/>
+        <tag k="ref:IFOPT" v="de:1:8:1"/>
+        <tag k="uic_ref" v="8000100"/>
+    </node>
+    <node id="3" lat="49.000000" lon="8.402000">
+        <tag k="highway" v="bus_stop"/>
+        <tag k="bus" v="yes"/>
+        <tag k="name" v="Central &amp; Square"/>
+        <tag k="railway:ref" v="CS"/>
+        <tag k="ref:IFOPT" v="de:1:8:2"/>
+        <tag k="uic_ref" v="8000100"/>
+    </node>
+    <node id="4" lat="49.000000" lon="8.403000">
+        <tag k="highway" v="bus_stop"/>
+        <tag k="bus" v="yes"/>
+    </node>
+    <node id="5" lat="49.000000" lon="8.404000"/>
+    <way id="100">
+        <nd ref="1"/>
+        <nd ref="2"/>
+        <nd ref="3"/>
+        <nd ref="4"/>
+        <nd ref="5"/>
+        <tag k="highway" v="residential"/>
+        <tag k="oneway" v="yes"/>
+    </way>
+    <relation id="101">
+        <member type="node" ref="2" role="stop"/>
+        <member type="node" ref="3" role="stop"/>
+        <member type="node" ref="4" role="stop"/>
+        <member type="way" ref="100" role=""/>
+        <tag k="type" v="route"/>
+        <tag k="route" v="bus"/>
+        <tag k="ref" v="T"/>
+    </relation>
+</osm>
