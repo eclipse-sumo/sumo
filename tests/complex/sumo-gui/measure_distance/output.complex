@@ -1,6 +1,6 @@
  Retrying in 1 seconds
-Measure button: False
-Preview drawn: False
-Line drawn: False
-Line kept on move: False
+Measure button: True
+Preview drawn: True
+Line drawn: True
+Line kept on move: True
 Cleared by Escape: True
