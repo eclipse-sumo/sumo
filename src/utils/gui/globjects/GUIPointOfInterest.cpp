@@ -80,8 +80,8 @@ GUIPointOfInterest::getCenteringBoundary() const {
     Boundary b;
     b.add(x(), y());
     if (getShapeImgFile() != DEFAULT_IMG_FILE) {
-        b.growWidth(myHalfImgWidth);
-        b.growHeight(myHalfImgHeight);
+        b.growWidth(MAX2(myHalfImgWidth, POSITION_EPS));
+        b.growHeight(MAX2(myHalfImgHeight, POSITION_EPS));
     } else {
         b.grow(3);
     }
