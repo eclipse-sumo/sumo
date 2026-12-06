@@ -1,0 +1,1 @@
+--info-file data.txt --output out.rou.xml --lastpos --length 4.5 --mingap 1.5 tools/import/citybrain/citybrain_infostep.py
