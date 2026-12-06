@@ -1121,6 +1121,8 @@ GUI Only Options:
   --gui-testing                        Enable overlay for screen recognition
   --gui-testing-debug                  Enable output messages during
                                         GUI-Testing
+  --gui-testing-debug-gl               Enable output messages during
+                                        GUI-Testing specific of gl functions
   --gui-testing.setting-output FILE    Save gui settings in the given settings
                                         output file
 
