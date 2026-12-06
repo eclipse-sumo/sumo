@@ -35,9 +35,9 @@ Ride Statistics (avg of 2 rides):
  RouteLength: 945.61
  Duration: 246.50
  Bike: 2
-DijkstraRouter answered 4 queries and explored 26.00 edges on average.
+DijkstraRouter answered 4 queries and explored 19.50 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
-DijkstraRouter answered 4 queries and explored 992.00 edges on average.
+DijkstraRouter answered 4 queries and explored 910.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 DijkstraRouter answered 10 queries and explored 19.80 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
