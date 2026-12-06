@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-01-16T20:36:32.192686+01:00 by Eclipse SUMO marouter v1_25_0+1009-ba488cb69e4
+<!-- generated on 2026-12-06T21:16:07.298671+00:00 by Eclipse SUMO marouter v1_29_0+0074-6ecfa7b9691c
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -35,6 +35,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="0" vClass="passenger">
+        <param key="draught" value="15"/>
+    </vType>
     <vehicle id="0" type="0" depart="0.00" departLane="free" departSpeed="max">
         <routeDistribution>
             <route cost="124.65" probability="1.00000000" edges="absBeg middle end absEnd"/>
