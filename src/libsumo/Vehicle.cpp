@@ -2238,6 +2238,48 @@ Vehicle::setSignals(const std::string& vehID, int signals) {
 }
 
 
+static double
+getLaneStartOffset(const MSLane* lane) {
+    double offset = 0.;
+    const MSLane* firstInternal = lane->getFirstInternalInConnection(offset);
+    if (firstInternal != nullptr) {
+        const MSLane* predecessor = firstInternal->getCanonicalPredecessorLane();
+        if (predecessor != nullptr) {
+            offset += predecessor->getLength();
+        }
+    }
+    return offset;
+}
+
+
+static double
+getDistanceBetweenLaneStarts(const MSRoute& route, const MSLane* fromLane, const MSLane* toLane,
+                             MSRouteIterator fromEdge, const MSRouteIterator& toEdge) {
+    double distance = getLaneStartOffset(toLane);
+    if (fromEdge == toEdge) {
+        return distance - getLaneStartOffset(fromLane);
+    }
+    const MSLane* internalLane = nullptr;
+    if (fromLane->isInternal()) {
+        internalLane = fromLane;
+    } else if (fromEdge + 1 == toEdge && !toLane->isInternal()) {
+        internalLane = fromLane->getInternalFollowingLane(toLane);
+    }
+    if (internalLane != nullptr) {
+        // Account for the actual lanes of the first junction when they are known.
+        double junctionDistance = fromLane->isInternal() ? 0. : fromLane->getLength();
+        while (internalLane != nullptr && internalLane->isInternal()) {
+            junctionDistance += internalLane->getLength();
+            internalLane = internalLane->getCanonicalSuccessorLane();
+        }
+        if (internalLane != nullptr && &internalLane->getEdge() == *(fromEdge + 1)) {
+            return distance + junctionDistance + route.getDistanceBetween(0., 0., fromEdge + 1, toEdge);
+        }
+    }
+    return distance + route.getDistanceBetween(0., 0., fromEdge, toEdge) - getLaneStartOffset(fromLane);
+}
+
+
 void
 Vehicle::moveTo(const std::string& vehID, const std::string& laneID, double pos, int reason) {
     MSBaseVehicle* vehicle = Helper::getVehicle(vehID);
@@ -2278,18 +2320,22 @@ Vehicle::moveTo(const std::string& vehID, const std::string& laneID, double pos,
     Position oldPos = vehicle->getPosition();
     veh->onRemovalFromNet(MSMoveReminder::NOTIFICATION_TELEPORT);
     if (veh->getLane() != nullptr) {
-        // correct odometer which gets incremented via onRemovalFromNet->leaveLane
-        veh->addToOdometer(-veh->getLane()->getLength());
+        const MSLane* oldLane = veh->getLane();
+        double laneDistance = 0.;
+        if (veh->hasDeparted()) {
+            const MSRouteIterator& oldEdge = veh->getCurrentRouteEdge();
+            const MSRoute& route = veh->getRoute();
+            laneDistance = oldEdge <= it
+                           ? getDistanceBetweenLaneStarts(route, oldLane, l, oldEdge, it)
+                           : -getDistanceBetweenLaneStarts(route, l, oldLane, it, oldEdge);
+        }
+        // Replace the full lane length added by leaveLane with the displacement between lane starts.
+        veh->addToOdometer(laneDistance - oldLane->getLength());
         veh->getMutableLane()->removeVehicle(veh, MSMoveReminder::NOTIFICATION_TELEPORT, false);
     } else {
         veh->setTentativeLaneAndPosition(l, pos);
     }
-    const int oldRouteIndex = veh->getRoutePosition();
     const int newRouteIndex = (int)(it - veh->getRoute().begin());
-    if (oldRouteIndex > newRouteIndex) {
-        // more odometer correction needed
-        veh->addToOdometer(-l->getLength());
-    }
     veh->resetRoutePosition(newRouteIndex, veh->getParameter().departLaneProcedure);
     if (!veh->isOnRoad()) {
         MSNet::getInstance()->getInsertionControl().alreadyDeparted(veh);
