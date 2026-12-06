@@ -104,6 +104,9 @@ jobs:
       run: |
         cd sumo/cmake-build
         make -j4
+        if [[ "${{ matrix.os }}" == "ubuntu-latest" && "${{ matrix.build_type }}" == "full" && "${{ matrix.compiler }}" == "gcc" ]]; then
+          cmake --build . --target libtraci-jar
+        fi
         sudo make install
 
     - name: Building Examples and Unit Tests
