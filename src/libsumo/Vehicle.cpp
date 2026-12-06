@@ -36,6 +36,7 @@
 #include <microsim/MSEdgeWeightsStorage.h>
 #include <microsim/MSStop.h>
 #include <microsim/MSVehicle.h>
+#include <microsim/MSTrainHelper.h>
 #include <microsim/MSVehicleControl.h>
 #include <microsim/MSVehicleTransfer.h>
 #include <microsim/MSVehicleType.h>
@@ -151,6 +152,29 @@ Vehicle::getPosition(const std::string& vehID, const bool includeZ) {
 TraCIPosition
 Vehicle::getPosition3D(const std::string& vehID) {
     return getPosition(vehID, true);
+}
+
+
+TraCIPositionVector
+Vehicle::getShape(const std::string& vehID) {
+    const MSVehicle* veh = dynamic_cast<const MSVehicle*>(Helper::getVehicle(vehID));
+    TraCIPositionVector shape;
+    if (veh == nullptr || (veh->getVClass() & SVC_RAIL_CLASSES) == 0 || veh->getLane() == nullptr || !isVisible(veh)) {
+        return shape;
+    }
+    const auto& parameters = veh->getVehicleType().getParameter();
+    if (parameters.carriageLength <= 0 || parameters.carriageLength + parameters.carriageGap <= 0) {
+        shape.value.push_back(Helper::makeTraCIPosition(veh->getPosition()));
+        shape.value.push_back(Helper::makeTraCIPosition(veh->getBackPosition()));
+        return shape;
+    }
+    MSTrainHelper train(veh, -1, true);
+    shape.value.reserve(train.getCarriages().size() * 2);
+    for (const MSTrainHelper::Carriage* carriage : train.getCarriages()) {
+        shape.value.push_back(Helper::makeTraCIPosition(carriage->front));
+        shape.value.push_back(Helper::makeTraCIPosition(carriage->back));
+    }
+    return shape;
 }
 
 
@@ -2898,6 +2922,8 @@ Vehicle::handleVariable(const std::string& objID, const int variable, VariableWr
             return wrapper->wrapPosition(objID, variable, getPosition(objID));
         case VAR_POSITION3D:
             return wrapper->wrapPosition(objID, variable, getPosition(objID, true));
+        case VAR_SHAPE:
+            return wrapper->wrapPositionVector(objID, variable, getShape(objID));
         case VAR_ANGLE:
             return wrapper->wrapDouble(objID, variable, getAngle(objID));
         case VAR_SPEED:
