@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "/dev/shm/agy/worktrees/pr-20136/tests/../tests/complex/traci/vehicle/carriage_shape/runner.py", line 30, in <module>
-    assert traci.vehicle.getShape("train") == ()
-           ^^^^^^^^^^^^^^^^^^^^^^
-  File "/dev/shm/agy/worktrees/pr-20136/tools/traci/domain.py", line 140, in __getattribute__
-    attribute = object.__getattribute__(self, name)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'VehicleDomain' object has no attribute 'getShape'. Did you mean: 'getSlope'?
