@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/dev/shm/agy/worktrees/pr-20288/tests/../tests/complex/traci/lane/transient_permissions/runner.py", line 51, in <module>
+    traci.edge.setDisallowed("1si", "passenger", transient=True)
+TypeError: EdgeDomain.setDisallowed() got an unexpected keyword argument 'transient'
