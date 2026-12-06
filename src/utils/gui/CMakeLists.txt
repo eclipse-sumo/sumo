@@ -144,6 +144,10 @@ target_link_libraries(utils_gui PUBLIC utils_common utils_distribution utils_fox
 if (HAVE_CURL)
     target_link_libraries(utils_gui PUBLIC CURL::libcurl)
 endif ()
+if (FREETYPE_FOUND)
+    set_property(SOURCE div/GLHelper.cpp APPEND PROPERTY COMPILE_DEFINITIONS FONS_USE_FREETYPE_FALLBACK)
+    target_link_libraries(utils_gui PUBLIC Freetype::Freetype)
+endif ()
 
 add_subdirectory(events)
 add_subdirectory(cursors)
