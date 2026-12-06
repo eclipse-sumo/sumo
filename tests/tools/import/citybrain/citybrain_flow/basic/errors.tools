@@ -1,0 +1,10 @@
+sumo/tools/import/citybrain/citybrain_flow.py:53: ResourceWarning: unclosed file <_io.TextIOWrapper name='input_flows.txt' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(options.flowfile)):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+Traceback (most recent call last):
+  File "sumo/tools/import/citybrain/citybrain_flow.py", line 74, in <module>
+    if not main(get_options()):
+           ^^^^^^^^^^^^^^^^^^^
+  File "sumo/tools/import/citybrain/citybrain_flow.py", line 69, in main
+    sort_departs(tmpfile, outf)
+TypeError: sort_departs() missing 1 required positional argument: 'verbose'
