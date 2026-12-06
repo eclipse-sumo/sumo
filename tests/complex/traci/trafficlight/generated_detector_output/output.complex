@@ -1,0 +1,5 @@
+actuated switch intervals: [((0.0, 25.0),)]
+actuated periodic intervals: [((0.0, 7.0), (7.0, 14.0), (14.0, 21.0), (21.0, 25.0))]
+delay_based switch intervals: [((0.0, 26.0),)]
+delay_based reloaded sampledSeconds: 1.00
+delay_based periodic intervals: [((0.0, 7.0), (7.0, 14.0), (14.0, 21.0), (21.0, 25.0))]
