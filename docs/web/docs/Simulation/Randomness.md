@@ -14,9 +14,7 @@ generating random numbers. This random number generator (RNG) is
 initialized with a seed value which defaults to the (arbitrary) value
 **23423**. This setup makes all applications deterministic by default as
 the sequence of random numbers is fixed for a given seed. The seed may
-be changed using the option **--seed** {{DT_INT}}. When using the option **--random** the seed will be
-chosen based on the current system time resulting in truly random
-behavior.
+be changed using the option **--seed** {{DT_INT}}. With **--random**, each run draws a seed from the platform random device. Processes started in the same second can therefore generate different traffic.
 
 The simulation uses multiple RNG instances to decouple different
 simulation aspects
