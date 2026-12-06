@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-06T20:41:54.765576+00:00 by Eclipse SUMO sumo v1_29_0+0074-6ecfa7b9691c
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="/dev/shm/agy/worktrees/w-3672/tests/duarouter/person/personTrip/taz/input_net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="/dev/shm/agy/worktrees/w-3672/tests/duarouter/person/personTrip/taz_stops/input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <vehroute-output value="vehroutes.xml"/>
+        <vehroute-output.cost value="true"/>
+        <vehroute-output.skip-ptlines value="true"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <persons>
+        <pedestrian.model value="nonInteracting"/>
+    </persons>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="pt_taz" depart="0.00" arrival="108.00">
+        <walk edges="A0toB0" busStop="bs0" cost="9.60"/>
+        <ride from="A0toB0" to="C1toC2" busStop="bs1" intended="bus.0" depart="20.00" cost="50.40"/>
+        <walk edges="C1toC2" cost="81.60"/>
+    </person>
+
+    <person id="sink_depart_pt" depart="0.00" arrival="168.00">
+        <walk edges="A0toB0" busStop="bs0" cost="9.60"/>
+        <ride from="A0toB0" to="C1toC2" busStop="bs1" intended="bus.0" depart="20.00" cost="50.40"/>
+        <walk edges="C1toC2" cost="81.60"/>
+    </person>
+
+</routes>
