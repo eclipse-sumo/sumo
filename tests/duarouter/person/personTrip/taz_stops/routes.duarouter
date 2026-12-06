@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-06T20:37:21.343159+00:00 by Eclipse SUMO duarouter v1_29_0+0074-6ecfa7b9691c
+<!-- generated on 2026-12-06T20:42:37.871396+00:00 by Eclipse SUMO duarouter v1_29_0+0074-6ecfa7b9691c
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -37,17 +37,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <person id="pt_taz" depart="0.00">
         <walk cost="9.60" edges="A0toB0" busStop="bs0"/>
         <ride cost="50.40" busStop="bs1" intended="bus.0" depart="20.00"/>
-        <walk cost="81.60" edges="C1toC2" arrivalPos="90.50"/>
+        <walk cost="5.28" edges="C1toC2" arrivalPos="90.50"/>
     </person>
     <vehicle id="car_taz_0" depart="triggered">
         <route cost="0.00" edges="A0toA1 A1toB1 B1toC1 C1toC2"/>
     </vehicle>
     <person id="car_taz" depart="0.00">
-        <ride cost="30.54" from="A0toA1" to="C1toC2" lines="car_taz_0"/>
+        <ride cost="30.94" from="A0toA1" to="C1toC2" lines="car_taz_0"/>
     </person>
     <person id="sink_depart_pt" depart="0.00">
-        <walk cost="9.60" edges="A0toB0" busStop="bs0"/>
-        <ride cost="50.40" busStop="bs1" intended="bus.0" depart="20.00"/>
-        <walk cost="81.60" edges="C1toC2" arrivalPos="90.50"/>
+        <walk cost="78.72" edges="A0toB0" busStop="bs0"/>
+        <ride cost="41.28" busStop="bs1" intended="bus.1" depart="80.00"/>
+        <walk cost="5.28" edges="C1toC2" arrivalPos="90.50"/>
     </person>
 </routes>

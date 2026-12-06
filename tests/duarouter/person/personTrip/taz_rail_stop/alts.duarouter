@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-06T20:37:24.387215+00:00 by Eclipse SUMO duarouter v1_29_0+0074-6ecfa7b9691c
+<!-- generated on 2026-12-06T20:42:41.221917+00:00 by Eclipse SUMO duarouter v1_29_0+0074-6ecfa7b9691c
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -34,4 +34,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="rail_taz" depart="0.00">
+        <personTrip from="T_orig-source" to="T_dest-sink" modes="public" walkFactor="0.75" costs="103.71 456.29"/>
+    </person>
 </routes>
