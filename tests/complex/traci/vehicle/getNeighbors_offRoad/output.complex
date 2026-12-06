@@ -1,0 +1,8 @@
+ Retrying in 1 seconds
+onRoad getNeighbors: (('jumping', -7.5),)
+parked: True
+parked getNeighbors: (('l0', 7.508340609825847),)
+teleporting: True
+teleporting getNeighbors: (('cn1', 2.4993363299641285),)
+remoteOffRoad visible: True
+FatalTraCIError: Connection closed by SUMO.
