@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-06T22:26:03.755179+00:00 by Eclipse SUMO sumo v1_29_0+0074-6ecfa7b9691c
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <ssm_device>
+        <device.ssm.explicit value="ego"/>
+        <device.ssm.measures value="TTC DRAC PET"/>
+        <device.ssm.trajectories value="true"/>
+        <device.ssm.range value="70"/>
+        <device.ssm.file value="ssm.xml"/>
+    </ssm_device>
+
+</sumoConfiguration>
+-->
+
+<SSMLog>
+    <conflict begin="0.00" end="12.00" ego="ego" foe="foe2">
+        <timeSpan values="0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00 9.00 10.00 11.00 12.00"/>
+        <typeSpan values="6 6 6 3 3 3 3 3 3 3 3 3 3"/>
+        <egoPosition values="95.45,23.40 100.45,23.40 105.45,23.40 110.45,23.40 115.45,23.40 120.45,23.40 125.45,23.40 130.45,23.40 135.45,23.40 140.45,23.40 145.45,23.40 150.45,23.40 155.45,23.40"/>
+        <egoVelocity values="5.00,0.00 5.00,0.00 5.00,0.00 5.00,0.00 5.00,0.00 5.00,0.00 5.00,0.00 5.00,0.00 5.00,0.00 5.00,0.00 5.00,0.00 5.00,0.00 5.00,0.00"/>
+        <foePosition values="5.00,23.40 23.50,23.40 38.80,27.88 67.01,42.93 86.19,33.22 96.33,27.81 97.43,27.23 97.43,27.23 99.76,25.81 104.39,23.59 112.18,23.40 121.27,23.40 128.36,23.40"/>
+        <foeVelocity values="18.50,0.00 18.50,0.00 13.28,8.06 12.39,6.61 8.42,-4.49 4.45,-2.38 0.48,-0.26 0.00,0.00 2.27,-1.27 4.70,-2.22 7.80,0.00 9.09,0.00 7.09,0.00"/>
+        <conflictPoint values="106.50,23.40 106.50,23.40 106.50,23.40 105.45,23.40 110.45,23.40 115.45,23.40 120.45,23.40 125.45,23.40 130.45,23.40 135.45,23.40 140.45,23.40 145.45,23.40 150.45,23.40"/>
+        <TTCSpan values="4.23 3.23 3.14 2.65 4.28 410.53 NA NA NA 155.35 10.10 5.91 10.57"/>
+        <minTTC time="3.00" position="105.45,23.40" type="3" value="2.65" speed="5.00"/>
+        <DRACSpan values="1.60 2.09 1.68 1.70 0.53 0.00 NA NA NA 0.00 0.14 0.35 0.10"/>
+        <maxDRAC time="1.00" position="106.50,23.40" type="6" value="2.09" speed="5.00"/>
+        <PET time="NA" position="NA" type="NA" value="NA" speed="NA"/>
+    </conflict>
+    <conflict begin="2.00" end="12.00" ego="ego" foe="foe">
+        <timeSpan values="2.00 3.00 4.00 5.00 6.00 7.00 8.00 9.00 10.00 11.00 12.00"/>
+        <typeSpan values="3 3 3 3 3 3 3 3 3 3 3"/>
+        <egoPosition values="105.45,23.40 110.45,23.40 115.45,23.40 120.45,23.40 125.45,23.40 130.45,23.40 135.45,23.40 140.45,23.40 145.45,23.40 150.45,23.40 155.45,23.40"/>
+        <egoVelocity values="5.00,0.00 5.00,0.00 5.00,0.00 5.00,0.00 5.00,0.00 5.00,0.00 5.00,0.00 5.00,0.00 5.00,0.00 5.00,0.00 5.00,0.00"/>
+        <foePosition values="60.71,23.40 71.91,23.40 78.62,23.40 87.93,23.40 99.84,23.40 110.54,23.40 119.24,23.40 126.10,23.40 132.02,23.40 137.49,23.40 142.72,23.40"/>
+        <foeVelocity values="15.71,0.00 11.21,0.00 6.71,0.00 9.31,0.00 11.91,0.00 10.70,0.00 8.70,0.00 6.85,0.00 5.93,0.00 5.46,0.00 5.23,0.00"/>
+        <conflictPoint values="100.45,23.40 105.45,23.40 110.45,23.40 115.45,23.40 120.45,23.40 125.45,23.40 130.45,23.40 135.45,23.40 140.45,23.40 145.45,23.40 150.45,23.40"/>
+        <TTCSpan values="3.71 5.40 18.64 6.39 2.98 2.61 3.02 5.05 9.10 17.20 33.40"/>
+        <minTTC time="7.00" position="125.45,23.40" type="3" value="2.61" speed="5.00"/>
+        <DRACSpan values="1.44 0.57 0.05 0.34 1.16 1.09 0.61 0.18 0.05 0.01 0.00"/>
+        <maxDRAC time="2.00" position="100.45,23.40" type="3" value="1.44" speed="5.00"/>
+        <PET time="NA" position="NA" type="NA" value="NA" speed="NA"/>
+    </conflict>
+</SSMLog>

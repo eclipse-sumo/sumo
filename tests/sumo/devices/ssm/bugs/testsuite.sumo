@@ -14,6 +14,9 @@ ticket6416
 # crash on disconnected route
 ticket7836
 
+# upstream encounter search aborts too early on longer detour
+ticket7836b
+
 # emergency vehicle with bluelight device performs lane change that disrupts a follower relationship.
 ticket11336
 
