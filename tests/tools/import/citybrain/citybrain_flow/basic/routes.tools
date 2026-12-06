@@ -1,0 +1,16 @@
+<!-- generated on 2026-12-06 20:25:18.603307 by Eclipse SUMO citybrain_flow.py v1_29_0+0076-72f9c1056dd8
+  options: -f input_flows.txt -o out.rou.xml
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="DEFAULT_VEHTYPE" length="4" minGap="1"/>
+    <flow id="1" begin="0" end="300" period="10">
+        <route edges="e2 e4"/>
+    </flow>
+    <flow id="2" begin="60" end="360" period="20">
+        <route edges="e3 e1"/>
+    </flow>
+    <flow id="0" begin="120" end="600" period="15">
+        <route edges="e1 e2 e3"/>
+    </flow>
+</routes>
