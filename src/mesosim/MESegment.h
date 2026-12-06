@@ -533,9 +533,9 @@ public:
     /// @brief called when permissions change due to Rerouter or TraCI
     void updatePermissions();
 
-    /// @brief whether the traffic light should use normal junction control despite penalty options
-    void overrideTLSPenalty() {
-        myTLSPenalty = false;
+    /// @brief Set whether the active traffic light program uses averaged penalties.
+    void setTLSPenaltyEnabled(bool enabled) {
+        myTLSPenalty = enabled;
     }
 
     void setStartOffset(double offset) {

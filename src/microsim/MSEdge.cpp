@@ -126,6 +126,7 @@ void MSEdge::recalcCache() {
     }
     myLength = myLanes->front()->getLength();
     myEmptyTraveltime = myLength / MAX2(getSpeedLimit(), NUMERICAL_EPS);
+    myTimePenalty = 0;
     if (isNormal() && (MSGlobals::gUseMesoSim || MSGlobals::gTLSPenalty > 0)) {
         SUMOTime minorPenalty = 0;
         bool haveTLSPenalty = MSGlobals::gTLSPenalty > 0;
