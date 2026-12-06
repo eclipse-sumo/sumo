@@ -429,7 +429,11 @@ VehicleType::setParameter(const std::string& typeID, const std::string& name, co
             throw TraCIException("Invalid junctionModel parameter value '" + value + "' for type '" + typeID + " (should be numeric)'");
         }
     } else {
-        ((SUMOVTypeParameter&)getVType(typeID)->getParameter()).setParameter(name, value);
+        try {
+            getVType(typeID)->setParameter(name, value);
+        } catch (ProcessError& e) {
+            throw TraCIException(e.what());
+        }
     }
 }
 

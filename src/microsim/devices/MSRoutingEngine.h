@@ -209,6 +209,8 @@ public:
     * @see DijkstraRouter_ByProxi
     */
     static double getEffort(const MSEdge* const e, const SUMOVehicle* const v, double t);
+    static double getRestrictedEffort(const MSEdge* const e, const SUMOVehicle* const v, double t);
+    static double getRestrictedTravelTime(const MSEdge* const e, const SUMOVehicle* const v, double t);
     static double getEffortBike(const MSEdge* const e, const SUMOVehicle* const v, double t);
     static double getEffortExtra(const MSEdge* const e, const SUMOVehicle* const v, double t);
     static SUMOAbstractRouter<MSEdge, SUMOVehicle>::Operation myEffortFunc;
@@ -397,6 +399,9 @@ public:
     /// families' metrics (queries divert to the exact fallback until the
     /// families re-customize)
     static void invalidateCCHEdge(const MSEdge* e);
+
+    /// @brief Rebuild type-specific metrics after a numeric routing limit changes.
+    static void invalidateCCHRestrictions();
 private:
 
 private:
