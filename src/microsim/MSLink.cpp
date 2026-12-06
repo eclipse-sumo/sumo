@@ -880,6 +880,40 @@ MSLink::getLeaveTime(const SUMOTime arrivalTime, const double arrivalSpeed,
 }
 
 
+static bool
+ignoreRightOnRedApproach(const MSLink& straight, const MSLink& turn) {
+    if (straight.getState() != LINKSTATE_TL_GREEN_MINOR || turn.getState() != LINKSTATE_STOP
+            || straight.getDirection() != LinkDirection::STRAIGHT || turn.getDirection() != LinkDirection::RIGHT
+            || !straight.isEntryLink() || !turn.isEntryLink()
+            || straight.getJunction()->getType() != SumoXMLNodeType::TRAFFIC_LIGHT_RIGHT_ON_RED
+            || straight.getTLLogic() == nullptr || straight.getTLLogic() != turn.getTLLogic()
+            || straight.getLane() == turn.getLane() || &straight.getLane()->getEdge() != &turn.getLane()->getEdge()) {
+        return false;
+    }
+    // The turn must yield to the straight link before we can ignore its approach.
+    const auto& turnFoes = turn.getFoeLinks();
+    if (std::find(turnFoes.begin(), turnFoes.end(), &straight) == turnFoes.end()) {
+        return false;
+    }
+    const MSLink* straightExit = straight.getViaLane()->getLinkCont().front();
+    const MSLink* turnExit = turn.getViaLane()->getLinkCont().front();
+    if (!straightExit->isExitLink() || !turnExit->isExitLink()) {
+        // A later section can cross even if the initial sections are disjoint.
+        return false;
+    }
+    const auto& foeLanes = straightExit->getFoeLanes();
+    const auto foe = std::find(foeLanes.begin(), foeLanes.end(), turn.getViaLane());
+    if (foe == foeLanes.end()) {
+        return false;
+    }
+    // Keep the response matrix for signal-off priority and use the loaded conflict
+    // geometry to establish that both paths are clear of each other in this phase.
+    const auto& conflict = straightExit->getConflicts()[foe - foeLanes.begin()];
+    return conflict.flag == MSLink::CONFLICT_NO_INTERSECTION && conflict.foeConflictIndex >= 0
+           && turnExit->getConflicts()[conflict.foeConflictIndex].flag == MSLink::CONFLICT_NO_INTERSECTION;
+}
+
+
 bool
 MSLink::opened(SUMOTime arrivalTime, double arrivalSpeed, double leaveSpeed, double vehicleLength,
                double impatience, double decel, SUMOTime waitingTime, double posLat,
@@ -1044,6 +1078,9 @@ MSLink::opened(SUMOTime arrivalTime, double arrivalSpeed, double leaveSpeed, dou
     }
     const bool lastWasContRed = lastWasContState(LINKSTATE_TL_RED);
     for (const MSLink* const link : foeLinks) {
+        if (ignoreRightOnRedApproach(*this, *link)) {
+            continue;
+        }
         if (MSGlobals::gUseMesoSim) {
             if (link->haveRed()) {
                 continue;
@@ -1335,7 +1372,8 @@ MSLink::computeFoeArrivalTimeBraking(SUMOTime arrivalTime, const SUMOVehicle* fo
 bool
 MSLink::hasApproachingFoe(SUMOTime arrivalTime, SUMOTime leaveTime, double speed, double decel) const {
     for (const MSLink* const link : myFoeLinks) {
-        if (link->blockedAtTime(arrivalTime, leaveTime, speed, speed, myLane == link->getLane(), 0, decel, 0)) {
+        if (!ignoreRightOnRedApproach(*this, *link)
+                && link->blockedAtTime(arrivalTime, leaveTime, speed, speed, myLane == link->getLane(), 0, decel, 0)) {
             return true;
         }
     }
