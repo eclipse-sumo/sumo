@@ -44,6 +44,8 @@ set(netedit_SRCS
    GNEViewNetHelper.h
    GNEViewParent.cpp
    GNEViewParent.h
+   GNEWalkingPathCalculator.cpp
+   GNEWalkingPathCalculator.h
    netedit_main.cpp
 )
 
@@ -63,7 +65,7 @@ target_link_libraries(netedit gui_dialogs utils_gui_cursors utils_gui_shortcuts 
         netedit_elements netedit_elements_network netedit_elements_additional netedit_elements_demand netedit_elements_moving
         netedit_elements_data netedit_changes netedit_dialogs_run
         netedit_dialogs_tools netedit_dialogs_basic netedit_dialogs_file netedit_dialogs_fix netedit_dialogs_elements
-        netedit_dialogs_elements_lists netedit_dialogs_options netedit_tools netedit_dialogs utils_gui utils_vehicle utils_emissions utils_handlers
+        netedit_dialogs_elements_lists netedit_dialogs_options netedit_tools netedit_dialogs utils_gui router utils_vehicle utils_emissions utils_handlers
         utils_sysframe utils_options utils_xml
         utils_geom utils_shapes utils_common netwrite netimport netbuild
         ${TCMALLOC_LIBRARY} ${FOX_LIBRARY} ${GL2PS_LIBRARIES} ${BOOST_LIBRARIES})
