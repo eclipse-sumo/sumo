@@ -1,1 +1,9 @@
 Success.
+function import_gtfs called at Sun, 06 Dec 2026 11:12:57 +0000
+function import_gtfs finished after 0.015169 seconds
+function import_gtfs called at Sun, 06 Dec 2026 11:12:57 +0000
+function import_gtfs finished after 0.009799 seconds
+function precomputeRoutes called at Sun, 06 Dec 2026 11:12:58 +0000
+function precomputeRoutes finished after 2.036864 seconds
+function traceMap called at Sun, 06 Dec 2026 11:13:00 +0000
+function traceMap finished after 0.105743 seconds
