@@ -26,6 +26,7 @@
 #include <cassert>
 #include <algorithm>
 #include <functional>
+#include <limits>
 #include <utils/common/StdDefs.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/options/OptionsCont.h>
@@ -55,7 +56,9 @@
 #include "MSVehicleControl.h"
 #include "MSVehicleType.h"
 #include "MSEdge.h"
+#include "MSJunction.h"
 #include "MSLane.h"
+#include "MSLink.h"
 #include "MSMoveReminder.h"
 #include "MSEdgeWeightsStorage.h"
 #include "MSNet.h"
@@ -266,10 +269,104 @@ MSBaseVehicle::stopsAtEdge(const MSEdge* edge) const {
 }
 
 
+enum class RailSignalPassage {
+    NONE,
+    MIXED,
+    CONTROLLED,
+    RED
+};
+
+
+static RailSignalPassage
+getRailSignalPassage(const MSEdge& incoming, const MSEdge& outgoing, SUMOVehicleClass vClass) {
+    if (incoming.getToJunction()->getType() != SumoXMLNodeType::RAIL_SIGNAL) {
+        return RailSignalPassage::NONE;
+    }
+    bool controlled = false;
+    bool uncontrolled = false;
+    bool allRed = true;
+    for (const MSLane* lane : incoming.getLanes()) {
+        if (!lane->allowsVehicleClass(vClass)) {
+            continue;
+        }
+        for (const MSLink* link : lane->getLinkCont()) {
+            const MSLane* nextLane = link->getLane();
+            if (nextLane != nullptr && &nextLane->getEdge() == &outgoing
+                    && nextLane->allowsVehicleClass(vClass) && (link->getPermissions() & vClass) != 0) {
+                if (link->isTLSControlled()) {
+                    controlled = true;
+                    allRed = allRed && link->haveRed();
+                } else {
+                    uncontrolled = true;
+                }
+            }
+        }
+    }
+    if (!controlled) {
+        return RailSignalPassage::NONE;
+    }
+    if (uncontrolled) {
+        return RailSignalPassage::MIXED;
+    }
+    return allRed ? RailSignalPassage::RED : RailSignalPassage::CONTROLLED;
+}
+
+
+static double
+getShortestPermittedLaneLength(const MSEdge& edge, SUMOVehicleClass vClass) {
+    double shortest = std::numeric_limits<double>::max();
+    for (const MSLane* lane : edge.getLanes()) {
+        if (lane->allowsVehicleClass(vClass)) {
+            shortest = MIN2(shortest, lane->getLength());
+        }
+    }
+    return shortest == std::numeric_limits<double>::max() ? 0. : shortest;
+}
+
+
+static MSRouteIterator
+getRailRerouteOrigin(const MSBaseVehicle& vehicle) {
+    const MSRoute& route = vehicle.getRoute();
+    const MSRouteIterator current = vehicle.getCurrentRouteEdge();
+    const MSLane* const lane = vehicle.getLane();
+    const SUMOVehicleClass vClass = vehicle.getVClass();
+    const double brakeGap = vehicle.getBrakeGap();
+    double distance = lane->getLength() - vehicle.getPositionOnLane();
+    MSRouteIterator first = current;
+    if (lane->isInternal() && first + 1 != route.end()) {
+        ++first;
+        distance += getShortestPermittedLaneLength(**first, vClass);
+    }
+    bool controlled = false;
+    for (auto it = first; it + 1 != route.end(); ++it) {
+        const auto next = it + 1;
+        const RailSignalPassage signal = getRailSignalPassage(**it, **next, vClass);
+        if (signal != RailSignalPassage::NONE) {
+            controlled = true;
+            if (signal == RailSignalPassage::RED || (signal == RailSignalPassage::CONTROLLED && distance >= brakeGap + POSITION_EPS)) {
+                // Preserve the route through the first signal where the train can still stop.
+                return next;
+            }
+        }
+        distance += getShortestPermittedLaneLength(**next, vClass);
+    }
+    const auto pastEnd = first + 1;
+    if (controlled || std::adjacent_find(route.begin(), pastEnd, [vClass](const MSEdge* from, const MSEdge* to) {
+        return getRailSignalPassage(*from, *to, vClass) != RailSignalPassage::NONE;
+    }) != pastEnd) {
+        // The remainder of a controlled block has no signal to protect a changed route.
+        return route.end();
+    }
+    return current;
+}
+
+
 bool
 MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<MSEdge, SUMOVehicle>& router, const bool onInit, const bool withTaz, const bool silent, const MSEdge* sink) {
     // check whether to reroute
     const MSEdge* source = nullptr;
+    MSRouteIterator sourceIt = myRoute->begin();
+    bool preserveRailPrefix = false;
     if (onInit) {
         if (withTaz) {
             source = MSEdge::dictionary(myParameter->fromTaz + "-source");
@@ -280,7 +377,18 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
             source = myRoute->getEdges().front();
         }
     } else {
-        source = *getRerouteOrigin();
+        sourceIt = getRerouteOrigin();
+        if (info == "device.rerouting" && isRailway(getVClass()) && getLane() != nullptr && !MSGlobals::gUseMesoSim) {
+            const MSRouteIterator railOrigin = getRailRerouteOrigin(*this);
+            if (railOrigin != sourceIt) {
+                if (railOrigin == myRoute->end()) {
+                    return false;
+                }
+                sourceIt = railOrigin;
+                preserveRailPrefix = true;
+            }
+        }
+        source = *sourceIt;
     }
     if (sink == nullptr) {
         sink = withTaz ? MSEdge::dictionary(myParameter->toTaz + "-sink") : myRoute->getLastEdge();
@@ -289,13 +397,16 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
         }
     }
     // on insertion, the new route is compared against the complete loaded route
-    ConstMSEdgeVector oldEdgesRemaining(onInit ? myRoute->begin() : (source == *myCurrEdge ? myCurrEdge : myCurrEdge + 1), myRoute->end());
+    const MSRouteIterator oldStart = onInit ? myRoute->begin()
+                                     : (preserveRailPrefix || source == *myCurrEdge ? myCurrEdge : myCurrEdge + 1);
+    ConstMSEdgeVector oldEdgesRemaining(oldStart, myRoute->end());
     ConstMSEdgeVector edges;
     if (source != sink || !sink->prohibits(this)) {
         edges.push_back(source);
     }
     std::vector<StopEdgeInfo> stops;
     std::set<int> jumps;
+    auto stopIt = myStops.begin();
 
 
     double sourcePos = getPositionOnLane();
@@ -306,7 +417,7 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
 #endif
     if (onInit && myParameter->departPosProcedure == DepartPosDefinition::GIVEN) {
         sourcePos = myParameter->departPos;
-    } else if (getLane() != nullptr && source != &getLane()->getEdge()) {
+    } else if (preserveRailPrefix || (getLane() != nullptr && source != &getLane()->getEdge())) {
         // routing starts on the next edge
         sourcePos = 0;
     }
@@ -314,6 +425,34 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
         double firstPos = INVALID_DOUBLE;
         double lastPos = INVALID_DOUBLE;
         stops = getStopEdges(firstPos, lastPos, jumps);
+        if (preserveRailPrefix) {
+            // Stops on the preserved edges keep their existing route occurrences.
+            while (stopIt != myStops.end() && stopIt->edge < sourceIt) {
+                if (stopIt->pars.jump >= 0) {
+                    return false;
+                }
+                ++stopIt;
+            }
+            if (stopIt != myStops.begin()) {
+                auto firstRoutedStop = stops.end();
+                if (stopIt != myStops.end()) {
+                    firstRoutedStop = std::find_if(stops.begin(), stops.end(), [&](const StopEdgeInfo& stop) {
+                        return stop.stopPar == &stopIt->pars;
+                    });
+                    if (firstRoutedStop == stops.end()) {
+                        return false;
+                    }
+                    firstPos = stopIt->parkingarea != nullptr ? MAX2(0., firstRoutedStop->pos) : firstRoutedStop->pos;
+                }
+                const int fixedStops = (int)(firstRoutedStop - stops.begin());
+                stops.erase(stops.begin(), firstRoutedStop);
+                std::set<int> remainingJumps;
+                for (const int jump : jumps) {
+                    remainingJumps.insert(jump - fixedStops);
+                }
+                jumps.swap(remainingJumps);
+            }
+        }
         if (stops.size() > 0) {
             if (MSGlobals::gUseMesoSim && isStopped()) {
                 sourcePos = getNextStop().pars.endPos;
@@ -353,9 +492,18 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
         }
         // via takes precedence over stop edges
         // there is a consistency check in MSRouteHandler::addStop that warns when a stop edge is not part of the via edges
-        for (std::vector<std::string>::const_iterator it = myParameter->via.begin(); it != myParameter->via.end(); ++it) {
+        auto firstVia = myParameter->via.begin();
+        if (preserveRailPrefix) {
+            // Ordered waypoints already visited or covered by the preserved edges need no new route.
+            for (auto edge = myRoute->begin(); edge != sourceIt && firstVia != myParameter->via.end(); ++edge) {
+                if ((*edge)->getID() == *firstVia) {
+                    ++firstVia;
+                }
+            }
+        }
+        for (auto it = firstVia; it != myParameter->via.end(); ++it) {
             MSEdge* viaEdge = MSEdge::dictionary(*it);
-            if ((viaEdge == source && it == myParameter->via.begin()) || (viaEdge == sink && myParameter->via.end() - it == 1)) {
+            if ((viaEdge == source && it == firstVia) || (viaEdge == sink && myParameter->via.end() - it == 1)) {
                 continue;
             }
             assert(viaEdge != 0);
@@ -386,7 +534,6 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
     }
 #endif
     int stopIndex = -1;
-    auto stopIt = myStops.begin();
     SUMOTime startTime = t;
     bool hasSkipped = false;
     const double origSourcePos = sourcePos;
@@ -501,6 +648,9 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
     }
     if (!edges.empty() && edges.back()->isTazConnector()) {
         edges.pop_back();
+    }
+    if (preserveRailPrefix && !edges.empty()) {
+        edges.insert(edges.begin(), myCurrEdge, sourceIt);
     }
     const double routeCost = router.recomputeCosts(edges, this, t);
     // trips have no loaded route to compare against when routed on insertion
