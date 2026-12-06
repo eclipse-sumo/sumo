@@ -158,18 +158,23 @@ public:
                 _IntermodalEdge* const tazDepart = getDepartConnector(edge);
                 _IntermodalEdge* const tazArrive = getArrivalConnector(edge);
                 const E* other = edge->getOtherTazConnector();
+                const E* const partner = other != nullptr ? other : edge;
                 _IntermodalEdge* const otherTazDepart = other != nullptr ? getDepartConnector(other) : tazDepart;
                 _IntermodalEdge* const otherTazArrive = other != nullptr ? getArrivalConnector(other) : tazArrive;
                 for (const E* out : edge->getSuccessors()) {
                     if (out->isNormal()) {
                         tazDepart->addSuccessor(getDepartConnector(out));
-                        getArrivalConnector(out)->addSuccessor(otherTazArrive);
+                        if (std::find(out->getSuccessors().begin(), out->getSuccessors().end(), partner) == out->getSuccessors().end()) {
+                            getArrivalConnector(out)->addSuccessor(otherTazArrive);
+                        }
                     }
                 }
                 for (const E* in : edge->getPredecessors()) {
                     if (in->isNormal()) {
                         getArrivalConnector(in)->addSuccessor(tazArrive);
-                        otherTazDepart->addSuccessor(getDepartConnector(in));
+                        if (std::find(in->getPredecessors().begin(), in->getPredecessors().end(), partner) == in->getPredecessors().end()) {
+                            otherTazDepart->addSuccessor(getDepartConnector(in));
+                        }
                     }
                 }
                 continue;
@@ -529,7 +534,8 @@ public:
         std::cout << "addAccess stopId=" << stopId << " stopEdge=" << stopEdge->getID() << " pos=" << pos << " length=" << length << " tag=" << toString(category)
                   << " access=" << isAccess << " tWait=" << taxiWait << "\n";
 #endif
-        if (myStopConnections.count(stopId) == 0) {
+        const bool isNewStop = myStopConnections.count(stopId) == 0;
+        if (isNewStop) {
             myStopConnections[stopId] = new StopEdge<E, L, N, V>(stopId, myNumericalID++, stopEdge, startPos, endPos);
             addEdge(myStopConnections[stopId]);
         }
@@ -619,6 +625,21 @@ public:
                         }
                     }
                 }
+                for (const E* const suc : stopEdge->getSuccessors()) {
+                    if (suc->isTazConnector()) {
+                        _IntermodalEdge* const tazArrive = getArrivalConnector(suc);
+                        if (prevArr->removeSuccessor(tazArrive)) {
+                            arrConn->addSuccessor(tazArrive);
+                        }
+                        const E* const partner = suc->getOtherTazConnector() != nullptr ? suc->getOtherTazConnector() : suc;
+                        if (std::find(stopEdge->getPredecessors().begin(), stopEdge->getPredecessors().end(), partner) == stopEdge->getPredecessors().end()) {
+                            _IntermodalEdge* const otherTazDepart = getDepartConnector(partner);
+                            if (otherTazDepart->removeSuccessor(prevDep)) {
+                                otherTazDepart->addSuccessor(depConn);
+                            }
+                        }
+                    }
+                }
                 addConnectors(depConn, arrConn, splitIndex + 1);
             }
         } else {
@@ -631,6 +652,11 @@ public:
                 ++splitIt;
             }
             splitList.insert(splitIt, stopConn);
+            if (isNewStop && !isAccess) {
+                for (_IntermodalEdge* const tazSuc : getArrivalConnector(stopEdge)->getSuccessors(SVC_IGNORING)) {
+                    stopConn->addSuccessor(tazSuc);
+                }
+            }
 
             if (!isAccess && (transferWalkTaxi || transferCarWalk || transferTaxiWalk)) {
                 _IntermodalEdge* carEdge =  myCarLookup[stopEdge];
