@@ -111,6 +111,8 @@ The stop flags are a bitset with the following additive components
 - 32 : chargingStation (Edge ID is re-purposed as chargingStation ID)
 - 64 : parkingArea (Edge ID is re-purposed as parkingArea ID)
 
+The `parkingArea` flag implies `parking`. Vehicles stay on the lane at a parking area configured with `onRoad="true"`.
+
 ### change lane (0x13)
 
 |         byte          |       integer        |       byte        |    byte    |        byte         |       double        |             byte             |             byte              |
