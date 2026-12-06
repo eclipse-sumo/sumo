@@ -637,8 +637,8 @@ public:
     /** @brief Returns the vehicle class permissions for this lane
      * @return This lane's allowed vehicle classes
      */
-    inline SVCPermissions getPermissions() const {
-        return myPermissions;
+    inline SVCPermissions getPermissions(bool original = false) const {
+        return original ? myOriginalPermissions : myPermissions;
     }
 
     /** @brief Returns the vehicle class permissions for changing to the left neighbour lane
@@ -940,11 +940,12 @@ public:
      * @param[in] transientID The id of the permission-modification or the special value PERMANENT
      */
     void setPermissions(SVCPermissions permissions, long long transientID);
+    void setTraCIPermissions(SVCPermissions permissions, bool transient);
     void resetPermissions(long long transientID);
     bool hadPermissionChanges() const;
 
     /** @brief Propagate a permission change of this lane to internal lanes that mirror it */
-    void updateInternalLanePermissions(SVCPermissions oldPermissions);
+    void updatePermissions(long long transientID);
 
     /** @brief Sets the permissions for changing to the left neighbour lane
      * @param[in] permissions The new permissions
@@ -1417,6 +1418,7 @@ public:
 
     static const long CHANGE_PERMISSIONS_PERMANENT = 0;
     static const long CHANGE_PERMISSIONS_GUI = 1;
+    static const long CHANGE_PERMISSIONS_TRACI = 2;
 
 protected:
     /// moves myTmpVehicles int myVehicles after a lane change procedure
