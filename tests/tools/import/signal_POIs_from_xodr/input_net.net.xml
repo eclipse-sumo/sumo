@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-06T21:56:17.244146+00:00 by Eclipse SUMO netconvert v1_29_0+0074-6ecfa7b9691c
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <opendrive-files value="opendrive.xodr"/>
+    </input>
+
+    <output>
+        <output-file value="input_net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-turnarounds.except-deadend value="true"/>
+    </junctions>
+
+    <formats>
+        <opendrive.position-ids value="true"/>
+    </formats>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" rectangularLaneCut="true" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,75.00,0.00" origBoundary="0.00,0.00,75.00,0.00" projParameter="!"/>
+
+    <type id="driving" priority="1" speed="13.89" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" width="3.65"/>
+
+    <edge id=":10.20.00_0" function="internal">
+        <lane id=":10.20.00_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="0.10" width="3.50" shape="20.00,-5.25 20.00,-5.25">
+            <param key="signalID" value="sig_inner"/>
+        </lane>
+        <lane id=":10.20.00_0_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="0.10" width="3.50" shape="20.00,-1.75 20.00,-1.75">
+            <param key="signalID" value="sig_inner"/>
+        </lane>
+    </edge>
+    <edge id=":20.10_0" function="internal">
+        <lane id=":20.10_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="8.00" width="3.70" shape="46.00,-1.75 54.00,-1.85"/>
+    </edge>
+
+    <edge id="-10.0.00" from="10.begin" to="10.20.00" priority="1" type="driving">
+        <lane id="-10.0.00_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="20.00" width="3.50" shape="0.00,-5.25 20.00,-5.25" type="driving"/>
+        <lane id="-10.0.00_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="20.00" width="3.50" shape="0.00,-1.75 20.00,-1.75" type="driving"/>
+    </edge>
+    <edge id="-10.20.00" from="10.20.00" to="20.10" priority="1" type="driving">
+        <lane id="-10.20.00_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="26.00" width="3.50" shape="20.00,-5.25 46.00,-5.25" type="driving"/>
+        <lane id="-10.20.00_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="26.00" width="3.50" shape="20.00,-1.75 46.00,-1.75" type="driving"/>
+    </edge>
+    <edge id="-20.0.00" from="20.10" to="20.end" priority="1" type="driving">
+        <lane id="-20.0.00_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="21.00" width="3.70" shape="54.00,-1.85 75.00,-1.85" type="driving"/>
+    </edge>
+
+    <tlLogic id="10.20.00" type="static" programID="0" offset="0">
+        <phase duration="82" state="GG"/>
+        <phase duration="3"  state="yy"/>
+        <phase duration="5"  state="rr"/>
+        <param key="linkSignalID:0" value="sig_inner"/>
+        <param key="linkSignalID:1" value="sig_inner"/>
+    </tlLogic>
+
+    <junction id="10.20.00" type="traffic_light" x="20.00" y="0.00" incLanes="-10.0.00_0 -10.0.00_1" intLanes=":10.20.00_0_0 :10.20.00_0_1" shape="20.00,0.00 20.00,-7.00 20.00,0.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="10.begin" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-7.00"/>
+    <junction id="20.10" type="priority" x="50.00" y="0.00" incLanes="-10.20.00_0 -10.20.00_1" intLanes=":20.10_0_0" shape="54.00,0.00 54.00,-3.70 50.96,-4.56 49.04,-6.14 47.79,-6.76 46.00,-7.00 46.00,0.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="20.end" type="dead_end" x="75.00" y="0.00" incLanes="-20.0.00_0" intLanes="" shape="75.00,-3.70 75.00,0.00"/>
+
+    <connection from="-10.0.00" to="-10.20.00" fromLane="0" toLane="0" via=":10.20.00_0_0" tl="10.20.00" linkIndex="0" dir="s" state="O">
+        <param key="signalID" value="sig_inner"/>
+    </connection>
+    <connection from="-10.0.00" to="-10.20.00" fromLane="1" toLane="1" via=":10.20.00_0_1" tl="10.20.00" linkIndex="1" dir="s" state="O">
+        <param key="signalID" value="sig_inner"/>
+    </connection>
+    <connection from="-10.20.00" to="-20.0.00" fromLane="1" toLane="0" via=":20.10_0_0" dir="s" state="M"/>
+
+    <connection from=":10.20.00_0" to="-10.20.00" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":10.20.00_0" to="-10.20.00" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":20.10_0" to="-20.0.00" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
