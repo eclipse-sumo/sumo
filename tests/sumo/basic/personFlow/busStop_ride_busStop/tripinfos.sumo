@@ -22,43 +22,43 @@
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <personinfo id="p.0" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.06" duration="34.00" waitingTime="19.00" timeLoss="0.00" traveltime="14.00">
+    <personinfo id="p.0" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.06" duration="34.00" waitingTime="19.00" timeLoss="0.00" traveltime="14.00" routeLength="100.10" modes="public">
         <stop duration="1.00" arrival="1.00" arrivalPos="50.00" actType="waiting"/>
         <ride waitingTime="19.00" vehicle="b" depart="20.00" arrival="34.00" arrivalPos="60.00" duration="14.00" routeLength="100.10" timeLoss="0.00"/>
     </personinfo>
-    <personinfo id="p.1" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="0.94" duration="33.00" waitingTime="18.00" timeLoss="0.00" traveltime="14.00">
+    <personinfo id="p.1" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="0.94" duration="33.00" waitingTime="18.00" timeLoss="0.00" traveltime="14.00" routeLength="100.10" modes="public">
         <stop duration="1.00" arrival="2.00" arrivalPos="50.00" actType="waiting"/>
         <ride waitingTime="18.00" vehicle="b" depart="20.00" arrival="34.00" arrivalPos="60.00" duration="14.00" routeLength="100.10" timeLoss="0.00"/>
     </personinfo>
-    <personinfo id="p.2" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="1.01" duration="33.00" waitingTime="18.00" timeLoss="0.00" traveltime="14.00">
+    <personinfo id="p.2" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="1.01" duration="33.00" waitingTime="18.00" timeLoss="0.00" traveltime="14.00" routeLength="100.10" modes="public">
         <stop duration="1.00" arrival="2.00" arrivalPos="50.00" actType="waiting"/>
         <ride waitingTime="18.00" vehicle="b" depart="20.00" arrival="34.00" arrivalPos="60.00" duration="14.00" routeLength="100.10" timeLoss="0.00"/>
     </personinfo>
-    <personinfo id="p.3" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="1.08" duration="34.00" waitingTime="18.00" timeLoss="0.00" traveltime="15.00">
+    <personinfo id="p.3" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="1.08" duration="34.00" waitingTime="18.00" timeLoss="0.00" traveltime="15.00" routeLength="100.10" modes="public">
         <stop duration="1.00" arrival="2.00" arrivalPos="50.00" actType="waiting"/>
         <ride waitingTime="18.00" vehicle="b" depart="20.00" arrival="35.00" arrivalPos="60.00" duration="15.00" routeLength="100.10" timeLoss="0.00"/>
     </personinfo>
-    <personinfo id="p.4" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="1.03" duration="34.00" waitingTime="18.00" timeLoss="0.00" traveltime="15.00">
+    <personinfo id="p.4" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="1.03" duration="34.00" waitingTime="18.00" timeLoss="0.00" traveltime="15.00" routeLength="100.10" modes="public">
         <stop duration="1.00" arrival="2.00" arrivalPos="50.00" actType="waiting"/>
         <ride waitingTime="18.00" vehicle="b" depart="20.00" arrival="35.00" arrivalPos="60.00" duration="15.00" routeLength="100.10" timeLoss="0.00"/>
     </personinfo>
-    <personinfo id="p.5" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="0.83" duration="35.00" waitingTime="18.00" timeLoss="0.00" traveltime="16.00">
+    <personinfo id="p.5" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="0.83" duration="35.00" waitingTime="18.00" timeLoss="0.00" traveltime="16.00" routeLength="100.10" modes="public">
         <stop duration="1.00" arrival="2.00" arrivalPos="50.00" actType="waiting"/>
         <ride waitingTime="18.00" vehicle="b" depart="20.00" arrival="36.00" arrivalPos="60.00" duration="16.00" routeLength="100.10" timeLoss="0.00"/>
     </personinfo>
-    <personinfo id="p.6" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="1.05" duration="35.00" waitingTime="18.00" timeLoss="0.00" traveltime="16.00">
+    <personinfo id="p.6" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="1.05" duration="35.00" waitingTime="18.00" timeLoss="0.00" traveltime="16.00" routeLength="100.10" modes="public">
         <stop duration="1.00" arrival="2.00" arrivalPos="50.00" actType="waiting"/>
         <ride waitingTime="18.00" vehicle="b" depart="20.00" arrival="36.00" arrivalPos="60.00" duration="16.00" routeLength="100.10" timeLoss="0.00"/>
     </personinfo>
-    <personinfo id="p.7" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="0.89" duration="36.00" waitingTime="18.00" timeLoss="0.00" traveltime="17.00">
+    <personinfo id="p.7" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="0.89" duration="36.00" waitingTime="18.00" timeLoss="0.00" traveltime="17.00" routeLength="100.10" modes="public">
         <stop duration="1.00" arrival="2.00" arrivalPos="50.00" actType="waiting"/>
         <ride waitingTime="18.00" vehicle="b" depart="20.00" arrival="37.00" arrivalPos="60.00" duration="17.00" routeLength="100.10" timeLoss="0.00"/>
     </personinfo>
-    <personinfo id="p.8" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="0.94" duration="36.00" waitingTime="18.00" timeLoss="0.00" traveltime="17.00">
+    <personinfo id="p.8" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="0.94" duration="36.00" waitingTime="18.00" timeLoss="0.00" traveltime="17.00" routeLength="100.10" modes="public">
         <stop duration="1.00" arrival="2.00" arrivalPos="50.00" actType="waiting"/>
         <ride waitingTime="18.00" vehicle="b" depart="20.00" arrival="37.00" arrivalPos="60.00" duration="17.00" routeLength="100.10" timeLoss="0.00"/>
     </personinfo>
-    <personinfo id="p.9" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="0.86" duration="37.00" waitingTime="18.00" timeLoss="0.00" traveltime="18.00">
+    <personinfo id="p.9" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="0.86" duration="37.00" waitingTime="18.00" timeLoss="0.00" traveltime="18.00" routeLength="100.10" modes="public">
         <stop duration="1.00" arrival="2.00" arrivalPos="50.00" actType="waiting"/>
         <ride waitingTime="18.00" vehicle="b" depart="20.00" arrival="38.00" arrivalPos="60.00" duration="18.00" routeLength="100.10" timeLoss="0.00"/>
     </personinfo>

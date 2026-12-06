@@ -139,7 +139,7 @@
     </vehicle>
     <transportables type="person" state="1 2 1 0 1 0 0 0 0">
         <person id="p0.1" type="DEFAULT_PEDTYPE" depart="0.000" speedFactor="1.010400" state="192 1 0 14848 -1 1 27000 trip_1 27.0778">
-            <ride from="C1C2" to="B0C0" busStop="stop_B0C0" lines="taxi" routeLength="27.077758" vehicle="trip_1" started="27.000" ended="-1"/>
+            <ride from="C1C2" to="B0C0" busStop="stop_B0C0" lines="taxi" routeLength="27.077758" modes="taxi" vehicle="trip_1" started="27.000" ended="-1"/>
         </person>
     </transportables>
     <lane id=":C0_8_0">

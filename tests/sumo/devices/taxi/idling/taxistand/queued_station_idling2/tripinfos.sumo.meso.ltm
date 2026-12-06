@@ -86,34 +86,34 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <tripinfo id="taxi.9" depart="1.00" departLane="B1B0_0" departPos="0.00" departSpeed="4.71" departDelay="0.10" arrival="73.00" arrivalLane="B0B1_0" arrivalPos="100.00" arrivalSpeed="13.89" duration="72.00" routeLength="800.00" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="14.02" rerouteNo="3" devices="vehroute_taxi.9 tripinfo_taxi.9 routing_taxi.9 taxi_taxi.9" vType="taxi" speedFactor="1.00" vaporized="">
         <taxi customers="0" occupiedDistance="0.00" occupiedTime="0.00"/>
     </tripinfo>
-    <personinfo id="p.0" depart="100.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="900.00" timeLoss="-1" traveltime="-1">
+    <personinfo id="p.0" depart="100.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="900.00" timeLoss="-1" traveltime="-1" routeLength="-1.00" modes="">
         <ride waitingTime="900.00" vehicle="NULL" depart="-1" arrival="-1" arrivalPos="-1" duration="-1" routeLength="-1" timeLoss="-1"/>
     </personinfo>
-    <personinfo id="p.1" depart="300.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="700.00" timeLoss="-1" traveltime="-1">
+    <personinfo id="p.1" depart="300.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="700.00" timeLoss="-1" traveltime="-1" routeLength="-1.00" modes="">
         <ride waitingTime="700.00" vehicle="NULL" depart="-1" arrival="-1" arrivalPos="-1" duration="-1" routeLength="-1" timeLoss="-1"/>
     </personinfo>
-    <personinfo id="p.2" depart="500.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="500.00" timeLoss="-1" traveltime="-1">
+    <personinfo id="p.2" depart="500.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="500.00" timeLoss="-1" traveltime="-1" routeLength="-1.00" modes="">
         <ride waitingTime="500.00" vehicle="NULL" depart="-1" arrival="-1" arrivalPos="-1" duration="-1" routeLength="-1" timeLoss="-1"/>
     </personinfo>
-    <personinfo id="p.3" depart="700.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="300.00" timeLoss="-1" traveltime="-1">
+    <personinfo id="p.3" depart="700.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="300.00" timeLoss="-1" traveltime="-1" routeLength="-1.00" modes="">
         <ride waitingTime="300.00" vehicle="NULL" depart="-1" arrival="-1" arrivalPos="-1" duration="-1" routeLength="-1" timeLoss="-1"/>
     </personinfo>
-    <personinfo id="p.4" depart="900.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="100.00" timeLoss="-1" traveltime="-1">
+    <personinfo id="p.4" depart="900.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="100.00" timeLoss="-1" traveltime="-1" routeLength="-1.00" modes="">
         <ride waitingTime="100.00" vehicle="NULL" depart="-1" arrival="-1" arrivalPos="-1" duration="-1" routeLength="-1" timeLoss="-1"/>
     </personinfo>
-    <personinfo id="p.5" depart="-1" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="-1" timeLoss="-1" traveltime="-1">
+    <personinfo id="p.5" depart="-1" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="-1" timeLoss="-1" traveltime="-1" routeLength="-1.00" modes="">
         <ride waitingTime="-1" vehicle="NULL" depart="-1" arrival="-1" arrivalPos="-1" duration="-1" routeLength="-1" timeLoss="-1"/>
     </personinfo>
-    <personinfo id="p.6" depart="-1" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="-1" timeLoss="-1" traveltime="-1">
+    <personinfo id="p.6" depart="-1" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="-1" timeLoss="-1" traveltime="-1" routeLength="-1.00" modes="">
         <ride waitingTime="-1" vehicle="NULL" depart="-1" arrival="-1" arrivalPos="-1" duration="-1" routeLength="-1" timeLoss="-1"/>
     </personinfo>
-    <personinfo id="p.7" depart="-1" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="-1" timeLoss="-1" traveltime="-1">
+    <personinfo id="p.7" depart="-1" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="-1" timeLoss="-1" traveltime="-1" routeLength="-1.00" modes="">
         <ride waitingTime="-1" vehicle="NULL" depart="-1" arrival="-1" arrivalPos="-1" duration="-1" routeLength="-1" timeLoss="-1"/>
     </personinfo>
-    <personinfo id="p.8" depart="-1" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="-1" timeLoss="-1" traveltime="-1">
+    <personinfo id="p.8" depart="-1" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="-1" timeLoss="-1" traveltime="-1" routeLength="-1.00" modes="">
         <ride waitingTime="-1" vehicle="NULL" depart="-1" arrival="-1" arrivalPos="-1" duration="-1" routeLength="-1" timeLoss="-1"/>
     </personinfo>
-    <personinfo id="p.9" depart="-1" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="-1" timeLoss="-1" traveltime="-1">
+    <personinfo id="p.9" depart="-1" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="-1" timeLoss="-1" traveltime="-1" routeLength="-1.00" modes="">
         <ride waitingTime="-1" vehicle="NULL" depart="-1" arrival="-1" arrivalPos="-1" duration="-1" routeLength="-1" timeLoss="-1"/>
     </personinfo>
 </tripinfos>

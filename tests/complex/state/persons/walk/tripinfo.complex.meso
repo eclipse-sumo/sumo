@@ -34,13 +34,13 @@
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <personinfo id="walk_route" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="0.94" duration="155.00" waitingTime="0.00" timeLoss="1.53" traveltime="155.00">
+    <personinfo id="walk_route" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="0.94" duration="155.00" waitingTime="0.00" timeLoss="1.53" traveltime="155.00" routeLength="200.00" modes="walk">
         <walk depart="1.00" departPos="0.00" arrival="156.00" arrivalPos="200.00" duration="155.00" routeLength="200.00" timeLoss="1.53" maxSpeed="1.30" waitingTime="0.00"/>
     </personinfo>
-    <personinfo id="walk_trip" depart="2.00" type="DEFAULT_PEDTYPE" speedFactor="1.01" duration="715.00" waitingTime="0.00" timeLoss="2.41" traveltime="715.00">
+    <personinfo id="walk_trip" depart="2.00" type="DEFAULT_PEDTYPE" speedFactor="1.01" duration="715.00" waitingTime="0.00" timeLoss="2.41" traveltime="715.00" routeLength="1000.00" modes="walk">
         <walk depart="2.00" departPos="0.00" arrival="717.00" arrivalPos="200.00" duration="715.00" routeLength="1000.00" timeLoss="2.41" maxSpeed="1.40" waitingTime="0.00"/>
     </personinfo>
-    <personinfo id="walk_route_id" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.06" duration="954.00" waitingTime="0.00" timeLoss="3.06" traveltime="954.00">
+    <personinfo id="walk_route_id" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.06" duration="954.00" waitingTime="0.00" timeLoss="3.06" traveltime="954.00" routeLength="1400.00" modes="walk">
         <walk depart="0.00" departPos="0.00" arrival="954.00" arrivalPos="200.00" duration="954.00" routeLength="1400.00" timeLoss="3.06" maxSpeed="1.47" waitingTime="0.00"/>
     </personinfo>
 </tripinfos>

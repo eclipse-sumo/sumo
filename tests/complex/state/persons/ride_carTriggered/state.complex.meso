@@ -43,7 +43,7 @@
     </vehicle>
     <transportables type="person" state="1 1 0 0 0 0 0 0 0">
         <person id="persontrip_car" type="DEFAULT_PEDTYPE" depart="2.00" speedFactor="1.0600" state="262144 1 2000 0 -1 1 2000 persontrip_car_0 0">
-            <ride from="3/1to2/1" to="1/1to0/1" arrivalPos="200.00" lines="persontrip_car_0" routeLength="0.00" vehicle="persontrip_car_0" started="2.00" ended="-1"/>
+            <ride from="3/1to2/1" to="1/1to0/1" arrivalPos="200.00" lines="persontrip_car_0" routeLength="0.00" modes="car" vehicle="persontrip_car_0" started="2.00" ended="-1"/>
         </person>
     </transportables>
     <segment id="3/1to2/1:0">
