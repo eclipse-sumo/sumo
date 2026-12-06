@@ -30,6 +30,8 @@
 #include <utils/common/FileHelpers.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/StringTokenizer.h>
+#include <utils/common/iodevices/OutputDevice.h>
+#include <microsim/actions/Command_SaveTLCoupledDet.h>
 #include <microsim/output/MSInductLoop.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/MSNet.h>
@@ -141,6 +143,8 @@ MSActuatedTrafficLightLogic::init(NLDetectorBuilder& nb) {
     MSTrafficLightLogic::init(nb);
     initAttributeOverride();
     initSwitchingRules();
+    MSNet& net = *MSNet::getInstance();
+    const bool saveOnSwitch = myFile != "/dev/null" && !hasParameter("freq");
     // myTargets is computed lazily in decideNextPhase(): it is only needed for phases with multiple 'next' entries that
     // use the default switching algorithm
     if (myLanes.size() == 0) {
@@ -230,7 +234,13 @@ MSActuatedTrafficLightLogic::init(NLDetectorBuilder& nb) {
                 const double detLength = getDouble("detector-length:" + lane->getID(), detDefaultLength);
                 std::string id = myDetectorPrefix + "D" + toString(detEdgeIndex) + "." + toString(detLaneIndex);
                 loop = static_cast<MSInductLoop*>(nb.createInductLoop(id, placementLane, ilpos, detLength, "", myVehicleTypes, "", (int)PersonMode::NONE, myShowDetectors, true));
-                MSNet::getInstance()->getDetectorControl().add(SUMO_TAG_INDUCTION_LOOP, loop, myFile, myFreq);
+                if (saveOnSwitch) {
+                    net.getDetectorControl().add(SUMO_TAG_INDUCTION_LOOP, loop);
+                    new Command_SaveTLCoupledDet(net.getTLSControl().get(getID()),
+                                                 loop, net.getCurrentTimeStep(), OutputDevice::getDevice(myFile));
+                } else {
+                    net.getDetectorControl().add(SUMO_TAG_INDUCTION_LOOP, loop, myFile, myFreq);
+                }
             } else if (customID == NO_DETECTOR) {
                 continue;
             } else {
