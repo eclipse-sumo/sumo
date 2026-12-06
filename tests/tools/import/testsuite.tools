@@ -10,3 +10,6 @@ MATSim
 # tools for importing GTFS data
 GTFS
 dxf
+
+# vissim2poly.py
+vissim2poly
