@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-06T11:33:54.552858+00:00 by Eclipse SUMO sumo v1_29_0+0066-d12a6eb93b49
+<!-- generated on 2026-12-06T11:35:20.148833+00:00 by Eclipse SUMO sumo v1_29_0+0066-d12a6eb93b49
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -42,12 +42,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <vehicle id="second" type="v" depart="0.00" departPos="42.00" arrival="232.00">
-        <route cost="-1.00" savings="0.00" edges="E1 E2 E3 E4"/>
-        <stop parkingArea="pa_0" duration="200.00"/>
+    <vehicle id="second" type="v" depart="0.00" departPos="42.00" arrival="231.00">
+        <routeDistribution>
+            <route cost="28.94" savings="0.00" replacedOnEdge="E1" reason="rr_0:parkingAreaReroute" replacedAtTime="0.00" probability="0" edges="E1 E2 E3 E4"/>
+            <route cost="27.44" savings="1.50" edges="E1 E5 E6 E4"/>
+        </routeDistribution>
+        <stop parkingArea="pa_1" duration="200.00"/>
     </vehicle>
 
-    <vehicle id="first" type="v" depart="0.00" departPos="12.00" arrival="436.00">
+    <vehicle id="first" type="v" depart="0.00" departPos="12.00" arrival="234.00">
         <route cost="-1.00" savings="0.00" edges="E1 E2 E3 E4"/>
         <stop parkingArea="pa_0" duration="200.00"/>
     </vehicle>
