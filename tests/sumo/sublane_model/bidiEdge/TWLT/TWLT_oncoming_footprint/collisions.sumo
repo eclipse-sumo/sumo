@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<collisions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/collision_file.xsd">
+    <collision time="694.00" type="frontal" lane="-E1_1" pos="13.59" collider="b.13" victim="a.16" colliderType="DEFAULT_VEHTYPE" victimType="DEFAULT_VEHTYPE" colliderSpeed="3.95" victimSpeed="0.00" colliderFront="3129.21,1850.00" colliderBack="3124.21,1850.00" victimFront="3127.83,1851.20" victimBack="3132.83,1851.20"/>
+</collisions>

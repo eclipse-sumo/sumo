@@ -1,0 +1,2 @@
+Warning: Vehicle 'b.13' performs emergency braking on lane 'E1_1' with decel=9.00, wished=4.50, severity=1.00, time=694.00.
+Warning: Vehicle 'b.13'; frontal collision with vehicle 'a.16', lane='-E1_1', gap=-8.62, latGap=-0.60, time=694.00, stage=move.

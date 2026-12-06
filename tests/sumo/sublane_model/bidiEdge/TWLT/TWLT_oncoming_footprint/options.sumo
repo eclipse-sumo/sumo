@@ -1,0 +1,2 @@
+--net-file "$SUMO_HOME/tests/sumo/sublane_model/bidiEdge/TWLT/TWLT_insertion2/net.net.xml" --load-state input_state.xml --seed 28
+--collision.action warn --collision.mingap-factor 0 --collision-output collisions.xml --time-to-teleport -1 --end 725 --tripinfo-output tripinfos.xml --verbose false --no-step-log
