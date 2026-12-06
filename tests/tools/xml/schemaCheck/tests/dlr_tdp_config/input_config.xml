@@ -1,0 +1,12 @@
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+    <input>
+        <dlr-navteq-prefix value="source"/>
+    </input>
+    <output>
+        <dlr-tdp-output value="target"/>
+    </output>
+    <formats>
+        <dlr-navteq.keep-length value="true"/>
+        <dlr-tdp.tolerant-permissions value="true"/>
+    </formats>
+</netconvertConfiguration>

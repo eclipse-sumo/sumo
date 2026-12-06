@@ -1,1 +1,2 @@
---dlr-navteq-output=elmar_output -e input_plain.edg.xml -n input_plain.nod.xml
+--dlr-tdp-output=elmar_output -e input_plain.edg.xml -n input_plain.nod.xml
+--dlr-tdp.version 6.5 --dlr-tdp.precision 2

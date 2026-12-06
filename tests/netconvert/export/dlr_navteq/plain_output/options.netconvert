@@ -1,2 +1,2 @@
---dlr-navteq.plain -p plain -s input_net.net.xml
+--dlr-tdp.plain -p plain -s input_net.net.xml
 --proj.plain-geo
