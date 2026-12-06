@@ -1,0 +1,39 @@
+<osm version="0.6" generator="SUMO test">
+    <node id="1" lat="52.0000" lon="13.0000" />
+    <node id="2" lat="52.0010" lon="13.0000" />
+    <node id="3" lat="52.0020" lon="13.0000" />
+    <node id="4" lat="52.0010" lon="12.9990" />
+    <node id="5" lat="52.0010" lon="13.0010" />
+    <way id="10">
+        <nd ref="1" />
+        <nd ref="2" />
+        <tag k="highway" v="primary" />
+        <tag k="oneway" v="yes" />
+        <tag k="lanes" v="3" />
+        <tag k="turn:lanes" v="left|through|through|right" />
+        <tag k="vehicle:lanes" v="yes|yes|no|yes" />
+        <tag k="bicycle:lanes" v="yes|no|designated|yes" />
+        <tag k="cycleway:lanes" v="no|no|lane|no" />
+    </way>
+    <way id="11">
+        <nd ref="2" />
+        <nd ref="3" />
+        <tag k="highway" v="primary" />
+        <tag k="oneway" v="yes" />
+        <tag k="lanes" v="1" />
+    </way>
+    <way id="12">
+        <nd ref="2" />
+        <nd ref="4" />
+        <tag k="highway" v="primary" />
+        <tag k="oneway" v="yes" />
+        <tag k="lanes" v="1" />
+    </way>
+    <way id="13">
+        <nd ref="2" />
+        <nd ref="5" />
+        <tag k="highway" v="primary" />
+        <tag k="oneway" v="yes" />
+        <tag k="lanes" v="1" />
+    </way>
+</osm>
