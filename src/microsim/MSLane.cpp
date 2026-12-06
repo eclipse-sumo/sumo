@@ -1723,8 +1723,8 @@ MSLane::detectCollisions(SUMOTime timestep, const std::string& stage) {
         return;
     }
 
-    std::set<const MSVehicle*, ComparatorNumericalIdLess> toRemove;
-    std::set<const MSVehicle*, ComparatorNumericalIdLess> toTeleport;
+    std::vector<Collision> collisions;
+    std::vector<IntermodalCollision> intermodalCollisions;
     if (mustCheckJunctionCollisions()) {
         myNeedsCollisionCheck = true; // always check
 #ifdef DEBUG_JUNCTION_COLLISIONS
@@ -1737,8 +1737,7 @@ MSLane::detectCollisions(SUMOTime timestep, const std::string& stage) {
 #endif
         assert(myLinks.size() == 1);
         const std::vector<const MSLane*>& foeLanes = myLinks.front()->getFoeLanes();
-        // save the iterator, it might get modified, see #8842
-        MSLane::AnyVehicleIterator end = anyVehiclesEnd();
+        const MSLane::AnyVehicleIterator end = anyVehiclesEnd();
         for (AnyVehicleIterator veh = anyVehiclesBegin(); veh != end; ++veh) {
             const MSVehicle* const collider = *veh;
             //std::cout << "   collider " << collider->getID() << "\n";
@@ -1751,7 +1750,7 @@ MSLane::detectCollisions(SUMOTime timestep, const std::string& stage) {
                               << " foePart=" << toString(foeLane->myPartialVehicles) << "\n";
                 }
 #endif
-                MSLane::AnyVehicleIterator foeEnd = foeLane->anyVehiclesEnd();
+                const MSLane::AnyVehicleIterator foeEnd = foeLane->anyVehiclesEnd();
                 for (MSLane::AnyVehicleIterator it_veh = foeLane->anyVehiclesBegin(); it_veh != foeEnd; ++it_veh) {
                     const MSVehicle* const victim = *it_veh;
                     if (victim == collider) {
@@ -1784,20 +1783,20 @@ MSLane::detectCollisions(SUMOTime timestep, const std::string& stage) {
                             // junction leader is the victim (collider must still be on junction)
                             assert(isInternal());
                             if (victim->getLane()->isInternal() && victim->isLeader(myLinks.front(), collider, -1)) {
-                                foeLane->handleCollisionBetween(timestep, stage, victim, collider, -1, 0, toRemove, toTeleport);
+                                collisions.push_back({foeLane, victim, collider, -1, 0});
                             } else {
-                                handleCollisionBetween(timestep, stage, collider, victim, -1, 0, toRemove, toTeleport);
+                                collisions.push_back({this, collider, victim, -1, 0});
                             }
                         }
                     }
                 }
-                detectPedestrianJunctionCollision(collider, colliderBoundary, foeLane, timestep, stage, toRemove, toTeleport);
+                detectPedestrianJunctionCollision(collider, colliderBoundary, foeLane, timestep, intermodalCollisions);
             }
             if (myLinks.front()->getWalkingAreaFoe() != nullptr) {
-                detectPedestrianJunctionCollision(collider, colliderBoundary, myLinks.front()->getWalkingAreaFoe(), timestep, stage, toRemove, toTeleport);
+                detectPedestrianJunctionCollision(collider, colliderBoundary, myLinks.front()->getWalkingAreaFoe(), timestep, intermodalCollisions);
             }
             if (myLinks.front()->getWalkingAreaFoeExit() != nullptr) {
-                detectPedestrianJunctionCollision(collider, colliderBoundary, myLinks.front()->getWalkingAreaFoeExit(), timestep, stage, toRemove, toTeleport);
+                detectPedestrianJunctionCollision(collider, colliderBoundary, myLinks.front()->getWalkingAreaFoeExit(), timestep, intermodalCollisions);
             }
         }
     }
@@ -1809,7 +1808,7 @@ MSLane::detectCollisions(SUMOTime timestep, const std::string& stage) {
             std::cout << SIMTIME << " detect pedestrian collisions stage=" << stage << " lane=" << getID() << "\n";
         }
 #endif
-        AnyVehicleIterator v_end = anyVehiclesEnd();
+        const AnyVehicleIterator v_end = anyVehiclesEnd();
         for (AnyVehicleIterator it_v = anyVehiclesBegin(); it_v != v_end; ++it_v) {
             const MSVehicle* v = *it_v;
             double back = v->getBackPositionOnLane(this);
@@ -1832,102 +1831,111 @@ MSLane::detectCollisions(SUMOTime timestep, const std::string& stage) {
                     continue;
                 }
                 const double gap = leader.second - length;
-                handleIntermodalCollisionBetween(timestep, stage, v, leader.first, gap, "sharedLane", toRemove, toTeleport);
+                intermodalCollisions.push_back({v, leader.first, gap, "sharedLane"});
             }
         }
     }
 
-    if (myVehicles.size() == 0) {
-        return;
-    }
-    if (!MSGlobals::gSublane) {
-        // no sublanes
-        VehCont::reverse_iterator lastVeh = myVehicles.rend() - 1;
-        for (VehCont::reverse_iterator pred = myVehicles.rbegin(); pred != lastVeh; ++pred) {
-            VehCont::reverse_iterator veh = pred + 1;
-            detectCollisionBetween(timestep, stage, *veh, *pred, toRemove, toTeleport);
-        }
-        if (myPartialVehicles.size() > 0) {
-            detectCollisionBetween(timestep, stage, *lastVeh, myPartialVehicles.front(), toRemove, toTeleport);
-        }
-        if (getBidiLane() != nullptr) {
-            // bidirectional railway
-            MSLane* bidiLane = getBidiLane();
-            if (bidiLane->getVehicleNumberWithPartials() > 0) {
-                for (auto veh = myVehicles.begin(); veh != myVehicles.end(); ++veh) {
-                    double high = (*veh)->getPositionOnLane(this);
-                    double low = (*veh)->getBackPositionOnLane(this);
-                    if (stage == MSNet::STAGE_MOVEMENTS) {
-                        // use previous back position to catch trains that
-                        // "jump" through each other
-                        low -= SPEED2DIST((*veh)->getSpeed());
-                    }
-                    for (AnyVehicleIterator veh2 = bidiLane->anyVehiclesBegin(); veh2 != bidiLane->anyVehiclesEnd(); ++veh2) {
-                        // self-collisions might legitemately occur when a long train loops back on itself
-                        if (*veh == *veh2 && !(*veh)->isRail()) {
-                            continue;
-                        }
-                        if ((*veh)->getLane() == (*veh2)->getLane() ||
-                                (*veh)->getLane() == (*veh2)->getBackLane() ||
-                                (*veh)->getBackLane() == (*veh2)->getLane()) {
-                            // vehicles are not in a bidi relation
-                            continue;
-                        }
-                        double low2 = myLength - (*veh2)->getPositionOnLane(bidiLane);
-                        double high2 = myLength - (*veh2)->getBackPositionOnLane(bidiLane);
+    if (myVehicles.size() > 0) {
+        if (!MSGlobals::gSublane) {
+            // no sublanes
+            VehCont::reverse_iterator lastVeh = myVehicles.rend() - 1;
+            for (VehCont::reverse_iterator pred = myVehicles.rbegin(); pred != lastVeh; ++pred) {
+                VehCont::reverse_iterator veh = pred + 1;
+                detectCollisionBetween(timestep, *veh, *pred, collisions);
+            }
+            if (myPartialVehicles.size() > 0) {
+                detectCollisionBetween(timestep, *lastVeh, myPartialVehicles.front(), collisions);
+            }
+            if (getBidiLane() != nullptr) {
+                // bidirectional railway
+                MSLane* bidiLane = getBidiLane();
+                if (bidiLane->getVehicleNumberWithPartials() > 0) {
+                    const AnyVehicleIterator bidiEnd = bidiLane->anyVehiclesEnd();
+                    for (auto veh = myVehicles.begin(); veh != myVehicles.end(); ++veh) {
+                        double high = (*veh)->getPositionOnLane(this);
+                        double low = (*veh)->getBackPositionOnLane(this);
                         if (stage == MSNet::STAGE_MOVEMENTS) {
                             // use previous back position to catch trains that
                             // "jump" through each other
-                            high2 += SPEED2DIST((*veh2)->getSpeed());
+                            low -= SPEED2DIST((*veh)->getSpeed());
                         }
-                        if (!(high < low2 || high2 < low)) {
+                        for (AnyVehicleIterator veh2 = bidiLane->anyVehiclesBegin(); veh2 != bidiEnd; ++veh2) {
+                            // self-collisions might legitemately occur when a long train loops back on itself
+                            if (*veh == *veh2 && !(*veh)->isRail()) {
+                                continue;
+                            }
+                            if ((*veh)->getLane() == (*veh2)->getLane() ||
+                                    (*veh)->getLane() == (*veh2)->getBackLane() ||
+                                    (*veh)->getBackLane() == (*veh2)->getLane()) {
+                                // vehicles are not in a bidi relation
+                                continue;
+                            }
+                            double low2 = myLength - (*veh2)->getPositionOnLane(bidiLane);
+                            double high2 = myLength - (*veh2)->getBackPositionOnLane(bidiLane);
+                            if (stage == MSNet::STAGE_MOVEMENTS) {
+                                // use previous back position to catch trains that
+                                // "jump" through each other
+                                high2 += SPEED2DIST((*veh2)->getSpeed());
+                            }
+                            if (!(high < low2 || high2 < low)) {
 #ifdef DEBUG_COLLISIONS
-                            if (DEBUG_COND) {
-                                std::cout << SIMTIME << " bidi-collision veh=" << (*veh)->getID() << " bidiVeh=" << (*veh2)->getID()
-                                          << " vehFurther=" << toString((*veh)->getFurtherLanes())
-                                          << " high=" << high << " low=" << low << " high2=" << high2 << " low2=" << low2 << "\n";
-                            }
+                                if (DEBUG_COND) {
+                                    std::cout << SIMTIME << " bidi-collision veh=" << (*veh)->getID() << " bidiVeh=" << (*veh2)->getID()
+                                              << " vehFurther=" << toString((*veh)->getFurtherLanes())
+                                              << " high=" << high << " low=" << low << " high2=" << high2 << " low2=" << low2 << "\n";
+                                }
 #endif
-                            // the faster vehicle is at fault
-                            MSVehicle* collider = const_cast<MSVehicle*>(*veh);
-                            MSVehicle* victim = const_cast<MSVehicle*>(*veh2);
-                            if (collider->getSpeed() < victim->getSpeed()) {
-                                std::swap(victim, collider);
+                                // the faster vehicle is at fault
+                                MSVehicle* collider = const_cast<MSVehicle*>(*veh);
+                                MSVehicle* victim = const_cast<MSVehicle*>(*veh2);
+                                if (collider->getSpeed() < victim->getSpeed()) {
+                                    std::swap(victim, collider);
+                                }
+                                collisions.push_back({this, collider, victim, -1, 0});
                             }
-                            handleCollisionBetween(timestep, stage, collider, victim, -1, 0, toRemove, toTeleport);
                         }
                     }
                 }
             }
-        }
-    } else {
-        // in the sublane-case it is insufficient to check the vehicles ordered
-        // by their front position as there might be more than 2 vehicles next to each
-        // other on the same lane
-        // instead, a moving-window approach is used where all vehicles that
-        // overlap in the longitudinal direction receive pairwise checks
-        // XXX for efficiency, all lanes of an edge should be checked together
-        // (lanechanger-style)
+        } else {
+            // in the sublane-case it is insufficient to check the vehicles ordered
+            // by their front position as there might be more than 2 vehicles next to each
+            // other on the same lane
+            // instead, a moving-window approach is used where all vehicles that
+            // overlap in the longitudinal direction receive pairwise checks
+            // XXX for efficiency, all lanes of an edge should be checked together
+            // (lanechanger-style)
 
-        // XXX quick hack: check each in myVehicles against all others
-        for (AnyVehicleIterator veh = anyVehiclesBegin(); veh != anyVehiclesEnd(); ++veh) {
-            MSVehicle* follow = (MSVehicle*)*veh;
-            for (AnyVehicleIterator veh2 = anyVehiclesBegin(); veh2 != anyVehiclesEnd(); ++veh2) {
-                MSVehicle* lead = (MSVehicle*)*veh2;
-                if (lead == follow) {
-                    continue;
-                }
-                if (lead->getPositionOnLane(this) < follow->getPositionOnLane(this)) {
-                    continue;
-                }
-                if (detectCollisionBetween(timestep, stage, follow, lead, toRemove, toTeleport)) {
-                    // XXX what about collisions with multiple leaders at once?
-                    break;
+            // XXX quick hack: check each in myVehicles against all others
+            const AnyVehicleIterator end = anyVehiclesEnd();
+            for (AnyVehicleIterator veh = anyVehiclesBegin(); veh != end; ++veh) {
+                MSVehicle* follow = (MSVehicle*)*veh;
+                for (AnyVehicleIterator veh2 = anyVehiclesBegin(); veh2 != end; ++veh2) {
+                    MSVehicle* lead = (MSVehicle*)*veh2;
+                    if (lead == follow) {
+                        continue;
+                    }
+                    if (lead->getPositionOnLane(this) < follow->getPositionOnLane(this)) {
+                        continue;
+                    }
+                    if (detectCollisionBetween(timestep, follow, lead, collisions)) {
+                        // XXX what about collisions with multiple leaders at once?
+                        break;
+                    }
                 }
             }
         }
     }
 
+    std::set<const MSVehicle*, ComparatorNumericalIdLess> toRemove;
+    std::set<const MSVehicle*, ComparatorNumericalIdLess> toTeleport;
+    for (const Collision& c : collisions) {
+        c.lane->handleCollisionBetween(timestep, stage, c.collider, c.victim, c.gap, c.latGap, toRemove, toTeleport);
+    }
+    for (const IntermodalCollision& ic : intermodalCollisions) {
+        handleIntermodalCollisionBetween(timestep, stage, ic.collider, ic.victim, ic.gap, ic.collisionType, toRemove, toTeleport);
+    }
 
     for (std::set<const MSVehicle*, ComparatorNumericalIdLess>::iterator it = toRemove.begin(); it != toRemove.end(); ++it) {
         MSVehicle* veh = const_cast<MSVehicle*>(*it);
@@ -1945,13 +1953,11 @@ MSLane::detectCollisions(SUMOTime timestep, const std::string& stage) {
 
 void
 MSLane::detectPedestrianJunctionCollision(const MSVehicle* collider, const PositionVector& colliderBoundary, const MSLane* foeLane,
-        SUMOTime timestep, const std::string& stage,
-        std::set<const MSVehicle*, ComparatorNumericalIdLess>& toRemove,
-        std::set<const MSVehicle*, ComparatorNumericalIdLess>& toTeleport) {
+        SUMOTime timestep, std::vector<IntermodalCollision>& intermodalCollisions) {
     if (myIntermodalCollisionAction != COLLISION_ACTION_NONE && foeLane->getEdge().getPersons().size() > 0 && foeLane->hasPedestrians()) {
 #ifdef DEBUG_PEDESTRIAN_COLLISIONS
         if (DEBUG_COND) {
-            std::cout << SIMTIME << " detect pedestrian junction collisions stage=" << stage << " lane=" << getID() << " foeLane=" << foeLane->getID() << "\n";
+            std::cout << SIMTIME << " detect pedestrian junction collisions lane=" << getID() << " foeLane=" << foeLane->getID() << "\n";
         }
 #endif
         const std::vector<MSTransportable*>& persons = foeLane->getEdge().getSortedPersons(timestep);
@@ -1977,7 +1983,7 @@ MSLane::detectPedestrianJunctionCollision(const MSVehicle* collider, const Posit
                 } else if (foeLane->isWalkingArea()) {
                     collisionType = "walkingarea";
                 }
-                handleIntermodalCollisionBetween(timestep, stage, collider, *it_p, 0, collisionType, toRemove, toTeleport);
+                intermodalCollisions.push_back({collider, *it_p, 0, collisionType});
             }
         }
     }
@@ -1985,9 +1991,8 @@ MSLane::detectPedestrianJunctionCollision(const MSVehicle* collider, const Posit
 
 
 bool
-MSLane::detectCollisionBetween(SUMOTime timestep, const std::string& stage, MSVehicle* collider, MSVehicle* victim,
-                               std::set<const MSVehicle*, ComparatorNumericalIdLess>& toRemove,
-                               std::set<const MSVehicle*, ComparatorNumericalIdLess>& toTeleport) const {
+MSLane::detectCollisionBetween(SUMOTime timestep, MSVehicle* collider, MSVehicle* victim,
+                               std::vector<Collision>& collisions) const {
     if (myCollisionAction == COLLISION_ACTION_TELEPORT && ((victim->hasInfluencer() && victim->getInfluencer().isRemoteAffected(timestep)) ||
             (collider->hasInfluencer() && collider->getInfluencer().isRemoteAffected(timestep)))) {
         return false;
@@ -2084,7 +2089,7 @@ MSLane::detectCollisionBetween(SUMOTime timestep, const std::string& stage, MSVe
             std::cout << SIMTIME << " detectedCollision gap=" << gap << " latGap=" << latGap << "\n";
         }
 #endif
-        handleCollisionBetween(timestep, stage, collider, victim, gap, latGap, toRemove, toTeleport);
+        collisions.push_back({this, collider, victim, gap, latGap});
         return true;
     }
     return false;
