@@ -82,6 +82,8 @@ public:
     /// Returns the current edge
     const MSEdge* getEdge() const;
     const MSEdge* getFromEdge() const;
+    /// @brief Determine the access edge to use when departing from a stop
+    const MSEdge* getAccessEdge(const MSStoppingPlace& stop) const;
     double getEdgePos(SUMOTime now) const;
 
     /// @brief Return the movement directon on the edge
