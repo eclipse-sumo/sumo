@@ -284,6 +284,8 @@
         <xsd:attribute name="next" type="xsd:string" use="optional"/>
         <xsd:attribute name="last" type="xsd:string" use="optional"/>
         <xsd:attribute name="headway" type="xsd:integer" use="optional"/>
+        <xsd:attribute name="vehicles" type="xsd:string" use="optional"/>
+        <xsd:attribute name="state" type="xsd:string" use="optional"/>
     </xsd:complexType>
 
     <xsd:complexType name="driveWayStateType">
