@@ -97,8 +97,8 @@ GUIDetectorBuilder::createE3Detector(const std::string& id,
                                      SUMOTime haltingTimeThreshold,
                                      const std::string name, const std::string& vTypes,
                                      const std::string& nextEdges,
-                                     int detectPersons, bool openEntry, bool expectArrival) {
-    return new GUIE3Collector(id, entries, exits, haltingSpeedThreshold, haltingTimeThreshold, name, vTypes, nextEdges, detectPersons, openEntry, expectArrival);
+                                     int detectPersons, bool openEntry, bool expectArrival, double detectInsertedLength) {
+    return new GUIE3Collector(id, entries, exits, haltingSpeedThreshold, haltingTimeThreshold, name, vTypes, nextEdges, detectPersons, openEntry, expectArrival, detectInsertedLength);
 }
 
 
