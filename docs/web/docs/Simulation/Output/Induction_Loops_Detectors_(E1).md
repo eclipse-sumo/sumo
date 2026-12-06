@@ -42,6 +42,7 @@ The attributes:
 | **lane**       | referenced lane id | The id of the lane the detector shall be laid on. The lane must be a part of the network used.           |
 | **pos**        | float              | The position on the lane the detector shall be laid on in meters. The position must be a value between -1\*lane's length and the lane's length. In the case of a negative value, the position will be computed backward from the lane's end (the position the vehicles drive towards). |
 | period (alias freq) | int (time)| The aggregation period the values the detector collects shall be summed up (*default: whole simulation time*).                         |
+| begin              | time      | The start of file output (*default: simulation start*). SUMO rounds this time up to the next simulation step if needed. |
 | **file**       | filename           | The path to the output file. See [Writing Files](../../Basics/Using_the_Command_Line_Applications.md#writing_files) for further information.                                                                                                                                         |
 | friendlyPos    | bool     | If set, no error will be reported if the detector is placed behind the lane. Instead, the detector will be placed 0.1 meters from the lane's end or at position 0.1, if the position was negative and larger than the lane's length after multiplication with -1; *default: false*.    |
 | vTypes         | string   | space separated list of vehicle type ids to consider, "" means all; default "".                       |
@@ -104,3 +105,4 @@ collected for the vehicles correspond to
 - Induction loops are created automatically when defining [actuated traffic lights](../Traffic_Lights.md#type_actuated)
 - You can generate detector definitions automatically. See [output
   tools](../../Tools/Output.md) for more information.
+- Set `begin` to skip warm-up samples in the output file. The loop still detects vehicles before `begin`. Vehicles that span the first output boundary contribute their occupancy during that interval.
