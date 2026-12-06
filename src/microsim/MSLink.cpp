@@ -870,6 +870,7 @@ MSLink::getApproachingPtr(const SUMOVehicle* veh) const {
 void
 MSLink::clearState() {
     myApproachingVehicles.clear();
+    myStateBeforeYellow = LINKSTATE_TL_RED;
 }
 
 
@@ -1375,6 +1376,10 @@ void
 MSLink::setTLState(LinkState state, SUMOTime t) {
     if (myState != state) {
         myLastStateChange = t;
+        const bool newYellow = state == LINKSTATE_TL_YELLOW_MINOR || state == LINKSTATE_TL_YELLOW_MAJOR;
+        if (!newYellow || !haveYellow()) {
+            myStateBeforeYellow = newYellow && haveGreen() ? myState : LINKSTATE_TL_RED;
+        }
     }
     myState = state;
     if (haveGreen()) {

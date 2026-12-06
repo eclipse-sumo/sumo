@@ -198,6 +198,9 @@ public:
     /// @brief restores the tls state, including the start of the current phase
     virtual void loadState(MSTLLogicControl& tlcontrol, SUMOTime t, int step, SUMOTime spentDuration, SUMOTime nextSwitch, SUMOTime timeInCycle, bool active) override;
 
+    /// @brief Returns the green states inferred from the preceding phase for links currently in yellow
+    std::string getDefaultStatesBeforeYellow() const;
+
     virtual SUMOTime mapTimeInCycle(SUMOTime t) const override;
 
     /**@brief gets a parameter */
@@ -213,6 +216,8 @@ protected:
 
     /// @brief the maximum duration for keeping the current phase when considering 'latestEnd'
     SUMOTime getLatest() const;
+
+    std::string getStatesBeforeYellow() const;
 
     void saveStateAttrs(OutputDevice& out) const;
 

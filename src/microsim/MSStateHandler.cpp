@@ -34,6 +34,7 @@
 #include <utils/xml/XMLSubSys.h>
 #include <utils/vehicle/SUMOVehicleParserHelper.h>
 #include <microsim/traffic_lights/MSTLLogicControl.h>
+#include <microsim/traffic_lights/MSSimpleTrafficLightLogic.h>
 #include <microsim/traffic_lights/MSRailSignalConstraint.h>
 #include <microsim/traffic_lights/MSRailSignal.h>
 #include <microsim/traffic_lights/MSDriveWay.h>
@@ -496,6 +497,26 @@ MSStateHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
             }
             // might not be set if the phase happens to match and there are multiple programs
             tl->loadState(tlc, myTime, phase, spentDuration, nextSwitch, timeInCycle, active);
+            if (active) {
+                const auto* simpleTL = dynamic_cast<const MSSimpleTrafficLightLogic*>(tl);
+                const std::string defaultStates = simpleTL != nullptr ? simpleTL->getDefaultStatesBeforeYellow() : "";
+                const bool hasYellowFrom = attrs.hasAttribute("yellowFrom");
+                const std::string statesBeforeYellow = hasYellowFrom
+                                                       ? attrs.getStringSecure("yellowFrom", "")
+                                                       : defaultStates;
+                const auto& groups = tl->getLinks();
+                if ((hasYellowFrom || !statesBeforeYellow.empty()) && (statesBeforeYellow.size() != groups.size()
+                        || statesBeforeYellow.find_first_not_of("rGg") != std::string::npos)) {
+                    throw ProcessError(TLF("Invalid yellow signal history for traffic light '%'.", tlID));
+                }
+                for (size_t i = 0; i < groups.size(); ++i) {
+                    const LinkState previous = statesBeforeYellow.empty() ? LINKSTATE_TL_RED
+                                               : static_cast<LinkState>(statesBeforeYellow[i]);
+                    for (MSLink* link : groups[i]) {
+                        link->loadStateBeforeYellow(previous);
+                    }
+                }
+            }
             break;
         }
         case SUMO_TAG_WAUT_SWITCH:
