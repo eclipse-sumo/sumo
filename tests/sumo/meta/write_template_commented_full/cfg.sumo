@@ -1545,6 +1545,9 @@
         <!-- Enable output messages during GUI-Testing -->
         <gui-testing-debug value="false" type="BOOL"/>
 
+        <!-- Enable output messages during GUI-Testing specific of gl functions -->
+        <gui-testing-debug-gl value="false" type="BOOL"/>
+
         <!-- Save gui settings in the given settings output file -->
         <gui-testing.setting-output value="" type="FILE"/>
 
