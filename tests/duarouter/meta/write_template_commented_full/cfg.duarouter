@@ -279,13 +279,13 @@
         <!-- Use FLOAT as a factor on walking speed against vehicle traffic direction -->
         <persontrip.walk-opposite-factor value="1" type="FLOAT"/>
 
-        <!-- Where are mode changes from car to walking allowed (possible values: &apos;parkingAreas&apos;, &apos;ptStops&apos;, &apos;allJunctions&apos; and combinations) -->
+        <!-- Where are mode changes from car to walking allowed (possible values: &apos;parkingAreas&apos;, &apos;ptStops&apos;, &apos;all&apos; and combinations) -->
         <persontrip.transfer.car-walk value="parkingAreas" type="STR[]"/>
 
-        <!-- Where taxis can drop off customers (&apos;allJunctions, &apos;ptStops&apos;) -->
+        <!-- Where taxis can drop off customers (&apos;all&apos;, &apos;ptStops&apos;, &apos;parkingAreas&apos;) -->
         <persontrip.transfer.taxi-walk value="" type="STR[]"/>
 
-        <!-- Where taxis can pick up customers (&apos;allJunctions, &apos;ptStops&apos;) -->
+        <!-- Where taxis can pick up customers (&apos;all&apos;, &apos;ptStops&apos;, &apos;parkingAreas&apos;) -->
         <persontrip.transfer.walk-taxi value="" type="STR[]"/>
 
         <!-- Estimated time for taxi pickup -->
