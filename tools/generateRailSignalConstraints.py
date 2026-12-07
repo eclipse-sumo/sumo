@@ -145,7 +145,7 @@ from __future__ import print_function
 import os
 import sys
 import subprocess
-from collections import defaultdict
+from collections import defaultdict, deque
 from operator import itemgetter
 import copy
 
@@ -1456,7 +1456,7 @@ def getBidiID(net, edge):
         return None
 
 
-def findBidiConflicts(options, net, stopEdges, uniqueRoutes, stopRoutes, vehicleStopRoutes):
+def findBidiConflicts(options, net, stopEdges, uniqueRoutes, stopRoutes, vehicleStopRoutes, otherConflicts=None):
     """find routes that pass a bidirectional edge sequence between stops in opposite direction
     """
     # signal -> [(tripID, otherSignal, otherTripID, limit, line, otherLine, vehID, otherVehID), ...]
@@ -1593,8 +1593,8 @@ def findBidiConflicts(options, net, stopEdges, uniqueRoutes, stopRoutes, vehicle
                             conflicts[conflict.signal].append(conflict)
                             numConflicts += 1
 
-    tl_to_stop = getStopTLS(stopEdges, net)
-    numRemoved = removeDeadlockingBidiConstraints(conflicts, tl_to_stop, options.verbose)
+    numRemoved = removeDeadlockingBidiConstraints(
+        conflicts, net, uniqueRoutes, vehicleStopRoutes, options.verbose, otherConflicts)
     numRemoved += checkBidiConsistency(conflicts, options.verbose)
     numConflicts -= numRemoved
 
@@ -1756,45 +1756,311 @@ def checkBidiConsistency(conflicts, verbose):
     return numRemoved + numDuplicates
 
 
-def removeDeadlockingBidiConstraints(conflicts, tl_to_stop, verbose):
+class _ConstraintNode:
+    def __init__(self, nodeID, signal, conflict, waitIdx, clearIdx, isBidi, times=None):
+        self.id = nodeID
+        self.signal = signal
+        self.c = conflict
+        self.vehID = conflict.vehID
+        self.otherVehID = conflict.otherVehID
+        self.waitIdx = waitIdx
+        self.clearIdx = clearIdx
+        self.isBidi = isBidi
+        self.times = times
+        self.removed = False
+        self.orderKey = (signal, conflict.tripID, conflict.otherSignal, conflict.otherTripID, nodeID)
+
+
+def _parseConflictTimes(c):
+    times = {}
+    for token in c.conflictTime.split():
+        if "=" in token:
+            k, v = token.split("=", 1)
+            try:
+                times[k] = parseTime(v)
+            except Exception:
+                pass
+    return times
+
+
+def getSignalPositions(net, uniqueRoutes, vehicleStopRoutes):
+    edgePairToTL = {}
+    seenEdges = set()
+    for route in uniqueRoutes:
+        for edge in route:
+            if edge in seenEdges:
+                continue
+            seenEdges.add(edge)
+            node = net.getEdge(edge).getFromNode()
+            if node.getType() == "rail_signal":
+                tls = net.getTLS(node.getID())
+                tlID = tls.getID()
+                for inLane, outLane, _ in tls.getConnections():
+                    if outLane.getEdge().getID() == edge:
+                        edgePairToTL[(inLane.getEdge().getID(), edge)] = tlID
+
+    firstPassIdx = {}
+    stopWaitIdx = {}
+    for route, vehIDs in uniqueRoutes.items():
+        for vehID in vehIDs:
+            stopRoute = vehicleStopRoutes.get(vehID, [])
+            if not stopRoute:
+                continue
+            idx = 0
+            prevEdge = None
+            consumed = 0
+            curTripId = stopRoute[0][1].prevTripId
+            for edgesBefore, stop in stopRoute:
+                curTripId = stop.prevTripId
+                for e in edgesBefore:
+                    if prevEdge is not None:
+                        tl = edgePairToTL.get((prevEdge, e))
+                        if tl is not None:
+                            firstPassIdx.setdefault((vehID, tl, curTripId), idx)
+                            idx += 1
+                    prevEdge = e
+                consumed += len(edgesBefore)
+                stopWaitIdx.setdefault((vehID, curTripId), idx)
+                curTripId = stop.getAttributeSecure("tripId", curTripId)
+                stopWaitIdx.setdefault((vehID, curTripId), idx)
+            for e in route[consumed:]:
+                if prevEdge is not None:
+                    tl = edgePairToTL.get((prevEdge, e))
+                    if tl is not None:
+                        firstPassIdx.setdefault((vehID, tl, curTripId), idx)
+                        idx += 1
+                prevEdge = e
+    return firstPassIdx, stopWaitIdx
+
+
+def _cycleEntryKey(prevNode, curNode):
+    arrCandidates = []
+    stopCandidates = []
+    if curNode.times:
+        if "arrival" in curNode.times:
+            arrCandidates.append(curNode.times["arrival"])
+        elif "until" in curNode.times:
+            arrCandidates.append(curNode.times["until"])
+        if "stopArrival" in curNode.times:
+            stopCandidates.append(curNode.times["stopArrival"])
+    if prevNode.times:
+        if "foeArrival" in prevNode.times:
+            arrCandidates.append(prevNode.times["foeArrival"])
+        elif "foeUntil" in prevNode.times:
+            arrCandidates.append(prevNode.times["foeUntil"])
+        if "foeStopArrival" in prevNode.times:
+            stopCandidates.append(prevNode.times["foeStopArrival"])
+    minArr = min(arrCandidates) if arrCandidates else float("inf")
+    minStop = min(stopCandidates) if stopCandidates else minArr
+    return (minArr, minStop, curNode.vehID, curNode.c.tripID, curNode.signal, curNode.id)
+
+
+def _findTarjanSCCs(nodes, adj):
+    index = 0
+    indices = {}
+    lowlink = {}
+    onStack = set()
+    stack = []
+    sccs = []
+    for root in nodes:
+        if root.id in indices:
+            continue
+        callStack = [(root, 0)]
+        indices[root.id] = lowlink[root.id] = index
+        index += 1
+        stack.append(root)
+        onStack.add(root.id)
+        while callStack:
+            v, ni = callStack[-1]
+            nbrs = adj[v.id]
+            if ni < len(nbrs):
+                callStack[-1] = (v, ni + 1)
+                w = nbrs[ni]
+                if w.id not in indices:
+                    indices[w.id] = lowlink[w.id] = index
+                    index += 1
+                    stack.append(w)
+                    onStack.add(w.id)
+                    callStack.append((w, 0))
+                elif w.id in onStack:
+                    if indices[w.id] < lowlink[v.id]:
+                        lowlink[v.id] = indices[w.id]
+            else:
+                callStack.pop()
+                if callStack:
+                    parent = callStack[-1][0]
+                    if lowlink[v.id] < lowlink[parent.id]:
+                        lowlink[parent.id] = lowlink[v.id]
+                if lowlink[v.id] == indices[v.id]:
+                    scc = []
+                    while True:
+                        w = stack.pop()
+                        onStack.remove(w.id)
+                        scc.append(w)
+                        if w.id == v.id:
+                            break
+                    if len(scc) >= 2:
+                        sccs.append(scc)
+    return sccs
+
+
+def _findShortestCycleFrom(start, sccIds, adj):
+    parent = {}
+    q = deque()
+    for nbr in adj[start.id]:
+        if nbr.id in sccIds:
+            if nbr.id == start.id:
+                return [start]
+            parent[nbr.id] = start
+            q.append(nbr)
+    while q:
+        u = q.popleft()
+        for w in adj[u.id]:
+            if w.id not in sccIds:
+                continue
+            if w.id == start.id:
+                cycle = [u]
+                cur = u
+                while cur.id != start.id:
+                    cur = parent[cur.id]
+                    cycle.append(cur)
+                cycle.reverse()
+                return cycle
+            if w.id not in parent:
+                parent[w.id] = u
+                q.append(w)
+    return None
+
+
+def removeDeadlockingBidiConstraints(conflicts, net, uniqueRoutes, vehicleStopRoutes, verbose, otherConflicts=None):
     """If there is a non-bidi section in between two single tracks
-    (like so: A--=B=--C), contradictory constraints may be generated,
-    where train at A waits for train at C to pass a signal at B, and where
-    train at C waits for train at A to pass the signal at B.
+    (like so: A--=B=--C) or conflicting constraints along two routes,
+    contradictory constraints may be generated where trains wait for each
+    other to pass downstream signals.
     """
-    tfcMap = defaultdict(list)
-    numRemoved = 0
+    if not conflicts:
+        return 0
+
+    firstPassIdx, stopWaitIdx = getSignalPositions(net, uniqueRoutes, vehicleStopRoutes)
+    bidiNodes = []
+    fixedNodes = []
+    nextID = 0
 
     for signal in sorted(conflicts.keys()):
-        for c in list(conflicts.get(signal, [])):
-            other_stop = tl_to_stop.get(c.otherSignal, None)
-            if not other_stop:
+        for c in conflicts[signal]:
+            if not c.active:
                 continue
-            key = (c.tripID, c.otherTripID, other_stop)
-            rkey = (c.otherTripID, c.tripID, other_stop)
-            if key in tfcMap and verbose:
-                print("Deadlock-causing conflict between '%s' and '%s' at busStop '%s'." % key, file=sys.stderr)
-            tfcMap[key].append(c)
-            if rkey in tfcMap:
-                keyToRemove = None
-                # decide which of the two conflicts to keep
-                times = dict([t.split("=") for t in c.conflictTime.split()])
-                if parseTime(times["foeStopArrival"]) < parseTime(times["stopArrival"]):
-                    keyToRemove = rkey
+            waitIdx = firstPassIdx.get((c.vehID, signal, c.tripID))
+            clearIdx = firstPassIdx.get((c.otherVehID, c.otherSignal, c.otherTripID))
+            if waitIdx is None or clearIdx is None:
+                continue
+            bidiNodes.append(_ConstraintNode(nextID, signal, c, waitIdx, clearIdx, True, _parseConflictTimes(c)))
+            nextID += 1
+
+    if not bidiNodes:
+        return 0
+
+    for otherDict, isInsertion in (otherConflicts or []):
+        for signal in sorted(otherDict.keys()):
+            for c in otherDict[signal]:
+                if not c.active:
+                    continue
+                if isInsertion:
+                    waitIdx = firstPassIdx.get((c.vehID, signal, c.tripID), stopWaitIdx.get((c.vehID, c.tripID)))
                 else:
-                    keyToRemove = key
-                for c in tfcMap[keyToRemove]:
+                    waitIdx = firstPassIdx.get((c.vehID, signal, c.tripID))
+                clearIdx = firstPassIdx.get((c.otherVehID, c.otherSignal, c.otherTripID))
+                if waitIdx is None or clearIdx is None:
+                    continue
+                fixedNodes.append(_ConstraintNode(nextID, signal, c, waitIdx, clearIdx, False, _parseConflictTimes(c)))
+                nextID += 1
+
+    numRemoved = 0
+
+    def removeBidi(bnode):
+        if bnode.removed:
+            return False
+        bnode.removed = True
+        conflicts[bnode.signal].remove(bnode.c)
+        if not conflicts[bnode.signal]:
+            del conflicts[bnode.signal]
+        if verbose:
+            print("Found bidi conflict causing deadlock (tripId=%s, foeId=%s, busStop=%s)." % (
+                bnode.c.tripID, bnode.c.otherTripID, bnode.c.busStop))
+        return True
+
+    fixedByVeh = defaultdict(list)
+    for fnode in fixedNodes:
+        fixedByVeh[fnode.vehID].append(fnode)
+    for bnode in bidiNodes:
+        for fnode in fixedByVeh.get(bnode.otherVehID, ()):
+            if (fnode.otherVehID == bnode.vehID
+                    and fnode.waitIdx <= bnode.clearIdx
+                    and bnode.waitIdx <= fnode.clearIdx):
+                if removeBidi(bnode):
                     numRemoved += 1
-                    conflicts[c.signal].remove(c)
-                    if verbose:
-                        print("Found bidi conflict causing deadlock (tripId=%s, foeId=%s, busStop=%s)." % keyToRemove)
-                    if not conflicts[c.signal]:
-                        del conflicts[c.signal]
-                del tfcMap[keyToRemove]
+                break
+
+    activeBidi = [b for b in bidiNodes if not b.removed]
+    bidiByVeh = defaultdict(list)
+    for bnode in activeBidi:
+        bidiByVeh[bnode.vehID].append(bnode)
+
+    twoCycles = []
+    for b1 in activeBidi:
+        for b2 in bidiByVeh.get(b1.otherVehID, ()):
+            if b1.id >= b2.id:
+                continue
+            if (b2.otherVehID == b1.vehID
+                    and b2.waitIdx <= b1.clearIdx
+                    and b1.waitIdx <= b2.clearIdx):
+                key1 = _cycleEntryKey(b2, b1)
+                key2 = _cycleEntryKey(b1, b2)
+                if key1 <= key2:
+                    twoCycles.append((key1, key2, b1.orderKey, b2.orderKey, b1, b2, b1))
+                else:
+                    twoCycles.append((key2, key1, b1.orderKey, b2.orderKey, b1, b2, b2))
+
+    twoCycles.sort(key=lambda item: item[:4])
+    for _, _, _, _, b1, b2, victim in twoCycles:
+        if b1.removed or b2.removed:
+            continue
+        if removeBidi(victim):
+            numRemoved += 1
+
+    while True:
+        nodes = [b for b in bidiNodes if not b.removed] + fixedNodes
+        byVeh = defaultdict(list)
+        for n in nodes:
+            byVeh[n.vehID].append(n)
+        adj = {}
+        for u in nodes:
+            adj[u.id] = [w for w in byVeh.get(u.otherVehID, ()) if w.id != u.id and w.waitIdx <= u.clearIdx]
+
+        sccs = _findTarjanSCCs(nodes, adj)
+        bidiSCCs = []
+        for scc in sccs:
+            sccBidi = sorted([n for n in scc if n.isBidi], key=lambda n: n.orderKey)
+            if sccBidi:
+                bidiSCCs.append((sccBidi[0].orderKey, scc, sccBidi))
+        if not bidiSCCs:
+            break
+        bidiSCCs.sort(key=lambda item: item[0])
+        _, scc, sccBidi = bidiSCCs[0]
+        sccIds = set(n.id for n in scc)
+        cycle = _findShortestCycleFrom(sccBidi[0], sccIds, adj)
+        candidates = []
+        for i, cur in enumerate(cycle):
+            if cur.isBidi:
+                prev = cycle[i - 1]
+                candidates.append((_cycleEntryKey(prev, cur), cur))
+        candidates.sort(key=lambda item: item[0])
+        if removeBidi(candidates[0][1]):
+            numRemoved += 1
+
     if numRemoved > 0 and verbose:
         print("Removed %s deadlock-causing bidi conflicts." % numRemoved)
     return numRemoved
-
 
 def getEdges(stopRoute, index, startEdge, forward, noIndex=False):
     """return all edges along the route starting at the given stop index and startEdge
@@ -1905,18 +2171,6 @@ def writeConstraint(options, outf, tag, c):
         tag, c.tripID, c.otherSignal, c.otherTripID, limit, active, close, comment))
 
 
-def getStopTLS(stopEdges, net):
-    # Generates a mapping from traffic lights to associated stop locations
-    tls_to_stop = {}
-    for key, val in stopEdges.items():
-        stop = key.split("@")[-1]
-        node = net.getEdge(val).getFromNode()
-        if node.getType() == "rail_signal":
-            tl = net.getTLS(node.getID()).getID()
-            tls_to_stop[tl] = stop
-    return tls_to_stop
-
-
 def main(options):
     net = sumolib.net.readNet(options.netFile)
     stopEdges, stopEnds = getStopEdges(net, options.addFile)
@@ -1941,8 +2195,16 @@ def main(options):
         inactiveInsertionConflicts = findInsertionConflicts(options, net, stopEdges, stopRoutesBidi,
                                                             vehicleStopRoutes, departTimes, True)
 
+    otherConflicts = [
+        (conflicts, False),
+        (foeInsertionConflicts, False),
+        (foeParkingInsertionConflicts, False),
+        (insertionConflicts, True),
+        (parkingConflicts, True),
+        (intermediateParkingConflicts, True),
+    ]
     bidiConflicts = findBidiConflicts(options, net, stopEdges, uniqueRoutes,
-                                      stopRoutes, vehicleStopRoutes)
+                                      stopRoutes, vehicleStopRoutes, otherConflicts)
 
     signals = sorted(set(list(conflicts.keys())
                          + list(foeInsertionConflicts.keys())
