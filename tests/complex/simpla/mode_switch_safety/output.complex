@@ -1,0 +1,25 @@
+ Retrying in 1 seconds
+Initializing simpla.PlatoonManager... (PlatoonManager)
+Managing all vTypes selected by ['car'] (PlatoonManager)
+0.5: Adding vehicle 's0' (PlatoonManager)
+0.5: Adding vehicle 's1' (PlatoonManager)
+0.5: Adding vehicle 'v0' (PlatoonManager)
+t=1.0 veh=s1 speed=0.00 mode=NONE platoon=['s1'] waits=[('FOLLOWER', 1.0)]
+3.5: Adding vehicle 'v1' (PlatoonManager)
+5.0: Adding vehicle 'v2' (PlatoonManager)
+6.5: Platoon '1' joined Platoon '0', which now contains vehicles:
+['s0', 's1'] (PlatoonManager)
+18.5: Platoon '4' joined Platoon '3', which now contains vehicles:
+['v1', 'v2'] (PlatoonManager)
+t=18.5 veh=s1 speed=13.89 mode=FOLLOWER platoon=['s0', 's1'] waits=[]
+t=18.5 veh=v1 speed=10.78 mode=CATCHUP platoon=['v1', 'v2'] waits=[('FOLLOWER', 2.0)]
+t=18.5 veh=v2 speed=15.28 mode=CATCHUP platoon=['v1', 'v2'] waits=[]
+t=24.0 veh=s1 speed=13.89 mode=FOLLOWER platoon=['s0', 's1'] waits=[]
+t=24.0 veh=v1 speed=0.00 mode=CATCHUP platoon=['v1', 'v2'] waits=[('FOLLOWER', 2.0), ('LEADER', 5.0)]
+t=24.0 veh=v2 speed=0.00 mode=CATCHUP_FOLLOWER platoon=['v1', 'v2'] waits=[]
+t=36.0 veh=s1 speed=13.89 mode=FOLLOWER platoon=['s0', 's1'] waits=[]
+t=36.0 veh=v1 speed=0.00 mode=CATCHUP platoon=['v1', 'v2'] waits=[('FOLLOWER', 2.0), ('LEADER', 17.0)]
+t=36.0 veh=v2 speed=0.00 mode=CATCHUP_FOLLOWER platoon=['v1', 'v2'] waits=[]
+t=45.0 veh=s1 speed=13.89 mode=FOLLOWER platoon=['s0', 's1'] waits=[]
+t=45.0 veh=v1 speed=9.07 mode=LEADER platoon=['v1', 'v2'] waits=[]
+t=45.0 veh=v2 speed=7.77 mode=FOLLOWER platoon=['v1', 'v2'] waits=[]
