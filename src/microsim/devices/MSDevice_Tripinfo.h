@@ -170,6 +170,10 @@ public:
      */
     void generateOutput(OutputDevice* tripinfoOut) const;
 
+    bool writesTripinfo() const {
+        return myWriteTripinfo;
+    }
+
     /** @brief Saves the state of the device
      *
      * @param[in] out The OutputDevice to write the information into
@@ -201,8 +205,9 @@ private:
      *
      * @param[in] holder The vehicle that holds this device
      * @param[in] id The ID of the device
+     * @param[in] writeTripinfo Whether to write an individual trip record
      */
-    MSDevice_Tripinfo(SUMOVehicle& holder, const std::string& id);
+    MSDevice_Tripinfo(SUMOVehicle& holder, const std::string& id, bool writeTripinfo);
 
 
 protected:
@@ -228,6 +233,8 @@ protected:
     static bool lowAcceleration(const SUMOTrafficObject& veh);
 
 private:
+    const bool myWriteTripinfo;
+
     /// @brief The lane the vehicle departed at
     std::string myDepartLane;
 
