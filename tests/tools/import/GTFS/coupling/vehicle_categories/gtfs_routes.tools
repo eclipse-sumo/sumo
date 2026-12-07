@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-07 02:55:57.117508 by Eclipse SUMO gtfs2pt.py v1_29_0+0074-6ecfa7b9691c
+<!-- generated on 2026-12-07 02:56:12.430429 by Eclipse SUMO gtfs2pt.py v1_29_0+0076-d2f8ede20f67
 <configuration>
     <gtfs value="gtfs.zip"/>
     <merged-csv-output value="out.csv"/>
@@ -19,11 +19,11 @@
         <stop busStop="100.0" duration="10" until="0"/> <!-- Rehau -->
         <stop busStop="100.1" duration="10" until="600"/> <!-- Oberkotzau -->
     </route>
-    <vehicle id="100.0" route="100" type="train" depart="28850" line="RB95">
+    <vehicle id="100.0" route="100" type="RB628" depart="28850" line="RB95">
         <param key="gtfs.route_name" value="RB95"/>
         <param key="gtfs.trip_headsign" value="Hof Hbf"/>
     </vehicle>
-    <vehicle id="101.0" route="100" type="train" depart="32450" line="RB95">
+    <vehicle id="101.0" route="100" type="train_coupled" depart="32450" line="RB95">
         <param key="gtfs.route_name" value="RB95"/>
         <param key="gtfs.trip_headsign" value="Hof Hbf"/>
     </vehicle>
