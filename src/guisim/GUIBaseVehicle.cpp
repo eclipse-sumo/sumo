@@ -27,6 +27,7 @@
 #include <string>
 #include <functional>
 #include <utils/common/MsgHandler.h>
+#include <utils/common/ScopedLocker.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/geom/GeomHelper.h>
@@ -325,14 +326,15 @@ GUIBaseVehicle::GUIBaseVehicle(MSBaseVehicle& vehicle) :
 
 
 GUIBaseVehicle::~GUIBaseVehicle() {
-    myLock.lock();
-    for (std::map<GUISUMOAbstractView*, int>::iterator i = myAdditionalVisualizations.begin(); i != myAdditionalVisualizations.end(); ++i) {
-        if (i->first->getTrackedID() == getGlID()) {
-            i->first->stopTrack();
+    {
+        ScopedLocker<> locker(myLock);
+        for (std::map<GUISUMOAbstractView*, int>::iterator i = myAdditionalVisualizations.begin(); i != myAdditionalVisualizations.end(); ++i) {
+            if (i->first->getTrackedID() == getGlID()) {
+                i->first->stopTrack();
+            }
+            while (i->first->removeAdditionalGLVisualisation(this));
         }
-        while (i->first->removeAdditionalGLVisualisation(this));
     }
-    myLock.unlock();
     delete myRoutes;
     if (myPopup != nullptr) {
         myPopup->getParentView()->destroyPopup();

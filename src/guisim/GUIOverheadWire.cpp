@@ -23,6 +23,7 @@
 
 #include <string>
 #include <utils/common/MsgHandler.h>
+#include <utils/common/ScopedLocker.h>
 #include <utils/geom/PositionVector.h>
 #include <utils/geom/Boundary.h>
 #include <utils/geom/GeomHelper.h>
@@ -191,51 +192,51 @@ GUIOverheadWire::drawGL(const GUIVisualizationSettings& s) const {
     Circuit* circuit = getCircuit();
     // loop over charging vehicles under the overhead wire segment to color the wire segment parts according to the voltage level
     // lock access to myChargingVehicles
-    lock();
-    for (auto it = myChargingVehicles.begin(); it != myChargingVehicles.end(); ++it) {
-        // position of the vehicle on the lane
-        fromPos = (*it)->getPositionOnLane() - ((*it)->getVehicleType().getLength() / 2);
-        if (fromPos < 0) {
-            fromPos = 0;
-        };
+    {
+        ScopedLocker<const MSOverheadWire, true> wireLocker(*this);
+        for (auto it = myChargingVehicles.begin(); it != myChargingVehicles.end(); ++it) {
+            // position of the vehicle on the lane
+            fromPos = (*it)->getPositionOnLane() - ((*it)->getVehicleType().getLength() / 2);
+            if (fromPos < 0) {
+                fromPos = 0;
+            };
 
-        myFGShape_aux = myFGShape;
-        myFGShape_aux = myFGShape_aux.getSubpart(
-                            lane_aux.interpolateLanePosToGeometryPos(fromPos),
-                            lane_aux.interpolateLanePosToGeometryPos(toPos));
+            myFGShape_aux = myFGShape;
+            myFGShape_aux = myFGShape_aux.getSubpart(
+                                lane_aux.interpolateLanePosToGeometryPos(fromPos),
+                                lane_aux.interpolateLanePosToGeometryPos(toPos));
 
-        myFGShapeRotations_aux.clear();
-        myFGShapeLengths_aux.clear();
+            myFGShapeRotations_aux.clear();
+            myFGShapeLengths_aux.clear();
 
-        myFGShapeRotations_aux.reserve(myFGShape.size() - 1);
-        myFGShapeLengths_aux.reserve(myFGShape.size() - 1);
+            myFGShapeRotations_aux.reserve(myFGShape.size() - 1);
+            myFGShapeLengths_aux.reserve(myFGShape.size() - 1);
 
-        e_aux = (int)myFGShape_aux.size() - 1;
-        for (int i = 0; i < e_aux; ++i) {
-            const Position& f_aux = myFGShape_aux[i];
-            const Position& s_aux = myFGShape_aux[i + 1];
-            myFGShapeLengths_aux.push_back(f_aux.distanceTo(s_aux));
-            myFGShapeRotations_aux.push_back((double)atan2((s_aux.x() - f_aux.x()), (f_aux.y() - s_aux.y())) * (double) 180.0 / (double)M_PI);
-        }
-
-        voltage = 0;
-        if (circuit != nullptr) {
-            // RICE_CHECK: it caused crash of SUMO GUI often in debug mode and
-            // vector "_STL_VERIFY(_Mycont->_Myfirst <= _Ptr && _Ptr < _Mycont->_Mylast,
-            // "can't dereference out of range vector iterator"); "
-            circuit->lock();
-            node = circuit->getNode("pos_" + (*it)->getID());
-            if (node != nullptr) {
-                voltage = node->getVoltage();
+            e_aux = (int)myFGShape_aux.size() - 1;
+            for (int i = 0; i < e_aux; ++i) {
+                const Position& f_aux = myFGShape_aux[i];
+                const Position& s_aux = myFGShape_aux[i + 1];
+                myFGShapeLengths_aux.push_back(f_aux.distanceTo(s_aux));
+                myFGShapeRotations_aux.push_back((double)atan2((s_aux.x() - f_aux.x()), (f_aux.y() - s_aux.y())) * (double) 180.0 / (double)M_PI);
             }
-            circuit->unlock();
-        }
-        GLHelper::setColor(scheme.getColor(MAX2(0.0, voltage - 400)));
-        GLHelper::drawBoxLines(myFGShape_aux, myFGShapeRotations_aux, myFGShapeLengths_aux, exaggeration / 8, 0, 0.5);
 
-        toPos = fromPos;
+            voltage = 0;
+            if (circuit != nullptr) {
+                // RICE_CHECK: it caused crash of SUMO GUI often in debug mode and
+                // vector "_STL_VERIFY(_Mycont->_Myfirst <= _Ptr && _Ptr < _Mycont->_Mylast,
+                // "can't dereference out of range vector iterator"); "
+                ScopedLocker<Circuit, true> circuitLocker(*circuit);
+                node = circuit->getNode("pos_" + (*it)->getID());
+                if (node != nullptr) {
+                    voltage = node->getVoltage();
+                }
+            }
+            GLHelper::setColor(scheme.getColor(MAX2(0.0, voltage - 400)));
+            GLHelper::drawBoxLines(myFGShape_aux, myFGShapeRotations_aux, myFGShapeLengths_aux, exaggeration / 8, 0, 0.5);
+
+            toPos = fromPos;
+        }
     }
-    unlock();
 
     // coloring the last remaining part of wire's segment
     myFGShape_aux = myFGShape;

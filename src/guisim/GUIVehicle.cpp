@@ -26,6 +26,7 @@
 #include <string>
 #include <bitset>
 #include <utils/common/MsgHandler.h>
+#include <utils/common/ScopedLocker.h>
 #include <utils/common/StringUtils.h>
 #include <utils/vehicle/SUMOVehicleParameter.h>
 #include <utils/emissions/PollutantsInterface.h>
@@ -649,9 +650,11 @@ GUIVehicle::getColorValue(const GUIVisualizationSettings& s, int activeScheme) c
 
 void
 GUIVehicle::drawBestLanes() const {
-    myLock.lock();
-    std::vector<std::vector<MSVehicle::LaneQ> > bestLanes = myBestLanes;
-    myLock.unlock();
+    std::vector<std::vector<MSVehicle::LaneQ> > bestLanes;
+    {
+        ScopedLocker<> locker(myLock);
+        bestLanes = myBestLanes;
+    }
     for (std::vector<std::vector<MSVehicle::LaneQ> >::iterator j = bestLanes.begin(); j != bestLanes.end(); ++j) {
         std::vector<MSVehicle::LaneQ>& lanes = *j;
         double gmax = -1;
