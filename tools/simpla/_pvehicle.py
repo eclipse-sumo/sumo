@@ -229,6 +229,11 @@ class PVehicle(object):
 
         Increases the mode-specific waiting time for a switch, and decreases the active speed factor accordingly
         '''
+        if self.state.speed < 0.1 and self.state.leaderInfo is not None:
+            leaderSpeed = (traci.vehicle.getSpeed(self.state.leaderInfo[0])
+                           if self.state.leader is None else self.state.leader.state.speed)
+            if leaderSpeed < 0.1:
+                return
         self._switchWaitingTime[mode] += increment
         if rp.VERBOSITY >= 4:
             report("Vehicle '%s' increases switch waiting time for %s to %s" %
@@ -328,6 +333,10 @@ class PVehicle(object):
                 warn("Given parameter switchImpatience < 0. Assuming == 0.")
             switchImpatience = 0.
 
+        # if current and target vType share identical CFM parameters, no safety check is required
+        if vTypeParameters[self._vTypes[targetMode]] == vTypeParameters[self.getCurrentVType()]:
+            return True
+
         # obtain the preferred deceleration and the tau of the target vType
         decel = vTypeParameters[self._vTypes[targetMode]][tc.VAR_DECEL]
         tau = vTypeParameters[self._vTypes[targetMode]][tc.VAR_TAU]
@@ -384,7 +393,7 @@ class PVehicle(object):
                    "\nheadwayDist = %s" % headwayDist)
 
         # TODO: test without headway...
-        return gap + leaderBrakeGap - followerBrakeGap - headwayDist > 0
+        return gap + leaderBrakeGap - followerBrakeGap - headwayDist >= 0.
 
     @staticmethod
     def brakeGap(speed, decel):
