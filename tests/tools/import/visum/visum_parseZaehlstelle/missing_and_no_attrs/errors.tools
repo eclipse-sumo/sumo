@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "sumo/tools/import/visum/visum_parseZaehlstelle.py", line 80, in <module>
+    lastKnown = line.split(";").index("ISTINAUSWAHL")
+ValueError: 'ISTINAUSWAHL' is not in list
+sys:1: ResourceWarning: unclosed file <_io.TextIOWrapper name='data/visum.net' mode='r' encoding='utf-8'>
+sys:1: ResourceWarning: unclosed file <_io.TextIOWrapper name='pois.add.xml' mode='w' encoding='utf-8'>

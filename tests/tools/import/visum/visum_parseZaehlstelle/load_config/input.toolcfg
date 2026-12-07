@@ -1,0 +1,5 @@
+<configuration>
+    <sumoNet value="net.net.xml"/>
+    <vissumNet value="data/visum.net"/>
+    <output value="pois.add.xml"/>
+</configuration>
