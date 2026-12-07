@@ -1,2 +1,7 @@
 Reading net...
 Reading VISUM...
+201;ZS_Base;Base1;1;2;10;0.10;3;1
+202;ZS_NoEdge;MissingEdge;1;2;999;0.50;3;1
+Not found 202;ZS_NoEdge;MissingEdge;1;2;999;0.50;3;1
+203;ZS_NoNode;MissingNode;99;2;10;0.50;3;1
+Not found 203;ZS_NoNode;MissingNode;99;2;10;0.50;3;1
