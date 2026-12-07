@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nodes version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <node id="C1" x="0.00" y="0.00" type="priority"/>
+    <node id="S1" x="6.00" y="0.00" type="traffic_light"/>
+    <node id="E_in" x="50.00" y="0.00" type="priority"/>
+    <node id="W_out" x="-50.00" y="0.00" type="priority"/>
+    <node id="N_in" x="0.00" y="60.00" type="priority"/>
+    <node id="S2" x="0.00" y="18.00" type="traffic_light"/>
+    <node id="G2" x="0.00" y="10.00" type="priority"/>
+    <node id="S_in" x="0.00" y="-50.00" type="priority"/>
+
+    <node id="J2" x="120.00" y="0.00" type="traffic_light"/>
+    <node id="J2_W" x="70.00" y="0.00" type="priority"/>
+    <node id="J2_E" x="170.00" y="0.00" type="priority"/>
+    <node id="J2_N" x="120.00" y="60.00" type="priority"/>
+    <node id="S3" x="120.00" y="22.00" type="traffic_light"/>
+    <node id="P1" x="110.00" y="22.00" type="priority"/>
+    <node id="P2" x="130.00" y="22.00" type="priority"/>
+    <node id="J2_S" x="120.00" y="-80.00" type="priority"/>
+    <node id="S_far" x="120.00" y="-40.00" type="traffic_light"/>
+</nodes>
