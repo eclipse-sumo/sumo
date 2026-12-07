@@ -73,6 +73,7 @@
 #include "MSVehicleControl.h"
 #include "MSLeaderInfo.h"
 #include "MSVehicle.h"
+#include "MSParkingArea.h"
 #include "MSStop.h"
 
 //#define DEBUG_INSERTION
@@ -481,6 +482,31 @@ MSLane::incorporateVehicle(MSVehicle* veh, double pos, double speed, double posL
 bool
 MSLane::lastInsertion(MSVehicle& veh, double mspeed, double posLat, bool patchSpeed) {
     double pos = getLength() - POSITION_EPS;
+    const MSParkingArea* parkingArea = nullptr;
+    if (veh.getParameter().departProcedure != DepartDefinition::SPLIT
+            && veh.hasStops() && veh.getNextStop().edge == veh.getCurrentRouteEdge()) {
+        const MSStop& stop = veh.getNextStop();
+        if (stop.lane == this && (stop.pars.parametersSet & STOP_END_SET) == 0) {
+            parkingArea = stop.parkingarea;
+        }
+        double stopPos = parkingArea == nullptr ? stop.getEndPos(veh) : parkingArea->getEndLanePosition();
+        if (stop.pars.speed > 0) {
+            stopPos = MIN2(stopPos, stop.pars.startPos);
+        }
+        if (veh.getParameter().departSpeedProcedure == DepartSpeedDefinition::GIVEN && mspeed > stop.pars.speed) {
+            if (parkingArea != nullptr) {
+                const double lotPos = parkingArea->getLastFreePosBefore(stopPos);
+                stopPos = lotPos >= 0.0 ? lotPos : parkingArea->getLastFreePos(veh);
+                // With a fixed speed the vehicle needs room to brake before reaching this lot.
+                parkingArea = nullptr;
+            }
+            const MSCFModel& cfModel = veh.getCarFollowModel();
+            const double headway = MAX2(cfModel.getHeadwayTime(), veh.getActionStepLengthSecs());
+            stopPos -= cfModel.brakeGap(mspeed, cfModel.getMaxDecel(), headway)
+                       - cfModel.brakeGap(MAX2(0.0, stop.pars.speed), cfModel.getMaxDecel(), headway) + POSITION_EPS;
+        }
+        pos = MAX2(0.0, MIN2(pos, stopPos));
+    }
     MSVehicle* leader = getLastAnyVehicle();
     // back position of leader relative to this lane
     double leaderBack;
@@ -495,21 +521,19 @@ MSLane::lastInsertion(MSVehicle& veh, double mspeed, double posLat, bool patchSp
         leaderBack = leader->getBackPositionOnLane(this);
         //std::cout << " leaderPos=" << leader->getPositionOnLane(this) << " leaderBack=" << leader->getBackPositionOnLane(this) << " leaderLane=" << leader->getLane()->getID() << "\n";
     }
-    if (leader == nullptr) {
-        // insert at the end of this lane
-        return isInsertionSuccess(&veh, mspeed, pos, posLat, patchSpeed, MSMoveReminder::NOTIFICATION_DEPARTED);
-    } else {
+    if (leader != nullptr) {
         // try to insert behind the leader
         const double frontGapNeeded = veh.getCarFollowModel().getSecureGap(&veh, leader, mspeed, leader->getSpeed(), leader->getCarFollowModel().getMaxDecel()) + veh.getVehicleType().getMinGap() + POSITION_EPS;
-        if (leaderBack >= frontGapNeeded) {
-            pos = MIN2(pos, leaderBack - frontGapNeeded);
-            bool result = isInsertionSuccess(&veh, mspeed, pos, posLat, patchSpeed, MSMoveReminder::NOTIFICATION_DEPARTED);
-            //if (!result) std::cout << " insertLast failed for " << veh.getID() << " pos=" << pos << " leaderBack=" << leaderBack << " frontGapNeeded=" << frontGapNeeded << "\n";
-            return result;
+        if (leaderBack < frontGapNeeded) {
+            return false;
         }
-        //std::cout << " insertLast failed for " << veh.getID() << " pos=" << pos << " leaderBack=" << leaderBack << " frontGapNeeded=" << frontGapNeeded << "\n";
+        pos = MIN2(pos, leaderBack - frontGapNeeded);
     }
-    return false;
+    if (parkingArea != nullptr) {
+        const double lotPos = parkingArea->getLastFreePosBefore(pos);
+        pos = lotPos >= 0.0 ? lotPos : MAX2(0.0, MIN2(pos, parkingArea->getLastFreePos(veh)));
+    }
+    return isInsertionSuccess(&veh, mspeed, pos, posLat, patchSpeed, MSMoveReminder::NOTIFICATION_DEPARTED);
 }
 
 
