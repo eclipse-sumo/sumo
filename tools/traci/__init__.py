@@ -30,7 +30,8 @@ __all__ = ['busstop', 'calibrator', 'chargingstation', 'edge', 'gui', 'induction
            'connection', 'constants', 'domain', 'exceptions',
            'start', 'close', 'load', 'executeMove', 'getVersion', 'load', 'setOrder', 'simulationStep',
            'setConnectHook', 'connect', 'init', 'isLibsumo', 'isLibtraci', 'hasGUI', 'isLoaded',
-           'addStepListener', 'removeStepListener']
+           'addStepListener', 'removeStepListener',
+           'modifiers', 'ModifierManager']
 
 try:
     # this tries to determine the version number of an installed wheel
@@ -60,3 +61,6 @@ else:
         else:
             warnings.warn("Could not import libtraci, falling back to pure python traci (%s)." % e)
         from .main import *  # noqa
+
+from . import modifiers  # noqa
+from .modifiers import ModifierManager  # noqa

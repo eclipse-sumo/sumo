@@ -228,6 +228,19 @@ the (optional) parameter passed to the simulationStep call (which is 0 by defaul
 !!! caution
     A TraCI StepListener cannot be used in the case that one TraCI client controls several SUMO-instances.
 
+## Stacking Runtime Modifications
+
+Multiple simulated events can modify the same lane, edge, or vehicle attribute at the same time. `traci.ModifierManager` tracks named modifiers per target attribute and registers as a `StepListener` automatically. First, the manager records the unmodified baseline value when the first modifier targets an object attribute. Next, each update combines active multiplicative `factor` values, additive `offset` values, lower `minVal` bounds, and upper `maxVal` caps. Physical scalar attributes clamp at zero by default so stacked negative offsets bring vehicles to a halt without sending negative reset sentinels, and vehicle-type attributes that require strictly positive values clamp to `0.0001`. Upper `maxVal` caps also take safety precedence over lower `minVal` floors. Finally, timed modifiers expire automatically during `traci.simulationStep()`, and removing the last active modifier restores the original baseline.
+
+```python
+mgr = traci.ModifierManager()
+mgr.apply("lane", "1si_0", "maxSpeed", "rain", factor=0.8)
+mgr.apply("lane", "1si_0", "maxSpeed", "policeman", maxVal=8.33, duration=60)
+mgr.disallow("lane", "1si_0", "flooding", ["bicycle", "motorcycle"])
+# Remove a global event across all modified objects when it clears:
+mgr.removeModifier("rain")
+```
+
 ## Controlling parallel simulations from the same TraCI script
 
 The TraCI python library can be used to control multiple simulations at
