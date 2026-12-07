@@ -31,6 +31,7 @@
 // Representation of a vehicle in the micro simulation
 /****************************************************************************/
 #include <config.h>
+#include "MSPublicTransportScheduleState.h"
 
 #include <iostream>
 #include <cassert>
@@ -7854,7 +7855,7 @@ MSVehicle::isLeader(const MSLink* link, const MSVehicle* veh, const double gap) 
 }
 
 void
-MSVehicle::saveState(OutputDevice& out) {
+MSVehicle::saveState(OutputDevice& out, bool saveSchedule) {
     MSBaseVehicle::saveState(out);
     // here starts the vehicle internal part (see loading)
     std::vector<std::string> internals;
@@ -7871,7 +7872,7 @@ MSVehicle::saveState(OutputDevice& out) {
     internals.push_back(toString(myJunctionEntryTime));
     internals.push_back(toString(myJunctionConflictEntryTime));
     internals.push_back(toString(myJunctionEntryTimeNeverYield));
-    out.writeAttr(SUMO_ATTR_STATE, internals);
+    out.writeAttr(SUMO_ATTR_STATE, toString(internals) + MSPublicTransportScheduleState::write(*this, saveSchedule), false, true);
     out.writeAttr(SUMO_ATTR_POSITION, std::vector<double> { myState.myPos, myState.myBackPos, myState.myLastCoveredDist });
     out.writeAttr(SUMO_ATTR_SPEED, std::vector<double> { myState.mySpeed, myState.myPreviousSpeed });
     out.writeAttr(SUMO_ATTR_ANGLE, GeomHelper::naviDegree(myAngle));
@@ -7934,6 +7935,7 @@ MSVehicle::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
     bis >> myJunctionEntryTime;
     bis >> myJunctionConflictEntryTime;
     bis >> myJunctionEntryTimeNeverYield;
+    myBoundedSchedule = MSPublicTransportScheduleState::read(bis, offset, const_cast<SUMOVehicleParameter*>(myParameter)->stops);
 
     if (attrs.hasAttribute(SUMO_ATTR_ARRIVALPOS_RANDOMIZED)) {
         myArrivalPos = attrs.get<double>(SUMO_ATTR_ARRIVALPOS_RANDOMIZED, getID().c_str(), ok);
