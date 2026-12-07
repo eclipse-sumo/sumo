@@ -3,4 +3,8 @@
 
 <tlsStates xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tlsstates_file.xsd">
     <tlsState time="0.00" id="C" programID="directionDemand" phase="0" state="gGGgrrrrgGGgrrrrrrrrrr"/>
+    <tlsState time="10.00" id="C" programID="directionDemand" phase="1" state="yyygrrrryyygrrrrrrrrrr"/>
+    <tlsState time="14.00" id="C" programID="directionDemand" phase="2" state="rrrrrrrrrrrrrrrrrrGrrr"/>
+    <tlsState time="24.00" id="C" programID="directionDemand" phase="3" state="rrrrrrrrrrrrrrrrrrrrrr"/>
+    <tlsState time="34.00" id="C" programID="directionDemand" phase="0" state="gGGgrrrrgGGgrrrrrrrrrr"/>
 </tlsStates>
