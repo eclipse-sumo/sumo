@@ -26,6 +26,7 @@
 #include <config.h>
 
 #include "MSInductLoop.h"
+#include <algorithm>
 #include <cassert>
 #include <numeric>
 #include <utility>
@@ -499,6 +500,34 @@ MSInductLoop::getIntervalVehicleIDs(bool lastInterval) const {
         ret.push_back(i.idM);
     }
     return ret;
+}
+
+
+int
+MSInductLoop::getIntervalPassedVehicleNumber(bool lastInterval) const {
+#ifdef HAVE_FOX
+    ScopedLocker<> lock(myNotificationMutex, myNeedLock);
+#endif
+    const auto& data = lastInterval ? myLastVehicleDataCont : myVehicleDataCont;
+    return (int)std::count_if(data.begin(), data.end(), [](const VehicleData & passage) {
+        return !passage.leftEarlyM;
+    });
+}
+
+
+std::vector<std::string>
+MSInductLoop::getIntervalPassedVehicleIDs(bool lastInterval) const {
+#ifdef HAVE_FOX
+    ScopedLocker<> lock(myNotificationMutex, myNeedLock);
+#endif
+    const auto& data = lastInterval ? myLastVehicleDataCont : myVehicleDataCont;
+    std::vector<std::string> ids;
+    for (const VehicleData& passage : data) {
+        if (!passage.leftEarlyM) {
+            ids.push_back(passage.idM);
+        }
+    }
+    return ids;
 }
 
 
