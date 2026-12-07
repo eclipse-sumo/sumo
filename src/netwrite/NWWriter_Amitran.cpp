@@ -26,7 +26,7 @@
 #include <netbuild/NBNodeCont.h>
 #include <netbuild/NBNetBuilder.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include "NWWriter_DlrNavteq.h"
 #include "NWWriter_Amitran.h"
 

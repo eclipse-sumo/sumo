@@ -1,0 +1,10 @@
+<routes>
+    <vType id="electric" emissionClass="Energy/unknown" sigma="0">
+        <param key="has.battery.device" value="true"/>
+        <param key="device.battery.capacity" value="35000"/>
+    </vType>
+    <vehicle id="ev" type="electric" depart="0">
+        <route edges="WC CE"/>
+        <stop chargingStation="charger" duration="4"/>
+    </vehicle>
+</routes>

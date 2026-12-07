@@ -39,7 +39,7 @@
 #include <microsim/devices/MSDevice.h>
 #include <utils/common/FileHelpers.h>
 #include <utils/common/MsgHandler.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/RandHelper.h>
 #include "MEVehicle.h"
 #include "MELoop.h"
@@ -541,11 +541,7 @@ MESegment::updateMesoPositions() const {
     if (myMesoPositionUpdateTime == SIMSTEP) {
         return;
     }
-    double segmentOffset = 0;
-    for (MESegment* segment = MSGlobals::gMesoNet->getSegmentForEdge(myEdge);
-            segment != this; segment = segment->getNextSegment()) {
-        segmentOffset += segment->getLength();
-    }
+    const double segmentOffset = myStartOffset;
     const double segLength = getLength();
     const double lanesCovered = numQueues() == 1
                                 ? std::round(getCapacity() / segLength) : 1.;
@@ -628,26 +624,24 @@ MESegment::getNextInsertionTime(SUMOTime earliestEntry) const {
 
 
 MSLink*
-MESegment::getLink(const MEVehicle* veh, bool penalty) const {
-    if (myJunctionControl || penalty) {
-        const MSEdge* const nextEdge = veh->succEdge(1);
-        if (nextEdge == nullptr || veh->getQueIndex() == PARKING_QUEUE) {
-            return nullptr;
+MESegment::findLink(const MEVehicle* veh) const {
+    const MSEdge* const nextEdge = veh->succEdge(1);
+    if (nextEdge == nullptr || veh->getQueIndex() == PARKING_QUEUE) {
+        return nullptr;
+    }
+    // try to find any link leading to our next edge, start with the lane pointed to by the que index
+    const MSLane* const bestLane = myEdge.getLanes()[veh->getQueIndex()];
+    for (MSLink* const link : bestLane->getLinkCont()) {
+        if (&link->getLane()->getEdge() == nextEdge) {
+            return link;
         }
-        // try to find any link leading to our next edge, start with the lane pointed to by the que index
-        const MSLane* const bestLane = myEdge.getLanes()[veh->getQueIndex()];
-        for (MSLink* const link : bestLane->getLinkCont()) {
-            if (&link->getLane()->getEdge() == nextEdge) {
-                return link;
-            }
-        }
-        // this is for the non-multique case, maybe we should use caching here !!!
-        for (const MSLane* const lane : myEdge.getLanes()) {
-            if (lane != bestLane) {
-                for (MSLink* const link : lane->getLinkCont()) {
-                    if (&link->getLane()->getEdge() == nextEdge) {
-                        return link;
-                    }
+    }
+    // this is for the non-multique case, maybe we should use caching here !!!
+    for (const MSLane* const lane : myEdge.getLanes()) {
+        if (lane != bestLane) {
+            for (MSLink* const link : lane->getLinkCont()) {
+                if (&link->getLane()->getEdge() == nextEdge) {
+                    return link;
                 }
             }
         }

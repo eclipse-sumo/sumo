@@ -31,7 +31,7 @@
 #include <utils/geom/GeomConvHelper.h>
 #include <utils/gui/div/GUIGlobalSelection.h>
 #include <utils/gui/images/VClassIcons.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/shapes/PointOfInterest.h>
 
@@ -921,7 +921,7 @@ bool
 GNEAttributeCarrier::isCommonAttributeValid(SumoXMLAttr key, const std::string& value) const {
     switch (key) {
         case GNE_ATTR_SAVEFILE:
-            if (SUMOXMLDefinitions::isValidFilename(value)) {
+            if (StringUtils::isValidFilename(value)) {
                 return myNet->getGNEApplicationWindow()->getFileBucketHandler()->checkFilename(this, value);
             } else {
                 return false;

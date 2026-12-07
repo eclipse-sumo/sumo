@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04 09:38:29.500094 by Eclipse SUMO randomTrips.py v1_29_0+0014-590d3ca630d4
+<configuration>
+    <net-file value="net2.net.xml"/>
+    <route-file value="out.rou.xml"/>
+    <error-log value="errorlog.txt"/>
+    <threads value="1"/>
+    <end value="20.0"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <trip id="0" depart="0.00" from="beg2left" to="end"/>
+    <trip id="1" depart="1.00" from="beg2left" to="left2end"/>
+    <trip id="2" depart="2.00" from="beg" to="end"/>
+    <trip id="3" depart="3.00" from="left" to="left2end"/>
+    <trip id="4" depart="4.00" from="beg2left" to="left2end"/>
+    <trip id="5" depart="5.00" from="beg" to="beg2left"/>
+    <trip id="6" depart="6.00" from="left" to="rend"/>
+    <trip id="7" depart="7.00" from="left2end" to="left2end"/>
+    <trip id="8" depart="8.00" from="beg2left" to="end"/>
+    <trip id="9" depart="9.00" from="beg" to="end"/>
+    <trip id="10" depart="10.00" from="beg" to="end"/>
+    <trip id="11" depart="11.00" from="left" to="left"/>
+    <trip id="12" depart="12.00" from="end" to="end"/>
+    <trip id="13" depart="13.00" from="beg2left" to="rend"/>
+    <trip id="14" depart="14.00" from="left" to="left2end"/>
+    <trip id="15" depart="15.00" from="beg" to="left"/>
+    <trip id="16" depart="16.00" from="middle" to="middle"/>
+    <trip id="17" depart="17.00" from="beg2left" to="beg2left"/>
+    <trip id="18" depart="18.00" from="beg2left" to="end"/>
+    <trip id="19" depart="19.00" from="beg2left" to="rend"/>
+</routes>

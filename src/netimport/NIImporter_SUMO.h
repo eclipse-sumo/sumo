@@ -25,7 +25,7 @@
 #include <string>
 #include <map>
 #include <utils/xml/SUMOSAXHandler.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/common/Parameterised.h>
 #include <netbuild/NBLoadedSUMOTLDef.h>
 #include "NIXMLTypesHandler.h"

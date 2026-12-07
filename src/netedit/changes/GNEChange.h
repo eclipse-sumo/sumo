@@ -33,7 +33,7 @@
 #include <netedit/elements/network/GNELane.h>
 #include <utils/foxtools/fxheader.h>
 #include <utils/geom/PositionVector.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 
 // ===========================================================================
 // class declarations

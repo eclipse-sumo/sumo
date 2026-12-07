@@ -449,7 +449,7 @@ bool
 GNEDemandElement::isValidDemandElementID(const std::string& value) const {
     if (!isTemplate() && (value == getID())) {
         return true;
-    } else if (SUMOXMLDefinitions::isValidVehicleID(value)) {
+    } else if (StringUtils::isValidVehicleID(value)) {
         return (myNet->getAttributeCarriers()->retrieveDemandElement(myTagProperty->getTag(), value, false) == nullptr);
     } else {
         return false;
@@ -463,7 +463,7 @@ GNEDemandElement::isValidDemandElementID(const std::vector<SumoXMLTag>& tags, co
         return true;
     } else if (!isTemplate() && (value == getID())) {
         return true;
-    } else if (SUMOXMLDefinitions::isValidVehicleID(value)) {
+    } else if (StringUtils::isValidVehicleID(value)) {
         return (myNet->getAttributeCarriers()->retrieveDemandElements(tags, value, false) == nullptr);
     } else {
         return false;
