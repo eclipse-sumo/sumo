@@ -24,15 +24,15 @@
 #include <string>
 #include <vector>
 #include <gtest/gtest.h>
-#include <foreign/PHEMlight/cpp/CEP.h>
-#include <foreign/PHEMlight/cpp/CEPHandler.h>
-#include <foreign/PHEMlight/cpp/Constants.h>
-#include <foreign/PHEMlight/cpp/Helpers.h>
-#include <foreign/PHEMlight/V5/cpp/CEP.h>
-#include <foreign/PHEMlight/V5/cpp/CEPHandler.h>
-#include <foreign/PHEMlight/V5/cpp/Constants.h>
-#include <foreign/PHEMlight/V5/cpp/Correction.h>
-#include <foreign/PHEMlight/V5/cpp/Helpers.h>
+#include <utils/emissions/PHEMlight/CEP.h>
+#include <utils/emissions/PHEMlight/CEPHandler.h>
+#include <utils/emissions/PHEMlight/Constants.h>
+#include <utils/emissions/PHEMlight/Helpers.h>
+#include <utils/emissions/PHEMlight/V5/CEP.h>
+#include <utils/emissions/PHEMlight/V5/CEPHandler.h>
+#include <utils/emissions/PHEMlight/V5/Constants.h>
+#include <utils/emissions/PHEMlight/V5/Correction.h>
+#include <utils/emissions/PHEMlight/V5/Helpers.h>
 
 
 namespace {
