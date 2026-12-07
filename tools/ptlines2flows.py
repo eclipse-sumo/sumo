@@ -428,6 +428,7 @@ def runSimulation(options):
                      "-a", options.ptstops,
                      "--device.rerouting.adaptation-interval", "0",  # ignore tls and traffic effects
                      "--vehroute-output", options.routes,
+                     "--vehroute-output.incomplete",
                      "--stop-output", options.stopinfos,
                      "--default.departspeed", "0",
                      "--aggregate-warnings", "5"])

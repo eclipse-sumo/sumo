@@ -634,12 +634,12 @@ public:
     const MSEdge* getNormalSuccessor() const;
 
     /// @brief Returns whether the vehicle (class) is not allowed on the edge
-    inline bool prohibits(const SUMOVehicle* const vehicle) const {
+    inline bool prohibits(const SUMOVehicle* const vehicle, bool ignoreTransient = false) const {
         if (vehicle == nullptr) {
             return false;
         }
         const SUMOVehicleClass svc = vehicle->getVClass();
-        return (vehicle->ignoreTransientPermissions()
+        return ((ignoreTransient || vehicle->ignoreTransientPermissions())
                 ? (myOriginalCombinedPermissions & svc) != svc
                 : (myCombinedPermissions & svc) != svc);
     }

@@ -666,7 +666,6 @@ MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, b
     // save information that the vehicle was rerouted
     myNumberReroutes++;
     myStopUntilOffset += myRoute->getPeriod();
-    MSNet::getInstance()->informVehicleStateListener(this, MSNet::VehicleState::NEWROUTE, info);
     if (!onInit && isRail() && MSRailSignalControl::hasInstance()) {
         // we need to update driveways (add/remove reminders) before the next call to MSRailSignalControl::updateSignals
         //
@@ -786,6 +785,7 @@ MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, b
             }
         }
     }
+    MSNet::getInstance()->informVehicleStateListener(this, MSNet::VehicleState::NEWROUTE, info);
     return true;
 }
 
@@ -929,6 +929,15 @@ MSBaseVehicle::initTransportableDevice(bool isPerson) {
 
 bool
 MSBaseVehicle::hasJump(const MSRouteIterator& it) const {
+    const int routeIndex = (int)(it - myRoute->begin());
+    for (const SUMOVehicleParameter::Stop& stop : myPastStops) {
+        if (stop.routeIndex == routeIndex && stop.jump >= 0) {
+            const MSEdge* const stopEdge = stop.edge.empty() ? &MSLane::dictionary(stop.lane)->getEdge() : MSEdge::dictionary(stop.edge);
+            if (stopEdge == *it) {
+                return true;
+            }
+        }
+    }
     for (const MSStop& stop : myStops) {
         if (stop.edge == it && stop.pars.jump >= 0) {
             return true;
@@ -949,19 +958,22 @@ MSBaseVehicle::hasValidRoute(std::string& msg, ConstMSRoutePtr route) const {
         start = route->begin();
     }
     const bool checkJumps = route == myRoute;  // the edge iterators in the stops are invalid otherwise
-    return hasValidRoute(msg, start, route->end(), checkJumps);
+    return hasValidRoute(msg, start, route->end(), checkJumps, false);
 }
 
 
 bool
-MSBaseVehicle::hasValidRoute(std::string& msg, MSRouteIterator start, MSRouteIterator last, bool checkJumps) const {
+MSBaseVehicle::hasValidRoute(std::string& msg, MSRouteIterator start, MSRouteIterator last, bool checkJumps, bool ignoreTransient) const {
     MSRouteIterator lastValid = last - 1;
+    const SUMOVehicleClass vclass = myType->getVehicleClass();
     // check connectivity, first
     for (MSRouteIterator e = start; e != lastValid; ++e) {
         const MSEdge& next = **(e + 1);
-        if ((*e)->allowedLanes(next, myType->getVehicleClass()) == nullptr) {
+        if ((*e)->allowedLanes(next, vclass) == nullptr
+                && (!ignoreTransient || (*e)->allowedLanes(next, vclass, true) == nullptr)) {
             if (!checkJumps || !hasJump(e)) {
-                if (!ignoreTransientPermissions()
+                if (ignoreTransient
+                        || !ignoreTransientPermissions()
                         || (!next.hasTransientPermissions() && !(*e)->hasTransientPermissions())) {
                     msg = TLF("No connection between edge '%' and edge '%'.", (*e)->getID(), (*(e + 1))->getID());
                     return false;
@@ -971,7 +983,7 @@ MSBaseVehicle::hasValidRoute(std::string& msg, MSRouteIterator start, MSRouteIte
     }
     // check usable lanes, then
     for (MSRouteIterator e = start; e != last; ++e) {
-        if ((*e)->prohibits(this)) {
+        if ((*e)->prohibits(this) && (!ignoreTransient || (*e)->prohibits(this, true))) {
             msg = TLF("Edge '%' prohibits.", (*e)->getID());
             return false;
         }
