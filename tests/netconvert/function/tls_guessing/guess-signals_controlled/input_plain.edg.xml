@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="e_in1" from="E_in" to="S1" numLanes="1" speed="13.89"/>
+    <edge id="e_in2" from="S1" to="C1" numLanes="1" speed="13.89"/>
+    <edge id="w_out" from="C1" to="W_out" numLanes="1" speed="13.89"/>
+    <edge id="n_in1" from="N_in" to="S2" numLanes="1" speed="13.89"/>
+    <edge id="n_in2" from="S2" to="G2" numLanes="1" speed="13.89"/>
+    <edge id="n_in3" from="G2" to="C1" numLanes="1" speed="13.89"/>
+    <edge id="s_in" from="S_in" to="C1" numLanes="1" speed="13.89"/>
+
+    <edge id="j2_w" from="J2_W" to="J2" numLanes="1" speed="13.89"/>
+    <edge id="j2_e" from="J2" to="J2_E" numLanes="1" speed="13.89"/>
+    <edge id="j2_n1" from="J2_N" to="S3" numLanes="1" speed="13.89"/>
+    <edge id="j2_n2" from="S3" to="J2" numLanes="1" speed="13.89"/>
+    <edge id="ped1" from="P1" to="S3" numLanes="1" speed="1.39" allow="pedestrian"/>
+    <edge id="ped2" from="S3" to="P2" numLanes="1" speed="1.39" allow="pedestrian"/>
+    <edge id="j2_s1" from="J2_S" to="S_far" numLanes="1" speed="13.89"/>
+    <edge id="j2_s2" from="S_far" to="J2" numLanes="1" speed="13.89"/>
+</edges>
