@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "sumo/tools/import/visum/visum_parseZaehlstelle.py", line 66, in <module>
+    fN = net.getID(fromNode)
+AttributeError: 'Net' object has no attribute 'getID'
+sys:1: ResourceWarning: unclosed file <_io.TextIOWrapper name='data/visum.net' mode='r' encoding='utf-8'>
+sys:1: ResourceWarning: unclosed file <_io.TextIOWrapper name='pois.add.xml' mode='w' encoding='utf-8'>

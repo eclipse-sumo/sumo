@@ -1,0 +1,17 @@
+# Project forward and reverse VISUM count stations with user attributes onto lanes
+basic
+
+# Handle standard header without user attributes and skip missing nodes or edges
+missing_and_no_attrs
+
+# Read gzip-compressed Latin-1 VISUM input with mixed-case header and table terminator
+latin1_gzip
+
+# Write empty POIs file when VISUM input contains no ZAEHLSTELLE table
+empty
+
+# Export XML tool configuration via -C
+save_config
+
+# Load XML tool configuration via -c
+load_config

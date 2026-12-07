@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "sumo/tools/import/visum/visum_parseZaehlstelle.py", line 53, in <module>
+    for line in fd:
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8b in position 1: invalid start byte
+sys:1: ResourceWarning: unclosed file <_io.TextIOWrapper name='data/visum.net.gz' mode='r' encoding='utf-8'>
+sys:1: ResourceWarning: unclosed file <_io.TextIOWrapper name='pois.add.xml' mode='w' encoding='utf-8'>
