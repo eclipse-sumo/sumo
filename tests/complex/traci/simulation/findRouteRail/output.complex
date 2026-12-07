@@ -1,0 +1,8 @@
+ Retrying in 1 seconds
+findRoute default: a b c d -d -c -b2 -a2
+findRoute aggregated: a b c d e -e -d -c -b2 -a2
+changeTarget default: a b c d -d -c -b2 -a2
+rerouteTraveltime default with individual weight: a b c E0 E1 E2 E3 -a2
+rerouteTraveltime default after clearing weight: a b c d -d -c -b2 -a2
+findRoute default with global weight: a b c E0 E1 E2 E3 -a2
+findRoute aggregated with global weight: a b c d e -e -d -c -b2 -a2
