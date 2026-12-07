@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-07 03:10:54.702740 by Eclipse SUMO buildFullGraph.py v1_29_0+0074-6ecfa7b9691c
+<configuration>
+    <net value="input_net.net.xml"/>
+    <output-file value="out.net.xml"/>
+    <vclass value="aircraft"/>
+    <speed value="25.0"/>
+    <numlanes value="2"/>
+    <width value="4.0"/>
+</configuration>
+-->
+
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="n1_n3" from="n1" to="n3" speed="25.0" numLanes="2" width="4.0" allow="aircraft"/>
+    <edge id="n2_n0" from="n2" to="n0" speed="25.0" numLanes="2" width="4.0" allow="aircraft"/>
+    <edge id="n2_n3" from="n2" to="n3" speed="25.0" numLanes="2" width="4.0" allow="aircraft"/>
+    <edge id="n4_n0" from="n4" to="n0" speed="25.0" numLanes="2" width="4.0" allow="aircraft"/>
+    <edge id="n4_n1" from="n4" to="n1" speed="25.0" numLanes="2" width="4.0" allow="aircraft"/>
+</edges>

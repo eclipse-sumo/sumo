@@ -1,0 +1,1 @@
+input_net.net.xml.gz -o out.net.xml --vclass rail tools/net/buildFullGraph.py
