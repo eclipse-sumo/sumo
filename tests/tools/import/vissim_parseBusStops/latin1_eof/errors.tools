@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "sumo/tools/import/vissim/vissim_parseBusStops.py", line 121, in <module>
+    for line in fd:
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xd6 in position 3: invalid continuation byte
+sys:1: ResourceWarning: unclosed file <_io.TextIOWrapper name='vissim.inp' mode='r' encoding='utf-8'>

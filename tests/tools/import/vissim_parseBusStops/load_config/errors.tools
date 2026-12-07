@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "sumo/tools/import/vissim/vissim_parseBusStops.py", line 174, in <module>
+    emissions.sort(sorter(0))
+TypeError: sort() takes no positional arguments
+sys:1: ResourceWarning: unclosed file <_io.TextIOWrapper name='vissim.inp' mode='r' encoding='utf-8'>
