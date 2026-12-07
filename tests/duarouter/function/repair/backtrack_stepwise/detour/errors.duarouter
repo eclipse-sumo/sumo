@@ -1,4 +1,6 @@
-Error: On processing option '--repair.backtrack-stepwise':
- No option with the name 'repair.backtrack-stepwise' exists.
-Error: Could not parse commandline options.
-Quitting (on error).
+Warning: Repaired route of vehicle 'k1'.
+Warning: Repaired route of vehicle 'k2'.
+Warning: Repaired route of vehicle 'clamp_left'.
+Warning: Repaired route of vehicle 'with_stop'.
+Warning: Repaired route of vehicle 'absent_stop'.
+Warning: Repaired route of vehicle 'mandatory_only'.
