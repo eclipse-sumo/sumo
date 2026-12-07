@@ -37,3 +37,6 @@ patchRailConflicts
 # set new priorities in network based on loaded routes
 patchRailPriorities
 generateStationEdges
+
+# print network statistics and write HTML summary
+network_statistics
