@@ -1,0 +1,4 @@
+<edges>
+  <edge id="AB"><split id="X" pos="100"/></edge>
+  <edge id="BA"><split id="X" pos="-100"/></edge>
+</edges>
