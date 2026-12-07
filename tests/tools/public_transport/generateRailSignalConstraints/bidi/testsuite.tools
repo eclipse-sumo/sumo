@@ -46,3 +46,6 @@ multiple_conflicts
 
 # deduplicate bidi conflicts between the same tripIds (#12083)
 duplicate_tripids
+
+# avoid deadlocks with bidi constraints (#13909)
+deadlock

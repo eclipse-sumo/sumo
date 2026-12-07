@@ -1,0 +1,9 @@
+read 7 busStops on 7 edges
+found 2 bidi-stops (max stops per edge 1 on -a2)
+read 5 routes (3 unique) and 13 stops at 6 busStops
+Shifted stop times by up to 180.0
+processed 3 routes across 18 edges with 0 merging switches
+Found 0 stops after merging switches and 0 signals that guard switches
+Found 0 conflicts
+Found 0 insertion conflicts
+Found 6 bidi conflicts
