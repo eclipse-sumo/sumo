@@ -261,5 +261,5 @@ if __name__ == "__main__":
         sys.exit(main())
     except urllib.error.URLError as err:
         # temporary GitHub outage, the next periodic run will try again
-        if '503' not in str(err):
+        if '503' not in str(err) and '502' not in str(err) and 'RemoteDisconnected' not in str(err):
             raise
