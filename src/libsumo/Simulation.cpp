@@ -636,6 +636,8 @@ Simulation::findRoute(const std::string& from, const std::string& to, const std:
         throw TraCIException("Invalid departure edge for vehicle type '" + type->getID() + "' (" + e.what() + ")");
     }
     if (abs(departPos) > fromEdge->getLength()) {
+        MSNet::getInstance()->getVehicleControl().deleteVehicle(vehicle, true);
+        MSNet::getInstance()->getVehicleControl().discountRoutingVehicle();
         throw TraCIException("Invalid departPos " + toString(departPos) + " on edge '" + fromEdge->getID() + " (length " + toString(fromEdge->getLength()) + ")");
     }
     if (departPos < 0) {
@@ -645,6 +647,8 @@ Simulation::findRoute(const std::string& from, const std::string& to, const std:
         arrivalPos = toEdge->getLength();
     }
     if (abs(arrivalPos) > toEdge->getLength()) {
+        MSNet::getInstance()->getVehicleControl().deleteVehicle(vehicle, true);
+        MSNet::getInstance()->getVehicleControl().discountRoutingVehicle();
         throw TraCIException("Invalid arrivalPos " + toString(arrivalPos) + " on edge '" + toEdge->getID() + " (length " + toString(toEdge->getLength()) + ")");
     }
     if (arrivalPos < 0) {
@@ -653,7 +657,42 @@ Simulation::findRoute(const std::string& from, const std::string& to, const std:
     ConstMSEdgeVector edges;
     const SUMOTime dep = depart < 0 ? MSNet::getInstance()->getCurrentTimeStep() : TIME2STEPS(depart);
     SUMOAbstractRouter<MSEdge, SUMOVehicle>& router = routingMode == ROUTING_MODE_AGGREGATED ? MSRoutingEngine::getRouterTT(0, vehicle->getVClass()) : MSNet::getInstance()->getRouterTT(0);
-    router.compute(fromEdge, departPos, toEdge, arrivalPos, vehicle, dep, edges);
+    if (toEdge->isInternal() && !(fromEdge == toEdge && departPos <= arrivalPos)) {
+        ConstMSEdgeVector internalTail;
+        const MSEdge* cur = toEdge;
+        bool allowed = true;
+        while (cur->isInternal()) {
+            if (cur->prohibits(vehicle)) {
+                allowed = false;
+                break;
+            }
+            internalTail.push_back(cur);
+            if (cur != toEdge && cur == fromEdge) {
+                break;
+            }
+            if (cur->getPredecessors().empty()) {
+                allowed = false;
+                break;
+            }
+            cur = cur->getPredecessors().front();
+        }
+        if (allowed) {
+            std::reverse(internalTail.begin(), internalTail.end());
+            if (cur == fromEdge && cur->isInternal()) {
+                edges = internalTail;
+            } else if (!cur->isInternal() && cur->allowedLanes(*toEdge->getNormalSuccessor(), vehicle->getVClass()) != nullptr) {
+                router.compute(fromEdge, departPos, cur, cur->getLength(), vehicle, dep, edges, true);
+                if (!edges.empty()) {
+                    edges.insert(edges.end(), internalTail.begin(), internalTail.end());
+                }
+            }
+        }
+        if (edges.empty()) {
+            WRITE_WARNINGF(TL("No connection between edge '%' and edge '%' found."), fromEdge->getID(), toEdge->getID());
+        }
+    } else {
+        router.compute(fromEdge, departPos, toEdge, arrivalPos, vehicle, dep, edges);
+    }
     for (const MSEdge* e : edges) {
         result.edges.push_back(e->getID());
     }

@@ -2097,15 +2097,30 @@ Vehicle::setRoute(const std::string& vehID, const std::vector<std::string>& edge
     const bool onInit = veh->getLane() == nullptr;
     try {
         MSEdge::parseEdgesList(edgeIDs, edges, "<unknown>");
-        if (edges.size() > 0 && edges.front()->isInternal()) {
-            if (edges.size() == 1) {
+        if (!edges.empty() && edges.back()->isInternal()) {
+            const MSEdge* const nextNormal = edges.back()->getNormalSuccessor();
+            int idx = (int)edges.size() - 1;
+            while (idx > 0 && edges[idx - 1]->isInternal() && !edges[idx]->getPredecessors().empty()
+                    && edges[idx - 1] == edges[idx]->getPredecessors().front()) {
+                idx--;
+            }
+            if (idx == 0) {
                 // avoid crashing due to lack of normal edges in route (#5390)
-                edges.push_back(edges.back()->getLanes()[0]->getNextNormal());
-            } else {
-                // avoid internal edge in final route
-                if (edges.front() == &veh->getLane()->getEdge()) {
-                    edges.erase(edges.begin());
-                }
+                edges.erase(edges.begin() + 1, edges.end());
+                edges.push_back(nextNormal);
+            } else if (!edges[idx]->getPredecessors().empty() && edges[idx - 1] == edges[idx]->getPredecessors().front()) {
+                edges.erase(edges.begin() + idx, edges.end());
+                edges.push_back(nextNormal);
+            }
+        }
+        if (veh->getLane() != nullptr && veh->getLane()->isInternal() && !edges.empty() && edges.front() == &veh->getLane()->getEdge()) {
+            // avoid internal edge in final route (#5829, #8231)
+            const MSEdge* prev = edges.front();
+            edges.erase(edges.begin());
+            while (!edges.empty() && edges.front()->isInternal() && !edges.front()->getPredecessors().empty()
+                    && edges.front()->getPredecessors().front() == prev) {
+                prev = edges.front();
+                edges.erase(edges.begin());
             }
         }
     } catch (ProcessError& e) {

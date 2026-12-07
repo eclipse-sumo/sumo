@@ -568,8 +568,8 @@ MSBaseVehicle::replaceRouteEdges(ConstMSEdgeVector& edges, double cost, double s
     }
     int oldSize = (int)edges.size();
     if (!onInit) {
-        const MSEdge* const origin = *getRerouteOrigin();
-        if (origin != *myCurrEdge && edges.front() == origin) {
+        const MSRouteIterator originIt = getRerouteOrigin();
+        if (originIt != myCurrEdge && edges.front() == *originIt) {
             edges.insert(edges.begin(), *myCurrEdge);
             oldSize = (int)edges.size();
         }
