@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/dev/shm/agy/worktrees/w-6156/tests/../tests/complex/traci/misc/modifiers/runner.py", line 33, in <module>
+    mgr = traci.ModifierManager()
+          ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'traci' has no attribute 'ModifierManager'
