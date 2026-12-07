@@ -112,8 +112,7 @@ class SimulationManager:
     def __init__(self, debug=False, sqlite=False):
         self._geometry_id_counter = 0
         self._simulation_id_counter = 0
-        self._region = None  # main region for the geometry, only needed for JPS >= 2.0
-        self._geometries = {}  # geometry_id -> shapely.Polygon
+        self._geometries = {}  # geometry_id -> shapely.Polygon or jps.Geometry
         self._simulations = {}  # sim_id -> jps.Simulation
         self._agents = {}  # agent_id -> simulation_id
         self._stages = {}  # stage_id (waypoint or exit) -> simulation_id
@@ -130,12 +129,14 @@ class SimulationManager:
         """Emit a geometry's construction once per simulation script."""
         if geometry_id not in script.written_geometries:
             script.written_geometries.add(geometry_id)
+            geometry = self._geometries[geometry_id]
             if jps.__version__ >= '2':
+                polygon_wkt = geometry.region(0).polygon().as_wkt()
                 script.write("geo_builder = jps.GeometryBuilder()")
-                script.write(f'region = geo_builder.add_region(polygon=shapely.from_wkt("{self._region.polygon().as_wkt()}"), height=0.0)')  # noqa
+                script.write(f'region = geo_builder.add_region(polygon=shapely.from_wkt("{polygon_wkt}"), height=0.0)')
                 script.write(f"geometry_{geometry_id} = geo_builder.build()")
             else:
-                script.write(f"geometry_{geometry_id} = {_geometry_construction(self._geometries[geometry_id])}")
+                script.write(f"geometry_{geometry_id} = {_geometry_construction(geometry)}")
 
     def generate_geometry_id(self):
         with self._lock:
@@ -157,7 +158,8 @@ class SimulationManager:
         polygon = shapely.Polygon(boundary, holes=obstacles)
         if jps.__version__ >= '2':
             geo_builder = jps.GeometryBuilder()
-            self._region = geo_builder.add_region(polygon=polygon, height=0.0)
+            # The gRPC geometry contains a single region with ID 0.
+            geo_builder.add_region(polygon=polygon, height=0.0)
             self._geometries[geometry_id] = geo_builder.build()
         else:
             self._geometries[geometry_id] = polygon
@@ -284,7 +286,8 @@ class SimulationManager:
                 jps, f"{agent_model_class}State"
             )
             agent_state = jps_model_state_cls(**param_dict)
-            agent_id = simulation.add_agent(self._region.at(
+            region = simulation.geometry.region(0)
+            agent_id = simulation.add_agent(region.at(
                 *position), route=simulation.route(journey_id), state=agent_state).id
         else:
             # Create model parameters
@@ -335,13 +338,25 @@ class SimulationManager:
         if (simulation := self._simulations.get(simulation_id, None)) is None:
             return None, f"simulation ID {simulation_id} unknown"
         try:
-            simulation.switch_agent_journey(agent_id, journey_id, stage_id)
-        except RuntimeError as e:
+            if jps.__version__ >= '2':
+                simulation.agent(agent_id).reroute(
+                    route=simulation.route(journey_id),
+                    first_target=simulation.target(stage_id),
+                )
+            else:
+                simulation.switch_agent_journey(agent_id, journey_id, stage_id)
+        except (KeyError, RuntimeError, ValueError, getattr(jps, "SimulationError", RuntimeError)) as e:
             return None, str(e)
         if (script := self._script(simulation_id)) is not None:
-            script.write(
-                f"simulation.switch_agent_journey(agent_{agent_id}, journey_{journey_id}, stage_{stage_id})"
-            )
+            if jps.__version__ >= '2':
+                script.write(
+                    f"agent_{agent_id}.reroute(route=simulation.route(journey_{journey_id}), "
+                    f"first_target=simulation.target(stage_{stage_id}))"
+                )
+            else:
+                script.write(
+                    f"simulation.switch_agent_journey(agent_{agent_id}, journey_{journey_id}, stage_{stage_id})"
+                )
         return {}, None
 
     def get_agents_in_region(self, simulation_id, region):
@@ -353,7 +368,7 @@ class SimulationManager:
         if ring[0] != ring[-1]:  # agents_in_polygon wants a closed ring
             ring.append(ring[0])
         if jps.__version__ >= '2':
-            agent_ids = [a.id for a in simulation.agents_in_polygon(ring, region=self._region)]
+            agent_ids = [a.id for a in simulation.agents_in_polygon(ring, region=simulation.geometry.region(0))]
         else:
             agent_ids = simulation.agents_in_polygon(ring)
         return dict(agent_ids=agent_ids), None
@@ -425,7 +440,7 @@ class SimulationManager:
         if (simulation := self._simulations.get(simulation_id, None)) is None:
             return None, f"simulation ID {simulation_id} unknown"
         if jps.__version__ >= '2':
-            wp = [(jps.circle_to_polygon(center=(x, y), radius=distance), self._region)]
+            wp = [(jps.circle_to_polygon(center=(x, y), radius=distance), simulation.geometry.region(0))]
             waypoint_id = simulation.add_target(jps.Waypoint(wp)).id
         else:
             waypoint_id = simulation.add_waypoint_stage((x, y), distance)
