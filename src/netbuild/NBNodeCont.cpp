@@ -2219,21 +2219,36 @@ NBNodeCont::guessTLs(OptionsCont& oc, NBTrafficLightLogicCont& tlc) {
 
     // figure out which nodes mark the locations of TLS signals
     // This assumes nodes are already joined
+    std::set<const NBNode*> absorbedSignals;
     if (oc.exists("tls.guess-signals") && oc.getBool("tls.guess-signals")) {
         // prepare candidate edges
         const double signalDist = oc.getFloat("tls.guess-signals.dist");
+        const bool guessCrossings = oc.getBool("crossings.guess");
         for (const auto& item : myNodes) {
             const NBNode* node = item.second;
-            if (node->isTLControlled() && (node->getIncomingEdges().size() == 1 || node->geometryLike())) {
+            if (node->isTLControlled() && node->getCrossings().size() == 0) {
+                const EdgeVector nonPedIn = NBEdge::filterByPermissions(node->getIncomingEdges(), ~SVC_PEDESTRIAN);
+                const EdgeVector nonPedOut = NBEdge::filterByPermissions(node->getOutgoingEdges(), ~SVC_PEDESTRIAN);
+                const bool hasPedFootway = nonPedIn.size() < node->getIncomingEdges().size()
+                                           || nonPedOut.size() < node->getOutgoingEdges().size();
+                const bool isSimple = (nonPedIn.empty() && nonPedOut.empty())
+                                      ? (node->getIncomingEdges().size() == 1 || node->geometryLike())
+                                      : ((nonPedIn.size() == 1 && !nonPedOut.empty())
+                                         || (!nonPedIn.empty() && !nonPedOut.empty() && NBNode::geometryLike(nonPedIn, nonPedOut)));
+                if (isSimple) {
 #ifdef DEBUG_GUESSSIGNALS
-                if (DEBUGCOND(node) || true) {
-                    std::cout << " propagate TLS from " << node->getID() << " downstream\n";
-                }
+                    if (DEBUGCOND(node) || true) {
+                        std::cout << " propagate TLS from " << node->getID() << " downstream\n";
+                    }
 #endif
-                for (NBEdge* edge : node->getOutgoingEdges()) {
-                    // do not overwrite closer signals
-                    if (edge->getSignalOffset() == NBEdge::UNSPECIFIED_SIGNAL_OFFSET) {
-                        edge->setSignalPosition(node->getPosition(), node);
+                    // keep TLS at pedestrian crossings when guessing crossings
+                    const NBNode* signalNode = (guessCrossings && hasPedFootway && !nonPedIn.empty()) ? nullptr : node;
+                    const EdgeVector& outEdges = nonPedOut.empty() ? node->getOutgoingEdges() : nonPedOut;
+                    for (NBEdge* edge : outEdges) {
+                        // do not overwrite closer signals
+                        if (edge->getSignalOffset() == NBEdge::UNSPECIFIED_SIGNAL_OFFSET) {
+                            edge->setSignalPosition(node->getPosition(), signalNode);
+                        }
                     }
                 }
             }
@@ -2259,22 +2274,31 @@ NBNodeCont::guessTLs(OptionsCont& oc, NBTrafficLightLogicCont& tlc) {
             check.erase(check.begin());
             seen.insert(edge);
             NBNode* const nextNode = edge->getToNode();
-            if (nextNode->geometryLike() && !nextNode->isTLControlled()) {
-                for (NBEdge* const outEdge : nextNode->getOutgoingEdges()) {
-                    if (seen.count(outEdge) == 0) {
-                        outEdge->setSignalPosition(edge->getSignalPosition(), edge->getSignalNode());
+            if (!nextNode->isTLControlled()) {
+                const EdgeVector nextNonPedIn = NBEdge::filterByPermissions(nextNode->getIncomingEdges(), ~SVC_PEDESTRIAN);
+                const EdgeVector nextNonPedOut = NBEdge::filterByPermissions(nextNode->getOutgoingEdges(), ~SVC_PEDESTRIAN);
+                const bool propagateNonPed = !guessCrossings
+                                             && (edge->getPermissions() & ~SVC_PEDESTRIAN) != 0
+                                             && !nextNonPedIn.empty() && !nextNonPedOut.empty()
+                                             && NBNode::geometryLike(nextNonPedIn, nextNonPedOut);
+                if (nextNode->geometryLike() || propagateNonPed) {
+                    const EdgeVector& nextOut = propagateNonPed ? nextNonPedOut : nextNode->getOutgoingEdges();
+                    for (NBEdge* const outEdge : nextOut) {
+                        if (seen.count(outEdge) == 0 && !edge->isTurningDirectionAt(outEdge)) {
+                            outEdge->setSignalPosition(edge->getSignalPosition(), edge->getSignalNode());
 #ifdef DEBUG_GUESSSIGNALS
-                        if (DEBUGCOND(edge->getSignalNode()) || true) {
-                            std::cout << "   setSignalPosition edge=" << outEdge->getID() << " pos=" << edge->getSignalPosition() << "\n";
-                        }
+                            if (DEBUGCOND(edge->getSignalNode()) || true) {
+                                std::cout << "   setSignalPosition edge=" << outEdge->getID() << " pos=" << edge->getSignalPosition() << "\n";
+                            }
 #endif
-                        check.insert(outEdge);
+                            check.insert(outEdge);
+                        }
                     }
                 }
             }
         }
 
-        // check which nodes should be controlled
+        // check which nodes should be controlled or absorb upstream signals
         const int slack = oc.getInt("tls.guess-signals.slack");
         for (std::map<std::string, NBNode*>::const_iterator i = myNodes.begin(); i != myNodes.end(); ++i) {
             NBNode* node = i->second;
@@ -2283,44 +2307,27 @@ NBNodeCont::guessTLs(OptionsCont& oc, NBTrafficLightLogicCont& tlc) {
             }
             const EdgeVector& incoming = node->getIncomingEdges();
             const EdgeVector& outgoing = node->getOutgoingEdges();
-            if (!node->isTLControlled() && incoming.size() > 1 && !node->geometryLike()
+            const EdgeVector nonPedIn = NBEdge::filterByPermissions(incoming, ~SVC_PEDESTRIAN);
+            const EdgeVector nonPedOut = NBEdge::filterByPermissions(outgoing, ~SVC_PEDESTRIAN);
+            const bool isSimple = (nonPedIn.empty() && nonPedOut.empty())
+                                  ? (incoming.size() <= 1 || node->geometryLike())
+                                  : (nonPedIn.size() <= 1 || (!nonPedOut.empty() && NBNode::geometryLike(nonPedIn, nonPedOut)));
+            if (!isSimple
                     && !NBNodeTypeComputer::isRailwayNode(node)
                     && node->getType() != SumoXMLNodeType::RAIL_CROSSING) {
                 std::vector<const NBNode*> signals;
-                int foundSignals = 0;
-                int missingSignals = 0;
-                // check if there is a signal at every incoming edge
-                for (EdgeVector::const_iterator it_i = incoming.begin(); it_i != incoming.end(); ++it_i) {
-                    const NBEdge* inEdge = *it_i;
-                    if (inEdge->getSignalOffset() == NBEdge::UNSPECIFIED_SIGNAL_OFFSET) {
-                        if ((inEdge->getPermissions() & SVC_PASSENGER) != 0) {
-#ifdef DEBUG_GUESSSIGNALS
-                            if (DEBUGCOND(node)) {
-                                std::cout << " noTLS, edge=" << inEdge->getID() << "\n";
-                            }
-#endif
-                            missingSignals++;
-                            if (missingSignals > slack) {
-                                break;
-                            }
-                        }
-                    } else {
-                        foundSignals++;
-                    }
-                }
-                missingSignals = 0;
-                int foundSignalsAtDist = 0;
-                if (foundSignals > 1 && missingSignals <= slack && missingSignals < foundSignals) {
-                    node->updateSurroundingGeometry();
-                    // check if all signals are within the required distance
-                    // (requires detailed geometry computation)
+                bool buildGS = false;
+                if (!node->isTLControlled()) {
+                    int foundSignals = 0;
+                    int missingSignals = 0;
+                    // check if there is a signal at every incoming edge
                     for (EdgeVector::const_iterator it_i = incoming.begin(); it_i != incoming.end(); ++it_i) {
                         const NBEdge* inEdge = *it_i;
-                        if (inEdge->getSignalOffset() == NBEdge::UNSPECIFIED_SIGNAL_OFFSET || inEdge->getSignalOffset() > signalDist) {
+                        if (inEdge->getSignalOffset() == NBEdge::UNSPECIFIED_SIGNAL_OFFSET) {
                             if ((inEdge->getPermissions() & SVC_PASSENGER) != 0) {
 #ifdef DEBUG_GUESSSIGNALS
                                 if (DEBUGCOND(node)) {
-                                    std::cout << " noTLS, edge=" << inEdge->getID() << " offset=" << inEdge->getSignalOffset() << " tlsPos=" << inEdge->getSignalPosition() << "\n";
+                                    std::cout << " noTLS, edge=" << inEdge->getID() << "\n";
                                 }
 #endif
                                 missingSignals++;
@@ -2329,35 +2336,90 @@ NBNodeCont::guessTLs(OptionsCont& oc, NBTrafficLightLogicCont& tlc) {
                                 }
                             }
                         } else {
-                            foundSignalsAtDist++;
-                        }
-                        const NBNode* signal = inEdge->getSignalNode();
-                        if (signal != nullptr) {
-                            signals.push_back(signal);
+                            foundSignals++;
                         }
                     }
-                    // outgoing edges may be tagged with pedestrian crossings. These
-                    // should also be merged into the main TLS
-                    for (const NBEdge* outEdge : outgoing) {
-                        NBNode* cand = outEdge->getToNode();
-                        if (cand->isTLControlled() && cand->geometryLike() && outEdge->getLength() <= signalDist) {
+                    missingSignals = 0;
+                    int foundSignalsAtDist = 0;
+                    if (foundSignals > 1 && missingSignals <= slack && missingSignals < foundSignals) {
+                        node->updateSurroundingGeometry();
+                        // check if all signals are within the required distance
+                        // (requires detailed geometry computation)
+                        for (EdgeVector::const_iterator it_i = incoming.begin(); it_i != incoming.end(); ++it_i) {
+                            const NBEdge* inEdge = *it_i;
+                            if (inEdge->getSignalOffset() == NBEdge::UNSPECIFIED_SIGNAL_OFFSET || inEdge->getSignalOffset() > signalDist) {
+                                if ((inEdge->getPermissions() & SVC_PASSENGER) != 0) {
 #ifdef DEBUG_GUESSSIGNALS
-                            if (DEBUGCOND(node)) {
-                                std::cout << " node=" << node->getID() << " outEdge=" << outEdge->getID() << " signalNode=" << cand->getID() << " len=" << outEdge->getLength() << "\n";
-                            }
+                                    if (DEBUGCOND(node)) {
+                                        std::cout << " noTLS, edge=" << inEdge->getID() << " offset=" << inEdge->getSignalOffset() << " tlsPos=" << inEdge->getSignalPosition() << "\n";
+                                    }
 #endif
-                            signals.push_back(cand);
+                                    missingSignals++;
+                                    if (missingSignals > slack) {
+                                        break;
+                                    }
+                                }
+                            } else {
+                                foundSignalsAtDist++;
+                            }
+                            const NBNode* signal = inEdge->getSignalNode();
+                            if (signal != nullptr && signal->isTLControlled()) {
+                                signals.push_back(signal);
+                            }
+                        }
+                        // outgoing edges may be tagged with pedestrian crossings. These
+                        // should also be merged into the main TLS
+                        for (const NBEdge* outEdge : outgoing) {
+                            NBNode* cand = outEdge->getToNode();
+                            if (cand->isTLControlled() && cand->geometryLike() && outEdge->getLength() <= signalDist) {
+#ifdef DEBUG_GUESSSIGNALS
+                                if (DEBUGCOND(node)) {
+                                    std::cout << " node=" << node->getID() << " outEdge=" << outEdge->getID() << " signalNode=" << cand->getID() << " len=" << outEdge->getLength() << "\n";
+                                }
+#endif
+                                signals.push_back(cand);
+                            }
+                        }
+                    }
+                    if (foundSignalsAtDist > 1 && missingSignals <= slack && missingSignals < foundSignalsAtDist) {
+                        buildGS = true;
+                    } else {
+                        signals.clear();
+                    }
+                } else {
+                    bool hasCandidateSignal = false;
+                    for (const NBEdge* inEdge : incoming) {
+                        if (inEdge->getSignalNode() != nullptr && inEdge->getSignalNode()->isTLControlled()) {
+                            hasCandidateSignal = true;
+                            break;
+                        }
+                    }
+                    if (hasCandidateSignal) {
+                        node->updateSurroundingGeometry();
+                        for (const NBEdge* inEdge : incoming) {
+                            if (inEdge->getSignalOffset() != NBEdge::UNSPECIFIED_SIGNAL_OFFSET && inEdge->getSignalOffset() <= signalDist) {
+                                const NBNode* signal = inEdge->getSignalNode();
+                                if (signal != nullptr && signal->isTLControlled()) {
+                                    signals.push_back(signal);
+                                }
+                            }
                         }
                     }
                 }
-                if (foundSignalsAtDist > 1 && missingSignals <= slack && missingSignals < foundSignalsAtDist) {
-                    for (const NBNode* s : signals) {
-                        std::set<NBTrafficLightDefinition*> tls = s->getControllingTLS();
-                        const_cast<NBNode*>(s)->reinit(s->getPosition(), SumoXMLNodeType::PRIORITY);
-                        for (std::set<NBTrafficLightDefinition*>::iterator k = tls.begin(); k != tls.end(); ++k) {
-                            tlc.removeFully(s->getID());
+                for (const NBNode* s : signals) {
+                    absorbedSignals.insert(s);
+                    std::set<NBTrafficLightDefinition*> tls = s->getControllingTLS();
+                    for (NBEdge* e : s->getIncomingEdges()) {
+                        e->clearControllingTLInformation();
+                    }
+                    const_cast<NBNode*>(s)->reinit(s->getPosition(), SumoXMLNodeType::PRIORITY);
+                    for (NBTrafficLightDefinition* k : tls) {
+                        if (k->getNodes().size() == 0) {
+                            tlc.extract(k);
                         }
                     }
+                }
+                if (buildGS) {
                     //if (true) std::cout << " node=" << node->getID() << " signals=" << toString(signals) << "\n";
                     NBTrafficLightDefinition* tlDef = new NBOwnTLDef("GS_" + node->getID(), node, 0, type);
                     // @todo patch endOffset for all incoming lanes according to the signal positions
@@ -2383,7 +2445,7 @@ NBNodeCont::guessTLs(OptionsCont& oc, NBTrafficLightLogicCont& tlc) {
             // regard only junctions which are not yet controlled and are not
             //  forbidden to be controlled
             for (NodeSet::iterator j = c.begin(); j != c.end();) {
-                if ((*j)->isTLControlled() || myUnsetTLS.count(*j) != 0) {
+                if ((*j)->isTLControlled() || myUnsetTLS.count(*j) != 0 || absorbedSignals.count(*j) != 0) {
                     c.erase(j++);
                 } else {
                     ++j;
@@ -2424,7 +2486,7 @@ NBNodeCont::guessTLs(OptionsCont& oc, NBTrafficLightLogicCont& tlc) {
                 continue;
             }
             // do nothing if in the list of explicit non-controlled junctions
-            if (myUnsetTLS.count(cur) != 0) {
+            if (myUnsetTLS.count(cur) != 0 || absorbedSignals.count(cur) != 0) {
                 continue;
             }
             NodeSet c;
