@@ -15,3 +15,6 @@ taxi_startEndWalk
 
 # append a trip stage directly instead of calling findIntermodalRoute
 appendTrip_car_public_speedFactor
+
+# bound a repeating public transport trip by route edge occurrence
+partial_pt_route_bounds
