@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-07T03:58:53.013227+00:00 by Eclipse SUMO netconvert v1_29_0+0074-6ecfa7b9691c
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="input_net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,200.00,50.00" origBoundary="0.00,0.00,200.00,50.00" projParameter="!"/>
+
+    <edge id="e1" from="n0" to="n1" priority="-1">
+        <lane id="e1_0" index="0" speed="13.89" length="93.16" shape="11.10,-1.60 96.00,-1.60"/>
+    </edge>
+    <edge id="e2" from="n1" to="n2" priority="-1">
+        <lane id="e2_0" index="0" speed="13.89" length="100.00" shape="104.00,-4.80 200.00,-4.80"/>
+        <lane id="e2_1" index="1" speed="13.89" length="100.00" shape="104.00,-1.60 200.00,-1.60"/>
+    </edge>
+    <edge id="e3" from="n0" to="n3" priority="-1">
+        <lane id="e3_0" index="0" speed="13.89" length="49.16" shape="8.00,1.50 8.00,33.20"/>
+        <lane id="e3_1" index="1" speed="13.89" length="49.16" shape="4.80,1.50 4.80,33.20"/>
+        <lane id="e3_2" index="2" speed="13.89" length="49.16" shape="1.60,1.50 1.60,33.20"/>
+    </edge>
+    <edge id="e4" from="n3" to="n4" priority="-1">
+        <lane id="e4_0" index="0" speed="13.89" length="97.99" shape="13.60,38.80 100.00,38.80"/>
+        <lane id="e4_1" index="1" speed="13.89" length="97.99" shape="13.60,42.00 100.00,42.00"/>
+        <lane id="e4_2" index="2" speed="13.89" length="97.99" shape="13.60,45.20 100.00,45.20"/>
+        <lane id="e4_3" index="3" speed="13.89" length="97.99" shape="13.60,48.40 100.00,48.40"/>
+    </edge>
+
+    <junction id="n0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,1.50 9.60,1.50 9.77,0.67 9.97,0.38 10.27,0.17 10.64,0.04 11.10,0.00 11.10,-3.20 7.71,-3.07 4.93,-2.68 2.77,-2.03 1.23,-1.11 0.31,0.06"/>
+    <junction id="n1" type="priority" x="100.00" y="0.00" incLanes="e1_0" intLanes="" shape="104.00,0.00 104.00,-6.40 100.97,-5.57 99.03,-4.03 97.79,-3.44 96.00,-3.20 96.00,0.00">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="n2" type="dead_end" x="200.00" y="0.00" incLanes="e2_0 e2_1" intLanes="" shape="200.00,-6.40 200.00,0.00"/>
+    <junction id="n3" type="priority" x="0.00" y="50.00" incLanes="e3_0 e3_1 e3_2" intLanes="" shape="13.60,50.00 13.60,37.20 11.38,36.76 10.60,36.20 10.04,35.42 9.71,34.42 9.60,33.20 0.00,33.20 0.38,38.33 1.51,42.53 3.40,45.80 6.04,48.13 9.44,49.53">
+        <request index="0" response="0000" foes="0000"/>
+        <request index="1" response="0000" foes="0000"/>
+        <request index="2" response="0000" foes="0000"/>
+        <request index="3" response="0000" foes="0000"/>
+    </junction>
+    <junction id="n4" type="dead_end" x="100.00" y="50.00" incLanes="e4_0 e4_1 e4_2 e4_3" intLanes="" shape="100.00,37.20 100.00,50.00"/>
+
+    <connection from="e1" to="e2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="e1" to="e2" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from="e3" to="e4" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from="e3" to="e4" fromLane="1" toLane="1" dir="r" state="M"/>
+    <connection from="e3" to="e4" fromLane="2" toLane="2" dir="r" state="M"/>
+    <connection from="e3" to="e4" fromLane="2" toLane="3" dir="r" state="M"/>
+
+</net>
