@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-07T02:09:43.703457+00:00 by Eclipse SUMO duarouter v1_29_0+0074-6ecfa7b9691c
+<!-- generated on 2026-12-03T22:33:26.761133+00:00 by Eclipse SUMO duarouter v1.28.0
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -35,19 +35,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <person id="bothZones_walk" depart="0.00">
-        <walk cost="321.65" edges="A0toB0 C0toB0 C1toC0 C1toC2" arrivalPos="90.50"/>
+        <walk cost="358.01" edges="A0toB0 B0toA0 C0toB0 C1toC0 C1toC2" arrivalPos="90.50"/>
     </person>
     <person id="bothEdges_walk" depart="1.00">
         <walk cost="358.01" edges="A0toB0 B0toA0 C0toB0 C1toC0 C1toC2" arrivalPos="90.50"/>
     </person>
     <person id="directRoles_walk" depart="2.00">
-        <walk cost="321.65" edges="A0toB0 C0toB0 C1toC0 C1toC2" arrivalPos="90.50"/>
+        <walk cost="358.01" edges="A0toB0 B0toA0 C0toB0 C1toC0 C1toC2" arrivalPos="90.50"/>
     </person>
-    <person id="reverseRoles_walk" depart="3.00">
-        <walk cost="321.65" edges="A0toB0 C0toB0 C1toC0 C1toC2"/>
+    <person id="reverseRoles_walk" depart="3.00" departPos="92.00">
+        <walk cost="185.33" edges="A0toB0 C0toB0 C1toC0 C1toC2" arrivalPos="0.00"/>
     </person>
     <person id="reverseEdges_walk" depart="4.00" departPos="92.00">
-        <walk cost="185.33" edges="A0toB0 C0toB0 C1toC0 C1toC2"/>
+        <walk cost="185.33" edges="A0toB0 C0toB0 C1toC0 C1toC2" arrivalPos="0.00"/>
     </person>
     <person id="multipleRoles_walk" depart="5.00">
         <walk cost="321.65" edges="A0toB0 C0toB0 C1toC0 C1toC2" arrivalPos="90.50"/>
@@ -56,7 +56,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route cost="0.00" edges="A0toB0 B0toC0 C0toC1 C1toC2"/>
     </vehicle>
     <person id="bothZones_car" depart="6.00">
-        <ride cost="28.35" from="A0toB0" to="C1toC2" lines="bothZones_car_0"/>
+        <ride cost="31.26" from="A0toB0" to="C1toC2" lines="bothZones_car_0"/>
     </person>
     <vehicle id="bothEdges_car_0" depart="triggered">
         <route cost="0.00" edges="A0toB0 B0toC0 C0toC1 C1toC2"/>
@@ -68,7 +68,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route cost="0.00" edges="A0toB0 B0toC0 C0toC1 C1toC2"/>
     </vehicle>
     <person id="directRoles_car" depart="8.00">
-        <ride cost="28.35" from="A0toB0" to="C1toC2" lines="directRoles_car_0"/>
+        <ride cost="31.26" from="A0toB0" to="C1toC2" lines="directRoles_car_0"/>
     </person>
     <vehicle id="reverseRoles_car_0" depart="triggered">
         <route cost="0.00" edges="A0toB0 B0toC0 C0toC1 C1toC2"/>
@@ -83,15 +83,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <ride cost="28.02" from="A0toA1" to="C1toC2" lines="multipleRoles_car_0"/>
     </person>
     <person id="zoneToEdge_walk" depart="11.00">
-        <walk cost="360.53" edges="A0toB0 C0toB0 C1toC0 C1toC2" arrivalPos="90.50"/>
+        <walk cost="358.01" edges="A0toB0 B0toA0 C0toB0 C1toC0 C1toC2" arrivalPos="90.50"/>
     </person>
     <vehicle id="edgeToZone_car_0" depart="triggered">
         <route cost="0.00" edges="A0toB0 B0toC0 C0toC1 C1toC2"/>
     </vehicle>
     <person id="edgeToZone_car" depart="12.00">
-        <ride cost="28.35" from="A0toB0" to="C1toC2" lines="edgeToZone_car_0"/>
+        <ride cost="31.26" from="A0toB0" to="C1toC2" lines="edgeToZone_car_0"/>
     </person>
-    <person id="startAtSource_walk" depart="13.00" departPos="random">
-        <walk cost="321.65" edges="A0toB0 C0toB0 C1toC0 C1toC2" arrivalPos="90.50"/>
+    <person id="startAtSource_walk" depart="13.00" departPos="0.00">
+        <walk cost="358.01" edges="A0toB0 B0toA0 C0toB0 C1toC0 C1toC2" arrivalPos="90.50"/>
     </person>
 </routes>

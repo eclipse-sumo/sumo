@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-07T02:09:46.224772+00:00 by Eclipse SUMO sumo v1_29_0+0074-6ecfa7b9691c
+<!-- generated on 2026-12-03T22:33:01.749235+00:00 by Eclipse SUMO sumo v1.28.0
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -47,22 +47,22 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <person id="edgeToZone_car" depart="120.00" arrival="154.00">
-        <ride from="A0toB0" to="C1toC2" arrivalPos="0.00" lines="edgeToZone_car_0" cost="28.35"/>
+    <person id="edgeToZone_car" depart="120.00" arrival="157.00">
+        <ride from="A0toB0" to="C1toC2" arrivalPos="90.50" lines="edgeToZone_car_0" cost="31.26"/>
     </person>
 
-    <vehicle id="edgeToZone_car_0" depart="triggered" arrivalPos="0.00" arrivalSpeed="0.00" arrival="154.00">
+    <vehicle id="edgeToZone_car_0" depart="triggered" arrivalPos="90.50" arrivalSpeed="0.00" arrival="157.00">
         <routeDistribution>
             <route cost="6.62" savings="0.00" replacedOnEdge="" reason="person:edgeToZone_car" replacedAtTime="120.00" probability="0" edges="A0toB0"/>
             <route cost="-1.00" savings="0.00" edges="A0toB0 B0toC0 C0toC1 C1toC2"/>
         </routeDistribution>
     </vehicle>
 
-    <person id="bothEdges_car" depart="150.00" arrival="187.00">
+    <person id="bothEdges_car" depart="150.00" arrival="186.00">
         <ride from="A0toB0" to="C1toC2" arrivalPos="90.50" lines="bothEdges_car_0" cost="31.26"/>
     </person>
 
-    <vehicle id="bothEdges_car_0" depart="triggered" arrivalPos="90.50" arrivalSpeed="0.00" arrival="187.00">
+    <vehicle id="bothEdges_car_0" depart="triggered" arrivalPos="90.50" arrivalSpeed="0.00" arrival="186.00">
         <routeDistribution>
             <route cost="6.62" savings="0.00" replacedOnEdge="" reason="person:bothEdges_car" replacedAtTime="150.00" probability="0" edges="A0toB0"/>
             <route cost="-1.00" savings="0.00" edges="A0toB0 B0toC0 C0toC1 C1toC2"/>
@@ -70,15 +70,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </vehicle>
 
     <person id="reverseRoles_walk" depart="60.00" arrival="194.00">
-        <walk edges="A0toB0 C0toB0 C1toC0 C1toC2" cost="321.65"/>
+        <walk edges="A0toB0 C0toB0 C1toC0 C1toC2" cost="185.33"/>
     </person>
 
     <person id="reverseEdges_walk" depart="90.00" departPos="92.00" arrival="224.00">
         <walk edges="A0toB0 C0toB0 C1toC0 C1toC2" arrivalPos="0.00" cost="185.33"/>
     </person>
 
-    <person id="bothZones_walk" depart="0.00" arrival="265.00">
-        <walk edges="A0toB0 C0toB0 C1toC0 C1toC2" cost="321.65"/>
+    <person id="bothZones_walk" depart="0.00" arrival="266.00">
+        <walk edges="A0toB0 B0toA0 C0toB0 C1toC0 C1toC2" cost="358.01"/>
     </person>
 
     <person id="bothEdges_walk" depart="30.00" arrival="296.00">
