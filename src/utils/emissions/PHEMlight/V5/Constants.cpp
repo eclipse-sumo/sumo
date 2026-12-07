@@ -60,11 +60,11 @@ const std::string Constants::strSU = "SU";
 const std::string Constants::strHybrid = "HEV";
 double Constants::_DRIVE_TRAIN_EFFICIENCY = 0;
 
-    const double& Constants::getDRIVE_TRAIN_EFFICIENCY() {
-        return _DRIVE_TRAIN_EFFICIENCY;
-    }
+const double& Constants::getDRIVE_TRAIN_EFFICIENCY() {
+    return _DRIVE_TRAIN_EFFICIENCY;
+}
 
-    void Constants::setDRIVE_TRAIN_EFFICIENCY(const double& value) {
-        _DRIVE_TRAIN_EFFICIENCY = value;
-    }
+void Constants::setDRIVE_TRAIN_EFFICIENCY(const double& value) {
+    _DRIVE_TRAIN_EFFICIENCY = value;
+}
 }
