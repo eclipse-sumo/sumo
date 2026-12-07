@@ -1,4 +1,6 @@
-Error: On processing option '--repair.backtrack-stepwise':
- No option with the name 'repair.backtrack-stepwise' exists.
-Error: Could not parse commandline options.
-Quitting (on error).
+Warning: No connection between edge 'absEnd' and edge 'beg2left' found.
+Warning: Mandatory edge 'beg2left' not reachable by vehicle 'stepwise_fail'.
+Warning: The vehicle 'stepwise_fail' has no valid route.
+Warning: No connection between edge 'absEnd' and edge 'left' found.
+Warning: Mandatory edge 'left' not reachable by vehicle 'direct_fail'.
+Warning: The vehicle 'direct_fail' has no valid route.
