@@ -1,3 +1,4 @@
+ Retrying in 1 seconds
 Initializing simpla.PlatoonManager... (PlatoonManager)
 0.5: Using vType 't_leader' for vehicle 'v.0' (PlatoonMode: 'LEADER'). (PVehicle)
 0.5: Using vType 't_follower' for vehicle 'v.0' (PlatoonMode: 'FOLLOWER'). (PVehicle)
@@ -97,14 +98,6 @@ Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 21.5: Checking platoon ordering (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
-21.5: leaderSpeed = 13.292470032928978
-leaderDecel = 4.5
-gap = 19.503877170929798
-leaderBrakeGap = 19.632195508479434
-speed = 16.513387101941742
-decel = 4.5
-followerBrakeGap = 30.299105953175097
-headwayDist = 8.256693550970871 (PVehicle)
 21.5: Vehicle 'v.1': Setting PlatoonMode 'FOLLOWER' (PVehicle)
 21.5: Activated mode PlatoonMode.FOLLOWER for platoon '1' (['v.1']) (Platoon)
 Vehicle 'v.1' resets switch waiting time. (PVehicle)
@@ -279,14 +272,6 @@ vehicles: ['v.0', 'v.1'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
-45.5: leaderSpeed = 14.09075379349003
-leaderDecel = 4.5
-gap = 21.048010445588375
-leaderBrakeGap = 22.06103805208374
-speed = 16.131575908879284
-decel = 4.5
-followerBrakeGap = 28.914193478214948
-headwayDist = 8.065787954439642 (PVehicle)
 45.5: Vehicle 'v.2': Setting PlatoonMode 'FOLLOWER' (PVehicle)
 45.5: Activated mode PlatoonMode.FOLLOWER for platoon '2' (['v.2']) (Platoon)
 Vehicle 'v.2' resets switch waiting time. (PVehicle)
@@ -484,14 +469,6 @@ vehicles: ['v.0', 'v.1', 'v.2'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
-69.5: leaderSpeed = 13.708994856836917
-leaderDecel = 4.5
-gap = 20.544599099146126
-leaderBrakeGap = 20.881837776086783
-speed = 16.48005807212973
-decel = 4.5
-followerBrakeGap = 30.17692378452981
-headwayDist = 8.240029036064865 (PVehicle)
 69.5: Vehicle 'v.3': Setting PlatoonMode 'FOLLOWER' (PVehicle)
 69.5: Activated mode PlatoonMode.FOLLOWER for platoon '3' (['v.3']) (Platoon)
 Vehicle 'v.3' resets switch waiting time. (PVehicle)
