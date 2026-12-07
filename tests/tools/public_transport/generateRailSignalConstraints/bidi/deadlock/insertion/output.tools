@@ -5,4 +5,5 @@ processed 2 routes across 14 edges with 0 merging switches
 Found 0 stops after merging switches and 0 signals that guard switches
 Found 0 conflicts
 Found 1 insertion conflicts
-Found 1 bidi conflicts
+Found bidi conflict causing deadlock (tripId=t0, foeId=t1, busStop=f).
+Removed 1 deadlock-causing bidi conflicts.

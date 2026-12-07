@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-07 01:44:34.132962 by Eclipse SUMO generateRailSignalConstraints.py v1_29_0+0074-6ecfa7b9691c
+<!-- generated on 2026-12-07 01:44:44.881979 by Eclipse SUMO generateRailSignalConstraints.py v1_29_0+0076-c221b5329419
 <configuration>
     <net-file value="net.net.xml"/>
     <additional-file value="input_additional.add.xml"/>
@@ -13,10 +13,6 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
-    <railSignalConstraints id="A">
-        <bidiPredecessor tripId="t0" tl="J0" foes="t1"/>   <!-- busStop=f2 busStop2=-a2 priorStop=a priorStop2=-f arrival=00:03:44 foeArrival=00:03:34 stopArrival=00:04:00 foeStopArrival=00:03:50 -->
-        <bidiPredecessor tripId="t2" tl="J0" foes="t3"/>   <!-- busStop=f2 busStop2=-a2 priorStop=a priorStop2=-f arrival=00:04:34 foeArrival=00:04:24 stopArrival=00:04:50 foeStopArrival=00:04:40 -->
-    </railSignalConstraints>
     <railSignalConstraints id="J0">
         <bidiPredecessor tripId="t3" tl="A" foes="t0"/>   <!-- busStop=-a2 busStop2=f2 priorStop=-f priorStop2=a arrival=00:04:24 foeArrival=00:03:44 stopArrival=00:04:40 foeStopArrival=00:04:00 -->
     </railSignalConstraints>
