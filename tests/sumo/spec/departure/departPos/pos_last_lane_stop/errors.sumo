@@ -1,1 +1,0 @@
-Error: Vehicle 'moving' will not be able to depart on lane 'beg_0' with speed 10.00 (scheduled stop on lane 'beg_0' too close), time=40.00.
