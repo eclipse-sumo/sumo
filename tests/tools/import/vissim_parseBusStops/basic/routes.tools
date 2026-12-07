@@ -1,0 +1,16 @@
+<routes>
+    <vehicle id="10_60" depart="60" type="bus" color="0,1,0"><route>203[0] 114</route>
+        <stop bus_stop="8_0" duration="20"/>
+    </vehicle>
+    <vehicle id="20_300" depart="300" type="bus" color="0,1,0"><route>78[0] 190 134</route>
+        <stop bus_stop="5_0" duration="20"/>
+        <stop bus_stop="2_0" duration="20"/>
+    </vehicle>
+    <vehicle id="10_600" depart="600" type="bus" color="0,1,0"><route>203[0] 114</route>
+        <stop bus_stop="8_0" duration="20"/>
+    </vehicle>
+    <vehicle id="20_900" depart="900" type="bus" color="0,1,0"><route>78[0] 190 134</route>
+        <stop bus_stop="5_0" duration="20"/>
+        <stop bus_stop="2_0" duration="20"/>
+    </vehicle>
+</routes>

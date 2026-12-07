@@ -1,0 +1,3 @@
+<add>
+    <busStop id="12" lane="77_0" from="12.5" to="30.5" lines="--"/>
+</add>
