@@ -1,2 +1,2 @@
-Warning: Teleporting vehicle 'v_1'; frontal collision with vehicle 'v_0', lane='-E3.50_0', gap=-1.00, time=15.00, stage=move.
-Warning: Vehicle 'v_1' teleports beyond arrival edge '-E0', time=19.00.
+Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'v_1' (Route changes the occupied section of a rail signal block).
+Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'v_1' (Route changes the occupied section of a rail signal block).
