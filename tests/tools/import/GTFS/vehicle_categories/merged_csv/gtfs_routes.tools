@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-07 02:56:03.318930 by Eclipse SUMO gtfs2pt.py v1_29_0+0074-6ecfa7b9691c
+<configuration>
+    <merged-csv value="data.csv"/>
+    <vtype-output value="vehtypes.xml"/>
+    <network value="net2.net.xml"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="132" edges="-198087353#0 -5148300 22978949#0 54684975#0 54684975#11 23386846#0 37983000 28381788 28509534#0 28509534#1 28509707#0 307200571 409312582#1 30425275#0">
+        <stop busStop="132.0" duration="10" until="0"/> <!-- Braunschweig Rathaus -->
+        <stop busStop="132.1" duration="10" until="60"/> <!-- Braunschweig Packhof -->
+        <stop busStop="132.2" duration="10" until="120"/> <!-- Braunschweig Hintern Bruedern -->
+    </route>
+    <vehicle id="132.0" route="132" type="bus" depart="18890" line="418">
+        <param key="gtfs.route_name" value="418"/>
+        <param key="gtfs.trip_headsign" value="Westpark"/>
+    </vehicle>
+</routes>

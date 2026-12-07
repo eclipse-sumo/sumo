@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-07 02:55:55.967756 by Eclipse SUMO gtfs2pt.py v1_29_0+0074-6ecfa7b9691c
+<configuration>
+    <gtfs value="gtfs.zip"/>
+    <merged-csv-output value="out.csv"/>
+    <date value="20260319"/>
+    <vtype-output value="vehtypes.xml"/>
+    <network value="net.net.xml.gz"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <vType id="train" vClass="rail"/>
+</additional>
