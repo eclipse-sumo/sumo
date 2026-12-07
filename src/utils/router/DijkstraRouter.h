@@ -60,8 +60,10 @@
  *  be reported as an error or as a warning.
  *
  */
-template<class E, class V>
-class DijkstraRouter : public SUMOAbstractRouter<E, V> {
+template<class E, class V, class Op = typename SUMOAbstractRouter<E, V>::Operation>
+class DijkstraRouter : public SUMOAbstractRouter<E, V, Op> {
+    using Base = SUMOAbstractRouter<E, V, Op>;
+
 public:
     /**
      * @class EdgeInfoByEffortComparator
@@ -70,7 +72,7 @@ public:
     class EdgeInfoByEffortComparator {
     public:
         /// Comparing method
-        bool operator()(const typename SUMOAbstractRouter<E, V>::EdgeInfo* nod1, const typename SUMOAbstractRouter<E, V>::EdgeInfo* nod2) const {
+        bool operator()(const typename Base::EdgeInfo* nod1, const typename Base::EdgeInfo* nod2) const {
             if (nod1->effort == nod2->effort) {
                 return nod1->edge->getNumericalID() > nod2->edge->getNumericalID();
             }
@@ -80,21 +82,21 @@ public:
 
 
     /// Constructor
-    DijkstraRouter(const std::vector<E*>& edges, bool unbuildIsWarning, typename SUMOAbstractRouter<E, V>::Operation effortOperation,
-                   typename SUMOAbstractRouter<E, V>::Operation ttOperation = nullptr, bool silent = false, EffortCalculator* calc = nullptr,
+    DijkstraRouter(const std::vector<E*>& edges, bool unbuildIsWarning, typename Base::Operation effortOperation,
+                   typename Base::Operation ttOperation = nullptr, bool silent = false, EffortCalculator* calc = nullptr,
                    const bool havePermissions = false, const bool haveRestrictions = false) :
-        SUMOAbstractRouter<E, V>("DijkstraRouter", unbuildIsWarning, effortOperation, ttOperation, havePermissions, haveRestrictions),
+        Base("DijkstraRouter", unbuildIsWarning, effortOperation, ttOperation, havePermissions, haveRestrictions),
         mySilent(silent), myExternalEffort(calc) {
         for (typename std::vector<E*>::const_iterator i = edges.begin(); i != edges.end(); ++i) {
-            this->myEdgeInfos.push_back(typename SUMOAbstractRouter<E, V>::EdgeInfo(*i));
+            this->myEdgeInfos.push_back(typename Base::EdgeInfo(*i));
         }
     }
 
     /// Destructor
     virtual ~DijkstraRouter() { }
 
-    virtual SUMOAbstractRouter<E, V>* clone() {
-        auto clone = new DijkstraRouter<E, V>(this->myEdgeInfos, this->myErrorMsgHandler == MsgHandler::getWarningInstance(),
+    Base* clone() override {
+        auto clone = new DijkstraRouter(this->myEdgeInfos, this->myErrorMsgHandler == MsgHandler::getWarningInstance(),
                                               this->myOperation, this->myTTOperation, mySilent, myExternalEffort,
                                               this->myHavePermissions, this->myHaveRestrictions);
         clone->setAutoBulkMode(this->myAutoBulkMode);
@@ -254,14 +256,14 @@ public:
     }
 
 private:
-    DijkstraRouter(const std::vector<typename SUMOAbstractRouter<E, V>::EdgeInfo>& edgeInfos, bool unbuildIsWarning,
-                   typename SUMOAbstractRouter<E, V>::Operation effortOperation, typename SUMOAbstractRouter<E, V>::Operation ttOperation, bool silent, EffortCalculator* calc,
+    DijkstraRouter(const std::vector<typename Base::EdgeInfo>& edgeInfos, bool unbuildIsWarning,
+                   typename Base::Operation effortOperation, typename Base::Operation ttOperation, bool silent, EffortCalculator* calc,
                    const bool havePermissions, const bool haveRestrictions) :
-        SUMOAbstractRouter<E, V>("DijkstraRouter", unbuildIsWarning, effortOperation, ttOperation, havePermissions, haveRestrictions),
+        Base("DijkstraRouter", unbuildIsWarning, effortOperation, ttOperation, havePermissions, haveRestrictions),
         mySilent(silent),
         myExternalEffort(calc) {
         for (const auto& edgeInfo : edgeInfos) {
-            this->myEdgeInfos.push_back(typename SUMOAbstractRouter<E, V>::EdgeInfo(edgeInfo.edge));
+            this->myEdgeInfos.push_back(typename Base::EdgeInfo(edgeInfo.edge));
         }
     }
 
