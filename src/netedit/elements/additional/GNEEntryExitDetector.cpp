@@ -19,6 +19,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/elements/moving/GNEMoveElementLaneSingle.h>
 #include <netedit/GNENet.h>
@@ -80,7 +82,7 @@ GNEEntryExitDetector::writeAdditional(OutputDevice& device) const {
     // write common detector parameters
     writeDetectorValues(device);
     // write parameters
-    writeParams(device);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 

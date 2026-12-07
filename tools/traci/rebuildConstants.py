@@ -134,7 +134,7 @@ This script contains TraCI constant definitions from <SUMO_HOME>/src/libsumo/Tra
                       fdo, className is not None,
                       "namespace libsumo {", "TRACI_CONST ", "} // namespace libsumo", parseTraciConstant)
 
-        translateFile(os.path.join(srcDir, "utils", "xml", "SUMOXMLDefinitions.h"),
+        translateFile(os.path.join(srcDir, "utils", "common", "SUMOXMLDefinitions.h"),
                       fdo, className is not None,
                       "enum LaneChangeAction {", "LCA_", "};", parseLaneChangeAction)
         if className:

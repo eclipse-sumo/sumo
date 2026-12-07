@@ -29,6 +29,7 @@
 #include <cassert>
 #include <iterator>
 #include <utils/router/IntermodalRouter.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <microsim/devices/MSDevice_Routing.h>
 #include <microsim/devices/MSRoutingEngine.h>
 #include "MSGlobals.h"
@@ -56,7 +57,7 @@ MSInsertionControl::MSInsertionControl(MSVehicleControl& vc,
     myPendingEmitsUpdateTime(SUMOTime_MIN),
     myFlowRNG("flow") {
     myMaxRandomDepartOffset = randomDepartOffset;
-    RandHelper::initRandGlobal(&myFlowRNG);
+    SystemFrame::initRandGlobal(&myFlowRNG);
 }
 
 

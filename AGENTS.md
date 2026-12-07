@@ -17,7 +17,7 @@ Follow [CONTRIBUTING.md](CONTRIBUTING.md) and the [code style guide](docs/web/do
 
 ## Build and test
 
-Use CMake and the platform dependencies described in the build guides for [Linux](docs/web/docs/Installing/Linux_Build.md), [macOS](docs/web/docs/Installing/MacOS_Build.md), and [Windows](docs/web/docs/Installing/Windows_Build.md). Configure a separate build directory and build the application affected by the change.
+Use CMake and the platform dependencies described in the build guides for [Linux](docs/web/docs/Installing/Linux_Build.md), [macOS](docs/web/docs/Installing/MacOS_Build.md), and [Windows](docs/web/docs/Installing/Windows_Build.md). Configure a separate build directory and build the application affected by the change. Reuse the same build directory across iterations instead of creating a new one each time, so that builds stay incremental and `ccache` hits (the cache key includes the absolute build path).
 
 ```sh
 cmake -S . -B build -DISOLATED_BUILD=ON -DCMAKE_BUILD_TYPE=Release
@@ -26,7 +26,7 @@ cmake --build build --target sumo --parallel
 
 For a multi-configuration generator, pass `--config Release` when building. For native unit tests, see the [GoogleTest and CTest instructions](docs/web/docs/Developer/Unit_Tests.md).
 
-Use [TextTest](docs/web/docs/Developer/Tests.md) for application regressions and expected outputs. Set `SUMO_HOME` to the checkout and `TEXTTEST_HOME` to its `tests` directory. Point the application binary variable at the executable from your build, such as `SUMO_BINARY` for sumo or `NETCONVERT_BINARY` for netconvert. The repository launchers are [runTests.sh](tests/runTests.sh) and [runAllTests.bat](tests/runAllTests.bat).
+Use [TextTest](docs/web/docs/Developer/Tests.md) for application regressions and expected outputs. If TextTest is not installed, install it with `pip install texttest` (console mode `-con` requires no GUI dependencies) and run it directly rather than writing ad-hoc test runners. Set `SUMO_HOME` to the checkout and `TEXTTEST_HOME` to its `tests` directory. Point the application binary variable at the executable from your build, such as `SUMO_BINARY` for sumo or `NETCONVERT_BINARY` for netconvert. The repository launchers are [runTests.sh](tests/runTests.sh) and [runAllTests.bat](tests/runAllTests.bat).
 
 ```sh
 texttest -a sumo -ts basic/routes/simtime_fractional -con
@@ -35,6 +35,8 @@ texttest -a sumo -ts basic/routes/simtime_fractional -con
 Place regression fixtures in the affected application suite. Reuse an existing test network when it covers the case. Check related open pull requests for suitable fixtures. If no existing network covers the case, generate the network with netconvert or netgenerate and record the generator inputs and command. Keep fixtures, simulation horizons, and written output attributes minimal (generally under 50 KB) so test suites stay fast. Check the relevant simulation or routing variants when a change affects shared behavior. Inspect differences before updating expected output.
 
 For Python tools under `tests/tools`, follow the declarative TextTest paradigm with [toolrunner.py](tests/toolrunner.py) and [config.tools](tests/tools/config.tools): specify options and the target tool script (listed last) in `options.tools`, provide small static input files, and check expected results (`output.tools`, `errors.tools`, and collated files). Keep as little code as possible in tests. Do not add custom `runner.py` scripts to `tests/tools` unless testing `sumolib` as a Python library; reserve `tests/complex` for scenarios that require multiple application or tool calls or TraCI scripts.
+
+For tests selected by `complex.libsumo`, drive the simulation through `traci.start`, `traci.simulationStep`, and `traci.close`. The wheel job runs the binding in an isolated Python environment. Run tests that invoke the SUMO executable in the CLI wheel test shard.
 
 Existing test and code coverage is limited, so passing current suites alone does not confirm that modified code paths are exercised. Check the [daily LCOV coverage report](https://sumo.dlr.de/daily/lcov/html/) to verify whether touched code is covered and identify gaps that need targeted tests.
 

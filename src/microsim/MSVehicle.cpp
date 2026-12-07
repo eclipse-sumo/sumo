@@ -47,9 +47,10 @@
 #include <utils/common/StringUtils.h>
 #include <utils/common/StdDefs.h>
 #include <utils/geom/GeomHelper.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/xml/SUMOSAXAttributes.h>
 #include <utils/vehicle/SUMOVehicleParserHelper.h>
+#include <utils/sysframe/XMLHelpers.h>
 #include <microsim/lcmodels/MSAbstractLaneChangeModel.h>
 #include <microsim/transportables/MSPerson.h>
 #include <microsim/transportables/MSPModel.h>
@@ -7890,7 +7891,7 @@ MSVehicle::saveState(OutputDevice& out) {
         if ((stop.parametersSet & STOP_ENDED_SET) == 0) {
             out.writeAttr(SUMO_ATTR_ENDED, time2string(stop.ended));
         }
-        stop.writeParams(out);
+        XMLHelpers::writeParams(out, stop);
         out.closeTag();
     }
     // save upcoming stops
@@ -7898,7 +7899,7 @@ MSVehicle::saveState(OutputDevice& out) {
         stop.write(out);
     }
     // save parameters and device states
-    myParameter->writeParams(out);
+    XMLHelpers::writeParams(out, *myParameter);
     for (MSVehicleDevice* const dev : myDevices) {
         dev->saveState(out);
     }

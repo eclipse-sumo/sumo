@@ -1389,12 +1389,12 @@ bool
 GNEEdge::isValid(SumoXMLAttr key, const std::string& value) {
     switch (key) {
         case SUMO_ATTR_ID:
-            return SUMOXMLDefinitions::isValidNetID(value) && (myNet->getAttributeCarriers()->retrieveEdge(value, false) == nullptr);
+            return StringUtils::isValidNetID(value) && (myNet->getAttributeCarriers()->retrieveEdge(value, false) == nullptr);
         case SUMO_ATTR_FROM: {
             // check that is a valid ID and is different of ID of junction destination
             if (value == getFromJunction()->getID()) {
                 return true;
-            } else if (SUMOXMLDefinitions::isValidNetID(value) && (value != getToJunction()->getID())) {
+            } else if (StringUtils::isValidNetID(value) && (value != getToJunction()->getID())) {
                 return (myNet->getAttributeCarriers()->retrieveJunction(value, false) != nullptr);
             } else {
                 return false;
@@ -1404,7 +1404,7 @@ GNEEdge::isValid(SumoXMLAttr key, const std::string& value) {
             // check that is a valid ID and is different of ID of junction Source
             if (value == getToJunction()->getID()) {
                 return true;
-            } else if (SUMOXMLDefinitions::isValidNetID(value) && (value != getFromJunction()->getID())) {
+            } else if (StringUtils::isValidNetID(value) && (value != getFromJunction()->getID())) {
                 return (myNet->getAttributeCarriers()->retrieveJunction(value, false) != nullptr);
             } else {
                 return false;

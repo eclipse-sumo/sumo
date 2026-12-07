@@ -21,7 +21,7 @@
 #include <config.h>
 
 #include <vector>
-#include <utils/foxtools/MFXComboBoxIcon.h>
+#include <utils/gui/foxwidgets/MFXComboBoxIcon.h>
 
 // ===========================================================================
 // class declaration

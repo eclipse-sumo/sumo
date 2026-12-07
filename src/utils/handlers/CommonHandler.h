@@ -20,7 +20,7 @@
 #pragma once
 #include <config.h>
 
-#include <utils/xml/CommonXMLStructure.h>
+#include <utils/handlers/CommonXMLStructure.h>
 #include <utils/xml/SUMOSAXHandler.h>
 
 // ===========================================================================
