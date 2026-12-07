@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-07 02:55:55.967756 by Eclipse SUMO gtfs2pt.py v1_29_0+0074-6ecfa7b9691c
+<!-- generated on 2026-12-07 02:56:11.294659 by Eclipse SUMO gtfs2pt.py v1_29_0+0076-d2f8ede20f67
 <configuration>
     <gtfs value="gtfs.zip"/>
     <merged-csv-output value="out.csv"/>
@@ -11,5 +11,11 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <vType id="RB628" vClass="rail" personCapacity="200">
+        <param key="gtfs.vehicle_category_name" value="BR 628"/>
+    </vType>
     <vType id="train" vClass="rail"/>
+    <vType id="train_coupled" vClass="rail" personCapacity="140">
+        <param key="gtfs.vehicle_category_name" value="Coupled Railcar"/>
+    </vType>
 </additional>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-07 02:56:03.318930 by Eclipse SUMO gtfs2pt.py v1_29_0+0074-6ecfa7b9691c
+<!-- generated on 2026-12-07 02:56:18.560842 by Eclipse SUMO gtfs2pt.py v1_29_0+0076-d2f8ede20f67
 <configuration>
     <merged-csv value="data.csv"/>
     <vtype-output value="vehtypes.xml"/>
@@ -14,7 +14,7 @@
         <stop busStop="132.1" duration="10" until="60"/> <!-- Braunschweig Packhof -->
         <stop busStop="132.2" duration="10" until="120"/> <!-- Braunschweig Hintern Bruedern -->
     </route>
-    <vehicle id="132.0" route="132" type="bus" depart="18890" line="418">
+    <vehicle id="132.0" route="132" type="bus_articulated" depart="18890" line="418">
         <param key="gtfs.route_name" value="418"/>
         <param key="gtfs.trip_headsign" value="Westpark"/>
     </vehicle>
