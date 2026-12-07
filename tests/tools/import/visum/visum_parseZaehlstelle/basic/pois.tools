@@ -1,1 +1,5 @@
 <pois>
+    <poi id="101;ZS_Ost" type="5" lane="10_0" pos="25.0" color="0,1,0" values="1200;80" layer="1"/>
+    <poi id="102;ZS_West" type="5" lane="-10_0" pos="50.0" color="0,1,0" values="1150;75" layer="1"/>
+    <poi id="103;ZS_Weiter" type="7" lane="20_0" pos="60.0" color="0,1,0" values="900;40" layer="1"/>
+</pois>
