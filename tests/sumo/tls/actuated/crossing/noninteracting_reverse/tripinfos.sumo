@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <personinfo id="reverse" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="10.00" waitingTime="0.00" timeLoss="0.00" traveltime="10.00">
+        <walk depart="0.00" departPos="5.00" arrival="10.00" arrivalPos="82.25" duration="10.00" routeLength="10.00" timeLoss="0.00" maxSpeed="1.00" waitingTime="0.00"/>
+    </personinfo>
+</tripinfos>
