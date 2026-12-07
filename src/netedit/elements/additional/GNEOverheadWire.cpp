@@ -19,6 +19,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/elements/moving/GNEMoveElementLaneDouble.h>
 #include <netedit/GNENet.h>
@@ -100,7 +102,7 @@ GNEOverheadWire::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_OVERHEAD_WIRE_FORBIDDEN, myForbiddenInnerLanes);
     }
     // write parameters
-    device.writeParams(*this);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 
@@ -315,7 +317,12 @@ GNEOverheadWire::getAttribute(SumoXMLAttr key) const {
         case SUMO_ATTR_ID:
             return getMicrosimID();
         case SUMO_ATTR_SUBSTATIONID:
-            return getParentAdditionals().front()->getID();
+            // template wires don't have a substation
+            if (getParentAdditionals().size() > 0) {
+                return getParentAdditionals().front()->getID();
+            } else {
+                return "";
+            }
         case SUMO_ATTR_LANES:
             return parseIDs(getParentLanes());
         case SUMO_ATTR_STARTPOS:

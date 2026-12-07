@@ -29,8 +29,8 @@
 #include <utils/common/StringTokenizer.h>
 #include <utils/common/ToString.h>
 #include <utils/sysframe/GeoConvHelper.h>
-#include <utils/iodevices/OutputDevice.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/iodevices/OutputDevice.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 
 #include "NBFrame.h"
 #include "NBNodeCont.h"

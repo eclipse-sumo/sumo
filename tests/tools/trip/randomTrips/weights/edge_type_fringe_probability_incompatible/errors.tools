@@ -1,0 +1,2 @@
+Error: --fringe-probability 0.35 is incompatible with routing type probabilities for departures (feasible fringe share 0 to 0.2)
+Error: Trips couldn't be generated as requested.

@@ -39,7 +39,7 @@
 #include <microsim/devices/MSDevice.h>
 #include <utils/common/FileHelpers.h>
 #include <utils/common/MsgHandler.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/RandHelper.h>
 #include "MEVehicle.h"
 #include "MELoop.h"
@@ -541,11 +541,7 @@ MESegment::updateMesoPositions() const {
     if (myMesoPositionUpdateTime == SIMSTEP) {
         return;
     }
-    double segmentOffset = 0;
-    for (MESegment* segment = MSGlobals::gMesoNet->getSegmentForEdge(myEdge);
-            segment != this; segment = segment->getNextSegment()) {
-        segmentOffset += segment->getLength();
-    }
+    const double segmentOffset = myStartOffset;
     const double segLength = getLength();
     const double lanesCovered = numQueues() == 1
                                 ? std::round(getCapacity() / segLength) : 1.;

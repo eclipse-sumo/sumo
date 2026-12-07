@@ -42,6 +42,10 @@ to an equilibrium state (DUE).
 Duarouter has two main purposes: [Computing fastest/optimal routes](Demand/Shortest_or_Optimal_Path_Routing.md) directly as well as iteratively in the context of
 [Dynamic_User_Assignment](Demand/Dynamic_User_Assignment.md).
 
+Use **dijkstra**, **astar** or **CCH** when routing with timed edge or lane closures. **CH** and **CHWrapper** report the unsupported closures at startup and compute routes without applying them.
+
+Routes with vehicle-class speed restrictions use **CHWrapper** when **CH** is selected.
+
 ## Outputs
 
 The primary output of duarouter is a *.rou.xml* file which has its name
@@ -216,6 +220,7 @@ Options](Basics/Using_the_Command_Line_Applications.md#reporting_options).
 | **--xml-validation.routes** {{DT_STR}} | Set schema validation scheme of SUMO route inputs ("never", "local", "auto" or "always"); *default:* **local** |
 | **-W** {{DT_BOOL}}<br> **--no-warnings** {{DT_BOOL}} | Disables output of warnings; *default:* **false** |
 | **--aggregate-warnings** {{DT_INT}} | Aggregate warnings of the same type whenever more than INT occur; *default:* **-1** |
+| **--create-folders** {{DT_BOOL}} | Create missing output directories; *default:* **false** |
 | **-l** {{DT_FILE}}<br> **--log** {{DT_FILE}} | Writes all messages to FILE (implies verbose) |
 | **--message-log** {{DT_FILE}} | Writes all non-error messages to FILE (implies verbose) |
 | **--error-log** {{DT_FILE}} | Writes all warnings and errors to FILE |

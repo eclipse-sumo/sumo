@@ -43,7 +43,7 @@
 #include <utils/options/Option.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/options/OptionsIO.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/xml/XMLSubSys.h>
 #include <router/ROLoader.h>
 #include <router/RONet.h>

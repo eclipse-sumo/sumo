@@ -188,7 +188,15 @@ message GetModelClassesResponse {
   repeated ModelClassInfo models = 1;
 }
 
+message GetVersionRequest {
+}
+
+message GetVersionResponse {
+  string version = 1;  // version of the installed JuPedSim
+}
+
 service JuPedSimService {
+  rpc GetVersion(GetVersionRequest) returns (GetVersionResponse);
   rpc CreateGeometry(CreateGeometryRequest) returns (CreateGeometryResponse);
   rpc SwitchGeometry(SwitchGeometryRequest) returns (EmptyResponse);
   rpc CreateSimulation(CreateSimulationRequest) returns (CreateSimulationResponse);

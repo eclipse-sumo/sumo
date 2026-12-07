@@ -70,6 +70,10 @@ MSTrafficLightLogic::SwitchCommand::execute(SUMOTime t) {
     if (!myAmValid) {
         return 0;
     }
+    if (!myTLLogic->isActive() && myTLLogic->sleep(t)) {
+        // the program catches up on the skipped switches when it is read or activated
+        return 0;
+    }
     int step1 = myTLLogic->getCurrentPhaseIndex();
     SUMOTime next = myTLLogic->trySwitch();
     while (next == 0) {
@@ -125,6 +129,7 @@ MSTrafficLightLogic::MSTrafficLightLogic(MSTLLogicControl& tlcontrol, const std:
     myOffset(offset),
     myLogicType(logicType),
     myCurrentDurationIncrement(-1),
+    myPendingSwitch(-1),
     myDefaultCycleTime(0),
     myAmActive(true) {
     mySwitchCommand = new SwitchCommand(tlcontrol, this, delay);
@@ -446,7 +451,18 @@ MSTrafficLightLogic::getLinkIndex(const MSLink* const link) const {
 // ----------- Dynamic Information Retrieval
 SUMOTime
 MSTrafficLightLogic::getNextSwitchTime() const {
-    return mySwitchCommand != nullptr ? mySwitchCommand->getNextSwitchTime() : -1;
+    return mySwitchCommand != nullptr ? mySwitchCommand->getNextSwitchTime() : myPendingSwitch;
+}
+
+
+void
+MSTrafficLightLogic::wakeUp(MSTLLogicControl& tlcontrol) {
+    catchUp();
+    if (myPendingSwitch >= 0) {
+        mySwitchCommand = new SwitchCommand(tlcontrol, this, myPendingSwitch);
+        MSNet::getInstance()->getBeginOfTimestepEvents()->addEvent(mySwitchCommand, myPendingSwitch);
+        myPendingSwitch = -1;
+    }
 }
 
 

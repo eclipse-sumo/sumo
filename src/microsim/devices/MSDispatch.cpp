@@ -22,6 +22,7 @@
 #include <limits>
 #include <utils/xml/SUMOSAXAttributes.h>
 #include <microsim/MSNet.h>
+#include <utils/options/OptionsCont.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/transportables/MSTransportable.h>
@@ -49,8 +50,8 @@ MSDispatch::MSDispatch(const Parameterised::Map& params) :
     myRoutingMode(StringUtils::toInt(getParameter("routingMode", "1"))) {
     const std::string opt = "device.taxi.dispatch-algorithm.output";
     if (OptionsCont::getOptions().isSet(opt)) {
-        OutputDevice::createDeviceByOption(opt, "DispatchInfo");
-        myOutput = &OutputDevice::getDeviceByOption(opt);
+        OptionsCont::createDeviceByOption(opt, "DispatchInfo");
+        myOutput = &OptionsCont::getDeviceByOption(opt);
     }
     myKeepUnreachableResTime = string2time(OptionsCont::getOptions().getString("device.taxi.dispatch-keep-unreachable"));
 }
