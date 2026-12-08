@@ -105,28 +105,36 @@ def _describe_params(cls):
 class _WaitingSet:
     """Emulation of the NotifiableWaitingSet which was removed in JuPedSim 2.0.
 
-    The waiting set is represented by a waypoint around the first slot. While inactive,
-    agents just walk through it as in JuPedSim 1.x. While active, agents heading for it
-    get the next free slot reserved (the agents beyond the capacity queue at the last slot)
-    and are sent there by a route ending in a small waypoint around the slot (direct
-    steering is much slower in JuPedSim 2.0). They are released to the target following
-    the waiting set on their original route once the waiting set gets inactive again.
+    The waiting set is represented by a single waypoint around all slots (so only one floor
+    field is needed, however many slots there are). While inactive, agents just walk through
+    it as in JuPedSim 1.x. While active, agents heading for it get the next free slot reserved
+    (the agents beyond the capacity queue at the last slot) and are put on a route ending in
+    the waypoint. Only inside the waypoint they are steered to their slot (steering is much
+    slower in JuPedSim 2.0 and not used outside). Agents which have reached their slot are
+    parked: they are put back on the route to the waypoint and get a desired speed of zero,
+    so that they are no longer steered. They are released to the target following the waiting
+    set on their original route once the waiting set gets inactive again.
     """
     # same value as in the JuPedSim 1.x implementation
     COMPLETION_DISTANCE = 1.
-    SLOT_RADIUS = 0.3
+    PARK_DISTANCE = 0.3
 
-    def __init__(self, target, slots):
+    def __init__(self, target, slots, area, area_route):
         self.target = target
         self.slots = slots
+        self.area = area  # prepared polygon of the waypoint
+        self.area_route = area_route  # route ending in the waypoint
         self.active = False
         self.owners = [None] * len(slots)  # agent id per slot
-        self.slot_routes = [None] * len(slots)  # route ending in the slot, created on demand
-        self.held = {}  # agent_id -> [original route, slot index the agent is sent to]
+        self.held = {}  # agent_id -> [original route, slot index reserved for the agent]
+        self.steered = {}  # agent_id -> slot index the agent is currently steered to
+        self.parked = {}  # agent_id -> desired speed before parking
 
     def remove(self, agent_id):
         if self.held.pop(agent_id, None) is not None and agent_id in self.owners:
             self.owners[self.owners.index(agent_id)] = None
+        self.steered.pop(agent_id, None)
+        self.parked.pop(agent_id, None)
 
     def arrived(self, agent_id, location):
         x, y = self.slots[self.held[agent_id][1]]
@@ -444,38 +452,37 @@ class SimulationManager:
             return None, f"simulation ID {simulation_id} unknown"
         if len(points) < 1:
             return None, "waiting set needs at least 1 point"
-        area = jps.circle_to_polygon(center=points[0], radius=_WaitingSet.COMPLETION_DISTANCE)
+        area = shapely.MultiPoint(points).convex_hull.buffer(_WaitingSet.COMPLETION_DISTANCE)
         target = simulation.add_target(jps.Waypoint([(area, self._region)]))
         stage_id = target.id
-        self._waiting_sets.setdefault(simulation_id, {})[stage_id] = _WaitingSet(target, points)
+        area_route = simulation.add_route([jps.FixedTransition(jps.AGENT_LOCATION, target)])
+        shapely.prepare(area)
+        self._waiting_sets.setdefault(simulation_id, {})[stage_id] = _WaitingSet(target, points, area, area_route)
         self._stages[stage_id] = simulation_id
         if (script := self._script(simulation_id)) is not None:
             script.write(
-                f"wp = [(jps.circle_to_polygon(center={points[0]!r}, "
-                f"radius={_WaitingSet.COMPLETION_DISTANCE!r}), region)]",
-                f"stage_{stage_id} = simulation.add_target(jps.Waypoint(wp)).id  # waiting set {points!r}"
+                f'wp = [(shapely.from_wkt("{area.wkt}"), region)]',
+                f"stage_{stage_id} = simulation.add_target(jps.Waypoint(wp)).id  # waiting set {points!r}",
+                "simulation.add_route([jps.FixedTransition(jps.AGENT_LOCATION, "
+                f"simulation.target(stage_{stage_id}))])"
             )
         return dict(stage_id=stage_id), None
 
-    def _send_to_slot(self, simulation, simulation_id, agent_id, waiting_set, slot_index):
-        held = waiting_set.held[agent_id]
-        if held[1] != slot_index:
-            held[1] = slot_index
-            script = self._script(simulation_id)
-            if (route := waiting_set.slot_routes[slot_index]) is None:
-                x, y = waiting_set.slots[slot_index]
-                area = jps.circle_to_polygon(center=(x, y), radius=_WaitingSet.SLOT_RADIUS)
-                target = simulation.add_target(jps.Waypoint([(area, self._region)]))
-                route = simulation.add_route([jps.FixedTransition(jps.AGENT_LOCATION, target)])
-                waiting_set.slot_routes[slot_index] = route
-                if script is not None:
-                    script.write(f"wp = [(jps.circle_to_polygon(center=({x!r}, {y!r}), "
-                                 f"radius={_WaitingSet.SLOT_RADIUS!r}), region)]",
-                                 "slot = simulation.add_target(jps.Waypoint(wp))",
-                                 "simulation.add_route([jps.FixedTransition(jps.AGENT_LOCATION, slot)])")
-            simulation.agent(agent_id).reroute(route=route)
-            if script is not None:
-                script.write(f"agent_{agent_id}.reroute(route=simulation.route({route.id}))")
+    def _steer(self, simulation, simulation_id, waiting_set, agent_id, slot_index):
+        x, y = waiting_set.slots[slot_index]
+        simulation.agent(agent_id).reroute(steer_to=self._region.at(x, y))
+        waiting_set.steered[agent_id] = slot_index
+        if (script := self._script(simulation_id)) is not None:
+            script.write(f"agent_{agent_id}.reroute(steer_to=region.at({x!r}, {y!r}))")
+
+    def _park(self, simulation, simulation_id, waiting_set, agent_id):
+        agent = simulation.agent(agent_id)
+        waiting_set.parked[agent_id] = agent.state.desired_speed
+        agent.reroute(route=waiting_set.area_route)
+        agent.state.desired_speed = 0.
+        if (script := self._script(simulation_id)) is not None:
+            script.write(f"agent_{agent_id}.reroute(route=simulation.route({waiting_set.area_route.id}))",
+                         f"agent_{agent_id}.state.desired_speed = 0.")
 
     def _release(self, simulation, simulation_id, stage_id, waiting_set):
         """Send all agents held by the waiting set back to their route."""
@@ -484,6 +491,10 @@ class SimulationManager:
                 agent = simulation.agent(agent_id)
             except KeyError:
                 continue
+            if (speed := waiting_set.parked.get(agent_id)) is not None:
+                agent.state.desired_speed = speed
+                if (script := self._script(simulation_id)) is not None:
+                    script.write(f"agent_{agent_id}.state.desired_speed = {speed!r}")
             next_stage = stage_id
             if waiting_set.arrived(agent_id, agent.location):
                 stage_ids = self._routes.get((simulation_id, route.id), [])
@@ -496,6 +507,8 @@ class SimulationManager:
                 script.write(f"agent_{agent_id}.reroute(route=simulation.route({route.id}), "
                              f"first_target=simulation.target(stage_{next_stage}))")
         waiting_set.held.clear()
+        waiting_set.steered.clear()
+        waiting_set.parked.clear()
         waiting_set.owners = [None] * len(waiting_set.slots)
 
     def _update_waiting_sets(self, simulation, simulation_id, active):
@@ -505,8 +518,13 @@ class SimulationManager:
             if agent.leaving:
                 continue
             target = agent.current_target
-            if isinstance(target, jps.RouteTarget) and target.id in active:
-                active[target.id].held[agent.id] = [agent.route, None]
+            if isinstance(target, jps.RouteTarget) and target.id in active and agent.id not in active[target.id].held:
+                waiting_set = active[target.id]
+                waiting_set.held[agent.id] = [agent.route, None]
+                # stop in the waypoint instead of walking on along the original route
+                agent.reroute(route=waiting_set.area_route)
+                if (script := self._script(simulation_id)) is not None:
+                    script.write(f"agent_{agent.id}.reroute(route=simulation.route({waiting_set.area_route.id}))")
         for waiting_set in active.values():
             free = [index for index, owner in enumerate(waiting_set.owners) if owner is None]
             waiting = [agent_id for agent_id in waiting_set.held if agent_id not in waiting_set.owners]
@@ -522,10 +540,30 @@ class SimulationManager:
                 waiting = sorted(distances, key=distances.get)
                 for index, agent_id in zip(free, waiting):
                     waiting_set.owners[index] = agent_id
-                    self._send_to_slot(simulation, simulation_id, agent_id, waiting_set, index)
+                    waiting_set.held[agent_id][1] = index
                 waiting = waiting[len(free):]
             for agent_id in waiting:
-                self._send_to_slot(simulation, simulation_id, agent_id, waiting_set, len(waiting_set.slots) - 1)
+                waiting_set.held[agent_id][1] = len(waiting_set.slots) - 1
+            self._steer_held(simulation, simulation_id, waiting_set)
+
+    def _steer_held(self, simulation, simulation_id, waiting_set):
+        """Steer the held agents inside the waypoint to their slot and park those which arrived."""
+        for agent_id, (_, slot_index) in list(waiting_set.held.items()):
+            if slot_index is None or agent_id in waiting_set.parked:
+                continue
+            try:
+                location = simulation.agent(agent_id).location
+            except KeyError:
+                waiting_set.remove(agent_id)
+                continue
+            if waiting_set.steered.get(agent_id) != slot_index:
+                if shapely.contains_xy(waiting_set.area, location.x, location.y):
+                    self._steer(simulation, simulation_id, waiting_set, agent_id, slot_index)
+                continue
+            x, y = waiting_set.slots[slot_index]
+            if (agent_id in waiting_set.owners and
+                    (location.x - x) ** 2 + (location.y - y) ** 2 <= waiting_set.PARK_DISTANCE ** 2):
+                self._park(simulation, simulation_id, waiting_set, agent_id)
 
     def set_waiting_set_state(self, simulation_id, stage_id, state):
         if (simulation := self._simulations.get(simulation_id, None)) is None:
@@ -546,7 +584,7 @@ class SimulationManager:
             return None, f"waiting set {stage_id} unknown"
         targeting = sum(1 for agent in simulation.agents()
                         if isinstance(agent.current_target, jps.RouteTarget)
-                        and agent.current_target.id == stage_id)
+                        and agent.current_target.id == stage_id and agent.id not in waiting_set.held)
         waiting = sum(1 for agent_id in waiting_set.owners if agent_id is not None and
                       waiting_set.arrived(agent_id, simulation.agent(agent_id).location))
         return dict(
