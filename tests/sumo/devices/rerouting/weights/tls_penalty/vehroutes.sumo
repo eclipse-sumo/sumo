@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-09T14:56:13.423582+01:00 by Eclipse SUMO sumo v1_29_0+0119-4f37ac3bc8f
+<!-- generated on 2026-12-09T15:22:39.951458+01:00 by Eclipse SUMO sumo v1_29_0+0124-d65ba099344
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -48,15 +48,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <vehicle id="t" depart="4.00" departPos="5.00" arrivalPos="0.00" arrival="22.00">
-        <route cost="48.55" savings="0.00" edges="SC CS SC"/>
+        <route cost="37.05" savings="0.00" edges="SC CS SC"/>
     </vehicle>
 
     <vehicle id="s" depart="0.00" arrival="24.00">
-        <route cost="44.37" savings="0.00" edges="SC CN NC"/>
+        <route cost="37.87" savings="0.00" edges="SC CN NC"/>
     </vehicle>
 
     <vehicle id="l" depart="2.00" arrival="27.00">
-        <route cost="45.83" savings="0.00" edges="SC CW WC"/>
+        <route cost="34.33" savings="0.00" edges="SC CW WC"/>
     </vehicle>
 
 </routes>
