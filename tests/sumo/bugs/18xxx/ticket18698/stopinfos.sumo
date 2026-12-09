@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-21T12:13:01.298048+00:00 by Eclipse SUMO sumo v1.28.0-0000000000
+<!-- generated on 2026-12-07T12:13:12.688938+01:00 by Eclipse SUMO sumo v1_29_0+0102-1d23b1da5df
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -40,7 +40,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <stops xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/stopinfo_file.xsd">
     <stopinfo id="T1" type="subway" lane="E0_0" pos="110.00" parking="0" started="1.00" ended="60.00" delay="0.00" busStop="S0" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
-    <stopinfo id="T1" type="subway" lane="E1_0" pos="510.00" parking="0" started="139.00" ended="149.00" busStop="S1" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
-    <stopinfo id="T2" type="subway" lane="E0_0" pos="110.00" parking="0" started="179.00" ended="189.00" delay="99.00" busStop="S0" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
-    <stopinfo id="T2" type="subway" lane="E1_0" pos="509.98" parking="0" started="269.00" ended="279.00" busStop="S1" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="T1" type="subway" lane="E1_0" pos="510.00" parking="0" started="147.00" ended="157.00" busStop="S1" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="T2" type="subway" lane="E0_0" pos="110.00" parking="0" started="191.00" ended="201.00" delay="111.00" busStop="S0" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="T2" type="subway" lane="E1_0" pos="510.00" parking="0" started="288.00" ended="298.00" busStop="S1" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
 </stops>
