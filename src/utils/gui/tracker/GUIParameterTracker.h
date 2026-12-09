@@ -23,7 +23,7 @@
 #include <config.h>
 
 #include <vector>
-#include <utils/foxtools/MFXComboBoxIcon.h>
+#include <utils/gui/foxwidgets/MFXComboBoxIcon.h>
 // fx3d includes windows.h so we need to guard against macro pollution
 #include <fx3d.h>
 #include <utils/gui/globjects/GUIGlObject.h>
