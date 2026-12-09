@@ -62,11 +62,6 @@ message StageResponse {
   int64 stage_id = 1;
 }
 
-message AddExitStageRequest {
-  int64 simulation_id = 1;
-  repeated Point polygon = 2;
-}
-
 message AddJourneyRequest {
   int64 simulation_id = 1;
   repeated int64 stage_ids = 2;
@@ -208,7 +203,6 @@ service JuPedSimService {
   rpc GetDesiredSpeedOfAgents(GetDesiredSpeedRequest) returns (DesiredSpeedResponse);
   rpc SetDesiredSpeedOfAgents(SetDesiredSpeedRequest) returns (EmptyResponse);
   rpc AddWaypointStage(AddWaypointStageRequest) returns (StageResponse);
-  rpc AddExitStage(AddExitStageRequest) returns (StageResponse);
   rpc AddWaitingSetStage(AddWaitingSetStageRequest) returns (StageResponse);
   rpc SetWaitingSetState(SetWaitingSetStateRequest) returns (EmptyResponse);
   rpc GetWaitingSetState(GetWaitingSetStateRequest) returns (GetWaitingSetStateResponse);

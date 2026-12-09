@@ -383,6 +383,8 @@ MSRoutingEngine::buildCCHLive() {
         STEPS2TIME(string2time(oc.getString("device.rerouting.cch-update-threshold.constant"))),
         &MSRoutingEngine::buildCCHRefVehicle,
         oc.getInt("device.rerouting.cch-ensemble"));
+    // dynamic randomness makes the efforts depend on the time of the refill
+    myCCHLive->setSkipUnused(!oc.getBool("weights.random-factor.dynamic"));
 }
 
 
@@ -686,6 +688,10 @@ MSRoutingEngine::reroute(SUMOVehicle& vehicle, const SUMOTime currentTime, const
 #ifdef HAVE_FOX
     MFXWorkerThread::Pool& threadPool = MSNet::getInstance()->getEdgeControl().getThreadPool();
     if (threadPool.size() > 0) {
+        if (myCCHLive != nullptr && !vehicle.getVehicleType().isVehicleSpecific()) {
+            // refill a skipped CCH metric here, not on the routing thread
+            myCCHLive->prepare(&vehicle.getVehicleType(), vehicle.getID());
+        }
         threadPool.add(new RoutingTask(vehicle, currentTime, info, onInit, silent, prohibited));
         return;
     }
