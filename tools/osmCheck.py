@@ -73,15 +73,14 @@ CAR_EXCLUDED_HIGHWAYS = {
 
 # Default lanes per direction matching OSM conventions and data/typemap/osmNetconvert.typ.xml
 TWO_LANE_PER_DIR_HIGHWAYS = {"motorway", "trunk", "primary"}
+SPEED_RE = re.compile(r"^([0-9]+(?:\.[0-9]+)?)\s*(km/h|kmh|kph|mph|knots)?$", re.IGNORECASE)
+ZONE_RE = re.compile(r"^[a-z]{2}:(?:zone[:_]?)?([0-9]+(?:\.[0-9]+)?)$", re.IGNORECASE)
+WIDTH_RE = re.compile(r"^([0-9]+(?:\.[0-9]+)?)\s*(m|ft|'|cm)?$", re.IGNORECASE)
 
 
 def default_total_lanes(highway, is_oneway):
     per_dir = 2 if highway in TWO_LANE_PER_DIR_HIGHWAYS else 1
     return per_dir if is_oneway else per_dir * 2
-
-SPEED_RE = re.compile(r"^([0-9]+(?:\.[0-9]+)?)\s*(km/h|kmh|kph|mph|knots)?$", re.IGNORECASE)
-ZONE_RE = re.compile(r"^[a-z]{2}:(?:zone[:_]?)?([0-9]+(?:\.[0-9]+)?)$", re.IGNORECASE)
-WIDTH_RE = re.compile(r"^([0-9]+(?:\.[0-9]+)?)\s*(m|ft|'|cm)?$", re.IGNORECASE)
 
 
 def get_options(args=None):

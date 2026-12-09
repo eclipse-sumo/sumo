@@ -255,8 +255,7 @@ class SimulationManager:
             self._write_geometry(script, geometry_id)
             script.write(
                 f"model = jps.{model_class}({_render_model_kwargs(param_dict)})",
-                f"simulation = jps.Simulation(model=model, geometry=geometry_{
-                    geometry_id}, dt={delta_t!r}{extra_args})\n"
+                f"simulation = jps.Simulation(model=model, geometry=geometry_{geometry_id}, dt={delta_t!r}{extra_args})\n"  # noqa
             )
         return dict(simulation_id=simulation_id), None
 
