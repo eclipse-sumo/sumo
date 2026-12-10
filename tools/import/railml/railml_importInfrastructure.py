@@ -95,8 +95,8 @@ def get_options(args=None, only_known=False, parser=None):
     options.nod = options.basename + ".nod.xml"
     options.con = options.basename + ".con.xml"
     options.poi = options.basename + ".poi.xml"
-    options.stp = options.basename + ".stop.xml"
-    options.stp_unsplit = options.basename + ".unsplit_stop.xml"
+    options.stp = options.basename + "_stop.add.xml"
+    options.stp_unsplit = options.basename + "_unsplit_stop.add.xml"
     options.sumocfg = options.basename + ".sumocfg"
     if os.name == "nt":
         # selfmade wildcard expansion which is not done by Windows cmd
