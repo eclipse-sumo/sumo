@@ -22,5 +22,8 @@ block_id
 # handling of coupled trains
 coupling
 
+# import vehicle categories from merged csv
+vehicle_categories
+
 # limit stop relocation to the platform length shortfall
 stop_edge_distance
