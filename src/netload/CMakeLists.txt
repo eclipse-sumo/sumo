@@ -22,6 +22,9 @@ SET(netload_STAT_SRCS
 
 add_library(netload STATIC ${netload_STAT_SRCS})
 set_property(TARGET netload PROPERTY PROJECT_LABEL "z_netload")
+target_link_libraries(netload PUBLIC mesosim microsim microsim_actions microsim_devices microsim_output microsim_traffic_lights
+                      microsim_trigger traciserver utils_common utils_geom utils_options utils_shapes
+                      utils_sysframe utils_vehicle utils_xml)
 
 
 ########### install files ###############

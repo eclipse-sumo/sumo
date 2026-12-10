@@ -39,7 +39,7 @@
 #include <utils/common/StringUtils.h>
 #include <utils/common/StdDefs.h>
 #include <utils/common/ToString.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include "AStarLookupTable.h"
 #include "SUMOAbstractRouter.h"
 #include "KDTreePartition.h"

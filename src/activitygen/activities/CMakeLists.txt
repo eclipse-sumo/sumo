@@ -13,3 +13,4 @@ set(activitygen_activities_STAT_SRCS
 
 add_library(activitygen_activities STATIC ${activitygen_activities_STAT_SRCS})
 set_property(TARGET activitygen_activities PROPERTY PROJECT_LABEL "z_activitygen_activities")
+target_link_libraries(activitygen_activities PUBLIC activitygen_city utils_common)

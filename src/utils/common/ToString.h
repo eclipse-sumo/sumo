@@ -38,7 +38,7 @@
 #pragma warning(pop)
 #endif
 #endif
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/common/SUMOVehicleClass.h>
 #include <utils/common/Named.h>
 #include <utils/distribution/Distribution_Parameterized.h>
