@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6">
+  <node id="1" lat="52.5000" lon="13.4000"/>
+  <node id="2" lat="52.5000" lon="13.4010"/>
+  <node id="3" lat="52.5010" lon="13.4000"/>
+  <node id="4" lat="52.5010" lon="13.4010"/>
+  <node id="5" lat="52.5020" lon="13.4000"/>
+  <node id="6" lat="52.5020" lon="13.4010"/>
+  <node id="7" lat="52.5030" lon="13.4000"/>
+  <node id="8" lat="52.5030" lon="13.4010"/>
+  <node id="9" lat="52.5040" lon="13.4000"/>
+  <node id="10" lat="52.5040" lon="13.4010"/>
+  <!-- #10315: lanes=5 != lanes:forward=2 + lanes:backward=2 -> warn and reduce to 4 -->
+  <way id="1">
+    <nd ref="1"/>
+    <nd ref="2"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="lanes" v="5"/>
+    <tag k="lanes:forward" v="2"/>
+    <tag k="lanes:backward" v="2"/>
+  </way>
+  <!-- lanes:both_ways accounts for the 5th lane -> no warning, 2 fwd + 2 bwd -->
+  <way id="2">
+    <nd ref="3"/>
+    <nd ref="4"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="lanes" v="5"/>
+    <tag k="lanes:forward" v="2"/>
+    <tag k="lanes:backward" v="2"/>
+    <tag k="lanes:both_ways" v="1"/>
+  </way>
+  <!-- #10406: lanes:bus=1 fallback restricts curb lane -->
+  <way id="3">
+    <nd ref="5"/>
+    <nd ref="6"/>
+    <tag k="highway" v="primary"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="lanes" v="2"/>
+    <tag k="lanes:bus" v="1"/>
+  </way>
+  <!-- #10406: bus:lanes takes precedence over lanes:bus -->
+  <way id="4">
+    <nd ref="7"/>
+    <nd ref="8"/>
+    <tag k="highway" v="primary"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="lanes" v="2"/>
+    <tag k="lanes:bus" v="1"/>
+    <tag k="bus:lanes" v="designated|yes"/>
+    <tag k="vehicle:lanes" v="no|yes"/>
+  </way>
+  <!-- Additive lanes:psv:backward (lanes=5 = 2 fwd + 2 bwd + 1 psv bwd) -->
+  <way id="5">
+    <nd ref="9"/>
+    <nd ref="10"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="lanes" v="5"/>
+    <tag k="lanes:forward" v="2"/>
+    <tag k="lanes:backward" v="2"/>
+    <tag k="lanes:psv:backward" v="1"/>
+  </way>
+</osm>

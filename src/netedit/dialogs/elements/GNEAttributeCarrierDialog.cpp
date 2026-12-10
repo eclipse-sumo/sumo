@@ -26,7 +26,7 @@
 #include <netedit/GNENet.h>
 #include <netedit/GNEUndoList.h>
 #include <netedit/GNEViewParent.h>
-#include <utils/foxtools/MFXTextFieldIcon.h>
+#include <utils/gui/foxwidgets/MFXTextFieldIcon.h>
 #include <utils/gui/div/GUIDesigns.h>
 
 #include "GNEAttributeCarrierDialog.h"

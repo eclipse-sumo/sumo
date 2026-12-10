@@ -28,10 +28,10 @@
 
 #include <utils/common/StringUtils.h>
 #include <utils/common/SUMOTime.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/common/ToString.h>
 #include <utils/common/UtilExceptions.h>
 
-#include "SUMOXMLDefinitions.h"
 
 // ===========================================================================
 // class declarations

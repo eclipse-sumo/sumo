@@ -1,0 +1,15 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="DEFAULT_VEHTYPE" sigma="0"/>
+    <route id="carrierRoute" edges="beg middle end"/>
+    <vehicle id="single" depart="containerTriggered" departPos="5" route="carrierRoute"/>
+    <flow id="v" begin="containerTriggered" number="2" line="LV" departPos="5" route="carrierRoute"/>
+    <container id="singleLoad" depart="1" departPos="5">
+        <transport from="beg" to="end" lines="single"/>
+    </container>
+    <container id="flowLoad" depart="6" departPos="5">
+        <transport from="beg" to="end" lines="LV"/>
+    </container>
+    <containerFlow id="batch" begin="11" period="5" number="1" departPos="5">
+        <transport from="beg" to="end" lines="LV"/>
+    </containerFlow>
+</routes>

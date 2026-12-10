@@ -98,7 +98,7 @@ SUMOSAXReader::setValidation(std::string validationScheme) {
             myXMLReader->setFeature(XMLUni::fgXercesSchema, true);
             myXMLReader->setFeature(XMLUni::fgSAX2CoreValidation, true);
             myXMLReader->setFeature(XMLUni::fgXercesDynamic, validationScheme == "local" || validationScheme == "auto");
-            myXMLReader->setFeature(XMLUni::fgXercesUseCachedGrammarInParse, myValidationScheme == "always");
+            myXMLReader->setFeature(XMLUni::fgXercesUseCachedGrammarInParse, validationScheme == "always");
         }
     }
     myValidationScheme = validationScheme;

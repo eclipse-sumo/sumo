@@ -253,12 +253,7 @@ MESegment::initSegment(const MesoEdgeType& edgeType, const MSEdge& parent, const
     }
 
     myJunctionControl = myNextSegment == nullptr && (edgeType.junctionControl || MELoop::isEnteringRoundabout(parent));
-    myTLSPenalty = ((edgeType.tlsPenalty > 0 || edgeType.tlsFlowPenalty > 0) &&
-                    // only apply to the last segment of a tls-controlled edge
-                    myNextSegment == nullptr && (
-                        parent.getToJunction()->getType() == SumoXMLNodeType::TRAFFIC_LIGHT ||
-                        parent.getToJunction()->getType() == SumoXMLNodeType::TRAFFIC_LIGHT_NOJUNCTION ||
-                        parent.getToJunction()->getType() == SumoXMLNodeType::TRAFFIC_LIGHT_RIGHT_ON_RED));
+    updateTLSPenalty(edgeType);
 
     // only apply to the last segment of an uncontrolled edge that has at least 1 minor link
     myCheckMinorPenalty = (edgeType.minorPenalty > 0 &&
@@ -291,6 +286,16 @@ MESegment::initSegment(const MesoEdgeType& edgeType, const MSEdge& parent, const
 
     recomputeJamThreshold(edgeType.jamThreshold);
 }
+
+void
+MESegment::updateTLSPenalty(const MesoEdgeType& edgeType, bool overridePenalty) {
+    const SumoXMLNodeType junctionType = myEdge.getToJunction()->getType();
+    myTLSPenalty = !overridePenalty && (edgeType.tlsPenalty > 0 || edgeType.tlsFlowPenalty > 0)
+                   && myNextSegment == nullptr && (junctionType == SumoXMLNodeType::TRAFFIC_LIGHT
+                           || junctionType == SumoXMLNodeType::TRAFFIC_LIGHT_NOJUNCTION
+                           || junctionType == SumoXMLNodeType::TRAFFIC_LIGHT_RIGHT_ON_RED);
+}
+
 
 MESegment::MESegment(const std::string& id):
     Named(id),
@@ -556,11 +561,7 @@ MESegment::updateMesoPositions() const {
     if (myMesoPositionUpdateTime == SIMSTEP) {
         return;
     }
-    double segmentOffset = 0;
-    for (MESegment* segment = MSGlobals::gMesoNet->getSegmentForEdge(myEdge);
-            segment != this; segment = segment->getNextSegment()) {
-        segmentOffset += segment->getLength();
-    }
+    const double segmentOffset = myStartOffset;
     const double segLength = getLength();
     const double lanesCovered = numQueues() == 1
                                 ? std::round(getCapacity() / segLength) : 1.;
@@ -643,26 +644,24 @@ MESegment::getNextInsertionTime(SUMOTime earliestEntry) const {
 
 
 MSLink*
-MESegment::getLink(const MEVehicle* veh, bool penalty) const {
-    if (myJunctionControl || penalty) {
-        const MSEdge* const nextEdge = veh->succEdge(1);
-        if (nextEdge == nullptr || veh->getQueIndex() == PARKING_QUEUE) {
-            return nullptr;
+MESegment::findLink(const MEVehicle* veh) const {
+    const MSEdge* const nextEdge = veh->succEdge(1);
+    if (nextEdge == nullptr || veh->getQueIndex() == PARKING_QUEUE) {
+        return nullptr;
+    }
+    // try to find any link leading to our next edge, start with the lane pointed to by the que index
+    const MSLane* const bestLane = myEdge.getLanes()[veh->getQueIndex()];
+    for (MSLink* const link : bestLane->getLinkCont()) {
+        if (&link->getLane()->getEdge() == nextEdge) {
+            return link;
         }
-        // try to find any link leading to our next edge, start with the lane pointed to by the que index
-        const MSLane* const bestLane = myEdge.getLanes()[veh->getQueIndex()];
-        for (MSLink* const link : bestLane->getLinkCont()) {
-            if (&link->getLane()->getEdge() == nextEdge) {
-                return link;
-            }
-        }
-        // this is for the non-multique case, maybe we should use caching here !!!
-        for (const MSLane* const lane : myEdge.getLanes()) {
-            if (lane != bestLane) {
-                for (MSLink* const link : lane->getLinkCont()) {
-                    if (&link->getLane()->getEdge() == nextEdge) {
-                        return link;
-                    }
+    }
+    // this is for the non-multique case, maybe we should use caching here !!!
+    for (const MSLane* const lane : myEdge.getLanes()) {
+        if (lane != bestLane) {
+            for (MSLink* const link : lane->getLinkCont()) {
+                if (&link->getLane()->getEdge() == nextEdge) {
+                    return link;
                 }
             }
         }
