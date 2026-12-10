@@ -163,6 +163,15 @@ protected:
                           ConstROEdgeVector::const_iterator& i, int lastMandatory, const ROEdge* nextMandatory,
                           ConstROEdgeVector& newEdges, const ROVehicle& veh, SUMOTime begin);
 
+    /// @brief backtrack in single-edge increments before falling back to mandatory edges
+    static bool backTrackStepwise(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
+                                  ConstROEdgeVector::const_iterator& i,
+                                  ConstROEdgeVector::const_iterator iMandatory,
+                                  std::vector<int>& backTrackable,
+                                  ConstROEdgeVector& newEdges,
+                                  const ROVehicle& veh, SUMOTime begin,
+                                  bool checkDetour, double maxDetourFactor);
+
 protected:
     /// @brief precomputed route for out-of-order computation
     mutable std::shared_ptr<RORoute> myPrecomputed;

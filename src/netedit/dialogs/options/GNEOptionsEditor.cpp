@@ -18,6 +18,7 @@
 // A Dialog for setting options (see OptionsCont)
 /****************************************************************************/
 #include <config.h>
+#include <utils/common/StringUtils.h>
 #include <utils/xml/XMLSubSys.h>
 
 #include <fstream>
@@ -26,10 +27,10 @@
 #include <netedit/GNEApplicationWindow.h>
 #include <netedit/GNEViewNet.h>
 #include <netedit/GNEViewParent.h>
-#include <utils/foxtools/MFXCheckButtonTooltip.h>
+#include <utils/gui/foxwidgets/MFXCheckButtonTooltip.h>
 #include <netedit/frames/common/GNEGroupBoxModule.h>
-#include <utils/foxtools/MFXStaticToolTip.h>
-#include <utils/foxtools/MFXTextFieldSearch.h>
+#include <utils/gui/foxwidgets/MFXStaticToolTip.h>
+#include <utils/gui/foxwidgets/MFXTextFieldSearch.h>
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/options/OptionsLoader.h>
 #include <xercesc/parsers/SAXParser.hpp>
@@ -245,7 +246,7 @@ GNEOptionsEditor::onCmdSaveOptions(FXObject*, FXSelector, void*) {
                                           GNEFileDialog::ConfigType::NETEDIT);
     // check file
     if (optionsFileDialog.getResult() == GNEDialog::Result::ACCEPT) {
-        std::ofstream out(XMLSubSys::transcodeToLocal(optionsFileDialog.getFilename()));
+        std::ofstream out(StringUtils::transcodeLocal(optionsFileDialog.getFilename(), true));
         myOptionsContainer.writeConfiguration(out, true, false, false, optionsFileDialog.getFilename(), true);
         out.close();
     }
@@ -354,7 +355,7 @@ GNEOptionsEditor::loadConfiguration(const std::string& file) {
     try {
         parser.setDocumentHandler(&handler);
         parser.setErrorHandler(&handler);
-        parser.parse(XMLSubSys::transcodeToLocal(file).c_str());
+        parser.parse(StringUtils::transcodeLocal(file, true).c_str());
         if (handler.errorOccurred()) {
             WRITE_ERROR(TL("Could not load configuration '") + file + "'.");
             return false;

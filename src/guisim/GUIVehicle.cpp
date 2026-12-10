@@ -299,7 +299,7 @@ GUIVehicle::getDynamicAlignment() const {
 
 void
 GUIVehicle::drawAction_drawLinkItems(const GUIVisualizationSettings& s) const {
-    glTranslated(0, 0, getType() + .2); // draw on top of cars
+    glTranslated(0, 0, (double)getType() + .2); // draw on top of cars
     for (DriveItemVector::const_iterator i = myLFLinkLanes.begin(); i != myLFLinkLanes.end(); ++i) {
         if ((*i).myLink == nullptr) {
             continue;

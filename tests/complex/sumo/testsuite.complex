@@ -70,6 +70,9 @@ options
 max_depart
 overtake
 
+# replay trajectories with the replay device and compare with the original run
+fcd_replay
+
 # test emissions for different tls configurations (old and some config files
 # missing)
 #tls_emissions
