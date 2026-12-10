@@ -20,7 +20,7 @@
 #include <config.h>
 
 #include <string>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/xml/XMLSubSys.h>
 #include <utils/common/MsgHandler.h>

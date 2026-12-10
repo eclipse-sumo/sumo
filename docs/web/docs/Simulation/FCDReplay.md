@@ -36,7 +36,7 @@ Select attributes from a complete recording with **--device.fcd-replay.consisten
 | `x` and `y` | SUMO finds a nearby lane for the first sample. Later samples without a lane hint use `keepRoute=0`, which can match other edges and respects lane permissions. |
 | `speed` | Define the vehicles and their routes in a route file with IDs that match the recording. SUMO uses their routes and lane movement to determine positions and applies the recorded speeds. |
 
-See [TraCI `moveToXY`](../TraCI/Change_Vehicle_State.md#move-to-xy-0xb4) for the matching flags. In person records the corresponding location hint is `edge`. Selecting either `edge` or `lane` enables the hint appropriate to each object.
+See [TraCI `moveToXY`](../TraCI/Change_Vehicle_State.md#move_to_xy_0xb4) for the matching flags. In person records the corresponding location hint is `edge`. Selecting either `edge` or `lane` enables the hint appropriate to each object.
 
 To use the speeds from a full recording, load the matching routes and select `speed`.
 

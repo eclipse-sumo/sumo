@@ -15,5 +15,8 @@ taxiStop
 # review a simulation diagnostic against the source map
 mapReview
 
+# check OSM way tags for consistency, plausibility, and neighbor continuity
+check
+
 # import traffic signs from OSM as POIs
 trafficSigns
