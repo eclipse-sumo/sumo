@@ -382,8 +382,10 @@ def writeTrains(options, trains, trainParts, stops, ocpInfos):
     with sumolib.openz(outfileName, 'w') as fout:
         sumolib.writeXMLHeader(fout, "$Id$", "routes", options=options)
         for depart, trainID, t, ocps in trainList:
-            fout.write('    <trip id="%s" depart="%s" departPos="stop" type="%s">\n' % (trainID, depart, options.vtype))
-            line = None
+            line = ocps[0].line
+            lineAttr = ' line="%s"' % line if line else ''
+            fout.write('    <trip id="%s" depart="%s" departPos="stop" type="%s"%s>\n' % (
+                trainID, depart, options.vtype, lineAttr))
             for i, ocp in enumerate(ocps):
                 actual = ''
                 if 'actual' in ocp.timesDict:
