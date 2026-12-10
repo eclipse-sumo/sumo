@@ -32,14 +32,14 @@
 #include <netbuild/NBNodeCont.h>
 #include <netbuild/NBTypeCont.h>
 #include <netbuild/NBNetBuilder.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/geom/GeomConvHelper.h>
 #include <utils/common/ToString.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include "NIXMLNodesHandler.h"
 #include "NIXMLEdgesHandler.h"
 #include "NIImporter_SUMO.h"
@@ -67,7 +67,7 @@ NIXMLEdgesHandler::NIXMLEdgesHandler(NBNodeCont& nc,
     myHaveReportedAboutTypeOverride(false),
     myHaveWarnedAboutDeprecatedLaneId(false),
     myDefaultNodeType(SUMOXMLDefinitions::NodeTypes.hasString(options.getString("default.junctions.type"))
-            ? SUMOXMLDefinitions::NodeTypes.get(options.getString("default.junctions.type")) : SumoXMLNodeType::UNKNOWN),
+                      ? SUMOXMLDefinitions::NodeTypes.get(options.getString("default.junctions.type")) : SumoXMLNodeType::UNKNOWN),
     myKeepEdgeShape(!options.getBool("plain.extend-edge-shape")) {
 }
 
@@ -118,7 +118,7 @@ NIXMLEdgesHandler::myStartElement(int element,
             break;
         case SUMO_TAG_STOPOFFSET: {
             bool ok = true;
-            const StopOffset stopOffset(attrs, ok);
+            const StopOffset stopOffset = attrs.getStopOffset(ok);
             if (!ok) {
                 std::stringstream ss;
                 ss << "(Error encountered at lane " << myCurrentLaneIndex << " of edge '" << myCurrentID << "' while parsing stopOffsets.)";

@@ -12,6 +12,7 @@ SET(guinetload_STAT_SRCS
 
 add_library(guinetload STATIC ${guinetload_STAT_SRCS})
 set_property(TARGET guinetload PROPERTY PROJECT_LABEL "z_guinetload")
+target_link_libraries(guinetload PUBLIC gui guisim mesogui mesosim microsim microsim_output netload utils_common utils_geom)
 
 
 ########### install files ###############
