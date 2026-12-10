@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/sumo/tests/../tools/import/railml/railml_importTimetable.py", line 532, in <module>
+    if not main(get_options()):
+                ^^^^^^^^^^^^^
+  File "/home/ubuntu/sumo/tests/../tools/import/railml/railml_importTimetable.py", line 75, in get_options
+    options.date = datetime.strptime(options.date, "%Y%m%d")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/_strptime.py", line 554, in _strptime_datetime
+    tt, fraction, gmtoff_fraction = _strptime(data_string, format)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/_strptime.py", line 333, in _strptime
+    raise ValueError("time data %r does not match format %r" %
+ValueError: time data 'tomorrow' does not match format '%Y%m%d'

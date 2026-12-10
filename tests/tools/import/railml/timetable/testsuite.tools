@@ -16,3 +16,6 @@ stop_durations
 
 # non-commercial stops are marked by params
 non_commercial
+
+# the day(s) to import are selected with --date
+date
