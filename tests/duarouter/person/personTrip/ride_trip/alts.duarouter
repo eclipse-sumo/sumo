@@ -37,6 +37,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <stop busStop="stopB_S" duration="0.10"/> <!-- B  -->
         <personTrip from="railNS" to="railNS" modes="public" departPos="300.00" arrivalPos="800.00" busStop="stopA_S" walkFactor="0.75" costs="138.90"/>
         <personTrip from="railNS" to="railWE" modes="public" departPos="800.00" arrivalPos="300.00" busStop="stopA_E" walkFactor="0.75" costs="127.46"/>
-        <personTrip from="railWE" to="railWE" modes="public" departPos="300.00" arrivalPos="1400.00" busStop="stopC_E" walkFactor="0.75" costs="9.42 327.01 187.48 368.48 218.35"/>
+        <personTrip from="railWE" to="railWE" modes="public" departPos="300.00" arrivalPos="1400.00" busStop="stopC_E" walkFactor="0.75" costs="9.42 327.01 191.00 364.96 214.96"/>
     </person>
 </routes>
