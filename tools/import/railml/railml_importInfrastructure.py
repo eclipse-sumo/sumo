@@ -79,6 +79,9 @@ def get_options(args=None, only_known=False):
     op.add_argument("--train-category", dest="trainCategory",
                     help="use the speed of the given train category from the infraAttributes referenced by "
                     "speedChange/@profileRef (use 'max' for the maximum of all defined categories)")
+    op.add_argument("--discard-unused-stops", action="store_true", dest="discardUnusedStops",
+                    default=False, help="(railml_import.py only) remove all trainStops that are not used by the "
+                    "imported timetable from the final scenario")
     op.add_argument("--test-config", action="store_true", category="output", default=False, dest="testConfig",
                     help="Generate random traffic and a sumocfg for testing the network")
 

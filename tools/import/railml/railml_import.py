@@ -29,6 +29,7 @@ due to many data fields being optional in railML, heuristical post-processing is
 import os
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 
 import railml_importInfrastructure
 import railml_importTimetable
@@ -39,6 +40,27 @@ import sumolib  # noqa
 
 SUMO = sumolib.checkBinary("sumo")
 PATCHPRIOS = os.path.join(os.environ['SUMO_HOME'], 'tools', 'net', 'patchRailPriorities.py')
+
+def discardUnusedStops(stopFile, routeFile, outFile, verbose):
+    """write a copy of stopFile that only contains the trainStops which are used in routeFile"""
+    used = set()
+    # duarouter writes train stops as busStop
+    for attr in ("trainStop", "busStop"):
+        for stop in sumolib.xml.parse_fast(routeFile, "stop", [attr]):
+            used.add(getattr(stop, attr))
+    tree = ET.parse(stopFile)
+    root = tree.getroot()
+    nRemoved = 0
+    for stop in list(root.findall("trainStop")) + list(root.findall("busStop")):
+        if stop.get("id") not in used:
+            root.remove(stop)
+            nRemoved += 1
+    if verbose:
+        print("Discarded %s unused trainStops (%s remain)" % (nRemoved, len(used)))
+    ET.indent(tree)
+    tree.write(outFile, encoding="utf-8", xml_declaration=True)
+    return outFile
+
 
 if __name__ == "__main__":
 
@@ -72,13 +94,18 @@ if __name__ == "__main__":
     railml_importTimetable.ROUTE_COSTS.clear()
     railml_importTimetable.main(tt_opts2)
 
+    stopFile = infra_opts.stp
+    if infra_opts.discardUnusedStops:
+        stopFile = discardUnusedStops(infra_opts.stp, vehroutes2, infra_opts.basename + ".used.stop.xml",
+                                      infra_opts.verbose)
+
     # write config
     for v in sumolib.xml.parse_fast(vehroutes2, "vehicle", ["depart"]):
         begin = v.depart
         break
     config = infra_opts.basename + ".sumocfg"
     subprocess.call([SUMO, "-C", config, "-n", prioNet,
-                     "-a", ",".join([infra_opts.stp, vehroutes2]),
+                     "-a", ",".join([stopFile, vehroutes2]),
                      "-b", begin,
                      "--no-step-log",
                      "--human-readable-time",
