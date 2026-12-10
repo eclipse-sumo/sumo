@@ -469,7 +469,7 @@ def writeTrains(options, trains, trainParts, stops, ocpInfos, categories):
                 onDemand = ''
                 if ocp.stopDescription and ocp.stopDescription[0].stopOnRequest == "true":
                     onDemand += ' onDemand="true"'
-                                
+
                 stopParams = []
                 if 'published' in ocp.timesDict:
                     published = ocp.timesDict['published']
@@ -477,6 +477,12 @@ def writeTrains(options, trains, trainParts, stops, ocpInfos, categories):
                         stopParams.append(("published.arrival", published.arrival))
                     if published.departure:
                         stopParams.append(("published.departure", published.departure))
+
+                if ocp.stopDescription and ocp.stopDescription[0].commercial == "false":
+                    # no boarding / unboarding classes yet (see #20346)
+                    stopParams.append(("commercial", "false"))
+                    stopParams.append(("operationalStopOrdered",
+                                       ocp.stopDescription[0].operationalStopOrdered or "false"))
 
                 extra = '  <!-- %s -->' % ocpInfos[ocp.ocpRef].attr_name
 
