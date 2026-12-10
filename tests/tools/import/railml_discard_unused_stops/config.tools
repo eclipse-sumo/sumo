@@ -1,0 +1,4 @@
+copy_test_path:input.railml
+
+[collate_file]
+used_stops:railway.used.stop.xml
