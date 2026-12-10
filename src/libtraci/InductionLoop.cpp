@@ -130,6 +130,18 @@ InductionLoop::getIntervalVehicleIDs(const std::string& loopID) {
 }
 
 
+int
+InductionLoop::getIntervalPassedVehicleNumber(const std::string& loopID) {
+    return Dom::getInt(libsumo::VAR_INTERVAL_PASSED_VEHICLE_NUMBER, loopID);
+}
+
+
+std::vector<std::string>
+InductionLoop::getIntervalPassedVehicleIDs(const std::string& loopID) {
+    return Dom::getStringVector(libsumo::VAR_INTERVAL_PASSED_VEHICLE_IDS, loopID);
+}
+
+
 double
 InductionLoop::getLastIntervalOccupancy(const std::string& loopID) {
     return Dom::getDouble(libsumo::VAR_LAST_INTERVAL_OCCUPANCY, loopID);
@@ -151,6 +163,18 @@ InductionLoop::getLastIntervalVehicleNumber(const std::string& loopID) {
 std::vector<std::string>
 InductionLoop::getLastIntervalVehicleIDs(const std::string& loopID) {
     return Dom::getStringVector(libsumo::VAR_LAST_INTERVAL_IDS, loopID);
+}
+
+
+int
+InductionLoop::getLastIntervalPassedVehicleNumber(const std::string& loopID) {
+    return Dom::getInt(libsumo::VAR_LAST_INTERVAL_PASSED_VEHICLE_NUMBER, loopID);
+}
+
+
+std::vector<std::string>
+InductionLoop::getLastIntervalPassedVehicleIDs(const std::string& loopID) {
+    return Dom::getStringVector(libsumo::VAR_LAST_INTERVAL_PASSED_VEHICLE_IDS, loopID);
 }
 
 
