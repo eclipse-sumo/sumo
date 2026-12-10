@@ -547,6 +547,22 @@ Vehicle::getSecureGap(const std::string& vehID, double speed, double leaderSpeed
 
 
 double
+Vehicle::getMinNextSpeed(const std::string& vehID, double speed) {
+    tcpip::Storage content;
+    StoHelp::writeTypedDouble(content, speed);
+    return Dom::getDouble(libsumo::VAR_MIN_NEXT_SPEED, vehID, &content);
+}
+
+
+double
+Vehicle::getMaxNextSpeed(const std::string& vehID, double speed) {
+    tcpip::Storage content;
+    StoHelp::writeTypedDouble(content, speed);
+    return Dom::getDouble(libsumo::VAR_MAX_NEXT_SPEED, vehID, &content);
+}
+
+
+double
 Vehicle::getStopSpeed(const std::string& vehID, const double speed, double gap) {
     tcpip::Storage content;
     StoHelp::writeCompound(content, 2);

@@ -467,10 +467,12 @@ Subscribing to vehicle.VAR_LENGTH.
 Subscribing to vehicle.VAR_LINE.
 Subscribing to vehicle.VAR_LOADED_LIST.
 Subscribing to vehicle.VAR_MASS.
+Subscribing to vehicle.VAR_MAX_NEXT_SPEED.
 Subscribing to vehicle.VAR_MAXSPEED.
 Subscribing to vehicle.VAR_MAXSPEED_LAT.
 Subscribing to vehicle.VAR_MINGAP.
 Subscribing to vehicle.VAR_MINGAP_LAT.
+Subscribing to vehicle.VAR_MIN_NEXT_SPEED.
 Subscribing to vehicle.VAR_NOXEMISSION.
 Subscribing to vehicle.VAR_NEIGHBORS.
 Subscribing to vehicle.VAR_NEXT_LINKS.
@@ -1151,6 +1153,8 @@ Could not add subscription. Get Vehicle Type Variable: unsupported variable 0x80
                47: 0.5,
                50: 0.0,
                51: (),
+               52: 0.0,
+               53: 2.6,
                54: 0.0,
                55: (),
                56: 4,
