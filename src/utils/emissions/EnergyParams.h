@@ -21,6 +21,7 @@
 #pragma once
 #include <config.h>
 #include <map>
+#include <memory>
 #include <string>
 #include <vector>
 #include <utils/common/SUMOVehicleClass.h>
@@ -44,6 +45,11 @@ class SUMOVTypeParameter;
  */
 class EnergyParams {
 public:
+    /// @brief base class of the per-vehicle state an emission model may keep between simulation steps
+    struct ModelState {
+        virtual ~ModelState() = default;
+    };
+
     /// @brief Constructor
     EnergyParams(const SUMOVTypeParameter* typeParams = nullptr);
 
@@ -134,6 +140,18 @@ public:
      */
     bool isOff() const;
 
+    /** @brief Returns the state of the emission model, nullptr if the model never set one (stateless use)
+     * The state belongs to exactly this object: it is neither shared with the secondary parameters nor copied.
+     */
+    ModelState* getModelState() const {
+        return myModelState.get();
+    }
+
+    /// @brief Sets (and takes over) the state of the emission model
+    void setModelState(std::unique_ptr<ModelState> s) {
+        myModelState = std::move(s);
+    }
+
     static const EnergyParams* getDefault() {
         if (myDefault == nullptr) {
             myDefault = new EnergyParams();
@@ -153,6 +171,7 @@ private:
     double myWaitingTimeSeconds = -1.;
     double myAngleDiff = 0;
     double myTransportableMass = 0.;
+    std::unique_ptr<ModelState> myModelState;
 
     static const EnergyParams* myDefault;
     static const std::vector<SumoXMLAttr> myParamAttrs;

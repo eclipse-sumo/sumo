@@ -20,6 +20,8 @@
 #pragma once
 #include <config.h>
 
+#include <map>
+#include <memory>
 #include <string>
 #include <utility>
 #include <utils/xml/SUMOSAXHandler.h>
@@ -53,8 +55,9 @@ public:
     /// @brief Destructor
     ~TrajectoriesHandler();
 
+    /// @note t is the time of the row in ms, it advances the per-trajectory state of stateful emission models
     const PollutantsInterface::Emissions computeEmissions(const std::string id,
-            const SUMOEmissionClass c, EnergyParams* params, double& v,
+            const SUMOEmissionClass c, EnergyParams* params, const SUMOTime t, double& v,
             double& a, double& s);
 
     bool writeEmissions(std::ostream& o, const std::string id,
@@ -92,6 +95,13 @@ protected:
     //@}
 
 private:
+    /// @brief resets the history of a trajectory whose row is not later than its previous one, and warns once
+    void checkRowTime(const std::string& id, const SUMOTime t);
+
+    /// @brief advances the state of the trajectory's own parameters (stateful models only) and returns the ones to use
+    EnergyParams* updateState(const std::string& id, const SUMOEmissionClass c, EnergyParams* params, const SUMOTime t,
+                              const double v, double s);
+
     void writeOptional(std::ostream& o, long long int attributes, const SumoXMLAttr attr, double v);
 
 private:
@@ -106,6 +116,11 @@ private:
     OutputDevice* myXMLOut;
     std::map<std::string, double> myLastV;
     std::map<std::string, double> myLastSlope;
+    /// @brief one EnergyParams per trajectory id for emission models with a per-vehicle state, secondary to the given ones
+    std::map<std::string, std::unique_ptr<EnergyParams> > myStateParams;
+    /// @brief the time [ms] of the last row of every trajectory, to find a time that goes back or repeats
+    std::map<std::string, SUMOTime> myLastRowTime;
+    bool myWarnedTimeJump = false;
     SUMOTime myCurrentTime;
     double myStepSize;
     std::map<std::string, PollutantsInterface::Emissions> mySums;

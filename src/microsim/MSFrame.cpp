@@ -753,6 +753,12 @@ MSFrame::fillOptions() {
     oc.doRegister("phemlight-temperature", new Option_Float(INVALID_DOUBLE));
     oc.addDescription("phemlight-temperature", "Emissions", TL("Set ambient temperature to correct NOx emissions in PHEMlight5"));
 
+    oc.doRegister("moves-path", new Option_FileName());
+    oc.addDescription("moves-path", "Emissions", TL("Determines where to load MOVES data directories (from the MOVES import tool) from"));
+
+    oc.doRegister("moves.time-offset", new Option_Float(0.));
+    oc.addDescription("moves.time-offset", "Emissions", TL("Seconds added to simulation time to get the time of day for MOVES conditions"));
+
     oc.addOptionSubTopic("Communication");
     oc.addOptionSubTopic("Battery");
     MSDevice::insertOptions(oc);

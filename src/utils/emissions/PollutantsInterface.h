@@ -26,6 +26,7 @@
 #include <cmath>
 #include <algorithm>
 #include <utils/common/StdDefs.h>
+#include <utils/common/SUMOTime.h>
 #include <utils/common/SUMOVehicleClass.h>
 
 
@@ -38,6 +39,7 @@ class HelpersHBEFA3;
 class HelpersHBEFA4;
 class HelpersEnergy;
 class HelpersMMPEVEM;
+class HelpersMOVES;
 class HelpersPHEMlight;
 class HelpersPHEMlight5;
 
@@ -188,6 +190,29 @@ public:
          * @return The amount emitted by the given emission class when moving with the given velocity and acceleration [mg/s or ml/s]
          */
         virtual double compute(const SUMOEmissionClass c, const EmissionType e, const double v, const double a, const double slope, const EnergyParams* param) const;
+
+        /** @brief Returns whether the model keeps a state per vehicle that must be advanced once per simulation step
+         * (see updateState). The default is false: the model is a pure function of speed, acceleration and slope.
+         */
+        virtual bool needsState() const {
+            return false;
+        }
+
+        /** @brief Advances the per-vehicle state of the model, called once per simulation step for classes with needsState
+         * @param[in] c the emission class
+         * @param[in,out] param the vehicle's own parameters, which own the state
+         * @param[in] t the time at the begin of the step [ms]
+         * @param[in] v the vehicle's speed at t [m/s]
+         * @param[in] slope the road's slope at the vehicle's position at t [deg]
+         */
+        virtual void updateState(const SUMOEmissionClass c, EnergyParams* param, const SUMOTime t, const double v,
+                                 const double slope) const {
+            UNUSED_PARAMETER(c);
+            UNUSED_PARAMETER(param);
+            UNUSED_PARAMETER(t);
+            UNUSED_PARAMETER(v);
+            UNUSED_PARAMETER(slope);
+        }
 
         /** @brief Returns the adapted acceleration value, useful for comparing with external PHEMlight references.
          * Default implementation returns always the input accel.
@@ -365,6 +390,24 @@ public:
      */
     static double getCoastingDecel(const SUMOEmissionClass c, const double v, const double a, const double slope, const EnergyParams* param);
 
+    /** @brief Returns whether the emission class keeps a per-vehicle state (see Helper::needsState); cheap, for the per-step hook
+     * @param[in] c The vehicle emission class
+     */
+    static bool needsState(const SUMOEmissionClass c) {
+        return myHelpers[c >> 16]->needsState();
+    }
+
+    /** @brief Advances the per-vehicle state of the emission model (see Helper::updateState)
+     * @param[in] c The vehicle emission class
+     * @param[in,out] param the vehicle's own parameters, which own the state
+     * @param[in] t the time at the begin of the step [ms]
+     * @param[in] v the vehicle's speed at t [m/s]
+     * @param[in] slope the road's slope at the vehicle's position at t [deg]
+     */
+    static void updateState(const SUMOEmissionClass c, EnergyParams* param, const SUMOTime t, const double v, const double slope) {
+        myHelpers[c >> 16]->updateState(c, param, t, v, slope);
+    }
+
     /// @brief get energy helper
     static const HelpersEnergy& getEnergyHelper();
 
@@ -392,6 +435,9 @@ private:
 
     /// @brief Instance of HBEFA4Helper which gets cleaned up automatically
     static HelpersHBEFA4 myHBEFA4Helper;
+
+    /// @brief Instance of HelpersMOVES which gets cleaned up automatically
+    static HelpersMOVES myMOVESHelper;
 
     /// @brief the known model helpers
     static Helper* myHelpers[];

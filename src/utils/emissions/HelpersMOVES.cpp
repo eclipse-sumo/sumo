@@ -1,0 +1,498 @@
+/****************************************************************************/
+// Eclipse SUMO, Simulation of Urban MObility; see https://eclipse.dev/sumo
+// Copyright (C) 2026-2026 German Aerospace Center (DLR) and others.
+// This program and the accompanying materials are made available under the
+// terms of the Eclipse Public License 2.0 which is available at
+// https://www.eclipse.org/legal/epl-2.0/
+// This Source Code may also be made available under the following Secondary
+// Licenses when the conditions for such availability set forth in the Eclipse
+// Public License 2.0 are satisfied: GNU General Public License, version 2
+// or later which is available at
+// https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+// SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+/****************************************************************************/
+/// @file    HelpersMOVES.cpp
+/// @author  Justin Stewart
+/// @date    Nov 2026
+///
+// Emission model reproducing US EPA MOVES running exhaust from a data directory
+// written by tools/emissions/moves/importer.py
+/****************************************************************************/
+#include <config.h>
+
+#include <algorithm>
+#include <cmath>
+#include <utils/common/MsgHandler.h>
+#include <utils/common/StdDefs.h>
+#include <utils/common/StringTokenizer.h>
+#include <utils/common/StringUtils.h>
+#include <utils/common/ToString.h>
+#include <utils/common/UtilExceptions.h>
+#include <utils/geom/GeomHelper.h>
+#include <utils/importio/LineReader.h>
+#include <utils/options/OptionsCont.h>
+
+#include "HelpersMOVES.h"
+
+
+// ===========================================================================
+// static definitions
+// ===========================================================================
+namespace {
+const double SECONDS_PER_HOUR = 3600.;
+const int ELECTRICITY = 9;
+/// @brief first MOVES regulatory class of buses and trucks
+const int FIRST_HEAVY_REG_CLASS = 41;
+/// @brief the running operating modes of MOVES (stopped, 501, uses idle); every condition of a class has all of them
+const int RUNNING_MODES[] = {0, 1, 11, 12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 27, 28, 29, 30, 33, 35, 37, 38, 39, 40};
+
+/// @brief the fuel type field of a class name sourceType_regClass_fuelType_engTech_modelYear, -1 if it has none
+int
+fuelTypeOfClass(const std::string& name) {
+    const std::vector<std::string> parts = StringTokenizer(name, "_").getVector();
+    try {
+        return parts.size() == 5 ? StringUtils::toInt(parts[2]) : -1;
+    } catch (const ProcessError&) {
+        return -1;
+    }
+}
+
+/// @brief a parsed CSV file: the header was checked, every row has as many cells as the header
+struct Table {
+    std::string file;
+    std::vector<std::vector<std::string> > rows;
+    std::vector<int> lines;
+
+    InvalidArgument error(const size_t row, const std::string& msg) const {
+        return InvalidArgument(file + ":" + toString(lines[row]) + ": " + msg);
+    }
+
+    /// @brief a finite number (nan and inf are refused: they would flow into every emission of the class)
+    double number(const size_t row, const size_t col) const {
+        double value;
+        try {
+            value = StringUtils::toDouble(rows[row][col]);
+        } catch (const ProcessError&) {
+            throw error(row, "'" + rows[row][col] + "' is not a number");
+        }
+        if (!std::isfinite(value)) {
+            throw error(row, "'" + rows[row][col] + "' is not a finite number");
+        }
+        return value;
+    }
+
+    /// @brief a finite number that is not negative
+    double nonNegative(const size_t row, const size_t col, const std::string& column) const {
+        const double value = number(row, col);
+        if (value < 0.) {
+            throw error(row, column + " must not be negative, found " + rows[row][col]);
+        }
+        return value;
+    }
+
+    int integer(const size_t row, const size_t col) const {
+        try {
+            return StringUtils::toInt(rows[row][col]);
+        } catch (const ProcessError&) {
+            throw error(row, "'" + rows[row][col] + "' is not an integer");
+        }
+    }
+};
+
+Table
+readTable(const std::string& dir, const std::string& name, const std::vector<std::string>& header) {
+    Table t;
+    t.file = dir + "/" + name;
+    LineReader lr(t.file);
+    if (!lr.good()) {
+        throw InvalidArgument("Cannot read MOVES data file '" + t.file + "'.");
+    }
+    int line = 0;
+    bool first = true;
+    while (lr.hasMore()) {
+        const std::string text = StringUtils::prune(lr.readLine());
+        line++;
+        if (text.empty()) {
+            continue;
+        }
+        std::vector<std::string> cells = StringTokenizer(text, ",").getVector();
+        if (first) {
+            first = false;
+            if (cells != header) {
+                throw InvalidArgument(t.file + ": expected the header '" + joinToString(header, ",") + "' but found '" + text + "'.");
+            }
+            continue;
+        }
+        if (cells.size() != header.size()) {
+            throw InvalidArgument(t.file + ":" + toString(line) + ": expected " + toString(header.size()) + " cells but found " + toString(cells.size()) + ".");
+        }
+        t.rows.push_back(cells);
+        t.lines.push_back(line);
+    }
+    if (first) {
+        throw InvalidArgument(t.file + ": the file is empty.");
+    }
+    return t;
+}
+}
+
+
+// ===========================================================================
+// method definitions
+// ===========================================================================
+HelpersMOVES::HelpersMOVES() :
+    PollutantsInterface::Helper("MOVES", MOVES_BASE, -1),
+    myTimeOffset(0.),
+    myWarnedStepLength(false),
+    myWarnedCoarseStep(false),
+    myWarnedSparseRows(false),
+    myWarnedStateless(false),
+    myUniformCondition(true),
+    myIndex(MOVES_BASE) {
+    myHourCondition.fill(-1);
+}
+
+
+void
+HelpersMOVES::load(const std::string& dir) {
+    std::map<std::string, std::string> meta;
+    const Table metadata = readTable(dir, "metadata.csv", {"key", "value"});
+    for (const auto& r : metadata.rows) {
+        meta[r[0]] = r[1];
+    }
+    for (const std::string key : {"moves_version", "db_name", "county", "year", "month"}) {
+        if (meta.count(key) == 0) {
+            throw InvalidArgument(metadata.file + ": the key '" + key + "' is missing.");
+        }
+    }
+
+    const Table conditions = readTable(dir, "conditions.csv", {"hour", "condition"});
+    std::array<int, 24> hourCondition;
+    hourCondition.fill(-1);
+    for (size_t i = 0; i < conditions.rows.size(); i++) {
+        const int hour = conditions.integer(i, 0);
+        if (hour < 0 || hour > 23 || hourCondition[hour] != -1) {
+            throw conditions.error(i, "hour " + toString(hour) + " is out of range or repeated");
+        }
+        hourCondition[hour] = conditions.integer(i, 1);
+    }
+    for (int h = 0; h < 24; h++) {
+        if (hourCondition[h] == -1) {
+            throw InvalidArgument(conditions.file + ": there is no condition for hour " + toString(h) + ".");
+        }
+    }
+
+    std::map<std::string, ClassData> data;
+    const Table physics = readTable(dir, "physics.csv", {"class", "A", "B", "C", "mass", "fixedMassFactor"});
+    for (size_t i = 0; i < physics.rows.size(); i++) {
+        ClassData& cd = data[physics.rows[i][0]];
+        cd.physics = {physics.number(i, 1), physics.number(i, 2), physics.number(i, 3), physics.number(i, 4), physics.number(i, 5)};
+        if (!(cd.physics.fixedMassFactor > 0.)) {
+            throw physics.error(i, "fixedMassFactor must be positive");
+        }
+    }
+    const Table running = readTable(dir, "running.csv", {"class", "condition", "opMode", "energy_kJh", "co2_gh", "nox_gh", "co_gh", "thc_gh", "pm25_gh", "fuel_gh", "fuel_mlh"});
+    for (size_t i = 0; i < running.rows.size(); i++) {
+        const auto it = data.find(running.rows[i][0]);
+        if (it == data.end()) {
+            throw running.error(i, "class '" + running.rows[i][0] + "' has no row in physics.csv");
+        }
+        const int mode = running.integer(i, 2);
+        if (mode < 0 || mode >= NUM_MODES) {
+            throw running.error(i, "unknown running operating mode " + toString(mode));
+        }
+        Rates& r = it->second.rates[running.integer(i, 1)][mode];
+        r.present = true;
+        // energy is negative only for electric classes (regenerative braking); every other rate is a mass per hour
+        r.energy = fuelTypeOfClass(running.rows[i][0]) == ELECTRICITY ? running.number(i, 3)
+                   : running.nonNegative(i, 3, "energy_kJh");
+        r.co2 = running.nonNegative(i, 4, "co2_gh");
+        r.nox = running.nonNegative(i, 5, "nox_gh");
+        r.co = running.nonNegative(i, 6, "co_gh");
+        r.thc = running.nonNegative(i, 7, "thc_gh");
+        r.pm25 = running.nonNegative(i, 8, "pm25_gh");
+        // the fuel burned, already converted with the content and density of each fuel actually burned (see datadir.py)
+        r.fuel = running.nonNegative(i, 9, "fuel_gh");
+        // an empty volume means "no density" (CNG), never 0
+        r.hasVolume = !running.rows[i][10].empty();
+        if (r.hasVolume) {
+            r.fuelVolume = running.nonNegative(i, 10, "fuel_mlh");
+        }
+    }
+    // classes without any running rows are not classes (physics and fuel list the same classes)
+    for (auto it = data.begin(); it != data.end();) {
+        it = it->second.rates.empty() ? data.erase(it) : std::next(it);
+    }
+    // nothing above changed the helper, so a data directory that fails to load leaves the previous one in place; the
+    // classes of the previous one are forgotten (a simulation that is reloaded creates its vehicle types again)
+    for (const auto& c : myClasses) {
+        myEmissionClassStrings.remove(myEmissionClassStrings.getString(c.first), c.first);
+    }
+    myClasses.clear();
+    myIndex = MOVES_BASE;
+    myData = std::move(data);
+    myHourCondition = hourCondition;
+    myUniformCondition = std::count(hourCondition.begin(), hourCondition.end(), hourCondition[0]) == 24;
+    myDir = dir;
+    WRITE_MESSAGEF(TL("Loaded MOVES data from '%' (moves_version %, db_name %, county %, year %, month %)."),
+                   dir, meta["moves_version"], meta["db_name"], meta["county"], meta["year"], meta["month"]);
+}
+
+
+SUMOEmissionClass
+HelpersMOVES::getClassByName(const std::string& eClass, const SUMOVehicleClass /* vc */) {
+    const OptionsCont& oc = OptionsCont::getOptions();
+    myVolumetricFuel = oc.exists("emissions.volumetric-fuel") && oc.getBool("emissions.volumetric-fuel");
+    // The options are read on every lookup: a simulation that is loaded again in the same process (traci.load,
+    // libsumo.load) may have other ones. A different data directory replaces the loaded one (and the classes of the
+    // old one), and the time offset is always the current option's.
+    myTimeOffset = oc.exists("moves.time-offset") ? oc.getFloat("moves.time-offset") : 0.;
+    const std::string dir = oc.exists("moves-path") ? oc.getString("moves-path") : "";
+    if (dir.empty()) {
+        throw InvalidArgument("Cannot load MOVES class '" + eClass + "': no MOVES data directory is given, set option --moves-path.");
+    }
+    if (dir != myDir) {
+        load(dir);
+    }
+    if (myEmissionClassStrings.hasString(eClass)) {
+        return myEmissionClassStrings.get(eClass);
+    }
+    const auto it = myData.find(eClass);
+    if (it == myData.end()) {
+        throw InvalidArgument("Unknown MOVES class '" + eClass + "' in '" + myDir + "'.");
+    }
+    ClassData& cd = it->second;
+    // the class name is sourceType_regClass_fuelType_engTech_modelYear
+    const std::vector<std::string> parts = StringTokenizer(eClass, "_").getVector();
+    try {
+        if (parts.size() != 5) {
+            throw NumberFormatException("");
+        }
+        cd.sourceType = StringUtils::toInt(parts[0]);
+        cd.regClass = StringUtils::toInt(parts[1]);
+        cd.fuelType = StringUtils::toInt(parts[2]);
+    } catch (const ProcessError&) {
+        throw InvalidArgument("MOVES class '" + eClass + "' in '" + myDir + "' is not named <sourceType>_<regClass>_<fuelType>_<engTech>_<modelYear>.");
+    }
+    // every condition the hours map to needs every running mode, so a gap fails here and not in the middle of a run
+    for (const int condition : std::set<int>(myHourCondition.begin(), myHourCondition.end())) {
+        const auto cit = cd.rates.find(condition);
+        if (cit == cd.rates.end()) {
+            throw InvalidArgument("MOVES class '" + eClass + "' in '" + myDir + "' has no running rates for condition " + toString(condition) + ".");
+        }
+        for (const int mode : RUNNING_MODES) {
+            if (!cit->second[mode].present) {
+                throw InvalidArgument("MOVES class '" + eClass + "' in '" + myDir + "' has no running rates for opMode " + toString(mode) + " (condition " + toString(condition) + ").");
+            }
+        }
+    }
+    // the class number shares the low 16 bits with HEAVY_BIT
+    const int heavyBit = PollutantsInterface::HEAVY_BIT;
+    if (myIndex - MOVES_BASE >= heavyBit) {
+        throw InvalidArgument("Cannot register MOVES class '" + eClass + "': more than " + toString(heavyBit) + " classes.");
+    }
+    int index = myIndex++;
+    if (cd.regClass >= FIRST_HEAVY_REG_CLASS) {
+        index |= heavyBit;
+    }
+    myEmissionClassStrings.insert(eClass, index);
+    myClasses[index] = &cd;
+    return index;
+}
+
+
+std::string
+HelpersMOVES::getFuel(const SUMOEmissionClass c) const {
+    switch (myClasses.at(c)->fuelType) {
+        case ELECTRICITY:
+            return "Electricity";
+        case 2:
+            return "Diesel";
+        case 3:
+            return "CNG";
+        default:
+            // gasoline, and E85 flex-fuel (fuel 5), which burns mostly gasoline and has no Amitran fuel of its own
+            return "Gasoline";
+    }
+}
+
+
+std::string
+HelpersMOVES::getAmitranVehicleClass(const SUMOEmissionClass c) const {
+    // the mapping is documented at the declaration and follows VCLASS of tools/emissions/moves/fleet.py
+    switch (myClasses.at(c)->sourceType) {
+        case 11:
+            return "Motorcycle";
+        case 32:
+            return "Delivery";
+        case 41:
+        case 42:
+            return "UrbanBus";
+        case 43:
+            return "Coach";
+        case 61:
+        case 62:
+            return "Trailer";
+        case 21:
+        case 31:
+            return "Passenger";
+        default:
+            // refuse hauler, single unit and combination trucks (5x) and the motor home
+            return "Truck";
+    }
+}
+
+
+const HelpersMOVES::Rates&
+HelpersMOVES::getRates(const ClassData& cd, const int condition, const int mode) const {
+    const auto cit = cd.rates.find(condition);
+    if (cit == cd.rates.end()) {
+        throw InvalidArgument("No MOVES running rates for condition " + toString(condition) + " in '" + myDir + "'.");
+    }
+    // 501 (stopped) has no running-exhaust row: it is idle
+    const int m = MOVESOpMode::exhaustMode(mode);
+    const Rates& r = cit->second[m];
+    if (!r.present) {
+        throw InvalidArgument("No MOVES running rates for opMode " + toString(m) + " (condition " + toString(condition) + ") in '" + myDir + "'.");
+    }
+    return r;
+}
+
+
+int
+HelpersMOVES::conditionAt(const SUMOTime t) const {
+    const long long hour = (long long)std::floor((STEPS2TIME(t) + myTimeOffset) / SECONDS_PER_HOUR);
+    return myHourCondition[((hour % 24) + 24) % 24];
+}
+
+
+void
+HelpersMOVES::updateState(const SUMOEmissionClass c, EnergyParams* param, const SUMOTime t, const double v,
+                          const double slope) const {
+    if (param == nullptr) {
+        return;
+    }
+    if (DELTA_T > 1000) {
+        // steps above 1 s have their own, more specific warning (they never divide a second either)
+        if (!myWarnedCoarseStep.exchange(true)) {
+            WRITE_WARNINGF(TL("MOVES operating modes are approximate at step lengths above 1 s (step length % s): they are sampled once per step."), toString(STEPS2TIME(DELTA_T)));
+        }
+    } else if (DELTA_T <= 0 || 1000 % DELTA_T != 0) {
+        if (!myWarnedStepLength.exchange(true)) {
+            WRITE_WARNINGF(TL("The step length of % s does not divide one second: MOVES operating modes change at the first step at or after each whole second."), toString(STEPS2TIME(DELTA_T)));
+        }
+    }
+    const ClassData& cd = *myClasses.at(c);
+    OpModeState* st = dynamic_cast<OpModeState*>(param->getModelState());
+    if (st == nullptr) {
+        st = new OpModeState();
+        param->setModelState(std::unique_ptr<EnergyParams::ModelState>(st));
+    }
+    const long long second = (long long)std::floor(t / 1000.);
+    const bool wholeSecond = t % 1000 == 0;
+    // the spacing of the calls is the step length, or the gap the vehicle's previous two calls had if that is larger
+    // (emissionsDrivingCycle never sets the step length, its trajectory rows have their own spacing)
+    const SUMOTime gap = t - st->lastCallTime;
+    const SUMOTime limit = MAX2((SUMOTime)1500, MAX2(DELTA_T, st->lastCallGap) + 500);
+    if (st->started && st->numSamples > 0) {
+        if (gap > limit) {
+            st->started = false;   // a teleport or a long absence: the history is not the vehicle's
+        } else if (gap > 1000 && DELTA_T <= 1000 && !myWarnedSparseRows.exchange(true)) {
+            WRITE_WARNING(TL("MOVES operating modes are approximate for rows more than 1 s apart: they are sampled once per row."));
+        }
+    }
+    if (st->numSamples > 0) {
+        st->lastCallGap = gap;
+    }
+    st->lastCallTime = t;
+    if (!st->started) {
+        st->started = true;
+        st->numSamples = 0;
+        // a second that was already running when the vehicle appeared is not sampled
+        st->lastSecond = wholeSecond ? second - 1 : second;
+    }
+    st->condition = conditionAt(t);
+    const double speed = MAX2(0., v) / MOVESOpMode::MPH;
+    const double slopeRad = DEG2RAD(slope);
+    if (second > st->lastSecond) {
+        for (int i = (int)st->samples.size() - 1; i > 0; i--) {
+            st->samples[i] = st->samples[i - 1];
+        }
+        st->samples[0].speed = speed;
+        st->samples[0].slope = slopeRad;
+        st->numSamples = MIN2(st->numSamples + 1, (int)st->samples.size());
+        st->lastSecond = second;
+        // At of sample j is its speed change from the sample before plus the grade term; 0 without an earlier sample
+        double at[3] = {0., 0., 0.};
+        for (int j = 0; j < 3; j++) {
+            if (j + 1 < st->numSamples) {
+                at[j] = st->samples[j].speed - st->samples[j + 1].speed + MOVESOpMode::gradeTerm(st->samples[j].slope);
+            }
+        }
+        const double dv = st->numSamples > 1 ? st->samples[0].speed - st->samples[1].speed : 0.;
+        st->mode = MOVESOpMode::assign(speed, dv, at[0], at[1], at[2], slopeRad, cd.physics);
+    } else if (st->numSamples == 0) {
+        // before the first whole second: the mode of the current speed without any change
+        st->mode = MOVESOpMode::assign(speed, 0., 0., 0., 0., slopeRad, cd.physics);
+    }
+}
+
+
+double
+HelpersMOVES::compute(const SUMOEmissionClass c, const PollutantsInterface::EmissionType e, const double v,
+                      const double a, const double slope, const EnergyParams* param) const {
+    const ClassData& cd = *myClasses.at(c);
+    const OpModeState* const st = param == nullptr ? nullptr : dynamic_cast<const OpModeState*>(param->getModelState());
+    int mode;
+    int condition;
+    if (st != nullptr) {
+        mode = st->mode;
+        condition = st->condition;
+    } else {
+        // stateless: dv is a over one second, there is no history and the condition is the one of hour 0
+        mode = MOVESOpMode::assignStateless(MAX2(0., v) / MOVESOpMode::MPH, a / MOVESOpMode::MPH, DEG2RAD(slope), cd.physics);
+        condition = myHourCondition[0];
+        if (!myUniformCondition && !myWarnedStateless.exchange(true)) {
+            WRITE_WARNING(TL("Stateless MOVES emissions (routing, emissionsMap, mesoscopic) use the hour-0 condition, but the hours of the day map to different conditions."));
+        }
+    }
+    const Rates& r = getRates(cd, condition, mode);
+    const bool electric = cd.fuelType == ELECTRICITY;
+    // g/h -> mg/s
+    const double perSecond = 1000. / SECONDS_PER_HOUR;
+    switch (e) {
+        case PollutantsInterface::CO2:
+            return electric ? 0. : r.co2 * perSecond;
+        case PollutantsInterface::CO:
+            return r.co * perSecond;
+        case PollutantsInterface::HC:
+            return r.thc * perSecond;
+        case PollutantsInterface::NO_X:
+            return r.nox * perSecond;
+        case PollutantsInterface::PM_X:
+            return r.pm25 * perSecond;
+        case PollutantsInterface::FUEL: {
+            if (electric) {
+                return 0.;
+            }
+            // the importer wrote the mass (g/h) and volume (ml/h) of the fuel burned: g/h -> mg/s, ml/h -> ml/s
+            if (!myVolumetricFuel) {
+                return r.fuel * perSecond;
+            }
+            if (!r.hasVolume) {
+                if (!cd.warnedNoDensity.exchange(true)) {
+                    WRITE_WARNINGF(TL("MOVES class '%' has no fuel density (CNG), volumetric fuel consumption is reported as 0."), myEmissionClassStrings.getString(c));
+                }
+                return 0.;
+            }
+            return r.fuelVolume / SECONDS_PER_HOUR;
+        }
+        case PollutantsInterface::ELEC:
+            // kJ/h -> Wh/h -> Wh/s
+            return electric ? r.energy / 3.6 / SECONDS_PER_HOUR : 0.;
+    }
+    return 0.;
+}
+
+
+/****************************************************************************/

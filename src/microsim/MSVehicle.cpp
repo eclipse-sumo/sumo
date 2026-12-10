@@ -4651,6 +4651,14 @@ MSVehicle::executeMove() {
 #endif
 
 
+    // Emission models with a per-vehicle state (MOVES operating modes) advance it exactly once per step, here
+    // before the vehicle's speed or position change: every consumer of this step (the emission device's notifyMove
+    // below, the end-of-step outputs, TraCI) then sees the state belonging to the step's begin time.
+    // Mesoscopic vehicles never get here and keep the stateless fallback of the model.
+    if (PollutantsInterface::needsState(myType->getEmissionClass())) {
+        PollutantsInterface::updateState(myType->getEmissionClass(), getEmissionParameters(), SIMSTEP, getSpeed(), getSlope());
+    }
+
     // Maximum safe velocity
     double vSafe = std::numeric_limits<double>::max();
     // Minimum safe velocity (lower bound).

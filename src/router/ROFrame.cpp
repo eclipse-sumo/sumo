@@ -95,6 +95,12 @@ ROFrame::fillOptions(OptionsCont& oc, const bool isDUA, const bool isMA) {
     oc.doRegister("phemlight-temperature", new Option_Float(INVALID_DOUBLE));
     oc.addDescription("phemlight-temperature", "Input", TL("Set ambient temperature to correct NOx emissions in PHEMlight5"));
 
+    oc.doRegister("moves-path", new Option_FileName());
+    oc.addDescription("moves-path", "Input", TL("Determines where to load MOVES data directories (from the MOVES import tool) from"));
+
+    oc.doRegister("moves.time-offset", new Option_Float(0.));
+    oc.addDescription("moves.time-offset", "Input", TL("Seconds added to simulation time to get the time of day for MOVES conditions"));
+
     if (isDUA || isMA) {
         oc.doRegister("weight-files", 'w', new Option_FileName());
         oc.addSynonyme("weight-files", "weights");
