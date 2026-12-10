@@ -34,6 +34,7 @@ except ImportError:
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
+import railml_common
 from sumolib.miscutils import euclidean
 from sumolib.xml import parse
 import randomTrips
@@ -83,6 +84,7 @@ def get_options(args=None, only_known=False, parser=None):
     op.add_argument("-w", "--waypoints", action="store_true", dest="waypoints",
                     default=False, help="also write trainStops for block posts and other control points that "
                     "can be used as waypoints by the timetable import")
+    railml_common.addValidationOptions(op)
     op.add_argument("--test-config", action="store_true", category="output", default=False, dest="testConfig",
                     help="Generate random traffic and a sumocfg for testing the network")
 
@@ -104,6 +106,12 @@ def get_options(args=None, only_known=False, parser=None):
     if os.name == "nt":
         # selfmade wildcard expansion which is not done by Windows cmd
         options.infile = sum([glob.glob(f) for f in options.infile], [])
+
+    error = railml_common.checkInput(options.infile, set(["infrastructure", "tracks"]))
+    if error:
+        print("Error: " + error, file=sys.stderr)
+        sys.exit(1)
+    railml_common.validateInput(options)
 
     if not options.noShunting:
         IMPORTED_SIGNALS.append('shunting')
