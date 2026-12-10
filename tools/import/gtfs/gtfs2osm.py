@@ -28,7 +28,6 @@ import math
 import io
 import re
 from collections import defaultdict
-import zipfile
 
 # from pprint import pprint
 
@@ -483,27 +482,28 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
 
 
 def process(options, net):
-    gtfsZip = zipfile.ZipFile(sumolib.openz(options.gtfs, mode="rb", tryGZip=False, printErrors=True))
-    try:
-        routes, trips_on_day, shapes, stops, stop_times = gtfsutils.import_gtfs(options, gtfsZip)
-        veh_cats = gtfsutils.load_vehicle_categories(gtfsZip)
-    finally:
-        gtfsZip.fp.close()
     if options.mergedCSVOutput:
         full_data_merged = gtfsutils.get_merged_data(options)
         full_data_merged.sort_values(by=['trip_id', 'stop_sequence'], inplace=True)
         full_data_merged.to_csv(options.mergedCSVOutput, sep=";", index=False)
 
-    if routes.empty or trips_on_day.empty:
+    feeds = []
+    shapes_dict = {}
+    for filename in gtfsutils.gtfs_filenames(options.gtfs):
+        with gtfsutils.open_gtfs(filename) as gtfsZip:
+            routes, trips_on_day, shapes, stops, stop_times = gtfsutils.import_gtfs(options, gtfsZip, filename)
+            veh_cats = gtfsutils.load_vehicle_categories(gtfsZip)
+        if routes.empty or trips_on_day.empty:
+            continue
+        if shapes is None:
+            print('Warning: GTFS shapes file not found! Continuing mapping without shapes.', file=sys.stderr)
+        gtfs_data, trip_list, filtered_stops, shapes, feed_shapes = gtfsutils.filter_gtfs(
+            options, routes, trips_on_day, shapes, stops, stop_times, veh_cats)
+        feeds.append((gtfs_data, trip_list, filtered_stops, shapes))
+        shapes_dict.update(feed_shapes)
+    if not feeds:
         return
-    if shapes is None:
-        print('Warning: GTFS shapes file not found! Continuing mapping without shapes.', file=sys.stderr)
-    (gtfs_data, trip_list,
-        filtered_stops,
-        shapes, shapes_dict) = gtfsutils.filter_gtfs(options, routes,
-                                                     trips_on_day, shapes,
-                                                     stops, stop_times,
-                                                     veh_cats)
+    gtfs_data, trip_list, filtered_stops, shapes = (gtfsutils.concat_feeds(tables) for tables in zip(*feeds))
 
     osm_routes = import_osm(options, net)
 
