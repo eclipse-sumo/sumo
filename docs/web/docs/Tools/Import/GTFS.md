@@ -62,6 +62,8 @@ repair some warnings and errors occurs, these are written in a new output file
 
 If the option **--write-terminals** is set, then each vehicle will also record `<param>` elements that describe the terminal stop names and terminal depart/arrival times. This may be useful if the GTFS data has a scope that is larger than the loaded network.
 
+When a GTFS archive includes `vehicle_category_id` values in `routes.txt`, `trips.txt`, or `stop_times.txt`, `gtfs2pt.py` assigns a dedicated `<vType>` identifier to each categorized vehicle. When the optional `vehicle_categories.txt` and `vehicle_couplings.txt` extension files are present, `gtfs2pt.py` also populates `personCapacity` and `gtfs.vehicle_category_name` parameters in the generated `--vtype-output` file to support category-specific passenger capacities and train dynamics.
+
 When matching GTFS stops to the network, use **--line-time-tolerance** to share line IDs between trips on the same GTFS route with the same ordered stops. The scheduled departure time at each stop, measured from the start of the trip, must be within the given number of seconds of the first trip in that line group. Each route keeps its own timetable. The default of **0** uses exact times. **--original-lines** uses the GTFS line names and ignores the tolerance.
 
 ## known stop locations

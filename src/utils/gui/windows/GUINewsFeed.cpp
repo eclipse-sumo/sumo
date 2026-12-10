@@ -29,7 +29,7 @@
 #include <utils/common/StringUtils.h>
 #include <utils/common/ToString.h>
 #include <utils/common/Translation.h>
-#include <utils/foxtools/MFXLinkLabel.h>
+#include <utils/gui/foxwidgets/MFXLinkLabel.h>
 #include <utils/gui/images/GUIIconSubSys.h>
 #include <utils/gui/div/GUIDesigns.h>
 
@@ -212,6 +212,7 @@ GUINewsFeed::startCheck(const bool force) {
     myThread = std::thread(&GUINewsFeed::fetch, this);
     return true;
 #else
+    UNUSED_PARAMETER(force);
     return false;
 #endif
 }
@@ -224,6 +225,7 @@ GUINewsFeed::fetch() {
     bool ok = false;
     CURL* curl = curl_easy_init();
     if (curl != nullptr) {
+        curl_easy_setopt(curl, CURLOPT_SSLVERSION, CURL_SSLVERSION_TLSv1_2); // NOSONAR S4423 TLSv1.2 should be enough (Sonar FP CPP-3476)
         curl_easy_setopt(curl, CURLOPT_URL, myURL.c_str());
 #if LIBCURL_VERSION_NUM >= 0x075500
         curl_easy_setopt(curl, CURLOPT_PROTOCOLS_STR, "https");
