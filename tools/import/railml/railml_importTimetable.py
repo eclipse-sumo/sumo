@@ -444,6 +444,9 @@ def writeTrains(options, trains, trainParts, stops, ocpInfos):
                                 print("No connection for train '%s' between stops '%s' and '%s'" % (
                                     trainID, ocp.stopID, ocpID2))
 
+                if ocp.stopDescription and ocp.stopDescription[0].stopOnRequest == "true":
+                    speed += ' onDemand="true"'
+
                 extra = '  <!-- %s -->' % ocpInfos[ocp.ocpRef].attr_name
 
                 fout.write(' ' * 8 + '<%sstop trainStop="%s" %s%s%s%s%s%s/%s>%s\n' % (
