@@ -1,5 +1,1 @@
-Error: No nodes loaded.
-Quitting (on error).
-Error: File 'out.tmp.net.xml' is not accessible (No such file or directory).
-Error: No nodes loaded.
-Quitting (on error).
+Error: 'input_data.xml' uses railML version 3.2. Only railML 2.x is supported.
