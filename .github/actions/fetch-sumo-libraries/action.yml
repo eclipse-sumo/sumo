@@ -13,7 +13,7 @@ runs:
       run: |
         repo="DLR-TS/SUMOLibraries"
         if gh release download "${{ inputs.commit }}" --repo "$repo" --pattern "SUMOLibraries*.zip" --output "$RUNNER_TEMP/SUMOLibraries.zip"; then
-          unzip -q -o $RUNNER_TEMP/SUMOLibraries.zip
+          7z x -y $RUNNER_TEMP/SUMOLibraries.zip
         else
           run_id=$(gh run list --repo "$repo" --workflow "package.yml" --commit "${{ inputs.commit }}" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
           if [ -z "$run_id" ]; then
