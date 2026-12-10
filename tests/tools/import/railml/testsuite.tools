@@ -2,3 +2,6 @@
 
 # train categories are imported as vTypes
 categories
+infra
+timetable
+importer

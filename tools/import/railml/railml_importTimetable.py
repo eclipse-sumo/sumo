@@ -29,7 +29,7 @@ from datetime import datetime
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
-from sumolib.xml import parse
+from sumolib.xml import parse, quoteattr
 
 
 DATE_FORMAT = "%Y-%m-%d"
@@ -402,9 +402,11 @@ def writeTrains(options, trains, trainParts, stops, ocpInfos, categories):
         for vType in sorted(set(categories.values()) - set([options.vtype])):
             fout.write('    <vType id="%s" vClass="rail"/>\n' % vType)
         for depart, trainID, t, ocps in trainList:
-            fout.write('    <trip id="%s" depart="%s" departPos="stop" type="%s">\n' % (
-                trainID, depart, getTrainType(options, t, trainParts, categories)))
-            line = None
+            line = next((ocp.line for ocp in ocps if ocp.active and ocp.exists), None)
+            lineAttr = ' line=%s' % quoteattr(line) if line else ''
+            fout.write('    <trip id="%s" depart="%s" departPos="stop" type="%s"%s>\n' % (
+                trainID, depart, getTrainType(options, t, trainParts, categories), lineAttr))
+
             for i, ocp in enumerate(ocps):
                 actual = ''
                 if 'actual' in ocp.timesDict:
@@ -429,10 +431,10 @@ def writeTrains(options, trains, trainParts, stops, ocpInfos, categories):
                 if ocp.isWaypoint:
                     speed = ' speed="999"'
                 lineAttr = ''
-                if ocp.line != line:
+                if ocp.active and ocp.exists and ocp.line != line:
                     line = ocp.line
                     if line:
-                        lineAttr = ' line="%s"' % line
+                        lineAttr = ' line=%s' % quoteattr(line)
 
                 commentStart = ''
                 commentEnd = ''
@@ -464,11 +466,29 @@ def writeTrains(options, trains, trainParts, stops, ocpInfos, categories):
                             if options.verbose:
                                 print("No connection for train '%s' between stops '%s' and '%s'" % (
                                     trainID, ocp.stopID, ocpID2))
+                onDemand = ''
+                if ocp.stopDescription and ocp.stopDescription[0].stopOnRequest == "true":
+                    onDemand += ' onDemand="true"'
+                                
+                stopParams = []
+                if 'published' in ocp.timesDict:
+                    published = ocp.timesDict['published']
+                    if published.arrival:
+                        stopParams.append(("published.arrival", published.arrival))
+                    if published.departure:
+                        stopParams.append(("published.departure", published.departure))
 
                 extra = '  <!-- %s -->' % ocpInfos[ocp.ocpRef].attr_name
 
-                fout.write(' ' * 8 + '<%sstop trainStop="%s" %s%s%s%s%s%s/%s>%s\n' % (
-                    commentStart, ocp.stopID, arrival, until, actual, speed, lineAttr, jumpAttr, commentEnd, extra))
+                if stopParams and not commentStart:
+                    fout.write(' ' * 8 + '<stop trainStop="%s" %s%s%s%s%s%s%s>%s\n' % (
+                        ocp.stopID, arrival, until, actual, speed, lineAttr, jumpAttr, onDemand, extra))
+                    for kv in stopParams:
+                        fout.write(' ' * 12 + '<param key="%s" value="%s"/>\n' % kv)
+                    fout.write(' ' * 8 + '</stop>\n')
+                else:
+                    fout.write(' ' * 8 + '<%sstop trainStop="%s" %s%s%s%s%s%s%s/%s>%s\n' % (
+                        commentStart, ocp.stopID, arrival, until, actual, speed, lineAttr, jumpAttr, onDemand, commentEnd, extra))
 
             for kv in t.params.items():
                 fout.write(' ' * 8 + '<param key="%s" value="%s"/>\n' % kv)
@@ -501,7 +521,7 @@ def main(options):
                    "-a", ','.join(options.stopFiles),
                    "-r", options.trips,
                    "-o", options.output,
-                   "-H", "--no-step-log"]
+                   "-H", "--no-step-log", "--ptline-routing"]
         if options.rpFactor:
             duaArgs += ["--weights.priority-factor", str(options.rpFactor)]
         subprocess.call(duaArgs)
