@@ -43,7 +43,7 @@
 #include <utils/common/RandHelper.h>
 #include <utils/sysframe/SystemFrame.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 //ActivityGen
 #include "AGFrame.h"
 #include "AGActivityGen.h"
@@ -115,7 +115,7 @@ main(int argc, char* argv[]) {
         }
 
         std::string statFile = oc.getString("stat-file");
-        OutputDevice::createDeviceByOption("output-file", "routes", "routes_file.xsd");
+        OptionsCont::createDeviceByOption("output-file", "routes", "routes_file.xsd");
         AGTime duration(oc.getInt("duration-d"), 0, 0);
         AGTime begin(oc.getInt("begin") % 86400);
         AGTime end(oc.getInt("end") % 86400);

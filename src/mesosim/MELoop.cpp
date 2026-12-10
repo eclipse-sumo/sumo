@@ -410,6 +410,7 @@ MELoop::buildSegmentsFor(const MSEdge& e, const OptionsCont& oc) {
         newSegment = lift
                      ? new MELSegment(id, e, nextSegment, slength, e.getLanes()[0]->getSpeedLimit(), s, multiQueue, edgeType)
                      : new MESegment(id, e, nextSegment, slength, e.getLanes()[0]->getSpeedLimit(), s, multiQueue, edgeType);
+        newSegment->setStartOffset(slength * s);
         multiQueue = laneQueue;
         nextSegment = newSegment;
     }

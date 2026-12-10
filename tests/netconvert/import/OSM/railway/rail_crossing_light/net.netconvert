@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-30T07:23:05.223826-05:00 by Eclipse SUMO netconvert v1_27_1+1866-4039280d67
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <osm-files value="osm.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.netconvert"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-404620.12,-5803114.28" convBoundary="0.00,0.00,136.15,222.44" origBoundary="13.599000,52.370000,13.601000,52.372000" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <type id="highway.secondary" priority="11" numLanes="1" speed="27.78" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" oneway="0"/>
+    <type id="railway.rail" priority="20" numLanes="1" speed="44.44" allow="rail" oneway="1"/>
+
+    <edge id=":2_0" function="internal">
+        <lane id=":2_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="6.20" shape="71.21,112.76 65.01,112.88"/>
+    </edge>
+    <edge id=":2_1" function="internal">
+        <lane id=":2_1_0" index="0" allow="rail" speed="44.44" length="9.40" shape="67.99,106.52 68.17,115.92"/>
+    </edge>
+    <edge id=":2_2" function="internal">
+        <lane id=":2_2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="6.20" shape="64.95,109.68 71.15,109.56"/>
+    </edge>
+
+    <edge id="-10#0" from="2" to="1" priority="11" type="highway.secondary">
+        <lane id="-10#0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="64.99" shape="65.01,112.88 0.03,114.14"/>
+    </edge>
+    <edge id="-10#1" from="3" to="2" priority="11" type="highway.secondary">
+        <lane id="-10#1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="64.98" shape="136.18,111.50 71.21,112.76"/>
+    </edge>
+    <edge id="10#0" from="1" to="2" priority="11" type="highway.secondary">
+        <lane id="10#0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="64.99" shape="-0.03,110.94 64.95,109.68"/>
+    </edge>
+    <edge id="10#1" from="2" to="3" priority="11" type="highway.secondary">
+        <lane id="10#1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="64.98" shape="71.15,109.56 136.12,108.30"/>
+    </edge>
+    <edge id="20#0" from="4" to="2" priority="20" type="railway.rail" spreadType="center">
+        <lane id="20#0_0" index="0" allow="rail" speed="44.44" length="106.54" shape="65.92,0.00 67.99,106.52"/>
+    </edge>
+    <edge id="20#1" from="2" to="5" priority="20" type="railway.rail" spreadType="center">
+        <lane id="20#1_0" index="0" allow="rail" speed="44.44" length="106.54" shape="68.17,115.92 70.23,222.44"/>
+    </edge>
+
+    <junction id="1" type="dead_end" x="0.00" y="112.54" incLanes="-10#0_0" intLanes="" shape="0.00,112.54 0.06,115.74 0.00,112.54"/>
+    <junction id="2" type="rail_crossing" x="68.08" y="111.22" incLanes="-10#1_0 20#0_0 10#0_0" intLanes=":2_0_0 :2_1_0 :2_2_0" shape="66.57,115.95 69.77,115.89 69.92,115.05 70.12,114.76 70.41,114.54 70.78,114.41 71.24,114.36 71.12,107.96 70.28,107.81 69.99,107.61 69.77,107.32 69.64,106.95 69.59,106.49 66.39,106.55 66.24,107.39 66.04,107.68 65.75,107.90 65.38,108.03 64.92,108.08 65.04,114.48 65.88,114.63 66.17,114.83 66.39,115.12 66.52,115.49">
+        <request index="0" response="010" foes="010" cont="0"/>
+        <request index="1" response="000" foes="101" cont="0"/>
+        <request index="2" response="010" foes="010" cont="0"/>
+        <param key="crossing:barrier" value="no"/>
+        <param key="crossing:light" value="yes"/>
+    </junction>
+    <junction id="3" type="dead_end" x="136.15" y="109.90" incLanes="10#1_0" intLanes="" shape="136.15,109.90 136.09,106.70 136.15,109.90"/>
+    <junction id="4" type="dead_end" x="65.92" y="0.00" incLanes="" intLanes="" shape="64.32,0.03 67.52,-0.03"/>
+    <junction id="5" type="dead_end" x="70.23" y="222.44" incLanes="20#1_0" intLanes="" shape="71.83,222.41 68.63,222.47"/>
+
+    <connection from="-10#1" to="-10#0" fromLane="0" toLane="0" via=":2_0_0" tl="2" linkIndex="0" dir="s" state="o"/>
+    <connection from="10#0" to="10#1" fromLane="0" toLane="0" via=":2_2_0" tl="2" linkIndex="1" dir="s" state="o"/>
+    <connection from="20#0" to="20#1" fromLane="0" toLane="0" via=":2_1_0" tl="2" linkIndex="-1" dir="s" state="M"/>
+
+    <connection from=":2_0" to="-10#0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":2_1" to="20#1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":2_2" to="10#1" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
