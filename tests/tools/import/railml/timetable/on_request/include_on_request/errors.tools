@@ -1,8 +1,0 @@
-usage: railml_importTimetable.py [-h] [-c FILE] [-C FILE]
-                                 [--save-template FILE] [-n NETFILE]
-                                 [-a STOPFILES] [--date DATE] [--vtype VTYPE]
-                                 -o OUTPUT [--write-routes] [--use-trackinfo]
-                                 [--priority-factor RPFACTOR]
-                                 [--debug-train DEBUGTRAINID] [-w] [-v]
-                                 infile [infile ...]
-railml_importTimetable.py: error: unrecognized arguments: --include-on-request
