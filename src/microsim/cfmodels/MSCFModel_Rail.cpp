@@ -98,10 +98,11 @@ double
 MSCFModel_Rail::RailVehicleVariables::getIntegratedRadius(const MSVehicle* veh, double curveIntegration) {
     const MSLane* lane = veh->getLane();
     const MSEdge* edge = lane == nullptr ? veh->getEdge() : &lane->getEdge();
-    if (const auto curvature = edge->getCurvature()) {
+    const double curvature = edge->getCurvature();
+    if (curvature != 0) {
         // A subsequent geometry estimate should start without samples from this edge.
         odometerAngles.clear();
-        return *curvature == 0 ? std::numeric_limits<double>::max() : 1.0 / std::abs(*curvature);
+        return 1.0 / std::abs(curvature);
     }
     const double odo = veh->getOdometer();
     // add new data point

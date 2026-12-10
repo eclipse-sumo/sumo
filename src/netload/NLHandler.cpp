@@ -25,7 +25,6 @@
 #include <config.h>
 
 #include <cmath>
-#include <optional>
 #include <string>
 #include "NLHandler.h"
 #include "NLEdgeControlBuilder.h"
@@ -489,13 +488,10 @@ NLHandler::beginEdgeParsing(const SUMOSAXAttributes& attrs) {
     const std::string bidi = attrs.getOpt<std::string>(SUMO_ATTR_BIDI, id.c_str(), ok, "");
     // get the kilometrage/mileage (for visualization and output)
     const double distance = attrs.getOpt<double>(SUMO_ATTR_DISTANCE, id.c_str(), ok, 0);
-    std::optional<double> curvature;
-    if (attrs.hasAttribute(SUMO_ATTR_CURVATURE)) {
-        curvature = attrs.get<double>(SUMO_ATTR_CURVATURE, id.c_str(), ok);
-        if (ok && !std::isfinite(*curvature)) {
-            WRITE_ERRORF(TL("Curvature for edge '%' must be finite."), id);
-            ok = false;
-        }
+    const double curvature = attrs.getOpt<double>(SUMO_ATTR_CURVATURE, id.c_str(), ok, 0);
+    if (ok && !std::isfinite(curvature)) {
+        WRITE_ERRORF(TL("Curvature for edge '%' must be finite."), id);
+        ok = false;
     }
 
     if (!ok) {

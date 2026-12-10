@@ -67,7 +67,7 @@ NLEdgeControlBuilder::beginEdgeParsing(
     int priority,
     const std::string& bidi,
     double distance,
-    std::optional<double> curvature) {
+    double curvature) {
     // closeEdge might not have been called because the last edge had an error, so we clear the lane storage
     myLaneStorage->clear();
     // if the previous edge was broken (never registered in the static dict), remove and delete it

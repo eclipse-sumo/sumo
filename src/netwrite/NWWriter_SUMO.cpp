@@ -480,9 +480,10 @@ NWWriter_SUMO::getInternalBidi(const NBEdge* e, const NBEdge::Connection& k, dou
 
 void
 NWWriter_SUMO::writeCurvature(OutputDevice& out, const NBEdge& edge) {
-    if (const auto curvature = edge.getCurvature()) {
+    const double curvature = edge.getCurvature();
+    if (curvature != 0) {
         std::ostringstream value;
-        value << std::setprecision(std::numeric_limits<double>::max_digits10) << *curvature;
+        value << std::setprecision(std::numeric_limits<double>::max_digits10) << curvature;
         out.writeAttr(SUMO_ATTR_CURVATURE, value.str());
     }
 }

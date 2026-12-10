@@ -26,7 +26,6 @@
 
 #include <vector>
 #include <map>
-#include <optional>
 #include <string>
 #include <unordered_map>
 #include <iostream>
@@ -324,11 +323,11 @@ public:
     }
 
     /// @brief Sets explicit curvature in inverse metres.
-    void setCurvature(std::optional<double> curvature) {
+    void setCurvature(double curvature) {
         myCurvature = curvature;
     }
 
-    std::optional<double> getCurvature() const {
+    double getCurvature() const {
         return myCurvature;
     }
 
@@ -1018,8 +1017,8 @@ protected:
     /// @brief the routing type of the edge (used to look up vType and vClass specific routing preferences)
     std::string myRoutingType;
 
-    /// @brief Explicit curvature (1/m), if defined.
-    std::optional<double> myCurvature;
+    /// @brief Explicit curvature (1/m), or zero for geometry-based curvature.
+    double myCurvature = 0;
 
     /// @brief the priority of the edge (used during network creation)
     const int myPriority;

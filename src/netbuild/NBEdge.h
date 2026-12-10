@@ -23,7 +23,6 @@
 #include <config.h>
 
 #include <map>
-#include <optional>
 #include <vector>
 #include <string>
 #include <set>
@@ -1452,11 +1451,11 @@ public:
     }
 
     /// @brief Sets explicit curvature in inverse metres.
-    void setCurvature(std::optional<double> curvature) {
+    void setCurvature(double curvature) {
         myCurvature = curvature;
     }
 
-    std::optional<double> getCurvature() const {
+    double getCurvature() const {
         return myCurvature;
     }
 
@@ -1885,8 +1884,8 @@ private:
     /// @brief The routing type of the edge
     std::string myRoutingType;
 
-    /// @brief Explicit curvature (1/m), if defined.
-    std::optional<double> myCurvature;
+    /// @brief Explicit curvature (1/m), or zero for geometry-based curvature.
+    double myCurvature = 0;
 
     /// @brief the index of the edge in the list of all edges. Set by NBEdgeCont and requires re-set whenever the list of edges changes
     int myIndex;
