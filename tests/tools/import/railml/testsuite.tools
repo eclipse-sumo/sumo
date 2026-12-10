@@ -1,0 +1,4 @@
+# Tests for the railML importer (tools/import/railml)
+
+# published times are written as stop params
+published_times
