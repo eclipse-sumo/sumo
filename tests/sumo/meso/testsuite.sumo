@@ -19,6 +19,7 @@ tls_penalty_routing
 
 # the active signal program determines the penalty
 tls_penalty_program_switch
+tls_penalty_program_switch_routing
 
 # minor_penalty should affect empty-network travel times
 minor_penalty_routing
