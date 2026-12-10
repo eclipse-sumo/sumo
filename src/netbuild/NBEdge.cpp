@@ -4086,6 +4086,7 @@ NBEdge::expandableBy(NBEdge* possContinuation, std::string& reason) const {
                 // only permit merging a short unnamed road with a longer named road
                 || (myStreetName != "" && myLength <= possContinuation->getLength())
                 || (myStreetName == "" && myLength >= possContinuation->getLength()))) {
+        reason = "names";
         return false;
     }
 
