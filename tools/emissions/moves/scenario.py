@@ -19,7 +19,7 @@ Plain data types that describe one MOVES run for the import tool: the vehicle
 class, the weather conditions and the place/time scenario.
 
     cls = ClassKey.parse("21_20_1_1_2018")
-    sc = Scenario(41005, 2024, 5, 5, [Condition(0, 60.0, 50.0, None)], [0] * 24)
+    sc = Scenario(26161, 2024, 5, 5, [Condition(0, 60.0, 50.0, None)], [0] * 24)
 """
 from dataclasses import dataclass, field
 from typing import List, Optional

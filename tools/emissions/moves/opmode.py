@@ -15,9 +15,8 @@
 # @date    2026-11-20
 
 """
-Reference implementation of the MOVES per-second operating-mode rules (design
-spec section 5.4). Used to produce expected values for the C++ tests and the
-fidelity suite.
+Reference implementation of the MOVES per-second operating-mode rules. Used to
+produce expected values for the C++ tests.
 
     assign_modes(speeds_mph, slopes_rad, Physics(A, B, C, mass, fixedMassFactor))
 

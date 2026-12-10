@@ -16,7 +16,7 @@
 # @date    2026-11-20
 
 """
-The per-vehicle operating-mode state of the MOVES helper (spec 4.C and 5.4): bin/sumo runs a vehicle through a
+The per-vehicle operating-mode state of the MOVES helper: bin/sumo runs a vehicle through a
 speed trace that TraCI forces, and every emission consumer must see the mode of the whole second the step
 belongs to. The fictional data directory of synthetic.py makes CO2 in mg/s equal the mode id (x10 in condition 1,
 which is every hour but hour 0). Skipped when the binaries are not built.
@@ -43,11 +43,13 @@ sys.path.insert(0, HERE)
 from emissions.moves.opmode import Physics, assign_modes, running_mode  # noqa: E402
 import synthetic  # noqa: E402
 from emissions.moves import fleet  # noqa: E402
+import sumolib  # noqa: E402
 
-BIN = os.path.join(HERE, '..', '..', '..', '..', 'bin')
-SUMO = os.path.join(BIN, 'sumo')
-DRIVING_CYCLE = os.path.join(BIN, 'emissionsDrivingCycle')
-DUAROUTER = os.path.join(BIN, 'duarouter')
+# the binaries of this tree unless <NAME>_BINARY says otherwise (checkBinary also adds .exe on Windows)
+BIN = os.path.join(REPO, 'bin')
+SUMO = sumolib.checkBinary('sumo', BIN)
+DRIVING_CYCLE = sumolib.checkBinary('emissionsDrivingCycle', BIN)
+DUAROUTER = sumolib.checkBinary('duarouter', BIN)
 SIM = os.path.join(HERE, 'sim')
 MPH = 0.44704
 PHYS = Physics(*synthetic.PHYSICS)
@@ -744,6 +746,14 @@ class TestStateful(unittest.TestCase):
             own = got[5 * k:5 * k + 5]
             self.assertNotIn(0, own[:2], "stretch %d: braking carried over from the one before" % k)
             self.assertEqual(own[2], 0, "stretch %d: its own third braking second" % k)
+        # a model without a per-vehicle state keeps emissionsDrivingCycle's behavior from before MOVES: no warning
+        # and no reset (only the very first row is consumed by --compute-a), so its outputs do not change
+        r = run_to_end([DRIVING_CYCLE, "-e", "HBEFA4/PC_petrol_Euro-4", "-n", traj,
+                        "-o", os.path.join(self.tmp, "back_hbefa.out"), "--compute-a", "-q"])
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertNotIn("goes from", r.stdout)
+        got = [ln for ln in r.stdout.splitlines() if re.match(r"^[0-9.e+-]+(;[0-9.e+-]+)+$", ln)]
+        self.assertEqual(len(got), len(rows) - 1, r.stdout)
 
     def test_hourly_conditions_micro_run_gives_no_stateless_warning(self):
         # The hour-0 warning is for consumers without a vehicle state (routing, emissionsMap, meso), which fall back

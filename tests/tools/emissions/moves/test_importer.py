@@ -566,7 +566,7 @@ class TestImport(ImporterCase):
     def test_fleet_file_supplies_class_names(self):
         fleet = os.path.join(self.tmp.name, "fleet.csv")
         with open(fleet, "w") as f:
-            f.write("# weights are Task 6's business\n%s,0.75\n%s,0.25\n" % (CLS, CLS))
+            f.write("# the importer ignores the weights\n%s,0.75\n%s,0.25\n" % (CLS, CLS))
         a = self.args()
         i = a.index("--classes")
         code, _, err = run_cli(*(a[:i] + ["--fleet", fleet] + a[i + 2:]))

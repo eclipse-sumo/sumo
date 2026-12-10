@@ -32,8 +32,8 @@ from emissions.moves.scenario import ClassKey  # noqa: E402
 from test_running import write_dump  # noqa: E402
 
 YEAR = 2024
-SPEC_VCLASS = {11: "motorcycle", 21: "passenger", 31: "passenger", 32: "delivery", 41: "bus", 42: "bus",
-               43: "coach", 51: "truck", 52: "truck", 53: "truck", 54: "truck", 61: "trailer", 62: "trailer"}
+EXPECTED_VCLASS = {11: "motorcycle", 21: "passenger", 31: "passenger", 32: "delivery", 41: "bus", 42: "bus",
+                   43: "coach", 51: "truck", 52: "truck", 53: "truck", 54: "truck", 61: "trailer", 62: "trailer"}
 
 
 def fleet_world(fuel_cell=True):
@@ -214,7 +214,7 @@ class TestVTypes(FleetTestBase):
         return ET.parse(out).getroot()
 
     def test_vclass_map_and_template_copy(self):
-        self.assertEqual(fleet.VCLASS, SPEC_VCLASS)   # spec section 9, all 13 source types
+        self.assertEqual(fleet.VCLASS, EXPECTED_VCLASS)   # all 13 source types
         root = self.vtypes(["--templates", self.templates()])
         dist = root.find("vTypeDistribution")
         self.assertEqual(dist.get("id"), "moves_fleet")
@@ -527,7 +527,7 @@ class TestKeepVariants(FleetTestBase):
             v = out_types[t]
             klass = ClassKey.parse(plain[vid][len("moves_"):])
             self.assertEqual(v.get("emissionClass"), "MOVES/" + klass.name())
-            self.assertEqual(v.get("vClass"), SPEC_VCLASS[klass.sourceType])
+            self.assertEqual(v.get("vClass"), EXPECTED_VCLASS[klass.sourceType])
             # the template of the MOVES class supplies its size, the variant only what is different
             self.assertEqual(v.get("length"), "4.5" if v.get("vClass") == "passenger" else "7.1", vid)
             self.assertIsNone(v.get("probability"))

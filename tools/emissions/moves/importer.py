@@ -19,7 +19,7 @@
 Import tool: reads EPA's MOVES default-database dump and writes the data directory the SUMO MOVES
 emission model loads (see datadir.py for the files).
 
-    importer.py --dump movesdb20260729.zip --county 41005 --year 2024 --month 5 --day-type weekday \\
+    importer.py --dump movesdb20260729.zip --county 26161 --year 2024 --month 5 --day-type weekday \\
         --conditions weather.csv --classes classes.txt --out datadir/
 
 weather.csv has the columns hour,tempF,rh[,pressure_inhg] with every hour 0-23 once. classes.txt lists
@@ -28,8 +28,9 @@ takes lines 'class,weight' instead and uses the class names only.
 
     importer.py --download-tag MOVES6.0.0 --download-dir dl/ --accept-epa-license ...
 
-downloads EPA's default-database zip for that release tag into dl/ first and imports it. The dump is
-EPA's, under EPA's own license: pass --accept-epa-license once you have read License.txt in the EPA repo.
+downloads EPA's default-database zip for that release tag into dl/ first and imports it. The download
+comes from the EPA MOVES repository: pass --accept-epa-license once you have read the EPA's terms for it
+(the repository's License.txt and https://www.epa.gov/moves).
 """
 import argparse
 import csv
@@ -178,7 +179,7 @@ def parse_args(argv):
     p.add_argument("--download-tag", choices=sorted(TAGS), help="download EPA's dump for this release tag instead")
     p.add_argument("--download-dir", help="where --download-tag writes the zip")
     p.add_argument("--accept-epa-license", action="store_true",
-                   help="confirm that you have read the license of the EPA MOVES repository")
+                   help="confirm that you have read the EPA's terms for the download (the repository's License.txt)")
     p.add_argument("--county", type=int)
     p.add_argument("--year", type=int)
     p.add_argument("--month", type=int, choices=range(1, 13), metavar="1-12")
@@ -198,8 +199,8 @@ def main(argv=None):
         if not a.download_dir:
             p.error("--download-tag needs --download-dir")
         if not a.accept_epa_license:
-            print("The MOVES default database is EPA's and is distributed under the license of the EPA MOVES "
-                  "repository.\nRead %s/blob/%s/License.txt and pass --accept-epa-license to download it."
+            print("The MOVES default database is downloaded from the EPA MOVES repository.\nRead the EPA's terms "
+                  "(%s/blob/%s/License.txt, https://www.epa.gov/moves) and pass --accept-epa-license to download it."
                   % (REPO, a.download_tag), file=sys.stderr)
             return 2
     for name in ("county", "year", "month", "day_type", "conditions", "out"):

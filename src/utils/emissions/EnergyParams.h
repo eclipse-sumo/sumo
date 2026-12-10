@@ -177,7 +177,12 @@ public:
     /** @brief Returns the state of the emission model, nullptr if the model never set one (stateless use)
      * The state belongs to exactly this object: it is neither shared with the secondary parameters nor copied.
      */
-    ModelState* getModelState() const {
+    const ModelState* getModelState() const {
+        return myModelState.get();
+    }
+
+    /// @brief Returns the state of the emission model for changing it, nullptr if the model never set one
+    ModelState* getModelState() {
         return myModelState.get();
     }
 

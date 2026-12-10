@@ -76,7 +76,7 @@ from emissions.moves import movesdb  # noqa: E402
 from emissions.moves.importer import DAY_TYPES  # noqa: E402
 from emissions.moves.scenario import ClassKey  # noqa: E402
 
-# SUMO vehicle class of each MOVES source type (design spec section 9)
+# SUMO vehicle class of each MOVES source type, the closest vClass for lane permissions and routing
 VCLASS = {11: "motorcycle", 21: "passenger", 31: "passenger", 32: "delivery", 41: "bus", 42: "bus", 43: "coach",
           51: "truck", 52: "truck", 53: "truck", 54: "truck", 61: "trailer", 62: "trailer"}
 MAX_AGE = 40                 # MOVES ages 0-40; age 40 stands for 40 and older

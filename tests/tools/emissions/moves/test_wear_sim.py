@@ -16,7 +16,7 @@
 # @date    2026-12-04
 
 """
-MOVES brake and tire wear in bin/sumo (phase 3 spec 4.1 and 9): --moves-pm chooses what PMx is (exhaust, the
+MOVES brake and tire wear in bin/sumo: --moves-pm chooses what PMx is (exhaust, the
 default; brake; tire; total = exhaust + brake + tire) and --moves-pm-size its size (2.5, the default, or 10 through
 the pm10.csv ratios). Brake wear follows the running opMode of the second, with 501 (standing still) kept apart from
 idle; tire wear the speed band of the second (400 standing still). Wear follows the vehicle's motion, not its engine:
@@ -63,7 +63,7 @@ class TestWearSim(unittest.TestCase):
         cls.tmp = tempfile.mkdtemp(prefix="moves_wear_")
         cls.data = os.path.join(cls.tmp, "data")
         synthetic.write(cls.data)
-        # a phase 2 directory: start tables, no wear tables
+        # a directory with start tables but no wear tables
         cls.old = os.path.join(cls.tmp, "old")
         synthetic.write(cls.old, wear=False)
 
@@ -124,7 +124,7 @@ class TestWearSim(unittest.TestCase):
     # ---- modes ---------------------------------------------------------------------------------------------
 
     def test_stopped_vs_creeping_brake_and_tire_modes(self):
-        # Review Focus 1: standing still is brake 501 and tire 400, not idle (brake 1) or the lowest speed band
+        # standing still is brake 501 and tire 400, not idle (brake 1) or the lowest speed band
         # (tire 401). 'v' stands 10 s at a lane stop (engine on) and then creeps at 0.4 m/s (0.89 mph: running
         # opMode 1, tire band 401 under 2.5 mph).
         body = (vtype(max_speed=0.4) + '  <route id="r" edges="e"/>\n'
@@ -175,8 +175,9 @@ class TestWearSim(unittest.TestCase):
             self.assertEqual(runs[p].trip["v"]["CO2"], runs["exhaust"].trip["v"]["CO2"])
 
     def test_pm_size_10_uses_the_ratios(self):
-        # Ruling R2: PM10 is PM2.5 times the pm10.csv ratio of its process: running exhaust 1.5, start exhaust 1.25,
-        # brake 2, tire 4. The start is a run with moves.start minus one without (5 x 108 g of PM2.5 per start).
+        # PM10 is PM2.5 times the pm10.csv ratio of its process (MOVES derives PM10 that way): running exhaust 1.5,
+        # start exhaust 1.25, brake 2, tire 4. The start is a run with moves.start minus one without (5 x 108 g of
+        # PM2.5 per start).
         def run(name, pm, size, vparams=""):
             return self.sumo("size_%s_%s_%s" % (name, pm, size), self.drive_body(vparams), 60, pm=pm,
                              size=size).trip["v"]
@@ -197,7 +198,7 @@ class TestWearSim(unittest.TestCase):
     # ---- data directories and options ----------------------------------------------------------------------
 
     def test_old_datadir_default_unchanged_and_wear_options_error(self):
-        # Review Focus 2: a phase 2 data directory (no wear.csv, pm10.csv) runs as before with the default options;
+        # a data directory without wear tables (no wear.csv, pm10.csv) runs as before with the default options;
         # an option that needs the wear tables stops the run at load naming the missing file, the directory and the
         # importer; a value that is not one of the option's stops it naming the option
         body = self.drive_body()
@@ -229,11 +230,10 @@ class TestWearSim(unittest.TestCase):
             self.assertIn(value, run.stdout)
 
     def test_default_option_byte_identical_with_wear_tables(self):
-        # with the wear tables present and --moves-pm exhaust, the emission-output is the phase 2 pin
-        # (data/no_start.emission.xml, from the root element on; regenerated with the binary of 48ad43e78, the
-        # sampling-instant fix), and the edge mean-data and tripinfo of a run equal
-        # those of a phase 2 directory byte for byte, except for the PM component fields that the tripinfo has with
-        # the wear tables (spec 9, test_wear_fields.py)
+        # with the wear tables present and --moves-pm exhaust, the emission-output is the pin of a run without starts
+        # (data/no_start.emission.xml, from the root element on; written with whole seconds sampled at their state),
+        # and the edge mean-data and tripinfo of a run equal those of a directory without wear tables byte for byte,
+        # except for the PM component fields that the tripinfo has with the wear tables (test_wear_fields.py)
         rou = os.path.join(self.tmp, "pin.rou.xml")
         with open(rou, "w") as f:
             f.write('<routes>\n%s</routes>\n' % pin_body())
@@ -263,7 +263,7 @@ class TestWearSim(unittest.TestCase):
     # ---- motion, not engine --------------------------------------------------------------------------------
 
     def test_parked_has_no_wear_engine_off_lane_stop_has_stopped_wear(self):
-        # Review Focus 4: brake and tire follow the vehicle's motion. Standing on the lane is brake 501 + tire 400
+        # brake and tire follow the vehicle's motion. Standing on the lane is brake 501 + tire 400
         # (1501 + 2400 mg/s) whether the engine runs (20 s stop: plus idle exhaust 5 mg/s) or not (400 s stop, over
         # shutOffStopDuration: exhaust 0). A vehicle parked off the lane has no wear: blocked from leaving its
         # parking it idles (exhaust 5 mg/s), with no brake or tire wear.

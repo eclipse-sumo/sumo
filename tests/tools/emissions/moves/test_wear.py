@@ -215,7 +215,7 @@ class TestWearRates(WearCase):
         self.assertAlmostEqual(self.rates(tempF=55.0, im=False)["brake"][21], brake_rate(21) * temperature, places=12)
 
     def test_warm_reads_wear_tables_once(self):
-        # Every class reads the same rate and ratio tables: a scan per class made phase 2's fleet import take hours.
+        # Every class reads the same rate and ratio tables: a scan per class made a fleet import take hours.
         # After warm, no class (a flex-fuel one burns two fuels' bins) may rescan, the results must be those of a cold
         # chain, and a class warm cannot place (no model-year group for 2019) must not stop the others: wear_rates
         # raises for it later, naming it.

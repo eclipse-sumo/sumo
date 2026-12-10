@@ -16,19 +16,18 @@
 # @date    2026-12-04
 
 """
-The per-vehicle PM components of MOVES (phase 3 spec 4.2 and 9): with a data directory that has the wear tables, the
+The per-vehicle PM components of MOVES: with a data directory that has the wear tables, the
 emissions device of a MOVES vehicle sums the exhaust (running + start), brake and tire PM of every step and writes them
 as PMx_exhaust_abs, PMx_brake_abs, PMx_tire_abs in its tripinfo <emissions> element; TraCI reads the running totals as
 device.emissions.PMx_exhaust / PMx_brake / PMx_tire. They are the components whatever --moves-pm says, so the PM a
 study attributes to brakes and tires is there without a second run, and with --moves-pm total they add up to PMx.
-Without the wear tables (a phase 1/2 directory) and for any other model the output is the one before phase 3. The
+Without the wear tables (a directory without wear.csv) and for any other model the tripinfo has no component fields. The
 fictional data directory is the one of synthetic.py (see test_wear_sim.py). Skipped when the binaries are not built.
 """
 import contextlib
 import os
 import re
 import shutil
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -71,7 +70,7 @@ class TestWearFields(unittest.TestCase):
         cls.tmp = tempfile.mkdtemp(prefix="moves_fields_")
         cls.data = os.path.join(cls.tmp, "data")
         synthetic.write(cls.data)
-        # a phase 2 directory: start tables, no wear tables
+        # a directory with start tables but no wear tables
         cls.old = os.path.join(cls.tmp, "old")
         synthetic.write(cls.old, wear=False)
 
@@ -127,7 +126,8 @@ class TestWearFields(unittest.TestCase):
                            "the start's exhaust PM")
 
     def test_components_independent_of_moves_pm(self):
-        # spec 9: the fields are always the components; --moves-pm only chooses what PMx is
+        # the fields are always the components (so a study gets them without a second run); --moves-pm only
+        # chooses what PMx is
         runs = {pm: self.sumo("indep_" + pm, drive_body(), pm=pm)[0]["v"]
                 for pm in ("exhaust", "brake", "tire", "total")}
         default = self.sumo("indep_default", drive_body())[0]["v"]
@@ -139,7 +139,7 @@ class TestWearFields(unittest.TestCase):
         self.assert_sum_is_pmx(runs["total"], "total")
 
     def test_ev_has_wear_but_no_exhaust(self):
-        # Review Focus 3: an EV has no exhaust PM (its running and start PM are 0, as in MOVES) but brake and tire
+        # an EV has no exhaust PM (its running and start PM are 0, as in MOVES) but brake and tire
         # wear like any vehicle: the fields are there, exhaust 0, and PMx with total is brake + tire
         ev = os.path.join(self.tmp, "ev")
         synthetic.write(ev)
@@ -163,7 +163,7 @@ class TestWearFields(unittest.TestCase):
         self.assertGreater(float(em["electricity_abs"]), 0.0, "the EV drives on electricity")
 
     def test_non_moves_vehicle_unaffected(self):
-        # Review Focus 5: an HBEFA4 vehicle next to a MOVES one, with --moves-pm total: no error, no component
+        # an HBEFA4 vehicle next to a MOVES one, with --moves-pm total: no error, no component
         # fields, the same emissions as in a run without the MOVES options; the MOVES vehicle has its fields
         trip, _ = self.sumo("hbefa_total", hbefa_body(), pm="total")
         plain, _ = self.sumo("hbefa_plain", hbefa_body())
@@ -174,9 +174,9 @@ class TestWearFields(unittest.TestCase):
         self.assertGreater(float(trip["h"]["CO2_abs"]), 0.0)
 
     def test_no_fields_without_wear_tables(self):
-        # a phase 2 data directory (no wear tables) gives the phase 2 tripinfo byte for byte
-        # (data/no_wear.tripinfo.xml, from the root element on; regenerated with the binary of 48ad43e78, the
-        # sampling-instant fix, and checked against opmode.py for vehicle g) and the phase 2 emission-output;
+        # a data directory without wear tables gives the tripinfo without component fields byte for byte
+        # (data/no_wear.tripinfo.xml, from the root element on; written with whole seconds sampled at their state,
+        # and checked against opmode.py for vehicle g) and the emission-output of a run without starts;
         # a directory with the wear tables adds only the three fields
         def run(name, data):
             rou = os.path.join(self.tmp, name + ".rou.xml")
@@ -198,14 +198,12 @@ class TestWearFields(unittest.TestCase):
 
     def test_tripinfo_validates_against_xsd(self):
         # the new attributes are in the schema: a tripinfo with MOVES (fields) and HBEFA4 (none) vehicles validates
-        # against data/xsd/tripinfo_file.xsd with xmllint
-        xmllint = shutil.which("xmllint")
-        if xmllint is None:
-            self.skipTest("xmllint is not installed")
+        # against data/xsd/tripinfo_file.xsd with lxml, as tools/build_config/schemaCheck.py validates SUMO's outputs
+        # (lxml is in tools/requirements.txt)
+        from lxml import etree
         _, path = self.sumo("xsd", hbefa_body(), pm="total", extra=["--xml-validation.net", "never"])
-        r = subprocess.run([xmllint, "--noout", "--nonet", "--schema", XSD, path], stdout=subprocess.PIPE,
-                           stderr=subprocess.STDOUT, universal_newlines=True)
-        self.assertEqual(r.returncode, 0, r.stdout)
+        schema = etree.XMLSchema(etree.parse(XSD))
+        self.assertTrue(schema.validate(etree.parse(path)), str(schema.error_log))
         with open(path) as f:
             self.assertIn("PMx_tire_abs=", f.read())
 

@@ -57,7 +57,7 @@
  *
  * Without a state (EnergyParams without a ModelState, none at all, or the shared vType-level ones: emissionsMap,
  * the routers, edge-data defaults, mesoscopic vehicles, which are not hooked) compute() falls back to the stateless
- * mode (design spec 5.4 step 5): no history, dv = acceleration over one second, the condition of hour 0. This
+ * mode: no history, dv = acceleration over one second, the condition of hour 0. This
  * includes the mesoscopic simulation (MSMEVehicleControl and the meso edge emissions never call updateState), so
  * meso runs and routing weights always use the hour-0 condition; a data directory whose hours map to different
  * conditions is reported once (warning) when the stateless mode is used.
@@ -66,7 +66,7 @@
  * the energy content and density of each fuel actually burned (a flex-fuel class burns mostly gasoline), so the
  * model needs no per-class fuel table.
  *
- * Start exhaust (design spec phase 2, 5.1-5.3): a vehicle books one start when it departs with the parameter
+ * Start exhaust: a vehicle books one start when it departs with the parameter
  * moves.start true (initState) and whenever it drives off after SUMO switched its engine off for a stop
  * (EnergyParams::isOff; updateState sees the engine on again). The opMode of the start follows the soak time: the
  * measured engine-off time of a restart, the parameter moves.soak (minutes) of a departure, or without it the
@@ -78,7 +78,7 @@
  * starts.csv and soak.csv are optional: a data directory without them runs as before until a start is booked, which
  * is then an error naming the missing file.
  *
- * Brake and tire wear (design spec phase 3, 4 and 9): with the optional wear.csv the brake PM2.5 of each step is the
+ * Brake and tire wear: with the optional wear.csv the brake PM2.5 of each step is the
  * rate of the second's running mode taken raw (501 standing still has its own rate, not idle's) and the tire PM2.5 the
  * rate of the second's tire speed band (MOVESOpMode::tireMode, 400 standing still), both sampled with the running
  * mode. Wear follows the vehicle's motion, not its engine: an engine that is off (EnergyParams::isEngineOff) zeroes
@@ -90,16 +90,16 @@
  * PMx is chosen by the option moves-pm: exhaust (running + start, the default), brake, tire or total (their sum); the
  * option moves-pm-size gives PM2.5 (2.5, the default) or PM10 (10): each process's PM2.5 times its ratio of pm10.csv
  * (running exhaust, start exhaust, brake, tire). getPMComponents gives the three components in that size. The wear
- * tables are optional (a data directory written before phase 3 has none): such a directory runs as before with the
+ * tables are optional (a data directory may lack wear.csv and pm10.csv): such a directory runs as before with the
  * default options, and the options that need them (brake, tire, total; size 10 needs pm10.csv) are an error naming
  * the missing file at the first class lookup.
  *
- * The tire band is chosen per second from the instantaneous speed, a deliberate choice (design spec phase 3, R1).
- * Constant-speed links agree with MOVES. A MOVES drive-schedule link instead applies one band from the link's mean
- * speed to every second, so it also books tire wear for time stood in a queue; on the phase 1 traces SUMO is 3-9 %
- * below. A speed 0 < v < 0.1 mph is band 401 here. The planned SUMO-to-MOVES exporter gives exact MOVES numbers.
+ * The tire band is chosen per second from the instantaneous speed: it follows the vehicle's motion, as brake wear
+ * does, and needs no knowledge of a link. Constant-speed links agree with MOVES. A MOVES drive-schedule link instead
+ * applies one band from the link's mean speed to every second, so it also books tire wear for time stood in a queue;
+ * on stop-and-go traces SUMO is 3-9 % below. A speed 0 < v < 0.1 mph is band 401 here.
  *
- * Extended idle and hotelling (design spec phase 4, 4 and 7): with the optional hotelling tables (hotelling.csv,
+ * Extended idle and hotelling: with the optional hotelling tables (hotelling.csv,
  * hotelling_mix.csv) a class of source type 62 that has a hotelling mix (MOVES has one for diesel, CNG and electric
  * combination trucks) hotels at a stop whose planned duration, as SUMO latches it at the stop's begin
  * (EnergyParams::getStopDuration, the value isOff() compares), is at least the option moves-hotelling-threshold
@@ -110,16 +110,16 @@
  * emits nothing), instead of the engine-off zero; the energy of shore power (203) is electricity at the plug for any
  * fuel (an electric class's other modes are electricity too, as its running ones). Hotelling PM is exhaust (PMx
  * component exhaust); its PM10 uses the ratio of each opMode (pm10.csv hotelling_200/201/203). Brake and tire wear and
- * the start booked after the stop are those of phases 2 and 3. A class without a mix (gasoline) keeps the engine-off
+ * the start booked after the stop are those described above. A class without a mix (gasoline) keeps the engine-off
  * zero. A data directory without the hotelling tables runs as before until a type-62 vehicle begins such a stop,
  * which is then an error naming the vehicle and the missing file (any fuel: which fuels have a mix is in the
  * tables). Hotelling needs SUMO's engine-off rule (isOff), so the effective threshold is never below the vehicle's
  * shutOffStopDuration: a longer stop with the engine running idles.
- * A vehicle parked off the road is asked by no consumer while it is parked (SUMO gives 0 off the road, ruling R4):
- * the first updateState in the first step after the vehicle is back on the road (stop-output's ended), or in the
- * first step blocked from leaving, books the hotelling of the whole parked period [offSince, that step) as one mass,
- * each hour with its condition, and spreads it over the first whole second at or after that step like a start. The
- * steps from there on are asked as usual.
+ * A vehicle parked off the road is asked by no consumer while it is parked (SUMO gives 0 off the road), so its
+ * hotelling cannot be booked per step: the first updateState in the first step after the vehicle is back on the road
+ * (stop-output's ended), or in the first step blocked from leaving, books the hotelling of the whole parked period
+ * [offSince, that step) as one mass, each hour with its condition, and spreads it over the first whole second at or
+ * after that step like a start. The steps from there on are asked as usual.
  *
  * Known edge effects:
  * - A truck still parked off the road when the simulation ends gets no hotelling for that parking (its mass is booked
@@ -144,7 +144,8 @@ public:
     /** @brief Returns the class with the given name, registering it from the data directory on first use
      * @param[in] eClass the class name, e.g. 21_20_1_1_2018
      * @param[in] vc ignored
-     * @exception InvalidArgument if the data directory is missing, unreadable or has no such class
+     * @exception ProcessError if the data directory is missing or unreadable, an option is invalid, or the class is
+     * missing or incomplete; the reason is written as an error first, the exception carries no text
      */
     SUMOEmissionClass getClassByName(const std::string& eClass, const SUMOVehicleClass vc);
 

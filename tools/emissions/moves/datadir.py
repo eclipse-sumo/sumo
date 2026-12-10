@@ -52,13 +52,13 @@ the A/C inputs of its ac_hour, as running.csv does. soak.csv is MOVES's default 
 starts in each opMode by hour of day 0-23, MOVES hourID - 1) for the data directory's day type, for the source
 types of the imported classes. Like MOVES it does not depend on the vehicle's age. The fractions of each
 (sourceType, hour) sum to 1. metadata.csv's start_tables is 1 when both files are present; a directory without
-them is a phase 1 directory with running rates only.
+them has running rates only.
 
 wear.csv holds brake and tire wear PM2.5 in g/h per opMode (process brake or tire): a brake row for every running opMode
 and 501 (standing still), 0 where MOVES has no brake rate, and a tire row for every speed band 400-416, for each class
 and condition. pm10.csv holds the PM10/PM2.5 ratio of each class for running exhaust, start exhaust (both apply to
 pm25_gh / pm25_g of running.csv and starts.csv), brake and tire wear. metadata.csv's wear_tables is 1 when both files
-are present; a directory without them is a phase 1 or 2 directory.
+are present; a directory without them has no brake and tire wear.
 
 hotelling.csv holds, for each class that hotels (source type 62 with a MOVES hotelling mix for its fuel and model year;
 see hotelling.py) and each condition, the rates per hour spent in hotelling opMode 200 (extended idle), 201 (auxiliary
@@ -66,8 +66,8 @@ power unit) and 203 (shore power), in running.csv's units. Shore power's energy 
 and fuel_mlh are 0. hotelling_mix.csv holds each such class's fractions of a hotelling hour in opModes 200, 201, 203 and
 204 (engine off); a class without rows there does not hotel. pm10.csv's hotelling_200/201/203 are the PM10/PM2.5 ratios
 of processes 90 and 91 for the classes that hotel and empty for all others. metadata.csv's hotelling_tables is 1 when
-hotelling.csv and hotelling_mix.csv are present (header only when no class hotels); a directory without them is a phase
-1-3 directory.
+hotelling.csv and hotelling_mix.csv are present (header only when no class hotels); a directory without them has no
+hotelling.
 """
 import csv
 import datetime

@@ -35,7 +35,7 @@ tests. Every number is invented so that a test can read the operating mode strai
   opMode and 501, so brake PM in mg/s is 1000 + the mode id (501 standing still reads 1501, not idle's 1001); tire
   pm25_gh = 3.6 * (2000 + opMode) for 400-416 (mg/s 2000 + the mode id); condition 1 again x10.
 * pm10.csv (PM10/PM2.5 ratios): exhaust_running 1.5, exhaust_start 1.25, brake 2, tire 4 for every class.
-* Hotelling (hotelling.csv, hotelling_mix.csv, phase 4): source type 62 classes of fuel 2 (diesel) and 9 (electric)
+* Hotelling (hotelling.csv, hotelling_mix.csv): source type 62 classes of fuel 2 (diesel) and 9 (electric)
   hotel, every other class (gasoline 62 included) has no mix, as in MOVES. Per hour of hotelling opMode m (200, 201,
   203): co2_gh = 3.6 * (3000 + m), so CO2 in mg/s is 3200, 3201, 3203; the other pollutants the running multiples
   (CO 2x, HC 3x, NOx 4x, PMx 5x), energy_kJh = 3600 * (3000 + m) for 200 and 201 and HOTELLING_SHORE_KJH (36000) for
@@ -110,11 +110,11 @@ def write(path, classes=(GASOLINE, ELECTRIC, CNG, FLEX, DIESEL_62, GASOLINE_62, 
     directories can be told apart by their results. A class's fuel is the field of its name: 9 is electric, 3 CNG
     (no volume), 5 flex-fuel, any other gasoline-like (invented numbers, diesel included). physics replaces the
     road-load coefficients (A, B, C, mass, fixedMassFactor) of every class. Without starts the directory has no
-    start tables (starts.csv, soak.csv), as one written before phase 2; start_scale multiplies every start value (0
-    gives a directory whose starts add nothing, the control of a run whose starts cannot be switched off). Without
-    wear the directory has no wear tables (wear.csv, pm10.csv), as one written before phase 3. Without hotelling (or
-    without wear) it has no hotelling tables (hotelling.csv, hotelling_mix.csv, pm10.csv's hotelling columns), as one
-    written before phase 4."""
+    start tables (starts.csv, soak.csv), which the model treats as optional; start_scale multiplies every start value
+    (0 gives a directory whose starts add nothing, the control of a run whose starts cannot be switched off). Without
+    wear the directory has no wear tables (wear.csv, pm10.csv), which are optional too. Without hotelling (or without
+    wear) it has no hotelling tables (hotelling.csv, hotelling_mix.csv, pm10.csv's hotelling columns), the last
+    optional set."""
     hotelling = hotelling and wear
     os.makedirs(path, exist_ok=True)
 

@@ -16,14 +16,14 @@
 # @date    2026-12-05
 
 """
-MOVES extended idle and hotelling in bin/sumo (phase 4 spec 4 and 7): a long-haul combination truck (source type 62)
+MOVES extended idle and hotelling in bin/sumo: a long-haul combination truck (source type 62)
 whose fuel has a hotelling mix does not switch everything off at a stop planned for at least
 --moves-hotelling-threshold seconds (default 3600; the planned duration SUMO latches at the stop's begin, as
 EnergyParams::isOff uses): every exhaust quantity is the mix of the hotelling opModes 200 (extended idle), 201 (APU)
 and 203 (shore power) of the hour's condition, shore-power energy goes to electricity, and brake and tire wear stay
-those of phase 3. Without this a parked truck emits nothing all night, which is the largest exhaust source MOVES has
-for these trucks after driving. Every other vehicle and every shorter stop keeps phase 2's engine-off zero, and the
-output of a run without such a stop is byte for byte that of phase 3.
+those of a standing vehicle. Without this a parked truck emits nothing all night, which is the largest exhaust source
+MOVES has for these trucks after driving. Every other vehicle and every shorter stop keeps the engine-off zero, and
+the output of a run without such a stop is byte for byte that of a data directory without hotelling tables.
 The fictional data directory of synthetic.py makes the diesel truck's hotelling CO2 3201 mg/s (CO 2x, HC 3x, NOx 4x,
 PMx 5x; x10 in every hour but hour 0), its shore-power electricity 0.25 * 36000 kJ/h = 0.694 Wh/s and the electric
 truck's 0.8 * 36000 kJ/h = 2.222 Wh/s. Skipped when the binaries are not built.
@@ -98,7 +98,7 @@ class TestHotellingSim(unittest.TestCase):
         # hour 0 condition 0, hours 1-23 condition 1 (x10)
         cls.hourly = os.path.join(cls.tmp, "hourly")
         synthetic.write(cls.hourly)
-        # a phase 3 directory: wear tables, no hotelling tables
+        # a directory with wear tables but no hotelling tables
         cls.old = os.path.join(cls.tmp, "old")
         synthetic.write(cls.old, uniform=True, hotelling=False)
 
@@ -171,7 +171,7 @@ class TestHotellingSim(unittest.TestCase):
         self.assert_rows(self.inside(run, "g"), {p: 0.0 for p in POLLUTANTS}, "gasoline 62")
 
     def test_non_62_class_unaffected(self):
-        # only source type 62 hotels: a passenger car and an electric passenger car keep phase 2's engine-off zero
+        # only source type 62 hotels: a passenger car and an electric passenger car keep the engine-off zero
         body = (vtypes(synthetic.GASOLINE, synthetic.ELECTRIC) + truck("g", synthetic.GASOLINE, 'duration="5000"', 100)
                 + truck("e", synthetic.ELECTRIC, 'duration="5000"', 1100))
         run = self.sumo("non62", body, 5100)
@@ -195,7 +195,7 @@ class TestHotellingSim(unittest.TestCase):
         # the decision is taken once, from the planned duration latched at the stop's begin: a TraCI change of the
         # duration during the stop neither starts nor ends hotelling ('a' 3600 s cut to 1000 s keeps hotelling to
         # its end, 'b' 1000 s extended to 5000 s stays engine off). A stop without a planned duration (triggered:
-        # SUMO latches none, so its engine is never switched off) never hotels; it idles as in phase 2.
+        # SUMO latches none, so its engine is never switched off) never hotels; it idles.
         import traci
         body = (vtypes(DIESEL) + truck("a", DIESEL, 'duration="3600"', 100) + truck("b", DIESEL, 'duration="1000"', 600)
                 + truck("t", DIESEL, 'triggered="person" parking="false"', 1600))
@@ -223,7 +223,7 @@ class TestHotellingSim(unittest.TestCase):
         self.assertEqual({e["CO2"] for t, e in trig}, {1.0}, "a triggered stop idles (running opMode 1)")
 
     def test_ev_62_shore_power_to_elec(self):
-        # Ruling R1: an electric truck hotels on shore power only (203 0.8, 204 0.2): 0.8 * 36000 kJ/h at the plug,
+        # an electric truck hotels on shore power only (203 0.8, 204 0.2): 0.8 * 36000 kJ/h at the plug,
         # 2.222 Wh/s of electricity and no CO2 or fuel; 204 (everything off) adds nothing
         body = vtypes(synthetic.ELECTRIC_62) + truck("e", synthetic.ELECTRIC_62, 'duration="5000"', 100)
         run = self.sumo("ev62", body, 5100)
@@ -262,16 +262,16 @@ class TestHotellingSim(unittest.TestCase):
         self.assertGreater(len(blocked), 50, "'p' never waited to leave its parking")
         self.assertEqual({co2 for t, co2 in blocked}, {3201.0}, "blocked egress")
         started, ended = run.stops["p"]
-        # the first call after the parking (its first blocked step) carries the parked period's mass (ruling R4),
-        # the other rows of the blocked steps are the hotelling rate
+        # the first call after the parking (its first blocked step) carries the parked period's mass (no consumer
+        # asks while it is off the road), the other rows of the blocked steps are the hotelling rate
         reentry = [(t, e) for t, e in run.rows["p"] if started < t < ended]
         lump = [t for t, e in reentry if e["CO2"] > 1e6]
         self.assertEqual(len(lump), 1, "the parked period is not booked in one second")
         self.assertGreater(len(reentry), 50, "no rows of the blocked steps inside the parking")
         self.assert_rows([(t, e) for t, e in reentry if t not in lump], self.hotel(), "blocked")
-        # Ruling R4: the parked period nobody asked about is booked at the first call after it (here the first
+        # the parked period nobody asked about is booked at the first call after it (here the first
         # blocked step), so the device has hotelling for the whole time the truck held its parking, blocked steps
-        # included: phase 2's off period, from the step after the one the stop is reached in (SUMO latches the stop
+        # included: the engine-off period, from the step after the one the stop is reached in (SUMO latches the stop
         # at that step's end) to the re-entry step, whose insertion after a blocked egress already releases it
         # (its row is the running idle, CO2 1). The control is the same run with hotelling switched off by the
         # threshold.
@@ -281,7 +281,7 @@ class TestHotellingSim(unittest.TestCase):
         want = 3201.0 * (ended - started - TS)
         self.assertTrue(close(extra, want), "%r vs %r" % (extra, want))
 
-    # ---- off-road parking (ruling R4) ----------------------------------------------------------------------
+    # ---- off-road parking ----------------------------------------------------------------------------------
 
     def parking_area(self, name, end, data, step, threshold="3600"):
         """'v' (diesel 62) parks 7200 s in a parkingArea off the road and then drives off to the end of the edge"""
@@ -313,7 +313,7 @@ class TestHotellingSim(unittest.TestCase):
 
     def test_parking_hotelling_across_hour_boundary(self):
         # the parked period is booked hour by hour with each hour's condition: hour 0 (condition 0) up to 3600 s,
-        # condition 1 (x10) after it. The device's hotelling is phase 2's off period, the stop's steps shifted by
+        # condition 1 (x10) after it. The device's hotelling is the engine-off period, the stop's steps shifted by
         # one ([started + step, ended + step): SUMO latches the stop after the step it is reached). The
         # emission-output row of the re-entry step (inserted from the parking, no updateState before it) still has
         # the condition of the hour the truck parked in, one step at condition 0 instead of 1 (class comment).
@@ -335,7 +335,7 @@ class TestHotellingSim(unittest.TestCase):
                 self.assertTrue(close(rows, 7200 * 3201.0, 1e-9), "%r" % rows)
                 lump = [t for t, e in run.rows["v"] if e["CO2"] > 1e6]
                 self.assertEqual(len(lump) > 1, spread, lump)
-        # at 2 s across the hour boundary the off period is phase 2's, the stop's steps shifted by one step
+        # at 2 s across the hour boundary the off period is the engine-off one, the stop's steps shifted by one step
         # ([started + 2, ended + 2) = [14, 7214)), each hour with its condition: a booking per whole second or per
         # 1 s of step would give another total
         trip, rows, (started, ended), run = self.parked_extra("pa2_hourly", self.hourly, 2.0)
@@ -344,7 +344,7 @@ class TestHotellingSim(unittest.TestCase):
         self.assertTrue(close(trip, want, 1e-9), "%r vs %r" % (trip, want))
 
     def test_one_blocked_step_leaving_a_parking_starts_a_fresh_history(self):
-        # the gap rule (phase 1): a call more than 1.5 s after the last one (a teleport, a parking) clears the
+        # the gap rule: a call more than 1.5 s after the last one (a teleport, a parking) clears the
         # history, and only a vehicle whose calls keep that spacing (a slow trajectory) has rows more than 1 s apart.
         # A car whose exit from a parkingArea is held up by a truck for exactly one step (car duration 590: a
         # blocked call at 613 s, the next at 615 s, re-entered at 614 s without a call) must not take the parking's
@@ -372,7 +372,7 @@ class TestHotellingSim(unittest.TestCase):
         self.assertEqual(after, [(t, e) for t, e in two.rows["c"] if t >= ended])
 
     def test_until_only_stop_qualifies(self):
-        # Ruling R5: an until-only stop has a planned duration (SUMO latches until - arrival at the stop's begin,
+        # an until-only stop has a planned duration (SUMO latches until - arrival at the stop's begin,
         # the value isOff() compares), so one planned for 3600 s or more hotels and a shorter one is engine off
         body = (vtypes(DIESEL) + truck("long", DIESEL, 'until="4000"', 100)
                 + truck("short", DIESEL, 'until="3000"', 1100))
@@ -382,7 +382,7 @@ class TestHotellingSim(unittest.TestCase):
 
     def test_restart_start_still_booked(self):
         # hotelling replaces the stop's emissions, not the restart: driving off after the stop books one start with
-        # the measured soak (5000 s: opMode 104, 60-90 min; CO2 104 g in condition 0), as in phase 2. A data
+        # the measured soak (5000 s: opMode 104, 60-90 min; CO2 104 g in condition 0), as without hotelling. A data
         # directory whose start values are 0 is the control.
         zero = os.path.join(self.tmp, "zero")
         synthetic.write(zero, uniform=True, start_scale=0.0)
@@ -394,7 +394,7 @@ class TestHotellingSim(unittest.TestCase):
 
     def test_hotelling_pm_in_exhaust_component(self):
         # hotelling PM is exhaust (PMx_exhaust_abs), not brake or tire; with --moves-pm-size 10 each opMode's PM2.5
-        # is scaled by its own pm10.csv ratio (hotelling_200/201/203: 3, 5, 7), and brake and tire stay the phase 3
+        # is scaled by its own pm10.csv ratio (hotelling_200/201/203: 3, 5, 7), and brake and tire stay the
         # standing rates (501: 1501 mg/s, 400: 2400 mg/s) on the lane
         body = vtypes(DIESEL) + truck("v", DIESEL, 'duration="5000"', 100)
         run = self.sumo("pm", body, 5100, extra=["--moves-pm", "total"])
@@ -429,7 +429,7 @@ class TestHotellingSim(unittest.TestCase):
     # ---- data directories and options ----------------------------------------------------------------------
 
     def test_old_datadir_qualifying_stop_errors(self):
-        # a phase 3 directory (no hotelling tables) cannot tell whether a type-62 truck hotels: a qualifying stop
+        # a directory without hotelling tables cannot tell whether a type-62 truck hotels: a qualifying stop
         # stops the run naming the vehicle, the missing file, the directory, the importer and the threshold that
         # keeps every stop engine off; shorter stops run as before. Which fuels have a mix is in the missing
         # table, so a gasoline 62 truck (no mix once imported) is refused too, and the message says so. The error
@@ -504,6 +504,18 @@ class TestHotellingSim(unittest.TestCase):
         run = Run(run_to_end(cmd[:i] + cmd[i + 2:]), prefix)
         self.assertNotEqual(run.returncode, 0, run.stdout)
         self.assertIn("no MOVES data directory is given", run.stdout)
+        # errors of the class itself (not in the directory, or a running mode missing) are written the same way;
+        # sumo's vType parser would otherwise only say that the emission class does not exist
+        unknown = "62_47_2_1_1999"
+        run = self.sumo("unknown_class", vtypes(unknown) + truck("v", unknown, 'duration="100"', 100), 200,
+                        data=self.uni, check=False)
+        self.assertNotEqual(run.returncode, 0, run.stdout)
+        self.assertIn("Unknown MOVES class '%s'" % unknown, run.stdout)
+        gap = os.path.join(self.tmp, "no_mode_22")
+        synthetic.write(gap, uniform=True, drop_modes=(22,))
+        run = self.sumo("no_mode_22", body, 200, data=gap, check=False)
+        self.assertNotEqual(run.returncode, 0, run.stdout)
+        self.assertIn("MOVES class '%s' in '%s' has no running rates for opMode 22" % (DIESEL, gap), run.stdout)
 
     def test_threshold_option_respected(self):
         # --moves-hotelling-threshold 600: a 600 s stop hotels, a 599 s one is engine off (over the 300 s
@@ -519,11 +531,12 @@ class TestHotellingSim(unittest.TestCase):
             self.assertIn("moves-hotelling-threshold", bad.stdout)
 
     def test_no_hotelling_stop_byte_identical(self):
-        # a run without a qualifying stop gives the phase 3 outputs: the phase 2 emission-output pin
-        # (data/no_start.emission.xml) and the phase 2 tripinfo pin (data/no_wear.tripinfo.xml, without the phase
-        # 3 PM component fields; both regenerated with the binary of 48ad43e78, the
-        # sampling-instant fix) from a directory with the hotelling tables, and a truck's 1000 s engine-off stop
-        # byte for byte as with a phase 3 directory (emission-output, tripinfo, edge mean-data)
+        # a run without a qualifying stop gives the outputs of a directory without hotelling tables: the
+        # emission-output pin of a run without starts (data/no_start.emission.xml) and the tripinfo pin of a
+        # directory without wear tables (data/no_wear.tripinfo.xml, without the PM component fields; both written
+        # with whole seconds sampled at their state) from a directory with the hotelling tables, and a truck's
+        # 1000 s engine-off stop byte for byte as with a directory without hotelling tables (emission-output,
+        # tripinfo, edge mean-data)
         rou = os.path.join(self.tmp, "pin.rou.xml")
         with open(rou, "w") as f:
             f.write('<routes>\n%s</routes>\n' % pin_body())

@@ -308,8 +308,8 @@ class TestFuelUsageGroups(HotellingCase):
 
     def test_running_and_start_refuse_nonzero_fuel_usage_groups(self):
         # MOVES joins fuelusagefraction to each source bin by that bin's own model-year group; every chain here takes
-        # one group per class (the energy polProcess's), which agrees with MOVES only while all rows are group 0. Phase
-        # 3 made wear refuse anything else; running and start exhaust must not deviate silently either.
+        # one group per class (the energy polProcess's), which agrees with MOVES only while all rows are group 0. Wear
+        # refuses anything else; running and start exhaust must not deviate silently either.
         from emissions.moves import hotelling, start
         for table in ("emissionrate", "emissionratebyage"):   # E85 burns like gasoline here
             clone(self.t, table, {"sourceBinID": running.source_bin_id(1, 1, 20, 38)},

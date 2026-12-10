@@ -68,7 +68,7 @@ TrajectoriesHandler::myStartElement(int element,
                 double v = attrs.getFloat(SUMO_ATTR_SPEED);
                 double a = INVALID_VALUE;
                 double s = INVALID_VALUE;
-                checkRowTime(attrs.getString(SUMO_ATTR_ID), myCurrentTime);
+                checkRowTime(attrs.getString(SUMO_ATTR_ID), myDefaultClass, myCurrentTime);
                 writeEmissions(std::cout, attrs.getString(SUMO_ATTR_ID), myDefaultClass, myParams, myAttributes, STEPS2TIME(myCurrentTime), v, a, s);
             } else {
                 const std::string acId = attrs.getString(SUMO_ATTR_ACTORCONFIG);
@@ -100,7 +100,7 @@ TrajectoriesHandler::myStartElement(int element,
             double a = attrs.hasAttribute(SUMO_ATTR_ACCELERATION) ? attrs.get<double>(SUMO_ATTR_ACCELERATION, id.c_str(), ok) / 1000. : INVALID_VALUE;
             double s = attrs.hasAttribute(SUMO_ATTR_SLOPE) ? RAD2DEG(asin(attrs.get<double>(SUMO_ATTR_SLOPE, id.c_str(), ok) / 10000.)) : INVALID_VALUE;
             const SUMOTime time = attrs.getOpt<int>(SUMO_ATTR_TIME, id.c_str(), ok, INVALID_VALUE);
-            checkRowTime(id, time);
+            checkRowTime(id, c, time);
             if (myXMLOut != nullptr) {
                 writeXMLEmissions(id, c, nullptr, time, v, a, s);
             }
@@ -116,9 +116,10 @@ TrajectoriesHandler::myStartElement(int element,
 
 
 void
-TrajectoriesHandler::checkRowTime(const std::string& id, const SUMOTime t) {
-    if (t == INVALID_VALUE) {
-        return; // the file gives no time to compare
+TrajectoriesHandler::checkRowTime(const std::string& id, const SUMOEmissionClass c, const SUMOTime t) {
+    if (t == INVALID_VALUE || !PollutantsInterface::needsState(c)) {
+        // the file gives no time to compare, or the model keeps no state (its output stays as it always was)
+        return;
     }
     const auto it = myLastRowTime.find(id);
     if (it != myLastRowTime.end() && t <= it->second) {

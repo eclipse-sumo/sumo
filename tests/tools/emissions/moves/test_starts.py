@@ -16,7 +16,7 @@
 # @date    2026-12-02
 
 """
-MOVES start exhaust in bin/sumo (phase 2 spec 5.1-5.3 and 10): a vehicle marked moves.start books one start at its
+MOVES start exhaust in bin/sumo: a vehicle marked moves.start books one start at its
 departure, and every vehicle books one when it drives off after SUMO switched its engine off (EnergyParams::isOff,
 a stop planned over shutOffStopDuration). The start's mass is spread over the steps of the first whole second at or
 after the start, so those steps sum to exactly one start. The fictional data directory of synthetic.py makes a
@@ -109,7 +109,7 @@ class TestStarts(unittest.TestCase):
         with consistent every consumer must agree: the tripinfo device totals, the emission-output rows (without the
         insertion row, which the device does not count) and the edge mean-data. An engine-off stop is not
         consistent: SUMO latches the stop at the end of a step, so the emission-output row of the step a stop is
-        reached and of the step it is left disagree with the device (Task 2 report, the same for HBEFA4); the start
+        reached and of the step it is left disagree with the device (the same for HBEFA4); the start
         itself is checked in every consumer by extra()."""
         prefix = os.path.join(self.tmp, name)
         add = prefix + ".add.xml"
@@ -220,7 +220,7 @@ class TestStarts(unittest.TestCase):
             self.assertAlmostEqual(d, 108000.0, delta=1e-3, msg="t=%g" % t)
 
     def test_one_start_for_any_step_length(self):
-        # spec 5.3: the steps of the start second sum to exactly one start. A step length that does not divide 1 s
+        # the steps of the start second sum to exactly one start. A step length that does not divide 1 s
         # (0.3: a step straddles the second's begin and end) or exceeds it (1.5, 2) gives each step the share it
         # overlaps; counting whole steps gave 0.9, 1.5, 2 or (1.5 s, departure at 9) 0 starts. The extra is checked in
         # tripinfo, emission-output and edge mean-data (extra()), and every run's consumers agree (sumo()).
@@ -315,7 +315,7 @@ class TestStarts(unittest.TestCase):
 
     def test_restart_after_parking_uses_measured_soak(self):
         # a parking of 4000 s (66.7 min, opMode 104): the vehicle leaves the road and gets no state update while
-        # parked, the soak is still measured from the step it parked (Task 2's offSince) and booked once. The restart
+        # parked, the soak is still measured from the step it parked (offSince) and booked once. The restart
         # at about 4008 s would be in hour 1 (condition 1, x10); the time offset of -3600 s makes it hour 0.
         with_start, without = self.restart("park4000", 'duration="4000" parking="true"', 4040,
                                            extra=["--moves-time-offset", "-3600"])
@@ -339,18 +339,19 @@ class TestStarts(unittest.TestCase):
             self.assert_start(self.extra(with_start, without, veh), 0, what=veh)
 
     def test_restart_after_hour_boundary_uses_restart_condition(self):
-        # Ruling R-P1: a 400 s stop (opMode 102) from about 3400 s, in hour 0 (condition 0), to about 3800 s, in hour
-        # 1 (condition 1, x10): the start uses the condition of the restart hour, 1020 g
+        # a 400 s stop (opMode 102) from about 3400 s, in hour 0 (condition 0), to about 3800 s, in hour
+        # 1 (condition 1, x10): the start uses the condition of the restart hour (MOVES books a start in the hour it
+        # happens), 1020 g
         with_start, without = self.restart("hour", 'duration="400"', 3840, depart="3395")
         started, ended = with_start.stops["v"]
         self.assertLess(started, 3600)
         self.assertGreater(ended, 3600)
         self.assert_start(self.extra(with_start, without, "v"), 102, scale=10.0)
 
-    # ---- review focus --------------------------------------------------------------------------------------
+    # ---- edge cases -- --------------------------------------------------------------------------------------
 
     def test_teleport_does_not_rebook_start(self):
-        # Review Focus 1: 'v' (moves.start, 800 min) is stuck behind 'b', which stands 1000 s on 'in', and teleports
+        # 'v' (moves.start, 800 min) is stuck behind 'b', which stands 1000 s on 'in', and teleports
         # after 10 s; re-entering the road after a teleport is not a departure: one start
         def body(vparams):
             return (vtype("t", synthetic.GASOLINE) + '  <route id="r" edges="in slow out"/>\n'
@@ -369,7 +370,7 @@ class TestStarts(unittest.TestCase):
         self.assert_start(self.extra(with_start, without, "v"), 108)
 
     def test_old_datadir_without_start_tables(self):
-        # Review Focus 2: a phase 1 data directory (no starts.csv, soak.csv) runs as before as long as no start is
+        # a data directory without start tables (no starts.csv, soak.csv) runs as before as long as no start is
         # booked; a booked start (a marked departure or a restart) stops the run naming the missing file and the
         # directory. Without soak.csv only the expected mix needs it.
         old = os.path.join(self.tmp, "data_old")
@@ -409,7 +410,7 @@ class TestStarts(unittest.TestCase):
 
     def test_start_fuel_volume(self):
         # with volumetric fuel the start's fuel is its fuel_ml (gasoline 27 g / 700 g/l = 38.57 ml); CNG has no
-        # density and reports 0 with the phase 1 warning, as its running fuel does
+        # density and reports 0 with the same warning as its running fuel
         vol = ["--emissions.volumetric-fuel"]
         without = self.departure("vol0", extra=vol)
         with_start = self.departure("vol1", params(start="true", soak="800"), extra=vol)
@@ -421,10 +422,9 @@ class TestStarts(unittest.TestCase):
         self.assertIn("has no fuel density", cng.stdout)
 
     def test_no_start_marked_is_byte_identical(self):
-        # a run that marks no start and has no engine-off stop is the phase 1 run: its emission-output equals the
-        # pin (data/no_start.emission.xml, from the root element on; the header holds the date and paths). The pin was
-        # regenerated with the binary of 48ad43e78 (the sampling-instant fix) and checked against opmode.py for
-        # vehicle g
+        # a run that marks no start and has no engine-off stop is a run of running exhaust only: its emission-output
+        # equals the pin (data/no_start.emission.xml, from the root element on; the header holds the date and paths).
+        # The pin was written with whole seconds sampled at their state and checked against opmode.py for vehicle g
         rou = self.routes("pin", pin_body())
         out = os.path.join(self.tmp, "pin.emission.xml")
         r = run_to_end(pin_cmd(rou, self.data, out))

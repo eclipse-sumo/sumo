@@ -18,7 +18,7 @@
 """
 The MOVES model honors SUMO's engine shut-off rule (EnergyParams::isEngineOff, as HBEFA4 does): a stop planned
 for longer than shutOffStopDuration (default 300 s, strictly more) switches the engine off, and an engine that
-is off emits nothing. Without the rule a vehicle parked for hours would idle the whole time, and phase 2 books a
+is off emits nothing. Without the rule a vehicle parked for hours would idle the whole time, and the model books a
 start for the restart, which would then be counted on top of that idle. bin/sumo runs a vehicle on the flat net
 with the fictional data directory of synthetic.py, where idle (mode 1) in hour 0 is CO2 1, CO 2, HC 3, NOx 4,
 PMx 5 and fuel 25 mg/s. Skipped when the binaries are not built.
@@ -131,7 +131,7 @@ class TestEngineOff(unittest.TestCase):
 
     def test_stop_at_threshold_idles(self):
         # the rule is strict: a stop of exactly shutOffStopDuration keeps the engine running (idle rates), one
-        # second more switches it off; an off-by-one here books (Task 6) or drops a start for every such stop
+        # second more switches it off; an off-by-one here books or drops a start for every such stop
         self.run_sumo("at300", self.routes("at300", 300), 400)
         self.assert_idle(self.stop_rows("v"), "300 s")
         self.run_sumo("at301", self.routes("at301", 301), 400)
@@ -144,7 +144,7 @@ class TestEngineOff(unittest.TestCase):
         self.assert_idle(self.stop_rows("v"), "shutOffStopDuration 1000")
 
     def test_parking_engine_off(self):
-        # Ruling R-P2: a vehicle parked off the road for 400 s emits nothing for every step it is parked (TraCI
+        # A vehicle parked off the road for 400 s emits nothing for every step it is parked (TraCI
         # asks each step), the emission-output has no non-zero row while it is parked, and its device total is the
         # sum of its rows while not parked. SUMO itself already gives 0 while the vehicle is off the road; the
         # model's part is the step it is back on the road with its parking stop still reported (and latched as
@@ -185,7 +185,7 @@ class TestEngineOff(unittest.TestCase):
         self.assertAlmostEqual(device, (sum(driving) + driving[-1]) * TS, delta=1e-3 * device)
 
     def test_blocked_egress_after_long_parking_is_off(self):
-        # Ruling R4: SUMO latches the stop until the vehicle's next executeMove, which a vehicle blocked from leaving
+        # SUMO latches the stop until the vehicle's next executeMove, which a vehicle blocked from leaving
         # its parking does not get, so after a 400 s parking the blocked egress still counts as engine off and emits
         # nothing (after a short parking it idles, test_stateful.test_blocked_parking_egress_is_idle). A change of
         # the latch in SUMO shows up here.

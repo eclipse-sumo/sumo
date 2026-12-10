@@ -27,20 +27,21 @@ The import tool reads a dump of the MOVES default database (`.sql` or the `.zip`
 MOVES repository) and writes the rates of the requested vehicle classes into a directory of CSV files:
 
 ```
-python tools/emissions/moves/importer.py --dump movesdb20260729.zip --county 41005 --year 2024 --month 5 \
+python tools/emissions/moves/importer.py --dump movesdb20260729.zip --county 26161 --year 2024 --month 5 \
     --day-type weekday --conditions weather.csv --classes classes.txt --out moves_data
 ```
 
 Instead of **--dump**, the tool can download the database of a MOVES release itself with
-**--download-tag** (e.g. `MOVES6.0.0`) and **--download-dir**. The database is the EPA's, distributed under the
-license of the EPA MOVES repository: read it and confirm with **--accept-epa-license**.
+**--download-tag** (e.g. `MOVES6.0.0`) and **--download-dir**. The download comes from the
+[EPA MOVES repository](https://github.com/USEPA/EPA_MOVES_Model): read the EPA's terms for it (the repository's
+`License.txt` and the [EPA's MOVES page](https://www.epa.gov/moves)) and confirm with **--accept-epa-license**.
 
 | Option | Description |
 |--------|-------------|
 | **--dump** {{DT_FILE}} | the MOVES default database dump (.sql or .zip) |
 | **--download-tag** {{DT_STR}} | download the database of this MOVES release instead of **--dump** |
 | **--download-dir** {{DT_FILE}} | where **--download-tag** writes the zip |
-| **--accept-epa-license** | confirms that you have read the license of the EPA MOVES repository |
+| **--accept-epa-license** | confirms that you have read the EPA's terms for the download (the repository's `License.txt`) |
 | **--county** {{DT_INT}} | the county (FIPS code) whose fuel supply, inspection/maintenance program and defaults are used |
 | **--year** {{DT_INT}} | the calendar year |
 | **--month** {{DT_INT}} | the month (1-12) |
@@ -51,8 +52,8 @@ license of the EPA MOVES repository: read it and confirm with **--accept-epa-lic
 | **--out** {{DT_FILE}} | the data directory to write |
 
 Hours with the same weather share one set of rates (a condition). The tool refuses merged hours whose air
-conditioning activity differs in the database: give such hours slightly different weather. The directory's `metadata.csv` records the MOVES version, the database and the scenario it was built
-from.
+conditioning activity differs in the database: give such hours slightly different weather. The directory's
+`metadata.csv` records the MOVES version, the database and the scenario it was built from.
 
 The tool `tools/emissions/moves/fleet.py` derives a MOVES vehicle mix for an urban arterial from the same database:
 it writes the class list for the importer (**--classes-out**), a `vTypeDistribution` with one vType per class
@@ -173,11 +174,14 @@ hotelling are booked.
   saved state starts every vehicle without history, and the hotelling of trucks parked at that time is lost.
 - The operating mode switches at whole seconds: a mid-second change of the emission class via TraCI takes effect at
   the next whole second.
-- Errors in the data directory are reported in the error log; a vType that refers to a MOVES class that cannot be
-  loaded is reported as an unknown emission class.
+- Errors in the data directory, and a MOVES class that is missing from it or lacks some of its rates, are written
+  to the error log with their reason; the vType that refers to such a class is then also reported as an unknown
+  emission class.
 
 # Validation
 
-The model and the import tool were compared against MOVES6.0.0 project-level runs (running exhaust, starts, brake
-and tire wear, hotelling) and agree within a relative tolerance of about 1e-4 (tire wear on links driven at constant
-speed, see [Known limits](#known_limits)). The tests in SUMO's repository use synthetic data.
+The author compared the model and the import tool with MOVES6.0.0 project-level runs (running exhaust, starts,
+brake and tire wear, hotelling): they agreed within a relative tolerance of about 1e-4 (tire wear on links driven at
+constant speed, see [Known limits](#known_limits)). That comparison needs MOVES and its database and cannot be
+reproduced from SUMO's repository: the tests there use synthetic data and check the mechanics of the model and the
+import tool (operating modes, starts, wear, hotelling, the data directory), not agreement with MOVES.

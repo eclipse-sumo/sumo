@@ -86,10 +86,10 @@ struct Table {
         try {
             value = StringUtils::toDouble(rows[row][col]);
         } catch (const ProcessError&) {
-            throw error(row, "'" + rows[row][col] + "' is not a number");
+            throw error(row, TLF("'%' is not a number", rows[row][col]));
         }
         if (!std::isfinite(value)) {
-            throw error(row, "'" + rows[row][col] + "' is not a finite number");
+            throw error(row, TLF("'%' is not a finite number", rows[row][col]));
         }
         return value;
     }
@@ -98,7 +98,7 @@ struct Table {
     double nonNegative(const size_t row, const size_t col, const std::string& column) const {
         const double value = number(row, col);
         if (value < 0.) {
-            throw error(row, column + " must not be negative, found " + rows[row][col]);
+            throw error(row, TLF("% must not be negative, found %", column, rows[row][col]));
         }
         return value;
     }
@@ -107,7 +107,7 @@ struct Table {
         try {
             return StringUtils::toInt(rows[row][col]);
         } catch (const ProcessError&) {
-            throw error(row, "'" + rows[row][col] + "' is not an integer");
+            throw error(row, TLF("'%' is not an integer", rows[row][col]));
         }
     }
 };
@@ -122,7 +122,7 @@ readTable(const std::string& dir, const std::string& name, const std::vector<std
     t.file = dir + "/" + name;
     LineReader lr(t.file);
     if (!lr.good()) {
-        throw InvalidArgument("Cannot read MOVES data file '" + t.file + "'.");
+        throw InvalidArgument(TLF("Cannot read MOVES data file '%'.", t.file));
     }
     int line = 0;
     bool first = true;
@@ -137,21 +137,20 @@ readTable(const std::string& dir, const std::string& name, const std::vector<std
             first = false;
             t.hasOptional = !optional.empty() && cells == extended;
             if (cells != header && !t.hasOptional) {
-                throw InvalidArgument(t.file + ": expected the header '" + joinToString(header, ",") + "'"
-                                      + (optional.empty() ? "" : " or '" + joinToString(extended, ",") + "'")
-                                      + " but found '" + text + "'.");
+                throw InvalidArgument(TLF("%: expected the header '%'% but found '%'.", t.file, joinToString(header, ","),
+                                          optional.empty() ? std::string() : TLF(" or '%'", joinToString(extended, ",")), text));
             }
             continue;
         }
         const size_t numCells = t.hasOptional ? extended.size() : header.size();
         if (cells.size() != numCells) {
-            throw InvalidArgument(t.file + ":" + toString(line) + ": expected " + toString(numCells) + " cells but found " + toString(cells.size()) + ".");
+            throw InvalidArgument(TLF("%:%: expected % cells but found %.", t.file, toString(line), toString(numCells), toString(cells.size())));
         }
         t.rows.push_back(cells);
         t.lines.push_back(line);
     }
     if (first) {
-        throw InvalidArgument(t.file + ": the file is empty.");
+        throw InvalidArgument(TLF("%: the file is empty.", t.file));
     }
     return t;
 }
@@ -192,7 +191,7 @@ HelpersMOVES::load(const std::string& dir) {
     }
     for (const std::string key : {"moves_version", "db_name", "county", "year", "month"}) {
         if (meta.count(key) == 0) {
-            throw InvalidArgument(metadata.file + ": the key '" + key + "' is missing.");
+            throw InvalidArgument(TLF("%: the key '%' is missing.", metadata.file, key));
         }
     }
 
@@ -202,13 +201,13 @@ HelpersMOVES::load(const std::string& dir) {
     for (size_t i = 0; i < conditions.rows.size(); i++) {
         const int hour = conditions.integer(i, 0);
         if (hour < 0 || hour > 23 || hourCondition[hour] != -1) {
-            throw conditions.error(i, "hour " + toString(hour) + " is out of range or repeated");
+            throw conditions.error(i, TLF("hour % is out of range or repeated", toString(hour)));
         }
         hourCondition[hour] = conditions.integer(i, 1);
     }
     for (int h = 0; h < 24; h++) {
         if (hourCondition[h] == -1) {
-            throw InvalidArgument(conditions.file + ": there is no condition for hour " + toString(h) + ".");
+            throw InvalidArgument(TLF("%: there is no condition for hour %.", conditions.file, toString(h)));
         }
     }
 
@@ -218,18 +217,18 @@ HelpersMOVES::load(const std::string& dir) {
         ClassData& cd = data[physics.rows[i][0]];
         cd.physics = {physics.number(i, 1), physics.number(i, 2), physics.number(i, 3), physics.number(i, 4), physics.number(i, 5)};
         if (!(cd.physics.fixedMassFactor > 0.)) {
-            throw physics.error(i, "fixedMassFactor must be positive");
+            throw physics.error(i, TL("fixedMassFactor must be positive"));
         }
     }
     const Table running = readTable(dir, "running.csv", {"class", "condition", "opMode", "energy_kJh", "co2_gh", "nox_gh", "co_gh", "thc_gh", "pm25_gh", "fuel_gh", "fuel_mlh"});
     for (size_t i = 0; i < running.rows.size(); i++) {
         const auto it = data.find(running.rows[i][0]);
         if (it == data.end()) {
-            throw running.error(i, "class '" + running.rows[i][0] + "' has no row in physics.csv");
+            throw running.error(i, TLF("class '%' has no row in physics.csv", running.rows[i][0]));
         }
         const int mode = running.integer(i, 2);
         if (mode < 0 || mode >= NUM_MODES) {
-            throw running.error(i, "unknown running operating mode " + toString(mode));
+            throw running.error(i, TLF("unknown running operating mode %", toString(mode)));
         }
         Rates& r = it->second.rates[running.integer(i, 1)][mode];
         r.present = true;
@@ -257,11 +256,11 @@ HelpersMOVES::load(const std::string& dir) {
         for (size_t i = 0; i < starts.rows.size(); i++) {
             const auto it = data.find(starts.rows[i][0]);
             if (it == data.end()) {
-                throw starts.error(i, "class '" + starts.rows[i][0] + "' has no row in physics.csv");
+                throw starts.error(i, TLF("class '%' has no row in physics.csv", starts.rows[i][0]));
             }
             const int mode = starts.integer(i, 2);
             if (mode < FIRST_START_MODE || mode >= FIRST_START_MODE + NUM_START_MODES) {
-                throw starts.error(i, "unknown start operating mode " + toString(mode));
+                throw starts.error(i, TLF("unknown start operating mode %", toString(mode)));
             }
             Rates& r = it->second.starts[starts.integer(i, 1)][mode - FIRST_START_MODE];
             r.present = true;
@@ -285,11 +284,11 @@ HelpersMOVES::load(const std::string& dir) {
         for (size_t i = 0; i < soakTable.rows.size(); i++) {
             const int hour = soakTable.integer(i, 1);
             if (hour < 0 || hour > 23) {
-                throw soakTable.error(i, "hour " + toString(hour) + " is out of range");
+                throw soakTable.error(i, TLF("hour % is out of range", toString(hour)));
             }
             const int mode = soakTable.integer(i, 2);
             if (mode < FIRST_START_MODE || mode >= FIRST_START_MODE + NUM_START_MODES) {
-                throw soakTable.error(i, "unknown start operating mode " + toString(mode));
+                throw soakTable.error(i, TLF("unknown start operating mode %", toString(mode)));
             }
             const auto key = std::make_pair(soakTable.integer(i, 0), hour);
             if (soak.count(key) == 0) {
@@ -306,7 +305,7 @@ HelpersMOVES::load(const std::string& dir) {
         for (size_t i = 0; i < wear.rows.size(); i++) {
             const auto it = data.find(wear.rows[i][0]);
             if (it == data.end()) {
-                throw wear.error(i, "class '" + wear.rows[i][0] + "' has no row in physics.csv");
+                throw wear.error(i, TLF("class '%' has no row in physics.csv", wear.rows[i][0]));
             }
             const std::string& process = wear.rows[i][2];
             const int mode = wear.integer(i, 3);
@@ -318,7 +317,7 @@ HelpersMOVES::load(const std::string& dir) {
             } else if (process == "tire" && mode >= FIRST_TIRE_MODE && mode <= LAST_TIRE_MODE) {
                 index = FIRST_TIRE + mode - FIRST_TIRE_MODE;
             } else {
-                throw wear.error(i, "unknown process '" + process + "' or operating mode " + toString(mode));
+                throw wear.error(i, TLF("unknown process '%' or operating mode %", process, toString(mode)));
             }
             auto ins = it->second.wear.emplace(wear.integer(i, 1), std::array<double, NUM_WEAR>());
             if (ins.second) {
@@ -336,7 +335,7 @@ HelpersMOVES::load(const std::string& dir) {
         for (size_t i = 0; i < pm10.rows.size(); i++) {
             const auto it = data.find(pm10.rows[i][0]);
             if (it == data.end()) {
-                throw pm10.error(i, "class '" + pm10.rows[i][0] + "' has no row in physics.csv");
+                throw pm10.error(i, TLF("class '%' has no row in physics.csv", pm10.rows[i][0]));
             }
             it->second.hasPM10 = true;
             for (int j = 0; j < 4; j++) {
@@ -359,12 +358,12 @@ HelpersMOVES::load(const std::string& dir) {
         for (size_t i = 0; i < hotelling.rows.size(); i++) {
             const auto it = data.find(hotelling.rows[i][0]);
             if (it == data.end()) {
-                throw hotelling.error(i, "class '" + hotelling.rows[i][0] + "' has no row in physics.csv");
+                throw hotelling.error(i, TLF("class '%' has no row in physics.csv", hotelling.rows[i][0]));
             }
             const int mode = hotelling.integer(i, 2);
             const int index = (int)(std::find(std::begin(HOTELLING_MODES), std::end(HOTELLING_MODES), mode) - std::begin(HOTELLING_MODES));
             if (index == NUM_HOTELLING_MODES) {
-                throw hotelling.error(i, "unknown hotelling operating mode " + toString(mode));
+                throw hotelling.error(i, TLF("unknown hotelling operating mode %", toString(mode)));
             }
             Rates& r = it->second.hotelling[hotelling.integer(i, 1)][index];
             r.present = true;
@@ -385,12 +384,12 @@ HelpersMOVES::load(const std::string& dir) {
         for (size_t i = 0; i < mix.rows.size(); i++) {
             const auto it = data.find(mix.rows[i][0]);
             if (it == data.end()) {
-                throw mix.error(i, "class '" + mix.rows[i][0] + "' has no row in physics.csv");
+                throw mix.error(i, TLF("class '%' has no row in physics.csv", mix.rows[i][0]));
             }
             const int mode = mix.integer(i, 1);
             const int index = (int)(std::find(std::begin(HOTELLING_MODES), std::end(HOTELLING_MODES), mode) - std::begin(HOTELLING_MODES));
             if (index == NUM_HOTELLING_MODES && mode != HOTELLING_OFF) {
-                throw mix.error(i, "unknown hotelling operating mode " + toString(mode));
+                throw mix.error(i, TLF("unknown hotelling operating mode %", toString(mode)));
             }
             const double fraction = mix.nonNegative(i, 2, "fraction");
             it->second.hotels = true;
@@ -402,7 +401,7 @@ HelpersMOVES::load(const std::string& dir) {
         // the fractions of an hour: engine off (204) makes up what the others leave, so only an excess is wrong
         for (size_t i = 0; i < mix.rows.size(); i++) {
             if (mixSum[mix.rows[i][0]] > 1. + 1e-9) {
-                throw mix.error(i, "the fractions of class '" + mix.rows[i][0] + "' sum to " + toString(mixSum[mix.rows[i][0]]) + ", over 1");
+                throw mix.error(i, TLF("the fractions of class '%' sum to %, over 1", mix.rows[i][0], toString(mixSum[mix.rows[i][0]])));
             }
         }
     }
@@ -446,7 +445,7 @@ HelpersMOVES::getClassByName(const std::string& eClass, const SUMOVehicleClass /
         // class (SUMOVehicleParserHelper). The ProcessError() thrown after it carries the default text "Process Error",
         // which sumo, emissionsMap and emissionsDrivingCycle skip when printing, so the reason is not printed twice. A
         // TraCI/libsumo setEmissionClass caller sees "Process Error" with the reason in the error log (accepted trade-off).
-        WRITE_ERROR("Cannot load MOVES class '" + eClass + "': no MOVES data directory is given, set option --moves-path.");
+        WRITE_ERROR(TLF("Cannot load MOVES class '%': no MOVES data directory is given, set option --moves-path.", eClass));
         throw ProcessError();
     }
     if (dir != myDir) {
@@ -469,35 +468,37 @@ HelpersMOVES::getClassByName(const std::string& eClass, const SUMOVehicleClass /
     } else if (pm == "total") {
         myPMComposition = PMComposition::TOTAL;
     } else {
-        WRITE_ERROR("Invalid value '" + pm + "' for option moves-pm: use exhaust, brake, tire or total.");
+        WRITE_ERROR(TLF("Invalid value '%' for option moves-pm: use exhaust, brake, tire or total.", pm));
         throw ProcessError();
     }
     const double size = oc.exists("moves-pm-size") ? oc.getFloat("moves-pm-size") : 2.5;
     if (size != 2.5 && size != 10.) {
-        WRITE_ERROR("Invalid value '" + oc.getValueString("moves-pm-size") + "' for option moves-pm-size: use 2.5 or 10.");
+        WRITE_ERROR(TLF("Invalid value '%' for option moves-pm-size: use 2.5 or 10.", oc.getValueString("moves-pm-size")));
         throw ProcessError();
     }
     myPM10 = size == 10.;
     const double threshold = oc.exists("moves-hotelling-threshold") ? oc.getFloat("moves-hotelling-threshold") : 3600.;
     if (!std::isfinite(threshold) || threshold < 0.) {
-        WRITE_ERROR("Invalid value '" + oc.getValueString("moves-hotelling-threshold") + "' for option moves-hotelling-threshold: use a number of seconds that is not negative.");
+        WRITE_ERROR(TLF("Invalid value '%' for option moves-hotelling-threshold: use a number of seconds that is not negative.", oc.getValueString("moves-hotelling-threshold")));
         throw ProcessError();
     }
     myHotellingThreshold = threshold;
     if (myPMComposition != PMComposition::EXHAUST && !myHaveWear) {
-        WRITE_ERROR("The option moves-pm " + pm + " needs brake and tire wear rates, but the MOVES data directory '" + myDir + "' has no wear.csv (write it again with tools/emissions/moves/importer.py).");
+        WRITE_ERROR(TLF("The option moves-pm % needs brake and tire wear rates, but the MOVES data directory '%' has no wear.csv (write it again with tools/emissions/moves/importer.py).", pm, myDir));
         throw ProcessError();
     }
     if (myPM10 && !myHavePM10) {
-        WRITE_ERROR("The option moves-pm-size 10 needs PM10 ratios, but the MOVES data directory '" + myDir + "' has no pm10.csv (write it again with tools/emissions/moves/importer.py).");
+        WRITE_ERROR(TLF("The option moves-pm-size 10 needs PM10 ratios, but the MOVES data directory '%' has no pm10.csv (write it again with tools/emissions/moves/importer.py).", myDir));
         throw ProcessError();
     }
     if (myEmissionClassStrings.hasString(eClass)) {
         return myEmissionClassStrings.get(eClass);
     }
+    // the errors of the class itself are written the same way as those of the options (see above)
     const auto it = myData.find(eClass);
     if (it == myData.end()) {
-        throw InvalidArgument("Unknown MOVES class '" + eClass + "' in '" + myDir + "'.");
+        WRITE_ERROR(TLF("Unknown MOVES class '%' in '%'.", eClass, myDir));
+        throw ProcessError();
     }
     ClassData& cd = it->second;
     // the class name is sourceType_regClass_fuelType_engTech_modelYear
@@ -510,17 +511,20 @@ HelpersMOVES::getClassByName(const std::string& eClass, const SUMOVehicleClass /
         cd.regClass = StringUtils::toInt(parts[1]);
         cd.fuelType = StringUtils::toInt(parts[2]);
     } catch (const ProcessError&) {
-        throw InvalidArgument("MOVES class '" + eClass + "' in '" + myDir + "' is not named <sourceType>_<regClass>_<fuelType>_<engTech>_<modelYear>.");
+        WRITE_ERROR(TLF("MOVES class '%' in '%' is not named <sourceType>_<regClass>_<fuelType>_<engTech>_<modelYear>.", eClass, myDir));
+        throw ProcessError();
     }
     // every condition the hours map to needs every running mode, so a gap fails here and not in the middle of a run
     for (const int condition : std::set<int>(myHourCondition.begin(), myHourCondition.end())) {
         const auto cit = cd.rates.find(condition);
         if (cit == cd.rates.end()) {
-            throw InvalidArgument("MOVES class '" + eClass + "' in '" + myDir + "' has no running rates for condition " + toString(condition) + ".");
+            WRITE_ERROR(TLF("MOVES class '%' in '%' has no running rates for condition %.", eClass, myDir, toString(condition)));
+            throw ProcessError();
         }
         for (const int mode : RUNNING_MODES) {
             if (!cit->second[mode].present) {
-                throw InvalidArgument("MOVES class '" + eClass + "' in '" + myDir + "' has no running rates for opMode " + toString(mode) + " (condition " + toString(condition) + ").");
+                WRITE_ERROR(TLF("MOVES class '%' in '%' has no running rates for opMode % (condition %).", eClass, myDir, toString(mode), toString(condition)));
+                throw ProcessError();
             }
         }
         if (myHaveWear) {
@@ -535,13 +539,15 @@ HelpersMOVES::getClassByName(const std::string& eClass, const SUMOVehicleClass /
                     } else if (i >= FIRST_TIRE) {
                         opMode = FIRST_TIRE_MODE + i - FIRST_TIRE;
                     }
-                    throw InvalidArgument("MOVES class '" + eClass + "' in '" + myDir + "/wear.csv' has no " + (i < FIRST_TIRE ? "brake" : "tire") + " wear rate for opMode " + toString(opMode) + " (condition " + toString(condition) + ").");
+                    WRITE_ERROR(TLF("MOVES class '%' in '%/wear.csv' has no % wear rate for opMode % (condition %).", eClass, myDir, (i < FIRST_TIRE ? "brake" : "tire"), toString(opMode), toString(condition)));
+                    throw ProcessError();
                 }
             }
         }
     }
     if (myHavePM10 && !cd.hasPM10) {
-        throw InvalidArgument("MOVES class '" + eClass + "' has no row in '" + myDir + "/pm10.csv'.");
+        WRITE_ERROR(TLF("MOVES class '%' has no row in '%/pm10.csv'.", eClass, myDir));
+        throw ProcessError();
     }
     if (cd.hotels) {
         // every condition the hours map to needs the rates of every hotelling mode
@@ -549,19 +555,21 @@ HelpersMOVES::getClassByName(const std::string& eClass, const SUMOVehicleClass /
             const auto hit = cd.hotelling.find(condition);
             for (int i = 0; i < NUM_HOTELLING_MODES; i++) {
                 if (hit == cd.hotelling.end() || !hit->second[i].present) {
-                    throw InvalidArgument("MOVES class '" + eClass + "' in '" + myDir + "/hotelling.csv' has no hotelling rates for opMode " + toString(HOTELLING_MODES[i]) + " (condition " + toString(condition) + ").");
+                    WRITE_ERROR(TLF("MOVES class '%' in '%/hotelling.csv' has no hotelling rates for opMode % (condition %).", eClass, myDir, toString(HOTELLING_MODES[i]), toString(condition)));
+                    throw ProcessError();
                 }
             }
         }
         if (myPM10 && !cd.hasHotellingPM10) {
-            WRITE_ERROR("The option moves-pm-size 10 needs the hotelling PM10 ratios of MOVES class '" + eClass + "', but '" + myDir + "/pm10.csv' has none (write it again with tools/emissions/moves/importer.py).");
+            WRITE_ERROR(TLF("The option moves-pm-size 10 needs the hotelling PM10 ratios of MOVES class '%', but '%/pm10.csv' has none (write it again with tools/emissions/moves/importer.py).", eClass, myDir));
             throw ProcessError();
         }
     }
     // the class number shares the low 16 bits with HEAVY_BIT
     const int heavyBit = PollutantsInterface::HEAVY_BIT;
     if (myIndex - MOVES_BASE >= heavyBit) {
-        throw InvalidArgument("Cannot register MOVES class '" + eClass + "': more than " + toString(heavyBit) + " classes.");
+        WRITE_ERROR(TLF("Cannot register MOVES class '%': more than % classes.", eClass, toString(heavyBit)));
+        throw ProcessError();
     }
     int index = myIndex++;
     if (cd.regClass >= FIRST_HEAVY_REG_CLASS) {
@@ -619,13 +627,13 @@ const HelpersMOVES::Rates&
 HelpersMOVES::getRates(const ClassData& cd, const int condition, const int mode) const {
     const auto cit = cd.rates.find(condition);
     if (cit == cd.rates.end()) {
-        throw InvalidArgument("No MOVES running rates for condition " + toString(condition) + " in '" + myDir + "'.");
+        throw InvalidArgument(TLF("No MOVES running rates for condition % in '%'.", toString(condition), myDir));
     }
     // 501 (stopped) has no running-exhaust row: it is idle
     const int m = MOVESOpMode::exhaustMode(mode);
     const Rates& r = cit->second[m];
     if (!r.present) {
-        throw InvalidArgument("No MOVES running rates for opMode " + toString(m) + " (condition " + toString(condition) + ") in '" + myDir + "'.");
+        throw InvalidArgument(TLF("No MOVES running rates for opMode % (condition %) in '%'.", toString(m), toString(condition), myDir));
     }
     return r;
 }
@@ -650,12 +658,12 @@ HelpersMOVES::bookStart(const SUMOEmissionClass c, OpModeState& st, const SUMOTi
     const ClassData& cd = *myClasses.at(c);
     const std::string& name = myEmissionClassStrings.getString(c);
     if (!myHaveStarts) {
-        throw ProcessError("Cannot book a start of MOVES class '" + name + "': the data directory '" + myDir + "' has no starts.csv (write it again with tools/emissions/moves/importer.py).");
+        throw ProcessError(TLF("Cannot book a start of MOVES class '%': the data directory '%' has no starts.csv (write it again with tools/emissions/moves/importer.py).", name, myDir));
     }
     const int condition = conditionAt(t);
     const auto cit = cd.starts.find(condition);
     if (cit == cd.starts.end()) {
-        throw ProcessError("MOVES class '" + name + "' has no start rates for condition " + toString(condition) + " in '" + myDir + "/starts.csv'.");
+        throw ProcessError(TLF("MOVES class '%' has no start rates for condition % in '%/starts.csv'.", name, toString(condition), myDir));
     }
     std::array<double, NUM_START_MODES> fraction;
     fraction.fill(0.);
@@ -664,12 +672,12 @@ HelpersMOVES::bookStart(const SUMOEmissionClass c, OpModeState& st, const SUMOTi
         fraction[index] = 1.;
     } else {
         if (!myHaveSoak) {
-            throw ProcessError("Cannot book a start of MOVES class '" + name + "' without a soak time: the data directory '" + myDir + "' has no soak.csv (write it again with tools/emissions/moves/importer.py).");
+            throw ProcessError(TLF("Cannot book a start of MOVES class '%' without a soak time: the data directory '%' has no soak.csv (write it again with tools/emissions/moves/importer.py).", name, myDir));
         }
         const int hour = hourAt(t);
         const auto sit = mySoak.find(std::make_pair(cd.sourceType, hour));
         if (sit == mySoak.end()) {
-            throw ProcessError("No soak distribution for MOVES source type " + toString(cd.sourceType) + " and hour " + toString(hour) + " in '" + myDir + "/soak.csv'.");
+            throw ProcessError(TLF("No soak distribution for MOVES source type % and hour % in '%/soak.csv'.", toString(cd.sourceType), toString(hour), myDir));
         }
         fraction = sit->second;
     }
@@ -684,7 +692,7 @@ HelpersMOVES::bookStart(const SUMOEmissionClass c, OpModeState& st, const SUMOTi
         }
         const Rates& r = cit->second[i];
         if (!r.present) {
-            throw ProcessError("MOVES class '" + name + "' has no start rates for opMode " + toString(FIRST_START_MODE + i) + " (condition " + toString(condition) + ") in '" + myDir + "/starts.csv'.");
+            throw ProcessError(TLF("MOVES class '%' has no start rates for opMode % (condition %) in '%/starts.csv'.", name, toString(FIRST_START_MODE + i), toString(condition), myDir));
         }
         start.energy += f * r.energy;
         start.co2 += f * r.co2;
@@ -735,7 +743,7 @@ HelpersMOVES::updateState(const SUMOEmissionClass c, EnergyParams* param, const 
     } else if (st->offSince < 0) {
         if (!myHaveHotelling && cd.sourceType == HOTELLING_SOURCE_TYPE && param->getStopDuration() >= myHotellingThreshold) {
             // without the hotelling tables it is unknown whether the truck hotels: which fuels have a mix is in them
-            throw ProcessError("Cannot decide whether MOVES class '" + myEmissionClassStrings.getString(c) + "' hotels at a stop of " + toString(param->getStopDuration()) + " s: the data directory '" + myDir + "' has no hotelling.csv and hotelling_mix.csv, so every class of source type 62 is refused at such a stop, whatever its fuel (write it again with tools/emissions/moves/importer.py, or keep every stop engine off with --moves-hotelling-threshold 1e9).");
+            throw ProcessError(TLF("Cannot decide whether MOVES class '%' hotels at a stop of % s: the data directory '%' has no hotelling.csv and hotelling_mix.csv, so every class of source type 62 is refused at such a stop, whatever its fuel (write it again with tools/emissions/moves/importer.py, or keep every stop engine off with --moves-hotelling-threshold 1e9).", myEmissionClassStrings.getString(c), toString(param->getStopDuration()), myDir));
         }
         // the period began in the first step after the last call: this one for a lane stop, the first parked step
         // for a vehicle that was parked off the road (no calls while parked)
@@ -832,7 +840,7 @@ HelpersMOVES::initState(const SUMOEmissionClass c, EnergyParams* param, const SU
         try {
             marked = StringUtils::toBool(start);
         } catch (const ProcessError&) {
-            throw ProcessError("The parameter moves.start must be true or false, found '" + start + "'.");
+            throw ProcessError(TLF("The parameter moves.start must be true or false, found '%'.", start));
         }
         if (!marked) {
             if (!soak.empty() && !myWarnedSoakWithoutStart.exchange(true)) {
@@ -848,7 +856,7 @@ HelpersMOVES::initState(const SUMOEmissionClass c, EnergyParams* param, const SU
                 minutes = -1.;
             }
             if (!(minutes >= 0.)) {
-                throw ProcessError("The parameter moves.soak must be a number of minutes that is not negative, found '" + soak + "'.");
+                throw ProcessError(TLF("The parameter moves.soak must be a number of minutes that is not negative, found '%'.", soak));
             }
         }
         // the insertion step has no device or mean-data update: the start goes to the second at or after the next step
@@ -1040,7 +1048,7 @@ HelpersMOVES::hotelling(const SUMOEmissionClass c, const ClassData& cd, const Po
             continue;
         }
         if (e == PollutantsInterface::ELEC && i == SHORE_POWER) {
-            // shore power is grid electricity for any fuel, at the plug (ruling R1): kJ/h -> Wh/s
+            // shore power is grid electricity drawn at the plug whatever the vehicle's fuel: kJ/h -> Wh/s
             result += f * rates[i].energy / 3.6 / SECONDS_PER_HOUR;
         } else {
             result += f * emission(c, cd, e, rates[i], SECONDS_PER_HOUR) * (pm10 && e == PollutantsInterface::PM_X ? cd.hotellingPM10[i] : 1.);

@@ -95,8 +95,9 @@ protected:
     //@}
 
 private:
-    /// @brief resets the history of a trajectory whose row is not later than its previous one, and warns once
-    void checkRowTime(const std::string& id, const SUMOTime t);
+    /// @brief resets the history of a trajectory of a stateful emission class whose row is not later than its previous
+    /// one, and warns once; other classes are left as they are
+    void checkRowTime(const std::string& id, const SUMOEmissionClass c, const SUMOTime t);
 
     /// @brief advances the state of the trajectory's own parameters (stateful models only) and returns the ones to use
     EnergyParams* updateState(const std::string& id, const SUMOEmissionClass c, EnergyParams* params, const SUMOTime t,

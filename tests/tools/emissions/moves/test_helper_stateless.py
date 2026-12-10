@@ -18,7 +18,8 @@
 """
 Drives the C++ MOVES emission helper through bin/emissionsMap and bin/emissionsDrivingCycle on the
 fictional data directory of synthetic.py. Without per-vehicle state the helper uses the stateless mode
-(spec 5.4 step 5), so CO2 in mg/s reads back the operating mode id. Skipped when the binaries are not built.
+(no history, acceleration over one second, the condition of hour 0), so CO2 in mg/s reads back the operating
+mode id. Skipped when the binaries are not built.
 """
 import math
 import os
@@ -34,10 +35,12 @@ sys.path.insert(0, os.path.join(HERE, '..', '..', '..', '..', 'tools'))
 sys.path.insert(0, HERE)
 from emissions.moves.opmode import Physics, assign_modes, running_mode  # noqa: E402
 import synthetic  # noqa: E402
+import sumolib  # noqa: E402
 
+# the binaries of this tree unless <NAME>_BINARY says otherwise (checkBinary also adds .exe on Windows)
 BIN = os.path.join(HERE, '..', '..', '..', '..', 'bin')
-EMISSIONS_MAP = os.path.join(BIN, 'emissionsMap')
-DRIVING_CYCLE = os.path.join(BIN, 'emissionsDrivingCycle')
+EMISSIONS_MAP = sumolib.checkBinary('emissionsMap', BIN)
+DRIVING_CYCLE = sumolib.checkBinary('emissionsDrivingCycle', BIN)
 MPH = 0.44704
 PHYS = Physics(*synthetic.PHYSICS)
 # Optional: a CSV with columns trace,second,speed_mph,grade_pct (e.g. MOVES drive schedules kept outside the repo).
@@ -360,7 +363,7 @@ class TestOpModeCoverage(unittest.TestCase):
     by the speed change of its last second. CO2 in mg/s is the mode id. Expected modes come from opmode.py."""
 
     RUNNING = (0, 1, 11, 12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 27, 28, 29, 30, 33, 35, 37, 38, 39, 40)
-    # (speed class lower edge, [(VSP lower edge, mode)]) as the spec gives them, written out again here
+    # (speed class lower edge, [(VSP lower edge, mode)]) as MOVES defines them, written out again here
     CLASSES = ((1.0, [(None, 11), (0.0, 12), (3.0, 13), (6.0, 14), (9.0, 15), (12.0, 16)]),
                (25.0, [(None, 21), (0.0, 22), (3.0, 23), (6.0, 24), (9.0, 25), (12.0, 27), (18.0, 28), (24.0, 29),
                        (30.0, 30)]),

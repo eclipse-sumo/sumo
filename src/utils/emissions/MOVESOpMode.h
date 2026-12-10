@@ -26,7 +26,7 @@
 // ===========================================================================
 /**
  * @class MOVESOpMode
- * @brief The per-second MOVES running operating-mode rules (design spec 5.4).
+ * @brief The per-second MOVES running operating-mode rules.
  *
  * Speeds and speed differences are in mph and mph/s, slopes in radians.
  */
@@ -76,7 +76,7 @@ public:
      * @return 400 for a stopped vehicle, else 401-416 by the 5 mph speed bands (lower edge inclusive)
      * @note The band follows the instantaneous speed of each second, a deliberate choice: constant-speed links agree
      * with MOVES, a MOVES drive-schedule link applies one band from its mean speed to every second (so it also books
-     * tire wear while stood in a queue; SUMO is 3-9 % below on the phase 1 traces). 0 < v < 0.1 mph is band 401.
+     * tire wear while stood in a queue; SUMO is 3-9 % below on stop-and-go traces). 0 < v < 0.1 mph is band 401.
      */
     static int tireMode(const double speed);
 
