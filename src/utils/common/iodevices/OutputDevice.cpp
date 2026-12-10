@@ -236,7 +236,7 @@ OutputDevice::writeXMLHeader(const std::string& rootElement,
                              bool includeConfig) {
     if (schemaFile != "") {
         attrs[SUMO_ATTR_XMLNS] = "http://www.w3.org/2001/XMLSchema-instance";
-        attrs[SUMO_ATTR_SCHEMA_LOCATION] = "http://sumo.dlr.de/xsd/" + schemaFile;
+        attrs[SUMO_ATTR_SCHEMA_LOCATION] = "http://sumo.dlr.de/xsd/" + schemaFile; // NOSONAR S5332 Xerces-C cannot handle https in schemata properly
     }
     return myFormatter->writeXMLHeader(getOStream(), rootElement, attrs, includeConfig);
 }

@@ -17,7 +17,7 @@ runs:
         fi
         archive="$RUNNER_TEMP/SUMOLibraries.zip"
         if gh release download "${release[@]}" --repo "$repo" --pattern "SUMOLibraries*.zip" --output "$archive"; then
-          unzip -q -o "$archive"
+          7z x -y "$archive"
         elif [ -n "$SUMO_LIBRARIES_COMMIT" ]; then
           run_id=$(gh run list --repo "$repo" --workflow "package.yml" --commit "$SUMO_LIBRARIES_COMMIT" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
           if [ -z "$run_id" ]; then
