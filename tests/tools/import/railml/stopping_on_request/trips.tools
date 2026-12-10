@@ -12,8 +12,8 @@
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <trip id="train" depart="08:00:00" departPos="stop" type="DEFAULT_RAILTYPE">
         <stop trainStop="start"  until="08:00:00"/>  <!-- Start -->
-        <stop trainStop="request"  arrival="08:04:00" until="08:05:00"/>  <!-- Request -->
-        <stop trainStop="request_numeric"  arrival="08:09:00" until="08:10:00"/>  <!-- Request numeric -->
+        <stop trainStop="request"  arrival="08:04:00" until="08:05:00" onDemand="true"/>  <!-- Request -->
+        <stop trainStop="request_numeric"  arrival="08:09:00" until="08:10:00" onDemand="true"/>  <!-- Request numeric -->
         <stop trainStop="regular"  arrival="08:14:00" until="08:15:00"/>  <!-- Regular -->
         <stop trainStop="regular_numeric"  arrival="08:19:00" until="08:20:00"/>  <!-- Regular numeric -->
         <stop trainStop="passing"  until="08:23:00" speed="999"/>  <!-- Passing -->
