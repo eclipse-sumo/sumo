@@ -22,6 +22,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/sysframe/XMLHelpers.h>
 #include "PointOfInterest.h"
 
 
@@ -163,7 +164,7 @@ PointOfInterest::writeXML(OutputDevice& out, const bool geo, const double zOffse
     if (getHeight() != Shape::DEFAULT_IMG_HEIGHT) {
         out.writeAttr(SUMO_ATTR_HEIGHT, getHeight());
     }
-    writeParams(out);
+    XMLHelpers::writeParams(out, *this);
     out.closeTag();
 }
 

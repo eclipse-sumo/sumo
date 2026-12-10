@@ -1,3 +1,6 @@
+# state tests that are only needed for meso
+meso
+
 # test state saving with persons
 persons
 
@@ -131,7 +134,6 @@ arrivalPos_random
 
 # ensure that insertionChecks are loaded
 insertionChecks
-
 edge_missing
 edge_length_different
 meso_lane_queue_differs
@@ -158,20 +160,3 @@ cch_vTypeDistribution
 
 # vehicles waiting for insertion do not repeat their pre-insertion reroute after loading state (#18366)
 preinsertion_reroute
-
-# vehicles leaving a jam over a short edge keep their jam flag when loading state (#18362)
-meso_jam_flag
-
-# simultaneous events keep their order when loading state (#18363)
-meso_event_order
-
-# meso-ltm keeps the gap times of its queues and the unqueued event times of vehicles when loading state (#18364)
-meso_ltm_queue_state
-
-# actuated traffic lights keep the detections of their detectors when loading state
-meso_actuated_detectors
-# tripinfo devices that were added when loading state keep their values and the meso timeLoss when saving and loading again
-meso_tripinfo_state
-
-# the tripinfo device's reminder state survives loading state
-meso_tripinfo_vss

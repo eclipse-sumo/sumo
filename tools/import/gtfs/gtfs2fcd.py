@@ -109,6 +109,11 @@ def groupRoutes(options, full_data_merged):
                                "block", "fareZone", "fareSymbol", "startFare", "fcdtime"])
     vehicles = defaultdict(list)  # mode -> [(trip_id, route_id, depart, line_id, params, color), ...]
     routes = defaultdict(lambda: defaultdict(list))  # mode -> trip_id -> [Stop, ...]
+    vtypes = {}
+
+    has_cat = 'vehicle_category_id' in full_data_merged.columns
+    has_cap = 'person_capacity' in full_data_merged.columns
+    has_cat_name = 'vehicle_category_name' in full_data_merged.columns
 
     modes = options.modes.split(",")
     timeIndex = 0
@@ -124,10 +129,19 @@ def groupRoutes(options, full_data_merged):
             lastIndex = None
             lastArrival = None
             lastStop = None
+            cat_id = ""
+            person_cap = ""
+            cat_name = ""
             for idx, d in data.sort_values(by=['stop_sequence']).iterrows():
                 mode = GTFS2OSM_MODES[d.route_type]
                 if mode not in modes:
                     continue
+                if has_cat and not cat_id and d.vehicle_category_id:
+                    cat_id = d.vehicle_category_id
+                if has_cap and not person_cap and d.person_capacity:
+                    person_cap = d.person_capacity
+                if has_cat_name and not cat_name and d.vehicle_category_name:
+                    cat_name = d.vehicle_category_name
 
                 if d.stop_sequence == lastIndex:
                     print("Invalid stop_sequence in input for trip %s" % trip_id, file=sys.stderr)
@@ -187,9 +201,11 @@ def groupRoutes(options, full_data_merged):
                                ("gtfs.origin_depart", options.ft(firstDep)),
                                ("gtfs.destination_stop", lastStop),
                                ("gtfs.destination_arrrival", options.ft(lastArrival))]
+                vtype = gtfsutils.register_vtype(vtypes, mode, cat_id, person_cap, cat_name)
                 color = gtfsutils.getRouteColor(getattr(data.iloc[0], 'route_color', None))
-                vehicles[mode].append((trip_id, routeID, firstDep, lineID, params, color))
+                vehicles[mode].append((trip_id, routeID, vtype, firstDep, lineID, params, color))
 
+    options._vtypes = vtypes
     return vehicles, routes
 
 
@@ -222,10 +238,10 @@ def writeVehicles(options, vehicles):
         filePrefix = os.path.join(options.fcd, mode)
         tripFile = io.open(filePrefix + '.rou.xml', 'w', encoding="utf8")
         tripFile.write(u"<routes>\n")
-        for trip_id, routeID, depart, lineID, params, color in vehicles[mode]:
+        for trip_id, routeID, vtype, depart, lineID, params, color in vehicles[mode]:
             colorAttr = ' color="%s"' % color if color is not None else ""
             tripFile.write(u'    <vehicle id="%s" route="%s" type="%s" depart="%s" line="%s"%s>\n' % (
-                trip_id, routeID, mode, depart, lineID, colorAttr))
+                trip_id, routeID, vtype, depart, lineID, colorAttr))
             for k, v in params:
                 tripFile.write(u'        <param key="%s" value=%s/>\n' % (k, sumolib.xml.quoteattr(str(v), True)))
             tripFile.write(u'    </vehicle>\n')
@@ -243,7 +259,7 @@ def main(options):
             os.makedirs(options.fcd)
         writeFCD(options, routes)
         writeVehicles(options, vehicles)
-        gtfsutils.write_vtypes(options, sorted(vehicles.keys()))
+        gtfsutils.write_vtypes(options, getattr(options, "_vtypes", sorted(vehicles.keys())))
     return True
 
 

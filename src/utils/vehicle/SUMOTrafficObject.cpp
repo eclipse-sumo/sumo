@@ -56,7 +56,9 @@ SUMOTrafficObject::getStringParam(const std::string& paramName, const bool requi
 
 double
 SUMOTrafficObject::getFloatParam(const std::string& paramName, const bool required, const double deflt, bool checkDist) const {
-    const std::string val = getStringParam(paramName, required, toString(deflt, 16));
+    // formatting the default is expensive (INVALID_DOUBLE has 309 digits), so only do it if getStringParam returns it
+    const bool useDefault = !getParameter().hasParameter(paramName) && !getVTypeParameter().hasParameter(paramName) && !OptionsCont::getOptions().exists(paramName);
+    const std::string val = getStringParam(paramName, required, useDefault ? toString(deflt, 16) : "");
     if (!checkDist) {
         try {
             return StringUtils::toDouble(val);

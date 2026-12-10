@@ -183,7 +183,15 @@ TEST(StringUtils, test_parseSpeed) {
     EXPECT_EQ(1., StringUtils::parseSpeed("3.6 km/h"));
     EXPECT_EQ(1., StringUtils::parseSpeed("3.6 kmh"));
     EXPECT_EQ(1., StringUtils::parseSpeed("3.6 kmph"));
+    EXPECT_EQ(1., StringUtils::parseSpeed("3.6 KM/H"));
+    EXPECT_EQ(1., StringUtils::parseSpeed("3.6 KMH"));
+    EXPECT_EQ(1., StringUtils::parseSpeed("1 M/S"));
     EXPECT_DOUBLE_EQ(1.609344 / 3.6, StringUtils::parseSpeed("1 mph"));
+    EXPECT_DOUBLE_EQ(1.609344 / 3.6, StringUtils::parseSpeed("1 MPH"));
+    EXPECT_DOUBLE_EQ(1.852 / 3.6, StringUtils::parseSpeed("1 knots"));
+    EXPECT_DOUBLE_EQ(1.852 / 3.6, StringUtils::parseSpeed("1 knot"));
+    EXPECT_DOUBLE_EQ(1.852 / 3.6, StringUtils::parseSpeed("1 kts"));
+    EXPECT_DOUBLE_EQ(1.852 / 3.6, StringUtils::parseSpeed("1 KT"));
     EXPECT_THROW(StringUtils::parseSpeed(""), EmptyData);
     EXPECT_THROW(StringUtils::parseSpeed("1xm"), NumberFormatException);
 }
