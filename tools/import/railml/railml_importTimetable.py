@@ -62,6 +62,8 @@ def get_options(args=None, only_known=False):
                     help="Write debugging information for the given train ID")  # noqa
     op.add_argument("-w", "--waypoints", action="store_true",
                     default=False, help="write waypoints in addition to stops")
+    op.add_argument("--include-canceled", action="store_true", dest="includeCanceled",
+                    default=False, help="also import canceled trains and train parts")
     op.add_argument("-v", "--verbose", action="store_true",
                     default=False, help="tell me what you are doing")
 
@@ -162,6 +164,11 @@ def readTrainParts(options, periods):
             period = periods[tp.operatingPeriodRef[0].ref]
             tp.skip = True
             tp.dateOK = dateMatch(period, options.date)
+            tp.runsToday = tp.dateOK
+            tp.canceled = tp.dateOK and tp.cancellation in ("true", "1")
+            if tp.canceled and not options.includeCanceled:
+                # only this part is dropped, the other parts of the train are still imported
+                tp.dateOK = False
             if tp.dateOK:
                 nDateOK += 1
             trainParts[tp.id] = tp
@@ -173,7 +180,9 @@ def readTrainParts(options, periods):
 
 def readTrains(options, trainParts):
     trains = dict()  # id -> train
-    nTrains = 0 
+    nTrains = 0
+    options.canceledTrains = []
+    nPartlyCanceled = 0
     trainTypes = defaultdict(lambda : 0)
     for infile in options.infile:
         for train in parse(infile, 'train', ignoreXmlns=True):
@@ -181,20 +190,31 @@ def readTrains(options, trainParts):
             train.params = dict()
             nTrains += 1
             foundParts = False
+            if any(trainParts[tpRef.ref].canceled for tps in train.trainPartSequence for tpRef in tps.trainPartRef):
+                nPartlyCanceled += 1
             for tps in train.trainPartSequence:
                 for tpRef in tps.trainPartRef:
-                    if trainParts[tpRef.ref].dateOK:
+                    if trainParts[tpRef.ref].runsToday:
                         # keep train if at least one part is operational
                         foundParts = True
                         #train.params['activePart'] = tpRef.ref
                         break
             if foundParts:
-                trains[train.id] = train
+                if not options.includeCanceled and (train.cancellation in ("true", "1") or
+                                                    not any(trainParts[tpRef.ref].dateOK
+                                                            for tps in train.trainPartSequence
+                                                            for tpRef in tps.trainPartRef)):
+                    options.canceledTrains.append(train.id)
+                else:
+                    trains[train.id] = train
 
     if options.verbose:
         typesStr = ','.join(['%s:%s' % kv for kv in trainTypes.items()])
         nKeptOp = len([t for t in trains.values() if t.type == "operational"])
         print("Read %s trains (%s) and found %s operational trains that run on %s" % (nTrains, typesStr, nKeptOp, options.date))
+        if options.canceledTrains or nPartlyCanceled:
+            print("Excluded %s canceled trains and the canceled parts of %s trains (use --include-canceled to import them)" %
+                  (len(options.canceledTrains), nPartlyCanceled))
     return trains
 
 
@@ -494,6 +514,8 @@ def writeTrains(options, trains, trainParts, stops, ocpInfos, categories):
                 fout.write(' ' * 8 + '<param key="%s" value="%s"/>\n' % kv)
 
             fout.write('    </trip>\n')
+        for trainID in options.canceledTrains:
+            fout.write('    <!-- canceled train %s -->\n' % trainID)
         fout.write('</routes>\n')
 
     if options.verbose and nSkipped > 0:
