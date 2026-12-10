@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-10 11:20:22.246596 by Eclipse SUMO railml_importTimetable.py v1_29_0+0147-1edaead839a
+<!-- generated on 2026-12-10 13:16:23.607488 by Eclipse SUMO railml_importTimetable.py v1_29_0+0152-e181024feb5
 <configuration>
     <infile value="input_data.xml"/>
     <date value="20261203"/>
@@ -15,7 +15,7 @@
             <param key="published.arrival" value="08:10:00"/>
             <param key="published.departure" value="08:12:00"/>
         </stop>
-        <stop trainStop="ocp-D"  arrival="08:20:00" duration="30"/>  <!-- Dorf -->
+        <stop trainStop="ocp-D"  arrival="08:20:00" duration="30" onDemand="true"/>  <!-- Dorf -->
     </trip>
     <trip id="tr-1001" depart="09:00:00" departPos="stop" type="DEFAULT_RAILTYPE">
         <stop trainStop="ocp-A"  until="09:00:00" line="EX"/>  <!-- Aachen -->
