@@ -276,6 +276,12 @@ class TestVTypes(FleetTestBase):
         self.assertIn("excluded", out)
         self.assertIn("engTech 40", out)
 
+    def test_excluded_share_message(self):
+        # the printed figure is the share of fleet_mix (population times usage per class), so say so
+        code, out, err = run_cli(["--dump", self.dump_path, "--year", str(YEAR), "--vtypes", self.path("v.xml")])
+        self.assertEqual(code, 0, err)
+        self.assertIn("% of the fleet mix", out)
+
     def test_custom_dist_id(self):
         root = self.vtypes(["--dist-id", "mine"])
         self.assertEqual(root.find("vTypeDistribution").get("id"), "mine")
@@ -418,6 +424,34 @@ class TestAssignment(FleetTestBase):
         v = ET.parse(out).getroot().find("vehicle")
         self.assertEqual((v.get("depart"), v.get("route")), ("3", "r"))
         self.assertTrue(v.get("type").startswith("moves_"))
+
+    def test_attribute_values_with_markup_are_kept(self):
+        """'>' is legal inside an attribute value and ' type=' or ' id=' may appear inside another attribute's value:
+        the type must be set on the vehicle itself (not inside the value, which would corrupt the file or leave the
+        old type) and every other attribute kept as it was; a vehicle inside CDATA is text, not a vehicle."""
+        src = self.path("gt.rou.xml")
+        with open(src, "w") as f:
+            f.write('<routes>\n  <route id="r" edges="a b"/>\n'
+                    '  <vehicle id="v1" note="x>y" depart="3" route="r"/>\n'
+                    '  <vehicle id="v2" note=" type=\'decoy\' id=\'fake\'" type="old" depart="3" route="r"/>\n'
+                    '  <trip id="t1" note="a>b" depart="4" from="a" to="b"></trip>\n'
+                    '  <param key="k"><![CDATA[<vehicle id="c" depart="0">]]></param>\n'
+                    '</routes>\n')
+        out = self.path("gt_out.rou.xml")
+        code, _, err = run_cli(["--dump", self.dump_path, "--year", str(YEAR), "--assign-routes", src, out,
+                                "--seed", "1"])
+        self.assertEqual(code, 0, err)
+        root = ET.parse(out).getroot()
+        got = {v.get("id"): v for v in root if v.tag in ("vehicle", "trip")}
+        self.assertEqual(set(got), {"v1", "v2", "t1"})
+        self.assertEqual(got["v1"].get("note"), "x>y")
+        self.assertEqual(got["v2"].get("note"), " type='decoy' id='fake'")
+        self.assertEqual(got["t1"].get("note"), "a>b")
+        pick = fleet.make_picker(fleet.fleet_mix(self.db, YEAR), 1)
+        for vid, v in got.items():
+            self.assertEqual(v.get("type"), "moves_" + pick(vid).name(), vid)    # picked by the real id
+        with open(out) as f:
+            self.assertIn('<![CDATA[<vehicle id="c" depart="0">]]>', f.read())
 
     def test_flows_are_refused(self):
         src = self.path("f.rou.xml")
@@ -682,6 +716,17 @@ class TestStarts(FleetTestBase):
         self.assertEqual([c.tag for c in embedded].count("route"), 1)    # existing children are kept
         self.assertEqual([c.tag for c in embedded].count("stop"), 1)
         self.assertEqual(len([c for c in embedded if c.tag == "param"]), 1)
+
+    def test_starts_inner_with_markup_in_attribute_values(self):
+        """A '>' inside an attribute value must not cut the vehicle's tag short: the start param goes after the whole
+        opening tag (not inside the value) and the attribute is kept."""
+        routes = self.ROUTES.replace('id="inner_ref"', 'id="inner_ref" note="a>b"').replace(
+            'id="inner_trip"', 'id="inner_trip" note="c>d"')
+        code, err, out = self.run_starts(routes, "--starts", "inner", "--net", NET)
+        self.assertEqual(code, 0, err)
+        self.assertEqual(self.marked(out), self.INNER)
+        notes = {v.get("id"): v.get("note") for v in ET.parse(out).getroot() if v.get("note")}
+        self.assertEqual(notes, {"inner_ref": "a>b", "inner_trip": "c>d"})
 
     def test_starts_default_marks_nothing(self):
         code, err, out = self.run_starts()

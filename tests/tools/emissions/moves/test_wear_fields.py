@@ -19,8 +19,8 @@
 The per-vehicle PM components of MOVES (phase 3 spec 4.2 and 9): with a data directory that has the wear tables, the
 emissions device of a MOVES vehicle sums the exhaust (running + start), brake and tire PM of every step and writes them
 as PMx_exhaust_abs, PMx_brake_abs, PMx_tire_abs in its tripinfo <emissions> element; TraCI reads the running totals as
-device.emissions.PMx_exhaust / PMx_brake / PMx_tire. They are the components whatever --moves.pm says, so the PM a
-study attributes to brakes and tires is there without a second run, and with --moves.pm total they add up to PMx.
+device.emissions.PMx_exhaust / PMx_brake / PMx_tire. They are the components whatever --moves-pm says, so the PM a
+study attributes to brakes and tires is there without a second run, and with --moves-pm total they add up to PMx.
 Without the wear tables (a phase 1/2 directory) and for any other model the output is the one before phase 3. The
 fictional data directory is the one of synthetic.py (see test_wear_sim.py). Skipped when the binaries are not built.
 """
@@ -90,7 +90,7 @@ class TestWearFields(unittest.TestCase):
                         "--emission-output.precision", "6", "--precision", "6",
                         "--tripinfo-output", prefix + ".tripinfo.xml", "--tripinfo-output.write-unfinished",
                         "--device.emissions.probability", "1", "--no-step-log", "--seed", "1", "-e", str(end)] + (
-                            ["--moves.pm", pm] if pm else []) + list(extra)
+                            ["--moves-pm", pm] if pm else []) + list(extra)
 
     def sumo(self, name, body, end=60, pm=None, data=None, extra=()):
         """run bin/sumo; {vehicle id: the attributes of its tripinfo <emissions>} and the tripinfo path"""
@@ -108,7 +108,7 @@ class TestWearFields(unittest.TestCase):
     # ---- tripinfo ------------------------------------------------------------------------------------------
 
     def test_tripinfo_has_components_summing_to_pmx_total(self):
-        # with --moves.pm total the components are a split of PMx: exhaust + brake + tire = PMx (output precision
+        # with --moves-pm total the components are a split of PMx: exhaust + brake + tire = PMx (output precision
         # and a relative 1e-9), each of them non-zero, written after the existing attributes; the same in the
         # mesoscopic model, whose device sums them through its own path
         trips = {}
@@ -127,15 +127,15 @@ class TestWearFields(unittest.TestCase):
                            "the start's exhaust PM")
 
     def test_components_independent_of_moves_pm(self):
-        # spec 9: the fields are always the components; --moves.pm only chooses what PMx is
+        # spec 9: the fields are always the components; --moves-pm only chooses what PMx is
         runs = {pm: self.sumo("indep_" + pm, drive_body(), pm=pm)[0]["v"]
                 for pm in ("exhaust", "brake", "tire", "total")}
         default = self.sumo("indep_default", drive_body())[0]["v"]
         for pm, em in runs.items():
             for f in FIELDS:
-                self.assertEqual(em[f], default[f], "%s with --moves.pm %s" % (f, pm))
+                self.assertEqual(em[f], default[f], "%s with --moves-pm %s" % (f, pm))
         for p in PARTS:
-            self.assertEqual(runs[p]["PMx_abs"], runs[p]["PMx_%s_abs" % p], "--moves.pm %s" % p)
+            self.assertEqual(runs[p]["PMx_abs"], runs[p]["PMx_%s_abs" % p], "--moves-pm %s" % p)
         self.assert_sum_is_pmx(runs["total"], "total")
 
     def test_ev_has_wear_but_no_exhaust(self):
@@ -163,7 +163,7 @@ class TestWearFields(unittest.TestCase):
         self.assertGreater(float(em["electricity_abs"]), 0.0, "the EV drives on electricity")
 
     def test_non_moves_vehicle_unaffected(self):
-        # Review Focus 5: an HBEFA4 vehicle next to a MOVES one, with --moves.pm total: no error, no component
+        # Review Focus 5: an HBEFA4 vehicle next to a MOVES one, with --moves-pm total: no error, no component
         # fields, the same emissions as in a run without the MOVES options; the MOVES vehicle has its fields
         trip, _ = self.sumo("hbefa_total", hbefa_body(), pm="total")
         plain, _ = self.sumo("hbefa_plain", hbefa_body())
@@ -175,8 +175,9 @@ class TestWearFields(unittest.TestCase):
 
     def test_no_fields_without_wear_tables(self):
         # a phase 2 data directory (no wear tables) gives the phase 2 tripinfo byte for byte
-        # (data/no_wear.tripinfo.xml, written by the binary before this change, from the root element on) and the
-        # phase 2 emission-output; a directory with the wear tables adds only the three fields
+        # (data/no_wear.tripinfo.xml, from the root element on; regenerated with the binary of 48ad43e78, the
+        # sampling-instant fix, and checked against opmode.py for vehicle g) and the phase 2 emission-output;
+        # a directory with the wear tables adds only the three fields
         def run(name, data):
             rou = os.path.join(self.tmp, name + ".rou.xml")
             with open(rou, "w") as f:
@@ -212,7 +213,7 @@ class TestWearFields(unittest.TestCase):
 
     def test_traci_device_parameters_running_totals(self):
         # device.emissions.PMx_exhaust / _brake / _tire are the running totals (mg) of the device: never
-        # decreasing, after every step their sum is PMx of the emission-output rows of the steps so far (--moves.pm
+        # decreasing, after every step their sum is PMx of the emission-output rows of the steps so far (--moves-pm
         # total; the insertion row is not counted by the device), and at the end they are the tripinfo values.
         # Unknown keys and the keys on a non-MOVES vehicle are SUMO's usual unknown-key error.
         import traci

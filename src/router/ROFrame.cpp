@@ -98,17 +98,17 @@ ROFrame::fillOptions(OptionsCont& oc, const bool isDUA, const bool isMA) {
     oc.doRegister("moves-path", new Option_FileName());
     oc.addDescription("moves-path", "Input", TL("Determines where to load MOVES data directories (from the MOVES import tool) from"));
 
-    oc.doRegister("moves.time-offset", new Option_Float(0.));
-    oc.addDescription("moves.time-offset", "Input", TL("Seconds added to simulation time to get the time of day for MOVES conditions"));
+    oc.doRegister("moves-time-offset", new Option_Float(0.));
+    oc.addDescription("moves-time-offset", "Input", TL("Seconds added to simulation time to get the time of day for MOVES conditions"));
 
-    oc.doRegister("moves.pm", new Option_String("exhaust"));
-    oc.addDescription("moves.pm", "Input", TL("What MOVES classes report as PMx: exhaust (running and start), brake, tire or total (their sum)"));
+    oc.doRegister("moves-pm", new Option_String("exhaust"));
+    oc.addDescription("moves-pm", "Input", TL("What MOVES classes report as PMx: exhaust (running and start), brake, tire or total (their sum)"));
 
-    oc.doRegister("moves.pm-size", new Option_Float(2.5));
-    oc.addDescription("moves.pm-size", "Input", TL("The particle size of the MOVES PMx in um: 2.5 or 10"));
+    oc.doRegister("moves-pm-size", new Option_Float(2.5));
+    oc.addDescription("moves-pm-size", "Input", TL("The particle size of the MOVES PMx in um: 2.5 or 10"));
 
-    oc.doRegister("moves.hotelling-threshold", new Option_Float(3600.));
-    oc.addDescription("moves.hotelling-threshold", "Input", TL("Stops of MOVES long-haul trucks planned for at least this many seconds are hotelling (extended idle, APU, shore power)"));
+    oc.doRegister("moves-hotelling-threshold", new Option_Float(3600.));
+    oc.addDescription("moves-hotelling-threshold", "Input", TL("Stops of MOVES long-haul trucks planned for at least this many seconds are hotelling (extended idle, APU, shore power)"));
 
     if (isDUA || isMA) {
         oc.doRegister("weight-files", 'w', new Option_FileName());

@@ -248,6 +248,19 @@ class TestWearRates(WearCase):
         with self.assertRaisesRegex(KeyError, "2019"):
             wear.wear_rates(db, sc, orphan, cond, hour=16)
 
+    def test_missing_brake_row_in_a_moves_brake_mode_raises(self):
+        # MOVES has a brake rate in these modes: a hole is a broken database, not 0 g/h (other modes have none: 0)
+        bin_ = running.source_bin_id(1, 1, 20, 38)
+        for op in (0, 1, 11, 21, 33, 501):
+            with self.subTest(opMode=op):
+                self.t = wear_world()
+                rows = self.t["emissionrate"][1]
+                rows[:] = [r for r in rows if not (r[0] == bin_ and r[1] == BRAKE and r[2] == op)]
+                with self.assertRaisesRegex(KeyError, r"opMode %d.*%s" % (op, GAS.name())):
+                    self.rates()
+        self.t = wear_world()
+        self.assertEqual(self.rates()["brake"][12], 0.0)
+
 
 class TestPM10Ratios(WearCase):
 

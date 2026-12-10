@@ -16,8 +16,8 @@
 # @date    2026-12-04
 
 """
-MOVES brake and tire wear in bin/sumo (phase 3 spec 4.1 and 9): --moves.pm chooses what PMx is (exhaust, the
-default; brake; tire; total = exhaust + brake + tire) and --moves.pm-size its size (2.5, the default, or 10 through
+MOVES brake and tire wear in bin/sumo (phase 3 spec 4.1 and 9): --moves-pm chooses what PMx is (exhaust, the
+default; brake; tire; total = exhaust + brake + tire) and --moves-pm-size its size (2.5, the default, or 10 through
 the pm10.csv ratios). Brake wear follows the running opMode of the second, with 501 (standing still) kept apart from
 idle; tire wear the speed band of the second (400 standing still). Wear follows the vehicle's motion, not its engine:
 an engine-off stop on the lane still has the standing rates, a vehicle parked off the lane has none.
@@ -75,7 +75,7 @@ class TestWearSim(unittest.TestCase):
 
     def sumo(self, name, body, end, pm=None, size=None, data=None, net=FLAT_NET, extra=(), check=True,
              consistent=True, step=TS):
-        """Run bin/sumo with --moves.pm pm and --moves.pm-size size (not given when None); with check the run must
+        """Run bin/sumo with --moves-pm pm and --moves-pm-size size (not given when None); with check the run must
         succeed and with consistent the tripinfo device, the emission-output rows (without the insertion row, which
         the device does not count) and the edge mean-data must agree on every pollutant, PMx included"""
         prefix = os.path.join(self.tmp, name)
@@ -84,7 +84,7 @@ class TestWearSim(unittest.TestCase):
         with open(prefix + ".add.xml", "w") as f:
             f.write('<additional>\n  <edgeData id="ed" type="emissions" file="%s"/>\n</additional>\n'
                     % (prefix + ".edgedata.xml"))
-        options = (["--moves.pm", pm] if pm else []) + (["--moves.pm-size", size] if size else [])
+        options = (["--moves-pm", pm] if pm else []) + (["--moves-pm-size", size] if size else [])
         cmd = [SUMO, "-n", net, "-r", prefix + ".rou.xml", "-a", prefix + ".add.xml", "--moves-path",
                data or self.data, "--step-length", str(step), "--emission-output", prefix + ".emission.xml",
                "--emission-output.precision", "6", "--precision", "6", "--tripinfo-output", prefix + ".tripinfo.xml",
@@ -154,7 +154,7 @@ class TestWearSim(unittest.TestCase):
     # ---- composition ---------------------------------------------------------------------------------------
 
     def test_pm_total_is_exhaust_plus_brake_plus_tire(self):
-        # --moves.pm total is the sum of the three components in every consumer, and each component run reports
+        # --moves-pm total is the sum of the three components in every consumer, and each component run reports
         # only its own: brake and tire are not exhaust (the departure books a start, part of exhaust)
         body = self.drive_body(params(start="true", soak="800"))
         runs = {pm: self.sumo("total_" + pm, body, 60, pm=pm) for pm in ("exhaust", "brake", "tire", "total")}
@@ -222,22 +222,23 @@ class TestWearSim(unittest.TestCase):
         run = self.sumo("nopm10_10", body, 60, size="10", data=nopm10, check=False)
         self.assertNotEqual(run.returncode, 0, run.stdout)
         self.assertIn("pm10.csv", run.stdout)
-        for option, value in (("--moves.pm", "brakes"), ("--moves.pm-size", "5")):
+        for option, value in (("--moves-pm", "brakes"), ("--moves-pm-size", "5")):
             run = self.sumo("bad" + option, body, 60, extra=[option, value], check=False)
             self.assertNotEqual(run.returncode, 0, run.stdout)
             self.assertIn(option[2:], run.stdout)
             self.assertIn(value, run.stdout)
 
     def test_default_option_byte_identical_with_wear_tables(self):
-        # with the wear tables present and --moves.pm exhaust, the emission-output is the phase 2 pin
-        # (data/no_start.emission.xml, from the root element on), and the edge mean-data and tripinfo of a run equal
+        # with the wear tables present and --moves-pm exhaust, the emission-output is the phase 2 pin
+        # (data/no_start.emission.xml, from the root element on; regenerated with the binary of 48ad43e78, the
+        # sampling-instant fix), and the edge mean-data and tripinfo of a run equal
         # those of a phase 2 directory byte for byte, except for the PM component fields that the tripinfo has with
         # the wear tables (spec 9, test_wear_fields.py)
         rou = os.path.join(self.tmp, "pin.rou.xml")
         with open(rou, "w") as f:
             f.write('<routes>\n%s</routes>\n' % pin_body())
         out = os.path.join(self.tmp, "pin.emission.xml")
-        r = run_to_end(pin_cmd(rou, self.data, out) + ["--moves.pm", "exhaust"])
+        r = run_to_end(pin_cmd(rou, self.data, out) + ["--moves-pm", "exhaust"])
         self.assertEqual(r.returncode, 0, r.stdout)
         tag = "<emission-export"
         with open(out) as f:

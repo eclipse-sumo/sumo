@@ -4653,11 +4653,14 @@ MSVehicle::executeMove() {
 
     // Emission models with a per-vehicle state (MOVES operating modes) advance it exactly once per step, here
     // before the vehicle's speed or position change: every consumer of this step (the emission device's notifyMove
-    // below, the end-of-step outputs, TraCI) then sees the state belonging to the step's begin time.
+    // below, the end-of-step outputs, TraCI) then sees the same state. The speed and slope here are the state the
+    // previous step wrote (its outputs at SIMSTEP - DELTA_T), so that is their sample time; this step moves the
+    // vehicle from it to the state written at SIMSTEP.
     // Mesoscopic vehicles never get here and keep the stateless fallback of the model.
     if (PollutantsInterface::needsState(myType->getEmissionClass())) {
         try {
-            PollutantsInterface::updateState(myType->getEmissionClass(), getEmissionParameters(), SIMSTEP, getSpeed(), getSlope());
+            PollutantsInterface::updateState(myType->getEmissionClass(), getEmissionParameters(), SIMSTEP, SIMSTEP - DELTA_T,
+                                             getSpeed(), getSlope());
         } catch (const ProcessError& e) {
             // the model refuses a stop it cannot evaluate (MOVES hotelling without its tables): name the vehicle
             throw ProcessError(TLF("Vehicle '%': %", getID(), e.what()));

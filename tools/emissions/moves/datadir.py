@@ -94,10 +94,16 @@ def file_sha256(path):
 
 def physics_row(db, cls):
     """(A, B, C, mass, fixedMassFactor) of the sourceusetypephysics row covering the class's model year."""
-    for r in db.rows("sourceusetypephysics"):
-        if (r["sourceTypeID"] == cls.sourceType and r["regClassID"] == cls.regClass
-                and r["beginModelYearID"] <= cls.modelYear <= r["endModelYearID"]):
-            return (r["rollingTermA"], r["rotatingTermB"], r["dragTermC"], r["sourceMass"], r["fixedMassFactor"])
+    found = [r for r in db.rows("sourceusetypephysics")
+             if r["sourceTypeID"] == cls.sourceType and r["regClassID"] == cls.regClass
+             and r["beginModelYearID"] <= cls.modelYear <= r["endModelYearID"]]
+    if len(found) > 1:
+        raise ValueError("class %s: %d sourceusetypephysics rows cover model year %d (model years %s): the road "
+                         "load is ambiguous" % (cls.name(), len(found), cls.modelYear,
+                                                " and ".join("%d-%d" % (r["beginModelYearID"], r["endModelYearID"])
+                                                             for r in found)))
+    for r in found:
+        return (r["rollingTermA"], r["rotatingTermB"], r["dragTermC"], r["sourceMass"], r["fixedMassFactor"])
     raise KeyError("no physics row for sourceType %d, regClass %d, model year %d"
                    % (cls.sourceType, cls.regClass, cls.modelYear))
 
@@ -132,7 +138,7 @@ def compute(db, sc, classes):
     def attempt(cls, what):
         try:
             return what()
-        except (KeyError, ValueError, StopIteration) as e:
+        except (KeyError, ValueError, StopIteration, ArithmeticError) as e:
             msg = str(e.args[0]) if e.args and not isinstance(e, StopIteration) else "missing fuel or county rows"
             failures.setdefault(cls.name(), msg if cls.name() in msg else "class %s: %s" % (cls.name(), msg))
             return None

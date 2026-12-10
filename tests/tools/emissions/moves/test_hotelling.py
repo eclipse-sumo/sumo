@@ -235,6 +235,21 @@ class TestHotellingMix(HotellingCase):
         with self.assertRaisesRegex(ValueError, "62_20_2_1_2005"):
             hotelling.hotelling_mix(self.db(), ClassKey(62, 20, 2, 1, 2005), sc)
 
+    def test_mix_over_one_refused(self):
+        # The fractions of a hotelling hour are shares of one hour, and 204 (engine off) makes up what the others
+        # leave. Over 1 the importer would book more than an hour of hotelling emissions for every hour parked, so
+        # the class's mix is refused naming the class; a sum up to 1 (rounding aside) is fine.
+        rows = self.t["hotellingactivitydistribution"][1]
+        rows[:] = [r for r in rows if not (r[1] == 2 and r[2] == 2010)]
+        self.add("hotellingactivitydistribution",
+                 *hotelling_mix_rows(990000, 2, [(2010, 2060, {200: 0.8, 201: 0.3, 203: 0.0, 204: 0.0})]))
+        with self.assertRaisesRegex(ValueError, "62_20_2_1_2018.*1.1"):
+            self.mix()
+        rows[:] = [r for r in rows if not (r[1] == 2 and r[2] == 2010)]
+        self.add("hotellingactivitydistribution",
+                 *hotelling_mix_rows(990000, 2, [(2010, 2060, {200: 0.8, 201: 0.2 + 1e-12, 203: 0.0, 204: 0.0})]))
+        self.assertAlmostEqual(sum(self.mix().values()), 1.0, places=9)
+
 
 class TestWarm(HotellingCase):
 

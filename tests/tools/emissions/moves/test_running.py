@@ -300,6 +300,59 @@ class TestChain(RunningCase):
         self.assertEqual(a, b)
 
 
+class TestFuelSupplyChecks(RunningCase):
+
+    def test_market_shares_must_sum_to_one(self):
+        # MOVES fuel supplies sum to 1 per fuel type, region, fuel year and month group; 0.9 would silently scale every
+        # fuel effect and the carbon content down by a tenth
+        self.t["fuelsupply"][1][1][-1] = 0.3
+        msg = r"market shares.*fuel type 1.*region 100.*fuel year 2024.*month group 5"
+        with self.assertRaisesRegex(ValueError, msg):
+            self.rates()
+        self.t["fuelsupply"][1][1][-1] = 0.4 + 5e-7   # within the tolerance
+        self.assertGreater(self.rates()[1]["energy_kJh"], 0.0)
+        self.t["fuelsupply"][1][1][-1] = 0.4 + 2e-6   # just outside: a loosened tolerance must fail here
+        with self.assertRaisesRegex(ValueError, msg):
+            self.rates()
+
+    def fuel_properties(self):
+        cols, rows = self.t["fuelsubtype"]
+        if "energyContent" not in cols:
+            self.t["fuelsubtype"] = (cols + ["energyContent"], [r + [43.0] for r in rows])
+        self.t["fueltype"] = (["fuelTypeID", "fuelDensity"], [[1, 2800]])
+        path = os.path.join(self.tmp.name, "dump.sql")
+        write_dump(self.t, path)
+        sc = Scenario(9001, 2024, 5, 5, [Condition(0, 60.0, 50.0, None)], [0] * 24)
+        return running.fuel_properties(movesdb.open_dump(path), sc, 1)
+
+    def test_fuel_properties_refuses_market_shares_not_summing_to_one(self):
+        # the importer's fuel mass comes from fuel_properties, not from the chain: it needs its own check
+        self.assertAlmostEqual(self.fuel_properties()[0], 43.0)
+        self.t["fuelsupply"][1][1][-1] = 0.3
+        with self.assertRaisesRegex(ValueError, r"market shares.*fuel type 1.*region 100.*fuel year 2024"):
+            self.fuel_properties()
+        self.t["fuelsupply"][1][1][-1] = 0.4 + 2e-6
+        with self.assertRaisesRegex(ValueError, "market shares"):
+            self.fuel_properties()
+
+    def test_zero_energy_content_refused_naming_the_subtype(self):
+        self.t["fuelsubtype"] = (self.t["fuelsubtype"][0] + ["energyContent"],
+                                 [r + [0.0 if r[0] == 12 else 43.0] for r in self.t["fuelsubtype"][1]])
+        with self.assertRaisesRegex(KeyError, "fuel subtype 12"):
+            self.fuel_properties()
+
+    def test_null_energy_content_refused(self):
+        # a subtype that is burned (share > 0) but has no energy content would drop out of the weighted mean unseen
+        cols, rows = self.t["fuelsubtype"]
+        self.t["fuelsubtype"] = (cols + ["energyContent"], [r + [None if r[0] == 12 else 43.0] for r in rows])
+        self.t["fueltype"] = (["fuelTypeID", "fuelDensity"], [[1, 2800]])
+        path = os.path.join(self.tmp.name, "dump.sql")
+        write_dump(self.t, path)
+        with self.assertRaisesRegex(KeyError, "fuel subtype 12"):
+            sc = Scenario(9001, 2024, 5, 5, [Condition(0, 60.0, 50.0, None)], [0] * 24)
+            running.fuel_properties(movesdb.open_dump(path), sc, 1)
+
+
 class TestAlternativeFuels(RunningCase):
 
     def add_bin(self, fuel, eng, rates):

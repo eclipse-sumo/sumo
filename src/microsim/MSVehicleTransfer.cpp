@@ -149,7 +149,7 @@ MSVehicleTransfer::checkInsertions(SUMOTime time) {
                 const SUMOEmissionClass ec = desc.myVeh->getVehicleType().getEmissionClass();
                 if (PollutantsInterface::needsState(ec)) {
                     try {
-                        PollutantsInterface::updateState(ec, desc.myVeh->getEmissionParameters(), SIMSTEP, 0., 0.);
+                        PollutantsInterface::updateState(ec, desc.myVeh->getEmissionParameters(), SIMSTEP, SIMSTEP - DELTA_T, 0., 0.);
                     } catch (const ProcessError& e) {
                         // the model refuses a stop it cannot evaluate (MOVES hotelling without its tables): name the vehicle
                         throw ProcessError(TLF("Vehicle '%': %", desc.myVeh->getID(), e.what()));

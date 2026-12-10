@@ -318,7 +318,7 @@ class TestStarts(unittest.TestCase):
         # parked, the soak is still measured from the step it parked (Task 2's offSince) and booked once. The restart
         # at about 4008 s would be in hour 1 (condition 1, x10); the time offset of -3600 s makes it hour 0.
         with_start, without = self.restart("park4000", 'duration="4000" parking="true"', 4040,
-                                           extra=["--moves.time-offset", "-3600"])
+                                           extra=["--moves-time-offset", "-3600"])
         self.assert_start(self.extra(with_start, without, "v"), 104)
         self.assert_booked_in_first_second_on(with_start, without, 104000.0)
 
@@ -422,8 +422,9 @@ class TestStarts(unittest.TestCase):
 
     def test_no_start_marked_is_byte_identical(self):
         # a run that marks no start and has no engine-off stop is the phase 1 run: its emission-output equals the
-        # file written by the binary before start exhaust existed (data/no_start.emission.xml, from the root element
-        # on; the header holds the date and paths)
+        # pin (data/no_start.emission.xml, from the root element on; the header holds the date and paths). The pin was
+        # regenerated with the binary of 48ad43e78 (the sampling-instant fix) and checked against opmode.py for
+        # vehicle g
         rou = self.routes("pin", pin_body())
         out = os.path.join(self.tmp, "pin.emission.xml")
         r = run_to_end(pin_cmd(rou, self.data, out))

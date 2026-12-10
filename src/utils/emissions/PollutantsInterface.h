@@ -201,15 +201,19 @@ public:
         /** @brief Advances the per-vehicle state of the model, called once per simulation step for classes with needsState
          * @param[in] c the emission class
          * @param[in,out] param the vehicle's own parameters, which own the state
-         * @param[in] t the time at the begin of the step [ms]
-         * @param[in] v the vehicle's speed at t [m/s]
-         * @param[in] slope the road's slope at the vehicle's position at t [deg]
+         * @param[in] t the time of the step [ms]
+         * @param[in] sampleTime the time of the state v and slope belong to [ms]: SUMO advances the state before the
+         *            vehicle moves, so in the step labelled t it gives the state written at t - DELTA_T; a trajectory
+         *            (emissionsDrivingCycle) gives its row time
+         * @param[in] v the vehicle's speed at sampleTime [m/s]
+         * @param[in] slope the road's slope at the vehicle's position at sampleTime [deg]
          */
-        virtual void updateState(const SUMOEmissionClass c, EnergyParams* param, const SUMOTime t, const double v,
-                                 const double slope) const {
+        virtual void updateState(const SUMOEmissionClass c, EnergyParams* param, const SUMOTime t,
+                                 const SUMOTime sampleTime, const double v, const double slope) const {
             UNUSED_PARAMETER(c);
             UNUSED_PARAMETER(param);
             UNUSED_PARAMETER(t);
+            UNUSED_PARAMETER(sampleTime);
             UNUSED_PARAMETER(v);
             UNUSED_PARAMETER(slope);
         }
@@ -439,12 +443,14 @@ public:
     /** @brief Advances the per-vehicle state of the emission model (see Helper::updateState)
      * @param[in] c The vehicle emission class
      * @param[in,out] param the vehicle's own parameters, which own the state
-     * @param[in] t the time at the begin of the step [ms]
-     * @param[in] v the vehicle's speed at t [m/s]
-     * @param[in] slope the road's slope at the vehicle's position at t [deg]
+     * @param[in] t the time of the step [ms]
+     * @param[in] sampleTime the time of the state v and slope belong to [ms] (see Helper::updateState)
+     * @param[in] v the vehicle's speed at sampleTime [m/s]
+     * @param[in] slope the road's slope at the vehicle's position at sampleTime [deg]
      */
-    static void updateState(const SUMOEmissionClass c, EnergyParams* param, const SUMOTime t, const double v, const double slope) {
-        myHelpers[c >> 16]->updateState(c, param, t, v, slope);
+    static void updateState(const SUMOEmissionClass c, EnergyParams* param, const SUMOTime t, const SUMOTime sampleTime,
+                            const double v, const double slope) {
+        myHelpers[c >> 16]->updateState(c, param, t, sampleTime, v, slope);
     }
 
     /** @brief Gives an inserted vehicle the per-vehicle state of the emission model (see Helper::initState)

@@ -139,6 +139,29 @@ class TestImport(ImporterCase):
         for key in ("db_name", "tool_version", "created"):
             self.assertTrue(meta[key], key)
 
+    def test_zero_energy_content_names_the_class(self):
+        # energyContent 0 would divide every fuel mass by zero: the failure must name the class, not trace back
+        t = starts_world()
+        for row in t["fuelsubtype"][1]:
+            if row[1] == 1:   # both gasoline subtypes
+                row[-1] = 0.0
+        write_dump(t, self.dump)
+        code, _, err = run_cli(*self.args())
+        self.assertNotEqual(code, 0)
+        self.assertIn(CLS, err)
+        self.assertNotIn("Traceback", err)
+
+    def test_overlapping_physics_rows_refused(self):
+        # a model year in two physics rows has no single road load: taking the first would be a silent guess
+        t = starts_world()
+        t["sourceusetypephysics"][1].append([21, 20, 2015, 2030, 0.3, 0.03, 0.003, 1.0, 1.0])
+        write_dump(t, self.dump)
+        code, _, err = run_cli(*self.args())
+        self.assertNotEqual(code, 0)
+        self.assertIn(CLS, err)
+        self.assertIn("2010-2060", err)
+        self.assertIn("2015-2030", err)
+
     def test_datadir_has_start_tables(self):
         # a start needs a rate per soak mode and condition, and the default mix of soak modes to weight them: both
         # must be complete, or the model would silently drop starts of some hour or condition

@@ -58,6 +58,7 @@ MIX_MODES = MODES + (204,)
 SHORE_POWER = 203
 _PROCESS = {200: 90, 201: 91, 203: 91}
 NATIONAL_ZONE = 990000
+MIX_TOLERANCE = 1e-9   # a mix summing to more than 1 by this much is refused
 # pm10.csv columns: MOVES's PM10/PM2.5 ratio of the mode's process (shore power has no PM in MOVES; it takes 91's)
 PM10_PPS = (("hotelling_200", 10090), ("hotelling_201", 10091), ("hotelling_203", 10091))
 _POLLUTANTS = (91, 1, 2, 3, 112, 118)   # energy, THC, CO, NOx, EC, non-EC
@@ -200,7 +201,7 @@ def hotelling_mix(db, cls, sc=None):
     A class hotels when its source type is 62 and the zone MOVES picks for the scenario's county has
     hotellingactivitydistribution rows for its fuel; without a scenario the national zone is used. Rows for the fuel
     but none for the model year raise ValueError naming the class (a broken table, not "no hotelling"), as do two rows
-    for one opMode. An opMode without a row has the fraction 0."""
+    for one opMode, as does a sum over 1 (1e-9 tolerated). An opMode without a row has the fraction 0."""
     if cls.sourceType != SOURCE_TYPE:
         return None
     rows = running._data(db).table("hotellingactivitydistribution")
@@ -226,6 +227,10 @@ def hotelling_mix(db, cls, sc=None):
     if not seen:
         raise ValueError("class %s: hotellingactivitydistribution has rows for fuel %d in zone %d but none for model "
                          "year %d" % (cls.name(), cls.fuelType, zone, cls.modelYear))
+    total = sum(out.values())
+    if total > 1.0 + MIX_TOLERANCE:   # 204 (engine off) makes up what the others leave, so only an excess is wrong
+        raise ValueError("class %s: hotellingactivitydistribution fractions for zone %d, fuel %d, model year %d sum to "
+                         "%s, over 1" % (cls.name(), zone, cls.fuelType, cls.modelYear, repr(total)))
     return out
 
 

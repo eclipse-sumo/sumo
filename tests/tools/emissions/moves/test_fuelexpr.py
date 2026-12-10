@@ -52,6 +52,13 @@ class TestFuelExpr(unittest.TestCase):
         with self.assertRaises(ValueError):
             fuelexpr.evaluate("(" * 5000 + "1" + ")" * 5000, {})
 
+    def test_arithmetic_errors_are_value_errors(self):
+        # the importer names the class of a ValueError; a bare ZeroDivisionError or OverflowError would be a traceback
+        for bad, props in (("1/x", {"x": 0.0}), ("exp(1000)", {}), ("least(1, x)", {"x": "a"}),
+                           ("x-1", {"x": None})):
+            with self.assertRaisesRegex(ValueError, "cannot evaluate fuel expression", msg=bad):
+                fuelexpr.evaluate(bad, props)
+
 
 if __name__ == "__main__":
     unittest.main()

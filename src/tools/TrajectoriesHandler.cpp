@@ -147,7 +147,8 @@ TrajectoriesHandler::updateState(const std::string& id, const SUMOEmissionClass 
     if (own == nullptr) {
         own.reset(new EnergyParams(params));
     }
-    PollutantsInterface::updateState(c, own.get(), t, v, s == INVALID_VALUE ? myDefaultSlope : s);
+    // a trajectory row is the state at its own time
+    PollutantsInterface::updateState(c, own.get(), t, t, v, s == INVALID_VALUE ? myDefaultSlope : s);
     return own.get();
 }
 

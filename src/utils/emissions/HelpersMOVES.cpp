@@ -381,6 +381,7 @@ HelpersMOVES::load(const std::string& dir) {
             }
         }
         const Table mix = readTable(dir, "hotelling_mix.csv", {"class", "opMode", "fraction"});
+        std::map<std::string, double> mixSum;
         for (size_t i = 0; i < mix.rows.size(); i++) {
             const auto it = data.find(mix.rows[i][0]);
             if (it == data.end()) {
@@ -395,6 +396,13 @@ HelpersMOVES::load(const std::string& dir) {
             it->second.hotels = true;
             if (index < NUM_HOTELLING_MODES) {
                 it->second.hotellingMix[index] = fraction;
+            }
+            mixSum[mix.rows[i][0]] += fraction;
+        }
+        // the fractions of an hour: engine off (204) makes up what the others leave, so only an excess is wrong
+        for (size_t i = 0; i < mix.rows.size(); i++) {
+            if (mixSum[mix.rows[i][0]] > 1. + 1e-9) {
+                throw mix.error(i, "the fractions of class '" + mix.rows[i][0] + "' sum to " + toString(mixSum[mix.rows[i][0]]) + ", over 1");
             }
         }
     }
@@ -431,17 +439,27 @@ HelpersMOVES::getClassByName(const std::string& eClass, const SUMOVehicleClass /
     // The options are read on every lookup: a simulation that is loaded again in the same process (traci.load,
     // libsumo.load) may have other ones. A different data directory replaces the loaded one (and the classes of the
     // old one), and the time offset is always the current option's.
-    myTimeOffset = oc.exists("moves.time-offset") ? oc.getFloat("moves.time-offset") : 0.;
+    myTimeOffset = oc.exists("moves-time-offset") ? oc.getFloat("moves-time-offset") : 0.;
     const std::string dir = oc.exists("moves-path") ? oc.getString("moves-path") : "";
     if (dir.empty()) {
-        throw InvalidArgument("Cannot load MOVES class '" + eClass + "': no MOVES data directory is given, set option --moves-path.");
+        // the reason is written as an error because a vType's lookup failure is reported only as an unknown emission
+        // class (SUMOVehicleParserHelper). The ProcessError() thrown after it carries the default text "Process Error",
+        // which sumo, emissionsMap and emissionsDrivingCycle skip when printing, so the reason is not printed twice. A
+        // TraCI/libsumo setEmissionClass caller sees "Process Error" with the reason in the error log (accepted trade-off).
+        WRITE_ERROR("Cannot load MOVES class '" + eClass + "': no MOVES data directory is given, set option --moves-path.");
+        throw ProcessError();
     }
     if (dir != myDir) {
-        load(dir);
+        try {
+            load(dir);
+        } catch (const ProcessError& e) {
+            WRITE_ERROR(e.what());
+            throw ProcessError();
+        }
     }
     // the options are checked here, at the first class lookup (load time); the reason is written as an error because a
     // vType's lookup failure is reported only as an unknown emission class (SUMOVehicleParserHelper)
-    const std::string pm = oc.exists("moves.pm") ? oc.getString("moves.pm") : "exhaust";
+    const std::string pm = oc.exists("moves-pm") ? oc.getString("moves-pm") : "exhaust";
     if (pm == "exhaust") {
         myPMComposition = PMComposition::EXHAUST;
     } else if (pm == "brake") {
@@ -451,27 +469,27 @@ HelpersMOVES::getClassByName(const std::string& eClass, const SUMOVehicleClass /
     } else if (pm == "total") {
         myPMComposition = PMComposition::TOTAL;
     } else {
-        WRITE_ERROR("Invalid value '" + pm + "' for option moves.pm: use exhaust, brake, tire or total.");
+        WRITE_ERROR("Invalid value '" + pm + "' for option moves-pm: use exhaust, brake, tire or total.");
         throw ProcessError();
     }
-    const double size = oc.exists("moves.pm-size") ? oc.getFloat("moves.pm-size") : 2.5;
+    const double size = oc.exists("moves-pm-size") ? oc.getFloat("moves-pm-size") : 2.5;
     if (size != 2.5 && size != 10.) {
-        WRITE_ERROR("Invalid value '" + oc.getValueString("moves.pm-size") + "' for option moves.pm-size: use 2.5 or 10.");
+        WRITE_ERROR("Invalid value '" + oc.getValueString("moves-pm-size") + "' for option moves-pm-size: use 2.5 or 10.");
         throw ProcessError();
     }
     myPM10 = size == 10.;
-    const double threshold = oc.exists("moves.hotelling-threshold") ? oc.getFloat("moves.hotelling-threshold") : 3600.;
+    const double threshold = oc.exists("moves-hotelling-threshold") ? oc.getFloat("moves-hotelling-threshold") : 3600.;
     if (!std::isfinite(threshold) || threshold < 0.) {
-        WRITE_ERROR("Invalid value '" + oc.getValueString("moves.hotelling-threshold") + "' for option moves.hotelling-threshold: use a number of seconds that is not negative.");
+        WRITE_ERROR("Invalid value '" + oc.getValueString("moves-hotelling-threshold") + "' for option moves-hotelling-threshold: use a number of seconds that is not negative.");
         throw ProcessError();
     }
     myHotellingThreshold = threshold;
     if (myPMComposition != PMComposition::EXHAUST && !myHaveWear) {
-        WRITE_ERROR("The option moves.pm " + pm + " needs brake and tire wear rates, but the MOVES data directory '" + myDir + "' has no wear.csv (write it again with tools/emissions/moves/importer.py).");
+        WRITE_ERROR("The option moves-pm " + pm + " needs brake and tire wear rates, but the MOVES data directory '" + myDir + "' has no wear.csv (write it again with tools/emissions/moves/importer.py).");
         throw ProcessError();
     }
     if (myPM10 && !myHavePM10) {
-        WRITE_ERROR("The option moves.pm-size 10 needs PM10 ratios, but the MOVES data directory '" + myDir + "' has no pm10.csv (write it again with tools/emissions/moves/importer.py).");
+        WRITE_ERROR("The option moves-pm-size 10 needs PM10 ratios, but the MOVES data directory '" + myDir + "' has no pm10.csv (write it again with tools/emissions/moves/importer.py).");
         throw ProcessError();
     }
     if (myEmissionClassStrings.hasString(eClass)) {
@@ -536,7 +554,7 @@ HelpersMOVES::getClassByName(const std::string& eClass, const SUMOVehicleClass /
             }
         }
         if (myPM10 && !cd.hasHotellingPM10) {
-            WRITE_ERROR("The option moves.pm-size 10 needs the hotelling PM10 ratios of MOVES class '" + eClass + "', but '" + myDir + "/pm10.csv' has none (write it again with tools/emissions/moves/importer.py).");
+            WRITE_ERROR("The option moves-pm-size 10 needs the hotelling PM10 ratios of MOVES class '" + eClass + "', but '" + myDir + "/pm10.csv' has none (write it again with tools/emissions/moves/importer.py).");
             throw ProcessError();
         }
     }
@@ -684,8 +702,8 @@ HelpersMOVES::bookStart(const SUMOEmissionClass c, OpModeState& st, const SUMOTi
 
 
 void
-HelpersMOVES::updateState(const SUMOEmissionClass c, EnergyParams* param, const SUMOTime t, const double v,
-                          const double slope) const {
+HelpersMOVES::updateState(const SUMOEmissionClass c, EnergyParams* param, const SUMOTime t, const SUMOTime sampleTime,
+                          const double v, const double slope) const {
     if (param == nullptr) {
         return;
     }
@@ -696,7 +714,7 @@ HelpersMOVES::updateState(const SUMOEmissionClass c, EnergyParams* param, const 
         }
     } else if (DELTA_T <= 0 || 1000 % DELTA_T != 0) {
         if (!myWarnedStepLength.exchange(true)) {
-            WRITE_WARNINGF(TL("The step length of % s does not divide one second: MOVES operating modes change at the first step at or after each whole second."), toString(STEPS2TIME(DELTA_T)));
+            WRITE_WARNINGF(TL("The step length of % s does not divide one second: MOVES operating modes are sampled from the first state at or after each whole second."), toString(STEPS2TIME(DELTA_T)));
         }
     }
     const ClassData& cd = *myClasses.at(c);
@@ -717,7 +735,7 @@ HelpersMOVES::updateState(const SUMOEmissionClass c, EnergyParams* param, const 
     } else if (st->offSince < 0) {
         if (!myHaveHotelling && cd.sourceType == HOTELLING_SOURCE_TYPE && param->getStopDuration() >= myHotellingThreshold) {
             // without the hotelling tables it is unknown whether the truck hotels: which fuels have a mix is in them
-            throw ProcessError("Cannot decide whether MOVES class '" + myEmissionClassStrings.getString(c) + "' hotels at a stop of " + toString(param->getStopDuration()) + " s: the data directory '" + myDir + "' has no hotelling.csv and hotelling_mix.csv, so every class of source type 62 is refused at such a stop, whatever its fuel (write it again with tools/emissions/moves/importer.py, or keep every stop engine off with --moves.hotelling-threshold 1e9).");
+            throw ProcessError("Cannot decide whether MOVES class '" + myEmissionClassStrings.getString(c) + "' hotels at a stop of " + toString(param->getStopDuration()) + " s: the data directory '" + myDir + "' has no hotelling.csv and hotelling_mix.csv, so every class of source type 62 is refused at such a stop, whatever its fuel (write it again with tools/emissions/moves/importer.py, or keep every stop engine off with --moves-hotelling-threshold 1e9).");
         }
         // the period began in the first step after the last call: this one for a lane stop, the first parked step
         // for a vehicle that was parked off the road (no calls while parked)
@@ -727,8 +745,9 @@ HelpersMOVES::updateState(const SUMOEmissionClass c, EnergyParams* param, const 
             bookParked(c, *st, st->offSince, t);
         }
     }
-    const long long second = (long long)std::floor(t / 1000.);
-    const bool wholeSecond = t % 1000 == 0;
+    // the second the sample belongs to is that of the state (v, slope), not of the step that moves away from it
+    const long long second = (long long)std::floor(sampleTime / 1000.);
+    const bool wholeSecond = sampleTime % 1000 == 0;
     // the spacing of the calls is the step length, or the gap the vehicle's previous two calls had if that is larger
     // (emissionsDrivingCycle never sets the step length, its trajectory rows have their own spacing). A gap that
     // cleared the history is the spacing only if the next gap confirms it (a slow trajectory's rows); after an

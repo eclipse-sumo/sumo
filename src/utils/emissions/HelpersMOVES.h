@@ -42,12 +42,13 @@
  * The data directory (option moves-path) is loaded on the first class lookup and again whenever a lookup finds the
  * option naming another directory (a simulation loaded again in the same process, e.g. traci.load): the classes of the
  * old directory are then forgotten and an unreadable new one is an error, never a silent reuse of the old one. Classes
- * are registered lazily from its running.csv. The option moves.time-offset is read on every lookup.
+ * are registered lazily from its running.csv. The option moves-time-offset is read on every lookup.
  *
  * MOVES assigns one operating mode per whole second and its braking rule needs the previous three seconds.
  * The per-vehicle history therefore lives in a ModelState owned by the vehicle's EnergyParams and is advanced
- * exactly once per simulation step by updateState: called from MSVehicle::executeMove (before the vehicle moves) and,
- * for a vehicle whose exit from a parking area is blocked (no executeMove), from MSVehicleTransfer as an idle step.
+ * exactly once per simulation step by updateState: called from MSVehicle::executeMove (before the vehicle moves, so
+ * with the state written at the previous step, t - DELTA_T, which is the sample time it passes) and, for a vehicle
+ * whose exit from a parking area is blocked (no executeMove), from MSVehicleTransfer as an idle step.
  * A micro vehicle gets its state from initState in its insertion step, which has no executeMove (insertion comes
  * after the movements): initState creates the state if needed, sets the mode of the insertion speed and books a
  * marked departure, so the emission output of that step already uses the state.
@@ -86,8 +87,8 @@
  * re-enters the road still counts as parked, and so does the next one for the emission device (whose update comes
  * before the latch is released; that step's emission-output row already has wear), as with the engine-off latch. The
  * vehicle stands there (brake 501, tire 400), whose rates are 0 in MOVES's data.
- * PMx is chosen by the option moves.pm: exhaust (running + start, the default), brake, tire or total (their sum); the
- * option moves.pm-size gives PM2.5 (2.5, the default) or PM10 (10): each process's PM2.5 times its ratio of pm10.csv
+ * PMx is chosen by the option moves-pm: exhaust (running + start, the default), brake, tire or total (their sum); the
+ * option moves-pm-size gives PM2.5 (2.5, the default) or PM10 (10): each process's PM2.5 times its ratio of pm10.csv
  * (running exhaust, start exhaust, brake, tire). getPMComponents gives the three components in that size. The wear
  * tables are optional (a data directory written before phase 3 has none): such a directory runs as before with the
  * default options, and the options that need them (brake, tire, total; size 10 needs pm10.csv) are an error naming
@@ -101,7 +102,7 @@
  * Extended idle and hotelling (design spec phase 4, 4 and 7): with the optional hotelling tables (hotelling.csv,
  * hotelling_mix.csv) a class of source type 62 that has a hotelling mix (MOVES has one for diesel, CNG and electric
  * combination trucks) hotels at a stop whose planned duration, as SUMO latches it at the stop's begin
- * (EnergyParams::getStopDuration, the value isOff() compares), is at least the option moves.hotelling-threshold
+ * (EnergyParams::getStopDuration, the value isOff() compares), is at least the option moves-hotelling-threshold
  * (seconds, default 3600) and for which SUMO switched the engine off (isOff). The decision is therefore taken once
  * per stop and frozen until the stop ends: a later change of the stop's duration does not change it, and a stop
  * without a planned duration (triggered) never hotels. While it hotels every exhaust quantity is the mix of the
@@ -162,7 +163,7 @@ public:
 
     /** @brief Returns the amount of emitted pollutant (mg/s, ml/s for fuel if volumetric, Wh/s for electricity)
      * An engine which is off by the given param (EnergyParams::isEngineOff, SUMO's shut-off rule) gives 0, except for
-     * the brake and tire wear that moves.pm may add to PMx and a truck that hotels (see the class comment).
+     * the brake and tire wear that moves-pm may add to PMx and a truck that hotels (see the class comment).
      * @param[in] c The vehicle emission class
      * @param[in] e the type of emission
      * @param[in] v The vehicle's current velocity [m/s]
@@ -173,7 +174,7 @@ public:
     double compute(const SUMOEmissionClass c, const PollutantsInterface::EmissionType e, const double v,
                    const double a, const double slope, const EnergyParams* param) const;
 
-    /// @brief the PMx of a step split by process, mg/s in the size of the option moves.pm-size
+    /// @brief the PMx of a step split by process, mg/s in the size of the option moves-pm-size
     struct PMComponents {
         /// @brief running and start exhaust (0 while the engine is off), or hotelling
         double exhaust = 0.;
@@ -181,7 +182,7 @@ public:
         double tire = 0.;
     };
 
-    /** @brief Returns the PMx components of a step (the values PMx sums with moves.pm total)
+    /** @brief Returns the PMx components of a step (the values PMx sums with moves-pm total)
      * The arguments are those of compute(); brake and tire are 0 without the wear tables (hasWearTables).
      */
     PMComponents getPMComponents(const SUMOEmissionClass c, const double v, const double a, const double slope,
@@ -192,7 +193,7 @@ public:
         return myHaveWear;
     }
 
-    /// @brief PMx_exhaust, PMx_brake and PMx_tire (the getPMComponents of every step, whatever moves.pm says) when
+    /// @brief PMx_exhaust, PMx_brake and PMx_tire (the getPMComponents of every step, whatever moves-pm says) when
     /// the data directory has the wear tables, else none (the output of a directory without them stays unchanged)
     std::vector<std::string> extraQuantityNames(const SUMOEmissionClass c) const;
 
@@ -205,24 +206,31 @@ public:
         return true;
     }
 
-    /** @brief Advances the vehicle's operating-mode state to the step beginning at t
+    /** @brief Advances the vehicle's operating-mode state in the step labelled t
      *
-     * If t is the first step time at or after a whole second not yet sampled, (v, slope) becomes that second's
-     * sample and the mode is recomputed from the last four samples; otherwise the mode stays. Before the first
-     * sample the mode is the one of the current speed with dv = 0. A gap since the last
+     * If sampleTime is the first state time at or after a whole second not yet sampled, (v, slope) becomes that
+     * second's sample and the mode is recomputed from the last four samples; otherwise the mode stays. The mode of
+     * the whole second k (the state at k) is thus used by the steps labelled k + DELTA_T ... k + 1, the steps that
+     * move the vehicle through (k, k + 1]: the emission-output row t carries the mode of second ceil(t) - 1 at any
+     * step length dividing a second, which is what opmode.py gives for the 1 Hz fcd state at k. A vehicle inserted
+     * at the whole second k0 has its state at k0 sampled. Before the first sample the mode is the one of the
+     * current speed with dv = 0. Only the sampled second depends on sampleTime; the call spacing, the engine-off
+     * period, the share of a booked start and the condition follow t. A gap since the last
      * sample of more than max(1.5 s, spacing + 0.5 s) (a teleport, a long absence) clears the history, where the
      * spacing is the larger of the step length and the gap between the vehicle's previous two calls: a trajectory
      * with one row every 2 s (emissionsDrivingCycle) keeps its history from its third row on. The condition follows
-     * the time of day (hourToCondition[floor((t + moves.time-offset) / 3600) mod 24]). A second call for the same t
+     * the time of day (hourToCondition[floor((t + moves-time-offset) / 3600) mod 24]). A second call for the same t
      * (after the history started) changes nothing.
      * @param[in] c the vehicle emission class
      * @param[in,out] param the vehicle's own parameters, which own the state; created on the first call
-     * @param[in] t the time at the begin of the step [ms]
-     * @param[in] v the vehicle's speed at t [m/s]
-     * @param[in] slope the road slope at the vehicle's position at t [deg]
+     * @param[in] t the time of the step [ms]
+     * @param[in] sampleTime the time of the state v and slope belong to [ms]: t - DELTA_T in the simulation (the
+     *            state before the vehicle moves), the row time in emissionsDrivingCycle
+     * @param[in] v the vehicle's speed at sampleTime [m/s]
+     * @param[in] slope the road slope at the vehicle's position at sampleTime [deg]
      */
-    void updateState(const SUMOEmissionClass c, EnergyParams* param, const SUMOTime t, const double v,
-                     const double slope) const;
+    void updateState(const SUMOEmissionClass c, EnergyParams* param, const SUMOTime t, const SUMOTime sampleTime,
+                     const double v, const double slope) const;
 
     /** @brief Gives a vehicle inserted at t its operating-mode state, without sampling
      *
@@ -249,7 +257,7 @@ private:
     static const int FIRST_TIRE = NUM_MODES + 1;
     static const int NUM_WEAR = FIRST_TIRE + 17;
 
-    /// @brief the PMx of option moves.pm
+    /// @brief the PMx of option moves-pm
     enum class PMComposition {
         EXHAUST,
         BRAKE,
@@ -350,10 +358,10 @@ private:
         long long startSecond = 0;
         /// @brief the hotelling of an off-road parking booked at the first call after it (see class comment): the mass
         /// per PollutantsInterface::EmissionType (mg; ml for volumetric fuel; Wh) and of the PMx exhaust component in
-        /// the size of moves.pm-size, spread over [parkedSecond, parkedSecond + 1)
+        /// the size of moves-pm-size, spread over [parkedSecond, parkedSecond + 1)
         bool parkedPresent = false;
         /// parked[PM_X] is always PM2.5 (booked like compute()'s PMx exhaust, without the PM10 ratios); parkedPM is
-        /// the PMx exhaust component and follows moves.pm-size
+        /// the PMx exhaust component and follows moves-pm-size
         std::array<double, PollutantsInterface::ELEC + 1> parked{};
         double parkedPM = 0.;
         long long parkedSecond = 0;
@@ -403,7 +411,7 @@ private:
                    const double startFactor) const;
 
     /// @brief whether the vehicle hotels now: a class with a hotelling mix at an engine-off stop whose latched
-    /// planned duration is at least moves.hotelling-threshold
+    /// planned duration is at least moves-hotelling-threshold
     bool isHotelling(const ClassData& cd, const EnergyParams* param) const;
 
     /// @brief one pollutant of a hotelling step in compute()'s units: the mix of the hotelling rates of the condition
@@ -421,7 +429,7 @@ private:
     /// @brief the rates for an operating mode, 501 counting as idle; throws if there is no row
     const Rates& getRates(const ClassData& cd, const int condition, const int mode) const;
 
-    /// @brief seconds added to the simulation time to get the time of day (option moves.time-offset)
+    /// @brief seconds added to the simulation time to get the time of day (option moves-time-offset)
     double myTimeOffset;
 
     /// @brief whether the step length warning was given
@@ -450,10 +458,10 @@ private:
     /// @brief whether the data directory has hotelling.csv and hotelling_mix.csv (optional, written since hotelling)
     bool myHaveHotelling;
 
-    /// @brief the option moves.hotelling-threshold [s]
+    /// @brief the option moves-hotelling-threshold [s]
     double myHotellingThreshold;
 
-    /// @brief the options moves.pm and moves.pm-size (true: PM10)
+    /// @brief the options moves-pm and moves-pm-size (true: PM10)
     PMComposition myPMComposition;
     bool myPM10;
 

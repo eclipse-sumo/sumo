@@ -265,15 +265,19 @@ class _Chain:
         e10 = {r["fuelRegionID"]: r for r in d.table("e10fuelproperties")
                if r["fuelYearID"] == fuel_year and r["monthGroupID"] == month_group
                and r["fuelRegionID"] in (0, region)}
+        shares = 0.0
         for r in d.select("fuelsupply", wanted,
                           lambda r: (r["fuelRegionID"], r["fuelYearID"], r["monthGroupID"]) == wanted):
             f = self._high_ethanol_as_e10(formulations[r["fuelFormulationID"]], e10, region)
+            if subtypes[f["fuelSubtypeID"]]["fuelTypeID"] == cls.fuelType:
+                shares += r["marketShare"]
             if subtypes[f["fuelSubtypeID"]]["fuelTypeID"] == cls.fuelType and r["marketShare"] != 0:
                 props = {p: float(f[p] or 0.0) for p in _FUEL_PROPS}
                 props["bioDieselEsterVolume"] = props["BioDieselEsterVolume"]
                 self.supply.append((f, subtypes[f["fuelSubtypeID"]], props, r["marketShare"]))
         if not self.supply:
             raise KeyError("no fuel supply for fuel type %d in region %d" % (cls.fuelType, region))
+        _check_market_shares(shares, cls.fuelType, wanted)
         # step 9: g CO2 per kJ
         self.co2_per_kj = sum(ms * st["carbonContent"] * st["oxidationFraction"]
                               for _, st, _, ms in self.supply) * _CO2_PER_C
@@ -573,6 +577,14 @@ def _check_fuel_usage_groups(d, sc, cls):
                          (cls.name(), cls.fuelType, sc.county, fuel_year))
 
 
+def _check_market_shares(total, fuel_type, wanted):
+    """MOVES fuel supplies sum to 1 per fuel type within a region, fuel year and month group: any other total would
+    silently scale the fuel effects and the carbon content."""
+    if abs(total - 1.0) > 1e-6:
+        raise ValueError("fuelsupply market shares of fuel type %d sum to %.6f, not 1, in region %d, fuel year %d, "
+                         "month group %d" % ((fuel_type, total) + tuple(wanted)))
+
+
 def fuel_properties(db, sc, fuel_type):
     """(energy content MJ/kg, density g/l) of a fuel type in the scenario's county, fuel year and month group.
 
@@ -592,15 +604,22 @@ def fuel_properties(db, sc, fuel_type):
     subtype = {r["fuelSubtypeID"]: r for r in d.table("fuelsubtype")}
     formulation = {r["fuelFormulationID"]: r["fuelSubtypeID"] for r in d.table("fuelformulation")}
     wanted = (region, fuel_year, month_group)
-    total = weighted = 0.0
+    total = weighted = shares = 0.0
     for r in d.select("fuelsupply", wanted,
                       lambda r: (r["fuelRegionID"], r["fuelYearID"], r["monthGroupID"]) == wanted):
         st = subtype[formulation[r["fuelFormulationID"]]]
-        if st["fuelTypeID"] == fuel_type and st["energyContent"] is not None and r["marketShare"]:
+        if st["fuelTypeID"] == fuel_type:
+            shares += r["marketShare"]
+        if (st["fuelTypeID"] == fuel_type and r["marketShare"]
+                and (st["energyContent"] is None or st["energyContent"] <= 0)):
+            raise KeyError("fuel subtype %d (fuel type %d) has a market share of %r but an energy content of %r"
+                           % (st["fuelSubtypeID"], fuel_type, r["marketShare"], st["energyContent"]))
+        if st["fuelTypeID"] == fuel_type and r["marketShare"]:
             total += r["marketShare"]
             weighted += r["marketShare"] * st["energyContent"]
     if total == 0:
         raise KeyError("no fuel supply with an energy content for fuel type %d" % fuel_type)
+    _check_market_shares(shares, fuel_type, wanted)
     d._tables[memo] = weighted / total, (None if density is None else density / LITRES_PER_GALLON)
     return d._tables[memo]
 

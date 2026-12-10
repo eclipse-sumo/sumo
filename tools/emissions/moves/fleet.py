@@ -301,10 +301,21 @@ def pick(mix, seed, veh_id):
     return make_picker(mix, seed)(veh_id)
 
 
-_SCAN = re.compile(r"<!--.*?-->|<(vehicle|trip|flow)\b[^>]*>", re.S)
-_ID = re.compile(r"""\sid\s*=\s*(?:"([^"]*)"|'([^']*)')""")
-_TYPE = re.compile(r"""(\stype\s*=\s*)(?:"([^"]*)"|'([^']*)')""")
+# comments, CDATA and processing instructions are skipped whole; a tag runs to the first '>' outside a quoted
+# attribute value ('>' is legal inside one)
+_SCAN = re.compile(r"""<!--.*?-->|<!\[CDATA\[.*?\]\]>|<\?.*?\?>|<(vehicle|trip|flow)\b(?:[^>"']|"[^"]*"|'[^']*')*>""",
+                   re.S)
+_ATTR = re.compile(r"""(\s+([^\s=/>]+)\s*=\s*)(?:"([^"]*)"|'([^']*)')""")
 _HERE = "\0variants\0"      # marks where the variant vTypes go
+
+
+def _attr(tag, name):
+    """The match of attribute name in an opening tag (group 1: up to the value; 3 or 4: the value), or None. The
+    attributes are scanned in order, so text inside another attribute's value (note=" type='x'") is never matched."""
+    for a in _ATTR.finditer(tag):
+        if a.group(2) == name:
+            return a
+    return None
 
 
 def read_routes(src):
@@ -316,8 +327,8 @@ def read_routes(src):
     flows = []
     for m in _SCAN.finditer(text):
         if m.group(1) == "flow":
-            i = _ID.search(m.group(0))
-            flows.append(unescape((i.group(1) or i.group(2)) if i else "?"))
+            i = _attr(m.group(0), "id")
+            flows.append(unescape((i.group(3) or i.group(4)) if i else "?"))
     if flows:
         raise FleetError("%d <flow> element(s) cannot be assigned types: a flow has no per-vehicle ids before the "
                          "simulation, so the type could not be reproduced. Use --vtypes (a vTypeDistribution) for "
@@ -446,26 +457,26 @@ def assign_routes(src, dst, mix, seed, templates=None, keep_variants=False, mark
         if m.group(1) is None:
             return m.group(0)               # comment
         tag = m.group(0)
-        i = _ID.search(tag)
+        i = _attr(tag, "id")
         if not i:
             raise FleetError("<%s> without an id: %s" % (m.group(1), tag))
-        veh_id = unescape(i.group(1) if i.group(1) is not None else i.group(2))
+        veh_id = unescape(i.group(3) if i.group(3) is not None else i.group(4))
         k = pick_for(veh_id)
         value = "moves_" + k.name()
-        old = _TYPE.search(tag)
-        orig = unescape(old.group(2) if old.group(2) is not None else old.group(3)) if old else None
+        old = _attr(tag, "type")
+        orig = unescape(old.group(3) if old.group(3) is not None else old.group(4)) if old else None
         if orig in variants.found:
             if keep_variants:
                 value = variants.name(k, orig)
                 used[value] = (k, orig)
             else:
                 dropped.add(orig)
+        if old:
+            tag = '%s%s"%s"%s' % (tag[:old.start()], old.group(1), escape(value), tag[old.end():])
         if not first and keep_variants:
             first.append(m.start())
             tag = _HERE + tag
-        if old:
-            tag = _TYPE.sub(lambda t: '%s"%s"' % (t.group(1), escape(value)), tag, count=1)
-        else:
+        if not old:
             tag = re.sub(r"\s*(/?>)$", lambda t: ' type="%s"%s' % (escape(value), t.group(1)), tag)
         return _mark_start(tag) if veh_id in marked else tag
 
@@ -556,7 +567,7 @@ def main(argv=None):
             if exclude:
                 full = fleet_mix(db, a.year, 5, (), county, **when)
                 dropped = sum(v for k, v in full.items() if k.engTech in exclude)
-                print("excluded engTech 40 (fuel cell, unvalidated) classes: %.4f%% of the fleet; the remaining "
+                print("excluded engTech 40 (fuel cell, unvalidated) classes: %.4f%% of the fleet mix; the remaining "
                       "classes are renormalized within each source type" % (100.0 * dropped))
             templates = read_templates(a.templates) if a.templates else {}
             if a.assign_routes:

@@ -18,7 +18,7 @@
 """
 MOVES extended idle and hotelling in bin/sumo (phase 4 spec 4 and 7): a long-haul combination truck (source type 62)
 whose fuel has a hotelling mix does not switch everything off at a stop planned for at least
---moves.hotelling-threshold seconds (default 3600; the planned duration SUMO latches at the stop's begin, as
+--moves-hotelling-threshold seconds (default 3600; the planned duration SUMO latches at the stop's begin, as
 EnergyParams::isOff uses): every exhaust quantity is the mix of the hotelling opModes 200 (extended idle), 201 (APU)
 and 203 (shore power) of the hour's condition, shore-power energy goes to electricity, and brake and tire wear stay
 those of phase 3. Without this a parked truck emits nothing all night, which is the largest exhaust source MOVES has
@@ -275,7 +275,7 @@ class TestHotellingSim(unittest.TestCase):
         # at that step's end) to the re-entry step, whose insertion after a blocked egress already releases it
         # (its row is the running idle, CO2 1). The control is the same run with hotelling switched off by the
         # threshold.
-        control = self.sumo("parking_control", body, 4200, extra=["--moves.hotelling-threshold", "1e9"])
+        control = self.sumo("parking_control", body, 4200, extra=["--moves-hotelling-threshold", "1e9"])
         self.assertEqual(run.rows["p"][[t for t, e in run.rows["p"]].index(ended)][1]["CO2"], 1.0)
         extra = run.trip["p"]["CO2"] - control.trip["p"]["CO2"]
         want = 3201.0 * (ended - started - TS)
@@ -287,7 +287,7 @@ class TestHotellingSim(unittest.TestCase):
         """'v' (diesel 62) parks 7200 s in a parkingArea off the road and then drives off to the end of the edge"""
         body = (vtypes(DIESEL) + '  <vehicle id="v" type="t%s" route="r" depart="0" departSpeed="0" departPos="90">\n'
                 '    <stop parkingArea="pa" duration="7200"/>\n  </vehicle>\n' % DIESEL)
-        return self.sumo(name, body, end, data=data, step=step, extra=["--moves.hotelling-threshold", threshold],
+        return self.sumo(name, body, end, data=data, step=step, extra=["--moves-hotelling-threshold", threshold],
                          add='  <parkingArea id="pa" lane="e_0" startPos="90" endPos="120" roadsideCapacity="2"/>\n')
 
     def parked_extra(self, name, data, step):
@@ -359,7 +359,7 @@ class TestHotellingSim(unittest.TestCase):
                       '    <stop parkingArea="pa" duration="%d"/>\n  </vehicle>\n'
                     % (DIESEL, synthetic.GASOLINE, duration))
             return self.sumo("blocked%d" % duration, body, 800,
-                             extra=["--moves.hotelling-threshold", "1e9"],
+                             extra=["--moves-hotelling-threshold", "1e9"],
                              add='  <parkingArea id="pa" lane="e_0" startPos="90" endPos="120" '
                                  'roadsideCapacity="2"/>\n')
         one, two = run(590), run(589)
@@ -393,18 +393,18 @@ class TestHotellingSim(unittest.TestCase):
         self.assertGreater(without.trip["v"]["CO2"], 3201.0 * 4990, "the stop hotels in both")
 
     def test_hotelling_pm_in_exhaust_component(self):
-        # hotelling PM is exhaust (PMx_exhaust_abs), not brake or tire; with --moves.pm-size 10 each opMode's PM2.5
+        # hotelling PM is exhaust (PMx_exhaust_abs), not brake or tire; with --moves-pm-size 10 each opMode's PM2.5
         # is scaled by its own pm10.csv ratio (hotelling_200/201/203: 3, 5, 7), and brake and tire stay the phase 3
         # standing rates (501: 1501 mg/s, 400: 2400 mg/s) on the lane
         body = vtypes(DIESEL) + truck("v", DIESEL, 'duration="5000"', 100)
-        run = self.sumo("pm", body, 5100, extra=["--moves.pm", "total"])
+        run = self.sumo("pm", body, 5100, extra=["--moves-pm", "total"])
         standing = synthetic.BRAKE_BASE + 501 + synthetic.TIRE_BASE + 400
         self.assertEqual({e["PMx"] for t, e in self.inside(run, "v")}, {hotel_rate("PMx") + standing})
         with open(run.prefix + ".tripinfo.xml") as f:
             em = re.search(r'<emissions [^>]*', f.read()).group(0)
         exhaust = float(re.search(r'PMx_exhaust_abs="([^"]*)"', em).group(1))
         self.assertGreater(exhaust, hotel_rate("PMx") * 4990)
-        pm10 = self.sumo("pm10", body, 5100, extra=["--moves.pm-size", "10"])
+        pm10 = self.sumo("pm10", body, 5100, extra=["--moves-pm-size", "10"])
         want = hotel_rate("PMx", pm10=True)
         self.assertEqual(want, 5 * (0.5 * 3200 * 3 + 0.25 * 3201 * 5 + 0.25 * 3203 * 7))
         self.assertEqual({e["PMx"] for t, e in self.inside(pm10, "v")}, {want})
@@ -447,34 +447,82 @@ class TestHotellingSim(unittest.TestCase):
                 run = self.sumo("old_long_" + name, vtypes(cls) + body, 4200, data=self.old, check=False)
                 self.assertNotEqual(run.returncode, 0, run.stdout)
                 for text in ("Vehicle '%s'" % name, "hotelling.csv", self.old, "importer.py",
-                             "--moves.hotelling-threshold 1e9", "every class of source type 62"):
+                             "--moves-hotelling-threshold 1e9", "every class of source type 62"):
                     self.assertIn(text, run.stdout)
         # the workaround it names runs (every stop engine off)
         body = vtypes(DIESEL) + truck("v", DIESEL, 'duration="4000"', 100)
         self.assert_rows(self.inside(self.sumo("old_1e9", body, 4100, data=self.old,
-                                               extra=["--moves.hotelling-threshold", "1e9"]), "v"),
+                                               extra=["--moves-hotelling-threshold", "1e9"]), "v"),
                          {p: 0.0 for p in POLLUTANTS}, "old directory, threshold 1e9")
         short = vtypes(DIESEL) + truck("v", DIESEL, 'duration="1000"', 100)
         self.assert_rows(self.inside(self.sumo("old_short", short, 1100, data=self.old), "v"),
                          {p: 0.0 for p in POLLUTANTS}, "old directory, 1000 s")
 
+    def test_mix_over_one_in_data_dir_is_an_error(self):
+        # a hand-edited hotelling_mix.csv whose fractions of one class sum to over 1 would book more than an hour of
+        # hotelling emissions per hour parked: the run stops at load, naming the file and the class. A sum of
+        # 1 + 1e-12 (rounding in the file) still loads, as the importer allows it.
+        body = vtypes(DIESEL) + truck("v", DIESEL, 'duration="100"', 100)
+        for name, excess, ok in (("mix_over_one", 0.1, False), ("mix_rounding", 1e-12, True)):
+            with self.subTest(name=name):
+                data = os.path.join(self.tmp, name)
+                shutil.copytree(self.uni, data)
+                path = os.path.join(data, "hotelling_mix.csv")
+                with open(path) as f:
+                    rows = [line.split(",") for line in f.read().splitlines()]
+                mine = [r for r in rows[1:] if r[0] == DIESEL]
+                total = sum(float(r[2]) for r in mine)
+                for r in mine:
+                    if r[1] == "204":   # engine off takes the rest: make the sum 1 + excess
+                        r[2] = repr(float(r[2]) + 1.0 + excess - total)
+                with open(path, "w") as f:
+                    f.write("".join(",".join(r) + "\n" for r in rows))
+                run = self.sumo(name, body, 200, data=data, check=ok)
+                if not ok:
+                    # sumo's vType parser reports a class that fails to load only as "doesn't exist": the loader
+                    # writes its own reason, which must be in sumo's output
+                    self.assertNotEqual(run.returncode, 0, run.stdout)
+                    for text in ("hotelling_mix.csv", DIESEL, "over 1"):
+                        self.assertIn(text, run.stdout)
+
+    def test_load_errors_show_their_reason_in_sumo(self):
+        # an older load error (a header the importer no longer writes) and a missing --moves-path used to surface
+        # only as "emissionClass ... doesn't exist"
+        bad = os.path.join(self.tmp, "bad_header")
+        shutil.copytree(self.uni, bad)
+        path = os.path.join(bad, "hotelling_mix.csv")
+        with open(path) as f:
+            text = f.read()
+        with open(path, "w") as f:
+            f.write(text.replace("class,opMode,fraction", "class,mode,fraction", 1))
+        body = vtypes(DIESEL) + truck("v", DIESEL, 'duration="100"', 100)
+        run = self.sumo("bad_header", body, 200, data=bad, check=False)
+        self.assertNotEqual(run.returncode, 0, run.stdout)
+        self.assertIn("hotelling_mix.csv: expected the header", run.stdout)
+        prefix, cmd = self.cmd("no_path", body, 200, self.uni, TS, ())
+        i = cmd.index("--moves-path")
+        run = Run(run_to_end(cmd[:i] + cmd[i + 2:]), prefix)
+        self.assertNotEqual(run.returncode, 0, run.stdout)
+        self.assertIn("no MOVES data directory is given", run.stdout)
+
     def test_threshold_option_respected(self):
-        # --moves.hotelling-threshold 600: a 600 s stop hotels, a 599 s one is engine off (over the 300 s
+        # --moves-hotelling-threshold 600: a 600 s stop hotels, a 599 s one is engine off (over the 300 s
         # shutOffStopDuration); a value that is not a non-negative number stops the run naming the option
         body = (vtypes(DIESEL) + truck("short", DIESEL, 'duration="599"', 100)
                 + truck("long", DIESEL, 'duration="600"', 1100))
-        run = self.sumo("threshold", body, 700, extra=["--moves.hotelling-threshold", "600"])
+        run = self.sumo("threshold", body, 700, extra=["--moves-hotelling-threshold", "600"])
         self.assert_rows(self.inside(run, "short"), {p: 0.0 for p in POLLUTANTS}, "599 s")
         self.assert_rows(self.inside(run, "long"), self.hotel(), "600 s")
         for value in ("-1", "abc", "nan"):
-            bad = self.sumo("threshold_bad", body, 700, extra=["--moves.hotelling-threshold", value], check=False)
+            bad = self.sumo("threshold_bad", body, 700, extra=["--moves-hotelling-threshold", value], check=False)
             self.assertNotEqual(bad.returncode, 0, bad.stdout)
-            self.assertIn("moves.hotelling-threshold", bad.stdout)
+            self.assertIn("moves-hotelling-threshold", bad.stdout)
 
     def test_no_hotelling_stop_byte_identical(self):
         # a run without a qualifying stop gives the phase 3 outputs: the phase 2 emission-output pin
         # (data/no_start.emission.xml) and the phase 2 tripinfo pin (data/no_wear.tripinfo.xml, without the phase
-        # 3 PM component fields) from a directory with the hotelling tables, and a truck's 1000 s engine-off stop
+        # 3 PM component fields; both regenerated with the binary of 48ad43e78, the
+        # sampling-instant fix) from a directory with the hotelling tables, and a truck's 1000 s engine-off stop
         # byte for byte as with a phase 3 directory (emission-output, tripinfo, edge mean-data)
         rou = os.path.join(self.tmp, "pin.rou.xml")
         with open(rou, "w") as f:
@@ -493,8 +541,8 @@ class TestHotellingSim(unittest.TestCase):
             self.assertEqual(got[got.index(tag):], want[want.index(tag):], pin)
         body = vtypes(DIESEL) + truck("v", DIESEL, 'duration="1000"', 100, depart=0.3) + truck(
             "s", DIESEL, 'duration="20"', 600)
-        new = self.sumo("same_new", body, 1100, step=0.1, extra=["--moves.pm", "total"])
-        old = self.sumo("same_old", body, 1100, data=self.old, step=0.1, extra=["--moves.pm", "total"])
+        new = self.sumo("same_new", body, 1100, step=0.1, extra=["--moves-pm", "total"])
+        old = self.sumo("same_old", body, 1100, data=self.old, step=0.1, extra=["--moves-pm", "total"])
         for suffix, tag in ((".emission.xml", "<emission-export"), (".tripinfo.xml", "<tripinfos"),
                             (".edgedata.xml", "<meandata")):
             with open(new.prefix + suffix) as f:

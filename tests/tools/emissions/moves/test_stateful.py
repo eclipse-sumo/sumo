@@ -178,19 +178,20 @@ class TestStateful(unittest.TestCase):
             return speeds[min(int(T + 1e-9), len(speeds) - 1)]
         end = len(speeds) - 1
         traci_values = self.drive(net, at, name, end=end)
-        # a step ending at T lies in the second ceil(T) - 1; its consumers see that second's mode
+        # TraCI reads after the step labelled T - 0.1, which moves the vehicle through the second ceil(T - 0.1) - 1
+        # (the speed forced for T is the state written at T - 0.1); its consumers see that second's mode
         checked = 0
         for T, co2 in traci_values:
-            k = int(math.ceil(T - 1e-9)) - 1
+            k = int(math.ceil(T - 0.1 - 1e-6)) - 1
             if k >= PAD:
                 self.close(co2, ref[k], "TraCI at %g: second %d" % (T, k))
                 checked += 1
         self.assertGreater(checked, 10 * (len(speeds) - PAD - 2), "too few TraCI samples were checked")
-        # the emission-output row of the step beginning at t reports the same step
+        # the emission-output row t reports the same step: the second ceil(t) - 1
         out = self.rows()
         checked = 0
         for t, co2 in out:
-            k = int(math.floor(t + 1e-9))
+            k = int(math.ceil(t - 1e-6)) - 1
             if k >= PAD:
                 self.close(co2, ref[k], "emission-output at %g: second %d" % (t, k))
                 checked += 1
@@ -206,6 +207,97 @@ class TestStateful(unittest.TestCase):
     def test_traci_trace_matches_reference_uphill(self):
         # the slope reaches the state through getSlope(): 3 % moves the VSP bins and the At grade term
         self.check_trace(UP_NET, UP_GRADE, "up")
+
+    def free_run(self, name, step, fcd_period=None):
+        """Run bin/sumo without TraCI: vehicle "w" departs at 0 s, "m" at 3.35 s (inserted mid-second), both from
+        standstill with sigma 0.5 on the flat road, so they accelerate unevenly and dawdle; w brakes for a stop and
+        drives off again (modes 0, 1, 12-16, 21+), m dawdles at 8 m/s (the low-speed coast, 11). Returns
+        ({id: [(row time, CO2)]} of the emission-output, {id: [(time, speed m/s)]} of the fcd-output)."""
+        rou = os.path.join(self.tmp, name + ".rou.xml")
+        with open(rou, "w") as f:
+            f.write('<routes>\n'
+                    '  <vType id="t" emissionClass="MOVES/%s" maxSpeed="30" accel="2.6" decel="4.5" sigma="0.5"/>\n'
+                    '  <vType id="s" emissionClass="MOVES/%s" maxSpeed="8" accel="2.6" decel="4.5" sigma="0.5"/>\n'
+                    '  <route id="r" edges="e"/>\n'
+                    '  <vehicle id="w" type="t" route="r" depart="0" departSpeed="0">\n'
+                    '    <stop lane="e_0" endPos="1000" duration="5"/>\n  </vehicle>\n'
+                    '  <vehicle id="m" type="s" route="r" depart="3.35" departSpeed="0"/>\n'
+                    '</routes>\n' % (synthetic.GASOLINE, synthetic.GASOLINE))
+        fcd = os.path.join(self.tmp, name + ".fcd.xml")
+        extra = ["--fcd-output", fcd, "--precision", "6", "-e", "200"]
+        if fcd_period is not None:
+            extra += ["--device.fcd.period", fcd_period]
+        r = run_to_end(self.sumo_cmd(FLAT_NET, rou, name, step, extra))
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+        def per_vehicle(path, attr):
+            out = {}
+            for ts in ET.parse(path).getroot().iter("timestep"):
+                for v in ts.iter("vehicle"):
+                    out.setdefault(v.get("id"), []).append((float(ts.get("time")), float(v.get(attr))))
+            return out
+        return per_vehicle(self.emission_out, "CO2"), per_vehicle(fcd, "speed")
+
+    def whole_second_modes(self, fcd_rows, offset=0.0):
+        """{second k: running mode of opmode.py over the vehicle's fcd speeds at k + offset, k whole}"""
+        speeds = {round(t, 6): v for t, v in fcd_rows}
+        secs = [round(t) for t, _ in fcd_rows if abs(t - round(t)) < 1e-6 and round(t + offset, 6) in speeds]
+        mph = [speeds[round(k + offset, 6)] / MPH for k in secs]
+        return dict(zip(secs, [running_mode(m) for m in assign_modes(mph, [0.0] * len(mph), PHYS)]))
+
+    def test_free_run_rows_carry_the_mode_of_their_whole_second(self):
+        # Without TraCI forcing the speed changes every step. The step labelled t moves the vehicle to its state at
+        # t (fcd and emission-output row t), so the rows (k, k + 1] belong to the whole second k whose state is the
+        # fcd row k: each of them must carry opmode.py's mode of the vehicle's 1 Hz fcd at k, the trace a downstream
+        # consumer reads at whole seconds. A model that sampled the speed one step early (the state at k - 0.1) or
+        # skipped the insertion second disagrees with it on many seconds, which is the bias the cross-check found.
+        rows, fcd = self.free_run("free01", "0.1", fcd_period="1")
+        _, fcd_all = self.free_run("free01all", "0.1")
+        # the insertion steps: the first fcd row of each vehicle
+        self.assertEqual(fcd_all["w"][0][0], 0.0)
+        self.assertNotAlmostEqual(fcd_all["m"][0][0] % 1.0, 0.0, places=3, msg="m must be inserted mid-second")
+        checked = 0
+        modes = set()
+        early_mismatch = 0
+        for vid in ("w", "m"):
+            ref = self.whole_second_modes(fcd[vid])
+            early = self.whole_second_modes(fcd_all[vid], -0.1)
+            by_second = {}
+            for t, co2 in rows[vid]:
+                by_second.setdefault(int(math.ceil(t - 1e-6)) - 1, []).append((t, co2))
+            for k, sec_rows in sorted(by_second.items()):
+                if len(sec_rows) != 10 or k not in ref:
+                    continue   # the insertion and the arrival second have no full set of rows
+                for t, co2 in sec_rows:
+                    self.close(co2, ref[k], "%s row %g: second %d" % (vid, t, k))
+                checked += 1
+                modes.add(ref[k])
+                if k in early and early[k] != ref[k]:
+                    early_mismatch += 1
+            if vid == "w":
+                # w is inserted at the whole second 0, which is sampled: second 1 accelerates (13), with second 0
+                # unsampled it would have dv = 0 (12)
+                self.assertEqual(ref[1], 13)
+                self.assertEqual({round(c) for t, c in by_second[1]}, {13})
+        self.assertGreaterEqual(checked, 30)
+        self.assertIn(0, modes, "the run must brake")
+        self.assertTrue({11, 12, 13, 14, 15, 16} <= modes, modes)
+        self.assertTrue(any(m >= 21 for m in modes), modes)
+        # control: the modes of the state one step early differ on many of these seconds, so the check above sees it
+        self.assertGreaterEqual(early_mismatch, 10)
+
+    def test_free_run_rows_at_one_second_steps(self):
+        # at 1 s steps the row t carries the mode of the whole second t - 1 (its state is the fcd row t - 1)
+        rows, fcd = self.free_run("free1", "1")
+        checked = 0
+        for vid in ("w", "m"):
+            ref = self.whole_second_modes(fcd[vid])
+            for t, co2 in rows[vid]:
+                k = int(round(t)) - 1
+                if k in ref:
+                    self.close(co2, ref[k], "%s row %g" % (vid, t))
+                    checked += 1
+        self.assertGreaterEqual(checked, 60)
 
     def test_device_total_equals_emission_output_sum(self):
         # an unforced vehicle accelerates and cruises: the device sums notifyMove emissions inside executeMove, the
@@ -231,11 +323,13 @@ class TestStateful(unittest.TestCase):
 
     def test_mid_second_insertion(self):
         # inserted at 0.5 s with 15 m/s: before the first whole second there is no sample, the mode is the one of
-        # the current speed with dv = 0; the first sample (second 1) also has no earlier second, so dv = 0 there
+        # the current speed with dv = 0; the first sample (second 1, the state at 1 s) also has no earlier second, so
+        # dv = 0 there. TraCI reads after the step labelled T - 0.1.
         ms = [15.0, 25.0, 30.0, 30.0, 20.0, 20.0]
 
+        # at(T) is the state written at T - 0.1: 15 m/s up to the state at 0.9, ms[k] from the state at k on
         def at(T):
-            return 15.0 if T < 1.0 - 1e-9 else ms[min(int(T + 1e-9), len(ms) - 1)]
+            return 15.0 if T < 1.0 + 1e-9 else ms[min(int(T + 1e-9), len(ms) - 1)]
         got = self.drive(FLAT_NET, at, "mid", end=5, depart="0.5", depart_speed="15")
         first = running_mode(assign_modes([ms[0] / MPH], [0.0], PHYS)[0])
         samples = ms[1:]
@@ -244,14 +338,15 @@ class TestStateful(unittest.TestCase):
         for T, co2 in got:
             if T <= 0.6 + 1e-9:
                 continue   # the step in which the vehicle is inserted has no executeMove yet
-            k = int(math.ceil(T - 1e-9)) - 1
+            k = int(math.ceil(T - 0.1 - 1e-6)) - 1
             seen.setdefault(k, set()).add(round(co2))
         self.assertEqual(seen[0], {first})
         for k in range(1, 5):
             self.assertEqual(seen[k], {ref[k - 1]}, "second %d" % k)
 
     def test_step_length_not_dividing_second(self):
-        # 0.3 s steps: second k is sampled at the first step at or after k, and the mode changes only there
+        # 0.3 s steps: the state at the first step at or after k is second k's sample, and the mode changes only in
+        # the step after it: TraCI reads after the step labelled T - 0.3, which carries second floor(T - 0.6)
         speeds = self.trace_speeds(TRACE_MPH)
         ref = self.reference(speeds, 0.0)
 
@@ -260,7 +355,7 @@ class TestStateful(unittest.TestCase):
         got = self.drive(FLAT_NET, at, "step03", step=0.3, end=len(speeds) - 1)
         checked = 0
         for T, co2 in got:
-            k = int(math.floor(T - 0.3 + 1e-9))
+            k = int(math.floor(T - 0.6 + 1e-6))
             if k >= PAD:
                 self.close(co2, ref[k], "T=%g second %d" % (T, k))
                 checked += 1
@@ -275,7 +370,7 @@ class TestStateful(unittest.TestCase):
         # hour 0 is condition 0 (rates x1), every other hour condition 1 (x10); a forced 15 m/s cruise is mode 22
         def run(name, offset, begin, end):
             got = self.drive(FLAT_NET, lambda T: 15.0, name, begin=begin, end=end, depart=str(begin),
-                             depart_speed="15", extra=["--moves.time-offset", str(offset)])
+                             depart_speed="15", extra=["--moves-time-offset", str(offset)])
             self.assertGreater(len(got), 8)
             return got
         # 82800 s is 23:00; simulation time 3600 s is midnight again; a step ending at T has begin time T - 0.1
@@ -496,7 +591,7 @@ class TestStateful(unittest.TestCase):
         rou = self.routes("loaded", depart="0", depart_speed="15")
 
         def args(data, offset):
-            cmd = self.sumo_cmd(FLAT_NET, rou, "loaded", "0.1", ["--moves.time-offset", str(offset), "-v"])
+            cmd = self.sumo_cmd(FLAT_NET, rou, "loaded", "0.1", ["--moves-time-offset", str(offset), "-v"])
             cmd[cmd.index("--moves-path") + 1] = data
             return cmd
 
@@ -683,13 +778,13 @@ class TestStateful(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout)
         self.assertIn(warning, r.stdout)
 
-    def test_insertion_state_has_the_hour_and_takes_no_sample(self):
+    def test_insertion_state_has_the_hour_and_the_insertion_second_is_sampled(self):
         # Insertion comes after the movements, so the insertion step has no updateState; the state the vehicle gets
         # there (initState) must give its emission-output row the condition of the hour of insertion, not the
-        # stateless hour-0 one: hour 1 is condition 1, x10. And it must not sample the whole second the vehicle
-        # appears in: the first updateState starts the history as before, so the second after the insertion second
-        # is the first sample, which has no earlier one (dv = 0). A sample at insertion (departure speed 0) would
-        # make it an acceleration mode and change every later row of a departure at a whole second.
+        # stateless hour-0 one: hour 1 is condition 1, x10. The vehicle's state at the whole second it is inserted
+        # in (its departure speed 0) is that second's sample, taken by the first updateState: the rows (3600, 3601]
+        # idle, and the second 3601 has that sample before it, so it is an acceleration mode, as opmode.py gives for
+        # the vehicle's 1 Hz fcd starting at 3600. Without that sample second 3601 would have dv = 0.
         cmd = self.sumo_cmd(FLAT_NET, self.routes("ins", depart="3600", depart_speed="0"), "ins", "0.1",
                             ["-b", "3600", "-e", "3610"])
         r = run_to_end(cmd)
@@ -699,16 +794,18 @@ class TestStateful(unittest.TestCase):
         self.assertEqual(rows[0][0], 3600.0)
         idle = running_mode(assign_modes([0.0], [0.0], PHYS)[0])
         self.close(rows[0][2], 10.0 * idle, "insertion row: the mode of the departure speed in hour 1")
-        # the step beginning at T uses the speed the row before it reports; second 3601 is sampled at T = 3601
         by_time = {round(t, 1): (speed, co2) for t, speed, co2 in rows}
-        v = by_time[3600.9][0] / MPH
+        for k in range(1, 11):
+            T = round(3600.0 + 0.1 * k, 1)
+            self.close(by_time[T][1], 10.0 * idle, "T=%g: second 3600, the departure speed" % T)
+        v = by_time[3601.0][0] / MPH
         self.assertGreater(v, 1.0, "the vehicle must accelerate in its insertion second")
-        first = running_mode(assign_modes([v], [0.0], PHYS)[0])
+        unsampled = running_mode(assign_modes([v], [0.0], PHYS)[0])
         sampled = running_mode(assign_modes([0.0, v], [0.0, 0.0], PHYS)[1])
-        self.assertNotEqual(first, sampled, "the test must tell a sample at insertion apart")
-        for k in range(10):
+        self.assertNotEqual(unsampled, sampled, "the test must tell a skipped insertion second apart")
+        for k in range(1, 11):
             T = round(3601.0 + 0.1 * k, 1)
-            self.close(by_time[T][1], 10.0 * first, "T=%g: the first sample has no earlier second" % T)
+            self.close(by_time[T][1], 10.0 * sampled, "T=%g: second 3601 has the insertion second before it" % T)
 
 
 if __name__ == '__main__':

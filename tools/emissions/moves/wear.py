@@ -43,6 +43,7 @@ from . import running
 BRAKE, TIRE = 11609, 11710
 # every running opMode has a brake rate (0 where MOVES has none) so that the C++ helper never meets a missing row
 BRAKE_MODES = running.RUN_MODES + (501,)
+_BRAKE_CARRIED = (0, 1, 11, 21, 33, 501)   # modes MOVES has a brake rate in; the others emit no brake wear
 TIRE_MODES = tuple(range(400, 417))
 _PROCESSES = (("brake", BRAKE, BRAKE_MODES), ("tire", TIRE, TIRE_MODES))
 PM10_PPS = (("exhaust_running", 10001), ("exhaust_start", 10002), ("brake", 10609), ("tire", 10710))
@@ -114,7 +115,7 @@ def _rates_for_fuel(d, sc, cls, cond, hour):
         for op in modes:
             r = rows.get((pp, op))
             if r is None:
-                if name == "tire":   # MOVES has a rate for every band: a hole is a broken database, not 0 g/h
+                if name == "tire" or op in _BRAKE_CARRIED:   # MOVES has a rate here: a hole is a broken database
                     raise KeyError("no emissionrate row for polProcess %d, opMode %d, source bin %d (%s)"
                                    % (pp, op, bins[pp], cls.name()))
                 out[name][op] = 0.0   # no brake wear in this mode, as in MOVES

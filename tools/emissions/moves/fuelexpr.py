@@ -93,3 +93,5 @@ def evaluate(expr, props):
         return float(_eval(tree.body, props, 0))
     except (SyntaxError, RecursionError, MemoryError) as e:
         raise ValueError("cannot parse fuel expression: %s" % e) from None
+    except (ArithmeticError, TypeError) as e:
+        raise ValueError("cannot evaluate fuel expression %r: %s" % (expr, e)) from None
