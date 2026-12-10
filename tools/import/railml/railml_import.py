@@ -87,7 +87,7 @@ if __name__ == "__main__":
 
     vehroutes = opts.basename + ".rou.xml"
     tt_Args = sys.argv[1:] + ["-n", opts.net, "-a", opts.stp, "-o", vehroutes,
-                               "--write-routes",
+                               "--write-routes", "--add-jumps",
                                "--date", opts.date]
     tt_opts = railml_importTimetable.get_options(tt_Args, True)
     tt_opts.waypoints = True
@@ -105,7 +105,7 @@ if __name__ == "__main__":
     # import timetable again
     vehroutes2 = opts.basename + "2.rou.xml"
     tt_args2 = sys.argv[1:] + ["-n", prioNet, "-a", opts.stp, "-o", vehroutes2,
-                               "--write-routes",
+                               "--write-routes", "--add-jumps",
                                "--date", opts.date]
     if tt_opts.rpFactor is None:
         tt_args2 += ['--priority-factor', str(prio_factor)]
