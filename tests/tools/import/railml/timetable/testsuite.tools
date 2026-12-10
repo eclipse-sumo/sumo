@@ -1,3 +1,6 @@
+# train categories are imported as vTypes
+categories
+
 # published times are written as stop params
 published_times
 

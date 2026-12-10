@@ -1,7 +1,5 @@
 # Tests for the railML importer (tools/import/railml)
 
-# train categories are imported as vTypes
-categories
 infra
 timetable
 importer
