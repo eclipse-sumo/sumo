@@ -506,6 +506,7 @@ void MSTrafficLightLogic::initMesoTLSPenalties() {
     std::vector<double> redDuration(numLinks, 0);
     std::vector<double> totalRedDuration(numLinks, 0);
     std::vector<double> penalty(numLinks, 0);
+    const std::string& firstState = phases.front()->getState();
     for (int i = 0; i < (int)phases.size(); ++i) {
         const std::string& state = phases[i]->getState();
         duration += phases[i]->duration;
@@ -517,8 +518,9 @@ void MSTrafficLightLogic::initMesoTLSPenalties() {
                 red += STEPS2TIME(phases[i]->duration);
                 totalRedDuration[j] += STEPS2TIME(phases[i]->duration);
             } else if (red > 0) {
-                if (firstRedDuration[j] == 0) {
-                    // store for handling wrap-around
+                if (firstRedDuration[j] == 0 && ((LinkState)firstState[j] == LINKSTATE_TL_RED
+                                                 || (LinkState)firstState[j] == LINKSTATE_TL_REDYELLOW)) {
+                    // red since the first phase: store for handling wrap-around
                     firstRedDuration[j] = red;
                 } else {
                     // vehicle may arive in any second or the red duration
