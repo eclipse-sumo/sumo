@@ -198,6 +198,24 @@ def readTrains(options, trainParts):
     return trains
 
 
+def readCategories(options):
+    """returns a dict of category id -> vType id"""
+    categories = dict()
+    for infile in options.infile:
+        for cat in parse(infile, 'category', ignoreXmlns=True):
+            categories[cat.id] = (cat.attr_name or cat.id).replace(' ', '_')
+    return categories
+
+
+def getTrainType(options, train, trainParts, categories):
+    for tps in sorted(train.trainPartSequence, key=lambda tps: int(tps.sequence)):
+        for tpRef in tps.trainPartRef:
+            ref = trainParts[tpRef.ref].categoryRef
+            if ref in categories:
+                return categories[ref]
+    return options.vtype
+
+
 def readOCPS(options):
     ocpInfos = dict()  # id -> ocp
     for infile in options.infile:
@@ -359,7 +377,7 @@ def chooseStops(options, train, stops, ocps):
             ocp.stopID = stopID
 
 
-def writeTrains(options, trains, trainParts, stops, ocpInfos):
+def writeTrains(options, trains, trainParts, stops, ocpInfos, categories):
     nSkipped = 0
     nJumps = 0
     trainList = []
@@ -381,11 +399,14 @@ def writeTrains(options, trains, trainParts, stops, ocpInfos):
     outfileName = options.trips if options.writeRoutes else options.output
     with sumolib.openz(outfileName, 'w') as fout:
         sumolib.writeXMLHeader(fout, "$Id$", "routes", options=options)
+        for vType in sorted(set(categories.values()) - set([options.vtype])):
+            fout.write('    <vType id="%s" vClass="rail"/>\n' % vType)
         for depart, trainID, t, ocps in trainList:
             line = next((ocp.line for ocp in ocps if ocp.active and ocp.exists), None)
             lineAttr = ' line=%s' % quoteattr(line) if line else ''
             fout.write('    <trip id="%s" depart="%s" departPos="stop" type="%s"%s>\n' % (
-                trainID, depart, options.vtype, lineAttr))
+                trainID, depart, getTrainType(options, t, trainParts, categories), lineAttr))
+
             for i, ocp in enumerate(ocps):
                 actual = ''
                 if 'actual' in ocp.timesDict:
@@ -493,7 +514,8 @@ def main(options):
     trains = readTrains(options, trainParts)
     stops = readStops(options)
     ocpInfos = readOCPS(options)
-    writeTrains(options, trains, trainParts, stops, ocpInfos)
+    categories = readCategories(options)
+    writeTrains(options, trains, trainParts, stops, ocpInfos, categories)
     if options.writeRoutes:
         duaArgs = [DUAROUTER, "-n", options.netFile,
                    "-a", ','.join(options.stopFiles),
