@@ -42,8 +42,8 @@
 #include <netedit/frames/GNETLSTable.h>
 #include <netimport/NIXMLTrafficLightsHandler.h>
 #include <netwrite/NWWriter_SUMO.h>
-#include <utils/foxtools/MFXTextFieldIcon.h>
-#include <utils/foxtools/MFXToggleButtonTooltip.h>
+#include <utils/gui/foxwidgets/MFXTextFieldIcon.h>
+#include <utils/gui/foxwidgets/MFXToggleButtonTooltip.h>
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/xml/XMLSubSys.h>
 

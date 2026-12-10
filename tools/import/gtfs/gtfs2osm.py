@@ -340,7 +340,12 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
         output_file.write(u'</additional>\n')
 
     sequence_errors = []
-    gtfsutils.write_vtypes(options)
+    has_cat = 'vehicle_category_id' in trip_list.columns and (trip_list['vehicle_category_id'] != '').any()
+    has_cap = 'person_capacity' in trip_list.columns
+    has_cat_name = 'vehicle_category_name' in trip_list.columns
+    vtypes = {} if has_cat else None
+    if not has_cat:
+        gtfsutils.write_vtypes(options)
 
     with sumolib.openz(options.route_output, mode='w') as output_file:
         sumolib.xml.writeHeader(output_file, root="routes", options=options)
@@ -375,6 +380,16 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
                 else:
                     pt_color = ' color="%s"' % pt_color
                 pt_type = GTFS2OSM_MODES[row.route_type]
+                if vtypes is not None:
+                    vtype_out = gtfsutils.register_vtype(
+                        vtypes,
+                        pt_type,
+                        row.vehicle_category_id,
+                        row.person_capacity if has_cap else "",
+                        row.vehicle_category_name if has_cat_name else "",
+                    )
+                else:
+                    vtype_out = pt_type
                 edges_list = map_routes[main_shape][1]
                 stop_list = gtfs_data[gtfs_data["trip_id"] == row.trip_id].sort_values("stop_sequence")
                 stop_index = [edges_list.index(stop.edge_id)
@@ -405,7 +420,7 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
                            else "%s_%s" % (row.route_id, seqs[stopSeq]))
                 veh_attr = (row.trip_id, day,
                             main_shape, sumolib.xml.quoteattr(line_id, True), depart,
-                            min(stop_index), max(stop_index), pt_type, pt_color)
+                            min(stop_index), max(stop_index), vtype_out, pt_color)
                 output_file.write(u'    <vehicle id="%s.%s" route="%s" line=%s depart="%s" departEdge="%s" arrivalEdge="%s" type="%s"%s>\n' % veh_attr)  # noqa
                 params = [("gtfs.route_name", row.route_short_name)]
                 if row.trip_headsign:
@@ -452,6 +467,8 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
 
                 output_file.write(u'    </vehicle>\n')
         output_file.write(u'</routes>\n')
+    if vtypes is not None:
+        gtfsutils.write_vtypes(options, vtypes or None)
 
     # -----------------------   Save missing data ------------------
     if any([missing_stops, missing_lines, sequence_errors]):
@@ -469,8 +486,11 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
 
 def process(options, net):
     gtfsZip = zipfile.ZipFile(sumolib.openz(options.gtfs, mode="rb", tryGZip=False, printErrors=True))
-    routes, trips_on_day, shapes, stops, stop_times = gtfsutils.import_gtfs(options, gtfsZip)
-    gtfsZip.fp.close()
+    try:
+        routes, trips_on_day, shapes, stops, stop_times = gtfsutils.import_gtfs(options, gtfsZip)
+        veh_cats = gtfsutils.load_vehicle_categories(gtfsZip)
+    finally:
+        gtfsZip.fp.close()
     if options.mergedCSVOutput:
         full_data_merged = gtfsutils.get_merged_data(options)
         full_data_merged.sort_values(by=['trip_id', 'stop_sequence'], inplace=True)
@@ -484,7 +504,8 @@ def process(options, net):
         filtered_stops,
         shapes, shapes_dict) = gtfsutils.filter_gtfs(options, routes,
                                                      trips_on_day, shapes,
-                                                     stops, stop_times)
+                                                     stops, stop_times,
+                                                     veh_cats)
 
     osm_routes = import_osm(options, net)
 
