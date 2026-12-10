@@ -26,12 +26,14 @@
 #include <config.h>
 
 #include <algorithm>
+#include <cmath>
 #include <iostream>
 #include <cassert>
 #ifdef HAVE_FOX
 #include <utils/common/ScopedLocker.h>
 #endif
 #include <utils/common/StringTokenizer.h>
+#include <utils/geom/GeomHelper.h>
 #include <utils/options/OptionsCont.h>
 #include <microsim/devices/MSRoutingEngine.h>
 #include <mesosim/MELoop.h>
@@ -99,6 +101,12 @@ MSEdge::~MSEdge() {
     delete myLaneChanger;
     delete myReversedRoutingEdge;
     delete myRailwayRoutingEdge;
+}
+
+
+void
+MSEdge::setGrade(double grade) {
+    myGradeSlope = RAD2DEG(std::atan(grade / 100));
 }
 
 

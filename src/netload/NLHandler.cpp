@@ -24,6 +24,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cmath>
 #include <string>
 #include "NLHandler.h"
 #include "NLEdgeControlBuilder.h"
@@ -476,6 +477,14 @@ NLHandler::beginEdgeParsing(const SUMOSAXAttributes& attrs) {
         return;
     }
     myCurrentIsInternalToSkip = false;
+    myLastEdgeGrade.reset();
+    if (attrs.hasAttribute(SUMO_ATTR_GRADE)) {
+        myLastEdgeGrade = attrs.get<double>(SUMO_ATTR_GRADE, id.c_str(), ok);
+        if (ok && !std::isfinite(*myLastEdgeGrade)) {
+            WRITE_ERRORF(TL("Grade for edge '%' must be finite."), id);
+            ok = false;
+        }
+    }
     // get the street name
     const std::string streetName = attrs.getOpt<std::string>(SUMO_ATTR_NAME, id.c_str(), ok, "");
     // get the edge type
@@ -528,6 +537,9 @@ NLHandler::closeEdge() {
         MSEdge* e = myEdgeControlBuilder.closeEdge();
         MSEdge::dictionary(e->getID(), e);
         e->updateParameters(myLastEdgeParameters.getParametersMap());
+        if (myLastEdgeGrade) {
+            e->setGrade(*myLastEdgeGrade);
+        }
     } catch (InvalidArgument& e) {
         WRITE_ERROR(e.what());
     }

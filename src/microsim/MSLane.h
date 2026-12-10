@@ -556,6 +556,9 @@ public:
         return lanePos * myLengthGeometryFactor;
     }
 
+    /// @brief Returns the slope in degrees at the given logical lane position.
+    double getSlopeAtPosition(double pos) const;
+
     /* @brief fit the given lane position to a visibly suitable geometry position
      * and return the coordinates */
     inline const Position geometryPositionAtOffset(double offset, double lateralOffset = 0) const {

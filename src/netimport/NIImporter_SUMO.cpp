@@ -21,6 +21,7 @@
 // Importer for networks stored in SUMO format
 /****************************************************************************/
 #include <config.h>
+#include <cmath>
 #include <string>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/StringUtils.h>
@@ -169,6 +170,7 @@ NIImporter_SUMO::_loadNetwork(OptionsCont& oc) {
         e->setLoadedLength(ed->length);
         e->updateParameters(ed->getParametersMap());
         e->setDistance(ed->distance);
+        e->setGrade(ed->grade);
         if (!myNetBuilder.getEdgeCont().insert(e)) {
             WRITE_ERRORF(TL("Could not insert edge '%'."), ed->id);
             delete e;
@@ -621,6 +623,16 @@ NIImporter_SUMO::addEdge(const SUMOSAXAttributes& attrs) {
     myCurrentEdge->streetName = attrs.getOpt<std::string>(SUMO_ATTR_NAME, id.c_str(), ok, "");
     myCurrentEdge->distance = attrs.getOpt<double>(SUMO_ATTR_DISTANCE, id.c_str(), ok, 0);
     myCurrentEdge->bidi = attrs.getOpt<std::string>(SUMO_ATTR_BIDI, id.c_str(), ok, "");
+    if (attrs.hasAttribute(SUMO_ATTR_GRADE)) {
+        const double grade = attrs.get<double>(SUMO_ATTR_GRADE, id.c_str(), ok);
+        if (ok) {
+            if (std::isfinite(grade)) {
+                myCurrentEdge->grade = grade;
+            } else {
+                WRITE_ERRORF(TL("Grade for edge '%' must be finite."), id);
+            }
+        }
+    }
     if (myCurrentEdge->streetName != "" && OptionsCont::getOptions().isDefault("output.street-names")) {
         OptionsCont::getOptions().set("output.street-names", "true");
     }
