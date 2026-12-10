@@ -133,7 +133,8 @@ class TestOpMode(unittest.TestCase):
 
     def test_tire_mode_bins(self):
         # Edges are the operatingMode speedLower/speedUpper (mph) of opModeIDs 401-416, lower-inclusive.
-        self.assertEqual(tire_mode(0.0), 401)
+        self.assertEqual(tire_mode(0.0), 400)   # MOVES rates standing still apart, as the C++ model does
+        self.assertEqual(tire_mode(1e-9), 401)
         self.assertEqual(tire_mode(2.49), 401)
         self.assertEqual(tire_mode(2.5), 402)
         self.assertEqual(tire_mode(30.0), 407)

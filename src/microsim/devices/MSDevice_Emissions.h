@@ -129,6 +129,10 @@ public:
      */
     void generateOutput(OutputDevice* tripinfoOut) const;
 
+    /// @brief try to retrieve the given parameter from this device: the running total (mg) of an extra quantity of
+    /// the emission model (PollutantsInterface::extraQuantityNames, e.g. PMx_brake for MOVES with the wear tables)
+    std::string getParameter(const std::string& key) const;
+
     static SumoXMLAttrMask getWrittenAttributes() {
         return myWrittenAttributes;
     }
@@ -156,6 +160,12 @@ protected:
 private:
     /// @brief Internal storages for pollutant/fuel sum in mg or ml
     PollutantsInterface::Emissions myEmissions;
+
+    /// @brief Internal storages for the sums of the extra quantities of the emission model in mg (empty if it has none)
+    std::vector<double> myExtra;
+
+    /// @brief adds the extra quantities of the emission model (PollutantsInterface::computeExtra) scaled by scale
+    void addExtra(const SUMOEmissionClass c, const double v, const double a, const double slope, const double scale);
 
     /// @brief bit mask for checking attributes to be written
     static SumoXMLAttrMask myWrittenAttributes;

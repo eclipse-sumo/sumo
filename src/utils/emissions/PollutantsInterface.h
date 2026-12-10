@@ -231,6 +231,28 @@ public:
             UNUSED_PARAMETER(slope);
         }
 
+        /** @brief Returns the names of the extra per-vehicle quantities the model reports for the class, beyond the
+         * pollutants of EmissionType (e.g. a split of PMx by process); the default is none
+         * @param[in] c the emission class
+         */
+        virtual std::vector<std::string> extraQuantityNames(const SUMOEmissionClass c) const {
+            UNUSED_PARAMETER(c);
+            return std::vector<std::string>();
+        }
+
+        /** @brief Returns the extra quantities of extraQuantityNames for a step, in their order [mg/s]
+         * The arguments are those of compute(); the default is none.
+         */
+        virtual std::vector<double> computeExtra(const SUMOEmissionClass c, const double v, const double a,
+                                                 const double slope, const EnergyParams* param) const {
+            UNUSED_PARAMETER(c);
+            UNUSED_PARAMETER(v);
+            UNUSED_PARAMETER(a);
+            UNUSED_PARAMETER(slope);
+            UNUSED_PARAMETER(param);
+            return std::vector<double>();
+        }
+
         /** @brief Returns the adapted acceleration value, useful for comparing with external PHEMlight references.
          * Default implementation returns always the input accel.
          * @param[in] c the emission class
@@ -434,6 +456,16 @@ public:
      */
     static void initState(const SUMOEmissionClass c, EnergyParams* param, const SUMOTime t, const double v, const double slope) {
         myHelpers[c >> 16]->initState(c, param, t, v, slope);
+    }
+
+    /// @brief Returns the names of the extra per-vehicle quantities of the class (see Helper::extraQuantityNames)
+    static std::vector<std::string> extraQuantityNames(const SUMOEmissionClass c) {
+        return myHelpers[c >> 16]->extraQuantityNames(c);
+    }
+
+    /// @brief Returns the extra quantities of a step in mg/s (see Helper::computeExtra)
+    static std::vector<double> computeExtra(const SUMOEmissionClass c, const double v, const double a, const double slope, const EnergyParams* param) {
+        return myHelpers[c >> 16]->computeExtra(c, v, a, slope, param);
     }
 
     /// @brief get energy helper

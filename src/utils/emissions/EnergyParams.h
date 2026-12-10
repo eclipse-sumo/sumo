@@ -141,6 +141,15 @@ public:
      */
     bool isOff() const;
 
+    /** @brief Returns whether the vehicle is parked off the road, as latched by setDynamicValues
+     * The value is that of the current stop's begin and holds until the first call after the stop (a vehicle parked
+     * off the road gets none while it is parked or blocked from leaving).
+     * @return whether the current stop is a parking stop off the road
+     */
+    bool isParking() const {
+        return myStopDurationSeconds >= 0. && myAmParking;
+    }
+
     /**@brief Sets the generic parameters of the vehicle itself, which getVehicleParameter consults first
      * @param[in] p the vehicle's parameters (not owned; the caller resets them when it replaces them)
      */

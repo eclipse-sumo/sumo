@@ -17,8 +17,9 @@
 """
 Builds and writes the SUMO MOVES data directory: plain CSV files (header line, ',' separated) that the
 C++ helper loads. One physics row per class, one block of per-operating-mode running rates per
-(class, condition), one block of per-soak-mode start rates per (class, condition), and MOVES's default soak
-distribution per source type.
+(class, condition), one block of per-soak-mode start rates per (class, condition), MOVES's default soak
+distribution per source type, one block of brake and tire wear rates per (class, condition) and one row of PM10/PM2.5
+ratios per class.
 
     metadata.csv          key,value
     conditions.csv        hour,condition                      (24 rows, hour 0-23)
@@ -27,6 +28,8 @@ distribution per source type.
     running.csv           class,condition,opMode,energy_kJh,co2_gh,nox_gh,co_gh,thc_gh,pm25_gh,fuel_gh,fuel_mlh
     starts.csv            class,condition,opMode,energy_kJ,co2_g,nox_g,co_g,thc_g,pm25_g,fuel_g,fuel_ml
     soak.csv              sourceType,hour,opMode,fraction
+    wear.csv              class,condition,process,opMode,pm25_gh
+    pm10.csv              class,exhaust_running,exhaust_start,brake,tire
 
 An empty pressure_inhg means the county's default barometric pressure. ac_hour is the 0-based hour of
 day (MOVES hourID - 1) whose air-conditioning activity terms the condition's rates were computed with:
@@ -47,6 +50,12 @@ starts in each opMode by hour of day 0-23, MOVES hourID - 1) for the data direct
 types of the imported classes. Like MOVES it does not depend on the vehicle's age. The fractions of each
 (sourceType, hour) sum to 1. metadata.csv's start_tables is 1 when both files are present; a directory without
 them is a phase 1 directory with running rates only.
+
+wear.csv holds brake and tire wear PM2.5 in g/h per opMode (process brake or tire): a brake row for every running opMode
+and 501 (standing still), 0 where MOVES has no brake rate, and a tire row for every speed band 400-416, for each class
+and condition. pm10.csv holds the PM10/PM2.5 ratio of each class for running exhaust, start exhaust (both apply to
+pm25_gh / pm25_g of running.csv and starts.csv), brake and tire wear. metadata.csv's wear_tables is 1 when both files
+are present; a directory without them is a phase 1 or 2 directory.
 """
 import csv
 import datetime
@@ -54,7 +63,7 @@ import hashlib
 import math
 import os
 
-from . import running, start
+from . import running, start, wear
 
 TOOL_VERSION = "1"
 RATE_COLUMNS = ("energy_kJh", "co2_gh", "nox_gh", "co_gh", "thc_gh", "pm25_gh", "fuel_gh", "fuel_mlh")
@@ -109,13 +118,17 @@ def compute(db, sc, classes):
         for c in classes:   # the prefetch cannot say which class it choked on: ask one at a time
             attempt(c, lambda: running.warm(db, [c]))
     start.warm(db, sc, [c for c in classes if c.name() not in failures])
+    wear.warm(db, sc, [c for c in classes if c.name() not in failures])
     ac_hour = {}
     for h, cid in enumerate(sc.hourToCondition):
         ac_hour.setdefault(cid, h)
-    rates, starts = {}, {}
+    rates, starts, wears, pm10 = {}, {}, {}, {}
     for c in classes:
         if c.name() in failures:
             continue
+        p = attempt(c, lambda: wear.pm10_ratios(db, c, sc))
+        if p is not None:
+            pm10[c.name()] = p
         for cond in sc.conditions:
             r = attempt(c, lambda: running.running_rates(db, sc, c, cond, hour=ac_hour[cond.id], with_fuel=True))
             if r is not None:
@@ -123,6 +136,9 @@ def compute(db, sc, classes):
             s = attempt(c, lambda: checked_starts(c, start.start_rates(db, sc, c, cond, hour=ac_hour[cond.id])))
             if s is not None:
                 starts[(c.name(), cond.id)] = s
+            w = attempt(c, lambda: wear.wear_rates(db, sc, c, cond, hour=ac_hour[cond.id]))
+            if w is not None:
+                wears[(c.name(), cond.id)] = w
     soak = {}
     for st in sorted({c.sourceType for c in classes}):
         try:
@@ -135,7 +151,7 @@ def compute(db, sc, classes):
         if len(items) > MAX_REPORTED_CLASSES:
             text += "; and %d more classes failed" % (len(items) - MAX_REPORTED_CLASSES)
         raise ValueError(text)
-    return physics, rates, ac_hour, starts, soak
+    return physics, rates, ac_hour, starts, soak, wears, pm10
 
 
 def _num(v):
@@ -148,7 +164,7 @@ def _rate(v):
 
 def write(out, db, sc, classes, dump_path, moves_version):
     """Write the data directory to out (created if needed). Nothing is written when any class fails."""
-    physics, rates, ac_hour, starts, soak = compute(db, sc, classes)
+    physics, rates, ac_hour, starts, soak, wears, pm10 = compute(db, sc, classes)
     os.makedirs(out, exist_ok=True)
 
     def table(name, header, rows):
@@ -162,7 +178,7 @@ def write(out, db, sc, classes, dump_path, moves_version):
         ("moves_version", moves_version), ("db_name", db.name), ("db_sha256", file_sha256(dump_path)),
         ("county", sc.county), ("year", sc.year), ("month", sc.month),
         ("day_type", "weekday" if sc.dayType == 5 else "weekend"),
-        ("start_tables", 1), ("tool_version", TOOL_VERSION), ("created", created),
+        ("start_tables", 1), ("wear_tables", 1), ("tool_version", TOOL_VERSION), ("created", created),
         ("ac_hour_rule", "rates use the first hour mapped to each condition (ac_hour in condition_values.csv)")])
     table("conditions.csv", ("hour", "condition"), list(enumerate(sc.hourToCondition)))
     table("condition_values.csv", ("condition", "tempF", "rh", "pressure_inhg", "ac_hour"),
@@ -178,3 +194,8 @@ def write(out, db, sc, classes, dump_path, moves_version):
     table("soak.csv", ("sourceType", "hour", "opMode", "fraction"),
           [(st, h, op, _rate(f)) for st in sorted(soak) for h in sorted(soak[st])
            for op, f in sorted(soak[st][h].items())])
+    table("wear.csv", ("class", "condition", "process", "opMode", "pm25_gh"),
+          [(c.name(), cond.id, process, op, _rate(v)) for c in classes for cond in sc.conditions
+           for process in ("brake", "tire") for op, v in sorted(wears[(c.name(), cond.id)][process].items())])
+    table("pm10.csv", ("class",) + tuple(name for name, _ in wear.PM10_PPS),
+          [(c.name(),) + tuple(_rate(pm10[c.name()][name]) for name, _ in wear.PM10_PPS) for c in classes])

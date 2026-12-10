@@ -176,6 +176,12 @@ main(int argc, char** argv) {
     oc.doRegister("moves.time-offset", new Option_Float(0.));
     oc.addDescription("moves.time-offset", "Emissions", TL("Seconds added to simulation time to get the time of day for MOVES conditions"));
 
+    oc.doRegister("moves.pm", new Option_String("exhaust"));
+    oc.addDescription("moves.pm", "Emissions", TL("What MOVES classes report as PMx: exhaust (running and start), brake, tire or total (their sum)"));
+
+    oc.doRegister("moves.pm-size", new Option_Float(2.5));
+    oc.addDescription("moves.pm-size", "Emissions", TL("The particle size of the MOVES PMx in um: 2.5 or 10"));
+
     SystemFrame::addReportOptions(oc);
 
     // run

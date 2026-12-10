@@ -15,13 +15,14 @@
 /// @author  Justin Stewart
 /// @date    Nov 2026
 ///
-// Emission model reproducing US EPA MOVES running exhaust from a data directory
+// Emission model reproducing US EPA MOVES exhaust, brake and tire wear from a data directory
 // written by tools/emissions/moves/importer.py
 /****************************************************************************/
 #include <config.h>
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <utils/common/FileHelpers.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StdDefs.h>
@@ -46,6 +47,9 @@ const int ELECTRICITY = 9;
 const int FIRST_HEAVY_REG_CLASS = 41;
 /// @brief the running operating modes of MOVES (stopped, 501, uses idle); every condition of a class has all of them
 const int RUNNING_MODES[] = {0, 1, 11, 12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 27, 28, 29, 30, 33, 35, 37, 38, 39, 40};
+/// @brief the tire-wear operating modes 400 (stopped) to 416
+const int FIRST_TIRE_MODE = 400;
+const int LAST_TIRE_MODE = 416;
 /// @brief the upper soak bounds [min] of the start operating modes 101 to 107 (operatingMode); 108 is any longer soak
 const double SOAK_BOUNDS[] = {6., 30., 60., 90., 120., 360., 720.};
 
@@ -153,6 +157,10 @@ HelpersMOVES::HelpersMOVES() :
     myWarnedSoakWithoutStart(false),
     myHaveStarts(false),
     myHaveSoak(false),
+    myHaveWear(false),
+    myHavePM10(false),
+    myPMComposition(PMComposition::EXHAUST),
+    myPM10(false),
     myUniformCondition(true),
     myIndex(MOVES_BASE) {
     myHourCondition.fill(-1);
@@ -274,6 +282,50 @@ HelpersMOVES::load(const std::string& dir) {
             soak[key][mode - FIRST_START_MODE] = soakTable.nonNegative(i, 3, "fraction");
         }
     }
+    // the wear tables are optional (a data directory written before brake and tire wear has none); the options that
+    // need them are an error at the class lookup (getClassByName)
+    const bool haveWear = FileHelpers::isReadable(dir + "/wear.csv");
+    if (haveWear) {
+        const Table wear = readTable(dir, "wear.csv", {"class", "condition", "process", "opMode", "pm25_gh"});
+        for (size_t i = 0; i < wear.rows.size(); i++) {
+            const auto it = data.find(wear.rows[i][0]);
+            if (it == data.end()) {
+                throw wear.error(i, "class '" + wear.rows[i][0] + "' has no row in physics.csv");
+            }
+            const std::string& process = wear.rows[i][2];
+            const int mode = wear.integer(i, 3);
+            int index;
+            if (process == "brake" && mode >= 0 && mode < NUM_MODES) {
+                index = mode;
+            } else if (process == "brake" && mode == MOVESOpMode::STOPPED) {
+                index = BRAKE_STOPPED;
+            } else if (process == "tire" && mode >= FIRST_TIRE_MODE && mode <= LAST_TIRE_MODE) {
+                index = FIRST_TIRE + mode - FIRST_TIRE_MODE;
+            } else {
+                throw wear.error(i, "unknown process '" + process + "' or operating mode " + toString(mode));
+            }
+            auto ins = it->second.wear.emplace(wear.integer(i, 1), std::array<double, NUM_WEAR>());
+            if (ins.second) {
+                ins.first->second.fill(std::numeric_limits<double>::quiet_NaN());
+            }
+            ins.first->second[index] = wear.nonNegative(i, 4, "pm25_gh");
+        }
+    }
+    const bool havePM10 = FileHelpers::isReadable(dir + "/pm10.csv");
+    if (havePM10) {
+        const Table pm10 = readTable(dir, "pm10.csv", {"class", "exhaust_running", "exhaust_start", "brake", "tire"});
+        const std::vector<std::string> columns = {"exhaust_running", "exhaust_start", "brake", "tire"};
+        for (size_t i = 0; i < pm10.rows.size(); i++) {
+            const auto it = data.find(pm10.rows[i][0]);
+            if (it == data.end()) {
+                throw pm10.error(i, "class '" + pm10.rows[i][0] + "' has no row in physics.csv");
+            }
+            it->second.hasPM10 = true;
+            for (int j = 0; j < 4; j++) {
+                it->second.pm10[j] = pm10.nonNegative(i, j + 1, columns[j]);
+            }
+        }
+    }
     // classes without any running rows are not classes (physics and fuel list the same classes)
     for (auto it = data.begin(); it != data.end();) {
         it = it->second.rates.empty() ? data.erase(it) : std::next(it);
@@ -290,6 +342,8 @@ HelpersMOVES::load(const std::string& dir) {
     myUniformCondition = std::count(hourCondition.begin(), hourCondition.end(), hourCondition[0]) == 24;
     myHaveStarts = haveStarts;
     myHaveSoak = haveSoak;
+    myHaveWear = haveWear;
+    myHavePM10 = havePM10;
     mySoak = std::move(soak);
     myDir = dir;
     WRITE_MESSAGEF(TL("Loaded MOVES data from '%' (moves_version %, db_name %, county %, year %, month %)."),
@@ -311,6 +365,35 @@ HelpersMOVES::getClassByName(const std::string& eClass, const SUMOVehicleClass /
     }
     if (dir != myDir) {
         load(dir);
+    }
+    // the options are checked here, at the first class lookup (load time); the reason is written as an error because a
+    // vType's lookup failure is reported only as an unknown emission class (SUMOVehicleParserHelper)
+    const std::string pm = oc.exists("moves.pm") ? oc.getString("moves.pm") : "exhaust";
+    if (pm == "exhaust") {
+        myPMComposition = PMComposition::EXHAUST;
+    } else if (pm == "brake") {
+        myPMComposition = PMComposition::BRAKE;
+    } else if (pm == "tire") {
+        myPMComposition = PMComposition::TIRE;
+    } else if (pm == "total") {
+        myPMComposition = PMComposition::TOTAL;
+    } else {
+        WRITE_ERROR("Invalid value '" + pm + "' for option moves.pm: use exhaust, brake, tire or total.");
+        throw ProcessError();
+    }
+    const double size = oc.exists("moves.pm-size") ? oc.getFloat("moves.pm-size") : 2.5;
+    if (size != 2.5 && size != 10.) {
+        WRITE_ERROR("Invalid value '" + oc.getValueString("moves.pm-size") + "' for option moves.pm-size: use 2.5 or 10.");
+        throw ProcessError();
+    }
+    myPM10 = size == 10.;
+    if (myPMComposition != PMComposition::EXHAUST && !myHaveWear) {
+        WRITE_ERROR("The option moves.pm " + pm + " needs brake and tire wear rates, but the MOVES data directory '" + myDir + "' has no wear.csv (write it again with tools/emissions/moves/importer.py).");
+        throw ProcessError();
+    }
+    if (myPM10 && !myHavePM10) {
+        WRITE_ERROR("The option moves.pm-size 10 needs PM10 ratios, but the MOVES data directory '" + myDir + "' has no pm10.csv (write it again with tools/emissions/moves/importer.py).");
+        throw ProcessError();
     }
     if (myEmissionClassStrings.hasString(eClass)) {
         return myEmissionClassStrings.get(eClass);
@@ -343,6 +426,25 @@ HelpersMOVES::getClassByName(const std::string& eClass, const SUMOVehicleClass /
                 throw InvalidArgument("MOVES class '" + eClass + "' in '" + myDir + "' has no running rates for opMode " + toString(mode) + " (condition " + toString(condition) + ").");
             }
         }
+        if (myHaveWear) {
+            // every brake mode a step can have (the running ones and 501) and every tire band
+            const auto wit = cd.wear.find(condition);
+            for (int i = 0; i < NUM_WEAR; i++) {
+                const bool running = i < NUM_MODES && std::find(std::begin(RUNNING_MODES), std::end(RUNNING_MODES), i) != std::end(RUNNING_MODES);
+                if ((running || i >= BRAKE_STOPPED) && (wit == cd.wear.end() || std::isnan(wit->second[i]))) {
+                    int opMode = i;
+                    if (i == BRAKE_STOPPED) {
+                        opMode = MOVESOpMode::STOPPED;
+                    } else if (i >= FIRST_TIRE) {
+                        opMode = FIRST_TIRE_MODE + i - FIRST_TIRE;
+                    }
+                    throw InvalidArgument("MOVES class '" + eClass + "' in '" + myDir + "/wear.csv' has no " + (i < FIRST_TIRE ? "brake" : "tire") + " wear rate for opMode " + toString(opMode) + " (condition " + toString(condition) + ").");
+                }
+            }
+        }
+    }
+    if (myHavePM10 && !cd.hasPM10) {
+        throw InvalidArgument("MOVES class '" + eClass + "' has no row in '" + myDir + "/pm10.csv'.");
     }
     // the class number shares the low 16 bits with HEAVY_BIT
     const int heavyBit = PollutantsInterface::HEAVY_BIT;
@@ -566,9 +668,11 @@ HelpersMOVES::updateState(const SUMOEmissionClass c, EnergyParams* param, const 
         }
         const double dv = st->numSamples > 1 ? st->samples[0].speed - st->samples[1].speed : 0.;
         st->mode = MOVESOpMode::assign(speed, dv, at[0], at[1], at[2], slopeRad, cd.physics);
+        st->tireMode = MOVESOpMode::tireMode(speed);
     } else if (st->numSamples == 0) {
         // before the first whole second: the mode of the current speed without any change
         st->mode = MOVESOpMode::assign(speed, 0., 0., 0., 0., slopeRad, cd.physics);
+        st->tireMode = MOVESOpMode::tireMode(speed);
     }
 }
 
@@ -588,7 +692,9 @@ HelpersMOVES::initState(const SUMOEmissionClass c, EnergyParams* param, const SU
         // the mode updateState gives before the first sample; started stays false, so that updateState still
         // starts the history (and decides whether the current second is sampled) as without this call
         const double slopeRad = DEG2RAD(slope);
-        st->mode = MOVESOpMode::assign(MAX2(0., v) / MOVESOpMode::MPH, 0., 0., 0., 0., slopeRad, myClasses.at(c)->physics);
+        const double speed = MAX2(0., v) / MOVESOpMode::MPH;
+        st->mode = MOVESOpMode::assign(speed, 0., 0., 0., 0., slopeRad, myClasses.at(c)->physics);
+        st->tireMode = MOVESOpMode::tireMode(speed);
         st->condition = conditionAt(t);
     }
     if (!st->departureDone) {
@@ -624,38 +730,121 @@ HelpersMOVES::initState(const SUMOEmissionClass c, EnergyParams* param, const SU
 }
 
 
-double
-HelpersMOVES::compute(const SUMOEmissionClass c, const PollutantsInterface::EmissionType e, const double v,
-                      const double a, const double slope, const EnergyParams* param) const {
-    if (param != nullptr && param->isEngineOff()) {
-        return 0.;
-    }
-    const ClassData& cd = *myClasses.at(c);
-    const OpModeState* const st = param == nullptr ? nullptr : dynamic_cast<const OpModeState*>(param->getModelState());
-    int mode;
-    int condition;
+const HelpersMOVES::OpModeState*
+HelpersMOVES::stateOf(const EnergyParams* param) const {
+    return param == nullptr ? nullptr : dynamic_cast<const OpModeState*>(param->getModelState());
+}
+
+
+void
+HelpersMOVES::currentModes(const ClassData& cd, const double v, const double a, const double slope,
+                           const OpModeState* st, int& mode, int& tireMode, int& condition) const {
     if (st != nullptr) {
         mode = st->mode;
+        tireMode = st->tireMode;
         condition = st->condition;
     } else {
         // stateless: dv is a over one second, there is no history and the condition is the one of hour 0
-        mode = MOVESOpMode::assignStateless(MAX2(0., v) / MOVESOpMode::MPH, a / MOVESOpMode::MPH, DEG2RAD(slope), cd.physics);
+        const double speed = MAX2(0., v) / MOVESOpMode::MPH;
+        mode = MOVESOpMode::assignStateless(speed, a / MOVESOpMode::MPH, DEG2RAD(slope), cd.physics);
+        tireMode = MOVESOpMode::tireMode(speed);
         condition = myHourCondition[0];
         if (!myUniformCondition && !myWarnedStateless.exchange(true)) {
             WRITE_WARNING(TL("Stateless MOVES emissions (routing, emissionsMap, mesoscopic) use the hour-0 condition, but the hours of the day map to different conditions."));
         }
     }
-    double result = emission(c, cd, e, getRates(cd, condition, mode), SECONDS_PER_HOUR);
+}
+
+
+double
+HelpersMOVES::exhaust(const SUMOEmissionClass c, const ClassData& cd, const PollutantsInterface::EmissionType e,
+                      const int mode, const int condition, const OpModeState* st, const double runningFactor,
+                      const double startFactor) const {
+    double result = emission(c, cd, e, getRates(cd, condition, mode), SECONDS_PER_HOUR) * runningFactor;
     if (st != nullptr && st->start.present) {
         // the step [lastCallTime, lastCallTime + DELTA_T) carries the share of the start second it overlaps: with the
         // device's factor DELTA_T the steps of that second sum to one start (each step of a dividing length gets it all)
         const SUMOTime overlap = MIN2(st->lastCallTime + DELTA_T, (SUMOTime)(st->startSecond + 1) * 1000)
                                  - MAX2(st->lastCallTime, (SUMOTime)st->startSecond * 1000);
         if (overlap > 0) {
-            result += emission(c, cd, e, st->start, 1.) * ((double)overlap / (double)DELTA_T);
+            result += emission(c, cd, e, st->start, 1.) * ((double)overlap / (double)DELTA_T) * startFactor;
         }
     }
     return result;
+}
+
+
+HelpersMOVES::PMComponents
+HelpersMOVES::getPMComponents(const SUMOEmissionClass c, const double v, const double a, const double slope,
+                              const EnergyParams* param) const {
+    const ClassData& cd = *myClasses.at(c);
+    const OpModeState* const st = stateOf(param);
+    int mode;
+    int tireMode;
+    int condition;
+    currentModes(cd, v, a, slope, st, mode, tireMode, condition);
+    PMComponents pm;
+    if (param == nullptr || !param->isEngineOff()) {
+        pm.exhaust = exhaust(c, cd, PollutantsInterface::PM_X, mode, condition, st, myPM10 ? cd.pm10[0] : 1.,
+                             myPM10 ? cd.pm10[1] : 1.);
+    }
+    // wear follows the motion: standing on the road has the stopped rates (501, 400), parked off the road none
+    if (myHaveWear && (param == nullptr || !param->isParking())) {
+        const std::array<double, NUM_WEAR>& w = cd.wear.at(condition);
+        const double perSecond = 1000. / SECONDS_PER_HOUR;
+        pm.brake = w[mode == MOVESOpMode::STOPPED ? BRAKE_STOPPED : mode] * perSecond * (myPM10 ? cd.pm10[2] : 1.);
+        pm.tire = w[FIRST_TIRE + tireMode - FIRST_TIRE_MODE] * perSecond * (myPM10 ? cd.pm10[3] : 1.);
+    }
+    return pm;
+}
+
+
+std::vector<std::string>
+HelpersMOVES::extraQuantityNames(const SUMOEmissionClass /* c */) const {
+    if (!myHaveWear) {
+        return std::vector<std::string>();
+    }
+    return {"PMx_exhaust", "PMx_brake", "PMx_tire"};
+}
+
+
+std::vector<double>
+HelpersMOVES::computeExtra(const SUMOEmissionClass c, const double v, const double a, const double slope,
+                           const EnergyParams* param) const {
+    if (!myHaveWear) {
+        return std::vector<double>();
+    }
+    const PMComponents pm = getPMComponents(c, v, a, slope, param);
+    return {pm.exhaust, pm.brake, pm.tire};
+}
+
+
+double
+HelpersMOVES::compute(const SUMOEmissionClass c, const PollutantsInterface::EmissionType e, const double v,
+                      const double a, const double slope, const EnergyParams* param) const {
+    if (e == PollutantsInterface::PM_X && (myPMComposition != PMComposition::EXHAUST || myPM10)) {
+        const PMComponents pm = getPMComponents(c, v, a, slope, param);
+        switch (myPMComposition) {
+            case PMComposition::BRAKE:
+                return pm.brake;
+            case PMComposition::TIRE:
+                return pm.tire;
+            case PMComposition::TOTAL:
+                return pm.exhaust + pm.brake + pm.tire;
+            default:
+                return pm.exhaust;
+        }
+    }
+    if (param != nullptr && param->isEngineOff()) {
+        return 0.;
+    }
+    const ClassData& cd = *myClasses.at(c);
+    const OpModeState* const st = stateOf(param);
+    int mode;
+    int tireMode;
+    int condition;
+    currentModes(cd, v, a, slope, st, mode, tireMode, condition);
+    return exhaust(c, cd, e, mode, condition, st, 1., 1.);
 }
 
 

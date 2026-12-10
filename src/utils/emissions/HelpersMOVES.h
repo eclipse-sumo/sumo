@@ -15,7 +15,7 @@
 /// @author  Justin Stewart
 /// @date    Nov 2026
 ///
-// Emission model reproducing US EPA MOVES running exhaust from a data directory
+// Emission model reproducing US EPA MOVES exhaust, brake and tire wear from a data directory
 // written by tools/emissions/moves/importer.py
 /****************************************************************************/
 #pragma once
@@ -77,8 +77,31 @@
  * starts.csv and soak.csv are optional: a data directory without them runs as before until a start is booked, which
  * is then an error naming the missing file.
  *
+ * Brake and tire wear (design spec phase 3, 4 and 9): with the optional wear.csv the brake PM2.5 of each step is the
+ * rate of the second's running mode taken raw (501 standing still has its own rate, not idle's) and the tire PM2.5 the
+ * rate of the second's tire speed band (MOVESOpMode::tireMode, 400 standing still), both sampled with the running
+ * mode. Wear follows the vehicle's motion, not its engine: an engine that is off (EnergyParams::isEngineOff) zeroes
+ * the exhaust only, and a vehicle parked off the road (EnergyParams::isParking, e.g. blocked from leaving its parking)
+ * has no wear. SUMO latches the parking until the end of the vehicle's first executeMove after it, so the step it
+ * re-enters the road still counts as parked, and so does the next one for the emission device (whose update comes
+ * before the latch is released; that step's emission-output row already has wear), as with the engine-off latch. The
+ * vehicle stands there (brake 501, tire 400), whose rates are 0 in MOVES's data.
+ * PMx is chosen by the option moves.pm: exhaust (running + start, the default), brake, tire or total (their sum); the
+ * option moves.pm-size gives PM2.5 (2.5, the default) or PM10 (10): each process's PM2.5 times its ratio of pm10.csv
+ * (running exhaust, start exhaust, brake, tire). getPMComponents gives the three components in that size. The wear
+ * tables are optional (a data directory written before phase 3 has none): such a directory runs as before with the
+ * default options, and the options that need them (brake, tire, total; size 10 needs pm10.csv) are an error naming
+ * the missing file at the first class lookup.
+ *
+ * The tire band is chosen per second from the instantaneous speed, a deliberate choice (design spec phase 3, R1).
+ * Constant-speed links agree with MOVES. A MOVES drive-schedule link instead applies one band from the link's mean
+ * speed to every second, so it also books tire wear for time stood in a queue; on the phase 1 traces SUMO is 3-9 %
+ * below. A speed 0 < v < 0.1 mph is band 401 here. The planned SUMO-to-MOVES exporter gives exact MOVES numbers.
+ *
  * Known edge effects:
  * - A mid-second TraCI emission-class change keeps the old class's mode until the next whole second.
+ * - A mid-run TraCI emission-class change from MOVES to another model drops the accumulated PM component fields from
+ *   tripinfo (their names come from the class at output time).
  */
 class HelpersMOVES : public PollutantsInterface::Helper {
 private:
@@ -109,7 +132,8 @@ public:
     std::string getAmitranVehicleClass(const SUMOEmissionClass c) const;
 
     /** @brief Returns the amount of emitted pollutant (mg/s, ml/s for fuel if volumetric, Wh/s for electricity)
-     * An engine which is off by the given param (EnergyParams::isEngineOff, SUMO's shut-off rule) gives 0.
+     * An engine which is off by the given param (EnergyParams::isEngineOff, SUMO's shut-off rule) gives 0, except for
+     * the brake and tire wear that moves.pm may add to PMx (see the class comment).
      * @param[in] c The vehicle emission class
      * @param[in] e the type of emission
      * @param[in] v The vehicle's current velocity [m/s]
@@ -119,6 +143,33 @@ public:
      */
     double compute(const SUMOEmissionClass c, const PollutantsInterface::EmissionType e, const double v,
                    const double a, const double slope, const EnergyParams* param) const;
+
+    /// @brief the PMx of a step split by process, mg/s in the size of the option moves.pm-size
+    struct PMComponents {
+        /// @brief running and start exhaust (0 while the engine is off)
+        double exhaust = 0.;
+        double brake = 0.;
+        double tire = 0.;
+    };
+
+    /** @brief Returns the PMx components of a step (the values PMx sums with moves.pm total)
+     * The arguments are those of compute(); brake and tire are 0 without the wear tables (hasWearTables).
+     */
+    PMComponents getPMComponents(const SUMOEmissionClass c, const double v, const double a, const double slope,
+                                 const EnergyParams* param) const;
+
+    /// @brief whether the loaded data directory has the wear tables (wear.csv), so that wear is computed
+    bool hasWearTables() const {
+        return myHaveWear;
+    }
+
+    /// @brief PMx_exhaust, PMx_brake and PMx_tire (the getPMComponents of every step, whatever moves.pm says) when
+    /// the data directory has the wear tables, else none (the output of a directory without them stays unchanged)
+    std::vector<std::string> extraQuantityNames(const SUMOEmissionClass c) const;
+
+    /// @brief the getPMComponents of the step in the order of extraQuantityNames [mg/s]
+    std::vector<double> computeExtra(const SUMOEmissionClass c, const double v, const double a, const double slope,
+                                     const EnergyParams* param) const;
 
     /// @brief The model keeps a per-vehicle operating-mode history
     bool needsState() const {
@@ -163,6 +214,20 @@ private:
     /// @brief the highest running operating mode id (40)
     static const int NUM_MODES = 41;
 
+    /// @brief the wear rates of a condition: brake of running mode m at m, brake 501 at BRAKE_STOPPED, tire 400 + i at
+    /// FIRST_TIRE + i
+    static const int BRAKE_STOPPED = NUM_MODES;
+    static const int FIRST_TIRE = NUM_MODES + 1;
+    static const int NUM_WEAR = FIRST_TIRE + 17;
+
+    /// @brief the PMx of option moves.pm
+    enum class PMComposition {
+        EXHAUST,
+        BRAKE,
+        TIRE,
+        TOTAL
+    };
+
     /// @brief the start operating modes 101 (soak under 6 min) to 108 (720 min or more)
     static const int FIRST_START_MODE = 101;
     static const int NUM_START_MODES = 8;
@@ -192,6 +257,11 @@ private:
         std::map<int, std::array<Rates, NUM_MODES> > rates;
         /// @brief start rates by condition id, then start operating mode - FIRST_START_MODE
         std::map<int, std::array<Rates, NUM_START_MODES> > starts;
+        /// @brief brake and tire PM2.5 [g/h] by condition id (layout of NUM_WEAR), NaN where wear.csv has no row
+        std::map<int, std::array<double, NUM_WEAR> > wear;
+        /// @brief the PM10/PM2.5 ratios of pm10.csv: running exhaust, start exhaust, brake, tire
+        bool hasPM10 = false;
+        std::array<double, 4> pm10{{1., 1., 1., 1.}};
         /// @brief whether the missing density was already reported (atomic: compute() runs on parallel threads)
         mutable std::atomic<bool> warnedNoDensity{false};
     };
@@ -212,8 +282,10 @@ private:
         SUMOTime lastCallTime = 0;
         SUMOTime lastCallGap = 0;
         bool started = false;
-        /// @brief the running operating mode for the current second
+        /// @brief the running operating mode for the current second, raw (501 standing still): the brake-wear mode
         int mode = 1;
+        /// @brief the tire-wear mode for the current second (MOVESOpMode::tireMode)
+        int tireMode = MOVESOpMode::TIRE_STOPPED + 1;
         /// @brief the condition id of the current hour
         int condition = 0;
         /** @brief the begin time [ms] of the first step of the current off period (EnergyParams::isOff()), -1 when
@@ -251,6 +323,20 @@ private:
     void bookStart(const SUMOEmissionClass c, OpModeState& st, const SUMOTime t, const SUMOTime first,
                    const double soakMinutes) const;
 
+    /// @brief the state held by param, nullptr for the stateless use
+    const OpModeState* stateOf(const EnergyParams* param) const;
+
+    /// @brief the running mode (raw), tire mode and condition of the step: the state's, or the stateless ones
+    void currentModes(const ClassData& cd, const double v, const double a, const double slope, const OpModeState* st,
+                      int& mode, int& tireMode, int& condition) const;
+
+    /** @brief one exhaust pollutant of the step: the running rate of the mode plus the step's share of a booked start
+     * @param[in] runningFactor, startFactor multiply the running and the start part (the PM10 ratios)
+     */
+    double exhaust(const SUMOEmissionClass c, const ClassData& cd, const PollutantsInterface::EmissionType e,
+                   const int mode, const int condition, const OpModeState* st, const double runningFactor,
+                   const double startFactor) const;
+
     /// @brief one pollutant of rates r (per hour, or per start), as a rate over the given seconds in compute()'s units
     double emission(const SUMOEmissionClass c, const ClassData& cd, const PollutantsInterface::EmissionType e,
                     const Rates& r, const double seconds) const;
@@ -282,6 +368,14 @@ private:
     /// @brief whether the data directory has starts.csv and soak.csv (optional, written since start exhaust)
     bool myHaveStarts;
     bool myHaveSoak;
+
+    /// @brief whether the data directory has wear.csv and pm10.csv (optional, written since brake and tire wear)
+    bool myHaveWear;
+    bool myHavePM10;
+
+    /// @brief the options moves.pm and moves.pm-size (true: PM10)
+    PMComposition myPMComposition;
+    bool myPM10;
 
     /// @brief the default soak distribution (soak.csv) by source type and hour of the day, fraction per start mode
     std::map<std::pair<int, int>, std::array<double, NUM_START_MODES> > mySoak;

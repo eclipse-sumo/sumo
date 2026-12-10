@@ -51,9 +51,10 @@ def importer_world():
 
 
 def starts_world():
-    """importer_world plus the start tables the data directory now needs (test_start's made-up start rates)."""
-    from test_start import start_world   # test_start imports this module, so not at module level
-    return start_world()
+    """importer_world plus the start and wear tables the data directory now needs (test_start's made-up start rates,
+    test_wear's wear rates and PM10 ratios)."""
+    from test_wear import wear_world   # test_wear uses test_start, which imports this module: not at module level
+    return wear_world()
 
 
 def run_cli(*args):
@@ -115,7 +116,9 @@ class TestImport(ImporterCase):
                                    "thc_gh", "pm25_gh", "fuel_gh", "fuel_mlh"],
                    "starts.csv": ["class", "condition", "opMode", "energy_kJ", "co2_g", "nox_g", "co_g", "thc_g",
                                   "pm25_g", "fuel_g", "fuel_ml"],
-                   "soak.csv": ["sourceType", "hour", "opMode", "fraction"]}
+                   "soak.csv": ["sourceType", "hour", "opMode", "fraction"],
+                   "wear.csv": ["class", "condition", "process", "opMode", "pm25_gh"],
+                   "pm10.csv": ["class", "exhaust_running", "exhaust_start", "brake", "tire"]}
         for name, header in headers.items():
             self.assertEqual(read_csv(self.file(name))[0], header, name)
         # fuel mass and volume are written per mode: there is no per-class energy content or density table
@@ -126,6 +129,7 @@ class TestImport(ImporterCase):
                          ("9001", "2024", "5", "weekday"))
         self.assertEqual(meta["moves_version"], "MOVES6.0.0")
         self.assertEqual(meta["start_tables"], "1")
+        self.assertEqual(meta["wear_tables"], "1")
         self.assertIn("first hour", meta["ac_hour_rule"])
         for key in ("db_name", "tool_version", "created"):
             self.assertTrue(meta[key], key)
@@ -152,6 +156,44 @@ class TestImport(ImporterCase):
             rows = [r for r in soak if int(r[1]) == hour]
             self.assertEqual([int(r[2]) for r in rows], list(range(101, 109)))
             self.assertAlmostEqual(sum(float(r[3]) for r in rows), 1.0, places=9, msg=hour)
+
+    def test_wear_tables_written_with_exact_headers(self):
+        # The C++ helper looks up a brake rate for every running mode and 501 and a tire rate for every band 400-416,
+        # per class and condition: a missing row would be a load error, so every one is written (0 where MOVES has no
+        # brake rate). The values are the wear chain's, and pm10.csv holds the class's four PM10/PM2.5 ratios.
+        from emissions.moves import wear
+        from test_wear import BRAKE_MODES
+        code, _, err = run_cli(*self.args())
+        self.assertEqual(code, 0, err)
+        rows = read_csv(self.file("wear.csv"))
+        self.assertEqual(rows[0], ["class", "condition", "process", "opMode", "pm25_gh"])
+        brake_modes = sorted(running.RUN_MODES + (501,))
+        for cond in ("0", "1"):
+            block = [r for r in rows[1:] if r[1] == cond]
+            self.assertEqual([(r[0], r[2], int(r[3])) for r in block],
+                             [(CLS, "brake", op) for op in brake_modes] + [(CLS, "tire", op) for op in range(400, 417)])
+        self.assertEqual(len(rows), 1 + 2 * (24 + 17))
+        db = movesdb.open_dump(self.dump)
+        sc = Scenario(9001, 2024, 5, 5, [Condition(0, 60, 50), Condition(1, 90, 40)],
+                      [1 if h == 16 else 0 for h in range(24)])
+        want = wear.wear_rates(db, sc, ClassKey.parse(CLS), sc.conditions[1], hour=16)
+        got = {(r[2], int(r[3])): float(r[4]) for r in rows[1:] if r[1] == "1"}
+        self.assertEqual(got, {(p, op): v for p in ("brake", "tire") for op, v in want[p].items()})
+        self.assertEqual({op for (p, op), v in got.items() if p == "brake" and v > 0}, set(BRAKE_MODES))
+        self.assertEqual(read_csv(self.file("pm10.csv")),
+                         [["class", "exhaust_running", "exhaust_start", "brake", "tire"],
+                          [CLS, "1.2", "1.3", "3.0", "5.0"]])
+
+    def test_class_without_pm10_ratio_is_named_once(self):
+        # PM10 has no fallback ratio: the import names the class (once) and writes nothing
+        t = starts_world()
+        t["pm10emissionratio"][1][:] = [r for r in t["pm10emissionratio"][1] if not (r[0] == 10609 and r[2] == 1)]
+        write_dump(t, self.dump)
+        code, _, err = run_cli(*self.args())
+        self.assertEqual(code, 1, err)
+        self.assertIn("10609", err)
+        self.assertEqual(err.count(CLS), 1, err)
+        self.assertFalse(os.path.exists(self.file("wear.csv")))
 
     def test_start_rates_are_those_of_the_chain_at_the_condition_hour(self):
         from emissions.moves import start

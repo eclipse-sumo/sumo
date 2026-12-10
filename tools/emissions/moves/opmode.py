@@ -102,7 +102,9 @@ def running_mode(m):
 
 
 def tire_mode(speed_mph):
-    """Tire-wear opModeID (401-416) from the speed bin, lower edge inclusive."""
+    """Tire-wear opModeID (400-416) from the speed bin, lower edge inclusive; 400 at exactly 0 (standing still)."""
+    if speed_mph == 0:
+        return 400
     mode = 401
     for k, edge in enumerate(_TIRE_EDGES):
         if speed_mph >= edge:

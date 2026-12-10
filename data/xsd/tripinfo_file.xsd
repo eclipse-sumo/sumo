@@ -77,6 +77,9 @@
             <xsd:attribute name="NOx_abs" use="required" type="nonNegativeFloatType"/>
             <xsd:attribute name="fuel_abs" use="required" type="nonNegativeFloatType"/>
             <xsd:attribute name="electricity_abs" use="required" type="floatType"/>
+            <xsd:attribute name="PMx_exhaust_abs" use="optional" type="nonNegativeFloatType"/>
+            <xsd:attribute name="PMx_brake_abs" use="optional" type="nonNegativeFloatType"/>
+            <xsd:attribute name="PMx_tire_abs" use="optional" type="nonNegativeFloatType"/>
         </xsd:complexType>
     </xsd:element>
 

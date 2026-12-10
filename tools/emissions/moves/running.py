@@ -33,8 +33,8 @@ Fuels 1 (gasoline), 2 (diesel), 3 (CNG) and 5 (E85) take the whole chain. Electr
 carry running energy only: bin rate, the EV temperature term, A/C, emissionRateAdjustment, then division
 by battery x charging efficiency (energy at the wall); CO2 and all exhaust pollutants are 0.
 
-Scope: running exhaust only (polProcessIDs ending in 01; start exhaust is start.py). Not supported: crankcase processes,
-the pseudo-THC pollutant 10001 that MOVES derives for E85, tire and brake wear, extended idle,
+Scope: running exhaust only (polProcessIDs ending in 01; start exhaust is start.py, brake and tire wear wear.py). Not
+supported: crankcase processes, the pseudo-THC pollutant 10001 that MOVES derives for E85, extended idle,
 and fuel-cell electric classes (engTech 40). Only electric engTech 30 is validated against MOVES.
 
     rates = running_rates(open_dump("movesdb.sql"), scenario, cls, cond, hour=16)
@@ -117,11 +117,12 @@ class _Data:
         return self._tables[key]
 
     def ppmy(self):
-        """Running- and start-process rows of pollutantprocessmodelyear keyed (polProcessID, modelYearID)."""
+        """Running-, start-, brake- and tire-process rows of pollutantprocessmodelyear keyed (polProcessID,
+        modelYearID)."""
         if "ppmy" not in self._tables:
             self._tables["ppmy"] = {(r["polProcessID"], r["modelYearID"]): r
                                     for r in self.db.rows("pollutantprocessmodelyear")
-                                    if r["polProcessID"] % 100 in (1, 2)}
+                                    if r["polProcessID"] % 100 in (1, 2, 9, 10)}
         return self._tables["ppmy"]
 
     def bin_rates(self, bins, process=1, modes=RUN_MODES):
@@ -570,7 +571,7 @@ def _with_fuel(db, sc, fuel, rates, keys=("energy_kJh", "fuel_gh", "fuel_mlh")):
 
 
 def _mix(parts):
-    """The usage-weighted sum of [(fraction, {opMode: {key: value}})]."""
+    """The usage-weighted sum of [(fraction, {outer key: {key: value}})] (running: opMode, wear: process)."""
     out = None
     for fraction, part in parts:
         if out is None:

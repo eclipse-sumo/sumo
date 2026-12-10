@@ -44,6 +44,9 @@ struct SpeedClass {
     VSPBin bins[9];
 };
 
+/// @brief the lower speed edges [mph] of the tire-wear modes 402 to 416 (401 is any lower moving speed)
+const double TIRE_EDGES[] = {2.5, 7.5, 12.5, 17.5, 22.5, 27.5, 32.5, 37.5, 42.5, 47.5, 52.5, 57.5, 62.5, 67.5, 72.5};
+
 const double NEG_INF = -std::numeric_limits<double>::infinity();
 
 const SpeedClass SPEED_CLASSES[] = {
@@ -97,6 +100,21 @@ MOVESOpMode::assign(const double speed, const double dv, const double at0, const
 int
 MOVESOpMode::assignStateless(const double speed, const double dv, const double slope, const Physics& phys) {
     return assign(speed, dv, dv + gradeTerm(slope), 0., 0., slope, phys);
+}
+
+
+int
+MOVESOpMode::tireMode(const double speed) {
+    if (speed == 0.) {
+        return TIRE_STOPPED;
+    }
+    int mode = TIRE_STOPPED + 1;
+    for (const double edge : TIRE_EDGES) {
+        if (speed >= edge) {
+            mode++;
+        }
+    }
+    return mode;
 }
 
 
