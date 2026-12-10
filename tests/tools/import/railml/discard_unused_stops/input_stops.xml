@@ -1,0 +1,6 @@
+<additional>
+    <trainStop id="tr1@ocp-A" lane="tr1_0" startPos="100" endPos="200"/>
+    <trainStop id="-tr1@ocp-A" lane="-tr1_0" startPos="100" endPos="200"/>
+    <trainStop id="tr1@ocp-C" lane="tr1_0" startPos="1900" endPos="2000"/>
+    <trainStop id="tr1@ocp-D" lane="tr1_0" startPos="2700" endPos="2800"/>
+</additional>

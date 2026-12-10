@@ -1,0 +1,7 @@
+<routes>
+    <vehicle id="v0" depart="0">
+        <route edges="tr1"/>
+        <stop busStop="tr1@ocp-A" until="10"/>
+        <stop trainStop="tr1@ocp-C" until="20"/>
+    </vehicle>
+</routes>

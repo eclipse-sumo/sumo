@@ -1,0 +1,4 @@
+# Tests for the railML importer (tools/import/railml)
+
+# only stops used in the routes are kept
+discard_unused_stops
