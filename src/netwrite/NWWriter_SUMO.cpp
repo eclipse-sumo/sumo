@@ -302,6 +302,30 @@ NWWriter_SUMO::getOppositeInternalID(const NBEdgeCont& ec, const NBEdge* from, c
 }
 
 
+// The internal edge order follows the first occurrence of each edge in link order.
+static std::vector<const NBEdge::Connection*>
+groupInternalLanes(const std::vector<NBEdge::Connection>& connections, bool via) {
+    std::vector<std::vector<const NBEdge::Connection*> > edges;
+    std::map<std::string, size_t> indices;
+    for (const NBEdge::Connection& con : connections) {
+        if (con.toEdge == nullptr || (via && !con.haveVia)) {
+            continue;
+        }
+        const auto index = indices.emplace(via ? con.viaID : con.id, edges.size()).first->second;
+        if (index == edges.size()) {
+            edges.emplace_back();
+        }
+        edges[index].push_back(&con);
+    }
+    std::vector<const NBEdge::Connection*> lanes;
+    lanes.reserve(connections.size());
+    for (const auto& edge : edges) {
+        lanes.insert(lanes.end(), edge.begin(), edge.end());
+    }
+    return lanes;
+}
+
+
 bool
 NWWriter_SUMO::writeInternalEdges(OutputDevice& into, const NBEdgeCont& ec, const NBNode& n) {
     bool ret = false;
@@ -336,11 +360,8 @@ NWWriter_SUMO::writeInternalEdges(OutputDevice& into, const NBEdgeCont& ec, cons
             std::string edgeID = "";
             double bidiLength = -1;
             // second pass: write non-via edges
-            for (const NBEdge::Connection& k : elv) {
-                if (k.toEdge == nullptr) {
-                    assert(false); // should never happen. tell me when it does
-                    continue;
-                }
+            for (const NBEdge::Connection* lane : groupInternalLanes(elv, false)) {
+                const NBEdge::Connection& k = *lane;
                 if (edgeID != k.id) {
                     if (edgeID != "") {
                         // close the previous edge
@@ -380,19 +401,15 @@ NWWriter_SUMO::writeInternalEdges(OutputDevice& into, const NBEdgeCont& ec, cons
                           length, k.internalLaneIndex, oppositeLaneID[k.getInternalLaneID()], "");
                 haveVia = haveVia || k.haveVia;
             }
-            ret = true;
-            into.closeTag(); // close the last edge
+            if (!edgeID.empty()) {
+                ret = true;
+                into.closeTag(); // close the last edge
+            }
             // third pass: write via edges
             if (haveVia) {
                 std::string viaEdgeID = "";
-                for (const NBEdge::Connection& k : elv) {
-                    if (!k.haveVia) {
-                        continue;
-                    }
-                    if (k.toEdge == nullptr) {
-                        assert(false); // should never happen. tell me when it does
-                        continue;
-                    }
+                for (const NBEdge::Connection* lane : groupInternalLanes(elv, true)) {
+                    const NBEdge::Connection& k = *lane;
                     if (viaEdgeID != k.viaID) {
                         if (viaEdgeID != "") {
                             // close the previous edge
