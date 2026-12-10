@@ -54,28 +54,28 @@ public:
     MSCFModel_Rail(const MSVehicleType* vtype);
 
     double followSpeed(const MSVehicle* const veh, double speed, double gap2pred, double predSpeed,
-                       double predMaxDecel, const MSVehicle* const pred = 0, const CalcReason usage = CalcReason::CURRENT) const;
+                       double predMaxDecel, const MSVehicle* const pred = 0, const CalcReason usage = CalcReason::CURRENT) const override;
 
-    virtual int getModelID() const;
+    virtual int getModelID() const override;
 
-    virtual MSCFModel* duplicate(const MSVehicleType* vtype) const;
+    virtual MSCFModel* duplicate(const MSVehicleType* vtype) const override;
 
     virtual ~MSCFModel_Rail();
 
-    VehicleVariables* createVehicleVariables() const {
+    VehicleVariables* createVehicleVariables() const override {
         if (myTrainParams.curveResistance > 0) {
             return new RailVehicleVariables();
         }
         return 0;
     }
 
-    virtual double maxNextSpeed(double speed, const MSVehicle* const veh) const;
+    virtual double maxNextSpeed(double speed, const MSVehicle* const veh) const override;
 
-    virtual double minNextSpeed(double speed, const MSVehicle* const veh) const;
+    virtual double minNextSpeed(double speed, const MSVehicle* const veh) const override;
 
-    virtual double minNextSpeedEmergency(double speed, const MSVehicle* const veh = 0) const;
+    virtual double minNextSpeedEmergency(double speed, const MSVehicle* const veh = 0) const override;
 
-    double getSpeedAfterMaxDecel(double v) const;
+    double getSpeedAfterMaxDecel(double v) const override;
 
     double patchSpeedBeforeLC(const MSVehicle* veh, double vMin, double vMax) const override;
 
@@ -88,12 +88,25 @@ public:
     }
 
     double freeSpeed(const MSVehicle* const veh, double speed, double seen, double maxSpeed,
-                     const bool onInsertion, const CalcReason usage = CalcReason::CURRENT) const;
+                     const bool onInsertion, const CalcReason usage = CalcReason::CURRENT) const override;
 
-    bool startupDelayStopped() const {
+    bool startupDelayStopped() const override {
         // starup delay in trains is dominated by inertia + brake delay and thus applies to any kind of stopping
         return true;
     }
+
+    double stopSpeed(const MSVehicle* const veh, const double speed, double gap, double decel, const CalcReason usage = CalcReason::CURRENT) const override;
+
+protected:
+
+    // @return rotational weight in tons
+    double getRotWeight(const MSVehicle* const veh) const;
+
+    // @brief return weight in tons
+    double getWeight(const MSVehicle* const veh) const;
+
+    // @brief Roeckl formula which returns kN
+    double getCurveResistance(const MSVehicle* veh) const;
 
 private:
 
@@ -114,7 +127,7 @@ private:
         double resCoef_constant; // kN
         double resCoef_linear;  // kN / (km/h)
         double resCoef_quadratic; // kN / (km/h)^2
-                                  //
+
         double curveResistance = 0;
         double curveIntegration = 100; // smooth curvature estimation over at least this many m of track
         double roeckl_sharp_radius = 300;
@@ -126,22 +139,6 @@ private:
         double getResistance(double speed) const;
         double getTraction(double speed) const;
     };
-
-public:
-    double stopSpeed(const MSVehicle* const veh, const double speed, double gap, double decel, const CalcReason usage = CalcReason::CURRENT) const;
-
-protected:
-
-    // @return rotational weight in tons
-    double getRotWeight(const MSVehicle* const veh) const;
-
-    // @brief return weight in tons
-    double getWeight(const MSVehicle* const veh) const;
-
-    // @brief Röckl formula which returns kN
-    double getCurveResistance(const MSVehicle* veh) const;
-
-private:
 
     double myImperfection;
 

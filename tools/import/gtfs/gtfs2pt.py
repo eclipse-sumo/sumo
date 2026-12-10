@@ -679,7 +679,7 @@ def filter_trips(options, routes, stops, begin, end, vehicles, tripOrigins):
     vehDeparts = collections.defaultdict(lambda: [])
     for mode in sorted(vehicles.keys()):
         for veh in vehicles[mode]:
-            tripID, routeID, orig_depart, line, params = veh
+            tripID, routeID, vtype, orig_depart, line, params = veh
             if routeID in routes and len(routes[routeID][0]) > 0 and len(stops.get(routeID, [])) >= options.minStops:
                 until = stops[routeID][0].until
                 for d in range(numDays):
@@ -688,7 +688,7 @@ def filter_trips(options, routes, stops, begin, end, vehicles, tripOrigins):
                         if d != 0 and tripOrigins.get(tripID, tripID).endswith(".trimmed"):
                             # only add trimmed trips the first day
                             continue
-                        vehDeparts[depart].append((mode, "%s.%s" % (tripID, d), routeID, orig_depart, line, params))
+                        vehDeparts[depart].append((vtype, "%s.%s" % (tripID, d), routeID, orig_depart, line, params))
 
     vehDeparts = list(vehDeparts.items())
     if options.sort:
@@ -710,12 +710,12 @@ def getTripAliases(stops, writtenRoutes, vehDeparts, tripOrigins, joinBlocks):
 
 def writeVehicles(options, outf, vehDeparts, routeAliases, tripAliases):
     for depart, vehs in vehDeparts:
-        for mode, vehicleID, routeID, orig_depart, line, params in vehs:
+        for vtype, vehicleID, routeID, orig_depart, line, params in vehs:
             tripID, day = vehicleID.rsplit('.', 1)
             outVehicleID = "%s.%s" % (tripAliases.get(tripID, tripID), day)
             outf.write(u'    <vehicle id="%s" route="%s" type="%s" depart="%s" line="%s">\n' %
                        (outVehicleID, routeAliases.get(routeID, routeID),
-                        mode, options.ft(depart), line))
+                        vtype, options.ft(depart), line))
             for k, v in params:
                 outf.write(u'        <param key="%s" value=%s/>\n' % (k, sumolib.xml.quoteattr(str(v), True)))
             outf.write(u'    </vehicle>\n')
@@ -797,7 +797,7 @@ def main(options):
         if options.joinBlocks:
             tripOrigins.update(idOrigins.get("block_id", {}))
         stopOrigins = {escape(key): escape(value) for key, value in idOrigins.get("stop_id", {}).items()}
-        gtfsutils.write_vtypes(options, sorted(vehicles.keys()))
+        gtfsutils.write_vtypes(options, getattr(options, "_vtypes", sorted(vehicles.keys())))
 
         modePreferences = collections.defaultdict(dict)
         if options.rpFactor is not None:

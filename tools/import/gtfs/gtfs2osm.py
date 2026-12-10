@@ -417,7 +417,12 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
         output_file.write(u'</additional>\n')
 
     sequence_errors = []
-    gtfsutils.write_vtypes(options)
+    has_cat = 'vehicle_category_id' in trip_list.columns and (trip_list['vehicle_category_id'] != '').any()
+    has_cap = 'person_capacity' in trip_list.columns
+    has_cat_name = 'vehicle_category_name' in trip_list.columns
+    vtypes = {} if has_cat else None
+    if not has_cat:
+        gtfsutils.write_vtypes(options)
 
     with sumolib.openz(options.route_output, mode='w') as output_file:
         sumolib.xml.writeHeader(output_file, root="routes", options=options)
@@ -430,6 +435,11 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
             _, edges_list, color = map_routes[main_shape]
             pt_color = ' color="%s"' % color if color is not None else ""
             pt_type = GTFS2OSM_MODES[row.route_type]
+            vtype_out = gtfsutils.register_vtype(
+                vtypes, pt_type, row.vehicle_category_id,
+                row.person_capacity if has_cap else "",
+                row.vehicle_category_name if has_cat_name else "",
+            ) if vtypes is not None else pt_type
             out_shape = shape_ids.get(main_shape, main_shape)
 
             if main_shape not in shapes_written:
@@ -448,7 +458,7 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
             out_route = route_ids.get(row.route_id, row.route_id)
             out_line_trip = trip_ids.get(line_trip, line_trip)
             veh_attr = ("%s.%s" % (out_trip, day), out_shape, "%s_%s" % (out_route, out_line_trip),
-                        depart, first_edge, last_edge, pt_type, pt_color)
+                        depart, first_edge, last_edge, vtype_out, pt_color)
             output_file.write(u'    <vehicle id="%s" route="%s" line="%s" depart="%s" departEdge="%s" arrivalEdge="%s" type="%s"%s>\n' % veh_attr)  # noqa
             params = [("gtfs.route_name", row.route_short_name)]
             if row.trip_headsign:
@@ -496,6 +506,8 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
 
             output_file.write(u'    </vehicle>\n')
         output_file.write(u'</routes>\n')
+    if vtypes is not None:
+        gtfsutils.write_vtypes(options, vtypes or None)
 
     # -----------------------   Save missing data ------------------
     if any([missing_stops, missing_lines, sequence_errors]):
@@ -522,12 +534,13 @@ def process(options, net):
         with sumolib.openz(filename, mode="rb", tryGZip=False, printErrors=True) as stream:
             with zipfile.ZipFile(stream) as gtfsZip:
                 routes, trips_on_day, shapes, stops, stop_times = gtfsutils.import_gtfs(options, gtfsZip, filename)
+                veh_cats = gtfsutils.load_vehicle_categories(gtfsZip)
         if routes.empty or trips_on_day.empty:
             feeds.append(None)
             continue
         if shapes is None:
             print("Warning: GTFS shapes file not found! Continuing mapping without shapes.", file=sys.stderr)
-        feeds.append(gtfsutils.filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times))
+        feeds.append(gtfsutils.filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times, veh_cats))
 
     # Use the same ID mapping for OSM routes and the optional merged CSV.
     idFrames = [[feed[0]] if feed is not None else [] for feed in feeds]
@@ -540,7 +553,7 @@ def process(options, net):
     if csvFeeds is not None:
         for csv, mapping in zip(csvFeeds, mappings):
             gtfsutils.applyFeedIDMap(csv, mapping)
-        full_data_merged = csvFeeds[0] if len(csvFeeds) == 1 else pd.concat(csvFeeds, ignore_index=True)
+        full_data_merged = gtfsutils.concatFeeds(csvFeeds)
         full_data_merged.sort_values(by=['trip_id', 'stop_sequence'], inplace=True)
         full_data_merged.to_csv(options.mergedCSVOutput, sep=";", index=False)
 
@@ -562,10 +575,7 @@ def process(options, net):
     feeds = mappedFeeds
     if not feeds:
         return
-    if len(feeds) == 1:
-        gtfs_data, trip_list, filtered_stops, shapes = feeds[0]
-    else:
-        gtfs_data, trip_list, filtered_stops, shapes = (pd.concat(tables, ignore_index=True) for tables in zip(*feeds))
+    gtfs_data, trip_list, filtered_stops, shapes = (gtfsutils.concatFeeds(tables) for tables in zip(*feeds))
 
     osm_routes = import_osm(options, net)
 
