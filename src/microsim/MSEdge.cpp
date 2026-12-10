@@ -208,6 +208,7 @@ void MSEdge::recalcCache() {
         }
     }
     if (myTimePenalty != oldTimePenalty) {
+        MSRoutingEngine::applyTimePenalty(this);
         MSRoutingEngine::invalidateCCHEdge(this);
     }
 }
