@@ -669,7 +669,7 @@ def iter_departures(options, routes, stops, begin, end, vehicles):
         numDays += 1
     for mode in sorted(vehicles.keys()):
         for veh in vehicles[mode]:
-            tripID, routeID, orig_depart, line, params = veh
+            tripID, routeID, vtype, orig_depart, line, params = veh
             if routeID in routes and len(routes[routeID][0]) > 0 and len(stops.get(routeID, [])) >= options.minStops:
                 until = stops[routeID][0].until
                 for d in range(numDays):
@@ -678,24 +678,24 @@ def iter_departures(options, routes, stops, begin, end, vehicles):
                         if d != 0 and tripID.endswith(".trimmed"):
                             # only add trimmed trips the first day
                             continue
-                        yield mode, tripID, d, routeID, depart, orig_depart, line, params
+                        yield mode, vtype, tripID, d, routeID, depart, orig_depart, line, params
 
 
 def filter_trips(options, routes, stops, outf, begin, end, vehicles, routeVariants=None):
     vehDeparts = collections.defaultdict(list)
-    for mode, tripID, day, routeID, depart, _, line, params in iter_departures(
+    for mode, vtype, tripID, day, routeID, depart, _, line, params in iter_departures(
             options, routes, stops, begin, end, vehicles):
         if routeVariants is not None:
             routeID = routeVariants.get((mode, tripID, day), routeID)
-        vehDeparts[depart].append((mode, "%s.%s" % (tripID, day), routeID, line, params))
+        vehDeparts[depart].append((vtype, "%s.%s" % (tripID, day), routeID, line, params))
 
     vehDeparts = list(vehDeparts.items())
     if options.sort:
         vehDeparts.sort()
     for depart, vehs in vehDeparts:
-        for mode, tripID, routeID, line, params in vehs:
+        for vtype, tripID, routeID, line, params in vehs:
             outf.write(u'    <vehicle id="%s" route="%s" type="%s" depart="%s" line="%s">\n' %
-                       (tripID, routeID, mode, options.ft(depart), line))
+                       (tripID, routeID, vtype, options.ft(depart), line))
             for k, v in params:
                 outf.write(u'        <param key="%s" value=%s/>\n' % (k, sumolib.xml.quoteattr(str(v), True)))
             outf.write(u'    </vehicle>\n')
@@ -713,7 +713,7 @@ def deconflictRailStops(options, net, origNet, routes, vehicles, geoRoutes, trip
              for group in railRoutes.values() for rid in group if rid in routes}
     mapped = map_stops(options, origNet, paths, None, fixedStops, stopLookup, railRoutes)
     trips = sorted((depart, mode, tripID, day, routeID)
-                   for mode, tripID, day, routeID, depart, _, _, _ in iter_departures(
+                   for mode, _, tripID, day, routeID, depart, _, _, _ in iter_departures(
                        options, paths, mapped, options.begin, options.end, vehicles)
                    if mode in railModes)
     occupancy = collections.defaultdict(list)
@@ -868,7 +868,7 @@ def main(options):
         if not geoRoutes:
             print("Warning! No infrastructure for the given modes %s." % options.modes, file=sys.stderr)
             return
-        gtfsutils.write_vtypes(options, sorted(vehicles.keys()))
+        gtfsutils.write_vtypes(options, getattr(options, "_vtypes", sorted(vehicles.keys())))
 
         modePreferences = collections.defaultdict(dict)
         if options.rpFactor is not None:

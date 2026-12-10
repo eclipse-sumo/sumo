@@ -7,6 +7,8 @@ title: ChangeLog
 
 - sumo
   - Reduced unrealistic default acceleration and deceleration values for subway, rail_urban, tram and cable_car #20125
+  - Fixed routing crash #18698
+  - Option **--weights.tls-penalty** now gives connection-specific penalties for networks with internal lanes #16889
 
 - netedit
   - Fixed crash when attempting to create an overheadWire #20180
@@ -14,16 +16,28 @@ title: ChangeLog
 - meso
   - fixed positioning of vehicles in sumo-gui without option **--meso-interpolate-pos** #20196 (regression in 1.29.0)
 
+- netconvert
+  - OSM: Fixed import of rail_crossing from crossing:ligh tag #19411
+  - Edge removal and edge splitting now longer result in invalid pedestrian crossings #20336
+
 - tools
   - randomTrips.py: Option **--error-log** now preserves routing errors from the initial random sampling #20161
 
 ### Enhancements
 
 - sumo
-  - speedup #19398
+  - CarFollowModel "Rail" now supports driver imperfect (vType attribute "sigma") #19968
+  - speedup #11433, #19388, #19398, #19597, #20341
  
 - netconvert
   - OSM now parsing maxspeed:lanes #6879
+
+- duarouter
+  - Added option **--repair.backtrack-stepwise** for fine-grained backtracking when repairing route #17374
+
+- tools
+  - gtfs2pt.py: GTFS extension vehicle_categories.txt is now supported #17931
+  - osmCheck.py: New tool for for pre-import OSM tag consistency and continuity checks #20300
 
 - all applications
   - Added option **--create-folders**. If this is set, output paths with missing folders will create the folders automatically #11977
