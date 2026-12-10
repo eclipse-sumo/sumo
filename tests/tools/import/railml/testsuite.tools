@@ -1,0 +1,4 @@
+# Tests for the railML importer (tools/import/railml)
+
+# line is set on the trip
+trip_line
