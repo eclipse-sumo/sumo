@@ -1,0 +1,386 @@
+<emission-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/emission_file.xsd">
+    <timestep time="0.00">
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="0.50">
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="1.00">
+        <vehicle id="g" CO2="12.000000" CO="24.000000" HC="36.000000" NOx="48.000000" PMx="60.000000" fuel="300.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="1.50">
+        <vehicle id="g" CO2="12.000000" CO="24.000000" HC="36.000000" NOx="48.000000" PMx="60.000000" fuel="300.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="2.00">
+        <vehicle id="g" CO2="13.000000" CO="26.000000" HC="39.000000" NOx="52.000000" PMx="65.000000" fuel="325.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="2.50">
+        <vehicle id="e" CO2="0.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="0.000000" electricity="0.277778"/>
+        <vehicle id="g" CO2="13.000000" CO="26.000000" HC="39.000000" NOx="52.000000" PMx="65.000000" fuel="325.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="3.00">
+        <vehicle id="e" CO2="0.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="0.000000" electricity="0.277778"/>
+        <vehicle id="g" CO2="16.000000" CO="32.000000" HC="48.000000" NOx="64.000000" PMx="80.000000" fuel="400.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="3.50">
+        <vehicle id="e" CO2="0.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="0.000000" electricity="0.277778"/>
+        <vehicle id="g" CO2="16.000000" CO="32.000000" HC="48.000000" NOx="64.000000" PMx="80.000000" fuel="400.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="4.00">
+        <vehicle id="e" CO2="0.000000" CO="26.000000" HC="39.000000" NOx="52.000000" PMx="65.000000" fuel="0.000000" electricity="3.611111"/>
+        <vehicle id="g" CO2="15.000000" CO="30.000000" HC="45.000000" NOx="60.000000" PMx="75.000000" fuel="375.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="4.50">
+        <vehicle id="e" CO2="0.000000" CO="26.000000" HC="39.000000" NOx="52.000000" PMx="65.000000" fuel="0.000000" electricity="3.611111"/>
+        <vehicle id="g" CO2="15.000000" CO="30.000000" HC="45.000000" NOx="60.000000" PMx="75.000000" fuel="375.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="5.00">
+        <vehicle id="e" CO2="0.000000" CO="32.000000" HC="48.000000" NOx="64.000000" PMx="80.000000" fuel="0.000000" electricity="4.444444"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="5.50">
+        <vehicle id="c" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="20.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="32.000000" HC="48.000000" NOx="64.000000" PMx="80.000000" fuel="0.000000" electricity="4.444444"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="6.00">
+        <vehicle id="c" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="20.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="32.000000" HC="48.000000" NOx="64.000000" PMx="80.000000" fuel="0.000000" electricity="4.444444"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="6.50">
+        <vehicle id="c" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="20.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="32.000000" HC="48.000000" NOx="64.000000" PMx="80.000000" fuel="0.000000" electricity="4.444444"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="7.00">
+        <vehicle id="c" CO2="13.000000" CO="26.000000" HC="39.000000" NOx="52.000000" PMx="65.000000" fuel="260.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="32.000000" HC="48.000000" NOx="64.000000" PMx="80.000000" fuel="0.000000" electricity="4.444444"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="7.50">
+        <vehicle id="c" CO2="13.000000" CO="26.000000" HC="39.000000" NOx="52.000000" PMx="65.000000" fuel="260.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="32.000000" HC="48.000000" NOx="64.000000" PMx="80.000000" fuel="0.000000" electricity="4.444444"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="8.00">
+        <vehicle id="c" CO2="14.000000" CO="28.000000" HC="42.000000" NOx="56.000000" PMx="70.000000" fuel="280.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="60.000000" HC="90.000000" NOx="120.000000" PMx="150.000000" fuel="0.000000" electricity="8.333333"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="8.50">
+        <vehicle id="c" CO2="14.000000" CO="28.000000" HC="42.000000" NOx="56.000000" PMx="70.000000" fuel="280.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="60.000000" HC="90.000000" NOx="120.000000" PMx="150.000000" fuel="0.000000" electricity="8.333333"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="9.00">
+        <vehicle id="c" CO2="16.000000" CO="32.000000" HC="48.000000" NOx="64.000000" PMx="80.000000" fuel="320.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="60.000000" HC="90.000000" NOx="120.000000" PMx="150.000000" fuel="0.000000" electricity="8.333333"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="9.50">
+        <vehicle id="c" CO2="16.000000" CO="32.000000" HC="48.000000" NOx="64.000000" PMx="80.000000" fuel="320.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="60.000000" HC="90.000000" NOx="120.000000" PMx="150.000000" fuel="0.000000" electricity="8.333333"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="10.00">
+        <vehicle id="c" CO2="16.000000" CO="32.000000" HC="48.000000" NOx="64.000000" PMx="80.000000" fuel="320.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="50.000000" HC="75.000000" NOx="100.000000" PMx="125.000000" fuel="0.000000" electricity="6.944444"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="10.50">
+        <vehicle id="c" CO2="16.000000" CO="32.000000" HC="48.000000" NOx="64.000000" PMx="80.000000" fuel="320.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="50.000000" HC="75.000000" NOx="100.000000" PMx="125.000000" fuel="0.000000" electricity="6.944444"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="11.00">
+        <vehicle id="c" CO2="29.000000" CO="58.000000" HC="87.000000" NOx="116.000000" PMx="145.000000" fuel="580.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="0.000000" electricity="6.388889"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="11.50">
+        <vehicle id="c" CO2="29.000000" CO="58.000000" HC="87.000000" NOx="116.000000" PMx="145.000000" fuel="580.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="0.000000" electricity="6.388889"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="12.00">
+        <vehicle id="c" CO2="29.000000" CO="58.000000" HC="87.000000" NOx="116.000000" PMx="145.000000" fuel="580.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="0.000000" electricity="5.833333"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="12.50">
+        <vehicle id="c" CO2="29.000000" CO="58.000000" HC="87.000000" NOx="116.000000" PMx="145.000000" fuel="580.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="0.000000" electricity="5.833333"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="13.00">
+        <vehicle id="c" CO2="29.000000" CO="58.000000" HC="87.000000" NOx="116.000000" PMx="145.000000" fuel="580.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="48.000000" HC="72.000000" NOx="96.000000" PMx="120.000000" fuel="0.000000" electricity="6.666667"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="13.50">
+        <vehicle id="c" CO2="29.000000" CO="58.000000" HC="87.000000" NOx="116.000000" PMx="145.000000" fuel="580.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="48.000000" HC="72.000000" NOx="96.000000" PMx="120.000000" fuel="0.000000" electricity="6.666667"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="14.00">
+        <vehicle id="c" CO2="21.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="420.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="0.000000" electricity="5.833333"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="14.50">
+        <vehicle id="c" CO2="21.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="420.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="0.000000" electricity="5.833333"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="15.00">
+        <vehicle id="c" CO2="22.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="440.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="0.000000" electricity="6.111111"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="15.50">
+        <vehicle id="c" CO2="22.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="440.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="0.000000" electricity="6.111111"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="16.00">
+        <vehicle id="c" CO2="23.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="460.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="0.000000" electricity="6.111111"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="16.50">
+        <vehicle id="c" CO2="23.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="460.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="0.000000" electricity="6.111111"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="17.00">
+        <vehicle id="c" CO2="23.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="460.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="0.000000" electricity="5.833333"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="17.50">
+        <vehicle id="c" CO2="23.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="460.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="0.000000" electricity="5.833333"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="18.00">
+        <vehicle id="c" CO2="21.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="420.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="48.000000" HC="72.000000" NOx="96.000000" PMx="120.000000" fuel="0.000000" electricity="6.666667"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="18.50">
+        <vehicle id="c" CO2="21.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="420.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="48.000000" HC="72.000000" NOx="96.000000" PMx="120.000000" fuel="0.000000" electricity="6.666667"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="19.00">
+        <vehicle id="c" CO2="23.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="460.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="0.000000" electricity="6.388889"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="19.50">
+        <vehicle id="c" CO2="23.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="460.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="0.000000" electricity="6.388889"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="20.00">
+        <vehicle id="c" CO2="23.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="460.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="0.000000" electricity="5.833333"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="20.50">
+        <vehicle id="c" CO2="23.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="460.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="0.000000" electricity="5.833333"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="21.00">
+        <vehicle id="c" CO2="22.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="440.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="0.000000" electricity="5.833333"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="21.50">
+        <vehicle id="c" CO2="22.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="440.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="0.000000" electricity="5.833333"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="22.00">
+        <vehicle id="c" CO2="23.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="460.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="0.000000" electricity="6.388889"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="22.50">
+        <vehicle id="c" CO2="23.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="460.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="0.000000" electricity="6.388889"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="23.00">
+        <vehicle id="c" CO2="21.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="420.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="0.000000" electricity="6.388889"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="23.50">
+        <vehicle id="c" CO2="21.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="420.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="0.000000" electricity="6.388889"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="24.00">
+        <vehicle id="c" CO2="22.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="440.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="0.000000" electricity="6.111111"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="24.50">
+        <vehicle id="c" CO2="22.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="440.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="0.000000" electricity="6.111111"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="25.00">
+        <vehicle id="c" CO2="24.000000" CO="48.000000" HC="72.000000" NOx="96.000000" PMx="120.000000" fuel="480.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="0.000000" electricity="5.833333"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="25.50">
+        <vehicle id="c" CO2="24.000000" CO="48.000000" HC="72.000000" NOx="96.000000" PMx="120.000000" fuel="480.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="0.000000" electricity="5.833333"/>
+        <vehicle id="g" CO2="11.000000" CO="22.000000" HC="33.000000" NOx="44.000000" PMx="55.000000" fuel="275.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="26.00">
+        <vehicle id="c" CO2="22.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="440.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="0.000000" electricity="6.111111"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="26.50">
+        <vehicle id="c" CO2="22.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="440.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="0.000000" electricity="6.111111"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="27.00">
+        <vehicle id="c" CO2="22.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="440.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="0.000000" electricity="6.388889"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="27.50">
+        <vehicle id="c" CO2="22.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="440.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="0.000000" electricity="6.388889"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="28.00">
+        <vehicle id="c" CO2="21.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="420.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="0.000000" electricity="6.388889"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="28.50">
+        <vehicle id="c" CO2="21.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="420.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="0.000000" electricity="6.388889"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="29.00">
+        <vehicle id="c" CO2="22.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="440.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="0.000000" electricity="6.111111"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="29.50">
+        <vehicle id="c" CO2="22.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="440.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="0.000000" electricity="6.111111"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="30.00">
+        <vehicle id="c" CO2="22.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="440.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="0.000000" electricity="6.388889"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="30.50">
+        <vehicle id="c" CO2="22.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="440.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="0.000000" electricity="6.388889"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="31.00">
+        <vehicle id="c" CO2="22.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="440.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="0.000000" electricity="5.833333"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="31.50">
+        <vehicle id="c" CO2="22.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="440.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="0.000000" electricity="5.833333"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="32.00">
+        <vehicle id="c" CO2="22.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="440.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="0.000000" electricity="6.111111"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="32.50">
+        <vehicle id="c" CO2="22.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="440.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="0.000000" electricity="6.111111"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="33.00">
+        <vehicle id="c" CO2="23.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="460.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="0.000000" electricity="6.111111"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="33.50">
+        <vehicle id="c" CO2="23.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="460.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="0.000000" electricity="6.111111"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="34.00">
+        <vehicle id="c" CO2="24.000000" CO="48.000000" HC="72.000000" NOx="96.000000" PMx="120.000000" fuel="480.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="48.000000" HC="72.000000" NOx="96.000000" PMx="120.000000" fuel="0.000000" electricity="6.666667"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="34.50">
+        <vehicle id="c" CO2="24.000000" CO="48.000000" HC="72.000000" NOx="96.000000" PMx="120.000000" fuel="480.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="48.000000" HC="72.000000" NOx="96.000000" PMx="120.000000" fuel="0.000000" electricity="6.666667"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="35.00">
+        <vehicle id="c" CO2="22.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="440.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="0.000000" electricity="5.833333"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="35.50">
+        <vehicle id="c" CO2="22.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="440.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="0.000000" electricity="5.833333"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="36.00">
+        <vehicle id="c" CO2="22.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="440.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="0.000000" electricity="6.388889"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="36.50">
+        <vehicle id="c" CO2="22.000000" CO="44.000000" HC="66.000000" NOx="88.000000" PMx="110.000000" fuel="440.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="0.000000" electricity="6.388889"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="37.00">
+        <vehicle id="c" CO2="23.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="460.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="0.000000" electricity="5.833333"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="37.50">
+        <vehicle id="c" CO2="23.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="460.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="42.000000" HC="63.000000" NOx="84.000000" PMx="105.000000" fuel="0.000000" electricity="5.833333"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="38.00">
+        <vehicle id="c" CO2="23.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="460.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="0.000000" electricity="6.388889"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="38.50">
+        <vehicle id="c" CO2="23.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="460.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="0.000000" electricity="6.388889"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="39.00">
+        <vehicle id="c" CO2="23.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="460.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="0.000000" electricity="6.388889"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+    <timestep time="39.50">
+        <vehicle id="c" CO2="23.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="460.000000" electricity="0.000000"/>
+        <vehicle id="e" CO2="0.000000" CO="46.000000" HC="69.000000" NOx="92.000000" PMx="115.000000" fuel="0.000000" electricity="6.388889"/>
+        <vehicle id="g" CO2="1.000000" CO="2.000000" HC="3.000000" NOx="4.000000" PMx="5.000000" fuel="25.000000" electricity="0.000000"/>
+    </timestep>
+</emission-export>

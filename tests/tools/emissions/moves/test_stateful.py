@@ -210,7 +210,8 @@ class TestStateful(unittest.TestCase):
     def test_device_total_equals_emission_output_sum(self):
         # an unforced vehicle accelerates and cruises: the device sums notifyMove emissions inside executeMove, the
         # output writes at the end of the step, both must use the same m_k. The row of the insertion step (no
-        # executeMove yet, stateless) and the arrival step (no row) are the two ends that cannot be compared.
+        # executeMove, so the device does not count it) and the arrival step (no row) are the two ends that cannot be
+        # compared.
         cmd = self.sumo_cmd(FLAT_NET, self.routes("dev", depart_speed="0"), "dev", "0.1", ["-e", "400"])
         r = run_to_end(cmd)
         self.assertEqual(r.returncode, 0, r.stdout)
@@ -281,7 +282,7 @@ class TestStateful(unittest.TestCase):
         got = run("wrap", 82800, 3590, 3612)
         for T, co2 in got:
             if T <= 3590.1 + 1e-6:
-                continue   # the insertion step has no state yet
+                continue   # the insertion step has no executeMove yet
             if T <= 3600 + 1e-6:
                 self.close(co2, 220.0, "T=%g hour 23" % T)
             else:
@@ -354,7 +355,9 @@ class TestStateful(unittest.TestCase):
     def test_blocked_parking_egress_is_idle(self):
         # a vehicle that parked from speed and cannot re-enter the road idles in the transfer: executeMove does not
         # run for it, the MSVehicleTransfer hook must bring the state to idle (mode 1) instead of leaving the mode
-        # held when it parked. Mode 1 is CO2 = 1 mg/s.
+        # held when it parked. Mode 1 is CO2 = 1 mg/s. This holds for a short parking (5 s) only: after a parking stop
+        # over shutOffStopDuration SUMO's engine-off rule still holds the stop during the blocked egress, which then
+        # emits nothing (test_engine_off.test_blocked_egress_after_long_parking_is_off).
         import traci
         rou = os.path.join(self.tmp, "park.rou.xml")
         with open(rou, "w") as f:
@@ -646,6 +649,66 @@ class TestStateful(unittest.TestCase):
             own = got[5 * k:5 * k + 5]
             self.assertNotIn(0, own[:2], "stretch %d: braking carried over from the one before" % k)
             self.assertEqual(own[2], 0, "stretch %d: its own third braking second" % k)
+
+    def test_hourly_conditions_micro_run_gives_no_stateless_warning(self):
+        # The hour-0 warning is for consumers without a vehicle state (routing, emissionsMap, meso), which fall back
+        # to the condition of hour 0. Every micro vehicle has a state from its insertion step on, so an ordinary run
+        # with hourly conditions and every consumer (device, emission-output, edge mean-data) must not give it; a
+        # warning there would tell the user that the rates are of the wrong hour when they are not.
+        warning = "Stateless MOVES emissions"
+        rou = os.path.join(self.tmp, "nowarn.rou.xml")
+        with open(rou, "w") as f:
+            f.write('<routes>\n  <vType id="t" emissionClass="MOVES/%s" accel="3"/>\n  <route id="r" edges="e"/>\n'
+                    % synthetic.GASOLINE)
+            for i, depart in enumerate(("0", "2.5", "5", "7.3")):   # whole and mid-second insertions
+                f.write('  <vehicle id="v%d" type="t" route="r" depart="%s" departSpeed="0"/>\n' % (i, depart))
+            f.write('</routes>\n')
+        add = os.path.join(self.tmp, "nowarn.add.xml")
+        with open(add, "w") as f:
+            f.write('<additional>\n  <edgeData id="ed" type="emissions" period="10" file="%s"/>\n</additional>\n'
+                    % os.path.join(self.tmp, "nowarn.edgedata.xml"))
+        r = run_to_end(self.sumo_cmd(FLAT_NET, rou, "nowarn", "0.1", ["-a", add, "-e", "60"]))
+        self.assertEqual(r.returncode, 0, r.stdout)
+        with open(self.emission_out) as f:
+            self.assertGreater(len(re.findall(r'<vehicle id="v3"', f.read())), 10,
+                               "every vehicle must have been inserted and written")
+        self.assertNotIn(warning, r.stdout)
+        # the control: a router has no vehicle state, so with the same hourly conditions it does warn
+        trips = os.path.join(self.tmp, "nowarn.trips.xml")
+        with open(trips, "w") as f:
+            f.write('<routes>\n  <vType id="t" emissionClass="MOVES/%s"/>\n'
+                    '  <trip id="a" type="t" depart="0" from="in" to="out"/>\n</routes>\n' % synthetic.GASOLINE)
+        r = run_to_end([DUAROUTER, "-n", TWO_NET, "-r", trips, "-o", os.path.join(self.tmp, "nowarn.routed.xml"),
+                        "--moves-path", self.data, "--weight-attribute", "CO2"])
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn(warning, r.stdout)
+
+    def test_insertion_state_has_the_hour_and_takes_no_sample(self):
+        # Insertion comes after the movements, so the insertion step has no updateState; the state the vehicle gets
+        # there (initState) must give its emission-output row the condition of the hour of insertion, not the
+        # stateless hour-0 one: hour 1 is condition 1, x10. And it must not sample the whole second the vehicle
+        # appears in: the first updateState starts the history as before, so the second after the insertion second
+        # is the first sample, which has no earlier one (dv = 0). A sample at insertion (departure speed 0) would
+        # make it an acceleration mode and change every later row of a departure at a whole second.
+        cmd = self.sumo_cmd(FLAT_NET, self.routes("ins", depart="3600", depart_speed="0"), "ins", "0.1",
+                            ["-b", "3600", "-e", "3610"])
+        r = run_to_end(cmd)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        rows = [(float(ts.get("time")), float(v.get("speed")), float(v.get("CO2")))
+                for ts in ET.parse(self.emission_out).getroot().iter("timestep") for v in ts.iter("vehicle")]
+        self.assertEqual(rows[0][0], 3600.0)
+        idle = running_mode(assign_modes([0.0], [0.0], PHYS)[0])
+        self.close(rows[0][2], 10.0 * idle, "insertion row: the mode of the departure speed in hour 1")
+        # the step beginning at T uses the speed the row before it reports; second 3601 is sampled at T = 3601
+        by_time = {round(t, 1): (speed, co2) for t, speed, co2 in rows}
+        v = by_time[3600.9][0] / MPH
+        self.assertGreater(v, 1.0, "the vehicle must accelerate in its insertion second")
+        first = running_mode(assign_modes([v], [0.0], PHYS)[0])
+        sampled = running_mode(assign_modes([0.0, v], [0.0, 0.0], PHYS)[1])
+        self.assertNotEqual(first, sampled, "the test must tell a sample at insertion apart")
+        for k in range(10):
+            T = round(3601.0 + 0.1 * k, 1)
+            self.close(by_time[T][1], 10.0 * first, "T=%g: the first sample has no earlier second" % T)
 
 
 if __name__ == '__main__':

@@ -5833,7 +5833,8 @@ MSVehicle::computeFurtherLanes(MSLane* enteredLane, double pos, bool collision) 
 void
 MSVehicle::enterLaneAtInsertion(MSLane* enteredLane, double pos, double speed, double posLat, MSMoveReminder::Notification notification) {
     myState = State(pos, speed, posLat, pos - getVehicleType().getLength(), hasDeparted() ? myState.myPreviousSpeed : speed);
-    if (myDeparture == NOT_YET_DEPARTED) {
+    const bool departing = myDeparture == NOT_YET_DEPARTED;
+    if (departing) {
         onDepart();
     }
     if (enteredLane->isInternal() && myJunctionEntryTime == SUMOTime_MAX) {
@@ -5849,6 +5850,16 @@ MSVehicle::enterLaneAtInsertion(MSLane* enteredLane, double pos, double speed, d
     assert(myState.mySpeed >= 0);
     myLane = enteredLane;
     myAmOnNet = true;
+    // Emission models with a per-vehicle state (MOVES operating modes) give it to the vehicle here: insertion comes
+    // after the movements, so this step has no executeMove, but its outputs already compute the vehicle's emissions.
+    if (departing && PollutantsInterface::needsState(myType->getEmissionClass())) {
+        try {
+            PollutantsInterface::initState(myType->getEmissionClass(), getEmissionParameters(), SIMSTEP, getSpeed(), getSlope());
+        } catch (const ProcessError& e) {
+            // the model reads the vehicle's (and its type's) parameters here: name the vehicle
+            throw ProcessError(TLF("Vehicle '%': %", getID(), e.what()));
+        }
+    }
     // schedule action for the next timestep
     myLastActionTime = MSNet::getInstance()->getCurrentTimeStep() + DELTA_T;
     if (notification != MSMoveReminder::NOTIFICATION_TELEPORT) {

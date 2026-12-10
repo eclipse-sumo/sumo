@@ -33,8 +33,8 @@ Fuels 1 (gasoline), 2 (diesel), 3 (CNG) and 5 (E85) take the whole chain. Electr
 carry running energy only: bin rate, the EV temperature term, A/C, emissionRateAdjustment, then division
 by battery x charging efficiency (energy at the wall); CO2 and all exhaust pollutants are 0.
 
-Scope: running exhaust only (polProcessIDs ending in 01). Not supported: crankcase processes, start
-exhaust, the pseudo-THC pollutant 10001 that MOVES derives for E85, tire and brake wear, extended idle,
+Scope: running exhaust only (polProcessIDs ending in 01; start exhaust is start.py). Not supported: crankcase processes,
+the pseudo-THC pollutant 10001 that MOVES derives for E85, tire and brake wear, extended idle,
 and fuel-cell electric classes (engTech 40). Only electric engTech 30 is validated against MOVES.
 
     rates = running_rates(open_dump("movesdb.sql"), scenario, cls, cond, hour=16)
@@ -117,24 +117,26 @@ class _Data:
         return self._tables[key]
 
     def ppmy(self):
-        """Running-process rows of pollutantprocessmodelyear keyed (polProcessID, modelYearID)."""
+        """Running- and start-process rows of pollutantprocessmodelyear keyed (polProcessID, modelYearID)."""
         if "ppmy" not in self._tables:
             self._tables["ppmy"] = {(r["polProcessID"], r["modelYearID"]): r
                                     for r in self.db.rows("pollutantprocessmodelyear")
-                                    if r["polProcessID"] % 100 == 1}
+                                    if r["polProcessID"] % 100 in (1, 2)}
         return self._tables["ppmy"]
 
-    def bin_rates(self, bins):
-        """{bin: {(polProcessID, opModeID): row}} for energy; ageGroupID joins the key for the by-age table."""
+    def bin_rates(self, bins, process=1, modes=RUN_MODES):
+        """{bin: {(polProcessID, opModeID): row}} for energy; ageGroupID joins the key for the by-age table.
+
+        The stores are named by table for running exhaust and (table, process) for another process."""
         for table in ("emissionrate", "emissionratebyage"):
-            store = self._rates.setdefault(table, {})
+            store = self._rates.setdefault(table if process == 1 else (table, process), {})
             want = {b for b in bins if b not in store}
             if not want:
                 continue
             for b in want:
                 store[b] = {}
             for r in self.db.rows(table):
-                if r["sourceBinID"] in want and r["polProcessID"] % 100 == 1 and r["opModeID"] in RUN_MODES:
+                if r["sourceBinID"] in want and r["polProcessID"] % 100 == process and r["opModeID"] in modes:
                     key = (r["polProcessID"], r["opModeID"], r["ageGroupID"]) if "ageGroupID" in r else (
                         r["polProcessID"], r["opModeID"])
                     store[r["sourceBinID"]][key] = r
@@ -319,14 +321,20 @@ class _Chain:
             total += ms * ratio
         return total
 
-    def temperature_factor(self, pp, negative=False):
-        """Step 3 for running exhaust; negative says the base rate is below zero (EV regenerative braking)."""
-        cls, t = self.cls, self.cond.tempF
+    def temperature_terms(self, pp):
+        """(tempAdjustTermA, tempAdjustTermB) of temperatureadjustment for the class's regClass, else regClass 0."""
+        cls = self.cls
         rows = [r for r in self.d.table("temperatureadjustment") if r["polProcessID"] == pp
                 and r["fuelTypeID"] == cls.fuelType and r["minModelYearID"] <= cls.modelYear <= r["maxModelYearID"]]
         exact = [r for r in rows if r["regClassID"] == cls.regClass] or [r for r in rows if r["regClassID"] == 0]
         a = (exact[0]["tempAdjustTermA"] or 0.0) if exact else 0.0
         b = (exact[0]["tempAdjustTermB"] or 0.0) if exact else 0.0
+        return a, b
+
+    def temperature_factor(self, pp, negative=False):
+        """Step 3 for running exhaust; negative says the base rate is below zero (EV regenerative braking)."""
+        cls, t = self.cls, self.cond.tempF
+        a, b = self.temperature_terms(pp)
         pollutant = pp // 100
         if pollutant == 91 and cls.fuelType == ELECTRIC:
             # cold-weather battery penalty; light duty only below a 67 F heat index; at project scale a
@@ -408,10 +416,11 @@ class _Chain:
                 return r["batteryEfficiency"] * r["chargingEfficiency"]
         raise KeyError("no evefficiency row for polProcess %d, %s, age group %d" % (pp, cls.name(), self.age_group))
 
-    def sulfate_split(self):
+    def sulfate_split(self, process=1):
         """Step 9: fuel-sulfur-weighted sulfate and water shares of non-EC PM, plus the base fractions."""
         cls = self.cls
-        s = _one([r for r in self.d.table("sulfatefractions") if r["processID"] == 1 and r["fuelTypeID"] == cls.fuelType
+        s = _one([r for r in self.d.table("sulfatefractions") if r["processID"] == process
+                  and r["fuelTypeID"] == cls.fuelType
                   and r["sourceTypeID"] == cls.sourceType
                   and r["minModelYearID"] <= cls.modelYear <= r["maxModelYearID"]],
                  "no sulfate fractions")
@@ -545,17 +554,32 @@ def fuel_properties(db, sc, fuel_type):
     return d._tables[memo]
 
 
-def _with_fuel(db, sc, fuel, rates):
-    """rates with the fuel mass (g/h) and volume (ml/h, None without a density) of the fuel burned; electricity 0."""
+def _with_fuel(db, sc, fuel, rates, keys=("energy_kJh", "fuel_gh", "fuel_mlh")):
+    """rates with the fuel mass (g/h) and volume (ml/h, None without a density) of the fuel burned; electricity 0.
+    keys names the energy (kJ), fuel mass (g) and volume (ml) entries."""
+    energy, mass, volume = keys
     if fuel == ELECTRIC:
         for vals in rates.values():
-            vals["fuel_gh"] = vals["fuel_mlh"] = 0.0
+            vals[mass] = vals[volume] = 0.0
         return rates
     content, density = fuel_properties(db, sc, fuel)
     for vals in rates.values():
-        vals["fuel_gh"] = vals["energy_kJh"] / content   # kJ/h over MJ/kg is g/h
-        vals["fuel_mlh"] = None if density is None else vals["fuel_gh"] / density * 1000.0
+        vals[mass] = vals[energy] / content   # kJ over MJ/kg is g
+        vals[volume] = None if density is None else vals[mass] / density * 1000.0
     return rates
+
+
+def _mix(parts):
+    """The usage-weighted sum of [(fraction, {opMode: {key: value}})]."""
+    out = None
+    for fraction, part in parts:
+        if out is None:
+            out = {op: dict.fromkeys(vals, 0.0) for op, vals in part.items()}
+        for op, vals in part.items():
+            for k, v in vals.items():
+                # the volume of a mix is unknown when any burned fuel has no density
+                out[op][k] = None if v is None or out[op][k] is None else out[op][k] + fraction * v
+    return out
 
 
 def running_rates(db, sc, cls, cond, hour=None, with_fuel=False):
@@ -580,12 +604,4 @@ def running_rates(db, sc, cls, cond, hour=None, with_fuel=False):
     for fuel, fraction in usage:
         part = _rates_for_fuel(db, sc, dataclasses.replace(cls, fuelType=fuel), cond, hour)
         parts.append((fraction, _with_fuel(db, sc, fuel, part) if with_fuel else part))
-    out = None
-    for fraction, part in parts:
-        if out is None:
-            out = {op: dict.fromkeys(vals, 0.0) for op, vals in part.items()}
-        for op, vals in part.items():
-            for k, v in vals.items():
-                # the volume of a mix is unknown when any burned fuel has no density
-                out[op][k] = None if v is None or out[op][k] is None else out[op][k] + fraction * v
-    return out
+    return _mix(parts)

@@ -42,6 +42,17 @@ variants actually used are written, as vTypes into the output route file before 
 variants with the same suffix differ from their bases in different ways, the id also names the template:
 moves_<class><suffix>_<template>. The class a vehicle gets does not depend on this option.
 
+--starts inner --net NET marks the vehicles that depart from an inner edge as starts, for the start exhaust of the
+MOVES emission model: each such vehicle gets <param key="moves.start" value="true"/> (a vehicle's own param overrides
+its vType's). The first edge of a vehicle is that of its route (embedded or referenced by id) or the from edge of a
+trip; it is inner if sumolib's Edge.is_fringe() is false, so a vehicle entering the network at its border is not
+marked. Edge.is_fringe() is true for an edge without incoming or without outgoing connections, so a first edge
+that is a dead end inside the network also counts as fringe (not marked). Routes that cannot be resolved (route
+distributions, edges missing from the net) and vehicles with a departEdge attribute (which departs from another
+edge of the route) are refused. The rule judges the network, not the demand: a study area whose demand inserts
+its through traffic on approach edges behind the border (not on the border edges) gets those vehicles marked too,
+so count the marked vehicles in the output before using it. The default, --starts none, marks nothing.
+
 By default the source type shares are those of the whole year; --month and --day-type use MOVES's month, day
 and hour VMT fractions to give those of one month and day type. Only a base year of the database can be used
 (the default database marks 1990 and 1999-2034). A county database (--county-db) may replace sourceTypeYearVMT,
@@ -358,8 +369,68 @@ class _Variants:
         return t
 
 
-def assign_routes(src, dst, mix, seed, templates=None, keep_variants=False):
+START_PARAM = '<param key="moves.start" value="true"/>'
+
+
+def _first_edge(elem, routes):
+    """The first edge of a vehicle or trip element (see the module doc)."""
+    vid = elem.get("id")
+    if elem.get("departEdge") is not None:
+        raise FleetError("<%s %s> has departEdge '%s': --starts inner reads only the first edge of the route, so it "
+                         "cannot decide" % (elem.tag, vid, elem.get("departEdge")))
+    if elem.tag == "trip":
+        if not elem.get("from"):
+            raise FleetError("<trip %s> has no from edge" % vid)
+        return elem.get("from")
+    if any(c.tag == "routeDistribution" for c in elem):
+        raise FleetError("<vehicle %s> has a route distribution: its first edge is not known before the "
+                         "simulation, so --starts inner cannot decide" % vid)
+    embedded = [c for c in elem if c.tag == "route"]
+    if embedded:
+        edges = embedded[0].get("edges")
+    elif elem.get("route"):
+        if elem.get("route") not in routes:
+            raise FleetError("<vehicle %s> refers to route '%s', which the file does not define as a <route> "
+                             "with edges (a route distribution?)" % (vid, elem.get("route")))
+        edges = routes[elem.get("route")]
+    else:
+        raise FleetError("<vehicle %s> has neither a route nor a from edge" % vid)
+    if not edges or not edges.split():
+        raise FleetError("<vehicle %s> has a route without edges" % vid)
+    return edges.split()[0]
+
+
+def inner_origins(src, net_path):
+    """The ids of the vehicles and trips of a route file whose first edge is not a fringe edge of the net."""
+    import sumolib      # in-tree (tools/sumolib), found through the path set up above
+    net = sumolib.net.readNet(net_path)
+    root = ET.parse(src).getroot()
+    routes = {r.get("id"): r.get("edges") for r in root.iter("route") if r.get("id") and r.get("edges")}
+    marked = set()
+    for elem in root.iter():
+        if elem.tag not in ("vehicle", "trip"):
+            continue
+        first = _first_edge(elem, routes)
+        if not net.hasEdge(first):
+            raise FleetError("<%s %s> starts on edge '%s', which the net does not have"
+                             % (elem.tag, elem.get("id"), first))
+        if not net.getEdge(first).is_fringe() and not any(
+                c.tag == "param" and c.get("key") == "moves.start" for c in elem):
+            marked.add(elem.get("id"))
+    return marked
+
+
+def _mark_start(tag):
+    """The text of a vehicle's opening tag, with the start param after it (a self-closing tag gets its end tag)."""
+    name = re.search(r"<(\w+)", tag).group(1)
+    if tag.endswith("/>"):
+        return "%s>%s</%s>" % (tag[:-2].rstrip(), START_PARAM, name)
+    return tag + START_PARAM
+
+
+def assign_routes(src, dst, mix, seed, templates=None, keep_variants=False, marked=()):
     """Copy a route file, setting the type of every vehicle (and trip) by its id. Flows are refused.
+    The vehicles whose ids are in marked also get the moves.start param.
 
     With keep_variants a vehicle whose type is a variant of a template (see the module doc) gets the variant of its
     MOVES class instead, and those vTypes are written into the output before the first vehicle."""
@@ -393,8 +464,10 @@ def assign_routes(src, dst, mix, seed, templates=None, keep_variants=False):
             first.append(m.start())
             tag = _HERE + tag
         if old:
-            return _TYPE.sub(lambda t: '%s"%s"' % (t.group(1), escape(value)), tag, count=1)
-        return re.sub(r"\s*(/?>)$", lambda t: ' type="%s"%s' % (escape(value), t.group(1)), tag)
+            tag = _TYPE.sub(lambda t: '%s"%s"' % (t.group(1), escape(value)), tag, count=1)
+        else:
+            tag = re.sub(r"\s*(/?>)$", lambda t: ' type="%s"%s' % (escape(value), t.group(1)), tag)
+        return _mark_start(tag) if veh_id in marked else tag
 
     result = _SCAN.sub(repl, text)      # all of it before the destination is touched: src may be dst
     if dropped:
@@ -447,6 +520,11 @@ def parse_args(argv):
                    help="with --assign-routes, give vehicles of a variant type (passenger_L of passenger, ...) the "
                         "variant of their MOVES class (moves_<class>_L) with the variant's own attributes, and write "
                         "the variants used into the output (see the module doc)")
+    p.add_argument("--starts", choices=("none", "inner"), default="none",
+                   help="with --assign-routes, inner marks the vehicles departing from a non-fringe edge of --net as "
+                        "starts (param moves.start; a dead-end first edge counts as fringe, a vehicle with "
+                        "departEdge is refused); none (default) marks nothing")
+    p.add_argument("--net", help="net file for --starts inner")
     p.add_argument("--classes-out", help="write 'class,weight' lines (the importer's --fleet format)")
     p.add_argument("--exclude-unvalidated", action=argparse.BooleanOptionalAction, default=True,
                    help="drop fuel-cell classes (engTech 40), whose rates the import does not validate, and "
@@ -460,6 +538,10 @@ def parse_args(argv):
         p.error("--assign-routes needs --seed")
     if a.keep_variants and not a.assign_routes:
         p.error("--keep-variants needs --assign-routes")
+    if a.starts == "inner" and not a.net:
+        p.error("--starts inner needs --net")
+    if a.starts == "inner" and not a.assign_routes:
+        p.error("--starts inner needs --assign-routes")
     return a
 
 
@@ -479,12 +561,13 @@ def main(argv=None):
             templates = read_templates(a.templates) if a.templates else {}
             if a.assign_routes:
                 read_routes(a.assign_routes[0])     # refuse a bad route file before any output file is written
+                marked = inner_origins(a.assign_routes[0], a.net) if a.starts == "inner" else ()
             if a.vtypes:
                 write_vtypes(a.vtypes, mix, a.dist_id, templates)
             if a.classes_out:
                 write_classes(a.classes_out, mix)
             if a.assign_routes:
-                assign_routes(a.assign_routes[0], a.assign_routes[1], mix, a.seed, templates, a.keep_variants)
+                assign_routes(a.assign_routes[0], a.assign_routes[1], mix, a.seed, templates, a.keep_variants, marked)
     except (FleetError, ValueError, OSError, KeyError, ET.ParseError) as e:
         print("error: %s" % e, file=sys.stderr)
         return 1

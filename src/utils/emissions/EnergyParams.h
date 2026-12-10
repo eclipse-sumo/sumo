@@ -33,6 +33,7 @@
 // ===========================================================================
 // class declarations
 // ===========================================================================
+class Parameterised;
 class SUMOVTypeParameter;
 
 
@@ -140,6 +141,21 @@ public:
      */
     bool isOff() const;
 
+    /**@brief Sets the generic parameters of the vehicle itself, which getVehicleParameter consults first
+     * @param[in] p the vehicle's parameters (not owned; the caller resets them when it replaces them)
+     */
+    void setVehicleParameters(const Parameterised* p) {
+        myVehicleParameters = p;
+    }
+
+    /**@brief Returns a generic parameter (param element) of the vehicle, else of its type, else the default
+     * The type's parameters are the ones of the type these (or the secondary) parameters were built from.
+     * @param[in] key The key to ask for
+     * @param[in] defaultValue The value if neither the vehicle nor its type has the key
+     * @return The value stored under the key
+     */
+    std::string getVehicleParameter(const std::string& key, const std::string& defaultValue) const;
+
     /** @brief Returns the state of the emission model, nullptr if the model never set one (stateless use)
      * The state belongs to exactly this object: it is neither shared with the secondary parameters nor copied.
      */
@@ -172,6 +188,10 @@ private:
     double myAngleDiff = 0;
     double myTransportableMass = 0.;
     std::unique_ptr<ModelState> myModelState;
+    /// @brief the generic parameters of the vehicle (not owned, read live) and a copy of those of the type, taken at
+    /// construction as for myMap (a type param changed later, e.g. by TraCI, is not seen)
+    const Parameterised* myVehicleParameters = nullptr;
+    std::map<std::string, std::string> myTypeParameters;
 
     static const EnergyParams* myDefault;
     static const std::vector<SumoXMLAttr> myParamAttrs;

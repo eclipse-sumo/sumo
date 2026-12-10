@@ -145,6 +145,7 @@ MSVehicleTransfer::checkInsertions(SUMOTime time) {
             } else {
                 // blocked from entering the road - engine assumed to be idling.
                 // executeMove does not run for this vehicle, so this is the step's only update of stateful emission models (idle: v = 0)
+                // after a parking stop over shutOffStopDuration the stop is still latched (EnergyParams::isEngineOff): no emissions
                 const SUMOEmissionClass ec = desc.myVeh->getVehicleType().getEmissionClass();
                 if (PollutantsInterface::needsState(ec)) {
                     PollutantsInterface::updateState(ec, desc.myVeh->getEmissionParameters(), SIMSTEP, 0., 0.);

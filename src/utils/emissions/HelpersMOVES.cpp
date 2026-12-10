@@ -22,6 +22,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utils/common/FileHelpers.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StdDefs.h>
 #include <utils/common/StringTokenizer.h>
@@ -45,6 +46,8 @@ const int ELECTRICITY = 9;
 const int FIRST_HEAVY_REG_CLASS = 41;
 /// @brief the running operating modes of MOVES (stopped, 501, uses idle); every condition of a class has all of them
 const int RUNNING_MODES[] = {0, 1, 11, 12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 27, 28, 29, 30, 33, 35, 37, 38, 39, 40};
+/// @brief the upper soak bounds [min] of the start operating modes 101 to 107 (operatingMode); 108 is any longer soak
+const double SOAK_BOUNDS[] = {6., 30., 60., 90., 120., 360., 720.};
 
 /// @brief the fuel type field of a class name sourceType_regClass_fuelType_engTech_modelYear, -1 if it has none
 int
@@ -147,6 +150,9 @@ HelpersMOVES::HelpersMOVES() :
     myWarnedCoarseStep(false),
     myWarnedSparseRows(false),
     myWarnedStateless(false),
+    myWarnedSoakWithoutStart(false),
+    myHaveStarts(false),
+    myHaveSoak(false),
     myUniformCondition(true),
     myIndex(MOVES_BASE) {
     myHourCondition.fill(-1);
@@ -219,6 +225,55 @@ HelpersMOVES::load(const std::string& dir) {
             r.fuelVolume = running.nonNegative(i, 10, "fuel_mlh");
         }
     }
+    // the start tables are optional (a data directory written before start exhaust has none); a start booked without
+    // them is an error (bookStart)
+    const bool haveStarts = FileHelpers::isReadable(dir + "/starts.csv");
+    if (haveStarts) {
+        const Table starts = readTable(dir, "starts.csv", {"class", "condition", "opMode", "energy_kJ", "co2_g", "nox_g", "co_g", "thc_g", "pm25_g", "fuel_g", "fuel_ml"});
+        for (size_t i = 0; i < starts.rows.size(); i++) {
+            const auto it = data.find(starts.rows[i][0]);
+            if (it == data.end()) {
+                throw starts.error(i, "class '" + starts.rows[i][0] + "' has no row in physics.csv");
+            }
+            const int mode = starts.integer(i, 2);
+            if (mode < FIRST_START_MODE || mode >= FIRST_START_MODE + NUM_START_MODES) {
+                throw starts.error(i, "unknown start operating mode " + toString(mode));
+            }
+            Rates& r = it->second.starts[starts.integer(i, 1)][mode - FIRST_START_MODE];
+            r.present = true;
+            r.energy = starts.nonNegative(i, 3, "energy_kJ");
+            r.co2 = starts.nonNegative(i, 4, "co2_g");
+            r.nox = starts.nonNegative(i, 5, "nox_g");
+            r.co = starts.nonNegative(i, 6, "co_g");
+            r.thc = starts.nonNegative(i, 7, "thc_g");
+            r.pm25 = starts.nonNegative(i, 8, "pm25_g");
+            r.fuel = starts.nonNegative(i, 9, "fuel_g");
+            r.hasVolume = !starts.rows[i][10].empty();
+            if (r.hasVolume) {
+                r.fuelVolume = starts.nonNegative(i, 10, "fuel_ml");
+            }
+        }
+    }
+    const bool haveSoak = FileHelpers::isReadable(dir + "/soak.csv");
+    std::map<std::pair<int, int>, std::array<double, NUM_START_MODES> > soak;
+    if (haveSoak) {
+        const Table soakTable = readTable(dir, "soak.csv", {"sourceType", "hour", "opMode", "fraction"});
+        for (size_t i = 0; i < soakTable.rows.size(); i++) {
+            const int hour = soakTable.integer(i, 1);
+            if (hour < 0 || hour > 23) {
+                throw soakTable.error(i, "hour " + toString(hour) + " is out of range");
+            }
+            const int mode = soakTable.integer(i, 2);
+            if (mode < FIRST_START_MODE || mode >= FIRST_START_MODE + NUM_START_MODES) {
+                throw soakTable.error(i, "unknown start operating mode " + toString(mode));
+            }
+            const auto key = std::make_pair(soakTable.integer(i, 0), hour);
+            if (soak.count(key) == 0) {
+                soak[key].fill(0.);
+            }
+            soak[key][mode - FIRST_START_MODE] = soakTable.nonNegative(i, 3, "fraction");
+        }
+    }
     // classes without any running rows are not classes (physics and fuel list the same classes)
     for (auto it = data.begin(); it != data.end();) {
         it = it->second.rates.empty() ? data.erase(it) : std::next(it);
@@ -233,6 +288,9 @@ HelpersMOVES::load(const std::string& dir) {
     myData = std::move(data);
     myHourCondition = hourCondition;
     myUniformCondition = std::count(hourCondition.begin(), hourCondition.end(), hourCondition[0]) == 24;
+    myHaveStarts = haveStarts;
+    myHaveSoak = haveSoak;
+    mySoak = std::move(soak);
     myDir = dir;
     WRITE_MESSAGEF(TL("Loaded MOVES data from '%' (moves_version %, db_name %, county %, year %, month %)."),
                    dir, meta["moves_version"], meta["db_name"], meta["county"], meta["year"], meta["month"]);
@@ -360,9 +418,72 @@ HelpersMOVES::getRates(const ClassData& cd, const int condition, const int mode)
 
 
 int
-HelpersMOVES::conditionAt(const SUMOTime t) const {
+HelpersMOVES::hourAt(const SUMOTime t) const {
     const long long hour = (long long)std::floor((STEPS2TIME(t) + myTimeOffset) / SECONDS_PER_HOUR);
-    return myHourCondition[((hour % 24) + 24) % 24];
+    return (int)(((hour % 24) + 24) % 24);
+}
+
+
+int
+HelpersMOVES::conditionAt(const SUMOTime t) const {
+    return myHourCondition[hourAt(t)];
+}
+
+
+void
+HelpersMOVES::bookStart(const SUMOEmissionClass c, OpModeState& st, const SUMOTime t, const SUMOTime first,
+                        const double soakMinutes) const {
+    const ClassData& cd = *myClasses.at(c);
+    const std::string& name = myEmissionClassStrings.getString(c);
+    if (!myHaveStarts) {
+        throw ProcessError("Cannot book a start of MOVES class '" + name + "': the data directory '" + myDir + "' has no starts.csv (write it again with tools/emissions/moves/importer.py).");
+    }
+    const int condition = conditionAt(t);
+    const auto cit = cd.starts.find(condition);
+    if (cit == cd.starts.end()) {
+        throw ProcessError("MOVES class '" + name + "' has no start rates for condition " + toString(condition) + " in '" + myDir + "/starts.csv'.");
+    }
+    std::array<double, NUM_START_MODES> fraction;
+    fraction.fill(0.);
+    if (soakMinutes >= 0.) {
+        const int index = (int)(std::upper_bound(std::begin(SOAK_BOUNDS), std::end(SOAK_BOUNDS), soakMinutes) - std::begin(SOAK_BOUNDS));
+        fraction[index] = 1.;
+    } else {
+        if (!myHaveSoak) {
+            throw ProcessError("Cannot book a start of MOVES class '" + name + "' without a soak time: the data directory '" + myDir + "' has no soak.csv (write it again with tools/emissions/moves/importer.py).");
+        }
+        const int hour = hourAt(t);
+        const auto sit = mySoak.find(std::make_pair(cd.sourceType, hour));
+        if (sit == mySoak.end()) {
+            throw ProcessError("No soak distribution for MOVES source type " + toString(cd.sourceType) + " and hour " + toString(hour) + " in '" + myDir + "/soak.csv'.");
+        }
+        fraction = sit->second;
+    }
+    // the start is the soak distribution's mix of the start rates (one mode with fraction 1 for a known soak time)
+    Rates start;
+    start.present = true;
+    start.hasVolume = true;
+    for (int i = 0; i < NUM_START_MODES; i++) {
+        const double f = fraction[i];
+        if (f == 0.) {
+            continue;
+        }
+        const Rates& r = cit->second[i];
+        if (!r.present) {
+            throw ProcessError("MOVES class '" + name + "' has no start rates for opMode " + toString(FIRST_START_MODE + i) + " (condition " + toString(condition) + ") in '" + myDir + "/starts.csv'.");
+        }
+        start.energy += f * r.energy;
+        start.co2 += f * r.co2;
+        start.nox += f * r.nox;
+        start.co += f * r.co;
+        start.thc += f * r.thc;
+        start.pm25 += f * r.pm25;
+        start.fuel += f * r.fuel;
+        start.hasVolume = start.hasVolume && r.hasVolume;
+        start.fuelVolume += f * r.fuelVolume;
+    }
+    st.start = start;
+    st.startSecond = (long long)std::ceil(first / 1000.);
 }
 
 
@@ -387,6 +508,20 @@ HelpersMOVES::updateState(const SUMOEmissionClass c, EnergyParams* param, const 
     if (st == nullptr) {
         st = new OpModeState();
         param->setModelState(std::unique_ptr<EnergyParams::ModelState>(st));
+    } else if (st->started && t == st->lastCallTime) {
+        // the step was already sampled (no second sample, and the gap between the calls stays the step's)
+        return;
+    }
+    if (!param->isOff()) {
+        if (st->offSince >= 0) {
+            // the engine is on again after SUMO switched it off for a stop: a start after the measured soak
+            bookStart(c, *st, t, t, STEPS2TIME(t - st->offSince) / 60.);
+        }
+        st->offSince = -1;
+    } else if (st->offSince < 0) {
+        // the period began in the first step after the last call: this one for a lane stop, the first parked step
+        // for a vehicle that was parked off the road (no calls while parked)
+        st->offSince = st->started ? st->lastCallTime + DELTA_T : t;
     }
     const long long second = (long long)std::floor(t / 1000.);
     const bool wholeSecond = t % 1000 == 0;
@@ -438,9 +573,63 @@ HelpersMOVES::updateState(const SUMOEmissionClass c, EnergyParams* param, const 
 }
 
 
+void
+HelpersMOVES::initState(const SUMOEmissionClass c, EnergyParams* param, const SUMOTime t, const double v,
+                        const double slope) const {
+    if (param == nullptr) {
+        return;
+    }
+    OpModeState* st = dynamic_cast<OpModeState*>(param->getModelState());
+    if (st == nullptr) {
+        st = new OpModeState();
+        param->setModelState(std::unique_ptr<EnergyParams::ModelState>(st));
+    }
+    if (!st->started) {
+        // the mode updateState gives before the first sample; started stays false, so that updateState still
+        // starts the history (and decides whether the current second is sampled) as without this call
+        const double slopeRad = DEG2RAD(slope);
+        st->mode = MOVESOpMode::assign(MAX2(0., v) / MOVESOpMode::MPH, 0., 0., 0., 0., slopeRad, myClasses.at(c)->physics);
+        st->condition = conditionAt(t);
+    }
+    if (!st->departureDone) {
+        st->departureDone = true;
+        const std::string start = param->getVehicleParameter("moves.start", "false");
+        const std::string soak = param->getVehicleParameter("moves.soak", "");
+        bool marked;
+        try {
+            marked = StringUtils::toBool(start);
+        } catch (const ProcessError&) {
+            throw ProcessError("The parameter moves.start must be true or false, found '" + start + "'.");
+        }
+        if (!marked) {
+            if (!soak.empty() && !myWarnedSoakWithoutStart.exchange(true)) {
+                WRITE_WARNING(TL("The parameter moves.soak is ignored without moves.start=true: such a departure books no start."));
+            }
+            return;
+        }
+        double minutes = -1.;
+        if (!soak.empty()) {
+            try {
+                minutes = StringUtils::toDouble(soak);
+            } catch (const ProcessError&) {
+                minutes = -1.;
+            }
+            if (!(minutes >= 0.)) {
+                throw ProcessError("The parameter moves.soak must be a number of minutes that is not negative, found '" + soak + "'.");
+            }
+        }
+        // the insertion step has no device or mean-data update: the start goes to the second at or after the next step
+        bookStart(c, *st, t, t + DELTA_T, minutes);
+    }
+}
+
+
 double
 HelpersMOVES::compute(const SUMOEmissionClass c, const PollutantsInterface::EmissionType e, const double v,
                       const double a, const double slope, const EnergyParams* param) const {
+    if (param != nullptr && param->isEngineOff()) {
+        return 0.;
+    }
     const ClassData& cd = *myClasses.at(c);
     const OpModeState* const st = param == nullptr ? nullptr : dynamic_cast<const OpModeState*>(param->getModelState());
     int mode;
@@ -456,10 +645,26 @@ HelpersMOVES::compute(const SUMOEmissionClass c, const PollutantsInterface::Emis
             WRITE_WARNING(TL("Stateless MOVES emissions (routing, emissionsMap, mesoscopic) use the hour-0 condition, but the hours of the day map to different conditions."));
         }
     }
-    const Rates& r = getRates(cd, condition, mode);
+    double result = emission(c, cd, e, getRates(cd, condition, mode), SECONDS_PER_HOUR);
+    if (st != nullptr && st->start.present) {
+        // the step [lastCallTime, lastCallTime + DELTA_T) carries the share of the start second it overlaps: with the
+        // device's factor DELTA_T the steps of that second sum to one start (each step of a dividing length gets it all)
+        const SUMOTime overlap = MIN2(st->lastCallTime + DELTA_T, (SUMOTime)(st->startSecond + 1) * 1000)
+                                 - MAX2(st->lastCallTime, (SUMOTime)st->startSecond * 1000);
+        if (overlap > 0) {
+            result += emission(c, cd, e, st->start, 1.) * ((double)overlap / (double)DELTA_T);
+        }
+    }
+    return result;
+}
+
+
+double
+HelpersMOVES::emission(const SUMOEmissionClass c, const ClassData& cd, const PollutantsInterface::EmissionType e,
+                       const Rates& r, const double seconds) const {
     const bool electric = cd.fuelType == ELECTRICITY;
-    // g/h -> mg/s
-    const double perSecond = 1000. / SECONDS_PER_HOUR;
+    // g per hour (running) or per start, spread over the given seconds -> mg/s
+    const double perSecond = 1000. / seconds;
     switch (e) {
         case PollutantsInterface::CO2:
             return electric ? 0. : r.co2 * perSecond;
@@ -475,7 +680,7 @@ HelpersMOVES::compute(const SUMOEmissionClass c, const PollutantsInterface::Emis
             if (electric) {
                 return 0.;
             }
-            // the importer wrote the mass (g/h) and volume (ml/h) of the fuel burned: g/h -> mg/s, ml/h -> ml/s
+            // the importer wrote the mass (g) and volume (ml) of the fuel burned, per hour or per start
             if (!myVolumetricFuel) {
                 return r.fuel * perSecond;
             }
@@ -485,11 +690,11 @@ HelpersMOVES::compute(const SUMOEmissionClass c, const PollutantsInterface::Emis
                 }
                 return 0.;
             }
-            return r.fuelVolume / SECONDS_PER_HOUR;
+            return r.fuelVolume / seconds;
         }
         case PollutantsInterface::ELEC:
-            // kJ/h -> Wh/h -> Wh/s
-            return electric ? r.energy / 3.6 / SECONDS_PER_HOUR : 0.;
+            // kJ -> Wh, spread over the given seconds
+            return electric ? r.energy / 3.6 / seconds : 0.;
     }
     return 0.;
 }

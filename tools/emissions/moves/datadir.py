@@ -16,14 +16,17 @@
 
 """
 Builds and writes the SUMO MOVES data directory: plain CSV files (header line, ',' separated) that the
-C++ helper loads. One physics row per class, and one block of per-operating-mode running rates per
-(class, condition).
+C++ helper loads. One physics row per class, one block of per-operating-mode running rates per
+(class, condition), one block of per-soak-mode start rates per (class, condition), and MOVES's default soak
+distribution per source type.
 
     metadata.csv          key,value
     conditions.csv        hour,condition                      (24 rows, hour 0-23)
     condition_values.csv  condition,tempF,rh,pressure_inhg,ac_hour
     physics.csv           class,A,B,C,mass,fixedMassFactor
     running.csv           class,condition,opMode,energy_kJh,co2_gh,nox_gh,co_gh,thc_gh,pm25_gh,fuel_gh,fuel_mlh
+    starts.csv            class,condition,opMode,energy_kJ,co2_g,nox_g,co_g,thc_g,pm25_g,fuel_g,fuel_ml
+    soak.csv              sourceType,hour,opMode,fraction
 
 An empty pressure_inhg means the county's default barometric pressure. ac_hour is the 0-based hour of
 day (MOVES hourID - 1) whose air-conditioning activity terms the condition's rates were computed with:
@@ -35,16 +38,27 @@ converted with its own fuel-supply market-share weighted energy content (fuelsub
 and its own density (fueltype.fuelDensity, g/gal, as g/l), then weighted by the fuel usage fraction:
 fuel_gh = sum_i u_i * energy_i / content_i. A flex-fuel class therefore burns mostly gasoline, not E85. They
 are 0 for electricity, and fuel_mlh is empty where MOVES has no density (CNG).
+
+starts.csv holds the rates of one engine start per soak operating mode 101-108 (soaked < 6 min, 6-30, 30-60,
+60-90, 90-120, 120-360, 360-720 min, 720 min or more): energy in kJ per start, pollutants and fuel mass in g per
+start, fuel volume in ml per start (empty where MOVES has no density). A condition's rates use its weather and
+the A/C inputs of its ac_hour, as running.csv does. soak.csv is MOVES's default soak distribution (the share of
+starts in each opMode by hour of day 0-23, MOVES hourID - 1) for the data directory's day type, for the source
+types of the imported classes. Like MOVES it does not depend on the vehicle's age. The fractions of each
+(sourceType, hour) sum to 1. metadata.csv's start_tables is 1 when both files are present; a directory without
+them is a phase 1 directory with running rates only.
 """
 import csv
 import datetime
 import hashlib
+import math
 import os
 
-from . import running
+from . import running, start
 
 TOOL_VERSION = "1"
 RATE_COLUMNS = ("energy_kJh", "co2_gh", "nox_gh", "co_gh", "thc_gh", "pm25_gh", "fuel_gh", "fuel_mlh")
+START_COLUMNS = ("energy_kJ", "co2_g", "nox_g", "co_g", "thc_g", "pm25_g", "fuel_g", "fuel_ml")
 MAX_REPORTED_CLASSES = 10
 MOVES_VERSIONS = {"movesdb20260729": "MOVES6.0.0", "movesdb20241112": "MOVES5.0.x"}
 
@@ -67,6 +81,15 @@ def physics_row(db, cls):
                    % (cls.sourceType, cls.regClass, cls.modelYear))
 
 
+def checked_starts(cls, rates):
+    """Start rates of a class, refused when a value is not a finite number or is negative (a start emits)."""
+    for op, values in rates.items():
+        for k, v in values.items():
+            if v is not None and not (math.isfinite(v) and v >= 0.0):
+                raise ValueError("start rate %s of opMode %d is %r for class %s" % (k, op, v, cls.name()))
+    return rates
+
+
 def compute(db, sc, classes):
     """Everything the data directory holds, or raise ValueError naming every class that cannot be built."""
     failures = {}
@@ -75,8 +98,8 @@ def compute(db, sc, classes):
         try:
             return what()
         except (KeyError, ValueError, StopIteration) as e:
-            failures.setdefault(cls.name(), str(e.args[0]) if e.args and not isinstance(e, StopIteration)
-                                else "missing fuel or county rows")
+            msg = str(e.args[0]) if e.args and not isinstance(e, StopIteration) else "missing fuel or county rows"
+            failures.setdefault(cls.name(), msg if cls.name() in msg else "class %s: %s" % (cls.name(), msg))
             return None
 
     physics = {c.name(): attempt(c, lambda: physics_row(db, c)) for c in classes}
@@ -85,10 +108,11 @@ def compute(db, sc, classes):
     except (KeyError, ValueError):
         for c in classes:   # the prefetch cannot say which class it choked on: ask one at a time
             attempt(c, lambda: running.warm(db, [c]))
+    start.warm(db, sc, [c for c in classes if c.name() not in failures])
     ac_hour = {}
     for h, cid in enumerate(sc.hourToCondition):
         ac_hour.setdefault(cid, h)
-    rates = {}
+    rates, starts = {}, {}
     for c in classes:
         if c.name() in failures:
             continue
@@ -96,13 +120,22 @@ def compute(db, sc, classes):
             r = attempt(c, lambda: running.running_rates(db, sc, c, cond, hour=ac_hour[cond.id], with_fuel=True))
             if r is not None:
                 rates[(c.name(), cond.id)] = r
+            s = attempt(c, lambda: checked_starts(c, start.start_rates(db, sc, c, cond, hour=ac_hour[cond.id])))
+            if s is not None:
+                starts[(c.name(), cond.id)] = s
+    soak = {}
+    for st in sorted({c.sourceType for c in classes}):
+        try:
+            soak[st] = start.soak_distribution(db, sc, st)
+        except (KeyError, ValueError) as e:
+            failures.setdefault("source type %d" % st, str(e.args[0]))   # the message names the source type
     if failures:
         items = sorted(failures.items())
-        text = "; ".join("class %s: %s" % kv for kv in items[:MAX_REPORTED_CLASSES])
+        text = "; ".join(msg for _, msg in items[:MAX_REPORTED_CLASSES])
         if len(items) > MAX_REPORTED_CLASSES:
             text += "; and %d more classes failed" % (len(items) - MAX_REPORTED_CLASSES)
         raise ValueError(text)
-    return physics, rates, ac_hour
+    return physics, rates, ac_hour, starts, soak
 
 
 def _num(v):
@@ -115,7 +148,7 @@ def _rate(v):
 
 def write(out, db, sc, classes, dump_path, moves_version):
     """Write the data directory to out (created if needed). Nothing is written when any class fails."""
-    physics, rates, ac_hour = compute(db, sc, classes)
+    physics, rates, ac_hour, starts, soak = compute(db, sc, classes)
     os.makedirs(out, exist_ok=True)
 
     def table(name, header, rows):
@@ -129,7 +162,7 @@ def write(out, db, sc, classes, dump_path, moves_version):
         ("moves_version", moves_version), ("db_name", db.name), ("db_sha256", file_sha256(dump_path)),
         ("county", sc.county), ("year", sc.year), ("month", sc.month),
         ("day_type", "weekday" if sc.dayType == 5 else "weekend"),
-        ("tool_version", TOOL_VERSION), ("created", created),
+        ("start_tables", 1), ("tool_version", TOOL_VERSION), ("created", created),
         ("ac_hour_rule", "rates use the first hour mapped to each condition (ac_hour in condition_values.csv)")])
     table("conditions.csv", ("hour", "condition"), list(enumerate(sc.hourToCondition)))
     table("condition_values.csv", ("condition", "tempF", "rh", "pressure_inhg", "ac_hour"),
@@ -139,3 +172,9 @@ def write(out, db, sc, classes, dump_path, moves_version):
     table("running.csv", ("class", "condition") + ("opMode",) + RATE_COLUMNS,
           [(c.name(), cond.id, op) + tuple(_rate(rates[(c.name(), cond.id)][op][k]) for k in RATE_COLUMNS)
            for c in classes for cond in sc.conditions for op in sorted(rates[(c.name(), cond.id)])])
+    table("starts.csv", ("class", "condition", "opMode") + START_COLUMNS,
+          [(c.name(), cond.id, op) + tuple(_rate(starts[(c.name(), cond.id)][op][k]) for k in START_COLUMNS)
+           for c in classes for cond in sc.conditions for op in sorted(starts[(c.name(), cond.id)])])
+    table("soak.csv", ("sourceType", "hour", "opMode", "fraction"),
+          [(st, h, op, _rate(f)) for st in sorted(soak) for h in sorted(soak[st])
+           for op, f in sorted(soak[st][h].items())])

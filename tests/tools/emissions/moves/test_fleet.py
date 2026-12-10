@@ -635,6 +635,108 @@ class TestCliScenario(FleetTestBase):
         self.assertGreater(self.shares()[52], 0.0)   # the default dump has trucks: the county really replaced it
 
 
+NET = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sim", "two.net.xml")   # in -> slow|fast -> out
+
+
+class TestStarts(FleetTestBase):
+    """--starts inner: a vehicle that departs from the middle of the network (a parked car pulling out) has a start
+    exhaust; one that enters at the network's border is already warm from upstream and must not get one."""
+
+    ROUTES = (
+        '<routes>\n'
+        '  <vType id="passenger" length="4.5"/>\n'
+        '  <vType id="passenger_L" length="4.2" startupDelay="1"/>\n'
+        '  <route id="through" edges="in slow out"/>\n'
+        '  <route id="inner" edges="slow out"/>\n'
+        '  <vehicle id="edge_ref" depart="1" route="through"/>\n'
+        '  <vehicle id="inner_ref" type="passenger_L" depart="2" route="inner"/>\n'
+        '  <vehicle id="inner_embedded" depart="3">\n'
+        '    <route edges="fast out"/>\n    <stop lane="out_0" duration="5"/>\n  </vehicle>\n'
+        '  <vehicle id="edge_embedded" depart="4"><route edges="in fast out"/></vehicle>\n'
+        '  <trip id="inner_trip" depart="5" from="fast" to="out"/>\n'
+        '  <trip id="edge_trip" depart="6" from="in" to="out"/>\n'
+        '</routes>\n')
+    INNER = {"inner_ref", "inner_embedded", "inner_trip"}
+
+    def run_starts(self, routes=None, *extra):
+        src = self.path("in.rou.xml")
+        with open(src, "w") as f:
+            f.write(routes or self.ROUTES)
+        out = self.path("out.rou.xml")
+        code, _, err = run_cli(["--dump", self.dump_path, "--year", str(YEAR), "--assign-routes", src, out,
+                                "--seed", "3"] + list(extra))
+        return code, err, out
+
+    @staticmethod
+    def marked(path):
+        root = ET.parse(path).getroot()
+        return {v.get("id") for v in root.iter() if v.tag in ("vehicle", "trip")
+                for c in v if c.tag == "param" and c.get("key") == "moves.start" and c.get("value") == "true"}
+
+    def test_starts_inner_marks_only_inner_origins(self):
+        code, err, out = self.run_starts(None, "--starts", "inner", "--net", NET)
+        self.assertEqual(code, 0, err)
+        self.assertEqual(self.marked(out), self.INNER)
+        root = ET.parse(out).getroot()
+        embedded = [v for v in root.iter("vehicle") if v.get("id") == "inner_embedded"][0]
+        self.assertEqual([c.tag for c in embedded].count("route"), 1)    # existing children are kept
+        self.assertEqual([c.tag for c in embedded].count("stop"), 1)
+        self.assertEqual(len([c for c in embedded if c.tag == "param"]), 1)
+
+    def test_starts_default_marks_nothing(self):
+        code, err, out = self.run_starts()
+        self.assertEqual(code, 0, err)
+        self.assertEqual(self.marked(out), set())
+        with open(out) as f:
+            self.assertNotIn("moves.start", f.read())
+
+    def test_starts_inner_requires_net(self):
+        code, _, err = run_cli(["--dump", self.dump_path, "--year", str(YEAR), "--assign-routes",
+                                self.path("a"), self.path("b"), "--seed", "1", "--starts", "inner"])
+        self.assertEqual(code, 2)
+        self.assertIn("--net", err)
+
+    def test_edge_entry_routes_get_no_start(self):
+        # every vehicle enters at the border, as in a corridor study whose routes all begin at a boundary edge
+        routes = ('<routes><route id="r" edges="in slow out"/>'
+                  '<vehicle id="a" depart="1" route="r"/><vehicle id="b" depart="2" route="r"/></routes>')
+        code, err, out = self.run_starts(routes, "--starts", "inner", "--net", NET)
+        self.assertEqual(code, 0, err)
+        self.assertEqual(self.marked(out), set())
+
+    def test_starts_inner_works_with_keep_variants(self):
+        code, err, out = self.run_starts(None, "--starts", "inner", "--net", NET, "--keep-variants")
+        self.assertEqual(code, 0, err)
+        self.assertEqual(self.marked(out), self.INNER)
+        root = ET.parse(out).getroot()
+        variant = [v for v in root.iter("vehicle") if v.get("id") == "inner_ref"][0]
+        self.assertTrue(variant.get("type").endswith("_L"))             # the variant survived the marking
+        moved = [t for t in root.findall("vType") if t.get("id") == variant.get("type")]
+        self.assertEqual([t.get("startupDelay") for t in moved], ["1"])
+
+    def test_unresolvable_origin_is_refused_before_any_output(self):
+        for routes, word in (('<routes><vehicle id="x" depart="1" route="nowhere"/></routes>', "nowhere"),
+                             ('<routes><route id="r" edges="ghost out"/><vehicle id="x" depart="1" route="r"/>'
+                              '</routes>', "ghost")):
+            code, err, out = self.run_starts(routes, "--starts", "inner", "--net", NET)
+            self.assertEqual(code, 1)
+            self.assertIn(word, err)
+            self.assertFalse(os.path.exists(out))
+
+    def test_depart_edge_is_refused(self):
+        # departEdge="1" departs from 'slow', an inner edge, although the route begins at the border edge 'in':
+        # judging the first route edge would silently miss the start, so the vehicle is refused, naming it
+        routes = ('<routes><route id="r" edges="in slow out"/>'
+                  '<vehicle id="mid" depart="1" route="r" departEdge="1"/></routes>')
+        code, err, out = self.run_starts(routes, "--starts", "inner", "--net", NET)
+        self.assertEqual(code, 1)
+        self.assertIn("mid", err)
+        self.assertIn("departEdge", err)
+        self.assertFalse(os.path.exists(out))
+        code, err, out = self.run_starts(routes)   # without --starts inner the attribute is no concern
+        self.assertEqual(code, 0, err)
+
+
 class TestDistribution(FleetTestBase):
     def test_picked_classes_follow_the_mix(self):
         # the hash must spread vehicles by the shares of the mix, not only differently per id

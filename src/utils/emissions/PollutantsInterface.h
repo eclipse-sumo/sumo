@@ -214,6 +214,23 @@ public:
             UNUSED_PARAMETER(slope);
         }
 
+        /** @brief Gives a vehicle the per-vehicle state of the model when it is inserted, for classes with needsState;
+         * called once, before any consumer of the insertion step computes and before the first updateState
+         * @param[in] c the emission class
+         * @param[in,out] param the vehicle's own parameters, which own the state
+         * @param[in] t the time of the insertion step [ms]
+         * @param[in] v the vehicle's speed at t [m/s]
+         * @param[in] slope the road's slope at the vehicle's position at t [deg]
+         */
+        virtual void initState(const SUMOEmissionClass c, EnergyParams* param, const SUMOTime t, const double v,
+                               const double slope) const {
+            UNUSED_PARAMETER(c);
+            UNUSED_PARAMETER(param);
+            UNUSED_PARAMETER(t);
+            UNUSED_PARAMETER(v);
+            UNUSED_PARAMETER(slope);
+        }
+
         /** @brief Returns the adapted acceleration value, useful for comparing with external PHEMlight references.
          * Default implementation returns always the input accel.
          * @param[in] c the emission class
@@ -406,6 +423,17 @@ public:
      */
     static void updateState(const SUMOEmissionClass c, EnergyParams* param, const SUMOTime t, const double v, const double slope) {
         myHelpers[c >> 16]->updateState(c, param, t, v, slope);
+    }
+
+    /** @brief Gives an inserted vehicle the per-vehicle state of the emission model (see Helper::initState)
+     * @param[in] c The vehicle emission class
+     * @param[in,out] param the vehicle's own parameters, which own the state
+     * @param[in] t the time of the insertion step [ms]
+     * @param[in] v the vehicle's speed at t [m/s]
+     * @param[in] slope the road's slope at the vehicle's position at t [deg]
+     */
+    static void initState(const SUMOEmissionClass c, EnergyParams* param, const SUMOTime t, const double v, const double slope) {
+        myHelpers[c >> 16]->initState(c, param, t, v, slope);
     }
 
     /// @brief get energy helper

@@ -50,6 +50,12 @@ def importer_world():
     return t
 
 
+def starts_world():
+    """importer_world plus the start tables the data directory now needs (test_start's made-up start rates)."""
+    from test_start import start_world   # test_start imports this module, so not at module level
+    return start_world()
+
+
 def run_cli(*args):
     out, err = io.StringIO(), io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
@@ -75,7 +81,7 @@ class ImporterCase(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.dump = os.path.join(self.tmp.name, "movesdb20260729.sql")
-        write_dump(importer_world(), self.dump)
+        write_dump(starts_world(), self.dump)
         self.out = os.path.join(self.tmp.name, "out")
         self.conditions = os.path.join(self.tmp.name, "cond.csv")
         with open(self.conditions, "w") as f:
@@ -106,7 +112,10 @@ class TestImport(ImporterCase):
                    "condition_values.csv": ["condition", "tempF", "rh", "pressure_inhg", "ac_hour"],
                    "physics.csv": ["class", "A", "B", "C", "mass", "fixedMassFactor"],
                    "running.csv": ["class", "condition", "opMode", "energy_kJh", "co2_gh", "nox_gh", "co_gh",
-                                   "thc_gh", "pm25_gh", "fuel_gh", "fuel_mlh"]}
+                                   "thc_gh", "pm25_gh", "fuel_gh", "fuel_mlh"],
+                   "starts.csv": ["class", "condition", "opMode", "energy_kJ", "co2_g", "nox_g", "co_g", "thc_g",
+                                  "pm25_g", "fuel_g", "fuel_ml"],
+                   "soak.csv": ["sourceType", "hour", "opMode", "fraction"]}
         for name, header in headers.items():
             self.assertEqual(read_csv(self.file(name))[0], header, name)
         # fuel mass and volume are written per mode: there is no per-class energy content or density table
@@ -116,9 +125,103 @@ class TestImport(ImporterCase):
         self.assertEqual((meta["county"], meta["year"], meta["month"], meta["day_type"]),
                          ("9001", "2024", "5", "weekday"))
         self.assertEqual(meta["moves_version"], "MOVES6.0.0")
+        self.assertEqual(meta["start_tables"], "1")
         self.assertIn("first hour", meta["ac_hour_rule"])
         for key in ("db_name", "tool_version", "created"):
             self.assertTrue(meta[key], key)
+
+    def test_datadir_has_start_tables(self):
+        # a start needs a rate per soak mode and condition, and the default mix of soak modes to weight them: both
+        # must be complete, or the model would silently drop starts of some hour or condition
+        t = starts_world()
+        t["temperatureadjustment"][1].append([9102, 1, 0, 1950, 2060, -0.02, 0.0002])   # start energy follows T
+        write_dump(t, self.dump)
+        code, _, err = run_cli(*self.args())
+        self.assertEqual(code, 0, err)
+        starts = read_csv(self.file("starts.csv"))[1:]
+        self.assertEqual(len(starts), 8 * 2)   # 8 soak modes x 2 conditions (60 F, and 90 F at hour 16)
+        for cond in ("0", "1"):
+            self.assertEqual([int(r[2]) for r in starts if r[1] == cond], list(range(101, 109)))
+        self.assertTrue(all(r[0] == CLS and all(r[3:]) for r in starts))   # fuel_ml is set: gasoline has a density
+        # the hot condition's rates use its own weather: energy has a temperature term, so the two blocks differ
+        self.assertNotEqual([r[3:] for r in starts if r[1] == "0"], [r[3:] for r in starts if r[1] == "1"])
+        soak = read_csv(self.file("soak.csv"))[1:]
+        self.assertEqual({int(r[0]) for r in soak}, {21})   # only the source types of the imported classes
+        self.assertEqual({int(r[1]) for r in soak}, set(range(24)))
+        for hour in range(24):
+            rows = [r for r in soak if int(r[1]) == hour]
+            self.assertEqual([int(r[2]) for r in rows], list(range(101, 109)))
+            self.assertAlmostEqual(sum(float(r[3]) for r in rows), 1.0, places=9, msg=hour)
+
+    def test_start_rates_are_those_of_the_chain_at_the_condition_hour(self):
+        from emissions.moves import start
+        t = starts_world()
+        t["temperatureadjustment"][1].append([9102, 1, 0, 1950, 2060, -0.02, 0.0002])
+        write_dump(t, self.dump)
+        run_cli(*self.args())
+        db = movesdb.open_dump(self.dump)
+        sc = Scenario(9001, 2024, 5, 5, [Condition(0, 60, 50), Condition(1, 90, 40)],
+                      [1 if h == 16 else 0 for h in range(24)])
+        want = start.start_rates(db, sc, ClassKey.parse(CLS), sc.conditions[1], hour=16)
+        got = {int(r[2]): r for r in read_csv(self.file("starts.csv"))[1:] if r[1] == "1"}
+        for op in range(101, 109):
+            self.assertEqual([float(v) for v in got[op][3:]], [want[op][k] for k in want[op]], op)
+
+    def test_weekend_soak_uses_weekend_rows(self):
+        # the soak mix differs by day type in MOVES; a weekend directory must carry the weekend mix
+        mixes = {}
+        for day in ("weekday", "weekend"):
+            out = os.path.join(self.tmp.name, "out_" + day)
+            code, _, err = run_cli(*self.args(**{"--day-type": day, "--out": out}))
+            self.assertEqual(code, 0, err)
+            mixes[day] = {(r[1], r[2]): float(r[3]) for r in read_csv(os.path.join(out, "soak.csv"))[1:]}
+        self.assertAlmostEqual(mixes["weekday"][("16", "101")], 0.17)   # test_start's weekday: 101 grows by hour
+        self.assertAlmostEqual(mixes["weekend"][("16", "102")], 0.34)   # weekend: 102 grows by hour
+        self.assertEqual(mixes["weekday"][("16", "102")], 0.0)
+
+    def test_class_without_start_rates_is_named_in_the_error(self):
+        # engTech 2 has the running rows of the gasoline car but no start (process 2) rows, so only the start chain
+        # can fail: the import must name that class (after the start prefetch of every class in one scan), keep
+        # quiet about the class beside it that has both, and write nothing
+        broken = "21_20_1_2_2018"
+        with open(self.classes, "w") as f:
+            f.write("%s\n%s\n" % (CLS, broken))
+        t = starts_world()
+        b2 = running.source_bin_id(1, 2, 20, 38)
+        for table in ("emissionrate", "emissionratebyage"):
+            t[table][1].extend([b2] + r[1:] for r in list(t[table][1]) if r[0] == running.source_bin_id(1, 1, 20, 38)
+                               and r[1] % 100 == 1)
+        write_dump(t, self.dump)
+        code, _, err = run_cli(*self.args())
+        self.assertEqual(code, 1, err)
+        self.assertIn("no emissionrate row for polProcess 9102", err)   # the start chain's error, not running's
+        self.assertIn(broken, err)
+        self.assertEqual(err.count(broken), 1, err)   # the message names the class: no "class X: ... (X)"
+        self.assertNotIn(CLS, err)
+        self.assertFalse(os.path.exists(self.file("starts.csv")))
+
+    def test_model_year_after_the_calendar_year_is_refused_naming_the_class(self):
+        code, _, err = run_cli(*self.args(**{"--year": "2020"}))
+        self.assertEqual(code, 0, err)   # 2018 <= 2020
+        with open(self.classes, "w") as f:
+            f.write("21_20_1_1_2018\n")
+        t = starts_world()
+        t["year"][1].append([2016, 2024])
+        write_dump(t, self.dump)
+        code, _, err = run_cli(*self.args(**{"--year": "2016", "--out": self.out + "2"}))
+        self.assertEqual(code, 1)
+        self.assertIn(CLS, err)
+
+    def test_source_type_without_soak_rows_is_named_once(self):
+        # the soak failure is about a source type, so it must not read as a class ("class source type 21")
+        t = starts_world()
+        t["startsopmodedistribution"][1][:] = [r for r in t["startsopmodedistribution"][1] if r[2] != 21]
+        write_dump(t, self.dump)
+        code, _, err = run_cli(*self.args())
+        self.assertEqual(code, 1)
+        self.assertIn("source type 21", err)
+        self.assertNotIn("class source type", err)
+        self.assertEqual(err.count("source type 21"), 1, err)
 
     def test_weekend_day_type_is_recorded_in_the_metadata(self):
         # the day type is only a label for the rates, but a weekend directory must not claim to be a weekday one
@@ -162,7 +265,7 @@ class TestImport(ImporterCase):
         self.assertEqual(row, [CLS, "0.25", "0.02", "0.004", "1.5", "1.6"])   # 2018 is in 2010-2060
         with open(self.classes, "w") as f:
             f.write("21_20_1_1_2018\n")
-        t = importer_world()
+        t = starts_world()
         t["sourceusetypephysics"][1][1][2] = 2020   # no row covers 2018 any more
         write_dump(t, self.dump)
         code, _, err = run_cli(*self.args())
@@ -189,7 +292,9 @@ class TestImport(ImporterCase):
         # A flex-fuel class burns gasoline 70 % and E85 30 % of the time (fictional): its energy is the usage mix, but
         # the fuel mass must divide each part by the energy content of the fuel actually burned. Dividing the mix by
         # E85's content alone (the old behavior) overstates the mass by a third.
-        t = importer_world()
+        from test_start import add_start_bin
+        t = starts_world()
+        add_start_bin(t, 5, scale=0.5)
         b = running.source_bin_id(5, 1, 20, 38)
         for pp, v in ((9101, 20000.0), (301, 0.4), (101, 0.1), (201, 0.5), (11201, 0.01), (11801, 0.02)):
             if pp == 9101:
@@ -215,7 +320,7 @@ class TestImport(ImporterCase):
         self.assertAlmostEqual(float(mix["fuel_mlh"]), liters * 1000.0, places=6)
 
     def test_electricity_has_zero_fuel_and_a_missing_density_leaves_the_volume_empty(self):
-        t = importer_world()
+        t = starts_world()
         write_dump(t, self.dump)
         db = movesdb.open_dump(self.dump)
         sc = Scenario(9001, 2024, 5, 5, [Condition(0, 60, 50)], [0] * 24)
@@ -229,7 +334,7 @@ class TestImport(ImporterCase):
     def test_merged_hours_must_share_ac_terms(self):
         # hours with equal weather share one condition, and the condition's A/C terms are taken from its first hour:
         # that is only right if every merged hour has the same terms
-        t = importer_world()
+        t = starts_world()
         t["monthgrouphour"][1][2][2] = -5.0   # hourID 3 (hour 2) differs
         write_dump(t, self.dump)
         code, _, err = run_cli(*self.args())
@@ -323,7 +428,7 @@ class TestImport(ImporterCase):
         code, _, err = run_cli(*self.args(dump=notzip))
         self.assertEqual((code, "not a usable zip" in err, "Traceback" in err), (1, True, False), err)
         # a dump without the county table (an unrelated or cut-down dump): KeyError inside the reader
-        t = importer_world()
+        t = starts_world()
         del t["county"]
         nocounty = os.path.join(self.tmp.name, "movesdb20260730.sql")
         write_dump(t, nocounty)
@@ -346,7 +451,7 @@ class TestImport(ImporterCase):
 
     def test_moves5_and_moves6_mini_dumps_both_import(self):
         old = os.path.join(self.tmp.name, "movesdb20241112.sql")
-        write_dump(importer_world(), old)
+        write_dump(starts_world(), old)
         zipped = os.path.join(self.tmp.name, "zipped.zip")
         with zipfile.ZipFile(zipped, "w") as zf:
             zf.write(old, "movesdb20241112.sql")
