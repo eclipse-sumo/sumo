@@ -29,7 +29,7 @@
 
 #include "MSCFModel.h"
 #include "MSCFModel_ACC.h"
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/xml/SUMOSAXAttributes.h>
 
 // ===========================================================================

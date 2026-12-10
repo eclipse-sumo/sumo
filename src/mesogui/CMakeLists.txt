@@ -12,6 +12,8 @@ SET(mesogui_STAT_SRCS
 
 add_library(mesogui STATIC ${mesogui_STAT_SRCS})
 set_property(TARGET mesogui PROPERTY PROJECT_LABEL "z_mesogui")
+target_link_libraries(mesogui PUBLIC gui guisim mesosim microsim microsim_devices microsim_traffic_lights utils_emissions
+                      utils_foxtools utils_geom utils_gui utils_vehicle)
 
 
 ########### install files ###############
