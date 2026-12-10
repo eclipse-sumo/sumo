@@ -100,6 +100,7 @@ def stop():
     '''
     Stop the PlatoonManager
     '''
+    global _mgr
     if _mgr is not None:
         _mgr.stop()
         traci.removeStepListener(_mgr_listenerID)
