@@ -62,6 +62,8 @@ def get_options(args=None, only_known=False):
                     help="Write debugging information for the given train ID")  # noqa
     op.add_argument("-w", "--waypoints", action="store_true",
                     default=False, help="write waypoints in addition to stops")
+    op.add_argument("--include-on-request", action="store_true", dest="includeOnRequest",
+                    default=False, help="also import trains that only run on request")
     op.add_argument("-v", "--verbose", action="store_true",
                     default=False, help="tell me what you are doing")
 
@@ -171,9 +173,15 @@ def readTrainParts(options, periods):
     return trainParts
 
 
+def isOnRequest(train, trainParts):
+    return any(trainParts[tpRef.ref].onRequest in ("true", "1") and trainParts[tpRef.ref].dateOK
+               for tps in train.trainPartSequence for tpRef in tps.trainPartRef)
+
+
 def readTrains(options, trainParts):
     trains = dict()  # id -> train
-    nTrains = 0 
+    nTrains = 0
+    nOnRequest = 0
     trainTypes = defaultdict(lambda : 0)
     for infile in options.infile:
         for train in parse(infile, 'train', ignoreXmlns=True):
@@ -189,12 +197,17 @@ def readTrains(options, trainParts):
                         #train.params['activePart'] = tpRef.ref
                         break
             if foundParts:
-                trains[train.id] = train
+                if not options.includeOnRequest and isOnRequest(train, trainParts):
+                    nOnRequest += 1
+                else:
+                    trains[train.id] = train
 
     if options.verbose:
         typesStr = ','.join(['%s:%s' % kv for kv in trainTypes.items()])
         nKeptOp = len([t for t in trains.values() if t.type == "operational"])
         print("Read %s trains (%s) and found %s operational trains that run on %s" % (nTrains, typesStr, nKeptOp, options.date))
+        if nOnRequest:
+            print("Excluded %s on-request trains (use --include-on-request to import them)" % nOnRequest)
     return trains
 
 
