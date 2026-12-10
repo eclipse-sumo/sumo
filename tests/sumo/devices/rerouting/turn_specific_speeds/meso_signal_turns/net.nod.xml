@@ -1,9 +1,0 @@
-<nodes>
-    <node id="A" x="-200" y="0" type="priority"/>
-    <node id="W" x="0" y="0" type="priority"/>
-    <node id="J" x="500" y="0" type="traffic_light"/>
-    <node id="E" x="1000" y="0" type="priority"/>
-    <node id="N" x="500" y="500" type="priority"/>
-    <node id="D" x="1000" y="500" type="priority"/>
-    <node id="X" x="1200" y="500" type="priority"/>
-</nodes>
