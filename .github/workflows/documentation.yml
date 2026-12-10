@@ -2,8 +2,11 @@ name: documentation
 
 on:
   push:            # run on push events in the docs subfolder
-   paths:
-     - 'docs/**'
+    paths:
+      - 'docs/**'
+  pull_request:    # run on pull requests in the docs subfolder
+    paths:
+      - 'docs/**'
   workflow_dispatch:
   schedule:
   - cron: '30 1 * * *' # daily at 01:30 UTC

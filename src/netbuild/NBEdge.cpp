@@ -468,7 +468,7 @@ NBEdge::init(int noLanes, bool tryIgnoreNodePositions, const std::string& origID
     if (myFrom == nullptr || myTo == nullptr) {
         throw ProcessError(TLF("At least one of edge's '%' nodes is not known.", myID));
     }
-    if (!SUMOXMLDefinitions::isValidNetID(myID)) {
+    if (!StringUtils::isValidNetID(myID)) {
         throw ProcessError(TLF("Invalid edge id '%'.", myID));
     }
     // revisit geometry
@@ -4086,6 +4086,7 @@ NBEdge::expandableBy(NBEdge* possContinuation, std::string& reason) const {
                 // only permit merging a short unnamed road with a longer named road
                 || (myStreetName != "" && myLength <= possContinuation->getLength())
                 || (myStreetName == "" && myLength >= possContinuation->getLength()))) {
+        reason = "names";
         return false;
     }
 

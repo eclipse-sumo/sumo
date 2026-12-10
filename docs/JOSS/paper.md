@@ -12,54 +12,43 @@ tags:
 authors:
   - name: Robert Alms
     orcid: 0000-0001-9950-3596
-    equal-contrib: true
     affiliation: 1
   - name: Pablo Alvarez Lopez
     orcid: 0000-0002-0651-6767
-    equal-contrib: true
     affiliation: 1
   - name: Angelo Banse
     orcid: 0000-0001-7615-627X
-    equal-contrib: true
     affiliation: 1
   - name: Mirko Barthauer
     orcid: 0000-0003-3177-3260
-    equal-contrib: true
     affiliation: 1
   - name: Michael Behrisch
     orcid: 0000-0002-0032-7930
-    equal-contrib: true
     affiliation: 1
   - name: Benjamin Couéraud
     orcid: 0009-0001-3739-730X
-    equal-contrib: true
     affiliation: 1
   - name: Jakob Erdmann
     orcid: 0000-0002-4195-4535
-    equal-contrib: true
     affiliation: 1
   - name: Yun-Pang Flötteröd
     orcid: 0000-0003-3620-2715
-    equal-contrib: true
     affiliation: 1
   - name: Robert Hilbrich
     orcid: 0000-0003-3793-3982
-    equal-contrib: true
     affiliation: 1
   - name: Ronald Nippold
     orcid: 0000-0003-4837-8021
-    equal-contrib: true
     affiliation: 1
   - name: Peter Wagner
     orcid: 0000-0001-9097-8026
-    equal-contrib: true
     affiliation: 1
 
 affiliations:
  - name: German Aerospace Center (DLR), Institute of Transportation Systems, Berlin, Germany
    index: 1
 
-date: 19 May 2025
+date: 24 June 2025
 bibliography: paper.bib
 ---
 
@@ -89,11 +78,13 @@ The software is also integrated into teaching at the TH Wildau, TU Munich, and T
 
 # Research impact statement
 
-Since its inception in 2001, `SUMO` has established itself as one of the world's leading open-source traffic simulation platforms. It has been downloaded nearly half a million times by users from 203 countries[^3] and is maintained by DLR's core development team and an active community with more than 78000 commits from over 230 contributors on GitHub, accompanied by approximately 627,000 words of online documentation. Continuous development is reflected in a regular release cycle, with up to four new versions published each year, all of which are recorded on Zenodo since 2023 ([SUMO releases](https://zenodo.org/records/20312733)). The scientific impact is demonstrated by over 13,000 citations across its five most cited publications on Google Scholar. The ecosystem is further supported by the `SUMO` conference (since 2013), which attracts around 50–100 participants annually and includes tutorials, Q&A sessions, scientific talks, posters, and workshops. Since 2018, `SUMO` has also been a project within the Eclipse Foundation.
+Since its inception in 2001, `SUMO` has established itself as one of the world's leading open-source traffic simulation platforms. It has been downloaded nearly half a million times on SourceForge alone, by users from 203 countries[^3] and is maintained by DLR's core development team and an active community of over 160 contributors[^4], with more than 78,000 commits in the project git history, accompanied by approximately 627,000 words of online documentation. Continuous development is reflected in a regular release cycle, with up to four new versions published each year, all of which are recorded on Zenodo since 2023 ([SUMO on Zenodo](https://doi.org/10.5281/zenodo.8345518)). The scientific impact is demonstrated by over 14,000 citations on Google Scholar (accessed 4 December 2026) across its five most cited publications [@SUMO2018; @KrajzewiczEtAl2012; @BehrischEtAl2011; @KrajzewiczEtAl2002; @Krajzewicz2010]. Beyond direct use, it also underpins the Veins and Eclipse MOSAIC simulation frameworks and co-simulation with the CARLA driving simulator [@Carla]. The ecosystem is further supported by the `SUMO` conference (since 2013), which attracts around 50–100 participants annually and includes tutorials, Q&A sessions, scientific talks, posters, and workshops. Since 2018, `SUMO` has also been a project within the Eclipse Foundation.
 
 Overall, these metrics highlight SUMO's significant impact on transportation research and its role as a widely recognized platform for studying multimodal traffic operations, intelligent railway and transportation systems, as well as emerging mobility concepts.
 
 [^3]: See: [sourceforge.net/projects/sumo](https://sourceforge.net/projects/sumo/files/sumo/stats/map?dates=2002-01-13%20to%202026-06-11)
+
+[^4]: See: [AUTHORS](https://github.com/eclipse-sumo/sumo/blob/main/AUTHORS)
 
 # Similar and/or related packages
 
@@ -107,12 +98,14 @@ The following example has been picked as a use case where the simulation induces
 
 # AI usage disclosure
 
-In general, the `SUMO` code base has been and continues to be maintained by the development team over the past 25 years without the use of generative AI. That said, in recent years some AI tools have proven useful for solving individual issues and have partly replaced traditional searches on platforms such as Stack Overflow. In particular, the translation of the software into currently 17 languages by the community is probably supported by AI-based translation tools[^4]. Therefore, some degree of AI-assisted contribution to `SUMO` as an open-source project cannot be generally excluded.
+Over more than 25 years of development, the vast majority of the SUMO code base was written without the assistance of generative AI. More recently, AI tools have begun to assist in fixing bugs, closing issues, improving documentation and translation[^5], and developing new features; such contributions, however, remain a small fraction of the overall code base. In 2026, we started requiring the declaration of AI co-authorship and have already accepted PRs co-authored by tools such as Google Antigravity, OpenAI Codex, GitHub's Copilot SWE agent. All AI-assisted contributions, whether from the development team or the community, undergo the same human review and automated testing as any other contribution before being merged. The project's [AGENTS.md](https://github.com/eclipse-sumo/sumo/blob/main/AGENTS.md) file provides guidance for AI-generated contributions. Qwen 3.8 (27B) assisted in revising this manuscript; all statements and stylistic choices are our own, and we take full responsibility for the final content.
 
-[^4]: See: [SUMO Translating](https://sumo.dlr.de/docs/Developer/Translating.html)
+[^5]: See: [SUMO Translating](https://sumo.dlr.de/docs/Developer/Translating.html)
 
 # Acknowledgements
 
-We acknowledge financial support by the German Aerospace Center, and by multiple projects (and the related funds) that have helped a lot during the 20+ years of SUMO's development. Furthermore we thank the Eclipse Foundation for hosting the project.
+We acknowledge financial support by the German Aerospace Center and by multiple projects and related funding that have supported SUMO's development over the years. Furthermore, we thank the Eclipse Foundation for hosting the project.
+
+The author list reflects the SUMO core development team at the time of submission. We thank the project founder, Daniel Krajzewicz, as well as all past contributors, who are listed in the project's [AUTHORS](https://github.com/eclipse-sumo/sumo/blob/main/AUTHORS) file and version-control history.
 
 # References

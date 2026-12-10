@@ -1,0 +1,22 @@
+Loading net ... done.
+Skipped until: 0.00
+Edge 'B0toB1' not connected to edge 'B1toC1' for vehicle 'k1'.
+Building Contraction Hierarchy for vClass='passenger' and time=0.00 (71 edges)
+ ...
+Created 52 shortcuts.
+Recomputed priority 100 times.
+done (0ms).
+ done.
+    Backtracking to avoid detour of 97.60m for gap of 0.00m)
+Edge 'B1toB2' not connected to edge 'B2toB1' for vehicle 'k2'.
+    Backtracking to avoid detour of 150.40m for gap of 0.00m)
+Edge 'B0toB1' not connected to edge 'B1toC1' for vehicle 'clamp_left'.
+    Backtracking to avoid detour of 97.60m for gap of 0.00m)
+Edge 'B0toB1' not connected to edge 'B1toC1' for vehicle 'with_stop'.
+    Backtracking to avoid detour of 97.60m for gap of 0.00m)
+Edge 'B0toB1' not connected to edge 'B1toC1' for vehicle 'absent_stop'.
+    Backtracking to avoid detour of 97.60m for gap of 0.00m)
+    Backtracking to avoid detour of 97.60m for gap of 0.00m)
+CHRouter answered 13 queries and explored 7.77 edges on average.
+CHRouter spent 0.00s answering queries (0.00ms on average).
+Success.

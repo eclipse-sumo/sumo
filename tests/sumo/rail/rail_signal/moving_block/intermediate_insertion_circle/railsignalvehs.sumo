@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-02-11T13:08:06.987065+01:00 by Eclipse SUMO sumo v1_26_0+0156-91fd976f777
+<!-- generated on 2026-12-04T07:34:08.777202+01:00 by Eclipse SUMO sumo v1_29_0+0007-a2d0287f519
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -29,6 +29,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <collision.action value="warn"/>
         <time-to-teleport.railsignal-deadlock value="200"/>
         <railsignal-moving-block value="true"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
     </processing>
 
@@ -45,13 +47,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <departJunction id="J0">
         <driveWay id="J0.d0">
             <entry id="v0" time="0.00" reason="departed"/>
-            <exit id="v0" time="68.00" reason="arrived"/>
+            <exit id="v0" time="69.00" reason="arrived"/>
         </driveWay>
     </departJunction>
     <departJunction id="J4">
         <driveWay id="J4.d0">
             <entry id="v1" time="1.00" reason="departed"/>
-            <exit id="v1" time="69.00" reason="arrived"/>
+            <exit id="v1" time="70.00" reason="arrived"/>
         </driveWay>
     </departJunction>
 </railsignal-vehicle-output>
