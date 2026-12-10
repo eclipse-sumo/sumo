@@ -1,0 +1,3 @@
+--net-file net2.net.xml --route-files input_routes.rou.xml
+--personinfo-output personinfos.xml --tripinfo-output.write-unfinished
+--no-step-log --no-duration-log --end 400

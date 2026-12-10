@@ -38,7 +38,7 @@
     <vType id="DEFAULT_VEHTYPE" length="3.00" minGap="2.00" maxSpeed="10.00" impatience="0.50" accel="0.8" decel="4.5" sigma="0"/>
     <transportables type="person" state="1 1 0 0 0 0 0 0 0">
         <person id="persontrip_car" type="DEFAULT_PEDTYPE" depart="2.00" departPos="10.00" speedFactor="0.9383" state="8 2 130000">
-            <ride from="3/1to2/1" to="1/1to0/1" arrivalPos="400.00" lines="v0" routeLength="1100.00" vehicle="v0" started="10.00" ended="130.00"/>
+            <ride from="3/1to2/1" to="1/1to0/1" arrivalPos="400.00" lines="v0" routeLength="1100.00" modes="car" vehicle="v0" started="10.00" ended="130.00"/>
             <stop lane="1/1to0/1_0" endPos="400.00" duration="100.00" started="130.00" ended="-1"/>
         </person>
     </transportables>

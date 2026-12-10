@@ -118,6 +118,8 @@
             <xsd:attribute name="waitingTime" type="timeTypeWithErrorValue"/>
             <xsd:attribute name="timeLoss" type="timeTypeWithErrorValue"/>
             <xsd:attribute name="traveltime" type="timeTypeWithErrorValue"/>
+            <xsd:attribute name="routeLength" type="nonNegativeFloatTypeWithErrorValue"/>
+            <xsd:attribute name="modes" type="xsd:string"/>
         </xsd:complexType>
     </xsd:element>
 
