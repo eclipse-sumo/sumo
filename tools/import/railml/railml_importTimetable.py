@@ -29,7 +29,7 @@ from datetime import datetime
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
-from sumolib.xml import parse
+from sumolib.xml import parse, quoteattr
 
 
 DATE_FORMAT = "%Y-%m-%d"
@@ -382,8 +382,10 @@ def writeTrains(options, trains, trainParts, stops, ocpInfos):
     with sumolib.openz(outfileName, 'w') as fout:
         sumolib.writeXMLHeader(fout, "$Id$", "routes", options=options)
         for depart, trainID, t, ocps in trainList:
-            fout.write('    <trip id="%s" depart="%s" departPos="stop" type="%s">\n' % (trainID, depart, options.vtype))
-            line = None
+            line = next((ocp.line for ocp in ocps if ocp.active and ocp.exists), None)
+            lineAttr = ' line=%s' % quoteattr(line) if line else ''
+            fout.write('    <trip id="%s" depart="%s" departPos="stop" type="%s"%s>\n' % (
+                trainID, depart, options.vtype, lineAttr))
             for i, ocp in enumerate(ocps):
                 actual = ''
                 if 'actual' in ocp.timesDict:
@@ -408,10 +410,10 @@ def writeTrains(options, trains, trainParts, stops, ocpInfos):
                 if ocp.isWaypoint:
                     speed = ' speed="999"'
                 lineAttr = ''
-                if ocp.line != line:
+                if ocp.active and ocp.exists and ocp.line != line:
                     line = ocp.line
                     if line:
-                        lineAttr = ' line="%s"' % line
+                        lineAttr = ' line=%s' % quoteattr(line)
 
                 commentStart = ''
                 commentEnd = ''
@@ -497,7 +499,7 @@ def main(options):
                    "-a", ','.join(options.stopFiles),
                    "-r", options.trips,
                    "-o", options.output,
-                   "-H", "--no-step-log"]
+                   "-H", "--no-step-log", "--ptline-routing"]
         if options.rpFactor:
             duaArgs += ["--weights.priority-factor", str(options.rpFactor)]
         subprocess.call(duaArgs)
