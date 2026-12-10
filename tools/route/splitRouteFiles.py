@@ -183,16 +183,17 @@ def splitFiles(routeFiles, typesFile, routesPrefix, step, verbose, modifyID, saf
     for routesIn in routeFiles:
         if verbose:
             print("Reading routes from", routesIn)
-        if routesIn.endswith(".gz"):
+        routeFile = sumolib.openz(routesIn, 'rb')
+        if isinstance(routeFile, gzip.GzipFile):
             # Spool decompressed bytes once so second-pass seek() avoids O(N^2) gzip rewinds.
             f = tempfile.SpooledTemporaryFile(max_size=64 * 1024 * 1024, mode='w+b')
-            with gzip.open(routesIn, 'rb') as gzIn:
-                for rawLine in gzIn:
+            with routeFile:
+                for rawLine in routeFile:
                     pos = f.tell()
                     f.write(rawLine)
                     _scanRouteLine(rawLine, pos, len(files), pattern, sortedDeparts, vtypes)
         else:
-            f = open(routesIn, 'rb')
+            f = routeFile
             while True:
                 pos = f.tell()
                 rawLine = f.readline()
