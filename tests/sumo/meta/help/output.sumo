@@ -1081,8 +1081,7 @@ Mesoscopic Options:
   --meso-interpolate-pos               Enable mesoscopic position interpolation
 
 Random Number Options:
-  --random                             Initialises the random number generator
-                                        with the current system time
+  --random                             Choose a random seed at startup
   --seed INT                           Initialises the random number generator
                                         with the given value
   --thread-rngs INT                    Number of pre-allocated random number
