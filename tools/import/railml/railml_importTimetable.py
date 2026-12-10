@@ -25,6 +25,7 @@ import subprocess
 from collections import defaultdict
 import glob
 from datetime import datetime
+import re
 
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
@@ -56,6 +57,9 @@ def get_options(args=None, only_known=False):
                     default=False, help="write complete routes instead of trips")
     op.add_argument("--use-trackinfo", action="store_true", dest="useTrackInfo",
                     default=False, help="write waypoints in addition to stops")
+    op.add_argument("--additional-reserve", action="store_true", dest="additionalReserve",
+                    default=False, help="add the additionalReserve of stops to the stop duration "
+                    "(the operationalReserve is always added)")
     op.add_argument("--priority-factor", type=float, dest="rpFactor",
                     help="Take into account edge routingType values scaled by FLOAT (routingTypes must correspond to integers in [0,4])")  # noqa
     op.add_argument("--debug-train", dest="debugTrainID",
@@ -286,6 +290,28 @@ def getKmDir(kms, i):
     return None
 
 
+def parseDuration(value):
+    """convert an ISO 8601 duration (e.g. PT1M30S) to seconds"""
+    if not value:
+        return 0.
+    m = re.match(r"^P(?:(\d+)Y)?(?:(\d+)M)?(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?)?$", value)
+    if not m:
+        print("Warning: Ignoring invalid duration '%s'." % value, file=sys.stderr)
+        return 0.
+    y, mo, d, h, mi, sec = [float(g) if g else 0. for g in m.groups()]
+    return ((((y * 12 + mo) * 30 + d) * 24 + h) * 60 + mi) * 60 + sec
+
+
+def getStopTimes(ocp):
+    """returns (minimalTime, operationalReserve, additionalReserve) in seconds
+       from ocpTT/stopDescription/stopTimes"""
+    for sd in ocp.stopDescription or []:
+        for st in sd.stopTimes or []:
+            return (parseDuration(st.minimalTime), parseDuration(st.operationalReserve),
+                    parseDuration(st.additionalReserve))
+    return 0., 0., 0.
+
+
 def getOCPSection(ocp):
     if ocp.sectionTT and ocp.sectionTT[0].trackRef:
         return ocp.sectionTT[0].trackRef[0].ref
@@ -424,7 +450,21 @@ def writeTrains(options, trains, trainParts, stops, ocpInfos, categories):
                 until = ocp.timesDict['scheduled'].departure
                 if until:
                     until = ' until="%s"' % until
-                elif not ocp.isWaypoint:
+                else:
+                    until = ''
+
+                minimalTime, operationalReserve, additionalReserve = getStopTimes(ocp)
+                duration = minimalTime + operationalReserve
+                if options.additionalReserve:
+                    duration += additionalReserve
+                stopParams = []
+                if operationalReserve > 0:
+                    stopParams.append(("operationalReserve", "%s" % operationalReserve))
+                if additionalReserve > 0:
+                    stopParams.append(("additionalReserve", "%s" % additionalReserve))
+                if duration > 0 and not ocp.isWaypoint:
+                    until += ' duration="%s"' % duration
+                elif not until and not ocp.isWaypoint:
                     until = ' duration="30"'
 
                 speed = ''
@@ -470,7 +510,6 @@ def writeTrains(options, trains, trainParts, stops, ocpInfos, categories):
                 if ocp.stopDescription and ocp.stopDescription[0].stopOnRequest == "true":
                     onDemand += ' onDemand="true"'
                                 
-                stopParams = []
                 if 'published' in ocp.timesDict:
                     published = ocp.timesDict['published']
                     if published.arrival:
