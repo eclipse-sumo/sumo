@@ -22,4 +22,7 @@ block_id
 # handling of coupled trains
 coupling
 
+# import vehicle categories from merged csv
+vehicle_categories
+
 option_templates

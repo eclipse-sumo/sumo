@@ -31,7 +31,7 @@
 #include <utils/options/OptionsCont.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/Command.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/ToString.h>
 #include <utils/common/StringUtils.h>
@@ -100,8 +100,7 @@ MSTriggeredRerouter::MSTriggeredRerouter(const std::string& id,
     myRadius(radius),
     myTimeThreshold(timeThreshold),
     myHaveParkProbs(false),
-    myHaveClosingUntil(false)
-{
+    myHaveClosingUntil(false) {
     myInstances[id] = this;
     // build actors
     for (const MSEdge* const e : edges) {
@@ -721,7 +720,7 @@ MSTriggeredRerouter::triggerRouting(SUMOTrafficObject& tObject, MSMoveReminder::
                 tObject.setRoutingMode(tObject.getRoutingMode() & ~libsumo::ROUTING_MODE_IGNORE_TRANSIENT_PERMISSIONS);
             } else if (hasReroutingDevice && dynamic_cast<MSDevice_Routing*>(tObject.getDevice(typeid(MSDevice_Routing)))->getPeriod() > 0) {
                 WRITE_WARNINGF(TL("Periodic rerouting and rerouting mode 8 for vehicle '%' are incompatible with closingReroute attribute 'until' in rerouter (vehicle may return to an invalid route."),
-                        tObject.getID(), getID());
+                               tObject.getID(), getID());
             }
         }
         if (tObject.isVehicle()) {
@@ -904,16 +903,16 @@ MSTriggeredRerouter::getUserProbability() const {
 double
 MSTriggeredRerouter::getStoppingPlaceOccupancy(MSStoppingPlace* sp, const SUMOVehicle* veh) {
     return (sp->getElement() == SUMO_TAG_PARKING_AREA
-                    ? (double)dynamic_cast<MSParkingArea*>(sp)->getOccupancyIncludingRemoteReservations(veh)
-                    : (double)sp->getStoppedVehicles().size());
+            ? (double)dynamic_cast<MSParkingArea*>(sp)->getOccupancyIncludingRemoteReservations(veh)
+            : (double)sp->getStoppedVehicles().size());
 }
 
 
 double
 MSTriggeredRerouter::getLastStepStoppingPlaceOccupancy(MSStoppingPlace* sp, const SUMOVehicle* veh) {
     return (sp->getElement() == SUMO_TAG_PARKING_AREA
-                    ? (double)dynamic_cast<MSParkingArea*>(sp)->getLastStepOccupancyIncludingRemoteReservations(veh)
-                    : (double)sp->getStoppedVehicles().size());
+            ? (double)dynamic_cast<MSParkingArea*>(sp)->getLastStepOccupancyIncludingRemoteReservations(veh)
+            : (double)sp->getStoppedVehicles().size());
 }
 
 
