@@ -107,7 +107,6 @@ if __name__ == "__main__":
         break
     stop_file = infra_opts.stp
     if infra_opts.discard_unused_stops:
-        stop_file = infra_opts.basename + ".used.stop.xml"
         write_used_stops(infra_opts.stp, vehroutes2, stop_file)
     config = infra_opts.basename + ".sumocfg"
     subprocess.call([SUMO, "-C", config, "-n", prioNet,
