@@ -27,7 +27,7 @@
 #include "MSEdge.h"
 #include "MSVehicle.h"
 #include <vector>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 
 
 // ===========================================================================

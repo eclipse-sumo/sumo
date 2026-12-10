@@ -27,7 +27,7 @@
 #include <map>
 #include <utils/common/StringUtils.h>
 #include <utils/common/Translation.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 
 
 // ===========================================================================

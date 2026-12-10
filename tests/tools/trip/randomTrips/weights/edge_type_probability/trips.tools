@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02 12:16:05.447377 by Eclipse SUMO randomTrips.py v0.0.0
+<configuration>
+    <net-file value="net3.net.xml"/>
+    <edge-type-file value="input_edge_types.txt"/>
+    <edge-type-probability-file value="data.txt"/>
+    <weights-output-prefix value="weights"/>
+    <length value="True"/>
+    <validate value="False"/>
+    <end value="4.0"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <trip id="0" depart="0.00" from="33" to="117"/>
+    <trip id="1" depart="1.00" from="153" to="138"/>
+    <trip id="2" depart="2.00" from="42" to="41"/>
+    <trip id="3" depart="3.00" from="54" to="123"/>
+</routes>

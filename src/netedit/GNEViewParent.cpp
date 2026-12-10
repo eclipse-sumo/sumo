@@ -53,7 +53,7 @@
 #include <netedit/frames/network/GNEDecalFrame.h>
 #include <netedit/frames/network/GNETAZFrame.h>
 #include <netedit/frames/network/GNETLSEditorFrame.h>
-#include <utils/foxtools/MFXMenuButtonTooltip.h>
+#include <utils/gui/foxwidgets/MFXMenuButtonTooltip.h>
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/xml/NamespaceIDs.h>
 

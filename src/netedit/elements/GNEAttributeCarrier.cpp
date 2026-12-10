@@ -31,7 +31,7 @@
 #include <utils/geom/GeomConvHelper.h>
 #include <utils/gui/div/GUIGlobalSelection.h>
 #include <utils/gui/images/VClassIcons.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/shapes/PointOfInterest.h>
 
@@ -197,7 +197,7 @@ GNEAttributeCarrier::isMarkedForDrawingFront() const {
 void
 GNEAttributeCarrier::drawInLayer(double typeOrLayer, const double extraOffset) const {
     if (myDrawInFront) {
-        glTranslated(0, 0, GLO_FRONTELEMENT + extraOffset);
+        glTranslated(0, 0, (double)GLO_FRONTELEMENT + extraOffset);
     } else {
         glTranslated(0, 0, typeOrLayer + extraOffset);
     }

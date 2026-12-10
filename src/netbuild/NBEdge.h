@@ -34,7 +34,7 @@
 #include <utils/geom/Bresenham.h>
 #include <utils/geom/PositionVector.h>
 #include <utils/common/SUMOVehicleClass.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include "NBCont.h"
 #include "NBHelpers.h"
 #include "NBSign.h"

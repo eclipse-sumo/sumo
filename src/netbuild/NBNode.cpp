@@ -39,7 +39,7 @@
 #include <utils/common/StdDefs.h>
 #include <utils/common/ToString.h>
 #include <utils/sysframe/GeoConvHelper.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <iomanip>
 #include "NBNode.h"
 #include "NBAlgorithms.h"
@@ -1872,6 +1872,7 @@ NBNode::replaceOutgoing(NBEdge* which, NBEdge* by, int laneOff) {
     }
     // replace within the connetion prohibition dependencies
     replaceInConnectionProhibitions(which, by, 0, laneOff);
+    replaceInCrossings(which, by);
 }
 
 
@@ -1904,6 +1905,7 @@ NBNode::replaceIncoming(NBEdge* which, NBEdge* by, int laneOff) {
     }
     // replace within the connetion prohibition dependencies
     replaceInConnectionProhibitions(which, by, laneOff, 0);
+    replaceInCrossings(which, by);
 }
 
 
@@ -1924,6 +1926,20 @@ NBNode::replaceIncoming(const EdgeVector& which, NBEdge* by) {
     }
 }
 
+
+
+void
+NBNode::replaceInCrossings(NBEdge* which, NBEdge* by) {
+    for (auto& c : myCrossings) {
+        EdgeVector& edges = c->edges;
+        if (std::find(edges.begin(), edges.end(), by) != edges.end()) {
+            // several crossed edges were joined into one
+            edges.erase(std::remove(edges.begin(), edges.end(), which), edges.end());
+        } else {
+            std::replace(edges.begin(), edges.end(), which, by);
+        }
+    }
+}
 
 
 void

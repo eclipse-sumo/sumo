@@ -1,0 +1,5 @@
+--net-file net.net.xml --route-files input_routes.rou.xml --end 360 --seed 1
+--weights.separate-turns 1
+--device.rerouting.probability 1 --device.rerouting.adaptation-interval 120 --device.rerouting.adaptation-weight 0.5
+--device.rerouting.output weights.xml --vehroute-output vehroutes.xml --vehroute-output.last-route --vehroute-output.skip-ptlines
+--no-step-log --no-duration-log
