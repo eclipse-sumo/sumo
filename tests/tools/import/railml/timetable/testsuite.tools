@@ -7,3 +7,9 @@ published_times
 # stops on request are marked as onDemand
 stop_on_request
 line
+
+# stop duration is minimalTime plus the operationalReserve, both reserves are written as params
+stop_durations
+
+# the additionalReserve is only added to the duration on request
+stop_durations_additional
