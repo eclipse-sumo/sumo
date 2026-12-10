@@ -50,7 +50,7 @@
 #include <utils/common/MsgHandler.h>
 #include <utils/common/RGBColor.h>
 #include <utils/common/StringUtils.h>
-#include <utils/foxtools/MFXCheckableButton.h>
+#include <utils/gui/foxwidgets/MFXCheckableButton.h>
 #include <utils/foxtools/MFXImageHelper.h>
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/geom/PositionVector.h>
