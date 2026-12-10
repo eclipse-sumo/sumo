@@ -37,6 +37,7 @@
 #include <cmath>
 #include <iomanip>
 #include <memory>
+#include <chrono>
 #include <utils/common/SUMOTime.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/NamedObjectCont.h>
@@ -1082,6 +1083,12 @@ protected:
     ///        (ensures removal of shape dynamics when the objects are removed)
     /// @see utils/shapes/PolygonDynamics
     std::unique_ptr<MSDynamicShapeUpdater> myDynamicShapeUpdater;
+
+    /// @brief Events are timed only when statistic output is enabled.
+    bool myLogEventHandling = false;
+
+    /// @brief Wall time spent executing scheduled events and updating signals.
+    std::chrono::steady_clock::duration myEventHandlingDuration{};
 
 private:
     /// @brief Invalidated copy constructor.
