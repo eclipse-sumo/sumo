@@ -13,6 +13,7 @@
 
 # @file    railml_importInfrastructure.py
 # @author  Jakob Erdmann
+# @author  Michael Behrisch
 # @date    2022-01-25
 
 
