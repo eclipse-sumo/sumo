@@ -21,6 +21,9 @@ SUMO includes the following emission models:
   emission model (model is open source, but full data sets are only commercially available);
 - [PHEMlight5](../Models/Emissions/PHEMlight5.md), the V5 version of PHEMlight
   supporting deterioration emission model (model is open source, but full data sets are only commercially available);
+- [MOVES](../Models/Emissions/MOVES.md): the operating-mode rates of the US EPA's
+  [MOVES](https://www.epa.gov/moves) model, imported from a MOVES database (model is open source, the data
+  has to be imported by the user);
 - [Electric Vehicle
   Model](../Models/Electric.md#emission_output): an
   electricity-consumption model by [Kurczveil, T., López, P.A.,
@@ -51,7 +54,8 @@ can be found within the emission model descriptions
 [HBEFA v3.1-based](../Models/Emissions/HBEFA3-based.md),
 [HBEFA v4.2-based](../Models/Emissions/HBEFA4-based.md),
 [PHEMlight](../Models/Emissions/PHEMlight.md),
-[PHEMlight5](../Models/Emissions/PHEMlight5.md)). The current default
+[PHEMlight5](../Models/Emissions/PHEMlight5.md),
+[MOVES](../Models/Emissions/MOVES.md)). The current default
 model is `HBEFA3/PC_G_EU4` (a gasoline powered Euro norm 4 passenger car
 modeled using the HBEFA3 based model).
 
@@ -68,6 +72,7 @@ modeled using the HBEFA3 based model).
 | HBEFA v4.2-based<br>`emissionClass="HBEFA4/..."` | x | x | x | x | x | x | x |
 | PHEMlight<br>`emissionClass="PHEMlight/..."` | x | x | x | x | x | x | (x) |
 | PHEMlight5<br>`emissionClass="PHEMlight5/..."` | x | x | x | x | x | x | (x) |
+| MOVES<br>`emissionClass="MOVES/..."` | x | x | x | x | x | x | x |
 | Electric Vehicle Model<br>`emissionClass="Energy"` | - | - | - | - | - | - | x |
 | MMP's Electric Vehicle Emission Model<br>`emissionClass="MMPEVEM"` | - | - | - | - | - | - | x |
 | No Emissions<br>`emissionClass="Zero"` | - | - | - | - | - | - | - |

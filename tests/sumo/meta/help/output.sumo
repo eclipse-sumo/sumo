@@ -655,6 +655,20 @@ Emissions Options:
                                         reference year in PHEMlight5
   --phemlight-temperature FLOAT        Set ambient temperature to correct NOx
                                         emissions in PHEMlight5
+  --moves-path FILE                    Determines where to load MOVES data
+                                        directories (from the MOVES import tool)
+                                        from
+  --moves-time-offset FLOAT            Seconds added to simulation time to get
+                                        the time of day for MOVES conditions
+  --moves-pm STR                       What MOVES classes report as PMx:
+                                        exhaust (running and start), brake, tire
+                                        or total (their sum)
+  --moves-pm-size FLOAT                The particle size of the MOVES PMx in
+                                        um: 2.5 or 10
+  --moves-hotelling-threshold FLOAT    Stops of MOVES long-haul trucks planned
+                                        for at least this many seconds are
+                                        hotelling (extended idle, APU, shore
+                                        power)
   --device.emissions.probability FLOAT  The probability for a vehicle to have a
                                         'emissions' device
   --device.emissions.explicit STR[]    Assign a 'emissions' device to named

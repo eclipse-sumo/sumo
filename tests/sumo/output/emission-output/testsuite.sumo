@@ -1,6 +1,9 @@
 # test electric vehicle model from MMP
 MMPEVEM
 
+# the MOVES model on a synthetic data directory
+MOVES
+
 # no traffic, just plain output
 no_vehicles
 

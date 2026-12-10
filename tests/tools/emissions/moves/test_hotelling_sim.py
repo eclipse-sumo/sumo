@@ -206,8 +206,8 @@ class TestHotellingSim(unittest.TestCase):
             while conn.simulation.getTime() < 5200 - TS / 2:
                 conn.simulationStep()
                 if round(conn.simulation.getTime()) == 100:
-                    conn.vehicle.setStop("a", "e", 100, 0, 1000)
-                    conn.vehicle.setStop("b", "e", 600, 0, 5000)
+                    conn.vehicle.setStop("a", "e", 100, 0, 1000.)
+                    conn.vehicle.setStop("b", "e", 600, 0, 5000.)
         finally:
             with contextlib.suppress(Exception):
                 conn.close()

@@ -357,6 +357,11 @@
             <xsd:element name="phemlight-path" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="phemlight-year" type="intOptionType" minOccurs="0"/>
             <xsd:element name="phemlight-temperature" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="moves-path" type="fileOptionType" minOccurs="0"/>
+            <xsd:element name="moves-time-offset" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="moves-pm" type="strOptionType" minOccurs="0"/>
+            <xsd:element name="moves-pm-size" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="moves-hotelling-threshold" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="device.emissions.probability" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="device.emissions.explicit" type="strArrayOptionType" minOccurs="0"/>
             <xsd:element name="device.emissions.deterministic" type="boolOptionType" minOccurs="0"/>

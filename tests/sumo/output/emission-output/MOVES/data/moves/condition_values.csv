@@ -1,0 +1,3 @@
+condition,tempF,rh,pressure_inhg,ac_hour
+0,60.0,50.0,,0
+1,90.0,40.0,,1

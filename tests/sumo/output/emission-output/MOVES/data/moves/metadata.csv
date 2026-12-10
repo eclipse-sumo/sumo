@@ -1,0 +1,14 @@
+key,value
+moves_version,MOVES6.0.0
+db_name,movesdb_synthetic
+db_sha256,0000000000000000000000000000000000000000000000000000000000000000
+county,99999
+year,2018
+month,7
+day_type,weekday
+tool_version,1
+created,2026-01-01T00:00:00Z
+ac_hour_rule,synthetic
+start_tables,1
+wear_tables,1
+hotelling_tables,1

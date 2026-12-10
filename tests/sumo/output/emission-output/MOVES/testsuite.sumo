@@ -1,0 +1,8 @@
+# a MOVES passenger car's running exhaust on a synthetic data directory
+running
+
+# a marked start and brake and tire wear (PMx total in PM10) of a MOVES passenger car
+start_wear
+
+# a long-haul combination truck hotelling at a long stop
+hotelling

@@ -1,0 +1,1 @@
+Warning: Stateless MOVES emissions (routing, emissionsMap, mesoscopic) use the hour-0 condition, but the hours of the day map to different conditions.

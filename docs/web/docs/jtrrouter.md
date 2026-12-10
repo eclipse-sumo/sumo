@@ -65,6 +65,11 @@ Files](Basics/Using_the_Command_Line_Applications.md#configuration_files).
 | **--phemlight-path** {{DT_FILE}} | Determines where to load PHEMlight definitions from; *default:* **./PHEMlight/** |
 | **--phemlight-year** {{DT_INT}} | Enable fleet age modeling with the given reference year in PHEMlight5; *default:* **0** |
 | **--phemlight-temperature** {{DT_FLOAT}} | Set ambient temperature to correct NOx emissions in PHEMlight5; *default:* **1.79769e+308** |
+| **--moves-path** {{DT_FILE}} | Determines where to load MOVES data directories (from the MOVES import tool) from |
+| **--moves-time-offset** {{DT_FLOAT}} | Seconds added to simulation time to get the time of day for MOVES conditions; *default:* **0** |
+| **--moves-pm** {{DT_STR}} | What MOVES classes report as PMx: exhaust (running and start), brake, tire or total (their sum); *default:* **exhaust** |
+| **--moves-pm-size** {{DT_FLOAT}} | The particle size of the MOVES PMx in um: 2.5 or 10; *default:* **2.5** |
+| **--moves-hotelling-threshold** {{DT_FLOAT}} | Stops of MOVES long-haul trucks planned for at least this many seconds are hotelling (extended idle, APU, shore power); *default:* **3600** |
 | **--junction-taz** {{DT_BOOL}} | Initialize a TAZ for every junction to use attributes toJunction and fromJunction; *default:* **false** |
 | **-t** {{DT_FILE}}<br> **--turn-ratio-files** {{DT_FILE}} | Read turning ratios from FILE(s) |
 
