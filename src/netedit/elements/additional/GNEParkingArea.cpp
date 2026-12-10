@@ -19,6 +19,8 @@
 // A lane area vehicles can park at (GNE version)
 /****************************************************************************/
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/GNENet.h>
 #include <netedit/GNETagProperties.h>
@@ -91,7 +93,7 @@ GNEParkingArea::writeAdditional(OutputDevice& device) const {
         }
     }
     // write parameters (Always after children to avoid problems with additionals.xsd)
-    writeParams(device);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 

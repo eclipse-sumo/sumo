@@ -35,7 +35,7 @@
 #include <microsim/MSVehicleType.h>
 #include <microsim/cfmodels/MSCFModel.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include "MSQueueExport.h"
 #include <microsim/MSNet.h>
 #include <microsim/MSVehicle.h>

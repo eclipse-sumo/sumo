@@ -1,0 +1,4 @@
+highway.tertiary 2
+highway.residential 1
+highway.service 0
+highway.primary 17
