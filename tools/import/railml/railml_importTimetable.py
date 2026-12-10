@@ -405,8 +405,11 @@ def writeTrains(options, trains, trainParts, stops, ocpInfos):
                     until = ' duration="30"'
 
                 speed = ''
+                onDemand = ''
                 if ocp.isWaypoint:
                     speed = ' speed="999"'
+                elif ocp.stopDescription and sumolib.miscutils.parseBool(ocp.stopDescription[0].stopOnRequest):
+                    onDemand = ' onDemand="true"'
                 lineAttr = ''
                 if ocp.line != line:
                     line = ocp.line
@@ -446,8 +449,9 @@ def writeTrains(options, trains, trainParts, stops, ocpInfos):
 
                 extra = '  <!-- %s -->' % ocpInfos[ocp.ocpRef].attr_name
 
-                fout.write(' ' * 8 + '<%sstop trainStop="%s" %s%s%s%s%s%s/%s>%s\n' % (
-                    commentStart, ocp.stopID, arrival, until, actual, speed, lineAttr, jumpAttr, commentEnd, extra))
+                fout.write(' ' * 8 + '<%sstop trainStop="%s" %s%s%s%s%s%s%s/%s>%s\n' % (
+                    commentStart, ocp.stopID, arrival, until, actual, speed, onDemand, lineAttr, jumpAttr,
+                    commentEnd, extra))
 
             for kv in t.params.items():
                 fout.write(' ' * 8 + '<param key="%s" value="%s"/>\n' % kv)
