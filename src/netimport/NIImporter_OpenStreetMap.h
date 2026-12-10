@@ -204,6 +204,7 @@ protected:
             myExtraAllowed(0),
             myExtraDisallowed(0),
             myOnewayContraPermissions(0),
+            myMotorVehicleProhibited(false),
             myCyclewayType(WAY_UNKNOWN), // building of extra lane depends on bikelaneWidth of loaded typemap
             myBuswayType(WAY_NONE), // buslanes are always built when declared
             mySidewalkType(WAY_UNKNOWN), // building of extra lanes depends on sidewalkWidth of loaded typemap
@@ -246,6 +247,9 @@ protected:
         SVCPermissions myExtraDisallowed;
         /// @brief Vehicle classes exempted from oneway restriction via oneway:<mode>=no
         SVCPermissions myOnewayContraPermissions;
+
+        /// @brief Whether motor_vehicle=no restricts the motorized road classes.
+        bool myMotorVehicleProhibited;
         /// @brief The type, stored in "highway" key
         std::string myHighWayType;
         /// @brief Information whether this is an one-way road
