@@ -1,13 +1,4 @@
-Traceback (most recent call last):
-  File "/home/ubuntu/sumo/tests/../tools/import/railml/railml_importTimetable.py", line 532, in <module>
-    if not main(get_options()):
-                ^^^^^^^^^^^^^
-  File "/home/ubuntu/sumo/tests/../tools/import/railml/railml_importTimetable.py", line 75, in get_options
-    options.date = datetime.strptime(options.date, "%Y%m%d")
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/_strptime.py", line 554, in _strptime_datetime
-    tt, fraction, gmtoff_fraction = _strptime(data_string, format)
-                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/_strptime.py", line 333, in _strptime
-    raise ValueError("time data %r does not match format %r" %
-ValueError: time data 'first' does not match format '%Y%m%d'
+Warning: Train 'tr-1000' needs at least 64s between stops 'tr1@ocp-A' and 'tr1@ocp-C' but only 30s are scheduled.
+Warning: No connection for train 'tr-1001' between stops 'tr1@ocp-A' and 'tr2@ocp-D' (use --add-jumps to bridge the gap).
+Found gaps 1 between unconnected stops
+Found 1 connections where the scheduled time is shorter than the minimal travel time
