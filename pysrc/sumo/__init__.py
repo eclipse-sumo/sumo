@@ -35,7 +35,9 @@ except ImportError:
 
 
 def _makefunc(app):
-    return lambda: sys.exit(subprocess.call([os.path.join(SUMO_HOME, 'bin', app)] + sys.argv[1:], env=os.environ))
+    # the binaries of the wheel need the data files of the wheel, also if SUMO_HOME names another installation
+    return lambda: sys.exit(subprocess.call([os.path.join(SUMO_HOME, 'bin', app)] + sys.argv[1:],
+                                            env=dict(os.environ, SUMO_HOME=SUMO_HOME)))
 
 
 activitygen = _makefunc("activitygen")
