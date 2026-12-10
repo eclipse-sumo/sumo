@@ -190,6 +190,16 @@ class TestWearRates(WearCase):
         with self.assertRaisesRegex(ValueError, "21_20_5_1_2018.*model-year group"):
             wear.pm10_ratios(self.db(), FLEX, sc)
 
+    def test_wear_rows_in_emissionratebyage_are_refused(self):
+        # The wear chain reads emissionrate only (the default databases have no wear rows by age). A database with a
+        # by-age brake row for the class's bin would have it ignored without a word: refuse, naming class and process.
+        from emissions.moves import wear
+        sc, cond = self.scenario()
+        brake_bin = wear._bins(running._data(self.db()), GAS)[BRAKE]
+        self.add("emissionratebyage", [brake_bin, BRAKE, 1, 3, 0.5, 0.5])
+        with self.assertRaisesRegex(ValueError, r"21_20_1_1_2018.*emissionratebyage.*polProcess 11609"):
+            wear.wear_rates(self.db(), sc, GAS, cond, hour=16)
+
     def test_wear_takes_the_moves_adjustment_tables(self):
         # MOVES runs wear through the same base rate calculator as running exhaust: whatever its tables hold for the
         # wear polProcesses applies (the default databases hold none). Temperature 1 + (T - 75)(A + B (T - 75)) without
@@ -227,7 +237,9 @@ class TestWearRates(WearCase):
             return rows(table)
         with mock.patch.object(db, "rows", counting):
             wear.warm(db, sc, [orphan, FLEX, EV, TRUCK])   # FLEX's gasoline share needs the bins GAS uses
-            self.assertEqual(sorted(t for t in scans if t in TABLES), ["emissionrate", "pm10emissionratio"])
+            # emissionratebyage once for the by-age refusal (shared with running.warm's scan in an import)
+            self.assertEqual(sorted(t for t in scans if t in TABLES),
+                             ["emissionrate", "emissionratebyage", "pm10emissionratio"])
             del scans[:]
             for c in classes:
                 self.assertEqual((wear.wear_rates(db, sc, c, cond, hour=16), wear.pm10_ratios(db, c, sc)), cold[c],

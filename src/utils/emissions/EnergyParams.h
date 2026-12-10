@@ -150,6 +150,15 @@ public:
         return myStopDurationSeconds >= 0. && myAmParking;
     }
 
+    /** @brief Returns the planned duration of the current stop as latched by setDynamicValues at the stop's begin
+     * It is the value isOff() compares and holds until the first call after the stop (later changes of the stop's
+     * duration do not change it).
+     * @return the planned stop duration in s, negative without a latched stop
+     */
+    double getStopDuration() const {
+        return myStopDurationSeconds;
+    }
+
     /**@brief Sets the generic parameters of the vehicle itself, which getVehicleParameter consults first
      * @param[in] p the vehicle's parameters (not owned; the caller resets them when it replaces them)
      */

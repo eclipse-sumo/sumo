@@ -163,6 +163,7 @@ def start_rates(db, sc, cls, cond, hour=None):
     if cls.modelYear > sc.year:
         raise ValueError("class %s: model year %d is after the calendar year %d" % (cls.name(), cls.modelYear, sc.year))
     d = running._data(db)
+    running._check_fuel_usage_groups(d, sc, cls)
     parts = []
     for fuel, fraction in running._fuel_usage(d, sc, cls):
         part = _rates_for_fuel(db, sc, dataclasses.replace(cls, fuelType=fuel), cond, hour)

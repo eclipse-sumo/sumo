@@ -35,6 +35,15 @@ tests. Every number is invented so that a test can read the operating mode strai
   opMode and 501, so brake PM in mg/s is 1000 + the mode id (501 standing still reads 1501, not idle's 1001); tire
   pm25_gh = 3.6 * (2000 + opMode) for 400-416 (mg/s 2000 + the mode id); condition 1 again x10.
 * pm10.csv (PM10/PM2.5 ratios): exhaust_running 1.5, exhaust_start 1.25, brake 2, tire 4 for every class.
+* Hotelling (hotelling.csv, hotelling_mix.csv, phase 4): source type 62 classes of fuel 2 (diesel) and 9 (electric)
+  hotel, every other class (gasoline 62 included) has no mix, as in MOVES. Per hour of hotelling opMode m (200, 201,
+  203): co2_gh = 3.6 * (3000 + m), so CO2 in mg/s is 3200, 3201, 3203; the other pollutants the running multiples
+  (CO 2x, HC 3x, NOx 4x, PMx 5x), energy_kJh = 3600 * (3000 + m) for 200 and 201 and HOTELLING_SHORE_KJH (36000) for
+  203 (shore power), fuel from the energy as for running; condition 1 again x10. These are invented: 203 is given
+  pollutants too (MOVES gives it energy only), so that a test sees every mode's share. The diesel mix is 200 0.5,
+  201 0.25, 203 0.25, 204 0 (CO2 0.5 * 3200 + 0.25 * 3201 + 0.25 * 3203 = 3201 mg/s), the electric one 203 0.8, 204
+  0.2 (ELEC 0.8 * 36000 / 3.6 / 3600 = 2.222 Wh/s, no CO2). pm10.csv's hotelling_200/201/203 are 3, 5 and 7 for the
+  classes that hotel and empty for all others.
 """
 import os
 
@@ -58,6 +67,14 @@ TIRE_MODES = tuple(range(400, 417))
 BRAKE_BASE = 1000.0   # brake PM2.5 mg/s = BRAKE_BASE + opMode
 TIRE_BASE = 2000.0    # tire PM2.5 mg/s = TIRE_BASE + opMode
 PM10_RATIOS = (1.5, 1.25, 2.0, 4.0)   # exhaust_running, exhaust_start, brake, tire
+DIESEL_62 = "62_47_2_1_2018"     # long-haul combination truck: hotels
+GASOLINE_62 = "62_47_1_1_2018"   # no hotelling mix (as in MOVES)
+ELECTRIC_62 = "62_47_9_30_2024"  # hotels on shore power only
+HOTELLING_MODES = (200, 201, 203)
+HOTELLING_BASE = 3000.0   # hotelling CO2 mg/s = HOTELLING_BASE + opMode
+HOTELLING_SHORE_KJH = 36000.0
+HOTELLING_MIX = {2: {200: 0.5, 201: 0.25, 203: 0.25, 204: 0.0}, 9: {200: 0.0, 201: 0.0, 203: 0.8, 204: 0.2}}
+HOTELLING_PM10 = (3.0, 5.0, 7.0)   # hotelling_200, hotelling_201, hotelling_203
 METADATA = (("moves_version", "MOVES6.0.0"), ("db_name", "movesdb_synthetic"), ("db_sha256", "0" * 64),
             ("county", "99999"), ("year", "2018"), ("month", "7"), ("day_type", "weekday"),
             ("tool_version", "1"), ("created", "2026-01-01T00:00:00Z"), ("ac_hour_rule", "synthetic"))
@@ -81,8 +98,13 @@ def fuel_cells(name, energy, flex_scale):
     return energy / ENERGY_CONTENT, "%r" % (energy / ENERGY_CONTENT / DENSITY * 1000.0)
 
 
-def write(path, classes=(GASOLINE, ELECTRIC, CNG, FLEX), drop_modes=(), uniform=False, scale=1.0, physics=PHYSICS,
-          starts=True, start_scale=1.0, wear=True):
+def hotelling_mix(name):
+    """the hotelling mix of a class ({opMode: fraction}), None for a class that does not hotel"""
+    return HOTELLING_MIX.get(fuel_of(name)) if name.startswith("62_") else None
+
+
+def write(path, classes=(GASOLINE, ELECTRIC, CNG, FLEX, DIESEL_62, GASOLINE_62, ELECTRIC_62), drop_modes=(),
+          uniform=False, scale=1.0, physics=PHYSICS, starts=True, start_scale=1.0, wear=True, hotelling=True):
     """Create the data directory at path; drop_modes removes those opModes from every class's rows.
     With uniform every hour maps to condition 0 (no hour-0 special case). Every rate is multiplied by scale, so two
     directories can be told apart by their results. A class's fuel is the field of its name: 9 is electric, 3 CNG
@@ -90,7 +112,10 @@ def write(path, classes=(GASOLINE, ELECTRIC, CNG, FLEX), drop_modes=(), uniform=
     road-load coefficients (A, B, C, mass, fixedMassFactor) of every class. Without starts the directory has no
     start tables (starts.csv, soak.csv), as one written before phase 2; start_scale multiplies every start value (0
     gives a directory whose starts add nothing, the control of a run whose starts cannot be switched off). Without
-    wear the directory has no wear tables (wear.csv, pm10.csv), as one written before phase 3."""
+    wear the directory has no wear tables (wear.csv, pm10.csv), as one written before phase 3. Without hotelling (or
+    without wear) it has no hotelling tables (hotelling.csv, hotelling_mix.csv, pm10.csv's hotelling columns), as one
+    written before phase 4."""
+    hotelling = hotelling and wear
     os.makedirs(path, exist_ok=True)
 
     def table(name, lines):
@@ -98,7 +123,7 @@ def write(path, classes=(GASOLINE, ELECTRIC, CNG, FLEX), drop_modes=(), uniform=
             f.write("\n".join(lines) + "\n")
 
     table("metadata.csv", ["key,value"] + ["%s,%s" % kv for kv in METADATA] + (["start_tables,1"] if starts else [])
-          + (["wear_tables,1"] if wear else []))
+          + (["wear_tables,1"] if wear else []) + (["hotelling_tables,1"] if hotelling else []))
     table("conditions.csv", ["hour,condition"] + ["%d,%d" % (h, 0 if h == 0 or uniform else 1) for h in range(24)])
     table("condition_values.csv", ["condition,tempF,rh,pressure_inhg,ac_hour", "0,60.0,50.0,,0", "1,90.0,40.0,,1"])
     table("physics.csv", ["class,A,B,C,mass,fixedMassFactor"] + ["%s,%s" % (c, ",".join(repr(x) for x in physics))
@@ -124,8 +149,30 @@ def write(path, classes=(GASOLINE, ELECTRIC, CNG, FLEX), drop_modes=(), uniform=
                     rows += ["%s,%d,%s,%d,%r" % (c, cond, process, m, 3.6 * (base + m) * cond_scale * scale)
                              for m in modes]
         table("wear.csv", ["class,condition,process,opMode,pm25_gh"] + rows)
-        table("pm10.csv", ["class,exhaust_running,exhaust_start,brake,tire"]
-              + ["%s,%s" % (c, ",".join(repr(x) for x in PM10_RATIOS)) for c in classes])
+        if hotelling:
+            table("pm10.csv", ["class,exhaust_running,exhaust_start,brake,tire,"
+                               "hotelling_200,hotelling_201,hotelling_203"]
+                  + ["%s,%s,%s" % (c, ",".join(repr(x) for x in PM10_RATIOS),
+                                   ",".join(repr(x) for x in HOTELLING_PM10) if hotelling_mix(c) else ",,")
+                     for c in classes])
+        else:
+            table("pm10.csv", ["class,exhaust_running,exhaust_start,brake,tire"]
+                  + ["%s,%s" % (c, ",".join(repr(x) for x in PM10_RATIOS)) for c in classes])
+    if hotelling:
+        hotels = [c for c in classes if hotelling_mix(c)]
+        rows = []
+        for c in hotels:
+            for cond, cond_scale in CONDITION_SCALE.items():
+                for m in HOTELLING_MODES:
+                    co2 = 3.6 * (HOTELLING_BASE + m) * cond_scale * scale
+                    energy = (HOTELLING_SHORE_KJH if m == 203 else 3600.0 * (HOTELLING_BASE + m)) * cond_scale * scale
+                    grams, millilitres = fuel_cells(c, energy, (HOTELLING_BASE + m) * cond_scale * scale)
+                    rows.append("%s,%d,%d,%r,%r,%r,%r,%r,%r,%r,%s" % (
+                        c, cond, m, energy, co2, 4 * co2, 2 * co2, 3 * co2, 5 * co2, grams, millilitres))
+        table("hotelling.csv", ["class,condition,opMode,energy_kJh,co2_gh,nox_gh,co_gh,thc_gh,pm25_gh,fuel_gh,fuel_mlh"]
+              + rows)
+        table("hotelling_mix.csv", ["class,opMode,fraction"] + ["%s,%d,%r" % (c, m, f) for c in hotels
+                                                                for m, f in sorted(hotelling_mix(c).items())])
     if not starts:
         return
     rows = []

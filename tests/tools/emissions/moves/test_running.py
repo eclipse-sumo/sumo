@@ -432,17 +432,6 @@ class TestAlternativeFuels(RunningCase):
         self.assertAlmostEqual(flex["energy_kJh"], 0.6 * gas["energy_kJh"] + 0.4 * e85["energy_kJh"], places=9)
         self.assertNotAlmostEqual(flex["energy_kJh"], e85["energy_kJh"], places=3)
 
-    def test_specific_model_year_group_wins_over_group_zero(self):
-        # 20152020 is the model-year group of model year 2018 for energy in this world.
-        self.flex_world()
-        self.add("fuelusagefraction", [9001, 2024, 0, 5, 5, 1.0],                       # all years: pure E85
-                 [9001, 2024, 20152020, 5, 1, 0.25], [9001, 2024, 20152020, 5, 5, 0.75],   # this group: mix
-                 [9001, 2024, 19992005, 5, 1, 1.0])                                         # another group: ignored
-        flex = self.rates(cls=self.FLEX)[1]
-        gas = self.rates(cls=ClassKey(21, 20, 1, 1, 2018))[1]
-        e85 = self.pure(self.FLEX)
-        self.assertAlmostEqual(flex["energy_kJh"], 0.25 * gas["energy_kJh"] + 0.75 * e85["energy_kJh"], places=9)
-
     def test_identity_usage_rows_change_nothing(self):
         before = self.rates()
         self.add("fuelusagefraction", [9001, 2024, 0, 1, 1, 1.0])

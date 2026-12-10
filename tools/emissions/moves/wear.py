@@ -57,7 +57,7 @@ def _bins(d, cls):
 
 def _rates(d, bins):
     """{bin: {(polProcessID, opModeID): emissionrate row}} of the wear polProcesses, reading emissionrate once for all
-    bins not yet held (there are no wear rows in emissionratebyage)."""
+    bins not yet held (wear rows in emissionratebyage are refused: running._check_by_age)."""
     store = d._rates.setdefault("wear", {})
     want = {b for b in bins if b not in store}
     if want:
@@ -79,21 +79,6 @@ def _pm10(d):
     return d._tables["pm10"]
 
 
-def _check_fuel_usage_groups(d, sc, cls):
-    """Refuse a class whose fuel has fuelusagefraction rows of a model-year group other than 0.
-
-    MOVES joins the fuel usage to each wear source bin by that bin's own model-year group (tire bins: group 0 only;
-    brake bins: group 0 or their own), while running._fuel_usage takes the energy polProcess's group. The two agree
-    only while all rows are group 0, as in the default databases; anything else would deviate silently."""
-    fuel_year = running._one([r["fuelYearID"] for r in d.table("year") if r["yearID"] == sc.year], "unknown year")
-    rows = d.select("fuelusagefraction", (sc.county, fuel_year),
-                    lambda r: r["countyID"] == sc.county and r["fuelYearID"] == fuel_year)
-    if any(r["sourceBinFuelTypeID"] == cls.fuelType and r["modelYearGroupID"] != 0 for r in rows):
-        raise ValueError("class %s: fuelusagefraction has rows of a model-year group other than 0 for fuel %d, county "
-                         "%d, fuel year %d; the wear source bins' groups are not reproduced" %
-                         (cls.name(), cls.fuelType, sc.county, fuel_year))
-
-
 def warm(db, sc, classes):
     """Read the wear rate and PM10 ratio tables once for several classes (wear_rates would otherwise rescan them per
     class).
@@ -108,12 +93,14 @@ def warm(db, sc, classes):
         except (KeyError, ValueError):
             continue
     _rates(d, bins)
+    d.by_age_only()   # no scan after running.warm
     _pm10(d)
 
 
 def _rates_for_fuel(d, sc, cls, cond, hour):
     """Wear rates for a class that burns exactly its own fuel type."""
     bins = _bins(d, cls)
+    running._check_by_age(d, cls, bins)
     store = _rates(d, set(bins.values()))
     ch = running._Chain(d, sc, cls, cond, hour)
     out = {}
@@ -145,14 +132,15 @@ def wear_rates(db, sc, cls, cond, hour=None):
     if cls.modelYear > sc.year:
         raise ValueError("class %s: model year %d is after the calendar year %d" % (cls.name(), cls.modelYear, sc.year))
     d = running._data(db)
-    _check_fuel_usage_groups(d, sc, cls)
+    running._check_fuel_usage_groups(d, sc, cls)
     parts = [(fraction, _rates_for_fuel(d, sc, dataclasses.replace(cls, fuelType=fuel), cond, hour))
              for fuel, fraction in running._fuel_usage(d, sc, cls)]
     return running._mix(parts)
 
 
-def pm10_ratios(db, cls, sc=None):
-    """{"exhaust_running", "exhaust_start", "brake", "tire": PM10/PM2.5 ratio} of a class.
+def pm10_ratios(db, cls, sc=None, pps=PM10_PPS):
+    """{"exhaust_running", "exhaust_start", "brake", "tire": PM10/PM2.5 ratio} of a class (pps: other (name,
+    polProcessID) pairs instead).
 
     The ratio rows are those of the class's source type and model year and of its fuel; with a scenario, of each fuel
     the class burns there (fuelusagefraction). MOVES applies each burned fuel's ratio to that fuel's part, so the burned
@@ -160,11 +148,11 @@ def pm10_ratios(db, cls, sc=None):
     with different ratios raise ValueError naming the class: there is no fallback ratio."""
     d = running._data(db)
     if sc is not None:
-        _check_fuel_usage_groups(d, sc, cls)
+        running._check_fuel_usage_groups(d, sc, cls)
     fuels = [cls.fuelType] if sc is None else [f for f, _ in running._fuel_usage(d, sc, cls)]
     index = _pm10(d)
     out = {}
-    for name, pp in PM10_PPS:
+    for name, pp in pps:
         found = {}
         for fuel in fuels:
             rows = [r for r in index.get((pp, cls.sourceType, fuel), ())

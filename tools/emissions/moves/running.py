@@ -89,6 +89,12 @@ def _meteorology(tempF, rh, pressure_inhg):
     return hi, 621.1 * pv / (pb - pv), pv / pb
 
 
+def _emissionrate_only(pp):
+    """Whether a polProcess's rates are read from emissionrate alone (brake and tire wear, hotelling processes 90 and
+    91): rows of it in emissionratebyage would be ignored, so they are refused (_check_by_age)."""
+    return pp in (11609, 11710) or pp % 100 in (90, 91)
+
+
 class _Data:
     """Per-dump cache. Tables are re-scanned on every Dump.rows call, so small ones are
     read once and the large rate tables are filtered to the source bins asked for."""
@@ -117,12 +123,12 @@ class _Data:
         return self._tables[key]
 
     def ppmy(self):
-        """Running-, start-, brake- and tire-process rows of pollutantprocessmodelyear keyed (polProcessID,
-        modelYearID)."""
+        """Running-, start-, brake-, tire- and hotelling-process rows of pollutantprocessmodelyear keyed
+        (polProcessID, modelYearID)."""
         if "ppmy" not in self._tables:
             self._tables["ppmy"] = {(r["polProcessID"], r["modelYearID"]): r
                                     for r in self.db.rows("pollutantprocessmodelyear")
-                                    if r["polProcessID"] % 100 in (1, 2, 9, 10)}
+                                    if r["polProcessID"] % 100 in (1, 2, 9, 10, 90, 91)}
         return self._tables["ppmy"]
 
     def bin_rates(self, bins, process=1, modes=RUN_MODES):
@@ -136,12 +142,26 @@ class _Data:
                 continue
             for b in want:
                 store[b] = {}
+            # the first scan of emissionratebyage also collects what by_age_only needs (no scan of its own)
+            by_age = set() if table == "emissionratebyage" and "by_age_only" not in self._tables else None
             for r in self.db.rows(table):
                 if r["sourceBinID"] in want and r["polProcessID"] % 100 == process and r["opModeID"] in modes:
                     key = (r["polProcessID"], r["opModeID"], r["ageGroupID"]) if "ageGroupID" in r else (
                         r["polProcessID"], r["opModeID"])
                     store[r["sourceBinID"]][key] = r
+                if by_age is not None and _emissionrate_only(r["polProcessID"]):
+                    by_age.add((r["sourceBinID"], r["polProcessID"]))
+            if by_age is not None:
+                self._tables["by_age_only"] = by_age
         return self._rates
+
+    def by_age_only(self):
+        """{(sourceBinID, polProcessID)} of the emissionratebyage rows of the emissionrate-only polProcesses."""
+        if "by_age_only" not in self._tables:
+            self._tables["by_age_only"] = {(r["sourceBinID"], r["polProcessID"])
+                                           for r in self.db.rows("emissionratebyage")
+                                           if _emissionrate_only(r["polProcessID"])}
+        return self._tables["by_age_only"]
 
     def ev_fraction(self, my, group):
         """National share of age-0 EV sales for a fleet-average group (None when there is no sales data)."""
@@ -195,6 +215,17 @@ def warm(db, classes):
     """Read the rate tables once for several classes (running_rates would otherwise rescan per class)."""
     d = _data(db)
     d.bin_rates({b for cls in classes for b in _bins_for(d, cls).values()})
+
+
+def _check_by_age(d, cls, bins):
+    """Refuse a class with emissionratebyage rows for a polProcess its rates are read from emissionrate for (bins:
+    {polProcessID: sourceBinID} of wear or hotelling). The default databases have none, and the wear and hotelling
+    chains do not read that table: such rows would be ignored without a word."""
+    found = d.by_age_only()
+    for pp, b in sorted(bins.items()):
+        if (b, pp) in found:
+            raise ValueError("class %s: emissionratebyage has rows for polProcess %d (source bin %d), which the import "
+                             "reads from emissionrate only" % (cls.name(), pp, b))
 
 
 def _one(rows, what):
@@ -501,8 +532,11 @@ def _rates_for_fuel(db, sc, cls, cond, hour):
 def _fuel_usage(d, sc, cls):
     """[(fuel type actually burned, fraction)] for the class's fuel from fuelusagefraction.
 
-    Rows for the model-year group of the class win over group-0 (all years) rows. The fractions must sum to 1.
-    A fuel the table never lists burns itself; a listed fuel without rows for this county and fuel year is an error."""
+    Every result path calls _check_fuel_usage_groups first, which refuses a class with rows of a model-year group
+    other than 0, so results only ever see group-0 rows. The preference of the class's own group over group 0 below
+    is reached only by the warm-up prefetches (start, wear, hotelling), which list the fuels to fetch before any
+    check. The fractions must sum to 1. A fuel the table never lists burns itself; a listed fuel without rows for
+    this county and fuel year is an error."""
     fuel_year = _one([r["fuelYearID"] for r in d.table("year") if r["yearID"] == sc.year], "unknown year")
     if "usage_fuels" not in d._tables:
         d._tables["usage_fuels"] = {r["sourceBinFuelTypeID"] for r in d.db.rows("fuelusagefraction")}
@@ -521,6 +555,22 @@ def _fuel_usage(d, sc, cls):
         raise ValueError("fuelusagefraction for fuel %d, county %d, fuel year %d sums to %.6f, not 1 (%s)"
                          % (cls.fuelType, sc.county, fuel_year, sum(f for _, f in usage), cls.name()))
     return usage
+
+
+def _check_fuel_usage_groups(d, sc, cls):
+    """Refuse a class whose fuel has fuelusagefraction rows of a model-year group other than 0.
+
+    MOVES joins the fuel usage to each source bin by that bin's own model-year group, which differs between the
+    polProcesses of one class (tire bins: group 0 only), while _fuel_usage takes the energy polProcess's group for
+    all of them. The two agree only while all rows are group 0, as in the default databases; anything else would
+    deviate silently, so every chain (running, start, wear, hotelling) calls this first."""
+    fuel_year = _one([r["fuelYearID"] for r in d.table("year") if r["yearID"] == sc.year], "unknown year")
+    rows = d.select("fuelusagefraction", (sc.county, fuel_year),
+                    lambda r: r["countyID"] == sc.county and r["fuelYearID"] == fuel_year)
+    if any(r["sourceBinFuelTypeID"] == cls.fuelType and r["modelYearGroupID"] != 0 for r in rows):
+        raise ValueError("class %s: fuelusagefraction has rows of a model-year group other than 0 for fuel %d, county "
+                         "%d, fuel year %d; MOVES joins them by each source bin's own group, which is not reproduced" %
+                         (cls.name(), cls.fuelType, sc.county, fuel_year))
 
 
 def fuel_properties(db, sc, fuel_type):
@@ -600,7 +650,9 @@ def running_rates(db, sc, cls, cond, hour=None, with_fuel=False):
     the rates of the bins for each burned fuel (same engine technology and regulatory class), each with that
     fuel's own supply, carbon content and fuel effects. In the default database only fuel 5 differs from identity.
     """
-    usage = _fuel_usage(_data(db), sc, cls)
+    d = _data(db)
+    _check_fuel_usage_groups(d, sc, cls)
+    usage = _fuel_usage(d, sc, cls)
     parts = []
     for fuel, fraction in usage:
         part = _rates_for_fuel(db, sc, dataclasses.replace(cls, fuelType=fuel), cond, hour)

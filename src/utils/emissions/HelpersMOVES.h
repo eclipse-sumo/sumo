@@ -98,7 +98,36 @@
  * speed to every second, so it also books tire wear for time stood in a queue; on the phase 1 traces SUMO is 3-9 %
  * below. A speed 0 < v < 0.1 mph is band 401 here. The planned SUMO-to-MOVES exporter gives exact MOVES numbers.
  *
+ * Extended idle and hotelling (design spec phase 4, 4 and 7): with the optional hotelling tables (hotelling.csv,
+ * hotelling_mix.csv) a class of source type 62 that has a hotelling mix (MOVES has one for diesel, CNG and electric
+ * combination trucks) hotels at a stop whose planned duration, as SUMO latches it at the stop's begin
+ * (EnergyParams::getStopDuration, the value isOff() compares), is at least the option moves.hotelling-threshold
+ * (seconds, default 3600) and for which SUMO switched the engine off (isOff). The decision is therefore taken once
+ * per stop and frozen until the stop ends: a later change of the stop's duration does not change it, and a stop
+ * without a planned duration (triggered) never hotels. While it hotels every exhaust quantity is the mix of the
+ * hotelling opModes, sum over 200, 201 and 203 of fraction x rate in the condition of the step's hour (204, all off,
+ * emits nothing), instead of the engine-off zero; the energy of shore power (203) is electricity at the plug for any
+ * fuel (an electric class's other modes are electricity too, as its running ones). Hotelling PM is exhaust (PMx
+ * component exhaust); its PM10 uses the ratio of each opMode (pm10.csv hotelling_200/201/203). Brake and tire wear and
+ * the start booked after the stop are those of phases 2 and 3. A class without a mix (gasoline) keeps the engine-off
+ * zero. A data directory without the hotelling tables runs as before until a type-62 vehicle begins such a stop,
+ * which is then an error naming the vehicle and the missing file (any fuel: which fuels have a mix is in the
+ * tables). Hotelling needs SUMO's engine-off rule (isOff), so the effective threshold is never below the vehicle's
+ * shutOffStopDuration: a longer stop with the engine running idles.
+ * A vehicle parked off the road is asked by no consumer while it is parked (SUMO gives 0 off the road, ruling R4):
+ * the first updateState in the first step after the vehicle is back on the road (stop-output's ended), or in the
+ * first step blocked from leaving, books the hotelling of the whole parked period [offSince, that step) as one mass,
+ * each hour with its condition, and spreads it over the first whole second at or after that step like a start. The
+ * steps from there on are asked as usual.
+ *
  * Known edge effects:
+ * - A truck still parked off the road when the simulation ends gets no hotelling for that parking (its mass is booked
+ *   when it leaves). While it is parked TraCI reads 0, and the mass appears at its exit, not over the parked hours.
+ * - The re-entry step of a vehicle leaving a parking (inserted back on the road, no updateState before its row) uses
+ *   the condition of the hour it parked in, so a hotelling row there has that hour's rates for one step.
+ * - The parked mass is lost when the vehicle is removed by TraCI while it is parked, or when the simulation is
+ *   restarted from a saved state (OpModeState is not saved). It is lost or only partly booked if the vehicle
+ *   arrives, the simulation ends or a new engine-off stop that does not hotel begins inside the re-entry second.
  * - A mid-second TraCI emission-class change keeps the old class's mode until the next whole second.
  * - A mid-run TraCI emission-class change from MOVES to another model drops the accumulated PM component fields from
  *   tripinfo (their names come from the class at output time).
@@ -133,7 +162,7 @@ public:
 
     /** @brief Returns the amount of emitted pollutant (mg/s, ml/s for fuel if volumetric, Wh/s for electricity)
      * An engine which is off by the given param (EnergyParams::isEngineOff, SUMO's shut-off rule) gives 0, except for
-     * the brake and tire wear that moves.pm may add to PMx (see the class comment).
+     * the brake and tire wear that moves.pm may add to PMx and a truck that hotels (see the class comment).
      * @param[in] c The vehicle emission class
      * @param[in] e the type of emission
      * @param[in] v The vehicle's current velocity [m/s]
@@ -146,7 +175,7 @@ public:
 
     /// @brief the PMx of a step split by process, mg/s in the size of the option moves.pm-size
     struct PMComponents {
-        /// @brief running and start exhaust (0 while the engine is off)
+        /// @brief running and start exhaust (0 while the engine is off), or hotelling
         double exhaust = 0.;
         double brake = 0.;
         double tire = 0.;
@@ -228,6 +257,10 @@ private:
         TOTAL
     };
 
+    /// @brief the hotelling operating modes 200, 201 and 203 (204 emits nothing); 203 is shore power
+    static const int NUM_HOTELLING_MODES = 3;
+    static const int SHORE_POWER = 2;
+
     /// @brief the start operating modes 101 (soak under 6 min) to 108 (720 min or more)
     static const int FIRST_START_MODE = 101;
     static const int NUM_START_MODES = 8;
@@ -262,6 +295,14 @@ private:
         /// @brief the PM10/PM2.5 ratios of pm10.csv: running exhaust, start exhaust, brake, tire
         bool hasPM10 = false;
         std::array<double, 4> pm10{{1., 1., 1., 1.}};
+        /// @brief whether hotelling_mix.csv has a mix for the class, the fractions of 200, 201, 203 in a hotelling hour
+        bool hotels = false;
+        std::array<double, NUM_HOTELLING_MODES> hotellingMix{{0., 0., 0.}};
+        /// @brief hotelling rates (per hour) by condition id, then 200, 201, 203
+        std::map<int, std::array<Rates, NUM_HOTELLING_MODES> > hotelling;
+        /// @brief the PM10/PM2.5 ratios of pm10.csv hotelling_200, hotelling_201, hotelling_203
+        bool hasHotellingPM10 = false;
+        std::array<double, NUM_HOTELLING_MODES> hotellingPM10{{1., 1., 1.}};
         /// @brief whether the missing density was already reported (atomic: compute() runs on parallel threads)
         mutable std::atomic<bool> warnedNoDensity{false};
     };
@@ -281,6 +322,9 @@ private:
         /// @brief the time of the last updateState call [ms] and the gap between the last two calls (0: unknown)
         SUMOTime lastCallTime = 0;
         SUMOTime lastCallGap = 0;
+        /// @brief whether lastCallGap cleared the history (an absence, or a slow trajectory's spacing if the next gap
+        /// confirms it)
+        bool lastCallGapReset = false;
         bool started = false;
         /// @brief the running operating mode for the current second, raw (501 standing still): the brake-wear mode
         int mode = 1;
@@ -304,6 +348,15 @@ private:
         Rates start;
         /// @brief the whole second [startSecond, startSecond + 1) over which the booked start is spread
         long long startSecond = 0;
+        /// @brief the hotelling of an off-road parking booked at the first call after it (see class comment): the mass
+        /// per PollutantsInterface::EmissionType (mg; ml for volumetric fuel; Wh) and of the PMx exhaust component in
+        /// the size of moves.pm-size, spread over [parkedSecond, parkedSecond + 1)
+        bool parkedPresent = false;
+        /// parked[PM_X] is always PM2.5 (booked like compute()'s PMx exhaust, without the PM10 ratios); parkedPM is
+        /// the PMx exhaust component and follows moves.pm-size
+        std::array<double, PollutantsInterface::ELEC + 1> parked{};
+        double parkedPM = 0.;
+        long long parkedSecond = 0;
     };
 
     /// @brief the hour of the day (0-23) at simulation time t [ms]
@@ -323,6 +376,18 @@ private:
     void bookStart(const SUMOEmissionClass c, OpModeState& st, const SUMOTime t, const SUMOTime first,
                    const double soakMinutes) const;
 
+    /** @brief Books the hotelling of the off-road parking [from, to) in the vehicle's state, each hour's part with
+     * that hour's condition, spread over the first whole second at or after to
+     */
+    void bookParked(const SUMOEmissionClass c, OpModeState& st, const SUMOTime from, const SUMOTime to) const;
+
+    /// @brief the share of the whole second [second, second + 1) carried by the state's current step (0 outside it):
+    /// with the device's factor DELTA_T the steps of that second sum to one
+    double secondShare(const OpModeState& st, const long long second) const;
+
+    /// @brief the state's booked parking mass of e (or of the PMx exhaust component) as a rate of the current step
+    double parkedShare(const OpModeState* st, const PollutantsInterface::EmissionType e, const bool pmComponent) const;
+
     /// @brief the state held by param, nullptr for the stateless use
     const OpModeState* stateOf(const EnergyParams* param) const;
 
@@ -336,6 +401,15 @@ private:
     double exhaust(const SUMOEmissionClass c, const ClassData& cd, const PollutantsInterface::EmissionType e,
                    const int mode, const int condition, const OpModeState* st, const double runningFactor,
                    const double startFactor) const;
+
+    /// @brief whether the vehicle hotels now: a class with a hotelling mix at an engine-off stop whose latched
+    /// planned duration is at least moves.hotelling-threshold
+    bool isHotelling(const ClassData& cd, const EnergyParams* param) const;
+
+    /// @brief one pollutant of a hotelling step in compute()'s units: the mix of the hotelling rates of the condition
+    /// @param[in] pm10 whether PM is scaled by the hotelling PM10 ratios
+    double hotelling(const SUMOEmissionClass c, const ClassData& cd, const PollutantsInterface::EmissionType e,
+                     const int condition, const bool pm10) const;
 
     /// @brief one pollutant of rates r (per hour, or per start), as a rate over the given seconds in compute()'s units
     double emission(const SUMOEmissionClass c, const ClassData& cd, const PollutantsInterface::EmissionType e,
@@ -372,6 +446,12 @@ private:
     /// @brief whether the data directory has wear.csv and pm10.csv (optional, written since brake and tire wear)
     bool myHaveWear;
     bool myHavePM10;
+
+    /// @brief whether the data directory has hotelling.csv and hotelling_mix.csv (optional, written since hotelling)
+    bool myHaveHotelling;
+
+    /// @brief the option moves.hotelling-threshold [s]
+    double myHotellingThreshold;
 
     /// @brief the options moves.pm and moves.pm-size (true: PM10)
     PMComposition myPMComposition;

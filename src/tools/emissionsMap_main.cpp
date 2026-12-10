@@ -182,6 +182,9 @@ main(int argc, char** argv) {
     oc.doRegister("moves.pm-size", new Option_Float(2.5));
     oc.addDescription("moves.pm-size", "Emissions", TL("The particle size of the MOVES PMx in um: 2.5 or 10"));
 
+    oc.doRegister("moves.hotelling-threshold", new Option_Float(3600.));
+    oc.addDescription("moves.hotelling-threshold", "Emissions", TL("Stops of MOVES long-haul trucks planned for at least this many seconds are hotelling (extended idle, APU, shore power)"));
+
     SystemFrame::addReportOptions(oc);
 
     // run

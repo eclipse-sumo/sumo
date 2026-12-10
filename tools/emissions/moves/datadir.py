@@ -18,8 +18,9 @@
 Builds and writes the SUMO MOVES data directory: plain CSV files (header line, ',' separated) that the
 C++ helper loads. One physics row per class, one block of per-operating-mode running rates per
 (class, condition), one block of per-soak-mode start rates per (class, condition), MOVES's default soak
-distribution per source type, one block of brake and tire wear rates per (class, condition) and one row of PM10/PM2.5
-ratios per class.
+distribution per source type, one block of brake and tire wear rates per (class, condition), one row of PM10/PM2.5
+ratios per class, and one block of hotelling rates per (class, condition) and one hotelling mix per class for the
+classes that hotel.
 
     metadata.csv          key,value
     conditions.csv        hour,condition                      (24 rows, hour 0-23)
@@ -29,7 +30,9 @@ ratios per class.
     starts.csv            class,condition,opMode,energy_kJ,co2_g,nox_g,co_g,thc_g,pm25_g,fuel_g,fuel_ml
     soak.csv              sourceType,hour,opMode,fraction
     wear.csv              class,condition,process,opMode,pm25_gh
-    pm10.csv              class,exhaust_running,exhaust_start,brake,tire
+    pm10.csv              class,exhaust_running,exhaust_start,brake,tire,hotelling_200,hotelling_201,hotelling_203
+    hotelling.csv         class,condition,opMode,energy_kJh,co2_gh,nox_gh,co_gh,thc_gh,pm25_gh,fuel_gh,fuel_mlh
+    hotelling_mix.csv     class,opMode,fraction
 
 An empty pressure_inhg means the county's default barometric pressure. ac_hour is the 0-based hour of
 day (MOVES hourID - 1) whose air-conditioning activity terms the condition's rates were computed with:
@@ -56,6 +59,15 @@ and 501 (standing still), 0 where MOVES has no brake rate, and a tire row for ev
 and condition. pm10.csv holds the PM10/PM2.5 ratio of each class for running exhaust, start exhaust (both apply to
 pm25_gh / pm25_g of running.csv and starts.csv), brake and tire wear. metadata.csv's wear_tables is 1 when both files
 are present; a directory without them is a phase 1 or 2 directory.
+
+hotelling.csv holds, for each class that hotels (source type 62 with a MOVES hotelling mix for its fuel and model year;
+see hotelling.py) and each condition, the rates per hour spent in hotelling opMode 200 (extended idle), 201 (auxiliary
+power unit) and 203 (shore power), in running.csv's units. Shore power's energy is grid electricity: its CO2, fuel_gh
+and fuel_mlh are 0. hotelling_mix.csv holds each such class's fractions of a hotelling hour in opModes 200, 201, 203 and
+204 (engine off); a class without rows there does not hotel. pm10.csv's hotelling_200/201/203 are the PM10/PM2.5 ratios
+of processes 90 and 91 for the classes that hotel and empty for all others. metadata.csv's hotelling_tables is 1 when
+hotelling.csv and hotelling_mix.csv are present (header only when no class hotels); a directory without them is a phase
+1-3 directory.
 """
 import csv
 import datetime
@@ -63,7 +75,7 @@ import hashlib
 import math
 import os
 
-from . import running, start, wear
+from . import hotelling, running, start, wear
 
 TOOL_VERSION = "1"
 RATE_COLUMNS = ("energy_kJh", "co2_gh", "nox_gh", "co_gh", "thc_gh", "pm25_gh", "fuel_gh", "fuel_mlh")
@@ -99,6 +111,20 @@ def checked_starts(cls, rates):
     return rates
 
 
+def checked_hotelling(cls, rates, mix):
+    """Hotelling rates of a class, refused when a value is not a finite number or is negative, or when an opMode the
+    mix gives a share of an hour has no energy (a hotelling hour would then be partly missing)."""
+    for op, values in rates.items():
+        for k, v in values.items():
+            if v is not None and not (math.isfinite(v) and v >= 0.0):
+                raise ValueError("hotelling rate %s of opMode %d is %r for class %s" % (k, op, v, cls.name()))
+    for op in hotelling.MODES:
+        if mix[op] > 0 and not rates[op]["energy_kJh"] > 0:
+            raise KeyError("class %s: hotelling opMode %d has a share of %r of a hotelling hour but no energy rate"
+                           % (cls.name(), op, mix[op]))
+    return rates
+
+
 def compute(db, sc, classes):
     """Everything the data directory holds, or raise ValueError naming every class that cannot be built."""
     failures = {}
@@ -119,16 +145,23 @@ def compute(db, sc, classes):
             attempt(c, lambda: running.warm(db, [c]))
     start.warm(db, sc, [c for c in classes if c.name() not in failures])
     wear.warm(db, sc, [c for c in classes if c.name() not in failures])
+    hotelling.warm(db, sc, [c for c in classes if c.name() not in failures])
     ac_hour = {}
     for h, cid in enumerate(sc.hourToCondition):
         ac_hour.setdefault(cid, h)
-    rates, starts, wears, pm10 = {}, {}, {}, {}
+    rates, starts, wears, pm10, hotels, mixes = {}, {}, {}, {}, {}, {}
     for c in classes:
         if c.name() in failures:
             continue
         p = attempt(c, lambda: wear.pm10_ratios(db, c, sc))
         if p is not None:
             pm10[c.name()] = p
+        mix = attempt(c, lambda: hotelling.hotelling_mix(db, c, sc))
+        if mix is not None:
+            mixes[c.name()] = mix
+            p = attempt(c, lambda: hotelling.pm10_ratios(db, c, sc))
+            if p is not None:
+                pm10.setdefault(c.name(), {}).update(p)
         for cond in sc.conditions:
             r = attempt(c, lambda: running.running_rates(db, sc, c, cond, hour=ac_hour[cond.id], with_fuel=True))
             if r is not None:
@@ -139,6 +172,11 @@ def compute(db, sc, classes):
             w = attempt(c, lambda: wear.wear_rates(db, sc, c, cond, hour=ac_hour[cond.id]))
             if w is not None:
                 wears[(c.name(), cond.id)] = w
+            if mix is not None:
+                h = attempt(c, lambda: checked_hotelling(
+                    c, hotelling.hotelling_rates(db, sc, c, cond, hour=ac_hour[cond.id]), mix))
+                if h is not None:
+                    hotels[(c.name(), cond.id)] = h
     soak = {}
     for st in sorted({c.sourceType for c in classes}):
         try:
@@ -151,7 +189,7 @@ def compute(db, sc, classes):
         if len(items) > MAX_REPORTED_CLASSES:
             text += "; and %d more classes failed" % (len(items) - MAX_REPORTED_CLASSES)
         raise ValueError(text)
-    return physics, rates, ac_hour, starts, soak, wears, pm10
+    return physics, rates, ac_hour, starts, soak, wears, pm10, hotels, mixes
 
 
 def _num(v):
@@ -164,7 +202,7 @@ def _rate(v):
 
 def write(out, db, sc, classes, dump_path, moves_version):
     """Write the data directory to out (created if needed). Nothing is written when any class fails."""
-    physics, rates, ac_hour, starts, soak, wears, pm10 = compute(db, sc, classes)
+    physics, rates, ac_hour, starts, soak, wears, pm10, hotels, mixes = compute(db, sc, classes)
     os.makedirs(out, exist_ok=True)
 
     def table(name, header, rows):
@@ -178,7 +216,8 @@ def write(out, db, sc, classes, dump_path, moves_version):
         ("moves_version", moves_version), ("db_name", db.name), ("db_sha256", file_sha256(dump_path)),
         ("county", sc.county), ("year", sc.year), ("month", sc.month),
         ("day_type", "weekday" if sc.dayType == 5 else "weekend"),
-        ("start_tables", 1), ("wear_tables", 1), ("tool_version", TOOL_VERSION), ("created", created),
+        ("start_tables", 1), ("wear_tables", 1), ("hotelling_tables", 1), ("tool_version", TOOL_VERSION),
+        ("created", created),
         ("ac_hour_rule", "rates use the first hour mapped to each condition (ac_hour in condition_values.csv)")])
     table("conditions.csv", ("hour", "condition"), list(enumerate(sc.hourToCondition)))
     table("condition_values.csv", ("condition", "tempF", "rh", "pressure_inhg", "ac_hour"),
@@ -197,5 +236,12 @@ def write(out, db, sc, classes, dump_path, moves_version):
     table("wear.csv", ("class", "condition", "process", "opMode", "pm25_gh"),
           [(c.name(), cond.id, process, op, _rate(v)) for c in classes for cond in sc.conditions
            for process in ("brake", "tire") for op, v in sorted(wears[(c.name(), cond.id)][process].items())])
-    table("pm10.csv", ("class",) + tuple(name for name, _ in wear.PM10_PPS),
-          [(c.name(),) + tuple(_rate(pm10[c.name()][name]) for name, _ in wear.PM10_PPS) for c in classes])
+    pm10_columns = tuple(name for name, _ in wear.PM10_PPS + hotelling.PM10_PPS)
+    table("pm10.csv", ("class",) + pm10_columns,
+          [(c.name(),) + tuple(_rate(pm10[c.name()].get(name)) for name in pm10_columns) for c in classes])
+    hotelling_classes = [c for c in classes if c.name() in mixes]
+    table("hotelling.csv", ("class", "condition", "opMode") + RATE_COLUMNS,
+          [(c.name(), cond.id, op) + tuple(_rate(hotels[(c.name(), cond.id)][op][k]) for k in RATE_COLUMNS)
+           for c in hotelling_classes for cond in sc.conditions for op in hotelling.MODES])
+    table("hotelling_mix.csv", ("class", "opMode", "fraction"),
+          [(c.name(), op, _rate(mixes[c.name()][op])) for c in hotelling_classes for op in hotelling.MIX_MODES])

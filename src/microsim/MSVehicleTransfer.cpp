@@ -148,7 +148,12 @@ MSVehicleTransfer::checkInsertions(SUMOTime time) {
                 // after a parking stop over shutOffStopDuration the stop is still latched (EnergyParams::isEngineOff): no emissions
                 const SUMOEmissionClass ec = desc.myVeh->getVehicleType().getEmissionClass();
                 if (PollutantsInterface::needsState(ec)) {
-                    PollutantsInterface::updateState(ec, desc.myVeh->getEmissionParameters(), SIMSTEP, 0., 0.);
+                    try {
+                        PollutantsInterface::updateState(ec, desc.myVeh->getEmissionParameters(), SIMSTEP, 0., 0.);
+                    } catch (const ProcessError& e) {
+                        // the model refuses a stop it cannot evaluate (MOVES hotelling without its tables): name the vehicle
+                        throw ProcessError(TLF("Vehicle '%': %", desc.myVeh->getID(), e.what()));
+                    }
                 }
                 desc.myVeh->workOnIdleReminders();
                 if (!desc.myVeh->signalSet(MSVehicle::VEH_SIGNAL_BLINKER_LEFT | MSVehicle::VEH_SIGNAL_BLINKER_RIGHT)) {

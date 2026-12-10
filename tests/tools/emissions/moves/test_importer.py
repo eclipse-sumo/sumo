@@ -118,7 +118,11 @@ class TestImport(ImporterCase):
                                   "pm25_g", "fuel_g", "fuel_ml"],
                    "soak.csv": ["sourceType", "hour", "opMode", "fraction"],
                    "wear.csv": ["class", "condition", "process", "opMode", "pm25_gh"],
-                   "pm10.csv": ["class", "exhaust_running", "exhaust_start", "brake", "tire"]}
+                   "pm10.csv": ["class", "exhaust_running", "exhaust_start", "brake", "tire", "hotelling_200",
+                                "hotelling_201", "hotelling_203"],
+                   "hotelling.csv": ["class", "condition", "opMode", "energy_kJh", "co2_gh", "nox_gh", "co_gh",
+                                     "thc_gh", "pm25_gh", "fuel_gh", "fuel_mlh"],
+                   "hotelling_mix.csv": ["class", "opMode", "fraction"]}
         for name, header in headers.items():
             self.assertEqual(read_csv(self.file(name))[0], header, name)
         # fuel mass and volume are written per mode: there is no per-class energy content or density table
@@ -130,6 +134,7 @@ class TestImport(ImporterCase):
         self.assertEqual(meta["moves_version"], "MOVES6.0.0")
         self.assertEqual(meta["start_tables"], "1")
         self.assertEqual(meta["wear_tables"], "1")
+        self.assertEqual(meta["hotelling_tables"], "1")
         self.assertIn("first hour", meta["ac_hour_rule"])
         for key in ("db_name", "tool_version", "created"):
             self.assertTrue(meta[key], key)
@@ -181,8 +186,62 @@ class TestImport(ImporterCase):
         self.assertEqual(got, {(p, op): v for p in ("brake", "tire") for op, v in want[p].items()})
         self.assertEqual({op for (p, op), v in got.items() if p == "brake" and v > 0}, set(BRAKE_MODES))
         self.assertEqual(read_csv(self.file("pm10.csv")),
-                         [["class", "exhaust_running", "exhaust_start", "brake", "tire"],
-                          [CLS, "1.2", "1.3", "3.0", "5.0"]])
+                         [["class", "exhaust_running", "exhaust_start", "brake", "tire", "hotelling_200",
+                           "hotelling_201", "hotelling_203"],
+                          [CLS, "1.2", "1.3", "3.0", "5.0", "", "", ""]])
+
+    def truck_import(self, t, *classes):
+        write_dump(t, self.dump)
+        with open(self.classes, "w") as f:
+            f.write("".join(c + "\n" for c in classes))
+        code, _, err = run_cli(*self.args())
+        self.assertEqual(code, 0, err)
+
+    def test_hotelling_tables_exact_headers(self):
+        # The C++ helper weights the hotelling rates of opModes 200, 201 and 203 by the class's mix for every hour's
+        # condition: each hotelling class needs a full block per condition (a missing row would be a load error) in
+        # running.csv's quantities, and its mix of all four opModes (204, engine off, completes the hour). The values
+        # are the hotelling chain's at the condition's A/C hour, and pm10.csv carries the hotelling PM10 ratios.
+        from emissions.moves import hotelling
+        from test_hotelling import TRUCK, truck_world
+        t = truck_world()
+        t["temperatureadjustment"][1].append([190, 2, 0, 1950, 2060, 0.01, 0.0])   # so 60 F and 90 F differ
+        self.truck_import(t, TRUCK.name())
+        rows = read_csv(self.file("hotelling.csv"))
+        self.assertEqual(rows[0], ["class", "condition", "opMode", "energy_kJh", "co2_gh", "nox_gh", "co_gh",
+                                   "thc_gh", "pm25_gh", "fuel_gh", "fuel_mlh"])
+        self.assertEqual([(r[0], r[1], r[2]) for r in rows[1:]],
+                         [(TRUCK.name(), cond, op) for cond in ("0", "1") for op in ("200", "201", "203")])
+        db = movesdb.open_dump(self.dump)
+        sc = Scenario(9001, 2024, 5, 5, [Condition(0, 60, 50), Condition(1, 90, 40)],
+                      [1 if h == 16 else 0 for h in range(24)])
+        want = hotelling.hotelling_rates(db, sc, TRUCK, sc.conditions[1], hour=16)
+        for r in rows[1:]:
+            if r[1] == "1":
+                self.assertEqual(r[3:], [repr(want[int(r[2])][k]) for k in rows[0][3:]], r[2])
+        self.assertNotEqual([r[3:] for r in rows[1:4]], [r[3:] for r in rows[4:]])   # 60 F and 90 F differ
+        self.assertEqual(read_csv(self.file("hotelling_mix.csv")),
+                         [["class", "opMode", "fraction"], [TRUCK.name(), "200", "0.5"], [TRUCK.name(), "201", "0.25"],
+                          [TRUCK.name(), "203", "0.05"], [TRUCK.name(), "204", "0.2"]])
+        self.assertEqual(read_csv(self.file("pm10.csv"))[1][5:], ["1.08", "1.09", "1.09"])
+
+    def test_only_source_type_62_gets_hotelling_rows(self):
+        # MOVES hotels long-haul trucks (source type 62) only, and only those whose fuel has mix rows: a gasoline truck
+        # (no gasoline rows), and a car even when its fuel has rows, get no hotelling rows, no mix and no hotelling PM10
+        # ratios (empty cells); SUMO reads "no mix" as "not a hotelling class".
+        from test_hotelling import GAS_TRUCK, TRUCK, hotelling_mix_rows, truck_world
+        self.truck_import(truck_world(), CLS, TRUCK.name(), GAS_TRUCK.name())
+        self.assertEqual({r[0] for r in read_csv(self.file("hotelling.csv"))[1:]}, {TRUCK.name()})
+        self.assertEqual({r[0] for r in read_csv(self.file("hotelling_mix.csv"))[1:]}, {TRUCK.name()})
+        pm10 = {r[0]: r[5:] for r in read_csv(self.file("pm10.csv"))[1:]}
+        self.assertEqual(pm10, {CLS: ["", "", ""], GAS_TRUCK.name(): ["", "", ""],
+                                TRUCK.name(): ["1.08", "1.09", "1.09"]})
+        t = truck_world()   # now gasoline hotels too, at least for trucks
+        t["hotellingactivitydistribution"][1].extend(
+            hotelling_mix_rows(990000, 1, [(1950, 2060, {200: 0.8, 201: 0.0, 203: 0.0, 204: 0.2})]))
+        self.truck_import(t, CLS, TRUCK.name())
+        self.assertEqual({r[0] for r in read_csv(self.file("hotelling.csv"))[1:]}, {TRUCK.name()})
+        self.assertEqual({r[0] for r in read_csv(self.file("hotelling_mix.csv"))[1:]}, {TRUCK.name()})
 
     def test_class_without_pm10_ratio_is_named_once(self):
         # PM10 has no fallback ratio: the import names the class (once) and writes nothing

@@ -52,6 +52,10 @@ const int FIRST_TIRE_MODE = 400;
 const int LAST_TIRE_MODE = 416;
 /// @brief the upper soak bounds [min] of the start operating modes 101 to 107 (operatingMode); 108 is any longer soak
 const double SOAK_BOUNDS[] = {6., 30., 60., 90., 120., 360., 720.};
+/// @brief the source type that hotels (combination long-haul truck), its hotelling operating modes (204: all off)
+const int HOTELLING_SOURCE_TYPE = 62;
+const int HOTELLING_MODES[] = {200, 201, 203};
+const int HOTELLING_OFF = 204;
 
 /// @brief the fuel type field of a class name sourceType_regClass_fuelType_engTech_modelYear, -1 if it has none
 int
@@ -67,6 +71,8 @@ fuelTypeOfClass(const std::string& name) {
 /// @brief a parsed CSV file: the header was checked, every row has as many cells as the header
 struct Table {
     std::string file;
+    /// @brief whether the header has the optional columns (readTable)
+    bool hasOptional = false;
     std::vector<std::vector<std::string> > rows;
     std::vector<int> lines;
 
@@ -106,8 +112,12 @@ struct Table {
     }
 };
 
+/// @brief reads a CSV file whose header is the given one, or that followed by the optional columns (a later format)
 Table
-readTable(const std::string& dir, const std::string& name, const std::vector<std::string>& header) {
+readTable(const std::string& dir, const std::string& name, const std::vector<std::string>& header,
+          const std::vector<std::string>& optional = std::vector<std::string>()) {
+    std::vector<std::string> extended = header;
+    extended.insert(extended.end(), optional.begin(), optional.end());
     Table t;
     t.file = dir + "/" + name;
     LineReader lr(t.file);
@@ -125,13 +135,17 @@ readTable(const std::string& dir, const std::string& name, const std::vector<std
         std::vector<std::string> cells = StringTokenizer(text, ",").getVector();
         if (first) {
             first = false;
-            if (cells != header) {
-                throw InvalidArgument(t.file + ": expected the header '" + joinToString(header, ",") + "' but found '" + text + "'.");
+            t.hasOptional = !optional.empty() && cells == extended;
+            if (cells != header && !t.hasOptional) {
+                throw InvalidArgument(t.file + ": expected the header '" + joinToString(header, ",") + "'"
+                                      + (optional.empty() ? "" : " or '" + joinToString(extended, ",") + "'")
+                                      + " but found '" + text + "'.");
             }
             continue;
         }
-        if (cells.size() != header.size()) {
-            throw InvalidArgument(t.file + ":" + toString(line) + ": expected " + toString(header.size()) + " cells but found " + toString(cells.size()) + ".");
+        const size_t numCells = t.hasOptional ? extended.size() : header.size();
+        if (cells.size() != numCells) {
+            throw InvalidArgument(t.file + ":" + toString(line) + ": expected " + toString(numCells) + " cells but found " + toString(cells.size()) + ".");
         }
         t.rows.push_back(cells);
         t.lines.push_back(line);
@@ -159,6 +173,8 @@ HelpersMOVES::HelpersMOVES() :
     myHaveSoak(false),
     myHaveWear(false),
     myHavePM10(false),
+    myHaveHotelling(false),
+    myHotellingThreshold(3600.),
     myPMComposition(PMComposition::EXHAUST),
     myPM10(false),
     myUniformCondition(true),
@@ -313,7 +329,9 @@ HelpersMOVES::load(const std::string& dir) {
     }
     const bool havePM10 = FileHelpers::isReadable(dir + "/pm10.csv");
     if (havePM10) {
-        const Table pm10 = readTable(dir, "pm10.csv", {"class", "exhaust_running", "exhaust_start", "brake", "tire"});
+        // the hotelling columns are written since hotelling, empty for a class that does not hotel
+        const std::vector<std::string> hotellingColumns = {"hotelling_200", "hotelling_201", "hotelling_203"};
+        const Table pm10 = readTable(dir, "pm10.csv", {"class", "exhaust_running", "exhaust_start", "brake", "tire"}, hotellingColumns);
         const std::vector<std::string> columns = {"exhaust_running", "exhaust_start", "brake", "tire"};
         for (size_t i = 0; i < pm10.rows.size(); i++) {
             const auto it = data.find(pm10.rows[i][0]);
@@ -323,6 +341,60 @@ HelpersMOVES::load(const std::string& dir) {
             it->second.hasPM10 = true;
             for (int j = 0; j < 4; j++) {
                 it->second.pm10[j] = pm10.nonNegative(i, j + 1, columns[j]);
+            }
+            const std::vector<std::string>& row = pm10.rows[i];
+            if (pm10.hasOptional && !(row[5].empty() && row[6].empty() && row[7].empty())) {
+                it->second.hasHotellingPM10 = true;
+                for (int j = 0; j < NUM_HOTELLING_MODES; j++) {
+                    it->second.hotellingPM10[j] = pm10.nonNegative(i, j + 5, hotellingColumns[j]);
+                }
+            }
+        }
+    }
+    // the hotelling tables are optional (a data directory written before hotelling has none); a hotelling stop without
+    // them is an error (updateState)
+    const bool haveHotelling = FileHelpers::isReadable(dir + "/hotelling.csv") && FileHelpers::isReadable(dir + "/hotelling_mix.csv");
+    if (haveHotelling) {
+        const Table hotelling = readTable(dir, "hotelling.csv", {"class", "condition", "opMode", "energy_kJh", "co2_gh", "nox_gh", "co_gh", "thc_gh", "pm25_gh", "fuel_gh", "fuel_mlh"});
+        for (size_t i = 0; i < hotelling.rows.size(); i++) {
+            const auto it = data.find(hotelling.rows[i][0]);
+            if (it == data.end()) {
+                throw hotelling.error(i, "class '" + hotelling.rows[i][0] + "' has no row in physics.csv");
+            }
+            const int mode = hotelling.integer(i, 2);
+            const int index = (int)(std::find(std::begin(HOTELLING_MODES), std::end(HOTELLING_MODES), mode) - std::begin(HOTELLING_MODES));
+            if (index == NUM_HOTELLING_MODES) {
+                throw hotelling.error(i, "unknown hotelling operating mode " + toString(mode));
+            }
+            Rates& r = it->second.hotelling[hotelling.integer(i, 1)][index];
+            r.present = true;
+            r.energy = hotelling.nonNegative(i, 3, "energy_kJh");
+            r.co2 = hotelling.nonNegative(i, 4, "co2_gh");
+            r.nox = hotelling.nonNegative(i, 5, "nox_gh");
+            r.co = hotelling.nonNegative(i, 6, "co_gh");
+            r.thc = hotelling.nonNegative(i, 7, "thc_gh");
+            r.pm25 = hotelling.nonNegative(i, 8, "pm25_gh");
+            r.fuel = hotelling.nonNegative(i, 9, "fuel_gh");
+            r.hasVolume = !hotelling.rows[i][10].empty();
+            if (r.hasVolume) {
+                r.fuelVolume = hotelling.nonNegative(i, 10, "fuel_mlh");
+            }
+        }
+        const Table mix = readTable(dir, "hotelling_mix.csv", {"class", "opMode", "fraction"});
+        for (size_t i = 0; i < mix.rows.size(); i++) {
+            const auto it = data.find(mix.rows[i][0]);
+            if (it == data.end()) {
+                throw mix.error(i, "class '" + mix.rows[i][0] + "' has no row in physics.csv");
+            }
+            const int mode = mix.integer(i, 1);
+            const int index = (int)(std::find(std::begin(HOTELLING_MODES), std::end(HOTELLING_MODES), mode) - std::begin(HOTELLING_MODES));
+            if (index == NUM_HOTELLING_MODES && mode != HOTELLING_OFF) {
+                throw mix.error(i, "unknown hotelling operating mode " + toString(mode));
+            }
+            const double fraction = mix.nonNegative(i, 2, "fraction");
+            it->second.hotels = true;
+            if (index < NUM_HOTELLING_MODES) {
+                it->second.hotellingMix[index] = fraction;
             }
         }
     }
@@ -344,6 +416,7 @@ HelpersMOVES::load(const std::string& dir) {
     myHaveSoak = haveSoak;
     myHaveWear = haveWear;
     myHavePM10 = havePM10;
+    myHaveHotelling = haveHotelling;
     mySoak = std::move(soak);
     myDir = dir;
     WRITE_MESSAGEF(TL("Loaded MOVES data from '%' (moves_version %, db_name %, county %, year %, month %)."),
@@ -387,6 +460,12 @@ HelpersMOVES::getClassByName(const std::string& eClass, const SUMOVehicleClass /
         throw ProcessError();
     }
     myPM10 = size == 10.;
+    const double threshold = oc.exists("moves.hotelling-threshold") ? oc.getFloat("moves.hotelling-threshold") : 3600.;
+    if (!std::isfinite(threshold) || threshold < 0.) {
+        WRITE_ERROR("Invalid value '" + oc.getValueString("moves.hotelling-threshold") + "' for option moves.hotelling-threshold: use a number of seconds that is not negative.");
+        throw ProcessError();
+    }
+    myHotellingThreshold = threshold;
     if (myPMComposition != PMComposition::EXHAUST && !myHaveWear) {
         WRITE_ERROR("The option moves.pm " + pm + " needs brake and tire wear rates, but the MOVES data directory '" + myDir + "' has no wear.csv (write it again with tools/emissions/moves/importer.py).");
         throw ProcessError();
@@ -445,6 +524,21 @@ HelpersMOVES::getClassByName(const std::string& eClass, const SUMOVehicleClass /
     }
     if (myHavePM10 && !cd.hasPM10) {
         throw InvalidArgument("MOVES class '" + eClass + "' has no row in '" + myDir + "/pm10.csv'.");
+    }
+    if (cd.hotels) {
+        // every condition the hours map to needs the rates of every hotelling mode
+        for (const int condition : std::set<int>(myHourCondition.begin(), myHourCondition.end())) {
+            const auto hit = cd.hotelling.find(condition);
+            for (int i = 0; i < NUM_HOTELLING_MODES; i++) {
+                if (hit == cd.hotelling.end() || !hit->second[i].present) {
+                    throw InvalidArgument("MOVES class '" + eClass + "' in '" + myDir + "/hotelling.csv' has no hotelling rates for opMode " + toString(HOTELLING_MODES[i]) + " (condition " + toString(condition) + ").");
+                }
+            }
+        }
+        if (myPM10 && !cd.hasHotellingPM10) {
+            WRITE_ERROR("The option moves.pm-size 10 needs the hotelling PM10 ratios of MOVES class '" + eClass + "', but '" + myDir + "/pm10.csv' has none (write it again with tools/emissions/moves/importer.py).");
+            throw ProcessError();
+        }
     }
     // the class number shares the low 16 bits with HEAVY_BIT
     const int heavyBit = PollutantsInterface::HEAVY_BIT;
@@ -621,25 +715,39 @@ HelpersMOVES::updateState(const SUMOEmissionClass c, EnergyParams* param, const 
         }
         st->offSince = -1;
     } else if (st->offSince < 0) {
+        if (!myHaveHotelling && cd.sourceType == HOTELLING_SOURCE_TYPE && param->getStopDuration() >= myHotellingThreshold) {
+            // without the hotelling tables it is unknown whether the truck hotels: which fuels have a mix is in them
+            throw ProcessError("Cannot decide whether MOVES class '" + myEmissionClassStrings.getString(c) + "' hotels at a stop of " + toString(param->getStopDuration()) + " s: the data directory '" + myDir + "' has no hotelling.csv and hotelling_mix.csv, so every class of source type 62 is refused at such a stop, whatever its fuel (write it again with tools/emissions/moves/importer.py, or keep every stop engine off with --moves.hotelling-threshold 1e9).");
+        }
         // the period began in the first step after the last call: this one for a lane stop, the first parked step
         // for a vehicle that was parked off the road (no calls while parked)
         st->offSince = st->started ? st->lastCallTime + DELTA_T : t;
+        if (st->offSince < t && isHotelling(cd, param)) {
+            // a parking off the road: no consumer asked the model since offSince (for a lane stop offSince is t)
+            bookParked(c, *st, st->offSince, t);
+        }
     }
     const long long second = (long long)std::floor(t / 1000.);
     const bool wholeSecond = t % 1000 == 0;
     // the spacing of the calls is the step length, or the gap the vehicle's previous two calls had if that is larger
-    // (emissionsDrivingCycle never sets the step length, its trajectory rows have their own spacing)
+    // (emissionsDrivingCycle never sets the step length, its trajectory rows have their own spacing). A gap that
+    // cleared the history is the spacing only if the next gap confirms it (a slow trajectory's rows); after an
+    // absence (a teleport, a parking) a shorter gap is judged by the step length alone
     const SUMOTime gap = t - st->lastCallTime;
-    const SUMOTime limit = MAX2((SUMOTime)1500, MAX2(DELTA_T, st->lastCallGap) + 500);
+    const SUMOTime spacing = st->lastCallGapReset && gap < st->lastCallGap - 500 ? 0 : st->lastCallGap;
+    const SUMOTime limit = MAX2((SUMOTime)1500, MAX2(DELTA_T, spacing) + 500);
+    bool reset = false;
     if (st->started && st->numSamples > 0) {
         if (gap > limit) {
             st->started = false;   // a teleport or a long absence: the history is not the vehicle's
+            reset = true;
         } else if (gap > 1000 && DELTA_T <= 1000 && !myWarnedSparseRows.exchange(true)) {
             WRITE_WARNING(TL("MOVES operating modes are approximate for rows more than 1 s apart: they are sampled once per row."));
         }
     }
     if (st->numSamples > 0) {
         st->lastCallGap = gap;
+        st->lastCallGapReset = reset;
     }
     st->lastCallTime = t;
     if (!st->started) {
@@ -762,15 +870,54 @@ HelpersMOVES::exhaust(const SUMOEmissionClass c, const ClassData& cd, const Poll
                       const double startFactor) const {
     double result = emission(c, cd, e, getRates(cd, condition, mode), SECONDS_PER_HOUR) * runningFactor;
     if (st != nullptr && st->start.present) {
-        // the step [lastCallTime, lastCallTime + DELTA_T) carries the share of the start second it overlaps: with the
-        // device's factor DELTA_T the steps of that second sum to one start (each step of a dividing length gets it all)
-        const SUMOTime overlap = MIN2(st->lastCallTime + DELTA_T, (SUMOTime)(st->startSecond + 1) * 1000)
-                                 - MAX2(st->lastCallTime, (SUMOTime)st->startSecond * 1000);
-        if (overlap > 0) {
-            result += emission(c, cd, e, st->start, 1.) * ((double)overlap / (double)DELTA_T) * startFactor;
+        // the steps of the start second sum to one start (each step of a dividing length gets it all)
+        const double share = secondShare(*st, st->startSecond);
+        if (share > 0.) {
+            result += emission(c, cd, e, st->start, 1.) * share * startFactor;
         }
     }
     return result;
+}
+
+
+double
+HelpersMOVES::secondShare(const OpModeState& st, const long long second) const {
+    // the step [lastCallTime, lastCallTime + DELTA_T) carries the share of the second it overlaps
+    const SUMOTime overlap = MIN2(st.lastCallTime + DELTA_T, (SUMOTime)(second + 1) * 1000)
+                             - MAX2(st.lastCallTime, (SUMOTime)second * 1000);
+    return overlap > 0 ? (double)overlap / (double)DELTA_T : 0.;
+}
+
+
+double
+HelpersMOVES::parkedShare(const OpModeState* st, const PollutantsInterface::EmissionType e, const bool pmComponent) const {
+    if (st == nullptr || !st->parkedPresent) {
+        return 0.;
+    }
+    // a mass spread over one second is that mass per second there
+    return (pmComponent ? st->parkedPM : st->parked[e]) * secondShare(*st, st->parkedSecond);
+}
+
+
+void
+HelpersMOVES::bookParked(const SUMOEmissionClass c, OpModeState& st, const SUMOTime from, const SUMOTime to) const {
+    const ClassData& cd = *myClasses.at(c);
+    st.parked.fill(0.);
+    st.parkedPM = 0.;
+    for (SUMOTime begin = from; begin < to;) {
+        // the part up to the end of begin's hour of the day (the hour of hourAt), at most to
+        const double hourEnd = (std::floor((STEPS2TIME(begin) + myTimeOffset) / SECONDS_PER_HOUR) + 1.) * SECONDS_PER_HOUR - myTimeOffset;
+        const SUMOTime end = MIN2(to, MAX2(begin + 1, (SUMOTime)std::ceil(hourEnd * 1000.)));
+        const int condition = conditionAt(begin);
+        const double seconds = STEPS2TIME(end - begin);
+        for (int e = 0; e <= PollutantsInterface::ELEC; e++) {
+            st.parked[e] += hotelling(c, cd, (PollutantsInterface::EmissionType)e, condition, false) * seconds;
+        }
+        st.parkedPM += hotelling(c, cd, PollutantsInterface::PM_X, condition, myPM10) * seconds;
+        begin = end;
+    }
+    st.parkedPresent = true;
+    st.parkedSecond = (long long)std::ceil(to / 1000.);
 }
 
 
@@ -787,6 +934,11 @@ HelpersMOVES::getPMComponents(const SUMOEmissionClass c, const double v, const d
     if (param == nullptr || !param->isEngineOff()) {
         pm.exhaust = exhaust(c, cd, PollutantsInterface::PM_X, mode, condition, st, myPM10 ? cd.pm10[0] : 1.,
                              myPM10 ? cd.pm10[1] : 1.);
+    } else if (isHotelling(cd, param)) {
+        pm.exhaust = hotelling(c, cd, PollutantsInterface::PM_X, condition, myPM10);
+    }
+    if (param == nullptr || !param->isEngineOff() || isHotelling(cd, param)) {
+        pm.exhaust += parkedShare(st, PollutantsInterface::PM_X, true);
     }
     // wear follows the motion: standing on the road has the stopped rates (501, 400), parked off the road none
     if (myHaveWear && (param == nullptr || !param->isParking())) {
@@ -835,16 +987,47 @@ HelpersMOVES::compute(const SUMOEmissionClass c, const PollutantsInterface::Emis
                 return pm.exhaust;
         }
     }
-    if (param != nullptr && param->isEngineOff()) {
+    const ClassData& cd = *myClasses.at(c);
+    const bool hotels = param != nullptr && param->isEngineOff() && isHotelling(cd, param);
+    if (param != nullptr && param->isEngineOff() && !hotels) {
         return 0.;
     }
-    const ClassData& cd = *myClasses.at(c);
     const OpModeState* const st = stateOf(param);
     int mode;
     int tireMode;
     int condition;
     currentModes(cd, v, a, slope, st, mode, tireMode, condition);
-    return exhaust(c, cd, e, mode, condition, st, 1., 1.);
+    return (hotels ? hotelling(c, cd, e, condition, false) : exhaust(c, cd, e, mode, condition, st, 1., 1.))
+           + parkedShare(st, e, false);
+}
+
+
+bool
+HelpersMOVES::isHotelling(const ClassData& cd, const EnergyParams* param) const {
+    // the latched planned duration is that of the stop's begin, so the decision holds for the whole stop
+    return cd.hotels && myHaveHotelling && param != nullptr && param->isOff() && param->getStopDuration() >= myHotellingThreshold;
+}
+
+
+double
+HelpersMOVES::hotelling(const SUMOEmissionClass c, const ClassData& cd, const PollutantsInterface::EmissionType e,
+                        const int condition, const bool pm10) const {
+    // getClassByName checked that every condition of the hours has every hotelling mode
+    const std::array<Rates, NUM_HOTELLING_MODES>& rates = cd.hotelling.at(condition);
+    double result = 0.;
+    for (int i = 0; i < NUM_HOTELLING_MODES; i++) {
+        const double f = cd.hotellingMix[i];
+        if (f == 0.) {
+            continue;
+        }
+        if (e == PollutantsInterface::ELEC && i == SHORE_POWER) {
+            // shore power is grid electricity for any fuel, at the plug (ruling R1): kJ/h -> Wh/s
+            result += f * rates[i].energy / 3.6 / SECONDS_PER_HOUR;
+        } else {
+            result += f * emission(c, cd, e, rates[i], SECONDS_PER_HOUR) * (pm10 && e == PollutantsInterface::PM_X ? cd.hotellingPM10[i] : 1.);
+        }
+    }
+    return result;
 }
 
 

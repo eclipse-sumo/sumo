@@ -4656,7 +4656,12 @@ MSVehicle::executeMove() {
     // below, the end-of-step outputs, TraCI) then sees the state belonging to the step's begin time.
     // Mesoscopic vehicles never get here and keep the stateless fallback of the model.
     if (PollutantsInterface::needsState(myType->getEmissionClass())) {
-        PollutantsInterface::updateState(myType->getEmissionClass(), getEmissionParameters(), SIMSTEP, getSpeed(), getSlope());
+        try {
+            PollutantsInterface::updateState(myType->getEmissionClass(), getEmissionParameters(), SIMSTEP, getSpeed(), getSlope());
+        } catch (const ProcessError& e) {
+            // the model refuses a stop it cannot evaluate (MOVES hotelling without its tables): name the vehicle
+            throw ProcessError(TLF("Vehicle '%': %", getID(), e.what()));
+        }
     }
 
     // Maximum safe velocity
