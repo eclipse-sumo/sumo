@@ -443,16 +443,29 @@ def writeTrains(options, trains, trainParts, stops, ocpInfos):
                             if options.verbose:
                                 print("No connection for train '%s' between stops '%s' and '%s'" % (
                                     trainID, ocp.stopID, ocpID2))
-
                 onDemand = ''
                 if ocp.stopDescription and ocp.stopDescription[0].stopOnRequest == "true":
                     onDemand += ' onDemand="true"'
+                                
+                stopParams = []
+                if 'published' in ocp.timesDict:
+                    published = ocp.timesDict['published']
+                    if published.arrival:
+                        stopParams.append(("published.arrival", published.arrival))
+                    if published.departure:
+                        stopParams.append(("published.departure", published.departure))
 
                 extra = '  <!-- %s -->' % ocpInfos[ocp.ocpRef].attr_name
 
-                fout.write(' ' * 8 + '<%sstop trainStop="%s" %s%s%s%s%s%s%s/%s>%s\n' % (
-                    commentStart, ocp.stopID, arrival, until, actual, speed,
-                    onDemand, lineAttr, jumpAttr, commentEnd, extra))
+                if stopParams and not commentStart:
+                    fout.write(' ' * 8 + '<stop trainStop="%s" %s%s%s%s%s%s%s>%s\n' % (
+                        ocp.stopID, arrival, until, actual, speed, lineAttr, jumpAttr, onDemand, extra))
+                    for kv in stopParams:
+                        fout.write(' ' * 12 + '<param key="%s" value="%s"/>\n' % kv)
+                    fout.write(' ' * 8 + '</stop>\n')
+                else:
+                    fout.write(' ' * 8 + '<%sstop trainStop="%s" %s%s%s%s%s%s%s/%s>%s\n' % (
+                        commentStart, ocp.stopID, arrival, until, actual, speed, lineAttr, jumpAttr, onDemand, commentEnd, extra))
 
             for kv in t.params.items():
                 fout.write(' ' * 8 + '<param key="%s" value="%s"/>\n' % kv)
