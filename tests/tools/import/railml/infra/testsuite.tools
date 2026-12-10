@@ -4,3 +4,5 @@
 # block posts become stops only with -w
 waypoints
 no_waypoints
+
+input_errors
