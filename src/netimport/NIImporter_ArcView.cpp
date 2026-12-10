@@ -38,7 +38,7 @@
 #include <netbuild/NBNode.h>
 #include <netbuild/NBNodeCont.h>
 #include <netimport/NINavTeqHelper.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/common/FileHelpers.h>
 #include "NILoader.h"
 #include "NIImporter_ArcView.h"

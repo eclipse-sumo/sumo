@@ -1,0 +1,11 @@
+<edgedata>
+    <interval begin="0" end="4">
+        <edge id="153" value="1"/>
+        <edge id="154" value="3"/>
+        <edge id="primary_180" value="1"/>
+        <edge id="primary_1" value="6"/>
+        <edge id="primary_179" value="3"/>
+        <edge id="131" value="9"/>
+        <edge id="158" value="1"/>
+    </interval>
+</edgedata>

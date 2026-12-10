@@ -323,6 +323,8 @@ setting `carFollowModel="Rail" trainType="<TYPE>"` in the `<vType>` definition. 
 These types model traction and rolling resistance for particular trains. To represent the behavior of arbitrary trains, the "custom" trainType may be used (see below).
 Alternatively, any other car following model may be used and configured with appropriate acceleration / deceleration parameters.
 
+Set `sigma` between 0 and 1 to model driving imperfections such as speed variation while cruising. The Rail model samples a proportional speed reduction within its braking bounds. The default is 0.
+
 ## Custom dynamics model with tabular data
 
 The vType attributes `speedTable`, `tractionTable` and `resistanceTable` can be used to specify a custom interpolation table for traction and resistance.

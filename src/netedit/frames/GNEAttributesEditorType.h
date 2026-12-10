@@ -24,8 +24,8 @@
 #include <map>
 #include <unordered_set>
 #include <netedit/frames/common/GNEGroupBoxModule.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
-#include <utils/xml/CommonXMLStructure.h>
+#include <utils/common/SUMOXMLDefinitions.h>
+#include <utils/handlers/CommonXMLStructure.h>
 
 // ===========================================================================
 // class declaration

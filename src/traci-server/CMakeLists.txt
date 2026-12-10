@@ -51,4 +51,7 @@ SET(traciserver_STAT_SRCS
 
 add_library(traciserver STATIC ${traciserver_STAT_SRCS})
 set_property(TARGET traciserver PROPERTY PROJECT_LABEL "z_traciserver")
+target_link_libraries(traciserver PUBLIC foreign_tcpip microsim microsim_lcmodels microsim_output microsim_traffic_lights
+                      microsim_transportables microsim_trigger utils_common utils_emissions utils_geom utils_options
+                      utils_shapes utils_sysframe utils_vehicle utils_xml)
 add_dependencies(traciserver generate-version-h)

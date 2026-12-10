@@ -362,7 +362,17 @@ public:
             }
             myPendingList.swap(stillPending);
         }
+        myBarrierTime = now;
         for (LiveMetric* c : myLiveMetrics) {
+            if (mySkipUnused && fullFill == 0 && c->metric[c->frontIndex] != nullptr && !c->used.load(std::memory_order_relaxed)) {
+                // no query used this metric since its last customization: skip it,
+                // the next query refills it from the efforts of this barrier (see repair)
+                c->stale.store(true, std::memory_order_release);
+                c->fullFills = 2;
+                continue;
+            }
+            c->used.store(false, std::memory_order_relaxed);
+            const int ff = MAX2(fullFill, c->fullFills);
             const int back = 1 - c->frontIndex;
             const std::vector<unsigned>& front = c->weight[c->frontIndex];
             // Fill from the live efforts, masking arcs the class is not
@@ -374,8 +384,8 @@ public:
             // approximation CHRouterWrapper makes per hierarchy; exact
             // per-vehicle randomization remains the domain of the exact
             // routers.
-            if (c->metric[back] == nullptr || fullFill > 0) {
-                if (fullFill == 2 || c->metric[c->frontIndex] == nullptr) {
+            if (c->metric[back] == nullptr || ff > 0) {
+                if (ff == 2 || c->metric[c->frontIndex] == nullptr) {
                     // first use of THIS type (streamed/late vType) or a
                     // permission flip: wholesale refill from the re-primed
                     // masks and live permissions. Only the flip invalidates
@@ -427,13 +437,23 @@ public:
                     }
                 }
                 if (changed > 0) {
-                    c->partial->customize(*c->metric[back]);
+                    if (changed * 64 > applied.size()) {
+                        // the partial customization costs much more per changed arc than the full one per arc,
+                        // so above about 1/64 of the arcs the full one is faster (and gives the same metric)
+                        c->metric[back]->customize();
+                    } else {
+                        c->partial->customize(*c->metric[back]);
+                    }
                 }
             }
             // publish lock-free: release store at the barrier, worker
             // acquire-loads on the hot path
             c->frontIndex = back;
             c->front.store(c->metric[back].get(), std::memory_order_release);
+            c->stale.store(false, std::memory_order_release);
+            if (c->fullFills > 0) {
+                c->fullFills--;
+            }
         }
         if (fullFill == 2) {
             // a permission flip's full refill matched every arc to the live
@@ -502,9 +522,24 @@ public:
         // stable slot assignment: FNV-1a over the id (std::hash is
         // implementation-defined and would break cross-platform test
         // reproducibility)
-        const LiveMetric* c = myEnsembleK == 1 ? it->second.front()
-                              : it->second[fnv1a(vehID) % myEnsembleK];
+        LiveMetric* c = slotOf(it->second, vehID);
+        use(c);
         return c->front.load(std::memory_order_acquire);
+    }
+
+    /// @brief refill the metric a query of this type and vehicle will use if a barrier
+    /// skipped it; call on the owner's thread before handing the query to another thread
+    void prepare(const K* key, const std::string& vehID) {
+        const auto it = myByKey.find(key);
+        if (it != myByKey.end() && !myMetricStale.load(std::memory_order_acquire)) {
+            use(slotOf(it->second, vehID));
+        }
+    }
+
+    /// @brief skip the metrics no query used since their last customization; exact only
+    /// without a deadband, where a metric is a function of the efforts
+    void setSkipUnused(bool skip) {
+        mySkipUnused = skip && !hasDeadband();
     }
 
     /// @brief whether any type has live metric state yet
@@ -605,7 +640,47 @@ private:
         /// @brief partial-customization worker (queue over the shared CCH);
         /// one per metric -- its queue is drained by every customize()
         std::shared_ptr<RoutingKit::CustomizableContractionHierarchyPartialCustomization> partial;
+        /// @brief whether a query used the metric since its last customization
+        std::atomic<bool> used{false};
+        /// @brief a barrier skipped the metric: refill it before a query uses it
+        std::atomic<bool> stale{false};
+        /// @brief how many of the next customizations must replace a whole buffer
+        int fullFills = 0;
     };
+
+    /// @brief the metric of a type's ensemble slot for a vehicle (see published)
+    LiveMetric* slotOf(const std::vector<LiveMetric*>& slots, const std::string& vehID) const {
+        return myEnsembleK == 1 ? slots.front() : slots[fnv1a(vehID) % myEnsembleK];
+    }
+
+    /// @brief mark a metric as used and refill it if a barrier skipped it (any thread)
+    void use(LiveMetric* c) {
+        if (!c->used.load(std::memory_order_relaxed)) {
+            c->used.store(true, std::memory_order_relaxed);
+        }
+        if (c->stale.load(std::memory_order_acquire)) {
+            repair(c);
+        }
+    }
+
+    /// @brief refill and customize a skipped metric from the efforts of the last barrier
+    /// and publish it; the next barrier copies it into the other buffer
+    void repair(LiveMetric* c) {
+        std::lock_guard<std::mutex> lock(myRepairLock);
+        if (!c->stale.load(std::memory_order_acquire)) {
+            return;
+        }
+        const int back = 1 - c->frontIndex;
+        myGraph->fillInputWeights(myFillEffort, c->vClass, c->refVehicle, myBarrierTime, c->weight[back]);
+        if (c->metric[back] == nullptr) {
+            c->metric[back] = std::make_shared<RoutingKit::CustomizableContractionHierarchyMetric>(myGraph->cch(), c->weight[back]);
+        }
+        c->metric[back]->customize();
+        c->frontIndex = back;
+        c->front.store(c->metric[back].get(), std::memory_order_release);
+        c->fullFills = 1;
+        c->stale.store(false, std::memory_order_release);
+    }
 
     /// @brief per-(type, period) STATIC metric state. RoutingKit metrics
     /// BORROW their input-weight buffer, so buffer and metric live together
@@ -752,6 +827,12 @@ private:
     std::vector<char> myPendingFlag;
     std::vector<const E*> myPendingList;
     std::vector<const E*> myLastAccepted;
+    /// @brief whether barriers skip unused metrics (see setSkipUnused)
+    bool mySkipUnused = false;
+    /// @brief the time of the last customize, which skipped metrics are refilled at
+    double myBarrierTime = 0.;
+    /// @brief serialises the refills of skipped metrics
+    std::mutex myRepairLock;
     /// @}
 
 private:

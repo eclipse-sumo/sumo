@@ -36,7 +36,7 @@
 #include <utils/common/VectorHelper.h>
 #include <utils/geom/Position.h>
 #include <utils/geom/PositionVector.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include "NBEdge.h"
 #include "NBConnection.h"
 #include "NBConnectionDefs.h"
@@ -881,6 +881,9 @@ private:
 
     /// @brief replace incoming connections prohibitions
     void replaceInConnectionProhibitions(NBEdge* which, NBEdge* by, int whichLaneOff, int byLaneOff);
+
+    /// @brief replace an edge in the crossings of this node
+    void replaceInCrossings(NBEdge* which, NBEdge* by);
 
     /// @brief remap removed
     void remapRemoved(NBTrafficLightLogicCont& tc, NBEdge* removed, const EdgeVector& incoming, const EdgeVector& outgoing);
