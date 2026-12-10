@@ -362,7 +362,9 @@ public:
      * @param[in] tlsPenalty Whether the link should be returned for computing tlsPenalty
      * @return The link to use or 0 without junction control
      */
-    MSLink* getLink(const MEVehicle* veh, bool tlsPenalty = false) const;
+    MSLink* getLink(const MEVehicle* veh, bool tlsPenalty = false) const {
+        return myJunctionControl || tlsPenalty ? findLink(veh) : nullptr;
+    }
 
     /** @brief Returns whether the vehicle may use the next link
      *
@@ -533,9 +535,11 @@ public:
     /// @brief called when permissions change due to Rerouter or TraCI
     void updatePermissions();
 
-    /// @brief whether the traffic light should use normal junction control despite penalty options
-    void overrideTLSPenalty() {
-        myTLSPenalty = false;
+    /// @brief Update penalty use based on the edge type and the active signal program.
+    void updateTLSPenalty(const MesoEdgeType& edgeType, bool overridePenalty = false);
+
+    void setStartOffset(double offset) {
+        myStartOffset = offset;
     }
 
     /// @brief convert net time gap (leader back to follower front) to gross time gap (leader front to follower front)
@@ -687,6 +691,9 @@ protected:
     mutable SUMOTime myMesoPositionUpdateTime = SUMOTime_MIN;
 
 private:
+    /// @brief Distance from the start of the edge for position interpolation
+    double myStartOffset = 0;
+
     /// @brief Invalidated copy constructor.
     MESegment(const MESegment&);
 
@@ -695,4 +702,7 @@ private:
 
     /// @brief constructor for dummy segment
     MESegment(const std::string& id);
+
+    /// @brief Select the connection to the next route edge.
+    MSLink* findLink(const MEVehicle* veh) const;
 };

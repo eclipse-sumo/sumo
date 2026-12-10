@@ -26,7 +26,7 @@
 #include <utils/common/StringUtils.h>
 #include <utils/common/ToString.h>
 #include <utils/common/RandHelper.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/sysframe/XMLHelpers.h>
 
@@ -186,7 +186,7 @@ SUMOVehicleParameter::write(OutputDevice& dev, const OptionsCont& oc, const Sumo
     }
     // line
     if (wasSet(VEHPARS_LINE_SET)) {
-        dev.writeAttr(SUMO_ATTR_LINE, line);
+        dev.writeAttr(SUMO_ATTR_LINE, line, false, true);
     }
     // from TAZ
     if (wasSet(VEHPARS_FROM_TAZ_SET)) {
@@ -313,7 +313,7 @@ SUMOVehicleParameter::Stop::write(OutputDevice& dev, const bool close, const boo
         dev.writeAttr(SUMO_ATTR_TRIP_ID, tripId);
     }
     if ((parametersSet & STOP_LINE_SET) != 0) {
-        dev.writeAttr(SUMO_ATTR_LINE, line);
+        dev.writeAttr(SUMO_ATTR_LINE, line, false, true);
     }
     if ((parametersSet & STOP_SPLIT_SET) != 0) {
         dev.writeAttr(SUMO_ATTR_SPLIT, split);

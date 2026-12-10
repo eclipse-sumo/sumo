@@ -37,7 +37,7 @@
 #include <utils/options/OptionsCont.h>
 #include "NLBuilder.h"
 #include "NLEdgeControlBuilder.h"
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 
 
 // ===========================================================================

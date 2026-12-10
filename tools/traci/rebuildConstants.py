@@ -46,7 +46,11 @@ def translateFile(filePath, fdo, java, start, item, end, item_parser):
                     started = False
                     continue
                 if java:
-                    line = line.replace("//", "    //")
+                    brief = re.match(r"/// @brief (.*)", line)
+                    if brief:
+                        print("    /** {} */".format(brief.group(1)), file=fdo)
+                        continue
+                    line = line.replace("///", "//").replace("//", "    //")
                 else:
                     line = line.replace("///", "#").lstrip(" ")
                     line = line.replace("//", "# ").lstrip(" ")
@@ -134,7 +138,7 @@ This script contains TraCI constant definitions from <SUMO_HOME>/src/libsumo/Tra
                       fdo, className is not None,
                       "namespace libsumo {", "TRACI_CONST ", "} // namespace libsumo", parseTraciConstant)
 
-        translateFile(os.path.join(srcDir, "utils", "xml", "SUMOXMLDefinitions.h"),
+        translateFile(os.path.join(srcDir, "utils", "common", "SUMOXMLDefinitions.h"),
                       fdo, className is not None,
                       "enum LaneChangeAction {", "LCA_", "};", parseLaneChangeAction)
         if className:
