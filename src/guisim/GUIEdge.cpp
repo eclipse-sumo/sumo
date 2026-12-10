@@ -411,12 +411,13 @@ GUIEdge::drawMesoVehicles(const GUIVisualizationSettings& s) const {
         FXMutexLock locker(myLock);
         for (MESegment* segment = MSGlobals::gMesoNet->getSegmentForEdge(*this);
                 segment != nullptr; segment = segment->getNextSegment()) {
+            segment->updateMesoPositions();
             for (int q = 0; q < segment->numQueues(); ++q) {
                 for (const MEVehicle* mesoVeh : segment->getQueue(q)) {
                     const GUIMEVehicle* const veh = static_cast<const GUIMEVehicle*>(mesoVeh);
                     const GUILane* const lane = static_cast<GUILane*>((*myLanes)[veh->getQueIndex()]);
                     assert(this == &veh->getSegment()->getEdge());
-                    const double pos = veh->getPositionOnLane();
+                    const double pos = veh->getMesoPosition();
                     const Position p = lane->geometryPositionAtOffset(pos, (double)veh->getMesoPositionOverlap() * 0.5);
                     const double angle = lane->getShape(s.secondaryShape).rotationAtOffset(lane->interpolateLanePosToGeometryPos(pos));
                     veh->drawOnPos(s, p, angle);

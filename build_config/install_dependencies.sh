@@ -20,7 +20,7 @@
 # directly with your system so it is most useful in an isolated environment (container / CI).
 
 FOX_VERSION=1.6.59
-JUPEDSIM_VERSION=1.4.2
+JUPEDSIM_VERSION=1.4.3
 
 # Check for macOS
 if [[ "$(uname)" == "Darwin" ]]; then
@@ -115,15 +115,10 @@ esac
 # building jupedsim from source (can be skipped by setting SKIP_JUPEDSIM, e.g. if it is already installed)
 if [[ -z "$SKIP_JUPEDSIM" ]]; then
     retry curl -fLOs --proto =https https://github.com/PedestrianDynamics/jupedsim/archive/refs/tags/v$JUPEDSIM_VERSION.tar.gz
-    jupedsim_cmake_args=("-DCMAKE_PROJECT_JuPedSim_INCLUDE=$CMAKE_MODULE_DIR/JuPedSimCompilerOptions.cmake")
-    if [[ "$ID" == "macOS" ]]; then
-        # JuPedSim 1.4.2 bundles fmt 10.2.1, whose consteval path fails with AppleClang 21.
-        jupedsim_cmake_args+=(-DCMAKE_CXX_FLAGS_INIT=-DFMT_CONSTEVAL=)
-    fi
     jupedsim_status=0
     {
         tar xf "v$JUPEDSIM_VERSION.tar.gz" &&
-            cmake -B jupedsim-build -DCMAKE_BUILD_TYPE=Release "${jupedsim_cmake_args[@]}" "jupedsim-$JUPEDSIM_VERSION" &&
+            cmake -B jupedsim-build -DCMAKE_BUILD_TYPE=Release "-DCMAKE_PROJECT_JuPedSim_INCLUDE=$CMAKE_MODULE_DIR/JuPedSimCompilerOptions.cmake" "jupedsim-$JUPEDSIM_VERSION" &&
             cmake --build jupedsim-build -j2 &&
             $SUDO cmake --install jupedsim-build
     } || jupedsim_status=$?
