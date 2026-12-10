@@ -3756,17 +3756,54 @@ NBNode::buildWalkingAreas(int cornerDetail, double joinMinDist) {
             }
         }
         // apply custom shapes
+        bool hasCustomGeometry = false;
         if (myWalkingAreaCustomShapes.size() > 0) {
             for (auto wacs : myWalkingAreaCustomShapes) {
                 // every edge in wasc.edges must be part of connected
                 if ((wacs.shape.size() != 0 || wacs.width != NBEdge::UNSPECIFIED_WIDTH) && includes(connected, wacs.edges)) {
                     if (wacs.shape.size() != 0) {
                         wa.shape = wacs.shape;
+                        hasCustomGeometry = true;
                     }
                     if (wacs.width != NBEdge::UNSPECIFIED_WIDTH) {
                         wa.width = wacs.width;
                     }
                     wa.hasCustomShape = true;
+                }
+            }
+        }
+        const bool roadEnd = !connectsCrossing && count == 2 && count < (int)normalizedLanes.size()
+                             && myIncomingEdges.size() == 1 && myOutgoingEdges.size() == 1
+                             && myIncomingEdges.front()->getFromNode() == myOutgoingEdges.front()->getToNode()
+                             && wa.prevSidewalks.size() == 1 && wa.nextSidewalks.size() == 1
+                             && normalizedLanes[startIdx].second.permissions == SVC_PEDESTRIAN
+                             && normalizedLanes[lastIdx].second.permissions == SVC_PEDESTRIAN;
+        // Give the two connected sidewalks at a road end a walkable cap.
+        if (roadEnd && !hasCustomGeometry && !wa.shape.empty()) {
+            const auto& laneShape = normalizedLanes[startIdx].second.shape;
+            if (laneShape.size() >= 2 && laneShape[0].distanceTo2D(laneShape[1]) > 0) {
+                Position outward(laneShape[0].x() - laneShape[1].x(), laneShape[0].y() - laneShape[1].y());
+                outward.norm2D();
+                const Position sideways(-outward.y(), outward.x());
+                const Position origin = wa.shape.front();
+                double nearest = 0;
+                double furthest = 0;
+                double leftmost = 0;
+                double rightmost = 0;
+                for (const Position& point : wa.shape) {
+                    const Position offset = point - origin;
+                    const double along = offset.dotProduct(outward);
+                    const double across = offset.dotProduct(sideways);
+                    nearest = MIN2(nearest, along);
+                    furthest = MAX2(furthest, along);
+                    leftmost = MIN2(leftmost, across);
+                    rightmost = MAX2(rightmost, across);
+                }
+                if (furthest - nearest < wa.width) {
+                    const Position nearLeft = origin + outward * nearest + sideways * leftmost;
+                    const Position nearRight = origin + outward * nearest + sideways * rightmost;
+                    const Position extension = outward * wa.width;
+                    wa.shape = PositionVector({nearLeft, nearRight, nearRight + extension, nearLeft + extension});
                 }
             }
         }
@@ -3787,6 +3824,21 @@ NBNode::buildWalkingAreas(int cornerDetail, double joinMinDist) {
         wa.length = POSITION_EPS;
         if (combinations > 0) {
             wa.length = MAX2(POSITION_EPS, lengthSum / combinations);
+        }
+        if (roadEnd) {
+            const double firstSidewalkOffset = normalizedLanes[startIdx].second.width / 2;
+            const double lastSidewalkOffset = normalizedLanes[lastIdx].second.width / 2;
+            const double crossingLength = wa.length - firstSidewalkOffset - lastSidewalkOffset;
+            const double crossingWidth = OptionsCont::getOptions().getFloat("default.crossing-width");
+            if (crossingLength > 0 && crossingWidth > 0) {
+                // Model a crossing at a straight continuation of the road. Each
+                // approach area connects two aligned sidewalk endpoints and the
+                // crossing endpoint halfway between them, at the road boundary.
+                const double crossingHalfWidth = crossingWidth / 2;
+                const double firstApproach = (crossingWidth + 2 * std::hypot(crossingHalfWidth, firstSidewalkOffset)) / 3;
+                const double lastApproach = (crossingWidth + 2 * std::hypot(crossingHalfWidth, lastSidewalkOffset)) / 3;
+                wa.length = MAX2(wa.length, firstApproach + crossingLength + lastApproach);
+            }
         }
         myWalkingAreas.push_back(wa);
     }
