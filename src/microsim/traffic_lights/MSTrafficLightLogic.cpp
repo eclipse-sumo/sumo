@@ -70,6 +70,10 @@ MSTrafficLightLogic::SwitchCommand::execute(SUMOTime t) {
     if (!myAmValid) {
         return 0;
     }
+    if (!myTLLogic->isActive() && myTLLogic->sleep(t)) {
+        // the program catches up on the skipped switches when it is read or activated
+        return 0;
+    }
     int step1 = myTLLogic->getCurrentPhaseIndex();
     SUMOTime next = myTLLogic->trySwitch();
     while (next == 0) {
@@ -125,6 +129,7 @@ MSTrafficLightLogic::MSTrafficLightLogic(MSTLLogicControl& tlcontrol, const std:
     myOffset(offset),
     myLogicType(logicType),
     myCurrentDurationIncrement(-1),
+    myPendingSwitch(-1),
     myDefaultCycleTime(0),
     myAmActive(true) {
     mySwitchCommand = new SwitchCommand(tlcontrol, this, delay);
@@ -446,7 +451,18 @@ MSTrafficLightLogic::getLinkIndex(const MSLink* const link) const {
 // ----------- Dynamic Information Retrieval
 SUMOTime
 MSTrafficLightLogic::getNextSwitchTime() const {
-    return mySwitchCommand != nullptr ? mySwitchCommand->getNextSwitchTime() : -1;
+    return mySwitchCommand != nullptr ? mySwitchCommand->getNextSwitchTime() : myPendingSwitch;
+}
+
+
+void
+MSTrafficLightLogic::wakeUp(MSTLLogicControl& tlcontrol) {
+    catchUp();
+    if (myPendingSwitch >= 0) {
+        mySwitchCommand = new SwitchCommand(tlcontrol, this, myPendingSwitch);
+        MSNet::getInstance()->getBeginOfTimestepEvents()->addEvent(mySwitchCommand, myPendingSwitch);
+        myPendingSwitch = -1;
+    }
 }
 
 
@@ -473,11 +489,15 @@ MSTrafficLightLogic::setCurrentDurationIncrement(SUMOTime delay) {
 
 
 void MSTrafficLightLogic::initMesoTLSPenalties() {
-    if (myLogicType == TrafficLightType::RAIL_SIGNAL) {
+    if (myLogicType == TrafficLightType::RAIL_SIGNAL
+            || !MSNet::getInstance()->getTLSControl().isActive(this)) {
         return;
     }
     // set mesoscopic time penalties
     const Phases& phases = getPhases();
+    if (phases.empty()) {
+        return;
+    }
     const int numLinks = (int)myLinks.size();
     // warning already given if not all states are used
     assert(numLinks <= (int)phases.front()->getState().size());
@@ -519,6 +539,7 @@ void MSTrafficLightLogic::initMesoTLSPenalties() {
     double tlsPenalty = MSGlobals::gTLSPenalty;
     const double durationSeconds = STEPS2TIME(duration);
     std::set<const MSJunction*> controlledJunctions;
+    std::set<MSEdge*> controlledViaEdges;
     std::set<const MSEdge*> shortEdges;;
     const bool overridePenalty = StringUtils::toBool(getParameter(MESegment::OVERRIDE_TLS_PENALTIES, "0"));
     for (int j = 0; j < numLinks; ++j) {
@@ -542,13 +563,16 @@ void MSTrafficLightLogic::initMesoTLSPenalties() {
                     shortEdges.insert(&edge);
                     WRITE_WARNINGF(TL("Edge '%' is shorter than %m (%m) and will cause incorrect flow reduction with option --meso-tls-penalty"), edge.getID(), SHORT_EDGE, edge.getLength());
                 }
-                if (overridePenalty) {
-                    MESegment* last = MSGlobals::gMesoNet->getSegmentForEdge(edge, std::numeric_limits<double>::max()); 
-                    last->overrideTLSPenalty();
+                if (MSGlobals::gMesoNet != nullptr && MSGlobals::gMesoNet->getSegmentForEdge(edge) != nullptr) {
+                    MESegment* last = MSGlobals::gMesoNet->getSegmentForEdge(edge, std::numeric_limits<double>::max());
+                    last->updateTLSPenalty(edgeType, overridePenalty);
                 }
             }
             link->setMesoTLSPenalty(TIME2STEPS(tlsPenalty * penalty[j] / durationSeconds));
             controlledJunctions.insert(link->getLane()->getEdge().getFromJunction()); // MSLink::myJunction is not yet initialized
+            if (link->getViaLane() != nullptr) {
+                controlledViaEdges.insert(&link->getViaLane()->getEdge());
+            }
             //std::cout << " tls=" << getID() << " i=" << j << " link=" << link->getDescription() << " p=" << penalty[j] << " fr=" << firstRedDuration[j] << " r=" << redDuration[j] << " tr=" << totalRedDuration[j] << " durSecs=" << durationSeconds << " tlsPen=" << STEPS2TIME(link->getMesoTLSPenalty()) << " gF=" << myLinks[j][k]->getGreenFraction() << "\n";
         }
     }
@@ -558,7 +582,11 @@ void MSTrafficLightLogic::initMesoTLSPenalties() {
         const ConstMSEdgeVector incoming = (*it)->getIncoming();
         for (ConstMSEdgeVector::const_iterator it_e = incoming.begin(); it_e != incoming.end(); ++it_e) {
             const_cast<MSEdge*>(*it_e)->recalcCache();
+            controlledViaEdges.erase(const_cast<MSEdge*>(*it_e));
         }
+    }
+    for (MSEdge* edge : controlledViaEdges) {
+        edge->recalcCache();
     }
 
 }
@@ -653,6 +681,9 @@ MSTrafficLightLogic::loadState(MSTLLogicControl& tlcontrol, SUMOTime t, int step
     if (myAmActive) {
         setTrafficLightSignals(t - spentDuration);
         tlcontrol.get(getID()).switchToLoaded(this);
+        if (MSGlobals::gUseMesoSim || MSGlobals::gTLSPenalty > 0) {
+            initMesoTLSPenalties();
+        }
     }
 }
 

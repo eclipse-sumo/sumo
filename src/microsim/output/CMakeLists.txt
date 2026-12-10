@@ -52,3 +52,6 @@ set(microsim_output_STAT_SRCS
 
 add_library(microsim_output STATIC ${microsim_output_STAT_SRCS})
 set_property(TARGET microsim_output PROPERTY PROJECT_LABEL "z_microsim_output")
+target_link_libraries(microsim_output PUBLIC mesosim microsim microsim_cfmodels microsim_devices microsim_lcmodels
+                      microsim_traffic_lights microsim_transportables microsim_trigger utils_common utils_distribution
+                      utils_emissions utils_geom utils_options utils_shapes utils_sysframe utils_vehicle utils_xml)

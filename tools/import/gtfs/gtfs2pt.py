@@ -642,7 +642,7 @@ def filter_trips(options, routes, stops, routeOutput, routeTypes, begin, end, ve
     vehDeparts = collections.defaultdict(lambda: [])
     for mode in sorted(vehicles.keys()):
         for veh in vehicles[mode]:
-            tripID, routeID, orig_depart, line, params = veh
+            tripID, routeID, vtype, orig_depart, line, params = veh
             if routeID in routes and len(routes[routeID][0]) > 0 and len(stops.get(routeID, [])) >= options.minStops:
                 until = stops[routeID][0].until
                 for d in range(numDays):
@@ -651,16 +651,16 @@ def filter_trips(options, routes, stops, routeOutput, routeTypes, begin, end, ve
                         if d != 0 and tripID.endswith(".trimmed"):
                             # only add trimmed trips the first day
                             continue
-                        vehDeparts[depart].append((mode, "%s.%s" % (tripID, d), routeID, orig_depart, line, params))
+                        vehDeparts[depart].append((vtype, "%s.%s" % (tripID, d), routeID, orig_depart, line, params))
 
     vehDeparts = list(vehDeparts.items())
     if options.sort:
         vehDeparts.sort()
     for depart, vehs in vehDeparts:
-        for mode, tripID, routeID, orig_depart, line, params in vehs:
+        for vtype, tripID, routeID, orig_depart, line, params in vehs:
             outf = routeOutput(routeTypes.get(routeID))
             outf.write(u'    <vehicle id="%s" route="%s" type="%s" depart="%s" line="%s">\n' %
-                       (tripID, routeID, mode, options.ft(depart), line))
+                       (tripID, routeID, vtype, options.ft(depart), line))
             for k, v in params:
                 outf.write(u'        <param key="%s" value=%s/>\n' % (k, sumolib.xml.quoteattr(str(v), True)))
             outf.write(u'    </vehicle>\n')
@@ -737,7 +737,7 @@ def main(options):
         if not geoRoutes:
             print("Warning! No infrastructure for the given modes %s." % options.modes, file=sys.stderr)
             return
-        gtfsutils.write_vtypes(options, sorted(vehicles.keys()))
+        gtfsutils.write_vtypes(options, getattr(options, "_vtypes", sorted(vehicles.keys())))
 
         modePreferences = collections.defaultdict(dict)
         if options.rpFactor is not None:

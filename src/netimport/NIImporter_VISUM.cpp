@@ -28,7 +28,7 @@
 #include <utils/common/ToString.h>
 #include <utils/common/StringUtils.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <netbuild/NBDistrict.h>
 #include <netbuild/NBNetBuilder.h>
 #include <netbuild/NBPTStop.h>

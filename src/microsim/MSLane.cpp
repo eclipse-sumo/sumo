@@ -3936,20 +3936,20 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
             }
 #endif
         }
-        std::set<const MSEdge*> egoFurther;
+        std::vector<const MSEdge*> egoFurther;
         for (MSLane* further : ego->getFurtherLanes()) {
-            egoFurther.insert(&further->getEdge());
+            egoFurther.push_back(&further->getEdge());
         }
         if (ego->getPositionOnLane() < ego->getVehicleType().getLength() && egoFurther.size() == 0
                 && ego->getLane()->getLogicalPredecessorLane() != nullptr) {
             // on insertion
-            egoFurther.insert(&ego->getLane()->getLogicalPredecessorLane()->getEdge());
+            egoFurther.push_back(&ego->getLane()->getLogicalPredecessorLane()->getEdge());
         }
 
         // avoid loops
-        std::set<const MSLane*> visited(myEdge->getLanes().begin(), myEdge->getLanes().end());
+        std::vector<const MSLane*> visited(myEdge->getLanes().begin(), myEdge->getLanes().end());
         if (myEdge->getBidiEdge() != nullptr) {
-            visited.insert(myEdge->getBidiEdge()->getLanes().begin(), myEdge->getBidiEdge()->getLanes().end());
+            visited.insert(visited.end(), myEdge->getBidiEdge()->getLanes().begin(), myEdge->getBidiEdge()->getLanes().end());
         }
         std::vector<MSLane::IncomingLaneInfo> newFound;
         std::vector<MSLane::IncomingLaneInfo> toExamine = myIncomingLanes;
@@ -3959,16 +3959,14 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
                 searchDist = maxSearchDist
                              ? MAX2(searchDist, next->getMaximumBrakeDist() - backOffset)
                              : MIN2(searchDist, next->getMaximumBrakeDist() - backOffset);
-                MSLeaderInfo first = next->getFirstVehicleInformation(nullptr, 0, false, std::numeric_limits<double>::max(), false);
-                MSLeaderInfo firstFront = next->getFirstVehicleInformation(nullptr, 0, true);
 #ifdef DEBUG_CONTEXT
                 if (DEBUG_COND2(ego)) {
-                    std::cout << "   next=" << next->getID() << " seen=" << (*it).length << " first=" << first.toString() << " firstFront=" << firstFront.toString() << " backOffset=" << backOffset << "\n";
+                    std::cout << "   next=" << next->getID() << " seen=" << (*it).length << " backOffset=" << backOffset << "\n";
                     gDebugFlag1 = true; // for calling getLeaderInfo
                 }
 #endif
                 if (backOffset + (*it).length - next->getLength() < 0
-                        && egoFurther.count(&next->getEdge()) != 0
+                        && std::find(egoFurther.begin(), egoFurther.end(), &next->getEdge()) != egoFurther.end()
                    )  {
                     // check for junction foes that would interfere with lane changing
                     // @note: we are passing the back of ego as its front position so
@@ -4003,76 +4001,86 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
                 }
 #endif
 
-                for (int i = 0; i < first.numSublanes(); ++i) {
-                    const MSVehicle* v = first[i] == ego ? firstFront[i] : first[i];
-                    double agap = 0;
+                // without vehicles on next, first and firstFront are empty and add no follower
+                if (*next->anyVehiclesUpstreamBegin() != nullptr) {
+                    MSLeaderInfo first = next->getFirstVehicleInformation(nullptr, 0, false, std::numeric_limits<double>::max(), false);
+                    MSLeaderInfo firstFront = next->getFirstVehicleInformation(nullptr, 0, true);
+#ifdef DEBUG_CONTEXT
+                    if (DEBUG_COND2(ego)) {
+                        std::cout << "   next=" << next->getID() << " first=" << first.toString() << " firstFront=" << firstFront.toString() << "\n";
+                    }
+#endif
+                    for (int i = 0; i < first.numSublanes(); ++i) {
+                        const MSVehicle* v = first[i] == ego ? firstFront[i] : first[i];
+                        double agap = 0;
 
-                    if (v != nullptr && v != ego) {
-                        if (!v->isFrontOnLane(next)) {
-                            // the front of v is already on divergent trajectory from the ego vehicle
-                            // for which this method is called (in the context of MSLaneChanger).
-                            // Therefore, technically v is not a follower but only an obstruction and
-                            // the gap is not between the front of v and the back of ego
-                            // but rather between the flank of v and the back of ego.
-                            agap = (*it).length - next->getLength() + backOffset;
-                            if (MSGlobals::gUsingInternalLanes) {
-                                // ego should have left the intersection still occupied by v
-                                agap -= v->getVehicleType().getMinGap();
+                        if (v != nullptr && v != ego) {
+                            if (!v->isFrontOnLane(next)) {
+                                // the front of v is already on divergent trajectory from the ego vehicle
+                                // for which this method is called (in the context of MSLaneChanger).
+                                // Therefore, technically v is not a follower but only an obstruction and
+                                // the gap is not between the front of v and the back of ego
+                                // but rather between the flank of v and the back of ego.
+                                agap = (*it).length - next->getLength() + backOffset;
+                                if (MSGlobals::gUsingInternalLanes) {
+                                    // ego should have left the intersection still occupied by v
+                                    agap -= v->getVehicleType().getMinGap();
+                                }
+#ifdef DEBUG_CONTEXT
+                                if (DEBUG_COND2(ego)) {
+                                    std::cout << "    agap1=" << agap << "\n";
+                                }
+#endif
+                                const bool differentEdge = &v->getLane()->getEdge() != &ego->getLane()->getEdge();
+                                if (agap > 0 && differentEdge) {
+                                    // Only if ego overlaps we treat v as if it were a real follower
+                                    // Otherwise we ignore it and look for another follower
+                                    if (!getOppositeLeaders) {
+                                        // even if the vehicle is not a real
+                                        // follower, it still forms a real
+                                        // obstruction in opposite direction driving
+                                        v = firstFront[i];
+                                        if (v != nullptr && v != ego) {
+                                            agap = (*it).length - v->getPositionOnLane() + backOffset - v->getVehicleType().getMinGap();
+                                        } else {
+                                            v = nullptr;
+                                        }
+                                    }
+                                } else if (differentEdge && result.hasVehicle(v)) {
+                                    // ignore this vehicle as it was already seen on another lane
+                                    agap = 0;
+                                }
+                            } else {
+                                if (next->getBidiLane() != nullptr && v->isBidiOn(next)) {
+                                    agap = v->getPositionOnLane() + backOffset - v->getVehicleType().getLengthWithGap();
+                                } else {
+                                    agap = (*it).length - v->getPositionOnLane() + backOffset - v->getVehicleType().getMinGap();
+                                }
+                                if (!(*it).viaLink->havePriority() && std::find(egoFurther.begin(), egoFurther.end(), &(*it).lane->getEdge()) == egoFurther.end()
+                                        && ego->isOnRoad() // during insertion, this can lead to collisions because ego's further lanes are not set (see #3053)
+                                        && !ego->getLaneChangeModel().isOpposite()
+                                        && v->getSpeed() < SUMO_const_haltingSpeed
+                                   ) {
+                                    // if v is stopped on a minor side road it should not block lane changing
+                                    agap = MAX2(agap, 0.0);
+                                }
                             }
+                            result.addFollower(v, ego, agap, 0, i);
 #ifdef DEBUG_CONTEXT
                             if (DEBUG_COND2(ego)) {
-                                std::cout << "    agap1=" << agap << "\n";
+                                std::cout << " (2) added veh=" << Named::getIDSecure(v) << " agap=" << agap << " next=" << next->getID() << " result=" << result.toString() << "\n";
                             }
 #endif
-                            const bool differentEdge = &v->getLane()->getEdge() != &ego->getLane()->getEdge();
-                            if (agap > 0 && differentEdge) {
-                                // Only if ego overlaps we treat v as if it were a real follower
-                                // Otherwise we ignore it and look for another follower
-                                if (!getOppositeLeaders) {
-                                    // even if the vehicle is not a real
-                                    // follower, it still forms a real
-                                    // obstruction in opposite direction driving
-                                    v = firstFront[i];
-                                    if (v != nullptr && v != ego) {
-                                        agap = (*it).length - v->getPositionOnLane() + backOffset - v->getVehicleType().getMinGap();
-                                    } else {
-                                        v = nullptr;
-                                    }
-                                }
-                            } else if (differentEdge && result.hasVehicle(v)) {
-                                // ignore this vehicle as it was already seen on another lane
-                                agap = 0;
-                            }
-                        } else {
-                            if (next->getBidiLane() != nullptr && v->isBidiOn(next)) {
-                                agap = v->getPositionOnLane() + backOffset - v->getVehicleType().getLengthWithGap();
-                            } else {
-                                agap = (*it).length - v->getPositionOnLane() + backOffset - v->getVehicleType().getMinGap();
-                            }
-                            if (!(*it).viaLink->havePriority() && egoFurther.count(&(*it).lane->getEdge()) == 0
-                                    && ego->isOnRoad() // during insertion, this can lead to collisions because ego's further lanes are not set (see #3053)
-                                    && !ego->getLaneChangeModel().isOpposite()
-                                    && v->getSpeed() < SUMO_const_haltingSpeed
-                               ) {
-                                // if v is stopped on a minor side road it should not block lane changing
-                                agap = MAX2(agap, 0.0);
-                            }
                         }
-                        result.addFollower(v, ego, agap, 0, i);
-#ifdef DEBUG_CONTEXT
-                        if (DEBUG_COND2(ego)) {
-                            std::cout << " (2) added veh=" << Named::getIDSecure(v) << " agap=" << agap << " next=" << next->getID() << " result=" << result.toString() << "\n";
-                        }
-#endif
                     }
                 }
                 if ((*it).length < searchDist) {
                     const std::vector<MSLane::IncomingLaneInfo>& followers = next->getIncomingLanes();
                     for (std::vector<MSLane::IncomingLaneInfo>::const_iterator j = followers.begin(); j != followers.end(); ++j) {
-                        if (visited.find((*j).lane) == visited.end() && (((*j).viaLink->havePriority() && !(*j).viaLink->isTurnaround())
+                        if (std::find(visited.begin(), visited.end(), (*j).lane) == visited.end() && (((*j).viaLink->havePriority() && !(*j).viaLink->isTurnaround())
                                 || mLinkMode == MinorLinkMode::FOLLOW_ALWAYS
                                 || (mLinkMode == MinorLinkMode::FOLLOW_ONCOMING && (*j).viaLink->getDirection() == LinkDirection::STRAIGHT))) {
-                            visited.insert((*j).lane);
+                            visited.push_back((*j).lane);
                             MSLane::IncomingLaneInfo ili;
                             ili.lane = (*j).lane;
                             ili.length = (*j).length + (*it).length;
