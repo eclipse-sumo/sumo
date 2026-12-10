@@ -9,7 +9,6 @@
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <vType id="DEFAULT_RAILTYPE" vClass="rail"/>
     <vType id="IC" vClass="rail"/>
     <vType id="R" vClass="rail"/>
     <trip id="tr-1000" depart="08:00:00" departPos="stop" type="IC">

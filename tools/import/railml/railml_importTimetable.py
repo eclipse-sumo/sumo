@@ -399,7 +399,7 @@ def writeTrains(options, trains, trainParts, stops, ocpInfos, categories):
     outfileName = options.trips if options.writeRoutes else options.output
     with sumolib.openz(outfileName, 'w') as fout:
         sumolib.writeXMLHeader(fout, "$Id$", "routes", options=options)
-        for vType in sorted(set(categories.values()) | set([options.vtype])):
+        for vType in sorted(set(categories.values()) - set([options.vtype])):
             fout.write('    <vType id="%s" vClass="rail"/>\n' % vType)
         for depart, trainID, t, ocps in trainList:
             fout.write('    <trip id="%s" depart="%s" departPos="stop" type="%s">\n' % (
