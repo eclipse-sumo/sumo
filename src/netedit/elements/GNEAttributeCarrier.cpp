@@ -197,7 +197,7 @@ GNEAttributeCarrier::isMarkedForDrawingFront() const {
 void
 GNEAttributeCarrier::drawInLayer(double typeOrLayer, const double extraOffset) const {
     if (myDrawInFront) {
-        glTranslated(0, 0, GLO_FRONTELEMENT + extraOffset);
+        glTranslated(0, 0, (double)GLO_FRONTELEMENT + extraOffset);
     } else {
         glTranslated(0, 0, typeOrLayer + extraOffset);
     }

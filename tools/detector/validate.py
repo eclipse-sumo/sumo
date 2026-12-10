@@ -130,7 +130,8 @@ for det, vals in dets.items():
     print("Plotting", det, 'totaldet', totals[det], 'totalSim', totalSim[det])
     times, counts, speeds = zip(*vals) if vals else ((), (), ())
     simulated = sims[det]
-    plt.bar(times, counts, label="measurement")
+    if vals:
+        plt.bar(times, counts, label="measurement")
     if simulated:
         sim_times, sim_counts, sim_speeds = zip(*simulated)
         plt.plot(sim_times, sim_counts, label="simulation")
@@ -139,16 +140,19 @@ for det, vals in dets.items():
     plt.xlabel('time')
     plt.ylabel('flow')
     plt.ylim(0, 600)
-    plt.legend()
+    if vals or simulated:
+        plt.legend()
     plt.savefig('%s_flow.png' % det)
     plt.close()
-    plt.bar(times, speeds, label="measurement")
+    if vals:
+        plt.bar(times, speeds, label="measurement")
     if simulated:
         plt.plot(sim_times, sim_speeds, label="simulation")
     plt.suptitle('%s_speed' % det)
     plt.xlabel('time')
     plt.ylabel('speed')
     plt.ylim(0, 200)
-    plt.legend()
+    if vals or simulated:
+        plt.legend()
     plt.savefig('%s_speed.png' % det)
     plt.close()

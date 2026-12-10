@@ -1,0 +1,11 @@
+<edges>
+    <edge id="beg">
+        <split id="newNode" pos="150" type="traffic_light" tlType="actuated" tlLayout="alternateOneWay" tl="workZone"/>
+        <split id="newNode2" pos="50" type="traffic_light" tlType="actuated" tlLayout="alternateOneWay" tl="workZone"/>
+    </edge>
+
+    <edge id="-beg">
+        <split id="newNode" pos="-150"/>
+        <split id="newNode2" pos="-50"/>
+    </edge>
+</edges>
