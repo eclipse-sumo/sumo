@@ -501,10 +501,12 @@ NWWriter_SUMO::writeEdge(OutputDevice& into, const NBEdge& e, bool noNames, Lane
     if (e.hasLoadedLength()) {
         into.writeAttr(SUMO_ATTR_LENGTH, e.getLoadedLength());
     }
-    if (!e.hasDefaultGeometry() || !e.getGrade().empty()) {
+    if (!e.hasDefaultGeometry()) {
         into.writeAttr(SUMO_ATTR_SHAPE, e.getGeometry());
     }
-    into.writeOptionalAttr(SUMO_ATTR_GRADE, e.getGrade(), e.getGrade().empty());
+    if (const auto grade = e.getGrade()) {
+        into.writeAttr(SUMO_ATTR_GRADE, *grade);
+    }
     if (e.getEdgeStopOffset().isDefined()) {
         writeStopOffsets(into, e.getEdgeStopOffset());
     }

@@ -7,6 +7,8 @@
     <node id="trimEnd" x="100" y="20"/>
     <node id="zeroStart" x="0" y="40" z="0"/>
     <node id="zeroEnd" x="100" y="40" z="8"/>
+    <node id="elevatedStart" x="0" y="60" z="0"/>
+    <node id="elevatedEnd" x="100" y="60" z="8"/>
     <node id="curveStart" x="0" y="80"/>
     <node id="curveEnd" x="40" y="180"/>
 </nodes>

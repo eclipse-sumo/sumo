@@ -55,131 +55,6 @@
 
 #define BEST_LANE_LOOKAHEAD 3000.0
 
-
-bool
-MSEdge::setGrade(const PositionVector& shape, const std::vector<double>& grades) {
-    if (std::any_of(grades.begin(), grades.end(), [](double grade) {
-        return !std::isfinite(grade);
-    })) {
-        return false;
-    }
-    auto grade = std::make_unique<GradeProfile>();
-    if (shape.empty() && grades.size() == 1 && !getLanes().empty()) {
-        const double run = getLanes().front()->getShape().length2D();
-        grade->segments.push_back({1, run, grades.front() / 100.});
-        myGrade = std::move(grade);
-        return true;
-    }
-    if (shape.size() != grades.size() + 1) {
-        return false;
-    }
-    const double length = shape.length2D();
-    if (length <= 0 || !std::isfinite(length)) {
-        return false;
-    }
-    double offset = 0;
-    for (int i = 0; i < (int)grades.size(); ++i) {
-        const double run = shape[i].distanceTo2D(shape[i + 1]);
-        if (run <= 0) {
-            return false;
-        }
-        offset += run;
-        grade->segments.push_back({offset / length, run, grades[i] / 100.});
-    }
-    for (const MSLane* lane : getLanes()) {
-        const PositionVector& laneShape = lane->getShape();
-        const double laneLength = laneShape.length();
-        const double fromOffset = shape.nearest_offset_to_point2D(laneShape.front(), false);
-        const double toOffset = shape.nearest_offset_to_point2D(laneShape.back(), false);
-        const bool hasInterval = fromOffset >= 0 && toOffset > fromOffset + POSITION_EPS;
-        const double from = hasInterval ? fromOffset / length : 0;
-        const double to = hasInterval ? toOffset / length : 1;
-        const size_t first = grade->laneIntervals.size();
-
-        // Cache lane and edge fractions at each grade breakpoint.
-        bool ordered = hasInterval && laneLength > 0;
-        grade->laneIntervals.emplace_back(0, from);
-        for (size_t i = 1; i < grades.size(); ++i) {
-            const double edgeFraction = grade->segments[i - 1].endFraction;
-            if (edgeFraction <= from) {
-                grade->laneIntervals.emplace_back(0, from);
-            } else if (edgeFraction >= to) {
-                grade->laneIntervals.emplace_back(1, to);
-            } else if (ordered) {
-                const double laneFraction = laneShape.nearest_offset_to_point25D(shape[(int)i], false) / laneLength;
-                ordered = laneFraction > grade->laneIntervals.back().first && laneFraction < 1;
-                grade->laneIntervals.emplace_back(laneFraction, edgeFraction);
-            }
-        }
-        grade->laneIntervals.emplace_back(1, to);
-        if (!ordered) {
-            // A self-overlapping or custom lane can project breakpoints out of order.
-            grade->laneIntervals.resize(first);
-            grade->laneIntervals.emplace_back(0, from);
-            for (size_t i = 1; i < grades.size(); ++i) {
-                const double edgeFraction = std::clamp(grade->segments[i - 1].endFraction, from, to);
-                grade->laneIntervals.emplace_back((edgeFraction - from) / (to - from), edgeFraction);
-            }
-            grade->laneIntervals.emplace_back(1, to);
-        }
-    }
-    myGrade = std::move(grade);
-    return true;
-}
-
-
-double
-MSEdge::getGradeFraction(int laneIndex, double fraction) const {
-    const double bounded = std::clamp(fraction, 0., 1.);
-    if (myGrade->laneIntervals.empty()) {
-        return bounded;
-    }
-    const size_t stations = myGrade->segments.size() + 1;
-    const auto begin = myGrade->laneIntervals.begin() + laneIndex * stations;
-    const auto end = begin + stations;
-    const auto next = std::upper_bound(begin, end, bounded, [](double position, const auto& station) {
-        return position < station.first;
-    });
-    const auto& previous = *(next - 1);
-    if (next == end) {
-        return previous.second;
-    }
-    const double weight = (bounded - previous.first) / (next->first - previous.first);
-    return previous.second + weight * (next->second - previous.second);
-}
-
-
-double
-MSEdge::getSlopeAt(double fraction) const {
-    const auto& segments = myGrade->segments;
-    const auto segment = std::upper_bound(segments.begin(), segments.end(), fraction,
-    [](double pos, const GradeSegment& grade) {
-        return pos < grade.endFraction;
-    });
-    return RAD2DEG(std::atan((segment == segments.end() ? segments.back() : *segment).grade));
-}
-
-
-std::pair<double, double>
-MSEdge::getGradeRunAndRise(double from, double to) const {
-    double run = 0;
-    double rise = 0;
-    double start = 0;
-    for (const GradeSegment& segment : myGrade->segments) {
-        const double overlap = std::min(to, segment.endFraction) - std::max(from, start);
-        if (overlap > 0) {
-            const double partialRun = overlap * segment.run / (segment.endFraction - start);
-            run += partialRun;
-            rise += partialRun * segment.grade;
-        }
-        if (segment.endFraction >= to) {
-            break;
-        }
-        start = segment.endFraction;
-    }
-    return {run, rise};
-}
-
 // ===========================================================================
 // static member definitions
 // ===========================================================================
@@ -230,6 +105,12 @@ MSEdge::~MSEdge() {
 
 
 void
+MSEdge::setGrade(double grade) {
+    myGradeSlope = RAD2DEG(std::atan(grade / 100));
+}
+
+
+void
 MSEdge::initialize(const std::vector<MSLane*>* lanes) {
     assert(lanes != 0);
     myLanes = std::shared_ptr<const std::vector<MSLane*> >(lanes);
@@ -251,8 +132,11 @@ void MSEdge::recalcCache() {
     if (myLanes->empty()) {
         return;
     }
+    const double oldTimePenalty = myTimePenalty;
     myLength = myLanes->front()->getLength();
+    myTimePenalty = 0;
     myEmptyTraveltime = myLength / MAX2(getSpeedLimit(), NUMERICAL_EPS);
+    myTimePenalty = 0.;
     if (isNormal() && (MSGlobals::gUseMesoSim || MSGlobals::gTLSPenalty > 0)) {
         SUMOTime minorPenalty = 0;
         bool haveTLSPenalty = MSGlobals::gTLSPenalty > 0;
@@ -266,7 +150,8 @@ void MSEdge::recalcCache() {
             SUMOTime minPenalty = -1;
             for (const MSLane* const l : *myLanes) {
                 for (const MSLink* const link : l->getLinkCont()) {
-                    if (link->getLane()->isWalkingArea() && link->getLaneBefore()->isNormal()) {
+                    if ((link->getLane()->isWalkingArea() && link->getLaneBefore()->isNormal())
+                            || (!MSGlobals::gUseMesoSim && link->getViaLane() != nullptr)) {
                         continue;
                     }
                     SUMOTime linkPenalty = link->isTLSControlled() ? link->getMesoTLSPenalty() : (link->havePriority() ? 0 : minorPenalty);
@@ -296,7 +181,23 @@ void MSEdge::recalcCache() {
         }
     } else if (isInternal() && MSGlobals::gUsingInternalLanes) {
         const MSLink* link = myLanes->front()->getIncomingLanes()[0].viaLink;
-        if (!link->isTLSControlled() && !link->havePriority()) {
+        if (link->isTLSControlled()) {
+            if (!MSGlobals::gUseMesoSim && MSGlobals::gTLSPenalty > 0) {
+                SUMOTime minPenalty = -1;
+                for (const MSLane* const l : *myLanes) {
+                    for (const auto& ili : l->getIncomingLanes()) {
+                        if (ili.viaLink->isTLSControlled()) {
+                            const SUMOTime linkPenalty = ili.viaLink->getMesoTLSPenalty();
+                            minPenalty = minPenalty == -1 ? linkPenalty : MIN2(minPenalty, linkPenalty);
+                        }
+                    }
+                }
+                if (minPenalty > 0) {
+                    myEmptyTraveltime += STEPS2TIME(minPenalty);
+                    myTimePenalty = STEPS2TIME(minPenalty);
+                }
+            }
+        } else if (!link->havePriority()) {
             if (link->isTurnaround()) {
                 myEmptyTraveltime += MSGlobals::gTurnaroundPenalty;
                 myTimePenalty = MSGlobals::gTurnaroundPenalty;
@@ -305,6 +206,9 @@ void MSEdge::recalcCache() {
                 myTimePenalty = MSGlobals::gMinorPenalty;
             }
         }
+    }
+    if (myTimePenalty != oldTimePenalty) {
+        MSRoutingEngine::invalidateCCHEdge(this);
     }
 }
 

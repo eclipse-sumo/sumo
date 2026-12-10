@@ -905,6 +905,7 @@ enum SumoXMLAttr {
     SUMO_ATTR_ONEWAY,
     SUMO_ATTR_WIDTH,
     SUMO_ATTR_WIDTHRESOLUTION,
+    SUMO_ATTR_GRADE,
     SUMO_ATTR_MAXWIDTH,
     SUMO_ATTR_MINWIDTH,
     SUMO_ATTR_SIDEWALKWIDTH,
@@ -1929,8 +1930,6 @@ enum SumoXMLAttr {
     SUMO_ATTR_MESO_EDGELENGHT,
     SUMO_ATTR_MESO_LOOKAHEAD,
     // @}
-
-    SUMO_ATTR_GRADE,
 
     /// @brief invalid attribute, must be the last one
     SUMO_ATTR_NOTHING,

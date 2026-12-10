@@ -1,0 +1,11 @@
+<additional>
+    <tlLogic id="gneJ0" type="static" programID="green" offset="0">
+        <phase duration="300" state="G"/>
+    </tlLogic>
+    <WAUT id="change" refTime="0" startProg="0">
+        <wautSwitch time="300" to="green"/>
+        <wautSwitch time="600" to="0"/>
+    </WAUT>
+    <wautJunction junctionID="gneJ0" wautID="change"/>
+    <timedEvent type="SaveTLSSwitchStates" source="gneJ0" dest="tls_state_switch.xml"/>
+</additional>

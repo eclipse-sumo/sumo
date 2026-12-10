@@ -110,7 +110,7 @@ private:
      * @param[in] attrs The attributes to read the shape from
      * @return The edge's shape
      */
-    PositionVector tryGetShape(const SUMOSAXAttributes& attrs, std::vector<double>& grade);
+    PositionVector tryGetShape(const SUMOSAXAttributes& attrs);
 
 
     /** @brief Tries to parse the spread type

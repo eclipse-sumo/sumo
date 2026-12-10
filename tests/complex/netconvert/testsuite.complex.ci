@@ -19,4 +19,5 @@ opendrive_roundtrip
 
 plain_roundtrip
 
+# explicit scalar grade on edges
 edge_grade

@@ -21,6 +21,7 @@
 // Importer for networks stored in SUMO format
 /****************************************************************************/
 #include <config.h>
+#include <cmath>
 #include <string>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/StringUtils.h>
@@ -158,7 +159,7 @@ NIImporter_SUMO::_loadNetwork(OptionsCont& oc) {
             ed->shape.push_back(from->getPosition());
             ed->shape.push_back(to->getPosition());
             // shape is already cartesian but we must use a copy because the original will be modified
-            NBNetBuilder::addGeometrySegments(ed->shape, PositionVector(ed->shape), maxSegmentLength, &ed->grade);
+            NBNetBuilder::addGeometrySegments(ed->shape, PositionVector(ed->shape), maxSegmentLength);
         }
         // build and insert the edge
         NBEdge* e = new NBEdge(ed->id, from, to,
@@ -616,17 +617,22 @@ NIImporter_SUMO::addEdge(const SUMOSAXAttributes& attrs) {
     myCurrentEdge->type = attrs.getOpt<std::string>(SUMO_ATTR_TYPE, id.c_str(), ok, "");
     myCurrentEdge->routingType = attrs.getOpt<std::string>(SUMO_ATTR_ROUTINGTYPE, id.c_str(), ok, "");
     myCurrentEdge->shape = attrs.getOpt<PositionVector>(SUMO_ATTR_SHAPE, id.c_str(), ok, PositionVector());
-    myCurrentEdge->grade = attrs.getOpt<std::vector<double> >(SUMO_ATTR_GRADE, id.c_str(), ok, {});
-    const size_t segments = myCurrentEdge->shape.size() > 1 ? myCurrentEdge->shape.size() - 1 : 1;
-    if (!myCurrentEdge->grade.empty() && myCurrentEdge->grade.size() != segments) {
-        WRITE_ERRORF(TL("Edge '%' must specify one grade per input shape segment."), id);
-    }
-    NBNetBuilder::transformCoordinates(myCurrentEdge->shape, true, myLocation, &myCurrentEdge->grade);
+    NBNetBuilder::transformCoordinates(myCurrentEdge->shape, true, myLocation);
     myCurrentEdge->length = attrs.getOpt<double>(SUMO_ATTR_LENGTH, id.c_str(), ok, NBEdge::UNSPECIFIED_LOADED_LENGTH);
     myCurrentEdge->maxSpeed = 0;
     myCurrentEdge->streetName = attrs.getOpt<std::string>(SUMO_ATTR_NAME, id.c_str(), ok, "");
     myCurrentEdge->distance = attrs.getOpt<double>(SUMO_ATTR_DISTANCE, id.c_str(), ok, 0);
     myCurrentEdge->bidi = attrs.getOpt<std::string>(SUMO_ATTR_BIDI, id.c_str(), ok, "");
+    if (attrs.hasAttribute(SUMO_ATTR_GRADE)) {
+        const double grade = attrs.get<double>(SUMO_ATTR_GRADE, id.c_str(), ok);
+        if (ok) {
+            if (std::isfinite(grade)) {
+                myCurrentEdge->grade = grade;
+            } else {
+                WRITE_ERRORF(TL("Grade for edge '%' must be finite."), id);
+            }
+        }
+    }
     if (myCurrentEdge->streetName != "" && OptionsCont::getOptions().isDefault("output.street-names")) {
         OptionsCont::getOptions().set("output.street-names", "true");
     }

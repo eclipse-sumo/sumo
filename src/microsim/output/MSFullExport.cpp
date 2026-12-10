@@ -125,7 +125,8 @@ MSFullExport::writePersons(OutputDevice& of) {
             of.writeAttr(SUMO_ATTR_SPEED, p->getSpeed());
             of.writeAttr(SUMO_ATTR_POSITION, p->getEdgePos());
             of.writeAttr(SUMO_ATTR_EDGE, e->getID());
-            of.writeAttr(SUMO_ATTR_SLOPE, e->hasGrade() ? p->getSlope() : e->getLanes()[0]->getShape().slopeDegreeAtOffset(p->getEdgePos()));
+            const auto slope = e->getGradeSlope();
+            of.writeAttr(SUMO_ATTR_SLOPE, slope ? *slope : e->getLanes()[0]->getShape().slopeDegreeAtOffset(p->getEdgePos()));
             of.writeAttr(SUMO_ATTR_VEHICLE, v == nullptr ? "" : v->getID());
             of.writeAttr(SUMO_ATTR_TYPE, p->getVehicleType().getID());
             of.writeAttr("stage", (int)p->getCurrentStageType());

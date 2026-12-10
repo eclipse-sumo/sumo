@@ -1,7 +1,8 @@
-Grade XML round trip
-Grade geometry transformations
-Grade endpoint extension and direction reversal
-Invalid grade count rejected
-Microscopic body slope
-Microscopic centered slope
+Signed scalar grade survives XML round trips
+Plain CSV retains grades when the first edge has an empty value
+Grade survives geometric changes and prevents incompatible joins
+Direction reversal changes the sign and accepts a new override
+Grade lists and non-finite values are rejected
+Microscopic slope follows the front edge
+Centered microscopic slope follows the center edge
 Mesoscopic slope

@@ -24,6 +24,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cmath>
 #include <string>
 #include "NLHandler.h"
 #include "NLEdgeControlBuilder.h"
@@ -444,8 +445,6 @@ void
 NLHandler::beginEdgeParsing(const SUMOSAXAttributes& attrs) {
     bool ok = true;
     myCurrentIsBroken = false;
-    myLastEdgeGrade.clear();
-    myLastEdgeGradeShape.clear();
     // get the id, report an error if not given or empty...
     std::string id = attrs.get<std::string>(SUMO_ATTR_ID, nullptr, ok);
     if (!ok) {
@@ -478,15 +477,19 @@ NLHandler::beginEdgeParsing(const SUMOSAXAttributes& attrs) {
         return;
     }
     myCurrentIsInternalToSkip = false;
+    myLastEdgeGrade.reset();
+    if (attrs.hasAttribute(SUMO_ATTR_GRADE)) {
+        myLastEdgeGrade = attrs.get<double>(SUMO_ATTR_GRADE, id.c_str(), ok);
+        if (ok && !std::isfinite(*myLastEdgeGrade)) {
+            WRITE_ERRORF(TL("Grade for edge '%' must be finite."), id);
+            ok = false;
+        }
+    }
     // get the street name
     const std::string streetName = attrs.getOpt<std::string>(SUMO_ATTR_NAME, id.c_str(), ok, "");
     // get the edge type
     const std::string edgeType = attrs.getOpt<std::string>(SUMO_ATTR_TYPE, id.c_str(), ok, "");
     const std::string routingType = attrs.getOpt<std::string>(SUMO_ATTR_ROUTINGTYPE, id.c_str(), ok, "");
-    if (attrs.hasAttribute(SUMO_ATTR_GRADE)) {
-        myLastEdgeGrade = attrs.get<std::vector<double> >(SUMO_ATTR_GRADE, id.c_str(), ok);
-        myLastEdgeGradeShape = attrs.getOpt<PositionVector>(SUMO_ATTR_SHAPE, id.c_str(), ok, PositionVector());
-    }
     // get the edge priority (only for visualization)
     const int priority = attrs.getOpt<int>(SUMO_ATTR_PRIORITY, id.c_str(), ok, -1); // default taken from netbuild/NBFrame option 'default.priority'
     // get the bidi-edge
@@ -534,8 +537,8 @@ NLHandler::closeEdge() {
         MSEdge* e = myEdgeControlBuilder.closeEdge();
         MSEdge::dictionary(e->getID(), e);
         e->updateParameters(myLastEdgeParameters.getParametersMap());
-        if (!myLastEdgeGrade.empty() && !e->setGrade(myLastEdgeGradeShape, myLastEdgeGrade)) {
-            WRITE_ERRORF(TL("Edge '%' must specify one finite grade per shape segment."), e->getID());
+        if (myLastEdgeGrade) {
+            e->setGrade(*myLastEdgeGrade);
         }
     } catch (InvalidArgument& e) {
         WRITE_ERROR(e.what());

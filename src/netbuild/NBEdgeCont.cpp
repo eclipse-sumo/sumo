@@ -666,17 +666,6 @@ NBEdgeCont::splitAt(NBDistrictCont& dc,
     // build and insert the edges
     NBEdge* one = new NBEdge(firstEdgeName, edge->myFrom, node, edge, geoms.first, noLanesFirstEdge);
     NBEdge* two = new NBEdge(secondEdgeName, node, edge->myTo, edge, geoms.second, noLanesSecondEdge);
-    if (!edge->getGrade().empty()) {
-        const auto& grade = edge->getGrade();
-        const size_t firstCount = geoms.first.size() - 1;
-        const size_t secondCount = geoms.second.size() - 1;
-        if (firstCount <= grade.size() && secondCount <= grade.size()) {
-            one->setGrade(std::vector<double>(grade.begin(), grade.begin() + firstCount));
-            two->setGrade(std::vector<double>(grade.end() - secondCount, grade.end()));
-        } else {
-            WRITE_ERRORF(TL("Could not split the grade profile for edge '%'."), edge->getID());
-        }
-    }
     if (OptionsCont::getOptions().getBool("output.original-names")) {
         const std::string origID = edge->getLaneStruct(0).getParameter(SUMO_PARAM_ORIGID, edge->getID());
         if (firstEdgeName != origID) {
@@ -1035,6 +1024,7 @@ NBEdgeCont::joinSameNodeConnectingEdges(NBDistrictCont& dc,
         NBEdge* newEdge = new NBEdge(id, from, to, "", speed, NBEdge::UNSPECIFIED_FRICTION, nolanes, priority,
                                      NBEdge::UNSPECIFIED_WIDTH, NBEdge::UNSPECIFIED_OFFSET,
                                      tpledge->myLaneSpreadFunction, tpledge->getStreetName());
+        newEdge->setGrade(tpledge->getGrade());
         newEdge->setRoundaboutGuessExcluded(std::any_of(edges.begin(), edges.end(), [](const NBEdge* edge) {
             return edge->isRoundaboutGuessExcluded();
         }));

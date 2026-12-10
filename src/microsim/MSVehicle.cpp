@@ -39,6 +39,7 @@
 #include <algorithm>
 #include <map>
 #include <memory>
+#include <utility>
 #include <utils/common/ToString.h>
 #include <utils/common/FileHelpers.h>
 #include <utils/router/DijkstraRouter.h>
@@ -1243,29 +1244,8 @@ MSVehicle::getSlope() const {
         }
         return centerLane->getSlopeAtPosition(centerPos);
     }
-    const double front = getPositionOnLane();
-    const double length = getLength();
-    const bool reachesFurtherLanes = front < length && !myLaneChangeModel->isChangingLanes();
-    if (myLane->getEdge().hasGrade() || (reachesFurtherLanes
-            && std::any_of(myFurtherLanes.begin(), myFurtherLanes.end(), [](const MSLane* lane) {
-        return lane->getEdge().hasGrade();
-    }))) {
-        const double back = std::min(front, std::max(0., front - length));
-        auto [run, rise] = myLane->getGradeRunAndRise(back, front);
-        if (reachesFurtherLanes) {
-            double remaining = length - front;
-            for (const MSLane* lane : myFurtherLanes) {
-                const double laneLength = lane->getLength();
-                const auto [laneRun, laneRise] = lane->getGradeRunAndRise(std::max(0., laneLength - remaining), laneLength);
-                run += laneRun;
-                rise += laneRise;
-                remaining -= laneLength;
-                if (remaining <= 0) {
-                    break;
-                }
-            }
-        }
-        return run > 0 ? RAD2DEG(std::atan2(rise, run)) : myLane->getSlopeAtPosition(front);
+    if (const auto slope = myLane->getEdge().getGradeSlope()) {
+        return *slope;
     }
     const double posLat = myState.myPosLat; // @todo get rid of the '-'
     Position p1 = getPosition();
@@ -1282,7 +1262,7 @@ MSVehicle::getSlope() const {
             p2 = myLane->geometryPositionAtOffset(0, posLat);
         }
     }
-    return p1 != p2 ? RAD2DEG(p2.slopeTo2D(p1)) : myLane->getSlopeAtPosition(front);
+    return (p1 != p2 ? RAD2DEG(p2.slopeTo2D(p1)) : myLane->getShape().slopeDegreeAtOffset(myLane->interpolateLanePosToGeometryPos(getPositionOnLane())));
 }
 
 
@@ -6226,9 +6206,9 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
             allowed = (*ce)->allowedLanes(*nextEdge, myType->getVehicleClass());
         }
         const std::vector<MSLane*>& lanes = (*ce)->getLanes();
-        for (std::vector<MSLane*>::const_iterator i = lanes.begin(); i != lanes.end(); ++i) {
-            LaneQ q;
-            MSLane* cl = *i;
+        currentLanes.reserve(lanes.size());
+        for (MSLane* cl : lanes) {
+            LaneQ& q = currentLanes.emplace_back();
             q.lane = cl;
             q.bestContinuations.push_back(cl);
             q.bestLaneOffset = 0;
@@ -6238,7 +6218,6 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
             q.allowsContinuation = allowed == nullptr || std::find(allowed->begin(), allowed->end(), cl) != allowed->end();
             q.occupation = 0;
             q.nextOccupation = 0;
-            currentLanes.push_back(q);
         }
         //
         if (nextStopEdge == ce
@@ -6254,7 +6233,6 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
             }
         }
 
-        myBestLanes.push_back(currentLanes);
         ++seen;
         seenLength += currentLanes[0].lane->getLength();
         ++ce;
@@ -6270,6 +6248,7 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
           progress &= (currentLanes.size()!=1||(*ce)->getLanes().size()!=1);
         }
         */
+        myBestLanes.push_back(std::move(currentLanes));
     }
 
     // we are examining the last lane explicitly
@@ -6372,7 +6351,8 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
                     }
                 }
                 if (bestConnectedNext != nullptr && (bestConnectedNext->allowsContinuation || bestConnectedNext->length > 0)) {
-                    copy(bestConnectedNext->bestContinuations.begin(), bestConnectedNext->bestContinuations.end(), back_inserter(j.bestContinuations));
+                    j.bestContinuations.insert(j.bestContinuations.end(), bestConnectedNext->bestContinuations.begin(),
+                                               bestConnectedNext->bestContinuations.end());
                 } else {
                     j.allowsContinuation = false;
                 }

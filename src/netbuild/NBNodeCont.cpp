@@ -197,9 +197,7 @@ NBNodeCont::joinSimilarEdges(NBDistrictCont& dc, NBEdgeCont& ec, NBTrafficLightL
         std::map<NBNode*, EdgeVector> connectionCount;
         const EdgeVector& outgoing = (*i).second->getOutgoingEdges();
         for (EdgeVector::const_iterator j = outgoing.begin(); j != outgoing.end(); j++) {
-            if ((*j)->getGrade().empty()) {
-                connectionCount[(*j)->getToNode()].push_back(*j);
-            }
+            connectionCount[(*j)->getToNode()].push_back(*j);
         }
         // check whether more than a single edge connect another node and join them
         std::map<NBNode*, EdgeVector>::iterator k;
@@ -218,7 +216,8 @@ NBNodeCont::joinSimilarEdges(NBDistrictCont& dc, NBEdgeCont& ec, NBTrafficLightL
                 if ((!first->isNearEnough2BeJoined2(*jci, distanceThreshold)) ||
                         (relativeLengthDifference > lengthThreshold) ||
                         (fabs(first->getSpeed() - (*jci)->getSpeed()) >= 0.01) || // output accuracy
-                        (first->getPermissions() != (*jci)->getPermissions())
+                        (first->getPermissions() != (*jci)->getPermissions()) ||
+                        (first->getGrade() != (*jci)->getGrade())
                    ) {
                     break;
                 }

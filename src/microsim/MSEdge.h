@@ -26,7 +26,7 @@
 
 #include <vector>
 #include <map>
-#include <memory>
+#include <optional>
 #include <string>
 #include <unordered_map>
 #include <iostream>
@@ -50,7 +50,6 @@
 // ===========================================================================
 class Boundary;
 class OutputDevice;
-class PositionVector;
 class SUMOVehicle;
 class SUMOVehicleParameter;
 class MSVehicle;
@@ -355,23 +354,15 @@ public:
     bool hasDistance() const {
         return myDistance != 0;
     }
-
-    /// @brief Read grades in percent in the order of the directed edge shape.
-    bool setGrade(const PositionVector& shape, const std::vector<double>& grades);
-
-    bool hasGrade() const {
-        return myGrade != nullptr;
-    }
-
-    /// @brief Map a logical lane fraction to the lane's interval on the directed edge shape.
-    double getGradeFraction(int laneIndex, double fraction) const;
-
-    /// @brief Explicit local slope in degrees at a fraction of the edge length.
-    double getSlopeAt(double fraction) const;
-
-    /// @brief Horizontal run and vertical rise over the given edge fractions.
-    std::pair<double, double> getGradeRunAndRise(double from, double to) const;
     /// @}
+
+    /// @brief Sets the explicit grade in percent in the driving direction.
+    void setGrade(double grade);
+
+    /// @brief Returns the slope in degrees when the edge supplies an explicit grade.
+    std::optional<double> getGradeSlope() const {
+        return myGradeSlope;
+    }
 
     /**@brief Sets the crossed edge ids for a crossing edge
      *
@@ -1033,16 +1024,8 @@ protected:
     /// @brief the kilometrage/mileage at the start of the edge
     const double myDistance;
 
-    struct GradeSegment {
-        double endFraction;
-        double run;
-        double grade;
-    };
-    struct GradeProfile {
-        std::vector<GradeSegment> segments;
-        std::vector<std::pair<double, double> > laneIntervals;
-    };
-    std::unique_ptr<GradeProfile> myGrade;
+    /// @brief Explicit slope in degrees, converted from percent on loading.
+    std::optional<double> myGradeSlope;
 
     /// Edge width [m]
     double myWidth;

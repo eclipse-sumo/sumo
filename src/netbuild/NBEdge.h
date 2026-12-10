@@ -23,6 +23,7 @@
 #include <config.h>
 
 #include <map>
+#include <optional>
 #include <vector>
 #include <string>
 #include <set>
@@ -686,6 +687,11 @@ public:
         return myDistance;
     }
 
+    /// @brief Signed grade in percent along the edge's direction.
+    std::optional<double> getGrade() const {
+        return myGrade;
+    }
+
     /// @brief get distance at the given offset
     double getDistancAt(double pos) const;
 
@@ -789,15 +795,6 @@ public:
     const PositionVector& getGeometry() const {
         return myGeom;
     }
-
-    /// @brief Set the explicit grade in percent for each geometry segment.
-    void setGrade(const std::vector<double>& grade);
-
-    const std::vector<double>& getGrade() const {
-        return myGrade;
-    }
-
-    bool hasValidGrade() const;
 
     /// @brief Returns the geometry of the edge without the endpoints
     const PositionVector getInnerGeometry() const;
@@ -1435,6 +1432,11 @@ public:
         myDistance = distance;
     }
 
+    /// @brief Sets the explicit grade in percent.
+    void setGrade(std::optional<double> grade) {
+        myGrade = grade;
+    }
+
     /// @brief mark this edge as a bidi edge
     void setBidi(bool isBidi) {
         myIsBidi = isBidi;
@@ -1804,9 +1806,8 @@ private:
     /// @brief The mileage/kilometrage at the start of this edge in a linear coordination system
     double myDistance;
 
-    /// @brief Explicit grades in percent, in edge geometry order.
-    std::vector<double> myGrade;
-    void trimGradeAtNode(const NBNode* node);
+    /// @brief Explicit grade in percent in the driving direction.
+    std::optional<double> myGrade;
 
     /** @brief List of connections to following edges
      * @see Connection
