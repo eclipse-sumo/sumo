@@ -1,0 +1,1 @@
+-n three_split.net.xml -r input_routes.rou.xml --begin firstDepart --end 51 --route-steps 0 --verbose --no-step-log --no-duration-log --summary-output summary.xml
