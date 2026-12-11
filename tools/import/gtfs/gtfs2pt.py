@@ -96,6 +96,8 @@ def get_options(args=None):
                     help="Disable trips with implausible routes (path distance exceeds airline distance by factor FLOAT)")  # noqa
     ap.add_argument("--use-gtfs-stopids", action="store_true", default=False, category="input",
                     help="use stop identifiers from GTFS for readability")
+    ap.add_argument("--infer-vehicle-categories", action="store_true", dest="inferVehicleCategories",
+                    help="infer missing route vehicle categories from GTFS route types and names")
     # ----------------------- fcd options -------------------------------------
     ap.add_argument("--network-split", category="input",
                     help="directory to write generated networks to")
