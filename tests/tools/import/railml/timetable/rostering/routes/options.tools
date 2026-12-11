@@ -1,0 +1,1 @@
+input_data.xml -o out.rou.xml --date all -n input_net.net.xml -a input_stops.xml --write-routes --use-rostering tools/import/railml/railml_importTimetable.py

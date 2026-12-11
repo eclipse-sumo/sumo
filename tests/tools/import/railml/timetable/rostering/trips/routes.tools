@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11 17:26:49.980351 by Eclipse SUMO railml_importTimetable.py v1.29.0-0000000000
+<configuration>
+    <infile value="input_data.xml"/>
+    <date value="all"/>
+    <output-file value="out.rou.xml"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <trip id="tr1_20261210" depart="08:00:00" departPos="stop" type="DEFAULT_RAILTYPE" line="Line1">
+        <stop trainStop="a"  until="08:00:00" duration="30"/>  <!-- Station A -->
+        <stop trainStop="b"  arrival="08:05:00" duration="30"/>  <!-- Station B -->
+    </trip>
+    <trip id="tr2_20261210" depart="08:12:00" departPos="stop" type="DEFAULT_RAILTYPE" line="Line2">
+        <stop trainStop="b"  until="08:12:00" duration="30"/>  <!-- Station B -->
+        <stop trainStop="c"  arrival="08:19:00" duration="30"/>  <!-- Station C -->
+    </trip>
+    <trip id="tr3_20261211" depart="1:08:05:00" departPos="stop" type="DEFAULT_RAILTYPE" line="Line3">
+        <stop trainStop="c"  until="1:08:05:00" duration="30"/>  <!-- Station C -->
+        <stop trainStop="d"  arrival="1:08:10:00" duration="30"/>  <!-- Station D -->
+    </trip>
+</routes>
