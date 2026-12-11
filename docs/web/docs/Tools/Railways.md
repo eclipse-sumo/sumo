@@ -275,3 +275,13 @@ The algorithm for finding and filtering sidings uses the same options as [create
 # abstractRail.py
 
 Converts a geodetical rail network into an abstract (schematic) rail network. See [full documentation](Net.md#abstractrailpy).
+
+# Importing railML rolling-stock circulations
+
+Pass **--use-rostering** to `tools/import/railml/railml_importTimetable.py` or `tools/import/railml/railml_import.py` to keep the same simulated vehicle through compatible railML services. The importer uses ordered block parts and active circulation links for the selected dates. The handoff stop updates the trip ID and service line and applies the scheduled departure and required turnaround time.
+
+A handoff requires a resolvable station at both service endpoints. With a network, separate tracks at the same station also need a connection. Trains run independently when the input assigns conflicting handoffs, changes formations, or requires splitting or coupling.
+
+```sh
+python tools/import/railml/railml_importTimetable.py timetable.railml --date all --use-rostering -o trains.rou.xml
+```
