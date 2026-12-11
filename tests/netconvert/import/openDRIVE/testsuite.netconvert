@@ -50,3 +50,6 @@ offset
 
 # import stopLine and waitingLine (ticket #16682)
 signal_priority
+
+# Use the connecting lane for signal validity when lane IDs change at the junction.
+connecting_signal_validity
