@@ -204,9 +204,31 @@ def resolveDates(spec, minDate, maxDate):
     return [start + timedelta(days=i) for i in range((end - start).days + 1)]
 
 
+TIME_PATTERN = re.compile(r"^(\d+):(\d+):(\d+)(?:\.\d*)?(?:Z|[+-]\d\d:\d\d)?$")
+
+
+def ttTime(times, kind):
+    """returns the arrival or departure time of a times element as h:m:s, a midnight overrun
+       (arrivalDay / departureDay) is returned as d:h:m:s. Fractions and time zones are dropped."""
+    value = getattr(times, kind)
+    if not value:
+        return value
+    m = TIME_PATTERN.match(value)
+    if m is None:
+        return value
+    day = int(getattr(times, kind + "Day") or 0)
+    hms = "%02d:%02d:%02d" % tuple(int(g) for g in m.groups())
+    return "%s:%s" % (day, hms) if day else hms
+
+
 def dayTime(time, day):
     """prefix a time with the day number (SUMO time format d:h:m:s) when it is not on the first day"""
-    return time if day == 0 or not time else "%s:%s" % (day, time)
+    if day == 0 or not time:
+        return time
+    parts = time.split(":")
+    if len(parts) == 4:
+        return "%s:%s" % (int(parts[0]) + day, ":".join(parts[1:]))
+    return "%s:%s" % (day, time)
 
 
 def dateMatch(op, date):
@@ -340,10 +362,10 @@ def getOCPs(options, train, trainParts, stops):
             ocps.append(ocp)
 
             if depart is None and dateOK:
-                if ocp.timesDict['scheduled'].arrival:
-                    depart = ocp.timesDict['scheduled'].arrival
+                if ttTime(ocp.timesDict['scheduled'], 'arrival'):
+                    depart = ttTime(ocp.timesDict['scheduled'], 'arrival')
                 else:
-                    depart = ocp.timesDict['scheduled'].departure
+                    depart = ttTime(ocp.timesDict['scheduled'], 'departure')
             ocpPrev = ocp
 
     if stops:
@@ -493,8 +515,8 @@ def chooseStops(options, train, stops, ocps):
 
 def getAvailableTime(ocp1, ocp2):
     """scheduled time between leaving the first and arriving at the second ocp (None if not defined)"""
-    leave = ocp1.timesDict['scheduled'].departure or ocp1.timesDict['scheduled'].arrival
-    arrive = ocp2.timesDict['scheduled'].arrival or ocp2.timesDict['scheduled'].departure
+    leave = ttTime(ocp1.timesDict['scheduled'], 'departure') or ttTime(ocp1.timesDict['scheduled'], 'arrival')
+    arrive = ttTime(ocp2.timesDict['scheduled'], 'arrival') or ttTime(ocp2.timesDict['scheduled'], 'departure')
     if not leave or not arrive:
         return None
     available = sumolib.miscutils.parseTime(arrive) - sumolib.miscutils.parseTime(leave)
@@ -518,7 +540,7 @@ def collectTrains(options, trains, trainParts, stops):
             nSkipped += 1
         else:
             trainList.append((depart, trainID, t, ocps))
-    trainList.sort(key=lambda x: x[0])
+    trainList.sort(key=lambda x: sumolib.miscutils.parseTime(x[0]) if x[0] else 0)
     return trainList, nSkipped
 
 
@@ -568,19 +590,19 @@ def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categor
         for i, ocp in enumerate(ocps):
             actual = ''
             if 'actual' in ocp.timesDict:
-                started = dayTime(ocp.timesDict['actual'].arrival, day)
+                started = dayTime(ttTime(ocp.timesDict['actual'], 'arrival'), day)
                 if started:
                     actual += ' started="%s"' % started
-                ended = dayTime(ocp.timesDict['actual'].departure, day)
+                ended = dayTime(ttTime(ocp.timesDict['actual'], 'departure'), day)
                 if ended:
                     actual += ' ended="%s"' % ended
-            arrival = dayTime(ocp.timesDict['scheduled'].arrival, day)
+            arrival = dayTime(ttTime(ocp.timesDict['scheduled'], 'arrival'), day)
             if arrival:
                 arrival = ' arrival="%s"' % arrival
             else:
                 arrival = ''
             stopParams = []
-            until = dayTime(ocp.timesDict['scheduled'].departure, day)
+            until = dayTime(ttTime(ocp.timesDict['scheduled'], 'departure'), day)
             if until:
                 if ocp.isWaypoint and not options.enforceWaypointTime:
                     # do not enforce passing time
@@ -660,10 +682,10 @@ def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categor
 
             if 'published' in ocp.timesDict:
                 published = ocp.timesDict['published']
-                if published.arrival:
-                    stopParams.append(("published.arrival", dayTime(published.arrival, day)))
-                if published.departure:
-                    stopParams.append(("published.departure", dayTime(published.departure, day)))
+                if ttTime(published, 'arrival'):
+                    stopParams.append(("published.arrival", dayTime(ttTime(published, 'arrival'), day)))
+                if ttTime(published, 'departure'):
+                    stopParams.append(("published.departure", dayTime(ttTime(published, 'departure'), day)))
 
             if ocp.stopDescription and ocp.stopDescription[0].commercial == "false":
                 stopParams.append(("commercial", "false"))
