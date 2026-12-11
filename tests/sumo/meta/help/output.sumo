@@ -427,6 +427,8 @@ Routing Options:
   --routing-algorithm STR              Select among routing algorithms
                                         ['dijkstra', 'astar', 'CH', 'CHWrapper',
                                         'CCH']
+  --restriction-params STR[]           Comma separated list of param keys to
+                                        compare for additional restrictions
   --weights.random-factor FLOAT        Edge weights for routing are dynamically
                                         disturbed by a random factor drawn
                                         uniformly from [1,FLOAT)

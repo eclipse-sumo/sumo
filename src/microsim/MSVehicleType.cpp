@@ -23,6 +23,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
+
 #include <cassert>
 #include <memory>
 #include <utils/common/MsgHandler.h>
@@ -33,6 +35,7 @@
 #include <utils/vehicle/SUMOVTypeParameter.h>
 #include <microsim/cfmodels/MSCFModel_Rail.h>
 #include "MSNet.h"
+#include "devices/MSRoutingEngine.h"
 #include "cfmodels/MSCFModel_IDM.h"
 #include "cfmodels/MSCFModel_Kerner.h"
 #include "cfmodels/MSCFModel_Krauss.h"
@@ -335,6 +338,9 @@ MSVehicleType::setShape(SUMOVehicleShape shape) {
 // ------------ Static methods for building vehicle types
 MSVehicleType*
 MSVehicleType::build(SUMOVTypeParameter& from, const std::string& fileName) {
+    if (!MSGlobals::gRestrictionParams.empty()) {
+        from.cacheParamRestrictions(MSGlobals::gRestrictionParams);
+    }
     if (from.hasParameter("vehicleMass")) {
         if (from.wasSet(VTYPEPARS_MASS_SET)) {
             WRITE_WARNINGF(TL("The vType '%' has a 'mass' attribute and a 'vehicleMass' parameter. The 'mass' attribute will take precedence."), from.id);
@@ -431,6 +437,18 @@ SUMOTime
 MSVehicleType::getExitManoeuvreTime(const int angle) const {
     return (getParameter().getExitManoeuvreTime(angle));
 }
+
+void
+MSVehicleType::setParameter(const std::string& key, const std::string& value) {
+    const auto& keys = MSGlobals::gRestrictionParams;
+    const auto it = std::find(keys.begin(), keys.end(), key);
+    if (it != keys.end()) {
+        myParameter.paramRestrictions[it - keys.begin()] = StringUtils::toDouble(value);
+        MSRoutingEngine::invalidateCCHRestrictions();
+    }
+    myParameter.setParameter(key, value);
+}
+
 
 MSVehicleType*
 MSVehicleType::buildSingularType(const std::string& id) const {

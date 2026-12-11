@@ -606,6 +606,9 @@
         <!-- Select among routing algorithms [&apos;dijkstra&apos;, &apos;astar&apos;, &apos;CH&apos;, &apos;CHWrapper&apos;, &apos;CCH&apos;] -->
         <routing-algorithm value="dijkstra" type="STR"/>
 
+        <!-- Comma separated list of param keys to compare for additional restrictions -->
+        <restriction-params value="" type="STR[]"/>
+
         <!-- Edge weights for routing are dynamically disturbed by a random factor drawn uniformly from [1,FLOAT) -->
         <weights.random-factor value="1" type="FLOAT"/>
 
