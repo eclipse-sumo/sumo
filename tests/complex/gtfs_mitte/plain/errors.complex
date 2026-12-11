@@ -26,7 +26,6 @@ Warning: 5 total messages of type: Not joining junctions % (%).
 Warning: 6 total messages of type: PT line '%' in relation % has a gap of % stops, only keeping first part.
 Warning: 21 total messages of type: PT line in relation % with no stops ignored. Probably OSM file is incomplete.
 Warning: 16 total messages of type: PT stop '%' has been moved to edge '%'.
-Warning: 26 total messages of type: Platform '%' in relation: '%' is given as polygon, which currently is not supported.
 Warning: 3 total messages of type: Reducing junction cluster % (%).
 Warning: 10 total messages of type: Removed invalid stop '%' from line '%'.
 Warning: 3 total messages of type: Speed of % connection '%' reduced by % due to turning radius of % (length=%, angle=%).

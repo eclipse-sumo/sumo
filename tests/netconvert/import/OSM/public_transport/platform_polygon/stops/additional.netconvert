@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11T18:57:14.467540+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <osm-files value="osm.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <ptstop-output value="additional.xml"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <trainStop id="15" name="Subway Stop" lane="120_0" startPos="6.87" endPos="116.74" friendlyPos="true">
+        <access lane="100_0" pos="78.97" length="5.01" friendlyPos="1"/>
+        <access lane="101_0" pos="0.00" length="87.69" friendlyPos="1"/>
+        <access lane="110_0" pos="78.97" length="161.87" friendlyPos="1"/>
+    </trainStop>
+    <busStop id="2" name="Polygon Stop" lane="100_0" startPos="48.07" endPos="96.13" friendlyPos="true" lines="P"/>
+    <busStop id="9" name="Line Stop" lane="110_0" startPos="13.73" endPos="61.80" friendlyPos="true"/>
+</additional>
