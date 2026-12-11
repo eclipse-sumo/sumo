@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11 15:56:22.804810 by Eclipse SUMO railml_importInfrastructure.py v0.0.0
+<!-- generated on 2026-12-11 15:56:22.800293 by Eclipse SUMO railml_importInfrastructure.py v1.29.0-0000000000
 <configuration>
     <infile value="input_data.xml"/>
     <output-basename value="out"/>
@@ -10,10 +10,16 @@
 -->
 
 <edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
-    <edge id="tr" from="begin" to="end" shape="100.0,0.0 700.0,0.0 2100.0,0.0" type="None" distance="100.0" length="2000.0">
+    <edge id="tr" from="begin" to="end" shape="100.0,0.0 500.0,0.0 700.0,0.0 1100.0,0.0 1500.0,0.0 2100.0,0.0" type="None" distance="100.0" length="2000.0">
+        <split id="overhead" pos="400.0" />
         <split id="speed" pos="600.0"  speed="22.22"/>
+        <split id="none" pos="1000.0"  speed="22.22"/>
+        <split id="thirdRail" pos="1400.0"  speed="22.22"/>
     </edge>
-    <edge id="-tr" from="end" to="begin" shape="2100.0,0.0 700.0,0.0 100.0,0.0" type="None" distance="-100.0" length="2000.0">
-        <split id="speed" pos="1300.0" />
+    <edge id="-tr" from="end" to="begin" shape="2100.0,0.0 1500.0,0.0 1100.0,0.0 700.0,0.0 500.0,0.0 100.0,0.0" type="None" distance="-100.0" length="2000.0">
+        <split id="thirdRail" pos="600.0" />
+        <split id="none" pos="1000.0" />
+        <split id="speed" pos="1400.0" />
+        <split id="overhead" pos="1600.0" />
     </edge>
 </edges>
