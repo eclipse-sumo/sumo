@@ -242,7 +242,8 @@ void
 SUMOVehicleParameter::Stop::writeAttributes(WriteAttribute writeAttr, const bool writeTagAndParents) const {
     if (writeTagAndParents) {
         if (busstop != "") {
-            writeAttr(SUMO_ATTR_BUS_STOP, busstop);
+            const SumoXMLAttr stopAttr = (parametersSet & STOP_TRAIN_STOP_SET) != 0 ? SUMO_ATTR_TRAIN_STOP : SUMO_ATTR_BUS_STOP;
+            writeAttr(stopAttr, busstop);
         }
         if (containerstop != "") {
             writeAttr(SUMO_ATTR_CONTAINER_STOP, containerstop);

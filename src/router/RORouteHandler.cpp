@@ -948,6 +948,9 @@ RORouteHandler::addStop(const SUMOSAXAttributes& attrs) {
     if (!ok) {
         return result;
     }
+    if (attrs.hasAttribute(SUMO_ATTR_TRAIN_STOP)) {
+        stop.parametersSet |= STOP_TRAIN_STOP_SET;
+    }
     // try to parse the assigned bus stop
     const ROEdge* edge = nullptr;
     std::string stoppingPlaceID;
