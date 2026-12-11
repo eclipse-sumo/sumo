@@ -299,6 +299,16 @@ protected:
         PlacementType myPlacement;
         /// @brief 1-based lane index for placement specification
         int myPlacementLane;
+        /// @brief Source priority for lane counts inferred from :lanes tags (--osm.infer-lanes)
+        enum LaneHintSource {
+            LANE_HINT_NONE = 0,
+            LANE_HINT_CHANGE = 1,
+            LANE_HINT_ACCESS = 2,
+            LANE_HINT_MAXSPEED = 3,
+            LANE_HINT_WIDTH = 4,
+            LANE_HINT_TURN = 5
+        };
+
         /// @brief Information on lane width
         std::vector<double> myWidthLanesForward;
         std::vector<double> myWidthLanesBackward;
@@ -306,6 +316,11 @@ protected:
         std::vector<double> myMaxSpeedLanesForward;
         std::vector<double> myMaxSpeedLanesBackward;
         double myWidth;
+        /// @brief Inferred lane counts from :lanes tags (used only when --osm.infer-lanes is enabled)
+        int myInferredLanesForward = 0;
+        int myInferredLanesBackward = 0;
+        LaneHintSource myInferredLanesForwardSource = LANE_HINT_NONE;
+        LaneHintSource myInferredLanesBackwardSource = LANE_HINT_NONE;
 
     private:
         /// invalidated assignment operator
@@ -380,6 +395,11 @@ private:
 
     /// @brief whether ETCS signals default to moving block
     bool myETCS_movingBlock;
+
+    /// @brief whether to infer missing lane counts and directional splits from :lanes tags
+    bool myInferLanes = false;
+
+    static const char* laneHintSourceName(Edge::LaneHintSource src);
 
     /// @brief number of placement skips due to non-explicit oneway
     int myPlacementSkippedNonExplicitOneWay = 0;
@@ -614,7 +634,8 @@ protected:
         EdgesHandler(const std::map<long long int, NIOSMNode*>& osmNodes,
                      std::map<long long int, Edge*>& toFill, std::map<long long int, Edge*>& platformShapes,
                      const NBTypeCont& tc,
-                     int constructionDate = 0);
+                     int constructionDate = 0,
+                     bool inferLanes = false);
 
 
         /// @brief Destructor
@@ -660,8 +681,19 @@ protected:
 
         void addType(const std::string& singleTypeID);
 
+        void observeLanesTag(const std::string& key, const std::string& value);
+
+        void resolveInferredLanes();
+
 
     private:
+        /// @brief Staged pipe-count observation from a standard motor-vehicle :lanes tag
+        struct PipeHint {
+            Edge::LaneHintSource source;
+            int specIndex;
+            int count;
+        };
+
         /// @brief Deferred unsuffixed per-lane access entry resolved once oneway is final
         struct StagedLaneUse {
             std::string value;
@@ -697,13 +729,19 @@ protected:
         std::map<std::string, double> mySpeedMap;
 
         const NBTypeCont& myTypeCont;
-
         /// @brief target construction readiness date (YYYYMMDD), or 0 if --construction-date is unset
         const int myConstructionDate;
 
         /// @brief per-way lifecycle staging (used only when myConstructionDate > 0)
         LifecycleState myLifecycle;
         std::vector<std::string> myPendingTypes;
+
+        const bool myInferLanes;
+
+        /// @brief Per-way staging for --osm.infer-lanes
+        std::vector<PipeHint> myPipeHintsForward;
+        std::vector<PipeHint> myPipeHintsBackward;
+        std::vector<PipeHint> myPipeHintsUnsuffixed;
 
     private:
         /** @brief invalidated copy constructor */
