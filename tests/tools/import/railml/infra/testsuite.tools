@@ -54,3 +54,6 @@ simple_slip_at_end
 
 # see #20771
 positive_begin
+
+# abstract layout of several input files
+abstract_two_files
