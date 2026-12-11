@@ -59,7 +59,7 @@ For additional attributes see the table below.
 | vTypes         | string                         | space separated list of vehicle type ids to consider. If not given, all vTypes will be considered.                         |
 | trackVehicles  | bool                           | whether aggregation should be performed over all vehicles that entered the edge/lane in the aggregation interval                                                                                                                            |
 | detectPersons  | string list                    | whether pedestrians shall be recorded instead of vehicles. Allowed value is *walk*.<br>**Note:** further modes are planned           |
-| writeAttributes  | string list                  | list of attribute names that shall be written (defaults to all attributes)         |
+| writeAttributes  | string list                  | list of attribute names to write (defaults to the standard attributes)         |
 | edges  | string list                  | restrict output to the given list of edge ids        |
 | edgesFile  | filename                 | restrict output to the given the list of edges given in file (either one edgeID per line or an id prefixed with 'edge:' as in a [selection file](../../Netedit/editModesCommon.md#selection_operations))        |
 | aggregate  | bool or "taz"    | Whether the traffic statistic of edges shall be aggregated. If set to "true" the data for all edges (potentially a subset configured with `edges` or `edgesFiles`) will be aggregated into a single value and the output edge id will be `AGGREGATED`). If set to "taz" then the statistics for all edges in a loaded TAZ will be aggregated into a single value and the output edge id will be the TAZ-id. This feature is also compatible with option **--junction-taz** to obtain aggregated output for every junction. |
@@ -167,6 +167,7 @@ The meanings of the written values are given in the following table.
 | timeLoss         | s                     | The total number of seconds vehicles lost due to driving slower than desired (summed up over all vehicles)    |
 | speed             | m/s                  | The mean speed on the edge/lane within the reported interval.<br><br>**Caution:** This is an average over time and space (space-mean-speed), rather than a local average over the vehicles (time-mean-speed). Since slow vehicles spend more time on the edge they will have a proportionally bigger influence on average speed.     |
 | speedRelative     | -                    | quotient of mean speed value (see above) and the lane speed limit |
+| speedStdDev       | m/s                  | Duration-weighted population standard deviation of sampled speeds. Request this attribute with `writeAttributes`. It is reported only when the interval contains enough samples. |
 | departed          | \#veh                | The number of vehicles that have been emitted onto the edge/lane within the described interval    |
 | arrived           | \#veh                | The number of vehicles that have finished their route on the edge lane    |
 | entered           | \#veh                | The number of vehicles that have entered the edge/lane by moving from upstream      |
