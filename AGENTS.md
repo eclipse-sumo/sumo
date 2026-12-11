@@ -32,7 +32,10 @@ Use [TextTest](docs/web/docs/Developer/Tests.md) for application regressions and
 texttest -a sumo -ts basic/routes/simtime_fractional -con
 ```
 
-Place regression fixtures in the affected application suite. Reuse an existing test network when it covers the case. Check related open pull requests for suitable fixtures. If no existing network covers the case, generate the network with netconvert or netgenerate and record the generator inputs and command. Keep fixtures, simulation horizons, and written output attributes minimal (generally under 50 KB) so test suites stay fast. Check the relevant simulation or routing variants when a change affects shared behavior. Inspect differences before updating expected output.
+Place regression fixtures in the affected application suite. Reuse an existing test network when it covers the case. Check related open pull requests for suitable fixtures. If no existing network covers the case, generate the network with netconvert or netgenerate. Keep fixtures, simulation horizons, and written output attributes minimal (generally under 50 KB) so test suites stay fast. Check the relevant simulation or routing variants when a change affects shared behavior. Inspect differences before updating expected output.
+
+Tests that are only relevant for mesosim are placed in `tests/sumo/meso`. All other meso tests are defined in `tests/sumo` and launched with the texttest
+variant `-a sumo.meso`. Place `options.sumo.meso` files in relevant test suites to activate additional meso options that are required (i.e. with `--meso-junction-control`).
 
 For Python tools under `tests/tools`, follow the declarative TextTest paradigm with [toolrunner.py](tests/toolrunner.py) and [config.tools](tests/tools/config.tools): specify options and the target tool script (listed last) in `options.tools`, provide small static input files, and check expected results (`output.tools`, `errors.tools`, and collated files). Keep as little code as possible in tests. Do not add custom `runner.py` scripts to `tests/tools` unless testing `sumolib` as a Python library; reserve `tests/complex` for scenarios that require multiple application or tool calls or TraCI scripts.
 

@@ -43,7 +43,6 @@ egoID = "ego"
 
 
 def colorResults(surroundingVehs):
-    global coloredVehs
     arrived = traci.simulation.getArrivedIDList()
     toRemoveFromColored = []
     if VERBOSE:
