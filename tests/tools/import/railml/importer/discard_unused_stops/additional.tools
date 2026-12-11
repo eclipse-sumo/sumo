@@ -1,9 +1,15 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
     <trainStop id="main@destination" name="DE" lane="main_0" startPos="1450.00" endPos="1650.00" friendlyPos="true">
+        <param key="km" value="1650" />
+        <param key="kmDir" value="up" />
+        <param key="ocp" value="destination" />
         <param key="ocpName" value="Destination" />
     </trainStop>
     <trainStop id="main@origin" name="OR" lane="main_0" startPos="100.00" endPos="300.00" friendlyPos="true">
+        <param key="km" value="300" />
+        <param key="kmDir" value="up" />
+        <param key="ocp" value="origin" />
         <param key="ocpName" value="Origin" />
     </trainStop>
 </additional>
