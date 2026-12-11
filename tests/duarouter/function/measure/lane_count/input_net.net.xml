@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11T19:26:26.099637+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="parallel.nod.xml"/>
+        <edge-files value="parallel.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="input_net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <junctions.limit-turn-speed value="0"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,12.00" convBoundary="0.00,0.00,350.00,24.00" origBoundary="0.00,-12.00,350.00,12.00" projParameter="!"/>
+
+    <edge id="fast" from="S" to="M" priority="-1" length="100.00" shape="100.00,12.00 125.00,24.00 175.00,24.00 200.00,12.00">
+        <lane id="fast_0" index="0" speed="15.00" length="100.00" shape="106.61,13.40 125.36,22.40 174.64,22.40 193.39,13.40"/>
+    </edge>
+    <edge id="finish" from="M" to="D" priority="-1">
+        <lane id="finish_0" index="0" speed="18.00" length="150.00" shape="205.46,7.20 350.00,7.20"/>
+        <lane id="finish_1" index="1" speed="18.00" length="150.00" shape="205.46,10.40 350.00,10.40"/>
+    </edge>
+    <edge id="start" from="O" to="S" priority="-1">
+        <lane id="start_0" index="0" speed="10.00" length="100.00" shape="0.00,7.20 94.54,7.20"/>
+        <lane id="start_1" index="1" speed="10.00" length="100.00" shape="0.00,10.40 94.54,10.40"/>
+    </edge>
+    <edge id="wide" from="S" to="M" priority="-1" length="100.00" shape="100.00,12.00 125.00,0.00 175.00,0.00 200.00,12.00">
+        <lane id="wide_0" index="0" speed="12.00" length="100.00" shape="105.23,4.17 123.91,-4.80 176.09,-4.80 194.77,4.17"/>
+        <lane id="wide_1" index="1" allow="passenger" speed="12.00" length="100.00" shape="106.61,7.05 124.64,-1.60 175.36,-1.60 193.39,7.05"/>
+    </edge>
+
+    <junction id="D" type="dead_end" x="350.00" y="12.00" incLanes="finish_0 finish_1" intLanes="" shape="350.00,5.60 350.00,12.00"/>
+    <junction id="M" type="priority" x="200.00" y="12.00" incLanes="wide_0 wide_1 fast_0" intLanes="" shape="205.46,12.00 205.46,5.60 203.24,5.54 201.60,5.35 200.27,5.01 198.98,4.47 197.47,3.72 195.47,2.72 192.70,8.49 194.30,9.65 194.50,10.23 194.30,10.80 193.70,11.38 192.70,11.96 194.08,14.84 196.35,13.75 198.08,12.98 199.55,12.47 201.08,12.17 202.95,12.03">
+        <request index="0" response="100" foes="100"/>
+        <request index="1" response="100" foes="100"/>
+        <request index="2" response="000" foes="011"/>
+    </junction>
+    <junction id="O" type="dead_end" x="0.00" y="12.00" incLanes="" intLanes="" shape="0.00,12.00 0.00,5.60"/>
+    <junction id="S" type="priority" x="100.00" y="12.00" incLanes="start_0 start_1" intLanes="" shape="105.92,14.84 107.30,11.96 105.70,10.80 105.50,10.23 105.70,9.65 106.30,9.07 107.30,8.49 104.53,2.72 102.53,3.72 101.02,4.47 99.73,5.01 98.40,5.35 96.76,5.54 94.54,5.60 94.54,12.00 97.05,12.03 98.92,12.17 100.45,12.47 101.92,12.98 103.65,13.75">
+        <request index="0" response="000" foes="000"/>
+        <request index="1" response="000" foes="000"/>
+        <request index="2" response="000" foes="000"/>
+    </junction>
+
+    <connection from="fast" to="finish" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from="start" to="wide" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from="start" to="wide" fromLane="1" toLane="1" dir="R" state="M"/>
+    <connection from="start" to="fast" fromLane="1" toLane="0" dir="s" state="M"/>
+    <connection from="wide" to="finish" fromLane="0" toLane="0" dir="s" state="m"/>
+    <connection from="wide" to="finish" fromLane="1" toLane="1" dir="s" state="m"/>
+
+</net>
