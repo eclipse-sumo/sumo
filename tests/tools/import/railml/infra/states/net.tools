@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11T15:23:12.710443+01:00 by Eclipse SUMO netconvert v1_29_0+0171-903c2ca058e
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="out.tmp.net.xml"/>
+        <connection-files value="out.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.spreadtype value="center"/>
+    </building_defaults>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.limit-turn-speed value="-1"/>
+    </junctions>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" spreadType="center" junctionCornerDetail="5" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,3000.00,0.00" origBoundary="0.00,0.00,3000.00,0.00" projParameter="!"/>
+
+    <edge id=":sig1_0" function="internal">
+        <lane id=":sig1_0_0" index="0" allow="rail" speed="27.78" length="0.10" shape="1500.00,0.00 1500.00,0.00"/>
+    </edge>
+
+    <edge id="tr1" from="tb1" to="sig1" priority="-1" type="None" length="1499.95">
+        <lane id="tr1_0" index="0" allow="rail" speed="27.78" length="1499.95" shape="0.00,0.00 1500.00,0.00"/>
+    </edge>
+    <edge id="tr1.1500" from="sig1" to="te1" priority="-1" type="None" length="1499.95">
+        <lane id="tr1.1500_0" index="0" allow="rail" speed="27.78" length="1499.95" shape="1500.00,0.00 3000.00,0.00"/>
+    </edge>
+
+    <junction id="sig1" type="rail_signal" x="1500.00" y="0.00" incLanes="tr1_0" intLanes=":sig1_0_0" shape="1500.00,1.60 1500.00,-1.60 1500.00,1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="tb1" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,1.60 0.00,-1.60"/>
+    <junction id="te1" type="dead_end" x="3000.00" y="0.00" incLanes="tr1.1500_0" intLanes="" shape="3000.00,-1.60 3000.00,1.60"/>
+
+    <connection from="tr1" to="tr1.1500" fromLane="0" toLane="0" via=":sig1_0_0" tl="sig1" linkIndex="0" dir="s" state="O"/>
+
+    <connection from=":sig1_0" to="tr1.1500" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
