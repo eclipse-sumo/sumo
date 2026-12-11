@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11 15:23:42.066214 by Eclipse SUMO railml_importTimetable.py v1_29_0+0227-e148eefcd2c
+<configuration>
+    <infile value="input_data.xml"/>
+    <date value="20261204"/>
+    <output-file value="out.rou.xml"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="IC" vClass="rail"/>
+    <vType id="R" vClass="rail"/>
