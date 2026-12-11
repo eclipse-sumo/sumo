@@ -153,14 +153,17 @@ def rotLonLat(useGeo, center, coord2, length, rotSign):
 
 
 def isActive(elem, options):
-    """checks the states of an element (elements without states are operational)"""
+    """checks the states of an element (elements without states are operational);
+    an element with several states is imported if at least one of them is selected"""
+    found = False
     for states in getattr(elem, "states", None) or []:
         for state in states.state or []:
-            if state.disabled == "true":
+            if state.disabled in ("true", "1"):
                 return False
-            if state.status is not None and state.status not in options.statusList:
-                return False
-    return True
+            if state.status is None or state.status in options.statusList:
+                return True
+            found = True
+    return not found
 
 
 def parseTracks(infile, options):
