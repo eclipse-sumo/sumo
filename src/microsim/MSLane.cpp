@@ -914,9 +914,9 @@ MSLane::isInsertionSuccess(MSVehicle* aVehicle,
             return false;
         }
     }
-    if (getBidiLane() != nullptr && isRail) {
-        // do not insert if the bidirectional edge is occupied
-        if (getBidiLane()->getVehicleNumberWithPartials() > 0 && (insertionChecks & (int)InsertionCheck::BIDI) != 0) {
+    if (isRail && (insertionChecks & (int)InsertionCheck::BIDI) != 0) {
+        const MSLane* bidi = getBidiLane();
+        if (bidi != nullptr && bidi->getVehicleNumberWithPartials() > 0) {
 #ifdef DEBUG_INSERTION
             if (DEBUG_COND2(aVehicle) || DEBUG_COND) {
                 std::cout << "   bidi-lane occupied\n";
@@ -924,24 +924,13 @@ MSLane::isInsertionSuccess(MSVehicle* aVehicle,
 #endif
             return false;
         }
-        // do not insert the back of the train would be put onto an occupied bidi-lane
-        double backLength = aVehicle->getLength() - pos;
-        if (backLength > 0 && (insertionChecks & (int)InsertionCheck::BIDI) != 0) {
-            MSLane* pred = getLogicalPredecessorLane();
-            MSLane* bidi = pred == nullptr ? nullptr : pred->getBidiLane();
-            while (backLength > 0 && bidi != nullptr) {
-                if (bidi->getVehicleNumberWithPartials() > 0) {
+        if (aVehicle->getLength() > pos && MSDriveWay::rearInsertionBlocked(*aVehicle, this, pos)) {
 #ifdef DEBUG_INSERTION
-                    if (DEBUG_COND2(aVehicle) || DEBUG_COND) {
-                        std::cout << "   bidi-lane furtherLanes occupied\n";
-                    }
-#endif
-                    return false;
-                }
-                backLength -= bidi->getLength();
-                pred = pred->getLogicalPredecessorLane();
-                bidi = pred == nullptr ? nullptr : pred->getBidiLane();
+            if (DEBUG_COND2(aVehicle) || DEBUG_COND) {
+                std::cout << "   rear track occupied or reserved\n";
             }
+#endif
+            return false;
         }
     }
     MSLink* firstRailSignal = nullptr;
