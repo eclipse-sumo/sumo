@@ -1,6 +1,9 @@
 # Ordered list of tests in test suite. Add as appropriate
 
 
+# Associate directional edge curvature with radius changes
+curvature
+
 # block posts become stops only with -w
 waypoints
 no_waypoints

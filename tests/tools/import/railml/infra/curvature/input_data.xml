@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+    <infrastructure id="infra">
+        <tracks>
+            <track id="tr1" mainDir="none">
+                <trackTopology>
+                    <trackBegin id="tb1" pos="100" absPos="42100">
+                        <bufferStop id="bs1"/>
+                    </trackBegin>
+                    <trackEnd id="te1" pos="600" absPos="42600">
+                        <bufferStop id="bs2"/>
+                    </trackEnd>
+                </trackTopology>
+                <trackElements>
+                    <radiusChanges>
+                        <radiusChange id="r1" pos="100" absPos="42100" radius="1000"/>
+                        <radiusChange id="r2" pos="200" absPos="42200" radius="-500"/>
+                        <radiusChange id="r3" pos="360" absPos="42360" radius="0"/>
+                    </radiusChanges>
+                    <speedChanges>
+                        <speedChange id="s1" pos="200" absPos="42200" dir="both" vMax="80"/>
+                        <speedChange id="s2" pos="260" absPos="42260" dir="both" vMax="60"/>
+                    </speedChanges>
+                </trackElements>
+            </track>
+        </tracks>
+    </infrastructure>
+</railml>
