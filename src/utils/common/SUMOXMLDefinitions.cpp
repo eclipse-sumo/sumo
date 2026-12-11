@@ -1266,6 +1266,8 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::attrs[] = {
     { "walkingareas",           SUMO_ATTR_WALKINGAREAS },
     { "lefthand",               SUMO_ATTR_LEFTHAND },
     { "limitTurnSpeed",         SUMO_ATTR_LIMIT_TURN_SPEED },
+    { "limitTurnSpeedMinAngle", SUMO_ATTR_LIMIT_TURN_SPEED_MIN_ANGLE },
+    { "limitTurnSpeedMinAngleRailway", SUMO_ATTR_LIMIT_TURN_SPEED_MIN_ANGLE_RAILWAY },
     { "checkLaneFoesAll",       SUMO_ATTR_CHECKLANEFOES_ALL },
     { "checkLaneFoesRoundabout", SUMO_ATTR_CHECKLANEFOES_ROUNDABOUT },
     { "tlsIgnoreInternalJunctionJam", SUMO_ATTR_TLS_IGNORE_INTERNAL_JUNCTION_JAM },

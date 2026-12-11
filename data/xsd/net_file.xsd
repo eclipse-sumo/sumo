@@ -43,6 +43,8 @@
         <xsd:attribute name="rectangularLaneCut" type="boolType"/>
         <xsd:attribute name="walkingareas" type="boolType"/>
         <xsd:attribute name="limitTurnSpeed" type="floatType"/>
+        <xsd:attribute name="limitTurnSpeedMinAngle" type="floatType"/>
+        <xsd:attribute name="limitTurnSpeedMinAngleRailway" type="floatType"/>
         <xsd:attribute name="checkLaneFoesAll" type="boolType"/>
         <xsd:attribute name="checkLaneFoesRoundabout" type="boolType"/>
         <xsd:attribute name="tlsIgnoreInternalJunctionJam" type="boolType"/>
