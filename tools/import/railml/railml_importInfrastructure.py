@@ -60,6 +60,8 @@ def get_options(args=None, only_known=False, parser=None):
                     default=20.0, help="default offset between parallel tracks")
     op.add_argument("--scale", type=float, metavar="FLOAT", dest="scale",
                     default=1.0, help="scale trackVis and abstract coordinates with the given factor")
+    op.add_argument("--states", default="operational", help="comma-separated list of states/state@status values "
+                    "that are imported (elements with other states or with disabled=true are skipped)")
     op.add_argument("--bidi", action="store_true",
                     default=False, help="make all tracks bidirectional")
     op.add_argument("--no-shunting", action="store_true", dest="noShunting",
@@ -95,6 +97,7 @@ def get_options(args=None, only_known=False, parser=None):
         print(e, file=sys.stderr)
         sys.exit(1)
 
+    options.statusList = [s.strip() for s in options.states.split(",")]
     options.net = options.basename + ".net.xml"
     options.edg = options.basename + ".edg.xml"
     options.nod = options.basename + ".nod.xml"
@@ -149,8 +152,27 @@ def rotLonLat(useGeo, center, coord2, length, rotSign):
     return proj(rot[0] + xc, rot[1] + yc, inverse=True)
 
 
+def isActive(elem, options):
+    """checks the states of an element (elements without states are operational)"""
+    for states in getattr(elem, "states", None) or []:
+        for state in states.state or []:
+            if state.disabled == "true":
+                return False
+            if state.status is not None and state.status not in options.statusList:
+                return False
+    return True
+
+
+def parseTracks(infile, options):
+    for track in parse(infile, 'track', ignoreXmlns=True):
+        if isActive(track, options):
+            yield track
+        elif options.verbose:
+            print("Skipping inactive track '%s'." % track.id)
+
+
 def hasGeoData(options):
-    for track in parse(options.infile[0], 'track', ignoreXmlns=True):
+    for track in parseTracks(options.infile[0], options):
         return (track.trackElements is not None
                 and track.trackElements[0].geoMappings is not None
                 and track.trackElements[0].geoMappings[0].geoMapping is not None
@@ -189,7 +211,7 @@ def computeTrackOffsets(options, trackRelations):
     # compute distinct track groups to separate them (on the y-axis)
     trackGroups = dict()
     for infile in options.infile:
-        for i, track in enumerate(parse(infile, 'track', ignoreXmlns=True)):
+        for i, track in enumerate(parseTracks(infile, options)):
             trackGroups[track.id] = i
 
         for track, rels in trackRelations.items():
@@ -242,7 +264,7 @@ def computeTrackOffsets(options, trackRelations):
 
     trackOffsets = dict()
     for infile in options.infile:
-        for track in parse(infile, 'track', ignoreXmlns=True):
+        for track in parseTracks(infile, options):
             trackOffset = (findXOffset(track),
                            options.minorOffset * trackIndices[track.id] +
                            options.majorOffset * trackGroups[track.id])
@@ -283,7 +305,7 @@ def findIndex(t, trackRelations, trackIndices, onlyStraight):
 def computeNodePositions(options, trackOffsets):
     nodePositions = dict()
     for infile in options.infile:
-        for track in parse(infile, 'track', ignoreXmlns=True):
+        for track in parseTracks(infile, options):
             trackBegin = track.trackTopology[0].trackBegin[0]
             trackEnd = track.trackTopology[0].trackEnd[0]
             for elem in [trackBegin, trackEnd]:
@@ -355,7 +377,7 @@ def parseConnections(options):
     RIGHT = 3
 
     for infile in options.infile:
-        for track in parse(infile, 'track', ignoreXmlns=True):
+        for track in parseTracks(infile, options):
             trackBegin = track.trackTopology[0].trackBegin[0]
             trackEnd = track.trackTopology[0].trackEnd[0]
 
@@ -397,6 +419,8 @@ def parseConnections(options):
     id2node = dict()
     for node, cID, cRef in cons:
         id2node[cID] = node
+    # connections to skipped tracks are dropped
+    cons = [c for c in cons if c[2] in id2node]
 
     node2Index = dict()
     # first, each node gets a unique index
@@ -502,6 +526,8 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
         # process in driving direction so that the first profileRef of each direction is the one at its start
         for speedChange in sorted(track.trackElements[0].speedChanges[0].speedChange,
                                   key=lambda sc: -float(sc.pos) if sc.dir == 'down' else float(sc.pos)):
+            if not isActive(speedChange, options):
+                continue
             # profileRef to infraAttributes with category speeds denotes a speed level (not an alternative profile)
             categorySpeeds = options.speedProfiles.get(speedChange.profileRef) if options.trainCategory else None
             if speedChange.profileRef and categorySpeeds is None:
@@ -556,7 +582,8 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
 
     # split at signals
     if track.ocsElements and track.ocsElements[0].signals:
-        signals = sorted([(float(s.pos), s) for s in track.ocsElements[0].signals[0].signal])
+        signals = sorted([(float(s.pos), s) for s in track.ocsElements[0].signals[0].signal
+                          if isActive(s, options)])
         lastSplit = None
         for pos, signal in signals:
             #print(track.id, pos, signal.id)
@@ -781,7 +808,7 @@ def main(options):
         origTrack = dict()  # edgeID -> trackID
 
         for infile in options.infile:
-            for track in parse(infile, 'track', ignoreXmlns=True):
+            for track in parseTracks(infile, options):
                 if options.verbose:
                     print("Parsing track %s" % track.id)
 
@@ -860,7 +887,7 @@ def main(options):
 
                 # join nodes at sequential tracks by substituting node ids (unless they are far apart)
                 for terminal in [trackBegin, trackEnd]:
-                    if terminal.connection:
+                    if terminal.connection and terminal.connection[0].id in con2Node:
                         c = terminal.connection[0]
                         if terminal == trackEnd:
                             toNode2 = con2Node[c.id]
