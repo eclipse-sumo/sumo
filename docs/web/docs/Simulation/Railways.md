@@ -15,6 +15,7 @@ The following section describes network modeling and import for conventional rai
 ## Railways
 
 Railways can be imported from all the input formats supported by [netconvert](../netconvert.md#import).
+Use the [railML import tools](../Tools/Import/railML.md) to build a railway network and train demand from railML data.
 When importing from [OSM](../Networks/Import/OpenStreetMap.md), railways will already configured for the appropriate [vehicle classes](../Definition_of_Vehicles%2C_Vehicle_Types%2C_and_Routes.md#abstract_vehicle_class) (i.e. `rail`)
 When building networks from scratch in [netedit](../netedit.md), railways can be modelled by setting edge attribute 'allow' to `rail`.
 
