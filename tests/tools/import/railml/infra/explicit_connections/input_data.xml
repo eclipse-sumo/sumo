@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="inf01">
+    <tracks>
+      <track id="tr1" mainDir="up">
+        <trackTopology>
+          <trackBegin id="tb1" pos="0" absPos="0"/>
+          <trackEnd id="te1" pos="1000" absPos="1000">
+            <connection id="c1" ref="c2"/>
+          </trackEnd>
+        </trackTopology>
+      </track>
+      <track id="tr2" mainDir="up">
+        <trackTopology>
+          <trackBegin id="tb2" pos="0" absPos="2000"/>
+          <trackEnd id="te2" pos="1000" absPos="1000">
+            <connection id="c2" ref="c1"/>
+          </trackEnd>
+        </trackTopology>
+      </track>
+    </tracks>
+  </infrastructure>
+</railml>
