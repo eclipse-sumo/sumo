@@ -50,7 +50,7 @@ def get_options(args=None, only_known=False):
                     help="load known stops for filtering the written output")
     op.add_argument("--date", category="input",
                     help="define the day(s) to import: 'YYYYMMDD', a range 'YYYYMMDD-YYYYMMDD', "
-                    "'first' (first day of the timetable) or 'all' (mandatory)")
+                    "'first' (first day), 'firstWeek' (up to seven days from the first day) or 'all' (mandatory)")
     op.add_argument("--vtype", category="output", default="DEFAULT_RAILTYPE",
                     help="define the vehicle type name")
     op.add_argument("-o", "--output-file", category="output", dest="output", required=True,
@@ -160,12 +160,14 @@ def resolveDates(spec, minDate, maxDate):
         sys.exit(1)
     rangeStr = "%s to %s" % (minDate.strftime("%Y%m%d"), maxDate.strftime("%Y%m%d"))
     if spec is None:
-        print("Error: Option --date is mandatory. The timetable is valid from %s. Use 'first', 'all', "
+        print("Error: Option --date is mandatory. The timetable is valid from %s. Use 'first', 'firstWeek', 'all', "
               "YYYYMMDD or YYYYMMDD-YYYYMMDD." % rangeStr, file=sys.stderr)
         sys.exit(1)
     try:
         if spec == "first":
             start = end = minDate
+        elif spec == "firstWeek":
+            start, end = minDate, min(minDate + timedelta(days=6), maxDate)
         elif spec == "all":
             start, end = minDate, maxDate
         else:
@@ -175,7 +177,7 @@ def resolveDates(spec, minDate, maxDate):
             start = datetime.strptime(parts[0], "%Y%m%d")
             end = datetime.strptime(parts[-1], "%Y%m%d")
     except ValueError:
-        print("Error: Invalid value '%s' for option --date. Use 'first', 'all', YYYYMMDD or YYYYMMDD-YYYYMMDD." %
+        print("Error: Invalid value '%s' for option --date. Use 'first', 'firstWeek', 'all', YYYYMMDD or YYYYMMDD-YYYYMMDD." %
               spec, file=sys.stderr)
         sys.exit(1)
     if end < start:

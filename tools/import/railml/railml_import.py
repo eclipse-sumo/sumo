@@ -73,7 +73,7 @@ if __name__ == "__main__":
                     help="omit stops not used by the final train routes")
     op.add_argument("--date", category="input", default="all",
                      help="define the day(s) to import: 'YYYYMMDD', a range 'YYYYMMDD-YYYYMMDD', "
-                     "'first' (first day of the timetable) or 'all' (mandatory)")
+                     "'first' (first day), 'firstWeek' (up to seven days from the first day) or 'all' (mandatory)")
 
     opts = railml_importInfrastructure.get_options(sys.argv[1:], only_known=True, parser=op)
     opts.bidi = True
