@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11 17:48:46.285466 by Eclipse SUMO railml_importTimetable.py v0.0.0
+<configuration>
+    <infile value="input_data.xml input_additional.add.xml"/>
+    <date value="all"/>
+    <output-file value="out.rou.xml"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="R" vClass="rail"/>
+    <vType id="R_main" vClass="rail"/>
+    <trip id="override_20261210" depart="08:00:00" departPos="stop" type="R">
+        <stop trainStop="a"  until="08:00:00" duration="30"/>  <!-- Station A -->
+        <stop trainStop="b"  arrival="08:03:00" duration="30"/>  <!-- Station B -->
+    </trip>
+    <trip id="declared_20261210" depart="08:05:00" departPos="stop" type="R">
+        <stop trainStop="a"  until="08:05:00" duration="30"/>  <!-- Station A -->
+        <stop trainStop="b"  arrival="08:08:00" duration="30"/>  <!-- Station B -->
+    </trip>
+    <trip id="inherited_20261210" depart="08:10:00" departPos="stop" type="R">
+        <stop trainStop="a"  until="08:10:00" duration="30"/>  <!-- Station A -->
+        <stop trainStop="b"  arrival="08:13:00" duration="30"/>  <!-- Station B -->
+    </trip>
+    <trip id="coupled_20261210" depart="08:15:00" departPos="stop" type="R">
+        <stop trainStop="a"  until="08:15:00" duration="30"/>  <!-- Station A -->
+        <stop trainStop="b"  arrival="08:18:00" duration="30"/>  <!-- Station B -->
+    </trip>
+    <trip id="category_20261210" depart="08:20:00" departPos="stop" type="R">
+        <stop trainStop="a"  until="08:20:00" duration="30"/>  <!-- Station A -->
+        <stop trainStop="b"  arrival="08:23:00" duration="30"/>  <!-- Station B -->
+    </trip>
+    <trip id="override_20261211" depart="1:08:00:00" departPos="stop" type="R">
+        <stop trainStop="a"  until="1:08:00:00" duration="30"/>  <!-- Station A -->
+        <stop trainStop="b"  arrival="1:08:03:00" duration="30"/>  <!-- Station B -->
+    </trip>
+    <trip id="declared_20261211" depart="1:08:05:00" departPos="stop" type="R">
+        <stop trainStop="a"  until="1:08:05:00" duration="30"/>  <!-- Station A -->
+        <stop trainStop="b"  arrival="1:08:08:00" duration="30"/>  <!-- Station B -->
+    </trip>
+    <trip id="inherited_20261211" depart="1:08:10:00" departPos="stop" type="R">
+        <stop trainStop="a"  until="1:08:10:00" duration="30"/>  <!-- Station A -->
+        <stop trainStop="b"  arrival="1:08:13:00" duration="30"/>  <!-- Station B -->
+    </trip>
+    <trip id="coupled_20261211" depart="1:08:15:00" departPos="stop" type="R">
+        <stop trainStop="a"  until="1:08:15:00" duration="30"/>  <!-- Station A -->
+        <stop trainStop="b"  arrival="1:08:18:00" duration="30"/>  <!-- Station B -->
+    </trip>
+    <trip id="category_20261211" depart="1:08:20:00" departPos="stop" type="R">
+        <stop trainStop="a"  until="1:08:20:00" duration="30"/>  <!-- Station A -->
+        <stop trainStop="b"  arrival="1:08:23:00" duration="30"/>  <!-- Station B -->
+    </trip>
+</routes>

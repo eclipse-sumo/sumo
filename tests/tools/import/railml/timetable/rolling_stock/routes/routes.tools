@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11T17:48:46.632469+00:00 by Eclipse SUMO duarouter v1.29.0-0000000000
+<duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
+
+    <input>
+        <net-file value="input_net.net.xml"/>
+        <additional-files value="input_stops.xml"/>
+        <route-files value="out.trips.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.rou.xml"/>
+        <human-readable-time value="true"/>
+    </output>
+
+    <processing>
+        <ptline-routing value="true"/>
+    </processing>
+
+    <report>
+        <no-step-log value="true"/>
+    </report>
+
+</duarouterConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="R" vClass="rail"/>
+    <vehicle id="override" type="R" depart="08:00:00" departPos="stop">
+        <route edges="a b"/>
+        <stop busStop="a" duration="00:00:30" until="08:00:00"/>
+        <stop busStop="b" arrival="08:03:00" duration="00:00:30"/>
+    </vehicle>
+    <vehicle id="declared" type="R" depart="08:05:00" departPos="stop">
+        <route edges="a b"/>
+        <stop busStop="a" duration="00:00:30" until="08:05:00"/>
+        <stop busStop="b" arrival="08:08:00" duration="00:00:30"/>
+    </vehicle>
+    <vehicle id="inherited" type="R" depart="08:10:00" departPos="stop">
+        <route edges="a b"/>
+        <stop busStop="a" duration="00:00:30" until="08:10:00"/>
+        <stop busStop="b" arrival="08:13:00" duration="00:00:30"/>
+    </vehicle>
+    <vehicle id="coupled" type="R" depart="08:15:00" departPos="stop">
+        <route edges="a b"/>
+        <stop busStop="a" duration="00:00:30" until="08:15:00"/>
+        <stop busStop="b" arrival="08:18:00" duration="00:00:30"/>
+    </vehicle>
+    <vehicle id="category" type="R" depart="08:20:00" departPos="stop">
+        <route edges="a b"/>
+        <stop busStop="a" duration="00:00:30" until="08:20:00"/>
+        <stop busStop="b" arrival="08:23:00" duration="00:00:30"/>
+    </vehicle>
+</routes>
