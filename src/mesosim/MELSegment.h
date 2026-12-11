@@ -48,14 +48,15 @@ public:
      * @param[in] speed The speed allowed on this segment
      * @param[in] idx The running index of this segment within the segment's edge
      * @param[in] multiQueue whether to install multiple queues on this segment
-     * @param[in] edgeType edge type specific meso parameters such as the different taus
+     * @param[in] edgeType Edge type specific meso parameters such as the different taus
+     * @param[in] freeFlowGapTime Time for a free-flow gap to travel one default vehicle spacing or a negative value to use tau_ff
      */
     MELSegment(const std::string& id,
               const MSEdge& parent, MESegment* next,
               const double length, const double speed,
               const int idx,
               const bool multiQueue,
-              const MesoEdgeType& edgeType);
+              const MesoEdgeType& edgeType, const SUMOTime freeFlowGapTime);
 
     /** @brief Removes the vehicle from the segment, adapting its parameters
      *
@@ -89,6 +90,9 @@ private:
 
     /// @brief the length of a segment filled with jammed (default) vehicles
     const double myJamLength;
+
+    /// @brief Travel time for a free-flow gap over one default vehicle spacing
+    const SUMOTime myFreeFlowGapTime;
 
     /// @brief upstream arrival times of traveling gaps between cars (for each queue)
     // @note: could be slightly faster as a double-index ring-buffer

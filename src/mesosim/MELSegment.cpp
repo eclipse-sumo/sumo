@@ -20,6 +20,7 @@
 #include <config.h>
 
 #include <algorithm>
+#include <functional>
 #include <limits>
 #include <utils/common/StdDefs.h>
 #include <microsim/MSGlobals.h>
@@ -70,10 +71,11 @@ MELSegment::MELSegment(const std::string& id,
                        const double length, const double speed,
                        const int idx,
                        const bool multiQueue,
-                       const MesoEdgeType& edgeType):
+                       const MesoEdgeType& edgeType, const SUMOTime freeFlowGapTime):
     MESegment(id, parent, next, length, speed, idx, multiQueue, edgeType),
     // the gap only has to pass the vehicles that fit into the segment (the remaining length cannot be occupied)
-    myJamLength(MAX2(1., floor(length / DEFAULT_VEH_LENGTH_WITH_GAP)) * DEFAULT_VEH_LENGTH_WITH_GAP) {
+    myJamLength(MAX2(1., floor(length / DEFAULT_VEH_LENGTH_WITH_GAP)) * DEFAULT_VEH_LENGTH_WITH_GAP),
+    myFreeFlowGapTime(freeFlowGapTime) {
     myGapTimes.resize(myQueues.size());
     myJamGapTimes.resize(myQueues.size(), -1);
 }
@@ -105,13 +107,22 @@ MELSegment::send(MEVehicle* veh, MESegment* const next, const int nextQIdx, SUMO
     // record time when the gap vacated by ego will reach the upstream end of the segment
     // gaps travel quickly in free flow (the number of gaps and vehicles stays below the segment capacity)
     // but they travel more slowly when queued (startupDelay)
-    const SUMOTime waveTime = (SUMOTime)(myJamLength * (double)(veh->getQueuingTimeLoss() > 0 ? myTau_jj : myTau_ff) / DEFAULT_VEH_LENGTH_WITH_GAP);
+    const bool queued = veh->getQueuingTimeLoss() > 0;
+    const SUMOTime freeFlowGapTime = myFreeFlowGapTime >= 0 ? myFreeFlowGapTime : myTau_ff;
+    const double waveTime = myJamLength * (double)(queued ? myTau_jj : freeFlowGapTime) / DEFAULT_VEH_LENGTH_WITH_GAP;
+    const SUMOTime maxTravelTime = SUMOTime_MAX - time;
+    const SUMOTime travelTime = waveTime >= (double)maxTravelTime ? maxTravelTime : (SUMOTime)waveTime;
     // the entering vehicle needs this long to drive through the length that cannot be occupied
     const SUMOTime remainderTime = TIME2STEPS(MAX2(0., myLength - myJamLength) / myEdge.getSpeedLimit());
-    gapTimes.insert(gapTimes.begin(), time + MAX2((SUMOTime)0, waveTime - remainderTime));
-    if (veh->getQueuingTimeLoss() > 0) {
-        // gaps are inserted in order of departure, so this gap is the last one left by a queued vehicle
-        myJamGapTimes[veh->getQueIndex()] = gapTimes.front();
+    const SUMOTime arrivalTime = time + MAX2((SUMOTime)0, travelTime - remainderTime);
+    auto insertion = gapTimes.begin();
+    if (myFreeFlowGapTime >= 0 && !gapTimes.empty() && arrivalTime < gapTimes.front()) {
+        // With independent wave times, a later departure can free capacity earlier.
+        insertion = std::lower_bound(gapTimes.begin(), gapTimes.end(), arrivalTime, std::greater<SUMOTime>());
+    }
+    gapTimes.insert(insertion, arrivalTime);
+    if (queued) {
+        myJamGapTimes[veh->getQueIndex()] = arrivalTime;
     }
     MESegment::send(veh, next, nextQIdx, time, reason);
 }

@@ -142,7 +142,8 @@ Instead of classifying segments as jammed/free based on **--meso-jam-threshold**
 Whereas the other model achieves increased headway whenever a car travels from a "jammed" segment into another "jammed" segment, the meso-LTM model achieves increased headway whenever a segment is filled with a combination of cars and gaps. As soon as gaps reach the upstream end of the segment they disappear and thus free up capacity for vehicles from the upstream segment.
 The following parameters are used by the model:
 
-- **meso-tauff**: minimum headway when traveling (default *1.13*), also the time for a gap to travel backwards by 7.5m if a car was traveling at free flow speed
+- **meso-tauff**: minimum headway when traveling (default *1.13* seconds).
+- **meso-ltm.free-flow-gap-time**: time for a gap left by a free-flow vehicle to travel upstream by one default vehicle spacing (normally 7.5 m). The default value of *-1* uses the segment's free-flow headway. Set a nonnegative time to calibrate gap propagation independently.
 - **meso-taujf**: minimum headway when traveling after the vehicle was blocked (waitingTime > 0)
 - **meso-taujj**: the time for a gap to travel backwards by 7.5m if a car was *not* traveling at free flow speed (default *1.4*)
 
