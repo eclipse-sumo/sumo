@@ -30,3 +30,6 @@ input_errors
 
 # the input is validated against a schema, problems are reported as warnings
 validation
+
+# missing times and ocpsTT are tolerated
+missing_times
