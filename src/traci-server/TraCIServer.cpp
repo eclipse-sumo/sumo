@@ -1349,29 +1349,37 @@ TraCIServer::postProcessSimulationStep() {
 void
 TraCIServer::writeSubscriptionResults(tcpip::Storage& output) {
     const SUMOTime t = MSNet::getInstance()->getCurrentTimeStep();
-    int noActive = 0;
-    for (std::vector<libsumo::Subscription>::iterator i = mySubscriptions.begin(); i != mySubscriptions.end();) {
-        const libsumo::Subscription& s = *i;
-        bool isArrivedVehicle = (s.commandId == libsumo::CMD_SUBSCRIBE_VEHICLE_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_VEHICLE_CONTEXT)
-                                && (MSNet::getInstance()->getVehicleControl().getVehicle(s.id) == nullptr
-                                    || find(myVehicleStateChanges[MSNet::VehicleState::ARRIVED].begin(), myVehicleStateChanges[MSNet::VehicleState::ARRIVED].end(), s.id) != myVehicleStateChanges[MSNet::VehicleState::ARRIVED].end());
+    int activeCount = 0;
+    int retainedCount = 0;
+    libsumo::Subscription* retainedContext = nullptr;
+    for (libsumo::Subscription& s : mySubscriptions) {
+        const bool isArrivedVehicle = (s.commandId == libsumo::CMD_SUBSCRIBE_VEHICLE_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_VEHICLE_CONTEXT)
+                                      && (MSNet::getInstance()->getVehicleControl().getVehicle(s.id) == nullptr
+                                          || find(myVehicleStateChanges[MSNet::VehicleState::ARRIVED].begin(), myVehicleStateChanges[MSNet::VehicleState::ARRIVED].end(), s.id) != myVehicleStateChanges[MSNet::VehicleState::ARRIVED].end());
 
-        bool isArrivedPerson = (s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_CONTEXT) && MSNet::getInstance()->getPersonControl().get(s.id) == nullptr;
-        if ((s.endTime < t) || isArrivedVehicle || isArrivedPerson) {
-            i = eraseSubscription(i);
+        const bool isArrivedPerson = (s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_CONTEXT)
+                                     && MSNet::getInstance()->getPersonControl().get(s.id) == nullptr;
+        if (s.endTime < t || isArrivedVehicle || isArrivedPerson) {
             continue;
         }
-        ++i;
-        if (s.beginTime > t) {
-            continue;
+        if (s.beginTime <= t) {
+            ++activeCount;
         }
-        ++noActive;
+        libsumo::Subscription& retained = mySubscriptions[retainedCount++];
+        if (&s == myLastContextSubscription) {
+            retainedContext = &retained;
+        }
+        if (&s != &retained) {
+            retained = std::move(s);
+        }
     }
+    mySubscriptions.erase(mySubscriptions.begin() + retainedCount, mySubscriptions.end());
+    myLastContextSubscription = retainedContext;
 #ifdef DEBUG_SUBSCRIPTIONS
-    std::cout << "   Initial size of subscription output is " << output.size()
-              << "\n   Nr. of active subscriptions = " << noActive << std::endl;
+    std::cout << "   Initial size of output is " << output.size()
+              << "\n   Nr. of active subscriptions = " << activeCount << std::endl;
 #endif
-    output.writeInt(noActive);
+    output.writeInt(activeCount);
 #ifdef DEBUG_SUBSCRIPTIONS
     std::cout << "   Size after writing an int is " << output.size() << std::endl;
 #endif
@@ -1460,9 +1468,9 @@ TraCIServer::initialiseSubscription(libsumo::Subscription& s) {
                     // Add new subscription to subscription cache (note: seems a bit inefficient)
                     if (s.beginTime < MSNet::getInstance()->getCurrentTimeStep()) {
                         // copy new subscription into cache
-                        int noActive = 1 + (mySubscriptionCache.size() > 0 ? mySubscriptionCache.readInt() : 0);
+                        int activeCount = 1 + (mySubscriptionCache.size() > 0 ? mySubscriptionCache.readInt() : 0);
                         tcpip::Storage tmp;
-                        tmp.writeInt(noActive);
+                        tmp.writeInt(activeCount);
                         while (mySubscriptionCache.valid_pos()) {
                             tmp.writeByte(mySubscriptionCache.readByte());
                         }
