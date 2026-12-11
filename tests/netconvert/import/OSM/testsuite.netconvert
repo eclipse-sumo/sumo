@@ -142,3 +142,6 @@ lanes_directional
 
 # reverse oneway (-1) unsuffixed :lanes routing and contraflow exemptions
 oneway_reverse_lanes
+
+# opt-in OSM lane inference from :lanes tags (--osm.infer-lanes)
+infer_lanes
