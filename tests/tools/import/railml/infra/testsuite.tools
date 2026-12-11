@@ -20,3 +20,4 @@ switch_pos
 
 # connections that are declared by railML are written explicitly
 explicit_connections
+maindir
