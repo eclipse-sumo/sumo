@@ -6,3 +6,6 @@ waypoints
 no_waypoints
 
 input_errors
+
+# switch positions are compared numerically and straight connections do not shift the track
+switch_pos
