@@ -764,6 +764,17 @@ if (MSVC)
             FILES_MATCHING
             PATTERN "thriftmd.dll"
             PATTERN "zstd.dll")
+    if (SKBUILD)
+        install(CODE "
+            execute_process(COMMAND \"${Python_EXECUTABLE}\"
+                            \"${CMAKE_CURRENT_SOURCE_DIR}/tools/build_config/isolateWindowsSQLite.py\"
+                            \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/bin\"
+                            RESULT_VARIABLE SQLITE_ISOLATION_RESULT)
+            if (NOT SQLITE_ISOLATION_RESULT STREQUAL \"0\")
+                message(FATAL_ERROR \"Could not isolate the wheel's SQLite DLL\")
+            endif ()
+        " COMPONENT dll)
+    endif ()
 endif ()
 if (SKBUILD OR MSVC)
     set(DATA_PATH "./")
