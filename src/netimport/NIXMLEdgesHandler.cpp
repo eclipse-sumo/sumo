@@ -32,7 +32,7 @@
 #include <netbuild/NBNodeCont.h>
 #include <netbuild/NBTypeCont.h>
 #include <netbuild/NBNetBuilder.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/StringTokenizer.h>
@@ -67,7 +67,7 @@ NIXMLEdgesHandler::NIXMLEdgesHandler(NBNodeCont& nc,
     myHaveReportedAboutTypeOverride(false),
     myHaveWarnedAboutDeprecatedLaneId(false),
     myDefaultNodeType(SUMOXMLDefinitions::NodeTypes.hasString(options.getString("default.junctions.type"))
-            ? SUMOXMLDefinitions::NodeTypes.get(options.getString("default.junctions.type")) : SumoXMLNodeType::UNKNOWN),
+                      ? SUMOXMLDefinitions::NodeTypes.get(options.getString("default.junctions.type")) : SumoXMLNodeType::UNKNOWN),
     myKeepEdgeShape(!options.getBool("plain.extend-edge-shape")) {
 }
 

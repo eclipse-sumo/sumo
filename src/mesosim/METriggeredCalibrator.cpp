@@ -28,7 +28,7 @@
 #include <microsim/MSEventControl.h>
 #include <microsim/MSVehicleControl.h>
 #include <microsim/output/MSRouteProbe.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/ToString.h>
 #include <utils/common/UtilExceptions.h>

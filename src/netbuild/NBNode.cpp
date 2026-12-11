@@ -108,8 +108,7 @@ NBNode::ApproachingDivider::ApproachingDivider(
     myCurrentOutgoing(currentOutgoing),
     myNumStraight(0),
     myIsBikeEdge(currentOutgoing->getPermissions() == SVC_BICYCLE),
-    myIsBusEdge((currentOutgoing->getPermissions() & SVC_BUS) != 0 && (currentOutgoing->getPermissions() & ~(SVC_BUS | SVC_VULNERABLE)) == 0)
-{
+    myIsBusEdge((currentOutgoing->getPermissions() & SVC_BUS) != 0 && (currentOutgoing->getPermissions() & ~(SVC_BUS | SVC_VULNERABLE)) == 0) {
     // collect lanes which are expliclity targeted
     std::set<int> approachedLanes;
     bool hasIncomingBusLane = false;
@@ -1872,6 +1871,7 @@ NBNode::replaceOutgoing(NBEdge* which, NBEdge* by, int laneOff) {
     }
     // replace within the connetion prohibition dependencies
     replaceInConnectionProhibitions(which, by, 0, laneOff);
+    replaceInCrossings(which, by);
 }
 
 
@@ -1904,6 +1904,7 @@ NBNode::replaceIncoming(NBEdge* which, NBEdge* by, int laneOff) {
     }
     // replace within the connetion prohibition dependencies
     replaceInConnectionProhibitions(which, by, laneOff, 0);
+    replaceInCrossings(which, by);
 }
 
 
@@ -1924,6 +1925,20 @@ NBNode::replaceIncoming(const EdgeVector& which, NBEdge* by) {
     }
 }
 
+
+
+void
+NBNode::replaceInCrossings(NBEdge* which, NBEdge* by) {
+    for (auto& c : myCrossings) {
+        EdgeVector& edges = c->edges;
+        if (std::find(edges.begin(), edges.end(), by) != edges.end()) {
+            // several crossed edges were joined into one
+            edges.erase(std::remove(edges.begin(), edges.end(), which), edges.end());
+        } else {
+            std::replace(edges.begin(), edges.end(), which, by);
+        }
+    }
+}
 
 
 void
@@ -3361,6 +3376,8 @@ NBNode::buildWalkingAreas(int cornerDetail, double joinMinDist) {
         return;
     }
     EdgeVector allEdges = getEdgesSortedByAngleAtNodeCenter();
+    const bool isTurnaround = myIncomingEdges.size() == 1 && myOutgoingEdges.size() == 1
+                              && myIncomingEdges.front()->getTurnDestination(true) == myOutgoingEdges.front();
     // shapes are all pointing away from the intersection
     std::vector<std::pair<NBEdge*, NBEdge::Lane> > normalizedLanes;
     for (EdgeVector::const_iterator it = allEdges.begin(); it != allEdges.end(); ++it) {
@@ -3606,6 +3623,7 @@ NBNode::buildWalkingAreas(int cornerDetail, double joinMinDist) {
                 continue;
             }
         }
+        const PositionVector rectangleShape = wa.shape;
         if (count == (int)normalizedLanes.size()) {
             // junction is covered by the whole walkingarea
             wa.shape = myPoly;
@@ -3738,6 +3756,18 @@ NBNode::buildWalkingAreas(int cornerDetail, double joinMinDist) {
                     DEBUGCOUT(gDebugFlag1, " outerCurve=" << curve << "\n")
                 }
             }
+        }
+        if (isTurnaround && !connectsCrossing && count != (int)normalizedLanes.size() && rectangleShape.size() > 3) {
+            // we have a turnaround with a street and sidewalks, make sure the walkingarea is a wide enough rectangle connecting them
+            const PositionVector& laneShape = normalizedLanes[waIndices[i].first].second.shape;
+            Position away = laneShape[0] - laneShape[1];
+            away.norm2D();
+            away.mul(wa.width);
+            wa.shape.clear();
+            wa.shape.push_back(rectangleShape[1]);
+            wa.shape.push_back(rectangleShape[-2]);
+            wa.shape.push_back(rectangleShape[-2] + away);
+            wa.shape.push_back(rectangleShape[1] + away);
         }
         // apply custom shapes
         if (myWalkingAreaCustomShapes.size() > 0) {

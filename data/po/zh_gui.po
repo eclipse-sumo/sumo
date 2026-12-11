@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sumo\n"
 "Report-Msgid-Bugs-To: sumo-dev@eclipse.org\n"
-"POT-Creation-Date: 2026-11-23 16:23+0100\n"
+"POT-Creation-Date: 2026-12-02 16:54+0100\n"
 "PO-Revision-Date: 2025-11-11 09:54+0000\n"
 "Last-Translator: forevernull <forevernull@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -19,455 +19,455 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 5.15-dev\n"
 
-#: src/gui/GUIApplicationWindow.cpp:332
-#: src/netedit/GNEApplicationWindow.cpp:597
+#: src/gui/GUIApplicationWindow.cpp:334
+#: src/netedit/GNEApplicationWindow.cpp:600
 msgid ""
 "Original coordinate (before coordinate transformation in netconvert). Enter "
 "'lat, lon' or 'lat:... lon:...' to center view"
 msgstr ""
 
-#: src/gui/GUIApplicationWindow.cpp:333
-#: src/netedit/GNEApplicationWindow.cpp:598
+#: src/gui/GUIApplicationWindow.cpp:335
+#: src/netedit/GNEApplicationWindow.cpp:601
 msgid "Enter 'lat, lon' to center view"
 msgstr ""
 
-#: src/gui/GUIApplicationWindow.cpp:335 src/gui/GUIApplicationWindow.cpp:344
-#: src/gui/GUIApplicationWindow.cpp:2469 src/gui/GUIApplicationWindow.cpp:2472
-#: src/gui/GUIApplicationWindow.cpp:2476
-#: src/netedit/GNEApplicationWindow.cpp:600
-#: src/netedit/GNEApplicationWindow.cpp:609
-#: src/netedit/GNEApplicationWindow.cpp:614
-#: src/netedit/GNEApplicationWindow.cpp:1845
-#: src/netedit/GNEApplicationWindow.cpp:1848
-#: src/netedit/GNEApplicationWindow.cpp:1851
+#: src/gui/GUIApplicationWindow.cpp:337 src/gui/GUIApplicationWindow.cpp:346
+#: src/gui/GUIApplicationWindow.cpp:2485 src/gui/GUIApplicationWindow.cpp:2488
+#: src/gui/GUIApplicationWindow.cpp:2492
+#: src/netedit/GNEApplicationWindow.cpp:603
+#: src/netedit/GNEApplicationWindow.cpp:612
+#: src/netedit/GNEApplicationWindow.cpp:617
+#: src/netedit/GNEApplicationWindow.cpp:1856
+#: src/netedit/GNEApplicationWindow.cpp:1859
+#: src/netedit/GNEApplicationWindow.cpp:1862
 msgid "N/A"
 msgstr "不适用"
 
-#: src/gui/GUIApplicationWindow.cpp:341
-#: src/netedit/GNEApplicationWindow.cpp:606
+#: src/gui/GUIApplicationWindow.cpp:343
+#: src/netedit/GNEApplicationWindow.cpp:609
 msgid "Network coordinate. Enter 'x, y' to center view"
 msgstr ""
 
-#: src/gui/GUIApplicationWindow.cpp:342
-#: src/netedit/GNEApplicationWindow.cpp:607
+#: src/gui/GUIApplicationWindow.cpp:344
+#: src/netedit/GNEApplicationWindow.cpp:610
 msgid "Enter 'x, y' to center view"
 msgstr ""
 
-#: src/gui/GUIApplicationWindow.cpp:349
+#: src/gui/GUIApplicationWindow.cpp:351
 msgid "number of running vehicles"
 msgstr ""
 
-#: src/gui/GUIApplicationWindow.cpp:350
+#: src/gui/GUIApplicationWindow.cpp:352
 msgid "number of insertion backlogged vehicles"
 msgstr ""
 
-#: src/gui/GUIApplicationWindow.cpp:351
+#: src/gui/GUIApplicationWindow.cpp:353
 msgid "percentage of teleports per departed vehicles"
 msgstr ""
 
-#: src/gui/GUIApplicationWindow.cpp:352
+#: src/gui/GUIApplicationWindow.cpp:354
 msgid "number of active persons"
 msgstr ""
 
-#: src/gui/GUIApplicationWindow.cpp:353
+#: src/gui/GUIApplicationWindow.cpp:355
 msgid "number of active containers"
 msgstr ""
 
-#: src/gui/GUIApplicationWindow.cpp:396
-#: src/netedit/GNEApplicationWindow.cpp:634
+#: src/gui/GUIApplicationWindow.cpp:398
+#: src/netedit/GNEApplicationWindow.cpp:637
 msgid "Ready."
 msgstr "就绪。"
 
-#: src/gui/GUIApplicationWindow.cpp:519
-#: src/netedit/GNEApplicationWindow.cpp:1562
+#: src/gui/GUIApplicationWindow.cpp:522
+#: src/netedit/GNEApplicationWindow.cpp:1573
 msgid "&File"
 msgstr "&文件"
 
-#: src/gui/GUIApplicationWindow.cpp:521
-#: src/netedit/GNEApplicationWindowHelper.cpp:207
+#: src/gui/GUIApplicationWindow.cpp:524
+#: src/netedit/GNEApplicationWindowHelper.cpp:208
 msgid "New Window"
 msgstr "新建窗口"
 
-#: src/gui/GUIApplicationWindow.cpp:521
+#: src/gui/GUIApplicationWindow.cpp:524
 msgid "Open a new sumo-gui window."
 msgstr "开启一个新的 sumo-gui 视窗。"
 
-#: src/gui/GUIApplicationWindow.cpp:525
+#: src/gui/GUIApplicationWindow.cpp:528
 msgid "&Open Simulation..."
 msgstr "&打开仿真..."
 
-#: src/gui/GUIApplicationWindow.cpp:525
+#: src/gui/GUIApplicationWindow.cpp:528
 msgid "Open a simulation (Configuration file)."
 msgstr "开启仿真(设定档案)。"
 
-#: src/gui/GUIApplicationWindow.cpp:528
+#: src/gui/GUIApplicationWindow.cpp:531
 msgid "Open &Network..."
 msgstr "打开&路网..."
 
-#: src/gui/GUIApplicationWindow.cpp:528
+#: src/gui/GUIApplicationWindow.cpp:531
 msgid "Open a network."
 msgstr "开启路网。"
 
-#: src/gui/GUIApplicationWindow.cpp:531
+#: src/gui/GUIApplicationWindow.cpp:534
 msgid "Open Shapes "
 msgstr "打开图形档案。 "
 
-#: src/gui/GUIApplicationWindow.cpp:531
+#: src/gui/GUIApplicationWindow.cpp:534
 msgid "Load POIs and Polygons for visualization."
 msgstr "载入兴趣点(POIs)和多边形以进行视觉化。"
 
-#: src/gui/GUIApplicationWindow.cpp:534
+#: src/gui/GUIApplicationWindow.cpp:537
 msgid "Open EdgeData "
 msgstr "打开 EdgeData档案。 "
 
-#: src/gui/GUIApplicationWindow.cpp:534
+#: src/gui/GUIApplicationWindow.cpp:537
 msgid "Load edge related data for visualization."
 msgstr "载入路段相关资料以进行视觉化。"
 
-#: src/gui/GUIApplicationWindow.cpp:537
-#: src/netedit/GNEApplicationWindow.cpp:1159
+#: src/gui/GUIApplicationWindow.cpp:540
+#: src/netedit/GNEApplicationWindow.cpp:1163
 msgid "&Reload"
 msgstr "&重新载入"
 
-#: src/gui/GUIApplicationWindow.cpp:537
+#: src/gui/GUIApplicationWindow.cpp:540
 msgid "Reloads the simulation / the network."
 msgstr "重新载入仿真和路网。"
 
-#: src/gui/GUIApplicationWindow.cpp:540
+#: src/gui/GUIApplicationWindow.cpp:543
 msgid "Quick-Reload"
 msgstr "快速重新载入"
 
-#: src/gui/GUIApplicationWindow.cpp:540
+#: src/gui/GUIApplicationWindow.cpp:543
 msgid "Reloads the simulation (but not network)."
 msgstr "重新载入仿真 (不含路网)。"
 
-#: src/gui/GUIApplicationWindow.cpp:544
+#: src/gui/GUIApplicationWindow.cpp:547
 msgid "Save Configuration"
 msgstr "储存设定档"
 
-#: src/gui/GUIApplicationWindow.cpp:544
+#: src/gui/GUIApplicationWindow.cpp:547
 msgid "Save current options as a configuration file."
 msgstr "存储目前选项于设定档案。"
 
-#: src/gui/GUIApplicationWindow.cpp:547
-#: src/netedit/GNEApplicationWindowHelper.cpp:315
+#: src/gui/GUIApplicationWindow.cpp:550
+#: src/netedit/GNEApplicationWindowHelper.cpp:316
 msgid "Close"
 msgstr "关闭"
 
-#: src/gui/GUIApplicationWindow.cpp:547
+#: src/gui/GUIApplicationWindow.cpp:550
 msgid "Close the simulation."
 msgstr "关闭仿真。"
 
-#: src/gui/GUIApplicationWindow.cpp:555
-#: src/netedit/GNEApplicationWindow.cpp:1582
+#: src/gui/GUIApplicationWindow.cpp:558
+#: src/netedit/GNEApplicationWindow.cpp:1593
 msgid "&Quit"
 msgstr "&退出"
 
-#: src/gui/GUIApplicationWindow.cpp:555
-#: src/netedit/GNEApplicationWindow.cpp:1582
+#: src/gui/GUIApplicationWindow.cpp:558
+#: src/netedit/GNEApplicationWindow.cpp:1593
 msgid "Quit the Application."
 msgstr "退出应用程序。"
 
-#: src/gui/GUIApplicationWindow.cpp:564
-#: src/netedit/GNEApplicationWindow.cpp:1597
+#: src/gui/GUIApplicationWindow.cpp:567
+#: src/netedit/GNEApplicationWindow.cpp:1608
 msgid "&Edit"
 msgstr "&编辑"
 
-#: src/gui/GUIApplicationWindow.cpp:566 src/gui/GUIApplicationWindow.cpp:950
+#: src/gui/GUIApplicationWindow.cpp:569 src/gui/GUIApplicationWindow.cpp:957
 msgid "Edit Selected..."
 msgstr "编辑选择..."
 
-#: src/gui/GUIApplicationWindow.cpp:566
+#: src/gui/GUIApplicationWindow.cpp:569
 msgid "Opens a dialog for editing the list of selected items."
 msgstr "打开用于编辑所选项目表的对话框。"
 
-#: src/gui/GUIApplicationWindow.cpp:568
+#: src/gui/GUIApplicationWindow.cpp:571
 msgid "Select lanes which allow..."
 msgstr "选择允许 的车道..."
 
-#: src/gui/GUIApplicationWindow.cpp:569
+#: src/gui/GUIApplicationWindow.cpp:572
 msgid "Opens a menu for selecting a vehicle class by which to selected lanes."
 msgstr "打开选单选择所选车道上允许的车辆类型。"
 
-#: src/gui/GUIApplicationWindow.cpp:572
+#: src/gui/GUIApplicationWindow.cpp:575
 msgid "Set Breakpoint"
 msgstr "设置断点"
 
-#: src/gui/GUIApplicationWindow.cpp:572
+#: src/gui/GUIApplicationWindow.cpp:575
 msgid "Sets a breakpoint at the current simulation step"
 msgstr "在当前的仿真步设置断点"
 
-#: src/gui/GUIApplicationWindow.cpp:575
+#: src/gui/GUIApplicationWindow.cpp:578
 msgid "Set Breakpoint with offset"
 msgstr "设置带偏移的断点"
 
-#: src/gui/GUIApplicationWindow.cpp:575
+#: src/gui/GUIApplicationWindow.cpp:578
 msgid ""
 "Sets a breakpoint at the current simulation step + offset configured in "
 "application settings"
 msgstr "在当前仿真步设置一个带有程序预设偏移量的断点"
 
-#: src/gui/GUIApplicationWindow.cpp:578
+#: src/gui/GUIApplicationWindow.cpp:581
 msgid "Edit Breakpoints"
 msgstr "编辑中的断点"
 
-#: src/gui/GUIApplicationWindow.cpp:578
+#: src/gui/GUIApplicationWindow.cpp:581
 msgid "Opens a dialog for editing breakpoints."
 msgstr "打开对话窗以编辑其中断电。"
 
-#: src/gui/GUIApplicationWindow.cpp:581
-#: src/netedit/GNEApplicationWindowHelper.cpp:1326
+#: src/gui/GUIApplicationWindow.cpp:584
+#: src/netedit/GNEApplicationWindowHelper.cpp:1327
 msgid "Edit Visualization"
 msgstr ""
 
-#: src/gui/GUIApplicationWindow.cpp:581
-#: src/netedit/GNEApplicationWindowHelper.cpp:1326
+#: src/gui/GUIApplicationWindow.cpp:584
+#: src/netedit/GNEApplicationWindowHelper.cpp:1327
 msgid "Opens a dialog for editing visualization settings."
 msgstr "打开对话窗来编辑视觉化表现选项。"
 
-#: src/gui/GUIApplicationWindow.cpp:584
-#: src/netedit/GNEApplicationWindowHelper.cpp:1329
+#: src/gui/GUIApplicationWindow.cpp:587
+#: src/netedit/GNEApplicationWindowHelper.cpp:1330
 msgid "Edit Viewport"
 msgstr "编辑视区"
 
-#: src/gui/GUIApplicationWindow.cpp:584
-#: src/netedit/GNEApplicationWindowHelper.cpp:1329
+#: src/gui/GUIApplicationWindow.cpp:587
+#: src/netedit/GNEApplicationWindowHelper.cpp:1330
 msgid "Opens a dialog for editing viewing area, zoom and rotation."
 msgstr "打开对话窗来编辑观看区域，放大和旋转。"
 
-#: src/gui/GUIApplicationWindow.cpp:588
+#: src/gui/GUIApplicationWindow.cpp:591
 msgid "Load additionals in netedit"
 msgstr "从netedit导入附加文件"
 
-#: src/gui/GUIApplicationWindow.cpp:588
+#: src/gui/GUIApplicationWindow.cpp:591
 msgid "Load additionals in netedit."
 msgstr "请从netedit导入附加文件。"
 
-#: src/gui/GUIApplicationWindow.cpp:590
+#: src/gui/GUIApplicationWindow.cpp:593
 msgid "Load demand in netedit"
 msgstr "从netedit导入需求文件"
 
-#: src/gui/GUIApplicationWindow.cpp:590
+#: src/gui/GUIApplicationWindow.cpp:593
 msgid "Load demand in netedit."
 msgstr "请从netedit导入需求文件。"
 
-#: src/gui/GUIApplicationWindow.cpp:593
+#: src/gui/GUIApplicationWindow.cpp:596
 msgid "Open in netedit"
 msgstr "在netedit中打开"
 
-#: src/gui/GUIApplicationWindow.cpp:593
+#: src/gui/GUIApplicationWindow.cpp:596
 msgid "Opens current simulation in NETEDIT."
 msgstr "在NETEDIT中打开当前仿真。"
 
-#: src/gui/GUIApplicationWindow.cpp:596 src/gui/GUIApplicationWindow.cpp:1598
+#: src/gui/GUIApplicationWindow.cpp:599 src/gui/GUIApplicationWindow.cpp:1612
 msgid "Open network in netedit"
 msgstr "在netedit內打开路网"
 
-#: src/gui/GUIApplicationWindow.cpp:596
+#: src/gui/GUIApplicationWindow.cpp:599
 msgid "Opens current network in NETEDIT."
 msgstr "在NETEDIT中打开当前路网。"
 
-#: src/gui/GUIApplicationWindow.cpp:600
+#: src/gui/GUIApplicationWindow.cpp:603
 msgid "&Settings"
 msgstr "&设置"
 
-#: src/gui/GUIApplicationWindow.cpp:602
+#: src/gui/GUIApplicationWindow.cpp:605
 #: src/gui/dialogs/GUIDialog_AppSettings.cpp:53
 msgid "Application Settings"
 msgstr "应用程序设置"
 
-#: src/gui/GUIApplicationWindow.cpp:602
+#: src/gui/GUIApplicationWindow.cpp:605
 msgid "Open a Dialog for Application Settings editing."
 msgstr "打开对话窗来进行设置编辑。"
 
-#: src/gui/GUIApplicationWindow.cpp:605
+#: src/gui/GUIApplicationWindow.cpp:608
 msgid "Gaming Mode"
 msgstr "游戏模式"
 
-#: src/gui/GUIApplicationWindow.cpp:605
+#: src/gui/GUIApplicationWindow.cpp:608
 msgid "Toggle gaming mode on/off."
 msgstr "打开/关闭游戏模式。"
 
-#: src/gui/GUIApplicationWindow.cpp:608
+#: src/gui/GUIApplicationWindow.cpp:611
 msgid "Full Screen Mode"
 msgstr "全屏幕模式"
 
-#: src/gui/GUIApplicationWindow.cpp:608
+#: src/gui/GUIApplicationWindow.cpp:611
 msgid "Toggle full screen mode on/off."
 msgstr "切换全屏幕模式 打开/关闭。"
 
-#: src/gui/GUIApplicationWindow.cpp:612
-#: src/netedit/GNEApplicationWindow.cpp:1633
+#: src/gui/GUIApplicationWindow.cpp:615
+#: src/netedit/GNEApplicationWindow.cpp:1644
 msgid "&Locate"
 msgstr "&定位"
 
-#: src/gui/GUIApplicationWindow.cpp:614
-#: src/netedit/GNEApplicationWindowHelper.cpp:1372
-#: src/netedit/GNEApplicationWindowHelper.cpp:2037
+#: src/gui/GUIApplicationWindow.cpp:617
+#: src/netedit/GNEApplicationWindowHelper.cpp:1373
+#: src/netedit/GNEApplicationWindowHelper.cpp:2038
 msgid "&Junctions"
 msgstr "&路口"
 
-#: src/gui/GUIApplicationWindow.cpp:614
-#: src/netedit/GNEApplicationWindowHelper.cpp:2037
+#: src/gui/GUIApplicationWindow.cpp:617
+#: src/netedit/GNEApplicationWindowHelper.cpp:2038
 msgid "Open a dialog for locating a Junction."
 msgstr "开启对话框以进行路口定位。"
 
-#: src/gui/GUIApplicationWindow.cpp:617
-#: src/netedit/GNEApplicationWindowHelper.cpp:1377
-#: src/netedit/GNEApplicationWindowHelper.cpp:2040
+#: src/gui/GUIApplicationWindow.cpp:620
+#: src/netedit/GNEApplicationWindowHelper.cpp:1378
+#: src/netedit/GNEApplicationWindowHelper.cpp:2041
 msgid "&Edges"
 msgstr "&路段"
 
-#: src/gui/GUIApplicationWindow.cpp:617
-#: src/netedit/GNEApplicationWindowHelper.cpp:2040
+#: src/gui/GUIApplicationWindow.cpp:620
+#: src/netedit/GNEApplicationWindowHelper.cpp:2041
 msgid "Open a dialog for locating an Edge."
 msgstr "开启对话框以进行路段定位。"
 
-#: src/gui/GUIApplicationWindow.cpp:620
-#: src/netedit/GNEApplicationWindowHelper.cpp:1442
-#: src/netedit/GNEApplicationWindowHelper.cpp:2046
+#: src/gui/GUIApplicationWindow.cpp:623
+#: src/netedit/GNEApplicationWindowHelper.cpp:1443
+#: src/netedit/GNEApplicationWindowHelper.cpp:2047
 msgid "&Vehicles"
 msgstr "&车辆"
 
-#: src/gui/GUIApplicationWindow.cpp:620
-#: src/netedit/GNEApplicationWindowHelper.cpp:2046
+#: src/gui/GUIApplicationWindow.cpp:623
+#: src/netedit/GNEApplicationWindowHelper.cpp:2047
 msgid "Open a dialog for locating a Vehicle."
 msgstr "开启对话框以进行车辆定位。"
 
-#: src/gui/GUIApplicationWindow.cpp:623
-#: src/netedit/GNEApplicationWindowHelper.cpp:1447
-#: src/netedit/GNEApplicationWindowHelper.cpp:2049
+#: src/gui/GUIApplicationWindow.cpp:626
+#: src/netedit/GNEApplicationWindowHelper.cpp:1448
+#: src/netedit/GNEApplicationWindowHelper.cpp:2050
 msgid "&Persons"
 msgstr "&人员"
 
-#: src/gui/GUIApplicationWindow.cpp:623
-#: src/netedit/GNEApplicationWindowHelper.cpp:2049
+#: src/gui/GUIApplicationWindow.cpp:626
+#: src/netedit/GNEApplicationWindowHelper.cpp:2050
 msgid "Open a dialog for locating a Person."
 msgstr "开启对话框以进行人员定位。"
 
-#: src/gui/GUIApplicationWindow.cpp:626
+#: src/gui/GUIApplicationWindow.cpp:629
 msgid "&Container"
 msgstr "&集装箱"
 
-#: src/gui/GUIApplicationWindow.cpp:626
-#: src/netedit/GNEApplicationWindowHelper.cpp:2052
+#: src/gui/GUIApplicationWindow.cpp:629
+#: src/netedit/GNEApplicationWindowHelper.cpp:2053
 msgid "Open a dialog for locating a Container."
 msgstr "打开对话窗来进行集装箱定位。"
 
-#: src/gui/GUIApplicationWindow.cpp:629
-#: src/netedit/GNEApplicationWindowHelper.cpp:2061
+#: src/gui/GUIApplicationWindow.cpp:632
+#: src/netedit/GNEApplicationWindowHelper.cpp:2062
 msgid "&TLS"
 msgstr "&交通信号"
 
-#: src/gui/GUIApplicationWindow.cpp:629
-#: src/netedit/GNEApplicationWindowHelper.cpp:2061
+#: src/gui/GUIApplicationWindow.cpp:632
+#: src/netedit/GNEApplicationWindowHelper.cpp:2062
 msgid "Open a dialog for locating a Traffic Light."
 msgstr "开启对话框以进行交通信号定位。"
 
-#: src/gui/GUIApplicationWindow.cpp:632
-#: src/netedit/GNEApplicationWindowHelper.cpp:637
-#: src/netedit/GNEApplicationWindowHelper.cpp:2064
+#: src/gui/GUIApplicationWindow.cpp:635
+#: src/netedit/GNEApplicationWindowHelper.cpp:638
+#: src/netedit/GNEApplicationWindowHelper.cpp:2065
 msgid "&Additional"
 msgstr "&额外的"
 
-#: src/gui/GUIApplicationWindow.cpp:632
-#: src/netedit/GNEApplicationWindowHelper.cpp:2064
+#: src/gui/GUIApplicationWindow.cpp:635
+#: src/netedit/GNEApplicationWindowHelper.cpp:2065
 msgid "Open a dialog for locating an Additional Structure."
 msgstr "开启对话框以进行附加结构定位。"
 
-#: src/gui/GUIApplicationWindow.cpp:635
-#: src/netedit/GNEApplicationWindowHelper.cpp:2067
+#: src/gui/GUIApplicationWindow.cpp:638
+#: src/netedit/GNEApplicationWindowHelper.cpp:2068
 msgid "P&oI"
 msgstr "P&oI"
 
-#: src/gui/GUIApplicationWindow.cpp:635
-#: src/netedit/GNEApplicationWindowHelper.cpp:2067
+#: src/gui/GUIApplicationWindow.cpp:638
+#: src/netedit/GNEApplicationWindowHelper.cpp:2068
 msgid "Open a dialog for locating a Point of Interest."
 msgstr "开启对话框以进行兴趣点定位。"
 
-#: src/gui/GUIApplicationWindow.cpp:638
-#: src/netedit/GNEApplicationWindowHelper.cpp:2070
+#: src/gui/GUIApplicationWindow.cpp:641
+#: src/netedit/GNEApplicationWindowHelper.cpp:2071
 msgid "Po&lygon"
 msgstr "多变形"
 
-#: src/gui/GUIApplicationWindow.cpp:638
-#: src/netedit/GNEApplicationWindowHelper.cpp:2070
+#: src/gui/GUIApplicationWindow.cpp:641
+#: src/netedit/GNEApplicationWindowHelper.cpp:2071
 msgid "Open a dialog for locating a Polygon."
 msgstr "开启对话框以进行多边形物件定位。"
 
-#: src/gui/GUIApplicationWindow.cpp:641
+#: src/gui/GUIApplicationWindow.cpp:644
 msgid "Show Internal Structures"
 msgstr "展示内部结构"
 
-#: src/gui/GUIApplicationWindow.cpp:641
+#: src/gui/GUIApplicationWindow.cpp:644
 msgid "Show internal junctions and streets in locator dialog."
 msgstr "在定位对话窗中显示内部路口和道路。"
 
-#: src/gui/GUIApplicationWindow.cpp:642
+#: src/gui/GUIApplicationWindow.cpp:645
 msgid "Show Parking Vehicles"
 msgstr "显示停车车辆"
 
-#: src/gui/GUIApplicationWindow.cpp:642
+#: src/gui/GUIApplicationWindow.cpp:645
 msgid "Show parking vehicles in locator dialog."
 msgstr "在定位对话窗中显示停车车辆。"
 
-#: src/gui/GUIApplicationWindow.cpp:644
+#: src/gui/GUIApplicationWindow.cpp:647
 msgid "Show vehicles outside the road network"
 msgstr "显示路网外的车辆"
 
-#: src/gui/GUIApplicationWindow.cpp:644
+#: src/gui/GUIApplicationWindow.cpp:647
 msgid ""
 "Show vehicles that are teleporting or driving remote-controlled outside the "
 "road network in locator dialog."
 msgstr "在定位对话窗中显示在路网外被遣送(teleporting)或被远程控制的车辆。"
 
-#: src/gui/GUIApplicationWindow.cpp:649
+#: src/gui/GUIApplicationWindow.cpp:652
 msgid "Simulation"
 msgstr "仿真"
 
-#: src/gui/GUIApplicationWindow.cpp:651 src/netedit/dialogs/GNEDialog.cpp:477
+#: src/gui/GUIApplicationWindow.cpp:654 src/netedit/dialogs/GNEDialog.cpp:477
 #: src/netedit/dialogs/GNEDialog.cpp:494
 msgid "Run"
 msgstr "执行"
 
-#: src/gui/GUIApplicationWindow.cpp:651
+#: src/gui/GUIApplicationWindow.cpp:654
 msgid "Start/ Resume the simulation."
 msgstr "开始/恢复仿真。"
 
-#: src/gui/GUIApplicationWindow.cpp:654
+#: src/gui/GUIApplicationWindow.cpp:657
 msgctxt "Simulation"
 msgid "Stop"
 msgstr "停止"
 
-#: src/gui/GUIApplicationWindow.cpp:654
+#: src/gui/GUIApplicationWindow.cpp:657
 msgid "Halt the simulation."
 msgstr "暂停仿真。"
 
-#: src/gui/GUIApplicationWindow.cpp:657
+#: src/gui/GUIApplicationWindow.cpp:660
 msgid "Step"
 msgstr "时间节距"
 
-#: src/gui/GUIApplicationWindow.cpp:657
+#: src/gui/GUIApplicationWindow.cpp:660
 msgid "Perform one simulation step."
 msgstr "执行以个仿真时间节距。"
 
-#: src/gui/GUIApplicationWindow.cpp:660
+#: src/gui/GUIApplicationWindow.cpp:663
 msgid "Delay+"
 msgstr "延迟+"
 
-#: src/gui/GUIApplicationWindow.cpp:660
+#: src/gui/GUIApplicationWindow.cpp:663
 msgid "Increase simulation step delay."
 msgstr "增加仿真时间节距的延迟。"
 
-#: src/gui/GUIApplicationWindow.cpp:662
+#: src/gui/GUIApplicationWindow.cpp:665
 msgid "Delay-"
 msgstr "延迟-"
 
-#: src/gui/GUIApplicationWindow.cpp:662
+#: src/gui/GUIApplicationWindow.cpp:665
 msgid "Decrease simulation step delay."
 msgstr "减少仿真时间节距的延迟。"
 
-#: src/gui/GUIApplicationWindow.cpp:664 src/netedit/dialogs/GNEDialog.cpp:421
+#: src/gui/GUIApplicationWindow.cpp:667 src/netedit/dialogs/GNEDialog.cpp:421
 #: src/netedit/dialogs/GNEParametersDialog.cpp:297
 #: src/netedit/frames/common/GNESelectorFrame.cpp:261
 #: src/netedit/frames/network/GNETLSEditorFrame.cpp:1377
@@ -476,11 +476,11 @@ msgstr "减少仿真时间节距的延迟。"
 msgid "Save"
 msgstr "存储"
 
-#: src/gui/GUIApplicationWindow.cpp:664
+#: src/gui/GUIApplicationWindow.cpp:667
 msgid "Save the current simulation state to a file."
 msgstr "现有仿真状态另存新档案。"
 
-#: src/gui/GUIApplicationWindow.cpp:667
+#: src/gui/GUIApplicationWindow.cpp:670
 #: src/netedit/dialogs/GNEParametersDialog.cpp:296
 #: src/netedit/frames/common/GNESelectorFrame.cpp:263
 #: src/netedit/frames/network/GNETLSEditorFrame.cpp:2884
@@ -488,201 +488,220 @@ msgstr "现有仿真状态另存新档案。"
 msgid "Load"
 msgstr "载入"
 
-#: src/gui/GUIApplicationWindow.cpp:667
+#: src/gui/GUIApplicationWindow.cpp:670
 msgid "Load simulation state for the current network from file."
 msgstr "将仿真状态档案载入当前路网中。"
 
-#: src/gui/GUIApplicationWindow.cpp:671
-#: src/netedit/GNEApplicationWindow.cpp:1704
+#: src/gui/GUIApplicationWindow.cpp:674
+#: src/netedit/GNEApplicationWindow.cpp:1715
 msgid "&Window"
 msgstr "&视窗"
 
-#: src/gui/GUIApplicationWindow.cpp:672 src/gui/GUIApplicationWindow.cpp:819
+#: src/gui/GUIApplicationWindow.cpp:675 src/gui/GUIApplicationWindow.cpp:826
 msgid "Open new view"
 msgstr "打开新视窗"
 
-#: src/gui/GUIApplicationWindow.cpp:672 src/gui/GUIApplicationWindow.cpp:819
+#: src/gui/GUIApplicationWindow.cpp:675 src/gui/GUIApplicationWindow.cpp:826
 msgid "Open a new microscopic view."
 msgstr "打开新的微观仿真视窗。"
 
-#: src/gui/GUIApplicationWindow.cpp:674 src/gui/GUIApplicationWindow.cpp:822
+#: src/gui/GUIApplicationWindow.cpp:677 src/gui/GUIApplicationWindow.cpp:829
 msgid "Open new 3D view"
 msgstr "打开新的三维视窗"
 
-#: src/gui/GUIApplicationWindow.cpp:674 src/gui/GUIApplicationWindow.cpp:822
+#: src/gui/GUIApplicationWindow.cpp:677 src/gui/GUIApplicationWindow.cpp:829
 msgid "Open a new 3D view."
 msgstr "打开新的三维视窗。"
 
-#: src/gui/GUIApplicationWindow.cpp:677
+#: src/gui/GUIApplicationWindow.cpp:680
 msgid "Tile &Horizontally"
 msgstr "图砖&水平方向"
 
-#: src/gui/GUIApplicationWindow.cpp:677
+#: src/gui/GUIApplicationWindow.cpp:680
 msgid "Tile the views horizontally."
 msgstr "水平平铺视窗。"
 
-#: src/gui/GUIApplicationWindow.cpp:680
+#: src/gui/GUIApplicationWindow.cpp:683
 msgid "Tile &Vertically"
 msgstr "图砖&垂直方向"
 
-#: src/gui/GUIApplicationWindow.cpp:680
+#: src/gui/GUIApplicationWindow.cpp:683
 msgid "Tile the views vertically."
 msgstr "垂直平铺视窗。"
 
-#: src/gui/GUIApplicationWindow.cpp:683
+#: src/gui/GUIApplicationWindow.cpp:686
 msgid "Cascade"
 msgstr "级联 (Cascade)"
 
-#: src/gui/GUIApplicationWindow.cpp:683
+#: src/gui/GUIApplicationWindow.cpp:686
 msgid "Cascade the views."
 msgstr "级联视窗。"
 
-#: src/gui/GUIApplicationWindow.cpp:687
+#: src/gui/GUIApplicationWindow.cpp:690
 #: src/gui/dialogs/GUIDialog_Breakpoints.cpp:101
 #: src/utils/gui/windows/GUIDialog_ChooserAbstract.cpp:117
 msgid "&Close"
 msgstr "&关闭"
 
-#: src/gui/GUIApplicationWindow.cpp:687
+#: src/gui/GUIApplicationWindow.cpp:690
 msgid "Close the selected view."
 msgstr "关闭选中的视窗。"
 
-#: src/gui/GUIApplicationWindow.cpp:697
+#: src/gui/GUIApplicationWindow.cpp:700
 msgid "&Others..."
 msgstr "&其它..."
 
-#: src/gui/GUIApplicationWindow.cpp:700
-#: src/netedit/GNEApplicationWindowHelper.cpp:2164
+#: src/gui/GUIApplicationWindow.cpp:703
+#: src/netedit/GNEApplicationWindowHelper.cpp:2165
 msgid "Show Status Line"
 msgstr "显示状态列"
 
-#: src/gui/GUIApplicationWindow.cpp:700
+#: src/gui/GUIApplicationWindow.cpp:703
 msgid "Toggle the Status Bar on/off."
 msgstr "切换状态控制杆(打开/关闭)。"
 
-#: src/gui/GUIApplicationWindow.cpp:701
-#: src/netedit/GNEApplicationWindowHelper.cpp:2167
+#: src/gui/GUIApplicationWindow.cpp:704
+#: src/netedit/GNEApplicationWindowHelper.cpp:2168
 msgid "Show Message Window"
 msgstr "显示信息窗"
 
-#: src/gui/GUIApplicationWindow.cpp:701
-#: src/netedit/GNEApplicationWindowHelper.cpp:2167
+#: src/gui/GUIApplicationWindow.cpp:704
+#: src/netedit/GNEApplicationWindowHelper.cpp:2168
 msgid "Toggle the Message Window on/off."
 msgstr "切换信息窗(打开/关闭)。"
 
-#: src/gui/GUIApplicationWindow.cpp:702
+#: src/gui/GUIApplicationWindow.cpp:705
+#: src/netedit/GNEApplicationWindowHelper.cpp:2171
+msgid "Toggle Message Window and Status Line"
+msgstr ""
+
+#: src/gui/GUIApplicationWindow.cpp:705
+#: src/netedit/GNEApplicationWindowHelper.cpp:2171
+msgid "Show or hide both the Message Window and the Status Line."
+msgstr ""
+
+#: src/gui/GUIApplicationWindow.cpp:707
 msgid "Show Simulation Time"
 msgstr "显示仿真时间"
 
-#: src/gui/GUIApplicationWindow.cpp:702
+#: src/gui/GUIApplicationWindow.cpp:707
 msgid "Toggle the Simulation Time on/off."
 msgstr "切换仿真时间(打开/关闭)。"
 
-#: src/gui/GUIApplicationWindow.cpp:703
+#: src/gui/GUIApplicationWindow.cpp:708
 msgid "Show Simulation Delay"
 msgstr "显示仿真延迟"
 
-#: src/gui/GUIApplicationWindow.cpp:703
+#: src/gui/GUIApplicationWindow.cpp:708
 msgid "Toggle the Simulation Delay Entry on/off."
 msgstr "切换仿真延迟输入(打开/关闭)。"
 
-#: src/gui/GUIApplicationWindow.cpp:708
-#: src/netedit/GNEApplicationWindowHelper.cpp:2171
+#: src/gui/GUIApplicationWindow.cpp:713
+#: src/netedit/GNEApplicationWindowHelper.cpp:2175
 msgid "Clear Message Window"
 msgstr "清除信息窗內信息"
 
-#: src/gui/GUIApplicationWindow.cpp:708
+#: src/gui/GUIApplicationWindow.cpp:713
 msgid "Clear the message window."
 msgstr "清除信息窗内信息。"
 
-#: src/gui/GUIApplicationWindow.cpp:715
-#: src/netedit/GNEApplicationWindow.cpp:1710
+#: src/gui/GUIApplicationWindow.cpp:720
+#: src/netedit/GNEApplicationWindow.cpp:1721
 msgid "&Help"
 msgstr "&求助"
 
-#: src/gui/GUIApplicationWindow.cpp:717
+#: src/gui/GUIApplicationWindow.cpp:722
 msgid "&Online Documentation"
 msgstr "&线上使用手册"
 
-#: src/gui/GUIApplicationWindow.cpp:717
-#: src/netedit/GNEApplicationWindowHelper.cpp:2187
+#: src/gui/GUIApplicationWindow.cpp:722
+#: src/netedit/GNEApplicationWindowHelper.cpp:2191
 msgid "Open Online documentation."
 msgstr "打开线上使用手册。"
 
-#: src/gui/GUIApplicationWindow.cpp:720
+#: src/gui/GUIApplicationWindow.cpp:725
 msgid "&Changelog"
 msgstr "&更改记录"
 
-#: src/gui/GUIApplicationWindow.cpp:720
-#: src/netedit/GNEApplicationWindowHelper.cpp:2190
+#: src/gui/GUIApplicationWindow.cpp:725
+#: src/netedit/GNEApplicationWindowHelper.cpp:2194
 msgid "Open Changelog."
 msgstr "打开更改记录。"
 
-#: src/gui/GUIApplicationWindow.cpp:722
+#: src/gui/GUIApplicationWindow.cpp:727
 msgid "&Hotkeys"
 msgstr "&快捷键"
 
-#: src/gui/GUIApplicationWindow.cpp:722
-#: src/netedit/GNEApplicationWindowHelper.cpp:2192
+#: src/gui/GUIApplicationWindow.cpp:727
+#: src/netedit/GNEApplicationWindowHelper.cpp:2196
 msgid "Open Hotkeys."
 msgstr "打开快捷键。"
 
-#: src/gui/GUIApplicationWindow.cpp:724
+#: src/gui/GUIApplicationWindow.cpp:729
 msgid "&Tutorial"
 msgstr "&范例教学"
 
-#: src/gui/GUIApplicationWindow.cpp:724
-#: src/netedit/GNEApplicationWindowHelper.cpp:2194
+#: src/gui/GUIApplicationWindow.cpp:729
+#: src/netedit/GNEApplicationWindowHelper.cpp:2198
 msgid "Open Tutorial."
 msgstr "打开范例教学。"
 
-#: src/gui/GUIApplicationWindow.cpp:726
+#: src/gui/GUIApplicationWindow.cpp:731
 msgid "&Feedback"
 msgstr "&回馈意见"
 
-#: src/gui/GUIApplicationWindow.cpp:726
+#: src/gui/GUIApplicationWindow.cpp:731
 msgid "Open feedback dialog."
 msgstr "打开回馈意见对话窗。"
 
-#: src/gui/GUIApplicationWindow.cpp:729
+#: src/gui/GUIApplicationWindow.cpp:733
+msgid "&News"
+msgstr ""
+
+#: src/gui/GUIApplicationWindow.cpp:733
+#: src/netedit/GNEApplicationWindowHelper.cpp:2202
+msgid "Show the latest SUMO news."
+msgstr ""
+
+#: src/gui/GUIApplicationWindow.cpp:736
 msgid "&About"
 msgstr "&关于"
 
-#: src/gui/GUIApplicationWindow.cpp:729
+#: src/gui/GUIApplicationWindow.cpp:736
 msgid "About sumo-gui."
 msgstr "关于 sumo-gui。"
 
-#: src/gui/GUIApplicationWindow.cpp:744
+#: src/gui/GUIApplicationWindow.cpp:751
 msgid "\tOpen simulation\tOpen a simulation (Configuration file)."
 msgstr "\t打开仿真\t打开一仿真 (设定档)。"
 
-#: src/gui/GUIApplicationWindow.cpp:746
+#: src/gui/GUIApplicationWindow.cpp:753
 msgid "\tOpen network\tOpen a network."
 msgstr "\t打开路网\t打开一路网。"
 
-#: src/gui/GUIApplicationWindow.cpp:748
+#: src/gui/GUIApplicationWindow.cpp:755
 msgid "\tReload\tReloads the simulation / the network."
 msgstr "\t重重新载入\t重新载入仿真/ 路网。"
 
-#: src/gui/GUIApplicationWindow.cpp:757
+#: src/gui/GUIApplicationWindow.cpp:764
 msgid "\tRun\tStart/Resume the loaded simulation."
 msgstr "\t执行\t开始/恢复已载入的仿真。"
 
-#: src/gui/GUIApplicationWindow.cpp:759
+#: src/gui/GUIApplicationWindow.cpp:766
 msgid "\tStop\tHalt the running simulation."
 msgstr "\t停止\t暂停执行中的仿真。"
 
-#: src/gui/GUIApplicationWindow.cpp:761
+#: src/gui/GUIApplicationWindow.cpp:768
 msgid "\tStep\tPerform a single simulation step."
 msgstr "\t时间节距\t执行单一仿真时间节距。"
 
-#: src/gui/GUIApplicationWindow.cpp:769
+#: src/gui/GUIApplicationWindow.cpp:776
 msgid ""
 "Time:\tToggle between time formats\tToggle between seconds and "
 "hour:minute:seconds display."
 msgstr "时间:\t切换时间格式\t时间显示切换：秒 或 小时：分钟：秒。"
 
-#: src/gui/GUIApplicationWindow.cpp:783
+#: src/gui/GUIApplicationWindow.cpp:790
 msgid ""
 "Delay (ms):\tDelay per simulated second\tDelay per simulated second. Click "
 "to toggle between the last two delay values."
@@ -690,243 +709,243 @@ msgstr ""
 "延迟(毫秒):\t每个仿真秒(simulated second)的延迟\t每个仿真秒的延迟。按键执行最"
 "后两个延迟值的切换 。"
 
-#: src/gui/GUIApplicationWindow.cpp:806
+#: src/gui/GUIApplicationWindow.cpp:813
 msgid "Scale Traffic:"
 msgstr "依比例增減交通："
 
-#: src/gui/GUIApplicationWindow.cpp:807
+#: src/gui/GUIApplicationWindow.cpp:814
 msgid ""
 "Scale traffic volume from running flows and from vehicles that are loaded "
 "incrementally from route files."
 msgstr "通过正在运行的交通流和从路径文件增量加载的车辆来缩放交通量。"
 
-#: src/gui/GUIApplicationWindow.cpp:827
+#: src/gui/GUIApplicationWindow.cpp:834
 #: src/utils/gui/windows/GUIGlChildWindow.cpp:140
 msgid "Toggle View Tooltips"
 msgstr "切换查看工具提示"
 
-#: src/gui/GUIApplicationWindow.cpp:827
+#: src/gui/GUIApplicationWindow.cpp:834
 #: src/utils/gui/windows/GUIGlChildWindow.cpp:140
 msgid "Toggles whether tooltips in the view shall be shown."
 msgstr "切换是否应显示视图中的工具提示。"
 
-#: src/gui/GUIApplicationWindow.cpp:833
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:78
+#: src/gui/GUIApplicationWindow.cpp:840
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:79
 #: src/netedit/dialogs/tools/GNEPythonToolDialog.cpp:68
 #: src/utils/gui/windows/GUIGlChildWindow.cpp:146
 msgid "Toggle Menu Tooltips"
 msgstr "切换选单工具提示"
 
-#: src/gui/GUIApplicationWindow.cpp:833
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:78
+#: src/gui/GUIApplicationWindow.cpp:840
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:79
 #: src/netedit/dialogs/tools/GNEPythonToolDialog.cpp:68
 #: src/utils/gui/windows/GUIGlChildWindow.cpp:146
 msgid "Toggles whether tooltips in the menu shall be shown."
 msgstr "切换是否显示选单中的工具提示。"
 
-#: src/gui/GUIApplicationWindow.cpp:844
+#: src/gui/GUIApplicationWindow.cpp:851
 msgid "Waiting Time:"
 msgstr "等待时间："
 
-#: src/gui/GUIApplicationWindow.cpp:844
+#: src/gui/GUIApplicationWindow.cpp:851
 msgid "Time spent waiting accumulated for all vehicles"
 msgstr "所有车辆累计的等待时间"
 
-#: src/gui/GUIApplicationWindow.cpp:855
+#: src/gui/GUIApplicationWindow.cpp:862
 msgid "Time Loss:"
 msgstr "损失时间："
 
-#: src/gui/GUIApplicationWindow.cpp:855
+#: src/gui/GUIApplicationWindow.cpp:862
 msgid ""
 "Time lost due to being unable to drive with maximum speed for all vehicles"
 msgstr "所有车辆由于无法以最大速度行驶而损失的时间"
 
-#: src/gui/GUIApplicationWindow.cpp:866
+#: src/gui/GUIApplicationWindow.cpp:873
 msgid "Distance (km):"
 msgstr "距离（公里）："
 
-#: src/gui/GUIApplicationWindow.cpp:866
+#: src/gui/GUIApplicationWindow.cpp:873
 msgid "Total distance driven by DRT vehicles"
 msgstr "需求反应运输(DRT)车辆的总行驶距离"
 
-#: src/gui/GUIApplicationWindow.cpp:877
+#: src/gui/GUIApplicationWindow.cpp:884
 msgid "Emergency Vehicle waiting time:"
 msgstr "紧急救援车辆的等候时间："
 
-#: src/gui/GUIApplicationWindow.cpp:877
+#: src/gui/GUIApplicationWindow.cpp:884
 msgid "Time spent waiting accumulated for emergency vehicles"
 msgstr "紧急救援车辆累计的等待时间"
 
-#: src/gui/GUIApplicationWindow.cpp:902
-#: src/netedit/GNEApplicationWindowHelper.cpp:157
+#: src/gui/GUIApplicationWindow.cpp:909
+#: src/netedit/GNEApplicationWindowHelper.cpp:158
 msgid "Cl&ear Recent Networks"
 msgstr "清除最近打开过的路网"
 
-#: src/gui/GUIApplicationWindow.cpp:903
-#: src/netedit/GNEApplicationWindowHelper.cpp:158
+#: src/gui/GUIApplicationWindow.cpp:910
+#: src/netedit/GNEApplicationWindowHelper.cpp:159
 msgid "No Recent Networks"
 msgstr "无最近打开过的路网"
 
-#: src/gui/GUIApplicationWindow.cpp:907
-#: src/netedit/GNEApplicationWindowHelper.cpp:162
+#: src/gui/GUIApplicationWindow.cpp:914
+#: src/netedit/GNEApplicationWindowHelper.cpp:163
 msgid "Recent Networks"
 msgstr "最近打开过的路网"
 
-#: src/gui/GUIApplicationWindow.cpp:925
-#: src/netedit/GNEApplicationWindowHelper.cpp:180
+#: src/gui/GUIApplicationWindow.cpp:932
+#: src/netedit/GNEApplicationWindowHelper.cpp:181
 msgid "Cl&ear Recent Configs"
 msgstr "清除最近打开过的设定档案"
 
-#: src/gui/GUIApplicationWindow.cpp:926
-#: src/netedit/GNEApplicationWindowHelper.cpp:181
+#: src/gui/GUIApplicationWindow.cpp:933
+#: src/netedit/GNEApplicationWindowHelper.cpp:182
 msgid "No Recent Configs"
 msgstr "无最近打开过的设定档案"
 
-#: src/gui/GUIApplicationWindow.cpp:930
-#: src/netedit/GNEApplicationWindowHelper.cpp:185
+#: src/gui/GUIApplicationWindow.cpp:937
+#: src/netedit/GNEApplicationWindowHelper.cpp:186
 msgid "Recent Configs"
 msgstr "最近打开过的设定档案"
 
-#: src/gui/GUIApplicationWindow.cpp:1094 src/gui/GUIApplicationWindow.cpp:1120
+#: src/gui/GUIApplicationWindow.cpp:1101 src/gui/GUIApplicationWindow.cpp:1127
 msgid "Running %."
 msgstr "执行中 %。"
 
-#: src/gui/GUIApplicationWindow.cpp:1130
+#: src/gui/GUIApplicationWindow.cpp:1137
 msgid "Open Simulation Configuration"
 msgstr "打开仿真设定档"
 
-#: src/gui/GUIApplicationWindow.cpp:1150
+#: src/gui/GUIApplicationWindow.cpp:1157
 msgid "Open Network"
 msgstr "打开路网"
 
-#: src/gui/GUIApplicationWindow.cpp:1170
+#: src/gui/GUIApplicationWindow.cpp:1177
 msgid "Open Shapes"
 msgstr "打开几何物件(shape)"
 
-#: src/gui/GUIApplicationWindow.cpp:1184 src/gui/GUIApplicationWindow.cpp:1212
+#: src/gui/GUIApplicationWindow.cpp:1191 src/gui/GUIApplicationWindow.cpp:1219
 msgid "Loading of % failed."
 msgstr "加载%失败。"
 
-#: src/gui/GUIApplicationWindow.cpp:1201
+#: src/gui/GUIApplicationWindow.cpp:1208
 msgid "Open EdgeData"
 msgstr "打开EdgeData档案"
 
-#: src/gui/GUIApplicationWindow.cpp:1237
+#: src/gui/GUIApplicationWindow.cpp:1244
 msgid "Auto-Reloading."
 msgstr "自动重新加载。"
 
-#: src/gui/GUIApplicationWindow.cpp:1237
+#: src/gui/GUIApplicationWindow.cpp:1244
 msgid "TraCI-Loading."
 msgstr "加载（触发TraCI）。"
 
-#: src/gui/GUIApplicationWindow.cpp:1239
+#: src/gui/GUIApplicationWindow.cpp:1246
 msgid "Reloading."
 msgstr "重新载入。"
 
-#: src/gui/GUIApplicationWindow.cpp:1250
+#: src/gui/GUIApplicationWindow.cpp:1257
 msgid "Quick-Reloading."
 msgstr "快速重新载入。"
 
-#: src/gui/GUIApplicationWindow.cpp:1260
-#: src/netedit/GNEApplicationWindow.cpp:1246
+#: src/gui/GUIApplicationWindow.cpp:1267
+#: src/netedit/GNEApplicationWindow.cpp:1250
 msgid "Already loading!"
 msgstr "已经载入！"
 
-#: src/gui/GUIApplicationWindow.cpp:1272
+#: src/gui/GUIApplicationWindow.cpp:1279
 msgid "Save SUMO Configuration"
 msgstr "存储SUMO设定档"
 
-#: src/gui/GUIApplicationWindow.cpp:1286
+#: src/gui/GUIApplicationWindow.cpp:1293
 msgid "Configuration saved to %."
 msgstr "设定档案存储于%。"
 
-#: src/gui/GUIApplicationWindow.cpp:1288
+#: src/gui/GUIApplicationWindow.cpp:1295
 msgid "Could not save configuration to %."
 msgstr "无法将设定档存储于%。"
 
-#: src/gui/GUIApplicationWindow.cpp:1354 src/gui/GUIApplicationWindow.cpp:1380
-#: src/gui/GUIApplicationWindow.cpp:2375
+#: src/gui/GUIApplicationWindow.cpp:1361 src/gui/GUIApplicationWindow.cpp:1387
+#: src/gui/GUIApplicationWindow.cpp:2391
 msgid "No simulation loaded!"
 msgstr "沒有载入任何仿真档案 ！"
 
-#: src/gui/GUIApplicationWindow.cpp:1396
+#: src/gui/GUIApplicationWindow.cpp:1403
 msgid "Save Simulation State"
 msgstr "存储仿真状态"
 
-#: src/gui/GUIApplicationWindow.cpp:1408
+#: src/gui/GUIApplicationWindow.cpp:1415
 msgid "Simulation state saved to '%'."
 msgstr "仿真状态保存到 '%'。"
 
-#: src/gui/GUIApplicationWindow.cpp:1416
+#: src/gui/GUIApplicationWindow.cpp:1423
 msgid "Load Simulation State"
 msgstr "载入仿真状态"
 
-#: src/gui/GUIApplicationWindow.cpp:1428
+#: src/gui/GUIApplicationWindow.cpp:1435
 msgid "State loaded from '%'."
 msgstr "从 '%'载入仿真状态(state)。"
 
-#: src/gui/GUIApplicationWindow.cpp:1430
+#: src/gui/GUIApplicationWindow.cpp:1437
 msgid "Failed to load state from '%' (%)."
 msgstr "无法从%' (%)载入仿真状态(state) 。"
 
-#: src/gui/GUIApplicationWindow.cpp:1577
+#: src/gui/GUIApplicationWindow.cpp:1591
 msgid "Scale number of vehicles in simulation"
 msgstr "缩放仿真中的交通实体数"
 
-#: src/gui/GUIApplicationWindow.cpp:1594
+#: src/gui/GUIApplicationWindow.cpp:1608
 msgid "Open sumo config in netedit"
 msgstr "在netedit中打开sumo配置文件"
 
-#: src/gui/GUIApplicationWindow.cpp:1967
+#: src/gui/GUIApplicationWindow.cpp:1983
 msgid "Loading of '%' failed!"
 msgstr "%'档案载入失败！"
 
-#: src/gui/GUIApplicationWindow.cpp:1981
+#: src/gui/GUIApplicationWindow.cpp:1997
 msgid "'%' loaded."
 msgstr "已载入。"
 
-#: src/gui/GUIApplicationWindow.cpp:2095
+#: src/gui/GUIApplicationWindow.cpp:2111
 msgid "SUMO Interactive Traffic Light"
 msgstr "SUMO交互式交通灯"
 
-#: src/gui/GUIApplicationWindow.cpp:2097
+#: src/gui/GUIApplicationWindow.cpp:2113
 msgid "SUMO Interactive Demand-Responsive-Transport"
 msgstr "SUMO交互式需求响应式公交"
 
-#: src/gui/GUIApplicationWindow.cpp:2262
+#: src/gui/GUIApplicationWindow.cpp:2278
 msgid "Simulation ended at time: %. (%)"
 msgstr "仿真于此时刻结束：%.(%)"
 
-#: src/gui/GUIApplicationWindow.cpp:2265
+#: src/gui/GUIApplicationWindow.cpp:2281
 msgid "Simulation ended at time: %."
 msgstr "仿真于此时刻结束：%."
 
-#: src/gui/GUIApplicationWindow.cpp:2266
+#: src/gui/GUIApplicationWindow.cpp:2282
 msgid "Reason:"
 msgstr "原因："
 
-#: src/gui/GUIApplicationWindow.cpp:2267
+#: src/gui/GUIApplicationWindow.cpp:2283
 msgid "Do you want to close all open files and views?"
 msgstr "你想关闭所有打开的文件和视图吗？"
 
-#: src/gui/GUIApplicationWindow.cpp:2268
+#: src/gui/GUIApplicationWindow.cpp:2284
 msgid "Simulation ended"
 msgstr "仿真结束"
 
-#: src/gui/GUIApplicationWindow.cpp:2366 src/gui/GUILoadThread.cpp:118
+#: src/gui/GUIApplicationWindow.cpp:2382 src/gui/GUILoadThread.cpp:119
 msgid "Loading '%'."
 msgstr "'%'载入中。"
 
-#: src/gui/GUIApplicationWindow.cpp:2540 src/gui/GUIApplicationWindow.cpp:2542
-#: src/gui/GUIApplicationWindow.cpp:2543 src/gui/GUIApplicationWindow.cpp:2544
+#: src/gui/GUIApplicationWindow.cpp:2556 src/gui/GUIApplicationWindow.cpp:2558
+#: src/gui/GUIApplicationWindow.cpp:2559 src/gui/GUIApplicationWindow.cpp:2560
 msgid "seconds"
 msgstr "秒"
 
-#: src/gui/GUIApplicationWindow.cpp:2703
+#: src/gui/GUIApplicationWindow.cpp:2719
 msgid "Set breakpoint at %"
 msgstr "在% 处设置断点"
 
-#: src/gui/GUILoadThread.cpp:210
+#: src/gui/GUILoadThread.cpp:211
 msgid "Could not load edgedata-files '%'"
 msgstr "无法载入路段资料档案 (edgedata-files) '%'"
 
@@ -1116,6 +1135,8 @@ msgstr "这些核心组件在Eclipse Public License v2的条件下提供。"
 #: src/netedit/dialogs/GNEDialog.cpp:528
 #: src/netedit/frames/network/GNEConnectorFrame.cpp:104
 #: src/netedit/frames/network/GNEProhibitionFrame.cpp:173
+#: src/utils/gui/windows/GUIMainWindow.cpp:682
+#: src/utils/gui/windows/GUINewsFeed.cpp:396
 msgid "OK"
 msgstr "确定"
 
@@ -1289,7 +1310,7 @@ msgid "Abort stop"
 msgstr "结束驻停"
 
 #: src/guisim/GUIBaseVehicle.cpp:393
-#: src/netedit/GNEApplicationWindowHelper.cpp:722
+#: src/netedit/GNEApplicationWindowHelper.cpp:723
 msgid "Stop"
 msgstr "驻停"
 
@@ -1299,7 +1320,7 @@ msgstr "驻停"
 msgid "Remove"
 msgstr "删除"
 
-#: src/guisim/GUIBaseVehicle.cpp:883 src/guisim/GUIVehicle.cpp:640
+#: src/guisim/GUIBaseVehicle.cpp:887 src/guisim/GUIVehicle.cpp:640
 msgid "Vehicle parameter '%' key '%' is not a number for vehicle '%'."
 msgstr "车辆参数 '% '键 '% '不是车辆'% '的数字。"
 
@@ -2510,1879 +2531,1883 @@ msgstr "微观多运具交通仿真软件SUMO的图形用户界面（GUI）版�
 msgid "This system has no OpenGL support. Exiting."
 msgstr "该系统不支持OpenGL。退出。"
 
-#: src/netedit/GNEApplicationWindow.cpp:547
+#: src/netedit/GNEApplicationWindow.cpp:550
 msgid "A microscopic, multi-modal traffic simulation."
 msgstr "微观多运具交通仿真软件。"
 
-#: src/netedit/GNEApplicationWindow.cpp:564
+#: src/netedit/GNEApplicationWindow.cpp:567
 msgid "Close dialog automatically"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:592
+#: src/netedit/GNEApplicationWindow.cpp:595
 msgid "Recomputing"
 msgstr "重新计算"
 
-#: src/netedit/GNEApplicationWindow.cpp:593
+#: src/netedit/GNEApplicationWindow.cpp:596
 msgid "Recomputing is needed"
 msgstr "需要重新计算"
 
-#: src/netedit/GNEApplicationWindow.cpp:615
+#: src/netedit/GNEApplicationWindow.cpp:618
 msgid "Test coordinate"
 msgstr "测试坐标"
 
-#: src/netedit/GNEApplicationWindow.cpp:783
+#: src/netedit/GNEApplicationWindow.cpp:787
 msgid "netconvert config file"
 msgstr "netconvert配置文件"
 
-#: src/netedit/GNEApplicationWindow.cpp:812
-#: src/netedit/GNEApplicationWindow.cpp:3617
+#: src/netedit/GNEApplicationWindow.cpp:816
+#: src/netedit/GNEApplicationWindow.cpp:3628
 #: src/netedit/dialogs/tools/GNENetgenerateDialog.cpp:115
 #: src/netedit/dialogs/tools/GNEPythonToolDialogElements.cpp:375
 msgid "network file"
 msgstr "路网文件"
 
-#: src/netedit/GNEApplicationWindow.cpp:829
+#: src/netedit/GNEApplicationWindow.cpp:833
 msgid "OpenStreetMap file"
 msgstr "OpenStreetMap文件"
 
-#: src/netedit/GNEApplicationWindow.cpp:846
-#: src/netedit/GNEApplicationWindow.cpp:3795
+#: src/netedit/GNEApplicationWindow.cpp:850
+#: src/netedit/GNEApplicationWindow.cpp:3806
 msgid "netedit config file"
 msgstr "netedit配置文件"
 
-#: src/netedit/GNEApplicationWindow.cpp:876
-#: src/netedit/GNEApplicationWindow.cpp:3937
+#: src/netedit/GNEApplicationWindow.cpp:880
+#: src/netedit/GNEApplicationWindow.cpp:3948
 #: src/netedit/dialogs/tools/GNEPythonToolDialogElements.cpp:551
 msgid "sumo config file"
 msgstr "sumo配置文件"
 
-#: src/netedit/GNEApplicationWindow.cpp:999
-#: src/netedit/GNEApplicationWindow.cpp:4074
+#: src/netedit/GNEApplicationWindow.cpp:1003
+#: src/netedit/GNEApplicationWindow.cpp:4085
 msgid "Traffic Light definitions file"
 msgstr "交通信号灯定义文件"
 
-#: src/netedit/GNEApplicationWindow.cpp:1037
-#: src/netedit/GNEApplicationWindow.cpp:4098
+#: src/netedit/GNEApplicationWindow.cpp:1041
+#: src/netedit/GNEApplicationWindow.cpp:4109
 msgid "EdgeTypes file"
 msgstr "车道类型文件"
 
-#: src/netedit/GNEApplicationWindow.cpp:1131
+#: src/netedit/GNEApplicationWindow.cpp:1135
 msgid "Reloading netedit config file '%'"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:1136
+#: src/netedit/GNEApplicationWindow.cpp:1140
 msgid "Reloading sumo config file '%'"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:1141
-#: src/netedit/GNEApplicationWindow.cpp:1217
+#: src/netedit/GNEApplicationWindow.cpp:1145
+#: src/netedit/GNEApplicationWindow.cpp:1221
 msgid "Reloading network file '%'"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:1156
+#: src/netedit/GNEApplicationWindow.cpp:1160
 msgid "&Reload Netedit config"
 msgstr "&重新载入 Netedit 的设定档"
 
-#: src/netedit/GNEApplicationWindow.cpp:1157
+#: src/netedit/GNEApplicationWindow.cpp:1161
 msgid "&Reload Sumo config"
 msgstr "&重新载入Sumo的设定档"
 
-#: src/netedit/GNEApplicationWindow.cpp:1158
+#: src/netedit/GNEApplicationWindow.cpp:1162
 msgid "&Reload Network"
 msgstr "&重新载入路网"
 
-#: src/netedit/GNEApplicationWindow.cpp:1418
+#: src/netedit/GNEApplicationWindow.cpp:1429
 msgid "Loading of netedit config '%' failed"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:1421
+#: src/netedit/GNEApplicationWindow.cpp:1432
 msgid "Loading of sumo config '%' failed"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:1424
+#: src/netedit/GNEApplicationWindow.cpp:1435
 msgid "Loading of netconvert config '%' failed"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:1427
+#: src/netedit/GNEApplicationWindow.cpp:1438
 msgid "Loading of network '%' failed"
 msgstr "加载路网'%'失败"
 
-#: src/netedit/GNEApplicationWindow.cpp:1430
+#: src/netedit/GNEApplicationWindow.cpp:1441
 msgid "Loading of OSM Network '%' failed"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:1433
+#: src/netedit/GNEApplicationWindow.cpp:1444
 msgid "Invalid Options. Nothing loaded"
 msgstr "无效的选项。未载入任何內容"
 
-#: src/netedit/GNEApplicationWindow.cpp:1436
+#: src/netedit/GNEApplicationWindow.cpp:1447
 msgid "Could not build projection. Nothing loaded"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:1439
+#: src/netedit/GNEApplicationWindow.cpp:1450
 msgid ""
 "Invalid extension for config file. Only .netecfg, .sumocfg or .netccfg are "
 "allowed"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:1442
+#: src/netedit/GNEApplicationWindow.cpp:1453
 msgid ""
 "Invalid input network option. Load with either sumo/netedit/netconvert "
 "config or with --new option"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:1460
+#: src/netedit/GNEApplicationWindow.cpp:1471
 msgid "Netedit config '%' loaded"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:1464
+#: src/netedit/GNEApplicationWindow.cpp:1475
 msgid "Sumo config '%' loaded"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:1468
+#: src/netedit/GNEApplicationWindow.cpp:1479
 msgid "Netconvert config '%' loaded"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:1472
+#: src/netedit/GNEApplicationWindow.cpp:1483
 msgid "Network '%' loaded"
 msgstr "路网'%'已加载"
 
-#: src/netedit/GNEApplicationWindow.cpp:1476
+#: src/netedit/GNEApplicationWindow.cpp:1487
 msgid "OSM Network '%' loaded"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:1480
+#: src/netedit/GNEApplicationWindow.cpp:1491
 msgid "Network '%' loaded through console"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:1484
+#: src/netedit/GNEApplicationWindow.cpp:1495
 msgid "New network successfully created"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:1586
+#: src/netedit/GNEApplicationWindow.cpp:1597
 msgid "&Modes"
 msgstr "&运具"
 
-#: src/netedit/GNEApplicationWindow.cpp:1622
+#: src/netedit/GNEApplicationWindow.cpp:1633
 msgid "L&ock"
 msgstr "锁定"
 
-#: src/netedit/GNEApplicationWindow.cpp:1629
+#: src/netedit/GNEApplicationWindow.cpp:1640
 msgid "&Processing"
 msgstr "&处理中"
 
-#: src/netedit/GNEApplicationWindow.cpp:1656
+#: src/netedit/GNEApplicationWindow.cpp:1667
 msgid "&Tools"
 msgstr "&工具"
 
-#: src/netedit/GNEApplicationWindow.cpp:1658
+#: src/netedit/GNEApplicationWindow.cpp:1669
 msgid "Assign"
 msgstr "分配"
 
-#: src/netedit/GNEApplicationWindow.cpp:1659
+#: src/netedit/GNEApplicationWindow.cpp:1670
 #: src/netedit/GNETagPropertiesDatabase.cpp:427
 #: src/netedit/GNETagPropertiesDatabase.cpp:429
 msgid "Detectors"
 msgstr "探测器"
 
-#: src/netedit/GNEApplicationWindow.cpp:1660
+#: src/netedit/GNEApplicationWindow.cpp:1671
 msgid "Districts"
 msgstr "分区"
 
-#: src/netedit/GNEApplicationWindow.cpp:1661
+#: src/netedit/GNEApplicationWindow.cpp:1672
 msgid "DRT"
 msgstr "需求反应运输(DRT)"
 
-#: src/netedit/GNEApplicationWindow.cpp:1663
+#: src/netedit/GNEApplicationWindow.cpp:1674
 msgid "CityBrain"
 msgstr "城市大脑(CityBrain)"
 
-#: src/netedit/GNEApplicationWindow.cpp:1664
+#: src/netedit/GNEApplicationWindow.cpp:1675
 msgid "GTFS"
 msgstr "一般公共交通数据规范(GTFS)"
 
-#: src/netedit/GNEApplicationWindow.cpp:1665
+#: src/netedit/GNEApplicationWindow.cpp:1676
 msgid "Vissim"
 msgstr "Vissim"
 
-#: src/netedit/GNEApplicationWindow.cpp:1666
+#: src/netedit/GNEApplicationWindow.cpp:1677
 msgid "Visum"
 msgstr "Visum"
 
-#: src/netedit/GNEApplicationWindow.cpp:1667
+#: src/netedit/GNEApplicationWindow.cpp:1678
 msgid "Import"
 msgstr "导入"
 
-#: src/netedit/GNEApplicationWindow.cpp:1668
+#: src/netedit/GNEApplicationWindow.cpp:1679
 msgid "Net"
 msgstr "路网"
 
-#: src/netedit/GNEApplicationWindow.cpp:1669
+#: src/netedit/GNEApplicationWindow.cpp:1680
 msgid "Output"
 msgstr "输出"
 
-#: src/netedit/GNEApplicationWindow.cpp:1670
-#: src/netedit/GNEApplicationWindowHelper.cpp:706
+#: src/netedit/GNEApplicationWindow.cpp:1681
+#: src/netedit/GNEApplicationWindowHelper.cpp:707
 #: src/netedit/GNETagPropertiesDatabase.cpp:2132
 #: src/netedit/GNETagPropertiesDatabase.cpp:2615
 msgid "Route"
 msgstr "路径"
 
-#: src/netedit/GNEApplicationWindow.cpp:1672
+#: src/netedit/GNEApplicationWindow.cpp:1683
 msgid "TLS"
 msgstr "交通信号"
 
-#: src/netedit/GNEApplicationWindow.cpp:1673
+#: src/netedit/GNEApplicationWindow.cpp:1684
 msgid "Trigger"
 msgstr "触发器"
 
-#: src/netedit/GNEApplicationWindow.cpp:1674
+#: src/netedit/GNEApplicationWindow.cpp:1685
 msgid "Turn-defs"
 msgstr "转向定义(Turn-defs)"
 
-#: src/netedit/GNEApplicationWindow.cpp:1675
+#: src/netedit/GNEApplicationWindow.cpp:1686
 #: src/netedit/frames/network/GNEConnectorFrame.cpp:324
 msgid "Visualization"
 msgstr "视觉化"
 
-#: src/netedit/GNEApplicationWindow.cpp:1676
+#: src/netedit/GNEApplicationWindow.cpp:1687
 msgid "XML"
 msgstr "可延伸标示语言(XML)"
 
-#: src/netedit/GNEApplicationWindow.cpp:1784
+#: src/netedit/GNEApplicationWindow.cpp:1795
 msgid "Network computed"
 msgstr "路网已计算完成"
 
-#: src/netedit/GNEApplicationWindow.cpp:1788
+#: src/netedit/GNEApplicationWindow.cpp:1799
 msgid "Press F5"
 msgstr "按F5按键"
 
-#: src/netedit/GNEApplicationWindow.cpp:1789
+#: src/netedit/GNEApplicationWindow.cpp:1800
 msgid "Network requires recomputing"
 msgstr "路网需要重新计算"
 
-#: src/netedit/GNEApplicationWindow.cpp:1881
+#: src/netedit/GNEApplicationWindow.cpp:1892
 msgid "Loading console arguments."
 msgstr "加载命令行参数。"
 
-#: src/netedit/GNEApplicationWindow.cpp:1909
+#: src/netedit/GNEApplicationWindow.cpp:1920
 msgid "Creating new network."
 msgstr "建立新路网。"
 
-#: src/netedit/GNEApplicationWindow.cpp:1920
+#: src/netedit/GNEApplicationWindow.cpp:1931
 msgid "Trying to load an empty network."
 msgstr "尝试加载一张空路网。"
 
-#: src/netedit/GNEApplicationWindow.cpp:1939
+#: src/netedit/GNEApplicationWindow.cpp:1950
 msgid "Loading network file '%'."
 msgstr "加载路网文件'%'。"
 
-#: src/netedit/GNEApplicationWindow.cpp:1951
+#: src/netedit/GNEApplicationWindow.cpp:1962
 msgid "Trying to load an empty configuration."
 msgstr "尝试加载空配置。"
 
-#: src/netedit/GNEApplicationWindow.cpp:1967
+#: src/netedit/GNEApplicationWindow.cpp:1978
 msgid "Loading configuration file '%'."
 msgstr "加载配置文件'%'。"
 
-#: src/netedit/GNEApplicationWindow.cpp:2006
+#: src/netedit/GNEApplicationWindow.cpp:2017
 msgid "Loading OSM file '%'."
 msgstr "加载OSM文件'%'。"
 
-#: src/netedit/GNEApplicationWindow.cpp:2023
+#: src/netedit/GNEApplicationWindow.cpp:2034
 msgid "Recompute with volatile options"
 msgstr "用易变的选项进行重新计算"
 
-#: src/netedit/GNEApplicationWindow.cpp:2024
+#: src/netedit/GNEApplicationWindow.cpp:2035
 msgid "Changes produced in the net due a recomputing with"
 msgstr "由于重新计算，路网发生了变化"
 
-#: src/netedit/GNEApplicationWindow.cpp:2025
+#: src/netedit/GNEApplicationWindow.cpp:2036
 msgid "volatile options cannot be undone. Continue?"
 msgstr "易失性选项无法撤销。是否继续？"
 
-#: src/netedit/GNEApplicationWindow.cpp:2337
-#: src/netedit/GNEApplicationWindow.cpp:2403
+#: src/netedit/GNEApplicationWindow.cpp:2348
+#: src/netedit/GNEApplicationWindow.cpp:2414
 msgid "Running '%'."
 msgstr "'%'执行中。"
 
-#: src/netedit/GNEApplicationWindow.cpp:2359
+#: src/netedit/GNEApplicationWindow.cpp:2370
 msgid "Loading network '%' in SUMO-GUI."
 msgstr "在SUMO-GUI中加载路网'%'。"
 
-#: src/netedit/GNEApplicationWindow.cpp:2375
+#: src/netedit/GNEApplicationWindow.cpp:2386
 msgid "Loading sumo config '%' in SUMO-GUI."
 msgstr "在SUMO-GUI中加载sumo配置'%'。"
 
-#: src/netedit/GNEApplicationWindow.cpp:2799
-#: src/netedit/GNEApplicationWindowHelper.cpp:1306
+#: src/netedit/GNEApplicationWindow.cpp:2810
+#: src/netedit/GNEApplicationWindowHelper.cpp:1307
 #: src/netedit/GNEUndoList.cpp:475 src/netedit/GNEViewParent.cpp:109
 #: src/netedit/changes/GNEChangeGroup.cpp:94
 msgid "Undo"
 msgstr "撤销"
 
-#: src/netedit/GNEApplicationWindow.cpp:2832
-#: src/netedit/GNEApplicationWindowHelper.cpp:1309
+#: src/netedit/GNEApplicationWindow.cpp:2843
+#: src/netedit/GNEApplicationWindowHelper.cpp:1310
 #: src/netedit/GNEUndoList.cpp:526 src/netedit/GNEViewParent.cpp:112
 #: src/netedit/changes/GNEChangeGroup.cpp:100
 msgid "Redo"
 msgstr "重做"
 
-#: src/netedit/GNEApplicationWindow.cpp:2976
+#: src/netedit/GNEApplicationWindow.cpp:2987
 #: src/netedit/frames/GNEAttributesEditorType.cpp:410
 msgid "Unfront element"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:2977
+#: src/netedit/GNEApplicationWindow.cpp:2988
 #: src/netedit/frames/GNEAttributesEditorType.cpp:411
 msgid "Unfront inspected elements"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:2979
-#: src/netedit/GNEApplicationWindowHelper.cpp:1338
+#: src/netedit/GNEApplicationWindow.cpp:2990
+#: src/netedit/GNEApplicationWindowHelper.cpp:1339
 #: src/netedit/frames/GNEAttributesEditorType.cpp:82
 #: src/netedit/frames/GNEAttributesEditorType.cpp:413
 msgid "Front element"
 msgstr "前端元素"
 
-#: src/netedit/GNEApplicationWindow.cpp:2980
-#: src/netedit/GNEApplicationWindow.cpp:2989
+#: src/netedit/GNEApplicationWindow.cpp:2991
+#: src/netedit/GNEApplicationWindow.cpp:3000
 #: src/netedit/frames/GNEAttributesEditorType.cpp:83
 #: src/netedit/frames/GNEAttributesEditorType.cpp:414
 msgid "Mark element to be drawn above everything else"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:2984
+#: src/netedit/GNEApplicationWindow.cpp:2995
 msgid "Unfront all element"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:2985
+#: src/netedit/GNEApplicationWindow.cpp:2996
 msgid "Unfront all elements"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:2988
+#: src/netedit/GNEApplicationWindow.cpp:2999
 msgid "Front element (only inspected elements)"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:3544
+#: src/netedit/GNEApplicationWindow.cpp:3555
 msgid "Force save network"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:3594
+#: src/netedit/GNEApplicationWindow.cpp:3605
 msgid "Saving network failed"
 msgstr "保存路网失败"
 
-#: src/netedit/GNEApplicationWindow.cpp:3598
+#: src/netedit/GNEApplicationWindow.cpp:3609
 msgid "Network saved in '%'."
 msgstr "路网已保存在'%'。"
 
-#: src/netedit/GNEApplicationWindow.cpp:3606
+#: src/netedit/GNEApplicationWindow.cpp:3617
 msgid "Could not save network in '%'."
 msgstr "无法保存路网到‘%’。"
 
-#: src/netedit/GNEApplicationWindow.cpp:3656
+#: src/netedit/GNEApplicationWindow.cpp:3667
 msgid "Plain XML saved with prefix '%'."
 msgstr "纯XML以前缀‘%’保存。"
 
-#: src/netedit/GNEApplicationWindow.cpp:3659
+#: src/netedit/GNEApplicationWindow.cpp:3670
 msgid "Saving plain xml failed"
 msgstr "保存xml失败"
 
-#: src/netedit/GNEApplicationWindow.cpp:3673
+#: src/netedit/GNEApplicationWindow.cpp:3684
 msgid "plain XML file"
 msgstr "纯XML文件"
 
-#: src/netedit/GNEApplicationWindow.cpp:3692
+#: src/netedit/GNEApplicationWindow.cpp:3703
 msgid "joined junctions file"
 msgstr "合并交叉路口文件"
 
-#: src/netedit/GNEApplicationWindow.cpp:3703
+#: src/netedit/GNEApplicationWindow.cpp:3714
 msgid "Joined junctions saved to '%'."
 msgstr "以合并交叉路口并保存到'%'。"
 
-#: src/netedit/GNEApplicationWindow.cpp:3706
+#: src/netedit/GNEApplicationWindow.cpp:3717
 msgid "Saving joined junctions failed"
 msgstr "保存合并交叉路口失败"
 
-#: src/netedit/GNEApplicationWindow.cpp:3728
+#: src/netedit/GNEApplicationWindow.cpp:3739
 msgid "Saving of netedit configuration aborted (due network)."
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:3732
+#: src/netedit/GNEApplicationWindow.cpp:3743
 msgid "Saving of netedit configuration aborted (due additional file)."
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:3736
+#: src/netedit/GNEApplicationWindow.cpp:3747
 msgid "Saving of netedit configuration aborted (due demand file)."
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:3740
+#: src/netedit/GNEApplicationWindow.cpp:3751
 msgid "Saving of netedit configuration aborted (due data file)."
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:3744
+#: src/netedit/GNEApplicationWindow.cpp:3755
 msgid "Saving of netedit configuration aborted (due meanData file)."
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:3756
-#: src/netedit/GNEApplicationWindow.cpp:3913
+#: src/netedit/GNEApplicationWindow.cpp:3767
+#: src/netedit/GNEApplicationWindow.cpp:3924
 msgid "Netedit configuration saved in '%'."
 msgstr "Netedit配置已保存到'%'。"
 
-#: src/netedit/GNEApplicationWindow.cpp:3774
-#: src/netedit/GNEApplicationWindow.cpp:3900
+#: src/netedit/GNEApplicationWindow.cpp:3785
+#: src/netedit/GNEApplicationWindow.cpp:3911
 msgid "SUMO configuration saved in '%'."
 msgstr "SUMO配置已保存到'%'。"
 
-#: src/netedit/GNEApplicationWindow.cpp:3784
+#: src/netedit/GNEApplicationWindow.cpp:3795
 msgid "Could not save netedit configuration in '%'."
 msgstr "无法保存netedit配置到'%'。"
 
-#: src/netedit/GNEApplicationWindow.cpp:3869
-#: src/netedit/GNEApplicationWindow.cpp:3873
-#: src/netedit/GNEApplicationWindow.cpp:3877
-#: src/netedit/GNEApplicationWindow.cpp:3881
-#: src/netedit/GNEApplicationWindow.cpp:3885
+#: src/netedit/GNEApplicationWindow.cpp:3880
+#: src/netedit/GNEApplicationWindow.cpp:3884
+#: src/netedit/GNEApplicationWindow.cpp:3888
+#: src/netedit/GNEApplicationWindow.cpp:3892
+#: src/netedit/GNEApplicationWindow.cpp:3896
 msgid "Saving of SUMO configuration aborted"
 msgstr "SUMO 配置保存已中止"
 
-#: src/netedit/GNEApplicationWindow.cpp:3926
+#: src/netedit/GNEApplicationWindow.cpp:3937
 msgid "Could not save SUMO configuration in '%'."
 msgstr "无法保存SUMO配置到'%'。"
 
-#: src/netedit/GNEApplicationWindow.cpp:4003
+#: src/netedit/GNEApplicationWindow.cpp:4014
 msgid "TLS Programs saved in '%'."
 msgstr "TLS程序已保存到'%'。"
 
-#: src/netedit/GNEApplicationWindow.cpp:4006
+#: src/netedit/GNEApplicationWindow.cpp:4017
 msgid "Saving TLS Programs failed"
 msgstr "保存TLS程序失败"
 
-#: src/netedit/GNEApplicationWindow.cpp:4047
+#: src/netedit/GNEApplicationWindow.cpp:4058
 msgid "EdgeType saved in '%'."
 msgstr "车道类型已保存到'%'。"
 
-#: src/netedit/GNEApplicationWindow.cpp:4050
+#: src/netedit/GNEApplicationWindow.cpp:4061
 msgid "Saving edgeTypes failed"
 msgstr "保存车道类型失败"
 
-#: src/netedit/GNEApplicationWindow.cpp:4122
+#: src/netedit/GNEApplicationWindow.cpp:4133
 #: src/netedit/dialogs/tools/GNEPythonToolDialogElements.cpp:419
 msgid "Additional elements file"
 msgstr "附加元素文件"
 
-#: src/netedit/GNEApplicationWindow.cpp:4138
+#: src/netedit/GNEApplicationWindow.cpp:4149
 msgid "load additionals from '%'"
 msgstr "从'%'加载附加元素"
 
-#: src/netedit/GNEApplicationWindow.cpp:4142
+#: src/netedit/GNEApplicationWindow.cpp:4153
 msgid "Loading of additional file '%' failed."
 msgstr "加载附加元素文件'%'失败。"
 
-#: src/netedit/GNEApplicationWindow.cpp:4145
+#: src/netedit/GNEApplicationWindow.cpp:4156
 msgid "Loading of additional file '%' successfully."
 msgstr "加载附加元素文件'%'成功。"
 
-#: src/netedit/GNEApplicationWindow.cpp:4176
+#: src/netedit/GNEApplicationWindow.cpp:4187
 msgid "reloading additionals"
 msgstr "附加元素重新加载中"
 
-#: src/netedit/GNEApplicationWindow.cpp:4215
+#: src/netedit/GNEApplicationWindow.cpp:4226
 msgid "Force save additional elements"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:4238
+#: src/netedit/GNEApplicationWindow.cpp:4249
 msgid "Additionals saved."
 msgstr "附加元素已保存。"
 
-#: src/netedit/GNEApplicationWindow.cpp:4241
+#: src/netedit/GNEApplicationWindow.cpp:4252
 msgid "Saving additional aborted."
 msgstr "保存附加元素已终止。"
 
-#: src/netedit/GNEApplicationWindow.cpp:4246
+#: src/netedit/GNEApplicationWindow.cpp:4257
 msgid "Saving additional elements failed"
 msgstr "保存附加元素失败"
 
-#: src/netedit/GNEApplicationWindow.cpp:4256
+#: src/netedit/GNEApplicationWindow.cpp:4267
 msgid "Additional elements as"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:4276
+#: src/netedit/GNEApplicationWindow.cpp:4287
 msgid "Additional elements in unified file"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:4286
+#: src/netedit/GNEApplicationWindow.cpp:4297
 msgid "saving of unified additional elements in '%'"
 msgstr "保存统一附加元素到'%'"
 
-#: src/netedit/GNEApplicationWindow.cpp:4307
+#: src/netedit/GNEApplicationWindow.cpp:4318
 msgid "JuPedSim elements file"
 msgstr "JuPedSim元素文件"
 
-#: src/netedit/GNEApplicationWindow.cpp:4321
+#: src/netedit/GNEApplicationWindow.cpp:4332
 msgid "JuPedSim elements saved."
 msgstr "JuPedSim元素已保存。"
 
-#: src/netedit/GNEApplicationWindow.cpp:4324
+#: src/netedit/GNEApplicationWindow.cpp:4335
 msgid "Saving JuPedSim elements aborted."
 msgstr "保存JuPedSim元素已中止。"
 
-#: src/netedit/GNEApplicationWindow.cpp:4329
+#: src/netedit/GNEApplicationWindow.cpp:4340
 msgid "Saving JuPedSim elements failed"
 msgstr "保存JuPedSim元素失败"
 
-#: src/netedit/GNEApplicationWindow.cpp:4339
+#: src/netedit/GNEApplicationWindow.cpp:4350
 #: src/netedit/dialogs/tools/GNEPythonToolDialogElements.cpp:463
 msgid "Route elements file"
 msgstr "路径元素文件"
 
-#: src/netedit/GNEApplicationWindow.cpp:4355
+#: src/netedit/GNEApplicationWindow.cpp:4366
 msgid "loading demand elements from '%'"
 msgstr "从'%'加载命令元素"
 
-#: src/netedit/GNEApplicationWindow.cpp:4359
+#: src/netedit/GNEApplicationWindow.cpp:4370
 msgid "Loading of route file '%' failed."
 msgstr "加载路径文件'%'失败。"
 
-#: src/netedit/GNEApplicationWindow.cpp:4362
+#: src/netedit/GNEApplicationWindow.cpp:4373
 msgid "Loading of route file '%' successfully."
 msgstr "加载路径文件'%'成功。"
 
-#: src/netedit/GNEApplicationWindow.cpp:4387
+#: src/netedit/GNEApplicationWindow.cpp:4398
 msgid "reloading demand elements"
 msgstr "重新加载命令元素"
 
-#: src/netedit/GNEApplicationWindow.cpp:4426
+#: src/netedit/GNEApplicationWindow.cpp:4437
 msgid "Force save demand elements"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:4447
+#: src/netedit/GNEApplicationWindow.cpp:4458
 msgid "Demand elements saved."
 msgstr "命令元素已保存。"
 
-#: src/netedit/GNEApplicationWindow.cpp:4450
-#: src/netedit/GNEApplicationWindow.cpp:4640
+#: src/netedit/GNEApplicationWindow.cpp:4461
+#: src/netedit/GNEApplicationWindow.cpp:4651
 msgid "Saving demand elements aborted."
 msgstr "保存命令元素已中止。"
 
-#: src/netedit/GNEApplicationWindow.cpp:4455
+#: src/netedit/GNEApplicationWindow.cpp:4466
 msgid "Saving demand elements failed"
 msgstr "保存命令元素失败"
 
-#: src/netedit/GNEApplicationWindow.cpp:4465
+#: src/netedit/GNEApplicationWindow.cpp:4476
 msgid "Route elements"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:4485
+#: src/netedit/GNEApplicationWindow.cpp:4496
 msgid "Route elements file in unified file"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:4495
+#: src/netedit/GNEApplicationWindow.cpp:4506
 msgid "saving of unified demand elements in '%'."
 msgstr "保存统一命令元素到'%'。"
 
-#: src/netedit/GNEApplicationWindow.cpp:4516
-#: src/netedit/GNEApplicationWindow.cpp:4655
+#: src/netedit/GNEApplicationWindow.cpp:4527
+#: src/netedit/GNEApplicationWindow.cpp:4666
 #: src/netedit/dialogs/tools/GNEPythonToolDialogElements.cpp:507
 msgid "Data elements file"
 msgstr "数据元素文件"
 
-#: src/netedit/GNEApplicationWindow.cpp:4534
+#: src/netedit/GNEApplicationWindow.cpp:4545
 msgid "loading data elements from '%'."
 msgstr "从‘%’加载数据元素。"
 
-#: src/netedit/GNEApplicationWindow.cpp:4538
+#: src/netedit/GNEApplicationWindow.cpp:4549
 msgid "Loading of data file '%' failed."
 msgstr "加载数据文件'%'失败。"
 
-#: src/netedit/GNEApplicationWindow.cpp:4541
+#: src/netedit/GNEApplicationWindow.cpp:4552
 msgid "Loading of data file '%' successfully."
 msgstr "加载数据文件'%'成功。"
 
-#: src/netedit/GNEApplicationWindow.cpp:4574
+#: src/netedit/GNEApplicationWindow.cpp:4585
 msgid "reloading data elements"
 msgstr "重新加载数据元素"
 
-#: src/netedit/GNEApplicationWindow.cpp:4619
+#: src/netedit/GNEApplicationWindow.cpp:4630
 msgid "Force save data elements"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:4637
+#: src/netedit/GNEApplicationWindow.cpp:4648
 msgid "Data elements saved."
 msgstr "数据元素已保存。"
 
-#: src/netedit/GNEApplicationWindow.cpp:4645
+#: src/netedit/GNEApplicationWindow.cpp:4656
 msgid "Saving data elements failed"
 msgstr "保存数据元素失败"
 
-#: src/netedit/GNEApplicationWindow.cpp:4675
+#: src/netedit/GNEApplicationWindow.cpp:4686
 msgid "Data elements file in unified file"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:4685
+#: src/netedit/GNEApplicationWindow.cpp:4696
 msgid "saving of unified data elements in '%'"
 msgstr "保存统一数据文件到'%'"
 
-#: src/netedit/GNEApplicationWindow.cpp:4704
+#: src/netedit/GNEApplicationWindow.cpp:4715
 msgid "MeanData elements file"
 msgstr "均值数据元素文件"
 
-#: src/netedit/GNEApplicationWindow.cpp:4720
+#: src/netedit/GNEApplicationWindow.cpp:4731
 msgid "load meanDatas from '%'"
 msgstr "从'%'加载均值数据"
 
-#: src/netedit/GNEApplicationWindow.cpp:4724
+#: src/netedit/GNEApplicationWindow.cpp:4735
 msgid "Loading of meandata file '%' failed."
 msgstr "加载均值数据文件'%'失败。"
 
-#: src/netedit/GNEApplicationWindow.cpp:4727
+#: src/netedit/GNEApplicationWindow.cpp:4738
 msgid "Loading of meandata file '%' successfully."
 msgstr "加载均值数据文件'%'成功。"
 
-#: src/netedit/GNEApplicationWindow.cpp:4752
+#: src/netedit/GNEApplicationWindow.cpp:4763
 msgid "reloading meanDatas"
 msgstr "重新加载均值数据"
 
-#: src/netedit/GNEApplicationWindow.cpp:4791
+#: src/netedit/GNEApplicationWindow.cpp:4802
 msgid "Force save meandata elements"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:4811
+#: src/netedit/GNEApplicationWindow.cpp:4822
 msgid "MeanDatas elements saved"
 msgstr "均值数据元素已保存"
 
-#: src/netedit/GNEApplicationWindow.cpp:4814
+#: src/netedit/GNEApplicationWindow.cpp:4825
 msgid "Saving MeanData elements aborted"
 msgstr "保存均值数据元素已中止"
 
-#: src/netedit/GNEApplicationWindow.cpp:4819
+#: src/netedit/GNEApplicationWindow.cpp:4830
 msgid "Saving demand elements failed!"
 msgstr "保存失败!"
 
-#: src/netedit/GNEApplicationWindow.cpp:4829
+#: src/netedit/GNEApplicationWindow.cpp:4840
 msgid "MeanData elements"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:4849
+#: src/netedit/GNEApplicationWindow.cpp:4860
 msgid "MeanData elements file in unified file"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:4859
+#: src/netedit/GNEApplicationWindow.cpp:4870
 msgid "saving of unified mean data elements in '%'"
 msgstr "保存统一均值数据元素到'%'"
 
-#: src/netedit/GNEApplicationWindow.cpp:5126
+#: src/netedit/GNEApplicationWindow.cpp:5137
 msgid "% additional elements from '%'"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:5136
+#: src/netedit/GNEApplicationWindow.cpp:5147
 msgid "% additionals from '%'."
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:5148
-#: src/netedit/GNEApplicationWindow.cpp:5217
+#: src/netedit/GNEApplicationWindow.cpp:5159
+#: src/netedit/GNEApplicationWindow.cpp:5228
 msgid "% of '%' failed."
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:5199
+#: src/netedit/GNEApplicationWindow.cpp:5210
 msgid "% demand elements from '%'"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:5206
+#: src/netedit/GNEApplicationWindow.cpp:5217
 msgid "% demand elements from '%'."
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:5247
+#: src/netedit/GNEApplicationWindow.cpp:5258
 msgid "% data elements from '%'"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:5254
+#: src/netedit/GNEApplicationWindow.cpp:5265
 msgid "% data elements from '%'."
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:5265
-#: src/netedit/GNEApplicationWindow.cpp:5317
+#: src/netedit/GNEApplicationWindow.cpp:5276
+#: src/netedit/GNEApplicationWindow.cpp:5328
 msgid "% of % failed."
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:5295
+#: src/netedit/GNEApplicationWindow.cpp:5306
 msgid "% meanData elements from '%'"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:5308
+#: src/netedit/GNEApplicationWindow.cpp:5319
 msgid "% meanData elements from '%'."
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:5343
-#: src/netedit/GNEApplicationWindow.cpp:5344
+#: src/netedit/GNEApplicationWindow.cpp:5354
+#: src/netedit/GNEApplicationWindow.cpp:5355
 msgid "% TLS programs from '%'."
 msgstr ""
 
-#: src/netedit/GNEApplicationWindow.cpp:5377
-#: src/netedit/GNEApplicationWindow.cpp:5378
+#: src/netedit/GNEApplicationWindow.cpp:5388
+#: src/netedit/GNEApplicationWindow.cpp:5389
 msgid "% edge types from '%'."
 msgstr ""
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:137
+#: src/netedit/GNEApplicationWindowHelper.cpp:138
 msgid "nets"
 msgstr "路网"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:138
+#: src/netedit/GNEApplicationWindowHelper.cpp:139
 msgid "configs"
 msgstr "设定档案"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:203
+#: src/netedit/GNEApplicationWindowHelper.cpp:204
 msgid "New Network"
 msgstr "新路网"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:203
+#: src/netedit/GNEApplicationWindowHelper.cpp:204
 msgid "Create a new network."
 msgstr "建立新路网。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:207
+#: src/netedit/GNEApplicationWindowHelper.cpp:208
 msgid "Open a new netedit window."
 msgstr "打开新的netedit 视窗。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:211
+#: src/netedit/GNEApplicationWindowHelper.cpp:212
 msgid "Generate Network"
 msgstr "产生路网"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:211
+#: src/netedit/GNEApplicationWindowHelper.cpp:212
 msgid "Create network using netgenerate."
 msgstr "使用netgenerate建立路网。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:218
+#: src/netedit/GNEApplicationWindowHelper.cpp:219
 msgid "Load Netedit config..."
 msgstr "载入Netedit 设定档案..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:218
+#: src/netedit/GNEApplicationWindowHelper.cpp:219
 msgid "Load a netedit configuration file."
 msgstr "载入netedit 设定档。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:222
+#: src/netedit/GNEApplicationWindowHelper.cpp:223
 msgid "Load Sumo config..."
 msgstr "载入Sumo设定档案..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:222
+#: src/netedit/GNEApplicationWindowHelper.cpp:223
 msgid "Load a SUMO configuration file."
 msgstr "载入 SUMO 设定档。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:229
+#: src/netedit/GNEApplicationWindowHelper.cpp:230
 msgid "Open Network..."
 msgstr "打开路网..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:229
+#: src/netedit/GNEApplicationWindowHelper.cpp:230
 msgid "Open a SUMO network."
 msgstr "打开SUMO路网。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:233
+#: src/netedit/GNEApplicationWindowHelper.cpp:234
 msgid "Open Netconvert Configuration..."
 msgstr "打开Netconvert设定档案..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:233
+#: src/netedit/GNEApplicationWindowHelper.cpp:234
 msgid "Open a configuration file with NETCONVERT options."
 msgstr "使用NETCONVERT选项打开设定档案。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:237
+#: src/netedit/GNEApplicationWindowHelper.cpp:238
 msgid "Import Foreign Network..."
 msgstr "输入 外部路网..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:237
+#: src/netedit/GNEApplicationWindowHelper.cpp:238
 msgid "Import a foreign network such as OSM."
 msgstr "输入外部路网，例如 OSM。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:244
+#: src/netedit/GNEApplicationWindowHelper.cpp:245
 msgid "Save Network"
 msgstr "存储路网"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:244
+#: src/netedit/GNEApplicationWindowHelper.cpp:245
 msgid "Save the network."
 msgstr "存储路网。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:248
+#: src/netedit/GNEApplicationWindowHelper.cpp:249
 msgid "Save Network As..."
 msgstr "将路网另存为..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:248
+#: src/netedit/GNEApplicationWindowHelper.cpp:249
 msgid "Save the network to another file."
 msgstr "将路网存储到另外一个档案。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:252
+#: src/netedit/GNEApplicationWindowHelper.cpp:253
 msgid "Save Plain XML..."
 msgstr "存储純XML档案..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:252
+#: src/netedit/GNEApplicationWindowHelper.cpp:253
 msgid "Save a plain XML representation of the network."
 msgstr "将路网以纯 XML形式进行存储。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:256
+#: src/netedit/GNEApplicationWindowHelper.cpp:257
 msgid "Save Joined Junctions..."
 msgstr "存储整合的路口..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:256
+#: src/netedit/GNEApplicationWindowHelper.cpp:257
 msgid "Save log of joined junctions (allows reproduction of joins)."
 msgstr "存储整合路口的记录（允许连接点重现）。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:263
+#: src/netedit/GNEApplicationWindowHelper.cpp:264
 msgid "Reload"
 msgstr "重新加载"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:263
-#: src/netedit/GNEApplicationWindowHelper.cpp:267
+#: src/netedit/GNEApplicationWindowHelper.cpp:264
+#: src/netedit/GNEApplicationWindowHelper.cpp:268
 msgid "Reload the network."
 msgstr "重新载入路网。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:267
+#: src/netedit/GNEApplicationWindowHelper.cpp:268
 msgid "Reload Network"
 msgstr "重新载入路网"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:274
+#: src/netedit/GNEApplicationWindowHelper.cpp:275
 msgid "Netedit Config"
 msgstr "Netedit设定档"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:278
+#: src/netedit/GNEApplicationWindowHelper.cpp:279
 msgid "Sumo Config"
 msgstr "Sumo设定档"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:282
+#: src/netedit/GNEApplicationWindowHelper.cpp:283
 msgid "Traffic Lights"
 msgstr "交通信号"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:286
+#: src/netedit/GNEApplicationWindowHelper.cpp:287
 msgid "Edge Types"
 msgstr "路段类型"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:290
+#: src/netedit/GNEApplicationWindowHelper.cpp:291
 msgid "Additionals and Shapes"
 msgstr "附加档案及图形物件"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:294
+#: src/netedit/GNEApplicationWindowHelper.cpp:295
 msgid "Demand Elements"
 msgstr "交通需求要素"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:298
+#: src/netedit/GNEApplicationWindowHelper.cpp:299
 msgid "Data Elements"
 msgstr "数据要素"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:302
+#: src/netedit/GNEApplicationWindowHelper.cpp:303
 msgid "MeanData Elements"
 msgstr "MeanData要素"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:307
+#: src/netedit/GNEApplicationWindowHelper.cpp:308
 msgid "Allow undoing element loading"
 msgstr "允许撤销元素加载"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:307
+#: src/netedit/GNEApplicationWindowHelper.cpp:308
 msgid ""
 "Allow to undo loading of elements (Slow if a lot of elements are loaded)"
 msgstr "允许撤销加载元素（如果加载元素很多，会很慢）"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:315
+#: src/netedit/GNEApplicationWindowHelper.cpp:316
 msgid "Close the network."
 msgstr "关闭路网。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:365
+#: src/netedit/GNEApplicationWindowHelper.cpp:366
 #: src/netedit/GNEViewNetHelper.cpp:2274
 msgid "Save Netedit Config"
 msgstr "存储Netedit设定档"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:365
+#: src/netedit/GNEApplicationWindowHelper.cpp:366
 msgid "Save netedit configuration file."
 msgstr "存储netedit设定档。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:369
+#: src/netedit/GNEApplicationWindowHelper.cpp:370
 msgid "Save Netedit Config As..."
 msgstr "将 Netedit 设定档另存为..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:369
+#: src/netedit/GNEApplicationWindowHelper.cpp:370
 msgid "Save netedit configuration in a new file."
 msgstr "将 netedit 设定档存储为一个新档案。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:375
+#: src/netedit/GNEApplicationWindowHelper.cpp:376
 msgid "Reload Netedit Config"
 msgstr "重新载入 Netedit 的设定档"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:375
+#: src/netedit/GNEApplicationWindowHelper.cpp:376
 msgid "Reload netedit configuration."
 msgstr "重新载入 netedit 的设定档。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:383
+#: src/netedit/GNEApplicationWindowHelper.cpp:384
 #: src/netedit/GNEViewNetHelper.cpp:2279
 msgid "Save Sumo Config"
 msgstr "存储Sumo设定档"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:383
+#: src/netedit/GNEApplicationWindowHelper.cpp:384
 msgid "Save sumo configuration file."
 msgstr "存储sumo设定档。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:387
+#: src/netedit/GNEApplicationWindowHelper.cpp:388
 msgid "Save Sumo Config As..."
 msgstr "將Sumo设定档另存为..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:387
+#: src/netedit/GNEApplicationWindowHelper.cpp:388
 msgid "Save sumo configuration in a new file."
 msgstr "將 sumo 设定档另存为一个新档案。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:393
+#: src/netedit/GNEApplicationWindowHelper.cpp:394
 msgid "Reload Sumo Config"
 msgstr "重新载入Sumo的设定档"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:393
+#: src/netedit/GNEApplicationWindowHelper.cpp:394
 msgid "Reload sumo configuration."
 msgstr "重新载入Sumo的设定档。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:401
+#: src/netedit/GNEApplicationWindowHelper.cpp:402
 msgid "Load TLS Programs..."
 msgstr "载入交通信号方案..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:401
+#: src/netedit/GNEApplicationWindowHelper.cpp:402
 msgid "Load programs for traffic lights in the current net."
 msgstr "在现有的路网内载入交通信号方案。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:407
+#: src/netedit/GNEApplicationWindowHelper.cpp:408
 msgid "Save TLS Programs"
 msgstr "存储交通信号方案"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:407
+#: src/netedit/GNEApplicationWindowHelper.cpp:408
 msgid "Save all traffic light programs of the current network."
 msgstr "在现有的路网内存储所有交通信号方案。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:411
+#: src/netedit/GNEApplicationWindowHelper.cpp:412
 msgid "Save TLS Programs As..."
 msgstr "将交通信号方案另存为..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:411
+#: src/netedit/GNEApplicationWindowHelper.cpp:412
 msgid "Save all traffic light programs of the current network to another file."
 msgstr "现有路网内所有交通信号方案另存新档。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:417
+#: src/netedit/GNEApplicationWindowHelper.cpp:418
 msgid "Reload TLS Programs"
 msgstr "重新载入交通信号方案"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:417
+#: src/netedit/GNEApplicationWindowHelper.cpp:418
 msgid "Reload TLS Programs."
 msgstr "重新载入交通信号方案。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:425
+#: src/netedit/GNEApplicationWindowHelper.cpp:426
 msgid "Load Edge Types..."
 msgstr "载入路段类型..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:425
+#: src/netedit/GNEApplicationWindowHelper.cpp:426
 msgid "Load edge types in the current net."
 msgstr "在现有的路网内载入路段类型。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:431
+#: src/netedit/GNEApplicationWindowHelper.cpp:432
 msgid "Save Edge Types"
 msgstr "存储路段类型"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:431
+#: src/netedit/GNEApplicationWindowHelper.cpp:432
 msgid "Save edge types of the current net."
 msgstr "存储现有路网内的路段类型。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:435
+#: src/netedit/GNEApplicationWindowHelper.cpp:436
 msgid "Save Edge Types As..."
 msgstr "将路段类型另存为…"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:435
+#: src/netedit/GNEApplicationWindowHelper.cpp:436
 msgid "Save edge types of the current net to another file."
 msgstr "将现有路网内的路段类型另存新档。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:441
+#: src/netedit/GNEApplicationWindowHelper.cpp:442
 msgid "Reload edge types"
 msgstr "重新载入路段类型"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:441
+#: src/netedit/GNEApplicationWindowHelper.cpp:442
 msgid "Reload edge types."
 msgstr "重新载入路段类型。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:449
+#: src/netedit/GNEApplicationWindowHelper.cpp:450
 msgid "Load Additionals..."
 msgstr "载入附加档案…"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:449
+#: src/netedit/GNEApplicationWindowHelper.cpp:450
 msgid "Load additionals and shapes."
 msgstr "载入附加档案及图形物件档案。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:455
+#: src/netedit/GNEApplicationWindowHelper.cpp:456
 msgid "Save Additionals"
 msgstr "存储附加档案"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:455
+#: src/netedit/GNEApplicationWindowHelper.cpp:456
 msgid "Save additionals and shapes."
 msgstr "存储附加档案及图形物件档案。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:459
+#: src/netedit/GNEApplicationWindowHelper.cpp:460
 msgid "Save Additionals unified as..."
 msgstr "附加统一项存储为..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:459
+#: src/netedit/GNEApplicationWindowHelper.cpp:460
 msgid "Save all additional elements to the chosen file."
 msgstr "保存所有附加元素到指定文件。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:463
+#: src/netedit/GNEApplicationWindowHelper.cpp:464
 msgid "Save JuPedSim Elements as..."
 msgstr "另存为JuPedSim元素..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:463
+#: src/netedit/GNEApplicationWindowHelper.cpp:464
 msgid "Save JuPedSim elements in a separated file."
 msgstr "将JuPedSim 元素另存新档。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:469
+#: src/netedit/GNEApplicationWindowHelper.cpp:470
 msgid "Reload Additionals"
 msgstr "重新载入附加档案"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:469
+#: src/netedit/GNEApplicationWindowHelper.cpp:470
 msgid "Reload additionals."
 msgstr "重新载入附加档案。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:477
+#: src/netedit/GNEApplicationWindowHelper.cpp:478
 msgid "Load Demand Elements..."
 msgstr "载入需求要素..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:477
+#: src/netedit/GNEApplicationWindowHelper.cpp:478
 msgid "Load demand elements."
 msgstr "载入需求要素。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:483
+#: src/netedit/GNEApplicationWindowHelper.cpp:484
 msgid "Save Demand Elements"
 msgstr "存储需求要素"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:483
+#: src/netedit/GNEApplicationWindowHelper.cpp:484
 msgid "Save demand elements."
 msgstr "存储需求要素 。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:487
+#: src/netedit/GNEApplicationWindowHelper.cpp:488
 msgid "Save Demand Elements unified as..."
 msgstr "另存为统一命令元素..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:487
+#: src/netedit/GNEApplicationWindowHelper.cpp:488
 msgid "Save all demand elements to the chosen file"
 msgstr "保存全部命令元素到指定文件"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:493
+#: src/netedit/GNEApplicationWindowHelper.cpp:494
 msgid "Reload Demand Elements"
 msgstr "重新载入需求要素"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:493
+#: src/netedit/GNEApplicationWindowHelper.cpp:494
 msgid "Reload demand elements."
 msgstr "重新载入需求要素。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:501
+#: src/netedit/GNEApplicationWindowHelper.cpp:502
 msgid "Load Data Elements..."
 msgstr "载入数据要素..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:501
+#: src/netedit/GNEApplicationWindowHelper.cpp:502
 msgid "Load data elements."
 msgstr "载入数据要素。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:507
+#: src/netedit/GNEApplicationWindowHelper.cpp:508
 msgid "Save Data Elements"
 msgstr "存储数据要素"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:507
+#: src/netedit/GNEApplicationWindowHelper.cpp:508
 msgid "Save data elements."
 msgstr "存储数据要素。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:511
+#: src/netedit/GNEApplicationWindowHelper.cpp:512
 msgid "Save Data Elements unified as..."
 msgstr "保存数据元素统一为..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:511
+#: src/netedit/GNEApplicationWindowHelper.cpp:512
 msgid "Save all data elements to the chosen file."
 msgstr "保存全部数据元素到指定文件。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:517
+#: src/netedit/GNEApplicationWindowHelper.cpp:518
 msgid "Reload Data Elements"
 msgstr "重新载入数据要素"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:517
+#: src/netedit/GNEApplicationWindowHelper.cpp:518
 msgid "Reload data elements."
 msgstr "重新载入数据要素。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:525
+#: src/netedit/GNEApplicationWindowHelper.cpp:526
 msgid "Load MeanDatas..."
 msgstr "载入 MeanDatas..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:525
+#: src/netedit/GNEApplicationWindowHelper.cpp:526
 msgid "Load meanDatas and shapes."
 msgstr "载入 MeanDatas及图形物件档案。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:531
+#: src/netedit/GNEApplicationWindowHelper.cpp:532
 msgid "Save MeanDatas"
 msgstr "存储MeanDatas"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:531
+#: src/netedit/GNEApplicationWindowHelper.cpp:532
 msgid "Save meanDatas and shapes."
 msgstr "存储MeanDatas及图形物件档案。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:535
+#: src/netedit/GNEApplicationWindowHelper.cpp:536
 msgid "Save MeanDatas unified as..."
 msgstr "另存为统一均值数据..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:535
+#: src/netedit/GNEApplicationWindowHelper.cpp:536
 msgid "Save all meanData elements to the chosen file."
 msgstr "保存全部均值数据元素到指定文件。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:541
+#: src/netedit/GNEApplicationWindowHelper.cpp:542
 msgid "Reload MeanDatas"
 msgstr "重新载入MeanDatas"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:541
+#: src/netedit/GNEApplicationWindowHelper.cpp:542
 msgid "Reload meanDatas."
 msgstr "重新载入MeanDatas。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:558
+#: src/netedit/GNEApplicationWindowHelper.cpp:559
 msgid "&Inspect"
 msgstr "&检查"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:558
+#: src/netedit/GNEApplicationWindowHelper.cpp:559
 msgid "Inspect elements and change their attributes."
 msgstr "检查要素并更改其属性。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:561
+#: src/netedit/GNEApplicationWindowHelper.cpp:562
 msgid "&Delete"
 msgstr "&删除"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:561
+#: src/netedit/GNEApplicationWindowHelper.cpp:562
 msgid "Delete elements."
 msgstr "刪除要素。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:564
+#: src/netedit/GNEApplicationWindowHelper.cpp:565
 msgid "&Select"
 msgstr "&选择"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:564
+#: src/netedit/GNEApplicationWindowHelper.cpp:565
 msgid "Select elements."
 msgstr "选择要素。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:613
-#: src/netedit/GNEApplicationWindowHelper.cpp:703
+#: src/netedit/GNEApplicationWindowHelper.cpp:614
+#: src/netedit/GNEApplicationWindowHelper.cpp:704
 msgid "&Move"
 msgstr "＆移动"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:613
-#: src/netedit/GNEApplicationWindowHelper.cpp:703
+#: src/netedit/GNEApplicationWindowHelper.cpp:614
+#: src/netedit/GNEApplicationWindowHelper.cpp:704
 msgid "Move elements."
 msgstr "移动要素。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:617
+#: src/netedit/GNEApplicationWindowHelper.cpp:618
 msgid "&Edge"
 msgstr "＆路段"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:617
+#: src/netedit/GNEApplicationWindowHelper.cpp:618
 msgid "Create junction and edges."
 msgstr "创建路口和路段。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:621
+#: src/netedit/GNEApplicationWindowHelper.cpp:622
 msgid "&Traffic light"
 msgstr "&交通信号灯"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:621
+#: src/netedit/GNEApplicationWindowHelper.cpp:622
 msgid "Modes traffic lights over junctions."
 msgstr "模式 交通信号位于路口。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:625
+#: src/netedit/GNEApplicationWindowHelper.cpp:626
 msgid "&Connection"
 msgstr "&连接"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:625
+#: src/netedit/GNEApplicationWindowHelper.cpp:626
 msgid "Modes connections between lanes."
 msgstr "车道之间的运具连接。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:629
+#: src/netedit/GNEApplicationWindowHelper.cpp:630
 msgid "Pro&hibition"
 msgstr "禁止"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:629
+#: src/netedit/GNEApplicationWindowHelper.cpp:630
 msgid "Modes connection prohibitions."
 msgstr "禁止运具连接。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:633
+#: src/netedit/GNEApplicationWindowHelper.cpp:634
 msgid "C&rossing"
 msgstr "跨越"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:633
+#: src/netedit/GNEApplicationWindowHelper.cpp:634
 msgid "Create crossings between edges."
 msgstr "在道路之间创建人行横道。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:637
+#: src/netedit/GNEApplicationWindowHelper.cpp:638
 msgid "Create additional elements."
 msgstr "创建附加元素。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:641
+#: src/netedit/GNEApplicationWindowHelper.cpp:642
 msgid "&Wire"
 msgstr "&通讯线(Wire)"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:641
+#: src/netedit/GNEApplicationWindowHelper.cpp:642
 msgid "Create wires."
 msgstr "创建通讯线。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:645
+#: src/netedit/GNEApplicationWindowHelper.cpp:646
 msgid "TA&Z"
 msgstr "TAZ"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:645
+#: src/netedit/GNEApplicationWindowHelper.cpp:646
 msgid "Create Traffic Assignment Zones."
 msgstr "建立交通指派分区。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:649
+#: src/netedit/GNEApplicationWindowHelper.cpp:650
 msgid "&POI-Poly"
 msgstr "&POI多边形"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:649
+#: src/netedit/GNEApplicationWindowHelper.cpp:650
 msgid "Create Points-Of-Interest and polygons."
 msgstr "创建兴趣点（POI）及多边形。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:653
+#: src/netedit/GNEApplicationWindowHelper.cpp:654
 msgid "Deca&ls"
 msgstr "壁纸"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:653
+#: src/netedit/GNEApplicationWindowHelper.cpp:654
 msgid "Create decals."
 msgstr "创建壁纸。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:706
+#: src/netedit/GNEApplicationWindowHelper.cpp:707
 msgid "Create Routes."
 msgstr "创建路径。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:709
+#: src/netedit/GNEApplicationWindowHelper.cpp:710
 msgid "Route distribution"
 msgstr "路径分配"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:709
+#: src/netedit/GNEApplicationWindowHelper.cpp:710
 msgid "Create and edit route distributions."
 msgstr "创建和编辑路径分配。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:713
-#: src/netedit/elements/demand/GNEVehicle.cpp:109
+#: src/netedit/GNEApplicationWindowHelper.cpp:714
+#: src/netedit/elements/demand/GNEVehicle.cpp:111
 msgid "Vehicle"
 msgstr "车辆"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:713
+#: src/netedit/GNEApplicationWindowHelper.cpp:714
 msgid "Create vehicles."
 msgstr "建立车辆。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:716
+#: src/netedit/GNEApplicationWindowHelper.cpp:717
 #: src/netedit/dialogs/file/GNEFileSelector.cpp:438
 msgid "Type"
 msgstr "类型"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:716
+#: src/netedit/GNEApplicationWindowHelper.cpp:717
 msgid "Create types (vehicles, person and containers)."
 msgstr "建立类型（车辆, 人和集装箱）。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:719
+#: src/netedit/GNEApplicationWindowHelper.cpp:720
 #: src/netedit/GNETagPropertiesDatabase.cpp:2701
 msgid "TypeDistribution"
 msgstr "类型分布"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:719
+#: src/netedit/GNEApplicationWindowHelper.cpp:720
 msgid "Create and edit type distributions."
 msgstr "创建和编辑类型分布。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:722
+#: src/netedit/GNEApplicationWindowHelper.cpp:723
 msgid "Create stops."
 msgstr "建立停靠点。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:725
+#: src/netedit/GNEApplicationWindowHelper.cpp:726
 #: src/netedit/GNETagPropertiesDatabase.cpp:3352
 msgid "Person"
 msgstr "人员"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:725
+#: src/netedit/GNEApplicationWindowHelper.cpp:726
 msgid "Create persons."
 msgstr "建立人员。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:728
+#: src/netedit/GNEApplicationWindowHelper.cpp:729
 msgid "Person plan"
 msgstr "人员旅运计划"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:728
+#: src/netedit/GNEApplicationWindowHelper.cpp:729
 msgid "Create person plans."
 msgstr "建立人员旅运计划。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:731
+#: src/netedit/GNEApplicationWindowHelper.cpp:732
 #: src/netedit/GNETagPropertiesDatabase.cpp:3392
 #: src/netedit/frames/GNETagSelector.cpp:116
 msgid "Container"
 msgstr "集装箱"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:731
+#: src/netedit/GNEApplicationWindowHelper.cpp:732
 msgid "Create containers."
 msgstr "建立集装箱。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:734
+#: src/netedit/GNEApplicationWindowHelper.cpp:735
 msgid "Container plan"
 msgstr "集装箱计划"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:734
+#: src/netedit/GNEApplicationWindowHelper.cpp:735
 msgid "Create container plans."
 msgstr "建立集装箱计划。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:769
+#: src/netedit/GNEApplicationWindowHelper.cpp:770
 msgid "&EdgeData"
 msgstr "&路段数据"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:769
+#: src/netedit/GNEApplicationWindowHelper.cpp:770
 msgid "Create edgeData elements."
 msgstr "建立路段数据要素。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:772
+#: src/netedit/GNEApplicationWindowHelper.cpp:773
 msgid "Edge&Relation"
 msgstr "路段&关系"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:772
+#: src/netedit/GNEApplicationWindowHelper.cpp:773
 msgid "Create edgeRelation elements."
 msgstr "建立路段关系要素。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:775
+#: src/netedit/GNEApplicationWindowHelper.cpp:776
 msgid "TA&ZRelation"
 msgstr "交通分区关系线"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:775
+#: src/netedit/GNEApplicationWindowHelper.cpp:776
 msgid "Create TAZRelation elements."
 msgstr "建立交通分区关系要素。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:778
+#: src/netedit/GNEApplicationWindowHelper.cpp:779
 msgid "&MeanData"
 msgstr "&平均值数据"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:778
+#: src/netedit/GNEApplicationWindowHelper.cpp:779
 msgid "Create MeanData edge/lanes."
 msgstr "建立MeanData路段车道。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:861
-#: src/netedit/GNEApplicationWindowHelper.cpp:1068
+#: src/netedit/GNEApplicationWindowHelper.cpp:862
+#: src/netedit/GNEApplicationWindowHelper.cpp:1069
 #: src/netedit/GNEViewNetHelper.cpp:2721 src/netedit/GNEViewNetHelper.cpp:3055
 msgid "Show grid"
 msgstr "显示网格"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:866
-#: src/netedit/GNEApplicationWindowHelper.cpp:1073
-#: src/netedit/GNEApplicationWindowHelper.cpp:1199
+#: src/netedit/GNEApplicationWindowHelper.cpp:867
+#: src/netedit/GNEApplicationWindowHelper.cpp:1074
+#: src/netedit/GNEApplicationWindowHelper.cpp:1200
 #: src/netedit/GNEViewNetHelper.cpp:2728 src/netedit/GNEViewNetHelper.cpp:3062
 #: src/netedit/GNEViewNetHelper.cpp:3334
 msgid "Hide junction shape"
 msgstr "隐藏路口形状"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:871
+#: src/netedit/GNEApplicationWindowHelper.cpp:872
 msgid "Draw vehicles spread in lane or in depart position"
 msgstr "绘制在车道上或是在出发位置上的车辆"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:876
-#: src/netedit/GNEApplicationWindowHelper.cpp:1214
+#: src/netedit/GNEApplicationWindowHelper.cpp:877
+#: src/netedit/GNEApplicationWindowHelper.cpp:1215
 #: src/netedit/GNEViewNetHelper.cpp:2742 src/netedit/GNEViewNetHelper.cpp:3353
 msgid "Show demand elements"
 msgstr "显示需求要素"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:881
+#: src/netedit/GNEApplicationWindowHelper.cpp:882
 msgid "Clicking should target lanes"
 msgstr "点选目标车道"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:886
+#: src/netedit/GNEApplicationWindowHelper.cpp:887
 #: src/netedit/GNEViewNetHelper.cpp:2755
 msgid "Show connections over junctions"
 msgstr "显示路口内的连接线(connection)"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:891
+#: src/netedit/GNEApplicationWindowHelper.cpp:892
 #: src/netedit/GNEViewNetHelper.cpp:2762
 msgid "Hide connections"
 msgstr "隐藏連接线(connection)"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:896
+#: src/netedit/GNEApplicationWindowHelper.cpp:897
 msgid "Show sub-additional elements"
 msgstr "显示次要附加要素"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:901
+#: src/netedit/GNEApplicationWindowHelper.cpp:902
 #: src/netedit/GNEViewNetHelper.cpp:2776
 msgid "Show TAZ elements"
 msgstr "显示TAZ要素"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:906
+#: src/netedit/GNEApplicationWindowHelper.cpp:907
 msgid "Selecting multiple edges automatically select their junctions"
 msgstr "选择多个路段时即会自动选择其相交路口"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:911
+#: src/netedit/GNEApplicationWindowHelper.cpp:912
 msgid "Clicking should apply state changes to all phases of TLS plan"
 msgstr "点选后交通信号方案內所有相位(phase)将使用改变的状态I(state)"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:916
+#: src/netedit/GNEApplicationWindowHelper.cpp:917
 msgid "Don't ask for confirmation before merging junction"
 msgstr "合并路口前无需确认"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:921
+#: src/netedit/GNEApplicationWindowHelper.cpp:922
 msgid "Create consecutive edges"
 msgstr "建立连续路段"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:926
+#: src/netedit/GNEApplicationWindowHelper.cpp:927
 msgid "Create an edge in the opposite direction"
 msgstr "在相反方向建立一个路段"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:931
+#: src/netedit/GNEApplicationWindowHelper.cpp:932
 msgid "Apply mouse movement to elevation"
 msgstr "將鼠标移动应用为高程"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:936
+#: src/netedit/GNEApplicationWindowHelper.cpp:937
 msgid "Show bubbles over junctions shapes"
 msgstr "在路口形狀上显示气泡(bubble)"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:941
+#: src/netedit/GNEApplicationWindowHelper.cpp:942
 #: src/netedit/GNEViewNetHelper.cpp:2831
 msgid "Show polygon symbols"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:947
+#: src/netedit/GNEApplicationWindowHelper.cpp:948
 msgid "Draw filled walkingareas"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1078
+#: src/netedit/GNEApplicationWindowHelper.cpp:1079
 #: src/netedit/GNEViewNetHelper.cpp:3069
 msgid "Draw vehicles spread/depart position"
 msgstr "绘制车辆散布/出发位置"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1083
-#: src/netedit/GNEApplicationWindowHelper.cpp:1209
+#: src/netedit/GNEApplicationWindowHelper.cpp:1084
+#: src/netedit/GNEApplicationWindowHelper.cpp:1210
 #: src/netedit/GNEViewNetHelper.cpp:3076 src/netedit/GNEViewNetHelper.cpp:3347
 msgid "Show shapes"
 msgstr "显示图形物件"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1088
+#: src/netedit/GNEApplicationWindowHelper.cpp:1089
 #: src/netedit/GNEViewNetHelper.cpp:3083
 msgid "Show all trips"
 msgstr "显示所有旅次"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1093
+#: src/netedit/GNEApplicationWindowHelper.cpp:1094
 #: src/netedit/GNEViewNetHelper.cpp:3090
 msgid "Show all person plans"
 msgstr "显示有旅行者计划"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1098
+#: src/netedit/GNEApplicationWindowHelper.cpp:1099
 #: src/netedit/GNEViewNetHelper.cpp:3097
 msgid "Lock selected person"
 msgstr "锁定选取的人"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1103
+#: src/netedit/GNEApplicationWindowHelper.cpp:1104
 msgid "Show all container plans"
 msgstr "显示所有集装箱(container)运送计划"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1108
+#: src/netedit/GNEApplicationWindowHelper.cpp:1109
 #: src/netedit/GNEViewNetHelper.cpp:3111
 msgid "Lock selected container"
 msgstr "锁定选定的集装箱"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1113
+#: src/netedit/GNEApplicationWindowHelper.cpp:1114
 #: src/netedit/GNEViewNetHelper.cpp:3118
 msgid "Show non-inspected demand elements"
 msgstr "显示非检查的需求要素"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1118
+#: src/netedit/GNEApplicationWindowHelper.cpp:1119
 #: src/netedit/GNEViewNetHelper.cpp:3125
 msgid "Show number of overlapped routes"
 msgstr "显示重叠路段的数量"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1204
+#: src/netedit/GNEApplicationWindowHelper.cpp:1205
 #: src/netedit/GNEViewNetHelper.cpp:3341
 msgid "Show additionals"
 msgstr "显示附加物"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1219
+#: src/netedit/GNEApplicationWindowHelper.cpp:1220
 msgid "Draw TAZRel from center"
 msgstr "从中心点绘制交通分区关系线"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1224
+#: src/netedit/GNEApplicationWindowHelper.cpp:1225
 msgid "Draw TAZ fill"
 msgstr "绘制填充的交通分区"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1229
+#: src/netedit/GNEApplicationWindowHelper.cpp:1230
 msgid "Only draw TAZRel from"
 msgstr "仅从...分区绘制交通分区关系线"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1234
+#: src/netedit/GNEApplicationWindowHelper.cpp:1235
 msgid "Only draw TAZRel to"
 msgstr "仅绘制交通分区关系线到...分区"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1306
+#: src/netedit/GNEApplicationWindowHelper.cpp:1307
 msgid "Undo the last change."
 msgstr "复原上次的更改。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1309
+#: src/netedit/GNEApplicationWindowHelper.cpp:1310
 msgid "Redo the last change."
 msgstr "重做上次的更改。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1312
+#: src/netedit/GNEApplicationWindowHelper.cpp:1313
 msgid "Show undo/redo history"
 msgstr "显示复原/重做历史记录"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1312
+#: src/netedit/GNEApplicationWindowHelper.cpp:1313
 msgid "Open undo/redo history dialog."
 msgstr "开启复原/重做的历史对话框。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1316
+#: src/netedit/GNEApplicationWindowHelper.cpp:1317
 msgid "Allow undo-redo"
 msgstr "允许 撤销-重做"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1338
+#: src/netedit/GNEApplicationWindowHelper.cpp:1339
 msgid "Mark current inspected element as front element"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1347
+#: src/netedit/GNEApplicationWindowHelper.cpp:1348
 msgid "Load additionals in sumo-gui"
 msgstr "在sumo-gui內载入附加物"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1347
+#: src/netedit/GNEApplicationWindowHelper.cpp:1348
 msgid "Load additionals in sumo-gui."
 msgstr "在sumo-gui內载入附加物。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1351
+#: src/netedit/GNEApplicationWindowHelper.cpp:1352
 msgid "Load demand in sumo-gui"
 msgstr "在sumo-gui內载入需求"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1351
+#: src/netedit/GNEApplicationWindowHelper.cpp:1352
 msgid "Load demand in sumo-gui."
 msgstr "在sumo-gui內载入需求。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1355
+#: src/netedit/GNEApplicationWindowHelper.cpp:1356
 msgid "Open in sumo-gui"
 msgstr "在sumo-gui內开启"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1355
+#: src/netedit/GNEApplicationWindowHelper.cpp:1356
 msgid "Opens the sumo-gui application with the current network."
 msgstr "用現有路网开启sumo-gui 应用程式。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1382
+#: src/netedit/GNEApplicationWindowHelper.cpp:1383
 msgid "&Lanes"
 msgstr "&车道"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1387
+#: src/netedit/GNEApplicationWindowHelper.cpp:1388
 msgid "&Connections"
 msgstr "&连接线"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1392
+#: src/netedit/GNEApplicationWindowHelper.cpp:1393
 msgid "C&rossings"
 msgstr "人行道"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1397
+#: src/netedit/GNEApplicationWindowHelper.cpp:1398
 msgid "Walkin&gAreas"
 msgstr "步行区"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1402
+#: src/netedit/GNEApplicationWindowHelper.cpp:1403
 msgid "&Additionals"
 msgstr "&附加物"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1407
+#: src/netedit/GNEApplicationWindowHelper.cpp:1408
 msgid "&TAZs"
 msgstr "&交通分区"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1412
+#: src/netedit/GNEApplicationWindowHelper.cpp:1413
 msgid "&Wires"
 msgstr "&通讯线"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1417
+#: src/netedit/GNEApplicationWindowHelper.cpp:1418
 msgid "&Polygons"
 msgstr "&多边形物件"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1422
+#: src/netedit/GNEApplicationWindowHelper.cpp:1423
 msgid "P&OIs"
 msgstr "兴趣点"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1427
+#: src/netedit/GNEApplicationWindowHelper.cpp:1428
 msgid "WalkableAreas"
 msgstr "可步行区域"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1432
+#: src/netedit/GNEApplicationWindowHelper.cpp:1433
 msgid "Obstacles"
 msgstr "障碍物"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1437
+#: src/netedit/GNEApplicationWindowHelper.cpp:1438
 msgid "&Routes"
 msgstr "&路径"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1452
+#: src/netedit/GNEApplicationWindowHelper.cpp:1453
 msgid "Person&Trips"
 msgstr "人员&旅次"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1457
+#: src/netedit/GNEApplicationWindowHelper.cpp:1458
 msgid "&Walks"
 msgstr "&步行"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1462
+#: src/netedit/GNEApplicationWindowHelper.cpp:1463
 msgid "Ri&des"
 msgstr "&搭乘"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1467
-#: src/netedit/GNEApplicationWindowHelper.cpp:2052
+#: src/netedit/GNEApplicationWindowHelper.cpp:1468
+#: src/netedit/GNEApplicationWindowHelper.cpp:2053
 msgid "&Containers"
 msgstr "&集装箱"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1472
+#: src/netedit/GNEApplicationWindowHelper.cpp:1473
 msgid "Tra&nsports"
 msgstr "运输"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1477
+#: src/netedit/GNEApplicationWindowHelper.cpp:1478
 msgid "Trans&hips"
 msgstr "&转运"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1482
+#: src/netedit/GNEApplicationWindowHelper.cpp:1483
 msgid "Stop&s"
 msgstr "停靠点&"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1487
+#: src/netedit/GNEApplicationWindowHelper.cpp:1488
 msgid "&EdgeDatas"
 msgstr "&路段数据"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1492
+#: src/netedit/GNEApplicationWindowHelper.cpp:1493
 msgid "E&dgeRelDatas"
 msgstr "路段关系数据(EdgeRelDatas)"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1497
+#: src/netedit/GNEApplicationWindowHelper.cpp:1498
 msgid "Edge&TAZRel"
 msgstr "路段&交通分区关系"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1505
+#: src/netedit/GNEApplicationWindowHelper.cpp:1506
 msgid "Lock selected elements"
 msgstr "锁住选定的要件"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1505
+#: src/netedit/GNEApplicationWindowHelper.cpp:1506
 msgid "selected elements"
 msgstr "选定的要素"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1512
+#: src/netedit/GNEApplicationWindowHelper.cpp:1513
 msgid "Lock all elements"
 msgstr "锁定所有要素"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1512
+#: src/netedit/GNEApplicationWindowHelper.cpp:1513
 msgid "all elements"
 msgstr "所有要素"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1516
+#: src/netedit/GNEApplicationWindowHelper.cpp:1517
 msgid "Unlock all elements"
 msgstr "解除锁定所有的要素"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1876
+#: src/netedit/GNEApplicationWindowHelper.cpp:1877
 msgid "Compute Junctions"
 msgstr "计算路口"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1876
+#: src/netedit/GNEApplicationWindowHelper.cpp:1877
 msgid "Compute junction shape and logic."
 msgstr "计算路口的形狀和逻辑。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1879
+#: src/netedit/GNEApplicationWindowHelper.cpp:1880
 msgid "Compute Junctions with volatile options"
 msgstr "根据可变选项计算路口"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1879
+#: src/netedit/GNEApplicationWindowHelper.cpp:1880
 msgid "Compute junction shape and logic using volatile junctions."
 msgstr "根据可变路口计算路口形狀和逻辑。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1882
+#: src/netedit/GNEApplicationWindowHelper.cpp:1883
 msgid "Clean Junctions"
 msgstr "清除路口"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1882
+#: src/netedit/GNEApplicationWindowHelper.cpp:1883
 msgid "Remove solitary junctions."
 msgstr "移除孤立的路口。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1885
+#: src/netedit/GNEApplicationWindowHelper.cpp:1886
 msgid "Join Selected Junctions"
 msgstr "合并选定的路口"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1885
+#: src/netedit/GNEApplicationWindowHelper.cpp:1886
 msgid "Join selected junctions into a single junction."
 msgstr "将选定的路口合并为一个单一路口。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1888
+#: src/netedit/GNEApplicationWindowHelper.cpp:1889
 msgid "Clean invalid crossings"
 msgstr "清除无效的人行道"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1888
+#: src/netedit/GNEApplicationWindowHelper.cpp:1889
 msgid "Clear invalid crossings."
 msgstr "清除无效的人行道。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1894
+#: src/netedit/GNEApplicationWindowHelper.cpp:1895
 msgid "Recompute Network in Data Mode"
 msgstr "在数据模式下重新计算路网"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1900
+#: src/netedit/GNEApplicationWindowHelper.cpp:1901
 msgid "Compute demand"
 msgstr "计算需求"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1900
+#: src/netedit/GNEApplicationWindowHelper.cpp:1901
 msgid "Computes demand elements."
 msgstr "计算需求要素。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1903
+#: src/netedit/GNEApplicationWindowHelper.cpp:1904
 msgid "Clean routes"
 msgstr "清除路径"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1903
+#: src/netedit/GNEApplicationWindowHelper.cpp:1904
 msgid "Removes routes without vehicles."
 msgstr "移除沒有车辆的路径。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1906
+#: src/netedit/GNEApplicationWindowHelper.cpp:1907
 msgid "Join routes"
 msgstr "合并路径"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1906
+#: src/netedit/GNEApplicationWindowHelper.cpp:1907
 msgid "Joins routes with the same edges."
 msgstr "合并具有相同路段的路径。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1909
+#: src/netedit/GNEApplicationWindowHelper.cpp:1910
 msgid "Adjust person plans"
 msgstr "调整个人旅行计划"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1909
+#: src/netedit/GNEApplicationWindowHelper.cpp:1910
 msgid "Adjust person plans (start/end positions, arrival positions, etc.)"
 msgstr "调整个人旅行计划（起始/结束位置、抵达位置等）"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1912
+#: src/netedit/GNEApplicationWindowHelper.cpp:1913
 msgid "Clean invalid route elements"
 msgstr "清除无效的路径要素"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1912
+#: src/netedit/GNEApplicationWindowHelper.cpp:1913
 msgid "Clear elements with an invalid path (routes, Trips, Flows...)."
 msgstr "清除与无效路线相关的要素(路径、旅次、流量...)。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1918
+#: src/netedit/GNEApplicationWindowHelper.cpp:1919
 msgid "Sumo options"
 msgstr "sumo选项"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1918
+#: src/netedit/GNEApplicationWindowHelper.cpp:1919
 msgid "Configure sumo Options."
 msgstr "设定sumo的选项。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1924
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:97
+#: src/netedit/GNEApplicationWindowHelper.cpp:1925
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:98
 #: src/netedit/frames/common/GNEDeleteFrame.cpp:60
 msgid "Options"
 msgstr "选项"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1924
+#: src/netedit/GNEApplicationWindowHelper.cpp:1925
 msgid "Configure netedit Options."
 msgstr "设定netedit 的选项。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2043
+#: src/netedit/GNEApplicationWindowHelper.cpp:2044
 msgid "&WalkingAreas"
 msgstr "&步行区"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2043
+#: src/netedit/GNEApplicationWindowHelper.cpp:2044
 msgid "Open a dialog for locating a Walking Area."
 msgstr "开启对话框以进行步行区定位。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2055
+#: src/netedit/GNEApplicationWindowHelper.cpp:2056
 msgid "&Route"
 msgstr "&路径"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2055
+#: src/netedit/GNEApplicationWindowHelper.cpp:2056
 msgid "Open a dialog for locating a Route."
 msgstr "开启对话框以进行路径定位。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2058
+#: src/netedit/GNEApplicationWindowHelper.cpp:2059
 msgid "&Stops"
 msgstr "&停靠点"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2058
+#: src/netedit/GNEApplicationWindowHelper.cpp:2059
 msgid "Open a dialog for locating a Stop."
 msgstr "开启对话框以进行停靠点定位。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2164
+#: src/netedit/GNEApplicationWindowHelper.cpp:2165
 msgid "Toggle this Status Bar on/off."
 msgstr "切换状态控制桿(开启/关闭)。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2171
+#: src/netedit/GNEApplicationWindowHelper.cpp:2175
 msgid "Clear the Message Window."
 msgstr "清除信息窗內信息。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2187
+#: src/netedit/GNEApplicationWindowHelper.cpp:2191
 msgid "Online Documentation"
 msgstr "在线文档"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2190
+#: src/netedit/GNEApplicationWindowHelper.cpp:2194
 msgid "Changelog"
 msgstr "更新日志"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2192
+#: src/netedit/GNEApplicationWindowHelper.cpp:2196
 msgid "Hotkeys"
 msgstr "快捷键"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2194
+#: src/netedit/GNEApplicationWindowHelper.cpp:2198
 msgid "Tutorial"
 msgstr "教程"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2196
+#: src/netedit/GNEApplicationWindowHelper.cpp:2200
 msgid "Feedback"
 msgstr "反馈"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2196
+#: src/netedit/GNEApplicationWindowHelper.cpp:2200
 msgid "Open feedback channels."
 msgstr "打开反馈渠道。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2199
+#: src/netedit/GNEApplicationWindowHelper.cpp:2202
+msgid "News"
+msgstr ""
+
+#: src/netedit/GNEApplicationWindowHelper.cpp:2205
 msgid "About"
 msgstr "关于"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2199
+#: src/netedit/GNEApplicationWindowHelper.cpp:2205
 msgid "About netedit."
 msgstr "关于netedit。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2236
+#: src/netedit/GNEApplicationWindowHelper.cpp:2242
 msgid "&Network"
 msgstr "&路网"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2236
+#: src/netedit/GNEApplicationWindowHelper.cpp:2242
 msgid "Select network mode."
 msgstr "选择路网模式。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2239
+#: src/netedit/GNEApplicationWindowHelper.cpp:2245
 msgid "&Demand"
 msgstr "&需求"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2239
+#: src/netedit/GNEApplicationWindowHelper.cpp:2245
 msgid "Select demand mode."
 msgstr "选择需求模式。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2242
+#: src/netedit/GNEApplicationWindowHelper.cpp:2248
 msgid "&Data"
 msgstr "&数据"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2242
+#: src/netedit/GNEApplicationWindowHelper.cpp:2248
 msgid "Select data mode."
 msgstr "选择数据模式。"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2289
+#: src/netedit/GNEApplicationWindowHelper.cpp:2295
 msgid "There are invalid options in sumo configuration '%'."
 msgstr ""
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2292
+#: src/netedit/GNEApplicationWindowHelper.cpp:2298
 msgid ""
 "Could not load sumo configuration '%':\n"
 " %"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2304
+#: src/netedit/GNEApplicationWindowHelper.cpp:2310
 msgid "No network defined in sumo configuration '%'."
 msgstr ""
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2344
+#: src/netedit/GNEApplicationWindowHelper.cpp:2350
 msgid "There are invalid options in netconvert configuration '%'."
 msgstr ""
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2347
+#: src/netedit/GNEApplicationWindowHelper.cpp:2353
 msgid ""
 "Could not load netconvert configuration '%':\n"
 " %"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2398
+#: src/netedit/GNEApplicationWindowHelper.cpp:2404
 msgid "There are invalid options in netedit configuration '%'."
 msgstr ""
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2401
+#: src/netedit/GNEApplicationWindowHelper.cpp:2407
 msgid ""
 "Could not load netedit configuration '%':\n"
 " %"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2519
+#: src/netedit/GNEApplicationWindowHelper.cpp:2525
 msgid "Element '% cannot be updateAC in bucket '%'"
 msgstr ""
 
@@ -4395,7 +4420,7 @@ msgid "GEO"
 msgstr "GEO"
 
 #: src/netedit/GNEAttributeProperties.cpp:303
-#: src/netedit/elements/demand/GNEVehicle.cpp:129
+#: src/netedit/elements/demand/GNEVehicle.cpp:131
 msgid "Flow"
 msgstr "流 (Flow)"
 
@@ -5187,7 +5212,7 @@ msgstr "交通分区要素"
 #: src/netedit/GNETagPropertiesDatabase.cpp:461
 #: src/netedit/GNETagPropertiesDatabase.cpp:463
 #: src/netedit/dialogs/fix/GNEFixDemandElementsDialog.cpp:187
-#: src/netedit/elements/demand/GNEVehicle.cpp:266
+#: src/netedit/elements/demand/GNEVehicle.cpp:268
 #: src/netedit/frames/GNETagSelector.cpp:104
 #: src/netedit/frames/common/GNESelectorFrame.cpp:116
 #: src/netedit/frames/demand/GNEVehicleFrame.cpp:130
@@ -5196,7 +5221,7 @@ msgid "Vehicles"
 msgstr "车辆"
 
 #: src/netedit/GNETagPropertiesDatabase.cpp:468
-#: src/netedit/elements/demand/GNEVehicle.cpp:281
+#: src/netedit/elements/demand/GNEVehicle.cpp:283
 msgid "Flows"
 msgstr "流 (Flows)"
 
@@ -9872,7 +9897,7 @@ msgstr "'%' 鍵已存在"
 
 #: src/netedit/dialogs/GNEParametersDialog.cpp:472
 #: src/netedit/dialogs/GNEParametersDialog.cpp:482
-#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:477
+#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:489
 #: src/netedit/frames/GNEAttributesEditorType.cpp:106
 msgid "Edit parameters"
 msgstr "编辑 参数"
@@ -10228,23 +10253,23 @@ msgstr "VariableSpeedSign步骤 % “%”无法保存"
 msgid "Steps has to be sorted."
 msgstr "必须对步骤进行排序。"
 
-#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:492
+#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:504
 msgid "Invalid row type"
 msgstr "无效的行类型"
 
-#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:698
+#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:710
 msgid "Open Image"
 msgstr "开启图片"
 
-#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:725
+#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:737
 msgid "Open OSG File"
 msgstr "开启OSG档案"
 
-#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:1805
+#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:1817
 msgid "Error editing %"
 msgstr "编辑%出错"
 
-#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:1806
+#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:1818
 msgid "The % cannot be updated because attribute % is invalid."
 msgstr "%无法更新，由于属性%不合法。"
 
@@ -10904,60 +10929,60 @@ msgstr "编辑netedit选项"
 msgid "Run netgenerate with advanced options"
 msgstr "使用高级选项运行netgenerate"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:80
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:81
 msgid "Save options"
 msgstr "存储选项"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:82
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:83
 msgid "Save configuration file"
 msgstr "保存配置文件"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:83
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:84
 msgid "Load options"
 msgstr "载入选项"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:85
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:86
 msgid "Load configuration file"
 msgstr "加载配置文件"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:86
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:87
 msgid "Default options"
 msgstr "默认选项"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:88
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:89
 msgid "Reset all options to default"
 msgstr "重置所有选项为默认"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:96
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:97
 msgid "Topics"
 msgstr "主题"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:152
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:153
 msgid "Search"
 msgstr "搜索"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:154
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:155
 msgid "Include description in search"
 msgstr "在搜索中包含描述"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:242
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:260
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:243
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:261
 #: src/netedit/dialogs/tools/GNEPythonToolDialog.cpp:144
 #: src/netedit/dialogs/tools/GNEPythonToolDialog.cpp:160
 msgid "options file"
 msgstr "选项文件"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:359
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:360
 msgid "Could not load configuration '"
 msgstr "无法加载配置文件 '"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:363
-#: src/netedit/tools/GNEPythonTool.cpp:188
-#: src/netedit/tools/GNEPythonTool.cpp:192
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:364
+#: src/netedit/tools/GNEPythonTool.cpp:189
+#: src/netedit/tools/GNEPythonTool.cpp:193
 msgid "Could not load tool configuration '"
 msgstr "无法加载工具配置 '"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:367
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:368
 msgid "Loaded configuration."
 msgstr "已加载配置文件。"
 
@@ -11385,12 +11410,12 @@ msgstr "添加 jps (JuPedSim) 障碍物 '"
 msgid "Could not build % with ID '%' in netedit; % with ID '%' doesn't exist."
 msgstr "无法再netedit里构建%，其ID为“%”；物件%（ID为%）不存在。"
 
-#: src/netedit/elements/additional/GNECalibrator.cpp:234
-#: src/netedit/elements/additional/GNECalibrator.cpp:495
+#: src/netedit/elements/additional/GNECalibrator.cpp:236
+#: src/netedit/elements/additional/GNECalibrator.cpp:497
 msgid "Both myEdge and myLane aren't defined"
 msgstr "myEdge和myLane都没有被定义"
 
-#: src/netedit/elements/additional/GNECalibratorFlow.cpp:129
+#: src/netedit/elements/additional/GNECalibratorFlow.cpp:131
 msgid ""
 "calibratorFlow of calibrator '%' cannot be written. Either type or "
 "vehsPerHour or speed must be enabled"
@@ -11398,133 +11423,133 @@ msgstr ""
 "校准器 \"%\" 的校准器流量 (calibratorFlow) 无法写入。 必须启用类型（type）、"
 "小时车辆数（vehsPerHour）或速度（speed）"
 
-#: src/netedit/elements/additional/GNEMultiEntryExitDetector.cpp:141
+#: src/netedit/elements/additional/GNEMultiEntryExitDetector.cpp:143
 msgid "' needs at least one entry and one exit"
 msgstr "'至少需要一个入口和一个出口"
 
-#: src/netedit/elements/additional/GNEMultiEntryExitDetector.cpp:361
+#: src/netedit/elements/additional/GNEMultiEntryExitDetector.cpp:363
 msgid "An entry-exit detector needs at least one entry detector"
 msgstr "一个出入境检测器至少需要一个入境检测器"
 
-#: src/netedit/elements/additional/GNEMultiEntryExitDetector.cpp:364
+#: src/netedit/elements/additional/GNEMultiEntryExitDetector.cpp:366
 msgid "An entry-exit detector needs at least one exit detector"
 msgstr "一个入口-出口探测器至少需要一个出口探测器"
 
-#: src/netedit/elements/additional/GNEPOI.cpp:344
+#: src/netedit/elements/additional/GNEPOI.cpp:346
 msgid "Release from lane"
 msgstr "从车道放行"
 
-#: src/netedit/elements/additional/GNEPOI.cpp:347
+#: src/netedit/elements/additional/GNEPOI.cpp:349
 msgid "Attach to nearest lane"
 msgstr "连接到最近的车道"
 
-#: src/netedit/elements/additional/GNEPOI.cpp:351
+#: src/netedit/elements/additional/GNEPOI.cpp:353
 msgid "Transform to POI"
 msgstr ""
 
-#: src/netedit/elements/additional/GNEPOI.cpp:353
+#: src/netedit/elements/additional/GNEPOI.cpp:355
 msgid "Transform to POI Geo"
 msgstr ""
 
-#: src/netedit/elements/additional/GNEPOI.cpp:421
-#: src/netedit/elements/additional/GNEPOI.cpp:427
-#: src/netedit/elements/additional/GNEPoly.cpp:573
+#: src/netedit/elements/additional/GNEPOI.cpp:423
+#: src/netedit/elements/additional/GNEPOI.cpp:429
+#: src/netedit/elements/additional/GNEPoly.cpp:575
 #: src/netedit/frames/network/GNEShapeFrame.cpp:91
 msgid "No geo-conversion defined"
 msgstr "没有定义地理转换"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:277
+#: src/netedit/elements/additional/GNEPoly.cpp:279
 msgid "Simplify Shape"
 msgstr "简化形状"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:277
+#: src/netedit/elements/additional/GNEPoly.cpp:279
 #: src/netedit/elements/network/GNENetworkElement.cpp:335
 #: src/netedit/elements/network/GNENetworkElement.cpp:346
 msgid "Replace current shape with a rectangle"
 msgstr "用矩形取代当前形状"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:285
+#: src/netedit/elements/additional/GNEPoly.cpp:287
 #: src/netedit/elements/network/GNENetworkElement.cpp:341
 msgid "Open shape"
 msgstr "开放式形状"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:285
+#: src/netedit/elements/additional/GNEPoly.cpp:287
 msgid "Open polygon's shape"
 msgstr "打开多边形的外形"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:287
+#: src/netedit/elements/additional/GNEPoly.cpp:289
 #: src/netedit/elements/network/GNENetworkElement.cpp:343
 msgid "Close shape"
 msgstr "关闭的形状"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:287
+#: src/netedit/elements/additional/GNEPoly.cpp:289
 msgid "Close polygon's shape"
 msgstr "关闭多边形的形状"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:290
+#: src/netedit/elements/additional/GNEPoly.cpp:292
 msgid "Select elements within polygon"
 msgstr "选择多边形内的元素"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:290
+#: src/netedit/elements/additional/GNEPoly.cpp:292
 msgid "Select elements within polygon boundary"
 msgstr "选择多边形边界内的元素"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:292
+#: src/netedit/elements/additional/GNEPoly.cpp:294
 msgid "Triangulate polygon"
 msgstr "多边形三角化"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:292
+#: src/netedit/elements/additional/GNEPoly.cpp:294
 msgid "Convert the current polygon in triangles"
 msgstr "将当前多边形转换为三角形"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:303
+#: src/netedit/elements/additional/GNEPoly.cpp:305
 msgid "Remove geometry point"
 msgstr "删除几何点"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:303
+#: src/netedit/elements/additional/GNEPoly.cpp:305
 #: src/netedit/elements/network/GNENetworkElement.cpp:355
 msgid "Remove geometry point under mouse"
 msgstr "删除鼠标下的几何点"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:304
+#: src/netedit/elements/additional/GNEPoly.cpp:306
 #: src/netedit/elements/network/GNENetworkElement.cpp:356
 msgid "Set first geometry point"
 msgstr "设置第一个几何点"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:412
+#: src/netedit/elements/additional/GNEPoly.cpp:414
 msgid "Number of remaining points insufficient"
 msgstr "剩余点数不足"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:439
+#: src/netedit/elements/additional/GNEPoly.cpp:441
 msgid "Polygon already opened"
 msgstr "多边形已经打开"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:460
+#: src/netedit/elements/additional/GNEPoly.cpp:462
 msgid "Polygon already closed"
 msgstr "多边形已经关闭"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:471
+#: src/netedit/elements/additional/GNEPoly.cpp:473
 msgid "Selected point must be different of the first point"
 msgstr "选定的点必须与第一个点不同"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:532
+#: src/netedit/elements/additional/GNEPoly.cpp:534
 msgid "Polygon already simplified"
 msgstr "多边形已经简化了"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:565
+#: src/netedit/elements/additional/GNEPoly.cpp:567
 msgid "Using GEO Shape"
 msgstr "使用地理形状"
 
-#: src/netedit/elements/additional/GNERerouter.cpp:121
+#: src/netedit/elements/additional/GNERerouter.cpp:123
 msgid "' needs at least one edge"
 msgstr "' 需要至少一个路段"
 
-#: src/netedit/elements/additional/GNETAZ.cpp:261
+#: src/netedit/elements/additional/GNETAZ.cpp:263
 #: src/netedit/elements/network/GNELane.cpp:566
 msgid "Set custom Geometry Point"
 msgstr "设置自定义几何点"
 
-#: src/netedit/elements/additional/GNEVariableSpeedSign.cpp:105
+#: src/netedit/elements/additional/GNEVariableSpeedSign.cpp:107
 msgid "' needs at least one lane"
 msgstr "' 需要至少一个车道"
 
@@ -11711,16 +11736,16 @@ msgstr "无效的来源路线“%”，应用在%、% “%”"
 msgid "Invalid to route '%' used in % of % '%'"
 msgstr "无效的目的地路线“%”，应用在%、% “%”"
 
-#: src/netedit/elements/demand/GNERoute.cpp:288
+#: src/netedit/elements/demand/GNERoute.cpp:290
 msgid "Cannot repeat in routes with only one edge"
 msgstr "无法仅用一个路段重复路线"
 
-#: src/netedit/elements/demand/GNERoute.cpp:292
+#: src/netedit/elements/demand/GNERoute.cpp:294
 msgid "Cannot repeat route; front and last edge aren't connected"
 msgstr "无法重复路线；前方和最后路段未连接"
 
-#: src/netedit/elements/demand/GNERoute.cpp:734
-#: src/netedit/elements/demand/GNEVehicle.cpp:1894
+#: src/netedit/elements/demand/GNERoute.cpp:736
+#: src/netedit/elements/demand/GNEVehicle.cpp:1896
 msgid "copy % '%'"
 msgstr "复制 % '%'"
 
@@ -11863,123 +11888,123 @@ msgstr "无效的 \"停止 \"母体"
 msgid "Invalid parent"
 msgstr "无效的母体"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:78
-#: src/netedit/elements/demand/GNEVehicle.cpp:92
-#: src/netedit/elements/demand/GNEVehicle.cpp:106
+#: src/netedit/elements/demand/GNEVehicle.cpp:80
+#: src/netedit/elements/demand/GNEVehicle.cpp:94
+#: src/netedit/elements/demand/GNEVehicle.cpp:108
 msgid "transform to"
 msgstr "转换为"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:81
+#: src/netedit/elements/demand/GNEVehicle.cpp:83
 msgid "Trip (over junctions)"
 msgstr "出行（在交叉口之间）"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:85
+#: src/netedit/elements/demand/GNEVehicle.cpp:87
 msgid "Flow (over junctions)"
 msgstr "流（在交叉口之间）"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:95
+#: src/netedit/elements/demand/GNEVehicle.cpp:97
 msgid "Trip (over TAZs)"
 msgstr "出行（在交通小区TAZs之间）"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:99
+#: src/netedit/elements/demand/GNEVehicle.cpp:101
 msgid "Flow (over TAZs)"
 msgstr "流（在交通小区TAZs之间）"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:113
+#: src/netedit/elements/demand/GNEVehicle.cpp:115
 msgid "Vehicle (embedded route)"
 msgstr "交通实体（嵌入路径的）"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:117
+#: src/netedit/elements/demand/GNEVehicle.cpp:119
 msgid "RouteFlow"
 msgstr "路径流"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:121
+#: src/netedit/elements/demand/GNEVehicle.cpp:123
 msgid "RouteFlow (embedded route)"
 msgstr "路径流（嵌入路径的）"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:125
+#: src/netedit/elements/demand/GNEVehicle.cpp:127
 msgid "Trip"
 msgstr "旅次(trip)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:200
-#: src/netedit/elements/demand/GNEVehicle.cpp:221
-#: src/netedit/elements/demand/GNEVehicle.cpp:242
+#: src/netedit/elements/demand/GNEVehicle.cpp:202
+#: src/netedit/elements/demand/GNEVehicle.cpp:223
+#: src/netedit/elements/demand/GNEVehicle.cpp:244
 msgid "transform selected to"
 msgstr "将选择转换为"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:203
+#: src/netedit/elements/demand/GNEVehicle.cpp:205
 msgid "Trips (over junctions) (only %)"
 msgstr "旅次（在交叉口之间） (仅 %)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:206
+#: src/netedit/elements/demand/GNEVehicle.cpp:208
 msgid "Flows (over junctions) (only %)"
 msgstr "流（在交叉口之间） (仅 %)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:212
+#: src/netedit/elements/demand/GNEVehicle.cpp:214
 msgid "Trips (over junctions)"
 msgstr "旅次（在交叉口之间）"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:215
+#: src/netedit/elements/demand/GNEVehicle.cpp:217
 msgid "Flows (over junctions)"
 msgstr "旅次流（在交叉口之间）"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:224
+#: src/netedit/elements/demand/GNEVehicle.cpp:226
 msgid "Trips (over TAZs) (only %)"
 msgstr "旅次（在交通小区TAZs之间） (仅 %)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:227
+#: src/netedit/elements/demand/GNEVehicle.cpp:229
 msgid "Flows (over TAZs) (only %)"
 msgstr "旅次流（在交通小区TAZs之间） (仅 %)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:233
+#: src/netedit/elements/demand/GNEVehicle.cpp:235
 msgid "Trips (over TAZs)"
 msgstr "旅次（在交通小区 TAZs之间）"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:236
+#: src/netedit/elements/demand/GNEVehicle.cpp:238
 msgid "Flows (over TAZs)"
 msgstr "旅次流（在交通小区 TAZs之间）"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:245
+#: src/netedit/elements/demand/GNEVehicle.cpp:247
 msgid "Vehicles (only %)"
 msgstr "交通实体 (仅 %)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:248
+#: src/netedit/elements/demand/GNEVehicle.cpp:250
 msgid "Vehicles (embedded route) (only %)"
 msgstr "交通实体（嵌入路径的） (仅 %)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:251
+#: src/netedit/elements/demand/GNEVehicle.cpp:253
 msgid "RouteFlows (only %)"
 msgstr "路径流 (仅 %)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:254
+#: src/netedit/elements/demand/GNEVehicle.cpp:256
 msgid "RouteFlows (embedded route) (only %)"
 msgstr "路径流（嵌入路径的） (仅 %)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:257
+#: src/netedit/elements/demand/GNEVehicle.cpp:259
 msgid "Trips (only %)"
 msgstr "旅次（仅 %）"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:260
+#: src/netedit/elements/demand/GNEVehicle.cpp:262
 msgid "Flows (only %)"
 msgstr "旅次流 （仅 %）"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:269
+#: src/netedit/elements/demand/GNEVehicle.cpp:271
 msgid "Vehicles (embedded route)"
 msgstr "交通实体（嵌入路径的）"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:272
+#: src/netedit/elements/demand/GNEVehicle.cpp:274
 msgid "RouteFlows"
 msgstr "路径流"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:275
+#: src/netedit/elements/demand/GNEVehicle.cpp:277
 msgid "RouteFlows (embedded route)"
 msgstr "路径流（嵌入路径的）"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:278
+#: src/netedit/elements/demand/GNEVehicle.cpp:280
 msgid "Trips"
 msgstr "旅次"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:856
+#: src/netedit/elements/demand/GNEVehicle.cpp:858
 msgid "Invalid vehicle tag"
 msgstr "无效车辆标签"
 
@@ -15423,15 +15448,15 @@ msgstr ""
 msgid "Loading of shape file '%' successfully"
 msgstr ""
 
-#: src/netedit/tools/GNEPythonTool.cpp:44
+#: src/netedit/tools/GNEPythonTool.cpp:45
 msgid "Execute python tool '"
 msgstr "执行python工具 '"
 
-#: src/netedit/tools/GNEPythonTool.cpp:196
+#: src/netedit/tools/GNEPythonTool.cpp:197
 msgid "Loaded % configuration."
 msgstr "已载入 % 设定(configuration)。"
 
-#: src/netedit/tools/GNEPythonTool.cpp:212
+#: src/netedit/tools/GNEPythonTool.cpp:213
 msgid "Saved % configuration."
 msgstr "已存储 % 设定(configuration)。"
 
@@ -15661,7 +15686,7 @@ msgstr "取代兴趣点（POI）'%'"
 msgid "Replacing polygon '%'"
 msgstr "取代多边形'%'"
 
-#: src/utils/gui/images/GUIIconSubSys.cpp:1205
+#: src/utils/gui/images/GUIIconSubSys.cpp:1215
 msgid "Instance was previously created"
 msgstr "实例是以前创建的"
 
@@ -17145,151 +17170,178 @@ msgstr "制作快照(snapshot)"
 msgid "Makes a snapshot of the view."
 msgstr "制作视图的快照(snapshot)。"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:354
+#: src/utils/gui/windows/GUIMainWindow.cpp:381
 msgid "No projection defined"
 msgstr ""
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:355
+#: src/utils/gui/windows/GUIMainWindow.cpp:382
 #: src/utils/gui/windows/GUISUMOAbstractView.cpp:285
 msgid "(No projection defined)"
 msgstr "(未定義投影方式)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:369
+#: src/utils/gui/windows/GUIMainWindow.cpp:396
 msgid "Centered view on %. Geo coordinates: lat %, lon %"
 msgstr ""
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:374
+#: src/utils/gui/windows/GUIMainWindow.cpp:401
 msgid "Invalid geo coordinate. Use 'lat, lon' or 'lat:... lon:...'"
 msgstr ""
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:392
+#: src/utils/gui/windows/GUIMainWindow.cpp:419
 msgid "Centered view on x: %, y: %"
 msgstr ""
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:396
+#: src/utils/gui/windows/GUIMainWindow.cpp:423
 msgid "Invalid cartesian coordinate. Use 'x, y' or 'x:... y:...'"
 msgstr ""
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:489
+#: src/utils/gui/windows/GUIMainWindow.cpp:516
 msgid "option window-size requires INT,INT"
 msgstr "选项窗口大小需要INT,INT"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:506
+#: src/utils/gui/windows/GUIMainWindow.cpp:533
 msgid "option window-pos requires INT,INT"
 msgstr "选项窗口位置（window-pos）需要INT,INT"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:535
+#: src/utils/gui/windows/GUIMainWindow.cpp:578
 msgid "Langua&ge"
 msgstr "语言"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:537
+#: src/utils/gui/windows/GUIMainWindow.cpp:580
 msgid "Change language to english. (en)"
 msgstr "将语言改为英文。(en)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:539
+#: src/utils/gui/windows/GUIMainWindow.cpp:582
 msgid "Change language to german. (de)"
 msgstr "将语言改为德文。(de)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:541
+#: src/utils/gui/windows/GUIMainWindow.cpp:584
 msgid "Change language to spanish. (es)"
 msgstr "将语言改为西班牙文。(es)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:543
+#: src/utils/gui/windows/GUIMainWindow.cpp:586
 msgid "Change language to portuguese. (pt)"
 msgstr "将语言给为葡萄牙语。(pt)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:545
+#: src/utils/gui/windows/GUIMainWindow.cpp:588
 msgid "Change language to french. (fr)"
 msgstr "将语言改为法语。(fr)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:547
+#: src/utils/gui/windows/GUIMainWindow.cpp:590
 msgid "Change language to italian. (it)"
 msgstr "改变为意大利语。 (it)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:549
+#: src/utils/gui/windows/GUIMainWindow.cpp:592
 msgid "简体中文 (zh)"
 msgstr "简体中文"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:551
+#: src/utils/gui/windows/GUIMainWindow.cpp:594
 msgid "繁體中文 (zh-Hant)"
 msgstr "繁体中文 (zh-Hant)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:553
+#: src/utils/gui/windows/GUIMainWindow.cpp:596
 msgid "Change language to turkish. (tr)"
 msgstr "将语言改为土耳其语。(tr)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:555
+#: src/utils/gui/windows/GUIMainWindow.cpp:598
 msgid "Change language to japanese. (ja)"
 msgstr "将语言改为日语。（ja）"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:557
+#: src/utils/gui/windows/GUIMainWindow.cpp:600
 msgid "Change language to korean. (ko)"
 msgstr ""
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:571
+#: src/utils/gui/windows/GUIMainWindow.cpp:614
 msgid "german"
 msgstr "德文"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:575
+#: src/utils/gui/windows/GUIMainWindow.cpp:618
 msgid "spanish"
 msgstr "西班牙文"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:579
+#: src/utils/gui/windows/GUIMainWindow.cpp:622
 msgid "portuguese"
 msgstr "葡萄牙语"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:583
+#: src/utils/gui/windows/GUIMainWindow.cpp:626
 msgid "french"
 msgstr "法文"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:587
+#: src/utils/gui/windows/GUIMainWindow.cpp:630
 msgid "italian"
 msgstr "意大利语"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:591
+#: src/utils/gui/windows/GUIMainWindow.cpp:634
 msgid "simplified chinese"
 msgstr "中文（简体）"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:595
+#: src/utils/gui/windows/GUIMainWindow.cpp:638
 msgid "traditional chinese"
 msgstr "中文（繁體）"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:599
+#: src/utils/gui/windows/GUIMainWindow.cpp:642
 msgid "turkish"
 msgstr "土耳其文"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:603
+#: src/utils/gui/windows/GUIMainWindow.cpp:646
 msgid "japanese"
 msgstr "日语"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:607
+#: src/utils/gui/windows/GUIMainWindow.cpp:650
 msgid "korean"
 msgstr ""
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:611
+#: src/utils/gui/windows/GUIMainWindow.cpp:654
 msgid "english"
 msgstr "英文"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:619
+#: src/utils/gui/windows/GUIMainWindow.cpp:662
 msgid "Language changed to "
 msgstr "语言改为 "
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:621
+#: src/utils/gui/windows/GUIMainWindow.cpp:664
 msgid "Restart needed"
 msgstr "需要重新启动"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:622
+#: src/utils/gui/windows/GUIMainWindow.cpp:665
 msgid "Changing display language needs restart to take effect."
 msgstr "改变显示语言需要重新启动才能生效。"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:625
+#: src/utils/gui/windows/GUIMainWindow.cpp:668
 msgid ""
 "For the Debug build you might also need to set the LANG environment variable."
 msgstr "对于調試(Debug)构建，您可能还需要设置LANG环境变量。"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:628
+#: src/utils/gui/windows/GUIMainWindow.cpp:671
 msgid "Under development. You can help to improve the translation at:"
 msgstr "正在开发中。可以在以下网站帮助改进翻译:"
+
+#: src/utils/gui/windows/GUINewsFeed.cpp:187
+#: src/utils/gui/windows/GUINewsFeed.cpp:271
+#: src/utils/gui/windows/GUINewsFeed.cpp:289
+#: src/utils/gui/windows/GUINewsFeed.cpp:348
+msgid "SUMO news"
+msgstr ""
+
+#: src/utils/gui/windows/GUINewsFeed.cpp:187
+msgid "The news feed is not available."
+msgstr ""
+
+#: src/utils/gui/windows/GUINewsFeed.cpp:271
+msgid "The news feed is currently not available."
+msgstr ""
+
+#: src/utils/gui/windows/GUINewsFeed.cpp:289
+msgid "There is currently no news."
+msgstr ""
+
+#: src/utils/gui/windows/GUINewsFeed.cpp:297
+msgid "Show the latest SUMO news"
+msgstr ""
+
+#: src/utils/gui/windows/GUINewsFeed.cpp:392
+msgid "Check for news automatically"
+msgstr ""
 
 #: src/utils/gui/windows/GUISUMOAbstractView.cpp:976
 msgid "Full Screen Mode. Press Ctrl+F to exit."

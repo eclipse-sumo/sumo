@@ -3,3 +3,6 @@ remove
 
 # trains join and split so a clean removal is not possible
 remove_joinSplit
+
+# import vehicle categories and coupled carriage capacities
+vehicle_categories

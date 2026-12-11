@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6">
+  <node id="1" lat="52.5000" lon="13.4000"/>
+  <node id="2" lat="52.5000" lon="13.4010"/>
+  <node id="3" lat="52.5010" lon="13.4000"/>
+  <node id="4" lat="52.5010" lon="13.4010"/>
+  <node id="5" lat="52.5020" lon="13.4000"/>
+  <node id="6" lat="52.5020" lon="13.4010"/>
+  <node id="7" lat="52.5030" lon="13.4000"/>
+  <node id="8" lat="52.5030" lon="13.4010"/>
+  <node id="9" lat="52.5040" lon="13.4000"/>
+  <node id="10" lat="52.5040" lon="13.4010"/>
+  <!-- oneway=-1 appears AFTER unsuffixed :lanes tags -->
+  <way id="1">
+    <nd ref="1"/>
+    <nd ref="2"/>
+    <tag k="bus:lanes" v="yes|designated"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="lanes" v="2"/>
+    <tag k="width:lanes" v="3.5|4.0"/>
+    <tag k="oneway" v="-1"/>
+  </way>
+  <!-- oneway=-1 + oneway:bus=no contraflow in forward direction -->
+  <way id="2">
+    <nd ref="3"/>
+    <nd ref="4"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="lanes" v="2"/>
+    <tag k="lanes:forward" v="1"/>
+    <tag k="oneway" v="-1"/>
+    <tag k="oneway:bus" v="no"/>
+  </way>
+  <!-- oneway=-1 + oneway:bicycle=no contraflow bike lane in forward direction -->
+  <way id="3">
+    <nd ref="5"/>
+    <nd ref="6"/>
+    <tag k="highway" v="residential"/>
+    <tag k="oneway" v="-1"/>
+    <tag k="oneway:bicycle" v="no"/>
+  </way>
+  <!-- generalized contraflow: oneway:bus=no + oneway:taxi=no -->
+  <way id="4">
+    <nd ref="7"/>
+    <nd ref="8"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="oneway:bus" v="no"/>
+    <tag k="oneway:taxi" v="no"/>
+  </way>
+  <!-- generalized contraflow on reverse oneway: oneway=-1 + oneway:moped=no -->
+  <way id="5">
+    <nd ref="9"/>
+    <nd ref="10"/>
+    <tag k="highway" v="residential"/>
+    <tag k="oneway" v="-1"/>
+    <tag k="oneway:moped" v="no"/>
+  </way>
+</osm>
