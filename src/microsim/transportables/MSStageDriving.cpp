@@ -21,6 +21,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
+
 #include <utils/common/StringTokenizer.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/geom/GeomHelper.h>
@@ -31,6 +33,7 @@
 #include <microsim/MSEventControl.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSNet.h>
+#include <microsim/MSRoute.h>
 #include <microsim/MSStop.h>
 #include <microsim/MSInsertionControl.h>
 #include <microsim/MSVehicleControl.h>
@@ -46,6 +49,23 @@
 #include <microsim/transportables/MSStageDriving.h>
 #include <microsim/transportables/MSPModel.h>
 #include <microsim/transportables/MSPerson.h>
+
+
+namespace {
+
+const MSStoppingPlace::Access*
+findTaxiAccess(const MSStoppingPlace* stop) {
+    if (stop != nullptr) {
+        for (const auto& access : stop->getAllAccessPos()) {
+            if ((access.lane->getEdge().getPermissions() & SVC_TAXI) != 0) {
+                return &access;
+            }
+        }
+    }
+    return nullptr;
+}
+
+}
 
 
 // ===========================================================================
@@ -124,6 +144,47 @@ MSStageDriving::getEdge() const {
 const MSEdge*
 MSStageDriving::getFromEdge() const {
     return myWaitingEdge;
+}
+
+
+const MSEdge*
+MSStageDriving::getAccessEdge(const MSStoppingPlace& stop) const {
+    const bool taxi = MSDevice_Taxi::isReservation(myLines);
+    const MSEdge* stopEdge = &stop.getLane().getEdge();
+    if (myOrigin != nullptr && myOrigin != stopEdge && stop.getAccess(myOrigin) != nullptr
+            && (!taxi || (myOrigin->getPermissions() & SVC_TAXI) != 0)) {
+        return myOrigin;
+    }
+    if (taxi && (stopEdge->getPermissions() & SVC_TAXI) == 0) {
+        const MSStoppingPlace::Access* access = findTaxiAccess(&stop);
+        if (access != nullptr) {
+            return &access->lane->getEdge();
+        }
+    }
+    if (taxi || myOrigin != nullptr || myLines.size() != 1 || *myLines.begin() == LINE_ANY) {
+        return nullptr;
+    }
+    // A single concrete vehicle ID can identify an otherwise implicit pickup edge.
+    const SUMOVehicle* vehicle = MSNet::getInstance()->getVehicleControl().getVehicle(*myLines.begin());
+    if (vehicle == nullptr) {
+        return nullptr;
+    }
+    const auto begin = vehicle->getCurrentRouteEdge();
+    const auto end = vehicle->getRoute().getEdges().end();
+    if (std::find(begin, end, stopEdge) != end) {
+        return nullptr;
+    }
+    const MSEdge* selected = nullptr;
+    for (const auto& access : stop.getAllAccessPos()) {
+        const MSEdge* edge = &access.lane->getEdge();
+        if ((edge->getPermissions() & vehicle->getVClass()) != 0 && std::find(begin, end, edge) != end) {
+            if (selected != nullptr && selected != edge) {
+                return nullptr;
+            }
+            selected = edge;
+        }
+    }
+    return selected;
 }
 
 
@@ -272,7 +333,9 @@ MSStageDriving::proceed(MSNet* net, MSTransportable* transportable, SUMOTime now
         myVehicle->addTransportable(transportable);
         return true;
     }
-    if (myOriginStop != nullptr) {
+    const bool waitingAtAccess = myOriginStop != nullptr && previous->getStageType() == MSStageType::ACCESS
+                                   && previous->getDestination() != &myOriginStop->getLane().getEdge();
+    if (myOriginStop != nullptr && !waitingAtAccess) {
         // the arrival stop may have an access point
         myWaitingEdge = &myOriginStop->getLane().getEdge();
         myStopWaitPos = myOriginStop->getWaitPosition(transportable);
@@ -282,7 +345,7 @@ MSStageDriving::proceed(MSNet* net, MSTransportable* transportable, SUMOTime now
         myStopWaitPos = Position::INVALID;
         myWaitingPos = previous->getEdgePos(now);
     }
-    if (myOrigin != nullptr && myOrigin != myWaitingEdge
+    if (!waitingAtAccess && myOrigin != nullptr && myOrigin != myWaitingEdge
             && (myOriginStop == nullptr || myOriginStop->getAccessPos(myOrigin) < 0)) {
         // transfer at junction (rather than access)
         myWaitingEdge = myOrigin;
@@ -313,27 +376,17 @@ MSStageDriving::registerWaiting(MSTransportable* transportable, SUMOTime now) {
     if (MSDevice_Taxi::isReservation(getLines())) {
         const MSEdge* to = getDestination();
         double toPos = getArrivalPos();
-        if ((to->getPermissions() & SVC_TAXI) == 0 && getDestinationStop() != nullptr) {
-            // try to find usable access edge
-            for (const auto& access : getDestinationStop()->getAllAccessPos()) {
-                const MSEdge* accessEdge = &access.lane->getEdge();
-                if ((accessEdge->getPermissions() & SVC_TAXI) != 0) {
-                    to = accessEdge;
-                    toPos = access.endPos;
-                    break;
-                }
+        if ((to->getPermissions() & SVC_TAXI) == 0) {
+            if (const MSStoppingPlace::Access* access = findTaxiAccess(getDestinationStop())) {
+                to = &access->lane->getEdge();
+                toPos = access->endPos;
             }
         }
-        if ((myWaitingEdge->getPermissions() & SVC_TAXI) == 0 && myOriginStop != nullptr) {
-            // try to find usable access edge
-            for (const auto& access : myOriginStop->getAllAccessPos()) {
-                const MSEdge* accessEdge = &access.lane->getEdge();
-                if ((accessEdge->getPermissions() & SVC_TAXI) != 0) {
-                    myWaitingEdge = accessEdge;
-                    myStopWaitPos = Position::INVALID;
-                    myWaitingPos = access.endPos;
-                    break;
-                }
+        if ((myWaitingEdge->getPermissions() & SVC_TAXI) == 0) {
+            if (const MSStoppingPlace::Access* access = findTaxiAccess(myOriginStop)) {
+                myWaitingEdge = &access->lane->getEdge();
+                myStopWaitPos = Position::INVALID;
+                myWaitingPos = access->endPos;
             }
         }
         // Create reservation only if not already created by previous reservationTime
@@ -685,8 +738,12 @@ MSStageDriving::loadState(MSTransportable* transportable, std::istringstream& st
         state >> x;
         state >> y;
         myStopWaitPos = Position(x, y);
-        myOriginStop->addTransportable(transportable, waitingSpot);
         myWaitingEdge = &myOriginStop->getLane().getEdge();
+        if (myOrigin != nullptr && myOrigin != myWaitingEdge && myOriginStop->getAccess(myOrigin) != nullptr) {
+            myWaitingEdge = myOrigin;
+        } else {
+            myOriginStop->addTransportable(transportable, waitingSpot);
+        }
     } else {
         myWaitingEdge = previous->getEdge();
         myStopWaitPos = Position::INVALID;

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-04T07:33:39.106667+01:00 by Eclipse SUMO sumo v1_29_0+0007-a2d0287f519
+<!-- generated on 2026-12-06T11:02:43.380720+00:00 by Eclipse SUMO sumo v1_29_0+0066-d12a6eb93b49
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -22,8 +22,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <output>
         <write-license value="true"/>
         <tripinfo-output value="tripinfos.xml"/>
+        <tripinfo-output.write-unfinished value="true"/>
         <vehroute-output value="vehroutes.xml"/>
     </output>
+
+    <time>
+        <end value="360"/>
+    </time>
 
     <processing>
         <default.departspeed value="0"/>
@@ -54,5 +59,20 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <stop busStop="A" until="60.00"/>
         <stop busStop="B" until="100.00"/>
     </vehicle>
+
+    <person id="carPassenger" depart="0.00" departPos="240.00" arrival="198.00">
+        <ride from="gneE0" to="gneE0" trainStop="B" lines="train"/>
+        <ride from="left2end" to="end" arrivalPos="495.30" lines="car.0"/>
+    </person>
+
+    <vehicle id="car.0" depart="triggered" departPos="250.00" arrival="198.00">
+        <route edges="left2end end"/>
+    </vehicle>
+
+    <person id="p0" depart="0.00" arrival="295.00">
+        <ride from="beg" to="beg2left" trainStop="A" lines="p0_0"/>
+        <ride from="gneE0" to="gneE0" trainStop="B" lines="train" intended="train.1" depart="310.00"/>
+        <ride from="left2end" to="end" arrivalPos="495.30" lines="taxi"/>
+    </person>
 
 </routes>
