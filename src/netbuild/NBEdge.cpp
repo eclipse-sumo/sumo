@@ -468,7 +468,7 @@ NBEdge::init(int noLanes, bool tryIgnoreNodePositions, const std::string& origID
     if (myFrom == nullptr || myTo == nullptr) {
         throw ProcessError(TLF("At least one of edge's '%' nodes is not known.", myID));
     }
-    if (!SUMOXMLDefinitions::isValidNetID(myID)) {
+    if (!StringUtils::isValidNetID(myID)) {
         throw ProcessError(TLF("Invalid edge id '%'.", myID));
     }
     // revisit geometry
@@ -734,6 +734,10 @@ NBEdge::setNodeBorder(const NBNode* node, const Position& p, const Position& p2,
             myToBorder = border;
         }
     }
+
+
+
+
 #ifdef DEBUG_NODE_BORDER
     gDebugFlag1 = DEBUGCOND;
     if (DEBUGCOND) std::cout << "setNodeBorder edge=" << getID() << " node=" << node->getID()
@@ -3941,16 +3945,16 @@ NBEdge::clearControllingTLInformation() {
 
 
 PositionVector
-NBEdge::getCWBoundaryLine(const NBNode& n) const {
+NBEdge::getCWBoundaryLine(const NBNode& n, bool allLanes) const {
     PositionVector ret;
     int lane;
     if (myFrom == (&n)) {
         // outgoing
-        lane = getFirstAllowedLaneIndex(NBNode::FORWARD);
+        lane = allLanes ? getFirstLaneIndex(NBNode::FORWARD) : getFirstAllowedLaneIndex(NBNode::FORWARD);
         ret = myLanes[lane].shape;
     } else {
         // incoming
-        lane = getFirstAllowedLaneIndex(NBNode::BACKWARD);
+        lane = allLanes ? getFirstLaneIndex(NBNode::BACKWARD) : getFirstAllowedLaneIndex(NBNode::BACKWARD);
         ret = myLanes[lane].shape.reverse();
     }
     ret.move2side(getLaneWidth(lane) / 2.);
@@ -3959,16 +3963,16 @@ NBEdge::getCWBoundaryLine(const NBNode& n) const {
 
 
 PositionVector
-NBEdge::getCCWBoundaryLine(const NBNode& n) const {
+NBEdge::getCCWBoundaryLine(const NBNode& n, bool allLanes) const {
     PositionVector ret;
     int lane;
     if (myFrom == (&n)) {
         // outgoing
-        lane = getFirstAllowedLaneIndex(NBNode::BACKWARD);
+        lane = allLanes ? getFirstLaneIndex(NBNode::BACKWARD) : getFirstAllowedLaneIndex(NBNode::BACKWARD);
         ret = myLanes[lane].shape;
     } else {
         // incoming
-        lane = getFirstAllowedLaneIndex(NBNode::FORWARD);
+        lane = allLanes ? getFirstLaneIndex(NBNode::FORWARD) : getFirstAllowedLaneIndex(NBNode::FORWARD);
         ret = myLanes[lane].shape.reverse();
     }
     ret.move2side(-getLaneWidth(lane) / 2.);
@@ -4086,6 +4090,7 @@ NBEdge::expandableBy(NBEdge* possContinuation, std::string& reason) const {
                 // only permit merging a short unnamed road with a longer named road
                 || (myStreetName != "" && myLength <= possContinuation->getLength())
                 || (myStreetName == "" && myLength >= possContinuation->getLength()))) {
+        reason = "names";
         return false;
     }
 
@@ -4643,6 +4648,14 @@ NBEdge::getSpecialLane(SVCPermissions permissions) const {
     }
     return -1;
 }
+
+
+int
+NBEdge::getFirstLaneIndex(int direction) const {
+    assert(direction == NBNode::FORWARD || direction == NBNode::BACKWARD);
+    return direction == NBNode::FORWARD ? 0 : (int)myLanes.size() - 1;
+}
+
 
 int
 NBEdge::getFirstAllowedLaneIndex(int direction) const {

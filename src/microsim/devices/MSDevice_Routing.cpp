@@ -31,6 +31,7 @@
 #include <microsim/MSEventControl.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/MSVehicleControl.h>
+#include <mesosim/MEVehicle.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/common/WrappingCommand.h>
 #include <utils/common/StringUtils.h>
@@ -189,7 +190,7 @@ MSDevice_Routing::MSDevice_Routing(SUMOVehicle& holder, const std::string& id,
     myRerouteCommand(nullptr),
     myWaitingRerouteCommand(nullptr),
     myRerouteRailSignal(holder.getBoolParam("device.rerouting.railsignal", true)),
-    myLastLaneEntryTime(-1),
+    myLastEdgeEntryTime(-1),
     myRerouteAfterStop(false),
     myThresholdFactor(holder.getFloatParam("device.rerouting.threshold.factor", true, 1)),
     myThresholdTime(STEPS2TIME(holder.getTimeParam("device.rerouting.threshold.constant", true, 0))),
@@ -218,7 +219,7 @@ MSDevice_Routing::~MSDevice_Routing() {
 
 
 bool
-MSDevice_Routing::notifyEnter(SUMOTrafficObject& /*veh*/, MSMoveReminder::Notification reason, const MSLane* enteredLane) {
+MSDevice_Routing::notifyEnter(SUMOTrafficObject& veh, MSMoveReminder::Notification reason, const MSLane* enteredLane) {
     if (reason == MSMoveReminder::NOTIFICATION_DEPARTED) {
         if (myRerouteCommand == nullptr && myPreInsertionPeriod > 0 && myHolder.getDepartDelay() > myPreInsertionPeriod) {
             // pre-insertion rerouting was disabled. Reroute from the departure edge if insertion was delayed
@@ -230,19 +231,31 @@ MSDevice_Routing::notifyEnter(SUMOTrafficObject& /*veh*/, MSMoveReminder::Notifi
         // build repetition trigger if routing shall be done more often
         rebuildRerouteCommand(SIMSTEP + myPeriod);
     }
-    if (MSGlobals::gWeightsSeparateTurns > 0 && enteredLane != nullptr) {
-        if (reason == MSMoveReminder::NOTIFICATION_JUNCTION) {
-            const SUMOTime t = SIMSTEP;
-            if (myLastLaneEntryTime >= 0 && enteredLane->isInternal()) {
-                // record travel time on the previous edge but store on the internal ledge
-                MSRoutingEngine::addEdgeTravelTime(enteredLane->getEdge(), t - myLastLaneEntryTime);
-            }
-            myLastLaneEntryTime = t;
-        }
-        return true;
-    } else {
+    const bool meso = MSGlobals::gUseMesoSim;
+    if (MSGlobals::gWeightsSeparateTurns <= 0 || (!meso && enteredLane == nullptr)) {
         return myWaitingTimeThreshold >= 0;
     }
+    if (reason == MSMoveReminder::NOTIFICATION_JUNCTION) {
+        const MSEdge& enteredEdge = meso ? *veh.getCurrentEdge() : enteredLane->getEdge();
+        const SUMOTime time = meso ? static_cast<const MEVehicle&>(myHolder).getLastEntryTime() : SIMSTEP;
+        if (myLastEdgeEntryTime >= 0 && enteredEdge.isInternal()) {
+            // Store the travel time of the approach on the internal edge for this turn.
+            MSRoutingEngine::addEdgeTravelTime(enteredEdge, time - myLastEdgeEntryTime);
+        }
+        myLastEdgeEntryTime = time;
+    }
+    return true;
+}
+
+
+bool
+MSDevice_Routing::notifyLeave(SUMOTrafficObject& /* veh */, double /* lastPos */, MSMoveReminder::Notification reason,
+                              const MSLane* /* enteredLane */) {
+    if (MSGlobals::gUseMesoSim && (reason == MSMoveReminder::NOTIFICATION_TELEPORT
+                               || reason == MSMoveReminder::NOTIFICATION_TELEPORT_CONTINUATION)) {
+        myLastEdgeEntryTime = -1;
+    }
+    return true;
 }
 
 

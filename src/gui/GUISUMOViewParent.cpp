@@ -23,8 +23,8 @@
 /****************************************************************************/
 
 #include <utils/common/MsgHandler.h>
-#include <utils/foxtools/MFXCheckableButton.h>
-#include <utils/foxtools/MFXMenuButtonTooltip.h>
+#include <utils/gui/foxwidgets/MFXCheckableButton.h>
+#include <utils/gui/foxwidgets/MFXMenuButtonTooltip.h>
 #include <utils/gui/globjects/GUIShapeContainer.h>
 #include <utils/gui/div/GUIGlobalSelection.h>
 #include <utils/gui/div/GUIDesigns.h>

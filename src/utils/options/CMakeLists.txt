@@ -13,3 +13,4 @@ set(utils_options_STAT_SRCS
 
 add_library(utils_options STATIC ${utils_options_STAT_SRCS})
 set_property(TARGET utils_options PROPERTY PROJECT_LABEL "z_utils_options")
+target_link_libraries(utils_options PUBLIC utils_common utils_xml ${XercesC_LIBRARIES})

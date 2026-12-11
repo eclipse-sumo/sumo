@@ -23,7 +23,7 @@
 
 #include <cstring>
 #include <utils/geom/GeomHelper.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSVehicleControl.h>
 #include <microsim/MSEdgeControl.h>

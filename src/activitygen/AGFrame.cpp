@@ -33,7 +33,7 @@
 #include <utils/common/Translation.h>
 #include <router/ROFrame.h>
 #include <duarouter/RODUAFrame.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/common/RandHelper.h>
 #include <utils/options/OptionsCont.h>
 
@@ -66,7 +66,7 @@ void AGFrame::fillOptions() {
 
     // need to do this here to be able to check for network and route input options
     SystemFrame::addReportOptions(oc);
-    RandHelper::insertRandOptions(oc);
+    SystemFrame::insertRandOptions(oc);
 
     oc.doRegister("output-file", 'o', new Option_FileName());
     oc.addSynonyme("output-file", "output", true);

@@ -105,7 +105,8 @@ public:
      *
      * @param[in] veh The entering vehicle.
      * @param[in] reason how the vehicle enters the lane
-     * @return Always false
+     * @param[in] enteredLane The entered lane in microscopic simulation.
+     * @return Whether the device needs further notifications to sample turns or monitor waiting time.
      * @see MSMoveReminder::notifyEnter
      * @see MSMoveReminder::Notification
      * @see MSVehicle::reroute
@@ -116,6 +117,9 @@ public:
 
     /// @brief Checks whether waiting time exceeds the rerouting threshold
     bool notifyMove(SUMOTrafficObject& veh, double oldPos, double newPos, double newSpeed);
+
+    bool notifyLeave(SUMOTrafficObject& veh, double lastPos, MSMoveReminder::Notification reason,
+                     const MSLane* enteredLane = nullptr) override;
 
     /// @brief called to do the rerouting we missed whuile stopping
     void notifyStopEnded();
@@ -251,8 +255,8 @@ private:
     /// @brief Whether the equipped vehicle may receive dispatch information at a rail signal
     bool myRerouteRailSignal;
 
-    /// @brief the previous time that a vehicle entered a lane
-    SUMOTime myLastLaneEntryTime;
+    /// @brief The time the vehicle entered the previous edge.
+    SUMOTime myLastEdgeEntryTime;
 
     /// @brief Whether the equipped vehicle missed a reroute while stopping and should do so after the stop has ended
     bool myRerouteAfterStop;

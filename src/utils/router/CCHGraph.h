@@ -49,7 +49,7 @@
 #include <utils/common/StdDefs.h>
 #include <utils/common/SUMOVehicleClass.h>
 #include <utils/common/ToString.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/geom/Position.h>
 #ifdef __GNUC__
 #pragma GCC diagnostic push
