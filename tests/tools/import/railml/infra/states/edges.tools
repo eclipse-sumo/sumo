@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11 15:22:54.916354 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0230-f3bd9a2ceec
+<configuration>
+    <infile value="input_data.xml"/>
+    <output-basename value="out"/>
+</configuration>
+-->
+
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="tr1" from="tb1" to="tb2" shape="0.0,0.0 1000.0,0.0 1500.0,0.0 2000.0,0.0 2500.0,0.0 3000.0,0.0" type="None" distance="0.0" length="3000.0" speed="27.78">
+        <split id="sc2" pos="1000.0"  speed="11.11"/>
+        <split id="sig1" pos="1500.0" type="rail_signal" speed="11.11"/>
+        <split id="sig2" pos="2000.0" type="rail_signal" speed="11.11"/>
+        <split id="sig3" pos="2500.0" type="rail_signal" speed="11.11"/>
+    </edge>
+    <edge id="tr2" from="tb2" to="te2" shape="3000.0,0.0 5000.0,0.0" type="None" distance="3000.0" length="2000.0">
+    </edge>
+</edges>
