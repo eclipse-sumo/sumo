@@ -297,6 +297,17 @@ def getTerminalConnection(track, terminal, con2Node):
 
 def computeNodePositions(options, trackOffsets):
     nodePositions = dict()
+    def getRelation(c, nodeID, trackBegin, trackEnd):
+        if c.course == "left":
+            return LEFT
+        if c.course == "right":
+            return RIGHT
+        if nodeID == trackBegin.id:
+            return PRED
+        if nodeID == trackEnd.id:
+            return SUCC
+        return RIGHT
+
     for infile in options.infile:
         for track in parse(infile, 'track', ignoreXmlns=True):
             trackBegin = track.trackTopology[0].trackBegin[0]
@@ -369,6 +380,17 @@ def parseConnections(options):
     LEFT = 2
     RIGHT = 3
 
+    def getRelation(c, nodeID, trackBegin, trackEnd):
+        if c.course == "left":
+            return LEFT
+        if c.course == "right":
+            return RIGHT
+        if nodeID == trackBegin.id:
+            return PRED
+        if nodeID == trackEnd.id:
+            return SUCC
+        return RIGHT
+
     for infile in options.infile:
         for track in parse(infile, 'track', ignoreXmlns=True):
             trackBegin = track.trackTopology[0].trackBegin[0]
@@ -395,8 +417,8 @@ def parseConnections(options):
                             else:
                                 nodeID = switch.id
                             cons.append((nodeID, c.id, c.ref))
-                            # a straight connection continues the track and must not shift it sideways
-                            con2Track[c.id] = (track.id, LEFT if c.course == "left" else RIGHT if c.course == "right" else SUCC)
+                            # a straight connection at a track end continues the track and must not shift it sideways
+                            con2Track[c.id] = (track.id, getRelation(c, nodeID, trackBegin, trackEnd))
                 if track.trackTopology[0].connections[0].crossing:
                     for crossing in track.trackTopology[0].connections[0].crossing:
                         for c in crossing.connection:
@@ -408,8 +430,8 @@ def parseConnections(options):
                                 crossingID = crossing.id
                             node2prio[crossingID] = prio
                             cons.append((crossingID, c.id, c.ref))
-                            # a straight connection continues the track and must not shift it sideways
-                            con2Track[c.id] = (track.id, LEFT if c.course == "left" else RIGHT if c.course == "right" else SUCC)
+                            # a straight connection at a track end continues the track and must not shift it sideways
+                            con2Track[c.id] = (track.id, getRelation(c, crossingID, trackBegin, trackEnd))
                 
     id2node = dict()
     for node, cID, cRef in cons:
