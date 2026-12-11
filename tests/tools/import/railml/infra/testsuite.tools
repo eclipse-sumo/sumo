@@ -6,3 +6,6 @@ waypoints
 no_waypoints
 
 input_errors
+
+# speedChange end / 999.9 handling
+speed_end
