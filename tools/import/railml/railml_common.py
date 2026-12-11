@@ -172,7 +172,14 @@ def validateInput(options):
                 schemas[key] = _loadSchema(locations)
             schema, unknown = schemas[key]
             with sumolib.openz(infile, "rb") as f:
-                valid = schema.validate(etree.parse(f))
+                doc = etree.parse(f)
+            rootNS = etree.QName(doc.getroot()).namespace
+            if not options.schema and (rootNS is None or rootNS in unknown or
+                                       rootNS not in [ns for ns, _ in locations]):
+                if options.verbose:
+                    print("Skipping schema validation of '%s' because no schema is available for its namespace." % infile)
+                continue
+            valid = schema.validate(doc)
         except (OSError, ValueError, etree.LxmlError) as e:
             if options.verbose:
                 print("Skipping schema validation of '%s' (%s)." % (infile, e))
