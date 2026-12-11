@@ -27,6 +27,7 @@
 #include <string>
 #include <iostream>
 #include <map>
+#include <optional>
 #include <cmath>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <netbuild/NBNodeCont.h>
@@ -298,6 +299,14 @@ NIXMLEdgesHandler::addEdge(const SUMOSAXAttributes& attrs) {
     myLanesSpread = tryGetLaneSpread(attrs);
     // try to get the length
     myLength = attrs.getOpt<double>(SUMO_ATTR_LENGTH, myCurrentID.c_str(), ok, myLength);
+    std::optional<double> grade;
+    if (attrs.hasAttribute(SUMO_ATTR_GRADE)) {
+        grade = attrs.get<double>(SUMO_ATTR_GRADE, myCurrentID.c_str(), ok);
+        if (ok && !std::isfinite(*grade)) {
+            WRITE_ERRORF(TL("Grade for edge '%' must be finite."), myCurrentID);
+            ok = false;
+        }
+    }
     // try to get the sidewalkWidth
     mySidewalkWidth = attrs.getOpt<double>(SUMO_ATTR_SIDEWALKWIDTH, myCurrentID.c_str(), ok, mySidewalkWidth);
     // try to get the bikeLaneWidth
@@ -336,6 +345,9 @@ NIXMLEdgesHandler::addEdge(const SUMOSAXAttributes& attrs) {
         }
     }
     myCurrentEdge->setLoadedLength(myLength);
+    if (grade) {
+        myCurrentEdge->setGrade(grade);
+    }
     if (myPermissions != SVC_UNSPECIFIED) {
         myCurrentEdge->setPermissions(myPermissions);
     }

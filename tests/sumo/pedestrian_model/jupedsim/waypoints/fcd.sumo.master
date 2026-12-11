@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-10T22:19:32.399297+01:00 by Eclipse SUMO sumo v1_29_0+0136-b6f4fba7ca0a
+<!-- generated on 2026-12-11T08:01:59.009229+01:00 by Eclipse SUMO sumo v1_29_0+0136-b6f4fba7ca0a
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -64,40 +64,40 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <person id="p_0" x="12.82" y="41.50" angle="148.56" type="DEFAULT_PEDTYPE" speed="1.39" pos="36.17" edge="E1" slope="0.00"/>
     </timestep>
     <timestep time="40.00">
-        <person id="p_0" x="23.29" y="35.89" angle="33.04" type="DEFAULT_PEDTYPE" speed="1.34" pos="2.26" edge="E2" slope="0.00"/>
+        <person id="p_0" x="23.31" y="35.81" angle="29.48" type="DEFAULT_PEDTYPE" speed="1.33" pos="2.19" edge="E2" slope="0.00"/>
     </timestep>
     <timestep time="50.00">
-        <person id="p_0" x="27.79" y="49.02" angle="16.67" type="DEFAULT_PEDTYPE" speed="1.39" pos="14.02" edge="E3" slope="0.00"/>
+        <person id="p_0" x="27.77" y="48.95" angle="16.64" type="DEFAULT_PEDTYPE" speed="1.39" pos="13.95" edge="E3" slope="0.00"/>
     </timestep>
     <timestep time="60.00">
-        <person id="p_0" x="31.65" y="62.34" angle="17.66" type="DEFAULT_PEDTYPE" speed="1.39" pos="27.89" edge="E3" slope="0.00"/>
+        <person id="p_0" x="31.63" y="62.28" angle="17.65" type="DEFAULT_PEDTYPE" speed="1.39" pos="27.82" edge="E3" slope="0.00"/>
     </timestep>
     <timestep time="70.00">
-        <person id="p_0" x="35.96" y="75.55" angle="18.92" type="DEFAULT_PEDTYPE" speed="1.39" pos="41.75" edge="E3" slope="0.00"/>
+        <person id="p_0" x="35.93" y="75.48" angle="18.92" type="DEFAULT_PEDTYPE" speed="1.39" pos="41.68" edge="E3" slope="0.00"/>
     </timestep>
     <timestep time="80.00">
-        <person id="p_0" x="46.75" y="81.09" angle="94.43" type="DEFAULT_PEDTYPE" speed="1.39" pos="9.06" edge="E4" slope="0.00"/>
+        <person id="p_0" x="46.65" y="81.09" angle="94.45" type="DEFAULT_PEDTYPE" speed="1.39" pos="8.96" edge="E4" slope="0.00"/>
     </timestep>
     <timestep time="90.00">
-        <person id="p_0" x="58.48" y="76.46" angle="148.81" type="DEFAULT_PEDTYPE" speed="1.39" pos="4.94" edge="E5" slope="0.00"/>
+        <person id="p_0" x="58.41" y="76.59" angle="148.75" type="DEFAULT_PEDTYPE" speed="1.39" pos="4.80" edge="E5" slope="0.00"/>
     </timestep>
     <timestep time="100.00">
-        <person id="p_0" x="65.16" y="64.29" angle="153.15" type="DEFAULT_PEDTYPE" speed="1.39" pos="18.82" edge="E5" slope="0.00"/>
+        <person id="p_0" x="65.10" y="64.42" angle="152.83" type="DEFAULT_PEDTYPE" speed="1.39" pos="18.68" edge="E5" slope="0.00"/>
     </timestep>
     <timestep time="110.00">
-        <person id="p_0" x="71.76" y="52.07" angle="150.68" type="DEFAULT_PEDTYPE" speed="1.39" pos="32.70" edge="E5" slope="0.00"/>
+        <person id="p_0" x="71.69" y="52.19" angle="150.70" type="DEFAULT_PEDTYPE" speed="1.39" pos="32.56" edge="E5" slope="0.00"/>
     </timestep>
     <timestep time="120.00">
-        <person id="p_0" x="80.49" y="42.09" angle="92.16" type="DEFAULT_PEDTYPE" speed="1.39" pos="3.75" edge="E6" slope="0.00"/>
+        <person id="p_0" x="80.37" y="42.12" angle="93.66" type="DEFAULT_PEDTYPE" speed="1.39" pos="3.63" edge="E6" slope="0.00"/>
     </timestep>
     <timestep time="130.00">
-        <person id="p_0" x="86.59" y="52.67" angle="15.34" type="DEFAULT_PEDTYPE" speed="1.39" pos="10.94" edge="E7" slope="0.00"/>
+        <person id="p_0" x="86.55" y="52.48" angle="15.31" type="DEFAULT_PEDTYPE" speed="1.39" pos="10.74" edge="E7" slope="0.00"/>
     </timestep>
     <timestep time="140.00">
-        <person id="p_0" x="89.79" y="66.18" angle="11.50" type="DEFAULT_PEDTYPE" speed="1.39" pos="24.82" edge="E7" slope="0.00"/>
+        <person id="p_0" x="89.75" y="65.98" angle="11.51" type="DEFAULT_PEDTYPE" speed="1.39" pos="24.62" edge="E7" slope="0.00"/>
     </timestep>
     <timestep time="150.00">
-        <person id="p_0" x="92.41" y="79.82" angle="6.44" type="DEFAULT_PEDTYPE" speed="1.39" pos="0.74" edge="E8" slope="0.00"/>
+        <person id="p_0" x="92.39" y="79.62" angle="7.32" type="DEFAULT_PEDTYPE" speed="1.39" pos="0.54" edge="E8" slope="0.00"/>
     </timestep>
     <timestep time="160.00"/>
     <timestep time="170.00"/>

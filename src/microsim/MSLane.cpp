@@ -2866,6 +2866,15 @@ MSLane::setLength(double val) {
 }
 
 
+double
+MSLane::getSlopeAtPosition(double pos) const {
+    if (const auto slope = myEdge->getGradeSlope()) {
+        return *slope;
+    }
+    return myShape.slopeDegreeAtOffset(interpolateLanePosToGeometryPos(pos));
+}
+
+
 void
 MSLane::swapAfterLaneChange(SUMOTime) {
     //if (getID() == "disabled_lane") std::cout << SIMTIME << " swapAfterLaneChange lane=" << getID() << " myVehicles=" << toString(myVehicles) << " myTmpVehicles=" << toString(myTmpVehicles) << "\n";

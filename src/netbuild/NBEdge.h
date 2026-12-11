@@ -23,6 +23,7 @@
 #include <config.h>
 
 #include <map>
+#include <optional>
 #include <vector>
 #include <string>
 #include <set>
@@ -686,6 +687,11 @@ public:
         return myDistance;
     }
 
+    /// @brief Signed grade in percent along the edge's direction.
+    std::optional<double> getGrade() const {
+        return myGrade;
+    }
+
     /// @brief get distance at the given offset
     double getDistancAt(double pos) const;
 
@@ -757,6 +763,11 @@ public:
      * @param[in] direction The direction in which the lanes shall be checked
      */
     int getFirstAllowedLaneIndex(int direction) const;
+
+    /** @brief return the first lane in search direction
+     * @param[in] direction The direction in which the lanes shall be checked
+     */
+    int getFirstLaneIndex(int direction) const;
 
     /// @brief get first non-pedestrian lane
     NBEdge::Lane getFirstNonPedestrianLane(int direction) const;
@@ -1270,10 +1281,10 @@ public:
     void clearControllingTLInformation();
 
     /// @brief get the outer boundary of this edge when going clock-wise around the given node
-    PositionVector getCWBoundaryLine(const NBNode& n) const;
+    PositionVector getCWBoundaryLine(const NBNode& n, bool allLanes=false) const;
 
     /// @brief get the outer boundary of this edge when going counter-clock-wise around the given node
-    PositionVector getCCWBoundaryLine(const NBNode& n) const;
+    PositionVector getCCWBoundaryLine(const NBNode& n, bool allLanes=false) const;
 
     /// @brief Check if Node is expandable
     bool expandableBy(NBEdge* possContinuation, std::string& reason) const;
@@ -1426,6 +1437,11 @@ public:
         myDistance = distance;
     }
 
+    /// @brief Sets the explicit grade in percent.
+    void setGrade(std::optional<double> grade) {
+        myGrade = grade;
+    }
+
     /// @brief mark this edge as a bidi edge
     void setBidi(bool isBidi) {
         myIsBidi = isBidi;
@@ -1497,7 +1513,12 @@ public:
 
     /// @brief Set Node border
     void setNodeBorder(const NBNode* node, const Position& p, const Position& p2, bool rectangularCut);
+
     const PositionVector& getNodeBorder(const NBNode* node) const;
+
+    /// @brief return the node border clipped to the edge boundary
+    const PositionVector getClippedNodeBorder(const NBNode* node) const;
+
     void resetNodeBorder(const NBNode* node);
 
     /// @brief whether this edge is part of a bidirectional railway
@@ -1794,6 +1815,9 @@ private:
 
     /// @brief The mileage/kilometrage at the start of this edge in a linear coordination system
     double myDistance;
+
+    /// @brief Explicit grade in percent in the driving direction.
+    std::optional<double> myGrade;
 
     /** @brief List of connections to following edges
      * @see Connection
