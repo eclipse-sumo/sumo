@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-08-01 13:22:20 by Eclipse SUMO netconvert Version v1_24_0+0105-e209ab84cb0
+<!-- generated on 2026-12-11T07:00:04.878231-05:00 by Eclipse SUMO netconvert v1_27_1+2193-b58ef389c1b
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -14,7 +14,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
-        <type-files value="/scr1/sumo/data/typemap/osmNetconvert.typ.xml,/scr1/sumo/data/typemap/osmNetconvertAerialway.typ.xml"/>
+        <type-files value="d:\sumo/data/typemap/osmNetconvert.typ.xml,d:\sumo/data/typemap/osmNetconvertAerialway.typ.xml"/>
         <osm-files value="osm.xml"/>
     </input>
 
@@ -347,7 +347,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="-402430538#1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="52.29" shape="3290.08,310.04 3263.14,280.34"/>
     </edge>
     <edge id="-402430539" from="4048452407" to="4048452401" priority="3" type="highway.residential">
-        <lane id="-402430539_0" index="0" allow="emergency authority pedestrian bus bicycle" speed="13.89" length="71.56" shape="3337.01,374.51 3302.01,325.26"/>
+        <lane id="-402430539_0" index="0" allow="private emergency authority pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle moped bicycle evehicle" speed="13.89" length="71.56" shape="3337.01,374.51 3302.01,325.26"/>
     </edge>
     <edge id="-402430540#0" from="4048452401" to="4048452400" priority="3" type="highway.residential">
         <lane id="-402430540#0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="8.27" shape="3291.01,311.08 3290.26,310.24"/>
@@ -911,7 +911,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="402430538#1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="52.29" shape="3265.51,278.19 3292.45,307.89"/>
     </edge>
     <edge id="402430539" from="4048452401" to="4048452407" priority="3" type="highway.residential">
-        <lane id="402430539_0" index="0" allow="emergency authority pedestrian bus bicycle" speed="13.89" length="71.56" shape="3304.61,323.41 3339.61,372.65"/>
+        <lane id="402430539_0" index="0" allow="private emergency authority pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle moped bicycle evehicle" speed="13.89" length="71.56" shape="3304.61,323.41 3339.61,372.65"/>
     </edge>
     <edge id="402430540#0" from="4048452400" to="4048452401" priority="3" type="highway.residential">
         <lane id="402430540#0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="8.27" shape="3292.65,308.12 3293.40,308.96"/>
