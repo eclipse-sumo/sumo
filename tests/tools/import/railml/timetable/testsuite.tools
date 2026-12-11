@@ -16,3 +16,6 @@ stop_durations
 
 # non-commercial stops are marked by params
 non_commercial
+
+# canceled trains are excluded
+canceled
