@@ -31,8 +31,8 @@
 #include <utils/common/StringTokenizer.h>
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/foxtools/MFXImageHelper.h>
-#include <utils/foxtools/MFXLinkLabel.h>
-#include <utils/foxtools/MFXStaticToolTip.h>
+#include <utils/gui/foxwidgets/MFXLinkLabel.h>
+#include <utils/gui/foxwidgets/MFXStaticToolTip.h>
 #include <utils/gui/images/GUIIconSubSys.h>
 #include <utils/gui/images/GUITexturesHelper.h>
 #include <utils/gui/div/GUIDesigns.h>
