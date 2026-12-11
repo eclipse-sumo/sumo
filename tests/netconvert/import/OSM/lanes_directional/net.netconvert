@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-01T03:04:53.638355-05:00 by Eclipse SUMO netconvert v1_27_1+1886-b29969b0c7
+<!-- generated on 2026-12-06T06:36:13.999658-05:00 by Eclipse SUMO netconvert v1_27_1+2051-e27e30d20af
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -71,7 +71,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="-2_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="67.90" shape="70.38,112.82 2.50,114.32"/>
     </edge>
     <edge id="-5" from="10" to="9" priority="11" type="highway.secondary">
-        <lane id="-5_0" index="0" allow="taxi bus" prefer="taxi bus" speed="27.78" length="67.89" shape="77.91,452.88 10.04,454.39"/>
+        <lane id="-5_0" index="0" allow="taxi bus bicycle" prefer="taxi bus" speed="27.78" length="67.89" shape="77.91,452.88 10.04,454.39"/>
         <lane id="-5_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="67.89" shape="77.84,449.68 9.97,451.19"/>
         <lane id="-5_2" index="2" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="67.89" shape="77.77,446.48 9.90,447.99"/>
     </edge>

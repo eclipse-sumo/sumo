@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-01T03:04:52.097054-05:00 by Eclipse SUMO netconvert v1_27_1+1886-b29969b0c7
+<!-- generated on 2026-12-06T06:36:16.213463-05:00 by Eclipse SUMO netconvert v1_27_1+2051-e27e30d20af
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -48,10 +48,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":10_0_0" index="0" allow="moped" speed="3.65" length="4.67" shape="77.69,443.28 78.91,444.05 79.33,444.84 78.95,445.65 77.77,446.48"/>
     </edge>
     <edge id=":3_0" function="internal">
-        <lane id=":3_0_0" index="0" allow="bus bicycle" speed="3.65" length="4.67" shape="2.50,114.32 1.28,113.55 0.86,112.76 1.24,111.95 2.42,111.12"/>
+        <lane id=":3_0_0" index="0" allow="bus" speed="3.65" length="4.67" shape="2.50,114.32 1.28,113.55 0.86,112.76 1.24,111.95 2.42,111.12"/>
     </edge>
     <edge id=":4_0" function="internal">
-        <lane id=":4_0_0" index="0" allow="bus bicycle" speed="3.65" length="4.67" shape="70.30,109.62 71.52,110.39 71.94,111.18 71.56,111.99 70.38,112.82"/>
+        <lane id=":4_0_0" index="0" allow="bus" speed="3.65" length="4.67" shape="70.30,109.62 71.52,110.39 71.94,111.18 71.56,111.99 70.38,112.82"/>
     </edge>
     <edge id=":5_0" function="internal">
         <lane id=":5_0_0" index="0" allow="bicycle" speed="2.68" length="1.46" width="1.00" shape="4.94,224.45 4.56,224.21 4.43,223.96 4.55,223.71 4.92,223.45"/>
@@ -86,7 +86,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="-5_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="67.89" shape="77.77,446.48 9.90,447.99"/>
     </edge>
     <edge id="2" from="3" to="4" priority="11" type="highway.secondary">
-        <lane id="2_0" index="0" allow="bus bicycle" speed="27.78" length="67.90" shape="2.42,111.12 70.30,109.62"/>
+        <lane id="2_0" index="0" allow="bus" speed="27.78" length="67.90" shape="2.42,111.12 70.30,109.62"/>
     </edge>
     <edge id="3" from="5" to="6" priority="3" type="highway.residential">
         <lane id="3_0" index="0" allow="bicycle" speed="13.89" length="67.89" width="1.00" shape="4.92,223.45 72.79,221.94"/>
