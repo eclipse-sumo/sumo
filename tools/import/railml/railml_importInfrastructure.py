@@ -733,7 +733,8 @@ def getStopPositions(options, track, direction, endPos):
     if track.ocsElements and track.ocsElements[0].stopPosts and track.ocsElements[0].stopPosts[0].stopPost:
         cands = [(abs(float(p.pos) - endPos), p) for p in track.ocsElements[0].stopPosts[0].stopPost if p.dir == direction]
         cands.sort()
-        if cands:
+        # avoid matching far-away stopPost if the current ocp does not define any
+        if cands and cands[0][0] < 500:
             endPos = float(cands[0][1].pos)
             shift = 0
     if direction == "up":
