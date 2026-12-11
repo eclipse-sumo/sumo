@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11T15:43:36.551324+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<!-- generated on 2026-12-11T15:45:08.056123+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <sumo-net-file value="out.tmp.net.xml"/>
+        <edge-files value="/tmp/tmpjnjhjpty/grades.edg.xml"/>
         <connection-files value="out.con.xml"/>
     </input>
 
@@ -42,8 +43,20 @@
     <edge id=":begin_0" function="internal">
         <lane id=":begin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="100.00,0.00 100.00,0.00"/>
     </edge>
+    <edge id=":downhill_0" function="internal" bidi=":downhill_1">
+        <lane id=":downhill_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="1600.00,0.00 1600.00,0.00"/>
+    </edge>
+    <edge id=":downhill_1" function="internal" bidi=":downhill_0">
+        <lane id=":downhill_1_0" index="0" allow="rail" speed="22.22" length="0.10" shape="1600.00,0.00 1600.00,0.00"/>
+    </edge>
     <edge id=":end_0" function="internal">
         <lane id=":end_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="3100.00,0.00 3100.00,0.00"/>
+    </edge>
+    <edge id=":level_0" function="internal" bidi=":level_1">
+        <lane id=":level_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="2300.00,0.00 2300.00,0.00"/>
+    </edge>
+    <edge id=":level_1" function="internal" bidi=":level_0">
+        <lane id=":level_1_0" index="0" allow="rail" speed="22.22" length="0.10" shape="2300.00,0.00 2300.00,0.00"/>
     </edge>
     <edge id=":speed_0" function="internal" bidi=":speed_1">
         <lane id=":speed_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="1100.00,0.00 1100.00,0.00"/>
@@ -51,39 +64,87 @@
     <edge id=":speed_1" function="internal" bidi=":speed_0">
         <lane id=":speed_1_0" index="0" allow="rail" speed="18.05" length="0.10" shape="1100.00,0.00 1100.00,0.00"/>
     </edge>
-
-    <edge id="-tr" from="end" to="speed" priority="-1" type="None" length="1899.90" bidi="tr.1000" distance="-100.00">
-        <lane id="-tr_0" index="0" allow="rail" speed="13.89" length="1949.90" shape="3100.00,0.00 1100.00,0.00"/>
+    <edge id=":uphill_0" function="internal" bidi=":uphill_1">
+        <lane id=":uphill_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="600.00,0.00 600.00,0.00"/>
     </edge>
-    <edge id="-tr.1900" from="speed" to="begin" priority="-1" type="None" length="1099.90" bidi="tr" distance="1800.00">
-        <lane id="-tr.1900_0" index="0" allow="rail" speed="13.89" length="1049.90" shape="1100.00,0.00 100.00,0.00"/>
-    </edge>
-    <edge id="tr" from="begin" to="speed" priority="-1" type="None" length="999.90" bidi="-tr.1900" distance="100.00">
-        <lane id="tr_0" index="0" allow="rail" speed="13.89" length="1049.90" shape="100.00,0.00 1100.00,0.00"/>
-    </edge>
-    <edge id="tr.1000" from="speed" to="end" priority="-1" type="None" length="1999.90" bidi="-tr" distance="1100.00">
-        <lane id="tr.1000_0" index="0" allow="rail" speed="22.22" length="1949.90" shape="1100.00,0.00 3100.00,0.00"/>
+    <edge id=":uphill_1" function="internal" bidi=":uphill_0">
+        <lane id=":uphill_1_0" index="0" allow="rail" speed="13.89" length="0.10" shape="600.00,0.00 600.00,0.00"/>
     </edge>
 
-    <junction id="begin" type="priority" x="100.00" y="0.00" incLanes="-tr.1900_0" intLanes=":begin_0_0" shape="100.00,1.60 100.00,-1.60 100.00,1.60 100.00,-1.60">
+    <edge id="-tr" from="end" to="level" priority="-1" type="None" length="799.90" grade="0.00" bidi="tr.2200" distance="-100.00">
+        <lane id="-tr_0" index="0" allow="rail" speed="13.89" length="799.90" shape="3100.00,0.00 2300.00,0.00"/>
+    </edge>
+    <edge id="-tr.1500" from="downhill" to="speed" priority="-1" type="None" length="499.90" grade="-2.00" bidi="tr.1000" distance="1400.00">
+        <lane id="-tr.1500_0" index="0" allow="rail" speed="13.89" length="499.90" shape="1600.00,0.00 1100.00,0.00"/>
+    </edge>
+    <edge id="-tr.2000" from="speed" to="uphill" priority="-1" type="None" length="499.90" grade="-2.00" bidi="tr.500" distance="1900.00">
+        <lane id="-tr.2000_0" index="0" allow="rail" speed="13.89" length="499.90" shape="1100.00,0.00 600.00,0.00"/>
+    </edge>
+    <edge id="-tr.2500" from="uphill" to="begin" priority="-1" type="None" length="499.90" bidi="tr" distance="2400.00">
+        <lane id="-tr.2500_0" index="0" allow="rail" speed="13.89" length="499.90" shape="600.00,0.00 100.00,0.00"/>
+    </edge>
+    <edge id="-tr.800" from="level" to="downhill" priority="-1" type="None" length="699.90" grade="1.50" bidi="tr.1500" distance="700.00">
+        <lane id="-tr.800_0" index="0" allow="rail" speed="13.89" length="699.90" shape="2300.00,0.00 1600.00,0.00"/>
+    </edge>
+    <edge id="tr" from="begin" to="uphill" priority="-1" type="None" length="499.90" bidi="-tr.2500" distance="100.00">
+        <lane id="tr_0" index="0" allow="rail" speed="13.89" length="499.90" shape="100.00,0.00 600.00,0.00"/>
+    </edge>
+    <edge id="tr.1000" from="speed" to="downhill" priority="-1" type="None" length="499.90" grade="2.00" bidi="-tr.1500" distance="1100.00">
+        <lane id="tr.1000_0" index="0" allow="rail" speed="22.22" length="499.90" shape="1100.00,0.00 1600.00,0.00"/>
+    </edge>
+    <edge id="tr.1500" from="downhill" to="level" priority="-1" type="None" length="699.90" grade="-1.50" bidi="-tr.800" distance="1600.00">
+        <lane id="tr.1500_0" index="0" allow="rail" speed="22.22" length="699.90" shape="1600.00,0.00 2300.00,0.00"/>
+    </edge>
+    <edge id="tr.2200" from="level" to="end" priority="-1" type="None" length="799.90" grade="0.00" bidi="-tr" distance="2300.00">
+        <lane id="tr.2200_0" index="0" allow="rail" speed="22.22" length="799.90" shape="2300.00,0.00 3100.00,0.00"/>
+    </edge>
+    <edge id="tr.500" from="uphill" to="speed" priority="-1" type="None" length="499.90" grade="2.00" bidi="-tr.2000" distance="600.00">
+        <lane id="tr.500_0" index="0" allow="rail" speed="13.89" length="499.90" shape="600.00,0.00 1100.00,0.00"/>
+    </edge>
+
+    <junction id="begin" type="priority" x="100.00" y="0.00" incLanes="-tr.2500_0" intLanes=":begin_0_0" shape="100.00,1.60 100.00,-1.60 100.00,1.60 100.00,-1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="end" type="priority" x="3100.00" y="0.00" incLanes="tr.1000_0" intLanes=":end_0_0" shape="3100.00,-1.60 3100.00,1.60 3100.00,-1.60 3100.00,1.60">
+    <junction id="downhill" type="priority" x="1600.00" y="0.00" incLanes="-tr.800_0 tr.1000_0" intLanes=":downhill_0_0 :downhill_1_0" shape="1600.00,1.60 1600.00,-1.60 1600.00,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="end" type="priority" x="3100.00" y="0.00" incLanes="tr.2200_0" intLanes=":end_0_0" shape="3100.00,-1.60 3100.00,1.60 3100.00,-1.60 3100.00,1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="speed" type="priority" x="1100.00" y="0.00" incLanes="-tr_0 tr_0" intLanes=":speed_0_0 :speed_1_0" shape="1100.00,1.60 1100.00,-1.60 1100.00,1.60">
+    <junction id="level" type="priority" x="2300.00" y="0.00" incLanes="-tr_0 tr.1500_0" intLanes=":level_0_0 :level_1_0" shape="2300.00,1.60 2300.00,-1.60 2300.00,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="speed" type="priority" x="1100.00" y="0.00" incLanes="-tr.1500_0 tr.500_0" intLanes=":speed_0_0 :speed_1_0" shape="1100.00,1.60 1100.00,-1.60 1100.00,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="uphill" type="priority" x="600.00" y="0.00" incLanes="-tr.2000_0 tr_0" intLanes=":uphill_0_0 :uphill_1_0" shape="600.00,1.60 600.00,-1.60 600.00,1.60">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
 
-    <connection from="-tr" to="-tr.1900" fromLane="0" toLane="0" via=":speed_0_0" dir="s" state="M"/>
-    <connection from="-tr.1900" to="tr" fromLane="0" toLane="0" speed="0.10" via=":begin_0_0" dir="t" state="M"/>
-    <connection from="tr" to="tr.1000" fromLane="0" toLane="0" via=":speed_1_0" dir="s" state="M"/>
-    <connection from="tr.1000" to="-tr" fromLane="0" toLane="0" speed="0.10" via=":end_0_0" dir="t" state="M"/>
+    <connection from="-tr" to="-tr.800" fromLane="0" toLane="0" via=":level_0_0" dir="s" state="M"/>
+    <connection from="-tr.1500" to="-tr.2000" fromLane="0" toLane="0" via=":speed_0_0" dir="s" state="M"/>
+    <connection from="-tr.2000" to="-tr.2500" fromLane="0" toLane="0" via=":uphill_0_0" dir="s" state="M"/>
+    <connection from="-tr.2500" to="tr" fromLane="0" toLane="0" speed="0.10" via=":begin_0_0" dir="t" state="M"/>
+    <connection from="-tr.800" to="-tr.1500" fromLane="0" toLane="0" via=":downhill_0_0" dir="s" state="M"/>
+    <connection from="tr" to="tr.500" fromLane="0" toLane="0" via=":uphill_1_0" dir="s" state="M"/>
+    <connection from="tr.1000" to="tr.1500" fromLane="0" toLane="0" via=":downhill_1_0" dir="s" state="M"/>
+    <connection from="tr.1500" to="tr.2200" fromLane="0" toLane="0" via=":level_1_0" dir="s" state="M"/>
+    <connection from="tr.2200" to="-tr" fromLane="0" toLane="0" speed="0.10" via=":end_0_0" dir="t" state="M"/>
+    <connection from="tr.500" to="tr.1000" fromLane="0" toLane="0" via=":speed_1_0" dir="s" state="M"/>
 
     <connection from=":begin_0" to="tr" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":downhill_0" to="-tr.1500" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":downhill_1" to="tr.1500" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":end_0" to="-tr" fromLane="0" toLane="0" dir="t" state="M"/>
-    <connection from=":speed_0" to="-tr.1900" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":level_0" to="-tr.800" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":level_1" to="tr.2200" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":speed_0" to="-tr.2000" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":speed_1" to="tr.1000" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":uphill_0" to="-tr.2500" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":uphill_1" to="tr.500" fromLane="0" toLane="0" dir="s" state="M"/>
 
 </net>
