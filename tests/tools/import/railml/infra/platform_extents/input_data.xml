@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+    <infrastructure id="infra">
+        <tracks>
+            <track id="tr" mainDir="up">
+                <trackTopology>
+                    <trackBegin id="begin" pos="100" absPos="1100"><bufferStop id="b0"/></trackBegin>
+                    <trackEnd id="end" pos="2500" absPos="3500"><bufferStop id="b1"/></trackEnd>
+                    <crossSections>
+                        <crossSection id="crossA" ocpRef="a" pos="635" absPos="1635"/>
+                        <crossSection id="crossB" ocpRef="b" pos="1350" absPos="2350"/>
+                        <crossSection id="crossC" ocpRef="c" pos="2000" absPos="3000"/>
+                    </crossSections>
+                </trackTopology>
+                <trackElements>
+                    <speedChanges>
+                        <speedChange id="speed" pos="610" dir="both" vMax="80"/>
+                    </speedChanges>
+                    <platformEdges>
+                        <platformEdge id="nearA" ocpRef="a" name="Main &amp; West" pos="600" length="120" side="right" height="550"/>
+                        <platformEdge id="farA" ocpRef="a" pos="1600" length="75"/>
+                        <platformEdge id="upB" ocpRef="b" dir="up" pos="1290" length="85" side="left"/>
+                    </platformEdges>
+                </trackElements>
+            </track>
+        </tracks>
+        <operationControlPoints>
+            <ocp id="a" code="A" name="Station A"><propOperational operationalType="station"/></ocp>
+            <ocp id="b" code="B" name="Station B"><propOperational operationalType="station"/></ocp>
+            <ocp id="c" code="C" name="Station C"><propOperational operationalType="station"/></ocp>
+        </operationControlPoints>
+    </infrastructure>
+</railml>

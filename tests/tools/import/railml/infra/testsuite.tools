@@ -1,4 +1,5 @@
 # Ordered list of tests in test suite. Add as appropriate
+platform_extents
 
 
 # block posts become stops only with -w
