@@ -142,3 +142,6 @@ lanes_directional
 
 # reverse oneway (-1) unsuffixed :lanes routing and contraflow exemptions
 oneway_reverse_lanes
+
+# bus-lane bicycle access and cycleway*=share_busway (#10406)
+buslane_bicycle

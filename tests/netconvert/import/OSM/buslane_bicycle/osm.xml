@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="sumo-test">
+  <!-- 201: city street + curb bus:lanes -> bus bicycle -->
+  <node id="2011" lat="52.5000" lon="13.4000"/>
+  <node id="2012" lat="52.5000" lon="13.4010"/>
+  <!-- 202: city street + curb psv:lanes -> taxi bus bicycle (consistent with bus:lanes) -->
+  <node id="2021" lat="52.5010" lon="13.4000"/>
+  <node id="2022" lat="52.5010" lon="13.4010"/>
+  <!-- 203: bicycle=no on street -> bus only (no bicycle) -->
+  <node id="2031" lat="52.5020" lon="13.4000"/>
+  <node id="2032" lat="52.5020" lon="13.4010"/>
+  <!-- 204: bicycle:lanes=yes|no -> bus only on curb lane -->
+  <node id="2041" lat="52.5030" lon="13.4000"/>
+  <node id="2042" lat="52.5030" lon="13.4010"/>
+  <!-- 205: trunk road (disallows bicycle) + bus:lanes -> bus only -->
+  <node id="2051" lat="52.5040" lon="13.4000"/>
+  <node id="2052" lat="52.5040" lon="13.4010"/>
+  <!-- 206: trunk road + bus:lanes + cycleway:right=share_busway -> bus bicycle -->
+  <node id="2061" lat="52.5050" lon="13.4000"/>
+  <node id="2062" lat="52.5050" lon="13.4010"/>
+  <!-- 207: contraflow oneway:bus=no without oneway:bicycle=no -> backward bus only -->
+  <node id="2071" lat="52.5060" lon="13.4000"/>
+  <node id="2072" lat="52.5060" lon="13.4010"/>
+  <!-- 208: contraflow oneway:bus=no + oneway:bicycle=no -> backward bus bicycle -->
+  <node id="2081" lat="52.5070" lon="13.4000"/>
+  <node id="2082" lat="52.5070" lon="13.4010"/>
+  <!-- 209: trunk contraflow oneway:bus=no + cycleway=opposite_share_busway -> backward bus bicycle -->
+  <node id="2091" lat="52.5080" lon="13.4000"/>
+  <node id="2092" lat="52.5080" lon="13.4010"/>
+  <!-- 210: median bus lane (lane 1) on 2-lane city street -> stays bus only -->
+  <node id="2101" lat="52.5090" lon="13.4000"/>
+  <node id="2102" lat="52.5090" lon="13.4010"/>
+  <!-- 211: dedicated highway=busway without bicycle/share_busway -> bus only -->
+  <node id="2111" lat="52.5100" lon="13.4000"/>
+  <node id="2112" lat="52.5100" lon="13.4010"/>
+  <!-- 212: cycleway:left=opposite_share_busway on oneway=yes -> contraflow backward bus bicycle -->
+  <node id="2121" lat="52.5110" lon="13.4000"/>
+  <node id="2122" lat="52.5110" lon="13.4010"/>
+  <!-- 213: cycleway:right=opposite_share_busway on oneway=-1 -> contraflow forward bus bicycle -->
+  <node id="2131" lat="52.5120" lon="13.4000"/>
+  <node id="2132" lat="52.5120" lon="13.4010"/>
+  <!-- 214: unsuffixed cycleway=share_busway on oneway=yes -> with-flow only, not contraflow -->
+  <node id="2141" lat="52.5130" lon="13.4000"/>
+  <node id="2142" lat="52.5130" lon="13.4010"/>
+  <!-- 215: two contiguous curb bus lanes -> both gain bicycle -->
+  <node id="2151" lat="52.5140" lon="13.4000"/>
+  <node id="2152" lat="52.5140" lon="13.4010"/>
+
+  <way id="201">
+    <nd ref="2011"/>
+    <nd ref="2012"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="lanes" v="2"/>
+    <tag k="bus:lanes" v="yes|designated"/>
+  </way>
+
+  <way id="202">
+    <nd ref="2021"/>
+    <nd ref="2022"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="lanes" v="2"/>
+    <tag k="psv:lanes" v="yes|designated"/>
+  </way>
+
+  <way id="203">
+    <nd ref="2031"/>
+    <nd ref="2032"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="lanes" v="2"/>
+    <tag k="bus:lanes" v="yes|designated"/>
+    <tag k="bicycle" v="no"/>
+  </way>
+
+  <way id="204">
+    <nd ref="2041"/>
+    <nd ref="2042"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="lanes" v="2"/>
+    <tag k="bus:lanes" v="yes|designated"/>
+    <tag k="bicycle:lanes" v="yes|no"/>
+  </way>
+
+  <way id="205">
+    <nd ref="2051"/>
+    <nd ref="2052"/>
+    <tag k="highway" v="trunk"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="lanes" v="2"/>
+    <tag k="bus:lanes" v="yes|designated"/>
+  </way>
+
+  <way id="206">
+    <nd ref="2061"/>
+    <nd ref="2062"/>
+    <tag k="highway" v="trunk"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="lanes" v="2"/>
+    <tag k="bus:lanes" v="yes|designated"/>
+    <tag k="cycleway:right" v="share_busway"/>
+  </way>
+
+  <way id="207">
+    <nd ref="2071"/>
+    <nd ref="2072"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="oneway:bus" v="no"/>
+  </way>
+
+  <way id="208">
+    <nd ref="2081"/>
+    <nd ref="2082"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="oneway:bus" v="no"/>
+    <tag k="oneway:bicycle" v="no"/>
+  </way>
+
+  <way id="209">
+    <nd ref="2091"/>
+    <nd ref="2092"/>
+    <tag k="highway" v="trunk"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="oneway:bus" v="no"/>
+    <tag k="cycleway" v="opposite_share_busway"/>
+  </way>
+
+  <way id="210">
+    <nd ref="2101"/>
+    <nd ref="2102"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="lanes" v="2"/>
+    <tag k="bus:lanes" v="designated|yes"/>
+  </way>
+
+  <way id="211">
+    <nd ref="2111"/>
+    <nd ref="2112"/>
+    <tag k="highway" v="busway"/>
+    <tag k="oneway" v="yes"/>
+  </way>
+
+  <way id="212">
+    <nd ref="2121"/>
+    <nd ref="2122"/>
+    <tag k="highway" v="trunk"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="oneway:bus" v="no"/>
+    <tag k="cycleway:left" v="opposite_share_busway"/>
+  </way>
+
+  <way id="213">
+    <nd ref="2131"/>
+    <nd ref="2132"/>
+    <tag k="highway" v="trunk"/>
+    <tag k="oneway" v="-1"/>
+    <tag k="oneway:bus" v="no"/>
+    <tag k="cycleway:right" v="opposite_share_busway"/>
+  </way>
+
+  <way id="214">
+    <nd ref="2141"/>
+    <nd ref="2142"/>
+    <tag k="highway" v="trunk"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="lanes" v="2"/>
+    <tag k="bus:lanes:forward" v="yes|designated"/>
+    <tag k="oneway:bus" v="no"/>
+    <tag k="cycleway" v="share_busway"/>
+  </way>
+
+  <way id="215">
+    <nd ref="2151"/>
+    <nd ref="2152"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="lanes" v="3"/>
+    <tag k="bus:lanes" v="yes|designated|designated"/>
+  </way>
+</osm>
