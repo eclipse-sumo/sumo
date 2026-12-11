@@ -1,1 +1,2 @@
-Warning: Missing green phase in tlLogic 'center', program 'conflict' for tl-index 1.
+Error: Conflicting signal groups for link index 2 in tls 'center', program 'conflict'.
+Quitting (on error).

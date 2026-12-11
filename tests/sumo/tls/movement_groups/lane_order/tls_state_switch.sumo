@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11T17:27:02.925401+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+<!-- generated on 2026-12-11T17:27:29.050121+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -22,8 +22,8 @@
 -->
 
 <tlsStates xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tlsstates_file.xsd">
-    <tlsState time="0.00" id="center" programID="laneOrder" phase="0" state="Grg"/>
-    <tlsState time="2.00" id="center" programID="laneOrder" phase="1" state="yry"/>
-    <tlsState time="4.00" id="center" programID="laneOrder" phase="2" state="rGr"/>
-    <tlsState time="6.00" id="center" programID="laneOrder" phase="3" state="ryr"/>
+    <tlsState time="0.00" id="center" programID="laneOrder" phase="0" state="rgG"/>
+    <tlsState time="2.00" id="center" programID="laneOrder" phase="1" state="ryy"/>
+    <tlsState time="4.00" id="center" programID="laneOrder" phase="2" state="Grr"/>
+    <tlsState time="6.00" id="center" programID="laneOrder" phase="3" state="yrr"/>
 </tlsStates>
