@@ -413,6 +413,9 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
             SumoXMLTag element = isRailway(n->permissions) ? SUMO_TAG_TRAIN_STOP : SUMO_TAG_BUS_STOP;
             std::shared_ptr<NBPTStop> ptStop = std::make_shared<NBPTStop>(element, toString(n->id), ptPos, "", "", n->ptStopLength, n->name, n->permissions);
             nb.getPTStopCont().insert(ptStop, true);
+            if (n->stopIDParameters != nullptr) {
+                ptStop->copyOutputIDParameter(*n->stopIDParameters);
+            }
         }
     }
 }
@@ -597,6 +600,9 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
                 SumoXMLTag element = isRailway(n->permissions) ? SUMO_TAG_TRAIN_STOP : SUMO_TAG_BUS_STOP;
                 ptStops.push_back(std::make_shared<NBPTStop>(element, toString(n->id), ptPos, id, toString(e->id), n->ptStopLength, n->name, n->permissions));
                 sc.insert(ptStops.back());
+                if (n->stopIDParameters != nullptr) {
+                    ptStops.back()->copyOutputIDParameter(*n->stopIDParameters);
+                }
             }
         }
         if (n->railwaySignal != SIGNAL_NONE) {
@@ -1657,6 +1663,7 @@ NIImporter_OpenStreetMap::NodesHandler::NodesHandler(std::map<long long int, NIO
     myHierarchyLevel(0),
     myUniqueNodes(uniqueNodes),
     myImportElevation(oc.getBool("osm.elevation")),
+    myStopIDSource(oc.getString("ptstop-output.id-source")),
     myDuplicateNodes(0),
     myOptionsCont(oc) {
     // init rail signal rules
@@ -1800,6 +1807,15 @@ NIImporter_OpenStreetMap::NodesHandler::myStartElement(int element, const SUMOSA
             } else {
                 // v="yes"
                 interpretTransportType(key, myCurrentNode);
+            }
+        }
+        if (!myStopIDSource.empty() && key == myStopIDSource && key != "name") {
+            const std::string& value = attrs.get<std::string>(SUMO_ATTR_V, myLastNodeID.c_str(), ok, false);
+            if (ok && !value.empty()) {
+                if (myCurrentNode->stopIDParameters == nullptr) {
+                    myCurrentNode->stopIDParameters = std::make_unique<Parameterised>();
+                }
+                myCurrentNode->stopIDParameters->setParameter(key, value);
             }
         }
         if (myAllAttributes && (myExtraAttributes.count(key) != 0 || myExtraAttributes.size() == 0)) {
@@ -3094,6 +3110,9 @@ NIImporter_OpenStreetMap::RelationHandler::myEndElement(int element) {
                     if (nodeIt != myOSMNodes.end()) {
                         NIOSMNode* station = nodeIt->second;
                         if (station != nullptr) {
+                            if (station->stopIDParameters != nullptr) {
+                                ptStop->copyOutputIDParameter(*station->stopIDParameters);
+                            }
                             if (station->hasParameter("railway:ref")) {
                                 ptStop->setParameter("stationRef", station->getParameter("railway:ref"));
                             }
@@ -3138,6 +3157,9 @@ NIImporter_OpenStreetMap::RelationHandler::myEndElement(int element) {
                     const SumoXMLTag stopElement = isRailway(n->permissions) ? SUMO_TAG_TRAIN_STOP : SUMO_TAG_BUS_STOP;
                     ptStop = std::make_shared<NBPTStop>(stopElement, toString(n->id), ptPos, "", "", n->ptStopLength, n->name, n->permissions);
                     myNBPTStopCont->insert(ptStop);
+                    if (n->stopIDParameters != nullptr) {
+                        ptStop->copyOutputIDParameter(*n->stopIDParameters);
+                    }
                     if (myStopAreas.count(n->id)) {
                         ptStop->setIsMultipleStopPositions(false, myStopAreas[n->id]);
                     }

@@ -21,3 +21,6 @@ opendrive_roundtrip
 osm_sidewalk_access
 
 plain_roundtrip
+
+# Exercise alternative public transport stop IDs
+pt_stop_output_ids
