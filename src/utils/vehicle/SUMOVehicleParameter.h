@@ -103,6 +103,7 @@ const int STOP_ONDEMAND_SET = 2 << 19;
 const int STOP_JUMP_SET = 2 << 20;
 const int STOP_JUMP_UNTIL_SET = 2 << 21;
 const int STOP_PRIORITY_SET = 2 << 22;
+const int STOP_TRAIN_STOP_SET = 2 << 23;
 
 const double MIN_STOP_LENGTH = 2 * POSITION_EPS;
 
