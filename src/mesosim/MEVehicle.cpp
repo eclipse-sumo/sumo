@@ -74,6 +74,32 @@ MEVehicle::getBackPositionOnLane(const MSLane* /* lane */) const {
 }
 
 
+void
+MEVehicle::setMesoPosition(double pos, int overlap) {
+    if (myLastMesoPositionStep < SIMSTEP) {
+        // positions may be recomputed several times within a step,
+        // keep the last position of the previous step for measuring the movement
+        myPrevStepMesoPosition = myLastMesoPosition;
+        myPrevStepMesoPositionTime = myLastMesoPositionStep;
+    }
+    myMesoPosition = pos;
+    myMesoPositionOverlap = overlap;
+    myLastMesoPosition = pos;
+    myLastMesoPositionStep = SIMSTEP;
+}
+
+
+double
+MEVehicle::getMesoPositionSpeed() const {
+    // make sure the positions of the current step are computed
+    const double pos = getPositionOnLane();
+    if (myLastMesoPositionStep != SIMSTEP || myPrevStepMesoPositionTime == SUMOTime_MIN) {
+        return -1.;
+    }
+    return (pos - myPrevStepMesoPosition) / STEPS2TIME(SIMSTEP - myPrevStepMesoPositionTime);
+}
+
+
 double
 MEVehicle::getPositionOnLane() const {
     if (MSGlobals::gMesoInterpolatePos && mySegment != nullptr
