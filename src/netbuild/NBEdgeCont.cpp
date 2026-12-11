@@ -636,7 +636,8 @@ NBEdgeCont::splitAt(NBDistrictCont& dc,
                     const std::string& secondEdgeName,
                     int noLanesFirstEdge, int noLanesSecondEdge,
                     const double speed, const double friction,
-                    const int changedLeft) {
+                    const int changedLeft,
+                    const double geometryOffset) {
     if (firstEdgeName != edge->getID() && myEdges.count(firstEdgeName) != 0) {
         WRITE_ERRORF(TL("Could not insert edge '%' before split of edge '%'."), firstEdgeName, edge->getID());
         return false;
@@ -651,7 +652,9 @@ NBEdgeCont::splitAt(NBDistrictCont& dc,
 
     // build the new edges' geometries
     double geomPos = pos;
-    if (edge->hasLoadedLength()) {
+    if (geometryOffset >= 0) {
+        geomPos = geometryOffset;
+    } else if (edge->hasLoadedLength()) {
         geomPos = edge->getGeometry().nearest_offset_to_point2D(node->getPosition());
         if (geomPos <= 0) {
             geomPos = pos * edge->getGeometry().length() / edge->getLoadedLength();
@@ -666,6 +669,19 @@ NBEdgeCont::splitAt(NBDistrictCont& dc,
     // build and insert the edges
     NBEdge* one = new NBEdge(firstEdgeName, edge->myFrom, node, edge, geoms.first, noLanesFirstEdge);
     NBEdge* two = new NBEdge(secondEdgeName, node, edge->myTo, edge, geoms.second, noLanesSecondEdge);
+    if (geometryOffset >= 0) {
+        const double fraction = geometryOffset / edge->getGeometry().length();
+        const int sharedLanes = std::min({edge->getNumLanes(), noLanesFirstEdge, noLanesSecondEdge});
+        for (int i = 0; i < sharedLanes; ++i) {
+            const PositionVector& shape = edge->getLaneStruct(i).customShape;
+            const double length = shape.length();
+            if (shape.size() > 1 && length > 0) {
+                const auto laneParts = shape.splitAt(fraction * length);
+                one->setLaneShape(i, laneParts.first);
+                two->setLaneShape(i, laneParts.second);
+            }
+        }
+    }
     if (OptionsCont::getOptions().getBool("output.original-names")) {
         const std::string origID = edge->getLaneStruct(0).getParameter(SUMO_PARAM_ORIGID, edge->getID());
         if (firstEdgeName != origID) {
