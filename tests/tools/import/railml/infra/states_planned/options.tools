@@ -1,0 +1,1 @@
+input_data.xml -o out --states operational,planned tools/import/railml/railml_importInfrastructure.py
