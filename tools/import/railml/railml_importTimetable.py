@@ -62,6 +62,8 @@ def get_options(args=None, only_known=False):
                     help="Write debugging information for the given train ID")  # noqa
     op.add_argument("-w", "--waypoints", action="store_true",
                     default=False, help="write waypoints in addition to stops")
+    op.add_argument("--include-on-request", action="store_true", dest="includeOnRequest",
+                    default=False, help="also import trains that only run on request")
     op.add_argument("-v", "--verbose", action="store_true",
                     default=False, help="tell me what you are doing")
 
@@ -171,9 +173,15 @@ def readTrainParts(options, periods):
     return trainParts
 
 
+def isOnRequest(train, trainParts):
+    return any(trainParts[tpRef.ref].onRequest in ("true", "1") and trainParts[tpRef.ref].dateOK
+               for tps in train.trainPartSequence for tpRef in tps.trainPartRef)
+
+
 def readTrains(options, trainParts):
     trains = dict()  # id -> train
-    nTrains = 0 
+    nTrains = 0
+    nOnRequest = 0
     trainTypes = defaultdict(lambda : 0)
     for infile in options.infile:
         for train in parse(infile, 'train', ignoreXmlns=True):
@@ -189,13 +197,36 @@ def readTrains(options, trainParts):
                         #train.params['activePart'] = tpRef.ref
                         break
             if foundParts:
-                trains[train.id] = train
+                if not options.includeOnRequest and isOnRequest(train, trainParts):
+                    nOnRequest += 1
+                else:
+                    trains[train.id] = train
 
     if options.verbose:
         typesStr = ','.join(['%s:%s' % kv for kv in trainTypes.items()])
         nKeptOp = len([t for t in trains.values() if t.type == "operational"])
         print("Read %s trains (%s) and found %s operational trains that run on %s" % (nTrains, typesStr, nKeptOp, options.date))
+        if nOnRequest:
+            print("Excluded %s on-request trains (use --include-on-request to import them)" % nOnRequest)
     return trains
+
+
+def readCategories(options):
+    """returns a dict of category id -> vType id"""
+    categories = dict()
+    for infile in options.infile:
+        for cat in parse(infile, 'category', ignoreXmlns=True):
+            categories[cat.id] = (cat.attr_name or cat.id).replace(' ', '_')
+    return categories
+
+
+def getTrainType(options, train, trainParts, categories):
+    for tps in sorted(train.trainPartSequence, key=lambda tps: int(tps.sequence)):
+        for tpRef in tps.trainPartRef:
+            ref = trainParts[tpRef.ref].categoryRef
+            if ref in categories:
+                return categories[ref]
+    return options.vtype
 
 
 def readOCPS(options):
@@ -359,7 +390,7 @@ def chooseStops(options, train, stops, ocps):
             ocp.stopID = stopID
 
 
-def writeTrains(options, trains, trainParts, stops, ocpInfos):
+def writeTrains(options, trains, trainParts, stops, ocpInfos, categories):
     nSkipped = 0
     nJumps = 0
     trainList = []
@@ -381,11 +412,14 @@ def writeTrains(options, trains, trainParts, stops, ocpInfos):
     outfileName = options.trips if options.writeRoutes else options.output
     with sumolib.openz(outfileName, 'w') as fout:
         sumolib.writeXMLHeader(fout, "$Id$", "routes", options=options)
+        for vType in sorted(set(categories.values()) - set([options.vtype])):
+            fout.write('    <vType id="%s" vClass="rail"/>\n' % vType)
         for depart, trainID, t, ocps in trainList:
             line = next((ocp.line for ocp in ocps if ocp.active and ocp.exists), None)
             lineAttr = ' line=%s' % quoteattr(line) if line else ''
             fout.write('    <trip id="%s" depart="%s" departPos="stop" type="%s"%s>\n' % (
-                trainID, depart, options.vtype, lineAttr))
+                trainID, depart, getTrainType(options, t, trainParts, categories), lineAttr))
+
             for i, ocp in enumerate(ocps):
                 actual = ''
                 if 'actual' in ocp.timesDict:
@@ -493,7 +527,8 @@ def main(options):
     trains = readTrains(options, trainParts)
     stops = readStops(options)
     ocpInfos = readOCPS(options)
-    writeTrains(options, trains, trainParts, stops, ocpInfos)
+    categories = readCategories(options)
+    writeTrains(options, trains, trainParts, stops, ocpInfos, categories)
     if options.writeRoutes:
         duaArgs = [DUAROUTER, "-n", options.netFile,
                    "-a", ','.join(options.stopFiles),

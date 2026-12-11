@@ -42,8 +42,9 @@ NETCONVERT = sumolib.checkBinary('netconvert')
 SUMO = sumolib.checkBinary('sumo')
 IMPORTED_SIGNALS = ["main", "combined"]
 
-def get_options(args=None, only_known=False):
-    op = sumolib.options.ArgumentParser(description="Import railml infrastructure as SUMO .net.xml file")
+def get_options(args=None, only_known=False, parser=None):
+    op = parser if parser is not None else sumolib.options.ArgumentParser(
+        description="Import railml infrastructure as SUMO .net.xml file")
     op.add_argument("infile", nargs="+", category="input",
                     help="define the input data file (mandatory)")
     op.add_argument("-o", "--output-basename", category="output", dest="basename",
@@ -94,8 +95,8 @@ def get_options(args=None, only_known=False):
     options.nod = options.basename + ".nod.xml"
     options.con = options.basename + ".con.xml"
     options.poi = options.basename + ".poi.xml"
-    options.stp = options.basename + ".stop.xml"
-    options.stp_unsplit = options.basename + ".unsplit_stop.xml"
+    options.stp = options.basename + "_stop.add.xml"
+    options.stp_unsplit = options.basename + "_unsplit_stop.add.xml"
     options.sumocfg = options.basename + ".sumocfg"
     if os.name == "nt":
         # selfmade wildcard expansion which is not done by Windows cmd

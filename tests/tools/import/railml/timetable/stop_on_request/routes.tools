@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-10 13:25:07.974132 by Eclipse SUMO railml_importTimetable.py v1_29_0+0157-80a93d77044
+<!-- generated on 2026-12-10 14:16:34.190625 by Eclipse SUMO railml_importTimetable.py v1_29_0+0174-8b0586b1eac
 <configuration>
     <infile value="input_data.xml"/>
     <date value="20261203"/>
@@ -9,7 +9,9 @@
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <trip id="tr-1000" depart="08:00:00" departPos="stop" type="DEFAULT_RAILTYPE" line="EX">
+    <vType id="IC" vClass="rail"/>
+    <vType id="R" vClass="rail"/>
+    <trip id="tr-1000" depart="08:00:00" departPos="stop" type="IC" line="EX">
         <stop trainStop="ocp-A"  until="08:00:00"/>  <!-- Aachen -->
         <stop trainStop="ocp-C"  arrival="08:10:00" until="08:11:00">  <!-- Calw -->
             <param key="published.arrival" value="08:10:00"/>
@@ -17,12 +19,8 @@
         </stop>
         <stop trainStop="ocp-D"  arrival="08:20:00" duration="30" onDemand="true"/>  <!-- Dorf -->
     </trip>
-    <trip id="tr-1001" depart="09:00:00" departPos="stop" type="DEFAULT_RAILTYPE" line="EX">
+    <trip id="tr-1001" depart="09:00:00" departPos="stop" type="IC" line="EX">
         <stop trainStop="ocp-A"  until="09:00:00"/>  <!-- Aachen -->
         <stop trainStop="ocp-C"  arrival="09:10:00" duration="30"/>  <!-- Calw -->
-    </trip>
-    <trip id="tr-2000" depart="10:00:00" departPos="stop" type="DEFAULT_RAILTYPE">
-        <stop trainStop="ocp-A"  until="10:00:00"/>  <!-- Aachen -->
-        <stop trainStop="ocp-D"  arrival="10:20:00" duration="30"/>  <!-- Dorf -->
     </trip>
 </routes>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-05-09 15:21:08 by Eclipse SUMO netconvert Version v1_23_1+0031-a46029fb78e
+<!-- generated on 2026-12-11T08:44:04.158692+01:00 by Eclipse SUMO netconvert v1_29_0+0136-b6f4fba7ca0a
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -167,16 +167,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":C_w3_0" index="0" allow="pedestrian" speed="2.78" length="4.56" width="4.50" shape="92.63,112.66 91.10,112.65 88.10,112.65 86.60,111.90 86.60,108.90 86.60,107.40 88.43,107.55 89.93,107.98 91.10,108.71 91.93,109.74 92.43,111.05"/>
     </edge>
     <edge id=":E_w0" function="walkingarea">
-        <lane id=":E_w0_0" index="0" allow="pedestrian" speed="2.78" length="20.43" width="3.75" shape="200.00,91.10 200.00,89.60 200.00,112.65 200.00,108.90"/>
+        <lane id=":E_w0_0" index="0" allow="pedestrian" speed="2.78" length="20.43" width="3.75" shape="200.00,89.60 200.00,112.65 203.75,112.65 203.75,89.60"/>
     </edge>
     <edge id=":N_w0" function="walkingarea">
-        <lane id=":N_w0_0" index="0" allow="pedestrian" speed="2.78" length="20.80" width="3.00" shape="108.90,200.00 111.90,200.00 88.10,200.00 91.10,200.00"/>
+        <lane id=":N_w0_0" index="0" allow="pedestrian" speed="2.78" length="20.80" width="3.00" shape="111.90,200.00 88.10,200.00 88.10,203.00 111.90,203.00"/>
     </edge>
     <edge id=":S_w0" function="walkingarea">
-        <lane id=":S_w0_0" index="0" allow="pedestrian" speed="2.78" length="20.80" width="3.00" shape="91.10,-0.00 88.10,-0.00 111.90,-0.00 108.90,-0.00"/>
+        <lane id=":S_w0_0" index="0" allow="pedestrian" speed="2.78" length="20.80" width="3.00" shape="88.10,0.00 111.90,0.00 111.90,-3.00 88.10,-3.00"/>
     </edge>
     <edge id=":W_w0" function="walkingarea">
-        <lane id=":W_w0_0" index="0" allow="pedestrian" speed="2.78" length="20.43" width="3.00" shape="0.00,108.90 0.00,111.90 0.00,88.85 0.00,91.10"/>
+        <lane id=":W_w0_0" index="0" allow="pedestrian" speed="2.78" length="20.43" width="3.00" shape="0.00,111.90 0.00,88.85 -3.00,88.85 -3.00,111.90"/>
     </edge>
 
     <edge id="CE" from="C" to="E" priority="3">
@@ -194,11 +194,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="CN_4" index="4" allow="passenger" speed="13.89" length="87.34" shape="98.40,112.67 98.40,200.00"/>
     </edge>
     <edge id="CS" from="C" to="S" priority="2">
-        <lane id="CS_0" index="0" allow="pedestrian" speed="13.89" length="86.20" width="3.00" shape="110.40,86.28 110.40,-0.00"/>
-        <lane id="CS_1" index="1" disallow="all" speed="13.89" length="86.20" width="1.50" shape="108.15,86.24 108.15,-0.00"/>
-        <lane id="CS_2" index="2" allow="bicycle" speed="13.89" length="86.20" width="1.00" shape="106.90,86.21 106.90,-0.00"/>
-        <lane id="CS_3" index="3" allow="passenger" speed="13.89" length="86.20" shape="104.80,86.17 104.80,-0.00"/>
-        <lane id="CS_4" index="4" allow="passenger" speed="13.89" length="86.20" shape="101.60,86.11 101.60,-0.00"/>
+        <lane id="CS_0" index="0" allow="pedestrian" speed="13.89" length="86.20" width="3.00" shape="110.40,86.28 110.40,0.00"/>
+        <lane id="CS_1" index="1" disallow="all" speed="13.89" length="86.20" width="1.50" shape="108.15,86.24 108.15,0.00"/>
+        <lane id="CS_2" index="2" allow="bicycle" speed="13.89" length="86.20" width="1.00" shape="106.90,86.21 106.90,0.00"/>
+        <lane id="CS_3" index="3" allow="passenger" speed="13.89" length="86.20" shape="104.80,86.17 104.80,0.00"/>
+        <lane id="CS_4" index="4" allow="passenger" speed="13.89" length="86.20" shape="101.60,86.11 101.60,0.00"/>
     </edge>
     <edge id="CW" from="C" to="W" priority="3">
         <lane id="CW_0" index="0" allow="pedestrian" speed="13.89" length="86.60" width="2.25" shape="86.60,89.97 0.00,89.97"/>
@@ -222,11 +222,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="NC_4" index="4" allow="passenger" speed="13.89" length="85.67" shape="101.60,200.00 101.60,117.08"/>
     </edge>
     <edge id="SC" from="S" to="C" priority="2">
-        <lane id="SC_0" index="0" allow="pedestrian" speed="13.89" length="85.96" width="3.00" shape="89.60,-0.00 89.60,85.88"/>
-        <lane id="SC_1" index="1" disallow="all" speed="13.89" length="85.96" width="1.50" shape="91.85,-0.00 91.85,85.92"/>
-        <lane id="SC_2" index="2" allow="bicycle" speed="13.89" length="85.96" width="1.00" shape="93.10,-0.00 93.10,85.95"/>
-        <lane id="SC_3" index="3" allow="passenger" speed="13.89" length="85.96" shape="95.20,-0.00 95.20,85.99"/>
-        <lane id="SC_4" index="4" allow="passenger" speed="13.89" length="85.96" shape="98.40,-0.00 98.40,86.05"/>
+        <lane id="SC_0" index="0" allow="pedestrian" speed="13.89" length="85.96" width="3.00" shape="89.60,0.00 89.60,85.88"/>
+        <lane id="SC_1" index="1" disallow="all" speed="13.89" length="85.96" width="1.50" shape="91.85,0.00 91.85,85.92"/>
+        <lane id="SC_2" index="2" allow="bicycle" speed="13.89" length="85.96" width="1.00" shape="93.10,0.00 93.10,85.95"/>
+        <lane id="SC_3" index="3" allow="passenger" speed="13.89" length="85.96" shape="95.20,0.00 95.20,85.99"/>
+        <lane id="SC_4" index="4" allow="passenger" speed="13.89" length="85.96" shape="98.40,0.00 98.40,86.05"/>
     </edge>
     <edge id="WC" from="W" to="C" priority="3">
         <lane id="WC_0" index="0" allow="pedestrian" speed="13.89" length="86.60" width="3.00" shape="0.00,110.40 86.60,110.40"/>
@@ -258,14 +258,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="9"  response="01100111111001100001000100" foes="01100111111001110001110110" cont="1"/>
         <request index="10" response="00110000000000001100000000" foes="00111000100000001100000000" cont="1"/>
         <request index="11" response="10100000000000000001001100" foes="10101000100000001001111110" cont="0"/>
-        <request index="12" response="10100000000000000001001100" foes="10101000100000001001111110" cont="0"/>
+        <request index="12" response="10100000000000000001000100" foes="10101000100000001001111110" cont="0"/>
         <request index="13" response="01100111010000000001000100" foes="01100111010000000001110100" cont="1"/>
         <request index="14" response="01100110010000000000000000" foes="01100110010000000001000100" cont="1"/>
         <request index="15" response="11000000000000000000000000" foes="11000000000000001000000010" cont="1"/>
         <request index="16" response="10100000000100000000000100" foes="10100001000110001000110110" cont="0"/>
         <request index="17" response="10010110000001110111000100" foes="10010111000001111111110110" cont="1"/>
         <request index="18" response="11000000110000000000000000" foes="11000000110010001000110010" cont="1"/>
-        <request index="19" response="10100000000100000001000100" foes="10100000100110001001110110" cont="0"/>
+        <request index="19" response="10100000000100000000000100" foes="10100000100110001001110110" cont="0"/>
         <request index="20" response="10100000000100000001000100" foes="10100000100110001001110110" cont="0"/>
         <request index="21" response="10010000000001110101000100" foes="10010000000001110101110110" cont="1"/>
         <request index="22" response="00000000000000000000000000" foes="00001000100000010011111111" cont="0"/>

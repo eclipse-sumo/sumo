@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-08-01 13:22:28 by Eclipse SUMO netconvert Version v1_24_0+0105-e209ab84cb0
+<!-- generated on 2026-12-11T08:44:05.612384+01:00 by Eclipse SUMO netconvert v1_29_0+0136-b6f4fba7ca0a
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -84,16 +84,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":C_w4_0" index="0" allow="pedestrian" speed="2.78" length="0.31" width="4.50" shape="106.76,10.34 102.28,9.91 101.98,9.88 106.45,10.31"/>
     </edge>
     <edge id=":E_w0" function="walkingarea">
-        <lane id=":E_w0_0" index="0" allow="pedestrian" speed="2.78" length="14.30" width="1.50" shape="202.13,27.42 202.13,28.92 202.13,13.12 202.13,14.62"/>
+        <lane id=":E_w0_0" index="0" allow="pedestrian" speed="2.78" length="14.30" width="1.50" shape="202.13,28.92 202.13,13.12 203.63,13.12 203.63,28.92"/>
     </edge>
     <edge id=":N_w0" function="walkingarea">
-        <lane id=":N_w0_0" index="0" allow="pedestrian" speed="2.78" length="7.90" width="1.50" shape="188.78,72.03 188.06,73.34 192.56,65.10 191.84,66.41"/>
+        <lane id=":N_w0_0" index="0" allow="pedestrian" speed="2.78" length="7.90" width="1.50" shape="188.06,73.34 192.56,65.10 193.88,65.82 189.37,74.06"/>
     </edge>
     <edge id=":S_w0" function="walkingarea">
-        <lane id=":S_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="0.31,-3.19 0.50,-5.18 -0.50,5.18 -0.31,3.19"/>
+        <lane id=":S_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="0.50,-5.18 -0.50,5.18 -2.49,4.98 -1.49,-5.37"/>
     </edge>
     <edge id=":W_w0" function="walkingarea">
-        <lane id=":W_w0_0" index="0" allow="pedestrian" speed="2.78" length="14.30" width="1.50" shape="2.13,14.62 2.13,13.12 2.13,28.92 2.13,27.42"/>
+        <lane id=":W_w0_0" index="0" allow="pedestrian" speed="2.78" length="14.30" width="1.50" shape="2.13,13.12 2.13,28.92 0.63,28.92 0.63,13.12"/>
     </edge>
 
     <edge id="CE" from="C" to="E" priority="2">
