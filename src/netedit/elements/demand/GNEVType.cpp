@@ -248,10 +248,12 @@ GNEVType::getAttribute(SumoXMLAttr key) const {
         case SUMO_ATTR_DECEL:
         case SUMO_ATTR_APPARENTDECEL:
         case SUMO_ATTR_EMERGENCYDECEL:
-        case SUMO_ATTR_SIGMA:
         case SUMO_ATTR_TAU:
             // this CFM has default values
             return getCFParamString(key, myTagProperty->getDefaultStringValue(key));
+        case SUMO_ATTR_SIGMA:
+            return getCFParamString(key, cfModel == SUMO_TAG_CF_RAIL ? toString(getDefaultImperfection(SVC_RAIL))
+                                    : myTagProperty->getDefaultStringValue(key));
         // JM Attributes
         case SUMO_ATTR_JM_CROSSING_GAP:
         case SUMO_ATTR_JM_IGNORE_KEEPCLEAR_TIME:

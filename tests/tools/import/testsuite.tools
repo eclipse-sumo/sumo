@@ -11,5 +11,8 @@ MATSim
 GTFS
 dxf
 
+# tools for importing railML
+railml
+
 # tools for importing CityBrain data
 citybrain
