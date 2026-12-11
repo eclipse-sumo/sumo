@@ -1,0 +1,3 @@
+Warning: Discarding unknown compound 'bus' in type 'bus|highway.residential' (first occurrence for edge '101').
+Warning: Discarding unknown compound 'psv' in type 'highway.residential|psv' (first occurrence for edge '102').
+Warning: Discarding unknown compound 'psv' in type 'highway.pedestrian|psv' (first occurrence for edge '105').
