@@ -650,7 +650,7 @@ This ensures good sidewalk coverage but may lead to double-sidewalks if OSM mode
 
 By setting option **--osm.sidewalks**, all sidewalk data from OSM will be loaded. When combined with a typemap such as {{SUMO_HOME}}/data/osmNetconvertPedestrians.typ.xml, the typemap will only be used to configure sidewalk widths but no extra sidewalks will be added.
 
-When **--osm.sidewalks** is set, by setting option **--osm.crossings** the "highway=crossing" tags will be loaded and crossings will be generated.
+When **--osm.sidewalks** is set, by setting option **--osm.crossings** the "highway=crossing" tags will be loaded and crossings will be generated. SUMO skips tagged crossings at nodes with `crossing=no`.
 
 This definition style prevents double-sidewalks but may lead to missing sidewalks wherever OSM modelers did not add sidewalk information.
 
