@@ -523,7 +523,7 @@ def collectTrains(options, trains, trainParts, stops):
             ocps = [o for o in ocps if not o.isWaypoint]
         if not any([o for o in ocps if o.exists]):
             nSkipped += 1
-        elif not ocps:
+        elif not ocps or depart is None:
             nSkipped += 1
         else:
             trainList.append((depart, trainID, t, ocps))
