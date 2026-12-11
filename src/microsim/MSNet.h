@@ -956,6 +956,9 @@ protected:
     /// @name data needed for computing performance values
     /// @{
 
+    /// @brief Whether to flush output streams after each simulation step
+    bool myFlushOutput;
+
     /// @brief Information whether the simulation duration shall be logged
     bool myLogExecutionTime;
 

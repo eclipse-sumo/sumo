@@ -65,6 +65,7 @@
             <xsd:element name="output.column-header" type="strOptionType" minOccurs="0"/>
             <xsd:element name="output.column-separator" type="strOptionType" minOccurs="0"/>
             <xsd:element name="human-readable-time" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="output.flush" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="netstate-dump" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="netstate-dump.empty-edges" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="netstate-dump.precision" type="intOptionType" minOccurs="0"/>
