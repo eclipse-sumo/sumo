@@ -6,3 +6,6 @@ waypoints
 no_waypoints
 
 input_errors
+
+# coordinates with epsgCode are converted to WGS84
+epsg
