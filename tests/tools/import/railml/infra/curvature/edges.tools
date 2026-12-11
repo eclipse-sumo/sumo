@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11 18:26:05.968948 by Eclipse SUMO railml_importInfrastructure.py v0.0.0
+<!-- generated on 2026-12-11 18:28:57.096852 by Eclipse SUMO railml_importInfrastructure.py v0.0.0
 <configuration>
     <infile value="input_data.xml"/>
     <output-basename value="out"/>
@@ -9,12 +9,20 @@
 -->
 
 <edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
-    <edge id="tr1" from="tb1" to="te1" shape="42100.0,0.0 42200.0,0.0 42260.0,0.0 42600.0,0.0" type="None" distance="42100.0" length="500.0">
-        <split id="s1_s1" pos="100.0"  speed="22.22"/>
+    <edge id="tr1" from="tb1" to="te1" shape="42100.0,0.0 42200.0,0.0 42260.0,0.0 42360.0,0.0 42600.0,0.0" type="None" distance="42100.0" length="500.0">
+        <split id="r2_s1_s1" pos="100.0"  speed="22.22"/>
         <split id="s2_s2" pos="160.0"  speed="16.67"/>
+        <split id="r3" pos="260.0"  speed="16.67"/>
     </edge>
-    <edge id="-tr1" from="te1" to="tb1" shape="42600.0,0.0 42260.0,0.0 42200.0,0.0 42100.0,0.0" type="None" distance="-42100.0" length="500.0">
-        <split id="s2_s2" pos="240.0"  speed="16.67"/>
-        <split id="s1_s1" pos="300.0"  speed="22.22"/>
+    <edge id="tr1" from="tb1" to="r2_s1_s1" curvature="0.001"/>
+    <edge id="tr1.100" from="r2_s1_s1" to="s2_s2" curvature="-0.002"/>
+    <edge id="tr1.160" from="s2_s2" to="r3" curvature="-0.002"/>
+    <edge id="-tr1" from="te1" to="tb1" shape="42600.0,0.0 42360.0,0.0 42260.0,0.0 42200.0,0.0 42100.0,0.0" type="None" distance="-42100.0" length="500.0">
+        <split id="r3" pos="240.0" />
+        <split id="s2_s2" pos="340.0"  speed="16.67"/>
+        <split id="r2_s1_s1" pos="400.0"  speed="22.22"/>
     </edge>
+    <edge id="-tr1.240" from="r3" to="s2_s2" curvature="0.002"/>
+    <edge id="-tr1.340" from="s2_s2" to="r2_s1_s1" curvature="0.002"/>
+    <edge id="-tr1.400" from="r2_s1_s1" to="tb1" curvature="-0.001"/>
 </edges>
