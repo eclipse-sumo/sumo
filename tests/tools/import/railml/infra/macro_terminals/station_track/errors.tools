@@ -1,2 +1,3 @@
-Warning: Edge's 'platform' from- and to-node are at the same position.
-Warning: Edge's '-platform' from- and to-node are at the same position.
+Warning: Connection 'east_0->railml_macro_C_from_east_end_0' is only 0.00m short.
+Warning: Connection '-spur_0->railml_macro_B_from_spur_begin_0' is only 0.09m short.
+Warning: Connection 'railml_macro_A_to_west_begin_0->west_0' is only 0.00m short.

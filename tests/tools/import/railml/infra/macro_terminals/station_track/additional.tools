@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11T18:08:26.822187+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<!-- generated on 2026-12-11T18:08:27.868750+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -32,6 +32,7 @@
     <railway>
         <railway.topology.repair.stop-turn value="true"/>
         <railway.topology.all-bidi value="true"/>
+        <railway.topology.all-bidi.input-file value="out.bidi.txt"/>
     </railway>
 
     <report>
@@ -42,6 +43,9 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
-    <trainStop id="-platform@B" name="Station B" lane="-platform_0" startPos="0.00" endPos="0.00" friendlyPos="true"/>
-    <trainStop id="platform@B" name="Station B" lane="platform_0" startPos="0.00" endPos="0.00" friendlyPos="true"/>
+    <trainStop id="-platform@B" name="Station B" lane="-platform_0" startPos="0.00" endPos="200.00" friendlyPos="true"/>
+    <trainStop id="platform@B" name="Station B" lane="platform_0" startPos="0.00" endPos="200.00" friendlyPos="true"/>
+    <trainStop id="railml_macro_A@A" name="Station A" lane="railml_macro_A_0" startPos="0.00" endPos="200.00" friendlyPos="true"/>
+    <trainStop id="railml_macro_C@C" name="Station C" lane="railml_macro_C_0" startPos="0.00" endPos="200.00" friendlyPos="true"/>
+    <trainStop id="railml_macro_D@D" name="Station D" lane="railml_macro_D_0" startPos="0.00" endPos="200.00" friendlyPos="true"/>
 </additional>
