@@ -1,0 +1,12 @@
+relative=false literal space: [0, 0, 0, 0, 1] environment retained=True
+relative=false encoded space: [0, 0, 1, 0, 1] environment retained=True
+relative=false encoded percent: [0, 0, 1, 0, 1] environment retained=True
+relative=false encoded semicolon: [0, 0, 1, 0, 1] environment retained=True
+relative=false environment: [0, 0, 1, 0, 1] environment retained=True
+relative=true literal space: [0, 0, 0, 0, 1] environment retained=True
+relative=true encoded space: [0, 0, 1, 0, 1] environment retained=True
+relative=true encoded percent: [0, 0, 1, 0, 1] environment retained=True
+relative=true encoded semicolon: [0, 0, 1, 0, 1] environment retained=True
+relative=true environment: [0, 0, 1, 0, 1] environment retained=True
+encoded filename list: [0, 0, 1, 0, 1]
+command line literal percent: [0, 0]
