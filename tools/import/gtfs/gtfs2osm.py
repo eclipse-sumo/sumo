@@ -485,8 +485,8 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
 def process(options, net):
     gtfsZip = zipfile.ZipFile(sumolib.openz(options.gtfs, mode="rb", tryGZip=False, printErrors=True))
     try:
-        routes, trips_on_day, shapes, stops, stop_times = gtfsutils.import_gtfs(options, gtfsZip)
-        veh_cats = gtfsutils.load_vehicle_categories(gtfsZip)
+        routes, trips_on_day, shapes, stops, stop_times, veh_cats = gtfsutils.import_gtfs(
+            options, gtfsZip, include_vehicle_categories=True)
     finally:
         gtfsZip.fp.close()
     if options.mergedCSVOutput:
