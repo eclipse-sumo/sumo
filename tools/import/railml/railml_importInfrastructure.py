@@ -80,6 +80,9 @@ def get_options(args=None, only_known=False, parser=None):
     op.add_argument("--train-category", dest="trainCategory",
                     help="use the speed of the given train category from the infraAttributes referenced by "
                     "speedChange/@profileRef (use 'max' for the maximum of all defined categories)")
+    op.add_argument("-w", "--waypoints", action="store_true", dest="waypoints",
+                    default=False, help="also write trainStops for block posts and other control points that "
+                    "can be used as waypoints by the timetable import")
     op.add_argument("--test-config", action="store_true", category="output", default=False, dest="testConfig",
                     help="Generate random traffic and a sumocfg for testing the network")
 
@@ -1002,7 +1005,7 @@ def main(options):
                     for crossSection in track.trackTopology[0].crossSections[0].crossSection:
                         if crossSection.ocpRef in ocps:
                             ocpCode, ocpName, ocpType = ocps[crossSection.ocpRef]
-                            if ocpType in ['station', 'stoppingPoint']:
+                            if ocpType in ['station', 'stoppingPoint'] or (options.waypoints and ocpType == 'blockPost'):
                                 endPos = float(crossSection.pos) - startOffset
                                 stationName = ocpCode
                                 if not stationName:
@@ -1031,6 +1034,8 @@ def main(options):
                                     stopPos = getStopPositions(options, track, "down", endPos)
                                     trainStops.append(("-" + stopID, "-" + track.id, stopPos,
                                                        -kilometrageSign))
+                                # block posts get a different color than regular stops
+                                stopColor = ' color="orange"' if ocpType == 'blockPost' else ''
                                 for stopID, edge, endPos, kmSign in trainStops:
                                     # kmDir: whether kilometrage increases or decreases when driving along the stop edge
                                     # make a copy because these parametesr are added per direction
@@ -1042,8 +1047,8 @@ def main(options):
                                             + 4 * ' ' + '</trainStop')
                                     startPos = max(0, endPos - options.stopLength)
                                     endPos = min(endPos, length)
-                                    fstp.write('    <trainStop id="%s" lane="%s_0" startPos="%.2f" endPos="%.2f" name="%s" friendlyPos="true"%s>\n' % (
-                                        stopID, edge, startPos, endPos, stationName, paramsClose))
+                                    fstp.write('    <trainStop id="%s" lane="%s_0" startPos="%.2f" endPos="%.2f" name="%s" friendlyPos="true"%s%s>\n' % (
+                                        stopID, edge, startPos, endPos, stationName, stopColor, paramsClose))
 
                 # write briges and rivers (pois)
                 if track.trackElements and track.trackElements[0].bridges:

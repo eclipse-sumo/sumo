@@ -24,7 +24,8 @@ import sys
 import subprocess
 from collections import defaultdict
 import glob
-from datetime import datetime
+from datetime import datetime, timedelta
+import re
 
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
@@ -47,7 +48,9 @@ def get_options(args=None, only_known=False):
                     help="load net for validating routes")
     op.add_argument("-a", "--stop-files", category="input", dest="stopFiles", type=op.additional_file_list,
                     help="load known stops for filtering the written output")
-    op.add_argument("--date", category="input", help="define the day to import, format: 'YYYYMMDD'")
+    op.add_argument("--date", category="input",
+                    help="define the day(s) to import: 'YYYYMMDD', a range 'YYYYMMDD-YYYYMMDD', "
+                    "'first' (first day of the timetable) or 'all' (mandatory)")
     op.add_argument("--vtype", category="output", default="DEFAULT_RAILTYPE",
                     help="define the vehicle type name")
     op.add_argument("-o", "--output-file", category="output", dest="output", required=True,
@@ -56,8 +59,12 @@ def get_options(args=None, only_known=False):
                     default=False, help="write complete routes instead of trips")
     op.add_argument("--use-trackinfo", action="store_true", dest="useTrackInfo",
                     default=False, help="write waypoints in addition to stops")
+    op.add_argument("--enforce-waypoint-time", action="store_true", dest="enforceWaypointTime",
+                    default=False, help="Ensure that trains do not pass a waypoint before the scheduled time")
     op.add_argument("--priority-factor", type=float, dest="rpFactor",
                     help="Take into account edge routingType values scaled by FLOAT (routingTypes must correspond to integers in [0,4])")  # noqa
+    op.add_argument("--min-stop-duration", dest="minStopTime", default=30, type=op.time,
+                    help="Define minimim stop duration if not set in the input")
     op.add_argument("--debug-train", dest="debugTrainID",
                     help="Write debugging information for the given train ID")  # noqa
     op.add_argument("-w", "--waypoints", action="store_true",
@@ -73,12 +80,10 @@ def get_options(args=None, only_known=False):
         print(e, file=sys.stderr)
         sys.exit(1)
 
-    if options.date:
-        options.date = datetime.strptime(options.date, "%Y%m%d")
     if os.name == "nt":
         # selfmade wildcard expansion which is not done by Windows cmd
         options.infile = sum([glob.glob(f) for f in options.infile], [])
-    
+
     if options.stopFiles:
         options.stopFiles = options.stopFiles.split(',')
 
@@ -93,6 +98,7 @@ def get_options(args=None, only_known=False):
         print("Error: option --write-routes requires option --net-file", file=sys.stderr)
         sys.exit(1)
 
+    options.dateSpec = options.date
     options.trips = sumolib.miscutils.getBaseName(options.output) + ".trips.xml"
     return options
 
@@ -141,11 +147,46 @@ def readPeriods(options):
     if options.verbose:
         print("Read operating %s periods between %s and %s" % (len(periods), minDate, maxDate))
 
-    if options.date is None:
-        options.date = minDate
-        if options.verbose:
-            print("Option --date is not set. Using first day (%s)" % options.date)
+    options.dates = resolveDates(options.dateSpec, minDate, maxDate)
     return periods
+
+
+def resolveDates(spec, minDate, maxDate):
+    """convert the --date option into a list of dates, exits with an error message if it is not usable"""
+    if minDate is None:
+        print("Error: The input does not define any operating periods.", file=sys.stderr)
+        sys.exit(1)
+    rangeStr = "%s to %s" % (minDate.strftime("%Y%m%d"), maxDate.strftime("%Y%m%d"))
+    if spec is None:
+        print("Error: Option --date is mandatory. The timetable is valid from %s. Use 'first', 'all', "
+              "YYYYMMDD or YYYYMMDD-YYYYMMDD." % rangeStr, file=sys.stderr)
+        sys.exit(1)
+    try:
+        if spec == "first":
+            start = end = minDate
+        elif spec == "all":
+            start, end = minDate, maxDate
+        else:
+            parts = spec.split('-')
+            if len(parts) > 2:
+                raise ValueError
+            start = datetime.strptime(parts[0], "%Y%m%d")
+            end = datetime.strptime(parts[-1], "%Y%m%d")
+    except ValueError:
+        print("Error: Invalid value '%s' for option --date. Use 'first', 'all', YYYYMMDD or YYYYMMDD-YYYYMMDD." %
+              spec, file=sys.stderr)
+        sys.exit(1)
+    if end < start:
+        print("Error: Invalid date range '%s' (end is before start)." % spec, file=sys.stderr)
+        sys.exit(1)
+    if start < minDate or end > maxDate:
+        print("Warning: Option --date '%s' exceeds the timetable validity (%s)." % (spec, rangeStr), file=sys.stderr)
+    return [start + timedelta(days=i) for i in range((end - start).days + 1)]
+
+
+def dayTime(time, day):
+    """prefix a time with the day number (SUMO time format d:h:m:s) when it is not on the first day"""
+    return time if day == 0 or not time else "%s:%s" % (day, time)
 
 
 def dateMatch(op, date):
@@ -299,6 +340,28 @@ def getKmDir(kms, i):
     return None
 
 
+def parseDuration(value):
+    """convert an ISO 8601 duration (e.g. PT1M30S) to seconds"""
+    if not value:
+        return None
+    m = re.match(r"^P(?:(\d+)Y)?(?:(\d+)M)?(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?)?$", value)
+    if not m:
+        print("Warning: Ignoring invalid duration '%s'." % value, file=sys.stderr)
+        return 0.
+    y, mo, d, h, mi, sec = [float(g) if g else 0. for g in m.groups()]
+    return ((((y * 12 + mo) * 30 + d) * 24 + h) * 60 + mi) * 60 + sec
+
+
+def getStopTimes(ocp):
+    """returns (minimalTime, operationalReserve, additionalReserve) in seconds
+       from ocpTT/stopDescription/stopTimes"""
+    for sd in ocp.stopDescription or []:
+        for st in sd.stopTimes or []:
+            return (parseDuration(st.minimalTime), parseDuration(st.operationalReserve),
+                    parseDuration(st.additionalReserve))
+    return None, None, None
+
+
 def getOCPSection(ocp):
     if ocp.sectionTT and ocp.sectionTT[0].trackRef:
         return ocp.sectionTT[0].trackRef[0].ref
@@ -390,9 +453,9 @@ def chooseStops(options, train, stops, ocps):
             ocp.stopID = stopID
 
 
-def writeTrains(options, trains, trainParts, stops, ocpInfos, categories):
+def collectTrains(options, trains, trainParts, stops):
+    """returns the sorted list of trains to write and the number of skipped trains"""
     nSkipped = 0
-    nJumps = 0
     trainList = []
     for trainID, t in trains.items():
         if t.type == "commercial":
@@ -408,111 +471,156 @@ def writeTrains(options, trains, trainParts, stops, ocpInfos, categories):
         else:
             trainList.append((depart, trainID, t, ocps))
     trainList.sort(key=lambda x: x[0])
+    return trainList, nSkipped
 
+
+def writeTrains(options, periods, stops, ocpInfos, categories):
+    nSkipped = 0
+    nJumps = 0
     outfileName = options.trips if options.writeRoutes else options.output
     with sumolib.openz(outfileName, 'w') as fout:
         sumolib.writeXMLHeader(fout, "$Id$", "routes", options=options)
         for vType in sorted(set(categories.values()) - set([options.vtype])):
             fout.write('    <vType id="%s" vClass="rail"/>\n' % vType)
-        for depart, trainID, t, ocps in trainList:
-            line = next((ocp.line for ocp in ocps if ocp.active and ocp.exists), None)
-            lineAttr = ' line=%s' % quoteattr(line) if line else ''
-            fout.write('    <trip id="%s" depart="%s" departPos="stop" type="%s"%s>\n' % (
-                trainID, depart, getTrainType(options, t, trainParts, categories), lineAttr))
-
-            for i, ocp in enumerate(ocps):
-                actual = ''
-                if 'actual' in ocp.timesDict:
-                    started = ocp.timesDict['actual'].arrival
-                    if started:
-                        actual += ' started="%s"' % started
-                    ended = ocp.timesDict['actual'].departure
-                    if ended:
-                        actual += ' ended="%s"' % ended
-                arrival = ocp.timesDict['scheduled'].arrival
-                if arrival:
-                    arrival = ' arrival="%s"' % arrival
-                else:
-                    arrival = ''
-                until = ocp.timesDict['scheduled'].departure
-                if until:
-                    until = ' until="%s"' % until
-                elif not ocp.isWaypoint:
-                    until = ' duration="30"'
-
-                speed = ''
-                if ocp.isWaypoint:
-                    speed = ' speed="999"'
-                lineAttr = ''
-                if ocp.active and ocp.exists and ocp.line != line:
-                    line = ocp.line
-                    if line:
-                        lineAttr = ' line=%s' % quoteattr(line)
-
-                commentStart = ''
-                commentEnd = ''
-                if not ocp.active:
-                    commentStart = '!--'
-                    commentEnd = '--'
-                elif not ocp.exists:
-                    commentStart = '!--'
-                    commentEnd = ' MISSING_STOP --'
-
-                jumpAttr = ''
-                if options.net and ocp.exists and ocp.active:
-                    # find next valid stop (that is not commented out) and check connectivity
-                    ocpID2 = None
-                    for ocp2 in ocps[i + 1:]:
-                        if ocp2.exists and ocp2.active:
-                            ocpID2 = ocp2.stopID
-                            break
-                    if ocpID2:
-                        stop1 = stops[ocp.stopID]
-                        stop2 = stops[ocpID2]
-                        fromEdge = options.net.getEdge(sumolib.net.lane2edge(stop1.lane))
-                        toEdge = options.net.getEdge(sumolib.net.lane2edge(stop2.lane))
-                        path, cost = options.net.getFastestPath(fromEdge, toEdge, vClass="rail", reversalPenalty=300,
-                                fromPos=float(stop1.endPos), toPos=float(stop2.endPos))
-                        if not path:
-                            jumpAttr = ' jump="0"'
-                            nJumps += 1
-                            if options.verbose:
-                                print("No connection for train '%s' between stops '%s' and '%s'" % (
-                                    trainID, ocp.stopID, ocpID2))
-                onDemand = ''
-                if ocp.stopDescription and ocp.stopDescription[0].stopOnRequest == "true":
-                    onDemand += ' onDemand="true"'
-                                
-                stopParams = []
-                if 'published' in ocp.timesDict:
-                    published = ocp.timesDict['published']
-                    if published.arrival:
-                        stopParams.append(("published.arrival", published.arrival))
-                    if published.departure:
-                        stopParams.append(("published.departure", published.departure))
-
-                extra = '  <!-- %s -->' % ocpInfos[ocp.ocpRef].attr_name
-
-                if stopParams and not commentStart:
-                    fout.write(' ' * 8 + '<stop trainStop="%s" %s%s%s%s%s%s%s>%s\n' % (
-                        ocp.stopID, arrival, until, actual, speed, lineAttr, jumpAttr, onDemand, extra))
-                    for kv in stopParams:
-                        fout.write(' ' * 12 + '<param key="%s" value="%s"/>\n' % kv)
-                    fout.write(' ' * 8 + '</stop>\n')
-                else:
-                    fout.write(' ' * 8 + '<%sstop trainStop="%s" %s%s%s%s%s%s%s/%s>%s\n' % (
-                        commentStart, ocp.stopID, arrival, until, actual, speed, lineAttr, jumpAttr, onDemand, commentEnd, extra))
-
-            for kv in t.params.items():
-                fout.write(' ' * 8 + '<param key="%s" value="%s"/>\n' % kv)
-
-            fout.write('    </trip>\n')
+        for day, date in enumerate(options.dates):
+            # the ocp objects are modified in place so each day has to be written before reading the next
+            options.date = date
+            trainParts = readTrainParts(options, periods)
+            trains = readTrains(options, trainParts)
+            trainList, skipped = collectTrains(options, trains, trainParts, stops)
+            nSkipped += skipped
+            nJumps += writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categories)
         fout.write('</routes>\n')
 
     if options.verbose and nSkipped > 0:
         print("Skipped %s trains without stops or waypoints" % nSkipped)
     if options.verbose and nJumps > 0:
         print("Added %s jumps between unconnected stops" % nJumps)
+
+
+def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categories):
+    nJumps = 0
+    suffix = date2suffix(options, day)
+    for depart, trainID, t, ocps in trainList:
+        line = next((ocp.line for ocp in ocps if ocp.active and ocp.exists), None)
+        lineAttr = ' line=%s' % quoteattr(line) if line else ''
+        fout.write('    <trip id="%s%s" depart="%s" departPos="stop" type="%s"%s>\n' % (
+            trainID, suffix, dayTime(depart, day), getTrainType(options, t, trainParts, categories), lineAttr))
+
+        for i, ocp in enumerate(ocps):
+            actual = ''
+            if 'actual' in ocp.timesDict:
+                started = dayTime(ocp.timesDict['actual'].arrival, day)
+                if started:
+                    actual += ' started="%s"' % started
+                ended = dayTime(ocp.timesDict['actual'].departure, day)
+                if ended:
+                    actual += ' ended="%s"' % ended
+            arrival = dayTime(ocp.timesDict['scheduled'].arrival, day)
+            if arrival:
+                arrival = ' arrival="%s"' % arrival
+            else:
+                arrival = ''
+            stopParams = []
+            until = dayTime(ocp.timesDict['scheduled'].departure, day)
+            if until:
+                if ocp.isWaypoint and not options.enforceWaypointTime:
+                    # do not enforce passing time
+                    stopParams.append(("scheduled", "%s" % until))
+                    until = ''
+                else:
+                    until = ' until="%s"' % until
+            else:
+                until = ''
+
+            minimalTime, operationalReserve, additionalReserve = getStopTimes(ocp)
+            duration = options.minStopTime if minimalTime is None else minimalTime
+            if additionalReserve is not None:
+                duration += additionalReserve
+            if operationalReserve is not None:
+                stopParams.append(("operationalReserve", "%s" % operationalReserve))
+            if additionalReserve is not None:
+                stopParams.append(("additionalReserve", "%s" % additionalReserve))
+            if duration > 0 and not ocp.isWaypoint:
+                until += ' duration="%s"' % duration
+
+            speed = ''
+            if ocp.isWaypoint:
+                speed = ' speed="999"'
+            lineAttr = ''
+            if ocp.active and ocp.exists and ocp.line != line:
+                line = ocp.line
+                if line:
+                    lineAttr = ' line=%s' % quoteattr(line)
+
+            commentStart = ''
+            commentEnd = ''
+            if not ocp.active:
+                commentStart = '!--'
+                commentEnd = '--'
+            elif not ocp.exists:
+                commentStart = '!--'
+                commentEnd = ' MISSING_STOP --'
+
+            jumpAttr = ''
+            if options.net and ocp.exists and ocp.active:
+                # find next valid stop (that is not commented out) and check connectivity
+                ocpID2 = None
+                for ocp2 in ocps[i + 1:]:
+                    if ocp2.exists and ocp2.active:
+                        ocpID2 = ocp2.stopID
+                        break
+                if ocpID2:
+                    stop1 = stops[ocp.stopID]
+                    stop2 = stops[ocpID2]
+                    fromEdge = options.net.getEdge(sumolib.net.lane2edge(stop1.lane))
+                    toEdge = options.net.getEdge(sumolib.net.lane2edge(stop2.lane))
+                    path, cost = options.net.getFastestPath(fromEdge, toEdge, vClass="rail", reversalPenalty=300,
+                            fromPos=float(stop1.endPos), toPos=float(stop2.endPos))
+                    if not path:
+                        jumpAttr = ' jump="0"'
+                        nJumps += 1
+                        if options.verbose:
+                            print("No connection for train '%s' between stops '%s' and '%s'" % (
+                                trainID, ocp.stopID, ocpID2))
+            onDemand = ''
+            if ocp.stopDescription and ocp.stopDescription[0].stopOnRequest == "true":
+                onDemand += ' onDemand="true"'
+
+            stopParams = []
+            if 'published' in ocp.timesDict:
+                published = ocp.timesDict['published']
+                if published.arrival:
+                    stopParams.append(("published.arrival", dayTime(published.arrival, day)))
+                if published.departure:
+                    stopParams.append(("published.departure", dayTime(published.departure, day)))
+
+            if ocp.stopDescription and ocp.stopDescription[0].commercial == "false":
+                stopParams.append(("commercial", "false"))
+                if ocp.stopDescription[0].operationalStopOrdered in ("true", "1"):
+                    stopParams.append(("operationalStopOrdered", "true"))
+
+            extra = '  <!-- %s -->' % ocpInfos[ocp.ocpRef].attr_name
+
+            if stopParams and not commentStart:
+                fout.write(' ' * 8 + '<stop trainStop="%s" %s%s%s%s%s%s%s>%s\n' % (
+                    ocp.stopID, arrival, until, actual, speed, lineAttr, jumpAttr, onDemand, extra))
+                for kv in stopParams:
+                    fout.write(' ' * 12 + '<param key="%s" value="%s"/>\n' % kv)
+                fout.write(' ' * 8 + '</stop>\n')
+            else:
+                fout.write(' ' * 8 + '<%sstop trainStop="%s" %s%s%s%s%s%s%s/%s>%s\n' % (
+                    commentStart, ocp.stopID, arrival, until, actual, speed, lineAttr, jumpAttr, onDemand, commentEnd, extra))
+
+        for kv in t.params.items():
+            fout.write(' ' * 8 + '<param key="%s" value="%s"/>\n' % kv)
+
+        fout.write('    </trip>\n')
+    return nJumps
+
+
+def date2suffix(options, day):
+    return "_" + options.dates[day].strftime("%Y%m%d") if len(options.dates) > 1 else ""
 
 
 def main(options):
@@ -523,12 +631,10 @@ def main(options):
             options.preferences[str(i)] = alpha * 1 / (1 + options.rpFactor) + (1 - alpha)
 
     periods = readPeriods(options)
-    trainParts = readTrainParts(options, periods)
-    trains = readTrains(options, trainParts)
     stops = readStops(options)
     ocpInfos = readOCPS(options)
     categories = readCategories(options)
-    writeTrains(options, trains, trainParts, stops, ocpInfos, categories)
+    writeTrains(options, periods, stops, ocpInfos, categories)
     if options.writeRoutes:
         duaArgs = [DUAROUTER, "-n", options.netFile,
                    "-a", ','.join(options.stopFiles),

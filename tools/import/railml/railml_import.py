@@ -74,13 +74,19 @@ if __name__ == "__main__":
     infra_opts = railml_importInfrastructure.get_options(sys.argv[1:], only_known=True, parser=parser)
     infra_opts.bidi = True
     infra_opts.stopReversals = True
+    infra_opts.waypoints = True
+
     if not railml_importInfrastructure.main(infra_opts):
         print("Error: Infrastructure data couldn't be imported as requested. "
               "Try the --verbose option to output more details on the failure.")
         sys.exit(1)
 
     vehroutes = infra_opts.basename + ".rou.xml"
-    tt_opts = railml_importTimetable.get_options(sys.argv[1:] + ["-n", infra_opts.net, "-a", infra_opts.stp, "-o", vehroutes, "--write-routes"], True)
+    tt_Args = sys.argv[1:] + ["-n", infra_opts.net, "-a", infra_opts.stp, "-o", vehroutes, "--write-routes"]
+    if ["--date"] not in tt_Args:
+        tt_Args += ["--date", "all"]
+    tt_opts = railml_importTimetable.get_options(tt_Args, True)
+    tt_opts.waypoints = True
     prio_factor = 5 if tt_opts.rpFactor is None else tt_opts.rpFactor
 
     if not railml_importTimetable.main(tt_opts):
@@ -95,6 +101,8 @@ if __name__ == "__main__":
     # import timetable again
     vehroutes2 = infra_opts.basename + "2.rou.xml"
     tt_args2 = sys.argv[1:] + ["-n", prioNet, "-a", infra_opts.stp, "-o", vehroutes2, "--write-routes"]
+    if ["--date"] not in tt_args2:
+        tt_args2 += ["--date", "all"]
     if tt_opts.rpFactor is None:
         tt_args2 += ['--priority-factor', str(prio_factor)]
     tt_opts2 = railml_importTimetable.get_options(tt_args2, True)

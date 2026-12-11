@@ -10,3 +10,15 @@ line
 
 # on-request trains are excluded
 on_request
+
+# stop duration is minimalTime plus additionalReserve, both reserves are written as params
+stop_durations
+
+# non-commercial stops are marked by params
+non_commercial
+
+# canceled trains are excluded
+canceled
+
+# the day(s) to import are selected with --date
+date
