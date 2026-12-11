@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11T17:03:54.463519+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<!-- generated on 2026-12-11T17:04:34.371660+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -41,10 +41,10 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
-    <trainStop id="-main@a" name="Station A" lane="-main_0" startPos="3000.00" endPos="3200.00" friendlyPos="true"/>
-    <trainStop id="-main@b" name="Station B" lane="-main_0" startPos="1385.00" endPos="1585.00" friendlyPos="true"/>
+    <trainStop id="-main@a" name="Station A" lane="-main_0" startPos="2270.00" endPos="2470.00" friendlyPos="true"/>
+    <trainStop id="-main@b" name="Station B" lane="-main_0" startPos="1785.00" endPos="1985.00" friendlyPos="true"/>
     <trainStop id="-main@c" name="Station C" lane="-main_0" startPos="700.00" endPos="900.00" friendlyPos="true"/>
-    <trainStop id="main@a" name="Station A" lane="main_0" startPos="805.00" endPos="1005.00" friendlyPos="true"/>
-    <trainStop id="main@b" name="Station B" lane="main_0" startPos="1790.00" endPos="1990.00" friendlyPos="true"/>
+    <trainStop id="main@a" name="Station A" lane="main_0" startPos="480.00" endPos="680.00" friendlyPos="true"/>
+    <trainStop id="main@b" name="Station B" lane="main_0" startPos="1500.00" endPos="1700.00" friendlyPos="true"/>
     <trainStop id="main@c" name="Station C" lane="main_0" startPos="2700.00" endPos="2900.00" friendlyPos="true"/>
 </additional>
