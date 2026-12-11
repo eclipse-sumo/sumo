@@ -34,6 +34,11 @@ def localName(tag):
     return tag.split('}')[-1]
 
 
+def comment(text):
+    """returns text that can safely be put into an XML comment"""
+    return str(text).replace("--", "- -").rstrip("-")
+
+
 def checkInput(infiles, required):
     """Checks that all files are railML 2.x files and that every element name in required occurs in at least
        one of them. Returns an error message or None if the input is fine."""
