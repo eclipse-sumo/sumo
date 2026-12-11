@@ -25,6 +25,7 @@ import subprocess
 from collections import defaultdict
 import pyproj
 import math
+import re
 import glob
 try:
     from StringIO import StringIO ## for Python 2
@@ -120,9 +121,18 @@ def process_options(options):
     return options
 
 
+TRANSFORMERS = {}
+
+
 def getLonLat(geoCoord):
-    coord = geoCoord.coord.split(' ')
-    return float(coord[1]), float(coord[0])
+    """returns (lon, lat), by default coord is "lat lon" in WGS84, otherwise epsgCode defines the (projected) CRS"""
+    coord = geoCoord.coord.split()
+    epsg = re.findall(r"\d+", geoCoord.epsgCode)[-1] if geoCoord.epsgCode and re.search(r"\d", geoCoord.epsgCode) else None
+    if epsg is None or epsg == "4326":
+        return float(coord[1]), float(coord[0])
+    if epsg not in TRANSFORMERS:
+        TRANSFORMERS[epsg] = pyproj.Transformer.from_crs("EPSG:%s" % epsg, "EPSG:4326", always_xy=True)
+    return TRANSFORMERS[epsg].transform(float(coord[0]), float(coord[1]))
 
 def writeCoord(coord):
     return ','.join(map(str, coord))
