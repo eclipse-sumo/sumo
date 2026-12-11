@@ -212,8 +212,10 @@ GNEStopFrame::addStop(const GNEViewNetHelper::ViewObjectsSelector& viewObjects, 
             return false;
         }
         // create stop base object
-        getStopParameter(myStopTagSelector->getCurrentTemplateAC()->getTagProperty()->getTag(),
-                         viewObjects.getLaneFront(), viewObjects.getAdditionalFront());
+        if (!getStopParameter(myStopTagSelector->getCurrentTemplateAC()->getTagProperty()->getTag(),
+                              viewObjects.getLaneFront(), viewObjects.getAdditionalFront())) {
+            return false;
+        }
         if (myStopParentBaseObject->getTag() != SUMO_TAG_NOTHING) {
             // declare route handler
             GNERouteHandler routeHandler(myViewNet->getNet(), myStopTagSelector->getCurrentTemplateAC()->getFileBucket(),
@@ -527,10 +529,22 @@ GNEStopFrame::getStopParameter(const SumoXMLTag stopTag, const GNELane* lane, co
             stop.parametersSet |= STOP_ONDEMAND_SET;
         }
     }
-    if (stopBaseObject->hasDoubleAttribute(SUMO_ATTR_SPEED) && (stopBaseObject->getDoubleAttribute(SUMO_ATTR_SPEED) > 0)) {
-        stop.speed = stopBaseObject->getDoubleAttribute(SUMO_ATTR_SPEED);
-        if (stop.speed > 0) {
-            stop.parametersSet |= STOP_SPEED_SET;
+    if (stopBaseObject->hasStringAttribute(SUMO_ATTR_SPEED)) {
+        const std::string& value = stopBaseObject->getStringAttribute(SUMO_ATTR_SPEED);
+        if (value == "max") {
+            stop.speed = SUMOVehicleParameter::Stop::UNBOUNDED_SPEED;
+            stop.parametersSet |= STOP_SPEED_SET | STOP_MAX_SPEED_SET;
+        } else {
+            const double speed = GNEAttributeCarrier::canParse<double>(value)
+                                 ? GNEAttributeCarrier::parse<double>(value) : -1.;
+            if (!(speed >= 0)) {
+                WRITE_WARNINGF(TL("Invalid waypoint speed '%'."), value);
+                return false;
+            }
+            if (speed > 0) {
+                stop.speed = speed;
+                stop.parametersSet |= STOP_SPEED_SET;
+            }
         }
     }
     if (stopBaseObject->hasStringAttribute(SUMO_ATTR_INDEX)) {

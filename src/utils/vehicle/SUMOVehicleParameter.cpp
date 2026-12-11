@@ -29,6 +29,7 @@
 #include <utils/common/iodevices/OutputDevice.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/sysframe/XMLHelpers.h>
+#include <utils/xml/SUMOSAXAttributes.h>
 
 #include "SUMOVehicleParameter.h"
 
@@ -238,6 +239,24 @@ SUMOVehicleParameter::write(OutputDevice& dev, const OptionsCont& oc, const Sumo
 
 
 void
+SUMOVehicleParameter::Stop::readSpeed(const SUMOSAXAttributes& attrs, bool& ok) {
+    if (attrs.getOpt<std::string>(SUMO_ATTR_SPEED, nullptr, ok, "") == "max") {
+        speed = UNBOUNDED_SPEED;
+        parametersSet |= STOP_MAX_SPEED_SET;
+    } else {
+        speed = attrs.getOpt<double>(SUMO_ATTR_SPEED, nullptr, ok, 0);
+        parametersSet &= ~STOP_MAX_SPEED_SET;
+    }
+}
+
+
+std::string
+SUMOVehicleParameter::Stop::getSpeedString() const {
+    return (parametersSet & STOP_MAX_SPEED_SET) != 0 ? "max" : toString(speed);
+}
+
+
+void
 SUMOVehicleParameter::Stop::write(OutputDevice& dev, const bool close, const bool writeTagAndParents) const {
     if (writeTagAndParents) {
         dev.openTag(SUMO_TAG_STOP);
@@ -322,7 +341,11 @@ SUMOVehicleParameter::Stop::write(OutputDevice& dev, const bool close, const boo
         dev.writeAttr(SUMO_ATTR_JOIN, join);
     }
     if ((parametersSet & STOP_SPEED_SET) != 0) {
-        dev.writeAttr(SUMO_ATTR_SPEED, speed);
+        if ((parametersSet & STOP_MAX_SPEED_SET) != 0) {
+            dev.writeAttr(SUMO_ATTR_SPEED, "max");
+        } else {
+            dev.writeAttr(SUMO_ATTR_SPEED, speed);
+        }
     }
     if ((parametersSet & STOP_ONDEMAND_SET) != 0) {
         dev.writeAttr(SUMO_ATTR_ONDEMAND, onDemand);
