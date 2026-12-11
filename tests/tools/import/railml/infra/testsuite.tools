@@ -51,3 +51,8 @@ simple_slip_at_end
 
 # see #20771
 positive_begin
+
+# only operational elements are imported by default
+states
+# planned elements can be selected
+states_planned
