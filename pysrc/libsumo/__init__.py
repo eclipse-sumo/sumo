@@ -25,8 +25,6 @@ try:
     SUMO_DATA_HOME = sumo_data.__path__[0]
     if not os.environ.get("SUMO_HOME"):
         os.environ["SUMO_HOME"] = SUMO_DATA_HOME
-    if not os.environ.get("PROJ_LIB") and not os.environ.get("PROJ_DATA"):
-        os.environ["PROJ_LIB"] = os.environ["PROJ_DATA"] = os.path.join(SUMO_DATA_HOME, "data", "proj")
 except ImportError:
     # fall back to the eclipse-sumo wheel
     try:
@@ -39,6 +37,9 @@ except ImportError:
     except ImportError:
         if not os.environ.get("SUMO_HOME"):
             warnings.warn("SUMO_HOME is not set and neither sumo-data nor the eclipse-sumo wheel are installed!")
+
+if SUMO_DATA_HOME and not os.environ.get("PROJ_LIB") and not os.environ.get("PROJ_DATA"):
+    os.environ["PROJ_LIB"] = os.environ["PROJ_DATA"] = os.path.join(SUMO_DATA_HOME, "data", "proj")
 
 if hasattr(sys, "_is_gil_enabled") and not sys._is_gil_enabled():
     warnings.warn("This package has not been validated in free-threaded Python (no-GIL mode).")
