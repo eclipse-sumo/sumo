@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11T17:48:23.386795+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <fcd-output value="fcd.xml"/>
+    </output>
+
+    <time>
+        <end value="14"/>
+    </time>
+
+    <report>
+        <xml-validation value="always"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
+    <timestep time="0.00">
+        <vehicle id="0" x="5.10" y="0.00" angle="90.00" type="t" speed="0.00" pos="5.10" lane="gneE0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="1.00">
+        <vehicle id="0" x="6.39" y="0.00" angle="90.00" type="t" speed="1.29" pos="6.39" lane="gneE0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="2.00">
+        <vehicle id="0" x="9.10" y="0.00" angle="90.00" type="t" speed="2.72" pos="9.10" lane="gneE0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="3.00">
+        <vehicle id="0" x="13.79" y="0.00" angle="90.00" type="t" speed="4.68" pos="13.79" lane="gneE0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="4.00">
+        <vehicle id="0" x="20.07" y="0.00" angle="90.00" type="t" speed="6.29" pos="20.07" lane="gneE0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="5.00">
+        <vehicle id="0" x="27.60" y="0.00" angle="90.00" type="t" speed="7.53" pos="27.60" lane="gneE0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="6.00">
+        <vehicle id="0" x="35.07" y="0.00" angle="90.00" type="t" speed="7.47" pos="35.07" lane="gneE0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="7.00">
+        <vehicle id="0" x="41.97" y="0.00" angle="90.00" type="t" speed="6.91" pos="41.97" lane="gneE0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="8.00">
+        <vehicle id="0" x="46.77" y="0.00" angle="90.00" type="t" speed="4.80" pos="46.77" lane="gneE0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="9.00">
+        <vehicle id="0" x="51.34" y="0.00" angle="90.00" type="t" speed="4.56" pos="51.34" lane="gneE0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="10.00">
+        <vehicle id="0" x="55.74" y="0.00" angle="90.00" type="t" speed="4.40" pos="55.74" lane="gneE0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="11.00">
+        <vehicle id="0" x="62.14" y="0.00" angle="90.00" type="t" speed="6.40" pos="62.14" lane="gneE0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="12.00">
+        <vehicle id="0" x="69.60" y="0.00" angle="90.00" type="t" speed="7.46" pos="69.60" lane="gneE0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="13.00">
+        <vehicle id="0" x="77.23" y="0.00" angle="90.00" type="t" speed="7.63" pos="77.23" lane="gneE0_0" slope="0.00"/>
+    </timestep>
+</fcd-export>

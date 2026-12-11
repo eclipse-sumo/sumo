@@ -1,0 +1,7 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="t" accel="2" decel="4.5" maxSpeed="8" speedFactor="1" speedDev="0" sigma="0.4"
+        sigmaAccel="0" sigmaCoast="0" sigmaBrake="1" sigmaCoastDecel="0.6"/>
+    <vehicle id="0" type="t" depart="0" departSpeed="0">
+        <route edges="gneE0"/>
+    </vehicle>
+</routes>
