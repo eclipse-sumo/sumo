@@ -19,6 +19,7 @@
 
 from __future__ import print_function
 from __future__ import absolute_import
+import bisect
 import os
 import sys
 import subprocess
@@ -456,7 +457,7 @@ def isBufferStop(pos, track):
 
 
 def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
-               speedChanges):
+               speedChanges, curvatures):
     splits = []
     # switches and crossings are referenced as nodes by connections of other tracks
     nodeSplits = set()
@@ -620,6 +621,7 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
             fpoi.write('        <param key="absPos" value="%s"/>\n' % levelCrossing.absPos)
             fpoi.write('    </poi>\n')
 
+    splits.extend((pos, changeID, "") for pos, (changeID, _) in curvatures.items() if pos > beginPos)
     splits.sort()
 
     # merge duplicates
@@ -677,6 +679,45 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
             ftmp.write('    <edge id="-%s_roadB" from="%s" to="%s" allow="passenger"/>\n' % (sId, nodeB, sId)) 
 
     return splits
+
+
+def readCurvatures(track, beginPos, endPos):
+    changes = {}
+    if track.trackElements and track.trackElements[0].radiusChanges:
+        for change in track.trackElements[0].radiusChanges[0].radiusChange or []:
+            try:
+                pos, radius = float(change.pos), float(change.radius)
+            except (TypeError, ValueError):
+                continue
+            if change.id is not None and beginPos <= pos < endPos and math.isfinite(radius):
+                curvature = 1 / radius if radius else 0
+                if math.isfinite(curvature):
+                    changes.setdefault(pos, (change.id, curvature))
+    return changes
+
+
+def splitEdgeID(trackID, pos, assignedIDs):
+    # NETCONVERT uses integer positions for its default split edge IDs.
+    edgeID = "%s.%i" % (trackID, pos)
+    if edgeID in assignedIDs:
+        edgeID = "%s.%s" % (trackID, pos)
+        return edgeID, ' idAfter="%s" ' % edgeID
+    return edgeID, ""
+
+
+def writeCurvatures(fedg, curvatures, edgeStarts, endNode, reverse):
+    positions = sorted(curvatures)
+    # A radius applies in increasing track position. At a boundary the reverse
+    # edge starts in the interval just below it.
+    findIndex = bisect.bisect_left if reverse else bisect.bisect_right
+    edgeEnds = [node for _, _, node in edgeStarts[1:]] + [endNode]
+    for (edgeID, pos, fromNode), toNode in zip(edgeStarts, edgeEnds):
+        index = findIndex(positions, pos) - 1
+        if index >= 0:
+            curvature = curvatures[positions[index]][1]
+            if curvature != 0:
+                fedg.write('    <edge id="%s" from="%s" to="%s" curvature="%s"/>\n' %
+                           (edgeID, fromNode, toNode, -curvature if reverse else curvature))
 
 
 def parseTrackVis(options):
@@ -895,12 +936,15 @@ def main(options):
                 if toNode not in usedNodes or toNode == trackEnd.id:
                     usedNodes[toNode] = shape[-1]
 
+                endOffset = float(trackEnd.pos)
+                curvatures = readCurvatures(track, startOffset, endOffset)
                 ftmp = StringIO()
                 signalDir = dict()  # id -> dir
                 speedChanges = defaultdict(list)  # dir -> [(pos, speed), ...]
                 try:
                     splits = findSplits(options, track, posCoords, ftmp, fpoi, fnod,
-                                        useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir, speedChanges)
+                                        useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir, speedChanges,
+                                        curvatures)
                     for pos, sId, _, ids in splits:
                         coord = shape[0] if pos == 0 else None
                         allSplits[sId] = coord
@@ -934,30 +978,35 @@ def main(options):
                                getSpeedAttr(speedChanges['up'], startOffset, False)))
 
                     idBefore = track.id
+                    edgeStarts = [(track.id, startOffset, fromNode)]
+                    assignedIDs = set()
                     for pos, sId, attrs, ids in splits:
-                        # default id after split assigned by netconvert
-                        idAfter = "%s.%i" % (track.id, pos)
-                        idAfterAttr = ""
-                        if idAfter == idBefore:
-                            idAfter = "%s%.3f" % (track.id, pos)
-                            idAfterAttr = ' idAfter="%s" ' % idAfter
+                        splitPos = pos - startOffset
+                        idAfter, idAfterAttr = splitEdgeID(track.id, splitPos, assignedIDs)
                         origTrack[idAfter] = track.id
                         fedg.write('        <split id="%s" pos="%s" %s%s/>\n' %
-                                (sId, pos - startOffset, idAfterAttr,
+                                (sId, splitPos, idAfterAttr,
                                  attrs + getSpeedAttr(speedChanges['up'], pos, False)))
+                        if 0 < splitPos < length:
+                            assignedIDs.add(idAfter)
+                            if curvatures:
+                                edgeStarts.append((idAfter, pos, sId))
                         if signalDir.get(sId) == "down":
-                            if pos < 1:
+                            if splitPos < 1:
                                 # No split. figure out upstream edges(s) later
                                 uncontrolledCons.append((None, fromNode, track.id))
-                            elif pos > length - 1:
+                            elif splitPos > length - 1:
                                 # No split. figure out downstream edges(s) later
                                 uncontrolledCons.append((idBefore, toNode, None))
                             else:
                                 uncontrolledCons.append((idBefore, sId, idAfter))
-                        if pos >= 1 and pos <= length -1:
+                        if splitPos >= 1 and splitPos <= length - 1:
                             idBefore = idAfter
 
                     fedg.write('    </edge>\n')
+                    # Edge updates follow the split that creates each target edge.
+                    if curvatures:
+                        writeCurvatures(fedg, curvatures, edgeStarts, toNode, False)
                     incomingEdges[toNode].append(idBefore)
                     outgoingEdges[fromNode].append(track.id)
                     origTrack[idBefore] = track.id
@@ -974,18 +1023,19 @@ def main(options):
                                ' length="%s"' % length if length else '',
                                getSpeedAttr(speedChanges['down'], startOffset + length, True)))
 
-                    idBefore = "-" + track.id
+                    idBefore = nID
+                    edgeStarts = [(nID, endOffset, toNode)]
+                    assignedIDs = set()
                     for pos, sId, attrs, ids in reversed(splits):
-                        nPos = length - pos;
-                        # default id after split assigned by netconvert
-                        idAfter = "%s.%i" % (nID, nPos)
-                        idAfterAttr = ""
-                        if idAfter == idBefore:
-                            idAfter = "%s%.3f" % (nID, nPos)
-                            idAfterAttr = ' idAfter="%s" ' % idAfter
+                        nPos = endOffset - pos
+                        idAfter, idAfterAttr = splitEdgeID(nID, nPos, assignedIDs)
                         origTrack[idAfter] = track.id
                         fedg.write('        <split id="%s" pos="%s" %s%s/>\n' %
                                 (sId, nPos, idAfterAttr, attrs + getSpeedAttr(speedChanges['down'], pos, True)))
+                        if 0 < nPos < length:
+                            assignedIDs.add(idAfter)
+                            if curvatures:
+                                edgeStarts.append((idAfter, pos, sId))
                         if signalDir.get(sId) == "up":
                             if nPos < 1:
                                 # No split. figure out upstream edges(s) later
@@ -999,6 +1049,8 @@ def main(options):
                             idBefore = idAfter
 
                     fedg.write('    </edge>\n')
+                    if curvatures:
+                        writeCurvatures(fedg, curvatures, edgeStarts, fromNode, True)
                     incomingEdges[fromNode].append(idBefore)
                     outgoingEdges[toNode].append(nID)
                     origTrack[idBefore] = track.id
