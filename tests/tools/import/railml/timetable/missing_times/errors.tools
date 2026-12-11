@@ -1,15 +1,1 @@
-Traceback (most recent call last):
-  File "/home/ubuntu/sumo/tests/../tools/import/railml/railml_importTimetable.py", line 721, in <module>
-    if not main(get_options()):
-           ^^^^^^^^^^^^^^^^^^^
-  File "/home/ubuntu/sumo/tests/../tools/import/railml/railml_importTimetable.py", line 707, in main
-    writeTrains(options, periods, stops, ocpInfos, categories)
-  File "/home/ubuntu/sumo/tests/../tools/import/railml/railml_importTimetable.py", line 539, in writeTrains
-    trainList, skipped = collectTrains(options, trains, trainParts, stops)
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ubuntu/sumo/tests/../tools/import/railml/railml_importTimetable.py", line 512, in collectTrains
-    depart, ocps = getOCPs(options, t, trainParts, stops)
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ubuntu/sumo/tests/../tools/import/railml/railml_importTimetable.py", line 332, in getOCPs
-    for times in ocp.times:
-TypeError: 'NoneType' object is not iterable
+Warning: trainPart 'tp5' of train 'tr-4000' has no ocpsTT.
