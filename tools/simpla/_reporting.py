@@ -59,7 +59,6 @@ class Warner(object):
         self._domain = domain
 
     def __call__(self, msg, omitReportTime=False):
-        global MAX_LOG_SIZE, WARNING_LOG
         if len(WARNING_LOG) >= MAX_LOG_SIZE:
             WARNING_LOG.popleft()
         time = str(simTime())
@@ -77,7 +76,6 @@ class Reporter(object):
         self._domain = domain
 
     def __call__(self, msg, omitReportTime=False):
-        global MAX_LOG_SIZE, REPORT_LOG
         if len(REPORT_LOG) >= MAX_LOG_SIZE:
             REPORT_LOG.popleft()
         time = str(simTime())

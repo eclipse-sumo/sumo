@@ -77,5 +77,8 @@ fcd_replay
 # missing)
 #tls_emissions
 
+# pedestrians turning around at a dead end stay inside the walkingarea
+walkingarea_deadend
+
 # check exit statuses and diagnostics for multiple seed simulations
 run_seeds_status
