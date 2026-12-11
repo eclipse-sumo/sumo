@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11 11:13:33.175532 by Eclipse SUMO railml_importTimetable.py v1_29_0+0197-82e34c84fe4
+<!-- generated on 2026-12-11 12:28:25.050360 by Eclipse SUMO railml_importTimetable.py v1_29_0+0207-0e04fdf97ca
 <configuration>
     <infile value="input_data.xml"/>
     <date value="20261203"/>
@@ -15,6 +15,8 @@
     <trip id="tr-1000" depart="08:00:00" departPos="stop" type="IC" line="EX">
         <stop trainStop="ocp-A"  until="08:00:00" duration="20.0"/>  <!-- Aachen -->
         <stop trainStop="ocp-C"  arrival="08:10:00" until="08:11:00" duration="60.0">  <!-- Calw -->
+            <param key="operationalReserve" value="60.0"/>
+            <param key="additionalReserve" value="30.0"/>
             <param key="published.arrival" value="08:10:00"/>
             <param key="published.departure" value="08:12:00"/>
         </stop>
@@ -23,8 +25,5 @@
             <param key="operationalStopOrdered" value="true"/>
         </stop>
     </trip>
-    <trip id="tr-1001" depart="09:00:00" departPos="stop" type="IC" line="EX">
-        <stop trainStop="ocp-A"  until="09:00:00" duration="20.0"/>  <!-- Aachen -->
-        <stop trainStop="ocp-C"  arrival="09:10:00" duration="20.0"/>  <!-- Calw -->
-    </trip>
+    <!-- canceled train tr-1001 -->
 </routes>

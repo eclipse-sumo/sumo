@@ -22,3 +22,8 @@ canceled
 
 # the day(s) to import are selected with --date
 date
+
+input_errors
+
+# the input is validated against a schema, problems are reported as warnings
+validation

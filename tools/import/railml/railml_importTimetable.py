@@ -30,6 +30,7 @@ import re
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
+import railml_common
 from sumolib.xml import parse, quoteattr
 
 
@@ -71,6 +72,9 @@ def get_options(args=None, only_known=False):
                     default=False, help="write waypoints in addition to stops")
     op.add_argument("--include-on-request", action="store_true", dest="includeOnRequest",
                     default=False, help="also import trains that only run on request")
+    op.add_argument("--include-canceled", action="store_true", dest="includeCanceled",
+                    default=False, help="also import canceled trains and train parts")
+    railml_common.addValidationOptions(op)
     op.add_argument("-v", "--verbose", action="store_true",
                     default=False, help="tell me what you are doing")
 
@@ -83,6 +87,12 @@ def get_options(args=None, only_known=False):
     if os.name == "nt":
         # selfmade wildcard expansion which is not done by Windows cmd
         options.infile = sum([glob.glob(f) for f in options.infile], [])
+
+    error = railml_common.checkInput(options.infile, set(["timetable", "trainParts", "operatingPeriods"]))
+    if error:
+        print("Error: " + error, file=sys.stderr)
+        sys.exit(1)
+    railml_common.validateInput(options)
 
     if options.stopFiles:
         options.stopFiles = options.stopFiles.split(',')
@@ -205,6 +215,11 @@ def readTrainParts(options, periods):
             period = periods[tp.operatingPeriodRef[0].ref]
             tp.skip = True
             tp.dateOK = dateMatch(period, options.date)
+            tp.runsToday = tp.dateOK
+            tp.canceled = tp.dateOK and tp.cancellation in ("true", "1")
+            if tp.canceled and not options.includeCanceled:
+                # only this part is dropped, the other parts of the train are still imported
+                tp.dateOK = False
             if tp.dateOK:
                 nDateOK += 1
             trainParts[tp.id] = tp
@@ -223,6 +238,8 @@ def readTrains(options, trainParts):
     trains = dict()  # id -> train
     nTrains = 0
     nOnRequest = 0
+    canceledTrains = []
+    nPartlyCanceled = 0
     trainTypes = defaultdict(lambda : 0)
     for infile in options.infile:
         for train in parse(infile, 'train', ignoreXmlns=True):
@@ -230,15 +247,22 @@ def readTrains(options, trainParts):
             train.params = dict()
             nTrains += 1
             foundParts = False
+            if any(trainParts[tpRef.ref].canceled for tps in train.trainPartSequence for tpRef in tps.trainPartRef):
+                nPartlyCanceled += 1
             for tps in train.trainPartSequence:
                 for tpRef in tps.trainPartRef:
-                    if trainParts[tpRef.ref].dateOK:
+                    if trainParts[tpRef.ref].runsToday:
                         # keep train if at least one part is operational
                         foundParts = True
                         #train.params['activePart'] = tpRef.ref
                         break
             if foundParts:
-                if not options.includeOnRequest and isOnRequest(train, trainParts):
+                if not options.includeCanceled and (train.cancellation in ("true", "1") or
+                                                    not any(trainParts[tpRef.ref].dateOK
+                                                            for tps in train.trainPartSequence
+                                                            for tpRef in tps.trainPartRef)):
+                    canceledTrains.append(train.id)
+                elif not options.includeOnRequest and isOnRequest(train, trainParts):
                     nOnRequest += 1
                 else:
                     trains[train.id] = train
@@ -249,7 +273,10 @@ def readTrains(options, trainParts):
         print("Read %s trains (%s) and found %s operational trains that run on %s" % (nTrains, typesStr, nKeptOp, options.date))
         if nOnRequest:
             print("Excluded %s on-request trains (use --include-on-request to import them)" % nOnRequest)
-    return trains
+        if canceledTrains or nPartlyCanceled:
+            print("Excluded %s canceled trains and the canceled parts of %s trains (use --include-canceled to import them)" %
+                  (len(canceledTrains), nPartlyCanceled))
+    return trains, canceledTrains
 
 
 def readCategories(options):
@@ -486,10 +513,12 @@ def writeTrains(options, periods, stops, ocpInfos, categories):
             # the ocp objects are modified in place so each day has to be written before reading the next
             options.date = date
             trainParts = readTrainParts(options, periods)
-            trains = readTrains(options, trainParts)
+            trains, canceledTrains = readTrains(options, trainParts)
             trainList, skipped = collectTrains(options, trains, trainParts, stops)
             nSkipped += skipped
             nJumps += writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categories)
+        for trainID in canceledTrains:
+            fout.write('    <!-- canceled train %s -->\n' % trainID)
         fout.write('</routes>\n')
 
     if options.verbose and nSkipped > 0:
@@ -587,7 +616,6 @@ def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categor
             if ocp.stopDescription and ocp.stopDescription[0].stopOnRequest == "true":
                 onDemand += ' onDemand="true"'
 
-            stopParams = []
             if 'published' in ocp.timesDict:
                 published = ocp.timesDict['published']
                 if published.arrival:
