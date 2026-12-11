@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11T15:11:37.904095+01:00 by Eclipse SUMO netconvert v1_29_0+0171-903c2ca058e
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="out.tmp.net.xml"/>
+        <connection-files value="out.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.spreadtype value="center"/>
+    </building_defaults>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.limit-turn-speed value="-1"/>
+    </junctions>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" spreadType="center" junctionCornerDetail="5" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="100.00,0.00,900.00,200.00" origBoundary="100.00,0.00,900.00,200.00" projParameter="!"/>
+
+    <edge id=":fb_0" function="internal">
+        <lane id=":fb_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="900.00,200.00 900.00,200.00"/>
+    </edge>
+    <edge id=":fe_0" function="internal">
+        <lane id=":fe_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="400.00,200.00 400.00,200.00"/>
+    </edge>
+    <edge id=":rb_0" function="internal">
+        <lane id=":rb_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="100.00,0.00 100.00,0.00"/>
+    </edge>
+    <edge id=":re_0" function="internal">
+        <lane id=":re_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="600.00,0.00 600.00,0.00"/>
+    </edge>
+
+    <edge id="-falling" from="fe" to="fb" priority="-1" type="None" length="500.00" bidi="falling" distance="900.00">
+        <lane id="-falling_0" index="0" allow="rail" speed="13.89" length="500.00" shape="400.00,200.00 900.00,200.00"/>
+    </edge>
+    <edge id="-rising" from="re" to="rb" priority="-1" type="None" length="500.00" bidi="rising" distance="-100.00">
+        <lane id="-rising_0" index="0" allow="rail" speed="13.89" length="500.00" shape="600.00,0.00 100.00,0.00"/>
+    </edge>
+    <edge id="falling" from="fb" to="fe" priority="-1" type="None" length="500.00" bidi="-falling" distance="-900.00">
+        <lane id="falling_0" index="0" allow="rail" speed="13.89" length="500.00" shape="900.00,200.00 400.00,200.00"/>
+    </edge>
+    <edge id="rising" from="rb" to="re" priority="-1" type="None" length="500.00" bidi="-rising" distance="100.00">
+        <lane id="rising_0" index="0" allow="rail" speed="13.89" length="500.00" shape="100.00,0.00 600.00,0.00"/>
+    </edge>
+
+    <junction id="fb" type="priority" x="900.00" y="200.00" incLanes="-falling_0" intLanes=":fb_0_0" shape="900.00,198.40 900.00,201.60 900.00,198.40 900.00,201.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="fe" type="priority" x="400.00" y="200.00" incLanes="falling_0" intLanes=":fe_0_0" shape="400.00,201.60 400.00,198.40 400.00,201.60 400.00,198.40">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="rb" type="priority" x="100.00" y="0.00" incLanes="-rising_0" intLanes=":rb_0_0" shape="100.00,1.60 100.00,-1.60 100.00,1.60 100.00,-1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="re" type="priority" x="600.00" y="0.00" incLanes="rising_0" intLanes=":re_0_0" shape="600.00,-1.60 600.00,1.60 600.00,-1.60 600.00,1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+
+    <connection from="-falling" to="falling" fromLane="0" toLane="0" speed="0.10" via=":fb_0_0" dir="t" state="M"/>
+    <connection from="-rising" to="rising" fromLane="0" toLane="0" speed="0.10" via=":rb_0_0" dir="t" state="M"/>
+    <connection from="falling" to="-falling" fromLane="0" toLane="0" speed="0.10" via=":fe_0_0" dir="t" state="M"/>
+    <connection from="rising" to="-rising" fromLane="0" toLane="0" speed="0.10" via=":re_0_0" dir="t" state="M"/>
+
+    <connection from=":fb_0" to="falling" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":fe_0" to="-falling" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":rb_0" to="rising" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":re_0" to="-rising" fromLane="0" toLane="0" dir="t" state="M"/>
+
+</net>
