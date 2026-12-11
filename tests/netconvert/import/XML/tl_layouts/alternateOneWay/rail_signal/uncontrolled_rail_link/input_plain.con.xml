@@ -1,0 +1,3 @@
+<connections>
+    <connection from="S1_R" to="R_S2" fromLane="0" toLane="0" uncontrolled="true"/>
+</connections>
