@@ -527,6 +527,7 @@
     <mesoscopic>
         <mesosim value="false" type="BOOL" help="Enables mesoscopic simulation"/>
         <meso-ltm value="false" type="BOOL" help="Enables the meso-LTM (LIFT) model"/>
+        <meso-ltm.free-flow-gap-time value="-1" type="TIME" help="Time for a free-flow gap to travel one default vehicle spacing in meso-LTM"/>
         <meso-edgelength value="98" type="FLOAT" help="Length of an edge segment in mesoscopic simulation"/>
         <meso-tauff value="1.13" type="TIME" help="Factor for calculating the net free-free headway time"/>
         <meso-taufj value="1.13" type="TIME" help="Factor for calculating the net free-jam headway time"/>

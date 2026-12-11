@@ -1419,6 +1419,9 @@
         <!-- Enables the meso-LTM (LIFT) model -->
         <meso-ltm value="false" type="BOOL"/>
 
+        <!-- Time for a free-flow gap to travel one default vehicle spacing in meso-LTM -->
+        <meso-ltm.free-flow-gap-time value="-1" type="TIME"/>
+
         <!-- Length of an edge segment in mesoscopic simulation -->
         <meso-edgelength value="98" type="FLOAT"/>
 
