@@ -728,19 +728,31 @@ def writeJumpEdge(fedg, jump, trackType):
     fedg.write(('    <edge id="%s" from="%s" to="%s"' % jump) + jumpEdgeCommon)
 
 
-def getStopPositions(options, track, direction, endPos):
+def getStopPositions(options, track, direction, endPos, startOffset, ocpRef):
     shift = options.stopLength
-    if track.ocsElements and track.ocsElements[0].stopPosts and track.ocsElements[0].stopPosts[0].stopPost:
-        cands = [(abs(float(p.pos) - endPos), p) for p in track.ocsElements[0].stopPosts[0].stopPost if p.dir == direction]
-        cands.sort()
-        # avoid matching far-away stopPost if the current ocp does not define any
-        if cands and cands[0][0] < 500:
-            endPos = float(cands[0][1].pos)
+    if track.ocsElements and track.ocsElements[0].stopPosts:
+        candidates = []
+        for post in track.ocsElements[0].stopPosts[0].stopPost or []:
+            if post.dir not in (None, "none", "both", direction):
+                continue
+            if post.ocpRef and post.ocpRef != ocpRef:
+                continue
+            try:
+                pos = float(post.pos) - startOffset
+            except (TypeError, ValueError):
+                continue
+            if not 0 <= pos <= track.length:
+                continue
+            distance = abs(pos - endPos)
+            # An unassigned post is a fallback only when it is close to this OCP.
+            if post.ocpRef or distance < 500:
+                candidates.append((not post.ocpRef, distance, pos))
+        if candidates:
+            endPos = min(candidates)[2]
             shift = 0
     if direction == "up":
         return endPos
-    else:
-        return track.length - endPos + shift
+    return track.length - endPos + shift
 
 def main(options):
 
@@ -1037,10 +1049,12 @@ def main(options):
                                 trainStops = []
                                 stopID = "%s@%s" % (track.id, crossSection.ocpRef)
                                 if writeUp:
-                                    stopPos = getStopPositions(options, track, "up", endPos)
+                                    stopPos = getStopPositions(
+                                        options, track, "up", endPos, startOffset, crossSection.ocpRef)
                                     trainStops.append((stopID, track.id, stopPos, kilometrageSign))
                                 if writeDown:
-                                    stopPos = getStopPositions(options, track, "down", endPos)
+                                    stopPos = getStopPositions(
+                                        options, track, "down", endPos, startOffset, crossSection.ocpRef)
                                     trainStops.append(("-" + stopID, "-" + track.id, stopPos,
                                                        -kilometrageSign))
                                 # block posts get a different color than regular stops
