@@ -110,6 +110,7 @@ if __name__ == "__main__":
     if tt_opts.rpFactor is None:
         tt_args2 += ['--priority-factor', str(prio_factor)]
     tt_opts2 = railml_importTimetable.get_options(tt_args2, True)
+    tt_opts2.waypoints = True
     railml_importTimetable.ROUTE_COSTS.clear()
     railml_importTimetable.main(tt_opts2)
 

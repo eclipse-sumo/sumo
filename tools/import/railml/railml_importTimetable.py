@@ -608,7 +608,6 @@ def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categor
             if ocp.stopDescription and ocp.stopDescription[0].stopOnRequest == "true":
                 onDemand += ' onDemand="true"'
 
-            stopParams = []
             if 'published' in ocp.timesDict:
                 published = ocp.timesDict['published']
                 if published.arrival:
