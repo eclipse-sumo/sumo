@@ -5,4 +5,7 @@
 waypoints
 no_waypoints
 
+# gradient changes and reverse-edge grades
+gradient
+
 input_errors

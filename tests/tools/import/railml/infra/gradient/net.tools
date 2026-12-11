@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11T15:43:36.551324+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="out.tmp.net.xml"/>
+        <connection-files value="out.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.spreadtype value="center"/>
+    </building_defaults>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.limit-turn-speed value="-1"/>
+    </junctions>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" spreadType="center" junctionCornerDetail="5" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="100.00,0.00,3100.00,0.00" origBoundary="100.00,0.00,3100.00,0.00" projParameter="!"/>
+
+    <edge id=":begin_0" function="internal">
+        <lane id=":begin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="100.00,0.00 100.00,0.00"/>
+    </edge>
+    <edge id=":end_0" function="internal">
+        <lane id=":end_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="3100.00,0.00 3100.00,0.00"/>
+    </edge>
+    <edge id=":speed_0" function="internal" bidi=":speed_1">
+        <lane id=":speed_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="1100.00,0.00 1100.00,0.00"/>
+    </edge>
+    <edge id=":speed_1" function="internal" bidi=":speed_0">
+        <lane id=":speed_1_0" index="0" allow="rail" speed="18.05" length="0.10" shape="1100.00,0.00 1100.00,0.00"/>
+    </edge>
+
+    <edge id="-tr" from="end" to="speed" priority="-1" type="None" length="1899.90" bidi="tr.1000" distance="-100.00">
+        <lane id="-tr_0" index="0" allow="rail" speed="13.89" length="1949.90" shape="3100.00,0.00 1100.00,0.00"/>
+    </edge>
+    <edge id="-tr.1900" from="speed" to="begin" priority="-1" type="None" length="1099.90" bidi="tr" distance="1800.00">
+        <lane id="-tr.1900_0" index="0" allow="rail" speed="13.89" length="1049.90" shape="1100.00,0.00 100.00,0.00"/>
+    </edge>
+    <edge id="tr" from="begin" to="speed" priority="-1" type="None" length="999.90" bidi="-tr.1900" distance="100.00">
+        <lane id="tr_0" index="0" allow="rail" speed="13.89" length="1049.90" shape="100.00,0.00 1100.00,0.00"/>
+    </edge>
+    <edge id="tr.1000" from="speed" to="end" priority="-1" type="None" length="1999.90" bidi="-tr" distance="1100.00">
+        <lane id="tr.1000_0" index="0" allow="rail" speed="22.22" length="1949.90" shape="1100.00,0.00 3100.00,0.00"/>
+    </edge>
+
+    <junction id="begin" type="priority" x="100.00" y="0.00" incLanes="-tr.1900_0" intLanes=":begin_0_0" shape="100.00,1.60 100.00,-1.60 100.00,1.60 100.00,-1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="end" type="priority" x="3100.00" y="0.00" incLanes="tr.1000_0" intLanes=":end_0_0" shape="3100.00,-1.60 3100.00,1.60 3100.00,-1.60 3100.00,1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="speed" type="priority" x="1100.00" y="0.00" incLanes="-tr_0 tr_0" intLanes=":speed_0_0 :speed_1_0" shape="1100.00,1.60 1100.00,-1.60 1100.00,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+
+    <connection from="-tr" to="-tr.1900" fromLane="0" toLane="0" via=":speed_0_0" dir="s" state="M"/>
+    <connection from="-tr.1900" to="tr" fromLane="0" toLane="0" speed="0.10" via=":begin_0_0" dir="t" state="M"/>
+    <connection from="tr" to="tr.1000" fromLane="0" toLane="0" via=":speed_1_0" dir="s" state="M"/>
+    <connection from="tr.1000" to="-tr" fromLane="0" toLane="0" speed="0.10" via=":end_0_0" dir="t" state="M"/>
+
+    <connection from=":begin_0" to="tr" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":end_0" to="-tr" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":speed_0" to="-tr.1900" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":speed_1" to="tr.1000" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
