@@ -311,7 +311,8 @@ def parseOCPs(options):
             ocpType = None
             if ocp.propOperational:
                 ocpType = ocp.propOperational[0].operationalType
-            if ocpType is None and ocp.id in stops:
+            # Timetables may require stops at any operational type.
+            if ocp.id in stops and ocpType not in ('station', 'stoppingPoint'):
                 ocpType = 'stoppingPoint'
             ocps[ocp.id] = (ocp.code, ocp.attr_name, ocpType)
     return ocps
