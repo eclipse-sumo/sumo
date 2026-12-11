@@ -36,3 +36,6 @@ lane_queue
 ignore_lanes
 interpolate
 bugs
+
+# Check independently calibrated free-flow gap arrivals in meso-LTM (#20197)
+free_flow_gap_time
