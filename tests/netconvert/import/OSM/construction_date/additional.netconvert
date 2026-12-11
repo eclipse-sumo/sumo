@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-02T09:41:55.423274-05:00 by Eclipse SUMO netconvert v1_27_1+1949-c0031946301
+<!-- generated on 2026-12-02T09:42:57.672806-05:00 by Eclipse SUMO netconvert v1_27_1+1950-77ef57c6b4f
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -38,11 +38,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
-    <busStop id="-52" name="FutureStop" lane="-5_0" startPos="60.39" endPos="75.39" friendlyPos="true"/>
-    <busStop id="-53" name="ClosedStop" lane="-5_0" startPos="26.44" endPos="41.44" friendlyPos="true"/>
+    <busStop id="-51" name="ReadyStop" lane="-5_0" startPos="94.33" endPos="109.33" friendlyPos="true"/>
     <busStop id="-54" name="LiveCompoundStop" lane="-5_0" startPos="12.87" endPos="27.87" friendlyPos="true"/>
     <busStop id="51" name="ReadyStop" lane="5_0" startPos="26.44" endPos="41.44" friendlyPos="true" lines="Bus1"/>
-    <busStop id="52" name="FutureStop" lane="5_0" startPos="60.39" endPos="75.39" friendlyPos="true" lines="Bus1"/>
-    <busStop id="53" name="ClosedStop" lane="5_0" startPos="94.33" endPos="109.33" friendlyPos="true"/>
     <busStop id="54" name="LiveCompoundStop" lane="5_0" startPos="107.91" endPos="122.91" friendlyPos="true" lines="Bus1"/>
 </additional>
