@@ -36,4 +36,17 @@ traci.start([sumoBinary,
 while traci.simulation.getMinExpectedNumber() > 0:
     print(traci.simulation.getTime(), traci.vehicle.getNextTLS("ego"))
     traci.simulationStep()
+if traci.simulation.getOption("mesosim") == "false":
+    traci.vehicle.add("probe", "lengthProbeRoute", typeID="lengthProbeType")
+    traci.simulationStep()
+    before = traci.vehicle.getNextTLS("probe")
+    # The next traffic lights beyond the best-lane horizon use the cumulative link length.
+    for lane in (":C_20_0", ":C_7_0"):
+        length = traci.lane.getLength(lane)
+        traci.lane.setLength(lane, length + 17)
+        after = traci.vehicle.getNextTLS("probe")
+        print(lane, [round(new[2] - old[2], 2) for old, new in zip(before, after)])
+        traci.lane.setLength(lane, length)
+        assert traci.vehicle.getNextTLS("probe") == before
+
 traci.close()
