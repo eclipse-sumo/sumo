@@ -280,6 +280,21 @@ def findIndex(t, trackRelations, trackIndices, onlyStraight):
     return None
 
 
+def getTerminalConnection(track, terminal, con2Node):
+    """returns the connection that joins the end of a track with other tracks (directly or via a switch or
+       crossing at the same position)"""
+    if terminal.connection and terminal.connection[0].id in con2Node:
+        return terminal.connection[0]
+    connections = track.trackTopology[0].connections
+    for elems in ([connections[0].switch, connections[0].crossing] if connections else []):
+        for elem in elems or []:
+            if float(elem.pos) == float(terminal.pos):
+                for c in elem.connection:
+                    if c.id in con2Node:
+                        return c
+    return None
+
+
 def computeNodePositions(options, trackOffsets):
     nodePositions = dict()
     for infile in options.infile:
@@ -373,26 +388,28 @@ def parseConnections(options):
                     for switch in track.trackTopology[0].connections[0].switch:
                         node2prio[switch.id] = prio
                         for c in switch.connection:
-                            if switch.pos == trackBegin.pos:
+                            if float(switch.pos) == float(trackBegin.pos):
                                 nodeID = trackBegin.id
-                            elif switch.pos == trackEnd.pos:
+                            elif float(switch.pos) == float(trackEnd.pos):
                                 nodeID = trackEnd.id
                             else:
                                 nodeID = switch.id
                             cons.append((nodeID, c.id, c.ref))
-                            con2Track[c.id] = (track.id, LEFT if c.course == "left" else RIGHT)
+                            # a straight connection continues the track and must not shift it sideways
+                            con2Track[c.id] = (track.id, LEFT if c.course == "left" else RIGHT if c.course == "right" else SUCC)
                 if track.trackTopology[0].connections[0].crossing:
                     for crossing in track.trackTopology[0].connections[0].crossing:
                         for c in crossing.connection:
-                            if crossing.pos == trackBegin.pos:
+                            if float(crossing.pos) == float(trackBegin.pos):
                                 crossingID = trackBegin.id
-                            elif crossing.pos == trackEnd.pos:
+                            elif float(crossing.pos) == float(trackEnd.pos):
                                 crossingID = trackEnd.id
                             else:
                                 crossingID = crossing.id
                             node2prio[crossingID] = prio
                             cons.append((crossingID, c.id, c.ref))
-                            con2Track[c.id] = (track.id, LEFT if c.course == "left" else RIGHT)
+                            # a straight connection continues the track and must not shift it sideways
+                            con2Track[c.id] = (track.id, LEFT if c.course == "left" else RIGHT if c.course == "right" else SUCC)
                 
     id2node = dict()
     for node, cID, cRef in cons:
@@ -860,8 +877,8 @@ def main(options):
 
                 # join nodes at sequential tracks by substituting node ids (unless they are far apart)
                 for terminal in [trackBegin, trackEnd]:
-                    if terminal.connection:
-                        c = terminal.connection[0]
+                    c = getTerminalConnection(track, terminal, con2Node)
+                    if c is not None:
                         if terminal == trackEnd:
                             toNode2 = con2Node[c.id]
                             if vis and getNodeDistance(toNode, toNode2, nodePositions) > 1:
