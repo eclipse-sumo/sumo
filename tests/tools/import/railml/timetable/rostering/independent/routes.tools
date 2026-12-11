@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11 17:26:49.980830 by Eclipse SUMO railml_importTimetable.py v1.29.0-0000000000
+<!-- generated on 2026-12-11 17:33:52.840646 by Eclipse SUMO railml_importTimetable.py v1.29.0-0000000000
 <configuration>
     <infile value="input_data.xml"/>
     <date value="all"/>
