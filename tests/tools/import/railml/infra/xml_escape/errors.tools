@@ -1,0 +1,10 @@
+Error: expected entity name for reference
+ In file 'out.edg.xml'
+ At line/column 14/114.
+
+Error: No edges loaded.
+Quitting (on error).
+Error: File 'out.tmp.net.xml' is not accessible (No such file or directory).
+Error: The connection-source edge '-tr1.1000' is not known.
+Error: No nodes loaded.
+Quitting (on error).
