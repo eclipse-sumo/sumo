@@ -23,6 +23,7 @@
 #include <config.h>
 
 #include <map>
+#include <optional>
 #include <vector>
 #include <string>
 #include <set>
@@ -684,6 +685,11 @@ public:
     /// @brief get distance
     double getDistance() const {
         return myDistance;
+    }
+
+    /// @brief Signed grade in percent along the edge's direction.
+    std::optional<double> getGrade() const {
+        return myGrade;
     }
 
     /// @brief get distance at the given offset
@@ -1431,6 +1437,11 @@ public:
         myDistance = distance;
     }
 
+    /// @brief Sets the explicit grade in percent.
+    void setGrade(std::optional<double> grade) {
+        myGrade = grade;
+    }
+
     /// @brief mark this edge as a bidi edge
     void setBidi(bool isBidi) {
         myIsBidi = isBidi;
@@ -1804,6 +1815,9 @@ private:
 
     /// @brief The mileage/kilometrage at the start of this edge in a linear coordination system
     double myDistance;
+
+    /// @brief Explicit grade in percent in the driving direction.
+    std::optional<double> myGrade;
 
     /** @brief List of connections to following edges
      * @see Connection
