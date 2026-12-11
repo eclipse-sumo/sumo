@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11 11:49:29.814230 by Eclipse SUMO railml_importTimetable.py v1_29_0+0203-c91ca7159d1
+<configuration>
+    <infile value="input_data.xml"/>
+    <date value="firstWeek"/>
+    <output-file value="out.rou.xml"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="IC" vClass="rail"/>
+    <vType id="R" vClass="rail"/>
+    <trip id="tr-1000_20261203" depart="08:00:00" departPos="stop" type="IC" line="EX">
+        <stop trainStop="ocp-A"  until="08:00:00" duration="30"/>  <!-- Aachen -->
+        <stop trainStop="ocp-C"  arrival="08:10:00" until="08:11:00" duration="30.0">  <!-- Calw -->
+            <param key="published.arrival" value="08:10:00"/>
+            <param key="published.departure" value="08:12:00"/>
+        </stop>
+        <stop trainStop="ocp-D"  arrival="08:20:00" duration="30" onDemand="true">  <!-- Dorf -->
+            <param key="commercial" value="false"/>
+            <param key="operationalStopOrdered" value="true"/>
+        </stop>
+    </trip>
+    <trip id="tr-1000_20261204" depart="1:08:00:00" departPos="stop" type="IC" line="EX">
+        <stop trainStop="ocp-A"  until="1:08:00:00" duration="30"/>  <!-- Aachen -->
+        <stop trainStop="ocp-C"  arrival="1:08:10:00" until="1:08:11:00" duration="30.0">  <!-- Calw -->
+            <param key="published.arrival" value="1:08:10:00"/>
+            <param key="published.departure" value="1:08:12:00"/>
+        </stop>
+        <stop trainStop="ocp-D"  arrival="1:08:20:00" duration="30" onDemand="true">  <!-- Dorf -->
+            <param key="commercial" value="false"/>
+            <param key="operationalStopOrdered" value="true"/>
+        </stop>
+    </trip>
+    <trip id="tr-3000_20261204" depart="1:20:00:00" departPos="stop" type="R" line="R1">
+        <stop trainStop="ocp-D"  until="1:20:00:00" duration="30"/>  <!-- Dorf -->
+        <stop trainStop="ocp-A"  arrival="1:20:20:00" duration="30"/>  <!-- Aachen -->
+    </trip>
+    <trip id="tr-1000_20261205" depart="2:08:00:00" departPos="stop" type="IC" line="EX">
+        <stop trainStop="ocp-A"  until="2:08:00:00" duration="30"/>  <!-- Aachen -->
+        <stop trainStop="ocp-C"  arrival="2:08:10:00" until="2:08:11:00" duration="30.0">  <!-- Calw -->
+            <param key="published.arrival" value="2:08:10:00"/>
+            <param key="published.departure" value="2:08:12:00"/>
+        </stop>
+        <stop trainStop="ocp-D"  arrival="2:08:20:00" duration="30" onDemand="true">  <!-- Dorf -->
+            <param key="commercial" value="false"/>
+            <param key="operationalStopOrdered" value="true"/>
+        </stop>
+    </trip>
+    <trip id="tr-3000_20261205" depart="2:20:00:00" departPos="stop" type="R" line="R1">
+        <stop trainStop="ocp-D"  until="2:20:00:00" duration="30"/>  <!-- Dorf -->
+        <stop trainStop="ocp-A"  arrival="2:20:20:00" duration="30"/>  <!-- Aachen -->
+    </trip>
+    <!-- canceled train tr-1001 -->
+</routes>
