@@ -103,7 +103,7 @@ public:
     }
 
     /// @brief ensure inner edges all get the green light eventually
-    static void addGreenWithin(NBTrafficLightLogic* logic, const EdgeVector& fromEdges, EdgeVector& toProc);
+    void addGreenWithin(NBTrafficLightLogic* logic, const EdgeVector& fromEdges, EdgeVector& toProc) const;
 
     /// @brief add an additional pedestrian phase if there are crossings that did not get green yet
     static void addPedestrianScramble(NBTrafficLightLogic* logic, int totalNumLinks, SUMOTime greenTime, SUMOTime yellowTime,
@@ -168,6 +168,8 @@ protected:
      * @see NBTrafficLightDefinition::collectLinks
      */
     void collectLinks();
+
+    void collectEdges() override;
 
 
     /** @brief Replaces a removed edge/lane
@@ -311,6 +313,9 @@ protected:
 
     /// @brief compute time to clear all vehicles from within an alternateOneWay layout
     SUMOTime computeEscapeTime(const std::string& state, const EdgeVector& fromEdges, const EdgeVector& toEdges) const;
+
+    /// @brief Whether this alternating one-way exit follows an independent rail signal.
+    bool isRailSectionExit(const NBEdge* edge) const;
 
     /// @brief check whether there is a straight connection from this edge
     bool hasStraightConnection(const NBEdge* fromEdge);
