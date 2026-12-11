@@ -19,3 +19,6 @@ non_commercial
 
 # canceled trains are excluded
 canceled
+
+# the day(s) to import are selected with --date
+date
