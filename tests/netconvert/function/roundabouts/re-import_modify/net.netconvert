@@ -202,97 +202,97 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="gneE9_0" index="0" speed="13.89" length="16.57" shape="-22.97,357.91 -6.89,356.45"/>
     </edge>
 
-    <junction id="gneJ10" type="priority" x="-38.97" y="359.52" incLanes="-gneE8_0 gneE7_0" intLanes="" shape="-38.97,362.72 -38.97,356.32 -38.97,362.72">
+    <junction id="gneJ10" type="priority" x="-38.97" y="359.52" incLanes="-gneE8_0 gneE7_0" shape="-38.97,362.72 -38.97,356.32 -38.97,362.72">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ11" type="priority" x="-22.97" y="359.52" incLanes="-gneE9_0 gneE8_0" intLanes="" shape="-22.54,362.69 -23.12,356.32 -23.12,362.72">
+    <junction id="gneJ11" type="priority" x="-22.97" y="359.52" incLanes="-gneE9_0 gneE8_0" shape="-22.54,362.69 -23.12,356.32 -23.12,362.72">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ12" type="priority" x="-6.47" y="358.02" incLanes="-gneE10_0 gneE9_0" intLanes="" shape="-6.45,361.23 -5.95,354.85 -7.03,354.86">
+    <junction id="gneJ12" type="priority" x="-6.47" y="358.02" incLanes="-gneE10_0 gneE9_0" shape="-6.45,361.23 -5.95,354.85 -7.03,354.86">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ13" type="priority" x="12.54" y="359.52" incLanes="-gneE11_0 gneE10_0" intLanes="" shape="12.98,362.70 12.56,356.31 12.06,362.69">
+    <junction id="gneJ13" type="priority" x="12.54" y="359.52" incLanes="-gneE11_0 gneE10_0" shape="12.98,362.70 12.56,356.31 12.06,362.69">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ14" type="priority" x="28.04" y="358.52" incLanes="-gneE12_0 gneE11_0" intLanes="" shape="28.09,361.72 28.29,355.33 27.68,355.34">
+    <junction id="gneJ14" type="priority" x="28.04" y="358.52" incLanes="-gneE12_0 gneE11_0" shape="28.09,361.72 28.29,355.33 27.68,355.34">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ15" type="priority" x="44.04" y="359.02" incLanes="-gneE13_0 gneE12_0" intLanes="" shape="44.28,362.21 44.03,355.82 43.83,362.21">
+    <junction id="gneJ15" type="priority" x="44.04" y="359.02" incLanes="-gneE13_0 gneE12_0" shape="44.28,362.21 44.03,355.82 43.83,362.21">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ16" type="priority" x="56.54" y="358.52" incLanes="-gneE14_0 gneE13_0" intLanes="" shape="56.83,361.71 56.55,355.32 56.26,355.33 56.52,361.72">
+    <junction id="gneJ16" type="priority" x="56.54" y="358.52" incLanes="-gneE14_0 gneE13_0" shape="56.83,361.71 56.55,355.32 56.26,355.33 56.52,361.72">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ17" type="priority" x="79.54" y="357.52" incLanes="-gneE15_0 gneE14_0" intLanes="" shape="79.79,360.71 79.58,354.32 79.25,354.33 79.53,360.72">
+    <junction id="gneJ17" type="priority" x="79.54" y="357.52" incLanes="-gneE15_0 gneE14_0" shape="79.79,360.71 79.58,354.32 79.25,354.33 79.53,360.72">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ18" type="priority" x="94.54" y="357.02" incLanes="-gneE16_0 gneE15_0" intLanes="" shape="94.79,360.21 94.59,353.82 94.28,353.83 94.50,360.22">
+    <junction id="gneJ18" type="priority" x="94.54" y="357.02" incLanes="-gneE16_0 gneE15_0" shape="94.79,360.21 94.59,353.82 94.28,353.83 94.50,360.22">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ19" type="priority" x="111.04" y="356.52" incLanes="-gneE17_0 gneE16_0" intLanes="" shape="111.05,359.72 111.20,353.32 110.86,353.32">
+    <junction id="gneJ19" type="priority" x="111.04" y="356.52" incLanes="-gneE17_0 gneE16_0" shape="111.05,359.72 111.20,353.32 110.86,353.32">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ20" type="priority" x="132.04" y="357.02" incLanes="-gneE18_0 gneE17_0" intLanes="" shape="132.65,360.17 131.88,353.82 131.73,360.21">
+    <junction id="gneJ20" type="priority" x="132.04" y="357.02" incLanes="-gneE18_0 gneE17_0" shape="132.65,360.17 131.88,353.82 131.73,360.21">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ21" type="priority" x="148.55" y="355.02" incLanes="-gneE19_0 gneE18_0" intLanes="" shape="148.70,358.23 148.88,351.83 147.93,351.87">
+    <junction id="gneJ21" type="priority" x="148.55" y="355.02" incLanes="-gneE19_0 gneE18_0" shape="148.70,358.23 148.88,351.83 147.93,351.87">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ22" type="priority" x="166.55" y="355.52" incLanes="-gneE20_0 gneE19_0" intLanes="" shape="166.72,358.72 166.55,352.32 166.37,358.72">
+    <junction id="gneJ22" type="priority" x="166.55" y="355.52" incLanes="-gneE20_0 gneE19_0" shape="166.72,358.72 166.55,352.32 166.37,358.72">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ23" type="priority" x="185.55" y="355.02" incLanes="-gneE21_0 gneE20_0" intLanes="" shape="185.80,358.21 185.60,351.82 185.32,351.83 185.48,358.22">
+    <junction id="gneJ23" type="priority" x="185.55" y="355.02" incLanes="-gneE21_0 gneE20_0" shape="185.80,358.21 185.60,351.82 185.32,351.83 185.48,358.22">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ24" type="priority" x="201.55" y="354.52" incLanes="-gneE22_0 gneE21_0" intLanes="" shape="201.68,357.72 201.68,351.32 201.32,351.33 201.52,357.72">
+    <junction id="gneJ24" type="priority" x="201.55" y="354.52" incLanes="-gneE22_0 gneE21_0" shape="201.68,357.72 201.68,351.32 201.32,351.33 201.52,357.72">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ25" type="priority" x="221.05" y="354.52" incLanes="-gneE23_0 gneE22_0" intLanes="" shape="221.05,357.72 221.28,351.33 220.93,351.32 220.93,357.72">
+    <junction id="gneJ25" type="priority" x="221.05" y="354.52" incLanes="-gneE23_0 gneE22_0" shape="221.05,357.72 221.28,351.33 220.93,351.32 220.93,357.72">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ26" type="priority" x="234.55" y="355.02" incLanes="-gneE24_0 gneE23_0" intLanes="" shape="234.72,358.22 234.57,351.82 234.33,358.21">
+    <junction id="gneJ26" type="priority" x="234.55" y="355.02" incLanes="-gneE24_0 gneE23_0" shape="234.72,358.22 234.57,351.82 234.33,358.21">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ27" type="dead_end" x="255.55" y="354.52" incLanes="gneE24_0" intLanes="" shape="255.55,354.52 255.47,351.32 255.55,354.52"/>
-    <junction id="gneJ3" type="dead_end" x="-154.48" y="357.02" incLanes="-gneE1_0" intLanes="" shape="-154.48,357.02 -154.64,360.22 -154.48,357.02"/>
-    <junction id="gneJ4" type="priority" x="-134.97" y="358.02" incLanes="-gneE2_0 gneE1_0" intLanes="" shape="-134.89,361.22 -134.89,354.82 -135.22,361.21">
+    <junction id="gneJ27" type="dead_end" x="255.55" y="354.52" incLanes="gneE24_0" shape="255.55,354.52 255.47,351.32 255.55,354.52"/>
+    <junction id="gneJ3" type="dead_end" x="-154.48" y="357.02" incLanes="-gneE1_0" shape="-154.48,357.02 -154.64,360.22 -154.48,357.02"/>
+    <junction id="gneJ4" type="priority" x="-134.97" y="358.02" incLanes="-gneE2_0 gneE1_0" shape="-134.89,361.22 -134.89,354.82 -135.22,361.21">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ5" type="priority" x="-117.97" y="358.02" incLanes="-gneE3_0 gneE2_0" intLanes="" shape="-117.75,361.21 -117.93,354.82 -118.10,354.82 -118.10,361.22">
+    <junction id="gneJ5" type="priority" x="-117.97" y="358.02" incLanes="-gneE3_0 gneE2_0" shape="-117.75,361.21 -117.93,354.82 -118.10,354.82 -118.10,361.22">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ6" type="priority" x="-100.47" y="357.52" incLanes="-gneE4_0 gneE3_0" intLanes="" shape="-100.54,360.72 -100.08,354.34 -100.72,354.33">
+    <junction id="gneJ6" type="priority" x="-100.47" y="357.52" incLanes="-gneE4_0 gneE3_0" shape="-100.54,360.72 -100.08,354.34 -100.72,354.33">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ7" type="priority" x="-86.47" y="358.52" incLanes="-gneE5_0 gneE4_0" intLanes="" shape="-86.05,361.70 -86.46,355.31 -86.91,361.70">
+    <junction id="gneJ7" type="priority" x="-86.47" y="358.52" incLanes="-gneE5_0 gneE4_0" shape="-86.05,361.70 -86.46,355.31 -86.91,361.70">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ8" type="priority" x="-70.97" y="357.52" incLanes="-gneE6_0 gneE5_0" intLanes="" shape="-71.07,360.73 -70.27,354.38 -71.48,354.35">
+    <junction id="gneJ8" type="priority" x="-70.97" y="357.52" incLanes="-gneE6_0 gneE5_0" shape="-71.07,360.73 -70.27,354.38 -71.48,354.35">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ9" type="priority" x="-54.97" y="359.52" incLanes="-gneE7_0 gneE6_0" intLanes="" shape="-54.77,362.72 -54.77,356.32 -55.56,362.67">
+    <junction id="gneJ9" type="priority" x="-54.97" y="359.52" incLanes="-gneE7_0 gneE6_0" shape="-54.77,362.72 -54.77,356.32 -55.56,362.67">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>

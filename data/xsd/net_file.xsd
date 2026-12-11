@@ -150,7 +150,7 @@
             </xsd:simpleType>
         </xsd:attribute>
         <xsd:attribute name="incLanes" type="xsd:string" use="required"/>
-        <xsd:attribute name="intLanes" type="xsd:string" use="required"/>
+        <xsd:attribute name="intLanes" type="xsd:string" use="optional"/>
         <xsd:attribute name="shape" type="shapeType" use="optional"/>
         <xsd:attribute name="name" type="xsd:string" use="optional"/>
         <xsd:attribute name="radius" type="nonNegativeFloatType" use="optional"/>
