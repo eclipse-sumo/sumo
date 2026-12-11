@@ -3,21 +3,21 @@ Loading additional-files from 'input_additional.add.xml' ... done (0ms).
 Loading additional-files from 'input_additional2.add.xml' ... done (1ms).
 Loading route-files incrementally from 'input_routes.rou.xml'
 Loading done.
-Simulation version v1_28_0+0575-efd1a5bcdbe started with time: 0.00.
-Simulation ended at time: 1048.00.
+Simulation version v1.28.0-0000000000 started with time: 0.00.
+Simulation ended at time: 1049.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 0.01s
- Real time factor: 116444
- UPS: 1632888.888889
+ Duration: 0.02s
+ Real time factor: 49952.4
+ UPS: 710809.523810
 Vehicles:
  Inserted: 275
  Running: 0
  Waiting: 0
 Statistics (avg of 275):
  RouteLength: 600.00
- Speed: 11.73
- Duration: 53.44
- WaitingTime: 3.37
- TimeLoss: 9.57
+ Speed: 11.59
+ Duration: 54.28
+ WaitingTime: 3.56
+ TimeLoss: 10.41
  DepartDelay: 0.00

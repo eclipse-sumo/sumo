@@ -54,10 +54,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <queue-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/queue_file.xsd">
     <interval begin="0.00" end="30.00"/>
     <interval begin="30.00" end="60.00">
-        <edge id="4/1to3/1" samples="9" maxQueueLengthInVehicles="1.00" medianQueueLengthInVehicles="1.00" percentileQueueLengthInVehicles="1.00" maxQueueLengthInMeters="5.00" medianQueueLengthInMeters="5.00" percentileQueueLengthInMeters="5.00"/>
+        <edge id="4/1to3/1" samples="18" maxQueueLengthInVehicles="1.00" medianQueueLengthInVehicles="1.00" percentileQueueLengthInVehicles="1.00" maxQueueLengthInMeters="5.00" medianQueueLengthInMeters="5.00" percentileQueueLengthInMeters="5.00"/>
     </interval>
     <interval begin="60.00" end="90.00">
-        <edge id="4/1to3/1" samples="20" maxQueueLengthInVehicles="5.00" medianQueueLengthInVehicles="1.00" percentileQueueLengthInVehicles="5.00" maxQueueLengthInMeters="25.00" medianQueueLengthInMeters="5.00" percentileQueueLengthInMeters="25.00"/>
+        <edge id="4/1to3/1" samples="20" maxQueueLengthInVehicles="10.00" medianQueueLengthInVehicles="10.00" percentileQueueLengthInVehicles="10.00" maxQueueLengthInMeters="50.00" medianQueueLengthInMeters="50.00" percentileQueueLengthInMeters="50.00"/>
     </interval>
-    <interval begin="90.00" end="100.00"/>
+    <interval begin="90.00" end="100.00">
+        <edge id="4/1to3/1" samples="8" maxQueueLengthInVehicles="3.00" medianQueueLengthInVehicles="3.00" percentileQueueLengthInVehicles="3.00" maxQueueLengthInMeters="15.00" medianQueueLengthInMeters="15.00" percentileQueueLengthInMeters="15.00"/>
+    </interval>
 </queue-export>
