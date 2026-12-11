@@ -507,6 +507,8 @@ per-edge information whether the edge is a one-way edge is read
 (key="*junction*" and value="*roundabout*"), it is also set as being a
 one-way edge.
 
+When **--osm.infer-lanes** is enabled, missing lane counts and asymmetric directional splits are inferred from standard motor-vehicle `:lanes` tags (`turn:lanes*` > `width:lanes*` > `maxspeed:lanes*` > access `:lanes*` > `change:lanes*`). Combined with **--osm.annotate-defaults**, inferred edges record `<param key="osmInferred" value="numLanes:..."/>`.
+
 ## Dismissing unwanted traffic modes
 
 In most cases, tracks and edges which not may be crossed by motorised

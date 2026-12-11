@@ -248,6 +248,9 @@ NIFrame::fillOptions(OptionsCont& oc, bool forNetedit) {
     oc.doRegister("osm.etcs-moving-block", new Option_Bool(false));
     oc.addDescription("osm.etcs-moving-block", "Formats", TL("Whether ETCS2 track sections should default to moving-block mode"));
 
+    oc.doRegister("osm.infer-lanes", new Option_Bool(false));
+    oc.addDescription("osm.infer-lanes", "Formats", TL("Infer missing lane counts and directional splits from OSM :lanes tags"));
+
     // register matsim options
     oc.doRegister("matsim.keep-length", new Option_Bool(false));
     oc.addDescription("matsim.keep-length", "Formats", TL("The edge lengths given in the MATSim-file will be kept"));
