@@ -33,3 +33,6 @@ validation
 
 # double hyphens in names must not break XML comments
 comment_escape
+
+# bitMask counts from the start of the timetablePeriod, operatingPeriods without bitMask run every day
+bitmask_origin

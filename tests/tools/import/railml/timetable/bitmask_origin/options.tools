@@ -1,0 +1,1 @@
+input_data.xml -o out.rou.xml --date 20261204 tools/import/railml/railml_importTimetable.py
