@@ -64,8 +64,11 @@ def get_options(args=None, only_known=False, parser=None):
                     default=False, help="make all tracks bidirectional")
     op.add_argument("--no-shunting", action="store_true", dest="noShunting",
                     default=False, help="Do not import shunting signals")
+    op.add_argument("--maindir-oneway", action="store_true", dest="mainDirOneway",
+                    default=False, help="import tracks with mainDir 'up' or 'down' only in that direction "
+                    "(by default mainDir is only the preferred direction and both directions are imported)")
     op.add_argument("--dir-unknown", dest="dirUnknown",
-                    default='up', help="default direction when mainDir is not set")
+                    default='up', help="direction used with --maindir-oneway when mainDir is not set or unknown")
     op.add_argument("--all-params", action="store_true", dest="allParams",
                     default=False, help="store additional params in exported objects")
     op.add_argument("--stop-reversals", action="store_true", dest="stopReversals",
@@ -786,10 +789,13 @@ def main(options):
                     print("Parsing track %s" % track.id)
 
                 mainDir = track.mainDir
-                if mainDir is None:
-                    mainDir = options.dirUnknown
-                if options.bidi:
+                if not options.mainDirOneway or options.bidi:
                     mainDir = 'none'
+                elif mainDir not in ('up', 'down', 'none'):
+                    if mainDir is not None:
+                        print("Warning: Unknown mainDir '%s' for track '%s', using '%s'." % (
+                            mainDir, track.id, options.dirUnknown), file=sys.stderr)
+                    mainDir = options.dirUnknown
                 writeUp = mainDir == 'up' or mainDir == 'none'
                 writeDown = mainDir == 'down' or mainDir == 'none'
 
