@@ -95,6 +95,7 @@ def get_options(args=None, only_known=False, parser=None):
         print(e, file=sys.stderr)
         sys.exit(1)
 
+    options.levelCrossingTracks = {}  # levelCrossing id -> first track
     options.net = options.basename + ".net.xml"
     options.edg = options.basename + ".edg.xml"
     options.nod = options.basename + ".nod.xml"
@@ -589,26 +590,31 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
     hadWarning = False
     if track.trackElements and track.trackElements[0].levelCrossings:
         for levelCrossing in track.trackElements[0].levelCrossings[0].levelCrossing:
+            # ids are only unique within a file, so crossings with the same id on different tracks
+            # (e.g. parallel tracks in separate files) must not share a node
+            lcID = levelCrossing.id
+            if options.levelCrossingTracks.setdefault(lcID, track.id) != track.id:
+                lcID = "%s_%s" % (lcID, track.id)
             if not options.noCrossings:
-                splits.append((float(levelCrossing.pos), levelCrossing.id, 'type="rail_crossing"'))
+                splits.append((float(levelCrossing.pos), lcID, 'type="rail_crossing"'))
                 # add roads or the rail_crossing will be removed as "invalid"
                 coord = getCoordinate(levelCrossing, options.scale, useGeo, trackOffset, vis)
                 coord2 = getClosest(posCoords, coord, float(levelCrossing.pos) * options.scale)
                 rotVec1 = rotLonLat(useGeo, coord, coord2, 100, 1)
                 rotVec2 = rotLonLat(useGeo, coord, coord2, 100, -1)
 
-                nodeA = "%s_sideA" % levelCrossing.id
-                nodeB = "%s_sideB" % levelCrossing.id
+                nodeA = "%s_sideA" % lcID
+                nodeB = "%s_sideB" % lcID
                 fnod.write('    <node id="%s" x="%s" y="%s"/>\n' % (nodeA, rotVec1[0], rotVec1[1]))
                 fnod.write('    <node id="%s" x="%s" y="%s"/>\n' % (nodeB, rotVec2[0], rotVec2[1]))
 
-                if levelCrossing.id in crossingIds:
+                if lcID in crossingIds:
                     if not hadWarning:
                         print("Not generating a POI for second instance of crossing %s for track %s." %
                               (levelCrossing.id, track.id), file=sys.stderr)
                         hadWarning = True
                     continue
-                crossingIds.add(levelCrossing.id)
+                crossingIds.add(lcID)
 
             # additional info as poi
             coord = getCoordinate(levelCrossing, options.scale, useGeo, trackOffset, vis)
