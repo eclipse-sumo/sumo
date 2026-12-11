@@ -57,6 +57,8 @@ def get_options(args=None, only_known=False):
                     default=False, help="write complete routes instead of trips")
     op.add_argument("--use-trackinfo", action="store_true", dest="useTrackInfo",
                     default=False, help="write waypoints in addition to stops")
+    op.add_argument("--enforce-waypoint-time", action="store_true", dest="enforceWaypointTime",
+                    default=False, help="Ensure that trains do not pass a waypoint before the scheduled time")
     op.add_argument("--priority-factor", type=float, dest="rpFactor",
                     help="Take into account edge routingType values scaled by FLOAT (routingTypes must correspond to integers in [0,4])")  # noqa
     op.add_argument("--min-stop-duration", dest="minStopTime", default=30, type=op.time,
@@ -446,6 +448,7 @@ def writeTrains(options, trains, trainParts, stops, ocpInfos, categories):
                 trainID, depart, getTrainType(options, t, trainParts, categories), lineAttr))
 
             for i, ocp in enumerate(ocps):
+                stopParams = []
                 actual = ''
                 if 'actual' in ocp.timesDict:
                     started = ocp.timesDict['actual'].arrival
@@ -461,7 +464,12 @@ def writeTrains(options, trains, trainParts, stops, ocpInfos, categories):
                     arrival = ''
                 until = ocp.timesDict['scheduled'].departure
                 if until:
-                    until = ' until="%s"' % until
+                    if ocp.isWaypoint and not options.enforceWaypointTime:
+                        # do not enforce passing time
+                        stopParams.append(("scheduled", "%s" % until))
+                        until = ''
+                    else:
+                        until = ' until="%s"' % until
                 else:
                     until = ''
 
@@ -469,7 +477,6 @@ def writeTrains(options, trains, trainParts, stops, ocpInfos, categories):
                 duration = options.minStopTime if minimalTime is None else minimalTime
                 if additionalReserve is not None:
                     duration += additionalReserve
-                stopParams = []
                 if operationalReserve is not None:
                     stopParams.append(("operationalReserve", "%s" % operationalReserve))
                 if additionalReserve is not None:
