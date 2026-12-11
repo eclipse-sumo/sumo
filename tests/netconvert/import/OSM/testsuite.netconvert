@@ -145,3 +145,6 @@ oneway_reverse_lanes
 
 # --construction-date filtering of OSM construction ways and stop nodes (#8555)
 construction_date
+
+# opt-in OSM lane inference from :lanes tags (--osm.infer-lanes)
+infer_lanes
