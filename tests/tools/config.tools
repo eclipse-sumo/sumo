@@ -33,6 +33,7 @@ copy_test_path:input_detectors.det.xml
 copy_test_path:input_detectors.add.xml
 copy_test_path:input_stops.xml
 copy_test_path:input_schema.xsd
+copy_test_path:input_extension.xsd
 copy_test_path:input_stopinfos.xml
 copy_test_path:input_config.xml
 copy_test_path:tracefile.txt
