@@ -6,3 +6,6 @@ waypoints
 no_waypoints
 
 input_errors
+
+# distance (kilometrage) is defined at the start of an edge in driving direction
+kilometrage
