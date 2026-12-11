@@ -6,3 +6,6 @@ waypoints
 no_waypoints
 
 input_errors
+
+# level crossings with the same id on different tracks do not join the tracks
+level_crossing_ids
