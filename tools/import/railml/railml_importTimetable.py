@@ -58,8 +58,8 @@ def get_options(args=None, only_known=False):
                     help="define the output route file name")
     op.add_argument("--write-routes", action="store_true", dest="writeRoutes",
                     default=False, help="write complete routes instead of trips")
-    op.add_argument("--use-trackinfo", action="store_true", dest="useTrackInfo",
-                    default=False, help="write waypoints in addition to stops")
+    op.add_argument("--ignore-trackinfo", action="store_true", dest="ignoreTrackInfo",
+                    default=False, help="Guess all stop tracks based on routing")
     op.add_argument("--enforce-waypoint-time", action="store_true", dest="enforceWaypointTime",
                     default=False, help="Ensure that trains do not pass a waypoint before the scheduled time")
     op.add_argument("--priority-factor", type=float, dest="rpFactor",
@@ -71,7 +71,7 @@ def get_options(args=None, only_known=False):
     op.add_argument("--add-jumps", action="store_true", dest="addJumps", default=False,
                     help="define stops with jumps to bridge gaps between unconnected stops (otherwise a warning is issued)")  # noqa
     op.add_argument("--fix-all", action="store_true", dest="fixAll", default=False,
-                    help="apply all available automatic fixes (currently: --add-jumps)")
+                    help="apply all available automatic fixes (currently: --add-jumps, --ignore-trackinfo)")
     op.add_argument("-w", "--waypoints", action="store_true",
                     default=False, help="write waypoints in addition to stops")
     op.add_argument("--include-on-request", action="store_true", dest="includeOnRequest",
@@ -103,6 +103,7 @@ def get_options(args=None, only_known=False):
 
     if options.fixAll:
         options.addJumps = True
+        options.ignoreTrackInfo = True
 
     options.net = None
     if options.netFile:
@@ -350,7 +351,7 @@ def getOCPs(options, train, trainParts, stops):
         kms = [getOCPKm(stops, ocp.ocpRef) for ocp in ocps]
         for i, ocp in enumerate(ocps):
             ocp.kmDir = getKmDir(kms, i)
-            ocp.candidates = findCandidates(ocp, stops, ocp.rawStopID, options.useTrackInfo)
+            ocp.candidates = findCandidates(options, ocp, stops, ocp.rawStopID, options.ignoreTrackInfo, train)
         chooseStops(options, train, stops, [o for o in ocps if o.candidates])
         for ocp in ocps:
             ocp.exists = ocp.stopID in stops
@@ -433,19 +434,20 @@ def sameTrack(trackInfo, trackID):
     return trackID is not None and trackInfo.lstrip('0') == trackID.lstrip('0')
 
 
-def findCandidates(ocp, stops, stopID, useTrackInfo):
+def findCandidates(options, ocp, stops, stopID, ignoreTrackInfo, train):
     """find the trainStops written by railml_importInfrastructure.py that match stopID or ocp
        (ids are 'track@ocp' and '-track@ocp' for the reverse direction)"""
     candidates = [s for s in (stopID, "-" + stopID) if s in stops]
     if not candidates:
         candidates = sorted([s for s, stop in stops.items()
                              if getParam(stop, 'ocp', s.split('@')[-1]) == ocp.ocpRef])
-    if len(candidates) > 1 and ocp.trackInfo and useTrackInfo:
+    if len(candidates) > 1 and ocp.trackInfo and not ignoreTrackInfo:
         # prefer stops on a track whose code or name matches trackInfo
         named = [s for s in candidates
                  if sameTrack(ocp.trackInfo, getParam(stops[s], 'trackCode'))
                  or sameTrack(ocp.trackInfo, getParam(stops[s], 'trackName'))]
-        print(ocp.ocpRef, stopID, "candidates", candidates, "named", named)
+        if train.id == options.debugTrainID:
+            print(ocp.ocpRef, stopID, "candidates", candidates, "named", named)
         if named:
             candidates = named
     return candidates
