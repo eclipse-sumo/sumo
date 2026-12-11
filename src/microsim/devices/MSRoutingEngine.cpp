@@ -383,6 +383,8 @@ MSRoutingEngine::buildCCHLive() {
         STEPS2TIME(string2time(oc.getString("device.rerouting.cch-update-threshold.constant"))),
         &MSRoutingEngine::buildCCHRefVehicle,
         oc.getInt("device.rerouting.cch-ensemble"));
+    // dynamic randomness makes the efforts depend on the time of the refill
+    myCCHLive->setSkipUnused(!oc.getBool("weights.random-factor.dynamic"));
 }
 
 
@@ -508,6 +510,10 @@ MSRoutingEngine::getFreeflowCCHMetric(SUMOVehicleClass /* vClass */, SUMOTime /*
 double
 MSRoutingEngine::patchSpeedForTurns(const MSEdge* edge, double currSpeed) {
     const double length = edge->getLength();
+    // Mesoscopic segment events may coincide when travel takes less than one millisecond.
+    const double minTravelTime = MSGlobals::gUseMesoSim
+                                 ? MAX2(NUMERICAL_EPS, edge->getMinimumTravelTime(nullptr))
+                                 : NUMERICAL_EPS;
     double maxSpeed = 0;
     for (const auto& pair : edge->getViaSuccessors()) {
         if (pair.second == nullptr) {
@@ -515,7 +521,7 @@ MSRoutingEngine::patchSpeedForTurns(const MSEdge* edge, double currSpeed) {
         }
         TimeAndCount& tc = myEdgeTravelTimes[pair.second->getNumericalID()];
         if (tc.second > 0) {
-            const double avgSpeed = length / STEPS2TIME(tc.first / tc.second);
+            const double avgSpeed = length / MAX2(minTravelTime, STEPS2TIME(tc.first / tc.second));
             maxSpeed = MAX2(avgSpeed, maxSpeed);
         }
     }
@@ -529,22 +535,20 @@ MSRoutingEngine::patchSpeedForTurns(const MSEdge* edge, double currSpeed) {
             const int iid = pair.second->getNumericalID();
             TimeAndCount& tc = myEdgeTravelTimes[iid];
             if (tc.second > 0) {
-                const double avgSpeed = length / STEPS2TIME(tc.first / tc.second);
+                const double avgSpeed = length / MAX2(minTravelTime, STEPS2TIME(tc.first / tc.second));
                 if (avgSpeed < correctedSpeed) {
                     double internalTT = pair.second->getLength() / pair.second->getSpeedLimit();
                     internalTT += (length / avgSpeed - length / correctedSpeed) * MSGlobals::gWeightsSeparateTurns;
                     const double origInternalSpeed = myEdgeSpeeds[iid];
                     const double newInternalSpeed = pair.second->getLength() / internalTT;
-                    const double origCurrSpeed = myPastEdgeSpeeds[iid][myAdaptationStepsIndex];
-
                     myEdgeSpeeds[iid] = newInternalSpeed;
-                    // to ensure myEdgeSpeed reverts to the speed limit
-                    // when there are no updates, we also have to patch
-                    // myPastEdgeSpeeds with a virtual value that is consistent
-                    // with the updated speed
-                    // note: internal edges were handled before the normal ones
-                    const double virtualSpeed = (newInternalSpeed - (origInternalSpeed - origCurrSpeed / myAdaptationSteps)) * myAdaptationSteps;
-                    myPastEdgeSpeeds[iid][myAdaptationStepsIndex] = virtualSpeed;
+                    if (myAdaptationSteps > 0) {
+                        const double origCurrSpeed = myPastEdgeSpeeds[iid][myAdaptationStepsIndex];
+                        // Keep the moving average consistent so it can return to free flow.
+                        // Internal edges were handled before the normal ones.
+                        const double virtualSpeed = (newInternalSpeed - (origInternalSpeed - origCurrSpeed / myAdaptationSteps)) * myAdaptationSteps;
+                        myPastEdgeSpeeds[iid][myAdaptationStepsIndex] = virtualSpeed;
+                    }
 
 #ifdef DEBUG_SEPARATE_TURNS
                     if (DEBUG_COND(pair.second->getLanes()[0])) {
@@ -555,9 +559,7 @@ MSRoutingEngine::patchSpeedForTurns(const MSEdge* edge, double currSpeed) {
                                   << " avgSpeed=" << avgSpeed
                                   << " internalTT=" << internalTT
                                   << " internalSpeed=" << origInternalSpeed
-                                  << " newInternalSpeed=" << newInternalSpeed
-                                  << " virtualSpeed=" << virtualSpeed
-                                  << "\n";
+                                  << " newInternalSpeed=" << newInternalSpeed << "\n";
                     }
 #endif
                 }
@@ -686,6 +688,10 @@ MSRoutingEngine::reroute(SUMOVehicle& vehicle, const SUMOTime currentTime, const
 #ifdef HAVE_FOX
     MFXWorkerThread::Pool& threadPool = MSNet::getInstance()->getEdgeControl().getThreadPool();
     if (threadPool.size() > 0) {
+        if (myCCHLive != nullptr && !vehicle.getVehicleType().isVehicleSpecific()) {
+            // refill a skipped CCH metric here, not on the routing thread
+            myCCHLive->prepare(&vehicle.getVehicleType(), vehicle.getID());
+        }
         threadPool.add(new RoutingTask(vehicle, currentTime, info, onInit, silent, prohibited));
         return;
     }

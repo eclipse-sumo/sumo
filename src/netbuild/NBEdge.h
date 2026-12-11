@@ -758,6 +758,11 @@ public:
      */
     int getFirstAllowedLaneIndex(int direction) const;
 
+    /** @brief return the first lane in search direction
+     * @param[in] direction The direction in which the lanes shall be checked
+     */
+    int getFirstLaneIndex(int direction) const;
+
     /// @brief get first non-pedestrian lane
     NBEdge::Lane getFirstNonPedestrianLane(int direction) const;
 
@@ -1270,10 +1275,10 @@ public:
     void clearControllingTLInformation();
 
     /// @brief get the outer boundary of this edge when going clock-wise around the given node
-    PositionVector getCWBoundaryLine(const NBNode& n) const;
+    PositionVector getCWBoundaryLine(const NBNode& n, bool allLanes=false) const;
 
     /// @brief get the outer boundary of this edge when going counter-clock-wise around the given node
-    PositionVector getCCWBoundaryLine(const NBNode& n) const;
+    PositionVector getCCWBoundaryLine(const NBNode& n, bool allLanes=false) const;
 
     /// @brief Check if Node is expandable
     bool expandableBy(NBEdge* possContinuation, std::string& reason) const;

@@ -1,0 +1,18 @@
+Warning: Lane count (5) equals directional sum (4) plus lanes:bus*/lanes:psv* (1) for edge '1'; bus/PSV lanes should be included in lanes:forward/lanes:backward.
+Warning: Bidirectional center lane (lanes:both_ways=1) on edge '2' is not modeled as bidirectional (see #7906).
+Warning: Edge '3' is tagged oneway=yes with lanes:backward=1 but no contraflow exception.
+Warning: Possible reversed turn:lanes order in edge '4' (right-only lane appears left of left-only lane).
+Warning: Implausible per-lane width (1.25 m from width=2.50 / 2 lanes) for edge '4'.
+Warning: Unknown turn:lanes token 'throughleft' in edge '5' (possible missing '|' or ';' separator).
+Warning: Per-lane access tags present on edge '5' (requires --osm.lane-access in netconvert).
+Warning: Implausible lane count (lanes=4) on highway.residential edge '6'.
+Warning: Implausible speed (120.00 km/h) on highway.residential edge '6'.
+Warning: Edge '7' is tagged highway=construction without a construction=* target type.
+Warning: Forward bus/PSV lane count (2) equals or exceeds lanes:forward (2) on car-accessible edge '8'.
+Warning: Forward bus:lanes/psv:lanes designated count (1) disagrees with lanes:bus/lanes:psv (2) for edge '8'.
+Warning: Per-lane access tags present on edge '8' (requires --osm.lane-access in netconvert).
+Warning: Conflicting forward :lanes counts in edge '9': destination:lanes has 3 lanes while width:lanes has 1 lanes.
+Warning: Forward :lanes tag destination:lanes (3) does not match lanes (2) for one-way edge '9'.
+Warning: Forward :lanes tag width:lanes (1) does not match lanes (2) for one-way edge '9'.
+Warning: Edge '11' (Main Street) omits lanes while 2 connected neighbors have lanes=3.
+Warning: Edge '11' (Main Street) omits maxspeed while 2 connected neighbors have maxspeed=50.
