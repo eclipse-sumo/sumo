@@ -221,6 +221,11 @@ protected:
 
         virtual ~Edge() {}
 
+        /// @brief Whether this way has matching first and last nodes.
+        bool isClosed() const {
+            return myCurrentNodes.size() > 1 && myCurrentNodes.front() == myCurrentNodes.back();
+        }
+
         /// @brief The edge's id
         const long long int id;
         /// @brief The edge's street name
@@ -290,6 +295,8 @@ protected:
         bool myRoundaboutGuessExcluded = false;
         /// @brief Additionally tagged information
         std::map<std::string, std::string> myExtraTags;
+        /// @brief Explicit public transport modes for a platform.
+        SVCPermissions myPlatformModes = 0;
         /// @brief turning direction (arrows printed on the road)
         std::vector<int> myTurnSignsForward;
         std::vector<int> myTurnSignsBackward;
@@ -788,7 +795,7 @@ protected:
 
         struct NIIPTPlatform {
             long long int ref;
-            bool isWay;
+            const Edge* way;
         };
 
         /// @brief bus stop platforms
