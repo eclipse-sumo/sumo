@@ -72,6 +72,12 @@ The importer checks each train's operating periods for the selected days. If the
 
 The timetable importer uses the OCP, track references, track codes or names, and route costs to select stops. Use `--ignore-trackinfo` to choose tracks without the timetable's track name or code hints. Use `--debug-train` with a train ID to inspect the stop candidates and costs. Review warnings for missing routes or travel times that exceed the available scheduled time. Use `--add-jumps` when the intended model allows trains to jump between stops across gaps in the network. With `--waypoints`, the importer retains passing points. Use `--enforce-waypoint-time` to make trains wait until their scheduled passing time.
 
+## Rolling-stock formations
+
+Supply referenced rolling-stock definitions in the timetable file or in a separate railML input. The importer uses the train's first active section to build its vehicle type. For length, maximum speed, and mass it uses supplied timetable formation values first, then formation attributes, then the constituent vehicles and their counts. The lowest declared constituent speed limits the calculated formation speed. The importer combines the physical attributes of portions that start together.
+
+With formation data, the importer uses SUMO's [Rail model](../../Simulation/Railways.md#modeling_trains). It uses a recognized formation model before one named by a constituent or category. If there is no match, it uses Freight for freight services, ICE3 for a maximum speed of at least 200 km/h, or RB425. Complete, compatible propulsion ratings and explicit mean deceleration override the selected model's defaults. Timetables without usable formation data continue to use their category vehicle types.
+
 # Input validation
 
 The importers check the file type, version, and required sections before conversion. When `lxml` is installed, they also check the XML against the schema supplied by `--schema` or declared in the input file. Schema mismatches are reported as warnings. Use `--schema` with a local XSD to validate against a specific version or `--no-validate` to skip schema validation. Use `--verbose` to see why schema validation was skipped.
