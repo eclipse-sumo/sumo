@@ -35,6 +35,7 @@ concurrency:
 
 jobs:
   call-cibuildwheel:
+    if: github.event_name != 'schedule' || github.repository == 'eclipse-sumo/sumo'
     uses: ./.github/workflows/cibuildwheel.yml
     with:
       os: "windows-latest"

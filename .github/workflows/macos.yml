@@ -25,6 +25,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'schedule' || github.repository == 'eclipse-sumo/sumo'
     strategy:
       fail-fast: false
       matrix:
