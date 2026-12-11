@@ -90,3 +90,6 @@ right_turn_crossing_usable
 
 # test for #18303
 merge_proportions
+
+# An actuated detector receives a passage at the green phase's decision step (#20195)
+meso_step_boundary
