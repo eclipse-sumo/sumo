@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11 17:48:46.285466 by Eclipse SUMO railml_importTimetable.py v0.0.0
+<!-- generated on 2026-12-11 17:53:17.317608 by Eclipse SUMO railml_importTimetable.py v1.29.0-0000000000
 <configuration>
     <infile value="input_data.xml input_additional.add.xml"/>
     <date value="all"/>
@@ -11,19 +11,23 @@
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <vType id="R" vClass="rail"/>
     <vType id="R_main" vClass="rail"/>
-    <trip id="override_20261210" depart="08:00:00" departPos="stop" type="R">
+    <vType id="R_main_2" vClass="rail" carFollowModel="Rail" trainType="ICE3" length="130" maxSpeed="40" mass="245000" decel="0.78" maxPower="2400" maxTraction="240"/>
+    <trip id="override_20261210" depart="08:00:00" departPos="stop" type="R_main_2">
         <stop trainStop="a"  until="08:00:00" duration="30"/>  <!-- Station A -->
         <stop trainStop="b"  arrival="08:03:00" duration="30"/>  <!-- Station B -->
     </trip>
-    <trip id="declared_20261210" depart="08:05:00" departPos="stop" type="R">
+    <vType id="R_main_3" vClass="rail" carFollowModel="Rail" trainType="ICE3" length="115" maxSpeed="35" mass="225000" decel="0.65" maxPower="2400" maxTraction="240"/>
+    <trip id="declared_20261210" depart="08:05:00" departPos="stop" type="R_main_3">
         <stop trainStop="a"  until="08:05:00" duration="30"/>  <!-- Station A -->
         <stop trainStop="b"  arrival="08:08:00" duration="30"/>  <!-- Station B -->
     </trip>
-    <trip id="inherited_20261210" depart="08:10:00" departPos="stop" type="R">
+    <vType id="R_derived" vClass="rail" carFollowModel="Rail" trainType="RB425" length="100" maxSpeed="30" mass="125000" maxPower="2400" maxTraction="240"/>
+    <trip id="inherited_20261210" depart="08:10:00" departPos="stop" type="R_derived">
         <stop trainStop="a"  until="08:10:00" duration="30"/>  <!-- Station A -->
         <stop trainStop="b"  arrival="08:13:00" duration="30"/>  <!-- Station B -->
     </trip>
-    <trip id="coupled_20261210" depart="08:15:00" departPos="stop" type="R">
+    <vType id="R_derived_derived" vClass="rail" carFollowModel="Rail" trainType="RB425" length="200" maxSpeed="30" mass="250000" maxPower="4800" maxTraction="480"/>
+    <trip id="coupled_20261210" depart="08:15:00" departPos="stop" type="R_derived_derived">
         <stop trainStop="a"  until="08:15:00" duration="30"/>  <!-- Station A -->
         <stop trainStop="b"  arrival="08:18:00" duration="30"/>  <!-- Station B -->
     </trip>
@@ -31,19 +35,19 @@
         <stop trainStop="a"  until="08:20:00" duration="30"/>  <!-- Station A -->
         <stop trainStop="b"  arrival="08:23:00" duration="30"/>  <!-- Station B -->
     </trip>
-    <trip id="override_20261211" depart="1:08:00:00" departPos="stop" type="R">
+    <trip id="override_20261211" depart="1:08:00:00" departPos="stop" type="R_main_2">
         <stop trainStop="a"  until="1:08:00:00" duration="30"/>  <!-- Station A -->
         <stop trainStop="b"  arrival="1:08:03:00" duration="30"/>  <!-- Station B -->
     </trip>
-    <trip id="declared_20261211" depart="1:08:05:00" departPos="stop" type="R">
+    <trip id="declared_20261211" depart="1:08:05:00" departPos="stop" type="R_main_3">
         <stop trainStop="a"  until="1:08:05:00" duration="30"/>  <!-- Station A -->
         <stop trainStop="b"  arrival="1:08:08:00" duration="30"/>  <!-- Station B -->
     </trip>
-    <trip id="inherited_20261211" depart="1:08:10:00" departPos="stop" type="R">
+    <trip id="inherited_20261211" depart="1:08:10:00" departPos="stop" type="R_derived">
         <stop trainStop="a"  until="1:08:10:00" duration="30"/>  <!-- Station A -->
         <stop trainStop="b"  arrival="1:08:13:00" duration="30"/>  <!-- Station B -->
     </trip>
-    <trip id="coupled_20261211" depart="1:08:15:00" departPos="stop" type="R">
+    <trip id="coupled_20261211" depart="1:08:15:00" departPos="stop" type="R_derived_derived">
         <stop trainStop="a"  until="1:08:15:00" duration="30"/>  <!-- Station A -->
         <stop trainStop="b"  arrival="1:08:18:00" duration="30"/>  <!-- Station B -->
     </trip>
