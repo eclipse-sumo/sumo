@@ -13,3 +13,6 @@ signal_POIs_from_xodr_template
 # tools for importing GTFS data
 GTFS
 dxf
+
+# tools for importing railML
+railml
