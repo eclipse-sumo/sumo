@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/sumo/tests/../tools/import/railml/railml_importInfrastructure.py", line 1202, in <module>
+    if not main(get_options()):
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/sumo/tests/../tools/import/railml/railml_importInfrastructure.py", line 760, in main
+    trackOffsets = computeTrackOffsets(options, trackRelations)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/sumo/tests/../tools/import/railml/railml_importInfrastructure.py", line 202, in computeTrackOffsets
+    toMerge = set([trackGroups[t] for t in connected])
+                   ~~~~~~~~~~~^^^
+KeyError: 'tr2'
