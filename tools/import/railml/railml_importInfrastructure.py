@@ -36,7 +36,7 @@ if 'SUMO_HOME' in os.environ:
 import sumolib  # noqa
 import railml_common
 from sumolib.miscutils import euclidean
-from sumolib.xml import parse
+from sumolib.xml import parse, quoteattr
 import randomTrips
 
 NETCONVERT = sumolib.checkBinary('netconvert')
@@ -455,6 +455,12 @@ def isBufferStop(pos, track):
     return False
 
 
+def writeParam(f, key, value):
+    """write a param element unless the value is missing"""
+    if value is not None:
+        f.write('        <param key=%s value=%s/>\n' % (quoteattr(key), quoteattr(str(value))))
+
+
 def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
                speedChanges):
     splits = []
@@ -580,8 +586,8 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
                     
                 fpoi.write('    <poi id="%s" %s="%s" %s="%s" type="signal:%s">\n' %
                            (signal.id, coordAttrs[0], coord[0], coordAttrs[1], coord[1], signal.type))
-                fpoi.write('        <param key="description" value="%s"/>\n' % signal.description)
-                fpoi.write('        <param key="name" value="%s"/>\n' % signal.name)
+                writeParam(fpoi, "description", signal.description)
+                writeParam(fpoi, "name", signal.name)
                 fpoi.write('    </poi>\n')
 
     # split at road crossings
@@ -615,9 +621,9 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
             fpoi.write('    <poi id="%s.%s" %s="%s" %s="%s" type="levelCrossing:%s" color="blue">\n' %
                        (levelCrossing.id, track.id, poiAttrs[0], coord[0], poiAttrs[1], coord[1],
                         levelCrossing.protection))
-            fpoi.write('        <param key="name" value="%s"/>\n' % levelCrossing.name)
-            fpoi.write('        <param key="pos" value="%s"/>\n' % levelCrossing.pos)
-            fpoi.write('        <param key="absPos" value="%s"/>\n' % levelCrossing.absPos)
+            writeParam(fpoi, "name", levelCrossing.name)
+            writeParam(fpoi, "pos", levelCrossing.pos)
+            writeParam(fpoi, "absPos", levelCrossing.absPos)
             fpoi.write('    </poi>\n')
 
     splits.sort()
@@ -918,9 +924,9 @@ def main(options):
 
                 name = ''
                 if track.code:
-                    name = ' name="%s"' % track.code
+                    name = ' name=%s' % quoteattr(track.code)
                 elif track.attr_name:
-                    name = ' name="%s"' % track.attr_name
+                    name = ' name=%s' % quoteattr(track.attr_name)
 
                 if writeUp:
                     fedg.write('    <edge id="%s" from="%s" to="%s" shape="%s" type="%s"%s%s%s%s>\n' % (
@@ -1051,12 +1057,12 @@ def main(options):
                                     if options.allParams and kilometrage is not None:
                                         kmParams.append(('kmDir', 'up' if kmSign > 0 else 'down'))
                                     paramsClose = ('>\n'
-                                            + ''.join([8 * ' ' + '<param key="%s" value="%s"/>\n' % kv for kv in kmParams])
+                                            + ''.join([8 * ' ' + '<param key=%s value=%s/>\n' % (quoteattr(k), quoteattr(str(v))) for k, v in kmParams])
                                             + 4 * ' ' + '</trainStop')
                                     startPos = max(0, endPos - options.stopLength)
                                     endPos = min(endPos, length)
-                                    fstp.write('    <trainStop id="%s" lane="%s_0" startPos="%.2f" endPos="%.2f" name="%s" friendlyPos="true"%s%s>\n' % (
-                                        stopID, edge, startPos, endPos, stationName, stopColor, paramsClose))
+                                    fstp.write('    <trainStop id="%s" lane="%s_0" startPos="%.2f" endPos="%.2f" name=%s friendlyPos="true"%s%s>\n' % (
+                                        stopID, edge, startPos, endPos, quoteattr(stationName), stopColor, paramsClose))
 
                 # write briges and rivers (pois)
                 if track.trackElements and track.trackElements[0].bridges:
@@ -1076,14 +1082,14 @@ def main(options):
                         fpoi.write('    <poly id="%s" shape="%s" geo="%s" type="%s" color="cyan" lineWidth="3">\n' % (
                                    bridge.id, shape, useGeo, cType))
                         if cName is not None:
-                            fpoi.write('        <param key="name" value="%s"/>\n' % cName)
+                            writeParam(fpoi, "name", cName)
                         fpoi.write('    </poly>\n')
 
-                        fpoi.write('    <poi id="%s" lon="%s" lat="%s" type="bridge" color="128,64,0">\n' % (
-                                   bridge.id, coord[0], coord[1]))
-                        fpoi.write('        <param key="name" value="%s"/>\n' % bridge.attr_name)
-                        fpoi.write('        <param key="pos" value="%s"/>\n' % bridge.pos)
-                        fpoi.write('        <param key="absPos" value="%s"/>\n' % bridge.absPos)
+                        fpoi.write('    <poi id="%s" %s="%s" %s="%s" type="bridge" color="128,64,0">\n' % (
+                                   bridge.id, poiAttrs[0], coord[0], poiAttrs[1], coord[1]))
+                        writeParam(fpoi, "name", bridge.attr_name)
+                        writeParam(fpoi, "pos", bridge.pos)
+                        writeParam(fpoi, "absPos", bridge.absPos)
                         fpoi.write('    </poi>\n')
 
         # write nodes with updated coordinates
