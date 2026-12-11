@@ -4,5 +4,7 @@
 # block posts become stops only with -w
 waypoints
 no_waypoints
+# tunnels and track equipment annotations
+equipment
 
 input_errors
