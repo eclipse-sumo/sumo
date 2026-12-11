@@ -1,0 +1,5 @@
+# import closed and line platform ways
+stops
+
+# keep polygon bounds when a service selects the stop lane
+with_lines
