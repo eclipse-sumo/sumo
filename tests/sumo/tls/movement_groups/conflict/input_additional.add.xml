@@ -1,0 +1,8 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <tlLogic id="center" programID="conflict" type="static" offset="0">
+        <signalGroup from="west_in" to="east_out"/>
+        <signalGroup from="south_in" to="north_out"/>
+        <signalGroup from="west_in" to="east_out" fromLane="1"/>
+        <phase duration="8" state="Grr"/>
+    </tlLogic>
+</additional>

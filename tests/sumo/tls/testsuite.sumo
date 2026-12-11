@@ -47,3 +47,6 @@ all_off
 
 # Tests for error handling
 errors
+
+# Traffic light phases ordered by controlled movements
+movement_groups
