@@ -57,7 +57,7 @@ jobs:
         sudo apt-get install libunwind-dev  # to work around https://bugs.launchpad.net/ubuntu/+source/google-glog/+bug/1991919
         touch jupedsim.marker
         # the script also builds and installs jupedsim (to /usr/local)
-        sudo sumo/build_config/install_dependencies.sh
+        sudo SKIP_GUI_GIS_DEPS=${{ matrix.build_type == 'minimal' && '1' || '0' }} sumo/build_config/install_dependencies.sh
 
     - name: ccache
       # the SonarQube build wrapper needs an uncached build
@@ -75,7 +75,7 @@ jobs:
         if [[ "${{ matrix.compiler }}" == "gcc" ]]; then export CC=gcc; export CXX=g++; fi
         if [[ "${{ matrix.compiler }}" == "clang" ]]; then export CC=clang; export CXX=clang++; fi
         if [[ "${{ matrix.build_type }}" == "full" ]]; then cmake ..; fi
-        if [[ "${{ matrix.build_type }}" == "minimal" ]]; then cmake -DFOX_CONFIG= -DPROJ_LIBRARY= -DCHECK_OPTIONAL_LIBS=OFF -DFMI=OFF ..; fi
+        if [[ "${{ matrix.build_type }}" == "minimal" ]]; then cmake -DENABLE_FOX=OFF -DENABLE_PROJ=OFF -DCHECK_OPTIONAL_LIBS=OFF -DFMI=OFF ..; fi
 
     - name: Building Traas
       run: |
