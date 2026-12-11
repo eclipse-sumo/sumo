@@ -1,0 +1,13 @@
+proj_create: Error 1027 (Invalid value for an argument): utm: Invalid value for zone
+Warning: Failed to create transformation, Invalid value for an argument.
+Warning: Invalid longitude 6592106.47
+Error: Unable to project coordinates for node 'tb1'.
+proj_create: Error 1027 (Invalid value for an argument): utm: Invalid value for zone
+Warning: Failed to create transformation, Invalid value for an argument.
+Warning: Invalid longitude 6594106.47
+Error: Unable to project coordinates for node 'te1'.
+Error: No edges loaded.
+Quitting (on error).
+Error: File 'out.tmp.net.xml' is not accessible (No such file or directory).
+Error: No nodes loaded.
+Quitting (on error).
