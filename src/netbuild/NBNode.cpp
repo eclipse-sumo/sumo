@@ -852,8 +852,26 @@ NBNode::computeInternalLaneShape(const NBEdge* fromE, const NBEdge::Connection& 
     PositionVector ret;
     bool useCustomShape = con.customShape.size() > 0;
     if (useCustomShape) {
+        auto getCustomShapeBorder = [this](const NBEdge* edge) {
+            PositionVector border = edge->getNodeBorder(this);
+            if (border.size() == 2) {
+                PositionVector ccw = edge->getCCWBoundaryLine(*this, true);
+                PositionVector cw = edge->getCWBoundaryLine(*this, true);
+                ccw.extrapolate(1);
+                cw.extrapolate(2);
+                Position p1 = border.intersectionPosition2D(ccw);
+                Position p2 = border.intersectionPosition2D(cw);
+                if (p1 != Position::INVALID && p2 != Position::INVALID) {
+                    border.clear();
+                    border.push_back(p1);
+                    border.push_back(p2);
+                    border.extrapolate(POSITION_EPS);
+                }
+            }
+            return border;
+        };
         // ensure that the shape starts and ends at the intersection boundary
-        PositionVector startBorder = fromE->getNodeBorder(this);
+        PositionVector startBorder = getCustomShapeBorder(fromE);
         if (startBorder.size() == 0) {
             startBorder = fromShape.getOrthogonal(fromShape.back(), 1, true);
         }
@@ -871,7 +889,7 @@ NBNode::computeInternalLaneShape(const NBEdge* fromE, const NBEdge::Connection& 
                     WRITE_WARNINGF(TL("Custom shape has distance % to incoming lane for connection %."), offset, con.getDescription(fromE));
                 }
             }
-            PositionVector endBorder = con.toEdge->getNodeBorder(this);
+            PositionVector endBorder = getCustomShapeBorder(con.toEdge);
             if (endBorder.size() == 0) {
                 endBorder = toShape.getOrthogonal(toShape.front(), 1, false);
             }

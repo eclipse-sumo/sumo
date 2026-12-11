@@ -1,5 +1,8 @@
 # crossing lost when an edge of a loaded network is split
 ticket20336
 
+# custom turnaround connection shape must be clipped at its lane borders
+ticket20389
+
 # crossing lost when edges of a loaded network are joined (geometry.remove)
 ticket20336b
