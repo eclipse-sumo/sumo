@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11T15:11:37.904095+01:00 by Eclipse SUMO netconvert v1_29_0+0171-903c2ca058e
+<!-- generated on 2026-12-11T15:11:49.813890+01:00 by Eclipse SUMO netconvert v1_29_0+0171-903c2ca058e
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -52,10 +52,10 @@
         <lane id=":re_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="600.00,0.00 600.00,0.00"/>
     </edge>
 
-    <edge id="-falling" from="fe" to="fb" priority="-1" type="None" length="500.00" bidi="falling" distance="900.00">
+    <edge id="-falling" from="fe" to="fb" priority="-1" type="None" length="500.00" bidi="falling" distance="400.00">
         <lane id="-falling_0" index="0" allow="rail" speed="13.89" length="500.00" shape="400.00,200.00 900.00,200.00"/>
     </edge>
-    <edge id="-rising" from="re" to="rb" priority="-1" type="None" length="500.00" bidi="rising" distance="-100.00">
+    <edge id="-rising" from="re" to="rb" priority="-1" type="None" length="500.00" bidi="rising" distance="-600.00">
         <lane id="-rising_0" index="0" allow="rail" speed="13.89" length="500.00" shape="600.00,0.00 100.00,0.00"/>
     </edge>
     <edge id="falling" from="fb" to="fe" priority="-1" type="None" length="500.00" bidi="-falling" distance="-900.00">
