@@ -167,15 +167,18 @@ NILoader::loadXML(OptionsCont& oc) {
         WRITE_WARNINGF(TL("Deprecated vehicle class(es) '%' in input edge files."), toString(deprecatedVehicleClassesSeen));
     }
     // load the connections
+    NIXMLConnectionsHandler connectionsHandler(myNetBuilder.getEdgeCont(),
+            myNetBuilder.getNodeCont(), myNetBuilder.getTLLogicCont());
     if (ok) {
-        NIXMLConnectionsHandler connectionsHandler(myNetBuilder.getEdgeCont(),
-                myNetBuilder.getNodeCont(), myNetBuilder.getTLLogicCont());
         ok = NITypeLoader::load(connectionsHandler, oc.getStringVector("connection-files"), "connections");
     }
     // load traffic lights (needs to come last, references loaded edges and connections)
     if (ok) {
         NIXMLTrafficLightsHandler tlHandler(myNetBuilder.getTLLogicCont(), myNetBuilder.getEdgeCont());
         ok = NITypeLoader::load(tlHandler, oc.getStringVector("tllogic-files"), "traffic lights");
+        if (ok) {
+            tlHandler.applyPlainSignalLinks(connectionsHandler.getSignalLinks());
+        }
     }
 
     // load public transport stops (used for restricting edge removal and as input when repairing railroad topology)
