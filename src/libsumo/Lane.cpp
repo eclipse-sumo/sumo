@@ -357,30 +357,30 @@ Lane::getBidiLane(const std::string& laneID) {
 }
 
 void
-Lane::setAllowed(const std::string& laneID, std::string allowedClass) {
-    setAllowed(laneID, std::vector<std::string>({allowedClass}));
+Lane::setAllowed(const std::string& laneID, std::string allowedClass, bool transient) {
+    setAllowed(laneID, std::vector<std::string>({allowedClass}), transient);
 }
 
 
 void
-Lane::setAllowed(const std::string& laneID, std::vector<std::string> allowedClasses) {
+Lane::setAllowed(const std::string& laneID, std::vector<std::string> allowedClasses, bool transient) {
     MSLane* const l = getLane(laneID);
-    l->setPermissions(parseVehicleClasses(allowedClasses), MSLane::CHANGE_PERMISSIONS_PERMANENT);
-    l->getEdge().rebuildAllowedLanes(false, true);
+    l->setTraCIPermissions(parseVehicleClasses(allowedClasses), transient);
+    l->getEdge().rebuildAllowedLanes(false, true, !transient);
 }
 
 
 void
-Lane::setDisallowed(const std::string& laneID, std::string disallowedClasses) {
-    setDisallowed(laneID, std::vector<std::string>({disallowedClasses}));
+Lane::setDisallowed(const std::string& laneID, std::string disallowedClasses, bool transient) {
+    setDisallowed(laneID, std::vector<std::string>({disallowedClasses}), transient);
 }
 
 
 void
-Lane::setDisallowed(const std::string& laneID, std::vector<std::string> disallowedClasses) {
+Lane::setDisallowed(const std::string& laneID, std::vector<std::string> disallowedClasses, bool transient) {
     MSLane* const l = getLane(laneID);
-    l->setPermissions(invertPermissions(parseVehicleClasses(disallowedClasses)), MSLane::CHANGE_PERMISSIONS_PERMANENT); // negation yields allowed
-    l->getEdge().rebuildAllowedLanes(false, true);
+    l->setTraCIPermissions(invertPermissions(parseVehicleClasses(disallowedClasses)), transient); // negation yields allowed
+    l->getEdge().rebuildAllowedLanes(false, true, !transient);
 }
 
 

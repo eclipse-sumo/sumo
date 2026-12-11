@@ -4610,22 +4610,47 @@ MSLane::initCollisionOptions(const OptionsCont& oc) {
 
 void
 MSLane::setPermissions(SVCPermissions permissions, long long transientID) {
-    const SVCPermissions oldPermissions = myPermissions;
     if (transientID == CHANGE_PERMISSIONS_PERMANENT) {
-        myPermissions = permissions;
         myOriginalPermissions = permissions;
-        updateInternalLanePermissions(oldPermissions);
     } else {
         myPermissionChanges[transientID] = permissions;
-        resetPermissions(CHANGE_PERMISSIONS_PERMANENT);
+    }
+    updatePermissions(transientID);
+}
+
+
+void
+MSLane::setTraCIPermissions(SVCPermissions permissions, bool transient) {
+    if (permissions != SVCAll) {
+        MSNet::getInstance()->setPermissionsFound();
+    }
+    if (transient) {
+        if (permissions == SVCAll) {
+            if (myPermissionChanges.count(CHANGE_PERMISSIONS_TRACI) != 0) {
+                resetPermissions(CHANGE_PERMISSIONS_TRACI);
+            }
+        } else {
+            setPermissions(permissions, CHANGE_PERMISSIONS_TRACI);
+        }
+    } else {
+        if (myPermissionChanges.count(CHANGE_PERMISSIONS_TRACI) != 0) {
+            resetPermissions(CHANGE_PERMISSIONS_TRACI);
+        }
+        setPermissions(permissions, CHANGE_PERMISSIONS_PERMANENT);
     }
 }
 
 
 void
 MSLane::resetPermissions(long long transientID) {
-    const SVCPermissions oldPermissions = myPermissions;
     myPermissionChanges.erase(transientID);
+    updatePermissions(transientID);
+}
+
+
+void
+MSLane::updatePermissions(long long transientID) {
+    const SVCPermissions oldPermissions = myPermissions;
     if (myPermissionChanges.empty()) {
         myPermissions = myOriginalPermissions;
     } else {
@@ -4635,12 +4660,6 @@ MSLane::resetPermissions(long long transientID) {
             myPermissions &= item.second;
         }
     }
-    updateInternalLanePermissions(oldPermissions);
-}
-
-
-void
-MSLane::updateInternalLanePermissions(SVCPermissions oldPermissions) {
     if (isInternal()) {
         return;
     }
@@ -4649,8 +4668,14 @@ MSLane::updateInternalLanePermissions(SVCPermissions oldPermissions) {
         // only update internal lanes that mirror the permissions of this lane;
         // lanes with connection-specific permissions are left untouched
         if (internal != nullptr && internal->getPermissions() == oldPermissions) {
-            internal->setPermissions(myPermissions, CHANGE_PERMISSIONS_PERMANENT);
-            internal->getEdge().rebuildAllowedLanes(false, false);
+            if (transientID == CHANGE_PERMISSIONS_PERMANENT) {
+                internal->setPermissions(myOriginalPermissions, transientID);
+            } else if (myPermissionChanges.count(transientID) != 0) {
+                internal->setPermissions(myPermissionChanges.at(transientID), transientID);
+            } else {
+                internal->resetPermissions(transientID);
+            }
+            internal->getEdge().rebuildAllowedLanes(false, false, transientID == CHANGE_PERMISSIONS_PERMANENT);
         }
     }
 }

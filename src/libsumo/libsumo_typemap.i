@@ -516,6 +516,22 @@ SUBSCRIBE_HELPER(RouteProbe)
 
 %ignore SWIG_MODULE::Simulation::subscribe(const std::string&, const std::vector<int>&, double begin, double, const libsumo::TraCIResults&);
 
+%define PERMISSIONS_HELPER(domain)
+%ignore SWIG_MODULE::domain::setAllowed(const std::string&, std::string, bool);
+%pythonprepend SWIG_MODULE::domain::setAllowed(const std::string&, std::vector<std::string>, bool) %{
+    if isinstance(allowedClasses, str):
+        allowedClasses = [allowedClasses]
+%}
+%ignore SWIG_MODULE::domain::setDisallowed(const std::string&, std::string, bool);
+%pythonprepend SWIG_MODULE::domain::setDisallowed(const std::string&, std::vector<std::string>, bool) %{
+    if isinstance(disallowedClasses, str):
+        disallowedClasses = [disallowedClasses]
+%}
+%enddef
+
+PERMISSIONS_HELPER(Edge)
+PERMISSIONS_HELPER(Lane)
+
 #endif // SWIGPYTHON
 
 %begin %{

@@ -77,10 +77,10 @@ public:
     LIBSUMO_ID_PARAMETER_API
     LIBSUMO_SUBSCRIPTION_API
 
-    static void setAllowed(const std::string& edgeID, std::string allowedClasses);
-    static void setAllowed(const std::string& edgeID, std::vector<std::string> allowedClasses);
-    static void setDisallowed(const std::string& edgeID, std::string disallowedClasses);
-    static void setDisallowed(const std::string& edgeID, std::vector<std::string> disallowedClasses);
+    static void setAllowed(const std::string& edgeID, std::string allowedClasses, bool transient = false);
+    static void setAllowed(const std::string& edgeID, std::vector<std::string> allowedClasses, bool transient = false);
+    static void setDisallowed(const std::string& edgeID, std::string disallowedClasses, bool transient = false);
+    static void setDisallowed(const std::string& edgeID, std::vector<std::string> disallowedClasses, bool transient = false);
     static void adaptTraveltime(const std::string& edgeID, double time, double beginSeconds = 0., double endSeconds = std::numeric_limits<double>::max());
     static void setEffort(const std::string& edgeID, double effort, double beginSeconds = 0., double endSeconds = std::numeric_limits<double>::max());
     static void setMaxSpeed(const std::string& edgeID, double speed);
@@ -99,7 +99,7 @@ public:
     static bool handleVariable(const std::string& objID, const int variable, VariableWrapper* wrapper, tcpip::Storage* paramData);
 
 private:
-    static void setAllowedSVCPermissions(const std::string& edgeID, long long int permissions);
+    static void setAllowedSVCPermissions(const std::string& edgeID, long long int permissions, bool transient);
 
     static MSEdge* getEdge(const std::string& edgeID);
 
