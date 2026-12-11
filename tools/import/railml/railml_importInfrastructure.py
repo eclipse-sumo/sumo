@@ -22,6 +22,7 @@ from __future__ import absolute_import
 import os
 import sys
 import subprocess
+from bisect import bisect_left, bisect_right
 from collections import defaultdict
 import pyproj
 import math
@@ -36,7 +37,7 @@ if 'SUMO_HOME' in os.environ:
 import sumolib  # noqa
 import railml_common
 from sumolib.miscutils import euclidean
-from sumolib.xml import parse
+from sumolib.xml import parse, quoteattr
 import randomTrips
 
 NETCONVERT = sumolib.checkBinary('netconvert')
@@ -712,6 +713,72 @@ def getNodeDistance(n, n2, nodePositions):
         return 0
 
 
+def interpolateTrackPosition(pos, positions, coords):
+    index = bisect_left(positions, pos)
+    if index == len(positions):
+        return coords[-1]
+    if index == 0 or positions[index] == pos:
+        return coords[index]
+    fraction = (pos - positions[index - 1]) / (positions[index] - positions[index - 1])
+    return tuple(start + fraction * (end - start) for start, end in zip(coords[index - 1], coords[index]))
+
+
+def getTrackEquipment(track):
+    if track.trackElements and track.trackElements[0].tunnels:
+        for tunnel in track.trackElements[0].tunnels[0].tunnel or []:
+            yield "tunnel", tunnel
+    if track.ocsElements:
+        ocs = track.ocsElements[0]
+        for group, kind in (("trainDetectionElements", "trainDetector"),
+                            ("trainDetectionElements", "trackCircuitBorder"),
+                            ("balises", "balise"), ("derailers", "derailer")):
+            collection = getattr(ocs, group)
+            if collection:
+                for element in getattr(collection[0], kind) or []:
+                    yield kind, element
+
+
+def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale):
+    elements = list(getTrackEquipment(track))
+    if not elements or not posCoords:
+        return
+    positions, coords = zip(*posCoords)
+    for kind, element in elements:
+        if not element.id:
+            continue
+        try:
+            pos = float(element.pos) * posScale
+            length = float(element.length or 0) * posScale if kind == "tunnel" else 0
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(pos) or not math.isfinite(length):
+            continue
+        attrs = 'id=%s type="%s"' % (quoteattr(element.id), kind)
+        name = ('        <param key="name" value=%s/>\n' % quoteattr(element.attr_name)
+                if element.attr_name is not None else "")
+        if length > 0:
+            exitPos = pos - length if element.dir == "down" else pos + length
+            start, end = sorted((pos, exitPos))
+            start, end = max(start, positions[0]), min(end, positions[-1])
+            if start < end:
+                first = interpolateTrackPosition(start, positions, coords)
+                last = interpolateTrackPosition(end, positions, coords)
+                section = (first,) + coords[bisect_right(positions, start):bisect_left(positions, end)] + (last,)
+                if any(coord != first for coord in section):
+                    shape = ' '.join(map(writeCoord, section))
+                    fpoi.write('    <poly %s shape="%s" geo="%s" color="80,80,80" fill="false" lineWidth="3">\n'
+                               '%s    </poly>\n' % (attrs, shape, str(useGeo).lower(), name))
+                    continue
+
+        coord = interpolateTrackPosition(pos, positions, coords)
+        if useGeo and element.geoCoord:
+            coord = getLonLat(element.geoCoord[0])
+        elif vis is not None:
+            coord = vis.get(element.id, coord)
+        fpoi.write('    <poi %s %s="%s" %s="%s">\n%s    </poi>\n' %
+                   (attrs, poiAttrs[0], coord[0], poiAttrs[1], coord[1], name))
+
+
 def getSpeedAttr(changes, pos, down):
     """speed attribute valid after pos in driving direction (changes: [(pos, speed in km/h), ...])"""
     if down:
@@ -1005,6 +1072,8 @@ def main(options):
                     origTrack[nID] = track.id
 
                 fedg.write(ftmp.getvalue())
+                writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis,
+                                    options.scale if vis is not None else 1)
 
                 splits = [pos for pos, _, _, _ in splits]
                 # write trainStops
