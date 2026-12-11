@@ -413,6 +413,7 @@
             <xsd:element name="osm.speedlimit-none" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="osm.annotate-defaults" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="osm.etcs-moving-block" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="osm.infer-lanes" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="matsim.keep-length" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="matsim.lanes-from-capacity" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="shapefile.street-id" type="strOptionType" minOccurs="0"/>
