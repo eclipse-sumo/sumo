@@ -66,6 +66,10 @@ NIXMLNodesHandler::~NIXMLNodesHandler() {
 void
 NIXMLNodesHandler::myStartElement(int element,
                                   const SUMOSAXAttributes& attrs) {
+    if (attrs.getObjectType() == "nodes") {
+        delete myLocation;
+        myLocation = nullptr;
+    }
     switch (element) {
         case SUMO_TAG_LOCATION:
             delete myLocation;
@@ -122,36 +126,40 @@ NIXMLNodesHandler::addNode(const SUMOSAXAttributes& attrs) {
         return;
     }
     NBNode* node = myNodeCont.retrieve(myID);
-    // retrieve the position of the node
-    bool xOk = false;
-    bool yOk = false;
-    bool needConversion = true;
-    if (node != nullptr) {
-        myPosition = node->getPosition();
-        xOk = yOk = true;
-        needConversion = false;
-    } else {
-        myPosition.set(0, 0, 0); // better to reset than to reuse the previous (z)-value
+    // Retrieve the position of the node. Only transform supplied coordinates when applying a Cartesian offset.
+    const bool hasX = attrs.hasAttribute(SUMO_ATTR_X);
+    const bool hasY = attrs.hasAttribute(SUMO_ATTR_Y);
+    const bool hasZ = attrs.hasAttribute(SUMO_ATTR_Z);
+    const Position existing = node == nullptr ? Position() : node->getPosition();
+    myPosition = existing;
+    if (hasX) {
+        myPosition.setx(attrs.get<double>(SUMO_ATTR_X, myID.c_str(), ok));
     }
-    if (attrs.hasAttribute(SUMO_ATTR_X)) {
-        myPosition.set(attrs.get<double>(SUMO_ATTR_X, myID.c_str(), ok), myPosition.y());
-        xOk = true;
-        needConversion = true;
+    if (hasY) {
+        myPosition.sety(attrs.get<double>(SUMO_ATTR_Y, myID.c_str(), ok));
     }
-    if (attrs.hasAttribute(SUMO_ATTR_Y)) {
-        myPosition.set(myPosition.x(), attrs.get<double>(SUMO_ATTR_Y, myID.c_str(), ok));
-        yOk = true;
-        needConversion = true;
+    if (hasZ) {
+        myPosition.setz(attrs.get<double>(SUMO_ATTR_Z, myID.c_str(), ok));
     }
-    if (attrs.hasAttribute(SUMO_ATTR_Z)) {
-        myPosition.set(myPosition.x(), myPosition.y(), attrs.get<double>(SUMO_ATTR_Z, myID.c_str(), ok));
-    }
-    if (xOk && yOk) {
-        if (needConversion && !NBNetBuilder::transformCoordinate(myPosition, true, myLocation)) {
-            WRITE_ERRORF(TL("Unable to project coordinates for node '%'."), myID);
-        }
-    } else {
+    if (node == nullptr && !(hasX && hasY)) {
         WRITE_ERRORF(TL("Missing position (at node ID='%')."), myID);
+    } else {
+        const Position overlayOffset = NBNetBuilder::getCartesianOverlayOffset(myLocation);
+        const bool preserveCoordinates = node != nullptr && overlayOffset != Position() && !(hasX && hasY && hasZ);
+        if (hasX || hasY || (hasZ && overlayOffset.z() != 0)) {
+            if (!NBNetBuilder::transformPlainCoordinate(myPosition, !preserveCoordinates, myLocation)) {
+                WRITE_ERRORF(TL("Unable to project coordinates for node '%'."), myID);
+            } else if (preserveCoordinates) {
+                myPosition.set(hasX ? myPosition.x() : existing.x(),
+                               hasY ? myPosition.y() : existing.y(),
+                               hasZ ? myPosition.z() : existing.z());
+                // Only the coordinates retained by the overlay belong in the converted boundary.
+                auto& processing = GeoConvHelper::getProcessing();
+                Boundary boundary = processing.getConvBoundary();
+                boundary.add(myPosition);
+                processing.setConvBoundary(boundary);
+            }
+        }
     }
     bool updateEdgeGeometries = node != nullptr && myPosition != node->getPosition();
     node = processNodeType(attrs, node, myID, myPosition, updateEdgeGeometries, myDefaultNodeType, myNodeCont, myEdgeCont, myTLLogicCont, myLocation);
@@ -213,7 +221,7 @@ NIXMLNodesHandler::processNodeType(const SUMOSAXAttributes& attrs, NBNode* node,
     PositionVector shape;
     if (attrs.hasAttribute(SUMO_ATTR_SHAPE)) {
         shape = attrs.getOpt<PositionVector>(SUMO_ATTR_SHAPE, nodeID.c_str(), ok, PositionVector());
-        if (!NBNetBuilder::transformCoordinates(shape, true, from_srs)) {
+        if (!NBNetBuilder::transformPlainCoordinates(shape, true, from_srs)) {
             WRITE_ERRORF(TL("Unable to project node shape at node '%'."), node->getID());
         }
         if (shape.size() > 2) {

@@ -811,6 +811,36 @@ NBNetBuilder::mirrorX() {
 }
 
 
+Position
+NBNetBuilder::getCartesianOverlayOffset(const GeoConvHelper* fromSRS) {
+    if (GeoConvHelper::getNumLoaded() > 0
+            && fromSRS != nullptr
+            && !fromSRS->usingGeoProjection()
+            && !GeoConvHelper::getLoaded().usingGeoProjection()
+            && !GeoConvHelper::getProcessing().usingGeoProjection()) {
+        return GeoConvHelper::getLoaded().getOffset() - fromSRS->getOffset();
+    }
+    return Position();
+}
+
+
+bool
+NBNetBuilder::transformPlainCoordinate(Position& from, bool includeInBoundary, GeoConvHelper* fromSRS) {
+    from.add(getCartesianOverlayOffset(fromSRS));
+    return transformCoordinate(from, includeInBoundary, fromSRS);
+}
+
+
+bool
+NBNetBuilder::transformPlainCoordinates(PositionVector& from, bool includeInBoundary, GeoConvHelper* fromSRS) {
+    const Position offset = getCartesianOverlayOffset(fromSRS);
+    if (offset != Position()) {
+        from.add(offset);
+    }
+    return transformCoordinates(from, includeInBoundary, fromSRS);
+}
+
+
 bool
 NBNetBuilder::transformCoordinate(Position& from, bool includeInBoundary, GeoConvHelper* from_srs) {
     Position orig(from);

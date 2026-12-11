@@ -441,7 +441,7 @@ NIXMLEdgesHandler::addLane(const SUMOSAXAttributes& attrs) {
     // check whether this lane has a custom shape
     if (attrs.hasAttribute(SUMO_ATTR_SHAPE)) {
         PositionVector shape = attrs.get<PositionVector>(SUMO_ATTR_SHAPE, myCurrentID.c_str(), ok);
-        if (!NBNetBuilder::transformCoordinates(shape, true, myLocation)) {
+        if (!NBNetBuilder::transformPlainCoordinates(shape, true, myLocation)) {
             const std::string laneID = myCurrentID + "_" + toString(lane);
             WRITE_ERRORF(TL("Unable to project coordinates for lane '%'."), laneID);
         }
@@ -596,7 +596,7 @@ NIXMLEdgesHandler::tryGetShape(const SUMOSAXAttributes& attrs) {
         }
     }
     PositionVector shape = attrs.getOpt<PositionVector>(SUMO_ATTR_SHAPE, nullptr, ok, PositionVector());
-    if (!NBNetBuilder::transformCoordinates(shape, true, myLocation)) {
+    if (!NBNetBuilder::transformPlainCoordinates(shape, true, myLocation)) {
         WRITE_ERRORF(TL("Unable to project coordinates for edge '%'."), myCurrentID);
     }
     myReinitKeepEdgeShape = myKeepEdgeShape;
