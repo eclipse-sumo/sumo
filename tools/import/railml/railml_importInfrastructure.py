@@ -41,7 +41,7 @@ import randomTrips
 
 NETCONVERT = sumolib.checkBinary('netconvert')
 SUMO = sumolib.checkBinary('sumo')
-IMPORTED_SIGNALS = ["main", "combined"]
+IMPORTED_SIGNALS = ("main", "combined")
 
 def get_options(args=None, only_known=False, parser=None):
     op = parser if parser is not None else sumolib.options.ArgumentParser(
@@ -113,8 +113,7 @@ def get_options(args=None, only_known=False, parser=None):
         sys.exit(1)
     railml_common.validateInput(options)
 
-    if not options.noShunting:
-        IMPORTED_SIGNALS.append('shunting')
+    options.importedSignals = IMPORTED_SIGNALS if options.noShunting else IMPORTED_SIGNALS + ("shunting",)
 
     return options
 
@@ -560,7 +559,7 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
         lastSplit = None
         for pos, signal in signals:
             #print(track.id, pos, signal.id)
-            if signal.type in IMPORTED_SIGNALS:
+            if signal.type in options.importedSignals:
                 if isBufferStop(pos, track):
                     continue
                 if not options.noSignals:
@@ -832,8 +831,7 @@ def main(options):
                 elif vis is not None:
                     for te in getAllElements(track):
                         if te.id in nodePositions:
-                            pos = te.abspos if te.abspos is not None else te.pos
-                            posCoords.append((float(pos) * options.scale, nodePositions[te.id]))
+                            posCoords.append((float(te.pos) * options.scale, nodePositions[te.id]))
                     posCoords.sort()
                     if len(posCoords) > 1:
                         # elements at the same pos may be drawn at different coordinates:
@@ -1059,7 +1057,7 @@ def main(options):
                                         stopID, edge, startPos, endPos, stationName, stopColor, paramsClose))
 
                 # write briges and rivers (pois)
-                if track.trackElements and track.trackElements[0].bridges:
+                if track.trackElements and track.trackElements[0].bridges and track.trackElements[0].bridges[0].brigde:
                     for bridge in track.trackElements[0].bridges[0].brigde: # misspelled bridge as brigde in railm2 standard (!)
                         # indicate the river by an orthogonal shape
                         coord = getCoordinate(bridge, options.scale, useGeo, trackOffset, vis)
@@ -1069,7 +1067,7 @@ def main(options):
                         shape = ' '.join(['%f,%f' % p for p in [rotVec1, rotVec2]])
                         cType = "unknown"
                         cName = None
-                        if bridge.crossedElements:
+                        if bridge.crossedElements and bridge.crossedElements[0].crossedElement:
                             cType = bridge.crossedElements[0].crossedElement[0].type
                             cName = bridge.crossedElements[0].crossedElement[0].attr_name
 

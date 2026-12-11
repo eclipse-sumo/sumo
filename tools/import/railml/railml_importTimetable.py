@@ -316,6 +316,11 @@ def readOCPS(options):
     return ocpInfos
 
 
+class NoTimes:
+    """placeholder for ocpTT elements without scheduled times"""
+    arrival = departure = arrivalDay = departureDay = None
+
+
 def getOCPs(options, train, trainParts, stops):
     ocps = []
     depart = None
@@ -326,11 +331,15 @@ def getOCPs(options, train, trainParts, stops):
         # all parts of this trainPartSquence serve the same OCPS so we only look at the first one
         tp = tps[0]
         ocpPrev = None
+        if not tp.ocpsTT or not tp.ocpsTT[0].ocpTT:
+            print("Warning: trainPart '%s' of train '%s' has no ocpsTT." % (tp.id, train.id), file=sys.stderr)
+            continue
         for ocp in sorted(tp.ocpsTT[0].ocpTT, key=lambda o: int(o.sequence)):
             # enhance with custom attributes
             ocp.timesDict = dict()
-            for times in ocp.times:
+            for times in ocp.times or []:
                 ocp.timesDict[times.scope] = times
+            ocp.timesDict.setdefault('scheduled', NoTimes())
             ocp.isWaypoint = ocp.ocpType == 'pass'
             ocp.line = lines
             ocp.active = dateOK
