@@ -129,8 +129,10 @@ def getLonLat(geoCoord):
     if epsg is None or epsg == "4326":
         return float(coord[1]), float(coord[0])
     if epsg not in TRANSFORMERS:
-        TRANSFORMERS[epsg] = pyproj.Transformer.from_crs("EPSG:%s" % epsg, "EPSG:4326", always_xy=True)
-    return TRANSFORMERS[epsg].transform(float(coord[0]), float(coord[1]))
+        TRANSFORMERS[epsg] = pyproj.Transformer.from_crs("EPSG:%s" % epsg, "EPSG:4326")
+    # coord is given in the axis order of the CRS and the result is in the axis order of EPSG:4326 (lat, lon)
+    lat, lon = TRANSFORMERS[epsg].transform(float(coord[0]), float(coord[1]))
+    return lon, lat
 
 def writeCoord(coord):
     return ','.join(map(str, coord))
