@@ -68,6 +68,10 @@ def get_options(args=None, only_known=False):
                     help="Define minimim stop duration if not set in the input")
     op.add_argument("--debug-train", dest="debugTrainID",
                     help="Write debugging information for the given train ID")  # noqa
+    op.add_argument("--add-jumps", action="store_true", dest="addJumps", default=False,
+                    help="define stops with jumps to bridge gaps between unconnected stops (otherwise a warning is issued)")  # noqa
+    op.add_argument("--fix-all", action="store_true", dest="fixAll", default=False,
+                    help="apply all available automatic fixes (currently: --add-jumps)")
     op.add_argument("-w", "--waypoints", action="store_true",
                     default=False, help="write waypoints in addition to stops")
     op.add_argument("--include-on-request", action="store_true", dest="includeOnRequest",
@@ -96,6 +100,9 @@ def get_options(args=None, only_known=False):
 
     if options.stopFiles:
         options.stopFiles = options.stopFiles.split(',')
+
+    if options.fixAll:
+        options.addJumps = True
 
     options.net = None
     if options.netFile:
@@ -480,6 +487,16 @@ def chooseStops(options, train, stops, ocps):
             ocp.stopID = stopID
 
 
+def getAvailableTime(ocp1, ocp2):
+    """scheduled time between leaving the first and arriving at the second ocp (None if not defined)"""
+    leave = ocp1.timesDict['scheduled'].departure or ocp1.timesDict['scheduled'].arrival
+    arrive = ocp2.timesDict['scheduled'].arrival or ocp2.timesDict['scheduled'].departure
+    if not leave or not arrive:
+        return None
+    available = sumolib.miscutils.parseTime(arrive) - sumolib.miscutils.parseTime(leave)
+    return available + 86400 if available < 0 else available
+
+
 def collectTrains(options, trains, trainParts, stops):
     """returns the sorted list of trains to write and the number of skipped trains"""
     nSkipped = 0
@@ -503,7 +520,8 @@ def collectTrains(options, trains, trainParts, stops):
 
 def writeTrains(options, periods, stops, ocpInfos, categories):
     nSkipped = 0
-    nJumps = 0
+    nUnconnected = 0
+    nTooSlow = 0
     outfileName = options.trips if options.writeRoutes else options.output
     with sumolib.openz(outfileName, 'w') as fout:
         sumolib.writeXMLHeader(fout, "$Id$", "routes", options=options)
@@ -516,19 +534,26 @@ def writeTrains(options, periods, stops, ocpInfos, categories):
             trains, canceledTrains = readTrains(options, trainParts)
             trainList, skipped = collectTrains(options, trains, trainParts, stops)
             nSkipped += skipped
-            nJumps += writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categories)
+            unconnected, tooSlow = writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categories)
+            nUnconnected += unconnected
+            nTooSlow += tooSlow
         for trainID in canceledTrains:
             fout.write('    <!-- canceled train %s -->\n' % trainID)
         fout.write('</routes>\n')
 
     if options.verbose and nSkipped > 0:
         print("Skipped %s trains without stops or waypoints" % nSkipped)
-    if options.verbose and nJumps > 0:
-        print("Added %s jumps between unconnected stops" % nJumps)
+    if nUnconnected > 0:
+        print("%s %s between unconnected stops" % ("Added jumps" if options.addJumps else "Found gaps", nUnconnected),
+              file=sys.stderr)
+    if nTooSlow > 0:
+        print("Found %s connections where the scheduled time is shorter than the minimal travel time" % nTooSlow,
+              file=sys.stderr)
 
 
 def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categories):
-    nJumps = 0
+    nUnconnected = 0
+    nTooSlow = 0
     suffix = date2suffix(options, day)
     for depart, trainID, t, ocps in trainList:
         line = next((ocp.line for ocp in ocps if ocp.active and ocp.exists), None)
@@ -607,11 +632,24 @@ def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categor
                     path, cost = options.net.getFastestPath(fromEdge, toEdge, vClass="rail", reversalPenalty=300,
                             fromPos=float(stop1.endPos), toPos=float(stop2.endPos))
                     if not path:
-                        jumpAttr = ' jump="0"'
-                        nJumps += 1
-                        if options.verbose:
-                            print("No connection for train '%s' between stops '%s' and '%s'" % (
-                                trainID, ocp.stopID, ocpID2))
+                        nUnconnected += 1
+                        if options.addJumps:
+                            jumpAttr = ' jump="0"'
+                        print("Warning: No connection for train '%s' between stops '%s' and '%s'%s." % (
+                            trainID, ocp.stopID, ocpID2, "" if options.addJumps else
+                            " (use --add-jumps to bridge the gap)"), file=sys.stderr)
+                    else:
+                        available = getAvailableTime(ocp, ocp2)
+                        if available is not None:
+                            # the reversal penalty only serves route choice and is not part of the travel time
+                            cost = options.net.getFastestPath(fromEdge, toEdge, vClass="rail", reversalPenalty=0,
+                                                              fromPos=float(stop1.endPos),
+                                                              toPos=float(stop2.endPos))[1]
+                        if available is not None and available < cost:
+                            nTooSlow += 1
+                            print("Warning: Train '%s' needs at least %ss between stops '%s' and '%s' "
+                                  "but only %ss are scheduled." % (
+                                      trainID, int(cost), ocp.stopID, ocpID2, int(available)), file=sys.stderr)
             onDemand = ''
             if ocp.stopDescription and ocp.stopDescription[0].stopOnRequest == "true":
                 onDemand += ' onDemand="true"'
@@ -644,7 +682,7 @@ def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categor
             fout.write(' ' * 8 + '<param key="%s" value="%s"/>\n' % kv)
 
         fout.write('    </trip>\n')
-    return nJumps
+    return nUnconnected, nTooSlow
 
 
 def date2suffix(options, day):

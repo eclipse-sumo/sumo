@@ -23,6 +23,9 @@ canceled
 # the day(s) to import are selected with --date
 date
 
+# unconnected stops and too fast schedules are reported, --add-jumps bridges gaps
+error_reporting
+error_reporting_add_jumps
 input_errors
 
 # the input is validated against a schema, problems are reported as warnings
