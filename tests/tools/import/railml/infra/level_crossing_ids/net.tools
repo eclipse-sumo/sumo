@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11T15:32:15.826994+01:00 by Eclipse SUMO netconvert v1_29_0+0171-903c2ca058e
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="out.tmp.net.xml"/>
+        <connection-files value="out.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.spreadtype value="center"/>
+    </building_defaults>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" spreadType="center" junctionCornerDetail="5" limitTurnSpeed="5.50" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-500000.00,-5427445.77" convBoundary="0.00,-0.25,2194.28,131.43" origBoundary="9.000000,48.999409,9.030000,49.001091" projParameter="+proj=utm +zone=32 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <edge id=":lc1_0" function="internal">
+        <lane id=":lc1_0_0" index="0" allow="passenger" speed="13.89" length="61.78" shape="1098.73,7.02 1098.73,68.80"/>
+    </edge>
+    <edge id=":lc1_1" function="internal">
+        <lane id=":lc1_1_0" index="0" allow="passenger" speed="13.89" length="6.21" shape="1095.54,13.22 1095.55,7.01"/>
+    </edge>
+    <edge id=":lc1_2" function="internal">
+        <lane id=":lc1_2_0" index="0" allow="rail" speed="13.89" length="6.21" shape="1095.63,10.12 1101.84,10.12"/>
+    </edge>
+    <edge id=":lc1_3" function="internal">
+        <lane id=":lc1_3_0" index="0" allow="rail" speed="13.89" length="56.25" shape="1095.63,10.12 1098.01,18.80 1098.73,37.91 1099.45,57.02 1101.83,65.70"/>
+    </edge>
+    <edge id=":lc1_4" function="internal">
+        <lane id=":lc1_4_0" index="0" allow="rail" speed="13.89" length="56.25" shape="1095.63,65.70 1098.00,57.02 1098.73,37.91 1099.47,18.80 1101.84,10.12"/>
+    </edge>
+    <edge id=":lc1_5" function="internal">
+        <lane id=":lc1_5_0" index="0" allow="rail" speed="13.89" length="6.20" shape="1095.63,65.70 1101.83,65.70"/>
+    </edge>
+    <edge id=":lc1_sideA_0" function="internal">
+        <lane id=":lc1_sideA_0_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="1098.71,131.43 1097.91,132.63 1097.11,133.03 1096.31,132.63 1095.51,131.43"/>
+    </edge>
+    <edge id=":lc1_sideB_0" function="internal">
+        <lane id=":lc1_sideB_0_0" index="0" allow="passenger" speed="3.64" length="4.62" shape="1095.56,-0.00 1096.35,-1.19 1097.14,-1.58 1097.93,-1.19 1098.72,-0.00"/>
+    </edge>
+
+    <edge id="-lc1_roadA" from="lc1_sideA" to="lc1" priority="-1" shape="1095.51,131.43 1095.54,10.12">
+        <lane id="-lc1_roadA_0" index="0" allow="passenger" speed="13.89" length="118.21" shape="1095.51,131.43 1095.54,13.22"/>
+    </edge>
+    <edge id="-lc1_roadB" from="lc1_sideB" to="lc1" priority="-1" shape="1098.72,-0.25 1098.74,10.12">
+        <lane id="-lc1_roadB_0" index="0" allow="passenger" speed="13.89" length="7.02" shape="1098.72,-0.00 1098.73,7.02"/>
+    </edge>
+    <edge id="lc1_roadA" from="lc1" to="lc1_sideA" priority="-1" shape="1098.74,10.12 1098.71,131.43">
+        <lane id="lc1_roadA_0" index="0" allow="passenger" speed="13.89" length="62.63" shape="1098.73,68.80 1098.71,131.43"/>
+    </edge>
+    <edge id="lc1_roadB" from="lc1" to="lc1_sideB" priority="-1" shape="1095.54,10.12 1095.56,-0.25">
+        <lane id="lc1_roadB_0" index="0" allow="passenger" speed="13.89" length="7.01" shape="1095.55,7.01 1095.56,-0.00"/>
+    </edge>
+    <edge id="tr1" from="tb1" to="lc1" priority="-1" type="None" length="971.88">
+        <lane id="tr1_0" index="0" allow="rail" speed="13.89" length="971.88" shape="0.00,10.01 1095.63,10.12"/>
+    </edge>
+    <edge id="tr1.1000" from="lc1" to="te1" priority="-1" type="None" length="971.88">
+        <lane id="tr1.1000_0" index="0" allow="rail" speed="13.89" length="971.88" shape="1101.84,10.12 2194.28,10.45"/>
+    </edge>
+    <edge id="tr2" from="tb2" to="lc1" priority="-1" type="None" length="971.88" shape="0.00,65.60 1097.13,65.70">
+        <lane id="tr2_0" index="0" allow="rail" speed="13.89" length="971.88" shape="-0.00,65.60 1095.63,65.70"/>
+    </edge>
+    <edge id="tr2.1000" from="lc1" to="te2" priority="-1" type="None" length="971.88" shape="1097.13,65.70 2194.25,66.03">
+        <lane id="tr2.1000_0" index="0" allow="rail" speed="13.89" length="971.88" shape="1101.83,65.70 2194.25,66.03"/>
+    </edge>
+
+    <junction id="lc1" type="rail_crossing" x="1097.14" y="10.12" incLanes="-lc1_roadB_0 -lc1_roadA_0 tr1_0 tr2_0" intLanes=":lc1_0_0 :lc1_1_0 :lc1_2_0 :lc1_3_0 :lc1_4_0 :lc1_5_0" shape="1101.83,67.30 1101.84,8.52 1101.01,8.35 1100.71,8.15 1100.50,7.85 1100.38,7.48 1100.33,7.02 1093.95,7.01 1093.94,13.22 1097.14,13.22 1096.97,10.61 1096.76,9.70 1096.47,9.04 1096.09,8.65 1095.63,8.52 1095.63,67.30 1096.46,67.47 1096.75,67.68 1096.96,67.97 1097.08,68.34 1097.13,68.80 1100.33,68.80 1100.49,67.97 1100.70,67.68 1100.99,67.47 1101.37,67.34">
+        <request index="0" response="000000" foes="111100" cont="0"/>
+        <request index="1" response="000000" foes="000000" cont="0"/>
+        <request index="2" response="000001" foes="010001" cont="0"/>
+        <request index="3" response="000001" foes="110001" cont="0"/>
+        <request index="4" response="001101" foes="001101" cont="0"/>
+        <request index="5" response="001001" foes="001001" cont="0"/>
+    </junction>
+    <junction id="lc1_sideA" type="priority" x="1097.11" y="131.41" incLanes="lc1_roadA_0" intLanes=":lc1_sideA_0_0" shape="1097.11,131.41 1100.31,131.41 1097.11,131.41">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="lc1_sideB" type="priority" x="1097.14" y="0.00" incLanes="lc1_roadB_0" intLanes=":lc1_sideB_0_0" shape="1097.12,0.00 1100.32,-0.01 1093.96,-0.01">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="tb1" type="dead_end" x="0.00" y="10.01" incLanes="" intLanes="" shape="-0.00,11.61 0.00,8.41"/>
+    <junction id="tb2" type="dead_end" x="0.00" y="65.60" incLanes="" intLanes="" shape="-0.00,67.20 0.00,64.00"/>
+    <junction id="te1" type="dead_end" x="2194.28" y="10.45" incLanes="tr1.1000_0" intLanes="" shape="2194.28,8.85 2194.28,12.05"/>
+    <junction id="te2" type="dead_end" x="2194.25" y="66.03" incLanes="tr2.1000_0" intLanes="" shape="2194.25,64.43 2194.25,67.63"/>
+
+    <connection from="-lc1_roadA" to="lc1_roadB" fromLane="0" toLane="0" via=":lc1_1_0" tl="lc1" linkIndex="1" dir="s" state="O"/>
+    <connection from="-lc1_roadB" to="lc1_roadA" fromLane="0" toLane="0" via=":lc1_0_0" tl="lc1" linkIndex="0" dir="s" state="O"/>
+    <connection from="lc1_roadA" to="-lc1_roadA" fromLane="0" toLane="0" via=":lc1_sideA_0_0" dir="t" state="M"/>
+    <connection from="lc1_roadB" to="-lc1_roadB" fromLane="0" toLane="0" via=":lc1_sideB_0_0" dir="t" state="M"/>
+    <connection from="tr1" to="tr1.1000" fromLane="0" toLane="0" via=":lc1_2_0" tl="lc1" linkIndex="-1" dir="s" state="M"/>
+    <connection from="tr1" to="tr2.1000" fromLane="0" toLane="0" via=":lc1_3_0" tl="lc1" linkIndex="-1" dir="s" state="M"/>
+    <connection from="tr2" to="tr1.1000" fromLane="0" toLane="0" via=":lc1_4_0" tl="lc1" linkIndex="-1" dir="s" state="M"/>
+    <connection from="tr2" to="tr2.1000" fromLane="0" toLane="0" via=":lc1_5_0" tl="lc1" linkIndex="-1" dir="s" state="M"/>
+
+    <connection from=":lc1_0" to="lc1_roadA" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":lc1_1" to="lc1_roadB" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":lc1_2" to="tr1.1000" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":lc1_3" to="tr2.1000" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":lc1_4" to="tr1.1000" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":lc1_5" to="tr2.1000" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":lc1_sideA_0" to="-lc1_roadA" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":lc1_sideB_0" to="-lc1_roadB" fromLane="0" toLane="0" dir="t" state="M"/>
+
+</net>

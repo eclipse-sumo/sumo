@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="inf01">
+    <tracks>
+      <track id="tr1" mainDir="up">
+        <trackTopology>
+          <trackBegin id="tb1" pos="0" absPos="0"><geoCoord coord="49.0000 9.0000"/></trackBegin>
+          <trackEnd id="te1" pos="2000" absPos="2000"><geoCoord coord="49.0000 9.0300"/></trackEnd>
+        </trackTopology>
+        <trackElements>
+          <levelCrossings>
+            <levelCrossing id="lc1" pos="1000" absPos="1000" protection="true"><geoCoord coord="49.0000 9.0150"/></levelCrossing>
+          </levelCrossings>
+          <geoMappings>
+            <geoMapping pos="0" absPos="0"><geoCoord coord="49.0000 9.0000"/></geoMapping>
+            <geoMapping pos="1000" absPos="1000"><geoCoord coord="49.0000 9.0150"/></geoMapping>
+            <geoMapping pos="2000" absPos="2000"><geoCoord coord="49.0000 9.0300"/></geoMapping>
+          </geoMappings>
+        </trackElements>
+      </track>
+    </tracks>
+  </infrastructure>
+</railml>
