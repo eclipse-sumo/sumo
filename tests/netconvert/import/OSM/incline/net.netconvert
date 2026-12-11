@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11T16:21:01.960553+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<!-- generated on 2026-12-11T16:21:01.985970+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -48,19 +48,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <type id="highway.residential" priority="3" numLanes="1" speed="13.89" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" oneway="0"/>
 
-    <edge id="-100#0" from="2" to="1" priority="3" type="highway.residential">
+    <edge id="-100#0" from="2" to="1" priority="3" type="highway.residential" grade="-12.50">
         <lane id="-100#0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="68.67" shape="61.49,3.69 0.04,5.38"/>
     </edge>
-    <edge id="-100#1" from="3" to="2" priority="3" type="highway.residential">
+    <edge id="-100#1" from="3" to="2" priority="3" type="highway.residential" grade="-12.50">
         <lane id="-100#1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="68.67" shape="137.32,1.60 75.88,3.29"/>
     </edge>
     <edge id="-110" from="4" to="2" priority="3" type="highway.residential">
         <lane id="-110_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="111.36" shape="70.10,113.13,5.00 67.24,9.13"/>
     </edge>
-    <edge id="-200" from="6" to="5" priority="3" type="highway.residential">
+    <edge id="-200" from="6" to="5" priority="3" type="highway.residential" grade="17.63">
         <lane id="-200_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="68.67" shape="74.80,225.90 6.16,227.79"/>
     </edge>
-    <edge id="-300" from="8" to="7" priority="3" type="highway.residential">
+    <edge id="-300" from="8" to="7" priority="3" type="highway.residential" grade="0.00">
         <lane id="-300_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="68.85" shape="77.86,337.11,20.00 9.22,339.00,15.00"/>
     </edge>
     <edge id="-400" from="10" to="9" priority="3" type="highway.residential">
@@ -69,16 +69,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <edge id="-500" from="12" to="11" priority="3" type="highway.residential">
         <lane id="-500_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="68.66" shape="83.97,559.52 15.34,561.41"/>
     </edge>
-    <edge id="100#0" from="1" to="2" priority="3" type="highway.residential">
+    <edge id="100#0" from="1" to="2" priority="3" type="highway.residential" grade="12.50">
         <lane id="100#0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="68.67" shape="-0.04,2.18 61.40,0.49"/>
     </edge>
-    <edge id="100#1" from="2" to="3" priority="3" type="highway.residential">
+    <edge id="100#1" from="2" to="3" priority="3" type="highway.residential" grade="12.50">
         <lane id="100#1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="68.67" shape="75.79,0.09 137.24,-1.60"/>
     </edge>
     <edge id="110" from="2" to="4" priority="3" type="highway.residential">
         <lane id="110_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="111.36" shape="70.44,9.04 73.30,113.05,5.00"/>
     </edge>
-    <edge id="300" from="7" to="8" priority="3" type="highway.residential">
+    <edge id="300" from="7" to="8" priority="3" type="highway.residential" grade="0.00">
         <lane id="300_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="68.85" shape="9.14,335.80,15.00 77.78,333.91,20.00"/>
     </edge>
     <edge id="400" from="9" to="10" priority="3" type="highway.residential">
