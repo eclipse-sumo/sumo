@@ -969,7 +969,7 @@ def main(options):
                                ' '.join([writeCoord(p) for p in reversed(shape)]),
                                track.type,
                                name,
-                               ' distance="%s"' % -kilometrage if kilometrage is not None else '',
+                               ' distance="%s"' % (-kilometrage - length) if kilometrage is not None else '',
                                ' length="%s"' % length if length else '',
                                getSpeedAttr(speedChanges['down'], startOffset + length, True)))
 
