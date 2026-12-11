@@ -104,6 +104,7 @@ jobs:
         # the applications only depend on the binaries, which are the same for all Python versions,
         # so they are tested with the reference version only (see the shards in generate-matrix.yml)
         if [[ "${{ matrix.shard }}" == "binaries" ]]; then
+          python tests/testWheelProjection.py
           $TEXTTEST_CALL -a activitygen,duarouter,jtrrouter,marouter,od2trips,polyconvert
           $TEXTTEST_CALL -a netconvert,netgen
           $TEXTTEST_CALL -a sumo,traci
