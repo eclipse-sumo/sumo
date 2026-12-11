@@ -48,6 +48,11 @@ MSCFModel_Krauss::VehicleVariables::VehicleVariables(SUMOTime dawdleStep)
 // ===========================================================================
 MSCFModel_Krauss::MSCFModel_Krauss(const MSVehicleType* vtype) :
     MSCFModel_KraussOrig1(vtype),
+    mySigmaAccel(vtype->getParameter().getCFParam(SUMO_ATTR_SIGMA_ACCEL, -1.)),
+    mySigmaCoast(vtype->getParameter().getCFParam(SUMO_ATTR_SIGMA_COAST, -1.)),
+    mySigmaBrake(vtype->getParameter().getCFParam(SUMO_ATTR_SIGMA_BRAKE, -1.)),
+    mySigmaCoastDecel(vtype->getParameter().getCFParam(SUMO_ATTR_SIGMA_COAST_DECEL, 0.)),
+    myUseRegimeSigma(mySigmaAccel >= 0 || mySigmaCoast >= 0 || mySigmaBrake >= 0),
     myDawdleStep(TIME2STEPS(vtype->getParameter().getCFParam(SUMO_ATTR_SIGMA_STEP, TS))) {
     if (myDawdleStep % DELTA_T != 0) {
         SUMOTime rem = myDawdleStep % DELTA_T;
@@ -92,9 +97,22 @@ MSCFModel_Krauss::VehicleVariables::loadState(const SUMOSAXAttributes& attrs) {
 
 double
 MSCFModel_Krauss::patchSpeedBeforeLC(const MSVehicle* veh, double vMin, double vMax) const {
-    const double sigma = (veh->passingMinor()
-                          ? veh->getVehicleType().getParameter().getJMParam(SUMO_ATTR_JM_SIGMA_MINOR, myDawdle)
-                          : myDawdle);
+    double sigma = myDawdle;
+    if (myUseRegimeSigma) {
+        const double nominalAccel = SPEED2ACCEL(vMax - veh->getSpeed());
+        double regimeSigma = mySigmaCoast;
+        if (nominalAccel > NUMERICAL_EPS) {
+            regimeSigma = mySigmaAccel;
+        } else if (nominalAccel < -mySigmaCoastDecel - NUMERICAL_EPS) {
+            regimeSigma = mySigmaBrake;
+        }
+        if (regimeSigma >= 0) {
+            sigma = regimeSigma;
+        }
+    }
+    if (veh->passingMinor()) {
+        sigma = veh->getVehicleType().getParameter().getJMParam(SUMO_ATTR_JM_SIGMA_MINOR, sigma);
+    }
     double vDawdle;
     if (myDawdleStep > DELTA_T) {
         VehicleVariables* vars = (VehicleVariables*)veh->getCarFollowVariables();
