@@ -188,52 +188,55 @@ def computeTrackOffsets(options, trackRelations):
 
     # compute distinct track groups to separate them (on the y-axis)
     trackGroups = dict()
+    trackIndices = dict()  # track -> index
     for infile in options.infile:
-        for i, track in enumerate(parse(infile, 'track', ignoreXmlns=True)):
-            trackGroups[track.id] = i
+        for track in parse(infile, 'track', ignoreXmlns=True):
+            trackGroups[track.id] = len(trackGroups)
 
-        for track, rels in trackRelations.items():
-            connected = set()
-            for side in rels:
-                for t in side:
-                    connected.add(t)
+    for track, rels in trackRelations.items():
+        connected = set()
+        for side in rels:
+            for t in side:
+                connected.add(t)
 
-            group = trackGroups[track]
-            toMerge = set([trackGroups[t] for t in connected])
-            for t, g in trackGroups.items():
-                if g in toMerge:
-                    trackGroups[t] = group
-
-        # normalize groups to a sequential range
-        relabel = dict([(g, i) for i, g in enumerate(sorted(list(set(trackGroups.values()))))])
+        if track not in trackGroups:
+            continue
+        group = trackGroups[track]
+        toMerge = set([trackGroups[t] for t in connected if t in trackGroups])
         for t, g in trackGroups.items():
-            trackGroups[t] = relabel[g]
+            if g in toMerge:
+                trackGroups[t] = group
 
-        #print('trackGroups')
-        #print('\n'.join(map(str, trackGroups.items())))
+    # normalize groups to a sequential range
+    relabel = dict([(g, i) for i, g in enumerate(sorted(list(set(trackGroups.values()))))])
+    for t, g in trackGroups.items():
+        trackGroups[t] = relabel[g]
 
-        groups = defaultdict(list)  # groupIndex -> tracks
-        for t, g in trackGroups.items():
-            groups[g].append(t)
+    groups = defaultdict(list)  # groupIndex -> tracks
+    for t, g in trackGroups.items():
+        groups[g].append(t)
 
-        trackIndices = dict() # track -> index
-        for g, tracks in groups.items():
-            tracks.sort()
-            trackIndices[tracks[0]] = 0
-            unknown = set(tracks[1:])
-            # prefer finding indices via straight connection before looking at ambiguous side tracks
-            onlyStraight = True
-            while unknown:
-                #print(sorted(unknown), onlyStraight)
-                foundOne = False
-                for t in sorted(unknown):
-                    index = findIndex(t, trackRelations, trackIndices, onlyStraight)
-                    if index is not None:
-                        trackIndices[t] = index
-                        unknown.remove(t)
-                        foundOne = True
-                        break
-                onlyStraight = foundOne
+    for g, tracks in groups.items():
+        tracks.sort()
+        trackIndices[tracks[0]] = 0
+        unknown = set(tracks[1:])
+        # prefer finding indices via straight connection before looking at ambiguous side tracks
+        onlyStraight = True
+        while unknown:
+            foundOne = False
+            for t in sorted(unknown):
+                index = findIndex(t, trackRelations, trackIndices, onlyStraight)
+                if index is not None:
+                    trackIndices[t] = index
+                    unknown.remove(t)
+                    foundOne = True
+                    break
+            if not foundOne and not onlyStraight:
+                # no relation to a known track, start a new index to guarantee termination
+                t = min(unknown)
+                trackIndices[t] = 0
+                unknown.remove(t)
+            onlyStraight = foundOne
 
         #print('trackRelations')
         #print('\n'.join(map(str, trackRelations.items())))
@@ -243,7 +246,7 @@ def computeTrackOffsets(options, trackRelations):
     trackOffsets = dict()
     for infile in options.infile:
         for track in parse(infile, 'track', ignoreXmlns=True):
-            trackOffset = (findXOffset(track),
+            trackOffset = (findXOffset(track) or 0,
                            options.minorOffset * trackIndices[track.id] +
                            options.majorOffset * trackGroups[track.id])
             trackOffsets[track.id] = trackOffset
