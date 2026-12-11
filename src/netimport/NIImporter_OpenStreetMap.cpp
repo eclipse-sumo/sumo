@@ -531,10 +531,7 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
     SVCPermissions extra = myImportBikeAccess ? e->myExtraAllowed : (e->myExtraAllowed & ~SVC_BICYCLE);
     const SVCPermissions extraDis = myImportBikeAccess ? e->myExtraDisallowed : (e->myExtraDisallowed & ~SVC_BICYCLE);
     std::vector<SumoXMLAttr> defaults;
-    // extra permissions are more specific than extra prohibitions except for buses (which come from the less specific psv tag)
-    if ((extraDis & SVC_BUS) && (extra & SVC_BUS)) {
-        extra = extra & ~SVC_BUS;
-    }
+    // hierarchy precedence between general and specific access tags is resolved in EdgesHandler::resolveEdgeAccess()
     SVCPermissions permissions = (defaultPermissions & ~extraDis) | extra;
     if (!myImportBikeAccess && permissions == (SVC_PEDESTRIAN | SVC_BICYCLE)
             && (e->myExtraDisallowed & SVC_BICYCLE) != 0
@@ -1977,8 +1974,23 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
             const std::string info = "way=" + toString(myCurrentEdge->id) + ", k=" + key;
             myCurrentEdge->setParameter(key, attrs.get<std::string>(SUMO_ATTR_V, info.c_str(), ok, false));
         }
+        const int accessLevelIdx = findAccessLevel(key);
+        int laneAccessLevelIdx = -1;
+        int laneAccessDir = 0;
+        if (accessLevelIdx < 0) {
+            const std::string::size_type lanePos = key.find(":lanes");
+            if (lanePos != std::string::npos) {
+                const std::string suffix = key.substr(lanePos + 6);
+                if (suffix.empty() || suffix == ":forward" || suffix == ":backward") {
+                    laneAccessLevelIdx = findAccessLevel(key.substr(0, lanePos));
+                    laneAccessDir = (suffix == ":forward") ? 1 : (suffix == ":backward" ? -1 : 0);
+                }
+            }
+        }
         // we check whether the key is relevant (and we really need to transcode the value) to avoid hitting #1636
-        if (!StringUtils::endsWith(key, "way")
+        if (accessLevelIdx < 0
+                && laneAccessLevelIdx < 0
+                && !StringUtils::endsWith(key, "way")
                 && !StringUtils::startsWith(key, "lanes")
                 && key != "maxspeed" && key != "maxspeed:type"
                 && key != "zone:maxspeed"
@@ -1992,38 +2004,33 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
                 && key != "highspeed"
                 && !StringUtils::startsWith(key, "parking")
                 && !StringUtils::startsWith(key, "change")
-                && !StringUtils::startsWith(key, "vehicle:lanes")
                 && key != "postal_code"
                 && key != "railway:preferred_direction"
                 && key != "railway:bidirectional"
                 && key != "railway:track_ref"
                 && key != "usage"
-                && key != "access"
-                && key != "emergency"
                 && key != "service"
                 && key != "electrified"
                 && key != "segregated"
-                && key != "bus"
-                && key != "psv"
-                && key != "foot"
-                && key != "bicycle"
                 && !StringUtils::startsWith(key, "oneway:")
                 && key != "placement"
-                && key != "bus:lanes"
-                && key != "bus:lanes:forward"
-                && key != "bus:lanes:backward"
-                && key != "psv:lanes"
-                && key != "psv:lanes:forward"
-                && key != "psv:lanes:backward"
-                && key != "bicycle:lanes"
-                && key != "bicycle:lanes:forward"
-                && key != "bicycle:lanes:backward"
                 && !StringUtils::startsWith(key, "width")
                 && !(StringUtils::startsWith(key, "turn:") && key.find(":lanes") != std::string::npos)
                 && key != "public_transport") {
             return;
         }
         const std::string value = attrs.get<std::string>(SUMO_ATTR_V, toString(myCurrentEdge->id).c_str(), ok, false);
+        if (accessLevelIdx >= 0) {
+            const AccessValue parsed = parseAccessValue(value);
+            if (parsed != AccessValue::UNSET) {
+                myAccessValues[accessLevelIdx] = parsed;
+            }
+            return;
+        }
+        if (laneAccessLevelIdx >= 0) {
+            myStagedLaneAccess.push_back({laneAccessLevelIdx, laneAccessDir, value});
+            return;
+        }
 
         if (key == "highway" || key == "railway" || key == "waterway" || StringUtils::startsWith(key, "cycleway")
                 || key == "busway" || key == "route" || StringUtils::startsWith(key, "sidewalk") || key == "highspeed"
@@ -2171,31 +2178,6 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
             }
             addType(singleTypeID);
 
-        } else if (key == "bus" || key == "psv") {
-            // 'psv' includes taxi in the UK but not in germany
-            try {
-                if (StringUtils::toBool(value)) {
-                    myCurrentEdge->myExtraAllowed |= SVC_BUS;
-                    addType(key);
-                } else {
-                    myCurrentEdge->myExtraDisallowed |= SVC_BUS;
-                }
-            } catch (const BoolFormatException&) {
-                myCurrentEdge->myExtraAllowed |= SVC_BUS;
-                addType(key);
-            }
-        } else if (key == "emergency") {
-            try {
-                if (StringUtils::toBool(value)) {
-                    myCurrentEdge->myExtraAllowed |= SVC_AUTHORITY | SVC_EMERGENCY;
-                }
-            } catch (const BoolFormatException&) {
-                myCurrentEdge->myExtraAllowed |= SVC_AUTHORITY | SVC_EMERGENCY;
-            }
-        } else if (key == "access") {
-            if (value == "no") {
-                myCurrentEdge->myExtraDisallowed |= ~(SVC_PUBLIC_CLASSES | SVC_EMERGENCY | SVC_AUTHORITY);
-            }
         } else if (StringUtils::startsWith(key, "width:lanes")) {
             try {
                 const std::vector<std::string> values = StringTokenizer(value, "|").getVector();
@@ -2223,18 +2205,6 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
             } catch (const NumberFormatException&) {
                 WRITE_WARNINGF(TL("Using default width for edge '%' as value '%' could not be parsed."), toString(myCurrentEdge->id), value);
             }
-        } else if (key == "foot") {
-            if (value == "use_sidepath" || value == "no") {
-                myCurrentEdge->myExtraDisallowed |= SVC_PEDESTRIAN;
-            } else if (value == "yes" || value == "designated" || value == "permissive") {
-                myCurrentEdge->myExtraAllowed |= SVC_PEDESTRIAN;
-            }
-        } else if (key == "bicycle") {
-            if (value == "use_sidepath" || value == "no") {
-                myCurrentEdge->myExtraDisallowed |= SVC_BICYCLE;
-            } else if (value == "yes" || value == "designated" || value == "permissive") {
-                myCurrentEdge->myExtraAllowed |= SVC_BICYCLE;
-            }
         } else if (StringUtils::startsWith(key, "oneway:")) {
             const std::string mode = key.substr(7);
             if (mode == "bicycle") {
@@ -2243,7 +2213,7 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
             if (value == "no" || value == "false" || value == "0") {
                 static const std::pair<const char*, SVCPermissions> onewayModes[] = {
                     {"bus", SVC_BUS},
-                    {"psv", SVC_BUS},
+                    {"psv", SVC_BUS | SVC_TAXI},
                     {"taxi", SVC_TAXI},
                     {"bicycle", SVC_BICYCLE},
                     {"moped", SVC_MOPED},
@@ -2421,40 +2391,6 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
             myCurrentEdge->myChangeForward = interpretChangeType(value);
         } else if (key == "change:backward" || key == "change:lanes:backward") {
             myCurrentEdge->myChangeBackward = interpretChangeType(value);
-        } else if (key == "vehicle:lanes") {
-            myUnsuffixedLaneUse.push_back({value, SVC_PASSENGER, false});
-            myUnsuffixedLaneUse.push_back({value, SVC_PRIVATE, false});
-        } else if (key == "vehicle:lanes:forward") {
-            interpretLaneUse(value, SVC_PASSENGER, true);
-            interpretLaneUse(value, SVC_PRIVATE, true);
-        } else if (key == "vehicle:lanes:backward") {
-            interpretLaneUse(value, SVC_PASSENGER, false);
-            interpretLaneUse(value, SVC_PRIVATE, false);
-        } else if (key == "bus:lanes") {
-            myUnsuffixedLaneUse.push_back({value, SVC_BUS, true});
-        } else if (key == "bus:lanes:forward") {
-            interpretLaneUse(value, SVC_BUS, true);
-            myCurrentEdge->myDirForward.hasBusSpec = true;
-        } else if (key == "bus:lanes:backward") {
-            interpretLaneUse(value, SVC_BUS, false);
-            myCurrentEdge->myDirBackward.hasBusSpec = true;
-        } else if (key == "psv:lanes") {
-            myUnsuffixedLaneUse.push_back({value, SVC_BUS, true});
-            myUnsuffixedLaneUse.push_back({value, SVC_TAXI, true});
-        } else if (key == "psv:lanes:forward") {
-            interpretLaneUse(value, SVC_BUS, true);
-            interpretLaneUse(value, SVC_TAXI, true);
-            myCurrentEdge->myDirForward.hasBusSpec = true;
-        } else if (key == "psv:lanes:backward") {
-            interpretLaneUse(value, SVC_BUS, false);
-            interpretLaneUse(value, SVC_TAXI, false);
-            myCurrentEdge->myDirBackward.hasBusSpec = true;
-        } else if (key == "bicycle:lanes") {
-            myUnsuffixedLaneUse.push_back({value, SVC_BICYCLE, false});
-        } else if (key == "bicycle:lanes:forward") {
-            interpretLaneUse(value, SVC_BICYCLE, true);
-        } else if (key == "bicycle:lanes:backward") {
-            interpretLaneUse(value, SVC_BICYCLE, false);
         } else if (StringUtils::startsWith(key, "turn:") && key.find(":lanes") != std::string::npos) {
             int shift = 0;
             // use the first 8 bit to encode permitted directions for all classes
@@ -2614,7 +2550,7 @@ NIImporter_OpenStreetMap::EdgesHandler::interpretPlacement(const std::string& va
 
 
 void
-NIImporter_OpenStreetMap::EdgesHandler::interpretLaneUse(const std::string& value, SUMOVehicleClass svc, const bool forward) const {
+NIImporter_OpenStreetMap::EdgesHandler::interpretLaneUse(const std::string& value, SVCPermissions svc, const bool forward, const bool grantsOnAllow) const {
     const std::vector<std::string> values = StringTokenizer(value, "|").getVector();
     std::vector<bool>& designated = forward ? myCurrentEdge->myDesignatedLaneForward : myCurrentEdge->myDesignatedLaneBackward;
     std::vector<SVCPermissions>& allowed = forward ? myCurrentEdge->myAllowedLaneForward : myCurrentEdge->myAllowedLaneBackward;
@@ -2625,16 +2561,165 @@ NIImporter_OpenStreetMap::EdgesHandler::interpretLaneUse(const std::string& valu
     int i = 0;
     for (const std::string& val : values) {
         if (val == "yes" || val == "permissive") {
-            allowed[i] |= svc;
+            if (grantsOnAllow) {
+                allowed[i] |= svc;
+            }
+            disallowed[i] &= ~svc;
         } else if (val == "lane" || val == "designated") {
-            allowed[i] |= svc;
-            designated[i] = true;
+            if (grantsOnAllow) {
+                allowed[i] |= svc;
+                designated[i] = true;
+            }
+            disallowed[i] &= ~svc;
         } else if (val == "no") {
             disallowed[i] |= svc;
+            allowed[i] &= ~svc;
         } else {
             WRITE_WARNINGF(TL("Unknown lane use specifier '%' ignored for way '%'"), val, myCurrentEdge->id);
         }
         i++;
+    }
+}
+
+
+const std::vector<NIImporter_OpenStreetMap::EdgesHandler::AccessLevel>&
+NIImporter_OpenStreetMap::EdgesHandler::getAccessLevels() {
+    // Ordered strictly from most general to most specific per OSM access hierarchy
+    static const std::vector<AccessLevel> levels = {
+        {"access",        ~(SVC_RAIL_CLASSES | SVC_CABLE_CAR | SVC_AIRCRAFT | SVC_EMERGENCY | SVC_AUTHORITY), false, false},
+        {"vehicle",       SVC_ROAD_MOTOR_CLASSES | SVC_BICYCLE | SVC_PRIVATE,                                 true,  false},
+        {"motor_vehicle", SVC_ROAD_MOTOR_CLASSES | SVC_PRIVATE,                                               true,  false},
+        {"psv",           SVC_BUS | SVC_TAXI,                                                                 true,  true},
+        {"motorcar",      SVC_PASSENGER,                                                                      true,  false},
+        {"hgv",           SVC_TRUCK | SVC_TRAILER,                                                            true,  false},
+        {"bus",           SVC_BUS,                                                                            true,  true},
+        {"taxi",          SVC_TAXI,                                                                           true,  false},
+        {"motorcycle",    SVC_MOTORCYCLE,                                                                     true,  false},
+        {"moped",         SVC_MOPED,                                                                          true,  false},
+        {"bicycle",       SVC_BICYCLE,                                                                        true,  false},
+        {"foot",          SVC_PEDESTRIAN,                                                                     true,  false},
+        {"emergency",     SVC_EMERGENCY | SVC_AUTHORITY,                                                      true,  false}
+    };
+    return levels;
+}
+
+
+int
+NIImporter_OpenStreetMap::EdgesHandler::findAccessLevel(const std::string& key) {
+    const auto& levels = getAccessLevels();
+    for (int i = 0; i < (int)levels.size(); i++) {
+        if (key == levels[i].key) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+
+NIImporter_OpenStreetMap::EdgesHandler::AccessValue
+NIImporter_OpenStreetMap::EdgesHandler::parseAccessValue(const std::string& value) {
+    const std::string v = StringUtils::to_lower_case(StringUtils::prune(value));
+    if (v == "yes" || v == "permissive" || v == "designated" || v == "official" || v == "true" || v == "1") {
+        return AccessValue::ALLOW;
+    }
+    if (v == "no" || v == "use_sidepath" || v == "dismount" || v == "false" || v == "0") {
+        return AccessValue::DENY;
+    }
+    if (v == "delivery") {
+        return AccessValue::DELIVERY;
+    }
+    if (v == "emergency") {
+        return AccessValue::EMERGENCY;
+    }
+    if (v == "bus") {
+        return AccessValue::BUS_ONLY;
+    }
+    return AccessValue::UNSET;
+}
+
+
+void
+NIImporter_OpenStreetMap::EdgesHandler::resolveEdgeAccess() {
+    const auto& levels = getAccessLevels();
+    SVCPermissions allow = 0;
+    SVCPermissions deny = 0;
+    for (int i = 0; i < (int)levels.size(); i++) {
+        const AccessValue val = myAccessValues[i];
+        if (val == AccessValue::UNSET) {
+            continue;
+        }
+        const AccessLevel& lvl = levels[i];
+        const SVCPermissions mask = lvl.mask;
+        switch (val) {
+            case AccessValue::ALLOW:
+                if (lvl.grantsOnAllow) {
+                    allow |= mask;
+                }
+                deny &= ~mask;
+                if (lvl.addTypeOnAllow) {
+                    addType(lvl.key);
+                }
+                break;
+            case AccessValue::DENY:
+                deny |= mask;
+                allow &= ~mask;
+                break;
+            case AccessValue::DELIVERY:
+                if ((mask & SVC_DELIVERY) != 0) {
+                    // On access=delivery, only restrict motor vehicles so pedestrian zones keep foot/bicycle access
+                    const SVCPermissions scoped = (std::string(lvl.key) == "access")
+                                                  ? (mask & (SVC_ROAD_MOTOR_CLASSES | SVC_PRIVATE))
+                                                  : mask;
+                    const SVCPermissions blocked = scoped & ~SVC_DELIVERY;
+                    deny |= blocked;
+                    allow = (allow & ~blocked) | SVC_DELIVERY;
+                    deny &= ~SVC_DELIVERY;
+                }
+                break;
+            case AccessValue::EMERGENCY:
+                if ((mask & SVC_ROAD_MOTOR_CLASSES) == SVC_ROAD_MOTOR_CLASSES) {
+                    const SVCPermissions emerg = SVC_EMERGENCY | SVC_AUTHORITY;
+                    const SVCPermissions blocked = mask & ~emerg;
+                    deny |= blocked;
+                    allow = (allow & ~blocked) | emerg;
+                    deny &= ~emerg;
+                }
+                break;
+            case AccessValue::BUS_ONLY:
+                if (std::string(lvl.key) == "psv") {
+                    allow |= SVC_BUS;
+                    deny &= ~SVC_BUS;
+                    if (lvl.addTypeOnAllow) {
+                        addType(lvl.key);
+                    }
+                }
+                break;
+            default:
+                break;
+        }
+    }
+    myCurrentEdge->myExtraAllowed |= allow;
+    myCurrentEdge->myExtraDisallowed |= deny;
+
+    // Apply staged *:lanes* tags in hierarchy order (general -> specific), with explicit directional
+    // suffixes applied after unsuffixed tags at the same level, routing unsuffixed to backward on oneway=-1
+    if (!myStagedLaneAccess.empty()) {
+        std::stable_sort(myStagedLaneAccess.begin(), myStagedLaneAccess.end(),
+        [](const StagedLaneAccess& a, const StagedLaneAccess& b) {
+            if (a.levelIndex != b.levelIndex) {
+                return a.levelIndex < b.levelIndex;
+            }
+            return (a.dir == 0) && (b.dir != 0);
+        });
+        const bool reverseOneway = (myCurrentEdge->myIsOneWay == "-1" || myCurrentEdge->myIsOneWay == "reverse");
+        for (const StagedLaneAccess& entry : myStagedLaneAccess) {
+            const bool forward = (entry.dir > 0) || (entry.dir == 0 && !reverseOneway);
+            const AccessLevel& lvl = levels[entry.levelIndex];
+            interpretLaneUse(entry.value, lvl.mask, forward, lvl.grantsOnAllow);
+            if (lvl.addTypeOnAllow) {
+                (forward ? myCurrentEdge->myDirForward : myCurrentEdge->myDirBackward).hasBusSpec = true;
+            }
+        }
     }
 }
 
@@ -2662,7 +2747,8 @@ NIImporter_OpenStreetMap::EdgesHandler::resetWayStaging() {
     myUnsuffixedWidthLanes.clear();
     myUnsuffixedMaxSpeedLanes.clear();
     myUnsuffixedTurnSigns.clear();
-    myUnsuffixedLaneUse.clear();
+    myAccessValues.assign(getAccessLevels().size(), AccessValue::UNSET);
+    myStagedLaneAccess.clear();
     myUnsuffixedBusLanesCount = 0;
     myUnsuffixedBusLanesClasses = 0;
     myMaxSpeedExplicit = MAXSPEED_UNGIVEN;
@@ -2674,6 +2760,7 @@ NIImporter_OpenStreetMap::EdgesHandler::resetWayStaging() {
 
 void
 NIImporter_OpenStreetMap::EdgesHandler::resolveEdgeTags() {
+    resolveEdgeAccess();
     const bool reverseOneway = (myCurrentEdge->myIsOneWay == "-1" || myCurrentEdge->myIsOneWay == "reverse");
     const bool explicitOneway = StringUtils::isBool(myCurrentEdge->myIsOneWay) && StringUtils::toBool(myCurrentEdge->myIsOneWay);
     const bool defaultOneway = myCurrentEdge->myIsOneWay.empty()
@@ -2700,12 +2787,6 @@ NIImporter_OpenStreetMap::EdgesHandler::resolveEdgeTags() {
     }
     if (!myUnsuffixedTurnSigns.empty()) {
         mergeTurnSigns(reverseOneway ? myCurrentEdge->myTurnSignsBackward : myCurrentEdge->myTurnSignsForward, myUnsuffixedTurnSigns);
-    }
-    for (const auto& entry : myUnsuffixedLaneUse) {
-        interpretLaneUse(entry.value, entry.svc, !reverseOneway);
-        if (entry.isBusOrPsv) {
-            (reverseOneway ? dirBwd : dirFwd).hasBusSpec = true;
-        }
     }
     if (myUnsuffixedBusLanesCount > 0) {
         auto applyBus = [&](Edge::DirLaneInfo & dir, int count) {
