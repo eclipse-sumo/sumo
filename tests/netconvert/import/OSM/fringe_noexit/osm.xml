@@ -1,0 +1,32 @@
+<osm version="0.6">
+    <node id="1" lat="52.0000" lon="13.0000">
+        <tag k="noexit" v="yes"/>
+    </node>
+    <node id="2" lat="52.0000" lon="13.0020"/>
+    <node id="3" lat="52.0030" lon="13.0000"/>
+    <node id="4" lat="52.0030" lon="13.0020"/>
+    <node id="5" lat="52.0015" lon="13.0005">
+        <tag k="noexit" v="yes"/>
+    </node>
+    <node id="6" lat="52.0015" lon="13.0015">
+        <tag k="noexit" v="no"/>
+    </node>
+    <way id="100">
+        <nd ref="1"/>
+        <nd ref="2"/>
+        <tag k="highway" v="primary"/>
+        <tag k="oneway" v="yes"/>
+    </way>
+    <way id="110">
+        <nd ref="3"/>
+        <nd ref="4"/>
+        <tag k="highway" v="primary"/>
+        <tag k="oneway" v="yes"/>
+    </way>
+    <way id="120">
+        <nd ref="5"/>
+        <nd ref="6"/>
+        <tag k="highway" v="primary"/>
+        <tag k="oneway" v="yes"/>
+    </way>
+</osm>
