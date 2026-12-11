@@ -734,10 +734,6 @@ NBEdge::setNodeBorder(const NBNode* node, const Position& p, const Position& p2,
             myToBorder = border;
         }
     }
-
-
-
-
 #ifdef DEBUG_NODE_BORDER
     gDebugFlag1 = DEBUGCOND;
     if (DEBUGCOND) std::cout << "setNodeBorder edge=" << getID() << " node=" << node->getID()
@@ -759,6 +755,27 @@ NBEdge::getNodeBorder(const NBNode* node) const {
         assert(node == myTo);
         return myToBorder;
     }
+}
+
+
+const PositionVector
+NBEdge::getClippedNodeBorder(const NBNode* node) const {
+    PositionVector border = getNodeBorder(node);
+    if (border.size() > 1) {
+        PositionVector ccw = getCCWBoundaryLine(*node, true);
+        PositionVector cw = getCWBoundaryLine(*node, true);
+        ccw.extrapolate(1);
+        cw.extrapolate(1);
+        Position p3 = border.intersectionPosition2D(ccw);
+        Position p4 = border.intersectionPosition2D(cw);
+        if (p3 != Position::INVALID && p4 != Position::INVALID) {
+            border.clear();
+            border.push_back(p3);
+            border.push_back(p4);
+            border.extrapolate(POSITION_EPS);
+        }
+    }
+    return border;
 }
 
 

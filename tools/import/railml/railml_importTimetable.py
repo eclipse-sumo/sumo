@@ -30,6 +30,7 @@ import re
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
+import railml_common
 from sumolib.xml import parse, quoteattr
 
 
@@ -77,6 +78,7 @@ def get_options(args=None, only_known=False):
                     default=False, help="also import trains that only run on request")
     op.add_argument("--include-canceled", action="store_true", dest="includeCanceled",
                     default=False, help="also import canceled trains and train parts")
+    railml_common.addValidationOptions(op)
     op.add_argument("-v", "--verbose", action="store_true",
                     default=False, help="tell me what you are doing")
 
@@ -89,6 +91,12 @@ def get_options(args=None, only_known=False):
     if os.name == "nt":
         # selfmade wildcard expansion which is not done by Windows cmd
         options.infile = sum([glob.glob(f) for f in options.infile], [])
+
+    error = railml_common.checkInput(options.infile, set(["timetable", "trainParts", "operatingPeriods"]))
+    if error:
+        print("Error: " + error, file=sys.stderr)
+        sys.exit(1)
+    railml_common.validateInput(options)
 
     if options.stopFiles:
         options.stopFiles = options.stopFiles.split(',')

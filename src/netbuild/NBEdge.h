@@ -1502,7 +1502,12 @@ public:
 
     /// @brief Set Node border
     void setNodeBorder(const NBNode* node, const Position& p, const Position& p2, bool rectangularCut);
+
     const PositionVector& getNodeBorder(const NBNode* node) const;
+
+    /// @brief return the node border clipped to the edge boundary
+    const PositionVector getClippedNodeBorder(const NBNode* node) const;
+
     void resetNodeBorder(const NBNode* node);
 
     /// @brief whether this edge is part of a bidirectional railway
