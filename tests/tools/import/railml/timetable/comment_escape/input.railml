@@ -25,7 +25,7 @@
       </track>
     </tracks>
     <operationControlPoints>
-      <ocp id="ocp-A" code="A" name="Aachen -- Hbf &amp; Co-">
+      <ocp id="ocp-A" code="A" name="Aachen -- Hbf --- &amp; Co-">
         <propOperational operationalType="station"/>
       </ocp>
       <ocp id="ocp-B" code="B" name="Berg Bp">

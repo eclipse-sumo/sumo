@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11T15:15:57.495347+01:00 by Eclipse SUMO netconvert v1_29_0+0171-903c2ca058e
+<!-- generated on 2026-12-15T10:07:31.492378+01:00 by Eclipse SUMO netconvert v1_29_0+0171-903c2ca058e
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -77,13 +77,13 @@
     <edge id="-lc1_roadB" from="lc1_sideB" to="lc1" priority="-1" shape="1998.40,100.03 1998.40,0.00">
         <lane id="-lc1_roadB_0" index="0" allow="passenger" speed="13.89" length="96.93" shape="1998.40,100.03 1998.40,3.10"/>
     </edge>
-    <edge id="-tr1" from="te1" to="lc1" name="Track &amp; Co" priority="-1" type="None" length="995.25" bidi="tr1.2000">
+    <edge id="-tr1" from="te1" to="lc1" name="Track &amp; Co" priority="-1" type="None" length="995.25" bidi="tr1.2000" distance="-3000.00">
         <lane id="-tr1_0" index="0" allow="rail" speed="13.89" length="995.25" shape="3000.00,0.00 2004.70,0.00"/>
     </edge>
-    <edge id="-tr1.1000" from="lc1" to="sig1" name="Track &amp; Co" priority="-1" type="None" length="495.25" bidi="tr1.1500">
+    <edge id="-tr1.1000" from="lc1" to="sig1" name="Track &amp; Co" priority="-1" type="None" length="495.25" bidi="tr1.1500" distance="-2000.00">
         <lane id="-tr1.1000_0" index="0" allow="rail" speed="13.89" length="495.25" shape="1995.30,0.00 1500.00,0.00"/>
     </edge>
-    <edge id="-tr1.1500" from="sig1" to="tb1" name="Track &amp; Co" priority="-1" type="None" length="1499.90" bidi="tr1">
+    <edge id="-tr1.1500" from="sig1" to="tb1" name="Track &amp; Co" priority="-1" type="None" length="1499.90" bidi="tr1" distance="-1500.00">
         <lane id="-tr1.1500_0" index="0" allow="rail" speed="13.89" length="1499.90" shape="1500.00,0.00 0.00,0.00"/>
     </edge>
     <edge id="lc1_roadA" from="lc1" to="lc1_sideA" priority="-1" shape="1998.40,0.00 1998.40,-100.03">

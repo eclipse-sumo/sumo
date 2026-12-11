@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11T15:15:57.459355+01:00 by Eclipse SUMO netconvert v1_29_0+0171-903c2ca058e
+<!-- generated on 2026-12-15T10:07:31.393025+01:00 by Eclipse SUMO netconvert v1_29_0+0171-903c2ca058e
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="out.nod.xml"/>
         <edge-files value="out.edg.xml"/>
+        <connection-files value="out.explicit.con.xml"/>
         <ptstop-files value="out_unsplit_stop.add.xml"/>
     </input>
 
@@ -47,6 +48,7 @@
         <param key="kmDir" value="down"/>
         <param key="ocp" value="ocp-A"/>
         <param key="ocpName" value="Aachen &amp; Berlin"/>
+        <param key="ocpType" value="station"/>
         <param key="trackCode" value="Track &amp; Co"/>
     </trainStop>
     <trainStop id="tr1@ocp-A" name="A&amp;B" lane="tr1_0" startPos="300.00" endPos="500.00" friendlyPos="true">
@@ -54,6 +56,7 @@
         <param key="kmDir" value="up"/>
         <param key="ocp" value="ocp-A"/>
         <param key="ocpName" value="Aachen &amp; Berlin"/>
+        <param key="ocpType" value="station"/>
         <param key="trackCode" value="Track &amp; Co"/>
     </trainStop>
 </additional>

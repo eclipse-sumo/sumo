@@ -36,7 +36,7 @@ def localName(tag):
 
 def comment(text):
     """returns text that can safely be put into an XML comment"""
-    return str(text).replace("--", "- -").rstrip("-")
+    return re.sub(r"-(?=-)", "- ", str(text)).rstrip("-")
 
 
 def checkInput(infiles, required):
