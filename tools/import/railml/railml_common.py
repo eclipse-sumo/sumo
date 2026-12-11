@@ -18,12 +18,14 @@
 """helper functions shared by the railML importers"""
 
 import os
+import pathlib
 import re
 import sys
 import tempfile
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from xml.sax.saxutils import quoteattr
 import sumolib
 
 XSI_LOCATION = "{http://www.w3.org/2001/XMLSchema-instance}schemaLocation"
@@ -82,13 +84,15 @@ def addValidationOptions(op):
                     help="do not validate the input against the railML schema")
 
 
-def _railmlSchemaLocation(infile):
-    """returns the schema location declared for the namespace of the root element (or None)"""
+def _schemaLocations(infile):
+    """returns the list of (namespace, location) pairs of the xsi:schemaLocation of the root element,
+       relative locations are resolved against the directory of the input file"""
     with sumolib.openz(infile, "rb") as f:
         for _, elem in ET.iterparse(f, events=("start",)):
-            ns = elem.tag.partition("}")[0].lstrip("{") if "}" in elem.tag else None
             parts = elem.get(XSI_LOCATION, "").split()
-            return next((parts[i + 1] for i in range(0, len(parts) - 1, 2) if parts[i] == ns), None)
+            return [(parts[i], parts[i + 1] if re.match(r"^https?://", parts[i + 1]) else
+                     os.path.join(os.path.dirname(infile), parts[i + 1])) for i in range(0, len(parts) - 1, 2)]
+    return []
 
 
 def _fetch(url, targetDir, done):
@@ -115,13 +119,32 @@ def _fetch(url, targetDir, done):
     return path
 
 
-def _loadSchema(location):
-    """compiles the schema, remote schemas are only downloaded to a temporary directory and not kept"""
+def _loadSchema(locations):
+    """compiles a schema for all given (namespace, location) pairs, remote schemas are only downloaded to a
+       temporary directory and not kept. Returns the schema and the namespaces whose schema could not be loaded."""
     from lxml import etree
-    if re.match(r"^https?://", location):
-        with tempfile.TemporaryDirectory() as tmpDir:
-            return etree.XMLSchema(etree.parse(_fetch(location, tmpDir, set())))
-    return etree.XMLSchema(etree.parse(location))
+    if locations[0][0] is None:
+        # explicitly given schema
+        return etree.XMLSchema(etree.parse(locations[0][1])), []
+    imports = []
+    unknown = []
+    with tempfile.TemporaryDirectory() as tmpDir:
+        done = set()
+        for ns, location in locations:
+            try:
+                path = _fetch(location, tmpDir, done) if re.match(r"^https?://", location) else os.path.abspath(location)
+                if not os.path.exists(path):
+                    raise OSError("%s does not exist" % path)
+            except OSError:
+                # extension schemas are often unavailable, their elements cannot be checked
+                unknown.append(ns)
+                continue
+            imports.append('<xs:import namespace=%s schemaLocation=%s/>' % (
+                quoteattr(ns), quoteattr(pathlib.Path(path).as_uri())))
+        wrapper = os.path.join(tmpDir, "wrapper.xsd")
+        with open(wrapper, "w", encoding="utf-8") as f:
+            f.write('<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">%s</xs:schema>' % "".join(imports))
+        return etree.XMLSchema(etree.parse(wrapper)), unknown
 
 
 def validateInput(options):
@@ -139,14 +162,15 @@ def validateInput(options):
     schemas = {}
     for infile in options.infile:
         try:
-            location = options.schema or _railmlSchemaLocation(infile)
-            if location is None:
+            locations = [(None, options.schema)] if options.schema else _schemaLocations(infile)
+            if not locations:
                 if options.verbose:
                     print("Skipping schema validation of '%s' because it does not name a schema." % infile)
                 continue
-            if location not in schemas:
-                schemas[location] = _loadSchema(location)
-            schema = schemas[location]
+            key = tuple(locations)
+            if key not in schemas:
+                schemas[key] = _loadSchema(locations)
+            schema, unknown = schemas[key]
             with sumolib.openz(infile, "rb") as f:
                 valid = schema.validate(etree.parse(f))
         except (OSError, ValueError, etree.LxmlError) as e:
@@ -154,7 +178,9 @@ def validateInput(options):
                 print("Skipping schema validation of '%s' (%s)." % (infile, e))
             continue
         if not valid:
-            errors = list(schema.error_log)
+            errors = [e for e in schema.error_log if not any("{%s}" % ns in e.message for ns in unknown)]
+            if not errors:
+                continue
             print("Warning: '%s' does not conform to the schema (%s error(s), use --no-validate to disable "
                   "validation):" % (infile, len(errors)), file=sys.stderr)
             for e in errors[:MAX_SCHEMA_ERRORS]:
