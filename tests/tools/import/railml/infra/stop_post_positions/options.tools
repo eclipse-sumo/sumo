@@ -1,0 +1,1 @@
+input_data.xml -o out --no-geo --bidi tools/import/railml/railml_importInfrastructure.py
