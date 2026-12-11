@@ -28,6 +28,7 @@
 #include <utils/common/RGBColor.h>
 #include <utils/common/SUMOTime.h>
 #include <utils/common/SUMOVehicleClass.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/distribution/Distribution_Parameterized.h>
 
 
@@ -362,6 +363,9 @@ public:
          */
         void write(OutputDevice& dev, const bool close = true, const bool writeTagAndParents = true) const;
 
+        /// @brief Return the stop attributes as display values
+        std::vector<std::pair<SumoXMLAttr, std::string>> getAttributes() const;
+
         /// @brief return list of stopping place ids
         std::vector<std::string> getStoppingPlaceIDs() const;
 
@@ -494,6 +498,10 @@ public:
 
         /// @brief return flags as per Vehicle::getStops
         int getFlags() const;
+
+    private:
+        template<class WriteAttribute>
+        void writeAttributes(WriteAttribute writeAttr, const bool writeTagAndParents) const;
     };
 
     /** @brief Returns whether the given parameter was set
