@@ -259,6 +259,7 @@ long
 GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdShowStops(FXObject*, FXSelector, void*) {
     std::string vehicleID;
     std::vector<std::pair<SUMOVehicleParameter::Stop, const char*>> stops;
+    int nPastStops = 0;
     {
         std::unique_lock<GUINet> lock(*GUINet::getGUIInstance(), std::try_to_lock);
         if (!lock) {
@@ -268,7 +269,8 @@ GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdShowStops(FXObject*, FXSelector, v
         }
         const MSBaseVehicle& vehicle = static_cast<GUIBaseVehicle*>(myObject)->getVehicle();
         vehicleID = vehicle.getID();
-        stops.reserve(vehicle.getPastStops().size() + vehicle.getStops().size());
+        nPastStops = vehicle.getPastStops().size();
+        stops.reserve(nPastStops + vehicle.getStops().size());
         for (const auto& stop : vehicle.getPastStops()) {
             stops.emplace_back(stop, TL("Completed"));
         }
@@ -278,11 +280,6 @@ GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdShowStops(FXObject*, FXSelector, v
     }
 
     const std::string title = TLF("Stops of vehicle '%'", vehicleID);
-    if (stops.empty()) {
-        FXMessageBox::information(myApplication, MBOX_OK, title.c_str(), "%s", TL("This vehicle has no stops."));
-        return 1;
-    }
-
     std::vector<std::vector<std::pair<SumoXMLAttr, std::string>>> attributes;
     std::map<SumoXMLAttr, int> columns;
     for (const auto& stop : stops) {
@@ -305,7 +302,7 @@ GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdShowStops(FXObject*, FXSelector, v
     }
     table->setColumnText(parametersColumn, TL("Parameters"));
     for (int row = 0; row < (int)stops.size(); row++) {
-        table->setRowText(row, toString(row + 1).c_str());
+        table->setRowText(row, toString(row - nPastStops).c_str());
         table->setItemText(row, 0, stops[row].second);
         for (const auto& attr : attributes[row]) {
             table->setItemText(row, columns.at(attr.first), attr.second.c_str());
@@ -465,7 +462,11 @@ GUIBaseVehicle::getPopUpMenu(GUIMainWindow& app, GUISUMOAbstractView& parent) {
     if (myVehicle.getPersons().size() + myVehicle.getContainers().size() > 0) {
         GUIDesigns::buildFXMenuCommand(ret, TL("Select transported"), nullptr, ret, MID_SELECT_TRANSPORTED);
     }
-    GUIDesigns::buildFXMenuCommand(ret, TL("Show Stops"), GUIIconSubSys::getIcon(GUIIcon::APP_TABLE), ret, MID_SHOW_STOPS);
+
+    FXMenuCommand* showStops = GUIDesigns::buildFXMenuCommand(ret, TL("Show Stops"), GUIIconSubSys::getIcon(GUIIcon::APP_TABLE), ret, MID_SHOW_STOPS);
+    if (myVehicle.getPastStops().size() + myVehicle.getStops().size() == 0) {
+        showStops->disable();
+    }
     GUIDesigns::buildFXMenuCommand(ret, myVehicle.isStopped() ? TL("Abort stop") : TL("Stop"), nullptr, ret, MID_TOGGLE_STOP);
     GUIDesigns::buildFXMenuCommand(ret, TL("Remove"), nullptr, ret, MID_REMOVE_OBJECT);
 
