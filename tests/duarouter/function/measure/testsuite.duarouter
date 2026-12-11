@@ -13,6 +13,9 @@ dijkstra_TT
 dijkstra_edge_priority_inactive
 dijkstra_edge_priority
 
+# Lane eligibility and travel-time lookup with lane-count costs
+lane_count
+
 # ensure that priority is also used with the RailwayRouter
 dijkstra_edge_priority_rail
 dijkstra_plain
