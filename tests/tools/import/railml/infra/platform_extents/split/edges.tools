@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11 16:37:02.465968 by Eclipse SUMO railml_importInfrastructure.py v0.0.0
+<!-- generated on 2026-12-11 16:38:08.376396 by Eclipse SUMO railml_importInfrastructure.py v0.0.0
 <configuration>
     <infile value="input_data.xml"/>
     <output-basename value="out"/>
@@ -15,6 +15,6 @@
         <split id="speed_speed" pos="510.0"  speed="22.22"/>
     </edge>
     <edge id="-tr" from="end" to="begin" shape="3500.0,0.0 1610.0,0.0 1100.0,0.0" type="None" distance="-1100.0" length="2400.0">
-        <split id="speed_speed" pos="1790.0"  speed="22.22"/>
+        <split id="speed_speed" pos="1890.0"  speed="22.22"/>
     </edge>
 </edges>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11T16:37:02.519707+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<!-- generated on 2026-12-11T16:38:08.429951+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -41,11 +41,14 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
-    <trainStop id="-tr@a" name="A" lane="-tr.1790_0" startPos="0.00" endPos="200.00" friendlyPos="true">
+    <trainStop id="-tr@a" name="A" lane="-tr_0" startPos="1779.90" endPos="1889.90" friendlyPos="true">
         <param key="km" value="1635"/>
         <param key="kmDir" value="down"/>
         <param key="ocp" value="a"/>
         <param key="ocpName" value="Station A"/>
+        <param key="platformHeight" value="550"/>
+        <param key="platformName" value="Main &amp; West"/>
+        <param key="platformSide" value="right"/>
     </trainStop>
     <trainStop id="-tr@b" name="B" lane="-tr_0" startPos="1150.00" endPos="1350.00" friendlyPos="true">
         <param key="km" value="2350"/>
@@ -59,17 +62,21 @@
         <param key="ocp" value="c"/>
         <param key="ocpName" value="Station C"/>
     </trainStop>
-    <trainStop id="tr@a" name="A" lane="tr_0" startPos="309.90" endPos="509.90" friendlyPos="true">
+    <trainStop id="tr@a" name="A" lane="tr.510_0" startPos="0.00" endPos="110.00" friendlyPos="true">
         <param key="km" value="1635"/>
         <param key="kmDir" value="up"/>
         <param key="ocp" value="a"/>
         <param key="ocpName" value="Station A"/>
+        <param key="platformHeight" value="550"/>
+        <param key="platformName" value="Main &amp; West"/>
+        <param key="platformSide" value="right"/>
     </trainStop>
-    <trainStop id="tr@b" name="B" lane="tr.510_0" startPos="539.97" endPos="739.97" friendlyPos="true">
+    <trainStop id="tr@b" name="B" lane="tr.510_0" startPos="679.96" endPos="764.96" friendlyPos="true">
         <param key="km" value="2350"/>
         <param key="kmDir" value="up"/>
         <param key="ocp" value="b"/>
         <param key="ocpName" value="Station B"/>
+        <param key="platformSide" value="left"/>
     </trainStop>
     <trainStop id="tr@c" name="C" lane="tr.510_0" startPos="1189.93" endPos="1389.93" friendlyPos="true">
         <param key="km" value="3000"/>
