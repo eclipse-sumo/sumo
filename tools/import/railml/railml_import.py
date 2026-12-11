@@ -71,7 +71,7 @@ if __name__ == "__main__":
     op = sumolib.options.ArgumentParser(description="Import a railML scenario as a SUMO simulation")
     op.add_argument("--discard-unused-stops", action="store_true", category="output",
                     help="omit stops not used by the final train routes")
-    op.add_argument("--date", category="input", default="all",
+    op.add_argument("--date", category="input", default="first",
                      help="define the day(s) to import: 'YYYYMMDD', a range 'YYYYMMDD-YYYYMMDD', "
                      "'first' (first day of the timetable) or 'all' (mandatory)")
 
