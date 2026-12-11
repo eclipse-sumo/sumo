@@ -144,17 +144,26 @@ def readPeriods(options):
     maxDate = None
     for infile in options.infile:
         for op in parse(infile, 'operatingPeriod', ignoreXmlns=True):
+            # the first bit of the bitMask refers to the first day of the timetablePeriod
+            op.origin = timeTable[op.timetablePeriodRef][0] if op.timetablePeriodRef in timeTable else None
             if op.startDate is None:
-                op.startDate = timeTable[op.timetablePeriodRef][0]
+                if op.origin is None:
+                    print("Warning: operatingPeriod '%s' has neither startDate nor a valid timetablePeriodRef." %
+                          op.id, file=sys.stderr)
+                    periods[op.id] = op
+                    continue
+                op.startDate = op.origin
             else:
                 op.startDate = datetime.strptime(op.startDate, DATE_FORMAT)
             if op.endDate is None:
-                if op.timetablePeriodRef is None:
+                if op.origin is None:
                     op.endDate = op.startDate
                 else:
                     op.endDate = timeTable[op.timetablePeriodRef][1]
             else:
                 op.endDate = datetime.strptime(op.endDate, DATE_FORMAT)
+            if op.origin is None:
+                op.origin = op.startDate
             periods[op.id] = op
 
             if minDate is None or minDate > op.startDate:
@@ -210,9 +219,13 @@ def dayTime(time, day):
 
 
 def dateMatch(op, date):
+    if op.startDate is None:
+        return True
     if date >= op.startDate and date <= op.endDate:
-        days = (date - op.startDate).days
-        return op.bitMask[days] == '1'
+        if op.bitMask is None:
+            return True
+        days = (date - op.origin).days
+        return 0 <= days < len(op.bitMask) and op.bitMask[days] == '1'
     else:
         return False
 
@@ -222,9 +235,9 @@ def readTrainParts(options, periods):
     nDateOK = 0
     for infile in options.infile:
         for tp in parse(infile, 'trainPart', ignoreXmlns=True):
-            period = periods[tp.operatingPeriodRef[0].ref]
+            period = periods.get(tp.operatingPeriodRef[0].ref) if tp.operatingPeriodRef else None
             tp.skip = True
-            tp.dateOK = dateMatch(period, options.date)
+            tp.dateOK = period is None or dateMatch(period, options.date)
             tp.runsToday = tp.dateOK
             tp.canceled = tp.dateOK and tp.cancellation in ("true", "1")
             if tp.canceled and not options.includeCanceled:
