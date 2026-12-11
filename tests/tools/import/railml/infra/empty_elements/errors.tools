@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/sumo/tests/../tools/import/railml/railml_importInfrastructure.py", line 1202, in <module>
+    if not main(get_options()):
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/sumo/tests/../tools/import/railml/railml_importInfrastructure.py", line 1063, in main
+    for bridge in track.trackElements[0].bridges[0].brigde: # misspelled bridge as brigde in railm2 standard (!)
+TypeError: 'NoneType' object is not iterable

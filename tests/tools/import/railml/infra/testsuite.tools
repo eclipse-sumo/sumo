@@ -6,3 +6,6 @@ waypoints
 no_waypoints
 
 input_errors
+
+# empty bridges and crossedElements are tolerated
+empty_elements
