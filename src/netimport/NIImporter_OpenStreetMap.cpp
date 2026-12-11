@@ -25,6 +25,7 @@
 /****************************************************************************/
 #include <config.h>
 #include <algorithm>
+#include <cmath>
 #include <set>
 #include <functional>
 #include <sstream>
@@ -38,6 +39,7 @@
 #include <utils/common/FileHelpers.h>
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/geom/GeomConvHelper.h>
+#include <utils/geom/GeomHelper.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/xml/SUMOSAXReader.h>
@@ -101,9 +103,38 @@ public:
         if (e1->myPlacementLane != e2->myPlacementLane) {
             return e1->myPlacementLane > e2->myPlacementLane;
         }
+        if (e1->myGrade != e2->myGrade) {
+            return e1->myGrade > e2->myGrade;
+        }
         return e1->myCurrentNodes > e2->myCurrentNodes;
     }
 };
+
+namespace {
+
+std::optional<double>
+parseIncline(const std::string& value) {
+    const std::string incline = StringUtils::trim(StringUtils::replace(value, "\xC2\xA0", " "));
+    const std::string degreeSign = "\xC2\xB0";
+    const bool isAngle = StringUtils::endsWith(incline, degreeSign);
+    if (!isAngle && !StringUtils::endsWith(incline, "%")) {
+        return std::nullopt;
+    }
+    const size_t unitLength = isAngle ? degreeSign.size() : 1;
+    const std::string number = StringUtils::trim(incline.substr(0, incline.size() - unitLength));
+    try {
+        const double magnitude = StringUtils::toDoubleSecure(number, std::numeric_limits<double>::quiet_NaN());
+        if (std::isfinite(magnitude) && (!isAngle || std::abs(magnitude) < 90.)) {
+            return isAngle ? std::tan(DEG2RAD(magnitude)) * 100. : magnitude;
+        }
+    } catch (const NumberFormatException&) {
+        // Keep using the geometry when the tag does not specify a numeric grade.
+    }
+    return std::nullopt;
+}
+
+}
+
 
 // ===========================================================================
 // method definitions
@@ -983,6 +1014,7 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
         }
         nbe->updateParameters(e->getParametersMap());
         nbe->setDistance(distanceStart);
+        nbe->setGrade(e->myGrade);
         nbe->setRoundaboutGuessExcluded(e->myRoundaboutGuessExcluded);
         if (e->myAmInRoundabout) {
             // ensure roundabout edges have the precedence
@@ -1044,6 +1076,9 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
         }
         nbe->updateParameters(e->getParametersMap());
         nbe->setDistance(distanceEnd);
+        if (e->myGrade) {
+            nbe->setGrade(0. - *e->myGrade);
+        }
         nbe->setRoundaboutGuessExcluded(e->myRoundaboutGuessExcluded);
         if (e->myAmInRoundabout) {
             // ensure roundabout edges have the precedence
@@ -1985,7 +2020,7 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
                 && key != "maxspeed:forward" && key != "maxspeed:backward"
                 && key != "maxspeed:lanes" && key != "maxspeed:lanes:forward" && key != "maxspeed:lanes:backward"
                 && key != "junction" && key != "name" && key != "tracks" && key != "layer"
-                && key != "route"
+                && key != "route" && key != "incline"
                 && !StringUtils::startsWith(key, "cycleway")
                 && !StringUtils::startsWith(key, "sidewalk")
                 && key != "ref"
@@ -2373,6 +2408,8 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
         } else if (key == "ref") {
             myCurrentEdge->ref = value;
             myCurrentEdge->setParameter("ref", value);
+        } else if (key == "incline") {
+            myCurrentEdge->myGrade = parseIncline(value);
         } else if (key == "layer") {
             try {
                 myCurrentEdge->myLayer = StringUtils::toInt(value);
