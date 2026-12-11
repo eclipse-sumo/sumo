@@ -170,6 +170,8 @@ There are several options to mitigate this:
 
 When a fast, narrow edge runs beside a slower, wider edge, the fastest route on the empty network can overload the narrow edge. If the queue forms on an approach shared by both routes, the measured delay on the approach increases the estimated cost of both routes. Subsequent iterations can therefore keep choosing the narrow edge.
 
+With the default Dijkstra travel-time router, pass `duarouter--weights.lane-factor 1` to `duaIterate.py` to prefer edges with more usable lanes. For a factor `f` and `n` lanes that allow the vehicle class, the routing cost is multiplied by `1 + f / n`. For example, a factor of 1 doubles the cost of an edge with one usable lane and multiplies the cost of an edge with two usable lanes by 1.5. The search still advances through the original travel-time intervals.
+
 Add `routingType="narrow"` to the narrow edge in your [plain edge definitions](../Networks/PlainXML.md#edge_descriptions) and build the network with [netconvert](../netconvert.md). Create a file named `preferences.add.xml` with this [routing preference](../Simulation/Routing.md#routing_by_travel_time_and_routingtype).
 
 ```xml
