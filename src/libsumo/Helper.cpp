@@ -907,9 +907,13 @@ Helper::collectObjectsInRange(int domain, const PositionVector& shape, double ra
         case libsumo::CMD_GET_POLYGON_VARIABLE:
             Polygon::getTree()->Search(cmin, cmax, Named::StoringVisitor(into));
             break;
+        case libsumo::CMD_GET_PERSON_VARIABLE:
+            if (!MSNet::getInstance()->hasPersons() || !MSNet::getInstance()->getPersonControl().hasTransportables()) {
+                break;
+            }
+            [[fallthrough]];
         case libsumo::CMD_GET_EDGE_VARIABLE:
         case libsumo::CMD_GET_LANE_VARIABLE:
-        case libsumo::CMD_GET_PERSON_VARIABLE:
         case libsumo::CMD_GET_VEHICLE_VARIABLE: {
             if (myLaneTree == nullptr) {
                 myLaneTree = new LANE_RTREE_QUAL(&MSLane::visit);
