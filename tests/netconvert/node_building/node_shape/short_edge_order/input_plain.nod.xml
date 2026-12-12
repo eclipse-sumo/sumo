@@ -1,0 +1,8 @@
+<nodes>
+    <node id="a" x="31.6" y="21.6" type="dead_end"/>
+    <node id="b" x="23.7" y="11.5" type="dead_end"/>
+    <node id="c" x="12.5" y="-3.2" type="dead_end"/>
+    <node id="d" x="-6.1" y="-28.9" type="dead_end"/>
+    <node id="e" x="-46.0" y="22.3" type="dead_end"/>
+    <node id="j" x="16.8" y="-2.6" type="priority"/>
+</nodes>
