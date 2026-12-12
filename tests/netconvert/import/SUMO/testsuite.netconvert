@@ -159,3 +159,6 @@ routingType
 
 # see #18154
 join-tram-dist
+
+# preserve loaded tram lane connections through a shared road
+join-tram-lane-connections

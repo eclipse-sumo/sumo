@@ -2080,6 +2080,67 @@ NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc
     if (matches.size() == 0) {
         return 0;
     }
+    using TramLane = std::pair<NBEdge*, int>;
+    using TramLanePath = std::vector<TramLane>;
+    struct LoadedTramConnection {
+        NBEdge* from;
+        NBEdge::Connection connection;
+        SVCPermissions permissions;
+    };
+    std::set<NBEdge*, ComparatorIdLess> loadedTramTracks;
+    std::set<NBEdge*, ComparatorIdLess> loadedTramApproaches;
+    for (const auto& match : matches) {
+        NBEdge* track = match.second;
+        if (track->lanesWereAssigned() && loadedTramTracks.insert(track).second) {
+            loadedTramApproaches.insert(track);
+            const auto& approaches = track->getFromNode()->getIncomingEdges();
+            loadedTramApproaches.insert(approaches.begin(), approaches.end());
+        }
+    }
+    std::vector<LoadedTramConnection> loadedTramConnections;
+    for (NBEdge* from : loadedTramApproaches) {
+        for (const auto& connection : from->getConnections()) {
+            if (connection.fromLane >= 0 && connection.toEdge != nullptr && connection.toLane >= 0
+                    && (loadedTramTracks.count(from) != 0 || loadedTramTracks.count(connection.toEdge) != 0)) {
+                const SVCPermissions permissions = from->getPermissions(connection.fromLane)
+                        & connection.toEdge->getPermissions(connection.toLane)
+                        & (connection.permissions == SVC_UNSPECIFIED ? SVCAll : connection.permissions);
+                if ((permissions & SVC_TRAM) != 0) {
+                    loadedTramConnections.push_back({from, connection, permissions});
+                }
+            }
+        }
+    }
+    std::map<NBEdge*, TramLanePath, ComparatorIdLess> loadedTramReplacements;
+    const auto hasSignalControl = [](const NBNode* node) {
+        return node->isTLControlled() || NBNode::isTrafficLight(node->getType())
+               || node->getType() == SumoXMLNodeType::RAIL_SIGNAL
+               || node->getType() == SumoXMLNodeType::RAIL_CROSSING;
+    };
+    const auto wouldCollapseTrack = [](const NBNode* tramNode, const NBNode* roadNode, bool atStart) {
+        const auto& continuations = atStart ? tramNode->getIncomingEdges() : tramNode->getOutgoingEdges();
+        return std::any_of(continuations.begin(), continuations.end(), [roadNode, atStart](const NBEdge* edge) {
+            return (atStart ? edge->getFromNode() : edge->getToNode()) == roadNode
+                   && isTram(edge->getPermissions());
+        });
+    };
+    const auto preserveRoadConnectionPermissions = [](NBEdge* road, int lane) {
+        const auto excludeTrams = [](NBEdge::Connection& connection) {
+            connection.permissions = (connection.permissions == SVC_UNSPECIFIED ? SVCAll : connection.permissions) & ~SVC_TRAM;
+        };
+        for (auto& connection : road->getConnections()) {
+            if (connection.fromLane == lane) {
+                excludeTrams(connection);
+            }
+        }
+        for (NBEdge* approach : road->getFromNode()->getIncomingEdges()) {
+            for (auto& connection : approach->getConnections()) {
+                if (connection.toEdge == road && connection.toLane == lane) {
+                    excludeTrams(connection);
+                }
+            }
+        }
+    };
     const bool origNames = OptionsCont::getOptions().getBool("output.original-names");
     // find continous runs of matched edges for each tramEdge
     for (NBEdge* tramEdge : tramEdges) {
@@ -2097,6 +2158,23 @@ NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc
         if (roads.size() != 0) {
 
             sort(roads.begin(), roads.end());
+            NBEdge* const originalTrack = tramEdge;
+            const bool loadedTrack = loadedTramTracks.count(originalTrack) != 0;
+            const double trackLength = tramEdge->getGeometry().length();
+            if (loadedTrack) {
+                // A loaded signal program is tied to its original junction and lane pairs.
+                const bool controlled = hasSignalControl(tramEdge->getFromNode()) || hasSignalControl(tramEdge->getToNode());
+                const bool unsafeJoin = std::any_of(roads.begin(), roads.end(), [&](const auto& match) {
+                    const NBEdge* road = match.second.first;
+                    const double remaining = trackLength - match.first - road->getGeometry().length();
+                    return hasSignalControl(road->getFromNode()) || hasSignalControl(road->getToNode())
+                           || (match.first < JOIN_TRAM_MIN_LENGTH && wouldCollapseTrack(tramEdge->getFromNode(), road->getFromNode(), true))
+                           || (remaining < JOIN_TRAM_MIN_LENGTH && wouldCollapseTrack(tramEdge->getToNode(), road->getToNode(), false));
+                });
+                if (controlled || unsafeJoin) {
+                    continue;
+                }
+            }
 #ifdef DEBUG_JOIN_TRAM
             std::cout << " tramEdge=" << tramEdge->getID() << " roads=";
             for (auto item : roads) {
@@ -2110,12 +2188,13 @@ NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc
 #endif
             // merge tramEdge into road lanes
             EdgeVector replacement;
+            TramLanePath replacementLanes;
             double pos = 0;
             int tramPart = 0;
             std::string tramEdgeID = tramEdge->getID();
             NBNode* tramFrom = tramEdge->getFromNode();
             PositionVector tramShape = tramEdge->getGeometry();
-            const double tramLength = tramShape.length();
+            const double tramLength = trackLength;
             EdgeVector incoming = tramFrom->getIncomingEdges();
             bool erasedLast = false;
             for (const auto& item : roads) {
@@ -2134,10 +2213,12 @@ NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc
                     incoming.clear();
                     incoming.push_back(firstPart);
                     replacement.push_back(firstPart);
+                    replacementLanes.emplace_back(firstPart, 0);
                 }
                 pos = item.first + road->getGeometry().length();
                 numJoined++;
                 replacement.push_back(road);
+                replacementLanes.emplace_back(road, laneIndex);
                 // merge section of tramEdge into road lane
                 if (road->getToNode() != tramEdge->getToNode() && (tramLength - pos) >= JOIN_TRAM_MIN_LENGTH) {
                     tramEdge->reinitNodes(road->getToNode(), tramEdge->getToNode());
@@ -2152,6 +2233,9 @@ NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc
 #endif
                     extract(dc, tramEdge, true);
                     erasedLast = true;
+                }
+                if (loadedTrack && (road->getPermissions(laneIndex) & SVC_TRAM) == 0) {
+                    preserveRoadConnectionPermissions(road, laneIndex);
                 }
                 road->setPermissions(road->getPermissions(laneIndex) | SVC_TRAM, laneIndex);
                 if (origNames) {
@@ -2190,6 +2274,10 @@ NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc
                 }
             } else {
                 replacement.push_back(tramEdge);
+                replacementLanes.emplace_back(tramEdge, 0);
+            }
+            if (loadedTrack) {
+                loadedTramReplacements.emplace(originalTrack, std::move(replacementLanes));
             }
             // update ptstops and ptlines
             sc.replaceEdge(tramEdgeID, replacement);
@@ -2197,6 +2285,49 @@ NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc
         }
     }
 
+    const auto addTramConnection = [this](const TramLane& from, const TramLane& to,
+                                         const NBEdge::Connection& connection, SVCPermissions permissions) {
+        if (retrieve(from.first->getID()) != from.first || retrieve(to.first->getID()) != to.first
+                || from.first->getToNode() != to.first->getFromNode()
+                || from.first->getStep() == NBEdge::EdgeBuildingStep::INIT_REJECT_CONNECTIONS) {
+            return;
+        }
+        if (from.first->hasConnectionTo(to.first, to.second, from.second)) {
+            auto& current = from.first->getConnectionRef(from.second, to.first, to.second);
+            if (current.permissions != SVC_UNSPECIFIED) {
+                current.permissions |= permissions;
+            }
+        } else if (from.first->addLane2LaneConnection(
+                       from.second, to.first, to.second, NBEdge::Lane2LaneInfoType::USER, true,
+                       connection.mayDefinitelyPass, connection.keepClear, NBEdge::UNSPECIFIED_CONTPOS,
+                       connection.visibility, connection.speed, connection.friction, NBEdge::myDefaultConnectionLength,
+                       PositionVector::EMPTY, connection.uncontrolled, permissions, connection.indirectLeft,
+                       connection.edgeType, connection.changeLeft, connection.changeRight)) {
+            from.first->getConnectionRef(from.second, to.first, to.second).updateParameters(connection.getParametersMap());
+        }
+    };
+    for (const auto& replacement : loadedTramReplacements) {
+        const auto& lanes = replacement.second;
+        for (size_t i = 1; i < lanes.size(); ++i) {
+            addTramConnection(lanes[i - 1], lanes[i], NBEdge::Connection(0, nullptr, 0), SVC_TRAM);
+        }
+    }
+    for (const auto& loaded : loadedTramConnections) {
+        const auto& connection = loaded.connection;
+        const auto from = loadedTramReplacements.find(loaded.from);
+        const auto to = loadedTramReplacements.find(connection.toEdge);
+        if (from != loadedTramReplacements.end() || to != loadedTramReplacements.end()) {
+            const TramLane fromLane = from == loadedTramReplacements.end()
+                                      ? TramLane(loaded.from, connection.fromLane) : from->second.back();
+            const TramLane toLane = to == loadedTramReplacements.end()
+                                    ? TramLane(connection.toEdge, connection.toLane) : to->second.front();
+            if ((loaded.from != fromLane.first || connection.toEdge != toLane.first)
+                    && retrieve(loaded.from->getID()) == loaded.from) {
+                loaded.from->removeFromConnections(connection);
+            }
+            addTramConnection(fromLane, toLane, connection, loaded.permissions);
+        }
+    }
     return numJoined;
 }
 
