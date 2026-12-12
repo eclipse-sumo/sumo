@@ -1,0 +1,40 @@
+<osm version="0.6">
+    <node id="1" lat="52.000000" lon="13.000000"/>
+    <node id="2" lat="52.000000" lon="13.001000">
+        <tag k="highway" v="bus_stop"/>
+        <tag k="name" v="On road"/>
+        <tag k="operator" v="City &amp; County"/>
+        <tag k="wheelchair" v="yes"/>
+    </node>
+    <node id="3" lat="52.000000" lon="13.004000"/>
+    <node id="4" lat="51.999980" lon="13.002000">
+        <tag k="public_transport" v="platform"/>
+        <tag k="bus" v="yes"/>
+        <tag k="name" v="Route platform"/>
+        <tag k="crossing:barrier" v="gate"/>
+        <tag k="operator" v="Regional"/>
+        <tag k="wheelchair" v="no"/>
+    </node>
+    <node id="5" lat="51.999980" lon="13.003000">
+        <tag k="highway" v="bus_stop"/>
+        <tag k="name" v="Off road"/>
+        <tag k="bus" v="yes"/>
+        <tag k="operator" v="City"/>
+        <tag k="wheelchair" v="limited"/>
+    </node>
+    <way id="10">
+        <nd ref="1"/>
+        <nd ref="2"/>
+        <nd ref="3"/>
+        <tag k="highway" v="residential"/>
+    </way>
+    <relation id="20">
+        <member type="node" ref="2" role="stop"/>
+        <member type="node" ref="4" role="platform"/>
+        <member type="way" ref="10" role=""/>
+        <tag k="type" v="route"/>
+        <tag k="route" v="bus"/>
+        <tag k="name" v="Route 1"/>
+        <tag k="ref" v="1"/>
+    </relation>
+</osm>

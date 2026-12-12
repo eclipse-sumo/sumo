@@ -146,6 +146,7 @@ NBPTStopCont::generateBidiStops(NBEdgeCont& ec) {
                                                  stop->getLength(),
                                                  stop->getName(),
                                                  stop->getPermissions());
+            bidiStop->updateParameters(stop->getParametersMap());
             if (bidiStop->findLaneAndComputeBusStopExtent(ec)) {
                 toAdd.push_back(bidiStop);
                 stop->setBidiStop(bidiStop);
@@ -205,6 +206,7 @@ NBPTStopCont::getReverseStop(std::shared_ptr<NBPTStop> pStop, const NBEdgeCont& 
         if (myPTStops.count(reverseID) == 0) {
             std::shared_ptr<NBPTStop> result = std::make_shared<NBPTStop>(pStop->getElement(), reverseID, pStop->getPosition(), reverse->getID(), reverse->getID(),
                                               pStop->getLength(), pStop->getName(), pStop->getPermissions());
+            result->updateParameters(pStop->getParametersMap());
             for (const std::string& line : pStop->getLines()) {
                 result->addLine(line);
             }
