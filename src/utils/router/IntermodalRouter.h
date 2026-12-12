@@ -154,7 +154,7 @@ public:
                             into.back().destStop = iEdge->getID();
                         }
                     } else {
-                        if (iEdge->getLine() != lastLine || loopedLineTransfer(lastLineEdge, iEdge, lastLineTime, time)) {
+                        if (iEdge->getLine() != lastLine || sameLineTransfer(lastLineEdge, iEdge, lastLineTime, time)) {
                             lastLine = iEdge->getLine();
                             lastLineEdge = iEdge;
                             lastLineTime = time;
@@ -342,9 +342,9 @@ private:
     }
 
 
-    bool loopedLineTransfer(const _IntermodalEdge* prev, const _IntermodalEdge* cur, double prevTime, double time) {
+    bool sameLineTransfer(const _IntermodalEdge* prev, const _IntermodalEdge* cur, double prevTime, double time) {
         assert(prev != nullptr);
-        if (myIntermodalNet->isLooped(cur->getLine())) {
+        if (myIntermodalNet->needsVehicleChangeCheck(cur->getLine())) {
             // check if the last two edges are served by different vehicles
             std::string intended1;
             std::string intended2;

@@ -21,6 +21,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <unordered_set>
 #include "MSVehicleControl.h"
 #include "MSVehicle.h"
 #include "MSLane.h"
@@ -122,7 +123,7 @@ MSVehicleControl::initVehicle(MSBaseVehicle* built, const bool ignoreStopErrors,
     try {
         built->initDevices();
         if (source != VehicleDefinitionSource::STATE) {
-            built->addStops(ignoreStopErrors, nullptr, addRouteStops);
+            built->addStops(ignoreStopErrors, nullptr, addRouteStops, source == VehicleDefinitionSource::ROUTEFILE);
         }
     } catch (ProcessError&) {
         delete built;
@@ -261,8 +262,17 @@ MSVehicleControl::saveState(OutputDevice& out) {
         sortedVehs.push_back(item.second);
     }
     std::sort(sortedVehs.begin(), sortedVehs.end(), ComparatorNumericalIdLess());
+    std::unordered_set<std::string> boundedLines;
+    for (const SUMOVehicle* veh : myPTVehicles) {
+        if (static_cast<const MSBaseVehicle*>(veh)->getBoundedSchedule() != nullptr) {
+            boundedLines.insert(veh->getParameter().line);
+        }
+    }
     for (SUMOVehicle* veh : sortedVehs) {
-        veh->saveState(out);
+        const auto& pars = veh->getParameter();
+        const bool saveSchedule = pars.repetitionNumber < 0 && veh->getVClass() != SVC_TAXI
+                                  && boundedLines.count(pars.line) != 0;
+        veh->saveState(out, saveSchedule);
     }
 }
 
@@ -603,7 +613,8 @@ MSVehicleControl::adaptIntermodalRouter(MSTransportableRouter& router) const {
     for (const SUMOVehicle* const veh : myPTVehicles) {
         // add single vehicles with line attribute which are not part of a flow
         ConstMSRoutePtr const route = MSRoute::dictionary(veh->getParameter().routeid);
-        router.getNetwork()->addSchedule(veh->getParameter(), route == nullptr ? nullptr : &route->getStops());
+        const auto* boundedSchedule = static_cast<const MSBaseVehicle*>(veh)->getBoundedSchedule();
+        router.getNetwork()->addSchedule(veh->getParameter(), route == nullptr ? nullptr : &route->getStops(), boundedSchedule);
     }
 }
 

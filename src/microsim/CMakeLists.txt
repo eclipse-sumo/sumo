@@ -66,6 +66,7 @@ set(microsim_STAT_SRCS
    MSStoppingPlace.h
    MSParkingArea.cpp
    MSParkingArea.h
+   MSPublicTransportScheduleState.h
    MSVehicle.cpp
    MSVehicle.h
    MSLeaderInfo.cpp
