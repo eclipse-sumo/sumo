@@ -1963,6 +1963,9 @@ protected:
     /// @brief the speed that is needed for a scheduled stop or waypoint
     double myStopSpeed;
 
+    /// @brief Speed change per simstep when a scheduled approach limits myStopSpeed
+    double myScheduleSpeedDelta;
+
     /// @brief amount of time for which the vehicle is immune from collisions
     SUMOTime myCollisionImmunity;
 
@@ -2056,7 +2059,8 @@ protected:
     DriveItemVector::iterator myNextDriveItem;
 
     /// @todo: documentation
-    void planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVector& lfLinks, double& myStopDist, double& newStopSpeed, std::pair<double, const MSLink*>& myNextTurn) const;
+    void planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVector& lfLinks, double& myStopDist, double& newStopSpeed, double& newScheduleSpeedDelta,
+                          bool resumingFromSchedule, std::pair<double, const MSLink*>& myNextTurn) const;
 
     /// @brief runs heuristic for keeping the intersection clear in case of downstream jamming
     void checkRewindLinkLanes(const double lengthsInFront, DriveItemVector& lfLinks) const;

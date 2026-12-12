@@ -4,6 +4,18 @@ premature
 # vehicle slows down to match scheduled arrival
 premature_slowDown
 
+# blocking delays are counted during a scheduled approach
+premature_slowDown_queue
+
+# the scheduled speed discount carries between driver decisions
+premature_slowDown_actionSteps
+
+# a stop within a ballistic step contributes at most one step
+premature_slowDown_ballisticQueue
+
+# resuming a scheduled approach after its speed reached zero
+premature_slowDown_restart
+
 # vehicle slows down to match scheduled arrival but cannot slow down enough
 premature_slowDown_limit
 

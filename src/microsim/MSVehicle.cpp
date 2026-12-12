@@ -1017,6 +1017,7 @@ MSVehicle::MSVehicle(SUMOVehicleParameter* pars, ConstMSRoutePtr route,
     myLastAngle(INVALID_DOUBLE),
     myStopDist(std::numeric_limits<double>::max()),
     myStopSpeed(std::numeric_limits<double>::max()),
+    myScheduleSpeedDelta(INVALID_DOUBLE),
     myCollisionImmunity(-1),
     myCachedPosition(Position::INVALID),
     myJunctionEntryTime(SUMOTime_MAX),
@@ -2185,8 +2186,16 @@ MSVehicle::planMove(const SUMOTime t, const MSLeaderInfo& ahead, const double le
         setActionStepLength(myDriverState->getDriverState()->getActionStepLength(), false);
     }
 
+    const double previousStopSpeed = myStopSpeed;
     myStopSpeed = getCarFollowModel().maxNextSpeed(myStopSpeed, this);
     if (!checkActionStep(t)) {
+        if (myScheduleSpeedDelta != INVALID_DOUBLE) {
+            myStopSpeed = MAX2(0., previousStopSpeed + myScheduleSpeedDelta);
+            if (myStopSpeed == 0. && getSpeed() + NUMERICAL_EPS < previousStopSpeed) {
+                // The last decision was already constrained below the scheduled speed.
+                myStopSpeed = previousStopSpeed;
+            }
+        }
 #ifdef DEBUG_ACTIONSTEPS
         if (DEBUG_COND) {
             std::cout << STEPS2TIME(t) << " vehicle '" << getID() << "' skips action." << std::endl;
@@ -2206,7 +2215,9 @@ MSVehicle::planMove(const SUMOTime t, const MSLeaderInfo& ahead, const double le
         if (myInfluencer != nullptr) {
             myInfluencer->updateRemoteControlRoute(this);
         }
-        planMoveInternal(t, ahead, myLFLinkLanes, myStopDist, myStopSpeed, myNextTurn);
+        const bool resumingFromSchedule = myScheduleSpeedDelta != INVALID_DOUBLE && previousStopSpeed < SUMO_const_haltingSpeed;
+        myScheduleSpeedDelta = INVALID_DOUBLE;
+        planMoveInternal(t, ahead, myLFLinkLanes, myStopDist, myStopSpeed, myScheduleSpeedDelta, resumingFromSchedule, myNextTurn);
 #ifdef DEBUG_PLAN_MOVE
         if (DEBUG_COND) {
             DriveItemVector::iterator i;
@@ -2278,7 +2289,8 @@ MSVehicle::brakeForOverlap(const MSLink* link, const MSLane* lane) const {
 
 
 void
-MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVector& lfLinks, double& newStopDist, double& newStopSpeed, std::pair<double, const MSLink*>& nextTurn) const {
+MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVector& lfLinks, double& newStopDist, double& newStopSpeed,
+                            double& newScheduleSpeedDelta, bool resumingFromSchedule, std::pair<double, const MSLink*>& nextTurn) const {
     lfLinks.clear();
     newStopDist = std::numeric_limits<double>::max();
     //
@@ -2375,7 +2387,13 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
             && v > myLane->getSpeedLimit() * sfp
             && !myStops.front().reached) {
         const double vSlowDown = slowDownForSchedule(vMinComfortable);
-        v = MIN2(v, vSlowDown);
+        if (vSlowDown < v) {
+            if (vSlowDown <= newStopSpeed) {
+                newStopSpeed = vSlowDown;
+                newScheduleSpeedDelta = vSlowDown - getSpeed();
+            }
+            v = vSlowDown;
+        }
     }
     auto stopIt = myStops.begin();
     while (true) {
@@ -2665,10 +2683,14 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
                 }
                 if (stopSpeed < getSpeed() && getSpeed() > SUMO_const_haltingSpeed) {
                     // only discount braking-for-stop timeLoss if we are actually braking
-                    newStopSpeed = MIN2(newStopSpeed, stopSpeed);
-                } else if (getSpeed() < SUMO_const_haltingSpeed) {
+                    if (stopSpeed < newStopSpeed) {
+                        newStopSpeed = stopSpeed;
+                        newScheduleSpeedDelta = INVALID_DOUBLE;
+                    }
+                } else if (getSpeed() < SUMO_const_haltingSpeed && !resumingFromSchedule && newScheduleSpeedDelta == INVALID_DOUBLE) {
                     // blocked from entering a stop
                     newStopSpeed = std::numeric_limits<double>::max();
+                    newScheduleSpeedDelta = INVALID_DOUBLE;
                 }
                 v = MIN2(v, stopSpeed);
                 if (lane->isInternal()) {
@@ -4315,6 +4337,10 @@ void
 MSVehicle::updateTimeLoss(double vNext) {
     // update time loss (depends on the updated edge)
     if (!isStopped()) {
+        // Ballistic uses a negative speed to signal a stop within the step.
+        if (vNext < 0. && myScheduleSpeedDelta != INVALID_DOUBLE) {
+            vNext = 0.;
+        }
         // some cfModels (i.e. EIDM may drive faster than predicted by maxNextSpeed)
         const double vmax = MIN2(myLane->getVehicleMaxSpeed(this), MAX2(myStopSpeed, vNext));
         if (vmax > 0) {
@@ -5866,6 +5892,7 @@ MSVehicle::enterLaneAtInsertion(MSLane* enteredLane, double pos, double speed, d
         // avoid startup-effects after teleport
         myTimeSinceStartup = getCarFollowModel().getStartupDelay() + DELTA_T;
         myStopSpeed = std::numeric_limits<double>::max();
+        myScheduleSpeedDelta = INVALID_DOUBLE;
     }
     computeFurtherLanes(enteredLane, pos);
     if (MSGlobals::gLateralResolution > 0) {
@@ -7548,6 +7575,7 @@ MSVehicle::resumeFromStopping() {
         // Other outputs use an independent counter and are not affected.
         myWaitingTime = 0;
         myStopSpeed = getCarFollowModel().maxNextSpeed(getSpeed(), this);
+        myScheduleSpeedDelta = INVALID_DOUBLE;
         // maybe the next stop is on the same edge; let's rebuild best lanes
         updateBestLanes(true);
         // continue as wished...
@@ -7875,6 +7903,10 @@ MSVehicle::saveState(OutputDevice& out) {
     internals.push_back(toString(myJunctionEntryTime));
     internals.push_back(toString(myJunctionConflictEntryTime));
     internals.push_back(toString(myJunctionEntryTimeNeverYield));
+    if (myScheduleSpeedDelta != INVALID_DOUBLE) {
+        internals.push_back(toString(myStopSpeed, std::numeric_limits<double>::max_digits10));
+        internals.push_back(toString(myScheduleSpeedDelta, std::numeric_limits<double>::max_digits10));
+    }
     out.writeAttr(SUMO_ATTR_STATE, internals);
     out.writeAttr(SUMO_ATTR_POSITION, std::vector<double> { myState.myPos, myState.myBackPos, myState.myLastCoveredDist });
     out.writeAttr(SUMO_ATTR_SPEED, std::vector<double> { myState.mySpeed, myState.myPreviousSpeed });
@@ -7938,6 +7970,12 @@ MSVehicle::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
     bis >> myJunctionEntryTime;
     bis >> myJunctionConflictEntryTime;
     bis >> myJunctionEntryTimeNeverYield;
+    double savedStopSpeed;
+    double savedScheduleSpeedDelta;
+    if (bis >> savedStopSpeed >> savedScheduleSpeedDelta) {
+        myStopSpeed = savedStopSpeed;
+        myScheduleSpeedDelta = savedScheduleSpeedDelta;
+    }
 
     if (attrs.hasAttribute(SUMO_ATTR_ARRIVALPOS_RANDOMIZED)) {
         myArrivalPos = attrs.get<double>(SUMO_ATTR_ARRIVALPOS_RANDOMIZED, getID().c_str(), ok);
