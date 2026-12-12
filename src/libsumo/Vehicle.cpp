@@ -1910,10 +1910,8 @@ Vehicle::slowDown(const std::string& vehID, double speed, double duration) {
         return;
     }
 
-    std::vector<std::pair<SUMOTime, double> > speedTimeLine;
-    speedTimeLine.push_back(std::make_pair(MSNet::getInstance()->getCurrentTimeStep(), veh->getSpeed()));
-    speedTimeLine.push_back(std::make_pair(MSNet::getInstance()->getCurrentTimeStep() + TIME2STEPS(duration), speed));
-    veh->getInfluencer().setSpeedTimeLine(speedTimeLine);
+    const SUMOTime now = MSNet::getInstance()->getCurrentTimeStep();
+    veh->getInfluencer().setSpeedTimeLine(now, veh->getSpeed(), now + TIME2STEPS(duration), speed);
 }
 
 void
@@ -1973,12 +1971,12 @@ Vehicle::setSpeed(const std::string& vehID, double speed) {
         return;
     }
 
-    std::vector<std::pair<SUMOTime, double> > speedTimeLine;
     if (speed >= 0) {
-        speedTimeLine.push_back(std::make_pair(MSNet::getInstance()->getCurrentTimeStep(), speed));
-        speedTimeLine.push_back(std::make_pair(SUMOTime_MAX - DELTA_T, speed));
+        veh->getInfluencer().setSpeedTimeLine(MSNet::getInstance()->getCurrentTimeStep(), speed,
+                                            SUMOTime_MAX - DELTA_T, speed);
+    } else {
+        veh->getInfluencer().clearSpeedTimeLine();
     }
-    veh->getInfluencer().setSpeedTimeLine(speedTimeLine);
 }
 
 void
@@ -1995,11 +1993,10 @@ Vehicle::setAcceleration(const std::string& vehID, double acceleration, double d
         return;
     }
 
-    double targetSpeed = std::max(veh->getSpeed() + acceleration * duration, 0.0);
-    std::vector<std::pair<SUMOTime, double>> speedTimeLine;
-    speedTimeLine.push_back(std::make_pair(MSNet::getInstance()->getCurrentTimeStep(), veh->getSpeed()));
-    speedTimeLine.push_back(std::make_pair(MSNet::getInstance()->getCurrentTimeStep() + TIME2STEPS(duration), targetSpeed));
-    veh->getInfluencer().setSpeedTimeLine(speedTimeLine);
+    const double startSpeed = veh->getSpeed();
+    const double targetSpeed = std::max(startSpeed + acceleration * duration, 0.0);
+    const SUMOTime now = MSNet::getInstance()->getCurrentTimeStep();
+    veh->getInfluencer().setSpeedTimeLine(now, startSpeed, now + TIME2STEPS(duration), targetSpeed);
 }
 
 void

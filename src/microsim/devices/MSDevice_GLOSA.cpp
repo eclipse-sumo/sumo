@@ -555,10 +555,8 @@ MSDevice_GLOSA::adaptSpeed(double distance, double /*timeToJunction*/, double ti
     if (s < (w * w - x * x) / 2.0 / a) {
         // end maneuver
         if (myIgnoreCFModel) {
-            std::vector<std::pair<SUMOTime, double> > speedTimeLine;
-            speedTimeLine.push_back(std::make_pair(MSNet::getInstance()->getCurrentTimeStep(), myVeh.getSpeed()));
-            speedTimeLine.push_back(std::make_pair(MSNet::getInstance()->getCurrentTimeStep() + TIME2STEPS(w - x / a), vMax));
-            myVeh.getInfluencer().setSpeedTimeLine(speedTimeLine);
+            const SUMOTime now = MSNet::getInstance()->getCurrentTimeStep();
+            myVeh.getInfluencer().setSpeedTimeLine(now, myVeh.getSpeed(), now + TIME2STEPS(w - x / a), vMax);
         } else {
             myVeh.setChosenSpeedFactor(myOriginalSpeedFactor);
         }
@@ -598,10 +596,8 @@ MSDevice_GLOSA::adaptSpeed(double distance, double /*timeToJunction*/, double ti
     }
 #endif
     if (myIgnoreCFModel) {
-        std::vector<std::pair<SUMOTime, double> > speedTimeLine;
-        speedTimeLine.push_back(std::make_pair(MSNet::getInstance()->getCurrentTimeStep(), myVeh.getSpeed()));
-        speedTimeLine.push_back(std::make_pair(MSNet::getInstance()->getCurrentTimeStep() + TIME2STEPS(duration), targetSpeed));
-        myVeh.getInfluencer().setSpeedTimeLine(speedTimeLine);
+        const SUMOTime now = MSNet::getInstance()->getCurrentTimeStep();
+        myVeh.getInfluencer().setSpeedTimeLine(now, myVeh.getSpeed(), now + TIME2STEPS(duration), targetSpeed);
     } else {
         myVeh.setChosenSpeedFactor(targetSpeed / myVeh.getLane()->getSpeedLimit());
     }
