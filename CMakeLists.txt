@@ -1071,25 +1071,34 @@ add_test(exampletest ${Python_EXECUTABLE} ${CMAKE_SOURCE_DIR}/docs/examples/runA
 set_tests_properties(exampletest PROPERTIES TIMEOUT 300)
 find_package(Git)
 if (GIT_FOUND)
+    set(SUMO_DIST_DIR "${CMAKE_SOURCE_DIR}")
+    if (ISOLATED_BUILD)
+        set(SUMO_DIST_DIR "${CMAKE_CURRENT_BINARY_DIR}")
+    endif ()
+    set(SUMO_DIST_PACKAGE "sumo-${PACKAGE_VERSION}")
+    set(SUMO_DIST_STAGE "${SUMO_DIST_DIR}/${SUMO_DIST_PACKAGE}")
     add_custom_target(dist
-        COMMAND rm -rf sumo-${PACKAGE_VERSION} sumo-${PACKAGE_VERSION}.zip sumo-src-${PACKAGE_VERSION}.tar.gz sumo-src-${PACKAGE_VERSION}.zip sumo-gui-macos-${PACKAGE_VERSION}.zip
-        COMMAND ${GIT_EXECUTABLE} archive --prefix sumo-${PACKAGE_VERSION}/ -o sumo-${PACKAGE_VERSION}.zip HEAD
-        COMMAND unzip -q sumo-${PACKAGE_VERSION}.zip
-        COMMAND rm -r sumo-${PACKAGE_VERSION}/tests
-        COMMAND cp -a docs/tutorial docs/examples sumo-${PACKAGE_VERSION}/docs
-        COMMAND find tools/contributed/saga/ tools/contributed/traci4matlab -type f | grep -v .git | xargs cp --parents --target-dir sumo-${PACKAGE_VERSION}
-        COMMAND ${Python_EXECUTABLE} tools/build_config/version.py --pep440 sumo-${PACKAGE_VERSION}/tools/sumolib/version.py
-        COMMAND ${Python_EXECUTABLE} tools/build_config/version.py --pep440 sumo-${PACKAGE_VERSION}/tools/traci/__init__.py
-        COMMAND ${Python_EXECUTABLE} tools/build_config/version.py --pep440 sumo-${PACKAGE_VERSION}/pysrc/libsumo/__init__.py
-        COMMAND mkdir sumo-${PACKAGE_VERSION}/include
-        COMMAND cp ${CMAKE_BINARY_DIR}/src/version.h sumo-${PACKAGE_VERSION}/include
-        COMMAND zip -rq sumo-src-${PACKAGE_VERSION}.zip sumo-${PACKAGE_VERSION}
-        COMMAND tar -czf sumo-src-${PACKAGE_VERSION}.tar.gz sumo-${PACKAGE_VERSION}
-        COMMAND cp -a docs/userdoc docs/pydoc docs/javadoc docs/man sumo-${PACKAGE_VERSION}/docs
-        COMMAND rm -r sumo-${PACKAGE_VERSION}/docs/web/docs/images
-        COMMAND ln -s ../../userdoc/images sumo-${PACKAGE_VERSION}/docs/web/docs/images
-        COMMAND tar -czf sumo_${PACKAGE_VERSION}.orig.tar.gz --exclude "*.jar" sumo-${PACKAGE_VERSION}
-        COMMAND rm -rf sumo-${PACKAGE_VERSION} sumo-${PACKAGE_VERSION}.zip
+        COMMAND rm -rf "${SUMO_DIST_STAGE}" "${SUMO_DIST_STAGE}.zip"
+                       "${SUMO_DIST_DIR}/sumo-src-${PACKAGE_VERSION}.tar.gz"
+                       "${SUMO_DIST_DIR}/sumo-src-${PACKAGE_VERSION}.zip"
+                       "${SUMO_DIST_DIR}/sumo-gui-macos-${PACKAGE_VERSION}.zip"
+        COMMAND ${GIT_EXECUTABLE} archive --prefix "${SUMO_DIST_PACKAGE}/" -o "${SUMO_DIST_STAGE}.zip" HEAD
+        COMMAND unzip -q "${SUMO_DIST_STAGE}.zip" -d "${SUMO_DIST_DIR}"
+        COMMAND rm -r "${SUMO_DIST_STAGE}/tests"
+        COMMAND cp -a docs/tutorial docs/examples "${SUMO_DIST_STAGE}/docs"
+        COMMAND find tools/contributed/saga/ tools/contributed/traci4matlab -type f | grep -v .git | xargs cp --parents --target-dir "${SUMO_DIST_STAGE}"
+        COMMAND ${Python_EXECUTABLE} tools/build_config/version.py --pep440 "${SUMO_DIST_STAGE}/tools/sumolib/version.py"
+        COMMAND ${Python_EXECUTABLE} tools/build_config/version.py --pep440 "${SUMO_DIST_STAGE}/tools/traci/__init__.py"
+        COMMAND ${Python_EXECUTABLE} tools/build_config/version.py --pep440 "${SUMO_DIST_STAGE}/pysrc/libsumo/__init__.py"
+        COMMAND mkdir "${SUMO_DIST_STAGE}/include"
+        COMMAND cp "${CMAKE_BINARY_DIR}/src/version.h" "${SUMO_DIST_STAGE}/include"
+        COMMAND ${CMAKE_COMMAND} -E chdir "${SUMO_DIST_DIR}" zip -rq sumo-src-${PACKAGE_VERSION}.zip "${SUMO_DIST_PACKAGE}"
+        COMMAND ${CMAKE_COMMAND} -E chdir "${SUMO_DIST_DIR}" tar -czf sumo-src-${PACKAGE_VERSION}.tar.gz "${SUMO_DIST_PACKAGE}"
+        COMMAND cp -a docs/userdoc docs/pydoc docs/javadoc docs/man "${SUMO_DIST_STAGE}/docs"
+        COMMAND rm -r "${SUMO_DIST_STAGE}/docs/web/docs/images"
+        COMMAND ln -s ../../userdoc/images "${SUMO_DIST_STAGE}/docs/web/docs/images"
+        COMMAND ${CMAKE_COMMAND} -E chdir "${SUMO_DIST_DIR}" tar -czf sumo_${PACKAGE_VERSION}.orig.tar.gz --exclude "*.jar" "${SUMO_DIST_PACKAGE}"
+        COMMAND rm -rf "${SUMO_DIST_STAGE}" "${SUMO_DIST_STAGE}.zip"
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
     add_dependencies(dist examples doc ${JAVA_TARGETS})
     set_property(TARGET dist PROPERTY FOLDER "CMake")
@@ -1104,7 +1113,7 @@ if (GIT_FOUND)
                 && make test || (echo "ERROR: the test suite failed." && false)
                 && make install || (echo "ERROR: the install target failed." && false)
         COMMAND rm -rf sumo-${PACKAGE_VERSION}
-        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+        WORKING_DIRECTORY "${SUMO_DIST_DIR}")
     add_dependencies(distcheck dist)
     set_property(TARGET distcheck PROPERTY FOLDER "CMake")
     set_property(TARGET distcheck PROPERTY EXCLUDE_FROM_DEFAULT_BUILD TRUE)
