@@ -21,8 +21,6 @@ Warning: Removing pt stop '1257007152' on non existing edge '71326270'.
 Warning: Removing pt stop '587624704' on non existing edge '71326270'.
 Warning: PT line in relation 114255 with no stops ignored. Probably OSM file is incomplete.
 Warning: PT line in relation 374676 with no stops ignored. Probably OSM file is incomplete.
-Warning: direction of restriction relation could not be determined
-Warning: Ignoring restriction relation '1028113'.
 Warning: PT line in relation 1085700 with no stops ignored. Probably OSM file is incomplete.
 Warning: No way found for reference '3250129634' in relation '1123588'
 Warning: Platform '383505803' in relation: '1650240' is given as polygon, which currently is not supported.
@@ -69,6 +67,7 @@ Warning: Found sharp turn with radius 6.02 at the start of edge '122820534#0'.
 Warning: Found sharp turn with radius 8.48 at the start of edge '23852053#1'.
 Warning: Found angle of 179.67 degrees at edge '32590429', segment 0.
 Warning: Found angle of 179.75 degrees at edge '32590435#1', segment 11.
+Warning: Ignoring restriction relation '1028113' because its path cannot be represented by a single junction connection.
 Warning: The rail crossing '4402536776' does not have any roads.
 Warning: The rail crossing '506357654' does not have any roads.
 Warning: The rail crossing '506357655' does not have any roads.
