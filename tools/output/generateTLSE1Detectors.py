@@ -21,10 +21,8 @@ from __future__ import absolute_import
 from __future__ import print_function
 
 import logging
-import optparse
 import os
 import sys
-from generateTLSE2Detectors import adjust_detector_position
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import sumolib  # noqa
@@ -35,41 +33,20 @@ if __name__ == "__main__":
 
     logging.basicConfig(level="INFO")
 
-    option_parser = optparse.OptionParser()
-    option_parser.add_option("-n", "--net-file",
-                             dest="net_file",
-                             help="Network file to work with. Mandatory.",
-                             type="string")
-    option_parser.add_option("-d", "--distance-to-TLS",
-                             dest="requested_distance_to_tls",
-                             help="Distance of the detector to the traffic "
-                             "light in meters. Defaults to 0.1m.",
-                             type="float",
-                             default=.1)
-    option_parser.add_option("-f", "--frequency",
-                             dest="frequency",
-                             help="Detector's frequency. Defaults to 60.",
-                             type="int",
-                             default=60)
-    option_parser.add_option("-o", "--output",
-                             dest="output",
-                             help="The name of the file to write the detector "
-                             "definitions into. Defaults to e1.add.xml.",
-                             type="string",
-                             default="e1.add.xml")
-    option_parser.add_option("-r", "--results-file",
-                             dest="results",
-                             help="The name of the file the detectors write "
-                             "their output into. Defaults to e1output.xml.",
-                             type="string",
-                             default="e1output.xml")
-    option_parser.set_usage("generateTLSE1Detectors.py -n example.net.xml -d .1 -f 60")
+    option_parser = sumolib.options.ArgumentParser(description="Generate E1 detectors at traffic lights")
+    option_parser.add_argument("-n", "--net-file", category="input", type=option_parser.net_file,
+                               required=True, fix_path=True, help="Network file to work with")
+    option_parser.add_argument("-d", "--distance-to-TLS", dest="requested_distance_to_tls",
+                               type=float, default=.1, help="Distance of the detector to the traffic light in meters")
+    option_parser.add_argument("-f", "--frequency", type=int, default=60,
+                               help="Detector reporting interval in seconds")
+    option_parser.add_argument("-o", "--output", category="output", type=option_parser.additional_file,
+                               default="e1.add.xml", fix_path=True, help="File to write the detector definitions")
+    option_parser.add_argument("-r", "--results-file", dest="results", type=option_parser.file,
+                               default="e1output.xml", help="Simulation output filename to put in the detector definitions")
+    options = option_parser.parse_args()
 
-    (options, args) = option_parser.parse_args()
-    if not options.net_file:
-        print("Missing arguments")
-        option_parser.print_help()
-        exit()
+    from generateTLSE2Detectors import adjust_detector_position
 
     logging.info("Reading net...")
     net = sumolib.net.readNet(options.net_file)
