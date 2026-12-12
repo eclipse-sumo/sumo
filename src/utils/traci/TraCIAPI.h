@@ -235,6 +235,7 @@ public:
          */
         int getIntervalVehicleNumber(const std::string& loopID) const;
         double  getPosition(const std::string& loopID) const;
+        double getLength(const std::string& loopID) const;
         std::string getLaneID(const std::string& loopID) const;
         int getLastStepVehicleNumber(const std::string& loopID) const;
         double getLastStepMeanSpeed(const std::string& loopID) const;
