@@ -117,7 +117,7 @@ MSLink::ConflictInfo::getLengthBehindCrossing(const MSLink* exitLink) const {
 MSLink::MSLink(MSLane* predLane, MSLane* succLane, MSLane* via, LinkDirection dir, LinkState state,
                double length, double foeVisibilityDistance, bool keepClear,
                MSTrafficLightLogic* logic, int tlIndex,
-               bool indirect) :
+               bool indirect, unsigned int registrationIndex) :
     myLane(succLane),
     myLaneBefore(predLane),
     myApproachingPersons(nullptr),
@@ -136,6 +136,7 @@ MSLink::MSLink(MSLane* predLane, MSLane* succLane, MSLane* via, LinkDirection di
     myAmCont(false),
     myAmContOff(false),
     myKeepClear(keepClear),
+    myRegistrationIndex(registrationIndex),
     myInternalLane(via),
     myInternalLaneBefore(nullptr),
     myMesoTLSPenalty(0),
