@@ -155,7 +155,7 @@ def getClosest(posCoords, coord, pos2):
             best = coordCand
     return best
 
-def rotLonLat(useGeo, center, coord2, length, rotSign):
+def rotLonLat(useGeo, center, coord2, length, rotSign, angle=90):
     proj = pyproj.Proj(projparams="+proj=merc") if useGeo else lambda *args, **kwargs: args
     xc, yc = proj(*center)
     x2, y2 = proj(*coord2)
@@ -163,7 +163,13 @@ def rotLonLat(useGeo, center, coord2, length, rotSign):
     y = y2 - yc
     oldLength = math.sqrt(x*x + y * y)
     factor = length / oldLength
-    rot = [y * rotSign * factor, -x * rotSign * factor]
+    if angle == 90:
+        rot = [y * rotSign * factor, -x * rotSign * factor]
+    else:
+        sinAngle = math.sin(math.radians(angle))
+        cosAngle = math.cos(math.radians(angle))
+        rot = [(x * cosAngle + y * sinAngle) * rotSign * factor,
+               (y * cosAngle - x * sinAngle) * rotSign * factor]
     return proj(rot[0] + xc, rot[1] + yc, inverse=True)
 
 
@@ -846,8 +852,15 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
                 # add roads or the rail_crossing will be removed as "invalid"
                 coord = getCoordinate(levelCrossing, options.scale, useGeo, trackOffset, vis, posCoords)
                 coord2 = getClosest(posCoords, coord, float(levelCrossing.pos) * options.scale)
-                rotVec1 = rotLonLat(useGeo, coord, coord2, 100, 1)
-                rotVec2 = rotLonLat(useGeo, coord, coord2, 100, -1)
+                # railML gives the acute angle between the road and rail in degrees.
+                try:
+                    angle = float(levelCrossing.getAttributeSecure("angle", 90))
+                except ValueError:
+                    angle = 90
+                if not 0 < angle <= 90:
+                    angle = 90
+                rotVec1 = rotLonLat(useGeo, coord, coord2, 100, 1, angle)
+                rotVec2 = rotLonLat(useGeo, coord, coord2, 100, -1, angle)
 
                 nodeA = "%s_sideA" % levelCrossing.id
                 nodeB = "%s_sideB" % levelCrossing.id
