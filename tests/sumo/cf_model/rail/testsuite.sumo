@@ -6,3 +6,6 @@ accel_level
 
 # test curve resistance
 curves
+
+# test Rail acceleration with explicit grades on level geometry
+grade
