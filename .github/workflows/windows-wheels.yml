@@ -59,6 +59,20 @@ jobs:
       with:
         python-version: ${{ matrix.python_version }}
 
+    - name: Unpacking wheels for signing
+      if: matrix.python_version == '3.12'
+      shell: bash
+      run: |
+        python -m pip install wheel
+        for f in python-wheels/*.whl; do wheel unpack -d unpacked/${f::-4} $f; done
+
+    - name: Uploading unpacked
+      if: matrix.python_version == '3.12'
+      uses: actions/upload-artifact@v7
+      with:
+        name: unpacked-windows-wheels
+        path: unpacked
+
     - name: Installing libsumo
       run: |
         python -m pip install --no-index -f python-wheels libsumo

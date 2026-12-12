@@ -338,6 +338,9 @@ public:
     /// @brief grant exclusive access to the simulation state
     void lock();
 
+    /// @brief Try to lock the simulation state without waiting for a simulation step
+    bool try_lock();
+
     /// @brief release exclusive access to the simulation state
     void unlock();
 

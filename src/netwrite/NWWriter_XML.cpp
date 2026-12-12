@@ -213,6 +213,10 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
     cdevice.writeXMLHeader("connections", "connections_file.xsd", attrs);
     const bool writeNames = oc.getBool("output.street-names");
     const bool writeLanes = oc.getBool("plain-output.lanes");
+    // Tabular output derives columns from the first edge.
+    const bool gradeColumn = !edevice.isXML() && std::any_of(ec.begin(), ec.end(), [](const auto& item) {
+        return item.second->getGrade().has_value();
+    });
 
     // write network offsets and projection to allow reconstruction of original coordinates at least for geo-referenced networks
     if (!useGeo && gch.usingGeoProjection()) {
@@ -231,11 +235,15 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
         // write the type if given
         edevice.writeOptionalAttr(SUMO_ATTR_TYPE, e->getTypeID(), e->getTypeID() == "");
         edevice.writeOptionalAttr(SUMO_ATTR_ROUTINGTYPE, e->getRoutingType(), e->getRoutingType() == "");
+        NWWriter_SUMO::writeCurvature(edevice, *e);
         edevice.writeAttr(SUMO_ATTR_NUMLANES, e->getNumLanes());
         edevice.writeOptionalAttr(SUMO_ATTR_SPEED, e->getSpeed(), e->hasLaneSpecificSpeed());
         edevice.writeOptionalAttr(SUMO_ATTR_FRICTION, e->getFriction(), e->getFriction() == NBEdge::UNSPECIFIED_FRICTION || e->hasLaneSpecificFriction());
         // write non-default geometry
         NWWriter_SUMO::writeShape(edevice, gch, e->getGeometry(), SUMO_ATTR_SHAPE, useGeo, geoAccuracy, !e->hasDefaultGeometry());
+        if (const auto grade = e->getGrade(); grade || gradeColumn) {
+            edevice.writeOptionalAttr(SUMO_ATTR_GRADE, grade.value_or(0.), !grade);
+        }
         // write the spread type if not default ("right")
         edevice.writeOptionalAttr(SUMO_ATTR_SPREADTYPE, toString(e->getLaneSpreadFunction()), e->getLaneSpreadFunction() == defaultSpread);
         // write the length if it was specified

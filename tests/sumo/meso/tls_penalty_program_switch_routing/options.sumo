@@ -1,0 +1,3 @@
+--meso-tls-penalty 1 --no-step-log --no-duration-log --net-file=tls_penalty_routing/net.net.xml
+--route-files=input_routes.rou.xml --additional-files=input_additional.add.xml
+--device.rerouting.probability 1 --vehroute-output vehroutes.xml --vehroute-output.cost
