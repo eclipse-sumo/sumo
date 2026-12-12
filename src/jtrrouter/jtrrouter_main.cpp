@@ -160,6 +160,7 @@ computeRoutes(RONet& net, ROLoader& loader, OptionsCont& oc) {
     // build the router
     ROJTRRouter* router = new ROJTRRouter(oc.getBool("ignore-errors"), oc.getBool("accept-all-destinations"),
                                           (int)(((double) net.getEdgeNumber()) * OptionsCont::getOptions().getFloat("max-edges-factor")),
+                                          oc.getFloat("max-route-length"),
                                           oc.getBool("ignore-vclasses"),
                                           oc.getBool("allow-loops"),
                                           oc.getBool("discount-sources"));
