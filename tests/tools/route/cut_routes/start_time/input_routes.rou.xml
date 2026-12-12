@@ -1,0 +1,23 @@
+<routes>
+    <vType id="slow" maxSpeed="15"/>
+    <vehicle id="finished" type="slow" depart="10">
+        <route edges="beg middle end rend" exitTimes="40 100 120 150"/>
+    </vehicle>
+    <vehicle id="exact" type="slow" depart="3" departPos="15">
+        <route edges="beg middle end rend" exitTimes="80 200 240 280"/>
+        <stop lane="middle_0" endPos="30" duration="5" ended="199"/>
+        <stop lane="end_0" endPos="100" duration="5"/>
+    </vehicle>
+    <vehicle id="offset" type="slow" depart="25" departEdge="1" arrivalEdge="2">
+        <route edges="beg middle end rend" exitTimes="205 260 -1 -1"/>
+    </vehicle>
+    <vehicle id="rerouted" type="slow" depart="30">
+        <routeDistribution>
+            <route edges="beg middle end rend" probability="0"/>
+            <route edges="beg middle end rend" exitTimes="50 220 250 300"/>
+        </routeDistribution>
+    </vehicle>
+    <vehicle id="future" type="slow" depart="400">
+        <route edges="middle end"/>
+    </vehicle>
+</routes>
