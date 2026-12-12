@@ -1681,7 +1681,9 @@ MSVehicle::processNextStop(double currentVelocity) {
     MSStop& stop = myStops.front();
     const SUMOTime time = MSNet::getInstance()->getCurrentTimeStep();
     if (stop.reached) {
-        stop.duration -= getActionStepLength();
+        if (stop.duration != SUMOTime_MAX) {
+            stop.duration -= getActionStepLength();
+        }
         if (getSpeed() > 0) {
             // re-enter stopping places to correct waiting position (except for parkingArea since it's place-based)
             if (stop.busstop != nullptr) {
@@ -1916,11 +1918,11 @@ MSVehicle::processNextStop(double currentVelocity) {
                 MSNet::getInstance()->getVehicleControl().registerStopStarted();
                 // compute stopping time
                 stop.duration = stop.getMinDuration(time);
-                stop.endBoarding = stop.pars.extension >= 0 ? time + stop.duration + stop.pars.extension : SUMOTime_MAX;
+                stop.endBoarding = stop.pars.extension >= 0 ? addDuration(addDuration(time, stop.duration), stop.pars.extension) : SUMOTime_MAX;
                 MSDevice_Taxi* taxiDevice = static_cast<MSDevice_Taxi*>(getDevice(typeid(MSDevice_Taxi)));
                 if (taxiDevice != nullptr && stop.pars.extension >= 0) {
                     // earliestPickupTime is set with waitUntil
-                    stop.endBoarding = MAX2(time, stop.pars.waitUntil) + stop.pars.extension;
+                    stop.endBoarding = addDuration(MAX2(time, stop.pars.waitUntil), stop.pars.extension);
                 }
                 if (stop.getSpeed() > 0) {
                     // ignore duration parameter in waypoint mode unless 'until' or 'ended' are set
@@ -3185,7 +3187,7 @@ MSVehicle::getArrivalTime(SUMOTime t, double seen, double v, double arrivalSpeed
         arrivalTime = t - DELTA_T + cfModel.getMinimalArrivalTime(seen, myState.mySpeed, arrivalSpeed);
     }
     if (isStopped()) {
-        arrivalTime += MAX2((SUMOTime)0, myStops.front().duration);
+        arrivalTime = addDuration(arrivalTime, MAX2((SUMOTime)0, myStops.front().duration));
     }
     return arrivalTime;
 }
@@ -8003,7 +8005,7 @@ MSVehicle::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
         myState.myPos = realPos; // reset fake position
         if (myStops.front().pars.parking != ParkingType::ONROAD) {
             // processNextStop is called again during MSVehicleTransfer::loadState
-            stopDuration += getActionStepLength();
+            stopDuration = addDuration(stopDuration, getActionStepLength());
         }
         myStops.front().duration = stopDuration;
         if (!MSGlobals::gUseStopStarted) {
@@ -8358,12 +8360,12 @@ MSVehicle::getStopDelay() const {
         const MSStop& stop = myStops.front();
         SUMOTime estimatedDepart = MSNet::getInstance()->getCurrentTimeStep() - DELTA_T;
         if (stop.reached) {
-            return STEPS2TIME(estimatedDepart + stop.duration - stop.pars.until);
+            return STEPS2TIME(addDuration(estimatedDepart, stop.duration) - stop.pars.until);
         }
         if (stop.pars.duration > 0) {
-            estimatedDepart += stop.pars.duration;
+            estimatedDepart = addDuration(estimatedDepart, stop.pars.duration);
         }
-        estimatedDepart += TIME2STEPS(estimateTimeToNextStop().first);
+        estimatedDepart = addDuration(estimatedDepart, TIME2STEPS(estimateTimeToNextStop().first));
         const double result = MAX2(0.0, STEPS2TIME(estimatedDepart - stop.pars.until));
         return result;
     } else {

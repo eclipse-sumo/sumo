@@ -1362,7 +1362,7 @@ MSBaseVehicle::replaceParkingArea(MSParkingArea* parkingArea, std::string& error
     // merge subsequent duplicate stops equals to parking area
     for (std::list<MSStop>::iterator iter = ++myStops.begin(); iter != myStops.end();) {
         if (iter->parkingarea == parkingArea) {
-            stopPar.duration += iter->duration;
+            stopPar.duration = addDuration(stopPar.duration, iter->duration);
             myStops.erase(iter++);
         } else {
             break;

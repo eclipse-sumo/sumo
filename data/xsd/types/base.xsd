@@ -364,8 +364,14 @@
         <xsd:attribute name="offset" type="floatType" use="optional"/>
     </xsd:complexType>
 
+    <xsd:simpleType name="maxTimeType">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="max"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
     <xsd:simpleType name="signedTimeType">
-        <xsd:union memberTypes="floatType">
+        <xsd:union memberTypes="floatType maxTimeType">
             <xsd:simpleType>
                 <xsd:restriction base="xsd:string">
                     <xsd:pattern value="&FloatPattern;:&FloatPattern;:&FloatPattern;(:&FloatPattern;)?"/>
@@ -375,7 +381,7 @@
     </xsd:simpleType>
 
     <xsd:simpleType name="timeType">
-        <xsd:union memberTypes="nonNegativeFloatType">
+        <xsd:union memberTypes="nonNegativeFloatType maxTimeType">
             <xsd:simpleType>
                 <xsd:restriction base="xsd:string">
                     <xsd:pattern value="&FloatPattern;:&FloatPattern;:&FloatPattern;(:&FloatPattern;)?"/>
@@ -385,7 +391,7 @@
     </xsd:simpleType>
 
     <xsd:simpleType name="timeTypeWithErrorValue">
-        <xsd:union memberTypes="nonNegativeFloatTypeWithErrorValue">
+        <xsd:union memberTypes="nonNegativeFloatTypeWithErrorValue maxTimeType">
             <xsd:simpleType>
                 <xsd:restriction base="xsd:string">
                     <xsd:pattern value="&FloatPattern;:&FloatPattern;:&FloatPattern;(:&FloatPattern;)?"/>

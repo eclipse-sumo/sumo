@@ -63,6 +63,15 @@ inline constexpr SUMOTime TIME2STEPS(double x) {
 }
 
 
+/// Add a duration to a simulation time, preserving an indefinite time or duration.
+inline constexpr SUMOTime addDuration(SUMOTime time, SUMOTime duration) {
+    if (time == SUMOTime_MAX || duration == SUMOTime_MAX || (duration > 0 && time >= SUMOTime_MAX - duration)) {
+        return SUMOTime_MAX;
+    }
+    return duration < 0 && time < SUMOTime_MIN - duration ? SUMOTime_MIN : time + duration;
+}
+
+
 #define STEPFLOOR(x) (static_cast<SUMOTime>((x)/DELTA_T)*DELTA_T)
 #define STEPS2MS(x) (x)
 
