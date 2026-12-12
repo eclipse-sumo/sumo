@@ -432,7 +432,7 @@ and simply type `git pull`.
 ### Which platforms are supported?
 
   We compile regularly under Windows 10 using Visual Studio 2019 and have daily builds on
-  Linux. SUMO can also be installed on macOS via Homebrew (or built from source).
+  Linux. On macOS, use the [package installer](Installing/index.md#macos) or [build SUMO from source](Installing/MacOS_Build.md).
 
 #### Which python version and package manager should I use?
 
