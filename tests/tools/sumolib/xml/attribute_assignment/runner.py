@@ -13,8 +13,14 @@
 
 
 from io import StringIO
+import os
+import sys
 from xml.etree import ElementTree
-from sumolib import xml
+
+if "SUMO_HOME" in os.environ:
+    sys.path.append(os.path.join(os.environ["SUMO_HOME"], "tools"))
+
+from sumolib import xml  # noqa
 
 data = """<routes>
     <vehicle id="a" depart="0">
