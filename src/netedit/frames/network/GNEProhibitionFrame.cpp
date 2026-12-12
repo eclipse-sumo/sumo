@@ -25,7 +25,7 @@
 #include <netedit/GNEApplicationWindow.h>
 #include <netedit/GNEViewNet.h>
 #include <netedit/GNEViewParent.h>
-#include <utils/foxtools/MFXLabelTooltip.h>
+#include <utils/gui/foxwidgets/MFXLabelTooltip.h>
 #include <utils/gui/div/GUIDesigns.h>
 
 #include "GNEProhibitionFrame.h"

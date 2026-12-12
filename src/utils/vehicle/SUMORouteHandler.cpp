@@ -478,6 +478,9 @@ SUMORouteHandler::parseStop(SUMOVehicleParameter::Stop& stop, const SUMOSAXAttri
     if (attrs.hasAttribute(SUMO_ATTR_JUMP_UNTIL)) {
         stop.parametersSet |= STOP_JUMP_UNTIL_SET;
     }
+    if (attrs.hasAttribute(SUMO_ATTR_TRAIN_STOP)) {
+        stop.parametersSet |= STOP_TRAIN_STOP_SET;
+    }
     bool ok = true;
     stop.busstop = attrs.getOpt<std::string>(SUMO_ATTR_BUS_STOP, nullptr, ok, "");
     stop.busstop = attrs.getOpt<std::string>(SUMO_ATTR_TRAIN_STOP, nullptr, ok, stop.busstop);

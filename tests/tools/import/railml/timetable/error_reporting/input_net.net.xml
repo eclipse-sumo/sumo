@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-10T11:38:26.688124+01:00 by Eclipse SUMO netconvert v1_28_0+0880-8173724c204
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="n.nod.xml"/>
+        <edge-files value="n.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="input_net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,3000.00,500.00" origBoundary="0.00,0.00,3000.00,500.00" projParameter="!"/>
+
+    <edge id="tr1" from="a0" to="a1" priority="-1">
+        <lane id="tr1_0" index="0" allow="rail" speed="27.78" length="3000.00" shape="0.00,-1.60 3000.00,-1.60"/>
+    </edge>
+    <edge id="tr2" from="b0" to="b1" priority="-1">
+        <lane id="tr2_0" index="0" allow="rail" speed="27.78" length="3000.00" shape="0.00,498.40 3000.00,498.40"/>
+    </edge>
+
+    <junction id="a0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
+    <junction id="a1" type="dead_end" x="3000.00" y="0.00" incLanes="tr1_0" intLanes="" shape="3000.00,-3.20 3000.00,0.00"/>
+    <junction id="b0" type="dead_end" x="0.00" y="500.00" incLanes="" intLanes="" shape="0.00,500.00 0.00,496.80"/>
+    <junction id="b1" type="dead_end" x="3000.00" y="500.00" incLanes="tr2_0" intLanes="" shape="3000.00,496.80 3000.00,500.00"/>
+
+</net>
