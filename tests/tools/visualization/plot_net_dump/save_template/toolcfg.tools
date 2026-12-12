@@ -1,0 +1,54 @@
+<configuration>
+    <net value="None" type="net_file" help="Defines the network to read" category="processing" required="true"/>
+    <dump-inputs value="None" type="edgedata_file" help="Defines the dump-output files to use as input" category="processing" required="true"/>
+    <measures value="speed,entered" type="string" help="Define which measure to plot" category="processing"/>
+    <min-width value="0.5" type="float" help="Defines the minimum edge width" category="processing"/>
+    <max-width value="3" type="float" help="Defines the maximum edge width" category="processing"/>
+    <log-colors value="False" type="bool" help="If set, colors are log-scaled" category="processing"/>
+    <log-widths value="False" type="bool" help="If set, widths are log-scaled" category="processing"/>
+    <min-color-value value="None" type="float" help="If set, defines the minimum edge color value" category="processing"/>
+    <max-color-value value="None" type="float" help="If set, defines the maximum edge color value" category="processing"/>
+    <min-width-value value="None" type="float" help="If set, defines the minimum edge width value" category="processing"/>
+    <max-width-value value="None" type="float" help="If set, defines the maximum edge width value" category="processing"/>
+    <verbose value="False" type="bool" help="If set, the script says what it's doing" category="processing"/>
+    <color-bar-label value="" type="string" help="The label to put on the color bar" category="processing"/>
+    <internal value="False" type="bool" help="include internal edges in generated shapes" category="processing"/>
+    <output value="None" type="file" help="Comma separated list of filename(s) the figure shall be written to; for multiple time intervals use '%s' in the filename as a placeholder for the beginning of the time interval" category="output" listSeparator=","/>
+    <blind value="False" type="bool" help="If set, the figure will not be shown" category="processing"/>
+    <colors value="None" type="string" help="Defines the colors to use" category="visualization"/>
+    <colormap value="nipy_spectral" type="string" help="Defines the colormap to use" category="visualization"/>
+    <colormap.center value="None" type="float" help="centers colors at the given value" category="visualization"/>
+    <labels value="None" type="string" help="Defines the labels to use" category="visualization"/>
+    <xlim value="None" type="string" help="Defines x-limits of the figure XMIN,XMAX" category="visualization"/>
+    <ylim value="None" type="string" help="Defines y-limits of the figure YMIN,YMAX" category="visualization"/>
+    <xticks value="None" type="string" help="Set x-axis ticks XMIN,XMAX,XSTEP,XSIZE or XSIZE" category="visualization"/>
+    <yticks value="None" type="string" help="Set y-axis ticks YMIN,YMAX,YSTEP,YSIZE or YSIZE" category="visualization"/>
+    <xticks-file value="None" type="file" help="Load x-axis ticks from file (LABEL or FLOAT:LABEL per line)" category="input"/>
+    <yticks-file value="None" type="file" help="Load y-axis ticks from file (LABEL or FLOAT:LABEL per line)" category="input"/>
+    <xtime0 value="False" type="bool" help="Use a time formatter for x-ticks (hh)" category="time"/>
+    <ytime0 value="False" type="bool" help="Use a time formatter for y-ticks (hh)" category="time"/>
+    <xtime1 value="False" type="bool" help="Use a time formatter for x-ticks (hh:mm)" category="time"/>
+    <ytime1 value="False" type="bool" help="Use a time formatter for y-ticks (hh:mm)" category="time"/>
+    <xtime2 value="False" type="bool" help="Use a time formatter for x-ticks (hh:mm:ss)" category="time"/>
+    <ytime2 value="False" type="bool" help="Use a time formatter for y-ticks (hh:mm:ss)" category="time"/>
+    <xgrid value="False" type="bool" help="Enable grid on x-axis" category="visualization"/>
+    <ygrid value="False" type="bool" help="Enable grid on y-axis" category="visualization"/>
+    <xticksorientation value="None" type="float" help="Set the orientation of the x-axis ticks" category="visualization"/>
+    <yticksorientation value="None" type="float" help="Set the orientation of the x-axis ticks" category="visualization"/>
+    <xlabel value="None" type="string" help="Set the x-axis label" category="visualization"/>
+    <ylabel value="None" type="string" help="Set the y-axis label" category="visualization"/>
+    <xlabelsize value="16" type="int" help="Set the size of the x-axis label" category="visualization"/>
+    <ylabelsize value="16" type="int" help="Set the size of the x-axis label" category="visualization"/>
+    <marker value="None" type="string" help="marker for single points (default o for scatter, None otherwise)" category="visualization"/>
+    <linestyle value="-" type="string" help="plot line style (default -)" category="visualization"/>
+    <title value="None" type="string" help="Set the title" category="visualization"/>
+    <titlesize value="16" type="int" help="Set the title size" category="visualization"/>
+    <adjust value="None" type="string" help="Adjust the subplots LEFT,BOTTOM or LEFT,BOTTOM,RIGHT,TOP" category="visualization"/>
+    <size value="False" type="string" help="Defines the figure size X,Y" category="visualization"/>
+    <no-legend value="False" type="bool" help="Disables the legend" category="visualization"/>
+    <legend-position value="None" type="string" help="Sets the legend position" category="visualization"/>
+    <dpi value="None" type="float" help="Define dpi resolution for figures" category="visualization"/>
+    <alpha value="1.0" type="float" help="Define background transparency of the figure in the range 0..1" category="processing"/>
+    <default-width value="0.1" type="float" help="Defines the default edge width" category="processing"/>
+    <default-color value="k" type="string" help="Defines the default edge color" category="processing"/>
+</configuration>

@@ -22,15 +22,11 @@ from __future__ import absolute_import
 from __future__ import print_function
 import os
 import sys
-import matplotlib.pyplot as plt
-import pandas_read_xml as pdx
-import pandas as pd
-import numpy as np
 from collections import Counter
-if "SUMO_HOME" in os.environ:
-    sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
 import sumolib  # noqa
-from sumolib.visualization import helpers  # noqa
+from sumolib import _plot_options as helpers  # noqa
 
 
 def main(args=None):
@@ -40,6 +36,15 @@ def main(args=None):
     helpers.addPlotOptions(ap)
     helpers.addInteractionOptions(ap)
     options = ap.parse_args(args=args)
+    _plot(options)
+
+
+def _plot(options):
+    from sumolib.visualization import helpers
+    import matplotlib.pyplot as plt
+    import pandas_read_xml as pdx
+    import pandas as pd
+    import numpy as np
 
     if options.output is not None and os.path.exists(options.output) and os.path.isfile(options.output):
         options.output = os.path.dirname(options.output)

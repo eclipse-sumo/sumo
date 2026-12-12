@@ -1,0 +1,15 @@
+<configuration>
+    <route-file value="input_routes.rou.xml" type="string" help="Route file for obtaining the ordering of stops" category="input" required="true"/>
+    <stop-file value="input_stops.xml" type="file" help="Read ordering of stops from file" category="input"/>
+    <stopinfo-file value="None" type="file" help="plot simulation stop-output file" category="input"/>
+    <time-attribute value="until" type="string" help="attribute(s) for plotting time" category="processing"/>
+    <stop-order-output value="stoplist.txt" type="file" help="write ordering and stop names to file" category="output"/>
+    <veh-id value="None" type="string" help="plot route for the given vehicle id" category="processing" required="true"/>
+    <filter-ids value="None" type="string" help="only plot data points from the given list of ids" category="processing"/>
+    <label value="None" type="string" help="plot label (default input file name" category="processing"/>
+    <legend value="False" type="bool" help="Add legend" category="visualization"/>
+    <csv-output value="out.csv" type="string" help="write plot as csv" category="output"/>
+    <output value="None" type="file" help="Comma separated list of filename(s) the figure shall be written to" category="output" listSeparator=","/>
+    <blind value="False" type="bool" help="If set, the figure will not be shown" category="processing"/>
+    <verbose value="False" type="bool" help="tell me what you are doing" category="processing"/>
+</configuration>
