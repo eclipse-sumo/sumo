@@ -34,6 +34,9 @@ invalid_cycle
 # Battery model
 nefz_energy
 
+# WLTP Class 3b cycle with the battery model
+wltp_class3b_energy
+
 # Battery model, load additional params from vType
 nefz_energy_vtype
 
