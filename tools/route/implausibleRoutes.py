@@ -32,14 +32,13 @@ import subprocess
 
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
-    import sumolib  # noqa
-    from sumolib.xml import parse, parse_fast_nested  # noqa
-    from sumolib.net import readNet  # noqa
-    from sumolib.miscutils import Statistics, euclidean, Colorgen, commonprefix  # noqa
-    from sumolib.options import ArgumentParser
-    from route2poly import generate_poly  # noqa
-else:
-    sys.exit("please declare environment variable 'SUMO_HOME'")
+
+import sumolib  # noqa
+from sumolib.xml import parse, parse_fast_nested  # noqa
+from sumolib.net import readNet  # noqa
+from sumolib.miscutils import Statistics, euclidean, Colorgen, commonprefix  # noqa
+from sumolib.options import ArgumentParser  # noqa
+from route2poly import generate_poly  # noqa
 
 
 def get_options():
