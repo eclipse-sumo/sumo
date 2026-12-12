@@ -9,3 +9,6 @@ polygon_dynamics_remove
 
 # Test for many screenshots
 b50
+
+# Keep the tracked vehicle centered in scheduled screenshots
+tracked_screenshots
