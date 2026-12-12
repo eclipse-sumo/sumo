@@ -1559,7 +1559,6 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
                   << "\n";
     }
 #endif
-    stop.edge = std::find(*searchStart, myRoute->end(), stopEdge);
     MSRouteIterator prevStopEdge = myCurrEdge;
     const MSEdge* prevEdge = (getLane() == nullptr ? getEdge() : &getLane()->getEdge());
     double prevStopPos = getPositionOnLane();
@@ -1584,6 +1583,8 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
                           << " foundIndex=" << (stop.edge == myRoute->end() ? -1 : (int)(stop.edge - myRoute->begin())) << "\n";
             }
 #endif
+        } else {
+            stop.edge = std::find(*searchStart, myRoute->end(), stopEdge);
         }
         // skip a number of occurences of stopEdge in looped route
         int skipLooped = stopPar.index - static_cast<int>(myStops.size());
@@ -1601,6 +1602,7 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
         }
     } else {
         if (stopPar.index == STOP_INDEX_FIT) {
+            stop.edge = std::find(*searchStart, myRoute->end(), stopEdge);
             while (iter != myStops.end() && (iter->edge < stop.edge ||
                                              (iter->pars.endPos < stop.pars.endPos && iter->edge == stop.edge) ||
                                              (stop.lane->getEdge().isInternal() && iter->edge == stop.edge))) {
