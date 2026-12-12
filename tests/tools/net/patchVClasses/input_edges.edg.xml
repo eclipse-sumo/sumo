@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="E0" from="J0" to="J1" numLanes="4">
+        <lane index="0" allow="subway"/>
+        <lane index="1" allow="bicycle scooter"/>
+        <lane index="2" disallow="pedestrian container cable_car subway aircraft wheelchair scooter drone"/>
+        <lane index="3" disallow="pedestrian container custom1"/>
+    </edge>
+    <edge id="E1" from="J1" to="J2" numLanes="1">
+        <lane index="0" allow="subway"/>
+    </edge>
+</edges>
