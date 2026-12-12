@@ -30,6 +30,7 @@
 // class declarations
 // ===========================================================================
 class MESegment;
+class NLHandler;
 class MSRailSignal;
 
 
@@ -43,7 +44,8 @@ class MSRailSignal;
 class MSStateHandler : public MSRouteHandler {
 public:
     /// @brief standard constructor
-    MSStateHandler(const std::string& file, const SUMOTime offset);
+    MSStateHandler(const std::string& file, const SUMOTime offset,
+                   NLHandler* additionalFileHandler = nullptr);
 
     /// @brief standard destructor
     virtual ~MSStateHandler();
@@ -99,6 +101,9 @@ protected:
 private:
     /// @brief offset
     const SUMOTime myOffset;
+
+    /// @brief Additional-file definitions that can be superseded by the saved state.
+    NLHandler* const myAdditionalFileHandler;
 
     /// @brief time
     SUMOTime myTime;

@@ -184,6 +184,9 @@ NLBuilder::build() {
             }
         }
         myNet.setCurrentTimeStep(string2time(myOptions.getString("begin")));
+        if (!stateBeginMismatch) {
+            myXMLHandler.deferVehicles();
+        }
     }
 
     if (myOptions.getBool("junction-taz")) {
@@ -297,11 +300,12 @@ NLBuilder::build() {
     if (myOptions.isSet("load-state")) {
         const std::string& f = myOptions.getString("load-state");
         long before = PROGRESS_BEGIN_TIME_MESSAGE(TLF("Loading state from '%'", f));
-        MSStateHandler h(f, stateOffset);
+        MSStateHandler h(f, stateOffset, myXMLHandler.hasDeferredVehicles() ? &myXMLHandler : nullptr);
         XMLSubSys::runParser(h, f);
         if (MsgHandler::getErrorInstance()->wasInformed()) {
             return false;
         }
+        myXMLHandler.loadDeferredVehicles();
         PROGRESS_TIME_MESSAGE(before);
     }
     // routes from FCD files
