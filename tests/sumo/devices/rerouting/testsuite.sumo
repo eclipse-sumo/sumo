@@ -19,6 +19,9 @@ parallel
 # various tests for computing edge weights during routing
 weights
 
+# independent sampling and hierarchy periods for CH routing
+ch_interval
+
 # test rerouting with fixed intermediate edges
 via
 
