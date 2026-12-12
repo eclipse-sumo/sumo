@@ -1713,6 +1713,9 @@ private:
     /// @brief compute lane shapes
     void computeLaneShapes();
 
+    /// @brief Compute lane shapes with the offset for a split opposite edge.
+    void computeLaneShapes(double splitRoadCenterOffset);
+
 private:
     /** @brief Initialization routines common to all constructors
      *

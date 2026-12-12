@@ -27,6 +27,8 @@
 #include <cassert>
 #include <algorithm>
 #include <cmath>
+#include <map>
+#include <unordered_set>
 #include <utils/geom/Boundary.h>
 #include <utils/geom/GeomHelper.h>
 #include <utils/sysframe/GeoConvHelper.h>
@@ -966,10 +968,153 @@ NBEdgeCont::computeEdgeShapes(double smoothElevationThreshold) {
 }
 
 
+static bool
+followReversedGeometry(const PositionVector& reference, const PositionVector& part, int& nextReference, Position& position) {
+    if (part.size() < 2 || !position.almostSame(part.front(), NUMERICAL_EPS)) {
+        return false;
+    }
+    // Walk both polylines, allowing either one to have extra points along the same segment.
+    auto nextPart = part.begin() + 1;
+    while (nextPart != part.end() && nextReference >= 0) {
+        const Position& referenceEnd = reference[nextReference];
+        if (referenceEnd.almostSame(*nextPart, NUMERICAL_EPS)) {
+            position = referenceEnd;
+            --nextReference;
+            ++nextPart;
+            continue;
+        }
+        const double referenceLength = position.distanceTo(referenceEnd);
+        const double partLength = position.distanceTo(*nextPart);
+        if (referenceLength < partLength) {
+            if (!referenceEnd.almostSame(PositionVector::positionAtOffset(position, *nextPart, referenceLength), NUMERICAL_EPS)) {
+                return false;
+            }
+            position = referenceEnd;
+            --nextReference;
+        } else {
+            if (!nextPart->almostSame(PositionVector::positionAtOffset(position, referenceEnd, partLength), NUMERICAL_EPS)) {
+                return false;
+            }
+            position = *nextPart;
+            ++nextPart;
+        }
+    }
+    return nextPart == part.end();
+}
+
+
+static bool
+hasWholeRoadCenterOpposite(const NBEdge& edge) {
+    const EdgeVector& outgoing = edge.getToNode()->getOutgoingEdges();
+    return std::any_of(outgoing.begin(), outgoing.end(), [&](const NBEdge* opposite) {
+        if (opposite->getToNode() != edge.getFromNode()) {
+            return false;
+        }
+        if (edge.getInnerGeometry().reverse() == opposite->getInnerGeometry()) {
+            return true;
+        }
+        const PositionVector& geometry = edge.getGeometry();
+        int nextReference = (int)geometry.size() - 2;
+        Position position = geometry.back();
+        return followReversedGeometry(geometry, opposite->getGeometry(), nextReference, position) && nextReference < 0;
+    });
+}
+
+
+static EdgeVector
+findSplitRoadCenterOpposite(const NBEdge& edge) {
+    const PositionVector& geometry = edge.getGeometry();
+    const NBNode* from = edge.getFromNode();
+    const NBNode* node = edge.getToNode();
+    if (geometry.size() < 2 || from == node) {
+        return {};
+    }
+    EdgeVector parts;
+    std::unordered_set<NBEdge*> visited;
+    double partWidth = 0.;
+    int nextReference = (int)geometry.size() - 2;
+    Position position = geometry.back();
+    while (node != from && nextReference >= 0) {
+        NBEdge* match = nullptr;
+        int matchingReference = nextReference;
+        Position matchingPosition = position;
+        for (NBEdge* part : node->getOutgoingEdges()) {
+            if (part->getToNode() == node || (parts.empty() && part->getToNode() == from)) {
+                continue;
+            }
+            int candidateReference = nextReference;
+            Position candidatePosition = position;
+            if (followReversedGeometry(geometry, part->getGeometry(), candidateReference, candidatePosition)) {
+                if (match != nullptr) {
+                    return {};
+                }
+                match = part;
+                matchingReference = candidateReference;
+                matchingPosition = candidatePosition;
+            }
+        }
+        if (match == nullptr || match->getLaneSpreadFunction() != LaneSpreadFunction::ROADCENTER
+                || !visited.insert(match).second) {
+            return {};
+        }
+        const double width = match->getTotalWidth();
+        if (!std::isfinite(width) || width <= 0 || (!parts.empty() && std::abs(partWidth - width) > NUMERICAL_EPS)) {
+            return {};
+        }
+        partWidth = parts.empty() ? width : partWidth;
+        nextReference = matchingReference;
+        position = matchingPosition;
+        parts.push_back(match);
+        node = match->getToNode();
+    }
+    if (node != from || nextReference >= 0 || parts.size() < 2 || hasWholeRoadCenterOpposite(edge)
+            || std::any_of(parts.begin(), parts.end(), [](const NBEdge* part) {
+        return hasWholeRoadCenterOpposite(*part);
+    })) {
+        return {};
+    }
+    const double width = edge.getTotalWidth();
+    return std::isfinite(width) && width > 0 ? parts : EdgeVector{};
+}
+
+
 void
 NBEdgeCont::computeLaneShapes() {
-    for (EdgeCont::iterator i = myEdges.begin(); i != myEdges.end(); ++i) {
-        (*i).second->computeLaneShapes();
+    std::map<NBEdge*, EdgeVector> splitOpposites;
+    std::map<NBEdge*, int> matches;
+    for (const auto& item : myEdges) {
+        NBEdge* edge = item.second;
+        if (edge->getLaneSpreadFunction() == LaneSpreadFunction::ROADCENTER) {
+            EdgeVector parts = findSplitRoadCenterOpposite(*edge);
+            if (!parts.empty()) {
+                ++matches[edge];
+                for (NBEdge* part : parts) {
+                    ++matches[part];
+                }
+                splitOpposites.emplace(edge, std::move(parts));
+            }
+        }
+    }
+    std::map<NBEdge*, double> offsets;
+    for (const auto& item : splitOpposites) {
+        NBEdge* edge = item.first;
+        const EdgeVector& parts = item.second;
+        if (matches.at(edge) == 1 && std::all_of(parts.begin(), parts.end(), [&](NBEdge* part) {
+            return matches.at(part) == 1;
+        })) {
+            const double offset = (parts.front()->getTotalWidth() - edge->getTotalWidth()) / 2;
+            if (offset != 0) {
+                offsets.emplace(edge, offset);
+                for (NBEdge* part : parts) {
+                    offsets.emplace(part, -offset);
+                }
+            }
+        }
+    }
+    for (const auto& item : myEdges) {
+        NBEdge* edge = item.second;
+        const auto offset = offsets.find(edge);
+        edge->computeLaneShapes(offset == offsets.end() ? 0 : offset->second);
     }
 }
 
