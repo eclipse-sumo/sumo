@@ -169,7 +169,15 @@ jobs:
 
     - name: Unpacking build
       shell: bash
-      run: 7z x -bso0 -bsp0 -y windows-${{ matrix.build_type }}-build.7z
+      run: |
+        netedit_exclude=()
+        # The router and tools shards use the Netedit tests.
+        case '${{ matrix.shard }}' in
+          sumo|complex|traci|meso-extra-gdal)
+            netedit_exclude=(-x'!tests/netedit')
+            ;;
+        esac
+        7z x -bso0 -bsp0 -y windows-${{ matrix.build_type }}-build.7z "${netedit_exclude[@]}"
 
     - name: Fetching SUMO Libraries
       # The complex shard uses the development bundle for its protobuf test.
