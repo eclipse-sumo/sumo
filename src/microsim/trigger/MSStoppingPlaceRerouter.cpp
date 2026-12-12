@@ -157,6 +157,7 @@ MSStoppingPlaceRerouter::rerouteStoppingPlace(MSStoppingPlace* destStoppingPlace
         // a map stores elegible stopping places
         StoppingPlaceMap_t stoppingPlaces;
         SUMOAbstractRouter<MSEdge, SUMOVehicle>& router = getRouter(veh, closedEdges);
+        CandidateRoutes routes(router, veh);
         const double brakeGap = veh.getBrakeGap();
 
         if (onTheWay != nullptr) {
@@ -164,7 +165,7 @@ MSStoppingPlaceRerouter::rerouteStoppingPlace(MSStoppingPlace* destStoppingPlace
             if (newDestination) {
                 newRoute.push_back(veh.getEdge());
             } else {
-                bool valid = evaluateDestination(veh, brakeGap, newDestination, onTheWay, getLastStepStoppingPlaceOccupancy(onTheWay, &veh), 1, router, stoppingPlaces, newRoutes, stopApproaches, maxValues, scores, insertStopIndex, keepCurrentStop);
+                bool valid = evaluateDestination(veh, brakeGap, newDestination, routes, onTheWay, getLastStepStoppingPlaceOccupancy(onTheWay, &veh), 1, router, stoppingPlaces, newRoutes, stopApproaches, maxValues, scores, insertStopIndex, keepCurrentStop);
                 if (!valid) {
                     WRITE_WARNINGF(TL("Stopping place '%' along the way cannot be used by vehicle '%' for unknown reason"), onTheWay->getID(), veh.getID());
                     return nullptr;
@@ -211,7 +212,7 @@ MSStoppingPlaceRerouter::rerouteStoppingPlace(MSStoppingPlace* destStoppingPlace
                 }
             }
             if (occupancy < getStoppingPlaceCapacity(stoppingPlaceCandidates[i].first)) {
-                if (evaluateDestination(veh, brakeGap, newDestination, stoppingPlaceCandidates[i].first, occupancy, probs[i], router, stoppingPlaces, newRoutes, stopApproaches, maxValues, scores, insertStopIndex, keepCurrentStop)) {
+                if (evaluateDestination(veh, brakeGap, newDestination, routes, stoppingPlaceCandidates[i].first, occupancy, probs[i], router, stoppingPlaces, newRoutes, stopApproaches, maxValues, scores, insertStopIndex, keepCurrentStop)) {
                     numAlternatives++;
                 }
             } else if (visible) {
@@ -246,7 +247,7 @@ MSStoppingPlaceRerouter::rerouteStoppingPlace(MSStoppingPlace* destStoppingPlace
                 // all stopping places are occupied. We have no good basis for
                 // prefering one or the other based on estimated occupancy
                 double occupancy = RandHelper::rand(getStoppingPlaceCapacity(sp));
-                if (evaluateDestination(veh, brakeGap, newDestination, sp, occupancy, prob, router, stoppingPlaces, newRoutes, stopApproaches, maxValues, scores, insertStopIndex, keepCurrentStop)) {
+                if (evaluateDestination(veh, brakeGap, newDestination, routes, sp, occupancy, prob, router, stoppingPlaces, newRoutes, stopApproaches, maxValues, scores, insertStopIndex, keepCurrentStop)) {
 #ifdef DEBUG_STOPPINGPLACE
                     if (DEBUGCOND) {
                         std::cout << "    altStoppingPlace=" << sp->getID() << " targeting occupied stopping place based on blockTime " << STEPS2TIME(std::get<0>(item)) << " among " << blockedTimes.size() << " alternatives\n";
@@ -277,7 +278,7 @@ MSStoppingPlaceRerouter::rerouteStoppingPlace(MSStoppingPlace* destStoppingPlace
                 }
                          );
                 for (auto item : candidates) {
-                    if (evaluateDestination(veh, brakeGap, newDestination, item.second, 0, 1, router, stoppingPlaces, newRoutes, stopApproaches, maxValues, scores, insertStopIndex, keepCurrentStop)) {
+                    if (evaluateDestination(veh, brakeGap, newDestination, routes, item.second, 0, 1, router, stoppingPlaces, newRoutes, stopApproaches, maxValues, scores, insertStopIndex, keepCurrentStop)) {
 #ifdef DEBUG_STOPPINGPLACE
                         if (DEBUGCOND) {
                             std::cout << "    altStoppingPlace=" << item.second->getID() << " targeting occupied stopping place (based on pure randomness) among " << candidates.size() << " alternatives\n";
@@ -384,7 +385,7 @@ MSStoppingPlaceRerouter::rerouteStoppingPlace(MSStoppingPlace* destStoppingPlace
 
 
 bool
-MSStoppingPlaceRerouter::evaluateDestination(SUMOVehicle& veh, double brakeGap, bool newDestination, MSStoppingPlace* alternative,
+MSStoppingPlaceRerouter::evaluateDestination(SUMOVehicle& veh, double brakeGap, bool newDestination, CandidateRoutes& routes, MSStoppingPlace* alternative,
         double occupancy, double prob, SUMOAbstractRouter<MSEdge, SUMOVehicle>& router, StoppingPlaceMap_t& stoppingPlaces,
         std::map<MSStoppingPlace*, ConstMSEdgeVector>& newRoutes, std::map<MSStoppingPlace*, ConstMSEdgeVector>& stoppingPlaceApproaches,
         StoppingPlaceParamMap_t& maxValues, StoppingPlaceParamMap_t& addInput, const int insertStopIndex, const bool keepCurrentStop) {
@@ -400,7 +401,6 @@ MSStoppingPlaceRerouter::evaluateDestination(SUMOVehicle& veh, double brakeGap, 
     const bool includeInternalLengths = MSGlobals::gUsingInternalLanes && MSNet::getInstance()->hasInternalLinks();
 
     // Compute the route from the current edge to the stopping place edge
-    ConstMSEdgeVector edgesToStop;
     ConstMSEdgeVector edgesUpstream;
     const double targetPos = alternative->getLastFreePos(veh);
     MSRouteIterator rerouteOriginIt = determineRerouteOrigin(veh, insertStopIndex);
@@ -415,7 +415,7 @@ MSStoppingPlaceRerouter::evaluateDestination(SUMOVehicle& veh, double brakeGap, 
         }
     }
     const MSEdge* rerouteOrigin = *rerouteOriginIt;
-    router.compute(rerouteOrigin, posOnLane, stoppingPlaceEdge, targetPos, &veh, now, edgesToStop, true);
+    ConstMSEdgeVector edgesToStop = routes.get(rerouteOrigin, posOnLane, stoppingPlaceEdge, targetPos);
     if (edgesToStop.size() > 0) {
         // Compute the route from the stopping place edge to the end of the route
         if (insertStopIndex == 0 && rerouteOrigin != veh.getEdge()) {
@@ -426,7 +426,6 @@ MSStoppingPlaceRerouter::evaluateDestination(SUMOVehicle& veh, double brakeGap, 
         for (auto edge : edgesUpstream) {
             edgesToStop.insert(edgesToStop.begin(), edge);
         }
-        ConstMSEdgeVector edgesFromStop;
         stoppingPlaceApproaches[alternative] = edgesToStop;
 
         const MSEdge* nextDestination = route.getLastEdge();
@@ -443,8 +442,10 @@ MSStoppingPlaceRerouter::evaluateDestination(SUMOVehicle& veh, double brakeGap, 
                 nextDestination = route.getEdges()[nextDestinationIndex];
                 nextPos = stopIndices[nextDestStopIndex].second;
             }
-            router.compute(stoppingPlaceEdge, targetPos, nextDestination, nextPos, &veh, now, edgesFromStop, true);
         }
+        const ConstMSEdgeVector emptyRoute;
+        const ConstMSEdgeVector& edgesFromStop = newDestination ? emptyRoute :
+                routes.get(stoppingPlaceEdge, targetPos, nextDestination, nextPos);
         if (edgesFromStop.size() > 0 || newDestination) {
             stoppingPlaceValues["probability"] = prob;
             if (stoppingPlaceValues["probability"] > maxValues["probability"]) {
@@ -563,6 +564,31 @@ MSStoppingPlaceRerouter::collectWeights(SUMOVehicle& veh) {
     return result;
 }
 
+
+MSStoppingPlaceRerouter::CandidateRoutes::CandidateRoutes(SUMOAbstractRouter<MSEdge, SUMOVehicle>& router,
+        const SUMOVehicle& vehicle)
+    : myRouter(router), myVehicle(vehicle), myTime(SIMSTEP),
+      myCacheRoutes(!isRailway(vehicle.getVClass())) {
+}
+
+
+const ConstMSEdgeVector&
+MSStoppingPlaceRerouter::CandidateRoutes::get(const MSEdge* from, double fromPos, const MSEdge* to, double toPos) {
+    // Positions matter only when a route must loop back to the same edge.
+    const auto key = std::make_tuple(from->getNumericalID(), to->getNumericalID(), from == to && !(fromPos <= toPos));
+    if (myCacheRoutes) {
+        const auto previous = myRoutes.find(key);
+        if (previous != myRoutes.end()) {
+            return previous->second;
+        }
+    }
+    myRoute.clear();
+    const bool found = myRouter.compute(from, fromPos, to, toPos, &myVehicle, myTime, myRoute, true);
+    if (found && myCacheRoutes && !myRoute.empty()) {
+        return myRoutes.emplace(key, std::move(myRoute)).first->second;
+    }
+    return myRoute;
+}
 
 double
 MSStoppingPlaceRerouter::getWeight(SUMOVehicle& veh, const std::string param, const double defaultWeight, const bool warn) {

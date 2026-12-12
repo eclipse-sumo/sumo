@@ -23,6 +23,7 @@
 #include <config.h>
 #include <map>
 #include <functional>
+#include <tuple>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/Named.h>
 #include <utils/common/SUMOTime.h>
@@ -127,6 +128,22 @@ private:
 
 class MSStoppingPlaceRerouter {
 public:
+    /// @brief Routes already computed under the same vehicle and simulation step.
+    class CandidateRoutes {
+    public:
+        CandidateRoutes(SUMOAbstractRouter<MSEdge, SUMOVehicle>& router, const SUMOVehicle& vehicle);
+
+        const ConstMSEdgeVector& get(const MSEdge* from, double fromPos, const MSEdge* to, double toPos);
+
+    private:
+        SUMOAbstractRouter<MSEdge, SUMOVehicle>& myRouter;
+        const SUMOVehicle& myVehicle;
+        const SUMOTime myTime;
+        const bool myCacheRoutes;
+        std::map<std::tuple<int, int, bool>, ConstMSEdgeVector> myRoutes;
+        ConstMSEdgeVector myRoute;
+    };
+
     typedef std::map<std::string, double> StoppingPlaceParamMap_t;
     typedef std::map<std::string, bool> StoppingPlaceParamSwitchMap_t;
     typedef std::map<MSStoppingPlace*, StoppingPlaceParamMap_t, ComparatorIdLess> StoppingPlaceMap_t;
@@ -164,6 +181,7 @@ public:
      * @param[in] occupancy occupancy of the stopping place
      * @param[in] prob the predefined probability of this stopping place
      * @param[in] router the router to use for evaluation if needed
+     * @param[in,out] routes the most recent queries to and from a candidate edge
      * @param[in,out] stoppingPlaces the data structure to write the evaluation values to
      * @param[in,out] newRoutes the data structure to write the chosen route to/from the stopping place to
      * @param[in,out] stoppingPlaceApproaches the data structure to write the chosen route to the stopping place to
@@ -173,7 +191,7 @@ public:
      * @param[in] keepCurrentStop whether the current stop at the given stopp index should still be served after the new one
      * @return false if the stopping place cannot be used
      */
-    virtual bool evaluateDestination(SUMOVehicle& veh, double brakeGap, bool newDestination,
+    virtual bool evaluateDestination(SUMOVehicle& veh, double brakeGap, bool newDestination, CandidateRoutes& routes,
                                      MSStoppingPlace* alternative, double occupancy, double prob,
                                      SUMOAbstractRouter<MSEdge, SUMOVehicle>& router, StoppingPlaceMap_t& stoppingPlaces,
                                      std::map<MSStoppingPlace*, ConstMSEdgeVector>& newRoutes,
