@@ -37,6 +37,9 @@ customTLIndex2
 # 4 arm junction with 1 crossing that has params
 1_crossing_param
 
+# width and parameter updates retain other parameters of the crossing
+patch_crossing_params
+
 # 4 arm junction with crossings on 2 opposite sides
 2_opposite
 
