@@ -41,6 +41,8 @@ python "$SUMO_HOME/tools/import/railml/railml_importInfrastructure.py" scenario.
 
 The tool writes `infrastructure.net.xml`, `infrastructure_stop.add.xml`, and `infrastructure.poi.xml`. It keeps plain XML nodes, edges, and connections, plus the stops before edge splitting, as intermediate files.
 
+The importer splits tracks at `radiusChange` positions. A nonzero signed radius in metres becomes the corresponding signed edge curvature in inverse metres. The sign reverses on edges in the opposite direction. A zero radius ends an explicit curve and uses SUMO's [geometry-based curvature](../../Simulation/Railways.md#curve_resistance) for the following section.
+
 The importer converts tracks to rail edges and builds train stops from cross sections that reference an operational control point (OCP) of type `station` or `stoppingPoint`. Use `--waypoints` to include block posts. The default stop length is 200 m. Set `--stop-length` to use another default. The forward stop ID is `track@ocp` and the reverse stop ID is `-track@ocp`.
 
 The importer uses geographic track mappings when it detects them. For an abstract layout it uses the supplied `trackVis` diagram if available or constructs a layout from track topology and positions. Use `--no-geo` to select the abstract layout and `--scale` to scale it. Options such as `--no-signals`, `--no-crossings`, and `--no-speedchanges` control where tracks are split.
