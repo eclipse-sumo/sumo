@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<edges version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="ab" from="a" to="b" type="road"/>
+    <edge id="bc" from="b" to="c" type="road" allow="all"/>
+    <edge id="cb" from="c" to="b" type="road">
+        <lane index="0" allow="all"/>
+    </edge>
+</edges>
