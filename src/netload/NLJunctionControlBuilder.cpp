@@ -216,6 +216,7 @@ NLJunctionControlBuilder::closeTrafficLightLogic(const std::string& basePath) {
         return;
     }
     SUMOTime firstEventOffset = 0;
+    SUMOTime initialPhaseSpent = 0;
     int step = 0;
     MSSimpleTrafficLightLogic::Phases::const_iterator i = myActivePhases.begin();
     MSTrafficLightLogic* existing = getTLLogicControlToUse().get(myActiveKey, myActiveProgram);
@@ -249,6 +250,7 @@ NLJunctionControlBuilder::closeTrafficLightLogic(const std::string& basePath) {
                 offset -= (*i)->duration;
                 ++i;
             }
+            initialPhaseSpent = offset;
             firstEventOffset = (*i)->duration - offset + myNet.getCurrentTimeStep();
             if (existing != nullptr) {
                 existing->changeStepAndDuration(getTLLogicControlToUse(),
@@ -294,14 +296,19 @@ NLJunctionControlBuilder::closeTrafficLightLogic(const std::string& basePath) {
         case TrafficLightType::SOTL_MARCHING:
             tlLogic = new MSSOTLPolicyBasedTrafficLightLogic(getTLLogicControlToUse(), myActiveKey, myActiveProgram, myLogicType, myActivePhases, step, firstEventOffset, myAdditionalParameter, new MSSOTLMarchingPolicy(myAdditionalParameter));
             break;
-        case TrafficLightType::ACTUATED:
-            // @note it is unclear how to apply the given offset in the context
-            // of variable-length phases
+        case TrafficLightType::ACTUATED: {
+            SUMOTime firstSwitchDelay = (*i)->minDuration;
+            if (myNet.getCurrentTimeStep() > 0 && initialPhaseSpent > 0) {
+                // The initial phase was already active before the simulation started.
+                (*i)->myLastSwitch = myNet.getCurrentTimeStep() - initialPhaseSpent;
+                firstSwitchDelay = MAX2(DELTA_T, firstSwitchDelay - initialPhaseSpent);
+            }
             tlLogic = new MSActuatedTrafficLightLogic(getTLLogicControlToUse(),
                     myActiveKey, myActiveProgram, myOffset,
-                    myActivePhases, step, (*i)->minDuration + myNet.getCurrentTimeStep(),
+                    myActivePhases, step, firstSwitchDelay + myNet.getCurrentTimeStep(),
                     myAdditionalParameter, basePath, myActiveConditions, myActiveAssignments, myActiveFunctions);
             break;
+        }
         case TrafficLightType::NEMA:
             tlLogic = new NEMALogic(getTLLogicControlToUse(),
                                     myActiveKey, myActiveProgram, myOffset,
