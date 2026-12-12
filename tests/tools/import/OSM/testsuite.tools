@@ -17,3 +17,6 @@ mapReview
 
 # check OSM way tags for consistency, plausibility, and neighbor continuity
 check
+
+# import traffic signs from OSM as POIs
+trafficSigns
