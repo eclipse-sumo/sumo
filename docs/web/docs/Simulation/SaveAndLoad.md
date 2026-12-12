@@ -56,7 +56,7 @@ The function `traci.simulation.saveState(FILENAME`) can be used to trigger savin
 # Loading
 
 The option **--load-state** {{DT_FILE}} is used to initialize the simulation with the given state
-file. It is recommended to start the simulation with the same input
+file. Use the same **--no-internal-links** setting when saving and loading the state. It is recommended to start the simulation with the same input
 files that were used when saving the state file and set option **--begin** to the
 time when the state was saved. Additional files (i.e. more vehicles) can
 be added without problems.
