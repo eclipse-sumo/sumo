@@ -1,0 +1,13 @@
+<routes>
+    <vType id="t0" sigma="0" speedFactor="1"/>
+    <route id="r0" edges="beg middle end"/>
+    <vehicle id="first" type="t0" route="r0" depart="0">
+        <stop parkingArea="P" duration="12"/>
+    </vehicle>
+    <vehicle id="second" type="t0" route="r0" depart="3">
+        <stop parkingArea="P" duration="95"/>
+    </vehicle>
+    <vehicle id="next" type="t0" route="r0" depart="36">
+        <stop parkingArea="P" duration="14"/>
+    </vehicle>
+</routes>

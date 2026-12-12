@@ -1666,7 +1666,7 @@ MSVehicle::ignoreCollision() const {
 
 
 double
-MSVehicle::processNextStop(double currentVelocity) {
+MSVehicle::processNextStop(double currentVelocity, int parkingLot) {
     if (myStops.empty()) {
         // no stops; pass
         return currentVelocity;
@@ -1854,8 +1854,8 @@ MSVehicle::processNextStop(double currentVelocity) {
                 if (stop.containerstop != nullptr) {
                     fitsOnStoppingPlace &= stop.containerstop->fits(myState.myPos, *this);
                 }
-                // if the stop is a parking area we check if there is a free position on the area
-                if (stop.parkingarea != nullptr) {
+                // A restored parking lot is checked on entry.
+                if (stop.parkingarea != nullptr && parkingLot < 0) {
                     fitsOnStoppingPlace &= myState.myPos > stop.parkingarea->getBeginLanePosition();
                     if (stop.parkingarea->getOccupancy() >= stop.parkingarea->getCapacity()) {
                         fitsOnStoppingPlace = false;
@@ -1897,7 +1897,9 @@ MSVehicle::processNextStop(double currentVelocity) {
             if (posReached && !fitsOnStoppingPlace && MSStopOut::active()) {
                 MSStopOut::getInstance()->stopBlocked(this, time);
             }
-            if (fitsOnStoppingPlace && posReached && (!MSGlobals::gModelParkingManoeuver || myManoeuvre.entryManoeuvreIsComplete(this))) {
+            if (fitsOnStoppingPlace && posReached && (!MSGlobals::gModelParkingManoeuver
+                    || (parkingLot >= 0 && stop.parkingarea != nullptr)
+                    || myManoeuvre.entryManoeuvreIsComplete(this))) {
                 // ok, we may stop (have reached the stop)  and either we are not modelling maneuvering or have completed entry
                 stop.reached = true;
                 if (!stop.startedFromState) {
@@ -1942,7 +1944,7 @@ MSVehicle::processNextStop(double currentVelocity) {
                 }
                 if (stop.parkingarea != nullptr && stop.getSpeed() <= 0) {
                     // let the parking area know the vehicle
-                    stop.parkingarea->enter(this, stop.pars.parking == ParkingType::OFFROAD);
+                    stop.parkingarea->enter(this, stop.pars.parking == ParkingType::OFFROAD, parkingLot);
                 }
                 if (stop.chargingStation != nullptr) {
                     // let the container stop know the vehicle
@@ -7875,6 +7877,15 @@ MSVehicle::saveState(OutputDevice& out) {
     internals.push_back(toString(myJunctionEntryTime));
     internals.push_back(toString(myJunctionConflictEntryTime));
     internals.push_back(toString(myJunctionEntryTimeNeverYield));
+    if (isStopped() && myStops.front().parkingarea != nullptr) {
+        const auto& lots = myStops.front().parkingarea->getSpaceOccupancies();
+        const auto lot = std::find_if(lots.begin(), lots.end(), [this](const MSParkingArea::LotSpaceDefinition& space) {
+            return space.vehicle == this;
+        });
+        if (lot != lots.end()) {
+            internals.push_back(toString(lot->index));
+        }
+    }
     out.writeAttr(SUMO_ATTR_STATE, internals);
     out.writeAttr(SUMO_ATTR_POSITION, std::vector<double> { myState.myPos, myState.myBackPos, myState.myLastCoveredDist });
     out.writeAttr(SUMO_ATTR_SPEED, std::vector<double> { myState.mySpeed, myState.myPreviousSpeed });
@@ -7938,6 +7949,10 @@ MSVehicle::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
     bis >> myJunctionEntryTime;
     bis >> myJunctionConflictEntryTime;
     bis >> myJunctionEntryTimeNeverYield;
+    int parkingLot = -1;
+    if (!(bis >> parkingLot)) {
+        parkingLot = -1;
+    }
 
     if (attrs.hasAttribute(SUMO_ATTR_ARRIVALPOS_RANDOMIZED)) {
         myArrivalPos = attrs.get<double>(SUMO_ATTR_ARRIVALPOS_RANDOMIZED, getID().c_str(), ok);
@@ -7999,7 +8014,7 @@ MSVehicle::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
         myLane = const_cast<MSLane*>(myStops.front().lane);
         myStopDist = 0;
         myState.myPos = entryPos; // fake position for replication stop entry which happened before the position was updated
-        processNextStop(getSpeed());
+        processNextStop(getSpeed(), parkingLot);
         myState.myPos = realPos; // reset fake position
         if (myStops.front().pars.parking != ParkingType::ONROAD) {
             // processNextStop is called again during MSVehicleTransfer::loadState
