@@ -1211,6 +1211,7 @@ MSPModel_JuPedSim::initialize(const OptionsCont& oc) {
     }
     PROGRESS_BEGIN_MESSAGE("Generating initial JuPedSim geometry for pedestrian network");
     myGEOSPedestrianNetwork = buildPedestrianNetwork(myNetwork);
+    GEOSNormalize(myGEOSPedestrianNetwork);
     int nbrComponents = 0;
     double maxArea = 0.0;
     double totalArea = 0.0;
