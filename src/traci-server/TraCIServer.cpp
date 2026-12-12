@@ -1168,6 +1168,11 @@ TraCIServer::dispatchCommand() {
                 success = true;
                 writeStatusCmd(libsumo::CMD_EXECUTEMOVE, libsumo::RTYPE_OK, "");
                 break;
+            case libsumo::CMD_GET_SUBSCRIPTION_SNAPSHOT:
+                writeStatusCmd(commandId, libsumo::RTYPE_OK, "");
+                writeSubscriptionResults(myOutputStorage);
+                success = true;
+                break;
             case libsumo::CMD_SIMSTEP: {
                 const double nextT = myInputStorage.readDouble();
                 if (nextT == 0.) {
@@ -1328,11 +1333,22 @@ TraCIServer::commandGetVersion() {
 
 void
 TraCIServer::postProcessSimulationStep() {
-    SUMOTime t = MSNet::getInstance()->getCurrentTimeStep();
 #ifdef DEBUG_MULTI_CLIENTS
-    std::cout << "   postProcessSimulationStep() at time=" << t << std::endl;
+    std::cout << "   postProcessSimulationStep() at time=" << MSNet::getInstance()->getCurrentTimeStep() << std::endl;
 #endif
     writeStatusCmd(libsumo::CMD_SIMSTEP, libsumo::RTYPE_OK, "");
+    mySubscriptionCache.reset();
+    writeSubscriptionResults(mySubscriptionCache);
+    myOutputStorage.writeStorage(mySubscriptionCache);
+#ifdef DEBUG_SUBSCRIPTIONS
+    std::cout << "   Size after writing subscriptions is " << mySubscriptionCache.size() << std::endl;
+#endif
+}
+
+
+void
+TraCIServer::writeSubscriptionResults(tcpip::Storage& output) {
+    const SUMOTime t = MSNet::getInstance()->getCurrentTimeStep();
     int activeCount = 0;
     int retainedCount = 0;
     libsumo::Subscription* retainedContext = nullptr;
@@ -1359,14 +1375,13 @@ TraCIServer::postProcessSimulationStep() {
     }
     mySubscriptions.erase(mySubscriptions.begin() + retainedCount, mySubscriptions.end());
     myLastContextSubscription = retainedContext;
-    mySubscriptionCache.reset();
 #ifdef DEBUG_SUBSCRIPTIONS
-    std::cout << "   Initial size of mySubscriptionCache is " << mySubscriptionCache.size()
+    std::cout << "   Initial size of output is " << output.size()
               << "\n   Nr. of active subscriptions = " << activeCount << std::endl;
 #endif
-    mySubscriptionCache.writeInt(activeCount);
+    output.writeInt(activeCount);
 #ifdef DEBUG_SUBSCRIPTIONS
-    std::cout << "   Size after writing an int is " << mySubscriptionCache.size() << std::endl;
+    std::cout << "   Size after writing an int is " << output.size() << std::endl;
 #endif
     for (std::vector<libsumo::Subscription>::iterator i = mySubscriptions.begin(); i != mySubscriptions.end();) {
         const libsumo::Subscription& s = *i;
@@ -1381,17 +1396,13 @@ TraCIServer::postProcessSimulationStep() {
         std::cout << "   Size of into-store for subscription " << s.id
                   << ": " << into.size() << std::endl;
 #endif
-        mySubscriptionCache.writeStorage(into);
+        output.writeStorage(into);
         if (ok) {
             ++i;
         } else {
             i = eraseSubscription(i);
         }
     }
-    myOutputStorage.writeStorage(mySubscriptionCache);
-#ifdef DEBUG_SUBSCRIPTIONS
-    std::cout << "   Size after writing subscriptions is " << mySubscriptionCache.size() << std::endl;
-#endif
 }
 
 

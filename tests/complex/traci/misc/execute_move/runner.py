@@ -34,16 +34,29 @@ def step():
     return s
 
 
+def move():
+    traci.executeMove()
+    speed = traci.vehicle.getSpeed("veh0")
+    print(speed)
+    variable_speed = traci.vehicle.getSubscriptionResults("veh0")[traci.constants.VAR_SPEED]
+    print("Variable subscription matches", variable_speed == speed)
+    context = traci.vehicle.getContextSubscriptionResults("veh0")
+    if "veh0" in context:
+        print("Context subscription matches", context["veh0"][traci.constants.VAR_SPEED] == speed)
+    else:
+        print("Context subscription vehicles", sorted(context))
+
+
 traci.start([sumolib.checkBinary('sumo'), "-c", "sumo.sumocfg"] + sys.argv[1:])
 print("step", step())
+traci.vehicle.subscribe("veh0", [traci.constants.VAR_SPEED])
+traci.vehicle.subscribeContext("veh0", traci.constants.CMD_GET_VEHICLE_VARIABLE, 100, [traci.constants.VAR_SPEED])
 
 print(traci.vehicle.getSpeed("veh0"))
-traci.executeMove()
-print(traci.vehicle.getSpeed("veh0"))
+move()
 print("step", step())
 print(traci.vehicle.getSpeed("veh0"))
-traci.executeMove()
-print(traci.vehicle.getSpeed("veh0"))
+move()
 print("step", step())
 print(traci.vehicle.getSpeed("veh0"))
 
