@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-12 16:56:01.048293 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0310-4f0c2270423d
+<configuration>
+    <infile value="input.railml"/>
+    <output-basename value="out"/>
+</configuration>
+-->
+
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="approach" from="west" to="z-main" shape="0.0,0.0 100.0,0.0" type="mainTrack" distance="0.0" length="100.0">
+    </edge>
+    <edge id="host" from="z-main" to="a-east" shape="100.0,0.0 200.0,0.0" type="sidingTrack" distance="100.0" length="100.0">
+    </edge>
+    <edge id="branch" from="z-main" to="a-east" shape="100.0,0.0 200.0,0.0" type="sidingTrack" distance="100.0" length="100.0">
+    </edge>
+</edges>
