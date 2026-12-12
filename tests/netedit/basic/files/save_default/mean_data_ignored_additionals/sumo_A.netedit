@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02T22:10:31.826509+00:00 by Eclipse SUMO sumo v1.28.0
+-->
+
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="input_net_A.net.xml"/>
+        <additional-files value="sumo_A.dat.add.xml"/>
+    </input>
+
+</sumoConfiguration>
