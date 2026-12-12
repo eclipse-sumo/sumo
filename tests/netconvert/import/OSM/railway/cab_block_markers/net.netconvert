@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-12T13:03:39.421652+00:00 by Eclipse SUMO netconvert v1_29_0+0290-a1481b052
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <osm-files value="osm.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <formats>
+        <osm.railsignals value="DEFAULT,train_protection:type=block_marker,train_protection=DE-ESO:blockkennzeichen"/>
+    </formats>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-362705.63,-5762917.38" convBoundary="0.00,0.00,343.20,9.43" origBoundary="13.000000,52.000000,13.005000,52.000000" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <type id="railway.rail" priority="20" numLanes="1" speed="44.44" allow="rail" oneway="1"/>
+
+    <edge id=":2_0" function="internal">
+        <lane id=":2_0_0" index="0" allow="rail" speed="44.44" length="0.10" shape="68.64,7.54 68.64,7.54"/>
+    </edge>
+    <edge id=":3_0" function="internal">
+        <lane id=":3_0_0" index="0" allow="rail" speed="44.44" length="0.10" shape="137.28,5.66 137.28,5.66"/>
+    </edge>
+    <edge id=":4_0" function="internal">
+        <lane id=":4_0_0" index="0" allow="rail" speed="44.44" length="0.10" shape="205.92,3.77 205.92,3.77"/>
+    </edge>
+    <edge id=":5_0" function="internal">
+        <lane id=":5_0_0" index="0" allow="rail" speed="44.44" length="0.10" shape="274.56,1.88 274.56,1.88"/>
+    </edge>
+
+    <edge id="10#0" from="1" to="2" priority="20" type="railway.rail" spreadType="center">
+        <lane id="10#0_0" index="0" allow="rail" speed="44.44" length="68.67" shape="-0.00,9.43 68.64,7.54"/>
+    </edge>
+    <edge id="10#1" from="2" to="3" priority="20" type="railway.rail" spreadType="center">
+        <lane id="10#1_0" index="0" allow="rail" speed="44.44" length="68.67" shape="68.64,7.54 137.28,5.66"/>
+    </edge>
+    <edge id="10#2" from="3" to="4" priority="20" type="railway.rail" spreadType="center">
+        <lane id="10#2_0" index="0" allow="rail" speed="44.44" length="68.67" shape="137.28,5.66 205.92,3.77"/>
+    </edge>
+    <edge id="10#3" from="4" to="5" priority="20" type="railway.rail" spreadType="center">
+        <lane id="10#3_0" index="0" allow="rail" speed="44.44" length="68.67" shape="205.92,3.77 274.56,1.88"/>
+    </edge>
+    <edge id="10#4" from="5" to="6" priority="20" type="railway.rail" spreadType="center">
+        <lane id="10#4_0" index="0" allow="rail" speed="44.44" length="68.67" shape="274.56,1.88 343.20,0.00"/>
+    </edge>
+
+    <junction id="1" type="dead_end" x="0.00" y="9.43" incLanes="" intLanes="" shape="0.04,11.03 -0.04,7.83"/>
+    <junction id="2" type="rail_signal" x="68.64" y="7.54" incLanes="10#0_0" intLanes=":2_0_0" shape="68.68,9.14 68.60,5.94 68.68,9.14">
+        <request index="0" response="0" foes="0" cont="0"/>
+        <param key="railway:signal:direction" value="forward"/>
+    </junction>
+    <junction id="3" type="rail_signal" x="137.28" y="5.66" incLanes="10#1_0" intLanes=":3_0_0" shape="137.32,7.26 137.24,4.06 137.32,7.26">
+        <request index="0" response="0" foes="0" cont="0"/>
+        <param key="railway:signal:direction" value="forward"/>
+    </junction>
+    <junction id="4" type="rail_signal" x="205.92" y="3.77" incLanes="10#2_0" intLanes=":4_0_0" shape="205.96,5.37 205.88,2.17 205.96,5.37">
+        <request index="0" response="0" foes="0" cont="0"/>
+        <param key="railway:signal:direction" value="forward"/>
+    </junction>
+    <junction id="5" type="rail_signal" x="274.56" y="1.88" incLanes="10#3_0" intLanes=":5_0_0" shape="274.60,3.48 274.52,0.28 274.60,3.48">
+        <request index="0" response="0" foes="0" cont="0"/>
+        <param key="railway:signal:direction" value="forward"/>
+    </junction>
+    <junction id="6" type="dead_end" x="343.20" y="0.00" incLanes="10#4_0" intLanes="" shape="343.16,-1.60 343.24,1.60"/>
+
+    <connection from="10#0" to="10#1" fromLane="0" toLane="0" via=":2_0_0" tl="2" linkIndex="0" dir="s" state="O"/>
+    <connection from="10#1" to="10#2" fromLane="0" toLane="0" via=":3_0_0" tl="3" linkIndex="0" dir="s" state="O"/>
+    <connection from="10#2" to="10#3" fromLane="0" toLane="0" via=":4_0_0" tl="4" linkIndex="0" dir="s" state="O"/>
+    <connection from="10#3" to="10#4" fromLane="0" toLane="0" via=":5_0_0" tl="5" linkIndex="0" dir="s" state="O"/>
+
+    <connection from=":2_0" to="10#1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":3_0" to="10#2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":4_0" to="10#3" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":5_0" to="10#4" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
