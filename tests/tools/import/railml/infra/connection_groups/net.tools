@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-12T16:56:02.127228+00:00 by Eclipse SUMO netconvert v1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="out.tmp.net.xml"/>
+        <connection-files value="out.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.spreadtype value="center"/>
+    </building_defaults>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.limit-turn-speed value="-1"/>
+    </junctions>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" spreadType="center" junctionCornerDetail="5" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,200.00,0.00" origBoundary="0.00,0.00,200.00,0.00" projParameter="!"/>
+
+    <edge id=":z-main_0" function="internal">
+        <lane id=":z-main_0_0" index="0" allow="rail" speed="13.89" length="3.00" shape="98.50,0.00 101.50,0.00"/>
+    </edge>
+    <edge id=":z-main_1" function="internal">
+        <lane id=":z-main_1_0" index="0" allow="rail" speed="13.89" length="3.00" shape="98.50,0.00 101.50,0.00"/>
+    </edge>
+
+    <edge id="approach" from="west" to="z-main" priority="-1" type="mainTrack" length="100.00">
+        <lane id="approach_0" index="0" allow="rail" speed="13.89" length="100.00" shape="0.00,0.00 98.50,0.00"/>
+    </edge>
+    <edge id="branch" from="z-main" to="a-east" priority="-1" type="sidingTrack" length="100.00" distance="100.00">
+        <lane id="branch_0" index="0" allow="rail" speed="13.89" length="100.00" shape="101.50,0.00 200.00,0.00"/>
+    </edge>
+    <edge id="host" from="z-main" to="a-east" priority="-1" type="sidingTrack" length="100.00" distance="100.00">
+        <lane id="host_0" index="0" allow="rail" speed="13.89" length="100.00" shape="101.50,0.00 200.00,0.00"/>
+    </edge>
+
+    <junction id="a-east" type="dead_end" x="200.00" y="0.00" incLanes="branch_0 host_0" intLanes="" shape="200.00,-1.60 200.00,1.60 200.00,-1.60 200.00,1.60"/>
+    <junction id="west" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,1.60 0.00,-1.60"/>
+    <junction id="z-main" type="priority" x="100.00" y="0.00" incLanes="approach_0" intLanes=":z-main_0_0 :z-main_1_0" shape="101.50,1.60 101.50,-1.60 98.50,-1.60 98.50,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+
+    <connection from="approach" to="host" fromLane="0" toLane="0" via=":z-main_0_0" dir="s" state="M"/>
+    <connection from="approach" to="branch" fromLane="0" toLane="0" via=":z-main_1_0" dir="s" state="M"/>
+
+    <connection from=":z-main_0" to="host" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":z-main_1" to="branch" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
