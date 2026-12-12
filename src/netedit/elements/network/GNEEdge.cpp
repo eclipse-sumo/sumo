@@ -2123,7 +2123,7 @@ GNEEdge::addLane(GNELane* lane, const NBEdge::Lane& laneAttrs, bool recomputeCon
 
 
 void
-GNEEdge::removeLane(GNELane* lane, bool recomputeConnections) {
+GNEEdge::removeLane(GNELane* lane, bool recomputeConnections, bool undoUnconnectedInsertion) {
     if (getChildLanes().size() == 0) {
         throw ProcessError("Should not remove the last " + toString(SUMO_TAG_LANE) + " from an " + getTagStr());
     }
@@ -2139,7 +2139,9 @@ GNEEdge::removeLane(GNELane* lane, bool recomputeConnections) {
     myNet->getViewParent()->getInspectorFrame()->getHierarchicalElementTree()->removeCurrentEditedAttributeCarrier(lane);
     // Delete lane of edge's container
     // unless the connections are fully recomputed, existing indices must be shifted
-    myNBEdge->deleteLane(lane->getIndex(), recomputeConnections, !recomputeConnections);
+    if (!undoUnconnectedInsertion || !myNBEdge->removeUnconnectedLane(lane->getIndex())) {
+        myNBEdge->deleteLane(lane->getIndex(), recomputeConnections, !recomputeConnections);
+    }
     lane->decRef("GNEEdge::removeLane");
     // delete lane from edge
     GNEHierarchicalElement::removeChild(this, lane);

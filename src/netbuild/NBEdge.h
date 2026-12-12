@@ -47,6 +47,7 @@
 class NBNode;
 class NBConnection;
 class NBNodeCont;
+class NBTrafficLightDefinition;
 class NBEdgeCont;
 class OutputDevice;
 class GNELane;
@@ -1353,6 +1354,9 @@ public:
     /// @brief delete lane
     void deleteLane(int index, bool recompute, bool shiftIndices);
 
+    /// @brief Remove an inserted lane and shift existing links if it has no connections.
+    bool removeUnconnectedLane(int index);
+
     /// @brief add lane
     void addLane(int index, bool recomputeShape, bool recomputeConnections, bool shiftIndices);
 
@@ -1714,6 +1718,12 @@ private:
     void computeLaneShapes();
 
 private:
+    /// @brief Shift the indices on retained lane connections and traffic light links.
+    void shiftLaneIndices(int threshold, int offset, const std::set<NBTrafficLightDefinition*>& controllers);
+
+    /// @brief Return the distinct traffic light definitions controlling either endpoint.
+    std::set<NBTrafficLightDefinition*> getEndpointTrafficLights() const;
+
     /** @brief Initialization routines common to all constructors
      *
      * Checks whether the number of lanes>0, whether the junction's from-
