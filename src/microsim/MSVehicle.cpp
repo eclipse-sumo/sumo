@@ -8067,11 +8067,17 @@ MSVehicle::setExitManoeuvre() {
  * methods of MSVehicle::manoeuvre
  * ----------------------------------------------------------------------- */
 
-MSVehicle::Manoeuvre::Manoeuvre() : myManoeuvreStop(""), myManoeuvreStartTime(0), myManoeuvreCompleteTime(0), myManoeuvreType(MSVehicle::MANOEUVRE_NONE), myGUIIncrement(0) {}
+MSVehicle::Manoeuvre::Manoeuvre() :
+    myManoeuvreParkingArea(nullptr),
+    myManoeuvreStartTime(0),
+    myManoeuvreCompleteTime(0),
+    myManoeuvreType(MSVehicle::MANOEUVRE_NONE),
+    myGUIIncrement(0) {
+}
 
 
 MSVehicle::Manoeuvre::Manoeuvre(const Manoeuvre& manoeuvre) {
-    myManoeuvreStop = manoeuvre.myManoeuvreStop;
+    myManoeuvreParkingArea = manoeuvre.myManoeuvreParkingArea;
     myManoeuvreStartTime = manoeuvre.myManoeuvreStartTime;
     myManoeuvreCompleteTime = manoeuvre.myManoeuvreCompleteTime;
     myManoeuvreType = manoeuvre.myManoeuvreType;
@@ -8081,7 +8087,7 @@ MSVehicle::Manoeuvre::Manoeuvre(const Manoeuvre& manoeuvre) {
 
 MSVehicle::Manoeuvre&
 MSVehicle::Manoeuvre::operator=(const Manoeuvre& manoeuvre) {
-    myManoeuvreStop = manoeuvre.myManoeuvreStop;
+    myManoeuvreParkingArea = manoeuvre.myManoeuvreParkingArea;
     myManoeuvreStartTime = manoeuvre.myManoeuvreStartTime;
     myManoeuvreCompleteTime = manoeuvre.myManoeuvreCompleteTime;
     myManoeuvreType = manoeuvre.myManoeuvreType;
@@ -8092,7 +8098,7 @@ MSVehicle::Manoeuvre::operator=(const Manoeuvre& manoeuvre) {
 
 bool
 MSVehicle::Manoeuvre::operator!=(const Manoeuvre& manoeuvre) {
-    return (myManoeuvreStop != manoeuvre.myManoeuvreStop ||
+    return (myManoeuvreParkingArea != manoeuvre.myManoeuvreParkingArea ||
             myManoeuvreStartTime != manoeuvre.myManoeuvreStartTime ||
             myManoeuvreCompleteTime != manoeuvre.myManoeuvreCompleteTime ||
             myManoeuvreType != manoeuvre.myManoeuvreType ||
@@ -8145,8 +8151,7 @@ MSVehicle::Manoeuvre::configureEntryManoeuvre(MSVehicle* veh) {
     if (abs(GUIAngle) < 0.1) {
         GUIAngle = -0.1;    // Wiggle vehicle on parallel entry
     }
-    myManoeuvreVehicleID = veh->getID();
-    myManoeuvreStop = stop.parkingarea->getID();
+    myManoeuvreParkingArea = stop.parkingarea;
     myManoeuvreType = MSVehicle::MANOEUVRE_ENTRY;
     myManoeuvreStartTime = currentTime;
     myManoeuvreCompleteTime = currentTime + veh->myType->getEntryManoeuvreTime(manoeuverAngle);
@@ -8155,7 +8160,7 @@ MSVehicle::Manoeuvre::configureEntryManoeuvre(MSVehicle* veh) {
 #ifdef DEBUG_STOPS
     if (veh->isSelected()) {
         std::cout << "ENTRY manoeuvre start: vehicle=" << veh->getID() << " Manoeuvre Angle=" << manoeuverAngle << " Rotation angle=" << RAD2DEG(GUIAngle) << " Road Angle" << RAD2DEG(veh->getAngle()) << " increment=" << RAD2DEG(myGUIIncrement) << " currentTime=" << currentTime <<
-                  " endTime=" << myManoeuvreCompleteTime << " manoeuvre time=" << myManoeuvreCompleteTime - currentTime << " parkArea=" << myManoeuvreStop << std::endl;
+                  " endTime=" << myManoeuvreCompleteTime << " manoeuvre time=" << myManoeuvreCompleteTime - currentTime << " parkArea=" << myManoeuvreParkingArea->getID() << std::endl;
     }
 #endif
 
@@ -8179,14 +8184,14 @@ MSVehicle::Manoeuvre::configureExitManoeuvre(MSVehicle* veh) {
 
     const SUMOTime currentTime = MSNet::getInstance()->getCurrentTimeStep();
 
-    int manoeuverAngle = veh->getCurrentParkingArea()->getManoeuverAngle(*veh);
-    double GUIAngle = veh->getCurrentParkingArea()->getGUIAngle(*veh);
+    const MSParkingArea* parkingArea = veh->getCurrentParkingArea();
+    int manoeuverAngle = parkingArea->getManoeuverAngle(*veh);
+    double GUIAngle = parkingArea->getGUIAngle(*veh);
     if (abs(GUIAngle) < 0.1) {
         GUIAngle = 0.1;    // Wiggle vehicle on parallel exit
     }
 
-    myManoeuvreVehicleID = veh->getID();
-    myManoeuvreStop = veh->getCurrentParkingArea()->getID();
+    myManoeuvreParkingArea = parkingArea;
     myManoeuvreType = MSVehicle::MANOEUVRE_EXIT;
     myManoeuvreStartTime = currentTime;
     myManoeuvreCompleteTime = currentTime + veh->myType->getExitManoeuvreTime(manoeuverAngle);
@@ -8198,7 +8203,7 @@ MSVehicle::Manoeuvre::configureExitManoeuvre(MSVehicle* veh) {
 #ifdef DEBUG_STOPS
     if (veh->isSelected()) {
         std::cout << "EXIT manoeuvre start: vehicle=" << veh->getID() << " Manoeuvre Angle=" << manoeuverAngle  << " increment=" << RAD2DEG(myGUIIncrement) << " currentTime=" << currentTime
-                  << " endTime=" << myManoeuvreCompleteTime << " manoeuvre time=" << myManoeuvreCompleteTime - currentTime << " parkArea=" << myManoeuvreStop << std::endl;
+                  << " endTime=" << myManoeuvreCompleteTime << " manoeuvre time=" << myManoeuvreCompleteTime - currentTime << " parkArea=" << myManoeuvreParkingArea->getID() << std::endl;
     }
 #endif
 
@@ -8215,7 +8220,7 @@ MSVehicle::Manoeuvre::entryManoeuvreIsComplete(MSVehicle* veh) {
     MSStop* currentStop = &veh->myStops.front();
     if (currentStop->parkingarea == nullptr) {
         return true;
-    } else if (currentStop->parkingarea->getID() != myManoeuvreStop || MSVehicle::MANOEUVRE_ENTRY != myManoeuvreType) {
+    } else if (currentStop->parkingarea != myManoeuvreParkingArea || MSVehicle::MANOEUVRE_ENTRY != myManoeuvreType) {
         if (configureEntryManoeuvre(veh)) {
             MSNet::getInstance()->informVehicleStateListener(veh, MSNet::VehicleState::MANEUVERING);
             return (false);
