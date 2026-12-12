@@ -309,6 +309,12 @@ protected:
     void addBikelane(GNEEdge* edge, const std::string& bikelaneWidth) const;
 
 private:
+    /// @brief Create the next edge with the optional custom ID.
+    GNEEdge* createEdge(GNEJunction* source, GNEJunction* destination, const std::string& id);
+
+    /// @brief Optional ID for the next edge.
+    FXTextField* myEdgeIDTextField = nullptr;
+
     /// @brief source junction for new edge
     GNEJunction* myJunctionSource;
 };
