@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="https://www.railml.org/schemas/2021"
+           targetNamespace="https://www.railml.org/schemas/2021" elementFormDefault="qualified">
+  <xs:element name="railml">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:choice maxOccurs="unbounded">
+          <xs:any namespace="##targetNamespace" processContents="skip"/>
+          <xs:any namespace="##other" processContents="strict"/>
+        </xs:choice>
+      </xs:sequence>
+      <xs:attribute name="version" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
