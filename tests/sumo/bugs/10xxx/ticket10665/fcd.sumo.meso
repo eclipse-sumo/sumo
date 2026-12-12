@@ -861,6 +861,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="SN.3"/>
         <vehicle id="SN.4"/>
         <vehicle id="SN.5"/>
+        <vehicle id="WE.10"/>
         <vehicle id="WE.11"/>
         <vehicle id="WE.12"/>
         <vehicle id="WE.13"/>
@@ -873,6 +874,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="SN.3"/>
         <vehicle id="SN.4"/>
         <vehicle id="SN.5"/>
+        <vehicle id="WE.10"/>
+        <vehicle id="WE.11"/>
         <vehicle id="WE.12"/>
         <vehicle id="WE.13"/>
         <vehicle id="WE.14"/>
@@ -884,6 +887,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="SN.3"/>
         <vehicle id="SN.4"/>
         <vehicle id="SN.5"/>
+        <vehicle id="WE.12"/>
         <vehicle id="WE.13"/>
         <vehicle id="WE.14"/>
         <vehicle id="WE.15"/>
@@ -894,6 +898,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="SN.3"/>
         <vehicle id="SN.4"/>
         <vehicle id="SN.5"/>
+        <vehicle id="WE.12"/>
+        <vehicle id="WE.13"/>
         <vehicle id="WE.14"/>
         <vehicle id="WE.15"/>
         <vehicle id="WE.16"/>
@@ -903,6 +909,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="SN.3"/>
         <vehicle id="SN.4"/>
         <vehicle id="SN.5"/>
+        <vehicle id="WE.13"/>
+        <vehicle id="WE.14"/>
         <vehicle id="WE.15"/>
         <vehicle id="WE.16"/>
     </timestep>
@@ -911,6 +919,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="SN.3"/>
         <vehicle id="SN.4"/>
         <vehicle id="SN.5"/>
+        <vehicle id="WE.14"/>
+        <vehicle id="WE.15"/>
         <vehicle id="WE.16"/>
     </timestep>
     <timestep time="69.00">
@@ -918,6 +928,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="SN.3"/>
         <vehicle id="SN.4"/>
         <vehicle id="SN.5"/>
+        <vehicle id="WE.15"/>
         <vehicle id="WE.16"/>
     </timestep>
     <timestep time="70.00">
@@ -1249,6 +1260,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="WE.21"/>
     </timestep>
     <timestep time="100.00">
+        <vehicle id="SN.4"/>
         <vehicle id="SN.5"/>
         <vehicle id="SN.6"/>
         <vehicle id="SN.7"/>
@@ -1268,6 +1280,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="WE.21"/>
     </timestep>
     <timestep time="102.00">
+        <vehicle id="SN.6"/>
+        <vehicle id="SN.7"/>
         <vehicle id="WE.17"/>
         <vehicle id="WE.18"/>
         <vehicle id="WE.19"/>
@@ -1275,6 +1289,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="WE.21"/>
     </timestep>
     <timestep time="103.00">
+        <vehicle id="SN.7"/>
         <vehicle id="WE.17"/>
         <vehicle id="WE.18"/>
         <vehicle id="WE.19"/>
@@ -1566,11 +1581,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="WE.21"/>
     </timestep>
     <timestep time="145.00">
+        <vehicle id="WE.19"/>
         <vehicle id="WE.20"/>
         <vehicle id="WE.21"/>
     </timestep>
     <timestep time="146.00">
         <vehicle id="WE.21"/>
     </timestep>
-    <timestep time="147.00"/>
+    <timestep time="147.00">
+        <vehicle id="WE.21"/>
+    </timestep>
+    <timestep time="148.00"/>
 </fcd-export>

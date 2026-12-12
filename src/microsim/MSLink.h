@@ -441,6 +441,21 @@ public:
      */
     void setTLState(LinkState state, SUMOTime t);
 
+    /// @brief Whether this signal can record road-queue discharge state.
+    bool isMesoRoadSignal() const;
+
+    /// @brief Record an attempted mesoscopic movement blocked by a red signal.
+    void notifyMesoBlockedBySignal();
+
+    /// @brief The latest green release time, or a sentinel for the current red.
+    SUMOTime getMesoRedState() const {
+        return myMesoRedState;
+    }
+
+    void setMesoRedState(SUMOTime value) {
+        myMesoRedState = value;
+    }
+
     /** @brief Sets the currently active tlLogic
      * @param[in] logic The currently active logic
      */
@@ -815,6 +830,9 @@ private:
 
     /// @brief The time of the last state change
     SUMOTime myLastStateChange;
+
+    // MAX marks an observed red block; MIN marks the absence of a release.
+    SUMOTime myMesoRedState = SUMOTime_MIN;
 
     /// @brief An abstract (hopefully human readable) definition of the link's direction
     LinkDirection myDirection;
