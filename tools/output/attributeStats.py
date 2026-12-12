@@ -40,34 +40,51 @@ from sumolib.statistics import setPrecision, identity  # noqa
 
 
 def find_elements(datafiles, attributes):
-    attr2elem = {}
-    elem2level = {}
+    requested = set(attributes)
+    if not requested:
+        return {}
+    matches = {}
+    alternatives = {}
     for fname in datafiles:
         level = 0
+        openMatches = []
+        endLevel = None
         with sumolib.openz(fname, 'rb') as xmlf:
             for event, elem in ET.iterparse(xmlf, events=("start", "end")):
-                if event == "start":
-                    level += 1
-                    for attr in attributes:
-                        if attr in elem.keys():
-                            elem2level[elem.tag] = level
-                            if attr in attr2elem:
-                                oldTag = attr2elem[attr]
-                                if oldTag != elem.tag:
-                                    if elem2level[oldTag] < level:
-                                        attr2elem[attr] = elem.tag
-                                    print("Warning: found attribute '%s' in element '%s' (level %s) and "
-                                          "element '%s' (level %s). Using '%s'." %
-                                          (attr, oldTag, elem2level[oldTag], elem.tag, level, attr2elem[attr]),
-                                          file=sys.stderr)
-                            else:
-                                attr2elem[attr] = elem.tag
-                    if len(attr2elem) == len(attributes):
-                        return attr2elem
-                elif event == "end":
-                    level -= 1
+                if event == "end":
                     elem.clear()
-    return attr2elem
+                    if level == endLevel:
+                        break
+                    if openMatches and level == openMatches[-1]:
+                        openMatches.pop()
+                    level -= 1
+                    continue
+
+                level += 1
+                found = requested.intersection(elem.attrib)
+                if not found:
+                    continue
+                openMatches.append(level)
+                for attr in found:
+                    previous = matches.get(attr)
+                    if previous is None or level > previous[1]:
+                        if previous is not None and elem.tag != previous[0]:
+                            alternatives[attr] = previous
+                        matches[attr] = (elem.tag, level)
+                    elif elem.tag != previous[0]:
+                        alternatives.setdefault(attr, (elem.tag, level))
+                if endLevel is None and len(matches) == len(requested):
+                    # Finish the outermost matching subtree before choosing its tags.
+                    endLevel = openMatches[0]
+        if endLevel is not None:
+            break
+
+    for attr, (otherTag, otherLevel) in sorted(alternatives.items()):
+        tag, level = matches[attr]
+        print("Warning: found attribute '%s' in element '%s' (level %s) and "
+              "element '%s' (level %s). Using '%s'." % (attr, otherTag, otherLevel, tag, level, tag),
+              file=sys.stderr)
+    return {attr: tag for attr, (tag, _) in matches.items()}
 
 
 def get_options():
