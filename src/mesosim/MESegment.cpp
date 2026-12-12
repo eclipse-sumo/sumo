@@ -551,8 +551,12 @@ MESegment::updateMesoPositions() const {
     const double lanesCovered = numQueues() == 1
                                 ? std::round(getCapacity() / segLength) : 1.;
     const double now = SIMTIME;
+    // Keep a snapshot when rendering or rerouting can run on another thread.
+    const bool snapshotQueues = MSNet::getInstance()->isGUINet() || MSGlobals::gNumThreads > 1;
     for (int qIdx = 0; qIdx < numQueues(); ++qIdx) {
-        const std::vector<MEVehicle*> queue = getQueue(qIdx);
+        const auto& vehicles = getQueue(qIdx);
+        const auto snapshot = snapshotQueues ? vehicles : std::vector<MEVehicle*>();
+        const auto& queue = snapshotQueues ? snapshot : vehicles;
         const int queueSize = (int)queue.size();
         SUMOTime earliestExitTime = getQueueBlockTime(qIdx);
         int overlap = 0;
