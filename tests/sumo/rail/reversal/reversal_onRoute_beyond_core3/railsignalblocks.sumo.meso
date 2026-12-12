@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-04-10T15:40:45.179415+01:00 by Eclipse SUMO sumo v1_26_0+1071-50994ad4b6b
+<!-- generated on 2026-12-11T19:40:30.834690+01:00 by Eclipse SUMO sumo v1_29_0+0238-deb71f93e85
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -26,6 +26,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <processing>
         <time-to-teleport.railsignal-deadlock value="200"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
     </processing>
 
@@ -67,18 +69,18 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                     <siding start="E5" end="E6" length="163.36"/>
                     <siding start="E12" end="E13" length="163.36"/>
                 </sidings>
-                <sidings foe="J13.0.0">
-                    <siding start="E5" end="E6" length="163.36"/>
-                    <siding start="E12" end="E13" length="163.36"/>
-                </sidings>
-                <sidings foe="J5.0.0">
-                    <siding start="E5" end="E6" length="163.36"/>
-                </sidings>
                 <sidings foe="J7.0.0">
                     <siding start="E5" end="E6" length="163.36"/>
                     <siding start="E12" end="E13" length="163.36"/>
                 </sidings>
+                <sidings foe="J13.0.0">
+                    <siding start="E5" end="E6" length="163.36"/>
+                    <siding start="E12" end="E13" length="163.36"/>
+                </sidings>
                 <sidings foe="J9.0">
+                    <siding start="E5" end="E6" length="163.36"/>
+                </sidings>
+                <sidings foe="J5.0.0">
                     <siding start="E5" end="E6" length="163.36"/>
                 </sidings>
             </driveWay>
@@ -100,12 +102,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                     <siding start="-E10" end="-E10" length="144.64"/>
                     <siding start="-E3" end="-E3" length="144.64" intermediateEnds="-E8"/>
                 </sidings>
+                <sidings foe="J7.0.0">
+                    <siding start="-E10" end="-E10" length="144.64"/>
+                </sidings>
                 <sidings foe="J1.0.0">
                     <siding start="-E10" end="-E10" length="144.64"/>
                     <siding start="-E3" end="-E3" length="144.64" intermediateEnds="-E8"/>
-                </sidings>
-                <sidings foe="J7.0.0">
-                    <siding start="-E10" end="-E10" length="144.64"/>
                 </sidings>
             </driveWay>
             <subDriveWay id="J13.0.0" vehicle="" edges="E14 E11 -E11">
@@ -204,18 +206,18 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <siding start="E5" end="E6" length="163.36"/>
                 <siding start="E12" end="E13" length="163.36"/>
             </sidings>
-            <sidings foe="J13.0.0">
-                <siding start="E5" end="E6" length="163.36"/>
-                <siding start="E12" end="E13" length="163.36" intermediateEnds="E6"/>
-            </sidings>
-            <sidings foe="J5.0.0">
-                <siding start="E5" end="E6" length="163.36"/>
-            </sidings>
             <sidings foe="J7.0.0">
                 <siding start="E5" end="E6" length="163.36"/>
                 <siding start="E12" end="E13" length="163.36" intermediateEnds="E6"/>
             </sidings>
+            <sidings foe="J13.0.0">
+                <siding start="E5" end="E6" length="163.36"/>
+                <siding start="E12" end="E13" length="163.36" intermediateEnds="E6"/>
+            </sidings>
             <sidings foe="J9.0">
+                <siding start="E5" end="E6" length="163.36"/>
+            </sidings>
+            <sidings foe="J5.0.0">
                 <siding start="E5" end="E6" length="163.36"/>
             </sidings>
         </driveWay>

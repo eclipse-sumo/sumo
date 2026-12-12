@@ -432,6 +432,25 @@ MSRoutingEngine::buildCCHRefVehicle(const MSVehicleType* type, int slot) {
 
 
 void
+MSRoutingEngine::applyTimePenalty(const MSEdge* e) {
+    const int id = e->getNumericalID();
+    if (MSGlobals::gUseMesoSim && !e->isDelayed() && id < (int)myEdgeSpeeds.size()) {
+        // edges without vehicles are not adapted, but in meso their speed includes the penalty
+        myEdgeSpeeds[id] = e->getMeanSpeed();
+        if (myAdaptationSteps > 0) {
+            myPastEdgeSpeeds[id].assign(myAdaptationSteps, myEdgeSpeeds[id]);
+        }
+        if (id < (int)myEdgeBikeSpeeds.size()) {
+            myEdgeBikeSpeeds[id] = myEdgeSpeeds[id];
+            if (myAdaptationSteps > 0) {
+                myPastEdgeBikeSpeeds[id].assign(myAdaptationSteps, myEdgeSpeeds[id]);
+            }
+        }
+    }
+}
+
+
+void
 MSRoutingEngine::invalidateCCHEdge(const MSEdge* e) {
     if (myCCHGraph == nullptr) {
         return;
@@ -510,6 +529,10 @@ MSRoutingEngine::getFreeflowCCHMetric(SUMOVehicleClass /* vClass */, SUMOTime /*
 double
 MSRoutingEngine::patchSpeedForTurns(const MSEdge* edge, double currSpeed) {
     const double length = edge->getLength();
+    // Mesoscopic segment events may coincide when travel takes less than one millisecond.
+    const double minTravelTime = MSGlobals::gUseMesoSim
+                                 ? MAX2(NUMERICAL_EPS, edge->getMinimumTravelTime(nullptr))
+                                 : NUMERICAL_EPS;
     double maxSpeed = 0;
     for (const auto& pair : edge->getViaSuccessors()) {
         if (pair.second == nullptr) {
@@ -517,7 +540,7 @@ MSRoutingEngine::patchSpeedForTurns(const MSEdge* edge, double currSpeed) {
         }
         TimeAndCount& tc = myEdgeTravelTimes[pair.second->getNumericalID()];
         if (tc.second > 0) {
-            const double avgSpeed = length / STEPS2TIME(tc.first / tc.second);
+            const double avgSpeed = length / MAX2(minTravelTime, STEPS2TIME(tc.first / tc.second));
             maxSpeed = MAX2(avgSpeed, maxSpeed);
         }
     }
@@ -531,22 +554,20 @@ MSRoutingEngine::patchSpeedForTurns(const MSEdge* edge, double currSpeed) {
             const int iid = pair.second->getNumericalID();
             TimeAndCount& tc = myEdgeTravelTimes[iid];
             if (tc.second > 0) {
-                const double avgSpeed = length / STEPS2TIME(tc.first / tc.second);
+                const double avgSpeed = length / MAX2(minTravelTime, STEPS2TIME(tc.first / tc.second));
                 if (avgSpeed < correctedSpeed) {
                     double internalTT = pair.second->getLength() / pair.second->getSpeedLimit();
                     internalTT += (length / avgSpeed - length / correctedSpeed) * MSGlobals::gWeightsSeparateTurns;
                     const double origInternalSpeed = myEdgeSpeeds[iid];
                     const double newInternalSpeed = pair.second->getLength() / internalTT;
-                    const double origCurrSpeed = myPastEdgeSpeeds[iid][myAdaptationStepsIndex];
-
                     myEdgeSpeeds[iid] = newInternalSpeed;
-                    // to ensure myEdgeSpeed reverts to the speed limit
-                    // when there are no updates, we also have to patch
-                    // myPastEdgeSpeeds with a virtual value that is consistent
-                    // with the updated speed
-                    // note: internal edges were handled before the normal ones
-                    const double virtualSpeed = (newInternalSpeed - (origInternalSpeed - origCurrSpeed / myAdaptationSteps)) * myAdaptationSteps;
-                    myPastEdgeSpeeds[iid][myAdaptationStepsIndex] = virtualSpeed;
+                    if (myAdaptationSteps > 0) {
+                        const double origCurrSpeed = myPastEdgeSpeeds[iid][myAdaptationStepsIndex];
+                        // Keep the moving average consistent so it can return to free flow.
+                        // Internal edges were handled before the normal ones.
+                        const double virtualSpeed = (newInternalSpeed - (origInternalSpeed - origCurrSpeed / myAdaptationSteps)) * myAdaptationSteps;
+                        myPastEdgeSpeeds[iid][myAdaptationStepsIndex] = virtualSpeed;
+                    }
 
 #ifdef DEBUG_SEPARATE_TURNS
                     if (DEBUG_COND(pair.second->getLanes()[0])) {
@@ -557,9 +578,7 @@ MSRoutingEngine::patchSpeedForTurns(const MSEdge* edge, double currSpeed) {
                                   << " avgSpeed=" << avgSpeed
                                   << " internalTT=" << internalTT
                                   << " internalSpeed=" << origInternalSpeed
-                                  << " newInternalSpeed=" << newInternalSpeed
-                                  << " virtualSpeed=" << virtualSpeed
-                                  << "\n";
+                                  << " newInternalSpeed=" << newInternalSpeed << "\n";
                     }
 #endif
                 }

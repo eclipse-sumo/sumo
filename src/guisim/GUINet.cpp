@@ -599,6 +599,12 @@ GUINet::lock() {
 }
 
 
+bool
+GUINet::try_lock() {
+    return myLock.trylock();
+}
+
+
 void
 GUINet::unlock() {
     myLock.unlock();
