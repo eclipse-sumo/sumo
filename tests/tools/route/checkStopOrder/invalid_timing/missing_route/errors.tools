@@ -1,0 +1,4 @@
+usage: checkStopOrder.py [-h] [-c FILE] [-C FILE] [--save-template FILE]
+                         -r ROUTEFILES [-H] [-p] [--until-from-duration]
+                         [--filter-ids FILTERIDS] [--stop-table STOPTABLE]
+checkStopOrder.py: error: the following arguments are required: -r/--route-files

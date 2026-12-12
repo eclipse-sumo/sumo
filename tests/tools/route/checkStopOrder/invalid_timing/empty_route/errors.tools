@@ -1,0 +1,4 @@
+usage: checkStopOrder.py [-h] [-c FILE] [-C FILE] [--save-template FILE]
+                         -r ROUTEFILES [-H] [-p] [--until-from-duration]
+                         [--filter-ids FILTERIDS] [--stop-table STOPTABLE]
+checkStopOrder.py: error: --route-files requires a comma-separated list of nonempty filenames
