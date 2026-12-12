@@ -1,0 +1,2 @@
+-n net.net.xml -a input_additional.add.xml --route-file out.rou.xml
+--persontrips --persontrip.modes public --fringe-factor max -b 0 -e 61 -p 60

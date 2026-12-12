@@ -28,6 +28,7 @@
 #include <algorithm>
 #include <cassert>
 #include <iterator>
+#include <utils/common/StringUtils.h>
 #include <utils/router/IntermodalRouter.h>
 #include <utils/sysframe/SystemFrame.h>
 #include <microsim/devices/MSDevice_Routing.h>
@@ -455,6 +456,59 @@ MSInsertionControl::getFlowPars(const std::string& id) const {
     }
     return nullptr;
 }
+
+const SUMOVehicleParameter*
+MSInsertionControl::getFlowVehiclePars(const std::string& id, SUMOTime& depart) const {
+    const auto separator = id.rfind('.');
+    if (separator == std::string::npos) {
+        return nullptr;
+    }
+    const std::string flowID = id.substr(0, separator);
+    if (!hasFlow(flowID)) {
+        return nullptr;
+    }
+    const std::string suffix = id.substr(separator + 1);
+    if (!StringUtils::isInt(suffix)) {
+        return nullptr;
+    }
+    const int index = StringUtils::toInt(suffix);
+    if (index < 0 || index == std::numeric_limits<int>::max() || toString(index) != suffix) {
+        return nullptr;
+    }
+    for (const Flow& flow : myFlows) {
+        const SUMOVehicleParameter& pars = *flow.pars;
+        if (pars.id != flowID) {
+            continue;
+        }
+        // Use the current flow state because earlier emissions can have been skipped
+        // at simulation begin or loaded from a state file.
+        if (index < flow.index || pars.repetitionProbability >= 0 || pars.repetitionOffset < 0
+                || flow.scale * myVehicleControl.getScale() != 1 || myMaxRandomDepartOffset > 0
+                || !MSRoute::hasRoute(pars.routeid)
+                || (pars.departProcedure != DepartDefinition::GIVEN && pars.departProcedure != DepartDefinition::BEGIN)) {
+            return nullptr;
+        }
+        const int repetitions = index - flow.index;
+        // A simulation end used as a default does not invalidate scheduled vehicles.
+        const bool endsWithSimulation = !pars.wasSet(VEHPARS_END_SET)
+                                        && pars.repetitionEnd == string2time(OptionsCont::getOptions().getString("end"));
+        const bool boundedCount = !endsWithSimulation || pars.wasSet(VEHPARS_NUMBER_SET);
+        const SUMOTime latest = SUMOTime_MAX_PERIOD - DELTA_T;
+        const SUMOTime lastDepart = endsWithSimulation ? latest : MIN2(pars.repetitionEnd, latest);
+        if ((boundedCount && repetitions >= pars.repetitionNumber - pars.repetitionsDone) || lastDepart < 0
+                || pars.repetitionTotalOffset < 0 || pars.depart > lastDepart - pars.repetitionTotalOffset) {
+            return nullptr;
+        }
+        const SUMOTime firstDepart = pars.depart + pars.repetitionTotalOffset;
+        if (firstDepart < 0 || (pars.repetitionOffset > 0 && repetitions > (lastDepart - firstDepart) / pars.repetitionOffset)) {
+            return nullptr;
+        }
+        depart = firstDepart + repetitions * pars.repetitionOffset;
+        return &pars;
+    }
+    return nullptr;
+}
+
 
 SUMOVehicle*
 MSInsertionControl::getLastFlowVehicle(const std::string& id) const {

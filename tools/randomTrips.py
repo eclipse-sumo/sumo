@@ -26,8 +26,11 @@ import sys
 import random
 import bisect
 import subprocess
+import tempfile
 from collections import defaultdict
 import math
+from xml.dom import minidom
+from xml.etree import ElementTree
 
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
@@ -860,6 +863,194 @@ def getElement(options):
             return "trip"
 
 
+def transit_stop_id(element):
+    return element.get("busStop") or element.get("trainStop")
+
+
+def transit_route_choices(element, routes):
+    if element is None:
+        return [None]
+    if element.tag == "routeDistribution":
+        alternatives = element.findall("route") + [
+            routes.get(route_id) for route_id in element.get("routes", "").split()]
+        return [route for alternative in alternatives for route in transit_route_choices(alternative, routes)]
+    return [routes.get(element.get("refId"), element)]
+
+
+def transit_time_ms(value):
+    seconds = parseTime(value)
+    if seconds is None or not math.isfinite(seconds) or seconds < 0:
+        raise ValueError("Invalid scheduled departure time")
+    return int(1000 * seconds + 0.5)
+
+
+def first_transit_stop(service, route, stop_ids, depart):
+    route_stops = [] if route is None else route.findall("stop")
+    service_stops = service.findall("stop")
+    offset = depart if service.tag == "flow" or service.get("route") else 0
+    schedule = [(stop, offset) for stop in route_stops] + [(stop, 0) for stop in service_stops]
+    if service.tag == "flow":
+        # Flows contribute their route stops and then their own stops.
+        ordered = schedule
+    else:
+        # Match the order used when DUARouter adds stops to a vehicle.
+        ordered = []
+        for stop, offset in schedule:
+            index = stop.get("index", "end")
+            if index in ("end", "fit"):
+                ordered.append((stop, offset))
+            else:
+                ordered.insert(int(index), (stop, offset))
+    for stop, offset in ordered:
+        stop_id = transit_stop_id(stop)
+        if stop_id:
+            until = stop.get("until")
+            if stop_id in stop_ids and until is not None:
+                return stop_id, offset + transit_time_ms(until)
+            break
+    return None
+
+
+def transit_headway(service, begin):
+    if service.get("period") is not None:
+        return transit_time_ms(service.get("period"))
+    if service.get("vehsPerHour") is not None:
+        return int(3600000 / float(service.get("vehsPerHour")) + 0.5)
+    if service.get("number") is not None:
+        end = transit_time_ms(service.get("end")) if service.get("end") is not None else begin + 86400000
+        return (end - begin) // int(service.get("number"))
+    return 0
+
+
+def transit_first_stops(additional_files):
+    pending = [path.strip() for path in additional_files.split(",") if path.strip()]
+    elements = []
+    seen = set()
+    while pending:
+        path = os.path.abspath(pending.pop())
+        if path in seen:
+            continue
+        seen.add(path)
+        with openz(path, "rb") as source:
+            for element in ElementTree.parse(source).getroot():
+                if element.tag == "include":
+                    pending.append(os.path.join(os.path.dirname(path), element.get("href")))
+                else:
+                    elements.append(element)
+    stop_ids = {element.get("id") for element in elements if element.tag in ("busStop", "trainStop")}
+    routes = {element.get("id"): element for element in elements
+              if element.tag in ("route", "routeDistribution")}
+    vehicles = {}
+    flows = {}
+    for service in elements:
+        if service.tag not in ("vehicle", "trip", "flow") or service.get("line") in (None, "", "taxi"):
+            continue
+        flow = service.tag == "flow"
+        if flow and (service.get("probability") is not None or service.get("period", "").startswith("exp(")):
+            continue
+        try:
+            depart = transit_time_ms(service.get("begin" if flow else "depart", "0"))
+            inline = next((child for child in service if child.tag in ("route", "routeDistribution")), None)
+            route = inline if inline is not None else routes.get(service.get("route"))
+            first_stops = {first_transit_stop(service, alternative, stop_ids, depart)
+                           for alternative in transit_route_choices(route, routes)}
+            headway = transit_headway(service, depart) if flow else 0
+            count = int(service.get("number", "2147483647")) if flow else 1
+            end = transit_time_ms(service.get("end")) if flow and service.get("end") is not None else float("inf")
+        except (ValueError, ZeroDivisionError):
+            continue
+        if len(first_stops) == 1 and None not in first_stops:
+            (flows if flow else vehicles)[service.get("id")] = (*first_stops.pop(), depart, headway, count, end)
+    return vehicles, flows
+
+
+def board_fringe_riders(routefile, additional_files, fringe_origins):
+    vehicles, flows = transit_first_stops(additional_files)
+    if not vehicles and not flows:
+        return
+    with openz(routefile, "rb") as source:
+        document = minidom.parse(source)
+    root = document.documentElement
+    elements = [child for child in root.childNodes if child.nodeType == child.ELEMENT_NODE]
+    triggered = []
+    for person in elements:
+        person_id = person.getAttribute("id")
+        if person.tagName != "person" or person_id not in fringe_origins:
+            continue
+        stages = [child for child in person.childNodes
+                  if child.nodeType == child.ELEMENT_NODE and child.tagName != "param"]
+        boarding = fringe_origins[person_id]
+        initial = []
+        if stages and stages[0].tagName == "stop" and boarding:
+            initial.append(stages.pop(0))
+        if stages and stages[0].tagName == "walk":
+            walk = stages.pop(0)
+            boarding = walk.getAttribute("busStop") or walk.getAttribute("trainStop")
+            initial.append(walk)
+        if not boarding or not stages or stages[0].tagName != "ride":
+            continue
+        ride = stages[0]
+        intended = ride.getAttribute("intended") or ride.getAttribute("lines")
+        first_stop = vehicles.get(intended)
+        index = 0
+        if first_stop is None:
+            first_stop = flows.get(intended)
+            if first_stop is not None:
+                intended += ".0"
+            else:
+                flow_id, dot, instance = intended.rpartition(".")
+                if dot and instance.isascii() and instance.isdecimal() and len(instance) <= 10:
+                    index = int(instance)
+                    if instance == str(index):
+                        first_stop = flows.get(flow_id)
+        if first_stop is None:
+            continue
+        stop, until, begin, headway, count, end = first_stop
+        if boarding != stop or index >= count or begin + index * headway >= end:
+            continue
+        if index > 0 and headway <= 0:
+            continue
+        boarding_time = ride.getAttribute("depart")
+        if not boarding_time:
+            continue
+        # A service may return to the same stop or share a schedule with another flow.
+        precision = len(boarding_time.partition(".")[2])
+        if abs(transit_time_ms(boarding_time) - (until + index * headway)) > 501 * 10**(-precision):
+            continue
+        for stage in initial:
+            after = stage.nextSibling
+            person.removeChild(stage)
+            if after is not None and after.nodeType == after.TEXT_NODE and not after.data.strip():
+                person.removeChild(after)
+        person.setAttribute("depart", "triggered")
+        ride.setAttribute("lines", intended)
+        for attribute in ("from", "depart", "intended"):
+            if ride.hasAttribute(attribute):
+                ride.removeAttribute(attribute)
+        triggered.append(person)
+    if not triggered:
+        return
+    # Register riders before any time-sorted plans can defer their loading.
+    definitions = [child for child in elements if child.tagName in ("vType", "vTypeDistribution", "route", "routeDistribution")]
+    early = set(definitions + triggered)
+    ordered = definitions + triggered + [child for child in elements if child not in early]
+    for child in list(root.childNodes):
+        root.removeChild(child)
+    for child in ordered:
+        root.appendChild(document.createTextNode("\n    "))
+        root.appendChild(child)
+    root.appendChild(document.createTextNode("\n"))
+    path = os.path.abspath(routefile)
+    with tempfile.TemporaryDirectory(dir=os.path.dirname(path)) as staging:
+        temporary = os.path.join(staging, os.path.basename(path))
+        with openz(temporary, "w") as output:
+            output.write('<?xml version="1.0" encoding="UTF-8"?>\n\n')
+            for child in document.childNodes:
+                child.writexml(output)
+                output.write("\n\n" if child.nodeType == child.COMMENT_NODE else "\n")
+        os.replace(temporary, path)
+
+
 def main(options):
     if all([period == 0 for period in options.period]):
         print("Warning: All intervals are empty.", file=sys.stderr)
@@ -909,6 +1100,11 @@ def createTrips(options, trip_generator, rerunFactor=None, skipValidation=False)
     vias = {}
     generatedTrips = []  # (label, origin, destination, intermediate)
     validatedTrips = []  # (origin, destination, intermediate)
+    fringe_origins = {}
+    record_fringe = (options.persons and not options.flows and not options.personrides
+                     and options.routefile and not options.marouter and options.additional
+                     and options.modes is not None
+                     and rerunFactor is None)
 
     time_delta = (parseTime(options.end) - parseTime(options.begin)) / len(options.period)
     times = [parseTime(options.begin) + i * time_delta for i in range(len(options.period) + 1)]
@@ -944,8 +1140,10 @@ def createTrips(options, trip_generator, rerunFactor=None, skipValidation=False)
         else:
             attrFrom = ' from="%s"' % origin.getID()
             attrTo = ' to="%s"' % destination.getID()
+        from_stop = None
         if options.fromStops:
-            attrFrom = ' %s="%s"' % random.choice(options.edgeFromStops[origin.getID()])
+            stop_attribute, from_stop = random.choice(options.edgeFromStops[origin.getID()])
+            attrFrom = ' %s="%s"' % (stop_attribute, from_stop)
         if options.toStops:
             attrTo = ' %s="%s"' % random.choice(options.edgeToStops[destination.getID()])
         via = ""
@@ -954,7 +1152,7 @@ def createTrips(options, trip_generator, rerunFactor=None, skipValidation=False)
                 [e.getID() for e in intermediate])
             if options.validate:
                 vias[label] = via
-        return label, combined_attrs, attrFrom, attrTo, via, arrivalPos
+        return label, combined_attrs, attrFrom, attrTo, via, arrivalPos, from_stop
 
     def generate_one_plan(combined_attrs, attrFrom, attrTo, arrivalPos, intermediate, options):
         element = "personTrip"
@@ -1023,9 +1221,11 @@ def createTrips(options, trip_generator, rerunFactor=None, skipValidation=False)
 
     def generate_one(idx, departureTime, arrivalTime, period, origin, destination, intermediate, timeIdx=None):
         try:
-            label, combined_attrs, attrFrom, attrTo, via, arrivalPos = generate_attributes(
+            label, combined_attrs, attrFrom, attrTo, via, arrivalPos, from_stop = generate_attributes(
                 idx, departureTime, arrivalTime, origin, destination, intermediate, options)
             generatedTrips.append((label, origin, destination, intermediate))
+            if record_fringe and is_weighted_fringe(origin, origin.getIncoming(), options):
+                fringe_origins[label] = from_stop
 
             if options.persons:
                 if options.flows > 0:
@@ -1275,6 +1475,8 @@ def createTrips(options, trip_generator, rerunFactor=None, skipValidation=False)
         elif not useRoutefileForValidation:
             os.remove(tmpTrips)
 
+    if fringe_origins:
+        board_fringe_riders(options.routefile, options.additional, fringe_origins)
     return validatedTrips
 
 
