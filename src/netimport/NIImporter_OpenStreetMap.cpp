@@ -1735,12 +1735,15 @@ NIImporter_OpenStreetMap::NodesHandler::myStartElement(int element, const SUMOSA
                 || StringUtils::startsWith(key, "railway:position")
            ) {
             const std::string& value = attrs.get<std::string>(SUMO_ATTR_V, myLastNodeID.c_str(), ok, false);
-            if (key == "highway" && value.find("traffic_signal") != std::string::npos) {
+            if (key == "crossing" && value == "no") {
+                myCurrentNode->crossingAbsent = true;
+                myCurrentNode->pedestrianCrossing = false;
+            } else if (key == "highway" && value.find("traffic_signal") != std::string::npos) {
                 myCurrentNode->tlsControlled = true;
             } else if (key == "crossing" && value.find("traffic_signals") != std::string::npos) {
                 myCurrentNode->tlsControlled = true;
             } else if (key == "highway" && value.find("crossing") != std::string::npos) {
-                myCurrentNode->pedestrianCrossing = true;
+                myCurrentNode->pedestrianCrossing = !myCurrentNode->crossingAbsent;
             } else if ((key == "noexit" && value == "yes")
                        || (key == "railway" && value == "buffer_stop")) {
                 myCurrentNode->railwayBufferStop = true;
