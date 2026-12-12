@@ -73,6 +73,25 @@ def check_reroute(client):
     after = advance(100)
     assert after < before - 1, (before, after)
 
+    version = client.GetVersion(api.GetVersionRequest(), timeout=5).version
+    if int(version.split(".", 1)[0]) >= 2:
+        waiting = client.AddWaitingSetStage(api.AddWaitingSetStageRequest(
+            simulation_id=simulation, points=[api.Point(x=after + 1, y=5)]), timeout=5).stage_id
+        client.SetWaitingSetState(api.SetWaitingSetStateRequest(
+            simulation_id=simulation, stage_id=waiting, state=api.ACTIVE), timeout=5)
+        replacement = journey(waiting)
+        switch(waiting)
+        for _ in range(100):
+            parked = advance(1)
+        state_request = api.GetWaitingSetStateRequest(simulation_id=simulation, stage_id=waiting)
+        assert client.GetWaitingSetState(state_request, timeout=5).count_waiting == 1
+        onward = waypoint(24)
+        replacement = journey(onward)
+        switch(onward)
+        assert client.GetWaitingSetState(state_request, timeout=5).count_waiting == 0
+        moved = advance(70)
+        assert moved > parked + 1, (parked, moved)
+
 
 with ThreadPoolExecutor(max_workers=2) as executor:
     server = grpc.server(executor)
