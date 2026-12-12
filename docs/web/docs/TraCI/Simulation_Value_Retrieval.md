@@ -137,6 +137,9 @@ The following response is returned:
 !!! note
     The seemingly unused/redundant fields are reserved for route-by-cost and intermodal routing (see below).
 
+When the destination is an internal edge, the returned edge list includes the
+internal edges required to reach that destination.
+
 ### Command 0x87: Find Intermodal Route
 
 |         byte          |         integer         |        byte         |   string   |        byte         |      string      |        byte         |     string      |        byte         |       double       |         byte         |         integer          |        byte         |       double        |        byte         |   double    |        byte         |       double        |        byte         |        double        |        byte         |      double      |        byte         |        string        |        byte         |         string          |
