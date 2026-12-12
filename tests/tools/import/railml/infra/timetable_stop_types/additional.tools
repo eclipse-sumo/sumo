@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11T16:47:34.370958+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<!-- generated on 2026-12-12T10:50:20.917694+01:00 by Eclipse SUMO netconvert v1_29_0+0282-4452602104a
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -44,5 +44,9 @@
     <trainStop id="main@origin" name="Origin" lane="main_0" startPos="0.00" endPos="200.00" friendlyPos="true">
         <param key="kmDir" value="up"/>
         <param key="ocp" value="origin"/>
+    </trainStop>
+    <trainStop id="main@siding" name="Siding" lane="main_0" startPos="1500.00" endPos="1700.00" friendlyPos="true">
+        <param key="kmDir" value="up"/>
+        <param key="ocp" value="siding"/>
     </trainStop>
 </additional>

@@ -2,8 +2,10 @@
 
 timetable_stop_types
 
+# import all stop types
+timetable_stop_types_waypoints
+
 # block posts become stops only with -w
 waypoints
 no_waypoints
-
 input_errors
