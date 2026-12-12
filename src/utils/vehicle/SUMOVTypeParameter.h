@@ -24,6 +24,7 @@
 
 #include <string>
 #include <map>
+#include <optional>
 #include <utils/common/Parameterised.h>
 #include <utils/common/RGBColor.h>
 #include <utils/common/SUMOTime.h>
@@ -234,6 +235,18 @@ public:
     */
     std::string getCFParamString(const SumoXMLAttr attr, const std::string defaultValue) const;
 
+    struct LCParam {
+        std::string text;
+        std::optional<double> value;
+    };
+    typedef std::map<SumoXMLAttr, LCParam> LCParams;
+
+    /// @brief Stores the input text and any already parsed numeric value
+    void setLCParam(SumoXMLAttr attr, const std::string& text, std::optional<double> value = std::nullopt);
+
+    /// @brief Restores the default lane-change parameter
+    void unsetLCParam(SumoXMLAttr attr);
+
     /** @brief Returns the named value from the map, or the default if it is not contained there
      * @param[in] attr The corresponding xml attribute
      * @param[in] defaultValue The value to return if the given map does not contain the named variable
@@ -252,7 +265,7 @@ public:
     typedef std::map<SumoXMLAttr, std::string> SubParams;
 
     /// @brief Returns the LC parameter
-    const SubParams& getLCParams() const;
+    const LCParams& getLCParams() const;
 
     /** @brief Returns the named value from the map, or the default if it is not contained there
      * @param[in] attr The corresponding xml attribute
@@ -357,8 +370,11 @@ public:
     /// @brief Car-following parameter
     SubParams cfParameter;
 
+private:
     /// @brief Lane-changing parameter
-    SubParams lcParameter;
+    LCParams myLCParameters;
+
+public:
 
     /// @brief Junction-model parameter
     SubParams jmParameter;

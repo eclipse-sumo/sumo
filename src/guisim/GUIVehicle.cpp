@@ -271,8 +271,8 @@ GUIVehicle::getTypeParameterWindow(GUIMainWindow& app, GUISUMOAbstractView&) {
     } else if (MSGlobals::gLaneChangeDuration > 0) {
         ret->mkItem(TL("maxSpeedLat [m/s]"), false, myType->getMaxSpeedLat());
     }
-    for (auto item : myType->getParameter().lcParameter) {
-        ret->mkItem(toString(item.first).c_str(), false, toString(item.second));
+    for (const auto& item : myType->getParameter().getLCParams()) {
+        ret->mkItem(toString(item.first).c_str(), false, item.second.text);
     }
     for (auto item : myType->getParameter().jmParameter) {
         ret->mkItem(toString(item.first).c_str(), false, toString(item.second));
