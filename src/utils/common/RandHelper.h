@@ -236,6 +236,7 @@ public:
         std::istringstream iss(state);
         iss >> rng->count;
         if (rng->count < SAVE_ONLY_COUNT) {
+            rng->setSeed(rng->origSeed);
             rng->discard(rng->count);
         } else {
             iss >> (*rng);
