@@ -1028,6 +1028,7 @@ def main(options):
                                     params.append(('ocpName', ocpName))
                                 if options.allParams:
                                     params.append(('ocp', crossSection.ocpRef))
+                                    params.append(('ocpType', ocpType))
                                     if track.code:
                                         params.append(('trackCode', track.code))
                                     if track.attr_name:
