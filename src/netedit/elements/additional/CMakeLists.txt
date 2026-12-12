@@ -59,6 +59,8 @@ set(netedit_elements_additional_SRCS
    GNERouteProbe.h
    GNERouteProbReroute.cpp
    GNERouteProbReroute.h
+   GNESpeedRestrictions.cpp
+   GNESpeedRestrictions.h
    GNEStoppingPlace.cpp
    GNEStoppingPlace.h
    GNETAZ.cpp
