@@ -1,0 +1,16 @@
+<routes>
+    <person id="with_jump" depart="0">
+        <personTrip from="beg" to="end"/>
+        <stop lane="end_0" duration="1" jump="10"/>
+        <stop lane="middle_0" endPos="5" duration="1"/>
+        <personTrip from="middle" to="beg"/>
+    </person>
+    <person id="adjacent" depart="0">
+        <personTrip from="beg" to="middle" arrivalPos="1000"/>
+        <personTrip from="end" to="beg"/>
+    </person>
+    <person id="edge_end_departure" depart="0">
+        <personTrip from="end" to="middle" arrivalPos="0"/>
+        <personTrip from="beg" to="middle"/>
+    </person>
+</routes>
