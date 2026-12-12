@@ -1,0 +1,1 @@
+Warning: Cannot apply turn sign information for edge '100' because there are 2 signed connections with directions 's' but target edge '102' has only 1 suitable lanes
