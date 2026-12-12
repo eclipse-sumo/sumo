@@ -24,6 +24,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cmath>
 #include <utils/common/FileHelpers.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/RandHelper.h>
@@ -831,14 +832,16 @@ SUMOVehicleParserHelper::beginVTypeParsing(const SUMOSAXAttributes& attrs, const
             }
         }
 
+        bool implicitSpeedBounds = (vType->parametersSet & VTYPEPARS_SPEEDFACTOR_SET) == 0;
         if (attrs.hasAttribute(SUMO_ATTR_SPEEDFACTOR)) {
             bool ok = true;
-            vType->speedFactor.parse(attrs.get<std::string>(SUMO_ATTR_SPEEDFACTOR, vType->id.c_str(), ok), hardFail);
+            const std::string description = attrs.get<std::string>(SUMO_ATTR_SPEEDFACTOR, vType->id.c_str(), ok);
             if (!ok) {
                 return handleVehicleTypeError(hardFail, vType);
-            } else {
-                vType->parametersSet |= VTYPEPARS_SPEEDFACTOR_SET;
             }
+            vType->speedFactor.parse(description, hardFail);
+            implicitSpeedBounds = implicitSpeedBounds && StringUtils::isDouble(description);
+            vType->parametersSet |= VTYPEPARS_SPEEDFACTOR_SET;
         }
         if (attrs.hasAttribute(SUMO_ATTR_SPEEDDEV)) {
             bool ok = true;
@@ -850,6 +853,16 @@ SUMOVehicleParserHelper::beginVTypeParsing(const SUMOSAXAttributes& attrs, const
             } else {
                 vType->speedFactor.setParameter(1, speedDev);
                 vType->parametersSet |= VTYPEPARS_SPEEDFACTOR_SET;
+            }
+        }
+        if (implicitSpeedBounds && (vType->parametersSet & VTYPEPARS_SPEEDFACTOR_SET) != 0) {
+            const double mean = vType->speedFactor.getParameter(0);
+            const double deviation = vType->speedFactor.getParameter(1);
+            if (mean > 0 && deviation > 0 && std::isfinite(mean) && std::isfinite(deviation)) {
+                const double lower = MAX2(0., MIN2(vType->speedFactor.getMin(), mean - 2 * deviation));
+                const double upper = MAX2(vType->speedFactor.getMax(), mean + 2 * deviation);
+                vType->speedFactor.setParameter(2, lower);
+                vType->speedFactor.setParameter(3, upper);
             }
         }
         // validate speed distribution

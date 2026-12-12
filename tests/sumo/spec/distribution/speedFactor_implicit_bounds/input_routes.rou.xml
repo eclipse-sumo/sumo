@@ -1,0 +1,7 @@
+<routes>
+    <vType id="fast" speedFactor="3"/>
+    <vType id="slow" speedFactor="0.1"/>
+    <vType id="wide" speedDev="0.6"/>
+    <vType id="explicit" speedFactor="normc(1.0,0.1,0.5,1.5)" speedDev="0.6"/>
+    <vType id="inherited" refId="explicit" speedDev="0.5"/>
+</routes>
