@@ -2853,6 +2853,38 @@ MSLane::setMaxSpeed(const double val, const bool modified, const double jamThres
 
 
 void
+MSLane::setClassSpeedLimit(SUMOVehicleClass vClass, double speed) {
+    const auto* original = MSNet::getInstance()->getRestrictions(myEdge->getEdgeType());
+    if (speed == -1 && myLocalRestrictions == nullptr) {
+        return;
+    }
+    const double oldLimit = getSpeedLimit(vClass);
+    if (myLocalRestrictions == nullptr) {
+        myLocalRestrictions = std::make_unique<std::map<SUMOVehicleClass, double> >();
+        if (original != nullptr) {
+            *myLocalRestrictions = *original;
+        }
+        myRestrictions = myLocalRestrictions.get();
+    }
+    if (speed != -1) {
+        (*myLocalRestrictions)[vClass] = speed;
+    } else if (original != nullptr && original->count(vClass) != 0) {
+        (*myLocalRestrictions)[vClass] = original->at(vClass);
+    } else {
+        myLocalRestrictions->erase(vClass);
+    }
+    if (getSpeedLimit(vClass) != oldLimit) {
+        myEdge->recalcCache();
+        if (MSGlobals::gUseMesoSim) {
+            for (MESegment* seg = MSGlobals::gMesoNet->getSegmentForEdge(*myEdge); seg != nullptr; seg = seg->getNextSegment()) {
+                seg->updateClassSpeed(*this, vClass, SIMSTEP);
+            }
+        }
+    }
+}
+
+
+void
 MSLane::setFrictionCoefficient(double val) {
     myFrictionCoefficient = val;
     myEdge->recalcCache();

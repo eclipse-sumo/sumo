@@ -33,6 +33,7 @@
 // ===========================================================================
 class SUMOVehicle;
 class MSEdge;
+class MSLane;
 class MSLink;
 class MSDetectorFileOutput;
 class MSVehicleControl;
@@ -425,6 +426,9 @@ public:
      */
     void setSpeed(double newSpeed, SUMOTime currentTime, double jamThresh = DO_NOT_PATCH_JAM_THRESHOLD, int qIdx = -1);
 
+    /// @brief Update queued vehicles after a class speed changes on their lane.
+    void updateClassSpeed(const MSLane& lane, SUMOVehicleClass vClass, SUMOTime currentTime);
+
     /** @brief Returns the (planned) time at which the next vehicle leaves this segment
      * @return The time the vehicle thinks it leaves
      */
@@ -569,7 +573,8 @@ protected:
     bool overtake(const MEVehicle* veh) const;
 
     void setSpeedForQueue(double newSpeed, SUMOTime currentTime,
-                          SUMOTime blockTime, const std::vector<MEVehicle*>& vehs);
+                          SUMOTime blockTime, const std::vector<MEVehicle*>& vehs,
+                          const MSLane* lane = nullptr, SUMOVehicleClass vClass = SVC_IGNORING);
 
     /** @brief compute the new arrival time when switching speed
      */

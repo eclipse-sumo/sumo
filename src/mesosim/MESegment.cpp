@@ -933,13 +933,25 @@ MESegment::vaporizeAnyCar(SUMOTime currentTime, const MSDetectorFileOutput* filt
 
 
 void
-MESegment::setSpeedForQueue(double newSpeed, SUMOTime currentTime, SUMOTime blockTime, const std::vector<MEVehicle*>& vehs) {
+MESegment::setSpeedForQueue(double newSpeed, SUMOTime currentTime, SUMOTime blockTime, const std::vector<MEVehicle*>& vehs,
+                            const MSLane* lane, SUMOVehicleClass vClass) {
+    const auto arrival = [&](MEVehicle* veh) {
+        if (lane == nullptr) {
+            return newArrival(veh, newSpeed, currentTime);
+        }
+        if (veh->getVClass() != vClass || veh->isStopped()) {
+            return MAX2(currentTime + 1, veh->getEventTime());
+        }
+        const SUMOTime event = newArrival(veh, lane->getVehicleMaxSpeed(veh), currentTime);
+        veh->setUnqueuedEventTime(event);
+        return event;
+    };
     MEVehicle* v = vehs.back();
     SUMOTime oldEarliestExitTime = currentTime;
     const SUMOTime oldExit = MAX2(oldEarliestExitTime, v->getEventTime());
     v->updateDetectors(currentTime, oldExit, false);
     oldEarliestExitTime = oldExit + tauWithVehLength(myTau_ff, v->getVehicleType().getLengthWithGap(), v->getVehicleType().getCarFollowModel().getHeadwayTime());
-    SUMOTime newEvent = MAX2(newArrival(v, newSpeed, currentTime), blockTime);
+    SUMOTime newEvent = MAX2(arrival(v), blockTime);
     if (v->getEventTime() != newEvent) {
         MSGlobals::gMesoNet->removeLeaderCar(v);
         v->setEventTime(newEvent);
@@ -950,7 +962,7 @@ MESegment::setSpeedForQueue(double newSpeed, SUMOTime currentTime, SUMOTime bloc
         (*i)->updateDetectors(currentTime, oldExitTime, false);
         const SUMOTime minTau = tauWithVehLength(myTau_ff, (*i)->getVehicleType().getLengthWithGap(), (*i)->getVehicleType().getCarFollowModel().getHeadwayTime());
         oldEarliestExitTime = oldExitTime + minTau;
-        newEvent = MAX2(newArrival(*i, newSpeed, currentTime), newEvent + minTau);
+        newEvent = MAX2(arrival(*i), newEvent + minTau);
         (*i)->setEventTime(newEvent);
     }
 }
@@ -963,6 +975,20 @@ MESegment::newArrival(const MEVehicle* const v, double newSpeed, SUMOTime curren
     // traveltime may not be 0
     double tt = (myLength - pos) / MAX2(newSpeed, MESO_MIN_SPEED);
     return currentTime + MAX2(TIME2STEPS(tt), SUMOTime(1));
+}
+
+
+void
+MESegment::updateClassSpeed(const MSLane& lane, SUMOVehicleClass vClass, SUMOTime currentTime) {
+    const int index = lane.getIndex();
+    if (index >= (int)myQueues.size()) {
+        return;
+    }
+    const Queue& queue = myQueues[index];
+    const auto& vehicles = queue.getVehicles();
+    if (std::any_of(vehicles.begin(), vehicles.end(), [vClass](const MEVehicle* veh) { return veh->getVClass() == vClass; })) {
+        setSpeedForQueue(0, currentTime, queue.getBlockTime(), vehicles, &lane, vClass);
+    }
 }
 
 

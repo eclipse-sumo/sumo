@@ -22,3 +22,4 @@ shown in the table.
 | lane change permissions (0x3c)    | stringList,ubyte | Sets the given classes as classes allowed to change to the left/right neighbor lane.  | [setChangePermissions](https://sumo.dlr.de/pydoc/traci/_lane.html#LaneDomain.setChangePermissions) |
 | length (0x44)                     | double     | Sets the given value as the lane's new length \[m\].                                  | [setLength](https://sumo.dlr.de/pydoc/traci/_lane.html#LaneDomain.setLength)         |
 | vmax (0x41)                       | double     | Sets the given value as the new maximum velocity allowed on the lane \[m/s\].         | [setMaxSpeed](https://sumo.dlr.de/pydoc/traci/_lane.html#LaneDomain.setMaxSpeed)     |
+| maximum speed for a vehicle class (0x38) | compound (string, double) | Set one class speed limit on this lane in m/s. Pass -1 to restore its network value. | [setMaxSpeedForClass](https://sumo.dlr.de/pydoc/traci/_lane.html#LaneDomain.setMaxSpeedForClass) |
