@@ -1722,7 +1722,7 @@ MSLCM_LC2013::_wantsChange(
     }
 
     const MSLane* dedicated = checkOpposite || roundaboutBonus != 0
-        ? nullptr : MSLCHelper::getDedicatedLane(myVehicle, curr, preb);
+        ? nullptr : MSLCHelper::getDedicatedLane(myVehicle, *curr, preb);
     const double relativeGain = (neighLaneVSafe - thisLaneVSafe) / MAX2(neighLaneVSafe,
                                 RELGAIN_NORMALIZATION_MIN_SPEED);
 
@@ -1926,8 +1926,8 @@ MSLCM_LC2013::_wantsChange(
     }
 #endif
 
-    if (dedicated != nullptr && dedicated != curr.lane
-            && laneOffset * (dedicated->getIndex() - curr.lane->getIndex()) > 0
+    if (dedicated != nullptr && dedicated != curr->lane
+            && laneOffset * (dedicated->getIndex() - curr->lane->getIndex()) > 0
             && neighLaneVSafe + NUMERICAL_EPS >= thisLaneVSafe) {
         req = ret | lca | LCA_DEDICATED;
         if (!cancelRequest(req, laneOffset)) {
