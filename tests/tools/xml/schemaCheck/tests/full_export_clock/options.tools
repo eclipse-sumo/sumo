@@ -1,0 +1,1 @@
+$SUMO_HOME/tests/tools/xml/schemaCheck/tests/full_export_clock/full.xml tools/build_config/schemaCheck.py
