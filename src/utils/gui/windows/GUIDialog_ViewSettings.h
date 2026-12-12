@@ -191,6 +191,9 @@ public:
     /// @brief get GUISUMOAbstractView parent
     GUISUMOAbstractView* getSUMOAbstractView();
 
+    /// @brief Updates the decal rows after a TraCI edit.
+    void refreshDecals();
+
     /** @brief Sets current settings (called if reopened)
      * @param[in, out] settings The current settings that can be changed
      */

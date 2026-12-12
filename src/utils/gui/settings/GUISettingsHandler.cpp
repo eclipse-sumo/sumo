@@ -423,6 +423,7 @@ GUISettingsHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) 
             break;
         case SUMO_TAG_VIEWSETTINGS_DECAL: {
             GUISUMOAbstractView::Decal d;
+            d.id = attrs.getOpt<std::string>(SUMO_ATTR_ID, nullptr, ok, "");
             if (attrs.hasAttribute(SUMO_ATTR_FILE)) {
                 d.filename = StringUtils::substituteEnvironment(attrs.get<std::string>(SUMO_ATTR_FILE, nullptr, ok));
             } else {
@@ -444,7 +445,14 @@ GUISettingsHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) 
             d.layer = attrs.getOpt<double>(SUMO_ATTR_LAYER, nullptr, ok, d.layer);
             d.screenRelative = StringUtils::toBool(attrs.getStringSecure("screenRelative", toString(d.screenRelative)));
             d.initialised = false;
-            myDecals.push_back(d);
+            const bool duplicateID = !d.id.empty() && std::any_of(myDecals.begin(), myDecals.end(), [&d](const auto& other) {
+                return other.id == d.id;
+            });
+            if (duplicateID) {
+                WRITE_WARNING(TLF("Ignoring duplicate decal ID '%'.", d.id));
+            } else {
+                myDecals.push_back(d);
+            }
         }
         break;
         case SUMO_TAG_VIEWSETTINGS_TRACKER: {

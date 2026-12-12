@@ -57,7 +57,9 @@
 #include <utils/gui/div/GUIGlobalSelection.h>
 #include <utils/gui/div/GUIMessageWindow.h>
 #include <utils/gui/div/GUIUserIO.h>
+#include "GUIViewTraffic.h"
 #include <utils/gui/events/GUIEvent_AddView.h>
+#include <utils/gui/events/GUIEvent_ChangeDecal.h>
 #include <utils/gui/events/GUIEvent_CloseView.h>
 #include <utils/gui/events/GUIEvent_Message.h>
 #include <utils/gui/globjects/GUIShapeContainer.h>
@@ -1952,6 +1954,33 @@ GUIApplicationWindow::eventOccurred() {
                         sCombo->setCurrentItem(index);
                     }
                     v->setColorScheme(ave->getSchemeName());
+                }
+                break;
+            }
+            case GUIEventType::CHANGE_DECAL: {
+                const auto& request = static_cast<const GUIEvent_ChangeDecal&>(*e);
+                const GUIGlChildWindow* child = getViewByID(request.viewID);
+                auto* view = child == nullptr ? nullptr : dynamic_cast<GUIViewTraffic*>(child->getView());
+                if (view == nullptr) {
+                    WRITE_WARNING(TLF("Cannot edit decals for view '%'. A 2D view is required.", request.viewID));
+                    break;
+                }
+                bool changed = true;
+                switch (request.operation) {
+                    case GUIEvent_ChangeDecal::Operation::SET:
+                        view->setDecal(request.decal);
+                        break;
+                    case GUIEvent_ChangeDecal::Operation::REMOVE:
+                        changed = view->removeDecal(request.decal.id);
+                        break;
+                    case GUIEvent_ChangeDecal::Operation::LAYER:
+                        changed = view->setDecalLayer(request.decal.id, request.decal.layer);
+                        break;
+                }
+                if (changed) {
+                    view->refreshDecals();
+                } else {
+                    WRITE_WARNING(TLF("Decal '%' is not defined in view '%'.", request.decal.id, request.viewID));
                 }
                 break;
             }

@@ -1450,6 +1450,15 @@ public class Constants {
     // presence of view
     public static final int VAR_HAS_VIEW = 0xa7;
 
+    // set a named view decal
+    public static final int VAR_VIEW_DECAL = 0xa8;
+
+    // remove a named view decal
+    public static final int VAR_VIEW_DECAL_REMOVE = 0xa9;
+
+    // set a named view decal layer
+    public static final int VAR_VIEW_DECAL_LAYER = 0xaa;
+
     // charging station power
     public static final int VAR_CS_POWER = 0x97;
 
