@@ -142,3 +142,6 @@ lanes_directional
 
 # reverse oneway (-1) unsuffixed :lanes routing and contraflow exemptions
 oneway_reverse_lanes
+
+# OSM access hierarchy and per-lane access overrides (#15307, #16783)
+access_hierarchy

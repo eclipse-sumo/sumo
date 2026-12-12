@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-06-29T18:13:07.622701+01:00 by Eclipse SUMO netconvert v1_27_1+0036-0c84ddc3683
+<!-- generated on 2026-12-11T07:00:06.202330-05:00 by Eclipse SUMO netconvert v1_27_1+2193-b58ef389c1b
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -295,10 +295,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="23187672_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.33" length="76.48" shape="371.29,825.11 364.79,828.37 356.76,832.89 353.60,833.82 350.60,833.97 347.43,833.90 343.27,832.37 339.72,830.22 337.19,827.10 335.44,822.69 335.19,819.86 335.27,817.54 336.10,814.55 337.15,811.89 338.79,809.48 340.38,807.92 342.08,806.53 343.04,805.76"/>
     </edge>
     <edge id="23187673#0" from="1601190973" to="cluster_1831187522_1900651456" priority="1" type="highway.service|psv" spreadType="center" shape="379.29,819.30 382.10,804.00 382.95,796.95">
-        <lane id="23187673#0_0" index="0" allow="pedestrian bus delivery bicycle" speed="13.89" length="22.80" shape="380.74,811.38 382.10,804.00 382.52,800.51"/>
+        <lane id="23187673#0_0" index="0" allow="pedestrian taxi bus delivery bicycle" speed="13.89" length="22.80" shape="380.74,811.38 382.10,804.00 382.52,800.51"/>
     </edge>
     <edge id="23187673#1" from="cluster_1831187522_1900651456" to="4539421794" priority="1" type="highway.service|psv" spreadType="center" shape="382.95,796.95 390.62,733.22">
-        <lane id="23187673#1_0" index="0" allow="pedestrian bus delivery bicycle" speed="13.89" length="65.37" shape="383.37,793.48 390.60,733.37"/>
+        <lane id="23187673#1_0" index="0" allow="pedestrian taxi bus delivery bicycle" speed="13.89" length="65.37" shape="383.37,793.48 390.60,733.37"/>
     </edge>
     <edge id="24803129#1" from="cluster_269472763_3921110413" to="269472764" priority="3" type="highway.residential" shape="380.61,301.48 396.69,130.98 396.90,127.72">
         <lane id="24803129#1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="177.44" shape="379.65,294.66 395.10,130.83 395.30,127.62"/>
@@ -429,19 +429,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <param key="ref" value="K 25"/>
     </edge>
     <edge id="505623558" from="4539421794" to="250749715" priority="1" type="highway.service|psv" spreadType="center">
-        <lane id="505623558_0" index="0" allow="pedestrian bus delivery bicycle" speed="13.89" length="53.87" shape="390.64,733.07 396.71,679.84"/>
+        <lane id="505623558_0" index="0" allow="pedestrian taxi bus delivery bicycle" speed="13.89" length="53.87" shape="390.64,733.07 396.71,679.84"/>
     </edge>
     <edge id="53650436#0" from="250749715" to="1922196241" priority="1" type="highway.service|psv" spreadType="center">
-        <lane id="53650436#0_0" index="0" allow="pedestrian bus delivery bicycle" speed="13.89" length="5.06" shape="396.74,679.56 396.85,678.45"/>
+        <lane id="53650436#0_0" index="0" allow="pedestrian taxi bus delivery bicycle" speed="13.89" length="5.06" shape="396.74,679.56 396.85,678.45"/>
     </edge>
     <edge id="53650436#1" from="1922196241" to="cluster_1100375051_1100375072" priority="1" type="highway.service|psv" spreadType="center" shape="397.23,674.66 398.07,665.60 397.35,660.66 395.36,656.75 393.00,652.57 388.99,649.11">
-        <lane id="53650436#1_0" index="0" allow="pedestrian bus delivery bicycle" speed="13.89" length="31.34" shape="397.56,671.09 398.07,665.60 397.35,660.66 395.36,656.75 393.00,652.57 392.30,651.97"/>
+        <lane id="53650436#1_0" index="0" allow="pedestrian taxi bus delivery bicycle" speed="13.89" length="31.34" shape="397.56,671.09 398.07,665.60 397.35,660.66 395.36,656.75 393.00,652.57 392.30,651.97"/>
     </edge>
     <edge id="53650436#3" from="cluster_1100375051_1100375072" to="1100375067" priority="1" type="highway.service|psv" spreadType="center" shape="384.13,646.32 379.29,644.29 373.00,644.19">
-        <lane id="53650436#3_0" index="0" allow="pedestrian bus delivery bicycle" speed="13.89" length="14.33" shape="380.96,644.99 379.29,644.29 376.97,644.25"/>
+        <lane id="53650436#3_0" index="0" allow="pedestrian taxi bus delivery bicycle" speed="13.89" length="14.33" shape="380.96,644.99 379.29,644.29 376.97,644.25"/>
     </edge>
     <edge id="53650436#4" from="1100375067" to="269472762" priority="1" type="highway.service|psv" spreadType="center" shape="373.00,644.19 366.01,646.04 358.40,651.36 319.87,715.60 316.15,722.52 313.69,729.02 311.63,736.54 310.29,743.78 310.13,759.48 312.96,777.41">
-        <lane id="53650436#4_0" index="0" allow="pedestrian bus delivery bicycle" speed="13.89" length="155.24" shape="368.37,645.42 366.01,646.04 358.40,651.36 319.87,715.60 316.15,722.52 313.69,729.02 311.63,736.54 310.29,743.78 310.13,759.48 311.81,770.13"/>
+        <lane id="53650436#4_0" index="0" allow="pedestrian taxi bus delivery bicycle" speed="13.89" length="155.24" shape="368.37,645.42 366.01,646.04 358.40,651.36 319.87,715.60 316.15,722.52 313.69,729.02 311.63,736.54 310.29,743.78 310.13,759.48 311.81,770.13"/>
     </edge>
     <edge id="595002498#0" from="5672130270" to="5672130267" priority="1" type="highway.footway" spreadType="center">
         <lane id="595002498#0_0" index="0" allow="pedestrian" speed="2.78" length="2.63" width="2.00" shape="380.49,744.20 380.69,744.21"/>

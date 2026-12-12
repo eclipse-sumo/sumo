@@ -602,7 +602,7 @@ protected:
 
         int interpretChangeType(const std::string& value) const;
 
-        void interpretLaneUse(const std::string& value, SUMOVehicleClass svc, const bool forward) const;
+        void interpretLaneUse(const std::string& value, SVCPermissions svc, const bool forward, const bool grantsOnAllow = true) const;
 
         bool interpretPlacement(const std::string& value, NIImporter_OpenStreetMap::PlacementType& placement, int& laneIndex) const;
 
@@ -614,15 +614,35 @@ protected:
 
         void addType(const std::string& singleTypeID);
 
-
-    private:
-        /// @brief Deferred unsuffixed per-lane access entry resolved once oneway is final
-        struct StagedLaneUse {
-            std::string value;
-            SUMOVehicleClass svc;
-            bool isBusOrPsv;
+        enum class AccessValue : uint8_t {
+            UNSET = 0,
+            ALLOW,
+            DENY,
+            DELIVERY,
+            EMERGENCY,
+            BUS_ONLY
         };
 
+        struct AccessLevel {
+            const char* key;
+            SVCPermissions mask;
+            bool grantsOnAllow;
+            bool addTypeOnAllow;
+        };
+
+        struct StagedLaneAccess {
+            int levelIndex;
+            int dir; // 1=forward, -1=backward, 0=unsuffixed
+            std::string value;
+        };
+
+        static const std::vector<AccessLevel>& getAccessLevels();
+        static int findAccessLevel(const std::string& key);
+        static AccessValue parseAccessValue(const std::string& value);
+        void resolveEdgeAccess();
+
+
+    private:
         /// @brief The previously parsed nodes
         const std::map<long long int, NIOSMNode*>& myOSMNodes;
 
@@ -639,7 +659,8 @@ protected:
         std::vector<double> myUnsuffixedWidthLanes;
         std::vector<double> myUnsuffixedMaxSpeedLanes;
         std::vector<int> myUnsuffixedTurnSigns;
-        std::vector<StagedLaneUse> myUnsuffixedLaneUse;
+        std::vector<AccessValue> myAccessValues;
+        std::vector<StagedLaneAccess> myStagedLaneAccess;
         int myUnsuffixedBusLanesCount = 0;
         SVCPermissions myUnsuffixedBusLanesClasses = 0;
         double myMaxSpeedExplicit = MAXSPEED_UNGIVEN;
