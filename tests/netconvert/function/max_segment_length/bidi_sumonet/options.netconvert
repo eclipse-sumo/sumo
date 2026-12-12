@@ -1,0 +1,1 @@
+-s input_net.net.xml --no-internal-links --geometry.max-segment-length 30

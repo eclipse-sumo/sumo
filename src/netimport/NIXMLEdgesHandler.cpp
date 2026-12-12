@@ -293,10 +293,10 @@ NIXMLEdgesHandler::addEdge(const SUMOSAXAttributes& attrs) {
         myCurrentEdge = nullptr;
         return;
     }
-    // try to get the shape
-    myShape = tryGetShape(attrs);
     // try to get the spread type
     myLanesSpread = tryGetLaneSpread(attrs);
+    // try to get the shape
+    myShape = tryGetShape(attrs);
     // try to get the length
     myLength = attrs.getOpt<double>(SUMO_ATTR_LENGTH, myCurrentID.c_str(), ok, myLength);
     std::optional<double> grade;
@@ -461,7 +461,10 @@ NIXMLEdgesHandler::addLane(const SUMOSAXAttributes& attrs) {
     // check whether this lane has a custom shape
     if (attrs.hasAttribute(SUMO_ATTR_SHAPE)) {
         PositionVector shape = attrs.get<PositionVector>(SUMO_ATTR_SHAPE, myCurrentID.c_str(), ok);
-        if (!NBNetBuilder::transformCoordinates(shape, true, myLocation)) {
+        const bool reverseSegments = myLanesSpread == LaneSpreadFunction::CENTER
+                                     && myFromNode->getID() > myToNode->getID()
+                                     && isRailway(myCurrentEdge->getPermissions());
+        if (!NBNetBuilder::transformCoordinates(shape, true, myLocation, reverseSegments)) {
             const std::string laneID = myCurrentID + "_" + toString(lane);
             WRITE_ERRORF(TL("Unable to project coordinates for lane '%'."), laneID);
         }
@@ -601,6 +604,9 @@ NIXMLEdgesHandler::tryGetShape(const SUMOSAXAttributes& attrs) {
     }
     // try to build shape
     bool ok = true;
+    const bool reverseSegments = myLanesSpread == LaneSpreadFunction::CENTER
+                                 && myFromNode->getID() > myToNode->getID()
+                                 && isRailway(myPermissions);
     if (!attrs.hasAttribute(SUMO_ATTR_SHAPE)) {
         const double maxSegmentLength = OptionsCont::getOptions().getFloat("geometry.max-segment-length");
         if (maxSegmentLength > 0) {
@@ -608,7 +614,7 @@ NIXMLEdgesHandler::tryGetShape(const SUMOSAXAttributes& attrs) {
             shape.push_back(myFromNode->getPosition());
             shape.push_back(myToNode->getPosition());
             // shape is already cartesian but we must use a copy because the original will be modified
-            NBNetBuilder::addGeometrySegments(shape, PositionVector(shape), maxSegmentLength);
+            NBNetBuilder::addGeometrySegments(shape, PositionVector(shape), maxSegmentLength, reverseSegments);
             return shape;
         } else {
             myReinitKeepEdgeShape = false;
@@ -616,7 +622,7 @@ NIXMLEdgesHandler::tryGetShape(const SUMOSAXAttributes& attrs) {
         }
     }
     PositionVector shape = attrs.getOpt<PositionVector>(SUMO_ATTR_SHAPE, nullptr, ok, PositionVector());
-    if (!NBNetBuilder::transformCoordinates(shape, true, myLocation)) {
+    if (!NBNetBuilder::transformCoordinates(shape, true, myLocation, reverseSegments)) {
         WRITE_ERRORF(TL("Unable to project coordinates for edge '%'."), myCurrentID);
     }
     myReinitKeepEdgeShape = myKeepEdgeShape;
