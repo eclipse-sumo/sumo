@@ -100,6 +100,7 @@ def get_options(args=None, only_known=False, parser=None):
     options.edg = options.basename + ".edg.xml"
     options.nod = options.basename + ".nod.xml"
     options.con = options.basename + ".con.xml"
+    options.explicitCon = options.basename + ".explicit.con.xml"
     options.poi = options.basename + ".poi.xml"
     options.stp = options.basename + "_stop.add.xml"
     options.stp_unsplit = options.basename + "_unsplit_stop.add.xml"
@@ -281,8 +282,34 @@ def findIndex(t, trackRelations, trackIndices, onlyStraight):
     return None
 
 
+def getTerminalConnection(track, terminal, con2Node):
+    """returns the connection that joins the end of a track with other tracks (directly or via a switch or
+       crossing at the same position)"""
+    if terminal.connection and terminal.connection[0].id in con2Node:
+        return terminal.connection[0]
+    connections = track.trackTopology[0].connections
+    for elems in ([connections[0].switch, connections[0].crossing] if connections else []):
+        for elem in elems or []:
+            if float(elem.pos) == float(terminal.pos):
+                for c in elem.connection:
+                    if c.id in con2Node:
+                        return c
+    return None
+
+
 def computeNodePositions(options, trackOffsets):
     nodePositions = dict()
+    def getRelation(c, nodeID, trackBegin, trackEnd):
+        if c.course == "left":
+            return LEFT
+        if c.course == "right":
+            return RIGHT
+        if nodeID == trackBegin.id:
+            return PRED
+        if nodeID == trackEnd.id:
+            return SUCC
+        return RIGHT
+
     for infile in options.infile:
         for track in parse(infile, 'track', ignoreXmlns=True):
             trackBegin = track.trackTopology[0].trackBegin[0]
@@ -350,10 +377,23 @@ def parseConnections(options):
     node2prio = dict()
     cons = [] # (node, cID, cRef)
     con2Track = dict() # con -> (track, relation)
+    con2End = dict() # con -> (track, "begin" | "end") for connections at the end of a track
+    conRefs = dict() # con -> ref
     PRED = 0
     SUCC = 1
     LEFT = 2
     RIGHT = 3
+
+    def getRelation(c, nodeID, trackBegin, trackEnd):
+        if c.course == "left":
+            return LEFT
+        if c.course == "right":
+            return RIGHT
+        if nodeID == trackBegin.id:
+            return PRED
+        if nodeID == trackEnd.id:
+            return SUCC
+        return RIGHT
 
     for infile in options.infile:
         for track in parse(infile, 'track', ignoreXmlns=True):
@@ -368,32 +408,46 @@ def parseConnections(options):
                     c = terminal.connection[0]
                     cons.append((terminal.id, c.id, c.ref))
                     con2Track[c.id] = (track.id, PRED if terminal == trackBegin else SUCC) 
+                    con2End[c.id] = (track.id, "begin" if terminal == trackBegin else "end")
+                    conRefs[c.id] = c.ref
 
             if track.trackTopology[0].connections:
                 if track.trackTopology[0].connections[0].switch:
                     for switch in track.trackTopology[0].connections[0].switch:
                         node2prio[switch.id] = prio
                         for c in switch.connection:
-                            if switch.pos == trackBegin.pos:
+                            if float(switch.pos) == float(trackBegin.pos):
                                 nodeID = trackBegin.id
-                            elif switch.pos == trackEnd.pos:
+                            elif float(switch.pos) == float(trackEnd.pos):
                                 nodeID = trackEnd.id
                             else:
                                 nodeID = switch.id
                             cons.append((nodeID, c.id, c.ref))
-                            con2Track[c.id] = (track.id, LEFT if c.course == "left" else RIGHT)
+                            # a straight connection at a track end continues the track and must not shift it sideways
+                            con2Track[c.id] = (track.id, getRelation(c, nodeID, trackBegin, trackEnd))
+                            conRefs[c.id] = c.ref
+                            if nodeID == trackBegin.id:
+                                con2End[c.id] = (track.id, "begin")
+                            elif nodeID == trackEnd.id:
+                                con2End[c.id] = (track.id, "end")
                 if track.trackTopology[0].connections[0].crossing:
                     for crossing in track.trackTopology[0].connections[0].crossing:
                         for c in crossing.connection:
-                            if crossing.pos == trackBegin.pos:
+                            if float(crossing.pos) == float(trackBegin.pos):
                                 crossingID = trackBegin.id
-                            elif crossing.pos == trackEnd.pos:
+                            elif float(crossing.pos) == float(trackEnd.pos):
                                 crossingID = trackEnd.id
                             else:
                                 crossingID = crossing.id
                             node2prio[crossingID] = prio
                             cons.append((crossingID, c.id, c.ref))
-                            con2Track[c.id] = (track.id, LEFT if c.course == "left" else RIGHT)
+                            # a straight connection at a track end continues the track and must not shift it sideways
+                            con2Track[c.id] = (track.id, getRelation(c, crossingID, trackBegin, trackEnd))
+                            conRefs[c.id] = c.ref
+                            if crossingID == trackBegin.id:
+                                con2End[c.id] = (track.id, "begin")
+                            elif crossingID == trackEnd.id:
+                                con2End[c.id] = (track.id, "end")
                 
     id2node = dict()
     for node, cID, cRef in cons:
@@ -445,7 +499,28 @@ def parseConnections(options):
         sys.stdout.write(": %s\n" % len(cons))
 
     #print('\n'.join(map(str, trackRelations.items())))
-    return con2node, trackRelations
+    return con2node, trackRelations, con2End, conRefs
+
+
+def writeExplicitConnections(options, trackEnds, con2End, conRefs):
+    """write the connections that are declared by railML (track ends linked via connection/@ref)
+       so that netconvert does not need to guess them"""
+    done = set()
+    with sumolib.openz(options.explicitCon, 'w') as fexp:
+        sumolib.writeXMLHeader(fexp, root="connections", options=options)
+        for cID, ref in sorted(conRefs.items()):
+            if cID not in con2End or ref not in con2End or frozenset([cID, ref]) in done:
+                continue
+            done.add(frozenset([cID, ref]))
+            a = trackEnds.get(con2End[cID])
+            b = trackEnds.get(con2End[ref])
+            # tracks that are not joined at one node are connected by jump edges
+            if a is None or b is None or a[0] != b[0]:
+                continue
+            for (_, inA, _), (_, _, outB) in ((a, b), (b, a)):
+                if inA is not None and outB is not None and inA != outB:
+                    fexp.write('    <connection from="%s" to="%s" fromLane="0" toLane="0"/>\n' % (inA, outB))
+        fexp.write("</connections>\n")
 
 
 def isBufferStop(pos, track):
@@ -747,7 +822,7 @@ def main(options):
 
     ocps = parseOCPs(options)
     options.speedProfiles = parseSpeedProfiles(options)
-    con2Node, trackRelations = parseConnections(options)
+    con2Node, trackRelations, con2End, conRefs = parseConnections(options)
 
     useGeo = not options.noGeo and hasGeoData(options)
     vis = None
@@ -781,6 +856,7 @@ def main(options):
         incomingEdges = defaultdict(list)  # nodeID -> [edgeID, ...]
         outgoingEdges = defaultdict(list)  # nodeID -> [edgeID, ...]
         origTrack = dict()  # edgeID -> trackID
+        trackEnds = dict()  # (trackID, "begin" | "end") -> (nodeID, edge arriving at the node, edge leaving the node)
 
         for infile in options.infile:
             for track in parse(infile, 'track', ignoreXmlns=True):
@@ -862,8 +938,8 @@ def main(options):
 
                 # join nodes at sequential tracks by substituting node ids (unless they are far apart)
                 for terminal in [trackBegin, trackEnd]:
-                    if terminal.connection:
-                        c = terminal.connection[0]
+                    c = getTerminalConnection(track, terminal, con2Node)
+                    if c is not None:
                         if terminal == trackEnd:
                             toNode2 = con2Node[c.id]
                             if vis and getNodeDistance(toNode, toNode2, nodePositions) > 1:
@@ -960,6 +1036,8 @@ def main(options):
 
                     fedg.write('    </edge>\n')
                     incomingEdges[toNode].append(idBefore)
+                    trackEnds[(track.id, "end")] = (toNode, idBefore, None)
+                    trackEnds[(track.id, "begin")] = (fromNode, None, track.id)
                     outgoingEdges[fromNode].append(track.id)
                     origTrack[idBefore] = track.id
                     origTrack[track.id] = track.id
@@ -1001,6 +1079,10 @@ def main(options):
 
                     fedg.write('    </edge>\n')
                     incomingEdges[fromNode].append(idBefore)
+                    _, inEnd, outEnd = trackEnds.get((track.id, "end"), (toNode, None, None))
+                    trackEnds[(track.id, "end")] = (toNode, inEnd, nID)
+                    _, inBegin, outBegin = trackEnds.get((track.id, "begin"), (fromNode, None, None))
+                    trackEnds[(track.id, "begin")] = (fromNode, idBefore, outBegin)
                     outgoingEdges[toNode].append(nID)
                     origTrack[idBefore] = track.id
                     origTrack[nID] = track.id
@@ -1116,6 +1198,8 @@ def main(options):
                 shape = ' shape="%s,%s %s,%s"' % (*coord, *coord)
             fnod.write('    <node id="%s" x="%s" y="%s"%s/>\n' % (nodeID, coord[0], coord[1], shape))
 
+        writeExplicitConnections(options, trackEnds, con2End, conRefs)
+
         for fromID, nodeID, toID in uncontrolledCons:
             if fromID is None:
                 fromIDs = incomingEdges[nodeID]
@@ -1151,6 +1235,7 @@ def main(options):
     args = [NETCONVERT,
             "-n", options.nod,
             "-e", options.edg,
+            "-x", options.explicitCon,
             "--ptstop-files", options.stp_unsplit,
             "-o", netTmp,
             "--ptstop-output", options.stp,
