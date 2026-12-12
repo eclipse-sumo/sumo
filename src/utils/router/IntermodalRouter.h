@@ -29,7 +29,7 @@
 #include <utils/common/SUMOTime.h>
 #include <utils/common/ToString.h>
 #include <utils/vehicle/SUMOVehicle.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include "SUMOAbstractRouter.h"
 #include "DijkstraRouter.h"
 #include "AStarRouter.h"

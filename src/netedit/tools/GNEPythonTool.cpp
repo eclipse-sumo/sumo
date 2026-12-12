@@ -21,6 +21,7 @@
 #include <netedit/GNEApplicationWindow.h>
 #include <utils/xml/XMLSubSys.h>
 #include <utils/common/FileHelpers.h>
+#include <utils/common/StringUtils.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/SysUtils.h>
 #include <utils/common/StringTokenizer.h>
@@ -183,7 +184,7 @@ GNEPythonTool::loadConfiguration(const std::string& file) {
     try {
         parser.setDocumentHandler(&handler);
         parser.setErrorHandler(&handler);
-        parser.parse(XMLSubSys::transcodeToLocal(file).c_str());
+        parser.parse(StringUtils::transcodeLocal(file, true).c_str());
         if (handler.errorOccurred()) {
             WRITE_ERROR(TL("Could not load tool configuration '") + file + "'.");
             return false;

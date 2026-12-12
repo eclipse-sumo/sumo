@@ -35,7 +35,7 @@
 #include <utils/common/RandHelper.h>
 #include <netbuild/NBNetBuilder.h>
 #include <netwrite/NWFrame.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include "NIImporter_DlrNavteq.h"
 #include "NIFrame.h"
 
@@ -135,6 +135,13 @@ NIFrame::fillOptions(OptionsCont& oc, bool forNetedit) {
 
     oc.doRegister("heightmap.geotiff", new Option_FileName());
     oc.addDescription("heightmap.geotiff", "Input", TL("Read heightmap from GeoTIFF"));
+
+    if (!forNetedit) {
+        oc.doRegister("plain-input-prefix", 'q', new Option_String());
+        oc.addDescription("plain-input-prefix", "Input",
+                          TL("Read plain XML input files PREFIX.nod.xml, PREFIX.edg.xml, PREFIX.con.xml, "
+                             "PREFIX.tll.xml and PREFIX.typ.xml"));
+    }
 
     // need to do this here to be able to check for network and route input options
     SystemFrame::addReportOptions(oc);
