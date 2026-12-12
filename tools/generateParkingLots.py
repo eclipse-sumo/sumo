@@ -28,12 +28,8 @@ import optparse
 import math
 
 if 'SUMO_HOME' in os.environ:
-    tools = os.path.join(os.environ['SUMO_HOME'], 'tools')
-    sys.path.append(tools)
-    import sumolib  # noqa
-    from sumolib.geomhelper import isWithin
-else:
-    sys.exit("please declare environment variable 'SUMO_HOME'")
+    sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
+from sumolib.geomhelper import isWithin  # noqa
 
 
 def get_options(args=None):
