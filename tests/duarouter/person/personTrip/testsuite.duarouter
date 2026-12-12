@@ -233,3 +233,6 @@ pt_looped_need_transfer2
 # Copy of basic
 max-traveltime
 errors
+
+# test for #17961
+pt_looped_dedup
