@@ -183,8 +183,12 @@ jobs:
 
     - name: Setup Python dependencies
       run: |
-        python -m pip install -r tools/req_ci.txt texttest
-        python -m pip install -U --no-deps jupedsim
+        if ("${{ matrix.shard }}" -eq "traci") {
+          python -m pip install texttest
+        } else {
+          python -m pip install -r tools/req_ci.txt texttest
+          python -m pip install -U --no-deps jupedsim
+        }
 
     - name: Tests
       run: |
