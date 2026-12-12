@@ -47,6 +47,21 @@
 #include "GUIDialog_ViewSettings.h"
 
 
+namespace {
+
+class ViewSettingsColorDialog : public FXColorDialog {
+public:
+    explicit ViewSettingsColorDialog(FXColorWell* well) :
+        FXColorDialog(well, well->tr("Color Dialog")) {
+        // FOX lays out these buttons from the right.
+        auto* cancel = colorbox->cancelButton();
+        cancel->reparent(cancel->getParent(), colorbox->acceptButton());
+    }
+};
+
+}
+
+
 // ===========================================================================
 // FOX callback mapping
 // ===========================================================================
@@ -57,6 +72,7 @@ FXDEFMAP(GUIDialog_ViewSettings::SizePanel) GUIDialog_SizeMap[] = {
 };
 
 FXDEFMAP(GUIDialog_ViewSettings) GUIDialog_ViewSettingsMap[] = {
+    FXMAPFUNC(SEL_DOUBLECLICKED, MID_SIMPLE_VIEW_COLORCHANGE, GUIDialog_ViewSettings::onColorWellDoubleClick),
     FXMAPFUNC(SEL_CHANGED,  MID_SIMPLE_VIEW_COLORCHANGE,    GUIDialog_ViewSettings::onCmdColorChange),
     FXMAPFUNC(SEL_COMMAND,  MID_SIMPLE_VIEW_COLORCHANGE,    GUIDialog_ViewSettings::onCmdColorChange),
     FXMAPFUNC(SEL_COMMAND,  MID_SIMPLE_VIEW_NAMECHANGE,     GUIDialog_ViewSettings::onCmdNameChange),
@@ -528,6 +544,25 @@ GUIDialog_ViewSettings::updateScaleRanges(FXObject* sender, std::vector<FXRealSp
         pos++;
     }
     return false;
+}
+
+
+long
+GUIDialog_ViewSettings::onColorWellDoubleClick(FXObject* sender, FXSelector, void*) {
+    auto* well = dynamic_cast<FXColorWell*>(sender);
+    if (well == nullptr) {
+        return 0;
+    }
+    const FXColor original = well->getRGBA();
+    ViewSettingsColorDialog dialog(well);
+    dialog.setTarget(well);
+    dialog.setSelector(FXColorWell::ID_COLORDIALOG);
+    dialog.setRGBA(original);
+    dialog.setOpaqueOnly(well->isOpaqueOnly());
+    if (!dialog.execute()) {
+        well->setRGBA(original, true);
+    }
+    return 1;
 }
 
 
