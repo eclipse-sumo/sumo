@@ -1,0 +1,8 @@
+<edges>
+    <edge id="start" from="O" to="S" speed="10" numLanes="2"/>
+    <edge id="fast" from="S" to="M" speed="15" length="100" numLanes="1" shape="100,0 125,12 175,12 200,0"/>
+    <edge id="wide" from="S" to="M" speed="12" length="100" numLanes="2" shape="100,0 125,-12 175,-12 200,0">
+        <lane index="1" allow="passenger"/>
+    </edge>
+    <edge id="finish" from="M" to="D" speed="18" numLanes="2"/>
+</edges>
