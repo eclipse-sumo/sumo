@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-10-23T15:33:14.920019+01:00 by Eclipse SUMO sumo v1_28_0+0191-e6cd8ae3fa5
+<!-- generated on 2026-12-11T19:40:30.471370+01:00 by Eclipse SUMO sumo v1_29_0+0238-deb71f93e85
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -55,15 +55,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <flank lanes=""/>
                 <conflictLinks signals="F_0 J3_0"/>
                 <foes driveWays="A.0 F.0.0 F.d0.0 G.d0 J3.0.1"/>
+                <sidings foe="G.d0">
+                    <siding start="c" end="c" length="194.64"/>
+                    <siding start="c" end="d" length="294.64" intermediateEnds="c"/>
+                </sidings>
                 <sidings foe="F.0.0">
                     <siding start="c" end="c" length="194.64"/>
                     <siding start="c" end="d" length="294.64" intermediateEnds="c"/>
                 </sidings>
                 <sidings foe="F.d0.0">
-                    <siding start="c" end="c" length="194.64"/>
-                    <siding start="c" end="d" length="294.64" intermediateEnds="c"/>
-                </sidings>
-                <sidings foe="G.d0">
                     <siding start="c" end="c" length="194.64"/>
                     <siding start="c" end="d" length="294.64" intermediateEnds="c"/>
                 </sidings>
@@ -111,7 +111,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <flank lanes=""/>
                 <conflictLinks signals="A_0 D_0 J0_0"/>
                 <foes driveWays="A.0.0 D.0.0 F.0 F.d0 J0.0 J5.d0"/>
-                <sidings foe="A.0.0">
+                <sidings foe="J5.d0">
                     <siding start="-e2" end="-d2.0" length="234.74"/>
                     <siding start="-e2" end="-d2" length="334.74" intermediateEnds="-d2.0"/>
                 </sidings>
@@ -119,7 +119,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                     <siding start="-e2" end="-d2.0" length="234.74"/>
                     <siding start="-e2" end="-d2" length="334.74" intermediateEnds="-d2.0"/>
                 </sidings>
-                <sidings foe="J5.d0">
+                <sidings foe="A.0.0">
                     <siding start="-e2" end="-d2.0" length="234.74"/>
                     <siding start="-e2" end="-d2" length="334.74" intermediateEnds="-d2.0"/>
                 </sidings>
@@ -138,15 +138,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <flank lanes=""/>
                 <conflictLinks signals="F_0 J3_0"/>
                 <foes driveWays="F.0.0 F.d0.0 G.d0 J0.0 J3.0.0"/>
+                <sidings foe="G.d0">
+                    <siding start="c" end="c" length="194.64"/>
+                    <siding start="c" end="d" length="294.64" intermediateEnds="c"/>
+                </sidings>
                 <sidings foe="F.0.0">
                     <siding start="c" end="c" length="194.64"/>
                     <siding start="c" end="d" length="294.64" intermediateEnds="c"/>
                 </sidings>
                 <sidings foe="F.d0.0">
-                    <siding start="c" end="c" length="194.64"/>
-                    <siding start="c" end="d" length="294.64" intermediateEnds="c"/>
-                </sidings>
-                <sidings foe="G.d0">
                     <siding start="c" end="c" length="194.64"/>
                     <siding start="c" end="d" length="294.64" intermediateEnds="c"/>
                 </sidings>
@@ -200,7 +200,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <flank lanes=""/>
             <conflictLinks signals="A_0 D_0 F_0 J0_0"/>
             <foes driveWays="A.0.0 D.0.1 F.0 F.d0 J0.0 J5.d0"/>
-            <sidings foe="A.0.0">
+            <sidings foe="J5.d0">
                 <siding start="-e2" end="-d2.0" length="234.74"/>
                 <siding start="-e2" end="-d2" length="334.74" intermediateEnds="-d2.0"/>
             </sidings>
@@ -208,7 +208,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <siding start="-e2" end="-d2.0" length="234.74"/>
                 <siding start="-e2" end="-d2" length="334.74" intermediateEnds="-d2.0"/>
             </sidings>
-            <sidings foe="J5.d0">
+            <sidings foe="A.0.0">
                 <siding start="-e2" end="-d2.0" length="234.74"/>
                 <siding start="-e2" end="-d2" length="334.74" intermediateEnds="-d2.0"/>
             </sidings>
@@ -225,7 +225,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <flank lanes=""/>
             <conflictLinks signals="A_0 D_0 J0_0"/>
             <foes driveWays="A.0.0 D.0 G.d0 J0.0 J5.d0"/>
-            <sidings foe="A.0.0">
+            <sidings foe="J5.d0">
                 <siding start="-e2" end="-d2.0" length="234.74"/>
                 <siding start="-e2" end="-d2" length="334.74" intermediateEnds="-d2.0"/>
             </sidings>
@@ -233,7 +233,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <siding start="-e2" end="-d2.0" length="234.74"/>
                 <siding start="-e2" end="-d2" length="334.74" intermediateEnds="-d2.0"/>
             </sidings>
-            <sidings foe="J5.d0">
+            <sidings foe="A.0.0">
                 <siding start="-e2" end="-d2.0" length="234.74"/>
                 <siding start="-e2" end="-d2" length="334.74" intermediateEnds="-d2.0"/>
             </sidings>
@@ -247,15 +247,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <flank lanes=""/>
             <conflictLinks signals="F_0 J3_0"/>
             <foes driveWays="F.0.0 F.d0.0 G.d0 J3.0 J5.d0"/>
+            <sidings foe="G.d0">
+                <siding start="c" end="c" length="194.64" intermediateEnds="a"/>
+                <siding start="c" end="d" length="294.64" intermediateEnds="c a"/>
+            </sidings>
             <sidings foe="F.0.0">
                 <siding start="c" end="c" length="194.64" intermediateEnds="a"/>
                 <siding start="c" end="d" length="294.64" intermediateEnds="c a"/>
             </sidings>
             <sidings foe="F.d0.0">
-                <siding start="c" end="c" length="194.64" intermediateEnds="a"/>
-                <siding start="c" end="d" length="294.64" intermediateEnds="c a"/>
-            </sidings>
-            <sidings foe="G.d0">
                 <siding start="c" end="c" length="194.64" intermediateEnds="a"/>
                 <siding start="c" end="d" length="294.64" intermediateEnds="c a"/>
             </sidings>

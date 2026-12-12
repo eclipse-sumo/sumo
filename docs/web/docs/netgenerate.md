@@ -181,6 +181,12 @@ the offsets given).
 | **--fringe.guess.speed-threshold** {{DT_FLOAT}} | Guess disconnected edges above the given speed as outer fringe; *default:* **13.8889** |
 | **--lefthand** {{DT_BOOL}} | Assumes left-hand traffic on the network; *default:* **false** |
 | **--edges.join** {{DT_BOOL}} | Merges edges which connect the same nodes and are close to each other (recommended for VISSIM import); *default:* **false** |
+| **--tls.actuated.jam-threshold** {{DT_FLOAT}} | Sets default jam-threshold parameter for all actuation detectors; *default:* **-1** |
+| **--tls.actuated.show-detectors** {{DT_BOOL}} | Sets default show-detectors parameter for all actuation detectors; *default:* **false** |
+| **--tls.actuated.passing-time** {{DT_FLOAT}} | Sets default passing-time parameter for all actuation detectors; *default:* **-1** |
+| **--tls.actuated.detector-gap** {{DT_FLOAT}} | Sets default detector-gap parameter for all actuation detectors; *default:* **0** |
+| **--tls.actuated.detector-length** {{DT_FLOAT}} | Sets default detector-length parameter for all actuation detectors; *default:* **-1** |
+| **--tls.actuated.inactive-threshold** {{DT_FLOAT}} | Sets default inactive-threshold parameter for all actuation detectors; *default:* **-1** |
 
 ### Building Defaults
 
@@ -351,6 +357,7 @@ Options](Basics/Using_the_Command_Line_Applications.md#reporting_options).
 | **-X** {{DT_STR}}<br> **--xml-validation** {{DT_STR}} | Set schema validation scheme of XML inputs ("never", "local", "auto" or "always"); *default:* **local** |
 | **-W** {{DT_BOOL}}<br> **--no-warnings** {{DT_BOOL}} | Disables output of warnings; *default:* **false** |
 | **--aggregate-warnings** {{DT_INT}} | Aggregate warnings of the same type whenever more than INT occur; *default:* **-1** |
+| **--create-folders** {{DT_BOOL}} | Create missing output directories; *default:* **false** |
 | **-l** {{DT_FILE}}<br> **--log** {{DT_FILE}} | Writes all messages to FILE (implies verbose) |
 | **--message-log** {{DT_FILE}} | Writes all non-error messages to FILE (implies verbose) |
 | **--error-log** {{DT_FILE}} | Writes all warnings and errors to FILE |
