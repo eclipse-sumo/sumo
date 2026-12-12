@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-12 14:58:20.340684 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0292-bdf88e87b69b
+<configuration>
+    <infile value="input_data.xml"/>
+    <output-basename value="out"/>
+</configuration>
+-->
+
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="main" from="begin" to="end" shape="13.0,52.0 13.001,52.0004 13.002,52.001" type="mainTrack" distance="0.0" length="200.0">
+        <split id="road" pos="50.0" type="rail_crossing"/>
+    </edge>
+    <edge id="road_roadA" from="road" to="road_sideA" allow="passenger"/>
+    <edge id="-road_roadA" from="road_sideA" to="road" allow="passenger"/>
+    <edge id="road_roadB" from="road" to="road_sideB" allow="passenger"/>
+    <edge id="-road_roadB" from="road_sideB" to="road" allow="passenger"/>
+</edges>

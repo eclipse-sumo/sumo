@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-12 14:58:21.752179 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0292-bdf88e87b69b
+<configuration>
+    <infile value="input_data.xml"/>
+    <output-basename value="out"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poi id="road.main" lon="13.000499999999999" lat="52.0002" type="levelCrossing:lights" color="blue">
+        <param key="name" value="levelCrossing"/>
+        <param key="pos" value="50"/>
+        <param key="absPos" value="50"/>
+    </poi>
+    <poly id="bridge" shape="13.000874,52.001098 13.002126,52.000302" geo="True" type="river" color="cyan" lineWidth="3">
+        <param key="name" value="River"/>
+    </poly>
+    <poi id="bridge" lon="13.0015" lat="52.000699999999995" type="bridge" color="128,64,0">
+        <param key="name" value="River bridge"/>
+        <param key="pos" value="150"/>
+        <param key="absPos" value="150"/>
+    </poi>
+</additional>
