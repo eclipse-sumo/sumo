@@ -1,0 +1,6 @@
+<edges>
+    <edge id="r01" from="r0" to="r1" speed="30" allow="passenger"/>
+    <edge id="r12" from="r1" to="r2" speed="30" allow="passenger"/>
+    <edge id="t01" from="t0" to="t1" speed="30" allow="rail"/>
+    <edge id="t12" from="t1" to="t2" speed="30" allow="rail"/>
+</edges>
