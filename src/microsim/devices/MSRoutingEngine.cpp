@@ -432,6 +432,25 @@ MSRoutingEngine::buildCCHRefVehicle(const MSVehicleType* type, int slot) {
 
 
 void
+MSRoutingEngine::applyTimePenalty(const MSEdge* e) {
+    const int id = e->getNumericalID();
+    if (MSGlobals::gUseMesoSim && !e->isDelayed() && id < (int)myEdgeSpeeds.size()) {
+        // edges without vehicles are not adapted, but in meso their speed includes the penalty
+        myEdgeSpeeds[id] = e->getMeanSpeed();
+        if (myAdaptationSteps > 0) {
+            myPastEdgeSpeeds[id].assign(myAdaptationSteps, myEdgeSpeeds[id]);
+        }
+        if (id < (int)myEdgeBikeSpeeds.size()) {
+            myEdgeBikeSpeeds[id] = myEdgeSpeeds[id];
+            if (myAdaptationSteps > 0) {
+                myPastEdgeBikeSpeeds[id].assign(myAdaptationSteps, myEdgeSpeeds[id]);
+            }
+        }
+    }
+}
+
+
+void
 MSRoutingEngine::invalidateCCHEdge(const MSEdge* e) {
     if (myCCHGraph == nullptr) {
         return;

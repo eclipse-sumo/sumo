@@ -5,11 +5,13 @@
         <param key="kmDir" value="up" />
         <param key="ocp" value="destination" />
         <param key="ocpName" value="Destination" />
+        <param key="ocpType" value="station" />
     </trainStop>
     <trainStop id="main@origin" name="OR" lane="main_0" startPos="100.00" endPos="300.00" friendlyPos="true">
         <param key="km" value="300" />
         <param key="kmDir" value="up" />
         <param key="ocp" value="origin" />
         <param key="ocpName" value="Origin" />
+        <param key="ocpType" value="station" />
     </trainStop>
 </additional>

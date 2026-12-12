@@ -323,8 +323,16 @@ public:
         return myEdgeType;
     }
 
-    /** @brief Returns the type of the edge
-     */
+    /// @brief Sets explicit curvature in inverse metres.
+    void setCurvature(double curvature) {
+        myCurvature = curvature;
+    }
+
+    double getCurvature() const {
+        return myCurvature;
+    }
+
+    /// @brief Returns the routing type of the edge.
     const std::string& getRoutingType() const {
         return myRoutingType.empty() ? myEdgeType : myRoutingType;
     }
@@ -1017,6 +1025,9 @@ protected:
 
     /// @brief the routing type of the edge (used to look up vType and vClass specific routing preferences)
     std::string myRoutingType;
+
+    /// @brief Explicit curvature (1/m), or zero for geometry-based curvature.
+    double myCurvature = 0;
 
     /// @brief the priority of the edge (used during network creation)
     const int myPriority;
