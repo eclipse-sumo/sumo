@@ -38,6 +38,7 @@
 #include <map>
 #include <iostream>
 #include <algorithm>
+#include <utility>
 #include <foreign/tcpip/socket.h>
 #include <foreign/tcpip/storage.h>
 #include <utils/common/SUMOTime.h>
@@ -882,7 +883,7 @@ TraCIServer::processCommands(const SUMOTime step, const bool afterMove) {
                     }
                 }
             }
-            if (!myLoadArgs.empty()) {
+            if (hasLoadRequest()) {
 #ifdef DEBUG_MULTI_CLIENTS
                 std::cout << "  Breaking loop to load new simulation." << std::endl;
 #endif
@@ -1914,6 +1915,14 @@ TraCIServer::writeResponseWithLength(tcpip::Storage& outputStorage, tcpip::Stora
         outputStorage.writeInt(1 + 4 + (int)tempMsg.size());
     }
     outputStorage.writeStorage(tempMsg);
+}
+
+
+std::vector<std::string>
+TraCIServer::takeLoadArgs() {
+    auto args = std::move(myLoadArgs.value());
+    myLoadArgs.reset();
+    return args;
 }
 
 

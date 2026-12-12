@@ -29,6 +29,7 @@
 #include <config.h>
 
 #include <map>
+#include <optional>
 #include <string>
 #include <set>
 
@@ -166,9 +167,13 @@ public:
     /// @note  Used in MSStateHandler to update the server's time after loading a state
     void stateLoaded(SUMOTime targetTime);
 
-    std::vector<std::string>& getLoadArgs() {
-        return myLoadArgs;
+    /// @brief Whether a client has requested a reload, with or without new options.
+    bool hasLoadRequest() const {
+        return myLoadArgs.has_value();
     }
+
+    /// @brief Consume the pending request when the simulation starts reloading.
+    std::vector<std::string> takeLoadArgs();
 
     /// @name VariableWrapper interface
     /// @{
@@ -315,7 +320,7 @@ private:
     /// @brief Set of variables which have parameters
     std::set<std::pair<int, int>> myParameterized;
 
-    std::vector<std::string> myLoadArgs;
+    std::optional<std::vector<std::string>> myLoadArgs;
 
     /// @brief The list of known, still valid subscriptions
     std::vector<libsumo::Subscription> mySubscriptions;
