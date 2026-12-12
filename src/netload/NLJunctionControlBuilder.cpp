@@ -27,7 +27,7 @@
 #include <vector>
 #include <list>
 #include <algorithm>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/ToString.h>
 #include <microsim/MSGlobals.h>
