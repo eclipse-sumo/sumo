@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vType id="taxi" vClass="taxi" personCapacity="4">
+        <param key="has.taxi.device" value="true"/>
+    </vType>
+    <trip id="taxi_0" depart="0" type="taxi">
+        <stop lane="A1B1_0" triggered="person"/>
+    </trip>
+    <trip id="taxi_1" depart="0" type="taxi">
+        <stop lane="B1C1_0" triggered="person"/>
+    </trip>
+    <person id="other00" depart="0">
+        <ride from="A2B2" to="A0A1" lines="taxi"/>
+    </person>
+    <person id="other01" depart="0">
+        <ride from="A2B2" to="A0B0" lines="taxi"/>
+    </person>
+    <person id="other02" depart="0">
+        <ride from="A2B2" to="A1A0" lines="taxi"/>
+    </person>
+    <person id="other03" depart="0">
+        <ride from="A2B2" to="A1A2" lines="taxi"/>
+    </person>
+    <person id="other04" depart="0">
+        <ride from="A2B2" to="A1B1" lines="taxi"/>
+    </person>
+    <person id="other05" depart="0">
+        <ride from="A2B2" to="A2A1" lines="taxi"/>
+    </person>
+    <person id="other06" depart="0">
+        <ride from="A2B2" to="A2A3" lines="taxi"/>
+    </person>
+    <person id="other07" depart="0">
+        <ride from="A2B2" to="A3A2" lines="taxi"/>
+    </person>
+    <person id="other08" depart="0">
+        <ride from="A2B2" to="A3B3" lines="taxi"/>
+    </person>
+    <person id="other09" depart="0">
+        <ride from="A2B2" to="B0A0" lines="taxi"/>
+    </person>
+    <person id="other10" depart="0">
+        <ride from="A2B2" to="B0B1" lines="taxi"/>
+    </person>
+    <person id="other11" depart="0">
+        <ride from="A2B2" to="B0C0" lines="taxi"/>
+    </person>
+    <person id="other12" depart="0">
+        <ride from="A2B2" to="B1A1" lines="taxi"/>
+    </person>
+    <person id="other13" depart="0">
+        <ride from="A2B2" to="B1B0" lines="taxi"/>
+    </person>
+    <person id="other14" depart="0">
+        <ride from="A2B2" to="B1B2" lines="taxi"/>
+    </person>
+    <person id="other15" depart="0">
+        <ride from="A2B2" to="B1C1" lines="taxi"/>
+    </person>
+    <person id="other16" depart="0">
+        <ride from="A2B2" to="B2A2" lines="taxi"/>
+    </person>
+    <person id="other17" depart="0">
+        <ride from="A2B2" to="B2B1" lines="taxi"/>
+    </person>
+    <personFlow id="shared" begin="0" end="0" number="4">
+        <ride from="A2B2" to="C2D2" lines="taxi"/>
+    </personFlow>
+    <person id="replacement" depart="2">
+        <ride from="A2B2" to="A0A1" lines="taxi"/>
+    </person>
+    <person id="lateShared" depart="3">
+        <ride from="A2B2" to="C2D2" lines="taxi"/>
+    </person>
+</routes>
