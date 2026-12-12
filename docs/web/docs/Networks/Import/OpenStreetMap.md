@@ -541,6 +541,8 @@ OSM ways are mostly bi-directional and cross multiple intersections. In
 .net.xml they are split at each intersection with a running index \#n
 and the edges with prefix '-' are those in the opposite direction.
 
+When a shared OSM node connects an aerialway or monorail to another mode, netconvert separates the junctions by mode. The added junctions use the OSM node ID with a mode suffix.
+
 By setting the option **--output.original-names**, each lane in the network will record the element
 name from the input network that it is derived from in a child element:
 
