@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T04:39:38.655570+00:00 by Eclipse SUMO sumo v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml,input_additional2.add.xml,input_additional3.add.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <fcd-output value="fcd.xml"/>
+        <fcd-output.filter-edges.input-file value="input_selection.txt"/>
+        <fcd-output.attributes value="id,lane,pos,speed"/>
+        <fcd-output.skip-empty value="true"/>
+        <vehroute-output value="vehroutes.xml"/>
+        <vehroute-output.exit-times value="true"/>
+        <vehroute-output.cost value="true"/>
+        <vehroute-output.route-length value="true"/>
+        <vehroute-output.write-unfinished value="true"/>
+        <stop-output value="stopinfos.xml"/>
+        <stop-output.write-unfinished value="true"/>
+    </output>
+
+    <time>
+        <end value="1000"/>
+    </time>
+
+    <processing>
+        <lateral-resolution value="0.8"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <fcd_device>
+        <device.fcd.explicit value="ego.20,ego.27"/>
+        <device.fcd.begin value="198"/>
+    </fcd_device>
+
+    <gui_only>
+        <gui-settings-file value="settings.xml"/>
+    </gui_only>
+
+</sumoConfiguration>
+-->
+
+<fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
+    <timestep time="198.00">
+        <vehicle id="ego.20" speed="3.95" pos="89.02" lane="A2A1_0"/>
+        <vehicle id="ego.27" speed="5.04" pos="39.12" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="199.00">
+        <vehicle id="ego.20" speed="3.95" pos="92.97" lane="A2A1_0"/>
+        <vehicle id="ego.27" speed="5.04" pos="44.16" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="200.00">
+        <vehicle id="ego.20" speed="3.95" pos="96.92" lane="A2A1_0"/>
+        <vehicle id="ego.27" speed="5.04" pos="49.21" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="201.00">
+        <vehicle id="ego.27" speed="5.04" pos="54.25" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="202.00">
+        <vehicle id="ego.27" speed="4.63" pos="58.88" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="203.00">
+        <vehicle id="ego.27" speed="4.09" pos="62.97" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="204.00">
+        <vehicle id="ego.27" speed="3.95" pos="66.92" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="205.00">
+        <vehicle id="ego.27" speed="3.95" pos="70.87" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="206.00">
+        <vehicle id="ego.27" speed="3.95" pos="74.83" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="207.00">
+        <vehicle id="ego.27" speed="3.95" pos="78.78" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="208.00">
+        <vehicle id="ego.27" speed="3.95" pos="82.73" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="209.00">
+        <vehicle id="ego.27" speed="3.95" pos="86.69" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="210.00">
+        <vehicle id="ego.27" speed="3.95" pos="90.64" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="211.00">
+        <vehicle id="ego.27" speed="3.95" pos="94.59" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="212.00">
+        <vehicle id="ego.27" speed="3.95" pos="98.55" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="764.00">
+        <vehicle id="ego.20" speed="14.60" pos="7.97" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="765.00">
+        <vehicle id="ego.20" speed="14.60" pos="22.57" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="766.00">
+        <vehicle id="ego.20" speed="14.60" pos="37.16" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="767.00">
+        <vehicle id="ego.20" speed="14.60" pos="51.76" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="768.00">
+        <vehicle id="ego.20" speed="14.60" pos="66.35" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="769.00">
+        <vehicle id="ego.20" speed="14.60" pos="80.95" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="770.00">
+        <vehicle id="ego.20" speed="11.60" pos="92.55" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="771.00">
+        <vehicle id="ego.20" speed="7.10" pos="99.64" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="772.00">
+        <vehicle id="ego.20" speed="9.70" pos="4.66" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="773.00">
+        <vehicle id="ego.20" speed="12.30" pos="16.96" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="774.00">
+        <vehicle id="ego.20" speed="14.60" pos="31.55" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="775.00">
+        <vehicle id="ego.20" speed="14.60" pos="46.15" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="776.00">
+        <vehicle id="ego.20" speed="14.60" pos="60.74" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="777.00">
+        <vehicle id="ego.20" speed="14.60" pos="75.34" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="778.00">
+        <vehicle id="ego.20" speed="13.47" pos="88.80" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="779.00">
+        <vehicle id="ego.20" speed="8.97" pos="97.77" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="780.00">
+        <vehicle id="ego.20" speed="4.47" pos="2.24" lane=":A2_3_0"/>
+    </timestep>
+    <timestep time="781.00">
+        <vehicle id="ego.20" speed="7.07" pos="4.63" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="782.00">
+        <vehicle id="ego.20" speed="9.67" pos="14.29" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="783.00">
+        <vehicle id="ego.20" speed="12.27" pos="26.56" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="784.00">
+        <vehicle id="ego.20" speed="14.60" pos="41.16" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="785.00">
+        <vehicle id="ego.20" speed="14.60" pos="55.75" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="786.00">
+        <vehicle id="ego.20" speed="14.60" pos="70.35" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="787.00">
+        <vehicle id="ego.20" speed="14.60" pos="84.94" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="788.00">
+        <vehicle id="ego.20" speed="14.60" pos="99.54" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="846.00">
+        <vehicle id="ego.27" speed="5.04" pos="0.52" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="847.00">
+        <vehicle id="ego.27" speed="5.04" pos="5.56" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="848.00">
+        <vehicle id="ego.27" speed="5.04" pos="10.61" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="849.00">
+        <vehicle id="ego.27" speed="5.04" pos="15.65" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="850.00">
+        <vehicle id="ego.27" speed="5.04" pos="20.70" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="851.00">
+        <vehicle id="ego.27" speed="5.04" pos="25.74" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="852.00">
+        <vehicle id="ego.27" speed="5.04" pos="30.79" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="853.00">
+        <vehicle id="ego.27" speed="5.04" pos="35.83" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="854.00">
+        <vehicle id="ego.27" speed="5.04" pos="40.88" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="855.00">
+        <vehicle id="ego.27" speed="5.04" pos="45.92" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="856.00">
+        <vehicle id="ego.27" speed="5.04" pos="50.96" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="857.00">
+        <vehicle id="ego.27" speed="5.04" pos="56.01" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="858.00">
+        <vehicle id="ego.27" speed="5.04" pos="61.05" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="859.00">
+        <vehicle id="ego.27" speed="5.04" pos="66.10" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="860.00">
+        <vehicle id="ego.27" speed="5.04" pos="71.14" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="861.00">
+        <vehicle id="ego.27" speed="5.04" pos="76.19" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="862.00">
+        <vehicle id="ego.27" speed="5.04" pos="81.23" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="863.00">
+        <vehicle id="ego.27" speed="5.04" pos="86.28" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="864.00">
+        <vehicle id="ego.27" speed="5.04" pos="91.32" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="865.00">
+        <vehicle id="ego.27" speed="5.04" pos="96.37" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="866.00">
+        <vehicle id="ego.27" speed="5.04" pos="1.41" lane=":A1_1_0"/>
+    </timestep>
+    <timestep time="867.00">
+        <vehicle id="ego.27" speed="5.04" pos="1.78" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="868.00">
+        <vehicle id="ego.27" speed="5.04" pos="6.82" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="869.00">
+        <vehicle id="ego.27" speed="5.04" pos="11.87" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="870.00">
+        <vehicle id="ego.27" speed="5.04" pos="16.91" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="871.00">
+        <vehicle id="ego.27" speed="5.04" pos="21.96" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="872.00">
+        <vehicle id="ego.27" speed="5.04" pos="27.00" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="873.00">
+        <vehicle id="ego.27" speed="5.04" pos="32.05" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="874.00">
+        <vehicle id="ego.27" speed="5.04" pos="37.09" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="875.00">
+        <vehicle id="ego.27" speed="5.04" pos="42.14" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="876.00">
+        <vehicle id="ego.27" speed="5.04" pos="47.18" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="877.00">
+        <vehicle id="ego.27" speed="5.04" pos="52.23" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="878.00">
+        <vehicle id="ego.27" speed="5.04" pos="57.27" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="879.00">
+        <vehicle id="ego.27" speed="5.04" pos="62.32" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="880.00">
+        <vehicle id="ego.27" speed="5.04" pos="67.36" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="881.00">
+        <vehicle id="ego.27" speed="5.04" pos="72.41" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="882.00">
+        <vehicle id="ego.27" speed="5.04" pos="77.45" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="883.00">
+        <vehicle id="ego.27" speed="5.04" pos="82.50" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="884.00">
+        <vehicle id="ego.27" speed="4.62" pos="87.12" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="885.00">
+        <vehicle id="ego.27" speed="5.04" pos="92.16" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="886.00">
+        <vehicle id="ego.27" speed="5.04" pos="97.21" lane="A1A2_0"/>
+    </timestep>
+    <timestep time="887.00">
+        <vehicle id="ego.27" speed="4.77" pos="1.97" lane=":A2_3_0"/>
+    </timestep>
+    <timestep time="888.00">
+        <vehicle id="ego.27" speed="5.18" pos="2.48" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="889.00">
+        <vehicle id="ego.27" speed="5.11" pos="7.59" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="890.00">
+        <vehicle id="ego.27" speed="5.08" pos="12.67" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="891.00">
+        <vehicle id="ego.27" speed="5.06" pos="17.73" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="892.00">
+        <vehicle id="ego.27" speed="5.05" pos="22.79" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="893.00">
+        <vehicle id="ego.27" speed="5.05" pos="27.84" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="894.00">
+        <vehicle id="ego.27" speed="5.05" pos="32.88" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="895.00">
+        <vehicle id="ego.27" speed="5.05" pos="37.93" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="896.00">
+        <vehicle id="ego.27" speed="5.05" pos="42.97" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="897.00">
+        <vehicle id="ego.27" speed="5.05" pos="48.02" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="898.00">
+        <vehicle id="ego.27" speed="5.04" pos="53.06" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="899.00">
+        <vehicle id="ego.27" speed="5.04" pos="58.11" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="900.00">
+        <vehicle id="ego.27" speed="5.04" pos="63.15" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="901.00">
+        <vehicle id="ego.27" speed="5.04" pos="68.20" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="902.00">
+        <vehicle id="ego.27" speed="5.04" pos="73.24" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="903.00">
+        <vehicle id="ego.27" speed="5.04" pos="78.29" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="904.00">
+        <vehicle id="ego.27" speed="5.04" pos="83.33" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="905.00">
+        <vehicle id="ego.27" speed="5.04" pos="88.38" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="906.00">
+        <vehicle id="ego.27" speed="5.04" pos="93.42" lane="A2A1_0"/>
+    </timestep>
+    <timestep time="907.00">
+        <vehicle id="ego.27" speed="5.04" pos="98.47" lane="A2A1_0"/>
+    </timestep>
+</fcd-export>
