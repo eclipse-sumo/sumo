@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
+    <timestep time="00:00:13">
+        <vehicle id="vehicle1" x="35.25" y="301.65" angle="270.00" type="DEFAULT_VEHTYPE" speed="0.00" speedRelative="0.00" pos="60.00" lane="1/3to0/3_0" slope="0.00" signals="1" acceleration="-3.13" speedVec="0.00,0.00" accelerationVec="3.13,-0.00" distance="60.00" odometer="155.50" posLat="0.00" speedLat="0.00" single.custom="data &amp; text" xml:lang="en" arrivalDelay="0.00" delay="0.00" tag="vehicle" personNumber="1" containerNumber="1" eclass="HBEFA4/PC_petrol_Euro-4" CO2="0.00" CO="0.00" HC="0.00" NOx="0.61" PMx="0.00" fuel="0.00" electricity="0.00" noise="42.16" route="!vehicle1" waiting="0.00"/>
+        <person id="rider" x="35.25" y="301.65" angle="270.00" type="DEFAULT_PEDTYPE" speed="0.00" speedRelative="0.00" pos="60.00" edge="1/3to0/3" slope="0.00" vehicle="vehicle1" stage="driving" tag="person"/>
+        <container id="container0" x="35.25" y="301.65" angle="270.00" type="DEFAULT_CONTAINERTYPE" speed="0.00" speedRelative="0.00" pos="60.00" edge="1/3to0/3" slope="0.00" vehicle="vehicle1" stage="transport" tag="container"/>
+        <vehicle id="vehicle2" x="1.65" y="356.79" angle="0.00" type="DEFAULT_VEHTYPE" speed="13.04" speedRelative="0.94" pos="52.04" lane="0/3to0/4_0" slope="0.00" signals="1" acceleration="0.00" speedVec="0.00,13.04" accelerationVec="0.00,0.00" distance="52.04" odometer="152.54" posLat="0.00" speedLat="0.00" arrivalDelay="0.00" delay="0.00" tag="vehicle" personNumber="0" containerNumber="0" eclass="HBEFA4/PC_petrol_Euro-4" CO2="1990.33" CO="6.79" HC="0.05" NOx="0.73" PMx="0.37" fuel="645.25" electricity="0.00" noise="63.97" route="!vehicle2" waiting="0.00"/>
+    </timestep>
+</fcd-export>
