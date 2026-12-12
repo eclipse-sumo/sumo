@@ -24,6 +24,7 @@
 #include "MSVehicleDevice.h"
 #include <microsim/MSVehicle.h>
 #include <utils/common/SUMOTime.h>
+#include <utils/geom/Boundary.h>
 #include <utils/shapes/SUMOPolygon.h>
 
 // ===========================================================================
@@ -155,7 +156,11 @@ private:
     static bool myEdgeFilterInitialized;
 
     /// @brief polygon spatial filter for FCD output
-    static std::vector<PositionVector> myShape4Filters;
+    struct ShapeFilter {
+        PositionVector polygon;
+        Boundary bounds;
+    };
+    static std::vector<ShapeFilter> myShape4Filters;
     static bool myShapeFilterInitialized;
     static bool myShapeFilterDesired;
 
