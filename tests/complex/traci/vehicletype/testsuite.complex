@@ -6,3 +6,6 @@ save_and_load_vtype_params
 
 # Different ways of defining, setting and getting the vehicle (type) mass
 mass
+
+# Update a junction-model parameter while a vehicle waits at a red light
+junctionModel.parameters

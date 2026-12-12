@@ -251,6 +251,21 @@ public:
     /// @brief sub-model parameters
     typedef std::map<SumoXMLAttr, std::string> SubParams;
 
+    struct JMParam {
+        std::string text;
+        double value;
+    };
+    typedef std::map<SumoXMLAttr, JMParam> JMParams;
+
+    /// @brief Returns the explicitly configured junction-model parameters
+    const JMParams& getJMParams() const;
+
+    /// @brief Stores the original value and its parsed representation
+    void setJMParam(SumoXMLAttr attr, const std::string& value);
+
+    /// @brief Restores the default value by removing the configured parameter
+    void unsetJMParam(SumoXMLAttr attr);
+
     /// @brief Returns the LC parameter
     const SubParams& getLCParams() const;
 
@@ -359,9 +374,6 @@ public:
 
     /// @brief Lane-changing parameter
     SubParams lcParameter;
-
-    /// @brief Junction-model parameter
-    SubParams jmParameter;
 
     /// @brief The lane-change model to use
     LaneChangeModel lcModel;
@@ -564,4 +576,7 @@ public:
      * @return The vector of pairs
      */
     std::vector<std::pair<double, double> > createCFProfile(const SumoXMLAttr attr, const std::string profile) const;
+
+private:
+    JMParams myJMParameters;
 };

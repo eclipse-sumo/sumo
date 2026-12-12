@@ -594,8 +594,8 @@ SUMOVTypeParameter::write(OutputDevice& dev) const {
         dev.writeAttr(lcParam.first, lcParam.second);
     }
     // Write Junction Model parameter
-    for (const auto& jmParam : jmParameter) {
-        dev.writeAttr(jmParam.first, jmParam.second);
+    for (const auto& jmParam : myJMParameters) {
+        dev.writeAttr(jmParam.first, jmParam.second.text);
     }
     if (wasSet(VTYPEPARS_CAR_FOLLOW_MODEL)) {
         dev.writeAttr(SUMO_ATTR_CAR_FOLLOW_MODEL, SUMOXMLDefinitions::CarFollowModels.getString(cfModel));
@@ -720,23 +720,35 @@ SUMOVTypeParameter::getLCParams() const {
 }
 
 
+const SUMOVTypeParameter::JMParams&
+SUMOVTypeParameter::getJMParams() const {
+    return myJMParameters;
+}
+
+
+void
+SUMOVTypeParameter::setJMParam(SumoXMLAttr attr, const std::string& value) {
+    myJMParameters.insert_or_assign(attr, JMParam{value, StringUtils::toDouble(value)});
+}
+
+
+void
+SUMOVTypeParameter::unsetJMParam(SumoXMLAttr attr) {
+    myJMParameters.erase(attr);
+}
+
+
 double
 SUMOVTypeParameter::getJMParam(const SumoXMLAttr attr, const double defaultValue) const {
-    if (jmParameter.count(attr)) {
-        return StringUtils::toDouble(jmParameter.find(attr)->second);
-    } else {
-        return defaultValue;
-    }
+    const auto it = myJMParameters.find(attr);
+    return it == myJMParameters.end() ? defaultValue : it->second.value;
 }
 
 
 std::string
 SUMOVTypeParameter::getJMParamString(const SumoXMLAttr attr, const std::string defaultValue) const {
-    if (jmParameter.count(attr)) {
-        return jmParameter.find(attr)->second;
-    } else {
-        return defaultValue;
-    }
+    const auto it = myJMParameters.find(attr);
+    return it == myJMParameters.end() ? defaultValue : it->second.text;
 }
 
 SUMOTime
