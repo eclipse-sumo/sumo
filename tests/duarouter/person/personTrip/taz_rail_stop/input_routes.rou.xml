@@ -1,0 +1,11 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="trainType" vClass="rail"/>
+    <flow id="train" type="trainType" line="R1" begin="0" end="200" period="60">
+        <route edges="E0 E1 E2 E3"/>
+        <stop trainStop="ts_1" duration="10" until="80"/>
+        <stop trainStop="ts_0" duration="10" until="500"/>
+    </flow>
+    <person id="rail_taz" depart="0">
+        <personTrip fromTaz="T_orig" toTaz="T_dest" modes="public"/>
+    </person>
+</routes>
