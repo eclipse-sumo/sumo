@@ -671,13 +671,13 @@ GNETagPropertiesDatabase::fillNetworkElements() {
                                    GNEAttributeProperties::Property::INT | GNEAttributeProperties::Property::POSITIVE | GNEAttributeProperties::Property::DEFAULTVALUE | GNEAttributeProperties::Property::COPYABLE,
                                    GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
                                    TL("The number of lanes of the edge"),
-                                   toString(neteditOptions.getInt("default.lanenumber")));
+                                   "default.lanenumber", neteditOptions);
 
         new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_SPEED,
                                    GNEAttributeProperties::Property::FLOAT | GNEAttributeProperties::Property::POSITIVE | GNEAttributeProperties::Property::DEFAULTVALUE | GNEAttributeProperties::Property::COPYABLE,
                                    GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
                                    TL("The maximum speed allowed on the edge in m/s"),
-                                   toString(neteditOptions.getFloat("default.speed")));
+                                   "default.speed", neteditOptions);
 
         fillAllowDisallowAttributes(myTagProperties[currentTag]);
 
@@ -692,7 +692,7 @@ GNETagPropertiesDatabase::fillNetworkElements() {
                                    GNEAttributeProperties::Property::INT | GNEAttributeProperties::Property::DEFAULTVALUE | GNEAttributeProperties::Property::COPYABLE,
                                    GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
                                    TL("The priority of the edge"),
-                                   toString(neteditOptions.getInt("default.priority")));
+                                   "default.priority", neteditOptions);
 
         new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_WIDTH,
                                    GNEAttributeProperties::Property::FLOAT | GNEAttributeProperties::Property::DEFAULTVALUE | GNEAttributeProperties::Property::COPYABLE,
@@ -727,7 +727,7 @@ GNETagPropertiesDatabase::fillNetworkElements() {
                                    GNEAttributeProperties::Property::FLOAT | GNEAttributeProperties::Property::POSITIVE | GNEAttributeProperties::Property::DEFAULTVALUE | GNEAttributeProperties::Property::COPYABLE,
                                    GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
                                    TL("The maximum speed allowed on the lane in m/s"),
-                                   toString(neteditOptions.getFloat("default.speed")));
+                                   "default.speed", neteditOptions);
 
         fillAllowDisallowAttributes(myTagProperties[currentTag]);
 
@@ -764,19 +764,19 @@ GNETagPropertiesDatabase::fillNetworkElements() {
                                    GNEAttributeProperties::Property::FLOAT | GNEAttributeProperties::Property::POSITIVE | GNEAttributeProperties::Property::DEFAULTVALUE | GNEAttributeProperties::Property::COPYABLE,
                                    GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
                                    TL("The maximum speed allowed on the edge in m/s"),
-                                   toString(neteditOptions.getFloat("default.speed")));
+                                   "default.speed", neteditOptions);
 
         new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_PRIORITY,
                                    GNEAttributeProperties::Property::INT | GNEAttributeProperties::Property::DEFAULTVALUE | GNEAttributeProperties::Property::COPYABLE,
                                    GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
                                    TL("The priority of the edge"),
-                                   toString(neteditOptions.getInt("default.priority")));
+                                   "default.priority", neteditOptions);
 
         new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_NUMLANES,
                                    GNEAttributeProperties::Property::INT | GNEAttributeProperties::Property::POSITIVE | GNEAttributeProperties::Property::DEFAULTVALUE | GNEAttributeProperties::Property::COPYABLE,
                                    GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
                                    TL("The number of lanes of the edge"),
-                                   toString(neteditOptions.getInt("default.lanenumber")));
+                                   "default.lanenumber", neteditOptions);
 
         new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_TYPE,
                                    GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::DEFAULTVALUE | GNEAttributeProperties::Property::COPYABLE,
@@ -886,7 +886,7 @@ GNETagPropertiesDatabase::fillNetworkElements() {
                                    GNEAttributeProperties::Property::FLOAT | GNEAttributeProperties::Property::POSITIVE | GNEAttributeProperties::Property::DEFAULTVALUE | GNEAttributeProperties::Property::COPYABLE,
                                    GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
                                    TL("Speed in meters per second"),
-                                   toString(neteditOptions.getFloat("default.speed")));
+                                   "default.speed", neteditOptions);
 
         fillAllowDisallowAttributes(myTagProperties[currentTag]);
 
@@ -974,7 +974,7 @@ GNETagPropertiesDatabase::fillNetworkElements() {
                                    GNEAttributeProperties::Property::FLOAT | GNEAttributeProperties::Property::POSITIVE | GNEAttributeProperties::Property::DEFAULTVALUE | GNEAttributeProperties::Property::UPDATEGEOMETRY,
                                    GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
                                    TL("The width of the crossings"),
-                                   toString(OptionsCont::getOptions().getFloat("default.crossing-width")));
+                                   "default.crossing-width", neteditOptions);
 
         new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_TLLINKINDEX,
                                    GNEAttributeProperties::Property::INT | GNEAttributeProperties::Property::DEFAULTVALUE,
@@ -1010,7 +1010,7 @@ GNETagPropertiesDatabase::fillNetworkElements() {
                                    GNEAttributeProperties::Property::FLOAT | GNEAttributeProperties::Property::POSITIVE | GNEAttributeProperties::Property::DEFAULTVALUE | GNEAttributeProperties::Property::UPDATEGEOMETRY,
                                    GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
                                    TL("The width of the WalkingArea"),
-                                   toString(OptionsCont::getOptions().getFloat("default.sidewalk-width")));
+                                   "default.sidewalk-width", neteditOptions);
 
         new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_LENGTH,
                                    GNEAttributeProperties::Property::FLOAT | GNEAttributeProperties::Property::POSITIVE | GNEAttributeProperties::Property::UPDATEGEOMETRY,
@@ -1801,7 +1801,7 @@ GNETagPropertiesDatabase::fillAdditionalElements() {
                                    GNEAttributeProperties::Property::FLOAT | GNEAttributeProperties::Property::DEFAULTVALUE | GNEAttributeProperties::Property::SORTABLE,
                                    GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE | GNEAttributeProperties::Edit::DIALOGEDITOR,
                                    TL("Speed"),
-                                   toString(OptionsCont::getOptions().getFloat("default.speed")));
+                                   "default.speed", OptionsCont::getOptions());
     }
     currentTag = SUMO_TAG_CALIBRATOR;
     {
@@ -6433,7 +6433,7 @@ GNETagPropertiesDatabase::fillCommonVTypeAttributes(GNETagProperties* tagPropert
                                GNEAttributeProperties::Property::SUMOTIME | GNEAttributeProperties::Property::POSITIVE | GNEAttributeProperties::Property::DEFAULTVALUE,
                                GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE | GNEAttributeProperties::Edit::EXTENDEDEDITOR,
                                TL("The interval length for which vehicle performs its decision logic (acceleration and lane-changing)"),
-                               toString(OptionsCont::getOptions().getFloat("default.action-step-length")));
+                               "default.action-step-length", OptionsCont::getOptions());
 
     // add distribution probability
     fillDistributionProbability(tagProperties, true);
