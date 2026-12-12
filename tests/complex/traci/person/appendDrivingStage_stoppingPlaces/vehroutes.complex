@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-04-24 08:25:35 by Eclipse SUMO sumo Version v1_22_0+1682-e70fdd855be
+<!-- generated on 2026-12-12T05:53:19.477112+01:00 by Eclipse SUMO sumo v1_29_0+0280-d89c409c9e73
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -13,12 +13,17 @@
         <vehroute-output value="vehroutes.xml"/>
     </output>
 
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+    </processing>
+
     <report>
         <no-step-log value="true"/>
     </report>
 
     <traci_server>
-        <remote-port value="32961"/>
+        <remote-port value="41693"/>
     </traci_server>
 
 </sumoConfiguration>
@@ -56,7 +61,7 @@
         <stop parkingArea="pa" duration="10.00"/>
         <stop chargingStation="cs" duration="10.00"/>
         <stop containerStop="cts" duration="10.00"/>
-        <stop busStop="ts" duration="10.00"/>
+        <stop trainStop="ts" duration="10.00"/>
     </vehicle>
 
 </routes>

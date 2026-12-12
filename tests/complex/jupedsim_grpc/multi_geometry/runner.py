@@ -13,6 +13,8 @@
 # @file    runner.py
 
 import os
+from pathlib import Path
+import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
@@ -45,6 +47,8 @@ def check_simulations(client):
     for x, simulation in zip(origins, simulations):
         stage = client.AddWaypointStage(api.AddWaypointStageRequest(
             simulation_id=simulation, point=api.Point(x=x + 12, y=5), distance=0.5), timeout=5).stage_id
+        client.AddWaitingSetStage(api.AddWaitingSetStageRequest(
+            simulation_id=simulation, points=[api.Point(x=x + 8, y=5)]), timeout=5)
         journey = client.AddJourney(api.AddJourneyRequest(simulation_id=simulation, stage_ids=[stage]),
                                     timeout=5).journey_id
         parameters = Struct()
@@ -64,7 +68,8 @@ def check_simulations(client):
 
 with ThreadPoolExecutor(max_workers=2) as executor:
     server = grpc.server(executor)
-    service.add_JuPedSimServiceServicer_to_server(JuPedSimServiceServicer(), server)
+    bridge = JuPedSimServiceServicer(debug=str(Path("simulation1.py").resolve()))
+    service.add_JuPedSimServiceServicer_to_server(bridge, server)
     port = server.add_insecure_port("127.0.0.1:0")
     server.start()
     try:
@@ -72,4 +77,8 @@ with ThreadPoolExecutor(max_workers=2) as executor:
             check_simulations(service.JuPedSimServiceStub(channel))
     finally:
         server.stop(0).wait()
+        for script in bridge._manager._scripts.values():
+            script._file.close()
+for replay in ("simulation1.py", "simulation2.py"):
+    subprocess.run([sys.executable, replay], check=True, timeout=20)
 print("Both simulations used their own geometry.")
