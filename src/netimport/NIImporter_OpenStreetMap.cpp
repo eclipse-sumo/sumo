@@ -1075,29 +1075,40 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
             throw ProcessError(TLF("Could not add edge '-%'.", id));
         }
     }
-    if ((e->myParkingType & PARKING_BOTH) != 0 && OptionsCont::getOptions().isSet("parking-output")) {
-        if ((e->myParkingType & PARKING_RIGHT) != 0) {
-            if (addForward) {
-                nb.getParkingCont().push_back(NBParking(id, id));
-            } else {
-                /// XXX parking area should be added on the left side of a reverse one-way street
-                if ((e->myParkingType & PARKING_LEFT) == 0 && !addBackward) {
-                    /// put it on the wrong side (better than nothing)
-                    nb.getParkingCont().push_back(NBParking(reverseID, reverseID));
+    if (e->myParking != nullptr && (addForward || addBackward) && OptionsCont::getOptions().isSet("parking-output")) {
+        const ParkingSide& both = e->myParking->both;
+        const auto isPresent = [&both](const ParkingSide& side) {
+            return side.isPresent(both.isPresent(false));
+        };
+        int sharedCapacity = both.capacity();
+        if (sharedCapacity >= 0) {
+            for (const ParkingSide* side : {&e->myParking->right, &e->myParking->left}) {
+                if (isPresent(*side) && side->capacity() >= 0) {
+                    sharedCapacity = MAX2(0, sharedCapacity - side->capacity());
                 }
             }
         }
-        if ((e->myParkingType & PARKING_LEFT) != 0) {
-            if (addBackward) {
-                nb.getParkingCont().push_back(NBParking(reverseID, reverseID));
-            } else {
-                /// XXX parking area should be added on the left side of an one-way street
-                if ((e->myParkingType & PARKING_RIGHT) == 0 && !addForward) {
-                    /// put it on the wrong side (better than nothing)
-                    nb.getParkingCont().push_back(NBParking(id, id));
-                }
+        const auto addParking = [&](const ParkingSide& side, bool leftOfWay) {
+            if (!isPresent(side)) {
+                return;
             }
-        }
+            const bool forward = addForward && (leftOfWay == lefthand || !addBackward);
+            const bool leftOfLane = leftOfWay == forward;
+            const bool flipSide = leftOfLane != lefthand;
+            const std::string& edgeID = forward ? id : reverseID;
+            NBParking parking(flipSide ? edgeID + ":opposite" : edgeID, edgeID);
+            const bool shared = side.capacity() < 0;
+            const int capacity = shared ? sharedCapacity : side.capacity();
+            int angle = side.orientation(both.orientation(0));
+            if (angle > 0 && side.backIn.value_or(both.backIn.value_or(false))) {
+                angle = -angle;
+            }
+            const std::string group = toString(e->id) + (shared ? ":both" : (leftOfWay ? ":left" : ":right"));
+            parking.setStreetParkingDetails(group, capacity, lefthand ? -angle : angle, flipSide);
+            nb.getParkingCont().push_back(parking);
+        };
+        addParking(e->myParking->right, false);
+        addParking(e->myParking->left, true);
     }
     return newIndex;
 }
@@ -2409,12 +2420,46 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
             myCurrentEdge->setParameter(key, value);
         } else if (key == "public_transport" && value == "platform") {
             myCurrentEdge->myExtraTags["platform"] = "yes";
-        } else if ((key == "parking:both" || key == "parking:lane:both") && !StringUtils::startsWith(value, "no")) {
-            myCurrentEdge->myParkingType |= PARKING_BOTH;
-        } else if ((key == "parking:left" || key == "parking:lane:left") && !StringUtils::startsWith(value, "no")) {
-            myCurrentEdge->myParkingType |= PARKING_LEFT;
-        } else if ((key == "parking:right" || key == "parking:lane:right") && !StringUtils::startsWith(value, "no")) {
-            myCurrentEdge->myParkingType |= PARKING_RIGHT;
+        } else if (StringUtils::startsWith(key, "parking:")) {
+            const bool legacy = StringUtils::startsWith(key, "parking:lane:");
+            const std::string qualifier = key.substr(legacy ? 13 : 8);
+            const size_t separator = qualifier.find(':');
+            const std::string side = qualifier.substr(0, separator);
+            const std::string property = separator == std::string::npos ? "" : qualifier.substr(separator + 1);
+            if ((side != "left" && side != "right" && side != "both") || (legacy && !property.empty() && property != "capacity")) {
+                return;
+            }
+            if (myCurrentEdge->myParking == nullptr) {
+                myCurrentEdge->myParking = std::make_unique<StreetParking>();
+            }
+            StreetParking& parking = *myCurrentEdge->myParking;
+            ParkingSide& details = side == "left" ? parking.left : (side == "right" ? parking.right : parking.both);
+            if (property.empty()) {
+                auto& present = legacy ? details.legacyPresent : details.present;
+                present = !StringUtils::startsWith(value, "no");
+            }
+            if (property.empty() || property == "orientation") {
+                int& angle = property.empty() ? details.legacyAngle : details.angle;
+                if (value == "parallel") {
+                    angle = 0;
+                } else if (value == "diagonal") {
+                    angle = 45;
+                } else if (value == "perpendicular") {
+                    angle = 90;
+                }
+            } else if (property == "capacity" && !value.empty()) {
+                try {
+                    const int capacity = StringUtils::toInt(value);
+                    if (capacity >= 0) {
+                        int& mappedCapacity = legacy ? details.legacyCapacity : details.mappedCapacity;
+                        mappedCapacity = capacity;
+                    }
+                } catch (const NumberFormatException&) {
+                    // Fall back to estimating capacity when the tagged value is not a number.
+                }
+            } else if (property == "direction" && (value == "back_in" || value == "head_in")) {
+                details.backIn = value == "back_in";
+            }
         } else if (key == "change" || key == "change:lanes") {
             myCurrentEdge->myChangeForward = myCurrentEdge->myChangeBackward = interpretChangeType(value);
         } else if (key == "change:forward" || key == "change:lanes:forward") {

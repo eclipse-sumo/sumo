@@ -656,6 +656,12 @@ This definition style prevents double-sidewalks but may lead to missing sidewalk
 
 [osmWebWizard](../../Tutorials/OSMWebWizard.md) uses this style beginning with version 1.11.0.
 
+## On-street parking from OSM
+
+With **--parking-output**, netconvert reads `parking:left`, `parking:right`, and `parking:both` along with their capacity and orientation tags. Tags for a specific side take precedence over tags for both sides. Netconvert treats `parking:both:capacity` as the total for the way and subtracts any side-specific capacities before allocating the remainder. Each allocation is proportional to the usable curb length on the applicable parts of the way.
+
+Parallel, diagonal, and perpendicular parking use angles of zero, 45, and 90 degrees relative to the curb. The `back_in` direction reverses angled spaces. If capacity is unspecified, netconvert estimates it from the curb length and parking orientation. Legacy `parking:lane` tags can also specify the capacity and orientation.
+
 # Importing OSM Data via Python/ Overpass API
 
 Another way to get OSM data is to query via the Overpass API, e.g. with
