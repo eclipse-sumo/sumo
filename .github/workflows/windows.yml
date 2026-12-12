@@ -128,11 +128,14 @@ jobs:
       if: matrix.build_type == 'extra'
       continue-on-error: true
       run: |
-          Invoke-WebRequest -Uri https://github.com/lucasg/Dependencies/releases/download/v1.11.1/Dependencies_x64_Release_.without.peview.exe.zip -OutFile Dependencies.zip
-          7z x -oDependencies Dependencies.zip
+          $checkerDir = Join-Path $env:RUNNER_TEMP 'sumo-dependency-checker'
+          New-Item -ItemType Directory -Path $checkerDir -Force | Out-Null
+          $checkerZip = Join-Path $checkerDir 'Dependencies.zip'
+          Invoke-WebRequest -Uri https://github.com/lucasg/Dependencies/releases/download/v1.11.1/Dependencies_x64_Release_.without.peview.exe.zip -OutFile $checkerZip
+          7z x -y "-o$checkerDir" $checkerZip
           $env:PATH += ";$pwd\bin"
           dir tools\libsumo
-          Dependencies\Dependencies.exe -modules -depth 2 tools\libsumo\_libsumo.pyd
+          & (Join-Path $checkerDir 'Dependencies.exe') -modules -depth 2 tools\libsumo\_libsumo.pyd
 
     - name: Packaging build for test jobs
       shell: bash
