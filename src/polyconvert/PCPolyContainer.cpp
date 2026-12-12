@@ -31,7 +31,7 @@
 #include <utils/common/StringUtils.h>
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/shapes/SUMOPolygon.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/xml/SUMOSAXAttributes.h>
 #include <utils/options/OptionsCont.h>
 #include "PCPolyContainer.h"

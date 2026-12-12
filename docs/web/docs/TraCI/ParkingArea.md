@@ -26,3 +26,21 @@ value is also shown in the table.
 | vehicle count                                 | integer          | Get the total number of vehicles stopped at the named parking area.  | [getVehicleCount](https://sumo.dlr.de/pydoc/traci/_parkingarea.html#ParkingAreaDomain.getVehicleCount) |
 | vehicle ID                                 | stringList          |  Get the IDs of vehicles stopped at the named parking area.  | [getVehicleIDs](https://sumo.dlr.de/pydoc/traci/_parkingarea.html#ParkingAreaDomain.getVehicleIDs) |
 | accepted badges                             | stringList         | Get the accepted badges for parking area access. | [getAcceptedBadges](https://sumo.dlr.de/pydoc/traci/_parkingarea.html#ParkingAreaDomain.getAcceptedBadges) |
+
+## Parameter retrieval (0x7e)
+
+Call `traci.parkingarea.getParameter(parkingAreaID, key)` to retrieve a string value.
+
+| Key | Returned value |
+| --- | --- |
+| `capacity` | Total number of parking spaces. |
+| `occupancy` | Number of occupied spaces, excluding reservations. SUMO discounts a vehicle waiting to leave when its departure is blocked and the area is full. |
+| `reservationCount` | Number of vehicles holding advance reservations for this parking area. |
+| `reservationIDs` | Vehicle IDs holding advance reservations, sorted lexicographically and separated by spaces. An empty string indicates that there are no advance reservations. |
+
+A key outside this list retrieves the corresponding custom parameter. If the key is absent, the command returns an empty string.
+
+```python
+capacity = int(traci.parkingarea.getParameter("parking1", "capacity"))
+reserved_vehicles = traci.parkingarea.getParameter("parking1", "reservationIDs").split()
+```

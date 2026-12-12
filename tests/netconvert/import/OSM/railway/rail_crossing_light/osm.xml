@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6">
+  <node id="1" lat="52.3710" lon="13.5990"/>
+  <node id="2" lat="52.3710" lon="13.6000">
+    <tag k="railway" v="level_crossing"/>
+    <tag k="crossing:barrier" v="no"/>
+    <tag k="crossing:light" v="yes"/>
+  </node>
+  <node id="3" lat="52.3710" lon="13.6010"/>
+  <node id="4" lat="52.3700" lon="13.6000"/>
+  <node id="5" lat="52.3720" lon="13.6000"/>
+
+  <way id="10">
+    <nd ref="1"/>
+    <nd ref="2"/>
+    <nd ref="3"/>
+    <tag k="highway" v="secondary"/>
+  </way>
+  <way id="20">
+    <nd ref="4"/>
+    <nd ref="2"/>
+    <nd ref="5"/>
+    <tag k="railway" v="rail"/>
+  </way>
+</osm>

@@ -25,7 +25,7 @@
 
 #include <utils/common/MsgHandler.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/vehicle/SUMOVehicle.h>
 #include <utils/geom/Position.h>
 #include <utils/geom/GeomHelper.h>
@@ -356,7 +356,7 @@ MSDevice_BTreceiver::BTreceiverUpdate::addRecognitionPoint(const double tEnd, co
 
 void
 MSDevice_BTreceiver::BTreceiverUpdate::writeOutput(const std::string& id, const std::map<std::string, std::vector<SeenDevice*> >& seen, bool allRecognitions) {
-    OutputDevice& os = OutputDevice::getDeviceByOption("bt-output");
+    OutputDevice& os = OptionsCont::getDeviceByOption("bt-output");
     os.openTag("bt").writeAttr("id", id);
     for (const auto& item : seen) {
         for (const SeenDevice* const device : item.second) {
