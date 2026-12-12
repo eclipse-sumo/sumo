@@ -172,16 +172,17 @@ def getCoordinate(element, scale, useGeo, trackOffset, vis=None):
             return None
     if vis is not None:
         return vis[element.id]
+    xOffset, yOffset, kilometrageSign = trackOffset
     if element.absPos is None:
-        element.absPos = float(element.pos) + trackOffset[0]
-    return float(element.absPos) * scale, trackOffset[1]
+        element.absPos = xOffset + kilometrageSign * float(element.pos)
+    return float(element.absPos) * scale, yOffset
 
 
-def findXOffset(elem):
+def findXOffset(elem, kilometrageSign):
     if elem.absPos and elem.pos:
-        return float(elem.absPos) - float(elem.pos)
+        return float(elem.absPos) - kilometrageSign * float(elem.pos)
     for child in elem.getChildList():
-        result = findXOffset(child)
+        result = findXOffset(child, kilometrageSign)
         if result is not None:
             return result
     return None
@@ -249,9 +250,11 @@ def computeTrackOffsets(options, trackRelations):
     trackOffsets = dict()
     for infile in options.infile:
         for track in parse(infile, 'track', ignoreXmlns=True):
-            trackOffset = (findXOffset(track),
+            trackBegin = track.trackTopology[0].trackBegin[0]
+            kilometrageSign = -1 if trackBegin.absDir == 'falling' else 1
+            trackOffset = (findXOffset(track, kilometrageSign),
                            options.minorOffset * trackIndices[track.id] +
-                           options.majorOffset * trackGroups[track.id])
+                           options.majorOffset * trackGroups[track.id], kilometrageSign)
             trackOffsets[track.id] = trackOffset
 
     #print('\n'.join(map(str, trackOffsets.items())))
@@ -972,10 +975,10 @@ def main(options):
     useGeo = not options.noGeo and hasGeoData(options)
     vis = None
     if useGeo:
-        trackOffsets = defaultdict(lambda : (0, 0))
+        trackOffsets = defaultdict(lambda : (0, 0, 1))
         poiAttrs = ['lon', 'lat']
     else:
-        trackOffsets = defaultdict(lambda : (0, 0))
+        trackOffsets = defaultdict(lambda : (0, 0, 1))
         nodePositions, trackElementIDs = parseTrackVis(options)
         vis = nodePositions
         if nodePositions is None:
@@ -1033,20 +1036,23 @@ def main(options):
                 kilometrageSign = 1
                 if not useGeo and vis is None:
                     for elem in [trackBegin, trackEnd]:
-                        # called for side-effect of setting absPos from children
+                        # Populate missing endpoint mileage from the abstract layout.
                         getCoordinate(elem, options.scale, useGeo, trackOffset)
-                if trackBegin.absPos is not None and trackEnd.absPos is not None:
-                    kilometrage = float(trackBegin.absPos)
-                    kilometrageLength = float(trackEnd.absPos) - kilometrage
-                    if kilometrageLength < 0:
-                        kilometrage = -kilometrage
-                        kilometrageSign = - 1
-                    if length != abs(kilometrageLength):
+                if trackBegin.absPos is not None:
+                    startMileage = float(trackBegin.absPos)
+                    kilometrageLength = (float(trackEnd.absPos) - startMileage
+                                         if trackEnd.absPos is not None else None)
+                    if trackBegin.absDir == 'falling' or (trackBegin.absDir != 'raising'
+                                                        and kilometrageLength is not None and kilometrageLength < 0):
+                        kilometrageSign = -1
+                    if kilometrageLength is not None or trackBegin.absDir in ('raising', 'falling'):
+                        kilometrage = kilometrageSign * startMileage
+                    if kilometrageLength is not None and length != kilometrageSign * kilometrageLength:
                         print("Kilometrage jump for track %s (length=%s, kilometrageLength=%s)" %
                               (track.id, length, kilometrageLength), file=sys.stderr)
                         # avoid shape errors due to jump
                         if not useGeo and vis is None:
-                            trackEnd.absPos = float(trackBegin.absPos) + kilometrageSign * length
+                            trackEnd.absPos = startMileage + kilometrageSign * length
                             nodePositions[trackEnd.id] = getCoordinate(trackEnd, options.scale, False, trackOffsets[track.id])
 
                 shape = []  # edge shape
