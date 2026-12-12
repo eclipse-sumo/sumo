@@ -155,6 +155,8 @@ Lateral movement is not modelled explicitly. Vehicles may overtake each
 other (swap their position) if the option **--meso-overtaking** is enabled. This is a
 randomized process depending on vehicle speeds and density.
 
+A vehicle can pass several consecutive vehicles in a queue that represents multiple lanes. Each additional pass requires a full free-flow headway before both the scheduled exit time and the free-flow exit time of the other vehicle. Additional passes apply between junctions and at junctions with a single incoming edge. They are also available at junctions where junction control and traffic light penalties are disabled.
+
 When using option **--meso-lane-queue**, every lane is a separate queue and vehicles enter the shortest queue that they may use.
 Only on the last segment of an edge do they restrict their choice to the queues of the lanes that lead to their next edge.
 Thus, a spill-back from a turning lane (e.g. from a jammed off-ramp) blocks all queues on the upstream segments.

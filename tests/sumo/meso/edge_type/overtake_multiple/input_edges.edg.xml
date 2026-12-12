@@ -1,0 +1,5 @@
+<edges>
+    <edge id="launch" from="start" to="merge" numLanes="1" speed="25"/>
+    <edge id="passing" from="merge" to="split" numLanes="2" speed="25"/>
+    <edge id="tail" from="split" to="end" numLanes="2" speed="25"/>
+</edges>
