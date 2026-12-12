@@ -56,6 +56,7 @@ cmake ${CONFIGURE_OPT:5} -DCMAKE_INSTALL_PREFIX=$PREFIX ../.. >> $MAKELOG 2>&1 |
 if make -j32 >> $MAKELOG 2>&1; then
   date >> $MAKELOG
   make lisum >> $MAKELOG 2>&1
+  make libsumo-jar libtraci-jar >> $MAKELOG 2>&1
   if make install >> $MAKELOG 2>&1; then
     if test "$FILEPREFIX" == "gcc"; then
       make -j distcheck >> $MAKELOG 2>&1 || (echo "make distcheck failed" | tee -a $STATUSLOG; tail -10 $MAKELOG)
