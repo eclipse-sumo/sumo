@@ -34,11 +34,15 @@ import sys
 import re
 import glob
 from collections import defaultdict
+from pathlib import Path
+from statistics import pvariance
+
+from duaIterate import iterAlternativeCosts
+
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from sumolib.miscutils import Statistics, uMax  # noqa
 from sumolib.output import parse_fast  # noqa
 from sumolib.options import ArgumentParser  # noqa
-import sumolib.xml  # noqa
 
 
 def parse_args():
@@ -60,7 +64,7 @@ def parse_args():
     parser.add_argument("--alt-dir", dest="altDir", category="input", type=parser.file,
                         help="directory to search for .rou.alt.xml(.gz) files (defaults to dualog directory)")
     parser.add_argument("--variance-threshold", dest="varThreshold", type=float,
-                        help="report first iteration where mean alternative cost variance drops below FLOAT")
+                        help="report the first iteration where mean alternative cost variance is at or below FLOAT")
     parser.add_argument("dualog", category="output", nargs=1, type=parser.file, help="file path to dua log file")
     options = parser.parse_args()
     options.dualog = options.dualog[0]
@@ -187,12 +191,18 @@ def gnuplot_teleport_edges(plotfile, step_counts, xlabel):
             f.write(', \\\n'.join(lines))
 
 
-def parse_trip_durations():
-    result = []
-    for file in sorted(glob.glob("tripinfo_*.xml")):
-        result.append([float(t.duration)
-                       for t in parse_fast(file, 'tripinfo', ['duration'])])
-    return result
+def parse_trip_durations(directory="."):
+    directory = Path(directory)
+    nested = []
+    for path in directory.glob("[0-9]*/tripinfo_*.xml"):
+        step = path.parent.name
+        if step.isdecimal() and path.name == f"tripinfo_{step}.xml" and path.is_file():
+            nested.append((int(step), path))
+    files = [path for _, path in sorted(nested)]
+    if not files:
+        # Retain support for flat outputs, including files in the working directory.
+        files = sorted(directory.glob("tripinfo_*.xml")) or sorted(Path.cwd().glob("tripinfo_*.xml"))
+    return [[float(t.duration) for t in parse_fast(str(path), 'tripinfo', ['duration'])] for path in files]
 
 
 def discover_alt_files(alt_dir, limit):
@@ -228,26 +238,13 @@ def parse_alt_costs(alt_dir, limit, var_threshold=None):
         chosen_stats = Statistics("Iteration %s chosen cost" % step)
         var_stats = Statistics("Iteration %s alt cost variance" % step)
         step_chosen = []
-        for fpath in files:
-            for veh in sumolib.xml.parse(fpath, 'vehicle'):
-                if not veh.routeDistribution or not veh.routeDistribution[0].route:
-                    continue
-                rd = veh.routeDistribution[0]
-                routes = rd.route
-                costs = [float(r.cost) for r in routes if r.cost is not None]
-                if not costs:
-                    continue
-                last_idx = int(rd.last) if rd.last is not None else 0
-                if 0 <= last_idx < len(costs):
-                    chosen = costs[last_idx]
-                else:
-                    chosen = costs[-1]
-                chosen_stats.add(chosen, veh.id)
-                step_chosen.append(chosen)
-                if len(costs) > 1:
-                    mean_c = sum(costs) / len(costs)
-                    var_c = sum((c - mean_c) ** 2 for c in costs) / len(costs)
-                    var_stats.add(var_c, veh.id)
+        for vehicle_id, last, costs in iterAlternativeCosts(files):
+            last_idx = int(last) if last is not None else 0
+            chosen = costs[last_idx] if 0 <= last_idx < len(costs) else costs[-1]
+            chosen_stats.add(chosen, vehicle_id)
+            step_chosen.append(chosen)
+            if len(costs) > 1:
+                var_stats.add(pvariance(costs), vehicle_id)
         chosen_distributions.append(step_chosen)
         print(chosen_stats)
         print(var_stats)
@@ -263,7 +260,7 @@ def parse_alt_costs(alt_dir, limit, var_threshold=None):
     return chosen_distributions
 
 
-def matplot(output, alt_distributions=None):
+def matplot(output, alt_distributions=None, directory="."):
     if output is not None:
         # the following patches matplotlib for python 3.14
         from sumolib.visualization import helpers  # noqa
@@ -271,8 +268,10 @@ def matplot(output, alt_distributions=None):
         if output != 'SHOW':
             matplotlib.use('Agg')
         import matplotlib.pyplot as plt
-        durations = parse_trip_durations()
+        durations = parse_trip_durations(directory)
         plt.boxplot(durations if durations or not alt_distributions else alt_distributions)
+        if durations:
+            print(f"  plotted {sum(map(len, durations))} trip durations across {len(durations)} iterations")
         if output == 'SHOW':
             plt.show()
         else:
@@ -309,11 +308,12 @@ def main():
 
     gnuplot_vehicle_summary(options.output, xlabel, step_values)
     gnuplot_teleport_edges(options.teleports, step_counts, xlabel)
+    directory = os.path.dirname(options.dualog) or "."
     alt_distributions = None
     if options.altCosts:
-        alt_dir = options.altDir if options.altDir is not None else (os.path.dirname(options.dualog) or ".")
+        alt_dir = options.altDir if options.altDir is not None else directory
         alt_distributions = parse_alt_costs(alt_dir, options.limit, options.varThreshold)
-    matplot(options.mpl, alt_distributions)
+    matplot(options.mpl, alt_distributions, directory)
 
 
 ##################

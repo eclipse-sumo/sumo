@@ -63,6 +63,8 @@ and how they evolve over the iterations.
 python tools/assign/duaIterate_analysis.py dualog.txt
 ```
 
+Use `--mpl durations.png` to save a trip-duration box plot. The script reads the numbered iteration directories next to the log. It also supports flat `tripinfo_*.xml` output.
+
 ## cadytsIterate.py
 
 This script is a variant of duaIterate.py which uses the
