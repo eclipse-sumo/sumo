@@ -2478,6 +2478,7 @@ GNENet::writeAdditionalFileElements(OutputDevice& device, const FileBucket* file
     // vaporizers
     writeVaporizerComment(device, fileBucket);
     writeAdditionalByType(device, fileBucket, {SUMO_TAG_VAPORIZER});
+    writeAdditionalByType(device, fileBucket, {SUMO_TAG_PREFERENCE});
     // Wire element
     writeWireComment(device, fileBucket);
     writeAdditionalByType(device, fileBucket, {SUMO_TAG_TRACTION_SUBSTATION});
