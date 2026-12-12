@@ -2252,6 +2252,13 @@ Vehicle::moveTo(const std::string& vehID, const std::string& laneID, double pos,
         throw TraCIException("Unknown lane '" + laneID + "'.");
     }
     if (veh->getLane() == l) {
+        if (veh->getLaneChangeModel().isChangingLanes() || veh->getLaneChangeModel().isOpposite()) {
+            veh->getLaneChangeModel().endLaneChangeManeuver(MSMoveReminder::NOTIFICATION_TELEPORT);
+        }
+        if (MSGlobals::gLateralResolution > 0) {
+            veh->getLaneChangeModel().setManeuverDist(0);
+        }
+        veh->getLaneChangeModel().resetSpeedLat();
         veh->setTentativeLaneAndPosition(l, pos, veh->getLateralPositionOnLane());
         return;
     }
@@ -2276,6 +2283,18 @@ Vehicle::moveTo(const std::string& vehID, const std::string& laneID, double pos,
         throw TraCIException("Lane '" + laneID + "' is not on the route of vehicle '" + vehID + "'.");
     }
     Position oldPos = vehicle->getPosition();
+    if (veh->isOnRoad()) {
+        if (veh->getLaneChangeModel().isChangingLanes() || veh->getLaneChangeModel().isOpposite()) {
+            veh->getLaneChangeModel().endLaneChangeManeuver(MSMoveReminder::NOTIFICATION_TELEPORT);
+        } else {
+            veh->getLaneChangeModel().cleanupShadowLane();
+            veh->getLaneChangeModel().cleanupTargetLane();
+        }
+        if (MSGlobals::gLateralResolution > 0) {
+            veh->getLaneChangeModel().setManeuverDist(0);
+        }
+        veh->getLaneChangeModel().resetSpeedLat();
+    }
     veh->onRemovalFromNet(MSMoveReminder::NOTIFICATION_TELEPORT);
     if (veh->getLane() != nullptr) {
         // correct odometer which gets incremented via onRemovalFromNet->leaveLane
