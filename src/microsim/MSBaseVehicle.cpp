@@ -92,6 +92,17 @@ MSBaseVehicle::BaseInfluencer::BaseInfluencer()
 // ===========================================================================
 // method definitions
 // ===========================================================================
+const MSBaseVehicle::PendingStops::List MSBaseVehicle::PendingStops::myEmptyList;
+
+
+MSBaseVehicle::PendingStops::List::iterator
+MSBaseVehicle::PendingStops::insert(List::const_iterator position, const MSStop& stop) {
+    if (!myList) {
+        myList = std::make_unique<List>();
+        position = myList->cend();
+    }
+    return myList->insert(position, stop);
+}
 
 double
 MSBaseVehicle::getPreviousSpeed() const {
@@ -1709,7 +1720,7 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
                    + " earlier than arrival at " + time2string(stop.getArrival()) + ".";
     }
     setSkips(stop, (int)myStops.size());
-    myStops.insert(iter, stop);
+    iter = myStops.insert(iter, stop);
     if (stopPar.tripId != "") {
         MSRailSignalConstraint::storeTripId(stopPar.tripId, getID());
     }
@@ -1717,7 +1728,7 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
     if (DEBUG_COND) {
         std::cout << " added stop " << errorMsgStart << " totalStops=" << myStops.size()
                   << " routeIndex=" << (stop.edge - myRoute->begin())
-                  << " stopIndex=" << std::distance(myStops.begin(), iter)
+                  << " stopIndex=" << std::distance(myStops.begin(), iter) + 1
                   //<< " searchStart=" << (*searchStart - myRoute->begin())
                   //<< " route=" << toString(myRoute->getEdges())
                   << "\n";
