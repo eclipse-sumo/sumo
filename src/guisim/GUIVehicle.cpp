@@ -1087,6 +1087,10 @@ GUIVehicle::getVisualPosition(bool s2, const double offset) const {
 double
 GUIVehicle::getVisualAngle(bool s2) const {
     if (s2) {
+        double angle;
+        if (getInfluencer() != nullptr && getInfluencer()->getAngleOverride(angle)) {
+            return angle;
+        }
         // see MSVehicle::computeAngle
         const PositionVector& shape = myLane->getShape(s2);
         if (isParking()) {

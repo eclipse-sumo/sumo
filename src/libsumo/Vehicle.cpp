@@ -1982,6 +1982,16 @@ Vehicle::setSpeed(const std::string& vehID, double speed) {
 }
 
 void
+Vehicle::setAngle(const std::string& vehID, double angle) {
+    MSBaseVehicle* vehicle = Helper::getVehicle(vehID);
+    if (!std::isfinite(angle)) {
+        throw TraCIException("Angle must be finite.");
+    }
+    vehicle->getBaseInfluencer().setAngleOverride(GeomHelper::fromNaviDegree(std::fmod(angle, 360.)));
+}
+
+
+void
 Vehicle::setAcceleration(const std::string& vehID, double acceleration, double duration) {
     try {
         checkTimeBounds(duration);
