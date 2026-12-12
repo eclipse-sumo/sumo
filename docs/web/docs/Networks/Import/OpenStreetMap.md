@@ -411,6 +411,7 @@ not desirable for multi-modal scenarios.
 In the OSM database, shared space for tram and road vehicles is often modeled with distinct elements that occupy the same space. When imported directly, this would allow those modes of traffic to ignore each other due to running on different edges.
 To fix this, the option **--edges.join-tram-dist FLOAT** may be used. When this option is set (values between 1 and 2 are recommended), overlapping OSM elements will be converted to road lanes with shared permissions (indicated by a dark purple in [sumo-gui](../../sumo-gui.md#default_coloring)).
 
+Netconvert can retain a short section of tram track to preserve connections at a junction next to a shared lane. If the track geometry has no room for this section, netconvert leaves the tracks and road separate at that junction.
 
 ## Further way/edge attributes
 
