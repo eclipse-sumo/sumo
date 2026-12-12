@@ -22,7 +22,10 @@ from __future__ import absolute_import
 import os
 import sys
 import subprocess
+from bisect import bisect_left, bisect_right
 from collections import defaultdict
+from tempfile import TemporaryDirectory
+import xml.etree.ElementTree as ET
 import pyproj
 import math
 import glob
@@ -43,6 +46,7 @@ NETCONVERT = sumolib.checkBinary('netconvert')
 SUMO = sumolib.checkBinary('sumo')
 IMPORTED_SIGNALS = ["main", "combined"]
 STOP_OCPS = ['station', 'stoppingPoint', 'depot', 'siding']
+ELECTRIFICATION_TYPES = {"overhead", "3rdRail", "sideRail"}
 
 def get_options(args=None, only_known=False, parser=None):
     op = parser if parser is not None else sumolib.options.ArgumentParser(
@@ -456,8 +460,38 @@ def isBufferStop(pos, track):
     return False
 
 
+def readElectrification(track, beginPos, endPos):
+    if not track.trackElements or not track.trackElements[0].electrificationChanges:
+        return []
+    records = {}
+    for change in track.trackElements[0].electrificationChanges[0].electrificationChange or []:
+        try:
+            pos = float(change.pos)
+        except (TypeError, ValueError):
+            continue
+        if change.id is not None and beginPos <= pos < endPos:
+            records.setdefault(pos, (change.id, change.type in ELECTRIFICATION_TYPES))
+    transitions = []
+    electrified = False
+    for pos, (changeID, state) in sorted(records.items()):
+        if state != electrified:
+            transitions.append((pos, changeID, state))
+            electrified = state
+    return transitions
+
+
+def collectElectricEdges(electricEdges, electrification, edgeStarts, down):
+    positions = [change[0] for change in electrification]
+    # The new state lies towards increasing track position at each change.
+    search = bisect_left if down else bisect_right
+    for edgeID, pos in edgeStarts:
+        index = search(positions, pos) - 1
+        if index >= 0 and electrification[index][2]:
+            electricEdges.add(edgeID)
+
+
 def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
-               speedChanges):
+               speedChanges, electrification):
     splits = []
     # switches and crossings are referenced as nodes by connections of other tracks
     nodeSplits = set()
@@ -494,6 +528,9 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
                 if coord is not None:
                     fpoi.write('    <poi id="%s" %s="%s" %s="%s" type="crossing:%s"/>\n' %
                                (crossing.id, poiAttrs[0], coord[0], poiAttrs[1], coord[1], crossing.type))
+
+    # split where electric access changes in the track interior
+    splits.extend((pos, changeID, "") for pos, changeID, _ in electrification if pos > beginPos)
 
     # split at speedChanges (the speed per direction is written later, see getSpeedAttr)
     if track.trackElements and track.trackElements[0].speedChanges and track.trackElements[0].speedChanges[0].speedChange:
@@ -781,6 +818,7 @@ def main(options):
         incomingEdges = defaultdict(list)  # nodeID -> [edgeID, ...]
         outgoingEdges = defaultdict(list)  # nodeID -> [edgeID, ...]
         origTrack = dict()  # edgeID -> trackID
+        electricEdges = set()
 
         for infile in options.infile:
             for track in parse(infile, 'track', ignoreXmlns=True):
@@ -801,7 +839,8 @@ def main(options):
 
                 kilometrage = None
                 startOffset = float(trackBegin.pos)
-                length = float(trackEnd.pos) - startOffset
+                endOffset = float(trackEnd.pos)
+                length = endOffset - startOffset
                 track.length = length
                 minLength = min(length, minLength)
                 kilometrageSign = 1
@@ -899,9 +938,11 @@ def main(options):
                 ftmp = StringIO()
                 signalDir = dict()  # id -> dir
                 speedChanges = defaultdict(list)  # dir -> [(pos, speed), ...]
+                electrification = readElectrification(track, startOffset, endOffset)
                 try:
                     splits = findSplits(options, track, posCoords, ftmp, fpoi, fnod,
-                                        useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir, speedChanges)
+                                        useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
+                                        speedChanges, electrification)
                     for pos, sId, _, ids in splits:
                         coord = shape[0] if pos == 0 else None
                         allSplits[sId] = coord
@@ -935,28 +976,34 @@ def main(options):
                                getSpeedAttr(speedChanges['up'], startOffset, False)))
 
                     idBefore = track.id
+                    edgeStarts = [(track.id, startOffset)]
                     for pos, sId, attrs, ids in splits:
+                        splitPos = pos - startOffset
                         # default id after split assigned by netconvert
-                        idAfter = "%s.%i" % (track.id, pos)
+                        idAfter = "%s.%i" % (track.id, splitPos)
                         idAfterAttr = ""
                         if idAfter == idBefore:
                             idAfter = "%s%.3f" % (track.id, pos)
                             idAfterAttr = ' idAfter="%s" ' % idAfter
                         origTrack[idAfter] = track.id
                         fedg.write('        <split id="%s" pos="%s" %s%s/>\n' %
-                                (sId, pos - startOffset, idAfterAttr,
+                                (sId, splitPos, idAfterAttr,
                                  attrs + getSpeedAttr(speedChanges['up'], pos, False)))
+                        if electrification and 0 < splitPos < length:
+                            edgeStarts.append((idAfter, pos))
                         if signalDir.get(sId) == "down":
-                            if pos < 1:
+                            if splitPos < 1:
                                 # No split. figure out upstream edges(s) later
                                 uncontrolledCons.append((None, fromNode, track.id))
-                            elif pos > length - 1:
+                            elif splitPos > length - 1:
                                 # No split. figure out downstream edges(s) later
                                 uncontrolledCons.append((idBefore, toNode, None))
                             else:
                                 uncontrolledCons.append((idBefore, sId, idAfter))
-                        if pos >= 1 and pos <= length -1:
+                        if splitPos >= 1 and splitPos <= length - 1:
                             idBefore = idAfter
+                    if electrification:
+                        collectElectricEdges(electricEdges, electrification, edgeStarts, False)
 
                     fedg.write('    </edge>\n')
                     incomingEdges[toNode].append(idBefore)
@@ -975,9 +1022,10 @@ def main(options):
                                ' length="%s"' % length if length else '',
                                getSpeedAttr(speedChanges['down'], startOffset + length, True)))
 
-                    idBefore = "-" + track.id
+                    idBefore = nID
+                    edgeStarts = [(nID, endOffset)]
                     for pos, sId, attrs, ids in reversed(splits):
-                        nPos = length - pos;
+                        nPos = endOffset - pos
                         # default id after split assigned by netconvert
                         idAfter = "%s.%i" % (nID, nPos)
                         idAfterAttr = ""
@@ -987,6 +1035,8 @@ def main(options):
                         origTrack[idAfter] = track.id
                         fedg.write('        <split id="%s" pos="%s" %s%s/>\n' %
                                 (sId, nPos, idAfterAttr, attrs + getSpeedAttr(speedChanges['down'], pos, True)))
+                        if electrification and 0 < nPos < length:
+                            edgeStarts.append((idAfter, pos))
                         if signalDir.get(sId) == "up":
                             if nPos < 1:
                                 # No split. figure out upstream edges(s) later
@@ -996,8 +1046,10 @@ def main(options):
                                 uncontrolledCons.append((idBefore, fromNode, None))
                             else:
                                 uncontrolledCons.append((idBefore, sId, idAfter))
-                        if nPos >= 1 and nPos <= length -1:
+                        if nPos >= 1 and nPos <= length - 1:
                             idBefore = idAfter
+                    if electrification:
+                        collectElectricEdges(electricEdges, electrification, edgeStarts, True)
 
                     fedg.write('    </edge>\n')
                     incomingEdges[fromNode].append(idBefore)
@@ -1181,7 +1233,17 @@ def main(options):
     args2 = [NETCONVERT, "-s", netTmp, "-o", options.net, "-x", options.con, "--no-warnings"]
     if not useGeo:
         args2 += ["--junctions.limit-turn-speed", "-1"]
-    subprocess.call(args2)
+    if electricEdges:
+        # Plain XML splits do not assign permissions to the resulting sections.
+        edges = ET.Element("edges")
+        for edgeID in sorted(electricEdges):
+            ET.SubElement(edges, "edge", id=edgeID, allow="rail rail_electric")
+        with TemporaryDirectory() as tmpDir:
+            permissionsFile = os.path.join(tmpDir, "electrification.edg.xml")
+            ET.ElementTree(edges).write(permissionsFile, encoding="utf-8", xml_declaration=True)
+            subprocess.call(args2 + ["-e", permissionsFile])
+    else:
+        subprocess.call(args2)
 
     if options.testConfig:
         randomTrips.main(randomTrips.get_options(['-n', options.net, '--vehicle-class', 'rail', '--vclass', 'rail',
