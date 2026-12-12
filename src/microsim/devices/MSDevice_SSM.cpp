@@ -3422,6 +3422,7 @@ MSDevice_SSM::findSurroundingVehicles(const MSVehicle& veh, double range, FoeInf
 
     // remember already visited lanes (no matter whether internal or not) and junctions downstream along the route
     std::set<const MSLane*> seenLanes;
+    std::map<const MSEdge*, double> seenUpstreamRange;
     std::set<const MSJunction*> routeJunctions;
 
     // Starting points for upstream scans to be executed after downstream scan is complete.
@@ -3625,7 +3626,7 @@ MSDevice_SSM::findSurroundingVehicles(const MSVehicle& veh, double range, FoeInf
 
     // Scan upstream branches from collected starting points
     for (UpstreamScanStartInfo& i : upstreamScanStartPositions) {
-        getUpstreamVehicles(i, foeCollector, seenLanes, routeJunctions);
+        getUpstreamVehicles(i, foeCollector, seenLanes, seenUpstreamRange, routeJunctions);
     }
 
 #ifdef DEBUG_SSM_SURROUNDING
@@ -3647,126 +3648,170 @@ MSDevice_SSM::findSurroundingVehicles(const MSVehicle& veh, double range, FoeInf
 
 
 void
-MSDevice_SSM::getUpstreamVehicles(const UpstreamScanStartInfo& scanStart, FoeInfoMap& foeCollector, std::set<const MSLane*>& seenLanes, const std::set<const MSJunction*>& routeJunctions) {
-#ifdef DEBUG_SSM_SURROUNDING
-    if (gDebugFlag3) {
-        std::cout << SIMTIME << " getUpstreamVehicles() for edge '" << scanStart.edge->getID() << "'"
-                  << " egoConflictLane=" << scanStart.egoConflictLane->getID()
-                  << " pos = " << scanStart.pos << " range = " << scanStart.range
-                  << std::endl;
-    }
-#endif
-    if (scanStart.range <= 0) {
+MSDevice_SSM::getUpstreamVehicles(const UpstreamScanStartInfo& scanStart, FoeInfoMap& foeCollector, std::set<const MSLane*>& seenLanes, std::map<const MSEdge*, double>& seenUpstreamRange, const std::set<const MSJunction*>& routeJunctions) {
+    if (scanStart.range <= 0.) {
         return;
     }
 
-    // Collect vehicles on the given edge with position in [pos-range,pos]
-    for (MSLane* lane : scanStart.edge->getLanes()) {
-        if (seenLanes.find(lane) != seenLanes.end()) {
-            return;
+    struct UpstreamScanComparator {
+        bool operator()(const UpstreamScanStartInfo& a, const UpstreamScanStartInfo& b) const {
+            if (a.range != b.range) {
+                return a.range < b.range;
+            }
+            if (a.pos != b.pos) {
+                return a.pos > b.pos;
+            }
+            return a.edge->getNumericalID() > b.edge->getNumericalID();
         }
+    };
+
+    std::priority_queue<UpstreamScanStartInfo, std::vector<UpstreamScanStartInfo>, UpstreamScanComparator> scanQueue;
+    scanQueue.push(scanStart);
+
+    while (!scanQueue.empty()) {
+        const UpstreamScanStartInfo cur = scanQueue.top();
+        scanQueue.pop();
 #ifdef DEBUG_SSM_SURROUNDING
-        int foundCount = 0;
+        if (gDebugFlag3) {
+            std::cout << SIMTIME << " getUpstreamVehicles() for edge '" << cur.edge->getID() << "'"
+                      << " egoConflictLane=" << cur.egoConflictLane->getID()
+                      << " pos = " << cur.pos << " range = " << cur.range
+                      << std::endl;
+        }
 #endif
-        for (MSVehicle* const veh : lane->getVehiclesSecure()) {
-            if (foeCollector.find(veh) != foeCollector.end()) {
-                // vehicle already recognized, earlier recognized conflict has priority
+        const double edgeLength = cur.edge->getLength();
+        double prevRange = 0.;
+        const auto itSeen = seenUpstreamRange.find(cur.edge);
+        if (itSeen != seenUpstreamRange.end()) {
+            prevRange = itSeen->second;
+        }
+        if (cur.pos >= edgeLength) {
+            if (cur.range <= prevRange) {
                 continue;
             }
-            if (veh->getPositionOnLane() - veh->getLength() <= scanStart.pos && veh->getPositionOnLane() >= scanStart.pos - scanStart.range) {
+            seenUpstreamRange[cur.edge] = cur.range;
+        } else if (prevRange >= edgeLength) {
+            continue;
+        }
+
+        // Collect vehicles on the given edge with position in [pos-range,pos]
+        bool skipEdge = false;
+        for (MSLane* const lane : cur.edge->getLanes()) {
+            if (seenLanes.find(lane) != seenLanes.end()) {
+                skipEdge = true;
+                break;
+            }
 #ifdef DEBUG_SSM_SURROUNDING
-                if (gDebugFlag3) {
-                    std::cout << "\t" << veh->getID() << "\n";
+            int foundCount = 0;
+#endif
+            for (MSVehicle* const veh : lane->getVehiclesSecure()) {
+                if (foeCollector.find(veh) != foeCollector.end()) {
+                    // vehicle already recognized, earlier recognized conflict has priority
+                    continue;
                 }
-                foundCount++;
-#endif
-                FoeInfo* c = new FoeInfo(); // c is deleted in updateEncounter()
-                c->egoDistToConflictLane = scanStart.egoDistToConflictLane;
-                c->egoConflictLane = scanStart.egoConflictLane;
-                foeCollector[veh] = c;
-            }
-        }
-        lane->releaseVehicles();
-
+                if (veh->getPositionOnLane() - veh->getLength() <= cur.pos && veh->getPositionOnLane() >= cur.pos - cur.range) {
 #ifdef DEBUG_SSM_SURROUNDING
-        if (gDebugFlag3 && foundCount > 0) {
-            std::cout << "\t" << lane->getID() << ": Found " << foundCount << "\n";
-        }
+                    if (gDebugFlag3) {
+                        std::cout << "\t" << veh->getID() << "\n";
+                    }
+                    foundCount++;
 #endif
-        seenLanes.insert(lane);
-    }
-
-#ifdef DEBUG_SSM_SURROUNDING
-    if (gDebugFlag3) {
-        std::cout << std::endl;
-    }
-#endif
-
-    // TODO: Gather vehicles from opposite direction. This should happen in any case, where opposite direction overtaking is possible.
-    //       If it isn't it might still be nicer to trace oncoming vehicles for the resulting trajectories in the encounters
-    //    if (edge->hasOpposite...)
-
-    if (scanStart.range <= scanStart.pos) {
-        return;
-    }
-
-    // Here we have: range > pos, i.e. we proceed collecting vehicles on preceding edges
-    double remainingRange = scanStart.range - scanStart.pos;
-
-    // Junction representing the origin of 'edge'
-    const MSJunction* junction = scanStart.edge->getFromJunction();
-
-    // stop if upstream search reaches the ego route
-    if (routeJunctions.find(junction) != routeJunctions.end()) {
-        return;
-    }
-
-    // Collect vehicles from incoming edges of the junction
-    int incomingEdgeCount = 0;
-    if (!scanStart.edge->isInternal()) {
-        // collect vehicles on preceding junction (for internal edges this is already done in caller,
-        // i.e. findSurroundingVehicles() or the recursive call from getUpstreamVehicles())
-
-        // Collect vehicles on the junction, if it wasn't considered already
-        // run vehicle collection for all incoming connections
-        for (MSLane* const internalLane : junction->getInternalLanes()) {
-            if (internalLane->getEdge().getSuccessors()[0]->getID() == scanStart.edge->getID()) {
-                getVehiclesOnJunction(junction, internalLane, scanStart.egoDistToConflictLane, scanStart.egoConflictLane, foeCollector, seenLanes);
-                incomingEdgeCount++;
-            }
-        }
-    }
-    // Collect vehicles from incoming edges from the junction representing the origin of 'edge'
-    if (incomingEdgeCount > 0) {
-        for (const MSEdge* inEdge : junction->getIncoming()) {
-            if (inEdge->isInternal() || inEdge->isCrossing()) {
-                continue;
-            }
-            bool skip = false;
-            for (MSLane* const lane : inEdge->getLanes()) {
-                if (seenLanes.find(lane) != seenLanes.end()) {
-                    skip = true;
-                    break;
+                    FoeInfo* c = new FoeInfo(); // c is deleted in updateEncounter()
+                    c->egoDistToConflictLane = cur.egoDistToConflictLane;
+                    c->egoConflictLane = cur.egoConflictLane;
+                    foeCollector[veh] = c;
                 }
             }
-            if (skip) {
-#ifdef DEBUG_SSM_SURROUNDING
-                //if (gDebugFlag3) std::cout << "Scan skips already seen edge " << (*ei)->getID() << "\n";
-#endif
-                continue;
-            }
+            lane->releaseVehicles();
 
-            // XXX the length may be wrong if there are parallel internal edges for different vClasses
-            double distOnJunction = scanStart.edge->isInternal() ? 0. : inEdge->getInternalFollowingLengthTo(scanStart.edge, SVC_IGNORING);
-            if (distOnJunction >= remainingRange) {
 #ifdef DEBUG_SSM_SURROUNDING
-                //if (gDebugFlag3) std::cout << "Scan stops on junction (between " << inEdge->getID() << " and " << scanStart.edge->getID() << ") at rel. dist " << distOnJunction << "\n";
-#endif
-                continue;
+            if (gDebugFlag3 && foundCount > 0) {
+                std::cout << "\t" << lane->getID() << ": Found " << foundCount << "\n";
             }
-            // account for vehicles on the predecessor edge
-            UpstreamScanStartInfo nextInfo(inEdge, inEdge->getLength(), remainingRange - distOnJunction, scanStart.egoDistToConflictLane, scanStart.egoConflictLane);
-            getUpstreamVehicles(nextInfo, foeCollector, seenLanes, routeJunctions);
+#endif
+        }
+        if (skipEdge) {
+            continue;
+        }
+
+#ifdef DEBUG_SSM_SURROUNDING
+        if (gDebugFlag3) {
+            std::cout << std::endl;
+        }
+#endif
+
+        // TODO: Gather vehicles from opposite direction. This should happen in any case, where opposite direction overtaking is possible.
+        //       If it isn't it might still be nicer to trace oncoming vehicles for the resulting trajectories in the encounters
+        //    if (edge->hasOpposite...)
+
+        if (cur.range <= cur.pos) {
+            continue;
+        }
+
+        // Here we have: range > pos, i.e. we proceed collecting vehicles on preceding edges
+        const double remainingRange = cur.range - cur.pos;
+
+        // Junction representing the origin of 'edge'
+        const MSJunction* junction = cur.edge->getFromJunction();
+
+        // stop if upstream search reaches the ego route
+        if (routeJunctions.find(junction) != routeJunctions.end()) {
+            continue;
+        }
+
+        // Collect vehicles from incoming edges of the junction
+        int incomingEdgeCount = 0;
+        if (!cur.edge->isInternal()) {
+            // collect vehicles on preceding junction (for internal edges this is already done in caller,
+            // i.e. findSurroundingVehicles())
+
+            // Collect vehicles on the junction, if it wasn't considered already
+            // run vehicle collection for all incoming connections
+            for (MSLane* const internalLane : junction->getInternalLanes()) {
+                if (internalLane->getEdge().getSuccessors()[0]->getID() == cur.edge->getID()) {
+                    if (prevRange <= cur.pos) {
+                        getVehiclesOnJunction(junction, internalLane, cur.egoDistToConflictLane, cur.egoConflictLane, foeCollector, seenLanes);
+                    }
+                    incomingEdgeCount++;
+                }
+            }
+        }
+        // Collect vehicles from incoming edges from the junction representing the origin of 'edge'
+        if (incomingEdgeCount > 0) {
+            for (const MSEdge* inEdge : junction->getIncoming()) {
+                if (inEdge->isInternal() || inEdge->isCrossing()) {
+                    continue;
+                }
+                bool skip = false;
+                for (MSLane* const lane : inEdge->getLanes()) {
+                    if (seenLanes.find(lane) != seenLanes.end()) {
+                        skip = true;
+                        break;
+                    }
+                }
+                if (skip) {
+#ifdef DEBUG_SSM_SURROUNDING
+                    //if (gDebugFlag3) std::cout << "Scan skips already seen edge " << (*ei)->getID() << "\n";
+#endif
+                    continue;
+                }
+
+                // XXX the length may be wrong if there are parallel internal edges for different vClasses
+                const double distOnJunction = cur.edge->isInternal() ? 0. : inEdge->getInternalFollowingLengthTo(cur.edge, SVC_IGNORING);
+                if (distOnJunction >= remainingRange) {
+#ifdef DEBUG_SSM_SURROUNDING
+                    //if (gDebugFlag3) std::cout << "Scan stops on junction (between " << inEdge->getID() << " and " << cur.edge->getID() << ") at rel. dist " << distOnJunction << "\n";
+#endif
+                    continue;
+                }
+                const double nextRange = remainingRange - distOnJunction;
+                const auto itNextSeen = seenUpstreamRange.find(inEdge);
+                if (itNextSeen != seenUpstreamRange.end() && nextRange <= itNextSeen->second) {
+                    continue;
+                }
+                // account for vehicles on the predecessor edge
+                scanQueue.push(UpstreamScanStartInfo(inEdge, inEdge->getLength(), nextRange, cur.egoDistToConflictLane, cur.egoConflictLane));
+            }
         }
     }
 }
