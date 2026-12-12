@@ -399,40 +399,29 @@ def parseConnections(options):
     for node, cID, cRef in cons:
         id2node[cID] = node
 
-    node2Index = dict()
-    # first, each node gets a unique index
-    for node, cID, cRef in cons:
-        if not node in node2Index:
-            node2Index[node] = len(node2Index)
-    
-    # nodes that have a common connection receive the same index
-    for node, cID, cRef in cons:
-        index = node2Index[node]
+    adjacent = {node: [] for node, _, _ in cons}
+    for node, _, cRef in cons:
         refNode = id2node[cRef]
-        refIndex = node2Index[refNode]
-        for n, i in node2Index.items():
-            if i == refIndex:
-                node2Index[n] = index
+        adjacent[node].append(refNode)
+        adjacent[refNode].append(node)
 
-    # group nodes by common index
-    index2Nodes = defaultdict(set)
-    for n, i in node2Index.items():
-        index2Nodes[i].add(n)
-    
-    nodeGroups = defaultdict(set)
-    for n, i in node2Index.items():
-        nodeGroups[n] = index2Nodes[i]
+    canonical = {}
+    for start in adjacent:
+        if start in canonical:
+            continue
+        members = [start]
+        canonical[start] = start
+        # Extend the worklist as new members are discovered.
+        for node in members:
+            for neighbor in adjacent[node]:
+                if neighbor not in canonical:
+                    canonical[neighbor] = start
+                    members.append(neighbor)
+        representative = min(members, key=lambda node: (-node2prio[node], node))
+        for node in members:
+            canonical[node] = representative
 
-    con2node = dict()  # connectionID -> nodeID
-    for node, cID, cRef in cons:
-        nodes = list(nodeGroups[node])
-        nodes.sort(key=lambda n : (-node2prio[n], n))
-        con2node[cID] = nodes[0]
-
-    #print("\ncons\n", '\n'.join(map(str, cons)))
-    #print("\nnodeGroups\n", '\n'.join(map(str, nodeGroups.items())))
-    #print("\nnode2prio\n", node2prio)
-    #print("\ncon2node\n", '\n'.join(map(str, con2node.items())))
+    con2node = {cID: canonical[node] for node, cID, _ in cons}
 
     trackRelations = defaultdict(lambda : [[], [], [], []])  # trackID -> ([pred], [succ], [left, ...], [right, ...])
     for node, cID, cRef in cons:
