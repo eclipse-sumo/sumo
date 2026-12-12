@@ -18,6 +18,7 @@
 // Container for pt stops during the netbuilding process
 /****************************************************************************/
 #include <config.h>
+#include <algorithm>
 #include <utils/common/MsgHandler.h>
 #include <utils/geom/Boundary.h>
 #include <utils/geom/Position.h>
@@ -538,6 +539,48 @@ NBPTStopCont::findAccessEdgesForRailStops(NBEdgeCont& cont, double maxRadius, in
                     break;
                 }
             }
+        }
+    }
+}
+
+
+void
+NBPTStopCont::warnAboutInaccessibleRailStops(const NBEdgeCont& cont) const {
+    std::vector<const NBPTStop*> missingAccess;
+    for (const auto& item : myPTStops) {
+        const NBPTStop* stop = item.second.get();
+        const NBEdge* edge = cont.getByID(stop->getEdgeId());
+        if (isRailway(stop->getPermissions()) && edge != nullptr
+                && (edge->getPermissions() & SVC_PEDESTRIAN) == 0 && !stop->hasPedestrianAccess(cont)) {
+            missingAccess.push_back(stop);
+        }
+    }
+    if (missingAccess.empty()) {
+        return;
+    }
+
+    NamedRTree pedestrianEdges;
+    for (const auto& item : cont) {
+        NBEdge* edge = item.second;
+        if ((edge->getPermissions() & SVC_PEDESTRIAN) != 0) {
+            const Boundary bounds = edge->getGeometry().getBoxBoundary();
+            const float min[2] = {static_cast<float>(bounds.xmin()), static_cast<float>(bounds.ymin())};
+            const float max[2] = {static_cast<float>(bounds.xmax()), static_cast<float>(bounds.ymax())};
+            pedestrianEdges.Insert(min, max, edge);
+        }
+    }
+
+    const double warningRadius = 10000.;
+    for (const NBPTStop* stop : missingAccess) {
+        const Position& pos = stop->getPosition();
+        const float min[2] = {static_cast<float>(pos.x() - warningRadius), static_cast<float>(pos.y() - warningRadius)};
+        const float max[2] = {static_cast<float>(pos.x() + warningRadius), static_cast<float>(pos.y() + warningRadius)};
+        std::set<const Named*> nearby;
+        pedestrianEdges.Search(min, max, Named::StoringVisitor(nearby));
+        if (std::any_of(nearby.begin(), nearby.end(), [&](const Named* candidate) {
+            return static_cast<const NBEdge*>(candidate)->getGeometry().distance2D(pos, false) <= warningRadius;
+        })) {
+            WRITE_WARNINGF(TL("Railway stop '%' has no access to the nearby pedestrian network."), stop->getID());
         }
     }
 }
