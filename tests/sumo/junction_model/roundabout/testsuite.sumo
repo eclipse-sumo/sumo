@@ -7,3 +7,6 @@ blocked_on_junction
 
 # a busy roundabout should not jam on the inside
 busy_noInternal
+
+# anticipate a stationary merging vehicle beyond a short roundabout segment
+resuming_merger
