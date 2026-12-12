@@ -695,9 +695,11 @@ Simulation::findIntermodalRoute(const std::string& from, const std::string& to,
     for (StringTokenizer st(modes); st.hasNext();) {
         const std::string mode = st.next();
         if (mode == toString(PersonMode::CAR)) {
-            pars.push_back(new SUMOVehicleParameter());
-            pars.back()->vtypeid = DEFAULT_VTYPE_ID;
-            pars.back()->id = mode;
+            if (vType.empty()) {
+                pars.push_back(new SUMOVehicleParameter());
+                pars.back()->vtypeid = DEFAULT_VTYPE_ID;
+                pars.back()->id = mode;
+            }
             modeSet |= SVC_PASSENGER;
         } else if (mode == toString(PersonMode::BICYCLE)) {
             pars.push_back(new SUMOVehicleParameter());
