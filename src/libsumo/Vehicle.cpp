@@ -30,6 +30,7 @@
 #include <utils/gui/globjects/GUIGlObjectTypes.h>
 #include <utils/emissions/PollutantsInterface.h>
 #include <utils/vehicle/SUMOVehicleParserHelper.h>
+#include <microsim/traffic_lights/MSRailSignalConstraint.h>
 #include <microsim/traffic_lights/MSTrafficLightLogic.h>
 #include <microsim/lcmodels/MSAbstractLaneChangeModel.h>
 #include <microsim/devices/MSDevice.h>
@@ -2238,6 +2239,54 @@ Vehicle::setSignals(const std::string& vehID, int signals) {
 }
 
 
+static std::vector<MSRailSignalConstraint_Predecessor::PassedTracker*>
+getSkippedRailSignalTrackers(const MSVehicle& veh, const MSLane* destination, MSRouteIterator destinationEdge) {
+    const auto& trackers = MSRailSignalConstraint_Predecessor::myTrackerLookup;
+    if (trackers.empty()) {
+        return {};
+    }
+    const SUMOVehicleClass vClass = veh.getVClass();
+    const auto last = destinationEdge + (destination->isInternal() ? 1 : 0);
+    auto nextEdge = veh.getCurrentRouteEdge() + 1;
+    const MSLane* lane = veh.getLane();
+    std::vector<MSRailSignalConstraint_Predecessor::PassedTracker*> skipped;
+    while (nextEdge <= last) {
+        const MSLane* next = nullptr;
+        for (const MSLink* link : lane->getLinkCont()) {
+            const MSLane* linkLane = link->getLane();
+            if (linkLane == nullptr || &linkLane->getEdge() != *nextEdge || !linkLane->allowsVehicleClass(vClass)
+                    || (nextEdge == last && !destination->isInternal() && linkLane != destination)) {
+                continue;
+            }
+            const MSLane* via = link->getViaLaneOrLane();
+            if (!via->allowsVehicleClass(vClass)) {
+                continue;
+            }
+            if (next != nullptr && next != via) {
+                // The supplied route and lanes do not identify a unique passage.
+                return {};
+            }
+            next = via;
+        }
+        if (next == destination) {
+            return skipped;
+        }
+        if (next == nullptr) {
+            return {};
+        }
+        const auto tracker = trackers.find(next);
+        if (tracker != trackers.end()) {
+            skipped.push_back(tracker->second);
+        }
+        lane = next;
+        if (!lane->isInternal()) {
+            ++nextEdge;
+        }
+    }
+    return {};
+}
+
+
 void
 Vehicle::moveTo(const std::string& vehID, const std::string& laneID, double pos, int reason) {
     MSBaseVehicle* vehicle = Helper::getVehicle(vehID);
@@ -2274,6 +2323,11 @@ Vehicle::moveTo(const std::string& vehID, const std::string& laneID, double pos,
              ((it + 1) == veh->getRoute().end()
               || l->getNextNormal() != *(it + 1)))) {
         throw TraCIException("Lane '" + laneID + "' is not on the route of vehicle '" + vehID + "'.");
+    }
+    std::vector<MSRailSignalConstraint_Predecessor::PassedTracker*> skippedTrackers;
+    if (reason == MOVE_NORMAL && veh->isOnRoad() && veh->hasDeparted() && isRailway(veh->getVClass())
+            && it >= veh->getCurrentRouteEdge()) {
+        skippedTrackers = getSkippedRailSignalTrackers(*veh, l, it);
     }
     Position oldPos = vehicle->getPosition();
     veh->onRemovalFromNet(MSMoveReminder::NOTIFICATION_TELEPORT);
@@ -2316,6 +2370,9 @@ Vehicle::moveTo(const std::string& vehID, const std::string& laneID, double pos,
         moveReminderReason = MSMoveReminder::NOTIFICATION_DEPARTED;
     }
     l->forceVehicleInsertion(veh, pos, moveReminderReason);
+    for (auto* tracker : skippedTrackers) {
+        tracker->notifyEnter(*veh, MSMoveReminder::NOTIFICATION_JUNCTION, tracker->getLane());
+    }
     if (veh->getLaneChangeModel().isOpposite()) {
         veh->getLaneChangeModel().changedToOpposite();
     }
