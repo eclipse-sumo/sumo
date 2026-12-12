@@ -1,1 +1,1 @@
---no-geo --output-basename out --discard-unused-stops
+--no-geo --output-basename out --discard-unused-stops --min-stop-duration 45
