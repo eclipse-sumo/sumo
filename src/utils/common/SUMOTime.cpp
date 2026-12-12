@@ -109,43 +109,39 @@ time2string(SUMOTime t, bool humanReadable) {
     // needed for signed zero errors, see #5926
     // llabs(SUMOTime_MIN) would create overflow and must be handleed separately
     t = t == SUMOTime_MIN ? SUMOTime_MAX : (SUMOTime)llabs(t);
-    SUMOTime scale = (SUMOTime)pow(10, MAX2(0, 3 - gPrecision));
-    if (scale > 1) {
-        if (t != SUMOTime_MAX) {
-            t = (t + scale / 2) / scale;
-        } else {
-            scale = 1;
-        }
-    }
-    const SUMOTime second = TIME2STEPS(1) / scale;
+    const int precision = MAX2(0, MIN2(3, gPrecision));
+    static constexpr SUMOTime scales[] = {1000, 100, 10, 1};
+    const SUMOTime scale = t == SUMOTime_MAX ? 1 : scales[precision];
+    t += scale / 2;
+    constexpr SUMOTime second = TIME2STEPS(1);
+    SUMOTime seconds = t / second;
+    const SUMOTime fraction = (t % second) / scale;
     std::string result = negative ? "-" : "";
     if (humanReadable) {
-        const SUMOTime minute = 60 * second;
-        const SUMOTime hour = 60 * minute;
-        const SUMOTime day = 24 * hour;
-        // 123456 -> "00:00:12.34"
-        if (t > day) {
-            appendPadded(result, t / day, 0);
+        constexpr SUMOTime minute = 60;
+        constexpr SUMOTime hour = 60 * minute;
+        constexpr SUMOTime day = 24 * hour;
+        // 123456 -> "00:02:03.46"
+        if (seconds > day || (seconds == day && fraction != 0)) {
+            appendPadded(result, seconds / day, 0);
             result += ':';
-            t %= day;
+            seconds %= day;
         }
-        appendPadded(result, t / hour, 2);
+        appendPadded(result, seconds / hour, 2);
         result += ':';
-        t %= hour;
-        appendPadded(result, t / minute, 2);
+        seconds %= hour;
+        appendPadded(result, seconds / minute, 2);
         result += ':';
-        t %= minute;
-        appendPadded(result, t / second, 2);
-        t %= second;
-        if (t != 0 || TS < 1.) {
+        appendPadded(result, seconds % minute, 2);
+        if (fraction != 0 || TS < 1.) {
             result += '.';
-            appendPadded(result, t, MIN2(3, gPrecision));
+            appendPadded(result, fraction, precision);
         }
         return result;
     }
-    appendPadded(result, t / second, 0);
+    appendPadded(result, seconds, 0);
     result += '.';
-    appendPadded(result, t % second, MIN2(3, gPrecision));
+    appendPadded(result, fraction, precision);
     return result;
 }
 
