@@ -28,15 +28,7 @@
 #include <string>
 #include <ctime>
 #include <memory>
-#if __cplusplus >= 201703L
-#if __has_include(<filesystem>)
-#include <filesystem>
-namespace fs = std::filesystem;
-#elif __has_include(<experimental/filesystem>)
-#include <experimental/filesystem>
-namespace fs = std::experimental::filesystem;
-#endif
-#endif
+#include <utils/common/filesystem_compat.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringUtils.h>
 #include <utils/options/Option.h>
@@ -217,7 +209,7 @@ main(int argc, char** argv) {
             if (!oc.isSet("output-file")) {
                 oc.set("output-file", "./");
             }
-#if __cplusplus >= 201703L
+#ifdef FILESYSTEM_NAMESPACE
             std::vector<std::string> phemPath;
             phemPath.push_back(OptionsCont::getOptions().getString("phemlight-path") + "/");
             if (getenv("PHEMLIGHT_PATH") != nullptr) {
@@ -229,7 +221,7 @@ main(int argc, char** argv) {
             }
             for (const std::string& p : phemPath) {
                 std::error_code ec;
-                for (const auto& entry : fs::directory_iterator(p, ec)) {
+                for (const auto& entry : FILESYSTEM_NAMESPACE::directory_iterator(p, ec)) {
                     if (entry.path().extension() == ".veh") {
                         if (entry.path().parent_path().filename().string().back() == '5') {
                             PollutantsInterface::getClassByName("PHEMlight5/" + entry.path().filename().stem().stem().string());

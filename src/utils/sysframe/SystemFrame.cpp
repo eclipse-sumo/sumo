@@ -22,7 +22,7 @@
 #include <config.h>
 
 #include <string>
-#include <utils/xml/XMLSubSys.h>
+#include <utils/common/filesystem_compat.h>
 #include <utils/common/StdDefs.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/options/OptionsCont.h>
@@ -30,6 +30,7 @@
 #include <utils/common/StringUtils.h>
 #include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/RandHelper.h>
+#include <utils/xml/XMLSubSys.h>
 #include "SystemFrame.h"
 
 
@@ -101,7 +102,7 @@ SystemFrame::addReportOptions(OptionsCont& oc) {
     oc.doRegister("aggregate-warnings", new Option_Integer(-1));
     oc.addDescription("aggregate-warnings", "Report", TL("Aggregate warnings of the same type whenever more than INT occur"));
 
-#if __cplusplus >= 201703L
+#ifdef FILESYSTEM_NAMESPACE
     oc.doRegister("create-folders", new Option_Bool(false));
     oc.addDescription("create-folders", "Report", TL("Create missing output directories"));
 #endif
