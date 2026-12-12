@@ -112,7 +112,7 @@ def generateCMake(generator, platform, checkOptionalLibs, python):
     cmakeOpt = ["-DCMAKE_CXX_FLAGS_INIT=/DMSVC_TEST_SERVER",
                 "-DCHECK_OPTIONAL_LIBS=%s" % checkOptionalLibs]
     if python:
-        cmakeOpt += ["-DPYTHON_EXECUTABLE=%s" % python]
+        cmakeOpt += ["-DPython_EXECUTABLE=%s" % python]
     if checkOptionalLibs:
         cmakeOpt += ["-DSUMO_UTILS=True"]
     os.makedirs(buildDir)
