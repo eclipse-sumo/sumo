@@ -275,7 +275,7 @@ GNEEntryExitDetector::drawEntryLogo(const GUIVisualizationSettings::Detail d,
         // set color
         GLHelper::setColor(color);
         // Translate to center of detector
-        glTranslated(myAdditionalGeometry.getShape().front().x(), myAdditionalGeometry.getShape().front().y(), getType() + 0.1);
+        glTranslated(myAdditionalGeometry.getShape().front().x(), myAdditionalGeometry.getShape().front().y(), (double)getType() + 0.1);
         // rotate over lane
         GUIGeometry::rotateOverLane(myAdditionalGeometry.getShapeRotations().front());
         //move to logo position
@@ -312,7 +312,7 @@ GNEEntryExitDetector::drawE3Logo(const GUIVisualizationSettings::Detail d,
         // set color
         GLHelper::setColor(color);
         // Translate to center of detector
-        glTranslated(myAdditionalGeometry.getShape().front().x(), myAdditionalGeometry.getShape().front().y(), getType() + 0.1);
+        glTranslated(myAdditionalGeometry.getShape().front().x(), myAdditionalGeometry.getShape().front().y(), (double)getType() + 0.1);
         // rotate over lane
         GUIGeometry::rotateOverLane(myAdditionalGeometry.getShapeRotations().front());
         //move to logo position
