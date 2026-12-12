@@ -1,0 +1,17 @@
+<nodes>
+    <node id="A" x="0" y="0"/>
+    <node id="B" x="100" y="0"/>
+    <node id="C" x="250" y="0"/>
+    <node id="D" x="450" y="0"/>
+    <node id="E" x="550" y="-30"/>
+    <node id="F" x="550" y="30"/>
+    <node id="mergeArm" x="150" y="50"/>
+    <node id="splitArm" x="200" y="-50"/>
+    <node id="conflictA" x="0" y="200"/>
+    <node id="conflictB" x="100" y="200"/>
+    <node id="conflictC" x="200" y="200"/>
+    <node id="conflictD" x="300" y="200"/>
+    <node id="roadA" x="0" y="400"/>
+    <node id="roadB" x="100" y="400"/>
+    <node id="roadC" x="200" y="400"/>
+</nodes>

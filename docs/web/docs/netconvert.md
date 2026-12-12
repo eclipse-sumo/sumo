@@ -495,6 +495,7 @@ Files](Basics/Using_the_Command_Line_Applications.md#configuration_files).
 | **--railway.topology.direction-priority** {{DT_BOOL}} | Set edge priority values based on estimated main direction; *default:* **false** |
 | **--railway.topology.ptline-priority** {{DT_STR_LIST}} | Set edge priority values based on public transport lines for the given list of vClasses |
 | **--railway.topology.extend-priority** {{DT_BOOL}} | Extend loaded edge priority values based on estimated main direction; *default:* **false** |
+| **--railway.kilometrage.extend** {{DT_BOOL}} | Extend loaded kilometrage to unique rail predecessors and successors; *default:* **false** |
 | **--railway.geometry.straighten** {{DT_BOOL}} | Move junctions to straighten a sequence of rail edges; *default:* **false** |
 | **--railway.signal.guess.by-stops** {{DT_BOOL}} | Guess signals that guard public transport stops; *default:* **false** |
 | **--railway.signal.guess.by-stops.split** {{DT_BOOL}} | Split edges to improve positioning of guessed signals and prevent switches as rail_signals; *default:* **false** |
