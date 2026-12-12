@@ -45,7 +45,16 @@ jobs:
       # This also ensures we have the same commit as with the initial checkout.
       uses: actions/checkout@v7
 
+    - name: Downloading Windows wheels artifact
+      if: matrix.os == 'windows-latest' && inputs.wheel_source == 'python-wheels'
+      uses: actions/download-artifact@v8
+      with:
+        path: python-wheels
+        pattern: 'cibw-{pure-wheels,wheels-windows-latest-default}'
+        merge-multiple: true
+
     - name: Downloading wheels artifact
+      if: matrix.os != 'windows-latest' || inputs.wheel_source != 'python-wheels'
       uses: actions/download-artifact@v8
       with:
         path: python-wheels
