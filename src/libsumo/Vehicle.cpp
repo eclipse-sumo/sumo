@@ -2647,6 +2647,8 @@ Vehicle::highlight(const std::string& vehID, const TraCIColor& col, double size,
     // NOTE: Code is duplicated in large parts in POI.cpp
     MSBaseVehicle* veh = Helper::getVehicle(vehID);
 
+    Polygon::checkHighlightParameters(alphaMax, duration, type);
+
     // Center of the highlight circle
     Position center = veh->getPosition();
     const double l2 = veh->getLength() * 0.5;
