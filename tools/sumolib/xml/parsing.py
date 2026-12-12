@@ -197,22 +197,29 @@ def _prefix_keyword(name, warn=False):
     return result
 
 
+class _CompoundObject:
+    """Base shared by the element classes created by compound_object."""
+
+
 def compound_object(element_name, attrnames, warn=False, sort=False):
-    """return a class which delegates bracket access to an internal dict.
-       Missing attributes are delegated to the child dict for convenience.
-       @note: Care must be taken when child nodes and attributes have the same names"""
-    class CompoundObject():
+    """Return a class exposing XML attributes and children through Python attributes.
+
+    Assigning a compound object or a list of same-tag compound objects sets the
+    children for that tag. An empty list clears an existing group. Other values
+    set XML attributes. Use bracket access when a child and attribute share a name.
+    """
+    class CompoundObject(_CompoundObject):
         _original_fields = sorted(attrnames) if sort else tuple(attrnames)
         _fields = [_prefix_keyword(a, warn) for a in _original_fields]
 
         def __init__(self, values, child_dict=None, text=None, child_list=None):
             for name, val in zip(self._fields, values):
                 self.__dict__[name] = val
-            self._child_dict = child_dict if child_dict else {}
-            self.name = element_name
-            self._text = text
-            self._child_list = child_list if child_list else []
-            self._commented = False
+            self.__dict__["_child_dict"] = child_dict if child_dict else {}
+            self.__dict__["name"] = element_name
+            self.__dict__["_text"] = text
+            self.__dict__["_child_list"] = child_list if child_list else []
+            self.__dict__["_commented"] = False
 
         def getAttributes(self):
             return [(k, getattr(self, k)) for k in self._fields]
@@ -235,13 +242,8 @@ def compound_object(element_name, attrnames, warn=False, sort=False):
                 self.__dict__[name] = value
             else:
                 if name not in self._original_fields:
-                    if isinstance(self._original_fields, tuple):
-                        tempList = list(self._original_fields)
-                        tempList.append(name)
-                        self._original_fields = tuple(tempList)
-                    else:
-                        self._original_fields.append(name)
-                    self._fields.append(_prefix_keyword(name, warn))
+                    self._original_fields = list(self._original_fields) + [name]
+                    self._fields = self._fields + [_prefix_keyword(name, warn)]
                 self.__dict__[_prefix_keyword(name, warn)] = value
 
         def hasChild(self, name):
@@ -308,26 +310,36 @@ def compound_object(element_name, attrnames, warn=False, sort=False):
             raise AttributeError
 
         def __setattr__(self, name, value):
-            if name != "_child_dict" and name in self._child_dict:
-                # this could be optimized by using the child_list only if there are different children
-                for c in self._child_dict[name]:
-                    self._child_list.remove(c)
-                self._child_dict[name] = value
-                for c in value:
-                    self._child_list.append(c)
-            else:
+            if name == "name" or name.startswith("_"):
                 self.__dict__[name] = value
+                return
+            if isinstance(value, _CompoundObject):
+                children = [value]
+            elif (isinstance(value, (tuple, list)) and (value or name in self._child_dict)
+                  and all(isinstance(child, _CompoundObject) for child in value)):
+                children = list(value)
+            else:
+                self.setAttribute(name, value)
+                return
+            if any(child.name != name for child in children):
+                raise ValueError("Cannot assign children with a different XML tag to '%s'" % name)
+            for child in self._child_dict.get(name, ()):
+                self._child_list.remove(child)
+            self._child_dict[name] = children
+            self._child_list.extend(children)
 
         def __delattr__(self, name):
             if name in self._child_dict:
                 for c in self._child_dict[name]:
                     self._child_list.remove(c)
                 del self._child_dict[name]
+            elif name in self._fields:
+                index = self._fields.index(name)
+                del self.__dict__[name]
+                self._original_fields = self._original_fields[:index] + self._original_fields[index + 1:]
+                self._fields = self._fields[:index] + self._fields[index + 1:]
             else:
-                if name in self.__dict__:
-                    del self.__dict__[name]
-                self._original_fields.remove(name)
-                self._fields.remove(_prefix_keyword(name, False))
+                object.__delattr__(self, name)
 
         def __getitem__(self, name):
             return self._child_dict[name]
