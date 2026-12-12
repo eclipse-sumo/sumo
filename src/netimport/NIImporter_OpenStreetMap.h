@@ -103,7 +103,7 @@ protected:
             railwayCrossing(false),
             railwaySignal(SIGNAL_NONE),
             railwayBufferStop(false),
-            ptStopPosition(false), ptStopLength(0), name(""),
+            ptStopPosition(false), ptStopExcluded(false), ptStopLength(0), name(""),
             permissions(SVC_IGNORING),
             positionMeters(std::numeric_limits<double>::max()),
             myRailDirection(WAY_UNKNOWN),
@@ -129,6 +129,8 @@ protected:
         bool railwayBufferStop;
         /// @brief Whether this is a public transport stop position
         bool ptStopPosition;
+        /// @brief Whether this node was excluded as a PT stop by --construction-date
+        bool ptStopExcluded;
         /// @brief The length of the pt stop
         double ptStopLength;
         /// @brief The name of the node
@@ -187,12 +189,23 @@ protected:
      */
     class Edge : public Parameterised {
     public:
+        /// @brief Per-direction lane counts and bus/PSV lane metadata
+        struct DirLaneInfo {
+            int lanes = 0;
+            int busLanes = 0;
+            SVCPermissions busClasses = 0;
+            bool hasBusSpec = false;
+            bool hasExplicitDirBus = false;
+        };
+
         explicit Edge(long long int _id) :
-            id(_id), myNoLanes(-1), myNoLanesForward(0),
+            id(_id), myNoLanes(-1), myNoLanesBothWays(0),
             myMaxSpeed(MAXSPEED_UNGIVEN),
             myMaxSpeedBackward(MAXSPEED_UNGIVEN),
+            myMaxSpeedBase(MAXSPEED_UNGIVEN),
             myExtraAllowed(0),
             myExtraDisallowed(0),
+            myOnewayContraPermissions(0),
             myCyclewayType(WAY_UNKNOWN), // building of extra lane depends on bikelaneWidth of loaded typemap
             myBuswayType(WAY_NONE), // buslanes are always built when declared
             mySidewalkType(WAY_UNKNOWN), // building of extra lanes depends on sidewalkWidth of loaded typemap
@@ -218,16 +231,23 @@ protected:
         std::string ref;
         /// @brief number of lanes, or -1 if unknown
         int myNoLanes;
-        /// @brief number of lanes in forward direction or 0 if unknown, negative if backwards lanes are meant
-        int myNoLanesForward;
-        /// @brief maximum speed in km/h, or MAXSPEED_UNGIVEN
+        /// @brief per-direction lane counts and bus/PSV lane metadata
+        DirLaneInfo myDirForward;
+        DirLaneInfo myDirBackward;
+        /// @brief explicitly tagged center two-way lane count, or 0 if unknown
+        int myNoLanesBothWays;
+        /// @brief resolved forward maximum speed in m/s, or MAXSPEED_UNGIVEN
         double myMaxSpeed;
-        /// @brief maximum speed in km/h, or MAXSPEED_UNGIVEN
+        /// @brief explicitly tagged backward maximum speed in m/s, or MAXSPEED_UNGIVEN
         double myMaxSpeedBackward;
+        /// @brief direction-neutral base maximum speed (maxspeed / maxspeed:type / zone:maxspeed) in m/s, or MAXSPEED_UNGIVEN
+        double myMaxSpeedBase;
         /// @brief Extra permissions added from tags instead of highway type
         SVCPermissions myExtraAllowed;
         /// @brief Extra permissions prohibited from tags instead of highway type
         SVCPermissions myExtraDisallowed;
+        /// @brief Vehicle classes exempted from oneway restriction via oneway:<mode>=no
+        SVCPermissions myOnewayContraPermissions;
         /// @brief The type, stored in "highway" key
         std::string myHighWayType;
         /// @brief Information whether this is an one-way road
@@ -282,6 +302,9 @@ protected:
         /// @brief Information on lane width
         std::vector<double> myWidthLanesForward;
         std::vector<double> myWidthLanesBackward;
+        /// @brief Per-lane maximum speeds (m/s, left-to-right in direction of travel; MAXSPEED_UNGIVEN inherits edge speed)
+        std::vector<double> myMaxSpeedLanesForward;
+        std::vector<double> myMaxSpeedLanesBackward;
         double myWidth;
 
     private:
@@ -421,6 +444,39 @@ private:
     /// @brief read distance value from node and return value in m
     static double interpretDistance(NIOSMNode* node);
 
+    /// @brief parse an OSM date (YYYY-MM-DD, YYYY-MM, or YYYY) into YYYYMMDD integer, or 0 if invalid
+    static int parseOSMDate(const std::string& dateStr, bool endOfRange = false);
+
+    /// @brief Shared per-element lifecycle date staging for --construction-date
+    struct LifecycleState {
+        int openingDate = 0;
+        int startDate = 0;
+        int endDate = 0;
+        std::string targetType;
+
+        void reset() {
+            openingDate = 0;
+            startDate = 0;
+            endDate = 0;
+            targetType.clear();
+        }
+        bool parseTag(const std::string& key, const std::string& value, const std::string& elemDesc);
+        bool isClosed(int targetDate) const {
+            return endDate > 0 && endDate < targetDate;
+        }
+        bool isReady(int targetDate) const {
+            // Only opening_date promotes construction/proposed features; start_date often marks construction start
+            return openingDate > 0 && openingDate <= targetDate;
+        }
+        bool isNotYetOpen(int targetDate) const {
+            const int effectiveOpen = openingDate > 0 ? openingDate : startDate;
+            return effectiveOpen > targetDate;
+        }
+    };
+
+    /// @brief Strip a construction:/proposed: prefix from a key if present
+    static bool stripPendingPrefix(const std::string& key, std::string& baseKey);
+
 protected:
     static const double MAXSPEED_UNGIVEN;
     static const long long int INVALID_ID;
@@ -440,6 +496,7 @@ protected:
 
     static void mergeTurnSigns(std::vector<int>& signs, std::vector<int> signs2);
     void applyTurnSigns(NBEdge* e, const std::vector<int>& turnSigns);
+    static void applyMaxSpeedLanes(NBEdge* e, const std::vector<double>& speedLanes, const std::string& key);
 
     /**
      * @class NodesHandler
@@ -454,7 +511,8 @@ protected:
          */
         NodesHandler(std::map<long long int, NIOSMNode*>& toFill, std::set<NIOSMNode*,
                      CompareNodes>& uniqueNodes,
-                     const OptionsCont& cont);
+                     const OptionsCont& cont,
+                     int constructionDate = 0);
 
 
         /// @brief Destructor
@@ -523,6 +581,15 @@ protected:
         /// @brief the options
         const OptionsCont& myOptionsCont;
 
+        /// @brief target construction readiness date (YYYYMMDD), or 0 if --construction-date is unset
+        const int myConstructionDate;
+
+        /// @brief per-node lifecycle staging (used only when myConstructionDate > 0)
+        LifecycleState myLifecycle;
+        bool myNodeLiveStop = false;
+        bool myNodePending = false;
+        bool myNodePendingStop = false;
+
     private:
         /** @brief invalidated copy constructor */
         NodesHandler(const NodesHandler& s);
@@ -546,7 +613,8 @@ protected:
          */
         EdgesHandler(const std::map<long long int, NIOSMNode*>& osmNodes,
                      std::map<long long int, Edge*>& toFill, std::map<long long int, Edge*>& platformShapes,
-                     const NBTypeCont& tc);
+                     const NBTypeCont& tc,
+                     int constructionDate = 0);
 
 
         /// @brief Destructor
@@ -584,10 +652,23 @@ protected:
 
         bool interpretPlacement(const std::string& value, NIImporter_OpenStreetMap::PlacementType& placement, int& laneIndex) const;
 
+        int parseBusLaneCount(const std::string& key, const std::string& value) const;
+
+        void resetWayStaging();
+
+        void resolveEdgeTags();
+
         void addType(const std::string& singleTypeID);
 
 
     private:
+        /// @brief Deferred unsuffixed per-lane access entry resolved once oneway is final
+        struct StagedLaneUse {
+            std::string value;
+            SUMOVehicleClass svc;
+            bool isBusOrPsv;
+        };
+
         /// @brief The previously parsed nodes
         const std::map<long long int, NIOSMNode*>& myOSMNodes;
 
@@ -600,10 +681,29 @@ protected:
         /// @brief The currently built edge
         Edge* myCurrentEdge = nullptr;
 
+        /// @brief Per-way staging cleared on <way> and resolved in resolveEdgeTags()
+        std::vector<double> myUnsuffixedWidthLanes;
+        std::vector<double> myUnsuffixedMaxSpeedLanes;
+        std::vector<int> myUnsuffixedTurnSigns;
+        std::vector<StagedLaneUse> myUnsuffixedLaneUse;
+        int myUnsuffixedBusLanesCount = 0;
+        SVCPermissions myUnsuffixedBusLanesClasses = 0;
+        double myMaxSpeedExplicit = MAXSPEED_UNGIVEN;
+        double myMaxSpeedForward = MAXSPEED_UNGIVEN;
+        std::string myMaxSpeedFallbackKey;
+        std::string myMaxSpeedFallbackValue;
+
         /// @brief A map of non-numeric speed descriptions to their numeric values
         std::map<std::string, double> mySpeedMap;
 
         const NBTypeCont& myTypeCont;
+
+        /// @brief target construction readiness date (YYYYMMDD), or 0 if --construction-date is unset
+        const int myConstructionDate;
+
+        /// @brief per-way lifecycle staging (used only when myConstructionDate > 0)
+        LifecycleState myLifecycle;
+        std::vector<std::string> myPendingTypes;
 
     private:
         /** @brief invalidated copy constructor */
