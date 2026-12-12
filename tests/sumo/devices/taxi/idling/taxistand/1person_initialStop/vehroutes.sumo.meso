@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-07-01T12:02:49.327655+01:00 by Eclipse SUMO sumo v1_27_1+0077-08f4b24ab88
+<!-- generated on 2026-12-07T01:49:40.582165+00:00 by Eclipse SUMO sumo v1_29_0+0074-6ecfa7b9691c
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -32,7 +32,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </time>
 
     <processing>
-        <no-internal-links value="false"/>
         <default.departspeed value="0"/>
         <default.departlane value="first"/>
         <default.speeddev value="0"/>
@@ -69,7 +68,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <routeDistribution>
             <route replacedOnEdge="A2B2" reason="taxi:taxistand" replacedAtTime="0.00" probability="0" edges="A2B2 B2C2"/>
             <route replacedOnEdge="A2B2" reason="taxi:prepare_dispatch" replacedAtTime="0.00" probability="0" edges="A2B2 B2B1 B1B0 B0C0 C0C1 C1B1 B1B2 B2C2"/>
-            <route replacedOnEdge="A2B2" reason="taxi:dispatch" replacedAtTime="0.00" probability="0" edges="A2B2 B2C2 A0B0"/>
             <route replacedOnEdge="A0B0" replacedOnIndex="6" reason="taxi:taxistand" replacedAtTime="115.00" probability="0" edges="A2B2 B2C2 C2C1 C1B1 B1A1 A1A0 A0B0"/>
             <route edges="A2B2 B2C2 C2C1 C1B1 B1A1 A1A0 A0B0 B0C0 C0C1 C1B1 B1A1 A1A0 A0B0"/>
         </routeDistribution>

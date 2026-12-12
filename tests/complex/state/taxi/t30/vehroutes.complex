@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-04-24T08:44:55.737191+01:00 by Eclipse SUMO sumo v1_26_0+1365-2fbd4cee860
+<!-- generated on 2026-12-07T01:49:58.252587+00:00 by Eclipse SUMO sumo v1_29_0+0074-6ecfa7b9691c
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -13,7 +13,7 @@
         <tripinfo-output.write-unfinished value="true"/>
         <vehroute-output value="vehroutes.xml"/>
         <vehroute-output.write-unfinished value="true"/>
-        <save-state.times value="40"/>
+        <save-state.times value="30"/>
         <save-state.files value="state.xml"/>
         <save-state.rng value="true"/>
         <save-state.transportables value="true"/>
@@ -60,7 +60,6 @@
     <vehicle id="trip_1" type="taxi" depart="3.00">
         <routeDistribution>
             <route replacedOnEdge="A0B0" reason="taxi:prepare_dispatch" replacedAtTime="60.00" probability="0" edges="A0B0"/>
-            <route replacedOnEdge="A0B0" reason="taxi:dispatch" replacedAtTime="60.00" probability="0" edges="A0B0 C0D0"/>
             <route edges="A0B0 B0C0 C0D0"/>
         </routeDistribution>
         <stop lane="A0B0_1" endPos="5.10" triggered="person" parking="1" actType="idling"/>
