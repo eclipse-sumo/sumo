@@ -1,0 +1,4 @@
+<routes>
+    <vType id="egoType" length="2" width="0.8" minGap="4" sigma="0" speedDev="0"/>
+    <vType id="blockType" length="5" width="1.6" sigma="0" speedDev="0"/>
+</routes>
