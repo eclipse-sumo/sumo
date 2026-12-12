@@ -10,3 +10,6 @@ source_sink_output
 
 # write pedestrian flows
 pedestrians
+
+# prefer free-flow travel time to fewer edges
+prefer_travel_time

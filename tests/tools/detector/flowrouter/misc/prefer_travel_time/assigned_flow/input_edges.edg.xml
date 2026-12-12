@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<edges>
+    <edge id="s1" from="0" to="1" length="100" speed="100.0" />
+    <edge id="m1" from="1" to="2" length="100" speed="100.0" />
+    <edge id="t1" from="2" to="6" length="100" speed="1.0" />
+    <edge id="link" from="2" to="3" length="100" speed="100.0" />
+    <edge id="s2" from="5" to="3" length="100" speed="1.0" />
+    <edge id="m2" from="3" to="4" length="100" speed="100.0" />
+    <edge id="t2" from="4" to="7" length="100" speed="100.0" />
+    <edge id="t3" from="4" to="6" length="100" speed="50.0" />
+</edges>

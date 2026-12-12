@@ -1,0 +1,7 @@
+<edges>
+    <edge id="begin" from="A" to="B" speed="20"/>
+    <edge id="slow" from="B" to="D" speed="2"/>
+    <edge id="fast1" from="B" to="C" speed="20"/>
+    <edge id="fast2" from="C" to="D" speed="20"/>
+    <edge id="end" from="D" to="E" speed="20"/>
+</edges>
