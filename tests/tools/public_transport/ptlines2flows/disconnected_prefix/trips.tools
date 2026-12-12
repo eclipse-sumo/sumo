@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-12 18:18:31.194912 by Eclipse SUMO $Id: ptlines2flows.py v1_3_1+0313-ccb31df3eb jakob.erdmann@dlr.de 2019-09-02 13:26:32 +0200 $ v1_29_0+0310-3505072be373
+<!-- generated on 2026-12-12 18:18:32.842047 by Eclipse SUMO $Id: ptlines2flows.py v1_3_1+0313-ccb31df3eb jakob.erdmann@dlr.de 2019-09-02 13:26:32 +0200 $ v1_29_0+0310-3505072be373
 <configuration>
     <net-file value="net.net.xml"/>
     <ptlines-file value="ptlines.xml"/>
@@ -23,7 +23,7 @@
     <vType id="share_taxi" vClass="taxi" speedFactor="0.95"/>
     <vType id="aerialway" vClass="cable_car" length="2.5" width="2" personCapacity="4"/>
     <vType id="ferry" vClass="ship"/>
-    <trip id="0_bus_1:0" type="bus" depart="0" departLane="best" from="outside" to="last">
+    <trip id="0_bus_1:0" type="bus" depart="0" departLane="best" from="approach" to="last">
         <stop busStop="firstCall" duration="30"/>  <!-- None -->
         <stop busStop="lastCall" duration="30"/>  <!-- None -->
     </trip>
