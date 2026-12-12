@@ -64,10 +64,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <device id="vehroute_follower" state="6.96 0.00 -1.00 0" exitTimes="10000" edge="A0B0"/>
     </vehicle>
     <segment id="A0B0:0">
-        <vehicles time="13750" blockTime="-9223372036854775808" value="" state="18750 16500 j16500"/>
+        <vehicles time="13750" blockTime="-9223372036854775808" value="" state="18750 4000 0 16500 10000 1 j16500"/>
     </segment>
     <segment id="B0C0:0">
-        <vehicles time="8000" blockTime="13749" value="follower" state="22750"/>
+        <vehicles time="8000" blockTime="13749" value="follower" state="22750 8000 0"/>
     </segment>
     <tlLogic id="B0" programID="0" phase="0" duration="12000" until="82000" cycleTime="12000" active="0"/>
     <tlLogic id="B0" programID="test" phase="3" duration="2000" until="100000" cycleTime="12000" active="1"/>

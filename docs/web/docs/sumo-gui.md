@@ -665,6 +665,8 @@ value/range
 | by param (numerical)           | value   | The numerical value of the given vehicle, [device or model](TraCI/Vehicle_Value_Retrieval.md#device_and_lanechangemodel_parameter_retrieval_0x7e) parameter                                                                                                                                       |
 | random                         | \-      | Random vehicle color                                                                                                                                       |
 | by angle                       | \-      | Color by heading angle of the vehicle                                                                                                                                       |
+| by time since departure | s | Elapsed simulation time since the vehicle departed |
+| by distance travelled | m | Distance travelled since departure, as reported by the vehicle odometer |
 
 ### Toggles
 
