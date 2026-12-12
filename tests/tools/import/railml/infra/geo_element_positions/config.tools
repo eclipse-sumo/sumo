@@ -1,2 +1,5 @@
 [collate_file]
 pois:out.poi.xml
+
+[floating_point_tolerance]
+nodes:0.000000001

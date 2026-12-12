@@ -1,1 +1,1 @@
-input_data.xml -o out tools/import/railml/railml_importInfrastructure.py
+{CLEAR} input_data.xml -o out tools/import/railml/railml_importInfrastructure.py
