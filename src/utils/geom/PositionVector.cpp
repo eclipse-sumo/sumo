@@ -1743,7 +1743,8 @@ PositionVector::simplified() const {
             // https://en.wikipedia.org/wiki/Distance_from_a_point_to_a_line#Line_defined_by_two_points
             const double triangleArea2 = fabs((p2.y() - p1.y()) * p0.x() - (p2.x() - p1.x()) * p0.y() + p2.x() * p1.y()  - p2.y() * p1.x());
             const double distIK = p1.distanceTo2D(p2);
-            if (distIK > NUMERICAL_EPS && triangleArea2 / distIK < NUMERICAL_EPS) {
+            if (distIK > NUMERICAL_EPS && triangleArea2 / distIK < NUMERICAL_EPS
+                    && GeomHelper::nearest_offset_on_line_to_point2D(p1, p2, p0) != GeomHelper::INVALID_OFFSET) {
                 changed = true;
                 result.erase(result.begin() + middleIndex);
                 break;
