@@ -262,7 +262,7 @@ GNEStopFrame::getStopParameter(const SumoXMLTag stopTag, const GNELane* lane, co
             stop.endPos = mousePositionOverLane;
             stop.parametersSet |= STOP_END_SET;
         } else {
-            WRITE_WARNING("Click over a " + toString(SUMO_TAG_LANE) + " to create a stop placed in a " + toString(SUMO_TAG_LANE));
+            WRITE_WARNING(TL("Click a lane to place the stop."));
             return false;
         }
     } else if ((stopTag == GNE_TAG_STOPPERSON_EDGE) || (stopTag == GNE_TAG_STOPCONTAINER_EDGE)) {

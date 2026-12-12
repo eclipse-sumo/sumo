@@ -162,7 +162,7 @@ GNENetworkElement::getPopUpID() const {
 std::string
 GNENetworkElement::getHierarchyName() const {
     if (myTagProperty->getTag() == SUMO_TAG_LANE) {
-        return toString(SUMO_TAG_LANE) + " " + getAttribute(SUMO_ATTR_INDEX);
+        return TLF("lane %", getAttribute(SUMO_ATTR_INDEX));
     } else if (myTagProperty->getTag() == SUMO_TAG_CONNECTION) {
         return getAttribute(SUMO_ATTR_FROM_LANE) + " -> " + getAttribute(SUMO_ATTR_TO_LANE);
     } else if ((myTagProperty->getTag() == SUMO_TAG_EDGE) || (myTagProperty->getTag() == SUMO_TAG_CROSSING)) {

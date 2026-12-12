@@ -2150,9 +2150,9 @@ GNELane::buildLaneOperations(GUISUMOAbstractView& parent, GUIGLObjectPopupMenu* 
     FXMenuCommand* transformLaneToBuslane = GUIDesigns::buildFXMenuCommand(transformSlanes, TL("Bus lane"), busIcon, &parent, MID_GNE_LANE_TRANSFORM_BUS);
     FXMenuCommand* transformLaneToGreenVerge = GUIDesigns::buildFXMenuCommand(transformSlanes, TL("Green verge"), greenVergeIcon, &parent, MID_GNE_LANE_TRANSFORM_GREENVERGE);
     // add menuCascade for lane operations
-    new FXMenuCascade(laneOperations, TLF("Add restricted %", toString(SUMO_TAG_LANE)).c_str(), nullptr, addSpecialLanes);
-    FXMenuCascade* cascadeRemoveSpecialLane = new FXMenuCascade(laneOperations, TLF("Remove restricted %", toString(SUMO_TAG_LANE)).c_str(), nullptr, removeSpecialLanes);
-    new FXMenuCascade(laneOperations, TLF("Transform to restricted %", toString(SUMO_TAG_LANE)).c_str(), nullptr, transformSlanes);
+    new FXMenuCascade(laneOperations, TL("Add restricted lane"), nullptr, addSpecialLanes);
+    FXMenuCascade* cascadeRemoveSpecialLane = new FXMenuCascade(laneOperations, TL("Remove restricted lane"), nullptr, removeSpecialLanes);
+    new FXMenuCascade(laneOperations, TL("Transform to restricted lane"), nullptr, transformSlanes);
     // Enable and disable options depending of current transform of the lane
     if (edgeHasSidewalk) {
         transformLaneToSidewalk->disable();
