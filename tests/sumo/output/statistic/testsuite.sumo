@@ -5,3 +5,6 @@ with_undeparted
 with_durationLogStats
 bikes_with_undeparted
 persons
+
+# Format trip statistics with the human-readable time option
+human_readable
