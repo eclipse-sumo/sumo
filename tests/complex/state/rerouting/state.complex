@@ -537,7 +537,7 @@
         <device id="vehroute_veh73" state="0 0.00 0.00 1.00 -1.00 2 !NULL 73000 !veh73 device.rerouting -1 0 0 gneE0 220000 !veh73!var#1 device.rerouting 0 0 1"/>
         <device id="routing_veh73" state="0 73000"/>
     </vehicle>
-    <vehicle id="veh74" type="default" depart="74.00" departPos="1.00" arrivalPos="80.00" arrivalSpeed="0.00" route="!veh74!var#2" distance="154.41 2" speedFactor="1.0557" reroute="1" state="286730 222000 2 1.00 224000 266.36 499000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="2.60 46.55 0.00" speed="0.00 0.00" angle="96.56" posLat="0.00" waitingTime="100000 1 0 224000" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="veh74" type="default" depart="74.00" departPos="1.00" arrivalPos="80.00" arrivalSpeed="0.00" route="!veh74!var#2" distance="154.41 2" speedFactor="1.0557" reroute="1" state="286730 222000 2 1.00 224000 266.36 499000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="2.60 46.55 0.00" speed="0.00 0.00" angle="96.56" posLat="0.00" waitingTime="100000 1 0 224000" furtherLanes=":gneJ3_0_0 gneE1_0" furtherLanesPosLat="0.00 0.00" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_veh74" state="0 0.00 0.00 1.00 -1.00 2 !NULL 74000 !veh74 device.rerouting -1 0 0 gneE0 222000 !veh74!var#1 device.rerouting 0 0 1"/>
         <device id="routing_veh74" state="0 74000"/>
     </vehicle>
@@ -613,7 +613,7 @@
         <device id="vehroute_veh146" state="0 0.00 0.00 1.00 -1.00 1 !NULL 146000 !veh146 device.rerouting -1 0 0"/>
         <device id="routing_veh146" state="0 146000"/>
     </vehicle>
-    <vehicle id="veh147" type="default" depart="147.00" departPos="1.00" arrivalPos="80.00" arrivalSpeed="0.00" route="!veh147!var#1" distance="98.51 1" speedFactor="0.8868" reroute="1" state="286730 462000 0 1.00 0 29.01 499000 0 0 0 499000 499000 499000" pos="0.88 94.39 3.88" speed="3.88 1.59" angle="90.79" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="veh147" type="default" depart="147.00" departPos="1.00" arrivalPos="80.00" arrivalSpeed="0.00" route="!veh147!var#1" distance="98.51 1" speedFactor="0.8868" reroute="1" state="286730 462000 0 1.00 0 29.01 499000 0 0 0 499000 499000 499000" pos="0.88 94.39 3.88" speed="3.88 1.59" angle="90.79" posLat="0.00" waitingTime="100000 0" furtherLanes="gneE0_0" furtherLanesPosLat="0.00" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_veh147" state="0 0.00 0.00 1.00 -1.00 1 !NULL 147000 !veh147 device.rerouting -1 0 0"/>
         <device id="routing_veh147" state="0 147000"/>
     </vehicle>
