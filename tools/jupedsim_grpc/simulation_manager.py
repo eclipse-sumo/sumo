@@ -134,7 +134,7 @@ class _WaitingSet:
         if self.held.pop(agent_id, None) is not None and agent_id in self.owners:
             self.owners[self.owners.index(agent_id)] = None
         self.steered.pop(agent_id, None)
-        self.parked.pop(agent_id, None)
+        return self.parked.pop(agent_id, None)
 
     def arrived(self, agent_id, location):
         x, y = self.slots[self.held[agent_id][1]]
@@ -366,17 +366,22 @@ class SimulationManager:
         if (simulation := self._simulations.get(simulation_id, None)) is None:
             return None, f"simulation ID {simulation_id} unknown"
         try:
-            simulation.agent(agent_id).reroute(route=simulation.route(journey_id),
-                                               first_target=simulation.target(stage_id))
+            agent = simulation.agent(agent_id)
+            agent.reroute(route=simulation.route(journey_id), first_target=simulation.target(stage_id))
         except (KeyError, RuntimeError, ValueError, getattr(jps, "SimulationError", RuntimeError)) as e:
             return None, str(e)
+        restored_speed = None
         for waiting_set in self._waiting_sets.get(simulation_id, {}).values():
-            waiting_set.remove(agent_id)
+            if (speed := waiting_set.remove(agent_id)) is not None:
+                agent.state.desired_speed = speed
+                restored_speed = speed
         if (script := self._script(simulation_id)) is not None:
             script.write(
                 f"agent_{agent_id}.reroute(route=simulation.route(journey_{journey_id}), "
                 f"first_target=simulation.target(stage_{stage_id}))"
             )
+            if restored_speed is not None:
+                script.write(f"agent_{agent_id}.state.desired_speed = {restored_speed!r}")
         return {}, None
 
     def get_agents_in_region(self, simulation_id, region):
