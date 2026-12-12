@@ -1,0 +1,11 @@
+# replay states written concurrently by a running simulation
+live
+
+# replay saved state files with verbose output
+basic
+
+# warn when fewer than two matching state files exist
+not_enough_states
+
+# replay with custom config, destination directory, and rsync exclude option
+custom_dst_exclude
