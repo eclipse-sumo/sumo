@@ -40,7 +40,9 @@ retry() {
     exit 1
 }
 
-SCRIPT_DIR=$(dirname $0)
+SCRIPT_DIR=$(dirname "$0")
+# Keep the module path valid after the dependency build changes directories.
+CMAKE_MODULE_DIR="$(cd -- "$SCRIPT_DIR" && pwd)/cmake_modules"
 case "$ID" in
     macOS)
         # with SKIP_BREW_UPDATE homebrew is only updated if the installation fails without it
@@ -116,7 +118,7 @@ if [[ -z "$SKIP_JUPEDSIM" ]]; then
     jupedsim_status=0
     {
         tar xf "v$JUPEDSIM_VERSION.tar.gz" &&
-            cmake -B jupedsim-build -DCMAKE_BUILD_TYPE=Release "jupedsim-$JUPEDSIM_VERSION" &&
+            cmake -B jupedsim-build -DCMAKE_BUILD_TYPE=Release "-DCMAKE_PROJECT_JuPedSim_INCLUDE=$CMAKE_MODULE_DIR/JuPedSimCompilerOptions.cmake" "jupedsim-$JUPEDSIM_VERSION" &&
             cmake --build jupedsim-build -j2 &&
             $SUDO cmake --install jupedsim-build
     } || jupedsim_status=$?
