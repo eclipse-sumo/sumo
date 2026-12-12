@@ -143,9 +143,10 @@ MELoop::changeSegment(MEVehicle* veh, SUMOTime leaveTime, MESegment* const toSeg
         veh->setSegment(toSegment); // signal arrival
         MSNet::getInstance()->getVehicleControl().scheduleVehicleRemoval(veh);
         return leaveTime;
-    } else if ((!MSGlobals::gCheckRoutes || veh->ignoreTransientPermissions())
-               && !ignoreLink
+    } else if (!ignoreLink
                && !MESegment::isInvalid(onSegment)
+               && onSegment->getNextSegment() != toSegment
+               && (!MSGlobals::gCheckRoutes || veh->ignoreTransientPermissions())
                && &onSegment->getEdge() != &toSegment->getEdge()
                && veh->getEdge()->allowedLanes(*veh->succEdge(1), veh->getVClass()) == nullptr) {
         if (veh->isStopped()) {
