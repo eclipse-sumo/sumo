@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11 16:26:37.642686 by Eclipse SUMO railml_importInfrastructure.py v0.0.0
+<configuration>
+    <infile value="input_data.xml"/>
+    <output-basename value="out"/>
+    <no-validate value="True"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poly id="tunnel" type="tunnel" shape="13.40105,52.5 13.403,52.5 13.404300000000001,52.50086666666667" geo="true" color="80,80,80" fill="false" lineWidth="3">
+        <param key="name" value="Hill &amp; Woods"/>
+    </poly>
+    <poi id="tunnelMarker" type="tunnel" lon="13.405000000000001" lat="52.501333333333335">
+    </poi>
+    <poi id="detector" type="trainDetector" lon="13.401875" lat="52.5">
+        <param key="name" value="Exit &amp; entrance"/>
+    </poi>
+    <poi id="border" type="trackCircuitBorder" lon="13.403" lat="52.5">
+    </poi>
+    <poi id="balise" type="balise" lon="13.404" lat="52.5005">
+    </poi>
+    <poi id="derailer" type="derailer" lon="13.406" lat="52.502">
+    </poi>
+</additional>
