@@ -1,0 +1,4 @@
+ Retrying in 1 seconds
+all vehicles ('f.0', 'f.1', 'f.2', 'f.3', 'f.4', 'f.5')
+f.0 idList ['f.0', 'f.1'] count 2 speed 13.83
+f.1 idList ['f.0', 'f.1'] count 2 speed 12.2

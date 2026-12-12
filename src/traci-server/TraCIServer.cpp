@@ -1546,6 +1546,19 @@ TraCIServer::processSingleSubscription(const libsumo::Subscription& s, tcpip::St
         if (numVars > 0) {
             std::vector<std::shared_ptr<tcpip::Storage> >::const_iterator k = s.parameters.begin();
             for (std::vector<int>::const_iterator i = s.variables.begin(); i != s.variables.end(); ++i, ++k) {
+                if (s.contextDomain > 0 && (*i == libsumo::TRACI_ID_LIST || *i == libsumo::ID_COUNT)) {
+                    // within a context these refer to the objects in the context and not to the whole domain
+                    outputStorage.writeUnsignedByte(*i);
+                    outputStorage.writeUnsignedByte(libsumo::RTYPE_OK);
+                    if (*i == libsumo::TRACI_ID_LIST) {
+                        outputStorage.writeUnsignedByte(libsumo::TYPE_STRINGLIST);
+                        outputStorage.writeStringList(std::vector<std::string>(objIDs.begin(), objIDs.end()));
+                    } else {
+                        outputStorage.writeUnsignedByte(libsumo::TYPE_INTEGER);
+                        outputStorage.writeInt((int)objIDs.size());
+                    }
+                    continue;
+                }
                 tcpip::Storage message;
                 message.writeUnsignedByte(*i);
                 message.writeString(*j);
