@@ -1,0 +1,8 @@
+<configuration>
+    <net value="input_net.net.xml"/>
+    <output-file value="out.net.xml"/>
+    <vclass value="aircraft"/>
+    <speed value="30.0"/>
+    <numlanes value="2"/>
+    <width value="3.5"/>
+</configuration>
