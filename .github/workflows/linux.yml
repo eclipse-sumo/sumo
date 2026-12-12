@@ -165,7 +165,15 @@ jobs:
         sudo apt-get install libunwind-dev
         # jupedsim comes from the build artifact
         sudo SKIP_JUPEDSIM=1 sumo/build_config/install_dependencies.sh
-        sudo apt-get install $(cat sumo/build_config/tools_req_deb.txt)
+        tool_dependencies=sumo/build_config/tools_req_deb.txt
+        case "${{ matrix.shard }}" in
+          complex|tools-traci|extra)
+            # Netedit's screenshot matching needs OpenCV in the other shard.
+            mapfile -t tool_packages < <(grep -Fxv python3-opencv "$tool_dependencies")
+            ;;
+          *) mapfile -t tool_packages < "$tool_dependencies" ;;
+        esac
+        sudo apt-get install "${tool_packages[@]}"
         python3 -m venv testenv --system-site-packages
         source testenv/bin/activate
         python3 -m pip install -r sumo/tools/req_ci.txt texttest pipdeptree
