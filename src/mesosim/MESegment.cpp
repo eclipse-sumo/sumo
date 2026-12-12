@@ -1028,11 +1028,17 @@ MESegment::saveState(OutputDevice& out) const {
 void
 MESegment::clearState() {
     invalidateMesoPositions();
-    for (Queue& q : myQueues) {
+    myNumVehicles = 0;
+    for (int i = 0; i < (int)myQueues.size(); ++i) {
+        Queue& q = myQueues[i];
         for (MEVehicle* veh : q.getModifiableVehicles()) {
             veh->invalidateMesoPosition();
         }
         q.getModifiableVehicles().clear();
+        q.setOccupancy(0.);
+        q.setBlockTime(-1);
+        q.setEntryBlockTime(SUMOTime_MIN);
+        loadQueueExtraState(i, "", 0);
     }
 }
 

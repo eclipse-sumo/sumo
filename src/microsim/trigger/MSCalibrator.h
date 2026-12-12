@@ -22,6 +22,7 @@
 #pragma once
 #include <config.h>
 
+#include <optional>
 #include <string>
 #include <vector>
 #include <utils/common/Command.h>
@@ -102,6 +103,7 @@ public:
         double q;
         double v;
         SUMOVehicleParameter* vehicleParameter;
+        bool modifiedByTraCI = false;
     };
 
     AspiredState getCurrentStateInterval() const;
@@ -137,15 +139,19 @@ public:
 
     void setFlow(SUMOTime begin, SUMOTime end, double vehsPerHour, double speed, SUMOVehicleParameter vehicleParameter);
 
+    /// @brief Save the running counts for the current calibration interval.
+    void saveState(OutputDevice& out) const override;
+
+    /// @brief Restore calibration before placing the vehicles from a snapshot.
+    void loadState(const SUMOSAXAttributes& attrs, SUMOTime offset) override;
+
 protected:
     class CalibratorCommand : public Command {
     public:
         CalibratorCommand(MSCalibrator* cali) :
             myCalibrator(cali) {}
 
-        SUMOTime execute(SUMOTime currentTime) {
-            return myCalibrator->execute(currentTime);
-        }
+        SUMOTime execute(SUMOTime currentTime) override;
 
         /** @brief Reschedule or deschedule the command when quick-loading state
          *
@@ -158,7 +164,7 @@ protected:
          * @param[in] newTime The simulation time at which the simulation is restarted
          * @return The time at which the command shall be executed again
          */
-        SUMOTime shiftTime(SUMOTime currentTime, SUMOTime execTime, SUMOTime newTime);
+        SUMOTime shiftTime(SUMOTime currentTime, SUMOTime execTime, SUMOTime newTime) override;
 
     private:
         MSCalibrator* myCalibrator;
@@ -278,6 +284,9 @@ protected:
     /// @brief reset collected vehicle data
     virtual void reset();
 
+    /// @brief Apply the original speed limit after speed calibration.
+    void resetSpeed();
+
     /// @brief aggregate lane values
     virtual void updateMeanData();
 
@@ -315,6 +324,8 @@ protected:
 
     /// @brief List of adaptation intervals
     std::vector<AspiredState> myIntervals;
+    /// @brief Input intervals before the first TraCI change.
+    std::optional<std::vector<AspiredState>> myConfiguredIntervals;
     /// @brief Iterator pointing to the current interval
     std::vector<AspiredState>::const_iterator myCurrentStateInterval;
 
@@ -331,6 +342,9 @@ protected:
 
     /// @brief The frequeny with which to check for calibration
     SUMOTime myFrequency;
+    /// @brief The scheduled execution time, or -1 before the first execution.
+    SUMOTime myNextExecution = -1;
+    bool myRestoreSchedule = false;
     /// @brief The number of vehicles that were removed in the current interval
     int myRemoved;
     /// @brief The number of vehicles that were inserted in the current interval
