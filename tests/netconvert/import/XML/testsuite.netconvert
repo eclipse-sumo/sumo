@@ -45,6 +45,7 @@ offset
 
 # Tests for setting friction
 friction
+curvature
 
 # Load a diff to a sumo network (along with the network)
 # to rebuild the diff files call
@@ -114,3 +115,6 @@ merge_geo
 
 # merge 2 geo-referenced networks	with exlicit location data in edges file
 merge_geo2
+
+# import a paired plain XML network using its shared prefix
+plain_input_prefix
