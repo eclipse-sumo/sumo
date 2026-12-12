@@ -7,4 +7,7 @@
     <vehicle id="straight" type="slow" depart="0">
         <route edges="beg middle end rend"/>
     </vehicle>
+    <vehicle id="default_type" depart="10">
+        <route edges="beg middle end rend"/>
+    </vehicle>
 </routes>
