@@ -25,7 +25,7 @@
 #include <utils/foxtools/fxheader.h>
 #include <utils/gui/windows/GUISUMOAbstractView.h>
 #include <utils/gui/div/GUIPersistentWindowPos.h>
-#include <utils/foxtools/MFXDecalsTable.h>
+#include <utils/gui/foxwidgets/MFXDecalsTable.h>
 
 
 // ===========================================================================

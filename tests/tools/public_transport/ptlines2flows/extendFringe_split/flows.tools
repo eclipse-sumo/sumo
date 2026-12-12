@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-04-22 16:33:41.110680 by ptlines2flows.py v1_22_0+1632-ead47d2726a
+<!-- generated on 2026-12-04 07:34:49.125073 by Eclipse SUMO ptlines2flows.py v1_29_0+0007-a2d0287f519
 <configuration>
     <net-file value="net.net.xml.gz"/>
     <ptlines-file value="ptlines.xml"/>
@@ -25,13 +25,13 @@
     <vType id="aerialway" vClass="cable_car" length="2.5" width="2" personCapacity="4"/>
     <vType id="ferry" vClass="ship"/>
     <route id="tram_61:0" color="102,153,51" edges="1309359433 1149198443#0 1149198443#1 1378993687#0 1378993687#1 466720637 1030416096#0" >
-        <stop busStop="12120515970" duration="20" until="45.0"/> <!-- S Schöneweide/Sterndamm -->
-        <stop busStop="9214990855" duration="20" until="148.0"/> <!-- Nieberstraße -->
-        <stop busStop="9214990840" duration="20" until="213.0"/> <!-- Landfliegerstraße -->
+        <stop busStop="12120515970" duration="20" until="46.0"/> <!-- S Schöneweide/Sterndamm -->
+        <stop busStop="9214990855" duration="20" until="154.0"/> <!-- Nieberstraße -->
+        <stop busStop="9214990840" duration="20" until="222.0"/> <!-- Landfliegerstraße -->
     </route>
     <route id="tram_61:1" color="102,153,51" edges="229589519#0 229589519#1 115663980 288073839 175769905#0 175769905#2" >
-        <stop busStop="3264968574" duration="20" until="61.0"/> <!-- Bahnhofstraße/Seelenbinderstraße -->
-        <stop busStop="1861845636@2077982" duration="20" until="137.0"/> <!-- Bahnhofstraße/Lindenstraße -->
+        <stop busStop="3264968574" duration="20" until="64.0"/> <!-- Bahnhofstraße/Seelenbinderstraße -->
+        <stop busStop="1861845636@2077982" duration="20" until="142.0"/> <!-- Bahnhofstraße/Lindenstraße -->
     </route>
     <flow id="tram_61:0" type="tram" route="tram_61:0" begin="0.0" end="3600.0" period="1200" line="61:0" >
         <param key="name" value="Tram 61: S-Schöneweide/Sterndamm =&gt; Rahnsdorf/Waldschänke"/>

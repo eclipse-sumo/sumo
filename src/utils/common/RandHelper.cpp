@@ -43,7 +43,7 @@ std::string myDebugId("");
 
 #ifdef DEBUG_RANDCALLS_PARALLEL
 #include <thread>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 std::map<std::thread::id, int> threadIndices;
 std::map<std::string, int> lastThreadIndex; // by rng
 #endif
