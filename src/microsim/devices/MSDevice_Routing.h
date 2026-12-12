@@ -106,7 +106,7 @@ public:
      * @param[in] veh The entering vehicle.
      * @param[in] reason how the vehicle enters the lane
      * @param[in] enteredLane The entered lane in microscopic simulation.
-     * @return Whether the device needs further notifications to sample turns.
+     * @return Whether the device needs further notifications to sample turns or monitor waiting time.
      * @see MSMoveReminder::notifyEnter
      * @see MSMoveReminder::Notification
      * @see MSVehicle::reroute
@@ -114,6 +114,9 @@ public:
      * @see WrappingCommand
      */
     bool notifyEnter(SUMOTrafficObject& veh, MSMoveReminder::Notification reason, const MSLane* enteredLane = 0);
+
+    /// @brief Checks whether waiting time exceeds the rerouting threshold
+    bool notifyMove(SUMOTrafficObject& veh, double oldPos, double newPos, double newSpeed);
 
     bool notifyLeave(SUMOTrafficObject& veh, double lastPos, MSMoveReminder::Notification reason,
                      const MSLane* enteredLane = nullptr) override;
@@ -187,7 +190,7 @@ private:
      * @param[in] period The period with which a new route shall be searched
      * @param[in] preInsertionPeriod The route search period before insertion
      */
-    MSDevice_Routing(SUMOVehicle& holder, const std::string& id, SUMOTime period, SUMOTime preInsertionPeriod);
+    MSDevice_Routing(SUMOVehicle& holder, const std::string& id, SUMOTime period, SUMOTime preInsertionPeriod, SUMOTime waitingTimeThreshold);
 
     /** @brief Performs rerouting before insertion into the network
      *
@@ -218,6 +221,9 @@ private:
      */
     SUMOTime wrappedRerouteCommandExecute(SUMOTime currentTime);
 
+    /// @brief Performs one-shot rerouting triggered by exceeding the waiting-time threshold
+    SUMOTime wrappedWaitingRerouteCommandExecute(SUMOTime currentTime);
+
     /// @brief rebuild reroute command according to period
     void rebuildRerouteCommand(SUMOTime start);
 
@@ -228,14 +234,23 @@ private:
     /// @brief The period with which a vehicle shall be rerouted before insertion
     SUMOTime myPreInsertionPeriod;
 
+    /// @brief The waiting time threshold which triggers rerouting (negative values disable)
+    SUMOTime myWaitingTimeThreshold;
+
     /// @brief The last time a routing took place
     SUMOTime myLastRouting;
+
+    /// @brief The last time a waiting-time triggered routing check took place
+    SUMOTime myLastWaitingReroute;
 
     /// @brief The time for which routing may be skipped because we cannot be inserted
     SUMOTime mySkipRouting;
 
     /// @brief The (optional) command responsible for rerouting
     WrappingCommand< MSDevice_Routing >* myRerouteCommand;
+
+    /// @brief The (optional) one-shot command responsible for waiting-time triggered rerouting
+    WrappingCommand< MSDevice_Routing >* myWaitingRerouteCommand;
 
     /// @brief Whether the equipped vehicle may receive dispatch information at a rail signal
     bool myRerouteRailSignal;
