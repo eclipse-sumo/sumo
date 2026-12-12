@@ -17,6 +17,7 @@ import_begin72000_end115200
 # import 3 days
 import_begin72000_end259200
 mapping
+rail_platform_conflicts
 block_id
 
 # handling of coupled trains

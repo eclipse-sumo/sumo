@@ -40,6 +40,8 @@ python tools/import/gtfs/gtfs2pt.py --network <net-file> --gtfs <gtfs-data-file>
 If OSM routes or shapes are not available, it helps to load a file with candidate stopping locations (i.e. from importing OSM with option **--ptstop-output**).
 Whenever a GTFS-coordinate has nearby stops, all of them will be considered as candidates instead of using all edges within range. This greatly speeds up the importer.
 
+Use **--deconflict-rail-stops** with stop-based routing to try alternate rail platforms when two scheduled stops overlap on the same edge or its bidirectional counterpart. Each stop reserves at least the dwell time specified by **--duration**, which defaults to 10 seconds. Explicit stop replacements supplied through **--patched-stops** take priority. Trips keep their original platforms when the importer cannot reduce the conflict without losing stops or introducing another platform conflict.
+
 ```
 python tools/import/gtfs/gtfs2pt.py --network <net-file> --gtfs <gtfs-data-file> --date <YYYYMMDD> --stops <ptstop-file>
 ```

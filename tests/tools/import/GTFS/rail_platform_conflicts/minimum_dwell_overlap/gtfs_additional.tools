@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03 15:35:24.996562 by Eclipse SUMO gtfs2pt.py v1_28_0+1057-c3036ec42607
+<configuration>
+    <gtfs value="gtfs.zip"/>
+    <date value="20260518"/>
+    <modes value="train"/>
+    <vtype-output value="vehtypes.xml"/>
+    <bbox value="8.9,50.4,9.1,50.7"/>
+    <network value="input_net.net.xml"/>
+    <write-arrival value="True"/>
+    <skip-access value="True"/>
+    <stops value="input_additional.add.xml"/>
+    <deconflict-rail-stops value="True"/>
+    <radius value="25.0"/>
+    <bulk-prefix value=""/>
+    <bulk-threads value="1"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <trainStop id="train1.0" lane="west_E_0" startPos="105.00" endPos="245.00" friendlyPos="true" name="West"/>
+    <trainStop id="train1.1" lane="A_E_0" startPos="130.32" endPos="270.32" friendlyPos="true" name="Center"/>
+    <trainStop id="train1.2" lane="east_E_0" startPos="105.00" endPos="245.00" friendlyPos="true" name="East"/>
+    <trainStop id="train2.0" lane="east_W_0" startPos="105.00" endPos="245.00" friendlyPos="true" name="East"/>
+    <trainStop id="train2.1" lane="A_W_0" startPos="130.32" endPos="270.32" friendlyPos="true" name="Center"/>
+    <trainStop id="train2.2" lane="west_W_0" startPos="105.00" endPos="245.00" friendlyPos="true" name="West"/>
+    <trainStop id="train2.0#platform.1" lane="B_W_0" startPos="130.32" endPos="270.32" friendlyPos="true" name="Center"/>
+</additional>

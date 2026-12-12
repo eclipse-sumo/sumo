@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03 14:20:33.721877 by Eclipse SUMO gtfs2pt.py v1_28_0+1054-49633a635b7a
+<configuration>
+    <gtfs value="gtfs.zip"/>
+    <date value="20260518"/>
+    <modes value="train"/>
+    <vtype-output value="vehtypes.xml"/>
+    <bbox value="8.9,50.4,9.1,50.7"/>
+    <network value="input_net.net.xml"/>
+    <write-arrival value="True"/>
+    <skip-access value="True"/>
+    <stops value="input_additional.add.xml"/>
+    <deconflict-rail-stops value="True"/>
+    <radius value="25.0"/>
+    <bulk-prefix value=""/>
+    <bulk-threads value="1"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <vType id="train" vClass="rail"/>
+</additional>
