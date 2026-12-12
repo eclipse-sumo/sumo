@@ -293,46 +293,4 @@ FileHelpers::appendBeforeExtension(const std::string& path, const std::string& s
 }
 
 
-// ---------------------------------------------------------------------------
-// binary reading/writing functions
-// ---------------------------------------------------------------------------
-
-std::ostream&
-FileHelpers::writeInt(std::ostream& strm, int value) {
-    strm.write((char*) &value, sizeof(int));
-    return strm;
-}
-
-
-std::ostream&
-FileHelpers::writeFloat(std::ostream& strm, double value) {
-    strm.write((char*) &value, sizeof(double));
-    return strm;
-}
-
-
-std::ostream&
-FileHelpers::writeByte(std::ostream& strm, unsigned char value) {
-    strm.write((char*) &value, sizeof(char));
-    return strm;
-}
-
-
-std::ostream&
-FileHelpers::writeString(std::ostream& strm, const std::string& value) {
-    int size = (int)value.length();
-    const char* cstr = value.c_str();
-    writeInt(strm, size);
-    strm.write((char*) cstr, (std::streamsize)(sizeof(char)*size));
-    return strm;
-}
-
-
-std::ostream&
-FileHelpers::writeTime(std::ostream& strm, SUMOTime value) {
-    strm.write((char*) &value, sizeof(SUMOTime));
-    return strm;
-}
-
-
 /****************************************************************************/
