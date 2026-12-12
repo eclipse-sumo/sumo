@@ -1,0 +1,10 @@
+<routes>
+    <vehicle id="repeated" depart="0" departEdge="21" arrivalEdge="38">
+        <route edges="a b missing c -c -b -a a b c -c -b -a a b c -c -b -a" repeat="2" cycleTime="150">
+            <stop busStop="busStop_a" duration="10" until="20"/>
+            <stop busStop="busStop_c" duration="10" until="40"/>
+            <stop busStop="busStop_-c" duration="10" until="60"/>
+            <stop busStop="busStop_-a" duration="10" until="80"/>
+        </route>
+    </vehicle>
+</routes>
