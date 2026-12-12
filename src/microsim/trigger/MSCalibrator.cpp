@@ -73,6 +73,40 @@ MSCalibrator::CalibratorCommand::shiftTime(SUMOTime currentTime, SUMOTime execTi
 // ===========================================================================
 // method definitions
 // ===========================================================================
+namespace {
+
+class PointHistoryReminder : public MSMoveReminder {
+public:
+    PointHistoryReminder(MSLane* lane, double reach) :
+        MSMoveReminder("calibrator-lane-history", lane, false), myReach(reach) {}
+
+    bool notifyMove(SUMOTrafficObject&, double, double newPos, double) override {
+        return newPos <= getLane()->getLength() + myReach;
+    }
+
+    bool notifyLeave(SUMOTrafficObject&, double, Notification reason, const MSLane*) override {
+        return reason == NOTIFICATION_JUNCTION || reason == NOTIFICATION_LANE_CHANGE;
+    }
+
+    void extend(double reach) {
+        myReach = MAX2(myReach, reach);
+    }
+
+private:
+    double myReach;
+};
+
+std::map<const MSLane*, std::vector<MSCalibrator*>> pointTypes;
+std::map<const MSLane*, PointHistoryReminder*> pointHistory;
+
+bool changesType(const MSCalibrator::AspiredState& interval) {
+    return interval.q < 0 && interval.vehicleParameter->vtypeid != DEFAULT_VTYPE_ID;
+}
+
+}
+
+bool MSCalibrator::myHasPointTypes = false;
+
 MSCalibrator::MSCalibrator(const std::string& id,
                            MSEdge* const edge,
                            MSLane* const lane,
@@ -159,6 +193,9 @@ MSCalibrator::init() {
         if (myIntervals.back().end == -1) {
             myIntervals.back().end = SUMOTime_MAX;
         }
+        for (const auto& interval : myIntervals) {
+            registerPointType(interval);
+        }
         // calibration should happen after regular insertions have taken place
         MSNet::getInstance()->getEndOfTimestepEvents()->addEvent(new CalibratorCommand(this));
     } else {
@@ -176,6 +213,16 @@ MSCalibrator::~MSCalibrator() {
         remover->disable();
     }
     myInstances.erase(getID());
+    for (auto lane = pointTypes.begin(); lane != pointTypes.end();) {
+        auto& calibrators = lane->second;
+        calibrators.erase(std::remove(calibrators.begin(), calibrators.end(), this), calibrators.end());
+        if (calibrators.empty()) {
+            lane = pointTypes.erase(lane);
+        } else {
+            ++lane;
+        }
+    }
+    myHasPointTypes = !pointTypes.empty();
 }
 
 
@@ -574,6 +621,7 @@ MSCalibrator::remainingVehicleCapacity(int laneIndex) const {
 
 void
 MSCalibrator::cleanup() {
+    pointHistory.clear();
     while (!myInstances.empty()) {
         delete myInstances.begin()->second;
     }
@@ -633,31 +681,169 @@ MSCalibrator::VehicleRemover::notifyEnter(SUMOTrafficObject& veh, Notification /
             }
         }
         const std::string typeID = myParent->myCurrentStateInterval->vehicleParameter->vtypeid;
-        if (!calibrateFlow && typeID != DEFAULT_VTYPE_ID) {
-            // calibrate type
-            const std::string origType = veh.getParameter().vtypeid; // could by id of vTypeDistribution
-            const MSVehicleControl& vc = MSNet::getInstance()->getVehicleControl();
-            const RandomDistributor<MSVehicleType*>* oldDist = vc.getVTypeDistribution(origType);
-            const RandomDistributor<MSVehicleType*>* newDist = vc.getVTypeDistribution(typeID);
-            bool matchDistribution = false;
-            if (oldDist != nullptr && newDist != nullptr &&  oldDist->getVals().size() == newDist->getVals().size()) {
-                auto it = std::find(oldDist->getVals().begin(), oldDist->getVals().end(), &veh.getVehicleType());
-                if (it != oldDist->getVals().end()) {
-                    matchDistribution = true;
-                    const int distIndex = (int)(it - oldDist->getVals().begin());
-                    veh.replaceVehicleType(newDist->getVals()[distIndex]);
-                }
-            }
-            if (!matchDistribution) {
-                MSVehicleType* vehicleType = MSNet::getInstance()->getVehicleControl().getVType(typeID);
-                if (vehicleType == nullptr) {
-                    throw ProcessError("Unknown vehicle type '" + typeID + "' in calibrator '" + myParent->getID() + "'");
-                }
-                veh.replaceVehicleType(vehicleType);
-            }
+        if (myParent->myPos == 0 && !calibrateFlow && typeID != DEFAULT_VTYPE_ID) {
+            veh.replaceVehicleType(&myParent->resolveType(veh, typeID));
         }
     }
     return true;
+}
+
+
+const MSVehicleType&
+MSCalibrator::resolveType(const SUMOTrafficObject& vehicle, const std::string& typeID, SumoRNG* rng) const {
+    MSVehicleControl& control = MSNet::getInstance()->getVehicleControl();
+    const auto source = control.getVTypeDistribution(vehicle.getParameter().vtypeid);
+    const auto target = control.getVTypeDistribution(typeID);
+    if (source != nullptr && target != nullptr && source->getVals().size() == target->getVals().size()) {
+        const auto& members = source->getVals();
+        const auto member = std::find(members.begin(), members.end(), &vehicle.getVehicleType());
+        if (member != members.end()) {
+            return *target->getVals()[member - members.begin()];
+        }
+    }
+    const MSVehicleType* resolved = control.getVType(typeID, rng, rng != nullptr);
+    if (resolved == nullptr) {
+        throw ProcessError("Unknown vehicle type '" + typeID + "' in calibrator '" + getID() + "'");
+    }
+    return *resolved;
+}
+
+
+void
+MSCalibrator::registerPointType(const AspiredState& interval) {
+    if (MSGlobals::gUseMesoSim || myPos <= 0 || myEdge == nullptr || !changesType(interval)) {
+        return;
+    }
+    MSVehicleControl& control = MSNet::getInstance()->getVehicleControl();
+    const std::string& typeID = interval.vehicleParameter->vtypeid;
+    double reach = 0;
+    if (const auto types = control.getVTypeDistribution(typeID); types != nullptr) {
+        for (const MSVehicleType* type : types->getVals()) {
+            reach = MAX2(reach, type->getLength());
+        }
+    } else if (const auto type = control.getVType(typeID, nullptr, true); type != nullptr) {
+        reach = type->getLength();
+    }
+    std::map<const MSLane*, double> explored;
+    std::vector<std::pair<const MSLane*, double>> frontier;
+    for (const MSLane* lane : myEdge->getLanes()) {
+        if (myLane != nullptr && myLane != lane) {
+            continue;
+        }
+        auto& calibrators = pointTypes[lane];
+        if (std::find(calibrators.begin(), calibrators.end(), this) == calibrators.end()) {
+            const auto entry = std::upper_bound(calibrators.begin(), calibrators.end(), this,
+            [](const MSCalibrator * a, const MSCalibrator * b) {
+                return a->myPos == b->myPos ? a->getID() < b->getID() : a->myPos < b->myPos;
+            });
+            calibrators.insert(entry, this);
+        }
+        if (reach > myPos) {
+            frontier.emplace_back(lane, reach - myPos);
+        }
+    }
+    myHasPointTypes = !pointTypes.empty();
+    // Only a lane the enlarged vehicle could still occupy needs a history reminder.
+    while (!frontier.empty()) {
+        const auto [lane, remaining] = frontier.back();
+        frontier.pop_back();
+        if (explored[lane] >= remaining) {
+            continue;
+        }
+        explored[lane] = remaining;
+        for (const auto& incoming : lane->getIncomingLanes()) {
+            auto& reminder = pointHistory[incoming.lane];
+            if (reminder == nullptr) {
+                reminder = new PointHistoryReminder(incoming.lane, reach);
+                myLeftoverReminders.push_back(reminder);
+            } else {
+                reminder->extend(reach);
+            }
+            if (remaining > incoming.lane->getLength()) {
+                frontier.emplace_back(incoming.lane, remaining - incoming.lane->getLength());
+            }
+        }
+    }
+}
+
+
+void
+MSCalibrator::refreshPointHistory(const std::string& typeID) {
+    const auto distributions = MSNet::getInstance()->getVehicleControl().getVTypeDistributionMembership(typeID);
+    for (const auto& entry : myInstances) {
+        MSCalibrator& calibrator = *entry.second;
+        for (const auto& interval : calibrator.myIntervals) {
+            const std::string& target = interval.vehicleParameter->vtypeid;
+            if (target == typeID || distributions.count(target) != 0) {
+                calibrator.registerPointType(interval);
+            }
+        }
+    }
+}
+
+
+MSMoveReminder*
+MSCalibrator::getPointHistoryReminder(const MSLane* lane) {
+    if (pointHistory.empty()) {
+        return nullptr;
+    }
+    const auto it = pointHistory.find(lane);
+    return it == pointHistory.end() ? nullptr : it->second;
+}
+
+
+bool
+MSCalibrator::isPointHistoryReminder(const MSMoveReminder* reminder) {
+    return dynamic_cast<const PointHistoryReminder*>(reminder) != nullptr;
+}
+
+
+bool
+MSCalibrator::applyPointTypes(MSVehicle& vehicle, double from, double to, const MSLane* nextLane,
+                              std::vector<MSLane*>& passedLanes) {
+    if (from >= to) {
+        return false;
+    }
+    const auto points = pointTypes.find(vehicle.getLane());
+    if (points == pointTypes.end()) {
+        return false;
+    }
+    const SUMOTime step = SIMSTEP;
+    bool applied = false;
+    for (const MSCalibrator* calibrator : points->second) {
+        if (calibrator->myPos > to) {
+            break;
+        }
+        if (calibrator->myPos <= from || !calibrator->vehicleApplies(vehicle)) {
+            continue;
+        }
+        const auto interval = std::upper_bound(calibrator->myIntervals.begin(), calibrator->myIntervals.end(), step,
+        [](SUMOTime time, const AspiredState & state) {
+            return time < state.end;
+        });
+        if (interval == calibrator->myIntervals.end() || interval->begin > step || !changesType(*interval)) {
+            continue;
+        }
+        const MSVehicleType& type = calibrator->resolveType(vehicle, interval->vehicleParameter->vtypeid, vehicle.getRNG());
+        if (&type == &vehicle.getVehicleType()) {
+            continue;
+        }
+        if (!vehicle.canAdvanceWithType(type, nextLane)) {
+            WRITE_WARNINGF(TL("Calibrator '%' keeps the type of vehicle '%' at time % because type '%' is not permitted on its current movement."),
+                           calibrator->getID(), vehicle.getID(), time2string(step), type.getID());
+            continue;
+        }
+        if (type.getLength() > vehicle.getLength()
+                && !vehicle.extendPassedLaneHistory(passedLanes, calibrator->myPos, type.getLength())) {
+            WRITE_WARNINGF(TL("Calibrator '%' keeps the type of vehicle '%' at time % because its lane history is too short for type '%'."),
+                           calibrator->getID(), vehicle.getID(), time2string(step), type.getID());
+            continue;
+        }
+        vehicle.replaceVehicleType(&type);
+        vehicle.myLastBestLanesEdge = nullptr;
+        applied = true;
+    }
+    return applied;
 }
 
 
@@ -729,6 +915,7 @@ MSCalibrator::setFlow(SUMOTime begin, SUMOTime end, double vehsPerHour, double s
             state.vehicleParameter->departLaneProcedure = vehicleParameter.departLaneProcedure;
             state.vehicleParameter->departSpeed = vehicleParameter.departSpeed;
             state.vehicleParameter->departSpeedProcedure = vehicleParameter.departSpeedProcedure;
+            registerPointType(state);
             return;
         } else if (begin < it->end) {
             throw ProcessError(TLF("Cannot set flow for calibrator '%' with overlapping interval.", getID()));
@@ -748,6 +935,7 @@ MSCalibrator::setFlow(SUMOTime begin, SUMOTime end, double vehsPerHour, double s
     myIntervals.push_back(state);
     // fix iterator
     myCurrentStateInterval = myIntervals.begin() + intervalIndex;
+    registerPointType(state);
 }
 
 /****************************************************************************/
