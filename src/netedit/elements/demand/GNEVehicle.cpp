@@ -1116,7 +1116,7 @@ GNEVehicle::drawLanePartialGL(const GUIVisualizationSettings& s, const GNESegmen
             // Add a draw matrix
             GLHelper::pushMatrix();
             // Start with the drawing of the area translating matrix to origin
-            glTranslated(0, 0, getType() + offsetFront);
+            glTranslated(0, 0, (double)getType() + offsetFront);
             // Set color
             GLHelper::setColor(pathColor);
             // draw geometry
@@ -1215,7 +1215,7 @@ GNEVehicle::drawJunctionPartialGL(const GUIVisualizationSettings& s, const GNESe
             // Add a draw matrix
             GLHelper::pushMatrix();
             // Start with the drawing of the area translating matrix to origin
-            glTranslated(0, 0, getType() + offsetFront);
+            glTranslated(0, 0, (double)getType() + offsetFront);
             // Set color of the base
             if (drawUsingSelectColor()) {
                 GLHelper::setColor(s.colorSettings.selectedVehicleColor);
