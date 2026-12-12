@@ -253,12 +253,7 @@ MESegment::initSegment(const MesoEdgeType& edgeType, const MSEdge& parent, const
     }
 
     myJunctionControl = myNextSegment == nullptr && (edgeType.junctionControl || MELoop::isEnteringRoundabout(parent));
-    myTLSPenalty = ((edgeType.tlsPenalty > 0 || edgeType.tlsFlowPenalty > 0) &&
-                    // only apply to the last segment of a tls-controlled edge
-                    myNextSegment == nullptr && (
-                        parent.getToJunction()->getType() == SumoXMLNodeType::TRAFFIC_LIGHT ||
-                        parent.getToJunction()->getType() == SumoXMLNodeType::TRAFFIC_LIGHT_NOJUNCTION ||
-                        parent.getToJunction()->getType() == SumoXMLNodeType::TRAFFIC_LIGHT_RIGHT_ON_RED));
+    updateTLSPenalty(edgeType);
 
     // only apply to the last segment of an uncontrolled edge that has at least 1 minor link
     myCheckMinorPenalty = (edgeType.minorPenalty > 0 &&
@@ -276,6 +271,16 @@ MESegment::initSegment(const MesoEdgeType& edgeType, const MSEdge& parent, const
 
     recomputeJamThreshold(edgeType.jamThreshold);
 }
+
+void
+MESegment::updateTLSPenalty(const MesoEdgeType& edgeType, bool overridePenalty) {
+    const SumoXMLNodeType junctionType = myEdge.getToJunction()->getType();
+    myTLSPenalty = !overridePenalty && (edgeType.tlsPenalty > 0 || edgeType.tlsFlowPenalty > 0)
+                   && myNextSegment == nullptr && (junctionType == SumoXMLNodeType::TRAFFIC_LIGHT
+                           || junctionType == SumoXMLNodeType::TRAFFIC_LIGHT_NOJUNCTION
+                           || junctionType == SumoXMLNodeType::TRAFFIC_LIGHT_RIGHT_ON_RED);
+}
+
 
 MESegment::MESegment(const std::string& id):
     Named(id),
@@ -552,16 +557,19 @@ MESegment::updateMesoPositions() const {
         SUMOTime earliestExitTime = getQueueBlockTime(qIdx);
         int overlap = 0;
         double prevPos = std::numeric_limits<double>::max();
+        double lengthAhead = 0.;
         for (int i = 0; i < queueSize; ++i) {
             MEVehicle* const veh = queue[queueSize - i - 1];
             earliestExitTime = MAX2(earliestExitTime, veh->getEventTime());
             const double vehLength = veh->getVehicleType().getLengthWithGap();
-            double maxPos = segmentOffset + segLength;
+            // queued vehicles may have to wait for the start wave (meso-ltm)
+            double maxPos = segmentOffset + segLength - getMinDistanceToEnd(qIdx, lengthAhead, SIMSTEP);
             const double oldPos = MAX2(0., veh->getMesoPosition());
             if (i > 0) {
                 earliestExitTime += getMinTauWithVehLength(vehLength, veh->getVehicleType().getCarFollowModel().getHeadwayTime());
                 maxPos = MIN2(maxPos, prevPos - vehLength / lanesCovered);
             }
+            lengthAhead += vehLength;
             const double entry = veh->getLastEntryTimeSeconds();
             assert(STEPS2TIME(earliestExitTime) > entry);
             const double pos = MAX2(MIN2(segmentOffset + segLength * (now - entry) / (STEPS2TIME(earliestExitTime) - entry), maxPos), oldPos);

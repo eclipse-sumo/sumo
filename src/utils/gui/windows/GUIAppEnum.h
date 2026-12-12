@@ -483,6 +483,7 @@ enum {
     MID_SHOWTYPEPARS,
     /// @brief Show transportable plan
     MID_SHOWPLAN,
+    MID_SHOW_STOPS,
     /// @brief Show TLS phases - popup entry
     MID_SWITCH_OFF,
     MID_SWITCH,
