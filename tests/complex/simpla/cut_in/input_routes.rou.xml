@@ -1,0 +1,8 @@
+<routes>
+    <vType id="connected" maxSpeed="5" sigma="0"/>
+    <vType id="other" maxSpeed="5" sigma="0"/>
+    <route id="road" edges="beg beg2"/>
+    <vehicle id="front" type="connected" route="road" depart="0" departPos="100" departLane="0" departSpeed="5"/>
+    <vehicle id="back" type="connected" route="road" depart="0" departPos="60" departLane="0" departSpeed="5"/>
+    <vehicle id="other" type="other" route="road" depart="0" departPos="80" departLane="1" departSpeed="5"/>
+</routes>

@@ -1,0 +1,9 @@
+<configuration>
+    <vTypeMap original="connected" leader="connected" follower="connected" catchup="connected" catchupFollower="connected"/>
+    <vehicleSelectors value="connected"/>
+    <verbosity value="0"/>
+    <maxPlatoonGap value="50"/>
+    <catchupDist value="100"/>
+    <useHeadway value="false"/>
+    <platoonSplitTime value="10"/>
+</configuration>
