@@ -29,6 +29,8 @@ on("ready", async function(){
             let options = elem("<div>", {className: "options"});
             let label = elem("<label>", {textContent: N_("Through Traffic Factor"), dataset: {i18n: ""}});
             this.fringeFactor = elem("<input>", {type: "number", min: .5, max: 100, step: .1, value: fringeFactor});
+            this.referenceFringeFactor = fringeFactor;
+            this.fringeFactor.on("input", () => { this.fringeFactorEdited = true; });
             label.append(this.fringeFactor);
             options.append(label);
 
@@ -39,6 +41,14 @@ on("ready", async function(){
 
             node.append(options);
             elem("#vehicle-controls").append(node);
+        },
+
+        suggestFringeFactor: function(areaSize){
+            if(!this.fringeFactorEdited && areaSize > 0){
+                // The historical car factor of 5 corresponds to a 15 km trip in a 3 km area.
+                const factor = this.referenceFringeFactor * 3000 / areaSize;
+                this.fringeFactor.value = Math.max(1, Math.min(Number(this.fringeFactor.max), Math.round(factor * 10) / 10));
+            }
         },
 
         toJSON: function(){
@@ -655,20 +665,36 @@ on("ready", async function(){
         }
     }
 
+    function getScenarioCoordinates(){
+        const bounds = map.getBounds();
+        const west = bounds.getWest(), south = bounds.getSouth();
+        const east = bounds.getEast(), north = bounds.getNorth();
+        if(canvasActive){
+            const width = east - west, height = south - north;
+            return [
+                west + width * canvasRect[0],
+                north + height * canvasRect[3],
+                west + width * canvasRect[2],
+                north + height * canvasRect[1]
+            ];
+        }
+        return [west, south, east, north];
+    }
+
+    function updateFringeFactors(){
+        const [west, south, east, north] = getScenarioCoordinates();
+        // A wide selection can wrap around in the great-circle distance.
+        const areaSize = east - west >= 180 ? Infinity : map.distance([south, west], [north, east]);
+        vehicleClasses.forEach(vehicleClass => vehicleClass.suggestFringeFactor(areaSize));
+    }
+
     /**
      * @function
      * generate and send the data to the websocket
      */
     function startBuild(){
-        let bounds = map.getBounds();
-        let cor = {
-            left: bounds.getWest(),
-            bottom: bounds.getSouth(),
-            right: bounds.getEast(),
-            top: bounds.getNorth()
-        };
-
         let data = {
+            coords: getScenarioCoordinates(),
             language: currentLanguage,
             poly: elem("#polygons").checked,
             duration: Number.parseInt(elem("#duration").value),
@@ -695,19 +721,7 @@ on("ready", async function(){
             roadTypes:{} // sab-inf
         };
 
-        // calculates the coordinates of the rectangle if area-picking is active
-        if(canvasActive){
-            let width = cor.right - cor.left;
-            let height = cor.bottom - cor.top;
-            data.coords = [
-                cor.left + width * canvasRect[0],
-                cor.top + height * canvasRect[3],
-                cor.left + width * canvasRect[2],
-                cor.top + height * canvasRect[1]
-            ];
-        } else
-            data.coords = [cor.left, cor.bottom, cor.right, cor.top];
-
+        updateFringeFactors();
         vehicleClasses.forEach(function(vehicleClass){
             let result = vehicleClass.toJSON();
             if(result)
@@ -752,6 +766,10 @@ on("ready", async function(){
     }
 
     elem("#export-button").on("click", startBuild);
+    map.on("moveend", updateFringeFactors);
+    canvasToggle.on("click", updateFringeFactors);
+    canvas.on("mouseup", updateFringeFactors);
+    updateFringeFactors();
 
     // Show/hide tile zoom selector based on decal checkbox state
     function syncTileZoomToMap() {

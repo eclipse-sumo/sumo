@@ -87,6 +87,7 @@ edge entirely located inside the simulation area. A big value for
 the *Through Traffic Factor* implies that many vehicles depart and
 arrive at the boundary of the simulation area, which corresponds to
 a scenario with a lot of through traffic.
+  The suggested factor scales with travel distance divided by the diagonal of the selected map area. It uses 15 km for cars and different reference distances for other modes. The suggestion updates as the area changes. A factor you enter manually stays fixed.
 - The *Count* parameter defines how many vehicles are generated per
 hour and lane-kilometer. Assuming
   - the network contains 3 edges with a combined length of 5 km
