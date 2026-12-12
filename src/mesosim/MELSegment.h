@@ -110,7 +110,7 @@ private:
         bool queued;
     };
 
-    /// @brief traveling gaps between cars (for each queue), the most recent one first
+    /// @brief traveling gaps in each queue, sorted by descending arrival time
     // @note: could be slightly faster as a double-index ring-buffer
     typedef std::vector<Gap> Gaps;
     std::vector<Gaps> myGaps;

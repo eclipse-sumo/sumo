@@ -10,5 +10,8 @@ tau_jf
 # changing tau_jj
 tau_jj
 
+# A later vehicle can free an upstream gap earlier
+gap_arrival_order
+
 # changing tau by using a different cf model parameter
 vehicle_tau
