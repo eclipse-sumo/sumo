@@ -9,3 +9,5 @@ grouped
 
 # subtract all attributes in the input files
 verbose
+
+gzip_output

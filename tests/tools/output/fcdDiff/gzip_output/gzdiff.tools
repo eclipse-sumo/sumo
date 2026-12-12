@@ -1,0 +1,5 @@
+<fcd-diff>
+   <timestep time="10.0">
+       <vehicle id="v" t="10.0" x="1.0" y="2.0" x2="4.0" y2="6.0" e="5.0"/>
+   </timestep>
+</fcd-diff>
