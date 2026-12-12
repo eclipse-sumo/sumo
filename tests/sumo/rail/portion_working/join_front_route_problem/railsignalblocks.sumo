@@ -41,28 +41,4 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <railsignal-block-output>
-    <departJunction id="gneJ0">
-        <driveWay id="gneJ0.d0" vehicle="t0" edges="a b e">
-            <forward lanes="a_0 :gneJ1_1_0 b_0 :gneJ2_0_0 e_0"/>
-            <bidi lanes=""/>
-            <flank lanes=""/>
-            <conflictLinks signals=""/>
-            <foes driveWays="gneJ0.d0 gneJ4.d0.0"/>
-        </driveWay>
-        <subDriveWay id="gneJ0.d0.0" vehicle="" edges="a b">
-            <forward lanes="a_0 :gneJ1_1_0 b_0"/>
-        </subDriveWay>
-    </departJunction>
-    <departJunction id="gneJ4">
-        <driveWay id="gneJ4.d0" vehicle="t1" edges="d b c">
-            <forward lanes="d_0 :gneJ1_0_0 b_0 :gneJ2_1_0 c_0"/>
-            <bidi lanes=""/>
-            <flank lanes=""/>
-            <conflictLinks signals=""/>
-            <foes driveWays="gneJ0.d0.0 gneJ4.d0"/>
-        </driveWay>
-        <subDriveWay id="gneJ4.d0.0" vehicle="" edges="d b">
-            <forward lanes="d_0 :gneJ1_0_0 b_0"/>
-        </subDriveWay>
-    </departJunction>
 </railsignal-block-output>
