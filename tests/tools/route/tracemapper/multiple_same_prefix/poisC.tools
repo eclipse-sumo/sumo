@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02 20:35:04.099698 by Eclipse SUMO tracemapper.py v1.28.0
+  options: -n three_split.net.xml -t data/first/trace.txt,data/second/trace.more.txt,data/third/TRACE.txt -o out.rou.xml <doubleminus>poi-output out.poi.xml <doubleminus>polygon-output out.poly.xml
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poi id="vehicle3:0" x="363.66" y="497.79"/>
+    <poi id="vehicle3:1" x="2008.64" y="498.82"/>
+</additional>
