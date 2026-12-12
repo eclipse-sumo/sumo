@@ -1033,6 +1033,8 @@ TraCI Server Options:
 Mesoscopic Options:
   --mesosim                            Enables mesoscopic simulation
   --meso-ltm                           Enables the meso-LTM (LIFT) model
+  --meso-ltm.free-flow-gap-time TIME   Time for a free-flow gap to travel one
+                                        default vehicle spacing in meso-LTM
   --meso-edgelength FLOAT              Length of an edge segment in mesoscopic
                                         simulation
   --meso-tauff TIME                    Factor for calculating the net free-free

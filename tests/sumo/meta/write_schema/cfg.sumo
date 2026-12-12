@@ -598,6 +598,7 @@
         <xsd:all>
             <xsd:element name="mesosim" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="meso-ltm" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="meso-ltm.free-flow-gap-time" type="timeOptionType" minOccurs="0"/>
             <xsd:element name="meso-edgelength" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="meso-tauff" type="timeOptionType" minOccurs="0"/>
             <xsd:element name="meso-taufj" type="timeOptionType" minOccurs="0"/>

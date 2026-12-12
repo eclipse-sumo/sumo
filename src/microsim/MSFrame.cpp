@@ -780,6 +780,8 @@ MSFrame::fillOptions() {
     oc.addDescription("mesosim", "Mesoscopic", TL("Enables mesoscopic simulation"));
     oc.doRegister("meso-ltm", new Option_Bool(false));
     oc.addDescription("meso-ltm", "Mesoscopic", TL("Enables the meso-LTM (LIFT) model"));
+    oc.doRegister("meso-ltm.free-flow-gap-time", new Option_String("-1", "TIME"));
+    oc.addDescription("meso-ltm.free-flow-gap-time", "Mesoscopic", TL("Time for a free-flow gap to travel one default vehicle spacing in meso-LTM"));
     oc.doRegister("meso-edgelength", new Option_Float(98.0f));
     oc.addDescription("meso-edgelength", "Mesoscopic", TL("Length of an edge segment in mesoscopic simulation"));
     oc.doRegister("meso-tauff", new Option_String("1.13", "TIME"));
@@ -988,6 +990,11 @@ MSFrame::checkOptions() {
             WRITE_WARNING(TL("The option 'meso-junction-control.limited' implies 'meso-junction-control'."))
         }
         oc.setDefault("meso-junction-control", "true");
+    }
+    const SUMOTime freeFlowGapTime = string2time(oc.getString("meso-ltm.free-flow-gap-time"));
+    if (freeFlowGapTime < 0 && freeFlowGapTime != TIME2STEPS(-1)) {
+        WRITE_ERROR(TL("The option 'meso-ltm.free-flow-gap-time' must be nonnegative or -1 to use meso-tauff."));
+        ok = false;
     }
     if (oc.getBool("meso-ltm") && oc.isDefault("mesosim")) {
         oc.setDefault("mesosim", "true");
