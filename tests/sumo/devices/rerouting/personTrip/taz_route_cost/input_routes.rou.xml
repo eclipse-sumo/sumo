@@ -1,0 +1,9 @@
+<routes>
+    <person id="fromZone" depart="0">
+        <personTrip fromTaz="A0" toTaz="C2" modes="car"/>
+    </person>
+    <person id="fromRoad" depart="60">
+        <personTrip from="A0toB0" toTaz="C2" modes="car"/>
+    </person>
+    <trip id="tripFromZone" depart="120" fromTaz="A0" toTaz="C2"/>
+</routes>
