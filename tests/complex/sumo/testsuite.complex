@@ -51,6 +51,7 @@ meso
 
 # parallelization tests
 parallel
+parallelPersonTrip
 
 # test insertion capacity for different options and departure attributes
 insertionCapacity
