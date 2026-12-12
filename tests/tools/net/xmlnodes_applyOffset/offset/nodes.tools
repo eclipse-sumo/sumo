@@ -1,0 +1,4 @@
+<nodes>
+    <node id="a" x="1.0" y="-2.0" z="5" type="priority"></node>
+    <node id="b" x="15.5" y="-5.5"></node>
+</nodes>
