@@ -196,7 +196,7 @@ The penalty also enters the routing costs. If the network has internal links, ea
 If an edge type sets neither a tls penalty nor a tls flow penalty, option **--weights.tls-penalty** {{DT_FLOAT}} is used as the factor *p* for routing only.
 
 !!! caution
-    When edges ahead of a traffic light are shorter than 15m an [unrealistic reduction in traffic flow](https://github.com/eclipse-sumo/sumo/issues/16014) will result from the use of this option and a warning will be given.
+    Edges shorter than 15 m may cause an [unrealistic reduction in traffic flow](https://github.com/eclipse-sumo/sumo/issues/16014) and trigger a warning. On an unbranched single-lane approach, SUMO can move part of the penalty to the preceding edge when its final segment has room. Vehicles that depart on the short edge receive the full penalty there. If the signal program changes while a vehicle approaches, the simulator keeps the delay already scheduled upstream and applies any remaining delay on the short edge.
     To identify affected edges in netedit, the tool `net/netcheck.py net.net.xml --short-tls-edges --selection-output selection.txt` can be used.
 
 ### TLS-Flow-Penalty

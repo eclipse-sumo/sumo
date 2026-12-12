@@ -1,0 +1,5 @@
+<routes>
+    <flow id="approach" begin="0" end="300" vehsPerHour="900">
+        <route edges="E0 E0b E1"/>
+    </flow>
+</routes>

@@ -564,7 +564,7 @@ void MSTrafficLightLogic::initMesoTLSPenalties() {
                 link->setGreenFraction(greenFraction);
                 if (edgeType.tlsPenalty > 0 && edge.getLength() < SHORT_EDGE && shortEdges.count(&edge) == 0) {
                     shortEdges.insert(&edge);
-                    WRITE_WARNINGF(TL("Edge '%' is shorter than %m (%m) and will cause incorrect flow reduction with option --meso-tls-penalty"), edge.getID(), SHORT_EDGE, edge.getLength());
+                    WRITE_WARNINGF(TL("Edge '%' is shorter than %m (%m) and may restrict flow with option --meso-tls-penalty"), edge.getID(), SHORT_EDGE, edge.getLength());
                 }
                 if (MSGlobals::gMesoNet != nullptr && MSGlobals::gMesoNet->getSegmentForEdge(edge) != nullptr) {
                     MESegment* last = MSGlobals::gMesoNet->getSegmentForEdge(edge, std::numeric_limits<double>::max());
