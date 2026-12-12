@@ -1,3 +1,5 @@
+interpreter:ttpython
+
 [run_dependent_text]
 errors:Error: Answered with error to command 0x[0-9a-fA-F]*: {REPLACE Error: }
 errors:UserWarning: Parameter order has changed {LINES 2}
