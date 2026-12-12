@@ -32,6 +32,7 @@ import collections
 import rtree
 import pandas as pd
 from collections import namedtuple
+from xml.sax.saxutils import unescape
 pd.options.mode.chained_assignment = None  # default='warn'
 
 sys.path += [os.path.join(os.environ["SUMO_HOME"], "tools"),
@@ -527,6 +528,8 @@ def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes):
                             on_route = [s for s in candidates if sumolib._laneID2edgeID(s.lane) in candidate_edges]
                             if on_route:
                                 bestDist = 1e3 * options.radius
+                                stopID = unescape(s.gtfsid)
+                                referenceMatches = []
                                 for stopObj in on_route:
                                     lane = net.getLane(stopObj.lane)
                                     if not lane.allows(vclass):
@@ -544,9 +547,14 @@ def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes):
                                             and lane.interpretOffset(endPos) < lane.interpretOffset(lastPos)):
                                         continue
                                     dist = sumolib.geomhelper.distance(stopObj.center_xy, xy)
+                                    placement = (lane.getID(), float(stopObj.startPos), endPos)
+                                    if any(p.key == "ref:IFOPT" and p.value == stopID for p in stopObj.param or []):
+                                        referenceMatches.append(placement)
                                     if dist < bestDist:
                                         bestDist = dist
-                                        result = (lane.getID(), float(stopObj.startPos), endPos)
+                                        result = placement
+                                if len(referenceMatches) == 1:
+                                    result = referenceMatches[0]
                     if result is None and candidate_edges:
                         candidate_edges = [e for e in candidate_edges if e in route[lastIndex:]]
                         result = gtfsutils.getBestLane(net, s.lon, s.lat, options.radius, stopLength,

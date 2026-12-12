@@ -463,6 +463,9 @@ protected:
     void applyTurnSigns(NBEdge* e, const std::vector<int>& turnSigns);
     static void applyMaxSpeedLanes(NBEdge* e, const std::vector<double>& speedLanes, const std::string& key);
 
+    using PTReferenceTags = std::map<long long int, Parameterised>;
+    using IFOPTReferences = std::map<long long int, std::string>;
+
     /**
      * @class NodesHandler
      * @brief A class which extracts OSM-nodes from a parsed OSM-file
@@ -481,6 +484,11 @@ protected:
 
         /// @brief Destructor
         ~NodesHandler() override;
+
+        /// @brief Reference tags of parsed OSM nodes
+        const PTReferenceTags& getPTReferenceTags() const {
+            return myPTReferenceTags;
+        }
 
         int getDuplicateNodes() const {
             return myDuplicateNodes;
@@ -526,6 +534,9 @@ protected:
 
         bool myIsStation;
         std::string myRailwayRef;
+
+        /// @brief Public transport reference tags keyed by the original OSM node ID
+        PTReferenceTags myPTReferenceTags;
 
         /// @brief The current hierarchy level
         int myHierarchyLevel;
@@ -573,6 +584,11 @@ protected:
 
         /// @brief Destructor
         ~EdgesHandler() override;
+
+        /// @brief Technical IDs of platform ways
+        const IFOPTReferences& getPlatformIFOPTs() const {
+            return myPlatformIFOPTs;
+        }
 
 
     protected:
@@ -632,6 +648,10 @@ protected:
         /// @brief A map of built edges
         std::map<long long int, Edge*>& myPlatformShapesMap;
 
+        /// @brief Technical IDs of imported platform ways
+        IFOPTReferences myPlatformIFOPTs;
+        std::string myCurrentPlatformIFOPT;
+
         /// @brief The currently built edge
         Edge* myCurrentEdge = nullptr;
 
@@ -675,12 +695,16 @@ protected:
          */
         RelationHandler(const std::map<long long int, NIOSMNode*>& osmNodes,
                         const std::map<long long int, Edge*>& osmEdges, NBPTStopCont* nbptStopCont,
-                        const std::map<long long int, Edge*>& platfromShapes, NBPTLineCont* nbptLineCont,
+                        const std::map<long long int, Edge*>& platformShapes, NBPTLineCont* nbptLineCont,
+                        const PTReferenceTags& nodeReferences, const IFOPTReferences& platformIFOPTs,
                         const OptionsCont& oc);
 
 
         /// @brief Destructor
         ~RelationHandler() override;
+
+        /// @brief Copy technical IDs to stops once all stops have been loaded
+        void applyIFOPTReferences();
 
     protected:
         /// @name inherited from GenericSAXHandler
@@ -715,6 +739,10 @@ protected:
 
         /// @brief The previously parsed platform shapes
         const std::map<long long int, Edge*>& myPlatformShapes;
+
+        const PTReferenceTags& myNodeReferences;
+        const IFOPTReferences& myPlatformIFOPTs;
+        IFOPTReferences myMatchedIFOPTs;
 
         /// @brief The previously filled pt stop container
         NBPTStopCont* myNBPTStopCont;
@@ -781,6 +809,12 @@ protected:
 
         /// @brief bus stop references
         std::vector<long long int> myStops;
+
+        /// @brief Associate uniquely numbered platform and stop members of the current stop area
+        void matchIFOPTReferences();
+
+        /// @brief Retain an ID only if shared stop positions agree on its value
+        static void addIFOPTReference(IFOPTReferences& into, long long int stop, const std::string& ifopt);
 
         /// @brief myStops which are actually platforms (in case there is no stop_position)
         std::set<long long int> myPlatformStops;

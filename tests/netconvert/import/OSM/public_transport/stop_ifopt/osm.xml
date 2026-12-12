@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6">
+    <node id="1" lat="52.43490" lon="13.54000"/>
+    <node id="2" lat="52.43490" lon="13.54100">
+        <tag k="public_transport" v="stop_position"/>
+        <tag k="bus" v="yes"/>
+        <tag k="name" v="Direct"/>
+        <tag k="local_ref" v="3"/>
+        <tag k="ref:IFOPT" v="de:11000:900193002:1:50"/>
+    </node>
+    <node id="3" lat="52.43490" lon="13.54200">
+        <tag k="public_transport" v="stop_position"/>
+        <tag k="bus" v="yes"/>
+        <tag k="name" v="Matched Way"/>
+        <tag k="local_ref" v="4"/>
+    </node>
+    <node id="4" lat="52.43490" lon="13.54300">
+        <tag k="public_transport" v="stop_position"/>
+        <tag k="bus" v="yes"/>
+        <tag k="name" v="Ambiguous"/>
+        <tag k="local_ref" v="5"/>
+    </node>
+    <node id="5" lat="52.43490" lon="13.54400">
+        <tag k="public_transport" v="stop_position"/>
+        <tag k="bus" v="yes"/>
+        <tag k="name" v="Matched Node"/>
+        <tag k="local_ref" v="6"/>
+    </node>
+    <node id="6" lat="52.43490" lon="13.54500"/>
+    <node id="10" lat="52.43488" lon="13.54100">
+        <tag k="public_transport" v="platform"/>
+        <tag k="ref" v="3"/>
+        <tag k="ref:IFOPT" v="de:11000:900193002:1:99"/>
+    </node>
+    <node id="11" lat="52.43488" lon="13.54190"/>
+    <node id="12" lat="52.43488" lon="13.54210"/>
+    <node id="13" lat="52.43488" lon="13.54290">
+        <tag k="public_transport" v="platform"/>
+        <tag k="ref" v="5"/>
+        <tag k="ref:IFOPT" v="de:11000:900193002:1:52"/>
+    </node>
+    <node id="14" lat="52.43487" lon="13.54310">
+        <tag k="public_transport" v="platform"/>
+        <tag k="ref" v="5"/>
+        <tag k="ref:IFOPT" v="de:11000:900193002:1:53"/>
+    </node>
+    <node id="15" lat="52.43488" lon="13.54400">
+        <tag k="public_transport" v="platform"/>
+        <tag k="ref" v="6"/>
+        <tag k="ref:IFOPT" v="de:11000:900193002:1:54"/>
+    </node>
+    <way id="20">
+        <nd ref="1"/><nd ref="2"/><nd ref="3"/><nd ref="4"/><nd ref="5"/><nd ref="6"/>
+        <tag k="highway" v="residential"/>
+        <tag k="oneway" v="yes"/>
+    </way>
+    <way id="21">
+        <nd ref="11"/><nd ref="12"/>
+        <tag k="public_transport" v="platform"/>
+        <tag k="ref" v="4"/>
+        <tag k="ref:IFOPT" v="de:11000:900193002:1:51"/>
+    </way>
+    <relation id="30">
+        <member type="node" ref="2" role="stop"/>
+        <member type="node" ref="3" role="stop"/>
+        <member type="node" ref="4" role="stop"/>
+        <member type="node" ref="5" role="stop"/>
+        <member type="node" ref="10" role="platform"/>
+        <member type="way" ref="21" role="platform"/>
+        <member type="node" ref="13" role="platform"/>
+        <member type="node" ref="14" role="platform"/>
+        <member type="node" ref="15" role="platform"/>
+        <tag k="type" v="public_transport"/>
+        <tag k="public_transport" v="stop_area"/>
+        <tag k="ref:IFOPT" v="de:11000:900193002:1"/>
+    </relation>
+</osm>
