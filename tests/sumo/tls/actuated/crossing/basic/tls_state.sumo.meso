@@ -46,4 +46,32 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <tlsStates xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tlsstates_file.xsd">
     <tlsState time="0.00" id="C" programID="custom" phase="0" state="GGGGr"/>
+    <tlsState time="38.00" id="C" programID="custom" phase="1" state="yyyyr"/>
+    <tlsState time="42.00" id="C" programID="custom" phase="2" state="rrrrG"/>
+    <tlsState time="52.00" id="C" programID="custom" phase="3" state="rrrrr"/>
+    <tlsState time="62.00" id="C" programID="custom" phase="0" state="GGGGr"/>
+    <tlsState time="82.00" id="C" programID="custom" phase="1" state="yyyyr"/>
+    <tlsState time="86.00" id="C" programID="custom" phase="2" state="rrrrG"/>
+    <tlsState time="96.00" id="C" programID="custom" phase="3" state="rrrrr"/>
+    <tlsState time="106.00" id="C" programID="custom" phase="0" state="GGGGr"/>
+    <tlsState time="210.00" id="C" programID="custom" phase="1" state="yyyyr"/>
+    <tlsState time="214.00" id="C" programID="custom" phase="2" state="rrrrG"/>
+    <tlsState time="224.00" id="C" programID="custom" phase="3" state="rrrrr"/>
+    <tlsState time="234.00" id="C" programID="custom" phase="0" state="GGGGr"/>
+    <tlsState time="254.00" id="C" programID="custom" phase="1" state="yyyyr"/>
+    <tlsState time="258.00" id="C" programID="custom" phase="2" state="rrrrG"/>
+    <tlsState time="268.00" id="C" programID="custom" phase="3" state="rrrrr"/>
+    <tlsState time="278.00" id="C" programID="custom" phase="0" state="GGGGr"/>
+    <tlsState time="298.00" id="C" programID="custom" phase="1" state="yyyyr"/>
+    <tlsState time="302.00" id="C" programID="custom" phase="2" state="rrrrG"/>
+    <tlsState time="312.00" id="C" programID="custom" phase="3" state="rrrrr"/>
+    <tlsState time="322.00" id="C" programID="custom" phase="0" state="GGGGr"/>
+    <tlsState time="342.00" id="C" programID="custom" phase="1" state="yyyyr"/>
+    <tlsState time="346.00" id="C" programID="custom" phase="2" state="rrrrG"/>
+    <tlsState time="356.00" id="C" programID="custom" phase="3" state="rrrrr"/>
+    <tlsState time="366.00" id="C" programID="custom" phase="0" state="GGGGr"/>
+    <tlsState time="386.00" id="C" programID="custom" phase="1" state="yyyyr"/>
+    <tlsState time="390.00" id="C" programID="custom" phase="2" state="rrrrG"/>
+    <tlsState time="400.00" id="C" programID="custom" phase="3" state="rrrrr"/>
+    <tlsState time="410.00" id="C" programID="custom" phase="0" state="GGGGr"/>
 </tlsStates>

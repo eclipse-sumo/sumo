@@ -1,0 +1,5 @@
+<routes>
+    <person id="reverse" depart="0" departPos="5">
+        <walk edges="CW EC" speed="1" arrivalPos="-5"/>
+    </person>
+</routes>
