@@ -386,6 +386,10 @@ This slider allows setting the speedFactor to values between 0 and 2.
 
 When loading [Rerouters with routeProbReroute definitions](Simulation/Rerouter.md#assigning_a_new_route), directional arrows will be shown where the available routes diverge. Shift-Clicking on the rerouter icon or the directional arrows will set 100% probability to one of the available routes. Clicking repeatedly will cycle through the routes and again set 100% to a route.
 
+## Inspecting Vehicle Stops
+
+Choose **Show Stops** from the vehicle context menu to inspect its recorded and planned stops. The table lists one stop per row and shows the stop status, attributes, and custom parameters as they were when you opened the table.
+
 ## Starting and Stopping Vehicles
 From the vehicle context menu, the current vehicle can be made to stop (at the earliest possible location with maximum deceleration). If the vehicle is currently stopped it can also be made to abort the current stop.
 
@@ -661,6 +665,8 @@ value/range
 | by param (numerical)           | value   | The numerical value of the given vehicle, [device or model](TraCI/Vehicle_Value_Retrieval.md#device_and_lanechangemodel_parameter_retrieval_0x7e) parameter                                                                                                                                       |
 | random                         | \-      | Random vehicle color                                                                                                                                       |
 | by angle                       | \-      | Color by heading angle of the vehicle                                                                                                                                       |
+| by time since departure | s | Elapsed simulation time since the vehicle departed |
+| by distance travelled | m | Distance travelled since departure, as reported by the vehicle odometer |
 
 ### Toggles
 

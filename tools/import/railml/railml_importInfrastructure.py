@@ -43,6 +43,7 @@ import randomTrips
 NETCONVERT = sumolib.checkBinary('netconvert')
 SUMO = sumolib.checkBinary('sumo')
 IMPORTED_SIGNALS = ["main", "combined"]
+STOP_OCPS = ['station', 'stoppingPoint', 'depot', 'siding']
 
 def get_options(args=None, only_known=False, parser=None):
     op = parser if parser is not None else sumolib.options.ArgumentParser(
@@ -1083,7 +1084,7 @@ def main(options):
                     for crossSection in track.trackTopology[0].crossSections[0].crossSection:
                         if crossSection.ocpRef in ocps:
                             ocpCode, ocpName, ocpType = ocps[crossSection.ocpRef]
-                            if ocpType in ['station', 'stoppingPoint'] or (options.waypoints and ocpType == 'blockPost'):
+                            if ocpType in STOP_OCPS or options.waypoints:
                                 endPos = float(crossSection.pos) - startOffset
                                 stationName = ocpCode
                                 if not stationName:
@@ -1096,6 +1097,7 @@ def main(options):
                                     params.append(('ocpName', ocpName))
                                 if options.allParams:
                                     params.append(('ocp', crossSection.ocpRef))
+                                    params.append(('ocpType', ocpType))
                                     if track.code:
                                         params.append(('trackCode', track.code))
                                     if track.attr_name:
@@ -1113,7 +1115,7 @@ def main(options):
                                     trainStops.append(("-" + stopID, "-" + track.id, stopPos,
                                                        -kilometrageSign))
                                 # block posts get a different color than regular stops
-                                stopColor = ' color="orange"' if ocpType == 'blockPost' else ''
+                                stopColor = ' color="orange"' if ocpType not in STOP_OCPS else ''
                                 for stopID, edge, endPos, kmSign in trainStops:
                                     # kmDir: whether kilometrage increases or decreases when driving along the stop edge
                                     # make a copy because these parametesr are added per direction
