@@ -13,3 +13,8 @@ dxf
 
 # tools for importing railML
 railml
+
+# Option templates for VISSIM converters
+vissim_detector_template
+vissim_flow_template
+vissim_signal_template

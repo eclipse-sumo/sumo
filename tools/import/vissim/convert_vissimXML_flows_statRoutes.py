@@ -36,7 +36,6 @@ import os
 import sys
 from xml.dom import minidom
 from xml.dom.minidom import Document
-import numpy as np
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
@@ -60,6 +59,8 @@ def parse_flows(xmldoc):
     .. note:: time frames are converted from [ms] -> [s]
     .. todo:: remove the redundant col2 in ['flow']
     """
+    import numpy as np
+
     flw_d = dict()          # local flows dict
     for v_input in xmldoc.getElementsByTagName('vehicleInput'):
         v_input_d = _dict_from_node_attributes(v_input)
@@ -223,6 +224,8 @@ def parse_routes(xmldoc, edge_id_list, verbinder_d):
     .. todo:: extend for non-static routes
     """
     # create a list of just the split vissim edges (marked by ending char ']')
+    import numpy as np
+
     split_edge_list = [e for e in edge_id_list if e[-1] == ']']
     rts_by_start_d = dict()     # dictionary[start_link] = list(<Route>)
     # loop over all routing decisions
@@ -292,6 +295,8 @@ def calc_route_probability(routes_by_start_d, flow_d):
     :param flow_d:      vissim vehicle in-flow data
     :type flow_d:       dict
     """
+    import numpy as np
+
     for start_link, sl_routes in routes_by_start_d.items():
         if start_link not in flow_d:
             # we got no in-flow data for that route's start link
@@ -333,6 +338,8 @@ def validate_rel_flow(routes_by_start_d, flow_d):
     # compare all rel_flows with the reference flow
     # get all time frame limits from all routes
     # np.concatenate([rt['rel_flow'] for rtl in routes_by_start_d.values() for rt in rtl])
+    import numpy as np
+
     for start_link, sl_routes in routes_by_start_d.items():
         if start_link not in flow_d:
             # should we remove the routes entry ?
@@ -402,6 +409,8 @@ def create_routeDistribution_elems(routes_by_start_d, root):
     .. note:: *modifies/extends* XML root element
     """
     # iterating by VISSIM link id
+    import numpy as np
+
     validDists = set()
     for start_link in routes_by_start_d:
         if start_link not in flow_d:
