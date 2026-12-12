@@ -53,7 +53,13 @@ case "$ID" in
     ubuntu|debian)
         export DEBIAN_FRONTEND=noninteractive
         retry apt-get -qq update
-        retry apt-get -y install curl $(cat $SCRIPT_DIR/build_req_deb.txt)
+        if [[ "$SKIP_GUI_GIS_DEPS" == "1" ]]; then
+            # The minimal CI build disables FOX, GDAL and PROJ and runs no GUI tests.
+            mapfile -t build_packages < <(grep -xEv 'freeglut3-dev|libfox-1[.]6-dev|libgdal-dev|libgl2ps-dev|libproj-dev|libxrandr-dev|xvfb' "$SCRIPT_DIR/build_req_deb.txt")
+        else
+            mapfile -t build_packages < "$SCRIPT_DIR/build_req_deb.txt"
+        fi
+        retry apt-get -y install curl "${build_packages[@]}"
         apt-get install -y libboost-process-dev || true
         # Adding parquet support libraries
         retry curl -fLOs https://packages.apache.org/artifactory/arrow/$(lsb_release --id --short | tr 'A-Z' 'a-z')/apache-arrow-apt-source-latest-$(lsb_release --codename --short).deb
