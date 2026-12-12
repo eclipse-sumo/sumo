@@ -45,8 +45,7 @@ class SumoDetectors {
     /**
      *
      */
-    public SumoDetectors(/*VehicleTypes vehicleTypes*/SumoTraciConnection conn) {
-        //this.vehicleTypes = vehicleTypes;
+    public SumoDetectors(SumoTraciConnection conn) {
         this.conn = conn;
     }
 
@@ -91,7 +90,7 @@ class SumoDetectors {
                 //String lane = x.getNode("inductionLoop", i).getAttributes().get("lane").getValue();
                 //String pos = x.getNode("inductionLoop", i).getAttributes().get("pos").getValue();
 
-                SumoDetector sd = new SumoDetector(name /*, vehicleTypes*/, conn);
+                SumoDetector sd = new SumoDetector(name, conn);
                 detectors.add(sd);
 
                 DLRLogger.info(this, "Adding detector " + sd);
