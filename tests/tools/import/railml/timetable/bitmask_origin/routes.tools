@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11 15:24:01.165096 by Eclipse SUMO railml_importTimetable.py v1_29_0+0228-d03dd60d3e7
+<configuration>
+    <infile value="input_data.xml"/>
+    <date value="20261204"/>
+    <output-file value="out.rou.xml"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="IC" vClass="rail"/>
+    <vType id="R" vClass="rail"/>
+    <trip id="tr-1000" depart="08:00:00" departPos="stop" type="IC" line="EX">
+        <stop trainStop="ocp-A"  until="08:00:00" duration="30"/>  <!-- Aachen -->
+        <stop trainStop="ocp-C"  arrival="08:10:00" until="08:11:00" duration="30.0">  <!-- Calw -->
+            <param key="published.arrival" value="08:10:00"/>
+            <param key="published.departure" value="08:12:00"/>
+        </stop>
+        <stop trainStop="ocp-D"  arrival="08:20:00" duration="30" onDemand="true">  <!-- Dorf -->
+            <param key="commercial" value="false"/>
+            <param key="operationalStopOrdered" value="true"/>
+        </stop>
+    </trip>
+    <trip id="tr-3000" depart="20:00:00" departPos="stop" type="R" line="R1">
+        <stop trainStop="ocp-D"  until="20:00:00" duration="30"/>  <!-- Dorf -->
+        <stop trainStop="ocp-A"  arrival="20:20:00" duration="30"/>  <!-- Aachen -->
+    </trip>
+    <!-- canceled train tr-1001 -->
+</routes>

@@ -30,3 +30,6 @@ input_errors
 
 # the input is validated against a schema, problems are reported as warnings
 validation
+
+# bitMask counts from the start of the timetablePeriod, operatingPeriods without bitMask run every day
+bitmask_origin
