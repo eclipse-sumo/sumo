@@ -25,9 +25,6 @@ Warning: direction of restriction relation could not be determined
 Warning: Ignoring restriction relation '1028113'.
 Warning: PT line in relation 1085700 with no stops ignored. Probably OSM file is incomplete.
 Warning: No way found for reference '3250129634' in relation '1123588'
-Warning: Platform '383505803' in relation: '1650240' is given as polygon, which currently is not supported.
-Warning: Platform '383505803' in relation: '1650240' is given as polygon, which currently is not supported.
-Warning: Platform '383505803' in relation: '1650240' is given as polygon, which currently is not supported.
 Warning: PT line in relation 1798225 with no stops ignored. Probably OSM file is incomplete.
 Warning: PT line in relation 2466742 with no stops ignored. Probably OSM file is incomplete.
 Warning: No way found for reference '29177662' in relation '3832450'
@@ -35,8 +32,6 @@ Warning: No way found for reference '134833998' in relation '3832450'
 Warning: No way found for reference '29177662' in relation '3832461'
 Warning: No way found for reference '134833998' in relation '3832461'
 Warning: Ignoring restriction relation '4806373' with unknown to-way.
-Warning: Platform '383505801' in relation: '5707635' is given as polygon, which currently is not supported.
-Warning: Platform '383505801' in relation: '5707635' is given as polygon, which currently is not supported.
 Warning: Ignoring restriction relation '7778535' with unknown to-way.
 Warning: Could not find corresponding edge or compatible lane for free-floating pt stop '587624704' (U Berliner Rathaus). Thus, it will be removed!
 Warning: Could not find corresponding edge or compatible lane for free-floating pt stop '1257007152' (U Museumsinsel). Thus, it will be removed!
@@ -89,7 +84,6 @@ Warning: 12 total messages of type: Discarding unusable type '%' (first occurren
 Warning: 15 total messages of type: No way found for reference '%' in relation '%'
 Warning: 15 total messages of type: PT line in relation % with no stops ignored. Probably OSM file is incomplete.
 Warning: 13 total messages of type: PT stop '%' has been moved to edge '%'.
-Warning: 22 total messages of type: Platform '%' in relation: '%' is given as polygon, which currently is not supported.
 Warning: Could not import polygon from relation '16566' (missing ways)
 Warning: Could not import polygon from relation '51477' (missing ways)
 Warning: Could not import polygon from relation '62422' (missing ways)
@@ -109,6 +103,7 @@ Warning: At actuated tlLogic 'cluster_1673527224_1673527227_21487161_303436603_#
 Warning: At actuated tlLogic 'cluster_1827996421_1827996431_1827996455_2121324874_#10more', linkIndex 16 has no controlling detector.
 Warning: At actuated tlLogic 'joinedS_1840326421_cluster_1828018077_1828018093_1828018094_1828018095_#5more', linkIndex 2,7,8,9,10,31,32,33,34 has no controlling detector.
 Warning: At actuated tlLogic 'joinedS_cluster_1876468341_25665883_29219439_5747234980_#4more_cluster_262469634_29219441_961875301_961875308_#2more', linkIndex 5,6,16,24,32,33 has no controlling detector.
+Warning: busStop '-2915545317' on lane '-36892597#1_1' is too short for vehicle '55_bus_N8:1'.
 Warning: 18 total messages of type: Mandatory edge '%' not reachable by vehicle '%'.
 Warning: 18 total messages of type: No connection between edge '%' and edge '%' found.
 Warning: 18 total messages of type: The vehicle '%' has no valid route.
@@ -118,8 +113,11 @@ Warning: 19 total messages of type: The vehicle '%' has no valid route.
 Warning: 8 total messages of type: No connection between % '%' and % '%' found%.
 Warning: 8 total messages of type: No route for trip in person '%'.
 Warning: 7 total messages of type: Not using public transport line '%' for routing persons. It has less than two usable stops.
+Warning: busStop '-2915545317' on lane '-36892597#1_1' is too short for vehicle 'pt_bus_N8:1.0'.
 Warning: Person 'ped151' aborted waiting for ANY at busStop '-3867910429'.
 Warning: Person 'ped121' aborted waiting for ANY at busStop '-3867910429'.
 Warning: Person 'ped135' aborted waiting for ANY at busStop '-3867910429'.
+Warning: Person 'ped21' aborted waiting for ANY at busStop '1827996417'.
 Warning: Person 'ped37' aborted waiting for ANY at busStop '1827996417'.
 Warning: Person 'ped53' aborted waiting for ANY at busStop '1827996417'.
+Warning: Person 'ped27' aborted waiting for ANY at trainStop '1745157971'.

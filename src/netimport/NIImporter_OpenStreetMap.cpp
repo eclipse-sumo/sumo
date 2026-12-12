@@ -1963,6 +1963,8 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
     if (element == SUMO_TAG_TAG && myCurrentEdge != nullptr) {
         bool ok = true;
         std::string key = attrs.get<std::string>(SUMO_ATTR_K, toString(myCurrentEdge->id).c_str(), ok, false);
+        const bool platformMode = key == "bus" || key == "trolleybus" || key == "train" || key == "subway"
+                                  || key == "tram" || key == "light_rail" || key == "monorail";
         std::string buswaySpec;
         if (key.size() > 6 && StringUtils::startsWith(key, "busway:")) {
             // handle special busway keys
@@ -2003,7 +2005,7 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
                 && key != "service"
                 && key != "electrified"
                 && key != "segregated"
-                && key != "bus"
+                && !platformMode
                 && key != "psv"
                 && key != "foot"
                 && key != "bicycle"
@@ -2024,6 +2026,9 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
             return;
         }
         const std::string value = attrs.get<std::string>(SUMO_ATTR_V, toString(myCurrentEdge->id).c_str(), ok, false);
+        if (platformMode && value == "yes") {
+            myCurrentEdge->myPlatformModes |= interpretTransportType(key);
+        }
 
         if (key == "highway" || key == "railway" || key == "waterway" || StringUtils::startsWith(key, "cycleway")
                 || key == "busway" || key == "route" || StringUtils::startsWith(key, "sidewalk") || key == "highspeed"
@@ -2878,21 +2883,22 @@ NIImporter_OpenStreetMap::RelationHandler::myStartElement(int element, const SUM
             // permit _entry_only and _exit_only variants
             std::string memberType = attrs.get<std::string>(SUMO_ATTR_TYPE, nullptr, ok);
             if (memberType == "way") {
-                const std::map<long long int, NIImporter_OpenStreetMap::Edge*>::const_iterator& wayIt = myPlatformShapes.find(ref);
+                const auto wayIt = myPlatformShapes.find(ref);
                 if (wayIt != myPlatformShapes.end()) {
-                    NIIPTPlatform platform;
-                    platform.isWay = true;
-                    platform.ref = ref;
-                    myPlatforms.push_back(platform);
+                    myPlatforms.push_back({ref, wayIt->second});
+                } else {
+                    // Ways tagged railway=platform are also available as railway ways.
+                    const auto edgeIt = myOSMEdges.find(ref);
+                    if (edgeIt != myOSMEdges.end() && edgeIt->second->isClosed()
+                            && edgeIt->second->myExtraTags.count("platform") != 0) {
+                        myPlatforms.push_back({ref, edgeIt->second});
+                    }
                 }
             } else if (memberType == "node") {
                 // myIsStopArea may not be set yet
                 myStops.push_back(ref);
                 myPlatformStops.insert(ref);
-                NIIPTPlatform platform;
-                platform.isWay = false;
-                platform.ref = ref;
-                myPlatforms.push_back(platform);
+                myPlatforms.push_back({ref, nullptr});
             }
 
         } else if (role == "station") {
@@ -3039,14 +3045,13 @@ NIImporter_OpenStreetMap::RelationHandler::myEndElement(int element) {
                     //    + toString(n->id) + "'. Probably OSM file is incomplete.");
                     continue;
                 }
-                for (NIIPTPlatform& myPlatform : myPlatforms) {
-                    if (myPlatform.isWay) {
-                        assert(myPlatformShapes.find(myPlatform.ref) != myPlatformShapes.end()); //already tested earlier
-                        Edge* edge = (*myPlatformShapes.find(myPlatform.ref)).second;
-                        if (edge->myCurrentNodes.size() > 1 && edge->myCurrentNodes[0] == *(edge->myCurrentNodes.end() - 1)) {
-                            WRITE_WARNINGF(TL("Platform '%' in relation: '%' is given as polygon, which currently is not supported."), myPlatform.ref, myCurrentRelation);
+                for (const NIIPTPlatform& myPlatform : myPlatforms) {
+                    if (myPlatform.way != nullptr) {
+                        const Edge* edge = myPlatform.way;
+                        const bool polygon = edge->isClosed();
+                        if (polygon && edge->myPlatformModes != 0 && ptStop->getPermissions() != 0
+                                && (edge->myPlatformModes & ptStop->getPermissions()) == 0) {
                             continue;
-
                         }
                         PositionVector p;
                         for (auto nodeRef : edge->myCurrentNodes) {
@@ -3058,19 +3063,22 @@ NIImporter_OpenStreetMap::RelationHandler::myEndElement(int element) {
                             }
                             NIOSMNode* pNode = myOSMNodes.find(nodeRef)->second;
                             Position pNodePos(pNode->lon, pNode->lat, pNode->ele);
-                            if (!NBNetBuilder::transformCoordinate(pNodePos)) {
+                            if (!NBNetBuilder::transformCoordinate(pNodePos, !polygon)) {
                                 WRITE_ERRORF("Unable to project coordinates for node '%'.", pNode->id);
                                 continue;
                             }
                             p.push_back(pNodePos);
                         }
-                        if (p.size() == 0) {
+                        if (p.empty() || (polygon && (p.size() < 4 || !p.isClosed() || p.area() <= NUMERICAL_EPS))) {
                             WRITE_WARNINGF(TL("Referenced platform: '%' in relation: '%' is corrupt. Probably OSM file is incomplete."),
                                            toString(myPlatform.ref), toString(myCurrentRelation));
                             continue;
                         }
-                        NBPTPlatform platform(p[(int)p.size() / 2], p.length());
-                        ptStop->addPlatformCand(platform);
+                        if (polygon) {
+                            ptStop->addPlatformCand(NBPTPlatform(std::move(p)));
+                        } else {
+                            ptStop->addPlatformCand(NBPTPlatform(p[(int)p.size() / 2], p.length()));
+                        }
                     } else {
                         if (myOSMNodes.find(myPlatform.ref) == myOSMNodes.end()) {
                             //WRITE_WARNING(

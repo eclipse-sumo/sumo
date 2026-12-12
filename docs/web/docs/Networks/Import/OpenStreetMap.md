@@ -628,6 +628,8 @@ The following data is imported:
 - Public transport stops
 - Public transport lines that service these stops
 
+Closed platform ways in stop-area relations define the start and end of a stop along its assigned lane. When a platform and stop have explicit transport modes, they must share a mode.
+
 Public transport schedules which are needed to make use of the above data
 are generated with a user-defined service period based on a simulation
 of the lines.

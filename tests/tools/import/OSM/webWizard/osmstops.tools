@@ -57,28 +57,28 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
-    <trainStop id="-1615531689" name="S+U Alexanderplatz/Dircksenstraße" lane="-148458500#1_0" startPos="9.37" endPos="34.37" friendlyPos="true" lines="M2">
+    <trainStop id="-1615531689" name="S+U Alexanderplatz/Dircksenstraße" lane="-148458500#1_0" startPos="2.41" endPos="61.91" friendlyPos="true" lines="M2">
         <access lane="-72157168#4_0" pos="0.00" length="18.72" friendlyPos="1"/>
         <access lane="-72157168#5_0" pos="38.51" length="14.56" friendlyPos="1"/>
         <access lane="272795478_0" pos="14.42" length="8.92" friendlyPos="1"/>
         <access lane="272795479_0" pos="3.12" length="6.55" friendlyPos="1"/>
         <access lane="72157168#5_0" pos="2.83" length="17.56" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="-1823298700" name="S+U Friedrichstraße" lane="-195411594#1_0" startPos="40.76" endPos="65.76" friendlyPos="true">
+    <trainStop id="-1823298700" name="S+U Friedrichstraße" lane="-195411594#1_0" startPos="4.69" endPos="64.26" friendlyPos="true">
         <access lane="175885742_0" pos="4.80" length="16.68" friendlyPos="1"/>
         <access lane="43185731_0" pos="0.00" length="14.30" friendlyPos="1"/>
         <access lane="465376239_0" pos="53.39" length="13.46" friendlyPos="1"/>
         <access lane="465376241_0" pos="0.00" length="15.09" friendlyPos="1"/>
         <access lane="70163730#1_0" pos="0.00" length="14.36" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="-247600965" name="S+U Friedrichstraße" lane="-22820560#2_0" startPos="34.68" endPos="59.68" friendlyPos="true">
+    <trainStop id="-247600965" name="S+U Friedrichstraße" lane="-22820560#2_0" startPos="4.87" endPos="64.51" friendlyPos="true">
         <access lane="175885743_0" pos="4.46" length="26.10" friendlyPos="1"/>
         <access lane="465376239_0" pos="22.13" length="19.14" friendlyPos="1"/>
         <access lane="465376240_0" pos="45.58" length="14.87" friendlyPos="1"/>
         <access lane="465376241_0" pos="28.05" length="18.90" friendlyPos="1"/>
         <access lane="465376242_0" pos="47.54" length="15.31" friendlyPos="1"/>
     </trainStop>
-    <busStop id="-2915545317" name="U Weinmeisterstraße/Gipsstraße" lane="-36892597#1_1" startPos="0.00" endPos="15.00" friendlyPos="true" lines="N8 N40"/>
+    <busStop id="-2915545317" name="U Weinmeisterstraße/Gipsstraße" lane="-36892597#1_1" startPos="0.00" endPos="4.86" friendlyPos="true" lines="N8 N40"/>
     <busStop id="-2915579613" name="S Hackescher Markt" lane="-387892378_0" startPos="28.64" endPos="43.64" friendlyPos="true" lines="N8 N40">
         <access lane="-574993713#2_0" pos="0.00" length="34.36" friendlyPos="1"/>
         <access lane="-574993713#3_0" pos="29.76" length="30.66" friendlyPos="1"/>
@@ -104,26 +104,26 @@
     <busStop id="-3869306760" name="Deutsches Theater" lane="-176043807#3_1" startPos="265.30" endPos="280.30" friendlyPos="true" lines="147"/>
     <busStop id="-3869306761" name="Friedrichstraße/Reinhardtstraße" lane="-437325051#0_1" startPos="49.07" endPos="64.07" friendlyPos="true" lines="147"/>
     <busStop id="-3869306765" name="S+U Friedrichstraße" lane="-4402228_1" startPos="33.37" endPos="48.37" friendlyPos="true" lines="N6 147"/>
-    <busStop id="-3869306766" name="U Französische Straße" lane="-35557143#1_1" startPos="81.98" endPos="96.98" friendlyPos="true" lines="147"/>
+    <busStop id="-3869306766" name="U Französische Straße" lane="-35557143#1_1" startPos="73.43" endPos="90.16" friendlyPos="true" lines="147"/>
     <busStop id="-3869306770" name="Unter den Linden/Friedrichstraße" lane="-194069450#1_1" startPos="40.03" endPos="55.03" friendlyPos="true" lines="N6 147"/>
     <busStop id="-3869306773" name="Werderscher Markt" lane="-66071366#1_1" startPos="9.26" endPos="24.26" friendlyPos="true" lines="147"/>
     <busStop id="-4015961303" name="U Stadtmitte" lane="-196850606#4_1" startPos="16.86" endPos="31.86" friendlyPos="true" lines="N6"/>
     <busStop id="-4692172068" name="Behrenstraße/Wilhelmstraße" lane="-326116285#2_1" startPos="5.13" endPos="20.13" friendlyPos="true" lines="200 N2"/>
-    <trainStop id="1615531689" name="S+U Alexanderplatz/Dircksenstraße" lane="148458500#1_0" startPos="30.65" endPos="55.65" friendlyPos="true" lines="M2">
+    <trainStop id="1615531689" name="S+U Alexanderplatz/Dircksenstraße" lane="148458500#1_0" startPos="3.11" endPos="62.61" friendlyPos="true" lines="M2">
         <access lane="-72157168#4_0" pos="0.00" length="18.72" friendlyPos="1"/>
         <access lane="-72157168#5_0" pos="38.51" length="14.56" friendlyPos="1"/>
         <access lane="272795478_0" pos="14.42" length="8.92" friendlyPos="1"/>
         <access lane="272795479_0" pos="3.12" length="6.55" friendlyPos="1"/>
         <access lane="72157168#5_0" pos="2.83" length="17.56" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="1633759760" name="S Hackescher Markt" lane="23960874#0_0" startPos="35.88" endPos="60.88" friendlyPos="true" lines="M4 M5 M6">
+    <trainStop id="1633759760" name="S Hackescher Markt" lane="23960874#0_0" startPos="0.00" endPos="52.17" friendlyPos="true" lines="M4 M5 M6">
         <access lane="-100950875#1_0" pos="99.51" length="11.84" friendlyPos="1"/>
         <access lane="-170370361#3_0" pos="0.00" length="14.35" friendlyPos="1"/>
         <access lane="175506753#0_0" pos="0.20" length="5.96" friendlyPos="1"/>
         <access lane="46517262#4_0" pos="5.35" length="4.72" friendlyPos="1"/>
         <access lane="46517262#5_0" pos="0.00" length="9.37" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="1633759766" name="S Hackescher Markt" lane="421641064_0" startPos="35.76" endPos="60.76" friendlyPos="true" lines="M4 M5 M1 M6">
+    <trainStop id="1633759766" name="S Hackescher Markt" lane="421641064_0" startPos="0.07" endPos="61.42" friendlyPos="true" lines="M4 M5 M1 M6">
         <access lane="-100950875#2_0" pos="0.00" length="12.51" friendlyPos="1"/>
         <access lane="100950875#2_0" pos="9.60" length="15.46" friendlyPos="1"/>
         <access lane="100950875#4_0" pos="6.44" length="19.24" friendlyPos="1"/>
@@ -137,7 +137,7 @@
         <access lane="4610361_0" pos="0.00" length="13.33" friendlyPos="1"/>
         <access lane="533594855_0" pos="124.34" length="21.60" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="1662153916" name="U Weinmeisterstraße/Gipsstraße" lane="153537606#1_0" startPos="64.58" endPos="89.58" friendlyPos="true" lines="M1">
+    <trainStop id="1662153916" name="U Weinmeisterstraße/Gipsstraße" lane="153537606#1_0" startPos="70.68" endPos="82.57" friendlyPos="true" lines="M1">
         <access lane="-36892597#1_0" pos="0.00" length="5.08" friendlyPos="1"/>
         <access lane="-36892597#2_0" pos="29.84" length="8.60" friendlyPos="1"/>
         <access lane="36892597#1_0" pos="49.04" length="9.17" friendlyPos="1"/>
@@ -189,7 +189,7 @@
         <access lane="523633033_0" pos="0.00" length="14.95" friendlyPos="1"/>
         <param key="stationRef" value="BORS"/>
     </trainStop>
-    <trainStop id="1789092673" name="U Alexanderplatz" lane="317013528#1_0" startPos="62.16" endPos="87.16" friendlyPos="true" lines="M4 M5 M6">
+    <trainStop id="1789092673" name="U Alexanderplatz" lane="317013528#1_0" startPos="17.85" endPos="79.41" friendlyPos="true" lines="M4 M5 M6">
         <access lane="272810802_0" pos="14.29" length="6.48" friendlyPos="1"/>
         <access lane="272810808_0" pos="0.00" length="5.51" friendlyPos="1"/>
         <access lane="272810811_0" pos="0.00" length="2.36" friendlyPos="1"/>
@@ -205,7 +205,7 @@
         <access lane="171829099#2_0" pos="0.20" length="18.78" friendlyPos="1"/>
         <access lane="171829099#3_0" pos="0.00" length="18.96" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="1860777041" name="S+U Alexanderplatz/Gontardstraße" lane="150394034#1_0" startPos="33.62" endPos="58.62" friendlyPos="true" lines="M4 M5 M6">
+    <trainStop id="1860777041" name="S+U Alexanderplatz/Gontardstraße" lane="150394034#1_0" startPos="0.00" endPos="58.62" friendlyPos="true" lines="M4 M5 M6">
         <access lane="169230291#2_0" pos="5.00" length="7.82" friendlyPos="1"/>
         <access lane="175499825_0" pos="0.29" length="8.36" friendlyPos="1"/>
         <access lane="175499826_0" pos="0.15" length="11.75" friendlyPos="1"/>
@@ -219,7 +219,7 @@
         <access lane="461165667_0" pos="0.00" length="12.92" friendlyPos="1"/>
         <access lane="465398529#1_0" pos="20.52" length="5.03" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="1930939368" name="S Friedrichstraße" lane="237751551_0" startPos="457.74" endPos="657.74" friendlyPos="true" lines="S1 S2 S25 S26">
+    <trainStop id="1930939368" name="S Friedrichstraße" lane="237751551_0" startPos="453.18" endPos="613.52" friendlyPos="true" lines="S1 S2 S25 S26">
         <access lane="194073677#0_0" pos="14.10" length="10.00" friendlyPos="1"/>
         <access lane="254523892#1_0" pos="3.74" length="8.00" friendlyPos="1"/>
         <access lane="335043668#1_0" pos="3.40" length="2.85" friendlyPos="1"/>
@@ -227,35 +227,35 @@
         <access lane="440946436#2_0" pos="2.65" length="9.06" friendlyPos="1"/>
         <param key="stationRef" value="BFSTT"/>
     </trainStop>
-    <trainStop id="2071423334" name="U Französische Straße" lane="295255789_0" startPos="0.00" endPos="200.00" friendlyPos="true" lines="U6">
+    <trainStop id="2071423334" name="U Französische Straße" lane="295255789_0" startPos="0.00" endPos="117.48" friendlyPos="true" lines="U6">
         <access lane="196850608#0_0" pos="9.76" length="1.22" friendlyPos="1"/>
         <access lane="196850610_0" pos="0.00" length="16.89" friendlyPos="1"/>
         <access lane="373866702#0_0" pos="0.00" length="11.82" friendlyPos="1"/>
         <access lane="373866702#1_0" pos="0.00" length="16.26" friendlyPos="1"/>
         <access lane="463898978_0" pos="26.25" length="2.72" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="2071423352" name="U Französische Straße" lane="169724406_0" startPos="193.88" endPos="393.88" friendlyPos="true" lines="U6">
+    <trainStop id="2071423352" name="U Französische Straße" lane="169724406_0" startPos="194.43" endPos="323.37" friendlyPos="true" lines="U6">
         <access lane="171423001#2_0" pos="21.79" length="16.46" friendlyPos="1"/>
         <access lane="196850609#0_0" pos="15.61" length="2.19" friendlyPos="1"/>
         <access lane="196850626#4_0" pos="21.86" length="5.15" friendlyPos="1"/>
         <access lane="373866703#1_0" pos="0.11" length="19.18" friendlyPos="1"/>
         <access lane="463898977_0" pos="21.54" length="17.50" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="2094266775" name="U Alexanderplatz" lane="381201610_0" startPos="1954.69" endPos="2154.69" friendlyPos="true" lines="U8">
+    <trainStop id="2094266775" name="U Alexanderplatz" lane="381201610_0" startPos="2045.78" endPos="2167.89" friendlyPos="true" lines="U8">
         <access lane="-72157168#5_0" pos="27.97" length="8.29" friendlyPos="1"/>
         <access lane="272780751#0_0" pos="0.00" length="14.89" friendlyPos="1"/>
         <access lane="272780756#0_0" pos="0.00" length="11.88" friendlyPos="1"/>
         <access lane="483624524#0_0" pos="0.00" length="13.57" friendlyPos="1"/>
         <access lane="72157168#5_0" pos="13.37" length="11.29" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="2094266776" name="U Alexanderplatz" lane="4699210#3_0" startPos="25.48" endPos="225.48" friendlyPos="true" lines="U5">
+    <trainStop id="2094266776" name="U Alexanderplatz" lane="4699210#3_0" startPos="23.30" endPos="143.72" friendlyPos="true" lines="U5">
         <access lane="272795500#1_0" pos="0.20" length="12.24" friendlyPos="1"/>
         <access lane="272795500#2_0" pos="4.10" length="3.54" friendlyPos="1"/>
         <access lane="272795500#3_0" pos="0.00" length="10.93" friendlyPos="1"/>
         <access lane="377634139_0" pos="0.00" length="6.66" friendlyPos="1"/>
         <access lane="377634144_0" pos="0.00" length="9.85" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="2094266777" name="U Alexanderplatz" lane="438860770_0" startPos="356.38" endPos="556.38" friendlyPos="true" lines="U5">
+    <trainStop id="2094266777" name="U Alexanderplatz" lane="438860770_0" startPos="435.37" endPos="556.38" friendlyPos="true" lines="U5">
         <access lane="272780747#1_0" pos="2.12" length="8.06" friendlyPos="1"/>
         <access lane="272780750#0_0" pos="0.00" length="12.59" friendlyPos="1"/>
         <access lane="272795502#2_0" pos="6.82" length="3.29" friendlyPos="1"/>
@@ -276,7 +276,7 @@
         <access lane="346212656#4_0" pos="0.00" length="12.01" friendlyPos="1"/>
         <access lane="377634145_0" pos="0.00" length="10.40" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="2094266781" name="U Klosterstraße" lane="200422335#1_0" startPos="610.24" endPos="810.24" friendlyPos="true" lines="U2">
+    <trainStop id="2094266781" name="U Klosterstraße" lane="200422335#1_0" startPos="657.95" endPos="765.88" friendlyPos="true" lines="U2">
         <access lane="-4612970#0_0" pos="0.00" length="12.76" friendlyPos="1"/>
         <access lane="313323170#3_0" pos="21.51" length="14.76" friendlyPos="1"/>
         <access lane="4612970#0_0" pos="115.83" length="8.57" friendlyPos="1"/>
@@ -290,7 +290,7 @@
         <access lane="369223458#0_0" pos="0.00" length="118.22" friendlyPos="1"/>
         <access lane="369223458#1_0" pos="0.00" length="212.38" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="2094266983" name="U Alexanderplatz" lane="379102293#1_0" startPos="911.06" endPos="1111.06" friendlyPos="true" lines="U8">
+    <trainStop id="2094266983" name="U Alexanderplatz" lane="379102293#1_0" startPos="904.58" endPos="1027.95" friendlyPos="true" lines="U8">
         <access lane="272780751#0_0" pos="0.20" length="16.20" friendlyPos="1"/>
         <access lane="272780751#1_0" pos="0.20" length="14.86" friendlyPos="1"/>
         <access lane="272780756#1_0" pos="7.63" length="3.66" friendlyPos="1"/>
@@ -380,14 +380,14 @@
         <access lane="272757323#0_0" pos="5.43" length="10.61" friendlyPos="1"/>
         <access lane="272757323#1_0" pos="0.20" length="7.92" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="2792364395" name="S+U Friedrichstraße" lane="378664954_0" startPos="1132.25" endPos="1332.25" friendlyPos="true" lines="U6">
+    <trainStop id="2792364395" name="S+U Friedrichstraße" lane="378664954_0" startPos="1217.64" endPos="1329.59" friendlyPos="true" lines="U6">
         <access lane="190447767#1_0" pos="19.27" length="18.87" friendlyPos="1"/>
         <access lane="195411602#1_0" pos="11.30" length="1.85" friendlyPos="1"/>
         <access lane="274513566#0_0" pos="0.48" length="19.26" friendlyPos="1"/>
         <access lane="274513566#1_0" pos="0.42" length="15.43" friendlyPos="1"/>
         <access lane="465376259#1_0" pos="11.36" length="6.92" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="29058100" name="U Oranienburger Tor" lane="378664954_0" startPos="567.72" endPos="767.72" friendlyPos="true" lines="U6">
+    <trainStop id="29058100" name="U Oranienburger Tor" lane="378664954_0" startPos="616.27" endPos="753.36" friendlyPos="true" lines="U6">
         <access lane="35269774#2_0" pos="78.44" length="26.11" friendlyPos="1"/>
         <access lane="374734393#7_0" pos="79.54" length="27.65" friendlyPos="1"/>
         <access lane="389705411_0" pos="4.57" length="5.02" friendlyPos="1"/>
@@ -396,7 +396,7 @@
     </trainStop>
     <busStop id="2915590925" name="Spandauer Straße/Marienkirche" lane="202157002#2_2" startPos="39.66" endPos="54.66" friendlyPos="true" lines="N65 N2 N8 N40 N42"/>
     <trainStop id="29190909" name="U Bernauer Straße" lane="379102293#1_0" startPos="3093.66" endPos="3293.66" friendlyPos="true" lines="U8"/>
-    <trainStop id="29495029" name="U Klosterstraße" lane="384294423_0" startPos="388.37" endPos="588.37" friendlyPos="true" lines="U2">
+    <trainStop id="29495029" name="U Klosterstraße" lane="384294423_0" startPos="438.42" endPos="551.91" friendlyPos="true" lines="U2">
         <access lane="-4612973#1_0" pos="0.69" length="2.80" friendlyPos="1"/>
         <access lane="-82658674#1_0" pos="0.00" length="18.52" friendlyPos="1"/>
         <access lane="-82658674#2_0" pos="26.99" length="8.90" friendlyPos="1"/>
@@ -419,7 +419,7 @@
         <access lane="541864434#0_0" pos="0.00" length="2.11" friendlyPos="1"/>
         <param key="stationRef" value="BORS"/>
     </trainStop>
-    <trainStop id="3043709616" name="U Oranienburger Tor" lane="295376548_0" startPos="679.45" endPos="879.45" friendlyPos="true" lines="U6">
+    <trainStop id="3043709616" name="U Oranienburger Tor" lane="295376548_0" startPos="693.95" endPos="830.35" friendlyPos="true" lines="U6">
         <access lane="35269774#2_0" pos="78.43" length="11.29" friendlyPos="1"/>
         <access lane="374734393#7_0" pos="79.53" length="12.83" friendlyPos="1"/>
         <access lane="389705411_0" pos="4.50" length="19.85" friendlyPos="1"/>
@@ -433,14 +433,14 @@
         <access lane="4773465#1_0" pos="26.99" length="27.26" friendlyPos="1"/>
         <access lane="557076767#1_0" pos="82.35" length="35.33" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="30731497" name="U Alexanderplatz" lane="93628049#4_0" startPos="44.82" endPos="69.82" friendlyPos="true" lines="M4 M5 M6">
+    <trainStop id="30731497" name="U Alexanderplatz" lane="93628049#4_0" startPos="19.53" endPos="80.60" friendlyPos="true" lines="M4 M5 M6">
         <access lane="272810807_0" pos="0.00" length="18.25" friendlyPos="1"/>
         <access lane="346206356#0_0" pos="0.00" length="9.71" friendlyPos="1"/>
         <access lane="346206389#2_0" pos="45.22" length="16.08" friendlyPos="1"/>
         <access lane="346206393_0" pos="0.20" length="17.83" friendlyPos="1"/>
         <access lane="565537148#0_0" pos="2.01" length="13.60" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="30731508" name="S+U Alexanderplatz/Gontardstraße" lane="93628049#1_0" startPos="33.87" endPos="58.87" friendlyPos="true" lines="M4 M5 M6">
+    <trainStop id="30731508" name="S+U Alexanderplatz/Gontardstraße" lane="93628049#1_0" startPos="0.00" endPos="58.87" friendlyPos="true" lines="M4 M5 M6">
         <access lane="169195791#2_0" pos="41.77" length="13.13" friendlyPos="1"/>
         <access lane="169230291#3_0" pos="18.70" length="13.66" friendlyPos="1"/>
         <access lane="175499828#0_0" pos="0.12" length="15.34" friendlyPos="1"/>
@@ -454,7 +454,7 @@
         <access lane="521729368#0_0" pos="0.28" length="11.34" friendlyPos="1"/>
         <access lane="521729368#1_0" pos="0.27" length="5.83" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="30732068" name="Memhardstraße" lane="4791000#1_0" startPos="48.61" endPos="73.61" friendlyPos="true" lines="M2">
+    <trainStop id="30732068" name="Memhardstraße" lane="4791000#1_0" startPos="4.56" endPos="66.14" friendlyPos="true" lines="M2">
         <access lane="171829094_0" pos="5.47" length="7.77" friendlyPos="1"/>
         <access lane="171829097_0" pos="9.14" length="4.65" friendlyPos="1"/>
         <access lane="379904843#2_0" pos="0.20" length="17.80" friendlyPos="1"/>
@@ -526,19 +526,19 @@
     </busStop>
     <busStop id="3867910436" name="S+U Jannowitzbrücke" lane="156364559#0_2" startPos="26.56" endPos="41.56" friendlyPos="true" lines="N40"/>
     <busStop id="3867910438" name="Spandauer Straße/Marienkirche" lane="4773465#1_2" startPos="16.18" endPos="31.18" friendlyPos="true" lines="N8 N40 N2 N42"/>
-    <busStop id="3867910439" name="U Weinmeisterstraße" lane="23809678#4_0" startPos="30.65" endPos="45.65" friendlyPos="true" lines="N5 N2 N42">
+    <busStop id="3867910439" name="U Weinmeisterstraße" lane="23809678#4_0" startPos="35.85" endPos="42.41" friendlyPos="true" lines="N5 N2 N42">
         <access lane="-566154993_0" pos="21.92" length="15.06" friendlyPos="1"/>
         <access lane="566154992_0" pos="0.00" length="10.69" friendlyPos="1"/>
         <access lane="72463266#0_0" pos="0.00" length="7.95" friendlyPos="1"/>
         <access lane="72463266#1_0" pos="0.20" length="16.02" friendlyPos="1"/>
         <access lane="72463267#3_0" pos="6.93" length="5.41" friendlyPos="1"/>
     </busStop>
-    <busStop id="3867910441" name="U Weinmeisterstraße/Gipsstraße" lane="36892597#2_1" startPos="2.74" endPos="17.74" friendlyPos="true" lines="N65 N2 N8 N40 N42"/>
+    <busStop id="3867910441" name="U Weinmeisterstraße/Gipsstraße" lane="36892597#2_1" startPos="0.00" endPos="9.69" friendlyPos="true" lines="N65 N2 N8 N40 N42"/>
     <busStop id="3869306759" name="Deutsches Theater" lane="176043807#1_1" startPos="33.41" endPos="48.41" friendlyPos="true" lines="147"/>
     <busStop id="3869306762" name="Friedrichstraße/Reinhardtstraße" lane="111251382#2_1" startPos="7.22" endPos="22.22" friendlyPos="true" lines="147"/>
     <busStop id="3869306764" name="S+U Friedrichstraße" lane="4402228_1" startPos="0.00" endPos="15.00" friendlyPos="true" lines="147 N6"/>
-    <busStop id="3869306767" name="U Französische Straße" lane="35557143#1_1" startPos="27.77" endPos="42.77" friendlyPos="true" lines="147"/>
-    <trainStop id="3869306769" name="S+U Friedrichstraße" lane="295376548_0" startPos="91.24" endPos="291.24" friendlyPos="true" lines="U6">
+    <busStop id="3869306767" name="U Französische Straße" lane="35557143#1_1" startPos="19.76" endPos="36.67" friendlyPos="true" lines="147"/>
+    <trainStop id="3869306769" name="S+U Friedrichstraße" lane="295376548_0" startPos="117.48" endPos="229.49" friendlyPos="true" lines="U6">
         <access lane="-371919780#0_0" pos="0.20" length="11.45" friendlyPos="1"/>
         <access lane="-516398559_0" pos="105.30" length="12.76" friendlyPos="1"/>
         <access lane="190447766#2_0" pos="0.20" length="9.23" friendlyPos="1"/>
@@ -565,7 +565,7 @@
         <access lane="463829477#0_0" pos="0.00" length="10.06" friendlyPos="1"/>
         <access lane="83517336#3_0" pos="80.30" length="0.96" friendlyPos="1"/>
     </trainStop>
-    <busStop id="3928759794" name="U Oranienburger Tor" lane="388702041#10_0" startPos="37.04" endPos="52.04" friendlyPos="true" lines="N6">
+    <busStop id="3928759794" name="U Oranienburger Tor" lane="388702041#10_0" startPos="0.00" endPos="52.04" friendlyPos="true" lines="N6">
         <access lane="35269774#2_0" pos="98.58" length="15.41" friendlyPos="1"/>
         <access lane="35269774#3_0" pos="0.00" length="13.00" friendlyPos="1"/>
         <access lane="374734393#7_0" pos="105.99" length="13.68" friendlyPos="1"/>
@@ -573,14 +573,14 @@
         <access lane="521729368#1_0" pos="0.27" length="11.20" friendlyPos="1"/>
     </busStop>
     <busStop id="4163212867" name="S+U Alexanderplatz/Memhardstraße" lane="112128419#2_1" startPos="71.04" endPos="86.04" friendlyPos="true" lines="N42"/>
-    <trainStop id="4655287360" name="U Weinmeisterstraße" lane="381201610_0" startPos="1301.30" endPos="1501.30" friendlyPos="true" lines="U8">
+    <trainStop id="4655287360" name="U Weinmeisterstraße" lane="381201610_0" startPos="1283.33" endPos="1414.40" friendlyPos="true" lines="U8">
         <access lane="-24241790#2_0" pos="149.78" length="1.70" friendlyPos="1"/>
         <access lane="24241790#1_0" pos="33.27" length="14.30" friendlyPos="1"/>
         <access lane="380365953_0" pos="0.20" length="32.62" friendlyPos="1"/>
         <access lane="380365962_0" pos="0.00" length="20.66" friendlyPos="1"/>
         <access lane="72463267#3_0" pos="59.55" length="33.70" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="4655287361" name="U Weinmeisterstraße" lane="379102293#1_0" startPos="1678.74" endPos="1878.74" friendlyPos="true" lines="U8">
+    <trainStop id="4655287361" name="U Weinmeisterstraße" lane="379102293#1_0" startPos="1660.31" endPos="1790.75" friendlyPos="true" lines="U8">
         <access lane="-24241790#2_0" pos="44.11" length="11.72" friendlyPos="1"/>
         <access lane="24241790#1_0" pos="138.98" length="0.88" friendlyPos="1"/>
         <access lane="380365952_0" pos="0.00" length="19.61" friendlyPos="1"/>
@@ -594,7 +594,7 @@
         <access lane="171826987#3_0" pos="0.00" length="17.04" friendlyPos="1"/>
         <access lane="171826987#4_0" pos="0.00" length="18.62" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="474368351" name="S Friedrichstraße" lane="465376248_0" startPos="539.61" endPos="739.61" friendlyPos="true" lines="S1 S2 S25 S26">
+    <trainStop id="474368351" name="S Friedrichstraße" lane="465376248_0" startPos="576.56" endPos="739.61" friendlyPos="true" lines="S1 S2 S25 S26">
         <access lane="-195105328#0_0" pos="8.46" length="26.77" friendlyPos="1"/>
         <access lane="107747047#3_0" pos="45.72" length="19.77" friendlyPos="1"/>
         <access lane="24243056_0" pos="45.54" length="11.04" friendlyPos="1"/>
@@ -623,7 +623,7 @@
         <access lane="533594857_0" pos="74.51" length="18.01" friendlyPos="1"/>
         <access lane="533594858#1_0" pos="6.17" length="30.49" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="990017251" name="U Oranienburger Tor" lane="388702047#2_0" startPos="25.23" endPos="50.23" friendlyPos="true" lines="12 M1">
+    <trainStop id="990017251" name="U Oranienburger Tor" lane="388702047#2_0" startPos="2.79" endPos="50.23" friendlyPos="true" lines="12 M1">
         <access lane="374734389#2_0" pos="54.09" length="21.13" friendlyPos="1"/>
         <access lane="374734394#10_0" pos="23.66" length="20.62" friendlyPos="1"/>
         <access lane="374734394#1_0" pos="10.18" length="11.63" friendlyPos="1"/>

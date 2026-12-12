@@ -19,6 +19,9 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
+#include <utility>
+
 #include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/StringUtils.h>
 #include <utils/sysframe/XMLHelpers.h>
@@ -87,6 +90,18 @@ NBPTStop::getPosition() const {
 void
 NBPTStop::mirrorX() {
     myPosition.mul(1, -1);
+    const bool hasPlatformPolygon = std::any_of(myPlatformCands.begin(), myPlatformCands.end(),
+    [](const NBPTPlatform& platform) {
+        return !platform.getShape().empty();
+    });
+    if (hasPlatformPolygon) {
+        for (NBPTPlatform& platform : myPlatformCands) {
+            platform.mirrorX();
+        }
+    }
+    if (myPlatform && !myPlatform->getShape().empty()) {
+        myPlatform->mirrorX();
+    }
 }
 
 
@@ -141,6 +156,9 @@ NBPTStop::reshiftPosition(const double offsetX, const double offsetY) {
     for (NBPTPlatform& platformCand : myPlatformCands) {
         platformCand.reshiftPosition(offsetX, offsetY);
     }
+    if (myPlatform) {
+        myPlatform->reshiftPosition(offsetX, offsetY);
+    }
 }
 
 
@@ -152,13 +170,49 @@ NBPTStop::getPermissions() const {
 
 void
 NBPTStop::addPlatformCand(NBPTPlatform platform) {
-    myPlatformCands.push_back(platform);
+    myPlatformCands.push_back(std::move(platform));
 }
 
 
 const std::vector<NBPTPlatform>&
 NBPTStop::getPlatformCands() {
     return myPlatformCands;
+}
+
+
+void
+NBPTStop::setPlatform(const NBPTPlatform& platform) {
+    myPlatform = platform;
+    if (platform.getShape().empty()) {
+        myPTStopLength = platform.getLength();
+    }
+}
+
+
+const NBPTPlatform*
+NBPTStop::getPlatform() const {
+    if (myPlatform) {
+        return &*myPlatform;
+    }
+    const NBPTPlatform* closest = nullptr;
+    double minDistance = std::numeric_limits<double>::max();
+    for (const NBPTPlatform& platform : myPlatformCands) {
+        const double distance = myPosition.distanceSquaredTo2D(platform.getPos());
+        if (distance < minDistance) {
+            minDistance = distance;
+            closest = &platform;
+        }
+    }
+    return closest;
+}
+
+
+void
+NBPTStop::copyPlatformShape(const NBPTStop& stop) {
+    const NBPTPlatform* platform = stop.getPlatform();
+    if (platform != nullptr && !platform->getShape().empty()) {
+        setPlatform(*platform);
+    }
 }
 
 
@@ -216,13 +270,32 @@ NBPTStop::findLaneAndComputeBusStopExtent(const NBEdge* edge) {
         if (laneNr != -1) {
             myLaneId = edge->getLaneID(laneNr);
             const PositionVector& shape = edge->getLaneShape(laneNr);
-            double offset = shape.nearest_offset_to_point2D(getPosition(), false);
             const double edgeLength = edge->getFinalLength();
-            offset *= edgeLength / shape.length2D();
             if (wasLoaded()) {
                 myStartPos = myGivenStartPos;
                 myEndPos = myStartPos + myPTStopLength;
             } else {
+                const double shapeLength = shape.length2D();
+                const double scale = edgeLength / shapeLength;
+                const NBPTPlatform* platform = getPlatform();
+                if (platform != nullptr && !platform->getShape().empty()) {
+                    double startOffset = shapeLength;
+                    double endOffset = 0;
+                    for (const Position& vertex : platform->getShape()) {
+                        const double offset = shape.nearest_offset_to_point2D(vertex, false);
+                        if (offset >= 0) {
+                            startOffset = MIN2(startOffset, offset);
+                            endOffset = MAX2(endOffset, offset);
+                        }
+                    }
+                    if ((endOffset - startOffset) * scale > POSITION_EPS) {
+                        myStartPos = startOffset * scale;
+                        myEndPos = endOffset * scale;
+                        myPTStopLength = myEndPos - myStartPos;
+                        return true;
+                    }
+                }
+                const double offset = shape.nearest_offset_to_point2D(getPosition(), false) * scale;
                 myStartPos = MAX2(0.0, offset - myPTStopLength / 2.);
                 myEndPos = MIN2(myStartPos + myPTStopLength, edgeLength);
                 double missing = myPTStopLength - (myEndPos - myStartPos);
