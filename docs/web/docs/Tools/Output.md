@@ -122,6 +122,14 @@ Example usage:
 python tools\output\generateDetectors.py -n .net.net.xml -o detectors.add.xml --detector-type instantInductionLoop
 ```
 
+Use **--detector-type E3** to create one [entry-exit detector](../Simulation/Output/Multi-Entry-Exit_Detectors_(E3).md) across the selected lanes of each edge. The detector counts vehicles that enter on one selected lane and leave on another.
+
+```sh
+python tools/output/generateDetectors.py -n network.net.xml -o detectors.add.xml --detector-type E3
+```
+
+The default section length is 1 m. Set **--length** to use a different extent. **--relpos** sets the start of the section. The tool moves the section back when needed to fit within the lane. Keep the default lane probability and use **--edge-probability** to sample complete cross-sections.
+
 Execute the *generateDetectors.py* script with *--help* option to get details about additional options.
 
 ## generateTLSE1Detectors.py
