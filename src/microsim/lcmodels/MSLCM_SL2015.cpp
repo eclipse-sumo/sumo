@@ -1591,7 +1591,8 @@ MSLCM_SL2015::_wantsChangeSublane(
                 vMin *= (1 - myLaneDiscipline);
             }
             double relativeGain = (vMin - defaultNextSpeed) / MAX2(vMin, RELGAIN_NORMALIZATION_MIN_SPEED);
-            double currentLatDist = sublaneSides[i] - rightVehSide;
+            const double subAlignDist = sublaneSides[i] - rightVehSide;
+            double currentLatDist = subAlignDist;
             if ((laneOffset == 0 && (currentLatDist > maxLatDist || currentLatDist < minLatDist))
                     || (laneOffset < 0 && currentLatDist > maxLatDist)
                     || (laneOffset > 0 && currentLatDist < minLatDist)) {
@@ -1603,6 +1604,12 @@ MSLCM_SL2015::_wantsChangeSublane(
                 continue;
             }
             currentLatDist = MIN2(MAX2(currentLatDist, minLatDist), maxLatDist);
+            // Bounds for the current lane and its selected neighbor can reverse
+            // a shift when the vehicle already overlaps another available lane.
+            if ((currentLatDist > 0 && subAlignDist <= 0 && (alternatives & LCA_RIGHT) != 0)
+                    || (currentLatDist < 0 && subAlignDist >= 0 && (alternatives & LCA_LEFT) != 0)) {
+                relativeGain = 0;
+            }
             if (currentLatDist > 0 && myVehicle.getLane()->getBidiLane() != nullptr) {
                 // penalize overtaking on the left if the lane is used in both
                 // directions
@@ -1640,7 +1647,6 @@ MSLCM_SL2015::_wantsChangeSublane(
             } else if (currentLatDist > NUMERICAL_EPS * myVehicle.getActionStepLengthSecs()) {
                 maxGainLeft = MAX2(maxGainLeft, relativeGain);
             }
-            const double subAlignDist = sublaneSides[i] - rightVehSide;
             if (fabs(subAlignDist) < fabs(latDistNice)) {
                 latDistNice = subAlignDist;
 #ifdef DEBUG_WANTSCHANGE
