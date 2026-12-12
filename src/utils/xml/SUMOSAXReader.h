@@ -28,7 +28,7 @@
 #include <xercesc/sax2/SAX2XMLReader.hpp>
 #include <xercesc/sax/EntityResolver.hpp>
 #include <xercesc/sax/InputSource.hpp>
-#include "SUMOXMLDefinitions.h"
+#include <utils/common/SUMOXMLDefinitions.h>
 
 
 // ===========================================================================
