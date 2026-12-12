@@ -131,7 +131,8 @@ public:
     template <class T>
     static void writeAttr(std::ostream& into, const SumoXMLAttr attr, const T& val, const bool escape) {
         UNUSED_PARAMETER(escape);
-        into << " " << toString(attr) << "=\"" << toString(val, into.precision()) << "\"";
+        writeAttributePrefix(into, attr);
+        into << toString(val, into.precision()) << "\"";
     }
 
     /// @brief typed overloads (non-template) -- picked by overload resolution over the template
@@ -139,7 +140,8 @@ public:
     static void writeAttr(std::ostream& into, const SumoXMLAttr attr, const std::string& val, const bool escape);
 
     void writeTime(std::ostream& into, const SumoXMLAttr attr, const SUMOTime val) {
-        into << " " << toString(attr) << "=\"" << time2string(val) << "\"";
+        writeAttributePrefix(into, attr);
+        into << time2string(val) << "\"";
     }
 
     bool wroteHeader() const {
@@ -147,6 +149,9 @@ public:
     }
 
 private:
+    /// @brief writes the name and opening quote for a known attribute
+    static void writeAttributePrefix(std::ostream& into, SumoXMLAttr attr);
+
     /// @brief writes the XML declaration and optionally the configuration comment
     static std::function<void(std::ostream&, bool)> myHeaderWriter;
 

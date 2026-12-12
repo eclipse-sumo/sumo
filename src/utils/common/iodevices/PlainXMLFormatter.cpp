@@ -120,8 +120,29 @@ PlainXMLFormatter::writeAttr(std::ostream& into, const std::string& attr, const 
 
 
 void
+PlainXMLFormatter::writeAttributePrefix(std::ostream& into, const SumoXMLAttr attr) {
+    // Cache the complete prefix so the common path needs only one stream insertion.
+    static const auto prefixes = [] {
+        auto result = SUMOXMLDefinitions::Attrs.getStrings();
+        for (std::string& prefix : result) {
+            prefix.insert(0, " ");
+            prefix += "=\"";
+        }
+        return result;
+    }();
+    const auto index = static_cast<std::size_t>(attr);
+    if (index < prefixes.size() && into.width() == 0) {
+        into << prefixes[index];
+    } else {
+        into << " " << toString(attr) << "=\"";
+    }
+}
+
+
+void
 PlainXMLFormatter::writeAttr(std::ostream& into, const SumoXMLAttr attr, const std::string& val, const bool escape) {
-    into << " " << toString(attr) << "=\"" << (escape ? StringUtils::escapeXML(val) : val) << "\"";
+    writeAttributePrefix(into, attr);
+    into << (escape ? StringUtils::escapeXML(val) : val) << "\"";
 }
 
 
