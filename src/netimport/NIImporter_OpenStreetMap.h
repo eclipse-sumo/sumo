@@ -26,6 +26,7 @@
 
 #include <string>
 #include <map>
+#include <optional>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/Parameterised.h>
@@ -240,6 +241,8 @@ protected:
         double myMaxSpeedBackward;
         /// @brief direction-neutral base maximum speed (maxspeed / maxspeed:type / zone:maxspeed) in m/s, or MAXSPEED_UNGIVEN
         double myMaxSpeedBase;
+        /// @brief Signed percent grade along the original OSM way
+        std::optional<double> myGrade;
         /// @brief Extra permissions added from tags instead of highway type
         SVCPermissions myExtraAllowed;
         /// @brief Extra permissions prohibited from tags instead of highway type
