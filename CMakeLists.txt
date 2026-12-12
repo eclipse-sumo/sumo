@@ -325,14 +325,11 @@ if (APPLE)
 endif (APPLE)
 
 if (WIN32)
-    if (GNU_COMPILER AND WIN32)
-        # Specifically define variable WIN32 for compilations under windows (due an error in Shawn)
+    # Boost.Process requires at least the Windows 7 API.
+    add_compile_definitions(_WIN32_WINNT=0x0601 WIN32_LEAN_AND_MEAN NOMINMAX)
+    if (GNU_COMPILER)
         option(USE_MINGW_64BITS "Use 64 bits libraries for the compilation with MinGW" true)
-        add_compile_definitions(_WIN32_WINNT=0x0501 WIN32_LEAN_AND_MEAN NOMINMAX)
         set(MINGW32 1)
-    else ()
-        # 0x0601 is the Windows 7 API which is the minimum for boost process support
-        add_compile_definitions(_WIN32_WINNT=0x0601 WIN32_LEAN_AND_MEAN NOMINMAX)
     endif ()
 endif()
 
