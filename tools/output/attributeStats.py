@@ -77,15 +77,10 @@ def get_options():
         options.element = options.element.split(',')
 
     if options.fast:
-        if options.attribute is None:
-            print("Parsing all attributes is not supported when using option --fast")
-            sys.exit()
-        if options.element is None:
-            print("Parsing all elements is not supported when using option --fast")
-            sys.exit()
-        if len(options.element) > 1:
-            print("Parsing multiple elements is not supported when using option --fast")
-            sys.exit()
+        if not options.attribute:
+            op.exit(2, "Error: --fast requires --attribute\n")
+        if not options.element or len(options.element) != 1:
+            op.exit(2, "Error: --fast requires exactly one element in --element\n")
 
     return options
 
