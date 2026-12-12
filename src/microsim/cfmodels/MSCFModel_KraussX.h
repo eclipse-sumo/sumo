@@ -21,7 +21,7 @@
 #include <config.h>
 
 #include "MSCFModel_Krauss.h"
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 
 
 // ===========================================================================

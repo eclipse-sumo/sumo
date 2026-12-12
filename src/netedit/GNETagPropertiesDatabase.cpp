@@ -2465,6 +2465,7 @@ GNETagPropertiesDatabase::fillWireElements() {
         // set attribute properties
         fillIDAttribute(myTagProperties[currentTag], true);
 
+        // Wire creation uses the parent and consecutive lane selectors.
         new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_SUBSTATIONID,
                                    GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::UNIQUE,
                                    GNEAttributeProperties::Edit::EDITMODE,
