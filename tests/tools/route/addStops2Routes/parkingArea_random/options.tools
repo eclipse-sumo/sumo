@@ -1,0 +1,2 @@
+-o out.rou.xml -n input_net.net.xml -r input_routes.rou.xml
+--duration 20 --parking-areas input_additional.add.xml --reledge random --seed 4
