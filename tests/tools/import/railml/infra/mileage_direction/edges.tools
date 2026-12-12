@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-12 16:08:26.735403 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0292-bdf88e87b69b
+<!-- generated on 2026-12-12 16:09:02.507251 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0292-bdf88e87b69b
 <configuration>
     <infile value="input_data.xml"/>
     <output-basename value="out"/>
@@ -8,7 +8,7 @@
 -->
 
 <edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
-    <edge id="falling" from="fallingBegin" to="fallingEnd" shape="1300.0,0.0 1400.0,0.0 1600.0,0.0" type="None" distance="1300.0" length="300.0">
+    <edge id="falling" from="fallingBegin" to="fallingEnd" shape="1300.0,0.0 1200.0,0.0 1000.0,0.0" type="None" distance="-1300.0" length="300.0">
         <split id="fallingSignal" pos="100.0" type="rail_signal"/>
     </edge>
     <edge id="raising" from="raisingBegin" to="raisingEnd" shape="1800.0,200.0 2100.0,200.0" type="None" distance="1800.0" length="300.0">
