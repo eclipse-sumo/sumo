@@ -1,0 +1,40 @@
+<edges>
+    <edge id="aw" from="autoW" to="automatic" allow="rail" speed="20" spreadType="center"/>
+    <edge id="ae" from="automatic" to="autoE" allow="rail" speed="20" spreadType="center"/>
+    <edge id="an" from="autoN" to="automatic" allow="passenger" speed="13.89"/>
+    <edge id="as" from="automatic" to="autoS" allow="passenger" speed="13.89"/>
+    <edge id="-an" from="automatic" to="autoN" allow="passenger" speed="13.89"/>
+    <edge id="-as" from="autoS" to="automatic" allow="passenger" speed="13.89"/>
+    <edge id="ew" from="explicitW" to="explicit" allow="rail" speed="20" spreadType="center"/>
+    <edge id="ee" from="explicit" to="explicitE" allow="rail" speed="20" spreadType="center"/>
+    <edge id="en" from="explicitN" to="explicit" allow="passenger" speed="13.89"/>
+    <edge id="es" from="explicit" to="explicitS" allow="passenger" speed="13.89"/>
+    <edge id="sw" from="sharedW" to="shared" allow="rail" speed="20" spreadType="center"/>
+    <edge id="se" from="shared" to="sharedE" allow="rail" speed="20" spreadType="center"/>
+    <edge id="sn" from="sharedN" to="shared" allow="passenger tram" speed="13.89"/>
+    <edge id="ss" from="shared" to="sharedS" allow="passenger tram" speed="13.89"/>
+    <edge id="fw" from="forkW" to="fork" allow="rail" speed="20" spreadType="center"/>
+    <edge id="fe" from="fork" to="forkE" allow="rail" speed="20" spreadType="center"/>
+    <edge id="fn" from="forkN" to="fork" allow="passenger" speed="13.89"/>
+    <edge id="fs" from="fork" to="forkS" allow="passenger" speed="13.89"/>
+    <edge id="side" from="fork" to="forkSide" allow="passenger" speed="13.89"/>
+    <edge id="bw" from="blockedW" to="blocked" allow="rail" speed="20" spreadType="center"/>
+    <edge id="be" from="blocked" to="blockedE" allow="rail" speed="20" spreadType="center"/>
+    <edge id="bn" from="blockedN" to="blocked" allow="passenger" speed="13.89"/>
+    <edge id="bs" from="blocked" to="blockedS" allow="passenger" speed="13.89"/>
+    <edge id="uw" from="unrestrictedW" to="unrestricted" allow="rail" speed="20" spreadType="center"/>
+    <edge id="ue" from="unrestricted" to="unrestrictedE" allow="rail" speed="20" spreadType="center"/>
+    <edge id="un" from="unrestrictedN" to="unrestricted" speed="13.89"/>
+    <edge id="us" from="unrestricted" to="unrestrictedS" speed="13.89"/>
+    <edge id="mw" from="mergeW" to="merge" allow="rail" speed="20" spreadType="center"/>
+    <edge id="me" from="merge" to="mergeE" allow="rail" speed="20" spreadType="center"/>
+    <edge id="mn" from="mergeN" to="merge" allow="passenger" speed="13.89"/>
+    <edge id="ms" from="merge" to="mergeS" allow="passenger" speed="13.89"/>
+    <edge id="mside" from="mergeSide" to="merge" allow="passenger" speed="13.89"/>
+    <edge id="cw" from="crossroadsW" to="crossroads" allow="rail" speed="20" spreadType="center"/>
+    <edge id="ce" from="crossroads" to="crossroadsE" allow="rail" speed="20" spreadType="center"/>
+    <edge id="cn" from="crossroadsN" to="crossroads" allow="passenger" speed="13.89"/>
+    <edge id="cs" from="crossroads" to="crossroadsS" allow="passenger" speed="13.89"/>
+    <edge id="cne" from="crossroadsNE" to="crossroads" allow="passenger" speed="13.89"/>
+    <edge id="csw" from="crossroads" to="crossroadsSW" allow="passenger" speed="13.89"/>
+</edges>
