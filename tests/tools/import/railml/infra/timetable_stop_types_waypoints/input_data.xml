@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+    <infrastructure id="infra">
+        <tracks>
+            <track id="main" mainDir="up">
+                <trackTopology>
+                    <trackBegin id="west" pos="0" absPos="0"><bufferStop id="westBuffer"/></trackBegin>
+                    <trackEnd id="east" pos="3200" absPos="3200"><bufferStop id="eastBuffer"/></trackEnd>
+                    <crossSections>
+                        <crossSection id="fromTrack" ocpRef="origin" pos="200"/>
+                        <crossSection id="junctionTrack" ocpRef="junction" pos="800"/>
+                        <crossSection id="throughTrack" ocpRef="through" pos="1300"/>
+                        <crossSection id="sidingTrack" ocpRef="siding" pos="1700"/>
+                        <crossSection id="postTrack" ocpRef="halt" pos="2300"/>
+                        <crossSection id="destinationTrack" ocpRef="destination" pos="2900"/>
+                    </crossSections>
+                </trackTopology>
+            </track>
+        </tracks>
+        <operationControlPoints>
+            <ocp id="origin" name="Origin"><propOperational operationalType="station"/></ocp>
+            <ocp id="junction" name="Junction"><propOperational operationalType="junction"/></ocp>
+            <ocp id="through" name="Through"><propOperational operationalType="blockPost"/></ocp>
+            <ocp id="siding" name="Siding"><propOperational operationalType="siding"/></ocp>
+            <ocp id="halt" name="Halt"><propOperational operationalType="blockPost"/></ocp>
+            <ocp id="destination" name="Destination"><propOperational operationalType="station"/></ocp>
+        </operationControlPoints>
+    </infrastructure>
+    <timetable id="tt">
+        <timetablePeriods>
+            <timetablePeriod id="period" startDate="2026-12-11" endDate="2026-12-11"/>
+        </timetablePeriods>
+        <operatingPeriods>
+            <operatingPeriod id="daily" timetablePeriodRef="period" bitMask="1"/>
+        </operatingPeriods>
+        <trainParts>
+            <trainPart id="run" timetablePeriodRef="period">
+                <operatingPeriodRef ref="daily"/>
+                <ocpsTT>
+                    <ocpTT sequence="1" ocpRef="origin" ocpType="stop">
+                        <times scope="scheduled" departure="08:00:00"/>
+                    </ocpTT>
+                    <ocpTT sequence="2" ocpRef="junction" ocpType="stop">
+                        <times scope="scheduled" arrival="08:02:00" departure="08:03:00"/>
+                    </ocpTT>
+                    <ocpTT sequence="3" ocpRef="through" ocpType="pass">
+                        <times scope="scheduled" arrival="08:04:00" departure="08:04:00"/>
+                    </ocpTT>
+                    <ocpTT sequence="4" ocpRef="siding" ocpType="stop">
+                        <times scope="scheduled" arrival="08:06:00" departure="08:07:00"/>
+                    </ocpTT>
+                    <ocpTT sequence="5" ocpRef="halt" ocpType="stop">
+                        <times scope="scheduled" arrival="08:09:00" departure="08:10:00"/>
+                    </ocpTT>
+                    <ocpTT sequence="6" ocpRef="destination" ocpType="stop">
+                        <times scope="scheduled" arrival="08:12:00"/>
+                    </ocpTT>
+                </ocpsTT>
+            </trainPart>
+        </trainParts>
+        <trains>
+            <train id="service" type="operational">
+                <trainPartSequence sequence="1"><trainPartRef ref="run" position="1"/></trainPartSequence>
+            </train>
+        </trains>
+    </timetable>
+</railml>

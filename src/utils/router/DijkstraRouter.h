@@ -85,6 +85,7 @@ public:
                    const bool havePermissions = false, const bool haveRestrictions = false) :
         SUMOAbstractRouter<E, V>("DijkstraRouter", unbuildIsWarning, effortOperation, ttOperation, havePermissions, haveRestrictions),
         mySilent(silent), myExternalEffort(calc) {
+        this->myEdgeInfos.reserve(edges.size());
         for (typename std::vector<E*>::const_iterator i = edges.begin(); i != edges.end(); ++i) {
             this->myEdgeInfos.push_back(typename SUMOAbstractRouter<E, V>::EdgeInfo(*i));
         }
@@ -260,6 +261,7 @@ private:
         SUMOAbstractRouter<E, V>("DijkstraRouter", unbuildIsWarning, effortOperation, ttOperation, havePermissions, haveRestrictions),
         mySilent(silent),
         myExternalEffort(calc) {
+        this->myEdgeInfos.reserve(edgeInfos.size());
         for (const auto& edgeInfo : edgeInfos) {
             this->myEdgeInfos.push_back(typename SUMOAbstractRouter<E, V>::EdgeInfo(edgeInfo.edge));
         }

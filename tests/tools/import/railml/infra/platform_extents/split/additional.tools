@@ -46,6 +46,7 @@
         <param key="kmDir" value="down"/>
         <param key="ocp" value="a"/>
         <param key="ocpName" value="Station A"/>
+        <param key="ocpType" value="station"/>
         <param key="platformHeight" value="550"/>
         <param key="platformName" value="Main &amp; West"/>
         <param key="platformSide" value="right"/>
@@ -55,18 +56,21 @@
         <param key="kmDir" value="down"/>
         <param key="ocp" value="b"/>
         <param key="ocpName" value="Station B"/>
+        <param key="ocpType" value="station"/>
     </trainStop>
     <trainStop id="-tr@c" name="C" lane="-tr_0" startPos="500.00" endPos="700.00" friendlyPos="true">
         <param key="km" value="3000"/>
         <param key="kmDir" value="down"/>
         <param key="ocp" value="c"/>
         <param key="ocpName" value="Station C"/>
+        <param key="ocpType" value="station"/>
     </trainStop>
     <trainStop id="tr@a" name="A" lane="tr.510_0" startPos="0.00" endPos="110.00" friendlyPos="true">
         <param key="km" value="1635"/>
         <param key="kmDir" value="up"/>
         <param key="ocp" value="a"/>
         <param key="ocpName" value="Station A"/>
+        <param key="ocpType" value="station"/>
         <param key="platformHeight" value="550"/>
         <param key="platformName" value="Main &amp; West"/>
         <param key="platformSide" value="right"/>
@@ -76,6 +80,7 @@
         <param key="kmDir" value="up"/>
         <param key="ocp" value="b"/>
         <param key="ocpName" value="Station B"/>
+        <param key="ocpType" value="station"/>
         <param key="platformSide" value="left"/>
     </trainStop>
     <trainStop id="tr@c" name="C" lane="tr.510_0" startPos="1189.93" endPos="1389.93" friendlyPos="true">
@@ -83,5 +88,6 @@
         <param key="kmDir" value="up"/>
         <param key="ocp" value="c"/>
         <param key="ocpName" value="Station C"/>
+        <param key="ocpType" value="station"/>
     </trainStop>
 </additional>
