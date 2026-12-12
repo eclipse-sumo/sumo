@@ -1,0 +1,4 @@
+pyautogui_start_stop
+
+# Share a viewport between running SUMO GUI instances
+shared_viewport
