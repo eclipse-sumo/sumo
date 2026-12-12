@@ -118,7 +118,9 @@ jobs:
         # jupedsim was installed into /usr/local by the dependency script
         find /usr/local \( -type f -o -type l \) -newer jupedsim.marker > jupedsim-files.txt
         tar -cPf jupedsim.tar -T jupedsim-files.txt
-        tar -I zstd -cf ${{ matrix.os }}-${{ matrix.compiler }}-build.tar.zst --exclude=sumo/.git --exclude=sumo/cmake-build sumo jupedsim.tar
+        tar -I zstd -cf ${{ matrix.os }}-${{ matrix.compiler }}-build.tar.zst \
+          --exclude=sumo/.git --exclude=sumo/cmake-build --exclude=sumo/docs/web/docs/images \
+          sumo jupedsim.tar
 
     - name: Uploading build for test jobs
       if: matrix.build_type == 'full'
