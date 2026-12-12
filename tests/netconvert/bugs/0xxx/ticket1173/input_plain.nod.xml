@@ -1,0 +1,5 @@
+<nodes>
+    <node id="west" x="0" y="0" type="dead_end"/>
+    <node id="center" x="100" y="0" type="priority" shape="90,20 110,20 110,30 90,30"/>
+    <node id="east" x="200" y="0" type="dead_end"/>
+</nodes>
