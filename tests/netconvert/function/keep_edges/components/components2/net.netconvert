@@ -118,11 +118,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ12" type="priority" x="100.70" y="69.93" incLanes="gneE9_0 -gneE10_0" intLanes="" shape="97.78,71.79 104.08,70.70 103.58,69.07 103.19,68.34 102.70,67.68 102.11,67.08 101.43,66.54">
+    <junction id="gneJ12" type="priority" x="100.70" y="69.93" incLanes="gneE9_0 -gneE10_0" intLanes="" shape="104.08,70.70 103.58,69.07 103.19,68.34 102.70,67.68 102.11,67.08 101.43,66.54 97.78,71.79">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ13" type="priority" x="0.00" y="0.00" incLanes="gneE10_0" intLanes="" shape="0.00,0.00 -1.83,2.63 -0.00,0.00">
+    <junction id="gneJ13" type="priority" x="0.00" y="0.00" incLanes="gneE10_0" intLanes="" shape="-0.00,0.00 1.83,-2.63 -1.83,2.63">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="gneJ41" type="priority" x="1760.48" y="1141.27" incLanes="-gneE29_0 gneE35_0" intLanes="" shape="1764.26,1141.39 1758.96,1137.81 1758.01,1144.13 1760.48,1144.10 1761.57,1143.75 1762.56,1143.18 1763.46,1142.40">
@@ -137,7 +137,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ44" type="priority" x="1592.38" y="732.96" incLanes="gneE31_0 -gneE32_0" intLanes="" shape="1592.88,736.33 1594.16,730.06 1592.51,729.80 1591.91,729.82 1591.33,729.97 1590.67,730.26 1589.83,730.70">
+    <junction id="gneJ44" type="priority" x="1592.38" y="732.96" incLanes="gneE31_0 -gneE32_0" intLanes="" shape="1594.16,730.06 1592.51,729.80 1591.91,729.82 1591.33,729.97 1590.67,730.26 1589.83,730.70 1592.88,736.33">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>

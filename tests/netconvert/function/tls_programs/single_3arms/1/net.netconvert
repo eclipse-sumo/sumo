@@ -128,13 +128,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="7" response="000011000" foes="000011110" cont="1"/>
         <request index="8" response="000010001" foes="000010001" cont="1"/>
     </junction>
-    <junction id="n5" type="priority" x="146.00" y="272.00" incLanes="e16_0" intLanes=":n5_0_0" shape="146.00,272.00 149.09,271.16 146.00,272.00">
+    <junction id="n5" type="priority" x="146.00" y="272.00" incLanes="e16_0" intLanes=":n5_0_0" shape="146.00,272.00 142.91,272.84 149.09,271.16">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="n6" type="priority" x="219.43" y="0.00" incLanes="e15_0" intLanes=":n6_0_0" shape="219.43,0.00 217.92,-2.82 219.43,0.00">
+    <junction id="n6" type="priority" x="219.43" y="0.00" incLanes="e15_0" intLanes=":n6_0_0" shape="222.46,5.64 217.92,-2.82 219.43,0.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="n8" type="priority" x="0.00" y="101.50" incLanes="e1_0" intLanes=":n8_0_0" shape="0.00,101.50 1.08,104.51 0.00,101.50">
+    <junction id="n8" type="priority" x="0.00" y="101.50" incLanes="e1_0" intLanes=":n8_0_0" shape="0.00,101.50 -2.16,95.47 1.08,104.51">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

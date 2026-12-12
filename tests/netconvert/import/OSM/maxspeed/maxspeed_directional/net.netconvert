@@ -214,7 +214,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="6"  state="rrryyyGrr"/>
     </tlLogic>
 
-    <junction id="1200460322" type="priority" x="1428.38" y="669.38" incLanes="-734152397#1_0" intLanes=":1200460322_0_0" shape="1428.38,669.38 1428.59,672.57 1428.38,669.38">
+    <junction id="1200460322" type="priority" x="1428.38" y="669.38" incLanes="-734152397#1_0" intLanes=":1200460322_0_0" shape="1428.17,666.19 1428.59,672.57 1428.38,669.38">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="1572963810" type="priority" x="1690.17" y="723.62" incLanes="143742581_0" intLanes=":1572963810_0_0" shape="1691.00,725.00 1689.61,722.11 1689.34,722.25 1690.73,725.12">
@@ -236,10 +236,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="253943529" type="dead_end" x="3257.34" y="0.00" incLanes="143742579_0" intLanes="" shape="3256.62,-1.43 3258.06,1.43"/>
-    <junction id="254100384" type="priority" x="1111.41" y="1010.39" incLanes="505362194_0" intLanes=":254100384_0_0" shape="1111.41,1010.39 1112.80,1013.27 1111.41,1010.39">
+    <junction id="254100384" type="priority" x="1111.41" y="1010.39" incLanes="505362194_0" intLanes=":254100384_0_0" shape="1111.41,1010.39 1110.02,1007.51 1112.80,1013.27">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="288269678" type="priority" x="2041.28" y="567.88" incLanes="-43167423_0" intLanes=":288269678_0_0" shape="2041.28,567.88 2039.91,564.99 2041.28,567.88">
+    <junction id="288269678" type="priority" x="2041.28" y="567.88" incLanes="-43167423_0" intLanes=":288269678_0_0" shape="2041.28,567.88 2042.65,570.77 2039.91,564.99 2041.28,567.88">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="3893241166" type="dead_end" x="1806.13" y="689.24" incLanes="734241891#3_0" intLanes="" shape="1806.28,690.23 1805.98,688.25"/>

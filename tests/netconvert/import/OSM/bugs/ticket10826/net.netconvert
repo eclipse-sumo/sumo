@@ -763,7 +763,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="2" response="000" foes="000" cont="0"/>
     </junction>
     <junction id="34556996" type="dead_end" x="164.94" y="222.16" incLanes="" intLanes="" shape="169.71,222.66 160.17,221.66"/>
-    <junction id="35962316" type="priority" x="139.91" y="77.39" incLanes="-396516546#1_0 396516546#0_0" intLanes=":35962316_0_0 :35962316_1_0" shape="139.21,80.52 141.13,74.42 140.75,74.30 140.61,74.27 140.47,74.24 140.31,74.21 140.08,74.18">
+    <junction id="35962316" type="priority" x="139.91" y="77.39" incLanes="-396516546#1_0 396516546#0_0" intLanes=":35962316_0_0 :35962316_1_0" shape="141.13,74.42 140.75,74.30 140.61,74.27 140.47,74.24 140.31,74.21 140.08,74.18 139.21,80.52">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
@@ -788,7 +788,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="000" cont="0"/>
         <request index="2" response="000" foes="000" cont="0"/>
     </junction>
-    <junction id="3993282689" type="priority" x="0.00" y="63.27" incLanes="-396516546#0_0" intLanes=":3993282689_0_0" shape="0.00,63.27 -1.12,66.27 -0.00,63.27">
+    <junction id="3993282689" type="priority" x="0.00" y="63.27" incLanes="-396516546#0_0" intLanes=":3993282689_0_0" shape="0.00,63.27 1.12,60.27 -1.12,66.27 -0.00,63.27">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="51519926" type="dead_end" x="214.99" y="10.71" incLanes="" intLanes="" shape="213.40,10.50 216.58,10.92"/>
@@ -826,7 +826,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="3" response="00000" foes="00000" cont="0"/>
         <request index="4" response="00000" foes="00000" cont="0"/>
     </junction>
-    <junction id="5426362256" type="traffic_light" x="178.16" y="93.75" incLanes="-396516546#3_0 396516546#2_0" intLanes=":5426362256_0_0 :5426362256_1_0" shape="176.73,96.61 179.76,90.98 179.42,90.81">
+    <junction id="5426362256" type="traffic_light" x="178.16" y="93.75" incLanes="-396516546#3_0 396516546#2_0" intLanes=":5426362256_0_0 :5426362256_1_0" shape="176.73,96.61 179.76,90.98 179.42,90.81 176.73,96.61">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>

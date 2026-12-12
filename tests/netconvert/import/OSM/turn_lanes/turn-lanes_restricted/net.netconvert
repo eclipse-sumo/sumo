@@ -129,7 +129,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="000" cont="0"/>
         <request index="2" response="000" foes="000" cont="0"/>
     </junction>
-    <junction id="453805" type="priority" x="0.00" y="32.18" incLanes="-172063131#0_0 -172063131#0_1" intLanes=":453805_0_0" shape="0.00,32.18 2.79,37.94 0.00,32.18">
+    <junction id="453805" type="priority" x="0.00" y="32.18" incLanes="-172063131#0_0 -172063131#0_1" intLanes=":453805_0_0" shape="-1.39,29.30 2.79,37.94 0.00,32.18">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="5132952919" type="priority" x="33.22" y="16.27" incLanes="-672153089#1_0 -672153089#1_1 -672153089#1_2 172063131#1_0" intLanes=":5132952919_0_0 :5132952919_1_0 :5132952919_1_1 :5132952919_6_0 :5132952919_4_0 :5132952919_7_0" shape="31.84,27.53 26.39,15.95 22.25,17.94 26.38,26.61 27.39,26.33 27.53,26.51 27.41,26.92 27.05,27.54 26.44,28.37 29.56,29.58 30.26,28.65 30.53,28.34 30.84,28.08 31.26,27.82">
@@ -140,7 +140,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="4" response="000000" foes="001000" cont="0"/>
         <request index="5" response="000110" foes="000110" cont="1"/>
     </junction>
-    <junction id="8095161130" type="priority" x="67.85" y="0.00" incLanes="672153089#0_0" intLanes=":8095161130_0_0" shape="67.85,-0.00 66.49,-2.90 67.85,0.00">
+    <junction id="8095161130" type="priority" x="67.85" y="0.00" incLanes="672153089#0_0" intLanes=":8095161130_0_0" shape="67.85,-0.00 71.93,8.69 66.49,-2.90 67.85,0.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

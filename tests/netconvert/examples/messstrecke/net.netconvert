@@ -353,12 +353,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="AltglienickerSinkEnd" type="dead_end" x="1908.47" y="0.00" incLanes="AltglienickerSinkS_0" intLanes="" shape="1908.47,0.00 1905.27,0.00 1908.47,0.00"/>
+    <junction id="AltglienickerSinkEnd" type="dead_end" x="1908.47" y="0.00" incLanes="AltglienickerSinkS_0" intLanes="" shape="1911.67,0.00 1905.27,0.00 1908.47,0.00"/>
     <junction id="EinsteinEnd" type="priority" x="294.91" y="300.00" incLanes="EinsteinSinkS_0 EinsteinN_0" intLanes=":EinsteinEnd_0_0 :EinsteinEnd_1_0" shape="291.71,300.00 298.12,300.00 291.71,300.00">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="EinsteinSinkEnd" type="dead_end" x="294.91" y="400.00" incLanes="EinsteinSinkN_0" intLanes="" shape="294.91,400.00 298.12,400.00 294.91,400.00"/>
+    <junction id="EinsteinSinkEnd" type="dead_end" x="294.91" y="400.00" incLanes="EinsteinSinkN_0" intLanes="" shape="294.91,400.00 291.71,400.00 298.11,400.00"/>
     <junction id="ErnstRuskaAltglienicker" type="traffic_light" x="1908.47" y="200.00" incLanes="ErnstRuska5W_0 ErnstRuska5W_1 ErnstRuska5W_2 AltglienickerBreitN_0 AltglienickerBreitN_1 ErnstRuska4O_0 ErnstRuska4O_1" intLanes=":ErnstRuskaAltglienicker_0_0 :ErnstRuskaAltglienicker_0_1 :ErnstRuskaAltglienicker_8_0 :ErnstRuskaAltglienicker_3_0 :ErnstRuskaAltglienicker_4_0 :ErnstRuskaAltglienicker_5_0 :ErnstRuskaAltglienicker_6_0 :ErnstRuskaAltglienicker_6_1" shape="1918.87,209.60 1918.87,193.60 1916.65,193.16 1915.87,192.60 1915.31,191.82 1914.98,190.82 1914.87,189.60 1905.27,189.60 1904.83,191.82 1904.27,192.60 1903.49,193.16 1902.49,193.49 1901.27,193.60 1901.27,206.40 1905.06,206.64 1907.82,207.23 1912.32,208.77 1915.08,209.36">
         <request index="0" response="00000000" foes="00010000" cont="0"/>
         <request index="1" response="00000000" foes="00010000" cont="0"/>
@@ -416,8 +416,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="2" response="0000" foes="0000" cont="0"/>
         <request index="3" response="0000" foes="0000" cont="0"/>
     </junction>
-    <junction id="ErnstRuskaSink1" type="dead_end" x="0.00" y="200.00" incLanes="ErnstRuskaSink1W_0 ErnstRuskaSink1W_1" intLanes="" shape="0.00,200.00 0.00,206.40 0.00,200.00"/>
-    <junction id="ErnstRuskaSink2" type="dead_end" x="2125.42" y="200.00" incLanes="ErnstRuskaSink5O_0 ErnstRuskaSink5O_1" intLanes="" shape="2125.42,200.00 2125.42,193.60 2125.42,200.00"/>
+    <junction id="ErnstRuskaSink1" type="dead_end" x="0.00" y="200.00" incLanes="ErnstRuskaSink1W_0 ErnstRuskaSink1W_1" intLanes="" shape="0.00,200.00 0.00,193.60 0.00,206.40"/>
+    <junction id="ErnstRuskaSink2" type="dead_end" x="2125.42" y="200.00" incLanes="ErnstRuskaSink5O_0 ErnstRuskaSink5O_1" intLanes="" shape="2125.42,200.00 2125.42,206.40 2125.42,193.60"/>
     <junction id="ErnstRuskaVolmer" type="priority" x="1584.75" y="200.00" incLanes="VolmerS_0 ErnstRuska4W_0 ErnstRuska4W_1 ErnstRuska3O_0 ErnstRuska3O_1" intLanes=":ErnstRuskaVolmer_0_0 :ErnstRuskaVolmer_1_0 :ErnstRuskaVolmer_2_0 :ErnstRuskaVolmer_3_0 :ErnstRuskaVolmer_3_1 :ErnstRuskaVolmer_5_0 :ErnstRuskaVolmer_5_1 :ErnstRuskaVolmer_8_0" shape="1581.55,210.40 1587.95,210.40 1588.39,208.18 1588.95,207.40 1589.73,206.84 1590.73,206.51 1591.95,206.40 1591.95,193.60 1577.55,193.60 1577.55,206.40 1579.77,206.84 1580.55,207.40 1581.11,208.18 1581.44,209.18">
         <request index="0" response="00011000" foes="00011000" cont="0"/>
         <request index="1" response="11111000" foes="11111000" cont="0"/>
@@ -434,12 +434,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="2" response="0000" foes="0000" cont="0"/>
         <request index="3" response="0000" foes="0000" cont="0"/>
     </junction>
-    <junction id="HavestadtSinkEnd" type="dead_end" x="1015.25" y="400.00" incLanes="HavestadtSinkN_0 HavestadtSinkN_1" intLanes="" shape="1015.25,400.00 1021.65,400.00 1015.25,400.00"/>
+    <junction id="HavestadtSinkEnd" type="dead_end" x="1015.25" y="400.00" incLanes="HavestadtSinkN_0 HavestadtSinkN_1" intLanes="" shape="1015.25,400.00 1008.85,400.00 1021.65,400.00"/>
     <junction id="VolmerEnd" type="priority" x="1584.75" y="300.00" incLanes="VolmerSinkS_0 VolmerN_0" intLanes=":VolmerEnd_0_0 :VolmerEnd_1_0" shape="1581.55,300.00 1587.95,300.00 1581.55,300.00">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="VolmerSinkEnd" type="dead_end" x="1584.75" y="400.00" incLanes="VolmerSinkN_0" intLanes="" shape="1584.75,400.00 1587.95,400.00 1584.75,400.00"/>
+    <junction id="VolmerSinkEnd" type="dead_end" x="1584.75" y="400.00" incLanes="VolmerSinkN_0" intLanes="" shape="1581.55,400.00 1587.95,400.00 1584.75,400.00"/>
 
     <junction id=":ErnstRuskaAltglienicker_8_0" type="internal" x="1913.91" y="200.89" incLanes=":ErnstRuskaAltglienicker_2_0 ErnstRuska4O_0 ErnstRuska4O_1" intLanes=":ErnstRuskaAltglienicker_4_0 :ErnstRuskaAltglienicker_5_0 :ErnstRuskaAltglienicker_6_0 :ErnstRuskaAltglienicker_6_1"/>
     <junction id=":ErnstRuskaEinstein_8_0" type="internal" x="291.36" y="199.11" incLanes=":ErnstRuskaEinstein_7_0 ErnstRuska2W_0 ErnstRuska2W_1" intLanes=":ErnstRuskaEinstein_1_0 :ErnstRuskaEinstein_2_0 :ErnstRuskaEinstein_3_0 :ErnstRuskaEinstein_3_1"/>

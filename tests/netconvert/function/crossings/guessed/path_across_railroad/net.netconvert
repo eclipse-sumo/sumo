@@ -113,14 +113,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
 
     <junction id="1088517596" type="dead_end" x="0.00" y="610.72" incLanes="CW_rail_0" intLanes="" shape="0.29,612.29 -0.29,609.15"/>
-    <junction id="3032658464" type="right_before_left" x="1099.87" y="505.88" incLanes="CE_0" intLanes=":3032658464_0_0" shape="1099.87,505.88 1099.41,502.71 1099.87,505.88">
+    <junction id="3032658464" type="right_before_left" x="1099.87" y="505.88" incLanes="CE_0" intLanes=":3032658464_0_0" shape="1099.87,505.88 1100.33,509.05 1099.41,502.71">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="38891331" type="dead_end" x="792.26" y="570.79" incLanes="" intLanes="" shape="792.28,569.19 792.24,572.39"/>
-    <junction id="408481556" type="priority" x="696.38" y="614.72" incLanes="CN_0" intLanes=":408481556_0_0" shape="696.38,614.72 699.58,614.57 696.38,614.72">
+    <junction id="408481556" type="priority" x="696.38" y="614.72" incLanes="CN_0" intLanes=":408481556_0_0" shape="696.38,614.72 693.18,614.87 699.58,614.57">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="635894914" type="priority" x="666.19" y="0.00" incLanes="CS_0" intLanes=":635894914_0_0" shape="666.19,-0.00 663.04,0.56 666.19,0.00">
+    <junction id="635894914" type="priority" x="666.19" y="0.00" incLanes="CS_0" intLanes=":635894914_0_0" shape="666.19,-0.00 669.34,-0.56 663.04,0.56">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="C" type="priority" x="694.68" y="561.27" incLanes="NC_0 EC_rail_0 EC_0 SC_0" intLanes=":C_0_0 :C_1_0 :C_2_0 :C_3_0 :C_4_0 :C_5_0 :C_6_0 :C_7_0 :C_8_0 :C_9_0" shape="691.25,572.92 697.64,572.62 697.93,571.79 698.32,571.51 698.88,571.31 699.61,571.19 700.51,571.16 702.00,547.65 699.86,547.84 699.10,547.51 698.55,546.89 698.20,545.99 698.06,544.80 691.66,544.97 691.78,551.96 691.72,557.67 691.48,562.12 691.06,565.29 690.47,567.19 689.71,567.81 689.66,571.01 690.50,571.23 690.81,571.50 691.03,571.87 691.18,572.34">

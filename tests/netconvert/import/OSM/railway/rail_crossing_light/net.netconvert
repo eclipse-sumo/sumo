@@ -73,7 +73,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="20#1_0" index="0" allow="rail" speed="44.44" length="106.54" shape="68.17,115.92 70.23,222.44"/>
     </edge>
 
-    <junction id="1" type="dead_end" x="0.00" y="112.54" incLanes="-10#0_0" intLanes="" shape="0.00,112.54 0.06,115.74 0.00,112.54"/>
+    <junction id="1" type="dead_end" x="0.00" y="112.54" incLanes="-10#0_0" intLanes="" shape="-0.06,109.34 0.06,115.74 0.00,112.54"/>
     <junction id="2" type="rail_crossing" x="68.08" y="111.22" incLanes="-10#1_0 20#0_0 10#0_0" intLanes=":2_0_0 :2_1_0 :2_2_0" shape="66.57,115.95 69.77,115.89 69.92,115.05 70.12,114.76 70.41,114.54 70.78,114.41 71.24,114.36 71.12,107.96 70.28,107.81 69.99,107.61 69.77,107.32 69.64,106.95 69.59,106.49 66.39,106.55 66.24,107.39 66.04,107.68 65.75,107.90 65.38,108.03 64.92,108.08 65.04,114.48 65.88,114.63 66.17,114.83 66.39,115.12 66.52,115.49">
         <request index="0" response="010" foes="010" cont="0"/>
         <request index="1" response="000" foes="101" cont="0"/>
@@ -81,7 +81,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <param key="crossing:barrier" value="no"/>
         <param key="crossing:light" value="yes"/>
     </junction>
-    <junction id="3" type="dead_end" x="136.15" y="109.90" incLanes="10#1_0" intLanes="" shape="136.15,109.90 136.09,106.70 136.15,109.90"/>
+    <junction id="3" type="dead_end" x="136.15" y="109.90" incLanes="10#1_0" intLanes="" shape="136.15,109.90 136.21,113.10 136.09,106.70"/>
     <junction id="4" type="dead_end" x="65.92" y="0.00" incLanes="" intLanes="" shape="64.32,0.03 67.52,-0.03"/>
     <junction id="5" type="dead_end" x="70.23" y="222.44" incLanes="20#1_0" intLanes="" shape="71.83,222.41 68.63,222.47"/>
 

@@ -180,10 +180,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="317837288" type="dead_end" x="227.61" y="65.75" incLanes="" intLanes="" shape="227.31,64.18 227.91,67.32">
         <param key="buffer_stop" value="true"/>
     </junction>
-    <junction id="4152042800" type="priority" x="99.35" y="27.48" incLanes="-28915150#10_0" intLanes=":4152042800_0_0" shape="99.35,27.48 96.82,29.43 99.35,27.48">
+    <junction id="4152042800" type="priority" x="99.35" y="27.48" incLanes="-28915150#10_0" intLanes=":4152042800_0_0" shape="104.42,23.57 96.82,29.43 99.35,27.48">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="6817745691" type="priority" x="108.82" y="103.04" incLanes="301483807#10_0 301483807#10_1" intLanes=":6817745691_0_0 :6817745691_0_1" shape="108.82,103.04 103.89,98.96 114.12,106.63">
+    <junction id="6817745691" type="priority" x="108.82" y="103.04" incLanes="301483807#10_0 301483807#10_1" intLanes=":6817745691_0_0 :6817745691_0_1" shape="108.82,103.04 103.89,98.96 114.12,106.63 108.82,103.04">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>

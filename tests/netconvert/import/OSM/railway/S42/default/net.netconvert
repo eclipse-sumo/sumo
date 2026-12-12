@@ -1983,7 +1983,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="263568091" type="priority" x="11455.78" y="586.01" incLanes="-24314519_0 155594940_0" intLanes="" shape="11455.12,587.47 11456.53,584.59 11456.34,584.51">
+    <junction id="263568091" type="priority" x="11455.78" y="586.01" incLanes="-24314519_0 155594940_0" intLanes="" shape="11456.53,584.59 11456.34,584.51 11455.12,587.47">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
@@ -2344,7 +2344,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="316779770" type="rail_signal" x="11522.06" y="624.16" incLanes="-463435955#1_0 463435955#0_0" intLanes="" shape="11521.11,625.45 11523.09,622.94 11522.93,622.82">
+    <junction id="316779770" type="rail_signal" x="11522.06" y="624.16" incLanes="-463435955#1_0 463435955#0_0" intLanes="" shape="11523.09,622.94 11522.93,622.82 11521.11,625.45">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
         <param key="railway:signal:direction" value="backward"/>

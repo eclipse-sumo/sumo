@@ -211,16 +211,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="3"  state="rrrrryyyyrrrrryyyyy"/>
     </tlLogic>
 
-    <junction id="10" type="priority" x="212.39" y="0.00" incLanes="0_0 0_1" intLanes=":10_0_0" shape="212.39,-0.00 208.24,-3.13 212.39,0.00">
+    <junction id="10" type="priority" x="212.39" y="0.00" incLanes="0_0 0_1" intLanes=":10_0_0" shape="212.39,-0.00 216.54,3.13 208.24,-3.13 212.39,0.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="11" type="priority" x="143.04" y="223.11" incLanes="1_0 1_1 1_2" intLanes=":11_0_0" shape="143.83,221.72 146.88,216.32 142.25,224.50">
+    <junction id="11" type="priority" x="143.04" y="223.11" incLanes="1_0 1_1 1_2" intLanes=":11_0_0" shape="143.83,221.72 139.20,229.90 146.88,216.32 142.25,224.50">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="12" type="priority" x="61.55" y="226.12" incLanes="7_0 7_1" intLanes=":12_0_0" shape="61.55,226.12 66.06,228.70 61.55,226.12">
+    <junction id="12" type="priority" x="61.55" y="226.12" incLanes="7_0 7_1" intLanes=":12_0_0" shape="61.55,226.12 57.04,223.54 66.06,228.70 61.55,226.12">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="13" type="priority" x="0.81" y="141.79" incLanes="6_0 6_1 6_2" intLanes=":13_0_0" shape="0.00,143.17 -3.12,148.53 1.62,140.41">
+    <junction id="13" type="priority" x="0.81" y="141.79" incLanes="6_0 6_1 6_2" intLanes=":13_0_0" shape="0.00,143.17 4.74,135.05 -3.12,148.53 1.62,140.41">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="14" type="traffic_light" x="74.68" y="184.85" incLanes="5_0 5_1 5_2 4_0 4_1 2_0 2_1 2_2 3_0 3_1" intLanes=":14_0_0 :14_1_0 :14_1_1 :14_19_0 :14_4_0 :14_5_0 :14_6_0 :14_20_0 :14_21_0 :14_9_0 :14_10_0 :14_10_1 :14_22_0 :14_13_0 :14_14_0 :14_14_1 :14_16_0 :14_23_0 :14_24_0" shape="89.20,201.64 96.88,188.06 92.75,185.68 89.42,183.66 86.91,181.99 85.19,180.69 84.29,179.75 84.18,179.17 75.54,173.36 74.54,174.43 74.07,174.73 73.62,174.87 73.18,174.86 72.76,174.70 64.90,188.18 67.71,189.86 69.96,191.32 71.66,192.55 72.80,193.55 73.38,194.33 73.41,194.88 82.44,200.04 83.62,199.47 84.61,199.60 85.87,200.00 87.40,200.68">

@@ -64,16 +64,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="19.44" length="67.90" shape="2.42,111.12 70.30,109.62"/>
     </edge>
 
-    <junction id="1" type="priority" x="0.00" y="1.50" incLanes="-1_0" intLanes=":1_0_0" shape="0.00,1.50 0.07,4.70 0.00,1.50">
+    <junction id="1" type="priority" x="0.00" y="1.50" incLanes="-1_0" intLanes=":1_0_0" shape="0.00,1.50 -0.07,-1.70 0.07,4.70">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="2" type="priority" x="67.88" y="0.00" incLanes="1_0" intLanes=":2_0_0" shape="67.88,0.00 67.81,-3.20 67.88,0.00">
+    <junction id="2" type="priority" x="67.88" y="0.00" incLanes="1_0" intLanes=":2_0_0" shape="67.88,0.00 67.95,3.20 67.81,-3.20">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="3" type="priority" x="2.46" y="112.72" incLanes="-2_0" intLanes=":3_0_0" shape="2.46,112.72 2.53,115.92 2.46,112.72">
+    <junction id="3" type="priority" x="2.46" y="112.72" incLanes="-2_0" intLanes=":3_0_0" shape="2.46,112.72 2.39,109.52 2.53,115.92">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="4" type="priority" x="70.34" y="111.22" incLanes="2_0" intLanes=":4_0_0" shape="70.34,111.22 70.27,108.02 70.34,111.22">
+    <junction id="4" type="priority" x="70.34" y="111.22" incLanes="2_0" intLanes=":4_0_0" shape="70.34,111.22 70.41,114.42 70.27,108.02">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

@@ -102,12 +102,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="SCb_0" index="0" allow="bicycle" speed="13.89" length="92.00" width="1.00" shape="8.39,-0.00 8.41,92.00"/>
     </edge>
 
-    <junction id="E" type="priority" x="100.00" y="100.35" incLanes="CE_0" intLanes=":E_0_0" shape="100.00,100.35 100.00,97.15 100.00,100.35">
+    <junction id="E" type="priority" x="100.00" y="100.35" incLanes="CE_0" intLanes=":E_0_0" shape="100.00,100.35 100.00,103.55 100.00,97.15">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="N" type="dead_end" x="0.00" y="200.35" incLanes="CN_0 CN_1" intLanes="" shape="6.40,200.35 0.00,200.35"/>
     <junction id="S" type="dead_end" x="0.00" y="0.35" incLanes="" intLanes="" shape="0.00,0.35 6.40,0.35"/>
-    <junction id="cluster_C_gneJ2_gneJ4" type="priority" x="5.20" y="101.64" incLanes="-CNb_0 EC_0 SCb_0 SC_0 SC_1" intLanes=":cluster_C_gneJ2_gneJ4_0_0 :cluster_C_gneJ2_gneJ4_9_0 :cluster_C_gneJ2_gneJ4_2_0 :cluster_C_gneJ2_gneJ4_3_0 :cluster_C_gneJ2_gneJ4_4_0 :cluster_C_gneJ2_gneJ4_10_0 :cluster_C_gneJ2_gneJ4_6_0 :cluster_C_gneJ2_gneJ4_7_0 :cluster_C_gneJ2_gneJ4_7_1" shape="-0.13,92.12 -0.13,110.59 9.44,110.62 10.59,107.39 10.59,93.46 9.44,91.98" customShape="1">
+    <junction id="cluster_C_gneJ2_gneJ4" type="priority" x="5.20" y="101.64" incLanes="-CNb_0 EC_0 SCb_0 SC_0 SC_1" intLanes=":cluster_C_gneJ2_gneJ4_0_0 :cluster_C_gneJ2_gneJ4_9_0 :cluster_C_gneJ2_gneJ4_2_0 :cluster_C_gneJ2_gneJ4_3_0 :cluster_C_gneJ2_gneJ4_4_0 :cluster_C_gneJ2_gneJ4_10_0 :cluster_C_gneJ2_gneJ4_6_0 :cluster_C_gneJ2_gneJ4_7_0 :cluster_C_gneJ2_gneJ4_7_1" shape="-0.13,110.59 9.44,110.62 10.59,107.39 10.59,93.46 9.44,91.98 -0.13,92.12" customShape="1">
         <request index="0" response="000000000" foes="001100100" cont="0"/>
         <request index="1" response="000010000" foes="000010000" cont="1"/>
         <request index="2" response="110010001" foes="110010001" cont="0"/>
@@ -118,10 +118,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="7" response="000000000" foes="000000100" cont="0"/>
         <request index="8" response="000000000" foes="000000100" cont="0"/>
     </junction>
-    <junction id="gneJ1" type="priority" x="7.89" y="0.00" incLanes="-SCb_0" intLanes=":gneJ1_0_0" shape="7.89,0.00 6.89,0.00 7.89,0.00">
+    <junction id="gneJ1" type="priority" x="7.89" y="0.00" incLanes="-SCb_0" intLanes=":gneJ1_0_0" shape="7.89,0.00 8.89,-0.00 6.89,0.00 7.89,0.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="gneJ3" type="priority" x="7.91" y="200.69" incLanes="CNb_0" intLanes=":gneJ3_0_0" shape="7.91,200.69 8.91,200.69 7.91,200.69">
+    <junction id="gneJ3" type="priority" x="7.91" y="200.69" incLanes="CNb_0" intLanes=":gneJ3_0_0" shape="7.91,200.69 6.91,200.69 8.91,200.69 7.91,200.69">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

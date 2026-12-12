@@ -124,13 +124,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="7" response="000011000" foes="000011110" cont="0"/>
         <request index="8" response="000010001" foes="000010001" cont="0"/>
     </junction>
-    <junction id="node_left" type="priority" x="-30.00" y="0.00" incLanes="-edge_left_0" intLanes=":node_left_0_0" shape="-30.00,0.00 -30.00,3.20 -30.00,0.00">
+    <junction id="node_left" type="priority" x="-30.00" y="0.00" incLanes="-edge_left_0" intLanes=":node_left_0_0" shape="-30.00,-3.20 -30.00,3.20 -30.00,0.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="node_right" type="priority" x="30.00" y="0.00" incLanes="-edge_right_0" intLanes=":node_right_0_0" shape="30.00,0.00 30.00,-3.20 30.00,0.00">
+    <junction id="node_right" type="priority" x="30.00" y="0.00" incLanes="-edge_right_0" intLanes=":node_right_0_0" shape="30.00,3.20 30.00,-3.20 30.00,0.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="node_up" type="priority" x="0.00" y="30.00" incLanes="-edge_up_0" intLanes=":node_up_0_0" shape="0.00,30.00 3.20,30.00 0.00,30.00">
+    <junction id="node_up" type="priority" x="0.00" y="30.00" incLanes="-edge_up_0" intLanes=":node_up_0_0" shape="-3.20,30.00 3.20,30.00 0.00,30.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

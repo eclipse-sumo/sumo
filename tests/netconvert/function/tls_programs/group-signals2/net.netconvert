@@ -166,7 +166,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="3"  state="rryyrryy"/>
     </tlLogic>
 
-    <junction id="gneJ0" type="priority" x="-100.00" y="0.00" incLanes="-gneE0_0" intLanes=":gneJ0_0_0" shape="-100.00,0.00 -100.00,3.20 -100.00,0.00">
+    <junction id="gneJ0" type="priority" x="-100.00" y="0.00" incLanes="-gneE0_0" intLanes=":gneJ0_0_0" shape="-100.00,-3.20 -100.00,3.20 -100.00,0.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="gneJ1" type="traffic_light" x="0.00" y="0.00" incLanes="gneE2_0 -gneE1_0 -gneE3_0 gneE0_0" intLanes=":gneJ1_0_0 :gneJ1_1_0 :gneJ1_15_0 :gneJ1_16_0 :gneJ1_4_0 :gneJ1_5_0 :gneJ1_17_0 :gneJ1_18_0 :gneJ1_8_0 :gneJ1_9_0 :gneJ1_19_0 :gneJ1_11_0 :gneJ1_12_0 :gneJ1_20_0 :gneJ1_21_0" shape="-3.20,7.20 3.20,7.20 3.64,4.98 4.20,4.20 4.98,3.64 5.98,3.31 7.20,3.20 7.20,-3.20 4.98,-3.64 4.20,-4.20 3.64,-4.98 3.31,-5.98 3.20,-7.20 -3.20,-7.20 -3.64,-4.98 -4.20,-4.20 -4.98,-3.64 -5.98,-3.31 -7.20,-3.20 -7.20,3.20 -4.98,3.64 -4.20,4.20 -3.64,4.98 -3.31,5.98">
@@ -186,13 +186,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="13" response="000001000110110" foes="000001001111110" cont="1"/>
         <request index="14" response="000000000100001" foes="000000000100001" cont="1"/>
     </junction>
-    <junction id="gneJ2" type="priority" x="100.00" y="0.00" incLanes="gneE1_0" intLanes=":gneJ2_0_0" shape="100.00,0.00 100.00,-3.20 100.00,0.00">
+    <junction id="gneJ2" type="priority" x="100.00" y="0.00" incLanes="gneE1_0" intLanes=":gneJ2_0_0" shape="100.00,3.20 100.00,-3.20 100.00,0.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="gneJ3" type="priority" x="0.00" y="100.00" incLanes="-gneE2_0" intLanes=":gneJ3_0_0" shape="0.00,100.00 3.20,100.00 0.00,100.00">
+    <junction id="gneJ3" type="priority" x="0.00" y="100.00" incLanes="-gneE2_0" intLanes=":gneJ3_0_0" shape="-3.20,100.00 3.20,100.00 0.00,100.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="gneJ4" type="priority" x="0.00" y="-100.00" incLanes="gneE3_0" intLanes=":gneJ4_0_0" shape="0.00,-100.00 -3.20,-100.00 0.00,-100.00">
+    <junction id="gneJ4" type="priority" x="0.00" y="-100.00" incLanes="gneE3_0" intLanes=":gneJ4_0_0" shape="3.20,-100.00 -3.20,-100.00 0.00,-100.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

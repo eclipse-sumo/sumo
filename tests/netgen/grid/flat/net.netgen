@@ -74,7 +74,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="D0C0_0" index="0" speed="13.89" length="100.00" shape="300.00,1.60 200.00,1.60"/>
     </edge>
 
-    <junction id="A0" type="priority" x="0.00" y="0.00" incLanes="B0A0_0" intLanes=":A0_0_0" shape="0.00,0.00 0.00,3.20 0.00,0.00">
+    <junction id="A0" type="priority" x="0.00" y="0.00" incLanes="B0A0_0" intLanes=":A0_0_0" shape="0.00,-3.20 0.00,3.20 0.00,0.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="B0" type="priority" x="100.00" y="0.00" incLanes="C0B0_0 A0B0_0" intLanes=":B0_0_0 :B0_1_0" shape="100.00,3.20 100.00,-3.20 100.00,3.20">
@@ -85,7 +85,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="D0" type="priority" x="300.00" y="0.00" incLanes="C0D0_0" intLanes=":D0_0_0" shape="300.00,0.00 300.00,-3.20 300.00,0.00">
+    <junction id="D0" type="priority" x="300.00" y="0.00" incLanes="C0D0_0" intLanes=":D0_0_0" shape="300.00,3.20 300.00,-3.20 300.00,0.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

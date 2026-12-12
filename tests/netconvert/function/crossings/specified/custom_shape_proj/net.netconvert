@@ -147,7 +147,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="142575704#2_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="61.59" width="3.00" shape="23.14,48.60 59.79,-0.89"/>
     </edge>
 
-    <junction id="1560223254" type="priority" x="61.00" y="0.00" incLanes="142575704#2_0 142575704#2_1" intLanes=":1560223254_0_0" shape="61.00,0.00 56.98,-2.98 61.00,0.00">
+    <junction id="1560223254" type="priority" x="61.00" y="0.00" incLanes="142575704#2_0 142575704#2_1" intLanes=":1560223254_0_0" shape="61.00,0.00 65.02,2.98 56.98,-2.98">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="1560224207" type="priority" x="21.00" y="54.00" incLanes="142575656#0_0 -142575704#3_0 -142575704#3_1 -142575656#3_0 142575704#0_0 142575704#0_1 :1560224207_w0_0 :1560224207_w2_0" intLanes=":1560224207_0_0 :1560224207_1_0 :1560224207_2_0 :1560224207_12_0 :1560224207_4_0 :1560224207_5_0 :1560224207_6_0 :1560224207_7_0 :1560224207_8_0 :1560224207_9_0 :1560224207_10_0 :1560224207_13_0 :1560224207_c0_0 :1560224207_c1_0" shape="23.88,61.47 28.47,56.88 27.60,55.52 27.47,54.80 27.56,54.05 27.85,53.27 28.36,52.46 20.32,46.51 19.49,47.26 19.05,47.39 18.59,47.36 18.11,47.17 17.61,46.82 13.38,51.75 14.17,52.80 14.28,53.36 14.21,53.94 13.95,54.55 13.50,55.19 21.18,61.59 22.05,60.90 22.49,60.79 22.95,60.86 23.41,61.08">
@@ -166,13 +166,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="12" response="00000010000111" foes="00100010001111" cont="0"/>
         <request index="13" response="00000111000010" foes="00001111100010" cont="0"/>
     </junction>
-    <junction id="1560224383" type="priority" x="11.00" y="66.00" incLanes="-142575704#1_0 -142575704#1_1" intLanes=":1560224383_0_0" shape="11.00,66.00 14.84,69.20 11.00,66.00">
+    <junction id="1560224383" type="priority" x="11.00" y="66.00" incLanes="-142575704#1_0 -142575704#1_1" intLanes=":1560224383_0_0" shape="11.00,66.00 7.16,62.80 14.84,69.20">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="1560224500" type="priority" x="37.00" y="70.00" incLanes="-142575656#1_0" intLanes=":1560224500_0_0" shape="37.00,70.00 39.30,67.70 37.00,70.00">
+    <junction id="1560224500" type="priority" x="37.00" y="70.00" incLanes="-142575656#1_0" intLanes=":1560224500_0_0" shape="37.00,70.00 34.70,72.30 39.30,67.70">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="350553969" type="priority" x="0.00" y="36.00" incLanes="142575656#2_0" intLanes=":350553969_0_0" shape="0.00,36.00 -2.12,38.47 0.00,36.00">
+    <junction id="350553969" type="priority" x="0.00" y="36.00" incLanes="142575656#2_0" intLanes=":350553969_0_0" shape="0.00,36.00 2.12,33.53 -2.12,38.47">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

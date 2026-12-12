@@ -153,16 +153,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="14" response="0000011001110110" foes="0000011001111110" cont="0"/>
         <request index="15" response="0000010000100001" foes="0000010000100001" cont="0"/>
     </junction>
-    <junction id="bottom0" type="priority" x="100.00" y="0.00" incLanes="A0bottom0_0" intLanes=":bottom0_0_0" shape="100.00,0.00 96.80,0.00 100.00,0.00" fringe="outer">
+    <junction id="bottom0" type="priority" x="100.00" y="0.00" incLanes="A0bottom0_0" intLanes=":bottom0_0_0" shape="100.00,0.00 103.20,0.00 96.80,0.00" fringe="outer">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="left0" type="priority" x="0.00" y="100.00" incLanes="A0left0_0" intLanes=":left0_0_0" shape="0.00,100.00 0.00,103.20 0.00,100.00" fringe="outer">
+    <junction id="left0" type="priority" x="0.00" y="100.00" incLanes="A0left0_0" intLanes=":left0_0_0" shape="0.00,100.00 0.00,96.80 0.00,103.20" fringe="outer">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="right0" type="priority" x="200.00" y="100.00" incLanes="A0right0_0" intLanes=":right0_0_0" shape="200.00,100.00 200.00,96.80 200.00,100.00" fringe="outer">
+    <junction id="right0" type="priority" x="200.00" y="100.00" incLanes="A0right0_0" intLanes=":right0_0_0" shape="200.00,100.00 200.00,103.20 200.00,96.80" fringe="outer">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="top0" type="priority" x="100.00" y="200.00" incLanes="A0top0_0" intLanes=":top0_0_0" shape="100.00,200.00 103.20,200.00 100.00,200.00" fringe="outer">
+    <junction id="top0" type="priority" x="100.00" y="200.00" incLanes="A0top0_0" intLanes=":top0_0_0" shape="100.00,200.00 96.80,200.00 103.20,200.00" fringe="outer">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

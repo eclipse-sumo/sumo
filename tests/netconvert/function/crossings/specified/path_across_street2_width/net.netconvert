@@ -147,8 +147,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="100" cont="0"/>
         <request index="2" response="011" foes="011" cont="0"/>
     </junction>
-    <junction id="J10" type="dead_end" x="0.00" y="100.00" incLanes="-E9_0 -E9_1" intLanes="" shape="0.00,100.00 0.00,105.20 0.00,100.00" radius="6.00"/>
-    <junction id="J2" type="dead_end" x="400.00" y="100.00" incLanes="E1_0" intLanes="" shape="400.00,100.00 400.00,96.80 400.00,100.00"/>
+    <junction id="J10" type="dead_end" x="0.00" y="100.00" incLanes="-E9_0 -E9_1" intLanes="" shape="0.00,100.00 0.00,94.80 0.00,105.20" radius="6.00"/>
+    <junction id="J2" type="dead_end" x="400.00" y="100.00" incLanes="E1_0" intLanes="" shape="400.00,100.00 400.00,103.20 400.00,96.80"/>
     <junction id="J3" type="dead_end" x="100.00" y="0.00" incLanes="E2_0" intLanes="" shape="98.40,0.00 101.60,0.00"/>
     <junction id="J4" type="dead_end" x="300.00" y="200.00" incLanes="" intLanes="" shape="300.00,200.00 296.80,200.00"/>
     <junction id="J5" type="dead_end" x="300.00" y="0.00" incLanes="E4_0" intLanes="" shape="296.80,0.00 300.00,0.00"/>

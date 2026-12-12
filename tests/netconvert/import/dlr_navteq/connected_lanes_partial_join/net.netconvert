@@ -83,7 +83,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="14_1" index="1" speed="13.89" length="77.67" shape="132.46,47.73 142.32,12.50 157.00,-1.17"/>
     </edge>
 
-    <junction id="20" type="priority" x="0.00" y="43.96" incLanes="-11_0 -11_1 -11_2" intLanes="" shape="-0.00,43.96 -1.75,53.40 -0.00,43.96">
+    <junction id="20" type="priority" x="0.00" y="43.96" incLanes="-11_0 -11_1 -11_2" intLanes="" shape="0.00,43.96 1.75,34.52 -1.75,53.40 -0.00,43.96">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="22" type="priority" x="310.15" y="101.75" incLanes="12_0 12_1 12_2" intLanes="" shape="310.15,101.75 309.31,111.31 312.21,92.37">

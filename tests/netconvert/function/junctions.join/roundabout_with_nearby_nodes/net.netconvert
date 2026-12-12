@@ -102,17 +102,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="94587485#1_0" index="0" speed="22.22" length="21.91" shape="195.41,562.32 194.10,562.14 189.76,559.64 188.42,557.92"/>
     </edge>
 
-    <junction id="1696142786" type="dead_end" x="245.25" y="0.00" incLanes="26751739.8_0" intLanes="" shape="245.25,0.00 242.06,0.20 245.25,0.00"/>
-    <junction id="1696336991" type="dead_end" x="1604.04" y="417.95" incLanes="157393607.7_0" intLanes="" shape="1604.04,417.95 1603.08,414.90 1604.04,417.95"/>
+    <junction id="1696142786" type="dead_end" x="245.25" y="0.00" incLanes="26751739.8_0" intLanes="" shape="245.25,0.00 248.44,-0.20 242.06,0.20 245.25,0.00"/>
+    <junction id="1696336991" type="dead_end" x="1604.04" y="417.95" incLanes="157393607.7_0" intLanes="" shape="1604.04,417.95 1605.00,421.00 1603.08,414.90 1604.04,417.95"/>
     <junction id="26052297" type="priority" x="209.74" y="551.61" incLanes="-157393607.1400_0 26751740#1_0" intLanes="" shape="215.10,554.41 214.62,548.03 209.81,544.80 206.41,545.33 205.63,557.20 208.95,558.02">
         <request index="0" response="100" foes="100"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="001"/>
     </junction>
-    <junction id="26052313" type="priority" x="244.72" y="1060.91" incLanes="-8166420_0" intLanes="" shape="244.72,1060.91 247.91,1060.67 244.72,1060.91">
+    <junction id="26052313" type="priority" x="244.72" y="1060.91" incLanes="-8166420_0" intLanes="" shape="244.72,1060.91 241.53,1061.15 247.91,1060.67">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="26052328" type="priority" x="0.00" y="612.19" incLanes="-75642183_0" intLanes="" shape="0.00,612.19 1.20,615.16 0.00,612.19">
+    <junction id="26052328" type="priority" x="0.00" y="612.19" incLanes="-75642183_0" intLanes="" shape="0.00,612.19 -1.20,609.22 1.20,615.16">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="293433420" type="priority" x="185.89" y="552.14" incLanes="94587485#1_0 75642183_0" intLanes="" shape="186.80,558.44 190.04,557.39 188.70,546.17 185.30,545.83 180.96,549.62 181.87,555.95">

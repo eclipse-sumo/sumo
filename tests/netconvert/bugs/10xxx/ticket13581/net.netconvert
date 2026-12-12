@@ -354,7 +354,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <param key="traffic_signals:direction" value="forward"/>
     </junction>
     <junction id="25579302" type="dead_end" x="36.39" y="81.92" incLanes="" intLanes="" shape="37.40,78.88 35.38,84.96"/>
-    <junction id="7123959642" type="dead_end" x="157.66" y="117.47" incLanes="70520849#0_0 70520849#0_1" intLanes="" shape="157.66,117.47 155.62,123.54 157.66,117.47"/>
+    <junction id="7123959642" type="dead_end" x="157.66" y="117.47" incLanes="70520849#0_0 70520849#0_1" intLanes="" shape="159.70,111.40 155.62,123.54 157.66,117.47"/>
     <junction id="7208284743" type="traffic_light" x="96.02" y="101.70" incLanes="35168768#1_0 35168768#1_1" intLanes=":7208284743_0_0 :7208284743_0_1" shape="96.95,98.64 95.25,104.81 94.93,104.71">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>

@@ -96,26 +96,26 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="5_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="67.89" shape="9.82,444.79 77.69,443.28"/>
     </edge>
 
-    <junction id="1" type="priority" x="0.00" y="1.50" incLanes="-1_0 -1_1" intLanes=":1_0_0" shape="0.00,1.50 0.14,7.90 0.00,1.50">
+    <junction id="1" type="priority" x="0.00" y="1.50" incLanes="-1_0 -1_1" intLanes=":1_0_0" shape="0.00,1.50 -0.14,-4.90 0.14,7.90">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="10" type="priority" x="77.73" y="444.88" incLanes="5_0 5_1" intLanes=":10_0_0" shape="77.73,444.88 77.59,438.48 77.73,444.88">
+    <junction id="10" type="priority" x="77.73" y="444.88" incLanes="5_0 5_1" intLanes=":10_0_0" shape="77.73,444.88 77.94,454.48 77.59,438.48">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="2" type="priority" x="67.88" y="0.00" incLanes="1_0 1_1" intLanes=":2_0_0" shape="67.88,0.00 67.74,-6.40 67.88,0.00">
+    <junction id="2" type="priority" x="67.88" y="0.00" incLanes="1_0 1_1" intLanes=":2_0_0" shape="67.88,0.00 68.02,6.40 67.74,-6.40">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="3" type="priority" x="2.46" y="112.72" incLanes="-2_0 -2_1" intLanes=":3_0_0" shape="2.46,112.72 2.60,119.12 2.46,112.72">
+    <junction id="3" type="priority" x="2.46" y="112.72" incLanes="-2_0 -2_1" intLanes=":3_0_0" shape="2.46,112.72 2.32,106.32 2.60,119.12">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="4" type="priority" x="70.34" y="111.22" incLanes="2_0 2_1" intLanes=":4_0_0" shape="70.34,111.22 70.20,104.82 70.34,111.22">
+    <junction id="4" type="priority" x="70.34" y="111.22" incLanes="2_0 2_1" intLanes=":4_0_0" shape="70.34,111.22 70.48,117.62 70.20,104.82">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="5" type="dead_end" x="4.93" y="223.95" incLanes="" intLanes="" shape="5.00,227.15 4.86,220.75"/>
     <junction id="6" type="dead_end" x="72.80" y="222.44" incLanes="3_0 3_1" intLanes="" shape="72.73,219.24 72.87,225.64"/>
     <junction id="7" type="dead_end" x="7.39" y="335.17" incLanes="" intLanes="" shape="7.46,338.37 7.32,331.97"/>
     <junction id="8" type="dead_end" x="75.27" y="333.66" incLanes="4_0 4_1" intLanes="" shape="75.20,330.46 75.34,336.86"/>
-    <junction id="9" type="priority" x="9.86" y="446.39" incLanes="-5_0 -5_1 -5_2" intLanes=":9_0_0" shape="9.86,446.39 10.07,455.99 9.86,446.39">
+    <junction id="9" type="priority" x="9.86" y="446.39" incLanes="-5_0 -5_1 -5_2" intLanes=":9_0_0" shape="9.86,446.39 9.72,439.99 10.07,455.99">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 
