@@ -406,6 +406,7 @@ The following options can be used to randomize the added stops:
 - **--via-index random**: Adds stop on a random edge along the route (including via edges)
 - **--relpos random**: Adds stop on random offset along the edge
 - **--lane random**: Adds stop on random (permitted) lane of the stop edge
+- Use a whole-second range such as `80-100` with **--duration**, **--until**, **--person-duration**, or **--person-until**. The tool draws a value from the range for each stop. The upper bound is exclusive.
 
 ## Stationary traffic
 
