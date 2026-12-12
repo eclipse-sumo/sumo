@@ -8,3 +8,6 @@ left_turns_merge
 
 # see #16857
 left_turn_noInternal
+
+# Two vehicles withdraw their junction requests
+mutual_yield
