@@ -1081,8 +1081,17 @@ MSLane::isInsertionSuccess(MSVehicle* aVehicle,
             const double laneStopOffset = MAX2(getVehicleStopOffset(aVehicle),
                                                aVehicle->getVehicleType().getParameter().getJMParam(SUMO_ATTR_JM_STOPLINE_CROSSING_GAP, MSPModel::SAFETY_GAP) - (*link)->getDistToFoePedCrossing());
             const double remaining = seen - laneStopOffset;
-            if (checkFailure(aVehicle, speed, dist, cfModel.insertionStopSpeed(aVehicle, speed, remaining),
-                             patchSpeedSpecial, errorMsg, InsertionCheck::JUNCTION)) {
+            double stopSpeed = cfModel.insertionStopSpeed(aVehicle, speed, remaining);
+            // Krauss can brake before the first Euler movement. Require enough distance
+            // for continuous braking as well to avoid relying on a step-boundary stop.
+            if (speed > stopSpeed && MSGlobals::gSemiImplicitEulerUpdate && !isRail && !patchSpeedSpecial
+                    && currentLane == this && !aVehicle->hasDeparted()
+                    && aVehicle->getActionStepLength() == DELTA_T && cfModel.getModelID() == SUMO_TAG_CF_KRAUSS
+                    && speed * speed <= 2. * cfModel.getMaxDecel() * remaining
+                    && cfModel.getSpeedAfterMaxDecel(speed) <= stopSpeed) {
+                stopSpeed = speed;
+            }
+            if (checkFailure(aVehicle, speed, dist, stopSpeed, patchSpeedSpecial, errorMsg, InsertionCheck::JUNCTION)) {
                 // we may not drive with the given velocity - we cannot stop at the junction in time
 #ifdef DEBUG_INSERTION
                 if (DEBUG_COND2(aVehicle) || DEBUG_COND) {
