@@ -50,6 +50,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 </sumoConfiguration>
 -->
 
-<chargingstations-export>
+<chargingstations-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/chargingstations_file.xsd">
     <chargingStation id="cs_0" totalEnergyCharged="0.00" chargingSteps="0"/>
 </chargingstations-export>
