@@ -418,6 +418,17 @@ public:
     }
 
 
+    /// @brief Returns the green state immediately before the current yellow run, or red if unknown
+    LinkState getStateBeforeYellow() const {
+        return myStateBeforeYellow;
+    }
+
+    /// @brief Restores the green state preceding a yellow signal from a checkpoint
+    void loadStateBeforeYellow(LinkState state) {
+        myStateBeforeYellow = haveYellow() ? state : LINKSTATE_TL_RED;
+    }
+
+
     //@brief Returns the time of the last state change
     inline SUMOTime getLastStateChange() const {
         return myLastStateChange;
@@ -810,6 +821,8 @@ private:
     LinkState myState;
     /// @brief The last green state of the link (minor or major)
     LinkState myLastGreenState;
+    /// @brief The green state before the current yellow run, or red if unknown
+    LinkState myStateBeforeYellow = LINKSTATE_TL_RED;
     /// @brief The state of the link when switching of traffic light control
     const LinkState myOffState;
 

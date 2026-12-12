@@ -27,9 +27,11 @@
 #include <utility>
 #include <vector>
 #include <bitset>
+#include <algorithm>
 #include <sstream>
 #include <utils/common/StringUtils.h>
 #include <microsim/MSEventControl.h>
+#include <microsim/MSLink.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSEventControl.h>
 #include "MSTLLogicControl.h"
@@ -368,6 +370,41 @@ MSSimpleTrafficLightLogic::deletePhases() {
 }
 
 
+std::string
+MSSimpleTrafficLightLogic::getStatesBeforeYellow() const {
+    std::string result;
+    result.reserve(getLinks().size());
+    for (const LinkVector& group : getLinks()) {
+        const LinkState previous = group.empty() ? LINKSTATE_TL_RED : group.front()->getStateBeforeYellow();
+        result.push_back(static_cast<char>(previous));
+    }
+    return result;
+}
+
+
+std::string
+MSSimpleTrafficLightLogic::getDefaultStatesBeforeYellow() const {
+    const size_t numGroups = getLinks().size();
+    std::string result(numGroups, static_cast<char>(LINKSTATE_TL_RED));
+    if (myPhases.empty() || myStep < 0 || myStep >= static_cast<int>(myPhases.size())) {
+        return result;
+    }
+    const std::string& curState = myPhases[myStep]->getState();
+    const int prevStep = (myStep + static_cast<int>(myPhases.size()) - 1) % static_cast<int>(myPhases.size());
+    const std::string& prevState = myPhases[prevStep]->getState();
+    const size_t limit = std::min({numGroups, curState.size(), prevState.size()});
+    for (size_t i = 0; i < limit; ++i) {
+        const char cur = curState[i];
+        const char prev = prevState[i];
+        if ((cur == static_cast<char>(LINKSTATE_TL_YELLOW_MINOR) || cur == static_cast<char>(LINKSTATE_TL_YELLOW_MAJOR))
+                && (prev == static_cast<char>(LINKSTATE_TL_GREEN_MINOR) || prev == static_cast<char>(LINKSTATE_TL_GREEN_MAJOR))) {
+            result[i] = prev;
+        }
+    }
+    return result;
+}
+
+
 void
 MSSimpleTrafficLightLogic::saveStateAttrs(OutputDevice& out) const {
     out.writeAttr(SUMO_ATTR_ID, getID());
@@ -377,6 +414,12 @@ MSSimpleTrafficLightLogic::saveStateAttrs(OutputDevice& out) const {
     out.writeAttr(SUMO_ATTR_UNTIL, getNextSwitchTime());
     out.writeAttr(SUMO_ATTR_CYCLETIME, getTimeInCycle());
     out.writeAttr(SUMO_ATTR_ACTIVE, myAmActive);
+    if (myAmActive) {
+        const std::string statesBeforeYellow = getStatesBeforeYellow();
+        if (statesBeforeYellow != getDefaultStatesBeforeYellow()) {
+            out.writeAttr("yellowFrom", statesBeforeYellow);
+        }
+    }
 }
 
 
