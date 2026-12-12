@@ -904,6 +904,9 @@ public class Constants {
     // retrieve duration spent in the current phase (get: traffic lights)
     public static final int TL_SPENT_DURATION = 0x38;
 
+    // change the nominal duration of one program phase (set: traffic lights)
+    public static final int TL_PHASE_TOTAL_DURATION = 0x39;
+
     // outgoing link number (get: lanes)
     public static final int LANE_LINK_NUMBER = 0x30;
 

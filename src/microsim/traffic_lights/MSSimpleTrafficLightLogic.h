@@ -189,6 +189,9 @@ public:
     /** @brief Replaces the phases and set the phase index
      */
     void setPhases(const Phases& phases, int index);
+
+    /// @brief Change a phase's nominal duration without rescheduling the pending switch.
+    void setPhaseTotalDuration(int index, SUMOTime duration);
     /// @}
 
     /** @brief Saves the current tls states into the given stream
