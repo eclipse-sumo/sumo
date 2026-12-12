@@ -137,13 +137,11 @@ Output can be represented using [plotXMLAttributes](../../Tools/Visualization.md
   at time 10 the position 95 and at time 11 the position 105 with a
   detector entry being at position 100, 10.5 is recorded as entry time
   (and used in the subsequent calculations also for the mean speeds).
-- If you use small detector intervals (down to the time step length)
-  the interpolation behavior may result in discretization errors. In
-  the example above the vehicle will have not been recorded in the
-  interval \[10,11) because it actually moves into the detector at
-  step 11 only, but will have a duration of 1.5 inside the detector
-  (meanDurationWithin, meanIntervalDurationWithin) for the next
-  interval \[11,12).
+- The duration measurements include the part of the reporting interval
+  after the vehicle enters. In the example above, both duration values
+  are 0.5 s for the interval \[10,11). If the vehicle remains in the detector
+  through the interval \[11,12), its cumulative duration is 1.5 s and its
+  duration in that interval is 1.0 s.
 - If a vehicle happens to be placed exactly on the entry position it
   is not counted yet because for the calculation of a speed we need a
   non zero movement inside the detector.

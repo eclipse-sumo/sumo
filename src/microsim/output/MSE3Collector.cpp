@@ -524,8 +524,11 @@ MSE3Collector::writeXMLOutput(OutputDevice& dev,
         if (i->second.intervalSpeedSum > 0.) {
             meanIntervalSpeedWithin += i->second.intervalSpeedSum / timeWithin;
         }
-        meanDurationWithin += time;
-        meanIntervalDurationWithin += timeWithin;
+        // Crossing times are relative to the current step, whereas stopTime
+        // includes the completed step. Use the elapsed time since entry here.
+        const double duration = i->second.backLeaveTime == 0 ? MAX2(0., time - TS) : time;
+        meanDurationWithin += duration;
+        meanIntervalDurationWithin += MIN2(duration, timeWithin);
         // reset interval values
         (*i).second.intervalHaltings = 0;
         (*i).second.intervalSpeedSum = 0;
