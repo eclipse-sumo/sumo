@@ -79,7 +79,6 @@ bool MSRoutingEngine::myBikeSpeeds;
 MSRouterProvider* MSRoutingEngine::myRouterProvider = nullptr;
 std::atomic<bool> MSRoutingEngine::myRouterReady(false);
 std::mutex MSRoutingEngine::myRouterInitLock;
-std::map<std::pair<const MSEdge*, const MSEdge*>, ConstMSRoutePtr> MSRoutingEngine::myCachedRoutes;
 double MSRoutingEngine::myPriorityFactor(0);
 double MSRoutingEngine::myMinEdgePriority(std::numeric_limits<double>::max());
 double MSRoutingEngine::myEdgePriorityRange(0);
@@ -87,9 +86,6 @@ bool MSRoutingEngine::myDynamicRandomness(false);
 bool MSRoutingEngine::myHaveExtras(false);
 
 SUMOAbstractRouter<MSEdge, SUMOVehicle>::Operation MSRoutingEngine::myEffortFunc = &MSRoutingEngine::getEffort;
-#ifdef HAVE_FOX
-FXMutex MSRoutingEngine::myRouteCacheMutex;
-#endif
 MSCCHGraph* MSRoutingEngine::myCCHGraph = nullptr;
 MSCCHMetricFamily* MSRoutingEngine::myCCHLive = nullptr;
 MSCCHMetricFamily* MSRoutingEngine::myCCHFreeflow = nullptr;
@@ -242,12 +238,6 @@ MSRoutingEngine::adaptEdgeEfforts(SUMOTime currentTime) {
     }
     if (MSNet::getInstance()->getVehicleControl().getDepartedVehicleNo() == 0) {
         return myAdaptationInterval;
-    }
-    {
-#ifdef HAVE_FOX
-        FXMutexLock lock(myRouteCacheMutex);
-#endif
-        myCachedRoutes.clear();
     }
     const MSEdgeVector& edges = MSNet::getInstance()->getEdgeControl().getEdges();
     const double newWeightFactor = (double)(1. - myAdaptationWeight);
@@ -594,20 +584,6 @@ MSRoutingEngine::patchSpeedForTurns(const MSEdge* edge, double currSpeed) {
 }
 
 
-ConstMSRoutePtr
-MSRoutingEngine::getCachedRoute(const std::pair<const MSEdge*, const MSEdge*>& key) {
-#ifdef HAVE_FOX
-    // worker threads insert into the cache concurrently (RoutingTask::run)
-    FXMutexLock lock(myRouteCacheMutex);
-#endif
-    auto routeIt = myCachedRoutes.find(key);
-    if (routeIt != myCachedRoutes.end()) {
-        return routeIt->second;
-    }
-    return nullptr;
-}
-
-
 void
 MSRoutingEngine::initRouter(SUMOVehicle* vehicle) {
     OptionsCont& oc = OptionsCont::getOptions();
@@ -863,16 +839,6 @@ MSRoutingEngine::cleanup() {
     myEdgeTravelTimes.clear();
     myPastEdgeBikeSpeeds.clear();
     myEdgeBikeSpeeds.clear();
-    // @todo recheck. calling release crashes in parallel routing
-    //for (auto& item : myCachedRoutes) {
-    //    item.second->release();
-    //}
-    {
-#ifdef HAVE_FOX
-        FXMutexLock lock(myRouteCacheMutex);
-#endif
-        myCachedRoutes.clear();
-    }
     myAdaptationStepsIndex = 0;
     cleanupCCH();
 #ifdef HAVE_FOX
@@ -1035,15 +1001,6 @@ MSRoutingEngine::RoutingTask::run(MFXWorkerThread* context) {
     }
     if (!myProhibited.empty()) {
         router.prohibit(Prohibitions());
-    }
-    const MSEdge* source = *myVehicle.getRoute().begin();
-    const MSEdge* dest = myVehicle.getRoute().getLastEdge();
-    if (source->isTazConnector() && dest->isTazConnector()) {
-        const std::pair<const MSEdge*, const MSEdge*> key = std::make_pair(source, dest);
-        FXMutexLock lock(myRouteCacheMutex);
-        if (MSRoutingEngine::myCachedRoutes.find(key) == MSRoutingEngine::myCachedRoutes.end()) {
-            MSRoutingEngine::myCachedRoutes[key] = myVehicle.getRoutePtr();
-        }
     }
 }
 
