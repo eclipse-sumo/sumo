@@ -1,0 +1,11 @@
+<edges>
+    <edge id="start" from="a" to="b" numLanes="1" speed="13.89"/>
+    <edge id="before" from="b" to="c" numLanes="1" speed="13.89"/>
+    <edge id="main" from="c" to="d" numLanes="1" speed="13.89"/>
+    <edge id="after" from="d" to="e" numLanes="1" speed="13.89"/>
+    <edge id="end" from="e" to="f" numLanes="1" speed="13.89"/>
+    <edge id="up" from="c" to="p" numLanes="1" speed="13.89"/>
+    <edge id="target" from="p" to="q" numLanes="1" speed="13.89"/>
+    <edge id="down" from="q" to="d" numLanes="1" speed="13.89"/>
+    <edge id="unreachable" from="u" to="v" numLanes="1" speed="13.89"/>
+</edges>
