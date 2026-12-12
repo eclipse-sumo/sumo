@@ -1,6 +1,7 @@
 calling /scr1/sumo/bin/duarouter --alternatives-output NUL -n net2.net.xml -r trips.trips.xml --ignore-errors --no-step-log -v --aggregate-warnings 5 --error-log errorlog.txt -o trips.trips.xml.tmp --write-trips
 Loading net ... done.
 Skipped until: 0.00
+Vehicles loaded: 100, written: 64, discarded: 36.
 DijkstraRouter answered 72 queries and explored 3.64 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 Success.
@@ -8,6 +9,7 @@ Only 64 out of 100 requested trips passed validation. Sampling again to find mor
 calling /scr1/sumo/bin/duarouter --alternatives-output NUL -n net2.net.xml -r trips.trips.xml --ignore-errors --no-step-log -v --aggregate-warnings 5 -o trips.trips.xml.tmp --write-trips
 Loading net ... done.
 Skipped until: 0.00
+Vehicles loaded: 88, written: 61, discarded: 27.
 DijkstraRouter answered 60 queries and explored 3.88 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 Success.

@@ -450,6 +450,9 @@ public:
     /** @brief closes the file output for computed routes and deletes associated threads if necessary */
     void cleanup();
 
+    /// @brief Report vehicle input and output totals after routing.
+    void reportVehicleStatistics() const;
+
 
     /// Returns the total number of edges the network contains including internal edges
     int getEdgeNumber() const;
@@ -618,6 +621,10 @@ private:
 
     /// @brief The number of written routes
     int myWrittenRouteNo;
+
+    /// @brief Written vehicle records after scaling and vehicles without a valid route.
+    long long myWrittenVehicleNo = 0;
+    long long myDiscardedVehicleNo = 0;
 
     /// @brief Whether traffic was excluded by the begin time or processed for output.
     bool myHaveSkippedRoutes = false;

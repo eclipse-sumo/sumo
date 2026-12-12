@@ -44,6 +44,8 @@ Duarouter has two main purposes: [Computing fastest/optimal routes](Demand/Short
 
 Use **dijkstra**, **astar** or **CCH** when routing with timed edge or lane closures. **CH** and **CHWrapper** report the unsupported closures at startup and compute routes without applying them.
 
+With **--verbose**, duarouter prints the number of vehicles loaded and written at the end of routing. The written count includes vehicles created by **--scale**. When a vehicle has no valid route, duarouter also reports the number discarded.
+
 Routes with vehicle-class speed restrictions use **CHWrapper** when **CH** is selected.
 
 ## Outputs
