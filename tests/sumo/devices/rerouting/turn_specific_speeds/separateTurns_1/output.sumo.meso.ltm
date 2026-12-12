@@ -1,0 +1,24 @@
+Loading net-file from 'net.net.xml' ... done (1ms).
+Loading additional-files from 'input_additional.add.xml' ... done (1ms).
+Loading route-files incrementally from 'input_routes.rou.xml'
+Loading done.
+Simulation version v1_29_0+0257-de3e1f663dc started with time: 0.00.
+Simulation ended at time: 1117.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 0.02s
+ Real time factor: 65705.9
+ UPS: 4991117.647059
+Vehicles:
+ Inserted: 600
+ Running: 0
+ Waiting: 0
+Statistics (avg of 600):
+ RouteLength: 636.47
+ Speed: 11.72
+ Duration: 141.41
+ WaitingTime: 7.39
+ TimeLoss: 94.88
+ DepartDelay: 115.65
+DijkstraRouter answered 308 queries and explored 8.50 edges on average.
+DijkstraRouter spent 0.00s answering queries (0.01ms on average).

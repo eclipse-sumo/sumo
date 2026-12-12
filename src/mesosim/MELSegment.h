@@ -49,7 +49,7 @@ public:
      * @param[in] idx The running index of this segment within the segment's edge
      * @param[in] multiQueue whether to install multiple queues on this segment
      * @param[in] edgeType Edge type specific meso parameters such as the different taus
-     * @param[in] freeFlowGapTime Time for a free-flow gap to travel one default vehicle spacing or a negative value to use tau_ff
+     * @param[in] freeFlowGapTime Travel time for a free-flow gap over one default vehicle spacing, or -1 to use tau_ff
      */
     MELSegment(const std::string& id,
               const MSEdge& parent, MESegment* next,
@@ -69,6 +69,16 @@ public:
 
     /// @brief update entry blockTime for all queues
     void updateEntryBlockTime(SUMOTime time) override; 
+
+    /** @brief Returns the minimum distance between the segment end and the front of a queued vehicle
+     *
+     * The space vacated by queued vehicles that left the segment only becomes
+     * usable once the start wave has traveled back to the vehicle
+     * @param[in] qIdx The queue of the vehicle
+     * @param[in] lengthAhead The total length (with gaps) of the vehicles ahead in the queue
+     * @param[in] time The current time
+     */
+    double getMinDistanceToEnd(int qIdx, double lengthAhead, SUMOTime time) const override;
 
     /// @brief the gap times of the given queue for saving / loading
     std::string getQueueExtraState(int qIdx) const override;
@@ -94,10 +104,20 @@ private:
     /// @brief Travel time for a free-flow gap over one default vehicle spacing
     const SUMOTime myFreeFlowGapTime;
 
-    /// @brief upstream arrival times of traveling gaps between cars (for each queue)
+    /// @brief space vacated by a vehicle that left the segment and travels upstream
+    struct Gap {
+        /// @brief the time at which the gap reaches the upstream end of the segment
+        SUMOTime arrival;
+        /// @brief the time at which the vehicle left the segment
+        SUMOTime departure;
+        /// @brief whether the vehicle left from a queue (and thus triggered a start wave)
+        bool queued;
+    };
+
+    /// @brief traveling gaps between cars (for each queue), the most recent one first
     // @note: could be slightly faster as a double-index ring-buffer
-    typedef std::vector<SUMOTime> GapTimes;
-    std::vector<GapTimes> myGapTimes;
+    typedef std::vector<Gap> Gaps;
+    std::vector<Gaps> myGaps;
 
     /// @brief upstream arrival time of the latest gap left by a queued vehicle (for each queue, -1 if there is none)
     std::vector<SUMOTime> myJamGapTimes;
