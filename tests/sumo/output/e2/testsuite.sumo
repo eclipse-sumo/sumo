@@ -33,3 +33,6 @@ freq_missing
 
 # interval mean speed during ballistic acceleration and partial crossings
 ballistic_mean_speed
+
+# A ballistic stop within one sample contributes only the actual time loss.
+ballistic_time_loss
