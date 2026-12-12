@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml>
+  <infrastructure>
+    <operationControlPoints>
+      <ocp id="a" name="A"/>
+      <ocp id="b" name="B"/>
+    </operationControlPoints>
+  </infrastructure>
+  <timetable>
+    <timetablePeriods>
+      <timetablePeriod id="period" startDate="2026-12-28" endDate="2027-01-05"/>
+    </timetablePeriods>
+    <operatingPeriods>
+      <operatingPeriod id="operating" timetablePeriodRef="period" bitMask="100000111"/>
+    </operatingPeriods>
+    <trainParts>
+      <trainPart id="part">
+        <operatingPeriodRef ref="operating"/>
+        <ocpsTT>
+          <ocpTT sequence="1" ocpRef="a" ocpType="stop">
+            <times scope="scheduled" departure="08:00:00"/>
+          </ocpTT>
+          <ocpTT sequence="2" ocpRef="b" ocpType="stop">
+            <times scope="scheduled" arrival="08:10:00"/>
+          </ocpTT>
+        </ocpsTT>
+      </trainPart>
+    </trainParts>
+    <trains>
+      <train id="train" type="operational">
+        <trainPartSequence sequence="1">
+          <trainPartRef ref="part"/>
+        </trainPartSequence>
+      </train>
+    </trains>
+  </timetable>
+</railml>

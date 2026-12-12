@@ -26,6 +26,7 @@
 #include <map>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/common/UtilExceptions.h>
+#include <utils/common/SUMOVehicleClass.h>
 
 
 // ===========================================================================
@@ -42,6 +43,7 @@ class NBPTLineCont;
 class NBTrafficLightLogicCont;
 class NBTypeCont;
 class OptionsCont;
+class OutputDevice;
 
 
 // ===========================================================================
@@ -99,9 +101,20 @@ private:
      * @param[in] prefix The file name prefix
      * @param[in] nc The nodes of the network
      * @param[in] ec The edges and connections to write
+     * @param[in] tc The edge types used to determine default permissions
      * @param[in] haveTypeLanes Whether a used edge type can add a sidewalk or bicycle lane
      */
-    static void writeEdgesAndConnections(const OptionsCont& oc, const std::string& prefix, NBNodeCont& nc, NBEdgeCont& ec, bool haveTypeLanes);
+    static void writeEdgesAndConnections(const OptionsCont& oc, const std::string& prefix, NBNodeCont& nc, NBEdgeCont& ec, const NBTypeCont& tc, bool haveTypeLanes);
+
+    /** @brief Writes the permissions of an edge or lane
+     *
+     * Full permissions are written explicitly if the edge type restricts them
+     * because the type permissions would apply otherwise when reading the edge again
+     * @param[in] into The device to write to
+     * @param[in] permissions The permissions to write (SVC_UNSPECIFIED writes nothing)
+     * @param[in] typeRestricts Whether the edge type of the edge restricts the permissions
+     */
+    static void writePermissions(OutputDevice& into, SVCPermissions permissions, const bool typeRestricts);
 
 
     /** @brief Writes the traffic lights file
