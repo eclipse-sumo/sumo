@@ -7,6 +7,9 @@ vissim_parseRoutes
 OSM
 MATSim
 
+# OpenDRIVE signal POI options
+signal_POIs_from_xodr_template
+
 # tools for importing GTFS data
 GTFS
 dxf

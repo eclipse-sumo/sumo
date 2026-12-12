@@ -1,0 +1,1 @@
+--save-template out.toolcfg tools/import/opendrive/signal_POIs_from_xodr.py
