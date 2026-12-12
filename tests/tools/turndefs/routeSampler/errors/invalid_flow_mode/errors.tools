@@ -1,0 +1,1 @@
+Option --write-flows only accepts arguments 'number', 'probability' and 'poisson'

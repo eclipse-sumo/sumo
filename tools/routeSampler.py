@@ -161,14 +161,11 @@ def get_options(args=None):
              and options.turnRatioFiles is None
              and options.edgeDataFiles is None
              and options.odFiles is None)):
-        sys.stderr.write("At least one file with counting data must be loaded\n")
-        sys.exit()
+        sys.exit("At least one file with counting data must be loaded")
     if options.writeRouteIDs and options.writeRouteDist:
-        sys.stderr.write("Only one of the options --write-route-ids and --write-route-distribution may be used\n")
-        sys.exit()
+        sys.exit("Only one of the options --write-route-ids and --write-route-distribution may be used")
     if options.writeFlows not in [None, "number", "probability", "poisson"]:
-        sys.stderr.write("Options --write-flows only accepts arguments 'number', 'probability' and 'poisson'\n")
-        sys.exit()
+        sys.exit("Option --write-flows only accepts arguments 'number', 'probability' and 'poisson'")
 
     for attr in ["edgeDataAttr", "arrivalAttr", "departAttr", "turnAttr", "turnRatioAttr"]:
         if getattr(options, attr) not in [None, "None"]:
@@ -362,8 +359,7 @@ class Routes:
         self.number = len(self.unique)
         self.edges2index = dict([(e, i) for i, e in enumerate(self.unique)])
         if len(self.unique) == 0:
-            print("Error: no input routes loaded", file=sys.stderr)
-            sys.exit()
+            sys.exit("Error: no input routes loaded")
         self.probabilities = np.array([self.edgeProbs[e] for e in self.unique], dtype=np.float64)
         self.unique2all = None
 
@@ -979,9 +975,8 @@ def initTotalCounts(options, routes, intervals, b, e):
                 print("Splitting total count of %s in proportion to interval counting data: %s" % (
                     origTotal, ','.join(map(str, options.totalCount))))
         else:
-            sys.stderr.write("Error: --total-count must be a single value" +
-                             " or match the number of data intervals (%s)" % len(intervals))
-            sys.exit()
+            sys.exit("Error: --total-count must be a single value"
+                     " or match the number of data intervals (%s)" % len(intervals))
 
 
 def _sample_skewed(sampleSet, rng, probabilityMap):
@@ -1475,8 +1470,7 @@ def main(options):
 
     intervals = getIntervals(options)
     if len(intervals) == 0:
-        print("Error: no intervals loaded", file=sys.stderr)
-        sys.exit()
+        sys.exit("Error: no intervals loaded")
 
     # preliminary integrity check for the whole time range
     b = intervals[0][0]
@@ -1515,14 +1509,14 @@ def main(options):
             print("input %s" % edgeCount)
             print("input %s" % detectorCount)
 
+    if options.totalCount:
+        initTotalCounts(options, routes, intervals, b, e)
+
     mismatchf = None
     if options.mismatchOut:
         mismatchf = open(options.mismatchOut, 'w')
         sumolib.writeXMLHeader(mismatchf, "$Id$", options=options)  # noqa
         mismatchf.write('<data>\n')
-
-    if options.totalCount:
-        initTotalCounts(options, routes, intervals, b, e)
 
     underflowSummary = sumolib.miscutils.Statistics("avg interval underflow")
     overflowSummary = sumolib.miscutils.Statistics("avg interval overflow")
