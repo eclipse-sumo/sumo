@@ -25,7 +25,7 @@
         <tranship from="Edge0" to="Edge2"/>
     </containerFlow>
 
-    <containerFlow id="c_5" begin="0.00" end="23.00" containersPerHour="20.30">
+    <containerFlow id="c_5" begin="0.00" end="23.00" perHour="20.30">
         <tranship from="Edge0" to="Edge2"/>
     </containerFlow>
 
