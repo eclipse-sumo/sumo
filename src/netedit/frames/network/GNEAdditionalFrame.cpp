@@ -82,7 +82,6 @@ GNEAdditionalFrame::HelpCreationModule::HelpCreationModule(GNEFrame* frameParent
     // edge candidate
     myHelpLabel = new FXLabel(getCollapsableFrame(), "", 0, GUIDesignLabelFrameInformation);
     // fill map
-    //addTLString(TL("-Requires EntryExitDetector\n")) +
     // E1
     myHelpMap[SUMO_TAG_INDUCTION_LOOP] = addTLString(TL("-Click over lane to create it"));
     // E1 Instant
@@ -90,14 +89,12 @@ GNEAdditionalFrame::HelpCreationModule::HelpCreationModule(GNEFrame* frameParent
     // E2
     myHelpMap[SUMO_TAG_LANE_AREA_DETECTOR] = addTLString(TL("-Click over lane to create it"));
     // E3
-    myHelpMap[SUMO_TAG_ENTRY_EXIT_DETECTOR] = addTLString(TL("-Click over view to create it")) +
-            addTLString(TL("-Requires at least one Entry\n and one Exit"));
-    // E3 Entry
-    myHelpMap[SUMO_TAG_DET_ENTRY] = addTLString(TL("-Requires EntryExitDetector\n parent\n")) +
-                                    addTLString(TL("-Select EntryExitDetector\n before creating either\n clicking over one in view\n or by selecting from list"));
-    // E3 Exit
-    myHelpMap[SUMO_TAG_DET_EXIT] = addTLString(TL("-Requires EntryExitDetector\n parent\n")) +
-                                   addTLString(TL("-Select EntryExitDetector\n before creating either\n clicking over one in view\n or by selecting from list"));
+    myHelpMap[SUMO_TAG_ENTRY_EXIT_DETECTOR] = TL("Click in the view to place the detector.\nThen add at least one detEntry\nand one detExit on lanes.");
+    myHelpMap[SUMO_TAG_DET_ENTRY] = TL("Select the detector in the view\nor the list. Click a lane to place\nthe entry or exit.");
+    myHelpMap[SUMO_TAG_DET_EXIT] = myHelpMap[SUMO_TAG_DET_ENTRY];
+    // Parking areas and their individual spaces
+    myHelpMap[SUMO_TAG_PARKING_AREA] = TL("Click a lane to create a parking area.\nUse space to place individual spaces.");
+    myHelpMap[SUMO_TAG_PARKING_SPACE] = TL("Click the parking area to add a space\nthere, or select it in the list and click\nwhere you want the space.");
 }
 
 
