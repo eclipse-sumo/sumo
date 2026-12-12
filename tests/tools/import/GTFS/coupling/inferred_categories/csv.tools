@@ -1,0 +1,7 @@
+trip_id;route_id;route_short_name;route_type;stop_id;stop_name;stop_lat;stop_lon;stop_sequence;fare_zone;fare_token;start_char;trip_headsign;arrival_time;departure_time;vehicle_category_id;vehicle_category_name;person_capacity
+100;294;RB95;2;569372;Rehau;50.250557;12.032457;1.0;;;;Hof Hbf;28800;28860;RB628;BR 628;200
+100;294;RB95;2;660494;Oberkotzau;50.266388;11.932204;2.0;;;;Hof Hbf;29400;29460;RB628;BR 628;200
+101;294;RB95;2;569372;Rehau;50.250557;12.032457;1.0;;;;Hof Hbf;32400;32460;train_coupled;Coupled Railcar;140
+101;294;RB95;2;660494;Oberkotzau;50.266388;11.932204;2.0;;;;Hof Hbf;33000;33060;train_coupled;Coupled Railcar;140
+200;528;RB96;2;569372;Rehau;50.250557;12.032457;1.0;;;;Hof Hbf;36000;36060;inferred_regional_rail;Regional rail;
+200;528;RB96;2;660494;Oberkotzau;50.266388;11.932204;2.0;;;;Hof Hbf;36600;36660;inferred_regional_rail;Regional rail;

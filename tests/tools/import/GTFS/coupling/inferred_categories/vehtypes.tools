@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11 17:08:52.526764 by Eclipse SUMO gtfs2pt.py v1.29.0-0000000000
+<configuration>
+    <gtfs value="gtfs.zip"/>
+    <merged-csv-output value="out.csv"/>
+    <date value="20260319"/>
+    <vtype-output value="vehtypes.xml"/>
+    <network value="net.net.xml.gz"/>
+    <infer-vehicle-categories value="True"/>
+    <bulk-threads value="1"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <vType id="RB628" vClass="rail" personCapacity="200">
+        <param key="gtfs.vehicle_category_name" value="BR 628"/>
+    </vType>
+    <vType id="inferred_regional_rail" vClass="rail">
+        <param key="gtfs.vehicle_category_name" value="Regional rail"/>
+    </vType>
+    <vType id="train_coupled" vClass="rail" personCapacity="140">
+        <param key="gtfs.vehicle_category_name" value="Coupled Railcar"/>
+    </vType>
+</additional>
