@@ -6,4 +6,4 @@ add_executable(testcommon
         StringUtilsTest.cpp
         ValueTimeLineTest.cpp
         )
-setTestProperties(testcommon utils_common utils_iodevices utils_sysframe)
+setTestProperties(testcommon utils_common utils_sysframe)

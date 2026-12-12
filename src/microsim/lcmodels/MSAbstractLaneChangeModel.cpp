@@ -313,7 +313,7 @@ MSAbstractLaneChangeModel::primaryLaneChanged(MSLane* source, MSLane* target, in
 void
 MSAbstractLaneChangeModel::laneChangeOutput(const std::string& tag, MSLane* source, MSLane* target, int direction, double maneuverDist) {
     if (myLCOutput) {
-        OutputDevice& of = OutputDevice::getDeviceByOption("lanechange-output");
+        OutputDevice& of = OptionsCont::getDeviceByOption("lanechange-output");
         of.openTag(tag);
         of.writeAttr(SUMO_ATTR_ID, myVehicle.getID());
         of.writeAttr(SUMO_ATTR_TYPE, myVehicle.getVehicleType().getID());

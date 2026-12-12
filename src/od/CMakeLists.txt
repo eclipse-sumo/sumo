@@ -14,5 +14,5 @@ set(od_STAT_SRCS
 
 add_library(od STATIC ${od_STAT_SRCS})
 set_property(TARGET od PROPERTY PROJECT_LABEL "z_od")
-target_link_libraries(od PUBLIC utils_common utils_options utils_xml utils_iodevices utils_importio
+target_link_libraries(od PUBLIC utils_common utils_options utils_xml utils_importio
                       utils_distribution utils_vehicle)

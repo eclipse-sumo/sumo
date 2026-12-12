@@ -136,7 +136,7 @@ The option **--meso-recheck** {{DT_TIME}} can be used to delay traffic flow into
 
 ## LTM: alternative longitudinal model
 
-When setting option **--meso-ltm**, an alternative longitudinal model (the mesoscopic **L**ink **T**ransmission **M**odel) is activated. This model is based on a [publications](https://www.sciencedirect.com/science/article/pii/S1569190X26000018) by Ying-Chuan Ni et. al.
+When setting option **--meso-ltm**, an alternative longitudinal model (the mesoscopic **L**ink **T**ransmission **M**odel) is activated. This model is based on a [publication](https://hdl.handle.net/20.500.11850/793147) by Ying-Chuan Ni et. al.
 
 Instead of classifying segments as jammed/free based on **--meso-jam-threshold**, this model achieves jam dynamics by tracking gaps between cars that travel upstream when a car exits a segment.
 Whereas the other model achieves increased headway whenever a car travels from a "jammed" segment into another "jammed" segment, the meso-LTM model achieves increased headway whenever a segment is filled with a combination of cars and gaps. As soon as gaps reach the upstream end of the segment they disappear and thus free up capacity for vehicles from the upstream segment.
@@ -191,6 +191,9 @@ expected waiting time for random arrival within the cycle
 ```
 travelTimePenalty = p * (redTime * redTime + redTime) / (2 * cycleTime)
 ```
+
+The penalty also enters the routing costs. If the network has internal links, each turn gets the penalty of its own link.
+If an edge type sets neither a tls penalty nor a tls flow penalty, option **--weights.tls-penalty** {{DT_FLOAT}} is used as the factor *p* for routing only.
 
 !!! caution
     When edges ahead of a traffic light are shorter than 15m an [unrealistic reduction in traffic flow](https://github.com/eclipse-sumo/sumo/issues/16014) will result from the use of this option and a warning will be given.

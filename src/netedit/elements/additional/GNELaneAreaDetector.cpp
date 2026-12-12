@@ -490,7 +490,7 @@ GNELaneAreaDetector::drawE2PartialLane(const GUIVisualizationSettings& s, const 
     // push layer matrix
     GLHelper::pushMatrix();
     // Start with the drawing of the area translating matrix to origin
-    glTranslated(0, 0, getType() + offsetFront);
+    glTranslated(0, 0, (double)getType() + offsetFront);
     // Set color
     GLHelper::setColor(E2Color);
     // draw geometry
@@ -528,7 +528,7 @@ GNELaneAreaDetector::drawE2PartialLane(const GUIVisualizationSettings& s, const 
         // Start pushing matrix
         GLHelper::pushMatrix();
         // Translate to position
-        glTranslated(pos.x(), pos.y(), getType() + offsetFront + 0.1);
+        glTranslated(pos.x(), pos.y(), (double)getType() + offsetFront + 0.1);
         // rotate
         glRotated(rot, 0, 0, 1);
         // move
@@ -553,7 +553,7 @@ GNELaneAreaDetector::drawE2PartialJunction(const GUIVisualizationSettings& s, co
     // Add a draw matrix
     GLHelper::pushMatrix();
     // Start with the drawing of the area translating matrix to origin
-    glTranslated(0, 0, getType() + offsetFront);
+    glTranslated(0, 0, (double)getType() + offsetFront);
     // Set color of the base
     if (drawUsingSelectColor()) {
         GLHelper::setColor(s.colorSettings.selectedAdditionalColor);

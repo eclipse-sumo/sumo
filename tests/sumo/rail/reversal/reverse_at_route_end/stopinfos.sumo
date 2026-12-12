@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-02-21 15:37:43 by Eclipse SUMO sumo Version v1_22_0+0441-086a4a97432
+<!-- generated on 2026-12-04T07:34:13.182164+01:00 by Eclipse SUMO sumo v1_29_0+0007-a2d0287f519
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -28,6 +28,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <processing>
         <no-internal-links value="true"/>
         <time-to-teleport.railsignal-deadlock value="200"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
     </processing>
 
@@ -41,6 +43,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <stops xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/stopinfo_file.xsd">
-    <stopinfo id="light_rail_S46:0.0" type="light_rail" lane="beg_0" pos="80.00" parking="0" started="9.00" ended="39.00" delay="7.00" busStop="stopBeg" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
-    <stopinfo id="light_rail_S46:0.0" type="light_rail" lane="-branch_0" pos="90.00" parking="0" started="81.00" ended="111.00" delay="18.00" busStop="-stopBranch" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="light_rail_S46:0.0" type="light_rail" lane="beg_0" pos="80.00" parking="0" started="11.00" ended="41.00" delay="9.00" busStop="stopBeg" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="light_rail_S46:0.0" type="light_rail" lane="-branch_0" pos="90.00" parking="0" started="89.00" ended="119.00" delay="26.00" busStop="-stopBranch" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
 </stops>

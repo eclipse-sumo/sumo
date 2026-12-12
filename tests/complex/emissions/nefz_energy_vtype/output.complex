@@ -1,22 +1,22 @@
 Running 'Energy/zero'
 sums
-length:11041.9
-CO:0
-CO2:0
-HC:0
-NOx:0
-PMx:0
-fuel:0
-electricity:0
+length:11041.92
+CO:0.00
+CO2:0.00
+HC:0.00
+NOx:0.00
+PMx:0.00
+fuel:0.00
+electricity:0.00
 Success.
 Running 'Energy/unknown'
 sums
-length:11041.9
-CO:0
-CO2:0
-HC:0
-NOx:0
-PMx:0
-fuel:0
+length:11041.92
+CO:0.00
+CO2:0.00
+HC:0.00
+NOx:0.00
+PMx:0.00
+fuel:0.00
 electricity:1243.17
 Success.

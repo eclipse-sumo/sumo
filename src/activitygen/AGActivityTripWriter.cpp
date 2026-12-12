@@ -24,7 +24,7 @@
 #include <config.h>
 
 #include <utils/common/RGBColor.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include "activities/AGTrip.h"
 #include "city/AGStreet.h"
 #include "AGActivityTripWriter.h"

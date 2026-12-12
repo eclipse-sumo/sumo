@@ -1,0 +1,9 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="default" vClass="rail" carFollowModel="Rail" trainType="MireoPlusB" maxSpeed="20" speedFactor="1"/>
+    <vType id="zero" vClass="rail" carFollowModel="Rail" trainType="MireoPlusB" maxSpeed="20" speedFactor="1" sigma="0"/>
+    <vType id="manual" vClass="rail" carFollowModel="Rail" trainType="MireoPlusB" maxSpeed="20" speedFactor="1" sigma="0.8"/>
+    <route id="rail" edges="e0"/>
+    <vehicle id="default" type="default" route="rail" depart="0" departSpeed="max" arrivalPos="160"/>
+    <vehicle id="zero" type="zero" route="rail" depart="8" departSpeed="max" arrivalPos="160"/>
+    <vehicle id="manual" type="manual" route="rail" depart="16" departSpeed="max" arrivalPos="160"/>
+</routes>

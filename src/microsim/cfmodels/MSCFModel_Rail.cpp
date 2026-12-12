@@ -22,10 +22,13 @@
 
 #include <iostream>
 #include <utils/common/MsgHandler.h>
+#include <utils/common/RandHelper.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/geom/GeomHelper.h>
 #include <utils/xml/SUMOSAXAttributes.h>
+#include <microsim/MSEdge.h>
+#include <microsim/MSLane.h>
 #include <microsim/MSVehicle.h>
 #include <microsim/lcmodels/MSAbstractLaneChangeModel.h>
 #include "MSCFModel_Rail.h"
@@ -94,6 +97,14 @@ MSCFModel_Rail::RailVehicleVariables::loadState(const SUMOSAXAttributes& attrs) 
 
 double
 MSCFModel_Rail::RailVehicleVariables::getIntegratedRadius(const MSVehicle* veh, double curveIntegration) {
+    const MSLane* lane = veh->getLane();
+    const MSEdge* edge = lane == nullptr ? veh->getEdge() : &lane->getEdge();
+    const double curvature = edge->getCurvature();
+    if (curvature != 0) {
+        // A subsequent geometry estimate should start without samples from this edge.
+        odometerAngles.clear();
+        return 1.0 / std::abs(curvature);
+    }
     const double odo = veh->getOdometer();
     // add new data point
     if ((odometerAngles.empty() || odometerAngles.back().first != odo) && veh->hasDeparted()) {
@@ -127,7 +138,8 @@ MSCFModel_Rail::RailVehicleVariables::getIntegratedRadius(const MSVehicle* veh, 
 
 
 MSCFModel_Rail::MSCFModel_Rail(const MSVehicleType* vtype) :
-    MSCFModel(vtype) {
+    MSCFModel(vtype),
+    myImperfection(vtype->getParameter().getCFParam(SUMO_ATTR_SIGMA, SUMOVTypeParameter::getDefaultImperfection(SVC_RAIL))) {
     const std::string trainType = vtype->getParameter().getCFParamString(SUMO_ATTR_TRAIN_TYPE, "NGT400");
     if (trainType.compare("RB425") == 0) {
         myTrainParams = initRB425Params();
@@ -381,8 +393,13 @@ double MSCFModel_Rail::getSpeedAfterMaxDecel(double /* speed */) const {
 }
 
 
-double MSCFModel_Rail::finalizeSpeed(MSVehicle* const veh, double vPos) const {
-    return MSCFModel::finalizeSpeed(veh, vPos);
+double
+MSCFModel_Rail::patchSpeedBeforeLC(const MSVehicle* veh, double vMin, double vMax) const {
+    if (myImperfection <= 0. || vMax <= 0. || vMin == vMax) {
+        return vMax;
+    }
+    const double reduction = ACCEL2SPEED(myImperfection * MIN2(myAccel, vMax) * RandHelper::rand(veh->getRNG()));
+    return MAX3(0., vMin, vMax - reduction);
 }
 
 

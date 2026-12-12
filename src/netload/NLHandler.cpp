@@ -24,13 +24,14 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cmath>
 #include <string>
 #include "NLHandler.h"
 #include "NLEdgeControlBuilder.h"
 #include "NLJunctionControlBuilder.h"
 #include "NLDetectorBuilder.h"
 #include "NLTriggerBuilder.h"
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/SUMOTime.h>
@@ -48,7 +49,7 @@
 #include <microsim/traffic_lights/MSRailSignalControl.h>
 #include <microsim/traffic_lights/MSRailSignalConstraint.h>
 #include <mesosim/MESegment.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/shapes/ShapeContainer.h>
@@ -476,6 +477,14 @@ NLHandler::beginEdgeParsing(const SUMOSAXAttributes& attrs) {
         return;
     }
     myCurrentIsInternalToSkip = false;
+    myLastEdgeGrade.reset();
+    if (attrs.hasAttribute(SUMO_ATTR_GRADE)) {
+        myLastEdgeGrade = attrs.get<double>(SUMO_ATTR_GRADE, id.c_str(), ok);
+        if (ok && !std::isfinite(*myLastEdgeGrade)) {
+            WRITE_ERRORF(TL("Grade for edge '%' must be finite."), id);
+            ok = false;
+        }
+    }
     // get the street name
     const std::string streetName = attrs.getOpt<std::string>(SUMO_ATTR_NAME, id.c_str(), ok, "");
     // get the edge type
@@ -487,6 +496,11 @@ NLHandler::beginEdgeParsing(const SUMOSAXAttributes& attrs) {
     const std::string bidi = attrs.getOpt<std::string>(SUMO_ATTR_BIDI, id.c_str(), ok, "");
     // get the kilometrage/mileage (for visualization and output)
     const double distance = attrs.getOpt<double>(SUMO_ATTR_DISTANCE, id.c_str(), ok, 0);
+    const double curvature = attrs.getOpt<double>(SUMO_ATTR_CURVATURE, id.c_str(), ok, 0);
+    if (ok && !std::isfinite(curvature)) {
+        WRITE_ERRORF(TL("Curvature for edge '%' must be finite."), id);
+        ok = false;
+    }
 
     if (!ok) {
         myCurrentIsBroken = true;
@@ -494,7 +508,7 @@ NLHandler::beginEdgeParsing(const SUMOSAXAttributes& attrs) {
     }
     //
     try {
-        myEdgeControlBuilder.beginEdgeParsing(id, func, streetName, edgeType, routingType, priority, bidi, distance);
+        myEdgeControlBuilder.beginEdgeParsing(id, func, streetName, edgeType, routingType, priority, bidi, distance, curvature);
     } catch (InvalidArgument& e) {
         WRITE_ERROR(e.what());
         myCurrentIsBroken = true;
@@ -528,6 +542,9 @@ NLHandler::closeEdge() {
         MSEdge* e = myEdgeControlBuilder.closeEdge();
         MSEdge::dictionary(e->getID(), e);
         e->updateParameters(myLastEdgeParameters.getParametersMap());
+        if (myLastEdgeGrade) {
+            e->setGrade(*myLastEdgeGrade);
+        }
     } catch (InvalidArgument& e) {
         WRITE_ERROR(e.what());
     }

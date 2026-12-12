@@ -31,7 +31,7 @@
 #else
 #include <unistd.h>
 #endif
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/UtilExceptions.h>
 #include "MsgHandler.h"
 
