@@ -609,7 +609,7 @@ def simple_rerouting(options, res_id_unassigned, res_id_picked,
     return rtv_dict, rtv_res
 
 
-def search_trips(trip, pairs, res_assigned_veh, res_picked_veh, res_all,
+def search_trips(trip, pairs_by_start, res_assigned_veh, res_picked_veh, res_all,
                  rv_dict, rtv_res, veh_capacity, veh_bin, rtv_dict, trips_tree,
                  options, start_time):
     """
@@ -619,12 +619,11 @@ def search_trips(trip, pairs, res_assigned_veh, res_picked_veh, res_all,
     """
     # trip means [trip_id, trip_time, trip_pax]
     trip_id, trip_time, trip_pax = trip
-    for pair in pairs:
+    last_stop = trip_id.rsplit(SEP, 1)[-1]
+    for pair in pairs_by_start.get(last_stop, ()):
         if (perf_counter() - start_time) > options.rtv_time:
             # limit trip search time
             break
-        if pair.split(SEP)[0] != trip_id.split(SEP)[-1]:
-            continue  # if pairs are not compatible
 
         new_trip_id = (SEP).join([trip_id, pair.split(SEP)[-1]])
 
@@ -722,6 +721,8 @@ def exhaustive_search(options, res_id_unassigned, res_id_picked, res_all,
     # list with all requests needed for res_bin for ILP
     rtv_res = list(res_all.keys())
 
+    sorted_pairs = sorted(rv_dict.items(), key=lambda pair: pair[1][0])
+
     # find unique vehicles to avoid calculating same trips multiple times
     idle_veh = traci.vehicle.getTaxiFleet(0)
     for vehicles in veh_edges.values():
@@ -759,15 +760,16 @@ def exhaustive_search(options, res_id_unassigned, res_id_picked, res_all,
             res_assigned_veh = [res_id for res_id, res in res_all.items()
                                 if res.vehicle == veh_id]
 
-            filter_valid = list(res_id_unassigned)  # add unassigned
-            filter_valid.append(veh_id)  # add vehicle
-            filter_valid.extend(res_assigned_veh)  # add assigned reservations
+            filter_valid = set(res_id_unassigned)
+            filter_valid.add(veh_id)
+            filter_valid.update(res_assigned_veh)
 
-            # select only pairs with valid elements
-            pairs = [pair_id for pair_id, pair in
-                     sorted(rv_dict.items(), key=lambda pair: pair[1][0])
-                     if pair[2][0] in filter_valid and
-                     pair[2][1] in filter_valid]
+            # Group valid pairs by start so trip expansion visits only compatible pairs.
+            pairs_by_start = {}
+            for pair_id, pair in sorted_pairs:
+                if pair[2][0] in filter_valid and pair[2][1] in filter_valid:
+                    start = pair_id.split(SEP, 1)[0]
+                    pairs_by_start.setdefault(start, []).append(pair_id)
 
             # reservations already picked up by the vehicle
             res_picked_veh = list(set(res_assigned_veh) & set(res_id_picked))
@@ -802,17 +804,17 @@ def exhaustive_search(options, res_id_unassigned, res_id_picked, res_all,
                             break
             if not trips_tree[i]:
                 # if vehicle not assigned or no valid stop found, consider all
-                trips_tree[i] = [[pair, rv_dict[pair][0]+step, 1] for pair in pairs
-                                 if pair.split(SEP)[0] == veh_id]
+                trips_tree[i] = [[pair, rv_dict[pair][0]+step, 1]
+                                 for pair in pairs_by_start.get(veh_id, ())]
 
             start_time = perf_counter()
             while trips_tree[i]:
                 # exhaustive search
                 trips_tree.append([])
                 for trip in trips_tree[i]:
-                    trips_tree[i + 1], rtv_dict = search_trips(trip, pairs, res_assigned_veh, res_picked_veh, res_all,
-                                                               rv_dict, rtv_res, veh_capacity, veh_bin, rtv_dict,
-                                                               trips_tree[i + 1], options, start_time)
+                    trips_tree[i + 1], rtv_dict = search_trips(
+                        trip, pairs_by_start, res_assigned_veh, res_picked_veh, res_all,
+                        rv_dict, rtv_res, veh_capacity, veh_bin, rtv_dict, trips_tree[i + 1], options, start_time)
                     if (perf_counter() - start_time) > options.rtv_time:
                         memory_problems.append(False)
                         break
