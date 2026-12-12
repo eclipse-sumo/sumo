@@ -848,7 +848,7 @@ Vehicle::getNeighbors(const std::string& vehID, const int mode) {
     MSBaseVehicle* vehicle = Helper::getVehicle(vehID);
     MSVehicle* veh = dynamic_cast<MSVehicle*>(vehicle);
     std::vector<std::pair<std::string, double> > result;
-    if (veh == nullptr) {
+    if (veh == nullptr || !veh->isOnRoad() || veh->getLane() == nullptr) {
         return result;
     }
 #ifdef DEBUG_NEIGHBORS

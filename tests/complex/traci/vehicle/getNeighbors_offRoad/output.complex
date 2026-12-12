@@ -1,0 +1,10 @@
+ Retrying in 1 seconds
+onRoad getNeighbors: (('jumping', -7.5),)
+parked: True
+parked getNeighbors: ()
+teleporting: True
+teleporting getNeighbors: ()
+remoteOffRoad visible: True
+pending getNeighbors: ()
+remoteOffRoad getNeighbors: ()
+pending subscription: ()

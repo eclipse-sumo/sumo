@@ -1,0 +1,17 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="r0" edges="SC CN"/>
+    <route id="r_cn" edges="CN"/>
+    <vehicle id="cn1" route="r_cn" depart="0" departLane="1" departPos="2">
+        <stop lane="CN_1" endPos="10" duration="20"/>
+    </vehicle>
+    <vehicle id="l0" route="r0" depart="0" departLane="1" departPos="35">
+        <stop lane="SC_1" endPos="40" duration="20"/>
+    </vehicle>
+    <vehicle id="parked" route="r0" depart="0" departLane="0" departPos="20">
+        <stop lane="SC_0" endPos="25" duration="20" parking="true"/>
+    </vehicle>
+    <vehicle id="jumping" route="r0" depart="0" departLane="1" departPos="20">
+        <stop lane="SC_1" endPos="25" duration="1" jump="10"/>
+    </vehicle>
+    <vehicle id="pending" route="r0" depart="30" departLane="0"/>
+</routes>

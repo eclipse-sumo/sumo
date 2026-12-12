@@ -73,6 +73,7 @@ getNeighborsSublane
 
 # Tests traci.vehicle.getNeighbors() method
 getNeighborsOpposite
+getNeighbors_offRoad
 
 # test estimated public transport stop delay
 stopDelay
