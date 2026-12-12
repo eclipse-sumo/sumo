@@ -34,7 +34,12 @@ export SUMO_BINDIR=$PREFIX/sumo/bin
 export LSAN_OPTIONS=suppressions=$PREFIX/sumo/build_config/clang_memleak_suppressions.txt,print_suppressions=0
 export UBSAN_OPTIONS=suppressions=$PREFIX/sumo/build_config/clang_ubsan_suppressions.txt
 
-rm -f $STATUSLOG
+# Keep the previous run beside the current logs, including in the macOS upload.
+for log in "$MAKELOG" "$MAKEALLLOG" "$STATUSLOG" "$TESTLOG"; do
+  if test -f "$log"; then
+    mv -f "$log" "${log%.log}.previous.log" || exit 1
+  fi
+done
 echo -n "$(uname -s)_$(uname -m)_$FILEPREFIX " > $STATUSLOG
 date >> $STATUSLOG
 echo "--" >> $STATUSLOG
