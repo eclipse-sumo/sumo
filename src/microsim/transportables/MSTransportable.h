@@ -28,6 +28,7 @@
 #include <utils/geom/Position.h>
 #include <utils/geom/PositionVector.h>
 #include <utils/geom/Boundary.h>
+#include <memory>
 #include <utils/router/SUMOAbstractRouter.h>
 #include <utils/vehicle/SUMOTrafficObject.h>
 #include <microsim/MSRouterDefs.h>
@@ -325,6 +326,9 @@ public:
 
     /// @brief removes the nth next stage
     void removeStage(int next, bool stayInSim = true);
+
+    /// @brief Replace a stage, preserving the current ride when only its destination changes.
+    void replaceStage(std::unique_ptr<MSStage> stage, int next);
 
     /// @brief set the speed for all present and future (walking) stages and modify the vType so that stages added later are also affected
     void setSpeed(double speed);
