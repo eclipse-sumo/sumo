@@ -157,6 +157,9 @@ public:
      */
     std::string getAttribute(SumoXMLAttr key) const override;
 
+    /// @brief Return whether the attribute uses a computed default.
+    bool isAttributeComputed(SumoXMLAttr key) const override;
+
     /* @brief method for getting the Attribute of an XML key in double format
      * @param[in] key The attribute key
      * @return double with the value associated to key
