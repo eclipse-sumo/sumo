@@ -1,3 +1,6 @@
+# Export online DRT options without the solver dependency
+drtOnline_save_template
+
 drtOnline
 
 # Tests for the tool 'drtOrtools.py', which provides a drt with the help of the OR-Tools library.
