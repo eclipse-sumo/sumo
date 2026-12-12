@@ -16,7 +16,14 @@ ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get -qq update && \
     apt-get -y install git ca-certificates lsb-release wget
 
-RUN cd /opt; git clone --shallow-submodules --single-branch --recursive https://github.com/eclipse-sumo/sumo
+ARG SUMO_REPOSITORY=https://github.com/eclipse-sumo/sumo
+ARG SUMO_REVISION=
+RUN git clone --single-branch "$SUMO_REPOSITORY" /opt/sumo && \
+    if [ -n "$SUMO_REVISION" ]; then \
+        git -C /opt/sumo fetch --tags origin "$SUMO_REVISION" && \
+        git -C /opt/sumo checkout --detach FETCH_HEAD; \
+    fi && \
+    git -C /opt/sumo submodule update --init --recursive --depth 1
 
 # installing dependencies
 RUN /opt/sumo/build_config/install_dependencies.sh && \

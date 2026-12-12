@@ -60,6 +60,9 @@ jobs:
         with:
           context: .
           file: build_config/docker/Dockerfile.ubuntu.git
+          build-args: |
+            SUMO_REPOSITORY=${{ github.server_url }}/${{ github.repository }}
+            SUMO_REVISION=${{ github.sha }}
           platforms: ${{ matrix.platform }}
           labels: ${{ steps.meta.outputs.labels }}
           outputs: type=image,name=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }},push-by-digest=true,name-canonical=true,push=true
@@ -81,6 +84,8 @@ jobs:
   merge:
     needs: build
     runs-on: ubuntu-latest
+    outputs:
+      digest: ${{ steps.manifest.outputs.digest }}
     permissions:
       contents: read
       packages: write
@@ -109,16 +114,21 @@ jobs:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
 
       - name: Create manifest list and push
+        id: manifest
         working-directory: /tmp/digests
         run: |
-          docker buildx imagetools create \
+          docker buildx imagetools create --metadata-file "$RUNNER_TEMP/sumo-image.json" \
             $(jq -cr '.tags | map("-t " + .) | join(" ")' <<< "$DOCKER_METADATA_OUTPUT_JSON") \
             $(printf '${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}@sha256:%s ' *)
+          digest=$(jq -er '."containerimage.descriptor".digest | select(test("^sha256:[a-f0-9]{64}$"))' "$RUNNER_TEMP/sumo-image.json")
+          printf 'digest=%s\n' "$digest" >> "$GITHUB_OUTPUT"
         env:
           DOCKER_METADATA_OUTPUT_JSON: ${{ steps.meta.outputs.json }}
 
       - name: Inspect image
-        run: docker buildx imagetools inspect ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.version }}
+        run: docker buildx imagetools inspect "$REGISTRY/$IMAGE_NAME@$IMAGE_DIGEST"
+        env:
+          IMAGE_DIGEST: ${{ steps.manifest.outputs.digest }}
 
   smoke-test:
     needs: merge
@@ -133,5 +143,7 @@ jobs:
       - run: |
           docker run --rm \
             -v "${{ github.workspace }}:/work" -w /work \
-            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:main \
+            "$REGISTRY/$IMAGE_NAME@$IMAGE_DIGEST" \
             sumo --version
+        env:
+          IMAGE_DIGEST: ${{ needs.merge.outputs.digest }}
