@@ -678,6 +678,15 @@ TEST_F(PositionVectorTest, test_method_simplified) {
 }
 
 
+TEST_F(PositionVectorTest, test_method_simplified_keeps_line_extent) {
+    const PositionVector line(std::vector<Position> {Position(1, 3), Position(1, 2), Position(1, 4), Position(1, 3)});
+    const PositionVector result = line.simplified();
+    EXPECT_EQ(3, (int)result.size());
+    EXPECT_DOUBLE_EQ(2., result.getBoxBoundary().ymin());
+    EXPECT_DOUBLE_EQ(4., result.getBoxBoundary().ymax());
+}
+
+
 /* Test the method 'simplified2'*/
 TEST_F(PositionVectorTest, test_method_simplified2) {
     const PositionVector vec1(std::vector<Position> {Position(1, 2), Position(1, 2), Position(1, 2)});
