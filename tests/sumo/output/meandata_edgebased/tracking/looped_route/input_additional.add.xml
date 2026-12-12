@@ -1,0 +1,4 @@
+<additional>
+    <edgeData id="track" edges="0/0to1/0" period="60" trackVehicles="true" vTypes="tracked"
+              excludeEmpty="true" writeAttributes="departed entered left" file="aggregated.xml"/>
+</additional>
