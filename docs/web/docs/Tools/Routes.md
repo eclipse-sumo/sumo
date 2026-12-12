@@ -588,3 +588,5 @@ Departure pois will be red and arrival pois will be blue and their visual size r
 python tools/route/geoTrip2POI.py <trip-files> -o <output-poi-file>
 ```
 
+Use a `.gz` suffix for **--output-file** to compress the POIs.
+
