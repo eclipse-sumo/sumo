@@ -92,7 +92,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <stop edge="right" until="110.00" parking="1"/>
     </vehicle>
 
-    <vehicle id="v.3" type="t0" depart="30.00" arrival="232.00">
+    <vehicle id="v.3" type="t0" depart="30.00" arrival="231.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="30.00" probability="0" edges="beg middle end rend"/>
             <route edges="beg beg2left left left2end end rend"/>
@@ -101,7 +101,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <stop edge="left" until="130.00"/>
     </vehicle>
 
-    <vehicle id="v.4" type="t0" depart="40.00" arrival="242.00">
+    <vehicle id="v.4" type="t0" depart="40.00" arrival="241.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="40.00" probability="0" edges="beg middle end rend"/>
             <route edges="beg beg2left left left2end end rend"/>
@@ -119,7 +119,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <stop edge="right" until="160.00" parking="1"/>
     </vehicle>
 
-    <vehicle id="v.8" type="t0" depart="80.00" arrival="282.00">
+    <vehicle id="v.8" type="t0" depart="80.00" arrival="281.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="80.00" probability="0" edges="beg middle end rend"/>
             <route edges="beg beg2left left left2end end rend"/>
