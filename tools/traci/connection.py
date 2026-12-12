@@ -21,20 +21,24 @@
 
 from __future__ import print_function
 from __future__ import absolute_import
+from contextlib import suppress
 import socket
 import struct
 import sys
+import time
 import warnings
 import threading
 
 from . import constants as tc
-from .exceptions import TraCIException, FatalTraCIError
+from .exceptions import TraCIException, FatalTraCIError, TraCITimeoutError
 from .domain import DOMAINS
 from .storage import Storage
 from .step import StepManager
 
 _DEBUG = False
 _RESULTS = {0x00: "OK", 0x01: "Not implemented", 0xFF: "Error"}
+# Socket waits use a signed millisecond value on Windows.
+_MAX_REQUEST_TIMEOUT = ((1 << 31) - 1) // 1000
 
 _connections = {}
 _connectHook = None
@@ -63,13 +67,26 @@ def switch(label):
         domain._setConnection(con)
 
 
+def _validateRequestTimeout(timeout):
+    if timeout is None:
+        return None
+    try:
+        timeout = float(timeout)
+    except (TypeError, ValueError, OverflowError):
+        raise ValueError("requestTimeout must be None or a positive duration in seconds.") from None
+    if not 0 < timeout <= _MAX_REQUEST_TIMEOUT:
+        raise ValueError("requestTimeout must be positive and at most %s seconds." % _MAX_REQUEST_TIMEOUT)
+    return timeout
+
+
 class Connection(StepManager):
 
     """Contains the socket, the composed message string
     together with a list of TraCI commands which are inside.
     """
 
-    def __init__(self, host, port, process, traceFile, traceGetters, label=None):
+    def __init__(self, host, port, process, traceFile, traceGetters, label=None, requestTimeout=None):
+        self._requestTimeout = _validateRequestTimeout(requestTimeout)
         StepManager.__init__(self)
         if label in _connections:
             raise TraCIException("Connection '%s' is already active." % label)
@@ -102,11 +119,25 @@ class Connection(StepManager):
     def getLabel(self):
         return self._label
 
-    def _recvExact(self):
+    def setRequestTimeout(self, timeout):
+        """Set the socket I/O deadline for future requests in seconds. None disables it."""
+        timeout = _validateRequestTimeout(timeout)
+        with self._lock:
+            self._requestTimeout = timeout
+
+    def _setSocketDeadline(self, deadline):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise socket.timeout("TraCI request deadline exceeded.")
+        self._socket.settimeout(remaining)
+
+    def _recvExact(self, deadline=None):
         try:
             # Accumulate chunks in a bytearray for speedup over repeated bytes concatenation.
             result = bytearray()
             while len(result) < 4:
+                if deadline is not None:
+                    self._setSocketDeadline(deadline)
                 t = self._socket.recv(4 - len(result))
                 if not t:
                     return None
@@ -114,23 +145,54 @@ class Connection(StepManager):
             length = struct.unpack("!i", result)[0] - 4
             result = bytearray()
             while len(result) < length:
+                if deadline is not None:
+                    self._setSocketDeadline(deadline)
                 t = self._socket.recv(length - len(result))
                 if not t:
                     return None
                 result.extend(t)
             return Storage(bytes(result))
+        except socket.timeout:
+            if deadline is not None:
+                raise
+            return None
         except socket.error:
             return None
 
+    def _sendWithDeadline(self, packet):
+        sock = self._socket
+        previousTimeout = sock.gettimeout()
+        deadline = time.monotonic() + self._requestTimeout
+        try:
+            self._setSocketDeadline(deadline)
+            sock.sendall(packet)
+            result = self._recvExact(deadline)
+            if time.monotonic() >= deadline:
+                raise socket.timeout("TraCI request deadline exceeded.")
+            return result
+        except socket.timeout as error:
+            self._queue = []
+            self._string = bytes()
+            with suppress(OSError):
+                self._closeSocket()
+            with suppress(OSError):
+                StepManager.close(self)
+            raise TraCITimeoutError(
+                "TraCI request deadline exceeded. The server may have executed the command.") from error
+        finally:
+            if self._socket is sock:
+                sock.settimeout(previousTimeout)
+
     def _sendExact(self):
-        if self._socket is None:
-            raise FatalTraCIError("Connection already closed.")
         length = struct.pack("!i", len(self._string) + 4)
         if _DEBUG:
             print("sending", Storage(length + self._string).getDebugString())
         # sendall makes sure that the complete framed message is sent across partial writes.
-        self._socket.sendall(length + self._string)
-        result = self._recvExact()
+        if self._requestTimeout is None:
+            self._socket.sendall(length + self._string)
+            result = self._recvExact()
+        else:
+            result = self._sendWithDeadline(length + self._string)
         if _DEBUG:
             print("receiving", result.getDebugString())
         if not result:
@@ -212,6 +274,8 @@ class Connection(StepManager):
 
     def _sendCmd(self, cmdID, varID, objID, format="", *values):
         with self._lock:
+            if self._socket is None:
+                raise FatalTraCIError("Connection already closed.")
             packed = self._pack(format, *values)
             objID = str(objID).encode("utf8")
             length = len(packed) + 1 + 1  # length and command
@@ -399,6 +463,19 @@ class Connection(StepManager):
     def setOrder(self, order):
         self._sendCmd(tc.CMD_SETORDER, None, None, "I", order)
 
+    def _closeSocket(self):
+        sock, self._socket = self._socket, None
+        try:
+            if sock is not None:
+                sock.close()
+        finally:
+            self.simulation._setConnection(None)
+            if self._label is not None:
+                if _connections.get("") is self:
+                    del _connections[""]
+                if _connections.get(self._label) is self:
+                    del _connections[self._label]
+
     def close(self, wait=True):
         try:
             StepManager.close(self, True)
@@ -407,14 +484,6 @@ class Connection(StepManager):
             if self._socket is not None:
                 self._sendCmd(tc.CMD_CLOSE, None, None)
         finally:
-            if self._socket is not None:
-                self._socket.close()
-            self._socket = None
-            self.simulation._setConnection(None)
-            if self._label is not None:
-                if _connections.get("") is self:
-                    del _connections[""]
-                if _connections.get(self._label) is self:
-                    del _connections[self._label]
+            self._closeSocket()
         if wait and self._process is not None:
             self._process.wait()
