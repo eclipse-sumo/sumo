@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6">
+  <node id="1" lat="51.5000" lon="-0.1000"/>
+  <node id="2" lat="51.5000" lon="-0.0990"/>
+  <!-- lefthand traffic: OSM left-to-right 50|30 maps to lane 0=50 (left), lane 1=30 (right) -->
+  <way id="1">
+    <nd ref="1"/>
+    <nd ref="2"/>
+    <tag k="highway" v="tertiary"/>
+    <tag k="lanes" v="2"/>
+    <tag k="maxspeed:lanes" v="50|30"/>
+    <tag k="oneway" v="yes"/>
+  </way>
+</osm>

@@ -39,7 +39,7 @@
 #include <utils/common/StdDefs.h>
 #include <utils/common/ToString.h>
 #include <utils/sysframe/GeoConvHelper.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <iomanip>
 #include "NBNode.h"
 #include "NBAlgorithms.h"
@@ -108,8 +108,7 @@ NBNode::ApproachingDivider::ApproachingDivider(
     myCurrentOutgoing(currentOutgoing),
     myNumStraight(0),
     myIsBikeEdge(currentOutgoing->getPermissions() == SVC_BICYCLE),
-    myIsBusEdge((currentOutgoing->getPermissions() & SVC_BUS) != 0 && (currentOutgoing->getPermissions() & ~(SVC_BUS | SVC_VULNERABLE)) == 0)
-{
+    myIsBusEdge((currentOutgoing->getPermissions() & SVC_BUS) != 0 && (currentOutgoing->getPermissions() & ~(SVC_BUS | SVC_VULNERABLE)) == 0) {
     // collect lanes which are expliclity targeted
     std::set<int> approachedLanes;
     bool hasIncomingBusLane = false;
@@ -854,7 +853,7 @@ NBNode::computeInternalLaneShape(const NBEdge* fromE, const NBEdge::Connection& 
     bool useCustomShape = con.customShape.size() > 0;
     if (useCustomShape) {
         // ensure that the shape starts and ends at the intersection boundary
-        PositionVector startBorder = fromE->getNodeBorder(this);
+        PositionVector startBorder = fromE->getClippedNodeBorder(this);
         if (startBorder.size() == 0) {
             startBorder = fromShape.getOrthogonal(fromShape.back(), 1, true);
         }
@@ -872,7 +871,7 @@ NBNode::computeInternalLaneShape(const NBEdge* fromE, const NBEdge::Connection& 
                     WRITE_WARNINGF(TL("Custom shape has distance % to incoming lane for connection %."), offset, con.getDescription(fromE));
                 }
             }
-            PositionVector endBorder = con.toEdge->getNodeBorder(this);
+            PositionVector endBorder = con.toEdge->getClippedNodeBorder(this);
             if (endBorder.size() == 0) {
                 endBorder = toShape.getOrthogonal(toShape.front(), 1, false);
             }
@@ -1872,6 +1871,7 @@ NBNode::replaceOutgoing(NBEdge* which, NBEdge* by, int laneOff) {
     }
     // replace within the connetion prohibition dependencies
     replaceInConnectionProhibitions(which, by, 0, laneOff);
+    replaceInCrossings(which, by);
 }
 
 
@@ -1904,6 +1904,7 @@ NBNode::replaceIncoming(NBEdge* which, NBEdge* by, int laneOff) {
     }
     // replace within the connetion prohibition dependencies
     replaceInConnectionProhibitions(which, by, laneOff, 0);
+    replaceInCrossings(which, by);
 }
 
 
@@ -1924,6 +1925,20 @@ NBNode::replaceIncoming(const EdgeVector& which, NBEdge* by) {
     }
 }
 
+
+
+void
+NBNode::replaceInCrossings(NBEdge* which, NBEdge* by) {
+    for (auto& c : myCrossings) {
+        EdgeVector& edges = c->edges;
+        if (std::find(edges.begin(), edges.end(), by) != edges.end()) {
+            // several crossed edges were joined into one
+            edges.erase(std::remove(edges.begin(), edges.end(), which), edges.end());
+        } else {
+            std::replace(edges.begin(), edges.end(), which, by);
+        }
+    }
+}
 
 
 void
@@ -3361,6 +3376,8 @@ NBNode::buildWalkingAreas(int cornerDetail, double joinMinDist) {
         return;
     }
     EdgeVector allEdges = getEdgesSortedByAngleAtNodeCenter();
+    const bool isTurnaround = myIncomingEdges.size() == 1 && myOutgoingEdges.size() == 1
+                              && myIncomingEdges.front()->getTurnDestination(true) == myOutgoingEdges.front();
     // shapes are all pointing away from the intersection
     std::vector<std::pair<NBEdge*, NBEdge::Lane> > normalizedLanes;
     for (EdgeVector::const_iterator it = allEdges.begin(); it != allEdges.end(); ++it) {
@@ -3606,6 +3623,7 @@ NBNode::buildWalkingAreas(int cornerDetail, double joinMinDist) {
                 continue;
             }
         }
+        const PositionVector rectangleShape = wa.shape;
         if (count == (int)normalizedLanes.size()) {
             // junction is covered by the whole walkingarea
             wa.shape = myPoly;
@@ -3756,40 +3774,18 @@ NBNode::buildWalkingAreas(int cornerDetail, double joinMinDist) {
                 }
             }
         }
-        const bool roadEnd = !connectsCrossing && count == 2 && count < (int)normalizedLanes.size()
-                             && myIncomingEdges.size() == 1 && myOutgoingEdges.size() == 1
-                             && myIncomingEdges.front()->getFromNode() == myOutgoingEdges.front()->getToNode()
-                             && wa.prevSidewalks.size() == 1 && wa.nextSidewalks.size() == 1
-                             && normalizedLanes[startIdx].second.permissions == SVC_PEDESTRIAN
-                             && normalizedLanes[lastIdx].second.permissions == SVC_PEDESTRIAN;
-        // Give the two connected sidewalks at a road end a walkable cap.
-        if (roadEnd && !hasCustomGeometry && !wa.shape.empty()) {
-            const auto& laneShape = normalizedLanes[startIdx].second.shape;
-            if (laneShape.size() >= 2 && laneShape[0].distanceTo2D(laneShape[1]) > 0) {
-                Position outward(laneShape[0].x() - laneShape[1].x(), laneShape[0].y() - laneShape[1].y());
-                outward.norm2D();
-                const Position sideways(-outward.y(), outward.x());
-                const Position origin = wa.shape.front();
-                double nearest = 0;
-                double furthest = 0;
-                double leftmost = 0;
-                double rightmost = 0;
-                for (const Position& point : wa.shape) {
-                    const Position offset = point - origin;
-                    const double along = offset.dotProduct(outward);
-                    const double across = offset.dotProduct(sideways);
-                    nearest = MIN2(nearest, along);
-                    furthest = MAX2(furthest, along);
-                    leftmost = MIN2(leftmost, across);
-                    rightmost = MAX2(rightmost, across);
-                }
-                if (furthest - nearest < wa.width) {
-                    const Position nearLeft = origin + outward * nearest + sideways * leftmost;
-                    const Position nearRight = origin + outward * nearest + sideways * rightmost;
-                    const Position extension = outward * wa.width;
-                    wa.shape = PositionVector({nearLeft, nearRight, nearRight + extension, nearLeft + extension});
-                }
-            }
+        if (isTurnaround && !connectsCrossing && !hasCustomGeometry
+                && count != (int)normalizedLanes.size() && rectangleShape.size() > 3) {
+            // we have a turnaround with a street and sidewalks, make sure the walkingarea is a wide enough rectangle connecting them
+            const PositionVector& laneShape = normalizedLanes[waIndices[i].first].second.shape;
+            Position away = laneShape[0] - laneShape[1];
+            away.norm2D();
+            away.mul(wa.width);
+            wa.shape.clear();
+            wa.shape.push_back(rectangleShape[1]);
+            wa.shape.push_back(rectangleShape[-2]);
+            wa.shape.push_back(rectangleShape[-2] + away);
+            wa.shape.push_back(rectangleShape[1] + away);
         }
         // determine length (average of all possible connections)
         double lengthSum = 0;
@@ -3809,6 +3805,12 @@ NBNode::buildWalkingAreas(int cornerDetail, double joinMinDist) {
         if (combinations > 0) {
             wa.length = MAX2(POSITION_EPS, lengthSum / combinations);
         }
+        const bool roadEnd = !connectsCrossing && count == 2 && count < (int)normalizedLanes.size()
+                             && myIncomingEdges.size() == 1 && myOutgoingEdges.size() == 1
+                             && myIncomingEdges.front()->getFromNode() == myOutgoingEdges.front()->getToNode()
+                             && wa.prevSidewalks.size() == 1 && wa.nextSidewalks.size() == 1
+                             && normalizedLanes[startIdx].second.permissions == SVC_PEDESTRIAN
+                             && normalizedLanes[lastIdx].second.permissions == SVC_PEDESTRIAN;
         if (roadEnd) {
             const double firstSidewalkOffset = normalizedLanes[startIdx].second.width / 2;
             const double lastSidewalkOffset = normalizedLanes[lastIdx].second.width / 2;
