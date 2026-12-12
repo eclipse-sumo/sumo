@@ -145,9 +145,12 @@ Polygon::add(const std::string& polygonID, const TraCIPositionVector& shape, con
 
 
 void
-Polygon::addHighlightPolygon(const std::string& objectID, const int type, const std::string& polygonID, const TraCIPositionVector& shape, const TraCIColor& color, bool fill, const std::string& polygonType, int layer, double lineWidth) {
+Polygon::addHighlightPolygon(const std::string& objectID, const int type, const std::string& polygonID, const TraCIPositionVector& shape, const TraCIColor& color, bool fill, const std::string& polygonType, int layer, double lineWidth, bool isPOI) {
+    if (type < 0 || type > 255) {
+        throw TraCIException("Highlight type must be an integer from 0 to 255.");
+    }
     add(polygonID, shape, color, fill, polygonType, layer, lineWidth);
-    MSNet::getInstance()->getShapeContainer().registerHighlight(objectID, type, polygonID);
+    MSNet::getInstance()->getShapeContainer().registerHighlight(isPOI ? SUMO_TAG_POI : SUMO_TAG_VEHICLE, objectID, type, polygonID);
 }
 
 
