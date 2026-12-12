@@ -645,9 +645,11 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
     double forwardWidth = tc.getEdgeTypeWidth(type);
     double backwardWidth = tc.getEdgeTypeWidth(type);
     double sidewalkWidth = tc.getEdgeTypeSidewalkWidth(type);
-    bool addSidewalk = sidewalkWidth != NBEdge::UNSPECIFIED_WIDTH;
+    // The fallback beside a rail lane must not bypass the way's access restrictions.
+    bool addSidewalk = sidewalkWidth != NBEdge::UNSPECIFIED_WIDTH
+                       && ((defaultPermissions & SVC_RAIL_CLASSES) == 0 || (permissions & SVC_PEDESTRIAN) != 0);
     if (myImportSidewalks) {
-        if (addSidewalk) {
+        if (sidewalkWidth != NBEdge::UNSPECIFIED_WIDTH) {
             // only use sidewalk width from typemap but don't add sidewalks
             // unless OSM specifies them
             addSidewalk = false;
