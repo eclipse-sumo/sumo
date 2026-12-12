@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-12T12:08:57.923847+00:00 by Eclipse SUMO netconvert v1.28.0
+<!-- generated on 2026-12-12T12:08:05.037779+00:00 by Eclipse SUMO netconvert v1.28.0
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -55,29 +55,25 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":6_0_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="9.12" shape="18.99,35.65 13.68,43.20"/>
     </edge>
     <edge id=":6_2" function="internal">
-        <lane id=":6_2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="5.32" length="3.68" shape="18.99,35.65 16.95,37.85 16.27,37.91"/>
+        <lane id=":6_2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="5.32" length="5.18" shape="18.99,35.65 16.95,37.85 15.73,37.96 15.53,37.02"/>
     </edge>
     <edge id=":6_3" function="internal">
-        <lane id=":6_3_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="3.85" length="2.73" shape="18.99,35.65 17.92,36.95 16.94,37.32"/>
-    </edge>
-    <edge id=":6_8" function="internal">
-        <lane id=":6_8_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="5.32" length="6.69" shape="16.27,37.91 15.73,37.96 15.31,35.96 15.70,31.87"/>
-    </edge>
-    <edge id=":6_9" function="internal">
-        <lane id=":6_9_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="3.85" length="2.73" shape="16.94,37.32 16.06,36.77 15.26,35.28"/>
-    </edge>
-    <edge id=":6_4" function="internal">
-        <lane id=":6_4_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="7.63" shape="8.31,39.72 12.70,33.36"/>
-        <lane id=":6_4_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="7.63" shape="10.99,41.46 15.26,35.28"/>
-    </edge>
-    <edge id=":6_6" function="internal">
-        <lane id=":6_6_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="10.83" shape="10.99,41.46 12.85,38.77 14.15,36.84 15.05,34.82 15.70,31.87"/>
+        <lane id=":6_3_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="3.85" length="3.39" shape="18.99,35.65 17.92,36.95 16.94,37.32 16.38,36.97"/>
     </edge>
     <edge id=":6_7" function="internal">
-        <lane id=":6_7_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="3.65" length="1.44" shape="10.99,41.46 12.32,40.89"/>
+        <lane id=":6_7_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="5.32" length="5.20" shape="15.53,37.02 15.31,35.96 15.70,31.87"/>
     </edge>
-    <edge id=":6_10" function="internal">
-        <lane id=":6_10_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="3.65" length="3.23" shape="12.32,40.89 13.21,40.99 13.66,41.76 13.68,43.20"/>
+    <edge id=":6_8" function="internal">
+        <lane id=":6_8_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="3.85" length="2.07" shape="16.38,36.97 16.06,36.77 15.26,35.28"/>
+    </edge>
+    <edge id=":6_4" function="internal">
+        <lane id=":6_4_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="7.74" shape="8.31,39.72 12.70,33.36"/>
+    </edge>
+    <edge id=":6_5" function="internal">
+        <lane id=":6_5_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="11.12" shape="8.31,39.72 10.59,37.28 12.82,35.95 14.64,34.54 15.70,31.87"/>
+    </edge>
+    <edge id=":6_6" function="internal">
+        <lane id=":6_6_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="7.52" shape="10.99,41.46 15.26,35.28"/>
     </edge>
     <edge id=":7_0" function="internal">
         <lane id=":7_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="2.08" shape="20.36,39.15 21.67,37.41"/>
@@ -129,15 +125,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="12" type="dead_end" x="19.30" y="0.00" incLanes="102_0" intLanes="" shape="17.71,-0.16 20.89,0.16"/>
-    <junction id="6" type="priority" x="14.63" y="38.79" incLanes="-101#0_0 -101#0_1 100_0 100_1" intLanes=":6_0_0 :6_0_1 :6_8_0 :6_9_0 :6_4_0 :6_4_1 :6_6_0 :6_10_0" shape="24.19,36.71 19.07,32.87 17.29,32.11 14.12,31.62 16.90,35.77 11.78,31.93 6.96,38.86 17.71,45.81">
-        <request index="0" response="00000000" foes="10000000" cont="0"/>
-        <request index="1" response="00000000" foes="10000000" cont="0"/>
-        <request index="2" response="01000000" foes="01000000" cont="1"/>
-        <request index="3" response="01110000" foes="01110000" cont="1"/>
-        <request index="4" response="00000000" foes="00001000" cont="0"/>
-        <request index="5" response="00000000" foes="00001000" cont="0"/>
-        <request index="6" response="00000000" foes="00001100" cont="0"/>
-        <request index="7" response="00000011" foes="00000011" cont="1"/>
+    <junction id="6" type="priority" x="14.63" y="38.79" incLanes="-101#0_0 -101#0_1 100_0 100_1" intLanes=":6_0_0 :6_0_1 :6_7_0 :6_8_0 :6_4_0 :6_5_0 :6_6_0" shape="24.19,36.71 19.07,32.87 17.29,32.11 14.12,31.62 16.90,35.77 11.78,31.93 6.96,38.86 17.71,45.81">
+        <request index="0" response="0000000" foes="0000000" cont="0"/>
+        <request index="1" response="0000000" foes="0000000" cont="0"/>
+        <request index="2" response="0100000" foes="0100000" cont="1"/>
+        <request index="3" response="1110000" foes="1110000" cont="1"/>
+        <request index="4" response="0000000" foes="0001000" cont="0"/>
+        <request index="5" response="0000000" foes="1001100" cont="0"/>
+        <request index="6" response="0000000" foes="0101000" cont="0"/>
     </junction>
     <junction id="7" type="traffic_light" x="16.58" y="36.19" incLanes="-101#1_0 -101#1_1 101#0_0 101#0_1" intLanes=":7_0_0 :7_0_1 :7_2_0 :7_2_1" shape="21.58,40.19 11.84,31.88 11.34,32.51">
         <request index="0" response="0000" foes="0000" cont="0"/>
@@ -149,9 +144,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 
-    <junction id=":6_8_0" type="internal" x="16.27" y="37.91" incLanes=":6_2_0 100_1" intLanes=":6_6_0"/>
-    <junction id=":6_9_0" type="internal" x="16.94" y="37.32" incLanes=":6_3_0 100_0 100_1" intLanes=":6_4_0 :6_4_1 :6_6_0"/>
-    <junction id=":6_10_0" type="internal" x="12.32" y="40.89" incLanes=":6_7_0 -101#0_0 -101#0_1" intLanes=":6_0_0 :6_0_1"/>
+    <junction id=":6_7_0" type="internal" x="15.53" y="37.02" incLanes=":6_2_0 100_0" intLanes=":6_5_0"/>
+    <junction id=":6_8_0" type="internal" x="16.38" y="36.97" incLanes=":6_3_0 100_0 100_1" intLanes=":6_4_0 :6_5_0 :6_6_0"/>
 
     <connection from="-100" to="100" fromLane="1" toLane="1" via=":1_0_0" dir="t" state="M"/>
     <connection from="-101#0" to="-100" fromLane="0" toLane="0" via=":6_0_0" dir="s" state="M"/>
@@ -161,9 +155,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="-101#1" to="-101#0" fromLane="0" toLane="0" via=":7_0_0" tl="7" linkIndex="0" dir="s" state="O"/>
     <connection from="-101#1" to="-101#0" fromLane="1" toLane="1" via=":7_0_1" tl="7" linkIndex="1" dir="s" state="O"/>
     <connection from="100" to="101#0" fromLane="0" toLane="0" via=":6_4_0" dir="s" state="M"/>
-    <connection from="100" to="101#0" fromLane="1" toLane="1" via=":6_4_1" dir="s" state="M"/>
-    <connection from="100" to="102" fromLane="1" toLane="0" via=":6_6_0" dir="R" state="M"/>
-    <connection from="100" to="-100" fromLane="1" toLane="1" via=":6_7_0" dir="t" state="m"/>
+    <connection from="100" to="102" fromLane="0" toLane="0" via=":6_5_0" dir="R" state="M"/>
+    <connection from="100" to="101#0" fromLane="1" toLane="1" via=":6_6_0" dir="s" state="M"/>
     <connection from="101#0" to="101#1" fromLane="0" toLane="0" via=":7_2_0" tl="7" linkIndex="2" dir="s" state="O"/>
     <connection from="101#0" to="101#1" fromLane="1" toLane="1" via=":7_2_1" tl="7" linkIndex="3" dir="s" state="O"/>
     <connection from="101#1" to="-101#1" fromLane="1" toLane="1" via=":9_0_0" dir="t" state="M"/>
@@ -171,15 +164,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from=":1_0" to="100" fromLane="0" toLane="1" dir="t" state="M"/>
     <connection from=":6_0" to="-100" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":6_0" to="-100" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from=":6_2" to="102" fromLane="0" toLane="0" via=":6_8_0" dir="l" state="m"/>
-    <connection from=":6_8" to="102" fromLane="0" toLane="0" dir="l" state="M"/>
-    <connection from=":6_3" to="101#0" fromLane="0" toLane="1" via=":6_9_0" dir="t" state="m"/>
-    <connection from=":6_9" to="101#0" fromLane="0" toLane="1" dir="t" state="M"/>
+    <connection from=":6_2" to="102" fromLane="0" toLane="0" via=":6_7_0" dir="l" state="m"/>
+    <connection from=":6_7" to="102" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":6_3" to="101#0" fromLane="0" toLane="1" via=":6_8_0" dir="t" state="m"/>
+    <connection from=":6_8" to="101#0" fromLane="0" toLane="1" dir="t" state="M"/>
     <connection from=":6_4" to="101#0" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":6_4" to="101#0" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from=":6_6" to="102" fromLane="0" toLane="0" dir="R" state="M"/>
-    <connection from=":6_7" to="-100" fromLane="0" toLane="1" via=":6_10_0" dir="t" state="m"/>
-    <connection from=":6_10" to="-100" fromLane="0" toLane="1" dir="t" state="M"/>
+    <connection from=":6_5" to="102" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from=":6_6" to="101#0" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from=":7_0" to="-101#0" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":7_0" to="-101#0" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from=":7_2" to="101#1" fromLane="0" toLane="0" dir="s" state="M"/>
