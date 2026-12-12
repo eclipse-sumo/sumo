@@ -9,3 +9,9 @@ timetable_stop_types_waypoints
 waypoints
 no_waypoints
 input_errors
+
+
+# only operational elements are imported by default
+states
+# planned elements can be selected
+states_planned
