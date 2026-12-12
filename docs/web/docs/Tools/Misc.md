@@ -118,6 +118,20 @@ to work. It provides the following options:
 
 
 
+# runScenario.py
+
+This tool opens a shared scenario in SUMO GUI. It accepts a local configuration file, a directory, a ZIP archive, a URL to a ZIP archive, or a public GitHub repository URL. For GitHub, a URL ending in `/tree/<ref>/<folder>` limits the configuration search to that subdirectory. Encode any slashes in the Git reference as `%2F`.
+
+```
+python tools/runScenario.py example.zip
+python tools/runScenario.py https://example.org/example.zip
+python tools/runScenario.py https://github.com/<owner>/<repository>/tree/<ref>/<folder>
+python tools/runScenario.py <path-to-local-test-directory> --headless
+```
+
+The tool selects the first `.sumocfg` in lexicographic path order and runs it from its own directory. It uses [extractTest.py](#extracttestpy) for a local SUMO test directory without a configuration. For downloads and extraction, it creates a new scenario directory below the current working directory or the parent supplied with `--output-directory`. Use `--headless` to run `sumo` from a terminal.
+
+
 # extractTest.py
 
 This scripts extracts test scenarios if you like to run a simulation scenario which is included in the test folder <SUMO_HOME>/tests. In order to do so, you can either:
