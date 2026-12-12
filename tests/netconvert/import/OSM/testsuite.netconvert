@@ -137,6 +137,9 @@ bugs
 
 join_separate
 
+join_split_street
+join_distinct_parallel_streets
+
 # directional lane counts (#10315), lanes:both_ways, and lanes:bus*/lanes:psv* (#10406)
 lanes_directional
 
