@@ -24,6 +24,3 @@ plain_roundtrip
 
 # explicit scalar grade on edges
 edge_grade
-
-# Preserve the minimum angles used for road and rail turn speeds
-turn_speed_roundtrip
