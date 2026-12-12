@@ -227,7 +227,7 @@ GNEOverheadWire::drawLanePartialGL(const GUIVisualizationSettings& s, const GNES
             // push layer matrix
             GLHelper::pushMatrix();
             // Start with the drawing of the area translating matrix to origin
-            glTranslated(0, 0, getType() + offsetFront);
+            glTranslated(0, 0, (double)getType() + offsetFront);
             // Set top color
             GLHelper::setColor(overheadWireColorTop);
             // draw top geometry
@@ -286,7 +286,7 @@ GNEOverheadWire::drawJunctionPartialGL(const GUIVisualizationSettings& s, const 
             // Add a draw matrix
             GLHelper::pushMatrix();
             // Start with the drawing of the area translating matrix to origin
-            glTranslated(0, 0, getType() + offsetFront);
+            glTranslated(0, 0, (double)getType() + offsetFront);
             // Set top color
             GLHelper::setColor(overheadWireColorTop);
             // draw top geometry
@@ -317,7 +317,12 @@ GNEOverheadWire::getAttribute(SumoXMLAttr key) const {
         case SUMO_ATTR_ID:
             return getMicrosimID();
         case SUMO_ATTR_SUBSTATIONID:
-            return getParentAdditionals().front()->getID();
+            // template wires don't have a substation
+            if (getParentAdditionals().size() > 0) {
+                return getParentAdditionals().front()->getID();
+            } else {
+                return "";
+            }
         case SUMO_ATTR_LANES:
             return parseIDs(getParentLanes());
         case SUMO_ATTR_STARTPOS:

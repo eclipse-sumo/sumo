@@ -32,6 +32,7 @@ copy_test_path:input_tazrel.xml
 copy_test_path:input_detectors.det.xml
 copy_test_path:input_detectors.add.xml
 copy_test_path:input_stops.xml
+copy_test_path:input_schema.xsd
 copy_test_path:input_stopinfos.xml
 copy_test_path:input_config.xml
 copy_test_path:tracefile.txt
@@ -110,6 +111,7 @@ copy_test_path:battery.xml
 copy_test_path:input.dxf
 copy_test_path:log.txt
 copy_test_path:input_edge_types.txt
+copy_test_path:input.railml
 
 [collate_file]
 scaledObj:scaledObj.rou.xml
@@ -152,6 +154,7 @@ routesB:outB.rou.xml
 tripinfos:004/tripinfo_004.xml
 additional:out.add.xml
 additional:out_stops.add.xml
+additional:out_stop.add.xml
 additional2:out2.add.xml
 additional_overwrite:in_out.add.xml
 diff_nod:diff.nod.xml

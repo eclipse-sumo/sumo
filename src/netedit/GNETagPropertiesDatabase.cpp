@@ -324,8 +324,8 @@ GNETagPropertiesDatabase::getHierarchyDepth() const {
 void
 GNETagPropertiesDatabase::writeAttributeHelp() const {
     const std::string opt = "attribute-help-output";
-    OutputDevice::createDeviceByOption(opt);
-    OutputDevice& dev = OutputDevice::getDeviceByOption(opt);
+    OptionsCont::createDeviceByOption(opt);
+    OutputDevice& dev = OptionsCont::getDeviceByOption(opt);
     dev << "# Netedit attribute help\n";
     for (const auto& tagProperty : myTagProperties) {
         if (tagProperty.second->getAttributeProperties().begin() == tagProperty.second->getAttributeProperties().end()) {
@@ -2465,14 +2465,15 @@ GNETagPropertiesDatabase::fillWireElements() {
         // set attribute properties
         fillIDAttribute(myTagProperties[currentTag], true);
 
+        // Wire creation uses the parent and consecutive lane selectors.
         new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_SUBSTATIONID,
                                    GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::UNIQUE,
-                                   GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
+                                   GNEAttributeProperties::Edit::EDITMODE,
                                    TL("Substation to which the circuit is connected"));
 
         new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_LANES,
                                    GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::LIST | GNEAttributeProperties::Property::UNIQUE,
-                                   GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
+                                   GNEAttributeProperties::Edit::EDITMODE,
                                    TL("List of consecutive lanes of the circuit"));
 
         new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_STARTPOS,

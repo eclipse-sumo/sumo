@@ -20,7 +20,7 @@
 
 #include <netedit/GNEApplicationWindow.h>
 #include <utils/common/MsgHandler.h>
-#include <utils/foxtools/MFXLinkLabel.h>
+#include <utils/gui/foxwidgets/MFXLinkLabel.h>
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/gui/images/GUIIconSubSys.h>
 
