@@ -17,15 +17,19 @@
 # @date    2009-08-01
 
 """
-Applies a given offset to edges given in an xml-node-file.
+Applies a given offset to coordinates in an XML node file.
 The results are written into <XMLNODES>.mod.xml.
 Call: xmlnodes_applyOffset.py <XMLNODES> <X-OFFSET> <Y-OFFSET>
 """
 from __future__ import absolute_import
 from __future__ import print_function
 
+import os
 import sys
 from xml.sax import saxutils, make_parser, handler
+
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from sumolib.options import ArgumentParser  # noqa
 
 
 class XMLNodesReader(handler.ContentHandler):
@@ -64,11 +68,29 @@ class XMLNodesReader(handler.ContentHandler):
         self._out.write('<?%s %s?>' % (target, data))
 
 
-if len(sys.argv) < 4:
-    print("Usage: " + sys.argv[0] + " <XMLNODES> <X-OFFSET> <Y-OFFSET>")
-    sys.exit()
-parser = make_parser()
-reader = XMLNodesReader(
-    sys.argv[1] + ".mod.xml", float(sys.argv[2]), float(sys.argv[3]))
-parser.setContentHandler(reader)
-parser.parse(sys.argv[1])
+def main():
+    options = ArgumentParser(description="Shift the coordinates in a node file.")
+    options.add_argument("nodes", type=options.file, category="input", metavar="XMLNODES",
+                         help="Node file to shift")
+    options.add_argument("xoffset", type=float, metavar="X-OFFSET", help="Offset to add to every x coordinate")
+    options.add_argument("yoffset", type=float, metavar="Y-OFFSET", help="Offset to add to every y coordinate")
+    argv = sys.argv[1:]
+    if len(argv) >= 3 and not argv[0].startswith("-"):
+        try:
+            float(argv[1])
+            float(argv[2])
+        except ValueError:
+            pass
+        else:
+            # Preserve bare negative exponents in the original positional invocation.
+            argv = argv[3:] + ["--"] + argv[:3]
+    args = options.parse_args(argv)
+
+    parser = make_parser()
+    reader = XMLNodesReader(args.nodes + ".mod.xml", args.xoffset, args.yoffset)
+    parser.setContentHandler(reader)
+    parser.parse(args.nodes)
+
+
+if __name__ == "__main__":
+    main()
