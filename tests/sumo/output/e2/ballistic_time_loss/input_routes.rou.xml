@@ -1,0 +1,7 @@
+<routes>
+    <vType id="v" sigma="0" speedDev="0" accel="5" decel="10" emergencyDecel="20"/>
+    <vehicle id="v" type="v" depart="0" departPos="10" departSpeed="7">
+        <route edges="4/1to3/1"/>
+        <stop lane="4/1to3/1_0" endPos="25" duration="5"/>
+    </vehicle>
+</routes>
