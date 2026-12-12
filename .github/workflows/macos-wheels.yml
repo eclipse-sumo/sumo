@@ -19,6 +19,7 @@ on:
       - 'pysrc/**'
       - 'src/libsumo/**'
       - 'src/libtraci/**'
+      - 'tests/complex/traci/**'
       - 'tools/traci/**'
       - 'tools/sumolib/**'
       - '.github/workflows/*wheels.yml'

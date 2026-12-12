@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11T08:51:16.035520+01:00 by Eclipse SUMO netconvert v1_29_0+0178-38b1abbee2f
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="net.net.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net2.net.xml"/>
+        <plain-output-prefix value="input_plain"/>
+        <prefix.junction value="J"/>
+        <prefix.edge value="E"/>
+    </output>
+
+    <processing>
+        <numerical-ids value="true"/>
+        <numerical-ids.node-start value="0"/>
+        <numerical-ids.edge-start value="0"/>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<nodes version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <location netOffset="70.17,25.67" convBoundary="0.00,0.00,112.35,47.20" origBoundary="-70.82,-25.67,42.86,24.97" projParameter="!"/>
+
+    <node id="J0" x="0.00" y="24.77" type="dead_end" fringe="outer"/>
+    <node id="J1" x="79.05" y="0.35" type="dead_end" fringe="outer"/>
+    <node id="J2" x="111.27" y="47.20" type="dead_end" fringe="outer"/>
+    <node id="J3" x="0.65" y="21.33" type="dead_end" fringe="outer"/>
+    <node id="J4" x="75.57" y="0.00" type="dead_end" fringe="outer"/>
+    <node id="J5" x="76.53" y="32.70" type="priority"/>
+    <node id="J6" x="112.35" y="41.81" type="dead_end" fringe="outer"/>
+</nodes>
