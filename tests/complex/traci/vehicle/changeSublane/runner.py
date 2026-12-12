@@ -51,7 +51,7 @@ def reportState(vehID):
 
 
 vehID = "v0"
-traci.vehicle.add(vehID, "r0", departLane=departLane)
+traci.vehicle.add(vehID, "r0", departLane=departLane, departSpeed="0")
 traci.vehicle.setLaneChangeMode(vehID, 0)
 for i in range(5):
     traci.simulationStep()
