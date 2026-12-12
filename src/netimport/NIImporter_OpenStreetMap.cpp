@@ -738,7 +738,7 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
     // deal with busways / contraflow exemptions (oneway:<mode>=no) running opposite a one-way street
     const SVCPermissions motorContra = e->myOnewayContraPermissions & ~SVC_BICYCLE;
     auto openContra = [&](bool & addDir, SVCPermissions & dirPerms, int& numLanes,
-    const Edge::DirLaneInfo & dir, WayType buswayBit, bool hasBus, bool isContraSide) {
+    const Edge::DirLaneInfo & dir, WayType buswayBit, bool hasBus, bool isContraSide) -> bool {
         if (!addDir && ((e->myBuswayType & buswayBit) != 0
                         || (isContraSide && motorContra != 0)
                         || (hasBus && dir.hasExplicitDirBus))) {
@@ -750,10 +750,12 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
             }
             dirPerms = perms != 0 ? perms : (SVCPermissions)SVC_BUS;
             numLanes = dir.lanes > 0 ? dir.lanes : (hasBus ? dir.busLanes : 1);
+            return true;
         }
+        return false;
     };
-    openContra(addForward, forwardPermissions, numLanesForward, dirFwd, WAY_FORWARD, hasForwardBusLanes, reverseOneway);
-    openContra(addBackward, backwardPermissions, numLanesBackward, dirBwd, WAY_BACKWARD, hasBackwardBusLanes, !reverseOneway);
+    const bool contraflowForwardBusway = openContra(addForward, forwardPermissions, numLanesForward, dirFwd, WAY_FORWARD, hasForwardBusLanes, reverseOneway);
+    const bool contraflowBackwardBusway = openContra(addBackward, backwardPermissions, numLanesBackward, dirBwd, WAY_BACKWARD, hasBackwardBusLanes, !reverseOneway);
     // width is meant for raw lane count before adding sidewalks or cycleways
     const int taggedLanes = (addForward ? numLanesForward : 0) + (addBackward ? numLanesBackward : 0);
     if (e->myWidth > 0 && e->myWidthLanesForward.size() == 0 && e->myWidthLanesBackward.size() == 0 && taggedLanes != 0
@@ -968,9 +970,8 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
         nbe->setTurnSignTarget(last->getID());
         if (addBikeLane && (cyclewayType == WAY_UNKNOWN || (cyclewayType & WAY_FORWARD) != 0)) {
             nbe->addBikeLane(bikeLaneWidth * offsetFactor);
-        } else if (nbe->getPermissions(0) == SVC_BUS) {
-            // bikes drive on buslanes if no separate cycle lane is available
-            nbe->setPermissions(SVC_BUS | SVC_BICYCLE, 0);
+        } else {
+            applyBusLaneBicycleAccess(nbe, e, true, permissions, contraflowForwardBusway);
         }
         if ((addSidewalk && (sidewalkType == WAY_UNKNOWN || (sidewalkType & WAY_FORWARD) != 0))
                 || (myImportSidewalks && (sidewalkType & WAY_FORWARD) != 0 && defaultPermissions != SVC_PEDESTRIAN)) {
@@ -1034,9 +1035,8 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
         nbe->setTurnSignTarget(first->getID());
         if (addBikeLane && (cyclewayType == WAY_UNKNOWN || (cyclewayType & WAY_BACKWARD) != 0)) {
             nbe->addBikeLane(bikeLaneWidth * offsetFactor);
-        } else if (nbe->getPermissions(0) == SVC_BUS) {
-            // bikes drive on buslanes if no separate cycle lane is available
-            nbe->setPermissions(SVC_BUS | SVC_BICYCLE, 0);
+        } else {
+            applyBusLaneBicycleAccess(nbe, e, false, permissions, contraflowBackwardBusway);
         }
         if ((addSidewalk && (sidewalkType == WAY_UNKNOWN || (sidewalkType & WAY_BACKWARD) != 0))
                 || (myImportSidewalks && (sidewalkType & WAY_BACKWARD) != 0 && defaultPermissions != SVC_PEDESTRIAN)) {
@@ -1591,6 +1591,43 @@ NIImporter_OpenStreetMap::applyLaneUse(NBEdge* e, NIImporter_OpenStreetMap::Edge
     }
 }
 
+
+void
+NIImporter_OpenStreetMap::applyBusLaneBicycleAccess(NBEdge* nbe, const Edge* e, const bool forward,
+        const SVCPermissions streetPermissions, const bool isContraflowBusway) const {
+    const WayType dirFlag = forward ? WAY_FORWARD : WAY_BACKWARD;
+    const bool explicitShare = (e->mySharedBuswayBikeType & dirFlag) != 0;
+    const bool explicitContraBike = (e->myCyclewayType != WAY_UNKNOWN && (e->myCyclewayType & dirFlag) != 0)
+                                    || (isContraflowBusway && (e->myOnewayContraPermissions & SVC_BICYCLE) != 0);
+    // Allow bicycles on bus/PSV lanes only when explicitly shared (cycleway*=share_busway) or when
+    // the road itself allows bicycles without an explicit prohibition (or contraflow bike permission).
+    const bool streetAllowsBike = (streetPermissions & SVC_BICYCLE) != 0
+                                  && (e->myExtraDisallowed & SVC_BICYCLE) == 0
+                                  && (!isContraflowBusway || explicitContraBike);
+    if (!explicitShare && !streetAllowsBike) {
+        return;
+    }
+    const int numLanes = nbe->getNumLanes();
+    const bool lefthand = OptionsCont::getOptions().getBool("lefthand");
+    const std::vector<SVCPermissions>& disallowed = forward ? e->myDisallowedLaneForward : e->myDisallowedLaneBackward;
+    for (int lane = 0; lane < numLanes; lane++) {
+        const SVCPermissions lp = nbe->getPermissions(lane);
+        if ((lp & SVC_BUS) == 0 || (lp & SVC_PASSENGER) != 0) {
+            break;
+        }
+        if ((lp & SVC_BICYCLE) != 0) {
+            continue;
+        }
+        const int laneUseIdx = lefthand ? lane : numLanes - 1 - lane;
+        const bool laneDisallowsBike = myImportLaneAccess
+                                       && laneUseIdx < (int)disallowed.size()
+                                       && (disallowed[laneUseIdx] & SVC_BICYCLE) != 0;
+        if (!laneDisallowsBike) {
+            nbe->setPermissions(lp | SVC_BICYCLE, lane);
+        }
+    }
+}
+
 void
 NIImporter_OpenStreetMap::mergeTurnSigns(std::vector<int>& signs, std::vector<int> signs2) {
     if (signs.empty()) {
@@ -2052,6 +2089,10 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
                 } else if (value == "opposite") {
                     // according to the wiki ref above, this should rather be a bidi lane, see #13438
                     myCurrentEdge->myCyclewayType = WAY_BACKWARD;
+                } else if (value == "share_busway") {
+                    myUnsuffixedSharedBusway = true;
+                } else if (value == "opposite_share_busway") {
+                    myUnsuffixedOppositeSharedBusway = true;
                 }
             }
             if (key == "cycleway:left") {
@@ -2060,6 +2101,8 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
                 }
                 if (value == "yes" || value == "lane" || value == "track") {
                     myCurrentEdge->myCyclewayType = (WayType)(myCurrentEdge->myCyclewayType | WAY_BACKWARD);
+                } else if (value == "share_busway" || value == "opposite_share_busway") {
+                    myCurrentEdge->mySharedBuswayBikeType = (WayType)(myCurrentEdge->mySharedBuswayBikeType | WAY_BACKWARD);
                 }
                 key = "cycleway"; // for type adaption
             }
@@ -2069,6 +2112,8 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
                 }
                 if (value == "yes" || value == "lane" || value == "track") {
                     myCurrentEdge->myCyclewayType = (WayType)(myCurrentEdge->myCyclewayType | WAY_FORWARD);
+                } else if (value == "share_busway" || value == "opposite_share_busway") {
+                    myCurrentEdge->mySharedBuswayBikeType = (WayType)(myCurrentEdge->mySharedBuswayBikeType | WAY_FORWARD);
                 }
                 key = "cycleway"; // for type adaption
             }
@@ -2080,6 +2125,9 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
                     if (value == "yes" || value == "lane" || value == "track") {
                         myCurrentEdge->myCyclewayType = WAY_BOTH;
                     }
+                }
+                if (value == "share_busway" || value == "opposite_share_busway") {
+                    myCurrentEdge->mySharedBuswayBikeType = (WayType)(myCurrentEdge->mySharedBuswayBikeType | WAY_BOTH);
                 }
                 key = "cycleway"; // for type adaption
             }
@@ -2665,6 +2713,8 @@ NIImporter_OpenStreetMap::EdgesHandler::resetWayStaging() {
     myUnsuffixedLaneUse.clear();
     myUnsuffixedBusLanesCount = 0;
     myUnsuffixedBusLanesClasses = 0;
+    myUnsuffixedSharedBusway = false;
+    myUnsuffixedOppositeSharedBusway = false;
     myMaxSpeedExplicit = MAXSPEED_UNGIVEN;
     myMaxSpeedForward = MAXSPEED_UNGIVEN;
     myMaxSpeedFallbackKey.clear();
@@ -2724,7 +2774,15 @@ NIImporter_OpenStreetMap::EdgesHandler::resolveEdgeTags() {
         }
     }
 
-    // 2. Direction-aware contraflow busway mark for bus/psv exemptions (suppresses redundant bike lane)
+    // 2. Direction-aware contraflow busway mark and unsuffixed share_busway resolution
+    if (myUnsuffixedSharedBusway) {
+        const WayType dir = reverseOneway ? WAY_BACKWARD : ((explicitOneway || defaultOneway) ? WAY_FORWARD : WAY_BOTH);
+        myCurrentEdge->mySharedBuswayBikeType = (WayType)(myCurrentEdge->mySharedBuswayBikeType | dir);
+    }
+    if (myUnsuffixedOppositeSharedBusway) {
+        const WayType contra = reverseOneway ? WAY_FORWARD : WAY_BACKWARD;
+        myCurrentEdge->mySharedBuswayBikeType = (WayType)(myCurrentEdge->mySharedBuswayBikeType | contra);
+    }
     if ((explicitOneway || defaultOneway || reverseOneway) && (myCurrentEdge->myOnewayContraPermissions & SVC_BUS) != 0) {
         const WayType contra = reverseOneway ? WAY_FORWARD : WAY_BACKWARD;
         myCurrentEdge->myBuswayType = (WayType)(myCurrentEdge->myBuswayType | contra);

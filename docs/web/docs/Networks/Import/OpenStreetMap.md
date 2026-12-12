@@ -429,6 +429,10 @@ By default, rail signals of category "main" and "combined" are imported. In case
 - KEY=: imports all nodes with a tag where key is "railway:signal:KEY" (also supports giving a list)
 - *DEFAULT*: equivalent to option value "main=,combined="
 
+## Bicycles on Bus Lanes
+
+Contiguous curb bus/PSV lanes allow bicycles when the street itself allows bicycles (not prohibited by typemap, `bicycle=no`, or per-lane `bicycle:lanes*=no`), or when explicitly shared via `cycleway*=share_busway` / `opposite_share_busway`. Contraflow bus lanes (`oneway:bus=no`, `busway=opposite_lane`) remain bus-only unless `oneway:bicycle=no` or `opposite_share_busway` is tagged; median bus lanes remain bus-only.
+
 # Editing OSM networks
 
 ## JOSM
