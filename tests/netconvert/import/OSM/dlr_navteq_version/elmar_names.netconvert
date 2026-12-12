@@ -23,9 +23,9 @@
 #     <output>
 #         <write-license value="true"/>
 #         <output-file value="net.net.xml"/>
-#         <dlr-navteq-output value="elmar_output"/>
-#         <dlr-navteq.version value="7"/>
-#         <dlr-navteq.precision value="2"/>
+#         <dlr-tdp-output value="elmar_output"/>
+#         <dlr-tdp.version value="7"/>
+#         <dlr-tdp.precision value="2"/>
 #         <output.street-names value="true"/>
 #         <output.original-names value="true"/>
 #     </output>

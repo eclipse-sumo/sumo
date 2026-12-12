@@ -1,18 +1,15 @@
 ---
-title: DlrNavteq
+title: DLR-TDP
 ---
 
-The DLR-Navteq importer reads Navteq's GDF databases converted using
-Elmar's tools. The importer reads unsplitted network versions. The
-option for reading them is **--dlr-navteq-prefix** {{DT_FILE}} or **--dlr-navteq** {{DT_FILE}} for short. Please note that the prefix
-must be given only, example:
+The DLR-TDP importer reads the unsplit network files that Elmar's tools generate from Navteq GDF databases. Pass their common filename prefix to **--dlr-tdp-prefix** {{DT_FILE}} or **--dlr-tdp** {{DT_FILE}}. Existing scripts and configurations can still use the `dlr-navteq` option names.
 
 ```
-netconvert --dlr-navteq=berlin_ --output-file=MySUMOFile.net.xml
+netconvert --dlr-tdp=berlin_ --output-file=MySUMOFile.net.xml
 ```
 
 # Format
-The DLR-Navteq format encodes geometries in a tabular structure with the following columns separated by tabs `\t`:
+The DLR-TDP format encodes geometries in a tabular structure with the following columns separated by tabs `\t`:
 
 | Column index | Meaning                                    |
 |--------------|--------------------------------------------|

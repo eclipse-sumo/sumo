@@ -24,6 +24,7 @@
 #include <config.h>
 
 #include <map>
+#include <set>
 #include <string>
 #include <vector>
 #include <iostream>
@@ -290,6 +291,9 @@ public:
      * @exception InvalidArgument If none of the synonymes or both synonymes with different options were registered before
      */
     void addSynonyme(const std::string& name1, const std::string& name2, bool isDeprecated = false);
+
+    /// @brief Register an alternative name that is also accepted by the configuration schema
+    void addXMLSynonyme(const std::string& name, const std::string& synonyme);
 
     /** @brief Adds an XML root element to handle by default. The special root "" denotes the default handler.
      *
@@ -796,6 +800,9 @@ private:
 
     /// @brief A map from XML root element to option
     std::map<std::string, std::string> myXMLDefaults;
+
+    /// @brief Alternative configuration element names for individual options
+    std::map<std::string, std::set<std::string> > myXMLSynonymes;
 
     /// @brief A map from deprecated options to a bool indicating whether we warned about deprecation
     mutable std::map<std::string, bool> myDeprecatedSynonymes;

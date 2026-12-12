@@ -109,7 +109,7 @@ given speed range. This is controlled by using the following [netconvert](../net
 ### Permission-based generation
 
 Option **--sidewalks.guess.from-permissions** {{DT_BOOL}} is suitable for networks which specify their edge permissions
-(such as [DlrNavteq](../Networks/Import/DlrNavteq.md)). It adds a
+(such as [DLR-TDP](../Networks/Import/DlrTdp.md)). It adds a
 sidewalk for all edges which allow pedestrians on any of their lanes.
 The option **--sidewalks.guess.exclude** {{DT_IDList}}[,{{DT_IDList}}\]\* applies here as well.
 

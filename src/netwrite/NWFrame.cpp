@@ -90,17 +90,21 @@ NWFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
     oc.doRegister("opendrive-output", new Option_FileName());
     oc.addDescription("opendrive-output", "Output", TL("The generated net will be written to FILE using OpenDRIVE format"));
 
-    oc.doRegister("dlr-navteq-output", new Option_FileName());
-    oc.addDescription("dlr-navteq-output", "Output", TL("The generated net will be written to dlr-navteq files with the given PREFIX"));
+    oc.doRegister("dlr-tdp-output", new Option_FileName());
+    oc.addXMLSynonyme("dlr-tdp-output", "dlr-navteq-output");
+    oc.addDescription("dlr-tdp-output", "Output", TL("The generated net will be written to dlr-tdp files with the given PREFIX"));
 
-    oc.doRegister("dlr-navteq.version", new Option_String("6.5"));
-    oc.addDescription("dlr-navteq.version", "Output", TL("The dlr-navteq output format version to write"));
+    oc.doRegister("dlr-tdp.version", new Option_String("6.5"));
+    oc.addXMLSynonyme("dlr-tdp.version", "dlr-navteq.version");
+    oc.addDescription("dlr-tdp.version", "Output", TL("The dlr-tdp output format version to write"));
 
-    oc.doRegister("dlr-navteq.precision", new Option_Integer(2));
-    oc.addDescription("dlr-navteq.precision", "Output", TL("The network coordinates are written with the specified level of output precision"));
+    oc.doRegister("dlr-tdp.precision", new Option_Integer(2));
+    oc.addXMLSynonyme("dlr-tdp.precision", "dlr-navteq.precision");
+    oc.addDescription("dlr-tdp.precision", "Output", TL("The network coordinates are written with the specified level of output precision"));
 
-    oc.doRegister("dlr-navteq.plain", new Option_Bool(false));
-    oc.addDescription("dlr-navteq.plain", "Output", TL("Write extra attributes into plain output"));
+    oc.doRegister("dlr-tdp.plain", new Option_Bool(false));
+    oc.addXMLSynonyme("dlr-tdp.plain", "dlr-navteq.plain");
+    oc.addDescription("dlr-tdp.plain", "Output", TL("Write extra attributes into plain output"));
 
     oc.doRegister("output.street-names", new Option_Bool(false));
     oc.addDescription("output.street-names", "Output", TL("Street names will be included in the output (if available)"));
@@ -156,7 +160,7 @@ NWFrame::checkOptions(OptionsCont& oc) {
             && !oc.isSet("amitran-output")
             && !oc.isSet("matsim-output")
             && !oc.isSet("opendrive-output")
-            && !oc.isSet("dlr-navteq-output")) {
+            && !oc.isSet("dlr-tdp-output")) {
         std::string net = "net.net.xml";
         if (oc.isSet("configuration-file")) {
             net = FileHelpers::getConfigurationRelative(oc.getString("configuration-file"), net);
@@ -177,7 +181,7 @@ NWFrame::checkOptions(OptionsCont& oc) {
     if (oc.isSet("opendrive-output") && !oc.getBool("rectangular-lane-cut")) {
         WRITE_WARNING(TL("OpenDRIVE cannot represent oblique lane cuts and should use option 'rectangular-lane-cut'."));
     }
-    if (oc.isSet("dlr-navteq-output") && oc.isDefault("osm.all-attributes")) {
+    if (oc.isSet("dlr-tdp-output") && oc.isDefault("osm.all-attributes")) {
         oc.setDefault("osm.all-attributes", "true");
         oc.setDefault("osm.extra-attributes", "bridge,tunnel,layer,postal_code,maxheight,maxwidth,maxweight,surface");
     }

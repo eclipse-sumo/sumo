@@ -203,7 +203,7 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
     const GeoConvHelper& gch = GeoConvHelper::getFinal();
     bool useGeo = oc.exists("proj.plain-geo") && oc.getBool("proj.plain-geo");
     const bool geoAccuracy = useGeo || gch.usingInverseGeoProjection();
-    const bool dlrNavteq = oc.exists("dlr-navteq.plain") && oc.getBool("dlr-navteq.plain");
+    const bool dlrNavteq = oc.exists("dlr-tdp.plain") && oc.getBool("dlr-tdp.plain");
 
     std::map<SumoXMLAttr, std::string> attrs;
     attrs[SUMO_ATTR_VERSION] = toString(NETWORK_VERSION);
@@ -374,7 +374,7 @@ NWWriter_XML::writeTrafficLights(const std::string& prefix, NBTrafficLightLogicC
     OutputDevice& device = OutputDevice::getDevice(prefix + ".tll." + ext);
     device.writeXMLHeader("tlLogics", "tllogic_file.xsd", attrs);
     const OptionsCont& oc = OptionsCont::getOptions();
-    const bool dlrNavteq = oc.exists("dlr-navteq.plain") && oc.getBool("dlr-navteq.plain");
+    const bool dlrNavteq = oc.exists("dlr-tdp.plain") && oc.getBool("dlr-tdp.plain");
     NWWriter_SUMO::writeTrafficLights(device, tc, dlrNavteq ? NWWriter_SUMO::PLAIN_NAVTEQ : NWWriter_SUMO::PLAIN);
     // we also need to remember the associations between tlLogics and connections
     // since the information in con.xml is insufficient

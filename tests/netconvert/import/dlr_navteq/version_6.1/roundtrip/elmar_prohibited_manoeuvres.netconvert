@@ -17,12 +17,12 @@
 # <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 # 
 #     <input>
-#         <dlr-navteq-prefix value="elmar"/>
+#         <dlr-tdp-prefix value="elmar"/>
 #     </input>
 # 
 #     <output>
 #         <write-license value="true"/>
-#         <dlr-navteq-output value="elmar_output"/>
+#         <dlr-tdp-output value="elmar_output"/>
 #     </output>
 # 
 #     <projection>
