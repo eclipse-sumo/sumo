@@ -26,6 +26,7 @@ import sys
 import gzip
 import collections
 import xml.sax
+from itertools import zip_longest
 try:
     import lxml.etree
     import lxml.sax
@@ -70,8 +71,11 @@ class CSVWriter(sumolib.xml.NestingHandler):
         self.currentValues = collections.defaultdict(lambda: "")
         self.haveUnsavedValues = False
         self.outfiles = {}
+        self.listColumns = {}
         self.rootDepth = 1 if options.split else 0
         for root in sorted(attrFinder.depthTags):
+            self.listColumns[root] = [index for index, column in enumerate(attrFinder.attrs[root])
+                                      if column in options.expandLists]
             if options.output:
                 if not options.output.isdigit() and not options.output.endswith(".csv"):
                     options.output += ".csv"
@@ -125,6 +129,15 @@ class CSVWriter(sumolib.xml.NestingHandler):
                         self.currentValues[a2] = v
                         self.haveUnsavedValues = True
 
+    def writeExpandedRows(self, root):
+        row = [self.currentValues[column] for column in self.attrFinder.attrs[root]]
+        columns = self.listColumns[root]
+        lists = [str(row[index]).split() or [""] for index in columns]
+        for values in zip_longest(*lists, fillvalue=""):
+            for index, value in zip(columns, values):
+                row[index] = value
+            self.outfiles[root].write(self.options.separator.join(map(self.quote, row)) + u"\n")
+
     def endElement(self, name):
         if self.depth() >= self.rootDepth:
             root = self.tagstack[self.rootDepth]
@@ -132,8 +145,11 @@ class CSVWriter(sumolib.xml.NestingHandler):
             # self.haveUnsavedValues)
             if name in self.attrFinder.depthTags[root][self.depth()]:
                 if self.haveUnsavedValues:
-                    self.outfiles[root].write(self.options.separator.join(
-                        [self.quote(self.currentValues[a]) for a in self.attrFinder.attrs[root]]) + u"\n")
+                    if self.listColumns[root]:
+                        self.writeExpandedRows(root)
+                    else:
+                        self.outfiles[root].write(self.options.separator.join(
+                            [self.quote(self.currentValues[a]) for a in self.attrFinder.attrs[root]]) + u"\n")
                     self.haveUnsavedValues = False
                 for a in self.attrFinder.tagAttrs[name]:
                     a2 = self.attrFinder.renamedAttrs.get((name, a), a)
@@ -167,6 +183,8 @@ def get_options(arglist=None):
                            help="Only keep the given attributes")
     optParser.add_argument("-p", "--split", action="store_true", default=False,
                            help="split in different files for the first hierarchy level")
+    optParser.add_argument("--expand-lists", dest="expandLists", default="",
+                           help="Expand the given comma-separated CSV columns to one item per row")
     options = optParser.parse_args(arglist)
     if options.validation and not haveLxml:
         print("lxml not available, skipping validation", file=sys.stderr)
@@ -183,6 +201,7 @@ def get_options(arglist=None):
         sys.exit()
     if options.keepAttrs:
         options.keepAttrs = set(options.keepAttrs.split(','))
+    options.expandLists = {column.strip() for column in options.expandLists.split(",") if column.strip()}
     return options
 
 
@@ -190,6 +209,10 @@ def main(args=None):
     options = get_options(args)
     # get attributes
     attrFinder = sumolib.xml.AttrFinder(options.xsd, options.source, options.split, options.keepAttrs)
+    columns = {column for attrs in attrFinder.attrs.values() for column in attrs}
+    unknown = options.expandLists - columns
+    if unknown:
+        sys.exit("Unknown CSV columns for list expansion (%s)" % ", ".join(sorted(unknown)))
     # write csv
     handler = CSVWriter(attrFinder, options)
     if options.validation:
