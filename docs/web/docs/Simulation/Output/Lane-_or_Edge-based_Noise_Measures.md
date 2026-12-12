@@ -15,6 +15,8 @@ model](https://web.archive.org/web/20220901035449/http://www.imagine-project.org
 !!! note
     Please be aware that adding up noise is not as easy as calculating other emissions or consumption values because the perceived sound of two cars is not the sum of the volumes of the individual cars since the decibel scale itself is logarithmic.
 
+SUMO uses the same Harmonoise powertrain coefficients for electric and combustion vehicles within each vehicle weight class. SUMO reports a warning when it first computes noise for an electric vehicle.
+
 ## Instantiating within the Simulation
 
 ### Edge-Based Noise Output
