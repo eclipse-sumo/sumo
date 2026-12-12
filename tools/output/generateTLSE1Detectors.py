@@ -104,8 +104,7 @@ if __name__ == "__main__":
             detector_xml.setAttribute("lane", str(lane_id))
             detector_xml.setAttribute("pos", str(final_detector_position))
 
-    detector_file = open(options.output, 'w')
-    detector_file.write(detectors_xml.toXML())
-    detector_file.close()
+    with sumolib.openz(os.path.abspath(options.output), 'w') as detector_file:
+        detector_file.write(detectors_xml.toXML())
 
     logging.info("%d e1 detectors generated!" % len(lanes_with_detectors))
