@@ -642,212 +642,212 @@ SPDX-License-Identifier: EPL-2.0
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.10" depart="2018.00" departSpeed="26.74" arrival="2019.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.10" depart="2018.00" departSpeed="26.74" arrivalPos="5.10" arrival="2019.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.11" depart="2020.00" departSpeed="27.80" arrival="2021.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.11" depart="2020.00" departSpeed="27.80" arrivalPos="5.10" arrival="2021.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.12" depart="2022.00" departSpeed="27.80" arrival="2023.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.12" depart="2022.00" departSpeed="27.80" arrivalPos="5.10" arrival="2023.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.13" depart="2024.00" departSpeed="27.80" arrival="2025.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.13" depart="2024.00" departSpeed="27.80" arrivalPos="5.10" arrival="2025.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.14" depart="2026.00" departSpeed="27.80" arrival="2027.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.14" depart="2026.00" departSpeed="27.80" arrivalPos="5.10" arrival="2027.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.15" depart="2027.00" departSpeed="27.80" arrival="2028.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.15" depart="2027.00" departSpeed="27.80" arrivalPos="5.10" arrival="2028.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.16" depart="2029.00" departSpeed="27.80" arrival="2030.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.16" depart="2029.00" departSpeed="27.80" arrivalPos="5.10" arrival="2030.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.17" depart="2031.00" departSpeed="27.80" arrival="2032.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.17" depart="2031.00" departSpeed="27.80" arrivalPos="5.10" arrival="2032.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.18" depart="2033.00" departSpeed="27.80" arrival="2034.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.18" depart="2033.00" departSpeed="27.80" arrivalPos="5.10" arrival="2034.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.19" depart="2035.00" departSpeed="27.80" arrival="2036.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.19" depart="2035.00" departSpeed="27.80" arrivalPos="5.10" arrival="2036.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.20" depart="2036.00" departSpeed="27.80" arrival="2037.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.20" depart="2036.00" departSpeed="27.80" arrivalPos="5.10" arrival="2037.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.21" depart="2038.00" departSpeed="27.80" arrival="2039.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.21" depart="2038.00" departSpeed="27.80" arrivalPos="5.10" arrival="2039.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.22" depart="2040.00" departSpeed="27.80" arrival="2041.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.22" depart="2040.00" departSpeed="27.80" arrivalPos="5.10" arrival="2041.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.23" depart="2042.00" departSpeed="27.80" arrival="2043.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.23" depart="2042.00" departSpeed="27.80" arrivalPos="5.10" arrival="2043.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.24" depart="2044.00" departSpeed="27.80" arrival="2045.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.24" depart="2044.00" departSpeed="27.80" arrivalPos="5.10" arrival="2045.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.25" depart="2045.00" departSpeed="27.80" arrival="2046.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.25" depart="2045.00" departSpeed="27.80" arrivalPos="5.10" arrival="2046.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.26" depart="2047.00" departSpeed="27.80" arrival="2048.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.26" depart="2047.00" departSpeed="27.80" arrivalPos="5.10" arrival="2048.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.27" depart="2049.00" departSpeed="27.80" arrival="2050.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.27" depart="2049.00" departSpeed="27.80" arrivalPos="5.10" arrival="2050.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.28" depart="2051.00" departSpeed="27.80" arrival="2052.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.28" depart="2051.00" departSpeed="27.80" arrivalPos="5.10" arrival="2052.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.29" depart="2053.00" departSpeed="27.80" arrival="2054.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.29" depart="2053.00" departSpeed="27.80" arrivalPos="5.10" arrival="2054.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.30" depart="2054.00" departSpeed="27.80" arrival="2055.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.30" depart="2054.00" departSpeed="27.80" arrivalPos="5.10" arrival="2055.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.31" depart="2056.00" departSpeed="27.80" arrival="2057.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.31" depart="2056.00" departSpeed="27.80" arrivalPos="5.10" arrival="2057.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.32" depart="2058.00" departSpeed="27.80" arrival="2059.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.32" depart="2058.00" departSpeed="27.80" arrivalPos="5.10" arrival="2059.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.33" depart="2060.00" departSpeed="27.80" arrival="2061.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.33" depart="2060.00" departSpeed="27.80" arrivalPos="5.10" arrival="2061.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.34" depart="2062.00" departSpeed="27.80" arrival="2063.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.34" depart="2062.00" departSpeed="27.80" arrivalPos="5.10" arrival="2063.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.35" depart="2063.00" departSpeed="27.80" arrival="2064.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.35" depart="2063.00" departSpeed="27.80" arrivalPos="5.10" arrival="2064.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.36" depart="2065.00" departSpeed="27.80" arrival="2066.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.36" depart="2065.00" departSpeed="27.80" arrivalPos="5.10" arrival="2066.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.37" depart="2067.00" departSpeed="27.80" arrival="2068.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.37" depart="2067.00" departSpeed="27.80" arrivalPos="5.10" arrival="2068.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.38" depart="2069.00" departSpeed="27.80" arrival="2070.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.38" depart="2069.00" departSpeed="27.80" arrivalPos="5.10" arrival="2070.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.39" depart="2071.00" departSpeed="27.80" arrival="2072.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.39" depart="2071.00" departSpeed="27.80" arrivalPos="5.10" arrival="2072.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.40" depart="2072.00" departSpeed="27.80" arrival="2073.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.40" depart="2072.00" departSpeed="27.80" arrivalPos="5.10" arrival="2073.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.41" depart="2074.00" departSpeed="27.80" arrival="2075.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.41" depart="2074.00" departSpeed="27.80" arrivalPos="5.10" arrival="2075.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.42" depart="2076.00" departSpeed="27.80" arrival="2077.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.42" depart="2076.00" departSpeed="27.80" arrivalPos="5.10" arrival="2077.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.43" depart="2078.00" departSpeed="27.80" arrival="2079.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.43" depart="2078.00" departSpeed="27.80" arrivalPos="5.10" arrival="2079.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.44" depart="2080.00" departSpeed="27.80" arrival="2081.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.44" depart="2080.00" departSpeed="27.80" arrivalPos="5.10" arrival="2081.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.45" depart="2081.00" departSpeed="27.80" arrival="2082.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.45" depart="2081.00" departSpeed="27.80" arrivalPos="5.10" arrival="2082.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.46" depart="2083.00" departSpeed="27.80" arrival="2084.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.46" depart="2083.00" departSpeed="27.80" arrivalPos="5.10" arrival="2084.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.47" depart="2085.00" departSpeed="27.80" arrival="2086.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.47" depart="2085.00" departSpeed="27.80" arrivalPos="5.10" arrival="2086.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.48" depart="2087.00" departSpeed="27.80" arrival="2088.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.48" depart="2087.00" departSpeed="27.80" arrivalPos="5.10" arrival="2088.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.0" depart="2000.00" departSpeed="27.80" arrival="2090.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.49" depart="2089.00" departSpeed="27.80" arrival="2090.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.49" depart="2089.00" departSpeed="27.80" arrivalPos="5.10" arrival="2090.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.50" depart="2090.00" departSpeed="27.80" arrival="2091.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.50" depart="2090.00" departSpeed="27.80" arrivalPos="5.10" arrival="2091.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.1" depart="2002.00" departSpeed="27.80" arrival="2092.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.51" depart="2092.00" departSpeed="27.80" arrival="2093.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.51" depart="2092.00" departSpeed="27.80" arrivalPos="5.10" arrival="2093.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.2" depart="2004.00" departSpeed="27.80" arrival="2094.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.52" depart="2094.00" departSpeed="27.80" arrival="2095.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.52" depart="2094.00" departSpeed="27.80" arrivalPos="5.10" arrival="2095.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.3" depart="2006.00" departSpeed="27.80" arrival="2096.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.53" depart="2096.00" departSpeed="27.80" arrival="2097.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.53" depart="2096.00" departSpeed="27.80" arrivalPos="5.10" arrival="2097.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.4" depart="2008.00" departSpeed="27.80" arrival="2098.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.54" depart="2098.00" departSpeed="27.80" arrival="2099.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.54" depart="2098.00" departSpeed="27.80" arrivalPos="5.10" arrival="2099.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.5" depart="2009.00" departSpeed="26.74" arrival="2100.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.55" depart="2099.00" departSpeed="27.80" arrival="2100.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.55" depart="2099.00" departSpeed="27.80" arrivalPos="5.10" arrival="2100.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.6" depart="2011.00" departSpeed="27.80" arrival="2101.00">
@@ -1014,520 +1014,520 @@ SPDX-License-Identifier: EPL-2.0
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.142" depart="2256.00" departSpeed="27.80" arrival="2257.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.142" depart="2256.00" departSpeed="27.80" arrivalPos="5.10" arrival="2257.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.93" depart="2168.00" departSpeed="27.80" arrival="2258.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.143" depart="2258.00" departSpeed="27.80" arrival="2259.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.143" depart="2258.00" departSpeed="27.80" arrivalPos="5.10" arrival="2259.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.94" depart="2170.00" departSpeed="27.80" arrival="2260.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.144" depart="2260.00" departSpeed="27.80" arrival="2261.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.144" depart="2260.00" departSpeed="27.80" arrivalPos="5.10" arrival="2261.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.95" depart="2171.00" departSpeed="26.74" arrival="2262.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.145" depart="2261.00" departSpeed="27.80" arrival="2262.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.145" depart="2261.00" departSpeed="27.80" arrivalPos="5.10" arrival="2262.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.96" depart="2173.00" departSpeed="27.80" arrival="2263.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.146" depart="2263.00" departSpeed="27.80" arrival="2264.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.146" depart="2263.00" departSpeed="27.80" arrivalPos="5.10" arrival="2264.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.97" depart="2175.00" departSpeed="27.80" arrival="2265.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.147" depart="2265.00" departSpeed="27.80" arrival="2266.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.147" depart="2265.00" departSpeed="27.80" arrivalPos="5.10" arrival="2266.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.98" depart="2177.00" departSpeed="27.80" arrival="2267.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.148" depart="2267.00" departSpeed="27.80" arrival="2268.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.148" depart="2267.00" departSpeed="27.80" arrivalPos="5.10" arrival="2268.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.99" depart="2179.00" departSpeed="27.80" arrival="2269.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.149" depart="2269.00" departSpeed="27.80" arrival="2270.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.149" depart="2269.00" departSpeed="27.80" arrivalPos="5.10" arrival="2270.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.100" depart="2180.00" departSpeed="26.74" arrival="2271.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.150" depart="2270.00" departSpeed="27.80" arrival="2271.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.150" depart="2270.00" departSpeed="27.80" arrivalPos="5.10" arrival="2271.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.101" depart="2182.00" departSpeed="27.80" arrival="2272.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.151" depart="2272.00" departSpeed="27.80" arrival="2273.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.151" depart="2272.00" departSpeed="27.80" arrivalPos="5.10" arrival="2273.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.102" depart="2184.00" departSpeed="27.80" arrival="2274.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.152" depart="2274.00" departSpeed="27.80" arrival="2275.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.152" depart="2274.00" departSpeed="27.80" arrivalPos="5.10" arrival="2275.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.103" depart="2186.00" departSpeed="27.80" arrival="2276.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.153" depart="2276.00" departSpeed="27.80" arrival="2277.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.153" depart="2276.00" departSpeed="27.80" arrivalPos="5.10" arrival="2277.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.104" depart="2188.00" departSpeed="27.80" arrival="2278.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.154" depart="2278.00" departSpeed="27.80" arrival="2279.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.154" depart="2278.00" departSpeed="27.80" arrivalPos="5.10" arrival="2279.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.105" depart="2189.00" departSpeed="26.74" arrival="2280.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.155" depart="2279.00" departSpeed="27.80" arrival="2280.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.155" depart="2279.00" departSpeed="27.80" arrivalPos="5.10" arrival="2280.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.106" depart="2191.00" departSpeed="27.80" arrival="2281.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.156" depart="2281.00" departSpeed="27.80" arrival="2282.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.156" depart="2281.00" departSpeed="27.80" arrivalPos="5.10" arrival="2282.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.107" depart="2193.00" departSpeed="27.80" arrival="2283.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.157" depart="2283.00" departSpeed="27.80" arrival="2284.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.157" depart="2283.00" departSpeed="27.80" arrivalPos="5.10" arrival="2284.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.108" depart="2195.00" departSpeed="27.80" arrival="2285.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.158" depart="2285.00" departSpeed="27.80" arrival="2286.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.158" depart="2285.00" departSpeed="27.80" arrivalPos="5.10" arrival="2286.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.109" depart="2197.00" departSpeed="27.80" arrival="2287.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.159" depart="2287.00" departSpeed="27.80" arrival="2288.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.159" depart="2287.00" departSpeed="27.80" arrivalPos="5.10" arrival="2288.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.110" depart="2198.00" departSpeed="26.74" arrival="2289.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.160" depart="2288.00" departSpeed="27.80" arrival="2289.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.160" depart="2288.00" departSpeed="27.80" arrivalPos="5.10" arrival="2289.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.111" depart="2200.00" departSpeed="27.80" arrival="2290.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.161" depart="2290.00" departSpeed="27.80" arrival="2291.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.161" depart="2290.00" departSpeed="27.80" arrivalPos="5.10" arrival="2291.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.112" depart="2202.00" departSpeed="27.80" arrival="2292.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.162" depart="2292.00" departSpeed="27.80" arrival="2293.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.162" depart="2292.00" departSpeed="27.80" arrivalPos="5.10" arrival="2293.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.113" depart="2204.00" departSpeed="27.80" arrival="2294.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.163" depart="2294.00" departSpeed="27.80" arrival="2295.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.163" depart="2294.00" departSpeed="27.80" arrivalPos="5.10" arrival="2295.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.114" depart="2206.00" departSpeed="27.80" arrival="2296.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.164" depart="2296.00" departSpeed="27.80" arrival="2297.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.164" depart="2296.00" departSpeed="27.80" arrivalPos="5.10" arrival="2297.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.115" depart="2207.00" departSpeed="26.74" arrival="2298.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.165" depart="2297.00" departSpeed="27.80" arrival="2298.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.165" depart="2297.00" departSpeed="27.80" arrivalPos="5.10" arrival="2298.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.116" depart="2209.00" departSpeed="27.80" arrival="2299.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.166" depart="2299.00" departSpeed="27.80" arrival="2300.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.166" depart="2299.00" departSpeed="27.80" arrivalPos="5.10" arrival="2300.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.117" depart="2211.00" departSpeed="27.80" arrival="2301.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.167" depart="2301.00" departSpeed="27.80" arrival="2302.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.167" depart="2301.00" departSpeed="27.80" arrivalPos="5.10" arrival="2302.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.118" depart="2213.00" departSpeed="27.80" arrival="2303.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.168" depart="2303.00" departSpeed="27.80" arrival="2304.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.168" depart="2303.00" departSpeed="27.80" arrivalPos="5.10" arrival="2304.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.119" depart="2215.00" departSpeed="27.80" arrival="2305.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.169" depart="2305.00" departSpeed="27.80" arrival="2306.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.169" depart="2305.00" departSpeed="27.80" arrivalPos="5.10" arrival="2306.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.120" depart="2216.00" departSpeed="26.74" arrival="2307.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.170" depart="2306.00" departSpeed="27.80" arrival="2307.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.170" depart="2306.00" departSpeed="27.80" arrivalPos="5.10" arrival="2307.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.121" depart="2218.00" departSpeed="27.80" arrival="2308.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.171" depart="2308.00" departSpeed="27.80" arrival="2309.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.171" depart="2308.00" departSpeed="27.80" arrivalPos="5.10" arrival="2309.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.122" depart="2220.00" departSpeed="27.80" arrival="2310.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.172" depart="2310.00" departSpeed="27.80" arrival="2311.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.172" depart="2310.00" departSpeed="27.80" arrivalPos="5.10" arrival="2311.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.123" depart="2222.00" departSpeed="27.80" arrival="2312.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.173" depart="2312.00" departSpeed="27.80" arrival="2313.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.173" depart="2312.00" departSpeed="27.80" arrivalPos="5.10" arrival="2313.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.124" depart="2224.00" departSpeed="27.80" arrival="2314.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.174" depart="2314.00" departSpeed="27.80" arrival="2315.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.174" depart="2314.00" departSpeed="27.80" arrivalPos="5.10" arrival="2315.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.125" depart="2225.00" departSpeed="26.74" arrival="2316.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.175" depart="2315.00" departSpeed="27.80" arrival="2316.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.175" depart="2315.00" departSpeed="27.80" arrivalPos="5.10" arrival="2316.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.126" depart="2227.00" departSpeed="27.80" arrival="2317.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.176" depart="2317.00" departSpeed="27.80" arrival="2318.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.176" depart="2317.00" departSpeed="27.80" arrivalPos="5.10" arrival="2318.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.127" depart="2229.00" departSpeed="27.80" arrival="2319.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.177" depart="2319.00" departSpeed="27.80" arrival="2320.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.177" depart="2319.00" departSpeed="27.80" arrivalPos="5.10" arrival="2320.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.128" depart="2231.00" departSpeed="27.80" arrival="2321.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.178" depart="2321.00" departSpeed="27.80" arrival="2322.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.178" depart="2321.00" departSpeed="27.80" arrivalPos="5.10" arrival="2322.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.129" depart="2233.00" departSpeed="27.80" arrival="2323.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.179" depart="2323.00" departSpeed="27.80" arrival="2324.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.179" depart="2323.00" departSpeed="27.80" arrivalPos="5.10" arrival="2324.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.130" depart="2234.00" departSpeed="26.74" arrival="2325.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.180" depart="2324.00" departSpeed="27.80" arrival="2325.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.180" depart="2324.00" departSpeed="27.80" arrivalPos="5.10" arrival="2325.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.131" depart="2236.00" departSpeed="27.80" arrival="2326.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.181" depart="2326.00" departSpeed="27.80" arrival="2327.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.181" depart="2326.00" departSpeed="27.80" arrivalPos="5.10" arrival="2327.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.132" depart="2238.00" departSpeed="27.80" arrival="2328.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.182" depart="2328.00" departSpeed="27.80" arrival="2329.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.182" depart="2328.00" departSpeed="27.80" arrivalPos="5.10" arrival="2329.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.133" depart="2240.00" departSpeed="27.80" arrival="2330.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.183" depart="2330.00" departSpeed="27.80" arrival="2331.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.183" depart="2330.00" departSpeed="27.80" arrivalPos="5.10" arrival="2331.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.134" depart="2242.00" departSpeed="27.80" arrival="2332.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.184" depart="2332.00" departSpeed="27.80" arrival="2333.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.184" depart="2332.00" departSpeed="27.80" arrivalPos="5.10" arrival="2333.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.135" depart="2243.00" departSpeed="26.74" arrival="2334.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.185" depart="2333.00" departSpeed="27.80" arrival="2334.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.185" depart="2333.00" departSpeed="27.80" arrivalPos="5.10" arrival="2334.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.136" depart="2245.00" departSpeed="27.80" arrival="2335.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.186" depart="2335.00" departSpeed="27.80" arrival="2336.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.186" depart="2335.00" departSpeed="27.80" arrivalPos="5.10" arrival="2336.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.137" depart="2247.00" departSpeed="27.80" arrival="2337.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.187" depart="2337.00" departSpeed="27.80" arrival="2338.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.187" depart="2337.00" departSpeed="27.80" arrivalPos="5.10" arrival="2338.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.138" depart="2249.00" departSpeed="27.80" arrival="2339.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.188" depart="2339.00" departSpeed="27.80" arrival="2340.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.188" depart="2339.00" departSpeed="27.80" arrivalPos="5.10" arrival="2340.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.139" depart="2251.00" departSpeed="27.80" arrival="2341.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.189" depart="2341.00" departSpeed="27.80" arrival="2342.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.189" depart="2341.00" departSpeed="27.80" arrivalPos="5.10" arrival="2342.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.140" depart="2252.00" departSpeed="26.74" arrival="2343.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.190" depart="2342.00" departSpeed="27.80" arrival="2343.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.190" depart="2342.00" departSpeed="27.80" arrivalPos="5.10" arrival="2343.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.141" depart="2254.00" departSpeed="27.80" arrival="2344.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.191" depart="2344.00" departSpeed="27.80" arrival="2345.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.191" depart="2344.00" departSpeed="27.80" arrivalPos="5.10" arrival="2345.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.192" depart="2346.00" departSpeed="27.80" arrival="2347.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.192" depart="2346.00" departSpeed="27.80" arrivalPos="5.10" arrival="2347.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.193" depart="2348.00" departSpeed="27.80" arrival="2349.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.193" depart="2348.00" departSpeed="27.80" arrivalPos="5.10" arrival="2349.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.194" depart="2350.00" departSpeed="27.80" arrival="2351.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.194" depart="2350.00" departSpeed="27.80" arrivalPos="5.10" arrival="2351.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.195" depart="2351.00" departSpeed="27.80" arrival="2352.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.195" depart="2351.00" departSpeed="27.80" arrivalPos="5.10" arrival="2352.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.196" depart="2353.00" departSpeed="27.80" arrival="2354.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.196" depart="2353.00" departSpeed="27.80" arrivalPos="5.10" arrival="2354.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.197" depart="2355.00" departSpeed="27.80" arrival="2356.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.197" depart="2355.00" departSpeed="27.80" arrivalPos="5.10" arrival="2356.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.198" depart="2357.00" departSpeed="27.80" arrival="2358.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.198" depart="2357.00" departSpeed="27.80" arrivalPos="5.10" arrival="2358.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.199" depart="2359.00" departSpeed="27.80" arrival="2360.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.199" depart="2359.00" departSpeed="27.80" arrivalPos="5.10" arrival="2360.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.200" depart="2360.00" departSpeed="27.80" arrival="2361.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.200" depart="2360.00" departSpeed="27.80" arrivalPos="5.10" arrival="2361.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.201" depart="2362.00" departSpeed="27.80" arrival="2363.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.201" depart="2362.00" departSpeed="27.80" arrivalPos="5.10" arrival="2363.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.202" depart="2364.00" departSpeed="27.80" arrival="2365.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.202" depart="2364.00" departSpeed="27.80" arrivalPos="5.10" arrival="2365.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.203" depart="2366.00" departSpeed="27.80" arrival="2367.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.203" depart="2366.00" departSpeed="27.80" arrivalPos="5.10" arrival="2367.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.204" depart="2368.00" departSpeed="27.80" arrival="2369.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.204" depart="2368.00" departSpeed="27.80" arrivalPos="5.10" arrival="2369.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.205" depart="2369.00" departSpeed="27.80" arrival="2370.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.205" depart="2369.00" departSpeed="27.80" arrivalPos="5.10" arrival="2370.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.206" depart="2371.00" departSpeed="27.80" arrival="2372.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.206" depart="2371.00" departSpeed="27.80" arrivalPos="5.10" arrival="2372.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.207" depart="2373.00" departSpeed="27.80" arrival="2374.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.207" depart="2373.00" departSpeed="27.80" arrivalPos="5.10" arrival="2374.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.208" depart="2375.00" departSpeed="27.80" arrival="2376.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.208" depart="2375.00" departSpeed="27.80" arrivalPos="5.10" arrival="2376.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.209" depart="2377.00" departSpeed="27.80" arrival="2378.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.209" depart="2377.00" departSpeed="27.80" arrivalPos="5.10" arrival="2378.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.210" depart="2378.00" departSpeed="27.80" arrival="2379.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.210" depart="2378.00" departSpeed="27.80" arrivalPos="5.10" arrival="2379.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.211" depart="2380.00" departSpeed="27.80" arrival="2381.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.211" depart="2380.00" departSpeed="27.80" arrivalPos="5.10" arrival="2381.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.212" depart="2382.00" departSpeed="27.80" arrival="2383.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.212" depart="2382.00" departSpeed="27.80" arrivalPos="5.10" arrival="2383.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.213" depart="2384.00" departSpeed="27.80" arrival="2385.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.213" depart="2384.00" departSpeed="27.80" arrivalPos="5.10" arrival="2385.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.214" depart="2386.00" departSpeed="27.80" arrival="2387.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.214" depart="2386.00" departSpeed="27.80" arrivalPos="5.10" arrival="2387.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.215" depart="2387.00" departSpeed="27.80" arrival="2388.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.215" depart="2387.00" departSpeed="27.80" arrivalPos="5.10" arrival="2388.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.216" depart="2389.00" departSpeed="27.80" arrival="2390.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.216" depart="2389.00" departSpeed="27.80" arrivalPos="5.10" arrival="2390.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.217" depart="2391.00" departSpeed="27.80" arrival="2392.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.217" depart="2391.00" departSpeed="27.80" arrivalPos="5.10" arrival="2392.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.218" depart="2393.00" departSpeed="27.80" arrival="2394.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.218" depart="2393.00" departSpeed="27.80" arrivalPos="5.10" arrival="2394.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.219" depart="2395.00" departSpeed="27.80" arrival="2396.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.219" depart="2395.00" departSpeed="27.80" arrivalPos="5.10" arrival="2396.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.220" depart="2396.00" departSpeed="27.80" arrival="2397.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.220" depart="2396.00" departSpeed="27.80" arrivalPos="5.10" arrival="2397.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.221" depart="2398.00" departSpeed="27.80" arrival="2399.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.221" depart="2398.00" departSpeed="27.80" arrivalPos="5.10" arrival="2399.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.222" depart="2400.00" departSpeed="27.80" arrival="2490.00">
@@ -1734,468 +1734,468 @@ SPDX-License-Identifier: EPL-2.0
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.322" depart="2580.00" departSpeed="27.80" arrival="2581.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.322" depart="2580.00" departSpeed="27.80" arrivalPos="5.10" arrival="2581.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.273" depart="2492.00" departSpeed="27.80" arrival="2582.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.323" depart="2582.00" departSpeed="27.80" arrival="2583.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.323" depart="2582.00" departSpeed="27.80" arrivalPos="5.10" arrival="2583.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.274" depart="2494.00" departSpeed="27.80" arrival="2584.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.324" depart="2584.00" departSpeed="27.80" arrival="2585.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.324" depart="2584.00" departSpeed="27.80" arrivalPos="5.10" arrival="2585.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.275" depart="2495.00" departSpeed="26.74" arrival="2586.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.325" depart="2585.00" departSpeed="27.80" arrival="2586.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.325" depart="2585.00" departSpeed="27.80" arrivalPos="5.10" arrival="2586.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.276" depart="2497.00" departSpeed="27.80" arrival="2587.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.326" depart="2587.00" departSpeed="27.80" arrival="2588.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.326" depart="2587.00" departSpeed="27.80" arrivalPos="5.10" arrival="2588.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.277" depart="2499.00" departSpeed="27.80" arrival="2589.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.327" depart="2589.00" departSpeed="27.80" arrival="2590.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.327" depart="2589.00" departSpeed="27.80" arrivalPos="5.10" arrival="2590.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.278" depart="2501.00" departSpeed="27.80" arrival="2591.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.328" depart="2591.00" departSpeed="27.80" arrival="2592.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.328" depart="2591.00" departSpeed="27.80" arrivalPos="5.10" arrival="2592.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.279" depart="2503.00" departSpeed="27.80" arrival="2593.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.329" depart="2593.00" departSpeed="27.80" arrival="2594.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.329" depart="2593.00" departSpeed="27.80" arrivalPos="5.10" arrival="2594.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.280" depart="2504.00" departSpeed="26.74" arrival="2595.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.330" depart="2594.00" departSpeed="27.80" arrival="2595.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.330" depart="2594.00" departSpeed="27.80" arrivalPos="5.10" arrival="2595.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.281" depart="2506.00" departSpeed="27.80" arrival="2596.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.331" depart="2596.00" departSpeed="27.80" arrival="2597.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.331" depart="2596.00" departSpeed="27.80" arrivalPos="5.10" arrival="2597.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.282" depart="2508.00" departSpeed="27.80" arrival="2598.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.332" depart="2598.00" departSpeed="27.80" arrival="2599.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.332" depart="2598.00" departSpeed="27.80" arrivalPos="5.10" arrival="2599.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.283" depart="2510.00" departSpeed="27.80" arrival="2600.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.333" depart="2600.00" departSpeed="27.80" arrival="2601.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.333" depart="2600.00" departSpeed="27.80" arrivalPos="5.10" arrival="2601.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.284" depart="2512.00" departSpeed="27.80" arrival="2602.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.334" depart="2602.00" departSpeed="27.80" arrival="2603.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.334" depart="2602.00" departSpeed="27.80" arrivalPos="5.10" arrival="2603.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.285" depart="2513.00" departSpeed="26.74" arrival="2604.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.335" depart="2603.00" departSpeed="27.80" arrival="2604.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.335" depart="2603.00" departSpeed="27.80" arrivalPos="5.10" arrival="2604.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.286" depart="2515.00" departSpeed="27.80" arrival="2605.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.336" depart="2605.00" departSpeed="27.80" arrival="2606.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.336" depart="2605.00" departSpeed="27.80" arrivalPos="5.10" arrival="2606.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.287" depart="2517.00" departSpeed="27.80" arrival="2607.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.337" depart="2607.00" departSpeed="27.80" arrival="2608.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.337" depart="2607.00" departSpeed="27.80" arrivalPos="5.10" arrival="2608.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.288" depart="2519.00" departSpeed="27.80" arrival="2609.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.338" depart="2609.00" departSpeed="27.80" arrival="2610.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.338" depart="2609.00" departSpeed="27.80" arrivalPos="5.10" arrival="2610.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.289" depart="2521.00" departSpeed="27.80" arrival="2611.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.339" depart="2611.00" departSpeed="27.80" arrival="2612.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.339" depart="2611.00" departSpeed="27.80" arrivalPos="5.10" arrival="2612.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.290" depart="2522.00" departSpeed="26.74" arrival="2613.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.340" depart="2612.00" departSpeed="27.80" arrival="2613.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.340" depart="2612.00" departSpeed="27.80" arrivalPos="5.10" arrival="2613.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.291" depart="2524.00" departSpeed="27.80" arrival="2614.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.341" depart="2614.00" departSpeed="27.80" arrival="2615.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.341" depart="2614.00" departSpeed="27.80" arrivalPos="5.10" arrival="2615.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.292" depart="2526.00" departSpeed="27.80" arrival="2616.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.342" depart="2616.00" departSpeed="27.80" arrival="2617.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.342" depart="2616.00" departSpeed="27.80" arrivalPos="5.10" arrival="2617.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.293" depart="2528.00" departSpeed="27.80" arrival="2618.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.343" depart="2618.00" departSpeed="27.80" arrival="2619.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.343" depart="2618.00" departSpeed="27.80" arrivalPos="5.10" arrival="2619.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.294" depart="2530.00" departSpeed="27.80" arrival="2620.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.344" depart="2620.00" departSpeed="27.80" arrival="2621.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.344" depart="2620.00" departSpeed="27.80" arrivalPos="5.10" arrival="2621.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.295" depart="2531.00" departSpeed="26.74" arrival="2622.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.345" depart="2621.00" departSpeed="27.80" arrival="2622.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.345" depart="2621.00" departSpeed="27.80" arrivalPos="5.10" arrival="2622.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.296" depart="2533.00" departSpeed="27.80" arrival="2623.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.346" depart="2623.00" departSpeed="27.80" arrival="2624.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.346" depart="2623.00" departSpeed="27.80" arrivalPos="5.10" arrival="2624.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.297" depart="2535.00" departSpeed="27.80" arrival="2625.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.347" depart="2625.00" departSpeed="27.80" arrival="2626.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.347" depart="2625.00" departSpeed="27.80" arrivalPos="5.10" arrival="2626.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.298" depart="2537.00" departSpeed="27.80" arrival="2627.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.348" depart="2627.00" departSpeed="27.80" arrival="2628.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.348" depart="2627.00" departSpeed="27.80" arrivalPos="5.10" arrival="2628.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.299" depart="2539.00" departSpeed="27.80" arrival="2629.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.349" depart="2629.00" departSpeed="27.80" arrival="2630.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.349" depart="2629.00" departSpeed="27.80" arrivalPos="5.10" arrival="2630.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.300" depart="2540.00" departSpeed="26.74" arrival="2631.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.350" depart="2630.00" departSpeed="27.80" arrival="2631.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.350" depart="2630.00" departSpeed="27.80" arrivalPos="5.10" arrival="2631.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.301" depart="2542.00" departSpeed="27.80" arrival="2632.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.351" depart="2632.00" departSpeed="27.80" arrival="2633.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.351" depart="2632.00" departSpeed="27.80" arrivalPos="5.10" arrival="2633.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.302" depart="2544.00" departSpeed="27.80" arrival="2634.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.352" depart="2634.00" departSpeed="27.80" arrival="2635.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.352" depart="2634.00" departSpeed="27.80" arrivalPos="5.10" arrival="2635.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.303" depart="2546.00" departSpeed="27.80" arrival="2636.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.353" depart="2636.00" departSpeed="27.80" arrival="2637.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.353" depart="2636.00" departSpeed="27.80" arrivalPos="5.10" arrival="2637.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.304" depart="2548.00" departSpeed="27.80" arrival="2638.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.354" depart="2638.00" departSpeed="27.80" arrival="2639.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.354" depart="2638.00" departSpeed="27.80" arrivalPos="5.10" arrival="2639.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.305" depart="2549.00" departSpeed="26.74" arrival="2640.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.355" depart="2639.00" departSpeed="27.80" arrival="2640.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.355" depart="2639.00" departSpeed="27.80" arrivalPos="5.10" arrival="2640.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.306" depart="2551.00" departSpeed="27.80" arrival="2641.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.356" depart="2641.00" departSpeed="27.80" arrival="2642.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.356" depart="2641.00" departSpeed="27.80" arrivalPos="5.10" arrival="2642.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.307" depart="2553.00" departSpeed="27.80" arrival="2643.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.357" depart="2643.00" departSpeed="27.80" arrival="2644.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.357" depart="2643.00" departSpeed="27.80" arrivalPos="5.10" arrival="2644.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.308" depart="2555.00" departSpeed="27.80" arrival="2645.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.358" depart="2645.00" departSpeed="27.80" arrival="2646.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.358" depart="2645.00" departSpeed="27.80" arrivalPos="5.10" arrival="2646.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.309" depart="2557.00" departSpeed="27.80" arrival="2647.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.359" depart="2647.00" departSpeed="27.80" arrival="2648.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.359" depart="2647.00" departSpeed="27.80" arrivalPos="5.10" arrival="2648.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.310" depart="2558.00" departSpeed="26.74" arrival="2649.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.360" depart="2648.00" departSpeed="27.80" arrival="2649.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.360" depart="2648.00" departSpeed="27.80" arrivalPos="5.10" arrival="2649.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.311" depart="2560.00" departSpeed="27.80" arrival="2650.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.361" depart="2650.00" departSpeed="27.80" arrival="2651.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.361" depart="2650.00" departSpeed="27.80" arrivalPos="5.10" arrival="2651.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.312" depart="2562.00" departSpeed="27.80" arrival="2652.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.362" depart="2652.00" departSpeed="27.80" arrival="2653.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.362" depart="2652.00" departSpeed="27.80" arrivalPos="5.10" arrival="2653.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.313" depart="2564.00" departSpeed="27.80" arrival="2654.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.363" depart="2654.00" departSpeed="27.80" arrival="2655.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.363" depart="2654.00" departSpeed="27.80" arrivalPos="5.10" arrival="2655.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.314" depart="2566.00" departSpeed="27.80" arrival="2656.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.364" depart="2656.00" departSpeed="27.80" arrival="2657.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.364" depart="2656.00" departSpeed="27.80" arrivalPos="5.10" arrival="2657.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.315" depart="2567.00" departSpeed="26.74" arrival="2658.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.365" depart="2657.00" departSpeed="27.80" arrival="2658.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.365" depart="2657.00" departSpeed="27.80" arrivalPos="5.10" arrival="2658.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.316" depart="2569.00" departSpeed="27.80" arrival="2659.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.366" depart="2659.00" departSpeed="27.80" arrival="2660.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.366" depart="2659.00" departSpeed="27.80" arrivalPos="5.10" arrival="2660.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.317" depart="2571.00" departSpeed="27.80" arrival="2661.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.367" depart="2661.00" departSpeed="27.80" arrival="2662.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.367" depart="2661.00" departSpeed="27.80" arrivalPos="5.10" arrival="2662.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.318" depart="2573.00" departSpeed="27.80" arrival="2663.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.368" depart="2663.00" departSpeed="27.80" arrival="2664.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.368" depart="2663.00" departSpeed="27.80" arrivalPos="5.10" arrival="2664.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.319" depart="2575.00" departSpeed="27.80" arrival="2665.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.369" depart="2665.00" departSpeed="27.80" arrival="2666.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.369" depart="2665.00" departSpeed="27.80" arrivalPos="5.10" arrival="2666.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.320" depart="2576.00" departSpeed="26.74" arrival="2667.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.370" depart="2666.00" departSpeed="27.80" arrival="2667.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.370" depart="2666.00" departSpeed="27.80" arrivalPos="5.10" arrival="2667.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.321" depart="2578.00" departSpeed="27.80" arrival="2668.00">
         <route edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="high.371" depart="2668.00" departSpeed="27.80" arrival="2669.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.371" depart="2668.00" departSpeed="27.80" arrivalPos="5.10" arrival="2669.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.372" depart="2670.00" departSpeed="27.80" arrival="2671.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.372" depart="2670.00" departSpeed="27.80" arrivalPos="5.10" arrival="2671.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.373" depart="2672.00" departSpeed="27.80" arrival="2673.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.373" depart="2672.00" departSpeed="27.80" arrivalPos="5.10" arrival="2673.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.374" depart="2674.00" departSpeed="27.80" arrival="2675.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.374" depart="2674.00" departSpeed="27.80" arrivalPos="5.10" arrival="2675.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.375" depart="2675.00" departSpeed="27.80" arrival="2676.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.375" depart="2675.00" departSpeed="27.80" arrivalPos="5.10" arrival="2676.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.376" depart="2677.00" departSpeed="27.80" arrival="2678.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.376" depart="2677.00" departSpeed="27.80" arrivalPos="5.10" arrival="2678.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.377" depart="2679.00" departSpeed="27.80" arrival="2680.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.377" depart="2679.00" departSpeed="27.80" arrivalPos="5.10" arrival="2680.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.378" depart="2681.00" departSpeed="27.80" arrival="2682.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.378" depart="2681.00" departSpeed="27.80" arrivalPos="5.10" arrival="2682.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.379" depart="2683.00" departSpeed="27.80" arrival="2684.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.379" depart="2683.00" departSpeed="27.80" arrivalPos="5.10" arrival="2684.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.380" depart="2684.00" departSpeed="27.80" arrival="2685.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.380" depart="2684.00" departSpeed="27.80" arrivalPos="5.10" arrival="2685.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.381" depart="2686.00" departSpeed="27.80" arrival="2687.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.381" depart="2686.00" departSpeed="27.80" arrivalPos="5.10" arrival="2687.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.382" depart="2688.00" departSpeed="27.80" arrival="2689.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.382" depart="2688.00" departSpeed="27.80" arrivalPos="5.10" arrival="2689.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.383" depart="2690.00" departSpeed="27.80" arrival="2691.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.383" depart="2690.00" departSpeed="27.80" arrivalPos="5.10" arrival="2691.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.384" depart="2692.00" departSpeed="27.80" arrival="2693.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.384" depart="2692.00" departSpeed="27.80" arrivalPos="5.10" arrival="2693.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.385" depart="2693.00" departSpeed="27.80" arrival="2694.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.385" depart="2693.00" departSpeed="27.80" arrivalPos="5.10" arrival="2694.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.386" depart="2695.00" departSpeed="27.80" arrival="2696.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.386" depart="2695.00" departSpeed="27.80" arrivalPos="5.10" arrival="2696.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.387" depart="2697.00" departSpeed="27.80" arrival="2698.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.387" depart="2697.00" departSpeed="27.80" arrivalPos="5.10" arrival="2698.00">
+        <route edges="beg"/>
     </vehicle>
 
-    <vehicle id="high.388" depart="2699.00" departSpeed="27.80" arrival="2700.00">
-        <route edges="beg middle end rend"/>
+    <vehicle id="high.388" depart="2699.00" departSpeed="27.80" arrivalPos="5.10" arrival="2700.00">
+        <route edges="beg"/>
     </vehicle>
 
     <vehicle id="high.389" depart="2701.00" departSpeed="27.80" arrival="2791.00">
