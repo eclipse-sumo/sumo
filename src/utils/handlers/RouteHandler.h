@@ -68,7 +68,7 @@ public:
     virtual bool buildRouteRef(const CommonXMLStructure::SumoBaseObject* sumoBaseObject, const std::string& routeID, const double probability) = 0;
 
     /// @brief build route distribution
-    virtual bool buildRouteDistribution(const CommonXMLStructure::SumoBaseObject* sumoBaseObject, const std::string& id) = 0;
+    virtual bool buildRouteDistribution(CommonXMLStructure::SumoBaseObject* sumoBaseObject, const std::string& id) = 0;
 
     /// @brief build a vehicle over an existent route
     virtual bool buildVehicleOverRoute(const CommonXMLStructure::SumoBaseObject* sumoBaseObject, const SUMOVehicleParameter& vehicleParameters) = 0;

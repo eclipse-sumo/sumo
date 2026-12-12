@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-01-12T15:39:34.607353+01:00 by Eclipse SUMO netedit v1_25_0+0930-8df81cde35d
+<!-- generated on 2026-11-30T23:03:49.831985+00:00 by Eclipse SUMO netedit v1.28.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -16,4 +16,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <!-- VTypes -->
     <vType id="DEFAULT_VEHTYPE" sigma="0.00"/>
+    <!-- Routes -->
+    <route id="r_0" edges="Edge0 Edge1 Edge2"/>
+    <route id="r_1" edges="Edge3 Edge4 Edge5"/>
+    <routeDistribution id="rd_0">
+        <route refId="r_0" probability="0.50"/>
+        <route refId="r_1" probability="0.50"/>
+    </routeDistribution>
+    <!-- Vehicles, persons and containers (sorted by depart) -->
+    <flow id="v" begin="0.00" end="20.00" number="10" route="rd_0"/>
 </routes>
