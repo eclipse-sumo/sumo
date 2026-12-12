@@ -1290,8 +1290,6 @@ MSE2Collector::calculateTimeLossAndTimeOnDetector(const SUMOTrafficObject& veh, 
         // Vehicle entered the detector in the last step, either traversing the detector start or somewhere in the middle.
         entryTime = MSCFModel::passingTime(oldPos, entryPos, newPos, veh.getPreviousSpeed(), veh.getSpeed());
     }
-    // speed at detector entry
-    double entrySpeed = MSCFModel::speedAfterTime(entryTime, veh.getPreviousSpeed(), newPos - oldPos);
     // Calculate time spent on detector until reaching newPos or a detector exit
     double exitPos = MIN2(newPos, -vi.exitOffset + vi.length);
     assert(entryPos < exitPos);
@@ -1304,18 +1302,15 @@ MSE2Collector::calculateTimeLossAndTimeOnDetector(const SUMOTrafficObject& veh, 
         exitTime = MSCFModel::passingTime(oldPos, exitPos, newPos, veh.getPreviousSpeed(), veh.getSpeed());
     }
 
-    // Vehicle's Speed when leaving the detector
-    double exitSpeed = MSCFModel::speedAfterTime(exitTime, veh.getPreviousSpeed(), newPos - oldPos);
-
     // Maximal speed on vehicle's current lane (== lane before last time step)
     // Note: this disregards the possibility of different maximal speeds on different traversed lanes.
     //       (we accept this as discretization error)
     double vmax = MAX2(veh.getLane()->getVehicleMaxSpeed(&veh), NUMERICAL_EPS);
 
-    // Time loss suffered on the detector
+    // A ballistic sample can include time at rest after the vehicle has stopped.
     timeOnDetector = exitTime - entryTime;
     travelledDistance = timeOnDetector > 0. ? MAX2(0., exitPos - MAX2(oldPos, entryPos)) : 0.;
-    timeLoss = MAX2(0., timeOnDetector * (vmax - (entrySpeed + exitSpeed) / 2) / vmax);
+    timeLoss = MAX2(0., timeOnDetector - travelledDistance / vmax);
 
 #ifdef DEBUG_E2_TIME_ON_DETECTOR
     if (DEBUG_COND) {
