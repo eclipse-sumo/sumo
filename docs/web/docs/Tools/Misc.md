@@ -382,6 +382,17 @@ The generated setting file can be loaded in sumo-gui with:
 sumo-gui -n test.net.xml -g settings.xml
 ```
 
+## Web Map Service imagery
+
+Use `--url` and `--wms-layer` with a WMS 1.1.1 service that provides PNG images in EPSG:3857. Pass a georeferenced network to generate the matching decals. Use `--simulate` to preview the tile requests without downloading images.
+
+These examples use the official color orthophotos for Bavaria and North Rhine-Westphalia. Select the service that covers your network and follow its imagery license. [Bavaria DOP20](https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?active=SERVICE&pn=dop20rgb), [North Rhine-Westphalia DOP](https://www.bezreg-koeln.nrw.de/system/files/media/document/file/geobasis_webdienste_abruf_capabilities_wms.pdf).
+
+```sh
+python tools/tileGet.py -n munich.net.xml -t 10 --url https://geoservices.bayern.de/od/wms/dop/v1/dop20 --wms-layer by_dop20c
+python tools/tileGet.py -n cologne.net.xml -t 10 --url https://www.wms.nrw.de/geobasis/wms_nw_dop --wms-layer nw_dop_rgb
+```
+
 ## Projection Mismatch
 
 !!! caution
