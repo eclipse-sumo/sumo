@@ -173,6 +173,8 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     }
     // analyze and fix railway topology
     int numAddedBidi = 0;
+    bool repairRailTurnarounds = false;
+    std::set<std::string> originalBidiRailEdges;
     if (oc.exists("railway.topology.all-bidi") && oc.getBool("railway.topology.all-bidi")) {
         NBTurningDirectionsComputer::computeTurnDirections(myNodeCont, false);
         numAddedBidi = NBRailwayTopologyAnalyzer::makeAllBidi(myEdgeCont);
@@ -182,6 +184,14 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
                                    oc.getFloat("geometry.min-radius"), false,
                                    oc.getBool("geometry.min-radius.fix.railways"), true);
         NBTurningDirectionsComputer::computeTurnDirections(myNodeCont, false);
+        repairRailTurnarounds = oc.getBool("no-turnarounds") && oc.isWriteable("no-turnarounds");
+        if (repairRailTurnarounds) {
+            for (const auto& item : myEdgeCont) {
+                if (item.second->isBidiRail()) {
+                    originalBidiRailEdges.insert(item.first);
+                }
+            }
+        }
         numAddedBidi = NBRailwayTopologyAnalyzer::repairTopology(myEdgeCont, myPTStopCont, myPTLineCont);
     }
     NBRailwaySignalGuesser::guessRailSignals(myNodeCont, myEdgeCont, myPTStopCont, myDistrictCont);
@@ -562,6 +572,17 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
             oc.getBool("no-turnarounds.geometry"));
     } else {
         myEdgeCont.appendTurnarounds(explicitTurnarounds, oc.getBool("no-turnarounds.tls"));
+        if (repairRailTurnarounds && numAddedBidi > 0) {
+            // Imported connections cannot provide reversals for newly paired tracks.
+            for (const auto& item : myEdgeCont) {
+                NBEdge* edge = item.second;
+                if (edge->isBidiRail() && edge->isRailDeadEnd() && originalBidiRailEdges.count(item.first) == 0) {
+                    edge->appendTurnaround(oc.getBool("no-turnarounds.tls"), oc.getBool("no-turnarounds.fringe"),
+                                           oc.getBool("no-turnarounds.except-deadend"), oc.getBool("no-turnarounds.except-turnlane"),
+                                           oc.getBool("no-turnarounds.geometry"), true);
+                }
+            }
+        }
     }
     if (oc.exists("railway.topology.repair.stop-turn") && oc.getBool("railway.topology.repair.stop-turn")
             && myPTStopCont.getStops().size() > 0) {

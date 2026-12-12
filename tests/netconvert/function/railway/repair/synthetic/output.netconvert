@@ -1,4 +1,4 @@
-Parsing sumo-net from 'input_net.net.xml' ... done.
+Parsing sumo-net from 'input_net.net.xml' ... done (1ms).
  Import done:
    34 nodes loaded.
    31 edges loaded.
@@ -40,18 +40,18 @@ Computing traffic light control information ... done (0ms).
 Computing node logics ... done (0ms).
 Computing traffic light logics ... done (0ms).
  0 traffic light(s) computed.
-Building inner edges ... done (1ms).
+Building inner edges ... done (0ms).
 -----------------------------------------------------
 Summary:
  Node type statistics:
   Unregulated junctions       : 0
-  Dead-end junctions          : 20
-  Priority junctions          : 14
+  Dead-end junctions          : 18
+  Priority junctions          : 16
   Right-before-left junctions : 0
  Network boundaries:
   Original boundary  : -141.99,-267.85,409.02,87.76
   Applied offset     : 0.00,0.00
   Converted boundary : -141.99,-267.85,409.02,87.76
 -----------------------------------------------------
-Writing network ... done (2ms).
+Writing network ... done (0ms).
 Success.
