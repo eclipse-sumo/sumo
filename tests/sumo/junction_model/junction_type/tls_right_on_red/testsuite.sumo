@@ -8,3 +8,6 @@ crossings
 
 # large intersection with heterogeneous traffic
 stress_test
+
+# Microscopic merge with a protected green and an unlisted response
+merge_unlisted_response

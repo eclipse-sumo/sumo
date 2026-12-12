@@ -4566,6 +4566,16 @@ MSVehicle::processLaneAdvances(std::vector<MSLane*>& passedLanes, std::string& e
                     break;
                 }
                 if (approachedLane != myLane && approachedLane != nullptr) {
+                    if (link != nullptr && link->getViaLane() == nullptr && link->hasFoes()
+                            && MSLink::usesJunctionPassages() && !isRailway(getVClass())) {
+                        const double stepDist = myState.myLastCoveredDist;
+                        const double entryDist = MAX2(0., stepDist - (myState.myPos - myLane->getLength()));
+                        const SUMOTime entryTime = stepDist > 0
+                            ? SIMSTEP - DELTA_T + TIME2STEPS(MSCFModel::passingTime(
+                                  0., entryDist, stepDist, getPreviousSpeed(), getSpeed()))
+                            : SIMSTEP;
+                        link->recordJunctionPassage(this, entryTime);
+                    }
                     leaveLane(MSMoveReminder::NOTIFICATION_JUNCTION, approachedLane);
                     myState.myPos -= myLane->getLength();
                     assert(myState.myPos > 0);

@@ -30,3 +30,6 @@ pedCrossing
 
 # re-purposing allway_stop to mimic a toll station
 toll_station
+
+# Subsecond conflict clearance on a network built without internal links.
+crossing_clearance_noInternal

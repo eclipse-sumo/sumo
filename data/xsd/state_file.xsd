@@ -217,9 +217,10 @@
 
     <xsd:complexType name="linkType">
         <xsd:sequence>
-            <xsd:element name="approaching" type="approachingType" minOccurs="1" maxOccurs="unbounded"/>
+            <xsd:element name="approaching" type="approachingType" minOccurs="0" maxOccurs="unbounded"/>
         </xsd:sequence>
         <xsd:attribute name="to" type="xsd:string" use="required"/>
+        <xsd:attribute name="state" type="xsd:string" use="optional"/>
     </xsd:complexType>
 
     <xsd:complexType name="approachingType">
