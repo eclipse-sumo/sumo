@@ -64,6 +64,10 @@ If the option **--write-terminals** is set, then each vehicle will also record `
 
 When a GTFS archive includes `vehicle_category_id` values in `routes.txt`, `trips.txt`, or `stop_times.txt`, `gtfs2pt.py` assigns a dedicated `<vType>` identifier to each categorized vehicle. When the optional `vehicle_categories.txt` and `vehicle_couplings.txt` extension files are present, `gtfs2pt.py` also populates `personCapacity` and `gtfs.vehicle_category_name` parameters in the generated `--vtype-output` file to support category-specific passenger capacities and train dynamics.
 
+## GTFS shape preferences
+
+To favor roads or tracks described by `shapes.txt` in a GTFS archive, set **--shape-priority-factor** above `1`. For example, a factor of `2` halves the routing cost of network edges matched to the trip's shape. The importer still chooses a connected route between the stops and can use other edges. Trips without a usable shape use ordinary routing. Shape preferences are available with the fastest-path importer, including when it uses candidate stops from **--stops**. If usable shapes are present, the importer uses its Python router so it can assign different costs to the same edge for different trips.
+
 ## known stop locations
 
 Running time and mapping quality depends on testing the right candidate edges for placing stops and building up the route.

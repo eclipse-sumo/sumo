@@ -639,6 +639,21 @@ def get_merged_data(options):
     for opt_col in ('vehicle_category_id', 'vehicle_category_name', 'person_capacity'):
         if opt_col in merged.columns and (merged[opt_col] != '').any():
             cols.append(opt_col)
+    shapePoints = getattr(options, '_shapePoints', None)
+    if shapePoints is not None and shapes is not None and 'shape_id' in merged.columns:
+        pointFields = ['shape_pt_sequence', 'shape_pt_lon', 'shape_pt_lat']
+        if set(['shape_id'] + pointFields).issubset(shapes.columns):
+            shapes = shapes[shapes['shape_id'].isin(merged['shape_id'])].copy()
+            for col in pointFields:
+                shapes[col] = pd.to_numeric(shapes[col], errors='coerce')
+            shapes = shapes.dropna(subset=pointFields)
+            shapes = shapes[shapes['shape_pt_lon'].between(-180, 180) & shapes['shape_pt_lat'].between(-90, 90)]
+            for shapeID, points in shapes.sort_values('shape_pt_sequence').groupby('shape_id', sort=False):
+                if len(points) >= 2:
+                    shapePoints[shapeID] = list(zip(points['shape_pt_lon'], points['shape_pt_lat']))
+        if shapePoints:
+            cols.append('shape_id')
+            merged['shape_id'] = merged['shape_id'].where(merged['shape_id'].isin(shapePoints), '')
     merged = merged[cols]
     return merged
 
@@ -704,6 +719,9 @@ def loadGTFS(options):
         full_data_merged = coupling.remove_coupled(full_data_merged)
     if options.mergedCSVOutput:
         full_data_merged.sort_values(by=['trip_id', 'stop_sequence'], inplace=True)
-        full_data_merged.to_csv(options.mergedCSVOutput, sep=";", index=False)
+        output = full_data_merged
+        if getattr(options, '_shapePoints', None):
+            output = output.drop(columns='shape_id')
+        output.to_csv(options.mergedCSVOutput, sep=";", index=False)
 
     return full_data_merged
