@@ -9,3 +9,6 @@ controller_loop
 
 # handle moveTo while overtaking through the opposite direction
 opposite_driving
+
+# collision stops change positions during a sublane scan
+collision_stop
