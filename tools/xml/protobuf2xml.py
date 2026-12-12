@@ -28,8 +28,6 @@ import contextlib
 
 import xml2protobuf
 
-import google.protobuf.descriptor  # we need to do this late because the xml2protobuf import modifies sys.path
-
 if 'SUMO_HOME' in os.environ:
     tools = os.path.join(os.environ['SUMO_HOME'], 'tools')
     sys.path.append(tools)
@@ -70,7 +68,7 @@ def _is_repeated(attr):
     # protobuf 6.31 introduced "is_repeated" and 6.33 removed "label", this convoluted check works with both
     if hasattr(attr, 'is_repeated'):
         return attr.is_repeated
-    return attr.label == google.protobuf.descriptor.FieldDescriptor.LABEL_REPEATED
+    return attr.label == attr.LABEL_REPEATED
 
 
 def msg2xml(desc, cont, out, depth=1):
@@ -78,13 +76,13 @@ def msg2xml(desc, cont, out, depth=1):
     haveChildren = False
 #    print(depth, cont)
     for attr, value in cont.ListFields():
-        if attr.type == google.protobuf.descriptor.FieldDescriptor.TYPE_MESSAGE:
+        if attr.type == attr.TYPE_MESSAGE:
             if _is_repeated(attr):
                 haveChildren = True
                 for item in value:
                     msg2xml(attr, item, out, depth + 1)
         else:
-            if attr.type == google.protobuf.descriptor.FieldDescriptor.TYPE_ENUM:
+            if attr.type == attr.TYPE_ENUM:
                 value = attr.enum_type.values_by_number[value].name
                 if value[0] == "_" and value[1].isdigit():
                     value = value[1:]
@@ -107,7 +105,7 @@ def writeXml(root, module, options):
                 obj = vars(module)[root.capitalize()]()
                 obj.ParseFromString(read_n(inputf, length))
                 for attr, value in obj.ListFields():
-                    if attr.type == google.protobuf.descriptor.FieldDescriptor.TYPE_MESSAGE:
+                    if attr.type == attr.TYPE_MESSAGE:
                         if _is_repeated(attr):
                             for item in value:
                                 msg2xml(attr, item, outputf)
