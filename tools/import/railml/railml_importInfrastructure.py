@@ -91,7 +91,11 @@ def get_options(args=None, only_known=False, parser=None):
 
 
     try:
-        options = op.parse_known_args(args=args)[0] if only_known else op.parse_args(args=args)
+        if only_known:
+            options, remaining_args = op.parse_known_args(args=args)
+        else:
+            options = op.parse_args(args=args)
+            remaining_args = None
     except (NotImplementedError, ValueError) as e:
         print(e, file=sys.stderr)
         sys.exit(1)
@@ -117,7 +121,11 @@ def get_options(args=None, only_known=False, parser=None):
     if not options.noShunting:
         IMPORTED_SIGNALS.append('shunting')
 
-    return options
+    if only_known:
+        return options, remaining_args
+    else:
+        return options
+
 
 def getLonLat(geoCoord):
     coord = geoCoord.coord.split(' ')
@@ -971,7 +979,7 @@ def main(options):
                                ' '.join([writeCoord(p) for p in reversed(shape)]),
                                track.type,
                                name,
-                               ' distance="%s"' % -kilometrage if kilometrage is not None else '',
+                               ' distance="%s"' % (-kilometrage - length) if kilometrage is not None else '',
                                ' length="%s"' % length if length else '',
                                getSpeedAttr(speedChanges['down'], startOffset + length, True)))
 
