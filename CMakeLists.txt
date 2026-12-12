@@ -523,7 +523,9 @@ find_package(Freetype)
 if (FREETYPE_FOUND)
     include_directories(SYSTEM ${FREETYPE_INCLUDE_DIRS})
 else (FREETYPE_FOUND)
-    message(WARNING "FreeType cannot be found. If you are using SUMO libraries, update SUMO_LIBRARIES folder with git pull. Otherwise, specify manually FreeType include folder and libs.")
+    message(WARNING "FreeType cannot be found. To update SUMOLibraries on Windows, run "
+        "python tools/devel/updateSUMOLibraries.py and set SUMO_LIBRARIES to the installed directory. "
+        "For other FreeType installations, specify its include directory and libraries.")
 endif (FREETYPE_FOUND)
 
 if (ENABLE_FMT)

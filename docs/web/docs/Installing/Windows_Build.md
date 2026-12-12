@@ -11,14 +11,12 @@ may also [download pre-built Windows binaries](../Downloads.md).
 
 ## Prerequisites
 
-- A [Visual Studio Community, Professional or Enterprise 2017 or later](https://www.visualstudio.com) installation
+- A [Visual Studio Community, Professional or Enterprise](https://www.visualstudio.com) installation with a [compatible MSVC toolset](#libraries)
 - [CMake for Windows](https://cmake.org/download)
 - Python 3.X
 - SUMO sources (either an unpacked src zip or a git clone, see
   [Getting the source code](../Installing/Linux_Build.md#getting_the_source_code))
-- Installed Libraries (Xerces-C, Proj, Fox) preferably by downloading the [dependent libraries](https://github.com/DLR-TS/SUMOLibraries/releases).
-  - Make sure that the `SUMO_LIBRARIES` environment variable points to your unzipped directory in case you didn't put the libraries in the same directory as the SUMO repository
-  - Note that in case you don't have admin rights, you can still configure environment variables for your user
+- [Installed libraries](#libraries) including Xerces-C, Proj, and Fox
 
 ## Recommended Windows setup
 
@@ -30,8 +28,7 @@ may also [download pre-built Windows binaries](../Downloads.md).
 ![](../images/VSInstall.png)
 
 - Clone https://github.com/eclipse-sumo/sumo or open your existing local SUMO folder
-- Go to team explorer
-  - Choose Manage Connections, then "Local Git"->Clone https://github.com/DLR-TS/SUMOLibraries
+- Install the [dependent libraries](#libraries) from the SUMO checkout.
 - Now be patient until CMake starts configuring
   - If it does not or you want to reconfigure choose *Project->Generate Cache* (if this option is not there you may need to wait a little longer until Visual Studio has picked up everything)
 - Select *Build->Build All* (*CMake->Build All* in earlier versions)
@@ -67,9 +64,7 @@ If you want to build SUMO in Debug mode, then you will need the *Python Debug bi
 If you want to clone / checkout a special SUMO version, you can of course do it from the command line (if you have installed the command line tools)
 using `git clone --recursive https://github.com/eclipse-sumo/sumo` or download and extract a source package, see [Downloads](../Downloads.md).
 
-The command for the [Libraries](#libraries) is: `git clone --recursive https://github.com/DLR-TS/SUMOLibraries`. If you do not place the libraries in the same folder as SUMO, you will need to set the **SUMO_LIBRARIES** environment variable to the directory.
-
-If Visual Studio fails at first try, it is probably because the SUMOLibraries are not cloned yet or are in an unusual location. The errors are due to Xerces not being found. Try:
+If Visual Studio fails at first try, it is probably because the SUMOLibraries bundle is missing or CMake points to a different location. The errors are due to Xerces not being found. Try:
 
 - Select *Project->"Generate Cache"* to try again (it is *CMake->Generate* in earlier Visual Studio versions) or see [below](#troubleshooting).
 
@@ -86,13 +81,17 @@ To make a debug build, you should ***not*** change CMAKE_BUILD_TYPE in the cache
 
 ## Libraries
 
-We provide a central location for getting all dependent libraries at
-<https://github.com/DLR-TS/SUMOLibraries>. The easiest way is to clone
-this repository and define an environment variable `SUMO_LIBRARIES`
-pointing to the resulting directory. They are build using Visual Studio
-2019, but may be used with earlier and later versions as well. You may
-need to install the Visual C++ 2019 Runtime Distributable for running
-SUMO (tested with Visual Studio 2019).
+Install the Windows libraries from a [SUMOLibraries release](https://github.com/DLR-TS/SUMOLibraries/releases). Run the installer from the SUMO checkout.
+
+```sh
+python tools/devel/updateSUMOLibraries.py
+```
+
+The script installs the latest published bundle in a versioned directory next to the SUMO checkout. Pass a different parent directory as a positional argument or select a release with `--tag`.
+
+If you choose a custom parent directory, set `SUMO_LIBRARIES` to the printed path. To switch bundles in an existing build, update the cached `SUMO_LIBRARIES` path before reconfiguring CMake.
+
+Use an MSVC toolset at least as recent as the one used to build the libraries. See [Microsoft's C++ binary compatibility guide](https://learn.microsoft.com/en-us/cpp/porting/binary-compat-2015-2017) for linker and Redistributable requirements.
 
 For details on building your
 own and also on how to use different versions and additional libraries
