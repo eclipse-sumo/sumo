@@ -68,6 +68,8 @@ public:
     /// @brief (virtual) destructor
     virtual ~MSDetectorFileOutput() { }
 
+    void setParameter(const std::string& key, const std::string& value) override;
+
 
     /// @name Virtual methods to implement by derived classes
     /// @{
@@ -168,6 +170,9 @@ protected:
     const int myDetectPersons;
 
 private:
+    /// @brief Maximum number of intervening route edges between matches (-1 is unlimited)
+    int myNextEdgesMaxGap = -1;
+
     /// @brief Invalidated copy constructor.
     MSDetectorFileOutput(const MSDetectorFileOutput&);
 
