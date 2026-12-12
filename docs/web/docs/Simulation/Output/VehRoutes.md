@@ -93,6 +93,9 @@ For example, setting the option **--device.vehroute.probability 0.25** will equi
 
 - **--personroute-output FILE**: Writes output for persons/containers to a separate FILE
 - **--vehroute-output.exit-times**: Write the exit times for all edges, the attributes 'started' and 'ended' for stops and include attribute 'ended' for rides.
+  The TraCI vehicle parameter `device.vehroute.exitTimes` returns the recorded edge exit times in seconds as a space-separated string.
+  Enable this option to record times for equipped vehicles, with or without **--vehroute-output**.
+  If this option is off, the parameter returns an empty string for equipped vehicles.
 - **--vehroute-output.last-route**: Only write the final route (if the vehicle was rerouted during the simulation)
 - **--vehroute-output.sorted**:     Sorts the written vehicles by departure time
 - **--vehroute-output.dua**:        Write the output in the duarouter-alternatives format
