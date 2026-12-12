@@ -211,10 +211,13 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     }
 
 
-    if (mayAddOrRemove && oc.exists("edges.join-tram-dist") && oc.getFloat("edges.join-tram-dist") >= 0) {
+    const bool explicitTramJoins = oc.exists("edges.join-tram-explicit") && oc.isSet("edges.join-tram-explicit");
+    if (mayAddOrRemove && oc.exists("edges.join-tram-dist") && (oc.getFloat("edges.join-tram-dist") >= 0 || explicitTramJoins)) {
         // should come before joining junctions
         before = PROGRESS_BEGIN_TIME_MESSAGE(TL("Joining tram edges"));
-        int numJoinedTramEdges = myEdgeCont.joinTramEdges(myDistrictCont, myPTStopCont, myPTLineCont, oc.getFloat("edges.join-tram-dist"));
+        const auto pairs = explicitTramJoins ? oc.getStringVector("edges.join-tram-explicit") : std::vector<std::string>();
+        int numJoinedTramEdges = myEdgeCont.joinTramEdges(myDistrictCont, myPTStopCont, myPTLineCont,
+                                 oc.getFloat("edges.join-tram-dist"), pairs);
         PROGRESS_TIME_MESSAGE(before);
         if (numJoinedTramEdges > 0) {
             WRITE_MESSAGEF(TL(" Joined % tram edges into roads."), toString(numJoinedTramEdges));
