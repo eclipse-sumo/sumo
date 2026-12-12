@@ -156,6 +156,9 @@ private:
     /// @brief The stack of begun xml elements
     std::vector<std::string> myXMLStack;
 
+    /// @brief Reusable buffer for serialized XML tags
+    std::string myTagText;
+
     /// @brief The initial indentation level
     int myDefaultIndentation;
 
