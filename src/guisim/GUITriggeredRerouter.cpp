@@ -426,6 +426,9 @@ GUITriggeredRerouter::GUITriggeredRerouterEdge::GUITriggeredRerouterEdge(GUIEdge
             myBoundary.add(v.positionAtOffset(centerPos));
             myHalfWidths.push_back(lane->getWidth() * 0.5 * 0.875);
         }
+        if (!myBoundary.isInitialised() && !lanes.empty()) {
+            myBoundary.add(lanes.front()->getShape().getBoxBoundary());
+        }
     } else {
         myFGPositions.push_back(pos);
         const PositionVector& v = lanes.front()->getShape();
@@ -575,7 +578,7 @@ GUITriggeredRerouter::GUITriggeredRerouterEdge::drawGL(const GUIVisualizationSet
         }
         GLHelper::popName();
     }
-    if (myEdgeType == REROUTER_TRIGGER_EDGE && s.addName.show(myParent)) {
+    if (myEdgeType == REROUTER_TRIGGER_EDGE && s.addName.show(myParent) && !myFGPositions.empty()) {
         GLHelper::drawTextSettings(s.addName, myParent->getMicrosimID(), myFGPositions.back(), s.scale, s.angle);
     }
 }

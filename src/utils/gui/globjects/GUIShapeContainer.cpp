@@ -164,6 +164,18 @@ GUIShapeContainer::movePOI(const std::string& id, const Position& pos) {
 
 
 void
+GUIShapeContainer::reshapePOI(const std::string& id, double width, double height, const std::string& imgFile) {
+    FXMutexLock locker(myLock);
+    GUIPointOfInterest* p = dynamic_cast<GUIPointOfInterest*>(myPOIs.get(id));
+    if (p != nullptr) {
+        myVis.removeAdditionalGLObject(p);
+        ShapeContainer::reshapePOI(id, width, height, imgFile);
+        myVis.addAdditionalGLObject(p);
+    }
+}
+
+
+void
 GUIShapeContainer::reshapePolygon(const std::string& id, const PositionVector& shape) {
     FXMutexLock locker(myLock);
     GUIPolygon* p = dynamic_cast<GUIPolygon*>(myPolygons.get(id));
