@@ -34,6 +34,7 @@
 #include <utils/common/MsgHandler.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/ToString.h>
+#include <utils/common/FileHelpers.h>
 #include <utils/common/StringUtils.h>
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/common/iodevices/OutputDevice.h>
@@ -263,6 +264,10 @@ MSFrame::fillOptions() {
     oc.addSynonyme("vehroute-output.last-route", "vehroutes.last-route");
     oc.addDescription("vehroute-output.last-route", "Output", TL("Write the last route only"));
 
+    oc.doRegister("vehroute-output.separate-vclass", new Option_StringVector());
+    oc.addDescription("vehroute-output.separate-vclass", "Output", TL("Write separate route files for the given vehicle classes"));
+    oc.doRegister("vehroute-output.separate-type", new Option_StringVector());
+    oc.addDescription("vehroute-output.separate-type", "Output", TL("Write separate route files for the given vehicle types"));
     oc.doRegister("vehroute-output.sorted", new Option_Bool(false));
     oc.addSynonyme("vehroute-output.sorted", "vehroutes.sorted");
     oc.addDescription("vehroute-output.sorted", "Output", TL("Sorts the output by departure time"));
@@ -966,6 +971,25 @@ MSFrame::checkOptions() {
     if (oc.getFloat("scale") < 0.) {
         WRITE_ERROR(TL("Invalid scaling factor."));
         ok = false;
+    }
+    if (oc.isSet("vehroute-output.separate-vclass") || oc.isSet("vehroute-output.separate-type")) {
+        const std::string file = oc.isSet("vehroute-output") ? oc.getString("vehroute-output") : "";
+        if (file.empty() || file == "stdout" || file == "stderr" || file == "/dev/null" || FileHelpers::isSocket(file)) {
+            WRITE_ERROR(TL("A vehroute-output filename is required for separate route files."));
+            ok = false;
+        }
+        for (const std::string& name : oc.getStringVector("vehroute-output.separate-vclass")) {
+            if (!SumoVehicleClassStrings.hasString(name)) {
+                WRITE_ERRORF(TL("Unknown vehicle class '%' for separate route output."), name);
+                ok = false;
+            }
+        }
+        for (const std::string& name : oc.getStringVector("vehroute-output.separate-type")) {
+            if (!StringUtils::isValidTypeID(name)) {
+                WRITE_ERRORF(TL("Invalid vehicle type '%' for separate route output."), name);
+                ok = false;
+            }
+        }
     }
     if (oc.getBool("vehroute-output.exit-times") && !oc.isSet("vehroute-output")) {
         WRITE_ERROR(TL("A vehroute-output file is needed for exit times."));
