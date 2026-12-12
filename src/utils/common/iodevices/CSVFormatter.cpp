@@ -40,9 +40,6 @@
 // ===========================================================================
 CSVFormatter::CSVFormatter(const std::string& columnNames, const char separator)
     : OutputFormatter(OutputFormatterType::CSV), myHeaderFormat(columnNames), mySeparator(separator) {
-    if (myHeaderFormat == "none") {
-        myWroteHeader = true;
-    }
 }
 
 
@@ -83,20 +80,22 @@ CSVFormatter::closeTag(std::ostream& into, const std::string& /* comment */) {
     }
     const bool eof = myXMLStack.empty() || (myHaveRootAttrs && myXMLStack.size() == 1);
     if ((myMaxDepth == (int)myXMLStack.size() || eof) && !myWroteHeader) {
-        // First complete row or EOF: write the header
-        if (!myCheckColumns) {
-            WRITE_WARNING("Column based formats are still experimental. Autodetection only works for homogeneous output.");
-        }
-        bool full = myHeaderFormat == "full";
-        if (myHeaderFormat == "auto") {
-            const std::set<std::string> uniq(myHeader.begin(), myHeader.end());
-            full = uniq.size() < myHeader.size();
-        }
+        if (myHeaderFormat != "none") {
+            // First complete row or EOF: write the header
+            if (!myCheckColumns) {
+                WRITE_WARNING("Column based formats are still experimental. Autodetection only works for homogeneous output.");
+            }
+            bool full = myHeaderFormat == "full";
+            if (myHeaderFormat == "auto") {
+                const std::set<std::string> uniq(myHeader.begin(), myHeader.end());
+                full = uniq.size() < myHeader.size();
+            }
 #ifdef HAVE_FMT
-        fmt::print(into, "{}\n", fmt::join(full ? myFullHeader : myHeader, std::string_view(&mySeparator, 1)));
+            fmt::print(into, "{}\n", fmt::join(full ? myFullHeader : myHeader, std::string_view(&mySeparator, 1)));
 #else
-        into << joinToString(full ? myFullHeader : myHeader, mySeparator) << "\n";
+            into << joinToString(full ? myFullHeader : myHeader, mySeparator) << "\n";
 #endif
+        }
         myWroteHeader = true;
     }
     if (myNeedsWrite) {
