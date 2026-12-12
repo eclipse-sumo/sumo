@@ -19,6 +19,9 @@ IDList
 # test reset of the various subscriptions when calling loadState
 subscription
 
+# preserve lane-area observations and active jams across checkpoints
+e2_observations
+
 # do not break when restoring online program
 tlProgramOnline
 
