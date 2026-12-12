@@ -28,7 +28,6 @@ from __future__ import absolute_import
 import os
 import sys
 import subprocess
-import glob
 import argparse
 import xml.etree.ElementTree as ET
 
@@ -287,8 +286,11 @@ def calcMarginalCostReverse(step, options):
     if step > 1:
         if DEBUGLOG:
             log = open("marginal_cost2.log", "w" if step == 2 else "a")
-        tree_sumo_cur = ET.parse(get_weightfilename(options, step - 1, "dump"))
-        tree_sumo_prv = ET.parse(get_weightfilename(options, step - 2, "dump"))
+        weightfile = get_weightfilename(options, step - 1, "dump")
+        with sumolib.openz(weightfile, "rb") as f:
+            tree_sumo_cur = ET.parse(f)
+        with sumolib.openz(get_weightfilename(options, step - 2, "dump"), "rb") as f:
+            tree_sumo_prv = ET.parse(f)
         for interval_cur in tree_sumo_cur.getroot():
             begin_cur = interval_cur.attrib.get("begin")
             for interval_prv in tree_sumo_prv.getroot():
@@ -300,22 +302,24 @@ def calcMarginalCostReverse(step, options):
                                     "traveltime") is not None:
                                 tt_cur = float(edge_cur.get("overlapTraveltime"))
                                 edge_cur.set("traveltime", str(tt_cur))
-        tree_sumo_cur.write(get_weightfilename(options, step - 1, "dump"))
+        with sumolib.openz(weightfile, "wb") as f:
+            tree_sumo_cur.write(f)
 
         if DEBUGLOG:
             log.close()
 
 
-def calcMixTrips(step, options):
+def calcMixTrips(step, options, routesSuffix):
     input_demands = options.trips.split(",")
     input_demands_1 = options.routes.split(",")
-    routesSuffix = ".xml"
     trips_CAV = ["%03i/%s_%03i.rou%s" % (step, get_basename(f), step, routesSuffix)
                  for f in input_demands_1]
     trips_HDV = ["%03i/%s_%03i.rou%s" % (step, get_basename(f), step, routesSuffix)
                  for f in input_demands]
-    src_tree = ET.parse(str(trips_CAV[0]))
-    dest_tree = ET.parse(str(trips_HDV[0]))
+    with sumolib.openz(trips_CAV[0], "rb") as f:
+        src_tree = ET.parse(f)
+    with sumolib.openz(trips_HDV[0], "rb") as f:
+        dest_tree = ET.parse(f)
     src_root = src_tree.getroot()
     dest_root = dest_tree.getroot()
 
@@ -343,7 +347,8 @@ def calcMixTrips(step, options):
     # Put the 'vType' element on HDV file
     src_root.insert(0, vType1)
     src_root.insert(1, vType2)
-    ET.ElementTree(src_root).write(os.path.join((str(trips_HDV[0]))))
+    with sumolib.openz(trips_HDV[0], "wb") as f:
+        ET.ElementTree(src_root).write(f)
     # if DEBUGLOG:
     #     log.close()
 
@@ -388,14 +393,7 @@ def main(args=None):
     sys.stdout = sumolib.TeeFile(sys.stdout, open(options.log, "w+"))
     log = open(options.dualog, "w+")
     if options.zip:
-        if options.clean_alt:
-            sys.exit("Error: Please use either --zip or --clean-alt but not both.")
-        try:
-            subprocess.call("7z", stdout=open(os.devnull, 'wb'))
-        except Exception:
-            sys.exit("Error: Could not locate 7z, please make sure its on the search path.")
-        zipProcesses = {}
-        zipLog = open("7zip.log", "w+")
+        print("Warning: Option -7/--zip is deprecated and has no effect.", file=sys.stderr)
     starttime = datetime.now()
     if options.trips:
         input_demands = options.trips.split(",")
@@ -509,7 +507,7 @@ def main(args=None):
                 print("<<")
         # combining trips file
         if options.mix:
-            calcMixTrips(step, options)
+            calcMixTrips(step, options, routesSuffix)
         # simulation
         simulation_demands = ["%03i/%s_%03i.rou%s" % (step, get_basename(f), step, routesSuffix)
                               for f in input_demands]
@@ -538,23 +536,6 @@ def main(args=None):
             print(">>> Absolute Error avg:%.12g mean:%.12g" %
                   (costmemory.avg_abs_error(), costmemory.mean_abs_error()))
 
-        if options.zip and step - options.firstStep > 1:
-            # this is a little hackish since we zip and remove all files by glob, which may have undesired side effects
-            # also note that the 7z file does not have an "_" before the
-            # iteration number in order to be not picked up by the remove
-            for s in list(zipProcesses.keys()):
-                if zipProcesses[s].poll() is not None:
-                    for f in glob.glob("*_%03i*" % s):
-                        try:
-                            os.remove(f)
-                        except Exception:
-                            print("Could not remove %s" % f, file=zipLog)
-                    del zipProcesses[s]
-            zipStep = step - 2
-            zipProcesses[zipStep] = subprocess.Popen(
-                ["7z", "a", "iteration%03i.7z" % zipStep, "%03i" % zipStep], stdout=zipLog,
-                stderr=zipLog)
-
         converged = False
         if options.convDev:
             sum = 0.
@@ -578,15 +559,6 @@ def main(args=None):
         sys.stdout.flush()
         if converged:
             break
-    if options.zip:
-        for s in zipProcesses.keys():
-            zipProcesses[s].wait()
-            for f in glob.glob("*_%03i*" % s):
-                try:
-                    os.remove(f)
-                except Exception:
-                    print("Could not remove %s" % f, file=zipLog)
-        zipLog.close()
     print("dua-iterate ended (duration: %s)" % (datetime.now() - starttime))
 
     log.close()
