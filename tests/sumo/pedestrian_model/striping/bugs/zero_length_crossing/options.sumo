@@ -1,0 +1,4 @@
+--net-file net.net.xml --route-files input_routes.rou.xml --end 55
+--seed 43 --no-step-log --pedestrian.striping.dawdling 0
+--tripinfo-output tripinfos.xml --tripinfo-output.write-unfinished
+--fcd-output fcd.xml --fcd-output.attributes x,y,angle,edge
