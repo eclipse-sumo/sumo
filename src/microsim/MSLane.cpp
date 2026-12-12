@@ -1551,7 +1551,8 @@ MSLane::getFirstVehicleInformation(const MSVehicle* ego, double latOffset, bool 
 #ifdef HAVE_FOX
     ScopedLocker<> lock(myFollowerInfoMutex, MSGlobals::gNumSimThreads > 1);
 #endif
-    if (myFollowerInfoTime < MSNet::getInstance()->getCurrentTimeStep() || ego != nullptr || maxPos < myLength || !allowCached || onlyFrontOnLane) {
+    if (!allowCached || onlyFrontOnLane || ego != nullptr || maxPos < myLength
+            || myFollowerInfoTime < MSNet::getInstance()->getCurrentTimeStep()) {
         // XXX separate cache for onlyFrontOnLane = true
         MSLeaderInfo followerTmp(myWidth, ego, latOffset);
         AnyVehicleIterator first = anyVehiclesUpstreamBegin();
@@ -1576,7 +1577,7 @@ MSLane::getFirstVehicleInformation(const MSVehicle* ego, double latOffset, bool 
             }
             veh = *(++first);
         }
-        if (ego == nullptr && maxPos == std::numeric_limits<double>::max()) {
+        if (allowCached && !onlyFrontOnLane && ego == nullptr && maxPos == std::numeric_limits<double>::max()) {
             // update cached value
             myFollowerInfo = followerTmp;
             myFollowerInfoTime = MSNet::getInstance()->getCurrentTimeStep();
