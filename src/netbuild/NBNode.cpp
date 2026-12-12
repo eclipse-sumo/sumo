@@ -4117,13 +4117,14 @@ NBNode::isRoundabout() const {
 
 NBNode::Crossing*
 NBNode::addCrossing(EdgeVector edges, double width, bool priority, int tlIndex, int tlIndex2,
-                    const PositionVector& customShape, bool fromSumoNet, const Parameterised* params) {
+                    const PositionVector& customShape, bool fromSumoNet, const Parameterised* params, bool uncontrolled) {
     Crossing* c = new Crossing(this, edges, width, priority, tlIndex, tlIndex2, customShape);
+    c->uncontrolled = uncontrolled;
     if (params != nullptr) {
         c->updateParameters(params->getParametersMap());
     }
     myCrossings.push_back(std::unique_ptr<Crossing>(c));
-    if (fromSumoNet) {
+    if (fromSumoNet && !uncontrolled) {
         myCrossingsLoadedFromSumoNet += 1;
     }
     return c;
@@ -4199,12 +4200,36 @@ NBNode::getWalkingArea(const std::string& id) {
 bool
 NBNode::setCrossingTLIndices(const std::string& tlID, int startIndex, bool ignoreCustom) {
     bool usedCustom = false;
-    for (auto c : getCrossings()) {
+    const auto crossings = getCrossings();
+    std::set<int> customIndices;
+    if (!ignoreCustom && myCrossingsLoadedFromSumoNet > 0) {
+        // Preserve existing signal assignments when adding a crossing to a loaded program.
+        for (const auto c : crossings) {
+            if (!c->uncontrolled) {
+                customIndices.insert(c->customTLIndex);
+                customIndices.insert(c->customTLIndex2);
+            }
+        }
+    }
+    int nextAutomaticIndex = startIndex;
+    for (auto c : crossings) {
+        if (c->uncontrolled) {
+            c->tlID.clear();
+            c->tlLinkIndex = NBConnection::InvalidTlIndex;
+            c->tlLinkIndex2 = NBConnection::InvalidTlIndex;
+            continue;
+        }
         c->tlLinkIndex = startIndex++;
         c->tlID = tlID;
         if (c->customTLIndex != -1 && !ignoreCustom) {
             usedCustom |= (c->tlLinkIndex != c->customTLIndex);
             c->tlLinkIndex = c->customTLIndex;
+        } else {
+            nextAutomaticIndex = MAX2(nextAutomaticIndex, c->tlLinkIndex);
+            while (customIndices.count(nextAutomaticIndex) != 0) {
+                ++nextAutomaticIndex;
+            }
+            c->tlLinkIndex = nextAutomaticIndex++;
         }
         if (c->customTLIndex2 != -1 && !ignoreCustom) {
             usedCustom = true;
