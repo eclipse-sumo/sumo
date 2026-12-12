@@ -519,6 +519,9 @@ GNELoadThread::fillOptions(OptionsCont& neteditOptions) {
     neteditOptions.doRegister("gui-settings-file", 'g', new Option_FileName());
     neteditOptions.addDescription("gui-settings-file", "Visualization", TL("Load visualization settings from FILE"));
 
+    neteditOptions.doRegister("gui-map-font", new Option_FileName());
+    neteditOptions.addDescription("gui-map-font", "Visualization", TL("Load an additional font from FILE for map characters missing from the default font"));
+
     // windows position
 
     neteditOptions.doRegister("registry-viewport", new Option_Bool(false));

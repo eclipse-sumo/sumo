@@ -835,6 +835,9 @@ MSFrame::fillOptions() {
     oc.doRegister("gui-settings-file", 'g', new Option_FileName());
     oc.addDescription("gui-settings-file", "GUI Only", TL("Load visualization settings from FILE"));
 
+    oc.doRegister("gui-map-font", new Option_FileName());
+    oc.addDescription("gui-map-font", "GUI Only", TL("Load an additional font from FILE for map characters missing from the default font"));
+
     oc.doRegister("quit-on-end", 'Q', new Option_Bool(false));
     oc.addDescription("quit-on-end", "GUI Only", TL("Quits the GUI when the simulation stops"));
 
