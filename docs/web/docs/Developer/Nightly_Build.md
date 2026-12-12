@@ -53,6 +53,12 @@ https://github.com/eclipse-sumo/sumo/commits/main and then choose the
 Visual Studio version in question (when in doubt use the latest version)
 and click on artifacts where a bin.zip should be available.
 
+## macOS wheel builds
+
+The macOS wheel workflow uses cibuildwheel to build Apple Silicon wheels for `eclipse-sumo` and `libsumo`. It also packages `sumo-data` for the shared data and libraries that both packages use. The workflow tests the built wheels on macOS 15 and 26 on the main branch. [macOS wheel workflow]({{Source}}.github/workflows/macos-wheels.yml)
+
+To verify the result for a commit, open its macOS wheel run and check the final wheel names after the library relocation step for the `arm64` tag. Check the macOS version in the `sumo-data` tag as well as the tag on the wheel you plan to install. Both tags apply to the installation. The binary test jobs exercise the installed applications and the Python test jobs exercise the installed bindings. [macOS wheel runs](https://github.com/eclipse-sumo/sumo/actions/workflows/macos-wheels.yml)
+
 ## Platforms and tests
 
 - "sumo" refers to the vanilla Eclipse SUMO version without optional libraries
