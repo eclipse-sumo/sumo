@@ -1,0 +1,7 @@
+<configuration>
+    <tripinfo-file value="None" type="string" help="tripinfo file written by the simulation" category="input"/>
+    <route-files value="None" type="string" help="demand input (trips, flows, vehicles) for reading fromTaz and toTaz info" category="input"/>
+    <taz-files value="None" type="string" help="taz definitions to assign trips to taz based on departure and arrival edge" category="input"/>
+    <attribute value="duration" type="string" help="attribute to use for statistics" category="processing"/>
+    <output value="None" type="string" help="the output file" category="output"/>
+</configuration>
