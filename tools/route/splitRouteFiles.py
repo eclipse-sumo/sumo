@@ -28,6 +28,8 @@ import random
 import pickle
 import ctypes
 import gzip
+import io
+import shutil
 import tempfile
 
 from xml.sax import make_parser, handler
@@ -148,18 +150,6 @@ class RouteReader(handler.ContentHandler):
             pythonOut.close()
 
 
-def _scanRouteLine(rawLine, pos, fileIdx, pattern, sortedDeparts, vtypes):
-    """Record departure offset and copy vType definitions from a binary route line."""
-    match = pattern.search(rawLine)
-    if match:
-        sortedDeparts.append((float(match.group(1)), fileIdx, pos))
-    elif b'<vtype' in rawLine:
-        print("Warning. Route files use outdated tag 'vtype'")
-        print(rawLine.decode('utf-8', errors='replace').replace('\r\n', '\n'), file=vtypes)
-    elif b'<vType' in rawLine:
-        print(rawLine.decode('utf-8', errors='replace').replace('\r\n', '\n'), file=vtypes)
-
-
 def splitFiles(routeFiles, typesFile, routesPrefix, step, verbose, modifyID, safactor, sufactor):
     if verbose:
         print("Writing types to file", os.path.basename(typesFile))
@@ -178,34 +168,43 @@ def splitFiles(routeFiles, typesFile, routesPrefix, step, verbose, modifyID, saf
         prefix["so"] = routesPrefix.replace("mofr", "so")
     files = []
     sortedDeparts = []
-    pattern = re.compile(b'depart="([^"]+)"')
-    # pattern = re.compile('<vehicle.*depart="([0-9]+(\\.[0-9]*)?)"')
+    pattern = re.compile(r'depart="([^"]+)"')
     for routesIn in routeFiles:
         if verbose:
             print("Reading routes from", routesIn)
         routeFile = sumolib.openz(routesIn, 'rb')
+        f = io.TextIOWrapper(routeFile, encoding='utf-8-sig')
         if isinstance(routeFile, gzip.GzipFile):
-            # Spool decompressed bytes once so second-pass seek() avoids O(N^2) gzip rewinds.
-            f = tempfile.SpooledTemporaryFile(max_size=64 * 1024 * 1024, mode='w+b')
-            with routeFile:
-                for rawLine in routeFile:
-                    pos = f.tell()
-                    f.write(rawLine)
-                    _scanRouteLine(rawLine, pos, len(files), pattern, sortedDeparts, vtypes)
-        else:
-            f = routeFile
-            while True:
-                pos = f.tell()
-                rawLine = f.readline()
-                if not rawLine:
-                    break
-                _scanRouteLine(rawLine, pos, len(files), pattern, sortedDeparts, vtypes)
+            # Decompress once into a seekable text file, retaining universal newlines.
+            spooled = tempfile.SpooledTemporaryFile(max_size=64 * 1024 * 1024,
+                                                    mode='w+t', encoding='utf-8', newline='')
+            try:
+                with f:
+                    shutil.copyfileobj(f, spooled)
+            except Exception:
+                spooled.close()
+                raise
+            spooled.seek(0)
+            f = spooled
+        while True:
+            pos = f.tell()
+            line = f.readline()
+            if not line:
+                break
+            match = pattern.search(line)
+            if match:
+                sortedDeparts.append((float(match.group(1)), len(files), pos))
+            elif '<vtype' in line:
+                print("Warning. Route files use outdated tag 'vtype'")
+                print(line, file=vtypes)
+            elif '<vType' in line:
+                print(line, file=vtypes)
         files.append(f)
     sortedDeparts.sort()
     for depart, idx, pos in sortedDeparts:
         f = files[idx]
         f.seek(pos)
-        line = f.readline().decode('utf-8', errors='replace').rstrip()
+        line = f.readline().rstrip()
         while depart >= currentTime or not out["mofr"]:
             for day in out.keys():
                 if out[day]:
@@ -223,10 +222,10 @@ def splitFiles(routeFiles, typesFile, routesPrefix, step, verbose, modifyID, saf
             line = re.sub('id="([^"]*)"', 'id="\\1_%s"' % idx, line)
         nextLine = ""
         while "</vehicle>" not in nextLine:
-            rawNext = f.readline()
-            if not rawNext:
+            nextLine = f.readline()
+            if not nextLine:
                 break
-            nextLine = rawNext.decode('utf-8', errors='replace').rstrip()
+            nextLine = nextLine.rstrip()
             if nextLine.strip():
                 line += "\n" + nextLine
         for day in out.keys():
