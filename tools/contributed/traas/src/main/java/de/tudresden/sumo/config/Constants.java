@@ -572,6 +572,8 @@ public class Constants {
     public static final int STOP_CHARGING_STATION = 0x20;
     public static final int STOP_PARKING_AREA = 0x40;
     public static final int STOP_OVERHEAD_WIRE = 0x80;
+    // A collision stop reported by vehicle.getStopState().
+    public static final int STOPSTATE_COLLISION = 0x200;
 
     // ****************************************
     // Departure Flags (corresponding value from DepartDefinition, DepartLaneDefinition with a minus)
