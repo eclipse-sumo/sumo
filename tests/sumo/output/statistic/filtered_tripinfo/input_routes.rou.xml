@@ -1,0 +1,8 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="DEFAULT_VEHTYPE" sigma="0"/>
+    <route id="SN" edges="SC CN"/>
+    <route id="WE" edges="WC CE"/>
+    <vehicle id="selected" depart="0" route="SN"/>
+    <vehicle id="unselected0" depart="3" route="WE"/>
+    <vehicle id="unselected1" depart="6" route="SN"/>
+</routes>

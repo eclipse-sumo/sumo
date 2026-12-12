@@ -6,8 +6,7 @@ title: Statistic Output
 
 Statistic output is activated by setting the simulation option **--statistic-output** {{DT_FILE}} on the command line or in a *.sumocfg* file.
 
-!!! note
-    The elements `vehicleTripStatistics`, `pedestrianStatistics`, `rideStatistics` and `transportStatistics` are only generated when either of the options **--duration-log.statistics** or **--tripinfo-output** are set.
+Statistic output collects trip statistics for all vehicles and transportables. Tripinfo device assignment options control which individual vehicle records appear in **--tripinfo-output**.
 
 # Generated Output
 
@@ -149,7 +148,7 @@ The following output attributes are generated:
 
 ## Fair Traveltime comparison between simulations
 When comparing simulations with a fixed end-time, those simulations may differ in the number of departed and arrived vehicles. In this case, care must be taken to include the "missing" vehicles in a comparison, since many outputs only include arrived vehicles by default.
-To include statistics for these vehicles, the options **--tripinfo-output.write-unfinished --duration-log.statistics** must be set.
+Enable **--tripinfo-output.write-unfinished** to include statistics for unfinished trips.
 The general idea is to add up the travel time (duration) and the time that was spent waiting for departure (departDelay) for all vehicles that were defined in the input.
 
 To simplify comparison between simulations that have the same number of vehicles, the attributes 'totalTravelTime' and 'totalDepartDelay' are provided.

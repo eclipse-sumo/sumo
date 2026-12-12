@@ -46,4 +46,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <safety collisions="0" emergencyStops="0" emergencyBraking="0"/>
     <persons loaded="0" running="0" jammed="0"/>
     <personTeleports total="0" abortWait="0" wrongDest="0"/>
+    <vehicleTripStatistics count="20" routeLength="194.90" speed="11.46" duration="17.00" waitingTime="0.00" timeLoss="2.42" departDelay="2.80" departDelayWaiting="-1.00" totalTravelTime="340.00" totalDepartDelay="56.00"/>
+    <pedestrianStatistics number="0" routeLength="0.00" duration="0.00" timeLoss="0.00"/>
+    <rideStatistics number="0"/>
+    <transportStatistics number="0"/>
 </statistics>
