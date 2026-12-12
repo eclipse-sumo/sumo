@@ -103,7 +103,7 @@ protected:
             railwayCrossing(false),
             railwaySignal(SIGNAL_NONE),
             railwayBufferStop(false),
-            ptStopPosition(false), ptStopLength(0), name(""),
+            ptStopPosition(false), ptStopExcluded(false), ptStopLength(0), name(""),
             permissions(SVC_IGNORING),
             positionMeters(std::numeric_limits<double>::max()),
             myRailDirection(WAY_UNKNOWN),
@@ -129,6 +129,8 @@ protected:
         bool railwayBufferStop;
         /// @brief Whether this is a public transport stop position
         bool ptStopPosition;
+        /// @brief Whether this node was excluded as a PT stop by --construction-date
+        bool ptStopExcluded;
         /// @brief The length of the pt stop
         double ptStopLength;
         /// @brief The name of the node
@@ -442,6 +444,39 @@ private:
     /// @brief read distance value from node and return value in m
     static double interpretDistance(NIOSMNode* node);
 
+    /// @brief parse an OSM date (YYYY-MM-DD, YYYY-MM, or YYYY) into YYYYMMDD integer, or 0 if invalid
+    static int parseOSMDate(const std::string& dateStr, bool endOfRange = false);
+
+    /// @brief Shared per-element lifecycle date staging for --construction-date
+    struct LifecycleState {
+        int openingDate = 0;
+        int startDate = 0;
+        int endDate = 0;
+        std::string targetType;
+
+        void reset() {
+            openingDate = 0;
+            startDate = 0;
+            endDate = 0;
+            targetType.clear();
+        }
+        bool parseTag(const std::string& key, const std::string& value, const std::string& elemDesc);
+        bool isClosed(int targetDate) const {
+            return endDate > 0 && endDate < targetDate;
+        }
+        bool isReady(int targetDate) const {
+            // Only opening_date promotes construction/proposed features; start_date often marks construction start
+            return openingDate > 0 && openingDate <= targetDate;
+        }
+        bool isNotYetOpen(int targetDate) const {
+            const int effectiveOpen = openingDate > 0 ? openingDate : startDate;
+            return effectiveOpen > targetDate;
+        }
+    };
+
+    /// @brief Strip a construction:/proposed: prefix from a key if present
+    static bool stripPendingPrefix(const std::string& key, std::string& baseKey);
+
 protected:
     static const double MAXSPEED_UNGIVEN;
     static const long long int INVALID_ID;
@@ -476,7 +511,8 @@ protected:
          */
         NodesHandler(std::map<long long int, NIOSMNode*>& toFill, std::set<NIOSMNode*,
                      CompareNodes>& uniqueNodes,
-                     const OptionsCont& cont);
+                     const OptionsCont& cont,
+                     int constructionDate = 0);
 
 
         /// @brief Destructor
@@ -545,6 +581,15 @@ protected:
         /// @brief the options
         const OptionsCont& myOptionsCont;
 
+        /// @brief target construction readiness date (YYYYMMDD), or 0 if --construction-date is unset
+        const int myConstructionDate;
+
+        /// @brief per-node lifecycle staging (used only when myConstructionDate > 0)
+        LifecycleState myLifecycle;
+        bool myNodeLiveStop = false;
+        bool myNodePending = false;
+        bool myNodePendingStop = false;
+
     private:
         /** @brief invalidated copy constructor */
         NodesHandler(const NodesHandler& s);
@@ -568,7 +613,8 @@ protected:
          */
         EdgesHandler(const std::map<long long int, NIOSMNode*>& osmNodes,
                      std::map<long long int, Edge*>& toFill, std::map<long long int, Edge*>& platformShapes,
-                     const NBTypeCont& tc);
+                     const NBTypeCont& tc,
+                     int constructionDate = 0);
 
 
         /// @brief Destructor
@@ -651,6 +697,13 @@ protected:
         std::map<std::string, double> mySpeedMap;
 
         const NBTypeCont& myTypeCont;
+
+        /// @brief target construction readiness date (YYYYMMDD), or 0 if --construction-date is unset
+        const int myConstructionDate;
+
+        /// @brief per-way lifecycle staging (used only when myConstructionDate > 0)
+        LifecycleState myLifecycle;
+        std::vector<std::string> myPendingTypes;
 
     private:
         /** @brief invalidated copy constructor */
