@@ -943,10 +943,18 @@ if (MVN_EXECUTABLE AND Java_FOUND)
         set(MVN_COMMAND_PREFIX ${CMAKE_COMMAND} -E env JAVA_HOME=${JAVA_HOME})
         set(MVN_REPO "-Dmaven.repo.local=${CMAKE_BINARY_DIR}/m2")
     endif ()
+    set(TRAAS_BUILD_DIR "${CMAKE_CURRENT_SOURCE_DIR}/tools/contributed/traas/target")
+    if (ISOLATED_BUILD)
+        set(TRAAS_BUILD_DIR "${CMAKE_CURRENT_BINARY_DIR}/traas")
+    endif ()
     add_custom_target(traas
-        COMMAND ${MVN_COMMAND_PREFIX} ${MVN_EXECUTABLE} ${MVN_REPO} ${MVN_OPTS} --batch-mode -f tools/contributed/traas/pom.xml clean install
-        COMMAND ${CMAKE_COMMAND} -E copy tools/contributed/traas/target/traas-1.1.jar bin/TraaS.jar
-        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+        COMMAND ${MVN_COMMAND_PREFIX} "${MVN_EXECUTABLE}" ${MVN_REPO} ${MVN_OPTS}
+            --batch-mode -f tools/contributed/traas/pom.xml
+            "-Dsumo.traas.build.directory=${TRAAS_BUILD_DIR}" clean install
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${SUMO_BIN_DIR}"
+        COMMAND ${CMAKE_COMMAND} -E copy "${TRAAS_BUILD_DIR}/traas-1.1.jar" "${SUMO_BIN_DIR}/TraaS.jar"
+        WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+        VERBATIM)
     add_custom_target(lisum
         COMMAND ${MVN_COMMAND_PREFIX} ${MVN_EXECUTABLE} ${MVN_REPO} ${MVN_OPTS} --batch-mode -f tools/contributed/lisum/pom.xml clean install
         COMMAND ${CMAKE_COMMAND} -E copy tools/contributed/lisum/lisum-core/target/lisum-core-1.0.2.jar bin/lisum-core.jar
