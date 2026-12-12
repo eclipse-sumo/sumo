@@ -111,6 +111,10 @@ The stop flags are a bitset with the following additive components
 - 32 : chargingStation (Edge ID is re-purposed as chargingStation ID)
 - 64 : parkingArea (Edge ID is re-purposed as parkingArea ID)
 
+Clients can call `vehicle.stopNow(vehID, duration, until)` to schedule a stop for a microscopic vehicle on the road. SUMO computes the braking distance and follows the reachable continuation of the vehicle's current lane, including across junctions. The function reports an error if it cannot find a reachable braking point. The duration and until values use the same units and defaults as `vehicle.setStop`.
+
+To request this behavior directly through the stop command, pass an empty edge ID and the invalid double value as the end position. Use lane index zero, the default stop flags, and the default start position.
+
 ### change lane (0x13)
 
 |         byte          |       integer        |       byte        |    byte    |        byte         |       double        |             byte             |             byte              |
