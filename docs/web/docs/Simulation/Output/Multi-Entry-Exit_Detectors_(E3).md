@@ -116,6 +116,8 @@ Output can be represented using [plotXMLAttributes](../../Tools/Visualization.md
 
 ## Further Notes
 
+[Simulation checkpoints](../SaveAndLoad.md) preserve in-progress vehicle passages in microscopic simulations. A vehicle restored inside a detector can complete its passage using the recorded entry time.
+
 - All measurements concerning durations refer to the end of the
   relevant interval
 - Simulated multi-entry-exit detectors can be accessed using

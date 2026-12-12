@@ -29,6 +29,7 @@
                 <xsd:element name="subDriveWay" type="driveWayStateType" minOccurs="0"/>
                 <xsd:element name="routingEngine" type="routingEngineType" minOccurs="0"/>
                 <xsd:element name="dispatcher" type="dispatcherType" minOccurs="1"/>
+                <xsd:element name="entryExitDetector" type="entryExitDetectorStateType" minOccurs="0"/>
             </xsd:choice>
             <xsd:attribute name="version" type="xsd:string"/>
             <xsd:attribute name="time" type="timeType"/>
@@ -284,6 +285,12 @@
         <xsd:attribute name="next" type="xsd:string" use="optional"/>
         <xsd:attribute name="last" type="xsd:string" use="optional"/>
         <xsd:attribute name="headway" type="xsd:integer" use="optional"/>
+    </xsd:complexType>
+
+    <xsd:complexType name="entryExitDetectorStateType">
+        <xsd:attribute name="id" type="detectorIdType" use="required"/>
+        <xsd:attribute name="vehicle" type="idType" use="required"/>
+        <xsd:attribute name="state" type="xsd:string" use="required"/>
     </xsd:complexType>
 
     <xsd:complexType name="driveWayStateType">
