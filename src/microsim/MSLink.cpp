@@ -130,6 +130,7 @@ MSLink::MSLink(MSLane* predLane, MSLane* succLane, MSLane* via, LinkDirection di
     myLastStateChange(SUMOTime_MIN / 2), // a large negative value, but avoid overflows when subtracting
     myDirection(dir),
     myLength(length),
+    myInternalLengthsAfter(0.),
     myFoeVisibilityDistance(foeVisibilityDistance),
     myDistToFoePedCrossing(std::numeric_limits<double>::max()),
     myHasFoes(false),
@@ -1477,16 +1478,16 @@ MSLink::writeApproaching(OutputDevice& od, const std::string fromLaneID) const {
 }
 
 
-double
-MSLink::getInternalLengthsAfter() const {
-    double len = 0.;
-    MSLane* lane = myInternalLane;
-
+void
+MSLink::updateInternalLengthsAfter() {
+    double length = 0.;
+    const MSLane* lane = myInternalLane;
     while (lane != nullptr && lane->isInternal()) {
-        len += lane->getLength();
-        lane = lane->getLinkCont()[0]->getViaLane();
+        length += lane->getLength();
+        const auto& links = lane->getLinkCont();
+        lane = links.empty() ? nullptr : links.front()->getViaLane();
     }
-    return len;
+    myInternalLengthsAfter = length;
 }
 
 double
@@ -2371,7 +2372,8 @@ MSLink::couldBrakeForLeader(double followDist, double leaderDist, const MSVehicl
 
 
 void
-MSLink::initParallelLinks() {
+MSLink::postLoadInit() {
+    updateInternalLengthsAfter();
     myParallelRight = computeParallelLink(-1);
     myParallelLeft = computeParallelLink(1);
 }

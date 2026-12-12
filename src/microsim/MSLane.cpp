@@ -2861,7 +2861,29 @@ MSLane::setFrictionCoefficient(double val) {
 
 void
 MSLane::setLength(double val) {
+    const bool updateLinks = val != myLength && isInternal();
     myLength = val;
+    if (updateLinks) {
+        std::vector<const MSLane*> pending{this};
+        std::set<const MSLane*> visited{this};
+        while (!pending.empty()) {
+            const MSLane* lane = pending.back();
+            pending.pop_back();
+            for (const IncomingLaneInfo& incoming : lane->getIncomingLanes()) {
+                MSLink* const link = incoming.viaLink;
+                if (link->getViaLane() != lane) {
+                    continue;
+                }
+                link->updateInternalLengthsAfter();
+                const MSLane* predecessor = incoming.lane;
+                // Links that reach this internal lane follow its first connection.
+                if (predecessor->isInternal() && predecessor->getLinkCont().front() == link
+                        && visited.insert(predecessor).second) {
+                    pending.push_back(predecessor);
+                }
+            }
+        }
+    }
     myEdge->recalcCache();
 }
 

@@ -241,7 +241,7 @@ void
 MSEdge::closeBuilding() {
     for (MSLane* const lane : *myLanes) {
         for (MSLink* const link : lane->getLinkCont()) {
-            link->initParallelLinks();
+            link->postLoadInit();
             MSLane* const toL = link->getLane();
             MSLane* const viaL = link->getViaLane();
             if (toL != nullptr) {
