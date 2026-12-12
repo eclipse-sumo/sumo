@@ -747,6 +747,7 @@
     <!-- differs from types/base.xsd/tlLogicType in 'type' being optional here -->
     <xsd:complexType name="tlLogicAdditionalType">
         <xsd:choice minOccurs="0" maxOccurs="unbounded">
+            <xsd:element name="signalGroup" type="signalGroupType"/>
             <xsd:element name="phase" type="phaseType"/>
             <xsd:element name="param" type="paramType"/>
             <xsd:element name="condition" type="conditionType"/>
@@ -759,5 +760,13 @@
         <xsd:attribute name="offset" type="offsetType" use="optional"/>
     </xsd:complexType>
 
+
+    <xsd:complexType name="signalGroupType">
+        <xsd:attribute name="from" type="xsd:string" use="required"/>
+        <xsd:attribute name="to" type="xsd:string" use="required"/>
+        <xsd:attribute name="fromLane" type="xsd:nonNegativeInteger" use="optional"/>
+        <xsd:attribute name="toLane" type="xsd:nonNegativeInteger" use="optional"/>
+        <xsd:attribute name="index" type="xsd:nonNegativeInteger" use="optional"/>
+    </xsd:complexType>
 
 </xsd:schema>

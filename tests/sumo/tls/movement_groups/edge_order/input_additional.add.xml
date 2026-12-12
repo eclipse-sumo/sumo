@@ -1,0 +1,11 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <timedEvent dest="tls_state_switch.xml" source="center" type="SaveTLSSwitchStates"/>
+    <tlLogic id="center" programID="edgeOrder" type="static" offset="0">
+        <signalGroup from="west_in" to="east_out"/>
+        <signalGroup from="south_in" to="north_out"/>
+        <phase duration="2" state="Gr"/>
+        <phase duration="2" state="yr"/>
+        <phase duration="2" state="rG"/>
+        <phase duration="2" state="ry"/>
+    </tlLogic>
+</additional>

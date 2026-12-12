@@ -23,6 +23,7 @@
 #include <config.h>
 
 #include <map>
+#include <set>
 #include <string>
 #include <vector>
 #include <list>
@@ -31,6 +32,8 @@
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/ToString.h>
 #include <microsim/MSGlobals.h>
+#include <microsim/MSEdge.h>
+#include <microsim/MSLane.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSJunctionLogic.h>
 #include <microsim/MSNoLogicJunction.h>
@@ -205,6 +208,10 @@ NLJunctionControlBuilder::getTLLogic(const std::string& id) const {
 
 void
 NLJunctionControlBuilder::closeTrafficLightLogic(const std::string& basePath) {
+    if (!myActiveSignalGroups.empty()) {
+        remapSignalGroups();
+        myActiveSignalGroups.clear();
+    }
     if (myActiveProgram == "off") {
         if (myAbsDuration > 0) {
             throw InvalidArgument("The off program for TLS '" + myActiveKey + "' has phases.");
@@ -417,6 +424,7 @@ NLJunctionControlBuilder::initTrafficLightLogic(const std::string& id, const std
     myActiveKey = id;
     myActiveProgram = programID;
     myActivePhases.clear();
+    myActiveSignalGroups.clear();
     myActiveConditions.clear();
     myActiveAssignments.clear();
     myActiveFunctions.clear();
@@ -434,6 +442,86 @@ NLJunctionControlBuilder::addPhase(MSPhaseDefinition* phase) {
     myActivePhases.push_back(phase);
     // add phase duration to the absolute duration
     myAbsDuration += phase->duration;
+}
+
+
+void
+NLJunctionControlBuilder::addSignalGroup(const std::string& from, const std::string& to, int fromLane, int toLane, int index) {
+    myActiveSignalGroups.push_back({from, to, fromLane, toLane,
+                                   index < 0 ? (int)myActiveSignalGroups.size() : index});
+}
+
+
+void
+NLJunctionControlBuilder::remapSignalGroups() {
+    const MSTrafficLightLogic* current = getTLLogicControlToUse().getActive(myActiveKey);
+    if (!myNetIsLoaded || current == nullptr || myActivePhases.empty()
+            || myLogicType == TrafficLightType::RAIL_SIGNAL || myLogicType == TrafficLightType::RAIL_CROSSING
+            || myLogicType == TrafficLightType::OFF || myActiveProgram == "off") {
+        throw InvalidArgument(TLF("Signal groups require an additional road traffic light program with phases for an existing controller, tls '%', program '%'.",
+                                  myActiveKey, myActiveProgram));
+    }
+
+    std::set<int> indices;
+    for (const SignalGroup& group : myActiveSignalGroups) {
+        indices.insert(group.index);
+    }
+    if ((size_t)*indices.rbegin() != indices.size() - 1
+            || std::any_of(myActivePhases.begin(), myActivePhases.end(), [&](const MSPhaseDefinition* phase) {
+        return phase->getState().size() != indices.size();
+    })) {
+        throw InvalidArgument(TLF("Signal group indices must match the state positions in every phase of tls '%', program '%'.",
+                                  myActiveKey, myActiveProgram));
+    }
+
+    std::vector<int> groupForLink(current->getLinks().size(), -1);
+    std::vector<bool> matched(myActiveSignalGroups.size(), false);
+    for (int i = 0; i < (int)groupForLink.size(); i++) {
+        const auto& links = current->getLinksAt(i);
+        const auto& lanes = current->getLanesAt(i);
+        if (links.empty()) {
+            continue;
+        }
+        for (int j = 0; j < (int)links.size(); j++) {
+            const MSLane* from = lanes[j];
+            const MSLane* to = links[j]->getLane();
+            int match = -1;
+            for (int k = 0; k < (int)myActiveSignalGroups.size(); k++) {
+                const SignalGroup& group = myActiveSignalGroups[k];
+                if (from->getEdge().getID() == group.from && to != nullptr && to->getEdge().getID() == group.to
+                        && (group.fromLane < 0 || group.fromLane == from->getIndex())
+                        && (group.toLane < 0 || group.toLane == to->getIndex())) {
+                    if ((match >= 0 && match != group.index) || (groupForLink[i] >= 0 && groupForLink[i] != group.index)) {
+                        throw InvalidArgument(TLF("Conflicting signal groups for link index % in tls '%', program '%'.",
+                                                  i, myActiveKey, myActiveProgram));
+                    }
+                    match = group.index;
+                    matched[k] = true;
+                }
+            }
+            if (match < 0) {
+                throw InvalidArgument(TLF("No signal group for link index % from lane '%' to lane '%' in tls '%', program '%'.",
+                                          i, from->getID(), to == nullptr ? "" : to->getID(), myActiveKey, myActiveProgram));
+            }
+            groupForLink[i] = match;
+        }
+    }
+    for (int i = 0; i < (int)matched.size(); i++) {
+        if (!matched[i]) {
+            const SignalGroup& group = myActiveSignalGroups[i];
+            throw InvalidArgument(TLF("Signal group from '%' to '%' matches no link in tls '%', program '%'.",
+                                      group.from, group.to, myActiveKey, myActiveProgram));
+        }
+    }
+    for (MSPhaseDefinition* phase : myActivePhases) {
+        std::string state(groupForLink.size(), 'r');
+        for (int i = 0; i < (int)groupForLink.size(); i++) {
+            if (groupForLink[i] >= 0) {
+                state[i] = phase->getState()[groupForLink[i]];
+            }
+        }
+        phase->setState(state);
+    }
 }
 
 
