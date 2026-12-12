@@ -111,6 +111,8 @@ GUIPointOfInterest::drawGL(const GUIVisualizationSettings& s) const {
                 GUITexturesHelper::drawTexturedBox(textureID,
                                                    getWidth() * -0.5 * exaggeration, getHeight() * -0.5 * exaggeration,
                                                    getWidth() * 0.5 * exaggeration,  getHeight() * 0.5 * exaggeration);
+            } else {
+                GLHelper::drawRectangle(Position(0, 0), getWidth() * exaggeration, getHeight() * exaggeration, s.drawForRectangleSelection);
             }
         } else {
             // fallback if no image is defined
