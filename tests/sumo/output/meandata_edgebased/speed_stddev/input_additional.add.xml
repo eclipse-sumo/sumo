@@ -1,0 +1,8 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <edgeData id="edges" period="10" file="aggregated_15.xml" edges="4/1to3/1 4/1to4/0 4/1to4/2" excludeEmpty="defaults"
+              writeAttributes="sampledSeconds speed speedStdDev"/>
+    <laneData id="lanes" period="10" file="aggregated_60.xml" edges="4/1to3/1 4/1to4/0 4/1to4/2" excludeEmpty="defaults"
+              writeAttributes="sampledSeconds speed speedStdDev"/>
+    <edgeData id="aggregate" period="10" file="aggregated.xml" edges="4/1to3/1 4/1to4/0" aggregate="true"
+              writeAttributes="sampledSeconds speed speedStdDev"/>
+</additional>

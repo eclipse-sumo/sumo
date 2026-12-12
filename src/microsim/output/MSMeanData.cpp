@@ -627,6 +627,7 @@ MSMeanData::writeAggregatedTAZ(OutputDevice& dev, SUMOTime startTime, SUMOTime s
         throw ProcessError(TL("aggregated meanData output not yet implemented for trackVehicles"));
     }
 
+    std::vector<bool> preparedEdges(MSGlobals::gUseMesoSim ? myEdges.size() : 0, false);
     for (const MSEdge* taz : myTAZ) {
         double edgeLengthSum = 0;
         int laneNumber = 0;
@@ -649,20 +650,20 @@ MSMeanData::writeAggregatedTAZ(OutputDevice& dev, SUMOTime startTime, SUMOTime s
         for (int i = 0; i < (int)myEdges.size(); i++) {
             MSEdge* edge = myEdges[i];
             if (connected.count(edge) != 0) {
-                std::vector<MeanDataValues*>& edgeValues = myMeasures[i];
-                if (MSGlobals::gUseMesoSim) {
+                const std::vector<MeanDataValues*>& edgeValues = myMeasures[i];
+                if (MSGlobals::gUseMesoSim && !preparedEdges[i]) {
+                    // Each detector holds the samples from all segments of its edge.
                     MESegment* s = MSGlobals::gMesoNet->getSegmentForEdge(*edge);
                     while (s != nullptr) {
-                        for (MeanDataValues* meanData : edgeValues) {
-                            s->prepareDetectorForWriting(*meanData);
-                            meanData->addTo(*sumData);
+                        for (int lane = 0; lane < (int)edgeValues.size(); lane++) {
+                            s->prepareDetectorForWriting(*edgeValues[lane], myAmEdgeBased ? -1 : lane);
                         }
                         s = s->getNextSegment();
                     }
-                } else {
-                    for (MeanDataValues* meanData : edgeValues) {
-                        meanData->addTo(*sumData);
-                    }
+                    preparedEdges[i] = true;
+                }
+                for (MeanDataValues* meanData : edgeValues) {
+                    meanData->addTo(*sumData);
                 }
             }
         }
