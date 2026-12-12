@@ -24,6 +24,7 @@
 
 #include <string>
 #include <map>
+#include <memory>
 #include <stack>
 #include <sstream>
 #include <vector>
@@ -73,7 +74,7 @@ public:
      *  is signaled by terminatorTag/terminatorAttr respectively.
      *
      * The attribute names are converted into XMLCh* and stored within an
-     *  internal container. This container is cleared within the destructor.
+     *  vocabulary that is owned by the handler.
      *
      * @param[in] tags The list of known tags
      * @param[in] terminatorTag The tag which indicates the end of tags (usually the last entry)
@@ -224,6 +225,17 @@ public:
     friend class SUMOSAXReader;
 
 protected:
+    struct Vocabulary;
+
+    /// @brief Build the immutable tag and attribute tables for one XML vocabulary.
+    static std::shared_ptr<const Vocabulary> makeVocabulary(
+        const SequentialStringBijection::Entry* tags, int terminatorTag,
+        const SequentialStringBijection::Entry* attrs, int terminatorAttr);
+
+    /// @brief Use existing tables while retaining separate SAX callback state.
+    GenericSAXHandler(std::shared_ptr<const Vocabulary> vocabulary,
+                      const std::string& file, const std::string& expectedRoot);
+
     /**
      * @brief Builds an error message
      *
@@ -270,15 +282,6 @@ protected:
 
 private:
     /**
-     * @brief converts from c++-string into unicode
-     *
-     * @todo recheck encoding
-     * @param[in] name The string to convert
-     * @return The string converted into a XMLCh-string
-     */
-    XMLCh* convert(const std::string& name) const;
-
-    /**
      * @brief Converts a tag from its string into its numerical representation
      *
      * Returns the enum-representation stored for the given tag. If the tag is not
@@ -289,29 +292,8 @@ private:
     int convertTag(const std::string& tag) const;
 
 private:
-    /// @name attributes parsing
-    //@{
-
-    // the type of the map from ids to their unicode-string representation
-    typedef std::vector<XMLCh*> AttrMap;
-
-    // the map from ids to their unicode-string representation
-    AttrMap myPredefinedTags;
-
-    /// the map from ids to their string representation
-    std::vector<std::string> myPredefinedTagsMML;
-    //@}
-
-
-    /// @name elements parsing
-    //@{
-
-    // the type of the map that maps tag names to ints
-    typedef std::map<std::string, int> TagMap;
-
-    // the map of tag names to their internal numerical representation
-    TagMap myTagMap;
-    //@}
+    /// @brief Tag and attribute tables used by the SAX callbacks.
+    std::shared_ptr<const Vocabulary> myVocabulary;
 
     /// A list of character strings obtained so far to build the complete characters string at the end
     std::vector<std::string> myCharactersVector;

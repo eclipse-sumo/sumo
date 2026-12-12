@@ -51,6 +51,8 @@ public:
 
 
 private:
+    static const std::shared_ptr<const Vocabulary>& getSharedVocabulary();
+
     /// @brief invalidated copy constructor
     SUMOSAXHandler(const SUMOSAXHandler& s);
 
