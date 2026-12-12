@@ -24,9 +24,6 @@ from __future__ import absolute_import
 import sys
 import os
 import collections
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt  # noqa
 sys.path.append(os.path.join(os.environ["SUMO_HOME"], 'tools'))
 import sumolib  # noqa
 
@@ -44,6 +41,10 @@ parser.add_argument("inputFlows", category="input", type=parser.file,
 options = parser.parse_args()
 if options.interval <= 0:
     parser.error("--interval must be positive")
+
+import matplotlib  # noqa: E402
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt  # noqa: E402
 
 
 def append_interval(series, interval_end, counts, weighted_speeds):

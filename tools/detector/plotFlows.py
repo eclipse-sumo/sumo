@@ -22,16 +22,12 @@ import math
 import sys
 import os
 
-import matplotlib.pyplot as plt
-
 import detector
 
 SUMO_HOME = os.environ.get('SUMO_HOME',
                            os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 sys.path.append(os.path.join(SUMO_HOME, 'tools'))
 import sumolib  # noqa
-# the following patches matplotlib for python 3.14
-from sumolib.visualization import helpers  # noqa
 
 
 def get_options(args=None):
@@ -100,6 +96,10 @@ def addToDataList(data, i, val):
 
 
 def plot(options, allData, prefix="", linestyle="-"):
+    import matplotlib.pyplot as plt
+    # The visualization helpers patch Matplotlib for Python 3.14.
+    from sumolib.visualization import helpers  # noqa: F401
+
     if not options.singleplot:
         plt.figure()
 
@@ -140,6 +140,8 @@ def plot(options, allData, prefix="", linestyle="-"):
 
 
 def main(options):
+    import matplotlib.pyplot as plt
+
     detReaders = [detector.DetectorReader(options.detfile, detector.LaneMap()) for f in options.flowfiles]
     for f in options.flowfiles:
         options.begin, options.end = detReaders[0].findTimes(f, options.begin, options.end)

@@ -19,10 +19,6 @@
 import os
 import sys
 
-from matplotlib.pyplot import figure, plot, gca, show, savefig
-from shapely import wkt
-from shapely.geometry import Polygon, MultiPolygon, LineString
-
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ["SUMO_HOME"], "tools"))
 
@@ -30,6 +26,9 @@ from sumolib.options import ArgumentParser
 
 
 def plotPolygonWithHoles(polygon, min_area, color):
+    from matplotlib.pyplot import plot
+    from shapely.geometry import Polygon
+
     x, y = polygon.exterior.coords.xy
     plot(x, y, color=color)
     for hole in polygon.interiors:
@@ -39,11 +38,15 @@ def plotPolygonWithHoles(polygon, min_area, color):
 
 
 def plotLineString(data, color):
+    from matplotlib.pyplot import plot
+
     x, y = data.coords.xy
     plot(x, y, color=color)
 
 
 def plotGeom(data, min_area, color):
+    from shapely.geometry import Polygon, MultiPolygon, LineString
+
     if isinstance(data, Polygon):
         plotPolygonWithHoles(data, min_area, color)
     elif isinstance(data, MultiPolygon):
@@ -66,6 +69,9 @@ def main(args=None):
     ap.add_argument('-m', '--color', default='blue', help='Color used to draw the polygons')
     ap.add_argument('-l', '--extra-color', default='red', help='Color used to draw supplementary data')
     options = ap.parse_args(args=args)
+
+    from matplotlib.pyplot import figure, gca, show, savefig
+    from shapely import wkt
 
     with open(options.filename) as file:
         polygon = wkt.load(file)
