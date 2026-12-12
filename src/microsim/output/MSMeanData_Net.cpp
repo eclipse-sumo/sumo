@@ -190,7 +190,7 @@ MSMeanData_Net::MSLaneMeanDataValues::notifyMoveInternal(
 bool
 MSMeanData_Net::MSLaneMeanDataValues::notifyLeave(SUMOTrafficObject& veh, double /*lastPos*/, MSMoveReminder::Notification reason, const MSLane* /* enteredLane */) {
     if ((myParent == nullptr || myParent->vehicleApplies(veh)) && (
-                getLane() == nullptr || !veh.isVehicle() || getLane() == static_cast<MSVehicle&>(veh).getLane())) {
+                MSGlobals::gUseMesoSim || getLane() == nullptr || !veh.isVehicle() || getLane() == static_cast<MSVehicle&>(veh).getLane())) {
 #ifdef HAVE_FOX
         ScopedLocker<> lock(myNotificationMutex, MSGlobals::gNumSimThreads > 1);
 #endif
@@ -229,7 +229,7 @@ MSMeanData_Net::MSLaneMeanDataValues::notifyEnter(SUMOTrafficObject& veh, MSMove
     UNUSED_PARAMETER(enteredLane);
 #endif
     if (myParent == nullptr || myParent->vehicleApplies(veh)) {
-        if (getLane() == nullptr || !veh.isVehicle() || getLane() == static_cast<MSVehicle&>(veh).getLane()) {
+        if (MSGlobals::gUseMesoSim || getLane() == nullptr || !veh.isVehicle() || getLane() == static_cast<MSVehicle&>(veh).getLane()) {
 #ifdef HAVE_FOX
             ScopedLocker<> lock(myNotificationMutex, MSGlobals::gNumSimThreads > 1);
 #endif

@@ -1,0 +1,6 @@
+<routes>
+    <vType id="plain" sigma="0" speedDev="0"/>
+    <flow id="vehicle" type="plain" begin="0" period="200" number="2">
+        <route edges="beg beg2left left left2end end rend"/>
+    </flow>
+</routes>
