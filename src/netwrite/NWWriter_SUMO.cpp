@@ -856,9 +856,16 @@ NWWriter_SUMO::writeInternalConnections(OutputDevice& into, const NBNode& n) {
                     linkIndex2 = c.tlLinkIndex2;
                     tlID = c.tlID;
                 }
-                writeInternalConnection(into, c.id, c.toEdge->getID(), c.internalLaneIndex, c.toLane, c.getInternalViaLaneID(), dir, tlID, linkIndex2, false, c.visibility);
+                const bool hasVisibility = c.visibility != NBEdge::UNSPECIFIED_VISIBILITY_DISTANCE;
+                const double internalVisibility = hasVisibility ? c.visibility + c.length : NBEdge::UNSPECIFIED_VISIBILITY_DISTANCE;
+                writeInternalConnection(into, c.id, c.toEdge->getID(), c.internalLaneIndex, c.toLane, c.getInternalViaLaneID(),
+                                        dir, tlID, linkIndex2, false, internalVisibility);
+                const bool minorExit = n.brakeForCrossingOnExit(c.toEdge, dir, c.indirectLeft);
+                const double exitVisibility = minorExit && hasVisibility
+                                              ? internalVisibility + MAX2(c.viaLength, POSITION_EPS)
+                                              : NBEdge::UNSPECIFIED_VISIBILITY_DISTANCE;
                 writeInternalConnection(into, c.viaID, c.toEdge->getID(), c.internalViaLaneIndex, c.toLane, "", dir, "", NBConnection::InvalidTlIndex,
-                                        n.brakeForCrossingOnExit(c.toEdge, dir, c.indirectLeft));
+                                        minorExit, exitVisibility);
             } else {
                 // no internal split
                 writeInternalConnection(into, c.id, c.toEdge->getID(), c.internalLaneIndex, c.toLane, "", dir);

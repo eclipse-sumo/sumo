@@ -933,6 +933,8 @@ Here, a connection from the edge's "*<FROM_EDGE_ID\>*" lane with the number *<IN
 | indirect | bool    | false | declare an indirect (two-step) turning movement (affects geometry and right-of-way) |
 | type | string    |  | set custom edgeType for applying [vClass-specific speed limits](#vehicle-class_specific_speed_limits) |
 
+An explicit visibility distance is measured from the entrance to the junction. For each minor internal link, netconvert adds the distance from that entrance to the link.
+
 ### Deleting connections
 
 [netconvert](../netconvert.md) may be used to patch existing sumo networks (*.net.xml* files) and changing connections is one of the supported use cases.
