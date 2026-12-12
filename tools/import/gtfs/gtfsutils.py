@@ -135,6 +135,12 @@ def sha256hash(s):
     return hashlib.sha256(s.encode('utf-8')).hexdigest()
 
 
+def getRouteColor(color):
+    if isinstance(color, str) and re.fullmatch(r"[0-9a-fA-F]{6}", color):
+        return "#" + color.upper()
+    return None
+
+
 def sanitize_id(s):
     return re.sub(r"[ \t\n\r|\\;,'\"<>&]+", "_", str(s).strip())
 
@@ -436,7 +442,7 @@ def filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times, veh_ca
                  'route_short_name', 'route_type', 'trip_headsign',
                  'direction_id', 'stop_name', 'stop_lat', 'stop_lon',
                  'stop_sequence', 'arrival_fixed', 'departure_fixed']
-    for opt_col in ('vehicle_category_id', 'vehicle_category_name', 'person_capacity'):
+    for opt_col in ('route_color', 'vehicle_category_id', 'vehicle_category_name', 'person_capacity'):
         if opt_col in gtfs_data.columns:
             keep_cols.append(opt_col)
     gtfs_data = gtfs_data[keep_cols]
@@ -632,6 +638,8 @@ def get_merged_data(options):
             'stop_id', 'stop_name', 'stop_lat', 'stop_lon', 'stop_sequence',
             'fare_zone', 'fare_token', 'start_char', 'trip_headsign',
             'arrival_time', 'departure_time']
+    if 'route_color' in merged and merged['route_color'].notna().any():
+        cols.append('route_color')
     # 'block_id' is optional
     if 'block_id' not in merged.columns:
         cols.remove('block_id')
