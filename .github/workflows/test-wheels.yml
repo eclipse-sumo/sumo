@@ -95,6 +95,9 @@ jobs:
       shell: bash
       run: |
         source testenv/*/activate
+        if [[ "$WHEEL_SOURCE" == "python-wheels" ]]; then
+          python -c "import sumo; from importlib.metadata import version; assert sumo.__version__ == version('eclipse-sumo')"
+        fi
         OS=$(echo "${{ matrix.os }}" | cut -f1 -d-)
         if [[ "${{ matrix.os }}" == "ubuntu-latest" ]]; then OS=linux; fi
         if [[ "${{ matrix.os }}" == "ubuntu-24.04-arm" ]]; then OS=linux_arm; fi
