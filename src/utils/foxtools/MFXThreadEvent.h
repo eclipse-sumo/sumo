@@ -122,6 +122,10 @@ public:
     /// Construct an object capable of signaling the main FOX event loop
     MFXThreadEvent(FXObject* tgt = NULL, FXSelector sel = 0);
 
+    /// Allow redundant wakeups to be dropped when a separate queue stores the data.
+    /// Call before the worker starts signaling.
+    void setNonBlocking();
+
     /**
      * Signal the event - using the SEL_THREAD FXSelector type
      *
