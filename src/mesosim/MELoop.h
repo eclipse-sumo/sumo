@@ -183,6 +183,14 @@ private:
     /// @brief mapping from internal edge ids to their initial segments
     std::vector<MESegment*> myEdges2FirstSegments;
 
+    /// @brief Occupied segments that need a position update before the next step
+    std::vector<MESegment*> myOccupiedSegments;
+
+    friend class MESegment;
+    void addOccupiedSegment(MESegment* segment);
+    void removeOccupiedSegment(MESegment* segment);
+    bool myTrackOccupiedSegments = false;
+
     /// @brief the interval at which to recheck at full segments (<=0 means asap)
     const SUMOTime myFullRecheckInterval;
 

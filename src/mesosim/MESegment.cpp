@@ -610,6 +610,10 @@ MESegment::removeCar(MEVehicle* v, SUMOTime leaveTime, const MSMoveReminder::Not
     v->invalidateMesoPosition();
     invalidateMesoPositions();
     myEdge.unlock();
+    if (myPositionUpdateIndex != -1 && q.size() == 0
+            && std::none_of(myQueues.begin(), myQueues.end(), [](const Queue& queue) { return queue.size() != 0; })) {
+        MSGlobals::gMesoNet->removeOccupiedSegment(this);
+    }
     return nextLeader;
 }
 
@@ -886,6 +890,9 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
         invalidateMesoPositions();
         myEdge.unlock();
         myNumVehicles++;
+        if (myPositionUpdateIndex == -1 && MSGlobals::gMesoNet->myTrackOccupiedSegments) {
+            MSGlobals::gMesoNet->addOccupiedSegment(this);
+        }
         if (!isDepart && !isTeleport) {
             // departs and teleports could take place anywhere on the edge so they should not block regular flow
             // the -1 facilitates interleaving of multiple streams
@@ -1052,6 +1059,9 @@ MESegment::loadState(const std::vector<SUMOVehicle*>& vehs, const SUMOTime block
         addReminders(v);
     }
     if (q.size() != 0) {
+        if (myPositionUpdateIndex == -1 && MSGlobals::gMesoNet->myTrackOccupiedSegments) {
+            MSGlobals::gMesoNet->addOccupiedSegment(this);
+        }
         // add the last vehicle of this queue
         // !!! one question - what about the previously added vehicle? Is it stored twice?
         MEVehicle* veh = q.getVehicles().back();
