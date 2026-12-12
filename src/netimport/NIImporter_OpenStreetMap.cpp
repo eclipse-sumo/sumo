@@ -153,6 +153,7 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
     myOnewayDualSidewalk = oc.getBool("osm.oneway-reverse-sidewalk");
     myAnnotateDefaults = oc.getBool("osm.annotate-defaults");
     myETCS_movingBlock = oc.getBool("osm.etcs-moving-block");
+    myInferLanes = oc.getBool("osm.infer-lanes");
     myPlacementSkippedNonExplicitOneWay = 0;
     myPlacementSkippedAuxOppositeDirection = 0;
 
@@ -186,7 +187,7 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
     }
 
     // load edges, then
-    EdgesHandler edgesHandler(myOSMNodes, myEdges, myPlatformShapes, nb.getTypeCont());
+    EdgesHandler edgesHandler(myOSMNodes, myEdges, myPlatformShapes, nb.getTypeCont(), myInferLanes);
     int idx = 0;
     for (const std::string& file : files) {
         edgesHandler.setFileName(file);
@@ -697,6 +698,8 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
     const bool hasForwardBusLanes = myImportLaneAccess && dirFwd.busLanes > 0;
     const bool hasBackwardBusLanes = myImportLaneAccess && dirBwd.busLanes > 0;
     // if we had been able to extract the number of lanes, override the highway type default
+    Edge::LaneHintSource inferredFwdSrc = Edge::LANE_HINT_NONE;
+    Edge::LaneHintSource inferredBwdSrc = Edge::LANE_HINT_NONE;
     if (e->myNoLanes > 0) {
         if (addForward && !addBackward) {
             numLanesForward = dirFwd.lanes > 0 ? dirFwd.lanes : (dirBwd.lanes > 0 ? MAX2(1, e->myNoLanes - dirBwd.lanes) : e->myNoLanes);
@@ -712,6 +715,22 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
             } else if (dirBwd.lanes > 0) {
                 numLanesBackward = dirBwd.lanes;
                 numLanesForward = MAX2(1, e->myNoLanes - dirBwd.lanes - e->myNoLanesBothWays);
+            } else if (myInferLanes && e->myInferredLanesForward > 0 && e->myInferredLanesBackward > 0
+                       && e->myInferredLanesForward + e->myInferredLanesBackward + e->myNoLanesBothWays == e->myNoLanes) {
+                numLanesForward = e->myInferredLanesForward;
+                numLanesBackward = e->myInferredLanesBackward;
+                inferredFwdSrc = e->myInferredLanesForwardSource;
+                inferredBwdSrc = e->myInferredLanesBackwardSource;
+            } else if (myInferLanes && e->myInferredLanesForward > 0 && e->myInferredLanesBackward == 0
+                       && e->myInferredLanesForward + e->myNoLanesBothWays < e->myNoLanes) {
+                numLanesForward = e->myInferredLanesForward;
+                numLanesBackward = MAX2(1, e->myNoLanes - e->myInferredLanesForward - e->myNoLanesBothWays);
+                inferredFwdSrc = e->myInferredLanesForwardSource;
+            } else if (myInferLanes && e->myInferredLanesBackward > 0 && e->myInferredLanesForward == 0
+                       && e->myInferredLanesBackward + e->myNoLanesBothWays < e->myNoLanes) {
+                numLanesBackward = e->myInferredLanesBackward;
+                numLanesForward = MAX2(1, e->myNoLanes - e->myInferredLanesBackward - e->myNoLanesBothWays);
+                inferredBwdSrc = e->myInferredLanesBackwardSource;
             } else {
                 const int effectiveLanes = e->myNoLanesBothWays > 0 ? MAX2(2, e->myNoLanes - e->myNoLanesBothWays) : e->myNoLanes;
                 numLanesForward = MAX2(1, (int)std::ceil(effectiveLanes / 2.0));
@@ -719,9 +738,14 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
             }
         }
     } else {
-        auto resolveUnmarked = [&](const Edge::DirLaneInfo & dir, WayType buswayBit, bool hasBus, int& numLanes) {
+        auto resolveUnmarked = [&](const Edge::DirLaneInfo & dir, WayType buswayBit, bool hasBus,
+                                   bool addDir, int inferredLanes, Edge::LaneHintSource hintSrc,
+                                   int& numLanes, Edge::LaneHintSource & outSrc) {
             if (dir.lanes > 0) {
                 numLanes = dir.lanes;
+            } else if (myInferLanes && addDir && inferredLanes > 0) {
+                numLanes = inferredLanes;
+                outSrc = hintSrc;
             } else if (((e->myBuswayType & buswayBit) != 0 || hasBus) && (extraDis & SVC_PASSENGER) == 0) {
                 // if we have a busway lane, yet cars may drive this implies at least two lanes
                 numLanes = MAX2(numLanes, MAX2(2, (hasBus ? dir.busLanes : 1) + 1));
@@ -729,9 +753,13 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
                 numLanes = MAX2(numLanes, dir.busLanes);
             }
         };
-        resolveUnmarked(dirFwd, WAY_FORWARD, hasForwardBusLanes, numLanesForward);
-        resolveUnmarked(dirBwd, WAY_BACKWARD, hasBackwardBusLanes, numLanesBackward);
-        if (myAnnotateDefaults && dirFwd.lanes == 0 && dirBwd.lanes == 0) {
+        resolveUnmarked(dirFwd, WAY_FORWARD, hasForwardBusLanes, addForward,
+                        e->myInferredLanesForward, e->myInferredLanesForwardSource, numLanesForward, inferredFwdSrc);
+        resolveUnmarked(dirBwd, WAY_BACKWARD, hasBackwardBusLanes, addBackward,
+                        e->myInferredLanesBackward, e->myInferredLanesBackwardSource, numLanesBackward, inferredBwdSrc);
+        const bool allInferred = (!addForward || dirFwd.lanes > 0 || inferredFwdSrc != Edge::LANE_HINT_NONE)
+                                 && (!addBackward || dirBwd.lanes > 0 || inferredBwdSrc != Edge::LANE_HINT_NONE);
+        if (myAnnotateDefaults && dirFwd.lanes == 0 && dirBwd.lanes == 0 && (!myInferLanes || !allInferred)) {
             defaults.push_back(SUMO_ATTR_NUMLANES);
         }
     }
@@ -982,6 +1010,9 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
             nbe->setPermissions(nbe->getPermissions(0) | SVC_PEDESTRIAN, 0);
         }
         nbe->updateParameters(e->getParametersMap());
+        if (myAnnotateDefaults && inferredFwdSrc != Edge::LANE_HINT_NONE) {
+            nbe->setParameter("osmInferred", std::string("numLanes:") + laneHintSourceName(inferredFwdSrc));
+        }
         nbe->setDistance(distanceStart);
         nbe->setRoundaboutGuessExcluded(e->myRoundaboutGuessExcluded);
         if (e->myAmInRoundabout) {
@@ -1043,6 +1074,9 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
             nbe->addSidewalk(sidewalkWidth * offsetFactor);
         }
         nbe->updateParameters(e->getParametersMap());
+        if (myAnnotateDefaults && inferredBwdSrc != Edge::LANE_HINT_NONE) {
+            nbe->setParameter("osmInferred", std::string("numLanes:") + laneHintSourceName(inferredBwdSrc));
+        }
         nbe->setDistance(distanceEnd);
         nbe->setRoundaboutGuessExcluded(e->myRoundaboutGuessExcluded);
         if (e->myAmInRoundabout) {
@@ -1645,6 +1679,25 @@ NIImporter_OpenStreetMap::applyMaxSpeedLanes(NBEdge* e, const std::vector<double
 }
 
 
+const char*
+NIImporter_OpenStreetMap::laneHintSourceName(Edge::LaneHintSource src) {
+    switch (src) {
+        case Edge::LANE_HINT_TURN:
+            return "turn:lanes";
+        case Edge::LANE_HINT_WIDTH:
+            return "width:lanes";
+        case Edge::LANE_HINT_MAXSPEED:
+            return "maxspeed:lanes";
+        case Edge::LANE_HINT_ACCESS:
+            return "access:lanes";
+        case Edge::LANE_HINT_CHANGE:
+            return "change:lanes";
+        default:
+            return "unknown";
+    }
+}
+
+
 // ---------------------------------------------------------------------------
 // definitions of NIImporter_OpenStreetMap::NodesHandler-methods
 // ---------------------------------------------------------------------------
@@ -1830,12 +1883,13 @@ NIImporter_OpenStreetMap::NodesHandler::myEndElement(int element) {
 NIImporter_OpenStreetMap::EdgesHandler::EdgesHandler(
     const std::map<long long int, NIOSMNode*>& osmNodes,
     std::map<long long int, Edge*>& toFill, std::map<long long int, Edge*>& platformShapes,
-    const NBTypeCont& tc):
+    const NBTypeCont& tc, bool inferLanes):
     SUMOSAXHandler("osm - file"),
     myOSMNodes(osmNodes),
     myEdgeMap(toFill),
     myPlatformShapesMap(platformShapes),
-    myTypeCont(tc) {
+    myTypeCont(tc),
+    myInferLanes(inferLanes) {
 
     const double unlimitedSpeed = OptionsCont::getOptions().getFloat("osm.speedlimit-none");
 
@@ -2020,10 +2074,14 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
                 && key != "bicycle:lanes:backward"
                 && !StringUtils::startsWith(key, "width")
                 && !(StringUtils::startsWith(key, "turn:") && key.find(":lanes") != std::string::npos)
-                && key != "public_transport") {
+                && key != "public_transport"
+                && !(myInferLanes && key.find(":lanes") != std::string::npos)) {
             return;
         }
         const std::string value = attrs.get<std::string>(SUMO_ATTR_V, toString(myCurrentEdge->id).c_str(), ok, false);
+        if (myInferLanes && key.find(":lanes") != std::string::npos) {
+            observeLanesTag(key, value);
+        }
 
         if (key == "highway" || key == "railway" || key == "waterway" || StringUtils::startsWith(key, "cycleway")
                 || key == "busway" || key == "route" || StringUtils::startsWith(key, "sidewalk") || key == "highspeed"
@@ -2669,6 +2727,11 @@ NIImporter_OpenStreetMap::EdgesHandler::resetWayStaging() {
     myMaxSpeedForward = MAXSPEED_UNGIVEN;
     myMaxSpeedFallbackKey.clear();
     myMaxSpeedFallbackValue.clear();
+    if (myInferLanes) {
+        myPipeHintsForward.clear();
+        myPipeHintsBackward.clear();
+        myPipeHintsUnsuffixed.clear();
+    }
 }
 
 
@@ -2761,10 +2824,101 @@ NIImporter_OpenStreetMap::EdgesHandler::resolveEdgeTags() {
 
 
 void
+NIImporter_OpenStreetMap::EdgesHandler::observeLanesTag(const std::string& key, const std::string& value) {
+    const std::string::size_type pos = key.find(":lanes");
+    if (pos == std::string::npos) {
+        return;
+    }
+    const std::string base = key.substr(0, pos);
+    const std::string suffix = key.substr(pos + 6);
+    int dir = 0;
+    if (suffix == ":forward") {
+        dir = 1;
+    } else if (suffix == ":backward") {
+        dir = -1;
+    } else if (!suffix.empty()) {
+        return; // ignore :both_ways, :conditional, etc.
+    }
+    struct LaneTagSpec {
+        const char* base;
+        Edge::LaneHintSource source;
+        bool requirePipe;
+    };
+    static const LaneTagSpec specs[] = {
+        {"turn", Edge::LANE_HINT_TURN, false},
+        {"width", Edge::LANE_HINT_WIDTH, false},
+        {"maxspeed", Edge::LANE_HINT_MAXSPEED, false},
+        {"change", Edge::LANE_HINT_CHANGE, true},
+        {"access", Edge::LANE_HINT_ACCESS, false},
+        {"vehicle", Edge::LANE_HINT_ACCESS, false},
+        {"motor_vehicle", Edge::LANE_HINT_ACCESS, false},
+        {"psv", Edge::LANE_HINT_ACCESS, false},
+        {"bus", Edge::LANE_HINT_ACCESS, false},
+        {"motorcar", Edge::LANE_HINT_ACCESS, false},
+        {"hgv", Edge::LANE_HINT_ACCESS, false},
+        {"taxi", Edge::LANE_HINT_ACCESS, false},
+        {"motorcycle", Edge::LANE_HINT_ACCESS, false},
+        {"moped", Edge::LANE_HINT_ACCESS, false},
+        {"hov", Edge::LANE_HINT_ACCESS, false}
+    };
+    Edge::LaneHintSource source = Edge::LANE_HINT_NONE;
+    bool requirePipe = true;
+    int specIdx = -1;
+    for (int idx = 0; idx < (int)(sizeof(specs) / sizeof(specs[0])); idx++) {
+        if (base == specs[idx].base) {
+            source = specs[idx].source;
+            requirePipe = specs[idx].requirePipe;
+            specIdx = idx;
+            break;
+        }
+    }
+    if (source == Edge::LANE_HINT_NONE) {
+        return;
+    }
+    if (requirePipe && value.find('|') == std::string::npos) {
+        return;
+    }
+    const std::vector<std::string> vals = StringTokenizer(value, "|").getVector();
+    if (vals.empty()) {
+        return;
+    }
+    const PipeHint hint{ source, specIdx, (int)vals.size() };
+    (dir > 0 ? myPipeHintsForward : (dir < 0 ? myPipeHintsBackward : myPipeHintsUnsuffixed)).push_back(hint);
+}
+
+
+void
+NIImporter_OpenStreetMap::EdgesHandler::resolveInferredLanes() {
+    const bool reverseOneway = (myCurrentEdge->myIsOneWay == "-1" || myCurrentEdge->myIsOneWay == "reverse");
+    for (const PipeHint& h : myPipeHintsUnsuffixed) {
+        (reverseOneway ? myPipeHintsBackward : myPipeHintsForward).push_back(h);
+    }
+    auto pickBest = [](const std::vector<PipeHint>& hints, int& outCount, Edge::LaneHintSource& outSrc) {
+        if (hints.empty()) {
+            return;
+        }
+        const PipeHint* best = &hints[0];
+        for (const PipeHint& h : hints) {
+            if (h.source > best->source || (h.source == best->source && h.specIndex < best->specIndex)) {
+                best = &h;
+            }
+        }
+        outCount = best->count;
+        outSrc = best->source;
+    };
+    pickBest(myPipeHintsForward, myCurrentEdge->myInferredLanesForward, myCurrentEdge->myInferredLanesForwardSource);
+    pickBest(myPipeHintsBackward, myCurrentEdge->myInferredLanesBackward, myCurrentEdge->myInferredLanesBackwardSource);
+}
+
+
+void
 NIImporter_OpenStreetMap::EdgesHandler::myEndElement(int element) {
     if (element == SUMO_TAG_WAY && myCurrentEdge != nullptr) {
         if (myCurrentEdge->myCurrentIsRoad) {
             resolveEdgeTags();
+            if (myInferLanes) {
+                resolveInferredLanes();
+            }
             const auto insertionIt = myEdgeMap.lower_bound(myCurrentEdge->id);
             if (insertionIt == myEdgeMap.end() || insertionIt->first != myCurrentEdge->id) {
                 // assume we are loading multiple files, so we won't report duplicate edges
