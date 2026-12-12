@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-12 23:49:33.463913 by Eclipse SUMO - v1_29_0+0292-bdf88e87b69b
+<!-- generated on 2026-12-12 23:49:12.946962 by Eclipse SUMO - v1_29_0+0292-bdf88e87b69b
 <configuration>
     <net-file value="input_net.net.xml"/>
     <route-files value="input_routes.rou.xml"/>
@@ -17,10 +17,10 @@
     </vehicle>
     <person id="p0" depart="1">
         <walk edges="SC CN"/>
-        <stop until="80-100"/>
+        <stop until="83"/>
     </person>
     <person id="p1" depart="2">
         <walk edges="SC CN"/>
-        <stop until="80-100"/>
+        <stop until="80"/>
     </person>
 </routes>
