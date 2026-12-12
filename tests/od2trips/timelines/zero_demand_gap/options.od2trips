@@ -1,0 +1,2 @@
+--taz-files input_taz.taz.xml --od-matrix-files input_od_o.fma --output-file trips.trips.xml
+--timeline 0:1,3600:0,7200:1,10800:0 --seed 3 --no-step-log
