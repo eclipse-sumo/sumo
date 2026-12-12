@@ -9,3 +9,6 @@ timetable_stop_types_waypoints
 waypoints
 no_waypoints
 input_errors
+
+# abstract layout of several input files
+abstract_two_files
