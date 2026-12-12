@@ -1934,6 +1934,7 @@ MSLane::detectCollisions(SUMOTime timestep, const std::string& stage) {
         MSLane* vehLane = veh->getMutableLane();
         vehLane->removeVehicle(veh, MSMoveReminder::NOTIFICATION_TELEPORT, false);
         if (toTeleport.count(veh) > 0) {
+            MSNet::getInstance()->recordTeleport(timestep, *veh, vehLane->getEdge(), "collision", false, vehLane);
             MSVehicleTransfer::getInstance()->add(timestep, veh);
         } else {
             veh->onRemovalFromNet(MSMoveReminder::NOTIFICATION_VAPORIZED_COLLISION);
@@ -2384,6 +2385,7 @@ MSLane::executeMovements(const SUMOTime t) {
             WRITE_WARNINGF(TL("Teleporting vehicle '%'; beyond end of lane, target lane='%', time=%."),
                            veh->getID(), getID(), time2string(t));
             MSNet::getInstance()->getVehicleControl().countCollision(true);
+            MSNet::getInstance()->recordTeleport(t, *veh, getEdge(), "laneEnd", false, this);
             MSVehicleTransfer::getInstance()->add(t, veh);
 
         } else if (veh->collisionStopTime() == 0) {
@@ -2396,6 +2398,7 @@ MSLane::executeMovements(const SUMOTime t) {
             } else if (getCollisionAction() == COLLISION_ACTION_TELEPORT) {
                 WRITE_WARNINGF(TL("Teleporting vehicle '%' after earlier collision, lane='%', time=%."),
                                veh->getID(), veh->getLane()->getID(), time2string(t));
+                MSNet::getInstance()->recordTeleport(t, *veh, getEdge(), "collision", false, this);
                 MSVehicleTransfer::getInstance()->add(t, veh);
             } else {
                 if (firstNotStopped == nullptr && !(*i)->isStopped() && (*i)->getLane() == this) {
@@ -2441,9 +2444,10 @@ MSLane::executeMovements(const SUMOTime t) {
                 const std::vector<MSLink*>::const_iterator link = succLinkSec(*firstNotStopped, 1, *this, firstNotStopped->getBestLanesContinuation());
                 const bool minorLink = !wrongLane && (link != myLinks.end()) && !((*link)->havePriority());
                 std::string reason = (wrongLane ? " (wrong lane" : (minorLink ? " (yield" : " (jam"));
+                const bool blocked = firstNotStopped != myVehicles.back();
                 myBruttoVehicleLengthSumToRemove += firstNotStopped->getVehicleType().getLengthWithGap();
                 myNettoVehicleLengthSumToRemove += firstNotStopped->getVehicleType().getLength();
-                if (firstNotStopped == myVehicles.back()) {
+                if (!blocked) {
                     myVehicles.pop_back();
                 } else {
                     myVehicles.erase(std::find(myVehicles.begin(), myVehicles.end(), firstNotStopped));
@@ -2455,6 +2459,9 @@ MSLane::executeMovements(const SUMOTime t) {
                                + (r4 ? ", bidi" : "")
                                + (r5 ? ", railSignal" : "")
                                + "), lane='%', time=%.", firstNotStopped->getID(), getID(), time2string(t));
+                const char* const teleportReason = r2 ? "highway" : r3 ? "disconnected" : r4 ? "bidi" : r5 ? "railSignal"
+                                                   : blocked ? "blocked" : wrongLane ? "wrongLane" : minorLink ? "yield" : "jam";
+                MSNet::getInstance()->recordTeleport(t, *firstNotStopped, getEdge(), teleportReason, MSGlobals::gRemoveGridlocked, this);
                 if (wrongLane) {
                     MSNet::getInstance()->getVehicleControl().registerTeleportWrongLane();
                 } else if (minorLink) {
