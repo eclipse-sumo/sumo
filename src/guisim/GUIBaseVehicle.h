@@ -273,6 +273,9 @@ public:
         long onCmdShowFoes(FXObject*, FXSelector, void*);
         /// @brief Called to select all riding persons and containers
         long onCmdSelectTransported(FXObject*, FXSelector, void*);
+
+        /// @brief Show the vehicle stop table
+        long onCmdShowStops(FXObject*, FXSelector, void*);
         /// @brief Called when removing the vehicle
         long onCmdRemoveObject(FXObject*, FXSelector, void*);
         /// @brief Called when toggling stop state

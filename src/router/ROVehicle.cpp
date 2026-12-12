@@ -30,7 +30,8 @@
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/vehicle/SUMOVTypeParameter.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
+#include <utils/sysframe/XMLHelpers.h>
 #include "RORouteDef.h"
 #include "RORoute.h"
 #include "ROHelper.h"
@@ -392,7 +393,7 @@ ROVehicle::saveAsXML(OutputDevice& os, OutputDevice* const typeos, bool asAltern
     for (StopParVector::const_iterator stop = getParameter().stops.begin(); stop != getParameter().stops.end(); ++stop) {
         stop->write(os);
     }
-    os.writeParams(getParameter());
+    XMLHelpers::writeParams(os, getParameter());
     os.closeTag();
 }
 

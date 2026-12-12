@@ -47,7 +47,7 @@ set(netimport_STAT_SRCS
 add_library(netimport STATIC ${netimport_STAT_SRCS})
 set_property(TARGET netimport PROPERTY PROJECT_LABEL "z_netimport")
 target_link_libraries(netimport PUBLIC netbuild netimport_vissim foreign_eulerspiral utils_sysframe utils_common utils_geom
-                      utils_iodevices utils_options utils_xml utils_shapes utils_importio ${GDAL_LIBRARY})
+                      utils_options utils_xml utils_shapes utils_importio ${GDAL_LIBRARY})
 
 file(GLOB TYPEMAP_DATA "${CMAKE_CURRENT_SOURCE_DIR}/../../data/typemap/*.typ.xml")
 add_custom_command(OUTPUT typemap.h

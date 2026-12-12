@@ -18,6 +18,8 @@
 //
 /****************************************************************************/
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/elements/moving/GNEMoveElementShape.h>
 #include <netedit/frames/common/GNEMoveFrame.h>
@@ -137,7 +139,7 @@ GNETAZ::writeAdditional(OutputDevice& device) const {
         sortedSourceSink.second->writeTAZSourceSink(device);
     }
     // write params
-    device.writeParams(*this);
+    XMLHelpers::writeParams(device, *this);
     // close TAZ tag
     device.closeTag();
 }

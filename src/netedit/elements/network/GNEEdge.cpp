@@ -722,7 +722,7 @@ GNEEdge::drawGL(const GUIVisualizationSettings& s) const {
         if (myDrawInFront) {
             layer = GLO_FRONTELEMENT;
         } else if (getChildLanes().front()->getLaneShape().length2D() <= (s.neteditSizeSettings.junctionBubbleRadius * 2)) {
-            layer = GLO_JUNCTION + 1.8;
+            layer = (double)GLO_JUNCTION + 1.8;
         }
         // check if draw details
         if (!s.drawForViewObjectsHandler) {
@@ -2629,7 +2629,7 @@ GNEEdge::drawStartGeometryPoint(const GUIVisualizationSettings& s, const GUIVisu
                 // push drawing matrix
                 GLHelper::pushMatrix();
                 // move top
-                glTranslated(0, 0, GLO_GEOMETRYPOINT + 0.1);
+                glTranslated(0, 0, (double)GLO_GEOMETRYPOINT + 0.1);
                 // draw S
                 GLHelper::drawText("S", startGeometryPointPos, 0, geometryPointRadius, RGBColor(0, 50, 255));
                 // pop drawing matrix
@@ -2693,7 +2693,7 @@ GNEEdge::drawEndGeometryPoint(const GUIVisualizationSettings& s, const GUIVisual
                 // push drawing matrix
                 GLHelper::pushMatrix();
                 // move top
-                glTranslated(0, 0, GLO_GEOMETRYPOINT + 0.1);
+                glTranslated(0, 0, (double)GLO_GEOMETRYPOINT + 0.1);
                 // draw S
                 GLHelper::drawText("E", geometryPointPos, 0, geometryPointRadius, RGBColor(0, 50, 255));
                 // pop drawing matrix
@@ -2875,7 +2875,7 @@ GNEEdge::drawTAZElements(const GUIVisualizationSettings& s) const {
                 if (myDrawInFront) {
                     glTranslated(0, 0, GLO_FRONTELEMENT);
                 } else if (lane->getLaneShape().length2D() <= (s.neteditSizeSettings.junctionBubbleRadius * 2)) {
-                    drawInLayer(GLO_JUNCTION + 0.5);
+                    drawInLayer((double)GLO_JUNCTION + 0.5);
                 } else {
                     drawInLayer(GLO_LANE);
                 }

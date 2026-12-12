@@ -18,8 +18,6 @@ set(utils_xml_STAT_SRCS
    SUMOSAXHandler.h
    SUMOSAXReader.cpp
    SUMOSAXReader.h
-   SUMOXMLDefinitions.cpp
-   SUMOXMLDefinitions.h
    XMLSubSys.cpp
    XMLSubSys.h
 )
