@@ -21,6 +21,7 @@
 #include <config.h>
 
 #include "Command_SaveTLCoupledDet.h"
+#include <microsim/MSGlobals.h>
 #include <microsim/MSNet.h>
 #include <microsim/traffic_lights/MSTrafficLightLogic.h>
 #include <microsim/MSEventControl.h>
@@ -48,11 +49,20 @@ Command_SaveTLCoupledDet::~Command_SaveTLCoupledDet() {
 
 void
 Command_SaveTLCoupledDet::execute() {
+    if (MSGlobals::gClearState) {
+        return;
+    }
     SUMOTime end = MSNet::getInstance()->getCurrentTimeStep();
     if (myStartTime != end) {
         myDetector->writeXMLOutput(myDevice, myStartTime, end);
         myStartTime = end;
     }
+}
+
+
+void
+Command_SaveTLCoupledDet::clearState(SUMOTime time) {
+    myStartTime = time;
 }
 
 
