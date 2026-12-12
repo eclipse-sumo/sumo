@@ -1,0 +1,11 @@
+<routes>
+    <vType id="taxi" vClass="taxi">
+        <param key="has.taxi.device" value="true"/>
+    </vType>
+    <trip id="taxiA" type="taxi" depart="0" from="A0B0" to="B0C0">
+        <stop lane="A0B0_1" triggered="person"/>
+    </trip>
+    <trip id="taxiB" type="taxi" depart="0" from="A2B2" to="B2C2">
+        <stop lane="A2B2_1" triggered="person"/>
+    </trip>
+</routes>
