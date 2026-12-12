@@ -1,0 +1,15 @@
+<routes>
+    <vType id="DEFAULT_PEDTYPE" vClass="pedestrian" speedDev="0"/>
+    <person id="ped0" depart="0" departPos="80">
+        <walk from="2/3to1/3" to="3/4to4/4" arrivalPos="55"/>
+    </person>
+    <person id="ped1" depart="0" departPos="80">
+        <walk from="2/3to1/3" to="3/4to4/4" arrivalPos="55"/>
+    </person>
+    <person id="ped2" depart="0" departPos="80">
+        <walk from="2/3to1/3" to="3/4to4/4" arrivalPos="55"/>
+    </person>
+    <person id="ped3" depart="0" departPos="80">
+        <walk from="2/3to1/3" to="3/4to4/4" arrivalPos="55"/>
+    </person>
+</routes>

@@ -1,6 +1,9 @@
 # test simple walks
 walking
 
+# route simultaneous walks independently when weights are randomized
+randomized_departure_walks
+
 # test single riding stage
 riding
 
