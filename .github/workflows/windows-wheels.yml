@@ -22,6 +22,7 @@ on:
       - 'tests/complex/traci/**'
       - 'tools/traci/**'
       - 'tools/sumolib/**'
+      - 'tools/build_config/isolateWindowsSQLite.py'
       - '.github/workflows/*wheels.yml'
       - '.github/workflows/generate-matrix.yml'
   workflow_dispatch:
@@ -76,7 +77,29 @@ jobs:
     - name: Installing libsumo
       run: |
         python -m pip install --no-index -f python-wheels libsumo
-        python -c "import libsumo; print(libsumo.__file__)"
+        $probe = @'
+        import importlib
+        import json
+        import sys
+
+        for name in sys.argv[1:]:
+            importlib.import_module(name)
+        import sqlite3
+
+        with sqlite3.connect(":memory:") as connection:
+            version = connection.execute("SELECT sqlite_version()").fetchone()[0]
+            options = sorted(connection.execute("PRAGMA compile_options"))
+        print(json.dumps([version, options]))
+        '@
+        $expected = python -c $probe sqlite3
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        $sqliteFirst = python -c $probe sqlite3 libsumo
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        $sumoFirst = python -c $probe libsumo sqlite3
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        if ($sqliteFirst -cne $expected -or $sumoFirst -cne $expected) {
+            throw "CPython SQLite changed after importing libsumo. Expected $expected, got $sqliteFirst and $sumoFirst"
+        }
 
     - name: Running dependency checker
       if: github.event_name == 'schedule'
