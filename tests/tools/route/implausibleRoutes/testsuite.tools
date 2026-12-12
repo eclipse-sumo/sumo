@@ -1,4 +1,5 @@
 default
+no_sumo_home
 
 # standalone routes
 standalone
