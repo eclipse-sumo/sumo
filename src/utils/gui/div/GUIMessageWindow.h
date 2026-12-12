@@ -61,6 +61,9 @@ public:
     /// @brief Destructor
     ~GUIMessageWindow();
 
+    /// @brief Own the given clipboard text until another window takes ownership
+    void copyToClipboard(const FXString& text);
+
     /// @brief set cursor position over a certain line
     virtual void setCursorPos(FXint pos, FXbool notify = FALSE);
 
