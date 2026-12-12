@@ -602,6 +602,9 @@ public:
     /// @brief ensure that all edges have valid nodes
     bool checkConsistency(const NBNodeCont& nc);
 
+    /// @brief Inherit generic parameters after all input files have been loaded
+    void applyTypeParameters();
+
     /// @brief modify all restrictions on lane changing for edges and connections
     void updateAllChangeRestrictions(SVCPermissions ignoring);
 

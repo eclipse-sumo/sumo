@@ -29,6 +29,7 @@
 // class declarations
 // ===========================================================================
 class NBTypeCont;
+class Parameterised;
 
 // ===========================================================================
 // class definitions
@@ -65,7 +66,14 @@ public:
      * @exception ProcessError If something fails (not used herein)
      * @note policy is to throw no exception in order to allow further processing
      */
-    void myStartElement(int element, const SUMOSAXAttributes& attrs);
+    void myStartElement(int element, const SUMOSAXAttributes& attrs) override;
+
+    void myEndElement(int element) override;
+
+    /// @brief Target for a generic parameter under the current edge type
+    Parameterised* getParameterTarget() const {
+        return myInLaneType ? nullptr : myCurrentType;
+    }
 
     //@}
 
@@ -75,6 +83,9 @@ private:
 
     /// @brief The currently parsed type
     std::string myCurrentTypeID;
+
+    Parameterised* myCurrentType = nullptr;
+    bool myInLaneType = false;
 
 private:
     /// @brief invalid copy constructor

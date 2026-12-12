@@ -26,6 +26,7 @@
 
 #include <string>
 #include <map>
+#include <utils/common/Parameterised.h>
 #include <utils/common/SUMOVehicleClass.h>
 #include <netbuild/NBEdge.h>
 
@@ -90,7 +91,7 @@ public:
     };
 
     /// @brief edgeType definition
-    struct EdgeTypeDefinition {
+    struct EdgeTypeDefinition : public Parameterised {
 
         /// @brief Constructor
         EdgeTypeDefinition();
@@ -106,6 +107,9 @@ public:
 
         /// @brief whether any lane attributes deviate from the edge attributes
         bool needsLaneType() const;
+
+        /// @brief Apply type parameters whose keys are missing from the target
+        void applyParametersTo(Parameterised& target) const;
 
         /// @brief The maximal velocity on an edge in m/s
         double speed;
@@ -193,19 +197,12 @@ public:
      * @param[in] spreadType Defines how to compute the lane geometry from the edge geometry (right, center or roadCenter)
      * @param[in] width The width of lanes of edgesof this edgeType
      * @param[in] oneWayIsDefault Whether edges of this edgeType are one-way per default
-     * @return Whether the edgeType could be added (no edgeType with the same id existed)
+     * @return The inserted edge type
      */
-    void insertEdgeType(const std::string& id, int numLanes,
-                        double maxSpeed, int prio,
-                        SVCPermissions permissions,
-                        LaneSpreadFunction spreadType,
-                        double width,
-                        bool oneWayIsDefault,
-                        double sidewalkWidth,
-                        double bikeLaneWidth,
-                        double widthResolution,
-                        double maxWidth,
-                        double minWidth);
+    EdgeTypeDefinition* insertEdgeType(const std::string& id, int numLanes, double maxSpeed, int prio,
+                                       SVCPermissions permissions, LaneSpreadFunction spreadType, double width,
+                                       bool oneWayIsDefault, double sidewalkWidth, double bikeLaneWidth,
+                                       double widthResolution, double maxWidth, double minWidth);
 
     /**@brief Adds a edgeType into the list
      * @param[in] id The id of the edgeType
