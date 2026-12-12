@@ -130,6 +130,41 @@ MSActuatedTrafficLightLogic::MSActuatedTrafficLightLogic(MSTLLogicControl& tlcon
             }
         }
     }
+    const auto cacheTokens = [this](const std::string & expression) {
+        const auto entry = myExpressionTokens.try_emplace(expression);
+        if (entry.second) {
+            entry.first->second = StringTokenizer(expression).getVector();
+        }
+    };
+    const auto cacheExpression = [&cacheTokens](const std::string & expression) {
+        size_t open = expression.find('(');
+        if (open == std::string::npos) {
+            cacheTokens(expression);
+            return;
+        }
+        // Innermost groups are tokenized before any numeric substitutions.
+        for (size_t i = open + 1; i < expression.size(); ++i) {
+            if (expression[i] == '(') {
+                open = i;
+            } else if (expression[i] == ')' && open != std::string::npos) {
+                cacheTokens(expression.substr(open + 1, i - open - 1));
+                open = std::string::npos;
+            }
+        }
+    };
+    const auto cacheAssignments = [&cacheExpression](const AssignmentMap & assignments) {
+        for (const auto& assignment : assignments) {
+            cacheExpression(std::get<1>(assignment));
+            cacheExpression(std::get<2>(assignment));
+        }
+    };
+    for (const auto& condition : myConditions) {
+        cacheExpression(condition.second);
+    }
+    cacheAssignments(myAssignments);
+    for (const auto& function : myFunctions) {
+        cacheAssignments(function.second.assignments);
+    }
     myStack.push_back(std::map<std::string, double>());
 }
 
@@ -1239,7 +1274,12 @@ MSActuatedTrafficLightLogic::evalExpression(const std::string& condition) const 
             throw ProcessError(TLF("Error when evaluating expression '%':\n  %", condition, e.what()));
         }
     }
-    std::vector<std::string> tokens = StringTokenizer(condition).getVector();
+    const auto cached = myExpressionTokens.find(condition);
+    std::vector<std::string> parsed;
+    if (cached == myExpressionTokens.end()) {
+        parsed = StringTokenizer(condition).getVector();
+    }
+    const std::vector<std::string>& tokens = cached == myExpressionTokens.end() ? parsed : cached->second;
     //std::cout << SIMTIME << " tokens(" << tokens.size() << ")=" << toString(tokens) << "\n";
     if (tokens.size() == 0) {
         throw ProcessError(TLF("Invalid empty condition '%'", condition));
