@@ -1,5 +1,7 @@
 # Ordered list of tests in test suite. Add as appropriate
 
+mileage_direction
+
 timetable_stop_types
 
 # import all stop types
