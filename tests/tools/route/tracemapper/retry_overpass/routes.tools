@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02 21:33:59.007380 by Eclipse SUMO tracemapper.py v1.28.0
+  options: -n net.net.xml -t tracefile.txt -o out.rou.xml <doubleminus>retry-delta 5
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="car" edges="roadStart roadEnd"/>
+    <route id="aligned" edges="roadStart roadEnd"/>
+    <route id="far" edges="roadStart bridge roadEnd"/>
+    <route id="wider_only" edges="roadStart roadEnd"/>
+</routes>

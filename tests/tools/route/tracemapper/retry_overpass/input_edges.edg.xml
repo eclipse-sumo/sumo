@@ -1,0 +1,5 @@
+<edges>
+    <edge id="roadStart" from="a" to="b" speed="10" spreadType="center"/>
+    <edge id="roadEnd" from="b" to="c" speed="10" spreadType="center"/>
+    <edge id="bridge" from="p" to="q" speed="10" spreadType="center"/>
+</edges>
