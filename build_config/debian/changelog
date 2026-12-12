@@ -1,3 +1,10 @@
+sumo (1.28.0-3) UNRELEASED; urgency=medium
+
+  * Move the native libsumo and libtraci Python bindings from sumo-tools to
+    sumo. Transfer ownership of existing installations during upgrades.
+
+ -- Mark Colley <39366189+M-Colley@users.noreply.github.com>  Mon, 30 Nov 2026 18:43:29 +0000
+
 sumo (1.28.0-1) noble; urgency=medium
 
   * new upstream version
