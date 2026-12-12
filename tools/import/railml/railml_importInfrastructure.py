@@ -22,7 +22,10 @@ from __future__ import absolute_import
 import os
 import sys
 import subprocess
+from bisect import bisect_left, bisect_right
 from collections import defaultdict
+from tempfile import TemporaryDirectory
+import xml.etree.ElementTree as ET
 import pyproj
 import math
 import glob
@@ -456,8 +459,33 @@ def isBufferStop(pos, track):
     return False
 
 
+def readGradients(track, beginPos, endPos):
+    gradients = {}
+    if track.trackElements and track.trackElements[0].gradientChanges:
+        for change in track.trackElements[0].gradientChanges[0].gradientChange or []:
+            try:
+                pos, slope = float(change.pos), float(change.slope)
+            except (TypeError, ValueError):
+                continue
+            if change.id is not None and beginPos <= pos < endPos and math.isfinite(slope):
+                # railML slopes use per mille, while SUMO edge grades use percent.
+                gradients.setdefault(pos, (change.id, slope / 10))
+    return gradients
+
+
+def assignGrades(edgeGrades, gradients, edgeStarts, down):
+    positions = sorted(gradients)
+    # The slope at a boundary belongs to the interval in increasing track position.
+    search = bisect_left if down else bisect_right
+    for edgeID, pos in edgeStarts:
+        index = search(positions, pos) - 1
+        if index >= 0:
+            grade = gradients[positions[index]][1]
+            edgeGrades[edgeID] = -grade if down and grade != 0 else grade
+
+
 def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
-               speedChanges):
+               speedChanges, gradients):
     splits = []
     # switches and crossings are referenced as nodes by connections of other tracks
     nodeSplits = set()
@@ -554,6 +582,9 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
                         splits.append((pos, speedChange.id, ""))
                     speedChanges[d].append((pos, speed))
                 speeds.append(speed)
+
+    # split at gradient changes in the track interior
+    splits.extend((pos, changeID, "") for pos, (changeID, _) in gradients.items() if pos > beginPos)
 
     # split at signals
     if track.ocsElements and track.ocsElements[0].signals:
@@ -781,6 +812,7 @@ def main(options):
         incomingEdges = defaultdict(list)  # nodeID -> [edgeID, ...]
         outgoingEdges = defaultdict(list)  # nodeID -> [edgeID, ...]
         origTrack = dict()  # edgeID -> trackID
+        edgeGrades = {}
 
         for infile in options.infile:
             for track in parse(infile, 'track', ignoreXmlns=True):
@@ -801,7 +833,8 @@ def main(options):
 
                 kilometrage = None
                 startOffset = float(trackBegin.pos)
-                length = float(trackEnd.pos) - startOffset
+                endOffset = float(trackEnd.pos)
+                length = endOffset - startOffset
                 track.length = length
                 minLength = min(length, minLength)
                 kilometrageSign = 1
@@ -899,9 +932,10 @@ def main(options):
                 ftmp = StringIO()
                 signalDir = dict()  # id -> dir
                 speedChanges = defaultdict(list)  # dir -> [(pos, speed), ...]
+                gradients = readGradients(track, startOffset, endOffset)
                 try:
                     splits = findSplits(options, track, posCoords, ftmp, fpoi, fnod,
-                                        useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir, speedChanges)
+                                        useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir, speedChanges, gradients)
                     for pos, sId, _, ids in splits:
                         coord = shape[0] if pos == 0 else None
                         allSplits[sId] = coord
@@ -935,28 +969,34 @@ def main(options):
                                getSpeedAttr(speedChanges['up'], startOffset, False)))
 
                     idBefore = track.id
+                    edgeStarts = [(track.id, startOffset)]
                     for pos, sId, attrs, ids in splits:
+                        splitPos = pos - startOffset
                         # default id after split assigned by netconvert
-                        idAfter = "%s.%i" % (track.id, pos)
+                        idAfter = "%s.%i" % (track.id, splitPos)
                         idAfterAttr = ""
                         if idAfter == idBefore:
                             idAfter = "%s%.3f" % (track.id, pos)
                             idAfterAttr = ' idAfter="%s" ' % idAfter
                         origTrack[idAfter] = track.id
                         fedg.write('        <split id="%s" pos="%s" %s%s/>\n' %
-                                (sId, pos - startOffset, idAfterAttr,
+                                (sId, splitPos, idAfterAttr,
                                  attrs + getSpeedAttr(speedChanges['up'], pos, False)))
+                        if gradients and 0 < splitPos < length:
+                            edgeStarts.append((idAfter, pos))
                         if signalDir.get(sId) == "down":
-                            if pos < 1:
+                            if splitPos < 1:
                                 # No split. figure out upstream edges(s) later
                                 uncontrolledCons.append((None, fromNode, track.id))
-                            elif pos > length - 1:
+                            elif splitPos > length - 1:
                                 # No split. figure out downstream edges(s) later
                                 uncontrolledCons.append((idBefore, toNode, None))
                             else:
                                 uncontrolledCons.append((idBefore, sId, idAfter))
-                        if pos >= 1 and pos <= length -1:
+                        if splitPos >= 1 and splitPos <= length - 1:
                             idBefore = idAfter
+                    if gradients:
+                        assignGrades(edgeGrades, gradients, edgeStarts, False)
 
                     fedg.write('    </edge>\n')
                     incomingEdges[toNode].append(idBefore)
@@ -975,9 +1015,10 @@ def main(options):
                                ' length="%s"' % length if length else '',
                                getSpeedAttr(speedChanges['down'], startOffset + length, True)))
 
-                    idBefore = "-" + track.id
+                    idBefore = nID
+                    edgeStarts = [(nID, endOffset)]
                     for pos, sId, attrs, ids in reversed(splits):
-                        nPos = length - pos;
+                        nPos = endOffset - pos
                         # default id after split assigned by netconvert
                         idAfter = "%s.%i" % (nID, nPos)
                         idAfterAttr = ""
@@ -987,6 +1028,8 @@ def main(options):
                         origTrack[idAfter] = track.id
                         fedg.write('        <split id="%s" pos="%s" %s%s/>\n' %
                                 (sId, nPos, idAfterAttr, attrs + getSpeedAttr(speedChanges['down'], pos, True)))
+                        if gradients and 0 < nPos < length:
+                            edgeStarts.append((idAfter, pos))
                         if signalDir.get(sId) == "up":
                             if nPos < 1:
                                 # No split. figure out upstream edges(s) later
@@ -996,8 +1039,10 @@ def main(options):
                                 uncontrolledCons.append((idBefore, fromNode, None))
                             else:
                                 uncontrolledCons.append((idBefore, sId, idAfter))
-                        if nPos >= 1 and nPos <= length -1:
+                        if nPos >= 1 and nPos <= length - 1:
                             idBefore = idAfter
+                    if gradients:
+                        assignGrades(edgeGrades, gradients, edgeStarts, True)
 
                     fedg.write('    </edge>\n')
                     incomingEdges[fromNode].append(idBefore)
@@ -1181,7 +1226,17 @@ def main(options):
     args2 = [NETCONVERT, "-s", netTmp, "-o", options.net, "-x", options.con, "--no-warnings"]
     if not useGeo:
         args2 += ["--junctions.limit-turn-speed", "-1"]
-    subprocess.call(args2)
+    if edgeGrades:
+        # A plain XML split cannot set grade. Apply grades once the split edges exist.
+        edges = ET.Element("edges")
+        for edgeID, grade in edgeGrades.items():
+            ET.SubElement(edges, "edge", id=edgeID, grade=str(grade))
+        with TemporaryDirectory() as tmpDir:
+            gradeFile = os.path.join(tmpDir, "grades.edg.xml")
+            ET.ElementTree(edges).write(gradeFile, encoding="utf-8", xml_declaration=True)
+            subprocess.call(args2 + ["-e", gradeFile])
+    else:
+        subprocess.call(args2)
 
     if options.testConfig:
         randomTrips.main(randomTrips.get_options(['-n', options.net, '--vehicle-class', 'rail', '--vclass', 'rail',

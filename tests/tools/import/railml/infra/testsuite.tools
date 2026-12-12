@@ -8,4 +8,8 @@ timetable_stop_types_waypoints
 # block posts become stops only with -w
 waypoints
 no_waypoints
+
+# gradient changes and reverse-edge grades
+gradient
+
 input_errors
