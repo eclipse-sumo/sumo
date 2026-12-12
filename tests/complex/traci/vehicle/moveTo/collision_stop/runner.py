@@ -23,7 +23,7 @@ import sumolib
 import traci
 
 
-traci.start([sumolib.checkBinary("sumo"), "-n", sys.argv[1], "--lateral-resolution", "0.8",
+traci.start([sumolib.checkBinary("sumo"), "-n", sys.argv[-1], "--lateral-resolution", "0.8",
              "--collision.action", "warn", "--collision.stoptime", "3", "--collision.mingap-factor", "0",
              "--default.speeddev", "0", "--no-step-log", "--no-duration-log"], stdout=subprocess.DEVNULL)
 try:
@@ -41,7 +41,7 @@ try:
     traci.simulationStep(2)
     assert len(traci.vehicle.getIDList()) == 9
 
-    # The first collision moves b backward before the next pair is checked.
+    # Overlap the three vehicles before the next collision scan.
     for vehicle, position in zip(colliding, (100, 100, 107)):
         traci.vehicle.setSpeedMode(vehicle, 0)
         traci.vehicle.setSpeed(vehicle, 10)
