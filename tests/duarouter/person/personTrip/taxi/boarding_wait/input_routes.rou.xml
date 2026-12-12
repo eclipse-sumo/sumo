@@ -1,0 +1,11 @@
+<routes>
+    <person id="walkFirst" depart="0">
+        <personTrip from="accessA" to="B0B1" modes="taxi"/>
+    </person>
+    <person id="taxiFirst" depart="1">
+        <personTrip from="A0B0" to="B1A1" modes="taxi"/>
+    </person>
+    <person id="walkOnly" depart="10">
+        <personTrip from="accessA" to="B0B1" modes="car"/>
+    </person>
+</routes>

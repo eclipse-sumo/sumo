@@ -10,6 +10,9 @@ walk_first
 # walk and then use taxi (taxi transfer enabled with option)
 walk_first_transferTaxi
 
+# attribute taxi pickup time to the ride
+boarding_wait
+
 # walk and then keep walking due to configure taxi.waiting-time
 walk_first_longTaxiWait
 
