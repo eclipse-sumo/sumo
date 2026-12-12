@@ -23,8 +23,8 @@
 #include <netedit/dialogs/basic/GNEQuestionBasicDialog.h>
 #include <netedit/GNEApplicationWindow.h>
 #include <utils/common/StringTokenizer.h>
-#include <utils/foxtools/MFXTextFieldIcon.h>
-#include <utils/foxtools/MFXToggleButtonTooltip.h>
+#include <utils/gui/foxwidgets/MFXTextFieldIcon.h>
+#include <utils/gui/foxwidgets/MFXToggleButtonTooltip.h>
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/gui/div/GUIIOGlobals.h>
 

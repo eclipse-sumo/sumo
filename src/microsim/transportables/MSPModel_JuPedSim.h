@@ -228,6 +228,8 @@ private:
     /// @brief The JPS polygon representing the largest connected component plus carriages and ramps.
     int64_t myJPSGeometryWithTrainsAndRamps = -1;
     std::string myJPSModel;
+    /// @brief major version of the JuPedSim server (0 if unknown)
+    int myJPSMajorVersion = 0;
     int64_t myJPSSimulation;
 #ifdef HAVE_BOOST
     std::unique_ptr<bp::child> myJuPedSimServer = nullptr;
