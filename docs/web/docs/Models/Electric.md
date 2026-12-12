@@ -135,21 +135,12 @@ A charging station can be converted to a gas station by setting the **chargeType
 | **endPos**          | float      | lane.length < x < lane.length (negative values count backwards from the end of the lane) |           | End position in the specified lane                                                                                              |
 | friendlyPos | bool | true or false | false | Whether invalid charging station positions should be corrected automatically |
 | **power**           | float  (W) or (mg/s)  | power \> 0  | 22000  | Charging power *P<sub>chrg</sub>*  (If the battery device being charged  [is configured to track fuel](#tracking_fuel_consumption_for_non-electrical_vehicles), charging power will be interpreted as mg/s)  |
-| totalPower          | float (W) | power >= 0 | 0 | Maximum aggregate charging power for all vehicles at a station with `chargeType="normal"`. A value of 0 disables the aggregate limit. When demand exceeds a positive limit, power is allocated according to `chargingStrategy`. |
-| chargingStrategy    | string | {proportional, max-min, flat} | proportional | Rule for allocating a positive `totalPower` limit among charging vehicles. |
+| totalPower          | float  (W) or (mg/s)  | power >= 0  | 0  | Max. charging power *P<sub>chrg</sub>* sum for all charging vehicles of this station (to be shared at the ratio of requested power). Is only active for values > 0. |
 | **efficiency**      | float      | 0 <= efficiency <= 1                                                                       | 0.95   | Charging efficiency *η<sub>chrg</sub>*                                                                                          |
 | **chargeInTransit** | bool       | true or false                                                                              | false  | Enable or disable charge in transit, i.e. vehicle is forced/not forced to stop for charging                                     |
 | **chargeDelay**     | float      | chargeDelay \> 0                                                                           | 0         | Time delay after the vehicles have reached / stopped on the charging station, before the energy transfer (charging) is starting |
 | chargeType | string | {normal, battery-exchange, fuel} | normal | Charging type  |
 | parkingArea         | string     | valid parkingArea id                                                                       |        | id of the parking the charging station should be positioned on (optional) - vehicles will only charge after reaching the parking
-
-When the vehicles request more power than a station's positive `totalPower` limit, the available power is allocated as follows:
-
-- `proportional`: scale every vehicle's requested power by the same factor.
-- `max-min`: share power equally among vehicles with unmet demand, redistributing any unused share from vehicles that request less.
-- `flat`: subtract the same amount from each vehicle's requested power, without reducing any allocation below zero.
-
-If the combined requests do not exceed `totalPower`, each vehicle receives its requested power.
 
 Charging stations are defined in additional using the following format:
 
@@ -356,6 +347,36 @@ SUMO can be used together with the battery device when setting the
 # Tracking fuel consumption for non-electrical vehicles
 
 By setting option **--device.battery.track-fuel**, equipped vehicles with a conventional drive train (emissionClass other than `Energy`) will monitor their fuel level based on the fuel consumption of their respective emission class. All capacity values are then interpreted as mg instead of Wh. Also, the chargingStation power is re-interpreted as mg/s when charging fuel.
+
+# Coupling with an external energy simulator
+
+SUMO models when vehicles travel and connect to chargers. An external energy simulator can model how those connections affect charger demand and the electricity grid. A recorded schedule supports comparisons across charging policies with fixed trips and stop times. A live TraCI connection allows charging decisions to affect how long vehicles stay at a charger.
+
+## Recording fixed trips and charging stops
+
+The [stop output](../Simulation/Output/StopOutput.md) records the vehicle ID, charging station ID, and the start and end times of each completed charging stop. A microscopic simulation can record stops and battery levels together with `--stop-output stops.xml --battery-output battery.xml --battery-output.precision 6`. A stable mapping between the vehicle and station IDs in the two simulators lets the energy simulator reproduce the connections.
+
+A reference run with fixed trips can record travel energy with zero charging power if the vehicles start with enough charge. The departure reading is the last battery level before the vehicle resumes driving. The first departure uses the vehicle's initial charge. The arrival reading comes from the step in which the vehicle reaches the next charging stop. If native charging is enabled, the arrival row may already include a charging transfer, so it is important to sample the arrival level before that transfer. The stored energy in Wh is available from `traci.vehicle.getParameter(vehicleID, "device.battery.chargeLevel")` or the `actualBatteryCapacity` field in the battery output.
+
+The recorded trip energy is the departure charge minus the arrival charge. Dividing the difference in Wh by 1000 gives kWh. For example, a decrease from 20,000 Wh to 17,500 Wh is 2.5 kWh of net energy use. A rise in stored charge gives a negative difference. This difference captures the change in stored energy, including the battery's capacity limits. If the vehicle also charges while driving, the measurements include that transfer. The replay needs separate trip and charging intervals when the energy simulator accounts for that transfer separately.
+
+When the energy simulator uses a coarser time step, an explicit rule for partial intervals determines which intervals contain a connection.
+
+## Controlling charging stops during the simulation
+
+In a live coupling, SUMO supplies the vehicle's location and parking state, and the energy simulator determines how much energy the charger transfers. The energy simulator can also adjust the stop duration, for example when available charging power changes. With [TraCI](../TraCI/Interfacing_TraCI_from_Python.md), the simulators exchange state after each completed traffic step and apply decisions before the next step.
+
+For a charger attached to a parking area, `traci.vehicle.isStoppedParking(vehicleID)` and `traci.vehicle.getStops(vehicleID, 1)` identify a vehicle parked at the intended station. Calling `traci.chargingstation.setChargingPower(stationID, 0)` makes the external simulator responsible for energy transfer at that charger.
+
+The current charge and battery capacity are available in Wh as `device.battery.chargeLevel` and `device.battery.capacity`. The controller adds its signed battery-side transfer to the current charge, limits the result to the battery's bounds, and writes the result with `traci.vehicle.setParameter`. The energy simulator records the grid-side transfer separately. At the start of a charging stop, `traci.vehicle.setStopParameter(vehicleID, 0, "duration", "8")` sets the dwell time to eight seconds.
+
+The [runnable TraCI example](https://github.com/eclipse-sumo/sumo/tree/main/tests/complex/traci/chargingstation/external_energy_model) demonstrates a 10 Wh transfer and a stop that increases from four to eight seconds. In a SUMO source checkout, the following commands extract and run the example with `SUMO_HOME` set to the SUMO installation.
+
+```sh
+python tools/extractTest.py -o ev-cosim tests/complex/traci/chargingstation/external_energy_model
+cd ev-cosim/_traci_chargingstation_external_energy_model
+python runner.py
+```
 
 # TraCI
 

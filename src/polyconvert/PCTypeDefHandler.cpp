@@ -28,7 +28,7 @@
 #include <utils/common/RGBColor.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/xml/SUMOSAXHandler.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/shapes/Shape.h>
 #include "PCTypeMap.h"
 #include "PCTypeDefHandler.h"

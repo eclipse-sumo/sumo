@@ -29,7 +29,7 @@
 #include <utils/common/StringUtils.h>
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/geom/Position.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 
 #include "Shape.h"
 

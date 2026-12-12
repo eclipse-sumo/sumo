@@ -22,7 +22,7 @@
 /****************************************************************************/
 #include <config.h>
 
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/geom/GeomHelper.h>
@@ -362,7 +362,8 @@ MSFCDExport::writeTransportable(OutputDevice& of, const MSEdge* const e, const M
         return e->getID();
     }, mask);
     of.writeFuncAttr(SUMO_ATTR_SLOPE, [ = ]() {
-        return e->getLanes()[0]->getShape().slopeDegreeAtOffset(p->getEdgePos());
+        const auto slope = e->getGradeSlope();
+        return slope ? *slope : e->getLanes()[0]->getShape().slopeDegreeAtOffset(p->getEdgePos());
     }, mask);
     of.writeFuncAttr(SUMO_ATTR_VEHICLE, [ = ]() -> const std::string& {
         return v == nullptr ? StringUtils::emptyString : v->getID();

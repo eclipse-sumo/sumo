@@ -42,6 +42,8 @@ Warning: Found sharp turn with radius 6.29 at the start of edge '375217301#2'.
 Warning: Found sharp turn with radius 6.74 at the end of edge '375217308#1'.
 Warning: Converting invalid rail_crossing to priority junction '3412405253'.
 Warning: Converting invalid rail_crossing to priority junction '3412405264'.
+Warning: Converting invalid rail_crossing to priority junction '3414774979'.
+Warning: Converting invalid rail_crossing to priority junction '3414774980'.
 Warning: The traffic light '3319201701' does not control any links; it will not be build.
 Warning: Could not build program '0' for traffic light '3319201701'
 Warning: The traffic light '5708137319' does not control any links; it will not be build.
