@@ -1,0 +1,6 @@
+<routes>
+    <flow id="empty" begin="5" number="0" period="1" from="beg" to="rend"/>
+    <interval begin="50" end="60">
+        <flow id="flow" from="beg" to="rend" number="1" period="1"/>
+    </interval>
+</routes>

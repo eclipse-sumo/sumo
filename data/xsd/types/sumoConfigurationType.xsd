@@ -163,7 +163,7 @@
 
     <xsd:complexType name="sumotimeTopicType">
         <xsd:all>
-            <xsd:element name="begin" type="timeOptionType" minOccurs="0"/>
+            <xsd:element name="begin" type="strOptionType" minOccurs="0"/>
             <xsd:element name="end" type="timeOptionType" minOccurs="0"/>
             <xsd:element name="step-length" type="timeOptionType" minOccurs="0"/>
         </xsd:all>

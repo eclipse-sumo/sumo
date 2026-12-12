@@ -38,6 +38,8 @@
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/common/iodevices/OutputDevice.h>
 #include <utils/vehicle/SUMOVehicleParserHelper.h>
+#include <utils/xml/SUMOSAXHandler.h>
+#include <utils/xml/XMLSubSys.h>
 #include <microsim/MSBaseVehicle.h>
 #include <microsim/MSJunction.h>
 #include <microsim/MSRoute.h>
@@ -54,6 +56,75 @@
 #include <utils/sysframe/SystemFrame.h>
 #include <utils/traction_wire/Circuit.h>
 #include "MSFrame.h"
+
+
+namespace {
+
+// Read demand times before the network, signals and detectors are initialized.
+class FirstDepartureHandler : public SUMOSAXHandler {
+public:
+    SUMOTime getFirstDeparture() const {
+        return myFirstDeparture == SUMOTime_MAX ? 0 : myFirstDeparture;
+    }
+
+protected:
+    void myStartElement(int element, const SUMOSAXAttributes& attrs) override {
+        switch (element) {
+            case SUMO_TAG_CALIBRATOR:
+                myInCalibrator = true;
+                break;
+            case SUMO_TAG_INTERVAL:
+                myIntervalBegins.push_back(attrs.getStringSecure(SUMO_ATTR_BEGIN, "0"));
+                break;
+            case SUMO_TAG_FLOW:
+            case SUMO_TAG_PERSONFLOW:
+            case SUMO_TAG_CONTAINERFLOW: {
+                bool ok = true;
+                if (!myInCalibrator && attrs.getOpt<long long int>(SUMO_ATTR_NUMBER, nullptr, ok, 1) > 0) {
+                    const std::string begin = myIntervalBegins.empty() ? "0" : myIntervalBegins.back();
+                    registerDeparture(attrs.getStringSecure(SUMO_ATTR_BEGIN, begin));
+                }
+                break;
+            }
+            case SUMO_TAG_VEHICLE:
+            case SUMO_TAG_TRIP:
+            case SUMO_TAG_PERSON:
+            case SUMO_TAG_CONTAINER:
+                registerDeparture(attrs.getStringSecure(SUMO_ATTR_DEPART, ""));
+                break;
+            default:
+                break;
+        }
+    }
+
+    void myEndElement(int element) override {
+        if (element == SUMO_TAG_CALIBRATOR) {
+            myInCalibrator = false;
+        } else if (element == SUMO_TAG_INTERVAL) {
+            myIntervalBegins.pop_back();
+        }
+    }
+
+private:
+    void registerDeparture(const std::string& depart) {
+        if (depart.empty()) {
+            return;
+        }
+        SUMOTime time = 0;
+        DepartDefinition procedure = DepartDefinition::GIVEN;
+        std::string error;
+        if (SUMOVehicleParameter::parseDepart(depart, "", "", time, procedure, error)
+                && procedure == DepartDefinition::GIVEN) {
+            myFirstDeparture = MIN2(myFirstDeparture, time);
+        }
+    }
+
+    SUMOTime myFirstDeparture = SUMOTime_MAX;
+    std::vector<std::string> myIntervalBegins;
+    bool myInCalibrator = false;
+};
+
+}
 
 
 // ===========================================================================
@@ -377,8 +448,8 @@ MSFrame::fillOptions() {
     oc.addDescription("save-state.precision", "Output", TL("Write internal state values with the given precision (default 2)"));
 
     // register the simulation settings
-    oc.doRegister("begin", 'b', new Option_String("0", "TIME"));
-    oc.addDescription("begin", "Time", TL("Defines the begin time in seconds; The simulation starts at this time"));
+    oc.doRegister("begin", 'b', new Option_String("0"));
+    oc.addDescription("begin", "Time", TL("Start time in seconds or firstDepart for the earliest scheduled departure"));
 
     oc.doRegister("end", 'e', new Option_String("-1", "TIME"));
     oc.addDescription("end", "Time", TL("Defines the end time in seconds; The simulation ends at this time"));
@@ -958,6 +1029,26 @@ MSFrame::checkOptions() {
     if (oc.getBool("ignore.additionalelements")) {
         oc.resetWritable("additional-files");
         oc.resetDefault("additional-files");
+    }
+    if (oc.getString("begin") == "firstDepart") {
+        oc.resetWritable("begin");
+        if (oc.isSet("load-state")) {
+            // Let the state loader set the begin time from the saved state.
+            oc.setDefault("begin", "0");
+        } else {
+            FirstDepartureHandler handler;
+            for (const std::string kind : {"route", "additional"}) {
+                const std::string option = kind + "-files";
+                if (oc.isSet(option) && !oc.getBool("ignore." + kind + "elements")) {
+                    for (const std::string& file : oc.getStringVector(option)) {
+                        if (!XMLSubSys::runParser(handler, file, false, kind == "route")) {
+                            return false;
+                        }
+                    }
+                }
+            }
+            oc.set("begin", toString(STEPS2TIME(handler.getFirstDeparture()), 3));
+        }
     }
     if (!oc.isSet("net-file") && oc.isDefault("remote-port")) {
         WRITE_ERROR(TL("No network file (-n) specified."));

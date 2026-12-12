@@ -234,8 +234,8 @@ Output Options:
                                         setup as Python script
 
 Time Options:
-  -b, --begin TIME                     Defines the begin time in seconds;
-                                        The simulation starts at this time
+  -b, --begin STR                      Start time in seconds or firstDepart for
+                                        the earliest scheduled departure
   -e, --end TIME                       Defines the end time in seconds;
                                         The simulation ends at this time
   --step-length TIME                   Defines the step duration in seconds

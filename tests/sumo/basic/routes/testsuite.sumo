@@ -10,5 +10,8 @@ simtime_fractional
 # Tests whether simulation time is regarded using vehicle repetition
 simtime_same
 
+# choose the begin time from scheduled departures
+begin_first_depart
+
 # check route validity upon loading
 validity

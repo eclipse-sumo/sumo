@@ -1,0 +1,4 @@
+<routes>
+    <flow id="flow" period="1" end="5" from="beg" to="rend"/>
+    <trip id="trip" depart="10" from="beg" to="rend"/>
+</routes>
