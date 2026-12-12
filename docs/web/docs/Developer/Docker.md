@@ -14,15 +14,13 @@ SUMO provides [Dockerfiles](https://github.com/eclipse-sumo/sumo/blob/main/build
 
 ### Available Dockerfiles
 
-There are several Dockerfiles available in the SUMO repository.
-To build them, check out [the SUMO repository](https://github.com/eclipse-sumo/sumo) and use the following command while in the `build_config/docker` directory of the repository:
+To build a runtime image, check out [the SUMO repository](https://github.com/eclipse-sumo/sumo) and run this command from `build_config/docker`.
 
 ```shell
-docker build -f {NAME_OF_DOCKERFILE} .
+docker build -t sumo -f Dockerfile.ubuntu.git .
 ```
 
-!!! note
-    Ensure to include the dot at the end of the command.
+Use the Dockerfile name from the table for a different runtime image.
 
 The following Dockerfiles containing SUMO are available:
 
@@ -38,6 +36,15 @@ The following Dockerfiles provide build environments:
 |----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
 | `Dockerfile.jenkins-build` | Environment for building SUMO on Jenkins. Installs all packages required to build SUMO, but does not contain any SUMO binaries.             |
 | `Dockerfile.manylinux`     | Build environment for creating [manylinux](https://github.com/pypa/manylinux) python wheels, adapted with additional preinstalled packages. |
+
+From the repository root, build the Jenkins environment or the manylinux_2_28 environment for x86-64 with the corresponding command.
+
+```shell
+docker build -t sumo-jenkins-build -f build_config/docker/Dockerfile.jenkins-build .
+docker build -t sumo-manylinux --build-arg platform=manylinux_2_28_x86_64 -f build_config/docker/Dockerfile.manylinux build_config
+```
+
+The final argument sets the build context. The Jenkins Dockerfile copies files from the repository root, and the manylinux Dockerfile copies its dependency script from `build_config`. See [Docker build contexts](https://docs.docker.com/build/concepts/context/).
 
 ### Available Images in the registry
 
