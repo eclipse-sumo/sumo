@@ -24,3 +24,6 @@ coupling
 
 # import vehicle categories from merged csv
 vehicle_categories
+
+# read fare_stops.txt before closing GTFS archive
+fare_archive

@@ -594,16 +594,14 @@ def joinBlocks(data):
 
 
 def get_merged_data(options):
-    gtfsZip = zipfile.ZipFile(sumolib.openz(options.gtfs, mode="rb", tryGZip=False, printErrors=True))
-    try:
-        routes, trips_on_day, shapes, stops, stop_times = import_gtfs(options, gtfsZip)
-        veh_cats = load_vehicle_categories(gtfsZip)
-        if 'fare_stops.txt' in gtfsZip.namelist():
-            zones = pd.read_csv(gtfsZip.open('fare_stops.txt'), dtype=str)
-        else:
+    with sumolib.openz(options.gtfs, mode="rb", tryGZip=False, printErrors=True) as gtfsSource:
+        with zipfile.ZipFile(gtfsSource) as gtfsZip:
+            routes, trips_on_day, shapes, stops, stop_times = import_gtfs(options, gtfsZip)
+            veh_cats = load_vehicle_categories(gtfsZip)
             zones = None
-    finally:
-        gtfsZip.fp.close()
+            if 'fare_stops.txt' in gtfsZip.namelist():
+                with gtfsZip.open('fare_stops.txt') as fareSource:
+                    zones = pd.read_csv(fareSource, dtype=str)
 
     if options.bbox:
         stops['stop_lat'] = stops['stop_lat'].astype(float)
