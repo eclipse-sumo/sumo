@@ -7,6 +7,7 @@ flow-column
 # 3 alternative routes to the same destination
 three_split
 source_sink_output
+invalid_options
 
 # write pedestrian flows
 pedestrians
