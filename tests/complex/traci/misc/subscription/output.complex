@@ -992,7 +992,7 @@ Could not add subscription. Get Vehicle Type Variable: unsupported variable 0x80
               186: 1.0,
               187: 0.6,
               188: 1.719,
-              192: Stage(type=2, edges=('1si',), travelTime=2.0, cost=INVALID, length=125.0, depart=0.0, departPos=0.0, arrivalPos=125.0, description=walking),
+              192: Stage(type=2, edges=('1si',), travelTime=2.0, cost=INVALID, length=1.376255716313608, depart=0.0, departPos=0.0, arrivalPos=125.0, description=walking),
               193: '',
               194: 1,
               195: '',

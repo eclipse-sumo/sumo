@@ -1,0 +1,3 @@
+A zero-distance U-turn edge does not add to walking distance.
+Active stage distances follow positions in both travel directions.
+Distance stays cumulative across walking areas and crossings.
