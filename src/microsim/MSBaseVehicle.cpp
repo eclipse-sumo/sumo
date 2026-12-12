@@ -622,6 +622,8 @@ MSBaseVehicle::replaceRouteEdges(ConstMSEdgeVector& edges, double cost, double s
 bool
 MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, bool onInit, int offset, bool addRouteStops, bool removeStops, std::string* msgReturn) {
     const ConstMSEdgeVector& edges = newRoute->getEdges();
+    const bool preserveStopPlan = onInit && myStopPlanModified && !hasDeparted();
+    MSRouteIterator previousSearchStart = myCurrEdge;
     // rebuild in-vehicle route information
     if (onInit) {
         myCurrEdge = newRoute->begin();
@@ -667,9 +669,10 @@ MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, b
         }
         myCurrEdge = newCurrEdge;
     }
-    const bool stopsFromScratch = onInit && myRoute->getStops().empty();
+    const bool updateDepartureStops = onInit && myRoute->getStops().empty();
     // assign new route
     checkRouteRemoval();
+    const ConstMSRoutePtr previousRoute = preserveStopPlan ? myRoute : nullptr;
     myRoute = newRoute;
     // update arrival definition
     calculateArrivalParams(onInit);
@@ -697,7 +700,7 @@ MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, b
     if (DEBUG_COND) {
         std::cout << SIMTIME << " veh=" << getID() << " replaceRoute info=" << info << " on " << (*myCurrEdge)->getID()
                   << " lane=" << Named::getIDSecure(getLane())
-                  << " stopsFromScratch=" << stopsFromScratch
+                  << " preserveStopPlan=" << preserveStopPlan
                   << "  newSize=" << newRoute->getEdges().size()
                   << " newIndex=" << (myCurrEdge - newRoute->begin())
                   << " edges=" << toString(newRoute->getEdges())
@@ -713,88 +716,134 @@ MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, b
             ++it;
         }
     }
-    // if we did not drive yet it may be best to simply reassign the stops from scratch
-    if (stopsFromScratch) {
+    if (updateDepartureStops && !preserveStopPlan) {
         myStops.clear();
         addStops(!MSGlobals::gCheckRoutes);
-    } else {
-        // recheck old stops
-        MSRouteIterator searchStart = myCurrEdge;
-        double lastPos = getPositionOnLane() + getBrakeGap();
-        if (getLane() != nullptr && getLane()->isInternal()
-                && myStops.size() > 0 && !myStops.front().lane->isInternal()) {
-            // searchStart is still incoming to the intersection so lastPos
-            // relative to that edge must be adapted
-            lastPos += (*myCurrEdge)->getLength();
+        return true;
+    }
+    // recheck old stops
+    MSRouteIterator searchStart = myCurrEdge;
+    double lastPos = getPositionOnLane() + getBrakeGap();
+    if (getLane() != nullptr && getLane()->isInternal()
+            && myStops.size() > 0 && !myStops.front().lane->isInternal()) {
+        // searchStart is still incoming to the intersection so lastPos
+        // relative to that edge must be adapted
+        lastPos += (*myCurrEdge)->getLength();
+    }
+    int stopIndex = 0;
+    for (std::list<MSStop>::iterator iter = myStops.begin(); iter != myStops.end();) {
+        const auto previousBinding = preserveStopPlan ? iter->edge : MSRouteIterator();
+        const auto startBeforeAdvance = searchStart;
+        int lastToSkip = 0;
+        const MSEdge& laneEdge = iter->lane->getEdge();
+        const bool internal = preserveStopPlan && laneEdge.isInternal();
+        const MSEdge* stopEdge = internal ? laneEdge.getNormalBefore() : &laneEdge;
+        const MSEdge* opposite = laneEdge.getOppositeEdge();
+        if (preserveStopPlan && opposite != nullptr && opposite->getID() == iter->pars.edge) {
+            stopEdge = opposite;
         }
-        int stopIndex = 0;
-        for (std::list<MSStop>::iterator iter = myStops.begin(); iter != myStops.end();) {
-            int lastToSkip = 0;
-            double endPos = iter->getEndPos(*this);
+        const double endPos = iter->getEndPos(*this) + (internal ? stopEdge->getLength() : 0.);
 #ifdef DEBUG_REPLACE_ROUTE
-            if (DEBUG_COND) {
-                std::cout << "     stopEdge=" << iter->lane->getEdge().getID() << " start=" << (searchStart - myCurrEdge) << " endPos=" << endPos << " lastPos=" << lastPos << "\n";
-            }
+        if (DEBUG_COND) {
+            std::cout << "     stopEdge=" << iter->lane->getEdge().getID() << " start=" << (searchStart - myCurrEdge) << " endPos=" << endPos << " lastPos=" << lastPos << "\n";
+        }
 #endif
-            if (*searchStart != &iter->lane->getEdge()
-                    // loop required to reach upstream position
-                    || endPos + NUMERICAL_EPS < lastPos
-                    // loop requested at duplicate pos
-                    || (endPos == lastPos && iter->pars.index == STOP_INDEX_REPEAT)
-                    // index encodes a skip
-                    || (iter->pars.index > (int)myPastStops.size() + stopIndex
-                        // and we are not already past the skipped edge
-                        && lastToSkip < (int)iter->skips.size()
-                        && searchStart - myRoute->begin() <= iter->skips[lastToSkip])) {
-                if (searchStart != edges.end() && !iter->reached) {
+        if (searchStart != edges.end() && (*searchStart != stopEdge
+                // loop required to reach upstream position
+                || endPos + NUMERICAL_EPS < lastPos
+                // loop requested at duplicate pos
+                || (endPos == lastPos && iter->pars.index == STOP_INDEX_REPEAT)
+                // index encodes a skip
+                || (iter->pars.index > (int)myPastStops.size() + stopIndex
+                    // and we are not already past the skipped edge
+                    && lastToSkip < (int)iter->skips.size()
+                    && searchStart - myRoute->begin() <= iter->skips[lastToSkip]))) {
+            if (!iter->reached) {
 #ifdef DEBUG_REPLACE_ROUTE
-                    if (DEBUG_COND) {
-                        std::cout << "        skip "  << (*searchStart)->getID() << "\n";
-                    }
-#endif
-                    lastToSkip++;
-                    searchStart++;
+                if (DEBUG_COND) {
+                    std::cout << "        skip "  << (*searchStart)->getID() << "\n";
                 }
+#endif
+                lastToSkip++;
+                searchStart++;
             }
-            lastPos = endPos;
+        }
+        lastPos = endPos;
 
-            iter->edge = std::find(searchStart, edges.end(), &iter->lane->getEdge());
+        const MSEdge* successor = internal ? iter->lane->getNextNormal() : nullptr;
+        const auto matchesStop = [stopEdge, successor](MSRouteIterator position, MSRouteIterator end) {
+            return position != end && *position == stopEdge
+                   && (successor == nullptr || (position + 1 != end && *(position + 1) == successor));
+        };
+        const auto findStop = [&](MSRouteIterator start) {
+            auto found = std::find(start, edges.end(), stopEdge);
+            while (found != edges.end() && !matchesStop(found, edges.end())) {
+                found = std::find(found + 1, edges.end(), stopEdge);
+            }
+            return found;
+        };
+        iter->edge = findStop(searchStart);
+        if (preserveStopPlan && previousBinding != previousRoute->end() && previousBinding >= previousSearchStart) {
+            // TraCI can change stop order without changing which visit a stop was assigned to.
+            int visitsToSkip = startBeforeAdvance != searchStart && matchesStop(startBeforeAdvance, edges.end()) ? -1 : 0;
+            for (auto position = previousSearchStart; position != previousBinding; ++position) {
+                if (matchesStop(position, previousRoute->end())) {
+                    ++visitsToSkip;
+                }
+            }
+            while (visitsToSkip > 0 && iter->edge != edges.end()) {
+                const auto laterVisit = findStop(iter->edge + 1);
+                if (laterVisit == edges.end()) {
+                    break;
+                }
+                iter->edge = laterVisit;
+                --visitsToSkip;
+            }
+        }
 #ifdef DEBUG_REPLACE_ROUTE
-            if (DEBUG_COND) {
-                std::cout << "        foundIndex=" << (iter->edge - myCurrEdge) << " end=" << (edges.end() - myCurrEdge) << "\n";
-            }
+        if (DEBUG_COND) {
+            std::cout << "        foundIndex=" << (iter->edge - myCurrEdge) << " end=" << (edges.end() - myCurrEdge) << "\n";
+        }
 #endif
-            if (iter->edge == edges.end() && iter->pars.priority >= 0) {
-                const std::string oldEdge = iter->pars.edge;
-                const std::string oldName = iter->getStoppingPlaceName().first;
-                if (replaceWithAlternative(iter, searchStart, edges.end())) {
-                    WRITE_WARNINGF(TL("Vehicle '%' replaced stop on edge '%' (named '%') and now stops at '%' instead; after rerouting (%) at time=%."),
-                                   getID(), oldEdge, oldName, iter->getDescription(true), info, time2string(SIMSTEP));
-                }
-            }
-            if (iter->edge == edges.end()) {
-                if (!removeStops) {
-                    WRITE_ERRORF(TL("Vehicle '%' could not assign stop '%' after rerouting (%) at time=%."), getID(), iter->getDescription(), info, time2string(SIMSTEP));
-                }
-                iter = myStops.erase(iter);
-                continue;
-            } else {
-                setSkips(*iter, stopIndex);
-                searchStart = iter->edge;
-            }
-            ++iter;
-            stopIndex++;
-        }
-        // add new stops
-        if (addRouteStops) {
-            for (StopParVector::const_iterator i = newRoute->getStops().begin(); i != newRoute->getStops().end(); ++i) {
-                std::string error;
-                addStop(*i, error, myParameter->depart + myStopUntilOffset);
-                if (error != "") {
-                    WRITE_WARNING(error);
-                }
+        if (iter->edge == edges.end() && iter->pars.priority >= 0) {
+            const std::string oldEdge = iter->pars.edge;
+            const std::string oldName = iter->getStoppingPlaceName().first;
+            if (replaceWithAlternative(iter, searchStart, edges.end())) {
+                WRITE_WARNINGF(TL("Vehicle '%' replaced stop on edge '%' (named '%') and now stops at '%' instead; after rerouting (%) at time=%."),
+                               getID(), oldEdge, oldName, iter->getDescription(true), info, time2string(SIMSTEP));
             }
         }
+        if (iter->edge == edges.end()) {
+            if (!removeStops) {
+                WRITE_ERRORF(TL("Vehicle '%' could not assign stop '%' after rerouting (%) at time=%."), getID(), iter->getDescription(), info, time2string(SIMSTEP));
+            }
+            iter = myStops.erase(iter);
+            continue;
+        } else {
+            setSkips(*iter, stopIndex);
+            searchStart = iter->edge;
+            if (preserveStopPlan && previousBinding != previousRoute->end()) {
+                previousSearchStart = previousBinding;
+            }
+        }
+        ++iter;
+        stopIndex++;
+    }
+    // add new stops
+    if (addRouteStops) {
+        for (StopParVector::const_iterator i = newRoute->getStops().begin(); i != newRoute->getStops().end(); ++i) {
+            std::string error;
+            const auto added = addStopToPlan(myStops, *i, error, myParameter->depart + myStopUntilOffset, nullptr);
+            if (added != myStops.end()) {
+                added->declarationOrder = 0;
+            }
+            if (error != "") {
+                WRITE_WARNING(error);
+            }
+        }
+    }
+    if (updateDepartureStops && myDeferredStops != nullptr) {
+        recoverDeferredStops();
     }
     return true;
 }
@@ -1455,13 +1504,20 @@ MSBaseVehicle::interpretOppositeStop(SUMOVehicleParameter::Stop& stop) {
 bool
 MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& errorMsg, SUMOTime untilOffset,
                        MSRouteIterator* searchStart) {
+    return addStopToPlan(myStops, stopPar, errorMsg, untilOffset, searchStart) != myStops.end();
+}
+
+
+std::list<MSStop>::iterator
+MSBaseVehicle::addStopToPlan(std::list<MSStop>& plan, const SUMOVehicleParameter::Stop& stopPar, std::string& errorMsg,
+                            SUMOTime untilOffset, MSRouteIterator* searchStart) {
     MSStop stop(stopPar);
     if (stopPar.lane == "") {
         MSEdge* e = MSEdge::dictionary(stopPar.edge);
         stop.lane = e->getFirstAllowed(getVClass(), false, getRoutingMode());
         if (stop.lane == nullptr) {
             errorMsg = "Vehicle '" + myParameter->id + "' is not allowed to stop on any lane of edge '" + stopPar.edge + "'.";
-            return false;
+            return plan.end();
         }
     } else {
         stop.lane = MSLane::dictionary(stopPar.lane);
@@ -1473,14 +1529,14 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
         }
         if (!stop.lane->allowsVehicleClass(myType->getVehicleClass(), getRoutingMode())) {
             errorMsg = "Vehicle '" + myParameter->id + "' is not allowed to stop on lane '" + stopPar.lane + "'.";
-            return false;
+            return plan.end();
         }
     }
     if (MSGlobals::gUseMesoSim) {
         stop.segment = MSGlobals::gMesoNet->getSegmentForEdge(stop.lane->getEdge(), stop.getEndPos(*this));
         if (stop.lane->isInternal()) {
             errorMsg = "Mesoscopic simulation does not allow stopping on internal edge '" + stopPar.edge + "' for vehicle '" + myParameter->id + "'.";
-            return false;
+            return plan.end();
         }
     }
     stop.initPars(stopPar);
@@ -1518,7 +1574,7 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
 
     if (stop.pars.startPos < 0 || stop.pars.endPos > stop.lane->getLength()) {
         errorMsg = errorMsgStart + " for vehicle '" + myParameter->id + "' on lane '" + stop.lane->getID() + "' has an invalid position.";
-        return false;
+        return plan.end();
     }
     if (stopType != "stop" && stopType != "parkingArea" && myType->getLength() / 2. > parkingLength
             // do not warn for stops that fill the whole lane
@@ -1530,7 +1586,7 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
     if (stopType == "parkingArea" && !stop.parkingarea->accepts(this)) {
         // forbid access in case the parking requests other badges
         errorMsg = errorMsgStart + "on lane '" + stop.lane->getID() + "' forbids access because vehicle '" + myParameter->id + "' does not provide any valid badge.";
-        return false;
+        return plan.end();
     }
     const MSEdge* stopLaneEdge = &stop.lane->getEdge();
     const MSEdge* stopEdge;
@@ -1564,13 +1620,13 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
     const MSEdge* prevEdge = (getLane() == nullptr ? getEdge() : &getLane()->getEdge());
     double prevStopPos = getPositionOnLane();
     // where to insert the stop
-    std::list<MSStop>::iterator iter = myStops.begin();
-    if (stopPar.index == STOP_INDEX_END || stopPar.index >= static_cast<int>(myStops.size()) || stopPar.index == STOP_INDEX_REPEAT) {
-        iter = myStops.end();
-        if (myStops.size() > 0 && myStops.back().edge >= *searchStart) {
-            prevStopEdge = myStops.back().edge;
-            prevEdge = &myStops.back().lane->getEdge();
-            prevStopPos = myStops.back().pars.endPos;
+    std::list<MSStop>::iterator iter = plan.begin();
+    if (stopPar.index == STOP_INDEX_END || stopPar.index >= static_cast<int>(plan.size()) || stopPar.index == STOP_INDEX_REPEAT) {
+        iter = plan.end();
+        if (plan.size() > 0 && plan.back().edge >= *searchStart) {
+            prevStopEdge = plan.back().edge;
+            prevEdge = &plan.back().lane->getEdge();
+            prevStopPos = plan.back().pars.endPos;
             stop.edge = std::find(prevStopEdge, myRoute->end(), stopEdge);
             if (prevStopEdge == stop.edge                // laneEdge check is insufficient for looped routes
                     && prevEdge == &stop.lane->getEdge() // route iterator check insufficient for internal lane stops
@@ -1586,8 +1642,8 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
 #endif
         }
         // skip a number of occurences of stopEdge in looped route
-        int skipLooped = stopPar.index - static_cast<int>(myStops.size());
-        for (int j = 0; j < skipLooped; j++) {
+        int skipLooped = stopPar.index - static_cast<int>(plan.size());
+        for (int j = 0; j < skipLooped && stop.edge != myRoute->end(); j++) {
             auto nextIt = std::find(stop.edge + 1, myRoute->end(), stopEdge);
             if (nextIt == myRoute->end()) {
                 if (std::find(myRoute->begin(), stop.edge, stopEdge) != stop.edge) {
@@ -1601,7 +1657,7 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
         }
     } else {
         if (stopPar.index == STOP_INDEX_FIT) {
-            while (iter != myStops.end() && (iter->edge < stop.edge ||
+            while (iter != plan.end() && (iter->edge < stop.edge ||
                                              (iter->pars.endPos < stop.pars.endPos && iter->edge == stop.edge) ||
                                              (stop.lane->getEdge().isInternal() && iter->edge == stop.edge))) {
                 prevStopEdge = iter->edge;
@@ -1629,11 +1685,11 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
         if (!wasTooClose) {
             errorMsg = errorMsgStart + " for vehicle '" + myParameter->id + "' on lane '" + stop.lane->getID() + "' is not downstream the current route.";
         }
-        return false;
+        return plan.end();
     }
 
     const bool tooClose = (prevStopEdge == stop.edge && prevEdge == &stop.lane->getEdge() &&
-                           prevStopPos + (iter == myStops.begin() && !instantStopping() ? getBrakeGap() : 0) > stop.pars.endPos + POSITION_EPS);
+                           prevStopPos + (iter == plan.begin() && !instantStopping() ? getBrakeGap() : 0) > stop.pars.endPos + POSITION_EPS);
 
     if (prevStopEdge > stop.edge ||
             // a collision-stop happens after vehicle movement and may move the
@@ -1641,19 +1697,19 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
             (tooClose && !stop.pars.collision)
             || (stop.lane->getEdge().isInternal() && stop.lane->getNextNormal() != *(stop.edge + 1))) {
         // check if the edge occurs again later in the route
-        //std::cout << " could not add stop " << errorMsgStart << " prevStops=" << myStops.size() << " searchStart=" << (*searchStart - myRoute->begin()) << " route=" << toString(myRoute->getEdges())  << "\n";
+        //std::cout << " could not add stop " << errorMsgStart << " prevStops=" << plan.size() << " searchStart=" << (*searchStart - myRoute->begin()) << " route=" << toString(myRoute->getEdges())  << "\n";
         if (tooClose && prevStopPos <= stop.pars.endPos + POSITION_EPS) {
             errorMsg = errorMsgStart + " for vehicle '" + myParameter->id + "' on lane '" + stop.pars.lane + "' is too close to brake.";
         }
         MSRouteIterator next = stop.edge + 1;
-        return addStop(stopPar, errorMsg, untilOffset, &next);
+        return addStopToPlan(plan, stopPar, errorMsg, untilOffset, &next);
     }
     // David.C:
     //if (!stop.parking && (myCurrEdge == stop.edge && myState.myPos > stop.endPos - getCarFollowModel().brakeGap(myState.mySpeed))) {
     const double endPosOffset = stop.lane->getEdge().isInternal() ? (*stop.edge)->getLength() : 0;
     const double distToStop = stop.pars.endPos + endPosOffset - getPositionOnLane();
     if (stop.pars.collision && !handleCollisionStop(stop, distToStop)) {
-        return false;
+        return plan.end();
     }
     if (!hasDeparted() && myCurrEdge == stop.edge) {
         double pos = -1;
@@ -1670,13 +1726,13 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
             if (stop.edge != myRoute->end()) {
                 // check if the edge occurs again later in the route
                 MSRouteIterator next = stop.edge + 1;
-                return addStop(stopPar, errorMsg, untilOffset, &next);
+                return addStopToPlan(plan, stopPar, errorMsg, untilOffset, &next);
             }
             errorMsg = errorMsgStart + " for vehicle '" + myParameter->id + "' on lane '" + stop.lane->getID() + "' is before departPos.";
-            return false;
+            return plan.end();
         }
     }
-    if (iter != myStops.begin()) {
+    if (iter != plan.begin()) {
         std::list<MSStop>::iterator iter2 = iter;
         iter2--;
         if (stop.getUntil() >= 0 && iter2->getUntil() > stop.getUntil()
@@ -1708,22 +1764,24 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
                    + "' set to end at " + time2string(stop.getUntil())
                    + " earlier than arrival at " + time2string(stop.getArrival()) + ".";
     }
-    setSkips(stop, (int)myStops.size());
-    myStops.insert(iter, stop);
-    if (stopPar.tripId != "") {
-        MSRailSignalConstraint::storeTripId(stopPar.tripId, getID());
+    if (&plan == &myStops) {
+        setSkips(stop, (int)plan.size());
+        if (stopPar.tripId != "") {
+            MSRailSignalConstraint::storeTripId(stopPar.tripId, getID());
+        }
     }
+    const auto added = plan.insert(iter, stop);
 #ifdef DEBUG_ADD_STOP
     if (DEBUG_COND) {
-        std::cout << " added stop " << errorMsgStart << " totalStops=" << myStops.size()
+        std::cout << " added stop " << errorMsgStart << " totalStops=" << plan.size()
                   << " routeIndex=" << (stop.edge - myRoute->begin())
-                  << " stopIndex=" << std::distance(myStops.begin(), iter)
+                  << " stopIndex=" << std::distance(plan.begin(), iter)
                   //<< " searchStart=" << (*searchStart - myRoute->begin())
                   //<< " route=" << toString(myRoute->getEdges())
                   << "\n";
     }
 #endif
-    return true;
+    return added;
 }
 
 
@@ -1804,10 +1862,14 @@ MSBaseVehicle::activateRemindersOnReroute(SUMOTime /*currentTime*/) {
 
 void
 MSBaseVehicle::addStops(const bool ignoreStopErrors, MSRouteIterator* searchStart, bool addRouteStops) {
+    myDeferredStops.reset();
     if (addRouteStops) {
         for (const SUMOVehicleParameter::Stop& stop : myRoute->getStops()) {
             std::string errorMsg;
-            if (!addStop(stop, errorMsg, myParameter->depart, searchStart) && !ignoreStopErrors) {
+            const auto added = addStopToPlan(myStops, stop, errorMsg, myParameter->depart, searchStart);
+            if (added != myStops.end()) {
+                added->declarationOrder = 0;
+            } else if (!ignoreStopErrors) {
                 throw ProcessError(errorMsg);
             }
             if (errorMsg != "") {
@@ -1816,14 +1878,76 @@ MSBaseVehicle::addStops(const bool ignoreStopErrors, MSRouteIterator* searchStar
         }
     }
     const SUMOTime untilOffset = myParameter->repetitionOffset > 0 ? myParameter->repetitionsDone * myParameter->repetitionOffset : 0;
+    int declarationOrder = 0;
     for (const SUMOVehicleParameter::Stop& stop : myParameter->stops) {
+        ++declarationOrder;
         std::string errorMsg;
-        if (!addStop(stop, errorMsg, untilOffset, searchStart) && !ignoreStopErrors) {
+        const auto added = addStopToPlan(myStops, stop, errorMsg, untilOffset, searchStart);
+        if (added != myStops.end()) {
+            added->declarationOrder = declarationOrder;
+        } else {
+            if (!ignoreStopErrors) {
+                throw ProcessError(errorMsg);
+            }
+            if (myDeferredStops == nullptr) {
+                myDeferredStops = std::make_unique<std::vector<DeferredStop> >();
+            }
+            myDeferredStops->push_back({stop, declarationOrder});
+        }
+        if (errorMsg != "") {
+            WRITE_WARNING(errorMsg);
+        }
+    }
+}
+
+
+void
+MSBaseVehicle::recoverDeferredStops() {
+    const SUMOTime untilOffset = myParameter->repetitionOffset > 0 ? myParameter->repetitionsDone * myParameter->repetitionOffset : 0;
+    for (auto pending = myDeferredStops->begin(); pending != myDeferredStops->end();) {
+        // Use the declaration prefix to resolve indices and repeated visits without rescheduling live stops.
+        std::list<MSStop> prefix;
+        for (const MSStop& stop : myStops) {
+            if (stop.declarationOrder >= 0 && stop.declarationOrder < pending->declarationOrder) {
+                prefix.push_back(stop);
+            }
+        }
+        std::string errorMsg;
+        const auto recovered = addStopToPlan(prefix, pending->parameters, errorMsg, untilOffset, nullptr);
+        if (recovered == prefix.end() && MSGlobals::gCheckRoutes) {
             throw ProcessError(errorMsg);
         }
         if (errorMsg != "") {
             WRITE_WARNING(errorMsg);
         }
+        if (recovered == prefix.end()) {
+            ++pending;
+            continue;
+        }
+        const auto pos = [](const MSStop& stop) {
+            return stop.pars.endPos + (stop.lane->isInternal() ? (*stop.edge)->getLength() : 0.);
+        };
+        const double recoveredPos = pos(*recovered);
+        const auto after = std::find_if(myStops.begin(), myStops.end(), [&](const MSStop& stop) {
+            return stop.edge > recovered->edge || (stop.edge == recovered->edge
+                    && (pos(stop) > recoveredPos || (pos(stop) == recoveredPos && stop.declarationOrder > pending->declarationOrder)));
+        });
+        if (pending->parameters.index != STOP_INDEX_FIT && std::any_of(myStops.begin(), after, [&](const MSStop& stop) {
+            return stop.declarationOrder > pending->declarationOrder && stop.pars.index != STOP_INDEX_FIT;
+        })) {
+            // An ordered declaration must still precede the following declared stops.
+            ++pending;
+            continue;
+        }
+        recovered->declarationOrder = pending->declarationOrder;
+        if (recovered->pars.tripId != "") {
+            MSRailSignalConstraint::storeTripId(recovered->pars.tripId, getID());
+        }
+        myStops.splice(after, prefix, recovered);
+        pending = myDeferredStops->erase(pending);
+    }
+    if (myDeferredStops->empty()) {
+        myDeferredStops.reset();
     }
 }
 
@@ -2012,11 +2136,13 @@ MSBaseVehicle::addTraciStop(SUMOVehicleParameter::Stop stop, std::string& errorM
                 const_cast<SUMOVehicleParameter::Stop&>(iter->pars).until = stop.until;
                 const_cast<SUMOVehicleParameter::Stop&>(iter->pars).parking = stop.parking;
             }
+            myStopPlanModified = true;
             return true;
         }
     }
     const bool result = addStop(stop, errorMsg);
     if (result) {
+        myStopPlanModified = true;
         /// XXX handle stops added out of order
         myParameter->stops.push_back(stop);
     }
@@ -2052,6 +2178,7 @@ MSBaseVehicle::abortNextStop(int nextStopIndex) {
             std::advance(stopIt2, nextStopIndex);
             const_cast<SUMOVehicleParameter*>(myParameter)->stops.erase(stopIt2);
         }
+        myStopPlanModified = true;
         return true;
     } else {
         return false;
@@ -2091,6 +2218,7 @@ MSBaseVehicle::replaceStop(int nextStopIndex, SUMOVehicleParameter::Stop stop, c
         // only replace stop attributes
         const_cast<SUMOVehicleParameter::Stop&>(replacedStop.pars) = stop;
         replacedStop.initPars(stop);
+        myStopPlanModified = true;
         return true;
     }
 
@@ -2171,6 +2299,7 @@ MSBaseVehicle::replaceStop(int nextStopIndex, SUMOVehicleParameter::Stop stop, c
         // stops will be rebuilt from scratch so we must patch the stops in myParameter
         const_cast<SUMOVehicleParameter*>(myParameter)->stops[nextStopIndex] = stop;
     }
+    myStopPlanModified = true;
     if (teleport) {
         // let the vehicle jump rather than teleport
         // we add a jump-stop at the end of the edge (unless the vehicle is
@@ -2352,6 +2481,7 @@ MSBaseVehicle::insertStop(int nextStopIndex, SUMOVehicleParameter::Stop stop, co
         }
         const bool ok = addStop(stop, errorMsg, 0, &onRouteStart);
         if (ok) {
+            myStopPlanModified = true;
             updateBestLanes(true, !hasDeparted() ? (*myCurrEdge)->getLanes().front() : 0);
         }
         return ok;
@@ -2389,6 +2519,7 @@ MSBaseVehicle::insertStop(int nextStopIndex, SUMOVehicleParameter::Stop stop, co
         }
     }
     myStops.insert(itStop, newStop);
+    myStopPlanModified = true;
 
     ConstMSEdgeVector oldRemainingEdges(myCurrEdge, getRoute().end());
     ConstMSEdgeVector newEdges; // only remaining
