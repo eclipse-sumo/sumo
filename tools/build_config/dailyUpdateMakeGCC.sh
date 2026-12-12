@@ -108,7 +108,7 @@ if test -e $SUMO_BINDIR/sumo && test $SUMO_BINDIR/sumo -nt build/$FILEPREFIX/Mak
 fi
 
 # running extra tests for the coverage report
-# this might need "ignore_errors = mismatch" in ~/.lcovrc
+# this might need "ignore_errors = mismatch,negative" in ~/.lcovrc
 if test -e build/$FILEPREFIX/src/CMakeFiles/sumo.dir/sumo_main.cpp.gcda; then
   date >> $TESTLOG
   tests/runExtraTests.py --gui "b $FILEPREFIX" >> $TESTLOG 2>&1
