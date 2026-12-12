@@ -29,6 +29,17 @@ Still, there are several other things you should keep in mind (The
 Guide](https://google.github.io/styleguide/cppguide.html) is a good read
 as well):
 
+## Static analysis
+
+Use the compiler settings from a CMake compilation database to run [clang-tidy](https://clang.llvm.org/extra/clang-tidy/) on a SUMO source file. Configure a separate Ninja build with your usual SUMO build options. On Windows, run the commands from a Visual Studio Developer Command Prompt with Ninja and clang-tidy on `PATH`.
+
+```sh
+cmake -S . -B build/clang-tidy -G Ninja -DISOLATED_BUILD=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+clang-tidy --checks="-*,clang-analyzer-core.*" -p build/clang-tidy src/utils/common/StringTokenizer.cpp
+```
+
+The example enables the core Clang Static Analyzer checks. To analyze another translation unit, pass its path from the compilation database. Build the corresponding target first if it requires generated headers.
+
 ## Templates
 
 Use the following templates for your files:
