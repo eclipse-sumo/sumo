@@ -71,9 +71,11 @@ if __name__ == "__main__":
     op = sumolib.options.ArgumentParser(description="Import a railML scenario as a SUMO simulation")
     op.add_argument("--discard-unused-stops", action="store_true", category="output",
                     help="omit stops not used by the final train routes")
+    op.add_argument("--run", action="store_true", help="run the generated SUMO scenario")
     op.add_argument("--date", category="input", default="first",
                      help="define the day(s) to import: 'YYYYMMDD', a range 'YYYYMMDD-YYYYMMDD', "
                      "'first' (first day), 'firstWeek' (up to seven days from the first day) or 'all' (mandatory)")
+    railml_importTimetable.add_timetable_options(op)
 
     opts = railml_importInfrastructure.get_options(sys.argv[1:], only_known=True, parser=op)
     opts.bidi = True
@@ -87,11 +89,8 @@ if __name__ == "__main__":
         sys.exit(1)
 
     vehroutes = opts.basename + ".rou.xml"
-    tt_Args = sys.argv[1:] + ["-n", opts.net, "-a", opts.stp, "-o", vehroutes,
-                               "--write-routes",
-                               "--date", opts.date]
-    tt_opts = railml_importTimetable.get_options(tt_Args, True)
-    tt_opts.waypoints = True
+    tt_args = ["-n", opts.net, "-a", opts.stp, "-o", vehroutes, "--write-routes", "--"] + opts.infile
+    tt_opts = railml_importTimetable.get_options(tt_args, preset=opts)
     prio_factor = 5 if tt_opts.rpFactor is None else tt_opts.rpFactor
 
     if not railml_importTimetable.main(tt_opts):
@@ -105,14 +104,9 @@ if __name__ == "__main__":
 
     # import timetable again
     vehroutes2 = opts.basename + "2.rou.xml"
-    tt_args2 = sys.argv[1:] + ["-n", prioNet, "-a", opts.stp, "-o", vehroutes2,
-                               "--write-routes",
-                               "--no-validate",  # having warning on the first round is sufficient
-                               "--date", opts.date]
-    if tt_opts.rpFactor is None:
-        tt_args2 += ['--priority-factor', str(prio_factor)]
-    tt_opts2 = railml_importTimetable.get_options(tt_args2, True)
-    tt_opts2.waypoints = True
+    tt_args2 = ["-n", prioNet, "-a", opts.stp, "-o", vehroutes2,
+                "--write-routes", "--no-validate", "--priority-factor", str(prio_factor), "--"] + opts.infile
+    tt_opts2 = railml_importTimetable.get_options(tt_args2, preset=opts)
     railml_importTimetable.ROUTE_COSTS.clear()
     railml_importTimetable.main(tt_opts2)
 
@@ -133,6 +127,6 @@ if __name__ == "__main__":
                      "--time-to-teleport.railsignal-deadlock", "300",
                      ])
 
-    if "--run" in sys.argv:
+    if opts.run:
         subprocess.call([SUMO, "-c", config, "-t", "--stop-output", "stopinfo.xml"])
 
