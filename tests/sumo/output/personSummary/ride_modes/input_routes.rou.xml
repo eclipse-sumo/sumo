@@ -1,0 +1,15 @@
+<routes>
+    <vType id="rail" vClass="rail" length="5"/>
+    <vType id="taxi" vClass="taxi"/>
+    <vType id="bike" vClass="bicycle"/>
+    <vehicle id="private" depart="0"><route edges="CN"/></vehicle>
+    <person id="p0" depart="triggered"><ride from="CN" to="CN" lines="private"/></person>
+    <vehicle id="scheduled" line="local" depart="1"><route edges="CS"/></vehicle>
+    <person id="p1" depart="triggered"><ride from="CS" to="CS" lines="scheduled"/></person>
+    <vehicle id="railcar" type="rail" line="regional" depart="2"><route edges="CE"/></vehicle>
+    <person id="p2" depart="triggered"><ride from="CE" to="CE" lines="railcar"/></person>
+    <vehicle id="cab" type="taxi" line="cabService" depart="3"><route edges="CW"/></vehicle>
+    <person id="p3" depart="triggered"><ride from="CW" to="CW" lines="cab"/></person>
+    <vehicle id="cycle" type="bike" depart="4"><route edges="SC"/></vehicle>
+    <person id="p4" depart="triggered"><ride from="SC" to="SC" lines="cycle"/></person>
+</routes>
