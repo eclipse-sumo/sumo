@@ -118,3 +118,6 @@ keep_bidi
 
 # see #17033
 keep_bidi2
+
+# close splits measured from the end of the edge
+too_close_negative

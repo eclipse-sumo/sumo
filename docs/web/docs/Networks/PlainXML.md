@@ -693,6 +693,8 @@ The definition of a split uses the following attributes:
 | offset                                     | float                   | Extra sideways shift to be applied to the edge after the split     |
 | type, tl, tlType, shape, radius, keepClear |                         | see [\#Node_Descriptions](#node_descriptions)                          |
 
+Automatic split IDs use the integer part of `pos`. If multiple splits on the same edge would use the same generated ID, netconvert adds a suffix such as `#1` or `#2`.
+
 ## Roundabouts
 
 Edges may be part of a roundabout. This influences the right of way

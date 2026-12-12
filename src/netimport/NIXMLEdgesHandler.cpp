@@ -500,15 +500,13 @@ void NIXMLEdgesHandler::addSplit(const SUMOSAXAttributes& attrs) {
             WRITE_ERRORF(TL("Edge '%' has a split at invalid position %."), myCurrentID, toString(e.pos));
             return;
         }
-        std::vector<NBEdgeCont::Split>::iterator i = find_if(mySplits.begin(), mySplits.end(), split_by_pos_finder(e.pos));
-        if (i != mySplits.end()) {
-            WRITE_ERRORF(TL("Edge '%' has already a split at position %."), myCurrentID, toString(e.pos));
-            return;
-        }
-        // XXX rounding to int may duplicate the id of another split
         e.nameID = myCurrentID + "." + toString((int)e.pos);
         if (e.pos < 0) {
             e.pos += myCurrentEdge->getLoadedLength();
+        }
+        if (std::any_of(mySplits.begin(), mySplits.end(), split_by_pos_finder(e.pos))) {
+            WRITE_ERRORF(TL("Edge '%' has already a split at position %."), myCurrentID, toString(e.pos));
+            return;
         }
         for (const std::string& id : attrs.getOpt<std::vector<std::string> >(SUMO_ATTR_LANES, myCurrentID.c_str(), ok)) {
             try {
@@ -533,6 +531,24 @@ void NIXMLEdgesHandler::addSplit(const SUMOSAXAttributes& attrs) {
         e.idAfter = attrs.getOpt(SUMO_ATTR_ID_AFTER, nullptr, ok, std::string(""));
         if (!ok) {
             return;
+        }
+        const bool defaultNodeID = !attrs.hasAttribute(SUMO_ATTR_ID);
+        const bool defaultEdgeID = e.idAfter.empty();
+        const auto clashesWithEarlierSplit = [&](const std::string& id) {
+            return std::any_of(mySplits.begin(), mySplits.end(), [&](const NBEdgeCont::Split& split) {
+                return split.pos != 0 && (
+                           (defaultNodeID && split.node->getID() == id)
+                           || (defaultEdgeID && (split.idBefore == id || (split.idAfter.empty() ? split.nameID : split.idAfter) == id)));
+            });
+        };
+        if (e.pos != 0 && clashesWithEarlierSplit(e.nameID)) {
+            const std::string baseID = e.nameID;
+            int suffix = 1;
+            do {
+                e.nameID = baseID + "#" + toString(suffix++);
+            } while (clashesWithEarlierSplit(e.nameID)
+                     || (defaultNodeID && myNodeCont.retrieve(e.nameID) != nullptr)
+                     || (defaultEdgeID && myEdgeCont.retrieve(e.nameID) != nullptr));
         }
         const std::string nodeID = attrs.getOpt(SUMO_ATTR_ID, nullptr, ok, e.nameID);
         if (nodeID == myCurrentEdge->getFromNode()->getID() || nodeID == myCurrentEdge->getToNode()->getID()) {
