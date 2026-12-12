@@ -18,6 +18,9 @@ changeSublane
 # Tests the openGap() method.
 openGap
 
+# test lane-change parameters after switching vehicle types
+laneChangeParameters_setType
+
 # add or update stops
 setStop
 replaceStop
