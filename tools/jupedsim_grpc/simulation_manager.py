@@ -409,14 +409,23 @@ class SimulationManager:
     def set_desired_speed_of_agents(self, simulation_id, desired_speeds):
         if (simulation := self._simulations.get(simulation_id, None)) is None:
             return None, f"simulation ID {simulation_id} unknown"
+        waiting_sets = self._waiting_sets.get(simulation_id, {}).values()
+        script = self._script(simulation_id)
         try:
             for agent_id, speed in desired_speeds.items():
-                simulation.agent(agent_id).state.desired_speed = speed
+                state = simulation.agent(agent_id).state
+                # Parking keeps the native desired speed at zero until release.
+                candidates = waiting_sets if waiting_sets and state.desired_speed == 0. else ()
+                for waiting_set in candidates:
+                    if agent_id in waiting_set.parked:
+                        waiting_set.parked[agent_id] = speed
+                        break
+                else:
+                    state.desired_speed = speed
+                    if script is not None:
+                        script.write(f"agent_{agent_id}.state.desired_speed = {speed!r}")
         except (RuntimeError, AttributeError) as e:
             return None, str(e)
-        if (script := self._script(simulation_id)) is not None:
-            for agent_id, speed in desired_speeds.items():
-                script.write(f"agent_{agent_id}.state.desired_speed = {speed!r}")
         return {}, None
 
     def add_journey(self, simulation_id, stage_ids):
