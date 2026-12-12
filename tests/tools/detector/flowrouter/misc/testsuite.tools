@@ -1,6 +1,9 @@
 # restrict flow on turnarounds
 max-turn-flow
 
+# load measured turns with or without detector flows
+turn_counts
+
 # test flow-column option
 flow-column
 
