@@ -16,7 +16,7 @@ Simulation ended at time: 14.00.
 Reason: TraCI issued load command.
 DijkstraRouter answered 3 queries and explored 14.67 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
-DijkstraRouter answered 1 queries and explored 38.00 edges on average.
+DijkstraRouter answered 1 queries and explored 29.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 DijkstraRouter answered 4 queries and explored 9.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).

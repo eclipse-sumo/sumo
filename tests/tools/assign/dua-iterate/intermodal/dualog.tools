@@ -26,7 +26,7 @@ Vehicles:
 Persons:
  Inserted: 4
  Running: 0
-DijkstraRouter answered 7 queries and explored 12.00 edges on average.
+DijkstraRouter answered 7 queries and explored 9.86 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 -------------------------------------------------------------------------------
 ['/scr1/sumo/bin/duarouter', '-c', '001/iteration_001_input_trips_000.duarcfg']
@@ -57,7 +57,7 @@ Vehicles:
 Persons:
  Inserted: 4
  Running: 0
-DijkstraRouter answered 9 queries and explored 10.89 edges on average.
+DijkstraRouter answered 9 queries and explored 9.11 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 -------------------------------------------------------------------------------
 ['/scr1/sumo/bin/duarouter', '-c', '002/iteration_002_input_trips_001.duarcfg']
@@ -86,7 +86,7 @@ Vehicles:
 Persons:
  Inserted: 4
  Running: 0
-DijkstraRouter answered 14 queries and explored 12.00 edges on average.
+DijkstraRouter answered 14 queries and explored 9.86 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 -------------------------------------------------------------------------------
 ['/scr1/sumo/bin/duarouter', '-c', '003/iteration_003_input_trips_002.duarcfg']
@@ -117,7 +117,7 @@ Vehicles:
 Persons:
  Inserted: 4
  Running: 0
-DijkstraRouter answered 9 queries and explored 10.89 edges on average.
+DijkstraRouter answered 9 queries and explored 9.11 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 -------------------------------------------------------------------------------
 ['/scr1/sumo/bin/duarouter', '-c', '004/iteration_004_input_trips_003.duarcfg']
@@ -146,5 +146,5 @@ Vehicles:
 Persons:
  Inserted: 4
  Running: 0
-DijkstraRouter answered 14 queries and explored 12.00 edges on average.
+DijkstraRouter answered 14 queries and explored 9.86 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).

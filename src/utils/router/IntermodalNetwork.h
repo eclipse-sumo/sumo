@@ -81,6 +81,18 @@ private:
     typedef PublicTransportEdge<E, L, N, V> _PTEdge;
     typedef std::pair<_IntermodalEdge*, _IntermodalEdge*> EdgePair;
 
+    class ArrivalConnector final : public _IntermodalEdge {
+    public:
+        ArrivalConnector(const std::string& id, int numericalID, const E* edge)
+            : _IntermodalEdge(id, numericalID, edge, "!connector") {
+        }
+
+        bool prohibits(const IntermodalTrip<E, N, V>* const trip) const override {
+            return trip != nullptr && this->myFollowingViaEdges.empty()
+                   && trip->canSkipArrivalConnector(this->getNumericalID());
+        }
+    };
+
 public:
     /* @brief build the pedestrian part of the intermodal network (once)
      * @param edges The list of MSEdge or ROEdge to build from
@@ -120,7 +132,7 @@ public:
                 if (!edge->isWalkingArea()) {
                     // depart and arrival edges (the router can decide the initial direction to take and the direction to arrive from)
                     _IntermodalEdge* const departConn = new _IntermodalEdge(edge->getID() + "_depart_connector", myNumericalID++, edge, "!connector");
-                    _IntermodalEdge* const arrivalConn = new _IntermodalEdge(edge->getID() + "_arrival_connector", myNumericalID++, edge, "!connector");
+                    _IntermodalEdge* const arrivalConn = new ArrivalConnector(edge->getID() + "_arrival_connector", myNumericalID++, edge);
                     addConnectors(departConn, arrivalConn, 0);
                 }
             }
@@ -593,7 +605,7 @@ public:
                 // fixing arrival connections for the forward pedestrian, the backward pedestrian and the car edge
                 _IntermodalEdge* const prevArr = getArrivalConnector(stopEdge, splitIndex);
                 _IntermodalEdge* const fwdBeforeSplit = myAccessSplits[pair.first][splitIndex];
-                _IntermodalEdge* const arrConn = new _IntermodalEdge(stopEdge->getID() + "_arrival_connector" + toString(pos), myNumericalID++, stopEdge, "!connector");
+                _IntermodalEdge* const arrConn = new ArrivalConnector(stopEdge->getID() + "_arrival_connector" + toString(pos), myNumericalID++, stopEdge);
                 fwdSplit->addSuccessor(arrConn);
                 backBeforeSplit->addSuccessor(arrConn);
                 arrConn->setLength(fwdSplit->getLength());

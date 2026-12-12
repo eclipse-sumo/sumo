@@ -7,6 +7,9 @@ junctionTaz
 # Copy of basic
 basic
 
+# Same origin and different destinations in one bulk group
+bulk_same_origin
+
 # Parameters in persons
 param
 

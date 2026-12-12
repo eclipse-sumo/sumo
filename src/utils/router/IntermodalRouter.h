@@ -85,12 +85,12 @@ public:
 
     /// Constructor
     IntermodalRouter(CreateNetCallback callback, const int carWalkTransfer, double taxiWait, const std::string& routingAlgorithm,
-                     const int routingMode = 0, EffortCalculator* calc = nullptr) :
+                     const int routingMode = 0, EffortCalculator* calc = nullptr, bool pruneArrivalConnectors = true) :
         SUMOAbstractRouter<E, _IntermodalTrip>("IntermodalRouter", true, nullptr, nullptr, false, false),
         myAmClone(false), myInternalRouter(nullptr), myIntermodalNet(nullptr),
         myCallback(callback), myCarWalkTransfer(carWalkTransfer), myTaxiWait(taxiWait),
         myRoutingAlgorithm(routingAlgorithm),
-        myRoutingMode(routingMode), myExternalEffort(calc) {
+        myRoutingMode(routingMode), myExternalEffort(calc), myPruneArrivalConnectors(pruneArrivalConnectors) {
     }
 
     /// Destructor
@@ -103,7 +103,7 @@ public:
 
     SUMOAbstractRouter<E, _IntermodalTrip>* clone() {
         createNet();
-        return new IntermodalRouter<E, L, N, V>(myIntermodalNet, myCarWalkTransfer, myTaxiWait, myRoutingAlgorithm, myRoutingMode, myExternalEffort);
+        return new IntermodalRouter<E, L, N, V>(myIntermodalNet, myCarWalkTransfer, myTaxiWait, myRoutingAlgorithm, myRoutingMode, myExternalEffort, myPruneArrivalConnectors);
     }
 
     int getCarWalkTransfer() const {
@@ -125,6 +125,10 @@ public:
         //std::cout << "compute from=" << from->getID() << " to=" << to->getID() << " dPos=" << departPos << " aPos=" << arrivalPos << " stopID=" << stopID << " speed=" << speed << " veh=" << Named::getIDSecure(vehicle) << " modeSet=" << modeSet << " t=" << msTime << " iFrom=" << myIntermodalNet->getDepartEdge(from, trip.departPos)->getID() << " iTo=" << (stopID != "" ? myIntermodalNet->getStopEdge(stopID) : myIntermodalNet->getArrivalEdge(to, trip.arrivalPos))->getID() << "\n";
         const _IntermodalEdge* iFrom = originStopID != "" ? myIntermodalNet->getStopEdge(originStopID) : myIntermodalNet->getDepartEdge(from, trip.departPos);
         const _IntermodalEdge* iTo = stopID != "" ? myIntermodalNet->getStopEdge(stopID) : myIntermodalNet->getArrivalEdge(to, trip.arrivalPos);
+        if (myPruneArrivalConnectors && myRoutingMode == 0 && myRoutingAlgorithm != "astar" && gWeightsRandomFactor <= 1
+                && !this->myBulkMode && !this->myAutoBulkMode && iFrom != nullptr && iTo != nullptr) {
+            trip.pruneArrivalConnectors(iFrom->getNumericalID(), iTo->getNumericalID());
+        }
         const bool success = myInternalRouter->compute(iFrom, iTo, &trip, msTime, intoEdges, true);
         if (success) {
             std::string lastLine = "";
@@ -291,12 +295,13 @@ public:
 
 private:
     IntermodalRouter(Network* net, const int carWalkTransfer, double taxiWait, const std::string& routingAlgorithm,
-                     const int routingMode, EffortCalculator* calc) :
+                     const int routingMode, EffortCalculator* calc, bool pruneArrivalConnectors) :
         SUMOAbstractRouter<E, _IntermodalTrip>("IntermodalRouterClone", true, nullptr, nullptr, false, false),
         myAmClone(true), myInternalRouter(nullptr), myIntermodalNet(net),
         myCarWalkTransfer(carWalkTransfer),
         myTaxiWait(taxiWait),
-        myRoutingAlgorithm(routingAlgorithm), myRoutingMode(routingMode), myExternalEffort(calc) {
+        myRoutingAlgorithm(routingAlgorithm), myRoutingMode(routingMode), myExternalEffort(calc),
+        myPruneArrivalConnectors(pruneArrivalConnectors) {
         createNet();
     }
 
@@ -365,6 +370,8 @@ private:
     const std::string myRoutingAlgorithm;
     const int myRoutingMode;
     EffortCalculator* const myExternalEffort;
+    // A bulk group can reuse the first search, which runs before bulk mode is set.
+    const bool myPruneArrivalConnectors;
 
 
 private:
