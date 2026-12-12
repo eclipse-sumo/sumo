@@ -9,11 +9,11 @@ function precomputeRoutes finished after 0.476822 seconds
 function traceMap called at Wed, 28 Oct 2026 02:09:04 +0000
 mapping bus
 mapping trace with 5 points ... (31 router calls)
-mapping trace with 5 points ... (188 router calls)
+mapping trace with 5 points ... (184 router calls)
 mapping trace with 2 points ... (16 router calls)
 mapping trace with 3 points ... (21 router calls)
-mapping trace with 8 points ... (212 router calls)
-mapping trace with 7 points ... (200 router calls)
+mapping trace with 8 points ... (208 router calls)
+mapping trace with 7 points ... (196 router calls)
 mapping trace with 3 points ... (20 router calls)
 mapping trace with 3 points ... (11 router calls)
 mapped 9 traces to 9 routes (1 cacheHits)

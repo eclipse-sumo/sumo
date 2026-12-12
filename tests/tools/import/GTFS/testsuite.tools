@@ -24,3 +24,6 @@ coupling
 
 # import vehicle categories from merged csv
 vehicle_categories
+
+# prefer OSM routes while retaining imported stop positions
+osm_route_preferences

@@ -45,7 +45,11 @@ python tools/import/gtfs/gtfs2pt.py --network <net-file> --gtfs <gtfs-data-file>
 ```
 
 
-In either case you can use the **--modes** option that allows to select which public transport
+You can combine **--stops** and **--osm-routes** to choose candidate stops and compute paths between them.
+For each public transport mode, the routing cost of edges used by OSM lines of that mode is divided by 1.25.
+The original stops and edge permissions still apply. This preference also combines with **--rail-priority-factor**.
+
+You can use the **--modes** option that allows to select which public transport
 modes should be imported (bus, tram, train, subway and/or ferry). As default all modes are imported.
 
 As output an additional file (.add.xml) containing the stops and a route file
@@ -53,7 +57,7 @@ As output an additional file (.add.xml) containing the stops and a route file
 was not given, the additional file also contains the static routes.
 In order to obtain vehicle definitions sorted by departure time, the option **--sort** has to be provided.
 
-If the option **--osm-routes** was used, an extra file "gtfs_missing.xml"
+With **--osm-routes** alone, an extra file "gtfs_missing.xml"
 that contains the elements (stops and ptLines) of GTFS that could not be imported
 is generated. The given routes from OSM may have connectivity problems, which can
 be repaired with the **--repair** option. When this option is enabled and by the
