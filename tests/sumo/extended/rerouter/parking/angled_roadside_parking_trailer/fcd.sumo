@@ -244,34 +244,34 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="v0" x="829.72" y="624.95" z="61.00" angle="18.70" type="DEFAULT_VEHTYPE" speed="0.94" pos="260.00" lane="b_0" slope="1.22" signals="9"/>
     </timestep>
     <timestep time="68.00">
-        <vehicle id="v0" x="853.00" y="623.00" z="0.00" angle="150.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="260.00" lane="b_0" slope="0.00" signals="0"/>
+        <vehicle id="v0" x="853.00" y="623.00" z="0.00" angle="48.23" type="DEFAULT_VEHTYPE" speed="0.00" pos="260.00" lane="b_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="69.00">
-        <vehicle id="v0" x="853.00" y="623.00" z="0.00" angle="150.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="260.00" lane="b_0" slope="0.00" signals="0"/>
+        <vehicle id="v0" x="853.00" y="623.00" z="0.00" angle="48.23" type="DEFAULT_VEHTYPE" speed="0.00" pos="260.00" lane="b_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="70.00">
-        <vehicle id="v0" x="853.00" y="623.00" z="0.00" angle="150.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="260.00" lane="b_0" slope="0.00" signals="0"/>
+        <vehicle id="v0" x="853.00" y="623.00" z="0.00" angle="48.23" type="DEFAULT_VEHTYPE" speed="0.00" pos="260.00" lane="b_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="71.00">
-        <vehicle id="v0" x="853.00" y="623.00" z="0.00" angle="150.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="260.00" lane="b_0" slope="0.00" signals="0"/>
+        <vehicle id="v0" x="853.00" y="623.00" z="0.00" angle="48.23" type="DEFAULT_VEHTYPE" speed="0.00" pos="260.00" lane="b_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="72.00">
-        <vehicle id="v0" x="853.00" y="623.00" z="0.00" angle="150.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="260.00" lane="b_0" slope="0.00" signals="0"/>
+        <vehicle id="v0" x="853.00" y="623.00" z="0.00" angle="48.23" type="DEFAULT_VEHTYPE" speed="0.00" pos="260.00" lane="b_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="73.00">
-        <vehicle id="v0" x="853.00" y="623.00" z="0.00" angle="150.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="260.00" lane="b_0" slope="0.00" signals="0"/>
+        <vehicle id="v0" x="853.00" y="623.00" z="0.00" angle="48.23" type="DEFAULT_VEHTYPE" speed="0.00" pos="260.00" lane="b_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="74.00">
-        <vehicle id="v0" x="853.00" y="623.00" z="0.00" angle="150.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="260.00" lane="b_0" slope="0.00" signals="0"/>
+        <vehicle id="v0" x="853.00" y="623.00" z="0.00" angle="48.23" type="DEFAULT_VEHTYPE" speed="0.00" pos="260.00" lane="b_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="75.00">
-        <vehicle id="v0" x="853.00" y="623.00" z="0.00" angle="150.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="260.00" lane="b_0" slope="0.00" signals="0"/>
+        <vehicle id="v0" x="853.00" y="623.00" z="0.00" angle="48.23" type="DEFAULT_VEHTYPE" speed="0.00" pos="260.00" lane="b_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="76.00">
-        <vehicle id="v0" x="853.00" y="623.00" z="0.00" angle="150.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="260.00" lane="b_0" slope="0.00" signals="0"/>
+        <vehicle id="v0" x="853.00" y="623.00" z="0.00" angle="48.23" type="DEFAULT_VEHTYPE" speed="0.00" pos="260.00" lane="b_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="77.00">
-        <vehicle id="v0" x="853.00" y="623.00" z="0.00" angle="150.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="260.00" lane="b_0" slope="0.00" signals="0"/>
+        <vehicle id="v0" x="853.00" y="623.00" z="0.00" angle="48.23" type="DEFAULT_VEHTYPE" speed="0.00" pos="260.00" lane="b_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="78.00">
         <vehicle id="v0" x="830.06" y="625.96" z="61.00" angle="18.70" type="DEFAULT_VEHTYPE" speed="1.10" pos="261.10" lane="b_0" slope="1.03" signals="0"/>
