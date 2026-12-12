@@ -1,0 +1,15 @@
+<additional>
+    <inductionLoop id="step" lane="1fi_0" pos="10" file="NUL">
+        <param key="hotkey" value="d"/>
+    </inductionLoop>
+    <inductionLoop id="unused" lane="1fi_0" pos="20" file="NUL">
+        <param key="hotkey" value="q"/>
+    </inductionLoop>
+    <tlLogic id="0" type="static" programID="custom" offset="0">
+        <phase duration="30" state="GGggrrrrGGggrrrr"/>
+        <phase duration="3" state="yyyyrrrryyyyrrrr"/>
+        <phase duration="30" state="rrrrGGggrrrrGGgg"/>
+        <phase duration="3" state="rrrryyyyrrrryyyy"/>
+        <param key="hotkeyAbort" value="b"/>
+    </tlLogic>
+</additional>
