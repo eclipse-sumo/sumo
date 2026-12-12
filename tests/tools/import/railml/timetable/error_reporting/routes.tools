@@ -2,7 +2,7 @@
 
 <!-- generated on 2026-12-11 12:56:23.561805 by Eclipse SUMO railml_importTimetable.py v1_29_0+0212-209ee3cf36f
 <configuration>
-    <infile value="input_data.xml"/>
+    <infile value="input.railml"/>
     <net-file value="input_net.net.xml"/>
     <stop-files value="input_stops.xml"/>
     <date value="20261203"/>

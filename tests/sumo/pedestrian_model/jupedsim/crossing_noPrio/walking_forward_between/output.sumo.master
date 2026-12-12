@@ -1,17 +1,17 @@
 Loading net-file from 'net3.net.xml' ... done (1ms).
 Loading route-files incrementally from 'input_routes.rou.xml'
 Loading done.
-Connected to JuPedSim gRPC server on 'localhost:34699'.
+Connected to JuPedSim gRPC server on 'localhost:47561'.
 Generating initial JuPedSim geometry for pedestrian network ...
  done.
-Simulation version v1_29_0+0136-b6f4fba7ca0a started with time: 0.00.
+Simulation version v1_29_0+0292-bdf88e87b69b started with time: 0.00.
 Simulation ended at time: 2000.00.
 Reason: The final simulation step has been reached.
 Performance:
- Duration: 20.85s
- Real time factor: 95.9371
- UPS: 59.816760
- UPS-Persons: 1170.288291
+ Duration: 22.31s
+ Real time factor: 89.6499
+ UPS: 55.896723
+ UPS-Persons: 1094.759962
 Vehicles:
  Inserted: 43
  Running: 0
@@ -28,7 +28,7 @@ Statistics (avg of 43):
  DepartDelay: 0.00
 Pedestrian Statistics (avg of 60 walks):
  RouteLength: 60.27
- Duration: 203.31
- TimeLoss: 159.91
+ Duration: 203.53
+ TimeLoss: 160.13
 DijkstraRouter answered 60 queries and explored 15.00 edges on average.
-DijkstraRouter spent 0.00s answering queries (0.05ms on average).
+DijkstraRouter spent 0.00s answering queries (0.02ms on average).

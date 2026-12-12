@@ -71,25 +71,39 @@ if __name__ == "__main__":
     op = sumolib.options.ArgumentParser(description="Import a railML scenario as a SUMO simulation")
     op.add_argument("--discard-unused-stops", action="store_true", category="output",
                     help="omit stops not used by the final train routes")
+    op.add_argument("--run", action="store_true",
+                    help="execute the scenario")
     op.add_argument("--date", category="input", default="first",
                      help="define the day(s) to import: 'YYYYMMDD', a range 'YYYYMMDD-YYYYMMDD', "
                      "'first' (first day), 'firstWeek' (up to seven days from the first day) or 'all' (mandatory)")
+    try:
+        options, remaining_args = op.parse_known_args()
+    except (NotImplementedError, ValueError) as e:
+        print(e, file=sys.stderr)
+        sys.exit(1)
 
-    opts = railml_importInfrastructure.get_options(sys.argv[1:], only_known=True, parser=op)
-    opts.bidi = True
-    opts.stopReversals = True
-    opts.waypoints = True
-    opts.allParams = True
+    infra_opts, remaining_args = railml_importInfrastructure.get_options(remaining_args, only_known=True)
+    infra_opts.bidi = True
+    infra_opts.stopReversals = True
+    infra_opts.waypoints = True
+    infra_opts.allParams = True
 
-    if not railml_importInfrastructure.main(opts):
+    if not railml_importInfrastructure.main(infra_opts):
         print("Error: Infrastructure data couldn't be imported as requested. "
               "Try the --verbose option to output more details on the failure.")
         sys.exit(1)
 
-    vehroutes = opts.basename + ".rou.xml"
-    tt_Args = sys.argv[1:] + ["-n", opts.net, "-a", opts.stp, "-o", vehroutes,
-                               "--write-routes",
-                               "--date", opts.date]
+    # all options that are already consumed by importer.py or railml_importInfrastructure must be set again
+    common_opts = infra_opts.infile + ["--date", options.date]
+    if infra_opts.verbose:
+        common_opts += ["-v"]
+    if infra_opts.waypoints:
+        common_opts += ["--waypoints"]
+
+    vehroutes = infra_opts.basename + ".rou.xml"
+    tt_Args = remaining_args + common_opts + ["-n", infra_opts.net, "-a", infra_opts.stp, "-o", vehroutes,
+                               "--write-routes"]
+
     tt_opts = railml_importTimetable.get_options(tt_Args, True)
     tt_opts.waypoints = True
     prio_factor = 5 if tt_opts.rpFactor is None else tt_opts.rpFactor
@@ -100,15 +114,14 @@ if __name__ == "__main__":
         sys.exit(1)
 
     # compute preferred directions (new network)
-    prioNet = sumolib.miscutils.getBaseName(opts.net) + '_prios.net.xml'
-    subprocess.call([sys.executable, PATCHPRIOS, "-n", opts.net, "-s", opts.stp, "-r", vehroutes, "-o", prioNet])
+    prioNet = sumolib.miscutils.getBaseName(infra_opts.net) + '_prios.net.xml'
+    subprocess.call([sys.executable, PATCHPRIOS, "-n", infra_opts.net, "-s", infra_opts.stp, "-r", vehroutes, "-o", prioNet])
 
     # import timetable again
-    vehroutes2 = opts.basename + "2.rou.xml"
-    tt_args2 = sys.argv[1:] + ["-n", prioNet, "-a", opts.stp, "-o", vehroutes2,
+    vehroutes2 = infra_opts.basename + "2.rou.xml"
+    tt_args2 = remaining_args + common_opts + ["-n", prioNet, "-a", infra_opts.stp, "-o", vehroutes2,
                                "--write-routes",
-                               "--no-validate",  # having warning on the first round is sufficient
-                               "--date", opts.date]
+                               "--no-validate"]  # having warning on the first round is sufficient
     if tt_opts.rpFactor is None:
         tt_args2 += ['--priority-factor', str(prio_factor)]
     tt_opts2 = railml_importTimetable.get_options(tt_args2, True)
@@ -120,10 +133,10 @@ if __name__ == "__main__":
     for v in sumolib.xml.parse_fast(vehroutes2, "vehicle", ["depart"]):
         begin = v.depart
         break
-    stop_file = opts.stp
-    if opts.discard_unused_stops:
-        write_used_stops(opts.stp, vehroutes2, stop_file)
-    config = opts.basename + ".sumocfg"
+    stop_file = infra_opts.stp
+    if options.discard_unused_stops:
+        write_used_stops(infra_opts.stp, vehroutes2, stop_file)
+    config = infra_opts.basename + ".sumocfg"
     subprocess.call([SUMO, "-C", config, "-n", prioNet,
                      "-a", ",".join([stop_file, vehroutes2]),
                      "-b", begin,
@@ -133,6 +146,6 @@ if __name__ == "__main__":
                      "--time-to-teleport.railsignal-deadlock", "300",
                      ])
 
-    if "--run" in sys.argv:
+    if options.run:
         subprocess.call([SUMO, "-c", config, "-t", "--stop-output", "stopinfo.xml"])
 
