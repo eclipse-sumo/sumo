@@ -43,9 +43,12 @@ NWWriter_MATSim::writeNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     if (!oc.isSet("matsim-output")) {
         return;
     }
+    const bool writeGeometry = oc.getBool("matsim-output.geometry");
+    const double capacityPerLane = oc.exists("lanes-from-capacity.norm") ? oc.getFloat("lanes-from-capacity.norm") : 1800.;
     OutputDevice& device = OutputDevice::getDevice(oc.getString("matsim-output"));
     device << "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n";
-    device << "<!DOCTYPE network SYSTEM \"http://www.matsim.org/files/dtd/network_v1.dtd\">\n\n";
+    device << "<!DOCTYPE network SYSTEM \"http://www.matsim.org/files/dtd/network_v"
+           << (writeGeometry ? 2 : 1) << ".dtd\">\n\n";
     device << "<network name=\"NAME\">\n"; // !!! name
     // write nodes
     device << "   <nodes>\n";
@@ -53,8 +56,11 @@ NWWriter_MATSim::writeNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     for (std::map<std::string, NBNode*>::const_iterator i = nc.begin(); i != nc.end(); ++i) {
         device << "      <node id=\"" << (*i).first
                << "\" x=\"" << (*i).second->getPosition().x()
-               << "\" y=\"" << (*i).second->getPosition().y()
-               << "\"/>\n";
+               << "\" y=\"" << (*i).second->getPosition().y() << '"';
+        if (writeGeometry && (*i).second->getPosition().z() != 0) {
+            device << " z=\"" << (*i).second->getPosition().z() << '"';
+        }
+        device << "/>\n";
     }
     device << "   </nodes>\n";
     // write edges
@@ -65,10 +71,21 @@ NWWriter_MATSim::writeNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                << "\" from=\"" << (*i).second->getFromNode()->getID()
                << "\" to=\"" << (*i).second->getToNode()->getID()
                << "\" length=\"" << (*i).second->getLoadedLength()
-               << "\" capacity=\"" << (oc.getFloat("lanes-from-capacity.norm") * (*i).second->getNumLanes())
+               << "\" capacity=\"" << (capacityPerLane * (*i).second->getNumLanes())
                << "\" freespeed=\"" << (*i).second->getSpeed()
-               << "\" permlanes=\"" << (*i).second->getNumLanes()
-               << "\"/>\n";
+               << "\" permlanes=\"" << (*i).second->getNumLanes() << '"';
+        const PositionVector& shape = (*i).second->getGeometry();
+        if (writeGeometry && (shape.size() != 2 || shape.front() != (*i).second->getFromNode()->getPosition()
+                              || shape.back() != (*i).second->getToNode()->getPosition())) {
+            device << ">\n"
+                   << "         <attributes>\n"
+                   << "            <attribute name=\"sumo:shape\" class=\"java.lang.String\">"
+                   << (*i).second->getGeometry() << "</attribute>\n"
+                   << "         </attributes>\n"
+                   << "      </link>\n";
+        } else {
+            device << "/>\n";
+        }
     }
     device << "   </links>\n";
     //

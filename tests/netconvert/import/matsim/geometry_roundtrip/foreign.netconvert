@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE network SYSTEM "http://www.matsim.org/files/dtd/network_v2.dtd">
+
+<network name="NAME">
+   <nodes>
+      <node id="a" x="0.00" y="0.00" z="1.00"/>
+      <node id="b" x="100.00" y="0.00" z="4.00"/>
+      <node id="c" x="200.00" y="0.00" z="4.00"/>
+      <node id="d" x="300.00" y="0.00" z="4.00"/>
+   </nodes>
+   <links capperiod="01:00:00">
+      <link id="bend" from="a" to="b" length="91.03" capacity="1800.00" freespeed="13.89" permlanes="1">
+         <attributes>
+            <attribute name="sumo:shape" class="java.lang.String">3.00,1.00,1.00 50.00,21.00,2.00 96.00,12.00,4.00</attribute>
+         </attributes>
+      </link>
+      <link id="next" from="b" to="c" length="81.82" capacity="1800.00" freespeed="13.89" permlanes="1">
+         <attributes>
+            <attribute name="sumo:shape" class="java.lang.String">108.00,14.00,4.00 190.00,15.00,4.00</attribute>
+         </attributes>
+      </link>
+      <link id="straight" from="c" to="d" length="100.00" capacity="1800.00" freespeed="13.89" permlanes="1"/>
+   </links>
+</network>
