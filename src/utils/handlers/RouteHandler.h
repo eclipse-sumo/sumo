@@ -53,6 +53,11 @@ public:
     /// @brief build vType
     virtual bool buildVType(const CommonXMLStructure::SumoBaseObject* sumoBaseObject, const SUMOVTypeParameter& vTypeParameter) = 0;
 
+    /// @brief Resolve the base type for a named vType with refId
+    virtual const SUMOVTypeParameter* getVTypeParameter(const std::string& /* id */) {
+        return nullptr;
+    }
+
     /// @brief build vType ref
     virtual bool buildVTypeRef(const CommonXMLStructure::SumoBaseObject* sumoBaseObject, const std::string& vTypeID, const double probability) = 0;
 
