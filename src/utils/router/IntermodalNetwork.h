@@ -559,7 +559,9 @@ public:
                                 fwdSplit, backSplit
                             }) {
                         if (transferCarWalk) {
-                            _AccessEdge* access = new _AccessEdge(myNumericalID++, beforeSplit, conn, length);
+                            // A taxi with a stop-based transfer must pass through the stop.
+                            _AccessEdge* access = new _AccessEdge(myNumericalID++, beforeSplit, conn, length,
+                                                                SVC_IGNORING, SVC_IGNORING, -1, transferTaxiWalk);
                             addEdge(access);
                             beforeSplit->addSuccessor(access);
                             access->addSuccessor(conn);
