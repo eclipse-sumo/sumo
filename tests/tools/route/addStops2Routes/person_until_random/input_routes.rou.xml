@@ -1,0 +1,5 @@
+<routes>
+    <vehicle id="car" depart="0"><route edges="SC CN"/></vehicle>
+    <person id="p0" depart="1"><walk edges="SC CN"/></person>
+    <person id="p1" depart="2"><walk edges="SC CN"/></person>
+</routes>
