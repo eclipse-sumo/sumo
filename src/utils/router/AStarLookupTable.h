@@ -184,21 +184,28 @@ public:
             } else if (st.size() == 4) {
                 // legacy style landmark table
                 const std::string lm = st.get(0);
+                const auto landmark = myLandmarks.find(lm);
+                if (landmark == myLandmarks.end()) {
+                    throw ProcessError(TLF("Lookup table data for undeclared landmark edge '%'.", lm));
+                }
                 const std::string edge = st.get(1);
-                if (numericID[edge] != (int)myFromLandmarkDists[myLandmarks[lm]].size()) {
+                const auto edgeIndex = numericID.find(edge);
+                const int index = landmark->second;
+                if (edgeIndex == numericID.end() || edgeIndex->second != (int)myFromLandmarkDists[index].size()) {
                     throw ProcessError(TLF("Unknown or unordered edge '%' in landmark file.", edge));
                 }
                 const double distFrom = StringUtils::toDouble(st.get(2));
                 const double distTo = StringUtils::toDouble(st.get(3));
-                myFromLandmarkDists[myLandmarks[lm]].push_back(distFrom);
-                myToLandmarkDists[myLandmarks[lm]].push_back(distTo);
+                myFromLandmarkDists[index].push_back(distFrom);
+                myToLandmarkDists[index].push_back(distTo);
                 haveData = true;
             } else {
                 const std::string edge = st.get(0);
                 if ((int)st.size() != 2 * numLandMarks + 1) {
                     throw ProcessError(TLF("Broken landmark file, unexpected number of entries (%) for edge '%'.", st.size() - 1, edge));
                 }
-                if (numericID[edge] != (int)myFromLandmarkDists[0].size()) {
+                const auto edgeIndex = numericID.find(edge);
+                if (edgeIndex == numericID.end() || edgeIndex->second != (int)myFromLandmarkDists[0].size()) {
                     throw ProcessError(TLF("Unknown or unordered edge '%' in landmark file.", edge));
                 }
                 for (int i = 0; i < numLandMarks; i++) {
@@ -214,6 +221,16 @@ public:
             WRITE_WARNINGF("No landmarks in '%', falling back to standard A*.", filename);
             return;
         }
+        const int numEdges = (int)edges.size() - myFirstNonInternal;
+        // Validate every populated distance vector before starting any routing workers.
+        for (int i = 0; i < numLandMarks; ++i) {
+            const auto& distances = myFromLandmarkDists[i];
+            if (!distances.empty() && (int)distances.size() != numEdges) {
+                const std::string tazWarning = haveTaz ? " Make sure that any used taz or junction-taz definitions are loaded when generating the table" : "";
+                throw ProcessError(TLF("Not all network edges were found in the lookup table '%' for landmark edge '%'.%",
+                                       filename, landmarks[i]->getID(), tazWarning));
+            }
+        }
 #ifdef HAVE_FOX
         MFXWorkerThread::Pool threadPool;
         std::vector<RoutingTask*> currentTasks;
@@ -222,15 +239,10 @@ public:
             WRITE_MESSAGE(TL("Calculating new lookup table."));
         }
         for (int i = 0; i < numLandMarks; ++i) {
-            if ((int)myFromLandmarkDists[i].size() != (int)edges.size() - myFirstNonInternal) {
+            if (myFromLandmarkDists[i].empty()) {
                 const E* const landmark = landmarks[i];
                 if (haveData) {
-                    if (myFromLandmarkDists[i].empty()) {
-                        WRITE_WARNINGF(TL("No lookup table for landmark edge '%', recalculating."), landmark->getID());
-                    } else {
-                        const std::string tazWarning = haveTaz ? " Make sure that any used taz or junction-taz definitions are loaded when generating the table" : "";
-                        throw ProcessError(TLF("Not all network edges were found in the lookup table '%' for landmark edge '%'.%", filename, landmark->getID(), tazWarning));
-                    }
+                    WRITE_WARNINGF(TL("No lookup table for landmark edge '%', recalculating."), landmark->getID());
                 }
 #ifdef HAVE_FOX
                 if (maxNumThreads > 0) {
@@ -269,7 +281,7 @@ public:
         int taskIndex = 0;
 #endif
         for (int i = 0; i < numLandMarks; ++i) {
-            if ((int)myFromLandmarkDists[i].size() != (int)edges.size() - myFirstNonInternal) {
+            if (myFromLandmarkDists[i].empty()) {
                 const E* landmark = landmarks[i];
                 const double lmCost = router->recomputeCosts({landmark}, defaultVehicle, 0);
                 int unreachableFrom = 0;
