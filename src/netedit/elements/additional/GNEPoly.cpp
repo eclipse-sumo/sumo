@@ -19,6 +19,7 @@
 // GUIPolygon and NLHandler)
 /****************************************************************************/
 
+#include <utils/common/FileHelpers.h>
 #include <utils/sysframe/XMLHelpers.h>
 
 #include <netedit/changes/GNEChange_Attribute.h>
@@ -216,7 +217,8 @@ GNEPoly::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_ANGLE, getShapeNaviDegree());
     }
     if (getShapeImgFile() != DEFAULT_IMG_FILE) {
-        device.writeAttr(SUMO_ATTR_IMGFILE, getShapeImgFile());
+        device.writeAttr(SUMO_ATTR_IMGFILE,
+                         FileHelpers::fixRelativeFileReference(getShapeImgFile(), getFileBucket()->getFilename(), false));
     }
 
     XMLHelpers::writeParams(device, *this);

@@ -18,6 +18,7 @@
 // A class for visualizing and editing POIS in netedit
 /****************************************************************************/
 
+#include <utils/common/FileHelpers.h>
 #include <utils/sysframe/XMLHelpers.h>
 
 #include <netedit/changes/GNEChange_Attribute.h>
@@ -174,6 +175,10 @@ GNEPOI::writeAdditional(OutputDevice& device) const {
     }
     // write shape attributes
     writeShapeAttributes(device, RGBColor::RED, Shape::DEFAULT_LAYER_POI);
+    if (getShapeImgFile() != Shape::DEFAULT_IMG_FILE) {
+        device.writeAttr(SUMO_ATTR_IMGFILE,
+                         FileHelpers::fixRelativeFileReference(getShapeImgFile(), getFileBucket()->getFilename(), false));
+    }
     // width
     if (myWidth != Shape::DEFAULT_IMG_WIDTH) {
         device.writeAttr(SUMO_ATTR_WIDTH, myWidth);
