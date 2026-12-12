@@ -194,6 +194,7 @@ title: ChangeLog
   - NEMA controller: new parameter *reservicePhases* serves a coordinated phase again in the same cycle when its lagging left turn gaps out. [documentation](Simulation/NEMA.md#leading_and_lagging_left_turns) #18453
   - vType attribute 'acceleration' can now be used to scale the acceleration computed from traction and resistance for carFollowModel 'Rail' #13054
   - Option **--device.fcd-replay.file** is now officially supported for replaying recored trajectories (though experimental support started in 1.20.0) #1922
+  - Taxis now keep stops at charging stations that serve no customer (from the route, TraCI or the stationfinder device) when they are dispatched and when the last customer leaves. The idle algorithm waits until these stops are reached. The previous behavior can be restored with vType/vehicle param `device.taxi.keepChargingStops="false"`. [documentation](Simulation/Taxi.md#charging_stops) #15586
   - speedup
     - Improved speed of computing safety interlocks when loading new train routes #18387-
     - Taxi dispatch algorithm "greedyClosest" now runs much faster #7668
@@ -238,6 +239,7 @@ title: ChangeLog
   - Can now modify W99 model params #15421
   - `traci.parkingarea.getParameter` now supports "capacity", "occupancy", "reservationCount" and "reservationIDs" #18632
   - `traci.rerouter.setParameter` and `getParamter` now support "probability" #12110
+  - Taxi parameter `device.taxi.keepChargingStops` can be retrieved and set with `vehicle.getParameter` and `vehicle.setParameter` #15586
 
 - tools
   - osmWebWizard.py: added option **--language** to localize the web UI #13081
