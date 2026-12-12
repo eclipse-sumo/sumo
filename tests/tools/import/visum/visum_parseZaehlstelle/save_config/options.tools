@@ -1,0 +1,1 @@
+net.net.xml data/visum.net pois.add.xml -C out.toolcfg tools/import/visum/visum_parseZaehlstelle.py
