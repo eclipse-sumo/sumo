@@ -333,24 +333,41 @@ RORouteDef::repairCurrentRoute(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
                         }
                     }
                     if (needBacktrack) {
+                        const auto reportUnreachableMandatoryEdge = [&](const ROEdge* target) {
+                            const ROEdge* const buffer = target->getBidiEdge();
+                            const bool isStop = nextMandatory != mandatory.end() && nextMandatory->edge == target
+                                                && nextMandatory->pos >= 0 && nextMandatory + 1 != mandatory.end();
+                            if (!ok && isStop && isRailway(veh.getVClass()) && buffer != nullptr
+                                    && veh.getLength() > buffer->getLength()
+                                    && target->getPredecessors().size() == 1 && target->getPredecessors().front() == buffer
+                                    && buffer->isConnectedTo(*target, veh.getVClass())
+                                    && !buffer->prohibits(&veh, hasRestrictions)
+                                    && oc.getFloat("weights.reversal-penalty") >= 0) {
+                                mh->informf(TL("Train '%' cannot reach the stop on edge '%'. Its only incoming connection reverses on edge '%' (% m), which is shorter than the train (% m)."),
+                                            veh.getID(), target->getID(), buffer->getID(), toString(buffer->getLength()), toString(veh.getLength()));
+                            } else {
+                                mh->informf(TL("Mandatory edge '%' not reachable by vehicle '%'."),
+                                            target->getID(), veh.getID());
+                            }
+                        };
                         if (backtrackStepwise) {
                             if (canBacktrack) {
                                 newEdges.resize(numEdgesBefore);
                                 newEdges.push_back(last);
                                 const ROEdge* failedTarget = *i;
                                 if (!backTrackStepwise(router, i, iMandatory, backTrackable, newEdges, veh, begin, checkDetour, maxDetourFactor)) {
-                                    mh->informf(TL("Mandatory edge '%' not reachable by vehicle '%'."), failedTarget->getID(), veh.getID());
+                                    reportUnreachableMandatoryEdge(failedTarget);
                                     return false;
                                 }
                             } else if (!ok) {
-                                mh->informf(TL("Mandatory edge '%' not reachable by vehicle '%'."), (*i)->getID(), veh.getID());
+                                reportUnreachableMandatoryEdge(*i);
                                 return false;
                             } else if ((int)newEdges.size() - 1 != backTrackable.back()) {
                                 backTrackable.push_back((int)newEdges.size() - 1);
                             }
                         } else if (!ok) {
                             if (lastMandatory >= (int)newEdges.size() || last == newEdges[lastMandatory] || !backTrack(router, i, lastMandatory, nextMandatory->edge, newEdges, veh, begin)) {
-                                mh->informf(TL("Mandatory edge '%' not reachable by vehicle '%'."), (*i)->getID(), veh.getID());
+                                reportUnreachableMandatoryEdge(*i);
                                 return false;
                             }
                         } else {
