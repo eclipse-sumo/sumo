@@ -28,14 +28,12 @@ import sys
 import io
 from xml.sax import saxutils
 from collections import defaultdict, namedtuple
-import pandas as pd
 
 sys.path.append(os.path.join(os.environ["SUMO_HOME"], "tools"))
 import sumolib  # noqa
 from sumolib.miscutils import humanReadableTime  # noqa
 import traceExporter  # noqa
-import gtfsutils  # noqa
-from gtfsutils import OSM2SUMO_MODES, GTFS2OSM_MODES  # noqa
+from gtfsmodes import OSM2SUMO_MODES, GTFS2OSM_MODES  # noqa
 
 
 def add_options():
@@ -105,6 +103,10 @@ def dataAvailable(options):
 
 
 def groupRoutes(options, full_data_merged):
+    import pandas as pd
+
+    import gtfsutils
+
     Stop = namedtuple("Stop", ["lon", "lat", "arrival", "until", "name", "gtfsid",
                                "block", "fareZone", "fareSymbol", "startFare", "fcdtime"])
     vehicles = defaultdict(list)  # mode -> [(trip_id, route, type, depart, line, params), ...]
@@ -248,6 +250,8 @@ def writeVehicles(options, vehicles):
 
 
 def main(options):
+    import gtfsutils
+
     full_data_merged = gtfsutils.loadGTFS(options)
     if full_data_merged.empty:
         return False
