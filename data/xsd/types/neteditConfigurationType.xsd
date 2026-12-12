@@ -228,28 +228,28 @@
             <xsd:element name="tls.guess-signals" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="tls.guess-signals.dist" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="tls.guess-signals.slack" type="intOptionType" minOccurs="0"/>
-            <xsd:element name="tls.cycle.time" type="intOptionType" minOccurs="0"/>
-            <xsd:element name="tls.green.time" type="intOptionType" minOccurs="0"/>
+            <xsd:element name="tls.cycle.time" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="tls.green.time" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="tls.yellow.min-decel" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="tls.yellow.patch-small" type="boolOptionType" minOccurs="0"/>
-            <xsd:element name="tls.yellow.time" type="intOptionType" minOccurs="0"/>
-            <xsd:element name="tls.red.time" type="intOptionType" minOccurs="0"/>
-            <xsd:element name="tls.allred.time" type="intOptionType" minOccurs="0"/>
+            <xsd:element name="tls.yellow.time" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="tls.red.time" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="tls.allred.time" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="tls.minor-left.max-speed" type="floatOptionType" minOccurs="0"/>
-            <xsd:element name="tls.left-green.time" type="intOptionType" minOccurs="0"/>
-            <xsd:element name="tls.nema.vehExt" type="intOptionType" minOccurs="0"/>
-            <xsd:element name="tls.nema.yellow" type="intOptionType" minOccurs="0"/>
-            <xsd:element name="tls.nema.red" type="intOptionType" minOccurs="0"/>
-            <xsd:element name="tls.crossing-min.time" type="intOptionType" minOccurs="0"/>
-            <xsd:element name="tls.crossing-clearance.time" type="intOptionType" minOccurs="0"/>
-            <xsd:element name="tls.scramble.time" type="intOptionType" minOccurs="0"/>
+            <xsd:element name="tls.left-green.time" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="tls.nema.vehExt" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="tls.nema.yellow" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="tls.nema.red" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="tls.crossing-min.time" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="tls.crossing-clearance.time" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="tls.scramble.time" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="tls.half-offset" type="strArrayOptionType" minOccurs="0"/>
             <xsd:element name="tls.quarter-offset" type="strArrayOptionType" minOccurs="0"/>
             <xsd:element name="tls.default-type" type="strOptionType" minOccurs="0"/>
             <xsd:element name="tls.layout" type="strOptionType" minOccurs="0"/>
             <xsd:element name="tls.no-mixed" type="boolOptionType" minOccurs="0"/>
-            <xsd:element name="tls.min-dur" type="intOptionType" minOccurs="0"/>
-            <xsd:element name="tls.max-dur" type="intOptionType" minOccurs="0"/>
+            <xsd:element name="tls.min-dur" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="tls.max-dur" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="tls.group-signals" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="tls.ungroup-signals" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="tls.rebuild" type="boolOptionType" minOccurs="0"/>
