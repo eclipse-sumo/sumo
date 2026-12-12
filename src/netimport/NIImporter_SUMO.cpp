@@ -21,6 +21,7 @@
 // Importer for networks stored in SUMO format
 /****************************************************************************/
 #include <config.h>
+#include <cmath>
 #include <string>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/StringUtils.h>
@@ -29,10 +30,10 @@
 #include <utils/common/FileHelpers.h>
 #include <utils/common/ToString.h>
 #include <utils/common/StringUtils.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/xml/XMLSubSys.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/geom/GeomConvHelper.h>
 #include <utils/options/OptionsCont.h>
 #include <netbuild/NBEdge.h>
@@ -169,6 +170,7 @@ NIImporter_SUMO::_loadNetwork(OptionsCont& oc) {
         e->setLoadedLength(ed->length);
         e->updateParameters(ed->getParametersMap());
         e->setDistance(ed->distance);
+        e->setGrade(ed->grade);
         if (!myNetBuilder.getEdgeCont().insert(e)) {
             WRITE_ERRORF(TL("Could not insert edge '%'."), ed->id);
             delete e;
@@ -179,6 +181,7 @@ NIImporter_SUMO::_loadNetwork(OptionsCont& oc) {
             ed->builtEdge->setEdgeStopOffset(-1, ed->edgeStopOffset);
             ed->builtEdge->setBidi(ed->bidi != "");
             ed->builtEdge->setRoutingType(ed->routingType);
+            ed->builtEdge->setCurvature(ed->curvature);
         }
     }
     // assign further lane attributes (edges are built)
@@ -614,6 +617,14 @@ NIImporter_SUMO::addEdge(const SUMOSAXAttributes& attrs) {
     myCurrentEdge->priority = attrs.getOpt<int>(SUMO_ATTR_PRIORITY, id.c_str(), ok, -1);
     myCurrentEdge->type = attrs.getOpt<std::string>(SUMO_ATTR_TYPE, id.c_str(), ok, "");
     myCurrentEdge->routingType = attrs.getOpt<std::string>(SUMO_ATTR_ROUTINGTYPE, id.c_str(), ok, "");
+    if (attrs.hasAttribute(SUMO_ATTR_CURVATURE)) {
+        const double curvature = attrs.get<double>(SUMO_ATTR_CURVATURE, id.c_str(), ok);
+        if (ok && std::isfinite(curvature)) {
+            myCurrentEdge->curvature = curvature;
+        } else if (ok) {
+            WRITE_ERRORF(TL("Curvature for edge '%' must be finite."), id);
+        }
+    }
     myCurrentEdge->shape = attrs.getOpt<PositionVector>(SUMO_ATTR_SHAPE, id.c_str(), ok, PositionVector());
     NBNetBuilder::transformCoordinates(myCurrentEdge->shape, true, myLocation);
     myCurrentEdge->length = attrs.getOpt<double>(SUMO_ATTR_LENGTH, id.c_str(), ok, NBEdge::UNSPECIFIED_LOADED_LENGTH);
@@ -621,6 +632,16 @@ NIImporter_SUMO::addEdge(const SUMOSAXAttributes& attrs) {
     myCurrentEdge->streetName = attrs.getOpt<std::string>(SUMO_ATTR_NAME, id.c_str(), ok, "");
     myCurrentEdge->distance = attrs.getOpt<double>(SUMO_ATTR_DISTANCE, id.c_str(), ok, 0);
     myCurrentEdge->bidi = attrs.getOpt<std::string>(SUMO_ATTR_BIDI, id.c_str(), ok, "");
+    if (attrs.hasAttribute(SUMO_ATTR_GRADE)) {
+        const double grade = attrs.get<double>(SUMO_ATTR_GRADE, id.c_str(), ok);
+        if (ok) {
+            if (std::isfinite(grade)) {
+                myCurrentEdge->grade = grade;
+            } else {
+                WRITE_ERRORF(TL("Grade for edge '%' must be finite."), id);
+            }
+        }
+    }
     if (myCurrentEdge->streetName != "" && OptionsCont::getOptions().isDefault("output.street-names")) {
         OptionsCont::getOptions().set("output.street-names", "true");
     }
@@ -708,7 +729,7 @@ NIImporter_SUMO::addLane(const SUMOSAXAttributes& attrs) {
 
 void
 NIImporter_SUMO::addStopOffsets(const SUMOSAXAttributes& attrs, bool& ok) {
-    const StopOffset offset(attrs, ok);
+    const StopOffset offset = attrs.getStopOffset(ok);
     if (!ok) {
         return;
     }

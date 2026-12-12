@@ -1,0 +1,3 @@
+input_data.xml -o out --no-geo --all-params 
+--waypoints
+tools/import/railml/railml_importInfrastructure.py

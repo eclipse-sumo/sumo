@@ -21,13 +21,15 @@
 // Exporter writing networks using XML (native input) format
 /****************************************************************************/
 #include <config.h>
+
 #include <algorithm>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/ToString.h>
 #include <utils/common/StringUtils.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/iodevices/OutputDevice.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/common/iodevices/OutputDevice.h>
+#include <utils/sysframe/GeoConvHelper.h>
+#include <utils/sysframe/XMLHelpers.h>
 #include <netbuild/NBEdge.h>
 #include <netbuild/NBEdgeCont.h>
 #include <netbuild/NBNode.h>
@@ -175,7 +177,7 @@ NWWriter_XML::writeNodes(const OptionsCont& oc, const std::string& prefix, NBNod
         device.writeOptionalAttr(SUMO_ATTR_FRINGE, toString(n->getFringeType()), n->getFringeType() == FringeType::DEFAULT);
         device.writeOptionalAttr(SUMO_ATTR_ROUNDABOUT, toString(n->getRoundaboutType()), n->getRoundaboutType() == RoundaboutType::DEFAULT);
         device.writeOptionalAttr(SUMO_ATTR_NAME, StringUtils::escapeXML(n->getName()), n->getName() == "");
-        n->writeParams(device);
+        XMLHelpers::writeParams(device, *n);
         device.closeTag();
     }
     device.close();
@@ -211,6 +213,10 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
     cdevice.writeXMLHeader("connections", "connections_file.xsd", attrs);
     const bool writeNames = oc.getBool("output.street-names");
     const bool writeLanes = oc.getBool("plain-output.lanes");
+    // Tabular output derives columns from the first edge.
+    const bool gradeColumn = !edevice.isXML() && std::any_of(ec.begin(), ec.end(), [](const auto& item) {
+        return item.second->getGrade().has_value();
+    });
 
     // write network offsets and projection to allow reconstruction of original coordinates at least for geo-referenced networks
     if (!useGeo && gch.usingGeoProjection()) {
@@ -229,11 +235,15 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
         // write the type if given
         edevice.writeOptionalAttr(SUMO_ATTR_TYPE, e->getTypeID(), e->getTypeID() == "");
         edevice.writeOptionalAttr(SUMO_ATTR_ROUTINGTYPE, e->getRoutingType(), e->getRoutingType() == "");
+        NWWriter_SUMO::writeCurvature(edevice, *e);
         edevice.writeAttr(SUMO_ATTR_NUMLANES, e->getNumLanes());
         edevice.writeOptionalAttr(SUMO_ATTR_SPEED, e->getSpeed(), e->hasLaneSpecificSpeed());
         edevice.writeOptionalAttr(SUMO_ATTR_FRICTION, e->getFriction(), e->getFriction() == NBEdge::UNSPECIFIED_FRICTION || e->hasLaneSpecificFriction());
         // write non-default geometry
         NWWriter_SUMO::writeShape(edevice, gch, e->getGeometry(), SUMO_ATTR_SHAPE, useGeo, geoAccuracy, !e->hasDefaultGeometry());
+        if (const auto grade = e->getGrade(); grade || gradeColumn) {
+            edevice.writeOptionalAttr(SUMO_ATTR_GRADE, grade.value_or(0.), !grade);
+        }
         // write the spread type if not default ("right")
         edevice.writeOptionalAttr(SUMO_ATTR_SPREADTYPE, toString(e->getLaneSpreadFunction()), e->getLaneSpreadFunction() == defaultSpread);
         // write the length if it was specified
@@ -242,7 +252,7 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
         edevice.writeOptionalAttr(SUMO_ATTR_WIDTH, e->getLaneWidth(), e->getLaneWidth() == NBEdge::UNSPECIFIED_WIDTH || e->hasLaneSpecificWidth());
         edevice.writeOptionalAttr(SUMO_ATTR_ENDOFFSET, e->getEndOffset(), e->getEndOffset() == NBEdge::UNSPECIFIED_OFFSET || e->hasLaneSpecificEndOffset());
         // SVC_UNSPECIFIED is here a shortcut for do not write
-        writePermissions(edevice, e->hasLaneSpecificPermissions() ? SVC_UNSPECIFIED : e->getPermissions(0));
+        XMLHelpers::writePermissions(edevice, e->hasLaneSpecificPermissions() ? SVC_UNSPECIFIED : e->getPermissions(0));
         if (!e->hasLaneSpecificStopOffsets() && e->getEdgeStopOffset().isDefined()) {
             NWWriter_SUMO::writeStopOffsets(edevice, e->getEdgeStopOffset());
         }
@@ -256,8 +266,8 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
             for (const NBEdge::Lane& lane : e->getLanes()) {
                 edevice.openTag(SUMO_TAG_LANE);
                 edevice.writeAttr(SUMO_ATTR_INDEX, idx++);
-                writePermissions(edevice, e->hasLaneSpecificPermissions() || writeLanes ? lane.permissions : SVC_UNSPECIFIED);
-                writePreferences(edevice, lane.preferred);
+                XMLHelpers::writePermissions(edevice, e->hasLaneSpecificPermissions() || writeLanes ? lane.permissions : SVC_UNSPECIFIED);
+                XMLHelpers::writePreferences(edevice, lane.preferred);
                 edevice.writeOptionalAttr(SUMO_ATTR_WIDTH, lane.width, lane.width == NBEdge::UNSPECIFIED_WIDTH || !(e->hasLaneSpecificWidth() || writeLanes));
                 edevice.writeOptionalAttr(SUMO_ATTR_ENDOFFSET, lane.endOffset, lane.endOffset == NBEdge::UNSPECIFIED_OFFSET || !(e->hasLaneSpecificEndOffset() || writeLanes));
                 edevice.writeOptionalAttr(SUMO_ATTR_SPEED, lane.speed, !(e->hasLaneSpecificSpeed() || writeLanes));
@@ -273,12 +283,12 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
                     edevice.writeAttr(SUMO_ATTR_LANE, lane.oppositeID);
                     edevice.closeTag();
                 }
-                lane.writeParams(edevice);
+                XMLHelpers::writeParams(edevice, lane);
                 NWWriter_SUMO::writeStopOffsets(edevice, lane.laneStopOffset);
                 edevice.closeTag();
             }
         }
-        e->writeParams(edevice);
+        XMLHelpers::writeParams(edevice, *e);
         edevice.closeTag();
         // write this edge's connections to the connections-files
         const std::vector<NBEdge::Connection> connections = e->getConnections();
@@ -328,7 +338,7 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
             cdevice.writeOptionalAttr(SUMO_ATTR_TLLINKINDEX2, c->customTLIndex2, c->customTLIndex2 == -1);
             NWWriter_SUMO::writeShape(cdevice, gch, c->customShape, SUMO_ATTR_SHAPE, useGeo, geoAccuracy, c->customShape.size() != 0);
             NWWriter_SUMO::writeShape(cdevice, gch, c->outlineShape, SUMO_ATTR_OUTLINESHAPE, useGeo, geoAccuracy, c->outlineShape.size() != 0);
-            c->writeParams(cdevice);
+            XMLHelpers::writeParams(cdevice, *c);
             cdevice.closeTag();
         }
     }

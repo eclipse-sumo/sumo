@@ -163,6 +163,7 @@ this boundary are discarded in these cases.
 | **--ignore-errors** {{DT_BOOL}} | Continue on broken input; *default:* **false** |
 | **--poi-layer-offset** {{DT_FLOAT}} | Adds FLOAT to the layer value for each poi (i.e. to raise it above polygons); *default:* **0** |
 | **--flatten** {{DT_BOOL}} | Remove all z-data; *default:* **false** |
+| **--discard-overrides** {{DT_STR_LIST}} | Discard polygons if any of the given types are present and the typemape is set to discard it (even if other types match); *default:* **highway** |
 
 ### Building Defaults
 
@@ -197,6 +198,7 @@ Options](Basics/Using_the_Command_Line_Applications.md#reporting_options).
 | **--xml-validation.net** {{DT_STR}} | Set schema validation scheme of SUMO network inputs ("never", "local", "auto" or "always"); *default:* **never** |
 | **-W** {{DT_BOOL}}<br> **--no-warnings** {{DT_BOOL}} | Disables output of warnings; *default:* **false** |
 | **--aggregate-warnings** {{DT_INT}} | Aggregate warnings of the same type whenever more than INT occur; *default:* **-1** |
+| **--create-folders** {{DT_BOOL}} | Create missing output directories; *default:* **false** |
 | **-l** {{DT_FILE}}<br> **--log** {{DT_FILE}} | Writes all messages to FILE (implies verbose) |
 | **--message-log** {{DT_FILE}} | Writes all non-error messages to FILE (implies verbose) |
 | **--error-log** {{DT_FILE}} | Writes all warnings and errors to FILE |
