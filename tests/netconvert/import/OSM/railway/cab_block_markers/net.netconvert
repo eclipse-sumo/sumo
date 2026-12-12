@@ -76,10 +76,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="2" type="rail_signal" x="68.64" y="7.54" incLanes="10#0_0" intLanes=":2_0_0" shape="68.68,9.14 68.60,5.94 68.68,9.14">
         <request index="0" response="0" foes="0" cont="0"/>
         <param key="railway:signal:direction" value="forward"/>
+        <param key="virtual" value="true"/>
     </junction>
     <junction id="3" type="rail_signal" x="137.28" y="5.66" incLanes="10#1_0" intLanes=":3_0_0" shape="137.32,7.26 137.24,4.06 137.32,7.26">
         <request index="0" response="0" foes="0" cont="0"/>
         <param key="railway:signal:direction" value="forward"/>
+        <param key="virtual" value="true"/>
     </junction>
     <junction id="4" type="rail_signal" x="205.92" y="3.77" incLanes="10#2_0" intLanes=":4_0_0" shape="205.96,5.37 205.88,2.17 205.96,5.37">
         <request index="0" response="0" foes="0" cont="0"/>
