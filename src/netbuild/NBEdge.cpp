@@ -2787,6 +2787,13 @@ NBEdge::applyTurnSigns() {
     allDirs |= allDirs >> TURN_SIGN_SHIFT_TAXI;
     allDirs |= allDirs >> TURN_SIGN_SHIFT_BICYCLE;
 
+    // Turn signs are ordered from right to left regardless of the lane spread.
+    const double incomingAngle = getAngleAtNode(myTo);
+    std::stable_sort(targets.begin(), targets.end(), [this, incomingAngle](const NBEdge* a, const NBEdge* b) {
+        return NBHelpers::normRelAngle(incomingAngle, a->getAngleAtNode(myTo))
+               > NBHelpers::normRelAngle(incomingAngle, b->getAngleAtNode(myTo));
+    });
+
     if ((allDirs & (int)LinkDirection::NODIR) != 0) {
         targets.push_back(nullptr); // dead end
     }
