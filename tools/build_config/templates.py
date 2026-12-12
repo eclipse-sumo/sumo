@@ -29,6 +29,7 @@ import os
 import re
 import subprocess
 import io
+from concurrent.futures import ThreadPoolExecutor
 from os.path import dirname, join
 
 # list of folders and tools
@@ -352,14 +353,15 @@ def generateTemplate(app, appBin):
     return u'\n\nconst std::string %sTemplate = std::string(R"xml~(%s)xml~");' % (app, template)
 
 
-def _collectOutput(procs, toolPaths, failed, verbose, testFailure):
+def _collectOutput(futures, failed, verbose, testFailure):
     result = u""
-    for p, toolPath in zip(procs, toolPaths):
+    for toolPath, future in futures:
         toolName = os.path.basename(toolPath)[:-3]
         d = os.path.dirname(toolPath)
         result += '\nTemplateTool("%s", "tools/%s", "%s", R"xml~(' % (toolName, toolPath, PATH_MAPPING.get(d, d))
-        stdout, stderr = p.communicate()
-        if p.returncode or stdout == '' or stdout[0] != "<":
+        process = future.result()
+        stdout, stderr = process.stdout, process.stderr
+        if process.returncode or stdout == '' or stdout[0] != "<":
             failed.append(toolPath if testFailure else toolName)
             if verbose:
                 print("Cannot generate tool template for %s: '%s'." % (toolName, stderr), file=sys.stderr)
@@ -376,25 +378,19 @@ def generateToolTemplates(toolDir, toolPaths, verbose, testFailure=False):
     @brief generate tool template
     """
     print("Obtaining tool templates.")
-    procs = []
-    result = u""
     failed = []
-    paths = []
     env = dict(os.environ)
     if "SUMO_HOME" not in env:
         env["SUMO_HOME"] = join(dirname(__file__), '..', '..')
-    for toolPath in toolPaths:
-        toolName = os.path.basename(toolPath)[:-3]
-        if verbose:
-            print("Obtaining '" + toolName + "' tool template.")
-        procs.append(subprocess.Popen([sys.executable, join(toolDir, toolPath), "--save-template", "stdout"], env=env,
-                                      stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True))
-        paths.append(toolPath)
-        if len(procs) == 32:
-            result += _collectOutput(procs, paths, failed, verbose, testFailure)
-            procs = []
-            paths = []
-    result += _collectOutput(procs, paths, failed, verbose, testFailure)
+    with ThreadPoolExecutor(max_workers=32) as executor:
+        futures = []
+        for toolPath in toolPaths:
+            if verbose:
+                print("Obtaining '" + os.path.basename(toolPath)[:-3] + "' tool template.")
+            command = [sys.executable, join(toolDir, toolPath), "--save-template", "stdout"]
+            future = executor.submit(subprocess.run, command, env=env, capture_output=True, text=True)
+            futures.append((toolPath, future))
+        result = _collectOutput(futures, failed, verbose, testFailure)
     if testFailure:
         return failed
     if failed:
