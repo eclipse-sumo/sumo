@@ -1,0 +1,14 @@
+<edges>
+    <edge id="short" from="a" to="b" numLanes="2" speed="10"/>
+    <edge id="-short" from="b" to="a" numLanes="2" speed="10"/>
+    <edge id="long" from="b" to="c" numLanes="2" speed="20">
+        <lane index="1" speed="25"/>
+    </edge>
+    <edge id="-long" from="c" to="b" numLanes="2" speed="20">
+        <lane index="1" speed="25"/>
+    </edge>
+    <edge id="left" from="d" to="e" speed="11"/>
+    <edge id="-left" from="e" to="d" speed="12"/>
+    <edge id="right" from="e" to="f" speed="13"/>
+    <edge id="-right" from="f" to="e" speed="14"/>
+</edges>
