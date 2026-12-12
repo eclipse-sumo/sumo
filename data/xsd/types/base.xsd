@@ -364,34 +364,33 @@
         <xsd:attribute name="offset" type="floatType" use="optional"/>
     </xsd:complexType>
 
+    <xsd:simpleType name="clockTimeType">
+        <xsd:restriction base="xsd:string">
+            <xsd:pattern value="&FloatPattern;:&FloatPattern;:&FloatPattern;(:&FloatPattern;)?"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
     <xsd:simpleType name="signedTimeType">
-        <xsd:union memberTypes="floatType">
-            <xsd:simpleType>
-                <xsd:restriction base="xsd:string">
-                    <xsd:pattern value="&FloatPattern;:&FloatPattern;:&FloatPattern;(:&FloatPattern;)?"/>
-                </xsd:restriction>
-            </xsd:simpleType>
-        </xsd:union>
+        <xsd:union memberTypes="floatType clockTimeType"/>
     </xsd:simpleType>
 
     <xsd:simpleType name="timeType">
-        <xsd:union memberTypes="nonNegativeFloatType">
+        <xsd:union memberTypes="nonNegativeFloatType clockTimeType"/>
+    </xsd:simpleType>
+
+    <xsd:simpleType name="positiveTimeType">
+        <xsd:union memberTypes="positiveFloatType">
             <xsd:simpleType>
-                <xsd:restriction base="xsd:string">
-                    <xsd:pattern value="&FloatPattern;:&FloatPattern;:&FloatPattern;(:&FloatPattern;)?"/>
+                <xsd:restriction base="clockTimeType">
+                    <!-- A clock period must have a nonzero component. -->
+                    <xsd:pattern value="[0-9:.]*[1-9][0-9:.]*"/>
                 </xsd:restriction>
             </xsd:simpleType>
         </xsd:union>
     </xsd:simpleType>
 
     <xsd:simpleType name="timeTypeWithErrorValue">
-        <xsd:union memberTypes="nonNegativeFloatTypeWithErrorValue">
-            <xsd:simpleType>
-                <xsd:restriction base="xsd:string">
-                    <xsd:pattern value="&FloatPattern;:&FloatPattern;:&FloatPattern;(:&FloatPattern;)?"/>
-                </xsd:restriction>
-            </xsd:simpleType>
-        </xsd:union>
+        <xsd:union memberTypes="nonNegativeFloatTypeWithErrorValue clockTimeType"/>
     </xsd:simpleType>
 
     <xsd:simpleType name="idType">
