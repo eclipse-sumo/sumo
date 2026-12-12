@@ -133,6 +133,35 @@ def assign_prefixed_options(args, allowed_programs):
     return prefixed_options, remaining
 
 
+_NEGATIVE_NUMBER = re.compile(r'^-\d+$|^-\d*\.\d+$')
+
+
+def split_prefixed_args(args, allowed_programs, known_options):
+    """Separate the new style options for other programs ('--duarouter-weights.random-factor 2')
+    from the remaining args before argparse sees them. Otherwise argparse treats them as unknown
+    and may hand their values to a positional 'remaining_args' which collects the legacy style
+    ('duarouter--weights.random-factor 2').
+    The token after such an option is taken as its value unless it looks like an option itself
+    (negative numbers count as values)."""
+    prefixed = []
+    remaining = []
+    take_value = False
+    for arg in args:
+        if take_value:
+            take_value = False
+            if not arg.startswith('-') or _NEGATIVE_NUMBER.match(arg):
+                prefixed.append(arg)
+                continue
+        separator_index = arg.find('-', 2)
+        if (arg[:2] == '--' and separator_index != -1 and arg[2:separator_index] in allowed_programs
+                and arg.split('=', 1)[0] not in known_options):
+            prefixed.append(arg)
+            take_value = '=' not in arg
+        else:
+            remaining.append(arg)
+    return prefixed, remaining
+
+
 def get_prefixed_options(options):
     return options._prefixed_options
 
@@ -438,18 +467,23 @@ class ArgumentParser(argparse.ArgumentParser):
                                 # permit negative values and empty strings in cfg files
                                 config_args += ["--" + option.name + "=" + value]
         combined_args = args + config_args + [p for p in pos_args if p is not None]
+        prefixed_args = []
+        if self._allowed_programs:
+            prefixed_args, combined_args = split_prefixed_args(
+                combined_args, self._allowed_programs, self._option_string_actions)
         namespace, unknown_args = argparse.ArgumentParser.parse_known_args(
             self, args=combined_args, namespace=namespace)
 
-        if self._allowed_programs and unknown_args and hasattr(namespace, "remaining_args"):
+        if self._allowed_programs and unknown_args and getattr(namespace, "remaining_args", None):
             # namespace.remaining_args are the legacy method to parse arguments
             # for subprograms (i.e. 'duarouter--weights.random-factor 2')
-            # unknown_args are the new style # # ('--duarouter-weights.random-factor 2')
-            # the default ArgumentParser interprets the first parameter for an
-            # unknown argument as remaining_args and this also creates an
-            # invalid error message when unknown options are parsed
+            # the new style ('--duarouter-weights.random-factor 2') was split off above,
+            # so unknown_args are unknown options; the default ArgumentParser interprets
+            # the first parameter for an unknown argument as remaining_args and this
+            # also creates an invalid error message
             unknown_args.insert(1, namespace.remaining_args[0])
             namespace.remaining_args = []
+        unknown_args = prefixed_args + unknown_args
 
         # print("parse_known_args:\n  args: %s\n  config_args: %s\n  pos_args: %s\n  "
         #       "combined_args: %s\n  remaining_args: %s\n  unknown_args: %s" %
