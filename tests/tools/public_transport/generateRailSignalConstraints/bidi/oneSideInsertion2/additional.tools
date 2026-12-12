@@ -12,4 +12,7 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <railSignalConstraints id="J6">
+        <insertionPredecessor tripId="t1" tl="A" foes="t0"/>   <!-- busStop=-a2 busStop2=j2 priorStop2=a arrival=00:04:04 foeArrival=00:01:55 stopArrival=00:04:20 foeStopArrival=00:02:10 -->
+    </railSignalConstraints>
 </additional>
