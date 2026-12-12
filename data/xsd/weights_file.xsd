@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+    <xsd:include schemaLocation="types/base.xsd"/>
+
+    <xsd:element name="weights">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="interval" minOccurs="0" maxOccurs="unbounded" type="weightIntervalType"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <xsd:complexType name="weightIntervalType">
+        <xsd:sequence>
+            <xsd:element name="edge" minOccurs="0" maxOccurs="unbounded" type="weightEdgeType"/>
+        </xsd:sequence>
+        <xsd:attribute name="begin" use="required" type="timeType"/>
+        <xsd:attribute name="end" use="required" type="timeType"/>
+        <xsd:attribute name="id" use="required" type="xsd:string"/>
+    </xsd:complexType>
+
+    <xsd:complexType name="weightEdgeType">
+        <xsd:attribute name="id" use="required" type="xsd:string"/>
+        <xsd:attribute name="traveltime" use="required" type="nonNegativeFloatType"/>
+        <xsd:attribute name="traveltimeBike" use="optional" type="nonNegativeFloatType"/>
+        <xsd:attribute name="effort" use="optional" type="floatType"/>
+    </xsd:complexType>
+</xsd:schema>
