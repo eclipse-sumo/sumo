@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11 15:11:49.693611 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0229-99a1c321e03
+<configuration>
+    <infile value="input_data.xml"/>
+    <output-basename value="out"/>
+    <bidi value="True"/>
+</configuration>
+-->
+
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="rising" from="rb" to="re" shape="100.0,0.0 600.0,0.0" type="None" distance="100.0" length="500.0">
+    </edge>
+    <edge id="-rising" from="re" to="rb" shape="600.0,0.0 100.0,0.0" type="None" distance="-600.0" length="500.0">
+    </edge>
+    <edge id="falling" from="fb" to="fe" shape="900.0,200.0 400.0,200.0" type="None" distance="-900.0" length="500.0">
+    </edge>
+    <edge id="-falling" from="fe" to="fb" shape="400.0,200.0 900.0,200.0" type="None" distance="400.0" length="500.0">
+    </edge>
+</edges>
