@@ -302,7 +302,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="9_1" index="1" speed="13.89" length="121.17" shape="1085.66,2822.21 1166.71,2899.06"/>
     </edge>
 
-    <tlLogic id="1" type="static" programID="0" offset="0">
+    <tlLogic id="1" type="static" programID="0" offset="1">
         <phase duration="10" state="yyrrrryyyyrrrrrG"/>
         <phase duration="1"  state="rrrrrrrrrrrrrrrG"/>
         <phase duration="7"  state="rrrrrrrrrrGGGGGG"/>
