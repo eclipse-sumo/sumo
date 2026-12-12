@@ -1358,6 +1358,9 @@ TRACI_CONST int CMD_SAVE_SIMSTATE = 0x95;
 // triggers saving simulation state (set: simulation)
 TRACI_CONST int CMD_LOAD_SIMSTATE = 0x96;
 
+// refresh the intermodal routing network (set: simulation)
+TRACI_CONST int CMD_RESET_INTERMODAL_ROUTER = 0x97;
+
 // retrieve detail data for each collision
 TRACI_CONST int VAR_COLLISIONS = 0x23;
 
