@@ -54,6 +54,35 @@ try:
     traci.simulationStep()
     traci.vehicle.setSpeed("ego", 0)
 
+    expiry = traci.simulation.getTime() + 2
+    traci.vehicle.subscribe("ego", [tc.VAR_LANE_ID])
+    traci.vehicle.subscribe("ego", [tc.VAR_SPEED], end=expiry)
+    traci.vehicle.subscribe("ego", [tc.VAR_POSITION], end=expiry)
+    traci.simulationStep()
+    assert set(traci.vehicle.getSubscriptionResults("ego")) == {tc.VAR_SPEED, tc.VAR_POSITION, tc.VAR_LANE_ID}
+    traci.simulationStep()
+    traci.simulationStep()
+    assert set(traci.vehicle.getSubscriptionResults("ego")) == {tc.VAR_LANE_ID}
+    traci.vehicle.unsubscribe("ego")
+    traci.vehicle.subscribe("ego", [tc.VAR_ROAD_ID])
+    traci.simulationStep()
+    assert set(traci.vehicle.getSubscriptionResults("ego")) == {tc.VAR_ROAD_ID}
+    traci.vehicle.unsubscribe("ego")
+    print("Registering the same ID merges only matching subscription intervals")
+
+    traci.vehicle.add("neighbor", "route", departPos="50")
+    traci.simulationStep()
+    traci.vehicle.setSpeed("neighbor", 0)
+    traci.vehicle.subscribeContext("ego", tc.CMD_GET_VEHICLE_VARIABLE, 5, [tc.VAR_SPEED])
+    traci.vehicle.subscribeContext("ego", tc.CMD_GET_VEHICLE_VARIABLE, 80, [tc.VAR_POSITION])
+    traci.simulationStep()
+    context = traci.vehicle.getContextSubscriptionResults("ego")
+    assert set(context["ego"]) == {tc.VAR_SPEED, tc.VAR_POSITION}
+    assert set(context["neighbor"]) == {tc.VAR_POSITION}
+    traci.vehicle.unsubscribeContext("ego", tc.CMD_GET_VEHICLE_VARIABLE, 80)
+    traci.vehicle.remove("neighbor")
+    print("Registering the same ID keeps different context ranges")
+
     traci.vehicle.subscribe("ego", [tc.VAR_SPEED])
     traci.vehicle.subscribeContext("ego", tc.CMD_GET_VEHICLE_VARIABLE, 100, [tc.VAR_SPEED])
     traci.vehicle.unsubscribe("ego")

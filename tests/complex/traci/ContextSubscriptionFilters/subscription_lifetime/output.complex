@@ -1,3 +1,5 @@
+Registering the same ID merges only matching subscription intervals
+Registering the same ID keeps different context ranges
 Removing an earlier subscription preserves filter ownership
 Removing the final context subscription rejects further filters
 Expired context subscriptions reject further filters
