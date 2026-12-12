@@ -176,12 +176,22 @@ def hasGeoData(options):
                 and track.trackElements[0].geoMappings[0].geoMapping[0].geoCoord[0].coord is not None)
 
 
-def getCoordinate(element, scale, useGeo, trackOffset, vis=None):
+def getCoordinate(element, scale, useGeo, trackOffset, vis=None, posCoords=()):
     if useGeo:
         if element.geoCoord:
             return getLonLat(element.geoCoord[0])
-        else:
+        if not posCoords:
             return None
+        pos = float(element.pos)
+        previousPos, previousCoord = posCoords[0]
+        if pos <= previousPos:
+            return previousCoord
+        for nextPos, nextCoord in posCoords[1:]:
+            if pos <= nextPos:
+                fraction = (pos - previousPos) / (nextPos - previousPos)
+                return tuple(start + fraction * (end - start) for start, end in zip(previousCoord, nextCoord))
+            previousPos, previousCoord = nextPos, nextCoord
+        return previousCoord
     if vis is not None:
         return vis[element.id]
     xOffset, yOffset, kilometrageSign = trackOffset
@@ -834,7 +844,7 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
             if not options.noCrossings:
                 splits.append((float(levelCrossing.pos), levelCrossing.id, 'type="rail_crossing"'))
                 # add roads or the rail_crossing will be removed as "invalid"
-                coord = getCoordinate(levelCrossing, options.scale, useGeo, trackOffset, vis)
+                coord = getCoordinate(levelCrossing, options.scale, useGeo, trackOffset, vis, posCoords)
                 coord2 = getClosest(posCoords, coord, float(levelCrossing.pos) * options.scale)
                 rotVec1 = rotLonLat(useGeo, coord, coord2, 100, 1)
                 rotVec2 = rotLonLat(useGeo, coord, coord2, 100, -1)
@@ -853,7 +863,7 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
                 crossingIds.add(levelCrossing.id)
 
             # additional info as poi
-            coord = getCoordinate(levelCrossing, options.scale, useGeo, trackOffset, vis)
+            coord = getCoordinate(levelCrossing, options.scale, useGeo, trackOffset, vis, posCoords)
             fpoi.write('    <poi id="%s.%s" %s="%s" %s="%s" type="levelCrossing:%s" color="blue">\n' %
                        (levelCrossing.id, track.id, poiAttrs[0], coord[0], poiAttrs[1], coord[1],
                         levelCrossing.protection))
@@ -1326,7 +1336,7 @@ def main(options):
                 if track.trackElements and track.trackElements[0].bridges:
                     for bridge in track.trackElements[0].bridges[0].brigde: # misspelled bridge as brigde in railm2 standard (!)
                         # indicate the river by an orthogonal shape
-                        coord = getCoordinate(bridge, options.scale, useGeo, trackOffset, vis)
+                        coord = getCoordinate(bridge, options.scale, useGeo, trackOffset, vis, posCoords)
                         coord2 = getClosest(posCoords, coord, float(bridge.pos) * options.scale)
                         rotVec1 = rotLonLat(useGeo, coord, coord2, 100, 1)
                         rotVec2 = rotLonLat(useGeo, coord, coord2, 100, -1)
