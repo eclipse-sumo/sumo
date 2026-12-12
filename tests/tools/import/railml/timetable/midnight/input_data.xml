@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.5">
+  <infrastructure id="inf01">
+    <tracks>
+      <track id="tr1" name="1" mainDir="up">
+        <trackTopology>
+          <trackBegin id="tb1" pos="0" absPos="0">
+            <bufferStop id="bs1"/>
+          </trackBegin>
+          <trackEnd id="te1" pos="3000" absPos="3000">
+            <bufferStop id="bs2"/>
+          </trackEnd>
+          <crossSections>
+            <crossSection id="cs1" pos="200" absPos="200" ocpRef="ocp-A"/>
+            <crossSection id="cs2" pos="1000" absPos="1000" ocpRef="ocp-B"/>
+            <crossSection id="cs3" pos="2000" absPos="2000" ocpRef="ocp-C"/>
+            <crossSection id="cs4" pos="2800" absPos="2800" ocpRef="ocp-D"/>
+          </crossSections>
+        </trackTopology>
+        <trackElements>
+          <speedChanges>
+            <speedChange id="sp1" pos="0" absPos="0" dir="up" vMax="100"/>
+          </speedChanges>
+        </trackElements>
+      </track>
+    </tracks>
+    <operationControlPoints>
+      <ocp id="ocp-A" code="A" name="Aachen">
+        <propOperational operationalType="station"/>
+      </ocp>
+      <ocp id="ocp-B" code="B" name="Berg Bp">
+        <propOperational operationalType="blockPost"/>
+      </ocp>
+      <ocp id="ocp-C" code="C" name="Calw">
+        <propOperational operationalType="station"/>
+      </ocp>
+      <ocp id="ocp-D" code="D" name="Dorf">
+        <propOperational operationalType="stoppingPoint"/>
+      </ocp>
+    </operationControlPoints>
+  </infrastructure>
+  <timetable id="tt01">
+    <timetablePeriods>
+      <timetablePeriod id="ttp" startDate="2026-12-03" endDate="2026-12-05"/>
+    </timetablePeriods>
+    <operatingPeriods>
+      <operatingPeriod id="opp-daily" timetablePeriodRef="ttp" bitMask="111"/>
+      <operatingPeriod id="opp-later" timetablePeriodRef="ttp" bitMask="011"/>
+    </operatingPeriods>
+    <categories>
+      <category id="cat01" name="IC" description="Intercity" trainUsage="passenger"/>
+      <category id="cat02" name="R" description="Regional Train" trainUsage="mixed"/>
+    </categories>
+    <trainParts>
+      <trainPart id="tp1" trainNumber="1000" line="EX" categoryRef="cat01" timetablePeriodRef="ttp">
+        <operatingPeriodRef ref="opp-daily"/>
+        <ocpsTT>
+          <ocpTT sequence="1" ocpRef="ocp-A" ocpType="stop">
+            <times scope="scheduled" departure="23:40:00+01:00"/>
+          </ocpTT>
+          <ocpTT sequence="2" ocpRef="ocp-B" ocpType="pass">
+            <times scope="scheduled" departure="23:50:00"/>
+          </ocpTT>
+          <ocpTT sequence="3" ocpRef="ocp-C" ocpType="stop">
+            <times scope="scheduled" arrival="00:05:00" arrivalDay="1" departure="00:06:00" departureDay="1"/>
+            <times scope="published" arrival="00:05:00" arrivalDay="1" departure="00:07:00" departureDay="1"/>
+            <stopDescription>
+              <stopTimes minimalTime="PT30S" additionalTime="PT1M30S"/>
+            </stopDescription>
+          </ocpTT>
+          <ocpTT sequence="4" ocpRef="ocp-D" ocpType="stop">
+            <times scope="scheduled" arrival="00:20:30.5" arrivalDay="1"/>
+            <stopDescription stopOnRequest="true" commercial="false" operationalStopOrdered="true"/>
+          </ocpTT>
+        </ocpsTT>
+      </trainPart>
+      <trainPart id="tp2" trainNumber="1001" line="EX" categoryRef="cat01" timetablePeriodRef="ttp" cancellation="true">
+        <operatingPeriodRef ref="opp-daily"/>
+        <ocpsTT>
+          <ocpTT sequence="1" ocpRef="ocp-A" ocpType="stop">
+            <times scope="scheduled" departure="09:00:00"/>
+          </ocpTT>
+          <ocpTT sequence="2" ocpRef="ocp-C" ocpType="stop">
+            <times scope="scheduled" arrival="09:10:00"/>
+          </ocpTT>
+        </ocpsTT>
+      </trainPart>
+      <trainPart id="tp3" trainNumber="2000" categoryRef="cat02" timetablePeriodRef="ttp" onRequest="true">
+        <operatingPeriodRef ref="opp-daily"/>
+        <ocpsTT>
+          <ocpTT sequence="1" ocpRef="ocp-A" ocpType="stop">
+            <times scope="scheduled" departure="10:00:00"/>
+          </ocpTT>
+          <ocpTT sequence="2" ocpRef="ocp-D" ocpType="stop">
+            <times scope="scheduled" arrival="10:20:00"/>
+          </ocpTT>
+        </ocpsTT>
+      </trainPart>
+      <trainPart id="tp4" trainNumber="3000" line="R1" categoryRef="cat02" timetablePeriodRef="ttp">
+        <operatingPeriodRef ref="opp-later"/>
+        <ocpsTT>
+          <ocpTT sequence="1" ocpRef="ocp-D" ocpType="stop">
+            <times scope="scheduled" departure="20:00:00"/>
+          </ocpTT>
+          <ocpTT sequence="2" ocpRef="ocp-A" ocpType="stop">
+            <times scope="scheduled" arrival="20:20:00"/>
+          </ocpTT>
+        </ocpsTT>
+      </trainPart>
+    </trainParts>
+    <trains>
+      <train id="tr-1000" trainNumber="1000" type="operational">
+        <trainPartSequence sequence="1">
+          <trainPartRef ref="tp1" position="1"/>
+        </trainPartSequence>
+      </train>
+      <train id="tr-1001" trainNumber="1001" type="operational" cancellation="true">
+        <trainPartSequence sequence="1">
+          <trainPartRef ref="tp2" position="1"/>
+        </trainPartSequence>
+      </train>
+      <train id="tr-2000" trainNumber="2000" type="operational">
+        <trainPartSequence sequence="1">
+          <trainPartRef ref="tp3" position="1"/>
+        </trainPartSequence>
+      </train>
+      <train id="tr-3000" trainNumber="3000" type="operational">
+        <trainPartSequence sequence="1">
+          <trainPartRef ref="tp4" position="1"/>
+        </trainPartSequence>
+      </train>
+    </trains>
+  </timetable>
+</railml>
