@@ -216,40 +216,56 @@ MSRailSignal::updateCurrentPhase() {
 }
 
 
-bool
-MSRailSignal::constraintsAllow(const SUMOVehicle* veh, bool storeWaitRelation) const {
-    if (myConstraints.size() == 0) {
-        return true;
-    } else {
-        const std::string tripID = veh->getParameter().getParameter("tripId", veh->getID());
-        auto it = myConstraints.find(tripID);
-        if (it != myConstraints.end()) {
-            for (MSRailSignalConstraint* c : it->second) {
-                // ignore insertion constraints here
-                if (!c->isInsertionConstraint() && !c->cleared()) {
-#ifdef DEBUG_SIGNALSTATE
-                    if (gDebugFlag4) {
-                        std::cout << "  constraint '" << c->getDescription() << "' not cleared\n";
-                    }
-#endif
-                    if (storeWaitRelation && MSGlobals::gTimeToTeleportRSDeadlock > 0
-                            && veh->getWaitingTime() > veh->getVehicleType().getCarFollowModel().getStartupDelay()) {
-                        const SUMOVehicle* foe = c->getFoe();
-                        if (foe != nullptr) {
-                            MSRailSignalControl::getInstance().addWaitRelation(veh, this, foe, c);
-                        }
-                    }
-                    if (myStoreVehicles) {
-                        myConstraintInfo = c->getDescription();
-                    }
-                    return false;
+namespace {
+
+MSRailSignalConstraint*
+findBlockingConstraint(const MSRailSignal& signal, const SUMOVehicle& veh, bool insertion) {
+    const auto& constraints = signal.getConstraints();
+    if (constraints.empty()) {
+        return nullptr;
+    }
+    const auto findForID = [&constraints, insertion](const std::string& id) -> MSRailSignalConstraint* {
+        const auto it = constraints.find(id);
+        if (it != constraints.end()) {
+            for (MSRailSignalConstraint* constraint : it->second) {
+                if (constraint->isInsertionConstraint() == insertion && !constraint->cleared()) {
+                    return constraint;
                 }
             }
         }
-        return true;
-    }
+        return nullptr;
+    };
+    const std::string tripID = veh.getParameter().getParameter("tripId", veh.getID());
+    MSRailSignalConstraint* blocker = findForID(tripID);
+    return blocker == nullptr && tripID != veh.getID() ? findForID(veh.getID()) : blocker;
 }
 
+}
+
+
+bool
+MSRailSignal::constraintsAllow(const SUMOVehicle* veh, bool storeWaitRelation) const {
+    MSRailSignalConstraint* c = findBlockingConstraint(*this, *veh, false);
+    if (c == nullptr) {
+        return true;
+    }
+#ifdef DEBUG_SIGNALSTATE
+    if (gDebugFlag4) {
+        std::cout << "  constraint '" << c->getDescription() << "' not cleared\n";
+    }
+#endif
+    if (storeWaitRelation && MSGlobals::gTimeToTeleportRSDeadlock > 0
+            && veh->getWaitingTime() > veh->getVehicleType().getCarFollowModel().getStartupDelay()) {
+        const SUMOVehicle* foe = c->getFoe();
+        if (foe != nullptr) {
+            MSRailSignalControl::getInstance().addWaitRelation(veh, this, foe, c);
+        }
+    }
+    if (myStoreVehicles) {
+        myConstraintInfo = c->getDescription();
+    }
+    return false;
+}
 
 void
 MSRailSignal::addConstraint(const std::string& tripId, MSRailSignalConstraint* constraint) {
@@ -459,34 +475,28 @@ MSRailSignal::initDriveWays(const SUMOVehicle* ego, bool update) {
 
 bool
 MSRailSignal::hasInsertionConstraint(MSLink* link, const MSVehicle* veh, std::string& info, bool& isInsertionOrder) {
-    if (link->getJunction() != nullptr && link->getJunction()->getType() == SumoXMLNodeType::RAIL_SIGNAL) {
-        const MSRailSignal* rs = dynamic_cast<const MSRailSignal*>(link->getTLLogic());
-        if (rs != nullptr && rs->myConstraints.size() > 0) {
-            const std::string tripID = veh->getParameter().getParameter("tripId", veh->getID());
-            auto it = rs->myConstraints.find(tripID);
-            if (it != rs->myConstraints.end()) {
-                for (MSRailSignalConstraint* c : it->second) {
-                    if (c->isInsertionConstraint() && !c->cleared()) {
+    if (link->getJunction() == nullptr || link->getJunction()->getType() != SumoXMLNodeType::RAIL_SIGNAL) {
+        return false;
+    }
+    const MSRailSignal* rs = dynamic_cast<const MSRailSignal*>(link->getTLLogic());
+    MSRailSignalConstraint* c = rs == nullptr ? nullptr : findBlockingConstraint(*rs, *veh, true);
+    if (c == nullptr) {
+        return false;
+    }
 #ifdef DEBUG_SIGNALSTATE
-                        if (DEBUG_HELPER(rs)) {
-                            std::cout << SIMTIME << " rsl=" << rs->getID() << " insertion constraint '" << c->getDescription() << "' for vehicle '" << veh->getID() << "' not cleared\n";
-                        }
+    if (DEBUG_HELPER(rs)) {
+        std::cout << SIMTIME << " rsl=" << rs->getID() << " insertion constraint '" << c->getDescription() << "' for vehicle '" << veh->getID() << "' not cleared\n";
+    }
 #endif
-                        info = c->getDescription();
-                        isInsertionOrder = c->getType() == MSRailSignalConstraint::ConstraintType::INSERTION_ORDER;
-                        if (MSGlobals::gTimeToTeleportRSDeadlock > 0) {
-                            const SUMOVehicle* foe = c->getFoe();
-                            if (foe != nullptr) {
-                                MSRailSignalControl::getInstance().addWaitRelation(veh, rs, foe, c);
-                            }
-                        }
-                        return true;
-                    }
-                }
-            }
+    info = c->getDescription();
+    isInsertionOrder = c->getType() == MSRailSignalConstraint::ConstraintType::INSERTION_ORDER;
+    if (MSGlobals::gTimeToTeleportRSDeadlock > 0) {
+        const SUMOVehicle* foe = c->getFoe();
+        if (foe != nullptr) {
+            MSRailSignalControl::getInstance().addWaitRelation(veh, rs, foe, c);
         }
     }
-    return false;
+    return true;
 }
 
 // ===========================================================================
