@@ -34,6 +34,7 @@ class MSNet;
 class NLContainer;
 class MSJunctionLogic;
 class MSDetectorControl;
+class GenericSAXHandler;
 class OptionsCont;
 class NLHandler;
 class NLEdgeControlBuilder;
@@ -108,17 +109,20 @@ public:
      */
     static SUMORouteLoaderControl* buildRouteLoaderControl(const OptionsCont& oc);
 
-protected:
-    /** @brief Loads a described subpart form the given list of files
+    /** @brief Loads a described subpart from the given list of files
      *
      * Assuming the given string to be an option name behind which a list of files
      *  is stored, this method invokes an XML reader on all the files set for this option.
+     * @param[in] options The options containing the file list
+     * @param[in] handler The handler to parse the files with
      * @param[in] mmlWhat The option to get the file list from
      * @param[in] isNet   whether a network gets loaded
      * @return Whether loading of all files was successful
      */
-    bool load(const std::string& mmlWhat, const bool isNet = false);
+    static bool loadFiles(const OptionsCont& options, GenericSAXHandler& handler,
+                          const std::string& mmlWhat, const bool isNet = false);
 
+protected:
     /// @brief loads meso edge types with a dedicated handler and return whether any were loaded
     bool loadMesoEdgeTypes(const std::string& mmlWhat);
 
