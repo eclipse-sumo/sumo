@@ -199,9 +199,10 @@ interval. This can be changed by adding the option **--randomize-flows**.
 
 The generated file contains individual vehicles which are assigned
 routes from the [routes-output file](#computing_routes).
+DFROUTER chooses each vehicle's route using the detector counts from its departure interval.
 
 !!! note
-    The emitters output also contains a `<routeDistribution>` for each source detector but this distribution is not used by the vehicles. It is generated for information purposes and shows the route distribution aggregated over the whole simulation time (this distribution assumes that source flows data matches sink flow data).
+    The emitters output also contains an informational `<routeDistribution>` for each source detector. It combines route probabilities across measurement intervals, weighted by the source detector counts.
 
 ## Further Outputs
 

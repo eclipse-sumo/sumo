@@ -25,6 +25,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <cassert>
 #include "RODFDetector.h"
 #include <utils/common/FileHelpers.h>
@@ -87,8 +88,7 @@ RODFDetector::computeDistanceFactor(const RODFRouteDesc& rd) const {
 
 
 void
-RODFDetector::computeSplitProbabilities(const RODFNet* net, const RODFDetectorCon& detectors,
-                                        const RODFDetectorFlows& flows,
+RODFDetector::computeSplitProbabilities(const RODFNet* net,
                                         SUMOTime startTime, SUMOTime endTime, SUMOTime stepOffset) {
     if (myRoutes == nullptr) {
         return;
@@ -116,7 +116,7 @@ RODFDetector::computeSplitProbabilities(const RODFNet* net, const RODFDetectorCo
             }
         }
     }
-    std::map<ROEdge*, double> inFlows;
+    std::map<RODFEdge*, ROEdgeVector> concurrentInflowEdges;
     if (OptionsCont::getOptions().getBool("respect-concurrent-inflows")) {
         for (std::vector<RODFEdge*>::const_iterator i = nextDetEdges.begin(); i != nextDetEdges.end(); ++i) {
             std::set<ROEdge*> seen(preSplitEdges);
@@ -130,7 +130,7 @@ RODFDetector::computeSplitProbabilities(const RODFNet* net, const RODFDetectorCo
                     ROEdge* e2 = *it;
                     if (e2->getNumSuccessors() == 1 && seen.count(e2) == 0) {
                         if (net->hasDetector(e2)) {
-                            inFlows[*i] += detectors.getAggFlowFor(e2, 0, 0, flows);
+                            concurrentInflowEdges[*i].push_back(e2);
                         } else {
                             pending.push_back(e2);
                         }
@@ -147,7 +147,11 @@ RODFDetector::computeSplitProbabilities(const RODFNet* net, const RODFDetectorCo
         double overallProb = 0;
         // retrieve the probabilities
         for (std::vector<RODFEdge*>::const_iterator i = nextDetEdges.begin(); i != nextDetEdges.end(); ++i) {
-            double flow = detectors.getAggFlowFor(*i, time, 60, flows) - inFlows[*i];
+            double flow = getFlowFor(*i, index);
+            for (const ROEdge* inflowEdge : concurrentInflowEdges[*i]) {
+                flow -= getFlowFor(inflowEdge, index);
+            }
+            flow = std::max(0., flow);
             overallProb += flow;
             mySplitProbabilities[index][*i] = flow;
         }
@@ -161,8 +165,20 @@ RODFDetector::computeSplitProbabilities(const RODFNet* net, const RODFDetectorCo
 }
 
 
+double
+RODFDetector::getFlowFor(const ROEdge* edge, int interval) {
+    const std::vector<FlowDef>& flows = static_cast<const RODFEdge*>(edge)->getFlows();
+    if (flows.empty()) {
+        return 0.;
+    }
+    const FlowDef& flow = flows[interval];
+    return std::max(0., flow.qLKW) + std::max(0., flow.qPKW);
+}
+
+
 void
 RODFDetector::buildDestinationDistribution(const RODFDetectorCon& detectors,
+        const std::vector<FlowDef>& sourceFlows,
         SUMOTime startTime, SUMOTime endTime, SUMOTime stepOffset,
         const RODFNet& net,
         std::map<SUMOTime, RandomDistributor<int>* >& into) const {
@@ -173,10 +189,16 @@ RODFDetector::buildDestinationDistribution(const RODFDetectorCon& detectors,
         return;
     }
     std::vector<RODFRouteDesc>& descs = myRoutes->get();
+    for (RODFRouteDesc& route : descs) {
+        route.overallProb = 0.;
+    }
+    double demandWithSplit = 0.;
+    double demandWithoutSplit = 0.;
     // iterate through time (in output interval steps)
-    for (SUMOTime time = startTime; time < endTime; time += stepOffset) {
-        into[time] = new RandomDistributor<int>();
-        std::map<ROEdge*, double> flowMap;
+    int interval = 0;
+    for (SUMOTime time = startTime; time < endTime; time += stepOffset, ++interval) {
+        RandomDistributor<int>* distribution = new RandomDistributor<int>();
+        into[time] = distribution;
         // iterate through the routes
         int index = 0;
         for (std::vector<RODFRouteDesc>::iterator ri = descs.begin(); ri != descs.end(); ++ri, index++) {
@@ -193,7 +215,7 @@ RODFDetector::buildDestinationDistribution(const RODFDetectorCon& detectors,
                     ++j;
                     continue;
                 }
-                const std::map<RODFEdge*, double>& tprobs = probs[(int)((time - startTime) / stepOffset)];
+                const std::map<RODFEdge*, double>& tprobs = probs[interval];
                 RODFEdge* splitEdge = nullptr;
                 for (std::map<RODFEdge*, double>::const_iterator k = tprobs.begin(); k != tprobs.end(); ++k) {
                     if (find(j, (*ri).edges2Pass.end(), (*k).first) != (*ri).edges2Pass.end()) {
@@ -208,8 +230,27 @@ RODFDetector::buildDestinationDistribution(const RODFDetectorCon& detectors,
                     ++j;
                 }
             }
-            into[time]->add(index, prob);
-            (*ri).overallProb = prob;
+            distribution->add(index, prob);
+        }
+        const FlowDef& flow = sourceFlows[interval];
+        const double demand = std::max(0., flow.qPKW + flow.qLKW);
+        const double totalWeight = distribution->getOverallProb();
+        if (totalWeight > 0.) {
+            demandWithSplit += demand;
+            const std::vector<double>& weights = distribution->getProbs();
+            for (int i = 0; i < (int)descs.size(); ++i) {
+                descs[i].overallProb += demand * weights[i] / totalWeight;
+            }
+        } else {
+            demandWithoutSplit += demand;
+        }
+    }
+    if (demandWithSplit > 0.) {
+        // The emitter uses a uniform draw when an interval has no measured split.
+        const double uniformDemand = demandWithoutSplit / (double)descs.size();
+        const double demand = demandWithSplit + demandWithoutSplit;
+        for (RODFRouteDesc& route : descs) {
+            route.overallProb = (route.overallProb + uniformDemand) / demand;
         }
     }
 }
@@ -320,17 +361,17 @@ RODFDetector::writeEmitterDefinition(const std::string& file,
             RandomDistributor<int>* destDist = dists.find(time) != dists.end() ? dists.find(time)->second : 0;
             // go through the cars
             const int numCars = (int)((srcFD.qPKW + srcFD.qLKW) * scale);
-
+            const SUMOTime intervalLength = std::min(stepOffset, endTime - time);
 
             std::vector<SUMOTime> departures;
             if (oc.getBool("randomize-flows")) {
                 for (int i = 0; i < numCars; ++i) {
-                    departures.push_back(time + RandHelper::rand(stepOffset));
+                    departures.push_back(time + RandHelper::rand(intervalLength));
                 }
                 std::sort(departures.begin(), departures.end());
             } else {
                 for (int i = 0; i < numCars; ++i) {
-                    departures.push_back(time + (stepOffset * i / numCars));
+                    departures.push_back(time + (intervalLength * i / numCars));
                 }
             }
 
@@ -631,7 +672,7 @@ RODFDetectorCon::writeEmitters(const std::string& file,
                                bool insertionsOnly) {
     // compute turn probabilities at detector
     for (std::vector<RODFDetector*>::const_iterator i = myDetectors.begin(); i != myDetectors.end(); ++i) {
-        (*i)->computeSplitProbabilities(&net, *this, flows, startTime, endTime, stepOffset);
+        (*i)->computeSplitProbabilities(&net, startTime, endTime, stepOffset);
     }
     //
     OutputDevice& out = OutputDevice::getDevice(file);
@@ -682,7 +723,7 @@ RODFDetectorCon::writeEmitters(const std::string& file,
         //  ... compute routes' distribution over time
         std::map<SUMOTime, RandomDistributor<int>* > dists;
         if (!insertionsOnly && flows.knows(det->getID())) {
-            det->buildDestinationDistribution(*this, startTime, endTime, stepOffset, net, dists);
+            det->buildDestinationDistribution(*this, flows.getFlowDefs(det->getID()), startTime, endTime, stepOffset, net, dists);
         }
         //  ... write the definition
         if (!det->writeEmitterDefinition(defFileName, dists, flows, startTime, endTime, stepOffset, includeUnusedRoutes, scale, insertionsOnly, defaultSpeed)) {
@@ -751,50 +792,6 @@ RODFDetectorCon::writeEmitterPOIs(const std::string& file,
         out.writeAttr(SUMO_ATTR_LANE, (*i)->getLaneID()).writeAttr(SUMO_ATTR_POSITION, (*i)->getPos()).closeTag();
     }
     out.close();
-}
-
-
-int
-RODFDetectorCon::getAggFlowFor(const ROEdge* edge, SUMOTime time, SUMOTime period,
-                               const RODFDetectorFlows&) const {
-    UNUSED_PARAMETER(period);
-    UNUSED_PARAMETER(time);
-    if (edge == nullptr) {
-        return 0;
-    }
-//    double stepOffset = 60; // !!!
-//    double startTime = 0; // !!!
-//    cout << edge->getID() << endl;
-    assert(myDetectorEdgeMap.find(edge->getID()) != myDetectorEdgeMap.end());
-    const std::vector<FlowDef>& flows = static_cast<const RODFEdge*>(edge)->getFlows();
-    double agg = 0;
-    for (std::vector<FlowDef>::const_iterator i = flows.begin(); i != flows.end(); ++i) {
-        const FlowDef& srcFD = *i;
-        if (srcFD.qLKW >= 0) {
-            agg += srcFD.qLKW;
-        }
-        if (srcFD.qPKW >= 0) {
-            agg += srcFD.qPKW;
-        }
-    }
-    return (int) agg;
-    /* !!! make this time variable
-    if (flows.size()!=0) {
-        double agg = 0;
-        int beginIndex = (int)((time/stepOffset) - startTime);  // !!! falsch!!!
-        for (SUMOTime t=0; t<period&&beginIndex<flows.size(); t+=(SUMOTime) stepOffset) {
-            const FlowDef &srcFD = flows[beginIndex++];
-            if (srcFD.qLKW>=0) {
-                agg += srcFD.qLKW;
-            }
-            if (srcFD.qPKW>=0) {
-                agg += srcFD.qPKW;
-            }
-        }
-        return (int) agg;
-    }
-    */
-//    return -1;
 }
 
 
