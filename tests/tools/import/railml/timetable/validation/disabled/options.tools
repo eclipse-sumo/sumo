@@ -1,1 +1,1 @@
-input_data.xml -o out.rou.xml --date 20261203 --schema input_schema.xsd --no-validate tools/import/railml/railml_importTimetable.py
+-o out.rou.xml --date 20261203 --schema input_schema.xsd --no-validate

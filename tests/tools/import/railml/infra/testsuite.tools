@@ -9,6 +9,9 @@ timetable_stop_types_waypoints
 waypoints
 no_waypoints
 
+# distance (kilometrage) is defined at the start of an edge in driving direction
+kilometrage
+
 # gradient changes and reverse-edge grades
 gradient
 
