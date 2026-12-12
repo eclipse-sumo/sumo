@@ -85,10 +85,15 @@ def check_reroute(client):
             parked = advance(1)
         state_request = api.GetWaitingSetStateRequest(simulation_id=simulation, stage_id=waiting)
         assert client.GetWaitingSetState(state_request, timeout=5).count_waiting == 1
+        speed_request = api.GetDesiredSpeedRequest(simulation_id=simulation, agent_ids=[agent])
+        client.SetDesiredSpeedOfAgents(api.SetDesiredSpeedRequest(
+            simulation_id=simulation, desired_speeds={agent: 1.2}), timeout=5)
+        assert client.GetDesiredSpeedOfAgents(speed_request, timeout=5).desired_speeds[agent] == 0.0
         onward = waypoint(24)
         replacement = journey(onward)
         switch(onward)
         assert client.GetWaitingSetState(state_request, timeout=5).count_waiting == 0
+        assert client.GetDesiredSpeedOfAgents(speed_request, timeout=5).desired_speeds[agent] == 1.2
         moved = advance(70)
         assert moved > parked + 1, (parked, moved)
 
