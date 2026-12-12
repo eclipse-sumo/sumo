@@ -25,6 +25,8 @@ To delay output (i.e. until some warm-up time has passed), the option **--device
 
 ## Generated Output
 
+See [matching snapshots with output and the GUI](../SaveAndLoad.md#matching-snapshots-with-output-and-the-gui) for the time labels used by microscopic simulation output.
+
 The generated XML file looks like this:
 
 ```xml

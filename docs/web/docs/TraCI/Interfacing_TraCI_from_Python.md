@@ -115,6 +115,8 @@ not possible to retrieve older values.
     Before version 1.18.0 `traci.simulationStep()` returned all subscription results, now it returns None.
     If you need the old behavior, use `traci.simulationStepLegacy()`.
 
+To compare a TraCI vehicle position with microscopic simulation output, use [the completed step’s output timestamp](../Simulation/SaveAndLoad.md#matching-snapshots-with-output-and-the-gui).
+
 ## Context Subscriptions
 
 Context subscriptions work like subscriptions in that they retrieve a
