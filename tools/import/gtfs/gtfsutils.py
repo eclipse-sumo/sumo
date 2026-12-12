@@ -395,8 +395,19 @@ def discover_direction(routes, trips, stop_times):
     return pd.merge(trips, groupedStopTimes[['trip_id', 'direction_id']], on='trip_id', how='left')
 
 
+def build_osm_schedule(routes, trips_on_day, stops, stop_times, veh_cats):
+    trips_routes = pd.merge(trips_on_day, routes, on='route_id', suffixes=('', '_route'))
+    _resolve_override(trips_routes, 'vehicle_category_id', 'vehicle_category_id_route')
+    stops_times_merged = pd.merge(stop_times, stops, on='stop_id')
+    schedule = pd.merge(trips_routes, stops_times_merged, on='trip_id', suffixes=('', '_stop'))
+    _resolve_override(schedule, 'vehicle_category_id', 'vehicle_category_id_stop')
+    if 'vehicle_category_id' in schedule.columns and veh_cats is not None and not veh_cats.empty:
+        schedule = pd.merge(schedule, veh_cats, on='vehicle_category_id', how='left')
+    return normalize_vehicle_categories_df(schedule)
+
+
 @benchmark
-def filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times, veh_cats=None):
+def filter_gtfs(options, gtfs_data, shapes):
     """
     Filters the gtfs-data by the given bounding box.
 
@@ -406,8 +417,8 @@ def filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times, veh_ca
     Trips with secondary shapes will be defined by the start and end edge belonging
     to the main shape (if they a part of the main shape).
     """
-    stops['stop_lat'] = stops['stop_lat'].astype(float)
-    stops['stop_lon'] = stops['stop_lon'].astype(float)
+    gtfs_data['stop_lat'] = gtfs_data['stop_lat'].astype(float)
+    gtfs_data['stop_lon'] = gtfs_data['stop_lon'].astype(float)
 
     if shapes is not None:
         shapes['shape_pt_lat'] = shapes['shape_pt_lat'].astype(float)
@@ -419,15 +430,6 @@ def filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times, veh_ca
                         (options.bbox[0] <= shapes['shape_pt_lon']) &
                         (shapes['shape_pt_lon'] <= options.bbox[2])]
 
-    # merge gtfs data from stop_times / trips / routes / stops
-    trips_routes = pd.merge(trips_on_day, routes, on='route_id', suffixes=('', '_route'))
-    _resolve_override(trips_routes, 'vehicle_category_id', 'vehicle_category_id_route')
-    stops_times_merged = pd.merge(stop_times, stops, on='stop_id')
-    gtfs_data = pd.merge(trips_routes, stops_times_merged, on='trip_id', suffixes=('', '_stop'))
-    _resolve_override(gtfs_data, 'vehicle_category_id', 'vehicle_category_id_stop')
-    if 'vehicle_category_id' in gtfs_data.columns and veh_cats is not None and not veh_cats.empty:
-        gtfs_data = pd.merge(gtfs_data, veh_cats, on='vehicle_category_id', how='left')
-    normalize_vehicle_categories_df(gtfs_data)
     if shapes is None:
         gtfs_data['shape_id'] = gtfs_data['route_id'] + "_" + gtfs_data['direction_id']
 
@@ -436,7 +438,7 @@ def filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times, veh_ca
                  'route_short_name', 'route_type', 'trip_headsign',
                  'direction_id', 'stop_name', 'stop_lat', 'stop_lon',
                  'stop_sequence', 'arrival_fixed', 'departure_fixed']
-    for opt_col in ('vehicle_category_id', 'vehicle_category_name', 'person_capacity'):
+    for opt_col in GTFS_VEHICLE_COLUMNS:
         if opt_col in gtfs_data.columns:
             keep_cols.append(opt_col)
     gtfs_data = gtfs_data[keep_cols]
@@ -500,7 +502,7 @@ def filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times, veh_ca
 
         # get all stops in all the main routes
         routes_stops = group_routes.explode('new_stop_id', ignore_index=True)
-        routes_stops[['stop_sequence', 'stop_id']] = routes_stops.new_stop_id.str.split('_', expand=True)
+        routes_stops[['stop_sequence', 'stop_id']] = routes_stops.new_stop_id.str.split('_', n=1, expand=True)
         routes_stops['stop_sequence'] = routes_stops['stop_sequence'].astype(float)
 
         stop_indexes = []
@@ -593,6 +595,12 @@ def joinBlocks(data):
     return pd.concat(blocks)
 
 
+GTFS_VEHICLE_COLUMNS = ('vehicle_category_id', 'vehicle_category_name', 'person_capacity')
+MERGED_CSV_COLUMNS = ['trip_id', 'block_id', 'route_id', 'route_short_name', 'route_type',
+                      'stop_id', 'stop_name', 'stop_lat', 'stop_lon', 'stop_sequence',
+                      'fare_zone', 'fare_token', 'start_char', 'trip_headsign', 'arrival_time', 'departure_time']
+
+
 def get_merged_data(options):
     gtfsZip = zipfile.ZipFile(sumolib.openz(options.gtfs, mode="rb", tryGZip=False, printErrors=True))
     try:
@@ -628,15 +636,12 @@ def get_merged_data(options):
     if 'vehicle_category_id' in merged.columns and veh_cats is not None and not veh_cats.empty:
         merged = pd.merge(merged, veh_cats, on='vehicle_category_id', how='left')
     normalize_vehicle_categories_df(merged)
-    cols = ['trip_id', 'block_id', 'route_id', 'route_short_name', 'route_type',
-            'stop_id', 'stop_name', 'stop_lat', 'stop_lon', 'stop_sequence',
-            'fare_zone', 'fare_token', 'start_char', 'trip_headsign',
-            'arrival_time', 'departure_time']
+    cols = MERGED_CSV_COLUMNS.copy()
     # 'block_id' is optional
     if 'block_id' not in merged.columns:
         cols.remove('block_id')
         options.joinBlocks = False
-    for opt_col in ('vehicle_category_id', 'vehicle_category_name', 'person_capacity'):
+    for opt_col in GTFS_VEHICLE_COLUMNS:
         if opt_col in merged.columns and (merged[opt_col] != '').any():
             cols.append(opt_col)
     merged = merged[cols]
@@ -680,19 +685,18 @@ def getAccess(net, lon, lat, radius, lane_id, max_access=10):
     return access
 
 
+def read_merged_csv(filename):
+    # Preserve identifiers and names as strings, including leading zeros.
+    data = pd.read_csv(filename, sep=";", keep_default_na=False, dtype=str)
+    return data.astype({
+        'arrival_time': int, 'departure_time': int,
+        'stop_lat': float, 'stop_lon': float, 'stop_sequence': float,
+    })
+
+
 def loadGTFS(options):
     if options.mergedCSV:
-        # Need everything except few columns as strings. The exceptions are:
-        # - `arrival_time` and `departure_time` have to be integers,
-        # - `stop_lat`, `stop_lon`, and `stop_sequence` have to be floats
-        full_data_merged = pd.read_csv(options.mergedCSV, sep=";",
-                                       keep_default_na=False,
-                                       dtype=str)
-        full_data_merged['arrival_time'] = full_data_merged['arrival_time'].astype(int)
-        full_data_merged['departure_time'] = full_data_merged['departure_time'].astype(int)
-        full_data_merged['stop_lat'] = full_data_merged['stop_lat'].astype(float)
-        full_data_merged['stop_lon'] = full_data_merged['stop_lon'].astype(float)
-        full_data_merged['stop_sequence'] = full_data_merged['stop_sequence'].astype(float)
+        full_data_merged = read_merged_csv(options.mergedCSV)
         if 'block_id' not in full_data_merged.columns:
             options.joinBlocks = False
         normalize_vehicle_categories_df(full_data_merged)
