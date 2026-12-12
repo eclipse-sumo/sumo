@@ -9,3 +9,6 @@ polygon_dynamics_remove
 
 # Test for many screenshots
 b50
+
+# Fresh view when TraCI loads another network
+reload_viewport
