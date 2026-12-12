@@ -48,6 +48,7 @@
 #include <microsim/trigger/MSChargingStation.h>
 #include <microsim/trigger/MSStoppingPlaceRerouter.h>
 #include <microsim/trigger/MSTriggeredRerouter.h>
+#include <microsim/traffic_lights/MSDriveWay.h>
 #include <microsim/traffic_lights/MSRailSignalConstraint.h>
 #include <microsim/traffic_lights/MSRailSignalControl.h>
 #include "MSEventControl.h"
@@ -613,7 +614,46 @@ MSBaseVehicle::replaceRouteEdges(ConstMSEdgeVector& edges, double cost, double s
         }
     }
     if (!replaceRoute(constRoute, info, onInit, (int)edges.size() - oldSize, false, removeStops, msgReturn)) {
+        constRoute->checkRemoval();
         return false;
+    }
+    return true;
+}
+
+
+static bool
+preservesOccupiedDriveway(const MSDriveWay& driveway, const MSRoute& route, const MSLane* lane,
+                          MSRouteIterator current, MSRouteIterator replacement, MSRouteIterator replacementEnd) {
+    if (lane->isInternal() && current + 1 != route.end()) {
+        // On an internal lane the route position still points to the incoming edge.
+        ++current;
+        ++replacement;
+    }
+    const auto& forward = driveway.getForward();
+    for (auto first = forward.begin(); first != forward.end(); ++first) {
+        if (&(*first)->getEdge() != &lane->getEdge()) {
+            continue;
+        }
+        // Match the forward section from the train's current lane. A previous route
+        // replacement may have changed edges beyond the signal or removed past edges.
+        auto protectedEnd = current;
+        auto matched = first;
+        for (; matched != forward.end(); ++matched) {
+            if ((*matched)->isNormal()) {
+                if (protectedEnd == route.end() || *protectedEnd != &(*matched)->getEdge()) {
+                    break;
+                }
+                ++protectedEnd;
+            }
+        }
+        if (matched == forward.end()) {
+            if (driveway.foundSignal() && protectedEnd != route.end()) {
+                ++protectedEnd;
+            }
+            if (std::mismatch(current, protectedEnd, replacement, replacementEnd).first != protectedEnd) {
+                return false;
+            }
+        }
     }
     return true;
 }
@@ -663,6 +703,21 @@ MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, b
                 }
 #endif
                 return false;
+            }
+        }
+        if (getLane() != nullptr && isRail() && (info == "traci:setRoute" || info == "traci:setRouteID")) {
+            // Replacing the downstream route may omit the incoming signal from the route history.
+            // In that case the occupied section is tracked by a departure driveway.
+            for (const auto& reminder : myMoveReminders) {
+                const auto* driveway = dynamic_cast<const MSDriveWay*>(reminder.first);
+                if (driveway != nullptr && !driveway->isSubDriveWay() && driveway->hasTrain(this)
+                        && (!driveway->isDepartDriveway() || driveway->foundSignal())
+                        && !preservesOccupiedDriveway(*driveway, *myRoute, getLane(), myCurrEdge, newCurrEdge, newRoute->end())) {
+                    if (msgReturn != nullptr) {
+                        *msgReturn = TL("Route changes the occupied section of a rail signal block");
+                    }
+                    return false;
+                }
             }
         }
         myCurrEdge = newCurrEdge;
