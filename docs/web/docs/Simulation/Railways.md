@@ -203,7 +203,7 @@ Commonly, rail networks import from OSM are incomplete in regard to
 bidirectional track usage. One example would be terminal tracks which a
 train can only leave by reversing direction. [netconvert](../netconvert.md) provides several options to deal with this problem:
 
-- **--railway.topology.output** {{DT_FILE}}: Identify problematic tracks (i.e. for manual correction).
+- **--railway.topology.output** {{DT_FILE}}: Identify problematic tracks (i.e. for manual correction). This option also warns about unpaired rail edges with common endpoints and nearly matching geometry in opposite directions.
 - **--railway.topology.repair** : Automatically fixes problems by analyzing rail network topology and adding bidirectional tracks
 - **--railway.topology.repair.minimal** : Apply automated fixes but only those which are needed for the operation of loaded public transport lines
 - **--railway.topology.repair.connect-straight** : Allow bidirectional rail use wherever rails with opposite directions meet at a straight angle
