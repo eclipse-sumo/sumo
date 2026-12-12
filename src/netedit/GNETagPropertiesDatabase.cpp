@@ -863,6 +863,17 @@ GNETagPropertiesDatabase::fillNetworkElements() {
                                    GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
                                    TL("The name of a routingType"));
 
+        new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_GRADE,
+                                   GNEAttributeProperties::Property::FLOAT | GNEAttributeProperties::Property::DEFAULTVALUE,
+                                   GNEAttributeProperties::Edit::EDITMODE,
+                                   TL("Grade in percent. Leave empty to derive it from edge geometry."));
+
+        new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_CURVATURE,
+                                   GNEAttributeProperties::Property::FLOAT | GNEAttributeProperties::Property::DEFAULTVALUE,
+                                   GNEAttributeProperties::Edit::EDITMODE,
+                                   TL("Curvature in inverse meters. Zero uses the edge geometry."),
+                                   "0");
+
     }
     currentTag = SUMO_TAG_LANE;
     {
