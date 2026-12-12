@@ -44,7 +44,7 @@ class MESegment;
 class GUIMEInductLoop : public MEInductLoop {
 public:
     /// Construtor
-    GUIMEInductLoop(const std::string& id, MESegment* s,
+    GUIMEInductLoop(const std::string& id, MESegment* s, const MSLane& lane,
                     double position,
                     const std::string name, const std::string& vTypes,
                     const std::string& nextEdges,
