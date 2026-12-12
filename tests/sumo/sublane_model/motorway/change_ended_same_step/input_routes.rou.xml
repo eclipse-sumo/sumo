@@ -1,0 +1,4 @@
+<routes>
+    <vType id="fastLat" maxSpeedLat="10" lcAccelLat="40" sigma="0" speedFactor="1"/>
+    <trip id="ego" type="fastLat" from="beg" to="beg2" depart="0" departPos="-300" departSpeed="max" departLane="2"/>
+</routes>
