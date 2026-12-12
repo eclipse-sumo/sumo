@@ -33,6 +33,7 @@
 #include <utils/xml/SUMOSAXReader.h>
 #include <utils/xml/XMLSubSys.h>
 #include <utils/vehicle/SUMOVehicleParserHelper.h>
+#include <microsim/MSStoppingPlace.h>
 #include <microsim/traffic_lights/MSTLLogicControl.h>
 #include <microsim/traffic_lights/MSRailSignalConstraint.h>
 #include <microsim/traffic_lights/MSRailSignal.h>
@@ -530,6 +531,18 @@ MSStateHandler::myEndElement(int element) {
         case SUMO_TAG_CONTAINER: {
             MSTransportableControl& tc = (element == SUMO_TAG_PERSON ? MSNet::getInstance()->getPersonControl() : MSNet::getInstance()->getContainerControl());
             MSTransportable* transportable = tc.get(myAttrs->getString(SUMO_ATTR_ID));
+            if (myAttrs->hasAttribute(SUMO_ATTR_ORIGIN)) {
+                const std::string stopID = myAttrs->getString(SUMO_ATTR_ORIGIN);
+                MSStoppingPlace* stop = MSNet::getInstance()->getStoppingPlace(stopID);
+                if (stop == nullptr) {
+                    throw ProcessError(TLF("Unknown departure stop '%' for '%'.", stopID, transportable->getID()));
+                }
+                MSStage* initial = transportable->getNextStage(0);
+                initial->setDestination(&stop->getLane().getEdge(), stop);
+                if (transportable->getParameter().wasSet(VEHPARS_DEPARTPOS_SET)) {
+                    initial->setArrivalPos(transportable->getParameter().departPos);
+                }
+            }
             transportable->loadState(myAttrs->getString(SUMO_ATTR_STATE));
             tc.fixLoadCount(transportable);
             delete myAttrs;
