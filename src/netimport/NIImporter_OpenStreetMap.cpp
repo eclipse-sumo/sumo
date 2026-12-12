@@ -302,6 +302,7 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
         for (auto item : nodeUsage) {
             NIOSMNode* osmNode = myOSMNodes.find(item.first)->second;
             if (osmNode->pedestrianCrossing) {
+                const bool priority = osmNode->crossingMarkings.value_or(osmNode->legacyCrossingMarkings.value_or(osmNode->zebraCrossingRef));
                 NBNode* n = osmNode->node;
                 EdgeVector incomingEdges = n->getIncomingEdges();
                 EdgeVector outgoingEdges = n->getOutgoingEdges();
@@ -336,7 +337,7 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
                                 }
 
                                 if (!n->checkCrossingDuplicated(edgeVector)) {
-                                    n->addCrossing(edgeVector, crossingWidth, false);
+                                    n->addCrossing(edgeVector, crossingWidth, priority);
                                 }
                             }
                         }
@@ -362,7 +363,7 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
                                 }
 
                                 if (!n->checkCrossingDuplicated(edgeVector)) {
-                                    n->addCrossing(edgeVector, crossingWidth, false);
+                                    n->addCrossing(edgeVector, crossingWidth, priority);
                                 }
                             }
                         }
@@ -1730,6 +1731,8 @@ NIImporter_OpenStreetMap::NodesHandler::myStartElement(int element, const SUMOSA
                 || key == "name" || key == "train" || key == "bus" || key == "tram" || key == "light_rail" || key == "subway" || key == "station" || key == "noexit"
                 || key == "crossing:barrier"
                 || key == "crossing:light"
+                || key == "crossing:markings"
+                || key == "crossing_ref"
                 || key == "railway:ref"
                 || StringUtils::startsWith(key, "railway:signal")
                 || StringUtils::startsWith(key, "railway:position")
@@ -1739,6 +1742,12 @@ NIImporter_OpenStreetMap::NodesHandler::myStartElement(int element, const SUMOSA
                 myCurrentNode->tlsControlled = true;
             } else if (key == "crossing" && value.find("traffic_signals") != std::string::npos) {
                 myCurrentNode->tlsControlled = true;
+            } else if (key == "crossing" && (value == "marked" || value == "zebra" || value == "unmarked")) {
+                myCurrentNode->legacyCrossingMarkings = value != "unmarked";
+            } else if (key == "crossing:markings" && !value.empty() && value != "unknown") {
+                myCurrentNode->crossingMarkings = value != "no";
+            } else if (key == "crossing_ref" && value == "zebra") {
+                myCurrentNode->zebraCrossingRef = true;
             } else if (key == "highway" && value.find("crossing") != std::string::npos) {
                 myCurrentNode->pedestrianCrossing = true;
             } else if ((key == "noexit" && value == "yes")

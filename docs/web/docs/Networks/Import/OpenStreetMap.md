@@ -652,6 +652,8 @@ By setting option **--osm.sidewalks**, all sidewalk data from OSM will be loaded
 
 When **--osm.sidewalks** is set, by setting option **--osm.crossings** the "highway=crossing" tags will be loaded and crossings will be generated.
 
+Marked crossings give pedestrians priority in SUMO. The `crossing:markings` tag takes precedence over `crossing=marked`, `crossing=zebra`, `crossing=unmarked`, and `crossing_ref=zebra`. An imported crossing with no explicit marking information uses the default priority.
+
 This definition style prevents double-sidewalks but may lead to missing sidewalks wherever OSM modelers did not add sidewalk information.
 
 [osmWebWizard](../../Tutorials/OSMWebWizard.md) uses this style beginning with version 1.11.0.
