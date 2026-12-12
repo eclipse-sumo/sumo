@@ -44,6 +44,9 @@ guess-signals_multimodal
 # exclude nodes from receiving a traffic light via tls.unset
 guess-signals_unset
 
+# absorb signals ahead of already controlled intersections
+guess-signals_controlled
+
 # close nodes are set as traffic_light but are acutally unregulated
 with_unregulated
 
