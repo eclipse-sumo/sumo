@@ -542,7 +542,7 @@ def writeTrains(options, periods, stops, ocpInfos, categories):
             nUnconnected += unconnected
             nTooSlow += tooSlow
         for trainID in canceledTrains:
-            fout.write('    <!-- canceled train %s -->\n' % trainID)
+            fout.write('    <!-- canceled train %s -->\n' % railml_common.comment(trainID))
         fout.write('</routes>\n')
 
     if options.verbose and nSkipped > 0:
@@ -670,7 +670,7 @@ def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categor
                 if ocp.stopDescription[0].operationalStopOrdered in ("true", "1"):
                     stopParams.append(("operationalStopOrdered", "true"))
 
-            extra = '  <!-- %s -->' % ocpInfos[ocp.ocpRef].attr_name
+            extra = '  <!-- %s -->' % railml_common.comment(ocpInfos[ocp.ocpRef].attr_name)
 
             if stopParams and not commentStart:
                 fout.write(' ' * 8 + '<stop trainStop="%s" %s%s%s%s%s%s%s>%s\n' % (

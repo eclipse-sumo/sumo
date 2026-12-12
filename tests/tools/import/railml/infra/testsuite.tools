@@ -9,3 +9,6 @@ timetable_stop_types_waypoints
 waypoints
 no_waypoints
 input_errors
+
+# special characters in names and descriptions are escaped
+xml_escape

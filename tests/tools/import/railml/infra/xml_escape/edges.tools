@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11 15:15:57.349077 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0228-6baf56659b0
+<configuration>
+    <infile value="input_data.xml"/>
+    <output-basename value="out"/>
+    <bidi value="True"/>
+    <all-params value="True"/>
+</configuration>
+-->
+
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="tr1" from="tb1" to="te1" shape="0.0,0.0 1500.0,0.0 2000.0,0.0 3000.0,0.0" type="None" name="Track &amp; Co" distance="0.0" length="3000.0">
+        <split id="sig1" pos="1500.0" type="rail_signal"/>
+        <split id="lc1" pos="2000.0" type="rail_crossing"/>
+    </edge>
+    <edge id="-tr1" from="te1" to="tb1" shape="3000.0,0.0 2000.0,0.0 1500.0,0.0 0.0,0.0" type="None" name="Track &amp; Co" distance="-0.0" length="3000.0">
+        <split id="lc1" pos="1000.0" type="rail_crossing"/>
+        <split id="sig1" pos="1500.0" type="rail_signal"/>
+    </edge>
+    <edge id="lc1_roadA" from="lc1" to="lc1_sideA" allow="passenger"/>
+    <edge id="-lc1_roadA" from="lc1_sideA" to="lc1" allow="passenger"/>
+    <edge id="lc1_roadB" from="lc1" to="lc1_sideB" allow="passenger"/>
+    <edge id="-lc1_roadB" from="lc1_sideB" to="lc1" allow="passenger"/>
+</edges>

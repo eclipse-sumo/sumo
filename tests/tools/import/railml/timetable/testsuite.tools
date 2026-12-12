@@ -30,3 +30,6 @@ input_errors
 
 # the input is validated against a schema, problems are reported as warnings
 validation
+
+# double hyphens in names must not break XML comments
+comment_escape
