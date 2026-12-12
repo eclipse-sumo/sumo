@@ -90,8 +90,8 @@ private:
     /// @brief Writes aggregated per-edge queue length statistics for the given interval
     static void writeInterval(OutputDevice& of, SUMOTime begin, SUMOTime end);
 
-    /// @brief Returns the given percentile (with linear interpolation) of a sorted sample vector
-    static double percentile(const std::vector<double>& sorted, double p);
+    /// @brief Returns the given percentile (with linear interpolation) while partially ordering the sample vector
+    static double percentile(std::vector<double>& samples, double p);
 
     /// @brief The begin of the current aggregation interval
     static SUMOTime myIntervalStart;
