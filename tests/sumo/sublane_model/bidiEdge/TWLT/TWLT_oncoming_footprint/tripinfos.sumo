@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <tripinfo id="b.13" depart="692.00" departLane="E1_1" departPos="5.10" departPosLat="0.00" departSpeed="13.89" departDelay="521.62" arrival="701.00" arrivalLane="E4_0" arrivalPos="41.20" arrivalPosLat="0.00" arrivalSpeed="13.05" duration="9.00" routeLength="85.90" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.60" rerouteNo="0" devices="tripinfo_b.13" vType="DEFAULT_VEHTYPE" speedFactor="1.01" vaporized=""/>
+    <tripinfo id="a.14" depart="674.00" departLane="" departPos="5.10" departPosLat="0.00" departSpeed="-1.00" departDelay="541.26" arrival="703.00" arrivalLane="E3_0" arrivalPos="41.20" arrivalPosLat="0.00" arrivalSpeed="14.26" duration="29.00" routeLength="91.00" waitingTime="4.00" waitingCount="1" stopTime="0.00" timeLoss="18.07" rerouteNo="0" devices="tripinfo_a.14" vType="DEFAULT_VEHTYPE" speedFactor="1.03" vaporized=""/>
+    <tripinfo id="a.15" depart="677.00" departLane="" departPos="5.10" departPosLat="0.00" departSpeed="-1.00" departDelay="529.06" arrival="706.00" arrivalLane="E3_0" arrivalPos="41.20" arrivalPosLat="0.00" arrivalSpeed="14.69" duration="29.00" routeLength="91.00" waitingTime="3.00" waitingCount="1" stopTime="0.00" timeLoss="19.10" rerouteNo="0" devices="tripinfo_a.15" vType="DEFAULT_VEHTYPE" speedFactor="1.17" vaporized=""/>
+    <tripinfo id="a.16" depart="679.00" departLane="" departPos="5.10" departPosLat="0.00" departSpeed="-1.00" departDelay="530.58" arrival="709.00" arrivalLane="E3_0" arrivalPos="41.20" arrivalPosLat="0.00" arrivalSpeed="12.49" duration="30.00" routeLength="91.00" waitingTime="3.00" waitingCount="2" stopTime="0.00" timeLoss="17.07" rerouteNo="0" devices="tripinfo_a.16" vType="DEFAULT_VEHTYPE" speedFactor="0.94" vaporized=""/>
+</tripinfos>
