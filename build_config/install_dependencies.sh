@@ -126,7 +126,8 @@ if [[ -z "$SKIP_JUPEDSIM" ]]; then
     fi
 fi
 
-if [[ "$ID" != "macOS" ]]; then
+# Native CI can skip the pinned wheel relocation tool.
+if [[ "$ID" != "macOS" && -z "$SKIP_PATCHELF" ]]; then
     # see https://github.com/pypa/manylinux/issues/1421
     pipx uninstall patchelf
     pipx install -f patchelf==0.16.1.0
