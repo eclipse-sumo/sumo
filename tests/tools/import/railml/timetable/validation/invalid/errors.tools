@@ -1,2 +1,2 @@
-Warning: 'input_data.xml' does not conform to the schema (1 error(s), use --no-validate to disable validation):
+Warning: 'input.railml' does not conform to the schema (1 error(s), use --no-validate to disable validation):
   line 2: Element '{https://www.railml.org/schemas/2021}railml', attribute 'version': [facet 'enumeration'] The value '2.4' is not an element of the set {'2.5'}.

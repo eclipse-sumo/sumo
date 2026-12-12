@@ -1,2 +1,1 @@
--o out.rou.xml --date 20261210 --write-routes -n input_net.net.xml -a input_additional.add.xml input_data.xml
-tools/import/railml/railml_importTimetable.py
+-o out.rou.xml --date 20261210 --write-routes -n input_net.net.xml -a input_additional.add.xml
