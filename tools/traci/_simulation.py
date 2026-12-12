@@ -229,9 +229,56 @@ def _readCollisions(result):
     return tuple(values)
 
 
+class SimulationSummary(object):
+
+    _FIELDS = (
+        "time", "loaded", "inserted", "running", "waiting", "ended", "arrived",
+        "collisions", "teleports", "halting", "stopped", "meanWaitingTime",
+        "meanTravelTime", "meanSpeed", "meanSpeedRelative", "discarded", "duration",
+    )
+
+    def __init__(self, time=0., loaded=0, inserted=0, running=0, waiting=0,
+                 ended=0, arrived=0, collisions=0, teleports=0, halting=0, stopped=0,
+                 meanWaitingTime=-1., meanTravelTime=-1., meanSpeed=-1., meanSpeedRelative=-1.,
+                 discarded=0, duration=-1.):
+        self.time = time
+        self.loaded = loaded
+        self.inserted = inserted
+        self.running = running
+        self.waiting = waiting
+        self.ended = ended
+        self.arrived = arrived
+        self.collisions = collisions
+        self.teleports = teleports
+        self.halting = halting
+        self.stopped = stopped
+        self.meanWaitingTime = meanWaitingTime
+        self.meanTravelTime = meanTravelTime
+        self.meanSpeed = meanSpeed
+        self.meanSpeedRelative = meanSpeedRelative
+        self.discarded = discarded
+        self.duration = duration
+
+    def __repr__(self):
+        return "SimulationSummary(%s)" % ", ".join(
+            "%s=%s" % (field, getattr(self, field)) for field in SimulationSummary._FIELDS
+        )
+
+
+def _readSummary(result):
+    if result.readInt() != len(SimulationSummary._FIELDS):
+        raise FatalTraCIError("Unexpected number of fields in the simulation summary")
+    values = [result.readTypedDouble()]
+    values.extend(result.readTypedInt() for _ in range(10))
+    values.extend(result.readTypedDouble() for _ in range(4))
+    values.extend((result.readTypedInt(), result.readTypedDouble()))
+    return SimulationSummary(*values)
+
+
 _RETURN_VALUE_FUNC = {
     tc.FIND_ROUTE: _readStage,
-    tc.VAR_COLLISIONS: _readCollisions
+    tc.VAR_COLLISIONS: _readCollisions,
+    tc.VAR_SIMULATION_SUMMARY: _readSummary,
 }
 
 
@@ -505,6 +552,15 @@ class SimulationDomain(Domain):
         Returns a tuple of ids of vehicles which ended to be teleported in this time step.
         """
         return self._getUniversal(tc.VAR_TELEPORT_ENDING_VEHICLES_IDS)
+
+    def getSummary(self):
+        """getSummary() -> SimulationSummary
+
+        Returns the vehicle counts and means used by summary-output. The time is the start
+        of the last completed step, or the starting time before the first step.
+        The duration is measured in milliseconds or -1 when duration logging is disabled.
+        """
+        return self._getUniversal(tc.VAR_SIMULATION_SUMMARY)
 
     def getCollisions(self):
         """getCollisions() -> tuple(Collision)
