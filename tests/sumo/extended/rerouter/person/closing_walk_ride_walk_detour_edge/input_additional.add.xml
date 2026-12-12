@@ -1,0 +1,7 @@
+<additional>
+    <rerouter id="closure" edges="AB">
+        <interval begin="40" end="86400">
+            <closingReroute id="BC" allow="bus"/>
+        </interval>
+    </rerouter>
+</additional>
