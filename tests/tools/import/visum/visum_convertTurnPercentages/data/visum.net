@@ -1,0 +1,11 @@
+$VISION
+* VISUM turn volume table
+$TURN:FROMNODENO;VIANODENO;TONODENO;VOLVEHPRT(AH)
+2/0;1/0;0/0;50
+2/0;1/0;1/1;30
+2/0;1/0;2/0;20
+0/0;0/1;1/1;40
+* Comment terminates turn table
+2/0;3/0;4/0;999
+$NODE:NO;XCOORD;YCOORD
+1;0.0;0.0
