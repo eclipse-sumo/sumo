@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11 18:08:27.805229 by Eclipse SUMO railml_importInfrastructure.py v1.29.0-0000000000
+<configuration>
+    <infile value="input_data.xml"/>
+    <output-basename value="out"/>
+    <no-geo value="True"/>
+    <bidi value="True"/>
+    <stop-reversals value="True"/>
+</configuration>
+-->
+
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="west" from="west_begin" to="west_end" shape="0.0,0.0 600.0,0.0" type="mainTrack" distance="0.0" length="600.0">
+    </edge>
+    <edge id="-west" from="west_end" to="west_begin" shape="600.0,0.0 0.0,0.0" type="mainTrack" distance="-0.0" length="600.0">
+    </edge>
+    <edge id="east" from="east_begin" to="east_end" shape="0.0,200.0 600.0,200.0" type="mainTrack" distance="0.0" length="600.0">
+    </edge>
+    <edge id="-east" from="east_end" to="east_begin" shape="600.0,200.0 0.0,200.0" type="mainTrack" distance="-0.0" length="600.0">
+    </edge>
+    <edge id="spur" from="spur_begin" to="spur_end" shape="0.0,400.0 750.0,400.0" type="mainTrack" distance="0.0" length="750.0">
+    </edge>
+    <edge id="-spur" from="spur_end" to="spur_begin" shape="750.0,400.0 0.0,400.0" type="mainTrack" distance="-0.0" length="750.0">
+    </edge>
+    <edge id="platform" from="platform_begin" to="platform_end" shape="0.0,600.0 1.0,600.0" type="mainTrack" distance="0.0" length="200.0">
+    </edge>
+    <edge id="-platform" from="platform_end" to="platform_begin" shape="1.0,600.0 0.0,600.0" type="mainTrack" distance="-0.0" length="200.0">
+    </edge>
+    <edge id="railml_macro_A" from="railml_macro_A_entry" to="railml_macro_A_exit" type="railml.macro" speed="1000" length="200.0"/>
+    <edge id="railml_macro_A_to_west_begin" from="railml_macro_A_exit" to="west_begin" type="railml.macro" speed="1000" length="0.01"/>
+    <edge id="railml_macro_B" from="railml_macro_B_entry" to="railml_macro_B_exit" type="railml.macro" speed="1000" length="0.01"/>
+    <edge id="railml_macro_B_from_west_end" from="west_end" to="railml_macro_B_entry" type="railml.macro" speed="1000" length="0.01"/>
+    <edge id="railml_macro_B_from_spur_begin" from="spur_begin" to="railml_macro_B_entry" type="railml.macro" speed="1000" length="0.01"/>
+    <edge id="railml_macro_B_from_platform_end" from="platform_end" to="railml_macro_B_entry" type="railml.macro" speed="1000" length="0.01"/>
+    <edge id="railml_macro_B_to_east_begin" from="railml_macro_B_exit" to="east_begin" type="railml.macro" speed="1000" length="0.01"/>
+    <edge id="railml_macro_B_to_platform_begin" from="railml_macro_B_exit" to="platform_begin" type="railml.macro" speed="1000" length="0.01"/>
+    <edge id="railml_macro_C" from="railml_macro_C_entry" to="railml_macro_C_exit" type="railml.macro" speed="1000" length="200.0"/>
+    <edge id="railml_macro_C_from_east_end" from="east_end" to="railml_macro_C_entry" type="railml.macro" speed="1000" length="0.01"/>
+    <edge id="railml_macro_D" from="railml_macro_D_entry" to="railml_macro_D_exit" type="railml.macro" speed="1000" length="200.0"/>
+    <edge id="railml_macro_D_to_spur_end" from="railml_macro_D_exit" to="spur_end" type="railml.macro" speed="1000" length="0.01"/>
+</edges>

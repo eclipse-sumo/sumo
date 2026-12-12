@@ -9,3 +9,6 @@ timetable_stop_types_waypoints
 waypoints
 no_waypoints
 input_errors
+
+# macroscopic terminal directions and station platforms
+macro_terminals

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11 18:08:27.805953 by Eclipse SUMO railml_importInfrastructure.py v1.29.0-0000000000
+<configuration>
+    <infile value="input_data.xml"/>
+    <output-basename value="out"/>
+    <no-geo value="True"/>
+    <bidi value="True"/>
+    <stop-reversals value="True"/>
+</configuration>
+-->
+
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <node id="west_begin" x="0.0" y="0.0"/>
+    <node id="west_end" x="600.0" y="0.0"/>
+    <node id="east_begin" x="0.0" y="200.0"/>
+    <node id="east_end" x="600.0" y="200.0"/>
+    <node id="spur_begin" x="0.0" y="400.0"/>
+    <node id="spur_end" x="750.0" y="400.0"/>
+    <node id="platform_begin" x="0.0" y="600.0"/>
+    <node id="platform_end" x="1.0" y="600.0"/>
+    <node id="railml_macro_A_entry" x="-4.0" y="0.0" type="unregulated"/>
+    <node id="railml_macro_A_exit" x="4.0" y="0.0" type="unregulated"/>
+    <node id="railml_macro_B_entry" x="116.2" y="360.0" type="unregulated"/>
+    <node id="railml_macro_B_exit" x="124.2" y="360.0" type="unregulated"/>
+    <node id="railml_macro_C_entry" x="596.0" y="200.0" type="unregulated"/>
+    <node id="railml_macro_C_exit" x="604.0" y="200.0" type="unregulated"/>
+    <node id="railml_macro_D_entry" x="746.0" y="400.0" type="unregulated"/>
+    <node id="railml_macro_D_exit" x="754.0" y="400.0" type="unregulated"/>
+</nodes>

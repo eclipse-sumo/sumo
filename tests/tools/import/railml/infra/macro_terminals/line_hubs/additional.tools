@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11T18:08:27.867183+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="out.nod.xml"/>
+        <edge-files value="out.edg.xml"/>
+        <ptstop-files value="out_unsplit_stop.add.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.tmp.net.xml"/>
+        <ptstop-output value="out_stop.add.xml"/>
+    </output>
+
+    <processing>
+        <plain.extend-edge-shape value="true"/>
+        <ptstop-output.no-bidi value="true"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.spreadtype value="center"/>
+        <default.allow value="rail"/>
+    </building_defaults>
+
+    <junctions>
+        <junctions.limit-turn-speed value="-1"/>
+    </junctions>
+
+    <report>
+        <ignore-errors.edge-type value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <trainStop id="isolated@B" name="Station B" lane="isolated_0" startPos="25.00" endPos="225.00" friendlyPos="true"/>
+    <trainStop id="railml_macro_A@A" name="Station A" lane="railml_macro_A_0" startPos="0.00" endPos="200.00" friendlyPos="true"/>
+    <trainStop id="railml_macro_B@B" name="Station B" lane="railml_macro_B_0" startPos="0.00" endPos="200.00" friendlyPos="true"/>
+    <trainStop id="railml_macro_C@C" name="Station C" lane="railml_macro_C_0" startPos="0.00" endPos="200.00" friendlyPos="true"/>
+    <trainStop id="railml_macro_D@D" name="Station D" lane="railml_macro_D_0" startPos="0.00" endPos="200.00" friendlyPos="true"/>
+</additional>

@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11T18:08:27.901291+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="out.tmp.net.xml"/>
+        <connection-files value="out.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.spreadtype value="center"/>
+    </building_defaults>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.limit-turn-speed value="-1"/>
+    </junctions>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" spreadType="center" junctionCornerDetail="5" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="-4.00,0.00,754.00,600.00" origBoundary="-4.00,0.00,754.00,600.00" projParameter="!"/>
+
+    <edge id=":east_begin_0" function="internal">
+        <lane id=":east_begin_0_0" index="0" allow="rail" speed="506.94" length="0.10" shape="0.00,200.00 0.00,200.00"/>
+    </edge>
+    <edge id=":east_end_0" function="internal">
+        <lane id=":east_end_0_0" index="0" allow="rail" speed="506.94" length="0.10" shape="600.00,200.00 600.00,200.00"/>
+    </edge>
+    <edge id=":railml_macro_A_exit_0" function="internal">
+        <lane id=":railml_macro_A_exit_0_0" index="0" allow="rail" speed="1000.00" length="0.10" shape="4.00,0.00 4.00,0.00"/>
+    </edge>
+    <edge id=":railml_macro_B_entry_0" function="internal">
+        <lane id=":railml_macro_B_entry_0_0" index="0" allow="rail" speed="1000.00" length="8.98" shape="203.47,196.30 200.70,197.92 199.87,199.08 200.97,199.77 204.00,200.00"/>
+    </edge>
+    <edge id=":railml_macro_B_entry_1" function="internal">
+        <lane id=":railml_macro_B_entry_1_0" index="0" allow="rail" speed="1000.00" length="9.78" shape="194.48,201.55 195.64,200.87 197.62,200.39 200.40,200.10 204.00,200.00"/>
+    </edge>
+    <edge id=":railml_macro_B_exit_0" function="internal">
+        <lane id=":railml_macro_B_exit_0_0" index="0" allow="rail" speed="1000.00" length="0.49" shape="204.34,200.00 204.25,200.13 204.17,200.17 204.08,200.13 204.00,200.00"/>
+    </edge>
+    <edge id=":railml_macro_C_entry_0" function="internal">
+        <lane id=":railml_macro_C_entry_0_0" index="0" allow="rail" speed="1000.00" length="0.10" shape="596.00,200.00 596.00,200.00"/>
+    </edge>
+    <edge id=":railml_macro_D_exit_0" function="internal">
+        <lane id=":railml_macro_D_exit_0_0" index="0" allow="rail" speed="1000.00" length="0.10" shape="754.00,400.00 754.00,400.00"/>
+    </edge>
+    <edge id=":spur_begin_0" function="internal">
+        <lane id=":spur_begin_0_0" index="0" allow="rail" speed="506.94" length="4.73" shape="3.81,400.00 2.31,399.83 1.62,399.32 1.74,398.47 2.67,397.28"/>
+    </edge>
+    <edge id=":spur_end_0" function="internal">
+        <lane id=":spur_end_0_0" index="0" allow="rail" speed="506.94" length="0.10" shape="750.00,400.00 750.00,400.00"/>
+    </edge>
+    <edge id=":west_begin_0" function="internal">
+        <lane id=":west_begin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,0.00 0.00,0.00"/>
+    </edge>
+    <edge id=":west_begin_1" function="internal">
+        <lane id=":west_begin_1_0" index="0" allow="rail" speed="506.94" length="0.10" shape="0.00,0.00 0.00,0.00"/>
+    </edge>
+    <edge id=":west_end_0" function="internal">
+        <lane id=":west_end_0_0" index="0" allow="rail" speed="506.94" length="9.16" shape="591.66,0.00 594.84,0.23 596.05,0.92 595.28,2.08 592.53,3.70"/>
+    </edge>
+
+    <edge id="-spur" from="spur_end" to="spur_begin" priority="-1" type="mainTrack" length="750.00">
+        <lane id="-spur_0" index="0" allow="rail" speed="13.89" length="750.00" shape="750.00,400.00 3.81,400.00"/>
+    </edge>
+    <edge id="-west" from="west_end" to="west_begin" priority="-1" type="mainTrack" length="600.00" bidi="west">
+        <lane id="-west_0" index="0" allow="rail" speed="13.89" length="600.00" shape="591.66,0.00 0.00,0.00"/>
+    </edge>
+    <edge id="east" from="east_begin" to="east_end" priority="-1" type="mainTrack" length="600.00">
+        <lane id="east_0" index="0" allow="rail" speed="13.89" length="600.00" shape="0.00,200.00 600.00,200.00"/>
+    </edge>
+    <edge id="isolated" from="isolated_begin" to="isolated_end" priority="-1" type="mainTrack" length="350.00">
+        <lane id="isolated_0" index="0" allow="rail" speed="13.89" length="350.00" shape="0.00,600.00 350.00,600.00"/>
+    </edge>
+    <edge id="railml_macro_A" from="railml_macro_A_entry" to="railml_macro_A_exit" priority="-1" type="railml.macro" length="200.00">
+        <lane id="railml_macro_A_0" index="0" allow="rail" speed="1000.00" length="200.00" shape="-4.00,0.00 4.00,0.00"/>
+    </edge>
+    <edge id="railml_macro_A_to_west_begin" from="railml_macro_A_exit" to="west_begin" priority="-1" type="railml.macro" length="0.01">
+        <lane id="railml_macro_A_to_west_begin_0" index="0" allow="rail" speed="1000.00" length="0.10" shape="4.00,0.00 0.00,0.00"/>
+    </edge>
+    <edge id="railml_macro_B" from="railml_macro_B_entry" to="railml_macro_B_exit" priority="-1" type="railml.macro" length="200.00">
+        <lane id="railml_macro_B_0" index="0" allow="rail" speed="1000.00" length="200.00" shape="204.00,200.00 204.34,200.00"/>
+    </edge>
+    <edge id="railml_macro_B_from_spur_begin" from="spur_begin" to="railml_macro_B_entry" priority="-1" type="railml.macro" length="0.01">
+        <lane id="railml_macro_B_from_spur_begin_0" index="0" allow="rail" speed="1000.00" length="0.10" shape="2.67,397.28 194.48,201.55"/>
+    </edge>
+    <edge id="railml_macro_B_from_west_end" from="west_end" to="railml_macro_B_entry" priority="-1" type="railml.macro" length="0.01">
+        <lane id="railml_macro_B_from_west_end_0" index="0" allow="rail" speed="1000.00" length="0.10" shape="592.53,3.70 203.47,196.30"/>
+    </edge>
+    <edge id="railml_macro_B_to_east_begin" from="railml_macro_B_exit" to="east_begin" priority="-1" type="railml.macro" length="0.01">
+        <lane id="railml_macro_B_to_east_begin_0" index="0" allow="rail" speed="1000.00" length="0.10" shape="204.00,200.00 0.00,200.00"/>
+    </edge>
+    <edge id="railml_macro_C" from="railml_macro_C_entry" to="railml_macro_C_exit" priority="-1" type="railml.macro" length="200.00">
+        <lane id="railml_macro_C_0" index="0" allow="rail" speed="1000.00" length="200.00" shape="596.00,200.00 604.00,200.00"/>
+    </edge>
+    <edge id="railml_macro_C_from_east_end" from="east_end" to="railml_macro_C_entry" priority="-1" type="railml.macro" length="0.01">
+        <lane id="railml_macro_C_from_east_end_0" index="0" allow="rail" speed="1000.00" length="0.10" shape="600.00,200.00 596.00,200.00"/>
+    </edge>
+    <edge id="railml_macro_D" from="railml_macro_D_entry" to="railml_macro_D_exit" priority="-1" type="railml.macro" length="200.00">
+        <lane id="railml_macro_D_0" index="0" allow="rail" speed="1000.00" length="200.00" shape="746.00,400.00 754.00,400.00"/>
+    </edge>
+    <edge id="railml_macro_D_to_spur_end" from="railml_macro_D_exit" to="spur_end" priority="-1" type="railml.macro" length="0.01">
+        <lane id="railml_macro_D_to_spur_end_0" index="0" allow="rail" speed="1000.00" length="0.10" shape="754.00,400.00 750.00,400.00"/>
+    </edge>
+    <edge id="west" from="west_begin" to="west_end" priority="-1" type="mainTrack" length="600.00" bidi="-west">
+        <lane id="west_0" index="0" allow="rail" speed="13.89" length="600.00" shape="0.00,0.00 591.66,0.00"/>
+    </edge>
+
+    <junction id="east_begin" type="priority" x="0.00" y="200.00" incLanes="railml_macro_B_to_east_begin_0" intLanes=":east_begin_0_0" shape="0.00,201.60 0.00,198.40 0.00,201.60 0.00,198.40">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="east_end" type="priority" x="600.00" y="200.00" incLanes="east_0" intLanes=":east_end_0_0" shape="600.00,198.40 600.00,201.60 600.00,198.40 600.00,201.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="isolated_begin" type="dead_end" x="0.00" y="600.00" incLanes="" intLanes="" shape="0.00,601.60 0.00,598.40"/>
+    <junction id="isolated_end" type="dead_end" x="350.00" y="600.00" incLanes="isolated_0" intLanes="" shape="350.00,598.40 350.00,601.60"/>
+    <junction id="railml_macro_A_entry" type="dead_end" x="-4.00" y="0.00" incLanes="" intLanes="" shape="-4.00,1.60 -4.00,-1.60"/>
+    <junction id="railml_macro_A_exit" type="unregulated" x="4.00" y="0.00" incLanes="railml_macro_A_0" intLanes=":railml_macro_A_exit_0_0" shape="4.00,-1.60 4.00,1.60 4.00,-1.60 4.00,1.60"/>
+    <junction id="railml_macro_B_entry" type="unregulated" x="196.00" y="200.00" incLanes="railml_macro_B_from_west_end_0 railml_macro_B_from_spur_begin_0" intLanes=":railml_macro_B_entry_0_0 :railml_macro_B_entry_1_0" shape="204.34,201.60 204.34,198.40 204.18,197.73 202.76,194.87 200.63,195.85 198.99,196.52 197.65,197.09 196.39,197.79 195.02,198.83 193.34,200.43 195.62,202.67"/>
+    <junction id="railml_macro_B_exit" type="unregulated" x="204.00" y="200.00" incLanes="railml_macro_B_0" intLanes=":railml_macro_B_exit_0_0" shape="204.00,198.40 204.00,201.60 204.00,198.40 204.00,201.60"/>
+    <junction id="railml_macro_C_entry" type="unregulated" x="596.00" y="200.00" incLanes="railml_macro_C_from_east_end_0" intLanes=":railml_macro_C_entry_0_0" shape="596.00,201.60 596.00,198.40 596.00,201.60 596.00,198.40"/>
+    <junction id="railml_macro_C_exit" type="dead_end" x="604.00" y="200.00" incLanes="railml_macro_C_0" intLanes="" shape="604.00,198.40 604.00,201.60"/>
+    <junction id="railml_macro_D_entry" type="dead_end" x="746.00" y="400.00" incLanes="" intLanes="" shape="746.00,401.60 746.00,398.40"/>
+    <junction id="railml_macro_D_exit" type="unregulated" x="754.00" y="400.00" incLanes="railml_macro_D_0" intLanes=":railml_macro_D_exit_0_0" shape="754.00,398.40 754.00,401.60 754.00,398.40 754.00,401.60"/>
+    <junction id="spur_begin" type="priority" x="0.00" y="400.00" incLanes="-spur_0" intLanes=":spur_begin_0_0" shape="3.81,401.60 3.81,398.40 1.52,396.16 0.11,397.82 -0.59,399.18 -0.57,400.24 0.17,401.00 1.63,401.45">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="spur_end" type="priority" x="750.00" y="400.00" incLanes="railml_macro_D_to_spur_end_0" intLanes=":spur_end_0_0" shape="750.00,401.60 750.00,398.40 750.00,401.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="west_begin" type="priority" x="0.00" y="0.00" incLanes="-west_0 railml_macro_A_to_west_begin_0" intLanes=":west_begin_0_0 :west_begin_1_0" shape="0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60">
+        <request index="0" response="10" foes="10" cont="0"/>
+        <request index="1" response="00" foes="01" cont="0"/>
+    </junction>
+    <junction id="west_end" type="priority" x="600.00" y="0.00" incLanes="west_0" intLanes=":west_end_0_0" shape="591.66,-1.60 591.66,1.60 591.82,2.27 593.24,5.13 596.97,3.08 599.11,1.39 599.64,0.08 598.58,-0.85 595.92,-1.41">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+
+    <connection from="-spur" to="railml_macro_B_from_spur_begin" fromLane="0" toLane="0" via=":spur_begin_0_0" dir="l" state="M"/>
+    <connection from="-west" to="west" fromLane="0" toLane="0" speed="0.10" via=":west_begin_0_0" dir="t" state="M"/>
+    <connection from="east" to="railml_macro_C_from_east_end" fromLane="0" toLane="0" via=":east_end_0_0" dir="s" state="M"/>
+    <connection from="railml_macro_A" to="railml_macro_A_to_west_begin" fromLane="0" toLane="0" via=":railml_macro_A_exit_0_0" dir="s" state="M"/>
+    <connection from="railml_macro_A_to_west_begin" to="west" fromLane="0" toLane="0" via=":west_begin_1_0" dir="l" state="M"/>
+    <connection from="railml_macro_B" to="railml_macro_B_to_east_begin" fromLane="0" toLane="0" via=":railml_macro_B_exit_0_0" dir="s" state="M"/>
+    <connection from="railml_macro_B_from_spur_begin" to="railml_macro_B" fromLane="0" toLane="0" via=":railml_macro_B_entry_1_0" dir="l" state="M"/>
+    <connection from="railml_macro_B_from_west_end" to="railml_macro_B" fromLane="0" toLane="0" via=":railml_macro_B_entry_0_0" dir="r" state="M"/>
+    <connection from="railml_macro_B_to_east_begin" to="east" fromLane="0" toLane="0" via=":east_begin_0_0" dir="s" state="M"/>
+    <connection from="railml_macro_C_from_east_end" to="railml_macro_C" fromLane="0" toLane="0" via=":railml_macro_C_entry_0_0" dir="s" state="M"/>
+    <connection from="railml_macro_D" to="railml_macro_D_to_spur_end" fromLane="0" toLane="0" via=":railml_macro_D_exit_0_0" dir="s" state="M"/>
+    <connection from="railml_macro_D_to_spur_end" to="-spur" fromLane="0" toLane="0" via=":spur_end_0_0" dir="s" state="M"/>
+    <connection from="west" to="railml_macro_B_from_west_end" fromLane="0" toLane="0" via=":west_end_0_0" dir="l" state="M"/>
+
+    <connection from=":east_begin_0" to="east" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":east_end_0" to="railml_macro_C_from_east_end" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":railml_macro_A_exit_0" to="railml_macro_A_to_west_begin" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":railml_macro_B_entry_0" to="railml_macro_B" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":railml_macro_B_entry_1" to="railml_macro_B" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":railml_macro_B_exit_0" to="railml_macro_B_to_east_begin" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":railml_macro_C_entry_0" to="railml_macro_C" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":railml_macro_D_exit_0" to="railml_macro_D_to_spur_end" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":spur_begin_0" to="railml_macro_B_from_spur_begin" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":spur_end_0" to="-spur" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":west_begin_0" to="west" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":west_begin_1" to="west" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":west_end_0" to="railml_macro_B_from_west_end" fromLane="0" toLane="0" dir="l" state="M"/>
+
+</net>
