@@ -41,6 +41,7 @@
 #include <utils/importio/LineReader.h>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/xml/XMLSubSys.h>
+#include <utils/vehicle/SUMOVehicleParameter.h>
 #include <router/RORoute.h>
 #include "ODAmitranHandler.h"
 #include "ODMatrix.h"
@@ -162,17 +163,17 @@ ODMatrix::add(const SUMOVehicleParameter& veh, bool originIsEdge, bool destinati
 
 
 double
-ODMatrix::computeDeparts(ODCell* cell,
+ODMatrix::computeDeparts(ODCell* cell, double demand,
                          int& vehName, std::vector<ODVehicle>& into,
                          const bool uniform, const bool differSourceSink,
                          const std::string& prefix) {
-    int vehicles2insert = (int) cell->vehicleNumber;
+    int vehicles2insert = (int) demand;
     // compute whether the fraction forces an additional vehicle insertion
-    if (RandHelper::rand() < cell->vehicleNumber - (double)vehicles2insert) {
+    if (RandHelper::rand() < demand - (double)vehicles2insert) {
         vehicles2insert++;
     }
     if (vehicles2insert == 0) {
-        return cell->vehicleNumber;
+        return demand;
     }
 
     const double offset = (double)(cell->end - cell->begin) / (double) vehicles2insert / (double) 2.;
@@ -196,7 +197,7 @@ ODMatrix::computeDeparts(ODCell* cell,
         veh.cell = cell;
         into.push_back(veh);
     }
-    return cell->vehicleNumber - vehicles2insert;
+    return demand - vehicles2insert;
 }
 
 
@@ -265,14 +266,16 @@ ODMatrix::write(SUMOTime begin, const SUMOTime end,
         bool changed = false;
         while (next != myContainer.end() && (*next)->begin <= t && (*next)->end > t) {
             std::pair<std::string, std::string> odID = std::make_pair((*next)->origin, (*next)->destination);
-            // check whether the current cell must be extended by the last fraction
-            if (fractionLeft.find(odID) != fractionLeft.end()) {
-                (*next)->vehicleNumber += fractionLeft[odID];
-                fractionLeft[odID] = 0;
+            // Carry the last fraction into trip generation while preserving the OD cell for flow output.
+            double demand = (*next)->vehicleNumber;
+            const auto residual = fractionLeft.find(odID);
+            if (residual != fractionLeft.end()) {
+                demand += residual->second;
+                residual->second = 0;
             }
             // get the new departures (into tmp)
             const int oldSize = (int)vehicles.size();
-            const double fraction = computeDeparts(*next, vehName, vehicles, uniform, differSourceSink, prefix);
+            const double fraction = computeDeparts(*next, demand, vehName, vehicles, uniform, differSourceSink, prefix);
             if (oldSize != (int)vehicles.size()) {
                 changed = true;
             }
@@ -356,16 +359,19 @@ ODMatrix::writeFlows(const SUMOTime begin, const SUMOTime end,
     for (std::vector<ODCell*>::const_iterator i = myContainer.begin(); i != myContainer.end(); ++i) {
         const ODCell* const c = *i;
         if (c->end > begin && c->begin < end) {
-            const double probability = float(c->vehicleNumber) / STEPS2TIME(c->end - c->begin);
+            const double probability = (asPoisson ? c->vehicleNumber : static_cast<float>(c->vehicleNumber)) / STEPS2TIME(c->end - c->begin);
             if (probability <= 0) {
                 continue;
             }
+            const std::string period = asPoisson
+                                       ? SUMOVehicleParameter::formatPoissonPeriod(probability)
+                                       : "";
             //Person flows
             if (pedestrians) {
                 dev.openTag(SUMO_TAG_PERSONFLOW).writeAttr(SUMO_ATTR_ID, prefix + toString(flowName++));
                 dev.writeAttr(SUMO_ATTR_BEGIN, time2string(c->begin)).writeAttr(SUMO_ATTR_END, time2string(c->end));
                 if (asPoisson) {
-                    dev.writeAttr(SUMO_ATTR_PERIOD, "exp(" + StringUtils::adjustDecimalValue(probability, 10) + ")");
+                    dev.writeAttr(SUMO_ATTR_PERIOD, period);
                 } else if (!asProbability) {
                     dev.writeAttr(SUMO_ATTR_NUMBER, int(c->vehicleNumber));
                 } else {
@@ -387,7 +393,7 @@ ODMatrix::writeFlows(const SUMOTime begin, const SUMOTime end,
                 dev.openTag(SUMO_TAG_PERSONFLOW).writeAttr(SUMO_ATTR_ID, prefix + toString(flowName++));
                 dev.writeAttr(SUMO_ATTR_BEGIN, time2string(c->begin)).writeAttr(SUMO_ATTR_END, time2string(c->end));
                 if (asPoisson) {
-                    dev.writeAttr(SUMO_ATTR_PERIOD, "exp(" + StringUtils::adjustDecimalValue(probability, 10) + ")");
+                    dev.writeAttr(SUMO_ATTR_PERIOD, period);
                 } else if (!asProbability) {
                     dev.writeAttr(SUMO_ATTR_NUMBER, int(c->vehicleNumber));
                 } else {
@@ -414,7 +420,7 @@ ODMatrix::writeFlows(const SUMOTime begin, const SUMOTime end,
                 dev.writeAttr(SUMO_ATTR_BEGIN, time2string(c->begin));
                 dev.writeAttr(SUMO_ATTR_END, time2string(c->end));
                 if (asPoisson) {
-                    dev.writeAttr(SUMO_ATTR_PERIOD, "exp(" + StringUtils::adjustDecimalValue(probability, 10) + ")");
+                    dev.writeAttr(SUMO_ATTR_PERIOD, period);
                 } else if (!asProbability) {
                     dev.writeAttr(SUMO_ATTR_NUMBER, int(c->vehicleNumber));
                 } else {

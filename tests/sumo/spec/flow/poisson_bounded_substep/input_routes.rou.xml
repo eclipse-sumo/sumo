@@ -1,0 +1,3 @@
+<routes>
+    <flow id="bounded" from="beg" to="end" begin="0" end="0.3" period="exp(3)"/>
+</routes>

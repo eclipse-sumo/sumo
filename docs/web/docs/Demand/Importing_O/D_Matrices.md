@@ -101,6 +101,16 @@ edges are used to insert and remove vehicles into/from the network
 respectively. The probability sums of each the source and the
 destination lists are normalized after loading.
 
+## Exporting Fractional Demand
+
+Use **--flow-output.poisson** with **--flow-output** to preserve fractional demand from an O/D matrix. The exported arrival rate equals the demand in each cell divided by the cell's duration in seconds. SUMO and duarouter sample whole departures within the flow interval. A fixed seed reproduces the sample in each application.
+
+```sh
+od2trips --taz-files districts.taz.xml --od-matrix-files demand.fma --flow-output flows.rou.xml --flow-output.poisson
+```
+
+Use **--precision 3** for O/D intervals with millisecond boundaries. Evenly spaced flow export uses integer counts.
+
 ## Creating TAZ files
 
 - TAZ definitions can be created directly in
