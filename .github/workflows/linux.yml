@@ -13,6 +13,8 @@ on:
     paths-ignore:  # but ignore documentation and markdown files
       - 'docs/**'
       - '**/*.md'
+      - '.github/workflows/macos.yml'
+      - '.github/workflows/windows.yml'
   workflow_dispatch:
   schedule:
     - cron:  '5 0 * * *'
