@@ -533,13 +533,14 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
             for pos, speedChange, categorySpeeds in sorted(changes, key=lambda c: c[0], reverse=(d == 'down')):
                 if categorySpeeds and getCategorySpeed(options, categorySpeeds) is not None:
                     speed = getCategorySpeed(options, categorySpeeds)
-                elif speedChange.vMax == "end" or speedChange.vMax == "999":
+                elif speedChange.vMax == "end" or float(speedChange.vMax) >= 999:
+                    # "end" and (before railML 2.3) 999.9 restore the speed valid before the restriction
                     if len(speeds) > 1:
                         speed = speeds[-2]
                     else:
-                        print("Ambiguous speedChange 'end' at pos %s for track %s" %
+                        print("Ignoring speedChange 'end' at pos %s for track %s because there is no previous speed" %
                               (speedChange.pos, track.id), file=sys.stderr)
-                        speed = 50
+                        continue
                 else:
                     speed = float(speedChange.vMax)
 
