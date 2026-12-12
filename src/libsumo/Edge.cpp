@@ -217,6 +217,18 @@ Edge::getLastStepVehicleNumber(const std::string& edgeID) {
 }
 
 
+int
+Edge::getLastStepPedestrianNumber(const std::string& edgeID) {
+    return Helper::getPedestrianStats(*getEdge(edgeID)).first;
+}
+
+
+double
+Edge::getLastStepPedestrianMeanSpeed(const std::string& edgeID) {
+    return Helper::getPedestrianStats(*getEdge(edgeID)).second;
+}
+
+
 double
 Edge::getLastStepMeanSpeed(const std::string& edgeID) {
     return getEdge(edgeID)->getMeanSpeed();
@@ -458,6 +470,10 @@ Edge::handleVariable(const std::string& objID, const int variable, VariableWrapp
             return wrapper->wrapDouble(objID, variable, getElectricityConsumption(objID));
         case LAST_STEP_VEHICLE_NUMBER:
             return wrapper->wrapInt(objID, variable, getLastStepVehicleNumber(objID));
+        case LAST_STEP_PEDESTRIAN_NUMBER:
+            return wrapper->wrapInt(objID, variable, getLastStepPedestrianNumber(objID));
+        case LAST_STEP_PEDESTRIAN_MEAN_SPEED:
+            return wrapper->wrapDouble(objID, variable, getLastStepPedestrianMeanSpeed(objID));
         case LAST_STEP_MEAN_SPEED:
             return wrapper->wrapDouble(objID, variable, getLastStepMeanSpeed(objID));
         case VAR_MAXSPEED:

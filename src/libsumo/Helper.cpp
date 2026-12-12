@@ -23,6 +23,7 @@
 
 #include <cstring>
 #include <utils/geom/GeomHelper.h>
+#include <utils/router/IntermodalEdge.h>
 #include <utils/sysframe/GeoConvHelper.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSVehicleControl.h>
@@ -434,6 +435,34 @@ Helper::getEdge(const std::string& edgeID) {
         throw TraCIException("Referenced edge '" + edgeID + "' is not known.");
     }
     return edge;
+}
+
+
+std::pair<int, double>
+Helper::getPedestrianStats(const MSEdge& edge, const MSLane* lane) {
+    int count = 0;
+    double totalSpeed = 0;
+    for (const MSTransportable* person : edge.getPersons()) {
+        if (person->getCurrentStageType() != MSStageType::WALKING) {
+            continue;
+        }
+        if (lane != nullptr) {
+            const MSLane* current = person->getLane();
+            if (current == nullptr) {
+                // The non-interacting model positions walkers on the sidewalk or the first lane.
+                current = getSidewalk<MSEdge, MSLane>(&edge);
+                if (current == nullptr && !edge.getLanes().empty()) {
+                    current = edge.getLanes().front();
+                }
+            }
+            if (current != lane) {
+                continue;
+            }
+        }
+        totalSpeed += person->getSpeed();
+        ++count;
+    }
+    return {count, count == 0 ? -1.0 : totalSpeed / count};
 }
 
 

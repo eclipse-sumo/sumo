@@ -64,6 +64,8 @@ public:
     static double getFuelConsumption(const std::string& laneID);
     static double getNoiseEmission(const std::string& laneID);
     static double getElectricityConsumption(const std::string& laneID);
+    static int getLastStepPedestrianNumber(const std::string& laneID);
+    static double getLastStepPedestrianMeanSpeed(const std::string& laneID);
     static double getLastStepMeanSpeed(const std::string& laneID);
     static double getLastStepOccupancy(const std::string& laneID);
     static double getLastStepLength(const std::string& laneID);
