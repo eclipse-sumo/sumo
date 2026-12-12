@@ -1,0 +1,2 @@
+--osm-files osm.xml --output-file net.net.xml
+--osm.railsignals DEFAULT,train_protection:type=block_marker,train_protection=DE-ESO:blockkennzeichen

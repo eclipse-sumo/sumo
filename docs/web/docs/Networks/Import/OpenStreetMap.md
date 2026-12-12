@@ -429,6 +429,8 @@ By default, rail signals of category "main" and "combined" are imported. In case
 - KEY=: imports all nodes with a tag where key is "railway:signal:KEY" (also supports giving a list)
 - *DEFAULT*: equivalent to option value "main=,combined="
 
+For networks using cab signalling, use **--osm.railsignals** <code>DEFAULT,train_protection:type=block_marker,train_protection=DE-ESO:blockkennzeichen</code> to include the [block markers](https://wiki.openstreetmap.org/wiki/OpenRailwayMap/Tagging_in_Germany#Cab_Signalling_Block_Marker) as virtual rail signals. A marker at a node with a selected main or combined signal keeps that signal's ordinary behaviour.
+
 # Editing OSM networks
 
 ## JOSM

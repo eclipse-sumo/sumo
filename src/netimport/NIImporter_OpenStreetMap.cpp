@@ -1763,10 +1763,12 @@ NIImporter_OpenStreetMap::NodesHandler::myStartElement(int element, const SUMOSA
                 std::string kglob = key + "=";
                 if (key == "railway:signal:train_protection" && value == "DE-ESO:ne14") {
                     myCurrentNode->railwaySignal |= SIGNAL_ETCS_BLOCK;
-                } else if (myCurrentNode->railwaySignal == SIGNAL_NONE) {
+                } else if (myCurrentNode->railwaySignal == SIGNAL_NONE || myCurrentNode->railwaySignal == SIGNAL_BLOCK_MARKER) {
                     if ((std::find(myRailSignalRules.begin(), myRailSignalRules.end(), kv) != myRailSignalRules.end())
                             || (std::find(myRailSignalRules.begin(), myRailSignalRules.end(), kglob) != myRailSignalRules.end())) {
-                        myCurrentNode->railwaySignal = SIGNAL_MAIN;
+                        const bool isBlockMarker = (key == "railway:signal:train_protection:type" && value == "block_marker")
+                                                   || (key == "railway:signal:train_protection" && value == "DE-ESO:blockkennzeichen");
+                        myCurrentNode->railwaySignal = isBlockMarker ? SIGNAL_BLOCK_MARKER : SIGNAL_MAIN;
                     }
                 }
             } else if (StringUtils::startsWith(key, "railway:position") && value.size() > myCurrentNode->position.size()) {
