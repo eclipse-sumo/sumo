@@ -3180,8 +3180,8 @@ NBEdge::recheckLanes() {
             if ((connNumbersPerLane[i] == 0 || ((lane.accelRamp || (i > 0 && myLanes[i - 1].accelRamp && connNumbersPerLane[i - 1] > 0))
                                                 && getSuccessors(SVC_PASSENGER).size() > 1))
                     && getPermissions(i) != SVC_PEDESTRIAN && !isForbidden(getPermissions(i))) {
-                const bool forbiddenLeft = lane.changeLeft != SVCAll && lane.changeLeft != SVC_IGNORING && lane.changeLeft != SVC_UNSPECIFIED;
-                const bool forbiddenRight = lane.changeRight != SVCAll && lane.changeRight != SVC_IGNORING && lane.changeRight != SVC_UNSPECIFIED;
+                const bool forbiddenLeft = (lane.changeLeft & SVC_ROAD_CLASSES) != SVC_ROAD_CLASSES && lane.changeLeft != SVC_IGNORING && lane.changeLeft != SVC_UNSPECIFIED;
+                const bool forbiddenRight = (lane.changeRight & SVC_ROAD_CLASSES) != SVC_ROAD_CLASSES && lane.changeRight != SVC_IGNORING && lane.changeRight != SVC_UNSPECIFIED;
                 if (forbiddenLeft && (i == 0 || forbiddenRight)) {
                     lane.changeLeft = SVC_UNSPECIFIED;
                     WRITE_WARNINGF(TL("Ignoring changeLeft prohibition for '%' to avoid dead-end"), getLaneID(i));

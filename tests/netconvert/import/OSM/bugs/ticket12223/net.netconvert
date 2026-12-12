@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-03-25T15:41:45.725779+01:00 by Eclipse SUMO netconvert v1_26_0+0831-8ede5493a43
+<!-- generated on 2026-12-06T11:53:32.409427+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -152,8 +152,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
     <edge id="142810575#2" from="3363880865" to="9886764479" priority="10" type="cycleway.track|highway.tertiary">
         <lane id="142810575#2_0" index="0" allow="bicycle" speed="13.89" length="10.65" width="1.50" shape="91.78,55.61 94.07,54.63"/>
-        <lane id="142810575#2_1" index="1" disallow="pedestrian bicycle rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="10.65" shape="92.72,57.77 95.00,56.78"/>
-        <lane id="142810575#2_2" index="2" disallow="pedestrian bicycle rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="10.65" shape="93.98,60.71 96.27,59.72"/>
+        <lane id="142810575#2_1" index="1" disallow="pedestrian bicycle rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="10.65" shape="92.72,57.77 95.00,56.78" changeLeft="private emergency authority army vip pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle moped bicycle evehicle rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone custom1 custom2"/>
+        <lane id="142810575#2_2" index="2" disallow="pedestrian bicycle rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="10.65" shape="93.98,60.71 96.27,59.72" changeRight="private emergency authority army vip pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle moped bicycle evehicle rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone custom1 custom2"/>
     </edge>
     <edge id="142810575#3" from="9886764479" to="3186398214" priority="10" type="cycleway.track|highway.tertiary">
         <lane id="142810575#3_0" index="0" allow="bicycle" speed="13.89" length="7.16" width="1.50" shape="97.27,53.31 100.96,51.79"/>
