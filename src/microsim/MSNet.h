@@ -184,6 +184,12 @@ public:
     /// @brief Destructor
     virtual ~MSNet();
 
+    /// @brief Start recording warnings for a TraCI or libsumo client.
+    void enableWarningLog();
+
+    /// @brief Return warnings emitted since the most recent step began.
+    std::vector<std::string> getStepWarnings() const;
+
 
     /** @brief Closes the network's building process
      *
@@ -911,6 +917,10 @@ protected:
 
     /// @brief whether libsumo triggered a partial step (executeMove)
     bool myStepCompletionMissing = false;
+
+    struct WarningLog;
+    std::unique_ptr<WarningLog> myWarningLog;
+    void clearStepWarnings();
 
     /// @brief Maximum number of teleports.
     int myMaxTeleports;

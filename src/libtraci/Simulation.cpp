@@ -268,6 +268,12 @@ Simulation::getCollidingVehiclesNumber() {
 
 
 std::vector<std::string>
+Simulation::getLastStepWarnings() {
+    return Dom::getStringVector(libsumo::VAR_LAST_STEP_WARNINGS, "");
+}
+
+
+std::vector<std::string>
 Simulation::getCollidingVehiclesIDList() {
     return Dom::getStringVector(libsumo::VAR_COLLIDING_VEHICLES_IDS, "");
 }

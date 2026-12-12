@@ -1339,6 +1339,9 @@ CMD_SAVE_SIMSTATE = 0x95
 #  triggers saving simulation state (set: simulation)
 CMD_LOAD_SIMSTATE = 0x96
 
+#  warnings emitted since the most recent simulation step began (get: simulation)
+VAR_LAST_STEP_WARNINGS = 0x2b
+
 #  retrieve detail data for each collision
 VAR_COLLISIONS = 0x23
 
