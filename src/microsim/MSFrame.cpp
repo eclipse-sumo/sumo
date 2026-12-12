@@ -768,6 +768,9 @@ MSFrame::fillOptions() {
     oc.doRegister("step-log.period", new Option_Integer(100));
     oc.addDescription("step-log.period", "Report", TL("Number of simulation steps between step-log outputs"));
 
+    oc.doRegister("flush-reports", new Option_Bool(false));
+    oc.addDescription("flush-reports", "Report", TL("Flush log and summary files after each simulation step"));
+
     //remote port 0 if not used
     oc.addOptionSubTopic("TraCI Server");
     oc.doRegister("remote-port", new Option_Integer(0));

@@ -641,6 +641,8 @@ Report Options:
                                         simulation step
   --step-log.period INT                Number of simulation steps between
                                         step-log outputs
+  --flush-reports                      Flush log and summary files after each
+                                        simulation step
 
 Emissions Options:
   --emissions.volumetric-fuel          Return fuel consumption values in
