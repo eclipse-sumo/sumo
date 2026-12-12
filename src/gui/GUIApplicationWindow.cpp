@@ -42,6 +42,7 @@
 #include <netload/NLHandler.h>
 #include <traci-server/TraCIServer.h>
 #include <utils/common/MsgHandler.h>
+#include <utils/common/ScopedLocker.h>
 #include <utils/common/StringUtils.h>
 #include <utils/gui/foxwidgets/MFXButtonTooltip.h>
 #include <utils/gui/foxwidgets/MFXCheckableButton.h>
@@ -2042,9 +2043,8 @@ GUIApplicationWindow::handleEvent_SimulationLoaded(GUIEvent* e) {
                         mySimDelay = settings.getDelay();
                     }
                     if (settings.getBreakpoints().size() > 0) {
-                        myRunThread->getBreakpointLock().lock();
+                        ScopedLocker<> lock(myRunThread->getBreakpointLock());
                         myRunThread->getBreakpoints().assign(settings.getBreakpoints().begin(), settings.getBreakpoints().end());
-                        myRunThread->getBreakpointLock().unlock();
                     }
                     myJamSounds = settings.getEventDistribution("jam");
                     myCollisionSounds = settings.getEventDistribution("collision");
@@ -2081,9 +2081,8 @@ GUIApplicationWindow::handleEvent_SimulationLoaded(GUIEvent* e) {
                     breakpoints.push_back(t);
                 }
                 std::sort(breakpoints.begin(), breakpoints.end());
-                myRunThread->getBreakpointLock().lock();
+                ScopedLocker<> lock(myRunThread->getBreakpointLock());
                 myRunThread->getBreakpoints().assign(breakpoints.begin(), breakpoints.end());
-                myRunThread->getBreakpointLock().unlock();
             }
             if (!OptionsCont::getOptions().isDefault("selection-file")) {
                 delete myDynamicSelection;
@@ -2434,53 +2433,54 @@ GUIApplicationWindow::getBuildGLCanvas() const {
 
 void
 GUIApplicationWindow::closeAllWindows() {
-    myTrackerLock.lock();
-    myLCDLabel->setText("----------------");
-    myStatButtons[STAT_VEHS]->setIcon(GUIIconSubSys::getIcon(GUIIcon::GREENVEHICLE));
-    myStatButtons[STAT_PERSONS]->setIcon(GUIIconSubSys::getIcon(GUIIcon::GREENPERSON));
-    for (std::vector<FXButton*>::const_iterator it = myStatButtons.begin(); it != myStatButtons.end(); ++it) {
-        (*it)->setText("-");
-        if (it != myStatButtons.begin()) {
-            (*it)->hide();
+    {
+        ScopedLocker<> lock(myTrackerLock);
+        myLCDLabel->setText("----------------");
+        myStatButtons[STAT_VEHS]->setIcon(GUIIconSubSys::getIcon(GUIIcon::GREENVEHICLE));
+        myStatButtons[STAT_PERSONS]->setIcon(GUIIconSubSys::getIcon(GUIIcon::GREENPERSON));
+        for (std::vector<FXButton*>::const_iterator it = myStatButtons.begin(); it != myStatButtons.end(); ++it) {
+            (*it)->setText("-");
+            if (it != myStatButtons.begin()) {
+                (*it)->hide();
+            }
         }
-    }
-    // save decals and viewport
-    for (GUIGlChildWindow* window : myGLWindows) {
-        GUISUMOAbstractView* view = window->getView();
-        gSchemeStorage.saveDecals(view->getDecals());
-        gSchemeStorage.saveViewport(view->getChanger().getXPos(), view->getChanger().getYPos(),
-                                    view->getChanger().getZPos(), view->getChanger().getRotation());
-    }
-    // delete the simulation
-    myRunThread->deleteSim();
-    // reset the caption
-    setTitle(MFXUtils::getTitleText("SUMO " VERSION_STRING));
-    // clear decals and release GPU textures
-    for (GUIGlChildWindow* window : myGLWindows) {
-        GUISUMOAbstractView* view = window->getView();
-        if (view->makeCurrent()) {
-            view->clearDecals();
-            view->processPendingTextureDeletes();
-            GUITextureSubSys::resetTextures();
-            GLHelper::resetFont();
-            view->makeNonCurrent();
+        // save decals and viewport
+        for (GUIGlChildWindow* window : myGLWindows) {
+            GUISUMOAbstractView* view = window->getView();
+            gSchemeStorage.saveDecals(view->getDecals());
+            gSchemeStorage.saveViewport(view->getChanger().getXPos(), view->getChanger().getYPos(),
+                                        view->getChanger().getZPos(), view->getChanger().getRotation());
         }
+        // delete the simulation
+        myRunThread->deleteSim();
+        // reset the caption
+        setTitle(MFXUtils::getTitleText("SUMO " VERSION_STRING));
+        // clear decals and release GPU textures
+        for (GUIGlChildWindow* window : myGLWindows) {
+            GUISUMOAbstractView* view = window->getView();
+            if (view->makeCurrent()) {
+                view->clearDecals();
+                view->processPendingTextureDeletes();
+                GUITextureSubSys::resetTextures();
+                GLHelper::resetFont();
+                view->makeNonCurrent();
+            }
+        }
+        // remove trackers and other external windows (must be delayed until deleteSim)
+        while (!myGLWindows.empty()) {
+            delete myGLWindows.front();
+        }
+        // make a copy because deleting modifyes the vector;
+        std::vector<FXMainWindow*> trackerWindows = myTrackerWindows;
+        for (FXMainWindow* const window : trackerWindows) {
+            delete window;
+        }
+        myTrackerWindows.clear();
+        // clear selected items
+        gSelected.clear();
+        // add a separator to the log
+        myMessageWindow->addSeparator();
     }
-    // remove trackers and other external windows (must be delayed until deleteSim)
-    while (!myGLWindows.empty()) {
-        delete myGLWindows.front();
-    }
-    // make a copy because deleting modifyes the vector;
-    std::vector<FXMainWindow*> trackerWindows = myTrackerWindows;
-    for (FXMainWindow* const window : trackerWindows) {
-        delete window;
-    }
-    myTrackerWindows.clear();
-    // clear selected items
-    gSelected.clear();
-    // add a separator to the log
-    myMessageWindow->addSeparator();
-    myTrackerLock.unlock();
     // remove coordinate information
     myGeoCoordinate->setText(TL("N/A"));
     myGeoCoordinate->disable();
@@ -2686,20 +2686,20 @@ GUIApplicationWindow::setDelay(double delay) {
 
 void
 GUIApplicationWindow::sendBlockingEvent(GUIEvent* event) {
-    myEventMutex.lock();
+    ScopedLocker<> lock(myEventMutex);
     myEvents.push_back(event);
     myRunThreadEvent.signal();
     //myEventCondition.wait(myEventMutex);
-    myEventMutex.unlock();
 }
 
 
 void
 GUIApplicationWindow::setBreakpoints(const std::vector<SUMOTime>& breakpoints) {
     if (myRunThread != nullptr) {
-        myRunThread->getBreakpointLock().lock();
-        myRunThread->getBreakpoints().assign(breakpoints.begin(), breakpoints.end());
-        myRunThread->getBreakpointLock().unlock();
+        {
+            ScopedLocker<> lock(myRunThread->getBreakpointLock());
+            myRunThread->getBreakpoints().assign(breakpoints.begin(), breakpoints.end());
+        }
         updateChildren(MID_TIMELINK_BREAKPOINT);
     }
 }
@@ -2724,10 +2724,8 @@ GUIApplicationWindow::addBreakpoint(SUMOTime time) {
 
 const std::vector<SUMOTime>
 GUIApplicationWindow::retrieveBreakpoints() const {
-    myRunThread->getBreakpointLock().lock();
-    std::vector<SUMOTime> result = myRunThread->getBreakpoints();
-    myRunThread->getBreakpointLock().unlock();
-    return result;
+    ScopedLocker<> lock(myRunThread->getBreakpointLock());
+    return myRunThread->getBreakpoints();
 }
 
 

@@ -21,6 +21,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/common/ScopedLocker.h>
 #include <utils/gui/globjects/GLIncludes.h>
 #include <utils/gui/div/GLHelper.h>
 #include <utils/gui/div/GUIParameterTableWindow.h>
@@ -295,7 +296,7 @@ GUIMEVehicle::getExaggeration(const GUIVisualizationSettings& s) const {
 Boundary
 GUIMEVehicle::getCenteringBoundary() const {
     // getPosition returns the start of the first lane, so we do not use it here
-    getEdge()->lock();
+    ScopedLocker<const MSEdge, true> lock(*getEdge());
     const double curTime = SIMTIME;
     double vehiclePosition = 0.;
     const MESegment* const segment = getSegment();
@@ -321,7 +322,6 @@ GUIMEVehicle::getCenteringBoundary() const {
     const MSLane* const lane = getEdge()->getLanes()[queIdx == MESegment::PARKING_QUEUE ? 0 : queIdx];
     b.add(lane->geometryPositionAtOffset(getPositionOnLane() + vehiclePosition));
     b.grow(getVehicleType().getLength());
-    getEdge()->unlock();
     return b;
 }
 

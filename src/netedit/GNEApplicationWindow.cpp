@@ -20,6 +20,7 @@
 /****************************************************************************/
 
 #include <gui/dialogs/GUIDialog_Feedback.h>
+#include <utils/common/ScopedLocker.h>
 #include <utils/common/StringUtils.h>
 #include <netbuild/NBFrame.h>
 #include <netedit/changes/GNEChange_EdgeType.h>
@@ -1837,21 +1838,21 @@ GNEApplicationWindow::closeAllWindows(const bool resetFilenames) {
         }
     }
     // lock tracker
-    myTrackerLock.lock();
-    // remove trackers and other external windows
-    while (!myGLWindows.empty()) {
-        delete myGLWindows.front();
+    {
+        ScopedLocker<> lock(myTrackerLock);
+        // remove trackers and other external windows
+        while (!myGLWindows.empty()) {
+            delete myGLWindows.front();
+        }
+        myViewNet = nullptr;
+        for (FXMainWindow* const window : myTrackerWindows) {
+            window->destroy();
+            delete window;
+        }
+        myTrackerWindows.clear();
+        // reset the caption
+        setTitle(myTitlePrefix);
     }
-    myViewNet = nullptr;
-    for (FXMainWindow* const window : myTrackerWindows) {
-        window->destroy();
-        delete window;
-    }
-    myTrackerWindows.clear();
-    // reset the caption
-    setTitle(myTitlePrefix);
-    // unlock tracker
-    myTrackerLock.unlock();
     // remove coordinate information
     myGeoCoordinate->setText(TL("N/A"));
     myGeoCoordinate->disable();

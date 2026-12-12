@@ -23,6 +23,7 @@
 
 #include "GUIShapeContainer.h"
 #include <utils/common/MsgHandler.h>
+#include <utils/common/ScopedLocker.h>
 #include <utils/shapes/PolygonDynamics.h>
 #include <foreign/rtree/SUMORTree.h>
 #include <utils/gui/globjects/GUIPolygon.h>
@@ -128,14 +129,9 @@ GUIShapeContainer::removePolygon(const std::string& id, bool useLock) {
     if (p == nullptr) {
         return false;
     }
-    FXMutexLock* locker = nullptr;
-    if (useLock) {
-        locker = new FXMutexLock(myLock);
-    }
+    ScopedLocker<> locker(myLock, useLock);
     myVis.removeAdditionalGLObject(p);
-    bool succ = ShapeContainer::removePolygon(id);
-    delete locker;
-    return succ;
+    return ShapeContainer::removePolygon(id);
 }
 
 

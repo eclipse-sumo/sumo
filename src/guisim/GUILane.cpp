@@ -29,6 +29,7 @@
 #include <microsim/logging/FunctionBinding.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/common/MsgHandler.h>
+#include <utils/common/ScopedLocker.h>
 #include <utils/common/StdDefs.h>
 #include <utils/geom/GeomHelper.h>
 #include <utils/gui/div/GLHelper.h>
@@ -810,14 +811,15 @@ GUILane::drawGL(const GUIVisualizationSettings& s) const {
         }
         // draw long partial vehicles (#14342)
         // must prevent concurrent access via MSVehicle::cleanupFurtherLanes to avoid crash (#18271)
-        myPartialOccupatorMutex.lock();
-        for (const MSVehicle* veh : myPartialVehicles) {
-            if (veh->getLength() > RENDERING_BUFFER) {
-                // potential double rendering taken into account
-                static_cast<const GUIVehicle*>(veh)->drawGL(s);
+        {
+            ScopedLocker<> lock(myPartialOccupatorMutex);
+            for (const MSVehicle* veh : myPartialVehicles) {
+                if (veh->getLength() > RENDERING_BUFFER) {
+                    // potential double rendering taken into account
+                    static_cast<const GUIVehicle*>(veh)->drawGL(s);
+                }
             }
         }
-        myPartialOccupatorMutex.unlock();
         // draw parking vehicles
         for (const MSBaseVehicle* const v : myParkingVehicles) {
             dynamic_cast<const GUIBaseVehicle*>(v)->drawGL(s);
