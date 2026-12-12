@@ -24,6 +24,7 @@
 
 #include <string>
 #include <map>
+#include <memory>
 #include <utils/common/Parameterised.h>
 #include <utils/common/RGBColor.h>
 #include <utils/common/SUMOTime.h>
@@ -499,8 +500,15 @@ public:
         return result;
     }
 
-    /// @brief Map of manoeuver angles versus the times (entry, exit) to execute the manoeuver
-    std::map<int, std::pair<SUMOTime, SUMOTime>>  myManoeuverAngleTimes;
+    /// @brief Entry and exit manoeuvre times by the upper angle limit
+    using ManoeuvreAngleTimes = std::map<int, std::pair<SUMOTime, SUMOTime>>;
+
+    /// @brief Set explicit manoeuvre times parsed from the vehicle type
+    void setManoeuvreAngleTimes(ManoeuvreAngleTimes&& angleTimes);
+
+private:
+    /// @brief Immutable manoeuvre times shared by default types and copies
+    std::shared_ptr<const ManoeuvreAngleTimes> myManoeuverAngleTimes;
 
     /** @brief Initialise the default mapping between manoeuver angle and times dependant on vehicle class
      *  @param[in] vclass The vehicle class
@@ -513,6 +521,7 @@ public:
      */
     void setManoeuverAngleTimes(const SUMOVehicleClass vclass);
 
+public:
     /** @brief Returns the time that will be needed for the vehicle type to execute the (entry) manoeuvre (and be blocking the lane)
      * @param[in] angle The angle, in degrees through which the vehicle needs to manoeuver (0-180 degrees)
      * @return The SUMOTime value
