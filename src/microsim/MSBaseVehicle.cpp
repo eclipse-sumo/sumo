@@ -2768,7 +2768,7 @@ MSBaseVehicle::getRouterTT() const {
     if (myRoutingMode == libsumo::ROUTING_MODE_AGGREGATED) {
         return MSRoutingEngine::getRouterTT(getRNGIndex(), getVClass());
     } else {
-        return MSNet::getInstance()->getRouterTT(getRNGIndex());
+        return MSNet::getInstance()->getRouterTT(getRNGIndex(), {}, getVClass());
     }
 }
 
