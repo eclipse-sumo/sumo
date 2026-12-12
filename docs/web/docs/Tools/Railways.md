@@ -224,6 +224,8 @@ Example call
 <SUMO_HOME>/tools/trigger/createOvertakingReroutes.py -n net.net.xml -r input_routes.rou.xml -o out.add.xml
 ```
 
+Both this tool and `patchRailPriorities.py` use one routing thread when duarouter is built without FOX.
+
 The tool analyzes the rail network along loaded routes to find passing loops (sidings) that match a range of criteria:
 
 - there must be a signal that guards the exit of the siding
