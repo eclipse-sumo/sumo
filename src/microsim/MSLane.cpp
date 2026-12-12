@@ -2462,7 +2462,7 @@ MSLane::executeMovements(const SUMOTime t) {
                 } else {
                     MSNet::getInstance()->getVehicleControl().registerTeleportJam();
                 }
-                if (MSGlobals::gRemoveGridlocked) {
+                if (MSGlobals::gRemoveGridlocked && !r3) {
                     firstNotStopped->onRemovalFromNet(MSMoveReminder::NOTIFICATION_TELEPORT_ARRIVED);
                     MSNet::getInstance()->getVehicleControl().scheduleVehicleRemoval(firstNotStopped);
                 } else {

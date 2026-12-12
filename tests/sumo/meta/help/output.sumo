@@ -306,9 +306,9 @@ Processing Options:
                                         with a disconnected route are
                                         teleported. Negative values disable
                                         teleporting
-  --time-to-teleport.remove            Whether vehicles shall be removed after
-                                        waiting too long instead of being
-                                        teleported
+  --time-to-teleport.remove            Remove gridlocked vehicles. The
+                                        disconnected-route timeout still
+                                        triggers teleportation
   --time-to-teleport.remove-constraint  Whether rail-signal-constraint based
                                         deadlocks shall be cleared by removing a
                                         constraint
