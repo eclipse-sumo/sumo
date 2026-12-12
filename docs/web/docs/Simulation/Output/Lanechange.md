@@ -51,6 +51,7 @@ The reason may be one of
 - **speedGain**
 - **strategic**
 - **cooperative**
+- **dedicated**
 - **keepRight**
 - **sublane**
 - **traci**

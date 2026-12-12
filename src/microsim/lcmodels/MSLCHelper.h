@@ -73,6 +73,10 @@ public:
      */
     static bool canSaveBlockerLength(const MSVehicle& veh, double requested, double leftSpace);
 
+    /// @brief Return the closest route-compatible lane reserved for the vehicle class.
+    static const MSLane* getDedicatedLane(const MSVehicle& veh, const MSVehicle::LaneQ& current,
+                                          const std::vector<MSVehicle::LaneQ>& lanes);
+
     /// @brief return whether the vehicles are on the same junction but on divergent paths
     static bool divergentRoute(const MSVehicle& v1, const MSVehicle& v2);
 

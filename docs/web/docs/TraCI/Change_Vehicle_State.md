@@ -386,11 +386,12 @@ Examples:
 
 The
 [laneChangeModel](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#vehicle_types)
-discriminates four reasons to change lanes:
+distinguishes five motives for changing lanes.
 
 - strategic (change lanes to continue the route)
 - cooperative (change in order to allow others to change)
 - speed gain (the other lane allows for faster driving)
+- dedicated-lane preference
 - obligation to drive on the right
 
 During each simulation step the laneChangeModel computes an *internal*
@@ -410,9 +411,10 @@ change even if overriding TraCI request
 - bit5, bit4: 00 = do no speed gain changes; 01 = do speed gain changes if not in
 conflict with a TraCI request; 10 = do speed gain change even if
 overriding TraCI request
-- bit7, bit6: 00 = do no right drive changes; 01 = do right drive
-changes if not in conflict with a TraCI request; 10 = do right drive
-change even if overriding TraCI request
+- bit7, bit6 control both keep-right and dedicated-lane changes.
+    - `00` disables both motives.
+    - `01` allows either motive when there is no conflicting TraCI request.
+    - `10` allows either motive to override a TraCI request.
 
 
 - bit9, bit8:
