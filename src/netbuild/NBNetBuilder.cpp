@@ -101,7 +101,9 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
                                  ? (oc.exists("ptstop-output") && oc.isSet("ptstop-output"))
                                  : oc.getBool("keep-edges.components.keep-ptstops");
         const bool hasStops = keepPTStops && !myPTStopCont.getStops().empty();
-        numRemovedEdges += myNodeCont.removeComponents(myDistrictCont, myEdgeCont, oc.getInt("keep-edges.components"), hasStops);
+        const SUMOVehicleClass vClass = oc.isSet("keep-edges.components.vclass")
+                                       ? getVehicleClassID(oc.getString("keep-edges.components.vclass")) : SVC_IGNORING;
+        numRemovedEdges += myNodeCont.removeComponents(myDistrictCont, myEdgeCont, oc.getInt("keep-edges.components"), hasStops, vClass);
         PROGRESS_TIME_MESSAGE(before);
     }
     if (mayAddOrRemove && oc.exists("keep-edges.postload") && oc.getBool("keep-edges.postload")) {
