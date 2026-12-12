@@ -253,6 +253,16 @@ static PyObject* parseSubscriptionMap(const std::map<int, std::shared_ptr<libsum
             }
         }
         if (pyVal == nullptr) {
+            const libsumo::TraCIPositionVector* const theShape = dynamic_cast<const libsumo::TraCIPositionVector*>(traciVal);
+            if (theShape != nullptr) {
+                const Py_ssize_t size = theShape->value.size();
+                pyVal = PyTuple_New(size);
+                for (Py_ssize_t i = 0; i < size; i++) {
+                    PyTuple_SetItem(pyVal, i, Py_BuildValue("(dd)", theShape->value[i].x, theShape->value[i].y));
+                }
+            }
+        }
+        if (pyVal == nullptr) {
             const libsumo::TraCIRoadPosition* const theRoadPosition = dynamic_cast<const libsumo::TraCIRoadPosition*>(traciVal);
             if (theRoadPosition != nullptr) {
                 if (theRoadPosition->laneIndex != libsumo::INVALID_INT_VALUE) {
