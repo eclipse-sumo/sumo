@@ -1,0 +1,16 @@
+ Retrying in 1 seconds
+split1_to_normal findRoute(:C_13, CE) -> (':C_13', 'CW', 'WC', 'CE')
+  setRoute(v1) -> ('SC', 'CW', 'WC', 'CE')
+split1_to_split2 findRoute(:C_13, :C_24) -> (':C_13', ':C_24')
+  setRoute(v1) -> ('SC', 'CW')
+split1_to_self findRoute(:C_13, :C_13) -> (':C_13',)
+  setRoute(v1) -> ('SC', 'CW')
+split2_to_downstream_internal findRoute(:C_24, :W_0) -> (':C_24', 'CW', ':W_0')
+  setRoute(v1) -> ('SC', 'CW', 'WC')
+turnaround_to_self findRoute(:W_0, :W_0) -> (':W_0',)
+  setRoute(v1) -> ('SC', 'CW', 'WC')
+turnaround_to_normal findRoute(:W_0, CE) -> (':W_0', 'WC', 'CE')
+  setRoute(v1) -> ('SC', 'CW', 'WC', 'CE')
+on_init_internal findRoute(:C_13, WC) -> (':C_13', 'CW', 'WC')
+  setRoute(v_init) -> (':C_13', 'CW', 'WC')
+done
