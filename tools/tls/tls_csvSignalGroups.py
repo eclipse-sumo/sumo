@@ -94,7 +94,7 @@ class TlLogic(sumolib.net.TLSProgram):
 
     def __init__(self, tlID, programID, cycleTime, offset, actuated, parameters, net=None, debug=False):
         if not isinstance(cycleTime, int) or cycleTime < 1:
-            print("Invalid cycle time = %s" % str(cycleTime))
+            sys.exit("Invalid cycle time = %s" % str(cycleTime))
 
         sumolib.net.TLSProgram.__init__(self, tlID, str(offset), "actuated" if actuated else "static")
         self._cycleTime = cycleTime  # cycle time [s]
@@ -258,10 +258,9 @@ class TlLogic(sumolib.net.TLSProgram):
                                 self._signalGroups[sgID].addConnection(connIn, connOut, tlIndex)
                                 self._tlIndexToSignalGroup[tlIndex] = sgID
                             elif self._tlIndexToSignalGroup[tlIndex] != sgID:
-                                print(("Error: linkIndex %d already bound to signal group %s. " +
-                                       "Cannot assign it to signal group %s.") % (
-                                      tlIndex, self._tlIndexToSignalGroup[tlIndex], sgID))
-                                sys.exit(-1)
+                                sys.exit(("Error: linkIndex %d already bound to signal group %s. "
+                                          "Cannot assign it to signal group %s.") % (
+                                    tlIndex, self._tlIndexToSignalGroup[tlIndex], sgID))
 
             # set dummy signal groups for every uncovered linkIndex to output "o"/"O" signal
             for connection in connections:
@@ -557,8 +556,7 @@ def toTll(options):
                             activeSection = cell0[1:-1]
                             continue
                         else:
-                            print("Unknown input section %s." % cell0)
-                            sys.exit()
+                            sys.exit("Unknown input section %s." % cell0)
 
                     # general TLS input
                     if activeSection == "general":
@@ -655,9 +653,8 @@ def toCsv(options):
         # check for same signal groups
         if options.group:
             if not len(set([len(tll._signalGroups) for tll in tlLogics])) == 1:
-                print("Signal states of TL %s cannot be grouped unambiguously. "
-                      "Please remove the group option or the contradictory tll file." % tls.getID())
-                return
+                sys.exit("Signal states of TL %s cannot be grouped unambiguously. "
+                         "Please remove the group option or the contradictory tll file." % tls.getID())
         tlLogicsTotal.extend(tlLogics)
     # write the csv format
     prefix = options.output if len(options.output) > 0 else ''
@@ -701,9 +698,9 @@ if __name__ == "__main__":
         if len(options.output) > 0 and options.output.endswith(".add.xml"):
             options.output = ""
         if len(options.net) == 0:
-            print("Cannot convert TL xml to csv due to missing network file.")
+            sys.exit("Cannot convert TL xml to csv due to missing network file.")
         elif not options.tlsFromNet and len(options.input) == 0:
-            print("Missing tll file to convert to csv.")
+            sys.exit("Missing tll file to convert to csv.")
         else:
             toCsv(options)
     else:
