@@ -371,6 +371,7 @@
             <xsd:element name="railway.topology.repair.minimal" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="railway.topology.repair.connect-straight" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="railway.topology.repair.stop-turn" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="railway.topology.all-turnarounds" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="railway.topology.repair.bidi-penalty" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="railway.topology.all-bidi" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="railway.topology.all-bidi.input-file" type="fileOptionType" minOccurs="0"/>

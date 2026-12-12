@@ -919,15 +919,17 @@ NBEdgeCont::appendTurnarounds(const std::set<std::string>& ids, bool noTLSContro
 
 
 void
-NBEdgeCont::appendRailwayTurnarounds(const NBPTStopCont& sc) {
+NBEdgeCont::appendRailwayTurnarounds(const NBPTStopCont& sc, bool allBidi) {
     std::set<std::string> stopEdgeIDs;
-    for (auto& stopItem : sc.getStops()) {
-        stopEdgeIDs.insert(stopItem.second->getEdgeId());
+    if (!allBidi) {
+        for (auto& stopItem : sc.getStops()) {
+            stopEdgeIDs.insert(stopItem.second->getEdgeId());
+        }
     }
     for (auto& item : myEdges) {
         NBEdge* edge = item.second;
         if (edge->isBidiRail()
-                && (stopEdgeIDs.count(item.first) > 0 ||
+                && (allBidi || stopEdgeIDs.count(item.first) > 0 ||
                     stopEdgeIDs.count(edge->getTurnDestination(true)->getID()) > 0)) {
             NBEdge* to = edge->getTurnDestination(true);
             assert(to != 0);

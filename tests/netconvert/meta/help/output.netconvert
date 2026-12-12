@@ -593,6 +593,8 @@ Railway Options:
                                         meet at a straight angle
   --railway.topology.repair.stop-turn  Add turn-around connections at all
                                         loaded stops.
+  --railway.topology.all-turnarounds   Add turn-around connections at every
+                                        bidirectional rail edge
   --railway.topology.repair.bidi-penalty FLOAT  Penalty factor for adding new
                                         bidi edges to connect public transport
                                         stops
