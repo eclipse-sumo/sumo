@@ -305,6 +305,8 @@ throughput, jams and even deadlocks due to the short intermediate edges
 and the difficulty in computing proper traffic light plans for the
 junction clusters.
 
+When OSM maps sidewalks as separate ways, use **--crossings.guess** with **--junctions.join** to build pedestrian crossings. The default walking-area distance can leave sidewalk approaches connected only by a detour through a nearby pedestrian junction. Set **--walkingareas.join-dist 0** to keep the local walking areas and allow direct routes through the joined junction. See [Pedestrian Simulation](../../Simulation/Pedestrians.md#generating_a_network_with_crossings_and_walkingareas) for details.
+
 ## Traffic Lights
 
 ### Interpreting traffic light information in OSM
