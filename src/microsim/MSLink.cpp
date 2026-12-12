@@ -1469,7 +1469,7 @@ MSLink::writeApproaching(OutputDevice& od, const std::string fromLaneID) const {
             od.writeAttr("arrivalSpeed", toString(avi.arrivalSpeed));
             od.writeAttr("arrivalSpeedBraking", toString(avi.arrivalSpeedBraking));
             od.writeAttr("leaveSpeed", toString(avi.leaveSpeed));
-            od.writeAttr("willPass", toString(avi.willPass));
+            od.writeAttr("willPass", std::string(1, avi.willPass ? '1' : '0'));
             od.closeTag();
         }
         od.closeTag();
