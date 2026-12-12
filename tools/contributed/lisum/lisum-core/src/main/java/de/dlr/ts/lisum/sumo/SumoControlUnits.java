@@ -97,6 +97,10 @@ class SumoControlUnits {
             for (int i = 0; i < tlscount; i++) {
                 XMLNode node = x.getNode("tlLogic", i);
                 final String name = node.getAttributes().get("id").getValue();
+                // All programs at this traffic light share one TraCI controller.
+                if (controlUnitsHash.containsKey(name)) {
+                    continue;
+                }
 
                 int phasesCount = node.getNodesCount("phase");
                 String[] states = new String[phasesCount];
