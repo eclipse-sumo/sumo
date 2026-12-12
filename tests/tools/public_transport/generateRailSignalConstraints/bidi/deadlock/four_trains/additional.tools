@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-07 01:44:44.881979 by Eclipse SUMO generateRailSignalConstraints.py v1_29_0+0076-c221b5329419
+<configuration>
+    <net-file value="net.net.xml"/>
+    <additional-file value="input_additional.add.xml"/>
+    <route-file value="input_routes.rou.xml"/>
+    <output-file value="out.add.xml"/>
+    <bidi-conflicts value="True"/>
+    <comment.all value="True"/>
+    <verbose value="True"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <railSignalConstraints id="J0">
+        <bidiPredecessor tripId="t3" tl="A" foes="t0"/>   <!-- busStop=-a2 busStop2=f2 priorStop=-f priorStop2=a arrival=00:04:24 foeArrival=00:03:44 stopArrival=00:04:40 foeStopArrival=00:04:00 -->
+    </railSignalConstraints>
+    <railSignalConstraints id="J1">
+        <bidiPredecessor tripId="t2" tl="J12" foes="t3"/>   <!-- busStop=j busStop2=-f priorStop=f2 priorStop2=-j2 arrival=00:02:25 foeArrival=00:01:44 stopArrival=00:02:40 foeStopArrival=00:02:00 -->
+    </railSignalConstraints>
+    <railSignalConstraints id="J12">
+        <bidiPredecessor tripId="t3" tl="J1" foes="t0"/>   <!-- busStop=-f busStop2=j priorStop=-j2 priorStop2=f2 arrival=00:01:44 foeArrival=00:01:35 stopArrival=00:02:00 foeStopArrival=00:01:50 -->
+        <bidiPredecessor tripId="t1" tl="J1" foes="t2"/>   <!-- busStop=-f busStop2=j priorStop=-j2 priorStop2=f2 arrival=00:02:34 foeArrival=00:02:25 stopArrival=00:02:50 foeStopArrival=00:02:40 -->
+    </railSignalConstraints>
+</additional>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <node id="gneJ1" x="0.00" y="0.00"/>
+    <node id="gneJ5" x="0.00" y="50.00"/>
+    <node id="A" x="200.00" y="0.00" type="rail_signal"/>
+    <node id="D" x="200.00" y="50.00" type="rail_signal"/>
+    <node id="gneJ3" x="250.00" y="0.00"/>
+    <node id="J9" x="400.00" y="0.00" type="rail_signal"/>
+    <node id="gneJ4" x="650.00" y="0.00"/>
+    <node id="J0" x="700.00" y="0.00" type="rail_signal"/>
+    <node id="J1" x="700.00" y="50.00" type="rail_signal"/>
+    <node id="J3" x="900.00" y="0.00"/>
+    <node id="J2" x="900.00" y="50.00"/>
+    <node id="J5" x="950.00" y="0.00"/>
+    <node id="J7" x="1150.00" y="0.00"/>
+    <node id="J10" x="1200.00" y="0.00"/>
+    <node id="J12" x="1200.00" y="50.00" type="rail_signal"/>
+    <node id="J11" x="1400.00" y="0.00"/>
+    <node id="J13" x="1400.00" y="50.00"/>
+</nodes>
