@@ -1,0 +1,5 @@
+[collate_file]
+turns:turns.xml.gz
+
+[collate_script]
+turns:$SUMO_HOME/tests/unzip.py
