@@ -15,6 +15,7 @@ crossings_twoSided
 
 # test offset manipulation
 offset
+offset_at_begin
 
 # test different logic types
 setProgramLogic_types
