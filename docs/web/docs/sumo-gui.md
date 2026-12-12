@@ -664,7 +664,7 @@ value/range
 | by lateral speed               | m/s     | The lateral speed of the vehicle                                                                                                                                        |
 | by param (numerical)           | value   | The numerical value of the given vehicle, [device or model](TraCI/Vehicle_Value_Retrieval.md#device_and_lanechangemodel_parameter_retrieval_0x7e) parameter                                                                                                                                       |
 | random                         | \-      | Random vehicle color                                                                                                                                       |
-| by angle                       | \-      | Color by heading angle of the vehicle                                                                                                                                       |
+| by angle                       | degrees | Vehicle heading clockwise from north. Set colors and angle thresholds in the vehicle color scheme. |
 
 ### Toggles
 

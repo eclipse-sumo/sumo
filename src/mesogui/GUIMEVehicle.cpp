@@ -217,6 +217,8 @@ GUIMEVehicle::getColorValue(const GUIVisualizationSettings& /* s */, int activeS
             return 0; // timeLossSeconds
         case 29:
             return 0; // getSpeedLat
+        case 36:
+            return getNaviDegree();
     }
     return 0;
 }
