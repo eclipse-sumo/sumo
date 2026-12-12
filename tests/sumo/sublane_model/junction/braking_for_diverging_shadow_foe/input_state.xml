@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Adapted from the historical DLR-TS/sumo-scenarios Acosta scenario.
+Source: https://github.com/DLR-TS/sumo-scenarios/tree/ebdb9933ef1fc3443c9ff03e792b267a840a8b9e/bologna/acosta
+SPDX-License-Identifier: EPL-2.0
+-->
+<snapshot xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="micro" version="v1.28.0-0000000000" time="3294.000" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+  <route id="!Pepoli_10_1875" state="0" edges="43[1] 201" />
+  <route id="!Pepoli_11_1885" state="0" edges="43[1] 201" />
+  <route id="!Pepoli_8_1876" state="0" edges="43[1] 134" />
+  <delay number="682" begin="8342" end="6774" depart="497888.0000000000000000" time="1829563.0000000000000000" speedFactor="1.4271000000000000" decel="4.5000000000000000" loaderTime="3420000" />
+  <vType id="passenger1" length="5.0000000000000000" minGap="1.5000000000000000" maxSpeed="70.0000000000000000" probability="0.4000000000000000" vClass="passenger" guiShape="passenger/sedan" color="204,51,51" accel="2.6" decel="4.5" sigma="0" />
+  <vType id="passenger2b" length="4.5000000000000000" minGap="1.0000000000000000" maxSpeed="70.0000000000000000" probability="0.2000000000000000" vClass="passenger" guiShape="passenger/hatchback" color="51,51,204" accel="2.8" decel="4.5" sigma="0" />
+  <vehicle id="Pepoli_10_1875" type="passenger2b" depart="3214.000" departLane="best" departPos="0.0000000000000000" arrivalPos="-1.0000000000000000" route="!Pepoli_10_1875" distance="494.5400000000000205 0" speedFactor="0.9198000000000000" state="8206 3214000 0 0.0000000000000000 0 39.7491204241352776 3293000 0 0 0 3293000 3293000 3293000" pos="6.9301009805982829 2.4301009805982829 10.4962103797603312" speed="10.4962103797603312 7.9147229131791672" angle="345.1160614460068814" posLat="-1.4984999999999999" waitingTime="100000 1 6000 35000" lcStateBase="0.0000000000000000" />
+  <vehicle id="Pepoli_8_1876" type="passenger1" depart="3216.000" departLane="best" departPos="0.0000000000000000" arrivalPos="-1.0000000000000000" route="!Pepoli_8_1876" distance="494.5400000000000205 0" speedFactor="1.0323000000000000" state="8206 3216000 0 0.0000000000000000 0 41.1260101295431824 3293000 0 0 0 3292000 3292000 3292000" pos="8.5158466423603905 3.5158466423603905 5.0589848693700388" speed="5.0589848693700388 5.2865827370957765" angle="1.6749867833597465" posLat="0.0000000000000000" waitingTime="100000 1 7000 37000" lcStateBase="32770.0000000000000000" />
+  <vehicle id="Pepoli_11_1885" type="passenger2b" depart="3231.000" departLane="best" departPos="0.0000000000000000" arrivalPos="-1.0000000000000000" route="!Pepoli_11_1885" distance="414.0200000000000387 0" speedFactor="0.9110000000000000" state="8206 3232000 0 0.0000000000000000 0 22.0139533621379613 3293000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="79.3012470857123617 74.8012470857123617 7.2819860885974910" speed="7.2819860885974910 5.7372512106907525" angle="352.0935660321470095" posLat="0.0000000000000000" waitingTime="100000 1 6000 20000" lcStateBase="32772.0000000000000000" />
+  <lane id=":27_3_0">
+    <vehicles value="Pepoli_8_1876" />
+    <link to="134_0">
+      <approaching id="Pepoli_8_1876" arrivalTime="3293656" arrivalSpeed="5.4859303992016120" departSpeed="5.4859303992016120" request="1" arrivalSpeedBraking="0.0000000000000000" waitingTime="0" distance="9.0831382270096483" posLat="-0.6995000000000000" />
+    </link>
+  </lane>
+  <lane id=":27_4_1">
+    <vehicles value="Pepoli_10_1875" />
+    <link to="201_1">
+      <approaching id="Pepoli_10_1875" arrivalTime="3295337" arrivalSpeed="10.7147229131791661" departSpeed="10.7147229131791661" request="1" arrivalSpeedBraking="0.0000000000000000" waitingTime="0" distance="35.7561093991620425" posLat="-3.2000000000000002" />
+      <approaching id="Pepoli_11_1885" arrivalTime="3296766" arrivalSpeed="8.5372512106907514" departSpeed="8.5372512106907514" request="1" arrivalSpeedBraking="0.0000000000000000" waitingTime="0" distance="40.6907390028851239" posLat="0.6984999999999997" />
+    </link>
+  </lane>
+  <lane id="43[1]_1">
+    <vehicles value="Pepoli_11_1885" />
+  </lane>
+</snapshot>

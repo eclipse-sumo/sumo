@@ -54,3 +54,6 @@ indirect_left_moped
 # see #11467
 width_change
 overlapping_internal_wrongAlignment
+
+# A follower approaching a junction preserves its gap when its leader brakes for a shadow-lane foe.
+braking_for_diverging_shadow_foe

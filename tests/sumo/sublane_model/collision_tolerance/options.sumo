@@ -1,0 +1,2 @@
+--no-step-log --no-duration-log --net-file net.net.xml --route-files input_routes.rou.xml --lateral-resolution 0.2
+--step-length 0.1 --end 0.2 --collision.action warn --collision-output collisions.xml
