@@ -30,3 +30,6 @@ tracing
 
 # Python TraCI socket framing, partial I/O, and connection close recovery
 transport_recovery
+
+# Python TraCI version warnings during startup
+client_version
