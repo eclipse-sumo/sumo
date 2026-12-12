@@ -1024,6 +1024,7 @@ NBEdgeCont::joinSameNodeConnectingEdges(NBDistrictCont& dc,
         NBEdge* newEdge = new NBEdge(id, from, to, "", speed, NBEdge::UNSPECIFIED_FRICTION, nolanes, priority,
                                      NBEdge::UNSPECIFIED_WIDTH, NBEdge::UNSPECIFIED_OFFSET,
                                      tpledge->myLaneSpreadFunction, tpledge->getStreetName());
+        newEdge->setGrade(tpledge->getGrade());
         newEdge->setRoundaboutGuessExcluded(std::any_of(edges.begin(), edges.end(), [](const NBEdge* edge) {
             return edge->isRoundaboutGuessExcluded();
         }));

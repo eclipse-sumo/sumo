@@ -1408,6 +1408,18 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
     vehicleColorer.addScheme(scheme);
     vehicleColorer.addScheme(GUIColorScheme("random", TL("random"), RGBColor::YELLOW, "", true));
     vehicleColorer.addScheme(GUIColorScheme("by angle", TL("by angle"), RGBColor::YELLOW, "", true));
+    scheme = GUIColorScheme("by time since departure", TL("by time since departure"), RGBColor::BLUE, "", false, 0, COL_SCHEME_DYNAMIC);
+    scheme.addColor(RGBColor::CYAN, 60.);
+    scheme.addColor(RGBColor::GREEN, 300.);
+    scheme.addColor(RGBColor::YELLOW, 900.);
+    scheme.addColor(RGBColor::RED, 3600.);
+    vehicleColorer.addScheme(scheme);
+    scheme = GUIColorScheme("by distance travelled", TL("by distance travelled"), RGBColor::BLUE, "", false, 0, COL_SCHEME_DYNAMIC);
+    scheme.addColor(RGBColor::CYAN, 100.);
+    scheme.addColor(RGBColor::GREEN, 1000.);
+    scheme.addColor(RGBColor::YELLOW, 5000.);
+    scheme.addColor(RGBColor::RED, 10000.);
+    vehicleColorer.addScheme(scheme);
 
     /// add person coloring schemes
     personColorer.addScheme(GUIColorScheme("given person/type color", TL("given person/type color"), RGBColor::BLUE, "", true));

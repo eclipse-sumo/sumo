@@ -299,7 +299,7 @@ GUIVehicle::getDynamicAlignment() const {
 
 void
 GUIVehicle::drawAction_drawLinkItems(const GUIVisualizationSettings& s) const {
-    glTranslated(0, 0, getType() + .2); // draw on top of cars
+    glTranslated(0, 0, (double)getType() + .2); // draw on top of cars
     for (DriveItemVector::const_iterator i = myLFLinkLanes.begin(); i != myLFLinkLanes.end(); ++i) {
         if ((*i).myLink == nullptr) {
             continue;
@@ -624,7 +624,7 @@ GUIVehicle::getColorValue(const GUIVisualizationSettings& s, int activeScheme) c
             return getStopArrivalDelay();
         case 33:
             return getLaneChangeModel().getSpeedLat();
-        case 34: // by numerical param value
+        case 34: { // by numerical param value
             std::string error;
             std::string val = getPrefixedParameter(s.vehicleParam, error);
             try {
@@ -642,6 +642,11 @@ GUIVehicle::getColorValue(const GUIVisualizationSettings& s, int activeScheme) c
                     return GUIVisualizationSettings::MISSING_DATA;
                 }
             }
+        }
+        case 37: // time since departure
+            return hasDeparted() ? STEPS2TIME(SIMSTEP - getDeparture()) : 0;
+        case 38: // distance travelled
+            return hasDeparted() ? getOdometer() : 0;
     }
     return 0;
 }
