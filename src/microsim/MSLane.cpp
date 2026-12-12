@@ -881,10 +881,11 @@ MSLane::isInsertionSuccess(MSVehicle* aVehicle,
     double seen = getLength() - pos; // == distance from insertion position until the end of the currentLane
     double dist = cfModel.brakeGap(speed) + aVehicle->getVehicleType().getMinGap();
     const bool isRail = aVehicle->isRail();
-    if (isRail && insertionChecks != (int)InsertionCheck::NONE
-            && aVehicle->getParameter().departProcedure != DepartDefinition::SPLIT
-            && MSRailSignalControl::isSignalized(aVehicle->getVClass())
-            && isRailwayOrShared(myPermissions)) {
+    const bool checkRailInsertion = isRail
+                                    && aVehicle->getParameter().departProcedure != DepartDefinition::SPLIT
+                                    && MSRailSignalControl::isSignalized(aVehicle->getVClass())
+                                    && isRailwayOrShared(myPermissions);
+    if (checkRailInsertion && insertionChecks != (int)InsertionCheck::NONE) {
         const MSDriveWay* dw = MSDriveWay::getDepartureDriveway(aVehicle);
         MSEdgeVector occupied;
         bool dwBlocked = false;
@@ -1058,6 +1059,12 @@ MSLane::isInsertionSuccess(MSVehicle* aVehicle,
         if (firstRailSignal == nullptr && (*link)->getTLLogic() != nullptr) {
             firstRailSignal = *link;
             firstRailSignalDist = seen;
+            if (checkRailInsertion && speed > 0 && (insertionChecks & (int)InsertionCheck::JUNCTION) != 0
+                    && seen < cfModel.brakeGap(speed) + currentLane->getVehicleStopOffset(aVehicle)
+                    && MSDriveWay::hasInsertionConflict(firstRailSignal, aVehicle)) {
+                // Let the signal update before retrying the later departure.
+                return false;
+            }
         }
         nextLane = (*link)->getViaLaneOrLane();
         if (!(*link)->opened(arrivalTime, speed, speed, aVehicle->getVehicleType().getLength(), aVehicle->getImpatience(),
