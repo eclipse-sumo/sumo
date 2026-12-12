@@ -513,17 +513,9 @@ GNEConnection::getAttribute(SumoXMLAttr key) const {
                 return getVehicleClassNames(invertPermissions(nbCon.permissions));
             }
         case SUMO_ATTR_CHANGE_LEFT:
-            if (nbCon.changeLeft == SVC_UNSPECIFIED) {
-                return "all";
-            } else {
-                return getVehicleClassNames(nbCon.changeLeft);
-            }
+            return getLaneChangeClassNames(nbCon.changeLeft);
         case SUMO_ATTR_CHANGE_RIGHT:
-            if (nbCon.changeRight == SVC_UNSPECIFIED) {
-                return "all";
-            } else {
-                return getVehicleClassNames(nbCon.changeRight);
-            }
+            return getLaneChangeClassNames(nbCon.changeRight);
         case SUMO_ATTR_SPEED:
             if (nbCon.speed == NBEdge::UNSPECIFIED_SPEED) {
                 return "default";
