@@ -30,3 +30,6 @@ input_errors
 
 # the input is validated against a schema, problems are reported as warnings
 validation
+
+# rolling-stock formation attributes become SUMO vehicle types
+rolling_stock

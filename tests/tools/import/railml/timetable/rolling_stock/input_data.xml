@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+    <infrastructure id="infrastructure">
+        <operationControlPoints>
+            <ocp id="a" name="Station A"/>
+            <ocp id="b" name="Station B"/>
+        </operationControlPoints>
+    </infrastructure>
+    <timetable id="timetable">
+        <operatingPeriods>
+            <operatingPeriod id="days" startDate="2026-12-10" endDate="2026-12-11" bitMask="11"/>
+        </operatingPeriods>
+        <categories>
+            <category id="regional" name="R" trainUsage="passenger"/>
+            <category id="reserved_name" name="R_main"/>
+        </categories>
+        <trainParts>
+            <trainPart id="part_override" categoryRef="regional">
+                <formationTT formationRef="main" length="130" speed="144" weight="245"/>
+                <operatingPeriodRef ref="days"/>
+                <ocpsTT>
+                    <ocpTT sequence="1" ocpRef="a" ocpType="stop">
+                        <times scope="scheduled" departure="08:00:00"/>
+                    </ocpTT>
+                    <ocpTT sequence="2" ocpRef="b" ocpType="stop">
+                        <times scope="scheduled" arrival="08:03:00"/>
+                    </ocpTT>
+                </ocpsTT>
+            </trainPart>
+            <trainPart id="part_declared" categoryRef="regional">
+                <formationTT formationRef="main"/>
+                <operatingPeriodRef ref="days"/>
+                <ocpsTT>
+                    <ocpTT sequence="1" ocpRef="a" ocpType="stop">
+                        <times scope="scheduled" departure="08:05:00"/>
+                    </ocpTT>
+                    <ocpTT sequence="2" ocpRef="b" ocpType="stop">
+                        <times scope="scheduled" arrival="08:08:00"/>
+                    </ocpTT>
+                </ocpsTT>
+            </trainPart>
+            <trainPart id="part_inherited" categoryRef="regional">
+                <formationTT formationRef="derived"/>
+                <operatingPeriodRef ref="days"/>
+                <ocpsTT>
+                    <ocpTT sequence="1" ocpRef="a" ocpType="stop">
+                        <times scope="scheduled" departure="08:10:00"/>
+                    </ocpTT>
+                    <ocpTT sequence="2" ocpRef="b" ocpType="stop">
+                        <times scope="scheduled" arrival="08:13:00"/>
+                    </ocpTT>
+                </ocpsTT>
+            </trainPart>
+            <trainPart id="part_coupled" categoryRef="regional">
+                <formationTT formationRef="derived"/>
+                <operatingPeriodRef ref="days"/>
+                <ocpsTT>
+                    <ocpTT sequence="1" ocpRef="a" ocpType="stop">
+                        <times scope="scheduled" departure="08:15:00"/>
+                    </ocpTT>
+                    <ocpTT sequence="2" ocpRef="b" ocpType="stop">
+                        <times scope="scheduled" arrival="08:18:00"/>
+                    </ocpTT>
+                </ocpsTT>
+            </trainPart>
+            <trainPart id="part_coupled_unit2" categoryRef="regional">
+                <formationTT formationRef="derived"/>
+                <operatingPeriodRef ref="days"/>
+                <ocpsTT>
+                    <ocpTT sequence="1" ocpRef="a" ocpType="stop">
+                        <times scope="scheduled" departure="08:15:00"/>
+                    </ocpTT>
+                    <ocpTT sequence="2" ocpRef="b" ocpType="stop">
+                        <times scope="scheduled" arrival="08:18:00"/>
+                    </ocpTT>
+                </ocpsTT>
+            </trainPart>
+            <trainPart id="part_category" categoryRef="regional">
+                <operatingPeriodRef ref="days"/>
+                <ocpsTT>
+                    <ocpTT sequence="1" ocpRef="a" ocpType="stop">
+                        <times scope="scheduled" departure="08:20:00"/>
+                    </ocpTT>
+                    <ocpTT sequence="2" ocpRef="b" ocpType="stop">
+                        <times scope="scheduled" arrival="08:23:00"/>
+                    </ocpTT>
+                </ocpsTT>
+            </trainPart>
+        </trainParts>
+        <trains>
+            <train id="override" type="operational">
+                <trainPartSequence sequence="1">
+                    <trainPartRef ref="part_override" position="1"/>
+                    <brakeUsage brakeType="compressedAir" meanDeceleration="0.78"/>
+                </trainPartSequence>
+            </train>
+            <train id="declared" type="operational">
+                <trainPartSequence sequence="1">
+                    <trainPartRef ref="part_declared" position="1"/>
+                </trainPartSequence>
+            </train>
+            <train id="inherited" type="operational">
+                <trainPartSequence sequence="1">
+                    <trainPartRef ref="part_inherited" position="1"/>
+                </trainPartSequence>
+            </train>
+            <train id="coupled" type="operational">
+                <trainPartSequence sequence="1">
+                    <trainPartRef ref="part_coupled" position="1"/>
+                    <trainPartRef ref="part_coupled_unit2" position="2"/>
+                </trainPartSequence>
+            </train>
+            <train id="category" type="operational">
+                <trainPartSequence sequence="1">
+                    <trainPartRef ref="part_category" position="1"/>
+                </trainPartSequence>
+            </train>
+        </trains>
+    </timetable>
+</railml>

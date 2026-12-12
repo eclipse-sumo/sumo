@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11T17:53:17.370769+00:00 by Eclipse SUMO duarouter v1.29.0-0000000000
+<duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
+
+    <input>
+        <net-file value="input_net.net.xml"/>
+        <additional-files value="input_stops.xml"/>
+        <route-files value="out.trips.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.rou.xml"/>
+        <human-readable-time value="true"/>
+    </output>
+
+    <processing>
+        <ptline-routing value="true"/>
+    </processing>
+
+    <report>
+        <no-step-log value="true"/>
+    </report>
+
+</duarouterConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="R_main_2" length="130.00" maxSpeed="40.00" vClass="rail" mass="245000.00" carFollowModel="Rail" decel="0.78" trainType="ICE3" maxPower="2400" maxTraction="240"/>
+    <vehicle id="override" type="R_main_2" depart="08:00:00" departPos="stop">
+        <route edges="a b"/>
+        <stop busStop="a" duration="00:00:30" until="08:00:00"/>
+        <stop busStop="b" arrival="08:03:00" duration="00:00:30"/>
+    </vehicle>
+    <vType id="R_main_3" length="115.00" maxSpeed="35.00" vClass="rail" mass="225000.00" carFollowModel="Rail" decel="0.65" trainType="ICE3" maxPower="2400" maxTraction="240"/>
+    <vehicle id="declared" type="R_main_3" depart="08:05:00" departPos="stop">
+        <route edges="a b"/>
+        <stop busStop="a" duration="00:00:30" until="08:05:00"/>
+        <stop busStop="b" arrival="08:08:00" duration="00:00:30"/>
+    </vehicle>
+    <vType id="R_derived" length="100.00" maxSpeed="30.00" vClass="rail" mass="125000.00" carFollowModel="Rail" trainType="RB425" maxPower="2400" maxTraction="240"/>
+    <vehicle id="inherited" type="R_derived" depart="08:10:00" departPos="stop">
+        <route edges="a b"/>
+        <stop busStop="a" duration="00:00:30" until="08:10:00"/>
+        <stop busStop="b" arrival="08:13:00" duration="00:00:30"/>
+    </vehicle>
+    <vType id="R_derived_derived" length="200.00" maxSpeed="30.00" vClass="rail" mass="250000.00" carFollowModel="Rail" trainType="RB425" maxPower="4800" maxTraction="480"/>
+    <vehicle id="coupled" type="R_derived_derived" depart="08:15:00" departPos="stop">
+        <route edges="a b"/>
+        <stop busStop="a" duration="00:00:30" until="08:15:00"/>
+        <stop busStop="b" arrival="08:18:00" duration="00:00:30"/>
+    </vehicle>
+    <vType id="R" vClass="rail"/>
+    <vehicle id="category" type="R" depart="08:20:00" departPos="stop">
+        <route edges="a b"/>
+        <stop busStop="a" duration="00:00:30" until="08:20:00"/>
+        <stop busStop="b" arrival="08:23:00" duration="00:00:30"/>
+    </vehicle>
+</routes>
