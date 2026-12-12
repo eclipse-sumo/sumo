@@ -29,6 +29,7 @@ from collections import defaultdict
 # from pprint import pprint
 
 import zipfile
+from contextlib import contextmanager
 import pandas as pd
 pd.options.mode.chained_assignment = None  # default='warn'
 
@@ -282,13 +283,36 @@ def register_vtype(vtypes, mode, cat_id="", person_capacity="", category_name=""
     return vtype_id
 
 
+def gtfs_filenames(value):
+    if ',' not in value or os.path.isfile(value):
+        return [value]
+    return value.split(',')
+
+
+@contextmanager
+def open_gtfs(filename):
+    with sumolib.openz(filename, mode="rb", tryGZip=False, printErrors=True) as stream:
+        with zipfile.ZipFile(stream) as archive:
+            yield archive
+
+
+def concat_feeds(feeds):
+    if len(feeds) == 1:
+        return feeds[0]
+    combined = pd.concat(feeds, ignore_index=True)
+    for column in ("vehicle_category_id", "vehicle_category_name", "person_capacity"):
+        if column in combined:
+            combined[column] = combined[column].fillna("")
+    return combined
+
+
 @benchmark
-def import_gtfs(options, gtfsZip):
+def import_gtfs(options, gtfsZip, filename=None):
     """
     Imports the gtfs-data and filters it by the specified date and modes.
     """
     if options.verbose:
-        print('Loading GTFS data "%s"' % options.gtfs)
+        print('Loading GTFS data "%s"' % (filename or options.gtfs))
 
     routes = pd.read_csv(gtfsZip.open('routes.txt'), dtype=str)
     stops = pd.read_csv(gtfsZip.open('stops.txt'), dtype=str)
@@ -594,16 +618,20 @@ def joinBlocks(data):
 
 
 def get_merged_data(options):
-    gtfsZip = zipfile.ZipFile(sumolib.openz(options.gtfs, mode="rb", tryGZip=False, printErrors=True))
-    try:
-        routes, trips_on_day, shapes, stops, stop_times = import_gtfs(options, gtfsZip)
+    merged = concat_feeds([_get_merged_feed(options, filename) for filename in gtfs_filenames(options.gtfs)])
+    if 'block_id' not in merged:
+        options.joinBlocks = False
+    return merged
+
+
+def _get_merged_feed(options, filename):
+    with open_gtfs(filename) as gtfsZip:
+        routes, trips_on_day, _, stops, stop_times = import_gtfs(options, gtfsZip, filename)
         veh_cats = load_vehicle_categories(gtfsZip)
         if 'fare_stops.txt' in gtfsZip.namelist():
             zones = pd.read_csv(gtfsZip.open('fare_stops.txt'), dtype=str)
         else:
             zones = None
-    finally:
-        gtfsZip.fp.close()
 
     if options.bbox:
         stops['stop_lat'] = stops['stop_lat'].astype(float)
@@ -635,7 +663,6 @@ def get_merged_data(options):
     # 'block_id' is optional
     if 'block_id' not in merged.columns:
         cols.remove('block_id')
-        options.joinBlocks = False
     for opt_col in ('vehicle_category_id', 'vehicle_category_name', 'person_capacity'):
         if opt_col in merged.columns and (merged[opt_col] != '').any():
             cols.append(opt_col)

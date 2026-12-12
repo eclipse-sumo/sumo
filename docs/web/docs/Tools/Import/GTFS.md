@@ -45,6 +45,8 @@ python tools/import/gtfs/gtfs2pt.py --network <net-file> --gtfs <gtfs-data-file>
 ```
 
 
+Pass multiple GTFS ZIP files as a comma-separated list to **--gtfs**, for example `--gtfs regional.zip,long-distance.zip`. Each feed uses its own service calendar. Trip, route, stop, shape, block, and vehicle category IDs must be unique across feeds.
+
 In either case you can use the **--modes** option that allows to select which public transport
 modes should be imported (bus, tram, train, subway and/or ferry). As default all modes are imported.
 
