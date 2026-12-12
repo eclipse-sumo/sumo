@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="-700.00,-450.00,1000.00,450.00" origBoundary="-700.00,-450.00,1000.00,450.00" projParameter="+proj=merc +datum=WGS84"/>
+
+    <edge id="detour" from="n2" to="n1" priority="-1" shape="200.00,0.00 200.00,450.00 1000.00,450.00 1000.00,300.00 150.00,300.00 150.00,0.00 150.00,-300.00 -700.00,-300.00 -700.00,-450.00 100.00,-450.00 100.00,0.00">
+        <lane id="detour_0" index="0" speed="10.00" length="5100.00" shape="201.60,4.00 201.60,448.40 998.40,448.40 998.40,301.60 148.40,301.60 148.40,0.00 148.40,-298.40 -701.60,-298.40 -701.60,-451.60 101.60,-451.60 101.60,-7.20"/>
+    </edge>
+    <edge id="end" from="n2" to="n3" priority="-1">
+        <lane id="end_0" index="0" speed="10.00" length="100.00" shape="207.20,-1.60 300.00,-1.60"/>
+    </edge>
+    <edge id="main" from="n1" to="n2" priority="-1">
+        <lane id="main_0" index="0" speed="10.00" length="100.00" shape="107.20,-1.60 196.00,-1.60"/>
+    </edge>
+    <edge id="start" from="n0" to="n1" priority="-1">
+        <lane id="start_0" index="0" speed="10.00" length="100.00" shape="0.00,-1.60 96.00,-1.60"/>
+    </edge>
+
+    <junction id="n0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
+    <junction id="n1" type="right_before_left" x="100.00" y="0.00" incLanes="detour_0 start_0" intLanes="" shape="107.20,0.00 107.20,-3.20 104.98,-3.64 104.20,-4.20 103.64,-4.98 103.31,-5.98 103.20,-7.20 100.00,-7.20 99.56,-4.98 99.00,-4.20 98.22,-3.64 97.22,-3.31 96.00,-3.20 96.00,0.00">
+        <request index="0" response="00" foes="10"/>
+        <request index="1" response="01" foes="01"/>
+    </junction>
+    <junction id="n2" type="priority" x="200.00" y="0.00" incLanes="main_0" intLanes="" shape="200.00,4.00 203.20,4.00 203.64,1.78 204.20,1.00 204.98,0.44 205.98,0.11 207.20,0.00 207.20,-3.20 196.00,-3.20 196.00,0.00 198.22,0.44 199.00,1.00 199.56,1.78 199.89,2.78">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="n3" type="dead_end" x="300.00" y="0.00" incLanes="end_0" intLanes="" shape="300.00,-3.20 300.00,0.00"/>
+
+    <connection from="detour" to="main" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from="main" to="end" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="main" to="detour" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from="start" to="main" fromLane="0" toLane="0" dir="s" state="="/>
+
+</net>
