@@ -25,6 +25,7 @@
 #include <string>
 #include <vector>
 #include <map>
+#include <unordered_map>
 #include <set>
 #include <random>
 #include <microsim/MSMoveReminder.h>
@@ -193,7 +194,7 @@ private:
         bool nameGiven = false;
     };
     static const DefaultAssignment& getDefaultAssignment(const OptionsCont& oc, const std::string& deviceName, const bool isPerson);
-    static std::map<std::string, DefaultAssignment> myDefaultAssignments[2];
+    static std::unordered_map<std::string, DefaultAssignment> myDefaultAssignments[2];
 
     /// @brief A random number generator used to choose from vtype/route distributions and computing the speed factors
     static SumoRNG myEquipmentRNG;
