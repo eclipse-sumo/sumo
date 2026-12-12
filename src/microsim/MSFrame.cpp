@@ -212,6 +212,8 @@ MSFrame::fillOptions() {
     oc.addDescription("queue-output", "Output", TL("Save the vehicle queues at the junctions (experimental)"));
     oc.doRegister("queue-output.period", new Option_String("-1", "TIME"));
     oc.addDescription("queue-output.period", "Output", TL("Save vehicle queues with the given period"));
+    oc.doRegister("queue-output.max-period", new Option_String("-1", "TIME"));
+    oc.addDescription("queue-output.max-period", "Output", TL("Write each lane queue at its maximum length within the given period"));
     oc.doRegister("queue-output.aggregation", new Option_String("-1", "TIME"));
     oc.addDescription("queue-output.aggregation", "Output", TL("Write aggregated queue length statistics (max, median, 95th percentile) per edge for the given period (e.g. a traffic light cycle) instead of per-timestep data"));
     oc.doRegister("queue-output.speed-threshold", new Option_Float(5.0 / 3.6));
@@ -965,6 +967,10 @@ MSFrame::checkOptions() {
     }
     if (oc.getFloat("scale") < 0.) {
         WRITE_ERROR(TL("Invalid scaling factor."));
+        ok = false;
+    }
+    if (string2time(oc.getString("queue-output.max-period")) > 0 && string2time(oc.getString("queue-output.aggregation")) > 0) {
+        WRITE_ERROR(TL("Options 'queue-output.max-period' and 'queue-output.aggregation' cannot be used together."));
         ok = false;
     }
     if (oc.getBool("vehroute-output.exit-times") && !oc.isSet("vehroute-output")) {
