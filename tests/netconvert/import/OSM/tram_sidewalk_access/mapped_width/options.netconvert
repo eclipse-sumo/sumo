@@ -1,0 +1,1 @@
+--type-files $SUMO_HOME/data/typemap/osmNetconvert.typ.xml,input_types.typ.xml --osm.sidewalks --default.sidewalk-width 1.37
