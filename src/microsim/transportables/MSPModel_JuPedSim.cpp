@@ -948,7 +948,9 @@ MSPModel_JuPedSim::buildPedestrianNetwork(MSNet* network) {
 
     // TODO this does not simplify correctly for maxIter > 1 on the waypoints test network
     if (myJPSMajorVersion >= 2) {
+#ifndef WIN32
         return simplifyMinDist(finalWalkableAreas, 0.03, 1);
+#endif
     }
     return finalWalkableAreas;
 }
@@ -1209,6 +1211,7 @@ MSPModel_JuPedSim::initialize(const OptionsCont& oc) {
     }
     PROGRESS_BEGIN_MESSAGE("Generating initial JuPedSim geometry for pedestrian network");
     myGEOSPedestrianNetwork = buildPedestrianNetwork(myNetwork);
+    GEOSNormalize(myGEOSPedestrianNetwork);
     int nbrComponents = 0;
     double maxArea = 0.0;
     double totalArea = 0.0;

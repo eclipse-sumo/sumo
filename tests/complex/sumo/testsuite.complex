@@ -76,3 +76,6 @@ fcd_replay
 # test emissions for different tls configurations (old and some config files
 # missing)
 #tls_emissions
+
+# pedestrians turning around at a dead end stay inside the walkingarea
+walkingarea_deadend

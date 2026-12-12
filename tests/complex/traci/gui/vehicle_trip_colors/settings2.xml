@@ -1,0 +1,10 @@
+<viewsettings>
+    <scheme name="trip38">
+        <vehicles vehicleMode="38" vehicleQuality="0" vehicle_exaggeration="3">
+            <colorScheme name="by distance travelled" interpolated="0">
+                <entry color="19,73,151" threshold="0"/>
+                <entry color="173,41,83" threshold="50"/>
+            </colorScheme>
+        </vehicles>
+    </scheme>
+</viewsettings>
