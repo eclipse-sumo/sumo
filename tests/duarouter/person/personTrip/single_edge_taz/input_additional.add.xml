@@ -1,0 +1,26 @@
+<additional>
+    <taz id="origin-zone" edges="A0toB0"/>
+    <taz id="dest-zone" edges="C1toC2"/>
+    <taz id="origin-source">
+        <tazSource id="A0toB0" weight="1"/>
+    </taz>
+    <taz id="dest-sink">
+        <tazSink id="C1toC2" weight="1"/>
+    </taz>
+    <taz id="origin-sink">
+        <tazSink id="A0toB0" weight="1"/>
+    </taz>
+    <taz id="dest-source">
+        <tazSource id="C1toC2" weight="1"/>
+    </taz>
+    <taz id="origin-multi">
+        <tazSource id="A0toB0" weight="1"/>
+        <tazSink id="A0toA1" weight="1"/>
+    </taz>
+    <taz id="dest-multi">
+        <tazSink id="C1toC2" weight="1"/>
+        <tazSource id="C2toC3" weight="1"/>
+    </taz>
+    <busStop id="targetSplit" lane="C1toC2_0" startPos="45" endPos="55"/>
+    <busStop id="originSplit" lane="A0toB0_0" startPos="35" endPos="45"/>
+</additional>
