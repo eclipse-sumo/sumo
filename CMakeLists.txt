@@ -935,6 +935,11 @@ find_program(MVN_EXECUTABLE mvn)
 if (NOT VERBOSE_SUB)
     set(MVN_OPTS "-q")
 endif ()
+set(LISUM_BUILD_ROOT "${CMAKE_CURRENT_SOURCE_DIR}")
+if (ISOLATED_BUILD)
+    set(LISUM_BUILD_ROOT "${CMAKE_CURRENT_BINARY_DIR}")
+    set(LISUM_MVN_OPTS "-Dsumo.lisum.build.root=${LISUM_BUILD_ROOT}/tools/contributed/lisum")
+endif ()
 find_package(Java COMPONENTS Development)
 if (MVN_EXECUTABLE AND Java_FOUND)
     if (NOT DEFINED ENV{JAVA_HOME})
@@ -948,10 +953,13 @@ if (MVN_EXECUTABLE AND Java_FOUND)
         COMMAND ${CMAKE_COMMAND} -E copy tools/contributed/traas/target/traas-1.1.jar bin/TraaS.jar
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
     add_custom_target(lisum
-        COMMAND ${MVN_COMMAND_PREFIX} ${MVN_EXECUTABLE} ${MVN_REPO} ${MVN_OPTS} --batch-mode -f tools/contributed/lisum/pom.xml clean install
+        COMMAND ${MVN_COMMAND_PREFIX} "${MVN_EXECUTABLE}" ${MVN_REPO} ${MVN_OPTS} ${LISUM_MVN_OPTS}
+            --batch-mode -f "${CMAKE_CURRENT_SOURCE_DIR}/tools/contributed/lisum/pom.xml" clean install
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${SUMO_BIN_DIR}"
         COMMAND ${CMAKE_COMMAND} -E copy tools/contributed/lisum/lisum-core/target/lisum-core-1.0.2.jar bin/lisum-core.jar
         COMMAND ${CMAKE_COMMAND} -E copy tools/contributed/lisum/lisum-gui/target/lisum-gui-1.1.jar bin/lisum-gui.jar
-        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+        WORKING_DIRECTORY "${LISUM_BUILD_ROOT}"
+        VERBATIM)
     add_dependencies(lisum traas)
     set(JAVA_TARGETS traas lisum)
     foreach (JAVAT ${JAVA_TARGETS})
