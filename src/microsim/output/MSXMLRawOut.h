@@ -24,7 +24,10 @@
 #pragma once
 #include <config.h>
 
+#include <string>
+
 #include <utils/common/SUMOTime.h>
+#include <utils/xml/SUMOXMLDefinitions.h>
 
 
 // ===========================================================================
@@ -35,6 +38,7 @@ class MSEdgeControl;
 class MSEdge;
 class MSBaseVehicle;
 class MSLane;
+class MSTransportable;
 
 
 // ===========================================================================
@@ -73,6 +77,12 @@ public:
      * @exception IOError If an error on writing occurs (!!! not yet implemented)
      */
     static void writeVehicle(OutputDevice& of, const MSBaseVehicle& veh);
+
+    /// @brief Keep one raw output sample for a person who has completed their walk.
+    static void recordWalkArrival(const MSEdge& edge, const std::string& id, double position, double angle);
+
+    /// @brief Drop pending arrival samples when the timestep or network state is cleared.
+    static void clearState();
 
 
 private:
