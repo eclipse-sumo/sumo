@@ -397,6 +397,9 @@ public:
     /// families' metrics (queries divert to the exact fallback until the
     /// families re-customize)
     static void invalidateCCHEdge(const MSEdge* e);
+
+    /// @brief update the speed of an edge without vehicles after its time penalty changed (meso)
+    static void applyTimePenalty(const MSEdge* e);
 private:
 
 private:

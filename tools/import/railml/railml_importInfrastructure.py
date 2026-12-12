@@ -34,6 +34,7 @@ except ImportError:
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
+import railml_common
 from sumolib.miscutils import euclidean
 from sumolib.xml import parse
 import randomTrips
@@ -41,6 +42,7 @@ import randomTrips
 NETCONVERT = sumolib.checkBinary('netconvert')
 SUMO = sumolib.checkBinary('sumo')
 IMPORTED_SIGNALS = ["main", "combined"]
+STOP_OCPS = ['station', 'stoppingPoint', 'depot', 'siding']
 
 def get_options(args=None, only_known=False, parser=None):
     op = parser if parser is not None else sumolib.options.ArgumentParser(
@@ -80,6 +82,10 @@ def get_options(args=None, only_known=False, parser=None):
     op.add_argument("--train-category", dest="trainCategory",
                     help="use the speed of the given train category from the infraAttributes referenced by "
                     "speedChange/@profileRef (use 'max' for the maximum of all defined categories)")
+    op.add_argument("-w", "--waypoints", action="store_true", dest="waypoints",
+                    default=False, help="also write trainStops for block posts and other control points that "
+                    "can be used as waypoints by the timetable import")
+    railml_common.addValidationOptions(op)
     op.add_argument("--test-config", action="store_true", category="output", default=False, dest="testConfig",
                     help="Generate random traffic and a sumocfg for testing the network")
 
@@ -101,6 +107,12 @@ def get_options(args=None, only_known=False, parser=None):
     if os.name == "nt":
         # selfmade wildcard expansion which is not done by Windows cmd
         options.infile = sum([glob.glob(f) for f in options.infile], [])
+
+    error = railml_common.checkInput(options.infile, set(["infrastructure", "tracks"]))
+    if error:
+        print("Error: " + error, file=sys.stderr)
+        sys.exit(1)
+    railml_common.validateInput(options)
 
     if not options.noShunting:
         IMPORTED_SIGNALS.append('shunting')
@@ -722,7 +734,8 @@ def getStopPositions(options, track, direction, endPos):
     if track.ocsElements and track.ocsElements[0].stopPosts and track.ocsElements[0].stopPosts[0].stopPost:
         cands = [(abs(float(p.pos) - endPos), p) for p in track.ocsElements[0].stopPosts[0].stopPost if p.dir == direction]
         cands.sort()
-        if cands:
+        # avoid matching far-away stopPost if the current ocp does not define any
+        if cands and cands[0][0] < 500:
             endPos = float(cands[0][1].pos)
             shift = 0
     if direction == "up":
@@ -1002,7 +1015,7 @@ def main(options):
                     for crossSection in track.trackTopology[0].crossSections[0].crossSection:
                         if crossSection.ocpRef in ocps:
                             ocpCode, ocpName, ocpType = ocps[crossSection.ocpRef]
-                            if ocpType in ['station', 'stoppingPoint']:
+                            if ocpType in STOP_OCPS or options.waypoints:
                                 endPos = float(crossSection.pos) - startOffset
                                 stationName = ocpCode
                                 if not stationName:
@@ -1015,6 +1028,7 @@ def main(options):
                                     params.append(('ocpName', ocpName))
                                 if options.allParams:
                                     params.append(('ocp', crossSection.ocpRef))
+                                    params.append(('ocpType', ocpType))
                                     if track.code:
                                         params.append(('trackCode', track.code))
                                     if track.attr_name:
@@ -1031,6 +1045,8 @@ def main(options):
                                     stopPos = getStopPositions(options, track, "down", endPos)
                                     trainStops.append(("-" + stopID, "-" + track.id, stopPos,
                                                        -kilometrageSign))
+                                # block posts get a different color than regular stops
+                                stopColor = ' color="orange"' if ocpType not in STOP_OCPS else ''
                                 for stopID, edge, endPos, kmSign in trainStops:
                                     # kmDir: whether kilometrage increases or decreases when driving along the stop edge
                                     # make a copy because these parametesr are added per direction
@@ -1042,8 +1058,8 @@ def main(options):
                                             + 4 * ' ' + '</trainStop')
                                     startPos = max(0, endPos - options.stopLength)
                                     endPos = min(endPos, length)
-                                    fstp.write('    <trainStop id="%s" lane="%s_0" startPos="%.2f" endPos="%.2f" name="%s" friendlyPos="true"%s>\n' % (
-                                        stopID, edge, startPos, endPos, stationName, paramsClose))
+                                    fstp.write('    <trainStop id="%s" lane="%s_0" startPos="%.2f" endPos="%.2f" name="%s" friendlyPos="true"%s%s>\n' % (
+                                        stopID, edge, startPos, endPos, stationName, stopColor, paramsClose))
 
                 # write briges and rivers (pois)
                 if track.trackElements and track.trackElements[0].bridges:

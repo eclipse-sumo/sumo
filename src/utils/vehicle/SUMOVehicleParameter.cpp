@@ -237,116 +237,138 @@ SUMOVehicleParameter::write(OutputDevice& dev, const OptionsCont& oc, const Sumo
 }
 
 
+template<class WriteAttribute>
 void
-SUMOVehicleParameter::Stop::write(OutputDevice& dev, const bool close, const bool writeTagAndParents) const {
+SUMOVehicleParameter::Stop::writeAttributes(WriteAttribute writeAttr, const bool writeTagAndParents) const {
     if (writeTagAndParents) {
-        dev.openTag(SUMO_TAG_STOP);
         if (busstop != "") {
-            dev.writeAttr(SUMO_ATTR_BUS_STOP, busstop);
+            const SumoXMLAttr stopAttr = (parametersSet & STOP_TRAIN_STOP_SET) != 0 ? SUMO_ATTR_TRAIN_STOP : SUMO_ATTR_BUS_STOP;
+            writeAttr(stopAttr, busstop);
         }
         if (containerstop != "") {
-            dev.writeAttr(SUMO_ATTR_CONTAINER_STOP, containerstop);
+            writeAttr(SUMO_ATTR_CONTAINER_STOP, containerstop);
         }
         if (chargingStation != "") {
-            dev.writeAttr(SUMO_ATTR_CHARGING_STATION, chargingStation);
+            writeAttr(SUMO_ATTR_CHARGING_STATION, chargingStation);
         }
         if (parkingarea != "") {
-            dev.writeAttr(SUMO_ATTR_PARKING_AREA, parkingarea);
+            writeAttr(SUMO_ATTR_PARKING_AREA, parkingarea);
         }
         if ((busstop == "") && (containerstop == "") && (parkingarea == "") && (chargingStation == "")) {
             if (lane != "") {
-                dev.writeAttr(SUMO_ATTR_LANE, lane);
+                writeAttr(SUMO_ATTR_LANE, lane);
             } else {
-                dev.writeAttr(SUMO_ATTR_EDGE, edge);
+                writeAttr(SUMO_ATTR_EDGE, edge);
             }
             if ((parametersSet & STOP_START_SET) != 0) {
-                dev.writeAttr(SUMO_ATTR_STARTPOS, startPos);
+                writeAttr(SUMO_ATTR_STARTPOS, startPos);
             }
             if ((parametersSet & STOP_END_SET) != 0) {
-                dev.writeAttr(SUMO_ATTR_ENDPOS, endPos);
+                writeAttr(SUMO_ATTR_ENDPOS, endPos);
             }
         }
     }
     if (index > 0) {
-        dev.writeAttr(SUMO_ATTR_INDEX, index);
+        writeAttr(SUMO_ATTR_INDEX, index);
     }
     if ((parametersSet & STOP_POSLAT_SET) != 0 && posLat != INVALID_DOUBLE) {
-        dev.writeAttr(SUMO_ATTR_POSITION_LAT, posLat);
+        writeAttr(SUMO_ATTR_POSITION_LAT, posLat);
     }
     if ((parametersSet & STOP_ARRIVAL_SET) && (arrival >= 0)) {
-        dev.writeAttr(SUMO_ATTR_ARRIVAL, time2string(arrival));
+        writeAttr(SUMO_ATTR_ARRIVAL, time2string(arrival));
     }
     if ((parametersSet & STOP_DURATION_SET) && (duration >= 0)) {
-        dev.writeAttr(SUMO_ATTR_DURATION, time2string(duration));
+        writeAttr(SUMO_ATTR_DURATION, time2string(duration));
     }
     if ((parametersSet & STOP_UNTIL_SET) && (until >= 0)) {
-        dev.writeAttr(SUMO_ATTR_UNTIL, time2string(until));
+        writeAttr(SUMO_ATTR_UNTIL, time2string(until));
     }
     if ((parametersSet & STOP_STARTED_SET) && (started >= 0)) {
-        dev.writeAttr(SUMO_ATTR_STARTED, time2string(started));
+        writeAttr(SUMO_ATTR_STARTED, time2string(started));
     }
     if ((parametersSet & STOP_ENDED_SET) && (ended >= 0)) {
-        dev.writeAttr(SUMO_ATTR_ENDED, time2string(ended));
+        writeAttr(SUMO_ATTR_ENDED, time2string(ended));
     }
     if ((parametersSet & STOP_EXTENSION_SET) && (extension >= 0)) {
-        dev.writeAttr(SUMO_ATTR_EXTENSION, time2string(extension));
+        writeAttr(SUMO_ATTR_EXTENSION, time2string(extension));
     }
     if ((parametersSet & STOP_TRIGGER_SET) != 0) {
         const std::vector<std::string> triggers = getTriggers();
         if (triggers.size() > 0) {
-            dev.writeAttr(SUMO_ATTR_TRIGGERED, triggers);
+            writeAttr(SUMO_ATTR_TRIGGERED, triggers);
         }
     }
     if ((parametersSet & STOP_PARKING_SET) != 0) {
-        dev.writeAttr(SUMO_ATTR_PARKING, parking);
+        writeAttr(SUMO_ATTR_PARKING, parking);
     }
     if ((parametersSet & STOP_EXPECTED_SET) != 0 && awaitedPersons.size() > 0) {
-        dev.writeAttr(SUMO_ATTR_EXPECTED, awaitedPersons);
+        writeAttr(SUMO_ATTR_EXPECTED, awaitedPersons);
     }
     if ((parametersSet & STOP_PERMITTED_SET) != 0 && permitted.size() > 0) {
-        dev.writeAttr(SUMO_ATTR_PERMITTED, permitted);
+        writeAttr(SUMO_ATTR_PERMITTED, permitted);
     }
     if ((parametersSet & STOP_EXPECTED_CONTAINERS_SET) != 0 && awaitedContainers.size() > 0) {
-        dev.writeAttr(SUMO_ATTR_EXPECTED_CONTAINERS, awaitedContainers);
+        writeAttr(SUMO_ATTR_EXPECTED_CONTAINERS, awaitedContainers);
     }
     if ((parametersSet & STOP_TRIP_ID_SET) != 0) {
-        dev.writeAttr(SUMO_ATTR_TRIP_ID, tripId);
+        writeAttr(SUMO_ATTR_TRIP_ID, tripId);
     }
     if ((parametersSet & STOP_LINE_SET) != 0) {
-        dev.writeAttr(SUMO_ATTR_LINE, line, false, true);
+        writeAttr(SUMO_ATTR_LINE, line, true);
     }
     if ((parametersSet & STOP_SPLIT_SET) != 0) {
-        dev.writeAttr(SUMO_ATTR_SPLIT, split);
+        writeAttr(SUMO_ATTR_SPLIT, split);
     }
     if ((parametersSet & STOP_JOIN_SET) != 0) {
-        dev.writeAttr(SUMO_ATTR_JOIN, join);
+        writeAttr(SUMO_ATTR_JOIN, join);
     }
     if ((parametersSet & STOP_SPEED_SET) != 0) {
-        dev.writeAttr(SUMO_ATTR_SPEED, speed);
+        writeAttr(SUMO_ATTR_SPEED, speed);
     }
     if ((parametersSet & STOP_ONDEMAND_SET) != 0) {
-        dev.writeAttr(SUMO_ATTR_ONDEMAND, onDemand);
+        writeAttr(SUMO_ATTR_ONDEMAND, onDemand);
     }
     if ((parametersSet & STOP_JUMP_SET) != 0 && jump >= 0) {
-        dev.writeAttr(SUMO_ATTR_JUMP, time2string(jump));
+        writeAttr(SUMO_ATTR_JUMP, time2string(jump));
     }
     if ((parametersSet & STOP_JUMP_UNTIL_SET) != 0 && jumpUntil >= 0) {
-        dev.writeAttr(SUMO_ATTR_JUMP_UNTIL, time2string(jumpUntil));
+        writeAttr(SUMO_ATTR_JUMP_UNTIL, time2string(jumpUntil));
     }
     if ((parametersSet & STOP_PRIORITY_SET) != 0 && priority >= 0) {
-        dev.writeAttr(SUMO_ATTR_PRIORITY, priority);
+        writeAttr(SUMO_ATTR_PRIORITY, priority);
     }
     if (collision) {
-        dev.writeAttr(SUMO_ATTR_COLLISION, collision);
+        writeAttr(SUMO_ATTR_COLLISION, collision);
     }
     // only write friendly position if is true
     if (friendlyPos) {
-        dev.writeAttr(SUMO_ATTR_FRIENDLY_POS, friendlyPos);
+        writeAttr(SUMO_ATTR_FRIENDLY_POS, friendlyPos);
     }
     // only write act type if isn't empty
     if (!actType.empty()) {
-        dev.writeAttr(SUMO_ATTR_ACTTYPE, actType);
+        writeAttr(SUMO_ATTR_ACTTYPE, actType);
     }
+}
+
+
+std::vector<std::pair<SumoXMLAttr, std::string>>
+SUMOVehicleParameter::Stop::getAttributes() const {
+    std::vector<std::pair<SumoXMLAttr, std::string>> attributes;
+    writeAttributes([&attributes](SumoXMLAttr attr, const auto& value, bool = false) {
+        attributes.emplace_back(attr, toString(value));
+    }, true);
+    return attributes;
+}
+
+
+void
+SUMOVehicleParameter::Stop::write(OutputDevice& dev, const bool close, const bool writeTagAndParents) const {
+    if (writeTagAndParents) {
+        dev.openTag(SUMO_TAG_STOP);
+    }
+    writeAttributes([&dev](SumoXMLAttr attr, const auto& value, bool escape = false) {
+        dev.writeAttr(attr, value, false, escape);
+    }, writeTagAndParents);
     if (close) {
         // the user is closing the stop it is responsible for writing params
         XMLHelpers::writeParams(dev, *this);

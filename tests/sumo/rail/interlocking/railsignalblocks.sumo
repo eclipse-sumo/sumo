@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-04-07T14:21:00.283369+01:00 by Eclipse SUMO sumo v1_26_0+1007-b942728ab9d
+<!-- generated on 2026-12-11T14:53:07.660194+01:00 by Eclipse SUMO sumo v1_29_0+0189-698310d1b6c
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -33,6 +33,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <processing>
         <time-to-teleport.railsignal-deadlock value="200"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
     </processing>
 
@@ -153,10 +155,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <flank lanes=""/>
             <conflictLinks signals="gneJ1_0 gneJ3_0"/>
             <foes driveWays="gneJ1.1 gneJ3.1 gneJ5.d0 gneJ7.d0"/>
-            <sidings foe="gneJ3.1">
+            <sidings foe="gneJ5.d0">
                 <siding start="gneE1" end="gneE1" length="751.18" intermediateEnds="gneE0"/>
             </sidings>
-            <sidings foe="gneJ5.d0">
+            <sidings foe="gneJ3.1">
                 <siding start="gneE1" end="gneE1" length="751.18" intermediateEnds="gneE0"/>
             </sidings>
         </driveWay>
