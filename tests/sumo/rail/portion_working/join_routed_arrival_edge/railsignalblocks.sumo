@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<railsignal-block-output>
+    <departJunction id="gneJ0">
+        <driveWay id="gneJ0.d0" vehicle="continuing" edges="a b c c2">
+            <forward lanes="a_0 :gneJ1_1_0 b_0 :gneJ2_1_0 c_0 :gneJ3_0_0 c2_0"/>
+            <bidi lanes=""/>
+            <flank lanes=""/>
+            <conflictLinks signals=""/>
+            <foes driveWays="gneJ0.d0 gneJ4.d0"/>
+        </driveWay>
+    </departJunction>
+    <departJunction id="gneJ4">
+        <driveWay id="gneJ4.d0" vehicle="joining" edges="d b c c2">
+            <forward lanes="d_0 :gneJ1_0_0 b_0 :gneJ2_1_0 c_0 :gneJ3_0_0 c2_0"/>
+            <bidi lanes=""/>
+            <flank lanes=""/>
+            <conflictLinks signals=""/>
+            <foes driveWays="gneJ0.d0 gneJ4.d0"/>
+        </driveWay>
+    </departJunction>
+</railsignal-block-output>

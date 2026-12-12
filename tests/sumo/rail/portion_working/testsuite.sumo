@@ -49,9 +49,11 @@ join_front_route_invalid
 # join two train parts into a single train. rail signal must allow the train to enter the block where the front part to be joined is already standing
 join_front_signal
 
-# the front part of the train is joined to the rear part (the rear part keeps its id),
-# the route of the front part continues (though it should disappear)
+# reject a join stop before the joining train's arrival edge
 join_front_route_problem
+
+# resolve the trip before checking its join stop against arrivalEdge
+join_routed_arrival_edge
 
 # a single train has a split and a join-trigger
 locomotive_switches_sides
