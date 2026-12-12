@@ -180,7 +180,7 @@ def main():
                         f.write(setPrecision("%.2f %s\n", options.precision) % (x, elementID))
 
     if options.xml_output is not None:
-        with open(options.xml_output, 'w') as f:
+        with sumolib.openz(os.path.join(os.curdir, options.xml_output), 'w') as f:
             sumolib.writeXMLHeader(f, "$Id$", "attributeStats")  # noqa
             if options.xmlFlat:
                 for key in sorted(allStats.keys()):
