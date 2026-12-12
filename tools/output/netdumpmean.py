@@ -26,6 +26,7 @@ from __future__ import print_function
 from optparse import OptionParser
 from xml.sax import make_parser, handler
 from datetime import datetime
+from decimal import Decimal
 
 
 class WeightsReader(handler.ContentHandler):
@@ -40,9 +41,9 @@ class WeightsReader(handler.ContentHandler):
 
     def startElement(self, name, attrs):
         if name == 'interval':
-            self._beginTime = int(attrs['begin'])
+            self._beginTime = Decimal(attrs['begin'])
             self._intervalBegins.append(self._beginTime)
-            self._intervalEnds.append(int(attrs['end']))
+            self._intervalEnds.append(Decimal(attrs['end']))
             self._edgeValues[self._beginTime] = {}
         if name == 'edge':
             self._id = attrs['id']
@@ -52,7 +53,7 @@ class WeightsReader(handler.ContentHandler):
                     self._edgeValues[self._beginTime][
                         self._id][attr] = float(attrs[attr])
 
-    def sub(self, weights, exclude):
+    def mean(self, weights, exclude):
         for t in self._edgeValues:
             for e in self._edgeValues[t]:
                 for a in self._edgeValues[t][e]:
@@ -61,25 +62,25 @@ class WeightsReader(handler.ContentHandler):
                             self._edgeValues[t][e][a] + weights._edgeValues[t][e][a]) / 2.
 
     def write(self, options):
-        fd = open(options.output, "w")
-        fd.write("<?xml version=\"1.0\"?>\n\n")
-        fd.write("<!-- generated on %s by netdumpdiv.py \n" % datetime.now())
-        fd.write("   -1 %s\n" % options.dump1)
-        fd.write("   -2 %s\n" % options.dump2)
-        fd.write("   -o %s\n" % options.output)
-        fd.write("-->\n\n")
-        fd.write("<netstats>\n")
-        for i in range(0, len(self._intervalBegins)):
-            fd.write("   <interval begin=\"%s\" end=\"%s\">\n" %
-                     (self._intervalBegins[i], self._intervalEnds[i]))
-            t = self._intervalBegins[i]
-            for e in self._edgeValues[t]:
-                fd.write("      <edge id=\"%s\"" % e)
-                for a in self._edgeValues[t][e]:
-                    fd.write(" %s=\"%s\"" % (a, self._edgeValues[t][e][a]))
-                fd.write("/>\n")
-            fd.write("   </interval>\n")
-        fd.write("</netstats>\n")
+        with open(options.output, "w") as fd:
+            fd.write("<?xml version=\"1.0\"?>\n\n")
+            fd.write("<!-- generated on %s by netdumpmean.py \n" % datetime.now())
+            fd.write("   -1 %s\n" % options.dump1)
+            fd.write("   -2 %s\n" % options.dump2)
+            fd.write("   -o %s\n" % options.output)
+            fd.write("-->\n\n")
+            fd.write("<netstats>\n")
+            for i in range(0, len(self._intervalBegins)):
+                fd.write("   <interval begin=\"%s\" end=\"%s\">\n" %
+                         (self._intervalBegins[i], self._intervalEnds[i]))
+                t = self._intervalBegins[i]
+                for e in self._edgeValues[t]:
+                    fd.write("      <edge id=\"%s\"" % e)
+                    for a in self._edgeValues[t][e]:
+                        fd.write(" %s=\"%s\"" % (a, self._edgeValues[t][e][a]))
+                    fd.write("/>\n")
+                fd.write("   </interval>\n")
+            fd.write("</netstats>\n")
 
 
 # initialise
