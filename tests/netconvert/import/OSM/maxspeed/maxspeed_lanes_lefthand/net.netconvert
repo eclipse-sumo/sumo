@@ -47,7 +47,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="1_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.33" length="69.44" shape="0.06,-1.60 69.45,1.15"/>
     </edge>
 
-    <junction id="1" type="dead_end" x="0.00" y="-0.00" incLanes="" intLanes="" shape="0.13,-3.20 -0.13,3.20"/>
-    <junction id="2" type="dead_end" x="69.39" y="2.75" incLanes="1_0 1_1" intLanes="" shape="69.26,5.95 69.52,-0.45"/>
+    <junction id="1" type="dead_end" x="0.00" y="-0.00" incLanes="" intLanes="" shape="-0.13,3.20 -0.23,3.19 0.03,-3.20 0.13,-3.20"/>
+    <junction id="2" type="dead_end" x="69.39" y="2.75" incLanes="1_0 1_1" intLanes="" shape="69.52,-0.45 69.62,-0.44 69.36,5.95 69.26,5.95"/>
 
 </net>

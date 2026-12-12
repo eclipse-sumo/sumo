@@ -61,7 +61,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="-right0A0_0" index="0" speed="13.89" length="88.00" shape="112.00,98.40 200.00,98.40"/>
     </edge>
 
-    <junction id="J1" type="dead_end" x="112.00" y="100.00" incLanes="" intLanes="" shape="112.00,100.00 112.00,96.80"/>
-    <junction id="right0" type="dead_end" x="200.00" y="100.00" incLanes="-right0A0_0" intLanes="" shape="200.00,96.80 200.00,100.00" fringe="outer"/>
+    <junction id="J1" type="dead_end" x="112.00" y="100.00" incLanes="" intLanes="" shape="112.00,100.00 111.90,100.00 111.90,96.80 112.00,96.80"/>
+    <junction id="right0" type="dead_end" x="200.00" y="100.00" incLanes="-right0A0_0" intLanes="" shape="200.00,96.80 200.10,96.80 200.10,100.00 200.00,100.00" fringe="outer"/>
 
 </net>

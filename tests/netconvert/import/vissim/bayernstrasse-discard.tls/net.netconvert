@@ -738,80 +738,80 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="10-DestinationNode" type="dead_end" x="1341.27" y="1853.85" incLanes="10_0" intLanes="" shape="1342.61,1854.72 1339.93,1852.98"/>
-    <junction id="10-SourceNode" type="dead_end" x="701.94" y="1951.75" incLanes="" intLanes="" shape="702.79,1953.11 701.09,1950.39"/>
-    <junction id="100-DestinationNode" type="dead_end" x="1708.56" y="1792.82" incLanes="100_0" intLanes="" shape="1707.26,1793.75 1709.86,1791.89"/>
-    <junction id="100-SourceNode" type="dead_end" x="1727.48" y="1819.41" incLanes="" intLanes="" shape="1728.78,1818.48 1726.18,1820.34"/>
+    <junction id="10-DestinationNode" type="dead_end" x="1341.27" y="1853.85" incLanes="10_0" intLanes="" shape="1342.61,1854.72 1342.56,1854.80 1339.87,1853.06 1339.93,1852.98"/>
+    <junction id="10-SourceNode" type="dead_end" x="701.94" y="1951.75" incLanes="" intLanes="" shape="702.79,1953.11 702.71,1953.16 701.01,1950.45 701.09,1950.39"/>
+    <junction id="100-DestinationNode" type="dead_end" x="1708.56" y="1792.82" incLanes="100_0" intLanes="" shape="1707.26,1793.75 1707.20,1793.67 1709.81,1791.81 1709.86,1791.89"/>
+    <junction id="100-SourceNode" type="dead_end" x="1727.48" y="1819.41" incLanes="" intLanes="" shape="1728.78,1818.48 1728.84,1818.56 1726.23,1820.42 1726.18,1820.34"/>
     <junction id="11" type="priority" x="952.86" y="1446.52" incLanes="3[1][1][1][1][1][1][1][1][1][1][1][0]_0 3[1][1][1][1][1][1][1][1][1][1][1][0]_1 20005_0" intLanes="" shape="955.74,1449.73 960.32,1440.48 953.15,1436.92 950.31,1442.66 952.60,1444.93 953.44,1447.46 954.22,1448.66">
         <request index="0" response="000" foes="100"/>
         <request index="1" response="000" foes="100"/>
         <request index="2" response="011" foes="011"/>
     </junction>
-    <junction id="11-begin" type="dead_end" x="1340.11" y="1848.26" incLanes="" intLanes="" shape="1341.46,1849.13 1338.76,1847.39"/>
+    <junction id="11-begin" type="dead_end" x="1340.11" y="1848.26" incLanes="" intLanes="" shape="1341.46,1849.13 1341.40,1849.21 1338.71,1847.48 1338.76,1847.39"/>
     <junction id="12" type="priority" x="670.67" y="1293.54" incLanes="3[1][1][1][1][1][1][1][1][1][1][1][1]_0 3[1][1][1][1][1][1][1][1][1][1][1][1]_1" intLanes="" shape="667.08,1295.28 670.03,1289.60 667.64,1288.38 664.68,1294.06">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="12-DestinationNode" type="dead_end" x="997.79" y="1424.28" incLanes="12_0" intLanes="" shape="996.37,1423.54 999.21,1425.02"/>
-    <junction id="12-SourceNode" type="dead_end" x="975.16" y="1467.89" incLanes="" intLanes="" shape="976.58,1468.63 973.74,1467.15"/>
+    <junction id="12-DestinationNode" type="dead_end" x="997.79" y="1424.28" incLanes="12_0" intLanes="" shape="996.37,1423.54 996.42,1423.45 999.26,1424.93 999.21,1425.02"/>
+    <junction id="12-SourceNode" type="dead_end" x="975.16" y="1467.89" incLanes="" intLanes="" shape="976.58,1468.63 976.53,1468.72 973.69,1467.24 973.74,1467.15"/>
     <junction id="13" type="priority" x="936.22" y="1596.52" incLanes="31[1][1][1][1][1]_0 31[1][1][1][1][1]_1" intLanes="" shape="942.33,1594.88 933.67,1590.74 932.75,1593.62 932.66,1594.71 932.57,1595.80 932.31,1597.07 931.69,1598.70 937.51,1601.38 939.12,1598.87 939.90,1598.12 940.68,1597.37 941.48,1596.37">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="13-DestinationNode" type="dead_end" x="978.53" y="1469.50" incLanes="13_0" intLanes="" shape="979.95,1470.24 977.11,1468.76"/>
-    <junction id="13-SourceNode" type="dead_end" x="1001.16" y="1425.89" incLanes="" intLanes="" shape="999.74,1425.15 1002.58,1426.63"/>
+    <junction id="13-DestinationNode" type="dead_end" x="978.53" y="1469.50" incLanes="13_0" intLanes="" shape="979.95,1470.24 979.90,1470.33 977.06,1468.85 977.11,1468.76"/>
+    <junction id="13-SourceNode" type="dead_end" x="1001.16" y="1425.89" incLanes="" intLanes="" shape="999.74,1425.15 999.79,1425.06 1002.63,1426.54 1002.58,1426.63"/>
     <junction id="14" type="priority" x="915.95" y="1400.38" incLanes="56_0 56_1" intLanes="" shape="927.18,1410.99 931.52,1402.43 929.06,1401.35 927.14,1400.80 923.85,1400.21 921.94,1399.66 919.48,1398.58 916.58,1404.28 918.92,1405.57 920.57,1406.66 923.19,1408.63 924.84,1409.71">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="14-DestinationNode" type="dead_end" x="964.10" y="1414.98" incLanes="14_0" intLanes="" shape="963.40,1416.42 964.80,1413.54"/>
-    <junction id="14-SourceNode" type="dead_end" x="1087.01" y="1462.74" incLanes="" intLanes="" shape="1087.72,1461.30 1086.30,1464.18"/>
+    <junction id="14-DestinationNode" type="dead_end" x="964.10" y="1414.98" incLanes="14_0" intLanes="" shape="963.40,1416.42 963.31,1416.37 964.71,1413.50 964.80,1413.54"/>
+    <junction id="14-SourceNode" type="dead_end" x="1087.01" y="1462.74" incLanes="" intLanes="" shape="1087.72,1461.30 1087.81,1461.35 1086.39,1464.22 1086.30,1464.18"/>
     <junction id="15" type="priority" x="1091.81" y="1488.54" incLanes="6[0]_0 6[0]_1" intLanes="" shape="1089.36,1495.43 1093.61,1486.06 1090.81,1484.77 1088.20,1490.61">
         <request index="0" response="0000" foes="0000"/>
         <request index="1" response="0000" foes="0100"/>
         <request index="2" response="0000" foes="0010"/>
         <request index="3" response="0000" foes="0000"/>
     </junction>
-    <junction id="15-DestinationNode" type="dead_end" x="1028.35" y="1440.20" incLanes="15_0" intLanes="" shape="1029.02,1438.75 1027.68,1441.65"/>
-    <junction id="15-SourceNode" type="dead_end" x="994.90" y="1424.74" incLanes="" intLanes="" shape="994.23,1426.19 995.57,1423.29"/>
+    <junction id="15-DestinationNode" type="dead_end" x="1028.35" y="1440.20" incLanes="15_0" intLanes="" shape="1029.02,1438.75 1029.11,1438.79 1027.77,1441.69 1027.68,1441.65"/>
+    <junction id="15-SourceNode" type="dead_end" x="994.90" y="1424.74" incLanes="" intLanes="" shape="994.23,1426.19 994.14,1426.15 995.48,1423.25 995.57,1423.29"/>
     <junction id="16" type="priority" x="1094.50" y="1483.95" incLanes="20000_0 6[1][0]_0 6[1][0]_1" intLanes="" shape="1094.60,1493.51 1097.22,1487.67 1094.84,1485.50 1094.38,1484.26 1093.92,1483.02 1093.10,1481.83 1091.57,1480.78 1087.29,1490.22">
         <request index="0" response="110" foes="110"/>
         <request index="1" response="000" foes="001"/>
         <request index="2" response="000" foes="001"/>
     </junction>
-    <junction id="16-DestinationNode" type="dead_end" x="993.98" y="1426.74" incLanes="16_0" intLanes="" shape="993.31,1428.19 994.65,1425.29"/>
-    <junction id="16-SourceNode" type="dead_end" x="1027.43" y="1442.20" incLanes="" intLanes="" shape="1028.10,1440.75 1026.76,1443.65"/>
+    <junction id="16-DestinationNode" type="dead_end" x="993.98" y="1426.74" incLanes="16_0" intLanes="" shape="993.31,1428.19 993.22,1428.15 994.56,1425.25 994.65,1425.29"/>
+    <junction id="16-SourceNode" type="dead_end" x="1027.43" y="1442.20" incLanes="" intLanes="" shape="1028.10,1440.75 1028.19,1440.79 1026.85,1443.69 1026.76,1443.65"/>
     <junction id="17" type="priority" x="1414.57" y="1634.77" incLanes="6[1][1][0]_0 6[1][1][0]_1" intLanes="" shape="1454.79,1657.59 1456.58,1654.91 1448.32,1648.18 1441.70,1643.80 1435.77,1640.78 1429.57,1638.13 1422.16,1634.89 1412.58,1630.05 1409.53,1635.68 1416.56,1639.49 1419.61,1633.86">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="17-DestinationNode" type="dead_end" x="981.89" y="1470.03" incLanes="17_0" intLanes="" shape="981.23,1471.49 982.55,1468.57"/>
-    <junction id="17-SourceNode" type="dead_end" x="1010.97" y="1483.20" incLanes="" intLanes="" shape="1011.63,1481.74 1010.31,1484.66"/>
+    <junction id="17-DestinationNode" type="dead_end" x="981.89" y="1470.03" incLanes="17_0" intLanes="" shape="981.23,1471.49 981.14,1471.45 982.46,1468.53 982.55,1468.57"/>
+    <junction id="17-SourceNode" type="dead_end" x="1010.97" y="1483.20" incLanes="" intLanes="" shape="1011.63,1481.74 1011.72,1481.78 1010.40,1484.70 1010.31,1484.66"/>
     <junction id="18" type="priority" x="1465.30" y="1667.09" incLanes="20002_0 6[1][1][1][0]_0 6[1][1][1][0]_1" intLanes="" shape="1473.19,1683.78 1477.47,1679.02 1461.21,1659.20 1458.68,1661.16 1458.15,1661.64 1453.87,1666.40">
         <request index="0" response="110" foes="110"/>
         <request index="1" response="000" foes="001"/>
         <request index="2" response="000" foes="001"/>
     </junction>
-    <junction id="18-DestinationNode" type="dead_end" x="1012.19" y="1481.40" incLanes="18_0" intLanes="" shape="1012.85,1479.94 1011.53,1482.86"/>
-    <junction id="18-SourceNode" type="dead_end" x="983.10" y="1468.22" incLanes="" intLanes="" shape="982.44,1469.68 983.76,1466.76"/>
+    <junction id="18-DestinationNode" type="dead_end" x="1012.19" y="1481.40" incLanes="18_0" intLanes="" shape="1012.85,1479.94 1012.94,1479.98 1011.62,1482.90 1011.53,1482.86"/>
+    <junction id="18-SourceNode" type="dead_end" x="983.10" y="1468.22" incLanes="" intLanes="" shape="982.44,1469.68 982.35,1469.64 983.67,1466.72 983.76,1466.76"/>
     <junction id="19" type="priority" x="1478.69" y="1670.67" incLanes="57_0 6[1][1][1][1][0]_0 6[1][1][1][1][0]_1" intLanes="" shape="1468.60,1690.06 1478.45,1683.60 1476.65,1680.52 1475.61,1677.91 1475.32,1675.77 1475.80,1674.10 1477.03,1672.90 1479.03,1672.17 1478.37,1669.03 1467.12,1669.71 1462.84,1674.47">
         <request index="0" response="1110" foes="1110"/>
         <request index="1" response="0000" foes="0001"/>
         <request index="2" response="0000" foes="0001"/>
         <request index="3" response="0000" foes="0001"/>
     </junction>
-    <junction id="19-DestinationNode" type="dead_end" x="998.97" y="1479.88" incLanes="19_0" intLanes="" shape="997.49,1479.27 1000.45,1480.49"/>
-    <junction id="19-SourceNode" type="dead_end" x="998.18" y="1481.80" incLanes="" intLanes="" shape="999.66,1482.41 996.70,1481.19"/>
+    <junction id="19-DestinationNode" type="dead_end" x="998.97" y="1479.88" incLanes="19_0" intLanes="" shape="997.49,1479.27 997.53,1479.18 1000.49,1480.40 1000.45,1480.49"/>
+    <junction id="19-SourceNode" type="dead_end" x="998.18" y="1481.80" incLanes="" intLanes="" shape="999.66,1482.41 999.62,1482.50 996.66,1481.28 996.70,1481.19"/>
     <junction id="2" type="priority" x="1630.33" y="2067.23" incLanes="3[0]_0 3[0]_1" intLanes="" shape="1628.48,2070.13 1633.87,2066.64 1637.06,2060.79 1626.98,2067.73 1627.57,2068.59 1627.77,2068.90 1627.96,2069.22 1628.18,2069.61">
         <request index="0" response="0000" foes="0000"/>
         <request index="1" response="0000" foes="0000"/>
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0000" foes="0000"/>
     </junction>
-    <junction id="2-begin" type="dead_end" x="1004.06" y="1345.81" incLanes="" intLanes="" shape="1000.89,1346.25 1007.23,1345.37"/>
+    <junction id="2-begin" type="dead_end" x="1004.06" y="1345.81" incLanes="" intLanes="" shape="1000.89,1346.25 1000.88,1346.15 1007.22,1345.27 1007.23,1345.37"/>
     <junction id="20" type="priority" x="1529.46" y="1833.75" incLanes="6[1][1][1][1][1][1][0]_0 6[1][1][1][1][1][1][0]_1" intLanes="" shape="1528.07,1852.50 1544.99,1845.85 1543.68,1844.14 1541.88,1843.64 1539.86,1843.74 1537.88,1843.83 1536.19,1843.29 1535.07,1841.52 1528.93,1843.31 1528.92,1846.70 1528.38,1847.94 1527.87,1849.18 1527.67,1850.62">
         <request index="0" response="000000" foes="000000"/>
         <request index="1" response="000000" foes="000000"/>
@@ -820,71 +820,71 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="4" response="000000" foes="000000"/>
         <request index="5" response="000000" foes="000000"/>
     </junction>
-    <junction id="20-DestinationNode" type="dead_end" x="1044.60" y="1457.00" incLanes="20_0" intLanes="" shape="1044.15,1458.54 1045.05,1455.46"/>
-    <junction id="20-SourceNode" type="dead_end" x="1046.62" y="1457.59" incLanes="" intLanes="" shape="1047.07,1456.05 1046.17,1459.13"/>
+    <junction id="20-DestinationNode" type="dead_end" x="1044.60" y="1457.00" incLanes="20_0" intLanes="" shape="1044.15,1458.54 1044.06,1458.51 1044.95,1455.44 1045.05,1455.46"/>
+    <junction id="20-SourceNode" type="dead_end" x="1046.62" y="1457.59" incLanes="" intLanes="" shape="1047.07,1456.05 1047.16,1456.08 1046.27,1459.15 1046.17,1459.13"/>
     <junction id="21" type="priority" x="772.11" y="1922.68" incLanes="11[0]_0 26[1][1][1][0]_0 26[1][1][1][0]_1" intLanes="" shape="777.24,1922.57 766.16,1909.25 759.97,1914.40 771.10,1927.70">
         <request index="0" response="1000" foes="1000"/>
         <request index="1" response="0000" foes="0000"/>
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0000" foes="0001"/>
     </junction>
-    <junction id="21-DestinationNode" type="dead_end" x="945.19" y="1476.11" incLanes="21_0" intLanes="" shape="943.73,1475.45 946.65,1476.77"/>
-    <junction id="21-SourceNode" type="dead_end" x="936.42" y="1495.48" incLanes="" intLanes="" shape="937.88,1496.14 934.96,1494.82"/>
+    <junction id="21-DestinationNode" type="dead_end" x="945.19" y="1476.11" incLanes="21_0" intLanes="" shape="943.73,1475.45 943.77,1475.36 946.69,1476.68 946.65,1476.77"/>
+    <junction id="21-SourceNode" type="dead_end" x="936.42" y="1495.48" incLanes="" intLanes="" shape="937.88,1496.14 937.84,1496.23 934.92,1494.91 934.96,1494.82"/>
     <junction id="22" type="priority" x="713.81" y="1948.28" incLanes="11[1]_0 31[0]_0 31[0]_1" intLanes="" shape="716.39,1948.54 710.36,1936.57 707.16,1938.19 710.04,1943.90">
         <request index="0" response="1100" foes="1100"/>
         <request index="1" response="1100" foes="1100"/>
         <request index="2" response="0000" foes="0011"/>
         <request index="3" response="0000" foes="0011"/>
     </junction>
-    <junction id="22-DestinationNode" type="dead_end" x="955.61" y="1481.50" incLanes="22_0 22_1" intLanes="" shape="952.71,1480.15 958.51,1482.85"/>
-    <junction id="22-SourceNode" type="dead_end" x="947.46" y="1499.06" incLanes="" intLanes="" shape="950.36,1500.41 944.56,1497.71"/>
+    <junction id="22-DestinationNode" type="dead_end" x="955.61" y="1481.50" incLanes="22_0 22_1" intLanes="" shape="952.71,1480.15 952.75,1480.06 958.55,1482.76 958.51,1482.85"/>
+    <junction id="22-SourceNode" type="dead_end" x="947.46" y="1499.06" incLanes="" intLanes="" shape="950.36,1500.41 950.32,1500.50 944.52,1497.80 944.56,1497.71"/>
     <junction id="23" type="priority" x="975.03" y="1752.93" incLanes="26[1][0]_0 26[1][0]_1" intLanes="" shape="976.10,1756.21 971.99,1751.30 970.24,1751.91 969.04,1751.84 967.63,1751.52 966.00,1750.96 964.16,1750.14 962.76,1753.02 965.07,1754.43 965.68,1755.08 965.93,1755.71 965.81,1756.31 965.34,1756.88 969.45,1761.78">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="23-DestinationNode" type="dead_end" x="1199.45" y="1490.86" incLanes="23_0" intLanes="" shape="1200.23,1489.46 1198.67,1492.26"/>
-    <junction id="23-SourceNode" type="dead_end" x="1193.48" y="1487.53" incLanes="" intLanes="" shape="1192.70,1488.93 1194.26,1486.13"/>
+    <junction id="23-DestinationNode" type="dead_end" x="1199.45" y="1490.86" incLanes="23_0" intLanes="" shape="1200.23,1489.46 1200.32,1489.51 1198.76,1492.31 1198.67,1492.26"/>
+    <junction id="23-SourceNode" type="dead_end" x="1193.48" y="1487.53" incLanes="" intLanes="" shape="1192.70,1488.93 1192.61,1488.88 1194.17,1486.08 1194.26,1486.13"/>
     <junction id="24" type="priority" x="943.09" y="1762.86" incLanes="26[1][1][0]_0 26[1][1][0]_1 38_0" intLanes="" shape="953.42,1775.20 949.32,1770.30 947.35,1770.78 946.54,1770.01 945.84,1768.56 945.26,1766.44 944.80,1763.63 941.62,1764.05 942.03,1767.58 942.26,1770.57 942.32,1772.99 942.20,1774.85 941.90,1776.16 941.43,1776.91 945.54,1781.81">
         <request index="0" response="000" foes="100"/>
         <request index="1" response="000" foes="100"/>
         <request index="2" response="011" foes="011"/>
     </junction>
-    <junction id="24-DestinationNode" type="dead_end" x="993.96" y="1391.75" incLanes="24_0" intLanes="" shape="994.64,1390.30 993.28,1393.20"/>
-    <junction id="24-SourceNode" type="dead_end" x="968.45" y="1379.72" incLanes="" intLanes="" shape="967.77,1381.17 969.13,1378.27"/>
+    <junction id="24-DestinationNode" type="dead_end" x="993.96" y="1391.75" incLanes="24_0" intLanes="" shape="994.64,1390.30 994.73,1390.35 993.37,1393.24 993.28,1393.20"/>
+    <junction id="24-SourceNode" type="dead_end" x="968.45" y="1379.72" incLanes="" intLanes="" shape="967.77,1381.17 967.68,1381.12 969.04,1378.23 969.13,1378.27"/>
     <junction id="25" type="priority" x="714.59" y="1938.02" incLanes="31[1][0]_0 31[1][0]_1" intLanes="" shape="721.42,1937.59 715.98,1929.06 714.18,1931.38 713.94,1932.60 713.68,1933.78 713.07,1934.89 711.75,1935.87 714.63,1941.58 717.22,1940.24 718.11,1939.73 718.98,1939.19 720.02,1938.51">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="25-DestinationNode" type="dead_end" x="1005.38" y="1519.20" incLanes="25_0 25_1" intLanes="" shape="1007.80,1521.29 1002.96,1517.11"/>
-    <junction id="25-SourceNode" type="dead_end" x="1043.12" y="1517.43" incLanes="" intLanes="" shape="1044.45,1514.52 1041.79,1520.34"/>
+    <junction id="25-DestinationNode" type="dead_end" x="1005.38" y="1519.20" incLanes="25_0 25_1" intLanes="" shape="1007.80,1521.29 1007.74,1521.37 1002.89,1517.18 1002.96,1517.11"/>
+    <junction id="25-SourceNode" type="dead_end" x="1043.12" y="1517.43" incLanes="" intLanes="" shape="1044.45,1514.52 1044.54,1514.56 1041.88,1520.38 1041.79,1520.34"/>
     <junction id="26" type="priority" x="729.89" y="1922.08" incLanes="20003_0 31[1][1][0]_0 31[1][1][0]_1" intLanes="" shape="737.80,1926.83 734.29,1921.48 731.24,1922.39 729.98,1922.20 728.71,1922.01 727.31,1922.14 725.64,1922.89 731.11,1931.22">
         <request index="0" response="110" foes="110"/>
         <request index="1" response="000" foes="001"/>
         <request index="2" response="000" foes="001"/>
     </junction>
-    <junction id="26-end" type="dead_end" x="731.27" y="1952.27" incLanes="26[1][1][1][1]_0 26[1][1][1][1]_1" intLanes="" shape="733.12,1954.88 729.42,1949.66"/>
+    <junction id="26-end" type="dead_end" x="731.27" y="1952.27" incLanes="26[1][1][1][1]_0 26[1][1][1][1]_1" intLanes="" shape="733.12,1954.88 733.04,1954.94 729.34,1949.71 729.42,1949.66"/>
     <junction id="27" type="priority" x="844.37" y="1804.64" incLanes="31[1][1][1][0]_0 31[1][1][1][0]_1" intLanes="" shape="853.25,1803.99 842.95,1799.71 841.83,1802.46 841.41,1803.41 840.95,1804.34 840.35,1805.45 839.49,1806.92 845.47,1809.39 848.14,1807.14 849.55,1806.79 850.92,1806.41 852.18,1805.61">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="27-DestinationNode" type="dead_end" x="1186.19" y="1564.29" incLanes="27_0" intLanes="" shape="1186.92,1562.86 1185.46,1565.72"/>
-    <junction id="27-SourceNode" type="dead_end" x="1160.08" y="1550.96" incLanes="" intLanes="" shape="1159.35,1552.39 1160.81,1549.53"/>
+    <junction id="27-DestinationNode" type="dead_end" x="1186.19" y="1564.29" incLanes="27_0" intLanes="" shape="1186.92,1562.86 1187.01,1562.91 1185.55,1565.76 1185.46,1565.72"/>
+    <junction id="27-SourceNode" type="dead_end" x="1160.08" y="1550.96" incLanes="" intLanes="" shape="1159.35,1552.39 1159.26,1552.34 1160.72,1549.49 1160.81,1549.53"/>
     <junction id="28" type="priority" x="900.30" y="1710.01" incLanes="37_0 31[1][1][1][1][0]_0 31[1][1][1][1][0]_1" intLanes="" shape="899.06,1711.07 901.04,1708.55 898.32,1706.30 896.16,1704.29 894.58,1702.52 893.57,1700.98 893.12,1699.68 893.25,1698.62 887.37,1696.08 883.60,1704.77 889.48,1707.31 891.09,1706.47 892.49,1706.84 894.28,1707.73 896.47,1709.13">
         <request index="0" response="110" foes="110"/>
         <request index="1" response="000" foes="001"/>
         <request index="2" response="000" foes="001"/>
     </junction>
-    <junction id="28-DestinationNode" type="dead_end" x="1159.46" y="1552.91" incLanes="28_0" intLanes="" shape="1158.73,1554.33 1160.19,1551.49"/>
-    <junction id="28-SourceNode" type="dead_end" x="1185.57" y="1566.25" incLanes="" intLanes="" shape="1186.30,1564.83 1184.84,1567.67"/>
+    <junction id="28-DestinationNode" type="dead_end" x="1159.46" y="1552.91" incLanes="28_0" intLanes="" shape="1158.73,1554.33 1158.64,1554.29 1160.10,1551.44 1160.19,1551.49"/>
+    <junction id="28-SourceNode" type="dead_end" x="1185.57" y="1566.25" incLanes="" intLanes="" shape="1186.30,1564.83 1186.39,1564.87 1184.93,1567.72 1184.84,1567.67"/>
     <junction id="29" type="priority" x="1527.74" y="1691.27" incLanes="40_0" intLanes="" shape="1521.28,1689.86 1522.70,1686.99 1520.08,1685.41 1518.36,1683.88 1517.07,1682.41 1515.75,1680.99 1513.94,1679.65 1511.19,1678.40 1509.03,1684.42 1511.71,1685.40 1513.67,1686.18 1515.27,1686.87 1516.84,1687.63 1518.72,1688.58">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="29-DestinationNode" type="dead_end" x="1215.21" y="1529.17" incLanes="29_0" intLanes="" shape="1213.98,1528.14 1216.44,1530.20"/>
-    <junction id="29-SourceNode" type="dead_end" x="1180.34" y="1570.73" incLanes="" intLanes="" shape="1181.57,1571.76 1179.11,1569.70"/>
+    <junction id="29-DestinationNode" type="dead_end" x="1215.21" y="1529.17" incLanes="29_0" intLanes="" shape="1213.98,1528.14 1214.05,1528.06 1216.50,1530.12 1216.44,1530.20"/>
+    <junction id="29-SourceNode" type="dead_end" x="1180.34" y="1570.73" incLanes="" intLanes="" shape="1181.57,1571.76 1181.50,1571.84 1179.05,1569.78 1179.11,1569.70"/>
     <junction id="3" type="priority" x="1555.39" y="1921.66" incLanes="69_0 69_1 71_0 71_1 71_2 71_3 73_0 70_0 70_1 6[1][1][1][1][1][1][1][0]_0 6[1][1][1][1][1][1][1][0]_1 72_0 66_0 65[1][0]_0 65[1][0]_1 67_0 3[1][0]_0 3[1][0]_1" intLanes="" shape="1553.58,1923.11 1559.97,1922.72 1560.58,1921.89 1561.47,1922.84 1562.76,1924.71 1564.43,1927.50 1566.49,1931.20 1572.18,1928.26 1572.98,1924.96 1574.93,1922.59 1577.93,1919.73 1581.95,1916.40 1587.02,1912.59 1575.76,1894.53 1573.19,1896.01 1570.99,1896.99 1569.15,1897.48 1567.69,1897.49 1566.60,1897.00 1565.88,1896.03 1562.95,1897.31 1557.15,1883.48 1553.41,1890.89 1553.66,1890.71 1535.07,1898.31 1536.21,1901.88 1536.86,1905.15 1537.01,1908.12 1536.65,1910.80 1535.80,1913.18 1534.46,1915.26 1545.90,1935.00 1548.03,1934.32 1548.94,1934.45 1549.76,1934.88 1550.48,1935.63 1551.09,1936.68 1556.89,1933.96">
         <request index="0"  response="000001111000011111001110000" foes="000001111000011111111110000"/>
         <request index="1"  response="000001111000011111001110000" foes="000001111000011111111110000"/>
@@ -914,67 +914,67 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="25" response="000000011000000000001110000" foes="100001111001100000001110000"/>
         <request index="26" response="000000011000000000001110000" foes="010001111111100000001110000"/>
     </junction>
-    <junction id="3-begin" type="dead_end" x="1780.18" y="2334.07" incLanes="" intLanes="" shape="1782.97,2332.50 1777.39,2335.64"/>
+    <junction id="3-begin" type="dead_end" x="1780.18" y="2334.07" incLanes="" intLanes="" shape="1782.97,2332.50 1783.02,2332.59 1777.44,2335.72 1777.39,2335.64"/>
     <junction id="30" type="priority" x="732.24" y="1306.60" incLanes="30001[1][1][1]_0 30001[1][1][1]_1" intLanes="" shape="739.76,1314.37 742.66,1308.67 734.08,1303.95 731.14,1309.63">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="30-DestinationNode" type="dead_end" x="1183.16" y="1571.95" incLanes="30_0" intLanes="" shape="1184.39,1572.98 1181.93,1570.92"/>
-    <junction id="30-SourceNode" type="dead_end" x="1218.02" y="1530.39" incLanes="" intLanes="" shape="1216.79,1529.36 1219.25,1531.42"/>
-    <junction id="30004-end" type="dead_end" x="255.92" y="1196.17" incLanes="30004[1][1][1]_0 30004[1][1][1]_1" intLanes="" shape="255.78,1199.37 256.06,1192.97"/>
-    <junction id="30005-begin" type="dead_end" x="0.00" y="1175.29" incLanes="" intLanes="" shape="-0.04,1178.49 0.04,1172.09"/>
-    <junction id="30006-begin" type="dead_end" x="279.20" y="906.04" incLanes="" intLanes="" shape="278.83,909.22 279.57,902.86"/>
-    <junction id="30007-end" type="dead_end" x="472.91" y="1278.62" incLanes="30007[1][1][1][1]_0 30007[1][1][1][1]_1" intLanes="" shape="476.10,1278.92 469.72,1278.32"/>
-    <junction id="30009-begin" type="dead_end" x="396.29" y="1820.89" incLanes="" intLanes="" shape="399.40,1820.13 393.18,1821.65"/>
-    <junction id="30009-end" type="dead_end" x="514.91" y="715.29" incLanes="30009[1][1][1][1]_0 30009[1][1][1][1]_1" intLanes="" shape="511.75,714.82 518.07,715.76"/>
-    <junction id="30018-end" type="dead_end" x="331.14" y="922.64" incLanes="30018_0 30018_1" intLanes="" shape="330.84,925.83 331.44,919.45"/>
-    <junction id="30024-begin" type="dead_end" x="517.19" y="610.60" incLanes="" intLanes="" shape="516.97,612.19 517.41,609.01"/>
-    <junction id="30025-begin" type="dead_end" x="563.54" y="620.64" incLanes="" intLanes="" shape="563.78,619.06 563.30,622.22"/>
-    <junction id="30026-begin" type="dead_end" x="625.45" y="0.00" incLanes="" intLanes="" shape="622.28,-0.43 628.62,0.43"/>
+    <junction id="30-DestinationNode" type="dead_end" x="1183.16" y="1571.95" incLanes="30_0" intLanes="" shape="1184.39,1572.98 1184.32,1573.05 1181.87,1571.00 1181.93,1570.92"/>
+    <junction id="30-SourceNode" type="dead_end" x="1218.02" y="1530.39" incLanes="" intLanes="" shape="1216.79,1529.36 1216.86,1529.29 1219.31,1531.34 1219.25,1531.42"/>
+    <junction id="30004-end" type="dead_end" x="255.92" y="1196.17" incLanes="30004[1][1][1]_0 30004[1][1][1]_1" intLanes="" shape="255.78,1199.37 255.68,1199.36 255.96,1192.97 256.06,1192.97"/>
+    <junction id="30005-begin" type="dead_end" x="0.00" y="1175.29" incLanes="" intLanes="" shape="-0.04,1178.49 -0.14,1178.49 -0.06,1172.09 0.04,1172.09"/>
+    <junction id="30006-begin" type="dead_end" x="279.20" y="906.04" incLanes="" intLanes="" shape="278.83,909.22 278.73,909.21 279.47,902.85 279.57,902.86"/>
+    <junction id="30007-end" type="dead_end" x="472.91" y="1278.62" incLanes="30007[1][1][1][1]_0 30007[1][1][1][1]_1" intLanes="" shape="476.10,1278.92 476.09,1279.02 469.71,1278.42 469.72,1278.32"/>
+    <junction id="30009-begin" type="dead_end" x="396.29" y="1820.89" incLanes="" intLanes="" shape="399.40,1820.13 399.42,1820.22 393.21,1821.75 393.18,1821.65"/>
+    <junction id="30009-end" type="dead_end" x="514.91" y="715.29" incLanes="30009[1][1][1][1]_0 30009[1][1][1][1]_1" intLanes="" shape="511.75,714.82 511.76,714.72 518.09,715.67 518.07,715.76"/>
+    <junction id="30018-end" type="dead_end" x="331.14" y="922.64" incLanes="30018_0 30018_1" intLanes="" shape="330.84,925.83 330.74,925.82 331.34,919.44 331.44,919.45"/>
+    <junction id="30024-begin" type="dead_end" x="517.19" y="610.60" incLanes="" intLanes="" shape="516.97,612.19 516.87,612.17 517.31,609.00 517.41,609.01"/>
+    <junction id="30025-begin" type="dead_end" x="563.54" y="620.64" incLanes="" intLanes="" shape="563.78,619.06 563.88,619.07 563.40,622.24 563.30,622.22"/>
+    <junction id="30026-begin" type="dead_end" x="625.45" y="0.00" incLanes="" intLanes="" shape="622.28,-0.43 622.29,-0.53 628.63,0.33 628.62,0.43"/>
     <junction id="31" type="priority" x="1470.57" y="1956.78" incLanes="65[0]_0 65[0]_1" intLanes="" shape="1498.06,1952.23 1491.58,1940.88 1486.91,1943.75 1483.59,1946.12 1480.90,1948.16 1478.13,1950.04 1474.58,1951.93 1469.54,1954.00 1471.76,1960.00 1477.35,1958.26 1481.66,1957.40 1485.28,1956.91 1488.82,1956.24 1492.88,1954.86">
         <request index="0" response="0000" foes="0000"/>
         <request index="1" response="0000" foes="0000"/>
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0000" foes="0000"/>
     </junction>
-    <junction id="31-begin" type="dead_end" x="683.31" y="1953.82" incLanes="" intLanes="" shape="684.75,1956.68 681.87,1950.96"/>
+    <junction id="31-begin" type="dead_end" x="683.31" y="1953.82" incLanes="" intLanes="" shape="684.75,1956.68 684.66,1956.72 681.78,1951.01 681.87,1950.96"/>
     <junction id="32" type="priority" x="1648.37" y="1847.80" incLanes="65[1][1][0]_0 65[1][1][0]_1" intLanes="" shape="1655.56,1850.20 1649.40,1842.78 1643.25,1847.90 1647.34,1852.82 1650.21,1851.52 1652.69,1851.48 1654.03,1851.15">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="32-DestinationNode" type="dead_end" x="1201.50" y="1586.38" incLanes="32_0" intLanes="" shape="1200.78,1587.81 1202.22,1584.95"/>
-    <junction id="32-SourceNode" type="dead_end" x="1220.54" y="1595.97" incLanes="" intLanes="" shape="1221.26,1594.54 1219.82,1597.40"/>
+    <junction id="32-DestinationNode" type="dead_end" x="1201.50" y="1586.38" incLanes="32_0" intLanes="" shape="1200.78,1587.81 1200.69,1587.76 1202.13,1584.91 1202.22,1584.95"/>
+    <junction id="32-SourceNode" type="dead_end" x="1220.54" y="1595.97" incLanes="" intLanes="" shape="1221.26,1594.54 1221.35,1594.59 1219.91,1597.44 1219.82,1597.40"/>
     <junction id="33" type="priority" x="1661.55" y="1851.89" incLanes="86[1][1]_0 86[1][1]_1 86[1][1]_2" intLanes="" shape="1661.08,1858.30 1655.24,1850.68 1653.25,1851.93 1651.58,1852.52 1650.08,1852.77 1648.57,1853.01 1646.88,1853.56 1644.85,1854.77 1652.37,1865.13">
         <request index="0" response="0000" foes="0000"/>
         <request index="1" response="0000" foes="0000"/>
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0000" foes="0000"/>
     </junction>
-    <junction id="33-DestinationNode" type="dead_end" x="1202.56" y="1487.29" incLanes="33_0" intLanes="" shape="1203.34,1485.90 1201.78,1488.68"/>
-    <junction id="33-SourceNode" type="dead_end" x="1176.61" y="1472.69" incLanes="" intLanes="" shape="1175.83,1474.08 1177.39,1471.30"/>
+    <junction id="33-DestinationNode" type="dead_end" x="1202.56" y="1487.29" incLanes="33_0" intLanes="" shape="1203.34,1485.90 1203.43,1485.94 1201.86,1488.73 1201.78,1488.68"/>
+    <junction id="33-SourceNode" type="dead_end" x="1176.61" y="1472.69" incLanes="" intLanes="" shape="1175.83,1474.08 1175.74,1474.04 1177.31,1471.25 1177.39,1471.30"/>
     <junction id="34" type="priority" x="1532.39" y="1914.69" incLanes="82[0]_0 85[1][1][1][1][0]_0" intLanes="" shape="1533.27,1920.23 1536.70,1919.82 1538.64,1916.32 1538.82,1913.13 1533.33,1908.86 1530.16,1909.49 1530.26,1911.82 1529.77,1912.91 1528.93,1913.95 1527.73,1914.94 1526.17,1915.89 1527.82,1918.64 1530.00,1917.98 1530.95,1918.09 1531.81,1918.51 1532.59,1919.22">
         <request index="0" response="000" foes="110"/>
         <request index="1" response="001" foes="001"/>
         <request index="2" response="001" foes="001"/>
     </junction>
-    <junction id="34-DestinationNode" type="dead_end" x="1191.65" y="1493.06" incLanes="34_0" intLanes="" shape="1193.14,1492.48 1190.16,1493.64"/>
-    <junction id="34-SourceNode" type="dead_end" x="1173.69" y="1476.96" incLanes="" intLanes="" shape="1172.92,1478.36 1174.46,1475.56"/>
+    <junction id="34-DestinationNode" type="dead_end" x="1191.65" y="1493.06" incLanes="34_0" intLanes="" shape="1193.14,1492.48 1193.18,1492.58 1190.19,1493.73 1190.16,1493.64"/>
+    <junction id="34-SourceNode" type="dead_end" x="1173.69" y="1476.96" incLanes="" intLanes="" shape="1172.92,1478.36 1172.83,1478.32 1174.37,1475.51 1174.46,1475.56"/>
     <junction id="35" type="priority" x="1532.70" y="1911.63" incLanes="82[1]_0 85[1][1][1][0]_0 84[0]_0" intLanes="" shape="1534.06,1921.15 1537.10,1920.14 1539.39,1913.93 1536.19,1908.65 1525.67,1912.37 1525.49,1915.57 1526.47,1914.38 1528.60,1916.87">
         <request index="0" response="110" foes="110"/>
         <request index="1" response="100" foes="101"/>
         <request index="2" response="000" foes="011"/>
     </junction>
-    <junction id="35-DestinationNode" type="dead_end" x="1243.21" y="1510.77" incLanes="35_0" intLanes="" shape="1243.99,1509.37 1242.43,1512.17"/>
-    <junction id="35-SourceNode" type="dead_end" x="1216.64" y="1496.02" incLanes="" intLanes="" shape="1215.86,1497.42 1217.42,1494.62"/>
+    <junction id="35-DestinationNode" type="dead_end" x="1243.21" y="1510.77" incLanes="35_0" intLanes="" shape="1243.99,1509.37 1244.07,1509.42 1242.52,1512.22 1242.43,1512.17"/>
+    <junction id="35-SourceNode" type="dead_end" x="1216.64" y="1496.02" incLanes="" intLanes="" shape="1215.86,1497.42 1215.78,1497.37 1217.33,1494.57 1217.42,1494.62"/>
     <junction id="36" type="priority" x="1567.15" y="1892.49" incLanes="85[1][1][0]_0 83[0]_0" intLanes="" shape="1568.71,1898.30 1571.61,1896.93 1571.19,1894.61 1571.37,1893.58 1571.83,1892.65 1572.54,1891.81 1573.53,1891.06 1571.86,1888.32 1569.99,1889.04 1569.20,1888.96 1568.50,1888.58 1567.89,1887.91 1567.37,1886.95 1564.48,1888.32 1564.96,1890.62 1564.80,1891.66 1564.35,1892.62 1563.63,1893.50 1562.64,1894.31 1564.43,1896.96 1566.24,1896.21 1567.00,1896.28 1567.66,1896.65 1568.23,1897.33">
         <request index="0" response="0000" foes="0100"/>
         <request index="1" response="0000" foes="1100"/>
         <request index="2" response="0011" foes="0011"/>
         <request index="3" response="0010" foes="0010"/>
     </junction>
-    <junction id="36-DestinationNode" type="dead_end" x="1212.94" y="1540.78" incLanes="36_0" intLanes="" shape="1212.20,1542.20 1213.68,1539.36"/>
-    <junction id="36-SourceNode" type="dead_end" x="1230.41" y="1549.87" incLanes="" intLanes="" shape="1231.15,1548.45 1229.67,1551.29"/>
+    <junction id="36-DestinationNode" type="dead_end" x="1212.94" y="1540.78" incLanes="36_0" intLanes="" shape="1212.20,1542.20 1212.11,1542.15 1213.59,1539.31 1213.68,1539.36"/>
+    <junction id="36-SourceNode" type="dead_end" x="1230.41" y="1549.87" incLanes="" intLanes="" shape="1231.15,1548.45 1231.24,1548.50 1229.76,1551.34 1229.67,1551.29"/>
     <junction id="37" type="priority" x="1688.46" y="1806.21" incLanes="93_0 85[1][0]_0" intLanes="" shape="1690.68,1811.72 1692.85,1809.37 1691.82,1807.95 1691.72,1807.27 1691.91,1806.60 1692.37,1805.96 1693.10,1805.33 1691.26,1802.71 1683.30,1808.37 1685.18,1810.96 1686.95,1810.20 1687.86,1810.20 1688.78,1810.46 1689.72,1810.96">
         <request index="0" response="00" foes="10"/>
         <request index="1" response="01" foes="01"/>
@@ -992,7 +992,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="5" response="0001111" foes="0011111"/>
         <request index="6" response="0001111" foes="0011111"/>
     </junction>
-    <junction id="39-end" type="dead_end" x="1543.16" y="1692.66" incLanes="39_0" intLanes="" shape="1543.73,1691.17 1542.59,1694.15"/>
+    <junction id="39-end" type="dead_end" x="1543.16" y="1692.66" incLanes="39_0" intLanes="" shape="1543.73,1691.17 1543.83,1691.20 1542.68,1694.19 1542.59,1694.15"/>
     <junction id="4" type="priority" x="1524.42" y="1875.53" incLanes="3[1][1][0]_0 3[1][1][0]_1 20004_0" intLanes="" shape="1524.31,1880.08 1534.25,1877.41 1531.82,1869.47 1525.64,1871.13 1525.49,1874.44 1524.86,1875.64 1524.26,1876.83 1523.98,1878.23">
         <request index="0" response="000" foes="100"/>
         <request index="1" response="000" foes="100"/>
@@ -1007,7 +1007,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="5" response="0000000" foes="1000111"/>
         <request index="6" response="0111000" foes="0111111"/>
     </junction>
-    <junction id="40-begin" type="dead_end" x="1662.46" y="1632.66" incLanes="" intLanes="" shape="1661.54,1631.35 1663.38,1633.97"/>
+    <junction id="40-begin" type="dead_end" x="1662.46" y="1632.66" incLanes="" intLanes="" shape="1661.54,1631.35 1661.62,1631.29 1663.46,1633.91 1663.38,1633.97"/>
     <junction id="41" type="priority" x="1739.59" y="1842.96" incLanes="87[0]+94_0 87[0]+94_1" intLanes="" shape="1737.29,1848.99 1740.02,1847.32 1739.50,1843.93 1740.07,1842.53 1740.62,1841.13 1740.73,1839.61 1739.97,1837.83 1734.68,1841.42 1735.89,1844.10 1736.04,1845.17 1736.18,1846.25 1736.53,1847.48">
         <request index="0" response="0" foes="0"/>
     </junction>
@@ -1015,13 +1015,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="42-DestinationNode" type="dead_end" x="1391.70" y="1641.61" incLanes="42_0" intLanes="" shape="1390.79,1642.92 1392.61,1640.30"/>
-    <junction id="42-SourceNode" type="dead_end" x="1410.09" y="1654.40" incLanes="" intLanes="" shape="1411.00,1653.09 1409.18,1655.71"/>
+    <junction id="42-DestinationNode" type="dead_end" x="1391.70" y="1641.61" incLanes="42_0" intLanes="" shape="1390.79,1642.92 1390.70,1642.87 1392.53,1640.24 1392.61,1640.30"/>
+    <junction id="42-SourceNode" type="dead_end" x="1410.09" y="1654.40" incLanes="" intLanes="" shape="1411.00,1653.09 1411.09,1653.14 1409.26,1655.77 1409.18,1655.71"/>
     <junction id="43" type="priority" x="1715.44" y="1833.02" incLanes="92_0" intLanes="" shape="1713.94,1833.69 1716.50,1831.77 1714.84,1829.78 1714.16,1829.16 1713.46,1828.57 1712.60,1827.86 1711.49,1826.85 1709.29,1829.17 1711.11,1830.76 1711.77,1831.29 1712.39,1831.86 1713.08,1832.61">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="43-DestinationNode" type="dead_end" x="1410.32" y="1652.24" incLanes="43_0" intLanes="" shape="1411.23,1650.92 1409.41,1653.56"/>
-    <junction id="43-SourceNode" type="dead_end" x="1390.80" y="1638.82" incLanes="" intLanes="" shape="1389.89,1640.14 1391.71,1637.50"/>
+    <junction id="43-DestinationNode" type="dead_end" x="1410.32" y="1652.24" incLanes="43_0" intLanes="" shape="1411.23,1650.92 1411.31,1650.98 1409.50,1653.62 1409.41,1653.56"/>
+    <junction id="43-SourceNode" type="dead_end" x="1390.80" y="1638.82" incLanes="" intLanes="" shape="1389.89,1640.14 1389.81,1640.08 1391.62,1637.44 1391.71,1637.50"/>
     <junction id="44" type="priority" x="480.74" y="1211.12" incLanes="30012_0 30007[1][1][1][0]_0 30007[1][1][1][0]_1 30003_0" intLanes="" shape="491.91,1214.38 492.81,1211.30 489.99,1209.84 487.84,1207.30 486.36,1203.66 485.55,1198.95 485.42,1193.14 485.96,1186.26 479.61,1185.46 478.90,1187.63 478.26,1188.35 477.42,1188.84 476.38,1189.09 475.15,1189.10 471.27,1210.64 474.08,1211.59 475.01,1212.31 475.63,1213.21 475.93,1214.28 475.92,1215.52 482.27,1216.32 483.60,1214.07 484.97,1213.54 486.81,1213.42 489.13,1213.70">
         <request index="0" response="01100" foes="01100"/>
         <request index="1" response="01100" foes="11100"/>
@@ -1029,45 +1029,45 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="3" response="00000" foes="10011"/>
         <request index="4" response="01110" foes="01110"/>
     </junction>
-    <junction id="44-DestinationNode" type="dead_end" x="1426.39" y="1692.77" incLanes="44_0" intLanes="" shape="1425.21,1693.85 1427.57,1691.69"/>
-    <junction id="44-SourceNode" type="dead_end" x="1448.02" y="1704.54" incLanes="" intLanes="" shape="1447.99,1702.94 1448.05,1706.14"/>
+    <junction id="44-DestinationNode" type="dead_end" x="1426.39" y="1692.77" incLanes="44_0" intLanes="" shape="1425.21,1693.85 1425.14,1693.77 1427.51,1691.62 1427.57,1691.69"/>
+    <junction id="44-SourceNode" type="dead_end" x="1448.02" y="1704.54" incLanes="" intLanes="" shape="1447.99,1702.94 1448.09,1702.94 1448.15,1706.14 1448.05,1706.14"/>
     <junction id="45" type="priority" x="422.56" y="1205.51" incLanes="101_0 30004[1][1][0]_0 30004[1][1][0]_1" intLanes="" shape="426.51,1207.26 426.77,1197.70 418.77,1197.49 418.60,1203.88 421.61,1204.77 422.56,1205.55 423.50,1206.34 424.73,1206.96">
         <request index="0" response="110" foes="110"/>
         <request index="1" response="000" foes="001"/>
         <request index="2" response="000" foes="001"/>
     </junction>
-    <junction id="45-DestinationNode" type="dead_end" x="1423.10" y="1695.79" incLanes="45_0" intLanes="" shape="1421.89,1696.83 1424.31,1694.75"/>
-    <junction id="45-SourceNode" type="dead_end" x="1439.88" y="1715.33" incLanes="" intLanes="" shape="1441.09,1714.29 1438.67,1716.37"/>
+    <junction id="45-DestinationNode" type="dead_end" x="1423.10" y="1695.79" incLanes="45_0" intLanes="" shape="1421.89,1696.83 1421.82,1696.76 1424.25,1694.67 1424.31,1694.75"/>
+    <junction id="45-SourceNode" type="dead_end" x="1439.88" y="1715.33" incLanes="" intLanes="" shape="1441.09,1714.29 1441.16,1714.36 1438.73,1716.45 1438.67,1716.37"/>
     <junction id="46" type="priority" x="479.07" y="1186.22" incLanes="30001[0]_0 30001[0]_1" intLanes="" shape="496.23,1186.21 496.00,1187.06 485.46,1184.11 484.33,1190.41 486.96,1190.33 488.86,1189.33 490.39,1187.91 491.89,1186.58 493.72,1185.84">
         <request index="0" response="000" foes="100"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="001"/>
     </junction>
-    <junction id="46-DestinationNode" type="dead_end" x="1372.09" y="1658.85" incLanes="46_0" intLanes="" shape="1370.49,1658.90 1373.69,1658.80"/>
-    <junction id="46-SourceNode" type="dead_end" x="1372.89" y="1682.68" incLanes="" intLanes="" shape="1374.49,1682.63 1371.29,1682.73"/>
+    <junction id="46-DestinationNode" type="dead_end" x="1372.09" y="1658.85" incLanes="46_0" intLanes="" shape="1370.49,1658.90 1370.49,1658.80 1373.69,1658.70 1373.69,1658.80"/>
+    <junction id="46-SourceNode" type="dead_end" x="1372.89" y="1682.68" incLanes="" intLanes="" shape="1374.49,1682.63 1374.49,1682.73 1371.29,1682.83 1371.29,1682.73"/>
     <junction id="47" type="priority" x="526.37" y="1195.61" incLanes="30001[1][1][0]_0 30001[1][1][0]_1 102_0" intLanes="" shape="527.25,1204.61 529.51,1198.62 526.96,1196.74 526.33,1195.65 525.70,1194.57 524.75,1193.57 523.14,1192.71 519.73,1201.77">
         <request index="0" response="000" foes="100"/>
         <request index="1" response="000" foes="100"/>
         <request index="2" response="011" foes="011"/>
     </junction>
-    <junction id="47-DestinationNode" type="dead_end" x="1424.83" y="1591.35" incLanes="47_0" intLanes="" shape="1425.56,1589.93 1424.10,1592.77"/>
-    <junction id="47-SourceNode" type="dead_end" x="1389.50" y="1573.24" incLanes="" intLanes="" shape="1388.77,1574.66 1390.23,1571.82"/>
+    <junction id="47-DestinationNode" type="dead_end" x="1424.83" y="1591.35" incLanes="47_0" intLanes="" shape="1425.56,1589.93 1425.65,1589.97 1424.19,1592.82 1424.10,1592.77"/>
+    <junction id="47-SourceNode" type="dead_end" x="1389.50" y="1573.24" incLanes="" intLanes="" shape="1388.77,1574.66 1388.68,1574.62 1390.14,1571.77 1390.23,1571.82"/>
     <junction id="48" type="priority" x="311.34" y="1178.00" incLanes="30015_0 30015_1 30015_2" intLanes="" shape="319.69,1182.97 320.03,1170.20 316.95,1170.94 314.95,1172.44 313.69,1173.00 311.88,1173.21 311.69,1182.80">
         <request index="0" response="0000" foes="0000"/>
         <request index="1" response="0000" foes="0000"/>
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0000" foes="0000"/>
     </junction>
-    <junction id="48-DestinationNode" type="dead_end" x="1413.52" y="1596.00" incLanes="48_0" intLanes="" shape="1415.12,1595.95 1411.92,1596.05"/>
-    <junction id="48-SourceNode" type="dead_end" x="1393.00" y="1568.25" incLanes="" intLanes="" shape="1392.29,1569.68 1393.71,1566.82"/>
+    <junction id="48-DestinationNode" type="dead_end" x="1413.52" y="1596.00" incLanes="48_0" intLanes="" shape="1415.12,1595.95 1415.12,1596.05 1411.92,1596.15 1411.92,1596.05"/>
+    <junction id="48-SourceNode" type="dead_end" x="1393.00" y="1568.25" incLanes="" intLanes="" shape="1392.29,1569.68 1392.20,1569.64 1393.62,1566.77 1393.71,1566.82"/>
     <junction id="49" type="priority" x="489.57" y="1190.54" incLanes="30021_0 30001[1][0]_0 30001[1][0]_1 30020_0" intLanes="" shape="491.12,1192.38 492.77,1186.19 491.11,1183.94 490.69,1181.57 490.52,1178.35 490.63,1174.30 490.99,1169.42 487.81,1169.12 487.28,1173.73 486.64,1177.48 485.91,1180.34 485.06,1182.33 484.12,1183.45 483.07,1183.69 481.42,1189.89 466.27,1209.46 469.45,1209.80 470.60,1202.90 472.49,1197.58 475.31,1193.85 479.24,1191.72 484.45,1191.23">
         <request index="0" response="0110" foes="0110"/>
         <request index="1" response="0000" foes="1001"/>
         <request index="2" response="0000" foes="1001"/>
         <request index="3" response="0110" foes="0110"/>
     </junction>
-    <junction id="49-DestinationNode" type="dead_end" x="1458.48" y="1614.66" incLanes="49_0" intLanes="" shape="1459.34,1613.31 1457.62,1616.01"/>
-    <junction id="49-SourceNode" type="dead_end" x="1435.80" y="1600.23" incLanes="" intLanes="" shape="1434.94,1601.58 1436.66,1598.88"/>
+    <junction id="49-DestinationNode" type="dead_end" x="1458.48" y="1614.66" incLanes="49_0" intLanes="" shape="1459.34,1613.31 1459.42,1613.36 1457.71,1616.06 1457.62,1616.01"/>
+    <junction id="49-SourceNode" type="dead_end" x="1435.80" y="1600.23" incLanes="" intLanes="" shape="1434.94,1601.58 1434.86,1601.53 1436.57,1598.83 1436.66,1598.88"/>
     <junction id="5" type="priority" x="1502.04" y="1770.33" incLanes="3[1][1][1][0]_0 3[1][1][1][0]_1" intLanes="" shape="1499.86,1774.58 1506.05,1772.93 1506.01,1770.74 1506.93,1769.12 1508.28,1767.81 1509.55,1766.52 1510.22,1765.00 1509.78,1762.96 1496.95,1766.15 1498.21,1769.21 1498.62,1770.29 1498.98,1771.39 1499.37,1772.75">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
@@ -1081,16 +1081,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="4" response="001111" foes="001111"/>
         <request index="5" response="001111" foes="001111"/>
     </junction>
-    <junction id="50-DestinationNode" type="dead_end" x="1419.10" y="1719.72" incLanes="50_0" intLanes="" shape="1419.17,1721.32 1419.03,1718.12"/>
-    <junction id="50-SourceNode" type="dead_end" x="1434.22" y="1719.08" incLanes="" intLanes="" shape="1434.15,1717.48 1434.29,1720.68"/>
+    <junction id="50-DestinationNode" type="dead_end" x="1419.10" y="1719.72" incLanes="50_0" intLanes="" shape="1419.17,1721.32 1419.07,1721.32 1418.93,1718.13 1419.03,1718.12"/>
+    <junction id="50-SourceNode" type="dead_end" x="1434.22" y="1719.08" incLanes="" intLanes="" shape="1434.15,1717.48 1434.25,1717.48 1434.39,1720.67 1434.29,1720.68"/>
     <junction id="51" type="priority" x="265.20" y="1178.72" incLanes="30005_0 30005_1" intLanes="" shape="278.52,1185.30 278.76,1172.56 275.72,1173.34 273.76,1174.85 272.51,1175.42 270.72,1175.62 270.56,1182.02 273.58,1182.89 275.50,1184.43 276.73,1185.03">
         <request index="0" response="0000" foes="0000"/>
         <request index="1" response="0000" foes="0000"/>
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0000" foes="0000"/>
     </junction>
-    <junction id="51-DestinationNode" type="dead_end" x="882.34" y="1749.34" incLanes="51_0" intLanes="" shape="880.85,1748.76 883.83,1749.92"/>
-    <junction id="51-SourceNode" type="dead_end" x="869.17" y="1783.39" incLanes="" intLanes="" shape="870.66,1783.97 867.68,1782.81"/>
+    <junction id="51-DestinationNode" type="dead_end" x="882.34" y="1749.34" incLanes="51_0" intLanes="" shape="880.85,1748.76 880.88,1748.67 883.87,1749.82 883.83,1749.92"/>
+    <junction id="51-SourceNode" type="dead_end" x="869.17" y="1783.39" incLanes="" intLanes="" shape="870.66,1783.97 870.63,1784.06 867.64,1782.91 867.68,1782.81"/>
     <junction id="52" type="priority" x="579.14" y="1245.61" incLanes="30004[0]_0 30004[0]_1" intLanes="" shape="573.52,1246.21 576.55,1240.58 574.22,1238.80 573.03,1236.86 572.41,1234.85 571.77,1232.86 570.55,1230.98 568.16,1229.30 561.06,1242.98 563.58,1244.04 565.57,1244.46 567.31,1244.56 569.04,1244.68 571.02,1245.12">
         <request index="0" response="00000" foes="00000"/>
         <request index="1" response="00000" foes="00000"/>
@@ -1098,8 +1098,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="3" response="00000" foes="00000"/>
         <request index="4" response="00000" foes="00000"/>
     </junction>
-    <junction id="52-DestinationNode" type="dead_end" x="884.64" y="1785.16" incLanes="52_0" intLanes="" shape="886.12,1785.78 883.16,1784.54"/>
-    <junction id="52-SourceNode" type="dead_end" x="894.70" y="1761.02" incLanes="" intLanes="" shape="893.22,1760.40 896.18,1761.64"/>
+    <junction id="52-DestinationNode" type="dead_end" x="884.64" y="1785.16" incLanes="52_0" intLanes="" shape="886.12,1785.78 886.08,1785.87 883.12,1784.64 883.16,1784.54"/>
+    <junction id="52-SourceNode" type="dead_end" x="894.70" y="1761.02" incLanes="" intLanes="" shape="893.22,1760.40 893.26,1760.31 896.22,1761.54 896.18,1761.64"/>
     <junction id="53" type="priority" x="458.48" y="1195.25" incLanes="30004[1][0]_0 30004[1][0]_1 30014_0 30014_1 30019_0" intLanes="" shape="481.71,1209.35 482.45,1202.98 480.70,1198.22 480.46,1192.64 480.65,1184.91 481.25,1175.05 482.29,1163.04 475.91,1162.44 474.30,1173.90 471.84,1183.22 468.54,1190.38 464.40,1195.39 459.41,1198.26 453.58,1198.97 452.84,1205.34 454.93,1206.44 455.57,1207.70 455.94,1209.44 456.03,1211.65 455.86,1214.33 459.04,1214.67 459.95,1211.93 462.00,1209.94 465.21,1208.68 469.56,1208.16 475.06,1208.39">
         <request index="0" response="00000" foes="11100"/>
         <request index="1" response="00000" foes="11100"/>
@@ -1107,22 +1107,22 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="3" response="00011" foes="10011"/>
         <request index="4" response="01111" foes="01111"/>
     </junction>
-    <junction id="53-DestinationNode" type="dead_end" x="1022.35" y="1522.10" incLanes="53_0" intLanes="" shape="1021.70,1523.56 1023.00,1520.64"/>
-    <junction id="53-SourceNode" type="dead_end" x="1035.09" y="1527.72" incLanes="" intLanes="" shape="1035.74,1526.26 1034.44,1529.18"/>
+    <junction id="53-DestinationNode" type="dead_end" x="1022.35" y="1522.10" incLanes="53_0" intLanes="" shape="1021.70,1523.56 1021.61,1523.52 1022.90,1520.60 1023.00,1520.64"/>
+    <junction id="53-SourceNode" type="dead_end" x="1035.09" y="1527.72" incLanes="" intLanes="" shape="1035.74,1526.26 1035.83,1526.30 1034.54,1529.22 1034.44,1529.18"/>
     <junction id="54" type="priority" x="378.58" y="917.74" incLanes="30006_0 30006_1" intLanes="" shape="386.37,925.42 387.94,912.56 385.17,913.02 383.32,914.27 382.16,914.70 380.55,914.74 379.81,921.10 382.38,922.32 383.80,924.20 384.80,924.97">
         <request index="0" response="0000" foes="0000"/>
         <request index="1" response="0000" foes="0000"/>
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0000" foes="0000"/>
     </junction>
-    <junction id="54-DestinationNode" type="dead_end" x="1015.23" y="1515.92" incLanes="54_0" intLanes="" shape="1014.48,1517.34 1015.98,1514.50"/>
-    <junction id="54-SourceNode" type="dead_end" x="1020.77" y="1518.84" incLanes="" intLanes="" shape="1021.52,1517.42 1020.02,1520.26"/>
+    <junction id="54-DestinationNode" type="dead_end" x="1015.23" y="1515.92" incLanes="54_0" intLanes="" shape="1014.48,1517.34 1014.40,1517.29 1015.89,1514.46 1015.98,1514.50"/>
+    <junction id="54-SourceNode" type="dead_end" x="1020.77" y="1518.84" incLanes="" intLanes="" shape="1021.52,1517.42 1021.60,1517.47 1020.11,1520.30 1020.02,1520.26"/>
     <junction id="55" type="priority" x="522.06" y="759.90" incLanes="30023_0 30023_1" intLanes="" shape="525.07,761.59 518.72,760.73 518.72,760.85 518.73,760.94 518.74,760.99 525.08,761.88 525.08,761.77 525.06,761.70 525.06,761.65">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="55-DestinationNode" type="dead_end" x="1199.23" y="1592.68" incLanes="55_0" intLanes="" shape="1198.50,1594.10 1199.96,1591.26"/>
-    <junction id="55-SourceNode" type="dead_end" x="1216.64" y="1601.64" incLanes="" intLanes="" shape="1217.37,1600.22 1215.91,1603.06"/>
+    <junction id="55-DestinationNode" type="dead_end" x="1199.23" y="1592.68" incLanes="55_0" intLanes="" shape="1198.50,1594.10 1198.41,1594.06 1199.87,1591.21 1199.96,1591.26"/>
+    <junction id="55-SourceNode" type="dead_end" x="1216.64" y="1601.64" incLanes="" intLanes="" shape="1217.37,1600.22 1217.46,1600.26 1216.00,1603.11 1215.91,1603.06"/>
     <junction id="56" type="priority" x="512.50" y="834.36" incLanes="30007[0]_0 30007[0]_1" intLanes="" shape="515.84,833.21 509.48,832.53 502.38,834.96 515.50,836.40">
         <request index="0" response="0000" foes="0000"/>
         <request index="1" response="0000" foes="0000"/>
@@ -1142,16 +1142,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="58-DestinationNode" type="dead_end" x="1486.38" y="1692.02" incLanes="58_0" intLanes="" shape="1485.61,1690.62 1487.15,1693.42"/>
-    <junction id="58-SourceNode" type="dead_end" x="1462.96" y="1704.83" incLanes="" intLanes="" shape="1463.73,1706.23 1462.19,1703.43"/>
+    <junction id="58-DestinationNode" type="dead_end" x="1486.38" y="1692.02" incLanes="58_0" intLanes="" shape="1485.61,1690.62 1485.70,1690.57 1487.24,1693.38 1487.15,1693.42"/>
+    <junction id="58-SourceNode" type="dead_end" x="1462.96" y="1704.83" incLanes="" intLanes="" shape="1463.73,1706.23 1463.64,1706.28 1462.10,1703.47 1462.19,1703.43"/>
     <junction id="59" type="priority" x="451.72" y="1322.80" incLanes="30009[0]_0 30009[0]_1" intLanes="" shape="459.46,1310.45 446.64,1309.54 447.19,1312.58 447.83,1313.60 448.46,1314.62 448.90,1315.89 448.97,1317.66 455.34,1318.23 456.50,1315.24 457.41,1314.34 458.32,1313.44 459.06,1312.25">
         <request index="0" response="0000" foes="0000"/>
         <request index="1" response="0000" foes="0000"/>
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0000" foes="0000"/>
     </junction>
-    <junction id="59-DestinationNode" type="dead_end" x="1466.00" y="1705.72" incLanes="59_0" intLanes="" shape="1466.75,1707.13 1465.25,1704.31"/>
-    <junction id="59-SourceNode" type="dead_end" x="1488.61" y="1693.68" incLanes="" intLanes="" shape="1487.86,1692.27 1489.36,1695.09"/>
+    <junction id="59-DestinationNode" type="dead_end" x="1466.00" y="1705.72" incLanes="59_0" intLanes="" shape="1466.75,1707.13 1466.66,1707.18 1465.16,1704.35 1465.25,1704.31"/>
+    <junction id="59-SourceNode" type="dead_end" x="1488.61" y="1693.68" incLanes="" intLanes="" shape="1487.86,1692.27 1487.95,1692.22 1489.45,1695.05 1489.36,1695.09"/>
     <junction id="6" type="priority" x="1481.99" y="1680.09" incLanes="3[1][1][1][1][0]_0 3[1][1][1][1][0]_1 41_0 41_1 6[1][1][1][1][1][0]_0 6[1][1][1][1][1][0]_1" intLanes="" shape="1465.58,1699.35 1481.80,1688.70 1480.96,1686.61 1481.00,1685.66 1481.36,1684.79 1482.02,1683.98 1483.00,1683.23 1479.60,1677.81 1477.40,1678.66 1476.42,1678.62 1475.50,1678.28 1474.66,1677.63 1473.89,1676.67 1458.19,1688.58 1459.89,1690.78 1461.17,1692.41 1462.20,1693.76 1463.17,1695.16 1464.23,1696.92">
         <request index="0" response="000000" foes="001000"/>
         <request index="1" response="000000" foes="001000"/>
@@ -1160,81 +1160,81 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="4" response="000000" foes="001100"/>
         <request index="5" response="000000" foes="001100"/>
     </junction>
-    <junction id="6-end" type="dead_end" x="1583.32" y="1955.48" incLanes="6[1][1][1][1][1][1][1][1]_0 6[1][1][1][1][1][1][1][1]_1" intLanes="" shape="1586.13,1953.95 1580.51,1957.01"/>
+    <junction id="6-end" type="dead_end" x="1583.32" y="1955.48" incLanes="6[1][1][1][1][1][1][1][1]_0 6[1][1][1][1][1][1][1][1]_1" intLanes="" shape="1586.13,1953.95 1586.18,1954.04 1580.56,1957.10 1580.51,1957.01"/>
     <junction id="60" type="priority" x="475.17" y="1069.23" incLanes="30009[1][1][0]_0 30009[1][1][0]_1" intLanes="" shape="479.84,1048.93 470.27,1048.23 470.29,1051.34 470.71,1053.61 471.99,1057.34 472.42,1059.62 472.43,1062.72 478.82,1063.19">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="60-DestinationNode" type="dead_end" x="1474.98" y="1666.98" incLanes="60_0" intLanes="" shape="1473.61,1667.80 1476.35,1666.16"/>
-    <junction id="60-SourceNode" type="dead_end" x="1487.36" y="1687.59" incLanes="" intLanes="" shape="1488.73,1686.77 1485.99,1688.41"/>
+    <junction id="60-DestinationNode" type="dead_end" x="1474.98" y="1666.98" incLanes="60_0" intLanes="" shape="1473.61,1667.80 1473.56,1667.72 1476.30,1666.07 1476.35,1666.16"/>
+    <junction id="60-SourceNode" type="dead_end" x="1487.36" y="1687.59" incLanes="" intLanes="" shape="1488.73,1686.77 1488.78,1686.85 1486.04,1688.50 1485.99,1688.41"/>
     <junction id="61" type="priority" x="458.45" y="924.36" incLanes="30016_0 30016_1 30009[1][1][1][0]_0 30009[1][1][1][0]_1" intLanes="" shape="490.29,920.88 483.93,920.21 481.09,922.10 477.75,922.48 473.13,922.48 467.23,922.09 460.06,921.33 459.28,927.69 466.47,928.67 472.32,929.72 476.84,930.83 480.02,932.00 481.88,933.23 482.40,934.53 488.77,935.21">
         <request index="0" response="0000" foes="1100"/>
         <request index="1" response="0000" foes="1100"/>
         <request index="2" response="0011" foes="0011"/>
         <request index="3" response="0011" foes="0011"/>
     </junction>
-    <junction id="61-DestinationNode" type="dead_end" x="1487.49" y="1682.36" incLanes="61_0" intLanes="" shape="1488.87,1681.56 1486.11,1683.16"/>
-    <junction id="61-SourceNode" type="dead_end" x="1476.53" y="1663.43" incLanes="" intLanes="" shape="1475.15,1664.23 1477.91,1662.63"/>
+    <junction id="61-DestinationNode" type="dead_end" x="1487.49" y="1682.36" incLanes="61_0" intLanes="" shape="1488.87,1681.56 1488.92,1681.64 1486.16,1683.25 1486.11,1683.16"/>
+    <junction id="61-SourceNode" type="dead_end" x="1476.53" y="1663.43" incLanes="" intLanes="" shape="1475.15,1664.23 1475.10,1664.15 1477.86,1662.54 1477.91,1662.63"/>
     <junction id="62" type="priority" x="478.67" y="937.65" incLanes="30022_0 30022_1 30010_0" intLanes="" shape="501.79,917.50 495.41,916.96 494.15,923.73 491.63,929.09 487.85,933.04 482.82,935.59 476.53,936.73 468.98,936.46 468.22,942.82 471.20,943.46 473.59,944.60 475.40,946.25 476.61,948.41 477.23,951.06 477.25,954.23 480.45,954.47 482.48,945.82 486.31,940.16 491.06,935.98 495.82,931.81 499.70,926.15">
         <request index="0" response="100" foes="100"/>
         <request index="1" response="100" foes="100"/>
         <request index="2" response="000" foes="011"/>
     </junction>
-    <junction id="62-DestinationNode" type="dead_end" x="1447.95" y="1680.97" incLanes="62_0" intLanes="" shape="1449.00,1682.17 1446.90,1679.77"/>
-    <junction id="62-SourceNode" type="dead_end" x="1471.30" y="1660.57" incLanes="" intLanes="" shape="1470.25,1659.37 1472.35,1661.77"/>
+    <junction id="62-DestinationNode" type="dead_end" x="1447.95" y="1680.97" incLanes="62_0" intLanes="" shape="1449.00,1682.17 1448.93,1682.24 1446.82,1679.83 1446.90,1679.77"/>
+    <junction id="62-SourceNode" type="dead_end" x="1471.30" y="1660.57" incLanes="" intLanes="" shape="1470.25,1659.37 1470.32,1659.30 1472.43,1661.71 1472.35,1661.77"/>
     <junction id="63" type="priority" x="541.89" y="614.57" incLanes="30025_0 30026_0 30026_1 30024_0" intLanes="" shape="548.34,619.97 548.82,616.80 546.73,615.66 546.10,614.52 545.74,613.01 545.66,611.13 545.86,608.87 539.52,608.01 538.77,610.15 538.10,610.84 537.23,611.29 536.17,611.48 534.92,611.42 534.48,614.59 536.57,615.70 537.20,616.83 537.56,618.33 537.64,620.21 537.45,622.47 543.79,623.33 544.54,621.19 545.20,620.51 546.05,620.07 547.10,619.89">
         <request index="0" response="0110" foes="1110"/>
         <request index="1" response="0000" foes="1001"/>
         <request index="2" response="0000" foes="1001"/>
         <request index="3" response="0111" foes="0111"/>
     </junction>
-    <junction id="63-DestinationNode" type="dead_end" x="1464.96" y="1662.74" incLanes="63_0" intLanes="" shape="1463.90,1661.54 1466.02,1663.94"/>
-    <junction id="63-SourceNode" type="dead_end" x="1441.73" y="1683.23" incLanes="" intLanes="" shape="1442.79,1684.43 1440.67,1682.03"/>
-    <junction id="64-DestinationNode" type="dead_end" x="1450.68" y="1682.89" incLanes="64_0" intLanes="" shape="1451.12,1681.35 1450.24,1684.43"/>
-    <junction id="64-SourceNode" type="dead_end" x="1447.75" y="1682.05" incLanes="" intLanes="" shape="1447.31,1683.59 1448.19,1680.51"/>
-    <junction id="65-begin" type="dead_end" x="1309.80" y="2016.24" incLanes="" intLanes="" shape="1310.91,2019.24 1308.69,2013.24"/>
-    <junction id="65-end" type="dead_end" x="1750.15" y="1779.91" incLanes="65[1][1][1]_0 65[1][1][1]_1" intLanes="" shape="1748.27,1777.32 1752.03,1782.50"/>
-    <junction id="68-end" type="dead_end" x="1435.48" y="1983.65" incLanes="68_0 68_1" intLanes="" shape="1436.61,1986.65 1434.35,1980.65"/>
+    <junction id="63-DestinationNode" type="dead_end" x="1464.96" y="1662.74" incLanes="63_0" intLanes="" shape="1463.90,1661.54 1463.98,1661.47 1466.09,1663.87 1466.02,1663.94"/>
+    <junction id="63-SourceNode" type="dead_end" x="1441.73" y="1683.23" incLanes="" intLanes="" shape="1442.79,1684.43 1442.71,1684.50 1440.60,1682.10 1440.67,1682.03"/>
+    <junction id="64-DestinationNode" type="dead_end" x="1450.68" y="1682.89" incLanes="64_0" intLanes="" shape="1451.12,1681.35 1451.22,1681.38 1450.34,1684.46 1450.24,1684.43"/>
+    <junction id="64-SourceNode" type="dead_end" x="1447.75" y="1682.05" incLanes="" intLanes="" shape="1447.31,1683.59 1447.21,1683.56 1448.09,1680.48 1448.19,1680.51"/>
+    <junction id="65-begin" type="dead_end" x="1309.80" y="2016.24" incLanes="" intLanes="" shape="1310.91,2019.24 1310.81,2019.28 1308.60,2013.27 1308.69,2013.24"/>
+    <junction id="65-end" type="dead_end" x="1750.15" y="1779.91" incLanes="65[1][1][1]_0 65[1][1][1]_1" intLanes="" shape="1748.27,1777.32 1748.35,1777.26 1752.11,1782.44 1752.03,1782.50"/>
+    <junction id="68-end" type="dead_end" x="1435.48" y="1983.65" incLanes="68_0 68_1" intLanes="" shape="1436.61,1986.65 1436.51,1986.68 1434.26,1980.69 1434.35,1980.65"/>
     <junction id="7" type="priority" x="1454.37" y="1678.27" incLanes="3[1][1][1][1][1][0]_0 3[1][1][1][1][1][0]_1" intLanes="" shape="1466.70,1699.78 1471.80,1695.91 1454.73,1673.45 1449.63,1677.32 1450.17,1678.32 1449.64,1677.98 1448.56,1677.08 1446.96,1675.62 1444.81,1673.60 1442.61,1675.92">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="7-end" type="dead_end" x="1015.76" y="1398.72" incLanes="7_0 7_1" intLanes="" shape="1012.76,1399.82 1018.76,1397.62"/>
-    <junction id="74-DestinationNode" type="dead_end" x="1545.17" y="1942.58" incLanes="74_0" intLanes="" shape="1546.57,1941.80 1543.77,1943.36"/>
-    <junction id="74-SourceNode" type="dead_end" x="1528.57" y="1912.72" incLanes="" intLanes="" shape="1527.17,1913.50 1529.97,1911.94"/>
-    <junction id="75-DestinationNode" type="dead_end" x="1526.65" y="1913.79" incLanes="75_0" intLanes="" shape="1525.25,1914.57 1528.05,1913.01"/>
-    <junction id="75-SourceNode" type="dead_end" x="1543.25" y="1943.65" incLanes="" intLanes="" shape="1544.65,1942.87 1541.85,1944.43"/>
-    <junction id="76-DestinationNode" type="dead_end" x="1569.43" y="1885.86" incLanes="76_0" intLanes="" shape="1568.60,1884.49 1570.26,1887.23"/>
-    <junction id="76-SourceNode" type="dead_end" x="1529.72" y="1910.09" incLanes="" intLanes="" shape="1530.55,1911.46 1528.89,1908.72"/>
-    <junction id="77-DestinationNode" type="dead_end" x="1530.87" y="1911.97" incLanes="77_0" intLanes="" shape="1531.70,1913.34 1530.04,1910.60"/>
-    <junction id="77-SourceNode" type="dead_end" x="1570.58" y="1887.74" incLanes="" intLanes="" shape="1569.75,1886.37 1571.41,1889.11"/>
-    <junction id="78-DestinationNode" type="dead_end" x="1582.85" y="1920.36" incLanes="78_0" intLanes="" shape="1584.35,1919.79 1581.35,1920.93"/>
-    <junction id="78-SourceNode" type="dead_end" x="1570.75" y="1888.37" incLanes="" intLanes="" shape="1569.25,1888.94 1572.25,1887.80"/>
-    <junction id="79-DestinationNode" type="dead_end" x="1568.70" y="1889.15" incLanes="79_0" intLanes="" shape="1567.20,1889.72 1570.20,1888.58"/>
-    <junction id="79-SourceNode" type="dead_end" x="1580.80" y="1921.14" incLanes="" intLanes="" shape="1582.30,1920.57 1579.30,1921.71"/>
+    <junction id="7-end" type="dead_end" x="1015.76" y="1398.72" incLanes="7_0 7_1" intLanes="" shape="1012.76,1399.82 1012.72,1399.73 1018.73,1397.52 1018.76,1397.62"/>
+    <junction id="74-DestinationNode" type="dead_end" x="1545.17" y="1942.58" incLanes="74_0" intLanes="" shape="1546.57,1941.80 1546.62,1941.89 1543.82,1943.44 1543.77,1943.36"/>
+    <junction id="74-SourceNode" type="dead_end" x="1528.57" y="1912.72" incLanes="" intLanes="" shape="1527.17,1913.50 1527.12,1913.41 1529.92,1911.86 1529.97,1911.94"/>
+    <junction id="75-DestinationNode" type="dead_end" x="1526.65" y="1913.79" incLanes="75_0" intLanes="" shape="1525.25,1914.57 1525.20,1914.48 1528.00,1912.93 1528.05,1913.01"/>
+    <junction id="75-SourceNode" type="dead_end" x="1543.25" y="1943.65" incLanes="" intLanes="" shape="1544.65,1942.87 1544.70,1942.96 1541.90,1944.51 1541.85,1944.43"/>
+    <junction id="76-DestinationNode" type="dead_end" x="1569.43" y="1885.86" incLanes="76_0" intLanes="" shape="1568.60,1884.49 1568.68,1884.44 1570.35,1887.17 1570.26,1887.23"/>
+    <junction id="76-SourceNode" type="dead_end" x="1529.72" y="1910.09" incLanes="" intLanes="" shape="1530.55,1911.46 1530.47,1911.51 1528.80,1908.78 1528.89,1908.72"/>
+    <junction id="77-DestinationNode" type="dead_end" x="1530.87" y="1911.97" incLanes="77_0" intLanes="" shape="1531.70,1913.34 1531.62,1913.39 1529.95,1910.66 1530.04,1910.60"/>
+    <junction id="77-SourceNode" type="dead_end" x="1570.58" y="1887.74" incLanes="" intLanes="" shape="1569.75,1886.37 1569.83,1886.32 1571.50,1889.05 1571.41,1889.11"/>
+    <junction id="78-DestinationNode" type="dead_end" x="1582.85" y="1920.36" incLanes="78_0" intLanes="" shape="1584.35,1919.79 1584.38,1919.89 1581.39,1921.02 1581.35,1920.93"/>
+    <junction id="78-SourceNode" type="dead_end" x="1570.75" y="1888.37" incLanes="" intLanes="" shape="1569.25,1888.94 1569.22,1888.84 1572.21,1887.71 1572.25,1887.80"/>
+    <junction id="79-DestinationNode" type="dead_end" x="1568.70" y="1889.15" incLanes="79_0" intLanes="" shape="1567.20,1889.72 1567.17,1889.62 1570.16,1888.49 1570.20,1888.58"/>
+    <junction id="79-SourceNode" type="dead_end" x="1580.80" y="1921.14" incLanes="" intLanes="" shape="1582.30,1920.57 1582.33,1920.67 1579.34,1921.80 1579.30,1921.71"/>
     <junction id="8" type="priority" x="1415.72" y="1651.35" incLanes="20001_0 3[1][1][1][1][1][1][0]_0 3[1][1][1][1][1][1][0]_1" intLanes="" shape="1409.73,1649.07 1411.59,1646.46 1410.73,1645.76 1411.28,1646.04 1412.50,1646.74 1414.37,1647.86 1416.91,1649.41 1420.25,1643.95 1413.66,1639.92 1408.75,1636.99 1404.64,1634.70 1400.45,1632.56 1395.28,1630.11 1388.26,1626.88 1384.90,1632.37 1390.61,1635.17 1394.67,1637.55 1397.84,1639.82 1400.89,1642.28 1404.60,1645.26">
         <request index="0" response="110" foes="110"/>
         <request index="1" response="000" foes="001"/>
         <request index="2" response="000" foes="001"/>
     </junction>
-    <junction id="8-DestinationNode" type="dead_end" x="949.86" y="1450.97" incLanes="8_0" intLanes="" shape="949.18,1452.42 950.54,1449.52"/>
-    <junction id="8-SourceNode" type="dead_end" x="1223.24" y="1577.74" incLanes="" intLanes="" shape="1223.96,1576.31 1222.52,1579.17"/>
-    <junction id="80-DestinationNode" type="dead_end" x="1578.51" y="1925.01" incLanes="80_0" intLanes="" shape="1577.78,1923.59 1579.24,1926.43"/>
-    <junction id="80-SourceNode" type="dead_end" x="1546.00" y="1941.78" incLanes="" intLanes="" shape="1546.73,1943.20 1545.27,1940.36"/>
-    <junction id="81-DestinationNode" type="dead_end" x="1547.01" y="1943.74" incLanes="81_0" intLanes="" shape="1547.74,1945.16 1546.28,1942.32"/>
-    <junction id="81-SourceNode" type="dead_end" x="1579.52" y="1926.96" incLanes="" intLanes="" shape="1578.79,1925.54 1580.25,1928.38"/>
-    <junction id="82-begin" type="dead_end" x="1556.24" y="1949.73" incLanes="" intLanes="" shape="1557.55,1948.81 1554.93,1950.65"/>
-    <junction id="83-begin" type="dead_end" x="1561.85" y="1877.95" incLanes="" intLanes="" shape="1560.38,1878.57 1563.32,1877.33"/>
-    <junction id="83-end" type="dead_end" x="1581.96" y="1937.86" incLanes="83[1]_0" intLanes="" shape="1583.41,1937.19 1580.51,1938.53"/>
-    <junction id="84-begin" type="dead_end" x="1514.18" y="1922.73" incLanes="" intLanes="" shape="1514.93,1924.14 1513.43,1921.32"/>
-    <junction id="84-end" type="dead_end" x="1732.65" y="1784.46" incLanes="84[1]_0" intLanes="" shape="1732.03,1782.98 1733.27,1785.94"/>
-    <junction id="85-begin" type="dead_end" x="1733.27" y="1785.27" incLanes="" intLanes="" shape="1732.65,1783.80 1733.89,1786.74"/>
-    <junction id="85-end" type="dead_end" x="1514.74" y="1923.79" incLanes="85[1][1][1][1][1]_0" intLanes="" shape="1515.49,1925.20 1513.99,1922.38"/>
-    <junction id="86-begin" type="dead_end" x="1936.91" y="1652.33" incLanes="" intLanes="" shape="1934.05,1648.48 1939.77,1656.18"/>
-    <junction id="87-end" type="dead_end" x="1750.79" y="1871.45" incLanes="87[1]_0" intLanes="" shape="1752.22,1870.74 1749.36,1872.16"/>
-    <junction id="88-begin" type="dead_end" x="1781.75" y="1942.96" incLanes="" intLanes="" shape="1783.18,1942.25 1780.32,1943.67"/>
+    <junction id="8-DestinationNode" type="dead_end" x="949.86" y="1450.97" incLanes="8_0" intLanes="" shape="949.18,1452.42 949.09,1452.38 950.45,1449.48 950.54,1449.52"/>
+    <junction id="8-SourceNode" type="dead_end" x="1223.24" y="1577.74" incLanes="" intLanes="" shape="1223.96,1576.31 1224.04,1576.35 1222.61,1579.22 1222.52,1579.17"/>
+    <junction id="80-DestinationNode" type="dead_end" x="1578.51" y="1925.01" incLanes="80_0" intLanes="" shape="1577.78,1923.59 1577.87,1923.54 1579.33,1926.39 1579.24,1926.43"/>
+    <junction id="80-SourceNode" type="dead_end" x="1546.00" y="1941.78" incLanes="" intLanes="" shape="1546.73,1943.20 1546.64,1943.25 1545.18,1940.40 1545.27,1940.36"/>
+    <junction id="81-DestinationNode" type="dead_end" x="1547.01" y="1943.74" incLanes="81_0" intLanes="" shape="1547.74,1945.16 1547.65,1945.21 1546.19,1942.36 1546.28,1942.32"/>
+    <junction id="81-SourceNode" type="dead_end" x="1579.52" y="1926.96" incLanes="" intLanes="" shape="1578.79,1925.54 1578.88,1925.49 1580.34,1928.34 1580.25,1928.38"/>
+    <junction id="82-begin" type="dead_end" x="1556.24" y="1949.73" incLanes="" intLanes="" shape="1557.55,1948.81 1557.61,1948.89 1554.99,1950.73 1554.93,1950.65"/>
+    <junction id="83-begin" type="dead_end" x="1561.85" y="1877.95" incLanes="" intLanes="" shape="1560.38,1878.57 1560.34,1878.48 1563.29,1877.24 1563.32,1877.33"/>
+    <junction id="83-end" type="dead_end" x="1581.96" y="1937.86" incLanes="83[1]_0" intLanes="" shape="1583.41,1937.19 1583.46,1937.28 1580.55,1938.62 1580.51,1938.53"/>
+    <junction id="84-begin" type="dead_end" x="1514.18" y="1922.73" incLanes="" intLanes="" shape="1514.93,1924.14 1514.84,1924.19 1513.34,1921.36 1513.43,1921.32"/>
+    <junction id="84-end" type="dead_end" x="1732.65" y="1784.46" incLanes="84[1]_0" intLanes="" shape="1732.03,1782.98 1732.13,1782.94 1733.36,1785.90 1733.27,1785.94"/>
+    <junction id="85-begin" type="dead_end" x="1733.27" y="1785.27" incLanes="" intLanes="" shape="1732.65,1783.80 1732.74,1783.76 1733.98,1786.71 1733.89,1786.74"/>
+    <junction id="85-end" type="dead_end" x="1514.74" y="1923.79" incLanes="85[1][1][1][1][1]_0" intLanes="" shape="1515.49,1925.20 1515.40,1925.25 1513.90,1922.42 1513.99,1922.38"/>
+    <junction id="86-begin" type="dead_end" x="1936.91" y="1652.33" incLanes="" intLanes="" shape="1934.05,1648.48 1934.13,1648.42 1939.85,1656.12 1939.77,1656.18"/>
+    <junction id="87-end" type="dead_end" x="1750.79" y="1871.45" incLanes="87[1]_0" intLanes="" shape="1752.22,1870.74 1752.27,1870.83 1749.40,1872.25 1749.36,1872.16"/>
+    <junction id="88-begin" type="dead_end" x="1781.75" y="1942.96" incLanes="" intLanes="" shape="1783.18,1942.25 1783.23,1942.34 1780.36,1943.76 1780.32,1943.67"/>
     <junction id="9" type="priority" x="1193.61" y="1556.33" incLanes="3[1][1][1][1][1][1][1][0]_0 3[1][1][1][1][1][1][1][0]_1 26[0]_0 26[0]_1" intLanes="" shape="1185.38,1555.69 1188.31,1550.00 1185.36,1548.39 1183.24,1546.96 1181.71,1545.46 1180.55,1543.65 1179.50,1541.28 1178.33,1538.11 1171.00,1538.77 1169.43,1540.37 1166.50,1546.06 1169.36,1547.68 1171.61,1549.33 1173.27,1551.00 1174.33,1552.70 1174.78,1554.42 1174.64,1556.17 1180.84,1557.74 1181.78,1555.79 1182.47,1555.29 1183.29,1555.10 1184.27,1555.24">
         <request index="0" response="00000" foes="11000"/>
         <request index="1" response="00000" foes="11000"/>
@@ -1242,19 +1242,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="3" response="00111" foes="00111"/>
         <request index="4" response="00111" foes="00111"/>
     </junction>
-    <junction id="9-DestinationNode" type="dead_end" x="1087.21" y="1461.32" incLanes="9_0" intLanes="" shape="1087.91,1459.88 1086.51,1462.76"/>
-    <junction id="9-SourceNode" type="dead_end" x="964.73" y="1414.00" incLanes="" intLanes="" shape="964.03,1415.44 965.43,1412.56"/>
-    <junction id="92-begin" type="dead_end" x="1727.71" y="1851.07" incLanes="" intLanes="" shape="1729.08,1850.24 1726.34,1851.90"/>
-    <junction id="95-DestinationNode" type="dead_end" x="1707.76" y="1828.61" incLanes="95_0" intLanes="" shape="1708.85,1827.43 1706.67,1829.79"/>
-    <junction id="95-SourceNode" type="dead_end" x="1684.58" y="1807.20" incLanes="" intLanes="" shape="1683.49,1808.38 1685.67,1806.02"/>
-    <junction id="96-DestinationNode" type="dead_end" x="1683.09" y="1808.81" incLanes="96_0" intLanes="" shape="1682.00,1809.99 1684.18,1807.63"/>
-    <junction id="96-SourceNode" type="dead_end" x="1706.26" y="1830.22" incLanes="" intLanes="" shape="1707.35,1829.04 1705.17,1831.40"/>
-    <junction id="97-DestinationNode" type="dead_end" x="1730.81" y="1817.05" incLanes="97_0" intLanes="" shape="1729.90,1815.73 1731.72,1818.37"/>
-    <junction id="97-SourceNode" type="dead_end" x="1709.95" y="1831.46" incLanes="" intLanes="" shape="1710.86,1832.78 1709.04,1830.14"/>
-    <junction id="98-DestinationNode" type="dead_end" x="1711.20" y="1833.27" incLanes="98_0" intLanes="" shape="1712.11,1834.59 1710.29,1831.95"/>
-    <junction id="98-SourceNode" type="dead_end" x="1732.06" y="1818.86" incLanes="" intLanes="" shape="1731.15,1817.54 1732.97,1820.18"/>
-    <junction id="99-DestinationNode" type="dead_end" x="1729.27" y="1818.13" incLanes="99_0" intLanes="" shape="1730.57,1817.20 1727.97,1819.06"/>
-    <junction id="99-SourceNode" type="dead_end" x="1710.36" y="1791.55" incLanes="" intLanes="" shape="1709.06,1792.48 1711.66,1790.62"/>
+    <junction id="9-DestinationNode" type="dead_end" x="1087.21" y="1461.32" incLanes="9_0" intLanes="" shape="1087.91,1459.88 1088.00,1459.92 1086.60,1462.80 1086.51,1462.76"/>
+    <junction id="9-SourceNode" type="dead_end" x="964.73" y="1414.00" incLanes="" intLanes="" shape="964.03,1415.44 963.94,1415.39 965.34,1412.52 965.43,1412.56"/>
+    <junction id="92-begin" type="dead_end" x="1727.71" y="1851.07" incLanes="" intLanes="" shape="1729.08,1850.24 1729.13,1850.33 1726.39,1851.98 1726.34,1851.90"/>
+    <junction id="95-DestinationNode" type="dead_end" x="1707.76" y="1828.61" incLanes="95_0" intLanes="" shape="1708.85,1827.43 1708.92,1827.50 1706.75,1829.85 1706.67,1829.79"/>
+    <junction id="95-SourceNode" type="dead_end" x="1684.58" y="1807.20" incLanes="" intLanes="" shape="1683.49,1808.38 1683.42,1808.31 1685.59,1805.96 1685.67,1806.02"/>
+    <junction id="96-DestinationNode" type="dead_end" x="1683.09" y="1808.81" incLanes="96_0" intLanes="" shape="1682.00,1809.99 1681.93,1809.92 1684.10,1807.57 1684.18,1807.63"/>
+    <junction id="96-SourceNode" type="dead_end" x="1706.26" y="1830.22" incLanes="" intLanes="" shape="1707.35,1829.04 1707.42,1829.11 1705.25,1831.46 1705.17,1831.40"/>
+    <junction id="97-DestinationNode" type="dead_end" x="1730.81" y="1817.05" incLanes="97_0" intLanes="" shape="1729.90,1815.73 1729.98,1815.68 1731.80,1818.31 1731.72,1818.37"/>
+    <junction id="97-SourceNode" type="dead_end" x="1709.95" y="1831.46" incLanes="" intLanes="" shape="1710.86,1832.78 1710.78,1832.83 1708.96,1830.20 1709.04,1830.14"/>
+    <junction id="98-DestinationNode" type="dead_end" x="1711.20" y="1833.27" incLanes="98_0" intLanes="" shape="1712.11,1834.59 1712.03,1834.64 1710.21,1832.01 1710.29,1831.95"/>
+    <junction id="98-SourceNode" type="dead_end" x="1732.06" y="1818.86" incLanes="" intLanes="" shape="1731.15,1817.54 1731.23,1817.49 1733.05,1820.12 1732.97,1820.18"/>
+    <junction id="99-DestinationNode" type="dead_end" x="1729.27" y="1818.13" incLanes="99_0" intLanes="" shape="1730.57,1817.20 1730.63,1817.28 1728.02,1819.14 1727.97,1819.06"/>
+    <junction id="99-SourceNode" type="dead_end" x="1710.36" y="1791.55" incLanes="" intLanes="" shape="1709.06,1792.48 1709.00,1792.40 1711.61,1790.54 1711.66,1790.62"/>
 
     <connection from="1" to="7" fromLane="0" toLane="0" dir="l" state="m"/>
     <connection from="1" to="7" fromLane="1" toLane="1" dir="l" state="m"/>

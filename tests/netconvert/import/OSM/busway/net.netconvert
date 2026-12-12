@@ -53,9 +53,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="1352236758_0" index="0" allow="bus tram" speed="27.78" length="105.40" shape="89.78,-0.00 80.31,6.38 78.00,7.95 52.94,24.89 45.45,29.96 13.62,51.45 2.38,58.91"/>
     </edge>
 
-    <junction id="11120979904" type="dead_end" x="89.78" y="0.00" incLanes="" intLanes="" shape="88.89,-1.33 90.68,1.33"/>
-    <junction id="1549433354" type="dead_end" x="2.38" y="58.91" incLanes="1352236758_0" intLanes="" shape="3.27,60.25 1.50,57.58"/>
-    <junction id="1549433372" type="dead_end" x="0.00" y="55.75" incLanes="" intLanes="" shape="0.86,57.10 -0.86,54.40"/>
-    <junction id="4222276758" type="dead_end" x="77.89" y="3.23" incLanes="1352236756_0" intLanes="" shape="77.00,1.90 78.78,4.56"/>
+    <junction id="11120979904" type="dead_end" x="89.78" y="0.00" incLanes="" intLanes="" shape="88.89,-1.33 88.97,-1.38 90.76,1.27 90.67,1.33"/>
+    <junction id="1549433354" type="dead_end" x="2.38" y="58.91" incLanes="1352236758_0" intLanes="" shape="3.26,60.24 3.18,60.30 1.41,57.63 1.50,57.58"/>
+    <junction id="1549433372" type="dead_end" x="0.00" y="55.75" incLanes="" intLanes="" shape="0.86,57.10 0.77,57.15 -0.94,54.45 -0.86,54.40"/>
+    <junction id="4222276758" type="dead_end" x="77.89" y="3.23" incLanes="1352236756_0" intLanes="" shape="77.00,1.90 77.08,1.85 78.87,4.50 78.78,4.56"/>
 
 </net>

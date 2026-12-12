@@ -550,7 +550,7 @@ Quitting (on error).
 ------------------ net/junction[0]@id:
 Error: value '' does not match regular expression facet '[^ \t\n\r|\\;,']+'
  In file 'mod.net.xml'
- At line/column 44/109.
+ At line/column 44/132.
 
 Quitting (on error).
 ------------------ net/junction[1]@id:
@@ -562,7 +562,7 @@ Quitting (on error).
 ------------------ net/junction[2]@id:
 Error: value '' does not match regular expression facet '[^ \t\n\r|\\;,']+'
  In file 'mod.net.xml'
- At line/column 49/122.
+ At line/column 49/147.
 
 Quitting (on error).
 ------------------ net/junction[0]@id:a
@@ -577,7 +577,7 @@ Quitting (on error).
 ------------------ net/junction[0]@id:<remove>
 Error: missing required attribute 'id'
  In file 'mod.net.xml'
- At line/column 44/103.
+ At line/column 44/126.
 
 Quitting (on error).
 ------------------ net/junction[1]@id:<remove>
@@ -589,13 +589,13 @@ Quitting (on error).
 ------------------ net/junction[2]@id:<remove>
 Error: missing required attribute 'id'
  In file 'mod.net.xml'
- At line/column 49/116.
+ At line/column 49/141.
 
 Quitting (on error).
 ------------------ net/junction[0]@type:
 Error: value '' not in enumeration
  In file 'mod.net.xml'
- At line/column 44/102.
+ At line/column 44/125.
 
 Quitting (on error).
 ------------------ net/junction[1]@type:
@@ -607,13 +607,13 @@ Quitting (on error).
 ------------------ net/junction[2]@type:
 Error: value '' not in enumeration
  In file 'mod.net.xml'
- At line/column 49/115.
+ At line/column 49/140.
 
 Quitting (on error).
 ------------------ net/junction[0]@type:a
 Error: value 'a' not in enumeration
  In file 'mod.net.xml'
- At line/column 44/103.
+ At line/column 44/126.
 
 Quitting (on error).
 ------------------ net/junction[1]@type:a
@@ -625,13 +625,13 @@ Quitting (on error).
 ------------------ net/junction[2]@type:a
 Error: value 'a' not in enumeration
  In file 'mod.net.xml'
- At line/column 49/116.
+ At line/column 49/141.
 
 Quitting (on error).
 ------------------ net/junction[0]@type:<remove>
 Error: missing required attribute 'type'
  In file 'mod.net.xml'
- At line/column 44/94.
+ At line/column 44/117.
 
 Quitting (on error).
 ------------------ net/junction[1]@type:<remove>
@@ -643,7 +643,7 @@ Quitting (on error).
 ------------------ net/junction[2]@type:<remove>
 Error: missing required attribute 'type'
  In file 'mod.net.xml'
- At line/column 49/107.
+ At line/column 49/132.
 
 Quitting (on error).
 ------------------ net/junction[1]@incLanes:a_0 1_1

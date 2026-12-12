@@ -369,17 +369,17 @@
         <request index="1" response="00" foes="00"/>
         <param key="railway:signal:direction" value="forward"/>
     </junction>
-    <junction id="1286845048" type="priority" x="150.61" y="20.00" incLanes="606800279#1_0" intLanes="" shape="150.61,18.40 150.61,21.60 150.61,18.40 150.61,21.60">
+    <junction id="1286845048" type="priority" x="150.61" y="20.00" incLanes="606800279#1_0" intLanes="" shape="150.61,18.40 150.71,18.40 150.71,21.60 150.61,21.60">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="1286845078" type="priority" x="230.61" y="40.00" incLanes="-26030949#0_0" intLanes="" shape="230.61,38.40 230.61,41.60 230.61,38.40 230.61,41.60">
+    <junction id="1286845078" type="priority" x="230.61" y="40.00" incLanes="-26030949#0_0" intLanes="" shape="230.61,38.40 230.71,38.40 230.71,41.60 230.61,41.60">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="2082772058" type="priority" x="-135.26" y="0.00" incLanes="4817146#1_0 -42302184_0" intLanes="" shape="-133.66,3.86 -131.40,1.60 -131.40,-1.60 -133.61,-1.45 -135.08,-0.99 -135.83,-0.23 -135.84,0.83 -135.11,2.19">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="252812900" type="priority" x="-94.20" y="0.00" incLanes="290389709_0" intLanes="" shape="-94.20,-1.60 -94.20,1.60 -94.20,-1.60 -94.20,1.60">
+    <junction id="252812900" type="priority" x="-94.20" y="0.00" incLanes="290389709_0" intLanes="" shape="-94.20,-1.60 -94.10,-1.60 -94.10,1.60 -94.20,1.60">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="284149548" type="priority" x="20.77" y="20.00" incLanes="-25916920#0_0 26289822#1_0" intLanes="" shape="20.77,21.60 20.77,18.40 20.77,21.60">
@@ -419,7 +419,7 @@
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="30947662" type="priority" x="-175.26" y="40.00" incLanes="26027334_0" intLanes="" shape="-175.26,41.60 -175.26,38.40 -175.26,41.60 -175.26,38.40">
+    <junction id="30947662" type="priority" x="-175.26" y="40.00" incLanes="26027334_0" intLanes="" shape="-175.26,41.60 -175.36,41.60 -175.36,38.40 -175.26,38.40">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="4440909936" type="priority" x="20.00" y="40.00" incLanes="26030949#7_0 -446868835#0_0" intLanes="" shape="20.00,41.60 20.00,38.40 20.00,41.60">

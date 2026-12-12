@@ -58,8 +58,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="0" type="traffic_light" x="100.00" y="0.00" incLanes="a_0" intLanes="" shape="100.00,0.00 100.00,-3.20 100.00,0.00">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="a" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
-    <junction id="b" type="dead_end" x="300.00" y="0.00" incLanes="1_0" intLanes="" shape="300.00,-3.20 300.00,0.00"/>
+    <junction id="a" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 -0.10,0.00 -0.10,-3.20 0.00,-3.20"/>
+    <junction id="b" type="dead_end" x="300.00" y="0.00" incLanes="1_0" intLanes="" shape="300.00,-3.20 300.10,-3.20 300.10,0.00 300.00,0.00"/>
 
     <connection from="a" to="1" fromLane="0" toLane="0" tl="foo" linkIndex="0" dir="s" state="O"/>
 

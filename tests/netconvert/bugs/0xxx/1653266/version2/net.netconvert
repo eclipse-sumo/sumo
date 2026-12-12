@@ -44,9 +44,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="out_0" index="0" speed="13.89" length="10.90" shape="1000.10,-1.60 1011.00,-1.60"/>
     </edge>
 
-    <junction id="1" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
-    <junction id="2" type="dead_end" x="1000.00" y="0.00" incLanes="1to2_0" intLanes="" shape="1000.00,-3.20 1000.00,0.00"/>
-    <junction id="o" type="dead_end" x="1000.10" y="0.00" incLanes="" intLanes="" shape="1000.10,0.00 1000.10,-3.20"/>
-    <junction id="t" type="dead_end" x="1011.00" y="0.00" incLanes="out_0" intLanes="" shape="1011.00,-3.20 1011.00,0.00"/>
+    <junction id="1" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 -0.10,0.00 -0.10,-3.20 0.00,-3.20"/>
+    <junction id="2" type="dead_end" x="1000.00" y="0.00" incLanes="1to2_0" intLanes="" shape="1000.00,-3.20 1000.10,-3.20 1000.10,0.00 1000.00,0.00"/>
+    <junction id="o" type="dead_end" x="1000.10" y="0.00" incLanes="" intLanes="" shape="1000.10,0.00 1000.00,0.00 1000.00,-3.20 1000.10,-3.20"/>
+    <junction id="t" type="dead_end" x="1011.00" y="0.00" incLanes="out_0" intLanes="" shape="1011.00,-3.20 1011.10,-3.20 1011.10,0.00 1011.00,0.00"/>
 
 </net>

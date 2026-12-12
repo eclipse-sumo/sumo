@@ -1930,7 +1930,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="00" foes="00"/>
         <param key="railway:signal:direction" value="forward"/>
     </junction>
-    <junction id="1117011642" type="priority" x="42568.69" y="9271.40" incLanes="550961652_0" intLanes="" shape="42570.08,9270.61 42567.30,9272.19 42570.08,9270.61 42567.30,9272.19">
+    <junction id="1117011642" type="priority" x="42568.69" y="9271.40" incLanes="550961652_0" intLanes="" shape="42570.08,9270.61 42570.13,9270.70 42567.35,9272.28 42567.30,9272.19">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="1319504698" type="priority" x="1995.66" y="615.05" incLanes="37427026_0" intLanes="" shape="1995.98,616.62 1995.62,613.44 1995.36,613.47 1995.67,616.66">
@@ -1948,7 +1948,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="1745157973" type="priority" x="10311.83" y="996.55" incLanes="505939991_0" intLanes="" shape="10313.98,996.96 10312.10,994.37 10309.67,996.15 10311.57,998.73">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="1745221443" type="dead_end" x="0.00" y="146.72" incLanes="28861240_0" intLanes="" shape="-0.69,148.16 0.69,145.28"/>
+    <junction id="1745221443" type="dead_end" x="0.00" y="146.72" incLanes="28861240_0" intLanes="" shape="-0.69,148.16 -0.78,148.12 0.60,145.23 0.69,145.28"/>
     <junction id="1756008043" type="priority" x="2295.17" y="584.58" incLanes="57728640_0" intLanes="" shape="2295.24,586.18 2295.10,582.98 2295.24,586.18">
         <request index="0" response="0" foes="0"/>
     </junction>
@@ -3233,7 +3233,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0"/>
         <param key="railway:signal:direction" value="forward"/>
     </junction>
-    <junction id="47786602" type="dead_end" x="58.61" y="125.52" incLanes="" intLanes="" shape="57.90,126.96 59.32,124.08"/>
+    <junction id="47786602" type="dead_end" x="58.61" y="125.52" incLanes="" intLanes="" shape="57.90,126.96 57.81,126.91 59.23,124.04 59.32,124.08"/>
     <junction id="4863934077" type="rail_signal" x="3054.94" y="521.33" incLanes="273275698#1_0" intLanes="" shape="3054.59,522.90 3055.57,519.85 3055.29,519.76 3054.31,522.81">
         <request index="0" response="0" foes="0"/>
         <param key="railway:signal:direction" value="forward"/>

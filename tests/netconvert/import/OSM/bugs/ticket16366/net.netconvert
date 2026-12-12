@@ -98,8 +98,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="12521847205" type="dead_end" x="116.17" y="76.38" incLanes="1353270451_0 1353270451_1" intLanes="" shape="113.42,74.74 118.92,78.02"/>
-    <junction id="25647150" type="priority" x="0.00" y="0.00" incLanes="179914085#0_0" intLanes="" shape="-0.00,0.00 -2.53,1.95 0.00,0.00">
+    <junction id="12521847205" type="dead_end" x="116.17" y="76.38" incLanes="1353270451_0 1353270451_1" intLanes="" shape="113.42,74.74 113.48,74.65 118.97,77.94 118.92,78.02"/>
+    <junction id="25647150" type="priority" x="0.00" y="0.00" incLanes="179914085#0_0" intLanes="" shape="-2.53,1.95 -2.59,1.88 -0.06,-0.08 0.00,0.00">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="25647153" type="priority" x="94.91" y="133.20" incLanes="804979165_0 804979165_1 804979165_2" intLanes="" shape="89.34,130.57 98.68,128.33 98.15,125.29 98.17,124.19 98.32,123.09 98.57,121.77 98.89,120.01 92.44,119.78 91.68,119.86 88.68,120.97">
@@ -107,8 +107,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="25647256" type="dead_end" x="102.06" y="160.16" incLanes="" intLanes="" shape="106.68,158.85 97.44,161.47"/>
-    <junction id="25647273" type="dead_end" x="25.14" y="120.88" incLanes="1280126934#0_0" intLanes="" shape="25.06,122.48 25.22,119.28"/>
+    <junction id="25647256" type="dead_end" x="102.06" y="160.16" incLanes="" intLanes="" shape="106.68,158.85 106.71,158.95 97.47,161.56 97.44,161.47"/>
+    <junction id="25647273" type="dead_end" x="25.14" y="120.88" incLanes="1280126934#0_0" intLanes="" shape="25.06,122.48 24.96,122.47 25.12,119.28 25.22,119.28"/>
     <junction id="cluster_11883283044_1916354627_2829791339_621460627" type="traffic_light" x="88.93" y="101.11" incLanes="181185720#1_0 76565884#0_0 76565884#0_1 -179914085#2_0" intLanes="" shape="81.83,107.60 84.73,106.23 96.09,104.89 101.96,107.46 102.41,106.11 102.55,105.64 102.73,105.18 102.99,104.64 103.38,103.94 97.90,100.64 96.00,102.88 93.74,103.86 91.13,103.57 88.16,102.02 84.83,99.22 81.14,95.15 76.20,99.21 77.58,100.87 78.61,102.11 79.41,103.16 80.12,104.26 80.89,105.66">
         <request index="0" response="0000000" foes="1000000"/>
         <request index="1" response="0111100" foes="0111100"/>
