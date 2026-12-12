@@ -1,0 +1,12 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="forward" depart="0" departPos="10">
+        <walk edges="1fi" arrivalPos="11.03" speed="1"/>
+    </person>
+    <person id="backward" depart="0" departPos="11.17">
+        <walk edges="1fi" arrivalPos="10" speed="1"/>
+    </person>
+    <person id="exact" depart="0" departPos="20">
+        <walk edges="1fi" arrivalPos="21" speed="1"/>
+    </person>
+</routes>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-06-17T16:31:03.016210+01:00 by Eclipse SUMO sumo v1_27_0+0241-2652dfd357b
+<!-- generated on 2026-11-30T14:56:33.157044+00:00 by Eclipse SUMO sumo v1.28.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -18,8 +18,11 @@
     <processing>
         <default.departspeed value="0"/>
         <default.departlane value="first"/>
-        <pedestrian.model value="nonInteracting"/>
     </processing>
+
+    <persons>
+        <pedestrian.model value="nonInteracting"/>
+    </persons>
 
     <report>
         <duration-log.disable value="true"/>
@@ -29,19 +32,19 @@
 </sumoConfiguration>
 -->
 
-<snapshot type="micro" version="v1_27_0+0241-2652dfd357b" time="50.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+<snapshot type="micro" version="v1.28.0-0000000000" time="50.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
     <route id="r1" state="1" edges="4/1to3/1 3/1to2/1 2/1to1/1 1/1to0/1"/>
     <delay number="0" begin="0" end="0" depart="0.00" time="0.00" speedFactor="1.00" decel="4.50"/>
     <vType id="DEFAULT_PEDTYPE" vClass="pedestrian"/>
     <vType id="DEFAULT_VEHTYPE" length="3.00" minGap="2.00" maxSpeed="10.00" impatience="0.50" accel="0.8" decel="4.5" sigma="0"/>
     <transportables type="person" state="3 3 0 0 0 0 0 0 0">
-        <person id="walk_route" type="DEFAULT_PEDTYPE" depart="1.00" speedFactor="0.9383" state="0 1 1000 1 2000 -1 2000 154469">
+        <person id="walk_route" type="DEFAULT_PEDTYPE" depart="1.00" speedFactor="0.9383" state="0 1 1000 1 2000 -1 2000 154469 153469 156470 400 200">
             <walk edges="2/1to1/1 3/1to2/1" started="1.00" ended="-1"/>
         </person>
-        <person id="walk_route_id" type="DEFAULT_PEDTYPE" depart="0.00" speedFactor="1.0600" state="0 1 0 0 0 -1 0 272698">
+        <person id="walk_route_id" type="DEFAULT_PEDTYPE" depart="0.00" speedFactor="1.0600" state="0 1 0 0 0 -1 0 272698 271698 272698 0 400">
             <walk edges="4/1to3/1 3/1to2/1 2/1to1/1 1/1to0/1" started="0.00" ended="-1"/>
         </person>
-        <person id="walk_trip" type="DEFAULT_PEDTYPE" depart="2.00" speedFactor="1.0104" state="262144 1 2000 0 2000 -1 2000 286036">
+        <person id="walk_trip" type="DEFAULT_PEDTYPE" depart="2.00" speedFactor="1.0104" state="262144 1 2000 0 2000 -1 2000 286036 285036 288036 0 400">
             <walk edges="3/1to2/1 1/1to2/1 1/1to0/1" started="2.00" ended="-1"/>
         </person>
     </transportables>
