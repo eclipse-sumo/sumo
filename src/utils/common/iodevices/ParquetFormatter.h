@@ -20,6 +20,7 @@
 #pragma once
 #include <config.h>
 
+#include <functional>
 #include <memory>
 #include <ostream>
 #include <utils/common/ToString.h>
@@ -42,6 +43,11 @@ public:
     // for some motivation on the default batch size see https://stackoverflow.com/questions/76782018/what-is-actually-meant-when-referring-to-parquet-row-group-size
     ParquetFormatter(const std::string& columnNames, const std::string& compression = "", const int batchSize = 1000000);
 
+    /// @brief Supply application metadata without coupling the formatter to the options subsystem
+    static void setMetadataProvider(std::function<std::map<std::string, std::string>(bool)> provider) {
+        myMetadataProvider = provider;
+    }
+
     /// @brief Destructor (out-of-line: Impl is incomplete here)
     ~ParquetFormatter() override;
 
@@ -55,7 +61,7 @@ public:
      * @return whether something has been written
      */
     bool writeXMLHeader(std::ostream& into, const std::string& rootElement,
-                        const std::map<SumoXMLAttr, std::string>& attrs, bool /* includeConfig */) override;
+                        const std::map<SumoXMLAttr, std::string>& attrs, bool includeConfig) override;
 
     /** @brief Keeps track of an open XML tag by adding a new element to the stack
      *
@@ -160,6 +166,7 @@ private:
     void writeNullAttr(const std::string& attr);
 
     /// @brief opaque arrow/parquet state
+    static std::function<std::map<std::string, std::string>(bool)> myMetadataProvider;
     struct Impl;
     std::unique_ptr<Impl> myImpl;
 };
