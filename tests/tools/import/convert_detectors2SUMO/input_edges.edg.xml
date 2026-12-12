@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges>
+    <edge id="1" from="n0" to="n1" numLanes="2" speed="13.89" width="3.50" length="40.0" shape="-100.0,-50.0 -75.0,-49.0 -50.0,-50.0"/>
+    <edge id="2" from="n1" to="n2" numLanes="2" speed="13.89" width="3.50" length="40.0"/>
+    <edge id="3" from="n1" to="n3" numLanes="1" speed="13.89" width="3.50"/>
+</edges>
