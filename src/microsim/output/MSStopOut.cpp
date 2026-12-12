@@ -57,7 +57,8 @@ MSStopOut::cleanup() {
 // method definitions
 // ===========================================================================
 MSStopOut::MSStopOut(OutputDevice& dev) :
-    myDevice(dev) {
+    myDevice(dev),
+    myWriteSkipped(OptionsCont::getOptions().getBool("stop-output.write-skipped")) {
 }
 
 MSStopOut::~MSStopOut() {}
@@ -146,38 +147,45 @@ MSStopOut::unloadedContainers(const SUMOVehicle* veh, int n) {
 void
 MSStopOut::stopEnded(const SUMOVehicle* veh, const MSStop& stop, bool simEnd) {
     assert(veh != nullptr);
-    if (myStopped.count(veh) == 0) {
+    const auto found = myStopped.find(veh);
+    if (found == myStopped.end()) {
         WRITE_WARNINGF(TL("Vehicle '%' ends stop on edge '%', time=% without entering the stop."),
                        veh->getID(), veh->getEdge()->getID(), time2string(SIMSTEP));
         return;
     }
+    writeStop(veh, stop, found->second, simEnd, false);
+    myStopped.erase(found);
+}
+
+
+void
+MSStopOut::stopSkippedByRerouting(const SUMOVehicle* veh, const MSStop& stop) {
+    if (myWriteSkipped) {
+        writeStop(veh, stop, StopInfo(0, 0, 0), false, true);
+    }
+}
+
+
+void
+MSStopOut::writeStop(const SUMOVehicle* veh, const MSStop& stop, const StopInfo& si, bool simEnd, bool skipped) {
     const SUMOVehicleParameter::Stop& pars = stop.pars;
-    const StopInfo& si = myStopped.find(veh)->second;
-    double delay = -1;
-    double arrivalDelay = -1;
-    if (pars.until >= 0 && !simEnd) {
-        delay = STEPS2TIME(SIMSTEP - pars.until);
-    }
-    if (pars.arrival >= 0) {
-        arrivalDelay = STEPS2TIME(pars.started - pars.arrival);
-    }
     myDevice.openTag("stopinfo");
     myDevice.writeAttr(SUMO_ATTR_ID, veh->getID());
     myDevice.writeAttr(SUMO_ATTR_TYPE, veh->getVehicleType().getID());
     if (MSGlobals::gUseMesoSim) {
-        myDevice.writeAttr(SUMO_ATTR_EDGE, veh->getEdge()->getID());
+        myDevice.writeAttr(SUMO_ATTR_EDGE, skipped ? stop.lane->getEdge().getID() : veh->getEdge()->getID());
     } else {
         myDevice.writeAttr(SUMO_ATTR_LANE, stop.lane->getID());
     }
-    myDevice.writeAttr(SUMO_ATTR_POSITION, veh->getPositionOnLane());
+    myDevice.writeAttr(SUMO_ATTR_POSITION, skipped ? pars.endPos : veh->getPositionOnLane());
     myDevice.writeAttr(SUMO_ATTR_PARKING, pars.parking);
-    myDevice.writeAttr(SUMO_ATTR_STARTED, time2string(pars.started));
-    myDevice.writeAttr(SUMO_ATTR_ENDED, simEnd ? "-1" : time2string(SIMSTEP));
-    if (pars.until >= 0) {
-        myDevice.writeAttr("delay", delay);
+    myDevice.writeAttr(SUMO_ATTR_STARTED, skipped ? "-1" : time2string(pars.started));
+    myDevice.writeAttr(SUMO_ATTR_ENDED, simEnd || skipped ? "-1" : time2string(SIMSTEP));
+    if (!skipped && pars.until >= 0) {
+        myDevice.writeAttr("delay", simEnd ? -1 : STEPS2TIME(SIMSTEP - pars.until));
     }
-    if (pars.arrival >= 0) {
-        myDevice.writeAttr(SUMO_ATTR_ARRIVALDELAY, arrivalDelay);
+    if (!skipped && pars.arrival >= 0) {
+        myDevice.writeAttr(SUMO_ATTR_ARRIVALDELAY, STEPS2TIME(pars.started - pars.arrival));
     }
     if (pars.busstop != "") {
         myDevice.writeAttr(SUMO_ATTR_BUS_STOP, pars.busstop);
@@ -217,7 +225,9 @@ MSStopOut::stopEnded(const SUMOVehicle* veh, const MSStop& stop, bool simEnd) {
     if (pars.actType != "") {
         myDevice.writeAttr(SUMO_ATTR_ACTTYPE, pars.actType);
     }
-    if (stop.pars.speed > 0) {
+    if (skipped) {
+        myDevice.writeAttr(SUMO_ATTR_STATE, "skippedRerouter");
+    } else if (stop.pars.speed > 0) {
         if (stop.waypointWithStop) {
             myDevice.writeAttr(SUMO_ATTR_STATE, "waypointStopped");
         } else {
@@ -228,7 +238,6 @@ MSStopOut::stopEnded(const SUMOVehicle* veh, const MSStop& stop, bool simEnd) {
     }
 
     myDevice.closeTag();
-    myStopped.erase(veh);
 }
 
 
