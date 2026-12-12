@@ -1504,16 +1504,44 @@ Vehicle::resume(const std::string& vehID) {
 
 void
 Vehicle::changeTarget(const std::string& vehID, const std::string& edgeID) {
+    changeTarget(vehID, edgeID, "", "", "");
+}
+
+
+void
+Vehicle::changeTarget(const std::string& vehID, const std::string& edgeID, const std::string& arrivalLane,
+                      const std::string& arrivalPos, const std::string& arrivalSpeed) {
     MSBaseVehicle* veh = Helper::getVehicle(vehID);
     const MSEdge* destEdge = MSEdge::dictionary(edgeID);
     const bool onInit = isOnInit(vehID);
     if (destEdge == nullptr) {
         throw TraCIException("Destination edge '" + edgeID + "' is not known.");
     }
+    SUMOVehicleParameter arrival;
+    std::string error;
+    if (!arrivalLane.empty()) {
+        if (!SUMOVehicleParameter::parseArrivalLane(arrivalLane, "vehicle", vehID, arrival.arrivalLane, arrival.arrivalLaneProcedure, error)) {
+            throw TraCIException(error);
+        }
+        arrival.parametersSet |= VEHPARS_ARRIVALLANE_SET;
+    }
+    if (!arrivalPos.empty()) {
+        if (!SUMOVehicleParameter::parseArrivalPos(arrivalPos, "vehicle", vehID, arrival.arrivalPos, arrival.arrivalPosProcedure, error)) {
+            throw TraCIException(error);
+        }
+        arrival.parametersSet |= VEHPARS_ARRIVALPOS_SET;
+    }
+    if (!arrivalSpeed.empty()) {
+        if (!SUMOVehicleParameter::parseArrivalSpeed(arrivalSpeed, "vehicle", vehID, arrival.arrivalSpeed, arrival.arrivalSpeedProcedure, error)) {
+            throw TraCIException(error);
+        }
+        arrival.parametersSet |= VEHPARS_ARRIVALSPEED_SET;
+    }
     // change the final edge of the route and reroute
     try {
         const bool success = veh->reroute(MSNet::getInstance()->getCurrentTimeStep(), "traci:changeTarget",
-                                          veh->getRouterTT(), onInit, false, false, destEdge);
+                                          veh->getRouterTT(), onInit, false, false, destEdge,
+                                          arrival.parametersSet == 0 ? nullptr : &arrival);
         if (!success) {
             throw TraCIException("ChangeTarget failed for vehicle '" + veh->getID() + "', destination edge '" + edgeID + "' unreachable.");
         }

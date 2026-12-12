@@ -677,6 +677,8 @@ public:
                  int personNumber = 0) const;
 
         void changeTarget(const std::string& vehicleID, const std::string& edgeID) const;
+        void changeTarget(const std::string& vehicleID, const std::string& edgeID, const std::string& arrivalLane,
+                          const std::string& arrivalPos = "", const std::string& arrivalSpeed = "") const;
         void changeLane(const std::string& vehicleID, int laneIndex, double duration) const;
         void changeLaneRelative(const std::string& vehicleID, int laneChange, double duration) const;
         void changeSublane(const std::string& vehicleID, double latDist) const;

@@ -188,7 +188,14 @@ public:
                     double speedFactor = -1.,
                     const std::string& insertionChecks = "");
 
+#ifdef SWIG
+    static void changeTarget(const std::string& vehID, const std::string& edgeID, const std::string& arrivalLane = "",
+                             const std::string& arrivalPos = "", const std::string& arrivalSpeed = "");
+#else
     static void changeTarget(const std::string& vehID, const std::string& edgeID);
+    static void changeTarget(const std::string& vehID, const std::string& edgeID, const std::string& arrivalLane,
+                             const std::string& arrivalPos = "", const std::string& arrivalSpeed = "");
+#endif
     static void changeLane(const std::string& vehID, int laneIndex, double duration);
     static void changeLaneRelative(const std::string& vehID, int indexOffset, double duration);
     static void changeSublane(const std::string& vehID, double latDist);

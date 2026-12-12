@@ -28,7 +28,7 @@ won't be affected by further changes to the original type.
 | change sublane (0x15) | double (lateral distance) | Forces a lateral change by the given amount (negative values indicate changing to the right, positive to the left). This will override any other lane change motivations but conform to safety-constraints as configured by laneChangeMode.  | [changeSublane](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.changeSublane) |
 | slow down (0x14) | compound (double, double), see below | Changes the speed smoothly to the given value over the given amount of time in seconds (can also be used to increase speed). | [slowDown](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.slowDown) |
 | resume (0x19) | compound (), see below | Resumes from a stop  | [resume](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.resume) |
-| change target (0x31) | string (destination edge id)  | The vehicle's destination edge is set to the given. The route is rebuilt. | [changeTarget](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.changeTarget) |
+| change target (0x31) | string or stringList | Rebuilds the route to the given edge. A string list can also set the arrival lane, position and speed. | [changeTarget](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.changeTarget) |
 | speed (0x40) | double (new speed) | Sets the vehicle speed to the given value. The speed will be followed according to the current [speed mode](#speed_mode_0xb3). By default the vehicle may drive slower than the set speed according to the safety rules of the car-follow model. When sending a value of -1 the vehicle will revert to its original behavior (using the *maxSpeed* of its vehicle type and following all safety rules).  | [setSpeed](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.setSpeed) |
 | acceleration (0x72) | compound (double, double), see below | Changes the acceleration to the given value for the given amount of time in seconds. | [setAcceleration](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.setAcceleration) |
 | previous speed (0x3c) | double (previous speed) | Retroactively sets the vehicle speed for the previous simulation step to the given value and also updates the previous acceleration. This speed value will be used when computing [ballistic position updates](../Simulation/Basic_Definition.md#defining_the_integration_method). Also, other vehicles will react to ego in the current step as if it had driven with the given speed in the previous step. | [setPreviousSpeed](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.setPreviousSpeed) |
@@ -275,6 +275,8 @@ Updates stop parameter at the given index.
 |        byte         | string  |
 | :-----------------: | :-----: |
 | value type *string* | Edge ID |
+
+To set arrival options, send a `stringList` containing the edge ID followed by `arrivalLane`, `arrivalPos` and `arrivalSpeed`, in that order. Each option accepts the same values as the corresponding [vehicle attribute](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#vehicles_and_routes). An empty string or an omitted trailing entry preserves the vehicle's existing setting. For example, `traci.vehicle.changeTarget("bus", "terminal", arrivalPos="center")` routes the vehicle to the middle of the destination edge.
 
 ### change route by id (0x54)
 
