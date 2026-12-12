@@ -1,0 +1,7 @@
+<edges>
+    <edge id="aPlatform" from="a0" to="aSignal" numLanes="1" speed="20" allow="rail"/>
+    <edge id="bPlatform" from="b0" to="bSignal" numLanes="1" speed="20" allow="rail"/>
+    <edge id="aApproach" from="aSignal" to="join" numLanes="1" speed="20" allow="rail"/>
+    <edge id="bApproach" from="bSignal" to="join" numLanes="1" speed="20" allow="rail"/>
+    <edge id="onward" from="join" to="end" numLanes="1" speed="20" allow="rail"/>
+</edges>

@@ -1,0 +1,13 @@
+<routes>
+    <vType id="localTrain" vClass="rail" length="20" maxSpeed="20"/>
+    <vehicle id="A" type="localTrain" depart="0">
+        <route edges="aPlatform aApproach onward"/>
+        <stop busStop="1@Central" duration="10" arrival="100" until="220" started="100" ended="222"/>
+        <stop busStop="next" duration="10" arrival="310" until="320"/>
+    </vehicle>
+    <vehicle id="B" type="localTrain" depart="50">
+        <route edges="bPlatform bApproach onward"/>
+        <stop busStop="2@East" duration="10" arrival="150" until="180" started="150" ended="250"/>
+        <stop busStop="next" duration="10" arrival="280" until="290"/>
+    </vehicle>
+</routes>
