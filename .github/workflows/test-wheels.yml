@@ -111,6 +111,23 @@ jobs:
           $TEXTTEST_CALL -a complex,tools
         fi
 
+    - name: Checking GUI wheel entry points
+      if: matrix.shard == 'binaries'
+      shell: bash
+      run: |
+        source testenv/*/activate
+        # Run the installed GUI entry points in the foreground on Windows too.
+        for app in sumo-gui netedit; do
+          python -c '
+        import sys
+        from importlib.metadata import distribution
+
+        app = sys.argv.pop(1)
+        distribution("eclipse-sumo").entry_points[app].load()()
+        ' "$app" --save-template "testenv/$app.xml"
+          test -s "testenv/$app.xml"
+        done
+
     - name: Cleaning up test environment
       shell: bash
       run: |
