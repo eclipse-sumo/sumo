@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-12T18:17:44.809737+00:00 by Eclipse SUMO netconvert v1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="net.nod.xml"/>
+        <edge-files value="net.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,240.00,0.00" origBoundary="0.00,0.00,240.00,0.00" projParameter="!"/>
+
+    <edge id="blocked" from="n1" to="n2" priority="-1">
+        <lane id="blocked_0" index="0" speed="20.00" length="120.00" shape="120.00,-1.60 240.00,-1.60"/>
+    </edge>
+    <edge id="upstream" from="n0" to="n1" priority="-1">
+        <lane id="upstream_0" index="0" speed="20.00" length="120.00" shape="0.00,-1.60 120.00,-1.60"/>
+    </edge>
+
+    <junction id="n0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
+    <junction id="n1" type="priority" x="120.00" y="0.00" incLanes="upstream_0" intLanes="" shape="120.00,0.00 120.00,-3.20 120.00,0.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="n2" type="dead_end" x="240.00" y="0.00" incLanes="blocked_0" intLanes="" shape="240.00,-3.20 240.00,0.00"/>
+
+    <connection from="upstream" to="blocked" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
