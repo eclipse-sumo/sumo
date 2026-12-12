@@ -1,0 +1,6 @@
+<connections>
+    <crossing node="a" edges="westIn westOut" width="3.75" priority="true" shape="-5.33,3.20 -5.33,-3.20">
+        <param key="source" value="loaded"/>
+    </crossing>
+    <crossing node="a" edges="middleIn middleOut" width="5.25"/>
+</connections>
