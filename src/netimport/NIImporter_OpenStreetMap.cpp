@@ -1302,6 +1302,9 @@ NIImporter_OpenStreetMap::getNeighboringNodes(NBNode* node, double maxDist, cons
         visited.insert(n);
         const EdgeVector& edges = n->getEdges();
         for (auto e : edges) {
+            if (e->getTypeID() == "highway.steps") {
+                continue;
+            }
             NBNode* s = nullptr;
             if (n->hasIncoming(e)) {
                 s = e->getFromNode();
