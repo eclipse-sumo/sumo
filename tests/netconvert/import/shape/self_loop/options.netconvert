@@ -1,0 +1,6 @@
+--shapefile-prefix data/roads
+--shapefile.length LEN_M
+--shapefile.width TOTAL_W
+--shapefile.add-params NOTE
+--output.original-names
+--no-turnarounds
