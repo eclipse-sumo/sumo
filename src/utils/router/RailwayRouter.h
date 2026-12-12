@@ -179,6 +179,7 @@ private:
         // make sure that the vehicle can turn-around when starting on a short edge (the virtual turn-around for this lies backwards along the route / track)
         // if reversals are forbidden (negative penalty), we don't need to check this
         std::vector<double> backLengths;
+        std::map<const E*, double> backEdgeLengths;
         double backDist = myReversalPenalty >= 0 ? vehicle->getLength() - from->getLength() : 0;
         const E* start = from;
         while (backDist > 0) {
@@ -206,6 +207,9 @@ private:
             backLengths.push_back(prev->getLength() + (backLengths.empty()
                                   ? MIN2(vehicle->getLength(), from->getLength())
                                   : backLengths.back()));
+            if (!this->myProhibited.empty()) {
+                backEdgeLengths.emplace(prev, backLengths.back());
+            }
             start = prev;
         }
 
@@ -213,7 +217,26 @@ private:
         if (myLastFrom != start) {
             myInternalRouter->setBulkMode(false);
         }
-        bool success = myInternalRouter->compute(start->getRailwayRoutingEdge(), to->getRailwayRoutingEdge(), vehicle, msTime, intoTmp, silent);
+        bool success;
+        if (this->myProhibited.empty()) {
+            success = myInternalRouter->compute(start->getRailwayRoutingEdge(), to->getRailwayRoutingEdge(), vehicle, msTime, intoTmp, silent);
+        } else {
+            myInternalRouter->setBulkMode(false);
+            success = myInternalRouter->template computeWithEffort<true>(
+                          start->getRailwayRoutingEdge(), to->getRailwayRoutingEdge(), vehicle, msTime, intoTmp, silent,
+            [this, vehicle, &backEdgeLengths](const _RailEdge* edge, const _RailEdge* previous, double time) {
+                const double effort = myInternalRouter->getEffort(edge, vehicle, time);
+                if (edge->getOriginal() != nullptr) {
+                    return effort;
+                }
+                // A synthetic turn is entered from the real edge where it starts.
+                const E* turnStart = previous->getOriginal();
+                const auto backLength = backEdgeLengths.find(turnStart);
+                const double length = backLength == backEdgeLengths.end() ? vehicle->getLength() : backLength->second;
+                const double wait = getReversalWait(edge, turnStart, vehicle, length, time);
+                return wait == std::numeric_limits<double>::max() ? wait : effort + wait;
+            });
+        }
         myLastFrom = start;
 #ifdef RailwayRouter_DEBUG_ROUTES
         std::cout << "RailRouter veh=" << vehicle->getID() << " from=" << from->getID() << " to=" << to->getID() << " t=" << time2string(msTime)
@@ -258,19 +281,48 @@ private:
                     }
                 }
             }
-            if (this->myProhibited.size() > 0) {
-                // make sure that turnarounds don't use prohibited edges
-                for (const E* e : into) {
-                    if (this->myProhibited.find(e) != this->myProhibited.end()) {
-                        into.clear();
-                        success = false;
-                        break;
-                    }
-                }
-            }
         }
         return success;
 
+    }
+
+    /// @brief Evaluate closures on both directions of the physical path hidden by a synthetic turn.
+    double getReversalWait(const _RailEdge* edge, const E* turnStart, const V* vehicle, double length, double time) const {
+        std::vector<const E*> replacement;
+        edge->insertOriginalEdges(length, replacement);
+        if (replacement.empty()) {
+            return 0;
+        }
+        const size_t turn = replacement.size() / 2;
+        double turnDistance = length - turnStart->getLength() + REVERSAL_SLACK;
+        for (size_t i = 0; i + 1 < turn; ++i) {
+            turnDistance -= replacement[i]->getLength() - REVERSAL_SLACK;
+        }
+        turnDistance = MAX2(0., turnDistance + REVERSAL_SLACK);
+        const SUMOVehicleClass vClass = vehicle->getVClass();
+        double wait = 0;
+        for (size_t i = 0; i < replacement.size(); ++i) {
+            const E* part = replacement[i];
+            if (i == turn) {
+                time += myReversalPenalty;
+            }
+            const auto closure = this->myProhibited.find(part);
+            if (closure != this->myProhibited.end()) {
+                const auto& prohibition = closure->second;
+                if ((prohibition.permissions & vClass) != vClass && prohibition.begin <= time && time < prohibition.end) {
+                    if (prohibition.end == std::numeric_limits<double>::max()) {
+                        return prohibition.end;
+                    }
+                    wait += prohibition.end - time;
+                    time = prohibition.end;
+                }
+            }
+            // The train travels only far enough into the turning track to clear the switch.
+            const double fraction = (i == turn - 1 || i == turn)
+                                    ? MIN2(1., turnDistance / MAX2(POSITION_EPS, part->getLength())) : 1.;
+            time += fraction * (*myStaticOperation)(part, vehicle, time);
+        }
+        return wait;
     }
 
     const std::vector<_RailEdge*>& getRailEdges() {
@@ -344,7 +396,7 @@ private:
     }
 
 private:
-    _InternalRouter* myInternalRouter;
+    _InternalDijkstra* myInternalRouter;
     RailwayRouter<E, V>* const myOriginal;
     /// @brief a RailEdge for every existing edge, filled on construction (but not in clones)
     std::vector<_RailEdge*> myInitialEdges;
