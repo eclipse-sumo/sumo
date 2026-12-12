@@ -48,25 +48,25 @@
         <lane id=":westEndSpeed_1_0" index="0" allow="rail" speed="32.50" length="0.10" shape="250.00,0.00 250.00,0.00"/>
     </edge>
 
-    <edge id="-east" from="eastEnd" to="eastBuffer" priority="-1" type="mainTrack" length="100.00" bidi="east" distance="500.00">
+    <edge id="-east" from="eastEnd" to="eastBuffer" priority="-1" type="mainTrack" length="100.00" bidi="east" distance="400.00">
         <lane id="-east_0" index="0" allow="rail" speed="15.00" length="100.00" shape="400.00,0.00 500.00,0.00"/>
     </edge>
-    <edge id="-lead" from="leadEnd" to="leadBuffer" priority="-1" type="mainTrack" length="100.00" bidi="lead" distance="-100.00">
+    <edge id="-lead" from="leadEnd" to="leadBuffer" priority="-1" type="mainTrack" length="100.00" bidi="lead" distance="-200.00">
         <lane id="-lead_0" index="0" allow="rail" speed="10.00" length="100.00" shape="200.00,0.00 100.00,0.00"/>
     </edge>
-    <edge id="-middle" from="eastEnd" to="middleDown" priority="-1" type="mainTrack" length="69.90" bidi="middle.30" distance="-300.00">
+    <edge id="-middle" from="eastEnd" to="middleDown" priority="-1" type="mainTrack" length="69.90" bidi="middle.30" distance="-400.00">
         <lane id="-middle_0" index="0" allow="rail" speed="25.00" length="69.90" shape="400.00,0.00 330.00,0.00"/>
     </edge>
-    <edge id="-middle.70" from="middleDown" to="middleUp" priority="-1" type="mainTrack" length="28.90" bidi="middle.1" distance="-230.00">
+    <edge id="-middle.70" from="middleDown" to="middleUp" priority="-1" type="mainTrack" length="28.90" bidi="middle.1" distance="-330.00">
         <lane id="-middle.70_0" index="0" allow="rail" speed="10.00" length="28.90" shape="330.00,0.00 301.00,0.00"/>
     </edge>
-    <edge id="-middle.99" from="middleUp" to="middleBegin" priority="-1" type="mainTrack" length="0.90" bidi="middle" distance="-201.00">
+    <edge id="-middle.99" from="middleUp" to="middleBegin" priority="-1" type="mainTrack" length="0.90" bidi="middle" distance="-301.00">
         <lane id="-middle.99_0" index="0" allow="rail" speed="10.00" length="0.90" shape="301.00,0.00 300.00,0.00"/>
     </edge>
-    <edge id="-west" from="middleBegin" to="westEndSpeed" priority="-1" type="mainTrack" length="49.90" bidi="west.50" distance="-200.00">
+    <edge id="-west" from="middleBegin" to="westEndSpeed" priority="-1" type="mainTrack" length="49.90" bidi="west.50" distance="-300.00">
         <lane id="-west_0" index="0" allow="rail" speed="10.00" length="49.90" shape="300.00,0.00 250.00,0.00"/>
     </edge>
-    <edge id="-west.50" from="westEndSpeed" to="leadEnd" priority="-1" type="mainTrack" length="49.90" bidi="west" distance="-150.00">
+    <edge id="-west.50" from="westEndSpeed" to="leadEnd" priority="-1" type="mainTrack" length="49.90" bidi="west" distance="-250.00">
         <lane id="-west.50_0" index="0" allow="rail" speed="10.00" length="49.90" shape="250.00,0.00 200.00,0.00"/>
     </edge>
     <edge id="east" from="eastBuffer" to="eastEnd" priority="-1" type="mainTrack" length="100.00" bidi="-east" distance="-500.00">

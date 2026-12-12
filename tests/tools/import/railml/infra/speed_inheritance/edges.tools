@@ -4,24 +4,24 @@
 <edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
     <edge id="east" from="eastBuffer" to="eastEnd" shape="500.0,0.0 400.0,0.0" type="mainTrack" distance="-500.0" length="100.0" speed="25.00">
     </edge>
-    <edge id="-east" from="eastEnd" to="eastBuffer" shape="400.0,0.0 500.0,0.0" type="mainTrack" distance="500.0" length="100.0" speed="15.00">
+    <edge id="-east" from="eastEnd" to="eastBuffer" shape="400.0,0.0 500.0,0.0" type="mainTrack" distance="400.0" length="100.0" speed="15.00">
     </edge>
     <edge id="lead" from="leadBuffer" to="leadEnd" shape="100.0,0.0 200.0,0.0" type="mainTrack" distance="100.0" length="100.0">
     </edge>
-    <edge id="-lead" from="leadEnd" to="leadBuffer" shape="200.0,0.0 100.0,0.0" type="mainTrack" distance="-100.0" length="100.0" speed="10.00">
+    <edge id="-lead" from="leadEnd" to="leadBuffer" shape="200.0,0.0 100.0,0.0" type="mainTrack" distance="-200.0" length="100.0" speed="10.00">
     </edge>
     <edge id="middle" from="middleBegin" to="eastEnd" shape="300.0,0.0 301.0,0.0 330.0,0.0 400.0,0.0" type="mainTrack" distance="300.0" length="100.0" speed="30.00">
         <split id="middleUp" pos="1.0"  speed="15.00"/>
         <split id="middleDown" pos="30.0"  speed="15.00"/>
     </edge>
-    <edge id="-middle" from="eastEnd" to="middleBegin" shape="400.0,0.0 330.0,0.0 301.0,0.0 300.0,0.0" type="mainTrack" distance="-300.0" length="100.0" speed="25.00">
+    <edge id="-middle" from="eastEnd" to="middleBegin" shape="400.0,0.0 330.0,0.0 301.0,0.0 300.0,0.0" type="mainTrack" distance="-400.0" length="100.0" speed="25.00">
         <split id="middleDown" pos="70.0"  speed="10.00"/>
         <split id="middleUp" pos="99.0"  speed="10.00"/>
     </edge>
     <edge id="west" from="leadEnd" to="middleBegin" shape="200.0,0.0 250.0,0.0 300.0,0.0" type="mainTrack" distance="200.0" length="100.0" speed="35.00">
         <split id="westEndSpeed" pos="50.0"  speed="30.00"/>
     </edge>
-    <edge id="-west" from="middleBegin" to="leadEnd" shape="300.0,0.0 250.0,0.0 200.0,0.0" type="mainTrack" distance="-200.0" length="100.0" speed="10.00">
+    <edge id="-west" from="middleBegin" to="leadEnd" shape="300.0,0.0 250.0,0.0 200.0,0.0" type="mainTrack" distance="-300.0" length="100.0" speed="10.00">
         <split id="westEndSpeed" pos="50.0"  speed="10.00"/>
     </edge>
 </edges>
