@@ -24,7 +24,7 @@ import sys
 import datetime
 import time
 import hashlib
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 # from pprint import pprint
 
@@ -133,6 +133,97 @@ SUMO_DECEL = {
 
 def sha256hash(s):
     return hashlib.sha256(s.encode('utf-8')).hexdigest()
+
+
+VEHICLE_CATEGORY_COLUMNS = ("vehicle_category_id", "vehicle_category_name", "person_capacity")
+MERGED_ID_COLUMNS = ("trip_id", "route_id", "stop_id", "block_id", "vehicle_category_id")
+
+
+def concatFeeds(feeds):
+    if len(feeds) == 1:
+        return feeds[0]
+    merged = pd.concat(feeds, ignore_index=True)
+    for column in VEHICLE_CATEGORY_COLUMNS:
+        if column in merged:
+            merged[column] = merged[column].fillna("")
+    return merged
+
+
+def getJoinedBlockIDs(feeds, joinBlocks):
+    if not joinBlocks or len(feeds) == 1:
+        return None
+    return [
+        set(frame.groupby("block_id").trip_id.nunique().loc[lambda sizes: sizes > 1].index) - {""}
+        if "block_id" in frame else set()
+        for frame in feeds
+    ]
+
+
+def getFeedIDMaps(feeds, columns, joinedBlocks=None):
+    """Find IDs shared by feeds and allocate distinct replacements in input order."""
+    if len(feeds) <= 1:
+        return [{} for _ in feeds]
+    ids = [
+        {column: {value for frame in frames if column in frame
+                  for value in frame[column].dropna().unique() if value}
+         for column in columns}
+        for frames in feeds
+    ]
+    counts = {column: Counter(value for feed in ids for value in feed[column]) for column in columns}
+    used = {column: set(counts[column]) for column in columns}
+    if joinedBlocks is not None:
+        # Joined blocks can become vehicle IDs, just like trips.
+        blockCounts = Counter(value for blocks in joinedBlocks for value in blocks)
+        used["trip_id"].update(used["block_id"])
+        used["block_id"] = used["trip_id"]
+    maps = []
+    for index, feed in enumerate(ids):
+        mapping = {}
+        for column in columns:
+            shared = {value for value in feed[column] if counts[column][value] > 1}
+            if joinedBlocks is not None and column == "trip_id":
+                shared.update(value for value in feed[column] if blockCounts[value] > (value in joinedBlocks[index]))
+            if joinedBlocks is not None and column == "block_id":
+                shared.update(value for value in joinedBlocks[index]
+                              if counts["trip_id"][value] > (value in feed["trip_id"]))
+            if shared:
+                replacements = {}
+                for value in sorted(shared):
+                    replacement = "feed%d.%s" % (index + 1, value)
+                    suffix = 1
+                    while replacement in used[column]:
+                        replacement = "feed%d#%d.%s" % (index + 1, suffix, value)
+                        suffix += 1
+                    used[column].add(replacement)
+                    replacements[value] = replacement
+                mapping[column] = replacements
+        maps.append(mapping)
+    return maps
+
+
+def applyFeedIDMap(frame, mapping):
+    for column, replacements in mapping.items():
+        if column in frame:
+            frame[column] = frame[column].map(lambda value: replacements.get(value, value))
+
+
+def getFeedIDOrigins(mappings):
+    """Record which IDs were generated, separately for each GTFS column."""
+    origins = {}
+    for mapping in mappings:
+        for column, replacements in mapping.items():
+            origins.setdefault(column, {}).update((new, old) for old, new in replacements.items())
+    return origins
+
+
+def getOutputIDMap(ids, preferredIDs):
+    """Restore an original ID when exactly one emitted object can use it."""
+    if not preferredIDs:
+        return {}
+    ids = set(ids)
+    counts = Counter(preferredIDs.get(value, value) for value in ids)
+    return {value: original for value, original in preferredIDs.items()
+            if value in ids and original not in ids and counts[original] == 1}
 
 
 def sanitize_id(s):
@@ -283,12 +374,12 @@ def register_vtype(vtypes, mode, cat_id="", person_capacity="", category_name=""
 
 
 @benchmark
-def import_gtfs(options, gtfsZip):
+def import_gtfs(options, gtfsZip, filename=None):
     """
     Imports the gtfs-data and filters it by the specified date and modes.
     """
     if options.verbose:
-        print('Loading GTFS data "%s"' % options.gtfs)
+        print('Loading GTFS data "%s"' % (filename or options.gtfs))
 
     routes = pd.read_csv(gtfsZip.open('routes.txt'), dtype=str)
     stops = pd.read_csv(gtfsZip.open('stops.txt'), dtype=str)
@@ -436,9 +527,7 @@ def filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times, veh_ca
                  'route_short_name', 'route_type', 'trip_headsign',
                  'direction_id', 'stop_name', 'stop_lat', 'stop_lon',
                  'stop_sequence', 'arrival_fixed', 'departure_fixed']
-    for opt_col in ('vehicle_category_id', 'vehicle_category_name', 'person_capacity'):
-        if opt_col in gtfs_data.columns:
-            keep_cols.append(opt_col)
+    keep_cols.extend(column for column in VEHICLE_CATEGORY_COLUMNS if column in gtfs_data)
     gtfs_data = gtfs_data[keep_cols]
 
     # filter data inside SUMO net by stop location and shape
@@ -593,17 +682,32 @@ def joinBlocks(data):
     return pd.concat(blocks)
 
 
-def get_merged_data(options):
-    gtfsZip = zipfile.ZipFile(sumolib.openz(options.gtfs, mode="rb", tryGZip=False, printErrors=True))
-    try:
-        routes, trips_on_day, shapes, stops, stop_times = import_gtfs(options, gtfsZip)
-        veh_cats = load_vehicle_categories(gtfsZip)
-        if 'fare_stops.txt' in gtfsZip.namelist():
-            zones = pd.read_csv(gtfsZip.open('fare_stops.txt'), dtype=str)
-        else:
+def get_merged_data(options, idOrigins=None):
+    feeds = readMergedFeeds(options)
+    mappings = getFeedIDMaps([(frame,) for frame in feeds], MERGED_ID_COLUMNS,
+                             getJoinedBlockIDs(feeds, options.joinBlocks))
+    if idOrigins is not None:
+        idOrigins.update(getFeedIDOrigins(mappings))
+    for frame, mapping in zip(feeds, mappings):
+        applyFeedIDMap(frame, mapping)
+    merged = concatFeeds(feeds)
+    if "block_id" not in merged:
+        options.joinBlocks = False
+    return merged
+
+
+def readMergedFeeds(options):
+    return [_get_merged_feed(options, filename) for filename in options.gtfs.split(',')]
+
+
+def _get_merged_feed(options, filename):
+    with sumolib.openz(filename, mode="rb", tryGZip=False, printErrors=True) as stream:
+        with zipfile.ZipFile(stream) as gtfsZip:
+            routes, trips_on_day, _, stops, stop_times = import_gtfs(options, gtfsZip, filename)
+            veh_cats = load_vehicle_categories(gtfsZip)
             zones = None
-    finally:
-        gtfsZip.fp.close()
+            if "fare_stops.txt" in gtfsZip.namelist():
+                zones = pd.read_csv(gtfsZip.open("fare_stops.txt"), dtype=str)
 
     if options.bbox:
         stops['stop_lat'] = stops['stop_lat'].astype(float)
@@ -635,12 +739,10 @@ def get_merged_data(options):
     # 'block_id' is optional
     if 'block_id' not in merged.columns:
         cols.remove('block_id')
-        options.joinBlocks = False
-    for opt_col in ('vehicle_category_id', 'vehicle_category_name', 'person_capacity'):
-        if opt_col in merged.columns and (merged[opt_col] != '').any():
-            cols.append(opt_col)
-    merged = merged[cols]
-    return merged
+    for column in VEHICLE_CATEGORY_COLUMNS:
+        if column in merged.columns and (merged[column] != "").any():
+            cols.append(column)
+    return merged[cols]
 
 
 def getBestLane(net, lon, lat, radius, stop_length, center, edge_set, pt_class, last_pos=None):
@@ -680,7 +782,7 @@ def getAccess(net, lon, lat, radius, lane_id, max_access=10):
     return access
 
 
-def loadGTFS(options):
+def loadGTFS(options, idOrigins=None):
     if options.mergedCSV:
         # Need everything except few columns as strings. The exceptions are:
         # - `arrival_time` and `departure_time` have to be integers,
@@ -697,7 +799,7 @@ def loadGTFS(options):
             options.joinBlocks = False
         normalize_vehicle_categories_df(full_data_merged)
     else:
-        full_data_merged = get_merged_data(options)
+        full_data_merged = get_merged_data(options, idOrigins)
     if options.joinBlocks and not full_data_merged.empty:
         full_data_merged = joinBlocks(full_data_merged)
     if options.coupling == "remove" and not full_data_merged.empty:

@@ -32,6 +32,7 @@ import collections
 import rtree
 import pandas as pd
 from collections import namedtuple
+from xml.sax.saxutils import escape
 pd.options.mode.chained_assignment = None  # default='warn'
 
 sys.path += [os.path.join(os.environ["SUMO_HOME"], "tools"),
@@ -193,8 +194,21 @@ def ensureNoInternal(options):
     return noIntNet
 
 
+def getFixedStop(options, fixedStops, tid, idx, stop, tripOrigins, stopOrigins):
+    if options.use_gtfs_stopids:
+        stopID = "gtfs_%s" % stop.gtfsid
+        prefID = "gtfs_%s" % stopOrigins.get(stop.gtfsid, stop.gtfsid)
+    else:
+        stopID = "%s.%s" % (tid, idx)
+        prefID = "%s.%s" % (tripOrigins.get(tid, tid), idx)
+    return fixedStops.get(stopID) or fixedStops.get(prefID)
+
+
 @benchmark
-def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedStops, stopLookup, radius, geoRoutes):
+def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedStops, stopLookup, radius, geoRoutes,
+                     tripOrigins=None, stopOrigins=None):
+    tripOrigins = tripOrigins or {}
+    stopOrigins = stopOrigins or {}
     tripfile = options.bulkPrefix + ".trips.xml"
     tripIndex = 0
     outf = open(tripfile, 'w')
@@ -226,7 +240,7 @@ def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedSto
                             all_edges = [net.getEdge(sumolib._laneID2edgeID(stop.lane)) for stop in candidates]
                             vias[idx] = [e for e in all_edges if e in mode_edges]
                 for idx in range(len(trace)):
-                    fixed = fixedStops.get("%s.%s" % (tid, idx))
+                    fixed = getFixedStop(options, fixedStops, tid, idx, stops[idx], tripOrigins, stopOrigins)
                     if fixed:
                         vias[idx] = [net.getEdge(sumolib._laneID2edgeID(fixed.lane))]
                     elif idx not in vias:
@@ -310,8 +324,13 @@ def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedSto
 
 
 @benchmark
-def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, radius, geoRoutes):
+def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, radius, geoRoutes,
+             tripOrigins=None, stopOrigins=None):
+    tripOrigins = tripOrigins or {}
+    stopOrigins = stopOrigins or {}
     if options.poiOut is not None:
+        poiAliases = gtfsutils.getOutputIDMap(
+            {tid for byMode in geoRoutes.values() for tid in byMode}, tripOrigins)
         colorgen = sumolib.miscutils.Colorgen(('random', 1, 1))
         outf = open(options.poiOut, 'w')
         sumolib.writeXMLHeader(outf, "$Id$", "additional", options=options)
@@ -333,7 +352,7 @@ def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, ra
             if options.poiOut is not None:
                 for idx, pos in enumerate(trace):
                     outf.write('    <poi id="%s:%s" x="%.2f" y="%.2f" color="%s"/>\n' % (
-                        tid, idx, pos[0], pos[1], colorgen()))
+                        poiAliases.get(tid, tid), idx, pos[0], pos[1], colorgen()))
             numTraces += 1
             minX, minY, maxX, maxY = sumolib.geomhelper.addToBoundingBox(trace)
             if (minX < netBox[1][0] + radius and minY < netBox[1][1] + radius and
@@ -346,7 +365,7 @@ def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, ra
                             all_edges = [sumolib._laneID2edgeID(stop.lane) for stop in candidates]
                             vias[idx] = [e for e in all_edges if e in mode_edges]
                 for idx in range(len(trace)):
-                    fixed = fixedStops.get("%s.%s" % (tid, idx))
+                    fixed = getFixedStop(options, fixedStops, tid, idx, stops[idx], tripOrigins, stopOrigins)
                     if fixed:
                         vias[idx] = [sumolib._laneID2edgeID(fixed.lane)]
                 if trace in traceCache:
@@ -397,7 +416,8 @@ def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, ra
     return routes
 
 
-def generate_polygons(net, routes, outfile):
+def generate_polygons(net, routes, outfile, routeAliases=None):
+    routeAliases = routeAliases or {}
     colorgen = sumolib.miscutils.Colorgen(('random', 1, 1))
 
     class PolyOptions:
@@ -409,7 +429,7 @@ def generate_polygons(net, routes, outfile):
     with open(outfile, 'w') as outf:
         outf.write('<polygons>\n')
         for vehID, (edges, indices) in routes.items():
-            route2poly.generate_poly(PolyOptions, net, vehID, colorgen(), edges, outf)
+            route2poly.generate_poly(PolyOptions, net, routeAliases.get(vehID, vehID), colorgen(), edges, outf)
         outf.write('</polygons>\n')
 
 
@@ -426,11 +446,13 @@ def estimateTime(net, decel, time, edges):
     return time
 
 
-def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes):
+def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes, tripOrigins, stopOrigins):
     MappedStop = namedtuple("MappedStop", ["id", "arrival", "until", "name", "block", "isParking"])
     stops = collections.defaultdict(list)
     stopDesc = collections.defaultdict(list)  # laneID -> [(typ, id, start, end, stopName, childs)]
     stopID2Lane = dict()
+    stopBases = {}
+    preferredBases = {}
     rid = None
     for mode in sorted(geoRoutes.keys()):
         vclass = OSM2SUMO_MODES.get(mode)
@@ -501,11 +523,13 @@ def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes):
                     stopLength = options.train_stop_length
                 if options.use_gtfs_stopids:
                     stop = "gtfs_%s" % s.gtfsid
+                    preferredStop = "gtfs_%s" % stopOrigins.get(s.gtfsid, s.gtfsid)
                 else:
                     # This is the original
                     stop = "%s.%s" % (rid, stopIndex)
-                if stop in fixedStops:
-                    fs = fixedStops[stop]
+                    preferredStop = "%s.%s" % (tripOrigins.get(rid, rid), stopIndex)
+                fs = fixedStops.get(stop) or fixedStops.get(preferredStop)
+                if fs is not None:
                     laneID, start, end = fs.lane, float(fs.startPos), float(fs.endPos)
                 else:
                     result = None
@@ -575,6 +599,7 @@ def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes):
                     start, end = edgeLength - end, edgeLength - start
                     lastPos = end
                     stop += ".reversed"
+                    preferredStop += ".reversed"
                 typ = "busStop" if mode in ("bus", "trolleybus") else "trainStop"
                 isParking = options.busParking and mode == "bus"
                 stopItemToPatch = None
@@ -598,10 +623,12 @@ def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes):
                     if stopItemToPatch is not None:
                         stopItemToPatch[-1] = isParking
                 if keep:
+                    baseStop = stop
+                    basePreferred = preferredStop
                     if stop in stopID2Lane:
                         oldID = stop
-                        if '#' in stop and stop.rsplit('#')[-1].isdigit():
-                            stop = "%s#%s" % (stop.rsplit('#')[0], int(stop.rsplit('#')[-1]) + 1)
+                        if '#' in stop and stop.rsplit('#', 1)[-1].isdigit():
+                            stop = "%s#%s" % (stop.rsplit('#', 1)[0], int(stop.rsplit('#', 1)[-1]) + 1)
                         else:
                             stop += "#1"
                         print("Warning: GTFS stop_id '%s' occurs on lane '%s' and '%s', assigning new id '%s'." % (
@@ -616,24 +643,36 @@ def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes):
                             childs.append(u'        <param key="allowOvertakeRight" value="false"/>\n')
                     stopDesc[laneID].append([typ, stop, start, end, s.name, childs, isParking])
                     stopID2Lane[stop] = laneID
+                    stopBases[stop] = (baseStop, stop[len(baseStop):])
+                    if baseStop != basePreferred:
+                        preferredBases[baseStop] = basePreferred
                 stops[rid].append(MappedStop(stop, s.arrival, s.until, s.name, s.block, isParking))
                 lastUntil = s.until
                 lastStop = stop
+    baseAliases = gtfsutils.getOutputIDMap({base for base, _ in stopBases.values()}, preferredBases)
+    stopAliases = {stop: baseAliases[base] + suffix for stop, (base, suffix) in stopBases.items()
+                   if base in baseAliases}
     for laneID, stopList in stopDesc.items():
         for typ, stop, start, end, stopName, childs, isParking in stopList:
+            outputID = stopAliases.get(stop, stop)
             parkingLength = ''
             if isParking and options.parkingLength > 0:
                 parkingLength = ' parkingLength="%s"' % options.parkingLength
             rout.write(u'    <%s id="%s" lane="%s" startPos="%.2f" endPos="%.2f" friendlyPos="true" name="%s"%s%s>\n' %
-                       (typ, stop, laneID, start, end, stopName, parkingLength, "" if childs else "/"))
+                       (typ, outputID, laneID, start, end, stopName, parkingLength, "" if childs else "/"))
             for a in sorted(childs):
                 rout.write(a)
             if childs:
                 rout.write(u'    </%s>\n' % typ)
+    if stopAliases:
+        for routeStops in stops.values():
+            for i, stop in enumerate(routeStops):
+                if stop.id in stopAliases:
+                    routeStops[i] = stop._replace(id=stopAliases[stop.id])
     return stops
 
 
-def filter_trips(options, routes, stops, outf, begin, end, vehicles):
+def filter_trips(options, routes, stops, begin, end, vehicles, tripOrigins):
     numDays = int(end) // 86400
     if end % 86400 != 0:
         numDays += 1
@@ -646,7 +685,7 @@ def filter_trips(options, routes, stops, outf, begin, end, vehicles):
                 for d in range(numDays):
                     depart = max(0, d * 86400 + orig_depart + until - options.duration)
                     if begin <= depart < end:
-                        if d != 0 and tripID.endswith(".trimmed"):
+                        if d != 0 and tripOrigins.get(tripID, tripID).endswith(".trimmed"):
                             # only add trimmed trips the first day
                             continue
                         vehDeparts[depart].append((vtype, "%s.%s" % (tripID, d), routeID, orig_depart, line, params))
@@ -654,10 +693,29 @@ def filter_trips(options, routes, stops, outf, begin, end, vehicles):
     vehDeparts = list(vehDeparts.items())
     if options.sort:
         vehDeparts.sort()
+    return vehDeparts
+
+
+def getTripAliases(stops, writtenRoutes, vehDeparts, tripOrigins, joinBlocks):
+    if not tripOrigins:
+        return {}
+    tripIDs = {vehicleID.rsplit('.', 1)[0] for _, vehs in vehDeparts for _, vehicleID, _, _, _, _ in vehs}
+    if joinBlocks:
+        for routeID in writtenRoutes:
+            blocks = {stop.block for stop in stops[routeID]}
+            if len(blocks) > 1:
+                tripIDs.update(blocks)
+    return gtfsutils.getOutputIDMap(tripIDs, tripOrigins)
+
+
+def writeVehicles(options, outf, vehDeparts, routeAliases, tripAliases):
     for depart, vehs in vehDeparts:
-        for vtype, tripID, routeID, orig_depart, line, params in vehs:
+        for vtype, vehicleID, routeID, orig_depart, line, params in vehs:
+            tripID, day = vehicleID.rsplit('.', 1)
+            outVehicleID = "%s.%s" % (tripAliases.get(tripID, tripID), day)
             outf.write(u'    <vehicle id="%s" route="%s" type="%s" depart="%s" line="%s">\n' %
-                       (tripID, routeID, vtype, options.ft(depart), line))
+                       (outVehicleID, routeAliases.get(routeID, routeID),
+                        vtype, options.ft(depart), line))
             for k, v in params:
                 outf.write(u'        <param key="%s" value=%s/>\n' % (k, sumolib.xml.quoteattr(str(v), True)))
             outf.write(u'    </vehicle>\n')
@@ -724,7 +782,8 @@ def main(options):
         gtfs2osm.process(options, orignet)
     else:
         veh2mode = {}
-        full_data_merged = gtfsutils.loadGTFS(options)
+        idOrigins = {}
+        full_data_merged = gtfsutils.loadGTFS(options, idOrigins)
         if full_data_merged.empty:
             print("Warning! GTFS data did not contain any trips with stops within the given bounding box area.",
                   file=sys.stderr)
@@ -734,6 +793,10 @@ def main(options):
         if not geoRoutes:
             print("Warning! No infrastructure for the given modes %s." % options.modes, file=sys.stderr)
             return
+        tripOrigins = dict(idOrigins.get("trip_id", {}))
+        if options.joinBlocks:
+            tripOrigins.update(idOrigins.get("block_id", {}))
+        stopOrigins = {escape(key): escape(value) for key, value in idOrigins.get("stop_id", {}).items()}
         gtfsutils.write_vtypes(options, getattr(options, "_vtypes", sorted(vehicles.keys())))
 
         modePreferences = collections.defaultdict(dict)
@@ -744,32 +807,40 @@ def main(options):
                     modePreferences[mode][str(i)] = alpha * 1 / (1 + options.rpFactor) + (1 - alpha)
         if options.bulkPrefix:
             precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode,
-                             fixedStops, stopLookup, options.radius, geoRoutes)
-        routes = traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, options.radius, geoRoutes)
+                             fixedStops, stopLookup, options.radius, geoRoutes, tripOrigins, stopOrigins)
+        routes = traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, options.radius, geoRoutes,
+                          tripOrigins, stopOrigins)
 
         if options.poly_output:
-            generate_polygons(net, routes, options.poly_output)
+            generate_polygons(net, routes, options.poly_output, gtfsutils.getOutputIDMap(routes.keys(), tripOrigins))
         with sumolib.openz(options.additional_output, mode='w') as aout:
             sumolib.xml.writeHeader(aout, os.path.basename(__file__), "additional", options=options)
-            stops = map_stops(options, orignet, routes, aout, fixedStops, stopLookup, geoRoutes)
+            stops = map_stops(options, orignet, routes, aout, fixedStops, stopLookup, geoRoutes,
+                              tripOrigins, stopOrigins)
             aout.write(u'</additional>\n')
         with sumolib.openz(options.route_output, mode='w') as rout:
             sumolib.xml.writeHeader(rout, os.path.basename(__file__), "routes", options=options)
+            writtenRoutes = []
             for vehID, (edges, indices) in routes.items():
                 if edges:
                     if len(stops[vehID]) < options.minStops:
                         print("Warning! Dropping %s with Only %s stops." % (vehID, len(stops[vehID])), file=sys.stderr)
                     else:
-                        writeRoute(options, rout, vehID, edges, stops)
+                        writtenRoutes.append(vehID)
                 else:
                     print("Warning! Empty route for %s." % vehID, file=sys.stderr)
-            filter_trips(options, routes, stops, rout, options.begin, options.end, vehicles)
+            routeAliases = gtfsutils.getOutputIDMap(writtenRoutes, tripOrigins)
+            vehDeparts = filter_trips(options, routes, stops, options.begin, options.end, vehicles, tripOrigins)
+            tripAliases = getTripAliases(stops, writtenRoutes, vehDeparts, tripOrigins, options.joinBlocks)
+            for vehID in writtenRoutes:
+                writeRoute(options, rout, vehID, routes[vehID][0], stops, routeAliases.get(vehID, vehID), tripAliases)
+            writeVehicles(options, rout, vehDeparts, routeAliases, tripAliases)
             rout.write(u'</routes>\n')
 
 
-def writeRoute(options, rout, vehID, edges, stops):
+def writeRoute(options, rout, vehID, edges, stops, routeID, tripAliases):
     ft = options.ft
-    rout.write(u'    <route id="%s" edges="%s">\n' % (vehID, " ".join(edges)))
+    rout.write(u'    <route id="%s" edges="%s">\n' % (routeID, " ".join(edges)))
     # trip arrival/until times are already shift to be zero-based in groupRoutes().
     # However, when the network bounding box does not contain the first stop(s)
     # this isn't enough and we need to shift again.
@@ -782,7 +853,7 @@ def writeRoute(options, rout, vehID, edges, stops):
         blocks = set([s.block for s in stops[vehID]])
         isJoined = len(blocks) > 1
     for s in stops[vehID]:
-        tripId = ' tripId="%s"' % s.block if isJoined and lastTripId != s.block else ''
+        tripId = ' tripId="%s"' % tripAliases.get(s.block, s.block) if isJoined and lastTripId != s.block else ''
         parking = ' parking="true"' if s.isParking else ""
         if offset is None:
             offset = s.until
