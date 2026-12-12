@@ -1,0 +1,10 @@
+<edges>
+    <edge id="A_S1" from="A" to="S1" allow="passenger tram"/>
+    <edge id="S1_A" from="S1" to="A" allow="passenger tram"/>
+    <edge id="S1_R" from="S1" to="R" allow="passenger tram"/>
+    <edge id="R_S1" from="R" to="S1" allow="passenger tram"/>
+    <edge id="R_S2" from="R" to="S2" allow="passenger tram"/>
+    <edge id="S2_R" from="S2" to="R" allow="passenger tram"/>
+    <edge id="S2_B" from="S2" to="B" allow="passenger tram"/>
+    <edge id="B_S2" from="B" to="S2" allow="passenger tram"/>
+</edges>
