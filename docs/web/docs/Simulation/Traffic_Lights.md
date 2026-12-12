@@ -485,6 +485,10 @@ Examples for this type of traffic light logic can be found in [{{SUMO}}/tests/su
 
 The helper script [buildTransitions.py](../Tools/tls.md#buildtransitionspy) can be used to generate such logics from simplified definitions.
 
+#### Additional detectors for phase selection
+
+To add induction loops to the priority of a green phase, set `phase-detectors:<PHASE_INDEX>` on the actuated program. Supply a space-separated list of detector IDs. A generated detector can also be named by its suffix, such as `D1.0`. Each loop scores once for the phase. For example, `<param key="phase-detectors:3" value="bus-only-loop"/>` lets bus detections contribute to selecting phase 3. Supplemental loops participate in dynamic phase selection. Gap timing for a phase with a single successor uses its controlling detectors. For mesoscopic simulation, set `mesoTLS="true"` on each custom loop.
+
 #### Example: left-turn phases can be skipped
 
 ```xml
