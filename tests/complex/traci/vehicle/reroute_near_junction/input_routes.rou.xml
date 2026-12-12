@@ -1,0 +1,4 @@
+<routes>
+    <vType id="motor" maxSpeed="30" speedFactor="1" speedDev="0" sigma="0"/>
+    <route id="long" edges="approach long1 long2 finish"/>
+</routes>
