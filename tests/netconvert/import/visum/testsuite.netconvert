@@ -24,3 +24,6 @@ messstreckeV2_kmhspeed
 
 # Messstrecke by JR/v3
 messstreckeV3
+
+# Preserve VISUM cycle timing when the first signal changes after zero
+signal_cycle_origin
