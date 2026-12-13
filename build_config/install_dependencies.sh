@@ -34,7 +34,9 @@ retry() {
     for attempt in 1 2 3; do
         "$@" && return 0
         echo "Command failed (attempt $attempt): $*" >&2
-        sleep $((attempt * 20))
+        if (( attempt < 3 )); then
+            sleep $((attempt * 20))
+        fi
     done
     echo "Giving up on: $*" >&2
     exit 1
