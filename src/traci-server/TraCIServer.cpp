@@ -50,7 +50,6 @@
 #include <utils/shapes/ShapeContainer.h>
 #include <utils/xml/XMLSubSys.h>
 #include <microsim/MSNet.h>
-#include <microsim/MSInsertionControl.h>
 #include <microsim/MSVehicle.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSJunctionControl.h>
@@ -1340,9 +1339,9 @@ TraCIServer::postProcessSimulationStep() {
     libsumo::Subscription* retainedContext = nullptr;
     for (libsumo::Subscription& s : mySubscriptions) {
         const bool isArrivedVehicle = (s.commandId == libsumo::CMD_SUBSCRIBE_VEHICLE_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_VEHICLE_CONTEXT)
-                                      && ((MSNet::getInstance()->getVehicleControl().getVehicle(s.id) == nullptr
-                                           && MSNet::getInstance()->getInsertionControl().getFlowPars(s.id) == nullptr)
-                                          || find(myVehicleStateChanges[MSNet::VehicleState::ARRIVED].begin(), myVehicleStateChanges[MSNet::VehicleState::ARRIVED].end(), s.id) != myVehicleStateChanges[MSNet::VehicleState::ARRIVED].end());
+                                      && (MSNet::getInstance()->getVehicleControl().getVehicle(s.id) == nullptr
+                                          || find(myVehicleStateChanges[MSNet::VehicleState::ARRIVED].begin(), myVehicleStateChanges[MSNet::VehicleState::ARRIVED].end(), s.id) != myVehicleStateChanges[MSNet::VehicleState::ARRIVED].end())
+                                      && !libsumo::Helper::hasActiveVehicleFlowSubscription(s);
 
         const bool isArrivedPerson = (s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_CONTEXT)
                                      && MSNet::getInstance()->getPersonControl().get(s.id) == nullptr;
