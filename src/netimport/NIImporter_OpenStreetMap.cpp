@@ -645,17 +645,20 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
     double forwardWidth = tc.getEdgeTypeWidth(type);
     double backwardWidth = tc.getEdgeTypeWidth(type);
     double sidewalkWidth = tc.getEdgeTypeSidewalkWidth(type);
-    // The fallback beside a rail lane must not bypass the way's access restrictions.
-    bool addSidewalk = sidewalkWidth != NBEdge::UNSPECIFIED_WIDTH
-                       && ((defaultPermissions & SVC_RAIL_CLASSES) == 0 || (permissions & SVC_PEDESTRIAN) != 0);
+    bool addSidewalk = sidewalkWidth != NBEdge::UNSPECIFIED_WIDTH;
     if (myImportSidewalks) {
-        if (sidewalkWidth != NBEdge::UNSPECIFIED_WIDTH) {
+        if (addSidewalk) {
             // only use sidewalk width from typemap but don't add sidewalks
             // unless OSM specifies them
             addSidewalk = false;
         } else {
             sidewalkWidth = OptionsCont::getOptions().getFloat("default.sidewalk-width");
         }
+    } else if (addSidewalk && (extraDis & SVC_PEDESTRIAN) != 0 && (permissions & SVC_PEDESTRIAN) == 0
+               && StringUtils::startsWith(type, "highway.")
+               && type.find(compoundTypeSeparator + "railway.") != std::string::npos) {
+        // Way-level access takes precedence over the typemap fallback on a shared road and railway.
+        addSidewalk = false;
     }
     double bikeLaneWidth = tc.getEdgeTypeBikeLaneWidth(type);
     const bool reverseOneway = (e->myIsOneWay == "-1" || e->myIsOneWay == "reverse");
