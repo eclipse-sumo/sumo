@@ -108,8 +108,7 @@ Person::getSlope(const std::string& personID) {
     if (lane == nullptr) {
         lane = person->getEdge()->getLanes()[0];
     }
-    const double gp = lane->interpolateLanePosToGeometryPos(ep);
-    return lane->getShape().slopeDegreeAtOffset(gp);
+    return lane->getSlopeAtPosition(ep);
 }
 
 

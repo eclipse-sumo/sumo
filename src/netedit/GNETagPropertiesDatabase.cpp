@@ -2465,14 +2465,15 @@ GNETagPropertiesDatabase::fillWireElements() {
         // set attribute properties
         fillIDAttribute(myTagProperties[currentTag], true);
 
+        // Wire creation uses the parent and consecutive lane selectors.
         new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_SUBSTATIONID,
                                    GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::UNIQUE,
-                                   GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
+                                   GNEAttributeProperties::Edit::EDITMODE,
                                    TL("Substation to which the circuit is connected"));
 
         new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_LANES,
                                    GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::LIST | GNEAttributeProperties::Property::UNIQUE,
-                                   GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
+                                   GNEAttributeProperties::Edit::EDITMODE,
                                    TL("List of consecutive lanes of the circuit"));
 
         new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_STARTPOS,
