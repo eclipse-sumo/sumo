@@ -1,0 +1,23 @@
+<osm version="0.6">
+    <node id="1" lat="52.0000" lon="13.0000"/>
+    <node id="2" lat="52.0000" lon="13.0010"/>
+    <node id="3" lat="52.0010" lon="13.0010"/>
+    <node id="4" lat="52.0010" lon="13.0000"/>
+    <node id="5" lat="52.0100" lon="13.0100"/>
+    <node id="6" lat="52.0100" lon="13.0110"/>
+    <node id="7" lat="52.0110" lon="13.0110"/>
+    <node id="8" lat="52.0110" lon="13.0100"/>
+    <way id="101"><nd ref="1"/><nd ref="2"/><nd ref="3"/></way>
+    <way id="102"><nd ref="1"/><nd ref="4"/><nd ref="3"/></way>
+    <way id="201"><nd ref="5"/><nd ref="6"/><nd ref="7"/></way>
+    <way id="202"><nd ref="5"/><nd ref="8"/><nd ref="7"/></way>
+    <relation id="900">
+        <member type="way" ref="201" role="outer"/>
+        <member type="way" ref="102" role="outer"/>
+        <member type="way" ref="202" role="outer"/>
+        <member type="way" ref="101" role="outer"/>
+        <tag k="type" v="multipolygon"/>
+        <tag k="landuse" v="residential"/>
+        <tag k="name" v="Estate"/>
+    </relation>
+</osm>

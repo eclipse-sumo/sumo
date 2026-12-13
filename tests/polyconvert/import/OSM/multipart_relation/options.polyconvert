@@ -1,0 +1,1 @@
+-v --osm-files osm.xml -o pois.poi.xml --all-attributes --proj.plain-geo --osm.merge-relations 0
