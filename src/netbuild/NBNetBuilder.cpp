@@ -572,6 +572,7 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     //
     before = PROGRESS_BEGIN_TIME_MESSAGE(TL("Rechecking of lane endings"));
     myEdgeCont.recheckLanes();
+    myEdgeCont.applyOSMLaneConnectivity();
     PROGRESS_TIME_MESSAGE(before);
 
     if (myNetworkHaveCrossings && !oc.getBool("no-internal-links")) {
