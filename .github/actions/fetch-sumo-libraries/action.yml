@@ -14,8 +14,7 @@ runs:
         repo="DLR-TS/SUMOLibraries"
         archive="${RUNNER_TEMP:?}/SUMOLibraries.zip"
         trap 'rm -f -- "$archive" || true' EXIT
-        if gh release download "${{ inputs.tag }}" --repo "$repo" --pattern "SUMOLibraries*.zip" --output "$archive" ||
-               gh release download "SUMOLibraries-${{ inputs.tag }}" --repo "$repo" --pattern "SUMOLibraries*.zip" --output "$archive"; then
+        if gh release download "${{ inputs.tag }}" --repo "$repo" --pattern "SUMOLibraries*.zip" --output "$archive"; then
           7z x -y "$archive"
         else
           echo "No artifact for ${{ inputs.tag }}." >&2
