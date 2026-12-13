@@ -24,7 +24,7 @@
 #include <algorithm>
 #include <utils/common/StringUtils.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/SUMOTime.h>
 #include <utils/geom/GeomHelper.h>
 #include <utils/emissions/HelpersEnergy.h>
