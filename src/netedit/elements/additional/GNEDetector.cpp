@@ -245,20 +245,20 @@ GNEDetector::isDetectorValid(SumoXMLAttr key, const std::string& value) {
                 return (canParse<double>(value) && (parse<double>(value) >= 0));
             }
         case SUMO_ATTR_NAME:
-            return SUMOXMLDefinitions::isValidAttribute(value);
+            return StringUtils::isValidAttribute(value);
         case SUMO_ATTR_FILE:
-            return SUMOXMLDefinitions::isValidFilename(value);
+            return StringUtils::isValidFilename(value);
         case SUMO_ATTR_VTYPES:
             if (value.empty()) {
                 return true;
             } else {
-                return SUMOXMLDefinitions::isValidListOfTypeID(value);
+                return StringUtils::isValidListOfTypeID(value);
             }
         case SUMO_ATTR_NEXT_EDGES:
             if (value.empty()) {
                 return true;
             } else {
-                return SUMOXMLDefinitions::isValidListOfNetIDs(value);
+                return StringUtils::isValidListOfNetIDs(value);
             }
         case SUMO_ATTR_DETECT_PERSONS:
             if (value.empty()) {

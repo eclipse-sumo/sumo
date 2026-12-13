@@ -21,10 +21,11 @@
 /****************************************************************************/
 #include <config.h>
 
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/FileHelpers.h>
 #include <utils/common/StringUtils.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
+#include <utils/sysframe/XMLHelpers.h>
 
 #include "SUMOPolygon.h"
 
@@ -149,7 +150,7 @@ SUMOPolygon::writeXML(OutputDevice& out, bool geo) const {
     if (getShapeImgFile() != Shape::DEFAULT_IMG_FILE) {
         out.writeAttr(SUMO_ATTR_IMGFILE, getShapeImgFile());
     }
-    writeParams(out);
+    XMLHelpers::writeParams(out, *this);
     out.closeTag();
 }
 
