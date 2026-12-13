@@ -1,0 +1,10 @@
+<viewsettings>
+    <scheme name="trip37">
+        <vehicles vehicleMode="37" vehicleQuality="0" vehicle_exaggeration="3">
+            <colorScheme name="by time since departure" interpolated="0">
+                <entry color="19,73,151" threshold="0"/>
+                <entry color="173,41,83" threshold="15"/>
+            </colorScheme>
+        </vehicles>
+    </scheme>
+</viewsettings>
