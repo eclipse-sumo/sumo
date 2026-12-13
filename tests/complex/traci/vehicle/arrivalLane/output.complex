@@ -4,3 +4,9 @@ explicit 2
 first 0
 random lane valid True
 random lane stable True
+default arrival speed -1.0
+current arrival speed -1.0
+explicit arrival speed 5.5
+updated arrival speed 0.0
+arrival speed after rejected values 0.0
+current arrival speed -1.0
