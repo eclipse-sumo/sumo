@@ -1,3 +1,6 @@
+# Cartesian shapefile without projection metadata
+cartesian_guess_projection
+
 # testing hand drawn shape
 handmade
 
