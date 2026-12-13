@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-13T13:47:17.094427+00:00 by Eclipse SUMO netconvert v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <dlr-navteq-prefix value="elmar"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+        <dlr-navteq-output value="elmar_output"/>
+        <dlr-navteq.version value="7"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-362842.92,-5762911.73" convBoundary="0.00,0.00,411.84,11.30" origBoundary="1300200.000000,5200000.000000,1300800.000000,5200000.000000" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <edge id=":2_0" function="internal">
+        <lane id=":2_0_0" index="0" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="0.10" shape="137.28,7.53 137.28,7.53"/>
+    </edge>
+    <edge id=":3_0" function="internal">
+        <lane id=":3_0_0" index="0" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="0.10" shape="274.56,3.76 274.56,3.76"/>
+    </edge>
+
+    <edge id="100" from="1" to="2" priority="-4" spreadType="center">
+        <lane id="100_0" index="0" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="137.33" shape="0.00,11.30 137.28,7.53"/>
+        <param key="maxheight" value="3.25"/>
+        <param key="maxweight" value="5.5"/>
+        <param key="maxwidth" value="2.50"/>
+    </edge>
+    <edge id="101" from="2" to="3" priority="-4" spreadType="center">
+        <lane id="101_0" index="0" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="137.33" shape="137.28,7.53 274.56,3.76"/>
+        <param key="maxheight" value="3.4 m"/>
+        <param key="maxweight" value="7.5 t"/>
+        <param key="maxwidth" value="2.3 m"/>
+    </edge>
+    <edge id="102" from="3" to="4" priority="-4" spreadType="center">
+        <lane id="102_0" index="0" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="137.33" shape="274.56,3.76 411.84,0.00"/>
+        <param key="maxwidth" value="2.2"/>
+    </edge>
+
+    <junction id="1" type="dead_end" x="0.00" y="11.30" incLanes="" intLanes="" shape="0.04,12.90 -0.04,9.70"/>
+    <junction id="2" type="priority" x="137.28" y="7.53" incLanes="100_0" intLanes=":2_0_0" shape="137.32,9.13 137.24,5.93 137.32,9.13">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="3" type="priority" x="274.56" y="3.76" incLanes="101_0" intLanes=":3_0_0" shape="274.60,5.36 274.52,2.16 274.60,5.36">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="4" type="dead_end" x="411.84" y="0.00" incLanes="102_0" intLanes="" shape="411.80,-1.60 411.88,1.60"/>
+
+    <connection from="100" to="101" fromLane="0" toLane="0" via=":2_0_0" dir="s" state="M"/>
+    <connection from="101" to="102" fromLane="0" toLane="0" via=":3_0_0" dir="s" state="M"/>
+
+    <connection from=":2_0" to="101" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":3_0" to="102" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
