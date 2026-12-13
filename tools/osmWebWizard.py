@@ -27,6 +27,7 @@ import stat
 import traceback
 import webbrowser
 import datetime
+import csv
 import json
 import threading
 import subprocess
@@ -38,7 +39,9 @@ import ssl
 import collections
 import gettext
 from http.server import HTTPServer, SimpleHTTPRequestHandler
+from io import TextIOWrapper
 from urllib.parse import urlsplit, parse_qs
+from urllib.request import urlopen
 import time
 
 import osmGet
@@ -51,6 +54,8 @@ from webWizard.SimpleWebSocketServer import SimpleWebSocketServer, WebSocket
 
 SUMO_HOME = os.environ.get("SUMO_HOME", os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 DEFAULT_PORT = 8010
+GTFS_CATALOG_BASE = "https://files.mobilitydatabase.org/"
+GTFS_CATALOG_FIELDS = ("minimum_longitude", "minimum_latitude", "maximum_longitude", "maximum_latitude")
 DEFAULT_PT_MODES = "bus,tram,train,subway,light_rail,monorail,trolleybus,minibus,share_taxi,aerialway,ferry"
 
 try:
@@ -741,6 +746,10 @@ def get_parser():
                         help="Run non-interactively on '--osm-file' or '--bbox' and " +
                         "write output to the given directory.")
     parser.add_argument("--bbox", help="bounding box to retrieve in geo coordinates west,south,east,north.")
+    parser.add_argument("--list-gtfs-feeds", action="store_true",
+                        help="List public GTFS schedules for the selected bounding box as JSON.")
+    parser.add_argument("--gtfs-catalog", type=parser.data_file, fix_path=True,
+                        help="Read GTFS feed metadata from a local Mobility Database CSV.")
     parser.add_argument("-o", "--output", dest="outputDir",
                         help="Write output to the given folder rather than creating a name based on the timestamp")
     parser.add_argument("--address", default="", help="Address for the web socket or server.")
@@ -892,7 +901,61 @@ def data_to_args(data, baseDir=None):
     return args
 
 
+def parse_gtfs_bounds(values):
+    west, south, east, north = map(float, values)
+    if not (-180 <= west <= east <= 180 and -90 <= south <= north <= 90):
+        raise ValueError("invalid geographic bounds")
+    return west, south, east, north
+
+
+def find_gtfs_feeds(catalog, bounds):
+    reader = csv.DictReader(catalog)
+    bounds_fields = ["location.bounding_box." + field for field in GTFS_CATALOG_FIELDS]
+    required = {"id", "data_type", "provider", "status", "urls.latest", "urls.authentication_type", *bounds_fields}
+    if not required.issubset(reader.fieldnames or []):
+        raise ValueError("expected the Mobility Database v2 CSV columns")
+
+    west, south, east, north = bounds
+    feeds = []
+    for row in reader:
+        feed_id = row["id"]
+        url = (row["urls.latest"] or "").strip()
+        if (not feed_id or row["data_type"] != "gtfs" or row["status"] not in ("", "active")
+                or row["urls.authentication_type"] not in ("", "0") or not url.startswith(GTFS_CATALOG_BASE)):
+            continue
+        try:
+            feed_west, feed_south, feed_east, feed_north = parse_gtfs_bounds([row[field] for field in bounds_fields])
+        except (TypeError, ValueError):
+            continue
+        if feed_west <= east and west <= feed_east and feed_south <= north and south <= feed_north:
+            feeds.append({"id": feed_id, "provider": row["provider"], "url": url})
+    return sorted(feeds, key=lambda feed: feed["id"])
+
+
+def list_gtfs_feeds(options):
+    if options.bbox is None:
+        sys.exit("Error: --list-gtfs-feeds requires --bbox.")
+    try:
+        bounds = parse_gtfs_bounds(options.bbox.split(","))
+    except ValueError:
+        sys.exit("Error: --bbox must contain valid coordinates in west,south,east,north order.")
+    try:
+        if options.gtfs_catalog:
+            with open(options.gtfs_catalog, encoding="utf-8-sig", newline="") as catalog:
+                feeds = find_gtfs_feeds(catalog, bounds)
+        else:
+            with urlopen(GTFS_CATALOG_BASE + "feeds_v2.csv", timeout=20) as response:
+                with TextIOWrapper(response, encoding="utf-8-sig", newline="") as catalog:
+                    feeds = find_gtfs_feeds(catalog, bounds)
+    except (OSError, ValueError, csv.Error) as exc:
+        sys.exit("Error reading GTFS catalog: %s" % exc)
+    print(json.dumps(feeds, indent=2))
+
+
 def main(options):
+    if options.list_gtfs_feeds:
+        list_gtfs_feeds(options)
+        return
     if options.port is None:
         options.port = DEFAULT_PORT if options.remote else 0
     if options.testOutputDir is not None or options.bbox is not None or options.osmFile is not None:
