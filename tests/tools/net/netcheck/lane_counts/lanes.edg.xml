@@ -1,0 +1,14 @@
+<edges>
+    <edge id="entry" from="a" to="b" numLanes="1"/>
+    <edge id="wide" from="b" to="c" numLanes="4">
+        <lane index="3" allow="bus"/>
+    </edge>
+    <edge id="onward" from="c" to="d" numLanes="2">
+        <lane index="1" allow="bus"/>
+    </edge>
+    <edge id="spur" from="c" to="e" numLanes="1"/>
+    <edge id="reverse" from="c" to="b" numLanes="4"/>
+    <edge id="balanced" from="u" to="v" numLanes="2"/>
+    <edge id="left" from="v" to="x" numLanes="1"/>
+    <edge id="right" from="v" to="y" numLanes="1"/>
+</edges>
