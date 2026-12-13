@@ -74,7 +74,7 @@ MELSegment::MELSegment(const std::string& id,
     MESegment(id, parent, next, length, speed, idx, multiQueue, edgeType),
     // the gap only has to pass the vehicles that fit into the segment (the remaining length cannot be occupied)
     myJamLength(MAX2(1., floor(length / DEFAULT_VEH_LENGTH_WITH_GAP)) * DEFAULT_VEH_LENGTH_WITH_GAP) {
-    myGapTimes.resize(myQueues.size());
+    myGaps.resize(myQueues.size());
     myJamGapTimes.resize(myQueues.size(), -1);
 }
 
@@ -101,23 +101,20 @@ MELSegment::computeHeadway(Queue& /*q*/, const Queue& /*qNext*/, const MESegment
 
 void
 MELSegment::send(MEVehicle* veh, MESegment* const next, const int nextQIdx, SUMOTime time, const MSMoveReminder::Notification reason) {
-    GapTimes& gapTimes = myGapTimes[veh->getQueIndex()];
+    Gaps& gaps = myGaps[veh->getQueIndex()];
     // record time when the gap vacated by ego will reach the upstream end of the segment
     // gaps travel quickly in free flow (the number of gaps and vehicles stays below the segment capacity)
     // but they travel more slowly when queued (startupDelay)
-    const SUMOTime waveTime = (SUMOTime)(myJamLength * (double)(veh->getQueuingTimeLoss() > 0 ? myTau_jj : myTau_ff) / DEFAULT_VEH_LENGTH_WITH_GAP);
+    const bool queued = veh->getQueuingTimeLoss() > 0;
+    const SUMOTime waveTime = (SUMOTime)(myJamLength * (double)(queued ? myTau_jj : myTau_ff) / DEFAULT_VEH_LENGTH_WITH_GAP);
     // the entering vehicle needs this long to drive through the length that cannot be occupied
     const SUMOTime remainderTime = TIME2STEPS(MAX2(0., myLength - myJamLength) / myEdge.getSpeedLimit());
-    // Reclaim the expired prefix when the vector is full and at least half is expired.
-    if (gapTimes.times.size() == gapTimes.times.capacity() && gapTimes.firstActive > 0
-            && gapTimes.firstActive >= gapTimes.times.size() - gapTimes.firstActive) {
-        gapTimes.times.erase(gapTimes.times.begin(), gapTimes.times.begin() + gapTimes.firstActive);
-        gapTimes.firstActive = 0;
-    }
-    gapTimes.times.push_back(time + MAX2((SUMOTime)0, waveTime - remainderTime));
-    if (veh->getQueuingTimeLoss() > 0) {
+    myEdge.lock(); // the gui reads the gaps when drawing vehicles
+    gaps.insert(gaps.begin(), {time + MAX2((SUMOTime)0, waveTime - remainderTime), time, queued});
+    myEdge.unlock();
+    if (queued) {
         // gaps are inserted in order of departure, so this gap is the last one left by a queued vehicle
-        myJamGapTimes[veh->getQueIndex()] = gapTimes.times.back();
+        myJamGapTimes[veh->getQueIndex()] = gaps.front().arrival;
     }
     MESegment::send(veh, next, nextQIdx, time, reason);
 }
@@ -131,10 +128,9 @@ MELSegment::updateEntryBlockTime(SUMOTime time) {
         if (numGaps == 0) {
             continue;
         }
-        const GapTimes& gapTimes = myGapTimes[qIdx];
-        auto it = gapTimes.times.cbegin() + gapTimes.firstActive;
-        const auto end = gapTimes.times.cend();
-        SUMOTime unblockTime = *it;
+        // gaps are sorted by descending arrival time, the gap which reaches the upstream end first is at the back
+        const Gaps& gaps = myGaps[qIdx];
+        SUMOTime unblockTime = gaps.back().arrival;
         if (myJamGapTimes[qIdx] > time) {
             // While a jam discharges, the entering vehicle needs space in addition to the vehicles and the traveling gaps.
             numGaps++;
@@ -143,14 +139,15 @@ MELSegment::updateEntryBlockTime(SUMOTime time) {
             // time per vehicle). Since a gap only frees space once it has reached the upstream end, rounding would block
             // vehicles and cause phantom jams (#18684). The next vehicle cannot follow the entering vehicle before tau_ff
             // so gaps that arrive within this time are counted as arrived
-            while (it != end && *it <= time + myTau_ff) {
+            auto it = gaps.rbegin();
+            while (it != gaps.rend() && it->arrival <= time + myTau_ff) {
                 ++it;
                 numGaps--;
             }
-            if (it == end) {
+            if (it == gaps.rend()) {
                 continue;
             }
-            unblockTime = *it - myTau_ff;
+            unblockTime = it->arrival - myTau_ff;
         }
         if (q.getOccupancy() + (double)numGaps * DEFAULT_VEH_LENGTH_WITH_GAP > myQueueCapacity) {
             // segment is jammed because the empty spaces have not yet reached the upstream end.
@@ -172,54 +169,83 @@ MELSegment::hasTravelingGaps(int qIdx, SUMOTime time) const {
 }
 
 
+double
+MELSegment::getMinDistanceToEnd(int qIdx, double lengthAhead, SUMOTime time) const {
+    // a queued vehicle may only move into the space vacated by a departing vehicle once the start wave
+    // has reached the place where it waits (one jam spacing behind the vacated space).
+    // The distance grows with the number of waves that did not yet arrive so we search the smallest consistent distance
+    const double lengthToDist = myLength / myQueueCapacity;
+    double dist = lengthAhead * lengthToDist;
+    int waveNotArrived = 0;
+    while (true) {
+        const double distFraction = MIN2(1., (dist + DEFAULT_VEH_LENGTH_WITH_GAP * lengthToDist) / myJamLength);
+        int count = 0;
+        for (const Gap& gap : myGaps[qIdx]) {
+            if (gap.queued && gap.departure + (SUMOTime)(myJamLength * (double)myTau_jj / DEFAULT_VEH_LENGTH_WITH_GAP * distFraction) > time) {
+                count++;
+            }
+        }
+        if (count <= waveNotArrived) {
+            return dist;
+        }
+        waveNotArrived = count;
+        dist = (lengthAhead + (double)waveNotArrived * DEFAULT_VEH_LENGTH_WITH_GAP) * lengthToDist;
+    }
+}
+
+
 int
 MELSegment::numTravelingGaps(int qIdx, SUMOTime time) const {
-    GapTimes& gapTimes = myGapTimes[qIdx];
-    const auto size = gapTimes.times.size();
-    auto first = gapTimes.firstActive;
-    while (first < size && gapTimes.times[first] <= time) {
-        ++first;
+    Gaps& gaps = const_cast<Gaps&>(myGaps[qIdx]);
+    if (!gaps.empty() && gaps.back().arrival <= time) {
+        myEdge.lock(); // the gui reads the gaps when drawing vehicles
+        while (!gaps.empty() && gaps.back().arrival <= time) {
+            gaps.pop_back();
+        }
+        myEdge.unlock();
     }
-    gapTimes.firstActive = first;
-    return (int)(size - first);
+    return (int)gaps.size();
 }
 
 
 std::string
 MELSegment::getQueueExtraState(int qIdx) const {
-    const GapTimes& gapTimes = myGapTimes[qIdx];
-    // Keep the checkpoint order from the newest to the oldest gap.
-    const auto first = gapTimes.times.cbegin() + gapTimes.firstActive;
-    const auto end = gapTimes.times.cend();
-    std::string state;
-    for (auto it = end; it != first;) {
-        if (!state.empty()) {
-            state += ' ';
+    // three values per gap: arrival, departure, queued
+    const Gaps& gaps = myGaps[qIdx];
+    std::string result;
+    for (const Gap& gap : gaps) {
+        if (!result.empty()) {
+            result += " ";
         }
-        state += toString(*--it);
+        result += toString(gap.arrival);
+        result += " ";
+        result += toString(gap.departure);
+        result += gap.queued ? " 1" : " 0";
     }
-    if (first != end && myJamGapTimes[qIdx] >= *first) {
+    if (!gaps.empty() && myJamGapTimes[qIdx] >= gaps.back().arrival) {
         // a gap left by a queued vehicle is still traveling
-        state += " j" + toString(myJamGapTimes[qIdx]);
+        result += " j" + toString(myJamGapTimes[qIdx]);
     }
-    return state;
+    return result;
 }
 
 
 void
 MELSegment::loadQueueExtraState(int qIdx, const std::string& state, SUMOTime offset) {
-    GapTimes& gapTimes = myGapTimes[qIdx];
-    gapTimes.times.clear();
-    gapTimes.firstActive = 0;
+    Gaps& gaps = myGaps[qIdx];
+    gaps.clear();
     myJamGapTimes[qIdx] = -1;
+    std::vector<std::string> values;
     for (const std::string& t : StringTokenizer(state).getVector()) {
         if (t[0] == 'j') {
             myJamGapTimes[qIdx] = StringUtils::toLong(t.substr(1)) - offset;
         } else {
-            gapTimes.times.push_back(StringUtils::toLong(t) - offset);
+            values.push_back(t);
         }
     }
-    std::reverse(gapTimes.times.begin(), gapTimes.times.end());
+    for (int i = 0; i + 2 < (int)values.size(); i += 3) {
+        gaps.push_back({StringUtils::toLong(values[i]) - offset, StringUtils::toLong(values[i + 1]) - offset, values[i + 2] == "1"});
+    }
 }
 
 

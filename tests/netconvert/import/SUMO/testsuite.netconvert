@@ -35,6 +35,7 @@ traffic_light_actuated
 
 # handle shape, allow, disallow, type
 attributes
+curvature
 
 # dismiss vclass information
 dismiss-vclasses

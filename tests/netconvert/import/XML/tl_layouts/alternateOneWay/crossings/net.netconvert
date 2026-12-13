@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-01-07 09:56:03 by Eclipse SUMO netconvert Version v1_21_0+1697-7fb9a6a7246
+<!-- generated on 2026-12-11T08:43:52.373228+01:00 by Eclipse SUMO netconvert v1_29_0+0136-b6f4fba7ca0a
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -42,7 +42,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":A0_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="0.00,21.60 -1.20,20.80 -1.60,20.00 -1.20,19.20 0.00,18.40"/>
     </edge>
     <edge id=":A0_w0" function="walkingarea">
-        <lane id=":A0_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="0.00,16.80 0.00,14.80 0.00,25.20 0.00,23.20"/>
+        <lane id=":A0_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="0.00,14.80 0.00,25.20 -2.00,25.20 -2.00,14.80"/>
     </edge>
     <edge id=":B0_0" function="internal">
         <lane id=":B0_0_0" index="0" disallow="pedestrian" speed="13.89" length="4.00" shape="102.00,21.60 98.00,21.60"/>
@@ -141,7 +141,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":E0_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="400.00,18.40 401.20,19.20 401.60,20.00 401.20,20.80 400.00,21.60"/>
     </edge>
     <edge id=":E0_w0" function="walkingarea">
-        <lane id=":E0_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="400.00,23.20 400.00,25.20 400.00,14.80 400.00,16.80"/>
+        <lane id=":E0_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="400.00,25.20 400.00,14.80 402.00,14.80 402.00,25.20"/>
     </edge>
     <edge id=":bottom2_0" function="internal">
         <lane id=":bottom2_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="198.40,0.00 199.20,-1.20 200.00,-1.60 200.80,-1.20 201.60,0.00"/>
