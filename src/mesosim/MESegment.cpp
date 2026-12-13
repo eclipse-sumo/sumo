@@ -21,9 +21,12 @@
 
 #include <algorithm>
 #include <cmath>
+#include <iomanip>
 #include <limits>
+#include <sstream>
 #include <utils/common/StdDefs.h>
 #include <utils/common/StringTokenizer.h>
+#include <utils/common/StringUtils.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSJunction.h>
@@ -1096,7 +1099,25 @@ MESegment::getEventTime() const {
 
 void
 MESegment::saveState(OutputDevice& out) const {
-    bool write = false;
+    std::string linkState;
+    if (!myLinkBlockTimes.empty()) {
+        std::ostringstream states;
+        states << std::setprecision(std::numeric_limits<double>::max_digits10);
+        for (const MSLane* lane : myEdge.getLanes()) {
+            for (const MSLink* link : lane->getLinkCont()) {
+                const auto block = myLinkBlockTimes.find(link);
+                if (block == myLinkBlockTimes.end() || block->second.clearTime <= SIMSTEP - DELTA_T) {
+                    continue;
+                }
+                const FoeBlockInfo& info = block->second;
+                states << lane->getID() << ' ' << link->getViaLaneOrLane()->getID() << ' '
+                       << info.entryTime << ' ' << info.clearTime << ' ' << info.vehID << ' '
+                       << info.vTypeID << ' ' << info.speed << ' ';
+            }
+        }
+        linkState = states.str();
+    }
+    bool write = !linkState.empty();
     for (int i = 0; i < (int)myQueues.size(); i++) {
         if (myQueues[i].getBlockTime() != -1 || !myQueues[i].getVehicles().empty() || getQueueExtraState(i) != "") {
             write = true;
@@ -1105,6 +1126,9 @@ MESegment::saveState(OutputDevice& out) const {
     }
     if (write) {
         out.openTag(SUMO_TAG_SEGMENT).writeAttr(SUMO_ATTR_ID, getID());
+        if (!linkState.empty()) {
+            out.writeAttr(SUMO_ATTR_STATE, linkState, false, true);
+        }
         for (int i = 0; i < (int)myQueues.size(); i++) {
             const Queue& q = myQueues[i];
             out.openTag(SUMO_TAG_VIEWSETTINGS_VEHICLES);
@@ -1125,6 +1149,7 @@ MESegment::saveState(OutputDevice& out) const {
 void
 MESegment::clearState() {
     invalidateMesoPositions();
+    myLinkBlockTimes.clear();
     for (Queue& q : myQueues) {
         for (MEVehicle* veh : q.getModifiableVehicles()) {
             veh->invalidateMesoPosition();
@@ -1132,6 +1157,32 @@ MESegment::clearState() {
         q.getModifiableVehicles().clear();
     }
 }
+
+void
+MESegment::loadLinkBlockState(const std::string& state, SUMOTime offset) {
+    const std::vector<std::string> entries = StringTokenizer(state).getVector();
+    const size_t fields = 7;
+    if (entries.size() % fields != 0) {
+        throw ProcessError(TLF("Invalid junction clearance state for segment '%'.", getID()));
+    }
+    for (size_t i = 0; i < entries.size(); i += fields) {
+        const MSLane* from = MSLane::dictionary(entries[i]);
+        if (from == nullptr || &from->getEdge() != &myEdge) {
+            throw ProcessError(TLF("Unknown lane '%' in junction clearance state for segment '%'.", entries[i], getID()));
+        }
+        const auto& links = from->getLinkCont();
+        const auto link = std::find_if(links.begin(), links.end(), [&](const MSLink* candidateLink) {
+            return candidateLink->getViaLaneOrLane()->getID() == entries[i + 1];
+        });
+        if (link == links.end()) {
+            throw ProcessError(TLF("Unknown link to lane '%' in junction clearance state for segment '%'.", entries[i + 1], getID()));
+        }
+        myLinkBlockTimes[*link] = {StringUtils::toLong(entries[i + 2]) - offset,
+                                 StringUtils::toLong(entries[i + 3]) - offset,
+                                 entries[i + 4], entries[i + 5], StringUtils::toDouble(entries[i + 6])};
+    }
+}
+
 
 void
 MESegment::loadState(const std::vector<SUMOVehicle*>& vehs, const SUMOTime blockTime, const SUMOTime entryBlockTime, const int queIdx) {

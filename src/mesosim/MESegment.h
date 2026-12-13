@@ -479,6 +479,9 @@ public:
     /** @brief Remove all vehicles before quick-loading state */
     void clearState();
 
+    /// @brief Restore the saved clearance times for vehicles already on junctions.
+    void loadLinkBlockState(const std::string& state, SUMOTime offset);
+
     /** @brief Loads the state of this segment with the given parameters
      *
      * This method is called for every internal que the segment has.
