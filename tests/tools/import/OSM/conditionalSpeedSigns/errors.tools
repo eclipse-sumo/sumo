@@ -1,0 +1,3 @@
+Warning: Skipping speed limits on OSM way '300'. Found an unsupported speed qualifier.
+Warning: Skipping forward speed limits on OSM way '400'. Expected a daily clock range.
+Warning: Skipping backward speed limits on OSM way '400'. Expected a daily clock range.
