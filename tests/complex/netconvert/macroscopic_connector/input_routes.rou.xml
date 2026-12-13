@@ -1,0 +1,4 @@
+<routes>
+    <trip id="car" depart="0" from="west" to="east"/>
+    <trip id="districtCar" depart="10" fromTaz="start" toTaz="finish"/>
+</routes>
