@@ -41,6 +41,8 @@
 #include <utils/common/MsgHandler.h>
 #include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/RandHelper.h>
+#include <utils/common/StringTokenizer.h>
+#include <utils/common/StringUtils.h>
 #include "MEVehicle.h"
 #include "MELoop.h"
 #include <microsim/MSStop.h>
@@ -1069,6 +1071,39 @@ MESegment::getEventTime() const {
         return result;
     }
     return -1;
+}
+
+
+std::string
+MESegment::getQueueExtraState(int qIdx) const {
+    const Queue& queue = myQueues[qIdx];
+    const SUMOTime departBlockTime = queue.getDepartBlockTime();
+    if (!queue.isUpstreamJammed()) {
+        // Keep only times that may still affect headway or the parallel departure window.
+        const SUMOTime parallelWindowBound = myQueues.size() == 1 && myLength > 0.
+                                            ? (SUMOTime)std::ceil(myCapacity / myLength) : 1;
+        if (departBlockTime <= SIMSTEP - MAX2(DELTA_T, parallelWindowBound)) {
+            return "";
+        }
+    }
+    return "d" + toString(departBlockTime) + (queue.isUpstreamJammed() ? " 1" : " 0");
+}
+
+
+void
+MESegment::loadQueueExtraState(int qIdx, const std::string& state, SUMOTime offset) {
+    // The d prefix identifies the departure state of a classic meso queue.
+    if (state.empty() || state.front() != 'd') {
+        return;
+    }
+    StringTokenizer tokens(state);
+    if (tokens.size() != 2) {
+        throw ProcessError(TLF("Invalid departure state for queue % on segment '%'.", qIdx, getID()));
+    }
+    const SUMOTime departBlockTime = StringUtils::toLong(tokens.next().substr(1));
+    Queue& queue = myQueues[qIdx];
+    queue.setDepartBlockTime(departBlockTime == SUMOTime_MIN ? SUMOTime_MIN : departBlockTime - offset);
+    queue.setUpstreamJammed(StringUtils::toBool(tokens.next()));
 }
 
 
