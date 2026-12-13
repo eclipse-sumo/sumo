@@ -26,6 +26,7 @@
 
 #include <vector>
 #include <map>
+#include <optional>
 #include <string>
 #include <unordered_map>
 #include <iostream>
@@ -322,8 +323,16 @@ public:
         return myEdgeType;
     }
 
-    /** @brief Returns the type of the edge
-     */
+    /// @brief Sets explicit curvature in inverse metres.
+    void setCurvature(double curvature) {
+        myCurvature = curvature;
+    }
+
+    double getCurvature() const {
+        return myCurvature;
+    }
+
+    /// @brief Returns the routing type of the edge.
     const std::string& getRoutingType() const {
         return myRoutingType.empty() ? myEdgeType : myRoutingType;
     }
@@ -354,6 +363,14 @@ public:
         return myDistance != 0;
     }
     /// @}
+
+    /// @brief Sets the explicit grade in percent in the driving direction.
+    void setGrade(double grade);
+
+    /// @brief Returns the slope in degrees when the edge supplies an explicit grade.
+    std::optional<double> getGradeSlope() const {
+        return myGradeSlope;
+    }
 
     /**@brief Sets the crossed edge ids for a crossing edge
      *
@@ -1009,11 +1026,17 @@ protected:
     /// @brief the routing type of the edge (used to look up vType and vClass specific routing preferences)
     std::string myRoutingType;
 
+    /// @brief Explicit curvature (1/m), or zero for geometry-based curvature.
+    double myCurvature = 0;
+
     /// @brief the priority of the edge (used during network creation)
     const int myPriority;
 
     /// @brief the kilometrage/mileage at the start of the edge
     const double myDistance;
+
+    /// @brief Explicit slope in degrees, converted from percent on loading.
+    std::optional<double> myGradeSlope;
 
     /// Edge width [m]
     double myWidth;
