@@ -194,6 +194,7 @@
         <tls.guess-signals.slack value="0" type="INT" help="Number of uncontrolled entry edges to accept and still consider the central node as a traffic light"/>
         <tls.cycle.time value="90" type="INT" help="Use INT as cycle duration"/>
         <tls.green.time value="31" synonymes="traffic-light-green" deprecated="traffic-light-green" type="INT" help="Use INT as green phase duration"/>
+        <tls.tram-green.time value="0" type="INT" help="Cap tram-only green phases at INT seconds (0 disables the cap)"/>
         <tls.yellow.min-decel value="3" synonymes="D min-decel" deprecated="min-decel" type="FLOAT" help="Defines smallest vehicle deceleration"/>
         <tls.yellow.patch-small value="false" synonymes="patch-small-tyellow" deprecated="patch-small-tyellow" type="BOOL" help="Given yellow times are patched even if being too short"/>
         <tls.yellow.time value="-1" synonymes="traffic-light-yellow" deprecated="traffic-light-yellow" type="INT" help="Set INT as fixed time for yellow phase durations"/>
