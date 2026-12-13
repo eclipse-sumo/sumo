@@ -135,16 +135,24 @@ This leads to an exponential distribution of insertion time headways between veh
 When using the option **--route-file**, an output file with valid vehicle routes will be
 generated. This works by automatically calling
 [duarouter](../duarouter.md) in the background to turn the random
-trips into routes and automatically discard disconnected trips. It may
-be necessary to increase the number of generated random trips to account
-for a fraction disconnected, discarded trips.
+trips into routes and automatically discard disconnected trips. When enough
+samples pass validation, the tool samples again and uses reachable pairs to
+make up the requested demand.
+
+Warnings such as `No connection between edge 'a' and edge 'b' found` refer to
+sampled trips that the router rejected. Connectivity depends on the direction
+and permissions of lane connections. This can prevent a route between
+opposing edges of the same road when the turnaround connection is missing.
+Use **--error-log** {{DT_STR}} to retain details from the first validation pass
+even when resampling produces the requested number of valid routes. When
+using **--weights-prefix**, check the reported source and destination edges
+against the custom weight files.
 
 Sometimes it is desirable to obtain validated trips rather than routes
 (i.e. to make use of [one-shot route
 assignment](../Demand/Dynamic_User_Assignment.md#oneshot-assignment)).
-In this case the additional option **--validate** may be used to generate validated
-trips (by first generating valid routes and then converting them back
-into trips).
+Validation is enabled by default. It generates routes and uses the results
+to keep reachable trips. Use **--no-validate** to skip this check.
 
 ## Generating vehicles with additional parameters
 

@@ -15,3 +15,9 @@ units_and_zones
 
 # maxspeed:forward > maxspeed > maxspeed:type precedence independent of tag order
 precedence
+
+# per-lane maxspeed:lanes* import (#6879)
+maxspeed_lanes
+
+# per-lane maxspeed:lanes* import with --lefthand (#6879)
+maxspeed_lanes_lefthand

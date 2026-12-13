@@ -32,7 +32,7 @@
 #include <utils/common/StringBijection.h>
 #include <utils/common/RGBColor.h>
 #include <utils/foxtools/fxheader.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 
 #include "GUIGlObjectTypes.h"
 

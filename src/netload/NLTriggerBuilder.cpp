@@ -48,7 +48,7 @@
 #include <utils/common/WrappingCommand.h>
 #include <utils/common/RGBColor.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/xml/XMLSubSys.h>
 #include "NLHandler.h"
 #include "NLTriggerBuilder.h"
