@@ -100,7 +100,7 @@ def stop():
     '''
     Stop the PlatoonManager
     '''
-    global _mgr, _mgr_listenerID
+    global _mgr
     if _mgr is not None:
         _mgr.stop()
         traci.removeStepListener(_mgr_listenerID)
@@ -111,7 +111,6 @@ def update():
     '''
     Function called each simulation step. Only to be used for SUMO version < 1.0
     '''
-    global _mgr, warn
     if _mgr is not None:
         _mgr.step()
     else:
@@ -123,24 +122,18 @@ def getAveragePlatoonLength():
     '''
     Get average platoon length from simpla.PlatoonManager
     '''
-    global _mgr, warn
     if _mgr is not None:
         return _mgr.getAveragePlatoonLength()
-    else:
-        raise SimplaException("call simpla.load(<config_file>) before simpla.getAveragePlatoonLength()!")
-    return 0
+    raise SimplaException("call simpla.load(<config_file>) before simpla.getAveragePlatoonLength()!")
 
 
 def getAveragePlatoonSpeed():
     '''
     Get average platoon speed from simpla.PlatoonManager
     '''
-    global _mgr, warn
     if _mgr is not None:
         return _mgr.getAveragePlatoonSpeed()
-    else:
-        raise SimplaException("call simpla.load(<config_file>) before simpla.getAveragePlatoonLength()!")
-    return 0
+    raise SimplaException("call simpla.load(<config_file>) before simpla.getAveragePlatoonLength()!")
 
 
 def getPlatoonIDList(edgeID):
@@ -149,12 +142,9 @@ def getPlatoonIDList(edgeID):
 
     Get the platoon IDs (positive numbers) currently present on the edge given by its ID
     '''
-    global _mgr, warn
     if _mgr is not None:
         return _mgr.getPlatoonIDList(edgeID)
-    else:
-        raise SimplaException("call simpla.load(<config_file>) before simpla.getPlatoonIDList()!")
-    return []
+    raise SimplaException("call simpla.load(<config_file>) before simpla.getPlatoonIDList()!")
 
 
 def getPlatoonLeaderIDList():
@@ -163,12 +153,9 @@ def getPlatoonLeaderIDList():
 
     Get the platoon leader vehicle IDs of all platoons managed by simpla
     '''
-    global _mgr, warn
     if _mgr is not None:
         return _mgr.getPlatoonLeaderIDList()
-    else:
-        raise SimplaException("call simpla.load(<config_file>) before simpla.getPlatoonLeaderIDList()!")
-    return []
+    raise SimplaException("call simpla.load(<config_file>) before simpla.getPlatoonLeaderIDList()!")
 
 
 def getPlatoonInfo(platoonID):
@@ -179,12 +166,9 @@ def getPlatoonInfo(platoonID):
     Returns a dict with statistical information about the platoon given by its (numerical) ID.
     If the platoon has been dissolved, the dict is empty.
     '''
-    global _mgr, warn
     if _mgr is not None:
         return _mgr.getPlatoonInfo(platoonID)
-    else:
-        raise SimplaException("call simpla.load(<config_file>) before simpla.getPlatoonInfo()!")
-    return 0
+    raise SimplaException("call simpla.load(<config_file>) before simpla.getPlatoonInfo()!")
 
 
 def getPlatoonID(vehicleID):
@@ -195,9 +179,6 @@ def getPlatoonID(vehicleID):
     Returns the platoon ID the vehicle given by its ID belongs too. If the vehicle does not belong to
     any platoon, -1 is returned.
     '''
-    global _mgr, warn
     if _mgr is not None:
         return _mgr.getPlatoonID(vehicleID)
-    else:
-        raise SimplaException("call simpla.load(<config_file>) before simpla.getPlatoonID()!")
-    return 0
+    raise SimplaException("call simpla.load(<config_file>) before simpla.getPlatoonID()!")

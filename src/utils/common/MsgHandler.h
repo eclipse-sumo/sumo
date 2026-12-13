@@ -27,7 +27,7 @@
 #include <map>
 #include <utils/common/StringUtils.h>
 #include <utils/common/Translation.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 
 
 // ===========================================================================
@@ -101,8 +101,20 @@ public:
     ///@brief set up gettext stuff
     static void setupI18n(const std::string& locale = "");
 
-    ///@brief init output options
-    static void initOutputOptions();
+    /// @brief enable/disable timestamps in log output
+    static void setWriteTimestamps(bool enable) {
+        myWriteTimestamps = enable;
+    }
+
+    /// @brief enable/disable process id in log output
+    static void setWriteProcessId(bool enable) {
+        myWriteProcessId = enable;
+    }
+
+    /// @brief add a message which is repeated at the end if errors occurred
+    void addInitialMessage(const std::string& msg) {
+        myInitialMessages.push_back(msg);
+    }
 
     /// @brief Removes pending handler
     static void cleanupOnEnd();
