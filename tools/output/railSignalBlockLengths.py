@@ -20,11 +20,13 @@ import csv
 from decimal import Decimal
 from math import isfinite
 from pathlib import Path
+import sys
 import xml.etree.ElementTree as ET
 from xml.sax import SAXException
 
-import sumolib
-from sumolib.files import selection
+sys.path.append(str(Path(__file__).resolve().parent.parent))
+import sumolib  # noqa
+from sumolib.files import selection  # noqa
 
 
 def rail_signals(block_file):
