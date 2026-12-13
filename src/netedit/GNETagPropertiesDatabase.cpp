@@ -7194,6 +7194,16 @@ GNETagPropertiesDatabase::fillCommonStopAttributes(GNETagProperties* tagProperti
                                GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
                                TL("List of elements that can board the vehicle before it may continue"));
 
+    new GNEAttributeProperties(tagProperties, SUMO_ATTR_BOARDING_CLASSES,
+                               GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::DEFAULTVALUE,
+                               GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
+                               TL("Person vehicle classes allowed to board at this stop"), "all");
+
+    new GNEAttributeProperties(tagProperties, SUMO_ATTR_UNBOARDING_CLASSES,
+                               GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::DEFAULTVALUE,
+                               GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
+                               TL("Person vehicle classes allowed to leave at this stop"), "all");
+
     auto parking = new GNEAttributeProperties(tagProperties, SUMO_ATTR_PARKING,
             GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::DISCRETE | GNEAttributeProperties::Property::DEFAULTVALUE,
             GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,

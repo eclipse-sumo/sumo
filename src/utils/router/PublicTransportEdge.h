@@ -45,8 +45,10 @@ private:
     };
 
 public:
-    PublicTransportEdge(const std::string id, int numericalID, const IntermodalEdge<E, L, N, V>* entryStop, const E* endEdge, const std::string& line, const double length) :
-        IntermodalEdge<E, L, N, V>(line + ":" + (id != "" ? id : endEdge->getID()), numericalID, endEdge, line, length), myEntryStop(entryStop) { }
+    PublicTransportEdge(const std::string& id, int numericalID, const IntermodalEdge<E, L, N, V>* entryStop,
+                        const IntermodalEdge<E, L, N, V>* exitStop, const std::string& line, double length, int pattern) :
+        IntermodalEdge<E, L, N, V>(line + ":" + id, numericalID, exitStop->getEdge(), line, length),
+        myEntryStop(entryStop), myExitStop(exitStop), myPattern(pattern) { }
 
     bool includeInRoute(bool /* allEdges */) const {
         return true;
@@ -58,6 +60,14 @@ public:
 
     const IntermodalEdge<E, L, N, V>* getEntryStop() const {
         return myEntryStop;
+    }
+
+    const IntermodalEdge<E, L, N, V>* getExitStop() const {
+        return myExitStop;
+    }
+
+    int getPTPattern() const override {
+        return myPattern;
     }
 
     bool hasSchedule(const SUMOTime begin) const {
@@ -155,5 +165,7 @@ public:
 private:
     std::multimap<SUMOTime, Schedule> mySchedules;
     const IntermodalEdge<E, L, N, V>* const myEntryStop;
+    const IntermodalEdge<E, L, N, V>* const myExitStop;
+    const int myPattern;
 
 };

@@ -240,15 +240,13 @@ MSBaseVehicle::getUpcomingEdgeIDs() const {
 
 
 bool
-MSBaseVehicle::stopsAt(MSStoppingPlace* stop) const {
+MSBaseVehicle::stopsAt(MSStoppingPlace* stop, SUMOVehicleClass personClass) const {
     if (stop == nullptr) {
         return false;
     }
     for (const MSStop& s : myStops) {
-        if (s.busstop == stop
-                || s.containerstop == stop
-                || s.parkingarea == stop
-                || s.chargingStation == stop) {
+        if ((s.busstop == stop || s.containerstop == stop || s.parkingarea == stop || s.chargingStation == stop)
+                && (personClass == SVC_IGNORING || (s.pars.unboardingClasses & personClass) != 0)) {
             return true;
         }
     }
@@ -256,9 +254,10 @@ MSBaseVehicle::stopsAt(MSStoppingPlace* stop) const {
 }
 
 bool
-MSBaseVehicle::stopsAtEdge(const MSEdge* edge) const {
+MSBaseVehicle::stopsAtEdge(const MSEdge* edge, SUMOVehicleClass personClass) const {
     for (const MSStop& s : myStops) {
-        if (&s.lane->getEdge() == edge) {
+        if (&s.lane->getEdge() == edge
+                && (personClass == SVC_IGNORING || (s.pars.unboardingClasses & personClass) != 0)) {
             return true;
         }
     }
@@ -888,9 +887,12 @@ MSBaseVehicle::allowsBoarding(const MSTransportable* t) const {
     } else if (!t->isPerson() && getContainerNumber() >= getVehicleType().getContainerCapacity()) {
         return false;
     }
-    if (isStopped() && myStops.begin()->pars.permitted.size() > 0
-            && myStops.begin()->pars.permitted.count(t->getID()) == 0) {
-        return false;
+    if (isStopped()) {
+        const SUMOVehicleParameter::Stop& stop = myStops.front().pars;
+        if ((t->isPerson() && (stop.boardingClasses & t->getVClass()) == 0)
+                || (!stop.permitted.empty() && stop.permitted.count(t->getID()) == 0)) {
+            return false;
+        }
     }
     MSDevice_Taxi* taxiDevice = static_cast<MSDevice_Taxi*>(getDevice(typeid(MSDevice_Taxi)));
     if (taxiDevice != nullptr) {
