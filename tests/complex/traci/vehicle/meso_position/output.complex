@@ -1,0 +1,2 @@
+Without interpolation both positions stay at the segment start.
+Interpolated Cartesian and lane positions advance within the same segment.
