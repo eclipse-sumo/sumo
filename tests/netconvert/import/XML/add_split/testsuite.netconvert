@@ -92,6 +92,9 @@ double_split_attach
 # split a two-way road with a common node and attach an existing edge by reusing an existing node id for the split node
 double_split_attach_existing
 
+# define a workZone with alternating one-way flow
+4split_workZone
+
 # see #3905
 pos0
 

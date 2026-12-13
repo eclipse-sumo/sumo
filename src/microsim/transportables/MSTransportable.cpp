@@ -640,9 +640,7 @@ MSTransportable::setJunctionModelParameter(const std::string& key, const std::st
 double
 MSTransportable::getSlope() const {
     const MSEdge* edge = getEdge();
-    const double ep = getEdgePos();
-    const double gp = edge->getLanes()[0]->interpolateLanePosToGeometryPos(ep);
-    return edge->getLanes()[0]->getShape().slopeDegreeAtOffset(gp);
+    return edge->getLanes()[0]->getSlopeAtPosition(getEdgePos());
 }
 
 
