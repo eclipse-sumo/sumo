@@ -422,6 +422,14 @@ class VehicleDomain(VTypeDomain):
         """
         return self._getUniversal(tc.VAR_ARRIVALPOS, vehID)
 
+    def getArrivalLane(self, vehID):
+        """getArrivalLane(string) -> integer
+
+        Returns the planned lane index on the vehicle's arrival edge,
+        or -1 if no lane index is resolved.
+        """
+        return self._getUniversal(tc.VAR_ARRIVALLANE, vehID)
+
     def getCO2Emission(self, vehID):
         """getCO2Emission(string) -> double
 

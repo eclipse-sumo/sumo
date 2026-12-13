@@ -266,6 +266,11 @@ Vehicle::getArrivalPos(const std::string& vehID) {
     return Helper::getVehicle(vehID)->getArrivalPos();
 }
 
+int
+Vehicle::getArrivalLane(const std::string& vehID) {
+    return Helper::getVehicle(vehID)->getArrivalLane();
+}
+
 double
 Vehicle::getLateralLanePosition(const std::string& vehID) {
     MSBaseVehicle* veh = Helper::getVehicle(vehID);
@@ -2936,6 +2941,8 @@ Vehicle::handleVariable(const std::string& objID, const int variable, VariableWr
             return wrapper->wrapDouble(objID, variable, getLanePosition(objID));
         case VAR_ARRIVALPOS:
             return wrapper->wrapDouble(objID, variable, getArrivalPos(objID));
+        case VAR_ARRIVALLANE:
+            return wrapper->wrapInt(objID, variable, getArrivalLane(objID));
         case VAR_LANEPOSITION_LAT:
             return wrapper->wrapDouble(objID, variable, getLateralLanePosition(objID));
         case VAR_CO2EMISSION:

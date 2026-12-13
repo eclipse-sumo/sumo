@@ -178,6 +178,11 @@ Vehicle::getArrivalPos(const std::string& vehID) {
     return Dom::getDouble(libsumo::VAR_ARRIVALPOS, vehID);
 }
 
+int
+Vehicle::getArrivalLane(const std::string& vehID) {
+    return Dom::getInt(libsumo::VAR_ARRIVALLANE, vehID);
+}
+
 double
 Vehicle::getLateralLanePosition(const std::string& vehID) {
     return Dom::getDouble(libsumo::VAR_LANEPOSITION_LAT, vehID);
