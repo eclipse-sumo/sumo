@@ -69,7 +69,7 @@ def run_current_binary(options, binary):
                 performance = result.find("performance")
                 runs.append({
                     "wall_seconds": round(wall_time, 6),
-                    "simulation_seconds": float(performance.get("duration")),
+                    "simulation_seconds": sumolib.miscutils.parseTime(performance.get("duration")),
                     "vehicle_updates_per_second": float(performance.get("vehicleUpdatesPerSecond")),
                     "person_updates_per_second": float(performance.get("personUpdatesPerSecond")),
                     "vehicles_inserted": int(result.find("vehicles").get("inserted")),
