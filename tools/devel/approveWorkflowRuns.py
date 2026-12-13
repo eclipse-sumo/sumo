@@ -37,8 +37,8 @@ API = "https://api.github.com"
 
 # maximum number of parallel macOS jobs of a pull request run (the macos-wheels build is followed by the test jobs)
 MACOS_JOBS = {"macos": 1, "macos-wheels": 4}
-# Linux and Windows PR test shards run in parallel after their build jobs.
-OTHER_JOBS = {"linux": 4, "windows": 6}
+# Native and wheel PR test shards run in parallel after their build jobs.
+OTHER_JOBS = {"linux": 4, "windows": 6, "linux-wheels": 4, "windows-wheels": 4}
 
 
 def parse_args():
