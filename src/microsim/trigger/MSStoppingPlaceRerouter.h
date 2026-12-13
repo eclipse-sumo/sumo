@@ -27,7 +27,7 @@
 #include <utils/common/Named.h>
 #include <utils/common/SUMOTime.h>
 #include <utils/router/SUMOAbstractRouter.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSStop.h>
 #include <microsim/MSStoppingPlace.h>

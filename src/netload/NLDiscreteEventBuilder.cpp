@@ -22,7 +22,7 @@
 /****************************************************************************/
 #include <config.h>
 
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <microsim/MSNet.h>
 #include <microsim/actions/Command_SaveTLSState.h>
 #include <microsim/actions/Command_SaveTLSSwitches.h>
@@ -33,7 +33,7 @@
 #include <microsim/traffic_lights/MSTrafficLightLogic.h>
 #include <utils/common/FileHelpers.h>
 #include <utils/common/UtilExceptions.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include "NLDiscreteEventBuilder.h"
 
 

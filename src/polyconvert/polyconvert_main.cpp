@@ -37,7 +37,7 @@
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/ToString.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/importio/LineReader.h>
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/geom/GeomConvHelper.h>

@@ -29,7 +29,7 @@
 #include <utils/common/StdDefs.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/StringBijection.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 
 
 // ===========================================================================
