@@ -1,0 +1,46 @@
+# OpenStreetMap review
+
+Review category is **unclassified**.
+
+Check the map, the imported network and the simulation configuration.
+
+## SUMO diagnostic (log line 2)
+
+    Error: Check edge '100', lane '200_0', junction '2', lane ':2_0_0', lane '200_00' and edge '999'.
+
+## SUMO network elements
+
+    edge 100
+    edge 999
+    lane 200_0
+    lane :2_0_0
+    lane 200_00
+    junction 2
+
+## Source map features
+
+- [node 2](https://www.openstreetmap.org/node/2), extract version 2 (matching SUMO junction ID).
+- [node 4](https://www.openstreetmap.org/node/4), extract version 1 (selected OSM ID).
+- [way 100](https://www.openstreetmap.org/way/100), extract version 3 (SUMO origId).
+- [way 200](https://www.openstreetmap.org/way/200), extract version 4 (SUMO origId).
+
+Unresolved identifiers
+
+    edge 999
+    lane :2_0_0
+
+## Observation
+
+Record the mapped fact that needs review.
+
+## Independent evidence
+
+Record what you verified and how.
+
+## Review on OpenStreetMap
+
+Supply a location with `--latitude` and `--longitude` to pin the map.
+
+Check for duplicate notes. If current evidence confirms a map issue, make a manual correction or write a concise note for a mapper.
+
+Source map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
