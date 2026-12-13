@@ -67,10 +67,15 @@ const char* const SERVICE_CONNECTORS_OPTION = "osm.service-road-connectors";
 
 bool
 isServiceConnectorAccessTag(const std::string& key) {
-    const std::string_view root = std::string_view(key).substr(0, key.find(':'));
+    const std::string_view tag(key);
+    const std::string_view root = tag.substr(0, tag.find(':'));
+    if (root == "oneway") {
+        const std::string_view directionTag = tag.substr(0, tag.find(':', root.size() + 1));
+        return directionTag == "oneway:conditional" || directionTag == "oneway:vehicle"
+               || directionTag == "oneway:motor_vehicle" || directionTag == "oneway:motorcar";
+    }
     return root == "access" || root == "vehicle" || root == "motor_vehicle" || root == "motorcar"
-           || key == "barrier" || key == "noexit"
-           || key == "oneway:vehicle" || key == "oneway:motor_vehicle" || key == "oneway:motorcar";
+           || key == "barrier" || key == "noexit";
 }
 
 bool

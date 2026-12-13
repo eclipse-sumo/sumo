@@ -71,7 +71,7 @@ Rationale:
 
 ### Service road connectors
 
-The default typemap limits motor traffic on service roads to deliveries. Enable **--osm.service-road-connectors** to also allow passenger cars on an unrestricted `highway=service` way when both ends meet roads that already allow passenger cars. The option respects one-way rules and excludes service subtypes, mapped barriers, and ways or nodes with restricted vehicle access.
+The default typemap limits motor traffic on service roads to deliveries. Enable **--osm.service-road-connectors** to also allow passenger cars on an unrestricted `highway=service` way when both ends meet roads that already allow passenger cars. The option respects one-way rules and excludes service subtypes, mapped barriers, and ways or nodes with restricted vehicle access or a conditional one-way rule for passenger traffic.
 
 ### Recommended Typemaps
 
