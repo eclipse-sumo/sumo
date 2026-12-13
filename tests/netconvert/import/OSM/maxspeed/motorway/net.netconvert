@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-08-01 13:22:21 by Eclipse SUMO netconvert Version v1_24_0+0105-e209ab84cb0
+<!-- generated on 2026-12-11T08:43:59.209921+01:00 by Eclipse SUMO netconvert v1_29_0+0136-b6f4fba7ca0a
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -14,7 +14,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
-        <type-files value="/scr1/sumo/data/typemap/osmNetconvert.typ.xml,/scr1/sumo/data/typemap/osmNetconvertPedestrians.typ.xml"/>
+        <type-files value="/home/micha/sumo/data/typemap/osmNetconvert.typ.xml,/home/micha/sumo/data/typemap/osmNetconvertPedestrians.typ.xml"/>
         <osm-files value="osm.xml"/>
     </input>
 
@@ -293,7 +293,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":449332864_1_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="15.14" length="6.75" shape="474.34,1350.09 475.41,1351.74 476.38,1352.70 477.55,1353.48 479.21,1354.61"/>
     </edge>
     <edge id=":52677760_w0" function="walkingarea">
-        <lane id=":52677760_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.40" width="3.00" shape="1858.48,1434.86 1857.98,1437.81 1860.04,1425.59 1859.54,1428.54"/>
+        <lane id=":52677760_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.40" width="3.00" shape="1857.98,1437.81 1860.04,1425.59 1862.99,1426.08 1860.94,1438.31"/>
     </edge>
     <edge id=":52677943_0" function="internal">
         <lane id=":52677943_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="19.44" length="0.31" shape="657.38,1220.72 657.08,1220.65"/>

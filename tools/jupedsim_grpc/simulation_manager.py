@@ -17,6 +17,7 @@
 
 import jupedsim_pb2
 import dataclasses
+import math
 import os
 import sys
 import threading
@@ -31,13 +32,6 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 # Needed to dump agent parameters in debug mode to generate a standalone script.
 _TUPLE_KEYS = ("position", "orientation", "desired_direction", "velocity")
-
-
-def _geometry_construction(polygon):
-    """Render a stored shapely.Polygon back into its construction code."""
-    boundary = list(polygon.exterior.coords)
-    holes = [list(interior.coords) for interior in polygon.interiors]
-    return f"shapely.Polygon({boundary!r}, holes={holes!r})"
 
 
 def _render_model_kwargs(param_dict):
@@ -108,15 +102,59 @@ def _describe_params(cls):
     return params
 
 
+class _WaitingSet:
+    """Emulation of the NotifiableWaitingSet which was removed in JuPedSim 2.0.
+
+    The waiting set is represented by a single waypoint around all slots (so only one floor
+    field is needed, however many slots there are). While inactive, agents just walk through
+    it as in JuPedSim 1.x. While active, agents heading for it get the next free slot reserved
+    (the agents beyond the capacity queue at the last slot) and are put on a route ending in
+    the waypoint. Only inside the waypoint they are steered to their slot (steering is much
+    slower in JuPedSim 2.0 and not used outside). Agents which have reached their slot are
+    parked: they are put back on the route to the waypoint and get a desired speed of zero,
+    so that they are no longer steered. They are released to the target following the waiting
+    set on their original route once the waiting set gets inactive again.
+    """
+    # same value as in the JuPedSim 1.x implementation
+    COMPLETION_DISTANCE = 1.
+    PARK_DISTANCE = 0.3
+
+    def __init__(self, target, slots, area, area_route):
+        self.target = target
+        self.slots = slots
+        self.area = area  # prepared polygon of the waypoint
+        self.area_route = area_route  # route ending in the waypoint
+        self.active = False
+        self.owners = [None] * len(slots)  # agent id per slot
+        self.held = {}  # agent_id -> [original route, slot index reserved for the agent]
+        self.steered = {}  # agent_id -> slot index the agent is currently steered to
+        self.parked = {}  # agent_id -> desired speed before parking
+
+    def remove(self, agent_id):
+        if self.held.pop(agent_id, None) is not None and agent_id in self.owners:
+            self.owners[self.owners.index(agent_id)] = None
+        self.steered.pop(agent_id, None)
+        self.parked.pop(agent_id, None)
+
+    def arrived(self, agent_id, location):
+        x, y = self.slots[self.held[agent_id][1]]
+        return (location.x - x) ** 2 + (location.y - y) ** 2 <= self.COMPLETION_DISTANCE ** 2
+
+
 class SimulationManager:
     def __init__(self, debug=False, sqlite=False):
         self._geometry_id_counter = 0
         self._simulation_id_counter = 0
-        self._region = None  # main region for the geometry, only needed for JPS >= 2.0
-        self._geometries = {}  # geometry_id -> shapely.Polygon
+        self._region = None  # main region for the geometry
+        self._geometries = {}  # geometry_id -> jps.Geometry (shapely.Polygon for JuPedSim 1.x)
+        self._bounds = {}  # geometry_id -> (width, height) of the boundary
         self._simulations = {}  # sim_id -> jps.Simulation
         self._agents = {}  # agent_id -> simulation_id
+        self._routes = {}  # (simulation_id, journey_id) -> list of stage ids
+        self._waiting_sets = {}  # simulation_id -> {stage_id -> _WaitingSet}
         self._stages = {}  # stage_id (waypoint or exit) -> simulation_id
+        # (simulation_id, x, y, distance) -> stage_id, shared because every target costs a floor field
+        self._waypoints = {}
         self._lock = threading.Lock()
         self._debug = debug
         self._scripts = {}  # sim_id -> SimulationScript
@@ -129,14 +167,9 @@ class SimulationManager:
     def _write_geometry(self, script, geometry_id):
         """Emit a geometry's construction once per simulation script."""
         if geometry_id not in script.written_geometries:
-            script.written_geometries.add(geometry_id)
-            if jps.__version__ >= '2':
-                script.write("geo_builder = jps.GeometryBuilder()")
-                script.write(f'region = geo_builder.add_region(polygon=shapely.from_wkt("{
-                             self._region.polygon().as_wkt()}"), height=0.0)')
-                script.write(f"geometry_{geometry_id} = geo_builder.build()")
-            else:
-                script.write(f"geometry_{geometry_id} = {_geometry_construction(self._geometries[geometry_id])}")
+            script.write("geo_builder = jps.GeometryBuilder()")
+            script.write(f'region = geo_builder.add_region(polygon=shapely.from_wkt("{self._region.polygon().as_wkt()}"), height=0.0)')  # noqa
+            script.write(f"geometry_{geometry_id} = geo_builder.build()")
 
     def generate_geometry_id(self):
         with self._lock:
@@ -156,27 +189,28 @@ class SimulationManager:
                 return None, "each obstacle needs at least 3 points"
         geometry_id = self.generate_geometry_id()
         polygon = shapely.Polygon(boundary, holes=obstacles)
-        if jps.__version__ >= '2':
-            geo_builder = jps.GeometryBuilder()
-            self._region = geo_builder.add_region(polygon=polygon, height=0.0)
-            self._geometries[geometry_id] = geo_builder.build()
-        else:
-            self._geometries[geometry_id] = polygon
+        minx, miny, maxx, maxy = polygon.bounds
+        self._bounds[geometry_id] = (maxx - minx, maxy - miny)
+        geo_builder = jps.GeometryBuilder()
+        self._region = geo_builder.add_region(polygon=polygon, height=0.0)
+        self._geometries[geometry_id] = geo_builder.build()
         return dict(geometry_id=geometry_id), None
 
     def switch_geometry(self, simulation_id, geometry_id):
-        if (simulation := self._simulations.get(simulation_id, None)) is None:
-            return None, f"simulation ID {simulation_id} unknown"
-        if (geometry := self._geometries.get(geometry_id, None)) is None:
-            return None, f"geometry ID {geometry_id} unknown"
-        try:
-            simulation.switch_geometry(geometry)
-        except RuntimeError as e:
-            return None, str(e)
-        if (script := self._script(simulation_id)) is not None:
-            self._write_geometry(script, geometry_id)
-            script.write(f"simulation.switch_geometry(geometry_{geometry_id})")
-        return {}, None
+        return None, f"switching geometries is not supported by JuPedSim {jps.__version__}"
+
+    def _adapt_model_parameters(self, model_class, param_dict):
+        """Map the (JuPedSim 1.x) model parameters sent by SUMO to the current model classes."""
+        if model_class == 'GeneralizedCentrifugalForceModel':
+            if (geometry_repulsion := param_dict.pop("strength_geometry_repulsion", None)) is not None:
+                param_dict["strength_wall_repulsion"] = geometry_repulsion
+        elif model_class == 'CollisionFreeSpeedModel':
+            # TODO model names and parameters changed
+            #  the old CollisionFreeSpeedModel is now CollisionFreeSpeedModelTordeux2016
+            #  and the new CollisionFreeSpeedModel has all parameters per agent
+            #  maybe we should store the parameters here and reuse them at agent creation
+            param_dict = {}
+        return param_dict
 
     def create_simulation(
         self, geometry_id, model_class, delta_t, parameters=None
@@ -192,19 +226,10 @@ class SimulationManager:
         param_dict = {}
         if parameters is not None:
             param_dict = json_format.MessageToDict(parameters)
-        if jps.__version__ >= '2':
-            if model_class == 'GeneralizedCentrifugalForceModel':
-                if (geometry_repulsion := param_dict.pop("strength_geometry_repulsion", None)) is not None:
-                    param_dict["strength_wall_repulsion"] = geometry_repulsion
-            elif model_class == 'CollisionFreeSpeedModel':
-                # TODO model names and parameters changed
-                #  the old CollisionFreeSpeedModel is now CollisionFreeSpeedModelTordeux2016
-                #  and the new CollisionFreeSpeedModel has all parameters per agent
-                #  maybe we should store the parameters here and reuse them at agent creation
-                param_dict = {}
+        param_dict = self._adapt_model_parameters(model_class, param_dict)
         # The model class is a dataclass; unset parameters keep their defaults.
         try:
-            model = jps_model_cls(**param_dict)
+            jps_model_cls(**param_dict)
         except TypeError as e:
             return None, str(e)
         simulation_id = self.generate_simulation_id()
@@ -215,12 +240,12 @@ class SimulationManager:
                 every_nth_frame=10,
                 commit_every_nth_write=1,
             )
-        self._simulations[simulation_id] = jps.Simulation(
-            model=model,
-            geometry=geometry,
-            dt=delta_t,
-            trajectory_writer=writer,
-        )
+        try:
+            simulation, extra_args = self._construct_simulation(
+                jps_model_cls, param_dict, geometry, delta_t, writer, self._floorfield_cell_size(geometry_id))
+        except Exception as e:  # noqa: BLE001 the error is reported to the client
+            return None, str(e)
+        self._simulations[simulation_id] = simulation
         if self._debug:
             script_file = self._debug
             if self._scripts:
@@ -230,9 +255,33 @@ class SimulationManager:
             self._write_geometry(script, geometry_id)
             script.write(
                 f"model = jps.{model_class}({_render_model_kwargs(param_dict)})",
-                f"simulation = jps.Simulation(model=model, geometry=geometry_{geometry_id}, dt={delta_t!r})\n"
+                f"simulation = jps.Simulation(model=model, geometry=geometry_{geometry_id}, dt={delta_t!r}{extra_args})\n"  # noqa
             )
         return dict(simulation_id=simulation_id), None
+
+    # JuPedSim refuses floor fields with more than 100000000 cells. But every target (waypoint, waiting set,
+    # ...) gets its own field of about 4 bytes per cell and about 1s per 25M cells, so large geometries run
+    # out of memory long before. Therefore the cell size is chosen such that the field has at most
+    # _MAX_FLOORFIELD_CELLS cells.
+    _MAX_FLOORFIELD_CELLS = 60000000
+
+    def _floorfield_cell_size(self, geometry_id):
+        """Returns the cell size for the geometry or None for the JuPedSim default."""
+        width, height = self._bounds.get(geometry_id, (0., 0.))
+        size = math.sqrt(width * height / self._MAX_FLOORFIELD_CELLS)
+        return math.ceil(size * 100) / 100 if size > jps.FloorfieldOptions().cell_size else None
+
+    def _construct_simulation(self, jps_model_cls, param_dict, geometry, delta_t, writer, cell_size=None):
+        """Create the simulation, returns it and the additional constructor arguments for the debug script."""
+        kwargs = {}
+        if cell_size is not None:
+            kwargs["floorfield_options"] = jps.FloorfieldOptions(cell_size=cell_size)
+        simulation = jps.Simulation(model=jps_model_cls(**param_dict), geometry=geometry,
+                                    dt=delta_t, trajectory_writer=writer, **kwargs)
+        return simulation, f", floorfield_options=jps.FloorfieldOptions(cell_size={cell_size!r})" if kwargs else ""
+
+    def get_version(self):
+        return dict(version=str(jps.__version__)), None
 
     def get_model_classes(self):
         # Reflect model classes and their parameters from JuPedSim.
@@ -270,42 +319,24 @@ class SimulationManager:
             if key in param_dict and isinstance(param_dict[key], float):
                 param_dict[key] = int(param_dict[key])
 
-        if jps.__version__ >= '2':
-            journey_id = param_dict.pop("journey_id")
-            param_dict.pop("stage_id")
-            position = param_dict.pop("position")
-            if agent_model_class == "SocialForceModel":
-                # TODO we should probably calculate a proper velocity vector instead
-                param_dict.pop("orientation", None)
-            # Create model state
-            jps_model_state_cls = getattr(
-                jps, f"{agent_model_class}State"
-            )
-            agent_state = jps_model_state_cls(**param_dict)
-            agent_id = simulation.add_agent(self._region.at(
-                *position), route=simulation.route(journey_id), state=agent_state).id
-        else:
-            # Create model parameters
-            jps_model_param_cls = getattr(
-                jps, f"{agent_model_class}AgentParameters"
-            )
-            agent_params = jps_model_param_cls(**param_dict)
-            agent_id = simulation.add_agent(agent_params)
+        journey_id = param_dict.pop("journey_id")
+        param_dict.pop("stage_id")
+        position = param_dict.pop("position")
+        if agent_model_class == "SocialForceModel":
+            # TODO we should probably calculate a proper velocity vector instead
+            param_dict.pop("orientation", None)
+        jps_model_state_cls = getattr(jps, f"{agent_model_class}State")
+        agent_state = jps_model_state_cls(**param_dict)
+        agent_id = simulation.add_agent(self._region.at(*position), route=simulation.route(journey_id),
+                                        state=agent_state).id
         self._agents[agent_id] = simulation_id
         if (script := self._script(simulation_id)) is not None:
-            if jps.__version__ >= '2':
-                script.write(
-                    f"agent_{agent_id} = simulation.add_agent(region.at({position[0]}, {position[1]}),"
-                    f"route=simulation.route({journey_id}),"
-                    f"state=jps.{agent_model_class}State("
-                    f"{_render_agent_kwargs(param_dict)}))"
-                )
-            else:
-                script.write(
-                    f"agent_{agent_id} = simulation.add_agent("
-                    f"jps.{agent_model_class}AgentParameters("
-                    f"{_render_agent_kwargs(param_dict)}))"
-                )
+            script.write(
+                f"agent_{agent_id} = simulation.add_agent(region.at({position[0]}, {position[1]}),"
+                f"route=simulation.route({journey_id}),"
+                f"state=jps.{agent_model_class}State("
+                f"{_render_agent_kwargs(param_dict)}))"
+            )
         return dict(agent_id=agent_id), None
 
     def remove_agents(self, simulation_id, agent_ids):
@@ -313,11 +344,10 @@ class SimulationManager:
             return None, f"simulation ID {simulation_id} unknown"
         # mark_agent_for_removal defers actual removal to the next iterate.
         for agent_id in agent_ids:
+            for waiting_set in self._waiting_sets.get(simulation_id, {}).values():
+                waiting_set.remove(agent_id)
             try:
-                if jps.__version__ >= '2':
-                    simulation.mark_agent_for_removal(simulation.agent(agent_id))
-                else:
-                    simulation.mark_agent_for_removal(agent_id)
+                simulation.mark_agent_for_removal(simulation.agent(agent_id))
             except RuntimeError as e:
                 return None, str(e)
         if (script := self._script(simulation_id)) is not None:
@@ -332,13 +362,17 @@ class SimulationManager:
     ):
         if (simulation := self._simulations.get(simulation_id, None)) is None:
             return None, f"simulation ID {simulation_id} unknown"
+        for waiting_set in self._waiting_sets.get(simulation_id, {}).values():
+            waiting_set.remove(agent_id)
         try:
-            simulation.switch_agent_journey(agent_id, journey_id, stage_id)
+            simulation.agent(agent_id).reroute(route=simulation.route(journey_id),
+                                               first_target=simulation.target(stage_id))
         except RuntimeError as e:
             return None, str(e)
         if (script := self._script(simulation_id)) is not None:
             script.write(
-                f"simulation.switch_agent_journey(agent_{agent_id}, journey_{journey_id}, stage_{stage_id})"
+                f"agent_{agent_id}.reroute(route=simulation.route(journey_{journey_id}), "
+                f"first_target=simulation.target(stage_{stage_id}))"
             )
         return {}, None
 
@@ -350,10 +384,7 @@ class SimulationManager:
         ring = list(region)
         if ring[0] != ring[-1]:  # agents_in_polygon wants a closed ring
             ring.append(ring[0])
-        if jps.__version__ >= '2':
-            agent_ids = [a.id for a in simulation.agents_in_polygon(ring, region=self._region)]
-        else:
-            agent_ids = simulation.agents_in_polygon(ring)
+        agent_ids = [a.id for a in simulation.agents_in_polygon(ring, region=self._region)]
         return dict(agent_ids=agent_ids), None
 
     def get_desired_speed_of_agents(self, simulation_id, agent_ids):
@@ -362,7 +393,7 @@ class SimulationManager:
         speeds = {}
         try:
             for agent_id in agent_ids:
-                speeds[agent_id] = simulation.agent(agent_id).model.desired_speed
+                speeds[agent_id] = simulation.agent(agent_id).state.desired_speed
         except (RuntimeError, AttributeError) as e:
             return None, str(e)
         return dict(desired_speeds=speeds), None
@@ -372,146 +403,196 @@ class SimulationManager:
             return None, f"simulation ID {simulation_id} unknown"
         try:
             for agent_id, speed in desired_speeds.items():
-                if jps.__version__ >= '2':
-                    simulation.agent(agent_id).state.desired_speed = speed
-                else:
-                    simulation.agent(agent_id).model.desired_speed = speed
+                simulation.agent(agent_id).state.desired_speed = speed
         except (RuntimeError, AttributeError) as e:
             return None, str(e)
         if (script := self._script(simulation_id)) is not None:
             for agent_id, speed in desired_speeds.items():
-                if jps.__version__ >= '2':
-                    script.write(f"agent_{agent_id}.state.desired_speed = {speed!r}")
-                else:
-                    script.write(f"simulation.agent(agent_{agent_id}).model.desired_speed = {speed!r}")
+                script.write(f"agent_{agent_id}.state.desired_speed = {speed!r}")
         return {}, None
 
     def add_journey(self, simulation_id, stage_ids):
         if (simulation := self._simulations.get(simulation_id, None)) is None:
             return None, f"simulation ID {simulation_id} unknown"
-        if jps.__version__ >= '2':
-            rt = [simulation.target(id) for id in stage_ids]
-            route = [jps.FixedTransition(source, target) for source, target in zip([jps.AGENT_LOCATION] + rt, rt)]
-            journey_id = simulation.add_route(route).id
-        else:
-            journey = jps.JourneyDescription(stage_ids=stage_ids)
-            for i in range(1, len(stage_ids)):
-                journey.set_transition_for_stage(stage_ids[i-1], jps.Transition.create_fixed_transition(stage_ids[i]))
-            journey_id = simulation.add_journey(journey)
+        rt = [simulation.target(id) for id in stage_ids]
+        route = [jps.FixedTransition(source, target) for source, target in zip([jps.AGENT_LOCATION] + rt, rt)]
+        journey_id = simulation.add_route(route).id
+        self._routes[(simulation_id, journey_id)] = list(stage_ids)
         if (script := self._script(simulation_id)) is not None:
             stages = ", ".join(f"stage_{s}" for s in stage_ids)
-            if jps.__version__ >= '2':
-                lines = [f"rt = [simulation.target(id) for id in [{stages}]]",
-                         "route = [jps.FixedTransition(source, target) for source, target in zip([jps.AGENT_LOCATION] + rt, rt)]",
-                         f"journey_{journey_id} = simulation.add_route(route).id"]
-            else:
-                lines = [f"journey_description_{journey_id} = jps.JourneyDescription(stage_ids=[{stages}])"]
-                for i in range(1, len(stage_ids)):
-                    lines.append(
-                        f"journey_description_{journey_id}"
-                        f".set_transition_for_stage(stage_{stage_ids[i - 1]}, "
-                        f"jps.Transition.create_fixed_transition("
-                        f"stage_{stage_ids[i]}))"
-                    )
-                lines.append(
-                    f"journey_{journey_id} = simulation.add_journey(journey_description_{journey_id})"
-                )
-            script.write(*lines)
+            script.write(f"rt = [simulation.target(id) for id in [{stages}]]",
+                         "route = [jps.FixedTransition(source, target) for source, target in zip([jps.AGENT_LOCATION] + rt, rt)]",  # noqa
+                         f"journey_{journey_id} = simulation.add_route(route).id")
         return dict(journey_id=journey_id), None
 
     def add_waypoint_stage(self, simulation_id, x, y, distance):
         if (simulation := self._simulations.get(simulation_id, None)) is None:
             return None, f"simulation ID {simulation_id} unknown"
-        if jps.__version__ >= '2':
-            wp = [(jps.circle_to_polygon(center=(x, y), radius=distance), self._region)]
-            waypoint_id = simulation.add_target(jps.Waypoint(wp)).id
-        else:
-            waypoint_id = simulation.add_waypoint_stage((x, y), distance)
+        key = (simulation_id, x, y, distance)
+        if (waypoint_id := self._waypoints.get(key)) is not None:
+            return dict(stage_id=waypoint_id), None
+        wp = [(jps.circle_to_polygon(center=(x, y), radius=distance), self._region)]
+        waypoint_id = simulation.add_target(jps.Waypoint(wp)).id
         self._stages[waypoint_id] = simulation_id
+        self._waypoints[key] = waypoint_id
         if (script := self._script(simulation_id)) is not None:
-            if jps.__version__ >= '2':
-                script.write(f"wp = [(jps.circle_to_polygon(center=({x!r}, {y!r}), radius={distance!r}), region)]")
-                script.write(f"stage_{waypoint_id} = simulation.add_target(jps.Waypoint(wp)).id")
-            else:
-                script.write(f"stage_{waypoint_id} = simulation.add_waypoint_stage(({x!r}, {y!r}), {distance!r})")
+            script.write(f"wp = [(jps.circle_to_polygon(center=({x!r}, {y!r}), radius={distance!r}), region)]")
+            script.write(f"stage_{waypoint_id} = simulation.add_target(jps.Waypoint(wp)).id")
         return dict(stage_id=waypoint_id), None
-
-    def add_exit_stage(self, simulation_id, polygon):
-        if (simulation := self._simulations.get(simulation_id, None)) is None:
-            return None, f"simulation ID {simulation_id} unknown"
-        if len(polygon) < 3:
-            return None, "exit polygon needs at least 3 points"
-        stage_id = simulation.add_exit_stage(polygon)
-        self._stages[stage_id] = simulation_id
-        if (script := self._script(simulation_id)) is not None:
-            script.write(
-                f"stage_{stage_id} = simulation.add_exit_stage({polygon!r})"
-            )
-        return dict(stage_id=stage_id), None
 
     def add_waiting_set_stage(self, simulation_id, points):
         if (simulation := self._simulations.get(simulation_id, None)) is None:
             return None, f"simulation ID {simulation_id} unknown"
         if len(points) < 1:
             return None, "waiting set needs at least 1 point"
-        stage_id = simulation.add_waiting_set_stage(points)
+        area = shapely.MultiPoint(points).convex_hull.buffer(_WaitingSet.COMPLETION_DISTANCE)
+        target = simulation.add_target(jps.Waypoint([(area, self._region)]))
+        stage_id = target.id
+        area_route = simulation.add_route([jps.FixedTransition(jps.AGENT_LOCATION, target)])
+        shapely.prepare(area)
+        self._waiting_sets.setdefault(simulation_id, {})[stage_id] = _WaitingSet(target, points, area, area_route)
         self._stages[stage_id] = simulation_id
         if (script := self._script(simulation_id)) is not None:
             script.write(
-                f"stage_{stage_id} = simulation.add_waiting_set_stage({points!r})"
+                f'wp = [(shapely.from_wkt("{area.wkt}"), region)]',
+                f"stage_{stage_id} = simulation.add_target(jps.Waypoint(wp)).id  # waiting set {points!r}",
+                "simulation.add_route([jps.FixedTransition(jps.AGENT_LOCATION, "
+                f"simulation.target(stage_{stage_id}))])"
             )
         return dict(stage_id=stage_id), None
+
+    def _steer(self, simulation, simulation_id, waiting_set, agent_id, slot_index):
+        x, y = waiting_set.slots[slot_index]
+        simulation.agent(agent_id).reroute(steer_to=self._region.at(x, y))
+        waiting_set.steered[agent_id] = slot_index
+        if (script := self._script(simulation_id)) is not None:
+            script.write(f"agent_{agent_id}.reroute(steer_to=region.at({x!r}, {y!r}))")
+
+    def _park(self, simulation, simulation_id, waiting_set, agent_id):
+        agent = simulation.agent(agent_id)
+        waiting_set.parked[agent_id] = agent.state.desired_speed
+        agent.reroute(route=waiting_set.area_route)
+        agent.state.desired_speed = 0.
+        if (script := self._script(simulation_id)) is not None:
+            script.write(f"agent_{agent_id}.reroute(route=simulation.route({waiting_set.area_route.id}))",
+                         f"agent_{agent_id}.state.desired_speed = 0.")
+
+    def _release(self, simulation, simulation_id, stage_id, waiting_set):
+        """Send all agents held by the waiting set back to their route."""
+        for agent_id, (route, _) in waiting_set.held.items():
+            try:
+                agent = simulation.agent(agent_id)
+            except KeyError:
+                continue
+            if (speed := waiting_set.parked.get(agent_id)) is not None:
+                agent.state.desired_speed = speed
+                if (script := self._script(simulation_id)) is not None:
+                    script.write(f"agent_{agent_id}.state.desired_speed = {speed!r}")
+            next_stage = stage_id
+            if waiting_set.arrived(agent_id, agent.location):
+                stage_ids = self._routes.get((simulation_id, route.id), [])
+                if stage_id not in stage_ids[:-1]:
+                    # the waiting set ends the route, the agent stays where it is
+                    continue
+                next_stage = stage_ids[stage_ids.index(stage_id) + 1]
+            agent.reroute(route=route, first_target=simulation.target(next_stage))
+            if (script := self._script(simulation_id)) is not None:
+                script.write(f"agent_{agent_id}.reroute(route=simulation.route({route.id}), "
+                             f"first_target=simulation.target(stage_{next_stage}))")
+        waiting_set.held.clear()
+        waiting_set.steered.clear()
+        waiting_set.parked.clear()
+        waiting_set.owners = [None] * len(waiting_set.slots)
+
+    def _update_waiting_sets(self, simulation, simulation_id, active):
+        """Hold all agents heading for one of the active waiting sets (stage_id -> _WaitingSet)
+        and reserve the free slots for the held agents without a slot, closest agent first."""
+        for agent in simulation.agents():
+            if agent.leaving:
+                continue
+            target = agent.current_target
+            if isinstance(target, jps.RouteTarget) and target.id in active and agent.id not in active[target.id].held:
+                waiting_set = active[target.id]
+                waiting_set.held[agent.id] = [agent.route, None]
+                # stop in the waypoint instead of walking on along the original route
+                agent.reroute(route=waiting_set.area_route)
+                if (script := self._script(simulation_id)) is not None:
+                    script.write(f"agent_{agent.id}.reroute(route=simulation.route({waiting_set.area_route.id}))")
+        for waiting_set in active.values():
+            free = [index for index, owner in enumerate(waiting_set.owners) if owner is None]
+            waiting = [agent_id for agent_id in waiting_set.held if agent_id not in waiting_set.owners]
+            if free and waiting:
+                x, y = waiting_set.slots[0]
+                distances = {}
+                for agent_id in waiting:
+                    try:
+                        location = simulation.agent(agent_id).location
+                        distances[agent_id] = (location.x - x) ** 2 + (location.y - y) ** 2
+                    except KeyError:
+                        waiting_set.remove(agent_id)
+                waiting = sorted(distances, key=distances.get)
+                for index, agent_id in zip(free, waiting):
+                    waiting_set.owners[index] = agent_id
+                    waiting_set.held[agent_id][1] = index
+                waiting = waiting[len(free):]
+            for agent_id in waiting:
+                waiting_set.held[agent_id][1] = len(waiting_set.slots) - 1
+            self._steer_held(simulation, simulation_id, waiting_set)
+
+    def _steer_held(self, simulation, simulation_id, waiting_set):
+        """Steer the held agents inside the waypoint to their slot and park those which arrived."""
+        for agent_id, (_, slot_index) in list(waiting_set.held.items()):
+            if slot_index is None or agent_id in waiting_set.parked:
+                continue
+            try:
+                location = simulation.agent(agent_id).location
+            except KeyError:
+                waiting_set.remove(agent_id)
+                continue
+            if waiting_set.steered.get(agent_id) != slot_index:
+                if shapely.contains_xy(waiting_set.area, location.x, location.y):
+                    self._steer(simulation, simulation_id, waiting_set, agent_id, slot_index)
+                continue
+            x, y = waiting_set.slots[slot_index]
+            if (agent_id in waiting_set.owners and
+                    (location.x - x) ** 2 + (location.y - y) ** 2 <= waiting_set.PARK_DISTANCE ** 2):
+                self._park(simulation, simulation_id, waiting_set, agent_id)
 
     def set_waiting_set_state(self, simulation_id, stage_id, state):
         if (simulation := self._simulations.get(simulation_id, None)) is None:
             return None, f"simulation ID {simulation_id} unknown"
-        jps_state = (
-            jps.WaitingSetState.ACTIVE
-            if state == jupedsim_pb2.ACTIVE
-            else jps.WaitingSetState.INACTIVE
-        )
-        try:
-            simulation.get_stage(stage_id).state = jps_state
-        except (RuntimeError, AttributeError) as e:
-            return None, str(e)
-        if (script := self._script(simulation_id)) is not None:
-            state_name = (
-                "ACTIVE" if state == jupedsim_pb2.ACTIVE else "INACTIVE"
-            )
-            script.write(
-                f"simulation.get_stage(stage_{stage_id}).state = jps.WaitingSetState.{state_name}"
-            )
+        if (waiting_set := self._waiting_sets.get(simulation_id, {}).get(stage_id)) is None:
+            return None, f"waiting set {stage_id} unknown"
+        active = state == jupedsim_pb2.ACTIVE
+        if active != waiting_set.active:
+            waiting_set.active = active
+            if not active:
+                self._release(simulation, simulation_id, stage_id, waiting_set)
         return {}, None
 
     def get_waiting_set_state(self, simulation_id, stage_id):
         if (simulation := self._simulations.get(simulation_id, None)) is None:
             return None, f"simulation ID {simulation_id} unknown"
-        try:
-            proxy = simulation.get_stage(stage_id)
-            proto_state = (
-                jupedsim_pb2.ACTIVE
-                if proxy.state == jps.WaitingSetState.ACTIVE
-                else jupedsim_pb2.INACTIVE
-            )
-            return dict(
-                state=proto_state,
-                count_waiting=proxy.count_waiting(),
-                count_targeting=proxy.count_targeting(),
-            ), None
-        except (RuntimeError, AttributeError) as e:
-            return None, str(e)
+        if (waiting_set := self._waiting_sets.get(simulation_id, {}).get(stage_id)) is None:
+            return None, f"waiting set {stage_id} unknown"
+        targeting = sum(1 for agent in simulation.agents()
+                        if isinstance(agent.current_target, jps.RouteTarget)
+                        and agent.current_target.id == stage_id and agent.id not in waiting_set.held)
+        waiting = sum(1 for agent_id in waiting_set.owners if agent_id is not None and
+                      waiting_set.arrived(agent_id, simulation.agent(agent_id).location))
+        return dict(
+            state=jupedsim_pb2.ACTIVE if waiting_set.active else jupedsim_pb2.INACTIVE,
+            count_waiting=waiting,
+            count_targeting=targeting + len(waiting_set.held) - waiting,
+        ), None
 
     def get_core_properties_of_all_agents(self, simulation_id):
         if (simulation := self._simulations.get(simulation_id, None)) is None:
             return None, f"simulation ID {simulation_id} unknown"
         properties = {}
         for agent in simulation.agents():
-            if jps.__version__ >= '2':
-                position = agent.location.xy
-                orientation = getattr(agent.state, "orientation", (1, 0))
-            else:
-                position = agent.position
-                orientation = agent.orientation
+            position = agent.location.xy
+            orientation = getattr(agent.state, "orientation", (1, 0))
             properties[agent.id] = jupedsim_pb2.AgentCoreProperties(
                 position=jupedsim_pb2.Point(x=position[0], y=position[1]),
                 orientation=jupedsim_pb2.Point(x=orientation[0], y=orientation[1]),
@@ -523,7 +604,13 @@ class SimulationManager:
             return None, f"simulation ID {simulation_id} unknown"
         if count < 1:
             count = 1
-        if (script := self._script(simulation_id)) is not None:
+        script = self._script(simulation_id)
+        # the state of the waiting sets can only change between calls of iterate and we assume
+        # that agents do not reach a waiting set in the same SUMO step they started heading for it
+        active = {stage_id: ws for stage_id, ws in self._waiting_sets.get(simulation_id, {}).items() if ws.active}
+        if active:
+            self._update_waiting_sets(simulation, simulation_id, active)
+        if script is not None:
             script.write(f"simulation.iterate(count={count})")
         simulation.iterate(count=count)
         return {}, None
