@@ -43,3 +43,6 @@ siding_crossing
 # 
 # in this case the order of the signals is rotated
 siding_crossing2
+
+# Reuse a deadlock hint for a nine-train circuit with repeated visits.
+circle_9veh
