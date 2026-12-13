@@ -25,7 +25,7 @@
 #include <microsim/MSNet.h>
 #include <microsim/MSVehicle.h>
 #include <microsim/MSGlobals.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/emissions/PollutantsInterface.h>
 #include "MSAmitranTrajectories.h"
 

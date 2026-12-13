@@ -170,7 +170,7 @@ GNEParametersDialog::ParametersValues::onCmdSetAttribute(FXObject* obj, FXSelect
     for (int i = 0; i < (int)myParameterRows.size(); i++) {
         if (myParameterRows.at(i)->keyField == obj) {
             // change color of text field depending if key is valid or empty
-            if (myParameterRows.at(i)->keyField->getText().empty() || SUMOXMLDefinitions::isValidParameterKey(myParameterRows.at(i)->keyField->getText().text())) {
+            if (myParameterRows.at(i)->keyField->getText().empty() || StringUtils::isValidParameterKey(myParameterRows.at(i)->keyField->getText().text())) {
                 myParameterRows.at(i)->keyField->setTextColor(GUIDesignTextColorBlack);
             } else {
                 myParameterRows.at(i)->keyField->setTextColor(GUIDesignTextColorRed);
@@ -242,7 +242,7 @@ void
 GNEParametersDialog::ParametersValues::ParameterRow::enableRow(const std::string& parameter, const std::string& value) const {
     // restore color and enable key field
     keyField->setText(parameter.c_str());
-    if (parameter.empty() || SUMOXMLDefinitions::isValidParameterKey(parameter)) {
+    if (parameter.empty() || StringUtils::isValidParameterKey(parameter)) {
         keyField->setTextColor(GUIDesignTextColorBlack);
     } else {
         keyField->setTextColor(GUIDesignTextColorRed);
@@ -444,7 +444,7 @@ GNEParametersDialog::ParametersOperations::GNEParameterHandler::myStartElement(i
                     std::string key = attrs.getString(SUMO_ATTR_KEY);
                     std::string value = attrs.getString(SUMO_ATTR_VALUE);
                     // check that parsed values are correct
-                    if (!SUMOXMLDefinitions::isValidParameterKey(key)) {
+                    if (!StringUtils::isValidParameterKey(key)) {
                         if (key.size() == 0) {
                             WRITE_WARNING(TL("Key of Parameter cannot be empty"));
                         } else {
@@ -519,7 +519,7 @@ GNEParametersDialog::onCmdAccept(FXObject*, FXSelector, void*) {
             // open warning Box
             GNEWarningBasicDialog(myApplicationWindow, this, TL("Empty Parameter key"), TL("Parameters with empty keys aren't allowed"));
             return 1;
-        } else if (!SUMOXMLDefinitions::isValidParameterKey(editedParameter.first)) {
+        } else if (!StringUtils::isValidParameterKey(editedParameter.first)) {
             // open warning Box
             GNEWarningBasicDialog(myApplicationWindow, this, TL("Invalid Parameter key"), TL("There are keys with invalid characters"));
             return 1;

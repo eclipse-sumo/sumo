@@ -26,7 +26,7 @@
 #include <microsim/MSVehicle.h>
 #include <utils/common/SUMOTime.h>
 #include <utils/common/ToString.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include "MSMeanData_Amitran.h"
 #include <limits>
 
