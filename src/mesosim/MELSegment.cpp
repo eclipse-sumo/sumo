@@ -253,10 +253,12 @@ MELSegment::loadQueueExtraState(int qIdx, const std::string& state, SUMOTime off
     gaps.records.clear();
     gaps.firstActive = 0;
     myJamGapTimes[qIdx] = -1;
+    bool loadedJamGapTime = false;
     std::vector<std::string> values;
     for (const std::string& t : StringTokenizer(state).getVector()) {
         if (t[0] == 'j') {
             myJamGapTimes[qIdx] = StringUtils::toLong(t.substr(1)) - offset;
+            loadedJamGapTime = true;
         } else {
             values.push_back(t);
         }
@@ -269,6 +271,15 @@ MELSegment::loadQueueExtraState(int qIdx, const std::string& state, SUMOTime off
     };
     // Older checkpoints may store gaps in vehicle departure order.
     if (!std::is_sorted(gaps.records.begin(), gaps.records.end(), descending)) {
+        if (!loadedJamGapTime) {
+            // Departure-ordered checkpoints may omit the marker when a queued gap overtakes another gap.
+            const auto queued = std::find_if(gaps.records.cbegin(), gaps.records.cend(), [](const Gap& gap) {
+                return gap.queued;
+            });
+            if (queued != gaps.records.cend()) {
+                myJamGapTimes[qIdx] = queued->arrival;
+            }
+        }
         std::stable_sort(gaps.records.begin(), gaps.records.end(), descending);
     }
     std::reverse(gaps.records.begin(), gaps.records.end());
