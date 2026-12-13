@@ -1,0 +1,12 @@
+<additional>
+    <tlLogic id="J2" type="static" programID="two_red_intervals" offset="0">
+        <phase duration="17" state="rrGG"/>
+        <phase duration="3" state="rryy"/>
+        <phase duration="17" state="GGrr"/>
+        <phase duration="3" state="yyrr"/>
+        <phase duration="17" state="rrGG"/>
+        <phase duration="3" state="rryy"/>
+        <phase duration="17" state="GGrr"/>
+        <phase duration="3" state="yyrr"/>
+    </tlLogic>
+</additional>

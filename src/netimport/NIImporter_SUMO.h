@@ -21,11 +21,12 @@
 /****************************************************************************/
 #pragma once
 #include <config.h>
+#include <optional>
 
 #include <string>
 #include <map>
 #include <utils/xml/SUMOSAXHandler.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/common/Parameterised.h>
 #include <netbuild/NBLoadedSUMOTLDef.h>
 #include "NIXMLTypesHandler.h"
@@ -266,6 +267,8 @@ private:
         std::string type;
         /// @brief This edge's routing type
         std::string routingType;
+        /// @brief Explicit curvature (1/m), or zero for geometry-based curvature.
+        double curvature = 0;
         /// @brief This edge's function
         SumoXMLEdgeFunc func;
         /// @brief The node this edge starts at
@@ -274,6 +277,8 @@ private:
         std::string toNode;
         /// @brief This edges's shape
         PositionVector shape;
+        /// @brief The edge's explicit grade in percent.
+        std::optional<double> grade;
         /// @brief The length of the edge if set explicitly
         double length;
         /// @brief This edge's priority
