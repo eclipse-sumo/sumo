@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml>
+    <infrastructure>
+        <operationControlPoints>
+            <ocp id="origin" code="OR" name="Origin"><propOperational operationalType="station"/></ocp>
+            <ocp id="through" code="TH" name="Through"><propOperational operationalType="station"/></ocp>
+            <ocp id="destination" code="DE" name="Destination"><propOperational operationalType="station"/></ocp>
+        </operationControlPoints>
+        <tracks>
+            <track id="main" type="mainTrack" mainDir="none">
+                <trackTopology>
+                    <trackBegin id="west" pos="0" absPos="0"><bufferStop id="westernEnd"/></trackBegin>
+                    <trackEnd id="east" pos="2000" absPos="2000"><bufferStop id="easternEnd"/></trackEnd>
+                    <crossSections>
+                        <crossSection id="originOnMain" pos="300" absPos="300" ocpRef="origin"/>
+                        <crossSection id="throughOnMain" pos="950" absPos="950" ocpRef="through"/>
+                        <crossSection id="destinationOnMain" pos="1650" absPos="1650" ocpRef="destination"/>
+                    </crossSections>
+                </trackTopology>
+            </track>
+        </tracks>
+    </infrastructure>
+    <timetable>
+        <operatingPeriods>
+            <operatingPeriod id="testDay" startDate="2026-12-10" endDate="2026-12-10" bitMask="1"/>
+        </operatingPeriods>
+        <trainParts>
+            <trainPart id="run" line="test">
+                <operatingPeriodRef ref="testDay"/>
+                <ocpsTT>
+                    <ocpTT sequence="1" ocpType="stop" ocpRef="origin">
+                        <times scope="scheduled" departure="00:00:30"/>
+                    </ocpTT>
+                    <ocpTT sequence="2" ocpType="stop" ocpRef="destination">
+                        <times scope="scheduled" arrival="00:02:30" departure="00:03:00"/>
+                    </ocpTT>
+                </ocpsTT>
+            </trainPart>
+        </trainParts>
+        <trains>
+            <train id="train" type="operational">
+                <trainPartSequence sequence="1"><trainPartRef ref="run"/></trainPartSequence>
+            </train>
+        </trains>
+    </timetable>
+</railml>
