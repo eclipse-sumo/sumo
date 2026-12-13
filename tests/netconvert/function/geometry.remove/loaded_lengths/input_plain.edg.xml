@@ -1,0 +1,10 @@
+<edges>
+    <edge id="downstream0" from="downstream0" to="downstream1" speed="10"/>
+    <edge id="downstream1" from="downstream1" to="downstream2" speed="10" length="450"/>
+    <edge id="upstream0" from="upstream0" to="upstream1" speed="10" length="450"/>
+    <edge id="upstream1" from="upstream1" to="upstream2" speed="10"/>
+    <edge id="both0" from="both0" to="both1" speed="10" length="450"/>
+    <edge id="both1" from="both1" to="both2" speed="10" length="250"/>
+    <edge id="neither0" from="neither0" to="neither1" speed="10"/>
+    <edge id="neither1" from="neither1" to="neither2" speed="10"/>
+</edges>
