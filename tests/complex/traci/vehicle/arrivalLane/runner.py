@@ -51,4 +51,40 @@ print("arrival speed after rejected values", traci.vehicle.getArrivalSpeed("expl
 traci.vehicle.setArrivalSpeed("explicit", -1)
 print("current arrival speed", traci.vehicle.getArrivalSpeed("explicit"))
 
+traci.vehicle.setArrivalLane("explicit", 1)
+print("updated arrival lane", traci.vehicle.getArrivalLane("explicit"))
+for laneIndex in (-2, 3):
+    try:
+        traci.vehicle.setArrivalLane("explicit", laneIndex)
+    except traci.TraCIException:
+        pass
+    else:
+        raise AssertionError("Invalid arrival lane was accepted: %s" % laneIndex)
+print("arrival lane after rejected values", traci.vehicle.getArrivalLane("explicit"))
+traci.vehicle.setArrivalLane("explicit", -1)
+print("current arrival lane", traci.vehicle.getArrivalLane("explicit"))
+
+traci.vehicle.setArrivalPos("random", 120)
+print("updated arrival position", traci.vehicle.getArrivalPos("random"))
+traci.vehicle.setArrivalPos("random", -20)
+position = traci.vehicle.getArrivalPos("random")
+laneLength = traci.lane.getLength("4si_0")
+print("negative arrival offset", abs(position - (laneLength - 20)) < 1e-6)
+for invalid in (-laneLength - 1, laneLength + 1, float("nan")):
+    try:
+        traci.vehicle.setArrivalPos("random", invalid)
+    except traci.TraCIException:
+        pass
+    else:
+        raise AssertionError("Invalid arrival position was accepted: %s" % invalid)
+print("arrival position after rejected values", traci.vehicle.getArrivalPos("random") == position)
+print("arrival lane unchanged by position update", traci.vehicle.getArrivalLane("random") == lane)
+
+traci.simulationStep(8)
+assert "early_edge" in traci.vehicle.getIDList()
+traci.vehicle.setArrivalLane("early_edge", 2)
+print("lane on arrival edge before route end", traci.vehicle.getArrivalLane("early_edge"))
+traci.vehicle.setArrivalPos("early_edge", 100)
+print("position on arrival edge before route end", traci.vehicle.getArrivalPos("early_edge"))
+
 traci.close()
