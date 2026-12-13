@@ -969,6 +969,18 @@ Vehicle::setSpeed(const std::string& vehID, double speed) {
 
 
 void
+Vehicle::setArrivalPos(const std::string& vehID, double position) {
+    Dom::setDouble(libsumo::VAR_ARRIVALPOS, vehID, position);
+}
+
+
+void
+Vehicle::setArrivalLane(const std::string& vehID, int laneIndex) {
+    Dom::setInt(libsumo::VAR_ARRIVALLANE, vehID, laneIndex);
+}
+
+
+void
 Vehicle::setArrivalSpeed(const std::string& vehID, double speed) {
     Dom::setDouble(libsumo::VAR_ARRIVALSPEED, vehID, speed);
 }

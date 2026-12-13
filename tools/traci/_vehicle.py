@@ -1378,6 +1378,22 @@ class VehicleDomain(VTypeDomain):
         """
         self._setCmd(tc.VAR_SPEED, vehID, "d", speed)
 
+    def setArrivalPos(self, vehID, position):
+        """setArrivalPos(string, double) -> None
+
+        Sets the target position in meters on the arrival edge. A negative
+        position is measured from the end of the edge.
+        """
+        self._setCmd(tc.VAR_ARRIVALPOS, vehID, "d", position)
+
+    def setArrivalLane(self, vehID, laneIndex):
+        """setArrivalLane(string, integer) -> None
+
+        Sets the target lane index on the arrival edge. Pass -1 to use the
+        current lane at arrival.
+        """
+        self._setCmd(tc.VAR_ARRIVALLANE, vehID, "i", laneIndex)
+
     def setArrivalSpeed(self, vehID, speed):
         """setArrivalSpeed(string, double) -> None
 
