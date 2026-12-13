@@ -262,6 +262,8 @@ where a vehicle has to stop. For a complete list of attributes for the
 
 # Passengers
 
+Set `boardingClasses` or `unboardingClasses` on a vehicle's `<stop>` to control which person [vehicle classes](VehiclePermissions.md) can board or leave there. Each attribute accepts a space-separated list or `all` (the default). An empty list closes the stop for that action. For example, `<stop trainStop="yard" duration="30" boardingClasses="" unboardingClasses=""/>` schedules an operational stop. Passengers already aboard can continue through the stop. Timetable routing uses the same access rules for boarding and leaving transit services.
+
 [Additional definitions are necessary if the persons using the public
 transport lines shall be modeled as
 well](../Specification/Persons.md#rides).
