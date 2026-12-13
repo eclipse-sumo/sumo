@@ -1182,14 +1182,17 @@ def main(options):
         # abstract network (no real coordinates): do not limit speed on turning connections
         args += ["--junctions.limit-turn-speed", "-1"]
 
-    subprocess.call(args + ["-C", options.basename + ".netccfg"])
-    subprocess.call(args)
+    if subprocess.call(args + ["-C", options.basename + ".netccfg"]) != 0:
+        return False
+    if subprocess.call(args) != 0:
+        return False
 
     # call netconvert again: setting uncontrolled connections interferes with connection guessing otherwise
     args2 = [NETCONVERT, "-s", netTmp, "-o", options.net, "-x", options.con, "--no-warnings"]
     if not useGeo:
         args2 += ["--junctions.limit-turn-speed", "-1"]
-    subprocess.call(args2)
+    if subprocess.call(args2) != 0:
+        return False
 
     if options.testConfig:
         randomTrips.main(randomTrips.get_options(['-n', options.net, '--vehicle-class', 'rail', '--vclass', 'rail',
@@ -1200,10 +1203,10 @@ def main(options):
                                                   '--trip-attributes', 'departLane="best"',
                                                   '--fringe-start-attributes', 'departSpeed="max"',
                                                   '--validate', '--remove-loops']))
-        subprocess.call([SUMO, '-C', options.sumocfg,
-            '-n', options.net,
-            '-r', options.basename + '.rou.xml',
-            '-a', ','.join([options.poi, options.stp])])
+        return subprocess.call([SUMO, '-C', options.sumocfg,
+                                '-n', options.net,
+                                '-r', options.basename + '.rou.xml',
+                                '-a', ','.join([options.poi, options.stp])]) == 0
 
 
     return True
