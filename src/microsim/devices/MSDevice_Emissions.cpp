@@ -26,11 +26,11 @@
 #include <microsim/MSStop.h>
 #include <microsim/MSVehicleControl.h>
 #include <microsim/output/MSDetectorControl.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/emissions/PollutantsInterface.h>
 #include <utils/emissions/HelpersEnergy.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include "MSDevice_Emissions.h"
 
 // ===========================================================================

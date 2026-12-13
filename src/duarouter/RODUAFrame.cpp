@@ -32,7 +32,7 @@
 #include "RODUAFrame.h"
 #include <router/ROFrame.h>
 #include <utils/common/RandHelper.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/vehicle/SUMOVehicleParameter.h>
 
 
@@ -57,7 +57,7 @@ RODUAFrame::fillOptions() {
     addImportOptions();
     addDUAOptions();
     // add rand options
-    RandHelper::insertRandOptions(oc);
+    SystemFrame::insertRandOptions(oc);
 }
 
 
