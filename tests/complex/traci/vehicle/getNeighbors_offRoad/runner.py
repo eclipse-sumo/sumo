@@ -59,7 +59,13 @@ try:
     print("remoteOffRoad getNeighbors:", traci.vehicle.getNeighbors("remoteOffRoad", 2))
     traci.vehicle.subscribe("pending", [tc.VAR_NEIGHBORS], parameters={tc.VAR_NEIGHBORS: ("B", 2)})
     traci.simulationStep()
-    print("pending subscription:", traci.vehicle.getSubscriptionResults("pending")[tc.VAR_NEIGHBORS])
+    neighbors = traci.vehicle.getSubscriptionResults("pending")[tc.VAR_NEIGHBORS]
+    if isinstance(neighbors, tuple):
+        empty = neighbors == ()
+    else:
+        # The bindings expose this compound subscription as a TraCIResult.
+        empty = neighbors.getString() == "[]"
+    print("pending subscription empty:", empty)
     traci.close()
 except traci.FatalTraCIError as err:
     print("FatalTraCIError:", err)
