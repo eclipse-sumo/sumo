@@ -1,0 +1,6 @@
+Linux with three slots left: ['custom']
+Linux with four slots left: ['custom', 'linux']
+Windows with five slots left: ['custom']
+Windows with six slots left: ['custom', 'windows']
+Separate macOS budget: ['macos-wheels', 'linux', 'windows']
+Oversized oldest pull request: ['windows']
