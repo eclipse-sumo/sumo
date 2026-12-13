@@ -348,14 +348,16 @@ MSTransportable::replaceStage(std::unique_ptr<MSStage> stage, int next) {
             && stage->getStageType() == MSStageType::DRIVING) {
         auto* const currentRide = static_cast<MSStageDriving*>(*myStep);
         const auto* const newRide = static_cast<MSStageDriving*>(stage.get());
+        // The base getter preserves an unspecified arrival position.
+        const double arrivalPos = newRide->MSStage::getArrivalPos();
         // Taxi dispatch keeps its own destination in the reservation.
         if (currentRide->getVehicle() != nullptr && currentRide->getLines() == newRide->getLines()
                 && !MSDevice_Taxi::isReservation(currentRide->getLines())
                 && (currentRide->getDestination() != newRide->getDestination()
                     || currentRide->getDestinationStop() != newRide->getDestinationStop()
-                    || currentRide->getArrivalPos() != newRide->getArrivalPos())) {
+                    || currentRide->MSStage::getArrivalPos() != arrivalPos)) {
             currentRide->setDestination(newRide->getDestination(), newRide->getDestinationStop());
-            currentRide->setArrivalPos(newRide->getArrivalPos());
+            currentRide->setArrivalPos(arrivalPos);
             return;
         }
     }
