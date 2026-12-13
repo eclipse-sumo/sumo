@@ -24,6 +24,9 @@ dists
 dists2
 dists3
 
+# Load a pre-existing route distribution with an active saved flow.
+dists_duplicate
+
 # include route and vtype dists
 dists_gz
 
