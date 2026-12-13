@@ -686,6 +686,7 @@ on("ready", async function(){
                 ferry: elem("#pt_ferry").checked,
                 aerialway: elem("#pt_aerialway").checked
             },
+            cellSites: elem("#cellSites").checked,
             leftHand: elem("#leftHand").checked,
             decal: elem("#decal").checked,
             tileZoom: elem("#decal").checked ? Number.parseInt(elem("#tileZoom").value) : null,
