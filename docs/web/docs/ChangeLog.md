@@ -6,6 +6,47 @@ title: ChangeLog
 ### Bugfixes
 
 - sumo
+  - Reduced unrealistic default acceleration and deceleration values for subway, rail_urban, tram and cable_car #20125
+  - Fixed routing crash #18698
+  - Option **--weights.tls-penalty** now gives connection-specific penalties for networks with internal lanes #16889
+
+- netedit
+  - Fixed crash when attempting to create an overheadWire #20180
+
+- meso
+  - fixed positioning of vehicles in sumo-gui without option **--meso-interpolate-pos** #20196 (regression in 1.29.0)
+
+- netconvert
+  - OSM: Fixed import of rail_crossing from crossing:ligh tag #19411
+  - Edge removal and edge splitting now longer result in invalid pedestrian crossings #20336
+
+- tools
+  - randomTrips.py: Option **--error-log** now preserves routing errors from the initial random sampling #20161
+
+### Enhancements
+
+- sumo
+  - CarFollowModel "Rail" now supports driver imperfect (vType attribute "sigma") #19968
+  - speedup #11433, #19388, #19398, #19597, #20341
+ 
+- netconvert
+  - OSM now parsing maxspeed:lanes #6879
+
+- duarouter
+  - Added option **--repair.backtrack-stepwise** for fine-grained backtracking when repairing route #17374
+
+- tools
+  - gtfs2pt.py: GTFS extension vehicle_categories.txt is now supported #17931
+  - osmCheck.py: New tool for for pre-import OSM tag consistency and continuity checks #20300
+
+- all applications
+  - Added option **--create-folders**. If this is set, output paths with missing folders will create the folders automatically #11977
+
+## Version 1.29.0 (03.12.2026)
+
+### Bugfixes
+
+- sumo
   - Fixed invalid routes after delayed departure from a TAZ when using the rerouting device #18408
   - Fixed deadlock on a short lane when using the sublane model #18379 (regression in 1.24.0)
   - Fixed lane-changing deadlock with carFollowModel IDM #17483
@@ -86,7 +127,7 @@ title: ChangeLog
   - OSM: fixed missing public transport stops #18454
   - OSM: various minor fixes when parsing turn restriction, speed units, directional speeds, oneway streets and busway lane counts #19410, #19415
   - OSM: Disallow pedestrians on sidewalk:left=separate #19412
-  - Fixed non-deterministic roundabout guessing #18375  
+  - Fixed non-deterministic roundabout guessing #18375
   - Fixed missing traffic light signal at pedestrian crossing #18599
   - Fixed misidentification of roundabouts #18695
   - Option **--ignore-errors** now works when loading ptlines with a reduced network #8528
@@ -119,9 +160,9 @@ title: ChangeLog
   - Fixed crash in `simulation.loadState` with meso #18389 (regression in 1.28.0)
   - Fixed crash on `vehicle.remove` and `vehicle.replaceStop` when using meso (partially a regression in 1.28.0) #19194
   - Fixed simulation failure when replacing a person stage with a negative index. #18508
-  - Fixed a crash in `vehicle.moveToXY` when keeping a route whose lanes prohibit the vehicle class. #18497  
+  - Fixed a crash in `vehicle.moveToXY` when keeping a route whose lanes prohibit the vehicle class. #18497
   - Fixed invalid event time after adding a stop with default duration in meso #18392
-  - Fixed libsumo crash when using `vehicle.moveToXY` and repeatedly restarting the simulation #18457  
+  - Fixed libsumo crash when using `vehicle.moveToXY` and repeatedly restarting the simulation #18457
   - the python parts of libsumo and libtraci live now in pysrc intead of tools avoiding conflicts in the search path #18523
   - several consistency fixes when working with subsriptions #18498, #18499, #18496, #18506
   - Fixed handling of invalid moveToXY angles #18500
@@ -146,7 +187,7 @@ title: ChangeLog
 ### Enhancements
 
 - sumo
-  - When setting option **--vehroute-output.cost**, the initial route cost is now included #18378  
+  - When setting option **--vehroute-output.cost**, the initial route cost is now included #18378
   - The JuPedSim coupling has been redone, giving direct access to the JuPedSim Python module #18128
     - Make sure you have an active python environment with the jupedsim module installed, when running the model.
   - Added simulation option category 'persons' #6374
@@ -155,7 +196,7 @@ title: ChangeLog
   - Option **--device.fcd-replay.file** is now officially supported for replaying recored trajectories (though experimental support started in 1.20.0) #1922
   - Charging stations support vehicle-to-grid: with the new attribute `dischargePower`, stopped vehicles with battery parameter `device.battery.maximumDischargeRate` > 0 are discharged down to `device.battery.minimumChargeLevel`. The discharged energy is reported in battery-output, chargingstations-output and tripinfo-output. [documentation](Models/Electric.md#vehicle-to-grid) #18656
   - speedup
-    - Improved speed of computing safety interlocks when loading new train routes #18387- 
+    - Improved speed of computing safety interlocks when loading new train routes #18387-
     - Taxi dispatch algorithm "greedyClosest" now runs much faster #7668
     - Improvement in running time in the junction model (~8% simulation speed) #18776
     - Improvement in parallel running time #18777 (still experimental)
@@ -167,6 +208,7 @@ title: ChangeLog
   - Added exit help text to Full Screen Mode #7610
   - Keyboard <kbd>Ctrl+Shift+W</kbd> now toggles status line and message window (also in netedit) #15141
   - Add guiShape values "drone", "cable_car" and "wheelchair" #14647
+  - There is now a news feed available in the help menu and every 30 days it also notifies the user in the status bar if news are available #19346
 
 - meso
   - vType-specific timeToTeleport now takes effect #18359
