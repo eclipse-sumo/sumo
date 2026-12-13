@@ -275,3 +275,15 @@ The algorithm for finding and filtering sidings uses the same options as [create
 # abstractRail.py
 
 Converts a geodetical rail network into an abstract (schematic) rail network. See [full documentation](Net.md#abstractrailpy).
+
+# railSignalBlockLengths.py
+
+Read a SUMO rail signal block output and report driveways whose forward lanes exceed a given length. The CSV includes the rail signal, link index, driveway ID, total forward length in meters, and the affected lanes.
+
+```console
+sumo -n rail.net.xml -r trains.rou.xml --railsignal-block-output rail-blocks.xml
+python tools/output/railSignalBlockLengths.py -n rail.net.xml --block-file rail-blocks.xml --max-length 1000 -o long-blocks.csv --selection-output long-blocks.txt
+```
+
+The tool measures the main driveways reported under rail signals. The optional selection file highlights their network edges in Netedit. Generate the block output with a scenario that covers the routes you want to inspect and with a simulation block-length limit above the reporting threshold. [SUMO rail signal block output](../Simulation/Railways.md#railsignal-block-output)
+
