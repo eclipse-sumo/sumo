@@ -72,7 +72,7 @@ if (NOT SUMO_LIBRARIES)
     # choose the lexicographically highest SUMOLibraries* directory (e.g. SUMOLibraries-1.29 over SUMOLibraries-1.28),
     # a release (SUMOLibraries-1.29.0) ranks above its pre-releases (SUMOLibraries-1.29.0.dev),
     # plain SUMOLibraries sorts last and is thus the fallback
-    file(GLOB SUMO_LIBRARIES_CANDIDATES LIST_DIRECTORIES true "${CMAKE_SOURCE_DIR}/../SUMOLibraries*")
+    file(GLOB SUMO_LIBRARIES_CANDIDATES LIST_DIRECTORIES true "${CMAKE_SOURCE_DIR}/../SUMOLibraries*" "${CMAKE_SOURCE_DIR}/SUMOLibraries*")
     set(SUMO_LIBRARIES_SORTED "")
     foreach (CANDIDATE ${SUMO_LIBRARIES_CANDIDATES})
         if (IS_DIRECTORY "${CANDIDATE}")
