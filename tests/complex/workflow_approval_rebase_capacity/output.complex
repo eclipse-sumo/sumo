@@ -1,0 +1,20 @@
+Group exceeds budget before rebasing
+Rebase checks: [1]
+Approved runs: [100]
+Group fits before and after rebasing
+Rebase checks: [1, 2]
+Approved runs: [100, 250]
+Replacement group exceeds budget
+Rebase checks: [1, 2]
+Approved runs: [100]
+Oversized oldest group
+Rebase checks: [1]
+Approved runs: [150]
+Dry run
+Rebase checks: []
+Approved runs: []
+PR #1: would rebase if behind before approving runs.
+would approve run macos (https://example.invalid/100)
+Rebasing disabled
+Rebase checks: []
+Approved runs: [100, 200]
