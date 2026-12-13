@@ -76,6 +76,16 @@ public:
     /// @brief return whether the vehicles are on the same junction but on divergent paths
     static bool divergentRoute(const MSVehicle& v1, const MSVehicle& v2);
 
+    /// @brief Apply the lane-change margin to a positive car-following clearance.
+    static double getCooperativeSecureGap(double gap, double gapFactor) {
+        return gap > 0.0 ? gap * gapFactor : gap;
+    }
+
+    /// @brief Car-following gap that requests the larger clearance needed for a conservative lane change.
+    static double getCooperativeFollowGap(double gap, double gapFactor) {
+        return gap > 0.0 ? gap / gapFactor : gap;
+    }
+
     static double getSpeedPreservingSecureGap(const MSVehicle& leader, const MSVehicle& follower, double currentGap, double leaderPlannedSpeed);
 
     static bool isBidiLeader(const MSVehicle* leader, const std::vector<MSLane*>& cont);

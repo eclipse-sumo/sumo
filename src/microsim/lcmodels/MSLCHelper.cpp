@@ -337,17 +337,21 @@ MSLCHelper::getSpeedPreservingSecureGap(const MSVehicle& leader, const MSVehicle
     // the secureGap and the required followSpeed.
     // Let's assume the leader maintains speed
     const double nextGap = currentGap + SPEED2DIST(leaderPlannedSpeed - follower.getSpeed());
-    double sGap = follower.getCarFollowModel().getSecureGap(&follower, &leader, follower.getSpeed(), leaderPlannedSpeed, leader.getCarFollowModel().getMaxDecel());
+    const double gapFactor = MAX2(1.0, leader.getLaneChangeModel().getSafetyFactor());
+    const double sGap = getCooperativeSecureGap(follower.getCarFollowModel().getSecureGap(
+                            &follower, &leader, follower.getSpeed(), leaderPlannedSpeed, leader.getCarFollowModel().getMaxDecel()), gapFactor);
     if (nextGap >= sGap) {
         // follower may still accelerate
         const double nextGapMin = currentGap + SPEED2DIST(leaderPlannedSpeed - follower.getCarFollowModel().maxNextSpeed(follower.getSpeed(), &follower));
         const double vSafe = follower.getCarFollowModel().followSpeed(
-                                 &follower, follower.getSpeed(), nextGapMin, leaderPlannedSpeed, leader.getCarFollowModel().getMaxDecel());
+                                 &follower, follower.getSpeed(), getCooperativeFollowGap(nextGapMin, gapFactor),
+                                 leaderPlannedSpeed, leader.getCarFollowModel().getMaxDecel());
         return MAX2(vSafe, follower.getSpeed());
     } else {
         // follower must brake. The following brakes conservatively since the actual gap will be lower due to braking.
         const double vSafe = follower.getCarFollowModel().followSpeed(
-                                 &follower, follower.getSpeed(), nextGap, leaderPlannedSpeed, leader.getCarFollowModel().getMaxDecel());
+                                 &follower, follower.getSpeed(), getCooperativeFollowGap(nextGap, gapFactor),
+                                 leaderPlannedSpeed, leader.getCarFollowModel().getMaxDecel());
         // avoid emergency deceleration
         return MAX2(vSafe, follower.getCarFollowModel().minNextSpeed(follower.getSpeed(), &follower));
     }
