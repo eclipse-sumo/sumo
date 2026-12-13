@@ -16,7 +16,6 @@
 
 import os
 import sys
-from collections import defaultdict
 
 if 'SUMO_HOME' in os.environ:
     tools = os.path.join(os.environ['SUMO_HOME'], 'tools')
@@ -24,31 +23,23 @@ if 'SUMO_HOME' in os.environ:
 else:
     sys.exit("please declare environment variable 'SUMO_HOME'")
 
-import traci  # noqa
 import traci.constants as tc  # noqa
 
 from simpla._platoon import Platoon  # noqa
 import simpla._reporting as rp  # noqa
-import simpla._config as cfg  # noqa
 from simpla._platoonmode import PlatoonMode  # noqa
 
 warn = rp.Warner("PVehicle")
 report = rp.Reporter("PVehicle")
 
-# lookup table for vType parameters
-vTypeParameters = defaultdict(dict)
-
-WARNED_DEFAULT = dict([(mode, False) for mode in PlatoonMode])
-
-
 class pVehicleState(object):
 
-    def __init__(self, ID):
-        self.speed = traci.vehicle.getSpeed(ID)
-        self.edgeID = traci.vehicle.getRoadID(ID)
-        self.laneID = traci.vehicle.getLaneID(ID)
-        self.laneIX = traci.vehicle.getLaneIndex(ID)
-        self.leaderInfo = traci.vehicle.getLeader(ID, cfg.CATCHUP_DIST)
+    def __init__(self, ID, session):
+        self.speed = session.connection.vehicle.getSpeed(ID)
+        self.edgeID = session.connection.vehicle.getRoadID(ID)
+        self.laneID = session.connection.vehicle.getLaneID(ID)
+        self.laneIX = session.connection.vehicle.getLaneIndex(ID)
+        self.leaderInfo = session.connection.vehicle.getLeader(ID, session.settings.CATCHUP_DIST)
         # must be set by vehicle creator (PlatoonManager._addVehicle()) to guarantee function in first step
         self.leader = None
         # Whether a possible platooning partner for the vehicle is located further downstream within _catchupDistance
@@ -62,7 +53,7 @@ class PVehicle(object):
     Vehicle objects for platooning
     '''
 
-    def __init__(self, ID, controlInterval):
+    def __init__(self, ID, controlInterval, session):
         '''Constructor(string, float)
 
         Create a PVehicle representing a SUMOVehicle for the PlatoonManager. The controlInterval is only piped through
@@ -70,39 +61,42 @@ class PVehicle(object):
         '''
         # vehicle ID (should be the one used in SUMO)
         self._ID = ID
+        self._session = session
+        self._connection = session.connection
         # vehicle state (is updated by platoon manager in every step)
-        self.state = pVehicleState(ID)
+        self.state = pVehicleState(ID, session)
 
         # store the vehicle's vTypes, speedfactors and lanechangemodes
         self._vTypes = dict()
         self._speedFactors = dict()
         self._laneChangeModes = dict()
         # original vtype, speedFactor and lanechangemodes
-        self._vTypes[PlatoonMode.NONE] = traci.vehicle.getTypeID(ID)
-        self._speedFactors[PlatoonMode.NONE] = traci.vehicle.getSpeedFactor(ID)
+        self._vTypes[PlatoonMode.NONE] = self._connection.vehicle.getTypeID(ID)
+        self._speedFactors[PlatoonMode.NONE] = self._connection.vehicle.getSpeedFactor(ID)
         # This is the default mode
         self._laneChangeModes[PlatoonMode.NONE] = 0b1001010101
 
         # vTypes, speedFactors and lanechangemodes parametrizing the platoon behaviour
         for mode in [PlatoonMode.LEADER, PlatoonMode.FOLLOWER, PlatoonMode.CATCHUP, PlatoonMode.CATCHUP_FOLLOWER]:
             self._vTypes[mode] = self._determinePlatoonVType(mode)
-            self._laneChangeModes[mode] = cfg.LC_MODE[mode]
-            self._speedFactors[mode] = cfg.SPEEDFACTOR[mode]
-        self._speedFactors[PlatoonMode.NONE] = traci.vehicletype.getSpeedFactor(self._vTypes[PlatoonMode.NONE])
+            self._laneChangeModes[mode] = self._session.settings.LC_MODE[mode]
+            self._speedFactors[mode] = self._session.settings.SPEEDFACTOR[mode]
+        self._speedFactors[PlatoonMode.NONE] = self._connection.vehicletype.getSpeedFactor(
+            self._vTypes[PlatoonMode.NONE])
 
         # Initialize platoon mode to none
         self._currentPlatoonMode = PlatoonMode.NONE
         # the active speed factor is decreased as the waiting time for a mode switch rises
         # (assuming that the main hindrance to switching is too close following)
-        self._activeSpeedFactor = cfg.SPEEDFACTOR[self._currentPlatoonMode]
+        self._activeSpeedFactor = self._session.settings.SPEEDFACTOR[self._currentPlatoonMode]
         # The switch impatience factor determines the magnitude of the effect
         # that an increasing waiting time has on the active speed factor:
         # activeSpeedFactor = modeSpecificSpeedFactor/(1+impatienceFactor*waitingTime)
-        self._switchImpatienceFactor = cfg.SWITCH_IMPATIENCE_FACTOR
+        self._switchImpatienceFactor = self._session.settings.SWITCH_IMPATIENCE_FACTOR
         # create a new platoon containing only this vehicle
-        self._platoon = Platoon([self], controlInterval, cfg.MAX_VEHICLES)
+        self._platoon = Platoon([self], controlInterval, self._session)
         # the time left until splitting from a platoon if loosing coherence as a follower
-        self._timeUntilSplit = cfg.PLATOON_SPLIT_TIME
+        self._timeUntilSplit = self._session.settings.PLATOON_SPLIT_TIME
         # Whether split conditions are fulfilled (i.e. leader in th platoon
         # is not found directly in front of the vehicle)
         self._splitConditions = False
@@ -113,33 +107,33 @@ class PVehicle(object):
     def _determinePlatoonVType(self, mode):
         '''_determinePlatoonVType(PlatoonMode) -> string
 
-        Returns the type ID corresponding to the given mode. Uses the vehicles vType and the global map PLATOON_VTYPES
+        Returns the type ID corresponding to the given mode. Uses the vehicles vType and the connection's map PLATOON_VTYPES
         between original and platoon-vTypes. If the original vType is not mapped to any platoon-vtypes,
         the original vType is used for platooning as well
         '''
-        # original vType
+        typeMappings = self._session.settings.PLATOON_VTYPES
         origVType = self._vTypes[PlatoonMode.NONE]
-        if origVType not in cfg.PLATOON_VTYPES \
-                or mode not in cfg.PLATOON_VTYPES[origVType] \
-                or cfg.PLATOON_VTYPES[origVType][mode] == "":
-            if "default" in cfg.PLATOON_VTYPES and mode in cfg.PLATOON_VTYPES["default"]:
-                if rp.VERBOSITY >= 1 and not WARNED_DEFAULT[mode]:
+        if origVType not in typeMappings \
+                or mode not in typeMappings[origVType] \
+                or typeMappings[origVType][mode] == "":
+            if "default" in typeMappings and mode in typeMappings["default"]:
+                if rp.getVerbosity() >= 1 and mode not in self._session.warnedDefault:
                     warn(("Using default vType '%s' for vehicle '%s' (PlatoonMode: '%s'). " +
                           "This warning is issued only once.") %
-                         (cfg.PLATOON_VTYPES["default"][mode], self._ID, PlatoonMode(mode).name))
-                    WARNED_DEFAULT[mode] = True
-                return cfg.PLATOON_VTYPES["default"][mode]
+                         (typeMappings["default"][mode], self._ID, PlatoonMode(mode).name))
+                    self._session.warnedDefault.add(mode)
+                return typeMappings["default"][mode]
             else:
-                if rp.VERBOSITY >= 1 and not WARNED_DEFAULT[mode]:
+                if rp.getVerbosity() >= 1 and mode not in self._session.warnedDefault:
                     warn(("No vType specified for PlatoonMode '%s' for vehicle '%s'. Behavior within " +
                           "platoon is NOT altered. This warning is issued only once.") % (
                         PlatoonMode(mode).name, self._ID))
-                    WARNED_DEFAULT[mode] = True
+                    self._session.warnedDefault.add(mode)
                 return origVType
-        if rp.VERBOSITY >= 3:
+        if rp.getVerbosity() >= 3:
             report("Using vType '%s' for vehicle '%s' (PlatoonMode: '%s')." %
-                   (cfg.PLATOON_VTYPES[origVType][mode], self._ID, PlatoonMode(mode).name))
-        return cfg.PLATOON_VTYPES[origVType][mode]
+                   (typeMappings[origVType][mode], self._ID, PlatoonMode(mode).name))
+        return typeMappings[origVType][mode]
 
     def getID(self):
         '''getID() -> string
@@ -193,17 +187,17 @@ class PVehicle(object):
             # do nothing mode is already chosen
             return
 
-        if rp.VERBOSITY >= 3:
+        if rp.getVerbosity() >= 3:
             report("Vehicle '%s': Setting PlatoonMode '%s'" % (self._ID, PlatoonMode(mode).name))
 
         if self._vTypes[mode] != self._vTypes[self._currentPlatoonMode]:
-            traci.vehicle.setType(self._ID, self._vTypes[mode])
+            self._connection.vehicle.setType(self._ID, self._vTypes[mode])
         # if self._speedFactors[mode] != self._speedFactors[self._currentPlatoonMode]:
         # Safer to call always since active speed factor mechanism may have changed
         # current speed factor from basic speedfactor
-        traci.vehicle.setSpeedFactor(self._ID, self._speedFactors[mode])
+        self._connection.vehicle.setSpeedFactor(self._ID, self._speedFactors[mode])
         if self._laneChangeModes[mode] != self._laneChangeModes[self._currentPlatoonMode]:
-            traci.vehicle.setLaneChangeMode(self._ID, self._laneChangeModes[mode])
+            self._connection.vehicle.setLaneChangeMode(self._ID, self._laneChangeModes[mode])
 
         self.resetSplitCountDown()
         self._splitConditions = False
@@ -229,7 +223,7 @@ class PVehicle(object):
         Increases the mode-specific waiting time for a switch, and decreases the active speed factor accordingly
         '''
         self._switchWaitingTime[mode] += increment
-        if rp.VERBOSITY >= 4:
+        if rp.getVerbosity() >= 4:
             report("Vehicle '%s' increases switch waiting time for %s to %s" %
                    (self._ID, mode, self._switchWaitingTime[mode]), 3)
         self._setActiveSpeedFactor(self._switchWaitingTime[mode])
@@ -240,7 +234,7 @@ class PVehicle(object):
         Resets waiting time for a switch to a mode to 0. or, if mode==None, all times are reset to 0.
         The active speed factor is also reset.
         '''
-        if rp.VERBOSITY >= 4:
+        if rp.getVerbosity() >= 4:
             report("Vehicle '%s' resets switch waiting time." % self._ID, 3)
         if mode is None:
             for e in PlatoonMode:
@@ -259,20 +253,21 @@ class PVehicle(object):
               the travel speed and not the road's speed limit.
         '''
         speedFactorBase = self._speedFactors[self._currentPlatoonMode] \
-            if self._currentPlatoonMode is PlatoonMode.NONE else cfg.SPEEDFACTOR[self._currentPlatoonMode]
+            if self._currentPlatoonMode is PlatoonMode.NONE else self._session.settings.SPEEDFACTOR[
+                self._currentPlatoonMode]
         self._activeSpeedFactor = speedFactorBase / (1. + self._switchImpatienceFactor * switchWaitingTime)
-        traci.vehicle.setSpeedFactor(self._ID, self._activeSpeedFactor)
+        self._connection.vehicle.setSpeedFactor(self._ID, self._activeSpeedFactor)
 
     def _resetActiveSpeedFactor(self):
         '''resetActiveSpeedFactor()
 
         Resets the active speed factor to the mode specific base value
         '''
-        self._activeSpeedFactor = cfg.SPEEDFACTOR[self._currentPlatoonMode]
+        self._activeSpeedFactor = self._session.settings.SPEEDFACTOR[self._currentPlatoonMode]
         if self._activeSpeedFactor is None:
             assert self._currentPlatoonMode is PlatoonMode.NONE
             self._activeSpeedFactor = self._speedFactors[self._currentPlatoonMode]
-        traci.vehicle.setSpeedFactor(self._ID, self._activeSpeedFactor)
+        self._connection.vehicle.setSpeedFactor(self._ID, self._activeSpeedFactor)
 
     def splitCountDown(self, dt):
         '''splitCountDown(double)
@@ -280,7 +275,7 @@ class PVehicle(object):
         Decreases the time until the vehicle is split from its platoon
         '''
         self._timeUntilSplit -= dt
-        if rp.VERBOSITY >= 4:
+        if rp.getVerbosity() >= 4:
             report("Time until split from platoon for veh '%s': %s" % (self._ID, self._timeUntilSplit))
         return self._timeUntilSplit
 
@@ -289,7 +284,7 @@ class PVehicle(object):
 
         Resets the time until the vehicle is split from its platoon to PLATOON_SPLIT_TIME
         '''
-        self._timeUntilSplit = cfg.PLATOON_SPLIT_TIME
+        self._timeUntilSplit = self._session.settings.PLATOON_SPLIT_TIME
 
     def setSplitConditions(self, b=True):
         ''' splitConditions(bool) -> void
@@ -317,27 +312,28 @@ class PVehicle(object):
 
         # Check value of switchImpatience
         if (switchImpatience > 1.):
-            if rp.VERBOSITY >= 1:
+            if rp.getVerbosity() >= 1:
                 warn("Given parameter switchImpatience > 1. Assuming == 1.")
             switchImpatience = 1.
         elif (switchImpatience < 0.):
-            if rp.VERBOSITY >= 1:
+            if rp.getVerbosity() >= 1:
                 warn("Given parameter switchImpatience < 0. Assuming == 0.")
             switchImpatience = 0.
 
         # obtain the preferred deceleration and the tau of the target vType
-        decel = vTypeParameters[self._vTypes[targetMode]][tc.VAR_DECEL]
-        tau = vTypeParameters[self._vTypes[targetMode]][tc.VAR_TAU]
+        decel = self._session.vTypeParameters[self._vTypes[targetMode]][tc.VAR_DECEL]
+        tau = self._session.vTypeParameters[self._vTypes[targetMode]][tc.VAR_TAU]
         speed = self.state.speed
 
         # If time until switch decreases below 0, this indicates that a switch from platoon to normal mode is required
-        maxDecel = vTypeParameters[self._vTypes[targetMode]][tc.VAR_EMERGENCY_DECEL] * switchImpatience \
+        maxDecel = self._session.vTypeParameters[self._vTypes[targetMode]][tc.VAR_EMERGENCY_DECEL] * switchImpatience \
             + (1. - switchImpatience) * decel
 
         # check whether a halt at the end of the lane would prohibit the switch to a lower deceleration
         # TODO: restrict check to situations where a halt is really required
-        if vTypeParameters[self._vTypes[self._currentPlatoonMode]][tc.VAR_DECEL] > decel:
-            distToLaneEnd = traci.lane.getLength(self.state.laneID) - traci.vehicle.getLanePosition(self._ID)
+        if self._session.vTypeParameters[self._vTypes[self._currentPlatoonMode]][tc.VAR_DECEL] > decel:
+            distToLaneEnd = (self._connection.lane.getLength(self.state.laneID)
+                             - self._connection.vehicle.getLanePosition(self._ID))
             if self.brakeGap(speed, maxDecel) > distToLaneEnd:
                 return False
 
@@ -347,8 +343,8 @@ class PVehicle(object):
 
         leader = self.state.leader
         gap = self.state.leaderInfo[1]
-        minGapDifference = vTypeParameters[self._vTypes[targetMode]][
-            tc.VAR_MINGAP] - vTypeParameters[self.getCurrentVType()][tc.VAR_MINGAP]
+        minGapDifference = self._session.vTypeParameters[self._vTypes[targetMode]][
+            tc.VAR_MINGAP] - self._session.vTypeParameters[self.getCurrentVType()][tc.VAR_MINGAP]
         gap -= minGapDifference
 
         if gap < 0.:
@@ -358,10 +354,10 @@ class PVehicle(object):
         if leader is None:
             # This may occur if the leader is not connected, so no corresponding PVehicle exists
             # I'm not sure if this is ever called, but wouldn't exclude the possibility
-            leaderDecel = traci.vehicle.getDecel(self.state.leaderInfo[0])
-            leaderSpeed = traci.vehicle.getSpeed(self.state.leaderInfo[0])
+            leaderDecel = self._connection.vehicle.getDecel(self.state.leaderInfo[0])
+            leaderSpeed = self._connection.vehicle.getSpeed(self.state.leaderInfo[0])
         else:
-            leaderDecel = vTypeParameters[leader.getCurrentVType()][tc.VAR_DECEL]
+            leaderDecel = self._session.vTypeParameters[leader.getCurrentVType()][tc.VAR_DECEL]
             leaderSpeed = leader.state.speed
 
         # simplified safety check: consider leaderDecel = max(leaderDecel, decel) and compare brakegaps
@@ -370,7 +366,7 @@ class PVehicle(object):
         headwayDist = speed * tau
         followerBrakeGap = PVehicle.brakeGap(speed, maxDecel)
 
-        if rp.VERBOSITY >= 4:
+        if rp.getVerbosity() >= 4:
             report("leaderSpeed = %s" % leaderSpeed +
                    "\nleaderDecel = %s" % leaderDecel +
                    "\ngap = %s" % gap +
