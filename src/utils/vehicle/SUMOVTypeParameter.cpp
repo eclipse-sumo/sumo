@@ -30,7 +30,7 @@
 #include <utils/common/FileHelpers.h>
 #include <utils/common/iodevices/OutputDevice.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/emissions/PollutantsInterface.h>
 #include <utils/sysframe/XMLHelpers.h>
 

@@ -617,7 +617,7 @@ def applyTicks(d, xyIndex, ticksFile):
 
 def main(options):
     import matplotlib.pyplot as plt
-    from sumolib.visualization.helpers import closeFigure
+    from sumolib.visualization import helpers
 
     dataStream = getDataStream(options)
 
@@ -796,7 +796,10 @@ def main(options):
             plt.xticks(range(len(labels)), labels)
         else:
             plt.yticks(range(len(labels)), labels)
-        plt.boxplot(boxdata, vert=options.xattr == BOX_ATTR)
+        if helpers.mpl_version >= helpers.version.parse("3.10"):
+            plt.boxplot(boxdata, orientation="vertical" if vertical else "horizontal")
+        else:
+            plt.boxplot(boxdata, vert=vertical)
 
     elif options.barplot and numericXCount == 0:
         plt.xticks(barTicks, barLabels)
@@ -810,7 +813,7 @@ def main(options):
         write_csv(data, options.csv_output)
 
     ax = fig.axes[0]
-    closeFigure(fig, ax, options)
+    helpers.closeFigure(fig, ax, options)
 
 
 if __name__ == "__main__":

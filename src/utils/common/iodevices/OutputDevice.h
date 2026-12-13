@@ -28,7 +28,7 @@
 #include <chrono>
 #include <cassert>
 #include <utils/common/ToString.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include "CSVFormatter.h"
 #ifdef HAVE_PARQUET
 #include "ParquetFormatter.h"
