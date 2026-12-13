@@ -44,6 +44,7 @@ FLOAT_XSD_TYPES = {
     "floatType", "positiveFloatType", "nonNegativeFloat",
     "nonNegativeFloatType", "nonNegativeFloatTypeWithErrorValue",
     "timeType", "timeTypeWithErrorValue", "signedTimeType",
+    "nullableTimeTypeWithErrorValue",
     "departType", "personDepartType", "departPosType", "departPosLatType",
     "departSpeedType", "arrivalPosType", "arrivalPosLatType",
     "arrivalSpeedType", "accessPosType", "offsetType", "periodType",
