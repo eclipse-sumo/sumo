@@ -28,6 +28,7 @@ from __future__ import absolute_import
 from __future__ import print_function
 import sys
 from collections import defaultdict
+from copy import copy
 import math
 import matplotlib.pyplot as plt
 
@@ -273,6 +274,8 @@ def main(options):
         figTitle = options.title if options.title else (
             ','.join(shortFileNames) if options.label is None else options.label)
         fig.suptitle(figTitle, size=options.titlesize)
+        panelOptions = copy(options)
+        panelOptions.title = None
         for idx, (xdata, ydata) in enumerate(ttypes):
             ax = fig.add_subplot(rows, cols, idx + 1)
             plt.sca(ax)
@@ -292,17 +295,11 @@ def main(options):
                     ax.legend(loc=options.legendposition)
                 else:
                     ax.legend()
-            helpers.applyPlotOptions(fig, ax, options)
+            helpers.applyPlotOptions(fig, ax, panelOptions)
         fig.tight_layout()
         if options.csv_output is not None:
             write_csv(data, options.csv_output)
-        savedTitle = options.title
-        savedNoLegend = options.nolegend
-        options.title = None
-        options.nolegend = True
-        helpers.closeFigure(fig, fig.axes[-1], options, haveLabels=False)
-        options.title = savedTitle
-        options.nolegend = savedNoLegend
+        helpers.closeFigure(fig, fig.axes[-1], panelOptions, haveLabels=False)
 
 
 if __name__ == "__main__":
