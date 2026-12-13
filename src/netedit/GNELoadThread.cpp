@@ -156,7 +156,7 @@ GNELoadThread::run() {
         neteditOptions.setDefault("aggregate-warnings", "5");
     }
     // init output options
-    MsgHandler::initOutputOptions();
+    SystemFrame::initOutputOptions();
     // if there is an error checking options, stop
     if (!(NIFrame::checkOptions(neteditOptions) && NBFrame::checkOptions(neteditOptions) &&
             NWFrame::checkOptions(neteditOptions) && SystemFrame::checkOptions(neteditOptions))) {

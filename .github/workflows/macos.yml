@@ -2,15 +2,17 @@ name: macos
 
 on:
   push:            # run on push events
-    paths-ignore:  # but ignore everything in the docs subfolder
+    paths-ignore:  # but ignore documentation and markdown files
       - 'docs/**'
+      - '**/*.md'
     branches:
       - '**'
     tags:
       - '*'
   pull_request:    # run on pull requests
-    paths-ignore:  # but ignore everything in the docs subfolder
+    paths-ignore:  # but ignore documentation and markdown files
       - 'docs/**'
+      - '**/*.md'
   schedule:
     - cron:  '5 2 * * 1-6'
     # weekly clean build (no cache restore)
@@ -107,13 +109,18 @@ jobs:
 
     - name: Running texttest
       run: |
+        sysctl -n hw.ncpu
+        sysctl machdep.cpu.brand_string hw.physicalcpu hw.logicalcpu hw.cpufrequency kern.hv_vmm_present 2>/dev/null
         export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
         python3 -m venv testenv
         source testenv/bin/activate
         python -m pip install texttest -r sumo/tools/req_ci.txt
         sumo/tests/runTests.sh -b ci -v ci -a duarouter,dfrouter,jtrrouter,marouter,od2trips,netgen,polyconvert,activitygen -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
         sumo/tests/runTests.sh -b ci -v ci -a sumo,netconvert -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
-        sumo/tests/runTests.sh -b ci -v ci -a complex,tools,traci -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
+        # pull requests skip the traci tests, they run on main and nightly (and in the wheel tests)
+        APPS=complex,tools
+        if [[ "${{ github.event_name }}" != "pull_request" ]]; then APPS=$APPS,traci; fi
+        sumo/tests/runTests.sh -b ci -v ci -a $APPS -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
 
     - name: Compressing test results
       if: failure()
