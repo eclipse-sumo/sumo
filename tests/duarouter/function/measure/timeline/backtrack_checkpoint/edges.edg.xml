@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<edges>
+    <edge id="O" from="n0" to="n1" numLanes="1" speed="25" length="10" priority="1" />
+    <edge id="M" from="n1" to="n2" numLanes="1" speed="25" length="10" priority="1" />
+    <edge id="K" from="n2" to="n3" numLanes="1" speed="25" length="10" priority="1" />
+    <edge id="L" from="n3" to="dead" numLanes="1" speed="25" length="20" priority="1" />
+    <edge id="X" from="stub" to="n4" numLanes="1" speed="25" length="23" priority="1" />
+    <edge id="P" from="n3" to="n4" numLanes="1" speed="25" length="10" priority="1" shape="0,0 5,-3 10,0" />
+    <edge id="Q" from="n3" to="n4" numLanes="1" speed="25" length="10" priority="1" shape="0,0 5,0 10,0" />
+    <edge id="R" from="n3" to="n4" numLanes="1" speed="25" length="10" priority="1" shape="0,0 5,3 10,0" />
+    <edge id="Y" from="n4" to="n5" numLanes="1" speed="25" length="10" priority="1" />
+    <edge id="U" from="n5" to="n6" numLanes="1" speed="25" length="10" priority="1" shape="20,0 25,-3 30,0" />
+    <edge id="V" from="n5" to="n6" numLanes="1" speed="25" length="10" priority="1" shape="20,0 25,3 30,0" />
+    <edge id="S" from="n2" to="n6" numLanes="1" speed="25" length="40" priority="1" shape="-10,0 -5,-8 25,-8 30,0" />
+    <edge id="D" from="n6" to="n7" numLanes="1" speed="25" length="10" priority="1" />
+</edges>

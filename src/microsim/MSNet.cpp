@@ -48,9 +48,9 @@
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/WrappingCommand.h>
 #include <utils/sysframe/SystemFrame.h>
-#include <utils/geom/GeoConvHelper.h>
-#include <utils/iodevices/OutputDevice_File.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/sysframe/GeoConvHelper.h>
+#include <utils/common/iodevices/OutputDevice_File.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/options/OptionsIO.h>
 #include <utils/shapes/ShapeContainer.h>
@@ -617,7 +617,7 @@ MSNet::generateStatistics(const SUMOTime start, const long now) {
 
 void
 MSNet::writeCollisions() const {
-    OutputDevice& od = OutputDevice::getDeviceByOption("collision-output");
+    OutputDevice& od = OptionsCont::getDeviceByOption("collision-output");
     for (const auto& item : myCollisions) {
         for (const auto& c : item.second) {
             if (c.time != SIMSTEP) {
@@ -647,7 +647,7 @@ MSNet::writeCollisions() const {
 void
 MSNet::writeStatistics(const SUMOTime start, const long now) const {
     const long duration = now - mySimBeginMillis;
-    OutputDevice& od = OutputDevice::getDeviceByOption("statistic-output");
+    OutputDevice& od = OptionsCont::getDeviceByOption("statistic-output");
     od.openTag("performance");
     od.writeAttr("clockBegin", time2string(mySimBeginMillis));
     od.writeAttr("clockEnd", time2string(now));
@@ -709,7 +709,7 @@ MSNet::writeSummaryOutput(bool finalStep) {
         }
     }
     if (hasOutput) {
-        OutputDevice& od = OutputDevice::getDeviceByOption("summary-output");
+        OutputDevice& od = OptionsCont::getDeviceByOption("summary-output");
         int departedVehiclesNumber = myVehicleControl->getDepartedVehicleNo();
         const double meanWaitingTime = departedVehiclesNumber != 0 ? myVehicleControl->getTotalDepartureDelay() / (double) departedVehiclesNumber : -1.;
         int endedVehicleNumber = myVehicleControl->getEndedVehicleNo();
@@ -738,7 +738,7 @@ MSNet::writeSummaryOutput(bool finalStep) {
         od.closeTag();
     }
     if (hasPersonOutput) {
-        OutputDevice& od = OutputDevice::getDeviceByOption("person-summary-output");
+        OutputDevice& od = OptionsCont::getDeviceByOption("person-summary-output");
         MSTransportableControl& pc = getPersonControl();
         od.openTag("step");
         od.writeAttr("time", time2string(myStep));
@@ -770,7 +770,7 @@ MSNet::closeSimulation(SUMOTime start, const std::string& reason) {
     }
     myDetectorControl->close(myStep);
     if (OptionsCont::getOptions().isSet("queue-output")) {
-        MSQueueExport::finish(OutputDevice::getDeviceByOption("queue-output"), myStep);
+        MSQueueExport::finish(OptionsCont::getDeviceByOption("queue-output"), myStep);
     }
     if (MSStopOut::active() && OptionsCont::getOptions().getBool("stop-output.write-unfinished")) {
         MSStopOut::getInstance()->generateOutputForUnfinished();
@@ -783,7 +783,7 @@ MSNet::closeSimulation(SUMOTime start, const std::string& reason) {
         if (!OptionsCont::getOptions().getBool("chargingstations-output.aggregated")) {
             writeChargingStationOutput();
         } else if (OptionsCont::getOptions().getBool("chargingstations-output.aggregated.write-unfinished")) {
-            MSChargingStationExport::write(OutputDevice::getDeviceByOption("chargingstations-output"), true);
+            MSChargingStationExport::write(OptionsCont::getDeviceByOption("chargingstations-output"), true);
         }
     }
     if (OptionsCont::getOptions().isSet("overheadwiresegments-output")) {
@@ -1168,34 +1168,34 @@ MSNet::writeOutput() {
 
     // check state dumps
     if (oc.isSet("netstate-dump")) {
-        MSXMLRawOut::write(OutputDevice::getDeviceByOption("netstate-dump"), *myEdges, myStep,
+        MSXMLRawOut::write(OptionsCont::getDeviceByOption("netstate-dump"), *myEdges, myStep,
                            oc.getInt("netstate-dump.precision"));
     }
 
     // check fcd dumps
     if (OptionsCont::getOptions().isSet("fcd-output")) {
         if (OptionsCont::getOptions().isSet("person-fcd-output")) {
-            MSFCDExport::write(OutputDevice::getDeviceByOption("fcd-output"), myStep, SUMO_TAG_VEHICLE);
-            MSFCDExport::write(OutputDevice::getDeviceByOption("person-fcd-output"), myStep, SUMO_TAG_PERSON);
+            MSFCDExport::write(OptionsCont::getDeviceByOption("fcd-output"), myStep, SUMO_TAG_VEHICLE);
+            MSFCDExport::write(OptionsCont::getDeviceByOption("person-fcd-output"), myStep, SUMO_TAG_PERSON);
         } else {
-            MSFCDExport::write(OutputDevice::getDeviceByOption("fcd-output"), myStep);
+            MSFCDExport::write(OptionsCont::getDeviceByOption("fcd-output"), myStep);
         }
     }
 
     // check emission dumps
     if (OptionsCont::getOptions().isSet("emission-output")) {
-        MSEmissionExport::write(OutputDevice::getDeviceByOption("emission-output"), myStep);
+        MSEmissionExport::write(OptionsCont::getDeviceByOption("emission-output"), myStep);
     }
 
     // battery dumps
     if (OptionsCont::getOptions().isSet("battery-output")) {
-        MSBatteryExport::write(OutputDevice::getDeviceByOption("battery-output"), myStep,
+        MSBatteryExport::write(OptionsCont::getDeviceByOption("battery-output"), myStep,
                                oc.getInt("battery-output.precision"));
     }
 
     // charging station aggregated dumps
     if (OptionsCont::getOptions().isSet("chargingstations-output") && OptionsCont::getOptions().getBool("chargingstations-output.aggregated")) {
-        MSChargingStationExport::write(OutputDevice::getDeviceByOption("chargingstations-output"));
+        MSChargingStationExport::write(OptionsCont::getDeviceByOption("chargingstations-output"));
     }
 
     // elecHybrid dumps
@@ -1204,7 +1204,7 @@ MSNet::writeOutput() {
 
         if (oc.getBool("elechybrid-output.aggregated")) {
             // build a xml file with aggregated device.elechybrid output
-            MSElecHybridExport::writeAggregated(OutputDevice::getDeviceByOption("elechybrid-output"), myStep,
+            MSElecHybridExport::writeAggregated(OptionsCont::getDeviceByOption("elechybrid-output"), myStep,
                                                 oc.getInt("elechybrid-output.precision"));
         } else {
             // build a separate xml file for each vehicle equipped with device.elechybrid
@@ -1234,17 +1234,17 @@ MSNet::writeOutput() {
     // check full dumps
     if (OptionsCont::getOptions().isSet("full-output")) {
         MSGlobals::gHaveEmissions = true;
-        MSFullExport::write(OutputDevice::getDeviceByOption("full-output"), myStep);
+        MSFullExport::write(OptionsCont::getDeviceByOption("full-output"), myStep);
     }
 
     // check queue dumps
     if (OptionsCont::getOptions().isSet("queue-output")) {
-        MSQueueExport::write(OutputDevice::getDeviceByOption("queue-output"), myStep);
+        MSQueueExport::write(OptionsCont::getDeviceByOption("queue-output"), myStep);
     }
 
     // check amitran dumps
     if (OptionsCont::getOptions().isSet("amitran-output")) {
-        MSAmitranTrajectories::write(OutputDevice::getDeviceByOption("amitran-output"), myStep);
+        MSAmitranTrajectories::write(OptionsCont::getDeviceByOption("amitran-output"), myStep);
     }
 
     // check vtk dumps
@@ -1276,7 +1276,7 @@ MSNet::writeOutput() {
 
     // write link states
     if (OptionsCont::getOptions().isSet("link-output")) {
-        OutputDevice& od = OutputDevice::getDeviceByOption("link-output");
+        OutputDevice& od = OptionsCont::getDeviceByOption("link-output");
         od.openTag("timestep");
         od.writeAttr(SUMO_ATTR_ID, STEPS2TIME(myStep));
         for (const MSEdge* const edge : myEdges->getEdges()) {
@@ -1588,7 +1588,7 @@ MSNet::getStoppingPlaces(SumoXMLTag category) const {
 void
 MSNet::writeChargingStationOutput() const {
     if (myStoppingPlaces.count(SUMO_TAG_CHARGING_STATION) > 0) {
-        OutputDevice& output = OutputDevice::getDeviceByOption("chargingstations-output");
+        OutputDevice& output = OptionsCont::getDeviceByOption("chargingstations-output");
         for (const auto& it : myStoppingPlaces.find(SUMO_TAG_CHARGING_STATION)->second) {
             static_cast<MSChargingStation*>(it.second)->writeChargingStationOutput(output);
         }
@@ -1599,7 +1599,7 @@ MSNet::writeChargingStationOutput() const {
 void
 MSNet::writeRailSignalBlocks() const {
     if (OptionsCont::getOptions().isSet("railsignal-block-output")) {
-        OutputDevice& output = OutputDevice::getDeviceByOption("railsignal-block-output");
+        OutputDevice& output = OptionsCont::getDeviceByOption("railsignal-block-output");
         for (auto tls : myLogics->getAllLogics()) {
             MSRailSignal* rs = dynamic_cast<MSRailSignal*>(tls);
             if (rs != nullptr) {
@@ -1609,7 +1609,7 @@ MSNet::writeRailSignalBlocks() const {
         MSDriveWay::writeDepatureBlocks(output, false);
     }
     if (OptionsCont::getOptions().isSet("railsignal-vehicle-output")) {
-        OutputDevice& output = OutputDevice::getDeviceByOption("railsignal-vehicle-output");
+        OutputDevice& output = OptionsCont::getDeviceByOption("railsignal-vehicle-output");
         for (auto tls : myLogics->getAllLogics()) {
             MSRailSignal* rs = dynamic_cast<MSRailSignal*>(tls);
             if (rs != nullptr) {
@@ -1624,7 +1624,7 @@ MSNet::writeRailSignalBlocks() const {
 void
 MSNet::writeOverheadWireSegmentOutput() const {
     if (myStoppingPlaces.count(SUMO_TAG_OVERHEAD_WIRE_SEGMENT) > 0) {
-        OutputDevice& output = OutputDevice::getDeviceByOption("overheadwiresegments-output");
+        OutputDevice& output = OptionsCont::getDeviceByOption("overheadwiresegments-output");
         for (const auto& it : myStoppingPlaces.find(SUMO_TAG_OVERHEAD_WIRE_SEGMENT)->second) {
             static_cast<MSOverheadWire*>(it.second)->writeOverheadWireSegmentOutput(output);
         }
@@ -1635,7 +1635,7 @@ MSNet::writeOverheadWireSegmentOutput() const {
 void
 MSNet::writeSubstationOutput() const {
     if (myTractionSubstations.size() > 0) {
-        OutputDevice& output = OutputDevice::getDeviceByOption("substations-output");
+        OutputDevice& output = OptionsCont::getDeviceByOption("substations-output");
         output.setPrecision(OptionsCont::getOptions().getInt("substations-output.precision"));
         for (auto& it : myTractionSubstations) {
             it->writeTractionSubstationOutput(output);
@@ -1660,29 +1660,35 @@ MSNet::getRouterTT(int rngIndex, const Prohibitions& prohibited) const {
     if (MSGlobals::gNumSimThreads == 1) {
         rngIndex = 0;
     }
-    if (myRouterTT.count(rngIndex) == 0) {
-        const std::string routingAlgorithm = OptionsCont::getOptions().getString("routing-algorithm");
-        if (routingAlgorithm == "dijkstra") {
-            myRouterTT[rngIndex] = new DijkstraRouter<MSEdge, SUMOVehicle>(MSEdge::getAllEdges(), true, &MSNet::getTravelTime, nullptr, false, nullptr, true);
-        } else if (routingAlgorithm == "CCH") {
-            // free-flow CCH metrics per vehicle type; every query a shared
-            // metric cannot serve (TraCI edge weights, non-default routing
-            // modes, prohibitions beyond live closures) routes on the exact
-            // embedded fallback -- see MSRoutingEngine::getFreeflowCCHMetric
-            SUMOAbstractRouter<MSEdge, SUMOVehicle>* fallback =
-                new AStarRouter<MSEdge, SUMOVehicle, MSMapMatcher>(MSEdge::getAllEdges(), true, &MSNet::getTravelTime, nullptr, true);
-            myRouterTT[rngIndex] = new CCHRouter<MSEdge, SUMOVehicle, MSCCHGraph>(
-                MSRoutingEngine::ensureCCHGraph(), &MSRoutingEngine::getFreeflowCCHMetric,
-                &MSNet::getTravelTime, true, fallback);
-        } else {
-            if (routingAlgorithm != "astar") {
-                WRITE_WARNINGF(TL("TraCI and Triggers cannot use routing algorithm '%'. using 'astar' instead."), routingAlgorithm);
+    MSVehicleRouter* router = nullptr;
+    {
+        // the simulation threads (rerouters, TraCI) may ask for their router at the same time
+        std::lock_guard<std::mutex> lock(myRouterMutex);
+        if (myRouterTT.count(rngIndex) == 0) {
+            const std::string routingAlgorithm = OptionsCont::getOptions().getString("routing-algorithm");
+            if (routingAlgorithm == "dijkstra") {
+                myRouterTT[rngIndex] = new DijkstraRouter<MSEdge, SUMOVehicle>(MSEdge::getAllEdges(), true, &MSNet::getTravelTime, nullptr, false, nullptr, true);
+            } else if (routingAlgorithm == "CCH") {
+                // free-flow CCH metrics per vehicle type; every query a shared
+                // metric cannot serve (TraCI edge weights, non-default routing
+                // modes, prohibitions beyond live closures) routes on the exact
+                // embedded fallback -- see MSRoutingEngine::getFreeflowCCHMetric
+                SUMOAbstractRouter<MSEdge, SUMOVehicle>* fallback =
+                    new AStarRouter<MSEdge, SUMOVehicle, MSMapMatcher>(MSEdge::getAllEdges(), true, &MSNet::getTravelTime, nullptr, true);
+                myRouterTT[rngIndex] = new CCHRouter<MSEdge, SUMOVehicle, MSCCHGraph>(
+                    MSRoutingEngine::ensureCCHGraph(), &MSRoutingEngine::getFreeflowCCHMetric,
+                    &MSNet::getTravelTime, true, fallback);
+            } else {
+                if (routingAlgorithm != "astar") {
+                    WRITE_WARNINGF(TL("TraCI and Triggers cannot use routing algorithm '%'. using 'astar' instead."), routingAlgorithm);
+                }
+                myRouterTT[rngIndex] = new AStarRouter<MSEdge, SUMOVehicle, MSMapMatcher>(MSEdge::getAllEdges(), true, &MSNet::getTravelTime, nullptr, true);
             }
-            myRouterTT[rngIndex] = new AStarRouter<MSEdge, SUMOVehicle, MSMapMatcher>(MSEdge::getAllEdges(), true, &MSNet::getTravelTime, nullptr, true);
         }
+        router = myRouterTT[rngIndex];
     }
-    myRouterTT[rngIndex]->prohibit(prohibited);
-    return *myRouterTT[rngIndex];
+    router->prohibit(prohibited);
+    return *router;
 }
 
 
@@ -1691,11 +1697,17 @@ MSNet::getRouterEffort(int rngIndex, const Prohibitions& prohibited) const {
     if (MSGlobals::gNumSimThreads == 1) {
         rngIndex = 0;
     }
-    if (myRouterEffort.count(rngIndex) == 0) {
-        myRouterEffort[rngIndex] = new DijkstraRouter<MSEdge, SUMOVehicle>(MSEdge::getAllEdges(), true, &MSNet::getEffort, &MSNet::getTravelTime, false, nullptr, true);
+    MSVehicleRouter* router = nullptr;
+    {
+        // the simulation threads (rerouters, TraCI) may ask for their router at the same time
+        std::lock_guard<std::mutex> lock(myRouterMutex);
+        if (myRouterEffort.count(rngIndex) == 0) {
+            myRouterEffort[rngIndex] = new DijkstraRouter<MSEdge, SUMOVehicle>(MSEdge::getAllEdges(), true, &MSNet::getEffort, &MSNet::getTravelTime, false, nullptr, true);
+        }
+        router = myRouterEffort[rngIndex];
     }
-    myRouterEffort[rngIndex]->prohibit(prohibited);
-    return *myRouterEffort[rngIndex];
+    router->prohibit(prohibited);
+    return *router;
 }
 
 
@@ -1704,11 +1716,17 @@ MSNet::getPedestrianRouter(int rngIndex, const Prohibitions& prohibited) const {
     if (MSGlobals::gNumSimThreads == 1) {
         rngIndex = 0;
     }
-    if (myPedestrianRouter.count(rngIndex) == 0) {
-        myPedestrianRouter[rngIndex] = new MSPedestrianRouter();
+    MSPedestrianRouter* router = nullptr;
+    {
+        // the simulation threads (rerouters, TraCI) may ask for their router at the same time
+        std::lock_guard<std::mutex> lock(myRouterMutex);
+        if (myPedestrianRouter.count(rngIndex) == 0) {
+            myPedestrianRouter[rngIndex] = new MSPedestrianRouter();
+        }
+        router = myPedestrianRouter[rngIndex];
     }
-    myPedestrianRouter[rngIndex]->prohibit(prohibited);
-    return *myPedestrianRouter[rngIndex];
+    router->prohibit(prohibited);
+    return *router;
 }
 
 
@@ -1719,23 +1737,30 @@ MSNet::getIntermodalRouter(int rngIndex, const int routingMode, const Prohibitio
     }
     const OptionsCont& oc = OptionsCont::getOptions();
     const int key = rngIndex * oc.getInt("thread-rngs") + routingMode;
-    if (myIntermodalRouter.count(key) == 0) {
-        const int carWalk = SUMOVehicleParserHelper::parseCarWalkTransfer(oc, MSDevice_Taxi::hasFleet() || myInserter->hasTaxiFlow());
-        const std::string routingAlgorithm = OptionsCont::getOptions().getString("routing-algorithm");
-        const double taxiWait = STEPS2TIME(string2time(OptionsCont::getOptions().getString("persontrip.taxi.waiting-time")));
-        if (routingMode == libsumo::ROUTING_MODE_COMBINED) {
-            myIntermodalRouter[key] = new MSTransportableRouter(MSNet::adaptIntermodalRouter, carWalk, taxiWait, routingAlgorithm, routingMode, new FareModul());
-        } else {
-            myIntermodalRouter[key] = new MSTransportableRouter(MSNet::adaptIntermodalRouter, carWalk, taxiWait, routingAlgorithm, routingMode);
+    MSTransportableRouter* router = nullptr;
+    {
+        // the simulation threads (rerouters, TraCI) may ask for their router at the same time
+        std::lock_guard<std::mutex> lock(myRouterMutex);
+        if (myIntermodalRouter.count(key) == 0) {
+            const int carWalk = SUMOVehicleParserHelper::parseCarWalkTransfer(oc, MSDevice_Taxi::hasFleet() || myInserter->hasTaxiFlow());
+            const std::string routingAlgorithm = OptionsCont::getOptions().getString("routing-algorithm");
+            const double taxiWait = STEPS2TIME(string2time(OptionsCont::getOptions().getString("persontrip.taxi.waiting-time")));
+            if (routingMode == libsumo::ROUTING_MODE_COMBINED) {
+                myIntermodalRouter[key] = new MSTransportableRouter(MSNet::adaptIntermodalRouter, carWalk, taxiWait, routingAlgorithm, routingMode, new FareModul());
+            } else {
+                myIntermodalRouter[key] = new MSTransportableRouter(MSNet::adaptIntermodalRouter, carWalk, taxiWait, routingAlgorithm, routingMode);
+            }
         }
+        router = myIntermodalRouter[key];
     }
-    myIntermodalRouter[key]->prohibit(prohibited);
-    return *myIntermodalRouter[key];
+    router->prohibit(prohibited);
+    return *router;
 }
 
 
 void
 MSNet::resetIntermodalRouter() const {
+    std::lock_guard<std::mutex> lock(myRouterMutex);
     for (auto& router : myIntermodalRouter) {
         delete router.second;
     }

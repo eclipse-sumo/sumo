@@ -6,7 +6,6 @@ lxml==5.2.1
 matplotlib==3.6.3
 ortools==9.10.4067
 pandas==2.1.4
-pandas_read_xml==0.3.1
 polib==1.1.1
 pulp==2.7.0
 pyarrow==23.0.1

@@ -21,7 +21,6 @@
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/StringTokenizer.h>
-#include <utils/iodevices/OutputDevice.h>
 
 #include "Parameterised.h"
 
@@ -172,18 +171,6 @@ Parameterised::setParametersStr(const std::string& paramsString, const std::stri
 }
 
 
-void
-Parameterised::writeParams(OutputDevice& device) const {
-    // iterate over all parameters and write it
-    for (const auto& keyValue : myMap) {
-        device.openTag(SUMO_TAG_PARAM);
-        device.writeAttr(SUMO_ATTR_KEY, keyValue.first, false, true);
-        device.writeAttr(SUMO_ATTR_VALUE, keyValue.second, false, true);
-        device.closeTag();
-    }
-}
-
-
 bool
 Parameterised::areParametersValid(const std::string& value, bool report, const std::string kvsep, const std::string sep) {
     std::vector<std::string> parameters = StringTokenizer(value, sep).getVector();
@@ -248,7 +235,7 @@ Parameterised::isParameterValid(const std::string& value, const std::string& kvs
     // Check that keyValue size is exactly 2 (key, value)
     if (keyValueStr.size() == 2) {
         // check if key and value contains valid characters
-        if (SUMOXMLDefinitions::isValidParameterKey(keyValueStr.front()) == false) {
+        if (StringUtils::isValidParameterKey(keyValueStr.front()) == false) {
             return false;
         } else {
             // key=value valid, then return true
