@@ -39,6 +39,7 @@
 #include <algorithm>
 #include <map>
 #include <memory>
+#include <utility>
 #include <utils/common/ToString.h>
 #include <utils/common/FileHelpers.h>
 #include <utils/router/DijkstraRouter.h>
@@ -48,9 +49,10 @@
 #include <utils/common/StdDefs.h>
 #include <utils/emissions/HelpersMMPEVEM.h>
 #include <utils/geom/GeomHelper.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/xml/SUMOSAXAttributes.h>
 #include <utils/vehicle/SUMOVehicleParserHelper.h>
+#include <utils/sysframe/XMLHelpers.h>
 #include <microsim/lcmodels/MSAbstractLaneChangeModel.h>
 #include <microsim/transportables/MSPerson.h>
 #include <microsim/transportables/MSPModel.h>
@@ -1241,7 +1243,10 @@ MSVehicle::getSlope() const {
             centerPos += centerLane->getLength();
             furtherIndex++;
         }
-        return centerLane->getShape().slopeDegreeAtOffset(centerLane->interpolateLanePosToGeometryPos(centerPos));
+        return centerLane->getSlopeAtPosition(centerPos);
+    }
+    if (const auto slope = myLane->getEdge().getGradeSlope()) {
+        return *slope;
     }
     const double posLat = myState.myPosLat; // @todo get rid of the '-'
     Position p1 = getPosition();
@@ -6210,9 +6215,9 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
             allowed = (*ce)->allowedLanes(*nextEdge, myType->getVehicleClass());
         }
         const std::vector<MSLane*>& lanes = (*ce)->getLanes();
-        for (std::vector<MSLane*>::const_iterator i = lanes.begin(); i != lanes.end(); ++i) {
-            LaneQ q;
-            MSLane* cl = *i;
+        currentLanes.reserve(lanes.size());
+        for (MSLane* cl : lanes) {
+            LaneQ& q = currentLanes.emplace_back();
             q.lane = cl;
             q.bestContinuations.push_back(cl);
             q.bestLaneOffset = 0;
@@ -6222,7 +6227,6 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
             q.allowsContinuation = allowed == nullptr || std::find(allowed->begin(), allowed->end(), cl) != allowed->end();
             q.occupation = 0;
             q.nextOccupation = 0;
-            currentLanes.push_back(q);
         }
         //
         if (nextStopEdge == ce
@@ -6238,7 +6242,6 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
             }
         }
 
-        myBestLanes.push_back(currentLanes);
         ++seen;
         seenLength += currentLanes[0].lane->getLength();
         ++ce;
@@ -6254,6 +6257,7 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
           progress &= (currentLanes.size()!=1||(*ce)->getLanes().size()!=1);
         }
         */
+        myBestLanes.push_back(std::move(currentLanes));
     }
 
     // we are examining the last lane explicitly
@@ -6356,7 +6360,8 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
                     }
                 }
                 if (bestConnectedNext != nullptr && (bestConnectedNext->allowsContinuation || bestConnectedNext->length > 0)) {
-                    copy(bestConnectedNext->bestContinuations.begin(), bestConnectedNext->bestContinuations.end(), back_inserter(j.bestContinuations));
+                    j.bestContinuations.insert(j.bestContinuations.end(), bestConnectedNext->bestContinuations.begin(),
+                                               bestConnectedNext->bestContinuations.end());
                 } else {
                     j.allowsContinuation = false;
                 }
@@ -7899,7 +7904,7 @@ MSVehicle::saveState(OutputDevice& out) {
         if ((stop.parametersSet & STOP_ENDED_SET) == 0) {
             out.writeAttr(SUMO_ATTR_ENDED, time2string(stop.ended));
         }
-        stop.writeParams(out);
+        XMLHelpers::writeParams(out, stop);
         out.closeTag();
     }
     // save upcoming stops
@@ -7907,7 +7912,7 @@ MSVehicle::saveState(OutputDevice& out) {
         stop.write(out);
     }
     // save parameters and device states
-    myParameter->writeParams(out);
+    XMLHelpers::writeParams(out, *myParameter);
     for (MSVehicleDevice* const dev : myDevices) {
         dev->saveState(out);
     }
