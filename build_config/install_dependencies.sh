@@ -114,12 +114,16 @@ esac
 if [[ -z "$SKIP_JUPEDSIM" ]]; then
     retry curl -fLOs --proto =https https://github.com/PedestrianDynamics/jupedsim/archive/refs/tags/v$JUPEDSIM_VERSION.tar.gz
     jupedsim_status=0
-    {
+    (
+        # The manylinux wheel containers share a compiler cache on the runner.
+        if [[ "$ID" == "almalinux" && -n "${CCACHE_DIR:-}" && ! -v CMAKE_CXX_COMPILER_LAUNCHER ]]; then
+            export CMAKE_CXX_COMPILER_LAUNCHER=ccache
+        fi
         tar xf "v$JUPEDSIM_VERSION.tar.gz" &&
             cmake -B jupedsim-build -DCMAKE_BUILD_TYPE=Release "jupedsim-$JUPEDSIM_VERSION" &&
             cmake --build jupedsim-build -j2 &&
             $SUDO cmake --install jupedsim-build
-    } || jupedsim_status=$?
+    ) || jupedsim_status=$?
     rm -rf "v$JUPEDSIM_VERSION.tar.gz" "jupedsim-$JUPEDSIM_VERSION" jupedsim-build
     if (( jupedsim_status != 0 )); then
         exit "$jupedsim_status"
