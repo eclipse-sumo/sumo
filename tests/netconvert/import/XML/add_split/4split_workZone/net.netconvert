@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-07T11:32:44.981014+01:00 by Eclipse SUMO netconvert v1_29_0+0092-2e7aaef4886
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="input_net.net.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+        <junctions.corner-detail value="0"/>
+        <junctions.limit-turn-speed value="-1.00"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,200.00,0.00" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!"/>
+
+    <edge id="-beg" from="gneJ1" to="newNode" priority="1">
+        <lane id="-beg_0" index="0" speed="13.89" length="50.00" shape="200.00,4.80 150.00,4.80"/>
+        <lane id="-beg_1" index="1" speed="13.89" length="50.00" shape="200.00,1.60 150.00,1.60"/>
+    </edge>
+    <edge id="-beg.-150" from="newNode" to="newNode2" priority="1">
+        <lane id="-beg.-150_0" index="0" speed="13.89" length="100.00" shape="150.00,4.80 50.00,4.80"/>
+        <lane id="-beg.-150_1" index="1" speed="13.89" length="100.00" shape="150.00,1.60 50.00,1.60"/>
+    </edge>
+    <edge id="-beg.-50" from="newNode2" to="gneJ0" priority="1">
+        <lane id="-beg.-50_0" index="0" speed="13.89" length="50.00" shape="50.00,4.80 0.00,4.80"/>
+        <lane id="-beg.-50_1" index="1" speed="13.89" length="50.00" shape="50.00,1.60 0.00,1.60"/>
+    </edge>
+    <edge id="beg" from="gneJ0" to="newNode2" priority="1">
+        <lane id="beg_0" index="0" speed="13.89" length="50.00" shape="0.00,-4.80 50.00,-4.80"/>
+        <lane id="beg_1" index="1" speed="13.89" length="50.00" shape="0.00,-1.60 50.00,-1.60"/>
+    </edge>
+    <edge id="beg.150" from="newNode" to="gneJ1" priority="1">
+        <lane id="beg.150_0" index="0" speed="13.89" length="50.00" shape="150.00,-4.80 200.00,-4.80"/>
+        <lane id="beg.150_1" index="1" speed="13.89" length="50.00" shape="150.00,-1.60 200.00,-1.60"/>
+    </edge>
+    <edge id="beg.50" from="newNode2" to="newNode" priority="1">
+        <lane id="beg.50_0" index="0" speed="13.89" length="100.00" shape="50.00,-4.80 150.00,-4.80"/>
+        <lane id="beg.50_1" index="1" speed="13.89" length="100.00" shape="50.00,-1.60 150.00,-1.60"/>
+    </edge>
+
+    <tlLogic id="workZone" type="actuated" programID="0" offset="0">
+        <phase duration="29" state="GGOOOOrr" minDur="5" maxDur="50"/>
+        <phase duration="3"  state="yyOOOOrr"/>
+        <phase duration="13" state="rrOOOOrr"/>
+        <phase duration="29" state="rrOOOOGG" minDur="5" maxDur="50"/>
+        <phase duration="3"  state="rrOOOOyy"/>
+        <phase duration="13" state="rrOOOOrr"/>
+    </tlLogic>
+
+    <junction id="gneJ0" type="unregulated" x="0.00" y="0.00" incLanes="-beg.-50_0 -beg.-50_1" intLanes="" shape="0.00,0.00 0.00,6.40 0.00,0.00"/>
+    <junction id="gneJ1" type="dead_end" x="200.00" y="0.00" incLanes="beg.150_0 beg.150_1" intLanes="" shape="200.00,0.00 200.00,-6.40 200.00,0.00"/>
+    <junction id="newNode" type="traffic_light" x="150.00" y="0.00" incLanes="-beg_0 -beg_1 beg.50_0 beg.50_1" intLanes="" shape="150.00,6.40 150.00,-6.40 150.00,6.40">
+        <request index="0" response="0000" foes="0000"/>
+        <request index="1" response="0000" foes="0000"/>
+        <request index="2" response="0000" foes="0000"/>
+        <request index="3" response="0000" foes="0000"/>
+    </junction>
+    <junction id="newNode2" type="traffic_light" x="50.00" y="0.00" incLanes="-beg.-150_0 -beg.-150_1 beg_0 beg_1" intLanes="" shape="50.00,6.40 50.00,-6.40 50.00,6.40">
+        <request index="0" response="0000" foes="0000"/>
+        <request index="1" response="0000" foes="0000"/>
+        <request index="2" response="0000" foes="0000"/>
+        <request index="3" response="0000" foes="0000"/>
+    </junction>
+
+    <connection from="-beg" to="-beg.-150" fromLane="0" toLane="0" tl="workZone" linkIndex="0" dir="s" state="O"/>
+    <connection from="-beg" to="-beg.-150" fromLane="1" toLane="1" tl="workZone" linkIndex="1" dir="s" state="O"/>
+    <connection from="-beg.-150" to="-beg.-50" fromLane="0" toLane="0" tl="workZone" linkIndex="4" dir="s" state="O"/>
+    <connection from="-beg.-150" to="-beg.-50" fromLane="1" toLane="1" tl="workZone" linkIndex="5" dir="s" state="O"/>
+    <connection from="beg" to="beg.50" fromLane="0" toLane="0" tl="workZone" linkIndex="6" dir="s" state="O"/>
+    <connection from="beg" to="beg.50" fromLane="1" toLane="1" tl="workZone" linkIndex="7" dir="s" state="O"/>
+    <connection from="beg.50" to="beg.150" fromLane="0" toLane="0" tl="workZone" linkIndex="2" dir="s" state="O"/>
+    <connection from="beg.50" to="beg.150" fromLane="1" toLane="1" tl="workZone" linkIndex="3" dir="s" state="O"/>
+
+</net>

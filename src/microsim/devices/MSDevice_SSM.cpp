@@ -35,7 +35,7 @@
 #include <utils/geom/GeomHelper.h>
 #include <utils/geom/Position.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/vehicle/SUMOVehicle.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSJunction.h>
