@@ -97,6 +97,7 @@ Command Line Applications\#Reporting Options](Basics/Using_the_Command_Line_Appl
 | **--xml-validation.net** {{DT_STR}} | Set schema validation scheme of SUMO network inputs ("never", "local", "auto" or "always"); *default:* **never** |
 | **-W** {{DT_BOOL}}<br> **--no-warnings** {{DT_BOOL}} | Disables output of warnings; *default:* **false** |
 | **--aggregate-warnings** {{DT_INT}} | Aggregate warnings of the same type whenever more than INT occur; *default:* **-1** |
+| **--create-folders** {{DT_BOOL}} | Create missing output directories; *default:* **false** |
 | **-l** {{DT_FILE}}<br> **--log** {{DT_FILE}} | Writes all messages to FILE (implies verbose) |
 | **--message-log** {{DT_FILE}} | Writes all non-error messages to FILE (implies verbose) |
 | **--error-log** {{DT_FILE}} | Writes all warnings and errors to FILE |
@@ -113,5 +114,5 @@ Applications\#Random Number Options](Basics/Using_the_Command_Line_Applications.
 
 | Option | Description |
 |--------|-------------|
-| **--random** {{DT_BOOL}} | Initializes the random number generator with the current system time; *default:* **false** |
-| **--seed** {{DT_INT}} | Initializes the random number generator with the given value; *default:* **23423** |
+| **--random** {{DT_BOOL}} | Initialises the random number generator with the current system time; *default:* **false** |
+| **--seed** {{DT_INT}} | Initialises the random number generator with the given value; *default:* **23423** |

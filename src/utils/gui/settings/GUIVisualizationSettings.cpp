@@ -240,7 +240,7 @@ GUIVisualizationTextSettings::GUIVisualizationTextSettings(bool _showText, doubl
 
 
 bool
-GUIVisualizationTextSettings::operator==(const GUIVisualizationTextSettings& other) {
+GUIVisualizationTextSettings::operator==(const GUIVisualizationTextSettings& other) const {
     return (showText == other.showText) &&
            (size == other.size) &&
            (color == other.color) &&
@@ -251,7 +251,7 @@ GUIVisualizationTextSettings::operator==(const GUIVisualizationTextSettings& oth
 
 
 bool
-GUIVisualizationTextSettings::operator!=(const GUIVisualizationTextSettings& other) {
+GUIVisualizationTextSettings::operator!=(const GUIVisualizationTextSettings& other) const {
     return (showText != other.showText) ||
            (size != other.size) ||
            (color != other.color) ||
@@ -302,7 +302,7 @@ GUIVisualizationRainbowSettings::GUIVisualizationRainbowSettings(bool _hideMin, 
 
 
 bool
-GUIVisualizationRainbowSettings::operator==(const GUIVisualizationRainbowSettings& other) {
+GUIVisualizationRainbowSettings::operator==(const GUIVisualizationRainbowSettings& other) const {
     return (hideMin == other.hideMin) &&
            (minThreshold == other.minThreshold) &&
            (hideMax == other.hideMax) &&
@@ -315,7 +315,7 @@ GUIVisualizationRainbowSettings::operator==(const GUIVisualizationRainbowSetting
 
 
 bool
-GUIVisualizationRainbowSettings::operator!=(const GUIVisualizationRainbowSettings& other) {
+GUIVisualizationRainbowSettings::operator!=(const GUIVisualizationRainbowSettings& other) const {
     return !((*this) == other);
 }
 
@@ -370,7 +370,7 @@ GUIVisualizationSizeSettings::getExaggeration(const GUIVisualizationSettings& s,
 
 
 bool
-GUIVisualizationSizeSettings::operator==(const GUIVisualizationSizeSettings& other) {
+GUIVisualizationSizeSettings::operator==(const GUIVisualizationSizeSettings& other) const {
     return (constantSize == other.constantSize) &&
            (constantSizeSelected == other.constantSizeSelected) &&
            (minSize == other.minSize) &&
@@ -379,7 +379,7 @@ GUIVisualizationSizeSettings::operator==(const GUIVisualizationSizeSettings& oth
 
 
 bool
-GUIVisualizationSizeSettings::operator!=(const GUIVisualizationSizeSettings& other) {
+GUIVisualizationSizeSettings::operator!=(const GUIVisualizationSizeSettings& other) const {
     return (constantSize != other.constantSize) ||
            (constantSizeSelected != other.constantSizeSelected) ||
            (minSize != other.minSize) ||
@@ -441,7 +441,7 @@ GUIVisualizationColorSettings::GUIVisualizationColorSettings() :
 
 
 bool
-GUIVisualizationColorSettings::operator==(const GUIVisualizationColorSettings& v2) {
+GUIVisualizationColorSettings::operator==(const GUIVisualizationColorSettings& v2) const {
     return (selectionColor == v2.selectionColor) &&
            (selectedEdgeColor == v2.selectedEdgeColor) &&
            (selectedLaneColor == v2.selectedLaneColor) &&
@@ -482,7 +482,7 @@ GUIVisualizationColorSettings::operator==(const GUIVisualizationColorSettings& v
 
 
 bool
-GUIVisualizationColorSettings::operator!=(const GUIVisualizationColorSettings& v2) {
+GUIVisualizationColorSettings::operator!=(const GUIVisualizationColorSettings& v2) const {
     return (selectionColor != v2.selectionColor) ||
            (selectedEdgeColor != v2.selectedEdgeColor) ||
            (selectedLaneColor != v2.selectedLaneColor) ||
@@ -536,7 +536,7 @@ GUIVisualizationWidthSettings::GUIVisualizationWidthSettings() :
 
 
 bool
-GUIVisualizationWidthSettings::operator==(const GUIVisualizationWidthSettings& v2) {
+GUIVisualizationWidthSettings::operator==(const GUIVisualizationWidthSettings& v2) const {
     return (tripWidth == v2.tripWidth) &&
            (personTripWidth == v2.personTripWidth) &&
            (walkWidth == v2.walkWidth) &&
@@ -547,7 +547,7 @@ GUIVisualizationWidthSettings::operator==(const GUIVisualizationWidthSettings& v
 
 
 bool
-GUIVisualizationWidthSettings::operator!=(const GUIVisualizationWidthSettings& v2) {
+GUIVisualizationWidthSettings::operator!=(const GUIVisualizationWidthSettings& v2) const {
     return (tripWidth != v2.tripWidth) ||
            (personTripWidth != v2.personTripWidth) ||
            (walkWidth != v2.walkWidth) ||
@@ -1408,6 +1408,18 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
     vehicleColorer.addScheme(scheme);
     vehicleColorer.addScheme(GUIColorScheme("random", TL("random"), RGBColor::YELLOW, "", true));
     vehicleColorer.addScheme(GUIColorScheme("by angle", TL("by angle"), RGBColor::YELLOW, "", true));
+    scheme = GUIColorScheme("by time since departure", TL("by time since departure"), RGBColor::BLUE, "", false, 0, COL_SCHEME_DYNAMIC);
+    scheme.addColor(RGBColor::CYAN, 60.);
+    scheme.addColor(RGBColor::GREEN, 300.);
+    scheme.addColor(RGBColor::YELLOW, 900.);
+    scheme.addColor(RGBColor::RED, 3600.);
+    vehicleColorer.addScheme(scheme);
+    scheme = GUIColorScheme("by distance travelled", TL("by distance travelled"), RGBColor::BLUE, "", false, 0, COL_SCHEME_DYNAMIC);
+    scheme.addColor(RGBColor::CYAN, 100.);
+    scheme.addColor(RGBColor::GREEN, 1000.);
+    scheme.addColor(RGBColor::YELLOW, 5000.);
+    scheme.addColor(RGBColor::RED, 10000.);
+    vehicleColorer.addScheme(scheme);
 
     /// add person coloring schemes
     personColorer.addScheme(GUIColorScheme("given person/type color", TL("given person/type color"), RGBColor::BLUE, "", true));
@@ -2328,7 +2340,7 @@ GUIVisualizationSettings::save(OutputDevice& dev) const {
 
 
 bool
-GUIVisualizationSettings::operator==(const GUIVisualizationSettings& v2) {
+GUIVisualizationSettings::operator==(const GUIVisualizationSettings& v2) const {
     if (ignoreColorSchemeFor3DVehicles != v2.ignoreColorSchemeFor3DVehicles) {
         return false;
     }
