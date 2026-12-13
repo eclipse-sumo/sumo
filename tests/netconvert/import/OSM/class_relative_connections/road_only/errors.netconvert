@@ -1,0 +1,4 @@
+Warning: Discarding unknown compound 'cycleway.lane' in type 'cycleway.lane|highway.primary' (first occurrence for edge '10').
+Error: Attribute 'fromLane' in definition of a connection Invalid Number Format (long long integer format) passenger:0.
+Error: Attribute 'toLane' in definition of a connection Invalid Number Format (long long integer format) passenger:0.
+Quitting (on error).
