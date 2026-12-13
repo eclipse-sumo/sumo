@@ -151,11 +151,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="3"  state="yy"/>
         <phase duration="5"  state="rr"/>
     </tlLogic>
-    <tlLogic id="1912621712" type="static" programID="0" offset="0">
-        <phase duration="82" state="GG"/>
-        <phase duration="3"  state="yy"/>
-        <phase duration="5"  state="rr"/>
-    </tlLogic>
     <tlLogic id="2267191673" type="static" programID="0" offset="0">
         <phase duration="82" state="GG"/>
         <phase duration="3"  state="yy"/>
@@ -175,16 +170,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="3"  state="yyggrrrrryyggrrrrr"/>
         <phase duration="6"  state="rrGGrrrrrrrGGrrrrr"/>
         <phase duration="3"  state="rryyrrrrrrryyrrrrr"/>
-    </tlLogic>
-    <tlLogic id="cluster_2267191668_2855739082" type="static" programID="0" offset="0">
-        <phase duration="82" state="GGG"/>
-        <phase duration="3"  state="yyy"/>
-        <phase duration="5"  state="rrr"/>
-    </tlLogic>
-    <tlLogic id="cluster_2855739087_297091718" type="static" programID="0" offset="0">
-        <phase duration="82" state="GGG"/>
-        <phase duration="3"  state="yyy"/>
-        <phase duration="5"  state="rrr"/>
     </tlLogic>
 
     <junction id="10010690920" type="dead_end" x="348.52" y="143.35" incLanes="180797804_0 180797804_1" intLanes="" shape="347.43,140.34 349.61,146.36"/>
@@ -206,7 +191,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="4" response="00000" foes="00001"/>
     </junction>
     <junction id="1613212069" type="dead_end" x="33.24" y="258.47" incLanes="" intLanes="" shape="34.35,261.47 32.13,255.47"/>
-    <junction id="1912621712" type="traffic_light" x="137.29" y="221.09" incLanes="238053690#1_0 238053690#1_1" intLanes="" shape="138.68,223.97 136.16,218.09 138.15,224.18 138.35,224.11 138.42,224.08 138.57,224.02">
+    <junction id="1912621712" type="priority" x="137.29" y="221.09" incLanes="238053690#1_0 238053690#1_1" intLanes="" shape="138.68,223.97 136.16,218.09 138.15,224.18 138.35,224.11 138.42,224.08 138.57,224.02">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
@@ -263,12 +248,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="16" response="000000000001110000" foes="000000110001111110"/>
         <request index="17" response="000000100001100000" foes="000000100001100000"/>
     </junction>
-    <junction id="cluster_2267191668_2855739082" type="traffic_light" x="152.45" y="193.73" incLanes="-204977490#4_0 204977490#0_0 204977490#0_1" intLanes="" shape="150.72,197.50 159.50,193.62 158.59,191.55 158.26,190.83 157.91,190.12 157.46,189.27 156.83,188.13 148.45,192.81 149.37,194.51 149.67,195.12 149.95,195.73">
+    <junction id="cluster_2267191668_2855739082" type="priority" x="152.45" y="193.73" incLanes="-204977490#4_0 204977490#0_0 204977490#0_1" intLanes="" shape="150.72,197.50 159.50,193.62 158.59,191.55 158.26,190.83 157.91,190.12 157.46,189.27 156.83,188.13 148.45,192.81 149.37,194.51 149.67,195.12 149.95,195.73">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="cluster_2855739087_297091718" type="traffic_light" x="188.63" y="219.99" incLanes="237122662#0_0 237122662#0_1 237122662#0_2" intLanes="" shape="192.22,223.81 188.82,214.83 185.27,216.09 188.19,225.23">
+    <junction id="cluster_2855739087_297091718" type="priority" x="188.63" y="219.99" incLanes="237122662#0_0 237122662#0_1 237122662#0_2" intLanes="" shape="192.22,223.81 188.82,214.83 185.27,216.09 188.19,225.23">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
@@ -286,7 +271,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="-11389571" to="-1093045352#5" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="-11389571" to="-1093045352#5" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from="-204977490#1" to="204977490#0" fromLane="0" toLane="1" dir="t" state="M"/>
-    <connection from="-204977490#4" to="-204977490#1" fromLane="0" toLane="0" tl="cluster_2267191668_2855739082" linkIndex="0" dir="s" state="O"/>
+    <connection from="-204977490#4" to="-204977490#1" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="-65538633#3" to="-1093045352#3" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from="-65538633#3" to="1093045352#4" fromLane="0" toLane="0" dir="l" state="="/>
     <connection from="-65538633#3" to="65538633#0" fromLane="0" toLane="0" dir="t" state="="/>
@@ -299,15 +284,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="11389571" to="-11389571" fromLane="0" toLane="0" dir="t" state="M"/>
     <connection from="142810574" to="180797804" fromLane="0" toLane="0" dir="r" state="m"/>
     <connection from="142810574" to="-1093065755#2" fromLane="0" toLane="0" dir="t" state="m"/>
-    <connection from="204977490#0" to="204977490#3" fromLane="0" toLane="0" tl="cluster_2267191668_2855739082" linkIndex="1" dir="s" state="O"/>
-    <connection from="204977490#0" to="204977490#3" fromLane="1" toLane="1" tl="cluster_2267191668_2855739082" linkIndex="2" dir="s" state="O"/>
+    <connection from="204977490#0" to="204977490#3" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="204977490#0" to="204977490#3" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from="204977490#3" to="70553241#0" fromLane="0" toLane="0" tl="cluster_11296015991_2267191684_2855739088_297091393_#2more" linkIndex="9" dir="r" state="o"/>
     <connection from="204977490#3" to="1093045352#3" fromLane="0" toLane="0" tl="cluster_11296015991_2267191684_2855739088_297091393_#2more" linkIndex="10" dir="s" state="o"/>
     <connection from="204977490#3" to="1118064011#0" fromLane="1" toLane="1" tl="cluster_11296015991_2267191684_2855739088_297091393_#2more" linkIndex="11" dir="l" state="o"/>
     <connection from="204977490#3" to="-204977490#4" fromLane="1" toLane="0" tl="cluster_11296015991_2267191684_2855739088_297091393_#2more" linkIndex="12" dir="t" state="o"/>
-    <connection from="237122662#0" to="237122662#2" fromLane="0" toLane="0" tl="cluster_2855739087_297091718" linkIndex="0" dir="s" state="O"/>
-    <connection from="237122662#0" to="237122662#2" fromLane="1" toLane="1" tl="cluster_2855739087_297091718" linkIndex="1" dir="s" state="O"/>
-    <connection from="237122662#0" to="237122662#2" fromLane="2" toLane="2" tl="cluster_2855739087_297091718" linkIndex="2" dir="s" state="O"/>
+    <connection from="237122662#0" to="237122662#2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="237122662#0" to="237122662#2" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="237122662#0" to="237122662#2" fromLane="2" toLane="2" dir="s" state="M"/>
     <connection from="237122662#2" to="1093045352#3" fromLane="0" toLane="0" tl="cluster_11296015991_2267191684_2855739088_297091393_#2more" linkIndex="4" dir="r" state="O"/>
     <connection from="237122662#2" to="1118064011#0" fromLane="0" toLane="0" tl="cluster_11296015991_2267191684_2855739088_297091393_#2more" linkIndex="5" dir="s" state="O"/>
     <connection from="237122662#2" to="1118064011#0" fromLane="1" toLane="1" tl="cluster_11296015991_2267191684_2855739088_297091393_#2more" linkIndex="6" dir="s" state="O"/>
@@ -315,8 +300,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="237122662#2" to="70553241#0" fromLane="2" toLane="1" tl="cluster_11296015991_2267191684_2855739088_297091393_#2more" linkIndex="8" dir="t" state="o"/>
     <connection from="238053690#0" to="238053690#1" fromLane="0" toLane="0" tl="2855739086" linkIndex="0" dir="s" state="O"/>
     <connection from="238053690#0" to="238053690#1" fromLane="1" toLane="1" tl="2855739086" linkIndex="1" dir="s" state="O"/>
-    <connection from="238053690#1" to="238053690#2" fromLane="0" toLane="0" tl="1912621712" linkIndex="0" dir="s" state="O"/>
-    <connection from="238053690#1" to="238053690#2" fromLane="1" toLane="1" tl="1912621712" linkIndex="1" dir="s" state="O"/>
+    <connection from="238053690#1" to="238053690#2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="238053690#1" to="238053690#2" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from="238053690#2" to="-204977490#4" fromLane="0" toLane="0" tl="cluster_11296015991_2267191684_2855739088_297091393_#2more" linkIndex="13" dir="r" state="O"/>
     <connection from="238053690#2" to="70553241#0" fromLane="0" toLane="0" tl="cluster_11296015991_2267191684_2855739088_297091393_#2more" linkIndex="14" dir="s" state="O"/>
     <connection from="238053690#2" to="70553241#0" fromLane="1" toLane="1" tl="cluster_11296015991_2267191684_2855739088_297091393_#2more" linkIndex="15" dir="s" state="O"/>
