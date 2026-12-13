@@ -146,6 +146,8 @@ component edge count distribution to the specified file.
 
 The **--component-output** and **--results-output** options are not compatible with the **--destination** or **--source options**.
 
+Use **--lane-counts** to find edges with more lanes than the distinct lanes connected to them in either direction. The check skips turnarounds and directions without a connection. Use **--vclass** to count only lanes and connections that allow a particular vehicle class. Use **--selection-output** to save the flagged edges for inspection in SUMO-GUI or Netedit. Lane gains and drops can be intentional.
+
 Use the option **--help** for the latest version information.
 
 # xmledges_applyOffset.py and xmlnodes_applyOffset.py
