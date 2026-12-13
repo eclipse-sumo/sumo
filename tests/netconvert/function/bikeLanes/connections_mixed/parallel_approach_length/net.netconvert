@@ -46,11 +46,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":long_junction_2_0" index="0" allow="bicycle" speed="13.89" length="3.00" width="2.00" shape="98.50,-1.00 101.50,-1.00"/>
     </edge>
     <edge id=":short_junction_0" function="internal">
-        <lane id=":short_junction_0_0" index="0" allow="passenger bicycle" speed="13.89" length="3.00" width="3.20" shape="12.50,81.20 15.50,81.20"/>
-        <lane id=":short_junction_0_1" index="1" allow="passenger bicycle" speed="13.89" length="3.00" width="3.20" shape="12.50,84.40 15.50,84.40"/>
+        <lane id=":short_junction_0_0" index="0" allow="bicycle" speed="13.89" length="3.52" width="2.00" shape="12.50,80.60 13.45,80.35 14.00,79.80 14.55,79.25 15.50,79.00"/>
     </edge>
-    <edge id=":short_junction_2" function="internal">
-        <lane id=":short_junction_2_0" index="0" allow="bicycle" speed="13.89" length="3.00" width="2.00" shape="12.50,79.00 15.50,79.00"/>
+    <edge id=":short_junction_1" function="internal">
+        <lane id=":short_junction_1_0" index="0" allow="passenger bicycle" speed="13.89" length="3.00" width="3.20" shape="12.50,81.20 15.50,81.20"/>
+        <lane id=":short_junction_1_1" index="1" allow="passenger bicycle" speed="13.89" length="3.00" width="3.20" shape="12.50,84.40 15.50,84.40"/>
+    </edge>
+    <edge id=":short_junction_3" function="internal">
+        <lane id=":short_junction_3_0" index="0" allow="bicycle" speed="13.89" length="3.00" width="2.00" shape="12.50,79.00 15.50,79.00"/>
+    </edge>
+    <edge id=":short_junction_4" function="internal">
+        <lane id=":short_junction_4_0" index="0" allow="bicycle" speed="13.89" length="3.52" width="2.00" shape="12.50,79.00 13.45,79.25 14.00,79.80 14.55,80.35 15.50,80.60"/>
     </edge>
 
     <edge id="long_inBike" from="long_inBike" to="long_junction" priority="-1" shape="0.00,0.00 100.00,0.00">
@@ -93,10 +99,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="long_outRoad" type="dead_end" x="200.00" y="6.00" incLanes="long_outRoad_0 long_outRoad_1" intLanes="" shape="200.00,-0.40 200.00,6.00"/>
     <junction id="short_inBike" type="dead_end" x="0.00" y="80.00" incLanes="" intLanes="" shape="0.00,80.00 0.00,78.00"/>
     <junction id="short_inRoad" type="dead_end" x="0.00" y="86.00" incLanes="" intLanes="" shape="0.00,86.00 0.00,79.60"/>
-    <junction id="short_junction" type="priority" x="14.00" y="86.00" incLanes="short_inRoad_0 short_inRoad_1 short_inBike_0" intLanes=":short_junction_0_0 :short_junction_0_1 :short_junction_2_0" shape="15.50,86.00 15.50,78.00 12.50,78.00 12.50,86.00">
-        <request index="0" response="000" foes="000" cont="0"/>
-        <request index="1" response="000" foes="000" cont="0"/>
-        <request index="2" response="000" foes="000" cont="0"/>
+    <junction id="short_junction" type="priority" x="14.00" y="86.00" incLanes="short_inRoad_0 short_inRoad_1 short_inBike_0" intLanes=":short_junction_0_0 :short_junction_1_0 :short_junction_1_1 :short_junction_3_0 :short_junction_4_0" shape="15.50,86.00 15.50,78.00 12.50,78.00 12.50,86.00">
+        <request index="0" response="00000" foes="11000" cont="0"/>
+        <request index="1" response="00000" foes="10000" cont="0"/>
+        <request index="2" response="00000" foes="00000" cont="0"/>
+        <request index="3" response="00001" foes="00001" cont="0"/>
+        <request index="4" response="00111" foes="00111" cont="0"/>
     </junction>
     <junction id="short_outBike" type="dead_end" x="28.00" y="80.00" incLanes="short_outBike_0" intLanes="" shape="28.00,78.00 28.00,80.00"/>
     <junction id="short_outRoad" type="dead_end" x="28.00" y="86.00" incLanes="short_outRoad_0 short_outRoad_1" intLanes="" shape="28.00,79.60 28.00,86.00"/>
@@ -104,15 +112,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="long_inBike" to="long_outBike" fromLane="0" toLane="0" via=":long_junction_2_0" dir="s" state="M"/>
     <connection from="long_inRoad" to="long_outRoad" fromLane="0" toLane="0" via=":long_junction_0_0" dir="s" state="M"/>
     <connection from="long_inRoad" to="long_outRoad" fromLane="1" toLane="1" via=":long_junction_0_1" dir="s" state="M"/>
-    <connection from="short_inBike" to="short_outBike" fromLane="0" toLane="0" via=":short_junction_2_0" dir="s" state="M"/>
-    <connection from="short_inRoad" to="short_outRoad" fromLane="0" toLane="0" via=":short_junction_0_0" dir="s" state="M"/>
-    <connection from="short_inRoad" to="short_outRoad" fromLane="1" toLane="1" via=":short_junction_0_1" dir="s" state="M"/>
+    <connection from="short_inBike" to="short_outBike" fromLane="0" toLane="0" via=":short_junction_3_0" dir="s" state="m"/>
+    <connection from="short_inBike" to="short_outRoad" fromLane="0" toLane="0" via=":short_junction_4_0" dir="s" state="m"/>
+    <connection from="short_inRoad" to="short_outBike" fromLane="0" toLane="0" via=":short_junction_0_0" dir="s" state="M"/>
+    <connection from="short_inRoad" to="short_outRoad" fromLane="0" toLane="0" via=":short_junction_1_0" dir="s" state="M"/>
+    <connection from="short_inRoad" to="short_outRoad" fromLane="1" toLane="1" via=":short_junction_1_1" dir="s" state="M"/>
 
     <connection from=":long_junction_0" to="long_outRoad" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":long_junction_0" to="long_outRoad" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from=":long_junction_2" to="long_outBike" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":short_junction_0" to="short_outRoad" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":short_junction_0" to="short_outRoad" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from=":short_junction_2" to="short_outBike" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":short_junction_0" to="short_outBike" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":short_junction_1" to="short_outRoad" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":short_junction_1" to="short_outRoad" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":short_junction_3" to="short_outBike" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":short_junction_4" to="short_outRoad" fromLane="0" toLane="0" dir="s" state="M"/>
 
 </net>
