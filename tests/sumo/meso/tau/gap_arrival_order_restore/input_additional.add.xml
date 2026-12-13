@@ -1,0 +1,8 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <tlLogic id="B0" type="static" programID="test" offset="0">
+        <phase duration="5" state="GG"/>
+        <phase duration="1" state="yy"/>
+        <phase duration="4" state="rr"/>
+        <phase duration="90" state="GG"/>
+    </tlLogic>
+</additional>
