@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-13 10:49:10.148978 by Eclipse SUMO osmOverheadWires.py v1.28.0
+<configuration>
+    <osm-file value="osm.xml"/>
+    <net-file value="input_net.net.xml"/>
+    <output-file value="out.add.xml"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <overheadWireSegment id="osmWire_-200_0" lane="-200_0"/>
+    <overheadWireSegment id="osmWire_100#0_0" lane="100#0_0"/>
+    <overheadWireSegment id="osmWire_100#1_0" lane="100#1_0"/>
+    <overheadWireSegment id="osmWire_300_0" lane="300_0"/>
+    <overheadWireSegment id="osmWire_800_0" lane="800_0"/>
+</additional>
