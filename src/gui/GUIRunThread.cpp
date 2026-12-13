@@ -40,7 +40,7 @@
 #include <utils/common/MsgRetrievingFunction.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/UtilExceptions.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <traci-server/TraCIServer.h>
 #include <libsumo/Simulation.h>
 
@@ -182,7 +182,7 @@ GUIRunThread::tryStep() {
             if (myAccumulatedWait > myMinWait) {
 #ifdef WIN32
                 if (mySimDelay < myMinWait) {
-                    myAccumulatedWait *= 0.5;
+                    myAccumulatedWait /= 2;
                 }
 #endif
                 sleep(myAccumulatedWait);

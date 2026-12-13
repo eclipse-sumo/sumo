@@ -32,7 +32,7 @@
 #include <utils/common/Parameterised.h>
 #include <utils/common/SUMOTime.h>
 #include <utils/common/UtilExceptions.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 
 
 // ===========================================================================
