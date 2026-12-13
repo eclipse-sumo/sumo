@@ -76,13 +76,8 @@ if __name__ == "__main__":
     op.add_argument("--date", category="input", default="first",
                      help="define the day(s) to import: 'YYYYMMDD', a range 'YYYYMMDD-YYYYMMDD', "
                      "'first' (first day), 'firstWeek' (up to seven days from the first day) or 'all' (mandatory)")
-    try:
-        options, remaining_args = op.parse_known_args()
-    except (NotImplementedError, ValueError) as e:
-        print(e, file=sys.stderr)
-        sys.exit(1)
-
-    infra_opts, remaining_args = railml_importInfrastructure.get_options(remaining_args, only_known=True)
+    railml_importTimetable.add_timetable_options(op)
+    infra_opts, remaining_args = railml_importInfrastructure.get_options(only_known=True, parser=op)
     infra_opts.bidi = True
     infra_opts.stopReversals = True
     infra_opts.waypoints = True
@@ -93,19 +88,10 @@ if __name__ == "__main__":
               "Try the --verbose option to output more details on the failure.")
         sys.exit(1)
 
-    # all options that are already consumed by importer.py or railml_importInfrastructure must be set again
-    common_opts = infra_opts.infile + ["--date", options.date]
-    if infra_opts.verbose:
-        common_opts += ["-v"]
-    if infra_opts.waypoints:
-        common_opts += ["--waypoints"]
-
     vehroutes = infra_opts.basename + ".rou.xml"
-    tt_Args = remaining_args + common_opts + ["-n", infra_opts.net, "-a", infra_opts.stp, "-o", vehroutes,
-                               "--write-routes"]
-
-    tt_opts = railml_importTimetable.get_options(tt_Args, True)
-    tt_opts.waypoints = True
+    tt_args = remaining_args + ["-n", infra_opts.net, "-a", infra_opts.stp, "-o", vehroutes,
+                                "--write-routes", "--"] + infra_opts.infile
+    tt_opts = railml_importTimetable.get_options(tt_args, only_known=True, preset=infra_opts)
     prio_factor = 5 if tt_opts.rpFactor is None else tt_opts.rpFactor
 
     if not railml_importTimetable.main(tt_opts):
@@ -119,13 +105,10 @@ if __name__ == "__main__":
 
     # import timetable again
     vehroutes2 = infra_opts.basename + "2.rou.xml"
-    tt_args2 = remaining_args + common_opts + ["-n", prioNet, "-a", infra_opts.stp, "-o", vehroutes2,
-                               "--write-routes",
-                               "--no-validate"]  # having warning on the first round is sufficient
-    if tt_opts.rpFactor is None:
-        tt_args2 += ['--priority-factor', str(prio_factor)]
-    tt_opts2 = railml_importTimetable.get_options(tt_args2, True)
-    tt_opts2.waypoints = True
+    tt_args2 = remaining_args + ["-n", prioNet, "-a", infra_opts.stp, "-o", vehroutes2,
+                                 "--write-routes", "--no-validate", "--priority-factor", str(prio_factor),
+                                 "--"] + infra_opts.infile
+    tt_opts2 = railml_importTimetable.get_options(tt_args2, only_known=True, preset=infra_opts)
     railml_importTimetable.ROUTE_COSTS.clear()
     railml_importTimetable.main(tt_opts2)
 
@@ -134,7 +117,7 @@ if __name__ == "__main__":
         begin = v.depart
         break
     stop_file = infra_opts.stp
-    if options.discard_unused_stops:
+    if infra_opts.discard_unused_stops:
         write_used_stops(infra_opts.stp, vehroutes2, stop_file)
     config = infra_opts.basename + ".sumocfg"
     subprocess.call([SUMO, "-C", config, "-n", prioNet,
@@ -146,6 +129,6 @@ if __name__ == "__main__":
                      "--time-to-teleport.railsignal-deadlock", "300",
                      ])
 
-    if options.run:
+    if infra_opts.run:
         subprocess.call([SUMO, "-c", config, "-t", "--stop-output", "stopinfo.xml"])
 

@@ -28,7 +28,7 @@
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <vehicle id="train" type="DEFAULT_RAILTYPE" depart="00:00:30" departPos="stop" line="test">
         <route edges="main"/>
-        <stop trainStop="main@origin" duration="00:00:30" until="00:00:30"/>
-        <stop trainStop="main@destination" arrival="00:02:30" duration="00:00:30" until="00:03:00"/>
+        <stop trainStop="main@origin" duration="00:00:45" until="00:00:30"/>
+        <stop trainStop="main@destination" arrival="00:02:30" duration="00:00:45" until="00:03:00"/>
     </vehicle>
 </routes>

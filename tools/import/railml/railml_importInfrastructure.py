@@ -44,8 +44,8 @@ SUMO = sumolib.checkBinary('sumo')
 IMPORTED_SIGNALS = ["main", "combined"]
 STOP_OCPS = ['station', 'stoppingPoint', 'depot', 'siding']
 
-def get_options(args=None, only_known=False):
-    op = sumolib.options.ArgumentParser(
+def get_options(args=None, only_known=False, parser=None):
+    op = parser if parser is not None else sumolib.options.ArgumentParser(
         description="Import railml infrastructure as SUMO .net.xml file")
     op.add_argument("infile", nargs="+", category="input",
                     help="define the input data file (mandatory)")

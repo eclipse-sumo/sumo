@@ -19,6 +19,7 @@
 
 from __future__ import print_function
 from __future__ import absolute_import
+from argparse import Namespace
 import os
 import sys
 import subprocess
@@ -40,24 +41,9 @@ NO_ROUTE_COST = 1e6  # cost for unconnected stops (requires a jump)
 ROUTE_COSTS = dict()  # (stopID, stopID) -> cost
 DUAROUTER = sumolib.checkBinary("duarouter")
 
-def get_options(args=None, only_known=False):
-    op = sumolib.options.ArgumentParser(description="Import raiml timetable as SUMO route file",
-                                        allowed_programs=['duarouter'])
-    op.add_argument("infile", nargs="+", category="input", type=op.file_list,
-                    help="define the input data file (mandatory)")
-    op.add_argument("-n", "--net-file", category="input", dest="netFile", type=op.net_file,
-                    help="load net for validating routes")
-    op.add_argument("-a", "--stop-files", category="input", dest="stopFiles", type=op.additional_file_list,
-                    help="load known stops for filtering the written output")
-    op.add_argument("--date", category="input",
-                    help="define the day(s) to import: 'YYYYMMDD', a range 'YYYYMMDD-YYYYMMDD', "
-                    "'first' (first day), 'firstWeek' (up to seven days from the first day) or 'all' (mandatory)")
+def add_timetable_options(op):
     op.add_argument("--vtype", category="output", default="DEFAULT_RAILTYPE",
                     help="define the vehicle type name")
-    op.add_argument("-o", "--output-file", category="output", dest="output", required=True,
-                    help="define the output route file name")
-    op.add_argument("--write-routes", action="store_true", dest="writeRoutes",
-                    default=False, help="write complete routes instead of trips")
     op.add_argument("--ignore-trackinfo", action="store_true", dest="ignoreTrackInfo",
                     default=False, help="Guess all stop tracks based on routing")
     op.add_argument("--enforce-waypoint-time", action="store_true", dest="enforceWaypointTime",
@@ -72,18 +58,41 @@ def get_options(args=None, only_known=False):
                     help="define stops with jumps to bridge gaps between unconnected stops (otherwise a warning is issued)")  # noqa
     op.add_argument("--fix-all", action="store_true", dest="fixAll", default=False,
                     help="apply all available automatic fixes (currently: --add-jumps, --ignore-trackinfo)")
-    op.add_argument("-w", "--waypoints", action="store_true",
-                    default=False, help="write waypoints in addition to stops")
     op.add_argument("--include-on-request", action="store_true", dest="includeOnRequest",
                     default=False, help="also import trains that only run on request")
     op.add_argument("--include-canceled", action="store_true", dest="includeCanceled",
                     default=False, help="also import canceled trains and train parts")
+
+
+def get_options(args=None, only_known=False, preset=None):
+    op = sumolib.options.ArgumentParser(description="Import raiml timetable as SUMO route file",
+                                        allowed_programs=['duarouter'])
+    op.add_argument("infile", nargs="+", category="input", type=op.file_list,
+                    help="define the input data file (mandatory)")
+    op.add_argument("-n", "--net-file", category="input", dest="netFile", type=op.net_file,
+                    help="load net for validating routes")
+    op.add_argument("-a", "--stop-files", category="input", dest="stopFiles", type=op.additional_file_list,
+                    help="load known stops for filtering the written output")
+    op.add_argument("--date", category="input",
+                    help="define the day(s) to import: 'YYYYMMDD', a range 'YYYYMMDD-YYYYMMDD', "
+                    "'first' (first day), 'firstWeek' (up to seven days from the first day) or 'all' (mandatory)")
+    op.add_argument("-o", "--output-file", category="output", dest="output", required=True,
+                    help="define the output route file name")
+    op.add_argument("--write-routes", action="store_true", dest="writeRoutes",
+                    default=False, help="write complete routes instead of trips")
+    add_timetable_options(op)
+    op.add_argument("-w", "--waypoints", action="store_true",
+                    default=False, help="write waypoints in addition to stops")
     railml_common.addValidationOptions(op)
     op.add_argument("-v", "--verbose", action="store_true",
                     default=False, help="tell me what you are doing")
 
+    namespace = None
+    if preset is not None:
+        namespace = Namespace(**{name: value for name, value in vars(preset).items() if op.get_option(name) is not None})
     try:
-        options = op.parse_known_args(args=args)[0] if only_known else op.parse_args(args=args)
+        options = (op.parse_known_args(args=args, namespace=namespace)[0] if only_known
+                   else op.parse_args(args=args, namespace=namespace))
     except (NotImplementedError, ValueError) as e:
         print(e, file=sys.stderr)
         sys.exit(1)
