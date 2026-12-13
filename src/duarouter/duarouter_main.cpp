@@ -112,6 +112,7 @@ computeRoutes(RONet& net, ROLoader& loader, OptionsCont& oc) {
     const SUMOTime begin = string2time(oc.getString("begin"));
     const SUMOTime end = oc.isDefault("end") ? SUMOTime_MAX : string2time(oc.getString("end"));
     DijkstraRouter<ROEdge, ROVehicle>::Operation op = ttFunction;
+    const auto costLimit = [](const ROVehicle* vehicle) { return vehicle->getRoutingCostLimit(); };
     if (measure == "traveltime") {
         if (priorityFactor != 0) {
             if (ROEdge::initPriorityFactor(priorityFactor)) {
@@ -131,7 +132,8 @@ computeRoutes(RONet& net, ROLoader& loader, OptionsCont& oc) {
 
     if (measure == "traveltime") {
         if (routingAlgorithm == "dijkstra") {
-            router = new DijkstraRouter<ROEdge, ROVehicle>(ROEdge::getAllEdges(), oc.getBool("ignore-errors"), op, nullptr, false, nullptr, net.hasPermissions(), oc.isSet("restriction-params"));
+            router = new DijkstraRouter<ROEdge, ROVehicle>(ROEdge::getAllEdges(), oc.getBool("ignore-errors"), op, nullptr,
+                    false, nullptr, net.hasPermissions(), oc.isSet("restriction-params"), costLimit);
         } else if (routingAlgorithm == "astar") {
             typedef AStarRouter<ROEdge, ROVehicle, ROMapMatcher> AStar;
             std::shared_ptr<const AStar::LookupTable> lookup;
@@ -237,7 +239,8 @@ computeRoutes(RONet& net, ROLoader& loader, OptionsCont& oc) {
             WRITE_WARNINGF(TL("No weight data was loaded for attribute '%'."), measure);
         }
         router = new DijkstraRouter<ROEdge, ROVehicle>(
-            ROEdge::getAllEdges(), oc.getBool("ignore-errors"), op, ttFunction, false, nullptr, net.hasPermissions(), oc.isSet("restriction-params"));
+            ROEdge::getAllEdges(), oc.getBool("ignore-errors"), op, ttFunction, false, nullptr,
+            net.hasPermissions(), oc.isSet("restriction-params"), costLimit);
     }
     if (net.hasProhibitions() && !router->supportsProhibitions()) {
         WRITE_WARNINGF(TL("Routing algorithm '%' does not support dynamic edge or lane closures. Use 'dijkstra', 'astar' or 'CCH'."),
@@ -251,7 +254,7 @@ computeRoutes(RONet& net, ROLoader& loader, OptionsCont& oc) {
         railRouter = new RailwayRouter<ROEdge, ROVehicle>(ROEdge::getAllEdges(), true, op, ttFunction, false, net.hasPermissions(),
                 oc.isSet("restriction-params"),
                 oc.getFloat("railway.max-train-length"),
-                oc.getFloat("weights.reversal-penalty"));
+                oc.getFloat("weights.reversal-penalty"), costLimit);
     }
     RORouterProvider provider(router, new PedestrianRouter<ROEdge, ROLane, RONode, ROVehicle>(),
                               new ROIntermodalRouter(RONet::adaptIntermodalRouter, carWalk, taxiWait, routingAlgorithm),

@@ -638,7 +638,7 @@ class Net:
     # @profile
     def getOptimalPath(self, fromEdge, toEdge, fastest=False, maxCost=PRACTICAL_INFINITY, vClass=None,
                        reversalPenalty=0, includeFromToCost=True, withInternal=False, ignoreDirection=False,
-                       fromPos=None, toPos=None, preferences={}, length=None):
+                       fromPos=None, toPos=None, preferences={}, length=None, reuseSearchState=True):
         """
         Finds the optimal (shortest or fastest) path for vClass from fromEdge to toEdge
         by using using Dijkstra's algorithm.
@@ -649,6 +649,7 @@ class Net:
         The path itself does not include internal edges except for the case
         when the start or end edge are internal edges.
         The search may be limited using the given threshold.
+        Set reuseSearchState=False to keep bounded searches from updating cached distances.
         The preferences declare a mapping from the 'routingType' of each edge to divisor
         that is applied to the computed cost of that edge (i.e. a preference of 2 reduces cost by a factor of 0.5).
         """
@@ -756,7 +757,7 @@ class Net:
                                                      reversalPenalty=reversalPenalty,
                                                      includeFromToCost=includeFromToCost,
                                                      withInternal=withInternal, fromPos=0, toPos=toPos,
-                                                     preferences=preferences)
+                                                     preferences=preferences, reuseSearchState=reuseSearchState)
                     if path is not None and cost < bestCost:
                         bestPath = path
                         bestCost = cost
@@ -785,19 +786,20 @@ class Net:
                 else:
                     return tuple(path), cost
 
-            dist = self._routingCache(fromEdge, fastest, vClass, ignoreDirection, reversalPenalty,
-                                      tuple(preferences.items()))
-            if toEdge in dist:
-                return constructPath(dist)
-            else:
-                # initialize heap from previous query
-                q = []
-                frontier = set(dist.keys())
-                for cost, prev in dist.values():
-                    frontier.discard(prev)
-                for e in frontier:
-                    cost, prev = dist[e]
-                    heapq.heappush(q, (cost, e, prev))
+            if reuseSearchState:
+                dist = self._routingCache(fromEdge, fastest, vClass, ignoreDirection, reversalPenalty,
+                                          tuple(preferences.items()))
+                if toEdge in dist:
+                    return constructPath(dist)
+                else:
+                    # initialize heap from previous query
+                    q = []
+                    frontier = set(dist.keys())
+                    for cost, prev in dist.values():
+                        frontier.discard(prev)
+                    for e in frontier:
+                        cost, prev = dist[e]
+                        heapq.heappush(q, (cost, e, prev))
         elif needLoop:
             # start search on successors of fromEdge
             for e2, conn in fromEdge.getAllowedOutgoing(vClass).items():

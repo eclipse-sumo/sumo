@@ -64,6 +64,12 @@ If the option **--write-terminals** is set, then each vehicle will also record `
 
 When a GTFS archive includes `vehicle_category_id` values in `routes.txt`, `trips.txt`, or `stop_times.txt`, `gtfs2pt.py` assigns a dedicated `<vType>` identifier to each categorized vehicle. When the optional `vehicle_categories.txt` and `vehicle_couplings.txt` extension files are present, `gtfs2pt.py` also populates `personCapacity` and `gtfs.vehicle_category_name` parameters in the generated `--vtype-output` file to support category-specific passenger capacities and train dynamics.
 
+Use **--max-travel-time-factor FLOAT** to limit the fastest-path search between successive stops.
+For example, a factor of 2 gives the search twice the scheduled time from departure at one stop to arrival at the next.
+The factor must be at least 1. A leg with a nonpositive scheduled time keeps the usual search limit.
+The importer may drop a trip when the limit leaves it with too few matched stops.
+When precomputing routes in bulk, the importer uses the largest required bound for trips that share an edge pair.
+
 ## known stop locations
 
 Running time and mapping quality depends on testing the right candidate edges for placing stops and building up the route.
