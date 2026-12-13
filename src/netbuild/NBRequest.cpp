@@ -264,10 +264,14 @@ NBRequest::setBlocking(NBEdge* from1, NBEdge* to1,
             if ((road->getPermissions() & SVC_ROAD_MOTOR_CLASSES) == 0 || cycleway->getPermissions() != SVC_BICYCLE) {
                 return false;
             }
+            // Apply the priority rule only to closely aligned approaches.
+            constexpr double maxParallelDeviation = 10.;
             const double separation = std::abs(NBHelpers::relAngle(road->getEndAngle(), cycleway->getEndAngle()));
             const LinkDirection turn = myJunction->getDirection(road, roadTarget);
-            const bool sameDirection = separation <= 20 && (turn == LinkDirection::RIGHT || turn == LinkDirection::PARTRIGHT);
-            const bool oppositeDirection = separation >= 160 && (turn == LinkDirection::LEFT || turn == LinkDirection::PARTLEFT);
+            const bool sameDirection = separation <= maxParallelDeviation
+                                       && (turn == LinkDirection::RIGHT || turn == LinkDirection::PARTRIGHT);
+            const bool oppositeDirection = 180. - separation <= maxParallelDeviation
+                                           && (turn == LinkDirection::LEFT || turn == LinkDirection::PARTLEFT);
             return (sameDirection || oppositeDirection)
                    && (roadTarget == cyclewayTarget ||
                        (cyclewayTarget->getPermissions() == SVC_BICYCLE
