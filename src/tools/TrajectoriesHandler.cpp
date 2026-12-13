@@ -28,9 +28,9 @@
 #include <utils/emissions/PollutantsInterface.h>
 #include <utils/emissions/EnergyParams.h>
 #include <utils/geom/GeomHelper.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/xml/SUMOSAXHandler.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include "TrajectoriesHandler.h"
 
 
