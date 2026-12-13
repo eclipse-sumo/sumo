@@ -25,7 +25,7 @@ import traci  # noqa
 import traci.constants as tc  # noqa
 
 
-def simulate():
+def simulate(arrival_pos):
     traci.route.add("original", ["a", "d1"])
     traci.vehicle.add("bike", "original", typeID="DEFAULT_BIKETYPE")
     traci.person.add("rider", "a", 0, depart=tc.DEPARTFLAG_TRIGGERED)
@@ -49,7 +49,7 @@ def simulate():
     traci.vehicle.setRoute("bike", ["a", "d2"])
     traci.vehicle.setStop("bike", "d2", 20, duration=4)
     ride.edges = ["d2"]
-    ride.arrivalPos = 20
+    ride.arrivalPos = arrival_pos
     traci.person.replaceStage("rider", 0, ride)
 
     ride = traci.person.getStage("rider", 0)
@@ -81,8 +81,11 @@ def simulate():
     print("Rider continues on foot from the new stop")
 
 
-traci.start([sumolib.checkBinary("sumo"), "-n", "input_net.net.xml", "--no-step-log"] + sys.argv[1:])
+simulation_args = ["-n", "input_net.net.xml", "--no-step-log"] + sys.argv[1:]
+traci.start([sumolib.checkBinary("sumo")] + simulation_args)
 try:
-    simulate()
+    simulate(20)
+    traci.load(simulation_args)
+    simulate(float("inf"))
 finally:
     traci.close()
