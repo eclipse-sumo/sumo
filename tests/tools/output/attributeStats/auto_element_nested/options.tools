@@ -1,1 +1,1 @@
---attribute count wrapper.xml tools/output/attributeStats.py
+--attribute count input_edgedata.xml tools/output/attributeStats.py
