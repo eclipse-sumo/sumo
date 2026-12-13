@@ -19,6 +19,7 @@
 import argparse
 import io
 import json
+import re
 import urllib.request
 import zipfile
 
@@ -29,6 +30,22 @@ def get(url, accept="application/vnd.github+json"):
     return urllib.request.urlopen(urllib.request.Request(url, headers={"Accept": accept}))
 
 
+def find_bundle_release():
+    """Find the newest published release with a full SUMOLibraries bundle."""
+    url = API
+    while url:
+        with get(url) as response:
+            releases = json.load(response)
+            next_page = re.search(r'<([^>]+)>; rel="next"', response.headers.get("Link", ""))
+        for release in releases:
+            if not release["draft"] and any(
+                    asset["name"].startswith("SUMOLibraries") and asset["name"].endswith(".zip")
+                    for asset in release["assets"]):
+                return release
+        url = next_page.group(1) if next_page else None
+    return None
+
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--prerelease", action="store_true", help="also consider prereleases")
 parser.add_argument("tag", nargs="?", help="download this release tag instead of the latest one")
@@ -37,7 +54,9 @@ args = parser.parse_args()
 if args.tag:
     release = json.load(get(API + "/tags/" + args.tag))
 elif args.prerelease:
-    release = next(r for r in json.load(get(API)) if not r["draft"])
+    release = find_bundle_release()
+    if release is None:
+        parser.error("no release contains a SUMOLibraries ZIP archive")
 else:
     release = json.load(get(API + "/latest"))
 
