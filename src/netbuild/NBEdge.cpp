@@ -2639,16 +2639,21 @@ NBEdge::suppressParallelCyclewayConnection(const NBEdge* out) const {
     };
     const bool fromCycleway = isCycleway(this);
     const bool betweenRoadAndCycleway = fromCycleway ? isRoad(out) : isRoad(this) && isCycleway(out);
-    if (!betweenRoadAndCycleway) {
+    if (!betweenRoadAndCycleway || getLength() < SUMO_const_laneWidth || out->getLength() < SUMO_const_laneWidth) {
         return false;
     }
 
-    // Pair edges by their travel direction on each arm of the junction.
+    // Pair edges only when both extend far enough to establish a parallel approach.
     const auto parallel = [&](const NBEdge* edge, const EdgeVector& edges, const auto& matches) {
         const NBEdge* closest = nullptr;
         double smallestAngle = 20.;
         for (const NBEdge* peer : edges) {
             if (peer != edge && matches(peer)) {
+                // A short connection near the junction is weak evidence of a parallel corridor.
+                const double minLength = 2 * (edge->getTotalWidth() + peer->getTotalWidth());
+                if (MIN2(edge->getLength(), peer->getLength()) < minLength) {
+                    continue;
+                }
                 const double angle = std::abs(NBHelpers::relAngle(edge->getAngleAtNode(myTo), peer->getAngleAtNode(myTo)));
                 if (angle < smallestAngle) {
                     closest = peer;
