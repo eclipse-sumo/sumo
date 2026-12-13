@@ -400,6 +400,9 @@ public:
     /// families re-customize)
     static void invalidateCCHEdge(const MSEdge* e);
 
+    /// @brief update the speed of an edge without vehicles after its time penalty changed (meso)
+    static void applyTimePenalty(const MSEdge* e);
+
     /// @brief Rebuild type-specific metrics after a numeric routing limit changes.
     static void invalidateCCHRestrictions();
 private:

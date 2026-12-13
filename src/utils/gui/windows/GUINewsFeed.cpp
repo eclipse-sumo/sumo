@@ -225,7 +225,7 @@ GUINewsFeed::fetch() {
     bool ok = false;
     CURL* curl = curl_easy_init();
     if (curl != nullptr) {
-        curl_easy_setopt(curl, CURLOPT_SSLVERSION, CURL_SSLVERSION_TLSv1_2);
+        curl_easy_setopt(curl, CURLOPT_SSLVERSION, CURL_SSLVERSION_TLSv1_2); // NOSONAR S4423 TLSv1.2 should be enough (Sonar FP CPP-3476)
         curl_easy_setopt(curl, CURLOPT_URL, myURL.c_str());
 #if LIBCURL_VERSION_NUM >= 0x075500
         curl_easy_setopt(curl, CURLOPT_PROTOCOLS_STR, "https");
