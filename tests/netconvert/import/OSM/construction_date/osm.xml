@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6">
+  <node id="1" lat="52.5000" lon="13.4000"/>
+  <node id="2" lat="52.5000" lon="13.4010"/>
+  <node id="3" lat="52.5010" lon="13.4000"/>
+  <node id="4" lat="52.5010" lon="13.4010"/>
+  <node id="5" lat="52.5020" lon="13.4000"/>
+  <node id="6" lat="52.5020" lon="13.4010"/>
+  <node id="7" lat="52.5030" lon="13.4000"/>
+  <node id="8" lat="52.5030" lon="13.4010"/>
+  <node id="9" lat="52.5040" lon="13.4000"/>
+  <node id="10" lat="52.5040" lon="13.4020"/>
+  <!-- Stop nodes on live primary way 5 -->
+  <node id="51" lat="52.5040" lon="13.4005">
+    <tag k="construction:highway" v="bus_stop"/>
+    <tag k="bus" v="yes"/>
+    <tag k="name" v="ReadyStop"/>
+    <tag k="opening_date" v="2027-06-01"/>
+  </node>
+  <node id="52" lat="52.5040" lon="13.4010">
+    <tag k="highway" v="bus_stop"/>
+    <tag k="bus" v="yes"/>
+    <tag k="name" v="FutureStop"/>
+    <tag k="opening_date" v="2028-01-01"/>
+  </node>
+  <node id="53" lat="52.5040" lon="13.4015">
+    <tag k="highway" v="bus_stop"/>
+    <tag k="bus" v="yes"/>
+    <tag k="name" v="ClosedStop"/>
+    <tag k="end_date" v="2026-12-31"/>
+  </node>
+  <node id="54" lat="52.5040" lon="13.4017">
+    <tag k="highway" v="bus_stop"/>
+    <tag k="bus" v="yes"/>
+    <tag k="construction:railway" v="tram_stop"/>
+    <tag k="opening_date" v="2028-01-01"/>
+    <tag k="name" v="LiveCompoundStop"/>
+  </node>
+  <node id="55" lat="52.5040" lon="13.4019">
+    <tag k="construction:railway" v="station"/>
+    <tag k="opening_date" v="2027-06-01"/>
+    <tag k="name" v="StationCentroid"/>
+  </node>
+  <node id="11" lat="52.5050" lon="13.4000"/>
+  <node id="12" lat="52.5050" lon="13.4010"/>
+  <node id="13" lat="52.5060" lon="13.4000"/>
+  <node id="14" lat="52.5060" lon="13.4010"/>
+  <node id="15" lat="52.5070" lon="13.4000"/>
+  <node id="16" lat="52.5070" lon="13.4010"/>
+  <node id="17" lat="52.5080" lon="13.4000"/>
+  <node id="18" lat="52.5080" lon="13.4010"/>
+  <node id="19" lat="52.5090" lon="13.4000"/>
+  <node id="20" lat="52.5090" lon="13.4010"/>
+  <node id="21" lat="52.5100" lon="13.4000"/>
+  <node id="22" lat="52.5100" lon="13.4010"/>
+  <!-- 1: highway=construction ready on 2027-06-01 -> promoted to highway.primary -->
+  <way id="1">
+    <nd ref="1"/>
+    <nd ref="2"/>
+    <tag k="highway" v="construction"/>
+    <tag k="construction" v="primary"/>
+    <tag k="opening_date" v="2027-06-01"/>
+  </way>
+  <!-- 2: highway=construction not yet ready -> discarded -->
+  <way id="2">
+    <nd ref="3"/>
+    <nd ref="4"/>
+    <tag k="highway" v="construction"/>
+    <tag k="construction" v="secondary"/>
+    <tag k="opening_date" v="2028-01-01"/>
+  </way>
+  <!-- 3: railway=construction ready (YYYY-MM) -> promoted to railway.tram -->
+  <way id="3">
+    <nd ref="5"/>
+    <nd ref="6"/>
+    <tag k="railway" v="construction"/>
+    <tag k="construction" v="tram"/>
+    <tag k="opening_date" v="2027-05"/>
+  </way>
+  <!-- 4: construction:highway ready (YYYY) -> promoted to highway.residential -->
+  <way id="4">
+    <nd ref="7"/>
+    <nd ref="8"/>
+    <tag k="construction:highway" v="residential"/>
+    <tag k="opening_date" v="2027"/>
+  </way>
+  <!-- 5: live highway=primary with future construction:railway=tram -> stays highway.primary -->
+  <way id="5">
+    <nd ref="9"/>
+    <nd ref="51"/>
+    <nd ref="52"/>
+    <nd ref="53"/>
+    <nd ref="54"/>
+    <nd ref="55"/>
+    <nd ref="10"/>
+    <tag k="highway" v="primary"/>
+    <tag k="construction:railway" v="tram"/>
+    <tag k="opening_date" v="2028-01-01"/>
+  </way>
+  <!-- 6: operational way with future opening_date -> discarded -->
+  <way id="6">
+    <nd ref="11"/>
+    <nd ref="12"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="opening_date" v="2028-01-01"/>
+  </way>
+  <!-- 7: operational way past end_date -> discarded -->
+  <way id="7">
+    <nd ref="13"/>
+    <nd ref="14"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="end_date" v="2026-12-31"/>
+  </way>
+  <!-- 8: highway=construction + construction=yes ready -> fallback to highway.unclassified -->
+  <way id="8">
+    <nd ref="15"/>
+    <nd ref="16"/>
+    <tag k="highway" v="construction"/>
+    <tag k="construction" v="yes"/>
+    <tag k="opening_date" v="2027-06-01"/>
+  </way>
+  <!-- 9: highway=construction with only start_date (construction start, no opening_date) -> discarded -->
+  <way id="9">
+    <nd ref="17"/>
+    <nd ref="18"/>
+    <tag k="highway" v="construction"/>
+    <tag k="construction" v="primary"/>
+    <tag k="start_date" v="2025-03-01"/>
+  </way>
+  <!-- 10: highway=construction with invalid calendar date 2027-02-31 -> warning and discarded -->
+  <way id="10">
+    <nd ref="19"/>
+    <nd ref="20"/>
+    <tag k="highway" v="construction"/>
+    <tag k="construction" v="secondary"/>
+    <tag k="opening_date" v="2027-02-31"/>
+  </way>
+  <!-- 11: highway=construction with ISO timestamp opening_date ready on 2027-06-01 -> promoted -->
+  <way id="11">
+    <nd ref="21"/>
+    <nd ref="22"/>
+    <tag k="highway" v="construction"/>
+    <tag k="construction" v="tertiary"/>
+    <tag k="opening_date" v="2027-06-01T00:00:00Z"/>
+  </way>
+  <!-- Bus route relation referencing ready stop 51, two consecutive excluded stops 52 & 53, and live stop 54 -->
+  <relation id="100">
+    <member type="node" ref="51" role="stop"/>
+    <member type="node" ref="52" role="stop"/>
+    <member type="node" ref="53" role="stop"/>
+    <member type="node" ref="54" role="stop"/>
+    <member type="way" ref="5" role=""/>
+    <tag k="type" v="route"/>
+    <tag k="route" v="bus"/>
+    <tag k="name" v="Bus1"/>
+  </relation>
+</osm>

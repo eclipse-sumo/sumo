@@ -26,7 +26,7 @@
 #include <netwrite/NWFrame.h>
 #include <utils/common/MsgRetrievingFunction.h>
 #include <utils/common/RandHelper.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/gui/events/GUIEvent_Message.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/options/OptionsIO.h>
@@ -156,7 +156,7 @@ GNELoadThread::run() {
         neteditOptions.setDefault("aggregate-warnings", "5");
     }
     // init output options
-    MsgHandler::initOutputOptions();
+    SystemFrame::initOutputOptions();
     // if there is an error checking options, stop
     if (!(NIFrame::checkOptions(neteditOptions) && NBFrame::checkOptions(neteditOptions) &&
             NWFrame::checkOptions(neteditOptions) && SystemFrame::checkOptions(neteditOptions))) {
@@ -168,7 +168,7 @@ GNELoadThread::run() {
     MsgHandler::getWarningInstance()->clear();
     MsgHandler::getMessageInstance()->clear();
     // init global random seed
-    RandHelper::initRandGlobal();
+    SystemFrame::initRandGlobal();
     // check if geo projection can be initialized
     if (!GeoConvHelper::init(neteditOptions)) {
         return submitEndAndCleanup(GNEEvent_FileLoaded::Type::INVALID_PROJECTION, nullptr, loadedFile);
@@ -568,7 +568,7 @@ GNELoadThread::fillOptions(OptionsCont& neteditOptions) {
     NIFrame::fillOptions(neteditOptions, true);
     NBFrame::fillOptions(neteditOptions, false);
     NWFrame::fillOptions(neteditOptions, false);
-    RandHelper::insertRandOptions(neteditOptions);
+    SystemFrame::insertRandOptions(neteditOptions);
 
     // don't edit net and config file
     neteditOptions.setOptionEditable("sumo-net-file", false);

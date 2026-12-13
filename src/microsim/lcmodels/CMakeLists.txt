@@ -15,3 +15,5 @@ set(microsim_lcmodels_STAT_SRCS
 
 add_library(microsim_lcmodels STATIC ${microsim_lcmodels_STAT_SRCS})
 set_property(TARGET microsim_lcmodels PROPERTY PROJECT_LABEL "z_microsim_lcmodels")
+target_link_libraries(microsim_lcmodels PUBLIC microsim microsim_cfmodels microsim_devices microsim_transportables
+                      utils_common utils_geom utils_options utils_xml)

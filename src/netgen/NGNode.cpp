@@ -32,7 +32,7 @@
 #include <netbuild/NBNetBuilder.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/ToString.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/options/Option.h>
 #include "NGNode.h"

@@ -19,6 +19,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/elements/moving/GNEMoveElementView.h>
 #include <netedit/GNENet.h>
@@ -135,7 +137,7 @@ GNEMultiEntryExitDetector::writeAdditional(OutputDevice& device) const {
             access->writeAdditional(device);
         }
         // write parameters (Always after children to avoid problems with additionals.xsd)
-        writeParams(device);
+        XMLHelpers::writeParams(device, *this);
         device.closeTag();
     } else {
         WRITE_WARNING("E3 '" + getID() + TL("' needs at least one entry and one exit"));
@@ -311,20 +313,20 @@ GNEMultiEntryExitDetector::isValid(SumoXMLAttr key, const std::string& value) {
                 return (canParse<double>(value) && (parse<double>(value) >= 0));
             }
         case SUMO_ATTR_NAME:
-            return SUMOXMLDefinitions::isValidAttribute(value);
+            return StringUtils::isValidAttribute(value);
         case SUMO_ATTR_FILE:
-            return SUMOXMLDefinitions::isValidFilename(value);
+            return StringUtils::isValidFilename(value);
         case SUMO_ATTR_VTYPES:
             if (value.empty()) {
                 return true;
             } else {
-                return SUMOXMLDefinitions::isValidListOfTypeID(value);
+                return StringUtils::isValidListOfTypeID(value);
             }
         case SUMO_ATTR_NEXT_EDGES:
             if (value.empty()) {
                 return true;
             } else {
-                return SUMOXMLDefinitions::isValidListOfNetIDs(value);
+                return StringUtils::isValidListOfNetIDs(value);
             }
         case SUMO_ATTR_DETECT_PERSONS:
             if (value.empty()) {
