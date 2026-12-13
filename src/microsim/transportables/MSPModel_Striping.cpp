@@ -108,6 +108,8 @@ bool MSPModel_Striping::USE_NET_SPEEDS(false);
 const double MSPModel_Striping::MAX_WAIT_TOLERANCE(120.); // seconds
 const double MSPModel_Striping::LATERAL_SPEED_FACTOR(0.4);
 const double MSPModel_Striping::MIN_STARTUP_DIST(0.4); // meters
+const SUMOTime MSPModel_Striping::JAM_GROUP_MIN_WAIT(TIME2STEPS(5));
+const SUMOTime MSPModel_Striping::JAM_GROUP_MAX_WAIT_DIFF(TIME2STEPS(10));
 
 
 // ===========================================================================
@@ -1048,6 +1050,11 @@ MSPModel_Striping::moveInDirectionOnLane(Pedestrians& pedestrians, const MSLane*
     //std::cout << " laneWidth=" << lane->getWidth() << " stripeWidth=" << stripeWidth << " stripes=" << stripes << "\n";
     Obstacles obs(stripes, Obstacle(dir)); // continuously updated
     NextLanesObstacles nextLanesObs; // continuously updated
+    struct JamGroup {
+        const PState* tail = nullptr;
+        SUMOTime waiting = 0;
+    };
+    std::vector<JamGroup> jamGroups;
     sort(pedestrians.begin(), pedestrians.end(), by_xpos_sorter(dir));
 
     Obstacles crossingVehs(stripes, Obstacle(dir));
@@ -1087,6 +1094,25 @@ MSPModel_Striping::moveInDirectionOnLane(Pedestrians& pedestrians, const MSLane*
             std::cout << SIMTIME << " ped=" << p.getPerson()->getID() << "  currentObs=";
             gDebugFlag1 = true;
             DEBUG_PRINT(currentObs);
+        }
+        const int currentStripe = p.stripe();
+        const int otherStripe = p.otherStripe();
+        SUMOTime groupWaiting = 0;
+        if (const SUMOTime waiting = jamGroups.empty() ? 0 : p.getWaitingTime(); waiting >= JAM_GROUP_MIN_WAIT) {
+            for (const int stripe : {currentStripe, otherStripe}) {
+                const JamGroup& group = jamGroups[stripe];
+                if (group.tail != nullptr && group.tail->myWalkingAreaPath == p.myWalkingAreaPath) {
+                    const SUMOTime window = MIN2(JAM_GROUP_MAX_WAIT_DIFF, group.waiting / 2);
+                    const double gap = dir == FORWARD
+                                       ? group.tail->getMinX(false) - p.getMaxX()
+                                       : p.getMinX() - group.tail->getMaxX(false);
+                    if (waiting >= group.waiting - window
+                            && gap <= MIN_STARTUP_DIST + SPEED2DIST(group.tail->getSpeed())) {
+                        groupWaiting = group.waiting;
+                        break;
+                    }
+                }
+            }
         }
         const MSLane* nextLane = p.myNLI.lane;
         const MSLink* link = p.myNLI.link;
@@ -1133,6 +1159,7 @@ MSPModel_Striping::moveInDirectionOnLane(Pedestrians& pedestrians, const MSLane*
                 // persons move before vehicles so we subtract DELTA_TO because they cannot rely on vehicles having passed the intersection in the current time step
                 && (!link->opened(currentTime - DELTA_T, speed, speed, passingLength, p.getImpatience(), speed, 0, 0, nullptr, p.ignoreRed(link), p.getPerson())
                     || p.stopForYellow(link))) {
+            groupWaiting = 0;
             // prevent movement passed a closed link
             Obstacles closedLink(stripes, Obstacle(p.getEdgePos(0) + dir * (dist - NUMERICAL_EPS), 0, OBSTACLE_LINKCLOSED, "closedLink_" + link->getViaLaneOrLane()->getID(), 0));
             p.mergeObstacles(currentObs, closedLink);
@@ -1159,12 +1186,14 @@ MSPModel_Striping::moveInDirectionOnLane(Pedestrians& pedestrians, const MSLane*
                     (!p.getStage()->getDestinationStop()->checkPersonCapacity())) {
                 arrival = Obstacles(stripes, Obstacle(p.getStage()->getArrivalPos() + dir * p.getMinGap(), 0, OBSTACLE_ARRIVALPOS, "arrival", 0));
             } else {
+                groupWaiting = 0;
                 arrival = Obstacles(stripes, Obstacle(p.getStage()->getArrivalPos() - dir * p.getMinGap(), 0, OBSTACLE_ARRIVALPOS, "arrival_blocked", 0));
             }
             p.mergeObstacles(currentObs, arrival);
         }
 
         if (lane->getVehicleNumberWithPartials() > 0) {
+            groupWaiting = 0;
             // react to vehicles on the same lane
             // @todo: improve efficiency by using the same iterator for all pedestrians on this lane
             Obstacles vehObs = getVehicleObstacles(lane, dir, &p);
@@ -1175,6 +1204,7 @@ MSPModel_Striping::moveInDirectionOnLane(Pedestrians& pedestrians, const MSLane*
             }
         }
         if (hasCrossingVehObs) {
+            groupWaiting = 0;
             p.mergeObstacles(currentObs, crossingVehs);
             if DEBUGCOND(p) {
                 std::cout << SIMTIME << " ped=" << p.getPerson()->getID() << "  obsWithVehs2=";
@@ -1182,8 +1212,20 @@ MSPModel_Striping::moveInDirectionOnLane(Pedestrians& pedestrians, const MSLane*
             }
         }
 
-        // walk, taking into account all obstacles
-        p.walk(currentObs);
+        // Shared walking areas can contain transformed vehicle obstacles on another path.
+        if (groupWaiting > 0 && lane->isWalkingArea() && myWalkingAreaFoes.count(&lane->getEdge()) != 0) {
+            groupWaiting = 0;
+        }
+        const SUMOTime squeezeWaiting = p.walk(currentObs, currentStripe, otherStripe, groupWaiting);
+        if (squeezeWaiting > 0 && jamGroups.empty()) {
+            jamGroups.resize(stripes);
+        }
+        if (!jamGroups.empty()) {
+            // Keep the first person's waiting time across the group.
+            const JamGroup nextGroup = squeezeWaiting > 0 ? JamGroup{&p, squeezeWaiting} : JamGroup{};
+            jamGroups[currentStripe] = nextGroup;
+            jamGroups[otherStripe] = nextGroup;
+        }
         gDebugFlag1 = false;
         if (!p.isWaitingToEnter() && !p.isJammed()) {
             Obstacle o(p);
@@ -1910,8 +1952,8 @@ MSPModel_Striping::getReserved(int stripes, double factor) {
                (int)floor(RESERVE_FOR_ONCOMING_MAX / stripeWidth));
 }
 
-void
-MSPModel_Striping::PState::walk(const Obstacles& obs) {
+SUMOTime
+MSPModel_Striping::PState::walk(const Obstacles& obs, int current, int other, SUMOTime groupWaiting) {
     const int stripes = (int)obs.size();
     const int sMax =  stripes - 1;
     assert(stripes == numStripes(myLane));
@@ -1922,10 +1964,7 @@ MSPModel_Striping::PState::walk(const Obstacles& obs) {
                          : (USE_NET_SPEEDS || myLane->isNormal() || myLane->isInternal()
                             ? myLane->getVehicleMaxSpeed(myPerson)
                             : myStage->getMaxSpeed(myPerson)));
-    // ultimate goal is to choose the preferred stripe (chosen)
-    const int current = stripe();
-    const int other = otherStripe();
-    // compute distances
+    // compute distances to choose the preferred stripe
     std::vector<double> distance(stripes);
     for (int i = 0; i < stripes; ++i) {
         distance[i] = distanceTo(obs[i], obs[i].type == OBSTACLE_PED);
@@ -2015,13 +2054,9 @@ MSPModel_Striping::PState::walk(const Obstacles& obs) {
     }
     // compute speed components along both axes
     const int next = (chosen == current ? current : (chosen < current ? current - 1 : current + 1));
-    double xDist = MIN3(distance[current], distance[other], distance[next]);
-    if (next != chosen) {
-        // ensure that we do not collide with an obstacle in the stripe beyond
-        // next as this might become the 'other' stripe in the next step
-        const int nextOther = chosen < current ? current - 2 : current + 2;
-        xDist = MIN2(xDist, distance[nextOther]);
-    }
+    // Account for the stripe beyond the next stripe when stepping across a wider gap.
+    const int nextOther = next == chosen ? next : (chosen < current ? current - 2 : current + 2);
+    const double xDist = MIN4(distance[current], distance[other], distance[next], distance[nextOther]);
     // XXX preferred gap differs between approaching a standing obstacle or a moving obstacle
     const double preferredGap = NUMERICAL_EPS;
     double xSpeed = MIN2(vMax, MAX2(0., DIST2SPEED(xDist - preferredGap)));
@@ -2042,29 +2077,51 @@ MSPModel_Striping::PState::walk(const Obstacles& obs) {
        ) {
         xSpeed = 0;
     }
-    if (xSpeed == 0) {
+    const bool wasMoving = xSpeed > 0;
+    bool squeezingWithGroup = false;
+    SUMOTime squeezeWaiting = 0;
+    if (!wasMoving || groupWaiting > 0) {
         if (DEBUGCOND(*this)) {
             std::cout << " sharedWA=" << (myWalkingAreaFoes.find(&myLane->getEdge()) != myWalkingAreaFoes.end())
                       << " vehObs=" << Named::getIDSecure(obs[current].vehicle)
                       << " vehWait=" << STEPS2TIME(obs[current].vehicle ? obs[current].vehicle->getWaitingTime() : 0)
                       << "\n";
         }
-        if (myWaitingTime > ((myLane->isCrossing()
+        const bool crossing = myLane->isCrossing()
                               // treat shared walkingarea like a crossing to avoid deadlocking vehicles
                               || (myLane->isWalkingArea() && obs[current].vehicle != nullptr && obs[current].vehicle->getWaitingTime() > jamTimeCrossing
-                                  && myWalkingAreaFoes.find(&myLane->getEdge()) != myWalkingAreaFoes.end())) ? jamTimeCrossing : jamTime)
-                || (sMax == 0 && obs[0].speed * myDir < 0 && myWaitingTime > jamTimeNarrow)
-                || myAmJammed) {
+                                  && myWalkingAreaFoes.find(&myLane->getEdge()) != myWalkingAreaFoes.end());
+        const bool narrow = sMax == 0 && obs[0].speed * myDir < 0;
+        const SUMOTime threshold = MIN2(crossing ? jamTimeCrossing : jamTime, narrow ? jamTimeNarrow : SUMOTime_MAX);
+        const double groupDist = SPEED2DIST(vMax * jamFactor);
+        squeezingWithGroup = groupWaiting > 0 && !myWaitingToEnter && threshold != SUMOTime_MAX
+                             && distToLaneEnd() > groupDist
+                             && std::none_of(obs.begin(), obs.end(), [&](const Obstacle& o) {
+            return o.type > OBSTACLE_PED && distanceTo(o, false) <= groupDist;
+        });
+        if ((!wasMoving && (myWaitingTime > threshold || myAmJammed)) || squeezingWithGroup) {
             // squeeze slowly through the crowd ignoring others
             if (!myAmJammed) {
+                if (squeezingWithGroup) {
+                    squeezeWaiting = groupWaiting;
+                } else if (jamFactor > 0 && !myWaitingToEnter && myWaitingTime >= JAM_GROUP_MIN_WAIT) {
+                    for (const int stripe : {current, other, next, nextOther}) {
+                        if (obs[stripe].type == OBSTACLE_PED && distance[stripe] == xDist) {
+                            squeezeWaiting = myWaitingTime;
+                            break;
+                        }
+                    }
+                }
                 MSNet::getInstance()->getPersonControl().registerJammed();
                 WRITE_WARNINGF(TL("Person '%' is jammed on edge '%', time=%."),
                                myPerson->getID(), myStage->getEdge()->getID(), time2string(SIMSTEP));
                 myAmJammed = true;
             }
-            xSpeed = vMax * jamFactor;
+            xSpeed = MAX2(xSpeed, vMax * jamFactor);
         }
-    } else if (myAmJammed && stripe(myPosLat) >= 0 && stripe(myPosLat) <= sMax && xDist >= MIN_STARTUP_DIST)  {
+    }
+    if (wasMoving && !squeezingWithGroup && myAmJammed
+            && stripe(myPosLat) >= 0 && stripe(myPosLat) <= sMax && xDist >= MIN_STARTUP_DIST) {
         myAmJammed = false;
     }
     // dawdling
@@ -2166,6 +2223,7 @@ MSPModel_Striping::PState::walk(const Obstacles& obs) {
         myTotalWaitingTime += DELTA_T;
     }
     myAngle = std::numeric_limits<double>::max(); // set on first access or via remote control
+    return squeezeWaiting;
 }
 
 
