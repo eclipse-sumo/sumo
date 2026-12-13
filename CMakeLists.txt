@@ -1034,12 +1034,16 @@ if (COVERAGE)
         add_custom_target(lcov
             COMMAND ${CMAKE_COMMAND} -E ${remove_command} "${LCOV_OUTPUT_DIR}"
             COMMAND ${CMAKE_COMMAND} -E make_directory "${LCOV_OUTPUT_DIR}"
-            COMMAND ${LCOV_EXECUTABLE} -d "${CMAKE_BINARY_DIR}" --capture --output-file "${LCOV_OUTPUT_DIR}/lcov.info"
-            COMMAND ${LCOV_EXECUTABLE} --remove "${LCOV_OUTPUT_DIR}/lcov.info" "/usr/*" --output-file "${LCOV_OUTPUT_DIR}/lcov.info"
+            # LCOV 2.0 forwards capture arguments to geninfo without preserving spaces.
+            COMMAND ${LCOV_EXECUTABLE} -d . --capture --output-file CMakeFiles/lcov-capture.info
+            COMMAND ${LCOV_EXECUTABLE} --remove CMakeFiles/lcov-capture.info "/usr/*" --output-file "${LCOV_OUTPUT_DIR}/lcov.info"
+            COMMAND ${CMAKE_COMMAND} -E remove -f CMakeFiles/lcov-capture.info
             COMMAND genhtml -o "${LCOV_OUTPUT_DIR}/html" "${LCOV_OUTPUT_DIR}/lcov.info"
+            WORKING_DIRECTORY "${CMAKE_BINARY_DIR}"
             VERBATIM)
         add_custom_target(lcov-reset
-            COMMAND ${LCOV_EXECUTABLE} -d "${CMAKE_BINARY_DIR}" -z
+            COMMAND ${LCOV_EXECUTABLE} -d . -z
+            WORKING_DIRECTORY "${CMAKE_BINARY_DIR}"
             VERBATIM)
     else ()
         message(WARNING "COVERAGE is enabled but lcov was not found.")
