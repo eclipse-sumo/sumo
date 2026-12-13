@@ -37,3 +37,6 @@ jam_busStop
 
 # busStop is at capacity and persons jam the sidewalk, eventually a bus picks up some persons.
 jam_busStop_serviced
+
+# Move adjacent walkers together through a one-stripe pedestrian jam.
+grouped_squeeze
