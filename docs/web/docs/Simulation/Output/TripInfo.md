@@ -132,6 +132,8 @@ with the attributes as following
 By default, tripinfo-output is only written on vehicle arrival. This means vehicles that have not arrived at simulation end (i.e. due to option **--end**) generate no output.
 To change this, the option **--tripinfo-output.write-unfinished** can be used.
 
+Use **--tripinfo-output.write-undeparted** to include vehicles that were due by the final simulation time and are still waiting to depart. This includes scheduled departures from flows at the final simulation time. For flows that use the `probability` attribute, departure sampling occurs during simulated steps.
+
 ## Output only for selected vehicles or vehicle types
 By default all vehicles will generated tripinfo-output. By [assigning a tripinfo device](../../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#devices) to selected vehicles or types, this can be changed.
 
