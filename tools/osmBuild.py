@@ -59,6 +59,10 @@ optParser.add_argument("-y", "--polyconvert-options", category="processing",
                        default="-v,--osm.keep-full-type", help="comma-separated options for polyconvert")
 optParser.add_argument("-z", "--gzip", action="store_true", category="processing",
                        default=False, help="save gzipped network")
+optParser.add_argument("--taz-output", category="output",
+                       help="save administrative districts and their edges to a SUMO TAZ file")
+optParser.add_argument("--taz-admin-level", category="processing", type=int,
+                       help="OpenStreetMap admin_level for --taz-output")
 optParser.add_argument("-v", "--verbose", category="processing", action="store_true",
                        default=False, help="enable verbose netconvert output")
 
@@ -87,6 +91,16 @@ def build(args=None, bindir=None):
         optParser.error('output directory "%s" does not exist' %
                         options.output_directory)
 
+    if bool(options.taz_output) != (options.taz_admin_level is not None):
+        optParser.error("--taz-output and --taz-admin-level are required together")
+    if options.taz_admin_level is not None and options.taz_admin_level <= 0:
+        optParser.error("--taz-admin-level must be positive")
+    if options.taz_output:
+        try:
+            from sumolib.osm import writeDistricts
+        except ImportError as error:
+            optParser.error("OSM district export requires shapely and rtree (%s)" % error)
+
     netconvert = sumolib.checkBinary('netconvert', bindir)
     polyconvert = sumolib.checkBinary('polyconvert', bindir)
 
@@ -102,14 +116,15 @@ def build(args=None, bindir=None):
     prefix = options.oldapi_prefix
     if prefix:  # used old API
         num = options.tiles
-        tiles = ",".join(["%s%s_%s.osm.xml" % (prefix, i, num)
-                          for i in range(num)])
-        netconvertOpts += [tiles]
-        polyconvertOpts += [tiles]
+        osm_files = ",".join(["%s%s_%s.osm.xml" % (prefix, i, num)
+                              for i in range(num)])
     else:  # used new API
-        netconvertOpts += [options.osm_file]
-        polyconvertOpts += [options.osm_file]
+        osm_files = options.osm_file
         prefix = os.path.basename(options.osm_file).replace('.osm.xml', '')
+    if options.taz_output:
+        osm_files = ",".join(os.path.abspath(path) for path in osm_files.split(","))
+    netconvertOpts.append(osm_files)
+    polyconvertOpts.append(osm_files)
 
     if options.prefix:
         prefix = options.prefix
@@ -123,8 +138,29 @@ def build(args=None, bindir=None):
     cfg = prefix + ".netccfg"
     # use relative paths where possible
     netconvertOpts = [getRelative(options.output_directory, o) for o in netconvertOpts]
-    subprocess.call(netconvertOpts + ["--save-configuration", cfg], cwd=options.output_directory)
-    subprocess.call([netconvert, "-c", cfg], cwd=options.output_directory)
+    run = subprocess.check_call if options.taz_output else subprocess.call
+    if options.taz_output:
+        net_path = os.path.join(options.output_directory, netfile)
+        taz_path = os.path.join(options.output_directory, options.taz_output)
+        reserved = osm_files.split(",") + [net_path, os.path.join(options.output_directory, cfg)]
+        if options.typemap:
+            reserved.append(os.path.join(options.output_directory, options.typemap.replace("${SUMO_HOME}", SUMO_HOME)))
+            reserved.append(os.path.join(options.output_directory, prefix + ".polycfg"))
+            polyfile = prefix + (".poly.xml.gz" if options.gzip else ".poly.xml")
+            reserved.append(os.path.join(options.output_directory, polyfile))
+        if options.netconvert_typemap:
+            reserved.extend(os.path.join(options.output_directory, path.replace("${SUMO_HOME}", SUMO_HOME))
+                            for path in options.netconvert_typemap.split(","))
+        if os.path.realpath(taz_path) in {os.path.realpath(name) for name in reserved}:
+            optParser.error("choose a TAZ output file different from the other input or output files")
+    run(netconvertOpts + ["--save-configuration", cfg], cwd=options.output_directory)
+    run([netconvert, "-c", cfg], cwd=options.output_directory)
+
+    if options.taz_output:
+        try:
+            writeDistricts(net_path, osm_files.split(","), options.taz_admin_level, taz_path)
+        except (OSError, RuntimeError, ValueError) as error:
+            optParser.error(str(error))
 
     if options.typemap:
         # write config
