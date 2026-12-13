@@ -1,0 +1,12 @@
+Loading net ... done.
+Skipped until: 0.00
+Edge 'absEnd' not connected to edge 'beg2left' for vehicle 'stepwise_fail'.
+Building Contraction Hierarchy for vClass='ignoring' and time=0.00 (15 edges)
+ ...
+Created 2 shortcuts.
+Recomputed priority 20 times.
+done (0ms).
+ done.
+CHRouter answered 3 queries and explored 2.67 edges on average.
+CHRouter spent 0.00s answering queries (0.00ms on average).
+Success.

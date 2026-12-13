@@ -26,7 +26,7 @@
 #include <vector>
 #include <utils/foxtools/fxheader.h>
 #include <utils/gui/images/GUIIconSubSys.h>
-#include <utils/foxtools/MFXComboBoxIcon.h>
+#include <utils/gui/foxwidgets/MFXComboBoxIcon.h>
 #include <utils/foxtools/MFXUtils.h>
 #include "GUIPropertyScheme.h"
 

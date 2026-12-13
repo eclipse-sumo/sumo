@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-09-01T15:55:56.278659+01:00 by Eclipse SUMO sumo v1_27_1+0474-0c9d4dc8aff
+<!-- generated on 2026-11-30T13:59:17.228376+01:00 by Eclipse SUMO sumo v1_28_0+0934-4039280d679
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -48,6 +48,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <stops xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/stopinfo_file.xsd">
-    <stopinfo id="bus" type="bus" lane="a_0" pos="30.69" parking="0" started="214.00" ended="224.00" busStop="busStop_a" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
-    <stopinfo id="bus" type="bus" lane="c_0" pos="87.86" parking="0" started="311.00" ended="321.00" busStop="busStop_c" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="bus" type="bus" lane="a_0" pos="30.69" parking="0" started="198.00" ended="208.00" busStop="busStop_a" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="bus" type="bus" lane="c_0" pos="87.86" parking="0" started="295.00" ended="305.00" busStop="busStop_c" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
 </stops>
