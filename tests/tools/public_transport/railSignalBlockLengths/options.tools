@@ -1,0 +1,1 @@
+-n input_net.net.xml --block-file input_blocks.xml --max-length 250 -o long-blocks.csv --selection-output selection.txt tools/output/railSignalBlockLengths.py
