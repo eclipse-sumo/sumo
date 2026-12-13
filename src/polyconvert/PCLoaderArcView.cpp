@@ -166,6 +166,10 @@ PCLoaderArcView::load(const std::string& file, OptionsCont& oc, PCPolyContainer&
         if (oc.getBool("shapefile.guess-projection")) {
             OGRSpatialReference origTransf2;
             origTransf2.SetWellKnownGeogCS("WGS84");
+#if GDAL_VERSION_MAJOR > 2
+            // Keep the guessed WGS84 source in the destination's coordinate order.
+            origTransf2.SetAxisMappingStrategy(destTransf.GetAxisMappingStrategy());
+#endif
             poCT = OGRCreateCoordinateTransformation(&origTransf2, &destTransf);
         }
     } else {

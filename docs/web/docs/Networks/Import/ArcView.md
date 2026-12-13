@@ -108,6 +108,8 @@ behavior on [netconvert](../../netconvert.md).
 | **--shapefile.guess-projection**        | Guess the proper projection; *default: **false***                           |
 | **--shapefile.node-join-dist**    | Assume edges share a node if when no node id was found and their geometry-endpoints are within FLOAT m (default 0) |
 
+For shapefiles without a projection file (`.prj`), `--shapefile.guess-projection` assumes WGS84. With `--shapefile.traditional-axis-mapping`, longitude is the X coordinate and latitude is the Y coordinate.
+
 # Examples
 
 ## '36_NEW_YORK' from TIGER database
