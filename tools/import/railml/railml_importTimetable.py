@@ -654,9 +654,11 @@ def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categor
                             print("Warning: Train '%s' needs at least %ss between stops '%s' and '%s' "
                                   "but only %ss are scheduled." % (
                                       trainID, int(cost), ocp.stopID, ocpID2, int(available)), file=sys.stderr)
+            stopDescription = ocp.stopDescription[0] if ocp.stopDescription else None
+            nonCommercial = stopDescription is not None and stopDescription.commercial in ("false", "0")
             onDemand = ''
-            if ocp.stopDescription and ocp.stopDescription[0].stopOnRequest == "true":
-                onDemand += ' onDemand="true"'
+            if stopDescription is not None and not nonCommercial and stopDescription.stopOnRequest == "true":
+                onDemand = ' onDemand="true"'
 
             if 'published' in ocp.timesDict:
                 published = ocp.timesDict['published']
@@ -665,22 +667,24 @@ def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categor
                 if published.departure:
                     stopParams.append(("published.departure", dayTime(published.departure, day)))
 
-            if ocp.stopDescription and ocp.stopDescription[0].commercial == "false":
+            passengerAccess = ''
+            if nonCommercial:
+                passengerAccess = ' boardingClasses="" unboardingClasses=""'
                 stopParams.append(("commercial", "false"))
-                if ocp.stopDescription[0].operationalStopOrdered in ("true", "1"):
+                if stopDescription.operationalStopOrdered in ("true", "1"):
                     stopParams.append(("operationalStopOrdered", "true"))
 
             extra = '  <!-- %s -->' % ocpInfos[ocp.ocpRef].attr_name
+            stopAttrs = arrival + until + actual + speed + lineAttr + jumpAttr + onDemand + passengerAccess
 
             if stopParams and not commentStart:
-                fout.write(' ' * 8 + '<stop trainStop="%s" %s%s%s%s%s%s%s>%s\n' % (
-                    ocp.stopID, arrival, until, actual, speed, lineAttr, jumpAttr, onDemand, extra))
+                fout.write(' ' * 8 + '<stop trainStop="%s" %s>%s\n' % (ocp.stopID, stopAttrs, extra))
                 for kv in stopParams:
                     fout.write(' ' * 12 + '<param key="%s" value="%s"/>\n' % kv)
                 fout.write(' ' * 8 + '</stop>\n')
             else:
-                fout.write(' ' * 8 + '<%sstop trainStop="%s" %s%s%s%s%s%s%s/%s>%s\n' % (
-                    commentStart, ocp.stopID, arrival, until, actual, speed, lineAttr, jumpAttr, onDemand, commentEnd, extra))
+                fout.write(' ' * 8 + '<%sstop trainStop="%s" %s/%s>%s\n' % (
+                    commentStart, ocp.stopID, stopAttrs, commentEnd, extra))
 
         for kv in t.params.items():
             fout.write(' ' * 8 + '<param key="%s" value="%s"/>\n' % kv)
