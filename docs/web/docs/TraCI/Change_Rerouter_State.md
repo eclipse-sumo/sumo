@@ -16,7 +16,7 @@ Call `traci.rerouter.setParameter(rerouterID, key, value)`. In the protocol, the
 | --- | --- | --- |
 | `probability` | A numeric string from `"0"` to `"1"`, inclusive, or an empty string. | A number overrides the configured probability. An empty string clears the override and restores the configured probability. |
 
-Unsupported keys, unknown rerouter IDs, and invalid values raise a TraCI error. Read the effective probability with [`getParameter`](Rerouter_Value_Retrieval.md#parameter-retrieval-0x7e).
+Unsupported keys, unknown rerouter IDs, and invalid values raise a TraCI error. Read the effective probability with [`getParameter`](Rerouter_Value_Retrieval.md#parameter_retrieval_0x7e).
 
 ```python
 traci.rerouter.setParameter("R1", "probability", "0.75")

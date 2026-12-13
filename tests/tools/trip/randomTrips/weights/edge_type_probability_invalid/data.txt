@@ -1,0 +1,2 @@
+routingTypeA 0.4
+highway.primary nan
