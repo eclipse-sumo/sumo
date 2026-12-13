@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Generated with the sibling plain XML curvature fixtures.
+     netconvert -n input_nodes.nod.xml -e input_edges.edg.xml -o net.net.xml
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,100.00,20.00" origBoundary="0.00,0.00,100.00,20.00" projParameter="!"/>
+
+    <edge id="negative" from="c" to="d" priority="-1" curvature="-0.00390625">
+        <lane id="negative_0" index="0" allow="rail" speed="13.89" length="100.00" shape="0.00,8.40 100.00,8.40"/>
+    </edge>
+    <edge id="positive" from="a" to="b" priority="-1" curvature="0.00390625">
+        <lane id="positive_0" index="0" allow="rail" speed="13.89" length="100.00" shape="0.00,-1.60 100.00,-1.60"/>
+    </edge>
+    <edge id="zero" from="e" to="f" priority="-1" curvature="0">
+        <lane id="zero_0" index="0" allow="rail" speed="13.89" length="100.00" shape="0.00,18.40 100.00,18.40"/>
+    </edge>
+
+    <junction id="a" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
+    <junction id="b" type="dead_end" x="100.00" y="0.00" incLanes="positive_0" intLanes="" shape="100.00,-3.20 100.00,0.00"/>
+    <junction id="c" type="dead_end" x="0.00" y="10.00" incLanes="" intLanes="" shape="0.00,10.00 0.00,6.80"/>
+    <junction id="d" type="dead_end" x="100.00" y="10.00" incLanes="negative_0" intLanes="" shape="100.00,6.80 100.00,10.00"/>
+    <junction id="e" type="dead_end" x="0.00" y="20.00" incLanes="" intLanes="" shape="0.00,20.00 0.00,16.80"/>
+    <junction id="f" type="dead_end" x="100.00" y="20.00" incLanes="zero_0" intLanes="" shape="100.00,16.80 100.00,20.00"/>
+
+</net>

@@ -737,7 +737,7 @@ GNEStop::isValid(SumoXMLAttr key, const std::string& value) {
             } else {
                 const std::vector<std::string> expectedValues = parse<std::vector<std::string> >(value);
                 for (const auto& expectedValue : expectedValues) {
-                    if (!SUMOXMLDefinitions::isValidVehicleID(expectedValue)) {
+                    if (!StringUtils::isValidVehicleID(expectedValue)) {
                         return false;
                     }
                 }
@@ -747,12 +747,12 @@ GNEStop::isValid(SumoXMLAttr key, const std::string& value) {
             if (value.empty()) {
                 return false;
             } else {
-                return SUMOXMLDefinitions::isValidVehicleID(value);
+                return StringUtils::isValidVehicleID(value);
             }
         case SUMO_ATTR_PERMITTED: {
             const std::vector<std::string> expectedValues = parse<std::vector<std::string> >(value);
             for (const auto& expectedValue : expectedValues) {
-                if (!SUMOXMLDefinitions::isValidVehicleID(expectedValue)) {
+                if (!StringUtils::isValidVehicleID(expectedValue)) {
                     return false;
                 }
             }
@@ -774,7 +774,7 @@ GNEStop::isValid(SumoXMLAttr key, const std::string& value) {
         case SUMO_ATTR_ACTTYPE:
             return true;
         case SUMO_ATTR_TRIP_ID:
-            return SUMOXMLDefinitions::isValidVehicleID(value);
+            return StringUtils::isValidVehicleID(value);
         case SUMO_ATTR_LINE:
             return true;
         case SUMO_ATTR_ONDEMAND:
@@ -816,7 +816,7 @@ GNEStop::isValid(SumoXMLAttr key, const std::string& value) {
             if (value.empty()) {
                 return true;
             } else {
-                return SUMOXMLDefinitions::isValidVehicleID(value);
+                return StringUtils::isValidVehicleID(value);
             }
         //
         case GNE_ATTR_PARENT:

@@ -33,8 +33,8 @@
 #include <utils/common/StringUtils.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/iodevices/OutputDevice.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/common/iodevices/OutputDevice.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include "NWFrame.h"
 #include "NWWriter_DlrNavteq.h"
 
