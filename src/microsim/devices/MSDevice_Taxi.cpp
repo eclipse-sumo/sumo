@@ -23,7 +23,7 @@
 #include <utils/common/StaticCommand.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/vehicle/SUMOVehicle.h>
 #include <utils/router/SUMOAbstractRouter.h>
 #include <microsim/transportables/MSTransportable.h>
