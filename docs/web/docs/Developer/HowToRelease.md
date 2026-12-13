@@ -129,6 +129,8 @@ If everything is fine:
 
 - make a new folder in S:\Releases
 - make new sumo.dlr.de-release
+  - download the matching SUMOLibraries release ZIP into the release folder before signing.
+    `gh release download "{{Version}}" --repo DLR-TS/SUMOLibraries --pattern "SUMOLibraries-{{Version}}.zip" --dir "/s/Releases/{{Version}}"`
   - sign and add add hashes: `tools/build_config/generate_hashes_sign.sh /s/Releases/{{Version}}/*`
   - copy the folder from S:\Releases to the releases dir `scp -r /s/Releases/{{Version}} f_simoa@sim-front.ts.intra.dlr.de:/srv/www/html/releases`
 - update the eclipse.dev/sumo website
