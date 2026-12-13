@@ -1,14 +1,14 @@
-Loading net-file from 'net3.net.xml' ... done (6ms).
-Loading additional-files from 'input_routes.rou.xml' ... done (31ms).
+Loading net-file from 'net3.net.xml' ... done (1ms).
+Loading additional-files from 'input_routes.rou.xml' ... done (5ms).
 Loading done.
-Simulation version v1_14_1+0331-153d228 started with time: 0.00.
-Simulation ended at time: 828.00.
+Simulation version v1.29.0-0000000000 started with time: 0.00.
+Simulation ended at time: 839.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 0.42s
- Real time factor: 1976.13
+ Duration: 0.15s
+ Real time factor: 5556.29
  UPS: 0.000000
- UPS-Persons: 245747.016706
+ UPS-Persons: 668119.205298
 Vehicles:
  Inserted: 0
  Running: 0
@@ -16,7 +16,7 @@ Vehicles:
 Persons:
  Inserted: 335
  Running: 0
- Jammed: 1386
+ Jammed: 1505
 Statistics (avg of 0):
  RouteLength: 0.00
  Speed: 0.00
@@ -26,5 +26,5 @@ Statistics (avg of 0):
  DepartDelay: 0.00
 Pedestrian Statistics (avg of 335 walks):
  RouteLength: 85.15
- Duration: 307.37
- TimeLoss: 225.23
+ Duration: 301.15
+ TimeLoss: 219.01
