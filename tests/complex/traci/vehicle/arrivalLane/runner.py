@@ -35,4 +35,20 @@ lane = traci.vehicle.getArrivalLane("random")
 print("random lane valid", 0 <= lane < 3)
 print("random lane stable", all(traci.vehicle.getArrivalLane("random") == lane for _ in range(8)))
 
+for vehID in ("default", "current", "explicit"):
+    print(vehID, "arrival speed", traci.vehicle.getArrivalSpeed(vehID))
+
+traci.vehicle.setArrivalSpeed("explicit", 0)
+print("updated arrival speed", traci.vehicle.getArrivalSpeed("explicit"))
+for speed in (-0.5, float("nan")):
+    try:
+        traci.vehicle.setArrivalSpeed("explicit", speed)
+    except traci.TraCIException:
+        pass
+    else:
+        raise AssertionError("Invalid arrival speed was accepted: %s" % speed)
+print("arrival speed after rejected values", traci.vehicle.getArrivalSpeed("explicit"))
+traci.vehicle.setArrivalSpeed("explicit", -1)
+print("current arrival speed", traci.vehicle.getArrivalSpeed("explicit"))
+
 traci.close()
