@@ -11,6 +11,10 @@ must be given only, example:
 netconvert --dlr-navteq=berlin_ --output-file=MySUMOFile.net.xml
 ```
 
+# Vehicle limits
+
+Version 7 and later link records may include `MAXHEIGHT`, `MAXWIDTH`, and `MAXWEIGHT` after the common link columns. NETCONVERT retains their supplied values as edge parameters `maxheight`, `maxwidth`, and `maxweight`. Empty fields and `-1` denote missing limits. The separate `LENGTH` column describes the length of the link.
+
 # Format
 The DLR-Navteq format encodes geometries in a tabular structure with the following columns separated by tabs `\t`:
 

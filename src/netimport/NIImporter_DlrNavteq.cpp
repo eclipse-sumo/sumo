@@ -414,6 +414,22 @@ NIImporter_DlrNavteq::EdgesHandler::report(const std::string& result) {
         }
     }
 
+    if (myVersion >= 7) {
+        // The version 7 fields follow the shared columns. A tab-delimited value may include units.
+        const StringTokenizer tabColumns(result, StringTokenizer::TAB);
+        const StringTokenizer& columns = tabColumns.size() > 1 ? tabColumns : st;
+        int column = CONNECTION + 1;
+        for (const char* key : {"maxheight", "maxwidth", "maxweight"}) {
+            if (column >= columns.size()) {
+                break;
+            }
+            const std::string value = StringUtils::prune(columns.get(column++));
+            if (!value.empty() && value != UNDEFINED) {
+                e->setParameter(key, value);
+            }
+        }
+    }
+
     // insert the edge to the network
     if (!myEdgeCont.insert(e)) {
         delete e;
