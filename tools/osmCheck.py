@@ -530,7 +530,7 @@ def check_neighbors(ways, findings):
             continue
         has_lanes = bool(tags.get("lanes") or tags.get("lanes:forward") or tags.get("lanes:backward"))
         unmarked = tags.get("lane_markings", "").strip().lower() == "no"
-        has_speed = bool(tags.get("maxspeed") or tags.get("maxspeed:forward"))
+        has_speed = bool(tags.get("maxspeed") or tags.get("maxspeed:forward") or tags.get("maxspeed:backward"))
         if (has_lanes or unmarked) and has_speed:
             continue
 
