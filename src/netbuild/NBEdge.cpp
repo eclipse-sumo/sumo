@@ -333,7 +333,7 @@ NBEdge::NBEdge(const std::string& id, NBNode* from, NBNode* to, const NBEdge* tp
     myLaneWidth(tpl->getLaneWidth()),
     myLoadedLength(UNSPECIFIED_LOADED_LENGTH),
     myAmInTLS(false),
-    myAmMacroscopicConnector(false),
+    myAmMacroscopicConnector(tpl->isMacroscopicConnector()),
     myStreetName(tpl->getStreetName()),
     mySignalPosition(to == tpl->myTo ? tpl->mySignalPosition : Position::INVALID),
     mySignalNode(to == tpl->myTo ? tpl->mySignalNode : nullptr),

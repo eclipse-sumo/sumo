@@ -352,7 +352,7 @@ class Net:
 
     def getEdges(self, withInternal=True):
         if not withInternal:
-            return [e for e in self._edges if e.getFunction() == '']
+            return [e for e in self._edges if e.getFunction() in ('', 'connector')]
         else:
             return self._edges
 
@@ -673,8 +673,8 @@ class Net:
             return max(0., edge.getLength() - pos)
 
         def getToNormalIncoming(edge):
-            if edge.getFunction() == '':
-                return [(e, None) for e in edge.getToNode().getIncoming() if e.getFunction() == '']
+            if edge.getFunction() in ('', 'connector'):
+                return [(e, None) for e in edge.getToNode().getIncoming() if e.getFunction() in ('', 'connector')]
             else:
                 return []
 
@@ -734,7 +734,7 @@ class Net:
                 if appendix:
                     return tuple(path + appendix), cost + appendixCost
                 elif ignoreDirection and self.hasWalkingArea and not withInternal:
-                    return [e for e in path if e.getFunction() == ''], cost
+                    return [e for e in path if e.getFunction() in ('', 'connector')], cost
             return tuple(path), cost
 
         needLoop = (fromEdge == toEdge

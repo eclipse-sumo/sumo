@@ -307,6 +307,13 @@ NIXMLEdgesHandler::addEdge(const SUMOSAXAttributes& attrs) {
             ok = false;
         }
     }
+    const auto defaultFunction = myCurrentEdge != nullptr && myCurrentEdge->isMacroscopicConnector()
+                                 ? SumoXMLEdgeFunc::CONNECTOR : SumoXMLEdgeFunc::NORMAL;
+    const auto function = attrs.getOpt<SumoXMLEdgeFunc>(SUMO_ATTR_FUNCTION, myCurrentID.c_str(), ok, defaultFunction);
+    if (ok && function != SumoXMLEdgeFunc::NORMAL && function != SumoXMLEdgeFunc::CONNECTOR) {
+        WRITE_ERRORF(TL("Invalid function '%' for plain edge '%'."), toString(function), myCurrentID);
+        ok = false;
+    }
     // try to get the sidewalkWidth
     mySidewalkWidth = attrs.getOpt<double>(SUMO_ATTR_SIDEWALKWIDTH, myCurrentID.c_str(), ok, mySidewalkWidth);
     // try to get the bikeLaneWidth
@@ -345,6 +352,7 @@ NIXMLEdgesHandler::addEdge(const SUMOSAXAttributes& attrs) {
         }
     }
     myCurrentEdge->setLoadedLength(myLength);
+    myCurrentEdge->setAsMacroscopicConnector(function == SumoXMLEdgeFunc::CONNECTOR);
     if (grade) {
         myCurrentEdge->setGrade(grade);
     }
