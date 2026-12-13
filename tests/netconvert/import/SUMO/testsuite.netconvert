@@ -159,3 +159,6 @@ routingType
 
 # see #18154
 join-tram-dist
+
+# load a network built with --write-metadata and enable network validation
+input_metadata
