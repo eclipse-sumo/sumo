@@ -430,6 +430,13 @@ class VehicleDomain(VTypeDomain):
         """
         return self._getUniversal(tc.VAR_ARRIVALLANE, vehID)
 
+    def getArrivalSpeed(self, vehID):
+        """getArrivalSpeed(string) -> double
+
+        Returns the configured arrival speed in m/s, or -1 for current speed.
+        """
+        return self._getUniversal(tc.VAR_ARRIVALSPEED, vehID)
+
     def getCO2Emission(self, vehID):
         """getCO2Emission(string) -> double
 
@@ -1370,6 +1377,14 @@ class VehicleDomain(VTypeDomain):
         Calling with speed=-1 hands the vehicle control back to SUMO.
         """
         self._setCmd(tc.VAR_SPEED, vehID, "d", speed)
+
+    def setArrivalSpeed(self, vehID, speed):
+        """setArrivalSpeed(string, double) -> None
+
+        Sets the target arrival speed in m/s. Pass -1 to use current speed at
+        arrival.
+        """
+        self._setCmd(tc.VAR_ARRIVALSPEED, vehID, "d", speed)
 
     def setAcceleration(self, vehID, acceleration, duration):
         """setAcceleration(string, double, double) -> None

@@ -419,6 +419,9 @@ public:
         myArrivalPos = arrivalPos;
     }
 
+    /// @brief Sets the target speed at arrival. A speed of -1 uses the current speed.
+    void setArrivalSpeed(double speed);
+
     /** @brief Called when the vehicle is removed from the network.
      *
      * Moves along work reminders and

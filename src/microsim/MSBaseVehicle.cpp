@@ -1120,6 +1120,15 @@ MSBaseVehicle::isRail() const {
 }
 
 void
+MSBaseVehicle::setArrivalSpeed(double speed) {
+    SUMOVehicleParameter* params = const_cast<SUMOVehicleParameter*>(myParameter);
+    params->arrivalSpeed = speed;
+    params->arrivalSpeedProcedure = speed == -1. ? ArrivalSpeedDefinition::CURRENT : ArrivalSpeedDefinition::GIVEN;
+    params->parametersSet |= VEHPARS_ARRIVALSPEED_SET;
+}
+
+
+void
 MSBaseVehicle::calculateArrivalParams(bool onInit) {
     if (myRoute->getLastEdge()->isTazConnector()) {
         return;

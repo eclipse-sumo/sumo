@@ -272,6 +272,12 @@ Vehicle::getArrivalLane(const std::string& vehID) {
 }
 
 double
+Vehicle::getArrivalSpeed(const std::string& vehID) {
+    const SUMOVehicleParameter& params = Helper::getVehicle(vehID)->getParameter();
+    return params.arrivalSpeedProcedure == ArrivalSpeedDefinition::GIVEN ? params.arrivalSpeed : -1.;
+}
+
+double
 Vehicle::getLateralLanePosition(const std::string& vehID) {
     MSBaseVehicle* veh = Helper::getVehicle(vehID);
     return veh->isOnRoad() ? CALL_MICRO_FUN(veh, getLateralPositionOnLane(), 0) : INVALID_DOUBLE_VALUE;
@@ -2432,6 +2438,15 @@ Vehicle::setLine(const std::string& vehID, const std::string& line) {
 
 
 void
+Vehicle::setArrivalSpeed(const std::string& vehID, double speed) {
+    if (!std::isfinite(speed) || (speed < 0. && speed != -1.)) {
+        throw TraCIException("Arrival speed must be finite and nonnegative, or -1 for current speed.");
+    }
+    Helper::getVehicle(vehID)->setArrivalSpeed(speed);
+}
+
+
+void
 Vehicle::setVia(const std::string& vehID, const std::vector<std::string>& edgeList) {
     MSBaseVehicle* veh = Helper::getVehicle(vehID);
     try {
@@ -2943,6 +2958,8 @@ Vehicle::handleVariable(const std::string& objID, const int variable, VariableWr
             return wrapper->wrapDouble(objID, variable, getArrivalPos(objID));
         case VAR_ARRIVALLANE:
             return wrapper->wrapInt(objID, variable, getArrivalLane(objID));
+        case VAR_ARRIVALSPEED:
+            return wrapper->wrapDouble(objID, variable, getArrivalSpeed(objID));
         case VAR_LANEPOSITION_LAT:
             return wrapper->wrapDouble(objID, variable, getLateralLanePosition(objID));
         case VAR_CO2EMISSION:

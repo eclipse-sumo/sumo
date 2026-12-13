@@ -183,6 +183,12 @@ Vehicle::getArrivalLane(const std::string& vehID) {
     return Dom::getInt(libsumo::VAR_ARRIVALLANE, vehID);
 }
 
+
+double
+Vehicle::getArrivalSpeed(const std::string& vehID) {
+    return Dom::getDouble(libsumo::VAR_ARRIVALSPEED, vehID);
+}
+
 double
 Vehicle::getLateralLanePosition(const std::string& vehID) {
     return Dom::getDouble(libsumo::VAR_LANEPOSITION_LAT, vehID);
@@ -959,6 +965,12 @@ Vehicle::requestToC(const std::string& vehID, double leadTime) {
 void
 Vehicle::setSpeed(const std::string& vehID, double speed) {
     Dom::setDouble(libsumo::VAR_SPEED, vehID, speed);
+}
+
+
+void
+Vehicle::setArrivalSpeed(const std::string& vehID, double speed) {
+    Dom::setDouble(libsumo::VAR_ARRIVALSPEED, vehID, speed);
 }
 
 void
