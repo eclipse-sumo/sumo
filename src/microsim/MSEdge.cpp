@@ -26,12 +26,14 @@
 #include <config.h>
 
 #include <algorithm>
+#include <cmath>
 #include <iostream>
 #include <cassert>
 #ifdef HAVE_FOX
 #include <utils/common/ScopedLocker.h>
 #endif
 #include <utils/common/StringTokenizer.h>
+#include <utils/geom/GeomHelper.h>
 #include <utils/options/OptionsCont.h>
 #include <microsim/devices/MSRoutingEngine.h>
 #include <mesosim/MELoop.h>
@@ -103,6 +105,12 @@ MSEdge::~MSEdge() {
 
 
 void
+MSEdge::setGrade(double grade) {
+    myGradeSlope = RAD2DEG(std::atan(grade / 100));
+}
+
+
+void
 MSEdge::initialize(const std::vector<MSLane*>* lanes) {
     assert(lanes != 0);
     myLanes = std::shared_ptr<const std::vector<MSLane*> >(lanes);
@@ -135,7 +143,7 @@ void MSEdge::recalcCache() {
         if (MSGlobals::gUseMesoSim) {
             const MESegment::MesoEdgeType& edgeType = MSNet::getInstance()->getMesoType(getEdgeType());
             minorPenalty = edgeType.minorPenalty;
-            haveTLSPenalty = edgeType.tlsPenalty > 0;
+            haveTLSPenalty = haveTLSPenalty || edgeType.tlsPenalty > 0;
         }
         if (haveTLSPenalty || minorPenalty > 0) {
             // add tls penalties to the minimum travel time
@@ -143,7 +151,7 @@ void MSEdge::recalcCache() {
             for (const MSLane* const l : *myLanes) {
                 for (const MSLink* const link : l->getLinkCont()) {
                     if ((link->getLane()->isWalkingArea() && link->getLaneBefore()->isNormal())
-                            || (!MSGlobals::gUseMesoSim && link->getViaLane() != nullptr)) {
+                            || (link->isTLSControlled() && link->getViaLane() != nullptr)) {
                         continue;
                     }
                     SUMOTime linkPenalty = link->isTLSControlled() ? link->getMesoTLSPenalty() : (link->havePriority() ? 0 : minorPenalty);
@@ -174,7 +182,7 @@ void MSEdge::recalcCache() {
     } else if (isInternal() && MSGlobals::gUsingInternalLanes) {
         const MSLink* link = myLanes->front()->getIncomingLanes()[0].viaLink;
         if (link->isTLSControlled()) {
-            if (!MSGlobals::gUseMesoSim && MSGlobals::gTLSPenalty > 0) {
+            if (MSGlobals::gUseMesoSim || MSGlobals::gTLSPenalty > 0) {
                 SUMOTime minPenalty = -1;
                 for (const MSLane* const l : *myLanes) {
                     for (const auto& ili : l->getIncomingLanes()) {
@@ -200,6 +208,7 @@ void MSEdge::recalcCache() {
         }
     }
     if (myTimePenalty != oldTimePenalty) {
+        MSRoutingEngine::applyTimePenalty(this);
         MSRoutingEngine::invalidateCCHEdge(this);
     }
 }

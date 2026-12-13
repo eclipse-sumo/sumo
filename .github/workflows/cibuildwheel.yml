@@ -80,6 +80,8 @@ jobs:
         if: ${{ startsWith(matrix.os, 'windows') }}
         # this also sets $SUMO_LIBRARIES
         uses: ./.github/actions/fetch-sumo-libraries
+        with:
+          tag: '1.30.0.dev1'
 
       - name: "Set up MSVC Developer Command Prompt"
         if: ${{ startsWith(matrix.os, 'windows') }}

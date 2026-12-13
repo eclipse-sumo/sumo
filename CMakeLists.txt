@@ -47,6 +47,10 @@ if (NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   # Set the possible values of build type for cmake-gui
   set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS "Debug" "Release" "RelWithDebInfo")
 endif ()
+# all libraries should use the release version in the RelWithDebInfo build
+if (NOT DEFINED CMAKE_MAP_IMPORTED_CONFIG_RELWITHDEBINFO)
+    set(CMAKE_MAP_IMPORTED_CONFIG_RELWITHDEBINFO RelWithDebInfo Release "")
+endif()
 
 # the part after ... sets all cmake policies to "new" which have been introduced up to that cmake version
 cmake_minimum_required(VERSION 3.8...3.31 FATAL_ERROR)

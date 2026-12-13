@@ -1242,7 +1242,10 @@ MSVehicle::getSlope() const {
             centerPos += centerLane->getLength();
             furtherIndex++;
         }
-        return centerLane->getShape().slopeDegreeAtOffset(centerLane->interpolateLanePosToGeometryPos(centerPos));
+        return centerLane->getSlopeAtPosition(centerPos);
+    }
+    if (const auto slope = myLane->getEdge().getGradeSlope()) {
+        return *slope;
     }
     const double posLat = myState.myPosLat; // @todo get rid of the '-'
     Position p1 = getPosition();
