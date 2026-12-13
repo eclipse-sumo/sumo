@@ -45,8 +45,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <type id="highway.primary" priority="12" numLanes="2" speed="27.78" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" oneway="0"/>
 
     <edge id=":2_0" function="internal">
-        <lane id=":2_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="0.30" shape="68.45,0.29 68.75,0.29"/>
-        <lane id=":2_0_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="0.30" shape="68.53,3.49 68.83,3.49"/>
+        <lane id=":2_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="1.27" shape="68.45,0.29 68.75,0.29"/>
+        <lane id=":2_0_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="1.27" shape="68.45,0.29 68.83,3.49"/>
+        <lane id=":2_0_2" index="2" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="1.27" shape="68.53,3.49 68.83,3.49"/>
     </edge>
 
     <edge id="10" from="1" to="2" priority="12" type="highway.primary" spreadType="center">
@@ -59,16 +60,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
 
     <junction id="1" type="dead_end" x="0.00" y="3.78" incLanes="" intLanes="" shape="0.09,6.98 -0.09,0.58"/>
-    <junction id="2" type="priority" x="68.64" y="1.89" incLanes="10_0 10_1" intLanes=":2_0_0 :2_0_1" shape="68.88,5.08 68.70,-1.31 68.40,-1.30 68.58,5.09">
-        <request index="0" response="00" foes="00" cont="0"/>
-        <request index="1" response="00" foes="00" cont="0"/>
+    <junction id="2" type="priority" x="68.64" y="1.89" incLanes="10_0 10_1" intLanes=":2_0_0 :2_0_1 :2_0_2" shape="68.88,5.08 68.70,-1.31 68.40,-1.30 68.58,5.09">
+        <request index="0" response="000" foes="000" cont="0"/>
+        <request index="1" response="100" foes="100" cont="0"/>
+        <request index="2" response="000" foes="010" cont="0"/>
     </junction>
     <junction id="3" type="dead_end" x="137.28" y="0.00" incLanes="20_0 20_1" intLanes="" shape="137.19,-3.20 137.37,3.20"/>
 
     <connection from="10" to="20" fromLane="0" toLane="0" via=":2_0_0" dir="s" state="M"/>
-    <connection from="10" to="20" fromLane="1" toLane="1" via=":2_0_1" dir="s" state="M"/>
+    <connection from="10" to="20" fromLane="0" toLane="1" via=":2_0_1" dir="s" state="m"/>
+    <connection from="10" to="20" fromLane="1" toLane="1" via=":2_0_2" dir="s" state="M"/>
 
     <connection from=":2_0" to="20" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":2_0" to="20" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":2_0" to="20" fromLane="2" toLane="1" dir="s" state="M"/>
 
 </net>
