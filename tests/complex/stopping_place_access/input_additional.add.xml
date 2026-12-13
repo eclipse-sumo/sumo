@@ -1,0 +1,18 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <parkingArea id="parking" lane="road_0" startPos="15" endPos="25" roadsideCapacity="1">
+        <access lane="walk_0" pos="40" length="20"/>
+    </parkingArea>
+    <containerStop id="container" lane="road_0" startPos="30" endPos="40">
+        <access lane="walk_0" pos="50" length="20"/>
+    </containerStop>
+    <chargingStation id="charging" lane="road_0" startPos="45" endPos="55">
+        <access lane="walk_0" pos="60" length="20"/>
+    </chargingStation>
+    <busStop id="bus" lane="road_0" startPos="60" endPos="70">
+        <access lane="walk_0" pos="70" length="20"/>
+    </busStop>
+    <trainStop id="train" lane="road_0" startPos="75" endPos="85">
+        <access lane="walk_0" pos="80" length="20"/>
+    </trainStop>
+</additional>
