@@ -51,3 +51,13 @@ print("Windows with five slots left:", planned_approvals(windows, 7))
 print("Windows with six slots left:", planned_approvals(windows, 8))
 print("Separate macOS budget:", planned_approvals([("macos-wheels", "linux"), ("windows",)], 10, 5))
 print("Oversized oldest pull request:", planned_approvals([("windows",), ("linux",)], 3))
+
+linux_wheels = [("custom",), ("linux-wheels",)]
+windows_wheels = [("custom",), ("windows-wheels",)]
+both_wheels = [("custom",), ("linux-wheels", "windows-wheels")]
+print("Linux wheels with three slots left:", planned_approvals(linux_wheels, 5))
+print("Linux wheels with four slots left:", planned_approvals(linux_wheels, 6))
+print("Windows wheels with three slots left:", planned_approvals(windows_wheels, 5))
+print("Windows wheels with four slots left:", planned_approvals(windows_wheels, 6))
+print("Both wheel workflows with seven slots left:", planned_approvals(both_wheels, 9))
+print("Both wheel workflows with eight slots left:", planned_approvals(both_wheels, 10))
