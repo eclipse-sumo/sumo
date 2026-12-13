@@ -1,0 +1,7 @@
+[collate_file]
+cellsites:test/osm_cell_sites.add.xml
+wizardconfig:test/osm.wizardcfg
+
+[run_dependent_text]
+cellsites:<!-- generated on{[->]}-->
+wizardconfig:<!-- generated on{[->]}-->
