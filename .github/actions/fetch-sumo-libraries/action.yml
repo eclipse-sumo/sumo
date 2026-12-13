@@ -12,9 +12,11 @@ runs:
       shell: bash
       run: |
         repo="DLR-TS/SUMOLibraries"
-        if gh release download "${{ inputs.tag }}" --repo "$repo" --pattern "SUMOLibraries*.zip" --output "$RUNNER_TEMP/SUMOLibraries.zip" ||
-               gh release download "SUMOLibraries-${{ inputs.tag }}" --repo "$repo" --pattern "SUMOLibraries*.zip" --output "$RUNNER_TEMP/SUMOLibraries.zip"; then
-          7z x -y $RUNNER_TEMP/SUMOLibraries.zip
+        archive="${RUNNER_TEMP:?}/SUMOLibraries.zip"
+        trap 'rm -f -- "$archive" || true' EXIT
+        if gh release download "${{ inputs.tag }}" --repo "$repo" --pattern "SUMOLibraries*.zip" --output "$archive" ||
+               gh release download "SUMOLibraries-${{ inputs.tag }}" --repo "$repo" --pattern "SUMOLibraries*.zip" --output "$archive"; then
+          7z x -y "$archive"
         else
           echo "No artifact for ${{ inputs.tag }}." >&2
           exit 1
