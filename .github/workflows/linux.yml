@@ -168,8 +168,8 @@ jobs:
         sudo apt-get install $(cat sumo/build_config/tools_req_deb.txt)
         python3 -m venv testenv --system-site-packages
         source testenv/bin/activate
-        if [[ "${{ matrix.shard }}" == "extra" ]]; then
-          # Parquet collation and the JuPedSim service are the Python work in this shard.
+        if [[ "${{ matrix.shard }}" == "extra" || "${{ matrix.shard }}" == "other" ]]; then
+          # The native test shards use the Parquet and JuPedSim dependencies.
           package_pattern='^(deprecated|grpcio|numpy|pandas|protobuf|pyarrow|shapely)([<>=!~;]|$)'
           requirements=$(grep -h -E "$package_pattern" sumo/tools/req_ci.txt sumo/tools/requirements.txt)
           mapfile -t required_packages <<< "$requirements"
