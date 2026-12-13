@@ -1,0 +1,3 @@
+Warning: The vehicle 'a-tight' has no valid route (cost 28.80 exceeds routing.maxCost).
+Warning: The vehicle 'c-tight-after' has no valid route (cost 28.80 exceeds routing.maxCost).
+Warning: The vehicle 'e-invalid' has an invalid routing.maxCost parameter.
