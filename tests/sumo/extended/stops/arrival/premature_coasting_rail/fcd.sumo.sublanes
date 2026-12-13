@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
+    <timestep time="0.00">
+        <vehicle id="train" speed="33.00" acceleration="0.00" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="10.00">
+        <vehicle id="train" speed="32.17" acceleration="-0.08" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="20.00">
+        <vehicle id="train" speed="31.36" acceleration="-0.08" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="30.00">
+        <vehicle id="train" speed="30.58" acceleration="-0.08" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="40.00">
+        <vehicle id="train" speed="29.82" acceleration="-0.07" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="50.00">
+        <vehicle id="train" speed="29.09" acceleration="-0.07" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="60.00">
+        <vehicle id="train" speed="28.38" acceleration="-0.07" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="70.00">
+        <vehicle id="train" speed="27.70" acceleration="-0.07" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="80.00">
+        <vehicle id="train" speed="27.38" acceleration="0.00" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="90.00">
+        <vehicle id="train" speed="27.38" acceleration="0.00" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="100.00">
+        <vehicle id="train" speed="27.38" acceleration="0.00" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="110.00">
+        <vehicle id="train" speed="27.38" acceleration="-0.00" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="120.00">
+        <vehicle id="train" speed="27.38" acceleration="0.00" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="130.00">
+        <vehicle id="train" speed="27.38" acceleration="0.00" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="140.00">
+        <vehicle id="train" speed="27.38" acceleration="0.00" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="150.00">
+        <vehicle id="train" speed="27.38" acceleration="0.00" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="160.00">
+        <vehicle id="train" speed="27.38" acceleration="-0.00" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="170.00">
+        <vehicle id="train" speed="27.38" acceleration="0.00" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="180.00">
+        <vehicle id="train" speed="27.38" acceleration="0.00" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="190.00">
+        <vehicle id="train" speed="27.38" acceleration="-0.00" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="200.00">
+        <vehicle id="train" speed="27.38" acceleration="0.00" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="210.00">
+        <vehicle id="train" speed="27.38" acceleration="-0.00" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="220.00">
+        <vehicle id="train" speed="27.38" acceleration="-0.00" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="230.00">
+        <vehicle id="train" speed="27.84" acceleration="-0.07" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="240.00">
+        <vehicle id="train" speed="28.85" acceleration="-0.07" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="250.00">
+        <vehicle id="train" speed="18.92" acceleration="-1.00" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="260.00">
+        <vehicle id="train" speed="8.92" acceleration="-1.00" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="270.00">
+        <vehicle id="train" speed="0.00" acceleration="0.00" accelerationLat="0.00"/>
+    </timestep>
+    <timestep time="280.00">
+        <vehicle id="train" speed="2.05" acceleration="1.03" accelerationLat="0.00"/>
+    </timestep>
+</fcd-export>
