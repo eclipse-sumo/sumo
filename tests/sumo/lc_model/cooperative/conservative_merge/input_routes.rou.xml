@@ -1,0 +1,6 @@
+<routes>
+    <route id="route" edges="in out"/>
+    <vehicle id="leader" type="through" route="route" depart="0" departLane="1" departPos="239" departSpeed="10"/>
+    <vehicle id="ego" type="merger" route="route" depart="0" departLane="0" departPos="221" departSpeed="10"/>
+    <vehicle id="follower" type="through" route="route" depart="0" departLane="1" departPos="204" departSpeed="10"/>
+</routes>

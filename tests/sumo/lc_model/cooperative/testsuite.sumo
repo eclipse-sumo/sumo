@@ -33,3 +33,6 @@ cooperative-1
 
 # always make full use of personal speed adaptations
 cooperative0_selfAdvice
+
+# Create the larger gap requested by a cautious merging vehicle.
+conservative_merge
