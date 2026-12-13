@@ -81,10 +81,9 @@ public:
         return gap > 0.0 ? gap * gapFactor : gap;
     }
 
-    /// @brief Car-following gap that requests the larger clearance needed for a conservative lane change.
-    static double getCooperativeFollowGap(double gap, double gapFactor) {
-        return gap > 0.0 ? gap / gapFactor : gap;
-    }
+    /// @brief Follow-speed advice at the physical gap, capped by the lane-change clearance.
+    static double getCooperativeFollowSpeed(const MSVehicle& follower, const MSVehicle& leader,
+            double gap, double leaderSpeed, double gapFactor);
 
     static double getSpeedPreservingSecureGap(const MSVehicle& leader, const MSVehicle& follower, double currentGap, double leaderPlannedSpeed);
 

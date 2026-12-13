@@ -586,10 +586,8 @@ MSLCM_SL2015::informLeader(int blocked,
             // cannot overtake
             msg(neighLead, -1, dir | LCA_AMBLOCKINGLEADER);
             // slow down smoothly to follow leader
-            const double targetSpeed = getCarFollowModel().followSpeed(
-                                           &myVehicle, myVehicle.getSpeed(),
-                                           MSLCHelper::getCooperativeFollowGap(neighLead.second, gapFactor),
-                                           nv->getSpeed(), nv->getCarFollowModel().getMaxDecel());
+            const double targetSpeed = MSLCHelper::getCooperativeFollowSpeed(
+                                           myVehicle, *nv, neighLead.second, nv->getSpeed(), gapFactor);
             if (targetSpeed < myVehicle.getSpeed()) {
                 // slow down smoothly to follow leader
                 const double decel = ACCEL2SPEED(MIN2(myVehicle.getCarFollowModel().getMaxDecel(),
@@ -661,10 +659,8 @@ MSLCM_SL2015::informLeader(int blocked,
             // Estimated gap reduction until next action step if own speed stays constant
             dv = SPEED2DIST(myVehicle.getSpeed() - nextNVSpeed);
         }
-        const double targetSpeed = getCarFollowModel().followSpeed(
-                                       &myVehicle, myVehicle.getSpeed(),
-                                       MSLCHelper::getCooperativeFollowGap(neighLead.second - dv, gapFactor),
-                                       nextNVSpeed, nv->getCarFollowModel().getMaxDecel());
+        const double targetSpeed = MSLCHelper::getCooperativeFollowSpeed(
+                                       myVehicle, *nv, neighLead.second - dv, nextNVSpeed, gapFactor);
         addLCSpeedAdvice(targetSpeed, dir);
 #ifdef DEBUG_INFORM
         if (gDebugFlag2) {
@@ -765,12 +761,10 @@ MSLCM_SL2015::informFollower(int blocked,
             // to be safe in the next step the following equation has to hold:
             //   vsafe <= followSpeed(gap=currentGap - SPEED2DIST(vsafe), ...)
             // we compute an upper bound on vsafe by doing the computation twice
-            const double vsafe1 = MAX2(neighNewSpeed, nv->getCarFollowModel().followSpeed(
-                                           nv, nv->getSpeed(), MSLCHelper::getCooperativeFollowGap(neighFollow.second + SPEED2DIST(plannedSpeed), gapFactor),
-                                           plannedSpeed, myVehicle.getCarFollowModel().getMaxDecel()));
-            const double vsafe = MAX2(neighNewSpeed, nv->getCarFollowModel().followSpeed(
-                                          nv, nv->getSpeed(), MSLCHelper::getCooperativeFollowGap(neighFollow.second + SPEED2DIST(plannedSpeed - vsafe1), gapFactor),
-                                          plannedSpeed, myVehicle.getCarFollowModel().getMaxDecel()));
+            const double vsafe1 = MAX2(neighNewSpeed, MSLCHelper::getCooperativeFollowSpeed(
+                                           *nv, myVehicle, neighFollow.second + SPEED2DIST(plannedSpeed), plannedSpeed, gapFactor));
+            const double vsafe = MAX2(neighNewSpeed, MSLCHelper::getCooperativeFollowSpeed(
+                                          *nv, myVehicle, neighFollow.second + SPEED2DIST(plannedSpeed - vsafe1), plannedSpeed, gapFactor));
             // the following assertion cannot be guaranteed because the CFModel handles small gaps differently, see MSCFModel::maximumSafeStopSpeed
             // assert(vsafe <= vsafe1);
             msg(neighFollow, vsafe, dir | LCA_AMBLOCKINGFOLLOWER);

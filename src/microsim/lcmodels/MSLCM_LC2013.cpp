@@ -521,7 +521,6 @@ MSLCM_LC2013::informLeader(MSAbstractLaneChangeModel::MSLCMessager& msgPass,
     } else {
         neighNextGap = neighLead.second + SPEED2DIST((nv->getSpeed() + neighNextSpeed) / 2) - SPEED2DIST((myVehicle.getSpeed() + plannedSpeed) / 2);
     }
-    const double followGap = MSLCHelper::getCooperativeFollowGap(neighNextGap, gapFactor);
     if ((blocked & LCA_BLOCKED_BY_LEADER) != 0) {
         if (MSLCHelper::divergentRoute(myVehicle, *nv)) {
             //std::cout << SIMTIME << " ego=" << myVehicle.getID() << " ignoresDivergentBlockingLeader=" << nv->getID() << "\n";
@@ -580,7 +579,7 @@ MSLCM_LC2013::informLeader(MSAbstractLaneChangeModel::MSLCMessager& msgPass,
             // slow down smoothly to follow leader
             // account for minor decelerations by the leader (dawdling)
             double targetSpeed = MAX3(myVehicle.getCarFollowModel().minNextSpeed(myVehicle.getSpeed(), &myVehicle),
-                                      getCarFollowModel().followSpeed(&myVehicle, myVehicle.getSpeed(), followGap, neighNextSpeed, nv->getCarFollowModel().getMaxDecel()),
+                                      MSLCHelper::getCooperativeFollowSpeed(myVehicle, *nv, neighNextGap, neighNextSpeed, gapFactor),
                                       // avoid changing on intersection
                                       (myVehicle.getLane()->isNormal() || myVehicle.getCurrentEdge()->isRoundabout()) ? 0 : ACCEL2SPEED(myVehicle.getCarFollowModel().getMaxAccel()));
             if (targetSpeed < myVehicle.getSpeed()) {
@@ -658,7 +657,7 @@ MSLCM_LC2013::informLeader(MSAbstractLaneChangeModel::MSLCMessager& msgPass,
         // we are not blocked now. make sure we stay far enough from the leader
         const double targetSpeed = MAX2(
                                        myVehicle.getCarFollowModel().minNextSpeed(myVehicle.getSpeed(), &myVehicle),
-                                       getCarFollowModel().followSpeed(&myVehicle, myVehicle.getSpeed(), followGap, neighNextSpeed, nv->getCarFollowModel().getMaxDecel()));
+                                       MSLCHelper::getCooperativeFollowSpeed(myVehicle, *nv, neighNextGap, neighNextSpeed, gapFactor));
         addLCSpeedAdvice(targetSpeed, dir);
 #ifdef DEBUG_INFORMER
         if (DEBUG_COND) {
@@ -815,12 +814,10 @@ MSLCM_LC2013::informFollower(MSAbstractLaneChangeModel::MSLCMessager& msgPass,
             if (MSGlobals::gSemiImplicitEulerUpdate) {
                 // euler
                 // we compute an upper bound on vsafe by doing the computation twice
-                vsafe1 = MAX2(neighNewSpeed, nv->getCarFollowModel().followSpeed(
-                                  nv, nv->getSpeed(), MSLCHelper::getCooperativeFollowGap(neighFollow.second + SPEED2DIST(plannedSpeed), gapFactor),
-                                  plannedSpeed, getCarFollowModel().getMaxDecel()));
-                vsafe = MAX2(neighNewSpeed, nv->getCarFollowModel().followSpeed(
-                                 nv, nv->getSpeed(), MSLCHelper::getCooperativeFollowGap(neighFollow.second + SPEED2DIST(plannedSpeed - vsafe1), gapFactor),
-                                 plannedSpeed, getCarFollowModel().getMaxDecel()));
+                vsafe1 = MAX2(neighNewSpeed, MSLCHelper::getCooperativeFollowSpeed(
+                                  *nv, myVehicle, neighFollow.second + SPEED2DIST(plannedSpeed), plannedSpeed, gapFactor));
+                vsafe = MAX2(neighNewSpeed, MSLCHelper::getCooperativeFollowSpeed(
+                                 *nv, myVehicle, neighFollow.second + SPEED2DIST(plannedSpeed - vsafe1), plannedSpeed, gapFactor));
                 //assert(vsafe <= vsafe1); assertion does not hold for models with randomness in followSpeed (W99)
             } else {
                 // ballistic
@@ -840,10 +837,8 @@ MSLCM_LC2013::informFollower(MSAbstractLaneChangeModel::MSLCMessager& msgPass,
 
                 // NOTE: the second argument of MIN2() can get larger than nv->getSpeed()
                 vsafe1 = MIN2(nv->getSpeed(), MAX2(neighNewSpeed,
-                                                   nv->getCarFollowModel().followSpeed(nv,
-                                                           nv->getSpeed(), MSLCHelper::getCooperativeFollowGap(nextGap, gapFactor),
-                                                           MAX2(0., plannedSpeed),
-                                                           getCarFollowModel().getMaxDecel())));
+                                                   MSLCHelper::getCooperativeFollowSpeed(
+                                                           *nv, myVehicle, nextGap, MAX2(0., plannedSpeed), gapFactor)));
 
 
                 // next step's gap with possibly less than maximal help deceleration (in case vsafe1 > neighNewSpeed)
@@ -858,10 +853,8 @@ MSLCM_LC2013::informFollower(MSAbstractLaneChangeModel::MSLCMessager& msgPass,
                 // in contrast to the euler case, where nv's follow speed doesn't depend on the actual speed,
                 // we need to assure, that nv doesn't accelerate
                 vsafe = MIN2(nv->getSpeed(), MAX2(neighNewSpeed,
-                                                  nv->getCarFollowModel().followSpeed(nv,
-                                                          nv->getSpeed(), MSLCHelper::getCooperativeFollowGap(nextGap, gapFactor),
-                                                          MAX2(0., plannedSpeed),
-                                                          getCarFollowModel().getMaxDecel())));
+                                                  MSLCHelper::getCooperativeFollowSpeed(
+                                                          *nv, myVehicle, nextGap, MAX2(0., plannedSpeed), gapFactor)));
 
                 assert(vsafe >= vsafe1 - NUMERICAL_EPS);
 
