@@ -21,6 +21,9 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cmath>
+#include <string_view>
+
 #ifdef HAVE_VERSION_H
 #include <version.h>
 #endif
@@ -193,6 +196,118 @@ MSStateHandler::saveState(const std::string& file, SUMOTime step, bool usePrefix
     MSRoutingEngine::saveState(out);
     out.close();
     gPrecision = defaultPrecision;
+}
+
+
+namespace {
+
+std::string_view
+nextDistributionToken(std::string_view& list) {
+    constexpr char whitespace[] = " \t\r\n";
+    const size_t start = list.find_first_not_of(whitespace);
+    if (start == std::string_view::npos) {
+        list = {};
+        return {};
+    }
+    list.remove_prefix(start);
+    const std::string_view token = list.substr(0, list.find_first_of(whitespace));
+    list.remove_prefix(token.size());
+    return token;
+}
+
+}
+
+
+void
+MSStateHandler::openRouteDistribution(const SUMOSAXAttributes& attrs) {
+    if (!deferPreloadedRouteDistribution(attrs)) {
+        MSRouteHandler::openRouteDistribution(attrs);
+    }
+}
+
+
+bool
+MSStateHandler::deferPreloadedRouteDistribution(const SUMOSAXAttributes& attrs) {
+    if (!MSGlobals::gStateLoaded || myVehicleParameter != nullptr
+            || !attrs.hasAttribute(SUMO_ATTR_ID) || !attrs.hasAttribute(SUMO_ATTR_ROUTES)) {
+        return false;
+    }
+    bool ok = true;
+    const std::string id = attrs.get<std::string>(SUMO_ATTR_ID, nullptr, ok);
+    if (!ok) {
+        return false;
+    }
+    const auto* distribution = MSRoute::distDictionary(id);
+    if (distribution == nullptr || distribution->getOverallProb() <= 0) {
+        return false;
+    }
+    const auto& members = distribution->getVals();
+    const std::string routeIDs = attrs.get<std::string>(SUMO_ATTR_ROUTES, id.c_str(), ok);
+    // Verify that the snapshot refers to the same concrete route IDs in the same order.
+    std::string_view ids(routeIDs);
+    for (const ConstMSRoutePtr& route : members) {
+        if (nextDistributionToken(ids) != route->getID()) {
+            return false;
+        }
+    }
+    if (!nextDistributionToken(ids).empty()) {
+        return false;
+    }
+
+    std::vector<double> probs;
+    if (attrs.hasAttribute(SUMO_ATTR_PROBS)) {
+        const std::string probabilities = attrs.get<std::string>(SUMO_ATTR_PROBS, id.c_str(), ok);
+        std::string_view tokens(probabilities);
+        std::string_view token = nextDistributionToken(tokens);
+        if (!token.empty()) {
+            probs.reserve(members.size());
+            do {
+                const double probability = StringUtils::toDouble(std::string(token));
+                if (!std::isfinite(probability) || probability < 0) {
+                    return false;
+                }
+                probs.push_back(probability);
+                token = nextDistributionToken(tokens);
+            } while (!token.empty());
+            if (probs.size() != members.size()) {
+                return false;
+            }
+        }
+    }
+    myCurrentRouteDistributionID = id;
+    myPreloadedRouteDistribution = distribution;
+    myDeferredRouteProbabilities = std::move(probs);
+    return true;
+}
+
+
+void
+MSStateHandler::openRoute(const SUMOSAXAttributes& attrs) {
+    // An embedded route can extend a distribution that was listed by reference.
+    if (myPreloadedRouteDistribution != nullptr) {
+        myCurrentRouteDistribution = new RandomDistributor<ConstMSRoutePtr>();
+        const auto& routes = myPreloadedRouteDistribution->getVals();
+        for (size_t i = 0; i < routes.size(); ++i) {
+            const double probability = myDeferredRouteProbabilities.empty() ? 1. : myDeferredRouteProbabilities[i];
+            myCurrentRouteDistribution->add(routes[i], probability, false);
+        }
+        myPreloadedRouteDistribution = nullptr;
+        myDeferredRouteProbabilities.clear();
+    }
+    MSRouteHandler::openRoute(attrs);
+}
+
+
+void
+MSStateHandler::closeRouteDistribution() {
+    if (myPreloadedRouteDistribution != nullptr) {
+        // Preserve the RNG draw made by the normal check for a duplicate ID.
+        MSRoute::dictionary(myCurrentRouteDistributionID, getParsingRNG());
+        myPreloadedRouteDistribution = nullptr;
+        myDeferredRouteProbabilities.clear();
+    } else {
+        MSRouteHandler::closeRouteDistribution();
+    }
 }
 
 
