@@ -26,8 +26,9 @@ import traci  # noqa
 
 
 sumoBinary = sumolib.checkBinary("sumo-gui")
-netFile = os.path.join(os.environ["SUMO_HOME"], "tests", "sumo", "net.net.xml")
-imgFile = os.path.join(os.environ["SUMO_HOME"], "tests", "sumo", "gui", "visualization", "poi_image", "dlr.gif")
+testHome = os.environ.get("TEXTTEST_HOME", os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+netFile = os.path.join(testHome, "sumo", "net.net.xml")
+imgFile = os.path.join(testHome, "sumo", "gui", "visualization", "poi_image", "dlr.gif")
 
 traci.start([
     sumoBinary, "--no-step-log", "--no-duration-log", "-S", "-Q",
