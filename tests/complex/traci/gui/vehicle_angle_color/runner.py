@@ -27,30 +27,25 @@ def check_colors(meso, settings, expected):
     traci.start([sumolib.checkBinary("sumo-gui"), "-S", "-Q", "-n", "input_net.net.xml",
                  "--gui-settings-file", settings, "--mesosim", str(meso).lower(), "--meso-edgelength", "10"])
     try:
-        # The two edges have opposite headings.
-        for edge in ("1fi", "1o"):
+        # Render one heading at a time, independently of the screen placement of each lane.
+        for (edge, heading), color in zip((("1fi", 90), ("1o", 270)), expected):
             traci.route.add(edge, [edge])
             length = traci.lane.getLength(edge + "_0")
             traci.vehicle.add(edge, edge, departPos=str(125 if edge == "1fi" else length - 125))
-        traci.simulationStep()
-        for edge, heading in (("1fi", 90), ("1o", 270)):
+            traci.simulationStep()
             assert abs(traci.vehicle.getAngle(edge) - heading) < 1
-        xs, ys = zip(*(traci.vehicle.getPosition(edge) for edge in ("1fi", "1o")))
-        traci.gui.setBoundary(traci.gui.DEFAULT_VIEW, min(xs) - 25, min(ys) - 25, max(xs) + 25, max(ys) + 25)
-        traci.gui.screenshot(traci.gui.DEFAULT_VIEW, "view.png", 512, 512)
-        traci.simulationStep()
+            traci.gui.setZoom(traci.gui.DEFAULT_VIEW, 500)
+            traci.gui.setOffset(traci.gui.DEFAULT_VIEW, *traci.vehicle.getPosition(edge))
+            filename = "view-%s.png" % edge
+            traci.gui.screenshot(traci.gui.DEFAULT_VIEW, filename, 512, 512)
+            traci.simulationStep()
+            with Image.open(filename) as screenshot:
+                colors = screenshot.convert("RGB").getcolors(screenshot.width * screenshot.height)
+            # The interpolated color may differ by one channel unit after rounding.
+            assert any(all(abs(a - b) <= 1 for a, b in zip(rgb, color)) for _, rgb in colors), (heading, color)
+            traci.vehicle.remove(edge)
     finally:
         traci.close()
-
-    with Image.open("view.png") as screenshot:
-        image = screenshot.convert("RGB")
-    # The westbound road lies north of the eastbound road.
-    for top, color in ((0, expected[1]), (image.height // 2, expected[0])):
-        region = image.crop((0, top, image.width, top + image.height // 2))
-        colors = region.getcolors(region.width * region.height)
-        # The interpolated color may differ by one channel unit after rounding.
-        assert any(all(abs(a - b) <= 1 for a, b in zip(rgb, color)) for _, rgb in colors), color
-
 
 
 for meso in (False, True):

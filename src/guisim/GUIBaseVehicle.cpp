@@ -26,6 +26,7 @@
 #include <vector>
 #include <string>
 #include <functional>
+#include <mutex>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/StringTokenizer.h>
@@ -35,6 +36,7 @@
 #include <utils/gui/globjects/GLIncludes.h>
 #include <utils/gui/windows/GUISUMOAbstractView.h>
 #include <utils/gui/windows/GUIAppEnum.h>
+#include <utils/gui/images/GUIIconSubSys.h>
 #include <utils/gui/images/GUITexturesHelper.h>
 #include <utils/gui/div/GUIGlobalSelection.h>
 #include <utils/gui/div/GLHelper.h>
@@ -89,6 +91,7 @@ FXDEFMAP(GUIBaseVehicle::GUIBaseVehiclePopupMenu) GUIBaseVehiclePopupMenuMap[] =
     FXMAPFUNC(SEL_COMMAND, MID_HIDE_LFLINKITEMS, GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdHideLFLinkItems),
     FXMAPFUNC(SEL_COMMAND, MID_SHOW_FOES, GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdShowFoes),
     FXMAPFUNC(SEL_COMMAND, MID_SELECT_TRANSPORTED, GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdSelectTransported),
+    FXMAPFUNC(SEL_COMMAND, MID_SHOW_STOPS, GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdShowStops),
     FXMAPFUNC(SEL_COMMAND, MID_REMOVE_OBJECT, GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdRemoveObject),
     FXMAPFUNC(SEL_COMMAND, MID_TOGGLE_STOP, GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdToggleStop),
 };
@@ -253,6 +256,75 @@ GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdSelectTransported(FXObject*, FXSel
 }
 
 long
+GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdShowStops(FXObject*, FXSelector, void*) {
+    std::string vehicleID;
+    std::vector<std::pair<SUMOVehicleParameter::Stop, const char*>> stops;
+    int nPastStops = 0;
+    {
+        std::unique_lock<GUINet> lock(*GUINet::getGUIInstance(), std::try_to_lock);
+        if (!lock) {
+            FXMessageBox::information(myApplication, MBOX_OK, TL("Show Stops"), "%s",
+                                      TL("The simulation is busy. Try again after the current step."));
+            return 1;
+        }
+        const MSBaseVehicle& vehicle = static_cast<GUIBaseVehicle*>(myObject)->getVehicle();
+        vehicleID = vehicle.getID();
+        nPastStops = vehicle.getPastStops().size();
+        stops.reserve(nPastStops + vehicle.getStops().size());
+        for (const auto& stop : vehicle.getPastStops()) {
+            stops.emplace_back(stop, TL("Completed"));
+        }
+        for (const MSStop& stop : vehicle.getStops()) {
+            stops.emplace_back(stop.pars, stop.reached ? TL("Current") : TL("Planned"));
+        }
+    }
+
+    const std::string title = TLF("Stops of vehicle '%'", vehicleID);
+    std::vector<std::vector<std::pair<SumoXMLAttr, std::string>>> attributes;
+    std::map<SumoXMLAttr, int> columns;
+    for (const auto& stop : stops) {
+        attributes.push_back(stop.first.getAttributes());
+        for (const auto& attr : attributes.back()) {
+            columns.emplace(attr.first, (int)columns.size() + 1);
+        }
+    }
+
+    FXDialogBox dialog(myApplication, title.c_str(), DECOR_ALL, 0, 0, 760, 320);
+    dialog.setIcon(GUIIconSubSys::getIcon(GUIIcon::APP_TABLE));
+    FXVerticalFrame* content = new FXVerticalFrame(&dialog, LAYOUT_FILL_X | LAYOUT_FILL_Y);
+    FXTable* table = new FXTable(content, nullptr, 0, TABLE_COL_SIZABLE | LAYOUT_FILL_X | LAYOUT_FILL_Y);
+    const int parametersColumn = (int)columns.size() + 1;
+    table->setTableSize((int)stops.size(), parametersColumn + 1);
+    table->setEditable(FALSE);
+    table->setColumnText(0, TL("Status"));
+    for (const auto& column : columns) {
+        table->setColumnText(column.second, toString(column.first).c_str());
+    }
+    table->setColumnText(parametersColumn, TL("Parameters"));
+    for (int row = 0; row < (int)stops.size(); row++) {
+        table->setRowText(row, toString(row - nPastStops).c_str());
+        table->setItemText(row, 0, stops[row].second);
+        for (const auto& attr : attributes[row]) {
+            table->setItemText(row, columns.at(attr.first), attr.second.c_str());
+        }
+        table->setItemText(row, parametersColumn, stops[row].first.getParametersStr("=", " | ").c_str());
+    }
+    table->fitColumnsToContents(0, parametersColumn + 1);
+    FXHeader* header = table->getColumnHeader();
+    for (int column = 0; column <= parametersColumn; column++) {
+        const FXString label = header->getItemText(column);
+        const int labelWidth = header->getFont()->getTextWidth(label.text(), label.length()) + 16;
+        table->setColumnWidth(column, MAX2(table->getColumnWidth(column), labelWidth));
+    }
+    FXHorizontalFrame* buttons = new FXHorizontalFrame(content, GUIDesignHorizontalFrame);
+    GUIDesigns::buildFXButton(buttons, TL("Close"), "", "", nullptr, &dialog, FXDialogBox::ID_ACCEPT, GUIDesignButtonDialog);
+    dialog.create();
+    dialog.execute(PLACEMENT_OWNER);
+    return 1;
+}
+
+
+long
 GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdRemoveObject(FXObject*, FXSelector, void*) {
     GUIBaseVehicle* baseVeh = static_cast<GUIBaseVehicle*>(myObject);
     MSVehicle* microVeh = dynamic_cast<MSVehicle*>(&baseVeh->myVehicle);
@@ -389,6 +461,11 @@ GUIBaseVehicle::getPopUpMenu(GUIMainWindow& app, GUISUMOAbstractView& parent) {
     GUIDesigns::buildFXMenuCommand(ret, TL("Select Foes"), nullptr, ret, MID_SHOW_FOES);
     if (myVehicle.getPersons().size() + myVehicle.getContainers().size() > 0) {
         GUIDesigns::buildFXMenuCommand(ret, TL("Select transported"), nullptr, ret, MID_SELECT_TRANSPORTED);
+    }
+
+    FXMenuCommand* showStops = GUIDesigns::buildFXMenuCommand(ret, TL("Show Stops"), GUIIconSubSys::getIcon(GUIIcon::APP_TABLE), ret, MID_SHOW_STOPS);
+    if (myVehicle.getPastStops().size() + myVehicle.getStops().size() == 0) {
+        showStops->disable();
     }
     GUIDesigns::buildFXMenuCommand(ret, myVehicle.isStopped() ? TL("Abort stop") : TL("Stop"), nullptr, ret, MID_TOGGLE_STOP);
     GUIDesigns::buildFXMenuCommand(ret, TL("Remove"), nullptr, ret, MID_REMOVE_OBJECT);

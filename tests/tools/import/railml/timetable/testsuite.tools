@@ -1,0 +1,32 @@
+# train categories are imported as vTypes
+categories
+
+# published times are written as stop params
+published_times
+
+# stops on request are marked as onDemand
+stop_on_request
+line
+
+# on-request trains are excluded
+on_request
+
+# stop duration is minimalTime plus additionalReserve, both reserves are written as params
+stop_durations
+
+# non-commercial stops are marked by params
+non_commercial
+
+# canceled trains are excluded
+canceled
+
+# the day(s) to import are selected with --date
+date
+
+# unconnected stops and too fast schedules are reported, --add-jumps bridges gaps
+error_reporting
+error_reporting_add_jumps
+input_errors
+
+# the input is validated against a schema, problems are reported as warnings
+validation
