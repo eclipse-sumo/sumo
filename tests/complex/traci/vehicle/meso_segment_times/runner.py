@@ -21,7 +21,8 @@ sys.path.append(str(sumo_home / "tools"))
 import sumolib  # noqa
 import traci  # noqa
 
-scenario = sumo_home / "tests" / "sumo" / "meso" / "lane_queue"
+test_home = Path(os.environ.get("TEXTTEST_HOME", sumo_home / "tests"))
+scenario = test_home / "sumo" / "meso" / "lane_queue"
 attributes = ("segment", "queue", "entryTime", "eventTime", "blockTime")
 veh = traci.vehicle
 veh_id = "l.1"
