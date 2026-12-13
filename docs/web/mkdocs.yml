@@ -104,6 +104,7 @@ markdown_extensions:
   - plantuml_markdown
 
 extra:
+    documentation_mirror: !ENV [SUMO_DOCS_MIRROR, '']
     Version: 1.29.0
     ReleaseDate: 03.12.2026
     DOI: "10.5281/zenodo.13907886"

@@ -116,3 +116,8 @@
         </div>
     </div>
 </div>
+{%- if config.extra.documentation_mirror == 'sourceforge' %}
+<div class="alert alert-info mx-3 mt-2">
+    This is the SourceForge mirror. View the <a href="{{ page.canonical_url if page and page.canonical_url else config.site_url }}">latest SUMO documentation</a>.
+</div>
+{%- endif %}
