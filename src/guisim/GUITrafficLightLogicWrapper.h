@@ -146,6 +146,7 @@ public:
         long onCmdShowDetectors(FXObject*, FXSelector, void*);
 
         long onCmdSwitchTLS2Off(FXObject*, FXSelector, void*);
+        long onCmdSetRailSignalState(FXObject*, FXSelector, void*);
         long onCmdSwitchTLSLogic(FXObject*, FXSelector, void*);
 
     protected:
@@ -155,6 +156,9 @@ public:
     };
 
 private:
+    /// Apply a manual state to every link controlled by the rail signal.
+    void setRailSignalState(char state);
+
     /// Reference to the according tls
     MSTLLogicControl& myTLLogicControl;
 
