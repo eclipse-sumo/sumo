@@ -1046,6 +1046,8 @@ def _solveIntervalMP(options, routes, interval, cpuIndex):
 
 
 def parseCounts(options, routes, b, e, warn, intervalScale):
+    speedAttr = (options.edgeDataSpeedAttr
+                 if getattr(options, "edgeDataSpeedThreshold", None) is not None else None)
     countData = (parseDataIntervals(parseTurnCounts, options.turnFiles, b, e,
                                     routes, options.turnAttr, options=options, warn=warn,
                                     intervalScale=intervalScale)
@@ -1054,9 +1056,7 @@ def parseCounts(options, routes, b, e, warn, intervalScale):
                                       intervalScale=intervalScale)
                  + parseDataIntervals(parseEdgeCounts, options.edgeDataFiles, b, e,
                                       routes, options.edgeDataAttr, options=options, warn=warn,
-                                      intervalScale=intervalScale,
-                                      speedAttr=(options.edgeDataSpeedAttr
-                                                 if options.edgeDataSpeedThreshold is not None else None))
+                                      intervalScale=intervalScale, speedAttr=speedAttr)
                  + parseDataIntervals(parseTurnCounts, options.odFiles, b, e,
                                       routes, options.turnAttr, options=options,
                                       isOrigin=True, isDest=True, warn=warn, intervalScale=intervalScale)
