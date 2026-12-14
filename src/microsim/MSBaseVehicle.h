@@ -274,6 +274,13 @@ public:
         return myCurrEdge;
     }
 
+    /** @brief Returns safe outgoing candidate edges when getRerouteOrigin() != myCurrEdge
+     * @return Safe candidate origin edges (with *getRerouteOrigin() first), or empty if none beyond getRerouteOrigin()
+     */
+    virtual ConstMSEdgeVector getSafeRerouteOrigins() const {
+        return ConstMSEdgeVector();
+    }
+
     /** @brief Returns the end point for reroutes (usually the last edge of the route)
      *
      * @return The rerouting end point
@@ -1237,6 +1244,11 @@ private:
 
     /// @brief remove outdated driveways on reroute
     SUMOTime activateRemindersOnReroute(SUMOTime currentTime);
+
+    /// @brief compute route segments and stop-skipping state starting from a single origin edge
+    void computeRouteFromOrigin(SUMOTime t, const std::string& info, SUMOAbstractRouter<MSEdge, SUMOVehicle>& router,
+                                const bool onInit, const bool silent, const MSEdge* source, const MSEdge* sink,
+                                ConstMSEdgeVector& edges, std::vector<StopEdgeInfo>& stops, bool& hasSkipped);
 
 private:
     /// invalidated assignment operator
