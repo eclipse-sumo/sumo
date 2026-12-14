@@ -120,3 +120,6 @@ ticket18030
 
 # deadlock after stopping
 ticket18289
+
+# sublane lanechange-output started/ended consistency
+ticket17565
