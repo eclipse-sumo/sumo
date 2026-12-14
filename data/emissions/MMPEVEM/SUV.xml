@@ -26,7 +26,7 @@
   <vType emissionClass="MMPEVEM" id="SUV" vClass="passenger" mass="2100">
     <param key="has.battery.device" value="true"/>
     <param key="device.battery.capacity" value="80000"/>
-    <param key="device.battery.maxPower" value="180000"/>
+    <param key="maximumPower" value="180000"/>
     <param key="maximumTorque" value="380"/>
     <param key="maximumRecuperationTorque" value="180"/>
     <param key="maximumRecuperationPower" value="105000"/>

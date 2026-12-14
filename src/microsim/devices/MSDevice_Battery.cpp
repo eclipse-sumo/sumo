@@ -86,8 +86,13 @@ MSDevice_Battery::buildVehicleDevices(SUMOVehicle& v, std::vector<MSVehicleDevic
 
 double
 MSDevice_Battery::readParameterValue(SUMOVehicle& v, const SumoXMLAttr& attr, const std::string& paramName, double defaultVal) {
-    const std::string& oldParam = toString(attr);
     const SUMOVTypeParameter& typeParams = v.getVehicleType().getParameter();
+    std::string oldParam = toString(attr);
+    if (!v.getParameter().hasParameter(oldParam) && !typeParams.hasParameter(oldParam)
+            && attr == SUMO_ATTR_STOPPINGTHRESHOLD
+            && (v.getParameter().hasParameter("stoppingThreshold") || typeParams.hasParameter("stoppingThreshold"))) {
+        oldParam = "stoppingThreshold";
+    }
     if (v.getParameter().hasParameter(oldParam) || typeParams.hasParameter(oldParam)) {
         WRITE_WARNINGF(TL("Battery device in vehicle '%' still uses old parameter '%'. Please update to 'device.%'."), v.getID(), oldParam, paramName);
         if (v.getParameter().getParameter(oldParam, "-") == "-") {
@@ -125,21 +130,21 @@ MSDevice_Battery::MSDevice_Battery(SUMOVehicle& holder, const std::string& id, c
     // Initially the vehicle is stopped and the corresponding variable is 0
 
     if (maximumBatteryCapacity < 0) {
-        WRITE_WARNINGF(TL("Battery builder: Vehicle '%' doesn't have a valid value for parameter % (%)."), getID(), toString(SUMO_ATTR_MAXIMUMBATTERYCAPACITY), toString(maximumBatteryCapacity));
+        WRITE_WARNINGF(TL("Battery builder: Vehicle '%' doesn't have a valid value for parameter % (%)."), getID(), "device.battery.capacity", toString(maximumBatteryCapacity));
     } else {
         myMaximumBatteryCapacity = maximumBatteryCapacity;
     }
 
     if (actualBatteryCapacity > maximumBatteryCapacity) {
         WRITE_WARNINGF(TL("Battery builder: Vehicle '%' has a % (%) greater than its % (%). A max battery capacity value will be assigned."),
-                       getID(), toString(SUMO_ATTR_ACTUALBATTERYCAPACITY), toString(actualBatteryCapacity), toString(SUMO_ATTR_MAXIMUMBATTERYCAPACITY), toString(maximumBatteryCapacity));
+                       getID(), "device.battery.chargeLevel", toString(actualBatteryCapacity), "device.battery.capacity", toString(maximumBatteryCapacity));
         myActualBatteryCapacity = myMaximumBatteryCapacity;
     } else {
         myActualBatteryCapacity = actualBatteryCapacity;
     }
 
     if (stoppingThreshold < 0) {
-        WRITE_WARNINGF(TL("Battery builder: Vehicle '%' doesn't have a valid value for parameter % (%)."), getID(), toString(SUMO_ATTR_STOPPINGTHRESHOLD), toString(stoppingThreshold));
+        WRITE_WARNINGF(TL("Battery builder: Vehicle '%' doesn't have a valid value for parameter % (%)."), getID(), "device.battery.stoppingThreshold", toString(stoppingThreshold));
     } else {
         myStoppingThreshold = stoppingThreshold;
     }
@@ -153,7 +158,7 @@ MSDevice_Battery::MSDevice_Battery(SUMOVehicle& holder, const std::string& id, c
     myChargeType = (myTrackFuel) ? MSChargingStation::ChargeType::CHARGETYPE_FUEL : MSChargingStation::ChargeType::CHARGETYPE_NORMAL;
 
     if (maximumChargeRate < 0) {
-        WRITE_WARNINGF(TL("Battery builder: Vehicle '%' doesn't have a valid value for parameter % (%)."), getID(), toString(SUMO_ATTR_MAXIMUMCHARGERATE), toString(maximumChargeRate));
+        WRITE_WARNINGF(TL("Battery builder: Vehicle '%' doesn't have a valid value for parameter % (%)."), getID(), "device.battery.maximumChargeRate", toString(maximumChargeRate));
     } else {
         if (!chargeLevelTable.empty() && !chargeCurveTable.empty()) {
             LinearApproxHelpers::setPoints(myChargeCurve, chargeLevelTable, chargeCurveTable);
@@ -380,8 +385,8 @@ MSDevice_Battery::setActualBatteryCapacity(const double actualBatteryCapacity) {
 
 void
 MSDevice_Battery::setMaximumBatteryCapacity(const double maximumBatteryCapacity) {
-    if (myMaximumBatteryCapacity < 0) {
-        WRITE_WARNINGF(TL("Trying to set into the battery device of vehicle '%' an invalid % (%)."), getID(), toString(SUMO_ATTR_MAXIMUMBATTERYCAPACITY), toString(maximumBatteryCapacity));
+    if (maximumBatteryCapacity < 0) {
+        WRITE_WARNINGF(TL("Trying to set into the battery device of vehicle '%' an invalid % (%)."), getID(), "device.battery.capacity", toString(maximumBatteryCapacity));
     } else {
         myMaximumBatteryCapacity = maximumBatteryCapacity;
     }
@@ -391,7 +396,7 @@ MSDevice_Battery::setMaximumBatteryCapacity(const double maximumBatteryCapacity)
 void
 MSDevice_Battery::setStoppingThreshold(const double stoppingThreshold) {
     if (stoppingThreshold < 0) {
-        WRITE_WARNINGF(TL("Trying to set into the battery device of vehicle '%' an invalid % (%)."), getID(), toString(SUMO_ATTR_STOPPINGTHRESHOLD), toString(stoppingThreshold));
+        WRITE_WARNINGF(TL("Trying to set into the battery device of vehicle '%' an invalid % (%)."), getID(), "device.battery.stoppingThreshold", toString(stoppingThreshold));
     } else {
         myStoppingThreshold = stoppingThreshold;
     }
@@ -401,7 +406,7 @@ MSDevice_Battery::setStoppingThreshold(const double stoppingThreshold) {
 void
 MSDevice_Battery::setMaximumChargeRate(const double chargeRate) {
     if (chargeRate < 0) {
-        WRITE_WARNINGF(TL("Trying to set into the battery device of vehicle '%' an invalid % (%)."), getID(), toString(SUMO_ATTR_MAXIMUMCHARGERATE), toString(chargeRate));
+        WRITE_WARNINGF(TL("Trying to set into the battery device of vehicle '%' an invalid % (%)."), getID(), "device.battery.maximumChargeRate", toString(chargeRate));
     } else {
         myMaximumChargeRate = chargeRate;
     }
@@ -567,6 +572,8 @@ MSDevice_Battery::getParameter(const std::string& key) const {
         return toString(getMaximumBatteryCapacity());
     } else if (key == toString(SUMO_ATTR_MAXIMUMCHARGERATE)) {
         return toString(getMaximumChargeRate());
+    } else if (key == toString(SUMO_ATTR_STOPPINGTHRESHOLD) || key == "stoppingThreshold") {
+        return toString(getStoppingThreshold());
     } else if (key == toString(SUMO_ATTR_CHARGINGSTATIONID)) {
         return getChargingStationID();
     }
@@ -588,6 +595,8 @@ MSDevice_Battery::setParameter(const std::string& key, const std::string& value)
         setMaximumBatteryCapacity(doubleValue);
     } else if (key == toString(SUMO_ATTR_MAXIMUMCHARGERATE)) {
         setMaximumChargeRate(doubleValue);
+    } else if (key == toString(SUMO_ATTR_STOPPINGTHRESHOLD) || key == "stoppingThreshold") {
+        setStoppingThreshold(doubleValue);
     } else {
         throw InvalidArgument("Setting parameter '" + key + "' is not supported for device of type '" + deviceName() + "'");
     }

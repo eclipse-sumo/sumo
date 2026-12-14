@@ -299,6 +299,9 @@ call](../TraCI/GenericParameters.md#get_parameter).
 - device.battery.totalEnergyConsumed
 - device.battery.totalEnergyRegenerated
 - device.battery.maximumChargeRate
+- device.battery.stoppingThreshold
+- device.battery.chargePower
+- device.battery.usedAverage
 - device.person.IDList
 - device.container.IDList
 - device.rerouting.period (returns individual rerouting period in
