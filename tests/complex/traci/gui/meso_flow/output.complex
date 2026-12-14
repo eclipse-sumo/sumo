@@ -1,0 +1,10 @@
+streetwise 1si_seg0 inflated
+streetwise 1si_seg1 inflated
+streetwise 2o consistent
+streetwise 3si low
+edgedata 1si consistent
+edgedata 2o consistent
+segmentwise 1si_seg0 inflated
+segmentwise 1si_seg1 inflated
+segmentwise 2o low
+segmentwise 3si low
