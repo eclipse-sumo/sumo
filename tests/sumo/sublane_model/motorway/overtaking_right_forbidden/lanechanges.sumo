@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-24T23:41:23.978899+01:00 by Eclipse SUMO sumo v1_28_0+0824-dcae2a50ffe
+<!-- generated on 2026-12-14T22:13:35.358624+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -47,6 +47,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <lanechanges>
     <changeStarted id="ego" type="DEFAULT_VEHTYPE" time="93.00" from="beg_0" to="beg_0" dir="0" speed="24.92" pos="2480.71" reason="strategic|urgent" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None" latGap="None" maneuverDistance="2.50"/>
+    <changeEnded id="ego" type="DEFAULT_VEHTYPE" time="93.50" from="beg_0" to="beg_0" dir="1" speed="26.20" pos="2493.82" reason="strategic|urgent|blocked" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None" latGap="None"/>
     <changeStarted id="ego" type="DEFAULT_VEHTYPE" time="94.50" from="beg_0" to="beg_0" dir="0" speed="24.26" pos="2518.56" reason="strategic|urgent" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None" latGap="None" maneuverDistance="2.25"/>
     <change id="ego" type="DEFAULT_VEHTYPE" time="96.00" from="beg_0" to="beg_1" dir="1" speed="23.90" pos="2553.17" reason="strategic|urgent" leaderGap="29.94" leaderSecureGap="18.07" leaderSpeed="25.04" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None" latGap="None"/>
     <changeEnded id="ego" type="DEFAULT_VEHTYPE" time="98.00" from="beg_1" to="beg_1" dir="0" speed="25.42" pos="2603.14" reason="strategic|sublane" leaderGap="29.83" leaderSecureGap="27.51" leaderSpeed="25.05" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="29.83" origLeaderSecureGap="27.51" origLeaderSpeed="25.05" latGap="None"/>
