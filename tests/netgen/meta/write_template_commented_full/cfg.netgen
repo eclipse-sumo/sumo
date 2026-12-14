@@ -219,6 +219,9 @@
         <!-- Writes IDs of nodes remove with --geometry.remove into edge param -->
         <output.removed-nodes value="false" type="BOOL"/>
 
+        <!-- Add generic network parameters as KEY=VAL pairs separated by the pipe character -->
+        <add-params value="" type="STR"/>
+
         <!-- Writes street signs as POIs to FILE -->
         <street-sign-output value="" type="FILE"/>
 
