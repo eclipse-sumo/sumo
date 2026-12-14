@@ -23,6 +23,7 @@
 
 #include <utils/common/StringTokenizer.h>
 #include <utils/geom/GeomHelper.h>
+#include <utils/options/OptionsCont.h>
 #include <utils/vehicle/SUMOVehicleParameter.h>
 #include <utils/router/PedestrianRouter.h>
 #include <utils/router/IntermodalRouter.h>
@@ -36,6 +37,7 @@
 #include <microsim/MSVehicleControl.h>
 #include <microsim/devices/MSTransportableDevice.h>
 #include <microsim/transportables/MSTransportableControl.h>
+#include <microsim/transportables/MSPModel.h>
 #include <microsim/transportables/MSPerson.h>
 #include <microsim/transportables/MSStageDriving.h>
 #include <microsim/transportables/MSStageTrip.h>
@@ -389,26 +391,67 @@ MSTransportable::replaceRoute(ConstMSRoutePtr newRoute, const std::string& /* in
 
 bool
 MSTransportable::reroute(SUMOTime t, const std::string& /* info */, MSTransportableRouter& router, const bool /* onInit */, const bool /* withTaz */, const bool /* silent */, const MSEdge* /* sink */) {
-    MSStageTrip* trip = getCurrentStage()->getTrip();
-    if (trip == nullptr) {
-        // TODO this should be possible after factoring out MSStageTrip::reroute
-        return false;
-    }
-    if (getCurrentStage()->getVehicle() != nullptr) {
+    if (!isPerson() || hasArrived() || getCurrentStage()->getVehicle() != nullptr) {
         // TODO rerouting during a ride still needs to be implemented
         return false;
     }
-    // find the final stage of the trip
+    MSStageTrip* const trip = getCurrentStage()->getTrip();
+    if (trip == nullptr && getCurrentStageType() != MSStageType::WALKING && getCurrentStageType() != MSStageType::DRIVING) {
+        return false;
+    }
+    // find the final stage of the trip or contiguous movement sequence
     int tripEndOffset = -1;
-    for (int i = getNumRemainingStages() - 1; i >= 0; i--) {
-        if (getNextStage(i)->getTrip() == trip) {
+    if (trip != nullptr) {
+        for (int i = getNumRemainingStages() - 1; i >= 0; i--) {
+            if (getNextStage(i)->getTrip() == trip) {
+                tripEndOffset = i;
+                break;
+            }
+        }
+    } else {
+        tripEndOffset = 0;
+        for (int i = 1; i < getNumRemainingStages(); i++) {
+            MSStage* const s = getNextStage(i);
+            const MSStageType st = s->getStageType();
+            if (s->getTrip() != nullptr || (st != MSStageType::WALKING && st != MSStageType::DRIVING && st != MSStageType::ACCESS)) {
+                break;
+            }
             tripEndOffset = i;
-            break;
         }
     }
     std::vector<MSStage*> stages;
+    SUMOVehicle* vehicleToAdd = nullptr;
     MSStageWaiting start(getEdge(), getCurrentStage()->getOriginStop(), -1, t, getEdgePos(), "start", true);
-    if (trip->reroute(t, router, this, &start, getEdge(), getRerouteDestination(), stages) == "") {
+    std::string routingError;
+    if (trip != nullptr) {
+        routingError = trip->reroute(t, router, this, &start, getEdge(), trip->getDestination(), stages, vehicleToAdd);
+    } else {
+        MSStage* const destStage = getNextStage(tripEndOffset);
+        const MSEdge* const destination = destStage->getDestination();
+        MSStoppingPlace* const destStop = destStage->getDestinationStop();
+        const double arrivalPos = destStage->getArrivalPos();
+        const bool haveArrivalPos = destStage->wasSet(VEHPARS_ARRIVALPOS_SET);
+        SVCPermissions modeSet = myParameter->modes;
+        MSVehicleControl& vehControl = MSNet::getInstance()->getVehicleControl();
+        for (StringTokenizer st(myParameter->vTypes); st.hasNext();) {
+            const MSVehicleType* const vType = vehControl.getVType(st.next());
+            if (vType != nullptr) {
+                modeSet |= (vType->getVehicleClass() == SVC_BICYCLE) ? SVC_BICYCLE : SVC_PASSENGER;
+            }
+        }
+        const OptionsCont& oc = OptionsCont::getOptions();
+        const double walkFactor = oc.getFloat("persontrip.walkfactor");
+        const std::string group = getCurrentStage()->getGroup().empty()
+                                  ? oc.getString("persontrip.default.group")
+                                  : getCurrentStage()->getGroup();
+        routingError = MSStageTrip::reroute(t, router, this, &start, getEdge(), destination,
+                                            getCurrentStage()->getOriginStop(), destStop,
+                                            arrivalPos, haveArrivalPos, haveArrivalPos,
+                                            modeSet, myParameter->vTypes,
+                                            -1, -1., walkFactor, group, MSPModel::UNSPECIFIED_POS_LAT,
+                                            stages, vehicleToAdd, nullptr);
+    }
+    if (routingError == "") {
         // check whether the new plan actually differs
         while (tripEndOffset >= 0 && !stages.empty() && stages.back()->equals(*getNextStage(tripEndOffset))) {
             delete stages.back();
@@ -424,14 +467,28 @@ MSTransportable::reroute(SUMOTime t, const std::string& /* info */, MSTransporta
             ConstMSEdgeVector oldEdges = s->getEdges();
             oldEdges.erase(oldEdges.begin(), oldEdges.begin() + routeIndex);
             ConstMSEdgeVector newEdges = stages.front()->getEdges();
-            if (newEdges == oldEdges) {
+            if (newEdges == oldEdges
+                    && s->getDestinationStop() == stages.front()->getDestinationStop()
+                    && fabs(s->getArrivalPos() - stages.front()->getArrivalPos()) < POSITION_EPS) {
                 delete stages.front();
                 stages.erase(stages.begin());
                 abortCurrent = false;
             }
         }
-        if (stages.empty()) {
+        if (stages.empty() && ((abortCurrent && tripEndOffset < 0) || (!abortCurrent && tripEndOffset == 0))) {
+            if (vehicleToAdd != nullptr) {
+                MSVehicleControl& vehControl = MSNet::getInstance()->getVehicleControl();
+                vehControl.deleteVehicle(vehicleToAdd, true);
+                vehControl.discountRoutingVehicle();
+            }
             return false;
+        }
+        if (vehicleToAdd != nullptr) {
+            MSVehicleControl& vehControl = MSNet::getInstance()->getVehicleControl();
+            if (!vehControl.addVehicle(vehicleToAdd->getID(), vehicleToAdd)) {
+                vehControl.deleteVehicle(vehicleToAdd, true);
+                vehControl.discountRoutingVehicle();
+            }
         }
         // remove future stages of the trip
         for (int i = tripEndOffset; i >= 1; i--) {
@@ -446,6 +503,14 @@ MSTransportable::reroute(SUMOTime t, const std::string& /* info */, MSTransporta
             removeStage(0);
         }
         return true;
+    }
+    for (MSStage* stage : stages) {
+        delete stage;
+    }
+    if (vehicleToAdd != nullptr) {
+        MSVehicleControl& vehControl = MSNet::getInstance()->getVehicleControl();
+        vehControl.deleteVehicle(vehicleToAdd, true);
+        vehControl.discountRoutingVehicle();
     }
     return false;
 }
