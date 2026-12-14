@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14T18:58:45.707910+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+    </output>
+
+    <time>
+        <end value="100"/>
+    </time>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+        <meso-edgelength value="250"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
+    <interval begin="0.00" end="50.00" id="seg_emi">
+        <edge id="beg" sampledSeconds="93.00" CO_abs="762.32" CO2_abs="191470.96" HC_abs="5.31" PMx_abs="37.07" NOx_abs="70.56" fuel_abs="62073.37" electricity_abs="0.00"
+            CO_normed="54.89" CO2_normed="13785.91" HC_normed="0.38" PMx_normed="2.67" NOx_normed="5.08" fuel_normed="4469.28" electricity_normed="0.00"
+            traveltime="72.00" CO_perVeh="590.15" CO2_perVeh="148227.34" HC_perVeh="4.11" PMx_perVeh="28.70" NOx_perVeh="54.62" fuel_perVeh="48054.13" electricity_perVeh="0.00"/>
+    </interval>
+    <interval begin="50.00" end="100.00" id="seg_emi">
+        <edge id="beg" sampledSeconds="50.99" CO_abs="417.98" CO2_abs="104983.73" HC_abs="2.91" PMx_abs="20.33" NOx_abs="38.69" fuel_abs="34034.89" electricity_abs="0.00"
+            CO_normed="30.09" CO2_normed="7558.83" HC_normed="0.21" PMx_normed="1.46" NOx_normed="2.79" fuel_normed="2450.51" electricity_normed="0.00"
+            traveltime="72.00" CO_perVeh="590.15" CO2_perVeh="148227.34" HC_perVeh="4.11" PMx_perVeh="28.70" NOx_perVeh="54.62" fuel_perVeh="48054.13" electricity_perVeh="0.00"/>
+        <edge id="end" sampledSeconds="49.01" CO_abs="401.72" CO2_abs="100899.02" HC_abs="2.80" PMx_abs="19.53" NOx_abs="37.18" fuel_abs="32710.66" electricity_abs="0.00"
+            CO_normed="57.85" CO2_normed="14529.46" HC_normed="0.40" PMx_normed="2.81" NOx_normed="5.35" fuel_normed="4710.34" electricity_normed="0.00"
+            traveltime="36.00" CO_perVeh="295.08" CO2_perVeh="74113.67" HC_perVeh="2.06" PMx_perVeh="14.35" NOx_perVeh="27.31" fuel_perVeh="24027.07" electricity_perVeh="0.00"/>
+    </interval>
+</meandata>
