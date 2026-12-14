@@ -1,0 +1,12 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="car" sigma="0"/>
+    <route id="sn" edges="SC CN"/>
+    <route id="sw" edges="SC CW"/>
+    <vehicle id="b1" type="car" route="sn" depart="0" departLane="1" departPos="75">
+        <stop lane="SC_1" endPos="89" duration="20"/>
+    </vehicle>
+    <vehicle id="b2" type="car" route="sn" depart="0" departLane="1" departPos="65">
+        <stop lane="SC_1" endPos="79" duration="20"/>
+    </vehicle>
+    <vehicle id="v_wrong" type="car" route="sw" depart="0" departLane="0" departPos="65"/>
+</routes>
