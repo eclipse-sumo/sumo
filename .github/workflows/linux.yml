@@ -15,7 +15,8 @@ on:
       - '**/*.md'
   workflow_dispatch:
   schedule:
-    - cron:  '5 0 * * *'
+    - cron:  '5 0 * * *'   # nightly run on the current ubuntu
+    - cron:  '5 5 * * 1'   # weekly run on the previous LTS (ubuntu 24.04)
 
 concurrency:
   # a push to a branch with a pull request is cancelled by the pull request run
@@ -32,13 +33,16 @@ jobs:
       # Allow all other matrix-jobs to continue running, even if one of the jobs fails
       fail-fast: false
       # pull requests only build full+gcc and minimal+clang on x64
+      # the weekly schedule only builds on ubuntu 24.04
       matrix: >-
         ${{ fromJSON(github.event_name == 'pull_request' &&
         '{"include": [
           {"os": "ubuntu-latest", "build_type": "full", "compiler": "gcc"},
           {"os": "ubuntu-latest", "build_type": "minimal", "compiler": "clang"}
         ]}' ||
-        '{"os": ["ubuntu-latest", "ubuntu-24.04-arm"],
+        (github.event.schedule == '5 5 * * 1' && '{"os": ["ubuntu-24.04"],
+          "build_type": ["full"], "compiler": ["gcc"]}') ||
+        '{"os": ["ubuntu-latest", "ubuntu-26.04-arm"],
           "build_type": ["full", "minimal"],
           "compiler": ["gcc", "clang"]}') }}
 
@@ -135,13 +139,16 @@ jobs:
       fail-fast: false
       # texttest applications are split into shards, the extra tests need the gcc build on x64
       # pull requests only test the x64 full+gcc build
+      # the weekly schedule only tests the ubuntu 24.04 build
       matrix: >-
         ${{ fromJSON(github.event_name == 'pull_request' &&
         '{"os": ["ubuntu-latest"],
           "compiler": ["gcc"],
-          "shard": ["complex", "tools-traci", "other"],
-          "include": [{"os": "ubuntu-latest", "compiler": "gcc", "shard": "extra"}]}' ||
-        '{"os": ["ubuntu-latest", "ubuntu-24.04-arm"],
+          "shard": ["complex", "tools-traci", "other", "extra"]}' ||
+        (github.event.schedule == '5 5 * * 1' && '{"os": ["ubuntu-24.04"],
+          "compiler": ["gcc"],
+          "shard": ["complex", "tools-traci", "other", "extra"]}') ||
+        '{"os": ["ubuntu-latest", "ubuntu-26.04-arm"],
           "compiler": ["gcc", "clang"],
           "shard": ["complex", "tools-traci", "other"],
           "include": [{"os": "ubuntu-latest", "compiler": "gcc", "shard": "extra"}]}') }}
@@ -183,7 +190,7 @@ jobs:
           tools-traci) APPS=tools,traci ;;
           other) APPS=sumo,netconvert,duarouter,dfrouter,jtrrouter,marouter,od2trips,netgen,polyconvert,activitygen,netedit,neteditoutput,sumo.gui,netedit.internal ;;
         esac
-        if [[ "${{ matrix.os }}" == "ubuntu-24.04-arm" ]]; then TEXTTEST_FILTER="-finverse $PWD/sumo/tests/filter_files/linux_arm_failures.txt"; fi
+        if [[ "${{ matrix.os }}" == "ubuntu-26.04-arm" ]]; then TEXTTEST_FILTER="-finverse $PWD/sumo/tests/filter_files/linux_arm_failures.txt"; fi
         sumo/tests/runTests.sh -b ci -v ci -a $APPS $TEXTTEST_FILTER
 
     - name: Compressing test results
