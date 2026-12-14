@@ -179,3 +179,6 @@ tripinfoParameters
 
 # see #19194
 remove_stopped
+
+# test getSpeedWithoutTraCI under speed and speedMode influence (#10947)
+getSpeedWithoutTraCI
