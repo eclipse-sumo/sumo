@@ -298,7 +298,14 @@ GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdShowStops(FXObject*, FXSelector, v
     table->setEditable(FALSE);
     table->setColumnText(0, TL("Status"));
     for (const auto& column : columns) {
-        table->setColumnText(column.second, toString(column.first).c_str());
+        std::string val = toString(column.first);
+        // shorten long attrs
+        if (column.first == SUMO_ATTR_BOARDING_CLASSES) {
+            val = "b.Cl.";
+        } else if (column.first == SUMO_ATTR_UNBOARDING_CLASSES) {
+            val = "unb.Cl.";
+        }
+        table->setColumnText(column.second, val.c_str());
     }
     table->setColumnText(parametersColumn, TL("Parameters"));
     for (int row = 0; row < (int)stops.size(); row++) {
