@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-14T17:39:33.719376+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-14T17:41:47.495465+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -57,124 +57,121 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="v_0" pos="15.00" lane="E1_0" posLat="-0.70"/>
     </timestep>
     <timestep time="0.40">
-        <vehicle id="v_0" pos="1.00" lane="E2_0" posLat="-0.71"/>
+        <vehicle id="v_0" pos="1.00" lane="E2_0" posLat="-1.09"/>
     </timestep>
     <timestep time="0.50">
-        <vehicle id="v_0" pos="2.00" lane="E2_0" posLat="-0.73"/>
+        <vehicle id="v_0" pos="2.00" lane="E2_0" posLat="-1.07"/>
     </timestep>
     <timestep time="0.60">
-        <vehicle id="v_0" pos="3.00" lane="E2_0" posLat="-0.76"/>
+        <vehicle id="v_0" pos="3.00" lane="E2_0" posLat="-1.04"/>
     </timestep>
     <timestep time="0.70">
-        <vehicle id="v_0" pos="4.00" lane="E2_0" posLat="-0.80"/>
+        <vehicle id="v_0" pos="4.00" lane="E2_0" posLat="-1.00"/>
     </timestep>
     <timestep time="0.80">
-        <vehicle id="v_0" pos="5.00" lane="E2_0" posLat="-0.85"/>
+        <vehicle id="v_0" pos="5.00" lane="E2_0" posLat="-1.00"/>
     </timestep>
     <timestep time="0.90">
-        <vehicle id="v_0" pos="6.00" lane="E2_0" posLat="-0.91"/>
+        <vehicle id="v_0" pos="6.00" lane="E2_0" posLat="-1.01"/>
     </timestep>
     <timestep time="1.00">
-        <vehicle id="v_0" pos="7.00" lane="E2_0" posLat="-0.96"/>
+        <vehicle id="v_0" pos="7.00" lane="E2_0" posLat="-1.01"/>
     </timestep>
     <timestep time="1.10">
         <vehicle id="v_0" pos="8.00" lane="E2_0" posLat="-1.00"/>
     </timestep>
     <timestep time="1.20">
-        <vehicle id="v_0" pos="9.00" lane="E2_0" posLat="-1.04"/>
+        <vehicle id="v_0" pos="9.00" lane="E2_0" posLat="-1.00"/>
     </timestep>
     <timestep time="1.30">
-        <vehicle id="v_0" pos="10.00" lane="E2_0" posLat="-1.07"/>
+        <vehicle id="v_0" pos="10.00" lane="E2_0" posLat="-1.01"/>
     </timestep>
     <timestep time="1.40">
-        <vehicle id="v_0" pos="11.00" lane="E2_0" posLat="-1.09"/>
+        <vehicle id="v_0" pos="11.00" lane="E2_0" posLat="-1.01"/>
     </timestep>
     <timestep time="1.50">
-        <vehicle id="v_0" pos="12.00" lane="E2_0" posLat="-1.10"/>
+        <vehicle id="v_0" pos="12.00" lane="E2_0" posLat="-1.00"/>
     </timestep>
     <timestep time="1.60">
-        <vehicle id="v_0" pos="13.00" lane="E2_0" posLat="-1.10"/>
+        <vehicle id="v_0" pos="13.00" lane="E2_0" posLat="-1.00"/>
     </timestep>
     <timestep time="1.70">
-        <vehicle id="v_0" pos="14.00" lane="E2_0" posLat="-1.09"/>
+        <vehicle id="v_0" pos="14.00" lane="E2_0" posLat="-1.01"/>
     </timestep>
     <timestep time="1.80">
-        <vehicle id="v_0" pos="15.00" lane="E2_0" posLat="-1.07"/>
+        <vehicle id="v_0" pos="15.00" lane="E2_0" posLat="-1.01"/>
     </timestep>
     <timestep time="1.90">
-        <vehicle id="v_0" pos="1.00" lane="E3_0" posLat="-1.04"/>
+        <vehicle id="v_0" pos="1.00" lane="E3_0" posLat="-0.64"/>
     </timestep>
     <timestep time="2.00">
-        <vehicle id="v_0" pos="2.00" lane="E3_0" posLat="-1.00"/>
+        <vehicle id="v_0" pos="2.00" lane="E3_0" posLat="-0.65"/>
     </timestep>
     <timestep time="2.10">
-        <vehicle id="v_0" pos="3.00" lane="E3_0" posLat="-0.95"/>
+        <vehicle id="v_0" pos="3.00" lane="E3_0" posLat="-0.67"/>
     </timestep>
     <timestep time="2.20">
-        <vehicle id="v_0" pos="4.00" lane="E3_0" posLat="-0.89"/>
+        <vehicle id="v_0" pos="4.00" lane="E3_0" posLat="-0.68"/>
     </timestep>
     <timestep time="2.30">
-        <vehicle id="v_0" pos="4.97" lane="E3_0" posLat="-0.84"/>
+        <vehicle id="v_0" pos="5.00" lane="E3_0" posLat="-0.69"/>
     </timestep>
     <timestep time="2.40">
-        <vehicle id="v_0" pos="5.90" lane="E3_0" posLat="-0.80"/>
+        <vehicle id="v_0" pos="6.00" lane="E3_0" posLat="-0.69"/>
     </timestep>
     <timestep time="2.50">
-        <vehicle id="v_0" pos="6.85" lane="E3_0" posLat="-0.76"/>
+        <vehicle id="v_0" pos="7.00" lane="E3_0" posLat="-0.70"/>
     </timestep>
     <timestep time="2.60">
-        <vehicle id="v_0" pos="7.83" lane="E3_0" posLat="-0.73"/>
+        <vehicle id="v_0" pos="8.00" lane="E3_0" posLat="-0.70"/>
     </timestep>
     <timestep time="2.70">
-        <vehicle id="v_0" pos="8.83" lane="E3_0" posLat="-0.71"/>
+        <vehicle id="v_0" pos="9.00" lane="E3_0" posLat="-0.70"/>
     </timestep>
     <timestep time="2.80">
-        <vehicle id="v_0" pos="9.83" lane="E3_0" posLat="-0.70"/>
+        <vehicle id="v_0" pos="10.00" lane="E3_0" posLat="-0.70"/>
     </timestep>
     <timestep time="2.90">
-        <vehicle id="v_0" pos="10.83" lane="E3_0" posLat="-0.70"/>
+        <vehicle id="v_0" pos="11.00" lane="E3_0" posLat="-0.70"/>
     </timestep>
     <timestep time="3.00">
-        <vehicle id="v_0" pos="11.83" lane="E3_0" posLat="-0.70"/>
+        <vehicle id="v_0" pos="12.00" lane="E3_0" posLat="-0.70"/>
     </timestep>
     <timestep time="3.10">
-        <vehicle id="v_0" pos="12.83" lane="E3_0" posLat="-0.70"/>
+        <vehicle id="v_0" pos="13.00" lane="E3_0" posLat="-0.70"/>
     </timestep>
     <timestep time="3.20">
-        <vehicle id="v_0" pos="13.83" lane="E3_0" posLat="-0.70"/>
+        <vehicle id="v_0" pos="14.00" lane="E3_0" posLat="-0.70"/>
     </timestep>
     <timestep time="3.30">
-        <vehicle id="v_0" pos="14.83" lane="E3_0" posLat="-0.70"/>
+        <vehicle id="v_0" pos="15.00" lane="E3_0" posLat="-0.70"/>
     </timestep>
     <timestep time="3.40">
-        <vehicle id="v_0" pos="0.83" lane="E4_0" posLat="-0.69"/>
+        <vehicle id="v_0" pos="1.00" lane="E4_0" posLat="0.00"/>
     </timestep>
     <timestep time="3.50">
-        <vehicle id="v_0" pos="1.83" lane="E4_0" posLat="-0.67"/>
+        <vehicle id="v_0" pos="2.00" lane="E4_0" posLat="0.00"/>
     </timestep>
     <timestep time="3.60">
-        <vehicle id="v_0" pos="2.83" lane="E4_0" posLat="-0.64"/>
+        <vehicle id="v_0" pos="3.00" lane="E4_0" posLat="0.00"/>
     </timestep>
     <timestep time="3.70">
-        <vehicle id="v_0" pos="3.83" lane="E4_0" posLat="-0.60"/>
+        <vehicle id="v_0" pos="4.00" lane="E4_0" posLat="0.00"/>
     </timestep>
     <timestep time="3.80">
-        <vehicle id="v_0" pos="4.83" lane="E4_0" posLat="-0.55"/>
+        <vehicle id="v_0" pos="5.00" lane="E4_0" posLat="0.00"/>
     </timestep>
     <timestep time="3.90">
-        <vehicle id="v_0" pos="5.83" lane="E4_0" posLat="-0.49"/>
+        <vehicle id="v_0" pos="6.00" lane="E4_0" posLat="0.00"/>
     </timestep>
     <timestep time="4.00">
-        <vehicle id="v_0" pos="6.83" lane="E4_0" posLat="-0.42"/>
+        <vehicle id="v_0" pos="7.00" lane="E4_0" posLat="0.00"/>
     </timestep>
     <timestep time="4.10">
-        <vehicle id="v_0" pos="7.83" lane="E4_0" posLat="-0.35"/>
+        <vehicle id="v_0" pos="8.00" lane="E4_0" posLat="0.00"/>
     </timestep>
     <timestep time="4.20">
-        <vehicle id="v_0" pos="8.83" lane="E4_0" posLat="-0.29"/>
+        <vehicle id="v_0" pos="9.00" lane="E4_0" posLat="0.00"/>
     </timestep>
-    <timestep time="4.30">
-        <vehicle id="v_0" pos="9.83" lane="E4_0" posLat="-0.24"/>
-    </timestep>
-    <timestep time="4.40"/>
+    <timestep time="4.30"/>
 </fcd-export>
