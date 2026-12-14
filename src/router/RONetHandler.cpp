@@ -426,21 +426,104 @@ RONetHandler::parseConnection(const SUMOSAXAttributes& attrs) {
 }
 
 
-void
-RONetHandler::parseStoppingPlace(const SUMOSAXAttributes& attrs, const SumoXMLTag element) {
+std::string
+RONetHandler::getStoppingPlaceLane(const SUMOSAXAttributes& attrs, const SumoXMLTag element, const std::string& id) {
     bool ok = true;
-    myCurrentStoppingPlace = new SUMOVehicleParameter::Stop();
-    // get the id, throw if not given or empty...
-    std::string id = attrs.get<std::string>(SUMO_ATTR_ID, toString(element).c_str(), ok);
-    // get the lane
-    myCurrentStoppingPlace->lane = attrs.get<std::string>(SUMO_ATTR_LANE, toString(element).c_str(), ok);
+    const std::string tt = toString(element);
+    const std::string idSuffix = id.empty() ? "" : (" '" + id + "'");
+    const char* const objID = id.empty() ? tt.c_str() : id.c_str();
+    const bool hasLane = attrs.hasAttribute(SUMO_ATTR_LANE);
+    const bool hasEdge = attrs.hasAttribute(SUMO_ATTR_EDGE);
+    if (hasLane && hasEdge) {
+        throw InvalidArgument("Attributes 'lane' and 'edge' cannot be specified simultaneously for " + tt + idSuffix + ".");
+    }
+    if (hasEdge) {
+        const std::string edgeID = attrs.get<std::string>(SUMO_ATTR_EDGE, objID, ok);
+        if (!ok) {
+            throw ProcessError();
+        }
+        const ROEdge* const edge = myNet.getEdge(edgeID);
+        if (edge == nullptr) {
+            throw InvalidArgument("Unknown edge '" + edgeID + "' for " + tt + idSuffix + ".");
+        }
+        const bool hasVClasses = attrs.hasAttribute(SUMO_ATTR_VCLASSES);
+        SVCPermissions required = SVC_IGNORING;
+        std::string vClassesStr;
+        if (hasVClasses) {
+            vClassesStr = attrs.get<std::string>(SUMO_ATTR_VCLASSES, objID, ok);
+            if (!ok) {
+                throw ProcessError();
+            }
+            required = parseVehicleClasses(StringTokenizer(vClassesStr).getVector());
+        } else {
+            switch (element) {
+                case SUMO_TAG_BUS_STOP:
+                    required = SVC_BUS;
+                    break;
+                case SUMO_TAG_TRAIN_STOP:
+                    required = SVC_RAIL_CLASSES;
+                    break;
+                case SUMO_TAG_CONTAINER_STOP:
+                    required = SVC_TRUCK | SVC_TRAILER | SVC_DELIVERY | SVC_RAIL_CLASSES | SVC_SHIP | SVC_CONTAINER;
+                    break;
+                case SUMO_TAG_PARKING_AREA:
+                    required = SVC_PASSENGER;
+                    break;
+                case SUMO_TAG_CHARGING_STATION:
+                    required = SVC_PASSENGER | SVC_E_VEHICLE;
+                    break;
+                case SUMO_TAG_OVERHEAD_WIRE_SEGMENT:
+                    required = SVC_BUS | SVC_TRAM | SVC_RAIL_ELECTRIC;
+                    break;
+                case SUMO_TAG_ACCESS:
+                    required = SVC_PEDESTRIAN;
+                    break;
+                default:
+                    required = SVC_IGNORING;
+                    break;
+            }
+        }
+        for (const ROLane* const cand : edge->getLanes()) {
+            const SVCPermissions perms = cand->getPermissions();
+            if (hasVClasses ? ((perms & required) == required)
+                    : (required == SVC_IGNORING || (perms & required) != 0)) {
+                return cand->getID();
+            }
+        }
+        const bool anyOf = !hasVClasses && (required & (required - 1)) != 0;
+        const std::string vClassDesc = hasVClasses ? vClassesStr : getVehicleClassNames(required);
+        throw InvalidArgument("No lane allowing " + std::string(anyOf ? "any of " : "") + "'" + vClassDesc
+                              + "' found on edge '" + edgeID + "' for " + tt + idSuffix + ".");
+    }
+    if (!hasLane) {
+        throw InvalidArgument("Either attribute 'lane' or 'edge' must be specified for " + tt + idSuffix + ".");
+    }
+    if (attrs.hasAttribute(SUMO_ATTR_VCLASSES)) {
+        WRITE_WARNINGF(TL("Ignoring attribute 'vClasses' because 'lane' is specified for %%."), tt, idSuffix);
+    }
+    const std::string laneID = attrs.get<std::string>(SUMO_ATTR_LANE, tt.c_str(), ok);
     if (!ok) {
         throw ProcessError();
     }
-    const ROEdge* edge = myNet.getEdgeForLaneID(myCurrentStoppingPlace->lane);
-    if (edge == nullptr) {
-        throw InvalidArgument("Unknown lane '" + myCurrentStoppingPlace->lane + "' for " + toString(element) + " '" + id + "'.");
+    return laneID;
+}
+
+
+void
+RONetHandler::parseStoppingPlace(const SUMOSAXAttributes& attrs, const SumoXMLTag element) {
+    bool ok = true;
+    // get the id, throw if not given or empty...
+    std::string id = attrs.get<std::string>(SUMO_ATTR_ID, toString(element).c_str(), ok);
+    if (!ok) {
+        throw ProcessError();
     }
+    const std::string lane = getStoppingPlaceLane(attrs, element, id);
+    const ROEdge* edge = myNet.getEdgeForLaneID(lane);
+    if (edge == nullptr) {
+        throw InvalidArgument("Unknown lane '" + lane + "' for " + toString(element) + " '" + id + "'.");
+    }
+    myCurrentStoppingPlace = new SUMOVehicleParameter::Stop();
+    myCurrentStoppingPlace->lane = lane;
     // get the positions
     myCurrentStoppingPlace->startPos = attrs.getOpt<double>(SUMO_ATTR_STARTPOS, id.c_str(), ok, 0.);
     myCurrentStoppingPlace->endPos = attrs.getOpt<double>(SUMO_ATTR_ENDPOS, id.c_str(), ok, edge->getLength());
@@ -459,7 +542,7 @@ RONetHandler::parseStoppingPlace(const SUMOSAXAttributes& attrs, const SumoXMLTa
 void
 RONetHandler::parseAccess(const SUMOSAXAttributes& attrs) {
     bool ok = true;
-    const std::string lane = attrs.get<std::string>(SUMO_ATTR_LANE, "access", ok);
+    const std::string lane = getStoppingPlaceLane(attrs, SUMO_TAG_ACCESS, "");
     const ROEdge* edge = myNet.getEdgeForLaneID(lane);
     if (edge == nullptr) {
         throw InvalidArgument("Unknown lane '" + lane + "' for access.");
