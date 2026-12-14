@@ -83,6 +83,9 @@ public:
     std::string getQueueExtraState(int qIdx) const override;
     void loadQueueExtraState(int qIdx, const std::string& state, SUMOTime offset) override;
 
+    /// @brief Returns whether the given queue currently exceeds the jam threshold or has an active jam wave
+    bool isJammed(int qIdx, SUMOTime time) const override;
+
 protected:
     /// @brief compute current headway depending on traffic state
     SUMOTime computeHeadway(Queue& q, const Queue& qNext, const MESegment* const next, const MEVehicle* veh) const override;
@@ -92,6 +95,9 @@ protected:
 
     /// @brief whether space vacated by vehicles that left the given queue has not yet reached the upstream end
     bool hasTravelingGaps(int qIdx, SUMOTime time) const override;
+
+    /// @brief space (in m) occupied by traveling gaps in the given queue
+    double getTravelingGapOccupancy(int qIdx, SUMOTime time) const override;
 
 private:
     /// @brief discard gaps that reached the upstream end until the given time and return the number of remaining gaps
