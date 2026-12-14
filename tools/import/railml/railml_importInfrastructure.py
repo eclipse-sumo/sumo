@@ -44,11 +44,10 @@ SUMO = sumolib.checkBinary('sumo')
 IMPORTED_SIGNALS = ["main", "combined"]
 STOP_OCPS = ['station', 'stoppingPoint', 'depot', 'siding']
 
-def get_options(args=None, only_known=False):
-    op = sumolib.options.ArgumentParser(
-        description="Import railml infrastructure as SUMO .net.xml file")
-    op.add_argument("infile", nargs="+", category="input",
-                    help="define the input data file (mandatory)")
+def get_parser(**kwargs):
+    """returns the parser for all infrastructure options (without the options from railml_common.addCommonOptions)"""
+    kwargs.setdefault("description", "Import railml infrastructure as SUMO .net.xml file")
+    op = sumolib.options.ArgumentParser(**kwargs)
     op.add_argument("-o", "--output-basename", category="output", dest="basename",
                     default="net", help="define the base name of all output files")
     op.add_argument("--stop-length", type=float, dest="stopLength", metavar="FLOAT",
@@ -71,8 +70,6 @@ def get_options(args=None, only_known=False):
                     default=False, help="store additional params in exported objects")
     op.add_argument("--stop-reversals", action="store_true", dest="stopReversals",
                     default=False, help="Permit reversals at all stops")
-    op.add_argument("-v", "--verbose", action="store_true",
-                    default=False, help="tell me what you are doing")
     op.add_argument("--no-crossings", action="store_true", dest="noCrossings",
                     default=False, help="Do not split tracks at crossings")
     op.add_argument("--no-signals", action="store_true", dest="noSignals",
@@ -82,24 +79,23 @@ def get_options(args=None, only_known=False):
     op.add_argument("--train-category", dest="trainCategory",
                     help="use the speed of the given train category from the infraAttributes referenced by "
                     "speedChange/@profileRef (use 'max' for the maximum of all defined categories)")
-    op.add_argument("-w", "--waypoints", action="store_true", dest="waypoints",
-                    default=False, help="also write trainStops for block posts and other control points that "
-                    "can be used as waypoints by the timetable import")
-    railml_common.addValidationOptions(op)
     op.add_argument("--test-config", action="store_true", category="output", default=False, dest="testConfig",
                     help="Generate random traffic and a sumocfg for testing the network")
+    return op
 
 
+def get_options(args=None):
+    op = get_parser()
+    railml_common.addCommonOptions(op)
     try:
-        if only_known:
-            options, remaining_args = op.parse_known_args(args=args)
-        else:
-            options = op.parse_args(args=args)
-            remaining_args = None
+        options = op.parse_args(args=args)
     except (NotImplementedError, ValueError) as e:
         print(e, file=sys.stderr)
         sys.exit(1)
+    return process_options(options)
 
+
+def process_options(options):
     options.net = options.basename + ".net.xml"
     options.edg = options.basename + ".edg.xml"
     options.nod = options.basename + ".nod.xml"
@@ -120,11 +116,7 @@ def get_options(args=None, only_known=False):
 
     if not options.noShunting:
         IMPORTED_SIGNALS.append('shunting')
-
-    if only_known:
-        return options, remaining_args
-    else:
-        return options
+    return options
 
 
 def getLonLat(geoCoord):

@@ -74,7 +74,16 @@ def _scan(f, infile, required, found):
     return None
 
 
-def addValidationOptions(op):
+def addCommonOptions(op):
+    # added after combining parsers because positional arguments cannot be merged by conflict_handler="resolve"
+    op.add_argument("infile", nargs="+", category="input", type=op.file_list,
+                    help="define the input data file (mandatory)")
+    op.add_argument("-w", "--waypoints", action="store_true", dest="waypoints", default=False,
+                    help="write trainStops for block posts and other control points that can be used as "
+                    "waypoints by the timetable import (infrastructure) and write waypoints in addition to "
+                    "stops (timetable)")
+    op.add_argument("-v", "--verbose", action="store_true", dest="verbose", default=False,
+                    help="tell me what you are doing")
     op.add_argument("--schema", category="input", dest="schema", metavar="FILE",
                     help="validate the input against this XML schema instead of the one the input file refers to "
                     "in xsi:schemaLocation")

@@ -40,21 +40,21 @@ NO_ROUTE_COST = 1e6  # cost for unconnected stops (requires a jump)
 ROUTE_COSTS = dict()  # (stopID, stopID) -> cost
 DUAROUTER = sumolib.checkBinary("duarouter")
 
-def get_options(args=None, only_known=False):
-    op = sumolib.options.ArgumentParser(description="Import raiml timetable as SUMO route file",
-                                        allowed_programs=['duarouter'])
-    op.add_argument("infile", nargs="+", category="input", type=op.file_list,
-                    help="define the input data file (mandatory)")
+def get_parser(output_required=True, date_default=None, **kwargs):
+    """returns the parser for all timetable options (without the options from railml_common.addCommonOptions)"""
+    kwargs.setdefault("description", "Import raiml timetable as SUMO route file")
+    kwargs.setdefault("allowed_programs", ['duarouter'])
+    op = sumolib.options.ArgumentParser(**kwargs)
     op.add_argument("-n", "--net-file", category="input", dest="netFile", type=op.net_file,
                     help="load net for validating routes")
     op.add_argument("-a", "--stop-files", category="input", dest="stopFiles", type=op.additional_file_list,
                     help="load known stops for filtering the written output")
-    op.add_argument("--date", category="input",
+    op.add_argument("--date", category="input", default=date_default,
                     help="define the day(s) to import: 'YYYYMMDD', a range 'YYYYMMDD-YYYYMMDD', "
                     "'first' (first day), 'firstWeek' (up to seven days from the first day) or 'all' (mandatory)")
     op.add_argument("--vtype", category="output", default="DEFAULT_RAILTYPE",
                     help="define the vehicle type name")
-    op.add_argument("-o", "--output-file", category="output", dest="output", required=True,
+    op.add_argument("-o", "--output-file", category="output", dest="output", required=output_required,
                     help="define the output route file name")
     op.add_argument("--write-routes", action="store_true", dest="writeRoutes",
                     default=False, help="write complete routes instead of trips")
@@ -72,21 +72,25 @@ def get_options(args=None, only_known=False):
                     help="define stops with jumps to bridge gaps between unconnected stops (otherwise a warning is issued)")  # noqa
     op.add_argument("--fix-all", action="store_true", dest="fixAll", default=False,
                     help="apply all available automatic fixes (currently: --add-jumps, --ignore-trackinfo)")
-    op.add_argument("-w", "--waypoints", action="store_true",
-                    default=False, help="write waypoints in addition to stops")
     op.add_argument("--include-on-request", action="store_true", dest="includeOnRequest",
                     default=False, help="also import trains that only run on request")
     op.add_argument("--include-canceled", action="store_true", dest="includeCanceled",
                     default=False, help="also import canceled trains and train parts")
-    railml_common.addValidationOptions(op)
-    op.add_argument("-v", "--verbose", action="store_true",
-                    default=False, help="tell me what you are doing")
+    return op
 
+
+def get_options(args=None):
+    op = get_parser()
+    railml_common.addCommonOptions(op)
     try:
-        options = op.parse_known_args(args=args)[0] if only_known else op.parse_args(args=args)
+        options = op.parse_args(args=args)
     except (NotImplementedError, ValueError) as e:
         print(e, file=sys.stderr)
         sys.exit(1)
+    return process_options(options)
+
+
+def process_options(options):
 
     if os.name == "nt":
         # selfmade wildcard expansion which is not done by Windows cmd
