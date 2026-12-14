@@ -1,10 +1,3 @@
-Warning: Trying to set into the battery device of vehicle 'battery_ev' an invalid maximumBatteryCapacity (40000.00).
-Warning: Trying to set into the battery device of vehicle 'battery_ev' an invalid maximumChargeRate (-1.00).
-Error: Answered with error to command 0xa4: Vehicle 'ev' does not support device parameter 'device.battery.stoppingThreshold' (Parameter 'stoppingThreshold' is not supported for device of type 'battery').
-Error: Answered with error to command 0xc4: Vehicle 'ev' does not support device parameter 'device.battery.stoppingThreshold' (Setting parameter 'stoppingThreshold' is not supported for device of type 'battery').
-Error: Answered with error to command 0xa4: Vehicle 'ev' does not support device parameter 'device.battery.stoppingThreshold' (Parameter 'stoppingThreshold' is not supported for device of type 'battery').
-Error: Answered with error to command 0xc4: Vehicle 'ev' does not support device parameter 'device.battery.stoppingThreshold' (Setting parameter 'stoppingThreshold' is not supported for device of type 'battery').
-Error: Answered with error to command 0xa4: Vehicle 'ev' does not support device parameter 'device.battery.stoppingThreshold' (Parameter 'stoppingThreshold' is not supported for device of type 'battery').
-Error: Answered with error to command 0xa4: Vehicle 'ev' does not support device parameter 'device.battery.stoppingTreshold' (Parameter 'stoppingTreshold' is not supported for device of type 'battery').
-Error: Answered with error to command 0xc4: Vehicle 'ev' does not support device parameter 'device.battery.stoppingTreshold' (Setting parameter 'stoppingTreshold' is not supported for device of type 'battery').
-Error: Answered with error to command 0xa4: Vehicle 'ev' does not support device parameter 'device.battery.stoppingThreshold' (Parameter 'stoppingThreshold' is not supported for device of type 'battery').
+Warning: Trying to set into the battery device of vehicle 'battery_ev' an invalid device.battery.capacity (-100.00).
+Warning: Trying to set into the battery device of vehicle 'battery_ev' an invalid device.battery.maximumChargeRate (-1.00).
+Warning: Trying to set into the battery device of vehicle 'battery_ev' an invalid device.battery.stoppingThreshold (-1.00).
