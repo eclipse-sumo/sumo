@@ -218,6 +218,7 @@ class Net:
 
     def __init__(self):
         self._location = {}
+        self._params = {}
         self._id2node = {}
         self._id2edge = {}
         self._crossings_and_walkingAreas = set()
@@ -263,6 +264,15 @@ class Net:
         self._location["convBoundary"] = convBoundary
         self._location["origBoundary"] = origBoundary
         self._location["projParameter"] = projParameter
+
+    def setParam(self, key, value):
+        self._params[key] = value
+
+    def getParam(self, key, default=None):
+        return self._params.get(key, default)
+
+    def getParams(self):
+        return self._params
 
     def loadSelection(self, selectionFile):
         self.resetSelection()
@@ -913,6 +923,7 @@ class NetReader(handler.ContentHandler):
         self._currentNode = None
         self._currentConnection = None
         self._currentLane = None
+        self._elementStack = []
         self._crossingID2edgeIDs = {}
         self._withPhases = others.get('withPrograms', False)
         self._latestProgram = others.get('withLatestPrograms', False)
@@ -1101,6 +1112,9 @@ class NetReader(handler.ContentHandler):
                 self._currentConnection.setParam(attrs['key'], attrs['value'])
             elif self._withPhases and self._currentProgram is not None:
                 self._currentProgram.setParam(attrs['key'], attrs['value'])
+            elif self._elementStack and self._elementStack[-1] == 'net':
+                self._net.setParam(attrs['key'], attrs['value'])
+        self._elementStack.append(name)
 
     def endElement(self, name):
         if name == 'lane':
@@ -1120,6 +1134,8 @@ class NetReader(handler.ContentHandler):
         elif name == 'net':
             for edgeID, bidiID in self._bidiEdgeIDs.items():
                 self._net.getEdge(edgeID)._bidi = self._net.getEdge(bidiID)
+        if self._elementStack:
+            self._elementStack.pop()
 
     def endDocument(self):
         # set crossed edges of pedestrian crossings

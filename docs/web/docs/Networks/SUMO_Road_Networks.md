@@ -55,6 +55,7 @@ SUMO road networks are encoded as XML files. The contents are grouped by
 the instances in the following order:
 
 - cartographic projection valid for this network
+- optional generic network parameters (`<param>` elements)
 - edges; at first, internal edges are given, then plain edges; each
   edge contains the list of lanes that belong to it
 - traffic light logics

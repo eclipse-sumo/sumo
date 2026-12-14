@@ -97,6 +97,7 @@ configuration: [sumoConfiguration.xsd](https://sumo.dlr.de/xsd/neteditConfigurat
 | **--output.street-names** {{DT_BOOL}} | Street names will be included in the output (if available); *default:* **false** |
 | **--output.original-names** {{DT_BOOL}} | Writes original names, if given, as parameter; *default:* **false** |
 | **--output.removed-nodes** {{DT_BOOL}} | Writes IDs of nodes remove with --geometry.remove into edge param; *default:* **false** |
+| **--add-params** {{DT_STR}} | Add generic network parameters as KEY=VAL pairs separated by the pipe character |
 | **--street-sign-output** {{DT_FILE}} | Writes street signs as POIs to FILE |
 | **--ptstop-output** {{DT_FILE}} | Writes public transport stops to FILE |
 | **--ptline-output** {{DT_FILE}} | Writes public transport lines to FILE |
