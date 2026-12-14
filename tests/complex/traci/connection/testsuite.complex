@@ -30,3 +30,6 @@ tracing
 
 # Python TraCI socket framing, partial I/O, and connection close recovery
 transport_recovery
+
+# Reject TraCI messages with invalid declared lengths
+invalid_message_length
