@@ -15,3 +15,6 @@ toll_station_short
 
 # entry lane to the station is long enough to complete a change
 toll_station_long
+
+# lateral offset scaling at width transition without internal links (refs #13106)
+no_internal_links
