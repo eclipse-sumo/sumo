@@ -1,6 +1,0 @@
-Error: On processing option '--waiting-output':
- No option with the name 'waiting-output' exists.
-Error: The parameter 'waitings.xml' is not allowed in this context.
- Switch or parameter name expected.
-Error: Could not parse commandline options.
-Quitting (on error).
