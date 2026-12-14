@@ -305,7 +305,12 @@ GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdShowStops(FXObject*, FXSelector, v
         table->setRowText(row, toString(row - nPastStops).c_str());
         table->setItemText(row, 0, stops[row].second);
         for (const auto& attr : attributes[row]) {
-            table->setItemText(row, columns.at(attr.first), attr.second.c_str());
+            std::string val = attr.second.c_str();
+            if (val.empty()) {
+                // distinguish empty value from ungiven with a character sequence that would not typically occur
+                val = "\"\"";
+            }
+            table->setItemText(row, columns.at(attr.first), val.c_str());
         }
         table->setItemText(row, parametersColumn, stops[row].first.getParametersStr("=", " | ").c_str());
     }
