@@ -27,7 +27,8 @@ from xml.sax import handler, parse
 
 class InductiveLoop:
 
-    def __init__(self, id, lane, pos, frequency=60, file="NUL", friendlyPos=True, vTypes=""):
+    def __init__(self, id, lane, pos, frequency=60, file="NUL", friendlyPos=True, vTypes="",
+                 nextEdges="", mesoTLS=False):
         self.id = id
         self.lane = lane
         self.pos = pos
@@ -35,10 +36,15 @@ class InductiveLoop:
         self.file = file
         self.friendlyPos = friendlyPos
         self.vTypes = vTypes
+        self.nextEdges = nextEdges
+        self.mesoTLS = mesoTLS
 
     def toXML(self):
-        return '<e1Detector id="%s" lane="%s" pos="%s" freq="%s" file="%s" friendlyPos="%s" vTypes="%s"/>' % (
-            self.id, self.lane, self.pos, self.frequency, self.file, self.friendlyPos, self.vTypes)
+        nextEdges = '' if not self.nextEdges else ' nextEdges="%s"' % self.nextEdges
+        mesoTLS = '' if not self.mesoTLS else ' mesoTLS="true"'
+        return '<e1Detector id="%s" lane="%s" pos="%s" freq="%s" file="%s" friendlyPos="%s" vTypes="%s"%s%s/>' % (
+            self.id, self.lane, self.pos, self.frequency, self.file, self.friendlyPos, self.vTypes,
+            nextEdges, mesoTLS)
 
 
 class InductiveLoopReader(handler.ContentHandler):

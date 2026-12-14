@@ -637,6 +637,8 @@ The default gap control logic, replicated with custom conditions. A complete sce
 
 #### Bus prioritization
 
+The helper tool [busPriority.py](../Tools/tls.md#busprioritypy) automates generating sign-in and sign-out detectors together with an actuated priority program for existing traffic lights.
+
 ```xml
     <!-- detect only buses -->
     <inductionLoop id="dBus" lane="SC_0" pos="-90" vTypes="busType" file="NUL"/>
