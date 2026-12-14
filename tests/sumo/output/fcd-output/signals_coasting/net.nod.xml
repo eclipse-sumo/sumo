@@ -1,0 +1,12 @@
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <node id="up0" x="0.0" y="0.0" z="0.0" type="priority"/>
+    <node id="up1" x="300.0" y="0.0" z="15.0" type="priority"/>
+    <node id="lc0" x="0.0" y="20.0" z="0.0" type="priority"/>
+    <node id="lc1" x="300.0" y="20.0" z="0.0" type="priority"/>
+    <node id="lb0" x="0.0" y="40.0" z="0.0" type="priority"/>
+    <node id="lb1" x="300.0" y="40.0" z="0.0" type="priority"/>
+    <node id="db0" x="0.0" y="60.0" z="15.0" type="priority"/>
+    <node id="db1" x="300.0" y="60.0" z="0.0" type="priority"/>
+    <node id="dp0" x="0.0" y="80.0" z="15.0" type="priority"/>
+    <node id="dp1" x="300.0" y="80.0" z="0.0" type="priority"/>
+</nodes>

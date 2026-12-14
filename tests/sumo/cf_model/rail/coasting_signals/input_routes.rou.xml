@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vType id="RB425_gentle" vClass="rail" carFollowModel="Rail" trainType="RB425" decel="0.15"/>
+    <vType id="RB425_coast" vClass="rail" carFollowModel="Rail" trainType="RB425" decel="0.015"/>
+    <vType id="RB425_cruise" vClass="rail" carFollowModel="Rail" trainType="RB425" maxSpeed="20"/>
+    <vehicle id="uphill_coast" type="RB425_gentle" depart="0" departSpeed="7.5">
+        <route edges="uphill"/>
+        <stop lane="uphill_0" endPos="275" duration="1"/>
+    </vehicle>
+    <vehicle id="level_brake" type="RB425_gentle" depart="0" departSpeed="7.5">
+        <route edges="level"/>
+        <stop lane="level_0" endPos="275" duration="1"/>
+    </vehicle>
+    <vehicle id="level_coast" type="RB425_coast" depart="0" departSpeed="2.5">
+        <route edges="ungraded"/>
+        <stop lane="ungraded_0" endPos="280" duration="1"/>
+    </vehicle>
+    <vehicle id="downhill_cruise" type="RB425_cruise" depart="0" departSpeed="20">
+        <route edges="downhill"/>
+    </vehicle>
+</routes>
