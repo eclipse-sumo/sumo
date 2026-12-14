@@ -23,6 +23,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <limits>
 #include <string>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringTokenizer.h>
@@ -45,7 +46,7 @@
 // ===========================================================================
 // method definitions
 // ===========================================================================
-RONetHandler::RONetHandler(RONet& net, ROAbstractEdgeBuilder& eb, const bool ignoreInternal, const double minorPenalty, double tlsPenalty, double turnaroundPenalty) :
+RONetHandler::RONetHandler(RONet& net, ROAbstractEdgeBuilder& eb, const bool ignoreInternal, const double minorPenalty, double tlsPenalty, double turnaroundPenalty, double tlsFixedPenalty, SUMOTime begin) :
     SUMOSAXHandler("sumo-network"),
     myNet(net),
     myNetworkVersion(0, 0),
@@ -53,7 +54,11 @@ RONetHandler::RONetHandler(RONet& net, ROAbstractEdgeBuilder& eb, const bool ign
     myCurrentName(), myCurrentEdge(nullptr), myCurrentStoppingPlace(nullptr),
     myMinorPenalty(minorPenalty),
     myTLSPenalty(tlsPenalty),
-    myTurnaroundPenalty(turnaroundPenalty)
+    myTLSFixedPenalty(tlsFixedPenalty),
+    myTurnaroundPenalty(turnaroundPenalty),
+    myBegin(begin),
+    myParsingTLLogic(false),
+    myCurrentTLType(TrafficLightType::STATIC)
 {}
 
 
@@ -86,6 +91,21 @@ RONetHandler::myStartElement(int element,
             break;
         case SUMO_TAG_CONNECTION:
             parseConnection(attrs);
+            break;
+        case SUMO_TAG_TLLOGIC:
+            parseTLLogic(attrs);
+            break;
+        case SUMO_TAG_PHASE:
+            parsePhase(attrs);
+            break;
+        case SUMO_TAG_WAUT:
+            parseWAUT(attrs);
+            break;
+        case SUMO_TAG_WAUT_SWITCH:
+            parseWAUTSwitch(attrs);
+            break;
+        case SUMO_TAG_WAUT_JUNCTION:
+            parseWAUTJunction(attrs);
             break;
         case SUMO_TAG_BUS_STOP:
         case SUMO_TAG_TRAIN_STOP:
@@ -207,6 +227,28 @@ RONetHandler::myEndElement(int element) {
         case SUMO_TAG_REROUTER:
             myRerouterID = "";
             break;
+        case SUMO_TAG_TLLOGIC:
+            if (myParsingTLLogic) {
+                auto& programs = myTLPrograms[myCurrentTLID];
+                if (myCurrentPhases.empty()
+                        && myCurrentTLType != TrafficLightType::OFF
+                        && myCurrentTLType != TrafficLightType::RAIL_SIGNAL
+                        && myCurrentTLType != TrafficLightType::RAIL_CROSSING
+                        && programs.count(myCurrentProgramID) != 0) {
+                    // offset-only update of an existing program preserves its phases
+                } else {
+                    TLProgram& prog = programs[myCurrentProgramID];
+                    prog.type = myCurrentTLType;
+                    prog.phases = std::move(myCurrentPhases);
+                    myActiveTLProgram[myCurrentTLID] = myCurrentProgramID;
+                }
+                myCurrentPhases.clear();
+                myParsingTLLogic = false;
+            }
+            break;
+        case SUMO_TAG_WAUT:
+            myCurrentWAUTID = "";
+            break;
         case SUMO_TAG_NET:
             // build junction graph
             for (std::set<std::string>::const_iterator it = myUnseenNodeIDs.begin(); it != myUnseenNodeIDs.end(); ++it) {
@@ -226,7 +268,7 @@ RONetHandler::addParam(const SUMOSAXAttributes& attrs) {
     // circumventing empty string test
     const std::string val = attrs.hasAttribute(SUMO_ATTR_VALUE) ? attrs.getString(SUMO_ATTR_VALUE) : "";
     // add parameter in current created element, or in myLoadedParameterised
-    if (myCurrentEdge != nullptr) {
+    if (myCurrentEdge != nullptr && !myParsingTLLogic) {
         myCurrentEdge->setParameter(key, val);
     }
 }
@@ -417,11 +459,210 @@ RONetHandler::parseConnection(const SUMOSAXAttributes& attrs) {
             via->setTimePenalty(myTurnaroundPenalty);
         }
         if (tlID != "") {
-            via->setTimePenalty(myTLSPenalty);
+            via->setTimePenalty(myTLSFixedPenalty);
+            if (myTLSPenalty > 0) {
+                const int linkIndex = attrs.getOpt<int>(SUMO_ATTR_TLLINKINDEX, nullptr, ok, -1);
+                if (linkIndex >= 0) {
+                    myTLViaLinks[via].emplace_back(tlID, linkIndex);
+                }
+            }
         }
     }
     if (to->isCrossing()) {
-        to->setTimePenalty(myTLSPenalty);
+        if (myTLSFixedPenalty > 0) {
+            to->setTimePenalty(myTLSFixedPenalty);
+        }
+        if (myTLSPenalty > 0) {
+            const std::string stateStr = attrs.getOpt<std::string>(SUMO_ATTR_STATE, nullptr, ok, "M");
+            const LinkState state = SUMOXMLDefinitions::LinkStates.hasString(stateStr)
+                                    ? SUMOXMLDefinitions::LinkStates.get(stateStr)
+                                    : LINKSTATE_MAJOR;
+            const int linkIndex = tlID.empty() ? -1 : attrs.getOpt<int>(SUMO_ATTR_TLLINKINDEX, nullptr, ok, -1);
+            myCrossingLinks.push_back({to, tlID, linkIndex, state >= 'A'&& state <= 'Z'});
+        }
+    }
+}
+
+
+void
+RONetHandler::parseTLLogic(const SUMOSAXAttributes& attrs) {
+    if (myTLSPenalty <= 0) {
+        return;
+    }
+    bool ok = true;
+    myCurrentTLID = attrs.get<std::string>(SUMO_ATTR_ID, nullptr, ok);
+    myCurrentProgramID = attrs.getOpt<std::string>(SUMO_ATTR_PROGRAMID, myCurrentTLID.c_str(), ok, "<unknown>");
+    if (myCurrentProgramID.empty()) {
+        myCurrentProgramID = "default";
+    }
+    const std::string typeS = attrs.getOpt<std::string>(SUMO_ATTR_TYPE, myCurrentTLID.c_str(), ok, "");
+    myCurrentTLType = TrafficLightType::STATIC;
+    if (!typeS.empty() && SUMOXMLDefinitions::TrafficLightTypes.hasString(typeS)) {
+        myCurrentTLType = SUMOXMLDefinitions::TrafficLightTypes.get(typeS);
+    }
+    if (myCurrentProgramID == "off") {
+        myCurrentTLType = TrafficLightType::OFF;
+    }
+    myCurrentPhases.clear();
+    myParsingTLLogic = ok;
+}
+
+
+void
+RONetHandler::parsePhase(const SUMOSAXAttributes& attrs) {
+    if (!myParsingTLLogic) {
+        return;
+    }
+    bool ok = true;
+    const SUMOTime duration = attrs.getSUMOTimeReporting(SUMO_ATTR_DURATION, myCurrentTLID.c_str(), ok);
+    const std::string state = attrs.get<std::string>(SUMO_ATTR_STATE, myCurrentTLID.c_str(), ok);
+    if (ok && duration > 0 && !state.empty()) {
+        myCurrentPhases.push_back({duration, state});
+    }
+}
+
+
+void
+RONetHandler::parseWAUT(const SUMOSAXAttributes& attrs) {
+    if (myTLSPenalty <= 0) {
+        return;
+    }
+    bool ok = true;
+    const std::string id = attrs.get<std::string>(SUMO_ATTR_ID, nullptr, ok);
+    if (!ok) {
+        return;
+    }
+    const SUMOTime refTime = attrs.getOptSUMOTimeReporting(SUMO_ATTR_REF_TIME, id.c_str(), ok, 0);
+    const SUMOTime period = attrs.getOptSUMOTimeReporting(SUMO_ATTR_PERIOD, id.c_str(), ok, 0);
+    const std::string startProg = attrs.get<std::string>(SUMO_ATTR_START_PROG, id.c_str(), ok);
+    if (ok) {
+        myCurrentWAUTID = id;
+        WAUTDef& waut = myWAUTs[id];
+        waut.refTime = refTime;
+        waut.period = period;
+        waut.startProg = startProg;
+        waut.switches.clear();
+    }
+}
+
+
+void
+RONetHandler::parseWAUTSwitch(const SUMOSAXAttributes& attrs) {
+    if (myTLSPenalty <= 0 || myCurrentWAUTID.empty()) {
+        return;
+    }
+    bool ok = true;
+    const SUMOTime t = attrs.getSUMOTimeReporting(SUMO_ATTR_TIME, myCurrentWAUTID.c_str(), ok);
+    const std::string to = attrs.get<std::string>(SUMO_ATTR_TO, myCurrentWAUTID.c_str(), ok);
+    if (ok) {
+        WAUTDef& waut = myWAUTs[myCurrentWAUTID];
+        SUMOTime when = waut.refTime + t;
+        if (waut.period > 0) {
+            when = ((when % waut.period) + waut.period) % waut.period;
+        }
+        waut.switches.emplace_back(when, to);
+    }
+}
+
+
+void
+RONetHandler::parseWAUTJunction(const SUMOSAXAttributes& attrs) {
+    if (myTLSPenalty <= 0) {
+        return;
+    }
+    bool ok = true;
+    const std::string wautID = attrs.get<std::string>(SUMO_ATTR_WAUT_ID, nullptr, ok);
+    const std::string junctionID = attrs.get<std::string>(SUMO_ATTR_JUNCTION_ID, nullptr, ok);
+    if (ok) {
+        myWAUTJunctions.emplace_back(wautID, junctionID);
+    }
+}
+
+
+void
+RONetHandler::applyTLSPenalties() {
+    if (myTLSPenalty <= 0) {
+        return;
+    }
+    for (const auto& wj : myWAUTJunctions) {
+        const auto wautIt = myWAUTs.find(wj.first);
+        if (wautIt == myWAUTs.end()) {
+            continue;
+        }
+        const WAUTDef& waut = wautIt->second;
+        std::string initProg = waut.startProg;
+        const SUMOTime effectiveBegin = waut.period > 0
+                                        ? ((myBegin % waut.period) + waut.period) % waut.period
+                                        : myBegin;
+        bool foundSwitch = false;
+        SUMOTime latestBefore = std::numeric_limits<SUMOTime>::min();
+        SUMOTime latestAny = std::numeric_limits<SUMOTime>::min();
+        std::string latestAnyProg;
+        for (const auto& sw : waut.switches) {
+            if (sw.first <= effectiveBegin && (!foundSwitch || sw.first >= latestBefore)) {
+                foundSwitch = true;
+                latestBefore = sw.first;
+                initProg = sw.second;
+            }
+            if (sw.first >= latestAny) {
+                latestAny = sw.first;
+                latestAnyProg = sw.second;
+            }
+        }
+        if (!foundSwitch && waut.period > 0 && myBegin >= waut.period && !latestAnyProg.empty()) {
+            initProg = latestAnyProg;
+        }
+        myActiveTLProgram[wj.second] = initProg;
+    }
+
+    std::map<std::string, TLSPenaltyData> computedPenalties;
+    auto getLinkPenalty = [&](const std::string& tlID, int linkIndex) -> double {
+        if (linkIndex < 0) {
+            return 0.0;
+        }
+        auto cacheIt = computedPenalties.find(tlID);
+        if (cacheIt == computedPenalties.end()) {
+            TLSPenaltyData data;
+            const auto activeIt = myActiveTLProgram.find(tlID);
+            if (activeIt != myActiveTLProgram.end()) {
+                const auto tlIt = myTLPrograms.find(tlID);
+                if (tlIt != myTLPrograms.end()) {
+                    const auto progIt = tlIt->second.find(activeIt->second);
+                    if (progIt != tlIt->second.end()
+                            && progIt->second.type != TrafficLightType::RAIL_SIGNAL
+                            && progIt->second.type != TrafficLightType::RAIL_CROSSING
+                            && progIt->second.type != TrafficLightType::OFF) {
+                        data = computeTLSPenalties(progIt->second.phases);
+                    }
+                }
+            }
+            cacheIt = computedPenalties.emplace(tlID, std::move(data)).first;
+        }
+        const TLSPenaltyData& data = cacheIt->second;
+        if (data.durationSeconds <= 0 || linkIndex >= (int)data.penaltySum.size()) {
+            return 0.0;
+        }
+        return STEPS2TIME(TIME2STEPS(myTLSPenalty * data.penaltySum[linkIndex] / data.durationSeconds));
+    };
+
+    for (const auto& entry : myTLViaLinks) {
+        double minPenalty = -1.0;
+        for (const auto& link : entry.second) {
+            const double linkPenalty = getLinkPenalty(link.first, link.second);
+            minPenalty = minPenalty < 0 ? linkPenalty : MIN2(minPenalty, linkPenalty);
+        }
+        if (minPenalty > 0) {
+            entry.first->setTimePenalty(myTLSFixedPenalty + minPenalty);
+        }
+    }
+    for (const auto& item : myCrossingLinks) {
+        double penalty = item.tlID.empty() ? 0.0 : getLinkPenalty(item.tlID, item.linkIndex);
+        if (!item.haveOffPriority) {
+            penalty = MAX2(penalty, myMinorPenalty);
+        }
+        if (penalty > 0) {
+            item.edge->setTimePenalty(myTLSFixedPenalty + penalty);
+        }
     }
 }
 
