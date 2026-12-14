@@ -21,6 +21,9 @@ error_simple1_nolanes
 # include sumo edge ids if option --output.original-names is given
 orig-names
 
+# record original OpenDRIVE road and lane section on split edges (#15323)
+orig-names_split
+
 # test for #2085
 imprecise_geometry
 
