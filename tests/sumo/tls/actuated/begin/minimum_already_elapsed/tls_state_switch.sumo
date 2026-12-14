@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-14T14:42:41.057552+01:00 by Eclipse SUMO sumo v1_29_0+0370-2edfbfd31c9
+<!-- generated on 2026-12-14T14:56:43.277790+01:00 by Eclipse SUMO sumo v1_29_0+0372-3229cc84856
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -45,5 +45,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <tlsStates xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tlsstates_file.xsd">
     <tlsState time="15.00" id="0" programID="a" phase="2" state="rrrrGGggrrrrGGgg"/>
-    <tlsState time="18.00" id="0" programID="a" phase="3" state="rrrryyyyrrrryyyy"/>
+    <tlsState time="15.50" id="0" programID="a" phase="3" state="rrrryyyyrrrryyyy"/>
+    <tlsState time="17.50" id="0" programID="a" phase="0" state="GGggrrrrGGggrrrr"/>
 </tlsStates>
