@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-14T22:23:17.221341+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-14T22:42:03.136684+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -52,10 +52,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <person id="p_exit_rail" depart="triggered" arrival="208.00">
-        <ride from="E0" to="E2" trainStop="ts_1" lines="f"/> <!-- B -->
-    </person>
-
     <vehicle id="f.0" type="train" depart="0.00" line="L1" arrival="208.00">
         <routeDistribution>
             <route replacedOnEdge="E0" reason="rr_0" replacedAtTime="0.00" probability="0" edges="E0 E1 E2 E3 E4"/>
@@ -65,15 +61,27 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <stop trainStop="ts_2" duration="10.00" until="200.00" priority="2.00"/>
     </vehicle>
 
+    <person id="p_exit_rail" depart="triggered" arrival="295.00">
+        <ride from="E0" to="E0" trainStop="ts_0" lines="f"/> <!-- A -->
+        <ride from="E0" to="E2" trainStop="ts_1" intended="v_later" depart="280.00"/> <!-- B -->
+    </person>
+
     <vehicle id="v_later" type="train" depart="255.00" line="L2" arrival="348.00">
         <route edges="E0 E1 E2"/>
         <stop trainStop="ts_0" duration="10.00" until="280.00"/>
         <stop trainStop="ts_1" duration="10.00" until="340.00"/>
     </vehicle>
 
+    <person id="p_wait_explicit" depart="0.00" arrival="422.00">
+        <stop trainStop="ts_1" duration="0.00"/> <!-- B -->
+        <ride from="E2" to="E2" trainStop="ts_1" lines="f.0"/> <!-- B -->
+        <ride from="E2" to="E4" trainStop="ts_2" intended="f.1" depart="400.00"/> <!-- C -->
+    </person>
+
     <person id="p_wait_flow" depart="0.00" arrival="422.00">
         <stop trainStop="ts_1" duration="0.00"/> <!-- B -->
-        <ride from="E2" to="E4" trainStop="ts_2" intended="f.0" depart="100.00"/> <!-- C -->
+        <ride from="E2" to="E2" trainStop="ts_1" intended="f.0" depart="100.00"/> <!-- B -->
+        <ride from="E2" to="E4" trainStop="ts_2" intended="f.1" depart="400.00"/> <!-- C -->
     </person>
 
     <vehicle id="f.1" type="train" depart="348.00" line="L1" arrival="508.00">

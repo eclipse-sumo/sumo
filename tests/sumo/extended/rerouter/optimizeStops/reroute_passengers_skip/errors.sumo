@@ -1,7 +1,2 @@
 Warning: Vehicle 'b_0' skips unreachable stop on edge 'C0D0' with priority 1.00 at time 65.00.
-Warning: Teleporting person 'p_exit_ride' from vehicle destination edge 'J0right0' to intended destination edge 'C0D0' time=316.00
-Warning: Teleporting person 'p_exit_trip' from vehicle destination edge 'J0right0' to intended destination edge 'C0D0' time=316.00
-Warning: Person 'p_wait_b_to_c' aborted waiting for L1 at busStop 'bsB'.
-Warning: Person 'p_enter_ride' aborted waiting for L1 at busStop 'bsC'.
-Warning: Person 'p_enter_wait' aborted waiting for ANY at busStop 'bsC'.
-Warning: Person 'p_enter_walk' aborted waiting for ANY at busStop 'bsC'.
+Warning: Vehicle 'b_0' collision with person 'p_exit_ride', lane='B0C0_0', gap=-0.21, time=75.00, stage=move.

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-14T22:21:36.310088+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-14T22:41:56.145338+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -47,8 +47,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <person id="p_exit_rail" depart="triggered" arrival="1262.00">
-        <ride from="E0" to="E2" trainStop="ts_1" lines="v_0"/> <!-- B -->
+    <person id="p_exit_rail" depart="triggered" arrival="1182.00">
+        <ride from="E0" to="E3" trainStop="ts_3" lines="v_0"/> <!-- B -->
+    </person>
+
+    <person id="p_wait_ts0" depart="0.00" arrival="1182.00">
+        <stop trainStop="ts_0" duration="0.00"/> <!-- A -->
+        <ride from="E0" to="E3" trainStop="ts_3" intended="v_0" depart="20.00"/> <!-- B -->
     </person>
 
     <vehicle id="v_0" type="train" depart="0.00" line="L1" arrival="1262.00">
