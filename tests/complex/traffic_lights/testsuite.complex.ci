@@ -1,2 +1,5 @@
 # computes measures for iterating over foe flows
 #loop_flow
+
+# End-to-end bus priority without TraCI
+busPriority
