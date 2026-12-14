@@ -182,6 +182,9 @@ public:
     ///@brief ends the current stop and performs loading/unloading
     void processStop();
 
+    /// @brief records waiting time and time loss incurred while blocked on parking re-entry
+    void recordParkingWaitingTime();
+
     /** @brief Returns until when to stop at the current segment and sets the information that the stop has been reached
      * @param[in] time the current time
      * @return stop time for the segment
@@ -240,6 +243,27 @@ public:
      */
     inline SUMOTime getUnqueuedEventTime() const {
         return myUnqueuedEventTime;
+    }
+
+    /** @brief Sets the minimal time at which the vehicle could leave its current segment at desired speed (including stops)
+     * @param[in] t The minimal leaving time
+     */
+    inline void setMinimalEventTime(SUMOTime t) {
+        myMinimalEventTime = t;
+    }
+
+    /** @brief Returns the minimal time at which the vehicle could leave its current segment at desired speed (including stops)
+     * @return The minimal leaving time
+     */
+    inline SUMOTime getMinimalEventTime() const {
+        return myMinimalEventTime;
+    }
+
+    /// @brief Advances the minimal segment exit time when a triggered stop extends the stay on the segment
+    inline void addStopTime(SUMOTime dt) {
+        if (myMinimalEventTime != SUMOTime_MIN) {
+            myMinimalEventTime += dt;
+        }
     }
 
 
@@ -354,9 +378,18 @@ public:
         return MAX2(SUMOTime(0), myEventTime - myUnqueuedEventTime);
     }
 
-    inline SUMOTime getTimeLoss() const {
-        // slow-downs while driving are not modelled
-        return getWaitingTime();
+    /// @brief Accumulates time loss incurred on the current segment up to the given time
+    void updateTimeLoss(SUMOTime now);
+
+    /// @brief Returns the time loss incurred on the current segment up to the given time
+    SUMOTime getCurrentSegmentTimeLoss(SUMOTime now) const;
+
+    /// @brief Returns the accumulated time loss including the current segment
+    SUMOTime getTimeLoss() const override;
+
+    /// @brief Returns the accumulated time loss in seconds
+    double getTimeLossSeconds() const override {
+        return STEPS2TIME(getTimeLoss());
     }
 
     /// @brief Returns the earliest leave time for the current segment
@@ -451,6 +484,12 @@ protected:
 
     /// @brief The expected time of leaving the segment when following the leader at free-flow headway
     SUMOTime myUnqueuedEventTime;
+
+    /// @brief The accumulated time loss on completed segments
+    SUMOTime myTimeLoss;
+
+    /// @brief The minimal time of leaving the current segment at desired speed (including planned/triggered stops)
+    SUMOTime myMinimalEventTime;
 
     /// @brief Whether this vehicle was jammed on it's previous normal segment
     bool myWasJammed;
