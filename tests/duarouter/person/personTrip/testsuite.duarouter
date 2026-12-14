@@ -236,3 +236,6 @@ errors
 
 # Only use services with an allowed origin and destination, including a through-only stop.
 passenger_classes
+
+# start car ride from stopping places (see #14563)
+car_between_stops
