@@ -1,0 +1,10 @@
+Error: On processing option '--device.rerouting.penalty.factor':
+ No option with the name 'device.rerouting.penalty.factor' exists.
+Error: The parameter '2.5' is not allowed in this context.
+ Switch or parameter name expected.
+Error: On processing option '--device.rerouting.penalty.decay':
+ No option with the name 'device.rerouting.penalty.decay' exists.
+Error: The parameter '0.5' is not allowed in this context.
+ Switch or parameter name expected.
+Error: Could not parse commandline options.
+Quitting (on error).

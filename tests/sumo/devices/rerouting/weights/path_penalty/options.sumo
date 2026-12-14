@@ -1,0 +1,1 @@
+--no-step-log --net-file=three_split.net.xml -r=input_routes.rou.xml --route-steps 10 --vehroute-output=vehroutes.xml --vehroute-output.sorted --device.rerouting.period 10
