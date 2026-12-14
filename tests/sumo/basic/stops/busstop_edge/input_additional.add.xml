@@ -1,0 +1,12 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <busStop id="bs_default" edge="e1" startPos="10" endPos="30"/>
+    <busStop id="bs_multi" edge="e1" vClasses="bus tram" startPos="40" endPos="60"/>
+    <busStop id="bs_access" edge="e1" vClasses="bus" startPos="70" endPos="90">
+        <access edge="e2" pos="10"/>
+    </busStop>
+    <trainStop id="ts_default" edge="e1" startPos="10" endPos="30"/>
+    <parkingArea id="pa_default" edge="e1" startPos="10" endPos="30" roadsideCapacity="2"/>
+    <parkingArea id="pa_bike" edge="e1" vClasses="bicycle" startPos="40" endPos="60" roadsideCapacity="2"/>
+    <chargingStation id="cs_default" edge="e1" startPos="40" endPos="60"/>
+    <containerStop id="cnt_truck" edge="e1" vClasses="truck" startPos="70" endPos="90"/>
+</additional>

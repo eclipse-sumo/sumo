@@ -1,0 +1,4 @@
+Error: Attribute 'lane' is missing in definition of busStop 'bs_no_multi'.
+Error: The lane  to use within the busStop 'bs_no_multi' is not known.
+Error: Could not end a stopping place that is not opened.
+Quitting (on error).

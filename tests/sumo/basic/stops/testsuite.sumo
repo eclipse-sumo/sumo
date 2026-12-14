@@ -51,3 +51,15 @@ stop_queued2
 
 # let multiple vehicles stop with the same stop definition
 stop_queued3
+
+# define stopping places using edge and vClasses attributes
+busstop_edge
+
+# warning for lane with vClasses and error when no lane allows all listed vClasses
+busstop_edge_no_matching_lane
+
+# error when both lane and edge are specified for a stopping place
+busstop_edge_conflict
+
+# error when an unknown vehicle class is given in vClasses
+busstop_edge_unknown_vclass

@@ -1,0 +1,10 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <busStop id="bsA" edge="A0A1" startPos="100" endPos="120"/>
+    <busStop id="bsB" edge="A1B1" vClasses="bus passenger" startPos="100" endPos="120"/>
+    <trainStop id="tsA" edge="railSN" startPos="350" endPos="450">
+        <access edge="accessA" pos="90"/>
+    </trainStop>
+    <trainStop id="tsB" edge="railSN" vClasses="rail" startPos="850" endPos="950">
+        <access edge="accessB" pos="90"/>
+    </trainStop>
+</additional>
