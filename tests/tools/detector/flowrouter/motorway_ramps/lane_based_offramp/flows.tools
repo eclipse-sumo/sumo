@@ -1,5 +1,4 @@
 <additional>
-    <flow id="1_0_9_0.qPKW" departSpeed="max" departPos="last" departLane="best" route="1_0_9_0.qPKW" number="600" begin="0" end="3600"/>
-    <flow id="1_1_9_1.qPKW" departSpeed="max" departPos="last" departLane="best" route="1_1_9_1.qPKW" number="400" begin="0" end="3600"/>
-    <flow id="on3_0_off3_0.qPKW" departSpeed="max" departPos="last" departLane="best" route="on3_0_off3_0.qPKW" number="300" begin="0" end="3600"/>
+    <flow id="1_off3.qPKW" departSpeed="max" departPos="last" departLane="best" route="1_off3.qPKW" number="300" begin="0" end="3600"/>
+    <flow id="1_9.qPKW" departSpeed="max" departPos="last" departLane="best" route="1_9.qPKW" number="700" begin="0" end="3600"/>
 </additional>
