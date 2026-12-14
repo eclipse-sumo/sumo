@@ -189,7 +189,7 @@ public:
 
     double getBruttoOccupancy() const;
 
-    /// @brief return flow based on meanSpeed @note: may produce incorrect results when jammed
+    /// @brief return length-weighted average mesoscopic vehicle flow across segments [veh/h]
     double getFlow() const;
 
     /// @brief return accumulated waiting time for all vehicles on this edges lanes or segments
