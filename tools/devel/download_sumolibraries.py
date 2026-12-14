@@ -17,8 +17,8 @@
 
 """Download the assets of the latest DLR-TS/SUMOLibraries release via the GitHub REST API."""
 import argparse
-import io
 import json
+import os
 import urllib.request
 import zipfile
 
@@ -45,13 +45,19 @@ print("Release", release["tag_name"])
 for asset in release["assets"]:
     if asset["name"].endswith(".zip"):
         size = asset["size"]
-        data = bytearray()
-        with get(asset["url"], "application/octet-stream") as resp:
-            while chunk := resp.read(1 << 20):
-                data += chunk
-                print("\r  downloading %s: %.1f / %.1f MB (%d%%)" % (asset["name"], len(data) / 1e6, size / 1e6,
-                                                                     100 * len(data) // max(size, 1)), end="", flush=True)
+        done = 0
+        with get(asset["url"], "application/octet-stream") as resp, open(asset["name"], "wb") as out:
+            while True:
+                chunk = resp.read(1 << 20)
+                if not chunk:
+                    break
+                out.write(chunk)
+                done += len(chunk)
+                print("\r  downloading %s: %.1f / %.1f MB (%d%%)" % (asset["name"], done / 1e6, size / 1e6,
+                                                                     100 * done // max(size, 1)), end="", flush=True)
         print()
-        zipfile.ZipFile(io.BytesIO(data)).extractall()
+        with zipfile.ZipFile(asset["name"]) as zf:
+            zf.extractall()
+        os.remove(asset["name"])
     else:
         print("  expected zip but found", asset["name"])
