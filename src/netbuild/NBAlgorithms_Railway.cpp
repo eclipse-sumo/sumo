@@ -21,6 +21,7 @@
 #include <config.h>
 
 #include <cassert>
+#include <deque>
 #include <utils/options/OptionsCont.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/ToString.h>
@@ -1534,137 +1535,256 @@ NBRailwaySignalGuesser::guessByStops(NBNodeCont& nc, NBEdgeCont& ec, NBPTStopCon
 }
 
 
+bool
+NBRailwayGeometryHelper::isCorridorNode(const NBNode* node) {
+    if (!node->geometryLike()) {
+        return false;
+    }
+    std::set<NBNode*> neighbors;
+    for (const NBEdge* const e : node->getEdges()) {
+        if (!NBRailwayTopologyAnalyzer::hasRailway(e->getPermissions())
+                || e->getFromNode() == e->getToNode()) {
+            return false;
+        }
+        neighbors.insert(e->getFromNode() == node ? e->getToNode() : e->getFromNode());
+    }
+    if (neighbors.size() != 2) {
+        return false;
+    }
+    for (const NBEdge* const in : node->getIncomingEdges()) {
+        const NBEdge* const out = getStraightSuccessor(node, in);
+        if (out == nullptr || getStraightPredecessor(node, out) != in) {
+            return false;
+        }
+    }
+    return true;
+}
+
+
+NBEdge*
+NBRailwayGeometryHelper::getStraightSuccessor(const NBNode* node, const NBEdge* in) {
+    const EdgeVector& out = node->getOutgoingEdges();
+    if (out.size() == 1) {
+        return out[0]->getToNode() != in->getFromNode() ? out[0] : nullptr;
+    }
+    if (out.size() == 2) {
+        const bool sameNode0 = out[0]->getToNode() == in->getFromNode();
+        const bool sameNode1 = out[1]->getToNode() == in->getFromNode();
+        if (sameNode1 && !sameNode0) {
+            return out[0];
+        }
+        if (sameNode0 && !sameNode1) {
+            return out[1];
+        }
+        const bool turn0 = in->isTurningDirectionAt(out[0]);
+        const bool turn1 = in->isTurningDirectionAt(out[1]);
+        if (turn1 && !turn0) {
+            return out[0];
+        }
+        if (turn0 && !turn1) {
+            return out[1];
+        }
+    }
+    return nullptr;
+}
+
+
+NBEdge*
+NBRailwayGeometryHelper::getStraightPredecessor(const NBNode* node, const NBEdge* out) {
+    const EdgeVector& in = node->getIncomingEdges();
+    if (in.size() == 1) {
+        return in[0]->getFromNode() != out->getToNode() ? in[0] : nullptr;
+    }
+    if (in.size() == 2) {
+        const bool sameNode0 = in[0]->getFromNode() == out->getToNode();
+        const bool sameNode1 = in[1]->getFromNode() == out->getToNode();
+        if (sameNode1 && !sameNode0) {
+            return in[0];
+        }
+        if (sameNode0 && !sameNode1) {
+            return in[1];
+        }
+        const bool turn0 = in[0]->isTurningDirectionAt(out);
+        const bool turn1 = in[1]->isTurningDirectionAt(out);
+        if (turn1 && !turn0) {
+            return in[0];
+        }
+        if (turn0 && !turn1) {
+            return in[1];
+        }
+    }
+    return nullptr;
+}
+
+
 int
-NBRailwayGeometryHelper::straigthenCorrdidor(NBEdgeCont& ec, double maxAngle) {
-    int moved = 0;
+NBRailwayGeometryHelper::straightenCorridor(NBEdgeCont& ec, double maxAngle) {
+    std::set<NBNode*> movedNodes;
     int numCorridors = 0;
-    std::set<NBNode*> railNodes = NBRailwayTopologyAnalyzer::getRailNodes(ec);
+    const std::set<NBNode*> railNodes = NBRailwayTopologyAnalyzer::getRailNodes(ec);
     std::set<NBNode*> railGeomNodes;
-    for (NBNode* n : railNodes) {
-        if (n->geometryLike()) {
+    for (NBNode* const n : railNodes) {
+        if (isCorridorNode(n)) {
             railGeomNodes.insert(n);
         }
     }
-    std::set<NBNode*, ComparatorIdLess> kinkNodes;;
-    for (NBNode* n : railGeomNodes) {
-        NBEdge* in = n->getIncomingEdges().front();
-        NBEdge* out = n->getOutgoingEdges().size() == 1 || n->getOutgoingEdges()[1]->isTurningDirectionAt(in) ? n->getOutgoingEdges().front() : n->getOutgoingEdges().back();
-        const double relAngle = fabs(RAD2DEG(GeomHelper::angleDiff(DEG2RAD(in->getAngleAtNode(n)), DEG2RAD(out->getAngleAtNode(n)))));
-        if (maxAngle > 0 && relAngle > maxAngle) {
-            kinkNodes.insert(n);
+    std::set<NBNode*, ComparatorIdLess> kinkNodes;
+    if (maxAngle > 0) {
+        for (NBNode* const n : railGeomNodes) {
+            double maxRelAngle = 0;
+            for (const NBEdge* const in : n->getIncomingEdges()) {
+                const NBEdge* const out = getStraightSuccessor(n, in);
+                if (out != nullptr) {
+                    const double relAngle = fabs(RAD2DEG(GeomHelper::angleDiff(
+                                                             in->getGeometry().angleAt2D(-2),
+                                                             out->getGeometry().angleAt2D(0))));
+                    maxRelAngle = MAX2(maxRelAngle, relAngle);
+                }
+            }
+            if (maxRelAngle > maxAngle) {
+                kinkNodes.insert(n);
+            }
         }
     }
     while (!kinkNodes.empty()) {
-        std::vector<NBNode*> corridor;
-        std::vector<NBEdge*> corridorEdges;
-        Boundary corridorBox;
-        double length = 0;
-        NBNode* n = *kinkNodes.begin();
+        NBNode* const start = *kinkNodes.begin();
         kinkNodes.erase(kinkNodes.begin());
-        // go downstream and upstream, add kinkNodes until a "long" enough
-        // non-kink stretch is found
-        NBEdge* in = n->getIncomingEdges().front();
-        NBEdge* out = n->getOutgoingEdges().size() == 1 || n->getOutgoingEdges()[1]->isTurningDirectionAt(in) ? n->getOutgoingEdges().front() : n->getOutgoingEdges().back();
-        NBEdge* const centerIn = in;
-        NBEdge* const centerOut = out;
-        NBNode* up = in->getFromNode();
-        NBNode* down = out->getToNode();
-        corridor.push_back(up);
-        corridor.push_back(n);
-        corridor.push_back(down);
-        corridorBox.add(up->getPosition());
-        corridorBox.add(down->getPosition());
-        corridorEdges.push_back(in);
-        corridorEdges.push_back(out);
-        length += in->getLoadedLength();
-        length += out->getLoadedLength();
-        Position cBeg, cEnd, delta;
-        while (kinkNodes.count(up) != 0) {
-            NBEdge* const out2 = in;
-            NBEdge* const in2 = up->getIncomingEdges().size() == 1 || up->getIncomingEdges()[1]->isTurningDirectionAt(out2) ? up->getIncomingEdges().front() : up->getIncomingEdges().back();
-            length += in2->getLoadedLength();
-            up = in2->getFromNode();
-            corridor.insert(corridor.begin(), up);
-            corridorEdges.insert(corridorEdges.begin(), in2);
+        NBEdge* upEdge = start->getIncomingEdges().front();
+        NBEdge* downEdge = getStraightSuccessor(start, upEdge);
+        if (downEdge == nullptr) {
+            continue;
+        }
+        NBNode* up = upEdge->getFromNode();
+        NBNode* down = downEdge->getToNode();
+        std::deque<NBNode*> corridor = {up, start, down};
+        std::deque<NBEdge*> corridorEdges = {upEdge, downEdge};
+        std::set<NBNode*> corridorNodes = {up, start, down};
+        bool isCycle = (up == down);
+
+        auto extendUp = [&]() -> bool {
+            NBEdge* const prevIn = getStraightPredecessor(up, upEdge);
+            if (prevIn == nullptr) {
+                return false;
+            }
+            NBNode* const prevNode = prevIn->getFromNode();
+            if (corridorNodes.count(prevNode) != 0) {
+                isCycle = true;
+                return false;
+            }
             kinkNodes.erase(up);
-            corridorBox.add(up->getPosition());
-        }
-        cBeg = up->getPosition();
-        cEnd = down->getPosition();
-        delta = cEnd - cBeg;
-        while (delta.length2D() <= POSITION_EPS * (double)corridor.size() && railGeomNodes.count(up) != 0) {
-            NBEdge* const out2 = in;
-            NBEdge* const in2 = up->getIncomingEdges().size() == 1 || up->getIncomingEdges()[1]->isTurningDirectionAt(out2) ? up->getIncomingEdges().front() : up->getIncomingEdges().back();
-            length += in2->getLoadedLength();
-            up = in2->getFromNode();
-            corridor.insert(corridor.begin(), up);
-            corridorEdges.insert(corridorEdges.begin(), in2);
-            kinkNodes.erase(up);
-            corridorBox.add(up->getPosition());
-            cBeg = up->getPosition();
-            cEnd = down->getPosition();
-            delta = cEnd - cBeg;
-        }
-        in = centerIn;
-        out = centerOut;
-        while (kinkNodes.count(down) != 0) {
-            NBEdge* const in2 = out;
-            NBEdge* const out2 = down->getOutgoingEdges().size() == 1 || down->getOutgoingEdges()[1]->isTurningDirectionAt(in2) ? down->getOutgoingEdges().front() : down->getOutgoingEdges().back();
-            down = out2->getToNode();
-            length += out2->getLoadedLength();
-            corridor.push_back(down);
-            corridorEdges.push_back(out2);
+            upEdge = prevIn;
+            up = prevNode;
+            corridor.push_front(up);
+            corridorEdges.push_front(upEdge);
+            corridorNodes.insert(up);
+            return true;
+        };
+        auto extendDown = [&]() -> bool {
+            NBEdge* const nextOut = getStraightSuccessor(down, downEdge);
+            if (nextOut == nullptr) {
+                return false;
+            }
+            NBNode* const nextNode = nextOut->getToNode();
+            if (corridorNodes.count(nextNode) != 0) {
+                isCycle = true;
+                return false;
+            }
             kinkNodes.erase(down);
-            corridorBox.add(down->getPosition());
-        }
-        cBeg = up->getPosition();
-        cEnd = down->getPosition();
-        delta = cEnd - cBeg;
-        while (delta.length2D() <= POSITION_EPS * (double)corridor.size() && railGeomNodes.count(down) != 0) {
-            NBEdge* const in2 = out;
-            NBEdge* const out2 = down->getOutgoingEdges().size() == 1 || down->getOutgoingEdges()[1]->isTurningDirectionAt(in2) ? down->getOutgoingEdges().front() : down->getOutgoingEdges().back();
-            down = out2->getToNode();
-            length += out2->getLoadedLength();
+            downEdge = nextOut;
+            down = nextNode;
             corridor.push_back(down);
-            corridorEdges.push_back(out2);
-            kinkNodes.erase(down);
-            corridorBox.add(down->getPosition());
-            cBeg = up->getPosition();
-            cEnd = down->getPosition();
-            delta = cEnd - cBeg;
-        }
-        // straighten all edges in corridor (corridorEdges doesn't include bidi)
-        std::set<NBNode*> corridorNodes(corridor.begin(), corridor.end());
-        for (NBNode* n2 : corridorNodes) {
-            for (NBEdge* e : n2->getEdges()) {
-                if (corridorNodes.count(e->getFromNode()) != 0
-                        && corridorNodes.count(e->getToNode()) != 0) {
-                    PositionVector simpleGeom;
-                    simpleGeom.push_back(e->getFromNode()->getPosition());
-                    simpleGeom.push_back(e->getToNode()->getPosition());
-                    e->setGeometry(simpleGeom);
+            corridorEdges.push_back(downEdge);
+            corridorNodes.insert(down);
+            return true;
+        };
+
+        bool extended = true;
+        while (extended && !isCycle) {
+            extended = false;
+            while (kinkNodes.count(up) != 0 && extendUp()) {
+                extended = true;
+            }
+            while (!isCycle && kinkNodes.count(down) != 0 && extendDown()) {
+                extended = true;
+            }
+            if (isCycle) {
+                break;
+            }
+            if (railGeomNodes.count(up) != 0) {
+                const Position delta = down->getPosition() - up->getPosition();
+                const bool tooShort = delta.length2D() <= POSITION_EPS * (double)corridor.size();
+                const NBEdge* const prevIn = getStraightPredecessor(up, upEdge);
+                const bool createsKink = !tooShort && prevIn != nullptr
+                                         && fabs(RAD2DEG(GeomHelper::angleDiff(
+                                                             prevIn->getGeometry().angleAt2D(-2),
+                                                             up->getPosition().angleTo2D(down->getPosition())))) > maxAngle;
+                if ((tooShort || createsKink) && extendUp()) {
+                    extended = true;
+                    continue;
+                }
+            }
+            if (!isCycle && railGeomNodes.count(down) != 0) {
+                const Position delta = down->getPosition() - up->getPosition();
+                const bool tooShort = delta.length2D() <= POSITION_EPS * (double)corridor.size();
+                const NBEdge* const nextOut = getStraightSuccessor(down, downEdge);
+                const bool createsKink = !tooShort && nextOut != nullptr
+                                         && fabs(RAD2DEG(GeomHelper::angleDiff(
+                                                             up->getPosition().angleTo2D(down->getPosition()),
+                                                             nextOut->getGeometry().angleAt2D(0)))) > maxAngle;
+                if ((tooShort || createsKink) && extendDown()) {
+                    extended = true;
                 }
             }
         }
-        if (delta.length2D() > 0) {
+
+        const Position cBeg = up->getPosition();
+        const Position cEnd = down->getPosition();
+        const Position delta = cEnd - cBeg;
+        if (!isCycle && delta.length2D() > 0) {
+            std::vector<double> edgeLengths;
+            edgeLengths.reserve(corridorEdges.size());
+            double totalLength = 0;
+            for (const NBEdge* const e : corridorEdges) {
+                const double len = e->getLoadedLength();
+                edgeLengths.push_back(len);
+                totalLength += len;
+            }
             double currLength = 0;
             for (int i = 1; i < (int)corridor.size() - 1; i++) {
-                currLength += corridorEdges[i - 1]->getLoadedLength();
-                const Position newPos = cBeg + delta * (currLength / length);
+                currLength += edgeLengths[i - 1];
+                const double frac = totalLength > 0 ? currLength / totalLength : (double)i / (double)(corridor.size() - 1);
+                const Position newPos = cBeg + delta * frac;
                 NBNode* const n2 = corridor[i];
                 n2->reinit(newPos, n2->getType());
-                for (NBEdge* e : n2->getEdges()) {
-                    e->resetEndpointAtNode(n2);
+                movedNodes.insert(n2);
+            }
+            // straighten all edges between consecutive corridor nodes (including bidi edges)
+            std::set<NBEdge*> updatedEdges;
+            for (int i = 0; i + 1 < (int)corridor.size(); i++) {
+                NBNode* const from = corridor[i];
+                NBNode* const to = corridor[i + 1];
+                for (NBEdge* const e : from->getEdges()) {
+                    if ((e->getFromNode() == from && e->getToNode() == to)
+                            || (e->getFromNode() == to && e->getToNode() == from)) {
+                        if (updatedEdges.insert(e).second) {
+                            PositionVector simpleGeom;
+                            simpleGeom.push_back(e->getFromNode()->getPosition());
+                            simpleGeom.push_back(e->getToNode()->getPosition());
+                            e->setGeometry(simpleGeom);
+                        }
+                    }
                 }
-                moved += 1;
             }
             numCorridors += 1;
         } else {
-            WRITE_WARNINGF(TL("Could not straighten corridor %."), toString(corridor));
+            for (NBNode* const n2 : corridor) {
+                kinkNodes.erase(n2);
+            }
+            WRITE_WARNINGF(TL("Could not straighten corridor %."), toString(std::vector<NBNode*>(corridor.begin(), corridor.end())));
         }
     }
-    //std::cout << " railNodes=" << railNodes.size() << " railGeomNodes=" << railGeomNodes.size() << " kinkNodes=" << kinkNodes.size() << "\n";
 
+    const int moved = (int)movedNodes.size();
     WRITE_MESSAGEF(TL("Moved % rail junctions for straightening % corridors."), moved, numCorridors);
     return moved;
 }
