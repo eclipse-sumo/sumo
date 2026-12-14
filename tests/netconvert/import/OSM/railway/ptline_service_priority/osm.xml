@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="handcrafted-minimal">
+  <node id="1" lat="52.5000" lon="13.3000"/>
+  <node id="10" lat="52.5000" lon="13.3025">
+    <tag k="public_transport" v="stop_position"/>
+    <tag k="railway" v="stop"/>
+    <tag k="train" v="yes"/>
+    <tag k="name" v="WestStation"/>
+  </node>
+  <node id="2" lat="52.5000" lon="13.3050"/>
+
+  <!-- 5 parallel railway tracks between node 2 and node 7 -->
+  <node id="3" lat="52.5020" lon="13.3100"/>
+  <node id="4" lat="52.5010" lon="13.3100"/>
+  <node id="5" lat="52.5000" lon="13.3100"/>
+  <node id="6" lat="52.4990" lon="13.3100"/>
+  <node id="9" lat="52.4980" lon="13.3100"/>
+  <!-- 6th track for shared regional + international(->long_distance) -->
+  <node id="12" lat="52.4970" lon="13.3100"/>
+
+  <node id="7" lat="52.5000" lon="13.3150"/>
+  <node id="11" lat="52.5000" lon="13.3175">
+    <tag k="public_transport" v="stop_position"/>
+    <tag k="railway" v="stop"/>
+    <tag k="train" v="yes"/>
+    <tag k="name" v="EastStation"/>
+  </node>
+  <node id="8" lat="52.5000" lon="13.3200"/>
+
+  <!-- Separate bus road to test vClass filtering in setPTLinePriority -->
+  <node id="20" lat="52.5050" lon="13.3000">
+    <tag k="public_transport" v="stop_position"/>
+    <tag k="bus" v="yes"/>
+    <tag k="name" v="BusWest"/>
+  </node>
+  <node id="21" lat="52.5050" lon="13.3200">
+    <tag k="public_transport" v="stop_position"/>
+    <tag k="bus" v="yes"/>
+    <tag k="name" v="BusEast"/>
+  </node>
+
+  <!-- Shared west approach -->
+  <way id="100">
+    <nd ref="1"/>
+    <nd ref="10"/>
+    <nd ref="2"/>
+    <tag k="railway" v="rail"/>
+    <tag k="maxspeed" v="120"/>
+  </way>
+  <!-- Branch 1: regional -->
+  <way id="101">
+    <nd ref="2"/>
+    <nd ref="3"/>
+    <nd ref="7"/>
+    <tag k="railway" v="rail"/>
+    <tag k="maxspeed" v="100"/>
+  </way>
+  <!-- Branch 2: long_distance -->
+  <way id="102">
+    <nd ref="2"/>
+    <nd ref="4"/>
+    <nd ref="7"/>
+    <tag k="railway" v="rail"/>
+    <tag k="maxspeed" v="200"/>
+  </way>
+  <!-- Branch 3: high_speed + railway:preferred_direction=forward -->
+  <way id="103">
+    <nd ref="2"/>
+    <nd ref="5"/>
+    <nd ref="7"/>
+    <tag k="railway" v="rail"/>
+    <tag k="maxspeed" v="250"/>
+    <tag k="railway:preferred_direction" v="forward"/>
+  </way>
+  <!-- Branch 4: commuter -->
+  <way id="104">
+    <nd ref="2"/>
+    <nd ref="6"/>
+    <nd ref="7"/>
+    <tag k="railway" v="rail"/>
+    <tag k="maxspeed" v="80"/>
+  </way>
+  <!-- Branch 5: untagged train -->
+  <way id="105">
+    <nd ref="2"/>
+    <nd ref="9"/>
+    <nd ref="7"/>
+    <tag k="railway" v="rail"/>
+    <tag k="maxspeed" v="120"/>
+  </way>
+  <!-- Branch 6: shared regional + international -->
+  <way id="106">
+    <nd ref="2"/>
+    <nd ref="12"/>
+    <nd ref="7"/>
+    <tag k="railway" v="rail"/>
+    <tag k="maxspeed" v="160"/>
+  </way>
+  <!-- Shared east exit -->
+  <way id="107">
+    <nd ref="7"/>
+    <nd ref="11"/>
+    <nd ref="8"/>
+    <tag k="railway" v="rail"/>
+    <tag k="maxspeed" v="120"/>
+  </way>
+  <!-- Bus road -->
+  <way id="200">
+    <nd ref="20"/>
+    <nd ref="21"/>
+    <tag k="highway" v="secondary"/>
+  </way>
+
+  <!-- PT route relations -->
+  <relation id="1001">
+    <member type="node" ref="10" role="stop"/>
+    <member type="node" ref="11" role="stop"/>
+    <member type="way" ref="100" role=""/>
+    <member type="way" ref="101" role=""/>
+    <member type="way" ref="107" role=""/>
+    <tag k="type" v="route"/>
+    <tag k="route" v="train"/>
+    <tag k="ref" v="RE1"/>
+    <tag k="service" v="regional"/>
+  </relation>
+  <relation id="1002">
+    <member type="node" ref="10" role="stop"/>
+    <member type="node" ref="11" role="stop"/>
+    <member type="way" ref="100" role=""/>
+    <member type="way" ref="102" role=""/>
+    <member type="way" ref="107" role=""/>
+    <tag k="type" v="route"/>
+    <tag k="route" v="train"/>
+    <tag k="ref" v="IC1"/>
+    <tag k="service" v="long_distance"/>
+  </relation>
+  <relation id="1003">
+    <member type="node" ref="10" role="stop"/>
+    <member type="node" ref="11" role="stop"/>
+    <member type="way" ref="100" role=""/>
+    <member type="way" ref="103" role=""/>
+    <member type="way" ref="107" role=""/>
+    <tag k="type" v="route"/>
+    <tag k="route" v="train"/>
+    <tag k="ref" v="ICE1"/>
+    <tag k="service" v="high_speed"/>
+  </relation>
+  <relation id="1004">
+    <member type="node" ref="10" role="stop"/>
+    <member type="node" ref="11" role="stop"/>
+    <member type="way" ref="100" role=""/>
+    <member type="way" ref="104" role=""/>
+    <member type="way" ref="107" role=""/>
+    <tag k="type" v="route"/>
+    <tag k="route" v="train"/>
+    <tag k="ref" v="S1"/>
+    <tag k="service" v="commuter"/>
+  </relation>
+  <relation id="1005">
+    <member type="node" ref="10" role="stop"/>
+    <member type="node" ref="11" role="stop"/>
+    <member type="way" ref="100" role=""/>
+    <member type="way" ref="105" role=""/>
+    <member type="way" ref="107" role=""/>
+    <tag k="type" v="route"/>
+    <tag k="route" v="train"/>
+    <tag k="ref" v="T1"/>
+  </relation>
+  <relation id="1006">
+    <member type="node" ref="10" role="stop"/>
+    <member type="node" ref="11" role="stop"/>
+    <member type="way" ref="100" role=""/>
+    <member type="way" ref="106" role=""/>
+    <member type="way" ref="107" role=""/>
+    <tag k="type" v="route"/>
+    <tag k="route" v="train"/>
+    <tag k="ref" v="EC1"/>
+    <tag k="service" v="regional;international"/>
+  </relation>
+  <relation id="2001">
+    <member type="node" ref="20" role="stop"/>
+    <member type="node" ref="21" role="stop"/>
+    <member type="way" ref="200" role=""/>
+    <tag k="type" v="route"/>
+    <tag k="route" v="bus"/>
+    <tag k="ref" v="B1"/>
+  </relation>
+</osm>
