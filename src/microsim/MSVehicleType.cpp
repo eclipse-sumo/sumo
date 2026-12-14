@@ -501,6 +501,11 @@ MSVehicleType::check() {
         WRITE_MESSAGEF(TL("The battery device is active for vType '%' but no emission class is set. The emission class Energy/unknown will be used, please consider setting an explicit emission class!"),
                        getID());
     }
+    if (myParameter.wasSet(VTYPEPARS_MAX_BOARDING_DURATION_SET)
+            && myParameter.maxBoardingDuration < myParameter.boardingDuration) {
+        WRITE_WARNINGF(TL("Value of maxBoardingDuration=% is smaller than boardingDuration=% in vehicle type '%'; ignoring maxBoardingDuration."),
+                       time2string(myParameter.maxBoardingDuration), time2string(myParameter.boardingDuration), getID());
+    }
 }
 
 

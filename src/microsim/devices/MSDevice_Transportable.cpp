@@ -172,7 +172,6 @@ MSDevice_Transportable::notifyMove(SUMOTrafficObject& /*tObject*/, double /*oldP
             myStopped = true;
             MSStop& stop = veh.getNextStopMutable();
             const MSVehicle* joinVeh = dynamic_cast<MSVehicle*>(MSNet::getInstance()->getVehicleControl().getVehicle(stop.pars.join));
-            const SUMOTime boardingDuration = veh.getVehicleType().getLoadingDuration(!myAmContainer);
             int numUnloaded = 0;
             for (std::vector<MSTransportable*>::iterator i = myTransportables.begin(); i != myTransportables.end();) {
                 MSTransportable* transportable = *i;
@@ -198,7 +197,7 @@ MSDevice_Transportable::notifyMove(SUMOTrafficObject& /*tObject*/, double /*oldP
                         // no boarding / unboarding time in meso
                         arrivalTime += 1;
                     } else {
-                        const SUMOTime boardingTime = (SUMOTime)((double)boardingDuration * transportable->getVehicleType().getBoardingFactor());
+                        const SUMOTime boardingTime = (SUMOTime)((double)veh.getBoardingDuration(!myAmContainer) * transportable->getVehicleType().getBoardingFactor());
                         if (timeForNext > currentTime - DELTA_T) {
                             timeForNext += boardingTime;
                         } else {
