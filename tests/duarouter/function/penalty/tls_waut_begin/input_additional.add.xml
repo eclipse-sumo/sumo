@@ -1,0 +1,10 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <tlLogic id="B0" type="static" programID="long_red" offset="0">
+        <phase duration="5" state="GGGGGGGGGGGGGGGG"/>
+        <phase duration="75" state="rrrrrrrrrrrrrrrr"/>
+    </tlLogic>
+    <WAUT id="w0" refTime="0" startProg="0">
+        <wautSwitch time="100" to="long_red"/>
+    </WAUT>
+    <wautJunction wautID="w0" junctionID="B0"/>
+</additional>

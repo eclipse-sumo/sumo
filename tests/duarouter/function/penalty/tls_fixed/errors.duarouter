@@ -1,0 +1,6 @@
+Error: On processing option '--weights.tls-penalty.fixed':
+ No option with the name 'weights.tls-penalty.fixed' exists.
+Error: The parameter '10' is not allowed in this context.
+ Switch or parameter name expected.
+Error: Could not parse commandline options.
+Quitting (on error).
