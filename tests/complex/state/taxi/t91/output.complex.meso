@@ -1,16 +1,16 @@
-Loading net-file from 'net.net.xml' ... done (4ms).
-Loading additional-files from 'input_additional.add.xml' ... done (237ms).
+Loading net-file from 'net.net.xml' ... done (9ms).
+Loading additional-files from 'input_additional.add.xml' ... done (25ms).
 Loading route-files incrementally from 'input_routes.rou.xml'
 Loading route-files incrementally from 'input_routes2.rou.xml'
 Loading done.
-Simulation version v1_28_0+0168-6edec047c3b started with time: 0.00.
+Simulation version v1_29_0+0375-7ac04d8c1429 started with time: 0.00.
 Simulation ended at time: 1033.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 0.58s
- Real time factor: 1787.2
- UPS: 3558.823529
- UPS-Persons: 221.453287
+ Duration: 0.11s
+ Real time factor: 9745.28
+ UPS: 19405.660377
+ UPS-Persons: 1207.547170
 Vehicles:
  Inserted: 2
  Running: 0
@@ -23,7 +23,7 @@ Statistics (avg of 2):
  Speed: 15.49
  Duration: 1028.50
  WaitingTime: 0.00
- TimeLoss: 8.72
+ TimeLoss: 7.72
  DepartDelay: 0.00
  DepartDelayWaiting: 0.00
 Ride Statistics (avg of 2 rides):
@@ -33,17 +33,17 @@ Ride Statistics (avg of 2 rides):
  Taxi: 2
 DijkstraRouter answered 12 queries and explored 18.17 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
-Loading net-file from 'net.net.xml' ... done (4ms).
-Loading additional-files from 'input_additional.add.xml' ... done (111ms).
-Loading state from 'state.xml' ... done (120ms).
+Loading net-file from 'net.net.xml' ... done (5ms).
+Loading additional-files from 'input_additional.add.xml' ... done (88ms).
+Loading state from 'state.xml' ... done (28ms).
 Loading done.
-Simulation version v1_28_0+0168-6edec047c3b started with time: 91.00.
+Simulation version v1_29_0+0375-7ac04d8c1429 started with time: 91.00.
 Simulation ended at time: 1033.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 0.94s
- Real time factor: 1000
- UPS: 1990.445860
+ Duration: 0.20s
+ Real time factor: 4830.77
+ UPS: 9615.384615
 Vehicles:
  Inserted: 2
  Running: 0
@@ -56,7 +56,7 @@ Statistics (avg of 2):
  Speed: 15.49
  Duration: 1028.50
  WaitingTime: 0.00
- TimeLoss: 8.72
+ TimeLoss: 7.72
  DepartDelay: 0.00
  DepartDelayWaiting: 0.00
 <     <person id="p0.0" depart="0.00" arrival="63.00">
