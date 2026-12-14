@@ -9,16 +9,23 @@ title: ChangeLog
   - Reduced unrealistic default acceleration and deceleration values for subway, rail_urban, tram and cable_car #20125
   - Fixed routing crash #18698
   - Option **--weights.tls-penalty** now gives connection-specific penalties for networks with internal lanes #16889
+  - Fixed bug where pedestrians walked outside walkingarea shape #15041
 
 - netedit
   - Fixed crash when attempting to create an overheadWire #20180
 
+- duarouter
+  - Loaded stops with attribute 'trainStop' are no longer written as 'busStop' (also applies to sumo) #20383
+
 - meso
   - fixed positioning of vehicles in sumo-gui without option **--meso-interpolate-pos** #20196 (regression in 1.29.0)
+  - The effect of option **--meso-tls-penalty** is now updated when switching tls programs #2245
 
 - netconvert
   - OSM: Fixed import of rail_crossing from crossing:ligh tag #19411
   - Edge removal and edge splitting now longer result in invalid pedestrian crossings #20336
+  - Fixed walking area shape at dead ends #15038
+  - Fixed invalid connection shape when loading custom shape for a turn-around #20389
 
 - tools
   - randomTrips.py: Option **--error-log** now preserves routing errors from the initial random sampling #20161
@@ -28,12 +35,21 @@ title: ChangeLog
 - sumo
   - CarFollowModel "Rail" now supports driver imperfect (vType attribute "sigma") #19968
   - speedup #11433, #19388, #19398, #19597, #20341
+  - Edges now support attribute 'grade' to override the slope computed from z-coordinates #20160
+  - Edges now support attribute 'curvature' to override curvature computed from geometry (i.e. for abstract networks) #18139
  
 - netconvert
   - OSM now parsing maxspeed:lanes #6879
+  - now supporting edge attributes 'curvature' and 'grade' #20160, #18139
 
 - duarouter
   - Added option **--repair.backtrack-stepwise** for fine-grained backtracking when repairing route #17374
+
+- meso
+  - Now supports option **--weights.separate-turns** #19943
+
+- sumo-gui
+  - Added vehicle context menu function 'show stops' to list all past and upcoming stops and their attributes in tabular form #20357
 
 - tools
   - gtfs2pt.py: GTFS extension vehicle_categories.txt is now supported #17931
