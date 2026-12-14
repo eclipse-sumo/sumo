@@ -40,16 +40,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <vehicle id="car" type="car" depart="0.00" arrival="25.00">
-        <route edges="start short end"/>
+    <vehicle id="car" type="car" depart="0.00" arrival="31.00">
+        <route edges="start long1 long2 end"/>
     </vehicle>
 
     <vehicle id="bus" type="bus" depart="80.00" arrival="107.00">
         <route edges="start short end"/>
     </vehicle>
 
-    <vehicle id="truck" type="truck" depart="160.00" arrival="187.00">
-        <route edges="start short end"/>
+    <vehicle id="truck" type="truck" depart="160.00" arrival="196.00">
+        <route edges="start long1 long2 end"/>
     </vehicle>
 
 </routes>
