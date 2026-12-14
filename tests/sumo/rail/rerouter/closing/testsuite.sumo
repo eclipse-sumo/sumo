@@ -62,3 +62,9 @@ backtrack
 
 # see #16964
 short_rerouter_edge
+
+# reroute passengers on railway closingReroute with flow and return train (#16421)
+detour_skip_passengers
+
+# reroute passengers when rail trainStop is replaced by same-name alternative (#16421)
+detour_replace_passengers
