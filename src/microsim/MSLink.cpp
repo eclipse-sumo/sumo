@@ -149,8 +149,7 @@ MSLink::MSLink(MSLane* predLane, MSLane* succLane, MSLane* via, LinkDirection di
     myParallelLeft(nullptr),
     myAmIndirect(indirect),
     myRadius(std::numeric_limits<double>::max()),
-    myConnectionPermissions(connectionPermissions),
-    myPermissions(0),
+    myPermissions(via == nullptr ? connectionPermissions : 0),
     myJunction(nullptr) 
 {
     updatePermissions();
@@ -185,8 +184,10 @@ MSLink::~MSLink() {
 
 void
 MSLink::updatePermissions() {
-    // we only ever increase permission because transient permission reductions lead to invalid bestLanes assignment otherwise
-    myPermissions |= myLaneBefore->getPermissions() & myLane->getPermissions() & myConnectionPermissions & (myInternalLane == nullptr ? SVCAll : myInternalLane->getPermissions());
+    if (myInternalLane != nullptr) {
+        // we only ever increase permission because transient permission reductions lead to invalid bestLanes assignment otherwise
+        myPermissions |= myLaneBefore->getPermissions() & myLane->getPermissions() & myInternalLane->getPermissions();
+    }
 }
 
 

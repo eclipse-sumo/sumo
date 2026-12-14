@@ -101,7 +101,7 @@ MSRailSignal::init(NLDetectorBuilder&) {
                                + " links controlled by index " + toString(links[0]->getTLIndex()));
         }
         myLinkInfos.push_back(LinkInfo(links[0]));
-        outgoingPermissions |= links[0]->getPermissions();
+        outgoingPermissions |= links[0]->getPermissions() & links[0]->getLaneBefore()->getPermissions() & links[0]->getLane()->getPermissions();
     }
     updateCurrentPhase();
     setTrafficLightSignals(MSNet::getInstance()->getCurrentTimeStep());

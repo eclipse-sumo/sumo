@@ -2949,7 +2949,10 @@ MSLane::addApproachingLane(MSLane* lane, bool warnMultiCon) {
 bool
 MSLane::isApproachedFrom(MSLane* const lane, SUMOVehicleClass svc) {
     for (MSLink* link : lane->getLinkCont()) {
-        if (link->getLane() == this && (link->getPermissions() & svc) == svc) {
+        if (link->getLane() == this && (link->getPermissions() & svc) == svc
+                && (link->getViaLane() != nullptr
+                    || ((lane->allowsVehicleClass(svc) || lane->allowsVehicleClass(svc, libsumo::ROUTING_MODE_IGNORE_TRANSIENT_PERMISSIONS))
+                        && (allowsVehicleClass(svc) || allowsVehicleClass(svc, libsumo::ROUTING_MODE_IGNORE_TRANSIENT_PERMISSIONS))))) {
             return true;
         }
     }

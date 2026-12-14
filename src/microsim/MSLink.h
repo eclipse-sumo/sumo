@@ -699,14 +699,9 @@ public:
         return myFoeLinks;
     }
 
-    /// @brief who may use this link
+    /// @brief permissions of the connection, including lane permissions when an internal lane exists
     SVCPermissions getPermissions() const {
         return myPermissions;
-    }
-
-    /// @brief custom permissions when no internal lane represents the connection
-    SVCPermissions getConnectionPermissions() const {
-        return myConnectionPermissions;
     }
 
     void updatePermissions();
@@ -917,10 +912,7 @@ private:
     /// @brief the turning radius for this link or doublemax for straight links
     double myRadius;
 
-    /// @brief custom permissions when no internal lane represents the connection
-    const SVCPermissions myConnectionPermissions;
-
-    /// @brief who may drive on this link
+    /// @brief connection permissions, or accumulated lane permissions when an internal lane exists
     SVCPermissions myPermissions;
 
     /// @brief the junction to which this link belongs
