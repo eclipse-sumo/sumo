@@ -257,6 +257,7 @@ public:
     void setFollowerGaps(const MSLeaderDistanceInfo& vehicles);
     void setLeaderGaps(const MSLeaderDistanceInfo& vehicles);
     void setOrigLeaderGaps(const MSLeaderDistanceInfo& vehicles);
+    void resetLCGaps();
 
     /// @brief rng belongs to the lane that moves the vehicle (not the lane it just entered)
     virtual void prepareStep(SumoRNG* rng);
@@ -545,7 +546,26 @@ public:
     void primaryLaneChanged(MSLane* source, MSLane* target, int direction);
 
     /// @brief called once the vehicle ends a lane change manoeuvre (non-instant)
-    void laneChangeOutput(const std::string& tag, MSLane* source, MSLane* target, int direction, double maneuverDist = 0);
+    void laneChangeOutput(const std::string& tag, MSLane* source, MSLane* target, int direction, double maneuverDist = 0, int state = -1);
+
+    /// @brief return state of the currently open sublane lane-change output maneuver (0 if none)
+    inline int getLCOutputState() const {
+        return myLCOutputState;
+    }
+
+    /// @brief return direction of the currently open sublane lane-change output maneuver (0 if none)
+    inline int getLCOutputDir() const {
+        return myLCOutputDir;
+    }
+
+    /// @brief update state and direction of the currently open sublane lane-change output maneuver
+    inline void setLCOutputState(const int state, const int dir) {
+        myLCOutputState = state;
+        myLCOutputDir = dir;
+    }
+
+    /// @brief close any active sublane lane-change output maneuver (e.g. on vehicle removal)
+    void endLCOutput(MSLane* lane);
 
     /// @brief whether the current change completes the manoeuvre
     virtual bool sublaneChangeCompleted(const double latDist) const {
@@ -832,6 +852,12 @@ private:
 
     /// @brief Maneuver distance from the previous simulation step
     double myPreviousManeuverDist;
+
+    /// @brief State of the currently active sublane maneuver for lanechange-output (0 if none)
+    int myLCOutputState;
+
+    /// @brief Direction (-1 or 1) of the currently active sublane maneuver for lanechange-output (0 if none)
+    int myLCOutputDir;
 
 
 private:
