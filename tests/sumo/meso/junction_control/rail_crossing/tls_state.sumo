@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-05-22T11:58:17.540694+01:00 by Eclipse SUMO sumo v1_27_0+0012-3c8e26894b0
+<!-- generated on 2026-12-14T19:34:36.336823+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -52,8 +52,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <tlsState time="37.00" id="C" programID="0" phase="0" state="GG"/>
     <tlsState time="42.00" id="C" programID="0" phase="1" state="yy"/>
     <tlsState time="47.00" id="C" programID="0" phase="2" state="rr"/>
-    <tlsState time="71.00" id="C" programID="0" phase="3" state="uu"/>
-    <tlsState time="74.00" id="C" programID="0" phase="0" state="GG"/>
+    <tlsState time="72.00" id="C" programID="0" phase="3" state="uu"/>
+    <tlsState time="75.00" id="C" programID="0" phase="0" state="GG"/>
     <tlsState time="89.00" id="C" programID="0" phase="1" state="yy"/>
     <tlsState time="94.00" id="C" programID="0" phase="2" state="rr"/>
     <tlsState time="95.00" id="C" programID="0" phase="3" state="uu"/>
@@ -68,8 +68,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <tlsState time="220.00" id="C" programID="0" phase="0" state="GG"/>
     <tlsState time="230.00" id="C" programID="0" phase="1" state="yy"/>
     <tlsState time="235.00" id="C" programID="0" phase="2" state="rr"/>
-    <tlsState time="261.00" id="C" programID="0" phase="3" state="uu"/>
-    <tlsState time="264.00" id="C" programID="0" phase="0" state="GG"/>
+    <tlsState time="262.00" id="C" programID="0" phase="3" state="uu"/>
+    <tlsState time="265.00" id="C" programID="0" phase="0" state="GG"/>
     <tlsState time="272.00" id="C" programID="0" phase="1" state="yy"/>
     <tlsState time="277.00" id="C" programID="0" phase="2" state="rr"/>
     <tlsState time="278.00" id="C" programID="0" phase="3" state="uu"/>
@@ -84,6 +84,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <tlsState time="403.00" id="C" programID="0" phase="0" state="GG"/>
     <tlsState time="420.00" id="C" programID="0" phase="1" state="yy"/>
     <tlsState time="425.00" id="C" programID="0" phase="2" state="rr"/>
-    <tlsState time="451.00" id="C" programID="0" phase="3" state="uu"/>
-    <tlsState time="454.00" id="C" programID="0" phase="0" state="GG"/>
+    <tlsState time="452.00" id="C" programID="0" phase="3" state="uu"/>
+    <tlsState time="455.00" id="C" programID="0" phase="2" state="rr"/>
+    <tlsState time="465.00" id="C" programID="0" phase="3" state="uu"/>
+    <tlsState time="468.00" id="C" programID="0" phase="0" state="GG"/>
 </tlsStates>
