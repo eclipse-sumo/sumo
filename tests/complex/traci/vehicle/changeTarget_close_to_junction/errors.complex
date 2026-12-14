@@ -1,0 +1,27 @@
+Warning: No connection between edge 'straight' and edge 'right_dead' found.
+Warning: No route for vehicle 'v1' found.
+Error: Answered with error to command 0xc4: ChangeTarget failed for vehicle 'v1', destination edge 'right_dead' unreachable.
+Warning: No connection between edge 's2' and edge 'l2' found.
+Warning: No route for vehicle 'v7' found.
+Error: Answered with error to command 0xc4: ChangeTarget failed for vehicle 'v7', destination edge 'l2' unreachable.
+Warning: No connection between edge 's4' and edge 'l4' found.
+Warning: No route for vehicle 'v10' found.
+Error: Answered with error to command 0xc4: ChangeTarget failed for vehicle 'v10', destination edge 'l4' unreachable.
+Warning: No connection between edge 's4' and edge 'r4' found.
+Warning: No route for vehicle 'v10' found.
+Error: Answered with error to command 0xc4: ChangeTarget failed for vehicle 'v10', destination edge 'r4' unreachable.
+Warning: No connection between edge 's3' and edge 'r3' found.
+Warning: No route for vehicle 'v8' found.
+Error: Answered with error to command 0xc4: ChangeTarget failed for vehicle 'v8', destination edge 'r3' unreachable.
+Warning: No connection between edge 's3' and edge 'l3' found.
+Warning: No route for vehicle 'v9' found.
+Error: Answered with error to command 0xc4: ChangeTarget failed for vehicle 'v9', destination edge 'l3' unreachable.
+Warning: No connection between edge 'straight' and edge 'left_dead' found.
+Warning: No route for vehicle 'v3' found.
+Error: Answered with error to command 0xc4: ChangeTarget failed for vehicle 'v3', destination edge 'left_dead' unreachable.
+Warning: No connection between edge 'straight' and edge 'right_dead' found.
+Warning: No route for vehicle 'v4' found.
+Error: Answered with error to command 0xc4: ChangeTarget failed for vehicle 'v4', destination edge 'right_dead' unreachable.
+Warning: No connection between edge 'straight' and edge 'right_dead' found.
+Warning: No route for vehicle 'v6' found.
+Error: Answered with error to command 0xc4: ChangeTarget failed for vehicle 'v6', destination edge 'right_dead' unreachable.

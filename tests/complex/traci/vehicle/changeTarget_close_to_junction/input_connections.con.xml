@@ -1,0 +1,26 @@
+<connections xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
+    <connection from="in" to="right" fromLane="0" toLane="0"/>
+    <connection from="in" to="straight" fromLane="0" toLane="0"/>
+    <connection from="in" to="left" fromLane="0" toLane="0"/>
+    <connection from="in" to="straight" fromLane="1" toLane="1"/>
+    <connection from="in" to="left" fromLane="1" toLane="0"/>
+    <connection from="opp" to="opp_out" fromLane="0" toLane="0"/>
+
+    <connection from="in2" to="r2" fromLane="0" toLane="0"/>
+    <connection from="in2" to="s2" fromLane="0" toLane="0"/>
+    <connection from="in2" to="l2" fromLane="0" toLane="0"/>
+    <connection from="opp2" to="opp2_out" fromLane="0" toLane="0"/>
+    <connection from="r2_loop2" to="l2" fromLane="0" toLane="0"/>
+
+    <connection from="in3" to="r3" fromLane="0" toLane="0" visibility="25"/>
+    <connection from="in3" to="s3" fromLane="0" toLane="0" visibility="25"/>
+    <connection from="in3" to="l3" fromLane="0" toLane="0" visibility="25"/>
+    <connection from="n3_in" to="r3" fromLane="0" toLane="0"/>
+    <connection from="s3_in" to="l3" fromLane="0" toLane="0"/>
+    <connection from="opp3" to="opp3_out" fromLane="0" toLane="0"/>
+
+    <connection from="in4" to="r4" fromLane="0" toLane="0"/>
+    <connection from="in4" to="s4" fromLane="0" toLane="0"/>
+    <connection from="in4" to="s4" fromLane="1" toLane="1"/>
+    <connection from="in4" to="l4" fromLane="1" toLane="0"/>
+</connections>

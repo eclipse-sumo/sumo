@@ -1,0 +1,37 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="car" sigma="0" speedDev="0"/>
+    <vehicle id="v1" type="car" depart="0" departLane="0" departPos="80" departSpeed="20">
+        <route edges="in straight"/>
+    </vehicle>
+    <vehicle id="v7" type="car" depart="0" departLane="0" departPos="80" departSpeed="20">
+        <route edges="in2 s2"/>
+    </vehicle>
+    <vehicle id="v8" type="car" depart="0" departLane="0" departPos="40" departSpeed="15">
+        <route edges="in3 s3"/>
+    </vehicle>
+    <vehicle id="v10" type="car" depart="0" departLane="0" departPos="20" departSpeed="15">
+        <route edges="in4 s4"/>
+    </vehicle>
+    <vehicle id="v2" type="car" depart="10" departLane="0" departPos="80" departSpeed="20">
+        <route edges="in straight"/>
+    </vehicle>
+    <vehicle id="v9" type="car" depart="10" departLane="0" departPos="40" departSpeed="15">
+        <route edges="in3 s3"/>
+    </vehicle>
+    <vehicle id="v3" type="car" depart="20" departLane="0" departPos="80" departSpeed="20">
+        <route edges="in straight"/>
+    </vehicle>
+    <vehicle id="v4" type="car" depart="30" departLane="1" departPos="80" departSpeed="20">
+        <route edges="in straight"/>
+    </vehicle>
+    <vehicle id="v5" type="car" depart="40" departLane="1" departPos="80" departSpeed="20">
+        <route edges="in straight"/>
+    </vehicle>
+    <vehicle id="blocker" type="car" depart="48" departLane="0" departPos="5" departSpeed="0">
+        <route edges="right right_dead"/>
+        <stop lane="right_0" endPos="5" duration="10"/>
+    </vehicle>
+    <vehicle id="v6" type="car" depart="50" departLane="0" departPos="80" departSpeed="20">
+        <route edges="in straight"/>
+    </vehicle>
+</routes>

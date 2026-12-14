@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14T18:36:38.426459+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <vehroute-output value="vehroutes.xml"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+    </processing>
+
+    <report>
+        <no-step-log value="true"/>
+    </report>
+
+    <traci_server>
+        <remote-port value="38347"/>
+    </traci_server>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+        <meso-junction-control value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="v7" type="car" depart="0.00" departLane="0" departPos="0.00" departSpeed="20.00" speedFactor="1.0000" arrival="10.00">
+        <routeDistribution>
+            <route replacedOnEdge="in2" reason="traci:changeTarget" replacedAtTime="1.00" probability="0" edges="in2 s2"/>
+            <route edges="in2 l2"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="v8" type="car" depart="0.00" departLane="0" departPos="0.00" departSpeed="20.00" speedFactor="1.0000" arrival="10.00">
+        <routeDistribution>
+            <route replacedOnEdge="in3" reason="traci:changeTarget" replacedAtTime="4.00" probability="0" edges="in3 s3"/>
+            <route edges="in3 r3"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="v1" type="car" depart="0.00" departLane="0" departPos="0.00" departSpeed="20.00" speedFactor="1.0000" arrival="15.00">
+        <routeDistribution>
+            <route replacedOnEdge="in" reason="traci:changeTarget" replacedAtTime="1.00" probability="0" edges="in straight"/>
+            <route edges="in right right_dead"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="v10" type="car" depart="0.00" departLane="0" departPos="0.00" departSpeed="15.00" speedFactor="1.0000" arrival="20.00">
+        <routeDistribution>
+            <route replacedOnEdge="in4" reason="traci:changeTarget" replacedAtTime="1.00" probability="0" edges="in4 s4"/>
+            <route replacedOnEdge="in4" reason="traci:changeTarget" replacedAtTime="1.00" probability="0" edges="in4 l4"/>
+            <route edges="in4 r4"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="v9" type="car" depart="10.00" departLane="0" departPos="0.00" departSpeed="20.00" speedFactor="1.0000" arrival="20.00">
+        <routeDistribution>
+            <route replacedOnEdge="in3" reason="traci:changeTarget" replacedAtTime="14.00" probability="0" edges="in3 s3"/>
+            <route edges="in3 l3"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="v2" type="car" depart="10.00" departLane="0" departPos="0.00" departSpeed="20.00" speedFactor="1.0000" arrival="30.00">
+        <routeDistribution>
+            <route replacedOnEdge="in" reason="traci:changeTarget" replacedAtTime="11.00" probability="0" edges="in straight"/>
+            <route edges="in left left2target target"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="v3" type="car" depart="20.00" departLane="0" departPos="0.00" departSpeed="20.00" speedFactor="1.0000" arrival="35.00">
+        <routeDistribution>
+            <route replacedOnEdge="in" reason="traci:changeTarget" replacedAtTime="21.00" probability="0" edges="in straight"/>
+            <route edges="in left left_dead"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="v4" type="car" depart="30.00" departLane="1" departPos="0.00" departSpeed="20.00" speedFactor="1.0000" arrival="45.00">
+        <routeDistribution>
+            <route replacedOnEdge="in" reason="traci:changeTarget" replacedAtTime="31.00" probability="0" edges="in straight"/>
+            <route edges="in right right_dead"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="v5" type="car" depart="40.00" departLane="1" departPos="0.00" departSpeed="20.00" speedFactor="1.0000" arrival="60.00">
+        <routeDistribution>
+            <route replacedOnEdge="in" reason="traci:changeTarget" replacedAtTime="41.00" probability="0" edges="in straight"/>
+            <route edges="in left left2target target"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="blocker" type="car" depart="48.00" departLane="0" departPos="0.00" departSpeed="0.00" speedFactor="1.0000" arrival="68.00">
+        <route edges="right right_dead"/>
+        <stop lane="right_0" endPos="5.00" duration="10.00"/>
+    </vehicle>
+
+    <vehicle id="v6" type="car" depart="50.00" departLane="0" departPos="0.00" departSpeed="20.00" speedFactor="1.0000" arrival="69.00">
+        <routeDistribution>
+            <route replacedOnEdge="in" reason="traci:changeTarget" replacedAtTime="51.00" probability="0" edges="in straight"/>
+            <route edges="in right right_dead"/>
+        </routeDistribution>
+    </vehicle>
+
+</routes>
