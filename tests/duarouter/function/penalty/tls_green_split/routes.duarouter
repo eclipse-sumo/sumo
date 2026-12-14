@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-14T22:00:12.997752+00:00 by Eclipse SUMO duarouter v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-14T22:08:38.005042+00:00 by Eclipse SUMO duarouter v1_29_0+0375-7ac04d8c1429
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -40,12 +40,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <vehicle id="right" depart="0.00">
-        <route cost="15.23" edges="A0B0 B0bottom1"/>
+        <route cost="19.48" edges="A0B0 B0bottom1"/>
     </vehicle>
     <vehicle id="straight" depart="0.00">
-        <route cost="14.88" edges="A0B0 B0right0"/>
+        <route cost="36.76" edges="A0B0 B0right0"/>
     </vehicle>
     <vehicle id="left" depart="0.00">
-        <route cost="17.12" edges="A0B0 B0top1"/>
+        <route cost="26.37" edges="A0B0 B0top1"/>
     </vehicle>
 </routes>
