@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron:  '5 0 * * *'   # nightly run on the current ubuntu
-    - cron:  '5 5 * * 1'   # weekly run on the previous LTS (ubuntu 24.04)
+    - cron:  '20 20 * * 1'   # weekly run on the previous LTS (ubuntu 24.04)
 
 concurrency:
   # a push to a branch with a pull request is cancelled by the pull request run
@@ -40,7 +40,7 @@ jobs:
           {"os": "ubuntu-latest", "build_type": "full", "compiler": "gcc"},
           {"os": "ubuntu-latest", "build_type": "minimal", "compiler": "clang"}
         ]}' ||
-        (github.event.schedule == '5 5 * * 1' && '{"os": ["ubuntu-24.04"],
+        (github.event.schedule == '20 20 * * 1' && '{"os": ["ubuntu-24.04"],
           "build_type": ["full"], "compiler": ["gcc"]}') ||
         '{"os": ["ubuntu-latest", "ubuntu-26.04-arm"],
           "build_type": ["full", "minimal"],
@@ -145,7 +145,7 @@ jobs:
         '{"os": ["ubuntu-latest"],
           "compiler": ["gcc"],
           "shard": ["complex", "tools-traci", "other", "extra"]}' ||
-        (github.event.schedule == '5 5 * * 1' && '{"os": ["ubuntu-24.04"],
+        (github.event.schedule == '20 20 * * 1' && '{"os": ["ubuntu-24.04"],
           "compiler": ["gcc"],
           "shard": ["complex", "tools-traci", "other", "extra"]}') ||
         '{"os": ["ubuntu-latest", "ubuntu-26.04-arm"],
