@@ -73,3 +73,6 @@ chargeLevelDist_error
 
 # test effect of person mass on consumption
 load_unload_persons
+
+# legacy unprefixed stoppingThreshold parameter and invalid value warning
+stoppingThreshold_legacy
