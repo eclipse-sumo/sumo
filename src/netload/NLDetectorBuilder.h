@@ -360,6 +360,7 @@ public:
      * @param[in] edges the list of edges for which output shall be written
      * @param[in] aggregate Whether a single aggregated value shall be written
      * @param[in] device The output device for the recorded data
+     * @param[in] withSegments Information whether mesoscopic segment child elements shall be written
      * @exception InvalidArgument If one of the values is invalid
      */
     void createEdgeLaneMeanData(const std::string& id, SUMOTime frequency,
@@ -371,7 +372,8 @@ public:
                                 const std::string& writeAttributes,
                                 std::vector<MSEdge*> edges,
                                 AggregateType aggregate,
-                                const std::string& device);
+                                const std::string& device,
+                                const bool withSegments = false);
     /// @}
 
 

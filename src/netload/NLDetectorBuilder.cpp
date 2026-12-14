@@ -513,7 +513,8 @@ NLDetectorBuilder::createEdgeLaneMeanData(const std::string& id, SUMOTime freque
         const std::string& writeAttributes,
         std::vector<MSEdge*> edges,
         AggregateType aggregate,
-        const std::string& device) {
+        const std::string& device,
+        const bool withSegments) {
     if (begin < 0) {
         throw InvalidArgument("Negative begin time for meandata dump '" + id + "'.");
     }
@@ -565,14 +566,17 @@ NLDetectorBuilder::createEdgeLaneMeanData(const std::string& id, SUMOTime freque
         MSMeanData* det = nullptr;
         if (t == MeanDataType::TRAFFIC) {
             det = new MSMeanData_Net(id, begin, end, useLanes, excludeEmpty,
-                                     withInternal, trackVehicles, detectPersons, maxTravelTime, minSamples, haltSpeed, haltSpeedRel, vTypes, writeAttributes, edges, aggregate);
+                                     withInternal, trackVehicles, detectPersons, maxTravelTime, minSamples, haltSpeed, haltSpeedRel, vTypes, writeAttributes, edges, aggregate, withSegments);
         } else if (t == MeanDataType::EMISSIONS) {
             det = new MSMeanData_Emissions(id, begin, end, useLanes, excludeEmpty,
-                                           withInternal, trackVehicles, maxTravelTime, minSamples, vTypes, writeAttributes, edges, aggregate);
+                                           withInternal, trackVehicles, maxTravelTime, minSamples, vTypes, writeAttributes, edges, aggregate, withSegments);
         } else if (t == MeanDataType::HARMONOISE) {
             det = new MSMeanData_Harmonoise(id, begin, end, useLanes, excludeEmpty,
-                                            withInternal, trackVehicles, maxTravelTime, minSamples, vTypes, writeAttributes, edges, aggregate);
+                                            withInternal, trackVehicles, maxTravelTime, minSamples, vTypes, writeAttributes, edges, aggregate, withSegments);
         } else if (t == MeanDataType::AMITRAN) {
+            if (withSegments) {
+                WRITE_WARNINGF(TL("Attribute 'withSegments' is ignored for amitran meandata '%'."), id);
+            }
             det = new MSMeanData_Amitran(id, begin, end, useLanes, excludeEmpty,
                                          withInternal, trackVehicles, detectPersons, maxTravelTime, minSamples, haltSpeed, vTypes, writeAttributes, edges, aggregate);
         }
