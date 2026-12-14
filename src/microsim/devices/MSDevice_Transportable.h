@@ -115,6 +115,9 @@ public:
      */
     void removeTransportable(MSTransportable* transportable);
 
+    /// @brief Re-evaluate unloading at the current stop after rerouting updated passenger destinations
+    void notifyReroute();
+
 
     bool anyLeavingAtStop(const MSStop& stop) const;
 

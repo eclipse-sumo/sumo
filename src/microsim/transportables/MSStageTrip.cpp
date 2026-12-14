@@ -183,7 +183,8 @@ MSStageTrip::getVehicles(MSVehicleControl& vehControl, MSTransportable* transpor
 
 const std::string
 MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTransportable* const transportable,
-                     MSStage* previous, const MSEdge* origin, const MSEdge* destination, std::vector<MSStage*>& stages) {
+                     MSStage* previous, const MSEdge* origin, const MSEdge* destination, std::vector<MSStage*>& stages,
+                     const bool silent) {
     if (origin->isTazConnector() && origin->getSuccessors().size() == 0) {
         // previous stage ended at a taz sink-edge
         origin = transportable->getNextStage(-1)->getDestination();
@@ -213,7 +214,7 @@ MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTrans
         }
         if (router.compute(origin, destination, departPos, prevStop == nullptr ? "" : prevStop->getID(),
                            myArrivalPos, myDestinationStop == nullptr ? "" : myDestinationStop->getID(),
-                           transportable->getMaxSpeed() * myWalkFactor, vehicle, transportable->getVTypeParameter(), myModeSet, time, result)) {
+                           transportable->getMaxSpeed() * myWalkFactor, vehicle, transportable->getVTypeParameter(), myModeSet, time, result, 0., silent)) {
             double totalCost = 0;
             for (const MSTransportableRouter::TripItem& item : result) {
                 totalCost += item.cost;
