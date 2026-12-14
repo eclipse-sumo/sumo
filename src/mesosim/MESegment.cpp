@@ -597,9 +597,9 @@ MESegment::writeVehicles(OutputDevice& of) const {
 
 
 MEVehicle*
-MESegment::removeCar(MEVehicle* v, SUMOTime leaveTime, const MSMoveReminder::Notification reason) {
+MESegment::removeCar(MEVehicle* v, SUMOTime leaveTime, const MSMoveReminder::Notification reason, const MSLane* const enteredLane) {
     // One could be tempted to do  v->setSegment(next); here but position on lane will be invalid if next == 0
-    v->updateDetectors(leaveTime, v->getEventTime(), true, reason);
+    v->updateDetectors(leaveTime, v->getEventTime(), true, reason, enteredLane);
     if (v->getQueIndex() == PARKING_QUEUE) {
         return nullptr;
     }
@@ -752,7 +752,9 @@ MESegment::send(MEVehicle* veh, MESegment* const next, const int nextQIdx, SUMOT
     if (veh->isStopped()) {
         veh->processStop();
     }
-    MEVehicle* lc = removeCar(veh, time, reason); // new leaderCar
+    const MSLane* const enteredLane = (!isInvalid(next) && nextQIdx >= 0 && nextQIdx < (int)next->getEdge().getLanes().size())
+                                      ? next->getEdge().getLanes()[nextQIdx] : nullptr;
+    MEVehicle* lc = removeCar(veh, time, reason, enteredLane); // new leaderCar
     q.setBlockTime(time);
     if (myEdge.isNormal() && myCapacity >= 22.5) {
         veh->markJammed(q.getOccupancy() > myJamThreshold);
@@ -826,9 +828,12 @@ MESegment::getVehicleMaxSpeed(const MEVehicle& veh, int queueIndex) const {
 void
 MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isDepart, const bool isTeleport, const bool newEdge) {
     const double speed = isDepart ? -1 : MAX2(veh->getSpeed(), MESO_MIN_SPEED); // on the previous segment
-    veh->setSegment(this); // for arrival checking
+    const int oldQIdx = veh->getQueIndex();
+    veh->setSegment(this, qIdx); // for arrival checking
     veh->setLastEntryTime(time);
     veh->setBlockTime(SUMOTime_MAX);
+    const MSLane* const enteredLane = qIdx >= 0 && qIdx < (int)myEdge.getLanes().size() ? myEdge.getLanes()[qIdx] : nullptr;
+    const bool laneChanged = !isDepart && !newEdge && oldQIdx != qIdx && oldQIdx != PARKING_QUEUE;
     if (!isDepart && (
                 // arrival on entering a new edge
                 (newEdge && myEdge.isNormal() && veh->moveRoutePointer())
@@ -837,7 +842,11 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
         // route has ended
         veh->setEventTime(time + TIME2STEPS(myLength / speed)); // for correct arrival speed
         addReminders(veh);
-        veh->activateReminders(MSMoveReminder::NOTIFICATION_JUNCTION);
+        if (newEdge) {
+            veh->activateReminders(MSMoveReminder::NOTIFICATION_JUNCTION, enteredLane);
+        } else {
+            veh->activateReminders(MSMoveReminder::NOTIFICATION_SEGMENT, enteredLane, laneChanged);
+        }
         veh->updateDetectors(time, veh->getEventTime(), true,
                              veh->getEdge()->isVaporizing() ? MSMoveReminder::NOTIFICATION_VAPORIZED_VAPORIZER : MSMoveReminder::NOTIFICATION_ARRIVED);
         MSNet::getInstance()->getVehicleControl().scheduleVehicleRemoval(veh);
@@ -899,11 +908,11 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
     addReminders(veh);
     if (isDepart) {
         veh->onDepart();
-        veh->activateReminders(MSMoveReminder::NOTIFICATION_DEPARTED);
+        veh->activateReminders(MSMoveReminder::NOTIFICATION_DEPARTED, enteredLane);
     } else if (newEdge) {
-        veh->activateReminders(MSMoveReminder::NOTIFICATION_JUNCTION);
+        veh->activateReminders(MSMoveReminder::NOTIFICATION_JUNCTION, enteredLane);
     } else {
-        veh->activateReminders(MSMoveReminder::NOTIFICATION_SEGMENT);
+        veh->activateReminders(MSMoveReminder::NOTIFICATION_SEGMENT, enteredLane, laneChanged && veh->getQueIndex() != PARKING_QUEUE);
     }
     if (veh->isParking()) {
         MSGlobals::gMesoNet->addLeaderCar(veh, nullptr);

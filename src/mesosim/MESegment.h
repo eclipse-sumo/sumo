@@ -361,7 +361,7 @@ public:
      * @param[in] reason The reason for removing to send to reminders
      * @return The next first vehicle to add to the net's que
      */
-    MEVehicle* removeCar(MEVehicle* v, SUMOTime leaveTime, const MSMoveReminder::Notification reason);
+    MEVehicle* removeCar(MEVehicle* v, SUMOTime leaveTime, const MSMoveReminder::Notification reason, const MSLane* const enteredLane = nullptr);
 
     /** @brief Returns the link the given car will use when passing the next junction
      *

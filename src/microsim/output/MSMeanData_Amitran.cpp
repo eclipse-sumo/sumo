@@ -20,6 +20,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <microsim/MSGlobals.h>
 #include <microsim/MSEdgeControl.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
@@ -88,7 +89,7 @@ MSMeanData_Amitran::MSLaneMeanDataValues::notifyMoveInternal(const SUMOTrafficOb
 bool
 MSMeanData_Amitran::MSLaneMeanDataValues::notifyEnter(SUMOTrafficObject& veh, MSMoveReminder::Notification reason, const MSLane* /* enteredLane */) {
     if (myParent->vehicleApplies(veh)) {
-        if (getLane() == nullptr || getLane() == static_cast<MSVehicle&>(veh).getLane()) {
+        if (getLane() == nullptr || !veh.isVehicle() || MSGlobals::gUseMesoSim || getLane() == static_cast<MSVehicle&>(veh).getLane()) {
             if (reason == MSMoveReminder::NOTIFICATION_DEPARTED || reason == MSMoveReminder::NOTIFICATION_JUNCTION) {
                 ++amount;
                 typedAmount[&veh.getVehicleType()]++;
