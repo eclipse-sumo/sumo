@@ -1,0 +1,9 @@
+sumolib.params unsupported
+ Retrying in 1 seconds
+traci.bbox ''
+traci.keep ''
+traci.drop ''
+traci.edgeOnly ''
+traci.laneOnly ''
+traci.nodeOnly ''
+traci.tlsOnly ''

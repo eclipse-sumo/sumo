@@ -1,0 +1,6 @@
+Error: On processing option '--add-params':
+ No option with the name 'add-params' exists.
+Error: The parameter 'bbox=1,2,3,4|broken' is not allowed in this context.
+ Switch or parameter name expected.
+Error: Could not parse commandline options.
+Quitting (on error).
