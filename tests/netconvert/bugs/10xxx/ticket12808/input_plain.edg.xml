@@ -1,0 +1,8 @@
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="E7" from="J9" to="J10" numLanes="1" speed="13.89" sidewalkWidth="2.0"/>
+    <edge id="-E7" from="J10" to="J9" numLanes="1" speed="13.89" sidewalkWidth="2.0"/>
+    <edge id="E8" from="J10" to="J11" numLanes="1" speed="13.89" sidewalkWidth="2.0"/>
+    <edge id="-E8" from="J11" to="J10" numLanes="1" speed="13.89" sidewalkWidth="2.0"/>
+    <edge id="E9" from="J10" to="J12" numLanes="1" speed="13.89" sidewalkWidth="2.0"/>
+    <edge id="-E9" from="J12" to="J10" numLanes="1" speed="13.89" sidewalkWidth="2.0"/>
+</edges>
