@@ -1,4 +1,0 @@
-Error: Attribute 'lane' is missing in definition of busStop 'bs_default'.
-Error: The lane  to use within the busStop 'bs_default' is not known.
-Error: Could not end a stopping place that is not opened.
-Quitting (on error).
