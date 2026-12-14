@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-14T17:56:08.931302+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-14T17:59:46.376537+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -45,30 +45,30 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <stop duration="0.00" arrival="0.00" arrivalPos="34.82" actType="waiting"/>
         <ride waitingTime="100.00" vehicle="v_loop" depart="100.00" arrival="213.00" arrivalPos="41.28" duration="113.00" routeLength="206.71" timeLoss="4.95"/>
     </personinfo>
+    <personinfo id="p_edge_wait" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="316.00" waitingTime="150.00" timeLoss="142.76" traveltime="166.00">
+        <ride waitingTime="150.00" vehicle="v_direct" depart="150.00" arrival="316.00" arrivalPos="44.70" duration="166.00" routeLength="312.63" timeLoss="142.76"/>
+    </personinfo>
+    <personinfo id="p_direct" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="316.00" waitingTime="150.00" timeLoss="142.76" traveltime="166.00">
+        <stop duration="0.00" arrival="0.00" arrivalPos="34.82" actType="waiting"/>
+        <ride waitingTime="150.00" vehicle="v_direct" depart="150.00" arrival="316.00" arrivalPos="44.70" duration="166.00" routeLength="312.63" timeLoss="142.76"/>
+    </personinfo>
+    <personinfo id="p_edge_dest" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="316.00" waitingTime="150.00" timeLoss="142.76" traveltime="166.00">
+        <stop duration="0.00" arrival="0.00" arrivalPos="34.82" actType="waiting"/>
+        <ride waitingTime="150.00" vehicle="v_direct" depart="150.00" arrival="316.00" arrivalPos="44.70" duration="166.00" routeLength="312.63" timeLoss="142.76"/>
+    </personinfo>
     <personinfo id="p_circular" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="321.00" waitingTime="100.00" timeLoss="7.72" traveltime="221.00">
         <stop duration="0.00" arrival="0.00" arrivalPos="34.82" actType="waiting"/>
-        <ride waitingTime="100.00" vehicle="v_loop" depart="100.00" arrival="321.00" arrivalPos="39.79" duration="221.00" routeLength="410.30" timeLoss="7.72"/>
+        <ride waitingTime="100.00" vehicle="v_loop" depart="100.00" arrival="321.00" arrivalPos="39.79" duration="221.00" routeLength="410.38" timeLoss="7.72"/>
     </personinfo>
-    <tripinfo id="v_direct" depart="100.00" departLane="a_0" departPos="5.10" departSpeed="0.00" departDelay="0.00" arrival="323.00" arrivalLane="d_0" arrivalPos="100.00" arrivalSpeed="13.39" duration="223.00" routeLength="402.64" waitingTime="122.00" waitingCount="2" stopTime="41.00" timeLoss="147.48" rerouteNo="0" devices="tripinfo_v_direct" vType="pt" speedFactor="1.00" vaporized=""/>
-    <personinfo id="p_edge_wait" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="713.00" waitingTime="100.00" timeLoss="14.84" traveltime="613.00">
-        <ride waitingTime="100.00" vehicle="v_loop" depart="100.00" arrival="713.00" arrivalPos="44.73" duration="613.00" routeLength="723.06" timeLoss="14.84"/>
-    </personinfo>
-    <personinfo id="p_direct" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="713.00" waitingTime="100.00" timeLoss="14.84" traveltime="613.00">
-        <stop duration="0.00" arrival="0.00" arrivalPos="34.82" actType="waiting"/>
-        <ride waitingTime="100.00" vehicle="v_loop" depart="100.00" arrival="713.00" arrivalPos="44.73" duration="613.00" routeLength="723.06" timeLoss="14.84"/>
-    </personinfo>
-    <personinfo id="p_edge_dest" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="713.00" waitingTime="100.00" timeLoss="14.84" traveltime="613.00">
-        <stop duration="0.00" arrival="0.00" arrivalPos="34.82" actType="waiting"/>
-        <ride waitingTime="100.00" vehicle="v_loop" depart="100.00" arrival="713.00" arrivalPos="44.73" duration="613.00" routeLength="722.98" timeLoss="14.84"/>
-    </personinfo>
-    <personinfo id="p_wait_last_loop" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="714.00" waitingTime="200.00" timeLoss="11.48" traveltime="514.00">
+    <tripinfo id="v_direct" depart="100.00" departLane="a_0" departPos="5.10" departSpeed="0.00" departDelay="0.00" arrival="324.00" arrivalLane="d_0" arrivalPos="100.00" arrivalSpeed="13.24" duration="224.00" routeLength="402.64" waitingTime="122.00" waitingCount="2" stopTime="42.00" timeLoss="147.87" rerouteNo="0" devices="tripinfo_v_direct person_v_direct" vType="pt" speedFactor="1.00" vaporized=""/>
+    <personinfo id="p_wait_last_loop" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="713.00" waitingTime="600.00" timeLoss="4.27" traveltime="113.00">
         <stop duration="0.00" arrival="0.00" arrivalPos="40.28" actType="waiting"/>
-        <ride waitingTime="200.00" vehicle="v_loop" depart="200.00" arrival="714.00" arrivalPos="44.73" duration="514.00" routeLength="614.93" timeLoss="11.48"/>
+        <ride waitingTime="600.00" vehicle="v_loop" depart="600.00" arrival="713.00" arrivalPos="44.73" duration="113.00" routeLength="204.65" timeLoss="4.27"/>
     </personinfo>
-    <tripinfo id="v_loop" depart="0.00" departLane="a_0" departPos="5.10" departSpeed="0.00" departDelay="0.00" arrival="807.00" arrivalLane="d_0" arrivalPos="100.00" arrivalSpeed="13.27" duration="807.00" routeLength="812.96" waitingTime="3.00" waitingCount="3" stopTime="702.00" timeLoss="21.90" rerouteNo="0" devices="tripinfo_v_loop person_v_loop" vType="pt" speedFactor="1.00" vaporized=""/>
-    <personinfo id="p_no_reboard" depart="900.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="328.00" waitingTime="100.00" timeLoss="10.67" traveltime="228.00">
+    <tripinfo id="v_loop" depart="0.00" departLane="a_0" departPos="5.10" departSpeed="0.00" departDelay="0.00" arrival="807.00" arrivalLane="d_0" arrivalPos="100.00" arrivalSpeed="13.10" duration="807.00" routeLength="812.96" waitingTime="2.00" waitingCount="2" stopTime="702.00" timeLoss="21.28" rerouteNo="0" devices="tripinfo_v_loop person_v_loop" vType="pt" speedFactor="1.00" vaporized=""/>
+    <personinfo id="p_no_reboard" depart="900.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="327.00" waitingTime="100.00" timeLoss="10.38" traveltime="227.00">
         <stop duration="0.00" arrival="900.00" arrivalPos="34.82" actType="waiting"/>
-        <ride waitingTime="100.00" vehicle="v_no_reboard" depart="1000.00" arrival="1228.00" arrivalPos="44.73" duration="228.00" routeLength="722.99" timeLoss="10.67"/>
+        <ride waitingTime="100.00" vehicle="v_no_reboard" depart="1000.00" arrival="1227.00" arrivalPos="44.72" duration="227.00" routeLength="722.99" timeLoss="10.38"/>
     </personinfo>
-    <tripinfo id="v_no_reboard" depart="900.00" departLane="a_0" departPos="5.10" departSpeed="0.00" departDelay="0.00" arrival="1307.00" arrivalLane="d_0" arrivalPos="100.00" arrivalSpeed="12.75" duration="407.00" routeLength="812.96" waitingTime="2.00" waitingCount="2" stopTime="319.00" timeLoss="16.97" rerouteNo="0" devices="tripinfo_v_no_reboard person_v_no_reboard" vType="pt" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="v_no_reboard" depart="900.00" departLane="a_0" departPos="5.10" departSpeed="0.00" departDelay="0.00" arrival="1307.00" arrivalLane="d_0" arrivalPos="100.00" arrivalSpeed="12.69" duration="407.00" routeLength="812.96" waitingTime="2.00" waitingCount="2" stopTime="320.00" timeLoss="17.56" rerouteNo="0" devices="tripinfo_v_no_reboard person_v_no_reboard" vType="pt" speedFactor="1.00" vaporized=""/>
 </tripinfos>
