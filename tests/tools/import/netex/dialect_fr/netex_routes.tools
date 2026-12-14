@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14 22:57:44.908447 by Eclipse SUMO netex2pt.py v1_29_0+0377-d8d25e5cabc2
+<configuration>
+    <date value="20260508"/>
+    <vtype-output value="vehtypes.xml"/>
+    <netex value="netex.xml"/>
+    <netex-dialect value="FR"/>
+    <network value="net.net.xml"/>
+    <sort value="True"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="FR:SJ:HolidayIn" edges="E1 E1.203">
+        <stop busStop="FR:SJ:HolidayIn.0" duration="10" until="0"/> <!-- Gare Est -->
+        <stop busStop="FR:SJ:HolidayIn.1" duration="10" until="240"/> <!-- Gare Ouest -->
+    </route>
+    <route id="FR:SJ:HolidayOut" edges="beg beg.196">
+        <stop busStop="FR:SJ:HolidayOut.0" duration="10" until="0"/> <!-- Gare Ouest -->
+        <stop busStop="FR:SJ:HolidayOut.1" duration="10" until="240"/> <!-- Gare Est -->
+    </route>
+    <vehicle id="FR:SJ:HolidayOut.0" route="FR:SJ:HolidayOut" type="bus" depart="32390" line="C1#1">
+        <param key="netex.route_name" value="C1"/>
+        <param key="netex.trip_headsign" value="Vers Gare Est"/>
+    </vehicle>
+    <vehicle id="FR:SJ:HolidayIn.0" route="FR:SJ:HolidayIn" type="bus" depart="33290" line="C1">
+        <param key="netex.route_name" value="C1"/>
+        <param key="netex.trip_headsign" value="Vers Gare Ouest"/>
+    </vehicle>
+</routes>

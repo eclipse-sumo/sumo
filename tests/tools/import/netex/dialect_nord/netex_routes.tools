@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14 22:57:44.921334 by Eclipse SUMO netex2pt.py v1_29_0+0377-d8d25e5cabc2
+<configuration>
+    <date value="2026-05-04"/>
+    <vtype-output value="vehtypes.xml"/>
+    <begin value="82800.0"/>
+    <end value="90000.0"/>
+    <netex value="netex.zip"/>
+    <netex-dialect value="NORD"/>
+    <network value="net.net.xml"/>
+    <sort value="True"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="RUT:SJ:ActiveNight" edges="beg beg.196">
+        <stop busStop="RUT:SJ:ActiveNight.0" duration="10" until="0"/> <!-- Fjord Terminal -->
+        <stop busStop="RUT:SJ:ActiveNight.1" duration="10" until="600"/> <!-- Harbor Square -->
+    </route>
+    <vehicle id="RUT:SJ:ActiveNight.0" route="RUT:SJ:ActiveNight" type="bus" depart="86090" line="31">
+        <param key="netex.route_name" value="31"/>
+        <param key="netex.trip_headsign" value="Harbor Square"/>
+    </vehicle>
+</routes>
