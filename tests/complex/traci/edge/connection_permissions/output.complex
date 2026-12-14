@@ -1,0 +1,38 @@
+ Retrying in 1 seconds
+net.net.xml initial car start long1 long2 end
+net.net.xml initial bus start short end
+net.net.xml initial truck start long1 long2 end
+net.net.xml bus_disallowed car start long1 long2 end
+net.net.xml bus_disallowed bus start long1 long2 end
+net.net.xml bus_disallowed truck start long1 long2 end
+net.net.xml reopened car start long1 long2 end
+net.net.xml reopened bus start short end
+net.net.xml reopened truck start long1 long2 end
+net.net.xml source_reopened car start long1 long2 end
+net.net.xml source_reopened bus start short end
+net.net.xml source_reopened truck start long1 long2 end
+net.net.xml temporary_closure car start long1 long2 end
+net.net.xml temporary_closure bus start long1 long2 end
+net.net.xml temporary_closure truck start long1 long2 end
+net.net.xml temporary_reopened car start long1 long2 end
+net.net.xml temporary_reopened bus start short end
+net.net.xml temporary_reopened truck start long1 long2 end
+ Retrying in 1 seconds
+input_net.net.xml initial car start long1 long2 end
+input_net.net.xml initial bus start short end
+input_net.net.xml initial truck start long1 long2 end
+input_net.net.xml bus_disallowed car start long1 long2 end
+input_net.net.xml bus_disallowed bus start long1 long2 end
+input_net.net.xml bus_disallowed truck start long1 long2 end
+input_net.net.xml reopened car start long1 long2 end
+input_net.net.xml reopened bus start short end
+input_net.net.xml reopened truck start long1 long2 end
+input_net.net.xml source_reopened car start long1 long2 end
+input_net.net.xml source_reopened bus start short end
+input_net.net.xml source_reopened truck start long1 long2 end
+input_net.net.xml temporary_closure car start long1 long2 end
+input_net.net.xml temporary_closure bus start long1 long2 end
+input_net.net.xml temporary_closure truck start long1 long2 end
+input_net.net.xml temporary_reopened car start long1 long2 end
+input_net.net.xml temporary_reopened bus start short end
+input_net.net.xml temporary_reopened truck start long1 long2 end
