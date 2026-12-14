@@ -85,6 +85,7 @@ protected:
         OPENDRIVE_TAG_SUCCESSOR,
         /// @todo OPENDRIVE_TAG_NEIGHBOR,
         /// @todo OPENDRIVE_TAG_TYPE,
+        OPENDRIVE_TAG_PLANVIEW,
         OPENDRIVE_TAG_GEOMETRY,
         OPENDRIVE_TAG_LINE,
         OPENDRIVE_TAG_SPIRAL,
@@ -111,6 +112,7 @@ protected:
         OPENDRIVE_TAG_WIDTH,
         OPENDRIVE_TAG_SPEED,
         OPENDRIVE_TAG_ELEVATION,
+        OPENDRIVE_TAG_ELEVATIONGRID,
         OPENDRIVE_TAG_GEOREFERENCE,
         OPENDRIVE_TAG_OFFSET,
         OPENDRIVE_TAG_OBJECT,
@@ -180,7 +182,12 @@ protected:
         OPENDRIVE_ATTR_NAME,
         OPENDRIVE_ATTR_UNIT,    // xodr v1.4
         OPENDRIVE_ATTR_SIGNALID,
-        OPENDRIVE_ATTR_FILE
+        OPENDRIVE_ATTR_FILE,
+        OPENDRIVE_ATTR_GRIDSPACING,
+        OPENDRIVE_ATTR_SSTART,
+        OPENDRIVE_ATTR_CENTER,
+        OPENDRIVE_ATTR_LEFT,
+        OPENDRIVE_ATTR_RIGHT
     };
 
 
@@ -298,6 +305,64 @@ protected:
     typedef Poly3 OpenDriveElevation;
     typedef Poly3 OpenDriveLaneOffset;
     typedef Poly3 OpenDriveWidth;
+
+
+    /**
+     * @struct OpenDriveElevationGrid
+     * @brief Junction elevation grid defined along a linear junction reference line (OpenDRIVE 1.8+)
+     */
+    struct OpenDriveElevationGrid {
+        /// @brief Single row of z-values perpendicular to the junction reference line
+        struct Row {
+            Row() : center(0), hasCenter(false) {}
+
+            double center;
+            bool hasCenter;
+            std::vector<double> left;
+            std::vector<double> right;
+        };
+
+        /// @brief Constructor
+        OpenDriveElevationGrid() :
+            sStart(0), gridSpacing(0), refLine(0, 0, 0, 0, 0),
+            transformedHdg(0), transformedScale(1), transformed(false) {}
+
+        /// @brief Transforms the junction reference line into the processing coordinate system
+        void transform();
+
+        /// @brief Returns whether the grid has positive spacing and at least one complete 2x2 square
+        bool isValid() const;
+
+        /// @brief Returns whether the grid deviates from a single plane
+        bool hasNonLinearElevation() const;
+
+        /// @brief Retrieves the z-value at grid indices (i along s, j along t)
+        bool getPoint(int i, int j, double& z) const;
+
+        /// @brief Returns whether all four corners of cell [i, i+1] x [j, j+1] exist
+        bool hasCell(int i, int j) const;
+
+        /// @brief Evaluates the bicubic grid elevation at the given 2D position
+        bool getElevation(const Position& pos, double& z, bool clamp = false) const;
+
+        /// @brief Applies interpolated grid elevations to all points of a shape
+        void applyToShape(PositionVector& shape, bool clamp) const;
+
+        double sStart;
+        double gridSpacing;
+        OpenDriveGeometry refLine;
+        Position transformedOrigin;
+        double transformedHdg;
+        double transformedScale;
+        bool transformed;
+        std::vector<Row> rows;
+
+    private:
+        double getDerivativeS(int i, int j) const;
+        double getDerivativeT(int i, int j) const;
+        double getDerivativeST(int i, int j) const;
+        double interpolateCell(int i, int j, double u, double v) const;
+    };
 
     /**
      * @struct LaneAttributeChange
@@ -643,6 +708,10 @@ protected:
         return myJunctions2Controllers;
     }
 
+    std::map<std::string, OpenDriveElevationGrid>& getJunctionElevationGrids() {
+        return myJunctionElevationGrids;
+    }
+
     const OpenDriveController& getController(std::string signalID) {
         if (mySignals.find(signalID) != mySignals.end() && myControllers.find(mySignals[signalID].controller) != myControllers.end()) {
             return myControllers[mySignals[signalID].controller];
@@ -673,8 +742,10 @@ private:
     static void buildConnectionsToOuter(const Connection& c,
                                         const std::map<std::string, OpenDriveEdge*>& innerEdges,
                                         const std::map<std::string, OpenDriveEdge*>& edges,
+                                        const std::map<std::string, OpenDriveElevationGrid>& elevationGrids,
                                         const NBTypeCont& tc,
                                         std::vector<Connection>& into, std::set<Connection>& seen);
+    static std::vector<double> parseElevationList(const std::string& val, const std::string& junctionID, bool& ok);
     static bool laneSectionsConnected(OpenDriveEdge* edge, int in, int out);
     friend bool operator<(const Connection& c1, const Connection& c2);
     static std::string reversedEdgeID(const std::string& id);
@@ -690,9 +761,14 @@ private:
     std::string myCurrentConnectingRoad;
     ContactPoint myCurrentContactPoint;
     bool myConnectionWasEmpty;
+    OpenDriveGeometry myCurrentJunctionRefLine;
+    bool myHasCurrentJunctionRefLine;
+    bool myIgnoreDuplicateElevationGrid;
+    OpenDriveElevationGrid myCurrentElevationGrid;
     std::map<std::string, OpenDriveSignal> mySignals;
     std::map<std::string, OpenDriveController> myControllers;
     std::map<std::string, std::vector<std::string>> myJunctions2Controllers;
+    std::map<std::string, OpenDriveElevationGrid> myJunctionElevationGrids;
     Position myOffset;
     bool myUseCurrentNode;
 
@@ -734,8 +810,10 @@ protected:
 
     /** @brief Computes a polygon representation of each edge's geometry
      * @param[in] edges The edges which geometries shall be converted
+     * @param[in] elevationGrids Junction elevation grids to apply to inner edges
      */
-    static void computeShapes(std::map<std::string, OpenDriveEdge*>& edges);
+    static void computeShapes(std::map<std::string, OpenDriveEdge*>& edges,
+                              const std::map<std::string, OpenDriveElevationGrid>& elevationGrids);
 
     static bool hasNonLinearElevation(const OpenDriveEdge& e);
 
