@@ -1,0 +1,5 @@
+[collate_file]
+tripinfos:out/tripinfos.xml
+summary:out/nested/summary.xml
+aggregated60:out/aggregated_60.xml
+log:out/log.txt
