@@ -44,7 +44,7 @@ class NBPTLine {
 public:
     NBPTLine(const std::string& id, const std::string& name,
              const std::string& type, const std::string& ref, int interval, const std::string& nightService,
-             SUMOVehicleClass vClass, RGBColor color);
+             SUMOVehicleClass vClass, RGBColor color, const std::string& service = "");
 
     void addPTStop(std::shared_ptr<NBPTStop> pStop);
 
@@ -127,6 +127,14 @@ public:
         myInterval = intervalS / 60;
     }
 
+    const std::string& getService() const {
+        return myService;
+    }
+
+    void setService(const std::string& service) {
+        myService = service;
+    }
+
     inline const std::vector<std::string>& getWays() const {
         return myWays;
     }
@@ -155,6 +163,7 @@ private:
     int myInterval;
 
     std::string myNightService;
+    std::string myService;
     SUMOVehicleClass myVClass;
 
 public:
