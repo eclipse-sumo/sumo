@@ -1,0 +1,8 @@
+# multi-kink bidirectional corridor with custom lengths, switchback, curved edges, and parallel bypass
+corridor
+
+# folded zero-delta bidirectional hairpin, upstream extension, and dead-end track
+hairpin
+
+# closed rail turning loop that cannot be straightened into a line
+cycle

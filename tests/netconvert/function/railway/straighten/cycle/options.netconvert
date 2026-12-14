@@ -1,0 +1,6 @@
+--edge-files=input_plain.edg.xml
+--node-files=input_plain.nod.xml
+--output=net.net.xml
+--railway.geometry.straighten
+--offset.disable-normalization
+-v
