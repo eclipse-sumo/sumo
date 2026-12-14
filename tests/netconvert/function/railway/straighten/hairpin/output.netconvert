@@ -4,7 +4,7 @@ Parsing edges from 'input_plain.edg.xml' ... done.
    12 nodes loaded.
    14 edges loaded.
 Removing self-loops ... done (0ms).
-Moved 9 rail junctions for straightening 4 corridors.
+Moved 4 rail junctions for straightening 2 corridors.
 Removing empty nodes ... done (0ms).
    0 nodes removed.
 Computing turning directions ... done (0ms).
@@ -37,5 +37,5 @@ Summary:
   Applied offset     : 0.00,0.00
   Converted boundary : -100.00,-200.00,200.00,0.00
 -----------------------------------------------------
-Writing network ... done (0ms).
+Writing network ... done (1ms).
 Success.
