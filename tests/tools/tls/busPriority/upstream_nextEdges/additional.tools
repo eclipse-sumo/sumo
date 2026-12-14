@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14 20:50:51.218831 by Eclipse SUMO busPriority.py v1_29_0+0377-145a1fe2b37c
+<configuration>
+    <net-file value="input_net.net.xml"/>
+    <output-file value="out.add.xml"/>
+    <vtypes value="bus"/>
+    <signin-distance value="300.0"/>
+    <red-time value="0"/>
+    <reuse-phases value="True"/>
+    <use-next-edges value="True"/>
+    <meso-tls value="True"/>
+    <show-detectors value="True"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+  <e1Detector id="signin_0_1si_3o_0" lane="1fi_0" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="1si 3o" mesoTLS="true"/>
+  <e1Detector id="signin_0_1si_3o_1" lane="1fi_1" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="1si 3o" mesoTLS="true"/>
+  <e1Detector id="signin_0_1si_2o_0" lane="1fi_0" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="1si 2o" mesoTLS="true"/>
+  <e1Detector id="signin_0_1si_2o_1" lane="1fi_1" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="1si 2o" mesoTLS="true"/>
+  <e1Detector id="signin_0_1si_4o_0" lane="1fi_0" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="1si 4o" mesoTLS="true"/>
+  <e1Detector id="signin_0_1si_4o_1" lane="1fi_1" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="1si 4o" mesoTLS="true"/>
+  <e1Detector id="signin_0_1si_1o_0" lane="1fi_0" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="1si 1o" mesoTLS="true"/>
+  <e1Detector id="signin_0_1si_1o_1" lane="1fi_1" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="1si 1o" mesoTLS="true"/>
+  <e1Detector id="signin_0_2si_4o_0" lane="2fi_0" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="2si 4o" mesoTLS="true"/>
+  <e1Detector id="signin_0_2si_4o_1" lane="2fi_1" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="2si 4o" mesoTLS="true"/>
+  <e1Detector id="signin_0_2si_1o_0" lane="2fi_0" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="2si 1o" mesoTLS="true"/>
+  <e1Detector id="signin_0_2si_1o_1" lane="2fi_1" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="2si 1o" mesoTLS="true"/>
+  <e1Detector id="signin_0_2si_3o_0" lane="2fi_0" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="2si 3o" mesoTLS="true"/>
+  <e1Detector id="signin_0_2si_3o_1" lane="2fi_1" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="2si 3o" mesoTLS="true"/>
+  <e1Detector id="signin_0_2si_2o_0" lane="2fi_0" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="2si 2o" mesoTLS="true"/>
+  <e1Detector id="signin_0_2si_2o_1" lane="2fi_1" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="2si 2o" mesoTLS="true"/>
+  <e1Detector id="signin_0_3si_2o_0" lane="3fi_0" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="3si 2o" mesoTLS="true"/>
+  <e1Detector id="signin_0_3si_2o_1" lane="3fi_1" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="3si 2o" mesoTLS="true"/>
+  <e1Detector id="signin_0_3si_4o_0" lane="3fi_0" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="3si 4o" mesoTLS="true"/>
+  <e1Detector id="signin_0_3si_4o_1" lane="3fi_1" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="3si 4o" mesoTLS="true"/>
+  <e1Detector id="signin_0_3si_1o_0" lane="3fi_0" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="3si 1o" mesoTLS="true"/>
+  <e1Detector id="signin_0_3si_1o_1" lane="3fi_1" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="3si 1o" mesoTLS="true"/>
+  <e1Detector id="signin_0_3si_3o_0" lane="3fi_0" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="3si 3o" mesoTLS="true"/>
+  <e1Detector id="signin_0_3si_3o_1" lane="3fi_1" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="3si 3o" mesoTLS="true"/>
+  <e1Detector id="signin_0_4si_1o_0" lane="4fi_0" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="4si 1o" mesoTLS="true"/>
+  <e1Detector id="signin_0_4si_1o_1" lane="4fi_1" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="4si 1o" mesoTLS="true"/>
+  <e1Detector id="signin_0_4si_3o_0" lane="4fi_0" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="4si 3o" mesoTLS="true"/>
+  <e1Detector id="signin_0_4si_3o_1" lane="4fi_1" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="4si 3o" mesoTLS="true"/>
+  <e1Detector id="signin_0_4si_2o_0" lane="4fi_0" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="4si 2o" mesoTLS="true"/>
+  <e1Detector id="signin_0_4si_2o_1" lane="4fi_1" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="4si 2o" mesoTLS="true"/>
+  <e1Detector id="signin_0_4si_4o_0" lane="4fi_0" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="4si 4o" mesoTLS="true"/>
+  <e1Detector id="signin_0_4si_4o_1" lane="4fi_1" pos="185.65" freq="60" file="NUL" friendlyPos="true" vTypes="bus" nextEdges="4si 4o" mesoTLS="true"/>
+  <e1Detector id="signout_0_3o_0" lane="3o_0" pos="5" freq="60" file="NUL" friendlyPos="true" vTypes="bus" mesoTLS="true"/>
+  <e1Detector id="signout_0_2o_0" lane="2o_0" pos="5" freq="60" file="NUL" friendlyPos="true" vTypes="bus" mesoTLS="true"/>
+  <e1Detector id="signout_0_4o_0" lane="4o_0" pos="5" freq="60" file="NUL" friendlyPos="true" vTypes="bus" mesoTLS="true"/>
+  <e1Detector id="signout_0_1o_0" lane="1o_0" pos="5" freq="60" file="NUL" friendlyPos="true" vTypes="bus" mesoTLS="true"/>
+  <tlLogic id="0" type="actuated" programID="0_bus_priority" offset="0">
+    <phase duration="31" state="GGggrrrrGGggrrrr" minDur="5" maxDur="31" next="8 11 14 17 20 23 26 29 32 34 36 39 42 44 46 49 1"/>
+    <phase duration="16" state="yyggrrrryyggrrrr" earlyTarget="DEFAULT"/>
+    <phase duration="6" state="rrGGrrrrrrGGrrrr" minDur="5" maxDur="6" next="52 55 58 61 64 67 70 73 76 79 82 84 86 89 92 94 3"/>
+    <phase duration="16" state="rryyrrrrrryyrrrr" earlyTarget="DEFAULT"/>
+    <phase duration="31" state="rrrrGGggrrrrGGgg" minDur="5" maxDur="31" next="96 98 100 103 106 108 110 113 116 119 122 125 128 131 134 137 5"/>
+    <phase duration="16" state="rrrryyggrrrryygg" earlyTarget="DEFAULT"/>
+    <phase duration="6" state="rrrrrrGGrrrrrrGG" minDur="5" maxDur="6" next="140 143 146 148 150 153 156 158 160 163 166 169 172 175 178 181 7"/>
+    <phase duration="16" state="rrrrrryyrrrrrryy" next="0" earlyTarget="DEFAULT"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" earlyTarget="signin_0_1si_3o"/>
+    <phase duration="10" state="rrrrGGggrrrrGGgg" minDur="5" maxDur="60" next="10"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" next="2 4 6 0" earlyTarget="signout_0_1si_3o"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" earlyTarget="signin_0_1si_2o"/>
+    <phase duration="10" state="rrrrGGggrrrrGGgg" minDur="5" maxDur="60" next="13"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" next="2 4 6 0" earlyTarget="signout_0_1si_2o"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" earlyTarget="signin_0_1si_4o"/>
+    <phase duration="10" state="rrrrrrGGrrrrrrGG" minDur="5" maxDur="60" next="16"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" next="2 4 6 0" earlyTarget="signout_0_1si_4o"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" earlyTarget="signin_0_1si_1o"/>
+    <phase duration="10" state="rrrrrrGGrrrrrrGG" minDur="5" maxDur="60" next="19"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" next="2 4 6 0" earlyTarget="signout_0_1si_1o"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" earlyTarget="signin_0_2si_4o"/>
+    <phase duration="10" state="rrrrGGggrrrrGGgg" minDur="5" maxDur="60" next="22"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" next="2 4 6 0" earlyTarget="signout_0_2si_4o"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" earlyTarget="signin_0_2si_1o"/>
+    <phase duration="10" state="rrrrGGggrrrrGGgg" minDur="5" maxDur="60" next="25"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" next="2 4 6 0" earlyTarget="signout_0_2si_1o"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" earlyTarget="signin_0_2si_3o"/>
+    <phase duration="10" state="rrrrrrGGrrrrrrGG" minDur="5" maxDur="60" next="28"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" next="2 4 6 0" earlyTarget="signout_0_2si_3o"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" earlyTarget="signin_0_2si_2o"/>
+    <phase duration="10" state="rrrrrrGGrrrrrrGG" minDur="5" maxDur="60" next="31"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" next="2 4 6 0" earlyTarget="signout_0_2si_2o"/>
+    <phase duration="10" state="GGggrrrrGGggrrrr" minDur="2" maxDur="60" next="33" earlyTarget="signin_0_3si_2o"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" next="2 4 6 0" earlyTarget="signout_0_3si_2o"/>
+    <phase duration="10" state="GGggrrrrGGggrrrr" minDur="2" maxDur="60" next="35" earlyTarget="signin_0_3si_4o"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" next="2 4 6 0" earlyTarget="signout_0_3si_4o"/>
+    <phase duration="3" state="yyggrrrryyggrrrr" earlyTarget="signin_0_3si_1o"/>
+    <phase duration="10" state="rrGGrrrrrrGGrrrr" minDur="2" maxDur="60" next="38"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" next="2 4 6 0" earlyTarget="signout_0_3si_1o"/>
+    <phase duration="3" state="yyggrrrryyggrrrr" earlyTarget="signin_0_3si_3o"/>
+    <phase duration="10" state="rrGGrrrrrrGGrrrr" minDur="2" maxDur="60" next="41"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" next="2 4 6 0" earlyTarget="signout_0_3si_3o"/>
+    <phase duration="10" state="GGggrrrrGGggrrrr" minDur="2" maxDur="60" next="43" earlyTarget="signin_0_4si_1o"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" next="2 4 6 0" earlyTarget="signout_0_4si_1o"/>
+    <phase duration="10" state="GGggrrrrGGggrrrr" minDur="2" maxDur="60" next="45" earlyTarget="signin_0_4si_3o"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" next="2 4 6 0" earlyTarget="signout_0_4si_3o"/>
+    <phase duration="3" state="yyggrrrryyggrrrr" earlyTarget="signin_0_4si_2o"/>
+    <phase duration="10" state="rrGGrrrrrrGGrrrr" minDur="2" maxDur="60" next="48"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" next="2 4 6 0" earlyTarget="signout_0_4si_2o"/>
+    <phase duration="3" state="yyggrrrryyggrrrr" earlyTarget="signin_0_4si_4o"/>
+    <phase duration="10" state="rrGGrrrrrrGGrrrr" minDur="2" maxDur="60" next="51"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" next="2 4 6 0" earlyTarget="signout_0_4si_4o"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" earlyTarget="signin_0_1si_3o"/>
+    <phase duration="10" state="rrrrGGggrrrrGGgg" minDur="5" maxDur="60" next="54"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" next="4 6 0 2" earlyTarget="signout_0_1si_3o"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" earlyTarget="signin_0_1si_2o"/>
+    <phase duration="10" state="rrrrGGggrrrrGGgg" minDur="5" maxDur="60" next="57"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" next="4 6 0 2" earlyTarget="signout_0_1si_2o"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" earlyTarget="signin_0_1si_4o"/>
+    <phase duration="10" state="rrrrrrGGrrrrrrGG" minDur="5" maxDur="60" next="60"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" next="4 6 0 2" earlyTarget="signout_0_1si_4o"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" earlyTarget="signin_0_1si_1o"/>
+    <phase duration="10" state="rrrrrrGGrrrrrrGG" minDur="5" maxDur="60" next="63"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" next="4 6 0 2" earlyTarget="signout_0_1si_1o"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" earlyTarget="signin_0_2si_4o"/>
+    <phase duration="10" state="rrrrGGggrrrrGGgg" minDur="5" maxDur="60" next="66"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" next="4 6 0 2" earlyTarget="signout_0_2si_4o"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" earlyTarget="signin_0_2si_1o"/>
+    <phase duration="10" state="rrrrGGggrrrrGGgg" minDur="5" maxDur="60" next="69"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" next="4 6 0 2" earlyTarget="signout_0_2si_1o"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" earlyTarget="signin_0_2si_3o"/>
+    <phase duration="10" state="rrrrrrGGrrrrrrGG" minDur="5" maxDur="60" next="72"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" next="4 6 0 2" earlyTarget="signout_0_2si_3o"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" earlyTarget="signin_0_2si_2o"/>
+    <phase duration="10" state="rrrrrrGGrrrrrrGG" minDur="5" maxDur="60" next="75"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" next="4 6 0 2" earlyTarget="signout_0_2si_2o"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" earlyTarget="signin_0_3si_2o"/>
+    <phase duration="10" state="GGggrrrrGGggrrrr" minDur="5" maxDur="60" next="78"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" next="4 6 0 2" earlyTarget="signout_0_3si_2o"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" earlyTarget="signin_0_3si_4o"/>
+    <phase duration="10" state="GGggrrrrGGggrrrr" minDur="5" maxDur="60" next="81"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" next="4 6 0 2" earlyTarget="signout_0_3si_4o"/>
+    <phase duration="10" state="rrGGrrrrrrGGrrrr" minDur="2" maxDur="60" next="83" earlyTarget="signin_0_3si_1o"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" next="4 6 0 2" earlyTarget="signout_0_3si_1o"/>
+    <phase duration="10" state="rrGGrrrrrrGGrrrr" minDur="2" maxDur="60" next="85" earlyTarget="signin_0_3si_3o"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" next="4 6 0 2" earlyTarget="signout_0_3si_3o"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" earlyTarget="signin_0_4si_1o"/>
+    <phase duration="10" state="GGggrrrrGGggrrrr" minDur="5" maxDur="60" next="88"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" next="4 6 0 2" earlyTarget="signout_0_4si_1o"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" earlyTarget="signin_0_4si_3o"/>
+    <phase duration="10" state="GGggrrrrGGggrrrr" minDur="5" maxDur="60" next="91"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" next="4 6 0 2" earlyTarget="signout_0_4si_3o"/>
+    <phase duration="10" state="rrGGrrrrrrGGrrrr" minDur="2" maxDur="60" next="93" earlyTarget="signin_0_4si_2o"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" next="4 6 0 2" earlyTarget="signout_0_4si_2o"/>
+    <phase duration="10" state="rrGGrrrrrrGGrrrr" minDur="2" maxDur="60" next="95" earlyTarget="signin_0_4si_4o"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" next="4 6 0 2" earlyTarget="signout_0_4si_4o"/>
+    <phase duration="10" state="rrrrGGggrrrrGGgg" minDur="2" maxDur="60" next="97" earlyTarget="signin_0_1si_3o"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" next="6 0 2 4" earlyTarget="signout_0_1si_3o"/>
+    <phase duration="10" state="rrrrGGggrrrrGGgg" minDur="2" maxDur="60" next="99" earlyTarget="signin_0_1si_2o"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" next="6 0 2 4" earlyTarget="signout_0_1si_2o"/>
+    <phase duration="3" state="rrrryyggrrrryygg" earlyTarget="signin_0_1si_4o"/>
+    <phase duration="10" state="rrrrrrGGrrrrrrGG" minDur="2" maxDur="60" next="102"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" next="6 0 2 4" earlyTarget="signout_0_1si_4o"/>
+    <phase duration="3" state="rrrryyggrrrryygg" earlyTarget="signin_0_1si_1o"/>
+    <phase duration="10" state="rrrrrrGGrrrrrrGG" minDur="2" maxDur="60" next="105"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" next="6 0 2 4" earlyTarget="signout_0_1si_1o"/>
+    <phase duration="10" state="rrrrGGggrrrrGGgg" minDur="2" maxDur="60" next="107" earlyTarget="signin_0_2si_4o"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" next="6 0 2 4" earlyTarget="signout_0_2si_4o"/>
+    <phase duration="10" state="rrrrGGggrrrrGGgg" minDur="2" maxDur="60" next="109" earlyTarget="signin_0_2si_1o"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" next="6 0 2 4" earlyTarget="signout_0_2si_1o"/>
+    <phase duration="3" state="rrrryyggrrrryygg" earlyTarget="signin_0_2si_3o"/>
+    <phase duration="10" state="rrrrrrGGrrrrrrGG" minDur="2" maxDur="60" next="112"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" next="6 0 2 4" earlyTarget="signout_0_2si_3o"/>
+    <phase duration="3" state="rrrryyggrrrryygg" earlyTarget="signin_0_2si_2o"/>
+    <phase duration="10" state="rrrrrrGGrrrrrrGG" minDur="2" maxDur="60" next="115"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" next="6 0 2 4" earlyTarget="signout_0_2si_2o"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" earlyTarget="signin_0_3si_2o"/>
+    <phase duration="10" state="GGggrrrrGGggrrrr" minDur="5" maxDur="60" next="118"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" next="6 0 2 4" earlyTarget="signout_0_3si_2o"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" earlyTarget="signin_0_3si_4o"/>
+    <phase duration="10" state="GGggrrrrGGggrrrr" minDur="5" maxDur="60" next="121"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" next="6 0 2 4" earlyTarget="signout_0_3si_4o"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" earlyTarget="signin_0_3si_1o"/>
+    <phase duration="10" state="rrGGrrrrrrGGrrrr" minDur="5" maxDur="60" next="124"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" next="6 0 2 4" earlyTarget="signout_0_3si_1o"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" earlyTarget="signin_0_3si_3o"/>
+    <phase duration="10" state="rrGGrrrrrrGGrrrr" minDur="5" maxDur="60" next="127"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" next="6 0 2 4" earlyTarget="signout_0_3si_3o"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" earlyTarget="signin_0_4si_1o"/>
+    <phase duration="10" state="GGggrrrrGGggrrrr" minDur="5" maxDur="60" next="130"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" next="6 0 2 4" earlyTarget="signout_0_4si_1o"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" earlyTarget="signin_0_4si_3o"/>
+    <phase duration="10" state="GGggrrrrGGggrrrr" minDur="5" maxDur="60" next="133"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" next="6 0 2 4" earlyTarget="signout_0_4si_3o"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" earlyTarget="signin_0_4si_2o"/>
+    <phase duration="10" state="rrGGrrrrrrGGrrrr" minDur="5" maxDur="60" next="136"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" next="6 0 2 4" earlyTarget="signout_0_4si_2o"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" earlyTarget="signin_0_4si_4o"/>
+    <phase duration="10" state="rrGGrrrrrrGGrrrr" minDur="5" maxDur="60" next="139"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" next="6 0 2 4" earlyTarget="signout_0_4si_4o"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" earlyTarget="signin_0_1si_3o"/>
+    <phase duration="10" state="rrrrGGggrrrrGGgg" minDur="5" maxDur="60" next="142"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" next="0 2 4 6" earlyTarget="signout_0_1si_3o"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" earlyTarget="signin_0_1si_2o"/>
+    <phase duration="10" state="rrrrGGggrrrrGGgg" minDur="5" maxDur="60" next="145"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" next="0 2 4 6" earlyTarget="signout_0_1si_2o"/>
+    <phase duration="10" state="rrrrrrGGrrrrrrGG" minDur="2" maxDur="60" next="147" earlyTarget="signin_0_1si_4o"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" next="0 2 4 6" earlyTarget="signout_0_1si_4o"/>
+    <phase duration="10" state="rrrrrrGGrrrrrrGG" minDur="2" maxDur="60" next="149" earlyTarget="signin_0_1si_1o"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" next="0 2 4 6" earlyTarget="signout_0_1si_1o"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" earlyTarget="signin_0_2si_4o"/>
+    <phase duration="10" state="rrrrGGggrrrrGGgg" minDur="5" maxDur="60" next="152"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" next="0 2 4 6" earlyTarget="signout_0_2si_4o"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" earlyTarget="signin_0_2si_1o"/>
+    <phase duration="10" state="rrrrGGggrrrrGGgg" minDur="5" maxDur="60" next="155"/>
+    <phase duration="3" state="rrrryyyyrrrryyyy" next="0 2 4 6" earlyTarget="signout_0_2si_1o"/>
+    <phase duration="10" state="rrrrrrGGrrrrrrGG" minDur="2" maxDur="60" next="157" earlyTarget="signin_0_2si_3o"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" next="0 2 4 6" earlyTarget="signout_0_2si_3o"/>
+    <phase duration="10" state="rrrrrrGGrrrrrrGG" minDur="2" maxDur="60" next="159" earlyTarget="signin_0_2si_2o"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" next="0 2 4 6" earlyTarget="signout_0_2si_2o"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" earlyTarget="signin_0_3si_2o"/>
+    <phase duration="10" state="GGggrrrrGGggrrrr" minDur="5" maxDur="60" next="162"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" next="0 2 4 6" earlyTarget="signout_0_3si_2o"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" earlyTarget="signin_0_3si_4o"/>
+    <phase duration="10" state="GGggrrrrGGggrrrr" minDur="5" maxDur="60" next="165"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" next="0 2 4 6" earlyTarget="signout_0_3si_4o"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" earlyTarget="signin_0_3si_1o"/>
+    <phase duration="10" state="rrGGrrrrrrGGrrrr" minDur="5" maxDur="60" next="168"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" next="0 2 4 6" earlyTarget="signout_0_3si_1o"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" earlyTarget="signin_0_3si_3o"/>
+    <phase duration="10" state="rrGGrrrrrrGGrrrr" minDur="5" maxDur="60" next="171"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" next="0 2 4 6" earlyTarget="signout_0_3si_3o"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" earlyTarget="signin_0_4si_1o"/>
+    <phase duration="10" state="GGggrrrrGGggrrrr" minDur="5" maxDur="60" next="174"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" next="0 2 4 6" earlyTarget="signout_0_4si_1o"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" earlyTarget="signin_0_4si_3o"/>
+    <phase duration="10" state="GGggrrrrGGggrrrr" minDur="5" maxDur="60" next="177"/>
+    <phase duration="3" state="yyyyrrrryyyyrrrr" next="0 2 4 6" earlyTarget="signout_0_4si_3o"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" earlyTarget="signin_0_4si_2o"/>
+    <phase duration="10" state="rrGGrrrrrrGGrrrr" minDur="5" maxDur="60" next="180"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" next="0 2 4 6" earlyTarget="signout_0_4si_2o"/>
+    <phase duration="3" state="rrrrrryyrrrrrryy" earlyTarget="signin_0_4si_4o"/>
+    <phase duration="10" state="rrGGrrrrrrGGrrrr" minDur="5" maxDur="60" next="183"/>
+    <phase duration="3" state="rryyrrrrrryyrrrr" next="0 2 4 6" earlyTarget="signout_0_4si_4o"/>
+    <param key="show-detectors" value="true"/>
+    <condition id="signin_0_1si_3o" value="8 > z:signin_0_1si_3o_0 or 8 > z:signin_0_1si_3o_1"/>
+    <condition id="signout_0_1si_3o" value="6 > z:signout_0_3o_0"/>
+    <condition id="signin_0_1si_2o" value="8 > z:signin_0_1si_2o_0 or 8 > z:signin_0_1si_2o_1"/>
+    <condition id="signout_0_1si_2o" value="6 > z:signout_0_2o_0"/>
+    <condition id="signin_0_1si_4o" value="8 > z:signin_0_1si_4o_0 or 8 > z:signin_0_1si_4o_1"/>
+    <condition id="signout_0_1si_4o" value="6 > z:signout_0_4o_0"/>
+    <condition id="signin_0_1si_1o" value="8 > z:signin_0_1si_1o_0 or 8 > z:signin_0_1si_1o_1"/>
+    <condition id="signout_0_1si_1o" value="6 > z:signout_0_1o_0"/>
+    <condition id="signin_0_2si_4o" value="8 > z:signin_0_2si_4o_0 or 8 > z:signin_0_2si_4o_1"/>
+    <condition id="signout_0_2si_4o" value="6 > z:signout_0_4o_0"/>
+    <condition id="signin_0_2si_1o" value="8 > z:signin_0_2si_1o_0 or 8 > z:signin_0_2si_1o_1"/>
+    <condition id="signout_0_2si_1o" value="6 > z:signout_0_1o_0"/>
+    <condition id="signin_0_2si_3o" value="8 > z:signin_0_2si_3o_0 or 8 > z:signin_0_2si_3o_1"/>
+    <condition id="signout_0_2si_3o" value="6 > z:signout_0_3o_0"/>
+    <condition id="signin_0_2si_2o" value="8 > z:signin_0_2si_2o_0 or 8 > z:signin_0_2si_2o_1"/>
+    <condition id="signout_0_2si_2o" value="6 > z:signout_0_2o_0"/>
+    <condition id="signin_0_3si_2o" value="8 > z:signin_0_3si_2o_0 or 8 > z:signin_0_3si_2o_1"/>
+    <condition id="signout_0_3si_2o" value="6 > z:signout_0_2o_0"/>
+    <condition id="signin_0_3si_4o" value="8 > z:signin_0_3si_4o_0 or 8 > z:signin_0_3si_4o_1"/>
+    <condition id="signout_0_3si_4o" value="6 > z:signout_0_4o_0"/>
+    <condition id="signin_0_3si_1o" value="8 > z:signin_0_3si_1o_0 or 8 > z:signin_0_3si_1o_1"/>
+    <condition id="signout_0_3si_1o" value="6 > z:signout_0_1o_0"/>
+    <condition id="signin_0_3si_3o" value="8 > z:signin_0_3si_3o_0 or 8 > z:signin_0_3si_3o_1"/>
+    <condition id="signout_0_3si_3o" value="6 > z:signout_0_3o_0"/>
+    <condition id="signin_0_4si_1o" value="8 > z:signin_0_4si_1o_0 or 8 > z:signin_0_4si_1o_1"/>
+    <condition id="signout_0_4si_1o" value="6 > z:signout_0_1o_0"/>
+    <condition id="signin_0_4si_3o" value="8 > z:signin_0_4si_3o_0 or 8 > z:signin_0_4si_3o_1"/>
+    <condition id="signout_0_4si_3o" value="6 > z:signout_0_3o_0"/>
+    <condition id="signin_0_4si_2o" value="8 > z:signin_0_4si_2o_0 or 8 > z:signin_0_4si_2o_1"/>
+    <condition id="signout_0_4si_2o" value="6 > z:signout_0_2o_0"/>
+    <condition id="signin_0_4si_4o" value="8 > z:signin_0_4si_4o_0 or 8 > z:signin_0_4si_4o_1"/>
+    <condition id="signout_0_4si_4o" value="6 > z:signout_0_4o_0"/>
+  </tlLogic>
+</additional>
