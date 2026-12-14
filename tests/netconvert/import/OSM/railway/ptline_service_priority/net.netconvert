@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-14T18:01:14.152242+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-14T18:09:37.401810+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c1429
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -77,28 +77,28 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <edge id="-200" from="21" to="20" priority="11" type="highway.secondary">
         <lane id="-200_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="1355.19" shape="1355.19,890.69 -0.00,890.69"/>
     </edge>
-    <edge id="100" from="1" to="2" priority="4" type="railway.rail" routingType="4" spreadType="center" shape="102.51,333.41 271.93,333.41 441.34,333.41" bidi="-100">
+    <edge id="100" from="1" to="2" priority="4" type="railway.rail" routingType="4:commuter+high_speed+long_distance+regional" spreadType="center" shape="102.51,333.41 271.93,333.41 441.34,333.41" bidi="-100">
         <lane id="100_0" index="0" allow="rail" speed="33.33" length="338.83" shape="102.51,333.41 271.93,333.41 439.26,333.41"/>
     </edge>
-    <edge id="101" from="2" to="7" priority="4" type="railway.rail" routingType="4" spreadType="center" shape="441.34,333.41 739.15,555.68 1119.02,333.41" bidi="-101">
+    <edge id="101" from="2" to="7" priority="4" type="railway.rail" routingType="4:regional" spreadType="center" shape="441.34,333.41 739.15,555.68 1119.02,333.41" bidi="-101">
         <lane id="101_0" index="0" allow="rail" speed="27.78" length="811.73" shape="450.88,340.53 739.15,555.68 1105.74,341.18"/>
     </edge>
-    <edge id="102" from="2" to="7" priority="4" type="railway.rail" routingType="4" spreadType="center" shape="441.34,333.41 759.66,444.54 1119.02,333.41" bidi="-102">
+    <edge id="102" from="2" to="7" priority="4" type="railway.rail" routingType="4:long_distance" spreadType="center" shape="441.34,333.41 759.66,444.54 1119.02,333.41" bidi="-102">
         <lane id="102_0" index="0" allow="rail" speed="55.56" length="713.31" shape="452.58,337.33 759.66,444.54 1104.32,337.95"/>
     </edge>
-    <edge id="103" from="2" to="7" priority="4" type="railway.rail" routingType="4" spreadType="center" shape="441.34,333.41 780.18,333.41 1119.02,333.41" bidi="-103">
+    <edge id="103" from="2" to="7" priority="4" type="railway.rail" routingType="4:high_speed" spreadType="center" shape="441.34,333.41 780.18,333.41 1119.02,333.41" bidi="-103">
         <lane id="103_0" index="0" allow="rail" speed="69.44" length="677.68" shape="453.43,333.41 780.18,333.41 1106.93,333.41"/>
     </edge>
-    <edge id="104" from="2" to="7" priority="4" type="railway.rail" routingType="4" spreadType="center" shape="441.34,333.41 800.70,222.27 1119.02,333.41" bidi="-104">
+    <edge id="104" from="2" to="7" priority="4" type="railway.rail" routingType="4:commuter" spreadType="center" shape="441.34,333.41 800.70,222.27 1119.02,333.41" bidi="-104">
         <lane id="104_0" index="0" allow="rail" speed="22.22" length="713.32" shape="456.04,328.86 800.70,222.27 1107.78,329.49"/>
     </edge>
     <edge id="105" from="2" to="7" priority="4" type="railway.rail" routingType="4" spreadType="center" shape="441.34,333.41 821.21,111.14 1119.02,333.41" bidi="-105">
         <lane id="105_0" index="0" allow="rail" speed="33.33" length="811.73" shape="459.34,322.88 821.21,111.14 1107.00,324.44"/>
     </edge>
-    <edge id="106" from="2" to="7" priority="4" type="railway.rail" routingType="4" spreadType="center" shape="441.34,333.41 841.73,0.00 1119.02,333.41" bidi="-106">
+    <edge id="106" from="2" to="7" priority="4" type="railway.rail" routingType="4:long_distance+regional" spreadType="center" shape="441.34,333.41 841.73,0.00 1119.02,333.41" bidi="-106">
         <lane id="106_0" index="0" allow="rail" speed="44.44" length="954.68" shape="457.37,320.07 841.73,0.00 1109.43,321.87"/>
     </edge>
-    <edge id="107" from="7" to="8" priority="4" type="railway.rail" routingType="4" spreadType="center" shape="1119.02,333.41 1288.44,333.41 1457.85,333.41" bidi="-107">
+    <edge id="107" from="7" to="8" priority="4" type="railway.rail" routingType="4:commuter+high_speed+long_distance+regional" spreadType="center" shape="1119.02,333.41 1288.44,333.41 1457.85,333.41" bidi="-107">
         <lane id="107_0" index="0" allow="rail" speed="33.33" length="338.83" shape="1121.27,333.41 1288.44,333.41 1457.85,333.41"/>
     </edge>
     <edge id="200" from="20" to="21" priority="11" type="highway.secondary">

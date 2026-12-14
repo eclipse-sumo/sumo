@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-14 18:01:39.602691 by Eclipse SUMO gtfs2pt.py v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-14 18:09:51.380924 by Eclipse SUMO gtfs2pt.py v1_29_0+0377-6ddbd5f8c13b
 <configuration>
     <merged-csv value="data.csv"/>
     <vtype-output value="vehtypes.xml"/>
@@ -14,7 +14,7 @@
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <route id="t_cat_comm" edges="start track_ld end">
+    <route id="t_cat_comm" edges="start track_comm end">
         <stop busStop="t_cat_comm.0" duration="00:00:10" until="00:00:00"/> <!-- StationA -->
         <stop busStop="t_cat_comm.1" duration="00:00:10" until="00:05:00"/> <!-- StationB -->
     </route>
@@ -22,7 +22,7 @@
         <stop busStop="t_cat_comm.0" duration="00:00:10" until="00:00:00"/> <!-- StationA -->
         <stop busStop="t_cat_comm.1" duration="00:00:10" until="00:05:00"/> <!-- StationB -->
     </route>
-    <route id="t_ext_reg" edges="start track_ld end">
+    <route id="t_ext_reg" edges="start track_reg end">
         <stop busStop="t_cat_comm.0" duration="00:00:10" until="00:00:00"/> <!-- StationA -->
         <stop busStop="t_cat_comm.1" duration="00:00:10" until="00:05:00"/> <!-- StationB -->
     </route>
@@ -34,7 +34,7 @@
         <stop busStop="t_cat_comm.0" duration="00:00:10" until="00:00:00"/> <!-- StationA -->
         <stop busStop="t_cat_comm.1" duration="00:00:10" until="00:05:00"/> <!-- StationB -->
     </route>
-    <route id="t_name_rb" edges="start track_ld end">
+    <route id="t_name_rb" edges="start track_reg end">
         <stop busStop="t_cat_comm.0" duration="00:00:10" until="00:00:00"/> <!-- StationA -->
         <stop busStop="t_cat_comm.1" duration="00:00:10" until="00:05:00"/> <!-- StationB -->
     </route>
