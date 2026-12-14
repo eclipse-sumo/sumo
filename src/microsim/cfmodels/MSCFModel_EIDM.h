@@ -289,6 +289,10 @@ private:
          * @param[in] attrs XML attributes describing the current state
          */
         void loadState(const SUMOSAXAttributes& attrs);
+
+        VehicleVariables* clone() const override {
+            return new VehicleVariables(*this);
+        }
     };
 
 private:
