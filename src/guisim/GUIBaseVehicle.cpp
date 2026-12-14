@@ -269,7 +269,7 @@ GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdShowStops(FXObject*, FXSelector, v
         }
         const MSBaseVehicle& vehicle = static_cast<GUIBaseVehicle*>(myObject)->getVehicle();
         vehicleID = vehicle.getID();
-        nPastStops = vehicle.getPastStops().size();
+        nPastStops = (int)vehicle.getPastStops().size();
         stops.reserve(nPastStops + vehicle.getStops().size());
         for (const auto& stop : vehicle.getPastStops()) {
             stops.emplace_back(stop, TL("Completed"));
