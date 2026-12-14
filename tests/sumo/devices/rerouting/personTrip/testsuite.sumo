@@ -207,3 +207,6 @@ carNoRoute
 pt_looped_need_transfer
 car_between_stops
 errors
+
+# inherit person modes and vTypes defaults for personTrip
+person_modes
