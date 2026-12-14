@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-14T18:07:29.755551+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-14T18:20:35.704186+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -54,36 +54,36 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep time="1.00">
         <vehicle id="downhill_brake" speed="9.80" signals="0"/>
-        <vehicle id="downhill_phem" speed="15.00" signals="0"/>
+        <vehicle id="downhill_phem" speed="15.00" signals="8"/>
         <vehicle id="level_brake" speed="17.19" signals="0"/>
         <vehicle id="level_coast" speed="9.80" signals="0"/>
         <vehicle id="uphill_coast" speed="17.19" signals="0"/>
     </timestep>
     <timestep time="2.00">
-        <vehicle id="downhill_brake" speed="9.60" signals="0"/>
-        <vehicle id="downhill_phem" speed="15.00" signals="0"/>
-        <vehicle id="level_brake" speed="16.59" signals="0"/>
+        <vehicle id="downhill_brake" speed="9.60" signals="8"/>
+        <vehicle id="downhill_phem" speed="15.00" signals="8"/>
+        <vehicle id="level_brake" speed="16.59" signals="8"/>
         <vehicle id="level_coast" speed="9.60" signals="0"/>
         <vehicle id="uphill_coast" speed="16.59" signals="0"/>
     </timestep>
     <timestep time="3.00">
-        <vehicle id="downhill_brake" speed="9.40" signals="0"/>
-        <vehicle id="downhill_phem" speed="15.00" signals="0"/>
-        <vehicle id="level_brake" speed="15.99" signals="0"/>
+        <vehicle id="downhill_brake" speed="9.40" signals="8"/>
+        <vehicle id="downhill_phem" speed="15.00" signals="8"/>
+        <vehicle id="level_brake" speed="15.99" signals="8"/>
         <vehicle id="level_coast" speed="9.40" signals="0"/>
         <vehicle id="uphill_coast" speed="15.99" signals="0"/>
     </timestep>
     <timestep time="4.00">
-        <vehicle id="downhill_brake" speed="9.20" signals="0"/>
-        <vehicle id="downhill_phem" speed="15.00" signals="0"/>
-        <vehicle id="level_brake" speed="15.39" signals="0"/>
+        <vehicle id="downhill_brake" speed="9.20" signals="8"/>
+        <vehicle id="downhill_phem" speed="15.00" signals="8"/>
+        <vehicle id="level_brake" speed="15.39" signals="8"/>
         <vehicle id="level_coast" speed="9.20" signals="0"/>
         <vehicle id="uphill_coast" speed="15.39" signals="0"/>
     </timestep>
     <timestep time="5.00">
-        <vehicle id="downhill_brake" speed="9.00" signals="0"/>
-        <vehicle id="downhill_phem" speed="15.00" signals="0"/>
-        <vehicle id="level_brake" speed="14.79" signals="0"/>
+        <vehicle id="downhill_brake" speed="9.00" signals="8"/>
+        <vehicle id="downhill_phem" speed="15.00" signals="8"/>
+        <vehicle id="level_brake" speed="14.79" signals="8"/>
         <vehicle id="level_coast" speed="9.00" signals="0"/>
         <vehicle id="uphill_coast" speed="14.79" signals="0"/>
     </timestep>
