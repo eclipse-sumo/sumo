@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:56:02 by Eclipse SUMO netconvert Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-14T18:50:22.683498+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c1429
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="input_plain.nod.xml"/>
@@ -34,7 +34,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <ignore-errors.edge-type value="true"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -95,10 +95,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <junction id="2694740947" type="dead_end" x="0.17" y="17.08" incLanes="188386313#1_0 188386313#1_1 188386313#1_2 188386313#1_3" intLanes="" shape="-0.42,24.25 0.43,13.89"/>
     <junction id="4489287308" type="priority" x="104.46" y="25.62" incLanes="882389494_0 882389494_1 882389494_2 882389494_3" intLanes="" shape="107.85,33.12 108.70,22.75 105.75,21.68 103.94,19.98 102.75,19.29 100.99,18.91 99.70,34.66 102.73,34.33 104.82,33.44 106.10,33.14">
-        <request index="0" response="0000" foes="0000"/>
-        <request index="1" response="0000" foes="0000"/>
-        <request index="2" response="0000" foes="0000"/>
-        <request index="3" response="0000" foes="0000"/>
+        <request index="0" response="00010" foes="00010"/>
+        <request index="1" response="00000" foes="00001"/>
+        <request index="2" response="00000" foes="00000"/>
+        <request index="3" response="00000" foes="00000"/>
+        <request index="4" response="00000" foes="00000"/>
     </junction>
     <junction id="cluster_21487242_2264199819_6583929458_6583929462_#2more" type="priority" x="46.59" y="0.00" incLanes="340498988#0_0 340498988#0_1 340498988#0_2 340498988#0_3 340498988#0_4" intLanes="" shape="47.51,30.39 48.79,14.65 46.76,14.72 45.29,15.19 42.92,16.53 41.45,17.01 39.41,17.08 38.57,27.44 41.93,28.29 44.15,29.54 45.54,30.07">
         <request index="0" response="000" foes="000"/>
@@ -115,9 +116,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="340498988#0" to="188386313#1" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from="340498988#0" to="188386313#1" fromLane="3" toLane="2" dir="s" state="M"/>
     <connection from="340498988#0" to="188386313#1" fromLane="4" toLane="3" dir="s" state="M"/>
-    <connection from="882389494" to="340498988#0" fromLane="2" toLane="1" dir="s" state="M"/>
-    <connection from="882389494" to="340498988#0" fromLane="2" toLane="2" dir="s" state="M"/>
-    <connection from="882389494" to="340498988#0" fromLane="2" toLane="3" dir="s" state="M"/>
-    <connection from="882389494" to="340498988#0" fromLane="3" toLane="4" dir="s" state="M"/>
+    <connection from="882389494" to="340498988#0" fromLane="1" toLane="1" dir="s" state="m"/>
+    <connection from="882389494" to="340498988#0" fromLane="2" toLane="1" keepClear="0" dir="s" state="M"/>
+    <connection from="882389494" to="340498988#0" fromLane="2" toLane="2" keepClear="0" dir="s" state="M"/>
+    <connection from="882389494" to="340498988#0" fromLane="2" toLane="3" keepClear="0" dir="s" state="M"/>
+    <connection from="882389494" to="340498988#0" fromLane="3" toLane="4" keepClear="0" dir="s" state="M"/>
 
 </net>

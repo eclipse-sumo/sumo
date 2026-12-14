@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-14T18:48:52.552825+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-14T18:50:19.653368+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c1429
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -104,8 +104,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="2" response="000" foes="000"/>
     </junction>
     <junction id="case_b" type="priority" x="50.00" y="150.00" incLanes="b_in_right_0 b_in_left_0" intLanes="" shape="43.82,150.00 43.82,143.60 41.47,143.65 39.73,143.76 38.29,143.86 36.86,143.86 35.15,143.70 32.85,143.31 32.22,146.44 35.12,147.04 37.40,147.55 39.07,147.96 40.12,148.29 40.55,148.52 40.37,148.66 41.00,151.80">
-        <request index="0" response="00" foes="00"/>
-        <request index="1" response="00" foes="00"/>
+        <request index="0" response="000" foes="100"/>
+        <request index="1" response="000" foes="100"/>
+        <request index="2" response="011" foes="011"/>
     </junction>
     <junction id="case_c" type="priority" x="50.00" y="100.00" incLanes="c_in_0 c_in_1" intLanes="" shape="59.00,101.80 59.63,98.66 59.88,98.29 60.93,97.96 62.60,97.55 64.88,97.04 67.78,96.44 67.15,93.31 64.85,93.70 63.14,93.86 61.71,93.86 60.27,93.76 58.53,93.65 56.18,93.60 56.18,100.00 57.29,100.39 57.60,100.78 57.91,101.19 58.34,101.55">
         <request index="0" response="00" foes="00"/>
@@ -123,17 +124,18 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="d0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-9.60"/>
     <junction id="d1" type="dead_end" x="100.00" y="0.00" incLanes="d_out_0 d_out_1" intLanes="" shape="100.00,-6.40 100.00,0.00"/>
 
-    <connection from="a_in" to="a_out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="a_in" to="a_out" fromLane="1" toLane="0" dir="s" state="M"/>
     <connection from="a_in" to="a_out" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from="a_in" to="a_out" fromLane="1" toLane="2" dir="s" state="M"/>
-    <connection from="b_in_left" to="b_out" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from="b_in_left" to="b_out" fromLane="0" toLane="1" dir="s" state="m"/>
     <connection from="b_in_right" to="b_out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="b_in_right" to="b_out" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from="c2_in" to="c2_out_right" fromLane="0" toLane="0" dir="R" state="M"/>
-    <connection from="c2_in" to="c2_out_left" fromLane="1" toLane="0" dir="s" state="M"/>
-    <connection from="c_in" to="c_out_right" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="c2_in" to="c2_out_left" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="c_in" to="c_out_right" fromLane="1" toLane="0" dir="s" state="M"/>
     <connection from="c_in" to="c_out_left" fromLane="1" toLane="0" dir="s" state="M"/>
     <connection from="d_in" to="d_out" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from="d_in" to="d_out" fromLane="1" toLane="1" dir="s" state="Z"/>
+    <connection from="d_in" to="d_out" fromLane="0" toLane="1" dir="s" state="Z"/>
     <connection from="d_in" to="d_out" fromLane="2" toLane="1" dir="s" state="Z"/>
 
 </net>
