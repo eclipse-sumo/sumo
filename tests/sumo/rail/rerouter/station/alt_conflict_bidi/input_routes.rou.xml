@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="train" length="50.00" vClass="rail"/>
+    <vType id="train_oncoming" length="50.00" maxSpeed="10.00" vClass="rail"/>
+    <route id="r_main" edges="E0 E1 E2 E3 E4 E5 E6 E7 E8 E9 E10"/>
+    <route id="r_oncoming" edges="-E10c -E9c -E8c -E7c -E6b -E5b -E4.1b -E4b -E3x -E0x"/>
+</routes>
