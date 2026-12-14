@@ -488,27 +488,33 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
 
     <tlLogic id="1" type="static" programID="0" offset="0">
-        <phase duration="37" state="rrrrrgGGGgrrrrrgGGGgGrGr"/>
+        <phase duration="31" state="rrrrrgGGGgrrrrrgGGGgGrGr"/>
         <phase duration="5"  state="rrrrrgGGGgrrrrrgGGGgrrrr"/>
+        <phase duration="6"  state="rrrrrGGGGgrrrrrGGGGgrrrr"/>
         <phase duration="3"  state="rrrrryyyyyrrrrryyyyyrrrr"/>
-        <phase duration="37" state="gGGGgrrrrrgGGGgrrrrrrGrG"/>
+        <phase duration="31" state="gGGGgrrrrrgGGGgrrrrrrGrG"/>
         <phase duration="5"  state="gGGGgrrrrrgGGGgrrrrrrrrr"/>
+        <phase duration="6"  state="GGGGgrrrrrGGGGgrrrrrrrrr"/>
         <phase duration="3"  state="yyyyyrrrrryyyyyrrrrrrrrr"/>
     </tlLogic>
     <tlLogic id="2" type="static" programID="0" offset="0">
-        <phase duration="37" state="gGGGgrrrrrgGGGgrrrrrrGrG"/>
+        <phase duration="31" state="gGGGgrrrrrgGGGgrrrrrrGrG"/>
         <phase duration="5"  state="gGGGgrrrrrgGGGgrrrrrrrrr"/>
+        <phase duration="6"  state="GGGGgrrrrrGGGGgrrrrrrrrr"/>
         <phase duration="3"  state="yyyyyrrrrryyyyyrrrrrrrrr"/>
-        <phase duration="37" state="rrrrrgGGGgrrrrrgGGGgGrGr"/>
+        <phase duration="31" state="rrrrrgGGGgrrrrrgGGGgGrGr"/>
         <phase duration="5"  state="rrrrrgGGGgrrrrrgGGGgrrrr"/>
+        <phase duration="6"  state="rrrrrGGGGgrrrrrGGGGgrrrr"/>
         <phase duration="3"  state="rrrrryyyyyrrrrryyyyyrrrr"/>
     </tlLogic>
     <tlLogic id="4" type="static" programID="0" offset="0">
-        <phase duration="37" state="rrrrrgGGGgrrrrrgGGGgGrGr"/>
+        <phase duration="31" state="rrrrrgGGGgrrrrrgGGGgGrGr"/>
         <phase duration="5"  state="rrrrrgGGGgrrrrrgGGGgrrrr"/>
+        <phase duration="6"  state="rrrrrGGGGgrrrrrGGGGgrrrr"/>
         <phase duration="3"  state="rrrrryyyyyrrrrryyyyyrrrr"/>
-        <phase duration="37" state="gGGGgrrrrrgGGGgrrrrrrGrG"/>
+        <phase duration="31" state="gGGGgrrrrrgGGGgrrrrrrGrG"/>
         <phase duration="5"  state="gGGGgrrrrrgGGGgrrrrrrrrr"/>
+        <phase duration="6"  state="GGGGgrrrrrGGGGgrrrrrrrrr"/>
         <phase duration="3"  state="yyyyyrrrrryyyyyrrrrrrrrr"/>
     </tlLogic>
 
