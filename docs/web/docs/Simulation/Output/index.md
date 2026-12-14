@@ -130,6 +130,8 @@ Getting output for each junction can be streamlined by setting edgeData attribut
   about vehicle
   [stops](../../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#stops_and_waypoints)
   and loading/unloading of persons and containers
+- [waiting output](WaitingOutput.md): information
+  about unplanned vehicle waiting episodes, their reasons, and blocking objects
 - [battery usage](../../Models/Electric.md#battery-output):
   information about battery state for electric vehicles
 - [collision output](Collisions.md):

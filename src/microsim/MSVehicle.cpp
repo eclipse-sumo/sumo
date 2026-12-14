@@ -63,6 +63,7 @@
 #include <microsim/devices/MSDevice_ElecHybrid.h>
 #include <microsim/devices/MSDevice_GLOSA.h>
 #include <microsim/output/MSStopOut.h>
+#include <microsim/output/MSWaitingOut.h>
 #include <microsim/trigger/MSChargingStation.h>
 #include <microsim/trigger/MSOverheadWire.h>
 #include <microsim/traffic_lights/MSTrafficLightLogic.h>
@@ -4297,15 +4298,26 @@ MSVehicle::setBrakingSignals(double vNext) {
 
 
 void
-MSVehicle::updateWaitingTime(double vNext) {
+MSVehicle::updateWaitingTime(double vNext, double vSafe) {
+    const SUMOTime prevWaitingTime = myWaitingTime;
     if (vNext <= SUMO_const_haltingSpeed && (!isStopped() || isIdling()) && myAcceleration <= accelThresholdForWaiting())  {
         myWaitingTime += DELTA_T;
         myWaitingTimeCollector.passTime(DELTA_T, true);
+        if (MSWaitingOut::active()) {
+            if (prevWaitingTime == 0) {
+                MSWaitingOut::getInstance()->waitingStarted(this, SIMSTEP, vSafe);
+            } else {
+                MSWaitingOut::getInstance()->waitingContinued(this, SIMSTEP, vSafe);
+            }
+        }
     } else {
         myWaitingTime = 0;
         myWaitingTimeCollector.passTime(DELTA_T, false);
         if (hasInfluencer()) {
             getInfluencer().setExtraImpatience(0);
+        }
+        if (prevWaitingTime > 0 && MSWaitingOut::active()) {
+            MSWaitingOut::getInstance()->waitingEnded(this, SIMSTEP);
         }
     }
 }
@@ -4776,7 +4788,7 @@ MSVehicle::executeMove() {
         myLane = myLane->getParallelOpposite();
     }
     updateState(vNext);
-    updateWaitingTime(vNext);
+    updateWaitingTime(vNext, vSafe);
 
     // Lanes, which the vehicle touched at some moment of the executed simstep
     std::vector<MSLane*> passedLanes;
@@ -5941,6 +5953,9 @@ MSVehicle::leaveLane(const MSMoveReminder::Notification reason, const MSLane* ap
     if (reason >= MSMoveReminder::NOTIFICATION_TELEPORT) {
         myAmOnNet = false;
         myWaitingTime = 0;
+        if (MSWaitingOut::active()) {
+            MSWaitingOut::getInstance()->waitingEnded(this, SIMSTEP);
+        }
     }
     if (reason != MSMoveReminder::NOTIFICATION_PARKING && resumeFromStopping()) {
         myStopDist = std::numeric_limits<double>::max();
