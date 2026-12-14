@@ -1,14 +1,2 @@
-Warning: No connection between edge 'C2C1' and edge ':C0_10' found.
-Warning: No connection between edge 'D1D2' and edge ':C0_10' found.
-Warning: No connection between edge 'D1C1' and edge ':C0_10' found.
-Warning: No connection between edge 'A0B0' and edge ':C0_6' found.
-Warning: No connection between edge 'A0B0' and edge ':C0_7' found.
-Warning: No connection between edge 'B0C0' and edge ':C0_10' found.
-Warning: No connection between edge 'B0C0' and edge ':C0_10' found.
-Warning: No connection between edge ':C0_7' and edge ':C0_10' found.
-Warning: No connection between edge ':C0_10' and edge ':C0_10' found.
-Warning: No connection between edge ':C0_10' and edge ':C0_7' found.
-Warning: No connection between edge 'C2C1' and edge ':C0_10' found.
-Warning: No connection between edge 'C2C1' and edge ':C0_10' found.
 Warning: Vehicle 'simulation.findRoute' is not allowed on destination edge ':C0_10'.
 Warning: No connection between edge 'C2C1' and edge ':C0_10' found.
