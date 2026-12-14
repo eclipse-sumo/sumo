@@ -47,9 +47,8 @@ import gtfsutils  # noqa
 from gtfsutils import OSM2SUMO_MODES, GTFS2OSM_MODES, SUMO_DECEL  # noqa
 
 
-def get_options(args=None):
+def add_mapping_options(ap, include_gtfs_only=True):
     HALF_CPUS = os.cpu_count() // 2 if os.cpu_count() is not None else 1
-    ap = gtfs2fcd.add_options()
     # ----------------------- general options ---------------------------------
     ap.add_argument("-n", "--network", category="input", required=True, type=ap.net_file,
                     help="sumo network to use")
@@ -94,25 +93,28 @@ def get_options(args=None):
                     help="Warn about detours where path distance exceeds airline distance by factor FLOAT")
     ap.add_argument("--remove-detour-factor", default=0, type=float, dest="detourRemoveFactor",
                     help="Disable trips with implausible routes (path distance exceeds airline distance by factor FLOAT)")  # noqa
-    ap.add_argument("--use-gtfs-stopids", action="store_true", default=False, category="input",
-                    help="use stop identifiers from GTFS for readability")
+    if include_gtfs_only:
+        ap.add_argument("--use-gtfs-stopids", action="store_true", default=False, category="input",
+                        help="use stop identifiers from GTFS for readability")
     # ----------------------- fcd options -------------------------------------
     ap.add_argument("--network-split", category="input",
                     help="directory to write generated networks to")
-    ap.add_argument("--network-split-vclass", action="store_true", default=True,
-                    help="use the allowed vclass instead of the edge type to split the network (always active, option kept for backward compatibility")  # noqa
+    if include_gtfs_only:
+        ap.add_argument("--network-split-vclass", action="store_true", default=True,
+                        help="use the allowed vclass instead of the edge type to split the network (always active, option kept for backward compatibility")  # noqa
     ap.add_argument("--warn-unmapped", action="store_true", default=False,
                     help="warn about unmapped routes")
-    ap.add_argument("--mapperlib", category="input",
-                    help="mapping library to use (obsolete)")
-    ap.add_argument("--map-output", category="output",
-                    help="directory to write the generated mapping files to")
-    ap.add_argument("--map-output-config", default="conf/output_configuration_template.xml", category="output",
-                    type=ap.file, help="output configuration template for the mapper library")
-    ap.add_argument("--map-input-config", default="conf/input_configuration_template.xml", category="input",
-                    type=ap.file, help="input configuration template for the mapper library")
-    ap.add_argument("--map-parameter", default="conf/parameters_template.xml", category="input", type=ap.file,
-                    help="parameter template for the mapper library")
+    if include_gtfs_only:
+        ap.add_argument("--mapperlib", category="input",
+                        help="mapping library to use (obsolete)")
+        ap.add_argument("--map-output", category="output",
+                        help="directory to write the generated mapping files to")
+        ap.add_argument("--map-output-config", default="conf/output_configuration_template.xml", category="output",
+                        type=ap.file, help="output configuration template for the mapper library")
+        ap.add_argument("--map-input-config", default="conf/input_configuration_template.xml", category="input",
+                        type=ap.file, help="input configuration template for the mapper library")
+        ap.add_argument("--map-parameter", default="conf/parameters_template.xml", category="input", type=ap.file,
+                        help="parameter template for the mapper library")
     ap.add_argument("--poly-output", category="output", type=ap.file,
                     help="file to write the generated polygon files to")
     ap.add_argument("--poi-output", category="output", type=ap.file, dest="poiOut",
@@ -129,38 +131,39 @@ def get_options(args=None):
                     help="maximum distance between stops")
     ap.add_argument("--reversal-penalty", default=1000, type=float, category="input", dest="reversalPenalty",
                     help="travel time penalty for reversal")
-    ap.add_argument("--skip-fcd", action="store_true", default=False,
-                    help="skip generating fcd data")
-    ap.add_argument("--skip-map", action="store_true", default=False,
-                    help="skip network mapping")
-
-    # ----------------------- osm options -------------------------------------
-    ap.add_argument("--osm-routes", category="input", type=ap.route_file, help="osm routes file")
-    ap.add_argument("--warning-output", category="output", type=ap.file,
-                    help="file to write the unmapped elements from gtfs")
-    ap.add_argument("--dua-repair-output", category="output", type=ap.file,
-                    help="file to write the osm routes with errors")
-    ap.add_argument("--repair", help="repair osm routes", action='store_true', category="processing")
+    if include_gtfs_only:
+        ap.add_argument("--skip-fcd", action="store_true", default=False,
+                        help="skip generating fcd data")
+        ap.add_argument("--skip-map", action="store_true", default=False,
+                        help="skip network mapping")
+        # ----------------------- osm options ---------------------------------
+        ap.add_argument("--osm-routes", category="input", type=ap.route_file, help="osm routes file")
+        ap.add_argument("--warning-output", category="output", type=ap.file,
+                        help="file to write the unmapped elements from gtfs")
+        ap.add_argument("--dua-repair-output", category="output", type=ap.file,
+                        help="file to write the osm routes with errors")
+        ap.add_argument("--repair", help="repair osm routes", action='store_true', category="processing")
     ap.add_argument("--min-stops", default=2, type=int, category="input", dest="minStops",
                     help="minimum number of stops a public transport line must have to be imported")
     ap.add_argument("--maxcache", default=1000, type=int,
                     help="Set maximum cache size for route computation")
     ap.add_argument("-s", "--seed", default=42, type=int,
                     help="random seed for coloring of pois and polygons")
+    return ap
 
-    options = ap.parse_args(args)
 
+def check_mapping_options(options):
     options = gtfs2fcd.check_options(options)
 
     if options.additional_output is None:
         options.additional_output = options.region + "_pt_stops.add.xml"
     if options.route_output is None:
         options.route_output = options.region + "_pt_vehicles.add.xml"
-    if options.warning_output is None:
+    if hasattr(options, "warning_output") and options.warning_output is None:
         options.warning_output = options.region + "_missing.xml"
-    if options.dua_repair_output is None:
+    if hasattr(options, "dua_repair_output") and options.dua_repair_output is None:
         options.dua_repair_output = options.region + "_repair_errors.txt"
-    if options.map_output is None:
+    if hasattr(options, "map_output") and options.map_output is None:
         options.map_output = os.path.join('output', options.region)
     if options.network_split is None:
         options.network_split = os.path.join('resources', options.region)
@@ -173,6 +176,11 @@ def get_options(args=None):
 
     random.seed(options.seed)
     return options
+
+
+def get_options(args=None):
+    ap = add_mapping_options(gtfs2fcd.add_options(), include_gtfs_only=True)
+    return check_mapping_options(ap.parse_args(args))
 
 
 def ensureNoInternal(options):
@@ -426,7 +434,8 @@ def estimateTime(net, decel, time, edges):
     return time
 
 
-def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes):
+def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes,
+              stop_id_prefix="gtfs", source_label="GTFS"):
     MappedStop = namedtuple("MappedStop", ["id", "arrival", "until", "name", "block", "isParking"])
     stops = collections.defaultdict(list)
     stopDesc = collections.defaultdict(list)  # laneID -> [(typ, id, start, end, stopName, childs)]
@@ -499,8 +508,8 @@ def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes):
                     stopLength = options.tram_stop_length
                 else:
                     stopLength = options.train_stop_length
-                if options.use_gtfs_stopids:
-                    stop = "gtfs_%s" % s.gtfsid
+                if getattr(options, "use_gtfs_stopids", False) or getattr(options, "use_netex_stopids", False):
+                    stop = "%s_%s" % (stop_id_prefix, s.gtfsid)
                 else:
                     # This is the original
                     stop = "%s.%s" % (rid, stopIndex)
@@ -604,8 +613,8 @@ def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes):
                             stop = "%s#%s" % (stop.rsplit('#')[0], int(stop.rsplit('#')[-1]) + 1)
                         else:
                             stop += "#1"
-                        print("Warning: GTFS stop_id '%s' occurs on lane '%s' and '%s', assigning new id '%s'." % (
-                            oldID, stopID2Lane[oldID], laneID, stop), file=sys.stderr)
+                        print("Warning: %s stop_id '%s' occurs on lane '%s' and '%s', assigning new id '%s'." % (
+                            source_label, oldID, stopID2Lane[oldID], laneID, stop), file=sys.stderr)
                     if not options.skip_access:
                         childs += gtfsutils.getAccess(net, s.lon, s.lat, options.access_radius, laneID)
                     if not options.overtake_right:
@@ -723,48 +732,55 @@ def main(options):
         # Import PT from GTFS and OSM routes
         gtfs2osm.process(options, orignet)
     else:
-        veh2mode = {}
         full_data_merged = gtfsutils.loadGTFS(options)
-        if full_data_merged.empty:
-            print("Warning! GTFS data did not contain any trips with stops within the given bounding box area.",
-                  file=sys.stderr)
-            return
-        vehicles, geoRoutes = gtfs2fcd.groupRoutes(options, full_data_merged)
+        process_merged_data(options, full_data_merged, orignet, net, noIntNet, fixedStops, stopLookup)
 
-        if not geoRoutes:
-            print("Warning! No infrastructure for the given modes %s." % options.modes, file=sys.stderr)
-            return
-        gtfsutils.write_vtypes(options, getattr(options, "_vtypes", sorted(vehicles.keys())))
 
-        modePreferences = collections.defaultdict(dict)
-        if options.rpFactor is not None:
-            for mode in ['train', 'light_rail', 'subway', 'tram']:
-                for i in range(5):
-                    alpha = (4 - i) / 4
-                    modePreferences[mode][str(i)] = alpha * 1 / (1 + options.rpFactor) + (1 - alpha)
-        if options.bulkPrefix:
-            precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode,
-                             fixedStops, stopLookup, options.radius, geoRoutes)
-        routes = traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, options.radius, geoRoutes)
+def process_merged_data(options, full_data_merged, orignet, net, noIntNet, fixedStops, stopLookup,
+                        source_label="GTFS", param_prefix="gtfs", script_name=None):
+    veh2mode = {}
+    if full_data_merged.empty:
+        print("Warning! %s data did not contain any trips with stops within the given bounding box area." %
+              source_label, file=sys.stderr)
+        return
+    vehicles, geoRoutes = gtfs2fcd.groupRoutes(options, full_data_merged, param_prefix=param_prefix)
 
-        if options.poly_output:
-            generate_polygons(net, routes, options.poly_output)
-        with sumolib.openz(options.additional_output, mode='w') as aout:
-            sumolib.xml.writeHeader(aout, os.path.basename(__file__), "additional", options=options)
-            stops = map_stops(options, orignet, routes, aout, fixedStops, stopLookup, geoRoutes)
-            aout.write(u'</additional>\n')
-        with sumolib.openz(options.route_output, mode='w') as rout:
-            sumolib.xml.writeHeader(rout, os.path.basename(__file__), "routes", options=options)
-            for vehID, (edges, indices) in routes.items():
-                if edges:
-                    if len(stops[vehID]) < options.minStops:
-                        print("Warning! Dropping %s with Only %s stops." % (vehID, len(stops[vehID])), file=sys.stderr)
-                    else:
-                        writeRoute(options, rout, vehID, edges, stops)
+    if not geoRoutes:
+        print("Warning! No infrastructure for the given modes %s." % options.modes, file=sys.stderr)
+        return
+    gtfsutils.write_vtypes(options, getattr(options, "_vtypes", sorted(vehicles.keys())), param_prefix=param_prefix)
+
+    modePreferences = collections.defaultdict(dict)
+    if options.rpFactor is not None:
+        for mode in ['train', 'light_rail', 'subway', 'tram']:
+            for i in range(5):
+                alpha = (4 - i) / 4
+                modePreferences[mode][str(i)] = alpha * 1 / (1 + options.rpFactor) + (1 - alpha)
+    if options.bulkPrefix:
+        precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode,
+                         fixedStops, stopLookup, options.radius, geoRoutes)
+    routes = traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, options.radius, geoRoutes)
+
+    header_script = script_name or os.path.basename(__file__)
+    if options.poly_output:
+        generate_polygons(net, routes, options.poly_output)
+    with sumolib.openz(options.additional_output, mode='w') as aout:
+        sumolib.xml.writeHeader(aout, header_script, "additional", options=options)
+        stops = map_stops(options, orignet, routes, aout, fixedStops, stopLookup, geoRoutes,
+                          stop_id_prefix=param_prefix, source_label=source_label)
+        aout.write(u'</additional>\n')
+    with sumolib.openz(options.route_output, mode='w') as rout:
+        sumolib.xml.writeHeader(rout, header_script, "routes", options=options)
+        for vehID, (edges, indices) in routes.items():
+            if edges:
+                if len(stops[vehID]) < options.minStops:
+                    print("Warning! Dropping %s with Only %s stops." % (vehID, len(stops[vehID])), file=sys.stderr)
                 else:
-                    print("Warning! Empty route for %s." % vehID, file=sys.stderr)
-            filter_trips(options, routes, stops, rout, options.begin, options.end, vehicles)
-            rout.write(u'</routes>\n')
+                    writeRoute(options, rout, vehID, edges, stops)
+            else:
+                print("Warning! Empty route for %s." % vehID, file=sys.stderr)
+        filter_trips(options, routes, stops, rout, options.begin, options.end, vehicles)
+        rout.write(u'</routes>\n')
 
 
 def writeRoute(options, rout, vehID, edges, stops):
