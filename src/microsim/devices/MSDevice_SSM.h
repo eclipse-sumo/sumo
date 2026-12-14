@@ -638,6 +638,20 @@ private:
      */
     const MSLane* findFoeConflictLane(const MSVehicle* foe, const MSLane* egoConflictLane, double& distToConflictLane) const;
 
+    /** @brief Finds the point of closest 2D approach between two internal lane chains belonging to crossing connections.
+     *
+     * @param[in] egoFirstInternal First internal lane of the ego connection
+     * @param[in] foeFirstInternal First internal lane of the foe connection
+     * @param[out] egoDist Distance along the ego internal lane chain from junction entry to the closest approach
+     * @param[out] foeDist Distance along the foe internal lane chain from junction entry to the closest approach
+     * @param[out] egoLane Internal lane of the ego connection where the closest approach occurs
+     * @param[out] foeLane Internal lane of the foe connection where the closest approach occurs
+     * @return Whether a valid closest approach was found
+     */
+    static bool findClosestApproach(const MSLane* egoFirstInternal, const MSLane* foeFirstInternal,
+                                    double& egoDist, double& foeDist,
+                                    const MSLane*& egoLane, const MSLane*& foeLane);
+
     /** @brief Finalizes the encounter and calculates SSM values.
      */
     void closeEncounter(Encounter* e);
