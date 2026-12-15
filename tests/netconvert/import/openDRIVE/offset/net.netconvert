@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-02-23T17:03:13.002986+01:00 by Eclipse SUMO netconvert v1_26_0+0305-d3d3c55e1a5
+<!-- generated on 2026-12-15T05:46:51.159485+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -34,7 +34,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <net version="1.20" junctionCornerDetail="5" rectangularLaneCut="true" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
 
-    <location netOffset="-353137.09,-3455635.43" convBoundary="0.00,0.00,1105.85,284.69" origBoundary="0.000000,0.000000,0.000000,0.000000" projParameter="+proj=utm +zone=51 +ellps=WGS84 +datum=WGS84 +units=m +no_defs        "/>
+    <location netOffset="-353137.09,-3455635.43" convBoundary="0.00,0.00,1105.85,284.69" origBoundary="0.00,0.00,0.00,0.00" projParameter="+proj=utm +zone=51 +ellps=WGS84 +datum=WGS84 +units=m +no_defs        "/>
 
     <type id="driving" priority="1" speed="13.89" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" width="3.65"/>
 
@@ -55,7 +55,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="-31_2" index="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="818.73" width="3.20" shape="1105.08,286.09 1068.69,266.24 1067.31,265.50 1065.74,264.67 1064.05,263.78 1062.24,262.84 1060.35,261.86 1058.40,260.87 1056.42,259.86 1054.43,258.86 1052.47,257.87 1050.57,256.92 1048.74,256.03 1047.01,255.19 1045.43,254.42 1044.00,253.75 693.00,89.33 691.56,88.66 689.95,87.90 686.36,86.20 682.45,84.33 678.43,82.41 674.52,80.54 670.95,78.82 669.35,78.05 667.91,77.36 635.98,61.82 634.56,61.14 632.97,60.39 631.23,59.60 629.37,58.76 627.43,57.89 625.43,57.00 623.39,56.12 621.35,55.23 619.35,54.36 617.39,53.52 615.51,52.71 613.75,51.96 612.12,51.28 610.66,50.67 609.22,50.07 607.60,49.41 605.86,48.69 604.00,47.94 602.06,47.17 600.05,46.37 598.01,45.56 595.98,44.75 593.98,43.96 592.02,43.20 590.14,42.47 588.39,41.79 586.77,41.18 585.30,40.63 583.82,40.08 582.16,39.46 580.36,38.80 578.45,38.10 576.44,37.39 574.37,36.65 572.28,35.90 570.19,35.16 568.13,34.44 566.11,33.74 564.18,33.09 562.37,32.48 560.70,31.94 559.19,31.47 527.57,21.77 526.07,21.31 524.38,20.83 522.54,20.31 520.58,19.77 518.53,19.23 516.42,18.67 514.27,18.12 512.11,17.57 509.99,17.04 507.93,16.55 505.95,16.08 504.09,15.65 502.37,15.27 500.82,14.95 470.72,8.80 469.20,8.50 467.47,8.20 465.59,7.87 463.59,7.55 461.49,7.23 459.33,6.91 457.14,6.61 454.94,6.32 452.78,6.04 450.68,5.79 448.66,5.56 446.76,5.36 445.03,5.20 443.46,5.09 401.31,2.14 399.74,2.04 398.00,1.95 396.09,1.87 394.06,1.80 391.93,1.74 389.75,1.69 387.52,1.65 385.31,1.62 383.13,1.60 381.00,1.60 378.97,1.61 377.07,1.63 375.31,1.67 373.74,1.72 344.73,2.88" type="driving"/>
     </edge>
 
-    <junction id="1" type="priority" x="344.34" y="1.30" incLanes="-31_0 -31_1 -31_2" intLanes=":1_0_0 :1_0_1 :1_0_2" shape="345.05,10.87 344.67,1.28 344.02,1.32 344.83,10.89">
+    <junction id="1" type="priority" x="344.34" y="1.30" incLanes="-31_0 -31_1 -31_2" intLanes=":1_0_0 :1_0_1 :1_0_2" shape="345.05,10.87 344.67,1.28 344.02,1.32 344.83,10.89" radius="0.00">
         <request index="0" response="000" foes="000" cont="0"/>
         <request index="1" response="000" foes="000" cont="0"/>
         <request index="2" response="000" foes="000" cont="0"/>
