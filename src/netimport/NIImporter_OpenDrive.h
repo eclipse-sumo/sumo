@@ -759,6 +759,10 @@ protected:
 
     static std::pair<NBEdge*, NBEdge*> retrieveSignalEdges(NBNetBuilder& nb, const std::string& fromID, const std::string& toID, int signalMinLane);
 
+    static void applyStopLine(NBNetBuilder& nb, const OpenDriveEdge* e, const OpenDriveSignal& signal,
+                              const std::map<std::pair<NBEdge*, int>, int>& laneIndexMap,
+                              std::map<std::pair<NBEdge*, int>, double>& bestStopLineDist);
+
     static void splitMinWidths(OpenDriveEdge* e, const NBTypeCont& tc, double minDist);
 
     static void findWidthSplit(const NBTypeCont& tc, std::vector<OpenDriveLane>& lanes,
