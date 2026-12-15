@@ -10,6 +10,9 @@ ticket18246
 # crash
 ticket18368
 
+# misaligned sibling continuation conflict info at internal junction
+ticket18376
+
 # invalid pedestrian stop access with and without --ignore-route-errors
 ticket18623
 
