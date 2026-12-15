@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-15T07:26:43.499109+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-15T07:34:58.866142+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -51,12 +51,24 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <edge id=":1.end_0" function="internal">
         <lane id=":1.end_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="3.82" length="5.11" width="3.50" shape="50.00,-1.75 51.31,-0.88 51.75,0.00 51.31,0.88 50.00,1.75"/>
     </edge>
+    <edge id=":2#1_0" function="internal">
+        <lane id=":2#1_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="0.10" width="3.50" shape="30.00,28.25 30.00,28.25"/>
+    </edge>
+    <edge id=":2#2_0" function="internal">
+        <lane id=":2#2_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="0.10" width="3.50" shape="70.00,28.25 70.00,28.25"/>
+    </edge>
 
     <edge id="-1" from="1.begin" to="1.end" priority="1" type="driving">
         <lane id="-1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="50.00" width="3.50" shape="0.00,-1.75 50.00,-1.75" type="driving"/>
     </edge>
-    <edge id="-2#0" from="2.begin" to="2.end" priority="1" type="driving" shape="0.00,30.00 30.00,30.00 70.00,30.00 100.00,30.00">
-        <lane id="-2#0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="100.00" width="3.50" shape="0.00,28.25 30.00,28.25 70.00,28.25 100.00,28.25" type="driving"/>
+    <edge id="-2#0" from="2.begin" to="2#1" priority="1" type="driving">
+        <lane id="-2#0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="30.00" width="3.50" shape="0.00,28.25 30.00,28.25" type="driving"/>
+    </edge>
+    <edge id="-2#1" from="2#1" to="2#2" priority="1" type="driving">
+        <lane id="-2#1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="40.00" width="3.50" shape="30.00,28.25 70.00,28.25" type="driving"/>
+    </edge>
+    <edge id="-2#2" from="2#2" to="2.end" priority="1" type="driving">
+        <lane id="-2#2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="30.00" width="3.50" shape="70.00,28.25 100.00,28.25" type="driving"/>
     </edge>
     <edge id="-3" from="3.begin" to="3.end" priority="1" type="driving" shape="0.00,57.50 50.00,57.50">
         <lane id="-3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="50.00" width="3.50" shape="0.00,55.75 50.00,55.75" type="driving"/>
@@ -80,8 +92,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="1.end" type="priority" x="50.00" y="0.00" incLanes="-1_0" intLanes=":1.end_0_0" shape="50.00,0.00 50.00,-3.50 50.00,0.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
+    <junction id="2#1" type="priority" x="30.00" y="30.00" incLanes="-2#0_0" intLanes=":2#1_0_0" shape="30.00,30.00 30.00,26.50 30.00,30.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="2#2" type="priority" x="70.00" y="30.00" incLanes="-2#1_0" intLanes=":2#2_0_0" shape="70.00,30.00 70.00,26.50 70.00,30.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
     <junction id="2.begin" type="dead_end" x="0.00" y="30.00" incLanes="" intLanes="" shape="0.00,30.00 0.00,26.50"/>
-    <junction id="2.end" type="dead_end" x="100.00" y="30.00" incLanes="-2#0_0" intLanes="" shape="100.00,26.50 100.00,30.00"/>
+    <junction id="2.end" type="dead_end" x="100.00" y="30.00" incLanes="-2#2_0" intLanes="" shape="100.00,26.50 100.00,30.00"/>
     <junction id="3.begin" type="dead_end" x="0.00" y="60.00" incLanes="" intLanes="" shape="0.00,57.50 0.00,54.00"/>
     <junction id="3.end" type="dead_end" x="50.00" y="60.00" incLanes="-3_0" intLanes="" shape="50.00,54.00 50.00,57.50"/>
     <junction id="4.begin" type="dead_end" x="0.00" y="90.00" incLanes="" intLanes="" shape="0.00,87.50 0.00,84.00"/>
@@ -92,9 +110,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="6.end" type="dead_end" x="50.00" y="150.00" incLanes="-6_0" intLanes="" shape="50.00,146.50 50.00,150.00"/>
 
     <connection from="-1" to="1" fromLane="0" toLane="0" via=":1.end_0_0" dir="t" state="M"/>
+    <connection from="-2#0" to="-2#1" fromLane="0" toLane="0" via=":2#1_0_0" dir="s" state="M"/>
+    <connection from="-2#1" to="-2#2" fromLane="0" toLane="0" via=":2#2_0_0" dir="s" state="M"/>
     <connection from="1" to="-1" fromLane="0" toLane="0" via=":1.begin_0_0" dir="t" state="M"/>
 
     <connection from=":1.begin_0" to="-1" fromLane="0" toLane="0" dir="t" state="M"/>
     <connection from=":1.end_0" to="1" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":2#1_0" to="-2#1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":2#2_0" to="-2#2" fromLane="0" toLane="0" dir="s" state="M"/>
 
 </net>
