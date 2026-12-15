@@ -1,5 +1,0 @@
-Warning: Teleporting vehicle 'c1'; junction collision with vehicle 'b1', lane=':C_35_0', gap=-1.00, time=22.00, stage=move.
-Warning: Vehicle 'c1' ends teleporting on edge 'CN', time=22.00.
-Warning: Teleporting vehicle 'c2'; junction collision with vehicle 'b2', lane=':C_13_0', gap=-1.00, time=48.00, stage=move.
-Warning: Vehicle 'c2' ends teleporting on edge 'CS', time=48.00.
-Warning: Vehicle 'c3' performs emergency braking on lane 'WC_1' with decel=9.00, wished=4.50, severity=1.00, time=77.00.
