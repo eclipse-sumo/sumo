@@ -108,6 +108,9 @@ ROMAFrame::addImportOptions() {
     oc.doRegister("capacities.default", new Option_Bool(false));
     oc.addDescription("capacities.default", "Processing", TL("Ignore edge priorities when calculating capacities and restraints"));
 
+    oc.doRegister("capacities.tls-flow-penalty", new Option_Float(0));
+    oc.addDescription("capacities.tls-flow-penalty", "Processing", TL("Scale capacities of traffic-light controlled edges based on green split using FLOAT as penalty factor"));
+
     oc.doRegister("weights.priority-factor", new Option_Float(0));
     oc.addDescription("weights.priority-factor", "Processing", TL("Consider edge priorities in addition to travel times, weighted by factor"));
 
@@ -241,6 +244,10 @@ ROMAFrame::checkOptions() {
     }
     if (oc.getString("route-choice-method") != "gawron" && oc.getString("route-choice-method") != "logit" && oc.getString("route-choice-method") != "lohse") {
         WRITE_ERRORF(TL("Invalid route choice method '%'."), oc.getString("route-choice-method"));
+        return false;
+    }
+    if (oc.getFloat("capacities.tls-flow-penalty") < 0) {
+        WRITE_ERRORF(TL("Invalid capacities.tls-flow-penalty '%': must not be negative."), oc.getFloat("capacities.tls-flow-penalty"));
         return false;
     }
     if (oc.getInt("paths") > 1 && (oc.getString("routing-algorithm") == "CH" || oc.getString("routing-algorithm") == "CHWrapper" || oc.getString("routing-algorithm") == "CCH")) {

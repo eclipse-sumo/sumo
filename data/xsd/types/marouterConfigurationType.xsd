@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-01-28T19:23:48.244513+01:00 by Eclipse SUMO marouter v1_25_0+1221-39583a3f647
+<!-- generated on 2026-12-15T07:24:52.274963+00:00 by Eclipse SUMO marouter v1_29_0+0375-7ac04d8c142
 -->
 
 <xsd:schema elementFormDefault="qualified" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
@@ -78,6 +78,7 @@
             <xsd:element name="weights.reversal-penalty" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="aggregation-interval" type="timeOptionType" minOccurs="0"/>
             <xsd:element name="capacities.default" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="capacities.tls-flow-penalty" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="weights.priority-factor" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="bulk-routing.vtypes" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="weight-period" type="timeOptionType" minOccurs="0"/>

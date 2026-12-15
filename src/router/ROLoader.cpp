@@ -114,10 +114,12 @@ ROLoader::loadNet(RONet& toFill, ROAbstractEdgeBuilder& eb) {
         throw ProcessError(TLF("The network file '%' is not accessible.", file));
     }
     PROGRESS_BEGIN_MESSAGE(TL("Loading net"));
+    const double tlsFlowPenalty = myOptions.exists("capacities.tls-flow-penalty") ? myOptions.getFloat("capacities.tls-flow-penalty") : 0;
     RONetHandler handler(toFill, eb, !myOptions.exists("no-internal-links") || myOptions.getBool("no-internal-links"),
                          myOptions.exists("weights.minor-penalty") ? myOptions.getFloat("weights.minor-penalty") : 0,
                          myOptions.exists("weights.tls-penalty") ? myOptions.getFloat("weights.tls-penalty") : 0,
-                         myOptions.exists("weights.turnaround-penalty") ? myOptions.getFloat("weights.turnaround-penalty") : 0);
+                         myOptions.exists("weights.turnaround-penalty") ? myOptions.getFloat("weights.turnaround-penalty") : 0,
+                         tlsFlowPenalty);
     handler.setFileName(file);
     if (!XMLSubSys::runParser(handler, file, true)) {
         PROGRESS_FAILED_MESSAGE();
@@ -148,6 +150,10 @@ ROLoader::loadNet(RONet& toFill, ROAbstractEdgeBuilder& eb) {
     if (myOptions.exists("junction-taz") && myOptions.getBool("junction-taz")) {
         // create a TAZ for every junction
         toFill.addJunctionTaz(eb);
+    }
+    if (tlsFlowPenalty > 0) {
+        const SUMOTime begin = myOptions.exists("begin") ? string2time(myOptions.getString("begin")) : 0;
+        handler.applyTLSGreenFractions(begin);
     }
     toFill.setBidiEdges(handler.getBidiMap());
     if (myOptions.exists("restriction-params") && myOptions.isSet("restriction-params")) {
