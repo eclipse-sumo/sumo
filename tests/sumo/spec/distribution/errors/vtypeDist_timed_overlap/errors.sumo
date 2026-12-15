@@ -1,2 +1,2 @@
-Error: Vehicle type distribution 'daily' is empty.
+Error: Overlapping intervals in vTypeDistribution 'daily'.
 Quitting (on error).

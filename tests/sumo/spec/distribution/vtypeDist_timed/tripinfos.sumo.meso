@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15T07:35:35.203085+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <tripinfo-output value="tripinfos.xml"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <personinfo id="p_early" depart="5.00" type="ped_early" speedFactor="1.00" duration="13.00" waitingTime="0.00" timeLoss="0.50" traveltime="13.00">
+        <walk depart="5.00" departPos="480.00" arrival="18.00" arrivalPos="495.00" duration="13.00" routeLength="15.00" timeLoss="0.50" maxSpeed="1.20" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="p_late" depart="25.00" type="ped_late" speedFactor="1.00" duration="10.00" waitingTime="0.00" timeLoss="0.63" traveltime="10.00">
+        <walk depart="25.00" departPos="480.00" arrival="35.00" arrivalPos="495.00" duration="10.00" routeLength="15.00" timeLoss="0.63" maxSpeed="1.60" waitingTime="0.00"/>
+    </personinfo>
+    <tripinfo id="f_daily.0" depart="0.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="36.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="36.00" routeLength="1000.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_f_daily.0" vType="car" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="f_daily.1" depart="4.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="40.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="36.00" routeLength="1000.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_f_daily.1" vType="car" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="v_early" depart="5.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="41.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="36.00" routeLength="1000.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_v_early" vType="car" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="f_daily.2" depart="8.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="44.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="36.00" routeLength="1000.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_f_daily.2" vType="car" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="t_early" depart="10.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="46.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="36.00" routeLength="1000.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_t_early routing_t_early" vType="early_inline" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="f_daily.3" depart="12.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="48.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="36.00" routeLength="1000.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_f_daily.3" vType="car" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="f_daily.4" depart="16.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="52.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="36.00" routeLength="1000.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_f_daily.4" vType="car" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="f_daily.5" depart="20.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="56.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="36.00" routeLength="1000.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_f_daily.5" vType="truck" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="v_mid" depart="25.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="61.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="36.00" routeLength="1000.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_v_mid" vType="truck" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="f_daily.6" depart="24.00" departLane="beg_0" departPos="0.00" departSpeed="27.78" departDelay="0.00" arrival="61.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.78" duration="37.00" routeLength="1000.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_f_daily.6" vType="bus" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="f_daily.7" depart="28.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="64.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="36.00" routeLength="1000.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_f_daily.7" vType="truck" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="t_late" depart="30.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="66.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="36.00" routeLength="1000.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_t_late routing_t_late" vType="late_inline" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="f_daily.8" depart="32.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="68.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="36.00" routeLength="1000.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_f_daily.8" vType="car" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="f_daily.9" depart="36.00" departLane="beg_0" departPos="0.00" departSpeed="27.78" departDelay="0.00" arrival="73.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.78" duration="37.00" routeLength="1000.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_f_daily.9" vType="bus" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="v_fallback" depart="45.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="81.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="36.00" routeLength="1000.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_v_fallback" vType="fallback" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="t_open" depart="50.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="86.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="36.00" routeLength="1000.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_t_open routing_t_open" vType="late_inline" speedFactor="1.00" vaporized=""/>
+</tripinfos>
