@@ -1,0 +1,7 @@
+Error: no declaration found for element 'interval'
+ In file 'input_routes.rou.xml'
+ At line/column 8/69.
+
+Quitting (on error).
+Error: Cannot read file 'state.xml'!
+Quitting (on error).
