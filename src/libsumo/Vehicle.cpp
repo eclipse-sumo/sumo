@@ -400,7 +400,7 @@ Vehicle::getJunctionFoes(const std::string& vehID, double dist) {
                 const MSLink* exitLink = lane->getLinkCont().front();
                 int foeIndex = 0;
                 const std::vector<MSLink::ConflictInfo>& conflicts = exitLink->getConflicts();
-                // links without a junction logic (e.g. the links of a lane changing maneuver) have no junction
+                // the internal links of an unregulated junction are not assigned to a junction
                 const MSJunction* const junction = exitLink->getJunction();
                 const MSJunctionLogic* const logic = junction != nullptr ? junction->getLogic() : nullptr;
                 for (const MSLane* foeLane : exitLink->getFoeLanes()) {
