@@ -7,6 +7,7 @@ dijkstra_PMx
 
 # use custom weight attribute
 dijkstra_custom
+dijkstra_custom_default_traveltime
 
 # This are the correct (plain) one
 dijkstra_TT
