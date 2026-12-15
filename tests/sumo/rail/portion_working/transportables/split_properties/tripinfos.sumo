@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-15T02:34:15.299426+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-15T02:43:05.021259+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -56,14 +56,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <stop duration="0.00" arrival="0.00" arrivalPos="208.37" actType="waiting"/>
         <ride waitingTime="49.00" vehicle="t0" depart="49.00" arrival="199.00" arrivalPos="338.22" duration="150.00" routeLength="788.14" timeLoss="0.00"/>
     </personinfo>
-    <personinfo id="p2" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="199.00" waitingTime="131.00" timeLoss="0.00" traveltime="68.00">
-        <stop duration="0.00" arrival="0.00" arrivalPos="100.00" actType="waiting"/>
-        <ride waitingTime="131.00" vehicle="t0" depart="131.00" arrival="199.00" arrivalPos="338.22" duration="68.00" routeLength="494.34" timeLoss="0.00"/>
-    </personinfo>
-    <containerinfo id="c2" depart="0.00" type="DEFAULT_CONTAINERTYPE" duration="203.00" waitingTime="131.00" timeLoss="0.00" traveltime="72.00">
-        <stop duration="0.00" arrival="0.00" arrivalPos="100.00" actType="waiting"/>
-        <transport waitingTime="131.00" vehicle="t0" depart="131.00" arrival="203.00" arrivalPos="338.22" duration="72.00" routeLength="494.34" timeLoss="0.00"/>
-    </containerinfo>
     <containerinfo id="c1" depart="0.00" type="DEFAULT_CONTAINERTYPE" duration="206.00" waitingTime="49.00" timeLoss="0.02" traveltime="157.00">
         <stop duration="0.00" arrival="0.00" arrivalPos="208.37" actType="waiting"/>
         <transport waitingTime="49.00" vehicle="t0" depart="49.00" arrival="101.00" arrivalPos="150.00" duration="52.00" routeLength="293.80" timeLoss="0.00"/>
@@ -75,9 +67,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <ride waitingTime="0.00" vehicle="t1" depart="101.00" arrival="206.00" arrivalPos="371.28" duration="105.00" routeLength="582.43" timeLoss="0.02"/>
     </personinfo>
     <tripinfo id="t0" depart="0.00" departLane="a_0" departPos="100.10" departSpeed="0.00" departDelay="0.00" arrival="229.00" arrivalLane="c_0" arrivalPos="391.72" arrivalSpeed="5.25" duration="229.00" routeLength="999.91" waitingTime="0.00" waitingCount="0" stopTime="50.00" timeLoss="22.50" rerouteNo="0" devices="tripinfo_t0 routing_t0 emissions_t0 person_t0 container_t0" vType="fullTrain@t0" speedFactor="1.00" vaporized="">
-        <emissions CO_abs="0.00" CO2_abs="0.00" HC_abs="0.00" PMx_abs="0.00" NOx_abs="0.00" fuel_abs="0.00" electricity_abs="3626.82"/>
+        <emissions CO_abs="0.00" CO2_abs="0.00" HC_abs="0.00" PMx_abs="0.00" NOx_abs="0.00" fuel_abs="0.00" electricity_abs="2748.69"/>
     </tripinfo>
     <tripinfo id="t1" depart="101.00" departLane="b_0" departPos="95.00" departSpeed="0.00" departDelay="0.00" arrival="254.00" arrivalLane="e_0" arrivalPos="415.33" arrivalSpeed="4.75" duration="153.00" routeLength="626.48" waitingTime="0.00" waitingCount="0" stopTime="60.00" timeLoss="0.02" rerouteNo="0" devices="tripinfo_t1 routing_t1 emissions_t1 person_t1 container_t1" vType="splitTrain" speedFactor="1.00" vaporized="">
         <emissions CO_abs="0.00" CO2_abs="0.00" HC_abs="0.00" PMx_abs="0.00" NOx_abs="0.00" fuel_abs="0.00" electricity_abs="967.21"/>
     </tripinfo>
+    <personinfo id="p2" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="255.00" timeLoss="-1" traveltime="-1">
+        <stop duration="0.00" arrival="0.00" arrivalPos="100.00" actType="waiting"/>
+        <ride waitingTime="255.00" vehicle="NULL" depart="-1" arrival="-1" arrivalPos="-1" duration="-1" routeLength="-1" timeLoss="-1"/>
+    </personinfo>
+    <containerinfo id="c2" depart="0.00" type="DEFAULT_CONTAINERTYPE" duration="-1" waitingTime="255.00" timeLoss="-1" traveltime="-1">
+        <stop duration="0.00" arrival="0.00" arrivalPos="100.00" actType="waiting"/>
+        <transport waitingTime="255.00" vehicle="NULL" depart="-1" arrival="-1" arrivalPos="-1" duration="-1" routeLength="-1" timeLoss="-1"/>
+    </containerinfo>
 </tripinfos>

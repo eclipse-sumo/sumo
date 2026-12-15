@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-15T02:34:11.345440+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-15T02:43:01.113554+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -51,6 +51,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <stopinfo id="t0" type="splitTrain" lane="a_0" pos="258.37" parking="0" started="45.00" ended="55.00" delay="35.00" busStop="A" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
     <stopinfo id="t1" type="splitTrain" lane="d_0" pos="222.81" parking="0" started="134.00" ended="144.00" delay="104.00" busStop="D" initialPersons="0" loadedPersons="1" unloadedPersons="0" initialContainers="0" loadedContainers="1" unloadedContainers="0" blockedDuration="0.00"/>
     <stopinfo id="t0" type="splitTrain" lane="b_0" pos="150.00" parking="0" started="107.00" ended="228.00" delay="168.00" busStop="B" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
-    <stopinfo id="t1" type="splitTrain@t1" lane="b_0" pos="150.00" parking="0" started="198.00" ended="228.00" delay="168.00" busStop="B" initialPersons="1" loadedPersons="0" unloadedPersons="0" initialContainers="1" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
-    <stopinfo id="t1" type="splitTrain@t1" lane="c_0" pos="338.22" parking="0" started="297.00" ended="307.00" delay="217.00" busStop="C" initialPersons="1" loadedPersons="0" unloadedPersons="1" initialContainers="1" loadedContainers="0" unloadedContainers="1" blockedDuration="0.00"/>
+    <stopinfo id="t1" type="splitTrain@t1" lane="b_0" pos="150.00" parking="0" started="198.00" ended="233.00" delay="173.00" busStop="B" initialPersons="1" loadedPersons="1" unloadedPersons="0" initialContainers="1" loadedContainers="1" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="t1" type="splitTrain@t1" lane="c_0" pos="338.22" parking="0" started="301.00" ended="311.00" delay="221.00" busStop="C" initialPersons="2" loadedPersons="0" unloadedPersons="2" initialContainers="2" loadedContainers="0" unloadedContainers="2" blockedDuration="0.00"/>
 </stops>
