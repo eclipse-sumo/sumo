@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15 03:47:06.268959 by Eclipse SUMO tileGet.py v1_29_0+0375-7ac04d8c142
+<configuration>
+    <tiles value="4"/>
+    <net value="input_net.net.xml"/>
+    <key value="TEST_TOKEN"/>
+    <maptype value="hybrid"/>
+    <url value="apple"/>
+    <simulate value="True"/>
+    <retina value="True"/>
+</configuration>
+-->
+
+<viewsettings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/viewsettings_file.xsd">
