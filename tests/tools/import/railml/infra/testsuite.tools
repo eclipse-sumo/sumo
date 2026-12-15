@@ -21,6 +21,9 @@ switch_pos
 
 # connections that are declared by railML are written explicitly
 explicit_connections
+# coordinates with epsgCode are converted to WGS84
+epsg
+
 maindir
 
 # switches and crossings within a track get explicit connections
