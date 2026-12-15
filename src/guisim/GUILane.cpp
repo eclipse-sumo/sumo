@@ -517,11 +517,24 @@ GUILane::drawArrows(const GUIVisualizationSettings& s, const RGBColor& color) co
 
 
 void
-GUILane::drawLane2LaneConnections(double exaggeration, bool s2) const {
+GUILane::drawLane2LaneConnections(double junctionExaggeration, double laneExaggeration, bool s2,
+                                  bool spreadSuperposed, const GUIVisualizationSettings& s) const {
     Position centroid;
-    if (exaggeration > 1) {
+    if (junctionExaggeration > 1) {
         centroid = myEdge->getToJunction()->getShape().getCentroid();
     }
+    const auto getShift = [&](const GUILane* lane, const bool atEnd) {
+        double offset = lane->myQuarterLaneWidth;
+        if (lane->drawAsRailway(s)) {
+            const double width = lane->myWidth;
+            const double halfGauge = 0.5 * (width == SUMO_const_laneWidth ? 1.4350 : width) * laneExaggeration;
+            offset = halfGauge * 0.8;
+        }
+        offset *= MSGlobals::gLefthand ? -1 : 1;
+        const auto& rotations = lane->getShapeRotations(s2);
+        const double angle = DEG2RAD(atEnd ? rotations.back() : rotations.front());
+        return Position(-offset * cos(angle), -offset * sin(angle));
+    };
     for (const MSLink* const link : myLinks) {
         const GUILane* connected = dynamic_cast<GUILane*>(link->getLane());
         if (connected == nullptr) {
@@ -529,9 +542,13 @@ GUILane::drawLane2LaneConnections(double exaggeration, bool s2) const {
         }
         Position p1 = myEdge->isWalkingArea() ? getShape(s2).getCentroid() : getShape(s2)[-1];
         Position p2 = connected->isWalkingArea() ? connected->getShape(s2).getCentroid() : connected->getShape(s2)[0];
-        if (exaggeration > 1) {
-            p1 = centroid + ((p1 - centroid) * exaggeration);
-            p2 = centroid + ((p2 - centroid) * exaggeration);
+        if (junctionExaggeration > 1) {
+            p1 = centroid + ((p1 - centroid) * junctionExaggeration);
+            p2 = centroid + ((p2 - centroid) * junctionExaggeration);
+        }
+        if (spreadSuperposed) {
+            p1.add(getShift(this, true));
+            p2.add(getShift(connected, false));
         }
         GLHelper::setColor(RGBColor::BLACK);
         glLineWidth(3);
@@ -782,7 +799,7 @@ GUILane::drawGL(const GUIVisualizationSettings& s) const {
                 }
                 if ((drawDetails || junctionExaggeration > 1) && s.showLane2Lane) {
                     //  draw from end of first to the begin of second but respect junction scaling
-                    drawLane2LaneConnections(junctionExaggeration, s.secondaryShape);
+                    drawLane2LaneConnections(junctionExaggeration, exaggeration, s.secondaryShape, spreadSuperposed, s);
                 }
                 GLHelper::popMatrix();
                 // make sure link rules are drawn so tls can be selected via right-click

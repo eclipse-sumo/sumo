@@ -409,7 +409,7 @@ GNEConnection::drawGL(const GUIVisualizationSettings& s) const {
         // check if draw shape superposed (used in train lanes)
         PositionVector shapeSuperposed = myConnectionGeometry.getShape();
         if (getParentLanes().front()->getDrawingConstants()->drawSuperposed()) {
-            shapeSuperposed.move2side(0.5);
+            shapeSuperposed.move2side(getParentLanes().front()->getDrawingConstants()->getOffset());
         }
         GUIGeometry superposedGeometry(shapeSuperposed);
         // draw geometry only if we are not in drawForObjectUnderCursor mode
