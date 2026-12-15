@@ -89,7 +89,6 @@ if __name__ == "__main__":
         sys.exit(1)
 
     infra_opts = railml_importInfrastructure.process_options(copy.copy(options))
-    infra_opts.bidi = True
     infra_opts.stopReversals = True
     infra_opts.waypoints = True
     infra_opts.allParams = True
