@@ -4134,10 +4134,32 @@ NBEdge::expandableBy(NBEdge* possContinuation, std::string& reason) const {
 void
 NBEdge::append(NBEdge* e) {
     myRoundaboutGuessExcluded |= e->myRoundaboutGuessExcluded;
+    bool computeOwnShapes = false;
+    bool computeOtherShapes = false;
+    for (int i = 0; i < (int)myLanes.size(); i++) {
+        if (myLanes[i].customShape.size() > 0 && e->myLanes[i].customShape.size() == 0) {
+            computeOtherShapes = true;
+        } else if (myLanes[i].customShape.size() == 0 && e->myLanes[i].customShape.size() > 0) {
+            computeOwnShapes = true;
+        }
+    }
+    if (computeOwnShapes) {
+        computeLaneShapes();
+    }
+    if (computeOtherShapes) {
+        e->computeLaneShapes();
+    }
     // append geometry
     myGeom.append(e->myGeom);
     for (int i = 0; i < (int)myLanes.size(); i++) {
-        myLanes[i].customShape.append(e->myLanes[i].customShape);
+        if (myLanes[i].customShape.size() > 0 && e->myLanes[i].customShape.size() == 0) {
+            myLanes[i].customShape.append(e->myLanes[i].shape);
+        } else if (myLanes[i].customShape.size() == 0 && e->myLanes[i].customShape.size() > 0) {
+            myLanes[i].customShape = myLanes[i].shape;
+            myLanes[i].customShape.append(e->myLanes[i].customShape);
+        } else {
+            myLanes[i].customShape.append(e->myLanes[i].customShape);
+        }
         if (myLanes[i].hasParameter(SUMO_PARAM_ORIGID) || e->myLanes[i].hasParameter(SUMO_PARAM_ORIGID)
                 || OptionsCont::getOptions().getBool("output.original-names")) {
             const std::string origID = myLanes[i].getParameter(SUMO_PARAM_ORIGID, getID());
