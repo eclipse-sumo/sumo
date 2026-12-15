@@ -21,6 +21,8 @@ switch_pos
 # connections that are declared by railML are written explicitly
 explicit_connections
 
+maindir
+
 # switches and crossings within a track get explicit connections
 mid_track_connections
 
