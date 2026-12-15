@@ -1,0 +1,24 @@
+Warning: Teleporting vehicle 'f.1'; collision with vehicle 'f.0', lane='a_0', gap=-1.97, time=12.00, stage=move.
+Warning: Vehicle 'f.1' teleports beyond arrival edge 'a', time=12.00.
+Warning: Teleporting vehicle 'f.2'; collision with vehicle 'f.0', lane='a_0', gap=-0.20, time=13.00, stage=move.
+Warning: Vehicle 'f.2' teleports beyond arrival edge 'a', time=13.00.
+Warning: Teleporting vehicle 'f.4'; collision with vehicle 'f.3', lane='a_0', gap=-2.55, time=15.00, stage=move.
+Warning: Vehicle 'f.4' teleports beyond arrival edge 'a', time=15.00.
+Warning: Vehicle 'f.6' performs emergency braking on lane 'a_0' with decel=9.00, wished=4.50, severity=1.00, time=16.00.
+Warning: Teleporting vehicle 'f.5'; collision with vehicle 'f.3', lane='a_0', gap=-0.19, time=16.00, stage=move.
+Warning: Vehicle 'f.5' teleports beyond arrival edge 'a', time=16.00.
+Warning: Vehicle 'f.7' performs emergency braking on lane 'a_0' with decel=9.00, wished=4.50, severity=1.00, time=17.00.
+Warning: Vehicle 'f.8' performs emergency braking on lane 'a_0' with decel=9.00, wished=4.50, severity=1.00, time=18.00.
+Warning: Teleporting vehicle 'f.7'; collision with vehicle 'f.6', lane='a_0', gap=-4.50, time=18.00, stage=move.
+Warning: Vehicle 'f.7' teleports beyond arrival edge 'a', time=18.00.
+Warning: Vehicle 'f.9' performs emergency braking on lane 'a_0' with decel=9.00, wished=4.50, severity=1.00, time=19.00.
+Warning: Teleporting vehicle 'f.8'; collision with vehicle 'f.6', lane='a_0', gap=-3.64, time=19.00, stage=move.
+Warning: Vehicle 'f.8' teleports beyond arrival edge 'a', time=19.00.
+Warning: Teleporting vehicle 'f.9'; collision with vehicle 'f.6', lane='a_0', gap=-1.79, time=20.00, stage=move.
+Warning: Vehicle 'f.9' teleports beyond arrival edge 'a', time=20.00.
+Warning: Vehicle 'f.10' performs emergency braking on lane 'a_0' with decel=9.00, wished=4.50, severity=1.00, time=21.00.
+Warning: Vehicle 'f.11' performs emergency braking on lane 'a_0' with decel=9.00, wished=4.50, severity=1.00, time=22.00.
+Warning: Teleporting vehicle 'f.10'; collision with vehicle 'f.6', lane='a_0', gap=-5.70, time=22.00, stage=move.
+Warning: Vehicle 'f.10' teleports beyond arrival edge 'a', time=22.00.
+Warning: Teleporting vehicle 'f.11'; collision with vehicle 'f.6', lane='a_0', gap=-4.90, time=23.00, stage=move.
+Warning: Vehicle 'f.11' teleports beyond arrival edge 'a', time=23.00.
