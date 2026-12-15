@@ -33,6 +33,7 @@ def plan():
     return [repr(traci.person.getStage("person", index))
             for index in range(traci.person.getRemainingStages("person"))]
 
+
 edgeID = "SC"
 
 traci.start([sumolib.checkBinary("sumo"), "-n", "input_net3.net.xml", "--no-step-log"])

@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-14T07:55:46.578716+01:00 by Eclipse SUMO netconvert v1_29_0+0356-4eb02a88311
+<!-- generated on 2026-12-15T10:05:29.187561+01:00 by Eclipse SUMO netconvert v1_29_0+0171-903c2ca058e
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="out.nod.xml"/>
         <edge-files value="out.edg.xml"/>
+        <connection-files value="out.explicit.con.xml"/>
         <ptstop-files value="out_unsplit_stop.add.xml"/>
     </input>
 
