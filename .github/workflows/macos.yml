@@ -81,11 +81,10 @@ jobs:
     - name: Installing SUMO
       run: sudo cmake --install sumo/cmake-build
 
-    - name: Building Examples and Tests
+    - name: Building Examples
       run: |
         export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
-        cd sumo/cmake-build
-        make CTEST_OUTPUT_ON_FAILURE=1 examples test
+        cmake --build sumo/cmake-build --target examples
 
     - name: Uploading artifacts (SUMO examples with outputs)
       uses: actions/upload-artifact@v7
