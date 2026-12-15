@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-06-14 02:37:44 by Eclipse SUMO sumo Version v1_23_1+0568-fe27ef0a565
+<!-- generated on 2026-12-15T02:41:18.338145+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -26,9 +26,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </output>
 
     <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
-        <pedestrian.model value="nonInteracting"/>
     </processing>
+
+    <persons>
+        <pedestrian.model value="nonInteracting"/>
+    </persons>
 
     <report>
         <xml-validation value="never"/>
@@ -47,8 +52,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <person id="ego" depart="0.00" arrival="464.00">
         <ride from="C0C1" to="A1A2" parkingArea="parkA1A2" lines="egoVeh"/>
+        <walk edges="C0C1 C1D1" replacedOnEdge="C0C1" reason="parkingAreaReroute" replacedAtTime="9.00"/>
         <walk edges="A1A2 A1B1 C1B1 C1D1"/>
         <stop lane="C1D1_0" endPos="45.30" duration="10.00"/>
+        <walk edges="C1D1 C0C1" replacedOnEdge="C0C1" reason="parkingAreaReroute" replacedAtTime="9.00"/>
         <walk edges="C1D1 C1B1 B1A1 A1A2" parkingArea="parkA1A2"/>
         <ride from="A1A2" to="A2A3" arrivalPos="55.00" lines="egoVeh"/>
     </person>

@@ -1,6 +1,0 @@
-Error: On processing option '--person-device.vehroute.explicit':
- No option with the name 'person-device.vehroute.explicit' exists.
-Error: The parameter 'p0' is not allowed in this context.
- Switch or parameter name expected.
-Error: Could not parse commandline options.
-Quitting (on error).
