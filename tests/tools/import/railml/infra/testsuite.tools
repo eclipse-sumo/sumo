@@ -4,7 +4,6 @@ timetable_stop_types
 
 # import all stop types
 timetable_stop_types_waypoints
-
 connection_groups
 
 # block posts become stops only with -w
@@ -20,7 +19,6 @@ switch_pos
 
 # connections that are declared by railML are written explicitly
 explicit_connections
-
 maindir
 
 # switches and crossings within a track get explicit connections
@@ -37,3 +35,6 @@ double_slip_at_end
 
 # a simpleSwitchCrossing at a track end: the crossing track passes straight, one diagonal move is declared
 simple_slip_at_end
+
+# see #20771
+positive_begin

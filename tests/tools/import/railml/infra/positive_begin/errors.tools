@@ -1,0 +1,6 @@
+Kilometrage jump for track tr1 (length=1200.0, kilometrageLength=3000.0)
+Error: Edge '-tr1' has a split at invalid position -1300.00.
+Quitting (on error).
+Error: File 'out.tmp.net.xml' is not accessible (No such file or directory).
+Error: No nodes loaded.
+Quitting (on error).
