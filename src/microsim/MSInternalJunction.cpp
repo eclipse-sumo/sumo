@@ -104,7 +104,8 @@ MSInternalJunction::postloadInit() {
             // link indices of internal junctions may not be initialized yet
             int linkIndex = link->getCorrespondingEntryLink()->getIndex();
             // links that target a shared walkingarea always have index -1
-            if (linkIndex != -1 && response.test(linkIndex)) {
+            if (linkIndex != -1 && (response.test(linkIndex)
+                                    || ((*i)->isInternal() && link->getViaLane() != nullptr && link->havePriority()))) {
                 myInternalLinkFoes.push_back(link);
                 const MSLane* via = link->getViaLane();
                 if (via != nullptr && via->getLinkCont().front()->getViaLane() != nullptr) {
