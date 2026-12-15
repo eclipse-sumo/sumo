@@ -483,7 +483,7 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
             output_file.write(u'</missingElements>\n')
 
 
-def process(options, net):
+def process(options, net, bboxNet=None):
     gtfsZip = zipfile.ZipFile(sumolib.openz(options.gtfs, mode="rb", tryGZip=False, printErrors=True))
     try:
         routes, trips_on_day, shapes, stops, stop_times = gtfsutils.import_gtfs(options, gtfsZip)
@@ -491,7 +491,7 @@ def process(options, net):
     finally:
         gtfsZip.fp.close()
     if options.mergedCSVOutput:
-        full_data_merged = gtfsutils.get_merged_data(options)
+        full_data_merged = gtfsutils.get_merged_data(options, bboxNet)
         full_data_merged.sort_values(by=['trip_id', 'stop_sequence'], inplace=True)
         full_data_merged.to_csv(options.mergedCSVOutput, sep=";", index=False)
 
@@ -504,7 +504,7 @@ def process(options, net):
         shapes, shapes_dict) = gtfsutils.filter_gtfs(options, routes,
                                                      trips_on_day, shapes,
                                                      stops, stop_times,
-                                                     veh_cats)
+                                                     veh_cats, bboxNet)
 
     osm_routes = import_osm(options, net)
 
