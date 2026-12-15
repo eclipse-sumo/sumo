@@ -47,10 +47,7 @@ for asset in release["assets"]:
         size = asset["size"]
         done = 0
         with get(asset["url"], "application/octet-stream") as resp, open(asset["name"], "wb") as out:
-            while True:
-                chunk = resp.read(1 << 20)
-                if not chunk:
-                    break
+            while chunk := resp.read(1 << 20):
                 out.write(chunk)
                 done += len(chunk)
                 print("\r  downloading %s: %.1f / %.1f MB (%d%%)" % (asset["name"], done / 1e6, size / 1e6,

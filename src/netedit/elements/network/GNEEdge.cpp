@@ -2093,7 +2093,7 @@ GNEEdge::updateSecondParentJunction(const std::string& value) {
 
 void
 GNEEdge::addLane(GNELane* lane, const NBEdge::Lane& laneAttrs, bool recomputeConnections) {
-    const int index = lane ? lane->getIndex() : myNBEdge->getNumLanes();
+    const int index = MAX2(0, lane ? lane->getIndex() : myNBEdge->getNumLanes()); // the MAX is there to make gcc15 happy
     // the laneStruct must be created first to ensure we have some geometry
     // unless the connections are fully recomputed, existing indices must be shifted
     myNBEdge->addLane(index, true, recomputeConnections, !recomputeConnections);

@@ -28,7 +28,7 @@ environment:
         #   cmake_opts: "-DENABLE_JAVA_BINDINGS=OFF"
 
 install:
-    - python tools/devel/download_sumolibraries.py
+    - C:\Python38-x64\python.exe tools/devel/download_sumolibraries.py
     - python -m pip install wheel build
 
 build_script:
