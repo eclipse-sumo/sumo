@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-15T04:13:06.806793+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-15T04:21:30.780021+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -52,16 +52,22 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route edges="beg middle"/>
     </vehicle>
 
-    <vehicle id="v_curr" depart="20.00" arrival="110.00">
-        <route edges="beg middle end rend"/>
-    </vehicle>
-
     <vehicle id="v_partial" depart="10.00" arrival="137.00">
         <route edges="beg beg2left left"/>
     </vehicle>
 
-    <vehicle id="v_seq" depart="0.00" arrival="199.00">
-        <route edges="beg beg2left left left2end end rend"/>
+    <vehicle id="v_seq" depart="0.00" arrival="198.00">
+        <routeDistribution>
+            <route replacedOnEdge="beg" reason="rerouter:detourReroute" replacedAtTime="0.00" probability="0" edges="beg beg2left left left2end end rend"/>
+            <route edges="beg beg2right right right2end end rend"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="v_curr" depart="20.00" arrival="219.00">
+        <routeDistribution>
+            <route replacedOnEdge="beg" reason="rerouter:detourReroute" replacedAtTime="20.00" probability="0" edges="beg middle end rend"/>
+            <route edges="beg beg2left left left2end end rend"/>
+        </routeDistribution>
     </vehicle>
 
     <vehicle id="v_keep" depart="40.00" arrival="220.00">

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-15T04:13:06.803550+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-15T04:21:30.854881+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -57,17 +57,23 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route cost="-1.00" savings="0.00" edges="beg middle end rend"/>
     </vehicle>
 
-    <vehicle id="c" depart="70.00" arrival="170.00">
-        <route cost="-1.00" savings="0.00" edges="beg middle end rend"/>
+    <vehicle id="b" depart="60.00" arrival="258.00">
+        <route cost="-1.00" savings="0.00" edges="beg beg2right right right2end end rend"/>
+    </vehicle>
+
+    <vehicle id="c" depart="70.00" arrival="279.00">
+        <routeDistribution>
+            <route cost="89.93" savings="0.00" replacedOnEdge="beg" reason="rerouter:detourReroute" replacedAtTime="70.00" probability="0" edges="beg middle end rend"/>
+            <route cost="198.73" savings="-108.80" edges="beg beg2left left left2end end rend"/>
+        </routeDistribution>
         <stop lane="end_0" endPos="50.00" duration="10.00"/>
     </vehicle>
 
-    <vehicle id="a.2" depart="80.00" arrival="172.00">
-        <route cost="-1.00" savings="0.00" edges="beg middle end rend"/>
-    </vehicle>
-
-    <vehicle id="b" depart="60.00" arrival="258.00">
-        <route cost="-1.00" savings="0.00" edges="beg beg2right right right2end end rend"/>
+    <vehicle id="a.2" depart="80.00" arrival="281.00">
+        <routeDistribution>
+            <route cost="89.93" savings="0.00" replacedOnEdge="beg" reason="rerouter:detourReroute" replacedAtTime="80.00" probability="0" edges="beg middle end rend"/>
+            <route cost="198.73" savings="-108.80" edges="beg beg2left left left2end end rend"/>
+        </routeDistribution>
     </vehicle>
 
 </routes>
