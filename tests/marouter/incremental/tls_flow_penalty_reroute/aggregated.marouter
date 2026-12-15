@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15T07:25:07.083136+00:00 by Eclipse SUMO marouter v1_29_0+0375-7ac04d8c142
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<marouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/marouterConfiguration.xsd">
+
+    <input>
+        <net-file value="input_net.net.xml"/>
+        <additional-files value="input_taz.taz.xml,input_additional.add.xml"/>
+        <tazrelation-files value="input_od.xml"/>
+    </input>
+
+    <output>
+        <output-file value="routes.rou.xml"/>
+        <write-license value="true"/>
+        <netload-output value="aggregated.xml"/>
+    </output>
+
+    <processing>
+        <capacities.tls-flow-penalty value="1"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</marouterConfiguration>
+-->
+
+<meandata>
+    <interval begin="0.00" end="3600.00">
+        <edge id="bot1" traveltime="37.32" speed="5.99" speedRelative="0.40" entered="1400.00" density="64.90" laneDensity="32.45" flowCapacityRatio="44.22"/>
+        <edge id="bot2" traveltime="37.32" speed="5.99" speedRelative="0.40" entered="1400.00" density="64.90" laneDensity="32.45" flowCapacityRatio="44.22"/>
+        <edge id="cross_in" traveltime="3.33" speed="15.00" speedRelative="1.00" entered="0.00" density="0.00" laneDensity="0.00" flowCapacityRatio="0.00"/>
+        <edge id="cross_out" traveltime="3.33" speed="15.00" speedRelative="1.00" entered="0.00" density="0.00" laneDensity="0.00" flowCapacityRatio="0.00"/>
+        <edge id="in" traveltime="20.99" speed="4.77" speedRelative="0.32" entered="2000.00" density="116.59" laneDensity="58.29" flowCapacityRatio="63.17"/>
+        <edge id="out" traveltime="20.99" speed="4.77" speedRelative="0.32" entered="2000.00" density="116.59" laneDensity="58.29" flowCapacityRatio="63.17"/>
+        <edge id="top1" traveltime="53.33" speed="4.19" speedRelative="0.28" entered="600.00" density="39.75" laneDensity="19.87" flowCapacityRatio="75.81"/>
+        <edge id="top1_rev" traveltime="14.91" speed="15.00" speedRelative="1.00" entered="0.00" density="0.00" laneDensity="0.00" flowCapacityRatio="0.00"/>
+        <edge id="top2" traveltime="24.51" speed="9.12" speedRelative="0.61" entered="600.00" density="18.27" laneDensity="9.14" flowCapacityRatio="18.95"/>
+    </interval>
+</meandata>
