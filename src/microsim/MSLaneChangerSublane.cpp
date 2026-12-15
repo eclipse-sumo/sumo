@@ -515,7 +515,9 @@ MSLaneChangerSublane::startChangeSublane(MSVehicle* vehicle, ChangerIt& from, do
             std::cout << SIMTIME << " continue TraCI-maneuver remainingLatDist=" << vehicle->getLaneChangeModel().getManeuverDist() << "\n";
         }
 #endif
-        vehicle->getInfluencer().setSublaneChange(vehicle->getLaneChangeModel().getManeuverDist());
+        vehicle->getInfluencer().continueSublaneChange(vehicle->getLaneChangeModel().getManeuverDist());
+    } else if (vehicle->hasInfluencer()) {
+        vehicle->getInfluencer().reduceLaneChangeLatDist(latDist);
     }
     from->lane->requireCollisionCheck();
     to->lane->requireCollisionCheck();
