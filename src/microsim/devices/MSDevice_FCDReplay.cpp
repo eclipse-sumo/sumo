@@ -491,7 +491,7 @@ MSDevice_FCDReplay::FCDHandler::updateTrafficObjects(const SUMOTime intervalStar
                         delete stage;
                     }
                 }
-                person->removeStage(stageIndex);
+                person->removeStage(stageIndex, true, "FCDReplay");
                 delete plan;
             } else {
                 SUMOVehicle* vehicle = MSNet::getInstance()->getVehicleControl().getVehicle(id);
