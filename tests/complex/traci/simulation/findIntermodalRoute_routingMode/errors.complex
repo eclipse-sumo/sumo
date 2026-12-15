@@ -1,16 +1,4 @@
-Traceback (most recent call last):
-  File "/home/user/upfix/tests/../tests/complex/traci/simulation/findIntermodalRoute_routingMode/runner.py", line 33, in <module>
-    stages = traci.simulation.findIntermodalRoute("1fi", "2o", routingMode=mode)
-  File "/home/user/upfix/tools/traci/_simulation.py", line 642, in findIntermodalRoute
-    answer = self._getCmd(tc.FIND_INTERMODAL_ROUTE, "", "tsssdidddddsss", 13,
-                          fromEdge, toEdge, modes, depart, routingMode, speed, walkFactor,
-                          departPos, arrivalPos, departPosLat, pType, vType, destStop)
-  File "/home/user/upfix/tools/traci/domain.py", line 175, in _getCmd
-    r = self._connection._sendCmd(self._cmdGetID, varID, objID, format, *values)
-  File "/home/user/upfix/tools/traci/connection.py", line 235, in _sendCmd
-    return self._sendExact()
-           ~~~~~~~~~~~~~~~^^
-  File "/home/user/upfix/tools/traci/connection.py", line 139, in _sendExact
-    raise FatalTraCIError("Connection closed by SUMO.")
-traci.exceptions.FatalTraCIError: Connection closed by SUMO.
-/usr/local/lib/python3.13/subprocess.py:1141: ResourceWarning: subprocess 8085 is still running
+Error: Answered with error to command 0xab: Routing mode 4 is not supported by the intermodal router.
+Error: Answered with error to command 0xab: Routing mode 8 is not supported by the intermodal router.
+Error: Answered with error to command 0xab: Routing mode 9 is not supported by the intermodal router.
+Error: Answered with error to command 0xab: Routing mode -1 is not supported by the intermodal router.
