@@ -540,7 +540,6 @@ GUILane::drawLane2LaneConnections(double junctionExaggeration, double laneExagge
         if (connected == nullptr) {
             continue;
         }
-        GLHelper::setColor(GUIVisualizationSettings::getLinkColor(link->getState()));
         Position p1 = myEdge->isWalkingArea() ? getShape(s2).getCentroid() : getShape(s2)[-1];
         Position p2 = connected->isWalkingArea() ? connected->getShape(s2).getCentroid() : connected->getShape(s2)[0];
         if (junctionExaggeration > 1) {
@@ -551,11 +550,24 @@ GUILane::drawLane2LaneConnections(double junctionExaggeration, double laneExagge
             p1.add(getShift(this, true));
             p2.add(getShift(connected, false));
         }
+        GLHelper::setColor(RGBColor::BLACK);
+        glLineWidth(3);
+        glBegin(GL_LINES);
+        glVertex2d(p1.x(), p1.y());
+        glVertex2d(p2.x(), p2.y());
+        glEnd();
+        glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+        GLHelper::drawTriangleAtEnd(p1, p2, (double) .4, (double) .2);
+        glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+        glLineWidth(1);
+        glTranslated(0, 0, .01);
+        GLHelper::setColor(GUIVisualizationSettings::getLinkColor(link->getState()));
         glBegin(GL_LINES);
         glVertex2d(p1.x(), p1.y());
         glVertex2d(p2.x(), p2.y());
         glEnd();
         GLHelper::drawTriangleAtEnd(p1, p2, (double) .4, (double) .2);
+        glTranslated(0, 0, -.01);
     }
 }
 

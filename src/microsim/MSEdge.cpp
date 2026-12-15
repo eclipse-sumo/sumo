@@ -834,7 +834,7 @@ bool
 MSEdge::validateDepartSpeed(SUMOVehicle& v) const {
     const SUMOVehicleParameter& pars = v.getParameter();
     const MSVehicleType& type = v.getVehicleType();
-    if (pars.departSpeedProcedure == DepartSpeedDefinition::GIVEN) {
+    if (pars.departSpeedProcedure == DepartSpeedDefinition::GIVEN && !MSGlobals::gLowerDepartSpeed) {
         // departSpeed could have been rounded down in the output
         double vMax = getVehicleMaxSpeed(&v) + SPEED_EPS;
         if (pars.departSpeed > vMax) {

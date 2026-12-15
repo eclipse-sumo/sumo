@@ -26,6 +26,7 @@ import subprocess
 from collections import defaultdict
 import pyproj
 import math
+import re
 import glob
 try:
     from StringIO import StringIO ## for Python 2
@@ -37,7 +38,7 @@ if 'SUMO_HOME' in os.environ:
 import sumolib  # noqa
 import railml_common
 from sumolib.miscutils import euclidean
-from sumolib.xml import parse
+from sumolib.xml import parse, quoteattr
 import randomTrips
 
 NETCONVERT = sumolib.checkBinary('netconvert')
@@ -124,9 +125,20 @@ def process_options(options):
     return options
 
 
+TRANSFORMERS = {}
+
+
 def getLonLat(geoCoord):
-    coord = geoCoord.coord.split(' ')
-    return float(coord[1]), float(coord[0])
+    """returns (lon, lat), by default coord is "lat lon" in WGS84, otherwise epsgCode defines the (projected) CRS"""
+    coord = geoCoord.coord.split()
+    epsg = re.findall(r"\d+", geoCoord.epsgCode)[-1] if geoCoord.epsgCode and re.search(r"\d", geoCoord.epsgCode) else None
+    if epsg is None or epsg == "4326":
+        return float(coord[1]), float(coord[0])
+    if epsg not in TRANSFORMERS:
+        TRANSFORMERS[epsg] = pyproj.Transformer.from_crs("EPSG:%s" % epsg, "EPSG:4326")
+    # coord is given in the axis order of the CRS and the result is in the axis order of EPSG:4326 (lat, lon)
+    lat, lon = TRANSFORMERS[epsg].transform(float(coord[0]), float(coord[1]))
+    return lon, lat
 
 def writeCoord(coord):
     return ','.join(map(str, coord))
@@ -172,16 +184,17 @@ def getCoordinate(element, scale, useGeo, trackOffset, vis=None):
             return None
     if vis is not None:
         return vis[element.id]
+    xOffset, yOffset, kilometrageSign = trackOffset
     if element.absPos is None:
-        element.absPos = float(element.pos) + trackOffset[0]
-    return float(element.absPos) * scale, trackOffset[1]
+        element.absPos = xOffset + kilometrageSign * float(element.pos)
+    return float(element.absPos) * scale, yOffset
 
 
-def findXOffset(elem):
+def findXOffset(elem, kilometrageSign):
     if elem.absPos and elem.pos:
-        return float(elem.absPos) - float(elem.pos)
+        return float(elem.absPos) - kilometrageSign * float(elem.pos)
     for child in elem.getChildList():
-        result = findXOffset(child)
+        result = findXOffset(child, kilometrageSign)
         if result is not None:
             return result
     return None
@@ -249,9 +262,11 @@ def computeTrackOffsets(options, trackRelations):
     trackOffsets = dict()
     for infile in options.infile:
         for track in parse(infile, 'track', ignoreXmlns=True):
-            trackOffset = (findXOffset(track),
+            trackBegin = track.trackTopology[0].trackBegin[0]
+            kilometrageSign = -1 if trackBegin.absDir == 'falling' else 1
+            trackOffset = (findXOffset(track, kilometrageSign),
                            options.minorOffset * trackIndices[track.id] +
-                           options.majorOffset * trackGroups[track.id])
+                           options.majorOffset * trackGroups[track.id], kilometrageSign)
             trackOffsets[track.id] = trackOffset
 
     #print('\n'.join(map(str, trackOffsets.items())))
@@ -674,6 +689,12 @@ def isBufferStop(pos, track):
     return False
 
 
+def writeParam(f, key, value):
+    """write a param element unless the value is missing"""
+    if value is not None:
+        f.write('        <param key=%s value=%s/>\n' % (quoteattr(key), quoteattr(str(value))))
+
+
 def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
                speedChanges, splitIdOf):
     splits = []
@@ -801,8 +822,8 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
                     
                 fpoi.write('    <poi id="%s" %s="%s" %s="%s" type="signal:%s">\n' %
                            (signal.id, coordAttrs[0], coord[0], coordAttrs[1], coord[1], signal.type))
-                fpoi.write('        <param key="description" value="%s"/>\n' % signal.description)
-                fpoi.write('        <param key="name" value="%s"/>\n' % signal.name)
+                writeParam(fpoi, "description", signal.description)
+                writeParam(fpoi, "name", signal.name)
                 fpoi.write('    </poi>\n')
 
     # split at road crossings
@@ -836,9 +857,9 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
             fpoi.write('    <poi id="%s.%s" %s="%s" %s="%s" type="levelCrossing:%s" color="blue">\n' %
                        (levelCrossing.id, track.id, poiAttrs[0], coord[0], poiAttrs[1], coord[1],
                         levelCrossing.protection))
-            fpoi.write('        <param key="name" value="%s"/>\n' % levelCrossing.name)
-            fpoi.write('        <param key="pos" value="%s"/>\n' % levelCrossing.pos)
-            fpoi.write('        <param key="absPos" value="%s"/>\n' % levelCrossing.absPos)
+            writeParam(fpoi, "name", levelCrossing.name)
+            writeParam(fpoi, "pos", levelCrossing.pos)
+            writeParam(fpoi, "absPos", levelCrossing.absPos)
             fpoi.write('    </poi>\n')
 
     splits.sort()
@@ -972,10 +993,10 @@ def main(options):
     useGeo = not options.noGeo and hasGeoData(options)
     vis = None
     if useGeo:
-        trackOffsets = defaultdict(lambda : (0, 0))
+        trackOffsets = defaultdict(lambda : (0, 0, 1))
         poiAttrs = ['lon', 'lat']
     else:
-        trackOffsets = defaultdict(lambda : (0, 0))
+        trackOffsets = defaultdict(lambda : (0, 0, 1))
         nodePositions, trackElementIDs = parseTrackVis(options)
         vis = nodePositions
         if nodePositions is None:
@@ -1033,20 +1054,23 @@ def main(options):
                 kilometrageSign = 1
                 if not useGeo and vis is None:
                     for elem in [trackBegin, trackEnd]:
-                        # called for side-effect of setting absPos from children
+                        # Populate missing endpoint mileage from the abstract layout.
                         getCoordinate(elem, options.scale, useGeo, trackOffset)
-                if trackBegin.absPos is not None and trackEnd.absPos is not None:
-                    kilometrage = float(trackBegin.absPos)
-                    kilometrageLength = float(trackEnd.absPos) - kilometrage
-                    if kilometrageLength < 0:
-                        kilometrage = -kilometrage
-                        kilometrageSign = - 1
-                    if length != abs(kilometrageLength):
+                if trackBegin.absPos is not None:
+                    startMileage = float(trackBegin.absPos)
+                    kilometrageLength = (float(trackEnd.absPos) - startMileage
+                                         if trackEnd.absPos is not None else None)
+                    if trackBegin.absDir == 'falling' or (trackBegin.absDir != 'raising'
+                                                        and kilometrageLength is not None and kilometrageLength < 0):
+                        kilometrageSign = -1
+                    if kilometrageLength is not None or trackBegin.absDir in ('raising', 'falling'):
+                        kilometrage = kilometrageSign * startMileage
+                    if kilometrageLength is not None and length != kilometrageSign * kilometrageLength:
                         print("Kilometrage jump for track %s (length=%s, kilometrageLength=%s)" %
                               (track.id, length, kilometrageLength), file=sys.stderr)
                         # avoid shape errors due to jump
                         if not useGeo and vis is None:
-                            trackEnd.absPos = float(trackBegin.absPos) + kilometrageSign * length
+                            trackEnd.absPos = startMileage + kilometrageSign * length
                             nodePositions[trackEnd.id] = getCoordinate(trackEnd, options.scale, False, trackOffsets[track.id])
 
                 shape = []  # edge shape
@@ -1146,9 +1170,9 @@ def main(options):
 
                 name = ''
                 if track.code:
-                    name = ' name="%s"' % track.code
+                    name = ' name=%s' % quoteattr(track.code)
                 elif track.attr_name:
-                    name = ' name="%s"' % track.attr_name
+                    name = ' name=%s' % quoteattr(track.attr_name)
 
                 if writeUp:
                     fedg.write('    <edge id="%s" from="%s" to="%s" shape="%s" type="%s"%s%s%s%s>\n' % (
@@ -1291,12 +1315,12 @@ def main(options):
                                     if options.allParams and kilometrage is not None:
                                         kmParams.append(('kmDir', 'up' if kmSign > 0 else 'down'))
                                     paramsClose = ('>\n'
-                                            + ''.join([8 * ' ' + '<param key="%s" value="%s"/>\n' % kv for kv in kmParams])
+                                            + ''.join([8 * ' ' + '<param key=%s value=%s/>\n' % (quoteattr(k), quoteattr(str(v))) for k, v in kmParams])
                                             + 4 * ' ' + '</trainStop')
                                     startPos = max(0, endPos - options.stopLength)
                                     endPos = min(endPos, length)
-                                    fstp.write('    <trainStop id="%s" lane="%s_0" startPos="%.2f" endPos="%.2f" name="%s" friendlyPos="true"%s%s>\n' % (
-                                        stopID, edge, startPos, endPos, stationName, stopColor, paramsClose))
+                                    fstp.write('    <trainStop id="%s" lane="%s_0" startPos="%.2f" endPos="%.2f" name=%s friendlyPos="true"%s%s>\n' % (
+                                        stopID, edge, startPos, endPos, quoteattr(stationName), stopColor, paramsClose))
 
                 # write briges and rivers (pois)
                 if track.trackElements and track.trackElements[0].bridges:
@@ -1316,14 +1340,14 @@ def main(options):
                         fpoi.write('    <poly id="%s" shape="%s" geo="%s" type="%s" color="cyan" lineWidth="3">\n' % (
                                    bridge.id, shape, useGeo, cType))
                         if cName is not None:
-                            fpoi.write('        <param key="name" value="%s"/>\n' % cName)
+                            writeParam(fpoi, "name", cName)
                         fpoi.write('    </poly>\n')
 
-                        fpoi.write('    <poi id="%s" lon="%s" lat="%s" type="bridge" color="128,64,0">\n' % (
-                                   bridge.id, coord[0], coord[1]))
-                        fpoi.write('        <param key="name" value="%s"/>\n' % bridge.attr_name)
-                        fpoi.write('        <param key="pos" value="%s"/>\n' % bridge.pos)
-                        fpoi.write('        <param key="absPos" value="%s"/>\n' % bridge.absPos)
+                        fpoi.write('    <poi id="%s" %s="%s" %s="%s" type="bridge" color="128,64,0">\n' % (
+                                   bridge.id, poiAttrs[0], coord[0], poiAttrs[1], coord[1]))
+                        writeParam(fpoi, "name", bridge.attr_name)
+                        writeParam(fpoi, "pos", bridge.pos)
+                        writeParam(fpoi, "absPos", bridge.absPos)
                         fpoi.write('    </poi>\n')
 
         # write nodes with updated coordinates
