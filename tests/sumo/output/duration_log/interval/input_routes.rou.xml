@@ -1,0 +1,20 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="fast" maxSpeed="10" sigma="0"/>
+    <vType id="slow" maxSpeed="5" sigma="0"/>
+    <vType id="bike" vClass="bicycle" maxSpeed="5" sigma="0"/>
+    <route id="SN" edges="SC CN"/>
+    <route id="WE" edges="WC CE"/>
+    <route id="SC_only" edges="SC"/>
+    <vehicle id="v0" type="fast" route="SN" depart="0" departLane="0" departSpeed="max"/>
+    <vehicle id="b0" type="bike" route="SC_only" depart="0" departLane="1" departPos="10" arrivalPos="80" departSpeed="max"/>
+    <person id="p0" depart="0" departPos="75">
+        <walk edges="EC" arrivalPos="90"/>
+    </person>
+    <vehicle id="v1" type="fast" route="SN" depart="4" departLane="0" departSpeed="max"/>
+    <vehicle id="v2" type="slow" route="SN" depart="10" departLane="0" departSpeed="max"/>
+    <vehicle id="b1" type="bike" route="SC_only" depart="32" departLane="1" departPos="10" arrivalPos="60" departSpeed="max"/>
+    <person id="p1" depart="32" departPos="60">
+        <walk edges="EC" arrivalPos="90"/>
+    </person>
+    <vehicle id="v3" type="fast" route="WE" depart="50" departLane="0" departSpeed="max"/>
+</routes>
