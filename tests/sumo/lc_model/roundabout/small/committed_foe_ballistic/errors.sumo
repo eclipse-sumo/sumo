@@ -1,5 +1,0 @@
-Warning: Vehicle 'enter' performs emergency braking on lane 'EC_0' with decel=9.00, wished=4.50, severity=1.00, time=2.75.
-Warning: Vehicle 'circ' performs emergency braking on lane ':RE_4_0' with decel=9.00, wished=4.50, severity=1.00, time=3.00.
-Warning: Vehicle 'enter' performs emergency braking on lane ':RE_0_0' with decel=9.00, wished=4.50, severity=1.00, time=3.75.
-Warning: Teleporting vehicle 'enter'; collision with vehicle 'circ', lane='REN_0', gap=-5.75, time=3.75, stage=move.
-Warning: Vehicle 'enter' ends teleporting on edge 'CN', time=3.75.
