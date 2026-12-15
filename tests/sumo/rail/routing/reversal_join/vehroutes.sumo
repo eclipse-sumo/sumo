@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-14T23:50:37.373646+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-15T00:11:57.722569+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -46,9 +46,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <stop edge="b" startPos="0.00" endPos="90.00" duration="1.00" join="t_join"/>
     </vehicle>
 
-    <vehicle id="t_join" type="train40@t_join" depart="0.00" arrival="397.00">
-        <route edges="a b c -c -b2 -a2"/>
-        <stop edge="b" endPos="90.00" duration="10.00" extension="120.00" triggered="join"/>
+    <vehicle id="t_join" type="train40@t_join" depart="0.00" arrival="143.00">
+        <route edges="a b c d e -e -d -c -b2 -a2"/>
+        <stop edge="b" endPos="90.00" duration="10.00" extension="120.00" triggered="join" length="120.00"/>
     </vehicle>
 
 </routes>

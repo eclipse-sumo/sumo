@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-14T23:49:21.197091+00:00 by Eclipse SUMO duarouter v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-15T00:11:38.382269+00:00 by Eclipse SUMO duarouter v1_29_0+0375-7ac04d8c1429
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -37,26 +37,27 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <vehicle id="t_part1" type="train80" depart="split">
         <route edges="c d e f"/>
     </vehicle>
+    <vType id="train200" length="200.00" vClass="rail"/>
+    <vehicle id="t_split_len" type="train200" depart="0.00">
+        <route edges="a b c -c -b2 -a2"/>
+        <stop edge="c" duration="10.00" split="t_part0" length="40.00"/>
+    </vehicle>
     <vType id="train120" length="120.00" vClass="rail"/>
     <vehicle id="t_split_auto" type="train120" depart="0.00">
-        <route edges="a b c d e -e -d -c -b2 -a2"/>
+        <route edges="a b c -c -b2 -a2"/>
         <stop edge="c" duration="10.00" split="t_part1"/>
     </vehicle>
     <vType id="train40" length="40.00" vClass="rail"/>
     <vehicle id="t_join_longer" type="train40" depart="0.00">
-        <route edges="a b c -c -b2 -a2"/>
-        <stop edge="c" duration="10.00" triggered="join"/>
-    </vehicle>
-    <vehicle id="t_join_impossible" type="train40" depart="0.00">
-        <route edges="a b c -c -b2 -a2"/>
-        <stop edge="c" duration="10.00" triggered="join"/>
+        <route edges="a b c d e -e -d -c -b2 -a2"/>
+        <stop edge="c" duration="10.00" triggered="join" length="120.00"/>
     </vehicle>
     <vehicle id="t_pre_stop" type="train120" depart="0.00">
         <route edges="a b c d e -e -d -c -b2 -a2"/>
-        <stop edge="-c" duration="10.00" split="t_part2"/>
+        <stop edge="-c" duration="10.00" split="t_part2" length="40.00"/>
     </vehicle>
     <vehicle id="t_start_split" type="train120" depart="0.00">
-        <route edges="c d e -e -d -c -b2 -a2"/>
-        <stop edge="c" duration="10.00" split="t_part3"/>
+        <route edges="c -c -b2 -a2"/>
+        <stop edge="c" duration="10.00" split="t_part3" length="40.00"/>
     </vehicle>
 </routes>

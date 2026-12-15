@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-14T23:50:37.373544+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-15T00:11:57.722323+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -41,25 +41,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <railsignal-block-output>
-    <departJunction id="gneJ5">
-        <driveWay id="gneJ5.d0" vehicle="t_join" edges="-c -b2 -a2">
-            <forward lanes="-c_0 :2_1_0 -b2_0 :gneJ2_0_0 -a2_0"/>
-            <bidi lanes="c_0 :2_3_0 b2_0 :gneJ2_1_0 a2_0"/>
-            <flank lanes=""/>
-            <conflictLinks signals=""/>
-            <foes driveWays="0.d0 gneJ5.d0"/>
-        </driveWay>
-    </departJunction>
     <departJunction id="0">
-        <driveWay id="0.d0" vehicle="t_join" edges="a b c -c -b2 -a2">
-            <forward lanes="a_0 :1_1_0 b_0 :2_4_0 c_0 :gneJ5_3_0 -c_0 :2_1_0 -b2_0 :gneJ2_0_0 -a2_0"/>
-            <bidi lanes="-a_0 :1_0_0 -b_0 :2_0_0 -c_0 c_0 :2_3_0 b2_0 :gneJ2_1_0 a2_0"/>
+        <driveWay id="0.d0" vehicle="t_join" edges="a b c d e -e -d -c -b2 -a2">
+            <forward lanes="a_0 :1_1_0 b_0 :2_4_0 c_0 :gneJ5_2_0 d_0 :3_4_0 e_0 :gneJ6_3_0 -e_0 :3_0_0 -d_0 :gneJ5_0_0 -c_0 :2_1_0 -b2_0 :gneJ2_0_0 -a2_0"/>
+            <bidi lanes="-a_0 :1_0_0 -b_0 :2_0_0 -c_0 :gneJ5_0_0 -d_0 :3_0_0 -e_0 e_0 :3_4_0 d_0 :gneJ5_2_0 c_0 :2_3_0 b2_0 :gneJ2_1_0 a2_0"/>
             <flank lanes=""/>
             <conflictLinks signals=""/>
-            <foes driveWays="0.d0 0.d1 gneJ5.d0"/>
+            <foes driveWays="0.d0 0.d1"/>
         </driveWay>
-        <subDriveWay id="0.d0.0" vehicle="" edges="a b c -c">
-            <forward lanes="a_0 :1_1_0 b_0 :2_4_0 c_0 :gneJ5_3_0 -c_0"/>
+        <subDriveWay id="0.d0.0" vehicle="" edges="a b c d e -e -d -c">
+            <forward lanes="a_0 :1_1_0 b_0 :2_4_0 c_0 :gneJ5_2_0 d_0 :3_4_0 e_0 :gneJ6_3_0 -e_0 :3_0_0 -d_0 :gneJ5_0_0 -c_0"/>
         </subDriveWay>
         <driveWay id="0.d1" vehicle="t_joiner" edges="a b">
             <forward lanes="a_0 :1_1_0 b_0"/>
