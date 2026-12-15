@@ -238,6 +238,48 @@ MSStageDriving::proceed(MSNet* net, MSTransportable* transportable, SUMOTime now
         if (startVeh == nullptr && net->hasFlow(vehID)) {
             startVeh = net->getInsertionControl().getLastFlowVehicle(vehID);
         }
+        if (startVeh == nullptr && vehID != LINE_ANY) {
+            const MSVehicleControl::LineVehicleMap& lineVehicles = net->getVehicleControl().getLineVehicles(vehID);
+            if (!lineVehicles.empty()) {
+                const SUMOVehicleClass vClass = isPerson ? transportable->getVClass() : SVC_IGNORING;
+                SUMOVehicle* fallback = nullptr;
+                auto it = lineVehicles.upper_bound(now);
+                while (it != lineVehicles.begin()) {
+                    --it;
+                    if (it->first == SUMOTime_MIN) {
+                        break;
+                    }
+                    for (SUMOVehicle* cand : it->second) {
+                        const ConstMSEdgeVector& edges = cand->getRoute().getEdges();
+                        const int depEdge = cand->getParameter().departEdge;
+                        const MSEdge* const candFrom = (depEdge >= 0 && depEdge < (int)edges.size())
+                                                       ? edges[depEdge] : edges.front();
+                        if (myOrigin != nullptr && !myOrigin->isTazConnector() && candFrom != myOrigin) {
+                            continue;
+                        }
+                        if (!isWaitingFor(cand, vClass)) {
+                            continue;
+                        }
+                        const bool hasCap = isPerson
+                                            ? (cand->getPersonNumber() < cand->getVehicleType().getParameter().personCapacity)
+                                            : (cand->getContainerNumber() < cand->getVehicleType().getParameter().containerCapacity);
+                        if (hasCap) {
+                            startVeh = cand;
+                            break;
+                        }
+                        if (fallback == nullptr) {
+                            fallback = cand;
+                        }
+                    }
+                    if (startVeh != nullptr) {
+                        break;
+                    }
+                }
+                if (startVeh == nullptr) {
+                    startVeh = fallback;
+                }
+            }
+        }
         if (startVeh == nullptr) {
             // the vehicle may have been removed already, e.g. because it could not depart (#18596)
             const std::string error = "Vehicle '" + vehID + "' not found for triggered departure of " +

@@ -273,6 +273,8 @@ MSVehicleControl::clearState(const bool reinit) {
         delete item.second;
     }
     myVehicleDict.clear();
+    myPTVehicles.clear();
+    myLineVehicles.clear();
     // delete vehicle type distributions
     for (const auto& item : myVTypeDistDict) {
         delete item.second;
@@ -315,6 +317,7 @@ MSVehicleControl::addVehicle(const std::string& id, SUMOVehicle* v) {
         if (v->getVClass() != SVC_TAXI && pars.line != "" && pars.repetitionNumber < 0) {
             myPTVehicles.push_back(v);
         }
+        addLineVehicle(v);
         return true;
     }
     return false;
@@ -353,6 +356,70 @@ MSVehicleControl::handleTriggeredDepart(SUMOVehicle* v, bool add) {
 }
 
 
+SUMOTime
+MSVehicleControl::getLineDepartKey(const SUMOVehicleParameter& pars) {
+    if (pars.departProcedure == DepartDefinition::TRIGGERED
+            || pars.departProcedure == DepartDefinition::CONTAINER_TRIGGERED
+            || pars.departProcedure == DepartDefinition::SPLIT) {
+        return SUMOTime_MIN;
+    }
+    return pars.depart;
+}
+
+
+void
+MSVehicleControl::addLineVehicle(SUMOVehicle* v) {
+    const SUMOVehicleParameter& pars = v->getParameter();
+    if (pars.line != "") {
+        myLineVehicles[pars.line][getLineDepartKey(pars)].push_back(v);
+    }
+}
+
+
+void
+MSVehicleControl::removeLineVehicle(SUMOVehicle* v) {
+    const SUMOVehicleParameter& pars = v->getParameter();
+    if (pars.line != "") {
+        auto lineIt = myLineVehicles.find(pars.line);
+        if (lineIt != myLineVehicles.end()) {
+            auto depIt = lineIt->second.find(getLineDepartKey(pars));
+            if (depIt != lineIt->second.end()) {
+                auto& vec = depIt->second;
+                auto vIt = std::find(vec.begin(), vec.end(), v);
+                if (vIt != vec.end()) {
+                    vec.erase(vIt);
+                }
+                if (vec.empty()) {
+                    lineIt->second.erase(depIt);
+                }
+            }
+            if (lineIt->second.empty()) {
+                myLineVehicles.erase(lineIt);
+            }
+        }
+    }
+}
+
+
+const MSVehicleControl::LineVehicleMap&
+MSVehicleControl::getLineVehicles(const std::string& line) const {
+    static const LineVehicleMap empty;
+    const auto it = myLineVehicles.find(line);
+    return it != myLineVehicles.end() ? it->second : empty;
+}
+
+
+void
+MSVehicleControl::changeVehicleLine(SUMOVehicle* veh, const std::string& newLine) {
+    if (veh->getParameter().line == newLine) {
+        return;
+    }
+    removeLineVehicle(veh);
+    const_cast<SUMOVehicleParameter&>(veh->getParameter()).line = newLine;
+    addLineVehicle(veh);
+}
+
+
 SUMOVehicle*
 MSVehicleControl::getVehicle(const std::string& id) const {
     VehicleDictType::const_iterator it = myVehicleDict.find(id);
@@ -373,6 +440,7 @@ MSVehicleControl::deleteVehicle(SUMOVehicle* veh, bool discard, bool wasKept) {
     }
     if (veh != nullptr) {
         myVehicleDict.erase(veh->getID());
+        removeLineVehicle(veh);
     }
     auto ptVehIt = std::find(myPTVehicles.begin(), myPTVehicles.end(), veh);
     if (ptVehIt != myPTVehicles.end()) {
