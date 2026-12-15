@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15T03:51:24.941073+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml,input_routes2.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <tripinfo-output value="tripinfos.xml"/>
+        <tripinfo-output.write-unfinished value="true"/>
+        <vehroute-output value="vehroutes.xml"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <taxi_device>
+        <device.taxi.dispatch-algorithm value="greedy"/>
+    </taxi_device>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <personinfo id="1" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="188.00" waitingTime="64.00" timeLoss="7.77" traveltime="124.00">
+        <ride waitingTime="64.00" vehicle="trip_A" depart="64.00" arrival="188.00" arrivalPos="142.80" duration="124.00" routeLength="737.86" timeLoss="7.77"/>
+    </personinfo>
+    <personinfo id="0.0" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="243.00" waitingTime="67.00" timeLoss="15.61" traveltime="176.00">
+        <ride waitingTime="67.00" vehicle="trip_B" depart="67.00" arrival="243.00" arrivalPos="142.80" duration="176.00" routeLength="1337.82" timeLoss="15.61"/>
+    </personinfo>
+    <personinfo id="2" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="563.00" waitingTime="389.00" timeLoss="15.07" traveltime="174.00">
+        <ride waitingTime="389.00" vehicle="trip_A" depart="389.00" arrival="563.00" arrivalPos="142.80" duration="174.00" routeLength="1337.85" timeLoss="15.07"/>
+    </personinfo>
+    <personinfo id="0.1" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="622.00" waitingTime="448.00" timeLoss="15.01" traveltime="174.00">
+        <ride waitingTime="448.00" vehicle="trip_B" depart="449.00" arrival="623.00" arrivalPos="142.80" duration="174.00" routeLength="1337.88" timeLoss="15.01"/>
+    </personinfo>
+    <tripinfo id="trip_A" depart="0.00" departLane="A0B0_1" departPos="5.10" departSpeed="0.00" departDelay="0.00" arrival="-1.00" arrivalLane="" arrivalPos="-1.00" arrivalSpeed="-1.00" duration="626.00" routeLength="4414.66" waitingTime="6.00" waitingCount="2" stopTime="238.00" timeLoss="52.97" rerouteNo="4" devices="vehroute_trip_A tripinfo_trip_A routing_trip_A taxi_trip_A person_trip_A" vType="taxi" speedFactor="1.00" vaporized="">
+        <taxi customers="2" occupiedDistance="2075.71" occupiedTime="184.00"/>
+    </tripinfo>
+    <tripinfo id="trip_B" depart="0.00" departLane="A2B2_1" departPos="5.10" departSpeed="0.00" departDelay="0.00" arrival="-1.00" arrivalLane="" arrivalPos="-1.00" arrivalSpeed="-1.00" duration="626.00" routeLength="4999.77" waitingTime="5.00" waitingCount="2" stopTime="183.00" timeLoss="66.12" rerouteNo="4" devices="vehroute_trip_B tripinfo_trip_B routing_trip_B taxi_trip_B person_trip_B" vType="taxi" speedFactor="1.00" vaporized="">
+        <taxi customers="2" occupiedDistance="2675.70" occupiedTime="236.00"/>
+    </tripinfo>
+</tripinfos>

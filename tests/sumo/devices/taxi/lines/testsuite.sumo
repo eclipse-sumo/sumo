@@ -21,3 +21,9 @@
 
 # terminate simulation when no taxi has a compatible line for remaining reservations (#10918)
 incompatible_line
+
+# personTrip with taxi lines attribute (#9443)
+personTrip
+
+# unfinished personTrip and taxi flow with taxi: line (#9443)
+personTrip_unfinished

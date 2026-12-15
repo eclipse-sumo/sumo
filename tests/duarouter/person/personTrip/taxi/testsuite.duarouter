@@ -25,3 +25,6 @@ walk_taxi_walk_transfer_ptStops
 
 # test rail taxi (must transfer at ptStop)
 rail
+
+# personTrip with taxi lines attribute (#9443)
+lines

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="p0" depart="0.00">
+        <personTrip from="A0B0" to="B1A1" modes="taxi" lines="taxi:A"/>
+    </person>
+    <person id="p1" depart="0.00">
+        <personTrip from="A0B0" to="B1A1" modes="taxi" lines="bus taxi:B"/>
+    </person>
+    <person id="p2" depart="0.00">
+        <personTrip from="A0B0" to="B1A1" modes="taxi" lines="taxi:A taxi:B"/>
+    </person>
+</routes>
