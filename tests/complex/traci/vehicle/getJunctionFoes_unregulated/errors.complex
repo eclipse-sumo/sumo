@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/home/user/upfix/tests/../tests/complex/traci/vehicle/getJunctionFoes_unregulated/runner.py", line 35, in <module>
+    for foe in traci.vehicle.getJunctionFoes(vehID):
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/user/upfix/tools/traci/exceptions.py", line 64, in wrapper
+    return func(*args, **kwargs)
+  File "/home/user/upfix/tools/traci/_vehicle.py", line 771, in getJunctionFoes
+    return self._getUniversal(tc.VAR_FOES, vehID, "d", dist)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/upfix/tools/traci/domain.py", line 170, in _getUniversal
+    return _parse(self._retValFunc, varID, self._getCmd(varID, objectID, format, *values))
+                                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/upfix/tools/traci/domain.py", line 175, in _getCmd
+    r = self._connection._sendCmd(self._cmdGetID, varID, objID, format, *values)
+  File "/home/user/upfix/tools/traci/connection.py", line 235, in _sendCmd
+    return self._sendExact()
+           ~~~~~~~~~~~~~~~^^
+  File "/home/user/upfix/tools/traci/connection.py", line 139, in _sendExact
+    raise FatalTraCIError("Connection closed by SUMO.")
+traci.exceptions.FatalTraCIError: Connection closed by SUMO.
+/usr/local/lib/python3.13/subprocess.py:1141: ResourceWarning: subprocess 7976 is still running
