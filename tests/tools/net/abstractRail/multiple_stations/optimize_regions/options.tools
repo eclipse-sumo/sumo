@@ -1,1 +1,1 @@
--v --region-file input_additional2.add.xml -o out --skip-building
+-v --region-file input_additional2.add.xml -o out --skip-building --optimize-regions
