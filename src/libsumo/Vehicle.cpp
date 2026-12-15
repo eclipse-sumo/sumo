@@ -400,7 +400,9 @@ Vehicle::getJunctionFoes(const std::string& vehID, double dist) {
                 const MSLink* exitLink = lane->getLinkCont().front();
                 int foeIndex = 0;
                 const std::vector<MSLink::ConflictInfo>& conflicts = exitLink->getConflicts();
-                const MSJunctionLogic* logic = exitLink->getJunction()->getLogic();
+                // links without a junction logic (e.g. the links of a lane changing maneuver) have no junction
+                const MSJunction* const junction = exitLink->getJunction();
+                const MSJunctionLogic* const logic = junction != nullptr ? junction->getLogic() : nullptr;
                 for (const MSLane* foeLane : exitLink->getFoeLanes()) {
                     const MSLink::ConflictInfo& ci = conflicts[foeIndex];
                     if (ci.flag == MSLink::CONFLICT_NO_INTERSECTION) {
@@ -425,8 +427,8 @@ Vehicle::getJunctionFoes(const std::string& vehID, double dist) {
                         jf.foeExitDist = jf.foeDist + ci.getFoeConflictSize(foeExitLink);
                         jf.egoLane = lane->getID();
                         jf.foeLane = foeLane->getID();
-                        jf.egoResponse = logic->getResponseFor(exitLink->getIndex()).test(foeExitLink->getIndex());
-                        jf.foeResponse = logic->getResponseFor(foeExitLink->getIndex()).test(exitLink->getIndex());
+                        jf.egoResponse = logic != nullptr && logic->getResponseFor(exitLink->getIndex()).test(foeExitLink->getIndex());
+                        jf.foeResponse = logic != nullptr && logic->getResponseFor(foeExitLink->getIndex()).test(exitLink->getIndex());
                         result.push_back(jf);
                     }
                     foeIndex++;
