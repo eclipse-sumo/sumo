@@ -162,6 +162,11 @@ public:
     bool bidiConflict(const NBEdge* from, const NBEdge::Connection& con,
                       const NBEdge* prohibitorFrom,  const NBEdge::Connection& prohibitorCon, bool foes) const;
 
+    /** @brief return whether the given laneToLane connections prohibit each other
+     * under the assumption that the edge2edge connections are in conflict
+     */
+    bool laneConflict(const NBEdge* from, const NBEdge* to, int toLane, const NBEdge* prohibitorFrom, const NBEdge* prohibitorTo, int prohibitorToLane) const;
+
 
     /// @brief whether there are conflicting streams of traffic at this node
     bool hasConflict() const;
@@ -241,12 +246,6 @@ private:
     /// @brief whether the given connections must be checked for lane conflicts due to disjunct target lanes
     bool checkLaneFoesByCooperation(const NBEdge* from, const NBEdge::Connection& con,
                                     const NBEdge* prohibitorFrom,  const NBEdge::Connection& prohibitorCon) const;
-
-    /** @brief return whether the given laneToLane connections prohibit each other
-     * under the assumption that the edge2edge connections are in conflict
-     */
-    bool laneConflict(const NBEdge* from, const NBEdge* to, int toLane, const NBEdge* prohibitorFrom, const NBEdge* prohibitorTo, int prohibitorToLane) const;
-
 
     /// @brief return to total number of edge-to-edge connections of this request-logic
     inline int numLinks() const;
