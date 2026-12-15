@@ -1,0 +1,4 @@
+ Retrying in 1 seconds
+routing mode 0 [('1fi', '1si', '2o')]
+routing mode 1 [('1fi', '1si', '2o')]
+routing mode 2 [('1fi', '1o', '2o')]
