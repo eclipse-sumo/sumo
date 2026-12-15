@@ -299,17 +299,6 @@ def getTerminalConnection(track, terminal, con2Node):
 
 def computeNodePositions(options, trackOffsets):
     nodePositions = dict()
-    def getRelation(c, nodeID, trackBegin, trackEnd):
-        if c.course == "left":
-            return LEFT
-        if c.course == "right":
-            return RIGHT
-        if nodeID == trackBegin.id:
-            return PRED
-        if nodeID == trackEnd.id:
-            return SUCC
-        return RIGHT
-
     for infile in options.infile:
         for track in parse(infile, 'track', ignoreXmlns=True):
             trackBegin = track.trackTopology[0].trackBegin[0]
@@ -381,6 +370,8 @@ def parseConnections(options):
     conRefs = dict() # con -> ref
     endTerminalCon = dict() # (track, "begin" | "end") -> cID of trackBegin/trackEnd connection
     switchBranchOrientation = dict() # cID -> (track, "begin" | "end", orientation)
+    midCons = dict() # cID -> (track, element id, kind, orientation, passable, crossing type) within a track
+    midNodes = set()
 
     PRED = 0
     SUCC = 1
@@ -436,6 +427,9 @@ def parseConnections(options):
                             elif nodeID == trackEnd.id:
                                 con2End[c.id] = (track.id, "end")
                                 switchBranchOrientation[c.id] = (track.id, "end", c.orientation)
+                            else:
+                                midNodes.add(switch.id)
+                                midCons[c.id] = (track.id, switch.id, "switch", c.orientation, c.passable, None)
                 if track.trackTopology[0].connections[0].crossing:
                     for crossing in track.trackTopology[0].connections[0].crossing:
                         for c in crossing.connection:
@@ -454,6 +448,10 @@ def parseConnections(options):
                                 con2End[c.id] = (track.id, "begin")
                             elif crossingID == trackEnd.id:
                                 con2End[c.id] = (track.id, "end")
+                            else:
+                                midNodes.add(crossingID)
+                                midCons[c.id] = (track.id, crossing.id, "crossing", c.orientation, c.passable,
+                                                 crossing.type)
                 
     id2node = dict()
     for node, cID, cRef in cons:
@@ -477,7 +475,7 @@ def parseConnections(options):
                 if neighbor not in canonical:
                     canonical[neighbor] = start
                     members.append(neighbor)
-        representative = min(members, key=lambda node: (-node2prio[node], node))
+        representative = min(members, key=lambda node: (node not in midNodes, -node2prio[node], node))
         for node in members:
             canonical[node] = representative
 
@@ -494,7 +492,7 @@ def parseConnections(options):
         sys.stdout.write(": %s\n" % len(cons))
 
     #print('\n'.join(map(str, trackRelations.items())))
-    return con2node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation
+    return con2node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation, midCons
 
 
 def resolveEndpoint(cID, con2End, conRefs, endTerminalCon, switchBranchOrientation):
@@ -512,7 +510,8 @@ def resolveEndpoint(cID, con2End, conRefs, endTerminalCon, switchBranchOrientati
     return con2End.get(cID)
 
 
-def writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation):
+def writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
+                             midCons, splitIdOf, splitEdges):
     """write the connections that are declared by railML (track ends linked via connection/@ref)
        so that netconvert does not need to guess them"""
     done = set()
@@ -532,7 +531,66 @@ def writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCo
             for (_, inA, _), (_, _, outB) in ((a, b), (b, a)):
                 if inA is not None and outB is not None and inA != outB:
                     fexp.write('    <connection from="%s" to="%s" fromLane="0" toLane="0"/>\n' % (inA, outB))
+        writeMidTrackConnections(fexp, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
+                                 midCons, splitIdOf, splitEdges)
         fexp.write("</connections>\n")
+
+
+def writeMidTrackConnections(fexp, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
+                             midCons, splitIdOf, splitEdges):
+    """write the connections of switches and crossings that are located within a track"""
+    written = set()
+
+    def con(fromID, toID):
+        if fromID is not None and toID is not None and fromID != toID and (fromID, toID) not in written:
+            written.add((fromID, toID))
+            fexp.write('    <connection from="%s" to="%s" fromLane="0" toLane="0"/>\n' % (fromID, toID))
+
+    def edges(trackID, sId):
+        return splitEdges.get((trackID, sId), {})
+
+    def straight(trackID, sId):
+        for pair in edges(trackID, sId).values():
+            con(*pair)
+
+    for cID, (trackID, elemID, kind, orientation, passable, crossingType) in sorted(midCons.items()):
+        sId = splitIdOf.get((trackID, elemID))
+        a = edges(trackID, sId)
+        if sId is None or not a:
+            continue
+        straight(trackID, sId)
+        ref = conRefs.get(cID)
+        if passable == "false" or ref is None:
+            continue
+        # edges of the other track that meet at the split node
+        if ref in midCons:
+            if kind != "crossing" or crossingType == "simpleCrossing":
+                continue
+            trackB, elemB = midCons[ref][:2]
+            sIdB = splitIdOf.get((trackB, elemB))
+            straight(trackB, sIdB)
+            b = edges(trackB, sIdB)
+            bUpIn, bUpOut = b.get('up', (None, None))
+            bDownIn, bDownOut = b.get('down', (None, None))
+        else:
+            end = resolveEndpoint(ref, con2End, conRefs, endTerminalCon, switchBranchOrientation)
+            node, bIn, bOut = trackEnds.get(end, (None, None, None))
+            if node != sId:
+                continue
+            bUpIn, bUpOut, bDownIn, bDownOut = bIn, bOut, bIn, bOut
+        aUpIn, aUpOut = a.get('up', (None, None))
+        aDownIn, aDownOut = a.get('down', (None, None))
+        if orientation == "incoming":
+            con(bUpIn, aUpOut)
+            con(aDownIn, bDownOut)
+        else:
+            con(aUpIn, bUpOut)
+            con(bDownIn, aDownOut)
+        if kind == "crossing" and crossingType == "doubleSwitchCrossing":
+            con(bUpIn, aUpOut)
+            con(aDownIn, bDownOut)
+            con(aUpIn, bUpOut)
+            con(bDownIn, aDownOut)
 
 
 def isBufferStop(pos, track):
@@ -544,7 +602,7 @@ def isBufferStop(pos, track):
 
 
 def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
-               speedChanges):
+               speedChanges, splitIdOf):
     splits = []
     # switches and crossings are referenced as nodes by connections of other tracks
     nodeSplits = set()
@@ -558,6 +616,7 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
                 if switchPos != beginPos and switchPos != endPos:
                     splits.append((switchPos, switch.id, ""))
                     nodeSplits.add(switch.id)
+                    splitIdOf[(track.id, switch.id)] = switch.id
 
                 coord = getCoordinate(switch, options.scale, useGeo, trackOffset, vis)
                 if coord is not None:
@@ -576,6 +635,7 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
                 crossingID = crossingIDs[connectionIDs]
                 splits.append((float(crossing.pos), crossingID, ""))
                 nodeSplits.add(crossingID)
+                splitIdOf[(track.id, crossing.id)] = crossingID
 
                 coord = getCoordinate(crossing, options.scale, useGeo, trackOffset, vis)
                 if coord is not None:
@@ -834,7 +894,7 @@ def main(options):
 
     ocps = parseOCPs(options)
     options.speedProfiles = parseSpeedProfiles(options)
-    con2Node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation = parseConnections(options)
+    con2Node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation, midCons = parseConnections(options)
 
     useGeo = not options.noGeo and hasGeoData(options)
     vis = None
@@ -860,6 +920,8 @@ def main(options):
 
         minLength = 1e400
         crossingIDs = {} # (connectionIDs -> splitNodeID)
+        splitIdOf = {} # (track, switch / crossing id) -> split id
+        splitEdges = {} # (track, split id) -> {'up' | 'down': (edge before split, edge after split)}
         usedNodes = dict()  # id -> coord
         allSplits = dict()  # sId -> coord
         splitComponents = dict() # sId -> merged ids
@@ -989,7 +1051,7 @@ def main(options):
                 speedChanges = defaultdict(list)  # dir -> [(pos, speed), ...]
                 try:
                     splits = findSplits(options, track, posCoords, ftmp, fpoi, fnod,
-                                        useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir, speedChanges)
+                                        useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir, speedChanges, splitIdOf)
                     for pos, sId, _, ids in splits:
                         coord = shape[0] if pos == 0 else None
                         allSplits[sId] = coord
@@ -1031,6 +1093,8 @@ def main(options):
                             idAfter = "%s%.3f" % (track.id, pos)
                             idAfterAttr = ' idAfter="%s" ' % idAfter
                         origTrack[idAfter] = track.id
+                        if 1 <= pos <= length - 1:
+                            splitEdges.setdefault((track.id, sId), {})['up'] = (idBefore, idAfter)
                         fedg.write('        <split id="%s" pos="%s" %s%s/>\n' %
                                 (sId, pos - startOffset, idAfterAttr,
                                  attrs + getSpeedAttr(speedChanges['up'], pos, False)))
@@ -1075,6 +1139,8 @@ def main(options):
                             idAfter = "%s%.3f" % (nID, nPos)
                             idAfterAttr = ' idAfter="%s" ' % idAfter
                         origTrack[idAfter] = track.id
+                        if 1 <= nPos <= length - 1:
+                            splitEdges.setdefault((track.id, sId), {})['down'] = (idBefore, idAfter)
                         fedg.write('        <split id="%s" pos="%s" %s%s/>\n' %
                                 (sId, nPos, idAfterAttr, attrs + getSpeedAttr(speedChanges['down'], pos, True)))
                         if signalDir.get(sId) == "up":
@@ -1210,7 +1276,8 @@ def main(options):
                 shape = ' shape="%s,%s %s,%s"' % (*coord, *coord)
             fnod.write('    <node id="%s" x="%s" y="%s"%s/>\n' % (nodeID, coord[0], coord[1], shape))
 
-        writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation)
+        writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
+                                 midCons, splitIdOf, splitEdges)
 
         for fromID, nodeID, toID in uncontrolledCons:
             if fromID is None:
