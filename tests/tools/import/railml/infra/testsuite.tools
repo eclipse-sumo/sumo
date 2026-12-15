@@ -21,6 +21,10 @@ switch_pos
 
 # connections that are declared by railML are written explicitly
 explicit_connections
+
+# special characters in names and descriptions are escaped
+xml_escape
+
 # coordinates with epsgCode are converted to WGS84
 epsg
 
