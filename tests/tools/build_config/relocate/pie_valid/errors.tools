@@ -1,5 +1,0 @@
-Traceback (most recent call last):
-  File "/dev/shm/agy/worktrees/w-19944/tests/../tools/build_config/relocate.py", line 96, in <module>
-    sumo_data = glob.glob(root + "/sumo_data*.whl")[0]
-                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
-IndexError: list index out of range
