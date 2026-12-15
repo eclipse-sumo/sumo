@@ -9,3 +9,6 @@ medium_traffic
 
 # vehicles should not get stuck on the inside lane
 high_traffic
+
+# avoid collision when changing lanes ahead of a committed entering vehicle (#12453)
+committed_foe_ballistic
