@@ -10,6 +10,11 @@ on:
     tags:
       - '*'
   workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Tag, branch or commit SHA to build (default: the selected branch)'
+        required: false
+        default: ''
   pull_request:    # run on pull requests
     paths-ignore:  # but ignore documentation and markdown files
       - 'docs/**'
@@ -44,7 +49,7 @@ jobs:
         fetch-depth: 0
         filter: tree:0
         # to work around actions/checkout#1467
-        ref: ${{ github.ref }}
+        ref: ${{ inputs.ref || github.ref }}
 
     - name: ccache
       uses: hendrikmuhs/ccache-action@v1.2
@@ -93,7 +98,7 @@ jobs:
         path: sumo/docs/examples
 
     - name: Creating macOS installer pkg
-      if: github.ref == 'refs/heads/main'
+      if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
       run: |
         python3 -m venv dmgenv
         dmgenv/bin/python3 -m pip install dmgbuild delocate
@@ -101,7 +106,7 @@ jobs:
         dmgenv/bin/python3 sumo/tools/build_config/buildMacOSInstaller.py --create-framework-pkg
 
     - name: Uploading macOS installer pkg
-      if: github.ref == 'refs/heads/main'
+      if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
       uses: actions/upload-artifact@v7
       with:
         name: ${{ matrix.os }}-installer-unsigned
