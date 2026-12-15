@@ -1,0 +1,1 @@
+--node-files=input_nodes.nod.xml --edge-files=input_edges.edg.xml -o net.net.xml --opposites.guess --junctions.scurve-stretch 1 --edges.node-center-length
