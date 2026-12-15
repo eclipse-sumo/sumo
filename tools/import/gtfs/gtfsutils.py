@@ -395,20 +395,41 @@ def discover_direction(routes, trips, stop_times):
     return pd.merge(trips, groupedStopTimes[['trip_id', 'direction_id']], on='trip_id', how='left')
 
 
-def filter_bbox(data, lon_col, lat_col, bbox, net=None):
-    if net is not None:
-        x, y = net.convertLonLat2XY(data[lon_col].to_numpy(), data[lat_col].to_numpy())
-        (xmin, ymin), (xmax, ymax) = net.getBBoxXY()
-    elif bbox:
-        x, y = data[lon_col], data[lat_col]
-        xmin, ymin, xmax, ymax = bbox
+def get_bbox_filter(net, bbox=None):
+    if bbox:
+        west, south, east, north = bbox
+        if west > east or south > north:
+            return lambda lon, lat: [False] * len(lon)
+        x, y = net.convertLonLat2XY([west, west, east, east], [south, north, south, north])
+        xmin, xmax = min(x), max(x)
+        ymin, ymax = min(y), max(y)
     else:
+        (xmin, ymin), (xmax, ymax) = net.getBBoxXY()
+
+    def bbox_filter(lon, lat):
+        x, y = net.convertLonLat2XY(lon, lat)
+        return (xmin <= x) & (x <= xmax) & (ymin <= y) & (y <= ymax)
+    return bbox_filter
+
+
+def filter_bbox(data, lon_col, lat_col, options):
+    if data.empty:
         return data
-    return data[(xmin <= x) & (x <= xmax) & (ymin <= y) & (y <= ymax)]
+    if hasattr(options, 'bboxFilter'):
+        mask = options.bboxFilter(data[lon_col].to_numpy(), data[lat_col].to_numpy())
+        return data[mask]
+    if options.bbox:
+        bbox = options.bbox
+        if isinstance(bbox, str):
+            bbox = [float(coord) for coord in bbox.split(",")]
+        west, south, east, north = bbox
+        return data[(south <= data[lat_col]) & (data[lat_col] <= north) &
+                    (west <= data[lon_col]) & (data[lon_col] <= east)]
+    return data
 
 
 @benchmark
-def filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times, veh_cats=None, bboxNet=None):
+def filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times, veh_cats=None):
     """
     Filters the gtfs-data by the given bounding box.
 
@@ -426,7 +447,7 @@ def filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times, veh_ca
         shapes['shape_pt_lon'] = shapes['shape_pt_lon'].astype(float)
         shapes['shape_pt_sequence'] = shapes['shape_pt_sequence'].astype(float)
 
-        shapes = filter_bbox(shapes, 'shape_pt_lon', 'shape_pt_lat', options.bbox, bboxNet)
+        shapes = filter_bbox(shapes, 'shape_pt_lon', 'shape_pt_lat', options)
 
     # merge gtfs data from stop_times / trips / routes / stops
     trips_routes = pd.merge(trips_on_day, routes, on='route_id', suffixes=('', '_route'))
@@ -451,7 +472,7 @@ def filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times, veh_ca
     gtfs_data = gtfs_data[keep_cols]
 
     # filter data inside SUMO net by stop location and shape
-    gtfs_data = filter_bbox(gtfs_data, 'stop_lon', 'stop_lat', options.bbox, bboxNet)
+    gtfs_data = filter_bbox(gtfs_data, 'stop_lon', 'stop_lat', options)
 
     # get list of trips with departure time to allow a sorted output
     trip_list = gtfs_data.loc[gtfs_data.groupby('trip_id').stop_sequence.idxmin()]
@@ -599,7 +620,7 @@ def joinBlocks(data):
     return pd.concat(blocks)
 
 
-def get_merged_data(options, bboxNet=None):
+def get_merged_data(options):
     gtfsZip = zipfile.ZipFile(sumolib.openz(options.gtfs, mode="rb", tryGZip=False, printErrors=True))
     try:
         routes, trips_on_day, shapes, stops, stop_times = import_gtfs(options, gtfsZip)
@@ -611,10 +632,10 @@ def get_merged_data(options, bboxNet=None):
     finally:
         gtfsZip.fp.close()
 
-    if options.bbox or bboxNet is not None:
+    if options.bbox or hasattr(options, 'bboxFilter'):
         stops['stop_lat'] = stops['stop_lat'].astype(float)
         stops['stop_lon'] = stops['stop_lon'].astype(float)
-        stops = filter_bbox(stops, 'stop_lon', 'stop_lat', options.bbox, bboxNet)
+        stops = filter_bbox(stops, 'stop_lon', 'stop_lat', options)
     stop_times['arrival_time'] = stop_times['arrival_time'].map(time2sec)
     stop_times['departure_time'] = stop_times['departure_time'].map(time2sec)
 
@@ -685,7 +706,7 @@ def getAccess(net, lon, lat, radius, lane_id, max_access=10):
     return access
 
 
-def loadGTFS(options, bboxNet=None):
+def loadGTFS(options):
     if options.mergedCSV:
         # Need everything except few columns as strings. The exceptions are:
         # - `arrival_time` and `departure_time` have to be integers,
@@ -702,7 +723,7 @@ def loadGTFS(options, bboxNet=None):
             options.joinBlocks = False
         normalize_vehicle_categories_df(full_data_merged)
     else:
-        full_data_merged = get_merged_data(options, bboxNet)
+        full_data_merged = get_merged_data(options)
     if options.joinBlocks and not full_data_merged.empty:
         full_data_merged = joinBlocks(full_data_merged)
     if options.coupling == "remove" and not full_data_merged.empty:

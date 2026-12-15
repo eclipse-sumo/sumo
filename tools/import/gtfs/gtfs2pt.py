@@ -709,11 +709,9 @@ def main(options):
     orignet = sumolib.net.readNet(options.network, maxcache=options.maxcache)
     net = orignet if noIntNet == options.network else sumolib.net.readNet(noIntNet)
 
-    bboxNet = None
     if options.bbox:
         options.bbox = [float(coord) for coord in options.bbox.split(",")]
-    else:
-        bboxNet = net
+    options.bboxFilter = gtfsutils.get_bbox_filter(net, options.bbox)
     fixedStops = {}
     stopLookup = StopLookup(options.stops, net)
     if options.patchedStops:
@@ -721,10 +719,10 @@ def main(options):
             fixedStops[stop.id] = stop
     if legacy_osm_routes:
         # Import PT from GTFS and OSM routes
-        gtfs2osm.process(options, orignet, bboxNet)
+        gtfs2osm.process(options, orignet)
     else:
         veh2mode = {}
-        full_data_merged = gtfsutils.loadGTFS(options, bboxNet)
+        full_data_merged = gtfsutils.loadGTFS(options)
         if full_data_merged.empty:
             print("Warning! GTFS data did not contain any trips with stops within the given bounding box area.",
                   file=sys.stderr)
