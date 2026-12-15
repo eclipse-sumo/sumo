@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-15T01:11:11.517365+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-15T01:14:34.268168+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -49,6 +49,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <railSignal id="A">
         <link linkIndex="0" from="a_0" to="b_0">
             <driveWay id="A.0">
+                <conflict id="t0" time="3.00" foe="t1" foeDriveWay="D.0" delay="0.60" reason="arrivalSpeedBraking"/>
                 <entry id="t0" time="15.00" reason="junction"/>
                 <exit id="t0" time="51.00" reason="arrived"/>
                 <entry id="t2" time="204.00" reason="junction"/>
@@ -57,6 +58,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <exit id="t4" time="535.00" reason="arrived"/>
                 <entry id="t6" time="724.00" reason="junction"/>
                 <exit id="t6" time="785.00" reason="arrived"/>
+                <conflict id="t8" time="901.00" foe="t9" foeSignal="D" delay="56.20" reason="predecessor"/>
                 <entry id="t8" time="968.00" reason="junction"/>
                 <exit id="t8" time="1029.00" reason="arrived"/>
                 <entry id="t10" time="1111.00" reason="junction"/>
@@ -68,18 +70,24 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <railSignal id="D">
         <link linkIndex="0" from="d_0" to="e_0">
             <driveWay id="D.0">
+                <conflict id="t1" time="4.00" foe="t0" foeDriveWay="A.0" delay="37.60" reason="arrivalTime"/>
                 <entry id="t1" time="54.00" reason="junction"/>
                 <exit id="t1" time="118.00" reason="arrived"/>
+                <conflict id="t3" time="201.00" foe="t2" foeDriveWay="A.0" delay="36.24" reason="arrivalSpeedBraking"/>
                 <entry id="t3" time="243.00" reason="junction"/>
                 <exit id="t3" time="307.00" reason="arrived"/>
+                <conflict id="t5" time="472.00" foe="t4" foeDriveWay="A.0" delay="66.00" reason="waitingTime"/>
                 <entry id="t5" time="538.00" reason="junction"/>
                 <exit id="t5" time="602.00" reason="arrived"/>
+                <conflict id="t7" time="722.00" foe="t6" foeDriveWay="A.0" delay="66.00" reason="numericalID"/>
                 <entry id="t7" time="788.00" reason="junction"/>
                 <exit id="t7" time="852.00" reason="arrived"/>
                 <entry id="t9" time="926.00" reason="junction"/>
                 <exit id="t9" time="965.00" reason="arrived"/>
+                <conflict id="t11" time="1101.00" foe="t10" foeDriveWay="A.0" delay="52.00" reason="speed"/>
                 <entry id="t11" time="1163.00" reason="junction"/>
                 <exit id="t11" time="1278.00" reason="arrived"/>
+                <conflict id="t13" time="1301.00" foe="t12" foeDriveWay="A.0" delay="28.20" reason="distance"/>
             </driveWay>
         </link>
     </railSignal>
