@@ -114,7 +114,7 @@ section is composed by the original lane section's
 
 ## Handling of geometry
 
-Geometry in OpenDRIVE takes the form of parametric curves (arcs, spirals and splines). These are all sampled with a configurable precision (**--opendrive.curve-resolution** {{DT_FLOAT}}) to produce polylines in the .net.xml. Junction shapes are not encoded in OpenDRIVE. They are generated based on points where the shapes of normal roads and connecting roads meet.
+Geometry in OpenDRIVE takes the form of parametric curves (arcs, spirals and splines). These are all sampled with a configurable precision (**--opendrive.curve-resolution** {{DT_FLOAT}}) to produce polylines in the .net.xml. Junction shapes are not encoded in OpenDRIVE. They are generated based on points where the shapes of normal roads and connecting roads meet. OpenDRIVE junctions with connecting roads default to a junction radius of `0` unless **--default.junctions.radius** or **--opendrive.advance-stopline** is set, while lane-section splits and direct road links retain the default junction radius.
 
 ## Handling of traffic light signaling
 
