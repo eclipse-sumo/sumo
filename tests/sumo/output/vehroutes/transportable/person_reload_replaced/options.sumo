@@ -1,0 +1,4 @@
+--net-file=three_split.net.xml --route-files=input_routes.rou.xml
+--xml-validation.routes always
+--vehroute-output=vehroutes.xml
+--no-step-log --no-duration-log

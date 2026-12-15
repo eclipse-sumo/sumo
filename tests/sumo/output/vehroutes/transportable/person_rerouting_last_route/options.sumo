@@ -1,0 +1,5 @@
+--net-file=three_split.net.xml --additional-files=input_additional.add.xml --route-files=input_routes.rou.xml
+--vehroute-output=vehroutes.xml --vehroute-output.exit-times --vehroute-output.skip-ptlines
+--persontrip.walkfactor 2 --person-device.rerouting.period 50
+--no-step-log --no-duration-log
+--vehroute-output.last-route
