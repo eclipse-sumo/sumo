@@ -26,3 +26,6 @@ mid_track_connections
 
 # connections with passable="false" at a simple crossing are not used, the other track passes straight
 crossing_not_passable
+
+# the tracks linked to a crossing pass straight through it and do not connect to the crossed track
+crossing_legs
