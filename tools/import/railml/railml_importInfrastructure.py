@@ -1161,8 +1161,8 @@ def main(options):
                                getSpeedAttr(speedChanges['up'], startOffset, False)))
 
                     idBefore = track.id
-                    for absPos, sId, attrs, ids in splits:
-                        pos = absPos - startOffset  # position on the edge
+                    for splitPos, sId, attrs, ids in splits:
+                        pos = splitPos - startOffset  # position on the edge
                         # default id after split assigned by netconvert
                         idAfter = "%s.%i" % (track.id, pos)
                         idAfterAttr = ""
@@ -1174,7 +1174,7 @@ def main(options):
                             splitEdges.setdefault((track.id, sId), {})['up'] = (idBefore, idAfter)
                         fedg.write('        <split id="%s" pos="%s" %s%s/>\n' %
                                 (sId, pos, idAfterAttr,
-                                 attrs + getSpeedAttr(speedChanges['up'], absPos, False)))
+                                 attrs + getSpeedAttr(speedChanges['up'], splitPos, False)))
                         if signalDir.get(sId) == "down":
                             if pos < 1:
                                 # No split. figure out upstream edges(s) later
@@ -1207,8 +1207,8 @@ def main(options):
                                getSpeedAttr(speedChanges['down'], startOffset + length, True)))
 
                     idBefore = "-" + track.id
-                    for absPos, sId, attrs, ids in reversed(splits):
-                        nPos = length - (absPos - startOffset)
+                    for splitPos, sId, attrs, ids in reversed(splits):
+                        nPos = length - (splitPos - startOffset)
                         # default id after split assigned by netconvert
                         idAfter = "%s.%i" % (nID, nPos)
                         idAfterAttr = ""
@@ -1219,7 +1219,7 @@ def main(options):
                         if 1 <= nPos <= length - 1:
                             splitEdges.setdefault((track.id, sId), {})['down'] = (idBefore, idAfter)
                         fedg.write('        <split id="%s" pos="%s" %s%s/>\n' %
-                                (sId, nPos, idAfterAttr, attrs + getSpeedAttr(speedChanges['down'], absPos, True)))
+                                (sId, nPos, idAfterAttr, attrs + getSpeedAttr(speedChanges['down'], splitPos, True)))
                         if signalDir.get(sId) == "up":
                             if nPos < 1:
                                 # No split. figure out upstream edges(s) later
