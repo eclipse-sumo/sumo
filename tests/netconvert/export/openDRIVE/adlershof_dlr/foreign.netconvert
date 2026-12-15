@@ -387,11 +387,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <geometry s="106.46099123" x="632.00881220" y="225.32309701" hdg="2.23843361" length="95.79155985">
                 <line/>
             </geometry>
-            <geometry s="202.25255107" x="572.70116311" y="300.54693431" hdg="2.23843361" length="4.64094595">
-                <paramPoly3 aU="0.00000000" bU="3.48070946" cU="3.48070951" dU="-2.32047306" aV="-0.00000000" bV="0.00000000" cV="0.00062908" dV="-0.00007218" pRange="normalized"/>
-            </geometry>
-            <geometry s="206.89349702" x="569.82736625" y="304.19106257" hdg="2.23873287" length="0.20000000">
-                <line/>
+            <geometry s="202.25255107" x="572.70116311" y="300.54693431" hdg="2.23843361" length="4.84094595">
+                <paramPoly3 aU="0.00000000" bU="3.63070946" cU="3.63070950" dU="-2.42047305" aV="-0.00000000" bV="0.00000000" cV="0.00076375" dV="-0.00014699" pRange="normalized"/>
             </geometry>
         </planView>
         <elevationProfile>
@@ -1824,20 +1821,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <signals/>
         <userData code="sumoId" value="-5198597#1"/>
     </road>
-    <road name="Rutherfordstraße" length="28.88798828" id="914" junction="-1">
+    <road name="Rutherfordstraße" length="28.88798826" id="914" junction="-1">
         <link>
             <predecessor elementType="junction" elementId="41"/>
             <successor elementType="junction" elementId="8"/>
         </link>
         <type s="0" type="town"/>
         <planView>
-            <geometry s="0.00000000" x="618.36486613" y="412.25436401" hdg="-1.08696198" length="0.20000000">
-                <line/>
+            <geometry s="0.00000000" x="618.36486613" y="412.25436401" hdg="-1.08696198" length="11.72826155">
+                <paramPoly3 aU="0.00000000" bU="8.79619600" cU="8.79619474" dU="-5.86413087" aV="0.00000000" bV="0.00000000" cV="0.01014470" dV="-0.00429238" pRange="normalized"/>
             </geometry>
-            <geometry s="0.20000000" x="618.45790149" y="412.07732046" hdg="-1.08696198" length="11.52826157">
-                <paramPoly3 aU="0.00000000" bU="8.64619602" cU="8.64619463" dU="-5.76413078" aV="0.00000000" bV="-0.00000000" cV="0.01027110" dV="-0.00441878" pRange="normalized"/>
-            </geometry>
-            <geometry s="11.72826157" x="623.82576131" y="401.87502214" hdg="-1.08611931" length="17.15972671">
+            <geometry s="11.72826155" x="623.82576131" y="401.87502214" hdg="-1.08611931" length="17.15972671">
                 <line/>
             </geometry>
         </planView>
@@ -2280,7 +2274,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <signals/>
         <userData code="sumoId" value="-6137233#4"/>
     </road>
-    <road name="Carl-Scheele-Straße" length="62.67123378" id="926" junction="-1">
+    <road name="Carl-Scheele-Straße" length="62.65327759" id="926" junction="-1">
         <link>
             <predecessor elementType="junction" elementId="53"/>
             <successor elementType="junction" elementId="47"/>
@@ -2293,14 +2287,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <geometry s="37.51116710" x="354.58840035" y="482.05729630" hdg="-2.54579908" length="13.72512164">
                 <paramPoly3 aU="-0.00000000" bU="10.28241402" cU="9.90683033" dU="-6.65713805" aV="0.00000000" bV="0.00000000" cV="4.80784585" dV="-2.60715150" pRange="normalized"/>
             </geometry>
-            <geometry s="51.23628874" x="344.62278385" y="472.64201913" hdg="-2.37040548" length="1.33011278">
-                <paramPoly3 aU="-0.00000000" bU="0.99496933" cU="1.00207023" dU="-0.68472908" aV="0.00000000" bV="-0.00000000" cV="0.27150511" dV="-0.07714167" pRange="normalized"/>
+            <geometry s="51.23628874" x="344.62278385" y="472.64201913" hdg="-2.37040548" length="1.33028615">
+                <paramPoly3 aU="-0.00000000" bU="0.99496933" cU="1.00444747" dU="-0.68710632" aV="0.00000000" bV="-0.00000000" cV="0.26438621" dV="-0.07002277" pRange="normalized"/>
             </geometry>
-            <geometry s="52.56640152" x="343.81721615" y="471.58798087" hdg="-2.05188625" length="9.90483226">
-                <paramPoly3 aU="-0.00000000" bU="7.37626990" cU="8.07463278" dU="-5.61848180" aV="0.00000000" bV="-0.00000000" cV="-2.47035419" dV="2.69673115" pRange="normalized"/>
-            </geometry>
-            <geometry s="62.47123378" x="339.46798725" y="462.76687239" hdg="-1.61074105" length="0.20000000">
-                <line/>
+            <geometry s="52.56657489" x="343.81721615" y="471.58798087" hdg="-2.04434295" length="10.08670270">
+                <paramPoly3 aU="-0.00000000" bU="7.51359451" cU="8.20055833" dU="-5.69881241" aV="0.00000000" bV="0.00000000" cV="-2.44808498" dV="2.68431576" pRange="normalized"/>
             </geometry>
         </planView>
         <elevationProfile>
@@ -4141,13 +4132,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </link>
         <type s="0" type="town"/>
         <planView>
-            <geometry s="0.00000000" x="569.70349287" y="304.34808291" hdg="-0.90285984" length="0.20000000">
-                <line/>
+            <geometry s="0.00000000" x="569.70349287" y="304.34808291" hdg="-0.90285984" length="4.84102600">
+                <paramPoly3 aU="0.00000000" bU="3.63076949" cU="3.63076944" dU="-2.42051302" aV="0.00000000" bV="0.00000000" cV="-0.00140902" dV="0.00057723" pRange="normalized"/>
             </geometry>
-            <geometry s="0.20000000" x="569.82736632" y="304.19106263" hdg="-0.90285984" length="4.64102601">
-                <paramPoly3 aU="0.00000000" bU="3.48076950" cU="3.48076943" dU="-2.32051300" aV="0.00000000" bV="0.00000000" cV="-0.00145390" dV="0.00062211" pRange="normalized"/>
-            </geometry>
-            <geometry s="4.84102601" x="572.70121268" y="300.54687144" hdg="-0.90315905" length="95.79147979">
+            <geometry s="4.84102600" x="572.70121268" y="300.54687144" hdg="-0.90315905" length="95.79147979">
                 <line/>
             </geometry>
             <geometry s="100.63250580" x="632.00881220" y="225.32309701" hdg="-0.90315905" length="4.50496536">
@@ -4162,7 +4150,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <geometry s="166.28510664" x="684.26272096" y="259.69541581" hdg="-0.83167249" length="29.90403677">
                 <line/>
             </geometry>
-            <geometry s="196.18914341" x="704.40729522" y="237.59456644" hdg="-0.83167249" length="5.55999998">
+            <geometry s="196.18914340" x="704.40729522" y="237.59456644" hdg="-0.83167249" length="5.55999998">
                 <paramPoly3 aU="0.00000000" bU="4.16999998" cU="4.16999998" dU="-2.78000001" aV="0.00000000" bV="0.00000000" cV="0.00084971" dV="-0.00028324" pRange="normalized"/>
             </geometry>
             <geometry s="201.74914338" x="708.15315576" y="233.48577970" hdg="-0.83146872" length="5.34435364">
@@ -4781,20 +4769,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <signals/>
         <userData code="sumoId" value="27437972#2"/>
     </road>
-    <road name="Rudower Chaussee" length="44.83947690" id="988" junction="-1">
+    <road name="Rudower Chaussee" length="44.83931508" id="988" junction="-1">
         <link>
             <predecessor elementType="junction" elementId="68"/>
             <successor elementType="junction" elementId="64"/>
         </link>
         <type s="0" type="town"/>
         <planView>
-            <geometry s="0.00000000" x="660.37728117" y="446.71625061" hdg="-2.64892562" length="0.20000000">
-                <line/>
+            <geometry s="0.00000000" x="660.37728117" y="446.71625061" hdg="-2.64892562" length="21.04856360">
+                <paramPoly3 aU="-0.00000000" bU="15.78356429" cU="15.77734033" dU="-10.53652033" aV="0.00000000" bV="0.00000000" cV="-1.46194784" dV="0.53627605" pRange="normalized"/>
             </geometry>
-            <geometry s="0.20000000" x="660.20106626" y="446.62165513" hdg="-2.64892562" length="20.84872542">
-                <paramPoly3 aU="-0.00000000" bU="15.63371086" cU="15.62637957" dU="-10.43570614" aV="0.00000000" bV="0.00000000" cV="-1.47443344" dV="0.54876166" pRange="normalized"/>
-            </geometry>
-            <geometry s="21.04872542" x="641.41540948" y="437.58777731" hdg="-2.73234111" length="23.79075148">
+            <geometry s="21.04856360" x="641.41540948" y="437.58777731" hdg="-2.73234111" length="23.79075148">
                 <line/>
             </geometry>
         </planView>
@@ -6293,7 +6278,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <signals/>
         <userData code="sumoId" value="5198597#1"/>
     </road>
-    <road name="Rutherfordstraße" length="28.88798828" id="1025" junction="-1">
+    <road name="Rutherfordstraße" length="28.88798826" id="1025" junction="-1">
         <link>
             <predecessor elementType="junction" elementId="8"/>
             <successor elementType="junction" elementId="41"/>
@@ -6303,11 +6288,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <geometry s="0.00000000" x="631.82086572" y="386.69165867" hdg="2.05547334" length="17.15942126">
                 <line/>
             </geometry>
-            <geometry s="17.15942126" x="623.82590359" y="401.87475186" hdg="2.05547334" length="11.52856702">
-                <paramPoly3 aU="0.00000000" bU="8.64642510" cU="8.64642623" dU="-5.76428518" aV="-0.00000000" bV="-0.00000000" cV="-0.00430065" dV="0.00043873" pRange="normalized"/>
-            </geometry>
-            <geometry s="28.68798828" x="618.45790122" y="412.07732031" hdg="2.05463078" length="0.20000000">
-                <line/>
+            <geometry s="17.15942126" x="623.82590359" y="401.87475186" hdg="2.05547334" length="11.72856700">
+                <paramPoly3 aU="0.00000000" bU="8.79642508" cU="8.79642613" dU="-5.86428513" aV="-0.00000000" bV="0.00000000" cV="-0.00467980" dV="0.00064937" pRange="normalized"/>
             </geometry>
         </planView>
         <elevationProfile>
@@ -6990,26 +6972,23 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <signals/>
         <userData code="sumoId" value="6137233#4"/>
     </road>
-    <road name="Carl-Scheele-Straße" length="62.67123378" id="1043" junction="-1">
+    <road name="Carl-Scheele-Straße" length="62.65327759" id="1043" junction="-1">
         <link>
             <predecessor elementType="junction" elementId="47"/>
             <successor elementType="junction" elementId="53"/>
         </link>
         <type s="0" type="town"/>
         <planView>
-            <geometry s="0.00000000" x="339.46000043" y="462.56703193" hdg="1.53085160" length="0.20000000">
-                <line/>
+            <geometry s="0.00000000" x="339.46000043" y="462.56703193" hdg="1.53085160" length="10.08670270">
+                <paramPoly3 aU="0.00000000" bU="7.51359451" cU="5.71780083" dU="-4.04364075" aV="0.00000000" bV="-0.00000000" cV="-8.82371219" dV="4.83021568" pRange="normalized"/>
             </geometry>
-            <geometry s="0.20000000" x="339.46798725" y="462.76687239" hdg="1.53085160" length="9.90483226">
-                <paramPoly3 aU="0.00000000" bU="7.37626990" cU="5.54063390" dU="-3.92914922" aV="0.00000000" bV="-0.00000000" cV="-8.83100445" dV="4.83750794" pRange="normalized"/>
+            <geometry s="10.08670270" x="343.81721615" y="471.58798087" hdg="1.09724970" length="1.33028615">
+                <paramPoly3 aU="0.00000000" bU="0.99496933" cU="0.98378704" dU="-0.67333270" aV="0.00000000" bV="0.00000000" cV="-0.38998826" dV="0.15375747" pRange="normalized"/>
             </geometry>
-            <geometry s="10.10483226" x="343.81721615" y="471.58798087" hdg="1.08970640" length="1.33011278">
-                <paramPoly3 aU="0.00000000" bU="0.99496933" cU="0.98664421" dU="-0.67444506" aV="0.00000000" bV="-0.00000000" cV="-0.36754568" dV="0.14116872" pRange="normalized"/>
-            </geometry>
-            <geometry s="11.43494504" x="344.62278385" y="472.64201913" hdg="0.77118718" length="13.72512164">
+            <geometry s="11.41698885" x="344.62278385" y="472.64201913" hdg="0.77118718" length="13.72512164">
                 <paramPoly3 aU="0.00000000" bU="10.28241402" cU="10.43603409" dU="-7.00994056" aV="0.00000000" bV="0.00000000" cV="1.21114689" dV="-1.40551033" pRange="normalized"/>
             </geometry>
-            <geometry s="25.16006668" x="354.58840035" y="482.05729630" hdg="0.59579357" length="37.51116710">
+            <geometry s="25.14211049" x="354.58840035" y="482.05729630" hdg="0.59579357" length="37.51116710">
                 <line/>
             </geometry>
         </planView>
