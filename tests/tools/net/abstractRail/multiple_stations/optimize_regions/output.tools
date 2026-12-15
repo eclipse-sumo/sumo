@@ -1,0 +1,22 @@
+Reading net
+Processing region 'Bestensee' with 2 edges
+Starting optimization with 4 inequalities
+Optimization succeeded after 0.0025796890258789062s (score=0.0)
+Processing region 'Eichwalde' with 28 edges
+Starting optimization with 131 inequalities
+Optimization succeeded after 0.0028481483459472656s (score=58.39999999999999)
+Processing region 'Königs Wusterhausen' with 108 edges
+Starting optimization with 900 inequalities
+Optimization succeeded after 0.02703404426574707s (score=2451.8)
+Processing region 'Niederlehme' with 5 edges
+Starting optimization with 10 inequalities
+Optimization succeeded after 0.006763935089111328s (score=0.0)
+Processing region 'Wildau' with 17 edges
+Starting optimization with 74 inequalities
+Optimization succeeded after 0.009842634201049805s (score=87.6)
+Processing region 'Zeesen' with 6 edges
+Starting optimization with 18 inequalities
+Optimization succeeded after 0.001986265182495117s (score=1.2000000000000002)
+Processing region 'Zeuthen' with 20 edges
+Starting optimization with 94 inequalities
+Optimization succeeded after 0.006862640380859375s (score=92.0)
