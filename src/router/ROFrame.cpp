@@ -197,6 +197,9 @@ ROFrame::fillOptions(OptionsCont& oc, const bool isDUA, const bool isMA) {
         oc.doRegister("weights.expand", new Option_Bool(false));
         oc.addSynonyme("weights.expand", "expand-weights", true);
         oc.addDescription("weights.expand", "Processing", TL("Expand the end of the last loaded weight interval to infinity"));
+
+        oc.doRegister("weights.default-effort-traveltime", new Option_Bool(false));
+        oc.addDescription("weights.default-effort-traveltime", "Processing", TL("Use traveltime as default effort for edges without loaded effort (except connectors)"));
     }
 
     oc.doRegister("weights.minor-penalty", new Option_Float(1.5));
