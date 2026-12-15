@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<connections xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
+    <crossing node="J0" edges="E2 -E2" width="4.00"/>
+    <crossing node="J0" edges="E7 -E7" width="4.00"/>
+    <crossing node="J0" edges="E3 -E3" width="4.00"/>
+    <crossing node="J1" edges="E1 -E1" width="4.00"/>
+    <crossing node="J1" edges="E4 -E4" width="4.00"/>
+    <crossing node="J1" edges="E5 -E5" width="4.00"/>
+</connections>
