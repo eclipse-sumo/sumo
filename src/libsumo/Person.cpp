@@ -175,6 +175,9 @@ double
 Person::getWalkingDistance2D(const std::string& personID, double x, double y) {
     MSPerson* p = getPerson(personID);
     std::pair<MSLane*, double> roadPos = Helper::convertCartesianToRoadMap(Position(x, y), p->getVehicleType().getVehicleClass());
+    if (roadPos.first == nullptr) {
+        throw TraCIException("Cannot convert position to road.");
+    }
     return getWalkingDistance(personID, roadPos.first->getEdge().getID(), roadPos.second, roadPos.first->getIndex());
 }
 

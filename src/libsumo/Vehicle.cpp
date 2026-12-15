@@ -743,6 +743,9 @@ Vehicle::getDrivingDistance2D(const std::string& vehID, double x, double y) {
         MSVehicle* microVeh = dynamic_cast<MSVehicle*>(veh);
         const MSLane* lane = microVeh != nullptr ? veh->getLane() : veh->getEdge()->getLanes()[0];
         std::pair<MSLane*, double> roadPos = Helper::convertCartesianToRoadMap(Position(x, y), veh->getVehicleType().getVehicleClass());
+        if (roadPos.first == nullptr) {
+            return INVALID_DOUBLE_VALUE;
+        }
         double distance = veh->getRoute().getDistanceBetween(veh->getPositionOnLane(), roadPos.second,
                           lane, roadPos.first, veh->getRoutePosition());
         if (distance == std::numeric_limits<double>::max()) {
