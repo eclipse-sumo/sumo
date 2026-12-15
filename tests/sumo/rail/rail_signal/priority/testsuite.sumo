@@ -12,3 +12,6 @@ insertion_vs_fastApproach
 
 # ensure stable priority decision if one train wants to stop before a signal
 stop_before_signal
+
+# document rail signal conflict resolutions in railsignal-vehicle-output
+conflict_output
