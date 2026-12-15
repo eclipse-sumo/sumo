@@ -379,6 +379,9 @@ def parseConnections(options):
     con2Track = dict() # con -> (track, relation)
     con2End = dict() # con -> (track, "begin" | "end") for connections at the end of a track
     conRefs = dict() # con -> ref
+    endTerminalCon = dict() # (track, "begin" | "end") -> cID of trackBegin/trackEnd connection
+    switchBranchOrientation = dict() # cID -> (track, "begin" | "end", orientation)
+
     PRED = 0
     SUCC = 1
     LEFT = 2
@@ -410,6 +413,7 @@ def parseConnections(options):
                     con2Track[c.id] = (track.id, PRED if terminal == trackBegin else SUCC) 
                     con2End[c.id] = (track.id, "begin" if terminal == trackBegin else "end")
                     conRefs[c.id] = c.ref
+                    endTerminalCon[con2End[c.id]] = c.id
 
             if track.trackTopology[0].connections:
                 if track.trackTopology[0].connections[0].switch:
@@ -428,8 +432,10 @@ def parseConnections(options):
                             conRefs[c.id] = c.ref
                             if nodeID == trackBegin.id:
                                 con2End[c.id] = (track.id, "begin")
+                                switchBranchOrientation[c.id] = (track.id, "begin", c.orientation)
                             elif nodeID == trackEnd.id:
                                 con2End[c.id] = (track.id, "end")
+                                switchBranchOrientation[c.id] = (track.id, "end", c.orientation)
                 if track.trackTopology[0].connections[0].crossing:
                     for crossing in track.trackTopology[0].connections[0].crossing:
                         for c in crossing.connection:
@@ -488,10 +494,25 @@ def parseConnections(options):
         sys.stdout.write(": %s\n" % len(cons))
 
     #print('\n'.join(map(str, trackRelations.items())))
-    return con2node, trackRelations, con2End, conRefs
+    return con2node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation
 
 
-def writeExplicitConnections(options, trackEnds, con2End, conRefs):
+def resolveEndpoint(cID, con2End, conRefs, endTerminalCon, switchBranchOrientation):
+    """Resolve the effective (trackID, 'begin' | 'end') that a connection attaches to,
+       accounting for switches located at trackBegin or trackEnd."""
+    if cID in switchBranchOrientation:
+        trackID, end, orientation = switchBranchOrientation[cID]
+        # An outgoing switch at trackBegin (or incoming switch at trackEnd) points away from
+        # this track's interior, so the branch connects to the adjacent track meeting this end.
+        if (end == "begin" and orientation == "outgoing") or (end == "end" and orientation == "incoming"):
+            termCon = endTerminalCon.get((trackID, end))
+            if termCon is not None and termCon in conRefs and conRefs[termCon] in con2End:
+                return con2End[conRefs[termCon]]
+            return None
+    return con2End.get(cID)
+
+
+def writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation):
     """write the connections that are declared by railML (track ends linked via connection/@ref)
        so that netconvert does not need to guess them"""
     done = set()
@@ -501,8 +522,10 @@ def writeExplicitConnections(options, trackEnds, con2End, conRefs):
             if cID not in con2End or ref not in con2End or frozenset([cID, ref]) in done:
                 continue
             done.add(frozenset([cID, ref]))
-            a = trackEnds.get(con2End[cID])
-            b = trackEnds.get(con2End[ref])
+            endA = resolveEndpoint(cID, con2End, conRefs, endTerminalCon, switchBranchOrientation)
+            endB = resolveEndpoint(ref, con2End, conRefs, endTerminalCon, switchBranchOrientation)
+            a = trackEnds.get(endA)
+            b = trackEnds.get(endB)
             # tracks that are not joined at one node are connected by jump edges
             if a is None or b is None or a[0] != b[0]:
                 continue
@@ -811,7 +834,7 @@ def main(options):
 
     ocps = parseOCPs(options)
     options.speedProfiles = parseSpeedProfiles(options)
-    con2Node, trackRelations, con2End, conRefs = parseConnections(options)
+    con2Node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation = parseConnections(options)
 
     useGeo = not options.noGeo and hasGeoData(options)
     vis = None
@@ -1187,7 +1210,7 @@ def main(options):
                 shape = ' shape="%s,%s %s,%s"' % (*coord, *coord)
             fnod.write('    <node id="%s" x="%s" y="%s"%s/>\n' % (nodeID, coord[0], coord[1], shape))
 
-        writeExplicitConnections(options, trackEnds, con2End, conRefs)
+        writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation)
 
         for fromID, nodeID, toID in uncontrolledCons:
             if fromID is None:
