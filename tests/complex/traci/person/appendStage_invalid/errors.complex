@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "/scr1/sumo/tests/../tests/complex/traci/person/appendStage_invalid/runner.py", line 33, in <module>
-    stage.type = tc.STAGE_ACCESS          
-NameError: name 'tc' is not defined
-sys:1: ResourceWarning: unclosed <socket.socket fd=4, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 48012), raddr=('127.0.0.1', 44407)>
-/usr/lib/python3.10/subprocess.py:1072: ResourceWarning: subprocess 92007 is still running
-Error: tcpip::Socket::recvAndCheck @ recv: peer shutdown
-Quitting (on error).

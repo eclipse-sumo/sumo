@@ -33,10 +33,11 @@ def plan():
     return [repr(traci.person.getStage("person", index))
             for index in range(traci.person.getRemainingStages("person"))]
 
+edgeID = "SC"
 
-traci.start([sumolib.checkBinary("sumo"), "-n", "input_net.net.xml", "--no-step-log"])
-traci.person.add("person", "edge", 20)
-traci.person.appendWalkingStage("person", ["edge"], -1)
+traci.start([sumolib.checkBinary("sumo"), "-n", "input_net3.net.xml", "--no-step-log"])
+traci.person.add("person", edgeID, 20)
+traci.person.appendWalkingStage("person", [edgeID], -1)
 before = plan()
 for stageType in (tc.STAGE_WAITING_FOR_DEPART, tc.STAGE_ACCESS, tc.STAGE_TRANSHIP):
     stage = traci.person.getStage("person", 0)
