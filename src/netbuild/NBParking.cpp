@@ -30,10 +30,17 @@
 // ===========================================================================
 // method definitions
 // ===========================================================================
-NBParking::NBParking(const std::string& id, const std::string& edgeID, const std::string& name) :
+NBParking::NBParking(const std::string& id, const std::string& edgeID, const std::string& name,
+                     int passengerLaneFromLeft, bool onRoad, bool lefthand,
+                     double width, int cornerDistance) :
     Named(id),
     myEdgeID(edgeID),
-    myName(name) {
+    myName(name),
+    myPassengerLaneFromLeft(passengerLaneFromLeft),
+    myOnRoad(onRoad),
+    myLefthand(lefthand),
+    myWidth(width),
+    myCornerDistance(cornerDistance) {
 }
 
 void
@@ -44,25 +51,52 @@ NBParking::write(OutputDevice& device, NBEdgeCont& ec) const {
             WRITE_WARNINGF(TL("Ignoring parking area on edge '%' due to invalid permissions."), e->getID());
             return;
         }
-        // keep minimum distance of 5m to junction corners
-        const int cornerDistance = 5;
-        int capacity = (int)((e->getFinalLength() - 2 * cornerDistance) / 7.5);
+        int capacity = (int)((e->getFinalLength() - 2 * myCornerDistance) / 7.5);
         if (capacity <= 0) {
             WRITE_WARNINGF(TL("Ignoring parking area on edge '%' due to insufficient space."), e->getID());
             return;
         }
-        int lane = 0;
-        for (; lane < e->getNumLanes(); ++lane) {
-            if ((e->getPermissions(lane) & SVC_PASSENGER) != 0) {
-                break;
+        int lane = -1;
+        if (myPassengerLaneFromLeft >= 0) {
+            int rank = 0;
+            for (int i = e->getNumLanes() - 1; i >= 0; --i) {
+                if ((e->getPermissions(i) & SVC_PASSENGER) != 0) {
+                    if (rank == myPassengerLaneFromLeft) {
+                        lane = i;
+                        break;
+                    }
+                    ++rank;
+                }
             }
+        } else {
+            for (int i = 0; i < e->getNumLanes(); ++i) {
+                if ((e->getPermissions(i) & SVC_PASSENGER) != 0) {
+                    lane = i;
+                    break;
+                }
+            }
+        }
+        if (lane < 0) {
+            WRITE_WARNINGF(TL("Ignoring parking area on edge '%' due to invalid permissions."), e->getID());
+            return;
         }
         device.openTag(SUMO_TAG_PARKING_AREA);
         device.writeAttr(SUMO_ATTR_ID, getID());
         device.writeAttr(SUMO_ATTR_LANE, e->getLaneID(lane));
-        device.writeAttr(SUMO_ATTR_STARTPOS, cornerDistance);
-        device.writeAttr(SUMO_ATTR_ENDPOS, -cornerDistance);
+        if (myCornerDistance > 0) {
+            device.writeAttr(SUMO_ATTR_STARTPOS, myCornerDistance);
+            device.writeAttr(SUMO_ATTR_ENDPOS, -myCornerDistance);
+        }
         device.writeAttr(SUMO_ATTR_ROADSIDE_CAPACITY, capacity);
+        if (myWidth > 0) {
+            device.writeAttr(SUMO_ATTR_WIDTH, myWidth);
+        }
+        if (myOnRoad) {
+            device.writeAttr(SUMO_ATTR_ONROAD, "true");
+        }
+        if (myLefthand) {
+            device.writeAttr(SUMO_ATTR_LEFTHAND, "true");
+        }
         if (!myName.empty()) {
             device.writeAttr(SUMO_ATTR_NAME, myName);
         }
