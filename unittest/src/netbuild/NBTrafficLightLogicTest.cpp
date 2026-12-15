@@ -22,6 +22,9 @@
 #include <config.h>
 
 #include <gtest/gtest.h>
+#include <netbuild/NBConnection.h>
+#include <netbuild/NBEdge.h>
+#include <netbuild/NBLoadedSUMOTLDef.h>
 #include <netbuild/NBTrafficLightLogic.h>
 
 
@@ -33,4 +36,20 @@ TEST(NBTrafficLightLogic, test_method_getDuration) {
     tll.addStep(3, "gr");
     tll.addStep(5, "rG");
     EXPECT_EQ(8, tll.getDuration());
+}
+
+
+TEST(NBLoadedSUMOTLDef, test_shiftLaneIndexForEachDirection) {
+    NBLoadedSUMOTLDef def("tl", "0", 0, TrafficLightType::STATIC);
+    def.getControlledLinks().push_back(NBConnection(&NBEdge::DummyEdge, 2, &NBEdge::DummyEdge, 3, 4, 5));
+
+    def.shiftTLConnectionLaneIndex(&NBEdge::DummyEdge, 1, -1, true);
+    def.shiftTLConnectionLaneIndex(&NBEdge::DummyEdge, 1, -1, true);
+    def.shiftTLConnectionLaneIndex(&NBEdge::DummyEdge, 1, -1, false);
+
+    const NBConnection& connection = def.getControlledLinks().front();
+    EXPECT_EQ(3, connection.getFromLane());
+    EXPECT_EQ(4, connection.getToLane());
+    EXPECT_EQ(4, connection.getTLIndex());
+    EXPECT_EQ(5, connection.getTLIndex2());
 }
