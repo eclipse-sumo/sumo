@@ -29,3 +29,6 @@ crossing_not_passable
 
 # the tracks linked to a crossing pass straight through it and do not connect to the crossed track
 crossing_legs
+
+# a doubleSwitchCrossing at a track end connects all tracks of one side with all tracks of the other side
+double_slip_at_end
