@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenDRIVE>
+  <header revMajor="1" revMinor="8" name="stopLineTest" version="1.0"/>
+  <road name="west" length="40.0" id="r1" junction="-1">
+    <link>
+      <successor elementType="junction" elementId="j1"/>
+    </link>
+    <planView>
+      <geometry s="0.0" x="-50.0" y="0.0" hdg="0.0" length="40.0">
+        <line/>
+      </geometry>
+    </planView>
+    <lanes>
+      <laneSection s="0.0">
+        <left>
+          <lane id="1" type="driving">
+            <link><successor id="1"/></link>
+            <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+          </lane>
+        </left>
+        <center><lane id="0" type="none"/></center>
+        <right>
+          <lane id="-1" type="driving">
+            <link><successor id="-1"/></link>
+            <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+          </lane>
+          <lane id="-2" type="driving">
+            <link><successor id="-2"/></link>
+            <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+          </lane>
+        </right>
+      </laneSection>
+      <laneSection s="20.0">
+        <left>
+          <lane id="1" type="driving">
+            <link><predecessor id="1"/></link>
+            <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+          </lane>
+        </left>
+        <center><lane id="0" type="none"/></center>
+        <right>
+          <lane id="-1" type="driving">
+            <link><predecessor id="-1"/></link>
+            <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+          </lane>
+          <lane id="-2" type="driving">
+            <link><predecessor id="-2"/></link>
+            <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+          </lane>
+        </right>
+      </laneSection>
+    </lanes>
+    <signals>
+      <signal id="s_wait" s="18.0" t="-3.5" orientation="+" dynamic="no" type="roadMarking">
+        <validity fromLane="-2" toLane="-1"/>
+        <semantics>
+          <priority type="waitingLine"/>
+        </semantics>
+      </signal>
+      <signal id="s_back_sec0" s="1.5" t="1.75" orientation="-" dynamic="no" type="roadMarking">
+        <semantics>
+          <priority type="stopLine"/>
+        </semantics>
+      </signal>
+      <signal id="s_ref_def" s="37.0" t="-1.75" orientation="none" dynamic="no" type="roadMarking">
+        <validity fromLane="-1" toLane="-1"/>
+        <semantics>
+          <priority type="stopLine"/>
+        </semantics>
+      </signal>
+      <signal id="s_dup" s="35.0" t="-1.75" orientation="+" dynamic="no" type="roadMarking">
+        <validity fromLane="-1" toLane="-1"/>
+        <semantics>
+          <priority type="stopLine"/>
+        </semantics>
+      </signal>
+      <signal id="s_back_sec1" s="22.5" t="1.75" orientation="-" dynamic="no" type="roadMarking">
+        <validity fromLane="1" toLane="1"/>
+        <semantics>
+          <priority type="waitingLine"/>
+        </semantics>
+      </signal>
+    </signals>
+  </road>
+  <road name="south" length="30.0" id="r2" junction="-1">
+    <link>
+      <successor elementType="junction" elementId="j1"/>
+    </link>
+    <planView>
+      <geometry s="0.0" x="0.0" y="-40.0" hdg="1.5707963267948966" length="30.0">
+        <line/>
+      </geometry>
+    </planView>
+    <lanes>
+      <laneSection s="0.0">
+        <left>
+          <lane id="1" type="driving">
+            <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+          </lane>
+        </left>
+        <center><lane id="0" type="none"/></center>
+        <right>
+          <lane id="-1" type="driving">
+            <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+          </lane>
+          <lane id="-2" type="driving">
+            <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+          </lane>
+        </right>
+      </laneSection>
+    </lanes>
+    <signals>
+      <signalReference id="s_ref_def" s="28.0" orientation="+">
+        <validity fromLane="-1" toLane="-1"/>
+      </signalReference>
+      <signal id="s_in_cut" s="29.5" t="-5.25" orientation="+" dynamic="no" type="roadMarking">
+        <validity fromLane="-2" toLane="-2"/>
+        <semantics>
+          <priority type="stopLine"/>
+        </semantics>
+      </signal>
+      <signal id="s_zero" s="30.0" t="-1.75" orientation="+" dynamic="no" type="roadMarking">
+        <validity fromLane="-1" toLane="-1"/>
+        <semantics>
+          <priority type="stopLine"/>
+        </semantics>
+      </signal>
+      <signal id="s_oos" s="-2.0" t="-1.75" orientation="+" dynamic="no" type="roadMarking">
+        <validity fromLane="-1" toLane="-1"/>
+        <semantics>
+          <priority type="stopLine"/>
+        </semantics>
+      </signal>
+      <signal id="s_tl" s="28.0" t="-3.5" orientation="+" dynamic="yes" type="1000001">
+        <validity fromLane="-2" toLane="-1"/>
+      </signal>
+    </signals>
+  </road>
+  <road name="east" length="30.0" id="r3" junction="-1">
+    <link>
+      <predecessor elementType="junction" elementId="j1"/>
+    </link>
+    <planView>
+      <geometry s="0.0" x="10.0" y="0.0" hdg="0.0" length="30.0">
+        <line/>
+      </geometry>
+    </planView>
+    <lanes>
+      <laneSection s="0.0">
+        <left>
+          <lane id="1" type="driving">
+            <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+          </lane>
+        </left>
+        <center><lane id="0" type="none"/></center>
+        <right>
+          <lane id="-1" type="driving">
+            <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+          </lane>
+        </right>
+      </laneSection>
+    </lanes>
+    <signals>
+      <signal id="s_all_zero" s="3.0" t="1.75" orientation="-" dynamic="no" type="roadMarking">
+        <validity fromLane="0" toLane="0"/>
+        <semantics>
+          <priority type="stopLine"/>
+        </semantics>
+      </signal>
+    </signals>
+  </road>
+  <road name="c13" length="20.0" id="c13" junction="j1">
+    <link>
+      <predecessor elementType="road" elementId="r1" contactPoint="end"/>
+      <successor elementType="road" elementId="r3" contactPoint="start"/>
+    </link>
+    <planView>
+      <geometry s="0.0" x="-10.0" y="0.0" hdg="0.0" length="20.0">
+        <line/>
+      </geometry>
+    </planView>
+    <lanes>
+      <laneSection s="0.0">
+        <left>
+          <lane id="1" type="driving">
+            <link><predecessor id="1"/><successor id="1"/></link>
+            <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+          </lane>
+        </left>
+        <center><lane id="0" type="none"/></center>
+        <right>
+          <lane id="-1" type="driving">
+            <link><predecessor id="-1"/><successor id="-1"/></link>
+            <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+          </lane>
+        </right>
+      </laneSection>
+    </lanes>
+    <signals>
+      <signal id="s_inner" s="2.0" t="-1.75" orientation="+" dynamic="no" type="roadMarking">
+        <validity fromLane="-1" toLane="-1"/>
+        <semantics>
+          <priority type="stopLine"/>
+        </semantics>
+      </signal>
+    </signals>
+  </road>
+  <road name="c12" length="15.707963267948966" id="c12" junction="j1">
+    <link>
+      <predecessor elementType="road" elementId="r1" contactPoint="end"/>
+      <successor elementType="road" elementId="r2" contactPoint="end"/>
+    </link>
+    <planView>
+      <geometry s="0.0" x="-10.0" y="0.0" hdg="0.0" length="15.707963267948966">
+        <arc curvature="-0.1"/>
+      </geometry>
+    </planView>
+    <lanes>
+      <laneSection s="0.0">
+        <center><lane id="0" type="none"/></center>
+        <right>
+          <lane id="-1" type="driving">
+            <link><predecessor id="-2"/><successor id="1"/></link>
+            <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+          </lane>
+        </right>
+      </laneSection>
+    </lanes>
+  </road>
+  <road name="c23" length="15.707963267948966" id="c23" junction="j1">
+    <link>
+      <predecessor elementType="road" elementId="r2" contactPoint="end"/>
+      <successor elementType="road" elementId="r3" contactPoint="start"/>
+    </link>
+    <planView>
+      <geometry s="0.0" x="0.0" y="-10.0" hdg="1.5707963267948966" length="15.707963267948966">
+        <arc curvature="-0.1"/>
+      </geometry>
+    </planView>
+    <lanes>
+      <laneSection s="0.0">
+        <center><lane id="0" type="none"/></center>
+        <right>
+          <lane id="-1" type="driving">
+            <link><predecessor id="-2"/><successor id="-1"/></link>
+            <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+          </lane>
+        </right>
+      </laneSection>
+    </lanes>
+  </road>
+  <road name="c21" length="15.707963267948966" id="c21" junction="j1">
+    <link>
+      <predecessor elementType="road" elementId="r2" contactPoint="end"/>
+      <successor elementType="road" elementId="r1" contactPoint="end"/>
+    </link>
+    <planView>
+      <geometry s="0.0" x="0.0" y="-10.0" hdg="1.5707963267948966" length="15.707963267948966">
+        <arc curvature="0.1"/>
+      </geometry>
+    </planView>
+    <lanes>
+      <laneSection s="0.0">
+        <center><lane id="0" type="none"/></center>
+        <right>
+          <lane id="-1" type="driving">
+            <link><predecessor id="-1"/><successor id="1"/></link>
+            <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+          </lane>
+        </right>
+      </laneSection>
+    </lanes>
+  </road>
+  <road name="c32" length="15.707963267948966" id="c32" junction="j1">
+    <link>
+      <predecessor elementType="road" elementId="r3" contactPoint="start"/>
+      <successor elementType="road" elementId="r2" contactPoint="end"/>
+    </link>
+    <planView>
+      <geometry s="0.0" x="10.0" y="0.0" hdg="3.141592653589793" length="15.707963267948966">
+        <arc curvature="0.1"/>
+      </geometry>
+    </planView>
+    <lanes>
+      <laneSection s="0.0">
+        <center><lane id="0" type="none"/></center>
+        <right>
+          <lane id="-1" type="driving">
+            <link><predecessor id="1"/><successor id="1"/></link>
+            <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+          </lane>
+        </right>
+      </laneSection>
+    </lanes>
+  </road>
+  <junction id="j1" name="j1">
+    <connection id="1" incomingRoad="r1" connectingRoad="c13" contactPoint="start">
+      <laneLink from="-1" to="-1"/>
+    </connection>
+    <connection id="2" incomingRoad="r3" connectingRoad="c13" contactPoint="end">
+      <laneLink from="1" to="1"/>
+    </connection>
+    <connection id="3" incomingRoad="r1" connectingRoad="c12" contactPoint="start">
+      <laneLink from="-2" to="-1"/>
+    </connection>
+    <connection id="4" incomingRoad="r2" connectingRoad="c23" contactPoint="start">
+      <laneLink from="-2" to="-1"/>
+    </connection>
+    <connection id="5" incomingRoad="r2" connectingRoad="c21" contactPoint="start">
+      <laneLink from="-1" to="-1"/>
+    </connection>
+    <connection id="6" incomingRoad="r3" connectingRoad="c32" contactPoint="start">
+      <laneLink from="1" to="-1"/>
+    </connection>
+  </junction>
+</OpenDRIVE>
