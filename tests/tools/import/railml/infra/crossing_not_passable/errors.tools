@@ -1,0 +1,3 @@
+Warning: Split at '1000.00' lies beyond the edge's length (edge '-P').
+Warning: Connection '-P_0->R_0' is only 0.03m short.
+Warning: Connection '-R_0->P_0' is only 0.03m short.
