@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-15T05:17:44.793368+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-15T05:21:49.329300+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -123,13 +123,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
 
     <junction id="1" type="priority" x="38.10" y="79.86" incLanes="10_0 10_1" intLanes="" shape="42.72,86.30 44.89,83.95 43.42,81.24 43.37,79.49 43.77,77.48 44.63,75.21 45.94,72.68 40.39,69.48 39.09,71.00 38.47,71.17 37.86,70.95 37.27,70.33 36.70,69.32 30.90,72.04 31.95,74.53 32.67,76.84 33.06,78.96 33.12,80.90 32.85,82.65 32.26,84.22 37.95,87.14 39.29,85.47 40.06,85.15 40.88,85.19 41.77,85.57">
-        <request index="0" response="00" foes="00"/>
-        <request index="1" response="00" foes="00"/>
+        <request index="0" response="00000" foes="00000"/>
+        <request index="1" response="00000" foes="00000"/>
+        <request index="2" response="00000" foes="00000"/>
+        <request index="3" response="00000" foes="00000"/>
+        <request index="4" response="00000" foes="00000"/>
     </junction>
     <junction id="10" type="dead_end" x="267.54" y="125.67" incLanes="23_0" intLanes="" shape="268.41,127.01 266.67,124.33"/>
     <junction id="11" type="priority" x="638.10" y="79.86" incLanes="30_0 30_1" intLanes="" shape="640.99,86.06 644.85,80.96 643.02,79.17 642.41,78.22 642.02,77.22 641.82,76.18 641.84,75.10 635.48,74.40 635.09,75.66 634.73,76.10 634.25,76.41 633.66,76.60 632.96,76.66 632.96,83.06 634.68,83.45 635.25,83.94 635.61,84.63 635.78,85.52 635.75,86.60 638.93,86.95 639.27,85.85 639.57,85.60 639.96,85.55 640.43,85.70">
-        <request index="0" response="00" foes="00"/>
-        <request index="1" response="00" foes="00"/>
+        <request index="0" response="00000" foes="00000"/>
+        <request index="1" response="00000" foes="00000"/>
+        <request index="2" response="00000" foes="00000"/>
+        <request index="3" response="00000" foes="00000"/>
+        <request index="4" response="00000" foes="00000"/>
     </junction>
     <junction id="12" type="dead_end" x="646.88" y="0.00" incLanes="" intLanes="" shape="643.70,-0.35 650.06,0.35"/>
     <junction id="13" type="dead_end" x="698.59" y="125.67" incLanes="31_0 31_1" intLanes="" shape="700.52,123.12 696.66,128.22"/>
@@ -166,15 +172,21 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="9" type="dead_end" x="329.33" y="159.72" incLanes="22_0" intLanes="" shape="330.92,159.89 327.74,159.55"/>
 
     <connection from="10" to="11" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from="10" to="12" fromLane="1" toLane="0" dir="s" state="M"/>
-    <connection from="20" to="21" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from="20" to="22" fromLane="1" toLane="0" dir="s" state="M"/>
-    <connection from="30" to="32" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="10" to="11" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from="10" to="12" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="10" to="13" fromLane="1" toLane="0" dir="l" state="M"/>
+    <connection from="10" to="13" fromLane="1" toLane="1" dir="l" state="M"/>
+    <connection from="20" to="22" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="20" to="23" fromLane="1" toLane="0" dir="l" state="M"/>
+    <connection from="30" to="31" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from="30" to="31" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from="30" to="32" fromLane="1" toLane="0" dir="s" state="M"/>
     <connection from="30" to="33" fromLane="1" toLane="0" dir="l" state="M"/>
+    <connection from="30" to="33" fromLane="1" toLane="1" dir="l" state="M"/>
     <connection from="40" to="41" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from="40" to="42" fromLane="1" toLane="0" dir="s" state="M"/>
     <connection from="40" to="43" fromLane="2" toLane="0" dir="L" state="M"/>
-    <connection from="50" to="51" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from="50" to="52" fromLane="1" toLane="0" dir="s" state="M"/>
+    <connection from="50" to="52" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="50" to="53" fromLane="1" toLane="0" dir="L" state="M"/>
 
 </net>
