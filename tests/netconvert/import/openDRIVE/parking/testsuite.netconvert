@@ -1,0 +1,8 @@
+# parking lanes kept as network lanes (onRoad="true")
+keep_lanes
+
+# parking lanes discarded via custom type map (off-road roadside parking)
+discard_lanes
+
+# parking lanes kept with guessed sidewalks shifting lane indices
+sidewalks

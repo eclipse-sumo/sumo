@@ -50,3 +50,6 @@ offset
 
 # import stopLine and waitingLine (ticket #16682)
 signal_priority
+
+# import parking areas from OpenDRIVE parking lanes (ticket #9053)
+parking
