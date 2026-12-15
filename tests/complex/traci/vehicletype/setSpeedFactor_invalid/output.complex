@@ -1,0 +1,7 @@
+ Retrying in 1 seconds
+setSpeedDeviation 0.5 accepted
+  speed factor 1.0 deviation 0.5
+  route ('1fi', '1si', '2o')
+setSpeedFactor 122 accepted
+  speed factor 122.0 deviation 0.5
+Interrupt signal received, trying to exit gracefully.
