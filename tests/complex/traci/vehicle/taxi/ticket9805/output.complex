@@ -1,0 +1,5 @@
+ Retrying in 1 seconds
+initial reservations [('0', ('p0',), 90.6), ('1', ('g0', 'g1'), 90.6), ('2', ('p1',), 90.6), ('3', ('p2',), 90.6)]
+t=1.0 onboard=[]
+t=5.0 after remove assigned taxi_3: new=[]
+FatalTraCIError: Connection closed by SUMO.
