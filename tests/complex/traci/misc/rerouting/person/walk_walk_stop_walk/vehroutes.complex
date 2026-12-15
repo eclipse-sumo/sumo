@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2022-03-02 14:11:28 by Eclipse SUMO sumo Version v1_12_0+1031-eaafc41
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+<!-- generated on 2026-12-15T02:42:40.504333+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
         <net-file value="input_net2.net.xml"/>
@@ -13,20 +13,26 @@
         <vehroute-output value="vehroutes.xml"/>
     </output>
 
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+    </processing>
+
     <report>
         <no-step-log value="true"/>
     </report>
 
     <traci_server>
-        <remote-port value="38001"/>
+        <remote-port value="44451"/>
     </traci_server>
 
-</configuration>
+</sumoConfiguration>
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <person id="p0" depart="0.00" departPos="-10.00" arrival="109.00">
-        <walk edges="SC CE" arrivalPos="50.00"/>
+        <walk edges="SC CE" arrivalPos="50.00" replacedOnEdge="CE" replacedOnIndex="1" reason="traci:rerouteTraveltime" replacedAtTime="21.00"/>
+        <walk edges="EC CN" arrivalPos="10.00" replacedOnEdge="CE" reason="traci:rerouteTraveltime" replacedAtTime="21.00"/>
         <walk edges="CE CN"/>
         <stop lane="CN_0" endPos="10.00" duration="15.00"/>
         <walk edges="CN SC" arrivalPos="81.95"/>

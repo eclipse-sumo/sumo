@@ -502,6 +502,9 @@
         <device.vehroute.probability value="-1" type="FLOAT" help="The probability for a vehicle to have a &apos;vehroute&apos; device"/>
         <device.vehroute.explicit value="" synonymes="device.vehroute.knownveh" deprecated="device.vehroute.knownveh" type="STR[]" help="Assign a &apos;vehroute&apos; device to named vehicles"/>
         <device.vehroute.deterministic value="false" type="BOOL" help="The &apos;vehroute&apos; devices are set deterministic using a fraction of 1000"/>
+        <person-device.vehroute.probability value="-1" type="FLOAT" help="The probability for a person to have a &apos;vehroute&apos; device"/>
+        <person-device.vehroute.explicit value="" synonymes="person-device.vehroute.knownveh" deprecated="person-device.vehroute.knownveh" type="STR[]" help="Assign a &apos;vehroute&apos; device to named persons"/>
+        <person-device.vehroute.deterministic value="false" type="BOOL" help="The &apos;vehroute&apos; devices are set deterministic using a fraction of 1000"/>
     </vehroutes_device>
 
     <friction_device>
