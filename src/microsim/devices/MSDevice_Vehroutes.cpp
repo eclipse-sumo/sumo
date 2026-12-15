@@ -517,10 +517,7 @@ MSDevice_Vehroutes::writePendingOutput(const bool includeUnfinished) {
     }
     // unfinished persons
     if (net->hasPersons()) {
-        MSTransportableControl& pc = net->getPersonControl();
-        while (pc.loadedBegin() != pc.loadedEnd()) {
-            pc.erase(pc.loadedBegin()->second);
-        }
+        net->getPersonControl().eraseAll();
     }
     // Flush any remaining sorted outputs that may still be buffered
     if (mySorted) {
