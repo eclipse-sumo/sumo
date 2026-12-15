@@ -53,6 +53,7 @@ no_left
 # test option --geometry.max-segment-length
 max_segment_length
 geometry.split
+geometry.limit-curve-speed
 
 # tests related to adding sidewalks
 sidewalks
