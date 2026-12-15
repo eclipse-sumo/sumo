@@ -1,0 +1,10 @@
+<routes>
+    <vType id="t_uturn" sigma="0" maxSpeed="5" length="10" width="2.0" maxSpeedLat="0.1" latAlignment="left" lcKeepRight="0"/>
+    <vType id="t_lc" sigma="0" maxSpeed="5" length="12" maxSpeedLat="2" lcKeepRight="0"/>
+    <vehicle id="v_uturn" type="t_uturn" depart="0" departLane="1" departPos="46" departPosLat="1.0" departSpeed="5">
+        <route edges="e2 -e2"/>
+    </vehicle>
+    <vehicle id="v_lc" type="t_lc" depart="0" departLane="0" departPos="48" departPosLat="1.5" departSpeed="5" arrivalLane="1">
+        <route edges="e1 e2"/>
+    </vehicle>
+</routes>
