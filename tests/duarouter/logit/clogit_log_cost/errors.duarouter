@@ -1,0 +1,4 @@
+Error: On processing option '--logit.log-cost':
+ No option with the name 'logit.log-cost' exists.
+Error: Could not parse commandline options.
+Quitting (on error).
