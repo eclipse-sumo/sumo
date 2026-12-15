@@ -1,4 +1,1 @@
-Error: On processing option '--weights.default-effort-traveltime':
- No option with the name 'weights.default-effort-traveltime' exists.
-Error: Could not parse commandline options.
-Quitting (on error).
+Warning: Taz usage was requested but no taz present in trip '0'!
