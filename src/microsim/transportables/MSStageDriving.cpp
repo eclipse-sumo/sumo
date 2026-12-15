@@ -400,22 +400,26 @@ MSStageDriving::tripInfoOutput(OutputDevice& os, const MSTransportable* const tr
 
 
 void
-MSStageDriving::routeOutput(const bool isPerson, OutputDevice& os, const bool withRouteLength, const MSStage* const previous, const bool withTiming, const bool /*saveState*/) const {
+MSStageDriving::routeOutput(const bool isPerson, OutputDevice& os, const bool withRouteLength, const MSStage* const previous, const bool withTiming, const bool /*saveState*/, const StageReplaceInfo* replaced) const {
     os.openTag(isPerson ? SUMO_TAG_RIDE : SUMO_TAG_TRANSPORT);
     if (getFromEdge() != nullptr) {
         os.writeAttr(SUMO_ATTR_FROM, getFromEdge()->getID());
     } else if (previous != nullptr && previous->getStageType() == MSStageType::WAITING_FOR_DEPART) {
         os.writeAttr(SUMO_ATTR_FROM, previous->getEdge()->getID());
     }
-    os.writeAttr(SUMO_ATTR_TO, getDestination()->getID());
+    const bool useOrigDest = replaced != nullptr && replaced->origDestination != nullptr;
+    const MSEdge* const dest = useOrigDest ? replaced->origDestination : getDestination();
+    const MSStoppingPlace* const destStop = useOrigDest ? replaced->origDestinationStop : myDestinationStop;
+    const double arrivalPos = useOrigDest ? replaced->origArrivalPos : myArrivalPos;
+    os.writeAttr(SUMO_ATTR_TO, dest->getID());
     std::string comment = "";
-    if (myDestinationStop != nullptr) {
-        os.writeAttr(toString(myDestinationStop->getElement()), myDestinationStop->getID());
-        if (myDestinationStop->getMyName() != "") {
-            comment = " <!-- " + StringUtils::escapeXML(myDestinationStop->getMyName(), true) + " -->";
+    if (destStop != nullptr) {
+        os.writeAttr(toString(destStop->getElement()), destStop->getID());
+        if (destStop->getMyName() != "") {
+            comment = " <!-- " + StringUtils::escapeXML(destStop->getMyName(), true) + " -->";
         }
-    } else if (!unspecifiedArrivalPos()) {
-        os.writeAttr(SUMO_ATTR_ARRIVALPOS, myArrivalPos);
+    } else if (arrivalPos != ARRIVALPOS_UNSPECIFIED) {
+        os.writeAttr(SUMO_ATTR_ARRIVALPOS, arrivalPos);
     }
     if (myLines.size() > 1 || *myLines.begin() != LINE_ANY) {
         // no need to write the default
@@ -438,6 +442,7 @@ MSStageDriving::routeOutput(const bool isPerson, OutputDevice& os, const bool wi
     if (OptionsCont::getOptions().getBool("vehroute-output.cost")) {
         os.writeAttr(SUMO_ATTR_COST, getCosts());
     }
+    writeReplacedAttrs(os, replaced);
     os.closeTag(comment);
 }
 

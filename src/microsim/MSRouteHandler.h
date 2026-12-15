@@ -241,6 +241,9 @@ protected:
     /// @brief whether we are loading a personFlow that is starting triggered in a vehicle flow
     bool myStartTriggeredInFlow;
 
+    /// @brief whether replaced stages were skipped while loading the current transportable
+    bool mySkippedReplacedStages = false;
+
 private:
     /// @brief Stack depth of a discarded transportable, or zero during normal parsing.
     std::size_t myDiscardedTransportableDepth = 0;

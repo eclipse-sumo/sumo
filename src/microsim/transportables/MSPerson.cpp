@@ -290,7 +290,7 @@ MSPerson::getNextEdgePtr() const {
 
 
 void
-MSPerson::replaceWalk(const ConstMSEdgeVector& newEdges, double departPos, int firstIndex, int nextIndex) {
+MSPerson::replaceWalk(const ConstMSEdgeVector& newEdges, double departPos, int firstIndex, int nextIndex, const std::string& reason) {
     assert(nextIndex > firstIndex);
     //std::cout << SIMTIME << " reroute person " << getID()
     //    << "  newEdges=" << toString(newEdges)
@@ -310,7 +310,7 @@ MSPerson::replaceWalk(const ConstMSEdgeVector& newEdges, double departPos, int f
     // remove stages in reverse order so that proceed will only be called at the last removal
     for (int i = nextIndex - 1; i >= firstIndex; i--) {
         //std::cout << " removeStage=" << i << "\n";
-        removeStage(i);
+        removeStage(i, true, reason);
     }
 }
 

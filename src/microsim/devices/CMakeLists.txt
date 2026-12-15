@@ -48,6 +48,8 @@ set(microsim_devices_STAT_SRCS
    MSTransportableDevice_FCD.h
    MSTransportableDevice_FCDReplay.cpp
    MSTransportableDevice_FCDReplay.h
+   MSTransportableDevice_Vehroutes.cpp
+   MSTransportableDevice_Vehroutes.h
    MSRoutingEngine.cpp
    MSRoutingEngine.h
    MSDispatch.cpp

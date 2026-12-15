@@ -39,6 +39,7 @@
 #include <microsim/transportables/MSPModel_Striping.h>
 #include <microsim/transportables/MSTransportableControl.h>
 #include <microsim/devices/MSDevice_Vehroutes.h>
+#include <microsim/devices/MSTransportableDevice_Vehroutes.h>
 #include <microsim/devices/MSDevice_Taxi.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSStop.h>
@@ -165,17 +166,9 @@ MSTransportableControl::erase(MSTransportable* transportable) {
     }
     if (oc.isSet("vehroute-output") || oc.isSet("personroute-output")) {
         if (transportable->hasArrived() || oc.getBool("vehroute-output.write-unfinished")) {
-            // @todo: adapt this if we ever introduce person-device.vehroute
-            if (transportable->getBoolParam("has.vehroute.person-device", false, true)) {
-                if (oc.getBool("vehroute-output.sorted")) {
-                    const SUMOTime departure = oc.getBool("vehroute-output.intended-depart") ? transportable->getParameter().depart : transportable->getDeparture();
-                    OutputDevice_String od(1);
-                    transportable->routeOutput(od, oc.getBool("vehroute-output.route-length"));
-                    MSDevice_Vehroutes::writeSortedOutput(&myRouteInfos,
-                                                          departure, transportable->getNumericalID(), od.getString());
-                } else {
-                    transportable->routeOutput(*myRouteInfos.routeOut, oc.getBool("vehroute-output.route-length"));
-                }
+            MSTransportableDevice_Vehroutes* const vehrouteDev = static_cast<MSTransportableDevice_Vehroutes*>(transportable->getDevice(typeid(MSTransportableDevice_Vehroutes)));
+            if (vehrouteDev != nullptr) {
+                vehrouteDev->writeOutput(myRouteInfos);
             }
         }
     }
@@ -242,7 +235,9 @@ MSTransportableControl::checkWaiting(MSNet* net, const SUMOTime time) {
                 MSNet::getInstance()->informTransportableStateListener(t,
                         isPerson ? MSNet::TransportableState::PERSON_DEPARTED : MSNet::TransportableState::CONTAINER_DEPARTED);
                 const OptionsCont& oc = OptionsCont::getOptions();
-                if (oc.getBool("vehroute-output.sorted")) {
+                if ((oc.isSet("vehroute-output") || oc.isSet("personroute-output"))
+                        && oc.getBool("vehroute-output.sorted")
+                        && t->getDevice(typeid(MSTransportableDevice_Vehroutes)) != nullptr) {
                     const SUMOTime departure = oc.getBool("vehroute-output.intended-depart") ? t->getParameter().depart : time;
                     if (oc.isSet("personroute-output")) {
                         myRouteInfos.departureCounts[departure]++;
