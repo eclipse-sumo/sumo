@@ -19,6 +19,7 @@
 
 from __future__ import print_function
 from __future__ import absolute_import
+import itertools
 import os
 import sys
 import subprocess
@@ -373,6 +374,7 @@ def parseConnections(options):
     midCons = dict() # cID -> (track, element id, kind, orientation, passable, crossing type) within a track
     midNodes = set()
     blocked = set() # connections with passable="false"
+    doubleCrossings = [] # per doubleSwitchCrossing at a track end: (own end, referenced connections)
     crossingThrough = [] # per simpleCrossing at a track end: connections that are not passable (the crossing track)
 
     PRED = 0
@@ -441,6 +443,11 @@ def parseConnections(options):
                         if crossing.type == "simpleCrossing" and len(notPassable) > 1 and (
                                 float(crossing.pos) in (float(trackBegin.pos), float(trackEnd.pos))):
                             crossingThrough.append(notPassable)
+                        if crossing.type == "doubleSwitchCrossing" and crossing.connection:
+                            if float(crossing.pos) == float(trackBegin.pos):
+                                doubleCrossings.append(((track.id, "begin"), [c.ref for c in crossing.connection]))
+                            elif float(crossing.pos) == float(trackEnd.pos):
+                                doubleCrossings.append(((track.id, "end"), [c.ref for c in crossing.connection]))
                         for c in crossing.connection:
                             if float(crossing.pos) == float(trackBegin.pos):
                                 crossingID = trackBegin.id
@@ -501,7 +508,7 @@ def parseConnections(options):
         sys.stdout.write(": %s\n" % len(cons))
 
     #print('\n'.join(map(str, trackRelations.items())))
-    return con2node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation, midCons, blocked, crossingThrough
+    return con2node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation, midCons, blocked, crossingThrough, doubleCrossings
 
 
 def resolveEndpoint(cID, con2End, conRefs, endTerminalCon, switchBranchOrientation):
@@ -520,7 +527,8 @@ def resolveEndpoint(cID, con2End, conRefs, endTerminalCon, switchBranchOrientati
 
 
 def writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
-                             midCons, splitIdOf, splitEdges, blocked, crossingThrough):
+                             midCons, splitIdOf, splitEdges, blocked, crossingThrough,
+                             doubleCrossings):
     """write the connections that are declared by railML (track ends linked via connection/@ref)
        so that netconvert does not need to guess them"""
     done = set()
@@ -556,6 +564,17 @@ def writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCo
                     for (_, inA, _), (_, _, outB) in ((a, b), (b, a)):
                         if inA is not None and outB is not None and inA != outB:
                             fexp.write('    <connection from="%s" to="%s" fromLane="0" toLane="0"/>\n' % (inA, outB))
+        # a double slip at a track end: every track end on the one side connects to every track end on the other
+        for ownEnd, refs in doubleCrossings:
+            terminal = conRefs.get(endTerminalCon.get(ownEnd))
+            ends = [ownEnd] + [resolveEndpoint(r, con2End, conRefs, endTerminalCon, switchBranchOrientation)
+                               for r in refs + ([terminal] if terminal else [])]
+            infos = [(e, trackEnds.get(e)) for e in ends if trackEnds.get(e) is not None]
+            for (endA, a), (endB, b) in itertools.permutations(infos, 2):
+                if endA[1] == "end" and endB[1] == "begin" and a[0] == b[0]:
+                    for inID, outID in ((a[1], b[2]), (b[1], a[2])):
+                        if inID is not None and outID is not None and inID != outID:
+                            fexp.write('    <connection from="%s" to="%s" fromLane="0" toLane="0"/>\n' % (inID, outID))
         writeMidTrackConnections(fexp, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
                                  midCons, splitIdOf, splitEdges)
         fexp.write("</connections>\n")
@@ -936,7 +955,7 @@ def main(options):
 
     ocps = parseOCPs(options)
     options.speedProfiles = parseSpeedProfiles(options)
-    con2Node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation, midCons, blocked, crossingThrough = parseConnections(options)
+    con2Node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation, midCons, blocked, crossingThrough, doubleCrossings = parseConnections(options)
 
     useGeo = not options.noGeo and hasGeoData(options)
     vis = None
@@ -1319,7 +1338,8 @@ def main(options):
             fnod.write('    <node id="%s" x="%s" y="%s"%s/>\n' % (nodeID, coord[0], coord[1], shape))
 
         writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
-                                 midCons, splitIdOf, splitEdges, blocked, crossingThrough)
+                                 midCons, splitIdOf, splitEdges, blocked, crossingThrough,
+                                 doubleCrossings)
 
         for fromID, nodeID, toID in uncontrolledCons:
             if fromID is None:
