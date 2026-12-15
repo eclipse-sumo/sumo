@@ -20,4 +20,20 @@ switch_pos
 
 # connections that are declared by railML are written explicitly
 explicit_connections
+
 maindir
+
+# switches and crossings within a track get explicit connections
+mid_track_connections
+
+# connections with passable="false" at a simple crossing are not used, the other track passes straight
+crossing_not_passable
+
+# the tracks linked to a crossing pass straight through it and do not connect to the crossed track
+crossing_legs
+
+# a doubleSwitchCrossing at a track end connects all tracks of one side with all tracks of the other side
+double_slip_at_end
+
+# a simpleSwitchCrossing at a track end: the crossing track passes straight, one diagonal move is declared
+simple_slip_at_end
