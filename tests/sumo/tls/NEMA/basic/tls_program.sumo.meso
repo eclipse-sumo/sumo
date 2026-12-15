@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-17T11:51:04.136618+01:00 by Eclipse SUMO sumo v1_28_0+0630-7f30b9d5c9f
+<!-- generated on 2026-12-15T00:56:59.818727+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -90,6 +90,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="99.00" state="srrrrrrrrGGG" name="2"/>
         <phase duration="99.00" state="GGGGGrrrrrrr" name="4"/>
         <phase duration="99.00" state="srrrrGGrrrrr" name="6"/>
-        <phase duration="27.00" state="srrrrrrGGrrr" name="1"/>
+        <phase duration="99.00" state="srrrrrrGGrrr" name="1"/>
+        <phase duration="99.00" state="srrrrrrrrGGG" name="2"/>
+        <phase duration="99.00" state="GGGGGrrrrrrr" name="4"/>
+        <phase duration="99.00" state="srrrrGGrrrrr" name="6"/>
+        <phase duration="99.00" state="srrrrrrGGrrr" name="1"/>
+        <phase duration="99.00" state="srrrrrrrrGGG" name="2"/>
+        <phase duration="99.00" state="GGGGGrrrrrrr" name="4"/>
+        <phase duration="99.00" state="srrrrGGrrrrr" name="6"/>
+        <phase duration="19.00" state="srrrrrrGGrrr" name="1"/>
     </tlLogic>
 </additional>
