@@ -1699,6 +1699,7 @@ void
 NBEdge::copyConnectionsFrom(NBEdge* src) {
     myStep = src->myStep;
     myConnections = src->myConnections;
+    myConnectionsToDelete = src->myConnectionsToDelete;
 }
 
 
