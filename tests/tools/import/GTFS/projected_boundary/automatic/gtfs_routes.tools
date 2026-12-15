@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15 21:39:53.199450 by Eclipse SUMO gtfs2pt.py v1.29.0-0000000000
+<configuration>
+    <gtfs value="gtfs.zip"/>
+    <merged-csv-output value="merged.csv"/>
+    <date value="20201111"/>
+    <modes value="bus"/>
+    <network value="net2.net.xml"/>
+    <bulk-prefix value=""/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="t" edges="28509707#0 307200571 409312582#1 30425275#0 291686198 -478287482#1 -5141050#1 -5141050#0 -478287472 217362171 308327285 8107414#1 8107414#2 320399274#0 8118971#0">
+        <stop busStop="t.0" duration="10" until="0"/> <!-- Inside -->
+        <stop busStop="t.1" duration="10" until="120"/> <!-- Outside -->
+    </route>
+    <vehicle id="t.0" route="t" type="bus" depart="28850" line="1">
+        <param key="gtfs.route_name" value="1"/>
+        <param key="gtfs.trip_headsign" value="Test"/>
+    </vehicle>
+</routes>
