@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenDRIVE>
+  <header revMajor="1" revMinor="4" name="ticket9045" version="1.0"/>
+  <road name="left_turn_bay" length="95.0" id="0" junction="-1">
+    <planView><geometry s="0.0" x="0.0" y="0.0" hdg="0.0" length="95.0"><line/></geometry></planView>
+    <lanes>
+      <laneOffset s="0.0" a="-3.5" b="0.0" c="0.0" d="0.0"/>
+      <laneOffset s="48.0" a="-3.5" b="0.0" c="0.021694214876" d="-0.000657400451"/>
+      <laneOffset s="70.0" a="0.0" b="0.0" c="0.0" d="0.0"/>
+      <laneSection s="0.0">
+        <left>
+          <lane id="2" type="driving" level="false"><link><successor id="2"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+          <lane id="1" type="driving" level="false"><link><successor id="1"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+        </left>
+        <center><lane id="0" type="none" level="false"/></center>
+        <right>
+          <lane id="-1" type="driving" level="false"><link><successor id="-2"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+        </right>
+      </laneSection>
+      <laneSection s="48.0">
+        <left>
+          <lane id="2" type="driving" level="false"><link><predecessor id="2"/><successor id="1"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+          <lane id="1" type="driving" level="false"><link><predecessor id="1"/></link><width sOffset="0.0" a="3.5" b="0.0" c="-0.021694214876" d="0.000657400451"/></lane>
+        </left>
+        <center><lane id="0" type="none" level="false"/></center>
+        <right>
+          <lane id="-1" type="driving" level="false"><link><successor id="-1"/></link><width sOffset="0.0" a="0.0" b="0.0" c="0.021694214876" d="-0.000657400451"/></lane>
+          <lane id="-2" type="driving" level="false"><link><predecessor id="-1"/><successor id="-2"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+        </right>
+      </laneSection>
+      <laneSection s="70.0">
+        <left>
+          <lane id="1" type="driving" level="false"><link><predecessor id="2"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+        </left>
+        <center><lane id="0" type="none" level="false"/></center>
+        <right>
+          <lane id="-1" type="driving" level="false"><link><predecessor id="-1"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+          <lane id="-2" type="driving" level="false"><link><predecessor id="-2"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+        </right>
+      </laneSection>
+    </lanes>
+  </road>
+  <road name="restricted_median" length="100.0" id="1" junction="-1">
+    <planView><geometry s="0.0" x="0.0" y="-30.0" hdg="0.0" length="100.0"><line/></geometry></planView>
+    <lanes>
+      <laneSection s="0.0">
+        <left>
+          <lane id="2" type="driving" level="false"><link><successor id="3"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+          <lane id="1" type="driving" level="false"><link><successor id="2"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+        </left>
+        <center><lane id="0" type="none" level="false"/></center>
+        <right>
+          <lane id="-1" type="driving" level="false"><link><successor id="-1"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+        </right>
+      </laneSection>
+      <laneSection s="30.0">
+        <left>
+          <lane id="3" type="driving" level="false"><link><predecessor id="2"/><successor id="2"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+          <lane id="2" type="driving" level="false"><link><predecessor id="1"/></link><width sOffset="0.0" a="3.5" b="0.0" c="-0.02625" d="0.000875"/></lane>
+          <lane id="1" type="restricted" level="false"><link><successor id="1"/></link><width sOffset="0.0" a="0.0" b="0.0" c="0.02625" d="-0.000875"/></lane>
+        </left>
+        <center><lane id="0" type="none" level="false"/></center>
+        <right>
+          <lane id="-1" type="driving" level="false"><link><predecessor id="-1"/><successor id="-1"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+        </right>
+      </laneSection>
+      <laneSection s="50.0">
+        <left>
+          <lane id="2" type="driving" level="false"><link><predecessor id="3"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+          <lane id="1" type="restricted" level="false"><link><predecessor id="1"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+        </left>
+        <center><lane id="0" type="none" level="false"/></center>
+        <right>
+          <lane id="-1" type="driving" level="false"><link><predecessor id="-1"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+        </right>
+      </laneSection>
+    </lanes>
+  </road>
+  <road name="right_bay_and_drop" length="120.0" id="2" junction="-1">
+    <planView><geometry s="0.0" x="0.0" y="-60.0" hdg="0.0" length="120.0"><line/></geometry></planView>
+    <lanes>
+      <laneSection s="0.0">
+        <center><lane id="0" type="none" level="false"/></center>
+        <right>
+          <lane id="-1" type="driving" level="false"><link><successor id="-1"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+          <lane id="-2" type="driving" level="false"><link><successor id="-2"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+        </right>
+      </laneSection>
+      <laneSection s="30.0">
+        <center><lane id="0" type="none" level="false"/></center>
+        <right>
+          <lane id="-1" type="driving" level="false"><link><predecessor id="-1"/><successor id="-1"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+          <lane id="-2" type="driving" level="false"><link><predecessor id="-2"/><successor id="-2"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+          <lane id="-3" type="driving" level="false"><link><successor id="-3"/></link><width sOffset="0.0" a="0.0" b="0.0" c="0.02625" d="-0.000875"/><width sOffset="20.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+        </right>
+      </laneSection>
+      <laneSection s="80.0">
+        <center><lane id="0" type="none" level="false"/></center>
+        <right>
+          <lane id="-1" type="driving" level="false"><link><predecessor id="-1"/><successor id="-1"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+          <lane id="-2" type="driving" level="false"><link><predecessor id="-2"/><successor id="-2"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+          <lane id="-3" type="driving" level="false"><link><predecessor id="-3"/></link><width sOffset="0.0" a="3.5" b="0.0" c="-0.02625" d="0.000875"/></lane>
+        </right>
+      </laneSection>
+      <laneSection s="100.0">
+        <center><lane id="0" type="none" level="false"/></center>
+        <right>
+          <lane id="-1" type="driving" level="false"><link><predecessor id="-1"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+          <lane id="-2" type="driving" level="false"><link><predecessor id="-2"/></link><width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/></lane>
+        </right>
+      </laneSection>
+    </lanes>
+  </road>
+</OpenDRIVE>
