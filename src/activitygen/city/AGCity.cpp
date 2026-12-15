@@ -26,11 +26,14 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <iostream>
 #include <vector>
 #include <string>
 #include <map>
+#include <set>
 #include <iomanip>
+#include <utils/common/StdDefs.h>
 #include <utils/common/RandHelper.h>
 #include <utils/common/SUMOVehicleClass.h>
 #include <utils/options/OptionsCont.h>
@@ -89,10 +92,11 @@ AGCity::completeStreets() {
             }
         }
         //if this edge isn't represented by a street
-        if (itS == streets.end() && !itE.second->isInternal()) {
-            streets.push_back(static_cast<AGStreet*>(itE.second));
-            if (((itE.second)->getPermissions() & SVC_PASSENGER) == SVC_PASSENGER) {
-                passengerStreets.push_back(static_cast<AGStreet*>(itE.second));
+        AGStreet* const street = dynamic_cast<AGStreet*>(itE.second);
+        if (itS == streets.end() && street != nullptr && !street->isInternal()) {
+            streets.push_back(street);
+            if (street->allows(SVC_PASSENGER)) {
+                passengerStreets.push_back(street);
             }
         }
     }
@@ -260,7 +264,7 @@ AGCity::schoolAllocation() {
     for (it = households.begin(); it != households.end(); ++it) {
         shortage = !it->allocateChildrenSchool();
         if (shortage) {
-            /*ofstream fichier("test.txt", ios::app);  // ouverture en écriture avec effacement du fichier ouvert
+            /*ofstream fichier("test.txt", ios::app);  // ouverture en ecriture avec effacement du fichier ouvert
             if(fichier)
             {
               fichier << "===> WARNING: Not enough school places in the city for all children..." << std::endl;
@@ -306,10 +310,31 @@ AGCity::workAllocation() {
     /**
      * people from outside
      */
+    bool allGatesReachAll = isPassengerNetworkStronglyConnected();
+    if (allGatesReachAll) {
+        for (const AGPosition& gate : cityGates) {
+            if (!gate.getStreet().allows(SVC_PASSENGER)) {
+                allGatesReachAll = false;
+                break;
+            }
+        }
+    }
     std::list<AGAdult>::iterator itA;
     for (itA = peopleIncoming.begin(); itA != peopleIncoming.end(); ++itA) {
         if (statData.workPositions > 0) {
-            itA->tryToWork(1, &workPositions);
+            if (allGatesReachAll || cityGates.empty()) {
+                itA->tryToWork(1, &workPositions);
+            } else {
+                itA->tryToWork(1, &workPositions, [this](const AGWorkPosition& wp) {
+                    const AGPosition pos = wp.getPosition();
+                    return hasReachableCityGate(pos, true) && hasReachableCityGate(pos, false);
+                });
+                if (!itA->isWorking()) {
+                    itA->tryToWork(1, &workPositions, [this](const AGWorkPosition& wp) {
+                        return hasReachableCityGate(wp.getPosition(), true);
+                    });
+                }
+            }
         } else {
             //shouldn't happen
             std::cout << "not enough work for incoming people..." << std::endl;
@@ -410,11 +435,499 @@ AGCity::getStreet(const std::string& edge) {
 }
 
 const AGStreet&
-AGCity::getRandomStreet() {
+AGCity::getRandomStreet() const {
     if (passengerStreets.empty()) {
         throw ProcessError(TL("No street that allows passenger vehicles found in this city."));
     }
     return *RandHelper::getRandomFrom(passengerStreets);
+}
+
+
+const AGCity::Connectivity&
+AGCity::getConnectivity(SUMOVehicleClass vClass) const {
+    Connectivity& conn = myConnectivity[vClass];
+    if (conn.built) {
+        return conn;
+    }
+    conn.built = true;
+    const ROEdgeVector& edges = ROEdge::getAllEdges();
+    const int n = (int)edges.size();
+    std::vector<bool> allowed(n, false);
+    for (int i = 0; i < n; ++i) {
+        const ROEdge* const e = edges[i];
+        if (e != nullptr && !e->isInternal() && (e->getPermissions() & vClass) == vClass) {
+            allowed[i] = true;
+        }
+    }
+    std::vector<std::vector<int> > adj(n);
+    std::vector<std::vector<int> > undirAdj(n);
+    conn.selfLoop.assign(n, false);
+    for (int u = 0; u < n; ++u) {
+        if (!allowed[u]) {
+            continue;
+        }
+        for (const ROEdge* const succ : edges[u]->getSuccessors(vClass)) {
+            if (succ == nullptr) {
+                continue;
+            }
+            const int v = succ->getNumericalID();
+            if (v < 0 || v >= n || !allowed[v]) {
+                continue;
+            }
+            if (v == u) {
+                conn.selfLoop[u] = true;
+            } else {
+                adj[u].push_back(v);
+                undirAdj[u].push_back(v);
+                undirAdj[v].push_back(u);
+            }
+        }
+    }
+
+    // Iterative Tarjan strongly connected components (reverse topological SCC IDs)
+    conn.scc.assign(n, -1);
+    conn.sccSize.clear();
+    std::vector<int> disc(n, -1);
+    std::vector<int> low(n, 0);
+    std::vector<bool> onStack(n, false);
+    std::vector<int> tarjanStack;
+    std::vector<std::pair<int, int> > callStack;
+    int timer = 0;
+    for (int start = 0; start < n; ++start) {
+        if (!allowed[start] || disc[start] != -1) {
+            continue;
+        }
+        disc[start] = low[start] = timer++;
+        tarjanStack.push_back(start);
+        onStack[start] = true;
+        callStack.push_back(std::make_pair(start, 0));
+        while (!callStack.empty()) {
+            const int u = callStack.back().first;
+            int& idx = callStack.back().second;
+            if (idx < (int)adj[u].size()) {
+                const int v = adj[u][idx++];
+                if (disc[v] == -1) {
+                    disc[v] = low[v] = timer++;
+                    tarjanStack.push_back(v);
+                    onStack[v] = true;
+                    callStack.push_back(std::make_pair(v, 0));
+                } else if (onStack[v]) {
+                    low[u] = MIN2(low[u], disc[v]);
+                }
+            } else {
+                callStack.pop_back();
+                if (!callStack.empty()) {
+                    const int parent = callStack.back().first;
+                    low[parent] = MIN2(low[parent], low[u]);
+                }
+                if (low[u] == disc[u]) {
+                    const int sccId = (int)conn.sccSize.size();
+                    int sz = 0;
+                    while (true) {
+                        const int w = tarjanStack.back();
+                        tarjanStack.pop_back();
+                        onStack[w] = false;
+                        conn.scc[w] = sccId;
+                        ++sz;
+                        if (w == u) {
+                            break;
+                        }
+                    }
+                    conn.sccSize.push_back(sz);
+                }
+            }
+        }
+    }
+
+    // Weakly connected components
+    conn.wcc.assign(n, -1);
+    int wccId = 0;
+    std::vector<int> queue;
+    for (int start = 0; start < n; ++start) {
+        if (!allowed[start] || conn.wcc[start] != -1) {
+            continue;
+        }
+        conn.wcc[start] = wccId;
+        queue.clear();
+        queue.push_back(start);
+        for (int head = 0; head < (int)queue.size(); ++head) {
+            const int u = queue[head];
+            for (const int v : undirAdj[u]) {
+                if (conn.wcc[v] == -1) {
+                    conn.wcc[v] = wccId;
+                    queue.push_back(v);
+                }
+            }
+        }
+        ++wccId;
+    }
+
+    // Condensation DAG between SCCs
+    const int numScc = (int)conn.sccSize.size();
+    conn.dagAdj.assign(numScc, std::vector<int>());
+    for (int u = 0; u < n; ++u) {
+        const int su = conn.scc[u];
+        if (su < 0) {
+            continue;
+        }
+        for (const int v : adj[u]) {
+            const int sv = conn.scc[v];
+            if (su != sv) {
+                conn.dagAdj[su].push_back(sv);
+            }
+        }
+    }
+    for (int s = 0; s < numScc; ++s) {
+        std::vector<int>& nbrs = conn.dagAdj[s];
+        if (nbrs.size() > 1) {
+            std::sort(nbrs.begin(), nbrs.end());
+            nbrs.erase(std::unique(nbrs.begin(), nbrs.end()), nbrs.end());
+        }
+    }
+
+    if (vClass == SVC_PASSENGER) {
+        conn.sccPassengerStreets.assign(numScc, std::vector<const AGStreet*>());
+        int commonScc = -2;
+        bool allCanLoop = !passengerStreets.empty();
+        for (const AGStreet* const s : passengerStreets) {
+            const int id = s->getNumericalID();
+            if (id >= 0 && id < n && conn.scc[id] >= 0) {
+                const int sid = conn.scc[id];
+                conn.sccPassengerStreets[sid].push_back(s);
+                if (commonScc == -2) {
+                    commonScc = sid;
+                } else if (commonScc != sid) {
+                    commonScc = -1;
+                }
+                if (conn.sccSize[sid] <= 1 && !conn.selfLoop[id]) {
+                    allCanLoop = false;
+                }
+            } else {
+                commonScc = -1;
+                allCanLoop = false;
+            }
+        }
+        conn.allPassengerStronglyConnected = (commonScc >= 0 && allCanLoop);
+    }
+    return conn;
+}
+
+
+bool
+AGCity::isConnected(const AGStreet& from, const AGStreet& to, SUMOVehicleClass vClass) const {
+    const Connectivity& conn = getConnectivity(vClass);
+    const int u = from.getNumericalID();
+    const int v = to.getNumericalID();
+    if (u < 0 || v < 0 || u >= (int)conn.scc.size() || v >= (int)conn.scc.size()) {
+        return false;
+    }
+    const int su = conn.scc[u];
+    const int sv = conn.scc[v];
+    if (su < 0 || sv < 0) {
+        return false;
+    }
+    if (su == sv) {
+        return true;
+    }
+    if (conn.wcc[u] != conn.wcc[v] || su < sv) {
+        return false;
+    }
+    const std::pair<int, int> key(su, sv);
+    const auto cached = conn.dagReachCache.find(key);
+    if (cached != conn.dagReachCache.end()) {
+        return cached->second;
+    }
+    std::vector<int> stack(1, su);
+    std::set<int> visited;
+    visited.insert(su);
+    bool found = false;
+    while (!stack.empty()) {
+        const int cur = stack.back();
+        stack.pop_back();
+        for (const int nxt : conn.dagAdj[cur]) {
+            if (nxt == sv) {
+                found = true;
+                break;
+            }
+            if (nxt > sv && visited.insert(nxt).second) {
+                stack.push_back(nxt);
+            }
+        }
+        if (found) {
+            break;
+        }
+    }
+    conn.dagReachCache[key] = found;
+    return found;
+}
+
+
+bool
+AGCity::canLoop(const AGStreet& street, SUMOVehicleClass vClass) const {
+    const Connectivity& conn = getConnectivity(vClass);
+    const int u = street.getNumericalID();
+    if (u < 0 || u >= (int)conn.scc.size() || conn.scc[u] < 0) {
+        return false;
+    }
+    return conn.sccSize[conn.scc[u]] > 1 || conn.selfLoop[u];
+}
+
+
+bool
+AGCity::isConnected(const AGPosition& from, const AGPosition& to, SUMOVehicleClass vClass) const {
+    if (&from.getStreet() == &to.getStreet()) {
+        if (!isConnected(from.getStreet(), to.getStreet(), vClass)) {
+            return false;
+        }
+        const double len = from.getStreet().getLength();
+        if (MIN2(from.getPosition(), len) > MIN2(to.getPosition(), len)) {
+            return canLoop(from.getStreet(), vClass);
+        }
+        return true;
+    }
+    return isConnected(from.getStreet(), to.getStreet(), vClass);
+}
+
+
+bool
+AGCity::isRoundTripValid(const AGPosition& from, const AGPosition& to, SUMOVehicleClass vClass) const {
+    return isConnected(from, to, vClass) && isConnected(to, from, vClass);
+}
+
+
+bool
+AGCity::isEdgeSequenceValid(const AGPosition& dep, const std::list<AGPosition>& via,
+                            const AGPosition& arr, SUMOVehicleClass vClass) const {
+    if (via.empty()) {
+        return isConnected(dep, arr, vClass);
+    }
+    const AGStreet* prev = &dep.getStreet();
+    if (!isConnected(*prev, *prev, vClass)) {
+        return false;
+    }
+    bool allSameStreet = true;
+    for (const AGPosition& pos : via) {
+        const AGStreet* const cur = &pos.getStreet();
+        if (cur != prev) {
+            allSameStreet = false;
+            if (!isConnected(*prev, *cur, vClass)) {
+                return false;
+            }
+            prev = cur;
+        }
+    }
+    const AGStreet* const arrStreet = &arr.getStreet();
+    if (arrStreet != prev) {
+        allSameStreet = false;
+        if (!isConnected(*prev, *arrStreet, vClass)) {
+            return false;
+        }
+    }
+    if (allSameStreet) {
+        const double len = dep.getStreet().getLength();
+        if (MIN2(dep.getPosition(), len) > MIN2(arr.getPosition(), len)) {
+            return canLoop(dep.getStreet(), vClass);
+        }
+    }
+    return true;
+}
+
+
+bool
+AGCity::isPassengerNetworkStronglyConnected() const {
+    return getConnectivity(SVC_PASSENGER).allPassengerStronglyConnected;
+}
+
+
+bool
+AGCity::isCityGate(const AGPosition& pos) const {
+    for (const AGPosition& gate : cityGates) {
+        if (&gate.getStreet() == &pos.getStreet() && gate == pos) {
+            return true;
+        }
+    }
+    return false;
+}
+
+
+bool
+AGCity::isCarReachable(const AGPosition& home, const AGPosition& dest) const {
+    if (isRoundTripValid(home, dest, SVC_PASSENGER)) {
+        return true;
+    }
+    return isCityGate(dest) && isConnected(home, dest, SVC_PASSENGER);
+}
+
+
+bool
+AGCity::hasValidBusLines() const {
+    if (!myValidBusLinesChecked) {
+        myValidBusLinesChecked = true;
+        myHasValidBusLines = false;
+        for (const AGBusLine& bl : busLines) {
+            if (!bl.buses.empty() && !bl.stations.empty()) {
+                std::list<AGPosition> via;
+                for (const AGPosition& pos : bl.stations) {
+                    if (pos == bl.stations.front() || pos == bl.stations.back()) {
+                        continue;
+                    }
+                    via.push_back(pos);
+                }
+                if (isEdgeSequenceValid(bl.stations.front(), via, bl.stations.back(), SVC_BUS)) {
+                    myHasValidBusLines = true;
+                    break;
+                }
+            }
+            if (!bl.revBuses.empty() && !bl.revStations.empty()) {
+                std::list<AGPosition> revVia;
+                for (const AGPosition& pos : bl.revStations) {
+                    if (pos == bl.revStations.front() || pos == bl.revStations.back()) {
+                        continue;
+                    }
+                    revVia.push_back(pos);
+                }
+                if (isEdgeSequenceValid(bl.revStations.front(), revVia, bl.revStations.back(), SVC_BUS)) {
+                    myHasValidBusLines = true;
+                    break;
+                }
+            }
+        }
+    }
+    return myHasValidBusLines;
+}
+
+
+const AGStreet*
+AGCity::getRandomReachableStreet(const AGStreet& origin) const {
+    if (passengerStreets.empty()) {
+        throw ProcessError(TL("No street that allows passenger vehicles found in this city."));
+    }
+    const Connectivity& conn = getConnectivity(SVC_PASSENGER);
+    if (conn.allPassengerStronglyConnected) {
+        return &getRandomStreet();
+    }
+    const int id = origin.getNumericalID();
+    if (id < 0 || id >= (int)conn.scc.size() || conn.scc[id] < 0) {
+        return nullptr;
+    }
+    if (!canLoop(origin, SVC_PASSENGER)) {
+        return nullptr;
+    }
+    const std::vector<const AGStreet*>& candidates = conn.sccPassengerStreets[conn.scc[id]];
+    if (candidates.empty()) {
+        return nullptr;
+    }
+    return RandHelper::getRandomFrom(candidates);
+}
+
+
+std::pair<AGPosition, AGPosition>
+AGCity::getRandomConnectedPair() const {
+    if (passengerStreets.empty()) {
+        throw ProcessError(TL("No street that allows passenger vehicles found in this city."));
+    }
+    if (isPassengerNetworkStronglyConnected()) {
+        AGPosition dep(getRandomStreet());
+        AGPosition arr(getRandomStreet());
+        return std::make_pair(dep, arr);
+    }
+    const int maxAttempts = 100;
+    for (int attempt = 0; attempt < maxAttempts; ++attempt) {
+        AGPosition candDep(*RandHelper::getRandomFrom(passengerStreets));
+        AGPosition candArr(*RandHelper::getRandomFrom(passengerStreets));
+        if (isConnected(candDep, candArr, SVC_PASSENGER)) {
+            return std::make_pair(candDep, candArr);
+        }
+    }
+    const AGStreet* const depStreet = RandHelper::getRandomFrom(passengerStreets);
+    std::vector<const AGStreet*> reachable;
+    for (const AGStreet* const s : passengerStreets) {
+        if (isConnected(*depStreet, *s, SVC_PASSENGER)) {
+            reachable.push_back(s);
+        }
+    }
+    const AGStreet* const arrStreet = reachable.empty() ? depStreet : RandHelper::getRandomFrom(reachable);
+    AGPosition dep(*depStreet);
+    AGPosition arr(*arrStreet);
+    if (depStreet == arrStreet && !canLoop(*depStreet, SVC_PASSENGER) && dep.getPosition() > arr.getPosition()) {
+        std::swap(dep, arr);
+    }
+    return std::make_pair(dep, arr);
+}
+
+
+int
+AGCity::getReachableCityGate(const AGPosition& target, bool incoming) const {
+    const std::map<int, double>& weights = incoming ? statData.incoming : statData.outgoing;
+    std::vector<int> weightedCandidates;
+    double totalWeight = 0.0;
+    bool hasAnyPositiveWeight = false;
+    for (int i = 0; i < (int)cityGates.size(); ++i) {
+        const auto wIt = weights.find(i);
+        const double w = wIt != weights.end() ? wIt->second : 0.0;
+        if (w > 0.0) {
+            hasAnyPositiveWeight = true;
+        }
+        const bool ok = incoming ? isConnected(cityGates[i], target, SVC_PASSENGER) : isConnected(target, cityGates[i], SVC_PASSENGER);
+        if (ok && w > 0.0) {
+            weightedCandidates.push_back(i);
+            totalWeight += w;
+        }
+    }
+    if (!weightedCandidates.empty()) {
+        if (weightedCandidates.size() == 1) {
+            return weightedCandidates.front();
+        }
+        const double choice = RandHelper::rand(totalWeight);
+        double cumul = 0.0;
+        for (const int idx : weightedCandidates) {
+            cumul += weights.find(idx)->second;
+            if (choice < cumul) {
+                return idx;
+            }
+        }
+        return weightedCandidates.back();
+    }
+    if (!incoming || !hasAnyPositiveWeight) {
+        std::vector<int> fallback;
+        for (int i = 0; i < (int)cityGates.size(); ++i) {
+            const bool ok = incoming ? isConnected(cityGates[i], target, SVC_PASSENGER) : isConnected(target, cityGates[i], SVC_PASSENGER);
+            if (ok) {
+                fallback.push_back(i);
+            }
+        }
+        if (!fallback.empty()) {
+            return fallback.size() == 1 ? fallback.front() : RandHelper::getRandomFrom(fallback);
+        }
+    }
+    return -1;
+}
+
+
+bool
+AGCity::hasReachableCityGate(const AGPosition& target, bool incoming) const {
+    const std::map<int, double>& weights = incoming ? statData.incoming : statData.outgoing;
+    bool hasAnyPositiveWeight = false;
+    for (int i = 0; i < (int)cityGates.size(); ++i) {
+        const auto wIt = weights.find(i);
+        const double w = wIt != weights.end() ? wIt->second : 0.0;
+        if (w > 0.0) {
+            hasAnyPositiveWeight = true;
+        }
+        const bool ok = incoming ? isConnected(cityGates[i], target, SVC_PASSENGER) : isConnected(target, cityGates[i], SVC_PASSENGER);
+        if (ok && w > 0.0) {
+            return true;
+        }
+    }
+    if (!incoming || !hasAnyPositiveWeight) {
+        for (int i = 0; i < (int)cityGates.size(); ++i) {
+            const bool ok = incoming ? isConnected(cityGates[i], target, SVC_PASSENGER) : isConnected(target, cityGates[i], SVC_PASSENGER);
+            if (ok) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 

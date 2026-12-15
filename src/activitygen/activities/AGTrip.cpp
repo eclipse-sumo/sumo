@@ -25,6 +25,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <activitygen/city/AGCity.h>
 #include "AGTrip.h"
 
 
@@ -179,6 +180,12 @@ AGTrip::getDay() const {
 void
 AGTrip::setDay(int d) {
     myDay = d;
+}
+
+bool
+AGTrip::isValid(const AGCity& city) const {
+    const SUMOVehicleClass vClass = myType == "bus" ? SVC_BUS : SVC_PASSENGER;
+    return city.isEdgeSequenceValid(myFrom, myPassBy, myTo, vClass);
 }
 
 

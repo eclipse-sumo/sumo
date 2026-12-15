@@ -75,7 +75,8 @@ AGWorkAndSchool::buildChildrenAccompaniment() {
     std::list<AGChild>::const_iterator itC;
     for (itC = myHousehold->getChildren().begin(); itC != myHousehold->getChildren().end(); ++itC) {
         if (itC->haveASchool()) {
-            if (this->availableTranspMeans(myHousehold->getPosition(), itC->getSchoolLocation()) == 0) {
+            if (this->availableTranspMeans(myHousehold->getPosition(), itC->getSchoolLocation()) == 0
+                    && myHousehold->getTheCity()->isRoundTripValid(myHousehold->getPosition(), itC->getSchoolLocation())) {
                 //in this case the school is far from home and bus stations too
                 this->childrenNeedingCarAccompaniment.push_back(*itC);
             }
@@ -123,7 +124,11 @@ AGWorkAndSchool::carAllocation() {
     // the only choice case: 1 car / 2 adults needing this car (otherwise no choice problems)
     if (! personsDrivingCars.empty() && ! adultNeedingCarAccompaniment.empty()) {
         //in that case there is only one element in each list and only one car.
-        if (adultNeedingCarAccompaniment.front().getWorkPosition().getOpening() >= personsDrivingCars.front().getWorkPosition().getOpening()) {
+        const AGCity* const city = myHousehold->getTheCity();
+        const bool driverRoundTrip = city->isRoundTripValid(myHousehold->getPosition(), personsDrivingCars.front().getWorkPosition().getPosition());
+        const bool accRoundTrip = city->isRoundTripValid(myHousehold->getPosition(), adultNeedingCarAccompaniment.front().getWorkPosition().getPosition());
+        if (driverRoundTrip && (!accRoundTrip
+                                || adultNeedingCarAccompaniment.front().getWorkPosition().getOpening() >= personsDrivingCars.front().getWorkPosition().getOpening())) {
             //we will invert the driver and the accompanied
             personsDrivingCars.push_back(adultNeedingCarAccompaniment.front());
             adultNeedingCarAccompaniment.pop_front();
@@ -161,8 +166,8 @@ AGWorkAndSchool::carsToTrips() {
         if (itCar == myHousehold->getCars().end()) {
             return false;
         }
-        // check if the destination edge allows cars
-        if (!itDriA->getWorkPosition().getPosition().getStreet().allows(SVC_PASSENGER)) {
+        // check if the destination is reachable by car
+        if (!myHousehold->getTheCity()->isCarReachable(myHousehold->getPosition(), itDriA->getWorkPosition().getPosition())) {
             return false;
         }
         AGTrip trip(myHousehold->getPosition(), itDriA->getWorkPosition().getPosition(), *itCar, depHour(myHousehold->getPosition(), itDriA->getWorkPosition().getPosition(), itDriA->getWorkPosition().getOpening()));
@@ -172,6 +177,9 @@ AGWorkAndSchool::carsToTrips() {
 
     std::list<AGAdult>::iterator itAccA;
     for (itAccA = adultNeedingCarAccompaniment.begin(); itAccA != adultNeedingCarAccompaniment.end(); ++itAccA) {
+        if (!myHousehold->getTheCity()->isRoundTripValid(myHousehold->getPosition(), itAccA->getWorkPosition().getPosition())) {
+            continue;
+        }
         AGTrip trip(myHousehold->getPosition(), itAccA->getWorkPosition().getPosition(), depHour(myHousehold->getPosition(), itAccA->getWorkPosition().getPosition(), itAccA->getWorkPosition().getOpening()));
         tempAccTrip.push_back(trip);
     }
@@ -288,7 +296,7 @@ AGWorkAndSchool::generateListTrips() {
                         itAccT->setArr(myHousehold->getPosition());//final destination of the whole trip: home
                         myPartialActivityTrips.push_back(*itAccT);
                         alreadyDone = true;
-                    } else {
+                    } else if (myHousehold->getTheCity()->isConnected(itAccT->getArr(), itDriT->getArr())) {
                         //the driver drives people to their working place or school and goes directly to work after that
                         arrTime = itDriT->getArrTime(this->timePerKm);
                         itDriT->addLayOver(*itAccT);
@@ -334,10 +342,18 @@ AGWorkAndSchool::generateListTrips() {
     /**
      * 3/3: way return
      */
+    const AGCity* const city = myHousehold->getTheCity();
     for (itA = personsDrivingCars.begin(); itA != personsDrivingCars.end(); ++itA) {
         for (itDriT = tempTrip.begin(); itDriT != tempTrip.end(); ++itDriT) {
             if (itA->getWorkPosition().getPosition() == itDriT->getArr()) {
-                AGTrip trip(itA->getWorkPosition().getPosition(), myHousehold->getPosition(), itDriT->getVehicleName(), itA->getWorkPosition().getClosing());
+                AGPosition retDep = itA->getWorkPosition().getPosition();
+                if (!city->isConnected(retDep, myHousehold->getPosition()) && city->isCityGate(retDep)) {
+                    const int gateIdx = city->getReachableCityGate(myHousehold->getPosition(), true);
+                    if (gateIdx >= 0) {
+                        retDep = city->cityGates[gateIdx];
+                    }
+                }
+                AGTrip trip(retDep, myHousehold->getPosition(), itDriT->getVehicleName(), itA->getWorkPosition().getClosing());
                 myPartialActivityTrips.push_back(trip);
                 tempTrip.erase(itDriT);
                 break;

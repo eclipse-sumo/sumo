@@ -189,6 +189,9 @@ AGActivityGen::makeActivityTrips(int days, int beginSec, int endSec) {
     std::list<AGTrip>::iterator it;
     //multiplication of days
     for (it = acts.trips.begin(); it != acts.trips.end(); ++it) {
+        if (!it->isValid(city)) {
+            continue;
+        }
         if (it->isDaily()) {
             for (int currday = 1; currday < durationInDays + 2; ++currday) {
                 AGTrip tr(it->getDep(), it->getArr(), it->getVehicleName(), it->getTime(), currday);
