@@ -62,3 +62,6 @@ backtrack
 
 # see #16964
 short_rerouter_edge
+
+# see #16964 (movement jumps across both rerouter edge and internal lane in one step)
+short_rerouter_edge_past_junction

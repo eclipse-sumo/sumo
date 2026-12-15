@@ -6,6 +6,9 @@ routeProb_type
 # 
 routeProb_pastEdge
 
+# routeProbReroute on a short edge must not switch into an occupied target branch
+routeProb_pastEdge_blocked
+
 # test lane changing on the rerouter edge (#10943)
 # 
 routeProb_multiLane
