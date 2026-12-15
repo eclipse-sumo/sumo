@@ -578,6 +578,21 @@ def writeMidTrackConnections(fexp, trackEnds, con2End, conRefs, endTerminalCon, 
         for pair in edges(trackID, sId).values():
             con(*pair)
 
+    # the track ends that are linked to a crossing form the crossing track and pass straight through the crossing
+    crossingEnds = defaultdict(list)
+    for cID, (trackID, elemID, kind, _, _, _) in sorted(midCons.items()):
+        if kind == "crossing" and conRefs.get(cID) not in midCons:
+            crossingEnds[(trackID, elemID)].append(conRefs.get(cID))
+    for (trackID, elemID), refs in crossingEnds.items():
+        sId = splitIdOf.get((trackID, elemID))
+        ends = [trackEnds.get(resolveEndpoint(r, con2End, conRefs, endTerminalCon, switchBranchOrientation))
+                for r in refs]
+        ends = [e for e in ends if e is not None and e[0] == sId]
+        for i, (_, inA, _) in enumerate(ends):
+            for j, (_, _, outB) in enumerate(ends):
+                if i != j and inA is not None and outB is not None and inA != outB:
+                    con(inA, outB)
+
     for cID, (trackID, elemID, kind, orientation, passable, crossingType) in sorted(midCons.items()):
         sId = splitIdOf.get((trackID, elemID))
         a = edges(trackID, sId)
@@ -601,6 +616,8 @@ def writeMidTrackConnections(fexp, trackEnds, con2End, conRefs, endTerminalCon, 
             end = resolveEndpoint(ref, con2End, conRefs, endTerminalCon, switchBranchOrientation)
             node, bIn, bOut = trackEnds.get(end, (None, None, None))
             if node != sId:
+                continue
+            if kind == "crossing" and crossingType not in ("simpleSwitchCrossing", "doubleSwitchCrossing"):
                 continue
             bUpIn, bUpOut, bDownIn, bDownOut = bIn, bOut, bIn, bOut
         aUpIn, aUpOut = a.get('up', (None, None))
