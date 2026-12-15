@@ -45,6 +45,7 @@ import railml_common
 SUMO = sumolib.checkBinary("sumo")
 PATCHPRIOS = os.path.join(os.environ['SUMO_HOME'], 'tools', 'net', 'patchRailPriorities.py')
 
+
 def write_used_stops(stop_file, route_file, output_file):
     used_stop_ids = set()
     for stop in sumolib.xml.parse(route_file, "stop"):
@@ -119,7 +120,8 @@ if __name__ == "__main__":
 
     # compute preferred directions (new network)
     prioNet = sumolib.miscutils.getBaseName(infra_opts.net) + '_prios.net.xml'
-    subprocess.call([sys.executable, PATCHPRIOS, "-n", infra_opts.net, "-s", infra_opts.stp, "-r", vehroutes, "-o", prioNet])
+    subprocess.call([sys.executable, PATCHPRIOS, "-n", infra_opts.net,
+                    "-s", infra_opts.stp, "-r", vehroutes, "-o", prioNet])
 
     # import timetable again
     vehroutes2 = infra_opts.basename + "2.rou.xml"
@@ -148,4 +150,3 @@ if __name__ == "__main__":
 
     if options.run:
         subprocess.call([SUMO, "-c", config, "-t", "--stop-output", "stopinfo.xml"])
-
