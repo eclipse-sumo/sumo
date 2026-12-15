@@ -40,3 +40,6 @@ priority2_oncoming
 
 # bikes make an indirect left turn and wait at the internal junction for straight traffic from the same and the opposite direction
 tls_sameRight_defaultShape
+
+# side-road indirect left turns interact with priority-road left turns, priority straight traffic, and side-road traffic (#10351)
+priority_left_turn
