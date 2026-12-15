@@ -1,0 +1,23 @@
+Error: Answered with error to command 0xae: Edge '1fi' does not occur within the remaining walk of person 'p'.
+Traceback (most recent call last):
+  File "/home/user/upfix/tests/../tests/complex/traci/vehicle/getDrivingDistance2D_far/runner.py", line 45, in <module>
+    print("  vehicle", distance(traci.vehicle.getDrivingDistance2D, "horiz", x, y))
+                       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/upfix/tests/../tests/complex/traci/vehicle/getDrivingDistance2D_far/runner.py", line 33, in distance
+    return "%.2f" % function(*args)
+                    ~~~~~~~~^^^^^^^
+  File "/home/user/upfix/tools/traci/_vehicle.py", line 843, in getDrivingDistance2D
+    return self._getUniversal(tc.DISTANCE_REQUEST, vehID, "tou", 2, (x, y), tc.REQUEST_DRIVINGDIST)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/upfix/tools/traci/domain.py", line 170, in _getUniversal
+    return _parse(self._retValFunc, varID, self._getCmd(varID, objectID, format, *values))
+                                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/upfix/tools/traci/domain.py", line 175, in _getCmd
+    r = self._connection._sendCmd(self._cmdGetID, varID, objID, format, *values)
+  File "/home/user/upfix/tools/traci/connection.py", line 235, in _sendCmd
+    return self._sendExact()
+           ~~~~~~~~~~~~~~~^^
+  File "/home/user/upfix/tools/traci/connection.py", line 139, in _sendExact
+    raise FatalTraCIError("Connection closed by SUMO.")
+traci.exceptions.FatalTraCIError: Connection closed by SUMO.
+/usr/local/lib/python3.13/subprocess.py:1141: ResourceWarning: subprocess 8120 is still running
