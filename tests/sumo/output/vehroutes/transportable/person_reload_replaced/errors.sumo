@@ -1,0 +1,5 @@
+Error: attribute 'replacedOnEdge' is not declared for element 'walk'
+ In file 'input_routes.rou.xml'
+ At line/column 4/96.
+
+Quitting (on error).
