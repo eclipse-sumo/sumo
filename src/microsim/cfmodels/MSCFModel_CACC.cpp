@@ -151,8 +151,9 @@ MSCFModel_CACC::followSpeed(const MSVehicle* const veh, double speed, double gap
 
     const double desSpeed = veh->getLane()->getVehicleMaxSpeed(veh);
     const double vCACC = _v(veh, pred, gap2pred, speed, predSpeed, desSpeed, true, usage);
-    // using onInsertion=true disables emergencyOverides emergency deceleration smoothing
-    const double vSafe = maximumSafeFollowSpeed(gap2pred, speed, predSpeed, predMaxDecel, true);
+    // using onInsertion=true disables emergency deceleration smoothing in Euler mode
+    // (must remain false for ballistic updates so the vehicle's current speed is accounted for)
+    const double vSafe = maximumSafeFollowSpeed(gap2pred, speed, predSpeed, predMaxDecel, MSGlobals::gSemiImplicitEulerUpdate);
 
 #if DEBUG_CACC == 1
     if (DEBUG_COND) {
@@ -163,7 +164,9 @@ MSCFModel_CACC::followSpeed(const MSVehicle* const veh, double speed, double gap
 #else
     UNUSED_PARAMETER(pred);
 #endif
-    const double speedOverride = MIN2(myEmergencyThreshold, gap2pred);
+    // myEmergencyThreshold was calibrated for step length 0.1s; scale down for larger step lengths
+    // so the additional distance traveled within one step stays bounded
+    const double speedOverride = MIN2(myEmergencyThreshold, gap2pred) * MIN2(1.0, 0.1 / TS);
     if (vSafe + speedOverride < vCACC) {
 #if DEBUG_CACC == 1
         if (DEBUG_COND) {
@@ -282,25 +285,96 @@ MSCFModel_CACC::setParameter(MSVehicle* veh, const std::string& key, const std::
 
 
 double
-MSCFModel_CACC::speedSpeedControl(const double speed, double vErr, VehicleMode& vehMode) const {
+MSCFModel_CACC::speedSpeedControl(const double speed, double vErr, VehicleMode& vehMode, const double dt) const {
     // Speed control law
     vehMode = CC_MODE;
     double sclAccel = mySpeedControlGain * vErr;
-    double newSpeed = speed + ACCEL2SPEED(sclAccel);
+    double newSpeed = speed + sclAccel * dt;
     return newSpeed;
 }
+
+
+double
+MSCFModel_CACC::speedACCFallback(const MSVehicle* const veh, const double gap2pred, const double speed,
+                                 const double predSpeed, const double desSpeed, double vErr, const double dt) const {
+    const double vACC = acc_CFM._v(veh, gap2pred, speed, predSpeed, desSpeed, true);
+    if (dt == TS) {
+        return vACC;
+    }
+    if (vACC == 0.0 && speed > 0.0) {
+        return MAX2(0.0, speed + acc_CFM.accelGapControl(veh, gap2pred, speed, predSpeed, vErr) * dt);
+    }
+    return speed + (vACC - speed) * (dt / TS);
+}
+
+
+double
+MSCFModel_CACC::speedCACC(const MSVehicle* const veh, const double gap2pred, const double speed,
+                          const double predSpeed, double vErr, const double accel, const double dt,
+                          const bool implicitAccel, VehicleMode& vehMode) const {
+    const double desSpacing = myHeadwayTime * speed;
+    const double spacingErr = gap2pred - desSpacing;
+    double gainGap;
+    double gainGapDot;
+
+    if ((spacingErr > 0 && spacingErr < 0.2) && (vErr < 0.1)) {
+        // gap mode
+        gainGap = myGapControlGainGap;
+        gainGapDot = myGapControlGainGapDot;
+        vehMode = CACC_GAP_MODE;
+#if DEBUG_CACC == 1
+        if (DEBUG_COND) {
+            std::cout << "        applying CACC_GAP_MODE err=" << spacingErr << "\n";
+        }
+#endif
+    } else if (spacingErr < 0) {
+        // collision avoidance mode
+        gainGap = myCollisionAvoidanceGainGap;
+        gainGapDot = myCollisionAvoidanceGainGapDot;
+        vehMode = CACC_COLLISION_AVOIDANCE_MODE;
+#if DEBUG_CACC == 1
+        if (DEBUG_COND) {
+            std::cout << "        applying CACC_COLLISION_AVOIDANCE_MODE err=" << spacingErr << "\n";
+        }
+#endif
+    } else {
+        // gap closing mode
+        gainGap = myGapClosingControlGainGap;
+        gainGapDot = myGapClosingControlGainGapDot;
+        vehMode = CACC_GAP_CLOSING_MODE;
+#if DEBUG_CACC == 1
+        if (DEBUG_COND) {
+            std::cout << "        applying CACC_GAP_CLOSING_MODE err=" << spacingErr << "\n";
+        }
+#endif
+    }
+#if DEBUG_CACC != 1
+    UNUSED_PARAMETER(veh);
+#endif
+    if (implicitAccel) {
+        // Solve the continuous 0.1s CACC control law implicitly for acceleration so internal
+        // sub-stepping remains stable for arbitrary headway times (such as openGap).
+        const double denom = MAX2(NUMERICAL_EPS, 1.0 + gainGapDot * myHeadwayTime * 10.0);
+        const double dv = (gainGap * spacingErr + gainGapDot * (predSpeed - speed)) / denom;
+        return speed + dv * (dt * 10.0);
+    }
+    const double speedErr = predSpeed - speed - myHeadwayTime * accel;
+    return speed + gainGap * spacingErr + gainGapDot * speedErr;
+}
+
 
 double
 MSCFModel_CACC::speedGapControl(const MSVehicle* const veh, const double gap2pred,
                                 const double speed, const double predSpeed, const double desSpeed, double vErr,
-                                const MSVehicle* const pred, VehicleMode& vehMode) const {
+                                const MSVehicle* const pred, const double accel, const double dt,
+                                const bool implicitAccel, VehicleMode& vehMode) const {
     // Gap control law
     double newSpeed = 0.0;
 
     if (pred != nullptr) {
         if (pred->getCarFollowModel().getModelID() != SUMO_TAG_CF_CACC) {
             vehMode = ACC_MODE;
-            newSpeed = acc_CFM._v(veh, gap2pred, speed, predSpeed, desSpeed, true);
+            newSpeed = speedACCFallback(veh, gap2pred, speed, predSpeed, desSpeed, vErr, dt);
 #if DEBUG_CACC == 1
             if (DEBUG_COND) {
                 std::cout << "        acc control mode" << std::endl;
@@ -312,43 +386,7 @@ MSCFModel_CACC::speedGapControl(const MSVehicle* const veh, const double gap2pre
                 std::cout << "        CACC control mode" << std::endl;
             }
 #endif
-            double desSpacing = myHeadwayTime * speed;
-            double spacingErr = gap2pred - desSpacing;
-            double accel = veh->getAcceleration();
-            double speedErr = predSpeed - speed - myHeadwayTime * accel;
-
-            if ((spacingErr > 0 && spacingErr < 0.2) && (vErr < 0.1)) {
-                // gap mode
-                //newSpeed = speed + 0.45 * spacingErr + 0.0125 *speedErr;
-#if DEBUG_CACC == 1
-                if (DEBUG_COND) {
-                    std::cout << "        applying gap control:  err=" << spacingErr << " speedErr=" << speedErr << std::endl;
-                }
-#endif
-                newSpeed = speed + myGapControlGainGap * spacingErr + myGapControlGainGapDot * speedErr;
-
-                vehMode = CACC_GAP_MODE;
-            } else if (spacingErr < 0) {
-                // collision avoidance mode
-                //newSpeed = speed + 0.45 * spacingErr + 0.05 *speedErr;
-#if DEBUG_CACC == 1
-                if (DEBUG_COND) {
-                    std::cout << "        applying collision avoidance:  err=" << spacingErr << " speedErr=" << speedErr << "\n";
-                }
-#endif
-                newSpeed = speed + myCollisionAvoidanceGainGap * spacingErr + myCollisionAvoidanceGainGapDot * speedErr;
-                vehMode = CACC_COLLISION_AVOIDANCE_MODE;
-            } else {
-                // gap closing mode
-#if DEBUG_CACC == 1
-                if (DEBUG_COND) {
-                    std::cout << "        applying gap closing err=" << spacingErr << " speedErr=" << speedErr << " predSpeed=" << predSpeed << " speed=" << speed << " accel=" << accel << "\n";
-                }
-#endif
-                newSpeed = speed + myGapClosingControlGainGap * spacingErr + myGapClosingControlGainGapDot * speedErr;
-
-                vehMode = CACC_GAP_CLOSING_MODE;
-            }
+            newSpeed = speedCACC(veh, gap2pred, speed, predSpeed, vErr, accel, dt, implicitAccel, vehMode);
         }
     } else {
         /* no leader */
@@ -357,7 +395,7 @@ MSCFModel_CACC::speedGapControl(const MSVehicle* const veh, const double gap2pre
             std::cout << "        no leader" << std::endl;
         }
 #endif
-        newSpeed = speedSpeedControl(speed, vErr, vehMode);
+        newSpeed = speedSpeedControl(speed, vErr, vehMode, dt);
     }
 
     return newSpeed;
@@ -366,7 +404,6 @@ MSCFModel_CACC::speedGapControl(const MSVehicle* const veh, const double gap2pre
 double
 MSCFModel_CACC::_v(const MSVehicle* const veh, const MSVehicle* const pred, const double gap2pred, const double speed,
                    const double predSpeed, const double desSpeed, const bool /* respectMinGap */, const CalcReason usage) const {
-    double newSpeed = 0.0;
     VehicleMode vehMode = CC_MODE;
 
 #if DEBUG_CACC == 1
@@ -377,8 +414,6 @@ MSCFModel_CACC::_v(const MSVehicle* const veh, const MSVehicle* const pred, cons
     }
 #endif
 
-    /* Velocity error */
-    double vErr = speed - desSpeed;
     bool setControlMode = false;
     CACCVehicleVariables* vars = (CACCVehicleVariables*)veh->getCarFollowVariables();
     if (vars->lastUpdateTime != MSNet::getInstance()->getCurrentTimeStep()) {
@@ -388,95 +423,88 @@ MSCFModel_CACC::_v(const MSVehicle* const veh, const MSVehicle* const pred, cons
 
     CommunicationsOverrideMode commMode = vars->CACC_CommunicationsOverrideMode;
 
-    if (commMode == CACC_NO_OVERRIDE) { // old CACC logic (rely on time gap from predecessor)
-        // @note: using (gap2pred + minGap) here increases oscillations but may
-        // actually be a good idea once the acceleration-spike-problem is fixed
-        double time_gap = gap2pred / MAX2(NUMERICAL_EPS, speed);
-        double spacingErr = gap2pred - myHeadwayTime * speed;
+    // The CACC control law was calibrated for a 0.1s control interval. For larger simulation
+    // step lengths, integrate using internal sub-steps of at most 0.1s.
+    const int nSteps = DELTA_T > 100 ? (int)ceil(DELTA_T / 100.0) : 1;
+    const double dt = TS / nSteps;
+    const bool subStepping = nSteps > 1;
+    double currSpeed = speed;
+    double currGap = gap2pred;
+    const double accel = veh->getAcceleration();
+    int controlMode = vars->CACC_ControlMode;
 
-        if (time_gap > 2 && spacingErr > mySpeedControlMinGap) {
-#if DEBUG_CACC == 1
-            if (DEBUG_COND) {
-                std::cout << "        applying speedControl" << "  time_gap=" << time_gap << std::endl;
-            }
-#endif
-            // Find acceleration - Speed control law
-            newSpeed = speedSpeedControl(speed, vErr, vehMode);
-            // Set cl to vehicle parameters
-            if (setControlMode) {
-                vars->CACC_ControlMode = 0;
-            }
-        } else if (time_gap < 1.5) {
-            // Find acceleration - Gap control law
-#if DEBUG_CACC == 1
-            if (DEBUG_COND) {
-                std::cout << "        speedGapControl" << "  time_gap=" << time_gap << std::endl;
-            }
-#endif
+    for (int i = 0; i < nSteps; ++i) {
+        const double vErr = currSpeed - desSpeed;
+        VehicleMode stepVehMode = CC_MODE;
+        double nextSpeed = 0.0;
 
-            newSpeed = speedGapControl(veh, gap2pred, speed, predSpeed, desSpeed, vErr, pred, vehMode);
-            // Set cl to vehicle parameters
-            if (setControlMode) {
-                vars->CACC_ControlMode = 1;
-            }
-        } else {
-            // Follow previous applied law
-            int cm = vars->CACC_ControlMode;
-            if (!cm) {
-                // CACC_ControlMode = speed control
+        if (commMode == CACC_NO_OVERRIDE) { // old CACC logic (rely on time gap from predecessor)
+            // @note: using (gap2pred + minGap) here increases oscillations but may
+            // actually be a good idea once the acceleration-spike-problem is fixed
+            const double time_gap = currGap / MAX2(NUMERICAL_EPS, currSpeed);
+            const double spacingErr = currGap - myHeadwayTime * currSpeed;
 
+            if (time_gap > 2 && spacingErr > mySpeedControlMinGap) {
 #if DEBUG_CACC == 1
                 if (DEBUG_COND) {
-                    std::cout << "        applying speedControl (previous)" <<  "  time_gap=" << time_gap << std::endl;
+                    std::cout << "        applying speedControl" << "  time_gap=" << time_gap << std::endl;
                 }
 #endif
-                newSpeed = speedSpeedControl(speed, vErr, vehMode);
+                // Find acceleration - Speed control law
+                nextSpeed = speedSpeedControl(currSpeed, vErr, stepVehMode, dt);
+                controlMode = 0;
+            } else if (time_gap < 1.5) {
+                // Find acceleration - Gap control law
+#if DEBUG_CACC == 1
+                if (DEBUG_COND) {
+                    std::cout << "        speedGapControl" << "  time_gap=" << time_gap << std::endl;
+                }
+#endif
+                nextSpeed = speedGapControl(veh, currGap, currSpeed, predSpeed, desSpeed, vErr, pred, accel, dt, subStepping, stepVehMode);
+                controlMode = 1;
             } else {
-                // CACC_ControlMode = gap control
+                // Follow previous applied law
+                if (!controlMode) {
+                    // CACC_ControlMode = speed control
 #if DEBUG_CACC == 1
-                if (DEBUG_COND) {
-                    std::cout << "        previous speedGapControl (previous)" << "  time_gap=" << time_gap << std::endl;
-                }
+                    if (DEBUG_COND) {
+                        std::cout << "        applying speedControl (previous)" << "  time_gap=" << time_gap << std::endl;
+                    }
 #endif
-                newSpeed = speedGapControl(veh, gap2pred, speed, predSpeed, desSpeed, vErr, pred, vehMode);
+                    nextSpeed = speedSpeedControl(currSpeed, vErr, stepVehMode, dt);
+                } else {
+                    // CACC_ControlMode = gap control
+#if DEBUG_CACC == 1
+                    if (DEBUG_COND) {
+                        std::cout << "        previous speedGapControl (previous)" << "  time_gap=" << time_gap << std::endl;
+                    }
+#endif
+                    nextSpeed = speedGapControl(veh, currGap, currSpeed, predSpeed, desSpeed, vErr, pred, accel, dt, subStepping, stepVehMode);
+                }
             }
+        } else if (commMode == CACC_MODE_NO_LEADER) {
+            nextSpeed = speedSpeedControl(currSpeed, vErr, stepVehMode, dt);
+        } else if (commMode == CACC_MODE_LEADER_NO_CAV) {
+            nextSpeed = speedACCFallback(veh, currGap, currSpeed, predSpeed, desSpeed, vErr, dt);
+            stepVehMode = ACC_MODE;
+        } else if (commMode == CACC_MODE_LEADER_CAV) {
+            nextSpeed = speedCACC(veh, currGap, currSpeed, predSpeed, vErr, accel, dt, subStepping, stepVehMode);
         }
-    } else if (commMode == CACC_MODE_NO_LEADER) {
-        newSpeed = speedSpeedControl(speed, vErr, vehMode);
-    } else if (commMode == CACC_MODE_LEADER_NO_CAV) {
-        newSpeed = acc_CFM._v(veh, gap2pred, speed, predSpeed, desSpeed, true);
-        vehMode = ACC_MODE;
-    } else if (commMode == CACC_MODE_LEADER_CAV) {
-        double desSpacing = myHeadwayTime * speed;
-        double spacingErr = gap2pred - desSpacing;
-        double accel = veh->getAcceleration();
-        double speedErr = predSpeed - speed - myHeadwayTime * accel;
 
-        if ((spacingErr > 0 && spacingErr < 0.2) && (vErr < 0.1)) {
-            // gap mode
-            //newSpeed = speed + 0.45 * spacingErr + 0.0125 *speedErr;
-            if (DEBUG_COND) {
-                std::cout << "        applying CACC_GAP_MODE " << std::endl;
+        if (i == 0) {
+            vehMode = stepVehMode;
+            if (setControlMode) {
+                vars->CACC_ControlMode = controlMode;
             }
-            newSpeed = speed + myGapControlGainGap * spacingErr + myGapControlGainGapDot * speedErr;
-            vehMode = CACC_GAP_MODE;
-        } else if (spacingErr < 0) {
-            // collision avoidance mode
-            //newSpeed = speed + 0.45 * spacingErr + 0.05 *speedErr;
-            if (DEBUG_COND) {
-                std::cout << "        applying CACC_COLLISION_AVOIDANCE_MODE " << std::endl;
-            }
-            newSpeed = speed + myCollisionAvoidanceGainGap * spacingErr + myCollisionAvoidanceGainGapDot * speedErr;
-            vehMode = CACC_COLLISION_AVOIDANCE_MODE;
-        } else {
-            // gap closing mode
-            if (DEBUG_COND) {
-                std::cout << "        applying CACC_GAP_CLOSING_MODE " << std::endl;
-            }
-            newSpeed = speed + myGapClosingControlGainGap * spacingErr + myGapClosingControlGainGapDot * speedErr;
-            vehMode = CACC_GAP_CLOSING_MODE;
         }
+        if (subStepping) {
+            nextSpeed = MAX2(0.0, MIN2(currSpeed + myAccel * dt, MAX2(currSpeed - myDecel * dt, nextSpeed)));
+            currGap += (predSpeed - nextSpeed) * dt;
+        }
+        currSpeed = nextSpeed;
     }
+
+    const double newSpeed = currSpeed;
 
     if (setControlMode && !MSGlobals::gComputeLC && usage == CalcReason::CURRENT) {
         const_cast<SUMOVehicleParameter&>(veh->getParameter()).setParameter("caccVehicleMode", VehicleModeNames[vehMode]);
@@ -501,7 +529,6 @@ MSCFModel_CACC::_v(const MSVehicle* const veh, const MSVehicle* const pred, cons
 
     return MAX2(0., newSpeedScaled);
 }
-
 
 
 MSCFModel*

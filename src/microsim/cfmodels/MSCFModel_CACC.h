@@ -242,10 +242,16 @@ private:
     double _v(const MSVehicle* const veh, const MSVehicle* const pred, const double gap2pred, const double mySpeed,
               const double predSpeed, const double desSpeed, const bool respectMinGap, const CalcReason usage = CalcReason::CURRENT) const;
 
-    double speedSpeedControl(const double speed, double vErr, VehicleMode& vehMode) const;
+    double speedSpeedControl(const double speed, double vErr, VehicleMode& vehMode, const double dt) const;
+    double speedACCFallback(const MSVehicle* const veh, const double gap2pred, const double speed,
+                            const double predSpeed, const double desSpeed, double vErr, const double dt) const;
+    double speedCACC(const MSVehicle* const veh, const double gap2pred, const double speed,
+                     const double predSpeed, double vErr, const double accel, const double dt,
+                     const bool implicitAccel, VehicleMode& vehMode) const;
     double speedGapControl(const MSVehicle* const veh, const double gap2pred,
                            const double speed, const double predSpeed, const double desSpeed, double vErr,
-                           const MSVehicle* const pred, VehicleMode& vehMode) const;
+                           const MSVehicle* const pred, const double accel, const double dt,
+                           const bool implicitAccel, VehicleMode& vehMode) const;
 
 private:
     MSCFModel_ACC acc_CFM;

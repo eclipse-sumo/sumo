@@ -58,8 +58,8 @@ Also, If the `followSpeed` computed by the CACC model grows higher than the safe
   situations.
 - When there is no leader vehicle, the model uses the same speed as the Krauss model to approach junctions and speed limits
 
-!!! caution
-    The model is known to produce collisions at the default step-length of 1s. Better results can be achieved by setting a lower step length.
+!!! note
+    The underlying CACC control law was calibrated for a 0.1s control interval. For simulation step lengths larger than 0.1s, the model integrates the control law using internal sub-steps of at most 0.1s and scales `collisionAvoidanceOverride` inversely with the step length.
 
 # References
 
