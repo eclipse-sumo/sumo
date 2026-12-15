@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-15T06:01:53.227917+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-15T06:05:40.582214+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -40,11 +40,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
     <busStop id="-10" name="Link Forward" lane="-1_0" startPos="135.63" endPos="160.63" friendlyPos="true"/>
-    <busStop id="-11" name="Link Reverse" lane="-1_1" startPos="135.63" endPos="160.63" friendlyPos="true"/>
+    <busStop id="-11" name="Link Reverse" lane="-1_0" startPos="135.63" endPos="160.63" friendlyPos="true"/>
     <busStop id="-12" name="Link ToNode" lane="-1_0" startPos="83.77" endPos="108.77" friendlyPos="true"/>
     <busStop id="-13" name="Link ToNode Reverse" lane="-1_0" startPos="31.90" endPos="56.90" friendlyPos="true"/>
+    <busStop id="-20" name="Node Bus" lane="-2_0" startPos="175.00" endPos="200.00" friendlyPos="true"/>
+    <trainStop id="-21" name="Node Rail" lane="-4_0" startPos="0.00" endPos="25.00" friendlyPos="true"/>
+    <busStop id="-23" name="Node Floating" lane="-1_0" startPos="83.77" endPos="108.77" friendlyPos="true"/>
     <busStop id="10" name="Link Forward" lane="1_0" startPos="39.37" endPos="64.37" friendlyPos="true"/>
-    <busStop id="11" name="Link Reverse" lane="1_1" startPos="39.37" endPos="64.37" friendlyPos="true"/>
+    <busStop id="11" name="Link Reverse" lane="1_0" startPos="39.37" endPos="64.37" friendlyPos="true"/>
     <busStop id="12" name="Link ToNode" lane="1_0" startPos="91.23" endPos="116.23" friendlyPos="true"/>
     <busStop id="13" name="Link ToNode Reverse" lane="1_0" startPos="143.10" endPos="168.10" friendlyPos="true"/>
+    <busStop id="20" name="Node Bus" lane="2_0" startPos="0.00" endPos="25.00" friendlyPos="true"/>
+    <trainStop id="21" name="Node Rail" lane="4_0" startPos="175.00" endPos="200.00" friendlyPos="true"/>
+    <busStop id="22" name="Node Outgoing" lane="5_0" startPos="0.00" endPos="25.00" friendlyPos="true"/>
 </additional>
