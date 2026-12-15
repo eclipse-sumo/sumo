@@ -176,7 +176,7 @@ MSCFModel_IDM::insertionStopSpeed(const MSVehicle* const veh, double speed, doub
 
 
 double
-MSCFModel_IDM::stopSpeed(const MSVehicle* const veh, const double speed, double gap, double decel, const CalcReason /*usage*/) const {
+MSCFModel_IDM::stopSpeed(const MSVehicle* const veh, const double speed, double gap, double decel, const CalcReason usage) const {
     applyHeadwayPerceptionError(veh, speed, gap);
     if (gap < 0.01) {
         return 0;
@@ -187,6 +187,13 @@ MSCFModel_IDM::stopSpeed(const MSVehicle* const veh, const double speed, double 
         // ensure that stops can be reached:
         //std::cout << " switching to krauss: " << veh->getID() << " gap=" << gap << " speed=" << speed << " res1=" << result << " res2=" << maximumSafeStopSpeed(gap, speed, false, veh->getActionStepLengthSecs())<< "\n";
         result = maximumSafeStopSpeed(gap, decel, speed, false, veh->getActionStepLengthSecs());
+    } else if (usage != CalcReason::FUTURE) {
+        const double vMin = MSGlobals::gSemiImplicitEulerUpdate ? MAX2(0., speed - ACCEL2SPEED(decel)) : speed - ACCEL2SPEED(decel);
+        if (result < vMin) {
+            // avoid emergency braking when safe stopping with decel is possible (#14620)
+            const double vSafe = maximumSafeStopSpeed(gap, decel, speed, false, veh->getActionStepLengthSecs());
+            result = MAX2(result, MIN2(vSafe, vMin));
+        }
     }
     // avoid overshooting the stop location
     if (gap >= 0) {
