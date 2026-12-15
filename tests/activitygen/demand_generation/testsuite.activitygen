@@ -7,3 +7,6 @@ no_gates
 
 # Checks how mode choice works
 mode_choice
+
+# Network with disconnected components, one-way gates, and class-restricted links
+disconnected

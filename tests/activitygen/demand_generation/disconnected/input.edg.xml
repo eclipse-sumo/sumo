@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="a_in" from="A_in" to="A0" numLanes="1" speed="13.89"/>
+    <edge id="a1" from="A0" to="A1" numLanes="1" speed="13.89"/>
+    <edge id="a2" from="A1" to="A2" numLanes="1" speed="13.89"/>
+    <edge id="a3" from="A2" to="A0" numLanes="1" speed="13.89"/>
+    <edge id="a_out" from="A1" to="A_out" numLanes="1" speed="13.89"/>
+    <edge id="b1" from="B0" to="B1" numLanes="1" speed="13.89"/>
+    <edge id="b2" from="B1" to="B2" numLanes="1" speed="13.89"/>
+    <edge id="b3" from="B2" to="B0" numLanes="1" speed="13.89"/>
+    <edge id="bus_ab" from="A1" to="B0" numLanes="1" speed="13.89" allow="bus"/>
+    <edge id="bus_ba" from="B1" to="A0" numLanes="1" speed="13.89" allow="bus"/>
+    <edge id="c1" from="C0" to="C1" numLanes="1" speed="13.89"/>
+</edges>
