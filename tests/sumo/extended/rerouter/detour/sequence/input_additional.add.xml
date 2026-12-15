@@ -1,0 +1,9 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <rerouter id="rerouter" edges="beg">
+        <interval begin="0" end="1000">
+            <detourReroute edges="beg2left left left2end" replace="beg2right right right2end"/>
+            <detourReroute edges="beg middle end" replace="beg beg2left left left2end end"/>
+            <detourReroute edges="beg beg2right" replace="middle end"/>
+        </interval>
+    </rerouter>
+</additional>

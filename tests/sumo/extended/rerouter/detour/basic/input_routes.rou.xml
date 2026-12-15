@@ -1,0 +1,11 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="DEFAULT_VEHTYPE" sigma="0"/>
+
+    <route id="r0" edges="beg middle end rend"/>
+    <route id="r1" edges="beg beg2right right right2end end rend"/>
+    <flow id="a" begin="0" number="3" period="40" route="r0"/>
+    <vehicle id="b" depart="60" route="r1"/>
+    <vehicle id="c" depart="70" route="r0">
+        <stop lane="end_0" endPos="50" duration="10"/>
+    </vehicle>
+</routes>
