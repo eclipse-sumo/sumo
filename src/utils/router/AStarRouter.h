@@ -129,7 +129,9 @@ public:
 
     /** @brief Builds the route between the given edges using the minimum travel time */
     bool compute(const E* from, const E* to, const V* const vehicle,
-                 SUMOTime msTime, std::vector<const E*>& into, bool silent = false) {
+                 SUMOTime msTime, std::vector<const E*>& into, bool silent = false,
+                 double vehicleLength = -1) {
+        UNUSED_PARAMETER(vehicleLength);
         assert(from != nullptr && to != nullptr);
         // check whether from and to can be used
         if (this->isProhibited(from, vehicle, STEPS2TIME(msTime))) {
