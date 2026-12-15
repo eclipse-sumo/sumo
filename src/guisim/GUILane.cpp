@@ -517,7 +517,7 @@ GUILane::drawArrows(const GUIVisualizationSettings& s, const RGBColor& color) co
 
 
 void
-GUILane::drawLane2LaneConnections(double exaggeration, bool s2) const {
+GUILane::drawLane2LaneConnections(double exaggeration, bool s2, bool spreadSuperposed) const {
     Position centroid;
     if (exaggeration > 1) {
         centroid = myEdge->getToJunction()->getShape().getCentroid();
@@ -534,6 +534,13 @@ GUILane::drawLane2LaneConnections(double exaggeration, bool s2) const {
         if (exaggeration > 1) {
             p1 = centroid + ((p1 - centroid) * exaggeration);
             p2 = centroid + ((p2 - centroid) * exaggeration);
+        }
+        if (spreadSuperposed) {
+            const double angle = DEG2RAD(getShapeRotations(s2).back());
+            const double offset = myQuarterLaneWidth * (MSGlobals::gLefthand ? -1 : 1);
+            const Position shift(-offset * cos(angle), -offset * sin(angle));
+            p1.add(shift);
+            p2.add(shift);
         }
         glVertex2d(p1.x(), p1.y());
         glVertex2d(p2.x(), p2.y());
@@ -770,7 +777,7 @@ GUILane::drawGL(const GUIVisualizationSettings& s) const {
                 }
                 if ((drawDetails || junctionExaggeration > 1) && s.showLane2Lane) {
                     //  draw from end of first to the begin of second but respect junction scaling
-                    drawLane2LaneConnections(junctionExaggeration, s.secondaryShape);
+                    drawLane2LaneConnections(junctionExaggeration, s.secondaryShape, spreadSuperposed);
                 }
                 GLHelper::popMatrix();
                 // make sure link rules are drawn so tls can be selected via right-click
