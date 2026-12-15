@@ -397,6 +397,8 @@ Ramp Guessing Options:
   --ramps.guess-acceleration-lanes     Guess on-ramps and mark acceleration
                                         lanes if they exist but do not add new
                                         lanes
+  --ramps.weave-connections            Build deadlock-preventing extra off-ramp
+                                        connections at combined on-off-ramps
   --ramps.max-ramp-speed FLOAT         Treat edges with speed > FLOAT as no
                                         ramps
   --ramps.min-highway-speed FLOAT      Treat edges with speed < FLOAT as no

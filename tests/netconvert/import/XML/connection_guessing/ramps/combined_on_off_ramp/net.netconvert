@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-15T05:28:54.152820+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-15T05:34:17.620122+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -66,9 +66,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="2" response="000" foes="000"/>
     </junction>
     <junction id="J2" type="priority" x="200.00" y="40.00" incLanes="weave_0 weave_1 weave_2" intLanes="" shape="217.50,40.00 217.50,33.60 217.96,32.81 216.78,29.84 215.75,30.23 215.37,30.33 214.98,30.38 214.51,30.40 213.88,30.40 213.88,40.00">
-        <request index="0" response="000" foes="000"/>
-        <request index="1" response="000" foes="000"/>
-        <request index="2" response="000" foes="000"/>
+        <request index="0" response="0000" foes="0010"/>
+        <request index="1" response="0001" foes="0001"/>
+        <request index="2" response="0000" foes="0000"/>
+        <request index="3" response="0000" foes="0000"/>
     </junction>
     <junction id="J3" type="dead_end" x="300.00" y="40.00" incLanes="hw_out_0 hw_out_1" intLanes="" shape="300.00,33.60 300.00,40.00"/>
     <junction id="J4" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 1.19,-2.97"/>
@@ -78,6 +79,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="hw_in" to="weave" fromLane="1" toLane="2" dir="s" state="M"/>
     <connection from="on" to="weave" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="weave" to="off" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from="weave" to="off" fromLane="1" toLane="0" dir="R" state="m"/>
     <connection from="weave" to="hw_out" fromLane="1" toLane="0" dir="s" state="M"/>
     <connection from="weave" to="hw_out" fromLane="2" toLane="1" dir="s" state="M"/>
 
