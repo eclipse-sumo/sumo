@@ -400,7 +400,9 @@ def get_bbox_filter(net, bbox=None):
         west, south, east, north = bbox
         if west > east or south > north:
             return lambda lon, lat: [False] * len(lon)
-        x, y = net.convertLonLat2XY([west, west, east, east], [south, north, south, north])
+        corners = [net.convertLonLat2XY(lon, lat) for lon, lat in
+                   ((west, south), (west, north), (east, south), (east, north))]
+        x, y = zip(*corners)
         xmin, xmax = min(x), max(x)
         ymin, ymax = min(y), max(y)
     else:
