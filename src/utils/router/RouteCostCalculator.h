@@ -122,7 +122,8 @@ RouteCostCalculator<R, E, V>& RouteCostCalculator<R, E, V>::getCalculator() {
     if (myInstance == 0) {
         OptionsCont& oc = OptionsCont::getOptions();
         if (oc.getString("route-choice-method") == "logit") {
-            myInstance = new LogitCalculator<R, E, V>(oc.getFloat("logit.beta"), oc.getFloat("logit.gamma"), oc.getFloat("logit.theta"));
+            myInstance = new LogitCalculator<R, E, V>(oc.getFloat("logit.beta"), oc.getFloat("logit.gamma"), oc.getFloat("logit.theta"),
+                    oc.exists("logit.log-cost") && oc.getBool("logit.log-cost"));
         } else if (oc.getString("route-choice-method") == "gawron") {
             myInstance = new GawronCalculator<R, E, V>(oc.getFloat("gawron.beta"), oc.getFloat("gawron.a"));
         }

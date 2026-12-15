@@ -128,6 +128,8 @@ parameter <img src="https://latex.codecogs.com/gif.latex?\theta" border="0" styl
 
 <img src="https://latex.codecogs.com/gif.latex?p_r' = \frac{\exp(\theta c_r')}{\sum_{s\in R}\exp(\theta c_s')}" border="0" style="margin:0;"/>
 
+Enabling option **--logit.log-cost** replaces each route cost with its natural logarithm before computing logit choice probabilities, so probabilities depend on relative cost ratios across short and long trips.
+
 !!! caution
     It is recommended to set option **--convergence-steps** (i.e. to the same number as **-last-step**) to ensure convergence. Otherwise Logit route choice may keep oscillating, especially with higher values of **--logittheta**.
 
