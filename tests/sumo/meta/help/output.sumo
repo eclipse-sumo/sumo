@@ -333,6 +333,9 @@ Processing Options:
                                         which requires emergency braking
   --insertion-checks STR               Override default value for vehicle
                                         attribute insertionChecks
+  --insertion-safety-factor FLOAT      Scale the required gap when checking
+                                        car-following constraints at vehicle
+                                        insertion
   --random-depart-offset TIME          Each vehicle receives a random offset to
                                         its depart value drawn uniformly from
                                         [0, TIME]

@@ -1,6 +1,0 @@
-Error: On processing option '--insertion-safety-factor':
- No option with the name 'insertion-safety-factor' exists.
-Error: The parameter '0' is not allowed in this context.
- Switch or parameter name expected.
-Error: Could not parse commandline options.
-Quitting (on error).
