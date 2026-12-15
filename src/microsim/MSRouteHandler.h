@@ -97,6 +97,17 @@ protected:
     /// @brief closes (ends) the building of a distribution
     void closeVehicleTypeDistribution() override;
 
+    /// @brief opens a time interval inside a vehicle type distribution
+    void openVehicleTypeDistributionInterval(const SUMOSAXAttributes& attrs) override;
+
+    /// @brief closes a time interval inside a vehicle type distribution
+    void closeVehicleTypeDistributionInterval() override;
+
+    /// @brief returns time offset applied when loading state
+    virtual SUMOTime getStateOffset() const {
+        return 0;
+    }
+
     /// @brief opens a route for reading
     void openRoute(const SUMOSAXAttributes& attrs) override;
 
@@ -220,6 +231,18 @@ protected:
     /// @brief The currently parsed distribution of vehicle types (probability->vehicle type)
     RandomDistributor<MSVehicleType*>* myCurrentVTypeDistribution;
 
+    /// @brief The currently parsed time interval distribution inside a vehicle type distribution
+    RandomDistributor<MSVehicleType*>* myCurrentVTypeDistributionInterval;
+
+    /// @brief Inclusive begin time of the currently parsed vehicle type distribution interval
+    SUMOTime myCurrentVTypeDistIntervalBegin;
+
+    /// @brief Exclusive end time of the currently parsed vehicle type distribution interval
+    SUMOTime myCurrentVTypeDistIntervalEnd;
+
+    /// @brief Collected time intervals for the currently parsed vehicle type distribution
+    std::vector<TimedDistribution<MSVehicleType*>> myCurrentVTypeDistributionIntervals;
+
     /// @brief The id of the currently parsed vehicle type distribution
     std::string myCurrentVTypeDistributionID;
 
@@ -270,6 +293,9 @@ private:
 
     /// @brief Invalidated assignment operator
     MSRouteHandler& operator=(const MSRouteHandler& s) = delete;
+
+    /// @brief Parse vTypes/probabilities attributes into the target vehicle type distribution
+    void parseVTypeDistributionMembers(const SUMOSAXAttributes& attrs, RandomDistributor<MSVehicleType*>* dist);
 
     /// @brief Processing of a transport
     void addRideOrTransport(const SUMOSAXAttributes& attrs, const SumoXMLTag modeTag);
