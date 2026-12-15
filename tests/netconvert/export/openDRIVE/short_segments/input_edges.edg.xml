@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges>
+    <edge id="short_start" from="n0" to="n1" numLanes="1" speed="22.22" shape="0,10 9,10 48,20"/>
+    <edge id="short_end" from="n2" to="n3" numLanes="1" speed="22.22" shape="0,30 39,30 48,32.5"/>
+    <edge id="short_both" from="n4" to="n5" numLanes="1" speed="22.22" shape="0,50 6,50 12,52"/>
+    <edge id="short_start_chain" from="n6" to="n7" numLanes="1" speed="13.89" shape="0,70 4,70 19,75 59,95"/>
+    <edge id="short_inner" from="n8" to="n9" numLanes="1" speed="10.0" shape="0,110 30,110 40,110.8 70,120"/>
+    <edge id="tiny_start" from="n10" to="n11" numLanes="1" speed="13.89" shape="0,140 0.15,140 30.15,145"/>
+    <edge id="tiny_end" from="n12" to="n13" numLanes="1" speed="13.89" shape="0,160 30,160 30.15,160.04"/>
+</edges>
