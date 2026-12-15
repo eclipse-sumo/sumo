@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-15T02:23:50.036410+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-15T02:25:21.095458+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -55,8 +55,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <route replacedOnEdge="1940" reason="taxi:prepare_dispatch" replacedAtTime="0.00" probability="0" edges="1940"/>
             <route replacedOnEdge="1940" reason="taxi:dispatch" replacedAtTime="0.00" probability="0" edges="1940 -1939 -1606"/>
             <route replacedOnEdge="-1606" replacedOnIndex="14" reason="taxi:taxistand" replacedAtTime="545.00" probability="0" edges="1940 -1940 1939 -1939 -1785 -1777 -214 -92 -60 58 -592 -68 199 338 -1606"/>
-            <route replacedOnEdge="474" replacedOnIndex="20" reason="rr0:parkingAreaReroute" replacedAtTime="741.00" probability="0" edges="1940 -1940 1939 -1939 -1785 -1777 -214 -92 -60 58 -592 -68 199 338 -1606 1606 -338 334 588 206 474 1775 -1758 -1614 -1186 -1606"/>
-            <route edges="1940 -1940 1939 -1939 -1785 -1777 -214 -92 -60 58 -592 -68 199 338 -1606 1606 -338 334 588 206 474 -474 462 -1992 -184 196 -1956 -1940 1940 1956 -196 -172 -148 144 -15 3 -71 202 338 -1606"/>
+            <route edges="1940 -1940 1939 -1939 -1785 -1777 -214 -92 -60 58 -592 -68 199 338 -1606 1606 -338 -199 68 592 -58 60 92 214 1777 1785 1940 1956 -196 -172 -148 144 -15 3 -71 202 338 -1606"/>
         </routeDistribution>
         <stop lane="-1939_0" startPos="0.00" endPos="1.60" duration="0.00" triggered="person" parking="1" permitted="p1" actType="pickup p1 (0)"/>
         <stop lane="-1606_0" startPos="58.98" endPos="58.98" duration="60.00" parking="1" actType="dropOff p1 (0)"/>
