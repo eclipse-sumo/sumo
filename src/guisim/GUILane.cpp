@@ -517,17 +517,13 @@ GUILane::drawArrows(const GUIVisualizationSettings& s, const RGBColor& color) co
 
 
 void
-GUILane::drawLane2LaneConnections(double junctionExaggeration, double laneExaggeration, bool s2,
+GUILane::drawLane2LaneConnections(double, double laneExaggeration, bool s2,
                                   bool spreadSuperposed, const GUIVisualizationSettings& s) const {
-    Position centroid;
-    if (junctionExaggeration > 1) {
-        centroid = myEdge->getToJunction()->getShape().getCentroid();
-    }
-    const auto getShift = [&](const GUILane* lane, const bool atEnd, const double laneWidthExaggeration) {
+    const auto getShift = [&](const GUILane* lane, const bool atEnd) {
         double offset = lane->myQuarterLaneWidth;
         if (lane->drawAsRailway(s)) {
             const double width = lane->myWidth;
-            const double halfGauge = 0.5 * (width == SUMO_const_laneWidth ? 1.4350 : width) * laneWidthExaggeration;
+            const double halfGauge = 0.5 * (width == SUMO_const_laneWidth ? 1.4350 : width) * laneExaggeration;
             offset = halfGauge * 0.8;
         }
         offset *= MSGlobals::gLefthand ? -1 : 1;
@@ -543,20 +539,9 @@ GUILane::drawLane2LaneConnections(double junctionExaggeration, double laneExagge
         GLHelper::setColor(GUIVisualizationSettings::getLinkColor(link->getState()));
         Position p1 = myEdge->isWalkingArea() ? getShape(s2).getCentroid() : getShape(s2)[-1];
         Position p2 = connected->isWalkingArea() ? connected->getShape(s2).getCentroid() : connected->getShape(s2)[0];
-        if (junctionExaggeration > 1) {
-            p1 = centroid + ((p1 - centroid) * junctionExaggeration);
-            p2 = centroid + ((p2 - centroid) * junctionExaggeration);
-        }
         if (spreadSuperposed) {
-            double connectedLaneExaggeration = s.laneWidthExaggeration;
-            if (MSGlobals::gUseMesoSim) {
-                const GUIEdge* connectedEdge = dynamic_cast<const GUIEdge*>(connected->myEdge);
-                connectedLaneExaggeration *= s.edgeScaler.getScheme().getColor(connectedEdge->getScaleValue(s, s.edgeScaler.getActive()));
-            } else {
-                connectedLaneExaggeration *= s.laneScaler.getScheme().getColor(connected->getScaleValue(s, s.laneScaler.getActive(), s2));
-            }
-            p1.add(getShift(this, true, laneExaggeration));
-            p2.add(getShift(connected, false, connectedLaneExaggeration));
+            p1.add(getShift(this, true));
+            p2.add(getShift(connected, false));
         }
         glBegin(GL_LINES);
         glVertex2d(p1.x(), p1.y());
