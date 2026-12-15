@@ -1,22 +1,6 @@
-Traceback (most recent call last):
-  File "/home/user/sumo-wasm/tests/../tests/complex/traci/person/appendStage_unsupported_type/runner.py", line 54, in <module>
-    assert plan() == before, "the plan changed"
-           ~~~~^^
-  File "/home/user/sumo-wasm/tests/../tests/complex/traci/person/appendStage_unsupported_type/runner.py", line 33, in plan
-    return [repr(traci.person.getStage("person", index))
-                 ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
-  File "/home/user/sumo-wasm/tools/traci/_person.py", line 230, in getStage
-    return self._getUniversal(tc.VAR_STAGE, personID, "i", nextStageIndex)
-           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/sumo-wasm/tools/traci/domain.py", line 170, in _getUniversal
-    return _parse(self._retValFunc, varID, self._getCmd(varID, objectID, format, *values))
-                                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/sumo-wasm/tools/traci/domain.py", line 175, in _getCmd
-    r = self._connection._sendCmd(self._cmdGetID, varID, objID, format, *values)
-  File "/home/user/sumo-wasm/tools/traci/connection.py", line 235, in _sendCmd
-    return self._sendExact()
-           ~~~~~~~~~~~~~~~^^
-  File "/home/user/sumo-wasm/tools/traci/connection.py", line 139, in _sendExact
-    raise FatalTraCIError("Connection closed by SUMO.")
-traci.exceptions.FatalTraCIError: Connection closed by SUMO.
-/usr/local/lib/python3.13/subprocess.py:1141: ResourceWarning: subprocess 3561 is still running
+Error: Answered with error to command 0xce: Stage type 0 cannot be added to the plan of person 'person'.
+Error: Answered with error to command 0xce: Stage type 0 cannot be added to the plan of person 'person'.
+Error: Answered with error to command 0xce: Stage type 4 cannot be added to the plan of person 'person'.
+Error: Answered with error to command 0xce: Stage type 4 cannot be added to the plan of person 'person'.
+Error: Answered with error to command 0xce: Stage type 6 cannot be added to the plan of person 'person'.
+Error: Answered with error to command 0xce: Stage type 6 cannot be added to the plan of person 'person'.
