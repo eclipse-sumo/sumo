@@ -32,3 +32,6 @@ crossing_legs
 
 # a doubleSwitchCrossing at a track end connects all tracks of one side with all tracks of the other side
 double_slip_at_end
+
+# a simpleSwitchCrossing at a track end: the crossing track passes straight, one diagonal move is declared
+simple_slip_at_end
