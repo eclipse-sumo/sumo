@@ -179,6 +179,9 @@ public:
     /// @brief return parameters for the given flow
     const SUMOVehicleParameter* getFlowPars(const std::string& id) const;
 
+    /// @brief Returns the id of a flow which still inserts vehicles on the given route (empty if there is none)
+    std::string getFlowUsingRoute(const std::string& routeID) const;
+
     /// @brief return the last vehicle for the given flow
     SUMOVehicle* getLastFlowVehicle(const std::string& id) const;
 
