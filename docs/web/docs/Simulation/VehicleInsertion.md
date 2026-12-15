@@ -123,6 +123,7 @@ For specialized use cases the following tips may help to achieve even more inser
   in each time step
 - **--step-length** {{DT_FLOAT}}: the frequency of insertion attempts can be raised and also the number of possible headways (for a fixed departPos) is increased by setting a lower step-length.
 - **--extrapolate-departpos** {{DT_BOOL}}: Moves the default depart position of a vehicle downstream if its departure time is a fraction of the simulation step-length. The offset in depart position is proportional to the depart delay from step-length discretization.
+- **--insertion-safety-factor** {{DT_FLOAT}}: Scales the required car-following gap when checking vehicle insertion safety (default 1.0). Values below 1 relax the required gap and values above 1 require larger gaps.
 
 # Miscellaneous
 

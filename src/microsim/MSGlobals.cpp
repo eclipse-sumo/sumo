@@ -105,6 +105,8 @@ bool MSGlobals::gHaveEmissions(false);
 
 int MSGlobals::gInsertionChecks(0);
 
+double MSGlobals::gInsertionSafetyFactor(1.);
+
 double MSGlobals::gMaxRailSignalBlockLength(2e4);
 
 /****************************************************************************/
