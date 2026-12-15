@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenDRIVE>
+    <header revMajor="1" revMinor="4" name="variable_width_lane_shapes" version="1.0"/>
+    <road name="R1" length="100.0" id="1" junction="-1">
+        <planView>
+            <geometry s="0.0" x="0.0" y="0.0" hdg="0.0" length="100.0">
+                <line/>
+            </geometry>
+        </planView>
+        <lanes>
+            <laneSection s="0.0">
+                <left>
+                    <lane id="2" type="driving" level="false">
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="1" type="driving" level="false">
+                        <width sOffset="0.0" a="0.0" b="0.0" c="0.0042" d="-0.000056"/>
+                        <width sOffset="50.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none" level="false"/>
+                </center>
+                <right>
+                    <lane id="-1" type="median" level="false">
+                        <width sOffset="0.0" a="0.0" b="0.0" c="0.0042" d="-0.000056"/>
+                        <width sOffset="50.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="-2" type="driving" level="false">
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="-3" type="driving" level="false">
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+    <road name="R2" length="60.0" id="2" junction="-1">
+        <planView>
+            <geometry s="0.0" x="0.0" y="30.0" hdg="0.0" length="60.0">
+                <line/>
+            </geometry>
+        </planView>
+        <lanes>
+            <laneOffset s="0.0" a="0.0" b="0.0" c="0.0116666667" d="-0.0002592593"/>
+            <laneOffset s="30.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+            <laneSection s="0.0">
+                <left>
+                    <lane id="2" type="driving" level="false">
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="1" type="shoulder" level="false">
+                        <width sOffset="0.0" a="1.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none" level="false"/>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <width sOffset="0.0" a="2.0" b="0.05" c="0.0" d="0.0"/>
+                        <width sOffset="30.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="-2" type="border" level="false">
+                        <width sOffset="0.0" a="0.5" b="0.05" c="0.0" d="0.0"/>
+                        <width sOffset="30.0" a="2.0" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="-3" type="driving" level="false">
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+</OpenDRIVE>
