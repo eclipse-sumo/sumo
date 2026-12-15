@@ -252,6 +252,18 @@ Processing Options:
                                         FLOAT
   --edges.join-tram-dist FLOAT         Joins tram edges into road lanes with
                                         similar geometry (within FLOAT distance)
+  --turn-lanes.threshold INT           Guess left-turn lanes for approaches
+                                        with at least INT driving lanes
+  --turn-lanes.length FLOAT            Set the length of generated turning
+                                        lanes to FLOAT
+  --turn-lanes.min-speed FLOAT         Guess left-turn lanes only for edges
+                                        with a speed equal or above FLOAT (in
+                                        m/s)
+  --turn-lanes.max-speed FLOAT         Guess left-turn lanes only for edges
+                                        with a speed equal or below FLOAT (in
+                                        m/s); negative disables limit
+  --turn-lanes.junctions STR[]         Only guess left-turn lanes at the
+                                        junctions in STR[]
   --tls.actuated.jam-threshold FLOAT   Sets default jam-threshold parameter for
                                         all actuation detectors
   --tls.actuated.show-detectors        Sets default show-detectors parameter
