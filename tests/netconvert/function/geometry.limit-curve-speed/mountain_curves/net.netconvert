@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15T06:37:56.135441+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c142
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.limit-curve-speed value="5.5"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,-250.00,410.00,60.00" origBoundary="0.00,-250.00,410.00,60.00" projParameter="!"/>
+
+    <edge id=":-hairpin.100_0" function="internal">
+        <lane id=":-hairpin.100_0_0" index="0" speed="15.96" length="0.63" shape="100.42,31.56,5.99 100.23,31.58,6.00 100.10,31.59,6.00 99.98,31.60,6.00 99.79,31.60,6.01"/>
+    </edge>
+    <edge id=":-hairpin.100_1" function="internal">
+        <lane id=":-hairpin.100_1_0" index="0" speed="15.96" length="0.21" shape="99.79,28.40,6.01 99.85,28.40,6.00 99.90,28.40,6.00 99.94,28.39,6.00 100.00,28.39,5.99"/>
+    </edge>
+    <edge id=":-hairpin.147_0" function="internal">
+        <lane id=":-hairpin.147_0_0" index="0" speed="15.96" length="0.21" shape="100.00,1.61,4.01 99.94,1.61,4.00 99.90,1.60,4.00 99.85,1.60,4.00 99.79,1.60,3.99"/>
+    </edge>
+    <edge id=":-hairpin.147_1" function="internal">
+        <lane id=":-hairpin.147_1_0" index="0" speed="15.96" length="0.63" shape="99.79,-1.60,3.99 99.98,-1.60,4.00 100.10,-1.59,4.00 100.23,-1.58,4.00 100.42,-1.56,4.01"/>
+    </edge>
+    <edge id=":coarse_curve.121_0" function="internal">
+        <lane id=":coarse_curve.121_0_0" index="0" speed="16.66" length="0.10" shape="411.60,-82.93 411.60,-82.93"/>
+    </edge>
+    <edge id=":coarse_curve.92_0" function="internal">
+        <lane id=":coarse_curve.92_0_0" index="0" speed="16.66" length="0.10" shape="392.93,-101.60 392.93,-101.60"/>
+    </edge>
+    <edge id=":corner.100_0" function="internal">
+        <lane id=":corner.100_0_0" index="0" speed="3.90" length="2.58" shape="96.80,-51.60 97.50,-51.70 98.00,-52.00 98.30,-52.50 98.40,-53.20"/>
+    </edge>
+    <edge id=":mixed_lanes.40_0" function="internal">
+        <lane id=":mixed_lanes.40_0_0" index="0" allow="passenger" speed="15.95" length="0.31" shape="290.00,-201.60 290.09,-201.60 290.16,-201.60 290.22,-201.59 290.31,-201.57"/>
+    </edge>
+    <edge id=":mixed_lanes.86_0" function="internal">
+        <lane id=":mixed_lanes.86_0_0" index="0" allow="passenger" speed="15.95" length="0.31" shape="290.31,-168.43 290.22,-168.41 290.16,-168.40 290.09,-168.40 290.00,-168.40"/>
+    </edge>
+    <edge id=":n0_0" function="internal">
+        <lane id=":n0_0_0" index="0" speed="3.65" length="4.67" shape="0.00,1.60 -1.20,0.80 -1.60,0.00 -1.20,-0.80 0.00,-1.60"/>
+    </edge>
+    <edge id=":n1_0" function="internal">
+        <lane id=":n1_0_0" index="0" speed="3.65" length="4.67" shape="0.00,31.60,10.00 -1.20,30.80,10.00 -1.60,30.00,10.00 -1.20,29.20,10.00 0.00,28.40,10.00"/>
+    </edge>
+    <edge id=":scurve.133_0" function="internal">
+        <lane id=":scurve.133_0_0" index="0" speed="15.96" length="0.31" shape="340.00,58.37 340.09,58.39 340.16,58.40 340.22,58.40 340.31,58.40"/>
+    </edge>
+    <edge id=":scurve.40_0" function="internal">
+        <lane id=":scurve.40_0_0" index="0" speed="15.96" length="0.31" shape="340.00,-1.60 340.09,-1.60 340.16,-1.60 340.22,-1.59 340.31,-1.57"/>
+    </edge>
+
+    <edge id="-hairpin" from="n1" to="-hairpin.100" priority="-1">
+        <lane id="-hairpin_0" index="0" speed="22.22" length="99.87" shape="0.00,28.40,10.00 99.79,28.40,6.01"/>
+    </edge>
+    <edge id="-hairpin.100" from="-hairpin.100" to="-hairpin.147" priority="-1" shape="100.00,30.00,6.00 103.88,29.49,5.83 107.50,27.99,5.67 110.61,25.61,5.50 112.99,22.50,5.33 114.49,18.88,5.17 115.00,15.00,5.00 114.49,11.12,4.83 112.99,7.50,4.67 110.61,4.39,4.50 107.50,2.01,4.33 103.88,0.51,4.17 100.00,0.00,4.00">
+        <lane id="-hairpin.100_0" index="0" speed="9.70" length="41.99" shape="100.00,28.39,5.99 103.46,27.93,5.83 106.69,26.59,5.67 109.47,24.47,5.50 111.59,21.69,5.33 112.93,18.46,5.17 113.39,15.00,5.00 112.93,11.54,4.83 111.59,8.31,4.67 109.47,5.53,4.50 106.69,3.41,4.33 103.46,2.07,4.17 100.00,1.61,4.01"/>
+    </edge>
+    <edge id="-hairpin.147" from="-hairpin.147" to="n0" priority="-1">
+        <lane id="-hairpin.147_0" index="0" speed="22.22" length="99.87" shape="99.79,1.60,3.99 0.00,1.60"/>
+    </edge>
+    <edge id="coarse_curve" from="n10" to="coarse_curve.92" priority="-1">
+        <lane id="coarse_curve_0" index="0" speed="22.22" length="92.93" shape="300.00,-101.60 392.93,-101.60"/>
+    </edge>
+    <edge id="coarse_curve.121" from="coarse_curve.121" to="n11" priority="-1">
+        <lane id="coarse_curve.121_0" index="0" speed="22.22" length="72.93" shape="411.60,-82.93 411.60,-10.00"/>
+    </edge>
+    <edge id="coarse_curve.92" from="coarse_curve.92" to="coarse_curve.121" priority="-1" shape="392.93,-100.00 400.00,-100.00 410.00,-90.00 410.00,-82.93">
+        <lane id="coarse_curve.92_0" index="0" speed="11.10" length="30.94" shape="392.93,-101.60 400.66,-101.60 411.60,-90.66 411.60,-82.93"/>
+    </edge>
+    <edge id="corner" from="n2" to="corner.100" priority="-1">
+        <lane id="corner_0" index="0" speed="22.22" length="96.80" shape="0.00,-51.60 96.80,-51.60"/>
+    </edge>
+    <edge id="corner.100" from="corner.100" to="n3" priority="-1">
+        <lane id="corner.100_0" index="0" speed="22.22" length="96.80" shape="98.40,-53.20 98.40,-150.00"/>
+    </edge>
+    <edge id="footpath" from="n12" to="n13" priority="-1" shape="0.00,-200.00 50.00,-200.00 50.00,-250.00">
+        <lane id="footpath_0" index="0" allow="pedestrian" speed="5.00" length="96.80" shape="-0.00,-201.60 48.40,-201.60 48.40,-250.00"/>
+    </edge>
+    <edge id="full_arc" from="n6" to="n7" priority="-1" shape="200.00,-50.00 203.51,-49.65 206.89,-48.63 210.00,-46.97 212.73,-44.73 214.97,-42.00 216.63,-38.89 217.65,-35.51 218.00,-32.00">
+        <lane id="full_arc_0" index="0" speed="11.26" length="30.43" shape="200.16,-51.59 203.82,-51.23 207.50,-50.12 210.89,-48.31 213.87,-45.87 216.31,-42.89 218.12,-39.50 219.23,-35.82 219.59,-32.16"/>
+    </edge>
+    <edge id="gentle" from="n4" to="n5" priority="-1" shape="200.00,0.00 209.39,0.74 218.54,2.94 227.24,6.54 235.27,11.46 242.43,17.57 248.54,24.73 253.46,32.76 257.06,41.46 259.26,50.61 260.00,60.00">
+        <lane id="gentle_0" index="0" speed="13.89" length="96.42" shape="200.13,-1.60 209.64,-0.85 219.04,1.41 227.97,5.11 236.21,10.16 243.56,16.44 249.84,23.79 254.89,32.03 258.59,40.96 260.85,50.36 261.60,59.87"/>
+    </edge>
+    <edge id="hairpin" from="n0" to="-hairpin.147" priority="-1">
+        <lane id="hairpin_0" index="0" speed="22.22" length="99.87" shape="0.00,-1.60 99.79,-1.60,3.99"/>
+    </edge>
+    <edge id="hairpin.100" from="-hairpin.147" to="-hairpin.100" priority="-1" shape="100.00,0.00,4.00 103.88,0.51,4.17 107.50,2.01,4.33 110.61,4.39,4.50 112.99,7.50,4.67 114.49,11.12,4.83 115.00,15.00,5.00 114.49,18.88,5.17 112.99,22.50,5.33 110.61,25.61,5.50 107.50,27.99,5.67 103.88,29.49,5.83 100.00,30.00,6.00">
+        <lane id="hairpin.100_0" index="0" speed="9.70" length="51.25" shape="100.42,-1.56,4.01 104.30,-1.05,4.17 108.31,0.61,4.33 111.75,3.25,4.50 114.39,6.69,4.67 116.05,10.70,4.83 116.61,15.00,5.00 116.05,19.30,5.17 114.39,23.31,5.33 111.75,26.75,5.50 108.31,29.39,5.67 104.30,31.05,5.83 100.42,31.56,5.99"/>
+    </edge>
+    <edge id="hairpin.147" from="-hairpin.100" to="n1" priority="-1">
+        <lane id="hairpin.147_0" index="0" speed="22.22" length="99.87" shape="99.79,31.60,6.01 0.00,31.60,10.00"/>
+    </edge>
+    <edge id="mixed_lanes" from="n16" to="mixed_lanes.40" priority="-1">
+        <lane id="mixed_lanes_0" index="0" allow="pedestrian" speed="1.39" length="40.00" shape="250.00,-204.80 290.00,-204.80"/>
+        <lane id="mixed_lanes_1" index="1" allow="passenger" speed="22.22" length="40.00" shape="250.00,-201.60 290.00,-201.60"/>
+    </edge>
+    <edge id="mixed_lanes.40" from="mixed_lanes.40" to="mixed_lanes.86" priority="-1" shape="290.00,-200.00 295.74,-198.86 300.61,-195.61 303.86,-190.74 305.00,-185.00 303.86,-179.26 300.61,-174.39 295.74,-171.14 290.00,-170.00">
+        <lane id="mixed_lanes.40_0" index="0" allow="pedestrian" speed="1.39" length="55.74" shape="290.94,-204.71 297.61,-203.38 304.07,-199.07 308.38,-192.61 309.89,-185.00 308.38,-177.39 304.07,-170.93 297.61,-166.62 290.94,-165.29"/>
+        <lane id="mixed_lanes.40_1" index="1" allow="passenger" speed="9.69" length="55.74" shape="290.31,-201.57 296.36,-200.37 301.76,-196.76 305.37,-191.36 306.63,-185.00 305.37,-178.64 301.76,-173.24 296.36,-169.63 290.31,-168.43"/>
+    </edge>
+    <edge id="mixed_lanes.86" from="mixed_lanes.86" to="n17" priority="-1">
+        <lane id="mixed_lanes.86_0" index="0" allow="pedestrian" speed="1.39" length="40.00" shape="290.00,-165.20 250.00,-165.20"/>
+        <lane id="mixed_lanes.86_1" index="1" allow="passenger" speed="22.22" length="40.00" shape="290.00,-168.40 250.00,-168.40"/>
+    </edge>
+    <edge id="noisy_straight" from="n14" to="n15" priority="-1" shape="100.00,-200.00 150.00,-200.00 150.50,-199.96 200.00,-200.00">
+        <lane id="noisy_straight_0" index="0" speed="22.22" length="100.00" shape="100.00,-201.60 150.00,-201.60 150.56,-201.56 200.00,-201.60"/>
+    </edge>
+    <edge id="scurve" from="n8" to="scurve.40" priority="-1">
+        <lane id="scurve_0" index="0" speed="22.22" length="40.00" shape="300.00,-1.60 340.00,-1.60"/>
+    </edge>
+    <edge id="scurve.133" from="scurve.133" to="n9" priority="-1">
+        <lane id="scurve.133_0" index="0" speed="22.22" length="39.69" shape="340.31,58.40 380.00,58.40"/>
+    </edge>
+    <edge id="scurve.40" from="scurve.40" to="scurve.133" priority="-1" shape="340.00,0.00 345.74,1.14 350.61,4.39 353.86,9.26 355.00,15.00 353.86,20.74 350.61,25.61 345.74,28.86 340.00,30.00 334.26,31.14 329.39,34.39 326.14,39.26 325.00,45.00 326.14,50.74 329.39,55.61 334.26,58.86 340.00,60.00">
+        <lane id="scurve.40_0" index="0" speed="9.71" length="93.34" shape="340.31,-1.57 346.36,-0.37 351.76,3.24 355.37,8.64 356.63,15.00 355.37,21.36 351.76,26.76 346.36,30.37 340.31,31.57 334.88,32.65 330.54,35.54 327.65,39.88 326.63,45.00 327.65,50.12 330.54,54.46 334.88,57.35 340.00,58.37"/>
+    </edge>
+
+    <junction id="-hairpin.100" type="priority" x="100.00" y="30.00" z="6.00" incLanes="hairpin.100_0 -hairpin_0" intLanes=":-hairpin.100_0_0 :-hairpin.100_1_0" shape="100.62,33.15,6.00 99.79,26.80,6.00 99.79,33.20,6.00 100.10,33.20,6.00 100.21,33.19,6.00 100.32,33.18,6.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="-hairpin.147" type="priority" x="100.00" y="0.00" z="4.00" incLanes="-hairpin.100_0 hairpin_0" intLanes=":-hairpin.147_0_0 :-hairpin.147_1_0" shape="99.79,3.20,4.00 100.62,-3.15,4.00 100.32,-3.18,4.00 100.21,-3.19,4.00 100.10,-3.20,4.00 99.79,-3.20,4.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="coarse_curve.121" type="priority" x="410.00" y="-82.93" incLanes="coarse_curve.92_0" intLanes=":coarse_curve.121_0_0" shape="410.00,-82.93 413.20,-82.93 410.00,-82.93">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="coarse_curve.92" type="priority" x="392.93" y="-100.00" incLanes="coarse_curve_0" intLanes=":coarse_curve.92_0_0" shape="392.93,-100.00 392.93,-103.20 392.93,-100.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="corner.100" type="priority" x="100.00" y="-50.00" incLanes="corner_0" intLanes=":corner.100_0_0" shape="100.00,-53.20 96.80,-53.20 96.80,-50.00 98.58,-50.36 99.20,-50.80 99.64,-51.42 99.91,-52.22">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="mixed_lanes.40" type="priority" x="290.00" y="-200.00" incLanes="mixed_lanes_0 mixed_lanes_1" intLanes=":mixed_lanes.40_0_0" shape="290.00,-200.00 291.25,-206.28 290.79,-206.36 290.63,-206.38 290.47,-206.40 290.27,-206.40 290.00,-206.40">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="mixed_lanes.86" type="priority" x="290.00" y="-170.00" incLanes="mixed_lanes.40_0 mixed_lanes.40_1" intLanes=":mixed_lanes.86_0_0" shape="291.25,-163.72 290.00,-170.00 290.00,-163.60 290.47,-163.60 290.63,-163.62 290.79,-163.64 290.98,-163.67">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="n0" type="priority" x="0.00" y="0.00" incLanes="-hairpin.147_0" intLanes=":n0_0_0" shape="0.00,0.00 0.00,3.20 0.00,0.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="n1" type="priority" x="0.00" y="30.00" z="10.00" incLanes="hairpin.147_0" intLanes=":n1_0_0" shape="0.00,30.00,10.00 0.00,33.20,10.00 0.00,30.00,10.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="n10" type="dead_end" x="300.00" y="-100.00" incLanes="" intLanes="" shape="300.00,-100.00 300.00,-103.20"/>
+    <junction id="n11" type="dead_end" x="410.00" y="-10.00" incLanes="coarse_curve.121_0" intLanes="" shape="413.20,-10.00 410.00,-10.00"/>
+    <junction id="n12" type="dead_end" x="0.00" y="-200.00" incLanes="" intLanes="" shape="0.00,-200.00 -0.00,-203.20"/>
+    <junction id="n13" type="dead_end" x="50.00" y="-250.00" incLanes="footpath_0" intLanes="" shape="46.80,-250.00 50.00,-250.00"/>
+    <junction id="n14" type="dead_end" x="100.00" y="-200.00" incLanes="" intLanes="" shape="100.00,-200.00 100.00,-203.20"/>
+    <junction id="n15" type="dead_end" x="200.00" y="-200.00" incLanes="noisy_straight_0" intLanes="" shape="200.00,-203.20 200.00,-200.00"/>
+    <junction id="n16" type="dead_end" x="250.00" y="-200.00" incLanes="" intLanes="" shape="250.00,-200.00 250.00,-206.40"/>
+    <junction id="n17" type="dead_end" x="250.00" y="-170.00" incLanes="mixed_lanes.86_0 mixed_lanes.86_1" intLanes="" shape="250.00,-163.60 250.00,-170.00"/>
+    <junction id="n2" type="dead_end" x="0.00" y="-50.00" incLanes="" intLanes="" shape="0.00,-50.00 0.00,-53.20"/>
+    <junction id="n3" type="dead_end" x="100.00" y="-150.00" incLanes="corner.100_0" intLanes="" shape="96.80,-150.00 100.00,-150.00"/>
+    <junction id="n4" type="dead_end" x="200.00" y="0.00" incLanes="" intLanes="" shape="200.00,-0.00 200.25,-3.19"/>
+    <junction id="n5" type="dead_end" x="260.00" y="60.00" incLanes="gentle_0" intLanes="" shape="263.19,59.75 260.00,60.00"/>
+    <junction id="n6" type="dead_end" x="200.00" y="-50.00" incLanes="" intLanes="" shape="200.00,-50.00 200.32,-53.18"/>
+    <junction id="n7" type="dead_end" x="218.00" y="-32.00" incLanes="full_arc_0" intLanes="" shape="221.18,-32.32 218.00,-32.00"/>
+    <junction id="n8" type="dead_end" x="300.00" y="0.00" incLanes="" intLanes="" shape="300.00,0.00 300.00,-3.20"/>
+    <junction id="n9" type="dead_end" x="380.00" y="60.00" incLanes="scurve.133_0" intLanes="" shape="380.00,56.80 380.00,60.00"/>
+    <junction id="scurve.133" type="priority" x="340.00" y="60.00" incLanes="scurve.40_0" intLanes=":scurve.133_0_0" shape="340.31,60.00 340.31,56.80 339.69,59.94 339.92,59.98 340.00,59.99 340.08,60.00 340.18,60.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="scurve.40" type="priority" x="340.00" y="0.00" incLanes="scurve_0" intLanes=":scurve.40_0_0" shape="340.00,0.00 340.62,-3.14 340.39,-3.18 340.31,-3.19 340.23,-3.20 340.13,-3.20 340.00,-3.20">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+
+    <connection from="-hairpin" to="-hairpin.100" fromLane="0" toLane="0" via=":-hairpin.100_1_0" dir="s" state="M"/>
+    <connection from="-hairpin.100" to="-hairpin.147" fromLane="0" toLane="0" via=":-hairpin.147_0_0" dir="s" state="M"/>
+    <connection from="-hairpin.147" to="hairpin" fromLane="0" toLane="0" via=":n0_0_0" dir="t" state="M"/>
+    <connection from="coarse_curve" to="coarse_curve.92" fromLane="0" toLane="0" via=":coarse_curve.92_0_0" dir="s" state="M"/>
+    <connection from="coarse_curve.92" to="coarse_curve.121" fromLane="0" toLane="0" via=":coarse_curve.121_0_0" dir="s" state="M"/>
+    <connection from="corner" to="corner.100" fromLane="0" toLane="0" via=":corner.100_0_0" dir="r" state="M"/>
+    <connection from="hairpin" to="hairpin.100" fromLane="0" toLane="0" via=":-hairpin.147_1_0" dir="s" state="M"/>
+    <connection from="hairpin.100" to="hairpin.147" fromLane="0" toLane="0" via=":-hairpin.100_0_0" dir="s" state="M"/>
+    <connection from="hairpin.147" to="-hairpin" fromLane="0" toLane="0" via=":n1_0_0" dir="t" state="M"/>
+    <connection from="mixed_lanes" to="mixed_lanes.40" fromLane="1" toLane="1" via=":mixed_lanes.40_0_0" dir="s" state="M"/>
+    <connection from="mixed_lanes.40" to="mixed_lanes.86" fromLane="1" toLane="1" via=":mixed_lanes.86_0_0" dir="s" state="M"/>
+    <connection from="scurve" to="scurve.40" fromLane="0" toLane="0" via=":scurve.40_0_0" dir="s" state="M"/>
+    <connection from="scurve.40" to="scurve.133" fromLane="0" toLane="0" via=":scurve.133_0_0" dir="s" state="M"/>
+
+    <connection from=":-hairpin.100_0" to="hairpin.147" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":-hairpin.100_1" to="-hairpin.100" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":-hairpin.147_0" to="-hairpin.147" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":-hairpin.147_1" to="hairpin.100" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":coarse_curve.121_0" to="coarse_curve.121" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":coarse_curve.92_0" to="coarse_curve.92" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":corner.100_0" to="corner.100" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":mixed_lanes.40_0" to="mixed_lanes.40" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from=":mixed_lanes.86_0" to="mixed_lanes.86" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from=":n0_0" to="hairpin" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":n1_0" to="-hairpin" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":scurve.133_0" to="scurve.133" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":scurve.40_0" to="scurve.40" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

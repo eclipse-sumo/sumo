@@ -1,6 +1,0 @@
-Error: On processing option '--geometry.limit-curve-speed':
- No option with the name 'geometry.limit-curve-speed' exists.
-Error: The parameter '2.5' is not allowed in this context.
- Switch or parameter name expected.
-Error: Could not parse commandline options.
-Quitting (on error).
