@@ -450,7 +450,7 @@ To split a train, the following input definition can be used. The rear half of t
         <stop busStop="B" duration="60.00"/>
     </trip>
 ```
-When defined this way, The rear part of the train will be created as a new simulation vehicle once the first part has reached the stop. After stopping, The front half of the train will continue with reduced length.
+When defined this way, the rear part of the train will be created as a new simulation vehicle once the first part has reached the stop. After stopping, the continuing part of the train will have its `length`, `personCapacity`, `containerCapacity`, and `mass` reduced according to the split part.
 If the vehicle that is split if (with `depart="split"`) uses attribute `departPos="splitFront"` it will instead be inserted at front and the part that keeps its id will be positioned in the rear.
 
 ## Joining two trains
@@ -460,7 +460,7 @@ The continuing train requires a stop with attribute `triggered="join"`. By defau
 However, by setting stop attribute [extension](../Definition_of_Vehicles%2C_Vehicle_Types%2C_and_Routes.md#stops_and_waypoints), waiting for the trigger condition can be aborted (as for any other condition).
 The joining train requires a stop with attribute `join="VEH_ID"` where `VEH_ID` denotes the id of the continuing train.
 
-The joining operating consists of having the joining train arrive and disappear from the simulation and the continuing train to be made longer according to the length of the joining train.
+The joining operation consists of having the joining train arrive and disappear from the simulation while the continuing train increases its `length`, `personCapacity`, `containerCapacity`, and `mass` according to the joining train.
 The following conditions must be met for the joining operation to take place:
 
 - the continuing train has fulfilled its stopping duration (defined by attributes `duration` and `until`)
