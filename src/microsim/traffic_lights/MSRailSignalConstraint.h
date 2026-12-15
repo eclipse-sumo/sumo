@@ -21,6 +21,7 @@
 #include <config.h>
 
 #include <utils/common/Parameterised.h>
+#include <utils/common/StringUtils.h>
 #include <microsim/MSMoveReminder.h>
 
 // ===========================================================================
@@ -68,6 +69,14 @@ public:
     }
 
     virtual const SUMOVehicle* getFoe() const {
+        return nullptr;
+    }
+
+    virtual const std::string& getFoeTripID() const {
+        return StringUtils::emptyString;
+    }
+
+    virtual const MSRailSignal* getFoeSignal() const {
         return nullptr;
     }
 
@@ -168,6 +177,14 @@ public:
     std::string getDescription() const;
 
     const SUMOVehicle* getFoe() const;
+
+    const std::string& getFoeTripID() const {
+        return myTripId;
+    }
+
+    const MSRailSignal* getFoeSignal() const {
+        return myFoeSignal;
+    }
 
     class PassedTracker : public MSMoveReminder {
     public:

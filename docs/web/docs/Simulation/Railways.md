@@ -722,19 +722,26 @@ By setting option **--railsignal-block-output FILE**, an output file that contai
 
 ## railsignal-vehicle-output
 
-By setting option **--railsignal-vehicle-output FILE**, an output file that contains occupancy information for every driveway is written.
-This file provides the times whenever a vehicle has entered or left a driveway.
+By setting option **--railsignal-vehicle-output FILE**, an output file that contains occupancy and conflict resolution information for every driveway is written.
+This file records vehicle entries, exits, and conflict resolutions where a train must yield to a foe train wanting to enter a conflicting block.
 
 | Element / Attribute Name  | Value Type                                | Description                            |
 | -------------------- | --------------------------------------------------- | -------------------------------------- |
-| driveWay / **id**    | id (string)                                         | The driveWay to which the following `<entry>` and `<exit>` elements apply
-| subDriveWay / **id** | id (string)                                         | The driveWay to which the following `<entry>` and `<exit>` elements apply
+| driveWay / **id**    | id (string)                                         | The driveWay to which the following `<entry>`, `<exit>`, and `<conflict>` elements apply |
+| subDriveWay / **id** | id (string)                                         | The driveWay to which the following `<entry>` and `<exit>` elements apply |
 | entry / **id**       | id (string)                                         | The id of the vehicle that entered the driveway  |
 | entry / time         | float or HH:MM:SS                                   | The time at which the vehicle entered the driveWay |
 | entry / reason       | string                                              | The reason for entering the driveWay |
 | exit / **id**        | id (string)                                         | The id of the vehicle that left the driveway  |
 | exit / time          | float or HH:MM:SS                                   | The time at which the vehicle left the driveWay |
 | exit / reason        | string                                              | The reason for leaving the driveWay |
+| conflict / **id**    | id (string)                                         | The id of the vehicle that had to yield at the signal |
+| conflict / time      | float or HH:MM:SS                                   | The time at which the conflict was first resolved |
+| conflict / foe       | id (string)                                         | The id (or tripId) of the foe vehicle that received priority |
+| conflict / foeDriveWay | id (string)                                       | The driveway id of the priority foe for link conflicts (omitted for constraint conflicts) |
+| conflict / foeSignal | id (string)                                         | The rail signal id of the foe for constraint conflicts (omitted for link conflicts) |
+| conflict / delay     | float or HH:MM:SS                                   | The estimated delay caused to the yielding vehicle by this conflict |
+| conflict / reason    | string                                              | The resolution criterion (`arrivalSpeedBraking`, `arrivalTime`, `speed`, `distance`, `waitingTime`, `numericalID`, or the rail signal constraint tag such as `predecessor`, `bidiPredecessor`, `foeInsertion`) |
 
 ## railsignal state output
 

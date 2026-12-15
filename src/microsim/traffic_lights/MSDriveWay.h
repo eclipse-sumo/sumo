@@ -15,7 +15,7 @@
 /// @author  Jakob Erdmann
 /// @date    December 2021
 ///
-// A sequende of rail tracks (lanes) that may be used as a "set route" (Fahrstraße)
+// A sequende of rail tracks (lanes) that may be used as a "set route" (Fahrstrasse)
 /****************************************************************************/
 #pragma once
 #include <config.h>
@@ -31,6 +31,7 @@
 class SUMOVehicle;
 class MSLane;
 class MSRailSignal;
+class MSRailSignalConstraint;
 
 // ===========================================================================
 // class definitions
@@ -51,6 +52,27 @@ public:
         bool isEntry;
         std::string id;
         Notification reason;
+    };
+
+    struct ConflictEvent {
+        ConflictEvent(SUMOTime _time, SUMOTime _expectedArrival, const std::string& _id,
+                      const std::string& _foe, const std::string& _foeKey,
+                      const std::string& _foeDriveWay, const std::string& _foeSignal,
+                      const std::string& _reason) :
+            time(_time), expectedArrival(_expectedArrival), lastBlockedTime(_time),
+            delay(0), resolved(false), id(_id), foe(_foe), foeKey(_foeKey),
+            foeDriveWay(_foeDriveWay), foeSignal(_foeSignal), reason(_reason) {}
+        SUMOTime time;
+        SUMOTime expectedArrival;
+        SUMOTime lastBlockedTime;
+        SUMOTime delay;
+        bool resolved;
+        std::string id;
+        std::string foe;
+        std::string foeKey;
+        std::string foeDriveWay;
+        std::string foeSignal;
+        std::string reason;
     };
 
     /*  The driveways (Fahrstrassen) for each link index of MSRailSignal
@@ -109,6 +131,9 @@ public:
 
     /// @brief attempt reserve this driveway for the given vehicle
     bool reserve(const Approaching& closest, MSEdgeVector& occupied);
+
+    /// @brief record a conflict caused by a rail signal constraint
+    void recordConstraintConflict(const Approaching& veh, const MSRailSignalConstraint* constraint);
 
     /// @brief Write block items for this driveway
     void writeBlocks(OutputDevice& od) const;
@@ -198,7 +223,7 @@ public:
     static bool hasRS(const MSEdge* cur, const MSEdge* next);
 
     /// @brief Whether veh must yield to the foe train
-    static bool mustYield(const Approaching& veh, const Approaching& foe);
+    static bool mustYield(const Approaching& veh, const Approaching& foe, std::string* reason = nullptr);
 
     /// @brief construct a new driveway by searching along the given route until all block structures are found
     static MSDriveWay* buildDriveWay(const std::string& id, const MSLink* link, MSRouteIterator first, MSRouteIterator end);
@@ -274,7 +299,18 @@ protected:
     std::vector<MSLink*> myConflictLinks;
 
     /// @brief Whether the approaching vehicle is prevent from driving by another vehicle approaching the given link
-    bool hasLinkConflict(const Approaching& closest, const MSLink* foeLink) const;
+    bool hasLinkConflict(const Approaching& closest, const MSLink* foeLink);
+
+    /// @brief Record a conflict resolution for railsignal-vehicle-output
+    void recordConflict(const Approaching& veh, const std::string& foeID, const std::string& foeKey,
+                        const std::string& foeDriveWayID, const std::string& foeSignalID,
+                        const std::string& reason);
+
+    /// @brief Update the last blocked time for an active conflict of vehID
+    void updateActiveConflict(const std::string& vehID);
+
+    /// @brief Side-effect-free check whether any foe driveway or deadlock group is occupied
+    bool hasOccupiedFoe(const SUMOVehicle* ego) const;
 
     /// @brief Whether this driveway (route) overlaps with the given one
     bool overlap(const MSDriveWay& other) const;
@@ -385,6 +421,8 @@ private:
     std::set<SUMOVehicle*, ComparatorNumericalIdLess> myTrains;
 
     std::vector<VehicleEvent> myVehicleEvents;
+    std::vector<ConflictEvent> myConflictEvents;
+    std::map<std::string, int> myActiveConflicts;
     std::vector<MSDriveWay*> myFoes;
     std::map<const MSDriveWay*, std::vector<Siding>, ComparatorNumericalIdLess> mySidings;
     std::vector<std::set <const MSDriveWay*, ComparatorNumericalIdLess> > myDeadlocks;
