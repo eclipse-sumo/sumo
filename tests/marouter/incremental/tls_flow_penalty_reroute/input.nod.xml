@@ -1,0 +1,10 @@
+<nodes>
+    <node id="orig" x="0" y="0" type="priority"/>
+    <node id="split" x="100" y="0" type="priority"/>
+    <node id="tl" x="300" y="100" type="traffic_light"/>
+    <node id="cross_s" x="300" y="50" type="priority"/>
+    <node id="cross_n" x="300" y="150" type="priority"/>
+    <node id="unreg" x="300" y="-100" type="priority"/>
+    <node id="merge" x="500" y="0" type="priority"/>
+    <node id="dest" x="600" y="0" type="priority"/>
+</nodes>

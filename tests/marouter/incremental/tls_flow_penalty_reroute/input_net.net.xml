@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15T07:21:04.873167+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c1429
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input.nod.xml"/>
+        <edge-files value="input.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="input_net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,100.00" convBoundary="0.00,0.00,600.00,250.00" origBoundary="0.00,-100.00,600.00,150.00" projParameter="!"/>
+
+    <edge id="bot1" from="split" to="unreg" priority="1">
+        <lane id="bot1_0" index="0" speed="15.00" length="223.61" shape="108.59,90.34 297.85,-4.29"/>
+        <lane id="bot1_1" index="1" speed="15.00" length="223.61" shape="110.02,93.20 299.28,-1.43"/>
+    </edge>
+    <edge id="bot2" from="unreg" to="merge" priority="1">
+        <lane id="bot2_0" index="0" speed="15.00" length="223.61" shape="302.15,-4.29 493.65,91.46"/>
+        <lane id="bot2_1" index="1" speed="15.00" length="223.61" shape="300.72,-1.43 492.22,94.32"/>
+    </edge>
+    <edge id="cross_in" from="cross_s" to="tl" priority="1">
+        <lane id="cross_in_0" index="0" speed="15.00" length="50.00" shape="301.60,150.00 301.60,187.24"/>
+    </edge>
+    <edge id="cross_out" from="tl" to="cross_n" priority="1">
+        <lane id="cross_out_0" index="0" speed="15.00" length="50.00" shape="301.60,207.58 301.60,250.00"/>
+    </edge>
+    <edge id="in" from="orig" to="split" priority="1">
+        <lane id="in_0" index="0" speed="15.00" length="100.00" shape="0.00,95.20 88.84,95.20"/>
+        <lane id="in_1" index="1" speed="15.00" length="100.00" shape="0.00,98.40 88.84,98.40"/>
+    </edge>
+    <edge id="out" from="merge" to="dest" priority="1">
+        <lane id="out_0" index="0" speed="15.00" length="100.00" shape="503.01,95.20 600.00,95.20"/>
+        <lane id="out_1" index="1" speed="15.00" length="100.00" shape="503.01,98.40 600.00,98.40"/>
+    </edge>
+    <edge id="top1" from="split" to="tl" priority="1">
+        <lane id="top1_0" index="0" speed="15.00" length="223.61" shape="110.02,99.64 295.71,192.49"/>
+        <lane id="top1_1" index="1" speed="15.00" length="223.61" shape="108.59,102.50 294.28,195.35"/>
+    </edge>
+    <edge id="top1_rev" from="tl" to="split" priority="1">
+        <lane id="top1_rev_0" index="0" speed="15.00" length="223.61" shape="292.84,198.21 107.16,105.37"/>
+    </edge>
+    <edge id="top2" from="tl" to="merge" priority="1">
+        <lane id="top2_0" index="0" speed="15.00" length="223.61" shape="307.49,190.89 492.22,98.52"/>
+        <lane id="top2_1" index="1" speed="15.00" length="223.61" shape="308.92,193.75 493.65,101.39"/>
+    </edge>
+
+    <tlLogic id="tl" type="static" programID="0" offset="0">
+        <phase duration="42" state="GGGrrrr"/>
+        <phase duration="3"  state="yyyrrrr"/>
+        <phase duration="42" state="rrrGGGG"/>
+        <phase duration="3"  state="rrryyyy"/>
+    </tlLogic>
+
+    <junction id="cross_n" type="dead_end" x="300.00" y="250.00" incLanes="cross_out_0" intLanes="" shape="303.20,250.00 300.00,250.00"/>
+    <junction id="cross_s" type="dead_end" x="300.00" y="150.00" incLanes="" intLanes="" shape="300.00,150.00 303.20,150.00"/>
+    <junction id="dest" type="dead_end" x="600.00" y="100.00" incLanes="out_0 out_1" intLanes="" shape="600.00,93.60 600.00,100.00"/>
+    <junction id="merge" type="priority" x="500.00" y="100.00" incLanes="bot2_0 bot2_1 top2_0 top2_1" intLanes="" shape="503.01,100.00 503.01,93.60 499.62,93.14 498.50,92.60 497.43,91.88 496.13,91.02 494.37,90.03 491.50,95.75 492.10,96.20 492.17,96.42 492.10,96.65 491.88,96.87 491.50,97.09 494.37,102.82 497.40,101.18 498.51,100.65 499.65,100.28 501.07,100.07">
+        <request index="0" response="0000" foes="1100"/>
+        <request index="1" response="0000" foes="1100"/>
+        <request index="2" response="0011" foes="0011"/>
+        <request index="3" response="0011" foes="0011"/>
+    </junction>
+    <junction id="orig" type="dead_end" x="0.00" y="100.00" incLanes="" intLanes="" shape="0.00,100.00 0.00,93.60"/>
+    <junction id="split" type="priority" x="100.00" y="100.00" incLanes="top1_rev_0 in_0 in_1" intLanes="" shape="106.44,106.80 110.73,98.21 109.14,97.02 108.94,96.42 109.14,95.83 109.74,95.23 110.73,94.63 107.87,88.91 104.10,90.78 101.22,92.07 98.75,92.90 96.18,93.36 93.05,93.56 88.84,93.60 88.84,100.00 92.84,100.21 95.72,100.83 98.02,101.82 100.22,103.16 102.86,104.83">
+        <request index="0" response="111100" foes="111100"/>
+        <request index="1" response="110000" foes="110000"/>
+        <request index="2" response="000000" foes="000001"/>
+        <request index="3" response="000000" foes="000001"/>
+        <request index="4" response="000000" foes="000011"/>
+        <request index="5" response="000000" foes="000011"/>
+    </junction>
+    <junction id="tl" type="traffic_light" x="300.00" y="200.00" incLanes="cross_in_0 top1_0 top1_1" intLanes="" shape="300.00,207.58 303.20,207.58 303.38,204.68 303.92,202.12 304.81,199.89 306.06,197.99 307.67,196.42 309.64,195.18 306.78,189.46 304.79,190.01 304.09,189.80 303.60,189.27 303.30,188.42 303.20,187.24 300.00,187.24 299.60,190.16 299.11,191.00 298.41,191.43 297.52,191.45 296.42,191.06 292.13,199.64 294.53,200.96 296.50,202.27 298.03,203.59 299.13,204.92 299.78,206.25">
+        <request index="0" response="0000000" foes="0011000"/>
+        <request index="1" response="0000000" foes="0111000"/>
+        <request index="2" response="0000000" foes="1111000"/>
+        <request index="3" response="0000111" foes="0000111"/>
+        <request index="4" response="0000111" foes="0000111"/>
+        <request index="5" response="0000110" foes="0000110"/>
+        <request index="6" response="0000100" foes="0000100"/>
+    </junction>
+    <junction id="unreg" type="priority" x="300.00" y="0.00" incLanes="bot1_0 bot1_1" intLanes="" shape="300.00,0.00 302.86,-5.72 300.95,-6.36 300.00,-6.44 299.05,-6.36 298.09,-6.12 297.14,-5.72">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+
+    <connection from="bot1" to="bot2" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from="bot1" to="bot2" fromLane="1" toLane="1" dir="l" state="M"/>
+    <connection from="bot2" to="out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="bot2" to="out" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="cross_in" to="top2" fromLane="0" toLane="0" tl="tl" linkIndex="0" dir="r" state="O"/>
+    <connection from="cross_in" to="cross_out" fromLane="0" toLane="0" tl="tl" linkIndex="1" dir="s" state="O"/>
+    <connection from="cross_in" to="top1_rev" fromLane="0" toLane="0" tl="tl" linkIndex="2" dir="l" state="O"/>
+    <connection from="in" to="bot1" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from="in" to="bot1" fromLane="1" toLane="1" dir="R" state="M"/>
+    <connection from="in" to="top1" fromLane="1" toLane="0" dir="s" state="M"/>
+    <connection from="in" to="top1" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="top1" to="top2" fromLane="0" toLane="0" tl="tl" linkIndex="3" dir="r" state="o"/>
+    <connection from="top1" to="top2" fromLane="1" toLane="1" tl="tl" linkIndex="4" dir="r" state="o"/>
+    <connection from="top1" to="cross_out" fromLane="1" toLane="0" tl="tl" linkIndex="5" dir="l" state="o"/>
+    <connection from="top1" to="top1_rev" fromLane="1" toLane="0" tl="tl" linkIndex="6" dir="t" state="o"/>
+    <connection from="top1_rev" to="bot1" fromLane="0" toLane="1" dir="l" state="m"/>
+    <connection from="top1_rev" to="top1" fromLane="0" toLane="1" dir="t" state="m"/>
+    <connection from="top2" to="out" fromLane="0" toLane="0" dir="s" state="m"/>
+    <connection from="top2" to="out" fromLane="1" toLane="1" dir="s" state="m"/>
+
+</net>

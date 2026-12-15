@@ -1,0 +1,2 @@
+-m input_od_vm.fma -n input_net.net.xml -a input_taz.taz.xml,input_additional.add.xml --output routes.rou.xml
+--begin 3600 --end 7200 --capacities.tls-flow-penalty 20 --netload-output aggregated.xml
