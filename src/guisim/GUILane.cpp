@@ -538,7 +538,7 @@ GUILane::drawLane2LaneConnections(double exaggeration, bool s2) const {
         glVertex2d(p1.x(), p1.y());
         glVertex2d(p2.x(), p2.y());
         glEnd();
-        GLHelper::drawTriangleAtEnd(Position(p1.x(), p1.y()), Position(p2.x(), p2.y()), (double) .4, (double) .2);
+        GLHelper::drawTriangleAtEnd(p1, p2, (double) .4, (double) .2);
     }
 }
 
