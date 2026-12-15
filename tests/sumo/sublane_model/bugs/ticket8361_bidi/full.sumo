@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-15T01:01:55.306547+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-15T01:04:04.839083+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -95,10 +95,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <lane id=":J1_0_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="60.00" vehicle_count="0"/>
             </edge>
             <edge id="-E0" traveltime="123.46">
-                <lane id="-E0_0" CO="0.20" CO2="1592.10" NOx="0.62" PMx="0.11" HC="0.00" noise="57.79" fuel="516.15" electricity="0.00" maxspeed="13.89" meanspeed="4.05" occupancy="1.02" vehicle_count="1"/>
+                <lane id="-E0_0" CO="0.20" CO2="1592.10" NOx="0.62" PMx="0.11" HC="0.00" noise="57.79" fuel="516.15" electricity="0.00" maxspeed="13.89" meanspeed="4.05" occupancy="0.01" vehicle_count="1"/>
             </edge>
             <edge id="E0" traveltime="500000.00">
-                <lane id="E0_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.04" vehicle_count="0"/>
+                <lane id="E0_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.02" vehicle_count="0"/>
             </edge>
         </edges>
         <tls/>
@@ -115,10 +115,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <lane id=":J1_0_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="19.50" vehicle_count="0"/>
             </edge>
             <edge id="-E0" traveltime="123.46">
-                <lane id="-E0_0" CO="0.20" CO2="1592.10" NOx="0.62" PMx="0.11" HC="0.00" noise="57.79" fuel="516.15" electricity="0.00" maxspeed="13.89" meanspeed="4.05" occupancy="1.02" vehicle_count="1"/>
+                <lane id="-E0_0" CO="0.20" CO2="1592.10" NOx="0.62" PMx="0.11" HC="0.00" noise="57.79" fuel="516.15" electricity="0.00" maxspeed="13.89" meanspeed="4.05" occupancy="0.02" vehicle_count="1"/>
             </edge>
             <edge id="E0" traveltime="500000.00">
-                <lane id="E0_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.04" vehicle_count="0"/>
+                <lane id="E0_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.02" vehicle_count="0"/>
             </edge>
         </edges>
         <tls/>

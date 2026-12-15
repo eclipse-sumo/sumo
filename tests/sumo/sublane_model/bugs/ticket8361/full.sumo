@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-15T01:01:50.605189+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-15T01:04:02.269882+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -163,7 +163,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <data timestep="3.00">
         <vehicles>
             <vehicle id="v_lc" eclass="HBEFA4/PC_petrol_Euro-4" CO2="1613.94" CO="0.38" HC="0.00" NOx="0.62" PMx="0.13" fuel="523.23" electricity="0.00" noise="58.34" route="!v_lc" type="t_lc" waiting="0.00" lane="e2_1" pos="12.90" speed="5.00" angle="86.43" x="62.90" y="-1.60"/>
-            <vehicle id="v_uturn" eclass="HBEFA4/PC_petrol_Euro-4" CO2="1583.73" CO="0.15" HC="0.00" NOx="0.61" PMx="0.10" fuel="513.44" electricity="0.00" noise="57.57" route="!v_uturn" type="t_uturn" waiting="0.00" lane="-e2_1" pos="2.63" speed="3.65" angle="305.56" x="97.37" y="0.90"/>
+            <vehicle id="v_uturn" eclass="HBEFA4/PC_petrol_Euro-4" CO2="1583.73" CO="0.15" HC="0.00" NOx="0.61" PMx="0.10" fuel="513.44" electricity="0.00" noise="57.57" route="!v_uturn" type="t_uturn" waiting="0.00" lane="-e2_1" pos="2.63" speed="3.65" angle="3.39" x="97.37" y="0.90"/>
         </vehicles>
         <edges>
             <edge id=":A_0" traveltime="1.28">
@@ -194,7 +194,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             </edge>
             <edge id="e2" traveltime="5.29">
                 <lane id="e2_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
-                <lane id="e2_1" CO="0.38" CO2="1613.94" NOx="0.62" PMx="0.13" HC="0.00" noise="58.34" fuel="523.23" electricity="0.00" maxspeed="13.89" meanspeed="5.00" occupancy="0.24" vehicle_count="1"/>
+                <lane id="e2_1" CO="0.38" CO2="1613.94" NOx="0.62" PMx="0.13" HC="0.00" noise="58.34" fuel="523.23" electricity="0.00" maxspeed="13.89" meanspeed="5.00" occupancy="0.29" vehicle_count="1"/>
             </edge>
         </edges>
         <tls/>
