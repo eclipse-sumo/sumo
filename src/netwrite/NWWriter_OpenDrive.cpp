@@ -803,7 +803,12 @@ NWWriter_OpenDrive::writeGeomSmooth(const PositionVector& shape, double speed, O
     assert(shape.size() > 2);
     // add intermediate points wherever there is a strong angular change between long segments
     // assume the geometry is simplified so as not to contain consecutive colinear points
-    PositionVector shape2 = shape;
+    PositionVector shape2;
+    shape2.push_back(shape.front());
+    // mark corner cutout segments so they are never misclassified as straight lines
+    std::vector<bool> isCurveSeg;
+    bool cutEnd = false;
+    bool prevCut = false;
     double maxAngleDiff = 0;
     double offset = 0;
     for (int j = 1; j < (int)shape.size() - 1; ++j) {
@@ -823,14 +828,34 @@ NWWriter_OpenDrive::writeGeomSmooth(const PositionVector& shape, double speed, O
         if (dAngle > straightThresh
                 && (length1 > longThresh || j == 1)
                 && (length2 > longThresh || j == (int)shape.size() - 2)) {
-            // NBNode::bezierControlPoints checks for minimum length of POSITION_EPS so we make sure there is no instability
-            shape2.insertAtClosest(shape.positionAtOffset2D(offset + length1 - MIN2(length1 - 2 * POSITION_EPS, curveCutout)), false);
-            shape2.insertAtClosest(shape.positionAtOffset2D(offset + length1 + MIN2(length2 - 2 * POSITION_EPS, curveCutout)), false);
-            shape2.removeClosest(p1);
+            if (j > 1 || length1 > curveCutout + 2 * POSITION_EPS) {
+                if (prevCut && length1 <= 2 * curveCutout + 2 * POSITION_EPS) {
+                    // merge closely spaced cutout points between consecutive curves at the midpoint
+                    shape2.back() = shape.positionAtOffset2D(offset + length1 / 2);
+                } else {
+                    shape2.push_back(shape.positionAtOffset2D(offset + length1 - curveCutout));
+                    isCurveSeg.push_back(false);
+                }
+            }
+            if (j == (int)shape.size() - 2 && length2 <= curveCutout + 2 * POSITION_EPS) {
+                // omit short anchoring line at end; final tangent comes from shape
+                cutEnd = true;
+            } else {
+                shape2.push_back(shape.positionAtOffset2D(offset + length1 + curveCutout));
+                isCurveSeg.push_back(true);
+            }
+            prevCut = true;
+        } else {
+            shape2.push_back(p1);
+            isCurveSeg.push_back(false);
+            prevCut = false;
         }
         offset += length1;
     }
+    shape2.push_back(shape.back());
+    isCurveSeg.push_back(cutEnd);
     const int numPoints = (int)shape2.size();
+    assert((int)isCurveSeg.size() == numPoints - 1);
 #ifdef DEBUG_SMOOTH_GEOM
     if (DEBUGCOND) {
         std::cout << " n=" << numPoints << " shape2=" << toString(shape2) << "\n";
@@ -847,6 +872,16 @@ NWWriter_OpenDrive::writeGeomSmooth(const PositionVector& shape, double speed, O
         return ok;
     }
 
+    auto isLine = [&](int segIdx) -> bool {
+        if (isCurveSeg[segIdx]) {
+            return false;
+        }
+        if (segIdx == 0 || segIdx == numPoints - 2) {
+            return true;
+        }
+        return shape2[segIdx].distanceTo2D(shape2[segIdx + 1]) >= longThresh;
+    };
+
     // write the long segments as lines, short segments as curves
     offset = 0;
     for (int j = 0; j < numPoints - 1; ++j) {
@@ -856,7 +891,7 @@ NWWriter_OpenDrive::writeGeomSmooth(const PositionVector& shape, double speed, O
         line.push_back(p0);
         line.push_back(p1);
         const double lineLength = line.length2D();
-        if (lineLength >= longThresh) {
+        if (isLine(j)) {
             offset = writeGeomLines(line, device, elevationDevice, offset);
 #ifdef DEBUG_SMOOTH_GEOM
             if (DEBUGCOND) {
@@ -867,12 +902,16 @@ NWWriter_OpenDrive::writeGeomSmooth(const PositionVector& shape, double speed, O
             // find control points
             PositionVector begShape;
             PositionVector endShape;
-            if (j == 0 || j == numPoints - 2) {
-                // keep the angle of the first/last segment but end at the front of the shape
-                begShape = line;
+            if (j == 0) {
+                // curve starts at shape.front(): anchor tangent to the initial edge segment
+                begShape.push_back(shape[0]);
+                begShape.push_back(shape[1]);
                 begShape.add(p0 - begShape.back());
-            } else if (j == 1 || p0.distanceTo2D(shape2[j - 1]) > longThresh) {
-                // use the previous segment if it is long or the first one
+                if (begShape.length2D() < 2 * POSITION_EPS) {
+                    begShape.extrapolate2D(2 * POSITION_EPS, true);
+                }
+            } else if (isLine(j - 1)) {
+                // use the previous segment if it is a line
                 begShape.push_back(shape2[j - 1]);
                 begShape.push_back(p0);
             } else {
@@ -882,12 +921,18 @@ NWWriter_OpenDrive::writeGeomSmooth(const PositionVector& shape, double speed, O
                 begShape.add(p0 - begShape.back());
             }
 
-            if (j == 0 || j == numPoints - 2) {
-                // keep the angle of the first/last segment but start at the end of the shape
-                endShape = line;
+            if (j == numPoints - 2) {
+                // curve ends at shape.back(): anchor tangent to the final edge segment
+                endShape.push_back(shape[-2]);
+                endShape.push_back(shape[-1]);
                 endShape.add(p1 - endShape.front());
-            } else if (j == numPoints - 3 || p1.distanceTo2D(shape2[j + 2]) > longThresh) {
-                // use the next segment if it is long or the final one
+                if (endShape.length2D() < 2 * POSITION_EPS) {
+                    endShape = endShape.reverse();
+                    endShape.extrapolate2D(2 * POSITION_EPS, true);
+                    endShape = endShape.reverse();
+                }
+            } else if (isLine(j + 1)) {
+                // use the next segment if it is a line
                 endShape.push_back(p1);
                 endShape.push_back(shape2[j + 2]);
             } else {
