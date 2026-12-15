@@ -1,0 +1,19 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="DEFAULT_CONTAINERTYPE" speedDev="0"/>
+    <container id="c_container_pos" depart="0" departPos="100">
+        <tranship edges="beg end" speed="2" arrivalPos="200"/>
+    </container>
+    <container id="c_container_neg" depart="0" departPos="-50">
+        <tranship edges="beg end" speed="2" arrivalPos="200"/>
+    </container>
+    <container id="c_container_random" depart="0" departPos="random">
+        <tranship edges="beg end" speed="2" arrivalPos="200"/>
+    </container>
+    <container id="c_tranship_deprecated" depart="0" departPos="100">
+        <tranship edges="beg end" speed="2" departPos="250" arrivalPos="200"/>
+    </container>
+    <container id="c_subsequent_tranship" depart="0" departPos="100">
+        <tranship edges="beg middle" speed="2" arrivalPos="300"/>
+        <tranship edges="middle end" speed="2" departPos="400" arrivalPos="200"/>
+    </container>
+</routes>
