@@ -27,6 +27,7 @@ due to many data fields being optional in railML, heuristical post-processing is
 6. optionally filter the stops loaded by the final simulation
 """
 
+import copy
 import os
 import subprocess
 import sys
@@ -39,9 +40,11 @@ import railml_importTimetable
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
+import railml_common
 
 SUMO = sumolib.checkBinary("sumo")
 PATCHPRIOS = os.path.join(os.environ['SUMO_HOME'], 'tools', 'net', 'patchRailPriorities.py')
+
 
 def write_used_stops(stop_file, route_file, output_file):
     used_stop_ids = set()
@@ -68,22 +71,25 @@ def write_used_stops(stop_file, route_file, output_file):
 
 if __name__ == "__main__":
 
-    op = sumolib.options.ArgumentParser(description="Import a railML scenario as a SUMO simulation")
+    # the infrastructure and timetable parsers share some options (e.g. -o), the last parent wins
+    op = sumolib.options.ArgumentParser(
+        description="Import a railML scenario as a SUMO simulation",
+        allowed_programs=['duarouter'],
+        parents=[railml_importTimetable.get_parser(output_required=False, date_default="first", add_help=False),
+                 railml_importInfrastructure.get_parser(add_help=False)],
+        conflict_handler="resolve")
+    railml_common.addCommonOptions(op)
     op.add_argument("--discard-unused-stops", action="store_true", category="output",
                     help="omit stops not used by the final train routes")
     op.add_argument("--run", action="store_true",
                     help="execute the scenario")
-    op.add_argument("--date", category="input", default="first",
-                     help="define the day(s) to import: 'YYYYMMDD', a range 'YYYYMMDD-YYYYMMDD', "
-                     "'first' (first day), 'firstWeek' (up to seven days from the first day) or 'all' (mandatory)")
     try:
-        options, remaining_args = op.parse_known_args()
+        options = op.parse_args()
     except (NotImplementedError, ValueError) as e:
         print(e, file=sys.stderr)
         sys.exit(1)
 
-    infra_opts, remaining_args = railml_importInfrastructure.get_options(remaining_args, only_known=True)
-    infra_opts.bidi = True
+    infra_opts = railml_importInfrastructure.process_options(copy.copy(options))
     infra_opts.stopReversals = True
     infra_opts.waypoints = True
     infra_opts.allParams = True
@@ -93,19 +99,18 @@ if __name__ == "__main__":
               "Try the --verbose option to output more details on the failure.")
         sys.exit(1)
 
-    # all options that are already consumed by importer.py or railml_importInfrastructure must be set again
-    common_opts = infra_opts.infile + ["--date", options.date]
-    if infra_opts.verbose:
-        common_opts += ["-v"]
-    if infra_opts.waypoints:
-        common_opts += ["--waypoints"]
+    def timetable_options(net, output, validate):
+        tt = copy.copy(options)
+        tt.waypoints = True
+        tt.netFile = net
+        tt.stopFiles = infra_opts.stp
+        tt.output = output
+        tt.writeRoutes = True
+        tt.noValidate = options.noValidate or not validate
+        return railml_importTimetable.process_options(tt)
 
     vehroutes = infra_opts.basename + ".rou.xml"
-    tt_Args = remaining_args + common_opts + ["-n", infra_opts.net, "-a", infra_opts.stp, "-o", vehroutes,
-                               "--write-routes"]
-
-    tt_opts = railml_importTimetable.get_options(tt_Args, True)
-    tt_opts.waypoints = True
+    tt_opts = timetable_options(infra_opts.net, vehroutes, True)
     prio_factor = 5 if tt_opts.rpFactor is None else tt_opts.rpFactor
 
     if not railml_importTimetable.main(tt_opts):
@@ -115,19 +120,15 @@ if __name__ == "__main__":
 
     # compute preferred directions (new network)
     prioNet = sumolib.miscutils.getBaseName(infra_opts.net) + '_prios.net.xml'
-    if subprocess.call([sys.executable, PATCHPRIOS, "-n", infra_opts.net, "-s", infra_opts.stp,
-                        "-r", vehroutes, "-o", prioNet]) != 0:
+    if subprocess.call([sys.executable, PATCHPRIOS, "-n", infra_opts.net,
+                        "-s", infra_opts.stp, "-r", vehroutes, "-o", prioNet]) != 0:
         sys.exit("Error: Could not assign preferred directions to the rail network.")
 
     # import timetable again
     vehroutes2 = infra_opts.basename + "2.rou.xml"
-    tt_args2 = remaining_args + common_opts + ["-n", prioNet, "-a", infra_opts.stp, "-o", vehroutes2,
-                               "--write-routes",
-                               "--no-validate"]  # having warning on the first round is sufficient
-    if tt_opts.rpFactor is None:
-        tt_args2 += ['--priority-factor', str(prio_factor)]
-    tt_opts2 = railml_importTimetable.get_options(tt_args2, True)
-    tt_opts2.waypoints = True
+    # having warning on the first round is sufficient
+    options.rpFactor = prio_factor
+    tt_opts2 = timetable_options(prioNet, vehroutes2, False)
     railml_importTimetable.ROUTE_COSTS.clear()
     if not railml_importTimetable.main(tt_opts2):
         sys.exit("Error: Could not route the final timetable on the updated rail network.")
@@ -151,4 +152,3 @@ if __name__ == "__main__":
 
     if options.run:
         subprocess.call([SUMO, "-c", config, "-t", "--stop-output", "stopinfo.xml"])
-

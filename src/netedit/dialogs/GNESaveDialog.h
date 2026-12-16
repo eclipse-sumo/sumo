@@ -30,11 +30,11 @@ class GNESaveDialog : public GNEDialog {
 
 public:
     /// @brief Constructor
-    GNESaveDialog(GNEApplicationWindow* applicationWindow, const std::string& elementTypes);
+    GNESaveDialog(GNEApplicationWindow* applicationWindow, const std::string& title);
 
     /// @brief Constructor with parent dialog
     GNESaveDialog(GNEApplicationWindow* applicationWindow, GNEDialog* parentDialog,
-                  const std::string& elementTypes);
+                  const std::string& title);
 
     /// @brief Destructor
     ~GNESaveDialog();
@@ -54,7 +54,7 @@ protected:
 
 private:
     /// @brief builder
-    void builder(const std::string& elementTypes);
+    void builder();
 
     /// @brief Invalidated copy constructor.
     GNESaveDialog(const GNESaveDialog&) = delete;

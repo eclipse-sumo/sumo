@@ -395,6 +395,41 @@ def discover_direction(routes, trips, stop_times):
     return pd.merge(trips, groupedStopTimes[['trip_id', 'direction_id']], on='trip_id', how='left')
 
 
+def get_bbox_filter(net, bbox=None):
+    if bbox:
+        west, south, east, north = bbox
+        if west > east or south > north:
+            return lambda lon, lat: [False] * len(lon)
+        corners = [net.convertLonLat2XY(lon, lat) for lon, lat in
+                   ((west, south), (west, north), (east, south), (east, north))]
+        x, y = zip(*corners)
+        xmin, xmax = min(x), max(x)
+        ymin, ymax = min(y), max(y)
+    else:
+        (xmin, ymin), (xmax, ymax) = net.getBBoxXY()
+
+    def bbox_filter(lon, lat):
+        x, y = net.convertLonLat2XY(lon, lat)
+        return (xmin <= x) & (x <= xmax) & (ymin <= y) & (y <= ymax)
+    return bbox_filter
+
+
+def filter_bbox(data, lon_col, lat_col, options):
+    if data.empty:
+        return data
+    if hasattr(options, 'bboxFilter'):
+        mask = options.bboxFilter(data[lon_col].to_numpy(), data[lat_col].to_numpy())
+        return data[mask]
+    if options.bbox:
+        bbox = options.bbox
+        if isinstance(bbox, str):
+            bbox = [float(coord) for coord in bbox.split(",")]
+        west, south, east, north = bbox
+        return data[(south <= data[lat_col]) & (data[lat_col] <= north) &
+                    (west <= data[lon_col]) & (data[lon_col] <= east)]
+    return data
+
+
 @benchmark
 def filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times, veh_cats=None):
     """
@@ -414,10 +449,7 @@ def filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times, veh_ca
         shapes['shape_pt_lon'] = shapes['shape_pt_lon'].astype(float)
         shapes['shape_pt_sequence'] = shapes['shape_pt_sequence'].astype(float)
 
-        shapes = shapes[(options.bbox[1] <= shapes['shape_pt_lat']) &
-                        (shapes['shape_pt_lat'] <= options.bbox[3]) &
-                        (options.bbox[0] <= shapes['shape_pt_lon']) &
-                        (shapes['shape_pt_lon'] <= options.bbox[2])]
+        shapes = filter_bbox(shapes, 'shape_pt_lon', 'shape_pt_lat', options)
 
     # merge gtfs data from stop_times / trips / routes / stops
     trips_routes = pd.merge(trips_on_day, routes, on='route_id', suffixes=('', '_route'))
@@ -442,10 +474,7 @@ def filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times, veh_ca
     gtfs_data = gtfs_data[keep_cols]
 
     # filter data inside SUMO net by stop location and shape
-    gtfs_data = gtfs_data[(options.bbox[1] <= gtfs_data['stop_lat']) &
-                          (gtfs_data['stop_lat'] <= options.bbox[3]) &
-                          (options.bbox[0] <= gtfs_data['stop_lon']) &
-                          (gtfs_data['stop_lon'] <= options.bbox[2])]
+    gtfs_data = filter_bbox(gtfs_data, 'stop_lon', 'stop_lat', options)
 
     # get list of trips with departure time to allow a sorted output
     trip_list = gtfs_data.loc[gtfs_data.groupby('trip_id').stop_sequence.idxmin()]
@@ -605,11 +634,10 @@ def get_merged_data(options):
     finally:
         gtfsZip.fp.close()
 
-    if options.bbox:
+    if options.bbox or hasattr(options, 'bboxFilter'):
         stops['stop_lat'] = stops['stop_lat'].astype(float)
         stops['stop_lon'] = stops['stop_lon'].astype(float)
-        stops = stops[(options.bbox[1] <= stops['stop_lat']) & (stops['stop_lat'] <= options.bbox[3]) &
-                      (options.bbox[0] <= stops['stop_lon']) & (stops['stop_lon'] <= options.bbox[2])]
+        stops = filter_bbox(stops, 'stop_lon', 'stop_lat', options)
     stop_times['arrival_time'] = stop_times['arrival_time'].map(time2sec)
     stop_times['departure_time'] = stop_times['departure_time'].map(time2sec)
 
