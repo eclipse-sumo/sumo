@@ -1187,8 +1187,7 @@ def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale)
         if not math.isfinite(pos) or not math.isfinite(length):
             continue
         attrs = 'id=%s type="%s"' % (quoteattr(element.id), kind)
-        name = ('        <param key="name" value=%s/>\n' % quoteattr(element.attr_name)
-                if element.attr_name is not None else "")
+        name = ' name="%s"' % quoteattr(element.attr_name) if element.attr_name is not None else ""
         if length > 0:
             exitPos = pos - length if element.dir == "down" else pos + length
             start, end = sorted((pos, exitPos))
@@ -1199,8 +1198,8 @@ def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale)
                 section = (first,) + coords[bisect_right(positions, start):bisect_left(positions, end)] + (last,)
                 if any(coord != first for coord in section):
                     shape = ' '.join(map(writeCoord, section))
-                    fpoi.write('    <poly %s shape="%s" geo="%s" color="80,80,80" fill="false" lineWidth="3">\n'
-                               '%s    </poly>\n' % (attrs, shape, str(useGeo).lower(), name))
+                    fpoi.write('    <poly %s shape="%s" geo="%s" color="80,80,80" fill="false" lineWidth="3"%s/>\n'
+                               % (attrs, shape, str(useGeo).lower(), name))
                     continue
 
         coord = interpolateTrackPosition(pos, positions, coords)
@@ -1208,7 +1207,7 @@ def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale)
             coord = getLonLat(element.geoCoord[0])
         elif vis is not None:
             coord = vis.get(element.id, coord)
-        fpoi.write('    <poi %s %s="%s" %s="%s">\n%s    </poi>\n' %
+        fpoi.write('    <poi %s %s="%s" %s="%s"%s/>\n' %
                    (attrs, poiAttrs[0], coord[0], poiAttrs[1], coord[1], name))
 
 
