@@ -666,6 +666,8 @@ NBEdgeCont::splitAt(NBDistrictCont& dc,
     // build and insert the edges
     NBEdge* one = new NBEdge(firstEdgeName, edge->myFrom, node, edge, geoms.first, noLanesFirstEdge);
     NBEdge* two = new NBEdge(secondEdgeName, node, edge->myTo, edge, geoms.second, noLanesSecondEdge);
+    one->setRoutingType(edge->getRoutingType());
+    two->setRoutingType(edge->getRoutingType());
     if (OptionsCont::getOptions().getBool("output.original-names")) {
         const std::string origID = edge->getLaneStruct(0).getParameter(SUMO_PARAM_ORIGID, edge->getID());
         if (firstEdgeName != origID) {
