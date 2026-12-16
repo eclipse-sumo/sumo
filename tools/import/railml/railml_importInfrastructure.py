@@ -118,7 +118,7 @@ def get_parser(date_default=None, **kwargs):
     op.add_argument("--no-speedchanges", action="store_true", dest="noSpeeds",
                     default=False, help="Do not split tracks at speed changes")
     op.add_argument("--detectors", action="store_true",
-                    default=False, help="write induction loops at train detectors")
+                    default=False, help="write instant induction loops at train detectors")
     op.add_argument("--train-category", dest="trainCategory",
                     help="use the speed of the given train category from the infraAttributes referenced by "
                     "speedChange/@profileRef (use 'max' for the maximum of all defined categories)")
@@ -1858,7 +1858,7 @@ def main(options):
         with sumolib.openz(options.det, 'w') as fdet:
             sumolib.writeXMLHeader(fdet, root="additional", options=options)
             for detID, lane, pos in detectors:
-                fdet.write('    <inductionLoop id=%s lane=%s pos="%s" file=%s friendlyPos="true"/>\n' %
+                fdet.write('    <instantInductionLoop id=%s lane=%s pos="%s" file=%s friendlyPos="true"/>\n' %
                            (quoteattr(detID), quoteattr(lane), pos,
                             quoteattr(os.path.basename(options.basename) + ".detector-output.xml")))
             fdet.write("</additional>\n")
