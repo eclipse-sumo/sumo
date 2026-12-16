@@ -76,7 +76,7 @@ if __name__ == "__main__":
         description="Import a railML scenario as a SUMO simulation",
         allowed_programs=['duarouter'],
         parents=[railml_importTimetable.get_parser(output_required=False, date_default="first", add_help=False),
-                 railml_importInfrastructure.get_parser(add_help=False)],
+                 railml_importInfrastructure.get_parser(date_default="first", add_help=False)],
         conflict_handler="resolve")
     railml_common.addCommonOptions(op)
     op.add_argument("--discard-unused-stops", action="store_true", category="output",
