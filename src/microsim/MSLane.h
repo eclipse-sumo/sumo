@@ -644,6 +644,13 @@ public:
         return myPermissions;
     }
 
+    /** @brief Returns the vehicle class permissions for this lane before temporary modifications
+     * @return This lane's allowed vehicle classes
+     */
+    inline SVCPermissions getOriginalPermissions() const {
+        return myOriginalPermissions;
+    }
+
     /** @brief Returns the vehicle class permissions for changing to the left neighbour lane
      * @return The vehicle classes allowed to change to the left neighbour lane
      */

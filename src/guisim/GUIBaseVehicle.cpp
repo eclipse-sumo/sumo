@@ -269,7 +269,7 @@ GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdShowStops(FXObject*, FXSelector, v
         }
         const MSBaseVehicle& vehicle = static_cast<GUIBaseVehicle*>(myObject)->getVehicle();
         vehicleID = vehicle.getID();
-        nPastStops = vehicle.getPastStops().size();
+        nPastStops = (int)vehicle.getPastStops().size();
         stops.reserve(nPastStops + vehicle.getStops().size());
         for (const auto& stop : vehicle.getPastStops()) {
             stops.emplace_back(stop, TL("Completed"));
@@ -298,14 +298,26 @@ GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdShowStops(FXObject*, FXSelector, v
     table->setEditable(FALSE);
     table->setColumnText(0, TL("Status"));
     for (const auto& column : columns) {
-        table->setColumnText(column.second, toString(column.first).c_str());
+        std::string val = toString(column.first);
+        // shorten long attrs
+        if (column.first == SUMO_ATTR_BOARDING_CLASSES) {
+            val = "b.Cl.";
+        } else if (column.first == SUMO_ATTR_UNBOARDING_CLASSES) {
+            val = "unb.Cl.";
+        }
+        table->setColumnText(column.second, val.c_str());
     }
     table->setColumnText(parametersColumn, TL("Parameters"));
     for (int row = 0; row < (int)stops.size(); row++) {
         table->setRowText(row, toString(row - nPastStops).c_str());
         table->setItemText(row, 0, stops[row].second);
         for (const auto& attr : attributes[row]) {
-            table->setItemText(row, columns.at(attr.first), attr.second.c_str());
+            std::string val = attr.second.c_str();
+            if (val.empty()) {
+                // distinguish empty value from ungiven with a character sequence that would not typically occur
+                val = "\"\"";
+            }
+            table->setItemText(row, columns.at(attr.first), val.c_str());
         }
         table->setItemText(row, parametersColumn, stops[row].first.getParametersStr("=", " | ").c_str());
     }

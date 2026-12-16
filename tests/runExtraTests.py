@@ -76,7 +76,7 @@ def run(suffix, args, guiTests=False, chrouter=True, apps=None, force_gui=False,
             tt = shutil.which("texttest") or "texttest"
     if not logging.root.handlers:
         logging.basicConfig(level=logging.INFO, format="%(message)s")
-    process = subprocess.Popen("%s %s -a %s" % (tt, args, apps), env=env,
+    process = subprocess.Popen('"%s" %s -a %s' % (tt, args, apps), env=env,
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, shell=True)
     with process.stdout:
         for line in process.stdout:
