@@ -64,8 +64,6 @@
 
 // minimum length for a weaving section at a combined on-off ramp
 #define MIN_WEAVE_LENGTH 20.0
-// maximum length for a weaving section at a combined on-off ramp
-#define MAX_WEAVE_LENGTH 500.0
 
 //#define DEBUG_CONNECTION_GUESSING
 //#define DEBUG_SMOOTH_GEOM
@@ -1363,9 +1361,9 @@ NBNode::computeLanes2Lanes() {
             const int out1Lanes = out1->getNumLanes() - out1Offset;
             in->addLane2LaneConnections(inOffset, out1, out1Offset, out1Lanes, NBEdge::Lane2LaneInfoType::COMPUTED, true);
             const OptionsCont& oc = OptionsCont::getOptions();
-            if (deltaLaneSum == 0
-                    && oc.exists("ramps.weave-connections") && oc.getBool("ramps.weave-connections")
-                    && isCombinedOnOffRamp(in, out1, out2, inOffset, out1Offset, out2Offset)) {
+            if (deltaLaneSum == 0 && oc.exists("ramps.weave-connections")
+                    && isCombinedOnOffRamp(in, out1, out2, inOffset, out1Offset, out2Offset,
+                                           oc.getFloat("ramps.weave-connections"))) {
                 in->addLane2LaneConnection(inOffset + out1Lanes, out1, out1Offset + out1Lanes - 1, NBEdge::Lane2LaneInfoType::COMPUTED, true);
             }
             in->addLane2LaneConnections(out1Lanes + inOffset - deltaLaneSum, out2, out2Offset, out2->getNumLanes() - out2Offset, NBEdge::Lane2LaneInfoType::COMPUTED, false);
@@ -1828,8 +1826,8 @@ NBNode::addedLanesRight(NBEdge* out, int addedLanes) const {
 
 bool
 NBNode::isCombinedOnOffRamp(const NBEdge* in, const NBEdge* out1, const NBEdge* out2,
-                            int inOffset, int out1Offset, int out2Offset) const {
-    if (NBNode::isTrafficLight(myType)) {
+                            int inOffset, int out1Offset, int out2Offset, double maxWeaveLength) const {
+    if (maxWeaveLength <= 0 || NBNode::isTrafficLight(myType)) {
         return false;
     }
     const OptionsCont& oc = OptionsCont::getOptions();
@@ -1855,7 +1853,7 @@ NBNode::isCombinedOnOffRamp(const NBEdge* in, const NBEdge* out1, const NBEdge* 
         return false;
     }
     double seen = in->getLoadedLength();
-    if (seen > MAX_WEAVE_LENGTH) {
+    if (seen > maxWeaveLength) {
         return false;
     }
     const NBEdge* curr = in;
@@ -1897,7 +1895,7 @@ NBNode::isCombinedOnOffRamp(const NBEdge* in, const NBEdge* out1, const NBEdge* 
                 return false;
             }
             seen += prev->getLoadedLength();
-            if (seen > MAX_WEAVE_LENGTH) {
+            if (seen > maxWeaveLength) {
                 return false;
             }
             visited.insert(prev);

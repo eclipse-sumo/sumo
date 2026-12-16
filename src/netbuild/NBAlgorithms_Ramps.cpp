@@ -143,12 +143,14 @@ NBRampsComputer::computeRamps(NBNetBuilder& nb, OptionsCont& oc, bool mayAddOrRe
             }
         }
     }
-    if (oc.getBool("ramps.weave-connections")) {
+    const double maxWeaveLength = oc.getFloat("ramps.weave-connections");
+    if (maxWeaveLength > 0) {
         for (const BuiltOffRamp& offRamp : builtOffRamps) {
             if (offRamp.node->getIncomingEdges().size() == 1 && offRamp.node->getOutgoingEdges().size() == 2) {
                 NBEdge* in = offRamp.node->getIncomingEdges()[0];
                 if (in->getStep() < NBEdge::EdgeBuildingStep::LANES2LANES_USER
-                        && offRamp.node->isCombinedOnOffRamp(in, offRamp.ramp, offRamp.highway, 0, 0, 0)) {
+                        && offRamp.node->isCombinedOnOffRamp(in, offRamp.ramp, offRamp.highway,
+                                                             0, 0, 0, maxWeaveLength)) {
                     in->addLane2LaneConnection(offRamp.ramp->getNumLanes(), offRamp.ramp, offRamp.ramp->getNumLanes() - 1,
                                                NBEdge::Lane2LaneInfoType::VALIDATED, true);
                 }
