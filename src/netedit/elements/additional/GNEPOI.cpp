@@ -671,8 +671,8 @@ GNEPOI::drawPOI(const GUIVisualizationSettings& s, const GUIVisualizationSetting
         if (!s.drawForRectangleSelection) {
             const Position namePos = position;
             drawName(namePos, s.scale, s.poiName, s.angle);
-            if (s.poiFullName.show(this) && !getShapeName().empty()) {
-                GLHelper::drawTextSettings(s.poiFullName, getShapeName(), namePos, s.scale, s.angle);
+            if (s.poiFullName.show(this) && !myAdditionalName.empty()) {
+                GLHelper::drawTextSettings(s.poiFullName, myAdditionalName, namePos, s.scale, s.angle);
             }
             if (s.poiType.show(this)) {
                 const Position p = namePos + Position(0, -0.6 * s.poiType.size / s.scale);
