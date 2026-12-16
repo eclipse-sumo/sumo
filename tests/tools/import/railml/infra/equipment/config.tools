@@ -1,8 +1,0 @@
-[collate_file]
-equipment:out.poi.xml
-
-[run_dependent_text]
-equipment:<!-- generated on{[->]}-->
-
-[floating_point_tolerance]
-equipment:0.000001
