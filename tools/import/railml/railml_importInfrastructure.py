@@ -24,6 +24,7 @@ import os
 import sys
 import subprocess
 from collections import defaultdict
+from datetime import datetime, timedelta
 import pyproj
 import math
 import re
@@ -64,6 +65,10 @@ def get_parser(**kwargs):
                     default=1.0, help="scale trackVis and abstract coordinates with the given factor")
     op.add_argument("--states", default="operational", help="comma-separated list of states/state@status values "
                     "that are imported (elements with other states or with disabled=true are skipped)")
+    op.add_argument("--date", category="input", default=None,
+                    help="evaluate the temporal validity of states (startDateTime/endDateTime or operatingPeriodRef) "
+                    "for the given 'YYYYMMDD' (the whole day) or 'YYYYMMDDTHH:MM[:SS]' (a moment); "
+                    "without it (or with any other value) the temporal restrictions are ignored")
     op.add_argument("--bidi", action="store_true",
                     default=False, help="make all tracks bidirectional")
     op.add_argument("--no-shunting", action="store_true", dest="noShunting",
@@ -104,6 +109,8 @@ def get_options(args=None):
 
 def process_options(options):
     options.statusList = [s.strip() for s in options.states.split(",")]
+    options.when = parseWhen(options.date)
+    options.opPeriods = None  # read on demand
     options.net = options.basename + ".net.xml"
     options.edg = options.basename + ".edg.xml"
     options.nod = options.basename + ".nod.xml"
@@ -176,18 +183,134 @@ def rotLonLat(useGeo, center, coord2, length, rotSign, angle=90):
     return proj(rot[0] + xc, rot[1] + yc, inverse=True)
 
 
-def isActive(elem, options):
-    """checks the states of an element (elements without states are operational);
-    an element with several states is imported if at least one of them is selected"""
-    found = False
+def parseWhen(spec):
+    """returns the (start, end) of the time window selected by --date or None"""
+    if not spec:
+        return None
+    for fmt, whole in (("%Y%m%d", True), ("%Y-%m-%d", True), ("%Y%m%dT%H:%M:%S", False), ("%Y%m%dT%H:%M", False),
+                       ("%Y-%m-%dT%H:%M:%S", False), ("%Y-%m-%dT%H:%M", False)):
+        try:
+            start = datetime.strptime(spec, fmt)
+        except ValueError:
+            continue
+        return (start, start + timedelta(days=1) if whole else start)
+    return None
+
+
+def readOperatingPeriods(options):
+    """returns id -> list of the days on which an operating period starts"""
+    timeTable = dict()
+    for infile in options.infile:
+        for ttp in parse(infile, 'timetablePeriod', ignoreXmlns=True):
+            timeTable[ttp.id] = (datetime.strptime(ttp.startDate[:10], "%Y-%m-%d"),
+                                 datetime.strptime(ttp.endDate[:10], "%Y-%m-%d"))
+    periods = dict()
+    for infile in options.infile:
+        for op in parse(infile, 'operatingPeriod', ignoreXmlns=True):
+            ttp = timeTable.get(op.timetablePeriodRef)
+            start = datetime.strptime(op.startDate[:10], "%Y-%m-%d") if op.startDate else (ttp[0] if ttp else None)
+            end = datetime.strptime(op.endDate[:10], "%Y-%m-%d") if op.endDate else (ttp[1] if ttp else start)
+            if start is None:
+                continue
+            if op.bitMask:
+                periods[op.id] = [start + timedelta(days=i) for i, b in enumerate(op.bitMask) if b == '1']
+            else:
+                periods[op.id] = [start + timedelta(days=i) for i in range((end - start).days + 1)]
+    return periods
+
+
+def parseTimeOfDay(value, default):
+    if not value:
+        return default
+    h, m, s = (value.split(":") + ["0", "0"])[:3]
+    return timedelta(hours=int(h), minutes=int(m), seconds=int(float(s[:2] or 0)))
+
+
+def isApplicable(state, options):
+    """checks whether the state is valid in the time window selected by --date (always true without it)"""
+    if options.when is None:
+        return not (state.startDateTime or state.endDateTime or state.operatingPeriodRef)
+    windowStart, windowEnd = options.when
+    intervals = [(datetime.min, datetime.max)]
+    if state.startDateTime or state.endDateTime:
+        try:
+            start = datetime.fromisoformat(state.startDateTime[:19]) if state.startDateTime else datetime.min
+            end = datetime.fromisoformat(state.endDateTime[:19]) if state.endDateTime else datetime.max
+            intervals = [(start, end)]
+        except ValueError:
+            print("Ignoring invalid time '%s' - '%s' of state '%s'." %
+                  (state.startDateTime, state.endDateTime, state.id), file=sys.stderr)
+    if state.operatingPeriodRef:
+        if options.opPeriods is None:
+            options.opPeriods = readOperatingPeriods(options)
+        days = options.opPeriods.get(state.operatingPeriodRef)
+        if days is not None:
+            startTime = parseTimeOfDay(state.startTime, timedelta(0))
+            endTime = parseTimeOfDay(state.endTime, timedelta(days=1))
+            offset = timedelta(days=int(state.endDayOffset or 0))
+            intervals = [(max(d + startTime, i[0]), min(d + offset + endTime, i[1]))
+                         for d in days for i in intervals]
+    for start, end in intervals:
+        if windowStart == windowEnd:
+            if start <= windowStart <= end:
+                return True
+        elif start < windowEnd and windowStart < end:
+            return True
+    return False
+
+
+def getStates(elem, options):
+    """returns the states of an element that are valid for --date as (whole element states, partial states);
+    partial states restrict the element to a section (from/to)"""
+    whole = []
+    partial = []
     for states in getattr(elem, "states", None) or []:
         for state in states.state or []:
-            if state.disabled in ("true", "1"):
-                return False
-            if state.status is None or state.status in options.statusList:
-                return True
-            found = True
-    return not found
+            if not isApplicable(state, options):
+                continue
+            if getattr(state, "from") or state.to:
+                partial.append(state)
+            else:
+                whole.append(state)
+    return whole, partial
+
+
+def isEnabled(state, options):
+    return state.disabled not in ("true", "1") and (state.status is None or state.status in options.statusList)
+
+
+def isActive(elem, options):
+    """checks the states of an element (elements without applicable states are operational);
+    an element with several states is imported if at least one of them is selected"""
+    whole, _ = getStates(elem, options)
+    for state in whole:
+        if state.disabled in ("true", "1"):
+            return False
+    return not whole or any(isEnabled(s, options) for s in whole)
+
+
+def isClosed(closures, startOffset, start, end):
+    """checks whether the edge piece from start to end (relative to the edge start) lies in a closed section"""
+    mid = (start + end) / 2 + startOffset
+    return any(a <= mid <= b for a, b in closures)
+
+
+def getClosures(track, options):
+    """returns the sections (from pos, to pos) of the track that are closed by partial states"""
+    _, partial = getStates(track, options)
+    closures = []
+    begin = float(track.trackTopology[0].trackBegin[0].pos)
+    end = float(track.trackTopology[0].trackEnd[0].pos)
+    for state in partial:
+        if isEnabled(state, options):
+            continue
+        start = getattr(state, "from")
+        stop = state.to
+        a = max(begin, float(start[0].pos)) if start and start[0].pos is not None else begin
+        b = min(end, float(stop[0].pos)) if stop and stop[0].pos is not None else end
+        if a < b:
+            closures.append((a, b))
+    return closures
 
 
 def parseTracks(infile, options):
@@ -779,6 +902,12 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
                     fpoi.write('    <poi id="%s" %s="%s" %s="%s" type="crossing:%s"/>\n' %
                                (crossing.id, poiAttrs[0], coord[0], poiAttrs[1], coord[1], crossing.type))
 
+    # split at the ends of closed sections
+    for i, (a, b) in enumerate(getClosures(track, options)):
+        for suffix, pos in (("from", a), ("to", b)):
+            if pos != beginPos and pos != endPos:
+                splits.append((pos, "%s_closed%s_%s" % (track.id, i, suffix), ""))
+
     # split at speedChanges (the speed per direction is written later, see getSpeedAttr)
     if track.trackElements and track.trackElements[0].speedChanges and track.trackElements[0].speedChanges[0].speedChange:
         profileRef = dict() # dir -> first profileRef (speedChanges are directional)
@@ -1074,6 +1203,7 @@ def main(options):
         allSplits = dict()  # sId -> coord
         splitComponents = dict() # sId -> merged ids
         uncontrolledCons = [] #  [(fromID, nodeID, toID), ...]
+        removedEdges = set()  # edges that are closed by partial states
         jumps = [] #  [(edgeID, fromNode, toNode), ...]
         incomingEdges = defaultdict(list)  # nodeID -> [edgeID, ...]
         outgoingEdges = defaultdict(list)  # nodeID -> [edgeID, ...]
@@ -1200,6 +1330,7 @@ def main(options):
                 if toNode not in usedNodes or toNode == trackEnd.id:
                     usedNodes[toNode] = shape[-1]
 
+                closures = getClosures(track, options)
                 ftmp = StringIO()
                 signalDir = dict()  # id -> dir
                 speedChanges = defaultdict(list)  # dir -> [(pos, speed), ...]
@@ -1239,6 +1370,7 @@ def main(options):
                                getSpeedAttr(speedChanges['up'], startOffset, False)))
 
                     idBefore = track.id
+                    pieceStart = 0
                     for splitPos, sId, attrs, ids in splits:
                         pos = splitPos - startOffset  # position on the edge
                         # default id after split assigned by netconvert
@@ -1263,8 +1395,13 @@ def main(options):
                             else:
                                 uncontrolledCons.append((idBefore, sId, idAfter))
                         if pos >= 1 and pos <= length -1:
+                            if isClosed(closures, startOffset, pieceStart, pos - startOffset):
+                                removedEdges.add(idBefore)
+                            pieceStart = pos - startOffset
                             idBefore = idAfter
 
+                    if isClosed(closures, startOffset, pieceStart, length):
+                        removedEdges.add(idBefore)
                     fedg.write('    </edge>\n')
                     incomingEdges[toNode].append(idBefore)
                     trackEnds[(track.id, "end")] = (toNode, idBefore, None)
@@ -1285,6 +1422,7 @@ def main(options):
                                getSpeedAttr(speedChanges['down'], startOffset + length, True)))
 
                     idBefore = "-" + track.id
+                    pieceStart = 0
                     for splitPos, sId, attrs, ids in reversed(splits):
                         nPos = length - (splitPos - startOffset)
                         # default id after split assigned by netconvert
@@ -1308,8 +1446,13 @@ def main(options):
                             else:
                                 uncontrolledCons.append((idBefore, sId, idAfter))
                         if nPos >= 1 and nPos <= length -1:
+                            if isClosed(closures, startOffset, length - nPos, length - pieceStart):
+                                removedEdges.add(idBefore)
+                            pieceStart = nPos
                             idBefore = idAfter
 
+                    if isClosed(closures, startOffset, 0, length - pieceStart):
+                        removedEdges.add(idBefore)
                     fedg.write('    </edge>\n')
                     incomingEdges[fromNode].append(idBefore)
                     _, inEnd, outEnd = trackEnds.get((track.id, "end"), (toNode, None, None))
@@ -1332,6 +1475,8 @@ def main(options):
                             ocpCode, ocpName, ocpType = ocps[crossSection.ocpRef]
                             if ocpType in STOP_OCPS or options.waypoints:
                                 endPos = float(crossSection.pos) - startOffset
+                                if isClosed(closures, startOffset, endPos, endPos):
+                                    continue
                                 stationName = ocpCode
                                 if not stationName:
                                     stationName = ocpName
@@ -1499,6 +1644,9 @@ def main(options):
 
     # call netconvert again: setting uncontrolled connections interferes with connection guessing otherwise
     args2 = [NETCONVERT, "-s", netTmp, "-o", options.net, "-x", options.con, "--no-warnings"]
+    if removedEdges:
+        # edges created by splits can only be removed after loading the network
+        args2 += ["--remove-edges.explicit", ",".join(sorted(removedEdges))]
     if not useGeo:
         args2 += ["--junctions.limit-turn-speed", "-1"]
     subprocess.call(args2)
