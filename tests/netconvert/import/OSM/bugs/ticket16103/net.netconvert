@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-03-10T08:26:50.968088+01:00 by Eclipse SUMO netconvert v1_26_0+0486-49ec0de4dff
+<!-- generated on 2026-12-11T07:00:07.853574-05:00 by Eclipse SUMO netconvert v1_27_1+2193-b58ef389c1b
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -40,7 +40,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <type id="highway.service" priority="1" numLanes="1" speed="5.56" allow="pedestrian delivery bicycle" oneway="0"/>
 
     <edge id=":12014504241_0" function="internal">
-        <lane id=":12014504241_0_0" index="0" allow="bus bicycle" speed="3.65" length="4.67" shape="46.34,0.00 47.61,-0.69 48.50,-0.67 49.02,0.06 49.17,1.49"/>
+        <lane id=":12014504241_0_0" index="0" allow="taxi bus bicycle" speed="3.65" length="4.67" shape="46.34,0.00 47.61,-0.69 48.50,-0.67 49.02,0.06 49.17,1.49"/>
     </edge>
     <edge id=":1329107902_0" function="internal">
         <lane id=":1329107902_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="0.41" shape="9.23,53.65 9.07,53.77"/>
@@ -48,19 +48,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":1329107902_0_2" index="2" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="0.41" shape="13.87,58.06 13.40,58.48"/>
     </edge>
     <edge id=":25649716_0" function="internal">
-        <lane id=":25649716_0_0" index="0" allow="bus bicycle" speed="13.89" length="6.70" shape="39.29,20.23 38.63,22.06 38.57,23.47 38.49,24.86 37.78,26.67"/>
+        <lane id=":25649716_0_0" index="0" allow="taxi bus bicycle" speed="13.89" length="6.70" shape="39.29,20.23 38.63,22.06 38.57,23.47 38.49,24.86 37.78,26.67"/>
     </edge>
     <edge id=":25649716_1" function="internal">
         <lane id=":25649716_1_0" index="0" allow="bus bicycle" speed="6.83" length="5.05" shape="39.29,20.23 36.93,23.30 35.77,23.51"/>
     </edge>
     <edge id=":25649716_2" function="internal">
-        <lane id=":25649716_2_0" index="0" allow="bus bicycle" speed="3.65" length="1.44" shape="39.29,20.23 38.02,20.92"/>
+        <lane id=":25649716_2_0" index="0" allow="taxi bus bicycle" speed="3.65" length="1.44" shape="39.29,20.23 38.02,20.92"/>
     </edge>
     <edge id=":25649716_7" function="internal">
         <lane id=":25649716_7_0" index="0" allow="bus bicycle" speed="6.83" length="10.12" shape="35.77,23.51 34.47,23.76 31.91,21.61 29.24,16.85"/>
     </edge>
     <edge id=":25649716_8" function="internal">
-        <lane id=":25649716_8_0" index="0" allow="bus bicycle" speed="3.65" length="3.23" shape="38.02,20.92 37.13,20.90 36.61,20.17 36.46,18.73"/>
+        <lane id=":25649716_8_0" index="0" allow="taxi bus bicycle" speed="3.65" length="3.23" shape="38.02,20.92 37.13,20.90 36.61,20.17 36.46,18.73"/>
     </edge>
     <edge id=":25649716_3" function="internal">
         <lane id=":25649716_3_0" index="0" allow="bus bicycle" speed="6.92" length="5.31" shape="29.42,21.97 29.85,20.86 29.96,19.64 29.76,18.30 29.24,16.85"/>
@@ -70,16 +70,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":25649716_4_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="6.42" shape="32.21,23.54 33.33,22.01 34.36,21.15 35.39,20.29 36.46,18.73"/>
     </edge>
     <edge id=":25649716_6" function="internal">
-        <lane id=":25649716_6_0" index="0" allow="bus bicycle" speed="3.65" length="1.30" shape="35.00,25.11 36.16,24.52"/>
+        <lane id=":25649716_6_0" index="0" allow="taxi bus bicycle" speed="3.65" length="1.30" shape="35.00,25.11 36.16,24.52"/>
     </edge>
     <edge id=":25649716_9" function="internal">
-        <lane id=":25649716_9_0" index="0" allow="bus bicycle" speed="3.65" length="3.37" shape="36.16,24.52 36.28,24.45 37.18,24.50 37.68,25.24 37.78,26.67"/>
+        <lane id=":25649716_9_0" index="0" allow="taxi bus bicycle" speed="3.65" length="3.37" shape="36.16,24.52 36.28,24.45 37.18,24.50 37.68,25.24 37.78,26.67"/>
     </edge>
     <edge id=":905372035_0" function="internal">
-        <lane id=":905372035_0_0" index="0" allow="bus bicycle" speed="3.65" length="1.44" shape="18.76,57.09 17.42,57.62"/>
+        <lane id=":905372035_0_0" index="0" allow="taxi bus bicycle" speed="3.65" length="1.44" shape="18.76,57.09 17.42,57.62"/>
     </edge>
     <edge id=":905372035_4" function="internal">
-        <lane id=":905372035_4_0" index="0" allow="bus bicycle" speed="3.65" length="3.23" shape="17.42,57.62 16.53,57.49 16.10,56.71 16.13,55.27"/>
+        <lane id=":905372035_4_0" index="0" allow="taxi bus bicycle" speed="3.65" length="3.23" shape="17.42,57.62 16.53,57.49 16.10,56.71 16.13,55.27"/>
     </edge>
     <edge id=":905372035_1" function="internal">
         <lane id=":905372035_1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="3.33" shape="9.22,53.64 9.78,53.10 10.13,52.70 10.44,52.26 10.87,51.62"/>
@@ -88,10 +88,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
 
     <edge id="-1296577185" from="12014504241" to="25649716" priority="11" type="highway.secondary" spreadType="roadCenter">
-        <lane id="-1296577185_0" index="0" allow="bus bicycle" speed="13.89" length="21.18" shape="49.17,1.49 39.29,20.23"/>
+        <lane id="-1296577185_0" index="0" allow="taxi bus bicycle" speed="13.89" length="21.18" shape="49.17,1.49 39.29,20.23"/>
     </edge>
     <edge id="-579887368" from="25649716" to="905372035" priority="11" type="highway.secondary" spreadType="roadCenter" shape="32.24,26.74 24.77,40.01 17.72,50.17">
-        <lane id="-579887368_0" index="0" allow="bus bicycle" speed="13.89" length="35.92" shape="37.78,26.67 28.84,42.56 18.76,57.09"/>
+        <lane id="-579887368_0" index="0" allow="taxi bus bicycle" speed="13.89" length="35.92" shape="37.78,26.67 28.84,42.56 18.76,57.09"/>
     </edge>
     <edge id="1296577185" from="25649716" to="12014504241" priority="11" type="highway.secondary" spreadType="roadCenter">
         <lane id="1296577185_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="21.18" shape="33.63,17.24 43.51,-1.49"/>

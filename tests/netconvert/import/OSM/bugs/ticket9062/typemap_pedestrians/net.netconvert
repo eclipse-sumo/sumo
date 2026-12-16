@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-08-01 13:22:22 by Eclipse SUMO netconvert Version v1_24_0+0105-e209ab84cb0
+<!-- generated on 2026-12-11T07:00:07.461409-05:00 by Eclipse SUMO netconvert v1_27_1+2193-b58ef389c1b
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -14,7 +14,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
-        <type-files value="/scr1/sumo/data/typemap/osmNetconvert.typ.xml,/scr1/sumo/data/typemap/osmNetconvertPedestrians.typ.xml"/>
+        <type-files value="d:\sumo/data/typemap/osmNetconvert.typ.xml,d:\sumo/data/typemap/osmNetconvertPedestrians.typ.xml"/>
         <osm-files value="osm.xml"/>
     </input>
 
@@ -118,7 +118,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
     <edge id="158236381" from="cluster_1652675097_1652675099_1704693785_2697454318_#10more" to="1704693804" priority="17" type="highway.service|railway.tram" spreadType="center" shape="595.66,511.58 648.00,543.58">
         <lane id="158236381_0" index="0" allow="pedestrian" speed="13.89" length="79.37" width="2.00" shape="596.99,510.52 648.83,542.21"/>
-        <lane id="158236381_1" index="1" allow="bus delivery bicycle tram" speed="13.89" length="79.37" shape="595.65,512.74 647.48,544.43"/>
+        <lane id="158236381_1" index="1" allow="taxi bus bicycle tram" speed="13.89" length="79.37" shape="595.65,512.74 647.48,544.43"/>
     </edge>
     <edge id="206889079#0" from="1704693810" to="2169462564" priority="17" type="railway.tram" spreadType="center">
         <lane id="206889079#0_0" index="0" allow="tram" speed="13.89" length="61.95" shape="645.30,547.24 592.71,514.74"/>
@@ -341,7 +341,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </junction>
 
     <connection from="-142575672#2" to="976351540#1" fromLane="1" toLane="1" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="7" dir="r" state="o"/>
-    <connection from="-142575672#2" to="158236381" fromLane="1" toLane="1" allow="bus delivery bicycle" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="8" dir="r" state="o"/>
+    <connection from="-142575672#2" to="158236381" fromLane="1" toLane="1" allow="taxi bus bicycle" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="8" dir="r" state="o"/>
     <connection from="-142575672#2" to="52080655#2" fromLane="1" toLane="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="9" dir="s" state="o"/>
     <connection from="-142575672#2" to="670062912#1" fromLane="2" toLane="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="10" dir="l" state="o"/>
     <connection from="-142575672#2" to="142575672#2" fromLane="2" toLane="1" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="11" dir="t" state="o"/>
@@ -361,7 +361,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="-52080655#2" to="670062912#1" fromLane="1" toLane="1" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="19" dir="r" state="o"/>
     <connection from="-52080655#2" to="142575672#2" fromLane="1" toLane="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="20" dir="s" state="o"/>
     <connection from="-52080655#2" to="976351540#1" fromLane="2" toLane="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="21" dir="L" state="o"/>
-    <connection from="-52080655#2" to="158236381" fromLane="2" toLane="1" allow="bus delivery bicycle" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="22" dir="l" state="o"/>
+    <connection from="-52080655#2" to="158236381" fromLane="2" toLane="1" allow="taxi bus bicycle" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="22" dir="l" state="o"/>
     <connection from="-52080655#2" to="52080655#2" fromLane="2" toLane="1" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="23" dir="t" state="o"/>
     <connection from="142575672#2" to="142575672#3" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from="142575672#3" to="142575672#4" fromLane="1" toLane="1" dir="s" state="M"/>
@@ -376,7 +376,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="143308549#2" to="142575672#2" fromLane="1" toLane="1" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="12" dir="r" state="O"/>
     <connection from="143308549#2" to="976351540#1" fromLane="1" toLane="1" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="13" dir="s" state="O"/>
     <connection from="143308549#2" to="976351540#1" fromLane="1" toLane="2" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="14" dir="s" state="O"/>
-    <connection from="143308549#2" to="158236381" fromLane="1" toLane="1" allow="bus delivery bicycle" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="15" dir="s" state="O"/>
+    <connection from="143308549#2" to="158236381" fromLane="1" toLane="1" allow="taxi bus bicycle" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="15" dir="s" state="O"/>
     <connection from="143308549#2" to="52080655#2" fromLane="2" toLane="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="16" dir="l" state="o"/>
     <connection from="143308549#2" to="670062912#1" fromLane="2" toLane="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="17" dir="t" state="o"/>
     <connection from="206889079#0" to="206889079#1" fromLane="0" toLane="0" tl="2169462564" linkIndex="0" dir="s" state="O"/>
@@ -393,7 +393,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="318210389#1" to="670062912#1" fromLane="2" toLane="2" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="2" dir="s" state="O"/>
     <connection from="318210389#1" to="142575672#2" fromLane="3" toLane="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="3" dir="l" state="o"/>
     <connection from="318210389#1" to="976351540#1" fromLane="3" toLane="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="4" dir="t" state="o"/>
-    <connection from="318210389#1" to="158236381" fromLane="3" toLane="1" allow="bus delivery bicycle" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="5" dir="r" state="o"/>
+    <connection from="318210389#1" to="158236381" fromLane="3" toLane="1" allow="taxi bus bicycle" tl="cluster_1652675097_1652675099_1704693785_2697454318_#10more" linkIndex="5" dir="r" state="o"/>
     <connection from="318210394" to="-318210394" fromLane="1" toLane="1" dir="t" state="M"/>
     <connection from="52080655#2" to="318210394" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from="541676219" to="318210389#0" fromLane="1" toLane="1" dir="s" state="M"/>
