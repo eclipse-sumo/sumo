@@ -48,29 +48,30 @@ SUMO = sumolib.checkBinary('sumo')
 IMPORTED_SIGNALS = ["main", "combined"]
 STOP_OCPS = ['station', 'stoppingPoint', 'depot', 'siding']
 MARKER_STYLES = {
-    "switch": ("128,128,128", 1),
-    "crossing": ("160,128,128", 1),
-    "signal:main": ("128,128,160", 1),
-    "signal:combined": ("128,160,160", 1),
-    "signal": ("255,0,255", 3),
-    "levelCrossing": ("80,120,160", 1),
-    "bridge": ("128,64,0", 3),
-    "tunnel": ("80,80,80", 3),
-    "trainDetector": ("255,128,0", 3),
-    "trackCircuitBorder": ("255,255,0", 3),
-    "balise": ("0,200,0", 3),
-    "derailer": ("255,0,0", 3),
-    "crossed:river": ("0,255,255", 3),
-    "crossed:road": ("180,180,180", 3),
-    "crossed": ("0,128,255", 3),
+    "switch":             ("128,128,128", 1,   11.4),
+    "crossing":           ("160,128,128", 1,   10.4),
+    "levelCrossing":      ("80,120,160" , 1,   10.4),
+    "signal:main":        ("255,128,128", 1,   10.4),
+    "signal:combined":    ("255,255,128", 1,   10.4),
+    "signal":             ("255,255,128", 2,   10.3),
+    "trainDetector":      ("255,128,0",   2,   10.3),
+    "trackCircuitBorder": ("128,255,128", 1.5, 10.2),
+    "balise":             ("128,128,255", 2.5, 10.1),
+    "derailer":           ("255,0,0",     3,   10.0),
+
+    "crossed:river":      ("0,64,255",    3,   -2),
+    "crossed:road":       ("180,180,180", 3,    0),
+    "crossed":            ("128,128,128", 3,   -1),
+    "bridge":             ("80,80,160",   3,   -1),
+    "tunnel":             ("80,80,80",    3,   -1),
 }
 
 
 def markerStyle(kind, polygon=False):
-    color, size = MARKER_STYLES.get(kind, MARKER_STYLES.get(kind.split(":")[0], ("0,128,255", 3)))
+    color, size, layer = MARKER_STYLES.get(kind, MARKER_STYLES.get(kind.split(":")[0], ("0,128,255", 3, 10)))
     if polygon:
-        return 'color="%s" lineWidth="%s"' % (color, size)
-    return 'color="%s" width="%s" height="%s"' % (color, size, size)
+        return 'color="%s" lineWidth="%s" layer="%s"' % (color, size, layer)
+    return 'color="%s" width="%s" height="%s" layer="%s"' % (color, size, size, layer)
 
 
 def get_parser(date_default=None, **kwargs):
