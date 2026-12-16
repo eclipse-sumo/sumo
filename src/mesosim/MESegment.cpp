@@ -48,6 +48,8 @@
 #define DEFAULT_VEH_LENGTH_WITH_GAP (SUMOVTypeParameter::getDefault().length + SUMOVTypeParameter::getDefault().minGap)
 // avoid division by zero when driving very slowly
 #define MESO_MIN_SPEED (0.05)
+// exponential averaging time constant [s] for smoothed segment flow
+#define MESO_FLOW_AVERAGING_TIME (30.0)
 
 //#define DEBUG_OPENED
 //#define DEBUG_JAMTHRESHOLD
@@ -606,6 +608,11 @@ MESegment::removeCar(MEVehicle* v, SUMOTime leaveTime, const MSMoveReminder::Not
     Queue& q = myQueues[v->getQueIndex()];
     myNumVehicles--;
     myEdge.lock();
+    if (reason == MSMoveReminder::NOTIFICATION_JUNCTION
+            || reason == MSMoveReminder::NOTIFICATION_SEGMENT
+            || reason == MSMoveReminder::NOTIFICATION_ARRIVED) {
+        updateFlow(leaveTime, 0.5);
+    }
     MEVehicle* nextLeader = q.remove(v);
     v->invalidateMesoPosition();
     invalidateMesoPositions();
@@ -883,6 +890,7 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
                 cars.insert(cars.begin(), veh);
             }
         }
+        updateFlow(time, 0.5);
         invalidateMesoPositions();
         myEdge.unlock();
         myNumVehicles++;
@@ -1027,6 +1035,8 @@ MESegment::saveState(OutputDevice& out) const {
 
 void
 MESegment::clearState() {
+    myFlow = 0.;
+    myLastFlowUpdate = SUMOTime_MIN;
     invalidateMesoPositions();
     for (Queue& q : myQueues) {
         for (MEVehicle* veh : q.getModifiableVehicles()) {
@@ -1084,9 +1094,34 @@ MESegment::hasBlockedLeader() const {
 }
 
 
+void
+MESegment::updateFlow(SUMOTime time, double delta) {
+    if (myLastFlowUpdate == SUMOTime_MIN) {
+        myFlow = delta / MESO_FLOW_AVERAGING_TIME;
+        myLastFlowUpdate = time;
+    } else if (time >= myLastFlowUpdate) {
+        myFlow = myFlow * std::exp(-STEPS2TIME(time - myLastFlowUpdate) / MESO_FLOW_AVERAGING_TIME)
+                 + delta / MESO_FLOW_AVERAGING_TIME;
+        myLastFlowUpdate = time;
+    } else {
+        myFlow += (delta / MESO_FLOW_AVERAGING_TIME)
+                  * std::exp(-STEPS2TIME(myLastFlowUpdate - time) / MESO_FLOW_AVERAGING_TIME);
+    }
+}
+
+
 double
 MESegment::getFlow() const {
-    return 3600 * getCarNumber() * getMeanSpeed() / myLength;
+    myEdge.lock();
+    const double flow = myFlow;
+    const SUMOTime lastUpdate = myLastFlowUpdate;
+    myEdge.unlock();
+    if (lastUpdate == SUMOTime_MIN) {
+        return 0.;
+    }
+    const SUMOTime now = MSNet::getInstance()->getCurrentTimeStep();
+    const double dt = MAX2(0., STEPS2TIME(now - lastUpdate));
+    return 3600. * flow * std::exp(-dt / MESO_FLOW_AVERAGING_TIME);
 }
 
 
