@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11 15:23:05.176981 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0231-baffb0edb69
+<!-- generated on 2026-12-16 11:27:14.792437 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0496-fb5866fdcc8
 <configuration>
-    <infile value="input_data.xml"/>
     <output-basename value="out"/>
     <states value="operational,planned"/>
+    <infile value="input.railml"/>
 </configuration>
 -->
 
@@ -14,6 +14,13 @@
         <split id="sig1" pos="1500.0" type="rail_signal" speed="11.11"/>
         <split id="sig2" pos="2000.0" type="rail_signal" speed="11.11"/>
     </edge>
+    <edge id="-tr1" from="tb2" to="tb1" shape="3000.0,0.0 2000.0,0.0 1500.0,0.0 1000.0,0.0 0.0,0.0" type="None" distance="-3000.0" length="3000.0">
+        <split id="sig2" pos="1000.0" type="rail_signal"/>
+        <split id="sig1" pos="1500.0" type="rail_signal"/>
+        <split id="sc2" pos="2000.0" />
+    </edge>
     <edge id="tr2" from="tb2" to="te2" shape="3000.0,0.0 5000.0,0.0" type="None" distance="3000.0" length="2000.0">
+    </edge>
+    <edge id="-tr2" from="te2" to="tb2" shape="5000.0,0.0 3000.0,0.0" type="None" distance="-5000.0" length="2000.0">
     </edge>
 </edges>
