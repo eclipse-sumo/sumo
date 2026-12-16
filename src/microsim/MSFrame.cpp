@@ -36,7 +36,7 @@
 #include <utils/common/ToString.h>
 #include <utils/common/StringUtils.h>
 #include <utils/sysframe/GeoConvHelper.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/vehicle/SUMOVehicleParserHelper.h>
 #include <microsim/MSBaseVehicle.h>
 #include <microsim/MSJunction.h>
@@ -501,6 +501,9 @@ MSFrame::fillOptions() {
     oc.doRegister("insertion-checks", new Option_String("all"));
     oc.addDescription("insertion-checks", "Processing", TL("Override default value for vehicle attribute insertionChecks"));
 
+    oc.doRegister("lower-departspeed", new Option_Bool(false));
+    oc.addDescription("lower-departspeed", "Processing", TL("Allow lowering numerical departSpeed when it clashes with unavoidable conditions (upcoming stops, speed limits, minor links)"));
+
     oc.doRegister("random-depart-offset", new Option_String("0", "TIME"));
     oc.addDescription("random-depart-offset", "Processing", TL("Each vehicle receives a random offset to its depart value drawn uniformly from [0, TIME]"));
 
@@ -903,43 +906,43 @@ MSFrame::fillOptions() {
 void
 MSFrame::buildStreams() {
     // standard outputs
-    if (OutputDevice::createDeviceByOption("netstate-dump", "netstate", "netstate_file.xsd")) {
+    if (OptionsCont::createDeviceByOption("netstate-dump", "netstate", "netstate_file.xsd")) {
         WRITE_WARNING(TL("Raw netstate dumps are deprecated. Use fcd-output instead."));
     }
-    OutputDevice::createDeviceByOption("summary-output", "summary", "summary_file.xsd");
-    OutputDevice::createDeviceByOption("person-summary-output", "personSummary", "person_summary_file.xsd");
-    OutputDevice::createDeviceByOption("tripinfo-output", "tripinfos", "tripinfo_file.xsd");
+    OptionsCont::createDeviceByOption("summary-output", "summary", "summary_file.xsd");
+    OptionsCont::createDeviceByOption("person-summary-output", "personSummary", "person_summary_file.xsd");
+    OptionsCont::createDeviceByOption("tripinfo-output", "tripinfos", "tripinfo_file.xsd");
 
     //extended
-    OutputDevice::createDeviceByOption("fcd-output", "fcd-export", "fcd_file.xsd");
-    OutputDevice::createDeviceByOption("person-fcd-output", "fcd-export", "fcd_file.xsd");
-    OutputDevice::createDeviceByOption("emission-output", "emission-export", "emission_file.xsd");
-    OutputDevice::createDeviceByOption("battery-output", "battery-export", "battery_file.xsd");
+    OptionsCont::createDeviceByOption("fcd-output", "fcd-export", "fcd_file.xsd");
+    OptionsCont::createDeviceByOption("person-fcd-output", "fcd-export", "fcd_file.xsd");
+    OptionsCont::createDeviceByOption("emission-output", "emission-export", "emission_file.xsd");
+    OptionsCont::createDeviceByOption("battery-output", "battery-export", "battery_file.xsd");
     if (OptionsCont::getOptions().getBool("elechybrid-output.aggregated")) {
         // RICE_TODO: Add path to elechybrid-output.aggregated xsd file
-        OutputDevice::createDeviceByOption("elechybrid-output", "elecHybrid-export-aggregated", "\" recuperationEnabled=\"" + toString(MSGlobals::gOverheadWireRecuperation));
+        OptionsCont::createDeviceByOption("elechybrid-output", "elecHybrid-export-aggregated", "\" recuperationEnabled=\"" + toString(MSGlobals::gOverheadWireRecuperation));
     }
-    //OutputDevice::createDeviceByOption("elecHybrid-output", "elecHybrid-export");
-    OutputDevice::createDeviceByOption("chargingstations-output", "chargingstations-export");
-    OutputDevice::createDeviceByOption("overheadwiresegments-output", "overheadWireSegments-export");
-    OutputDevice::createDeviceByOption("substations-output", "substations-export");
-    OutputDevice::createDeviceByOption("full-output", "full-export", "full_file.xsd");
-    OutputDevice::createDeviceByOption("queue-output", "queue-export", "queue_file.xsd", 3);
-    OutputDevice::createDeviceByOption("amitran-output", "trajectories", "amitran/trajectories.xsd\" timeStepSize=\"" + toString(STEPS2MS(DELTA_T)));
+    //OptionsCont::createDeviceByOption("elecHybrid-output", "elecHybrid-export");
+    OptionsCont::createDeviceByOption("chargingstations-output", "chargingstations-export");
+    OptionsCont::createDeviceByOption("overheadwiresegments-output", "overheadWireSegments-export");
+    OptionsCont::createDeviceByOption("substations-output", "substations-export");
+    OptionsCont::createDeviceByOption("full-output", "full-export", "full_file.xsd");
+    OptionsCont::createDeviceByOption("queue-output", "queue-export", "queue_file.xsd", 3);
+    OptionsCont::createDeviceByOption("amitran-output", "trajectories", "amitran/trajectories.xsd\" timeStepSize=\"" + toString(STEPS2MS(DELTA_T)));
 
-    //OutputDevice::createDeviceByOption("vtk-output", "vtk-export");
-    OutputDevice::createDeviceByOption("link-output", "link-output");
-    OutputDevice::createDeviceByOption("railsignal-block-output", "railsignal-block-output");
-    OutputDevice::createDeviceByOption("railsignal-vehicle-output", "railsignal-vehicle-output");
-    OutputDevice::createDeviceByOption("bt-output", "bt-output");
-    OutputDevice::createDeviceByOption("lanechange-output", "lanechanges");
-    OutputDevice::createDeviceByOption("stop-output", "stops", "stopinfo_file.xsd");
-    OutputDevice::createDeviceByOption("collision-output", "collisions", "collision_file.xsd");
-    OutputDevice::createDeviceByOption("statistic-output", "statistics", "statistic_file.xsd");
-    OutputDevice::createDeviceByOption("deadlock-output", "additional", "additional_file.xsd");
+    //OptionsCont::createDeviceByOption("vtk-output", "vtk-export");
+    OptionsCont::createDeviceByOption("link-output", "link-output");
+    OptionsCont::createDeviceByOption("railsignal-block-output", "railsignal-block-output");
+    OptionsCont::createDeviceByOption("railsignal-vehicle-output", "railsignal-vehicle-output");
+    OptionsCont::createDeviceByOption("bt-output", "bt-output");
+    OptionsCont::createDeviceByOption("lanechange-output", "lanechanges");
+    OptionsCont::createDeviceByOption("stop-output", "stops", "stopinfo_file.xsd");
+    OptionsCont::createDeviceByOption("collision-output", "collisions", "collision_file.xsd");
+    OptionsCont::createDeviceByOption("statistic-output", "statistics", "statistic_file.xsd");
+    OptionsCont::createDeviceByOption("deadlock-output", "additional", "additional_file.xsd");
 
 #ifdef _DEBUG
-    OutputDevice::createDeviceByOption("movereminder-output", "movereminder-output");
+    OptionsCont::createDeviceByOption("movereminder-output", "movereminder-output");
 #endif
 
     MSDevice_Vehroutes::init();
@@ -1201,6 +1204,7 @@ MSFrame::setMSGlobals(OptionsCont& oc) {
     MSGlobals::gCheck4Accidents = !oc.getBool("ignore-accidents");
     MSGlobals::gCheckRoutes = !oc.getBool("ignore-route-errors");
     MSGlobals::gEmergencyInsert = oc.getBool("emergency-insert");
+    MSGlobals::gLowerDepartSpeed = oc.getBool("lower-departspeed");
     MSGlobals::gWeightsSeparateTurns = oc.getFloat("weights.separate-turns");
     MSGlobals::gStartupWaitThreshold = string2time(oc.getString("startup-wait-threshold"));
     MSGlobals::gLaneChangeDuration = string2time(oc.getString("lanechange.duration"));

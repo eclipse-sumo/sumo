@@ -19,7 +19,7 @@
 /****************************************************************************/
 #include <config.h>
 
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/StringUtils.h>
 #include <utils/sysframe/XMLHelpers.h>
 #include "NBEdge.h"
