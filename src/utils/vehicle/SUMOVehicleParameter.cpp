@@ -242,7 +242,8 @@ void
 SUMOVehicleParameter::Stop::writeAttributes(WriteAttribute writeAttr, const bool writeTagAndParents) const {
     if (writeTagAndParents) {
         if (busstop != "") {
-            writeAttr(SUMO_ATTR_BUS_STOP, busstop);
+            const SumoXMLAttr stopAttr = (parametersSet & STOP_TRAIN_STOP_SET) != 0 ? SUMO_ATTR_TRAIN_STOP : SUMO_ATTR_BUS_STOP;
+            writeAttr(stopAttr, busstop);
         }
         if (containerstop != "") {
             writeAttr(SUMO_ATTR_CONTAINER_STOP, containerstop);
@@ -305,6 +306,12 @@ SUMOVehicleParameter::Stop::writeAttributes(WriteAttribute writeAttr, const bool
     }
     if ((parametersSet & STOP_PERMITTED_SET) != 0 && permitted.size() > 0) {
         writeAttr(SUMO_ATTR_PERMITTED, permitted);
+    }
+    if (boardingClasses != SVCAll) {
+        writeAttr(SUMO_ATTR_BOARDING_CLASSES, getVehicleClassNames(boardingClasses));
+    }
+    if (unboardingClasses != SVCAll) {
+        writeAttr(SUMO_ATTR_UNBOARDING_CLASSES, getVehicleClassNames(unboardingClasses));
     }
     if ((parametersSet & STOP_EXPECTED_CONTAINERS_SET) != 0 && awaitedContainers.size() > 0) {
         writeAttr(SUMO_ATTR_EXPECTED_CONTAINERS, awaitedContainers);

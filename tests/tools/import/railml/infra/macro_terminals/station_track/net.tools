@@ -103,16 +103,16 @@
         <lane id=":west_end_0_0" index="0" allow="rail" speed="506.94" length="7.42" shape="593.67,0.00 596.12,0.24 597.15,0.94 596.75,2.13 594.92,3.78"/>
     </edge>
 
-    <edge id="-east" from="east_end" to="east_begin" priority="-1" type="mainTrack" length="600.00" bidi="east">
+    <edge id="-east" from="east_end" to="east_begin" priority="-1" type="mainTrack" length="600.00" bidi="east" distance="-600.00">
         <lane id="-east_0" index="0" allow="rail" speed="13.89" length="600.00" shape="600.00,200.00 4.77,200.00"/>
     </edge>
-    <edge id="-platform" from="platform_end" to="platform_begin" priority="-1" type="mainTrack" length="200.00" bidi="platform">
+    <edge id="-platform" from="platform_end" to="platform_begin" priority="-1" type="mainTrack" length="200.00" bidi="platform" distance="-200.00">
         <lane id="-platform_0" index="0" allow="rail" speed="13.89" length="200.00" shape="1.41,600.00 1.21,600.00"/>
     </edge>
-    <edge id="-spur" from="spur_end" to="spur_begin" priority="-1" type="mainTrack" length="750.00" bidi="spur">
+    <edge id="-spur" from="spur_end" to="spur_begin" priority="-1" type="mainTrack" length="750.00" bidi="spur" distance="-750.00">
         <lane id="-spur_0" index="0" allow="rail" speed="13.89" length="750.00" shape="748.50,400.00 0.27,400.00"/>
     </edge>
-    <edge id="-west" from="west_end" to="west_begin" priority="-1" type="mainTrack" length="600.00" bidi="west">
+    <edge id="-west" from="west_end" to="west_begin" priority="-1" type="mainTrack" length="600.00" bidi="west" distance="-600.00">
         <lane id="-west_0" index="0" allow="rail" speed="13.89" length="600.00" shape="593.67,0.00 0.00,0.00"/>
     </edge>
     <edge id="east" from="east_begin" to="east_end" priority="-1" type="mainTrack" length="600.00" bidi="-east">

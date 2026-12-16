@@ -79,10 +79,10 @@
         <lane id=":west_end_0_0" index="0" allow="rail" speed="506.94" length="9.16" shape="591.66,0.00 594.84,0.23 596.05,0.92 595.28,2.08 592.53,3.70"/>
     </edge>
 
-    <edge id="-spur" from="spur_end" to="spur_begin" priority="-1" type="mainTrack" length="750.00">
+    <edge id="-spur" from="spur_end" to="spur_begin" priority="-1" type="mainTrack" length="750.00" distance="-750.00">
         <lane id="-spur_0" index="0" allow="rail" speed="13.89" length="750.00" shape="750.00,400.00 3.81,400.00"/>
     </edge>
-    <edge id="-west" from="west_end" to="west_begin" priority="-1" type="mainTrack" length="600.00" bidi="west">
+    <edge id="-west" from="west_end" to="west_begin" priority="-1" type="mainTrack" length="600.00" bidi="west" distance="-600.00">
         <lane id="-west_0" index="0" allow="rail" speed="13.89" length="600.00" shape="591.66,0.00 0.00,0.00"/>
     </edge>
     <edge id="east" from="east_begin" to="east_end" priority="-1" type="mainTrack" length="600.00">
