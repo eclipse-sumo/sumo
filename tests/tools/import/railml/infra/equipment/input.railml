@@ -19,6 +19,9 @@
                     </geoMappings>
                 </trackElements>
                 <ocsElements>
+                    <signals>
+                        <signal id="distant" type="distant" dir="up" pos="50"/>
+                    </signals>
                     <trainDetectionElements>
                         <trainDetector id="detector" name="Exit &amp; entrance" pos="125"/>
                         <trainDetector pos="150"/>
