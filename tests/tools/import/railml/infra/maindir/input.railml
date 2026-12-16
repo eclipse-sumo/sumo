@@ -26,6 +26,18 @@
           <trackEnd id="oe" pos="500" absPos="500"/>
         </trackTopology>
       </track>
+      <track id="both" mainDir="both">
+        <trackTopology>
+          <trackBegin id="bb" pos="0" absPos="0"/>
+          <trackEnd id="be" pos="500" absPos="500"/>
+        </trackTopology>
+      </track>
+      <track id="missing">
+        <trackTopology>
+          <trackBegin id="mb" pos="0" absPos="0"/>
+          <trackEnd id="me" pos="500" absPos="500"/>
+        </trackTopology>
+      </track>
     </tracks>
   </infrastructure>
 </railml>

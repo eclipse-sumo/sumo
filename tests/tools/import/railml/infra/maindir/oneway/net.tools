@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-15T10:05:29.229486+01:00 by Eclipse SUMO netconvert v1_29_0+0171-903c2ca058e
+<!-- generated on 2026-12-16T20:48:52.128907+00:00 by Eclipse SUMO netconvert 1.29.0
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -37,7 +37,7 @@
 
 <net version="1.20" spreadType="center" junctionCornerDetail="5" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
 
-    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,500.00,600.00" origBoundary="0.00,0.00,500.00,600.00" projParameter="!"/>
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,500.00,1000.00" origBoundary="0.00,0.00,500.00,1000.00" projParameter="!"/>
 
     <edge id=":nb_0" function="internal">
         <lane id=":nb_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,400.00 0.00,400.00"/>
@@ -52,6 +52,12 @@
     <edge id="-none" from="ne" to="nb" priority="-1" type="None" length="500.00" bidi="none" distance="-500.00">
         <lane id="-none_0" index="0" allow="rail" speed="13.89" length="500.00" shape="500.00,400.00 0.00,400.00"/>
     </edge>
+    <edge id="both" from="bb" to="be" priority="-1" type="None" length="500.00">
+        <lane id="both_0" index="0" allow="rail" speed="13.89" length="500.00" shape="0.00,800.00 500.00,800.00"/>
+    </edge>
+    <edge id="missing" from="mb" to="me" priority="-1" type="None" length="500.00">
+        <lane id="missing_0" index="0" allow="rail" speed="13.89" length="500.00" shape="0.00,1000.00 500.00,1000.00"/>
+    </edge>
     <edge id="none" from="nb" to="ne" priority="-1" type="None" length="500.00" bidi="-none">
         <lane id="none_0" index="0" allow="rail" speed="13.89" length="500.00" shape="0.00,400.00 500.00,400.00"/>
     </edge>
@@ -62,8 +68,12 @@
         <lane id="up_0" index="0" allow="rail" speed="13.89" length="500.00" shape="0.00,0.00 500.00,0.00"/>
     </edge>
 
+    <junction id="bb" type="dead_end" x="0.00" y="800.00" incLanes="" intLanes="" shape="0.00,801.60 0.00,798.40"/>
+    <junction id="be" type="dead_end" x="500.00" y="800.00" incLanes="both_0" intLanes="" shape="500.00,798.40 500.00,801.60"/>
     <junction id="db" type="dead_end" x="0.00" y="200.00" incLanes="-down_0" intLanes="" shape="0.00,201.60 0.00,198.40"/>
     <junction id="de" type="dead_end" x="500.00" y="200.00" incLanes="" intLanes="" shape="500.00,198.40 500.00,201.60"/>
+    <junction id="mb" type="dead_end" x="0.00" y="1000.00" incLanes="" intLanes="" shape="0.00,1001.60 0.00,998.40"/>
+    <junction id="me" type="dead_end" x="500.00" y="1000.00" incLanes="missing_0" intLanes="" shape="500.00,998.40 500.00,1001.60"/>
     <junction id="nb" type="priority" x="0.00" y="400.00" incLanes="-none_0" intLanes=":nb_0_0" shape="0.00,401.60 0.00,398.40 0.00,401.60 0.00,398.40">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
