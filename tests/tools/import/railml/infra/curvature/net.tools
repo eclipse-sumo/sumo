@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11T18:28:57.210654+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<!-- generated on 2026-12-16T22:01:31.701242+00:00 by Eclipse SUMO netconvert v1_29_0+0569-a57198d35
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -64,28 +64,28 @@
         <lane id=":te1_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="42600.00,0.00 42600.00,0.00"/>
     </edge>
 
-    <edge id="-tr1" from="te1" to="r3" priority="-1" type="None" length="239.90" bidi="tr1.260" distance="-42600.00">
+    <edge id="-tr1" from="te1" to="r3" priority="-1" type="None" routingType="2" length="239.90" bidi="tr1.260" distance="-42600.00">
         <lane id="-tr1_0" index="0" allow="rail" speed="13.89" length="239.90" shape="42600.00,0.00 42360.00,0.00"/>
     </edge>
-    <edge id="-tr1.240" from="r3" to="s2_s2" priority="-1" type="None" curvature="0.002" length="99.90" bidi="tr1.160" distance="-42360.00">
+    <edge id="-tr1.240" from="r3" to="s2_s2" priority="-1" type="None" routingType="2" curvature="0.002" length="99.90" bidi="tr1.160" distance="-42360.00">
         <lane id="-tr1.240_0" index="0" allow="rail" speed="13.89" length="99.90" shape="42360.00,0.00 42260.00,0.00"/>
     </edge>
-    <edge id="-tr1.340" from="s2_s2" to="r2_s1_s1" priority="-1" type="None" curvature="0.002" length="59.90" bidi="tr1.100" distance="-42260.00">
+    <edge id="-tr1.340" from="s2_s2" to="r2_s1_s1" priority="-1" type="None" routingType="2" curvature="0.002" length="59.90" bidi="tr1.100" distance="-42260.00">
         <lane id="-tr1.340_0" index="0" allow="rail" speed="16.67" length="59.90" shape="42260.00,0.00 42200.00,0.00"/>
     </edge>
-    <edge id="-tr1.400" from="r2_s1_s1" to="tb1" priority="-1" type="None" curvature="-0.001" length="99.90" bidi="tr1" distance="-42200.00">
+    <edge id="-tr1.400" from="r2_s1_s1" to="tb1" priority="-1" type="None" routingType="2" curvature="-0.001" length="99.90" bidi="tr1" distance="-42200.00">
         <lane id="-tr1.400_0" index="0" allow="rail" speed="22.22" length="99.90" shape="42200.00,0.00 42100.00,0.00"/>
     </edge>
-    <edge id="tr1" from="tb1" to="r2_s1_s1" priority="-1" type="None" curvature="0.001" length="99.90" bidi="-tr1.400" distance="42100.00">
+    <edge id="tr1" from="tb1" to="r2_s1_s1" priority="-1" type="None" routingType="2" curvature="0.001" length="99.90" bidi="-tr1.400" distance="42100.00">
         <lane id="tr1_0" index="0" allow="rail" speed="13.89" length="99.90" shape="42100.00,0.00 42200.00,0.00"/>
     </edge>
-    <edge id="tr1.100" from="r2_s1_s1" to="s2_s2" priority="-1" type="None" curvature="-0.002" length="59.90" bidi="-tr1.340" distance="42200.00">
+    <edge id="tr1.100" from="r2_s1_s1" to="s2_s2" priority="-1" type="None" routingType="2" curvature="-0.002" length="59.90" bidi="-tr1.340" distance="42200.00">
         <lane id="tr1.100_0" index="0" allow="rail" speed="22.22" length="59.90" shape="42200.00,0.00 42260.00,0.00"/>
     </edge>
-    <edge id="tr1.160" from="s2_s2" to="r3" priority="-1" type="None" curvature="-0.002" length="99.90" bidi="-tr1.240" distance="42260.00">
+    <edge id="tr1.160" from="s2_s2" to="r3" priority="-1" type="None" routingType="2" curvature="-0.002" length="99.90" bidi="-tr1.240" distance="42260.00">
         <lane id="tr1.160_0" index="0" allow="rail" speed="16.67" length="99.90" shape="42260.00,0.00 42360.00,0.00"/>
     </edge>
-    <edge id="tr1.260" from="r3" to="te1" priority="-1" type="None" length="239.90" bidi="-tr1" distance="42360.00">
+    <edge id="tr1.260" from="r3" to="te1" priority="-1" type="None" routingType="2" length="239.90" bidi="-tr1" distance="42360.00">
         <lane id="tr1.260_0" index="0" allow="rail" speed="16.67" length="239.90" shape="42360.00,0.00 42600.00,0.00"/>
     </edge>
 
