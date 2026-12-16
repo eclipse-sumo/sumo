@@ -24,11 +24,23 @@
             <trainDetector id="before" pos="150"/>
             <trainDetector id="split" pos="200"/>
             <trainDetector id="after" pos="250"/>
+            <trainDetector id="escape&amp;det" pos="260"/>
             <trainDetector id="closed" pos="330"/>
             <trainDetector id="endDet" pos="400"/>
             <trainDetector id="outside" pos="401"/>
             <trainDetector id="invalid" pos="NaN"/>
             <trainDetector pos="150"/>
+          </trainDetectionElements>
+        </ocsElements>
+      </track>
+      <track id="reverse" mainDir="down">
+        <trackTopology>
+          <trackBegin id="rbegin" pos="0" absPos="0"/>
+          <trackEnd id="rend" pos="100" absPos="100"/>
+        </trackTopology>
+        <ocsElements>
+          <trainDetectionElements>
+            <trainDetector id="reverseDet" pos="30"/>
           </trainDetectionElements>
         </ocsElements>
       </track>
