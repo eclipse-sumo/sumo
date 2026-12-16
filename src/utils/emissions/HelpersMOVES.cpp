@@ -441,9 +441,10 @@ HelpersMOVES::getClassByName(const std::string& eClass, const SUMOVehicleClass /
     // old one), and the time offset is always the current option's.
     myTimeOffset = oc.exists("moves-time-offset") ? oc.getFloat("moves-time-offset") : 0.;
     std::string dir = oc.exists("moves-path") ? oc.getString("moves-path") : "";
-    if (dir.empty() && getenv("SUMO_HOME") != nullptr) {
+    const char* const home = getenv("SUMO_HOME");
+    if (dir.empty() && home != nullptr && home[0] != '\0') {
         // as for PHEMlight5, the data that ships with SUMO is the default
-        const std::string shipped = std::string(getenv("SUMO_HOME")) + "/data/emissions/MOVES";
+        const std::string shipped = std::string(home) + "/data/emissions/MOVES";
         try {
             if (FileHelpers::isDirectory(shipped)) {
                 dir = shipped;

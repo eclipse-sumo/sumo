@@ -227,10 +227,20 @@ class TestHelperStateless(unittest.TestCase):
         self.assertIn(self.data, r.stdout)
 
     def test_missing_moves_path_errors(self):
-        r = self.run_tool([EMISSIONS_MAP, "-e", "MOVES/" + synthetic.GASOLINE, "-o", "x.csv"])
+        # without SUMO_HOME: a SUMO_HOME with a shipped data set (this checkout's) would be loaded instead
+        no_home = {k: v for k, v in os.environ.items() if k != "SUMO_HOME"}
+        r = subprocess.run([EMISSIONS_MAP, "-e", "MOVES/" + synthetic.GASOLINE, "-o", "x.csv"], cwd=self.tmp,
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True, env=no_home)
         self.assertNotEqual(r.returncode, 0)
         self.assertIn(synthetic.GASOLINE, r.stdout)
-        self.assertIn("moves-path", r.stdout)
+        self.assertIn("--moves-path", r.stdout)
+        self.assertIn("$SUMO_HOME/data/emissions/MOVES", r.stdout)
+        # an empty SUMO_HOME is no SUMO_HOME: "" + "/data/emissions/MOVES" would be looked up at the root
+        r = subprocess.run([EMISSIONS_MAP, "-e", "MOVES/" + synthetic.GASOLINE, "-o", "x.csv"], cwd=self.tmp,
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True,
+                           env=dict(no_home, SUMO_HOME=""))
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("$SUMO_HOME/data/emissions/MOVES", r.stdout)
 
     def test_data_dir_load_is_logged_once(self):
         # the load is a message, which emissionsMap only prints with --verbose

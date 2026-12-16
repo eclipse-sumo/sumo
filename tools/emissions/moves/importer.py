@@ -140,7 +140,7 @@ def default_conditions(db, county, month):
     if not rows:
         raise ImporterError("the dump %s has no default meteorology (zonemonthhour) for county %d, month %d"
                             % (db.name, county, month))
-    zone = min(r["zoneID"] for r in rows)
+    zone = min(r["zoneID"] for r in rows)   # the lowest zoneID when a county has several zones
     where = "zonemonthhour of zone %d (county %d, month %d)" % (zone, county, month)
     by_hour = {}
     for r in rows:
