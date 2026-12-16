@@ -1,0 +1,8 @@
+# default with internal lanes
+default
+
+# without internal links
+no_internal_links
+
+# with geometry removal (preserves lateral offset steps, merges matching offsets)
+geometry_remove
