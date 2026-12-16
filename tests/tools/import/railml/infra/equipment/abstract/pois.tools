@@ -10,6 +10,8 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poi id="distant" x="1050.0" y="0.0" type="signal:distant">
+    </poi>
     <poly id="tunnel" type="tunnel" shape="1070.0,0.0 1330.0,0.0" geo="false" color="80,80,80" fill="false" lineWidth="3" name="Hill &amp; Woods"/>
     <poi id="tunnelMarker" type="tunnel" x="1400.0" y="0.0" color="grey" width="2" height="2"/>
     <poi id="detector" type="trainDetector" x="1125.0" y="0.0" color="grey" width="2" height="2" name="Exit &amp; entrance"/>
