@@ -54,3 +54,6 @@ simple_slip_at_end
 
 # see #20771
 positive_begin
+
+# level crossings with the same id on different tracks do not join the tracks
+level_crossing_ids
