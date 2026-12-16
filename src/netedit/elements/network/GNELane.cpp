@@ -1681,6 +1681,8 @@ GNELane::getColorValue(const GUIVisualizationSettings& s, int activeScheme) cons
         case 15: {
             return fabs(getParentEdges().front()->getNBEdge()->getDistance());
         }
+        case 17:
+            return getParentEdges().front()->getNBEdge()->getFinalLength();
     }
     return 0;
 }

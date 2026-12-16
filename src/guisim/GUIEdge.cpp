@@ -559,6 +559,8 @@ GUIEdge::getColorValue(const GUIVisualizationSettings& s, int activeScheme) cons
         case 19:
             // by edge data value
             return GUINet::getGUIInstance()->getEdgeData(this, s.edgeData);
+        case 20:
+            return getLength();
     }
     return 0;
 }
