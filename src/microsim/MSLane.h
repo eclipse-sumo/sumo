@@ -556,6 +556,9 @@ public:
         return lanePos * myLengthGeometryFactor;
     }
 
+    /// @brief Returns the slope in degrees at the given logical lane position.
+    double getSlopeAtPosition(double pos) const;
+
     /* @brief fit the given lane position to a visibly suitable geometry position
      * and return the coordinates */
     inline const Position geometryPositionAtOffset(double offset, double lateralOffset = 0) const {
@@ -639,6 +642,13 @@ public:
      */
     inline SVCPermissions getPermissions() const {
         return myPermissions;
+    }
+
+    /** @brief Returns the vehicle class permissions for this lane before temporary modifications
+     * @return This lane's allowed vehicle classes
+     */
+    inline SVCPermissions getOriginalPermissions() const {
+        return myOriginalPermissions;
     }
 
     /** @brief Returns the vehicle class permissions for changing to the left neighbour lane
@@ -1437,16 +1447,28 @@ protected:
                                     const MSLane::VehCont::iterator& at,
                                     MSMoveReminder::Notification notification = MSMoveReminder::NOTIFICATION_DEPARTED);
 
+    struct Collision {
+        const MSLane* lane;
+        const MSVehicle* collider;
+        const MSVehicle* victim;
+        double gap;
+        double latGap;
+    };
+
+    struct IntermodalCollision {
+        const MSVehicle* collider;
+        const MSTransportable* victim;
+        double gap;
+        std::string collisionType;
+    };
+
     /// @brief detect whether a vehicle collids with pedestrians on the junction
     void detectPedestrianJunctionCollision(const MSVehicle* collider, const PositionVector& colliderBoundary, const MSLane* foeLane,
-                                           SUMOTime timestep, const std::string& stage,
-                                           std::set<const MSVehicle*, ComparatorNumericalIdLess>& toRemove,
-                                           std::set<const MSVehicle*, ComparatorNumericalIdLess>& toTeleport);
+                                           SUMOTime timestep, std::vector<IntermodalCollision>& intermodalCollisions);
 
     /// @brief detect whether there is a collision between the two vehicles
-    bool detectCollisionBetween(SUMOTime timestep, const std::string& stage, MSVehicle* collider, MSVehicle* victim,
-                                std::set<const MSVehicle*, ComparatorNumericalIdLess>& toRemove,
-                                std::set<const MSVehicle*, ComparatorNumericalIdLess>& toTeleport) const;
+    bool detectCollisionBetween(SUMOTime timestep, MSVehicle* collider, MSVehicle* victim,
+                                std::vector<Collision>& collisions) const;
 
     /// @brief take action upon collision
     void handleCollisionBetween(SUMOTime timestep, const std::string& stage, const MSVehicle* collider, const MSVehicle* victim,
