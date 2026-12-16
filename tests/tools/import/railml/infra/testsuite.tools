@@ -55,5 +55,15 @@ simple_slip_at_end
 # see #20771
 positive_begin
 
+# only operational elements are imported by default
+states
+# planned elements can be selected
+states_planned
+
+# a section of a track can be closed by a state with from/to
+states_partial
+# the temporal validity of states depends on --date
+states_date
+
 # macroscopic terminal directions and station platforms
 macro_terminals
