@@ -72,7 +72,7 @@ if (NOT SUMO_LIBRARIES)
     # choose the lexicographically highest SUMOLibraries* directory (e.g. SUMOLibraries-1.29 over SUMOLibraries-1.28),
     # a release (SUMOLibraries-1.29.0) ranks above its pre-releases (SUMOLibraries-1.29.0.dev),
     # plain SUMOLibraries sorts last and is thus the fallback
-    file(GLOB SUMO_LIBRARIES_CANDIDATES LIST_DIRECTORIES true "${CMAKE_SOURCE_DIR}/../SUMOLibraries*")
+    file(GLOB SUMO_LIBRARIES_CANDIDATES LIST_DIRECTORIES true "${CMAKE_SOURCE_DIR}/../SUMOLibraries*" "${CMAKE_SOURCE_DIR}/SUMOLibraries*")
     set(SUMO_LIBRARIES_SORTED "")
     foreach (CANDIDATE ${SUMO_LIBRARIES_CANDIDATES})
         if (IS_DIRECTORY "${CANDIDATE}")
@@ -277,9 +277,15 @@ if (MSVC AND ENABLE_PYTHON_BINDINGS)
         message(WARNING "Python language bindings are only supported for 64 bit.")
         set(ENABLE_PYTHON_BINDINGS OFF)
     endif()
-    if (NOT PYTHON_DEBUG_LIBRARY AND CMAKE_BUILD_TYPE STREQUAL "Debug")
-        message(WARNING "Did not find Python debug library. Please reinstall your Python and enable the Python debug libraries in the installer.")
-        set(ENABLE_PYTHON_BINDINGS OFF)
+    if (NOT Python_LIBRARY_DEBUG)
+        # Debug builds define Py_DEBUG (via _DEBUG), which needs the debug Python library
+        if (CMAKE_CONFIGURATION_TYPES)
+            message(WARNING "Did not find Python debug library. Python bindings will not be built in Debug configuration. "
+                            "Please reinstall your Python and enable the Python debug binaries in the installer.")
+        elseif (CMAKE_BUILD_TYPE STREQUAL "Debug")
+            message(WARNING "Did not find Python debug library. Please reinstall your Python and enable the Python debug binaries in the installer.")
+            set(ENABLE_PYTHON_BINDINGS OFF)
+        endif()
     endif()
 endif()
 

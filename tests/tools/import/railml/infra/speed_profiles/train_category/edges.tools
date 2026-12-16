@@ -6,14 +6,14 @@
         <split id="capDownEnd" pos="60.0"  speed="15.00"/>
         <split id="capUpEnd" pos="70.0"  speed="25.00"/>
     </edge>
-    <edge id="-rail" from="end" to="begin" shape="120.0,0.0 70.0,0.0 60.0,0.0 0.0,0.0" type="mainTrack" distance="-0.0" length="120.0" speed="20.00">
+    <edge id="-rail" from="end" to="begin" shape="120.0,0.0 70.0,0.0 60.0,0.0 0.0,0.0" type="mainTrack" distance="-120.0" length="120.0" speed="20.00">
         <split id="capUpEnd" pos="50.0"  speed="20.00"/>
         <split id="capDownEnd" pos="60.0"  speed="30.00"/>
     </edge>
     <edge id="withoutBase" from="begin2" to="end2" shape="200.0,200.0 260.0,200.0 320.0,200.0" type="mainTrack" distance="200.0" length="120.0" speed="15.00">
         <split id="onlyRestrictionEnd" pos="60.0"  speed="13.89"/>
     </edge>
-    <edge id="-withoutBase" from="end2" to="begin2" shape="320.0,200.0 260.0,200.0 200.0,200.0" type="mainTrack" distance="-200.0" length="120.0">
+    <edge id="-withoutBase" from="end2" to="begin2" shape="320.0,200.0 260.0,200.0 200.0,200.0" type="mainTrack" distance="-320.0" length="120.0">
         <split id="onlyRestrictionEnd" pos="60.0" />
     </edge>
 </edges>

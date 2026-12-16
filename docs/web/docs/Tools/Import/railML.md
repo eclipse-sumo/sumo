@@ -60,6 +60,8 @@ sumo -n infrastructure.net.xml -a infrastructure_stop.add.xml -r trains.rou.xml
 
 With `--write-routes`, `trains.trips.xml` contains the intermediate trips and `trains.rou.xml` contains the routed trains. Without it, `--output-file` receives trips. A timetable in a separate file must still be supplied together with the file that defines its referenced OCPs.
 
+The importer preserves scheduled stops marked as non-commercial (`commercial="false"`). It disables passenger boarding and alighting at these stops. Passenger requests do not control whether the train stops there.
+
 Select the service day explicitly with `--date`. The combined importer defaults to `first`.
 
 | Date value | Selected days |

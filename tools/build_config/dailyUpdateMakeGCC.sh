@@ -30,6 +30,8 @@ TESTLOG=$PREFIX/${FILEPREFIX}test.log
 export SUMO_BATCH_RESULT=$PREFIX/${FILEPREFIX}batch_result
 export SUMO_REPORT=$PREFIX/${FILEPREFIX}report
 export SUMO_BINDIR=$PREFIX/sumo/bin
+
+export DISABLE_MKDOCS_2_WARNING=true
 # the following are only needed for the clang build but do not hurt others
 export LSAN_OPTIONS=suppressions=$PREFIX/sumo/build_config/clang_memleak_suppressions.txt,print_suppressions=0
 export UBSAN_OPTIONS=suppressions=$PREFIX/sumo/build_config/clang_ubsan_suppressions.txt
@@ -47,7 +49,7 @@ if test -e ../sumo_test_env/bin/activate; then
   # activate the virtual environment containing the python packages which are not available via apt
   source ../sumo_test_env/bin/activate
   # only-binary to make sonar happy
-  pip install --only-binary :all: -r docs/web/requirements.txt -r tools/req_test_server.txt >> $MAKELOG 2>&1
+  pip install --only-binary :all: -r tools/req_ci.txt >> $MAKELOG 2>&1
 fi
 GITREV=`tools/build_config/version.py -`
 date >> $MAKELOG
