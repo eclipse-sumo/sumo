@@ -323,7 +323,7 @@ inserted at the end of the lane instead. When departSpeed="max" is set, vehicle 
 
 Determines the speed of the vehicle at insertion, where maxDepartSpeed = MIN(speedLimit * speedFactor, vType_desiredMaxSpeed * speedFactor, vType_maxSpeed);
 
-- `≥0`: The vehicle is tried to be inserted using the given speed. If that speed is unsafe, departure is delayed.
+- `≥0`: The vehicle is tried to be inserted using the given speed. If that speed is unsafe, departure is delayed. Setting option **--lower-departspeed** allows lowering numerical values when they clash with unavoidable conditions such as upcoming stops, speed limits, or minor links.
 - "`random`": A random speed between 0 and maxDepartSpeed is used, the speed may be adapted to accommodate a leader or intersection ensure a safe distance to the leader vehicle.
 - "`max`": The maxDeparSpeed is used when possible, the speed may be lowered to accommodate a leader vehicle or intersections.
 - "`desired`": The maxDepartSpeed is used. If that speed is unsafe, departure is delayed.

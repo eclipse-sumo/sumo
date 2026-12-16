@@ -336,6 +336,10 @@ Processing Options:
   --insertion-safety-factor FLOAT      Scale the required gap when checking
                                         car-following constraints at vehicle
                                         insertion
+  --lower-departspeed                  Allow lowering numerical departSpeed
+                                        when it clashes with unavoidable
+                                        conditions (upcoming stops, speed
+                                        limits, minor links)
   --random-depart-offset TIME          Each vehicle receives a random offset to
                                         its depart value drawn uniformly from
                                         [0, TIME]
