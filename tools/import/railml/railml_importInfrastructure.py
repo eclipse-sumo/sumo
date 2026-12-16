@@ -47,6 +47,7 @@ NETCONVERT = sumolib.checkBinary('netconvert')
 SUMO = sumolib.checkBinary('sumo')
 IMPORTED_SIGNALS = ["main", "combined"]
 STOP_OCPS = ['station', 'stoppingPoint', 'depot', 'siding']
+EQUIPMENT_ATTRS = defaultdict(lambda : ("grey", 2))
 
 def get_parser(date_default=None, **kwargs):
     """returns the parser for all infrastructure options (without the options from railml_common.addCommonOptions)"""
@@ -1187,7 +1188,7 @@ def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale)
         if not math.isfinite(pos) or not math.isfinite(length):
             continue
         attrs = 'id=%s type="%s"' % (quoteattr(element.id), kind)
-        name = ' name="%s"' % quoteattr(element.attr_name) if element.attr_name is not None else ""
+        name = ' name=%s' % quoteattr(element.attr_name) if element.attr_name is not None else ""
         if length > 0:
             exitPos = pos - length if element.dir == "down" else pos + length
             start, end = sorted((pos, exitPos))
@@ -1202,13 +1203,14 @@ def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale)
                                % (attrs, shape, str(useGeo).lower(), name))
                     continue
 
+        color, size = EQUIPMENT_ATTRS[kind]
         coord = interpolateTrackPosition(pos, positions, coords)
         if useGeo and element.geoCoord:
             coord = getLonLat(element.geoCoord[0])
         elif vis is not None:
             coord = vis.get(element.id, coord)
-        fpoi.write('    <poi %s %s="%s" %s="%s"%s/>\n' %
-                   (attrs, poiAttrs[0], coord[0], poiAttrs[1], coord[1], name))
+        fpoi.write('    <poi %s %s="%s" %s="%s" color="%s" width="%s" height="%s"%s/>\n' %
+                   (attrs, poiAttrs[0], coord[0], poiAttrs[1], coord[1], color, size, size, name))
 
 
 def getSpeedAttr(changes, pos, down, firstEdgeID=None):
