@@ -91,12 +91,6 @@ jobs:
         export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
         cmake --build sumo/cmake-build --target examples
 
-    - name: Uploading artifacts (SUMO examples with outputs)
-      uses: actions/upload-artifact@v7
-      with:
-        name: ${{ matrix.os }}-examples
-        path: sumo/docs/examples
-
     - name: Creating macOS installer pkg
       if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
       run: |
@@ -104,13 +98,16 @@ jobs:
         dmgenv/bin/python3 -m pip install dmgbuild delocate
         dmgenv/bin/python3 sumo/tools/build_config/buildMacOSInstaller.py --create-framework-dir --build-dir sumo/cmake-build
         dmgenv/bin/python3 sumo/tools/build_config/buildMacOSInstaller.py --create-framework-pkg
+        dmgenv/bin/python3 sumo/tools/build_config/buildMacOSInstaller.py --create-apps-dir
+        dmgenv/bin/python3 sumo/tools/build_config/buildMacOSInstaller.py --create-apps-pkg
+        dmgenv/bin/python3 sumo/tools/build_config/buildMacOSInstaller.py --create-installer-pkg
 
     - name: Uploading macOS installer pkg
       if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
       uses: actions/upload-artifact@v7
       with:
         name: ${{ matrix.os }}-installer-unsigned
-        path: framework-pkg/*.pkg
+        path: installer/sumo*.pkg
 
     - name: Running texttest
       run: |
