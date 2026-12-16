@@ -39,14 +39,15 @@ Parsing SIGNALGRUPPEZUABBIEGER ... done.
 Parsing TEILFLAECHENELEMENT ... done.
 Parsing PHASE ... done.
 Parsing FAHRSTREIFENABBIEGER ... done.
-Parsing HALTEPUNKT ...
- done.
+Parsing HALTEPUNKT ... done.
  Import done:
    21 districts loaded.
    28 nodes loaded.
    139 types loaded.
    54 edges loaded.
 Removing self-loops ... done (0ms).
+Processing public transport stops ... done (0ms).
+Align pt stop id signs with corresponding edge id signs ... done (0ms).
 Removing empty nodes ... done (0ms).
    0 nodes removed.
 Moving network to origin ... done (0ms).
@@ -54,7 +55,7 @@ Computing turning directions ... done (0ms).
 Assigning nodes to traffic lights ... done (0ms).
 Sorting nodes' edges ... done (0ms).
 Computing node shapes ... done (1ms).
-Computing edge shapes ... done (1ms).
+Computing edge shapes ... done (0ms).
 Computing node types ... done (0ms).
 Computing priorities ... done (0ms).
 Computing approached edges ... done (0ms).
@@ -66,8 +67,9 @@ Rechecking of lane endings ... done (0ms).
 Computing traffic light control information ... done (0ms).
 Computing node logics ... done (0ms).
 Computing traffic light logics ...
- done (1ms).
+ done (0ms).
  1 traffic light(s) computed.
+Find accesses for pt rail stops ... done (0ms).
 -----------------------------------------------------
 Summary:
  Node type statistics:
@@ -81,5 +83,5 @@ Summary:
   Converted boundary : 0.00,0.00,3286.00,4143.50
 -----------------------------------------------------
 Writing network ...
- done (3ms).
+ done (1ms).
 Success.

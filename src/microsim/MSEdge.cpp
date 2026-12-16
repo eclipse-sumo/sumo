@@ -409,16 +409,6 @@ MSEdge::rebuildAllowedLanes(const bool onInit, bool updateVehicles) {
         myOriginalMinimumPermissions = myMinimumPermissions;
         myOriginalCombinedPermissions = myCombinedPermissions;
     } else {
-        rebuildAllowedTargets(updateVehicles);
-        for (MSEdge* pred : myPredecessors) {
-            if (myHaveTransientPermissions && !pred->myHaveTransientPermissions) {
-                pred->myOrigAllowed = pred->myAllowed;
-                pred->myOrigAllowedTargets = pred->myAllowedTargets;
-                pred->myOrigClassesViaSuccessorMap = pred->myClassesViaSuccessorMap;
-                pred->myHaveTransientPermissions = true;
-            }
-            pred->rebuildAllowedTargets(updateVehicles);
-        }
         if (MSGlobals::gUseMesoSim) {
             for (MESegment* s = MSGlobals::gMesoNet->getSegmentForEdge(*this); s != nullptr; s = s->getNextSegment()) {
                 s->updatePermissions();
@@ -443,6 +433,17 @@ MSEdge::rebuildAllowedLanes(const bool onInit, bool updateVehicles) {
                 }
             }
         }
+        // allowed targets must be built after link permissions are updated
+        rebuildAllowedTargets(updateVehicles);
+        for (MSEdge* pred : myPredecessors) {
+            if (myHaveTransientPermissions && !pred->myHaveTransientPermissions) {
+                pred->myOrigAllowed = pred->myAllowed;
+                pred->myOrigAllowedTargets = pred->myAllowedTargets;
+                pred->myOrigClassesViaSuccessorMap = pred->myClassesViaSuccessorMap;
+                pred->myHaveTransientPermissions = true;
+            }
+            pred->rebuildAllowedTargets(updateVehicles);
+        }
     }
 }
 
@@ -459,9 +460,8 @@ MSEdge::rebuildAllowedTargets(const bool updateVehicles) {
             for (const MSLink* const link : lane->getLinkCont()) {
                 if (&link->getLane()->getEdge() == target) {
                     allLanes->push_back(lane);
-                    combinedTargetPermissions |= link->getLane()->getPermissions();
-                    if (link->getViaLane() != nullptr &&
-                            ((lane->getPermissions() & link->getLane()->getPermissions()) != link->getViaLane()->getPermissions())) {
+                    combinedTargetPermissions |= link->getLane()->getPermissions() & link->getPermissions();
+                    if (link->getPermissions() != (lane->getPermissions() & link->getLane()->getPermissions())) {
                         // custom connection permissions
                         universalMap = false;
                     }
@@ -489,7 +489,9 @@ MSEdge::rebuildAllowedTargets(const bool updateVehicles) {
                     for (MSLane* const lane : *myLanes) {
                         if (lane->allowsVehicleClass((SUMOVehicleClass)vclass)) {
                             for (const MSLink* const link : lane->getLinkCont()) {
-                                if (link->getLane()->allowsVehicleClass((SUMOVehicleClass)vclass) && &link->getLane()->getEdge() == target && (link->getViaLane() == nullptr || link->getViaLane()->allowsVehicleClass((SUMOVehicleClass)vclass))) {
+                                if (link->getLane()->allowsVehicleClass((SUMOVehicleClass)vclass)
+                                        && &link->getLane()->getEdge() == target
+                                        && (link->getPermissions() & vclass) == vclass) {
                                     allowedLanes->push_back(lane);
                                 }
                             }
@@ -834,7 +836,7 @@ bool
 MSEdge::validateDepartSpeed(SUMOVehicle& v) const {
     const SUMOVehicleParameter& pars = v.getParameter();
     const MSVehicleType& type = v.getVehicleType();
-    if (pars.departSpeedProcedure == DepartSpeedDefinition::GIVEN) {
+    if (pars.departSpeedProcedure == DepartSpeedDefinition::GIVEN && !MSGlobals::gLowerDepartSpeed) {
         // departSpeed could have been rounded down in the output
         double vMax = getVehicleMaxSpeed(&v) + SPEED_EPS;
         if (pars.departSpeed > vMax) {

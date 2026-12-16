@@ -18,6 +18,13 @@
 // A road/street connecting two junctions (netedit-version, adapted from GUIEdge)
 // Basically a container for an NBEdge with drawing and editing capabilities
 /****************************************************************************/
+#include <config.h>
+
+#include <cmath>
+#include <iomanip>
+#include <limits>
+#include <optional>
+#include <sstream>
 
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/changes/GNEChange_Lane.h>
@@ -1178,6 +1185,18 @@ GNEEdge::getAttribute(SumoXMLAttr key) const {
             }
         case SUMO_ATTR_DISTANCE:
             return toString(myNBEdge->getDistance());
+        case SUMO_ATTR_GRADE:
+        case SUMO_ATTR_CURVATURE: {
+            const std::optional<double> value = key == SUMO_ATTR_GRADE
+                                                ? myNBEdge->getGrade()
+                                                : std::optional<double>(myNBEdge->getCurvature());
+            if (!value) {
+                return "";
+            }
+            std::ostringstream text;
+            text << std::setprecision(std::numeric_limits<double>::max_digits10) << *value;
+            return text.str();
+        }
         case GNE_ATTR_MODIFICATION_STATUS:
             return myConnectionStatus;
         case GNE_ATTR_SHAPE_START:
@@ -1320,6 +1339,8 @@ GNEEdge::setAttribute(SumoXMLAttr key, const std::string& value, GNEUndoList* un
         case SUMO_ATTR_ROUTINGTYPE:
         case SUMO_ATTR_SPREADTYPE:
         case SUMO_ATTR_DISTANCE:
+        case SUMO_ATTR_GRADE:
+        case SUMO_ATTR_CURVATURE:
         case GNE_ATTR_MODIFICATION_STATUS:
         case GNE_ATTR_STOPOEXCEPTION:
             GNEChange_Attribute::changeAttribute(this, key, value, undoList);
@@ -1451,6 +1472,9 @@ GNEEdge::isValid(SumoXMLAttr key, const std::string& value) {
             } else {
                 return canParse<double>(value);
             }
+        case SUMO_ATTR_GRADE:
+        case SUMO_ATTR_CURVATURE:
+            return value.empty() || (StringUtils::isDouble(value) && std::isfinite(parse<double>(value)));
         case GNE_ATTR_SHAPE_START: {
             if (value.empty()) {
                 return true;
@@ -1940,6 +1964,12 @@ GNEEdge::setAttribute(SumoXMLAttr key, const std::string& value) {
                 myNBEdge->setDistance(parse<double>(value));
             }
             break;
+        case SUMO_ATTR_GRADE:
+            myNBEdge->setGrade(value.empty() ? std::nullopt : std::optional<double>(parse<double>(value)));
+            break;
+        case SUMO_ATTR_CURVATURE:
+            myNBEdge->setCurvature(value.empty() ? 0. : parse<double>(value));
+            break;
         case GNE_ATTR_MODIFICATION_STATUS:
             myConnectionStatus = value;
             if (value == FEATURE_GUESSED) {
@@ -2064,7 +2094,7 @@ GNEEdge::updateSecondParentJunction(const std::string& value) {
 
 void
 GNEEdge::addLane(GNELane* lane, const NBEdge::Lane& laneAttrs, bool recomputeConnections) {
-    const int index = lane ? lane->getIndex() : myNBEdge->getNumLanes();
+    const int index = MAX2(0, lane ? lane->getIndex() : myNBEdge->getNumLanes()); // the MAX is there to make gcc15 happy
     // the laneStruct must be created first to ensure we have some geometry
     // unless the connections are fully recomputed, existing indices must be shifted
     myNBEdge->addLane(index, true, recomputeConnections, !recomputeConnections);

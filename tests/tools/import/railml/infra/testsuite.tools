@@ -1,13 +1,54 @@
 # Ordered list of tests in test suite. Add as appropriate
+geo_element_positions
+
+mileage_direction
+
+# road geometry at an oblique level crossing
+level_crossing_angle
 
 timetable_stop_types
 
 # import all stop types
 timetable_stop_types_waypoints
+connection_groups
 
 # block posts become stops only with -w
 waypoints
 no_waypoints
+
+# distance (kilometrage) is defined at the start of an edge in driving direction
+kilometrage
+mileage_changes
 input_errors
 
-mileage_changes
+# switch positions are compared numerically and straight connections do not shift the track
+switch_pos
+
+# connections that are declared by railML are written explicitly
+explicit_connections
+
+# special characters in names and descriptions are escaped
+xml_escape
+
+# coordinates with epsgCode are converted to WGS84
+epsg
+
+maindir
+
+# switches and crossings within a track get explicit connections
+mid_track_connections
+
+# connections with passable="false" at a simple crossing are not used, the other track passes straight
+crossing_not_passable
+
+# the tracks linked to a crossing pass straight through it and do not connect to the crossed track
+crossing_legs
+
+# a doubleSwitchCrossing at a track end connects all tracks of one side with all tracks of the other side
+double_slip_at_end
+
+# a simpleSwitchCrossing at a track end: the crossing track passes straight, one diagonal move is declared
+simple_slip_at_end
+
+# see #20771
+positive_begin

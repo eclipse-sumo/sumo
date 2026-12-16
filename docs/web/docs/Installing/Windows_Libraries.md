@@ -24,7 +24,7 @@ Please note that setting environment variables to find a custom Xerces build doe
 - SUMO uses Fox 1.6 and will *not* work with Fox 1.7.
 - Usually you do not need to build Fox yourself you can [use the
 readily compiled
-binaries](https://github.com/DLR-TS/SUMOLibraries).
+binaries](https://github.com/DLR-TS/SUMOLibraries/releases).
 - If you insist, please [download fresh
 sources](https://www.fox-toolkit.org/download.html) and
 replace the ones in the SUMOLibraries (make sure not to delete the project file mentioned below).
@@ -94,7 +94,7 @@ If you do not need transformation of geocoordinates you can disable PROJ
 and GDAL in the CMakeCache.txt
 (set all lines referring to PROJ or GDAL to empty) and
 skip this section. Otherwise you have the choice between downloading the
-binary packages [from the SUMOLibraries](https://github.com/DLR-TS/SUMOLibraries)
+binary packages [from the SUMOLibraries](https://github.com/DLR-TS/SUMOLibraries/releases)
 or compiling for yourself (for the
 adventurous). Building from source should only be necessary if you want
 a 32bit build or some outdated version.

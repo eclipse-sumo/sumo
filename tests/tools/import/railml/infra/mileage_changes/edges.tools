@@ -14,7 +14,7 @@
         <split id="slow" pos="500.0"  speed="19.44"/>
         <split id="overlap" pos="800.0"  speed="19.44"/>
     </edge>
-    <edge id="-track" from="end" to="begin" shape="2000.0,0.0 1800.0,0.0 1500.0,0.0 1400.0,0.0 1000.0,0.0" type="None" distance="-1000.0" length="1000.0">
+    <edge id="-track" from="end" to="begin" shape="2000.0,0.0 1800.0,0.0 1500.0,0.0 1400.0,0.0 1000.0,0.0" type="None" distance="-2000.0" length="1000.0">
         <split id="overlap" pos="200.0" />
         <split id="slow" pos="500.0" />
         <split id="signal" pos="600.0" type="rail_signal"/>

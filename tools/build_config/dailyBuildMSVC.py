@@ -41,6 +41,7 @@ if "SUMO_HOME" not in env:
 SUMO_HOME = env["SUMO_HOME"]
 env["PYTHON"] = "python"
 env["SMTP_SERVER"] = "smtprelay.dlr.de"
+env["DISABLE_MKDOCS_2_WARNING"] = "true"
 
 sys.path += [os.path.join(SUMO_HOME, "tools"), os.path.join(SUMO_HOME, "tests")]
 import sumolib  # noqa
@@ -146,7 +147,7 @@ def main(options, platform="x64"):
     ret = status.log_subprocess(["cmake", "--build", ".", "--config", "Release"], cwd=buildDir)
     status.log_subprocess(["cmake", "--build", ".", "--config", "Release", "--target", "lisum"], cwd=buildDir)
     status.log_subprocess(["cmake", "--build", ".", "--config", "Release", "--target", "userdoc", "examples"],
-                          cwd=buildDir)
+                          cwd=buildDir, env=env)
     # For the "extra" flavour we ship the GPL license instead of the default EPL one and
     # pull in the (optional) cadyts jar before invoking install/package targets.
     if options.suffix == "extra":
