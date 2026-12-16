@@ -8,5 +8,5 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
-    <poi id="x" x="1000.0" y="0.0" type="crossing:simpleCrossing"/>
+    <poi id="x" x="1000.0" y="0.0" type="crossing:simpleCrossing" color="160,128,128" width="1" height="1"/>
 </additional>
