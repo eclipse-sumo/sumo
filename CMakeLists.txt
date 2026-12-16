@@ -47,6 +47,10 @@ if (NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   # Set the possible values of build type for cmake-gui
   set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS "Debug" "Release" "RelWithDebInfo")
 endif ()
+# all libraries should use the release version in the RelWithDebInfo build
+if (NOT DEFINED CMAKE_MAP_IMPORTED_CONFIG_RELWITHDEBINFO)
+    set(CMAKE_MAP_IMPORTED_CONFIG_RELWITHDEBINFO RelWithDebInfo Release "")
+endif()
 
 # the part after ... sets all cmake policies to "new" which have been introduced up to that cmake version
 cmake_minimum_required(VERSION 3.8...3.31 FATAL_ERROR)
@@ -68,7 +72,7 @@ if (NOT SUMO_LIBRARIES)
     # choose the lexicographically highest SUMOLibraries* directory (e.g. SUMOLibraries-1.29 over SUMOLibraries-1.28),
     # a release (SUMOLibraries-1.29.0) ranks above its pre-releases (SUMOLibraries-1.29.0.dev),
     # plain SUMOLibraries sorts last and is thus the fallback
-    file(GLOB SUMO_LIBRARIES_CANDIDATES LIST_DIRECTORIES true "${CMAKE_SOURCE_DIR}/../SUMOLibraries*")
+    file(GLOB SUMO_LIBRARIES_CANDIDATES LIST_DIRECTORIES true "${CMAKE_SOURCE_DIR}/../SUMOLibraries*" "${CMAKE_SOURCE_DIR}/SUMOLibraries*")
     set(SUMO_LIBRARIES_SORTED "")
     foreach (CANDIDATE ${SUMO_LIBRARIES_CANDIDATES})
         if (IS_DIRECTORY "${CANDIDATE}")
@@ -273,9 +277,15 @@ if (MSVC AND ENABLE_PYTHON_BINDINGS)
         message(WARNING "Python language bindings are only supported for 64 bit.")
         set(ENABLE_PYTHON_BINDINGS OFF)
     endif()
-    if (NOT PYTHON_DEBUG_LIBRARY AND CMAKE_BUILD_TYPE STREQUAL "Debug")
-        message(WARNING "Did not find Python debug library. Please reinstall your Python and enable the Python debug libraries in the installer.")
-        set(ENABLE_PYTHON_BINDINGS OFF)
+    if (NOT Python_LIBRARY_DEBUG)
+        # Debug builds define Py_DEBUG (via _DEBUG), which needs the debug Python library
+        if (CMAKE_CONFIGURATION_TYPES)
+            message(WARNING "Did not find Python debug library. Python bindings will not be built in Debug configuration. "
+                            "Please reinstall your Python and enable the Python debug binaries in the installer.")
+        elseif (CMAKE_BUILD_TYPE STREQUAL "Debug")
+            message(WARNING "Did not find Python debug library. Please reinstall your Python and enable the Python debug binaries in the installer.")
+            set(ENABLE_PYTHON_BINDINGS OFF)
+        endif()
     endif()
 endif()
 

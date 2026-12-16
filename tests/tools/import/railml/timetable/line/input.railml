@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+    <infrastructure id="infrastructure">
+        <operationControlPoints>
+            <ocp id="a" name="Station A"/>
+            <ocp id="b" name="Station B"/>
+            <ocp id="c" name="Station C"/>
+            <ocp id="d" name="Station D"/>
+        </operationControlPoints>
+    </infrastructure>
+    <timetable id="timetable">
+        <operatingPeriods>
+            <operatingPeriod id="day" startDate="2026-12-10" endDate="2026-12-10" bitMask="1"/>
+        </operatingPeriods>
+        <trainParts>
+            <trainPart id="first" line="A &amp; B">
+                <operatingPeriodRef ref="day"/>
+                <ocpsTT>
+                    <ocpTT sequence="1" ocpRef="a" ocpType="stop">
+                        <times scope="scheduled" departure="08:00:00"/>
+                    </ocpTT>
+                    <ocpTT sequence="2" ocpRef="b" ocpType="stop">
+                        <times scope="scheduled" arrival="08:05:00" departure="08:06:00"/>
+                    </ocpTT>
+                </ocpsTT>
+            </trainPart>
+            <trainPart id="second" line="C &amp; D">
+                <operatingPeriodRef ref="day"/>
+                <ocpsTT>
+                    <ocpTT sequence="1" ocpRef="c" ocpType="stop">
+                        <times scope="scheduled" arrival="08:10:00" departure="08:11:00"/>
+                    </ocpTT>
+                    <ocpTT sequence="2" ocpRef="d" ocpType="stop">
+                        <times scope="scheduled" arrival="08:15:00"/>
+                    </ocpTT>
+                </ocpsTT>
+            </trainPart>
+            <trainPart id="unlabelled">
+                <operatingPeriodRef ref="day"/>
+                <ocpsTT>
+                    <ocpTT sequence="1" ocpRef="a" ocpType="stop">
+                        <times scope="scheduled" departure="10:00:00"/>
+                    </ocpTT>
+                    <ocpTT sequence="2" ocpRef="b" ocpType="stop">
+                        <times scope="scheduled" arrival="10:05:00"/>
+                    </ocpTT>
+                </ocpsTT>
+            </trainPart>
+        </trainParts>
+        <trains>
+            <train id="labelled" type="operational">
+                <trainPartSequence sequence="1"><trainPartRef ref="first" position="1"/></trainPartSequence>
+                <trainPartSequence sequence="2"><trainPartRef ref="second" position="1"/></trainPartSequence>
+            </train>
+            <train id="unlabelled_train" type="operational">
+                <trainPartSequence sequence="1"><trainPartRef ref="unlabelled" position="1"/></trainPartSequence>
+            </train>
+        </trains>
+    </timetable>
+</railml>

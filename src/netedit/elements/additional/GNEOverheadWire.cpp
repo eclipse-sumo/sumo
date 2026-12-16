@@ -227,7 +227,7 @@ GNEOverheadWire::drawLanePartialGL(const GUIVisualizationSettings& s, const GNES
             // push layer matrix
             GLHelper::pushMatrix();
             // Start with the drawing of the area translating matrix to origin
-            glTranslated(0, 0, getType() + offsetFront);
+            glTranslated(0, 0, (double)getType() + offsetFront);
             // Set top color
             GLHelper::setColor(overheadWireColorTop);
             // draw top geometry
@@ -286,7 +286,7 @@ GNEOverheadWire::drawJunctionPartialGL(const GUIVisualizationSettings& s, const 
             // Add a draw matrix
             GLHelper::pushMatrix();
             // Start with the drawing of the area translating matrix to origin
-            glTranslated(0, 0, getType() + offsetFront);
+            glTranslated(0, 0, (double)getType() + offsetFront);
             // Set top color
             GLHelper::setColor(overheadWireColorTop);
             // draw top geometry
