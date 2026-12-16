@@ -482,7 +482,7 @@ def main():
     app_list = [
         (
             "SUMO sumo-gui",
-            'exec "$SUMO_HOME/bin/sumo-gui" "$@" &',
+            'exec "$SUMO_HOME/bin/sumo-gui" "$@"',
             default_framework_name,
             f"{base_id}.apps.sumo-gui",
             version,
@@ -491,7 +491,7 @@ def main():
         ),
         (
             "SUMO netedit",
-            'exec "$SUMO_HOME/bin/netedit" "$@" &',
+            'exec "$SUMO_HOME/bin/netedit" "$@"',
             default_framework_name,
             f"{base_id}.apps.netedit",
             version,
@@ -502,7 +502,7 @@ def main():
             "SUMO Scenario Wizard",
             (
                 "python  $SUMO_HOME/tools/osmWebWizard.py ||"
-                "python3 $SUMO_HOME/tools/osmWebWizard.py  &"
+                "python3 $SUMO_HOME/tools/osmWebWizard.py"
             ),
             default_framework_name,
             f"{base_id}.apps.scenario-wizard",
