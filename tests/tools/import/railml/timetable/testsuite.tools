@@ -33,3 +33,6 @@ validation
 
 # double hyphens in names must not break XML comments
 comment_escape
+
+# all schemas listed in xsi:schemaLocation are used for validation
+schema_list
