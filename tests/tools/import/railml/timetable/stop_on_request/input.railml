@@ -64,7 +64,7 @@
           <ocpTT sequence="3" ocpRef="ocp-C" ocpType="stop">
             <times scope="scheduled" arrival="08:10:00" departure="08:11:00"/>
             <times scope="published" arrival="08:10:00" departure="08:12:00"/>
-            <stopDescription>
+            <stopDescription stopOnRequest="true">
               <stopTimes minimalTime="PT30S" additionalTime="PT1M30S"/>
             </stopDescription>
           </ocpTT>

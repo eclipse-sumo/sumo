@@ -171,7 +171,8 @@ from the [requirements.txt](https://github.com/eclipse-sumo/sumo/blob/main/tools
 the minimum versions in the requirements file just reflect our current test server setup, so you might also get away with earlier versions.
 
 If you want to reproduce our test server setup exactly, then use the versions in
-[req_test_server.txt](https://github.com/eclipse-sumo/sumo/blob/main/tools/req_test_server.txt)
+[req_ci.txt](https://github.com/eclipse-sumo/sumo/blob/main/tools/req_ci.txt)
+(`python3 -m pip install -r tools/req_ci.txt`), which are also used by our continuous integration.
 Unfortunately some old pip packages are incomplete, so this requires `sudo apt install libspatialindex-dev`.
 
 ## Building the SUMO binaries with cmake
