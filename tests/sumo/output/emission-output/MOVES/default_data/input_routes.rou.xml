@@ -1,0 +1,5 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="car" vClass="passenger" emissionClass="MOVES/21_20_1_1_2020"/>
+    <route id="r1" edges="WC CE"/>
+    <vehicle id="car" depart="0" route="r1" type="car"/>
+</routes>

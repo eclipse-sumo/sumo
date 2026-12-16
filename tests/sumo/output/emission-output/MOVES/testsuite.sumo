@@ -6,3 +6,6 @@ start_wear
 
 # a long-haul combination truck hotelling at a long stop
 hotelling
+
+# a MOVES passenger car on the default data set ($SUMO_HOME/data/emissions/MOVES, no --moves-path)
+default_data

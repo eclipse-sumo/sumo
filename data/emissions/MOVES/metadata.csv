@@ -1,0 +1,15 @@
+key,value
+moves_version,MOVES6.0.0
+db_name,movesdb20260729
+db_sha256,098fcf0a653d55fc2c888935cbb88fc7eb59e4dca8bce7353021445a7946ab5a
+county,26161
+year,2025
+month,7
+day_type,weekday
+start_tables,1
+wear_tables,1
+hotelling_tables,1
+tool_version,1
+created,2026-12-16T16:33:44Z
+weather,MOVES default meteorology (zonemonthhour)
+ac_hour_rule,rates use the first hour mapped to each condition (ac_hour in condition_values.csv)

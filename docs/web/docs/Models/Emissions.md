@@ -22,8 +22,9 @@ SUMO includes the following emission models:
 - [PHEMlight5](../Models/Emissions/PHEMlight5.md), the V5 version of PHEMlight
   supporting deterioration emission model (model is open source, but full data sets are only commercially available);
 - [MOVES](../Models/Emissions/MOVES.md): the operating-mode rates of the US EPA's
-  [MOVES](https://www.epa.gov/moves) model, imported from a MOVES database (model is open source, the data
-  has to be imported by the user);
+  [MOVES](https://www.epa.gov/moves) model, imported from a MOVES database (model is open source; SUMO ships
+  the national default rates of one US county, year and month for eight vehicle classes, other data has to be
+  imported by the user);
 - [Electric Vehicle
   Model](../Models/Electric.md#emission_output): an
   electricity-consumption model by [Kurczveil, T., López, P.A.,

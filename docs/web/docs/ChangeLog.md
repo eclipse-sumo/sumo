@@ -48,6 +48,7 @@ title: ChangeLog
   - Edges now support attribute 'curvature' to override curvature computed from geometry (i.e. for abstract networks) #18139
   - speedup #11433, #19388, #19398, #19597, #20341, #19818, #19586
   - Added the [MOVES emission model](Models/Emissions/MOVES.md) (`emissionClass="MOVES/..."`): running and start exhaust, brake and tire wear and hotelling from the rates of a MOVES6 database, with options **--moves-path**, **--moves-time-offset**, **--moves-pm**, **--moves-pm-size** and **--moves-hotelling-threshold** and the tripinfo attributes `PMx_exhaust_abs`, `PMx_brake_abs` and `PMx_tire_abs`; without **--moves-path** the data directory `$SUMO_HOME/data/emissions/MOVES` is used if it exists #18685
+  - Added a [default MOVES data set](Models/Emissions/MOVES.md#the_default_data_set) in `data/emissions/MOVES`: MOVES6 national default rates for eight vehicle classes (Washtenaw County, MI, 2025, July, weekdays) #18685
  
 - netedit
   - Added support for edge attributes 'grade' and 'curvature' #20495

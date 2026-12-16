@@ -16,10 +16,28 @@ The rates are those of one location (a US county), calendar year, month and day 
 of the day, as MOVES computes them for a project-level run. Like MOVES, the model assigns one operating mode per
 second from the vehicle's speed, acceleration and the road slope.
 
-!!! caution
-    SUMO does not include any MOVES data. Before using the model you have to build a data directory with the import
-    tool [tools/emissions/moves/importer.py](#building_a_data_directory) from a MOVES database that you obtain
-    from the EPA.
+# The default data set
+
+SUMO ships one small data directory, `data/emissions/MOVES`, which the model uses when **--moves-path** is not set.
+It holds the MOVES6.0.0 national default rates for Washtenaw County, Michigan (FIPS 26161), calendar year 2025,
+July, weekdays, with the default hourly weather of the MOVES database for that county and month, for eight classes
+of model year 2020:
+
+| Class | Vehicle |
+|-------|---------|
+| `MOVES/21_20_1_1_2020` | passenger car, gasoline |
+| `MOVES/21_20_9_30_2020` | passenger car, battery electric |
+| `MOVES/31_30_1_1_2020` | passenger truck, gasoline |
+| `MOVES/32_41_2_1_2020` | light commercial truck, diesel |
+| `MOVES/11_10_1_1_2020` | motorcycle, gasoline |
+| `MOVES/42_48_2_1_2020` | transit bus, diesel |
+| `MOVES/52_41_2_1_2020` | single unit short-haul truck, diesel |
+| `MOVES/62_47_2_1_2020` | combination long-haul truck, diesel (with hotelling) |
+
+These rates are an example of national defaults, not local data for any place: for a study, build a data directory
+for its county, year, month and weather with the import tool and pass it with **--moves-path**. The directory's
+`README.md` gives the command that rebuilds it and its provenance. A vehicle whose class is not in the data directory
+is an error.
 
 # Building a data directory
 
@@ -184,5 +202,8 @@ hotelling are booked.
 The author compared the model and the import tool with MOVES6.0.0 project-level runs (running exhaust, starts,
 brake and tire wear, hotelling): they agreed within a relative tolerance of about 1e-4 (tire wear on links driven at
 constant speed, see [Known limits](#known_limits)). That comparison needs MOVES and its database and cannot be
-reproduced from SUMO's repository: the tests there use synthetic data and check the mechanics of the model and the
-import tool (operating modes, starts, wear, hotelling, the data directory), not agreement with MOVES.
+reproduced from SUMO's repository: the tests there use synthetic data (one test the default data set) and check the
+mechanics of the model and the import tool (operating modes, starts, wear, hotelling, the data directory), not
+agreement with MOVES. The rates of the [default data set](#the_default_data_set) were spot-checked against
+MOVES6.0.0 project-level runs of its scenario (gasoline passenger car and long-haul truck: running, start and
+hotelling rates): they agreed within a relative difference of 1e-5.
