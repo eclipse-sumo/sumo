@@ -147,6 +147,7 @@ toolcfg:config.xml
 summary:intersection_metrics_summary.txt
 pois:pois.add.xml
 pois:out.poi.xml
+sumocfg:out.sumocfg
 trips:trips.trips.xml
 flows:out.flows.xml
 routes:out.rou.xml
