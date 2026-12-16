@@ -38,11 +38,11 @@
 #include <utils/common/StringUtils.h>
 #include <utils/common/SysUtils.h>
 #include <utils/common/ToString.h>
-#include <utils/foxtools/MFXCheckableButton.h>
+#include <utils/gui/foxwidgets/MFXCheckableButton.h>
 #include <utils/foxtools/MFXImageHelper.h>
 #include <utils/foxtools/MFXSingleEventThread.h>
-#include <utils/foxtools/MFXStaticToolTip.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/gui/foxwidgets/MFXStaticToolTip.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/geom/GeomHelper.h>
 #include <utils/gui/cursors/GUICursorSubSys.h>
 #include <utils/gui/div/GLHelper.h>

@@ -1265,8 +1265,16 @@ In older versions the fox-registry (see above) must be used to change the 'norma
   ensure that the correct version of the application is called from
   the command line (see
   [Basics/Basic_Computer_Skills\#Configuring_Path_Settings](Basics/Basic_Computer_Skills.md#configuring_path_settings)).
-  Confirm that the values are update correctly by calling `echo %SUMO_HOME%` (Linux: `echo $SUMO_HOME`)
+  Confirm that `SUMO_HOME` points to the intended installation by calling `echo %SUMO_HOME%` (Linux: `echo $SUMO_HOME`)
   from a command line that you wish to use for calling applications and traci scripts.
+
+  If Windows still runs an older version after an upgrade, open Command Prompt
+  and run `where sumo` and `where sumo-gui`. These commands list matching
+  executables in the current directory and on `PATH`. If the older installation
+  comes first on `PATH`, put the intended installation's `bin` directory before it.
+  Set `SUMO_HOME` to the same installation's base directory. Open a new Command
+  Prompt outside the old installation and run `sumo --version` and
+  `sumo-gui --version` to confirm that both commands use the intended version.
 
 ### [sumo](sumo.md) warns about deprecated networks or fails to load them
 

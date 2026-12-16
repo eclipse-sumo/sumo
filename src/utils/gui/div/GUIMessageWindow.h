@@ -25,7 +25,7 @@
 #include <utils/foxtools/fxheader.h>
 #include <utils/gui/events/GUIEvent.h>
 #include <utils/gui/windows/GUIMainWindow.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 
 
 // ===========================================================================

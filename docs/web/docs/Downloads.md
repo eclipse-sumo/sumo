@@ -136,11 +136,10 @@ Starting with SUMO 1.8.0 (for macOS since 1.12.0) the installation is also possi
 
 You can install either the applications: `pip install eclipse-sumo` or only traci (`pip install traci`), libsumo (`pip install libsumo`) or sumolib (`pip install sumolib`).
 
-This should work for Windows, macOS and all Linux versions which are more recent than 2014. Linux wheels are provided in four flavors:
-[manylinux2014 and manylinux_2_28](https://github.com/pypa/manylinux) for x86_64 and aarch64. manylinux2014 is missing some components such as GDAL and JuPedSim but manylinux_2_28 should be feature complete
-(pip usually chooses the newest version compatible with your system, so unless you are still on CentOS 7 or openSUSE 15.x you should be fine).
+This should work for Windows, macOS and all Linux distributions with `glibc >= 2.28` (e.g. Ubuntu 18.10+, Debian 10+, AlmaLinux/RHEL 8+, Fedora 29+). Linux wheels are provided as
+[manylinux_2_28](https://github.com/pypa/manylinux) packages for `x86_64` and `aarch64`. The wheels have full feature support (including GDAL, Parquet, Eigen, and JuPedSim) but no GUI extras (3D views with OpenSceneGraph, video recording with ffmpeg).
 
-The applications are available for Python 2 and Python 3, libsumo only for Python 3.9 and above. This gives an easy way to test
+The applications (eclipse-sumo) are available for all Python 3 versions, libsumo only for Python 3.9 and above. This gives an easy way to test
 a new SUMO version via [virtual environments](https://docs.python.org/3/library/venv.html) or a nightly build using the following commands (on Linux):
 ```
 python -m venv sumo_test
@@ -252,6 +251,7 @@ listed in the table below.
 
 For the Windows platform you can download the [dependent libraries](https://github.com/DLR-TS/SUMOLibraries/releases).
 Use the latest release if you are developing, if not use the release matching your SUMO version.
+You can also use the script `tools/devel/download_sumolibraries.py` for that.
 If you just want to run SUMO, use the
 binary downloads above which already contain the runtime dependencies.
 
