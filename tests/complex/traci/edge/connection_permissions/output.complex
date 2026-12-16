@@ -1,7 +1,7 @@
  Retrying in 1 seconds
-net.net.xml initial car start short end
+net.net.xml initial car start long1 long2 end
 net.net.xml initial bus start short end
-net.net.xml initial truck start short end
+net.net.xml initial truck start long1 long2 end
 net.net.xml bus_disallowed car start short end
 net.net.xml bus_disallowed bus start long1 long2 end
 net.net.xml bus_disallowed truck start short end
@@ -20,9 +20,9 @@ net.net.xml temporary_reopened bus start short end
 net.net.xml temporary_reopened truck start short end
 net.net.xml reopened_continuation (True, ('start_0', 'short_0', 'end_0'))
  Retrying in 1 seconds
-input_net.net.xml initial car start short end
+input_net.net.xml initial car start long1 long2 end
 input_net.net.xml initial bus start short end
-input_net.net.xml initial truck start short end
+input_net.net.xml initial truck start long1 long2 end
 input_net.net.xml bus_disallowed car start short end
 input_net.net.xml bus_disallowed bus start long1 long2 end
 input_net.net.xml bus_disallowed truck start short end
