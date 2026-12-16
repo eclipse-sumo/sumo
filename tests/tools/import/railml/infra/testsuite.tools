@@ -18,6 +18,10 @@ no_waypoints
 
 # distance (kilometrage) is defined at the start of an edge in driving direction
 kilometrage
+
+# tunnels and track equipment annotations
+equipment
+
 input_errors
 
 # switch positions are compared numerically and straight connections do not shift the track
@@ -28,6 +32,9 @@ explicit_connections
 
 # speedChange end / 999.9 handling
 speed_end
+
+# speed changes without a direction are skipped with a warning
+speed_change_direction
 
 # special characters in names and descriptions are escaped
 xml_escape
@@ -57,3 +64,21 @@ positive_begin
 
 # abstract layout of several input files
 abstract_two_files
+
+# the speed at the start of a track is taken from the preceding track
+speed_inherit
+
+# only operational elements are imported by default
+states
+
+# planned elements can be selected
+states_planned
+
+# a section of a track can be closed by a state with from/to
+states_partial
+
+# the temporal validity of states depends on --date
+states_date
+
+# speedChange "end" without a previous speed on the track restores the speed of the upstream track
+speed_inherit_end
