@@ -1,1 +1,1 @@
-Error: 'input_data.xml' is not a railML file (root element is 'notRailml').
+Error: 'input.railml' is not a railML file (root element is 'notRailml').
