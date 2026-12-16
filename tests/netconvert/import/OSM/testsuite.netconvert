@@ -142,3 +142,6 @@ lanes_directional
 
 # reverse oneway (-1) unsuffixed :lanes routing and contraflow exemptions
 oneway_reverse_lanes
+
+# --construction-date filtering of OSM construction ways and stop nodes (#8555)
+construction_date

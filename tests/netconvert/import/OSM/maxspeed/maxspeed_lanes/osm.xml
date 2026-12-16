@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6">
+  <node id="1" lat="52.5000" lon="13.4000"/>
+  <node id="2" lat="52.5000" lon="13.4010"/>
+  <node id="3" lat="52.5010" lon="13.4000"/>
+  <node id="4" lat="52.5010" lon="13.4010"/>
+  <node id="5" lat="52.5020" lon="13.4000"/>
+  <node id="6" lat="52.5020" lon="13.4010"/>
+  <node id="7" lat="52.5030" lon="13.4000"/>
+  <node id="8" lat="52.5030" lon="13.4010"/>
+  <node id="9" lat="52.5040" lon="13.4000"/>
+  <node id="10" lat="52.5040" lon="13.4010"/>
+  <!-- #6879: basic oneway maxspeed:lanes=50|30 (left-to-right -> lane 1=50, lane 0=30) -->
+  <way id="1">
+    <nd ref="1"/>
+    <nd ref="2"/>
+    <tag k="highway" v="tertiary"/>
+    <tag k="lanes" v="2"/>
+    <tag k="maxspeed:lanes" v="50|30"/>
+    <tag k="oneway" v="yes"/>
+  </way>
+  <!-- two-way directional maxspeed:lanes with empty token (inherits edge maxspeed) and mph unit -->
+  <way id="2">
+    <nd ref="3"/>
+    <nd ref="4"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="lanes" v="4"/>
+    <tag k="lanes:forward" v="2"/>
+    <tag k="maxspeed" v="60"/>
+    <tag k="maxspeed:lanes:forward" v="80|"/>
+    <tag k="maxspeed:lanes:backward" v="50 mph|30"/>
+  </way>
+  <!-- oneway=-1 appearing after maxspeed:lanes + sidewalk (speed applied before sidewalk insertion) -->
+  <way id="3">
+    <nd ref="5"/>
+    <nd ref="6"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="lanes" v="2"/>
+    <tag k="maxspeed" v="50"/>
+    <tag k="maxspeed:lanes" v="60|40"/>
+    <tag k="sidewalk" v="both"/>
+    <tag k="oneway" v="-1"/>
+  </way>
+  <!-- symbolic 'none' speed token on motorway -->
+  <way id="4">
+    <nd ref="7"/>
+    <nd ref="8"/>
+    <tag k="highway" v="motorway"/>
+    <tag k="lanes" v="2"/>
+    <tag k="maxspeed:lanes" v="none|80"/>
+    <tag k="oneway" v="yes"/>
+  </way>
+  <!-- lane count mismatch emits warning and keeps edge speed -->
+  <way id="5">
+    <nd ref="9"/>
+    <nd ref="10"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="lanes" v="2"/>
+    <tag k="maxspeed" v="50"/>
+    <tag k="maxspeed:lanes" v="60|50|40"/>
+    <tag k="oneway" v="yes"/>
+  </way>
+</osm>
