@@ -944,6 +944,9 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
 
         for d, changes in validChanges.items():
             speeds = []
+            startPos = beginPos if d == 'up' else endPos
+            # a first speedChange behind the track start leaves the upstream speed valid before it
+            startsWithoutSpeed = min(abs(c[0] - startPos) for c in changes) > 0 if changes else False
             # process in driving direction
             for pos, speedChange, categorySpeeds in sorted(changes, key=lambda c: c[0], reverse=(d == 'down')):
                 if categorySpeeds and getCategorySpeed(options, categorySpeeds) is not None:
@@ -952,6 +955,11 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
                     # "end" and (before railML 2.3) 999.9 restore the speed valid before the restriction
                     if len(speeds) > 1:
                         speed = speeds[-2]
+                    elif not speeds:
+                        continue  # nothing to restore
+                    elif startsWithoutSpeed:
+                        # restore the speed of the upstream track (see resolveInheritedSpeeds)
+                        speed = None
                     else:
                         print("Ignoring speedChange 'end' at pos %s for track %s because there is no previous speed" %
                               (speedChange.pos, track.id), file=sys.stderr)
@@ -959,7 +967,7 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
                 else:
                     speed = float(speedChange.vMax)
 
-                if speed <= 0:
+                if speed is not None and speed <= 0:
                     print("Ignoring speedChange with speed %s at pos %s for track %s" %
                           (speed, speedChange.pos, track.id), file=sys.stderr)
                     continue
@@ -1137,23 +1145,26 @@ def getNodeDistance(n, n2, nodePositions):
         return 0
 
 
-def getSpeedAttr(changes, pos, down):
-    """speed attribute valid after pos in driving direction (changes: [(pos, speed in km/h), ...])"""
+def getSpeedAttr(changes, pos, down, firstEdgeID=None):
+    """speed attribute valid after pos in driving direction (changes: [(pos, speed in km/h), ...]);
+    a speed of None restores the speed of the upstream track, see getStartSpeedAttr"""
     if down:
         passed = [(p, s) for p, s in changes if p >= pos]
         speed = min(passed)[1] if passed else None
     else:
         passed = [(p, s) for p, s in changes if p <= pos]
         speed = max(passed)[1] if passed else None
-    return ' speed="%.2f"' % (speed / 3.6) if speed is not None else ''
+    if speed is None:
+        return ' speed="@INHERIT:%s@"' % firstEdgeID if passed else ''
+    return ' speed="%.2f"' % (speed / 3.6)
 
 
 def getStartSpeedAttr(options, changes, pos, down, trackSpeeds, key, edgeID):
     """speed attribute of the first edge of a track direction; tracks without a speed at their start
     get a placeholder that is replaced by the exit speed of the preceding track (see resolveInheritedSpeeds)"""
-    attr = getSpeedAttr(changes, pos, down)
-    # speed at the end of the track in driving direction
-    trackSpeeds[key] = (edgeID, attr != '', changes[-1][1] if changes else None)
+    attr = getSpeedAttr(changes, pos, down, edgeID)
+    # speed at the end of the track in driving direction (None if it is the one of the upstream track)
+    trackSpeeds[key] = (edgeID, attr != '' and 'INHERIT' not in attr, changes[-1][1] if changes else None)
     if attr == '' and not options.noSpeeds:
         return ' speed="@INHERIT:%s@"' % edgeID
     return attr
@@ -1439,7 +1450,7 @@ def main(options):
                             splitEdges.setdefault((track.id, sId), {})['up'] = (idBefore, idAfter)
                         fedg.write('        <split id="%s" pos="%s" %s%s/>\n' %
                                 (sId, pos, idAfterAttr,
-                                 attrs + getSpeedAttr(speedChanges['up'], splitPos, False)))
+                                 attrs + getSpeedAttr(speedChanges['up'], splitPos, False, track.id)))
                         if signalDir.get(sId) == "down":
                             if pos < 1:
                                 # No split. figure out upstream edges(s) later
@@ -1490,7 +1501,7 @@ def main(options):
                         if 1 <= nPos <= length - 1:
                             splitEdges.setdefault((track.id, sId), {})['down'] = (idBefore, idAfter)
                         fedg.write('        <split id="%s" pos="%s" %s%s/>\n' %
-                                (sId, nPos, idAfterAttr, attrs + getSpeedAttr(speedChanges['down'], splitPos, True)))
+                                (sId, nPos, idAfterAttr, attrs + getSpeedAttr(speedChanges['down'], splitPos, True, nID)))
                         if signalDir.get(sId) == "up":
                             if nPos < 1:
                                 # No split. figure out upstream edges(s) later
