@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # Eclipse SUMO, Simulation of Urban MObility; see https://eclipse.dev/sumo
-# Copyright (C) 2026 German Aerospace Center (DLR) and others.
+# Copyright (C) 2026-2026 German Aerospace Center (DLR) and others.
 # This program and the accompanying materials are made available under the
 # terms of the Eclipse Public License 2.0 which is available at
 # https://www.eclipse.org/legal/epl-2.0/
@@ -10,6 +10,10 @@
 # or later which is available at
 # https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 # SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+
+# @file    runner.py
+# @author  Mark Colley
+# @date    2026-12-10
 
 import csv
 import math
@@ -86,7 +90,8 @@ convert("geometry_join.net.xml", "-s", "graded.net.xml", "--geometry.remove")
 assert read_grades("geometry_join.net.xml") == grades
 parallel = ElementTree.Element("edges")
 ElementTree.SubElement(parallel, "edge", id="first", **{"from": "curveStart", "to": "curveEnd", "grade": "-5"})
-second = ElementTree.SubElement(parallel, "edge", id="second", **{"from": "curveStart", "to": "curveEnd", "grade": "-5"})
+second = ElementTree.SubElement(parallel, "edge", id="second", **
+                                {"from": "curveStart", "to": "curveEnd", "grade": "-5"})
 ElementTree.ElementTree(parallel).write("parallel.edg.xml")
 convert("joined.net.xml", "-n", "input_nodes.nod.xml", "-e", "parallel.edg.xml", "--edges.join")
 assert list(read_grades("joined.net.xml").values()) == [-5]

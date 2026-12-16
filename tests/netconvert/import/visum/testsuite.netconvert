@@ -24,3 +24,6 @@ messstreckeV2_kmhspeed
 
 # Messstrecke by JR/v3
 messstreckeV3
+
+# Import of link-based and node-based public transport stops
+ptstops
