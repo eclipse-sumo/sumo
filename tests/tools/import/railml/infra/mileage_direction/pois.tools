@@ -8,7 +8,7 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
-    <poi id="fallingSignal" x="1200.0" y="0.0" type="signal:main">
+    <poi id="fallingSignal" x="1200.0" y="0.0" type="signal:main" color="128,128,160" width="1" height="1">
         <param key="name" value="signal"/>
     </poi>
 </additional>
