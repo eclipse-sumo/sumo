@@ -1017,18 +1017,27 @@ GUIDialog_ViewSettings::loadSettings(const std::string& file) {
 
 
 void
+GUIDialog_ViewSettings::refreshDecals() {
+    myDecalsTable->fillTable();
+}
+
+
+void
 GUIDialog_ViewSettings::saveDecals(OutputDevice& dev) const {
     for (const auto& decal : myParent->getDecals()) {
         // only save decals with non empty filename
         if (decal.filename.size() > 0) {
             // check if decal is a light
-            const bool isLight = (decal.filename.substr(0, 5) == "light") && (decal.filename.length() == 6) && isdigit(decal.filename[5]);
+            const bool isLight = decal.id.empty() && (decal.filename.substr(0, 5) == "light") && (decal.filename.length() == 6) && isdigit(decal.filename[5]);
             if (isLight) {
                 dev.openTag(SUMO_TAG_VIEWSETTINGS_LIGHT);
                 dev.writeAttr(SUMO_ATTR_INDEX, decal.filename.substr(5, 1));
             } else {
                 dev.openTag(SUMO_TAG_VIEWSETTINGS_DECAL);
                 dev.writeAttr("file", decal.filename);
+                if (!decal.id.empty()) {
+                    dev.writeAttr(SUMO_ATTR_ID, decal.id);
+                }
                 dev.writeAttr("screenRelative", decal.screenRelative);
             }
             dev.writeAttr(SUMO_ATTR_CENTER_X, decal.centerX);

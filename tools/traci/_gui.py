@@ -110,6 +110,26 @@ class GuiDomain(Domain):
         """
         self._setCmd(tc.REMOVE, viewID)
 
+    def setDecal(self, viewID, decalID, filename, x, y, width, height, layer=0., rotation=0.):
+        """Add or replace a named image decal in a 2D view.
+
+        Size and center coordinates are in network meters. Rotation is in degrees.
+        The simulation process resolves the image path. The GUI applies the queued change.
+        """
+        self._setCmd(tc.VAR_VIEW_DECAL, viewID, "tssdddddd", 8,
+                     decalID, filename, x, y, width, height, layer, rotation)
+
+    def removeDecal(self, viewID, decalID):
+        """Queue removal of a named decal from a 2D view.
+
+        The GUI reports unknown views and decal IDs when applying the change.
+        """
+        self._setCmd(tc.VAR_VIEW_DECAL_REMOVE, viewID, "s", decalID)
+
+    def setDecalLayer(self, viewID, decalID, layer):
+        """Queue a drawing layer change for a named decal in a 2D view."""
+        self._setCmd(tc.VAR_VIEW_DECAL_LAYER, viewID, "tsd", 2, decalID, layer)
+
     def setBoundary(self, viewID, xmin, ymin, xmax, ymax):
         """setBoundary(string, double, double, double, double) -> None
         Sets the boundary of the visible network. If the window has a different

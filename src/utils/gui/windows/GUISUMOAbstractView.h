@@ -371,6 +371,9 @@ public:
         /// @brief The path to the file the image is located at
         std::string filename;
 
+        /// @brief Optional ID for TraCI access
+        std::string id;
+
         /// @brief The center of the image in x-direction (net coordinates, in m)
         double centerX = 0;
 
@@ -446,6 +449,18 @@ public:
 
     /// @brief add decals
     void addDecals(const std::vector<Decal>& decals);
+
+    /// @brief Adds or replaces a named decal.
+    void setDecal(const Decal& decal);
+
+    /// @brief Removes a named decal and releases its texture.
+    bool removeDecal(const std::string& id);
+
+    /// @brief Changes drawing order for a named decal.
+    bool setDecalLayer(const std::string& id, double layer);
+
+    /// @brief Refreshes both the view and the decal settings table after external edits.
+    void refreshDecals();
 
     /// @brief Returns the delay of the parent application
     double getDelay() const;
