@@ -4,25 +4,26 @@
     <tracks>
       <track id="track">
         <trackTopology>
-          <trackBegin id="begin" pos="0" absPos="1000" absDir="raising">
+          <trackBegin id="begin" pos="20" absPos="1000" absDir="raising">
             <openEnd id="openBegin"/>
           </trackBegin>
-          <trackEnd id="end" pos="1000" absPos="4000">
+          <trackEnd id="end" pos="1020" absPos="200">
             <openEnd id="openEnd"/>
           </trackEnd>
           <mileageChanges>
-            <mileageChange id="missing" pos="400" absPosIn="1400" absPos="5000" absDir="falling" type="missing"/>
-            <mileageChange id="overlap" pos="800" absPosIn="4600" absPos="4200" type="overlapping"/>
+            <mileageChange id="missing" pos="420" absPosIn="1400" absPos="5000" absDir="falling" type="missing"/>
+            <mileageChange id="overlap" pos="820" absPosIn="4600" absPos="0" type="overlapping"/>
           </mileageChanges>
         </trackTopology>
         <trackElements>
           <speedChanges>
-            <speedChange id="slow" pos="500" vMax="70" dir="up"/>
+            <speedChange id="slow" pos="520" vMax="70" dir="up"/>
+            <speedChange id="slower" pos="920" vMax="60" dir="up"/>
           </speedChanges>
         </trackElements>
         <ocsElements>
           <signals>
-            <signal id="signal" pos="400" type="main" dir="up"/>
+            <signal id="signal" pos="420" type="main" dir="up"/>
           </signals>
         </ocsElements>
       </track>
