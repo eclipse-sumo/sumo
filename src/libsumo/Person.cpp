@@ -108,8 +108,7 @@ Person::getSlope(const std::string& personID) {
     if (lane == nullptr) {
         lane = person->getEdge()->getLanes()[0];
     }
-    const double gp = lane->interpolateLanePosToGeometryPos(ep);
-    return lane->getShape().slopeDegreeAtOffset(gp);
+    return lane->getSlopeAtPosition(ep);
 }
 
 
@@ -742,7 +741,8 @@ Person::convertTraCIStage(const TraCIStage& stage, const std::string personID) {
                                    MSPModel::UNSPECIFIED_POS_LAT, hasArrivalPos, arrivalPos);
         }
         default:
-            return nullptr;
+            // waiting for departure, access and tranship stages are created by the simulation itself
+            throw TraCIException("Stage type " + toString(stage.type) + " cannot be added to the plan of person '" + personID + "'.");
     }
 }
 
