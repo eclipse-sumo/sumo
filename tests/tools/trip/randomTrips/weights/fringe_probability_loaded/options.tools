@@ -1,0 +1,1 @@
+-n net.net.xml -e 4 --seed 42 --no-validate --weights-output-prefix weights --fringe-probability 0.25 --weights-prefix weights

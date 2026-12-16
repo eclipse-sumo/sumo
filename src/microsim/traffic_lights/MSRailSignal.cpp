@@ -28,7 +28,7 @@
 #ifdef HAVE_FOX
 #include <utils/foxtools/MFXWorkerThread.h>
 #endif
-#include <utils/iodevices/OutputDevice_COUT.h>
+#include <utils/common/iodevices/OutputDevice_COUT.h>
 #include <microsim/MSEventControl.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSEdge.h>
@@ -101,7 +101,7 @@ MSRailSignal::init(NLDetectorBuilder&) {
                                + " links controlled by index " + toString(links[0]->getTLIndex()));
         }
         myLinkInfos.push_back(LinkInfo(links[0]));
-        outgoingPermissions |= links[0]->getPermissions();
+        outgoingPermissions |= links[0]->getPermissions(true);
     }
     updateCurrentPhase();
     setTrafficLightSignals(MSNet::getInstance()->getCurrentTimeStep());

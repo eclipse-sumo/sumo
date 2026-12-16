@@ -27,19 +27,20 @@
 #include <string>
 #include <iostream>
 #include <map>
+#include <optional>
 #include <cmath>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <netbuild/NBNodeCont.h>
 #include <netbuild/NBTypeCont.h>
 #include <netbuild/NBNetBuilder.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/geom/GeomConvHelper.h>
 #include <utils/common/ToString.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include "NIXMLNodesHandler.h"
 #include "NIXMLEdgesHandler.h"
 #include "NIImporter_SUMO.h"
@@ -67,7 +68,7 @@ NIXMLEdgesHandler::NIXMLEdgesHandler(NBNodeCont& nc,
     myHaveReportedAboutTypeOverride(false),
     myHaveWarnedAboutDeprecatedLaneId(false),
     myDefaultNodeType(SUMOXMLDefinitions::NodeTypes.hasString(options.getString("default.junctions.type"))
-            ? SUMOXMLDefinitions::NodeTypes.get(options.getString("default.junctions.type")) : SumoXMLNodeType::UNKNOWN),
+                      ? SUMOXMLDefinitions::NodeTypes.get(options.getString("default.junctions.type")) : SumoXMLNodeType::UNKNOWN),
     myKeepEdgeShape(!options.getBool("plain.extend-edge-shape")) {
 }
 
@@ -118,7 +119,7 @@ NIXMLEdgesHandler::myStartElement(int element,
             break;
         case SUMO_TAG_STOPOFFSET: {
             bool ok = true;
-            const StopOffset stopOffset(attrs, ok);
+            const StopOffset stopOffset = attrs.getStopOffset(ok);
             if (!ok) {
                 std::stringstream ss;
                 ss << "(Error encountered at lane " << myCurrentLaneIndex << " of edge '" << myCurrentID << "' while parsing stopOffsets.)";
@@ -298,6 +299,14 @@ NIXMLEdgesHandler::addEdge(const SUMOSAXAttributes& attrs) {
     myLanesSpread = tryGetLaneSpread(attrs);
     // try to get the length
     myLength = attrs.getOpt<double>(SUMO_ATTR_LENGTH, myCurrentID.c_str(), ok, myLength);
+    std::optional<double> grade;
+    if (attrs.hasAttribute(SUMO_ATTR_GRADE)) {
+        grade = attrs.get<double>(SUMO_ATTR_GRADE, myCurrentID.c_str(), ok);
+        if (ok && !std::isfinite(*grade)) {
+            WRITE_ERRORF(TL("Grade for edge '%' must be finite."), myCurrentID);
+            ok = false;
+        }
+    }
     // try to get the sidewalkWidth
     mySidewalkWidth = attrs.getOpt<double>(SUMO_ATTR_SIDEWALKWIDTH, myCurrentID.c_str(), ok, mySidewalkWidth);
     // try to get the bikeLaneWidth
@@ -336,6 +345,9 @@ NIXMLEdgesHandler::addEdge(const SUMOSAXAttributes& attrs) {
         }
     }
     myCurrentEdge->setLoadedLength(myLength);
+    if (grade) {
+        myCurrentEdge->setGrade(grade);
+    }
     if (myPermissions != SVC_UNSPECIFIED) {
         myCurrentEdge->setPermissions(myPermissions);
     }
@@ -367,6 +379,14 @@ NIXMLEdgesHandler::addEdge(const SUMOSAXAttributes& attrs) {
     // try to get the kilometrage/mileage
     myCurrentEdge->setDistance(attrs.getOpt<double>(SUMO_ATTR_DISTANCE, myCurrentID.c_str(), ok, myCurrentEdge->getDistance()));
     myCurrentEdge->setRoutingType(attrs.getOpt<std::string>(SUMO_ATTR_ROUTINGTYPE, myCurrentID.c_str(), ok, myCurrentEdge->getRoutingType()));
+    if (attrs.hasAttribute(SUMO_ATTR_CURVATURE)) {
+        const double curvature = attrs.get<double>(SUMO_ATTR_CURVATURE, myCurrentID.c_str(), ok);
+        if (ok && std::isfinite(curvature)) {
+            myCurrentEdge->setCurvature(curvature);
+        } else if (ok) {
+            WRITE_ERRORF(TL("Curvature for edge '%' must be finite."), myCurrentID);
+        }
+    }
     // preserve bidi edge (only as bool, the actual edge will be recomputed)
     const std::string bidi = attrs.getOpt<std::string>(SUMO_ATTR_BIDI, myCurrentID.c_str(), ok, "");
     myCurrentEdge->setBidi(myCurrentEdge->getBidiEdge() != nullptr || myCurrentEdge->isBidi() || bidi != "");
