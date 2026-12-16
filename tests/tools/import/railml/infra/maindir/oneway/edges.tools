@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-15 10:05:29.026165 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0400-8a339878b8e
+<!-- generated on 2026-12-16 20:48:51.722252 by Eclipse SUMO railml_importInfrastructure.py v1.29.0-0000000000
 <configuration>
     <output-basename value="out"/>
     <maindir-oneway value="True"/>
@@ -18,5 +18,9 @@
     <edge id="-none" from="ne" to="nb" shape="500.0,400.0 0.0,400.0" type="None" distance="-500.0" length="500.0">
     </edge>
     <edge id="other" from="ob" to="oe" shape="0.0,600.0 500.0,600.0" type="None" distance="0.0" length="500.0">
+    </edge>
+    <edge id="both" from="bb" to="be" shape="0.0,800.0 500.0,800.0" type="None" distance="0.0" length="500.0">
+    </edge>
+    <edge id="missing" from="mb" to="me" shape="0.0,1000.0 500.0,1000.0" type="None" distance="0.0" length="500.0">
     </edge>
 </edges>
