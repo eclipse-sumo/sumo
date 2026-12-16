@@ -834,6 +834,7 @@ simplifyMinDist(GEOSGeometry* g, double d, int maxIter) {
         g = checkGeometry(g, GEOSBufferWithStyle(g, -d / 2., 8, GEOSBUF_CAP_FLAT, GEOSBUF_JOIN_MITRE, 5.0));
         g = checkGeometry(g, GEOSBufferWithStyle(g, d / 2., 8, GEOSBUF_CAP_FLAT, GEOSBUF_JOIN_MITRE, 5.0));
     }
+    GEOSNormalize(g);
     return g;
 }
 
@@ -1209,6 +1210,7 @@ MSPModel_JuPedSim::initialize(const OptionsCont& oc) {
     }
     PROGRESS_BEGIN_MESSAGE("Generating initial JuPedSim geometry for pedestrian network");
     myGEOSPedestrianNetwork = buildPedestrianNetwork(myNetwork);
+    GEOSNormalize(myGEOSPedestrianNetwork);
     int nbrComponents = 0;
     double maxArea = 0.0;
     double totalArea = 0.0;
