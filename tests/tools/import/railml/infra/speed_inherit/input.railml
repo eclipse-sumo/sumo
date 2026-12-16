@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="inf01">
+    <tracks>
+      <track id="tr1" mainDir="none">
+        <trackTopology>
+          <trackBegin id="tb1" pos="0" absPos="0"/>
+          <trackEnd id="te1" pos="1000" absPos="1000">
+            <connection id="c1" ref="c2"/>
+          </trackEnd>
+        </trackTopology>
+        <trackElements>
+          <speedChanges>
+            <speedChange id="sc1" pos="0" dir="up" vMax="100"/>
+            <speedChange id="sc2" pos="1000" dir="down" vMax="90"/>
+          </speedChanges>
+        </trackElements>
+      </track>
+      <track id="tr2" mainDir="none">
+        <trackTopology>
+          <trackBegin id="tb2" pos="0" absPos="1000">
+            <connection id="c2" ref="c1"/>
+          </trackBegin>
+          <trackEnd id="te2" pos="1000" absPos="2000">
+            <connection id="c3" ref="c4"/>
+          </trackEnd>
+        </trackTopology>
+      </track>
+      <track id="tr3" mainDir="none">
+        <trackTopology>
+          <trackBegin id="tb3" pos="0" absPos="2000">
+            <connection id="c4" ref="c3"/>
+          </trackBegin>
+          <trackEnd id="te3" pos="1000" absPos="3000"/>
+        </trackTopology>
+        <trackElements>
+          <speedChanges>
+            <speedChange id="sc3" pos="1" dir="both" vMax="50"/>
+            <speedChange id="sc4" pos="500" dir="both" vMax="80"/>
+          </speedChanges>
+        </trackElements>
+      </track>
+    </tracks>
+  </infrastructure>
+</railml>
