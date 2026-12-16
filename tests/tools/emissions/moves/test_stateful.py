@@ -64,9 +64,9 @@ TRACE_MPH = [0, 0.6, 3, 7, 12, 19, 26, 33, 40, 46, 51, 54, 54, 53, 51.8, 50.4, 4
              0.5, 0, 0, 8, 17, 28, 39, 45, 45, 45, 44, 43, 42, 41, 40, 39, 38]
 
 
-def run_to_end(cmd):
-    """Run a command to the end; (returncode, stdout and stderr together)."""
-    return subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True, env=ENV)
+def run_to_end(cmd, env=ENV):
+    """Run a command to the end (with the environment env); (returncode, stdout and stderr together)."""
+    return subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True, env=env)
 
 
 def start_traci(cmd, label, log):

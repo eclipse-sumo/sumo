@@ -46,7 +46,8 @@ Instead of **--dump**, the tool can download the database of a MOVES release its
 | **--year** {{DT_INT}} | the calendar year |
 | **--month** {{DT_INT}} | the month (1-12) |
 | **--day-type** {{DT_STR}} | weekday or weekend |
-| **--conditions** {{DT_FILE}} | a CSV file with the columns `hour,tempF,rh[,pressure_inhg]` and one row for each hour 0-23: temperature (°F), relative humidity (%) and optionally the barometric pressure (inHg) |
+| **--conditions** {{DT_FILE}} | (or **--default-weather**) a CSV file with the columns `hour,tempF,rh[,pressure_inhg]` and one row for each hour 0-23: temperature (°F), relative humidity (%) and optionally the barometric pressure (inHg) |
+| **--default-weather** | instead of **--conditions**: use the default meteorology of the database, the hourly temperature and relative humidity (`zonemonthhour`) of the county's zone for the given month. The barometric pressure is the county's default, as without the `pressure_inhg` column. The tool refuses a county and month without such rows; `metadata.csv` records the source |
 | **--classes** {{DT_FILE}} | a file with one class name per line (`#` starts a comment) |
 | **--fleet** {{DT_FILE}} | instead of **--classes**: a file with `class,weight` lines (only the class names are used) |
 | **--out** {{DT_FILE}} | the data directory to write |
@@ -94,7 +95,7 @@ sumo -n net.net.xml -r routes.rou.xml --moves-path moves_data --device.emissions
 
 | Option | Description |
 |--------|-------------|
-| **--moves-path** {{DT_FILE}} | the data directory written by the import tool |
+| **--moves-path** {{DT_FILE}} | the data directory written by the import tool; if not set, the directory `$SUMO_HOME/data/emissions/MOVES` is used when it exists (as for [PHEMlight5](PHEMlight5.md) with `data/emissions/PHEMlight5`) |
 | **--moves-time-offset** {{DT_FLOAT}} | seconds added to the simulation time to get the time of day; *default:* **0** |
 | **--moves-pm** {{DT_STR}} | what PM<sub>x</sub> reports: `exhaust` (running and start exhaust), `brake`, `tire` or `total` (their sum); *default:* **exhaust** |
 | **--moves-pm-size** {{DT_FLOAT}} | the particle size of PM<sub>x</sub> in µm: 2.5 or 10; *default:* **2.5** |

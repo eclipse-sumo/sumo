@@ -47,7 +47,7 @@ title: ChangeLog
   - Edges now support attribute 'grade' to override the slope computed from z-coordinates #20160
   - Edges now support attribute 'curvature' to override curvature computed from geometry (i.e. for abstract networks) #18139
   - speedup #11433, #19388, #19398, #19597, #20341, #19818, #19586
-  - Added the [MOVES emission model](Models/Emissions/MOVES.md) (`emissionClass="MOVES/..."`): running and start exhaust, brake and tire wear and hotelling from the rates of a MOVES6 database, with options **--moves-path**, **--moves-time-offset**, **--moves-pm**, **--moves-pm-size** and **--moves-hotelling-threshold** and the tripinfo attributes `PMx_exhaust_abs`, `PMx_brake_abs` and `PMx_tire_abs` #18685
+  - Added the [MOVES emission model](Models/Emissions/MOVES.md) (`emissionClass="MOVES/..."`): running and start exhaust, brake and tire wear and hotelling from the rates of a MOVES6 database, with options **--moves-path**, **--moves-time-offset**, **--moves-pm**, **--moves-pm-size** and **--moves-hotelling-threshold** and the tripinfo attributes `PMx_exhaust_abs`, `PMx_brake_abs` and `PMx_tire_abs`; without **--moves-path** the data directory `$SUMO_HOME/data/emissions/MOVES` is used if it exists #18685
  
 - netedit
   - Added support for edge attributes 'grade' and 'curvature' #20495
@@ -74,6 +74,7 @@ title: ChangeLog
   - osmCheck.py: New tool for for pre-import OSM tag consistency and continuity checks #20300
   - emissions/moves/importer.py: New tool that builds the data directory of the MOVES emission model from a MOVES database #18685
   - emissions/moves/fleet.py: New tool that derives MOVES vehicle types and a vehicle mix from a MOVES database #18685
+  - emissions/moves/importer.py: New option **--default-weather** takes the hourly weather from the default meteorology of the MOVES database instead of **--conditions** #18685
 
 - all applications
   - Added option **--create-folders**. If this is set, output paths with missing folders will create the folders automatically #11977

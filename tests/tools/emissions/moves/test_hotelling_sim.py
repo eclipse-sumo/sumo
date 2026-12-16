@@ -501,9 +501,21 @@ class TestHotellingSim(unittest.TestCase):
         self.assertIn("hotelling_mix.csv: expected the header", run.stdout)
         prefix, cmd = self.cmd("no_path", body, 200, self.uni, TS, ())
         i = cmd.index("--moves-path")
-        run = Run(run_to_end(cmd[:i] + cmd[i + 2:]), prefix)
+        no_path = cmd[:i] + cmd[i + 2:]
+        # without SUMO_HOME (a SUMO_HOME of this checkout may hold a default data set) there is nothing to fall back to
+        no_home = {k: v for k, v in os.environ.items() if k != "SUMO_HOME"}
+        run = Run(run_to_end(no_path, no_home), prefix)
         self.assertNotEqual(run.returncode, 0, run.stdout)
         self.assertIn("no MOVES data directory is given", run.stdout)
+        # the reason names both places a directory can come from
+        self.assertIn("--moves-path", run.stdout)
+        self.assertIn("$SUMO_HOME/data/emissions/MOVES", run.stdout)
+        # a SUMO_HOME without data/emissions/MOVES is no fallback either
+        empty = os.path.join(self.tmp, "empty_home")
+        os.makedirs(empty)
+        run = Run(run_to_end(no_path, dict(no_home, SUMO_HOME=empty)), prefix)
+        self.assertNotEqual(run.returncode, 0, run.stdout)
+        self.assertIn("$SUMO_HOME/data/emissions/MOVES", run.stdout)
         # errors of the class itself (not in the directory, or a running mode missing) are written the same way;
         # sumo's vType parser would otherwise only say that the emission class does not exist
         unknown = "62_47_2_1_1999"
@@ -516,6 +528,24 @@ class TestHotellingSim(unittest.TestCase):
         run = self.sumo("no_mode_22", body, 200, data=gap, check=False)
         self.assertNotEqual(run.returncode, 0, run.stdout)
         self.assertIn("MOVES class '%s' in '%s' has no running rates for opMode 22" % (DIESEL, gap), run.stdout)
+
+    def test_default_data_directory_under_sumo_home(self):
+        # without --moves-path the model loads $SUMO_HOME/data/emissions/MOVES, as PHEMlight5 does for its data, so a
+        # data set that ships with SUMO needs no option; an explicit --moves-path still wins
+        home = os.path.join(self.tmp, "home")
+        shutil.copytree(self.uni, os.path.join(home, "data", "emissions", "MOVES"))
+        body = vtypes(DIESEL) + truck("v", DIESEL, 'duration="100"', 100)
+        prefix, cmd = self.cmd("default_dir", body, 200, self.uni, TS, ())
+        i = cmd.index("--moves-path")
+        env = dict(os.environ, SUMO_HOME=home)   # the binary is given by its path, so SUMO_HOME does not find it
+        run = Run(run_to_end(cmd[:i] + cmd[i + 2:], env), prefix)
+        self.assertEqual(run.returncode, 0, run.stdout)
+        self.assertGreater(len(run.rows["v"]), 0)
+        # --moves-path given: that directory is loaded, not the default one (a missing one is an error)
+        missing = os.path.join(self.tmp, "missing_dir")
+        run = Run(run_to_end(cmd[:i + 1] + [missing] + cmd[i + 2:], env), prefix)
+        self.assertNotEqual(run.returncode, 0, run.stdout)
+        self.assertIn(missing, run.stdout)
 
     def test_threshold_option_respected(self):
         # --moves-hotelling-threshold 600: a 600 s stop hotels, a 599 s one is engine off (over the 300 s

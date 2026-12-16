@@ -206,7 +206,7 @@ def _rate(v):
     return "" if v is None else repr(v)
 
 
-def write(out, db, sc, classes, dump_path, moves_version):
+def write(out, db, sc, classes, dump_path, moves_version, weather=None):
     """Write the data directory to out (created if needed). Nothing is written when any class fails."""
     physics, rates, ac_hour, starts, soak, wears, pm10, hotels, mixes = compute(db, sc, classes)
     os.makedirs(out, exist_ok=True)
@@ -223,8 +223,9 @@ def write(out, db, sc, classes, dump_path, moves_version):
         ("county", sc.county), ("year", sc.year), ("month", sc.month),
         ("day_type", "weekday" if sc.dayType == 5 else "weekend"),
         ("start_tables", 1), ("wear_tables", 1), ("hotelling_tables", 1), ("tool_version", TOOL_VERSION),
-        ("created", created),
-        ("ac_hour_rule", "rates use the first hour mapped to each condition (ac_hour in condition_values.csv)")])
+        ("created", created)]
+        + ([("weather", weather)] if weather else [])
+        + [("ac_hour_rule", "rates use the first hour mapped to each condition (ac_hour in condition_values.csv)")])
     table("conditions.csv", ("hour", "condition"), list(enumerate(sc.hourToCondition)))
     table("condition_values.csv", ("condition", "tempF", "rh", "pressure_inhg", "ac_hour"),
           [(c.id, _num(c.tempF), _num(c.rh), _num(c.pressure_inhg), ac_hour[c.id]) for c in sc.conditions])

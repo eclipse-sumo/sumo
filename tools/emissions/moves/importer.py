@@ -22,7 +22,9 @@ emission model loads (see datadir.py for the files).
     importer.py --dump movesdb20260729.zip --county 26161 --year 2024 --month 5 --day-type weekday \\
         --conditions weather.csv --classes classes.txt --out datadir/
 
-weather.csv has the columns hour,tempF,rh[,pressure_inhg] with every hour 0-23 once. classes.txt lists
+weather.csv has the columns hour,tempF,rh[,pressure_inhg] with every hour 0-23 once; --default-weather
+replaces --conditions and takes the hourly temperature and relative humidity of the county's zone and the month
+from the database itself (MOVES's default meteorology, barometric pressure as without the column). classes.txt lists
 one class name (sourceType_regClass_fuelType_engTech_modelYear) per line; '#' starts a comment. --fleet
 takes lines 'class,weight' instead and uses the class names only.
 
@@ -110,12 +112,17 @@ def read_conditions(path):
             raise ImporterError("%s: hour %d is out of range 0-23 or repeated" % (path, hour))
         check_weather(path, hour, *values)
         by_hour[hour] = values
+    return conditions_of(path, by_hour)
+
+
+def conditions_of(where, by_hour):
+    """Conditions and hour map from {hour: (tempF, rh, pressure_inhg or None)}; equal weather shares one condition."""
     if len(by_hour) != 24:
         missing = sorted(set(range(24)) - set(by_hour))
-        raise ImporterError("%s: need all 24 hours (0-23), found %d; missing %s" % (path, len(by_hour), missing))
+        raise ImporterError("%s: need all 24 hours (0-23), found %d; missing %s" % (where, len(by_hour), missing))
     if all(v[1] <= 1.0 for v in by_hour.values()):
         raise ImporterError("%s: every rh is 1 or less; rh is a percent (0-100), so a fraction such as 0.5 must be "
-                            "written as 50" % path)
+                            "written as 50" % where)
     ids, conditions, hour_map = {}, [], []
     for hour in range(24):
         if by_hour[hour] not in ids:
@@ -123,6 +130,30 @@ def read_conditions(path):
             conditions.append(Condition(len(conditions), *by_hour[hour]))
         hour_map.append(ids[by_hour[hour]])
     return conditions, hour_map
+
+
+def default_conditions(db, county, month):
+    """Conditions and hour map from the default meteorology (zonemonthhour) of the county's zone; MOVES hourID 1 is
+    hour 0. The barometric pressure is left empty, as in a CSV without that column."""
+    zones = {r["zoneID"] for r in db.rows("zone") if r["countyID"] == county}
+    rows = [r for r in db.rows("zonemonthhour") if r["monthID"] == month and r["zoneID"] in zones]
+    if not rows:
+        raise ImporterError("the dump %s has no default meteorology (zonemonthhour) for county %d, month %d"
+                            % (db.name, county, month))
+    zone = min(r["zoneID"] for r in rows)
+    where = "zonemonthhour of zone %d (county %d, month %d)" % (zone, county, month)
+    by_hour = {}
+    for r in rows:
+        if r["zoneID"] != zone:
+            continue
+        hour = r["hourID"] - 1
+        if not 0 <= hour <= 23 or hour in by_hour or r["temperature"] is None or r["relHumidity"] is None:
+            raise ImporterError("%s: hourID %s is out of range 1-24, repeated or without values" % (where, r["hourID"]))
+        check_weather(where, hour, r["temperature"], r["relHumidity"], None)
+        by_hour[hour] = (float(r["temperature"]), float(r["relHumidity"]), None)
+    if len(by_hour) != 24:
+        raise ImporterError("%s: need all 24 hours, found %d" % (where, len(by_hour)))
+    return conditions_of(where, by_hour)
 
 
 def check_merged_ac(db, sc):
@@ -185,6 +216,9 @@ def parse_args(argv):
     p.add_argument("--month", type=int, choices=range(1, 13), metavar="1-12")
     p.add_argument("--day-type", choices=sorted(DAY_TYPES))
     p.add_argument("--conditions", help="CSV hour,tempF,rh[,pressure_inhg], hours 0-23")
+    p.add_argument("--default-weather", action="store_true",
+                   help="instead of --conditions: the hourly weather of the county's zone and the month from the "
+                        "database (MOVES default meteorology)")
     p.add_argument("--classes", help="file with one class name per line")
     p.add_argument("--fleet", help="file with 'class,weight' lines (only the class names are used)")
     p.add_argument("--out", help="data directory to write")
@@ -203,21 +237,25 @@ def main(argv=None):
                   "(%s/blob/%s/License.txt, https://www.epa.gov/moves) and pass --accept-epa-license to download it."
                   % (REPO, a.download_tag), file=sys.stderr)
             return 2
-    for name in ("county", "year", "month", "day_type", "conditions", "out"):
+    if bool(a.conditions) == a.default_weather:
+        p.error("give exactly one of --conditions and --default-weather")
+    for name in ("county", "year", "month", "day_type", "out"):
         if getattr(a, name) is None:
             p.error("--%s is required" % name.replace("_", "-"))
     if bool(a.classes) == bool(a.fleet):
         p.error("give exactly one of --classes and --fleet")
     try:
         dump_path = a.dump or download(a.download_tag, a.download_dir)
-        conditions, hour_map = read_conditions(a.conditions)
+        csv_weather = None if a.default_weather else read_conditions(a.conditions)
         classes = read_classes(a.classes or a.fleet, bool(a.fleet))
-        sc = Scenario(a.county, a.year, a.month, DAY_TYPES[a.day_type], conditions, hour_map)
         with movesdb.open_dump(dump_path) as db:
-            check_scenario(db, sc)
+            check_scenario(db, Scenario(a.county, a.year, a.month, DAY_TYPES[a.day_type], [Condition(0, 0.0, 0.0)]))
+            conditions, hour_map = csv_weather or default_conditions(db, a.county, a.month)
+            sc = Scenario(a.county, a.year, a.month, DAY_TYPES[a.day_type], conditions, hour_map)
             check_merged_ac(db, sc)
             version = a.download_tag or datadir.MOVES_VERSIONS.get(db.name, "unknown")
-            datadir.write(a.out, db, sc, classes, dump_path, version)
+            datadir.write(a.out, db, sc, classes, dump_path, version,
+                          weather="MOVES default meteorology (zonemonthhour)" if a.default_weather else None)
     except (ImporterError, ValueError, OSError) as e:
         print("error: %s" % e, file=sys.stderr)
         return 1

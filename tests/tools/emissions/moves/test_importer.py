@@ -47,6 +47,11 @@ def importer_world():
          "dragTermC", "sourceMass", "fixedMassFactor"],
         [[21, 20, 1950, 2009, 0.5, 0.01, 0.002, 2.0, 2.0], [21, 20, 2010, 2060, 0.25, 0.02, 0.004, 1.5, 1.6]])
     t["monthgrouphour"] = (t["monthgrouphour"][0], [[5, h, -6.0, 0.1, 0.0] for h in range(1, 25)])
+    # the county's zone and its default meteorology: 55 F and 60 % for hourID 1-12, 85 F and 35 % for 13-24
+    t["zone"] = (["zoneID", "countyID", "startAllocFactor"], [[90010, 9001, 1.0]])
+    t["zonemonthhour"] = (["monthID", "zoneID", "hourID", "temperature", "relHumidity"],
+                          [[5, 90010, h, 55.0 if h <= 12 else 85.0, 60.0 if h <= 12 else 35.0]
+                           for h in range(1, 25)])
     return t
 
 
@@ -586,6 +591,76 @@ class TestImport(ImporterCase):
             meta = dict(read_csv(os.path.join(out, "metadata.csv"))[1:])
             self.assertEqual(meta["moves_version"], version)
             self.assertEqual(meta["db_sha256"], sha(dump))
+
+
+class TestDefaultWeather(ImporterCase):
+    """--default-weather takes the hourly weather of the county's zone from the dump instead of a CSV: a shipped data
+    set can then be rebuilt by one command from the database alone, with the weather MOVES itself would use."""
+
+    def default_args(self, **over):
+        a = dict(zip(self.args()[::2], self.args()[1::2]))
+        del a["--conditions"]
+        a.update(over)
+        return [x for kv in a.items() for x in kv if x is not None] + ["--default-weather"]
+
+    def test_writes_the_zones_hourly_weather_with_hourid_1_as_hour_0(self):
+        code, _, err = run_cli(*self.default_args())
+        self.assertEqual(code, 0, err)
+        self.assertEqual(read_csv(self.file("conditions.csv"))[1:],
+                         [[str(h), "0" if h < 12 else "1"] for h in range(24)])
+        # the barometric pressure stays empty, as in a CSV without that column: the county's default applies
+        self.assertEqual(read_csv(self.file("condition_values.csv"))[1:],
+                         [["0", "55.0", "60.0", "", "0"], ["1", "85.0", "35.0", "", "12"]])
+
+    def test_same_data_directory_as_the_equivalent_csv(self):
+        with open(self.conditions, "w") as f:
+            f.write("hour,tempF,rh\n" + "".join("%d,%s\n" % (h, "55,60" if h < 12 else "85,35") for h in range(24)))
+        self.assertEqual(run_cli(*self.args())[0], 0)
+        csv_run = {n: read_csv(self.file(n)) for n in ("conditions.csv", "condition_values.csv", "running.csv")}
+        self.assertEqual(run_cli(*self.default_args())[0], 0)
+        for name, rows in csv_run.items():
+            self.assertEqual(read_csv(self.file(name)), rows, name)
+
+    def test_metadata_records_that_the_weather_is_moves_default_meteorology(self):
+        self.assertEqual(run_cli(*self.default_args())[0], 0)
+        meta = dict(read_csv(self.file("metadata.csv"))[1:])
+        self.assertIn("default meteorology", meta["weather"])
+        # a CSV run does not claim it
+        self.assertEqual(run_cli(*self.args())[0], 0)
+        self.assertNotIn("weather", dict(read_csv(self.file("metadata.csv"))[1:]))
+
+    def test_exactly_one_of_conditions_and_default_weather(self):
+        for args in (self.args() + ["--default-weather"], self.default_args()[:-1]):
+            code, _, err = run_cli(*args)
+            self.assertNotEqual(code, 0)
+            self.assertIn("--conditions", err)
+            self.assertIn("--default-weather", err)
+
+    def test_county_month_without_rows_is_refused_naming_both(self):
+        t = starts_world()
+        t["zonemonthhour"] = (t["zonemonthhour"][0], [])
+        write_dump(t, self.dump)
+        code, _, err = run_cli(*self.default_args())
+        self.assertEqual(code, 1)
+        self.assertIn("county 9001", err)
+        self.assertIn("month 5", err)
+        self.assertFalse(os.path.exists(self.file("running.csv")))
+
+    def test_county_without_a_zone_is_refused(self):
+        t = starts_world()
+        t["zone"] = (t["zone"][0], [[90020, 9002, 1.0]])
+        write_dump(t, self.dump)
+        code, _, err = run_cli(*self.default_args())
+        self.assertEqual(code, 1)
+        self.assertIn("county 9001", err)
+
+    def test_incomplete_hours_are_refused(self):
+        t = starts_world()
+        t["zonemonthhour"] = (t["zonemonthhour"][0], t["zonemonthhour"][1][:23])
+        write_dump(t, self.dump)
+        code, _, err = run_cli(*self.default_args())
+        self.assertEqual(code, 1)
+        self.assertIn("24 hours", err)
 
 
 class TestDownload(ImporterCase):

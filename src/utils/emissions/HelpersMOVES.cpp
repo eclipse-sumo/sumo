@@ -22,6 +22,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
 #include <limits>
 #include <utils/common/FileHelpers.h>
 #include <utils/common/MsgHandler.h>
@@ -439,13 +440,24 @@ HelpersMOVES::getClassByName(const std::string& eClass, const SUMOVehicleClass /
     // libsumo.load) may have other ones. A different data directory replaces the loaded one (and the classes of the
     // old one), and the time offset is always the current option's.
     myTimeOffset = oc.exists("moves-time-offset") ? oc.getFloat("moves-time-offset") : 0.;
-    const std::string dir = oc.exists("moves-path") ? oc.getString("moves-path") : "";
+    std::string dir = oc.exists("moves-path") ? oc.getString("moves-path") : "";
+    if (dir.empty() && getenv("SUMO_HOME") != nullptr) {
+        // as for PHEMlight5, the data that ships with SUMO is the default
+        const std::string shipped = std::string(getenv("SUMO_HOME")) + "/data/emissions/MOVES";
+        try {
+            if (FileHelpers::isDirectory(shipped)) {
+                dir = shipped;
+            }
+        } catch (const ProcessError&) {
+            // isDirectory throws for a path that does not exist: there is no shipped data, the error below applies
+        }
+    }
     if (dir.empty()) {
         // the reason is written as an error because a vType's lookup failure is reported only as an unknown emission
         // class (SUMOVehicleParserHelper). The ProcessError() thrown after it carries the default text "Process Error",
         // which sumo, emissionsMap and emissionsDrivingCycle skip when printing, so the reason is not printed twice. A
         // TraCI/libsumo setEmissionClass caller sees "Process Error" with the reason in the error log (accepted trade-off).
-        WRITE_ERROR(TLF("Cannot load MOVES class '%': no MOVES data directory is given, set option --moves-path.", eClass));
+        WRITE_ERROR(TLF("Cannot load MOVES class '%': no MOVES data directory is given, set option --moves-path or provide $SUMO_HOME/data/emissions/MOVES.", eClass));
         throw ProcessError();
     }
     if (dir != myDir) {
