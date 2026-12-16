@@ -656,6 +656,9 @@ public:
     /// @brief copy all content from another GUIVisualizationSettings (note: DON'T USE in DrawGL functions!)
     void copy(const GUIVisualizationSettings& s);
 
+    /// @brief The default vehicle heading colors at 60-degree intervals.
+    static GUIColorScheme getVehicleAngleScheme();
+
     /// @brief init default settings
     void initNeteditDefaults();
     void initSumoGuiDefaults();

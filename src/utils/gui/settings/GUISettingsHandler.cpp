@@ -260,6 +260,10 @@ GUISettingsHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) 
                 RGBColor color = attrs.get<RGBColor>(SUMO_ATTR_COLOR, nullptr, ok);
                 if (myCurrentScheme->isFixed()) {
                     myCurrentScheme->setColor(attrs.getStringSecure(SUMO_ATTR_NAME, ""), color);
+                } else if (myCurrentColorer == SUMO_TAG_VIEWSETTINGS_VEHICLES && myCurrentScheme->getName() == "by angle"
+                           && !attrs.hasAttribute(SUMO_ATTR_THRESHOLD)) {
+                    // Older settings saved this fixed scheme with a single placeholder color.
+                    *myCurrentScheme = GUIVisualizationSettings::getVehicleAngleScheme();
                 } else {
                     myCurrentScheme->addColor(color,
                                               attrs.getOpt<double>(SUMO_ATTR_THRESHOLD, nullptr, ok, std::numeric_limits<double>::max()),

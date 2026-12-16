@@ -1,0 +1,9 @@
+<viewsettings>
+    <scheme name="legacy">
+        <vehicles vehicleMode="36" vehicleQuality="0">
+            <colorScheme name="by angle">
+                <entry color="yellow"/>
+            </colorScheme>
+        </vehicles>
+    </scheme>
+</viewsettings>
