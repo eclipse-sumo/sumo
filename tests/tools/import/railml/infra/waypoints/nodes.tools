@@ -2,7 +2,7 @@
 
 <!-- generated on 2026-12-10 14:13:04.568757 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0172-5cd0c5bb847
 <configuration>
-    <infile value="input_data.xml"/>
+    <infile value="input.railml"/>
     <output-basename value="out"/>
     <bidi value="True"/>
     <waypoints value="True"/>
