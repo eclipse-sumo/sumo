@@ -64,6 +64,7 @@ GUIPointOfInterest::getParameterWindow(GUIMainWindow& app, GUISUMOAbstractView&)
     ret->mkItem("type", false, getShapeType());
     ret->mkItem("icon", false, getIconStr());
     ret->mkItem("layer", false, getShapeLayer());
+    ret->mkItem("name", false, getShapeName());
     ret->closeBuilding(this);
     return ret;
 }
