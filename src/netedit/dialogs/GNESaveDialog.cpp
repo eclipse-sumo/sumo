@@ -29,18 +29,18 @@
 // method definitions
 // ===========================================================================
 
-GNESaveDialog::GNESaveDialog(GNEApplicationWindow* applicationWindow, const std::string& elementTypes) :
-    GNEDialog(applicationWindow, TLF("Save %", elementTypes), GUIIcon::SAVE, DialogType::SAVE,
+GNESaveDialog::GNESaveDialog(GNEApplicationWindow* applicationWindow, const std::string& title) :
+    GNEDialog(applicationWindow, title, GUIIcon::SAVE, DialogType::SAVE,
               GNEDialog::Buttons::SAVE_DONTSAVE_CANCEL, OpenType::MODAL, ResizeMode::STATIC) {
-    builder(elementTypes);
+    builder();
 }
 
 
 GNESaveDialog::GNESaveDialog(GNEApplicationWindow* applicationWindow, GNEDialog* parentDialog,
-                             const std::string& elementTypes) :
-    GNEDialog(applicationWindow, parentDialog, TLF("Save %", elementTypes), GUIIcon::SAVE, DialogType::SAVE,
+                             const std::string& title) :
+    GNEDialog(applicationWindow, parentDialog, title, GUIIcon::SAVE, DialogType::SAVE,
               GNEDialog::Buttons::SAVE_DONTSAVE_CANCEL, OpenType::MODAL, ResizeMode::STATIC) {
-    builder(elementTypes);
+    builder();
 }
 
 
@@ -79,13 +79,12 @@ GNESaveDialog::onCmdCancel(FXObject*, FXSelector, void*) {
 
 
 void
-GNESaveDialog::builder(const std::string& elementTypes) {
+GNESaveDialog::builder() {
     // create dialog layout (obtained from FXMessageBox)
     auto infoFrame = new FXVerticalFrame(myContentFrame, LAYOUT_TOP | LAYOUT_LEFT | LAYOUT_FILL_X | LAYOUT_FILL_Y, 0, 0, 0, 0, 10, 10, 10, 10);
     // add information label
-    const std::string info = TLF("You have unsaved %.", elementTypes) + std::string("\n") +
-                             TL("Do you wish to close and discard all changes?");
-    new FXLabel(infoFrame, info.c_str(), NULL, JUSTIFY_LEFT | ICON_BEFORE_TEXT | LAYOUT_TOP | LAYOUT_LEFT | LAYOUT_FILL_X | LAYOUT_FILL_Y);
+    new FXLabel(infoFrame, TL("Do you want to save your changes before closing?"), NULL,
+                JUSTIFY_LEFT | ICON_BEFORE_TEXT | LAYOUT_TOP | LAYOUT_LEFT | LAYOUT_FILL_X | LAYOUT_FILL_Y);
     // create applyToAll button
     myApplyToAllButton = new FXCheckButton(infoFrame, TL("Apply to all unsaved elements"), nullptr, 0, GUIDesignCheckButton);
     // open modal dialog

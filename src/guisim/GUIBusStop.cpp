@@ -66,6 +66,12 @@ GUIBusStop::GUIBusStop(const std::string& id, SumoXMLTag element, const std::vec
 GUIBusStop::~GUIBusStop() {}
 
 
+std::string
+GUIBusStop::getStopTitle() const {
+    return toString(myElement) + ":" + getID();
+}
+
+
 void
 GUIBusStop::initShape(PositionVector& fgShape,
                       std::vector<double>& fgShapeRotations, std::vector<double>& fgShapeLengths,
@@ -130,7 +136,7 @@ GUIGLObjectPopupMenu*
 GUIBusStop::getPopUpMenu(GUIMainWindow& app,
                          GUISUMOAbstractView& parent) {
     GUIGLObjectPopupMenu* ret = new GUIGLObjectPopupMenu(app, parent, this);
-    buildPopupHeader(ret, app);
+    buildPopupHeader(ret, app, true, getStopTitle());
     buildCenterPopupEntry(ret);
     buildNameCopyPopupEntry(ret);
     buildSelectionPopupEntry(ret);
@@ -144,7 +150,7 @@ GUIParameterTableWindow*
 GUIBusStop::getParameterWindow(GUIMainWindow& app,
                                GUISUMOAbstractView&) {
     GUIParameterTableWindow* ret =
-        new GUIParameterTableWindow(app, *this);
+        new GUIParameterTableWindow(app, *this, getStopTitle());
     // add items
     ret->mkItem(TL("name"), false, getMyName());
     ret->mkItem(TL("begin position [m]"), false, myBegPos);
