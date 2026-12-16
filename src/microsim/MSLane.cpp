@@ -2952,7 +2952,7 @@ MSLane::addApproachingLane(MSLane* lane, bool warnMultiCon) {
 bool
 MSLane::isApproachedFrom(MSLane* const lane, SUMOVehicleClass svc) {
     for (MSLink* link : lane->getLinkCont()) {
-        if (link->getLane() == this && (link->getPermissions() & svc) == svc) {
+        if (link->getLane() == this && ((link->getPermissions(true) | link->getOriginalPermissions(true)) & svc) == svc) {
             return true;
         }
     }
