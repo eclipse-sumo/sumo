@@ -59,16 +59,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="s2_2" index="2" speed="30.00" length="10.38" shape="608.01,-1.60 604.00,-1.60"/>
     </edge>
     <edge id="s2-AddedOffRampEdge" from="s2-AddedOffRampNode" to="3" priority="-1" spreadType="center" shape="600.00,1.60 559.76,1.60">
-        <lane id="s2-AddedOffRampEdge_0" index="0" speed="30.00" length="41.84" shape="596.00,6.40 559.76,6.40"/>
-        <lane id="s2-AddedOffRampEdge_1" index="1" speed="30.00" length="41.84" shape="596.00,3.20 559.76,3.20"/>
-        <lane id="s2-AddedOffRampEdge_2" index="2" speed="30.00" length="41.84" shape="596.00,-0.00 559.76,-0.00"/>
-        <lane id="s2-AddedOffRampEdge_3" index="3" speed="30.00" length="41.84" shape="596.00,-3.20 559.76,-3.20"/>
+        <lane id="s2-AddedOffRampEdge_0" index="0" speed="30.00" length="40.24" shape="596.00,6.40 559.76,6.40"/>
+        <lane id="s2-AddedOffRampEdge_1" index="1" speed="30.00" length="40.24" shape="596.00,3.20 559.76,3.20"/>
+        <lane id="s2-AddedOffRampEdge_2" index="2" speed="30.00" length="40.24" shape="596.00,-0.00 559.76,-0.00"/>
+        <lane id="s2-AddedOffRampEdge_3" index="3" speed="30.00" length="40.24" shape="596.00,-3.20 559.76,-3.20"/>
     </edge>
     <edge id="s3" from="3" to="2" priority="-1" spreadType="center" shape="559.76,1.60 500.00,1.60">
-        <lane id="s3_0" index="0" speed="30.00" length="61.98" shape="559.76,6.40 501.74,6.40"/>
-        <lane id="s3_1" index="1" speed="30.00" length="61.98" shape="559.76,3.20 501.74,3.20"/>
-        <lane id="s3_2" index="2" speed="30.00" length="61.98" shape="559.76,-0.00 501.74,-0.00"/>
-        <lane id="s3_3" index="3" speed="30.00" length="61.98" shape="559.76,-3.20 501.74,-3.20"/>
+        <lane id="s3_0" index="0" speed="30.00" length="60.38" shape="559.76,6.40 501.74,6.40"/>
+        <lane id="s3_1" index="1" speed="30.00" length="60.38" shape="559.76,3.20 501.74,3.20"/>
+        <lane id="s3_2" index="2" speed="30.00" length="60.38" shape="559.76,-0.00 501.74,-0.00"/>
+        <lane id="s3_3" index="3" speed="30.00" length="60.38" shape="559.76,-3.20 501.74,-3.20"/>
     </edge>
     <edge id="s4" from="2" to="1" priority="-1" spreadType="center">
         <lane id="s4_0" index="0" speed="30.00" length="500.00" shape="498.26,3.20 0.00,3.20"/>
