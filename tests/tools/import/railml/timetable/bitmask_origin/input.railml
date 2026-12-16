@@ -42,11 +42,13 @@
   <timetable id="tt01">
     <timetablePeriods>
       <timetablePeriod id="ttp" startDate="2026-12-03" endDate="2026-12-05"/>
+      <timetablePeriod id="ttp-undated"/>
     </timetablePeriods>
     <operatingPeriods>
       <operatingPeriod id="opp-daily" timetablePeriodRef="ttp" bitMask="111"/>
       <operatingPeriod id="opp-later" startDate="2026-12-04" timetablePeriodRef="ttp" bitMask="011"/>
       <operatingPeriod id="opp-nomask" timetablePeriodRef="ttp"/>
+      <operatingPeriod id="opp-undated" timetablePeriodRef="ttp-undated"/>
     </operatingPeriods>
     <categories>
       <category id="cat01" name="IC" description="Intercity" trainUsage="passenger"/>
@@ -76,7 +78,7 @@
         </ocpsTT>
       </trainPart>
       <trainPart id="tp2" trainNumber="1001" line="EX" categoryRef="cat01" timetablePeriodRef="ttp" cancellation="true">
-        <operatingPeriodRef ref="opp-daily"/>
+        <operatingPeriodRef ref="opp-undated"/>
         <ocpsTT>
           <ocpTT sequence="1" ocpRef="ocp-A" ocpType="stop">
             <times scope="scheduled" departure="09:00:00"/>
@@ -87,7 +89,6 @@
         </ocpsTT>
       </trainPart>
       <trainPart id="tp3" trainNumber="2000" categoryRef="cat02" timetablePeriodRef="ttp" onRequest="true">
-        <operatingPeriodRef ref="opp-daily"/>
         <ocpsTT>
           <ocpTT sequence="1" ocpRef="ocp-A" ocpType="stop">
             <times scope="scheduled" departure="10:00:00"/>
