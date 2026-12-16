@@ -71,19 +71,19 @@
         <lane id=":thirdRail_1_0" index="0" allow="rail" speed="22.22" length="0.10" shape="1500.00,0.00 1500.00,0.00"/>
     </edge>
 
-    <edge id="-tr" from="end" to="thirdRail" priority="-1" type="None" length="599.90" bidi="tr.1400" distance="-100.00">
+    <edge id="-tr" from="end" to="thirdRail" priority="-1" type="None" length="599.90" bidi="tr.1400" distance="-2100.00">
         <lane id="-tr_0" index="0" allow="rail rail_electric" speed="13.89" length="599.90" shape="2100.00,0.00 1500.00,0.00"/>
     </edge>
-    <edge id="-tr.1000" from="none" to="speed" priority="-1" type="None" length="399.90" bidi="tr.600" distance="900.00">
+    <edge id="-tr.1000" from="none" to="speed" priority="-1" type="None" length="399.90" bidi="tr.600" distance="-1100.00">
         <lane id="-tr.1000_0" index="0" allow="rail rail_electric" speed="13.89" length="399.90" shape="1100.00,0.00 700.00,0.00"/>
     </edge>
-    <edge id="-tr.1400" from="speed" to="overhead" priority="-1" type="None" length="199.90" bidi="tr.400" distance="1300.00">
+    <edge id="-tr.1400" from="speed" to="overhead" priority="-1" type="None" length="199.90" bidi="tr.400" distance="-700.00">
         <lane id="-tr.1400_0" index="0" allow="rail rail_electric" speed="13.89" length="199.90" shape="700.00,0.00 500.00,0.00"/>
     </edge>
-    <edge id="-tr.1600" from="overhead" to="begin" priority="-1" type="None" length="399.90" bidi="tr" distance="1500.00">
+    <edge id="-tr.1600" from="overhead" to="begin" priority="-1" type="None" length="399.90" bidi="tr" distance="-500.00">
         <lane id="-tr.1600_0" index="0" allow="rail" speed="13.89" length="399.90" shape="500.00,0.00 100.00,0.00"/>
     </edge>
-    <edge id="-tr.600" from="thirdRail" to="none" priority="-1" type="None" length="399.90" bidi="tr.1000" distance="500.00">
+    <edge id="-tr.600" from="thirdRail" to="none" priority="-1" type="None" length="399.90" bidi="tr.1000" distance="-1500.00">
         <lane id="-tr.600_0" index="0" allow="rail" speed="13.89" length="399.90" shape="1500.00,0.00 1100.00,0.00"/>
     </edge>
     <edge id="tr" from="begin" to="overhead" priority="-1" type="None" length="399.90" bidi="-tr.1600" distance="100.00">

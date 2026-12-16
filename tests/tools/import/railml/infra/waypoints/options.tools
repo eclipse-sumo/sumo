@@ -1,1 +1,1 @@
-input_data.xml -o out --bidi -w tools/import/railml/railml_importInfrastructure.py
+-o out --bidi -w

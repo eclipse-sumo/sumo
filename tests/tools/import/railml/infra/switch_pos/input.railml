@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="inf01">
+    <tracks>
+      <track id="tr1" mainDir="up">
+        <trackTopology>
+          <trackBegin id="tb1" pos="0" absPos="0"/>
+          <trackEnd id="te1" pos="1000" absPos="1000"/>
+          <connections>
+            <switch id="sw1" pos="1000.0" absPos="1000.0" trackContinueCourse="straight">
+              <connection id="c1" orientation="outgoing" course="straight" ref="c2"/>
+              <connection id="c3" orientation="outgoing" course="left" ref="c4"/>
+            </switch>
+          </connections>
+        </trackTopology>
+      </track>
+      <track id="tr2" mainDir="up">
+        <trackTopology>
+          <trackBegin id="tb2" pos="0" absPos="1000">
+            <connection id="c2" ref="c1"/>
+          </trackBegin>
+          <trackEnd id="te2" pos="1000" absPos="2000"/>
+        </trackTopology>
+      </track>
+      <track id="tr3" mainDir="up">
+        <trackTopology>
+          <trackBegin id="tb3" pos="0" absPos="1000">
+            <connection id="c4" ref="c3"/>
+          </trackBegin>
+          <trackEnd id="te3" pos="1000" absPos="2000"/>
+        </trackTopology>
+      </track>
+    </tracks>
+  </infrastructure>
+</railml>

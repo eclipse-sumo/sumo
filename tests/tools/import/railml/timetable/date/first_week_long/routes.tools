@@ -2,7 +2,7 @@
 
 <!-- generated on 2026-12-11 11:13:15.701222 by Eclipse SUMO railml_importTimetable.py v1.29.0-0000000000
 <configuration>
-    <infile value="input_data.xml"/>
+    <infile value="input.railml"/>
     <date value="firstWeek"/>
     <output-file value="out.rou.xml"/>
 </configuration>
