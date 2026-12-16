@@ -54,3 +54,6 @@ simple_slip_at_end
 
 # see #20771
 positive_begin
+
+# empty bridges and crossedElements are tolerated
+empty_elements
