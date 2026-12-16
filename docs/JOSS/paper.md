@@ -86,9 +86,9 @@ Overall, these metrics highlight SUMO's significant impact on transportation res
 
 [^4]: See: [AUTHORS](https://github.com/eclipse-sumo/sumo/blob/main/AUTHORS)
 
-# Similar and/or related packages
+# State of the field
 
-Especially regarding transport demand and the computation of the user equilibrium, the best-known tool for this is MATSim [@MATSim:2016]. A much less developed approach which is not simulation-based can be found in @Ortmann2022. Many smaller tools may exist, for a more traffic flow optimized tooling the user is referred to Martin Treiber's [movsim](https://github.com/movsim/movsim) [@Treiber:2010], or Open Traffic Sim [@opentrafficsim]. On the other side of the spectrum, there are simulators focusing on very detailed single-vehicle models, including their sensors, such as CARLA [@Carla].
+The commercial counterparts to `SUMO`, such as PTV Vissim, Aimsun Next, and TransModeler, are established tools for detailed traffic simulation but are closed-source with proprietary data formats, whereas `SUMO` is fully open in code and data formats. Especially regarding transport demand and the computation of the user equilibrium, the best-known tool is MATSim [@MATSim:2016], which iteratively re-simulates complete travel chains until the user equilibrium is reached, while `SUMO` focuses on microscopic traffic dynamics. A non-simulation-based approach for traffic assignment is dyntapy [@Ortmann2022]. For more traffic-flow-oriented tooling, we refer to Martin Treiber's [movsim](https://github.com/movsim/movsim) [@Treiber:2010] or Open Traffic Sim [@opentrafficsim]. On the other side of the spectrum, there are simulators focusing on very detailed single-vehicle models, including their sensors, such as CARLA [@Carla].
 
 # Outlook and use cases
 
