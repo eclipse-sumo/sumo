@@ -69,3 +69,6 @@ states_partial
 
 # the temporal validity of states depends on --date
 states_date
+
+# speedChange "end" without a previous speed on the track restores the speed of the upstream track
+speed_inherit_end
