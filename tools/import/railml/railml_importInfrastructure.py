@@ -105,6 +105,8 @@ def get_parser(date_default=None, **kwargs):
                     "(by default mainDir is only the preferred direction and both directions are imported)")
     op.add_argument("--dir-unknown", dest="dirUnknown",
                     default='up', help="direction used with --maindir-oneway when mainDir is not set or unknown")
+    op.add_argument("--routingTypes", default="4,2,0",
+                    help="comma-separated routingType values for preferred, unknown, and unpreferred directions")
     op.add_argument("--all-params", action="store_true", dest="allParams",
                     default=False, help="store additional params in exported objects")
     op.add_argument("--stop-reversals", action="store_true", dest="stopReversals",
@@ -135,6 +137,10 @@ def get_options(args=None):
 
 
 def process_options(options):
+    options.routingTypes = [value.strip() for value in options.routingTypes.split(",")]
+    if len(options.routingTypes) != 3 or not all(options.routingTypes):
+        print("Error: --routingTypes requires three non-empty comma-separated values.", file=sys.stderr)
+        sys.exit(1)
     options.statusList = [s.strip() for s in options.states.split(",")]
     options.when = parseWhen(options.date)
     options.opPeriods = None  # read on demand
@@ -1377,7 +1383,17 @@ def main(options):
                     print("Parsing track %s" % track.id)
 
                 mainDir = track.mainDir
+                preferred, unknown, unpreferred = options.routingTypes
+                if mainDir == 'both':
+                    upRoutingType = downRoutingType = preferred
+                elif mainDir in ('up', 'down'):
+                    upRoutingType = preferred if mainDir == 'up' else unpreferred
+                    downRoutingType = preferred if mainDir == 'down' else unpreferred
+                else:
+                    upRoutingType = downRoutingType = unknown
                 if not options.mainDirOneway or options.bidi:
+                    mainDir = 'none'
+                elif mainDir == 'both':
                     mainDir = 'none'
                 elif mainDir not in ('up', 'down', 'none'):
                     if mainDir is not None:
@@ -1521,10 +1537,11 @@ def main(options):
                     name = ' name=%s' % quoteattr(track.attr_name)
 
                 if writeUp:
-                    fedg.write('    <edge id="%s" from="%s" to="%s" shape="%s" type="%s"%s%s%s%s>\n' % (
+                    fedg.write('    <edge id="%s" from="%s" to="%s" shape="%s" type="%s" routingType=%s%s%s%s%s>\n' % (
                                track.id, fromNode, toNode,
                                ' '.join([writeCoord(p) for p in shape]),
                                track.type,
+                               quoteattr(upRoutingType),
                                name,
                                ' distance="%s"' % kilometrage if kilometrage is not None else '',
                                ' length="%s"' % length if length else '',
@@ -1573,10 +1590,11 @@ def main(options):
 
                 if writeDown:
                     nID = "-" + track.id
-                    fedg.write('    <edge id="%s" from="%s" to="%s" shape="%s" type="%s"%s%s%s%s>\n' % (
+                    fedg.write('    <edge id="%s" from="%s" to="%s" shape="%s" type="%s" routingType=%s%s%s%s%s>\n' % (
                                nID, toNode, fromNode,
                                ' '.join([writeCoord(p) for p in reversed(shape)]),
                                track.type,
+                               quoteattr(downRoutingType),
                                name,
                                ' distance="%s"' % (-kilometrage - length) if kilometrage is not None else '',
                                ' length="%s"' % length if length else '',
