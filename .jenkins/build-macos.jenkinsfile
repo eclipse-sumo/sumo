@@ -26,9 +26,8 @@ pipeline {
                 cmake --install jupedsim-build --config Release
 
                 # Cloning SUMO
-                git -c advice.detachedHead=false clone -q --filter=tree:0 --branch v1_29_0 https://github.com/eclipse-sumo/sumo.git
+                git -c advice.detachedHead=false clone -q --filter=tree:0 --branch main https://github.com/eclipse-sumo/sumo.git
                 export SUMO_HOME=\${WORKSPACE}/sumo
-                sed -i.bak 's/ &//' sumo/tools/build_config/buildMacOSInstaller.py && rm sumo/tools/build_config/buildMacOSInstaller.py.bak
 
                 # Creating virtual env for Python for the whole process
                 /opt/homebrew/bin/python3.13 -m venv sumo_build_env
