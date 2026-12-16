@@ -25,7 +25,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <ramp_guessing>
         <ramps.guess value="true"/>
-        <ramps.weave-connections value="false"/>
+        <ramps.weave-connections value="0"/>
     </ramp_guessing>
 
     <junctions>
