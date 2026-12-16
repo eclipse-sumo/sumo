@@ -117,6 +117,8 @@ def get_parser(date_default=None, **kwargs):
                     default=False, help="Do not split tracks at signals")
     op.add_argument("--no-speedchanges", action="store_true", dest="noSpeeds",
                     default=False, help="Do not split tracks at speed changes")
+    op.add_argument("--detectors", action="store_true",
+                    default=False, help="write induction loops at train detectors")
     op.add_argument("--train-category", dest="trainCategory",
                     help="use the speed of the given train category from the infraAttributes referenced by "
                     "speedChange/@profileRef (use 'max' for the maximum of all defined categories)")
@@ -150,6 +152,7 @@ def process_options(options):
     options.con = options.basename + ".con.xml"
     options.explicitCon = options.basename + ".explicit.con.xml"
     options.poi = options.basename + ".poi.xml"
+    options.det = options.basename + ".det.add.xml"
     options.stp = options.basename + "_stop.add.xml"
     options.stp_unsplit = options.basename + "_unsplit_stop.add.xml"
     options.sumocfg = options.basename + ".sumocfg"
@@ -1369,6 +1372,7 @@ def main(options):
         outgoingEdges = defaultdict(list)  # nodeID -> [edgeID, ...]
         origTrack = dict()  # edgeID -> trackID
         trackEnds = dict()  # (trackID, "begin" | "end") -> (nodeID, edge arriving at the node, edge leaving the node)
+        detectors = []
 
         for infile in options.infile:
             for track in parseTracks(infile, options):
@@ -1542,6 +1546,7 @@ def main(options):
 
                     idBefore = track.id
                     pieceStart = 0
+                    upPieces = [(0, track.id)]
                     for splitPos, sId, attrs, ids in splits:
                         pos = splitPos - startOffset  # position on the edge
                         # default id after split assigned by netconvert
@@ -1566,9 +1571,10 @@ def main(options):
                             else:
                                 uncontrolledCons.append((idBefore, sId, idAfter))
                         if pos >= 1 and pos <= length -1:
-                            if isClosed(closures, startOffset, pieceStart, pos - startOffset):
+                            upPieces.append((pos, idAfter))
+                            if isClosed(closures, startOffset, pieceStart, pos):
                                 removedEdges.add(idBefore)
-                            pieceStart = pos - startOffset
+                            pieceStart = pos
                             idBefore = idAfter
 
                     if isClosed(closures, startOffset, pieceStart, length):
@@ -1595,6 +1601,7 @@ def main(options):
 
                     idBefore = "-" + track.id
                     pieceStart = 0
+                    downPieces = [(0, nID)]
                     for splitPos, sId, attrs, ids in reversed(splits):
                         nPos = length - (splitPos - startOffset)
                         # default id after split assigned by netconvert
@@ -1618,6 +1625,7 @@ def main(options):
                             else:
                                 uncontrolledCons.append((idBefore, sId, idAfter))
                         if nPos >= 1 and nPos <= length -1:
+                            downPieces.append((nPos, idAfter))
                             if isClosed(closures, startOffset, length - nPos, length - pieceStart):
                                 removedEdges.add(idBefore)
                             pieceStart = nPos
@@ -1638,6 +1646,25 @@ def main(options):
                 fedg.write(ftmp.getvalue())
                 writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis,
                                     options.scale if vis is not None else 1)
+
+                if options.detectors:
+                    for kind, element in getTrackEquipment(track):
+                        if kind != "trainDetector" or not element.id:
+                            continue
+                        try:
+                            pos = float(element.pos) - startOffset
+                        except (TypeError, ValueError):
+                            continue
+                        if not math.isfinite(pos) or not 0 <= pos <= length or isClosed(closures, startOffset, pos, pos):
+                            continue
+                        for enabled, pieces, detID, detPos in (
+                                (writeUp, upPieces if writeUp else [], element.id, pos),
+                                (writeDown, downPieces if writeDown else [], "-" + element.id, length - pos)):
+                            if enabled:
+                                index = bisect_right([p for p, _ in pieces], detPos) - 1
+                                piecePos, edgeID = pieces[index]
+                                if edgeID not in removedEdges:
+                                    detectors.append((detID, edgeID + "_0", detPos - piecePos))
 
                 splits = [pos for pos, _, _, _ in splits]
                 # write trainStops
@@ -1827,6 +1854,15 @@ def main(options):
         args2 += ["--junctions.limit-turn-speed", "-1"]
     subprocess.call(args2)
 
+    if options.detectors:
+        with sumolib.openz(options.det, 'w') as fdet:
+            sumolib.writeXMLHeader(fdet, root="additional", options=options)
+            for detID, lane, pos in detectors:
+                fdet.write('    <inductionLoop id=%s lane=%s pos="%s" file=%s friendlyPos="true"/>\n' %
+                           (quoteattr(detID), quoteattr(lane), pos,
+                            quoteattr(os.path.basename(options.basename) + ".detector-output.xml")))
+            fdet.write("</additional>\n")
+
     if options.testConfig:
         randomTrips.main(randomTrips.get_options(['-n', options.net, '--vehicle-class', 'rail', '--vclass', 'rail',
                                                   '--min-distance', str(minLength / 2.), '--fringe-factor', '40',
@@ -1839,7 +1875,7 @@ def main(options):
         subprocess.call([SUMO, '-C', options.sumocfg,
             '-n', options.net,
             '-r', options.basename + '.rou.xml',
-            '-a', ','.join([options.poi, options.stp])])
+            '-a', ','.join([options.poi, options.stp] + ([options.det] if options.detectors else []))])
 
 
     return True
