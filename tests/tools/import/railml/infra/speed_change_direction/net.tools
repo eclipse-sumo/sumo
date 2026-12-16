@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-16T12:00:20.384497+00:00 by Eclipse SUMO netconvert v1.28.0
+<!-- generated on 2026-12-16T22:32:18.213180+01:00 by Eclipse SUMO netconvert v1_29_0+0568-2c286b5f3b6
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -58,22 +58,22 @@
         <lane id=":upOnly_1_0" index="0" allow="rail" speed="22.50" length="0.10" shape="30.00,0.00 30.00,0.00"/>
     </edge>
 
-    <edge id="-rail" from="end" to="downOnly" priority="-1" type="mainTrack" length="29.90" bidi="rail.90" distance="-120.00">
+    <edge id="-rail" from="end" to="downOnly" priority="-1" type="mainTrack" routingType="2" length="29.90" bidi="rail.90" distance="-120.00">
         <lane id="-rail_0" index="0" allow="rail" speed="40.00" length="29.90" shape="120.00,0.00 90.00,0.00"/>
     </edge>
-    <edge id="-rail.30" from="downOnly" to="upOnly" priority="-1" type="mainTrack" length="59.90" bidi="rail.30" distance="-90.00">
+    <edge id="-rail.30" from="downOnly" to="upOnly" priority="-1" type="mainTrack" routingType="2" length="59.90" bidi="rail.30" distance="-90.00">
         <lane id="-rail.30_0" index="0" allow="rail" speed="35.00" length="59.90" shape="90.00,0.00 30.00,0.00"/>
     </edge>
-    <edge id="-rail.90" from="upOnly" to="begin" priority="-1" type="mainTrack" length="29.90" bidi="rail" distance="-30.00">
+    <edge id="-rail.90" from="upOnly" to="begin" priority="-1" type="mainTrack" routingType="2" length="29.90" bidi="rail" distance="-30.00">
         <lane id="-rail.90_0" index="0" allow="rail" speed="35.00" length="29.90" shape="30.00,0.00 0.00,0.00"/>
     </edge>
-    <edge id="rail" from="begin" to="upOnly" priority="-1" type="mainTrack" length="29.90" bidi="-rail.90">
+    <edge id="rail" from="begin" to="upOnly" priority="-1" type="mainTrack" routingType="2" length="29.90" bidi="-rail.90">
         <lane id="rail_0" index="0" allow="rail" speed="20.00" length="29.90" shape="0.00,0.00 30.00,0.00"/>
     </edge>
-    <edge id="rail.30" from="upOnly" to="downOnly" priority="-1" type="mainTrack" length="59.90" bidi="-rail.30">
+    <edge id="rail.30" from="upOnly" to="downOnly" priority="-1" type="mainTrack" routingType="2" length="59.90" bidi="-rail.30">
         <lane id="rail.30_0" index="0" allow="rail" speed="25.00" length="59.90" shape="30.00,0.00 90.00,0.00"/>
     </edge>
-    <edge id="rail.90" from="downOnly" to="end" priority="-1" type="mainTrack" length="29.90" bidi="-rail">
+    <edge id="rail.90" from="downOnly" to="end" priority="-1" type="mainTrack" routingType="2" length="29.90" bidi="-rail">
         <lane id="rail.90_0" index="0" allow="rail" speed="25.00" length="29.90" shape="90.00,0.00 120.00,0.00"/>
     </edge>
 
