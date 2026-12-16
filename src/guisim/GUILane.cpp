@@ -1116,6 +1116,12 @@ GUILane::getParameterWindow(GUIMainWindow& app, GUISUMOAbstractView& view) {
     ret->mkItem(TL("type"), false, myLaneType);
     ret->mkItem(TL("priority"), false, myEdge->getPriority());
     ret->mkItem(TL("distance [km]"), false, myEdge->getDistance() / 1000);
+    if (myEdge->getCurvature() != 0) {
+        ret->mkItem(TL("curve radius"), false, 1 / myEdge->getCurvature());
+    }
+    if (myEdge->getGradeSlope().has_value()) {
+        ret->mkItem(TL("grade [%]"), false, myEdge->getGrade().value());
+    }
     ret->mkItem(TL("allowed vehicle class"), false, StringUtils::wrapText(getVehicleClassNames(myPermissions), 60));
     ret->mkItem(TL("disallowed vehicle class"), false, StringUtils::wrapText(getVehicleClassNames(~myPermissions), 60));
     ret->mkItem(TL("permission code"), false, myPermissions);

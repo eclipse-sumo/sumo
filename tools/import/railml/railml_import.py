@@ -76,7 +76,7 @@ if __name__ == "__main__":
         description="Import a railML scenario as a SUMO simulation",
         allowed_programs=['duarouter'],
         parents=[railml_importTimetable.get_parser(output_required=False, date_default="first", add_help=False),
-                 railml_importInfrastructure.get_parser(add_help=False)],
+                 railml_importInfrastructure.get_parser(date_default="first", add_help=False)],
         conflict_handler="resolve")
     railml_common.addCommonOptions(op)
     op.add_argument("--discard-unused-stops", action="store_true", category="output",
@@ -140,7 +140,7 @@ if __name__ == "__main__":
         write_used_stops(infra_opts.stp, vehroutes2, stop_file)
     config = infra_opts.basename + ".sumocfg"
     subprocess.call([SUMO, "-C", config, "-n", prioNet,
-                     "-a", ",".join([stop_file, vehroutes2]),
+                     "-a", ",".join([stop_file, vehroutes2, infra_opts.poi]),
                      "-b", begin,
                      "--no-step-log",
                      "--human-readable-time",
