@@ -64,16 +64,16 @@
         <lane id=":te1_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="42600.00,0.00 42600.00,0.00"/>
     </edge>
 
-    <edge id="-tr1" from="te1" to="r3" priority="-1" type="None" length="239.90" bidi="tr1.260" distance="-42100.00">
+    <edge id="-tr1" from="te1" to="r3" priority="-1" type="None" length="239.90" bidi="tr1.260" distance="-42600.00">
         <lane id="-tr1_0" index="0" allow="rail" speed="13.89" length="239.90" shape="42600.00,0.00 42360.00,0.00"/>
     </edge>
-    <edge id="-tr1.240" from="r3" to="s2_s2" priority="-1" type="None" curvature="0.002" length="99.90" bidi="tr1.160" distance="-41860.00">
+    <edge id="-tr1.240" from="r3" to="s2_s2" priority="-1" type="None" curvature="0.002" length="99.90" bidi="tr1.160" distance="-42360.00">
         <lane id="-tr1.240_0" index="0" allow="rail" speed="13.89" length="99.90" shape="42360.00,0.00 42260.00,0.00"/>
     </edge>
-    <edge id="-tr1.340" from="s2_s2" to="r2_s1_s1" priority="-1" type="None" curvature="0.002" length="59.90" bidi="tr1.100" distance="-41760.00">
+    <edge id="-tr1.340" from="s2_s2" to="r2_s1_s1" priority="-1" type="None" curvature="0.002" length="59.90" bidi="tr1.100" distance="-42260.00">
         <lane id="-tr1.340_0" index="0" allow="rail" speed="16.67" length="59.90" shape="42260.00,0.00 42200.00,0.00"/>
     </edge>
-    <edge id="-tr1.400" from="r2_s1_s1" to="tb1" priority="-1" type="None" curvature="-0.001" length="99.90" bidi="tr1" distance="-41700.00">
+    <edge id="-tr1.400" from="r2_s1_s1" to="tb1" priority="-1" type="None" curvature="-0.001" length="99.90" bidi="tr1" distance="-42200.00">
         <lane id="-tr1.400_0" index="0" allow="rail" speed="22.22" length="99.90" shape="42200.00,0.00 42100.00,0.00"/>
     </edge>
     <edge id="tr1" from="tb1" to="r2_s1_s1" priority="-1" type="None" curvature="0.001" length="99.90" bidi="-tr1.400" distance="42100.00">

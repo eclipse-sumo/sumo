@@ -446,13 +446,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":JunctionExtern0_0_0" index="0" disallow="pedestrian" speed="3.53" length="4.38" width="3.00" shape="-60.00,1.50 -61.12,0.75 -61.50,0.00 -61.12,-0.75 -60.00,-1.50"/>
     </edge>
     <edge id=":JunctionExtern0_w0" function="walkingarea">
-        <lane id=":JunctionExtern0_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.00" width="2.00" shape="-60.00,-3.00 -60.00,-5.00 -60.00,5.00 -60.00,3.00"/>
+        <lane id=":JunctionExtern0_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.00" width="2.00" shape="-60.00,-5.00 -60.00,5.00 -62.00,5.00 -62.00,-5.00"/>
     </edge>
     <edge id=":JunctionExtern1_0" function="internal">
         <lane id=":JunctionExtern1_0_0" index="0" disallow="pedestrian" speed="3.53" length="4.38" width="3.00" shape="60.00,-1.50 61.12,-0.75 61.50,0.00 61.12,0.75 60.00,1.50"/>
     </edge>
     <edge id=":JunctionExtern1_w0" function="walkingarea">
-        <lane id=":JunctionExtern1_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.00" width="2.00" shape="60.00,3.00 60.00,5.00 60.00,-5.00 60.00,-3.00"/>
+        <lane id=":JunctionExtern1_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.00" width="2.00" shape="60.00,5.00 60.00,-5.00 62.00,-5.00 62.00,5.00"/>
     </edge>
 
     <edge id="-E0" from="J1" to="J0" priority="-1" shape="-20.00,20.00 -25.00,20.00 -25.00,25.00 -35.00,25.00 -35.00,20.00 -40.00,20.00">
