@@ -33,6 +33,9 @@ explicit_connections
 # speedChange end / 999.9 handling
 speed_end
 
+# speed changes without a direction are skipped with a warning
+speed_change_direction
+
 # special characters in names and descriptions are escaped
 xml_escape
 

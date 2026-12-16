@@ -941,6 +941,10 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
                                   key=lambda sc: -float(sc.pos) if sc.dir == 'down' else float(sc.pos)):
             if not isActive(speedChange, options):
                 continue
+            if speedChange.dir is None:
+                print("Warning: Ignoring speedChange '%s' on track '%s' because it has no direction."
+                      % (speedChange.id, track.id), file=sys.stderr)
+                continue
             # profileRef to infraAttributes with category speeds denotes a speed level (not an alternative profile)
             categorySpeeds = options.speedProfiles.get(speedChange.profileRef) if options.trainCategory else None
             if speedChange.profileRef and categorySpeeds is None:
