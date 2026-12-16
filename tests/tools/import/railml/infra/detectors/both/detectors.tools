@@ -11,18 +11,18 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
-    <inductionLoop id="beginDet" lane="tr_0" pos="0.0" file="out.detector-output.xml" friendlyPos="true"/>
-    <inductionLoop id="-beginDet" lane="-tr.200_0" pos="100.0" file="out.detector-output.xml" friendlyPos="true"/>
-    <inductionLoop id="before" lane="tr_0" pos="50.0" file="out.detector-output.xml" friendlyPos="true"/>
-    <inductionLoop id="-before" lane="-tr.200_0" pos="50.0" file="out.detector-output.xml" friendlyPos="true"/>
-    <inductionLoop id="split" lane="tr.100_0" pos="0.0" file="out.detector-output.xml" friendlyPos="true"/>
-    <inductionLoop id="-split" lane="-tr.200_0" pos="0.0" file="out.detector-output.xml" friendlyPos="true"/>
-    <inductionLoop id="after" lane="tr.100_0" pos="50.0" file="out.detector-output.xml" friendlyPos="true"/>
-    <inductionLoop id="-after" lane="-tr.80_0" pos="70.0" file="out.detector-output.xml" friendlyPos="true"/>
-    <inductionLoop id="escape&amp;det" lane="tr.100_0" pos="60.0" file="out.detector-output.xml" friendlyPos="true"/>
-    <inductionLoop id="-escape&amp;det" lane="-tr.80_0" pos="60.0" file="out.detector-output.xml" friendlyPos="true"/>
-    <inductionLoop id="endDet" lane="tr.250_0" pos="50.0" file="out.detector-output.xml" friendlyPos="true"/>
-    <inductionLoop id="-endDet" lane="-tr_0" pos="0.0" file="out.detector-output.xml" friendlyPos="true"/>
-    <inductionLoop id="reverseDet" lane="reverse_0" pos="30.0" file="out.detector-output.xml" friendlyPos="true"/>
-    <inductionLoop id="-reverseDet" lane="-reverse_0" pos="70.0" file="out.detector-output.xml" friendlyPos="true"/>
+    <instantInductionLoop id="beginDet" lane="tr_0" pos="0.0" file="out.detector-output.xml" friendlyPos="true"/>
+    <instantInductionLoop id="-beginDet" lane="-tr.200_0" pos="100.0" file="out.detector-output.xml" friendlyPos="true"/>
+    <instantInductionLoop id="before" lane="tr_0" pos="50.0" file="out.detector-output.xml" friendlyPos="true"/>
+    <instantInductionLoop id="-before" lane="-tr.200_0" pos="50.0" file="out.detector-output.xml" friendlyPos="true"/>
+    <instantInductionLoop id="split" lane="tr.100_0" pos="0.0" file="out.detector-output.xml" friendlyPos="true"/>
+    <instantInductionLoop id="-split" lane="-tr.200_0" pos="0.0" file="out.detector-output.xml" friendlyPos="true"/>
+    <instantInductionLoop id="after" lane="tr.100_0" pos="50.0" file="out.detector-output.xml" friendlyPos="true"/>
+    <instantInductionLoop id="-after" lane="-tr.80_0" pos="70.0" file="out.detector-output.xml" friendlyPos="true"/>
+    <instantInductionLoop id="escape&amp;det" lane="tr.100_0" pos="60.0" file="out.detector-output.xml" friendlyPos="true"/>
+    <instantInductionLoop id="-escape&amp;det" lane="-tr.80_0" pos="60.0" file="out.detector-output.xml" friendlyPos="true"/>
+    <instantInductionLoop id="endDet" lane="tr.250_0" pos="50.0" file="out.detector-output.xml" friendlyPos="true"/>
+    <instantInductionLoop id="-endDet" lane="-tr_0" pos="0.0" file="out.detector-output.xml" friendlyPos="true"/>
+    <instantInductionLoop id="reverseDet" lane="reverse_0" pos="30.0" file="out.detector-output.xml" friendlyPos="true"/>
+    <instantInductionLoop id="-reverseDet" lane="-reverse_0" pos="70.0" file="out.detector-output.xml" friendlyPos="true"/>
 </additional>
