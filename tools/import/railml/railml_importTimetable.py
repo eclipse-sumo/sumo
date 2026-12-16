@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# Eclipse SUMO, Simulation of Urban MObility; see https://eclipse.org/sumo
+# Eclipse SUMO, Simulation of Urban MObility; see https://eclipse.dev/sumo
 # Copyright (C) 2010-2026 German Aerospace Center (DLR) and others.
 # This program and the accompanying materials are made available under the
 # terms of the Eclipse Public License 2.0 which is available at
@@ -39,6 +39,7 @@ KMDIR_PENALTY = 600  # cost for stopping against the direction derived from kilo
 NO_ROUTE_COST = 1e6  # cost for unconnected stops (requires a jump)
 ROUTE_COSTS = dict()  # (stopID, stopID) -> cost
 DUAROUTER = sumolib.checkBinary("duarouter")
+
 
 def get_parser(output_required=True, date_default=None, **kwargs):
     """returns the parser for all timetable options (without the options from railml_common.addCommonOptions)"""
@@ -136,12 +137,12 @@ def readStops(options):
 
 
 def readPeriods(options):
-    timeTable = dict() # id -> (start, end)
+    timeTable = dict()  # id -> (start, end)
     for infile in options.infile:
         for ttp in parse(infile, 'timetablePeriod', ignoreXmlns=True):
             timeTable[ttp.id] = (
-                    datetime.strptime(ttp.startDate, DATE_FORMAT),
-                    datetime.strptime(ttp.endDate, DATE_FORMAT))
+                datetime.strptime(ttp.startDate, DATE_FORMAT),
+                datetime.strptime(ttp.endDate, DATE_FORMAT))
 
     periods = dict()  # id -> period
     minDate = None
@@ -254,7 +255,7 @@ def readTrains(options, trainParts):
     nOnRequest = 0
     canceledTrains = []
     nPartlyCanceled = 0
-    trainTypes = defaultdict(lambda : 0)
+    trainTypes = defaultdict(lambda: 0)
     for infile in options.infile:
         for train in parse(infile, 'train', ignoreXmlns=True):
             trainTypes[train.type] += 1
@@ -268,7 +269,7 @@ def readTrains(options, trainParts):
                     if trainParts[tpRef.ref].runsToday:
                         # keep train if at least one part is operational
                         foundParts = True
-                        #train.params['activePart'] = tpRef.ref
+                        # train.params['activePart'] = tpRef.ref
                         break
             if foundParts:
                 if not options.includeCanceled and (train.cancellation in ("true", "1") or
@@ -284,7 +285,8 @@ def readTrains(options, trainParts):
     if options.verbose:
         typesStr = ','.join(['%s:%s' % kv for kv in trainTypes.items()])
         nKeptOp = len([t for t in trains.values() if t.type == "operational"])
-        print("Read %s trains (%s) and found %s operational trains that run on %s" % (nTrains, typesStr, nKeptOp, options.date))
+        print("Read %s trains (%s) and found %s operational trains that run on %s" %
+              (nTrains, typesStr, nKeptOp, options.date))
         if nOnRequest:
             print("Excluded %s on-request trains (use --include-on-request to import them)" % nOnRequest)
         if canceledTrains or nPartlyCanceled:
@@ -473,7 +475,7 @@ def getRouteCost(options, stops, stopID1, stopID2):
         path, cost = options.net.getFastestPath(getStopEdge(options, stop1), getStopEdge(options, stop2),
                                                 vClass="rail", reversalPenalty=300, fromPos=float(stop1.endPos),
                                                 toPos=float(stop2.endPos),
-                                                preferences = options.preferences)
+                                                preferences=options.preferences)
         ROUTE_COSTS[(stopID1, stopID2)] = cost if path else NO_ROUTE_COST
     return ROUTE_COSTS[(stopID1, stopID2)]
 
@@ -546,7 +548,7 @@ def writeTrains(options, periods, stops, ocpInfos, categories):
             nUnconnected += unconnected
             nTooSlow += tooSlow
         for trainID in canceledTrains:
-            fout.write('    <!-- canceled train %s -->\n' % trainID)
+            fout.write('    <!-- canceled train %s -->\n' % railml_common.comment(trainID))
         fout.write('</routes>\n')
 
     if options.verbose and nSkipped > 0:
@@ -638,7 +640,7 @@ def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categor
                     fromEdge = options.net.getEdge(sumolib.net.lane2edge(stop1.lane))
                     toEdge = options.net.getEdge(sumolib.net.lane2edge(stop2.lane))
                     path, cost = options.net.getFastestPath(fromEdge, toEdge, vClass="rail", reversalPenalty=300,
-                            fromPos=float(stop1.endPos), toPos=float(stop2.endPos))
+                                                            fromPos=float(stop1.endPos), toPos=float(stop2.endPos))
                     if not path:
                         nUnconnected += 1
                         if options.addJumps:
@@ -678,7 +680,7 @@ def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categor
                 if stopDescription.operationalStopOrdered in ("true", "1"):
                     stopParams.append(("operationalStopOrdered", "true"))
 
-            extra = '  <!-- %s -->' % ocpInfos[ocp.ocpRef].attr_name
+            extra = '  <!-- %s -->' % railml_common.comment(ocpInfos[ocp.ocpRef].attr_name)
             stopAttrs = arrival + until + actual + speed + lineAttr + jumpAttr + onDemand + passengerAccess
 
             if stopParams and not commentStart:
