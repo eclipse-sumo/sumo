@@ -23,6 +23,7 @@ import itertools
 import os
 import sys
 import subprocess
+from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from datetime import datetime, timedelta
 import pyproj
@@ -46,6 +47,31 @@ NETCONVERT = sumolib.checkBinary('netconvert')
 SUMO = sumolib.checkBinary('sumo')
 IMPORTED_SIGNALS = ["main", "combined"]
 STOP_OCPS = ['station', 'stoppingPoint', 'depot', 'siding']
+MARKER_STYLES = {
+    "switch": ("128,128,128", 1),
+    "crossing": ("160,128,128", 1),
+    "signal:main": ("128,128,160", 1),
+    "signal:combined": ("128,160,160", 1),
+    "signal": ("255,0,255", 3),
+    "levelCrossing": ("80,120,160", 1),
+    "bridge": ("128,64,0", 3),
+    "tunnel": ("80,80,80", 3),
+    "trainDetector": ("255,128,0", 3),
+    "trackCircuitBorder": ("255,255,0", 3),
+    "balise": ("0,200,0", 3),
+    "derailer": ("255,0,0", 3),
+    "crossed:river": ("0,255,255", 3),
+    "crossed:road": ("180,180,180", 3),
+    "crossed": ("0,128,255", 3),
+}
+
+
+def markerStyle(kind, polygon=False):
+    color, size = MARKER_STYLES.get(kind, MARKER_STYLES.get(kind.split(":")[0], ("0,128,255", 3)))
+    if polygon:
+        return 'color="%s" lineWidth="%s"' % (color, size)
+    return 'color="%s" width="%s" height="%s"' % (color, size, size)
+
 
 def get_parser(date_default=None, **kwargs):
     """returns the parser for all infrastructure options (without the options from railml_common.addCommonOptions)"""
@@ -880,8 +906,8 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
 
                 coord = getCoordinate(switch, options.scale, useGeo, trackOffset, vis)
                 if coord is not None:
-                    fpoi.write('    <poi id="%s" %s="%s" %s="%s" type="switch"/>\n' %
-                               (switch.id, poiAttrs[0], coord[0], poiAttrs[1], coord[1]))
+                    fpoi.write('    <poi id="%s" %s="%s" %s="%s" type="switch" %s/>\n' %
+                               (switch.id, poiAttrs[0], coord[0], poiAttrs[1], coord[1], markerStyle("switch")))
 
         if track.trackTopology[0].connections[0].crossing:
             for crossing in track.trackTopology[0].connections[0].crossing:
@@ -899,8 +925,9 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
 
                 coord = getCoordinate(crossing, options.scale, useGeo, trackOffset, vis)
                 if coord is not None:
-                    fpoi.write('    <poi id="%s" %s="%s" %s="%s" type="crossing:%s"/>\n' %
-                               (crossing.id, poiAttrs[0], coord[0], poiAttrs[1], coord[1], crossing.type))
+                    fpoi.write('    <poi id="%s" %s="%s" %s="%s" type="crossing:%s" %s/>\n' %
+                               (crossing.id, poiAttrs[0], coord[0], poiAttrs[1], coord[1], crossing.type,
+                                markerStyle("crossing")))
 
     # split at the ends of closed sections
     for i, (a, b) in enumerate(getClosures(track, options)):
@@ -1008,8 +1035,9 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
                         coord = ("%s_0" % track.id, pos - beginPos)
                     coordAttrs = ('lane', 'pos')
                     
-                fpoi.write('    <poi id="%s" %s="%s" %s="%s" type="signal:%s">\n' %
-                           (signal.id, coordAttrs[0], coord[0], coordAttrs[1], coord[1], signal.type))
+                fpoi.write('    <poi id="%s" %s="%s" %s="%s" type="signal:%s" %s>\n' %
+                           (signal.id, coordAttrs[0], coord[0], coordAttrs[1], coord[1], signal.type,
+                            markerStyle("signal:" + signal.type)))
                 writeParam(fpoi, "description", signal.description)
                 writeParam(fpoi, "name", signal.name)
                 fpoi.write('    </poi>\n')
@@ -1049,9 +1077,9 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
 
             # additional info as poi
             coord = getCoordinate(levelCrossing, options.scale, useGeo, trackOffset, vis, posCoords)
-            fpoi.write('    <poi id="%s.%s" %s="%s" %s="%s" type="levelCrossing:%s" color="blue">\n' %
+            fpoi.write('    <poi id="%s.%s" %s="%s" %s="%s" type="levelCrossing:%s" %s>\n' %
                        (levelCrossing.id, track.id, poiAttrs[0], coord[0], poiAttrs[1], coord[1],
-                        levelCrossing.protection))
+                        levelCrossing.protection, markerStyle("levelCrossing")))
             writeParam(fpoi, "name", levelCrossing.name)
             writeParam(fpoi, "pos", levelCrossing.pos)
             writeParam(fpoi, "absPos", levelCrossing.absPos)
@@ -1149,9 +1177,75 @@ def getNodeDistance(n, n2, nodePositions):
         return 0
 
 
+def interpolateTrackPosition(pos, positions, coords):
+    index = bisect_left(positions, pos)
+    if index == len(positions):
+        return coords[-1]
+    if index == 0 or positions[index] == pos:
+        return coords[index]
+    fraction = (pos - positions[index - 1]) / (positions[index] - positions[index - 1])
+    return tuple(start + fraction * (end - start) for start, end in zip(coords[index - 1], coords[index]))
+
+
+def getTrackEquipment(track):
+    if track.trackElements and track.trackElements[0].tunnels:
+        for tunnel in track.trackElements[0].tunnels[0].tunnel or []:
+            yield "tunnel", tunnel
+    if track.ocsElements:
+        ocs = track.ocsElements[0]
+        for group, kind in (("trainDetectionElements", "trainDetector"),
+                            ("trainDetectionElements", "trackCircuitBorder"),
+                            ("balises", "balise"), ("derailers", "derailer")):
+            collection = getattr(ocs, group)
+            if collection:
+                for element in getattr(collection[0], kind) or []:
+                    yield kind, element
+
+
+def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale):
+    elements = list(getTrackEquipment(track))
+    if not elements or not posCoords:
+        return
+    positions, coords = zip(*posCoords)
+    for kind, element in elements:
+        if not element.id:
+            continue
+        try:
+            pos = float(element.pos) * posScale
+            length = float(element.length or 0) * posScale if kind == "tunnel" else 0
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(pos) or not math.isfinite(length):
+            continue
+        attrs = 'id=%s type="%s"' % (quoteattr(element.id), kind)
+        name = ' name=%s' % quoteattr(element.attr_name) if element.attr_name is not None else ""
+        if length > 0:
+            exitPos = pos - length if element.dir == "down" else pos + length
+            start, end = sorted((pos, exitPos))
+            start, end = max(start, positions[0]), min(end, positions[-1])
+            if start < end:
+                first = interpolateTrackPosition(start, positions, coords)
+                last = interpolateTrackPosition(end, positions, coords)
+                section = (first,) + coords[bisect_right(positions, start):bisect_left(positions, end)] + (last,)
+                if any(coord != first for coord in section):
+                    shape = ' '.join(map(writeCoord, section))
+                    fpoi.write('    <poly %s shape="%s" geo="%s" %s fill="false"%s/>\n'
+                               % (attrs, shape, str(useGeo).lower(), markerStyle(kind, polygon=True), name))
+                    continue
+
+        coord = interpolateTrackPosition(pos, positions, coords)
+        if useGeo and element.geoCoord:
+            coord = getLonLat(element.geoCoord[0])
+        elif vis is not None:
+            coord = vis.get(element.id, coord)
+        fpoi.write('    <poi %s %s="%s" %s="%s" %s%s/>\n' %
+                   (attrs, poiAttrs[0], coord[0], poiAttrs[1], coord[1], markerStyle(kind), name))
+
+
 def getSpeedAttr(changes, pos, down, firstEdgeID=None):
     """speed attribute valid after pos in driving direction (changes: [(pos, speed in km/h), ...]);
     a speed of None restores the speed of the upstream track, see getStartSpeedAttr"""
+
     if down:
         passed = [(p, s) for p, s in changes if p >= pos]
         speed = min(passed)[1] if passed else None
@@ -1534,6 +1628,8 @@ def main(options):
                     origTrack[nID] = track.id
 
                 fedg.write(ftmp.getvalue())
+                writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis,
+                                    options.scale if vis is not None else 1)
 
                 splits = [pos for pos, _, _, _ in splits]
                 # write trainStops
@@ -1606,14 +1702,14 @@ def main(options):
                             cType = bridge.crossedElements[0].crossedElement[0].type
                             cName = bridge.crossedElements[0].crossedElement[0].attr_name
 
-                        fpoi.write('    <poly id="%s" shape="%s" geo="%s" type="%s" color="cyan" lineWidth="3">\n' % (
-                                   bridge.id, shape, useGeo, cType))
+                        fpoi.write('    <poly id="%s" shape="%s" geo="%s" type="%s" %s>\n' % (
+                                   bridge.id, shape, useGeo, cType, markerStyle("crossed:" + str(cType), polygon=True)))
                         if cName is not None:
                             writeParam(fpoi, "name", cName)
                         fpoi.write('    </poly>\n')
 
-                        fpoi.write('    <poi id="%s" %s="%s" %s="%s" type="bridge" color="128,64,0">\n' % (
-                                   bridge.id, poiAttrs[0], coord[0], poiAttrs[1], coord[1]))
+                        fpoi.write('    <poi id="%s" %s="%s" %s="%s" type="bridge" %s>\n' % (
+                                   bridge.id, poiAttrs[0], coord[0], poiAttrs[1], coord[1], markerStyle("bridge")))
                         writeParam(fpoi, "name", bridge.attr_name)
                         writeParam(fpoi, "pos", bridge.pos)
                         writeParam(fpoi, "absPos", bridge.absPos)

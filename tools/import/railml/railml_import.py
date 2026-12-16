@@ -140,7 +140,7 @@ if __name__ == "__main__":
         write_used_stops(infra_opts.stp, vehroutes2, stop_file)
     config = infra_opts.basename + ".sumocfg"
     subprocess.call([SUMO, "-C", config, "-n", prioNet,
-                     "-a", ",".join([stop_file, vehroutes2]),
+                     "-a", ",".join([stop_file, vehroutes2, infra_opts.poi]),
                      "-b", begin,
                      "--no-step-log",
                      "--human-readable-time",
