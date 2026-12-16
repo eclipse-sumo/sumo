@@ -57,3 +57,15 @@ positive_begin
 
 # the speed at the start of a track is taken from the preceding track
 speed_inherit
+
+# only operational elements are imported by default
+states
+
+# planned elements can be selected
+states_planned
+
+# a section of a track can be closed by a state with from/to
+states_partial
+
+# the temporal validity of states depends on --date
+states_date
