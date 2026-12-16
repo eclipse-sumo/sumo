@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <route id="r1" edges="2fi 2si 3o"/>
+    <route id="r2" edges="2fi 2si 4o"/>
+    <rerouter id="rerouter_0" edges="2fi">
+        <interval begin="0" end="20">
+            <routeProbReroute id="r1" probability="1.0"/>
+            <routeProbReroute id="r2" probability="0.0"/>
+        </interval>
+        <interval begin="20" end="30">
+            <routeProbReroute id="r1" probability="0.25"/>
+            <routeProbReroute id="r2" probability="0.75"/>
+        </interval>
+    </rerouter>
+    <rerouter id="rerouter_other" edges="1fi">
+        <interval begin="0" end="20">
+            <destProbReroute id="keepDestination" probability="0.0"/>
+        </interval>
+    </rerouter>
+</additional>

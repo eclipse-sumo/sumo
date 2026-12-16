@@ -357,7 +357,9 @@ GNEMatchAttribute::getMatches(const char compOp, const double val, const std::st
             } else if (myCurrentEditedProperties->getAttributeProperties()->isNumerical()) {
                 double acVal;
                 std::istringstream buf(AC->getAttribute(myCurrentEditedProperties->getAttributeProperties()->getAttr()));
-                buf >> acVal;
+                if (!(buf >> acVal)) {
+                    continue;
+                }
                 switch (compOp) {
                     case '<':
                         if (acVal < val) {
