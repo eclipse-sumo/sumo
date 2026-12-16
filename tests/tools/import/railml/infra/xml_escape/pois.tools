@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-16 13:38:53.515315 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0520-21b6d5b7005
+<!-- generated on 2026-12-16 16:39:33.642612 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0532-6c43c4d0173
 <configuration>
     <output-basename value="out"/>
     <bidi value="True"/>
@@ -10,19 +10,19 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
-    <poi id="sig1" x="1500.0" y="0.0" type="signal:main" color="128,128,160" width="1" height="1">
+    <poi id="sig1" x="1500.0" y="0.0" type="signal:main" color="255,128,128" width="1" height="1" layer="10.4">
         <param key="description" value="a &quot;quoted&quot; &lt;signal&gt;"/>
         <param key="name" value="signal"/>
     </poi>
-    <poi id="lc1.tr1" x="2000.0" y="0.0" type="levelCrossing:true" color="80,120,160" width="1" height="1">
+    <poi id="lc1.tr1" x="2000.0" y="0.0" type="levelCrossing:true" color="80,120,160" width="1" height="1" layer="10.4">
         <param key="name" value="levelCrossing"/>
         <param key="pos" value="2000"/>
         <param key="absPos" value="2000"/>
     </poi>
-    <poly id="br1" shape="1000.000000,100.000000 1000.000000,-100.000000" geo="False" type="river" color="0,255,255" lineWidth="3">
+    <poly id="br1" shape="1000.000000,100.000000 1000.000000,-100.000000" geo="False" type="river" color="0,64,255" lineWidth="3" layer="-2">
         <param key="name" value="Bekk &amp; &quot;Bach&quot;"/>
     </poly>
-    <poi id="br1" x="1000.0" y="0.0" type="bridge" color="128,64,0" width="3" height="3">
+    <poi id="br1" x="1000.0" y="0.0" type="bridge" color="80,80,160" width="3" height="3" layer="-1">
         <param key="name" value="UG SKOGSVEI &amp; BEKK"/>
         <param key="pos" value="1000"/>
         <param key="absPos" value="1000"/>
