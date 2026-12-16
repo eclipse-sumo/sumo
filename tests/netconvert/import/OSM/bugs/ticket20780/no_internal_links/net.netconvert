@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-16T13:16:05.820061-05:00 by Eclipse SUMO netconvert v1_27_1+2528-3ee76e0e42c
+<!-- generated on 2026-12-16T13:17:34.938552-05:00 by Eclipse SUMO netconvert v1_27_1+2529-6c96a66e226
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -48,9 +48,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="101_2" index="2" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="186.62" shape="0.07,15.58 186.64,11.44"/>
     </edge>
     <edge id="102" from="2" to="3" priority="12" type="highway.primary" spreadType="center" shape="186.54,6.64 373.11,2.52">
-        <lane id="102_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="189.82" shape="186.47,3.44 373.04,-0.68"/>
-        <lane id="102_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="189.82" shape="186.54,6.64 373.11,2.52"/>
-        <lane id="102_2" index="2" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="189.82" shape="186.61,9.84 373.18,5.72"/>
+        <lane id="102_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="186.62" shape="186.47,3.44 373.04,-0.68"/>
+        <lane id="102_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="186.62" shape="186.54,6.64 373.11,2.52"/>
+        <lane id="102_2" index="2" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="186.62" shape="186.61,9.84 373.18,5.72"/>
     </edge>
     <edge id="103" from="3" to="4" priority="12" type="highway.primary" spreadType="center">
         <lane id="103_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="186.62" shape="373.08,0.92 559.65,-3.20"/>
@@ -63,14 +63,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="201_2" index="2" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="186.62" shape="2.54,126.80 189.11,122.66"/>
     </edge>
     <edge id="202" from="12" to="13" priority="12" type="highway.primary" spreadType="center" shape="188.93,114.67 282.22,112.60">
-        <lane id="202_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="102.91" shape="188.86,111.47 282.15,109.40"/>
-        <lane id="202_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="102.91" shape="188.93,114.67 282.22,112.60"/>
-        <lane id="202_2" index="2" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="102.91" shape="189.00,117.87 282.29,115.80"/>
+        <lane id="202_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="93.31" shape="188.86,111.47 282.15,109.40"/>
+        <lane id="202_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="93.31" shape="188.93,114.67 282.22,112.60"/>
+        <lane id="202_2" index="2" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="93.31" shape="189.00,117.87 282.29,115.80"/>
     </edge>
     <edge id="203" from="13" to="14" priority="12" type="highway.primary" spreadType="center" shape="282.22,112.60 375.50,110.54">
-        <lane id="203_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="102.91" shape="282.15,109.40 375.43,107.34"/>
-        <lane id="203_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="102.91" shape="282.22,112.60 375.50,110.54"/>
-        <lane id="203_2" index="2" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="102.91" shape="282.29,115.80 375.57,113.74"/>
+        <lane id="203_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="93.30" shape="282.15,109.40 375.43,107.34"/>
+        <lane id="203_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="93.30" shape="282.22,112.60 375.50,110.54"/>
+        <lane id="203_2" index="2" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="93.30" shape="282.29,115.80 375.57,113.74"/>
     </edge>
     <edge id="204" from="14" to="15" priority="12" type="highway.primary" spreadType="center">
         <lane id="204_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="186.62" shape="375.54,112.14 562.11,108.02"/>
