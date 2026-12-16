@@ -47,7 +47,7 @@ SUMO = sumolib.checkBinary('sumo')
 IMPORTED_SIGNALS = ["main", "combined"]
 STOP_OCPS = ['station', 'stoppingPoint', 'depot', 'siding']
 
-def get_parser(**kwargs):
+def get_parser(date_default=None, **kwargs):
     """returns the parser for all infrastructure options (without the options from railml_common.addCommonOptions)"""
     kwargs.setdefault("description", "Import railml infrastructure as SUMO .net.xml file")
     op = sumolib.options.ArgumentParser(**kwargs)
@@ -65,10 +65,10 @@ def get_parser(**kwargs):
                     default=1.0, help="scale trackVis and abstract coordinates with the given factor")
     op.add_argument("--states", default="operational", help="comma-separated list of states/state@status values "
                     "that are imported (elements with other states or with disabled=true are skipped)")
-    op.add_argument("--date", category="input", default=None,
+    op.add_argument("--date", category="input", default=date_default,
                     help="evaluate the temporal validity of states (startDateTime/endDateTime or operatingPeriodRef) "
                     "for the given 'YYYYMMDD' (the whole day) or 'YYYYMMDDTHH:MM[:SS]' (a moment); "
-                    "without it (or with any other value) the temporal restrictions are ignored")
+                    "without it (or with any other value, e.g. the timetable keywords) the temporal restrictions are ignored")
     op.add_argument("--bidi", action="store_true",
                     default=False, help="make all tracks bidirectional")
     op.add_argument("--no-shunting", action="store_true", dest="noShunting",
