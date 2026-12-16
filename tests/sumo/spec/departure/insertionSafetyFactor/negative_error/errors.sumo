@@ -1,2 +1,2 @@
-Error: The insertion-safety-factor must not be negative.
+Error: The insertion-safety-factor must be finite and nonnegative.
 Quitting (on error).

@@ -21,3 +21,6 @@ zero
 
 # reject negative safety factor
 negative_error
+
+# reject a non-finite safety factor
+nonfinite_error

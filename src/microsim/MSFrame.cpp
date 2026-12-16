@@ -29,6 +29,7 @@
 #include <iomanip>
 #include <fstream>
 #include <ctime>
+#include <cmath>
 #include <utils/options/OptionsCont.h>
 #include <utils/options/Option.h>
 #include <utils/common/MsgHandler.h>
@@ -973,8 +974,9 @@ MSFrame::checkOptions() {
         WRITE_ERROR(TL("Invalid scaling factor."));
         ok = false;
     }
-    if (oc.getFloat("insertion-safety-factor") < 0.) {
-        WRITE_ERROR(TL("The insertion-safety-factor must not be negative."));
+    const double insertionSafetyFactor = oc.getFloat("insertion-safety-factor");
+    if (!std::isfinite(insertionSafetyFactor) || insertionSafetyFactor < 0.) {
+        WRITE_ERROR(TL("The insertion-safety-factor must be finite and nonnegative."));
         ok = false;
     }
     if (oc.getBool("vehroute-output.exit-times") && !oc.isSet("vehroute-output")) {
