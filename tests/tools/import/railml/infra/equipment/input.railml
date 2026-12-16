@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+    <infrastructure id="infra">
+        <tracks>
+            <track id="tr" mainDir="up">
+                <trackTopology>
+                    <trackBegin id="begin" pos="0" absPos="1000"><bufferStop id="b0"/></trackBegin>
+                    <trackEnd id="end" pos="500" absPos="1500"><bufferStop id="b1"/></trackEnd>
+                </trackTopology>
+                <trackElements>
+                    <tunnels>
+                        <tunnel id="tunnel" name="Hill &amp; Woods" pos="70" length="260"/>
+                        <tunnel id="tunnelMarker" pos="400"/>
+                    </tunnels>
+                    <geoMappings>
+                        <geoMapping pos="0"><geoCoord coord="52.50 13.40" epsgCode="urn:ogc:def:crs:EPSG::4326"/></geoMapping>
+                        <geoMapping pos="200"><geoCoord coord="52.50 13.403" epsgCode="urn:ogc:def:crs:EPSG::4326"/></geoMapping>
+                        <geoMapping pos="500"><geoCoord coord="52.502 13.406" epsgCode="urn:ogc:def:crs:EPSG::4326"/></geoMapping>
+                    </geoMappings>
+                </trackElements>
+                <ocsElements>
+                    <trainDetectionElements>
+                        <trainDetector id="detector" name="Exit &amp; entrance" pos="125"/>
+                        <trainDetector pos="150"/>
+                        <trackCircuitBorder id="border" pos="200"/>
+                    </trainDetectionElements>
+                    <balises>
+                        <balise id="balise" pos="250"><geoCoord coord="52.5005 13.404" epsgCode="urn:ogc:def:crs:EPSG::4326"/></balise>
+                    </balises>
+                    <derailers>
+                        <derailer id="derailer" pos="500"/>
+                    </derailers>
+                </ocsElements>
+            </track>
+        </tracks>
+    </infrastructure>
+</railml>
