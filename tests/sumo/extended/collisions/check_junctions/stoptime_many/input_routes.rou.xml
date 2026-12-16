@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vType id="t" length="5.0" accel="5.0" decel="4.5" emergencyDecel="9.0" tau="0.3" minGap="1.0" maxSpeed="30.0" sigma="0.0" jmIgnoreFoeProb="1.0"/>
+    <flow id="w0" type="t" begin="0" end="12" period="0.5" departLane="0" departSpeed="max">
+        <route edges="WC CE"/>
+    </flow>
+    <flow id="w1" type="t" begin="0" end="12" period="0.5" departLane="1" departSpeed="max">
+        <route edges="WC CE"/>
+    </flow>
+    <flow id="s0" type="t" begin="0" end="12" period="0.5" departLane="0" departSpeed="max">
+        <route edges="SC CN"/>
+    </flow>
+    <flow id="s1" type="t" begin="0" end="12" period="0.5" departLane="1" departSpeed="max">
+        <route edges="SC CN"/>
+    </flow>
+</routes>

@@ -56,7 +56,7 @@
 #include <netwrite/NWFrame.h>
 #include <utils/sysframe/SystemFrame.h>
 #include <fxkeys.h>
-#include <utils/foxtools/MFXLinkLabel.h>
+#include <utils/gui/foxwidgets/MFXLinkLabel.h>
 #include <utils/foxtools/MFXMenuCheckIcon.h>
 #include <utils/gui/cursors/GUICursorSubSys.h>
 #include <utils/gui/div/GLHelper.h>
