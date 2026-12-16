@@ -26,6 +26,9 @@ switch_pos
 # connections that are declared by railML are written explicitly
 explicit_connections
 
+# speedChange end / 999.9 handling
+speed_end
+
 # special characters in names and descriptions are escaped
 xml_escape
 
