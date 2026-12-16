@@ -240,7 +240,7 @@ GUIPolygon::getCenteringBoundary() const {
     const PositionVector& shape = myRotatedShape != nullptr ? *myRotatedShape : myShape;
     Boundary b;
     b.add(shape.getBoxBoundary());
-    b.grow(2);
+    b.grow(2 + (getFill() ? 0 : getLineWidth()));
     return b;
 }
 
