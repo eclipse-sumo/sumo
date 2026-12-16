@@ -12,3 +12,6 @@ b50
 
 # Color vehicles by time and distance since departure
 vehicle_trip_colors
+
+# Draw POI and polygon names independently from IDs
+shape_names
