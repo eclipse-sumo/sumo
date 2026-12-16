@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11T16:26:38.389505+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<!-- generated on 2026-12-16T13:29:08.460655+01:00 by Eclipse SUMO netconvert v1_29_0+0519-8ee0b9815c0
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -24,7 +24,6 @@
     </building_defaults>
 
     <junctions>
-        <no-internal-links value="true"/>
         <no-turnarounds value="true"/>
     </junctions>
 
@@ -39,11 +38,31 @@
 
     <location netOffset="-391390.73,-5817850.73" convBoundary="0.00,0.00,412.17,217.94" origBoundary="13.400000,52.500000,13.406000,52.502000" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
 
-    <edge id="tr" from="begin" to="end" priority="-1" type="None" length="500.00" shape="0.00,4.51 203.63,0.00 412.17,217.94" distance="1000.00">
+    <edge id=":begin_0" function="internal">
+        <lane id=":begin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="-0.00,4.51 -0.00,4.51"/>
+    </edge>
+    <edge id=":end_0" function="internal">
+        <lane id=":end_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="412.17,217.94 412.17,217.94"/>
+    </edge>
+
+    <edge id="-tr" from="end" to="begin" priority="-1" type="None" length="500.00" shape="412.17,217.94 203.63,0.00 0.00,4.51" bidi="tr" distance="-1500.00">
+        <lane id="-tr_0" index="0" allow="rail" speed="13.89" length="500.00" shape="412.17,217.94 203.63,0.00 -0.00,4.51"/>
+    </edge>
+    <edge id="tr" from="begin" to="end" priority="-1" type="None" length="500.00" shape="0.00,4.51 203.63,0.00 412.17,217.94" bidi="-tr" distance="1000.00">
         <lane id="tr_0" index="0" allow="rail" speed="13.89" length="500.00" shape="-0.00,4.51 203.63,0.00 412.17,217.94"/>
     </edge>
 
-    <junction id="begin" type="dead_end" x="0.00" y="4.51" incLanes="" intLanes="" shape="0.04,6.11 -0.04,2.91"/>
-    <junction id="end" type="dead_end" x="412.17" y="217.94" incLanes="tr_0" intLanes="" shape="413.33,216.83 411.01,219.05"/>
+    <junction id="begin" type="priority" x="0.00" y="4.51" incLanes="-tr_0" intLanes=":begin_0_0" shape="0.04,6.11 -0.04,2.91 0.04,6.11 -0.04,2.91">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="end" type="priority" x="412.17" y="217.94" incLanes="tr_0" intLanes=":end_0_0" shape="413.33,216.83 411.01,219.05 413.33,216.83 411.01,219.05">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+
+    <connection from="-tr" to="tr" fromLane="0" toLane="0" speed="0.10" via=":begin_0_0" dir="t" state="M"/>
+    <connection from="tr" to="-tr" fromLane="0" toLane="0" speed="0.10" via=":end_0_0" dir="t" state="M"/>
+
+    <connection from=":begin_0" to="tr" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":end_0" to="-tr" fromLane="0" toLane="0" dir="t" state="M"/>
 
 </net>
