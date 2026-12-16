@@ -42,6 +42,7 @@ python "$SUMO_HOME/tools/import/railml/railml_importInfrastructure.py" scenario.
 The tool writes `infrastructure.net.xml`, `infrastructure_stop.add.xml`, and `infrastructure.poi.xml`. It keeps plain XML nodes, edges, and connections, plus the stops before edge splitting, as intermediate files.
 
 Infrastructure markers use different colors by kind. Switches, crossings, and main and combined signals use smaller, muted markers because they are also represented in the network.
+Names of railML elements that become network nodes are retained as node names.
 
 The importer converts tracks to rail edges and builds train stops from cross sections that reference an operational control point (OCP) of type `station` or `stoppingPoint`. Use `--waypoints` to include block posts. The default stop length is 200 m. Set `--stop-length` to use another default. The forward stop ID is `track@ocp` and the reverse stop ID is `-track@ocp`.
 
