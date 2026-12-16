@@ -24,10 +24,30 @@ import tempfile
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from datetime import datetime
 import sumolib
 
 XSI_LOCATION = "{http://www.w3.org/2001/XMLSchema-instance}schemaLocation"
 MAX_SCHEMA_ERRORS = 5
+
+
+def parseOperatingPeriods(infiles, includeUndated=False):
+    """yield operating periods with their start and end dates resolved"""
+    timeTable = {}
+    for infile in infiles:
+        for ttp in sumolib.xml.parse(infile, 'timetablePeriod', ignoreXmlns=True):
+            timeTable[ttp.id] = (datetime.strptime(ttp.startDate[:10], "%Y-%m-%d") if ttp.startDate else None,
+                                 datetime.strptime(ttp.endDate[:10], "%Y-%m-%d") if ttp.endDate else None)
+    for infile in infiles:
+        for op in sumolib.xml.parse(infile, 'operatingPeriod', ignoreXmlns=True):
+            ttp = timeTable.get(op.timetablePeriodRef)
+            op.startDate = (datetime.strptime(op.startDate[:10], "%Y-%m-%d") if op.startDate
+                            else (ttp[0] if ttp else None))
+            op.endDate = (datetime.strptime(op.endDate[:10], "%Y-%m-%d") if op.endDate
+                          else (ttp[1] if ttp and ttp[1] else op.startDate))
+            op.origin = ttp[0] if ttp and ttp[0] else op.startDate
+            if op.startDate is not None or includeUndated:
+                yield op
 
 
 def localName(tag):

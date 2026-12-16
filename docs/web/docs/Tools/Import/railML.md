@@ -41,9 +41,19 @@ python "$SUMO_HOME/tools/import/railml/railml_importInfrastructure.py" scenario.
 
 The tool writes `infrastructure.net.xml`, `infrastructure_stop.add.xml`, and `infrastructure.poi.xml`. It keeps plain XML nodes, edges, and connections, plus the stops before edge splitting, as intermediate files.
 
+Infrastructure markers use different colors by kind. Switches, crossings, and main and combined signals use smaller, muted markers because they are also represented in the network.
+
 The importer converts tracks to rail edges and builds train stops from cross sections that reference an operational control point (OCP) of type `station` or `stoppingPoint`. Use `--waypoints` to include block posts. The default stop length is 200 m. Set `--stop-length` to use another default. The forward stop ID is `track@ocp` and the reverse stop ID is `-track@ocp`.
 
-The importer uses geographic track mappings when it detects them. For an abstract layout it uses the supplied `trackVis` diagram if available or constructs a layout from track topology and positions. Use `--no-geo` to select the abstract layout and `--scale` to scale it. Options such as `--no-signals`, `--no-crossings`, and `--no-speedchanges` control where tracks are split.
+The importer creates both directions of every track. `mainDir` is only a preferred direction. The edge `routingType` is set according to `mainDir`: the preferred direction gets `4`, the opposite direction gets `0`, and both directions get `2` when the direction is unknown or `4` when it is `both`. Use `--routingTypes` to customize these three values in preferred, unknown, unpreferred order (default `4,2,0`). Use `--maindir-oneway` to import tracks with `mainDir` `up` or `down` in that direction only (`--dir-unknown` sets the direction for tracks without a usable `mainDir`), or `--bidi` to make all tracks bidirectional. The edge `distance` follows the declared kilometrage, also on the reverse edges.
+
+The importer follows the railML connections explicitly instead of letting netconvert guess them. Tracks that continue straight at a switch are joined, and switches and crossings within a track are connected according to their definition: `simpleCrossing` passes straight, `simpleSwitchCrossing` follows only its declared connections, `doubleSwitchCrossing` connects all sides, and connections with `passable="false"` are omitted.
+
+The speed of a `speedChange` is applied per direction. `vMax="end"` and the pre-2.3 value `999.9` restore the speed valid before the restriction. A track whose speed is not defined at its start inherits the speed at the end of the preceding track. Use `--train-category` to select the speed of a train category from the `infraAttributes` that `profileRef` refers to (`max` uses the maximum).
+
+Tracks, signals, and speed changes with a `states/state` that is `disabled` or whose `status` is not in `--states` (default `operational`) are skipped, together with their connections. Use `--date` to evaluate temporal restrictions of states (`startDateTime`/`endDateTime` or `operatingPeriodRef`) for a day (`YYYYMMDD`) or a moment (`YYYYMMDDTHH:MM[:SS]`). Without it, states with temporal restrictions are ignored. A state with `from` and `to` closes only that part of the track.
+
+The importer uses geographic track mappings when it detects them. For an abstract layout it uses the supplied `trackVis` diagram if available or constructs a layout from track topology and positions. Coordinates with an `epsgCode` are converted to WGS84 using the axis order of the CRS. Level crossings use their declared `angle`, and tunnels, train detectors, track circuit borders, balises, and derailers are written as polygons or POIs to the `.poi.xml` file. Use `--no-geo` to select the abstract layout and `--scale` to scale it. Options such as `--no-signals`, `--no-crossings`, and `--no-speedchanges` control where tracks are split.
 
 ## Build train demand
 
@@ -59,6 +69,8 @@ sumo -n infrastructure.net.xml -a infrastructure_stop.add.xml -r trains.rou.xml
 With `--write-routes`, `trains.trips.xml` contains the intermediate trips and `trains.rou.xml` contains the routed trains. Without it, `--output-file` receives trips. A timetable in a separate file must still be supplied together with the file that defines its referenced OCPs.
 
 The importer preserves scheduled stops marked as non-commercial (`commercial="false"`). It disables passenger boarding and alighting at these stops. Passenger requests do not control whether the train stops there.
+
+By default the importer skips canceled trains and train parts (`--include-canceled` imports them) and trains that only run on request (`--include-on-request` imports them). Trains get a vehicle type for their train category. Stops use the `minimalTime` and `additionalTime` from the railML stop description, with `--min-stop-duration` as the default duration. Stops that cannot be reached from the previous stop are reported. Use `--add-jumps` to bridge such gaps with jumps or `--fix-all` to apply all automatic fixes (`--add-jumps` and `--ignore-trackinfo`).
 
 Select the service day explicitly with `--date`. The combined importer defaults to `first`.
 

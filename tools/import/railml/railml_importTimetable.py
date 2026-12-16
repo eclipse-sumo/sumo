@@ -34,7 +34,6 @@ import railml_common
 from sumolib.xml import parse, quoteattr
 
 
-DATE_FORMAT = "%Y-%m-%d"
 KMDIR_PENALTY = 600  # cost for stopping against the direction derived from kilometrage
 NO_ROUTE_COST = 1e6  # cost for unconnected stops (requires a jump)
 ROUTE_COSTS = dict()  # (stopID, stopID) -> cost
@@ -137,44 +136,19 @@ def readStops(options):
 
 
 def readPeriods(options):
-    timeTable = dict()  # id -> (start, end)
-    for infile in options.infile:
-        for ttp in parse(infile, 'timetablePeriod', ignoreXmlns=True):
-            timeTable[ttp.id] = (
-                datetime.strptime(ttp.startDate, DATE_FORMAT),
-                datetime.strptime(ttp.endDate, DATE_FORMAT))
-
     periods = dict()  # id -> period
     minDate = None
     maxDate = None
-    for infile in options.infile:
-        for op in parse(infile, 'operatingPeriod', ignoreXmlns=True):
-            # the first bit of the bitMask refers to the first day of the timetablePeriod
-            op.origin = timeTable[op.timetablePeriodRef][0] if op.timetablePeriodRef in timeTable else None
-            if op.startDate is None:
-                if op.origin is None:
-                    print("Warning: operatingPeriod '%s' has neither startDate nor a valid timetablePeriodRef." %
-                          op.id, file=sys.stderr)
-                    periods[op.id] = op
-                    continue
-                op.startDate = op.origin
-            else:
-                op.startDate = datetime.strptime(op.startDate, DATE_FORMAT)
-            if op.endDate is None:
-                if op.origin is None:
-                    op.endDate = op.startDate
-                else:
-                    op.endDate = timeTable[op.timetablePeriodRef][1]
-            else:
-                op.endDate = datetime.strptime(op.endDate, DATE_FORMAT)
-            if op.origin is None:
-                op.origin = op.startDate
-            periods[op.id] = op
-
-            if minDate is None or minDate > op.startDate:
-                minDate = op.startDate
-            if maxDate is None or maxDate < op.endDate:
-                maxDate = op.endDate
+    for op in railml_common.parseOperatingPeriods(options.infile, includeUndated=True):
+        periods[op.id] = op
+        if op.startDate is None:
+            print("Warning: operatingPeriod '%s' has neither startDate nor a valid timetablePeriodRef." %
+                  op.id, file=sys.stderr)
+            continue
+        if minDate is None or minDate > op.startDate:
+            minDate = op.startDate
+        if maxDate is None or maxDate < op.endDate:
+            maxDate = op.endDate
 
     if options.verbose:
         print("Read operating %s periods between %s and %s" % (len(periods), minDate, maxDate))

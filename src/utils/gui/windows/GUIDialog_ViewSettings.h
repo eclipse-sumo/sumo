@@ -524,9 +524,11 @@ protected:
     NamePanel* myAddNamePanel = nullptr;
     NamePanel* myAddFullNamePanel = nullptr;
     NamePanel* myPOINamePanel = nullptr;
+    NamePanel* myPOIFullNamePanel = nullptr;
     NamePanel* myPOITypePanel = nullptr;
     NamePanel* myPOITextPanel = nullptr;
     NamePanel* myPolyNamePanel = nullptr;
+    NamePanel* myPolyFullNamePanel = nullptr;
     NamePanel* myPolyTypePanel = nullptr;
     NamePanel* myDataValuePanel = nullptr;
     NamePanel* myGeometryIndicesPanel = nullptr;
