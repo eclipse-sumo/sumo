@@ -395,6 +395,9 @@ GUIPolygon::drawInnerPolygon(const GUIVisualizationSettings& s, const Tesselated
     if (!disableText) {
         const Position& namePos = shape.getPolygonCenter();
         o->drawName(namePos, s.scale, s.polyName, s.angle);
+        if (!s.netedit && s.polyFullName.show(o) && !polygon->getShapeName().empty()) {
+            GLHelper::drawTextSettings(s.polyFullName, polygon->getShapeName(), namePos, s.scale, s.angle);
+        }
         if (s.polyType.show(o)) {
             const Position p = namePos + Position(0, -0.6 * s.polyType.size / s.scale);
             GLHelper::drawTextSettings(s.polyType, polygon->getShapeType(), p, s.scale, s.angle);

@@ -914,6 +914,9 @@ GNEPoly::drawPolygonNameAndType(const GUIVisualizationSettings& s) const {
     const Position& namePos = myAdditionalGeometry.getShape().getPolygonCenter();
     // draw name
     drawName(namePos, s.scale, s.polyName, s.angle);
+    if (s.polyFullName.show(this) && !getShapeName().empty()) {
+        GLHelper::drawTextSettings(s.polyFullName, getShapeName(), namePos, s.scale, s.angle);
+    }
     // check if draw poly type
     if (s.polyType.show(this)) {
         const Position p = namePos + Position(0, -0.6 * s.polyType.size / s.scale);
