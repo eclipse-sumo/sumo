@@ -11,7 +11,7 @@ may also [download pre-built Windows binaries](../Downloads.md).
 
 ## Prerequisites
 
-- A [Visual Studio Community, Professional or Enterprise 2017 or later](https://www.visualstudio.com) installation
+- A [Visual Studio Community, Professional or Enterprise 2022 or later](https://www.visualstudio.com) installation
 - [CMake for Windows](https://cmake.org/download)
 - Python 3.X
 - SUMO sources (either an unpacked src zip or a git clone, see
@@ -30,8 +30,7 @@ may also [download pre-built Windows binaries](../Downloads.md).
 ![](../images/VSInstall.png)
 
 - Clone https://github.com/eclipse-sumo/sumo or open your existing local SUMO folder
-- Go to team explorer
-  - Choose Manage Connections, then "Local Git"->Clone https://github.com/DLR-TS/SUMOLibraries
+- Download the [SUMOLibraries](https://github.com/DLR-TS/SUMOLibraries/releases) and unzip them into or beside the SUMO folder
 - Now be patient until CMake starts configuring
   - If it does not or you want to reconfigure choose *Project->Generate Cache* (if this option is not there you may need to wait a little longer until Visual Studio has picked up everything)
 - Select *Build->Build All* (*CMake->Build All* in earlier versions)
@@ -60,16 +59,18 @@ Editing the CMake settings using Visual Studio
 
 ## Further notes
 
-If you need a different python version or want to test with multiple Pythons you can either install them directly from Visual Studio or [Download Python for Windows](https://www.python.org/download/) and install it. Most SUMO tools should work with Python 2 and 3. Please make sure that you install the recommended python modules as explained above and that the `PATH` environment variable contains the directory where the desired Python interpreter is.
+If you need a different Python version or want to test with multiple Pythons you can either install them directly from Visual Studio or [Download Python for Windows](https://www.python.org/download/) and install it. Most SUMO tools need Python 3, some selected ones still work with Python 2. Please make sure that you install the recommended python modules as explained above and that the `PATH` environment variable contains the directory where the desired Python interpreter is.
 
 If you want to build SUMO in Debug mode, then you will need the *Python Debug binaries*. The Python interpreter that comes with Visual Studio doesn't install these libraries by default (at least in the case of Visual Studio Community 2022); you need to install the *Data Science stack* in addition to the *Python and C++ development stacks* mentioned above. More precisely, the component you need is called *Python native development tools*, make sure you check the correct box.
 
 If you want to clone / checkout a special SUMO version, you can of course do it from the command line (if you have installed the command line tools)
 using `git clone --recursive https://github.com/eclipse-sumo/sumo` or download and extract a source package, see [Downloads](../Downloads.md).
 
-The command for the [Libraries](#libraries) is: `git clone --recursive https://github.com/DLR-TS/SUMOLibraries`. If you do not place the libraries in the same folder as SUMO, you will need to set the **SUMO_LIBRARIES** environment variable to the directory.
+If you don't want to download the [Libraries](#libraries) manually, do: `python tools/devel/download_sumolibraries.py`. If you do not place the libraries in the same folder as SUMO, you will need to set the **SUMO_LIBRARIES** environment variable to the directory.
 
-If Visual Studio fails at first try, it is probably because the SUMOLibraries are not cloned yet or are in an unusual location. The errors are due to Xerces not being found. Try:
+If you have MSVC 2017 or 2019, you can probably still compile SUMO but without JuPedSim support (`-DENABLE_JUPEDSIM=OFF` on the CMake command line or untick the relevant box in the CMake config editor).
+
+If Visual Studio fails at first try, it is probably because the SUMOLibraries are not there or are in an unusual location. The errors are due to Xerces not being found. Try:
 
 - Select *Project->"Generate Cache"* to try again (it is *CMake->Generate* in earlier Visual Studio versions) or see [below](#troubleshooting).
 
@@ -77,7 +78,7 @@ If Visual Studio fails at first try, it is probably because the SUMOLibraries ar
 
 If you need to modify settings, you can edit the `CMakeCache.txt` by opening it in your favorite text editor or via the *Project->CMake-Cache* menu. The following things might be useful:
 
-- If the libraries are not found, set `SUMO_LIBRARIES:PATH` to something like `C:/Users/tests/source/repos/SUMOLibraries` and retry
+- If the libraries are not found, set the environment variable `SUMO_LIBRARIES` to the correct location (e.g. something like `C:/Users/tests/source/repos/SUMOLibraries`) delete the `CMakeCache.txt` and retry
 - If a wrong Python interpreter or library is found, edit the PYTHON_* variables
 - If you want to disable building the GUI (Fox) or usage of Proj, set the according library entries to an empty string
 - To enable console output for the *Release* build of graphical applications sumo-gui and netedit, set CONSOLE_RELEASE=1
@@ -86,9 +87,9 @@ To make a debug build, you should ***not*** change CMAKE_BUILD_TYPE in the cache
 
 ## Libraries
 
-Download the [SUMOLibraries release](https://github.com/DLR-TS/SUMOLibraries/releases) for your SUMO version. Extract it and set `SUMO_LIBRARIES` to the extracted directory.
+Download the [SUMOLibraries release](https://github.com/DLR-TS/SUMOLibraries/releases) for your SUMO version. Extract it and set `SUMO_LIBRARIES` to the extracted directory. You can also use the download script described above.
 
-Use an MSVC toolset at least as recent as the toolset used to build the libraries you link. The SUMOLibraries `1.29.0.dev` bundle includes libraries built with the Visual Studio 2026 toolset (`v145`). Use Visual Studio 2026 with this bundle. Consult [Microsoft's C++ binary compatibility guide](https://learn.microsoft.com/en-us/cpp/porting/binary-compat-2015-2017) for linker and Redistributable requirements.
+Use an MSVC toolset at least as recent as the toolset used to build the libraries you link. If the bundle requires `v145`, as [SUMOLibraries 1.29.0.dev](https://github.com/DLR-TS/SUMOLibraries/releases/tag/1.29.0.dev) does for PROJ, build with Visual Studio 2026. Consult [Microsoft's C++ binary compatibility guide](https://learn.microsoft.com/en-us/cpp/porting/binary-compat-2015-2017) for linker and Redistributable requirements.
 
 For details on building your
 own and also on how to use different versions and additional libraries
