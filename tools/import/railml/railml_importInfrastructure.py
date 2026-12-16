@@ -226,23 +226,12 @@ def parseWhen(spec):
 
 def readOperatingPeriods(options):
     """returns id -> list of the days on which an operating period starts"""
-    timeTable = dict()
-    for infile in options.infile:
-        for ttp in parse(infile, 'timetablePeriod', ignoreXmlns=True):
-            timeTable[ttp.id] = (datetime.strptime(ttp.startDate[:10], "%Y-%m-%d"),
-                                 datetime.strptime(ttp.endDate[:10], "%Y-%m-%d"))
     periods = dict()
-    for infile in options.infile:
-        for op in parse(infile, 'operatingPeriod', ignoreXmlns=True):
-            ttp = timeTable.get(op.timetablePeriodRef)
-            start = datetime.strptime(op.startDate[:10], "%Y-%m-%d") if op.startDate else (ttp[0] if ttp else None)
-            end = datetime.strptime(op.endDate[:10], "%Y-%m-%d") if op.endDate else (ttp[1] if ttp else start)
-            if start is None:
-                continue
-            if op.bitMask:
-                periods[op.id] = [start + timedelta(days=i) for i, b in enumerate(op.bitMask) if b == '1']
-            else:
-                periods[op.id] = [start + timedelta(days=i) for i in range((end - start).days + 1)]
+    for op in railml_common.parseOperatingPeriods(options.infile):
+        if op.bitMask:
+            periods[op.id] = [op.startDate + timedelta(days=i) for i, b in enumerate(op.bitMask) if b == '1']
+        else:
+            periods[op.id] = [op.startDate + timedelta(days=i) for i in range((op.endDate - op.startDate).days + 1)]
     return periods
 
 
