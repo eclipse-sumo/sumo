@@ -556,6 +556,16 @@ NBEdgeCont::processSplits(NBEdge* e, std::vector<Split> splits,
             }
         } else {
             WRITE_WARNINGF(TL("Split at '%' lies beyond the edge's length (edge '%')."), toString(exp.pos), origID);
+            continue;
+        }
+        if (exp.distance) {
+            e->setDistance(*exp.distance);
+        }
+        if (exp.curvature) {
+            e->setCurvature(*exp.curvature);
+        }
+        if (exp.grade) {
+            e->setGrade(*exp.grade);
         }
     }
     // patch lane offsets
