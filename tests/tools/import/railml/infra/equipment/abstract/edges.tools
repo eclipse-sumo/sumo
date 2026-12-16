@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-16 13:29:08.071526 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0519-8ee0b9815c0
+<!-- generated on 2026-12-16 20:52:53.881073 by Eclipse SUMO railml_importInfrastructure.py v1.29.0-0000000000
 <configuration>
     <output-basename value="out"/>
     <no-geo value="True"/>
@@ -10,8 +10,8 @@
 -->
 
 <edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
-    <edge id="tr" from="begin" to="end" shape="1000.0,0.0 1500.0,0.0" type="None" distance="1000.0" length="500.0">
+    <edge id="tr" from="begin" to="end" shape="1000.0,0.0 1500.0,0.0" type="None" routingType="4" distance="1000.0" length="500.0">
     </edge>
-    <edge id="-tr" from="end" to="begin" shape="1500.0,0.0 1000.0,0.0" type="None" distance="-1500.0" length="500.0">
+    <edge id="-tr" from="end" to="begin" shape="1500.0,0.0 1000.0,0.0" type="None" routingType="0" distance="-1500.0" length="500.0">
     </edge>
 </edges>

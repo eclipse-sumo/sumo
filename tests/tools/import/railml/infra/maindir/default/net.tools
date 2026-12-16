@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-16T20:48:52.178463+00:00 by Eclipse SUMO netconvert 1.29.0
+<!-- generated on 2026-12-16T20:52:55.956849+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -76,40 +76,40 @@
         <lane id=":ue_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="500.00,0.00 500.00,0.00"/>
     </edge>
 
-    <edge id="-both" from="be" to="bb" priority="-1" type="None" length="500.00" bidi="both" distance="-500.00">
+    <edge id="-both" from="be" to="bb" priority="-1" type="None" routingType="4" length="500.00" bidi="both" distance="-500.00">
         <lane id="-both_0" index="0" allow="rail" speed="13.89" length="500.00" shape="500.00,800.00 0.00,800.00"/>
     </edge>
-    <edge id="-down" from="de" to="db" priority="-1" type="None" length="500.00" bidi="down" distance="-500.00">
+    <edge id="-down" from="de" to="db" priority="-1" type="None" routingType="4" length="500.00" bidi="down" distance="-500.00">
         <lane id="-down_0" index="0" allow="rail" speed="13.89" length="500.00" shape="500.00,200.00 0.00,200.00"/>
     </edge>
-    <edge id="-missing" from="me" to="mb" priority="-1" type="None" length="500.00" bidi="missing" distance="-500.00">
+    <edge id="-missing" from="me" to="mb" priority="-1" type="None" routingType="2" length="500.00" bidi="missing" distance="-500.00">
         <lane id="-missing_0" index="0" allow="rail" speed="13.89" length="500.00" shape="500.00,1000.00 0.00,1000.00"/>
     </edge>
-    <edge id="-none" from="ne" to="nb" priority="-1" type="None" length="500.00" bidi="none" distance="-500.00">
+    <edge id="-none" from="ne" to="nb" priority="-1" type="None" routingType="2" length="500.00" bidi="none" distance="-500.00">
         <lane id="-none_0" index="0" allow="rail" speed="13.89" length="500.00" shape="500.00,400.00 0.00,400.00"/>
     </edge>
-    <edge id="-other" from="oe" to="ob" priority="-1" type="None" length="500.00" bidi="other" distance="-500.00">
+    <edge id="-other" from="oe" to="ob" priority="-1" type="None" routingType="2" length="500.00" bidi="other" distance="-500.00">
         <lane id="-other_0" index="0" allow="rail" speed="13.89" length="500.00" shape="500.00,600.00 0.00,600.00"/>
     </edge>
-    <edge id="-up" from="ue" to="ub" priority="-1" type="None" length="500.00" bidi="up" distance="-500.00">
+    <edge id="-up" from="ue" to="ub" priority="-1" type="None" routingType="0" length="500.00" bidi="up" distance="-500.00">
         <lane id="-up_0" index="0" allow="rail" speed="13.89" length="500.00" shape="500.00,0.00 0.00,0.00"/>
     </edge>
-    <edge id="both" from="bb" to="be" priority="-1" type="None" length="500.00" bidi="-both">
+    <edge id="both" from="bb" to="be" priority="-1" type="None" routingType="4" length="500.00" bidi="-both">
         <lane id="both_0" index="0" allow="rail" speed="13.89" length="500.00" shape="0.00,800.00 500.00,800.00"/>
     </edge>
-    <edge id="down" from="db" to="de" priority="-1" type="None" length="500.00" bidi="-down">
+    <edge id="down" from="db" to="de" priority="-1" type="None" routingType="0" length="500.00" bidi="-down">
         <lane id="down_0" index="0" allow="rail" speed="13.89" length="500.00" shape="0.00,200.00 500.00,200.00"/>
     </edge>
-    <edge id="missing" from="mb" to="me" priority="-1" type="None" length="500.00" bidi="-missing">
+    <edge id="missing" from="mb" to="me" priority="-1" type="None" routingType="2" length="500.00" bidi="-missing">
         <lane id="missing_0" index="0" allow="rail" speed="13.89" length="500.00" shape="0.00,1000.00 500.00,1000.00"/>
     </edge>
-    <edge id="none" from="nb" to="ne" priority="-1" type="None" length="500.00" bidi="-none">
+    <edge id="none" from="nb" to="ne" priority="-1" type="None" routingType="2" length="500.00" bidi="-none">
         <lane id="none_0" index="0" allow="rail" speed="13.89" length="500.00" shape="0.00,400.00 500.00,400.00"/>
     </edge>
-    <edge id="other" from="ob" to="oe" priority="-1" type="None" length="500.00" bidi="-other">
+    <edge id="other" from="ob" to="oe" priority="-1" type="None" routingType="2" length="500.00" bidi="-other">
         <lane id="other_0" index="0" allow="rail" speed="13.89" length="500.00" shape="0.00,600.00 500.00,600.00"/>
     </edge>
-    <edge id="up" from="ub" to="ue" priority="-1" type="None" length="500.00" bidi="-up">
+    <edge id="up" from="ub" to="ue" priority="-1" type="None" routingType="4" length="500.00" bidi="-up">
         <lane id="up_0" index="0" allow="rail" speed="13.89" length="500.00" shape="0.00,0.00 500.00,0.00"/>
     </edge>
 

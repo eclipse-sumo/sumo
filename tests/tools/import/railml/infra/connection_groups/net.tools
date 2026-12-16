@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-15T10:05:29.139469+01:00 by Eclipse SUMO netconvert v1_29_0+0171-903c2ca058e
+<!-- generated on 2026-12-16T20:52:53.307757+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -61,22 +61,22 @@
         <lane id=":z-main_3_0" index="0" allow="rail" speed="13.89" length="3.00" shape="98.50,0.00 101.50,0.00"/>
     </edge>
 
-    <edge id="-approach" from="z-main" to="west" priority="-1" type="mainTrack" length="100.00" bidi="approach" distance="-100.00">
+    <edge id="-approach" from="z-main" to="west" priority="-1" type="mainTrack" routingType="0" length="100.00" bidi="approach" distance="-100.00">
         <lane id="-approach_0" index="0" allow="rail" speed="13.89" length="100.00" shape="98.50,0.00 0.00,0.00"/>
     </edge>
-    <edge id="-branch" from="a-east" to="z-main" priority="-1" type="sidingTrack" length="100.00" bidi="branch" distance="-200.00">
+    <edge id="-branch" from="a-east" to="z-main" priority="-1" type="sidingTrack" routingType="0" length="100.00" bidi="branch" distance="-200.00">
         <lane id="-branch_0" index="0" allow="rail" speed="13.89" length="100.00" shape="200.00,0.00 101.50,0.00"/>
     </edge>
-    <edge id="-host" from="a-east" to="z-main" priority="-1" type="sidingTrack" length="100.00" bidi="host" distance="-200.00">
+    <edge id="-host" from="a-east" to="z-main" priority="-1" type="sidingTrack" routingType="0" length="100.00" bidi="host" distance="-200.00">
         <lane id="-host_0" index="0" allow="rail" speed="13.89" length="100.00" shape="200.00,0.00 101.50,0.00"/>
     </edge>
-    <edge id="approach" from="west" to="z-main" priority="-1" type="mainTrack" length="100.00" bidi="-approach">
+    <edge id="approach" from="west" to="z-main" priority="-1" type="mainTrack" routingType="4" length="100.00" bidi="-approach">
         <lane id="approach_0" index="0" allow="rail" speed="13.89" length="100.00" shape="0.00,0.00 98.50,0.00"/>
     </edge>
-    <edge id="branch" from="z-main" to="a-east" priority="-1" type="sidingTrack" length="100.00" bidi="-branch" distance="100.00">
+    <edge id="branch" from="z-main" to="a-east" priority="-1" type="sidingTrack" routingType="4" length="100.00" bidi="-branch" distance="100.00">
         <lane id="branch_0" index="0" allow="rail" speed="13.89" length="100.00" shape="101.50,0.00 200.00,0.00"/>
     </edge>
-    <edge id="host" from="z-main" to="a-east" priority="-1" type="sidingTrack" length="100.00" bidi="-host" distance="100.00">
+    <edge id="host" from="z-main" to="a-east" priority="-1" type="sidingTrack" routingType="4" length="100.00" bidi="-host" distance="100.00">
         <lane id="host_0" index="0" allow="rail" speed="13.89" length="100.00" shape="101.50,0.00 200.00,0.00"/>
     </edge>
 
