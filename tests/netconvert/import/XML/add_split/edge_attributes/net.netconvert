@@ -26,22 +26,22 @@
     <edge id="1" from="0" to="1.20" priority="-1" curvature="0.5" grade="4.00" distance="500.00">
         <lane id="1_0" index="0" speed="13.89" length="20.00" shape="0.00,-1.60 20.00,-1.60"/>
     </edge>
-    <edge id="1.20" from="1.20" to="1.40" priority="-1" curvature="0.5" grade="4.00" distance="520.00">
+    <edge id="1.20" from="1.20" to="1.40" priority="-1" grade="0.00">
         <lane id="1.20_0" index="0" speed="13.89" length="20.00" shape="20.00,-1.60 40.00,-1.60"/>
     </edge>
-    <edge id="1.40" from="1.40" to="1.60" priority="-1" curvature="0.5" grade="4.00" distance="540.00">
+    <edge id="1.40" from="1.40" to="1.60" priority="-1" grade="0.00">
         <lane id="1.40_0" index="0" speed="13.89" length="20.00" shape="40.00,-1.60 60.00,-1.60"/>
     </edge>
-    <edge id="1.60" from="1.60" to="1.80" priority="-1" curvature="0.5" grade="4.00" distance="560.00">
+    <edge id="1.60" from="1.60" to="1.80" priority="-1" curvature="-0.25" grade="-1.50" distance="-100.00">
         <lane id="1.60_0" index="0" speed="13.89" length="20.00" shape="60.00,-1.60 80.00,-1.60"/>
     </edge>
-    <edge id="1.80" from="1.80" to="1" priority="-1" curvature="0.5" grade="4.00" distance="580.00">
+    <edge id="1.80" from="1.80" to="1" priority="-1" curvature="-0.25" grade="-1.50" distance="-80.00">
         <lane id="1.80_0" index="0" speed="13.89" length="20.00" shape="80.00,-1.60 100.00,-1.60"/>
     </edge>
-    <edge id="2" from="1" to="2.50" priority="-1" curvature="0.5" grade="4.00" distance="500.00">
+    <edge id="2" from="1" to="2.50" priority="-1" curvature="0.125" grade="-2.50" distance="1000.00">
         <lane id="2_0" index="0" speed="13.89" length="50.00" shape="100.00,1.60 50.00,1.60"/>
     </edge>
-    <edge id="2.50" from="2.50" to="0" priority="-1" curvature="0.5" grade="4.00" distance="550.00">
+    <edge id="2.50" from="2.50" to="0" priority="-1" curvature="0.125" grade="-2.50" distance="1050.00">
         <lane id="2.50_0" index="0" speed="13.89" length="50.00" shape="50.00,1.60 0.00,1.60"/>
     </edge>
 
