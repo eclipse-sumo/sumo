@@ -57,9 +57,13 @@ output, unchanged.
 
 - Source: MOVES6.0.0 default database `movesdb20260729` (dump file `movesdb20260729.sql`), US EPA,
   <https://www.epa.gov/moves>.
-- The EPA's MOVES team confirmed that the data in the MOVES default database is a work of the U.S. Government in the
-  public domain, with no other licensing; the MOVES code is GPL-2.0, and no MOVES code is part of this directory.
-  See the statement posted on 2026-12-09 in <https://github.com/eclipse-sumo/sumo/issues/18685>.
+- License: the US EPA MOVES team's reply of 2026-12-09 to the PR author (summarized in
+  <https://github.com/eclipse-sumo/sumo/issues/18685>):
+
+  > The MOVES software code is licensed under GPL-2.0. The data in the MOVES default database is a work of the U.S.
+  > Government in the public domain. No other licensing applies to the default database.
+
+  No MOVES code is part of this directory.
 - The numbers were derived by SUMO's import tool, not by running MOVES. Spot checks against MOVES6.0.0 project-scale
   runs of the same scenario (gasoline passenger car and long-haul truck: running, start and hotelling rates) agreed
   within a relative difference of 1e-5.
