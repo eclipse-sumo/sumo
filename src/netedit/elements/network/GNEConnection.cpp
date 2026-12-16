@@ -17,6 +17,7 @@
 ///
 // A class for visualizing connections between lanes
 /****************************************************************************/
+#include <config.h>
 
 #include <netbuild/NBLoadedSUMOTLDef.h>
 #include <netedit/changes/GNEChange_Attribute.h>
