@@ -1,0 +1,1 @@
+{CLEAR} input_data.xml -o out --scale 2 --no-speedchanges tools/import/railml/railml_importInfrastructure.py

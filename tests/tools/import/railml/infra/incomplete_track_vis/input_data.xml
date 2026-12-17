@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+    <infrastructure id="network">
+        <tracks>
+            <track id="main" type="mainTrack">
+                <trackTopology>
+                    <trackBegin id="begin" pos="0"/>
+                    <trackEnd id="end" pos="100"/>
+                    <connections>
+                        <switch id="switch" pos="40">
+                            <connection id="c1" ref="c2" course="left"/>
+                        </switch>
+                    </connections>
+                </trackTopology>
+                <trackElements>
+                    <speedChanges>
+                        <speedChange id="anchor1" pos="20" dir="up" vMax="80"/>
+                        <speedChange id="anchor2" pos="80" dir="up" vMax="80"/>
+                    </speedChanges>
+                    <levelCrossings>
+                        <levelCrossing id="road" pos="60" protection="lights"/>
+                    </levelCrossings>
+                </trackElements>
+                <ocsElements>
+                    <signals><signal id="signal" pos="50" dir="up" type="main"/></signals>
+                </ocsElements>
+            </track>
+            <track id="branch">
+                <trackTopology>
+                    <trackBegin id="branchBegin" pos="0"><connection id="c2" ref="c1"/></trackBegin>
+                    <trackEnd id="branchEnd" pos="50"/>
+                </trackTopology>
+            </track>
+            <track id="single">
+                <trackTopology>
+                    <trackBegin id="singleBegin" pos="0"/>
+                    <trackEnd id="singleEnd" pos="100"/>
+                </trackTopology>
+                <ocsElements>
+                    <signals><signal id="singleSignal" pos="50" dir="up" type="main"/></signals>
+                </ocsElements>
+            </track>
+        </tracks>
+    </infrastructure>
+    <visualization>
+        <trackVis ref="main">
+            <trackElementVis ref="anchor1"><position x="20" y="10"/></trackElementVis>
+            <trackElementVis ref="anchor2"><position x="80" y="40"/></trackElementVis>
+        </trackVis>
+        <trackVis ref="single">
+            <trackElementVis ref="singleSignal"><position x="50" y="100"/></trackElementVis>
+        </trackVis>
+    </visualization>
+</railml>
