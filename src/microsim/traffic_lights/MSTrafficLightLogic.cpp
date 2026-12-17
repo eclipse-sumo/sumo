@@ -506,6 +506,7 @@ void MSTrafficLightLogic::initMesoTLSPenalties() {
     std::vector<double> redDuration(numLinks, 0);
     std::vector<double> totalRedDuration(numLinks, 0);
     std::vector<double> penalty(numLinks, 0);
+    const std::string& firstState = phases.front()->getState();
     for (int i = 0; i < (int)phases.size(); ++i) {
         const std::string& state = phases[i]->getState();
         duration += phases[i]->duration;
@@ -517,8 +518,9 @@ void MSTrafficLightLogic::initMesoTLSPenalties() {
                 red += STEPS2TIME(phases[i]->duration);
                 totalRedDuration[j] += STEPS2TIME(phases[i]->duration);
             } else if (red > 0) {
-                if (firstRedDuration[j] == 0) {
-                    // store for handling wrap-around
+                if (firstRedDuration[j] == 0 && ((LinkState)firstState[j] == LINKSTATE_TL_RED
+                                                 || (LinkState)firstState[j] == LINKSTATE_TL_REDYELLOW)) {
+                    // red since the first phase: store for handling wrap-around
                     firstRedDuration[j] = red;
                 } else {
                     // vehicle may arive in any second or the red duration
@@ -548,7 +550,8 @@ void MSTrafficLightLogic::initMesoTLSPenalties() {
             MSEdge& edge = link->getLaneBefore()->getEdge();
             if (MSGlobals::gUseMesoSim) {
                 const MESegment::MesoEdgeType& edgeType = MSNet::getInstance()->getMesoType(edge.getEdgeType());
-                tlsPenalty = edgeType.tlsPenalty;
+                // without simulated tls penalties, --weights.tls-penalty applies to routing
+                tlsPenalty = edgeType.tlsPenalty > 0 || edgeType.tlsFlowPenalty > 0 ? edgeType.tlsPenalty : MSGlobals::gTLSPenalty;
                 double greenFraction = (durationSeconds - totalRedDuration[j]) / durationSeconds;
                 if (edgeType.tlsFlowPenalty == 0) {
                     greenFraction = 1;
@@ -559,7 +562,7 @@ void MSTrafficLightLogic::initMesoTLSPenalties() {
                     WRITE_WARNINGF(TL("Green fraction is only 1% for link % in tlLogic '%', program '%'."), "%", j, getID(), getProgramID());
                 }
                 link->setGreenFraction(greenFraction);
-                if (tlsPenalty > 0 && edge.getLength() < SHORT_EDGE && shortEdges.count(&edge) == 0) {
+                if (edgeType.tlsPenalty > 0 && edge.getLength() < SHORT_EDGE && shortEdges.count(&edge) == 0) {
                     shortEdges.insert(&edge);
                     WRITE_WARNINGF(TL("Edge '%' is shorter than %m (%m) and will cause incorrect flow reduction with option --meso-tls-penalty"), edge.getID(), SHORT_EDGE, edge.getLength());
                 }
