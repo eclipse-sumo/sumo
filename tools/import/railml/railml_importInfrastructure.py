@@ -1821,6 +1821,11 @@ def main(options):
                     platformCoords = sorted((float(te.pos) * options.scale, nodePositions[te.id])
                                             for te in getAllElements(track)
                                             if te.id in nodePositions and te.pos is not None)
+                    if len(platformCoords) > 1:
+                        start, end = platformCoords[0][1], platformCoords[-1][1]
+                        direction = (end[0] - start[0], end[1] - start[1])
+                        platformCoords.sort(key=lambda pc: (pc[0], (pc[1][0] - start[0]) * direction[0]
+                                                            + (pc[1][1] - start[1]) * direction[1]))
                 writePlatforms(fedg, fnod, track, platformCoords, useGeo,
                                options.scale if vis is not None else 1, options)
 
