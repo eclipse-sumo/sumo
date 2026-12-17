@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-16T13:47:08.090900+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,100.00,0.00" origBoundary="0.00,0.00,100.00,0.00" projParameter="!"/>
+
+    <edge id="1" from="0" to="1.20" priority="-1" curvature="0.5" grade="4.00" distance="500.00">
+        <lane id="1_0" index="0" speed="13.89" length="20.00" shape="0.00,-1.60 20.00,-1.60"/>
+    </edge>
+    <edge id="1.20" from="1.20" to="1.40" priority="-1" grade="0.00">
+        <lane id="1.20_0" index="0" speed="13.89" length="20.00" shape="20.00,-1.60 40.00,-1.60"/>
+    </edge>
+    <edge id="1.40" from="1.40" to="1.60" priority="-1" grade="0.00">
+        <lane id="1.40_0" index="0" speed="13.89" length="20.00" shape="40.00,-1.60 60.00,-1.60"/>
+    </edge>
+    <edge id="1.60" from="1.60" to="1.80" priority="-1" curvature="-0.25" grade="-1.50" distance="-100.00">
+        <lane id="1.60_0" index="0" speed="13.89" length="20.00" shape="60.00,-1.60 80.00,-1.60"/>
+    </edge>
+    <edge id="1.80" from="1.80" to="1" priority="-1" curvature="-0.25" grade="-1.50" distance="-80.00">
+        <lane id="1.80_0" index="0" speed="13.89" length="20.00" shape="80.00,-1.60 100.00,-1.60"/>
+    </edge>
+    <edge id="2" from="1" to="2.50" priority="-1" curvature="0.125" grade="-2.50" distance="1000.00">
+        <lane id="2_0" index="0" speed="13.89" length="50.00" shape="100.00,1.60 50.00,1.60"/>
+    </edge>
+    <edge id="2.50" from="2.50" to="0" priority="-1" curvature="0.125" grade="-2.50" distance="1050.00">
+        <lane id="2.50_0" index="0" speed="13.89" length="50.00" shape="50.00,1.60 0.00,1.60"/>
+    </edge>
+
+    <junction id="0" type="priority" x="0.00" y="0.00" incLanes="2.50_0" intLanes="" shape="0.00,0.00 0.00,3.20 0.00,0.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="1" type="priority" x="100.00" y="0.00" incLanes="1.80_0" intLanes="" shape="100.00,0.00 100.00,-3.20 100.00,0.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="1.20" type="priority" x="20.00" y="0.00" incLanes="1_0" intLanes="" shape="20.00,0.00 20.00,-3.20 20.00,0.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="1.40" type="priority" x="40.00" y="0.00" incLanes="1.20_0" intLanes="" shape="40.00,0.00 40.00,-3.20 40.00,0.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="1.60" type="priority" x="60.00" y="0.00" incLanes="1.40_0" intLanes="" shape="60.00,0.00 60.00,-3.20 60.00,0.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="1.80" type="priority" x="80.00" y="0.00" incLanes="1.60_0" intLanes="" shape="80.00,0.00 80.00,-3.20 80.00,0.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="2.50" type="priority" x="50.00" y="0.00" incLanes="2_0" intLanes="" shape="50.00,3.20 50.00,0.00 50.00,3.20">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+
+    <connection from="1" to="1.20" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="1.20" to="1.40" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="1.40" to="1.60" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="1.60" to="1.80" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="1.80" to="2" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from="2" to="2.50" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="2.50" to="1" fromLane="0" toLane="0" dir="t" state="M"/>
+
+</net>

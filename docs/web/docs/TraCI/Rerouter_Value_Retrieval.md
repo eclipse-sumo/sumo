@@ -21,8 +21,9 @@ The request contains a typed string with the parameter key after the rerouter ID
 | Key | Returned value |
 | --- | --- |
 | `probability` | The current rerouting probability as a numeric string. This is the configured probability or the active override supplied with [`setParameter`](Change_Rerouter_State.md). |
+| `routeProbReroute.<routeID>` | The current probability weight of `<routeID>` in the active interval as a numeric string, or an empty string if no active interval contains that route. |
 
-An unsupported key returns an empty string. A request for `probability` on an unknown rerouter raises a TraCI error.
+An unsupported key returns an empty string. A request for `probability` or `routeProbReroute.<routeID>` on an unknown rerouter raises a TraCI error, and an empty route ID raises a TraCI error.
 
 ## Response 0x38: Rerouter Variable
 

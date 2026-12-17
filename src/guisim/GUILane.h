@@ -320,7 +320,8 @@ private:
     void drawLinkRule(const GUIVisualizationSettings& s, const GUINet& net, const MSLink* link,
                       const PositionVector& shape, double x1, double x2) const;
     void drawArrows(const GUIVisualizationSettings& s, const RGBColor& color = RGBColor(false)) const;
-    void drawLane2LaneConnections(double exaggeration, bool s2) const;
+    void drawLane2LaneConnections(double junctionExaggeration, double laneExaggeration, bool s2,
+                                  bool spreadSuperposed, const GUIVisualizationSettings& s) const;
 
 
     /// @brief add intermediate points at segment borders
