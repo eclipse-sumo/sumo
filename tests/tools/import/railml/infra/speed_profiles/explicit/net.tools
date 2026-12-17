@@ -36,34 +36,34 @@
         <lane id=":onlyRestrictionEnd_1_0" index="0" allow="rail" speed="14.45" length="0.10" shape="260.00,200.00 260.00,200.00"/>
     </edge>
 
-    <edge id="-rail" from="end" to="capUpEnd" priority="-1" type="mainTrack" length="49.90" bidi="rail.70" distance="-120.00">
+    <edge id="-rail" from="end" to="capUpEnd" priority="-1" type="mainTrack" routingType="2" length="49.90" bidi="rail.70" distance="-120.00">
         <lane id="-rail_0" index="0" allow="rail" speed="20.00" length="49.90" shape="120.00,0.00 70.00,0.00"/>
     </edge>
-    <edge id="-rail.50" from="capUpEnd" to="capDownEnd" priority="-1" type="mainTrack" length="9.90" bidi="rail.60" distance="-70.00">
+    <edge id="-rail.50" from="capUpEnd" to="capDownEnd" priority="-1" type="mainTrack" routingType="2" length="9.90" bidi="rail.60" distance="-70.00">
         <lane id="-rail.50_0" index="0" allow="rail" speed="20.00" length="9.90" shape="70.00,0.00 60.00,0.00"/>
     </edge>
-    <edge id="-rail.60" from="capDownEnd" to="begin" priority="-1" type="mainTrack" length="59.90" bidi="rail" distance="-60.00">
+    <edge id="-rail.60" from="capDownEnd" to="begin" priority="-1" type="mainTrack" routingType="2" length="59.90" bidi="rail" distance="-60.00">
         <lane id="-rail.60_0" index="0" allow="rail" speed="30.00" length="59.90" shape="60.00,0.00 0.00,0.00"/>
     </edge>
-    <edge id="-withoutBase" from="end2" to="onlyRestrictionEnd" priority="-1" type="mainTrack" length="59.90" bidi="withoutBase.60" distance="-320.00">
+    <edge id="-withoutBase" from="end2" to="onlyRestrictionEnd" priority="-1" type="mainTrack" routingType="2" length="59.90" bidi="withoutBase.60" distance="-320.00">
         <lane id="-withoutBase_0" index="0" allow="rail" speed="13.89" length="59.90" shape="320.00,200.00 260.00,200.00"/>
     </edge>
-    <edge id="-withoutBase.60" from="onlyRestrictionEnd" to="begin2" priority="-1" type="mainTrack" length="59.90" bidi="withoutBase" distance="-260.00">
+    <edge id="-withoutBase.60" from="onlyRestrictionEnd" to="begin2" priority="-1" type="mainTrack" routingType="2" length="59.90" bidi="withoutBase" distance="-260.00">
         <lane id="-withoutBase.60_0" index="0" allow="rail" speed="13.89" length="59.90" shape="260.00,200.00 200.00,200.00"/>
     </edge>
-    <edge id="rail" from="begin" to="capDownEnd" priority="-1" type="mainTrack" length="59.90" bidi="-rail.60">
+    <edge id="rail" from="begin" to="capDownEnd" priority="-1" type="mainTrack" routingType="2" length="59.90" bidi="-rail.60">
         <lane id="rail_0" index="0" allow="rail" speed="15.00" length="59.90" shape="0.00,0.00 60.00,0.00"/>
     </edge>
-    <edge id="rail.60" from="capDownEnd" to="capUpEnd" priority="-1" type="mainTrack" length="9.90" bidi="-rail.50">
+    <edge id="rail.60" from="capDownEnd" to="capUpEnd" priority="-1" type="mainTrack" routingType="2" length="9.90" bidi="-rail.50">
         <lane id="rail.60_0" index="0" allow="rail" speed="15.00" length="9.90" shape="60.00,0.00 70.00,0.00"/>
     </edge>
-    <edge id="rail.70" from="capUpEnd" to="end" priority="-1" type="mainTrack" length="49.90" bidi="-rail">
+    <edge id="rail.70" from="capUpEnd" to="end" priority="-1" type="mainTrack" routingType="2" length="49.90" bidi="-rail">
         <lane id="rail.70_0" index="0" allow="rail" speed="25.00" length="49.90" shape="70.00,0.00 120.00,0.00"/>
     </edge>
-    <edge id="withoutBase" from="begin2" to="onlyRestrictionEnd" priority="-1" type="mainTrack" length="59.90" bidi="-withoutBase.60" distance="200.00">
+    <edge id="withoutBase" from="begin2" to="onlyRestrictionEnd" priority="-1" type="mainTrack" routingType="2" length="59.90" bidi="-withoutBase.60" distance="200.00">
         <lane id="withoutBase_0" index="0" allow="rail" speed="15.00" length="59.90" shape="200.00,200.00 260.00,200.00"/>
     </edge>
-    <edge id="withoutBase.60" from="onlyRestrictionEnd" to="end2" priority="-1" type="mainTrack" length="59.90" bidi="-withoutBase" distance="260.00">
+    <edge id="withoutBase.60" from="onlyRestrictionEnd" to="end2" priority="-1" type="mainTrack" routingType="2" length="59.90" bidi="-withoutBase" distance="260.00">
         <lane id="withoutBase.60_0" index="0" allow="rail" speed="13.89" length="59.90" shape="260.00,200.00 320.00,200.00"/>
     </edge>
 

@@ -146,6 +146,8 @@ cfg:config.tcl
 toolcfg:config.xml
 summary:intersection_metrics_summary.txt
 pois:pois.add.xml
+pois:out.poi.xml
+sumocfg:out.sumocfg
 trips:trips.trips.xml
 flows:out.flows.xml
 routes:out.rou.xml
@@ -298,6 +300,7 @@ vehtypes:<!-- generated on{[->]}-->
 osmtrips:<!-- generated on{[->]}-->
 districts:<!-- generated on{[->]}-->
 pois:<!--
+sumocfg:<!-- generated on{[->]}-->
 routes:<!-- generated on{[->]}-->
 routesA:<!-- generated on{[->]}-->
 routesB:<!-- generated on{[->]}-->

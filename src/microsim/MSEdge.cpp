@@ -110,6 +110,15 @@ MSEdge::setGrade(double grade) {
 }
 
 
+std::optional<double>
+MSEdge::getGrade() const {
+    if (!myGradeSlope.has_value()) {
+        return std::nullopt;
+    }
+    return std::tan(DEG2RAD(*myGradeSlope)) * 100.0;
+}
+
+
 void
 MSEdge::initialize(const std::vector<MSLane*>* lanes) {
     assert(lanes != 0);
