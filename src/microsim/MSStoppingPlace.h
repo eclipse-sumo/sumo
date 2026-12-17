@@ -189,6 +189,8 @@ public:
      */
     double getWaitingPositionOnLane(MSTransportable* t) const;
 
+    const MSLane& getWaitingLane(MSTransportable* t) const;
+
 
     /** @brief For vehicles at the stop this gives the actual stopping
      *         position of the vehicle. For all others the last free stopping position
@@ -353,6 +355,9 @@ protected:
     std::vector<Access> myAccessPos;
 
 private:
+    double getWaitingLength() const;
+    void getWaitingLanePosition(MSTransportable* t, MSLane*& lane, double& pos) const;
+
     /// @brief Invalidated copy constructor.
     MSStoppingPlace(const MSStoppingPlace&);
 

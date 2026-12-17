@@ -1843,8 +1843,42 @@ MSVehicle::processNextStop(double currentVelocity) {
             }
         }
         MSStoppingPlace* const stopPlace = stop.busstop != nullptr ? stop.busstop : stop.containerstop;
-        const bool multiLaneStop = stopPlace != nullptr && stopPlace->getLanes().size() > 1
-                                   && stopPlace->hasLane(myLane) && stop.edge >= myCurrEdge;
+        bool multiLaneStop = false;
+        if (stopPlace != nullptr && stopPlace->getLanes().size() > 1 && stopPlace->hasLane(myLane)
+                && stop.edge >= myCurrEdge) {
+            const std::vector<MSLane*>& stopLanes = stopPlace->getLanes();
+            const int currentRouteIndex = std::distance(myRoute->begin(), myCurrEdge);
+            int routeIndex = std::distance(myRoute->begin(), stop.edge);
+            std::vector<int> laneRouteIndices(stopLanes.size(), -1);
+            bool routeMatchesStopLanes = true;
+            for (size_t i = stopLanes.size(); i-- > 0;) {
+                if (!stopLanes[i]->isNormal()) {
+                    continue;
+                }
+                if (routeIndex < currentRouteIndex || myRoute->getEdges()[routeIndex] != &stopLanes[i]->getEdge()) {
+                    routeMatchesStopLanes = false;
+                    break;
+                }
+                laneRouteIndices[i] = routeIndex--;
+            }
+            if (routeMatchesStopLanes) {
+                for (size_t i = 0; i < stopLanes.size(); ++i) {
+                    if (stopLanes[i] != myLane) {
+                        continue;
+                    }
+                    int laneRouteIndex = laneRouteIndices[i];
+                    for (int previous = (int)i - 1; laneRouteIndex < 0 && previous >= 0; --previous) {
+                        if (stopLanes[previous]->isNormal()) {
+                            laneRouteIndex = laneRouteIndices[previous];
+                        }
+                    }
+                    if (laneRouteIndex == currentRouteIndex) {
+                        multiLaneStop = true;
+                        break;
+                    }
+                }
+            }
+        }
         // is the next stop on the current lane?
         if (stop.edge == myCurrEdge || multiLaneStop) {
             // get the stopping position

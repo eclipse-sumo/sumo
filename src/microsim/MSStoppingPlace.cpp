@@ -276,13 +276,60 @@ MSStoppingPlace::fits(double pos, const SUMOVehicle& veh) const {
 }
 
 double
-MSStoppingPlace::getWaitingPositionOnLane(MSTransportable* t) const {
-    auto it = myWaitingTransportables.find(t);
-    if (it != myWaitingTransportables.end() && it->second >= 0) {
-        return myEndPos - (0.5 + (it->second) % getTransportablesAbreast()) * myTransportableWidth;
-    } else {
-        return (getBeginLanePosition() + myEndPos) / 2;
+MSStoppingPlace::getWaitingLength() const {
+    double length = 0;
+    for (size_t i = 0; i < myLanes.size(); ++i) {
+        if (myLanes[i]->isNormal()) {
+            const double begin = i == 0 ? myBegPos : 0.;
+            const double end = i + 1 == myLanes.size() ? myEndPos : myLanes[i]->getLength();
+            length += MAX2(0., end - begin);
+        }
     }
+    return length;
+}
+
+
+void
+MSStoppingPlace::getWaitingLanePosition(MSTransportable* t, MSLane*& lane, double& pos) const {
+    auto it = myWaitingTransportables.find(t);
+    const double positionFromEnd = it != myWaitingTransportables.end() && it->second >= 0
+                                   ? (0.5 + it->second % getTransportablesAbreast()) * myTransportableWidth
+                                   : getWaitingLength() / 2.;
+    double remaining = positionFromEnd;
+    for (size_t i = myLanes.size(); i-- > 0;) {
+        if (!myLanes[i]->isNormal()) {
+            continue;
+        }
+        const double begin = i == 0 ? myBegPos : 0.;
+        const double end = i + 1 == myLanes.size() ? myEndPos : myLanes[i]->getLength();
+        const double length = MAX2(0., end - begin);
+        if (remaining <= length || i == 0) {
+            lane = myLanes[i];
+            pos = MAX2(begin, end - remaining);
+            return;
+        }
+        remaining -= length;
+    }
+    lane = &myLane;
+    pos = myEndPos;
+}
+
+
+const MSLane&
+MSStoppingPlace::getWaitingLane(MSTransportable* t) const {
+    MSLane* lane = nullptr;
+    double pos = 0;
+    getWaitingLanePosition(t, lane, pos);
+    return *lane;
+}
+
+
+double
+MSStoppingPlace::getWaitingPositionOnLane(MSTransportable* t) const {
+    MSLane* lane = nullptr;
+    double pos = 0;
+    getWaitingLanePosition(t, lane, pos);
+    return pos;
 }
 
 
@@ -293,12 +340,14 @@ MSStoppingPlace::getDefaultTransportablesAbreast(double length, SumoXMLTag eleme
 
 int
 MSStoppingPlace::getTransportablesAbreast() const {
-    return MAX2(1, (int)floor((myEndPos - getBeginLanePosition()) / myTransportableWidth));
+    return MAX2(1, (int)floor(getWaitingLength() / myTransportableWidth));
 }
 
 Position
 MSStoppingPlace::getWaitPosition(MSTransportable* t) const {
-    double lanePos = getWaitingPositionOnLane(t);
+    MSLane* lane = nullptr;
+    double lanePos = 0;
+    getWaitingLanePosition(t, lane, lanePos);
     int row = 0;
     auto it = myWaitingTransportables.find(t);
     if (it != myWaitingTransportables.end()) {
@@ -310,8 +359,8 @@ MSStoppingPlace::getWaitPosition(MSTransportable* t) const {
         }
     }
     const double lefthandSign = (MSGlobals::gLefthand ? -1 : 1);
-    return myLane.getShape().positionAtOffset(myLane.interpolateLanePosToGeometryPos(lanePos),
-            lefthandSign * (myLane.getWidth() / 2 + row * myTransportableDepth + fabs(cos(myAngle)) * myTransportableWidth / 2));
+    return lane->getShape().positionAtOffset(lane->interpolateLanePosToGeometryPos(lanePos),
+            lefthandSign * (lane->getWidth() / 2 + row * myTransportableDepth + fabs(cos(myAngle)) * myTransportableWidth / 2));
 }
 
 

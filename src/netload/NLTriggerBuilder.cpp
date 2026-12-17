@@ -583,8 +583,12 @@ NLTriggerBuilder::parseAndBuildStoppingPlace(MSNet& net, const SUMOSAXAttributes
             }
         }
         double stopLength = -frompos + topos;
+        double transportableLength = -frompos + topos;
         for (size_t i = 0; i + 1 < lanes.size(); ++i) {
             stopLength += lanes[i]->getLength();
+            if (lanes[i]->isNormal()) {
+                transportableLength += lanes[i]->getLength();
+            }
             if (!MSGlobals::gUsingInternalLanes && !lanes[i]->isInternal() && !lanes[i + 1]->isInternal()) {
                 const MSLink* connection = lanes[i]->getLinkTo(lanes[i + 1]);
                 if (connection != nullptr) {
@@ -611,10 +615,10 @@ NLTriggerBuilder::parseAndBuildStoppingPlace(MSNet& net, const SUMOSAXAttributes
     int defaultCapacity;
     SumoXMLAttr capacityAttr;
     if (element != SUMO_TAG_CONTAINER_STOP) {
-        defaultCapacity = MAX2(MSStoppingPlace::getDefaultTransportablesAbreast(stopLength, element) * 3, 6);
+        defaultCapacity = MAX2(MSStoppingPlace::getDefaultTransportablesAbreast(transportableLength, element) * 3, 6);
         capacityAttr = SUMO_ATTR_PERSON_CAPACITY;
     } else {
-        defaultCapacity = MSStoppingPlace::getDefaultTransportablesAbreast(stopLength, element);
+        defaultCapacity = MSStoppingPlace::getDefaultTransportablesAbreast(transportableLength, element);
         capacityAttr = SUMO_ATTR_CONTAINER_CAPACITY;
     }
     const int transportableCapacity = attrs.getOpt<int>(capacityAttr, id.c_str(), ok, defaultCapacity);
