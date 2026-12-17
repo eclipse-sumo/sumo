@@ -1,0 +1,4 @@
+Warning: Ignoring stopping place '25' without edge or node information
+Warning: Ignoring stopping place '26' without node information
+Warning: Could not find corresponding edge or compatible lane for free-floating pt stop '24' (Node Unreachable). Thus, it will be removed!
+Warning: Embedding TAZ-data inside the network is deprecated. Use option --taz-output instead

@@ -352,6 +352,7 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
         sumolib.xml.writeHeader(output_file, root="routes", options=options)
         numDays = int(options.end) // 86401
         start_time = pd.to_timedelta(time.strftime('%H:%M:%S', time.gmtime(options.begin)))
+        stop_rows = gtfs_data.groupby("trip_id", sort=False).indices
         shapes_written = set()
 
         for day in range(numDays+1):
@@ -392,7 +393,7 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
                 else:
                     vtype_out = pt_type
                 edges_list = map_routes[main_shape][1]
-                stop_list = gtfs_data[gtfs_data["trip_id"] == row.trip_id].sort_values("stop_sequence")
+                stop_list = gtfs_data.take(stop_rows.get(row.trip_id, ())).sort_values("stop_sequence")
                 stop_index = [edges_list.index(stop.edge_id)
                               for stop in stop_list.itertuples()
                               if stop.edge_id in edges_list]
@@ -521,9 +522,7 @@ def read_osm_schedule(options):
 
 def write_osm_schedule(options, schedule, shapes, gtfs_zip=None):
     schedule = schedule.astype({'stop_lat': float, 'stop_lon': float})
-    min_lon, min_lat, max_lon, max_lat = options.bbox
-    schedule = schedule[schedule.stop_lat.between(min_lat, max_lat) &
-                        schedule.stop_lon.between(min_lon, max_lon)].copy()
+    schedule = gtfsutils.filter_bbox(schedule, 'stop_lon', 'stop_lat', options).copy()
     if 'osm_stop_order' not in schedule:
         # Preserve the input order for mapping while presenting the CSV in trip order.
         schedule['osm_stop_order'] = range(len(schedule))

@@ -1111,7 +1111,7 @@ MSVehicle::hasValidRouteStart(std::string& msg) {
                 return false;
             }
         }
-        if (myParameter->departSpeedProcedure == DepartSpeedDefinition::GIVEN && myParameter->departSpeed > myType->getMaxSpeed() + SPEED_EPS) {
+        if (!MSGlobals::gLowerDepartSpeed && myParameter->departSpeedProcedure == DepartSpeedDefinition::GIVEN && myParameter->departSpeed > myType->getMaxSpeed() + SPEED_EPS) {
             msg = "Departure speed for vehicle '" + getID() + "' is too high for the vehicle type '" + myType->getID() + "'.";
             myRouteValidity |= ROUTE_START_INVALID_LANE;
             return false;
@@ -1242,7 +1242,10 @@ MSVehicle::getSlope() const {
             centerPos += centerLane->getLength();
             furtherIndex++;
         }
-        return centerLane->getShape().slopeDegreeAtOffset(centerLane->interpolateLanePosToGeometryPos(centerPos));
+        return centerLane->getSlopeAtPosition(centerPos);
+    }
+    if (const auto slope = myLane->getEdge().getGradeSlope()) {
+        return *slope;
     }
     const double posLat = myState.myPosLat; // @todo get rid of the '-'
     Position p1 = getPosition();
