@@ -22,6 +22,8 @@
 #pragma once
 #include <config.h>
 
+#include <vector>
+
 #include <utils/foxtools/fxheader.h>
 #include <utils/gui/windows/GUISUMOAbstractView.h>
 #include <utils/gui/div/GUIPersistentWindowPos.h>
@@ -272,6 +274,9 @@ public:
     }
 
 protected:
+    /// @brief Adjust recent settings menu items to fit their filenames
+    void updateRecentSettingsMenuWidth();
+
     /// @brief The parent view (which settings are changed)
     GUISUMOAbstractView* myParent = nullptr;
 
@@ -283,6 +288,7 @@ protected:
 
     /// @brief Recently imported settings files
     FXRecentFiles myRecentSettings;
+    std::vector<FXMenuCommand*> myRecentSettingsMenuItems;
 
     /// @name Dialog elements
     /// @{
