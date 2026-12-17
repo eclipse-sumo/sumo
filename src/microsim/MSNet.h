@@ -813,6 +813,15 @@ public:
         return myHasInternalLinks;
     }
 
+    /// @brief Whether any direct connection has an explicit speed limit
+    bool hasCustomLinkSpeeds() const {
+        return myHasCustomLinkSpeeds;
+    }
+
+    void setCustomLinkSpeedsFound() {
+        myHasCustomLinkSpeeds = true;
+    }
+
     /// @brief return whether the network was built with higher junction speeds
     bool hasJunctionHigherSpeeds() const {
         return myJunctionHigherSpeeds;
@@ -1013,6 +1022,9 @@ protected:
 
     /// @brief Whether the network contains internal links/lanes/edges
     bool myHasInternalLinks;
+
+    /// @brief Avoid checking occupied connections when none have custom speeds
+    bool myHasCustomLinkSpeeds = false;
 
     /// @brief Whether the network was built with higher speed on junctions
     bool myJunctionHigherSpeeds;
