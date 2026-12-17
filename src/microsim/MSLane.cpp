@@ -619,6 +619,9 @@ MSLane::getDepartSpeed(const MSVehicle& veh, bool& patchSpeed) {
     switch (dsd) {
         case DepartSpeedDefinition::GIVEN:
             patchSpeed = false;
+            if (MSGlobals::gLowerDepartSpeed) {
+                speed = MIN2(speed, getVehicleMaxSpeed(&veh));
+            }
             break;
         case DepartSpeedDefinition::RANDOM:
             speed = roundDecimal(RandHelper::rand(getVehicleMaxSpeed(&veh)), gPrecisionRandom);
@@ -947,7 +950,7 @@ MSLane::isInsertionSuccess(MSVehicle* aVehicle,
     MSLink* firstRailSignal = nullptr;
     double firstRailSignalDist = -1;
     // whether speed may be patched for unavoidable reasons (stops, speedLimits, ...)
-    const bool patchSpeedSpecial = patchSpeed || aVehicle->getParameter().departSpeedProcedure != DepartSpeedDefinition::GIVEN;
+    const bool patchSpeedSpecial = patchSpeed || MSGlobals::gLowerDepartSpeed || aVehicle->getParameter().departSpeedProcedure != DepartSpeedDefinition::GIVEN;
 
     // before looping through the continuation lanes, check if a stop is scheduled on this lane
     // (the code is duplicated in the loop)
@@ -2952,7 +2955,7 @@ MSLane::addApproachingLane(MSLane* lane, bool warnMultiCon) {
 bool
 MSLane::isApproachedFrom(MSLane* const lane, SUMOVehicleClass svc) {
     for (MSLink* link : lane->getLinkCont()) {
-        if (link->getLane() == this && (link->getPermissions() & svc) == svc) {
+        if (link->getLane() == this && ((link->getPermissions(true) | link->getOriginalPermissions(true)) & svc) == svc) {
             return true;
         }
     }

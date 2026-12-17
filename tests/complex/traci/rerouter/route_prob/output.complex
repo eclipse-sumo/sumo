@@ -1,0 +1,28 @@
+initial r1: '1.00'
+initial r2: '0.00'
+initial with key: ('routeProbReroute.r1', '1.00')
+initial missing: ''
+v0 route: ('2fi', '2si', '3o')
+after zeroing r1: '0.00' '0.00'
+after switch to r2: '0.00' '1.00'
+v1 route: ('2fi', '2si', '4o')
+v2 route: ('2fi', '2si', '1o')
+added r3: '2.00'
+v3 route: ('2fi', '2si', '2o')
+other before: ''
+other after: '1.00'
+interval2 r1: '0.25'
+interval2 r2: '0.75'
+interval2 r3: ''
+caught invalid value: '-0.1'
+caught invalid value: 'abc'
+caught invalid value: ''
+caught invalid value: 'nan'
+caught invalid value: 'inf'
+caught empty route on get
+caught empty route on set
+caught unknown route
+caught unknown rerouter on get
+caught unknown rerouter on set
+after intervals r1: ''
+caught no active interval

@@ -307,6 +307,12 @@ SUMOVehicleParameter::Stop::writeAttributes(WriteAttribute writeAttr, const bool
     if ((parametersSet & STOP_PERMITTED_SET) != 0 && permitted.size() > 0) {
         writeAttr(SUMO_ATTR_PERMITTED, permitted);
     }
+    if (boardingClasses != SVCAll) {
+        writeAttr(SUMO_ATTR_BOARDING_CLASSES, getVehicleClassNames(boardingClasses));
+    }
+    if (unboardingClasses != SVCAll) {
+        writeAttr(SUMO_ATTR_UNBOARDING_CLASSES, getVehicleClassNames(unboardingClasses));
+    }
     if ((parametersSet & STOP_EXPECTED_CONTAINERS_SET) != 0 && awaitedContainers.size() > 0) {
         writeAttr(SUMO_ATTR_EXPECTED_CONTAINERS, awaitedContainers);
     }

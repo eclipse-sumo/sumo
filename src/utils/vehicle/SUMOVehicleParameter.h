@@ -434,6 +434,10 @@ public:
         /// @brief IDs of persons or containers that may board/load at this stop
         std::set<std::string> permitted;
 
+        /// @brief Person vehicle classes allowed to enter or leave the vehicle
+        SVCPermissions boardingClasses = SVCAll;
+        SVCPermissions unboardingClasses = SVCAll;
+
         /// @brief IDs of containers the vehicle has to wait for until departing
         std::set<std::string> awaitedContainers;
 
