@@ -25,6 +25,9 @@ equipment
 # signed grades along track segments
 gradient
 
+# induction loops for railML train detectors
+detectors
+
 input_errors
 
 # switch positions are compared numerically and straight connections do not shift the track
