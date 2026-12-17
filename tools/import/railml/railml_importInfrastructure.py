@@ -1335,7 +1335,8 @@ def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale)
                     shape = ' '.join(map(writeCoord, section))
                     fpoi.write('    <poly %s shape="%s" geo="%s" %s fill="false"%s'
                                % (attrs, shape, str(useGeo).lower(), markerStyle(kind, polygon=True), name))
-                    params = [(key.rsplit("}", 1)[-1], value) for key, value in element.getAttributes()
+                    params = [(key.rsplit("}", 1)[-1], value)
+                              for key, (_, value) in zip(element._original_fields, element.getAttributes())
                               if key.rsplit("}", 1)[-1] == "crossSection"
                               or key.rsplit("}", 1)[-1].startswith("resistanceFactor")]
                     params += [("resistanceFactors", factors.toXML().strip())
