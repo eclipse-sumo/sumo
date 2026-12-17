@@ -23,6 +23,9 @@ mileage_changes
 # tunnels and track equipment annotations
 equipment
 
+# platform edges become pedestrian edges
+platforms
+
 # induction loops for railML train detectors
 detectors
 
