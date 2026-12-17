@@ -18,9 +18,13 @@ no_waypoints
 
 # distance (kilometrage) is defined at the start of an edge in driving direction
 kilometrage
+mileage_changes
 
 # tunnels and track equipment annotations
 equipment
+
+# induction loops for railML train detectors
+detectors
 
 input_errors
 
@@ -79,3 +83,6 @@ states_date
 
 # speedChange "end" without a previous speed on the track restores the speed of the upstream track
 speed_inherit_end
+
+# kmDir of stops follows the kilometrage direction of their section, rounding noise is no kilometrage jump
+mileage_stops
