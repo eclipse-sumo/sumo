@@ -23,6 +23,9 @@ mileage_changes
 # tunnels and track equipment annotations
 equipment
 
+# tunnel attributes and edge associations across splits
+tunnels
+
 # induction loops for railML train detectors
 detectors
 
