@@ -1276,6 +1276,36 @@ def getTrackEquipment(track):
                     yield kind, element
 
 
+def writeTunnelEdges(fedg, track, startOffset, length, upPieces, downPieces, removedEdges):
+    tunnels = []
+    for kind, tunnel in getTrackEquipment(track):
+        if kind != "tunnel" or not tunnel.id:
+            continue
+        try:
+            pos = float(tunnel.pos)
+            tunnelLength = float(tunnel.length or 0)
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(pos) or not math.isfinite(tunnelLength) or tunnelLength <= 0:
+            continue
+        end = pos - tunnelLength if tunnel.dir == "down" else pos + tunnelLength
+        start, end = sorted((pos - startOffset, end - startOffset))
+        tunnels.append((start, end, tunnel.id))
+
+    for pieces, reverse in ((upPieces, False), (downPieces, True)):
+        for i, (start, edgeID) in enumerate(pieces):
+            if edgeID in removedEdges:
+                continue
+            end = pieces[i + 1][0] if i + 1 < len(pieces) else length
+            if reverse:
+                start, end = length - end, length - start
+            ids = [tunnelID for a, b, tunnelID in tunnels if a < end and b > start]
+            if ids:
+                fedg.write('    <edge id=%s>\n' % quoteattr(edgeID))
+                writeParam(fedg, "tunnel", " ".join(ids))
+                fedg.write('    </edge>\n')
+
+
 def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale):
     elements = list(getTrackEquipment(track))
     if not elements or not posCoords:
@@ -1303,8 +1333,20 @@ def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale)
                 section = (first,) + coords[bisect_right(positions, start):bisect_left(positions, end)] + (last,)
                 if any(coord != first for coord in section):
                     shape = ' '.join(map(writeCoord, section))
-                    fpoi.write('    <poly %s shape="%s" geo="%s" %s fill="false"%s/>\n'
+                    fpoi.write('    <poly %s shape="%s" geo="%s" %s fill="false"%s'
                                % (attrs, shape, str(useGeo).lower(), markerStyle(kind, polygon=True), name))
+                    params = [(key.rsplit("}", 1)[-1], value) for key, value in element.getAttributes()
+                              if key.rsplit("}", 1)[-1] == "crossSection"
+                              or key.rsplit("}", 1)[-1].startswith("resistanceFactor")]
+                    params += [("resistanceFactors", factors.toXML().strip())
+                               for factors in element.resistanceFactors or []]
+                    if params:
+                        fpoi.write('>\n')
+                        for key, value in params:
+                            writeParam(fpoi, key, value)
+                        fpoi.write('    </poly>\n')
+                    else:
+                        fpoi.write('/>\n')
                     continue
 
         coord = interpolateTrackPosition(pos, positions, coords)
@@ -1453,6 +1495,7 @@ def main(options):
         origTrack = dict()  # edgeID -> trackID
         trackEnds = dict()  # (trackID, "begin" | "end") -> (nodeID, edge arriving at the node, edge leaving the node)
         detectors = []
+        tunnelEdges = StringIO()
 
         def setNodeName(nodeID, name, priority):
             if name and priority > nodeNamePriorities.get(nodeID, -1):
@@ -1767,6 +1810,8 @@ def main(options):
                     origTrack[idBefore] = track.id
                     origTrack[nID] = track.id
 
+                writeTunnelEdges(tunnelEdges, track, startOffset, length,
+                                 upPieces if writeUp else [], downPieces if writeDown else [], removedEdges)
                 fedg.write(ftmp.getvalue())
                 writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis,
                                     options.scale if vis is not None else 1)
@@ -1976,6 +2021,13 @@ def main(options):
 
     # call netconvert again: setting uncontrolled connections interferes with connection guessing otherwise
     args2 = [NETCONVERT, "-s", netTmp, "-o", options.net, "-x", options.con, "--no-warnings"]
+    if tunnelEdges.getvalue():
+        tunnelFile = options.basename + ".tunnel.edg.xml"
+        with sumolib.openz(tunnelFile, 'w') as f:
+            sumolib.writeXMLHeader(f, root="edges", rootAttrs=None, options=options)
+            f.write(tunnelEdges.getvalue())
+            f.write("</edges>\n")
+        args2 += ["-e", tunnelFile]
     if removedEdges:
         # edges created by splits can only be removed after loading the network
         args2 += ["--remove-edges.explicit", ",".join(sorted(removedEdges))]
