@@ -69,7 +69,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="0.00,0.00" convBoundary="-60.00,-30.00,60.00,30.00" origBoundary="-10000000000.000000,-10000000000.000000,10000000000.000000,10000000000.000000" projParameter="+proj=merc +a=6378137 +b=6378137 +lat_ts=0.0 +lon_0=0.0 +x_0=0.0 +y_0=0 +k=1.0 +units=m +nadgrids=@null +wktext +no_defs"/>
 
     <edge id=":JunctionBot_w0" function="walkingarea">
-        <lane id=":JunctionBot_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="3.20,-25.00 5.20,-25.00 -5.20,-25.00 -3.20,-25.00"/>
+        <lane id=":JunctionBot_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="5.20,-25.00 -5.20,-25.00 -5.20,-27.00 5.20,-27.00"/>
     </edge>
     <edge id=":JunctionCenter_0" function="internal">
         <lane id=":JunctionCenter_0_0" index="0" disallow="pedestrian" speed="6.51" length="5.92" shape="-1.60,7.20 -1.95,4.75 -3.00,3.00 -4.20,2.28"/>
@@ -162,10 +162,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":JunctionExtern1_0_0" index="0" disallow="pedestrian" speed="3.53" length="4.38" width="3.00" shape="60.00,-1.50 61.12,-0.75 61.50,0.00 61.12,0.75 60.00,1.50"/>
     </edge>
     <edge id=":JunctionRight_w0" function="walkingarea">
-        <lane id=":JunctionRight_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="25.00,3.20 25.00,5.20 25.00,-5.20 25.00,-3.20"/>
+        <lane id=":JunctionRight_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="25.00,5.20 25.00,-5.20 27.00,-5.20 27.00,5.20"/>
     </edge>
     <edge id=":JunctionTop_w0" function="walkingarea">
-        <lane id=":JunctionTop_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="-3.20,25.00 -5.20,25.00 5.20,25.00 3.20,25.00"/>
+        <lane id=":JunctionTop_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="-5.20,25.00 5.20,25.00 5.20,27.00 -5.20,27.00"/>
     </edge>
 
     <edge id="-E4" from="JunctionLeft" to="JunctionCenter" priority="-1">

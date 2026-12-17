@@ -18,6 +18,8 @@
 //
 /****************************************************************************/
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/elements/moving/GNEMoveElementShape.h>
 #include <netedit/frames/common/GNEMoveFrame.h>
@@ -137,7 +139,7 @@ GNETAZ::writeAdditional(OutputDevice& device) const {
         sortedSourceSink.second->writeTAZSourceSink(device);
     }
     // write params
-    writeParams(device);
+    XMLHelpers::writeParams(device, *this);
     // close TAZ tag
     device.closeTag();
 }
@@ -376,9 +378,9 @@ GNETAZ::drawGL(const GUIVisualizationSettings& s) const {
         drawDemandElementChildren(s);
         // calculate contour
         if (myNet->getViewNet()->getEditModes().isCurrentSupermodeData()) {
-            calculateContourPolygons(s, d, getShapeLayer(), TAZExaggeration, true);
+            calculateContourPolygons(s, d, getShapeLayer(), TAZExaggeration, true, s.neteditSizeSettings.polylineWidth);
         } else {
-            calculateContourPolygons(s, d, getShapeLayer(), TAZExaggeration, getFill());
+            calculateContourPolygons(s, d, getShapeLayer(), TAZExaggeration, getFill(), s.neteditSizeSettings.polylineWidth);
         }
         // calculate contour for TAZ Center
         myTAZCenterContour.calculateContourCircleShape(s, d, this, myMoveElementShape->getMovingAttributePosition(SUMO_ATTR_CENTER), s.neteditSizeSettings.polygonGeometryPointRadius, getShapeLayer(), TAZExaggeration, nullptr);
@@ -551,14 +553,14 @@ GNETAZ::isValid(SumoXMLAttr key, const std::string& value) {
         case SUMO_ATTR_COLOR:
             return canParse<RGBColor>(value);
         case SUMO_ATTR_NAME:
-            return SUMOXMLDefinitions::isValidAttribute(value);
+            return StringUtils::isValidAttribute(value);
         case SUMO_ATTR_FILL:
             return canParse<bool>(value);
         case SUMO_ATTR_EDGES:
             if (value.empty()) {
                 return true;
             } else {
-                return SUMOXMLDefinitions::isValidListOfTypeID(value);
+                return StringUtils::isValidListOfTypeID(value);
             }
         case GNE_ATTR_EDGES_WITHIN:
             return canParse<bool>(value);

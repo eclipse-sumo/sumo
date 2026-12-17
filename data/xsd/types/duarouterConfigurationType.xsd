@@ -74,6 +74,7 @@
             <xsd:element name="repair.from" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="repair.to" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="repair.max-detour-factor" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="repair.backtrack-stepwise" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="mapmatch.distance" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="mapmatch.junctions" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="mapmatch.taz" type="boolOptionType" minOccurs="0"/>
@@ -150,6 +151,7 @@
             <xsd:element name="xml-validation.routes" type="strOptionType" minOccurs="0"/>
             <xsd:element name="no-warnings" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="aggregate-warnings" type="intOptionType" minOccurs="0"/>
+            <xsd:element name="create-folders" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="log" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="message-log" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="error-log" type="fileOptionType" minOccurs="0"/>

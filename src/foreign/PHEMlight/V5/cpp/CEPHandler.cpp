@@ -26,7 +26,6 @@
 #include <sstream>
 #define JSON_USE_IMPLICIT_CONVERSIONS 0
 #include <foreign/nlohmann/json.hpp>
-#include <utils/common/StringUtils.h>
 #include "CEPHandler.h"
 #include "CEP.h"
 #include "Correction.h"

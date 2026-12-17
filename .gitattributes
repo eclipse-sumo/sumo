@@ -21,6 +21,8 @@
 *.txt  text eol=lf
 *.tcl  text eol=lf
 *.po  text eol=lf
+*.xsd  text eol=lf
+*.md  text eol=lf
 
 *.complex     text eol=lf
 *.dfrouter    text eol=lf
