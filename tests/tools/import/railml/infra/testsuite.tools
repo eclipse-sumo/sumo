@@ -82,3 +82,6 @@ states_date
 
 # speedChange "end" without a previous speed on the track restores the speed of the upstream track
 speed_inherit_end
+
+# ignore explicit and inherited speeds when speed changes are disabled
+speed_changes_disabled
