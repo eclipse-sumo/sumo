@@ -23,9 +23,9 @@
 ///
 // The Extended Intelligent Driver Model (EIDM) car-following model
 //
-// Publication: Salles, Dominik, S. Kaufmann and H. Reuss. “Extending the Intelligent Driver
+// Publication: Salles, Dominik, S. Kaufmann and H. Reuss. "Extending the Intelligent Driver
 // Model in SUMO and Verifying the Drive Off Trajectories with Aerial
-// Measurements.” (2020).
+// Measurements." (2020).
 /****************************************************************************/
 #ifndef MSCFMODEL_EIDM_H
 #define MSCFMODEL_EIDM_H
@@ -40,7 +40,7 @@
 #include <microsim/MSVehicle.h>
 #include <microsim/MSVehicleType.h>
 #include <microsim/lcmodels/MSAbstractLaneChangeModel.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 
 
 // ===========================================================================
@@ -279,7 +279,7 @@ private:
         bool myLeaderFound; // @brief whether the last leader lookup of the current time step found a leader
         double myLeaderAccel; // @brief acceleration of that leader, looked up before any vehicle moves
         bool myFinalizing; // @brief whether finalizeSpeed is running (vehicles may move concurrently)
-                                                     
+
         /** @brief Saves the vehicle variables
          * @param[in] out The OutputDevice to write the information into
          */
