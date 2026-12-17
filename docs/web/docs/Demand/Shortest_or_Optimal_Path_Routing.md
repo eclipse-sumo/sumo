@@ -190,6 +190,8 @@ route that goes through the given stop edges, then the route is not possible to 
 treated as mandatory. If duarouter cannot fix the connectivity problems between
 the specified edges, a warning appears and the route is not repairable.
 
+Option **--repair.max-detour-factor** limits the acceptable detour length relative to the straight-line gap distance before backtracking to mandatory edges. When option **--repair.backtrack-stepwise** is enabled, duarouter expands the gap by one edge in each direction at a time until a valid connection satisfies the detour limit or reaches the surrounding mandatory edges.
+
 Duarouter also has the **--repair.from** and **--repair.to** options, which allow
 to fix an invalid starting or ending edge using the first or last usable edge
 of the route.

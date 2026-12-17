@@ -109,7 +109,7 @@ MSRailSignalControl::addSignal(MSRailSignal* signal) {
     mySignals.push_back(signal);
     for (const auto& links : signal->getLinks()) {
         for (const MSLink* link : links) {
-            mySignalizedClasses |= (link->getPermissions() & myMBClasses);
+            mySignalizedClasses |= (link->getPermissions(true) & myMBClasses);
         }
     }
 }
@@ -389,7 +389,11 @@ MSRailSignalControl::findDeadlockFoesFromRoutes(const MSDriveWay* dw, const Dead
 void
 MSRailSignalControl::notifyApproach(const MSLink* link) {
     const MSRailSignal* rs = dynamic_cast<const MSRailSignal*>(link->getTLLogic());
-    assert(rs != nullptr);
+    if (rs == nullptr) {
+        // TraCI or GUI might have switched this controller to a normal traffic light program
+        assert(link->getTLLogic() != nullptr);
+        return;
+    }
 #ifdef HAVE_FOX
     ScopedLocker<> lock(myActiveSignalsMutex, MSGlobals::gNumSimThreads > 1);
 #endif
