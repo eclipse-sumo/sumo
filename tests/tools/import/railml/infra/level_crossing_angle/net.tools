@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-16T10:49:50.934455+01:00 by Eclipse SUMO netconvert v1_29_0+0488-dea7e430d5f
+<!-- generated on 2026-12-16T20:52:52.425810+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -94,13 +94,13 @@
     <edge id="-perpendicular_roadB" from="perpendicular_sideB" to="perpendicular" priority="-1" shape="218.40,100.03 218.40,0.00">
         <lane id="-perpendicular_roadB_0" index="0" allow="passenger" speed="13.89" length="96.93" shape="218.40,100.03 218.40,3.10"/>
     </edge>
-    <edge id="-rail" from="railEnd" to="perpendicular" priority="-1" type="None" length="75.25" bidi="rail.220" distance="-300.00">
+    <edge id="-rail" from="railEnd" to="perpendicular" priority="-1" type="None" routingType="0" length="75.25" bidi="rail.220" distance="-300.00">
         <lane id="-rail_0" index="0" allow="rail" speed="13.89" length="75.25" shape="300.00,0.00 224.70,0.00"/>
     </edge>
-    <edge id="-rail.220" from="oblique" to="railBegin" priority="-1" type="None" length="69.27" bidi="rail" distance="-80.00">
+    <edge id="-rail.220" from="oblique" to="railBegin" priority="-1" type="None" routingType="0" length="69.27" bidi="rail" distance="-80.00">
         <lane id="-rail.220_0" index="0" allow="rail" speed="13.89" length="69.27" shape="69.32,0.00 0.00,0.00"/>
     </edge>
-    <edge id="-rail.80" from="perpendicular" to="oblique" priority="-1" type="None" length="124.62" bidi="rail.80" distance="-220.00">
+    <edge id="-rail.80" from="perpendicular" to="oblique" priority="-1" type="None" routingType="0" length="124.62" bidi="rail.80" distance="-220.00">
         <lane id="-rail.80_0" index="0" allow="rail" speed="13.89" length="124.62" shape="215.30,0.00 90.68,0.00"/>
     </edge>
     <edge id="oblique_roadA" from="oblique" to="oblique_sideA" priority="-1" shape="80.80,1.38 -5.82,51.40">
@@ -115,13 +115,13 @@
     <edge id="perpendicular_roadB" from="perpendicular" to="perpendicular_sideB" priority="-1" shape="221.60,0.00 221.60,100.03">
         <lane id="perpendicular_roadB_0" index="0" allow="passenger" speed="13.89" length="96.93" shape="221.60,3.10 221.60,100.03"/>
     </edge>
-    <edge id="rail" from="railBegin" to="oblique" priority="-1" type="None" length="69.27" bidi="-rail.220">
+    <edge id="rail" from="railBegin" to="oblique" priority="-1" type="None" routingType="4" length="69.27" bidi="-rail.220">
         <lane id="rail_0" index="0" allow="rail" speed="13.89" length="69.27" shape="0.00,0.00 69.32,0.00"/>
     </edge>
-    <edge id="rail.220" from="perpendicular" to="railEnd" priority="-1" type="None" length="75.25" bidi="-rail">
+    <edge id="rail.220" from="perpendicular" to="railEnd" priority="-1" type="None" routingType="4" length="75.25" bidi="-rail">
         <lane id="rail.220_0" index="0" allow="rail" speed="13.89" length="75.25" shape="224.70,0.00 300.00,0.00"/>
     </edge>
-    <edge id="rail.80" from="oblique" to="perpendicular" priority="-1" type="None" length="124.62" bidi="-rail.80">
+    <edge id="rail.80" from="oblique" to="perpendicular" priority="-1" type="None" routingType="4" length="124.62" bidi="-rail.80">
         <lane id="rail.80_0" index="0" allow="rail" speed="13.89" length="124.62" shape="90.68,0.00 215.30,0.00"/>
     </edge>
 
