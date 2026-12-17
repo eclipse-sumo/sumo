@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-17 13:58:56.627774 by Eclipse SUMO railml_importInfrastructure.py v1.29.0-0000000000
+<!-- generated on 2026-12-17 14:00:06.407597 by Eclipse SUMO railml_importInfrastructure.py v1.29.0-0000000000
 <configuration>
-    <output-basename value="out"/>
+    <output-basename value="crossing"/>
+    <road-length value="40.0"/>
     <no-geo value="True"/>
-    <infile value="/home/runner/work/sumo/sumo/tests/tools/import/railml/infra/level_crossing_width/input.railml"/>
+    <infile value="input.railml"/>
 </configuration>
 -->
 
@@ -19,16 +20,16 @@
         <split id="default" pos="150.0" type="rail_crossing"/>
         <split id="wide" pos="220.0" type="rail_crossing"/>
     </edge>
-    <edge id="wide_roadA" from="wide" to="wide_sideA" allow="passenger"/>
-    <edge id="-wide_roadA" from="wide_sideA" to="wide" allow="passenger"/>
-    <edge id="wide_roadB" from="wide" to="wide_sideB" allow="passenger"/>
-    <edge id="-wide_roadB" from="wide_sideB" to="wide" allow="passenger"/>
+    <edge id="wide_roadA" from="wide" to="wide_sideA" allow="passenger" width="5.0"/>
+    <edge id="-wide_roadA" from="wide_sideA" to="wide" allow="passenger" width="5.0"/>
+    <edge id="wide_roadB" from="wide" to="wide_sideB" allow="passenger" width="5.0"/>
+    <edge id="-wide_roadB" from="wide_sideB" to="wide" allow="passenger" width="5.0"/>
     <edge id="default_roadA" from="default" to="default_sideA" allow="passenger"/>
     <edge id="-default_roadA" from="default_sideA" to="default" allow="passenger"/>
     <edge id="default_roadB" from="default" to="default_sideB" allow="passenger"/>
     <edge id="-default_roadB" from="default_sideB" to="default" allow="passenger"/>
-    <edge id="merged_speed_roadA" from="merged_speed" to="merged_sideA" allow="passenger"/>
-    <edge id="-merged_speed_roadA" from="merged_sideA" to="merged_speed" allow="passenger"/>
-    <edge id="merged_speed_roadB" from="merged_speed" to="merged_sideB" allow="passenger"/>
-    <edge id="-merged_speed_roadB" from="merged_sideB" to="merged_speed" allow="passenger"/>
+    <edge id="merged_speed_roadA" from="merged_speed" to="merged_sideA" allow="passenger" width="3.5"/>
+    <edge id="-merged_speed_roadA" from="merged_sideA" to="merged_speed" allow="passenger" width="3.5"/>
+    <edge id="merged_speed_roadB" from="merged_speed" to="merged_sideB" allow="passenger" width="3.5"/>
+    <edge id="-merged_speed_roadB" from="merged_sideB" to="merged_speed" allow="passenger" width="3.5"/>
 </edges>

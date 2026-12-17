@@ -1,1 +1,1 @@
---no-geo -o out
+--no-geo -o crossing --road-length 40

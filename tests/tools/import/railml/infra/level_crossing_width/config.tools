@@ -1,3 +1,3 @@
 [collate_file]
-edges:out.edg.xml
-nodes:out.nod.xml
+edges:crossing.edg.xml
+nodes:crossing.nod.xml
