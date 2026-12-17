@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<connections>
+    <connection from="west_E" to="A_E" />
+    <connection from="A_E" to="east_E" />
+    <connection from="east_W" to="A_W" />
+    <connection from="A_W" to="west_W" />
+    <connection from="west_E" to="B_E" />
+    <connection from="B_E" to="east_E" />
+    <connection from="east_W" to="B_W" />
+    <connection from="B_W" to="west_W" />
+</connections>

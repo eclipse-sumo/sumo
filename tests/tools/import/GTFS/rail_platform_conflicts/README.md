@@ -1,0 +1,5 @@
+Recreate the network with `netconvert -n rail.nod.xml -e rail.edg.xml -x rail.con.xml --no-turnarounds --no-internal-links --offset.disable-normalization -o input_net.net.xml`. Set the generated `<location>` element's `netOffset` to `-500000,-5600000` and its `projParameter` to `+proj=utm +zone=32 +datum=WGS84 +units=m +no_defs` for the synthetic GTFS coordinates.
+
+The GTFS feeds contain two rail trips that stop at a station with two equally long bidirectional platforms. The second trip stops 30 seconds after the first trip's arrival in the overlap cases. In `disjoint` it arrives 90 seconds later. In `disjoint_arrivals` its earlier stops and departure schedule match the same-direction overlap case, but it arrives at the station after the first trip has left. Each feed uses three stops and one day of service.
+
+In the minimum dwell cases, both trains have equal arrival and departure times at the station. Their departures are six seconds apart. A 10-second minimum stop creates an overlap, and a five-second minimum leaves a one-second gap.

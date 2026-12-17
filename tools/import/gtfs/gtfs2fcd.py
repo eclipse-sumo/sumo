@@ -104,7 +104,7 @@ def dataAvailable(options):
     return False
 
 
-def groupRoutes(options, full_data_merged):
+def groupRoutes(options, full_data_merged, tripSchedules=None):
     Stop = namedtuple("Stop", ["lon", "lat", "arrival", "until", "name", "gtfsid",
                                "block", "fareZone", "fareSymbol", "startFare", "fcdtime"])
     vehicles = defaultdict(list)  # mode -> [(trip_id, route, type, depart, line, params), ...]
@@ -123,6 +123,7 @@ def groupRoutes(options, full_data_merged):
         for trip_id, data in trip_data.groupby('trip_id'):
             stopSeq = []
             currentRoute = []
+            stopTimes = []
             offset = 0
             firstDep = None
             firstStop = None
@@ -157,6 +158,8 @@ def groupRoutes(options, full_data_merged):
                 until = 0 if firstDep is None else departureSec - timeIndex - firstDep
                 arrival = 0 if firstDep is None else arrivalSec - timeIndex - firstDep
                 stopSeq.append((d.stop_id, until))
+                if tripSchedules is not None:
+                    stopTimes.append((d.arrival_time, d.departure_time))
                 currentRoute.append(Stop(
                     lon=d.stop_lon,
                     lat=d.stop_lat,
@@ -176,6 +179,8 @@ def groupRoutes(options, full_data_merged):
                 lastIndex = d.stop_sequence
             mode = GTFS2OSM_MODES[d.route_type]
             if mode in modes:
+                if tripSchedules is not None:
+                    tripSchedules[trip_id] = currentRoute, stopTimes
                 stopSeq = tuple(stopSeq)
                 if stopSeq not in seqs:
                     lineID = d.route_short_name.replace(" ", "_")
