@@ -582,6 +582,7 @@ def parseConnections(options):
     midNodes = set()
     crossingCons = set() # connections of crossings
     blocked = set() # connections with passable="false"
+    options.switchSpeeds = {}  # connection id -> maximum turnout speed in km/h
     doubleCrossings = [] # per doubleSwitchCrossing at a track end: (own end, referenced connections)
     crossingThrough = [] # per simple(Switch)Crossing at a track end: connections to the crossing track
 
@@ -625,6 +626,8 @@ def parseConnections(options):
                         for c in switch.connection:
                             if c.passable == "false":
                                 blocked.add(c.id)
+                            if c.maxSpeed is not None:
+                                options.switchSpeeds[c.id] = float(c.maxSpeed)
                             if float(switch.pos) == float(trackBegin.pos):
                                 nodeID = trackBegin.id
                             elif float(switch.pos) == float(trackEnd.pos):
@@ -739,11 +742,27 @@ def resolveEndpoint(cID, con2End, conRefs, endTerminalCon, switchBranchOrientati
     return con2End.get(cID)
 
 
+def getSwitchSpeed(switchSpeeds, *connectionIDs):
+    """Return the most restrictive speed declared for a movement through the switches."""
+    return min((switchSpeeds[cID] for cID in connectionIDs if cID in switchSpeeds), default=None)
+
+
 def writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
                              midCons, splitIdOf, splitEdges, blocked, crossingThrough,
                              doubleCrossings, crossingCons):
     """write the connections that are declared by railML (track ends linked via connection/@ref)
        so that netconvert does not need to guess them"""
+    switchSpeeds = options.switchSpeeds
+    movements = {}
+
+    def addConnection(fromID, toID, speed=None):
+        if fromID is None or toID is None or fromID == toID:
+            return
+        pair = (fromID, toID)
+        previous = movements.get(pair)
+        if previous is None or (speed is not None and speed < previous):
+            movements[pair] = speed
+
     done = set()
     with sumolib.openz(options.explicitCon, 'w') as fexp:
         sumolib.writeXMLHeader(fexp, root="connections", options=options)
@@ -763,9 +782,9 @@ def writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCo
             # the legs of a crossing are only used between the two sides of the crossing
             if (cID in crossingCons or ref in crossingCons) and endA[1] == endB[1]:
                 continue
+            speed = getSwitchSpeed(switchSpeeds, cID, ref)
             for (_, inA, _), (_, _, outB) in ((a, b), (b, a)):
-                if inA is not None and outB is not None and inA != outB:
-                    fexp.write('    <connection from="%s" to="%s" fromLane="0" toLane="0"/>\n' % (inA, outB))
+                addConnection(inA, outB, speed)
         # a simple (switch) crossing at a track end: the tracks linked from the crossing (not passable for a
         # simple crossing) pass straight through the crossing
         for cIDs in crossingThrough:
@@ -780,8 +799,7 @@ def writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCo
                     if a is None or b is None or a[0] != b[0]:
                         continue
                     for (_, inA, _), (_, _, outB) in ((a, b), (b, a)):
-                        if inA is not None and outB is not None and inA != outB:
-                            fexp.write('    <connection from="%s" to="%s" fromLane="0" toLane="0"/>\n' % (inA, outB))
+                        addConnection(inA, outB)
         # a double slip at a track end: every track end on the one side connects to every track end on the other
         for ownEnd, refs in doubleCrossings:
             terminal = conRefs.get(endTerminalCon.get(ownEnd))
@@ -791,29 +809,25 @@ def writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCo
             for (endA, a), (endB, b) in itertools.permutations(infos, 2):
                 if endA[1] == "end" and endB[1] == "begin" and a[0] == b[0]:
                     for inID, outID in ((a[1], b[2]), (b[1], a[2])):
-                        if inID is not None and outID is not None and inID != outID:
-                            fexp.write('    <connection from="%s" to="%s" fromLane="0" toLane="0"/>\n' % (inID, outID))
-        writeMidTrackConnections(fexp, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
-                                 midCons, splitIdOf, splitEdges)
+                        addConnection(inID, outID)
+        addMidTrackConnections(addConnection, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
+                               midCons, splitIdOf, splitEdges, switchSpeeds)
+        for (fromID, toID), speed in movements.items():
+            fexp.write('    <connection from="%s" to="%s" fromLane="0" toLane="0"%s/>\n' % (
+                fromID, toID, formatSpeed(speed) or ''))
         fexp.write("</connections>\n")
 
 
-def writeMidTrackConnections(fexp, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
-                             midCons, splitIdOf, splitEdges):
-    """write the connections of switches and crossings that are located within a track"""
-    written = set()
-
-    def con(fromID, toID):
-        if fromID is not None and toID is not None and fromID != toID and (fromID, toID) not in written:
-            written.add((fromID, toID))
-            fexp.write('    <connection from="%s" to="%s" fromLane="0" toLane="0"/>\n' % (fromID, toID))
+def addMidTrackConnections(addConnection, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
+                           midCons, splitIdOf, splitEdges, switchSpeeds):
+    """Add the connections of switches and crossings that are located within a track."""
 
     def edges(trackID, sId):
         return splitEdges.get((trackID, sId), {})
 
     def straight(trackID, sId):
         for pair in edges(trackID, sId).values():
-            con(*pair)
+            addConnection(*pair)
 
     # the track ends that are linked to a crossing form the crossing track and pass straight through the crossing
     crossingEnds = defaultdict(list)
@@ -827,8 +841,8 @@ def writeMidTrackConnections(fexp, trackEnds, con2End, conRefs, endTerminalCon, 
         ends = [e for e in ends if e is not None and e[0] == sId]
         for i, (_, inA, _) in enumerate(ends):
             for j, (_, _, outB) in enumerate(ends):
-                if i != j and inA is not None and outB is not None and inA != outB:
-                    con(inA, outB)
+                if i != j:
+                    addConnection(inA, outB)
 
     for cID, (trackID, elemID, kind, orientation, passable, crossingType) in sorted(midCons.items()):
         sId = splitIdOf.get((trackID, elemID))
@@ -859,17 +873,18 @@ def writeMidTrackConnections(fexp, trackEnds, con2End, conRefs, endTerminalCon, 
             bUpIn, bUpOut, bDownIn, bDownOut = bIn, bOut, bIn, bOut
         aUpIn, aUpOut = a.get('up', (None, None))
         aDownIn, aDownOut = a.get('down', (None, None))
+        speed = getSwitchSpeed(switchSpeeds, cID, ref)
         if orientation == "incoming":
-            con(bUpIn, aUpOut)
-            con(aDownIn, bDownOut)
+            addConnection(bUpIn, aUpOut, speed)
+            addConnection(aDownIn, bDownOut, speed)
         else:
-            con(aUpIn, bUpOut)
-            con(bDownIn, aDownOut)
+            addConnection(aUpIn, bUpOut, speed)
+            addConnection(bDownIn, aDownOut, speed)
         if kind == "crossing" and crossingType == "doubleSwitchCrossing":
-            con(bUpIn, aUpOut)
-            con(aDownIn, bDownOut)
-            con(aUpIn, bUpOut)
-            con(bDownIn, aDownOut)
+            addConnection(bUpIn, aUpOut, speed)
+            addConnection(aDownIn, bDownOut, speed)
+            addConnection(aUpIn, bUpOut, speed)
+            addConnection(bDownIn, aDownOut, speed)
 
 
 def isBufferStop(pos, track):
