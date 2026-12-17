@@ -1,0 +1,29 @@
+<routes>
+    <vType id="sample" length="20" speedFactor="1"/>
+    <vType id="short" length="4" speedFactor="1"/>
+    <vType id="curveSample" length="2" speedFactor="1"/>
+    <vehicle id="near" type="sample" depart="0" departPos="40">
+        <route edges="profile scalar"/>
+    </vehicle>
+    <vehicle id="far" type="sample" depart="0" departPos="105">
+        <route edges="profile scalar"/>
+    </vehicle>
+    <vehicle id="constant" type="sample" depart="0" departPos="40">
+        <route edges="scalar"/>
+    </vehicle>
+    <vehicle id="trimmed" type="short" depart="0" departPos="16">
+        <route edges="trimmed"/>
+    </vehicle>
+    <vehicle id="zero" type="short" depart="0" departPos="40">
+        <route edges="zero"/>
+    </vehicle>
+    <vehicle id="geometry" type="short" depart="0" departPos="40">
+        <route edges="elevated"/>
+    </vehicle>
+    <vehicle id="curved" type="curveSample" depart="0" departPos="40">
+        <route edges="curved"/>
+    </vehicle>
+    <vehicle id="boundary" type="sample" depart="10" departPos="60" departSpeed="10">
+        <route edges="a_ungraded profile scalar"/>
+    </vehicle>
+</routes>

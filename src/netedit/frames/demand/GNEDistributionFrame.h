@@ -23,7 +23,7 @@
 #include <netedit/frames/GNEFrame.h>
 #include <netedit/frames/common/GNEGroupBoxModule.h>
 #include <utils/gui/images/GUIIcons.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 
 // ===========================================================================
 // class definitions

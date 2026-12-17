@@ -258,7 +258,8 @@ SUMOVehicleParserHelper::parseFlowAttributes(SumoXMLTag tag, const SUMOSAXAttrib
             } else {
                 flowParameter->parametersSet |= VEHPARS_END_SET;
             }
-        } else if (flowParameter->departProcedure == DepartDefinition::TRIGGERED) {
+        } else if (flowParameter->departProcedure == DepartDefinition::TRIGGERED
+                   || flowParameter->departProcedure == DepartDefinition::CONTAINER_TRIGGERED) {
             if (!hasNumber) {
                 return handleVehicleError(hardFail, flowParameter, toString(tag) + " '" + id + "' with triggered begin must define 'number'.");
             } else {
@@ -1467,6 +1468,7 @@ SUMOVehicleParserHelper::getAllowedCFModelAttrs() {
         allParams.insert(w99Params.begin(), w99Params.end());
         // Rail
         std::set<SumoXMLAttr> railParams(genericParams);
+        railParams.insert(SUMO_ATTR_SIGMA);
         railParams.insert(SUMO_ATTR_TRAIN_TYPE);
         railParams.insert(SUMO_ATTR_TRACTION_TABLE);
         railParams.insert(SUMO_ATTR_RESISTANCE_TABLE);
