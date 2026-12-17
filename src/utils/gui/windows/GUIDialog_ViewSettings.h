@@ -25,7 +25,7 @@
 #include <utils/foxtools/fxheader.h>
 #include <utils/gui/windows/GUISUMOAbstractView.h>
 #include <utils/gui/div/GUIPersistentWindowPos.h>
-#include <utils/foxtools/MFXDecalsTable.h>
+#include <utils/gui/foxwidgets/MFXDecalsTable.h>
 
 
 // ===========================================================================
@@ -524,9 +524,11 @@ protected:
     NamePanel* myAddNamePanel = nullptr;
     NamePanel* myAddFullNamePanel = nullptr;
     NamePanel* myPOINamePanel = nullptr;
+    NamePanel* myPOIFullNamePanel = nullptr;
     NamePanel* myPOITypePanel = nullptr;
     NamePanel* myPOITextPanel = nullptr;
     NamePanel* myPolyNamePanel = nullptr;
+    NamePanel* myPolyFullNamePanel = nullptr;
     NamePanel* myPolyTypePanel = nullptr;
     NamePanel* myDataValuePanel = nullptr;
     NamePanel* myGeometryIndicesPanel = nullptr;

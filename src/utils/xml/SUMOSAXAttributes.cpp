@@ -28,6 +28,7 @@
 #include <utils/common/RGBColor.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/common/StringUtils.h>
+#include <utils/common/SUMOVehicleClass.h>
 #include <utils/geom/Boundary.h>
 #include <utils/geom/PositionVector.h>
 #include "SUMOSAXAttributes.h"
@@ -445,6 +446,35 @@ std::vector<double> SUMOSAXAttributes::fromString(const std::string& value) cons
         ret.push_back(StringUtils::toDouble(s));
     }
     return ret;
+}
+
+
+StopOffset
+SUMOSAXAttributes::getStopOffset(bool& ok) const {
+    // first check conditions
+    if (hasAttribute(SUMO_ATTR_VCLASSES) && hasAttribute(SUMO_ATTR_EXCEPTIONS)) {
+        WRITE_ERROR(TL("Simultaneous specification of vClasses and exceptions is not allowed"));
+        ok = false;
+    }
+    if (!hasAttribute(SUMO_ATTR_VALUE)) {
+        WRITE_ERROR(TL("StopOffset requires an offset value"));
+        ok = false;
+    }
+    // parse elements
+    const std::string vClasses = getOpt<std::string>(SUMO_ATTR_VCLASSES, nullptr, ok, "");
+    const std::string exceptions = getOpt<std::string>(SUMO_ATTR_EXCEPTIONS, nullptr, ok, "");
+    // parse permissions
+    SVCPermissions permissions;
+    if (hasAttribute(SUMO_ATTR_VCLASSES)) {
+        permissions = parseVehicleClasses(vClasses);
+    } else if (hasAttribute(SUMO_ATTR_EXCEPTIONS)) {
+        permissions = ~parseVehicleClasses(exceptions);
+    } else {
+        // no vClasses specified, thus apply to all
+        permissions = parseVehicleClasses("all");
+    }
+    // parse offset
+    return StopOffset(permissions, getOpt<double>(SUMO_ATTR_VALUE, nullptr, ok, 0));
 }
 
 /****************************************************************************/

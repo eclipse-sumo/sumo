@@ -21,7 +21,7 @@
 
 #include <utils/geom/Position.h>
 #include <utils/common/MsgHandler.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <netbuild/NBEdgeCont.h>
 #include <netbuild/NBEdge.h>
 

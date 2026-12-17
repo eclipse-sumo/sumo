@@ -18,7 +18,7 @@
 ///
 // The representation of one direction of a single pt line
 /****************************************************************************/
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 
 #include <utility>
 #include <utils/common/ToString.h>
