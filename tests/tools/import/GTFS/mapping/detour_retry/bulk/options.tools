@@ -1,0 +1,2 @@
+-n net.net.xml --merged-csv data.csv --vtype-output vehtypes.xml --modes bus --stops input_stops.xml --patched-stops input_stopinfos.xml --radius 32 --warn-detour-factor 2 --retry-detour-factor 2 --bulk-threads 1
+tools/import/gtfs/gtfs2pt.py

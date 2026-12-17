@@ -90,6 +90,8 @@ def get_options(args=None):
     ap.add_argument("--distance-penalty", default=None, category="input", type=float, dest="distPenalty",
                     help=("Raise the distance between mapped location and input location to FLOAT power and add as penalty when comparing path costs." +  # noqa
                           "Defaults to '1' when setting option --stops and '1.2' otherwise."))
+    ap.add_argument("--retry-detour-factor", default=0, type=float, dest="retryDetourFactor",
+                    help="Retry high detours with nearby edges instead of restricting candidates to --stops")
     ap.add_argument("--warn-detour-factor", default=5, type=float, dest="detourWarnFactor",
                     help="Warn about detours where path distance exceeds airline distance by factor FLOAT")
     ap.add_argument("--remove-detour-factor", default=0, type=float, dest="detourRemoveFactor",
@@ -311,6 +313,19 @@ def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedSto
 
 @benchmark
 def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, radius, geoRoutes):
+    def mapRoute(trace, vias, vclass, preferences):
+        detours = []
+        indices = []
+        route = sumolib.route.mapTrace(trace, net, radius, verbose=options.verbose,
+                                      fillGaps=options.fill_gaps, gapPenalty=5000.,
+                                      vClass=vclass, vias=vias, fastest=True,
+                                      reversalPenalty=options.reversalPenalty, resultDetours=detours,
+                                      preferences=preferences, distPenalty=options.distPenalty, resultIndices=indices)
+        assert len(detours) == len(trace)
+        assert len(indices) == len(trace)
+        return route, detours, indices
+
+    retryDetours = options.retryDetourFactor > 0 and stopLookup.hasCandidates()
     if options.poiOut is not None:
         colorgen = sumolib.miscutils.Colorgen(('random', 1, 1))
         outf = open(options.poiOut, 'w')
@@ -345,29 +360,36 @@ def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, ra
                         if candidates:
                             all_edges = [sumolib._laneID2edgeID(stop.lane) for stop in candidates]
                             vias[idx] = [e for e in all_edges if e in mode_edges]
+                fixedVias = {}
                 for idx in range(len(trace)):
                     fixed = fixedStops.get("%s.%s" % (tid, idx))
                     if fixed:
-                        vias[idx] = [sumolib._laneID2edgeID(fixed.lane)]
-                if trace in traceCache:
-                    mappedRoute, indices = traceCache[trace]
+                        edge = sumolib._laneID2edgeID(fixed.lane)
+                        vias[idx] = [edge]
+                        fixedVias[idx] = edge
+                # Identical coordinates may have different fixed stops.
+                cacheKey = (trace, tuple(fixedVias.items())) if retryDetours and fixedVias else trace
+                if cacheKey in traceCache:
+                    mappedRoute, indices = traceCache[cacheKey]
                     # use an indepedent copy in case the route gets repaired and indices updated later in map_stops
                     indices = indices[:]
                     cacheHits += 1
                 else:
-                    detours = []
-                    indices = []
-                    mappedRoute = sumolib.route.mapTrace(trace, net, radius, verbose=options.verbose,
-                                                         fillGaps=options.fill_gaps, gapPenalty=5000.,
-                                                         vClass=vclass, vias=vias,
-                                                         fastest=True,
-                                                         reversalPenalty=options.reversalPenalty,
-                                                         resultDetours=detours,
-                                                         preferences=preferences,
-                                                         distPenalty=options.distPenalty,
-                                                         resultIndices=indices)
-                    assert len(detours) == len(trace)
-                    assert len(indices) == len(trace)
+                    mappedRoute, detours, indices = mapRoute(trace, vias, vclass, preferences)
+                    if retryDetours and len(vias) > len(fixedVias) and max(detours) > options.retryDetourFactor:
+                        retryVias = vias.copy()
+                        for i, detour in enumerate(detours[1:], 1):
+                            if detour > options.retryDetourFactor:
+                                for idx in (i - 1, i):
+                                    if idx not in fixedVias:
+                                        retryVias.pop(idx, None)
+                        if len(retryVias) < len(vias):
+                            trialRoute, trialDetours, trialIndices = mapRoute(trace, retryVias, vclass, preferences)
+                            if (trialRoute and max(trialDetours) < max(detours)
+                                    and all(old is None or new is not None for old, new in zip(indices, trialIndices))
+                                    and all(nextEdge in edge.getAllowedOutgoing(vclass)
+                                            for edge, nextEdge in zip(trialRoute, trialRoute[1:]))):
+                                mappedRoute, detours, indices = trialRoute, trialDetours, trialIndices
                     for i in range(1, len(trace)):
                         detour = detours[i]
                         if detour > options.detourWarnFactor:
@@ -381,7 +403,7 @@ def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, ra
                             print("%s %s (%s): detour (factor %.2f) to stop index %s, fromPos=%.2f,%.2f toPos=%.2f,%.2f (airLine=%.2f path=%.2f)" %  # noqa
                                   (msgStart, tid, mode, detour, i, fx, fy, tx, ty, airLine, detour * airLine), file=sys.stderr)  # noqa
 
-                    traceCache[trace] = mappedRoute, indices
+                    traceCache[cacheKey] = mappedRoute, indices
 
                 if mappedRoute:
                     numRoutes += 1

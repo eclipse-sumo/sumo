@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02 19:52:03.173527 by Eclipse SUMO gtfs2pt.py v1.28.0
+<configuration>
+    <merged-csv value="data.csv"/>
+    <modes value="bus"/>
+    <vtype-output value="vehtypes.xml"/>
+    <network value="net.net.xml"/>
+    <stops value="input_stops.xml"/>
+    <patched-stops value="input_stopinfos.xml"/>
+    <radius value="32.0"/>
+    <retry-detour-factor value="2.0"/>
+    <warn-detour-factor value="2.0"/>
+    <bulk-prefix value=""/>
+    <bulk-threads value="1"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <busStop id="t.0" lane="start_0" startPos="15.00" endPos="25.00" friendlyPos="true" name="Stop 1"/>
+    <busStop id="t.1" lane="known_0" startPos="9.00" endPos="17.00" friendlyPos="true" name="Stop 2"/>
+    <busStop id="t.2" lane="end_0" startPos="35.00" endPos="40.00" friendlyPos="true" name="Stop 3"/>
+    <busStop id="u.1" lane="middle_0" startPos="44.80" endPos="57.80" friendlyPos="true" name="Stop 2"/>
+</additional>
