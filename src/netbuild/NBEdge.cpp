@@ -1393,6 +1393,15 @@ NBEdge::isConnectedTo(const NBEdge* e, const bool ignoreTurnaround) const {
 }
 
 
+bool
+NBEdge::hasConnectionRemoval(const NBEdge* destEdge) const {
+    return std::any_of(myConnectionsToDelete.begin(), myConnectionsToDelete.end(),
+                       [destEdge](const Connection& connection) {
+        return connection.toEdge == destEdge && connection.fromLane < 0 && connection.toLane < 0;
+    });
+}
+
+
 const EdgeVector*
 NBEdge::getConnectedSorted() {
     // check whether connections exist and if not, use edges from the node
