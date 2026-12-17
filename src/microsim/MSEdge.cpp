@@ -255,9 +255,13 @@ MSEdge::closeBuilding() {
             MSLane* const viaL = link->getViaLane();
             if (toL != nullptr) {
                 MSEdge& to = toL->getEdge();
-                if (std::find(mySuccessors.begin(), mySuccessors.end(), &to) == mySuccessors.end()) {
+                const auto successor = std::find(mySuccessors.begin(), mySuccessors.end(), &to);
+                const MSEdge* via = viaL == nullptr ? nullptr : &viaL->getEdge();
+                if (successor == mySuccessors.end()) {
                     mySuccessors.push_back(&to);
-                    myViaSuccessors.push_back(std::make_pair(&to, (viaL == nullptr ? nullptr : &viaL->getEdge())));
+                    myViaSuccessors.emplace_back(&to, via);
+                } else if (myViaSuccessors[std::distance(mySuccessors.begin(), successor)].second != via) {
+                    myHasAlternativeViaEdges = true;
                 }
                 if (std::find(to.myPredecessors.begin(), to.myPredecessors.end(), this) == to.myPredecessors.end()) {
                     to.myPredecessors.push_back(this);
@@ -1419,7 +1423,8 @@ MSEdge::getViaSuccessors(SUMOVehicleClass vClass, bool ignoreTransientPermission
 #ifdef HAVE_FOX
     ScopedLocker<> lock(mySuccessorMutex, MSGlobals::gNumThreads > 1);
 #endif
-    auto& viaMap = ignoreTransientPermissions && myHaveTransientPermissions ? myOrigClassesViaSuccessorMap : myClassesViaSuccessorMap;
+    const bool useOriginalPermissions = ignoreTransientPermissions && myHaveTransientPermissions;
+    auto& viaMap = useOriginalPermissions ? myOrigClassesViaSuccessorMap : myClassesViaSuccessorMap;
     auto i = viaMap.find(vClass);
     if (i == viaMap.end()) {
         // instantiate vector
@@ -1430,8 +1435,28 @@ MSEdge::getViaSuccessors(SUMOVehicleClass vClass, bool ignoreTransientPermission
                 result.push_back(viaPair);
             } else {
                 const std::vector<MSLane*>* allowed = allowedLanes(*viaPair.first, vClass, ignoreTransientPermissions);
-                if (allowed != nullptr && allowed->size() > 0) {
-                    result.push_back(viaPair);
+                if (allowed != nullptr && !allowed->empty()) {
+                    auto selected = viaPair;
+                    if (myHasAlternativeViaEdges) {
+                        for (const MSLane* lane : *allowed) {
+                            const auto& links = lane->getLinkCont();
+                            const auto match = std::find_if(links.begin(), links.end(), [&](const MSLink * link) {
+                                const MSLane* toLane = link->getLane();
+                                if (toLane == nullptr || &toLane->getEdge() != viaPair.first) {
+                                    return false;
+                                }
+                                const SVCPermissions permissions = useOriginalPermissions
+                                                                   ? link->getOriginalPermissions(true) : link->getPermissions(true);
+                                return (permissions & vClass) == vClass;
+                            });
+                            if (match != links.end()) {
+                                const MSLane* viaLane = (*match)->getViaLane();
+                                selected.second = viaLane == nullptr ? nullptr : &viaLane->getEdge();
+                                break;
+                            }
+                        }
+                    }
+                    result.push_back(selected);
                 }
             }
         }

@@ -977,6 +977,7 @@ protected:
     MSEdgeVector mySuccessors;
 
     MSConstEdgePairVector myViaSuccessors;
+    bool myHasAlternativeViaEdges = false;
 
     /// @brief The preceeding edges
     MSEdgeVector myPredecessors;

@@ -272,11 +272,20 @@ public:
 
     inline void updateViaCost(const E* const prev, const E* const e, const V* const v, double& time, double& effort, double& length) const {
         if (prev != nullptr) {
-            for (const std::pair<const E*, const E*>& follower : prev->getViaSuccessors()) {
-                if (follower.first == e) {
-                    updateViaEdgeCost(follower.second, v, time, effort, length);
-                    break;
+            const SUMOVehicleClass vClass = v == nullptr ? SVC_IGNORING : v->getVClass();
+            const bool ignoreTransient = v != nullptr && v->ignoreTransientPermissions();
+            const auto addViaCost = [&](const auto & followers) {
+                for (const auto& follower : followers) {
+                    if (follower.first == e) {
+                        updateViaEdgeCost(follower.second, v, time, effort, length);
+                        return true;
+                    }
                 }
+                return false;
+            };
+            if (!addViaCost(prev->getViaSuccessors(vClass, ignoreTransient)) && vClass != SVC_IGNORING) {
+                // Keep measuring an existing route if a turn is now closed to this class.
+                addViaCost(prev->getViaSuccessors());
             }
         }
         const double effortDelta = this->getEffort(e, v, time);

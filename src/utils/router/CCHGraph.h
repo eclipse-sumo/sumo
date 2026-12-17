@@ -41,6 +41,7 @@
 #pragma once
 #include <config.h>
 
+#include <algorithm>
 #include <cmath>
 #include <limits>
 #include <map>
@@ -177,14 +178,7 @@ public:
         myEdgeToArcs.resize(myEdgeToNode.size());
         for (unsigned a = 0; a < (unsigned)myArcHead.size(); a++) {
             myEdgeToArcs[myNodeToEdge[myArcHead[a]]->getNumericalID()].push_back(a);
-            const E* via = myArcVia[a];
-            while (via != nullptr && via->isInternal()) {
-                if (via->getNumericalID() >= 0 && via->getNumericalID() < (int)myEdgeToArcs.size()) {
-                    myEdgeToArcs[via->getNumericalID()].push_back(a);
-                }
-                const auto& vs = via->getViaSuccessors();
-                via = vs.empty() ? nullptr : vs.front().second;
-            }
+            rememberViaDependencies(a, myArcVia[a]);
         }
 
         // 3. TAZ member sets (query-time "phantom nodes"): successors for a
@@ -330,7 +324,15 @@ public:
                     || ((edgeOf(myArcHead[a])->getPermissions() & maskClass) == 0))) {
             return RoutingKit::inf_weight;
         }
-        return computeArcWeightRaw(a, effort, veh, time);
+        const E* via = myArcVia[a];
+        const auto classVia = myClassVia.find(maskClass);
+        if (classVia != myClassVia.end()) {
+            const auto alternative = classVia->second.find(a);
+            if (alternative != classVia->second.end()) {
+                via = alternative->second;
+            }
+        }
+        return computeArcWeightRaw(a, via, effort, veh, time);
     }
 
     /** @brief Fill a centisecond input-weight buffer for one vehicle class.
@@ -364,6 +366,7 @@ public:
      * primeClassMask: call only while no query is in flight. */
     void invalidateClassMasks() const {
         myArcPerm.assign(myArcPerm.size(), 0);
+        myClassVia.clear();
         myPrimedClasses = 0;
     }
 
@@ -397,21 +400,40 @@ private:
                 }
                 const auto it = myArcOf.find(std::make_pair(n, toNode));
                 if (it != myArcOf.end()) {
-                    myArcPerm[it->second] |= (SVCPermissions)vClass;
+                    const unsigned arc = it->second;
+                    myArcPerm[arc] |= (SVCPermissions)vClass;
+                    if (follower.second != myArcVia[arc]) {
+                        myClassVia[vClass].emplace(arc, follower.second);
+                        rememberViaDependencies(arc, follower.second);
+                    }
                 }
             }
         }
         myPrimedClasses |= (SVCPermissions)vClass;
     }
 
+    void rememberViaDependencies(unsigned arc, const E* via) const {
+        while (via != nullptr && via->isInternal()) {
+            const int id = via->getNumericalID();
+            if (id >= 0 && id < (int)myEdgeToArcs.size()) {
+                auto& arcs = myEdgeToArcs[id];
+                if (std::find(arcs.begin(), arcs.end(), arc) == arcs.end()) {
+                    arcs.push_back(arc);
+                }
+            }
+            const auto& successors = via->getViaSuccessors();
+            via = successors.empty() ? nullptr : successors.front().second;
+        }
+    }
+
     /** @brief The unmasked weight of one arc: via-chain effort + head-edge
      * effort, rounded to centiseconds and clamped below inf_weight (NaN /
      * inf / overflow become inf_weight = forbidden). */
-    unsigned computeArcWeightRaw(unsigned a, EffortOperation effort,
+    unsigned computeArcWeightRaw(unsigned a, const E* via, EffortOperation effort,
                                  const V* veh, double time) const {
         const E* to = myNodeToEdge[myArcHead[a]];
         const double bigEffort = (double)(RoutingKit::inf_weight - 1) / 100.0;
-        const double eff = viaChainEffort(myArcVia[a], effort, veh, time)
+        const double eff = viaChainEffort(via, effort, veh, time)
                            + effort(to, veh, time);
         if (!(eff < bigEffort)) {
             return RoutingKit::inf_weight;
@@ -437,9 +459,11 @@ private:
     mutable std::vector<SVCPermissions> myArcPerm;
     /// @brief the classes already primed into myArcPerm
     mutable SVCPermissions myPrimedClasses;
-    /// @brief edge numerical id -> arcs whose weight reads that edge (head +
-    /// folded via edges); the reverse image of computeArcWeightRaw's inputs
-    std::vector<std::vector<unsigned> > myEdgeToArcs;
+    /// @brief Overrides for arcs whose via edge differs for a vehicle class.
+    mutable std::map<SUMOVehicleClass, std::map<unsigned, const E*>> myClassVia;
+    /// @brief The arcs affected by an edge, including discovered class-specific via chains.
+    /// The dependency list retains all alternatives across permission changes.
+    mutable std::vector<std::vector<unsigned> > myEdgeToArcs;
     /// @brief TAZ-source connector edge -> its entry-edge road node ids
     std::map<const E*, std::vector<unsigned> > myTazSrcNodes;
     /// @brief TAZ-sink connector edge -> its exit-edge road node ids
