@@ -79,16 +79,16 @@
         <lane id=":west_end_0_0" index="0" allow="rail" speed="506.94" length="9.16" shape="591.66,0.00 594.84,0.23 596.05,0.92 595.28,2.08 592.53,3.70"/>
     </edge>
 
-    <edge id="-spur" from="spur_end" to="spur_begin" priority="-1" type="mainTrack" length="750.00" distance="-750.00">
+    <edge id="-spur" from="spur_end" to="spur_begin" priority="-1" type="mainTrack" routingType="2" length="750.00" distance="-750.00">
         <lane id="-spur_0" index="0" allow="rail" speed="13.89" length="750.00" shape="750.00,400.00 3.81,400.00"/>
     </edge>
-    <edge id="-west" from="west_end" to="west_begin" priority="-1" type="mainTrack" length="600.00" bidi="west" distance="-600.00">
+    <edge id="-west" from="west_end" to="west_begin" priority="-1" type="mainTrack" routingType="4" length="600.00" bidi="west" distance="-600.00">
         <lane id="-west_0" index="0" allow="rail" speed="13.89" length="600.00" shape="591.66,0.00 0.00,0.00"/>
     </edge>
-    <edge id="east" from="east_begin" to="east_end" priority="-1" type="mainTrack" length="600.00">
+    <edge id="east" from="east_begin" to="east_end" priority="-1" type="mainTrack" routingType="4" length="600.00">
         <lane id="east_0" index="0" allow="rail" speed="13.89" length="600.00" shape="0.00,200.00 600.00,200.00"/>
     </edge>
-    <edge id="isolated" from="isolated_begin" to="isolated_end" priority="-1" type="mainTrack" length="350.00">
+    <edge id="isolated" from="isolated_begin" to="isolated_end" priority="-1" type="mainTrack" routingType="4" length="350.00">
         <lane id="isolated_0" index="0" allow="rail" speed="13.89" length="350.00" shape="0.00,600.00 350.00,600.00"/>
     </edge>
     <edge id="railml_macro_A" from="railml_macro_A_entry" to="railml_macro_A_exit" priority="-1" type="railml.macro" length="200.00">
@@ -121,7 +121,7 @@
     <edge id="railml_macro_D_to_spur_end" from="railml_macro_D_exit" to="spur_end" priority="-1" type="railml.macro" length="0.01">
         <lane id="railml_macro_D_to_spur_end_0" index="0" allow="rail" speed="1000.00" length="0.10" shape="754.00,400.00 750.00,400.00"/>
     </edge>
-    <edge id="west" from="west_begin" to="west_end" priority="-1" type="mainTrack" length="600.00" bidi="-west">
+    <edge id="west" from="west_begin" to="west_end" priority="-1" type="mainTrack" routingType="4" length="600.00" bidi="-west">
         <lane id="west_0" index="0" allow="rail" speed="13.89" length="600.00" shape="0.00,0.00 591.66,0.00"/>
     </edge>
 

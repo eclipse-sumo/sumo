@@ -9,15 +9,15 @@
 -->
 
 <edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
-    <edge id="west" from="west_begin" to="west_end" shape="0.0,0.0 600.0,0.0" type="mainTrack" distance="0.0" length="600.0">
+    <edge id="west" from="west_begin" to="west_end" shape="0.0,0.0 600.0,0.0" type="mainTrack" routingType="4" distance="0.0" length="600.0">
     </edge>
-    <edge id="-west" from="west_end" to="west_begin" shape="600.0,0.0 0.0,0.0" type="mainTrack" distance="-600.0" length="600.0">
+    <edge id="-west" from="west_end" to="west_begin" shape="600.0,0.0 0.0,0.0" type="mainTrack" routingType="4" distance="-600.0" length="600.0">
     </edge>
-    <edge id="east" from="east_begin" to="east_end" shape="0.0,200.0 600.0,200.0" type="mainTrack" distance="0.0" length="600.0">
+    <edge id="east" from="east_begin" to="east_end" shape="0.0,200.0 600.0,200.0" type="mainTrack" routingType="4" distance="0.0" length="600.0">
     </edge>
-    <edge id="-spur" from="spur_end" to="spur_begin" shape="750.0,400.0 0.0,400.0" type="mainTrack" distance="-750.0" length="750.0">
+    <edge id="-spur" from="spur_end" to="spur_begin" shape="750.0,400.0 0.0,400.0" type="mainTrack" routingType="2" distance="-750.0" length="750.0">
     </edge>
-    <edge id="isolated" from="isolated_begin" to="isolated_end" shape="0.0,600.0 350.0,600.0" type="mainTrack" distance="0.0" length="350.0">
+    <edge id="isolated" from="isolated_begin" to="isolated_end" shape="0.0,600.0 350.0,600.0" type="mainTrack" routingType="4" distance="0.0" length="350.0">
     </edge>
     <edge id="railml_macro_A" from="railml_macro_A_entry" to="railml_macro_A_exit" type="railml.macro" speed="1000" length="200.0"/>
     <edge id="railml_macro_A_to_west_begin" from="railml_macro_A_exit" to="west_begin" type="railml.macro" speed="1000" length="0.01"/>
