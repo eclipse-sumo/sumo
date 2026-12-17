@@ -33,6 +33,9 @@
                     <derailers>
                         <derailer id="derailer" pos="500"/>
                     </derailers>
+                    <stopPosts>
+                        <stopPost id="stopPost" pos="125" dir="up" trainLength="200"/>
+                    </stopPosts>
                 </ocsElements>
             </track>
         </tracks>
