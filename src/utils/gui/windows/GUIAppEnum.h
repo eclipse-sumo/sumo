@@ -654,6 +654,8 @@ enum {
     MID_SIMPLE_VIEW_EXPORT,
     /// @brief For the import-from-file - button
     MID_SIMPLE_VIEW_IMPORT,
+    /// @brief For loading a recent settings file
+    MID_SIMPLE_VIEW_IMPORT_RECENT,
     /// @brief For the load-decals - button
     MID_SIMPLE_VIEW_LOAD_DECAL,
     /// @brief For the load-decals - button

@@ -237,6 +237,9 @@ public:
     /// @brief Called if the settings shall be read from a file
     long onCmdImportSetting(FXObject*, FXSelector, void* data);
 
+    /// @brief Called if a recent settings file shall be read
+    long onCmdImportRecentSetting(FXObject*, FXSelector, void* data);
+
     /// @brief Called when updating the button that allows to read settings from a file
     long onUpdImportSetting(FXObject*, FXSelector, void* data);
 
