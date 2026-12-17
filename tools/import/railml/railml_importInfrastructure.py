@@ -905,7 +905,7 @@ def writeParam(f, key, value):
 
 
 def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
-               speedChanges, splitIdOf, gradients):
+               speedChanges, splitIdOf, elementNames, gradients):
     splits = []
     # switches and crossings are referenced as nodes by connections of other tracks
     nodeSplits = set()
@@ -928,11 +928,7 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
 
         if track.trackTopology[0].connections[0].crossing:
             for crossing in track.trackTopology[0].connections[0].crossing:
-                connectionIDs = []
-                for c in crossing.connection:
-                    connectionIDs.append(c.id)
-                    connectionIDs.append(c.ref)
-                connectionIDs = tuple(sorted(connectionIDs))
+                connectionIDs = crossingKey(crossing)
                 if connectionIDs not in crossingIDs:
                     crossingIDs[connectionIDs] = crossing.id
                 crossingID = crossingIDs[connectionIDs]
@@ -1146,6 +1142,9 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
             if componentID in signalDir:
                 signalDir[split[1]] = signalDir[componentID]
                 break
+        name = next((elementNames[i] for i in [split[1]] + split[3] if i in elementNames), None)
+        if name:
+            split[2] += ' name=%s' % quoteattr(name)
 
     splits = [(pos, sId, attrs, ids) for pos, sId, attrs, ids in mergedSplits]
 
@@ -1187,6 +1186,26 @@ def getAllElements(e):
         for c in e.getChildList():
             for e in getAllElements(c):
                 yield e
+
+
+def crossingKey(crossing):
+    return tuple(sorted(i for c in crossing.connection for i in (c.id, c.ref)))
+
+
+def parseElementNames(options):
+    names = {}
+    crossings = {}
+    for infile in options.infile:
+        for track in parseTracks(infile, options):
+            for element in getAllElements(track):
+                if element.attr_name:
+                    names.setdefault(element.id, element.attr_name)
+            connections = track.trackTopology[0].connections
+            for crossing in (connections[0].crossing or []) if connections else []:
+                nodeID = crossings.setdefault(crossingKey(crossing), crossing.id)
+                if crossing.attr_name:
+                    names.setdefault(nodeID, crossing.attr_name)
+    return names
 
 
 def getNodeDistance(n, n2, nodePositions):
@@ -1410,6 +1429,7 @@ def main(options):
     ocps = parseOCPs(options)
     options.speedProfiles = parseSpeedProfiles(options)
     con2Node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation, midCons, blocked, crossingThrough, doubleCrossings, crossingCons = parseConnections(options)
+    elementNames = parseElementNames(options)
 
     useGeo = not options.noGeo and hasGeoData(options)
     vis = None
@@ -1438,6 +1458,8 @@ def main(options):
         splitIdOf = {} # (track, switch / crossing id) -> split id
         splitEdges = {} # (track, split id) -> {'up' | 'down': (edge before split, edge after split)}
         usedNodes = dict()  # id -> coord
+        nodeNames = dict()
+        nodeNamePriorities = dict()
         allSplits = dict()  # sId -> coord
         splitComponents = dict() # sId -> merged ids
         trackSpeeds = dict()  # (track, 'up' | 'down') -> (first edge, has speed at start, speed at end)
@@ -1449,6 +1471,11 @@ def main(options):
         origTrack = dict()  # edgeID -> trackID
         trackEnds = dict()  # (trackID, "begin" | "end") -> (nodeID, edge arriving at the node, edge leaving the node)
         detectors = []
+
+        def setNodeName(nodeID, name, priority):
+            if name and priority > nodeNamePriorities.get(nodeID, -1):
+                nodeNames[nodeID] = name
+                nodeNamePriorities[nodeID] = priority
 
         for infile in options.infile:
             for track in parseTracks(infile, options):
@@ -1587,6 +1614,14 @@ def main(options):
                 if toNode not in usedNodes or toNode == trackEnd.id:
                     usedNodes[toNode] = shape[-1]
 
+                for terminal, nodeID in ((trackBegin, fromNode), (trackEnd, toNode)):
+                    setNodeName(nodeID, elementNames.get(terminal.id), 0)
+                    connections = track.trackTopology[0].connections
+                    for elements in ([connections[0].switch, connections[0].crossing] if connections else []):
+                        for element in elements or []:
+                            if float(element.pos) == float(terminal.pos):
+                                setNodeName(nodeID, elementNames.get(element.id), 2)
+
                 closures = getClosures(track, options)
                 ftmp = StringIO()
                 signalDir = dict()  # id -> dir
@@ -1603,7 +1638,7 @@ def main(options):
                 try:
                     splits = findSplits(options, track, posCoords, ftmp, fpoi, fnod,
                                         useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
-                                        speedChanges, splitIdOf, gradients)
+                                        speedChanges, splitIdOf, elementNames, gradients)
                     if mileageChanges:
                         splitIDs = {pos: ids for pos, _, _, ids in splits}
                         for pos, change in mileageChanges.items():
@@ -1616,6 +1651,12 @@ def main(options):
                         coord = shape[0] if pos == 0 else None
                         allSplits[sId] = coord
                         splitComponents[sId] = ids
+                        if pos in (float(trackBegin.pos), float(trackEnd.pos)):
+                            nodeID = fromNode if pos == float(trackBegin.pos) else toNode
+                            for componentID in ids:
+                                if componentID in elementNames:
+                                    setNodeName(nodeID, elementNames[componentID], 1)
+                                    break
                 except TypeError as e:
                     print("Error on parsing splits for track %s in file %s (%s)" %
                           (track.id, infile, e), file=sys.stderr)
@@ -1893,7 +1934,8 @@ def main(options):
             if nodeID in jumpNodes:
                 # avoid strange junction shapes when attaching to jump edges at arbitrary angle
                 shape = ' shape="%s,%s %s,%s"' % (*coord, *coord)
-            fnod.write('    <node id="%s" x="%s" y="%s"%s/>\n' % (nodeID, coord[0], coord[1], shape))
+            name = ' name=%s' % quoteattr(nodeNames[nodeID]) if nodeID in nodeNames else ''
+            fnod.write('    <node id="%s" x="%s" y="%s"%s%s/>\n' % (nodeID, coord[0], coord[1], shape, name))
 
         writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
                                  midCons, splitIdOf, splitEdges, blocked, crossingThrough,

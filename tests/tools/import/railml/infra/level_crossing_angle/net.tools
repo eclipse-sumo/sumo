@@ -125,7 +125,7 @@
         <lane id="rail.80_0" index="0" allow="rail" speed="13.89" length="124.62" shape="90.68,0.00 215.30,0.00"/>
     </edge>
 
-    <junction id="oblique" type="rail_crossing" x="80.00" y="0.00" incLanes="-rail.80_0 -oblique_roadB_0 rail_0 -oblique_roadA_0" intLanes=":oblique_0_0 :oblique_1_0 :oblique_2_0 :oblique_3_0" shape="90.68,1.60 90.68,-1.60 90.48,-2.35 87.28,-7.89 83.75,-5.77 81.07,-4.15 78.78,-2.96 76.37,-2.17 73.38,-1.74 69.32,-1.60 69.32,1.60 69.52,2.35 72.72,7.89 76.25,5.77 78.93,4.15 81.22,2.96 83.63,2.17 86.62,1.74">
+    <junction id="oblique" type="rail_crossing" x="80.00" y="0.00" incLanes="-rail.80_0 -oblique_roadB_0 rail_0 -oblique_roadA_0" intLanes=":oblique_0_0 :oblique_1_0 :oblique_2_0 :oblique_3_0" shape="90.68,1.60 90.68,-1.60 90.48,-2.35 87.28,-7.89 83.75,-5.77 81.07,-4.15 78.78,-2.96 76.37,-2.17 73.38,-1.74 69.32,-1.60 69.32,1.60 69.52,2.35 72.72,7.89 76.25,5.77 78.93,4.15 81.22,2.96 83.63,2.17 86.62,1.74" name="Oblique">
         <request index="0" response="0000" foes="1010" cont="0"/>
         <request index="1" response="0101" foes="0101" cont="0"/>
         <request index="2" response="0000" foes="1010" cont="0"/>
@@ -137,7 +137,7 @@
     <junction id="oblique_sideB" type="priority" x="166.60" y="-50.00" incLanes="oblique_roadB_0" intLanes=":oblique_sideB_0_0" shape="166.60,-50.00 165.00,-52.77 166.60,-50.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="perpendicular" type="rail_crossing" x="220.00" y="0.00" incLanes="-perpendicular_roadB_0 -rail_0 -perpendicular_roadA_0 rail.80_0" intLanes=":perpendicular_0_0 :perpendicular_1_0 :perpendicular_2_0 :perpendicular_3_0" shape="216.80,3.10 223.20,3.10 223.37,2.27 223.57,1.97 223.87,1.77 224.24,1.64 224.70,1.60 224.70,-1.60 223.87,-1.77 223.57,-1.98 223.37,-2.27 223.24,-2.64 223.20,-3.10 216.80,-3.10 216.63,-2.27 216.43,-1.97 216.13,-1.77 215.76,-1.64 215.30,-1.60 215.30,1.60 216.13,1.77 216.43,1.98 216.63,2.27 216.76,2.64">
+    <junction id="perpendicular" type="rail_crossing" x="220.00" y="0.00" incLanes="-perpendicular_roadB_0 -rail_0 -perpendicular_roadA_0 rail.80_0" intLanes=":perpendicular_0_0 :perpendicular_1_0 :perpendicular_2_0 :perpendicular_3_0" shape="216.80,3.10 223.20,3.10 223.37,2.27 223.57,1.97 223.87,1.77 224.24,1.64 224.70,1.60 224.70,-1.60 223.87,-1.77 223.57,-1.98 223.37,-2.27 223.24,-2.64 223.20,-3.10 216.80,-3.10 216.63,-2.27 216.43,-1.97 216.13,-1.77 215.76,-1.64 215.30,-1.60 215.30,1.60 216.13,1.77 216.43,1.98 216.63,2.27 216.76,2.64" name="Perpendicular">
         <request index="0" response="0000" foes="1010" cont="0"/>
         <request index="1" response="0101" foes="0101" cont="0"/>
         <request index="2" response="0000" foes="1010" cont="0"/>
