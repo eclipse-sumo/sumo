@@ -887,7 +887,7 @@ def writeParam(f, key, value):
 
 
 def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
-               speedChanges, splitIdOf):
+               speedChanges, splitIdOf, elementNames):
     splits = []
     # switches and crossings are referenced as nodes by connections of other tracks
     nodeSplits = set()
@@ -910,11 +910,7 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
 
         if track.trackTopology[0].connections[0].crossing:
             for crossing in track.trackTopology[0].connections[0].crossing:
-                connectionIDs = []
-                for c in crossing.connection:
-                    connectionIDs.append(c.id)
-                    connectionIDs.append(c.ref)
-                connectionIDs = tuple(sorted(connectionIDs))
+                connectionIDs = crossingKey(crossing)
                 if connectionIDs not in crossingIDs:
                     crossingIDs[connectionIDs] = crossing.id
                 crossingID = crossingIDs[connectionIDs]
@@ -1002,7 +998,7 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
                           (speed, speedChange.pos, track.id), file=sys.stderr)
                     continue
                 if not options.noSpeeds:
-                    if speeds and speed != speeds[-1] or not speeds and pos != (beginPos if d == 'up' else endPos):
+                    if speeds and formatSpeed(speed) != formatSpeed(speeds[-1]) or not speeds and pos != (beginPos if d == 'up' else endPos):
                         # only split if the speed changes in this direction
                         # (the speed at the start of the track is set on the edge itself)
                         splits.append((pos, speedChange.id, ""))
@@ -1126,6 +1122,9 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
             if componentID in signalDir:
                 signalDir[split[1]] = signalDir[componentID]
                 break
+        name = next((elementNames[i] for i in [split[1]] + split[3] if i in elementNames), None)
+        if name:
+            split[2] += ' name=%s' % quoteattr(name)
 
     splits = [(pos, sId, attrs, ids) for pos, sId, attrs, ids in mergedSplits]
 
@@ -1169,6 +1168,26 @@ def getAllElements(e):
                 yield e
 
 
+def crossingKey(crossing):
+    return tuple(sorted(i for c in crossing.connection for i in (c.id, c.ref)))
+
+
+def parseElementNames(options):
+    names = {}
+    crossings = {}
+    for infile in options.infile:
+        for track in parseTracks(infile, options):
+            for element in getAllElements(track):
+                if element.attr_name:
+                    names.setdefault(element.id, element.attr_name)
+            connections = track.trackTopology[0].connections
+            for crossing in (connections[0].crossing or []) if connections else []:
+                nodeID = crossings.setdefault(crossingKey(crossing), crossing.id)
+                if crossing.attr_name:
+                    names.setdefault(nodeID, crossing.attr_name)
+    return names
+
+
 def getNodeDistance(n, n2, nodePositions):
     if n in nodePositions and n2 in nodePositions:
         return euclidean(nodePositions[n], nodePositions[n2])
@@ -1193,6 +1212,7 @@ def getMileageChanges(topology):
 def getMileageAnchors(trackBegin, trackEnd, changes):
     boundaries = [trackBegin] + [changes[pos] for pos in sorted(changes)] + [trackEnd]
     forward, backward = {}, {}
+    signs = {}  # section start pos -> direction of the kilometrage (+1 raising, -1 falling)
     sign = 1
     for left, right in zip(boundaries, boundaries[1:]):
         leftPos, rightPos = float(left.pos), float(right.pos)
@@ -1210,10 +1230,11 @@ def getMileageAnchors(trackBegin, trackEnd, changes):
             leftMileage = rightMileage - sign * (rightPos - leftPos)
         if rightMileage is None:
             rightMileage = leftMileage + sign * (rightPos - leftPos)
+        signs[leftPos] = sign
         forward[leftPos] = sign * leftMileage
         # Reverse positions increase when travelling towards the track start.
         backward[-rightPos] = -sign * rightMileage
-    return forward, backward
+    return forward, backward, signs
 
 
 def getSplitDistances(start, positions, anchors):
@@ -1294,6 +1315,8 @@ def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale)
         fpoi.write('    <poi %s %s="%s" %s="%s" %s%s/>\n' %
                    (attrs, poiAttrs[0], coord[0], poiAttrs[1], coord[1], markerStyle(kind), name))
 
+def formatSpeed(speed):
+    return ' speed="%.2f"' % (speed / 3.6) if speed is not None else None
 
 def getSpeedAttr(changes, pos, down, firstEdgeID=None):
     """speed attribute valid after pos in driving direction (changes: [(pos, speed in km/h), ...]);
@@ -1307,7 +1330,7 @@ def getSpeedAttr(changes, pos, down, firstEdgeID=None):
         speed = max(passed)[1] if passed else None
     if speed is None:
         return ' speed="@INHERIT:%s@"' % firstEdgeID if passed else ''
-    return ' speed="%.2f"' % (speed / 3.6)
+    return formatSpeed(speed)
 
 
 def getStartSpeedAttr(options, changes, pos, down, trackSpeeds, key, edgeID):
@@ -1354,7 +1377,7 @@ def resolveInheritedSpeeds(options, trackSpeeds, con2End, conRefs, endTerminalCo
         if not hasStart:
             pred = predecessor(key)
             speed = entrySpeed(pred, {key}) if pred is not None else None
-            inherited[edgeID] = ' speed="%.2f"' % (speed / 3.6) if speed is not None else ''
+            inherited[edgeID] = formatSpeed(speed) if speed is not None else ''
     if not inherited:
         return
     with sumolib.openz(options.edg, 'r') as fin:
@@ -1388,6 +1411,7 @@ def main(options):
     ocps = parseOCPs(options)
     options.speedProfiles = parseSpeedProfiles(options)
     con2Node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation, midCons, blocked, crossingThrough, doubleCrossings, crossingCons = parseConnections(options)
+    elementNames = parseElementNames(options)
 
     useGeo = not options.noGeo and hasGeoData(options)
     vis = None
@@ -1416,6 +1440,8 @@ def main(options):
         splitIdOf = {} # (track, switch / crossing id) -> split id
         splitEdges = {} # (track, split id) -> {'up' | 'down': (edge before split, edge after split)}
         usedNodes = dict()  # id -> coord
+        nodeNames = dict()
+        nodeNamePriorities = dict()
         allSplits = dict()  # sId -> coord
         splitComponents = dict() # sId -> merged ids
         trackSpeeds = dict()  # (track, 'up' | 'down') -> (first edge, has speed at start, speed at end)
@@ -1427,6 +1453,11 @@ def main(options):
         origTrack = dict()  # edgeID -> trackID
         trackEnds = dict()  # (trackID, "begin" | "end") -> (nodeID, edge arriving at the node, edge leaving the node)
         detectors = []
+
+        def setNodeName(nodeID, name, priority):
+            if name and priority > nodeNamePriorities.get(nodeID, -1):
+                nodeNames[nodeID] = name
+                nodeNamePriorities[nodeID] = priority
 
         for infile in options.infile:
             for track in parseTracks(infile, options):
@@ -1460,7 +1491,7 @@ def main(options):
                 trackEnd = topology.trackEnd[0]
                 mileageChanges = getMileageChanges(topology)
                 if mileageChanges:
-                    forwardAnchors, backwardAnchors = getMileageAnchors(trackBegin, trackEnd, mileageChanges)
+                    forwardAnchors, backwardAnchors, mileageSigns = getMileageAnchors(trackBegin, trackEnd, mileageChanges)
 
                 kilometrage = None
                 startOffset = float(trackBegin.pos)
@@ -1482,9 +1513,11 @@ def main(options):
                         kilometrageSign = -1
                     if kilometrageLength is not None or trackBegin.absDir in ('raising', 'falling'):
                         kilometrage = kilometrageSign * startMileage
-                    if kilometrageLength is not None and length != kilometrageSign * kilometrageLength:
-                        print("Kilometrage jump for track %s (length=%s, kilometrageLength=%s)" %
-                              (track.id, length, kilometrageLength), file=sys.stderr)
+                    if kilometrageLength is not None and abs(length - kilometrageSign * kilometrageLength) > 0.5:
+                        if not mileageChanges:
+                            # jumps declared as mileageChange are handled and need no warning
+                            print("Kilometrage jump for track %s (length=%s, kilometrageLength=%s)" %
+                                  (track.id, length, kilometrageLength), file=sys.stderr)
                         # avoid shape errors due to jump
                         if not useGeo and vis is None:
                             trackEnd.absPos = startMileage + kilometrageSign * length
@@ -1563,13 +1596,22 @@ def main(options):
                 if toNode not in usedNodes or toNode == trackEnd.id:
                     usedNodes[toNode] = shape[-1]
 
+                for terminal, nodeID in ((trackBegin, fromNode), (trackEnd, toNode)):
+                    setNodeName(nodeID, elementNames.get(terminal.id), 0)
+                    connections = track.trackTopology[0].connections
+                    for elements in ([connections[0].switch, connections[0].crossing] if connections else []):
+                        for element in elements or []:
+                            if float(element.pos) == float(terminal.pos):
+                                setNodeName(nodeID, elementNames.get(element.id), 2)
+
                 closures = getClosures(track, options)
                 ftmp = StringIO()
                 signalDir = dict()  # id -> dir
                 speedChanges = defaultdict(list)  # dir -> [(pos, speed), ...]
                 try:
                     splits = findSplits(options, track, posCoords, ftmp, fpoi, fnod,
-                                        useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir, speedChanges, splitIdOf)
+                                        useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir, speedChanges, splitIdOf,
+                                        elementNames)
                     if mileageChanges:
                         splitIDs = {pos: ids for pos, _, _, ids in splits}
                         for pos, change in mileageChanges.items():
@@ -1582,6 +1624,12 @@ def main(options):
                         coord = shape[0] if pos == 0 else None
                         allSplits[sId] = coord
                         splitComponents[sId] = ids
+                        if pos in (float(trackBegin.pos), float(trackEnd.pos)):
+                            nodeID = fromNode if pos == float(trackBegin.pos) else toNode
+                            for componentID in ids:
+                                if componentID in elementNames:
+                                    setNodeName(nodeID, elementNames[componentID], 1)
+                                    break
                 except TypeError as e:
                     print("Error on parsing splits for track %s in file %s (%s)" %
                           (track.id, infile, e), file=sys.stderr)
@@ -1774,14 +1822,18 @@ def main(options):
                                         params.append(('km', crossSection.absPos))
 
                                 trainStops = []
+                                stopSign = kilometrageSign
+                                if mileageChanges:
+                                    # the kilometrage direction may change at a mileageChange
+                                    stopSign = mileageSigns[max(p for p in mileageSigns if p <= endPos + startOffset)]
                                 stopID = "%s@%s" % (track.id, crossSection.ocpRef)
                                 if writeUp:
                                     stopPos = getStopPositions(options, track, "up", endPos)
-                                    trainStops.append((stopID, track.id, stopPos, kilometrageSign))
+                                    trainStops.append((stopID, track.id, stopPos, stopSign))
                                 if writeDown:
                                     stopPos = getStopPositions(options, track, "down", endPos)
                                     trainStops.append(("-" + stopID, "-" + track.id, stopPos,
-                                                       -kilometrageSign))
+                                                       -stopSign))
                                 # block posts get a different color than regular stops
                                 stopColor = ' color="orange"' if ocpType not in STOP_OCPS else ''
                                 for stopID, edge, endPos, kmSign in trainStops:
@@ -1851,7 +1903,8 @@ def main(options):
             if nodeID in jumpNodes:
                 # avoid strange junction shapes when attaching to jump edges at arbitrary angle
                 shape = ' shape="%s,%s %s,%s"' % (*coord, *coord)
-            fnod.write('    <node id="%s" x="%s" y="%s"%s/>\n' % (nodeID, coord[0], coord[1], shape))
+            name = ' name=%s' % quoteattr(nodeNames[nodeID]) if nodeID in nodeNames else ''
+            fnod.write('    <node id="%s" x="%s" y="%s"%s%s/>\n' % (nodeID, coord[0], coord[1], shape, name))
 
         writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
                                  midCons, splitIdOf, splitEdges, blocked, crossingThrough,
