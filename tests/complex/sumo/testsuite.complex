@@ -37,6 +37,9 @@ extended
 # testing sumo binary xml
 binary
 
+# compare local SUMO build archives
+performance_history
+
 # letting 25 vehicles drive in a circle and plot their speeds
 speedMap
 

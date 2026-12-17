@@ -1,0 +1,4 @@
+versions:
+non-negative CPU time: False
+zero repeats rejected: False
+failed simulation rejected: False
