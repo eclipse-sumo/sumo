@@ -1,0 +1,5 @@
+detector 29.4
+before loading state [(31.0, 0.161), (32.0, 0.261), (33.0, 0.361), (34.0, 0.461), (35.0, 0.06)]
+after loading state [(31.0, 0.161), (32.0, 0.261), (33.0, 0.361), (34.0, 0.461), (35.0, 0.06)]
+after removal 0.161
+after shortening 0.361
