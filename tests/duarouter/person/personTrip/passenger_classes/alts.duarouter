@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-13T05:13:06.322159+00:00 by Eclipse SUMO duarouter v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
+
+    <input>
+        <net-file value="input_net.net.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <output-file value="routes.rou.xml"/>
+        <write-license value="true"/>
+        <write-costs value="true"/>
+    </output>
+
+    <report>
+        <xml-validation value="never"/>
+        <no-step-log value="true"/>
+    </report>
+
+</duarouterConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="public" depart="0.00">
+        <stop busStop="beg_0" duration="1.00"/>
+        <personTrip from="beg" to="end" modes="public" departPos="250.00" arrivalPos="250.00" busStop="end_0" walkFactor="0.75" costs="79.00"/>
+    </person>
+    <vType id="staff" maxSpeed="1.40" vClass="custom1"/>
+    <person id="staff" type="staff" depart="0.00">
+        <stop busStop="beg_0" duration="1.00"/>
+        <personTrip from="beg" to="end" modes="public" departPos="250.00" arrivalPos="250.00" busStop="end_0" walkFactor="0.75" costs="59.00"/>
+    </person>
+    <person id="late" depart="45.00">
+        <stop busStop="beg_0" duration="1.00"/>
+        <personTrip from="beg" to="end" modes="public" departPos="250.00" arrivalPos="250.00" busStop="end_0" walkFactor="0.75" costs="74.00"/>
+    </person>
+</routes>

@@ -342,7 +342,7 @@ def _plan_osm_vehicles(options, map_routes, gtfs_data, trip_list, shapes_dict, s
             key = row.trip_id, main_shape
             if key not in stop_plans:
                 edges = map_routes[main_shape][1]
-                stop_list = gtfs_data.iloc[stop_rows.get(row.trip_id, [])].sort_values("stop_sequence")
+                stop_list = gtfs_data.take(stop_rows.get(row.trip_id, ())).sort_values("stop_sequence")
                 positions = [edges.index(edge) for edge in stop_list.edge_id if edge in edges]
                 if len(positions) < options.minStops:
                     stop_plans[key] = None
@@ -429,7 +429,7 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
         shapes_written = set()
 
         for day, row, main_shape, line_trip, first_edge, last_edge in vehicles:
-            stop_list = gtfs_data.iloc[stop_rows.get(row.trip_id, [])].sort_values("stop_sequence")
+            stop_list = gtfs_data.take(stop_rows.get(row.trip_id, ())).sort_values("stop_sequence")
             stops = tuple(stop_list.itertuples())
             last_sequence = stop_list.stop_sequence.max()
             _, edges_list, color = map_routes[main_shape]

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-09T14:57:52.180412+01:00 by Eclipse SUMO sumo v1_29_0+0119-4f37ac3bc8f
+<!-- generated on 2026-12-10T14:01:49.007372+01:00 by Eclipse SUMO sumo v1_29_0+0139-7524b6b823a
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -52,28 +52,28 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <weights xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
     <interval id="device.rerouting" begin="0.00" end="100.00">
-        <edge id=":C_0" traveltime="0.36"/>
-        <edge id=":C_1" traveltime="1.16"/>
-        <edge id=":C_3" traveltime="0.46"/>
-        <edge id=":C_4" traveltime="0.17"/>
+        <edge id=":C_0" traveltime="16.86"/>
+        <edge id=":C_1" traveltime="17.66"/>
+        <edge id=":C_3" traveltime="11.96"/>
+        <edge id=":C_4" traveltime="11.67"/>
         <edge id=":C_20" traveltime="2.16"/>
         <edge id=":C_21" traveltime="5.17"/>
-        <edge id=":C_5" traveltime="0.36"/>
-        <edge id=":C_6" traveltime="1.16"/>
-        <edge id=":C_8" traveltime="0.46"/>
-        <edge id=":C_9" traveltime="0.17"/>
+        <edge id=":C_5" traveltime="16.86"/>
+        <edge id=":C_6" traveltime="17.66"/>
+        <edge id=":C_8" traveltime="11.96"/>
+        <edge id=":C_9" traveltime="11.67"/>
         <edge id=":C_22" traveltime="2.16"/>
         <edge id=":C_23" traveltime="5.17"/>
-        <edge id=":C_10" traveltime="0.36"/>
-        <edge id=":C_11" traveltime="1.16"/>
-        <edge id=":C_13" traveltime="0.46"/>
-        <edge id=":C_14" traveltime="0.17"/>
+        <edge id=":C_10" traveltime="16.86"/>
+        <edge id=":C_11" traveltime="17.66"/>
+        <edge id=":C_13" traveltime="11.96"/>
+        <edge id=":C_14" traveltime="11.67"/>
         <edge id=":C_24" traveltime="2.16"/>
         <edge id=":C_25" traveltime="5.17"/>
-        <edge id=":C_15" traveltime="0.36"/>
-        <edge id=":C_16" traveltime="1.16"/>
-        <edge id=":C_18" traveltime="0.46"/>
-        <edge id=":C_19" traveltime="0.17"/>
+        <edge id=":C_15" traveltime="16.86"/>
+        <edge id=":C_16" traveltime="17.66"/>
+        <edge id=":C_18" traveltime="11.96"/>
+        <edge id=":C_19" traveltime="11.67"/>
         <edge id=":C_26" traveltime="2.16"/>
         <edge id=":C_27" traveltime="5.17"/>
         <edge id=":E_0" traveltime="0.35"/>

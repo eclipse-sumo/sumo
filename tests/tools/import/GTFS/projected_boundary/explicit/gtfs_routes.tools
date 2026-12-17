@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15 22:59:17.916279 by Eclipse SUMO gtfs2pt.py v1.29.0-0000000000
+<configuration>
+    <gtfs value="gtfs.zip"/>
+    <merged-csv-output value="merged.csv"/>
+    <date value="20201111"/>
+    <modes value="bus"/>
+    <bbox value="10.51312154598265,52.26177891265661,10.526259205632089,52.26901497112594"/>
+    <network value="net2.net.xml"/>
+    <radius value="500.0"/>
+    <bulk-prefix value=""/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="t" edges="22978949#0 54684975#0 54684975#11 23386846#0 37983000 28381788 28509534#0 28509534#1 28509707#0 307200571 395003741#0 8107410#0 150851273#0 150851273#1 379981942 8078943#0 31949138#0 32269755#2 32269755#4 320399276 320399275#0 320399275#3 320399274#0 8118971#0">
+        <stop busStop="t.0" duration="10" until="0"/> <!-- Inside South -->
+        <stop busStop="t.1" duration="10" until="60"/> <!-- Inside -->
+        <stop busStop="t.2" duration="10" until="120"/> <!-- Inside North -->
+        <stop busStop="t.3" duration="10" until="180"/> <!-- Outside -->
+    </route>
+    <vehicle id="t.0" route="t" type="bus" depart="28790" line="1">
+        <param key="gtfs.route_name" value="1"/>
+        <param key="gtfs.trip_headsign" value="Test"/>
+    </vehicle>
+</routes>
