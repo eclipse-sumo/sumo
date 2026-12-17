@@ -26,6 +26,7 @@ import subprocess
 from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from datetime import datetime, timedelta
+from functools import lru_cache
 import pyproj
 import math
 import re
@@ -1279,6 +1280,49 @@ def interpolateTrackPosition(pos, positions, coords):
     return tuple(start + fraction * (end - start) for start, end in zip(coords[index - 1], coords[index]))
 
 
+@lru_cache(maxsize=None)
+def getVerticalCRS(code):
+    crs = pyproj.CRS.from_user_input(code)
+    if not crs.is_vertical or crs.is_compound:
+        raise ValueError("expected a vertical coordinate system")
+    axis = crs.axis_info[0]
+    return crs.datum.name, axis.unit_conversion_factor * (-1 if axis.direction == "down" else 1)
+
+
+def getGeoTrackShape(track, posCoords, geoMappings):
+    heights = {}
+    datums = set()
+    for (pos, _), mapping in zip(posCoords, geoMappings):
+        geoCoord = mapping.geoCoord[0]
+        coord = geoCoord.coord.split()
+        height = geoCoord.extraHeight
+        if height is None and len(coord) >= 3:
+            height = coord[2]
+        if height is None:
+            continue
+        height = float(height)
+        if not math.isfinite(height):
+            continue
+        if geoCoord.heightEpsgCode:
+            try:
+                datum, factor = getVerticalCRS(geoCoord.heightEpsgCode)
+            except (ValueError, pyproj.exceptions.CRSError):
+                print("Cannot read height at geoMapping '%s' in track '%s': invalid vertical CRS '%s'." %
+                      (mapping.id, track.id, geoCoord.heightEpsgCode), file=sys.stderr)
+                continue
+            datums.add(datum)
+            height *= factor
+        heights[pos] = (height,)
+
+    if len(datums) > 1:
+        print("Ignoring heights in track '%s' with multiple vertical datums." % track.id, file=sys.stderr)
+    elif heights:
+        # Fill unsurveyed shape points along the track's linear reference.
+        positions, values = zip(*sorted(heights.items()))
+        return [coord + interpolateTrackPosition(pos, positions, values) for pos, coord in posCoords]
+    return [coord for _, coord in posCoords]
+
+
 def getTrackEquipment(track):
     if track.trackElements and track.trackElements[0].tunnels:
         for tunnel in track.trackElements[0].tunnels[0].tunnel or []:
@@ -1554,10 +1598,11 @@ def main(options):
                 shape = []  # edge shape
                 posCoords = []  # reference point for computing orthogonal shapes (roads & rivers)
                 if useGeo:
-                    for geoMapping in track.trackElements[0].geoMappings[0].geoMapping:
+                    geoMappings = track.trackElements[0].geoMappings[0].geoMapping
+                    for geoMapping in geoMappings:
                         lonLat = getCoordinate(geoMapping, options.scale, useGeo, trackOffset)
-                        shape.append(lonLat)
                         posCoords.append((float(geoMapping.pos), lonLat))
+                    shape = getGeoTrackShape(track, posCoords, geoMappings)
                     posCoords.sort()
                 elif vis is not None:
                     for te in getAllElements(track):
@@ -1580,7 +1625,7 @@ def main(options):
                         xy = getCoordinate(elem, options.scale, useGeo, trackOffset)
                         shape.append(xy)
                         posCoords.append((float(elem.pos), xy))
-                if shape == [] or shape == [(0, 0)]:
+                if not shape or (len(shape) == 1 and shape[0][:2] == (0, 0)):
                     print("Ignoring track %s with invalid shape in file %s." %
                           (track.id, infile), file=sys.stderr)
                     continue
@@ -1935,7 +1980,7 @@ def main(options):
                 coord = allSplits.get(nodeID, coord)
                 if coord is None:
                     continue
-            shape = ''
+            shape = ' z="%s"' % coord[2] if len(coord) == 3 else ''
             if nodeID in jumpNodes:
                 # avoid strange junction shapes when attaching to jump edges at arbitrary angle
                 shape = ' shape="%s,%s %s,%s"' % (*coord, *coord)
