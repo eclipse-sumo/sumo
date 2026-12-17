@@ -372,7 +372,7 @@ def getCoordinate(element, scale, useGeo, trackOffset, vis=None, posCoords=()):
             previousPos, previousCoord = nextPos, nextCoord
         return previousCoord
     if vis is not None:
-        return vis[element.id]
+        return vis.get(element.id)
     xOffset, yOffset, kilometrageSign = trackOffset
     if element.absPos is None:
         element.absPos = xOffset + kilometrageSign * float(element.pos)
@@ -1152,7 +1152,8 @@ def parseTrackVis(options):
                 te.append(tev.ref)
                 if tev.position:
                     pos = tev.position[0]
-                    nodePositions[tev.ref] = (options.scale * float(pos.x), options.scale * float(pos.y))
+                    if pos.x is not None and pos.y is not None:
+                        nodePositions[tev.ref] = (options.scale * float(pos.x), options.scale * float(pos.y))
             trackElementIDs[tr.ref] = te
     if not nodePositions:
         return None, None

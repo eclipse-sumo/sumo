@@ -20,6 +20,11 @@
                     <levelCrossings>
                         <levelCrossing id="road" pos="60" protection="lights"/>
                     </levelCrossings>
+                    <bridges>
+                        <brigde id="bridge" pos="70">
+                            <crossedElements><crossedElement type="river"/></crossedElements>
+                        </brigde>
+                    </bridges>
                 </trackElements>
                 <ocsElements>
                     <signals><signal id="signal" pos="50" dir="up" type="main"/></signals>
@@ -40,13 +45,25 @@
                     <signals><signal id="singleSignal" pos="50" dir="up" type="main"/></signals>
                 </ocsElements>
             </track>
+            <track id="isolated">
+                <trackTopology>
+                    <trackBegin id="isolatedBegin" pos="0"/>
+                    <trackEnd id="isolatedEnd" pos="100"/>
+                </trackTopology>
+                <ocsElements>
+                    <signals><signal id="isolatedSignal" pos="25" dir="up" type="main"/></signals>
+                </ocsElements>
+            </track>
         </tracks>
     </infrastructure>
     <visualization>
         <trackVis ref="main">
             <trackElementVis ref="anchor1"><position x="20" y="10"/></trackElementVis>
             <trackElementVis ref="anchor2"><position x="80" y="40"/></trackElementVis>
+            <trackElementVis ref="signal"/>
+            <trackElementVis ref="road"><position x="60"/></trackElementVis>
         </trackVis>
+        <trackVis ref="branch"/>
         <trackVis ref="single">
             <trackElementVis ref="singleSignal"><position x="50" y="100"/></trackElementVis>
         </trackVis>
