@@ -18,6 +18,7 @@ no_waypoints
 
 # distance (kilometrage) is defined at the start of an edge in driving direction
 kilometrage
+mileage_changes
 
 # tunnels and track equipment annotations
 equipment
