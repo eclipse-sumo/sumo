@@ -1,6 +1,5 @@
 <additional>
     <timedEvent type="SaveTLSSwitchStates" source="0" dest="tls_state_switch.xml"/>
-    <inductionLoop id="loop" lane="3si_1" pos="210" file="NUL" freq="300"/>
     <tlLogic id="0" type="actuated" programID="a" offset="0">
         <phase duration="33" minDur="33" maxDur="50" state="GGggrrrrGGggrrrr"/>
         <phase duration="3" state="yyggrrrryyggrrrr"/>
@@ -10,6 +9,5 @@
         <phase duration="3" state="rrrryyggrrrryygg"/>
         <phase duration="6" state="rrrrrrGGrrrrrrGG"/>
         <phase duration="3" state="rrrrrryyrrrrrryy"/>
-        <param key="3si_1" value="loop"/>
     </tlLogic>
 </additional>
