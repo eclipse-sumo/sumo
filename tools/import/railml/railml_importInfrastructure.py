@@ -998,7 +998,7 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
                           (speed, speedChange.pos, track.id), file=sys.stderr)
                     continue
                 if not options.noSpeeds:
-                    if speeds and speed != speeds[-1] or not speeds and pos != (beginPos if d == 'up' else endPos):
+                    if speeds and formatSpeed(speed) != formatSpeed(speeds[-1]) or not speeds and pos != (beginPos if d == 'up' else endPos):
                         # only split if the speed changes in this direction
                         # (the speed at the start of the track is set on the edge itself)
                         splits.append((pos, speedChange.id, ""))
@@ -1315,6 +1315,8 @@ def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale)
         fpoi.write('    <poi %s %s="%s" %s="%s" %s%s/>\n' %
                    (attrs, poiAttrs[0], coord[0], poiAttrs[1], coord[1], markerStyle(kind), name))
 
+def formatSpeed(speed):
+    return ' speed="%.2f"' % (speed / 3.6) if speed is not None else None
 
 def getSpeedAttr(changes, pos, down, firstEdgeID=None):
     """speed attribute valid after pos in driving direction (changes: [(pos, speed in km/h), ...]);
@@ -1328,7 +1330,7 @@ def getSpeedAttr(changes, pos, down, firstEdgeID=None):
         speed = max(passed)[1] if passed else None
     if speed is None:
         return ' speed="@INHERIT:%s@"' % firstEdgeID if passed else ''
-    return ' speed="%.2f"' % (speed / 3.6)
+    return formatSpeed(speed)
 
 
 def getStartSpeedAttr(options, changes, pos, down, trackSpeeds, key, edgeID):
@@ -1375,7 +1377,7 @@ def resolveInheritedSpeeds(options, trackSpeeds, con2End, conRefs, endTerminalCo
         if not hasStart:
             pred = predecessor(key)
             speed = entrySpeed(pred, {key}) if pred is not None else None
-            inherited[edgeID] = ' speed="%.2f"' % (speed / 3.6) if speed is not None else ''
+            inherited[edgeID] = formatSpeed(speed) if speed is not None else ''
     if not inherited:
         return
     with sumolib.openz(options.edg, 'r') as fin:
