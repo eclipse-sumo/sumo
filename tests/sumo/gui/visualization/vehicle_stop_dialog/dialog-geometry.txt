@@ -1,2 +1,2 @@
-Reopening uses the initial dialog position.
-Reopening uses the initial dialog size.
+Reopening restores the position from step 2.
+Reopening restores the size from step 2.
