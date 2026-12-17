@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-17T13:49:19.295696+00:00 by Eclipse SUMO netconvert 1.29.0
+<!-- generated on 2026-12-17T13:57:17.245709+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -90,19 +90,21 @@
 
     <junction id="aBegin" type="priority" x="0.00" y="3.01" incLanes="-a_0" intLanes=":aBegin_0_0" shape="0.04,4.61 -0.04,1.41 0.04,4.61 -0.04,1.41">
         <request index="0" response="0" foes="0" cont="0"/>
+        <param key="buffer_stop" value="true"/>
     </junction>
     <junction id="aEnd" type="priority" x="67.88" y="1.50" incLanes="-b_0 a_0" intLanes=":aEnd_0_0 :aEnd_1_0" shape="67.92,3.10 67.84,-0.10 67.92,3.10">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="bEnd" type="priority" x="135.75" y="0.00" incLanes="b_0" intLanes=":bEnd_0_0" shape="135.71,-1.60 135.79,1.60 135.71,-1.60 135.79,1.60">
+    <junction id="bEnd" type="priority" x="135.75" y="0.00" incLanes="b_0" intLanes=":bEnd_0_0" shape="135.71,-1.60 135.79,1.60 135.71,-1.60 135.79,1.60" fringe="outer">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="cBegin" type="priority" x="2.46" y="114.23" incLanes="-c_0" intLanes=":cBegin_0_0" shape="2.50,115.83 2.42,112.63 2.50,115.83 2.42,112.63">
+    <junction id="cBegin" type="priority" x="2.46" y="114.23" incLanes="-c_0" intLanes=":cBegin_0_0" shape="2.50,115.83 2.42,112.63 2.50,115.83 2.42,112.63" fringe="outer">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="cEnd" type="priority" x="70.34" y="112.72" incLanes="c_0" intLanes=":cEnd_0_0" shape="70.30,111.12 70.38,114.32 70.30,111.12 70.38,114.32">
         <request index="0" response="0" foes="0" cont="0"/>
+        <param key="buffer_stop" value="true"/>
     </junction>
     <junction id="dBegin" type="priority" x="4.93" y="225.45" incLanes="-d_0" intLanes=":dBegin_0_0" shape="4.97,227.05 4.89,223.85 4.97,227.05 4.89,223.85">
         <request index="0" response="0" foes="0" cont="0"/>

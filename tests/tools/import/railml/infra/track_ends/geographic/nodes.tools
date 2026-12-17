@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-17 13:49:18.730243 by Eclipse SUMO railml_importInfrastructure.py v1.29.0-0000000000
+<!-- generated on 2026-12-17 13:57:17.082923 by Eclipse SUMO railml_importInfrastructure.py v1.29.0-0000000000
 <configuration>
     <output-basename value="out"/>
     <infile value="input.railml"/>
@@ -9,11 +9,15 @@
 -->
 
 <nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
-    <node id="aBegin" x="13.4" y="52.5"/>
+    <node id="aBegin" x="13.4" y="52.5">
+        <param key="buffer_stop" value="true"/>
+    </node>
     <node id="aEnd" x="13.401" y="52.5"/>
-    <node id="bEnd" x="13.402" y="52.5"/>
-    <node id="cBegin" x="13.4" y="52.501"/>
-    <node id="cEnd" x="13.401" y="52.501"/>
+    <node id="bEnd" x="13.402" y="52.5" fringe="outer"/>
+    <node id="cBegin" x="13.4" y="52.501" fringe="outer"/>
+    <node id="cEnd" x="13.401" y="52.501">
+        <param key="buffer_stop" value="true"/>
+    </node>
     <node id="dBegin" x="13.4" y="52.502"/>
     <node id="dEnd" x="13.401" y="52.502"/>
 </nodes>

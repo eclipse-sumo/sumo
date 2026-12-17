@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-17 11:22:38.410701 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0597-7a0ae24c7f6
+<!-- generated on 2026-12-17 13:57:20.956688 by Eclipse SUMO railml_importInfrastructure.py v1.29.0-0000000000
 <configuration>
     <output-basename value="out"/>
     <no-geo value="True"/>
@@ -10,8 +10,8 @@
 -->
 
 <nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
-    <node id="begin" x="1000.0" y="0.0"/>
-    <node id="end" x="2000.0" y="0.0"/>
-    <node id="nbegin" x="0.0" y="200.0"/>
-    <node id="nend" x="1000.3" y="200.0"/>
+    <node id="begin" x="1000.0" y="0.0" fringe="outer"/>
+    <node id="end" x="2000.0" y="0.0" fringe="outer"/>
+    <node id="nbegin" x="0.0" y="200.0" fringe="outer"/>
+    <node id="nend" x="1000.3" y="200.0" fringe="outer"/>
 </nodes>
