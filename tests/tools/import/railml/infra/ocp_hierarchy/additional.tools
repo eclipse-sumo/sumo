@@ -39,11 +39,19 @@
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
     <trainStop id="-track@independent" name="Independent" lane="-track_0" startPos="300.00" endPos="500.00" friendlyPos="true"/>
-    <trainStop id="-track@platform" name="Platform" lane="-track_0" startPos="800.00" endPos="1000.00" friendlyPos="true"/>
+    <trainStop id="-track@platform" name="Platform" lane="-track_0" startPos="800.00" endPos="1000.00" friendlyPos="true">
+        <param key="parentOcpRef" value="section"/>
+    </trainStop>
     <trainStop id="-track@root" name="Root" lane="-track_0" startPos="1800.00" endPos="2000.00" friendlyPos="true"/>
-    <trainStop id="-track@section" name="Section" lane="-track_0" startPos="1300.00" endPos="1500.00" friendlyPos="true"/>
+    <trainStop id="-track@section" name="Section" lane="-track_0" startPos="1300.00" endPos="1500.00" friendlyPos="true">
+        <param key="parentOcpRef" value="root"/>
+    </trainStop>
     <trainStop id="track@independent" name="Independent" lane="track_0" startPos="1500.00" endPos="1700.00" friendlyPos="true"/>
-    <trainStop id="track@platform" name="Platform" lane="track_0" startPos="1000.00" endPos="1200.00" friendlyPos="true"/>
+    <trainStop id="track@platform" name="Platform" lane="track_0" startPos="1000.00" endPos="1200.00" friendlyPos="true">
+        <param key="parentOcpRef" value="section"/>
+    </trainStop>
     <trainStop id="track@root" name="Root" lane="track_0" startPos="0.00" endPos="200.00" friendlyPos="true"/>
-    <trainStop id="track@section" name="Section" lane="track_0" startPos="500.00" endPos="700.00" friendlyPos="true"/>
+    <trainStop id="track@section" name="Section" lane="track_0" startPos="500.00" endPos="700.00" friendlyPos="true">
+        <param key="parentOcpRef" value="root"/>
+    </trainStop>
 </additional>
