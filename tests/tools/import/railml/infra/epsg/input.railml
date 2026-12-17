@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="inf01">
+    <tracks>
+      <track id="tr1" mainDir="up">
+        <trackTopology>
+          <trackBegin id="tb1" pos="0" absPos="0"><geoCoord coord="594847.14512 6592106.47161" epsgCode="EPSG:25832"/></trackBegin>
+          <trackEnd id="te1" pos="2000" absPos="2000"><geoCoord coord="594847.14512 6594106.47161" epsgCode="urn:ogc:def:crs:EPSG::25832"/></trackEnd>
+        </trackTopology>
+        <trackElements>
+          <geoMappings>
+            <geoMapping pos="0" absPos="0"><geoCoord coord="594847.14512 6592106.47161" epsgCode="EPSG:25832"/></geoMapping>
+            <geoMapping pos="2000" absPos="2000"><geoCoord coord="594847.14512 6594106.47161" epsgCode="25832"/></geoMapping>
+          </geoMappings>
+        </trackElements>
+      </track>
+    </tracks>
+  </infrastructure>
+</railml>

@@ -26,6 +26,9 @@ two_plus_left_plus_left_negative_offset
 # three lanes, changing the speed and changing it back
 speed
 
+# change edge attributes at and between split positions
+edge_attributes
+
 # beginning with one lane, then three lanes, then back to one
 one_to_three_and_back
 
@@ -91,6 +94,9 @@ double_split_attach
 
 # split a two-way road with a common node and attach an existing edge by reusing an existing node id for the split node
 double_split_attach_existing
+
+# define a workZone with alternating one-way flow
+4split_workZone
 
 # see #3905
 pos0
