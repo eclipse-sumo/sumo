@@ -117,7 +117,7 @@ MSLink::ConflictInfo::getLengthBehindCrossing(const MSLink* exitLink) const {
 MSLink::MSLink(MSLane* predLane, MSLane* succLane, MSLane* via, LinkDirection dir, LinkState state,
                double length, double foeVisibilityDistance, bool keepClear,
                MSTrafficLightLogic* logic, int tlIndex,
-               bool indirect) :
+               bool indirect, SVCPermissions permissions) :
     myLane(succLane),
     myLaneBefore(predLane),
     myApproachingPersons(nullptr),
@@ -149,10 +149,10 @@ MSLink::MSLink(MSLane* predLane, MSLane* succLane, MSLane* via, LinkDirection di
     myParallelLeft(nullptr),
     myAmIndirect(indirect),
     myRadius(std::numeric_limits<double>::max()),
-    myPermissions(0),
+    myPermissions(permissions),
+    myOriginalPermissions(permissions),
     myJunction(nullptr) 
 {
-    updatePermissions();
     if (MSGlobals::gLateralResolution > 0) {
         // detect lateral shift from lane geometries
         //std::cout << "DEBUG link=" << myLaneBefore->getID() << "->" << getViaLaneOrLane()->getID() << " hasInternal=" << MSNet::getInstance()->hasInternalLinks() << " shapeBefore=" << myLaneBefore->getShape().back() << " shapeFront=" << getViaLaneOrLane()->getShape().front() << "\n";
@@ -184,8 +184,10 @@ MSLink::~MSLink() {
 
 void
 MSLink::updatePermissions() {
-    // we only ever increase permission because transient permission reductions lead to invalid bestLanes assignment otherwise
-    myPermissions |= myLaneBefore->getPermissions() & myLane->getPermissions() & (myInternalLane == nullptr ? SVCAll : myInternalLane->getPermissions());
+    myPermissions = myLaneBefore->getPermissions() & myLane->getPermissions();
+    if (myInternalLane != nullptr) {
+         myPermissions &= myInternalLane->getPermissions();
+    }
 }
 
 

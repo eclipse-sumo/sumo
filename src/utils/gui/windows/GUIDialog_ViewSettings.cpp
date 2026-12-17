@@ -401,11 +401,13 @@ GUIDialog_ViewSettings::onCmdNameChange(FXObject*, FXSelector, void* ptr) {
     myPOIUseCustomLayer->setCheck(mySettings->poiUseCustomLayer);
     myPOICustomLayer->setValue(mySettings->poiCustomLayer);
     myPOINamePanel->update(mySettings->poiName);
+    myPOIFullNamePanel->update(mySettings->poiFullName);
     myPOITypePanel->update(mySettings->poiType);
     myPOITextPanel->update(mySettings->poiText);
     myPOISizePanel->update(mySettings->poiSize);
 
     myPolyNamePanel->update(mySettings->polyName);
+    myPolyFullNamePanel->update(mySettings->polyFullName);
     myPolyTypePanel->update(mySettings->polyType);
     myPolySizePanel->update(mySettings->polySize);
     myPolyUseCustomLayer->setCheck(mySettings->polyUseCustomLayer);
@@ -722,6 +724,7 @@ GUIDialog_ViewSettings::onCmdColorChange(FXObject* sender, FXSelector, void* /*v
     tmpSettings.poiColorer.setActive(myPOIColorMode->getCurrentItem());
     tmpSettings.poiDetail = myPoiDetail->getValue();
     tmpSettings.poiName = myPOINamePanel->getSettings();
+    tmpSettings.poiFullName = myPOIFullNamePanel->getSettings();
     tmpSettings.poiType = myPOITypePanel->getSettings();
     tmpSettings.poiText = myPOITextPanel->getSettings();
     tmpSettings.poiSize = myPOISizePanel->getSettings();
@@ -730,6 +733,7 @@ GUIDialog_ViewSettings::onCmdColorChange(FXObject* sender, FXSelector, void* /*v
 
     tmpSettings.polyColorer.setActive(myPolyColorMode->getCurrentItem());
     tmpSettings.polyName = myPolyNamePanel->getSettings();
+    tmpSettings.polyFullName = myPolyFullNamePanel->getSettings();
     tmpSettings.polyType = myPolyTypePanel->getSettings();
     tmpSettings.polySize = myPolySizePanel->getSettings();
     tmpSettings.polyUseCustomLayer = myPolyUseCustomLayer->getCheck() != FALSE;
@@ -2345,6 +2349,7 @@ GUIDialog_ViewSettings::buildPOIsFrame(FXTabBook* tabbook) {
     myPOICustomLayer->setValue(mySettings->poiCustomLayer);
 
     myPOINamePanel = new NamePanel(m61, this, TL("Show poi id"), mySettings->poiName);
+    myPOIFullNamePanel = new NamePanel(m61, this, TL("Show poi name"), mySettings->poiFullName);
     myPOITypePanel = new NamePanel(m61, this, TL("Show poi type"), mySettings->poiType);
     myPOITextPanel = new NamePanel(m61, this, TL("Show poi text param"), mySettings->poiText);
     myPOITextParamKey = new FXComboBox(myPOITextPanel->myMatrix0, 1, this, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignComboBoxStatic);
@@ -2382,6 +2387,7 @@ GUIDialog_ViewSettings::buildPolygonsFrame(FXTabBook* tabbook) {
     myPolyCustomLayer->setValue(mySettings->polyCustomLayer);
 
     myPolyNamePanel = new NamePanel(m91, this, TL("Show polygon id"), mySettings->polyName);
+    myPolyFullNamePanel = new NamePanel(m91, this, TL("Show polygon name"), mySettings->polyFullName);
     myPolyTypePanel = new NamePanel(m91, this, TL("Show polygon types"), mySettings->polyType);
     new FXHorizontalSeparator(verticalFrame, GUIDesignHorizontalSeparator);
 

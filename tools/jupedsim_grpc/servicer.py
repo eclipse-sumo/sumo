@@ -17,6 +17,7 @@
 # @date    2026-06-22
 
 from simulation_manager import SimulationManager
+from simulation_manager_v1 import SimulationManagerV1
 import jupedsim_pb2_grpc
 import jupedsim_pb2
 import concurrent.futures
@@ -24,13 +25,15 @@ import os
 import sys
 
 import grpc
+import jupedsim as jps
 
 sys.path.insert(0, os.path.dirname(__file__))
 
 
 class JuPedSimServiceServicer(jupedsim_pb2_grpc.JuPedSimServiceServicer):
     def __init__(self, debug=False, sqlite=False):
-        self._manager = SimulationManager(debug=debug, sqlite=sqlite)
+        manager_class = SimulationManager if jps.__version__ >= "2" else SimulationManagerV1
+        self._manager = manager_class(debug=debug, sqlite=sqlite)
 
     @staticmethod
     def _handleResponse(response_class, context, response_content, error):
@@ -161,17 +164,6 @@ class JuPedSimServiceServicer(jupedsim_pb2_grpc.JuPedSimServiceServicer):
             request.point.x,
             request.point.y,
             request.distance,
-        )
-        return self._handleResponse(jupedsim_pb2.StageResponse, context, response, error)
-
-    def AddExitStage(  # noqa: N802 (PascalCase per gRPC/RPC convention, not local variable/function)
-        self, request, context
-    ) -> jupedsim_pb2.StageResponse:
-        """gRPC RPC method — PascalCase preserved from .proto definition."""
-        polygon = [(p.x, p.y) for p in request.polygon]
-        response, error = self._manager.add_exit_stage(
-            request.simulation_id,
-            polygon,
         )
         return self._handleResponse(jupedsim_pb2.StageResponse, context, response, error)
 

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nodes>
+    <node id="W" x="-60.0" y="0.0"/>
+    <node id="E" x="60.0" y="0.0"/>
+    <node id="S" x="0.0" y="-60.0"/>
+    <node id="N" x="0.0" y="60.0"/>
+    <node id="C" x="0.0" y="0.0" type="unregulated"/>
+</nodes>
