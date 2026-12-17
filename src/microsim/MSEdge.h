@@ -372,6 +372,8 @@ public:
         return myGradeSlope;
     }
 
+    std::optional<double> getGrade() const;
+
     /**@brief Sets the crossed edge ids for a crossing edge
      *
      */

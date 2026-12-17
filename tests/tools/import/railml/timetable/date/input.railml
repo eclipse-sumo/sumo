@@ -45,7 +45,8 @@
     </timetablePeriods>
     <operatingPeriods>
       <operatingPeriod id="opp-daily" timetablePeriodRef="ttp" bitMask="111"/>
-      <operatingPeriod id="opp-later" timetablePeriodRef="ttp" bitMask="011"/>
+      <operatingPeriod id="opp-later" startDate="2026-12-04" endDate="2026-12-05" bitMask="11"/>
+      <operatingPeriod id="opp-single" startDate="2026-12-05" bitMask="1"/>
     </operatingPeriods>
     <categories>
       <category id="cat01" name="IC" description="Intercity" trainUsage="passenger"/>

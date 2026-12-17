@@ -1116,6 +1116,12 @@ GUILane::getParameterWindow(GUIMainWindow& app, GUISUMOAbstractView& view) {
     ret->mkItem(TL("type"), false, myLaneType);
     ret->mkItem(TL("priority"), false, myEdge->getPriority());
     ret->mkItem(TL("distance [km]"), false, myEdge->getDistance() / 1000);
+    if (myEdge->getCurvature() != 0) {
+        ret->mkItem(TL("curve radius"), false, 1 / myEdge->getCurvature());
+    }
+    if (myEdge->getGradeSlope().has_value()) {
+        ret->mkItem(TL("grade [%]"), false, myEdge->getGrade().value());
+    }
     ret->mkItem(TL("allowed vehicle class"), false, StringUtils::wrapText(getVehicleClassNames(myPermissions), 60));
     ret->mkItem(TL("disallowed vehicle class"), false, StringUtils::wrapText(getVehicleClassNames(~myPermissions), 60));
     ret->mkItem(TL("permission code"), false, myPermissions);
@@ -1316,7 +1322,9 @@ GUILane::setMultiColor(const GUIVisualizationSettings& s, const GUIColorer& c, R
             return true;
         case 24: // color by inclination  at segment start
             for (int ii = 1; ii < (int)shape.size(); ++ii) {
-                const double inc = (shape[ii].z() - shape[ii - 1].z()) / MAX2(POSITION_EPS, shape[ii].distanceTo2D(shape[ii - 1]));
+                const double inc = myEdge->getGrade()
+                    ? myEdge->getGrade().value() 
+                    : (shape[ii].z() - shape[ii - 1].z()) / MAX2(POSITION_EPS, shape[ii].distanceTo2D(shape[ii - 1]));
                 shapeColors.push_back(c.getScheme().getColor(inc));
             }
             col = c.getScheme().getColor(getColorValue(s, 23));
@@ -1439,8 +1447,8 @@ GUILane::getColorValue(const GUIVisualizationSettings& s, int activeScheme) cons
             return getShape(s.secondaryShape)[0].z();
         }
         case 23: {
-            // color by incline
-            return (getShape(s.secondaryShape)[-1].z() - getShape(s.secondaryShape)[0].z()) / getLength();
+            // color by grade (explicit or computed from z)
+            return (myEdge->getGrade()) ? myEdge->getGrade().value() : (getShape(s.secondaryShape)[-1].z() - getShape(s.secondaryShape)[0].z()) / getLength();
         }
         case 25: {
             // color by average speed
