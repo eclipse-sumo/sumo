@@ -1,0 +1,12 @@
+dijkstra car 0 305.00 start end finish
+dijkstra car 1 305.00 start end finish
+dijkstra bus 0 305.00 start end finish
+dijkstra bus 1 305.00 start end finish
+astar car 0 305.00 start end finish
+astar car 1 305.00 start end finish
+astar bus 0 305.00 start end finish
+astar bus 1 305.00 start end finish
+CCH car 0 305.00 start end finish
+CCH car 1 305.00 start end finish
+CCH bus 0 305.00 start end finish
+CCH bus 1 305.00 start end finish

@@ -1,0 +1,6 @@
+<edges>
+  <edge id="start" from="W" to="C" speed="20" numLanes="2" />
+  <edge id="end" from="C" to="E" speed="20" numLanes="2" />
+  <edge id="spur" from="C" to="E" speed="20" length="163" />
+  <edge id="finish" from="E" to="R" speed="20" />
+</edges>

@@ -1,0 +1,8 @@
+<connections>
+  <connection from="start" to="end" fromLane="0" toLane="0" allow="passenger" length="17" />
+  <connection from="start" to="end" fromLane="1" toLane="1" allow="bus" length="56" />
+  <connection from="start" to="spur" fromLane="1" toLane="0" />
+  <connection from="end" to="finish" fromLane="0" toLane="0" />
+  <connection from="end" to="finish" fromLane="1" toLane="0" />
+  <connection from="spur" to="finish" fromLane="0" toLane="0" />
+</connections>

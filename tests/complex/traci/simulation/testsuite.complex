@@ -12,6 +12,9 @@ load
 # test savign a state with a changed vtype
 state_save_vtype
 
+# Test class-specific turning costs (#6078)
+findRoute_class_specific_via
+
 # test for #16105
 convertRoad
 
