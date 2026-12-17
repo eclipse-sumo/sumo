@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-06-29T18:13:07.701041+01:00 by Eclipse SUMO netconvert v1_27_1+0036-0c84ddc3683
+<!-- generated on 2026-12-16T22:24:30.479671+01:00 by Eclipse SUMO netconvert v1_29_0+0558-b99080c8b54
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -2247,7 +2247,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <param key="origId" value="309121428"/>
         </lane>
     </edge>
-    <edge id="309121430#0#0" from="1365387699" to="5697660251" priority="17" type="railway.tram" spreadType="center" shape="1358.56,1232.72 1358.99,1227.26">
+    <edge id="309121430#0#0" from="1365387699" to="5697660251" priority="17" type="railway.tram" routingType="4" spreadType="center" shape="1358.56,1232.72 1358.99,1227.26">
         <lane id="309121430#0#0_0" index="0" allow="tram" speed="2.78" length="6.57" shape="1358.74,1230.42 1358.84,1229.11">
             <param key="origId" value="309121430"/>
         </lane>

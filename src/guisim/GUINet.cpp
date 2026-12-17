@@ -38,7 +38,7 @@
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/RGBColor.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/gui/div/GLObjectValuePassConnector.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSEdgeWeightsStorage.h>
@@ -596,6 +596,12 @@ GUINet::getGUIVehicleControl() {
 void
 GUINet::lock() {
     myLock.lock();
+}
+
+
+bool
+GUINet::try_lock() {
+    return myLock.trylock();
 }
 
 
