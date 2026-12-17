@@ -1224,7 +1224,7 @@ GUIDialog_ViewSettings::onCmdImportSetting(FXObject*, FXSelector, void*) {
         gCurrentFolder = opendialog.getDirectory();
         const std::string file = opendialog.getFilename().text();
         myRecentSettings.appendFile(file.c_str());
-        updateRecentSettingsMenuWidth();
+        updateRecentSettingsMenu();
         loadSettings(file);
     }
     return 1;
@@ -1235,7 +1235,7 @@ GUIDialog_ViewSettings::onCmdImportRecentSetting(FXObject*, FXSelector, void* da
     if (data != nullptr) {
         const std::string file = (const char*)data;
         myRecentSettings.appendFile(file.c_str());
-        updateRecentSettingsMenuWidth();
+        updateRecentSettingsMenu();
         loadSettings(file);
     }
     return 1;
@@ -1243,19 +1243,26 @@ GUIDialog_ViewSettings::onCmdImportRecentSetting(FXObject*, FXSelector, void* da
 
 
 void
-GUIDialog_ViewSettings::updateRecentSettingsMenuWidth() {
-    FXint maxPathWidth = 0;
+GUIDialog_ViewSettings::updateRecentSettingsMenu() {
     for (int i = 1; i <= 10; ++i) {
         const FXString key = FXStringFormat("FILE%d", i);
         const FXchar* filename = getApp()->reg().readStringEntry("viewSettings", key.text(), nullptr);
-        if (filename != nullptr) {
-            maxPathWidth = MAX2(maxPathWidth, getApp()->getNormalFont()->getTextWidth(filename));
+        FXMenuCommand* menuItem = myRecentSettingsMenuItems[i - 1];
+        if (filename == nullptr) {
+            menuItem->setText(FXString::null);
+            menuItem->hide();
+        } else {
+            FXString label;
+            if (i < 10) {
+                label.format("&%d %s", i, filename);
+            } else {
+                label.format("1&0 %s", filename);
+            }
+            menuItem->setText(label);
+            menuItem->show();
         }
     }
-    const FXint menuItemWidth = maxPathWidth + getApp()->getNormalFont()->getTextWidth("10 ") + 32;
-    for (FXMenuCommand* menuItem : myRecentSettingsMenuItems) {
-        menuItem->setWidth(menuItemWidth);
-    }
+    myRecentSettingsMenu->recalc();
 }
 
 
@@ -1892,23 +1899,23 @@ GUIDialog_ViewSettings::buildHeader(FXVerticalFrame* contentFrame) {
     GUIDesigns::buildFXButton(horizontalFrame, "", "", TL("Export setting to file"), GUIIconSubSys::getIcon(GUIIcon::SAVE), this, MID_SIMPLE_VIEW_EXPORT, GUIDesignButtonToolbar);
     GUIDesigns::buildFXButton(horizontalFrame, "", "", TL("Load setting from file"), GUIIconSubSys::getIcon(GUIIcon::OPEN), this, MID_SIMPLE_VIEW_IMPORT, GUIDesignButtonToolbar);
 
-    FXMenuPane* recentSettingsMenu = new FXMenuPane(this);
-    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(recentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_1));
-    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(recentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_2));
-    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(recentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_3));
-    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(recentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_4));
-    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(recentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_5));
-    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(recentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_6));
-    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(recentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_7));
-    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(recentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_8));
-    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(recentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_9));
-    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(recentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_10));
-    new FXMenuSeparator(recentSettingsMenu);
-    GUIDesigns::buildFXMenuCommand(recentSettingsMenu, TL("Cl&ear Recent Settings"), nullptr, &myRecentSettings, FXRecentFiles::ID_CLEAR);
+    myRecentSettingsMenu = new FXMenuPane(this);
+    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(myRecentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_1));
+    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(myRecentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_2));
+    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(myRecentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_3));
+    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(myRecentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_4));
+    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(myRecentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_5));
+    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(myRecentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_6));
+    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(myRecentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_7));
+    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(myRecentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_8));
+    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(myRecentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_9));
+    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(myRecentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_10));
+    new FXMenuSeparator(myRecentSettingsMenu);
+    GUIDesigns::buildFXMenuCommand(myRecentSettingsMenu, TL("Cl&ear Recent Settings"), nullptr, &myRecentSettings, FXRecentFiles::ID_CLEAR);
     myRecentSettings.setTarget(this);
     myRecentSettings.setSelector(MID_SIMPLE_VIEW_IMPORT_RECENT);
-    new FXMenuButton(horizontalFrame, TL("Recent"), nullptr, recentSettingsMenu, GUIDesignButtonToolbarWithText | MENUBUTTON_DOWN);
-    updateRecentSettingsMenuWidth();
+    new FXMenuButton(horizontalFrame, TL("Recent"), nullptr, myRecentSettingsMenu, GUIDesignButtonToolbarWithText | MENUBUTTON_DOWN);
+    updateRecentSettingsMenu();
 
     new FXVerticalSeparator(horizontalFrame);
     new FXLabel(horizontalFrame, TL("Export includes:"), nullptr, GUIDesignViewSettingsLabel1);

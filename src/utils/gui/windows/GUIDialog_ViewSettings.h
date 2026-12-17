@@ -274,8 +274,8 @@ public:
     }
 
 protected:
-    /// @brief Adjust recent settings menu items to fit their filenames
-    void updateRecentSettingsMenuWidth();
+    /// @brief Update recent settings menu items and recalculate menu size
+    void updateRecentSettingsMenu();
 
     /// @brief The parent view (which settings are changed)
     GUISUMOAbstractView* myParent = nullptr;
@@ -289,6 +289,7 @@ protected:
     /// @brief Recently imported settings files
     FXRecentFiles myRecentSettings;
     std::vector<FXMenuCommand*> myRecentSettingsMenuItems;
+    FXMenuPane* myRecentSettingsMenu = nullptr;
 
     /// @name Dialog elements
     /// @{
