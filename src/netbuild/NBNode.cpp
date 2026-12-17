@@ -853,7 +853,7 @@ NBNode::computeInternalLaneShape(const NBEdge* fromE, const NBEdge::Connection& 
     bool useCustomShape = con.customShape.size() > 0;
     if (useCustomShape) {
         // ensure that the shape starts and ends at the intersection boundary
-        PositionVector startBorder = fromE->getNodeBorder(this);
+        PositionVector startBorder = fromE->getClippedNodeBorder(this);
         if (startBorder.size() == 0) {
             startBorder = fromShape.getOrthogonal(fromShape.back(), 1, true);
         }
@@ -871,7 +871,7 @@ NBNode::computeInternalLaneShape(const NBEdge* fromE, const NBEdge::Connection& 
                     WRITE_WARNINGF(TL("Custom shape has distance % to incoming lane for connection %."), offset, con.getDescription(fromE));
                 }
             }
-            PositionVector endBorder = con.toEdge->getNodeBorder(this);
+            PositionVector endBorder = con.toEdge->getClippedNodeBorder(this);
             if (endBorder.size() == 0) {
                 endBorder = toShape.getOrthogonal(toShape.front(), 1, false);
             }

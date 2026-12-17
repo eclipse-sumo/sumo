@@ -1,0 +1,4 @@
+<additional>
+    <poi id="poi" x="450" y="550" color="0,0,0"/>
+    <poly id="poly" shape="530,530 570,530 570,570 530,570" color="0,0,0" fill="true"/>
+</additional>

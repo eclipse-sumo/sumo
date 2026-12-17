@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-16 21:55:25.590689 by Eclipse SUMO railml_importInfrastructure.py v1.29.0-0000000000
+<configuration>
+    <output-basename value="out"/>
+    <no-geo value="True"/>
+    <detectors value="True"/>
+    <infile value="input.railml"/>
+    <no-validate value="True"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poi id="beginDet" type="trainDetector" x="100.0" y="0.0" color="255,128,0" width="2" height="2" layer="10.3"/>
+    <poi id="before" type="trainDetector" x="150.0" y="0.0" color="255,128,0" width="2" height="2" layer="10.3"/>
+    <poi id="split" type="trainDetector" x="200.0" y="0.0" color="255,128,0" width="2" height="2" layer="10.3"/>
+    <poi id="after" type="trainDetector" x="250.0" y="0.0" color="255,128,0" width="2" height="2" layer="10.3"/>
+    <poi id="escape&amp;det" type="trainDetector" x="260.0" y="0.0" color="255,128,0" width="2" height="2" layer="10.3"/>
+    <poi id="closed" type="trainDetector" x="330.0" y="0.0" color="255,128,0" width="2" height="2" layer="10.3"/>
+    <poi id="endDet" type="trainDetector" x="400.0" y="0.0" color="255,128,0" width="2" height="2" layer="10.3"/>
+    <poi id="outside" type="trainDetector" x="400.0" y="0.0" color="255,128,0" width="2" height="2" layer="10.3"/>
+    <poi id="reverseDet" type="trainDetector" x="30.0" y="200.0" color="255,128,0" width="2" height="2" layer="10.3"/>
+</additional>

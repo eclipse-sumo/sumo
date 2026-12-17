@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-16T13:55:47.122678+01:00 by Eclipse SUMO sumo v1_29_0+0519-8ee0b9815c0
+-->
+
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="out_prios.net.xml"/>
+        <additional-files value="out_stop.add.xml,out2.rou.xml,out.poi.xml"/>
+    </input>
+
+    <output>
+        <human-readable-time value="true"/>
+    </output>
+
+    <time>
+        <begin value="00:00:30"/>
+    </time>
+
+    <processing>
+        <time-to-teleport value="1800"/>
+        <time-to-teleport.railsignal-deadlock value="300"/>
+    </processing>
+
+    <report>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
