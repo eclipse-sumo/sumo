@@ -83,3 +83,6 @@ states_date
 
 # speedChange "end" without a previous speed on the track restores the speed of the upstream track
 speed_inherit_end
+
+# kmDir of stops follows the kilometrage direction of their section, rounding noise is no kilometrage jump
+mileage_stops
