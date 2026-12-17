@@ -1,0 +1,2 @@
+Reopening uses the initial dialog position.
+Reopening uses the initial dialog size.
