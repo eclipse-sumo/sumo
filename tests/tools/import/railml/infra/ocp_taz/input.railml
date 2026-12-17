@@ -10,8 +10,8 @@
           </state>
         </states>
         <trackTopology>
-          <trackBegin id="begin" pos="100"/>
-          <trackEnd id="end" pos="400"/>
+          <trackBegin id="begin" pos="100" absPos="100"/>
+          <trackEnd id="end" pos="400" absPos="400"/>
         </trackTopology>
         <trackElements>
           <speedChanges>
@@ -21,15 +21,15 @@
       </track>
       <track id="reverse" mainDir="down">
         <trackTopology>
-          <trackBegin id="rbegin" pos="0"/>
-          <trackEnd id="rend" pos="100"/>
+          <trackBegin id="rbegin" pos="0" absPos="0"/>
+          <trackEnd id="rend" pos="100" absPos="100"/>
         </trackTopology>
       </track>
       <track id="inactive">
         <states><state disabled="true"/></states>
         <trackTopology>
-          <trackBegin id="ibegin" pos="0"/>
-          <trackEnd id="iend" pos="100"/>
+          <trackBegin id="ibegin" pos="0" absPos="0"/>
+          <trackEnd id="iend" pos="100" absPos="100"/>
         </trackTopology>
       </track>
     </tracks>
