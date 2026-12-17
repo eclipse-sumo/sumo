@@ -46,8 +46,8 @@
       <timetablePeriod id="ttp1" startDate="2021-02-08" endDate="2021-02-14"/>
     </timetablePeriods>
     <operatingPeriods>
-      <operatingPeriod id="opp1" timetablePeriodRef="ttp1" bitMask="0010000"/>
-      <operatingPeriod id="opp2" timetablePeriodRef="ttp1" bitMask="0001000"/>
+      <operatingPeriod id="opp1" timetablePeriodRef="ttp1" startDate="2021-02-10" bitMask="1"/>
+      <operatingPeriod id="opp2" startDate="2021-02-11"/>
     </operatingPeriods>
   </timetable>
 </railml>

@@ -34,7 +34,6 @@ import railml_common
 from sumolib.xml import parse, quoteattr
 
 
-DATE_FORMAT = "%Y-%m-%d"
 KMDIR_PENALTY = 600  # cost for stopping against the direction derived from kilometrage
 NO_ROUTE_COST = 1e6  # cost for unconnected stops (requires a jump)
 ROUTE_COSTS = dict()  # (stopID, stopID) -> cost
@@ -137,35 +136,15 @@ def readStops(options):
 
 
 def readPeriods(options):
-    timeTable = dict()  # id -> (start, end)
-    for infile in options.infile:
-        for ttp in parse(infile, 'timetablePeriod', ignoreXmlns=True):
-            timeTable[ttp.id] = (
-                datetime.strptime(ttp.startDate, DATE_FORMAT),
-                datetime.strptime(ttp.endDate, DATE_FORMAT))
-
     periods = dict()  # id -> period
     minDate = None
     maxDate = None
-    for infile in options.infile:
-        for op in parse(infile, 'operatingPeriod', ignoreXmlns=True):
-            if op.startDate is None:
-                op.startDate = timeTable[op.timetablePeriodRef][0]
-            else:
-                op.startDate = datetime.strptime(op.startDate, DATE_FORMAT)
-            if op.endDate is None:
-                if op.timetablePeriodRef is None:
-                    op.endDate = op.startDate
-                else:
-                    op.endDate = timeTable[op.timetablePeriodRef][1]
-            else:
-                op.endDate = datetime.strptime(op.endDate, DATE_FORMAT)
-            periods[op.id] = op
-
-            if minDate is None or minDate > op.startDate:
-                minDate = op.startDate
-            if maxDate is None or maxDate < op.endDate:
-                maxDate = op.endDate
+    for op in railml_common.parseOperatingPeriods(options.infile):
+        periods[op.id] = op
+        if minDate is None or minDate > op.startDate:
+            minDate = op.startDate
+        if maxDate is None or maxDate < op.endDate:
+            maxDate = op.endDate
 
     if options.verbose:
         print("Read operating %s periods between %s and %s" % (len(periods), minDate, maxDate))
