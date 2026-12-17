@@ -263,26 +263,30 @@ Lane::getBidiLane(const std::string& laneID) {
 }
 
 void
-Lane::setAllowed(const std::string& laneID, std::string allowedClass) {
-    setAllowed(laneID, std::vector<std::string>({allowedClass}));
+Lane::setAllowed(const std::string& laneID, std::string allowedClass, bool transient) {
+    setAllowed(laneID, std::vector<std::string>({allowedClass}), transient);
 }
 
 
 void
-Lane::setAllowed(const std::string& laneID, std::vector<std::string> allowedClasses) {
-    Dom::setStringVector(libsumo::LANE_ALLOWED, laneID, allowedClasses);
+Lane::setAllowed(const std::string& laneID, std::vector<std::string> allowedClasses, bool transient) {
+    tcpip::Storage content;
+    StoHelp::writePermissions(content, allowedClasses, transient);
+    Dom::set(libsumo::LANE_ALLOWED, laneID, &content);
 }
 
 
 void
-Lane::setDisallowed(const std::string& laneID, std::string disallowedClasses) {
-    setDisallowed(laneID, std::vector<std::string>({disallowedClasses}));
+Lane::setDisallowed(const std::string& laneID, std::string disallowedClasses, bool transient) {
+    setDisallowed(laneID, std::vector<std::string>({disallowedClasses}), transient);
 }
 
 
 void
-Lane::setDisallowed(const std::string& laneID, std::vector<std::string> disallowedClasses) {
-    Dom::setStringVector(libsumo::LANE_DISALLOWED, laneID, disallowedClasses);
+Lane::setDisallowed(const std::string& laneID, std::vector<std::string> disallowedClasses, bool transient) {
+    tcpip::Storage content;
+    StoHelp::writePermissions(content, disallowedClasses, transient);
+    Dom::set(libsumo::LANE_DISALLOWED, laneID, &content);
 }
 
 

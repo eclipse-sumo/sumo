@@ -151,6 +151,22 @@ public:
         return ret.readString();
     }
 
+    static inline std::pair<std::vector<std::string>, bool> readPermissions(tcpip::Storage& content, const std::string& error) {
+        const int type = content.readUnsignedByte();
+        if (type == TYPE_STRINGLIST) {
+            return {content.readStringList(), false};
+        }
+        if (type != TYPE_COMPOUND || content.readInt() != 2) {
+            throw TraCIException(error);
+        }
+        const auto classes = readTypedStringList(content, error);
+        const int transient = readTypedUnsignedByte(content, "The transient flag must be an unsigned byte.");
+        if (transient > 1) {
+            throw TraCIException("The transient flag must be 0 or 1.");
+        }
+        return {classes, transient != 0};
+    }
+
     static inline std::vector<std::string> readTypedStringList(tcpip::Storage& ret, const std::string& error = "") {
         if (ret.readUnsignedByte() != libsumo::TYPE_STRINGLIST && error != "") {
             throw TraCIException(error);
@@ -448,6 +464,16 @@ public:
     static inline void writeTypedString(tcpip::Storage& content, const std::string& value) {
         content.writeUnsignedByte(libsumo::TYPE_STRING);
         content.writeString(value);
+    }
+
+    static inline void writePermissions(tcpip::Storage& content, const std::vector<std::string>& classes, bool transient) {
+        if (transient) {
+            writeCompound(content, 2);
+        }
+        writeTypedStringList(content, classes);
+        if (transient) {
+            writeTypedUnsignedByte(content, 1);
+        }
     }
 
     static inline void writeTypedStringList(tcpip::Storage& content, const std::vector<std::string>& value) {

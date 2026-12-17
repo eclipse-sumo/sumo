@@ -82,10 +82,10 @@ public:
     LIBSUMO_SUBSCRIPTION_API
 
     // Setter
-    static void setAllowed(const std::string& laneID, std::string allowedClasses);
-    static void setAllowed(const std::string& laneID, std::vector<std::string> allowedClasses);
-    static void setDisallowed(const std::string& laneID, std::string disallowedClasses);
-    static void setDisallowed(const std::string& laneID, std::vector<std::string> disallowedClasses);
+    static void setAllowed(const std::string& laneID, std::string allowedClasses, bool transient = false);
+    static void setAllowed(const std::string& laneID, std::vector<std::string> allowedClasses, bool transient = false);
+    static void setDisallowed(const std::string& laneID, std::string disallowedClasses, bool transient = false);
+    static void setDisallowed(const std::string& laneID, std::vector<std::string> disallowedClasses, bool transient = false);
     static void setChangePermissions(const std::string& laneID, std::vector<std::string> allowedClasses, const int direction);
     static void setMaxSpeed(const std::string& laneID, double speed);
     static void setLength(const std::string& laneID, double length);

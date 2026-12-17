@@ -19,3 +19,6 @@ sublane
 
 # retrieve bidi lane
 bidi
+
+# Compare default routing and routing mode 8 under TraCI permission changes
+transient_permissions

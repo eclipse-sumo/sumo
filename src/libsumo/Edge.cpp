@@ -324,36 +324,36 @@ LIBSUMO_GET_PARAMETER_WITH_KEY_IMPLEMENTATION(Edge)
 
 
 void
-Edge::setAllowed(const std::string& edgeID, std::string allowedClasses) {
-    setAllowedSVCPermissions(edgeID, parseVehicleClasses(allowedClasses));
+Edge::setAllowed(const std::string& edgeID, std::string allowedClasses, bool transient) {
+    setAllowedSVCPermissions(edgeID, parseVehicleClasses(allowedClasses), transient);
 }
 
 
 void
-Edge::setAllowed(const std::string& edgeID, std::vector<std::string> allowedClasses) {
-    setAllowedSVCPermissions(edgeID, parseVehicleClasses(allowedClasses));
+Edge::setAllowed(const std::string& edgeID, std::vector<std::string> allowedClasses, bool transient) {
+    setAllowedSVCPermissions(edgeID, parseVehicleClasses(allowedClasses), transient);
 }
 
 
 void
-Edge::setDisallowed(const std::string& edgeID, std::string disallowedClasses) {
-    setAllowedSVCPermissions(edgeID, invertPermissions(parseVehicleClasses(disallowedClasses)));
+Edge::setDisallowed(const std::string& edgeID, std::string disallowedClasses, bool transient) {
+    setAllowedSVCPermissions(edgeID, invertPermissions(parseVehicleClasses(disallowedClasses)), transient);
 }
 
 
 void
-Edge::setDisallowed(const std::string& edgeID, std::vector<std::string> disallowedClasses) {
-    setAllowedSVCPermissions(edgeID, invertPermissions(parseVehicleClasses(disallowedClasses)));
+Edge::setDisallowed(const std::string& edgeID, std::vector<std::string> disallowedClasses, bool transient) {
+    setAllowedSVCPermissions(edgeID, invertPermissions(parseVehicleClasses(disallowedClasses)), transient);
 }
 
 
 void
-Edge::setAllowedSVCPermissions(const std::string& edgeID, long long int permissions) {
+Edge::setAllowedSVCPermissions(const std::string& edgeID, long long int permissions, bool transient) {
     MSEdge* e = getEdge(edgeID);
     for (MSLane* lane : e->getLanes()) {
-        lane->setPermissions(permissions, MSLane::CHANGE_PERMISSIONS_PERMANENT);
+        lane->setTraCIPermissions(permissions, transient);
     }
-    e->rebuildAllowedLanes(false, true);
+    e->rebuildAllowedLanes(false, true, !transient);
 }
 
 
