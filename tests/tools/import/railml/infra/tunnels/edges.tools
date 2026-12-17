@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-17 14:06:26.080723 by Eclipse SUMO railml_importInfrastructure.py v1.29.0-0000000000
+<!-- generated on 2026-12-17 14:13:02.371006 by Eclipse SUMO railml_importInfrastructure.py v1.29.0-0000000000
 <configuration>
     <output-basename value="out"/>
     <no-geo value="True"/>
@@ -10,15 +10,19 @@
 -->
 
 <edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
-    <edge id="tr" from="begin" to="end" shape="100.0,0.0 180.0,0.0 260.0,0.0 360.0,0.0 420.0,0.0 500.0,0.0" type="None" routingType="4" distance="100.0" length="400.0">
+    <edge id="tr" from="begin" to="end" shape="100.0,0.0 180.0,0.0 260.0,0.0 300.0,0.0 330.0,0.0 360.0,0.0 420.0,0.0 500.0,0.0" type="None" routingType="4" distance="100.0" length="400.0">
         <split id="s1" pos="80.0"  speed="11.11"/>
         <split id="s2" pos="160.0"  speed="13.89"/>
+        <split id="tr_closed0_from" pos="200.0"  speed="13.89"/>
+        <split id="tr_closed0_to" pos="230.0"  speed="13.89"/>
         <split id="s3" pos="260.0"  speed="16.67"/>
         <split id="s4" pos="320.0"  speed="19.44"/>
     </edge>
-    <edge id="-tr" from="end" to="begin" shape="500.0,0.0 420.0,0.0 360.0,0.0 260.0,0.0 180.0,0.0 100.0,0.0" type="None" routingType="0" distance="-500.0" length="400.0">
+    <edge id="-tr" from="end" to="begin" shape="500.0,0.0 420.0,0.0 360.0,0.0 330.0,0.0 300.0,0.0 260.0,0.0 180.0,0.0 100.0,0.0" type="None" routingType="0" distance="-500.0" length="400.0">
         <split id="s4" pos="80.0" />
         <split id="s3" pos="140.0" />
+        <split id="tr_closed0_to" pos="170.0" />
+        <split id="tr_closed0_from" pos="200.0" />
         <split id="s2" pos="240.0" />
         <split id="s1" pos="320.0" />
     </edge>

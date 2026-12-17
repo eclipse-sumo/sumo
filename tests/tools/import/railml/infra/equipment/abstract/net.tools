@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-16T20:52:54.236034+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<!-- generated on 2026-12-17T14:13:02.143445+00:00 by Eclipse SUMO netconvert 1.29.0
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <sumo-net-file value="out.tmp.net.xml"/>
+        <edge-files value="out.tunnel.edg.xml"/>
         <connection-files value="out.con.xml"/>
     </input>
 
@@ -48,9 +49,11 @@
 
     <edge id="-tr" from="end" to="begin" priority="-1" type="None" routingType="0" length="500.00" bidi="tr" distance="-1500.00">
         <lane id="-tr_0" index="0" allow="rail" speed="13.89" length="500.00" shape="1500.00,0.00 1000.00,0.00"/>
+        <param key="tunnel" value="tunnel"/>
     </edge>
     <edge id="tr" from="begin" to="end" priority="-1" type="None" routingType="4" length="500.00" bidi="-tr" distance="1000.00">
         <lane id="tr_0" index="0" allow="rail" speed="13.89" length="500.00" shape="1000.00,0.00 1500.00,0.00"/>
+        <param key="tunnel" value="tunnel"/>
     </edge>
 
     <junction id="begin" type="priority" x="1000.00" y="0.00" incLanes="-tr_0" intLanes=":begin_0_0" shape="1000.00,1.60 1000.00,-1.60 1000.00,1.60 1000.00,-1.60">
