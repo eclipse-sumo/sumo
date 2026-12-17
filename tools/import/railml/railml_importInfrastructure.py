@@ -1148,15 +1148,75 @@ def parseTrackVis(options):
     for infile in options.infile:
         for tr in parse(infile, 'trackVis', ignoreXmlns=True):
             te = []
-            for tev in tr.trackElementVis:
+            for tev in tr.trackElementVis or []:
                 te.append(tev.ref)
-                pos = tev.position[0]
-                nodePositions[tev.ref] = (options.scale * float(pos.x), options.scale * float(pos.y))
+                if tev.position:
+                    pos = tev.position[0]
+                    nodePositions[tev.ref] = (options.scale * float(pos.x), options.scale * float(pos.y))
             trackElementIDs[tr.ref] = te
     if not nodePositions:
         return None, None
     else:
         return nodePositions, trackElementIDs
+
+
+def completeTrackVis(options, vis, con2Node):
+    tracks = [track for infile in options.infile for track in parseTracks(infile, options)]
+    positions = dict(vis)
+    connectedPositions = {}
+    pending = []
+    fallbackY = max(y for _, y in vis.values())
+    for track in tracks:
+        elements = [e for e in getAllElements(track) if e.pos is not None]
+        nodes = {}
+        topology = track.trackTopology[0]
+        for terminal in (topology.trackBegin[0], topology.trackEnd[0]):
+            connection = getTerminalConnection(track, terminal, con2Node)
+            if connection is not None:
+                nodes[terminal.id] = con2Node[connection.id]
+        if topology.connections:
+            for element in (topology.connections[0].switch or []) + (topology.connections[0].crossing or []):
+                for connection in element.connection or []:
+                    if connection.id in con2Node:
+                        nodes[element.id] = con2Node[connection.id]
+                        break
+        pending.append((track, elements, nodes))
+
+    while pending:
+        for index, (track, elements, nodes) in enumerate(pending):
+            anchors = [(float(e.pos) * options.scale, positions[e.id]) for e in elements if e.id in positions]
+            anchors += [(float(e.pos) * options.scale, connectedPositions[nodes[e.id]])
+                        for e in elements if e.id not in positions and e.id in nodes
+                        and nodes[e.id] in connectedPositions]
+            if anchors:
+                break
+        else:
+            index = 0
+            track, elements, nodes = pending[0]
+            begin = track.trackTopology[0].trackBegin[0]
+            fallbackY += options.majorOffset * options.scale
+            anchors = [(float(begin.pos) * options.scale, (0, fallbackY))]
+        pending.pop(index)
+        anchors.sort()
+        distinct = []
+        for pos, coord in anchors:
+            if not distinct or pos != distinct[-1][0]:
+                distinct.append((pos, coord))
+        anchorPositions = [p for p, _ in distinct]
+        for element in elements:
+            if element.id not in positions:
+                pos = float(element.pos) * options.scale
+                if len(distinct) == 1:
+                    anchorPos, (x, y) = distinct[0]
+                    positions[element.id] = (x + pos - anchorPos, y)
+                else:
+                    i = max(1, min(bisect_left(anchorPositions, pos), len(distinct) - 1))
+                    (p1, c1), (p2, c2) = distinct[i - 1:i + 1]
+                    fraction = (pos - p1) / (p2 - p1)
+                    positions[element.id] = tuple(a + fraction * (b - a) for a, b in zip(c1, c2))
+            if element.id in nodes:
+                connectedPositions.setdefault(nodes[element.id], positions[element.id])
+    return positions
 
 
 def getAllElements(e):
@@ -1425,6 +1485,8 @@ def main(options):
         if nodePositions is None:
             trackOffsets = computeTrackOffsets(options, trackRelations)
             nodePositions = computeNodePositions(options, trackOffsets)
+        else:
+            nodePositions = completeTrackVis(options, vis, con2Node)
         poiAttrs = ['x', 'y']
 
     with (sumolib.openz(options.edg, 'w') as fedg, sumolib.openz(options.nod, 'w') as fnod, sumolib.openz(options.con, 'w') as fcon,
@@ -1533,9 +1595,8 @@ def main(options):
                     posCoords.sort()
                 elif vis is not None:
                     for te in getAllElements(track):
-                        if te.id in nodePositions:
-                            pos = te.abspos if te.abspos is not None else te.pos
-                            posCoords.append((float(pos) * options.scale, nodePositions[te.id]))
+                        if te.pos is not None and (te.id in vis or te.id in (trackBegin.id, trackEnd.id)):
+                            posCoords.append((float(te.pos) * options.scale, nodePositions[te.id]))
                     posCoords.sort()
                     if len(posCoords) > 1:
                         # elements at the same pos may be drawn at different coordinates:
@@ -1610,7 +1671,8 @@ def main(options):
                 speedChanges = defaultdict(list)  # dir -> [(pos, speed), ...]
                 try:
                     splits = findSplits(options, track, posCoords, ftmp, fpoi, fnod,
-                                        useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir, speedChanges, splitIdOf,
+                                        useGeo, trackOffset, poiAttrs, crossingIDs,
+                                        nodePositions if vis is not None else None, signalDir, speedChanges, splitIdOf,
                                         elementNames)
                     if mileageChanges:
                         splitIDs = {pos: ids for pos, _, _, ids in splits}
@@ -1854,7 +1916,8 @@ def main(options):
                 if track.trackElements and track.trackElements[0].bridges:
                     for bridge in track.trackElements[0].bridges[0].brigde: # misspelled bridge as brigde in railm2 standard (!)
                         # indicate the river by an orthogonal shape
-                        coord = getCoordinate(bridge, options.scale, useGeo, trackOffset, vis, posCoords)
+                        coord = getCoordinate(bridge, options.scale, useGeo, trackOffset,
+                                              nodePositions if vis is not None else None, posCoords)
                         coord2 = getClosest(posCoords, coord, float(bridge.pos) * options.scale)
                         rotVec1 = rotLonLat(useGeo, coord, coord2, 100, 1)
                         rotVec2 = rotLonLat(useGeo, coord, coord2, 100, -1)
