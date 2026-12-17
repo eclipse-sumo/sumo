@@ -9,3 +9,6 @@ penalty_intermodal
 
 # refresh tls penalties across WAUT program switches
 program_switch
+
+# a link with two red intervals gets a penalty for each of them
+two_red_intervals

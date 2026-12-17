@@ -1,0 +1,5 @@
+<routes>
+    <vehicle id="traveller" depart="15" departPos="25">
+        <route edges="1fi 1si 2o"/>
+    </vehicle>
+</routes>

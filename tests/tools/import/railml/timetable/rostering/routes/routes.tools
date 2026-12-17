@@ -28,9 +28,9 @@
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <vehicle id="tr1_20261210" type="DEFAULT_RAILTYPE" depart="08:00:00" departPos="stop" line="Line1">
         <route edges="a b c d"/>
-        <stop busStop="a" duration="00:00:30" until="08:00:00"/>
-        <stop busStop="b" arrival="08:05:00" duration="00:04:05" until="08:12:00" tripId="tr2_20261210" line="Line2"/>
-        <stop busStop="c" arrival="08:19:00" duration="00:00:30" until="1:08:05:00" tripId="tr3_20261211" line="Line3"/>
-        <stop busStop="d" arrival="1:08:10:00" duration="00:00:30"/>
+        <stop trainStop="a" duration="00:00:30" until="08:00:00"/>
+        <stop trainStop="b" arrival="08:05:00" duration="00:04:05" until="08:12:00" tripId="tr2_20261210" line="Line2"/>
+        <stop trainStop="c" arrival="08:19:00" duration="00:00:30" until="1:08:05:00" tripId="tr3_20261211" line="Line3"/>
+        <stop trainStop="d" arrival="1:08:10:00" duration="00:00:30"/>
     </vehicle>
 </routes>
