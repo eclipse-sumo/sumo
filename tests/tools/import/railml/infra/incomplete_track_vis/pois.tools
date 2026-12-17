@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-17 13:48:13.999354 by railml_importInfrastructure.py UNKNOWN
+<configuration>
+    <output-basename value="out"/>
+    <scale value="2.0"/>
+    <no-speedchanges value="True"/>
+    <infile value="input_data.xml"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poi id="switch" x="80.0" y="40.0" type="switch" color="128,128,128" width="1" height="1" layer="11.4"/>
+    <poi id="signal" x="100.0" y="50.0" type="signal:main" color="255,128,128" width="1" height="1" layer="10.4">
+        <param key="name" value="signal"/>
+    </poi>
+    <poi id="road.main" x="120.0" y="60.0" type="levelCrossing:lights" color="80,120,160" width="1" height="1" layer="10.4">
+        <param key="name" value="levelCrossing"/>
+        <param key="pos" value="60"/>
+    </poi>
+    <poly id="bridge" shape="184.721360,-19.442719 95.278640,159.442719" geo="False" type="river" color="0,64,255" lineWidth="3" layer="-2">
+    </poly>
+    <poi id="bridge" x="140.0" y="70.0" type="bridge" color="80,80,160" width="3" height="3" layer="-1">
+        <param key="pos" value="70"/>
+    </poi>
+    <poi id="singleSignal" x="100.0" y="200.0" type="signal:main" color="255,128,128" width="1" height="1" layer="10.4">
+        <param key="name" value="signal"/>
+    </poi>
+    <poi id="isolatedSignal" x="50.0" y="600.0" type="signal:main" color="255,128,128" width="1" height="1" layer="10.4">
+        <param key="name" value="signal"/>
+    </poi>
+</additional>

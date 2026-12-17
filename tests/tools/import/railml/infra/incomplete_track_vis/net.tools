@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-17T13:48:14.137538+00:00 by Eclipse SUMO netconvert 03b0b958b
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="out.tmp.net.xml"/>
+        <connection-files value="out.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.spreadtype value="center"/>
+    </building_defaults>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.limit-turn-speed value="-1"/>
+    </junctions>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" spreadType="center" junctionCornerDetail="5" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,-30.18,200.00,600.00" origBoundary="0.00,-29.44,200.00,600.00" projParameter="!"/>
+
+    <edge id=":begin_0" function="internal">
+        <lane id=":begin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,0.00 0.00,0.00"/>
+    </edge>
+    <edge id=":branchEnd_0" function="internal">
+        <lane id=":branchEnd_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="180.00,40.00 180.00,40.00"/>
+    </edge>
+    <edge id=":end_0" function="internal">
+        <lane id=":end_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="200.00,100.00 200.00,100.00"/>
+    </edge>
+    <edge id=":isolatedBegin_0" function="internal">
+        <lane id=":isolatedBegin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,600.00 0.00,600.00"/>
+    </edge>
+    <edge id=":isolatedEnd_0" function="internal">
+        <lane id=":isolatedEnd_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="200.00,600.00 200.00,600.00"/>
+    </edge>
+    <edge id=":isolatedSignal_0" function="internal" bidi=":isolatedSignal_1">
+        <lane id=":isolatedSignal_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="50.00,600.00 50.00,600.00"/>
+    </edge>
+    <edge id=":isolatedSignal_1" function="internal" bidi=":isolatedSignal_0">
+        <lane id=":isolatedSignal_1_0" index="0" allow="rail" speed="13.89" length="0.10" shape="50.00,600.00 50.00,600.00"/>
+    </edge>
+    <edge id=":road_0" function="internal" bidi=":road_2">
+        <lane id=":road_0_0" index="0" allow="rail" speed="13.89" length="9.40" shape="124.20,62.10 115.80,57.90"/>
+    </edge>
+    <edge id=":road_1" function="internal">
+        <lane id=":road_1_0" index="0" allow="passenger" speed="13.89" length="6.20" shape="122.82,57.94 120.05,63.49"/>
+    </edge>
+    <edge id=":road_2" function="internal" bidi=":road_0">
+        <lane id=":road_2_0" index="0" allow="rail" speed="13.89" length="9.40" shape="115.80,57.90 124.20,62.10"/>
+    </edge>
+    <edge id=":road_3" function="internal">
+        <lane id=":road_3_0" index="0" allow="passenger" speed="13.89" length="6.20" shape="117.18,62.06 119.95,56.51"/>
+    </edge>
+    <edge id=":road_sideA_0" function="internal">
+        <lane id=":road_sideA_0_0" index="0" allow="passenger" speed="13.89" length="4.67" shape="163.30,-30.18 164.55,-30.89 165.45,-30.89 165.98,-30.18 166.16,-28.75"/>
+    </edge>
+    <edge id=":road_sideB_0" function="internal">
+        <lane id=":road_sideB_0_0" index="0" allow="passenger" speed="13.89" length="4.67" shape="76.70,150.18 75.45,150.90 74.56,150.89 74.02,150.18 73.84,148.75"/>
+    </edge>
+    <edge id=":signal_0" function="internal" bidi=":signal_1">
+        <lane id=":signal_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="100.00,50.00 100.00,50.00"/>
+    </edge>
+    <edge id=":signal_1" function="internal" bidi=":signal_0">
+        <lane id=":signal_1_0" index="0" allow="rail" speed="13.89" length="0.10" shape="100.00,50.00 100.00,50.00"/>
+    </edge>
+    <edge id=":singleBegin_0" function="internal">
+        <lane id=":singleBegin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,200.00 0.00,200.00"/>
+    </edge>
+    <edge id=":singleEnd_0" function="internal">
+        <lane id=":singleEnd_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="200.00,200.00 200.00,200.00"/>
+    </edge>
+    <edge id=":singleSignal_0" function="internal" bidi=":singleSignal_1">
+        <lane id=":singleSignal_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="100.00,200.00 100.00,200.00"/>
+    </edge>
+    <edge id=":singleSignal_1" function="internal" bidi=":singleSignal_0">
+        <lane id=":singleSignal_1_0" index="0" allow="rail" speed="13.89" length="0.10" shape="100.00,200.00 100.00,200.00"/>
+    </edge>
+    <edge id=":switch_0" function="internal" bidi=":switch_3">
+        <lane id=":switch_0_0" index="0" allow="rail" speed="13.89" length="10.16" shape="87.40,43.70 78.32,39.16"/>
+    </edge>
+    <edge id=":switch_1" function="internal" bidi=":switch_2">
+        <lane id=":switch_1_0" index="0" allow="rail" speed="13.89" length="10.19" shape="88.28,40.00 85.24,40.18 83.10,40.42 81.06,40.23 78.32,39.16"/>
+    </edge>
+    <edge id=":switch_2" function="internal" bidi=":switch_1">
+        <lane id=":switch_2_0" index="0" allow="rail" speed="13.89" length="10.19" shape="78.32,39.16 81.06,40.23 83.10,40.42 85.24,40.18 88.28,40.00"/>
+    </edge>
+    <edge id=":switch_3" function="internal" bidi=":switch_0">
+        <lane id=":switch_3_0" index="0" allow="rail" speed="13.89" length="10.16" shape="78.32,39.16 87.40,43.70"/>
+    </edge>
+
+    <edge id="-branch" from="branchEnd" to="switch" priority="-1" type="None" routingType="2" length="50.00" bidi="branch">
+        <lane id="-branch_0" index="0" allow="rail" speed="13.89" length="50.00" shape="180.00,40.00 88.28,40.00"/>
+    </edge>
+    <edge id="-isolated" from="isolatedEnd" to="isolatedSignal" priority="-1" type="None" routingType="2" length="74.90" bidi="isolated.25">
+        <lane id="-isolated_0" index="0" allow="rail" speed="13.89" length="74.90" shape="200.00,600.00 50.00,600.00"/>
+    </edge>
+    <edge id="-isolated.75" from="isolatedSignal" to="isolatedBegin" priority="-1" type="None" routingType="2" length="24.90" bidi="isolated">
+        <lane id="-isolated.75_0" index="0" allow="rail" speed="13.89" length="24.90" shape="50.00,600.00 0.00,600.00"/>
+    </edge>
+    <edge id="-main" from="end" to="road" priority="-1" type="mainTrack" routingType="2" length="35.25" shape="200.00,100.00 160.00,80.00 120.00,60.00" bidi="main.60">
+        <lane id="-main_0" index="0" allow="rail" speed="13.89" length="35.25" shape="200.00,100.00 160.00,80.00 124.20,62.10"/>
+    </edge>
+    <edge id="-main.40" from="road" to="signal" priority="-1" type="mainTrack" routingType="2" length="5.25" bidi="main.50">
+        <lane id="-main.40_0" index="0" allow="rail" speed="13.89" length="5.25" shape="115.80,57.90 100.00,50.00"/>
+    </edge>
+    <edge id="-main.50" from="signal" to="switch" priority="-1" type="mainTrack" routingType="2" length="4.87" bidi="main.40">
+        <lane id="-main.50_0" index="0" allow="rail" speed="13.89" length="4.87" shape="100.00,50.00 87.40,43.70"/>
+    </edge>
+    <edge id="-main.60" from="switch" to="begin" priority="-1" type="mainTrack" routingType="2" length="34.86" shape="80.00,40.00 40.00,20.00 0.00,0.00" bidi="main">
+        <lane id="-main.60_0" index="0" allow="rail" speed="13.89" length="34.86" shape="78.32,39.16 40.00,20.00 0.00,0.00"/>
+    </edge>
+    <edge id="-road_roadA" from="road_sideA" to="road" priority="-1" shape="166.16,-28.75 121.43,60.72">
+        <lane id="-road_roadA_0" index="0" allow="passenger" speed="13.89" length="96.92" shape="166.16,-28.75 122.82,57.94"/>
+    </edge>
+    <edge id="-road_roadB" from="road_sideB" to="road" priority="-1" shape="73.84,148.75 118.57,59.28">
+        <lane id="-road_roadB_0" index="0" allow="passenger" speed="13.89" length="96.92" shape="73.84,148.75 117.18,62.06"/>
+    </edge>
+    <edge id="-single" from="singleEnd" to="singleSignal" priority="-1" type="None" routingType="2" length="49.90" bidi="single.50">
+        <lane id="-single_0" index="0" allow="rail" speed="13.89" length="49.90" shape="200.00,200.00 100.00,200.00"/>
+    </edge>
+    <edge id="-single.50" from="singleSignal" to="singleBegin" priority="-1" type="None" routingType="2" length="49.90" bidi="single">
+        <lane id="-single.50_0" index="0" allow="rail" speed="13.89" length="49.90" shape="100.00,200.00 0.00,200.00"/>
+    </edge>
+    <edge id="branch" from="switch" to="branchEnd" priority="-1" type="None" routingType="2" length="50.00" bidi="-branch">
+        <lane id="branch_0" index="0" allow="rail" speed="13.89" length="50.00" shape="88.28,40.00 180.00,40.00"/>
+    </edge>
+    <edge id="isolated" from="isolatedBegin" to="isolatedSignal" priority="-1" type="None" routingType="2" length="24.90" bidi="-isolated.75">
+        <lane id="isolated_0" index="0" allow="rail" speed="13.89" length="24.90" shape="0.00,600.00 50.00,600.00"/>
+    </edge>
+    <edge id="isolated.25" from="isolatedSignal" to="isolatedEnd" priority="-1" type="None" routingType="2" length="74.90" bidi="-isolated">
+        <lane id="isolated.25_0" index="0" allow="rail" speed="13.89" length="74.90" shape="50.00,600.00 200.00,600.00"/>
+    </edge>
+    <edge id="main" from="begin" to="switch" priority="-1" type="mainTrack" routingType="2" length="34.86" shape="0.00,0.00 40.00,20.00 80.00,40.00" bidi="-main.60">
+        <lane id="main_0" index="0" allow="rail" speed="13.89" length="34.86" shape="0.00,0.00 40.00,20.00 78.32,39.16"/>
+    </edge>
+    <edge id="main.40" from="switch" to="signal" priority="-1" type="mainTrack" routingType="2" length="4.87" bidi="-main.50">
+        <lane id="main.40_0" index="0" allow="rail" speed="13.89" length="4.87" shape="87.40,43.70 100.00,50.00"/>
+    </edge>
+    <edge id="main.50" from="signal" to="road" priority="-1" type="mainTrack" routingType="2" length="5.25" bidi="-main.40">
+        <lane id="main.50_0" index="0" allow="rail" speed="13.89" length="5.25" shape="100.00,50.00 115.80,57.90"/>
+    </edge>
+    <edge id="main.60" from="road" to="end" priority="-1" type="mainTrack" routingType="2" length="35.25" shape="120.00,60.00 160.00,80.00 200.00,100.00" bidi="-main">
+        <lane id="main.60_0" index="0" allow="rail" speed="13.89" length="35.25" shape="124.20,62.10 160.00,80.00 200.00,100.00"/>
+    </edge>
+    <edge id="road_roadA" from="road" to="road_sideA" priority="-1" shape="118.57,59.28 163.30,-30.18">
+        <lane id="road_roadA_0" index="0" allow="passenger" speed="13.89" length="96.92" shape="119.95,56.51 163.30,-30.18"/>
+    </edge>
+    <edge id="road_roadB" from="road" to="road_sideB" priority="-1" shape="121.43,60.72 76.70,150.18">
+        <lane id="road_roadB_0" index="0" allow="passenger" speed="13.89" length="96.92" shape="120.05,63.49 76.70,150.18"/>
+    </edge>
+    <edge id="single" from="singleBegin" to="singleSignal" priority="-1" type="None" routingType="2" length="49.90" bidi="-single.50">
+        <lane id="single_0" index="0" allow="rail" speed="13.89" length="49.90" shape="0.00,200.00 100.00,200.00"/>
+    </edge>
+    <edge id="single.50" from="singleSignal" to="singleEnd" priority="-1" type="None" routingType="2" length="49.90" bidi="-single">
+        <lane id="single.50_0" index="0" allow="rail" speed="13.89" length="49.90" shape="100.00,200.00 200.00,200.00"/>
+    </edge>
+
+    <junction id="begin" type="priority" x="0.00" y="0.00" incLanes="-main.60_0" intLanes=":begin_0_0" shape="-0.72,1.43 0.72,-1.43 -0.72,1.43 0.72,-1.43">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="branchEnd" type="priority" x="180.00" y="40.00" incLanes="branch_0" intLanes=":branchEnd_0_0" shape="180.00,38.40 180.00,41.60 180.00,38.40 180.00,41.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="end" type="priority" x="200.00" y="100.00" incLanes="main.60_0" intLanes=":end_0_0" shape="200.72,98.57 199.28,101.43 200.72,98.57 199.28,101.43">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="isolatedBegin" type="priority" x="0.00" y="600.00" incLanes="-isolated.75_0" intLanes=":isolatedBegin_0_0" shape="0.00,601.60 0.00,598.40 0.00,601.60 0.00,598.40">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="isolatedEnd" type="priority" x="200.00" y="600.00" incLanes="isolated.25_0" intLanes=":isolatedEnd_0_0" shape="200.00,598.40 200.00,601.60 200.00,598.40 200.00,601.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="isolatedSignal" type="rail_signal" x="50.00" y="600.00" incLanes="-isolated_0 isolated_0" intLanes=":isolatedSignal_0_0 :isolatedSignal_1_0" shape="50.00,601.60 50.00,598.40 50.00,601.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="road" type="rail_crossing" x="120.00" y="60.00" incLanes="-main_0 -road_roadA_0 main.50_0 -road_roadB_0" intLanes=":road_0_0 :road_1_0 :road_2_0 :road_3_0" shape="123.49,63.53 124.92,60.67 124.25,60.15 124.08,59.83 124.03,59.48 124.08,59.09 124.25,58.66 118.52,55.80 118.00,56.47 117.68,56.63 117.33,56.69 116.94,56.63 116.51,56.47 115.08,59.33 115.75,59.85 115.92,60.17 115.97,60.52 115.92,60.91 115.75,61.34 121.48,64.20 122.00,63.53 122.32,63.37 122.67,63.31 123.06,63.37">
+        <request index="0" response="0000" foes="1010" cont="0"/>
+        <request index="1" response="0101" foes="0101" cont="0"/>
+        <request index="2" response="0000" foes="1010" cont="0"/>
+        <request index="3" response="0101" foes="0101" cont="0"/>
+    </junction>
+    <junction id="road_sideA" type="priority" x="164.72" y="-29.44" incLanes="road_roadA_0" intLanes=":road_sideA_0_0" shape="164.72,-29.44 161.86,-30.87 164.72,-29.44">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="road_sideB" type="priority" x="75.28" y="149.44" incLanes="road_roadB_0" intLanes=":road_sideB_0_0" shape="75.28,149.44 78.14,150.87 75.28,149.44">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="signal" type="rail_signal" x="100.00" y="50.00" incLanes="-main.40_0 main.40_0" intLanes=":signal_0_0 :signal_1_0" shape="99.28,51.43 100.72,48.57 99.28,51.43">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="singleBegin" type="priority" x="0.00" y="200.00" incLanes="-single.50_0" intLanes=":singleBegin_0_0" shape="0.00,201.60 0.00,198.40 0.00,201.60 0.00,198.40">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="singleEnd" type="priority" x="200.00" y="200.00" incLanes="single.50_0" intLanes=":singleEnd_0_0" shape="200.00,198.40 200.00,201.60 200.00,198.40 200.00,201.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="singleSignal" type="rail_signal" x="100.00" y="200.00" incLanes="-single_0 single_0" intLanes=":singleSignal_0_0 :singleSignal_1_0" shape="100.00,201.60 100.00,198.40 100.00,201.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="switch" type="priority" x="80.00" y="40.00" incLanes="-main.50_0 -branch_0 main_0" intLanes=":switch_0_0 :switch_1_0 :switch_2_0 :switch_3_0" shape="86.69,45.13 88.12,42.27 88.28,41.60 88.28,38.40 86.27,38.49 84.74,38.69 83.47,38.84 82.24,38.82 80.84,38.50 79.04,37.73 77.60,40.59">
+        <request index="0" response="0000" foes="0010" cont="0"/>
+        <request index="1" response="1001" foes="1001" cont="0"/>
+        <request index="2" response="0000" foes="0000" cont="0"/>
+        <request index="3" response="0000" foes="0010" cont="0"/>
+    </junction>
+
+    <connection from="-branch" to="-main.60" fromLane="0" toLane="0" via=":switch_1_0" dir="s" state="M"/>
+    <connection from="-isolated" to="-isolated.75" fromLane="0" toLane="0" uncontrolled="1" via=":isolatedSignal_0_0" dir="s" state="M"/>
+    <connection from="-isolated.75" to="isolated" fromLane="0" toLane="0" speed="0.10" via=":isolatedBegin_0_0" dir="t" state="M"/>
+    <connection from="-main" to="-main.40" fromLane="0" toLane="0" via=":road_0_0" tl="road" linkIndex="-1" dir="s" state="M"/>
+    <connection from="-main.40" to="-main.50" fromLane="0" toLane="0" uncontrolled="1" via=":signal_0_0" dir="s" state="M"/>
+    <connection from="-main.50" to="-main.60" fromLane="0" toLane="0" via=":switch_0_0" dir="s" state="M"/>
+    <connection from="-main.60" to="main" fromLane="0" toLane="0" speed="0.10" via=":begin_0_0" dir="t" state="M"/>
+    <connection from="-road_roadA" to="road_roadB" fromLane="0" toLane="0" via=":road_1_0" tl="road" linkIndex="0" dir="s" state="o"/>
+    <connection from="-road_roadB" to="road_roadA" fromLane="0" toLane="0" via=":road_3_0" tl="road" linkIndex="1" dir="s" state="o"/>
+    <connection from="-single" to="-single.50" fromLane="0" toLane="0" uncontrolled="1" via=":singleSignal_0_0" dir="s" state="M"/>
+    <connection from="-single.50" to="single" fromLane="0" toLane="0" speed="0.10" via=":singleBegin_0_0" dir="t" state="M"/>
+    <connection from="branch" to="-branch" fromLane="0" toLane="0" speed="0.10" via=":branchEnd_0_0" dir="t" state="M"/>
+    <connection from="isolated" to="isolated.25" fromLane="0" toLane="0" via=":isolatedSignal_1_0" tl="isolatedSignal" linkIndex="0" dir="s" state="O"/>
+    <connection from="isolated.25" to="-isolated" fromLane="0" toLane="0" speed="0.10" via=":isolatedEnd_0_0" dir="t" state="M"/>
+    <connection from="main" to="branch" fromLane="0" toLane="0" via=":switch_2_0" dir="R" state="M"/>
+    <connection from="main" to="main.40" fromLane="0" toLane="0" via=":switch_3_0" dir="s" state="M"/>
+    <connection from="main.40" to="main.50" fromLane="0" toLane="0" via=":signal_1_0" tl="signal" linkIndex="0" dir="s" state="O"/>
+    <connection from="main.50" to="main.60" fromLane="0" toLane="0" via=":road_2_0" tl="road" linkIndex="-1" dir="s" state="M"/>
+    <connection from="main.60" to="-main" fromLane="0" toLane="0" speed="0.10" via=":end_0_0" dir="t" state="M"/>
+    <connection from="road_roadA" to="-road_roadA" fromLane="0" toLane="0" via=":road_sideA_0_0" dir="t" state="M"/>
+    <connection from="road_roadB" to="-road_roadB" fromLane="0" toLane="0" via=":road_sideB_0_0" dir="t" state="M"/>
+    <connection from="single" to="single.50" fromLane="0" toLane="0" via=":singleSignal_1_0" tl="singleSignal" linkIndex="0" dir="s" state="O"/>
+    <connection from="single.50" to="-single" fromLane="0" toLane="0" speed="0.10" via=":singleEnd_0_0" dir="t" state="M"/>
+
+    <connection from=":begin_0" to="main" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":branchEnd_0" to="-branch" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":end_0" to="-main" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":isolatedBegin_0" to="isolated" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":isolatedEnd_0" to="-isolated" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":isolatedSignal_0" to="-isolated.75" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":isolatedSignal_1" to="isolated.25" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":road_0" to="-main.40" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":road_1" to="road_roadB" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":road_2" to="main.60" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":road_3" to="road_roadA" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":road_sideA_0" to="-road_roadA" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":road_sideB_0" to="-road_roadB" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":signal_0" to="-main.50" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":signal_1" to="main.50" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":singleBegin_0" to="single" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":singleEnd_0" to="-single" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":singleSignal_0" to="-single.50" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":singleSignal_1" to="single.50" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":switch_0" to="-main.60" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":switch_1" to="-main.60" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":switch_2" to="branch" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from=":switch_3" to="main.40" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

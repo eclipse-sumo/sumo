@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-17 13:48:13.999340 by railml_importInfrastructure.py UNKNOWN
+<configuration>
+    <output-basename value="out"/>
+    <scale value="2.0"/>
+    <no-speedchanges value="True"/>
+    <infile value="input_data.xml"/>
+</configuration>
+-->
+
+<connections xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
+    <connection from="-main.40" fromLane="0" to="-main.50" toLane="0" uncontrolled="true"/>
+    <connection from="-single" fromLane="0" to="-single.50" toLane="0" uncontrolled="true"/>
+    <connection from="-isolated" fromLane="0" to="-isolated.75" toLane="0" uncontrolled="true"/>
+</connections>
