@@ -32,6 +32,7 @@ if 'SUMO_HOME' in os.environ:
 import sumolib  # noqa
 import railml_common
 import railml_rostering
+from railml_rollingstock import RollingStock
 from sumolib.xml import parse, quoteattr
 
 
@@ -275,15 +276,6 @@ def readTrains(options, trainParts):
             print("Excluded %s canceled trains and the canceled parts of %s trains (use --include-canceled to import them)" %
                   (len(canceledTrains), nPartlyCanceled))
     return trains, canceledTrains
-
-
-def readCategories(options):
-    """returns a dict of category id -> vType id"""
-    categories = dict()
-    for infile in options.infile:
-        for cat in parse(infile, 'category', ignoreXmlns=True):
-            categories[cat.id] = (cat.attr_name or cat.id).replace(' ', '_')
-    return categories
 
 
 def getTrainType(options, train, trainParts, categories):
@@ -627,10 +619,13 @@ def rosterStops(options, day, trainID, ocps, rosterTrains, links):
     return result
 
 
-def writeTrains(options, periods, stops, ocpInfos, categories):
+def writeTrains(options, periods, stops, ocpInfos, rollingStock):
     nSkipped = 0
     nUnconnected = 0
     nTooSlow = 0
+    categories = rollingStock.categories
+    rollingStock.used_ids.update(categories.values())
+    rollingStock.used_ids.add(options.vtype)
     useRostering = getattr(options, 'useRostering', False)
     outfileName = options.trips if options.writeRoutes else options.output
     with sumolib.openz(outfileName, 'w') as fout:
@@ -658,7 +653,8 @@ def writeTrains(options, periods, stops, ocpInfos, categories):
                             part = day, ref
                             partRuns[part] = (run, i == 0, i == len(refs) - 1) if part not in partRuns else None
             else:
-                unconnected, tooSlow = writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categories)
+                unconnected, tooSlow = writeDay(
+                    options, fout, day, trainList, trainParts, stops, ocpInfos, categories, rollingStock)
                 nUnconnected += unconnected
                 nTooSlow += tooSlow
         if useRostering:
@@ -669,7 +665,8 @@ def writeTrains(options, periods, stops, ocpInfos, categories):
                                  trainDeparture(run[0], rosterTrains[run], run in links)))
             for run in toWrite:
                 unconnected, tooSlow = writeDay(
-                    options, fout, run[0], [rosterTrains[run]], trainParts, stops, ocpInfos, categories, roster)
+                    options, fout, run[0], [rosterTrains[run]], trainParts, stops, ocpInfos,
+                    categories, rollingStock, roster)
                 nUnconnected += unconnected
                 nTooSlow += tooSlow
         for trainID in canceledTrains:
@@ -686,7 +683,7 @@ def writeTrains(options, periods, stops, ocpInfos, categories):
               file=sys.stderr)
 
 
-def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categories, roster=None):
+def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categories, rollingStock=None, roster=None):
     nUnconnected = 0
     nTooSlow = 0
     suffix = date2suffix(options, day)
@@ -696,8 +693,11 @@ def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categor
         lineAttr = ' line=%s' % quoteattr(line) if line else ''
         chained = roster is not None and (day, trainID) in roster[1]
         departTime = trainDeparture(day, entry, chained)
-        fout.write('    <trip id="%s%s" depart="%s" departPos="stop" type="%s"%s>\n' % (
-            trainID, suffix, departTime, getTrainType(options, t, trainParts, categories), lineAttr))
+        typeID = getTrainType(options, t, trainParts, categories)
+        if rollingStock is not None:
+            typeID = rollingStock.train_type(fout, typeID, t, trainParts)
+        fout.write('    <trip id="%s%s" depart="%s" departPos="stop" type=%s%s>\n' % (
+            trainID, suffix, departTime, quoteattr(typeID), lineAttr))
 
         plannedStops = ([RosterStop(ocp, day) for ocp in ocps] if not chained else
                         rosterStops(options, day, trainID, ocps, roster[0], roster[1]))
@@ -853,8 +853,8 @@ def main(options):
     periods = readPeriods(options)
     stops = readStops(options)
     ocpInfos = readOCPS(options)
-    categories = readCategories(options)
-    writeTrains(options, periods, stops, ocpInfos, categories)
+    rollingStock = RollingStock(options.infile)
+    writeTrains(options, periods, stops, ocpInfos, rollingStock)
     if options.writeRoutes:
         duaArgs = [DUAROUTER, "-n", options.netFile,
                    "-a", ','.join(options.stopFiles),
