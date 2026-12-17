@@ -98,7 +98,8 @@ GUIDialog_ViewSettings::GUIDialog_ViewSettings(GUISUMOAbstractView* parent, GUIV
     GUIPersistentWindowPos(this, "VIEWSETTINGS", true, 20, 40, 700, 500, 400, 20),
     myParent(parent),
     mySettings(settings),
-    myBackup(parent->getApp(), settings->name, settings->netedit) {
+    myBackup(parent->getApp(), settings->name, settings->netedit),
+    myRecentSettings(parent->getApp(), "viewSettings") {
     // make a backup copy
     myBackup.copy(*settings);
     // create content frame
@@ -1210,7 +1211,13 @@ GUIDialog_ViewSettings::onUpdExportSetting(FXObject* sender, FXSelector, void* p
 
 
 long
-GUIDialog_ViewSettings::onCmdImportSetting(FXObject*, FXSelector, void* /*data*/) {
+GUIDialog_ViewSettings::onCmdImportSetting(FXObject*, FXSelector, void* data) {
+    if (data != nullptr) {
+        const std::string file = (const char*)data;
+        myRecentSettings.appendFile(file.c_str());
+        loadSettings(file);
+        return 1;
+    }
     FXFileDialog opendialog(this, TL("Import view settings"));
     opendialog.setIcon(GUIIconSubSys::getIcon(GUIIcon::OPEN));
     opendialog.setSelectMode(SELECTFILE_ANY);
@@ -1220,7 +1227,9 @@ GUIDialog_ViewSettings::onCmdImportSetting(FXObject*, FXSelector, void* /*data*/
     }
     if (opendialog.execute()) {
         gCurrentFolder = opendialog.getDirectory();
-        loadSettings(opendialog.getFilename().text());
+        const std::string file = opendialog.getFilename().text();
+        myRecentSettings.appendFile(file.c_str());
+        loadSettings(file);
     }
     return 1;
 }
@@ -1858,6 +1867,23 @@ GUIDialog_ViewSettings::buildHeader(FXVerticalFrame* contentFrame) {
     GUIDesigns::buildFXButton(horizontalFrame, "", "", TL("Remove the setting from registry"), GUIIconSubSys::getIcon(GUIIcon::REMOVEDB), this, MID_SIMPLE_VIEW_DELETE, GUIDesignButtonToolbar);
     GUIDesigns::buildFXButton(horizontalFrame, "", "", TL("Export setting to file"), GUIIconSubSys::getIcon(GUIIcon::SAVE), this, MID_SIMPLE_VIEW_EXPORT, GUIDesignButtonToolbar);
     GUIDesigns::buildFXButton(horizontalFrame, "", "", TL("Load setting from file"), GUIIconSubSys::getIcon(GUIIcon::OPEN), this, MID_SIMPLE_VIEW_IMPORT, GUIDesignButtonToolbar);
+
+    FXMenuPane* recentSettingsMenu = new FXMenuPane(this);
+    GUIDesigns::buildFXMenuCommandRecentFile(recentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_1);
+    GUIDesigns::buildFXMenuCommandRecentFile(recentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_2);
+    GUIDesigns::buildFXMenuCommandRecentFile(recentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_3);
+    GUIDesigns::buildFXMenuCommandRecentFile(recentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_4);
+    GUIDesigns::buildFXMenuCommandRecentFile(recentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_5);
+    GUIDesigns::buildFXMenuCommandRecentFile(recentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_6);
+    GUIDesigns::buildFXMenuCommandRecentFile(recentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_7);
+    GUIDesigns::buildFXMenuCommandRecentFile(recentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_8);
+    GUIDesigns::buildFXMenuCommandRecentFile(recentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_9);
+    GUIDesigns::buildFXMenuCommandRecentFile(recentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_10);
+    new FXMenuSeparator(recentSettingsMenu);
+    GUIDesigns::buildFXMenuCommand(recentSettingsMenu, TL("Cl&ear Recent Settings"), nullptr, &myRecentSettings, FXRecentFiles::ID_CLEAR);
+    myRecentSettings.setTarget(this);
+    myRecentSettings.setSelector(MID_SIMPLE_VIEW_IMPORT);
+    new FXMenuButton(horizontalFrame, TL("Recent"), nullptr, recentSettingsMenu, GUIDesignButtonToolbarWithText | MENUBUTTON_DOWN);
 
     new FXVerticalSeparator(horizontalFrame);
     new FXLabel(horizontalFrame, TL("Export includes:"), nullptr, GUIDesignViewSettingsLabel1);

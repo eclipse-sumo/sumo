@@ -278,6 +278,9 @@ protected:
     /// @brief A backup of the settings (used if the "Cancel" button is pressed)
     GUIVisualizationSettings myBackup;
 
+    /// @brief Recently imported settings files
+    FXRecentFiles myRecentSettings;
+
     /// @name Dialog elements
     /// @{
 
