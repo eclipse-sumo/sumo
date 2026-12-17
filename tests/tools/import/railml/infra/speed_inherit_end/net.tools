@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-16T12:31:15.058738+01:00 by Eclipse SUMO netconvert v1_29_0+0406-e3a72482b2d
+<!-- generated on 2026-12-16T20:52:59.438540+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -70,34 +70,34 @@
         <lane id=":te3_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="3000.00,0.00 3000.00,0.00"/>
     </edge>
 
-    <edge id="-tr1" from="tb2" to="tb1" priority="-1" type="None" length="1000.00" bidi="tr1" distance="-1000.00">
+    <edge id="-tr1" from="tb2" to="tb1" priority="-1" type="None" routingType="2" length="1000.00" bidi="tr1" distance="-1000.00">
         <lane id="-tr1_0" index="0" allow="rail" speed="25.00" length="1000.00" shape="1000.00,0.00 0.00,0.00"/>
     </edge>
-    <edge id="-tr2" from="tb3" to="tb2" priority="-1" type="None" length="1000.00" bidi="tr2" distance="-2000.00">
+    <edge id="-tr2" from="tb3" to="tb2" priority="-1" type="None" routingType="2" length="1000.00" bidi="tr2" distance="-2000.00">
         <lane id="-tr2_0" index="0" allow="rail" speed="13.89" length="1000.00" shape="2000.00,0.00 1000.00,0.00"/>
     </edge>
-    <edge id="-tr3" from="te3" to="sc4" priority="-1" type="None" length="399.90" bidi="tr3.600" distance="-3000.00">
+    <edge id="-tr3" from="te3" to="sc4" priority="-1" type="None" routingType="2" length="399.90" bidi="tr3.600" distance="-3000.00">
         <lane id="-tr3_0" index="0" allow="rail" speed="13.89" length="399.90" shape="3000.00,0.00 2600.00,0.00"/>
     </edge>
-    <edge id="-tr3.400" from="sc4" to="sc3_sc3" priority="-1" type="None" length="299.90" bidi="tr3.300" distance="-2600.00">
+    <edge id="-tr3.400" from="sc4" to="sc3_sc3" priority="-1" type="None" routingType="2" length="299.90" bidi="tr3.300" distance="-2600.00">
         <lane id="-tr3.400_0" index="0" allow="rail" speed="13.89" length="299.90" shape="2600.00,0.00 2300.00,0.00"/>
     </edge>
-    <edge id="-tr3.700" from="sc3_sc3" to="tb3" priority="-1" type="None" length="299.90" bidi="tr3" distance="-2300.00">
+    <edge id="-tr3.700" from="sc3_sc3" to="tb3" priority="-1" type="None" routingType="2" length="299.90" bidi="tr3" distance="-2300.00">
         <lane id="-tr3.700_0" index="0" allow="rail" speed="13.89" length="299.90" shape="2300.00,0.00 2000.00,0.00"/>
     </edge>
-    <edge id="tr1" from="tb1" to="tb2" priority="-1" type="None" length="1000.00" bidi="-tr1">
+    <edge id="tr1" from="tb1" to="tb2" priority="-1" type="None" routingType="2" length="1000.00" bidi="-tr1">
         <lane id="tr1_0" index="0" allow="rail" speed="27.78" length="1000.00" shape="0.00,0.00 1000.00,0.00"/>
     </edge>
-    <edge id="tr2" from="tb2" to="tb3" priority="-1" type="None" length="1000.00" bidi="-tr2" distance="1000.00">
+    <edge id="tr2" from="tb2" to="tb3" priority="-1" type="None" routingType="2" length="1000.00" bidi="-tr2" distance="1000.00">
         <lane id="tr2_0" index="0" allow="rail" speed="27.78" length="1000.00" shape="1000.00,0.00 2000.00,0.00"/>
     </edge>
-    <edge id="tr3" from="tb3" to="sc3_sc3" priority="-1" type="None" length="299.90" bidi="-tr3.700" distance="2000.00">
+    <edge id="tr3" from="tb3" to="sc3_sc3" priority="-1" type="None" routingType="2" length="299.90" bidi="-tr3.700" distance="2000.00">
         <lane id="tr3_0" index="0" allow="rail" speed="27.78" length="299.90" shape="2000.00,0.00 2300.00,0.00"/>
     </edge>
-    <edge id="tr3.300" from="sc3_sc3" to="sc4" priority="-1" type="None" length="299.90" bidi="-tr3.400" distance="2300.00">
+    <edge id="tr3.300" from="sc3_sc3" to="sc4" priority="-1" type="None" routingType="2" length="299.90" bidi="-tr3.400" distance="2300.00">
         <lane id="tr3.300_0" index="0" allow="rail" speed="13.89" length="299.90" shape="2300.00,0.00 2600.00,0.00"/>
     </edge>
-    <edge id="tr3.600" from="sc4" to="te3" priority="-1" type="None" length="399.90" bidi="-tr3" distance="2600.00">
+    <edge id="tr3.600" from="sc4" to="te3" priority="-1" type="None" routingType="2" length="399.90" bidi="-tr3" distance="2600.00">
         <lane id="tr3.600_0" index="0" allow="rail" speed="27.78" length="399.90" shape="2600.00,0.00 3000.00,0.00"/>
     </edge>
 

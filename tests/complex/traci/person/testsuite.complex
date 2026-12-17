@@ -64,3 +64,6 @@ depart_closed_sidewalk
 
 # see #11206
 disconnectedPersonTrip
+
+# assigning a person its own vehicle specific type
+setType_singular

@@ -46,10 +46,10 @@
         <lane id=":west_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="1400.00,0.00 1400.00,0.00"/>
     </edge>
 
-    <edge id="-main" from="east" to="west" priority="-1" type="None" length="3600.00" bidi="main" distance="-5000.00">
+    <edge id="-main" from="east" to="west" priority="-1" type="None" routingType="0" length="3600.00" bidi="main" distance="-5000.00">
         <lane id="-main_0" index="0" allow="rail" speed="13.89" length="3600.00" shape="5000.00,0.00 1400.00,0.00"/>
     </edge>
-    <edge id="main" from="west" to="east" priority="-1" type="None" length="3600.00" bidi="-main" distance="1400.00">
+    <edge id="main" from="west" to="east" priority="-1" type="None" routingType="4" length="3600.00" bidi="-main" distance="1400.00">
         <lane id="main_0" index="0" allow="rail" speed="13.89" length="3600.00" shape="1400.00,0.00 5000.00,0.00"/>
     </edge>
 
