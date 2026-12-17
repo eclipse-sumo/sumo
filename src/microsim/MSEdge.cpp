@@ -111,6 +111,15 @@ MSEdge::setGrade(double grade) {
 }
 
 
+std::optional<double>
+MSEdge::getGrade() const {
+    if (!myGradeSlope.has_value()) {
+        return std::nullopt;
+    }
+    return std::tan(DEG2RAD(*myGradeSlope)) * 100.0;
+}
+
+
 void
 MSEdge::initialize(const std::vector<MSLane*>* lanes) {
     assert(lanes != 0);
@@ -397,9 +406,9 @@ MSEdge::rebuildAllowedLanes(const bool onInit, bool updateVehicles, bool permane
     const SVCPermissions oldCombinedPermissions = myCombinedPermissions;
     const bool lanesChangedPermission = std::any_of(myLanes->begin(), myLanes->end(),
                                         [](const MSLane* lane) { return lane->hadPermissionChanges(); });
-    if (!onInit && !myHaveTransientPermissions && lanesChangedPermission) {
+    if (!onInit && !myHaveTransientPermissions && (lanesChangedPermission || !permanentChange)) {
         myHaveTransientPermissions = true;
-        // backup original structures when first needed
+        // Save the previous routing state before a temporary link update.
         myOrigAllowed = myAllowed;
         myOrigAllowedTargets = myAllowedTargets;
         myOrigClassesViaSuccessorMap = myClassesViaSuccessorMap;
@@ -417,6 +426,31 @@ MSEdge::rebuildAllowedLanes(const bool onInit, bool updateVehicles, bool permane
         myOriginalMinimumPermissions = myMinimumPermissions;
         myOriginalCombinedPermissions = myCombinedPermissions;
     } else {
+        if (MSGlobals::gUseMesoSim) {
+            for (MESegment* s = MSGlobals::gMesoNet->getSegmentForEdge(*this); s != nullptr; s = s->getNextSegment()) {
+                s->updatePermissions();
+            }
+        }
+        for (MSLane* const lane : *myLanes) {
+            for (MSLink* link : lane->getLinkCont()) {
+                link->updatePermissions(permanentChange);
+            }
+            for (auto ili : lane->getIncomingLanes()) {
+                ili.viaLink->updatePermissions(permanentChange);
+            }
+        }
+        // permissions of links entering this edge also depend on its new permissions,
+        // so they must be refreshed as well (important for connections via internal lanes)
+        for (MSEdge* const pred : myPredecessors) {
+            for (MSLane* const lane : *pred->myLanes) {
+                for (MSLink* link : lane->getLinkCont()) {
+                    if (&link->getLane()->getEdge() == this) {
+                        link->updatePermissions(permanentChange);
+                    }
+                }
+            }
+        }
+        // Allowed targets must be built after link permissions are updated.
         if (permanentChange) {
             buildLanePermissions(true);
             if (myHaveTransientPermissions) {
@@ -435,30 +469,6 @@ MSEdge::rebuildAllowedLanes(const bool onInit, bool updateVehicles, bool permane
                 pred->rebuildAllowedTargets(false, true);
             }
             pred->rebuildAllowedTargets(updateVehicles);
-        }
-        if (MSGlobals::gUseMesoSim) {
-            for (MESegment* s = MSGlobals::gMesoNet->getSegmentForEdge(*this); s != nullptr; s = s->getNextSegment()) {
-                s->updatePermissions();
-            }
-        }
-        for (MSLane* const lane : *myLanes) {
-            for (MSLink* link : lane->getLinkCont()) {
-                link->updatePermissions();
-            }
-            for (auto ili : lane->getIncomingLanes()) {
-                ili.viaLink->updatePermissions();
-            }
-        }
-        // permissions of links entering this edge also depend on its new permissions,
-        // so they must be refreshed as well (important for connections via internal lanes)
-        for (MSEdge* const pred : myPredecessors) {
-            for (MSLane* const lane : *pred->myLanes) {
-                for (MSLink* link : lane->getLinkCont()) {
-                    if (&link->getLane()->getEdge() == this) {
-                        link->updatePermissions();
-                    }
-                }
-            }
         }
     }
 }
@@ -481,9 +491,9 @@ MSEdge::rebuildAllowedTargets(const bool updateVehicles, bool original) {
             for (const MSLink* const link : lane->getLinkCont()) {
                 if (&link->getLane()->getEdge() == target) {
                     allLanes->push_back(lane);
-                    combinedTargetPermissions |= link->getLane()->getPermissions(original);
-                    if (link->getViaLane() != nullptr &&
-                            ((lane->getPermissions(original) & link->getLane()->getPermissions(original)) != link->getViaLane()->getPermissions(original))) {
+                    const SVCPermissions linkPermissions = original ? link->getPermanentPermissions() : link->getPermissions();
+                    combinedTargetPermissions |= link->getLane()->getPermissions(original) & linkPermissions;
+                    if (linkPermissions != (lane->getPermissions(original) & link->getLane()->getPermissions(original))) {
                         // custom connection permissions
                         universalMap = false;
                     }
@@ -511,7 +521,10 @@ MSEdge::rebuildAllowedTargets(const bool updateVehicles, bool original) {
                     for (MSLane* const lane : *myLanes) {
                         if (lane->allowsVehicleClass((SUMOVehicleClass)vclass, mode)) {
                             for (const MSLink* const link : lane->getLinkCont()) {
-                                if (link->getLane()->allowsVehicleClass((SUMOVehicleClass)vclass, mode) && &link->getLane()->getEdge() == target && (link->getViaLane() == nullptr || link->getViaLane()->allowsVehicleClass((SUMOVehicleClass)vclass, mode))) {
+                                const SVCPermissions linkPermissions = original ? link->getPermanentPermissions() : link->getPermissions();
+                                if (link->getLane()->allowsVehicleClass((SUMOVehicleClass)vclass, mode)
+                                        && &link->getLane()->getEdge() == target
+                                        && (linkPermissions & vclass) == vclass) {
                                     allowedLanes->push_back(lane);
                                 }
                             }
@@ -860,7 +873,7 @@ bool
 MSEdge::validateDepartSpeed(SUMOVehicle& v) const {
     const SUMOVehicleParameter& pars = v.getParameter();
     const MSVehicleType& type = v.getVehicleType();
-    if (pars.departSpeedProcedure == DepartSpeedDefinition::GIVEN) {
+    if (pars.departSpeedProcedure == DepartSpeedDefinition::GIVEN && !MSGlobals::gLowerDepartSpeed) {
         // departSpeed could have been rounded down in the output
         double vMax = getVehicleMaxSpeed(&v) + SPEED_EPS;
         if (pars.departSpeed > vMax) {

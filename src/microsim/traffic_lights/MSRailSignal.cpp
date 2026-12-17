@@ -87,6 +87,8 @@ MSRailSignal::MSRailSignal(MSTLLogicControl& tlcontrol,
     myDefaultCycleTime = DELTA_T;
     myMovingBlock = OptionsCont::getOptions().getBool("railsignal-moving-block");
     mySwitchCommand->deschedule(this);
+    // the descheduled command is deleted by the event control on its first execution
+    mySwitchCommand = nullptr;
 }
 
 void
@@ -101,7 +103,7 @@ MSRailSignal::init(NLDetectorBuilder&) {
                                + " links controlled by index " + toString(links[0]->getTLIndex()));
         }
         myLinkInfos.push_back(LinkInfo(links[0]));
-        outgoingPermissions |= links[0]->getPermissions();
+        outgoingPermissions |= links[0]->getPermissions(true);
     }
     updateCurrentPhase();
     setTrafficLightSignals(MSNet::getInstance()->getCurrentTimeStep());

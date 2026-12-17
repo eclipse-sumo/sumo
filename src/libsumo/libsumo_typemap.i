@@ -1,4 +1,12 @@
 #ifdef SWIGPYTHON
+// use the release Python library in MSVC debug builds, _DEBUG would enable Py_DEBUG which needs python3x_d.lib
+%begin %{
+#if defined(_MSC_VER) && defined(_DEBUG)
+#undef _DEBUG
+#include <Python.h>
+#define _DEBUG
+#endif
+%}
 // avoid warnings about keyword arguments with overloaded functions
 #pragma SWIG nowarn=511
 // avoid warnings about unknown base class std::runtime_error

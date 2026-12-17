@@ -252,7 +252,8 @@ public:
            bool keepClear,
            MSTrafficLightLogic* logic,
            int tlLinkIdx,
-           bool indirect);
+           bool indirect,
+           SVCPermissions connectionPermissions);
 
 
     /// @brief Destructor
@@ -698,12 +699,22 @@ public:
         return myFoeLinks;
     }
 
-    /// @brief who may use this link
-    SVCPermissions getPermissions() const {
-        return myPermissions;
+    /// @brief permissions of the connection, including lane permissions when an internal lane exists
+    SVCPermissions getPermissions(bool includeLanes = false) const {
+        return includeLanes ? myPermissions & myLaneBefore->getPermissions() & myLane->getPermissions() : myPermissions;
     }
 
-    void updatePermissions();
+    /// @brief permissions of the connection, including lane permissions when an internal lane exists (before temprorary modifications)
+    SVCPermissions getOriginalPermissions(bool includeLanes = false) const {
+        return includeLanes ? myOriginalPermissions & myLaneBefore->getOriginalPermissions() & myLane->getOriginalPermissions() : myOriginalPermissions;
+    }
+
+    /// @brief State of the connection without temporary lane closures.
+    SVCPermissions getPermanentPermissions() const {
+        return myPermanentPermissions;
+    }
+
+    void updatePermissions(bool permanentChange);
 
     /// @brief initialize parallel links (to be called after all links are loaded)
     void initParallelLinks();
@@ -911,8 +922,12 @@ private:
     /// @brief the turning radius for this link or doublemax for straight links
     double myRadius;
 
-    /// @brief who may drive on this link
+    /// @brief connection permissions, or accumulated lane permissions when an internal lane exists
     SVCPermissions myPermissions;
+    /// The original permissions for this link (before temporary modifications)
+    SVCPermissions myOriginalPermissions;
+    /// Permission state for routing with temporary closures ignored.
+    SVCPermissions myPermanentPermissions;
 
     /// @brief the junction to which this link belongs
     MSJunction* myJunction;
