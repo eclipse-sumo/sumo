@@ -1022,6 +1022,7 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
 
             if signal.type is not None:
                 coordAttrs = poiAttrs
+                lateralAttr = ""
                 coord = getCoordinate(signal, options.scale, useGeo, trackOffset, vis)
                 if coord is None:
                     if lastSplit is not None:
@@ -1029,12 +1030,18 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
                     else:
                         coord = ("%s_0" % track.id, pos - beginPos)
                     coordAttrs = ('lane', 'pos')
-                    
-                fpoi.write('    <poi id="%s" %s="%s" %s="%s" type="signal:%s" %s>\n' %
-                           (signal.id, coordAttrs[0], coord[0], coordAttrs[1], coord[1], signal.type,
+                    if signal.dir in ("up", "down"):
+                        lateralAttr = ' posLat="%s"' % (-0.7 if signal.dir == "up" else 0.7)
+                else:
+                    coord = offsetTrackEquipment(coord, pos * (options.scale if vis is not None else 1),
+                                                 posCoords, signal.dir, useGeo)
+
+                fpoi.write('    <poi id="%s" %s="%s" %s="%s"%s type="signal:%s" %s>\n' %
+                           (signal.id, coordAttrs[0], coord[0], coordAttrs[1], coord[1], lateralAttr, signal.type,
                             markerStyle("signal:" + signal.type)))
                 writeParam(fpoi, "description", signal.description)
                 writeParam(fpoi, "name", signal.name)
+                writeParam(fpoi, "dir", signal.dir or "unknown")
                 fpoi.write('    </poi>\n')
 
     # split at road crossings
@@ -1276,6 +1283,28 @@ def getTrackEquipment(track):
                     yield kind, element
 
 
+def offsetTrackEquipment(coord, pos, posCoords, direction, useGeo):
+    if direction not in ("up", "down"):
+        return coord
+    segment = None
+    for (_, start), (endPos, end) in zip(posCoords, posCoords[1:]):
+        if start != end:
+            segment = start, end
+            if pos < endPos:
+                break
+    if segment is None:
+        return coord
+    start, end = segment
+    sign = 1 if direction == "up" else -1
+    if useGeo:
+        geod = pyproj.Geod(ellps="WGS84")
+        azimuth = geod.inv(start[0], start[1], end[0], end[1])[0]
+        return geod.fwd(coord[0], coord[1], azimuth + sign * 90, 0.7)[:2]
+    length = euclidean(start, end)
+    return (coord[0] + sign * 0.7 * (end[1] - start[1]) / length,
+            coord[1] - sign * 0.7 * (end[0] - start[0]) / length)
+
+
 def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale):
     elements = list(getTrackEquipment(track))
     if not elements or not posCoords:
@@ -1312,8 +1341,15 @@ def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale)
             coord = getLonLat(element.geoCoord[0])
         elif vis is not None:
             coord = vis.get(element.id, coord)
-        fpoi.write('    <poi %s %s="%s" %s="%s" %s%s/>\n' %
-                   (attrs, poiAttrs[0], coord[0], poiAttrs[1], coord[1], markerStyle(kind), name))
+        directional = kind in ("balise", "trackCircuitBorder", "derailer")
+        if directional:
+            coord = offsetTrackEquipment(coord, pos, posCoords, element.dir, useGeo)
+        fpoi.write('    <poi %s %s="%s" %s="%s" %s%s%s\n' %
+                   (attrs, poiAttrs[0], coord[0], poiAttrs[1], coord[1], markerStyle(kind), name,
+                    ">" if directional else "/>"))
+        if directional:
+            writeParam(fpoi, "dir", element.dir or "unknown")
+            fpoi.write('    </poi>\n')
 
 def formatSpeed(speed):
     return ' speed="%.2f"' % (speed / 3.6) if speed is not None else None
