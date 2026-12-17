@@ -1193,6 +1193,7 @@ def getMileageChanges(topology):
 def getMileageAnchors(trackBegin, trackEnd, changes):
     boundaries = [trackBegin] + [changes[pos] for pos in sorted(changes)] + [trackEnd]
     forward, backward = {}, {}
+    signs = {}  # section start pos -> direction of the kilometrage (+1 raising, -1 falling)
     sign = 1
     for left, right in zip(boundaries, boundaries[1:]):
         leftPos, rightPos = float(left.pos), float(right.pos)
@@ -1210,10 +1211,11 @@ def getMileageAnchors(trackBegin, trackEnd, changes):
             leftMileage = rightMileage - sign * (rightPos - leftPos)
         if rightMileage is None:
             rightMileage = leftMileage + sign * (rightPos - leftPos)
+        signs[leftPos] = sign
         forward[leftPos] = sign * leftMileage
         # Reverse positions increase when travelling towards the track start.
         backward[-rightPos] = -sign * rightMileage
-    return forward, backward
+    return forward, backward, signs
 
 
 def getSplitDistances(start, positions, anchors):
@@ -1460,7 +1462,7 @@ def main(options):
                 trackEnd = topology.trackEnd[0]
                 mileageChanges = getMileageChanges(topology)
                 if mileageChanges:
-                    forwardAnchors, backwardAnchors = getMileageAnchors(trackBegin, trackEnd, mileageChanges)
+                    forwardAnchors, backwardAnchors, mileageSigns = getMileageAnchors(trackBegin, trackEnd, mileageChanges)
 
                 kilometrage = None
                 startOffset = float(trackBegin.pos)
@@ -1482,9 +1484,11 @@ def main(options):
                         kilometrageSign = -1
                     if kilometrageLength is not None or trackBegin.absDir in ('raising', 'falling'):
                         kilometrage = kilometrageSign * startMileage
-                    if kilometrageLength is not None and length != kilometrageSign * kilometrageLength:
-                        print("Kilometrage jump for track %s (length=%s, kilometrageLength=%s)" %
-                              (track.id, length, kilometrageLength), file=sys.stderr)
+                    if kilometrageLength is not None and abs(length - kilometrageSign * kilometrageLength) > 0.5:
+                        if not mileageChanges:
+                            # jumps declared as mileageChange are handled and need no warning
+                            print("Kilometrage jump for track %s (length=%s, kilometrageLength=%s)" %
+                                  (track.id, length, kilometrageLength), file=sys.stderr)
                         # avoid shape errors due to jump
                         if not useGeo and vis is None:
                             trackEnd.absPos = startMileage + kilometrageSign * length
@@ -1774,14 +1778,18 @@ def main(options):
                                         params.append(('km', crossSection.absPos))
 
                                 trainStops = []
+                                stopSign = kilometrageSign
+                                if mileageChanges:
+                                    # the kilometrage direction may change at a mileageChange
+                                    stopSign = mileageSigns[max(p for p in mileageSigns if p <= endPos + startOffset)]
                                 stopID = "%s@%s" % (track.id, crossSection.ocpRef)
                                 if writeUp:
                                     stopPos = getStopPositions(options, track, "up", endPos)
-                                    trainStops.append((stopID, track.id, stopPos, kilometrageSign))
+                                    trainStops.append((stopID, track.id, stopPos, stopSign))
                                 if writeDown:
                                     stopPos = getStopPositions(options, track, "down", endPos)
                                     trainStops.append(("-" + stopID, "-" + track.id, stopPos,
-                                                       -kilometrageSign))
+                                                       -stopSign))
                                 # block posts get a different color than regular stops
                                 stopColor = ' color="orange"' if ocpType not in STOP_OCPS else ''
                                 for stopID, edge, endPos, kmSign in trainStops:
