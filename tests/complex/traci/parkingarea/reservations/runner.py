@@ -34,7 +34,7 @@ def dump_state(label):
             pa,
             traci.parkingarea.getParameter(pa, "capacity"),
             traci.parkingarea.getParameter(pa, "occupancy"),
-            traci.parkingarea.getParameter(pa, "reservations"),
+            traci.parkingarea.getParameter(pa, "reservationCount"),
             traci.parkingarea.getParameter(pa, "reservationIDs"),
         ))
 
@@ -53,10 +53,8 @@ seen_all_reserved = False
 seen_v0_parked = False
 for _ in range(120):
     traci.simulationStep()
-    if not seen_all_reserved and traci.parkingarea.getParameter("pa_1", "reservations") == "2":
+    if not seen_all_reserved and traci.parkingarea.getParameter("pa_1", "reservationCount") == "2":
         dump_state("after all reserved:")
-        print("aliases:", traci.parkingarea.getParameter("pa_1", "reservationCount"),
-              traci.parkingarea.getParameter("pa_1", "reservedVehicles"))
         seen_all_reserved = True
     if seen_all_reserved and not seen_v0_parked and traci.parkingarea.getParameter("pa_0", "occupancy") == "1":
         dump_state("after v0 parked:")

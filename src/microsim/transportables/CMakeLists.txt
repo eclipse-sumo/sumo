@@ -47,6 +47,8 @@ set(microsim_transportables_STAT_SRCS
 
 add_library(microsim_transportables STATIC ${microsim_transportables_STAT_SRCS} ${remote_model})
 target_link_libraries(microsim_transportables PUBLIC
+    microsim microsim_devices microsim_trigger foreign_tcpip utils_common utils_geom utils_options
+    utils_shapes utils_sysframe utils_vehicle ${GEOS_LIBRARY}
     $<$<BOOL:${HAVE_JUPEDSIM_LEGACY}>:jupedsim::jupedsim>
     $<$<BOOL:${jps_grpc_enabled}>:gRPC::grpc++_unsecure>
     $<$<BOOL:${jps_grpc_enabled}>:protobuf::libprotobuf-lite>
