@@ -1163,6 +1163,23 @@ def parseTrackVis(options):
 
 def completeTrackVis(options, vis, con2Node):
     tracks = [track for infile in options.infile for track in parseTracks(infile, options)]
+    requiredNodeIDs = set()
+    for track in tracks:
+        topology = track.trackTopology[0]
+        requiredNodeIDs.update((topology.trackBegin[0].id, topology.trackEnd[0].id))
+        if topology.connections:
+            switches = topology.connections[0].switch or []
+            crossings = topology.connections[0].crossing or []
+            requiredNodeIDs.update(element.id for element in switches + crossings)
+        if track.trackElements:
+            if track.trackElements[0].levelCrossings:
+                requiredNodeIDs.update(element.id for element in
+                                       track.trackElements[0].levelCrossings[0].levelCrossing)
+            if track.trackElements[0].bridges:
+                requiredNodeIDs.update(element.id for element in track.trackElements[0].bridges[0].brigde)
+    if requiredNodeIDs.issubset(vis):
+        return vis
+
     positions = dict(vis)
     connectedPositions = {}
     pending = []
@@ -1184,14 +1201,16 @@ def completeTrackVis(options, vis, con2Node):
         pending.append((track, elements, nodes))
 
     while pending:
+        foundAnchors = False
         for index, (track, elements, nodes) in enumerate(pending):
             anchors = [(float(e.pos) * options.scale, positions[e.id]) for e in elements if e.id in positions]
             anchors += [(float(e.pos) * options.scale, connectedPositions[nodes[e.id]])
                         for e in elements if e.id not in positions and e.id in nodes
                         and nodes[e.id] in connectedPositions]
             if anchors:
+                foundAnchors = True
                 break
-        else:
+        if not foundAnchors:
             index = 0
             track, elements, nodes = pending[0]
             begin = track.trackTopology[0].trackBegin[0]
