@@ -153,6 +153,7 @@ def process_options(options):
     options.explicitCon = options.basename + ".explicit.con.xml"
     options.poi = options.basename + ".poi.xml"
     options.det = options.basename + ".det.add.xml"
+    options.taz = options.basename + ".taz.xml"
     options.stp = options.basename + "_stop.add.xml"
     options.stp_unsplit = options.basename + "_unsplit_stop.add.xml"
     options.sumocfg = options.basename + ".sumocfg"
@@ -525,6 +526,7 @@ def computeNodePositions(options, trackOffsets):
 
 def parseOCPs(options):
     ocps = dict()  # id -> (code, name, type)
+    ocpTracks = dict()  # id -> referenced track IDs
     stops = set()
     for infile in options.infile:
         for ocpTT in parse(infile, "ocpTT", ignoreXmlns=True):
@@ -539,7 +541,9 @@ def parseOCPs(options):
             if ocpType is None and ocp.id in stops:
                 ocpType = 'stoppingPoint'
             ocps[ocp.id] = (ocp.code, ocp.attr_name, ocpType)
-    return ocps
+            ocpTracks[ocp.id] = {ref.ref for equipment in (ocp.propEquipment or [])
+                                 for ref in (equipment.trackRef or []) if ref.ref}
+    return ocps, ocpTracks
 
 
 def parseSpeedProfiles(options):
@@ -1408,7 +1412,7 @@ def getStopPositions(options, track, direction, endPos):
 
 def main(options):
 
-    ocps = parseOCPs(options)
+    ocps, ocpTracks = parseOCPs(options)
     options.speedProfiles = parseSpeedProfiles(options)
     con2Node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation, midCons, blocked, crossingThrough, doubleCrossings, crossingCons = parseConnections(options)
     elementNames = parseElementNames(options)
@@ -1451,6 +1455,7 @@ def main(options):
         incomingEdges = defaultdict(list)  # nodeID -> [edgeID, ...]
         outgoingEdges = defaultdict(list)  # nodeID -> [edgeID, ...]
         origTrack = dict()  # edgeID -> trackID
+        trackEdges = defaultdict(set)  # trackID -> split edge IDs
         trackEnds = dict()  # (trackID, "begin" | "end") -> (nodeID, edge arriving at the node, edge leaving the node)
         detectors = []
 
@@ -1767,6 +1772,9 @@ def main(options):
                     origTrack[idBefore] = track.id
                     origTrack[nID] = track.id
 
+                for pieces in (upPieces if writeUp else [], downPieces if writeDown else []):
+                    trackEdges[track.id].update(edgeID for _, edgeID in pieces if edgeID not in removedEdges)
+
                 fedg.write(ftmp.getvalue())
                 writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis,
                                     options.scale if vis is not None else 1)
@@ -1982,6 +1990,19 @@ def main(options):
     if not useGeo:
         args2 += ["--junctions.limit-turn-speed", "-1"]
     subprocess.call(args2)
+
+    with sumolib.openz(options.taz, 'w') as ftaz:
+        sumolib.writeXMLHeader(ftaz, root="tazs", schemaPath="taz_file.xsd", options=options)
+        if any(ocpTracks.values()):
+            networkEdges = {edge.id for edge in parse(options.net, "edge")}
+            for ocpID, refs in ocpTracks.items():
+                edges = set().union(*(trackEdges[ref] for ref in refs)) & networkEdges
+                if edges:
+                    name = ocps[ocpID][1]
+                    nameAttr = ' name=%s' % quoteattr(name) if name else ''
+                    ftaz.write('    <taz id=%s edges=%s%s/>\n' %
+                               (quoteattr(ocpID), quoteattr(' '.join(sorted(edges))), nameAttr))
+        ftaz.write("</tazs>\n")
 
     if options.detectors:
         with sumolib.openz(options.det, 'w') as fdet:
