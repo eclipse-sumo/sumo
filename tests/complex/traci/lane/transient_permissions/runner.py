@@ -22,9 +22,10 @@ import sumolib  # noqa
 import traci  # noqa
 
 
-def routes():
+def routes(vtype=""):
     direct = ("1fi", "1si", "2o")
-    return [tuple(traci.simulation.findRoute("1fi", "2o", routingMode=mode).edges) == direct for mode in (0, 8)]
+    return [tuple(traci.simulation.findRoute("1fi", "2o", vType=vtype, routingMode=mode).edges) == direct
+            for mode in (0, 8)]
 
 
 network = ET.parse("input_net.net.xml")
@@ -78,5 +79,24 @@ try:
     traci.simulationStep(7)
     assert traci.lane.getDisallowed(lane) == ()
     print("Default routing and routing mode 8 handled temporary and permanent permissions.")
+
+    connection = network.find("./connection[@from='1si'][@to='2o']")
+    connection.set("disallow", "passenger")
+    network.write("restricted_connection.net.xml")
+    traci.load(["-n", "restricted_connection.net.xml", "--no-warnings", "--no-step-log"] + sys.argv[1:])
+    traci.vehicletype.copy("DEFAULT_VEHTYPE", "bus")
+    traci.vehicletype.setVehicleClass("bus", "bus")
+    assert routes() == [False, False]
+    assert routes("bus") == [True, True]
+    traci.lane.setDisallowed(lane, ["bus"], transient=True)
+    assert routes() == [True, False]
+    assert routes("bus") == [False, True]
+    traci.lane.setDisallowed(lane, [], transient=True)
+    assert routes() == [True, False]
+    assert routes("bus") == [True, True]
+    traci.lane.setAllowed(lane, ["all"])
+    assert routes() == [True, True]
+    assert routes("bus") == [True, True]
+    print("Routing mode 8 retained the connection permissions until a permanent lane change.")
 finally:
     traci.close()
