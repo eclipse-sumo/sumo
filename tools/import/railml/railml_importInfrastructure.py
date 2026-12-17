@@ -82,6 +82,8 @@ def get_parser(date_default=None, **kwargs):
                     default="net", help="define the base name of all output files")
     op.add_argument("--stop-length", type=float, dest="stopLength", metavar="FLOAT",
                     default=200.0, help="default length for trainStops")
+    op.add_argument("--road-length", type=float, dest="roadLength", metavar="FLOAT",
+                    default=100.0, help="length of each road arm at a level crossing in meters")
     op.add_argument("--no-geo", action="store_true", dest="noGeo",
                     default=False, help="ignore geo coordinates in input")
     op.add_argument("--major-offset", type=float, dest="majorOffset", metavar="FLOAT",
@@ -139,6 +141,9 @@ def get_options(args=None):
 
 
 def process_options(options):
+    if not math.isfinite(options.roadLength) or options.roadLength <= 0:
+        print("Error: --road-length must be a positive finite number.", file=sys.stderr)
+        sys.exit(1)
     options.routingTypes = [value.strip() for value in options.routingTypes.split(",")]
     if len(options.routingTypes) != 3 or not all(options.routingTypes):
         print("Error: --routingTypes requires three non-empty comma-separated values.", file=sys.stderr)
@@ -1039,6 +1044,7 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
 
     # split at road crossings
     crossingIds = set()
+    crossingWidths = {}
     hadWarning = False
     if track.trackElements and track.trackElements[0].levelCrossings:
         for levelCrossing in track.trackElements[0].levelCrossings[0].levelCrossing:
@@ -1054,8 +1060,8 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
                     angle = 90
                 if not 0 < angle <= 90:
                     angle = 90
-                rotVec1 = rotLonLat(useGeo, coord, coord2, 100, 1, angle)
-                rotVec2 = rotLonLat(useGeo, coord, coord2, 100, -1, angle)
+                rotVec1 = rotLonLat(useGeo, coord, coord2, options.roadLength, 1, angle)
+                rotVec2 = rotLonLat(useGeo, coord, coord2, options.roadLength, -1, angle)
 
                 nodeA = "%s_sideA" % levelCrossing.id
                 nodeB = "%s_sideB" % levelCrossing.id
@@ -1069,6 +1075,12 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
                         hadWarning = True
                     continue
                 crossingIds.add(levelCrossing.id)
+                try:
+                    roadWidth = float(levelCrossing.getAttributeSecure("roadWidth", ""))
+                    if math.isfinite(roadWidth) and roadWidth > 0:
+                        crossingWidths[levelCrossing.id] = roadWidth / 2
+                except ValueError:
+                    pass
 
             # additional info as poi
             coord = getCoordinate(levelCrossing, options.scale, useGeo, trackOffset, vis, posCoords)
@@ -1085,7 +1097,6 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
     # merge duplicates
     prev = None
     mergedSplits = []
-    mergedCrossings = dict()
     for split in splits:
         if prev is None or prev[0] != split[0]:
             mergedSplits.append(list(split) + [[split[1]]])
@@ -1109,11 +1120,6 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
             else:
                 curType += " " + split[2]
             mergedSplits[-1][2] = curType
-            if prev[1] in crossingIds or prev[1] in mergedCrossings:
-                mergedCrossings[newID] = prev[1]
-            elif split[1] in crossingIds:
-                mergedCrossings[newID] = split[1]
-
         prev = split
 
     # ensure merged splits are found later
@@ -1130,14 +1136,15 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
 
     # add roads or the rail_crossing will be removed as "invalid" (after merge)
     for pos, sId, attrs, ids in splits:
-        if sId in mergedCrossings or sId in crossingIds:
-            origId = mergedCrossings.get(sId, sId)
+        origId = next((i for i in ids if i in crossingIds), None)
+        if origId is not None:
             nodeA = "%s_sideA" % origId
             nodeB = "%s_sideB" % origId
-            ftmp.write('    <edge id="%s_roadA" from="%s" to="%s" allow="passenger"/>\n' % (sId, sId, nodeA)) 
-            ftmp.write('    <edge id="-%s_roadA" from="%s" to="%s" allow="passenger"/>\n' % (sId, nodeA, sId)) 
-            ftmp.write('    <edge id="%s_roadB" from="%s" to="%s" allow="passenger"/>\n' % (sId, sId, nodeB)) 
-            ftmp.write('    <edge id="-%s_roadB" from="%s" to="%s" allow="passenger"/>\n' % (sId, nodeB, sId)) 
+            width = ' width="%s"' % crossingWidths[origId] if origId in crossingWidths else ""
+            ftmp.write('    <edge id="%s_roadA" from="%s" to="%s" allow="passenger"%s/>\n' % (sId, sId, nodeA, width))
+            ftmp.write('    <edge id="-%s_roadA" from="%s" to="%s" allow="passenger"%s/>\n' % (sId, nodeA, sId, width))
+            ftmp.write('    <edge id="%s_roadB" from="%s" to="%s" allow="passenger"%s/>\n' % (sId, sId, nodeB, width))
+            ftmp.write('    <edge id="-%s_roadB" from="%s" to="%s" allow="passenger"%s/>\n' % (sId, nodeB, sId, width))
 
     return splits
 
