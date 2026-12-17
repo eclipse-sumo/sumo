@@ -253,13 +253,18 @@ RORouteDef::repairCurrentRoute(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
                     || nextMandatory->pos < 0)) {
             nextMandatory++;
         }
+        const OptionsCont& oc = OptionsCont::getOptions();
+        const double maxDetourFactor = oc.getFloat("repair.max-detour-factor");
+        const bool backtrackStepwise = oc.getBool("repair.backtrack-stepwise");
         int lastMandatory = 0;
+        std::vector<int> backTrackable({0});
         for (ConstROEdgeVector::const_iterator i = targets.begin() + 1;
                 i != targets.end() && nextMandatory != mandatory.end(); ++i) {
             const ROEdge* prev = *(i - 1);
             const ROEdge* cur = *i;
             if (prev->isConnectedTo(*cur, veh.getVClass()) && (!isRailway(veh.getVClass()) || prev->getBidiEdge() != cur)) {
                 newEdges.push_back(cur);
+                backTrackable.push_back((int)newEdges.size() - 1);
             } else {
                 if (initialSize > 2) {
                     // only inform if the input is (probably) not a trip
@@ -271,6 +276,9 @@ RORouteDef::repairCurrentRoute(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
                     // assume this was a viaTaz
                     last = newEdges.back();
                     newEdges.pop_back();
+                    if (backTrackable.size() > 1) {
+                        backTrackable.pop_back();
+                    }
                 }
                 if (veh.hasJumps() && (nextMandatory - 1)->isJump) {
                     while (*i != nextMandatory->edge) {
@@ -281,8 +289,17 @@ RORouteDef::repairCurrentRoute(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
                     //std::cout << " skipJump mIndex=" << (nextMandatory - 1 - mandatory.begin()) << " last=" << last->getID() << " next=" << (*i)->getID() << " newEdges=" << toString(newEdges) << "\n";
                 } else {
                     int numEdgesBefore = (int)newEdges.size();
-                    //                router.setHint(targets.begin(), i, &veh, begin);
-                    if (myTryRepair && lastMandatory < (int)newEdges.size() && last != newEdges[lastMandatory]) {
+                    ConstROEdgeVector::const_iterator iMandatory = targets.end();
+                    if (backtrackStepwise) {
+                        iMandatory = std::find(i, targets.cend(), nextMandatory->edge);
+                        if (iMandatory == targets.end()) {
+                            iMandatory = targets.end() - 1;
+                        }
+                    }
+                    const bool canBacktrack = backtrackStepwise
+                                              ? (backTrackable.size() > 1 || i != iMandatory)
+                                              : (lastMandatory < (int)newEdges.size() && last != newEdges[lastMandatory]);
+                    if (myTryRepair && canBacktrack) {
                         router.setMsgHandler(MsgHandler::getWarningInstance());
                     }
                     bool ok;
@@ -297,17 +314,9 @@ RORouteDef::repairCurrentRoute(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
                         ok = router.compute(last, *i, &veh, begin, newEdges);
                     }
                     router.setMsgHandler(mh);
-                    if (!ok) {
-                        // backtrack: try to route from last mandatory edge to next mandatory edge
-                        // XXX add option for backtracking in smaller increments
-                        // (i.e. previous edge to edge after *i)
-                        // we would then need to decide whether we have found a good
-                        // tradeoff between faithfulness to the input data and detour-length
-                        if (lastMandatory >= (int)newEdges.size() || last == newEdges[lastMandatory] || !backTrack(router, i, lastMandatory, nextMandatory->edge, newEdges, veh, begin)) {
-                            mh->informf(TL("Mandatory edge '%' not reachable by vehicle '%'."), (*i)->getID(), veh.getID());
-                            return false;
-                        }
-                    } else if (!myMayBeDisconnected && !isTrip && last != (*i)) {
+                    const bool checkDetour = !myMayBeDisconnected && !isTrip;
+                    bool needBacktrack = !ok;
+                    if (ok && checkDetour && last != (*i)) {
                         double airDist = last->getToJunction()->getPosition().distanceTo(
                                              (*i)->getFromJunction()->getPosition());
                         double repairDist = 0;
@@ -316,13 +325,39 @@ RORouteDef::repairCurrentRoute(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
                         }
                         const double detourFactor = repairDist / MAX2(airDist, 1.0);
                         const double detour = MAX2(0.0, repairDist - airDist);
-                        const double maxDetourFactor = OptionsCont::getOptions().getFloat("repair.max-detour-factor");
                         if (detourFactor > maxDetourFactor) {
                             WRITE_MESSAGEF("    Backtracking to avoid detour of %m for gap of %m)", detour, airDist);
-                            backTrack(router, i, lastMandatory, nextMandatory->edge, newEdges, veh, begin);
+                            needBacktrack = true;
                         } else if (detourFactor > 1.1) {
                             WRITE_MESSAGEF("    Taking detour of %m to avoid gap of %m)", detour, airDist);
                         }
+                    }
+                    if (needBacktrack) {
+                        if (backtrackStepwise) {
+                            if (canBacktrack) {
+                                newEdges.resize(numEdgesBefore);
+                                newEdges.push_back(last);
+                                const ROEdge* failedTarget = *i;
+                                if (!backTrackStepwise(router, i, iMandatory, backTrackable, newEdges, veh, begin, checkDetour, maxDetourFactor)) {
+                                    mh->informf(TL("Mandatory edge '%' not reachable by vehicle '%'."), failedTarget->getID(), veh.getID());
+                                    return false;
+                                }
+                            } else if (!ok) {
+                                mh->informf(TL("Mandatory edge '%' not reachable by vehicle '%'."), (*i)->getID(), veh.getID());
+                                return false;
+                            } else if ((int)newEdges.size() - 1 != backTrackable.back()) {
+                                backTrackable.push_back((int)newEdges.size() - 1);
+                            }
+                        } else if (!ok) {
+                            if (lastMandatory >= (int)newEdges.size() || last == newEdges[lastMandatory] || !backTrack(router, i, lastMandatory, nextMandatory->edge, newEdges, veh, begin)) {
+                                mh->informf(TL("Mandatory edge '%' not reachable by vehicle '%'."), (*i)->getID(), veh.getID());
+                                return false;
+                            }
+                        } else {
+                            backTrack(router, i, lastMandatory, nextMandatory->edge, newEdges, veh, begin);
+                        }
+                    } else if ((int)newEdges.size() - 1 != backTrackable.back()) {
+                        backTrackable.push_back((int)newEdges.size() - 1);
                     }
                 }
             }
@@ -334,6 +369,7 @@ RORouteDef::repairCurrentRoute(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
                         || nextMandatory->pos < 0)) {
                 nextMandatory++;
                 lastMandatory = (int)newEdges.size() - 1;
+                backTrackable = {lastMandatory};
             }
         }
         if (veh.getParameter().via.size() > 0 && veh.getParameter().stops.size() > 0) {
@@ -369,6 +405,53 @@ RORouteDef::backTrack(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
     newEdges.erase(newEdges.begin() + lastMandatory + 1, newEdges.end());
     std::copy(edges.begin() + 1, edges.end(), back_inserter(newEdges));
     return true;
+}
+
+
+bool
+RORouteDef::backTrackStepwise(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
+                              ConstROEdgeVector::const_iterator& i,
+                              ConstROEdgeVector::const_iterator iMandatory,
+                              std::vector<int>& backTrackable,
+                              ConstROEdgeVector& newEdges,
+                              const ROVehicle& veh, SUMOTime begin,
+                              bool checkDetour, double maxDetourFactor) {
+    int leftIdx = (int)backTrackable.size() - 1;
+    ConstROEdgeVector::const_iterator rightIt = i;
+    while (leftIdx > 0 || rightIt != iMandatory) {
+        if (leftIdx > 0) {
+            --leftIdx;
+        }
+        if (rightIt != iMandatory) {
+            ++rightIt;
+        }
+        const ROEdge* fromEdge = newEdges[backTrackable[leftIdx]];
+        const ROEdge* toEdge = *rightIt;
+        ConstROEdgeVector edges;
+        if (!router.compute(fromEdge, toEdge, &veh, begin, edges, true)) {
+            continue;
+        }
+        if (checkDetour && (leftIdx > 0 || rightIt != iMandatory) && fromEdge != toEdge) {
+            const double airDist = fromEdge->getToJunction()->getPosition().distanceTo(
+                                       toEdge->getFromJunction()->getPosition());
+            double repairDist = 0;
+            for (ConstROEdgeVector::const_iterator it2 = edges.begin() + 1; it2 != edges.end() && it2 != edges.end() - 1; ++it2) {
+                repairDist += (*it2)->getLength();
+            }
+            if (repairDist / MAX2(airDist, 1.0) > maxDetourFactor) {
+                continue;
+            }
+        }
+        i = rightIt;
+        newEdges.erase(newEdges.begin() + backTrackable[leftIdx] + 1, newEdges.end());
+        std::copy(edges.begin() + 1, edges.end(), std::back_inserter(newEdges));
+        backTrackable.resize(leftIdx + 1);
+        if ((int)newEdges.size() - 1 != backTrackable.back()) {
+            backTrackable.push_back((int)newEdges.size() - 1);
+        }
+        return true;
+    }
+    return false;
 }
 
 

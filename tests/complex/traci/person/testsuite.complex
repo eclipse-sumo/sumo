@@ -56,11 +56,17 @@ getWalkingDistance
 # Reject invalid stage replacement indices without changing the plan
 replaceStage_invalid_index
 
+# Reject stage types which cannot be appended instead of adding an empty stage (crashed, see #20722)
+appendStage_unsupported_type
+
 # a person cannot depart because its sidewalk is closed by a rerouter (crashed libsumo, see #XXXXX)
 depart_closed_sidewalk
 
 # see #11206
 disconnectedPersonTrip
+
+# assigning a person its own vehicle specific type
+setType_singular
 
 # Create a person at a stopping place and board from it
 add_at_stop
