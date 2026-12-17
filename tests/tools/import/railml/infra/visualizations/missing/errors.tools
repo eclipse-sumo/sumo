@@ -1,17 +1,1 @@
-usage: railml_importInfrastructure.py [-h] [-c FILE] [-C FILE]
-                                      [--save-template FILE] [-o BASENAME]
-                                      [--stop-length FLOAT] [--no-geo]
-                                      [--major-offset FLOAT]
-                                      [--minor-offset FLOAT] [--scale FLOAT]
-                                      [--states STATES] [--date DATE] [--bidi]
-                                      [--no-shunting] [--maindir-oneway]
-                                      [--dir-unknown DIRUNKNOWN]
-                                      [--routingTypes ROUTINGTYPES]
-                                      [--all-params] [--stop-reversals]
-                                      [--no-crossings] [--no-signals]
-                                      [--no-speedchanges] [--detectors]
-                                      [--train-category TRAINCATEGORY]
-                                      [--test-config] [-w] [-v]
-                                      [--schema FILE] [--no-validate]
-                                      infile [infile ...]
-railml_importInfrastructure.py: error: unrecognized arguments: --visualization missing
+Error: infrastructure visualization 'missing' not found. Available IDs: first, second.

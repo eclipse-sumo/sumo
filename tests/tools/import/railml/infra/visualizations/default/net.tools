@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-17T13:48:53.939720+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<!-- generated on 2026-12-17T13:50:55.517763+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -37,26 +37,26 @@
 
 <net version="1.20" spreadType="center" junctionCornerDetail="5" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
 
-    <location netOffset="0.00,0.00" convBoundary="0.00,20.00,100.00,40.00" origBoundary="0.00,20.00,100.00,40.00" projParameter="!"/>
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,100.00,0.00" origBoundary="0.00,0.00,100.00,0.00" projParameter="!"/>
 
     <edge id=":begin_0" function="internal">
-        <lane id=":begin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,20.00 0.00,20.00"/>
+        <lane id=":begin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,0.00 0.00,0.00"/>
     </edge>
     <edge id=":end_0" function="internal">
-        <lane id=":end_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="100.00,40.00 100.00,40.00"/>
+        <lane id=":end_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="100.00,0.00 100.00,0.00"/>
     </edge>
 
     <edge id="-track" from="end" to="begin" priority="-1" type="None" routingType="2" length="100.00" bidi="track" distance="-100.00">
-        <lane id="-track_0" index="0" allow="rail" speed="13.89" length="100.00" shape="100.00,40.00 0.00,20.00"/>
+        <lane id="-track_0" index="0" allow="rail" speed="13.89" length="100.00" shape="100.00,0.00 0.00,0.00"/>
     </edge>
     <edge id="track" from="begin" to="end" priority="-1" type="None" routingType="2" length="100.00" bidi="-track">
-        <lane id="track_0" index="0" allow="rail" speed="13.89" length="100.00" shape="0.00,20.00 100.00,40.00"/>
+        <lane id="track_0" index="0" allow="rail" speed="13.89" length="100.00" shape="0.00,0.00 100.00,0.00"/>
     </edge>
 
-    <junction id="begin" type="priority" x="0.00" y="20.00" incLanes="-track_0" intLanes=":begin_0_0" shape="-0.31,21.57 0.31,18.43 -0.31,21.57 0.31,18.43">
+    <junction id="begin" type="priority" x="0.00" y="0.00" incLanes="-track_0" intLanes=":begin_0_0" shape="0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="end" type="priority" x="100.00" y="40.00" incLanes="track_0" intLanes=":end_0_0" shape="100.31,38.43 99.69,41.57 100.31,38.43 99.69,41.57">
+    <junction id="end" type="priority" x="100.00" y="0.00" incLanes="track_0" intLanes=":end_0_0" shape="100.00,-1.60 100.00,1.60 100.00,-1.60 100.00,1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 
