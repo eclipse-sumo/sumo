@@ -687,11 +687,18 @@ The definition of a split uses the following attributes:
 | **pos**                                    | float                   | The position along the edge at which the split shall be done (in m); if a negative position is given, the split is inserted counting from the end of the edge |
 | lanes                                      | list of lane ids (ints) | Information which lanes should exist after the split      |
 | speed                                      | float                   | The speed in m/s after the split position                 |
+| distance                                   | float                   | Kilometrage at the start of the edge after the split (see [edge distance](#edge_descriptions)) |
+| curvature                                  | float                   | Explicit curvature in inverse metres after the split (zero uses edge geometry) |
+| grade                                      | float                   | Signed slope percentage after the split (positive is uphill) |
 | id                                         | id (string)             | The id of the newly created node. IDs of existing nodes may also be used. (by default the id is generated from the edge id and *pos*                          |
 | idBefore                                   | id (string)             | The id of the edge before the split (defaults to the original id)   |
 | idAfter                                    | id (string)             | The id of the edge after the split (defaults to <origID.pos\>)       |
 | offset                                     | float                   | Extra sideways shift to be applied to the edge after the split     |
 | type, tl, tlType, shape, radius, keepClear |                         | see [\#Node_Descriptions](#node_descriptions)                          |
+
+If omitted, curvature and grade are inherited from the preceding edge segment.
+Distance follows the usual split behavior: a nonzero distance advances by the
+segment length, while zero remains zero.
 
 ## Roundabouts
 
@@ -932,6 +939,8 @@ Here, a connection from the edge's "*<FROM_EDGE_ID\>*" lane with the number *<IN
 | length  | float    |    | set a [custom length](../Simulation/Distances.md#length-geometry-mismatch) for this connection |
 | indirect | bool    | false | declare an indirect (two-step) turning movement (affects geometry and right-of-way) |
 | type | string    |  | set custom edgeType for applying [vClass-specific speed limits](#vehicle-class_specific_speed_limits) |
+
+Connection permissions are also respected when the network has no internal links or SUMO is run with **--no-internal-links**.
 
 ### Deleting connections
 
