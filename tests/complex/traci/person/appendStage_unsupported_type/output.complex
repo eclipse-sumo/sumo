@@ -1,0 +1,8 @@
+ Retrying in 1 seconds
+appendStage rejected stage type 0: Stage type 0 cannot be added to the plan of person 'person'.
+replaceStage rejected stage type 0: Stage type 0 cannot be added to the plan of person 'person'.
+appendStage rejected stage type 4: Stage type 4 cannot be added to the plan of person 'person'.
+replaceStage rejected stage type 4: Stage type 4 cannot be added to the plan of person 'person'.
+appendStage rejected stage type 6: Stage type 6 cannot be added to the plan of person 'person'.
+replaceStage rejected stage type 6: Stage type 6 cannot be added to the plan of person 'person'.
+person arrived at 49.0

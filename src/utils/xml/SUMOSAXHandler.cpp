@@ -24,7 +24,7 @@
 #include <string>
 #include <iostream>
 #include <utils/xml/GenericSAXHandler.h>
-#include "SUMOXMLDefinitions.h"
+#include <utils/common/SUMOXMLDefinitions.h>
 #include "SUMOSAXHandler.h"
 
 
