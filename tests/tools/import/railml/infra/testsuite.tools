@@ -3,6 +3,9 @@ geo_element_positions
 
 mileage_direction
 
+# measured elevations at geographic mapping points
+geo_elevations
+
 # road geometry at an oblique level crossing
 level_crossing_angle
 
