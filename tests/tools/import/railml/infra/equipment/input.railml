@@ -6,6 +6,14 @@
                 <trackTopology>
                     <trackBegin id="begin" pos="0" absPos="1000"><bufferStop id="b0"/></trackBegin>
                     <trackEnd id="end" pos="500" absPos="1500"><bufferStop id="b1"/></trackEnd>
+                    <crossSections>
+                        <crossSection id="section" name="Cross &amp; section" pos="75" ocpRef="unknown"/>
+                        <crossSection id="sectionGeo" pos="300">
+                            <geoCoord coord="52.501 13.405" epsgCode="urn:ogc:def:crs:EPSG::4326"/>
+                        </crossSection>
+                        <crossSection pos="350"/>
+                        <crossSection id="missingPos"/>
+                    </crossSections>
                 </trackTopology>
                 <trackElements>
                     <tunnels>
