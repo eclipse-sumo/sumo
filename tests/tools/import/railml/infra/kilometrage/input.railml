@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="inf01">
+    <tracks>
+      <!-- kilometrage rises from 100 to 600 -->
+      <track id="rising" mainDir="up">
+        <trackTopology>
+          <trackBegin id="rb" pos="0" absPos="100"/>
+          <trackEnd id="re" pos="500" absPos="600"/>
+        </trackTopology>
+      </track>
+      <!-- kilometrage falls from 900 to 400 -->
+      <track id="falling" mainDir="up">
+        <trackTopology>
+          <trackBegin id="fb" pos="0" absPos="900"/>
+          <trackEnd id="fe" pos="500" absPos="400"/>
+        </trackTopology>
+      </track>
+    </tracks>
+  </infrastructure>
+</railml>

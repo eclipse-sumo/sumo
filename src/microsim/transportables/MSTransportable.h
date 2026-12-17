@@ -302,7 +302,7 @@ public:
 
     /// Whether the transportable waits for the given vehicle in the current step
     bool isWaitingFor(const SUMOVehicle* vehicle) const {
-        return (*myStep)->isWaitingFor(vehicle);
+        return (*myStep)->isWaitingFor(vehicle, isPerson() ? getVClass() : SVC_IGNORING);
     }
 
     /// @brief Whether the transportable waits for a vehicle
