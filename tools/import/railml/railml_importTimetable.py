@@ -657,6 +657,11 @@ def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categor
                 stopParams.append(("commercial", "false"))
                 if stopDescription.operationalStopOrdered in ("true", "1"):
                     stopParams.append(("operationalStopOrdered", "true"))
+            elif stopDescription is not None:
+                if stopDescription.onOff == "on":
+                    passengerAccess = ' unboardingClasses=""'
+                elif stopDescription.onOff == "off":
+                    passengerAccess = ' boardingClasses=""'
 
             extra = '  <!-- %s -->' % railml_common.comment(ocpInfos[ocp.ocpRef].attr_name)
             stopAttrs = arrival + until + actual + speed + lineAttr + jumpAttr + onDemand + passengerAccess
