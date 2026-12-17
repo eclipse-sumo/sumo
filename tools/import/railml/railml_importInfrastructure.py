@@ -47,7 +47,7 @@ TrackEdge = compound_object("edge", ("id", "from", "to", "shape", "type", "routi
                                      "distance", "length", "speed"))
 JumpEdge = compound_object("edge", ("id", "from", "to", "type", "length", "width", "speed"))
 CrossingEdge = compound_object("edge", ("id", "from", "to", "allow"))
-TrackSplit = compound_object("split", ("id", "pos", "idAfter", "type", "speed"))
+TrackSplit = compound_object("split", ("id", "pos", "idAfter", "type", "speed", "distance"))
 MARKER_STYLES = {
     "switch":             ("128,128,128", 1,   11.4),
     "crossing":           ("160,128,128", 1,   10.4),
@@ -1173,6 +1173,58 @@ def getNodeDistance(n, n2, nodePositions):
         return 0
 
 
+def getMileageChanges(topology):
+    if not topology.mileageChanges:
+        return {}
+    beginPos = float(topology.trackBegin[0].pos)
+    endPos = float(topology.trackEnd[0].pos)
+    changes = topology.mileageChanges[0].mileageChange or []
+    result = {}
+    for change in changes:
+        pos = float(change.pos)
+        if beginPos < pos < endPos and change.absPos is not None and change.absPosIn is not None:
+            result[pos] = change
+    return result
+
+
+def getMileageAnchors(trackBegin, trackEnd, changes):
+    boundaries = [trackBegin] + [changes[pos] for pos in sorted(changes)] + [trackEnd]
+    forward, backward = {}, {}
+    signs = {}  # section start pos -> direction of the kilometrage (+1 raising, -1 falling)
+    sign = 1
+    for left, right in zip(boundaries, boundaries[1:]):
+        leftPos, rightPos = float(left.pos), float(right.pos)
+        leftMileage = float(left.absPos) if left.absPos is not None else None
+        # The incoming mileage at a jump belongs to the section on its left.
+        rightAbsPos = right.absPosIn if right.absPosIn is not None else right.absPos
+        rightMileage = float(rightAbsPos) if rightAbsPos is not None else None
+        if left.absDir == "raising":
+            sign = 1
+        elif left.absDir == "falling":
+            sign = -1
+        elif leftMileage is not None and rightMileage is not None and leftMileage != rightMileage:
+            sign = 1 if rightMileage > leftMileage else -1
+        if leftMileage is None:
+            leftMileage = rightMileage - sign * (rightPos - leftPos)
+        if rightMileage is None:
+            rightMileage = leftMileage + sign * (rightPos - leftPos)
+        signs[leftPos] = sign
+        forward[leftPos] = sign * leftMileage
+        # Reverse positions increase when travelling towards the track start.
+        backward[-rightPos] = -sign * rightMileage
+    return forward, backward, signs
+
+
+def getSplitDistances(start, positions, anchors):
+    anchorPos, anchor = start, anchors[start]
+    distances = {start: anchor}
+    for pos in positions:
+        if pos in anchors:
+            anchorPos, anchor = pos, anchors[pos]
+        distances[pos] = anchor + (pos - anchorPos)
+    return distances
+
+
 def interpolateTrackPosition(pos, positions, coords):
     index = bisect_left(positions, pos)
     if index == len(positions):
@@ -1382,12 +1434,17 @@ def main(options):
                 writeDown = mainDir == 'down' or mainDir == 'none'
 
                 trackOffset = trackOffsets[track.id]
-                trackBegin = track.trackTopology[0].trackBegin[0]
-                trackEnd = track.trackTopology[0].trackEnd[0]
+                topology = track.trackTopology[0]
+                trackBegin = topology.trackBegin[0]
+                trackEnd = topology.trackEnd[0]
+                mileageChanges = getMileageChanges(topology)
+                if mileageChanges:
+                    forwardAnchors, backwardAnchors, mileageSigns = getMileageAnchors(trackBegin, trackEnd, mileageChanges)
 
                 kilometrage = None
                 startOffset = float(trackBegin.pos)
-                length = float(trackEnd.pos) - startOffset
+                endOffset = float(trackEnd.pos)
+                length = endOffset - startOffset
                 track.length = length
                 minLength = min(length, minLength)
                 kilometrageSign = 1
@@ -1404,9 +1461,11 @@ def main(options):
                         kilometrageSign = -1
                     if kilometrageLength is not None or trackBegin.absDir in ('raising', 'falling'):
                         kilometrage = kilometrageSign * startMileage
-                    if kilometrageLength is not None and length != kilometrageSign * kilometrageLength:
-                        print("Kilometrage jump for track %s (length=%s, kilometrageLength=%s)" %
-                              (track.id, length, kilometrageLength), file=sys.stderr)
+                    if kilometrageLength is not None and abs(length - kilometrageSign * kilometrageLength) > 0.5:
+                        if not mileageChanges:
+                            # jumps declared as mileageChange are handled and need no warning
+                            print("Kilometrage jump for track %s (length=%s, kilometrageLength=%s)" %
+                                  (track.id, length, kilometrageLength), file=sys.stderr)
                         # avoid shape errors due to jump
                         if not useGeo and vis is None:
                             trackEnd.absPos = startMileage + kilometrageSign * length
@@ -1492,6 +1551,14 @@ def main(options):
                 try:
                     splits = findSplits(options, track, posCoords, crossingEdges, fpoi, fnod,
                                         useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir, speedChanges, splitIdOf)
+                    if mileageChanges:
+                        splitIDs = {pos: ids for pos, _, _, ids in splits}
+                        for pos, change in mileageChanges.items():
+                            if pos in splitIDs:
+                                splitIDs[pos].append(change.id)
+                            else:
+                                splits.append((pos, change.id, "", [change.id]))
+                        splits.sort(key=lambda split: split[0])
                     for pos, sId, _, ids in splits:
                         coord = shape[0] if pos == 0 else None
                         allSplits[sId] = coord
@@ -1510,9 +1577,17 @@ def main(options):
 
                 name = track.code or track.attr_name or None
 
+                forwardMileage, backwardMileage = {}, {}
+                if mileageChanges:
+                    positions = [pos for pos, _, _, _ in splits if startOffset < pos < endOffset]
+                    # A zero anchor does not advance in netconvert, so supply each split's mileage explicitly.
+                    forwardMileage = getSplitDistances(startOffset, positions, forwardAnchors)
+                    backwardMileage = getSplitDistances(-endOffset, (-pos for pos in reversed(positions)), backwardAnchors)
+
                 if writeUp:
                     edge = TrackEdge((track.id, fromNode, toNode, ' '.join(writeCoord(p) for p in shape),
-                                      str(track.type), upRoutingType, name, kilometrage, length or None, None),
+                                      str(track.type), upRoutingType, name, forwardMileage.get(startOffset, kilometrage),
+                                      length or None, None),
                                      text="")
                     inherited = recordTrackSpeed(edge, speedChanges['up'], startOffset, False,
                                                  trackSpeeds, (track.id, 'up'), options.noSpeeds)
@@ -1532,7 +1607,8 @@ def main(options):
                         origTrack[idAfter] = track.id
                         if 1 <= pos <= length - 1:
                             splitEdges.setdefault((track.id, sId), {})['up'] = (idBefore, idAfter)
-                        split = TrackSplit((sId, pos, idAfterAttr, nodeType or None, None))
+                        split = TrackSplit((sId, pos, idAfterAttr, nodeType or None, None,
+                                            forwardMileage.get(splitPos)))
                         setSpeed(split, speedChanges['up'], splitPos, False, inherited)
                         children.append(split)
                         if signalDir.get(sId) == "down":
@@ -1566,7 +1642,8 @@ def main(options):
                     nID = "-" + track.id
                     distance = -kilometrage - length if kilometrage is not None else None
                     edge = TrackEdge((nID, toNode, fromNode, ' '.join(writeCoord(p) for p in reversed(shape)),
-                                      str(track.type), downRoutingType, name, distance, length or None, None),
+                                      str(track.type), downRoutingType, name, backwardMileage.get(-endOffset, distance),
+                                      length or None, None),
                                      text="")
                     inherited = recordTrackSpeed(edge, speedChanges['down'], startOffset + length, True,
                                                  trackSpeeds, (track.id, 'down'), options.noSpeeds)
@@ -1586,7 +1663,8 @@ def main(options):
                         origTrack[idAfter] = track.id
                         if 1 <= nPos <= length - 1:
                             splitEdges.setdefault((track.id, sId), {})['down'] = (idBefore, idAfter)
-                        split = TrackSplit((sId, nPos, idAfterAttr, nodeType or None, None))
+                        split = TrackSplit((sId, nPos, idAfterAttr, nodeType or None, None,
+                                            backwardMileage.get(-splitPos)))
                         setSpeed(split, speedChanges['down'], splitPos, True, inherited)
                         children.append(split)
                         if signalDir.get(sId) == "up":
@@ -1673,14 +1751,18 @@ def main(options):
                                         params.append(('km', crossSection.absPos))
 
                                 trainStops = []
+                                stopSign = kilometrageSign
+                                if mileageChanges:
+                                    # the kilometrage direction may change at a mileageChange
+                                    stopSign = mileageSigns[max(p for p in mileageSigns if p <= endPos + startOffset)]
                                 stopID = "%s@%s" % (track.id, crossSection.ocpRef)
                                 if writeUp:
                                     stopPos = getStopPositions(options, track, "up", endPos)
-                                    trainStops.append((stopID, track.id, stopPos, kilometrageSign))
+                                    trainStops.append((stopID, track.id, stopPos, stopSign))
                                 if writeDown:
                                     stopPos = getStopPositions(options, track, "down", endPos)
                                     trainStops.append(("-" + stopID, "-" + track.id, stopPos,
-                                                       -kilometrageSign))
+                                                       -stopSign))
                                 # block posts get a different color than regular stops
                                 stopColor = ' color="orange"' if ocpType not in STOP_OCPS else ''
                                 for stopID, edge, endPos, kmSign in trainStops:
