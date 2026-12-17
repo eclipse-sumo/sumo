@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-15 10:05:29.002826 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0400-8a339878b8e
+<!-- generated on 2026-12-16 20:48:51.771291 by Eclipse SUMO railml_importInfrastructure.py v1.29.0-0000000000
 <configuration>
     <output-basename value="out"/>
     <infile value="input.railml"/>
@@ -16,4 +16,8 @@
     <node id="ne" x="500.0" y="400.0"/>
     <node id="ob" x="0.0" y="600.0"/>
     <node id="oe" x="500.0" y="600.0"/>
+    <node id="bb" x="0.0" y="800.0"/>
+    <node id="be" x="500.0" y="800.0"/>
+    <node id="mb" x="0.0" y="1000.0"/>
+    <node id="me" x="500.0" y="1000.0"/>
 </nodes>

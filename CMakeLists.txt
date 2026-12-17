@@ -277,16 +277,6 @@ if (MSVC AND ENABLE_PYTHON_BINDINGS)
         message(WARNING "Python language bindings are only supported for 64 bit.")
         set(ENABLE_PYTHON_BINDINGS OFF)
     endif()
-    if (NOT Python_LIBRARY_DEBUG)
-        # Debug builds define Py_DEBUG (via _DEBUG), which needs the debug Python library
-        if (CMAKE_CONFIGURATION_TYPES)
-            message(WARNING "Did not find Python debug library. Python bindings will not be built in Debug configuration. "
-                            "Please reinstall your Python and enable the Python debug binaries in the installer.")
-        elseif (CMAKE_BUILD_TYPE STREQUAL "Debug")
-            message(WARNING "Did not find Python debug library. Please reinstall your Python and enable the Python debug binaries in the installer.")
-            set(ENABLE_PYTHON_BINDINGS OFF)
-        endif()
-    endif()
 endif()
 
 # hatchling is required for doing a build without access to pypi.org (offline on open build service, launchpad etc.)

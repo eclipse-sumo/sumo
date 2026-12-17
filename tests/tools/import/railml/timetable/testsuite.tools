@@ -36,3 +36,6 @@ comment_escape
 
 # trains crossing midnight (arrivalDay, departureDay) and time zones in times
 midnight
+
+# rolling-stock formation attributes become SUMO vehicle types
+rolling_stock

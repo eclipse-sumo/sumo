@@ -378,9 +378,9 @@ GNETAZ::drawGL(const GUIVisualizationSettings& s) const {
         drawDemandElementChildren(s);
         // calculate contour
         if (myNet->getViewNet()->getEditModes().isCurrentSupermodeData()) {
-            calculateContourPolygons(s, d, getShapeLayer(), TAZExaggeration, true);
+            calculateContourPolygons(s, d, getShapeLayer(), TAZExaggeration, true, s.neteditSizeSettings.polylineWidth);
         } else {
-            calculateContourPolygons(s, d, getShapeLayer(), TAZExaggeration, getFill());
+            calculateContourPolygons(s, d, getShapeLayer(), TAZExaggeration, getFill(), s.neteditSizeSettings.polylineWidth);
         }
         // calculate contour for TAZ Center
         myTAZCenterContour.calculateContourCircleShape(s, d, this, myMoveElementShape->getMovingAttributePosition(SUMO_ATTR_CENTER), s.neteditSizeSettings.polygonGeometryPointRadius, getShapeLayer(), TAZExaggeration, nullptr);
