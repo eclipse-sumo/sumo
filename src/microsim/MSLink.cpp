@@ -115,7 +115,7 @@ MSLink::ConflictInfo::getLengthBehindCrossing(const MSLink* exitLink) const {
 // member method definitions
 // ===========================================================================
 MSLink::MSLink(MSLane* predLane, MSLane* succLane, MSLane* via, LinkDirection dir, LinkState state,
-               double length, double foeVisibilityDistance, bool keepClear,
+               double length, double customSpeed, double foeVisibilityDistance, bool keepClear,
                MSTrafficLightLogic* logic, int tlIndex,
                bool indirect, SVCPermissions permissions) :
     myLane(succLane),
@@ -130,6 +130,7 @@ MSLink::MSLink(MSLane* predLane, MSLane* succLane, MSLane* via, LinkDirection di
     myLastStateChange(SUMOTime_MIN / 2), // a large negative value, but avoid overflows when subtracting
     myDirection(dir),
     myLength(length),
+    myCustomSpeed(customSpeed),
     myFoeVisibilityDistance(foeVisibilityDistance),
     myDistToFoePedCrossing(std::numeric_limits<double>::max()),
     myHasFoes(false),
