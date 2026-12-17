@@ -31,6 +31,7 @@
 #include <vector>
 #include <map>
 #include <mutex>
+#include <atomic>
 #include <string>
 #include <fstream>
 #include <iostream>
@@ -212,13 +213,13 @@ public:
      * @return whether permissions are present
      */
     bool hasPermissions() const {
-        return myHavePermissions;
+        return myHavePermissions.load(std::memory_order_relaxed);
     }
 
 
     /// @brief Labels the network to contain vehicle class permissions
     void setPermissionsFound() {
-        myHavePermissions = true;
+        myHavePermissions.store(true, std::memory_order_relaxed);
     }
 
 
@@ -999,7 +1000,7 @@ protected:
 
 
     /// @brief Whether the network contains edges which not all vehicles may pass
-    bool myHavePermissions;
+    std::atomic<bool> myHavePermissions;
 
     /// @brief The vehicle class specific speed restrictions
     std::map<std::string, std::map<SUMOVehicleClass, double> > myRestrictions;
