@@ -58,6 +58,7 @@ MARKER_STYLES = {
     "trackCircuitBorder": ("128,255,128", 1.5, 10.2),
     "balise":             ("128,128,255", 2.5, 10.1),
     "derailer":           ("255,0,0",     3,   10.0),
+    "bufferStop":         ("255,0,0",     3,   10.0),
 
     "crossed:river":      ("0,64,255",    3,   -2),
     "crossed:road":       ("180,180,180", 3,    0),
@@ -1442,6 +1443,8 @@ def main(options):
         usedNodes = dict()  # id -> coord
         nodeNames = dict()
         nodeNamePriorities = dict()
+        openEndNodes = set()
+        bufferStopNodes = set()
         allSplits = dict()  # sId -> coord
         splitComponents = dict() # sId -> merged ids
         trackSpeeds = dict()  # (track, 'up' | 'down') -> (first edge, has speed at start, speed at end)
@@ -1596,8 +1599,32 @@ def main(options):
                 if toNode not in usedNodes or toNode == trackEnd.id:
                     usedNodes[toNode] = shape[-1]
 
-                for terminal, nodeID in ((trackBegin, fromNode), (trackEnd, toNode)):
+                for terminal, nodeID, fallbackCoord in ((trackBegin, fromNode, shape[0]),
+                                                        (trackEnd, toNode, shape[-1])):
                     setNodeName(nodeID, elementNames.get(terminal.id), 0)
+                    if terminal.openEnd:
+                        openEndNodes.add(nodeID)
+                    if terminal.bufferStop:
+                        bufferStopNodes.add(nodeID)
+                        for stop in terminal.bufferStop:
+                            if not stop.id:
+                                continue
+                            if vis is not None:
+                                coord = vis.get(terminal.id, fallbackCoord)
+                            else:
+                                coord = getCoordinate(terminal, options.scale, useGeo, trackOffset, posCoords=posCoords)
+                            if coord is None:
+                                coord = fallbackCoord
+                            fpoi.write('    <poi id=%s %s="%s" %s="%s" type="bufferStop" %s>\n' %
+                                       (quoteattr(stop.id), poiAttrs[0], coord[0], poiAttrs[1], coord[1],
+                                        markerStyle("bufferStop")))
+                            writeParam(fpoi, "name", stop.attr_name)
+                            writeParam(fpoi, "description", stop.description)
+                            writeParam(fpoi, "track", track.id)
+                            writeParam(fpoi, "node", nodeID)
+                            writeParam(fpoi, "pos", terminal.pos)
+                            writeParam(fpoi, "absPos", terminal.absPos)
+                            fpoi.write('    </poi>\n')
                     connections = track.trackTopology[0].connections
                     for elements in ([connections[0].switch, connections[0].crossing] if connections else []):
                         for element in elements or []:
@@ -1904,7 +1931,15 @@ def main(options):
                 # avoid strange junction shapes when attaching to jump edges at arbitrary angle
                 shape = ' shape="%s,%s %s,%s"' % (*coord, *coord)
             name = ' name=%s' % quoteattr(nodeNames[nodeID]) if nodeID in nodeNames else ''
-            fnod.write('    <node id="%s" x="%s" y="%s"%s%s/>\n' % (nodeID, coord[0], coord[1], shape, name))
+            fringe = ' fringe="outer"' if nodeID in openEndNodes and nodeID not in bufferStopNodes else ''
+            if nodeID in bufferStopNodes:
+                fnod.write('    <node id="%s" x="%s" y="%s"%s%s%s>\n' %
+                           (nodeID, coord[0], coord[1], shape, name, fringe))
+                writeParam(fnod, "buffer_stop", "true")
+                fnod.write('    </node>\n')
+            else:
+                fnod.write('    <node id="%s" x="%s" y="%s"%s%s%s/>\n' %
+                           (nodeID, coord[0], coord[1], shape, name, fringe))
 
         writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
                                  midCons, splitIdOf, splitEdges, blocked, crossingThrough,
