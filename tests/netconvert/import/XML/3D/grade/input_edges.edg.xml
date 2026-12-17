@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges>
+    <edge id="uphill" from="uphill_start" to="uphill_end" allow="rail" speed="30" grade="2"/>
+    <edge id="level" from="level_start" to="level_end" allow="rail" speed="30" grade="0"/>
+    <edge id="downhill" from="downhill_start" to="downhill_end" allow="rail" speed="30" grade="-2"/>
+    <edge id="ungraded" from="ungraded_start" to="ungraded_end" allow="rail" speed="30"/>
+</edges>
