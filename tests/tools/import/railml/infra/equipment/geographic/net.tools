@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-17T14:10:20.961110+00:00 by Eclipse SUMO netconvert 1.29.0
+<!-- generated on 2026-12-17T14:17:07.881632+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -51,16 +51,16 @@
         <lane id=":main_1_0" index="0" allow="rail" speed="13.89" length="0.10" shape="272.43,71.90 272.43,71.90"/>
     </edge>
 
-    <edge id="-tr" from="end" to="main" priority="-1" type="None" length="199.90" bidi="tr.300" distance="-1500.00">
+    <edge id="-tr" from="end" to="main" priority="-1" type="None" routingType="0" length="199.90" bidi="tr.300" distance="-1500.00">
         <lane id="-tr_0" index="0" allow="rail" speed="13.89" length="199.90" shape="412.17,217.94 272.43,71.90"/>
     </edge>
-    <edge id="-tr.200" from="main" to="begin" priority="-1" type="None" length="299.90" shape="272.43,71.90 203.63,0.00 0.00,4.51" bidi="tr" distance="-1300.00">
+    <edge id="-tr.200" from="main" to="begin" priority="-1" type="None" routingType="0" length="299.90" shape="272.43,71.90 203.63,0.00 0.00,4.51" bidi="tr" distance="-1300.00">
         <lane id="-tr.200_0" index="0" allow="rail" speed="13.89" length="299.90" shape="272.43,71.90 203.63,0.00 -0.00,4.51"/>
     </edge>
-    <edge id="tr" from="begin" to="main" priority="-1" type="None" length="299.90" shape="0.00,4.51 203.63,0.00 272.43,71.90" bidi="-tr.200" distance="1000.00">
+    <edge id="tr" from="begin" to="main" priority="-1" type="None" routingType="4" length="299.90" shape="0.00,4.51 203.63,0.00 272.43,71.90" bidi="-tr.200" distance="1000.00">
         <lane id="tr_0" index="0" allow="rail" speed="13.89" length="299.90" shape="-0.00,4.51 203.63,0.00 272.43,71.90"/>
     </edge>
-    <edge id="tr.300" from="main" to="end" priority="-1" type="None" length="199.90" bidi="-tr" distance="1300.00">
+    <edge id="tr.300" from="main" to="end" priority="-1" type="None" routingType="4" length="199.90" bidi="-tr" distance="1300.00">
         <lane id="tr.300_0" index="0" allow="rail" speed="13.89" length="199.90" shape="272.43,71.90 412.17,217.94"/>
     </edge>
 
