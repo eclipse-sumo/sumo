@@ -87,6 +87,8 @@ MSRailSignal::MSRailSignal(MSTLLogicControl& tlcontrol,
     myDefaultCycleTime = DELTA_T;
     myMovingBlock = OptionsCont::getOptions().getBool("railsignal-moving-block");
     mySwitchCommand->deschedule(this);
+    // the descheduled command is deleted by the event control on its first execution
+    mySwitchCommand = nullptr;
 }
 
 void
