@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-17T21:58:40.344609+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+<!-- generated on 2026-12-17T22:03:46.118517+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -43,62 +43,98 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
     <timestep time="0.00">
-        <vehicle id="train" speed="20.00" pos="60.10" lane="approach_0"/>
+        <vehicle id="train" speed="17.00" pos="60.10" lane="approach_0"/>
     </timestep>
     <timestep time="1.00">
-        <vehicle id="train" speed="20.00" pos="80.10" lane="approach_0"/>
+        <vehicle id="train" speed="15.00" pos="75.10" lane="approach_0"/>
     </timestep>
     <timestep time="2.00">
-        <vehicle id="train" speed="20.00" pos="100.10" lane="approach_0"/>
+        <vehicle id="train" speed="13.00" pos="88.10" lane="approach_0"/>
     </timestep>
     <timestep time="3.00">
-        <vehicle id="train" speed="20.00" pos="0.10" lane="short_0"/>
+        <vehicle id="train" speed="11.00" pos="99.10" lane="approach_0"/>
     </timestep>
     <timestep time="4.00">
-        <vehicle id="train" speed="20.00" pos="20.10" lane="short_0"/>
+        <vehicle id="train" speed="9.00" pos="108.10" lane="approach_0"/>
     </timestep>
     <timestep time="5.00">
-        <vehicle id="train" speed="20.00" pos="10.10" lane="exit_0"/>
+        <vehicle id="train" speed="7.00" pos="115.10" lane="approach_0"/>
     </timestep>
     <timestep time="6.00">
-        <vehicle id="train" speed="20.00" pos="30.10" lane="exit_0"/>
+        <vehicle id="train" speed="5.00" pos="0.10" lane="short_0"/>
     </timestep>
     <timestep time="7.00">
-        <vehicle id="train" speed="20.00" pos="50.10" lane="exit_0"/>
+        <vehicle id="train" speed="5.00" pos="5.10" lane="short_0"/>
     </timestep>
     <timestep time="8.00">
-        <vehicle id="train" speed="20.00" pos="70.10" lane="exit_0"/>
+        <vehicle id="train" speed="5.00" pos="10.10" lane="short_0"/>
     </timestep>
     <timestep time="9.00">
-        <vehicle id="train" speed="20.00" pos="90.10" lane="exit_0"/>
+        <vehicle id="train" speed="5.00" pos="15.10" lane="short_0"/>
     </timestep>
     <timestep time="10.00">
-        <vehicle id="train" speed="20.00" pos="110.10" lane="exit_0"/>
+        <vehicle id="train" speed="5.00" pos="20.10" lane="short_0"/>
     </timestep>
     <timestep time="11.00">
-        <vehicle id="train" speed="20.00" pos="130.10" lane="exit_0"/>
+        <vehicle id="train" speed="5.00" pos="25.10" lane="short_0"/>
     </timestep>
     <timestep time="12.00">
-        <vehicle id="train" speed="20.00" pos="150.10" lane="exit_0"/>
+        <vehicle id="train" speed="5.00" pos="0.10" lane="exit_0"/>
     </timestep>
-    <timestep time="13.00"/>
-    <timestep time="14.00"/>
-    <timestep time="15.00"/>
-    <timestep time="16.00"/>
-    <timestep time="17.00"/>
-    <timestep time="18.00"/>
-    <timestep time="19.00"/>
-    <timestep time="20.00"/>
-    <timestep time="21.00"/>
-    <timestep time="22.00"/>
-    <timestep time="23.00"/>
-    <timestep time="24.00"/>
-    <timestep time="25.00"/>
-    <timestep time="26.00"/>
-    <timestep time="27.00"/>
-    <timestep time="28.00"/>
-    <timestep time="29.00"/>
-    <timestep time="30.00"/>
+    <timestep time="13.00">
+        <vehicle id="train" speed="5.00" pos="5.10" lane="exit_0"/>
+    </timestep>
+    <timestep time="14.00">
+        <vehicle id="train" speed="5.00" pos="10.10" lane="exit_0"/>
+    </timestep>
+    <timestep time="15.00">
+        <vehicle id="train" speed="5.00" pos="15.10" lane="exit_0"/>
+    </timestep>
+    <timestep time="16.00">
+        <vehicle id="train" speed="5.00" pos="20.10" lane="exit_0"/>
+    </timestep>
+    <timestep time="17.00">
+        <vehicle id="train" speed="5.00" pos="25.10" lane="exit_0"/>
+    </timestep>
+    <timestep time="18.00">
+        <vehicle id="train" speed="5.00" pos="30.10" lane="exit_0"/>
+    </timestep>
+    <timestep time="19.00">
+        <vehicle id="train" speed="6.00" pos="36.10" lane="exit_0"/>
+    </timestep>
+    <timestep time="20.00">
+        <vehicle id="train" speed="7.00" pos="43.10" lane="exit_0"/>
+    </timestep>
+    <timestep time="21.00">
+        <vehicle id="train" speed="8.00" pos="51.10" lane="exit_0"/>
+    </timestep>
+    <timestep time="22.00">
+        <vehicle id="train" speed="8.00" pos="59.10" lane="exit_0"/>
+    </timestep>
+    <timestep time="23.00">
+        <vehicle id="train" speed="8.00" pos="67.10" lane="exit_0"/>
+    </timestep>
+    <timestep time="24.00">
+        <vehicle id="train" speed="9.00" pos="76.10" lane="exit_0"/>
+    </timestep>
+    <timestep time="25.00">
+        <vehicle id="train" speed="10.00" pos="86.10" lane="exit_0"/>
+    </timestep>
+    <timestep time="26.00">
+        <vehicle id="train" speed="11.00" pos="97.10" lane="exit_0"/>
+    </timestep>
+    <timestep time="27.00">
+        <vehicle id="train" speed="12.00" pos="109.10" lane="exit_0"/>
+    </timestep>
+    <timestep time="28.00">
+        <vehicle id="train" speed="13.00" pos="122.10" lane="exit_0"/>
+    </timestep>
+    <timestep time="29.00">
+        <vehicle id="train" speed="14.00" pos="136.10" lane="exit_0"/>
+    </timestep>
+    <timestep time="30.00">
+        <vehicle id="train" speed="15.00" pos="151.10" lane="exit_0"/>
+    </timestep>
     <timestep time="31.00"/>
     <timestep time="32.00"/>
     <timestep time="33.00"/>
@@ -109,34 +145,82 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <timestep time="38.00"/>
     <timestep time="39.00"/>
     <timestep time="40.00">
-        <vehicle id="near_switch" speed="20.00" pos="110.00" lane="approach_0"/>
+        <vehicle id="near_switch" speed="9.00" pos="110.00" lane="approach_0"/>
     </timestep>
     <timestep time="41.00">
-        <vehicle id="near_switch" speed="20.00" pos="10.00" lane="short_0"/>
+        <vehicle id="near_switch" speed="7.00" pos="117.00" lane="approach_0"/>
     </timestep>
     <timestep time="42.00">
-        <vehicle id="near_switch" speed="20.00" pos="30.00" lane="short_0"/>
+        <vehicle id="near_switch" speed="5.00" pos="2.00" lane="short_0"/>
     </timestep>
     <timestep time="43.00">
-        <vehicle id="near_switch" speed="20.00" pos="20.00" lane="exit_0"/>
+        <vehicle id="near_switch" speed="5.00" pos="7.00" lane="short_0"/>
     </timestep>
     <timestep time="44.00">
-        <vehicle id="near_switch" speed="20.00" pos="40.00" lane="exit_0"/>
+        <vehicle id="near_switch" speed="5.00" pos="12.00" lane="short_0"/>
     </timestep>
     <timestep time="45.00">
-        <vehicle id="near_switch" speed="20.00" pos="60.00" lane="exit_0"/>
+        <vehicle id="near_switch" speed="5.00" pos="17.00" lane="short_0"/>
     </timestep>
     <timestep time="46.00">
-        <vehicle id="near_switch" speed="20.00" pos="80.00" lane="exit_0"/>
+        <vehicle id="near_switch" speed="5.00" pos="22.00" lane="short_0"/>
     </timestep>
     <timestep time="47.00">
-        <vehicle id="near_switch" speed="20.00" pos="100.00" lane="exit_0"/>
+        <vehicle id="near_switch" speed="5.00" pos="27.00" lane="short_0"/>
     </timestep>
     <timestep time="48.00">
-        <vehicle id="near_switch" speed="20.00" pos="120.00" lane="exit_0"/>
+        <vehicle id="near_switch" speed="5.00" pos="2.00" lane="exit_0"/>
     </timestep>
     <timestep time="49.00">
-        <vehicle id="near_switch" speed="20.00" pos="140.00" lane="exit_0"/>
+        <vehicle id="near_switch" speed="5.00" pos="7.00" lane="exit_0"/>
     </timestep>
-    <timestep time="50.00"/>
+    <timestep time="50.00">
+        <vehicle id="near_switch" speed="5.00" pos="12.00" lane="exit_0"/>
+    </timestep>
+    <timestep time="51.00">
+        <vehicle id="near_switch" speed="5.00" pos="17.00" lane="exit_0"/>
+    </timestep>
+    <timestep time="52.00">
+        <vehicle id="near_switch" speed="5.00" pos="22.00" lane="exit_0"/>
+    </timestep>
+    <timestep time="53.00">
+        <vehicle id="near_switch" speed="5.00" pos="27.00" lane="exit_0"/>
+    </timestep>
+    <timestep time="54.00">
+        <vehicle id="near_switch" speed="5.00" pos="32.00" lane="exit_0"/>
+    </timestep>
+    <timestep time="55.00">
+        <vehicle id="near_switch" speed="6.00" pos="38.00" lane="exit_0"/>
+    </timestep>
+    <timestep time="56.00">
+        <vehicle id="near_switch" speed="7.00" pos="45.00" lane="exit_0"/>
+    </timestep>
+    <timestep time="57.00">
+        <vehicle id="near_switch" speed="8.00" pos="53.00" lane="exit_0"/>
+    </timestep>
+    <timestep time="58.00">
+        <vehicle id="near_switch" speed="8.00" pos="61.00" lane="exit_0"/>
+    </timestep>
+    <timestep time="59.00">
+        <vehicle id="near_switch" speed="9.00" pos="70.00" lane="exit_0"/>
+    </timestep>
+    <timestep time="60.00">
+        <vehicle id="near_switch" speed="10.00" pos="80.00" lane="exit_0"/>
+    </timestep>
+    <timestep time="61.00">
+        <vehicle id="near_switch" speed="11.00" pos="91.00" lane="exit_0"/>
+    </timestep>
+    <timestep time="62.00">
+        <vehicle id="near_switch" speed="12.00" pos="103.00" lane="exit_0"/>
+    </timestep>
+    <timestep time="63.00">
+        <vehicle id="near_switch" speed="13.00" pos="116.00" lane="exit_0"/>
+    </timestep>
+    <timestep time="64.00">
+        <vehicle id="near_switch" speed="14.00" pos="130.00" lane="exit_0"/>
+    </timestep>
+    <timestep time="65.00">
+        <vehicle id="near_switch" speed="15.00" pos="145.00" lane="exit_0"/>
+    </timestep>
+    <timestep time="66.00"/>
 </fcd-export>
