@@ -54,6 +54,9 @@ maindir
 # switches and crossings within a track get explicit connections
 mid_track_connections
 
+# declared switch speeds apply to both traversals of the connection
+switch_connection_speed
+
 # connections with passable="false" at a simple crossing are not used, the other track passes straight
 crossing_not_passable
 
