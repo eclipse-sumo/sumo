@@ -43,13 +43,13 @@
 #include <traci-server/TraCIServer.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringUtils.h>
-#include <utils/foxtools/MFXButtonTooltip.h>
-#include <utils/foxtools/MFXCheckableButton.h>
-#include <utils/foxtools/MFXLabelTooltip.h>
-#include <utils/foxtools/MFXLCDLabel.h>
-#include <utils/foxtools/MFXLinkLabel.h>
+#include <utils/gui/foxwidgets/MFXButtonTooltip.h>
+#include <utils/gui/foxwidgets/MFXCheckableButton.h>
+#include <utils/gui/foxwidgets/MFXLabelTooltip.h>
+#include <utils/gui/foxwidgets/MFXLCDLabel.h>
+#include <utils/gui/foxwidgets/MFXLinkLabel.h>
 #include <utils/foxtools/MFXRealSpinner.h>
-#include <utils/foxtools/MFXStaticToolTip.h>
+#include <utils/gui/foxwidgets/MFXStaticToolTip.h>
 #include <utils/gui/cursors/GUICursorSubSys.h>
 #include <utils/gui/div/GLHelper.h>
 #include <utils/gui/div/GUIDesigns.h>
@@ -1749,7 +1749,7 @@ GUIApplicationWindow::onCmdFullScreen(FXObject*, FXSelector, void*) {
     }
     myAmFullScreen = !myAmFullScreen;
     if (myAmFullScreen) {
-        myWasMaximizedBeforeFullScreen = isMaximized();
+        myWasMaximizedBeforeFullScreen = isMaximized() == TRUE;
         getApp()->reg().writeIntEntry("SETTINGS", "x", getX());
         getApp()->reg().writeIntEntry("SETTINGS", "y", getY());
         getApp()->reg().writeIntEntry("SETTINGS", "width", getWidth());

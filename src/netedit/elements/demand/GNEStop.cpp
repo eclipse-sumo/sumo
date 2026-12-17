@@ -540,6 +540,10 @@ GNEStop::getAttribute(SumoXMLAttr key) const {
             }
         case SUMO_ATTR_PERMITTED:
             return toString(permitted);
+        case SUMO_ATTR_BOARDING_CLASSES:
+            return getVehicleClassNames(boardingClasses);
+        case SUMO_ATTR_UNBOARDING_CLASSES:
+            return getVehicleClassNames(unboardingClasses);
         case SUMO_ATTR_PARKING:
             if (parametersSet & STOP_PARKING_SET) {
                 return "true";
@@ -680,6 +684,8 @@ GNEStop::setAttribute(SumoXMLAttr key, const std::string& value, GNEUndoList* un
         case SUMO_ATTR_EXPECTED:
         case SUMO_ATTR_JOIN:
         case SUMO_ATTR_PERMITTED:
+        case SUMO_ATTR_BOARDING_CLASSES:
+        case SUMO_ATTR_UNBOARDING_CLASSES:
         case SUMO_ATTR_PARKING:
         case SUMO_ATTR_ACTTYPE:
         case SUMO_ATTR_TRIP_ID:
@@ -749,6 +755,9 @@ GNEStop::isValid(SumoXMLAttr key, const std::string& value) {
             } else {
                 return StringUtils::isValidVehicleID(value);
             }
+        case SUMO_ATTR_BOARDING_CLASSES:
+        case SUMO_ATTR_UNBOARDING_CLASSES:
+            return canParseVehicleClasses(value);
         case SUMO_ATTR_PERMITTED: {
             const std::vector<std::string> expectedValues = parse<std::vector<std::string> >(value);
             for (const auto& expectedValue : expectedValues) {
@@ -1155,6 +1164,12 @@ GNEStop::setAttribute(SumoXMLAttr key, const std::string& value) {
                 parametersSet |= STOP_PERMITTED_SET;
                 permitted = parse<std::set<std::string> >(value);
             }
+            break;
+        case SUMO_ATTR_BOARDING_CLASSES:
+            boardingClasses = parseVehicleClasses(value);
+            break;
+        case SUMO_ATTR_UNBOARDING_CLASSES:
+            unboardingClasses = parseVehicleClasses(value);
             break;
         case SUMO_ATTR_PARKING:
             parking = SUMOVehicleParameter::parseParkingType(value);

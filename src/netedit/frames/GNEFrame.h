@@ -24,7 +24,7 @@
 #include <vector>
 
 #include <utils/foxtools/fxheader.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 
 // ===========================================================================
 // class declaration
