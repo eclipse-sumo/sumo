@@ -1,0 +1,5 @@
+[collate_file]
+taz:case.taz.xml
+
+[run_dependent_text]
+taz:<!-- generated on{[->]}-->
