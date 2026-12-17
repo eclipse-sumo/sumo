@@ -15,6 +15,7 @@
                     </levelCrossings>
                     <speedChanges>
                         <speedChange id="speed" pos="220" dir="up" vMax="72"/>
+                        <speedChange id="speedDown" pos="220" dir="down" vMax="54"/>
                     </speedChanges>
                 </trackElements>
             </track>

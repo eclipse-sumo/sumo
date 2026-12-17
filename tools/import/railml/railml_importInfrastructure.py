@@ -1097,7 +1097,6 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
     # merge duplicates
     prev = None
     mergedSplits = []
-    mergedCrossings = dict()
     for split in splits:
         if prev is None or prev[0] != split[0]:
             mergedSplits.append(list(split) + [[split[1]]])
@@ -1121,11 +1120,6 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
             else:
                 curType += " " + split[2]
             mergedSplits[-1][2] = curType
-            if prev[1] in crossingIds or prev[1] in mergedCrossings:
-                mergedCrossings[newID] = prev[1]
-            elif split[1] in crossingIds:
-                mergedCrossings[newID] = split[1]
-
         prev = split
 
     # ensure merged splits are found later
@@ -1142,8 +1136,8 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
 
     # add roads or the rail_crossing will be removed as "invalid" (after merge)
     for pos, sId, attrs, ids in splits:
-        if sId in mergedCrossings or sId in crossingIds:
-            origId = mergedCrossings.get(sId, sId)
+        origId = next((i for i in ids if i in crossingIds), None)
+        if origId is not None:
             nodeA = "%s_sideA" % origId
             nodeB = "%s_sideB" % origId
             width = ' width="%s"' % crossingWidths[origId] if origId in crossingWidths else ""
