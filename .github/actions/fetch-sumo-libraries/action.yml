@@ -1,10 +1,10 @@
 name: Fetch SUMOLibraries
-description: Downloads the current release zip (or a given commit) of SUMOLibraries and unpacks it
+description: Downloads the current release zip (or a given tag) of SUMOLibraries and unpacks it
 inputs:
-  commit:
+  tag:
     required: false
-    default: '1.30.0.dev'
-    description: 'tag or full commit hash to fetch'
+    default: '1.30.0.dev1'
+    description: 'release or prelease tag to fetch'
 runs:
   using: composite
   steps:
@@ -12,16 +12,11 @@ runs:
       shell: bash
       run: |
         repo="DLR-TS/SUMOLibraries"
-        if gh release download "${{ inputs.commit }}" --repo "$repo" --pattern "SUMOLibraries*.zip" --output "$RUNNER_TEMP/SUMOLibraries.zip"; then
-          unzip -q -o $RUNNER_TEMP/SUMOLibraries.zip
+        if gh release download "${{ inputs.tag }}" --repo "$repo" --pattern "SUMOLibraries*.zip" --output "$RUNNER_TEMP/SUMOLibraries.zip"; then
+          7z x -y $RUNNER_TEMP/SUMOLibraries.zip
         else
-          run_id=$(gh run list --repo "$repo" --workflow "package.yml" --commit "${{ inputs.commit }}" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
-          if [ -z "$run_id" ]; then
-            echo "No successful run for ${{ inputs.commit }} in $repo" >&2
-            exit 1
-          fi
-          gh run download "$run_id" --repo "$repo" --pattern 'SUMOLibraries*'
-          mv SUMOLibraries*.zip/* . && rmdir SUMOLibraries*.zip
+          echo "No artifact for ${{ inputs.tag }}." >&2
+          exit 1
         fi
         echo "SUMO_LIBRARIES=$(cygpath -m $PWD/SUMOLibraries*)" >> "$GITHUB_ENV"
       env:

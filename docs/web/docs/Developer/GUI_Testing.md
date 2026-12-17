@@ -7,12 +7,13 @@ SUMO's netedit tests use
 
 ## Setup
 
-- Python (at least 2.7) should be installed
+- Python 3 should be installed
 - Install using your package manager (Linux, macOS) or pip
   - openSUSE: `sudo zypper in python3-PyAutoGUI python3-pyperclip scrot python3-opencv`
-  - Windows / ubuntu: [follow the docs](https://pyautogui.readthedocs.io/en/latest/install.html)
-  - ubuntu: add `sudo apt in python3-opencv`
-- Running on Linux without visual display will need Xvfb and fluxbox tooÃ‚Â´
+  - ubuntu >= 26.04: add `sudo apt in python3-pyautogui`
+  - Windows / ubuntu < 26.04: [follow the docs](https://pyautogui.readthedocs.io/en/latest/install.html)
+  - Ubuntu: install OpenCV with `sudo apt install python3-opencv`.
+- Running on Linux without visual display will need Xvfb and fluxbox too´
   - openSUSE: `sudo zypper in xorg-x11-server fluxbox`
   - ubuntu: `sudo apt in xvfb fluxbox`
 
