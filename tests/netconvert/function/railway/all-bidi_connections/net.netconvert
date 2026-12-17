@@ -96,10 +96,8 @@
     </junction>
     <junction id="A" type="dead_end" x="0.00" y="5.00" incLanes="-approach.55_0" intLanes="" shape="0.18,6.59 -0.18,3.41 0.18,6.59 -0.18,3.41"/>
     <junction id="B" type="priority" x="100.00" y="5.00" incLanes="-branch_0 -main_0 approach.45_0" intLanes="" shape="117.00,10.03 117.63,6.89 117.66,6.60 117.66,3.40 113.59,3.45 110.58,3.56 108.10,3.66 105.62,3.68 102.62,3.57 98.57,3.26 98.28,6.45 102.31,6.89 105.27,7.35 107.69,7.86 110.10,8.46 113.03,9.18">
-        <request index="0" response="0010" foes="0010"/>
-        <request index="1" response="0000" foes="1001"/>
-        <request index="2" response="0000" foes="0000"/>
-        <request index="3" response="0010" foes="0010"/>
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
     </junction>
     <junction id="C" type="dead_end" x="200.00" y="5.00" incLanes="main_0" intLanes="" shape="200.00,3.40 200.00,6.60 200.00,3.40 200.00,6.60"/>
     <junction id="D" type="dead_end" x="200.00" y="25.00" incLanes="branch_0" intLanes="" shape="200.31,23.43 199.69,26.57 200.31,23.43 199.69,26.57"/>
@@ -110,12 +108,10 @@
     </junction>
     <junction id="H" type="dead_end" x="300.00" y="205.00" incLanes="-isolatedEast_0" intLanes="" shape="300.00,203.40 300.00,206.60 300.00,203.40 300.00,206.60"/>
     <junction id="J" type="priority" x="100.00" y="405.00" incLanes="-northeast_0 incoming_0 -west_0" intLanes="" shape="98.68,408.14 101.86,407.85 101.95,407.00 102.13,406.68 102.40,406.43 102.76,406.25 103.21,406.14 102.74,402.97 100.64,403.27 99.90,403.34 99.16,403.38 98.26,403.40 97.04,403.40 97.04,406.60 97.89,406.77 98.20,406.98 98.43,407.28 98.59,407.67">
-        <request index="0" response="001000" foes="001000"/>
-        <request index="1" response="111000" foes="111000"/>
-        <request index="2" response="000000" foes="100000"/>
-        <request index="3" response="000000" foes="100011"/>
-        <request index="4" response="000000" foes="000010"/>
-        <request index="5" response="001100" foes="001110"/>
+        <request index="0" response="0010" foes="0010"/>
+        <request index="1" response="0000" foes="1001"/>
+        <request index="2" response="0000" foes="0000"/>
+        <request index="3" response="0010" foes="0010"/>
     </junction>
     <junction id="K" type="dead_end" x="0.00" y="405.00" incLanes="west_0" intLanes="" shape="0.00,406.60 0.00,403.40 0.00,406.60 0.00,403.40"/>
     <junction id="L" type="dead_end" x="109.00" y="505.00" incLanes="northeast_0" intLanes="" shape="110.59,504.86 107.41,505.14 110.59,504.86 107.41,505.14"/>
@@ -125,16 +121,12 @@
     </junction>
 
     <connection from="-approach" to="-approach.55" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from="-branch" to="-approach" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from="-main" to="-approach" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="-main" to="-approach" fromLane="0" toLane="0" allow="rail" dir="s" state="M"/>
     <connection from="-northeast" to="west" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from="-northeast" to="-incoming" fromLane="0" toLane="0" dir="l" state="M"/>
     <connection from="-west" to="-incoming" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="-west" to="northeast" fromLane="0" toLane="0" dir="l" state="M"/>
     <connection from="approach" to="approach.45" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from="approach.45" to="main" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from="approach.45" to="branch" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from="incoming" to="northeast" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from="approach.45" to="main" fromLane="0" toLane="0" allow="rail" dir="s" state="M"/>
     <connection from="incoming" to="west" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="isolatedEast" to="-isolatedWest" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="isolatedWest" to="-isolatedEast" fromLane="0" toLane="0" dir="s" state="M"/>
