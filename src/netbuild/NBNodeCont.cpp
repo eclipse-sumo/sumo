@@ -40,7 +40,7 @@
 #include <utils/common/ToString.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/IDSupplier.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/common/iodevices/OutputDevice.h>
 #include "NBHelpers.h"
@@ -216,7 +216,8 @@ NBNodeCont::joinSimilarEdges(NBDistrictCont& dc, NBEdgeCont& ec, NBTrafficLightL
                 if ((!first->isNearEnough2BeJoined2(*jci, distanceThreshold)) ||
                         (relativeLengthDifference > lengthThreshold) ||
                         (fabs(first->getSpeed() - (*jci)->getSpeed()) >= 0.01) || // output accuracy
-                        (first->getPermissions() != (*jci)->getPermissions())
+                        (first->getPermissions() != (*jci)->getPermissions()) ||
+                        (first->getGrade() != (*jci)->getGrade())
                    ) {
                     break;
                 }

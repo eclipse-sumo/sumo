@@ -41,6 +41,7 @@
 #include <utils/distribution/DistributionCont.h>
 #include <utils/xml/XMLSubSys.h>
 #include <utils/common/iodevices/OutputDevice.h>
+#include <utils/common/FileHelpers.h>
 #include <utils/sysframe/GeoConvHelper.h>
 
 
@@ -78,6 +79,31 @@ fillOptions() {
 }
 
 
+void
+applyPlainInputPrefix() {
+    OptionsCont& oc = OptionsCont::getOptions();
+    if (!oc.isSet("plain-input-prefix")) {
+        return;
+    }
+    const std::string prefix = oc.getString("plain-input-prefix");
+    const std::vector<std::pair<std::string, std::string> > suffixes = {
+        {"nod", "node-files"},
+        {"edg", "edge-files"},
+        {"con", "connection-files"},
+        {"tll", "tllogic-files"},
+        {"typ", "type-files"},
+    };
+    for (const auto& item : suffixes) {
+        const std::string file = prefix + "." + item.first + ".xml";
+        if (FileHelpers::isReadable(file)) {
+            oc.set(item.second, file);
+        } else {
+            WRITE_WARNINGF(TL("Missing plain input file '%'."), file);
+        }
+    }
+}
+
+
 bool
 checkOptions() {
     OptionsCont& oc = OptionsCont::getOptions();
@@ -107,6 +133,7 @@ main(int argc, char** argv) {
             SystemFrame::close();
             return 0;
         }
+        applyPlainInputPrefix();
         if (oc.isSet("edge-files") && !oc.isSet("type-files") && oc.isDefault("ignore-errors.edge-type")) {
             oc.setDefault("ignore-errors.edge-type", "true");
         }
