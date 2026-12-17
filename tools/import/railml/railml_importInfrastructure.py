@@ -524,7 +524,7 @@ def computeNodePositions(options, trackOffsets):
 
 
 def parseOCPs(options):
-    ocps = dict()  # id -> (code, name, type)
+    ocps = dict()  # id -> (code, name, type, parent)
     stops = set()
     for infile in options.infile:
         for ocpTT in parse(infile, "ocpTT", ignoreXmlns=True):
@@ -538,7 +538,7 @@ def parseOCPs(options):
                 ocpType = ocp.propOperational[0].operationalType
             if ocpType is None and ocp.id in stops:
                 ocpType = 'stoppingPoint'
-            ocps[ocp.id] = (ocp.code, ocp.attr_name, ocpType)
+            ocps[ocp.id] = (ocp.code, ocp.attr_name, ocpType, ocp.parentOcpRef)
     return ocps
 
 
@@ -1797,7 +1797,7 @@ def main(options):
                         splits = [0] + splits
                     for crossSection in track.trackTopology[0].crossSections[0].crossSection:
                         if crossSection.ocpRef in ocps:
-                            ocpCode, ocpName, ocpType = ocps[crossSection.ocpRef]
+                            ocpCode, ocpName, ocpType, parentOcp = ocps[crossSection.ocpRef]
                             if ocpType in STOP_OCPS or options.waypoints:
                                 endPos = float(crossSection.pos) - startOffset
                                 if isClosed(closures, startOffset, endPos, endPos):
@@ -1811,6 +1811,8 @@ def main(options):
                                 params = []
                                 if ocpName and ocpName != stationName:
                                     params.append(('ocpName', ocpName))
+                                if parentOcp:
+                                    params.append(('parentOcpRef', parentOcp))
                                 if options.allParams:
                                     params.append(('ocp', crossSection.ocpRef))
                                     params.append(('ocpType', ocpType))
