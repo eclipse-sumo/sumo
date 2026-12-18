@@ -1172,10 +1172,12 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
             nodeB = "%s_sideB" % origId
             if useGeo:
                 crossingRoadNodes[sId] = (nodeA, nodeB)
-            ftmp.write('    <edge id="%s_roadA" from="%s" to="%s" allow="passenger"/>\n' % (sId, sId, nodeA))
-            ftmp.write('    <edge id="-%s_roadA" from="%s" to="%s" allow="passenger"/>\n' % (sId, nodeA, sId))
-            ftmp.write('    <edge id="%s_roadB" from="%s" to="%s" allow="passenger"/>\n' % (sId, sId, nodeB))
-            ftmp.write('    <edge id="-%s_roadB" from="%s" to="%s" allow="passenger"/>\n' % (sId, nodeB, sId))
+            # explicitly set spreadType becausee we set the default to 'center'
+            common = ' allow="passenger" spreadType="right"'
+            ftmp.write('    <edge id="%s_roadA" from="%s" to="%s"%s/>\n' % (sId, sId, nodeA, common))
+            ftmp.write('    <edge id="-%s_roadA" from="%s" to="%s"%s/>\n' % (sId, nodeA, sId, common))
+            ftmp.write('    <edge id="%s_roadB" from="%s" to="%s"%s/>\n' % (sId, sId, nodeB, common))
+            ftmp.write('    <edge id="-%s_roadB" from="%s" to="%s"%s/>\n' % (sId, nodeB, sId, common))
 
     return splits
 
