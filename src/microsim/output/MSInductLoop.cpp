@@ -115,10 +115,6 @@ MSInductLoop::reset() {
 
 bool
 MSInductLoop::notifyEnter(SUMOTrafficObject& veh, Notification reason, const MSLane* /* enteredLane */) {
-    if (mySegment != nullptr && MSGlobals::gMesoInterpolatePos && !veh.isPerson()
-            && myMesoPositionSamples.count(static_cast<const MEVehicle*>(&veh)) != 0) {
-        return true;
-    }
     // vehicles must be kept if the "inductionloop" wants to detect passeengers
     if (!vehicleApplies(veh) && (veh.isPerson() || myDetectPersons <= (int)PersonMode::WALK)) {
         return false;
@@ -131,7 +127,7 @@ MSInductLoop::notifyEnter(SUMOTrafficObject& veh, Notification reason, const MSL
             if (seg != nullptr && seg == mySegment && mesoveh->getQueIndex() >= 0
                     && (seg->numQueues() == 1 || mesoveh->getQueIndex() == myLane->getIndex())) {
                 myMesoPositionSamples.emplace(mesoveh, MesoPositionSample{
-                    myPosition - mySegmentPos, 0., mesoveh->getLastEntryTimeSeconds()
+                    myPosition - mySegmentPos, mesoveh->getLastEntryTimeSeconds()
                 });
                 return true;
             }
@@ -255,26 +251,17 @@ MSInductLoop::notifyLeave(SUMOTrafficObject& veh, double lastPos, MSMoveReminder
         if (it == myMesoPositionSamples.end()) {
             return false;
         }
-        if (segment != nullptr && reason <= MSMoveReminder::NOTIFICATION_SEGMENT) {
-            // A normal segment transition gives an exact position and time between samples.
-            const double end = (segment->getIndex() + 1) * segment->getLength() + it->second.edgeOffset;
-            if (sampleMesoPosition(mesoveh, it->second, end, STEPS2TIME(mesoveh.getEventTime()))) {
-                if (reason == MSMoveReminder::NOTIFICATION_JUNCTION) {
-                    it->second.edgeOffset += segment->getEdge().getLength();
-                }
-                return true;
-            }
-        } else {
-            if (!MESegment::isInvalid(segment) && mesoveh.getQueIndex() >= 0) {
-                const double position = mesoveh.getPositionOnLane() + it->second.edgeOffset;
-                if (!sampleMesoPosition(mesoveh, it->second, position, SIMTIME)) {
-                    myMesoPositionSamples.erase(it);
-                    return false;
-                }
-            }
-            if (it->second.position >= myPosition) {
-                myMesoSampleLeaveTime = MAX2(myMesoSampleLeaveTime, SIMTIME);
-            }
+        const bool reachedSegmentEnd = reason <= MSMoveReminder::NOTIFICATION_SEGMENT;
+        const double time = reachedSegmentEnd ? STEPS2TIME(mesoveh.getEventTime()) : SIMTIME;
+        bool covering = it->second.position >= myPosition;
+        if (segment == mySegment && mesoveh.getQueIndex() >= 0) {
+            const double position = reachedSegmentEnd ? (segment->getIndex() + 1) * segment->getLength()
+                                    : mesoveh.getPositionOnLane();
+            covering = sampleMesoPosition(mesoveh, it->second, position, time) && it->second.position >= myPosition;
+        }
+        if (covering) {
+            // The vehicle leaves this detector when its front clears the segment.
+            myMesoSampleLeaveTime = MAX2(myMesoSampleLeaveTime, time);
         }
         myMesoPositionSamples.erase(it);
         return false;
@@ -409,7 +396,6 @@ MSInductLoop::saveState(OutputDevice& out) const {
         for (const auto& item : sorted) {
             state.push_back(item.first);
             state.push_back(toString(item.second.position, 12));
-            state.push_back(toString(item.second.edgeOffset, 12));
             state.push_back(toString(item.second.time, 12));
         }
         out.writeAttr(SUMO_ATTR_STATE, toString(state));
@@ -444,14 +430,9 @@ MSInductLoop::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
                 while (state.hasNext()) {
                     MEVehicle* const vehicle = static_cast<MEVehicle*>(vc.getVehicle(state.next()));
                     const double position = StringUtils::toDouble(state.next());
-                    const double edgeOffset = StringUtils::toDouble(state.next());
                     const double time = StringUtils::toDouble(state.next()) - STEPS2TIME(offset);
-                    if (vehicle != nullptr && vehicle->getSegment() != nullptr) {
-                        myMesoPositionSamples.emplace(vehicle, MesoPositionSample{position, edgeOffset, time});
-                        // The state loader installs the usual reminders for the current segment.
-                        if (vehicle->getSegment() != mySegment) {
-                            vehicle->addReminder(this);
-                        }
+                    if (vehicle != nullptr && vehicle->getSegment() == mySegment) {
+                        myMesoPositionSamples.emplace(vehicle, MesoPositionSample{position, time});
                     }
                 }
             } else {
@@ -460,7 +441,7 @@ MSInductLoop::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
                 for (const MEVehicle* vehicle : mySegment->getQueue(queue)) {
                     if (vehicleApplies(*vehicle)) {
                         myMesoPositionSamples.emplace(vehicle, MesoPositionSample{
-                            myPosition - mySegmentPos, 0., vehicle->getLastEntryTimeSeconds()
+                            myPosition - mySegmentPos, vehicle->getLastEntryTimeSeconds()
                         });
                     }
                 }
@@ -707,7 +688,7 @@ MSInductLoop::sampleMesoVehicles(SUMOTime now) const {
     myLastMesoSampleStep = now;
     for (auto it = myMesoPositionSamples.begin(); it != myMesoPositionSamples.end();) {
         const MEVehicle& vehicle = *it->first;
-        const double position = vehicle.getPositionOnLane() + it->second.edgeOffset;
+        const double position = vehicle.getPositionOnLane();
         if (sampleMesoPosition(vehicle, it->second, position, STEPS2TIME(now))) {
             ++it;
         } else {

@@ -425,7 +425,6 @@ protected:
 private:
     struct MesoPositionSample {
         double position;
-        double edgeOffset;
         double time;
     };
 
