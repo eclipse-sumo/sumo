@@ -1,0 +1,10 @@
+<edges>
+    <edge id="eastbound" from="west" to="east" numLanes="2">
+        <lane index="0" allow="bicycle"/>
+        <lane index="1" allow="passenger"/>
+    </edge>
+    <edge id="westbound" from="east" to="west" numLanes="2">
+        <lane index="0" allow="bicycle"/>
+        <lane index="1" allow="passenger"/>
+    </edge>
+</edges>

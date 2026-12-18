@@ -38,3 +38,9 @@ bidi_unequal
 
 # networks that have dedicated bicycle lanes
 bicycle_lanes
+
+# Keep bicycle and ordinary turnarounds on their own internal edges
+bicycle_turnarounds
+
+# dedicated bicycle turnaround beside a signalized pedestrian crossing
+bicycle_turnarounds_tls
