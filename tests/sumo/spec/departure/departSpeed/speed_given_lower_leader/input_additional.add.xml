@@ -1,0 +1,6 @@
+<routes>
+    <vehicle id="v_lead" depart="0" route="1" departPos="20" departSpeed="0">
+        <stop edge="beg" endPos="20" duration="5"/>
+    </vehicle>
+    <vehicle id="v_follow" depart="0" route="1" departPos="5.1" departSpeed="15"/>
+</routes>
