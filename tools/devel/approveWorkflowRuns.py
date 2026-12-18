@@ -31,6 +31,7 @@ import os
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 API = "https://api.github.com"
@@ -144,7 +145,8 @@ def rebase(options, pr, runs):
     """rebases the pull request if it is behind its base branch,
     returns the runs waiting for approval on the new head"""
     sha = pr["head"]["sha"]
-    cmp = request(options, "/repos/%s/compare/%s...%s" % (options.repo, pr["base"]["ref"], pr["head"]["label"]))
+    refs = urllib.parse.quote("%s...%s" % (pr["base"]["ref"], pr["head"]["label"]), safe="/:")
+    cmp = request(options, "/repos/%s/compare/%s" % (options.repo, refs))
     if cmp["behind_by"] == 0:
         return runs
     try:
