@@ -82,7 +82,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <stop busStop="bs" duration="10.00"/>
     </person>
     <person id="p32" depart="0.00">
-        <stop busStop="ts" duration="10.00"/>
+        <stop trainStop="ts" duration="10.00"/>
     </person>
     <person id="p33" depart="0.00">
         <stop containerStop="cs" duration="10.00"/>
