@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="infra">
+    <tracks>
+      <track id="falling" mainDir="up">
+        <trackTopology>
+          <trackBegin id="fallingBegin" pos="0" absPos="1300" absDir="falling">
+            <openEnd id="fallingOpenBegin"/>
+          </trackBegin>
+          <trackEnd id="fallingEnd" pos="300">
+            <openEnd id="fallingOpenEnd"/>
+          </trackEnd>
+        </trackTopology>
+        <ocsElements>
+          <signals>
+            <signal id="fallingSignal" pos="100" type="main" dir="up"/>
+          </signals>
+        </ocsElements>
+      </track>
+      <track id="raising" mainDir="up">
+        <trackTopology>
+          <trackBegin id="raisingBegin" pos="0" absPos="1800" absDir="raising">
+            <openEnd id="raisingOpenBegin"/>
+          </trackBegin>
+          <trackEnd id="raisingEnd" pos="300">
+            <openEnd id="raisingOpenEnd"/>
+          </trackEnd>
+        </trackTopology>
+      </track>
+    </tracks>
+  </infrastructure>
+</railml>

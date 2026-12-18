@@ -1,5 +1,6 @@
-Warning: 20 total messages of type: Ambiguity in turnarounds computation at junction '%'.
+Warning: 22 total messages of type: Ambiguity in turnarounds computation at junction '%'.
 Warning: 18 total messages of type: Ambiguous railway kilometrage direction for way '%' (assuming forward)
+Warning: 8 total messages of type: Backward lanes count for edge '%' ('%') is not matching the number of lanes defined in width:lanes:backward key ('%'). Using default width values.
 Warning: 7 total messages of type: Cannot assign stop % on edge '%' to pt line '%'. Ignoring!
 Warning: 3 total messages of type: Connection '%_%->%_%' is only %m short.
 Warning: 2 total messages of type: Converting invalid rail_crossing to priority junction '%'.
@@ -7,13 +8,14 @@ Warning: 2 total messages of type: Converting invalid rail_crossing to traffic_l
 Warning: 1 total messages of type: Could not add bidi-edge '%'.
 Warning: 10 total messages of type: Could not assign stop '%' to pt line '%' (closest edge '%', distance %). Ignoring!
 Warning: 5 total messages of type: Could not find corresponding edge or compatible lane for free-floating pt stop '%' (%). Thus, it will be removed!
-Warning: 9 total messages of type: Discarding invalid crossing '%' at junction '%' with edges [%] (no vehicle lanes to cross).
+Warning: 8 total messages of type: Discarding invalid crossing '%' at junction '%' with edges [%] (no vehicle lanes to cross).
 Warning: 9 total messages of type: Discarding unknown compound '%' in type '%' (first occurrence for edge '%').
 Warning: 13 total messages of type: Discarding unusable type '%' (first occurrence for edge '%').
 Warning: 6 total messages of type: Edge '%' already has a dedicated lane for %s. Not adding another one.
 Warning: 7 total messages of type: Edge sequence is not consistent with stop sequence in line '%', not adding bidi edges.
 Warning: 6 total messages of type: First stop edge '%' is not part of the route of line '%'.
-Warning: 9 total messages of type: Found sharp turn with radius % at the % of edge '%'.
+Warning: 8 total messages of type: Forward lanes count for edge '%' ('%') is not matching the number of lanes defined in width:lanes:forward key ('%'). Using default width values.
+Warning: 13 total messages of type: Found sharp turn with radius % at the % of edge '%'.
 Warning: 1 total messages of type: Ignoring restriction relation '%' with unknown to-way.
 Warning: 2 total messages of type: Ignoring restriction relation '%'.
 Warning: 2 total messages of type: Ignoring track count % for edge '%'.
@@ -22,7 +24,7 @@ Warning: 1 total messages of type: Lane '%' is not connected from any incoming e
 Warning: 9 total messages of type: Last stop edge '%' is not part of the route of line '%'.
 Warning: 2 total messages of type: No connection found between stops on edge '%' and edge '%'.
 Warning: 112 total messages of type: No way found for reference '%' in relation '%'
-Warning: 6 total messages of type: Not joining junctions % (%).
+Warning: 7 total messages of type: Not joining junctions % (%).
 Warning: 6 total messages of type: PT line '%' in relation % has a gap of % stops, only keeping first part.
 Warning: 21 total messages of type: PT line in relation % with no stops ignored. Probably OSM file is incomplete.
 Warning: 15 total messages of type: PT stop '%' has been moved to edge '%'.
@@ -41,29 +43,29 @@ Warning: At actuated tlLogic 'cluster_10314479343_10567768906_10567768908_105677
 Warning: At actuated tlLogic 'cluster_11204975433_11204975435_1827996421_1827996431_#12more', linkIndex 3,4,6,7,8,18,31,32,33 has no controlling detector.
 Warning: At actuated tlLogic 'cluster_21432799_21432802_29221583_29221586_#12more', linkIndex 6,7,22 has no controlling detector.
 Warning: At actuated tlLogic 'joinedS_10567769016_cluster_10567769017_10923644010_11330435900_11330435904_#1more', actuated phase 3 has no controlling detector.
-Warning: At actuated tlLogic 'joinedS_1828018077_1840326421_cluster_13288280549_13288280550_13288280555_13288280556_#25more_cluster_13288280551_13288280552_13288280554_1840326416_#1more', linkIndex 52,53,54,55 has no controlling detector.
 Warning: At actuated tlLogic 'joinedS_196752727_cluster_10665910659_10665910660_10665910661_10665910662_#26more', linkIndex 23,24 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_6476575479_cluster_1673527224_1673527227_21487161_3781110311_#8more', linkIndex 19,20,21 has no controlling detector.
 Warning: No connection between edge '199847347#2' and edge '387141734' found.
 Warning: Vehicle '82_subway_U2:1' has no valid route from edge '199847347#2' to stop edge '387141734'.
 Warning: No connection between edge '384294422#1' and edge '391559412' found.
 Warning: Vehicle '81_subway_U2:0' has no valid route from edge '384294422#1' to stop edge '391559412'.
-Warning: Teleporting vehicle '27_tram_M2:0'; frontal collision with vehicle '87_tram_M2:3', lane='-803941113_0', gap=-1.00, time=25645.00, stage=move.
-Warning: Vehicle '27_tram_M2:0' teleports beyond arrival edge '1051100387#1', time=25645.00.
-Warning: Vehicle '27_tram_M2:0' skips stop on lane '1051100387#1_0' time=25645.00.
-Warning: Teleporting vehicle '28_tram_M2:1'; frontal collision with vehicle '87_tram_M2:3', lane='1051100387#0_0', gap=-1.00, time=25674.00, stage=move.
-Warning: Vehicle '28_tram_M2:1' ends teleporting on edge '1051100387#1', time=25678.00.
-Warning: Teleporting vehicle '82_subway_U2:1'; waited too long (wrong lane, disconnected), lane='199847347#2_0', time=25780.00.
-Warning: Vehicle '82_subway_U2:1' ends teleporting on edge '387141734', time=25780.00.
-Warning: Teleporting vehicle '81_subway_U2:0'; waited too long (wrong lane, disconnected), lane='384294422#1_0', time=25865.00.
-Warning: Vehicle '81_subway_U2:0' ends teleporting on edge '391559412', time=25865.00.
-Warning: 8 total messages of type: At actuated tlLogic '%', linkIndex % has no controlling detector.
+Warning: Teleporting vehicle '87_tram_M2:3'; frontal collision with vehicle '27_tram_M2:0', lane='-803941113_0', gap=-1.00, time=25668.00, stage=move.
+Warning: Vehicle '87_tram_M2:3' ends teleporting on edge '148457212#0', time=25674.00.
+Warning: Teleporting vehicle '27_tram_M2:0'; collision with vehicle '87_tram_M2:3', lane='1051100387#1_0', gap=-1.00, time=25675.00, stage=move.
+Warning: Vehicle '27_tram_M2:0' teleports beyond arrival edge '1051100387#1', time=25675.00.
+Warning: Vehicle '27_tram_M2:0' skips stop on lane '1051100387#1_0' time=25675.00.
+Warning: Teleporting vehicle '82_subway_U2:1'; waited too long (wrong lane, disconnected), lane='199847347#2_0', time=25816.00.
+Warning: Vehicle '82_subway_U2:1' ends teleporting on edge '387141734', time=25816.00.
+Warning: Teleporting vehicle '81_subway_U2:0'; waited too long (wrong lane, disconnected), lane='384294422#1_0', time=25927.00.
+Warning: Vehicle '81_subway_U2:0' ends teleporting on edge '391559412', time=25927.00.
+Warning: 6 total messages of type: At actuated tlLogic '%', linkIndex % has no controlling detector.
 Warning: No stops for flow '31_bus_200:1'
 Warning: 9 total messages of type: Mandatory edge '%' not reachable by vehicle '%'.
 Warning: 9 total messages of type: No connection between edge '%' and edge '%' found.
 Warning: 9 total messages of type: The vehicle '%' has no valid route.
-Warning: 34 total messages of type: Mandatory edge '%' not reachable by vehicle '%'.
-Warning: 34 total messages of type: No connection between edge '%' and edge '%' found.
-Warning: 34 total messages of type: The vehicle '%' has no valid route.
-Warning: 24 total messages of type: No connection between % '%' and % '%' found%.
-Warning: 24 total messages of type: No route for trip in person '%'.
+Warning: 37 total messages of type: Mandatory edge '%' not reachable by vehicle '%'.
+Warning: 37 total messages of type: No connection between edge '%' and edge '%' found.
+Warning: 37 total messages of type: The vehicle '%' has no valid route.
+Warning: 27 total messages of type: No connection between % '%' and % '%' found%.
+Warning: 27 total messages of type: No route for trip in person '%'.
 Warning: 34 total messages of type: Not using public transport line '%' for routing persons. It has less than two usable stops.

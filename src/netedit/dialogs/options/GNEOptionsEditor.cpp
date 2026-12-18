@@ -27,10 +27,10 @@
 #include <netedit/GNEApplicationWindow.h>
 #include <netedit/GNEViewNet.h>
 #include <netedit/GNEViewParent.h>
-#include <utils/foxtools/MFXCheckButtonTooltip.h>
+#include <utils/gui/foxwidgets/MFXCheckButtonTooltip.h>
 #include <netedit/frames/common/GNEGroupBoxModule.h>
-#include <utils/foxtools/MFXStaticToolTip.h>
-#include <utils/foxtools/MFXTextFieldSearch.h>
+#include <utils/gui/foxwidgets/MFXStaticToolTip.h>
+#include <utils/gui/foxwidgets/MFXTextFieldSearch.h>
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/options/OptionsLoader.h>
 #include <xercesc/parsers/SAXParser.hpp>

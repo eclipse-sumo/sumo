@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-07T01:32:26.401873+00:00 by Eclipse SUMO duarouter v1_29_0+0074-6ecfa7b9691c
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
+
+    <input>
+        <net-file value="input_net2.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <output-file value="routes.rou.xml"/>
+        <write-license value="true"/>
+    </output>
+
+    <processing>
+        <repair value="true"/>
+        <repair.backtrack-stepwise value="true"/>
+    </processing>
+
+    <report>
+        <verbose value="true"/>
+        <xml-validation value="never"/>
+        <no-step-log value="true"/>
+    </report>
+
+</duarouterConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="k1" depart="0.00">
+        <routeDistribution last="0">
+            <route cost="18.07" probability="1.00000000" edges="A2toA1 A1toA0 A0toB0 B0toC0 C0toC1 C1toC2 C2toB2"/>
+        </routeDistribution>
+    </vehicle>
+    <vehicle id="k2" depart="1.00">
+        <routeDistribution last="0">
+            <route cost="20.53" probability="1.00000000" edges="B2toA2 A2toA1 A1toA0 A0toB0 B0toC0 C0toC1 C1toC2 C2toB2"/>
+        </routeDistribution>
+    </vehicle>
+    <vehicle id="clamp_left" depart="2.00">
+        <routeDistribution last="0">
+            <route cost="16.79" probability="1.00000000" edges="B0toB1 B1toB2 B2toC2 C2toC1 C1toB1 B1toB0"/>
+        </routeDistribution>
+    </vehicle>
+    <vehicle id="with_stop" depart="3.00">
+        <routeDistribution last="0">
+            <route cost="18.07" probability="1.00000000" edges="A2toA1 A1toA0 A0toB0 B0toC0 C0toC1 C1toC2 C2toB2"/>
+        </routeDistribution>
+        <stop lane="A0toB0_0" endPos="10.00" duration="10.00"/>
+    </vehicle>
+    <vehicle id="absent_stop" depart="4.00">
+        <routeDistribution last="0">
+            <route cost="18.07" probability="1.00000000" edges="A2toA1 A1toA0 A0toB0 B0toC0 C0toC1 C1toC2 C2toB2"/>
+        </routeDistribution>
+        <stop lane="B0toC0_0" endPos="10.00" duration="10.00"/>
+    </vehicle>
+    <vehicle id="mandatory_only" depart="5.00">
+        <routeDistribution last="0">
+            <route cost="20.92" probability="1.00000000" edges="B0toB1 B1toB2 B2toA2 A2toA1 A1toB1 B1toC1"/>
+        </routeDistribution>
+    </vehicle>
+</routes>
