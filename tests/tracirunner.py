@@ -21,7 +21,9 @@ from __future__ import absolute_import
 from __future__ import print_function
 
 import atexit
+import errno
 import os
+import socket
 import subprocess
 import sys
 import tempfile
@@ -30,20 +32,34 @@ THIS_DIR = os.path.abspath(os.path.dirname(__file__))
 sys.path.append(os.path.join(THIS_DIR, '..', "tools"))
 import sumolib  # noqa
 
+
 def getTestPort():
-    if os.name != "nt":
+    linux = sys.platform == "linux"
+    if os.name != "nt" and not linux:
         return sumolib.miscutils.getFreeSocketPort()
-    # Coordinate the selected port with other native TraCI tests on Windows.
+    # Keep the selected port reserved until this runner has reaped its server.
     for _ in range(10):
         port = sumolib.miscutils.getFreeSocketPort()
         if port is None:
             break
-        reservation = os.path.join(tempfile.gettempdir(), "sumo-traci-test-port-%s" % port)
-        try:
-            handle = os.open(reservation, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_TEMPORARY, 0o600)
-        except FileExistsError:
-            continue
-        atexit.register(os.close, handle)
+        if linux:
+            # The abstract address is scoped to the network namespace and needs no lock file.
+            reservation = socket.socket(socket.AF_UNIX)
+            try:
+                reservation.bind("\0sumo-traci-test-port-%s" % port)
+            except OSError as error:
+                reservation.close()
+                if error.errno != errno.EADDRINUSE:
+                    raise
+                continue
+            atexit.register(reservation.close)
+        else:
+            reservation = os.path.join(tempfile.gettempdir(), "sumo-traci-test-port-%s" % port)
+            try:
+                handle = os.open(reservation, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_TEMPORARY, 0o600)
+            except FileExistsError:
+                continue
+            atexit.register(os.close, handle)
         return port
     raise OSError("Unable to reserve a port for the native TraCI test.")
 
