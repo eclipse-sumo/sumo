@@ -82,8 +82,9 @@ MSActuatedTrafficLightLogic::MSActuatedTrafficLightLogic(MSTLLogicControl& tlcon
         const std::string& basePath,
         const ConditionMap& conditions,
         const AssignmentMap& assignments,
-        const FunctionMap& functions) :
-    MSSimpleTrafficLightLogic(tlcontrol, id, programID, offset, TrafficLightType::ACTUATED, phases, step, delay, parameter),
+        const FunctionMap& functions,
+        const SUMOTime initialPhaseSpent) :
+    MSSimpleTrafficLightLogic(tlcontrol, id, programID, offset, TrafficLightType::ACTUATED, phases, step, delay, parameter, initialPhaseSpent),
     myHasMultiTarget(false),
     myLastTrySwitchTime(0),
     myConditions(conditions),
