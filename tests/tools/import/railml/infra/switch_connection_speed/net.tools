@@ -49,7 +49,7 @@
         <lane id=":continuationEnd_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="1600.00,20.00 1600.00,20.00"/>
     </edge>
     <edge id=":facing_0" function="internal" bidi=":facing_3">
-        <lane id=":facing_0_0" index="0" allow="rail" speed="10.00" length="67.08" shape="665.46,23.27 598.46,20.00"/>
+        <lane id=":facing_0_0" index="0" allow="rail" speed="15.00" length="67.08" shape="665.46,23.27 598.46,20.00"/>
     </edge>
     <edge id=":facing_1" function="internal" bidi=":facing_2">
         <lane id=":facing_1_0" index="0" allow="rail" speed="13.89" length="67.08" shape="665.54,20.00 598.46,20.00"/>
@@ -64,7 +64,7 @@
         <lane id=":mainBegin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,20.00 0.00,20.00"/>
     </edge>
     <edge id=":mainEnd_0" function="internal" bidi=":mainEnd_1">
-        <lane id=":mainEnd_0_0" index="0" allow="rail" speed="12.50" length="0.10" shape="1200.00,20.00 1200.00,20.00"/>
+        <lane id=":mainEnd_0_0" index="0" allow="rail" speed="17.50" length="0.10" shape="1200.00,20.00 1200.00,20.00"/>
     </edge>
     <edge id=":mainEnd_1" function="internal" bidi=":mainEnd_0">
         <lane id=":mainEnd_1_0" index="0" allow="rail" speed="12.50" length="0.10" shape="1200.00,20.00 1200.00,20.00"/>
@@ -153,8 +153,8 @@
     </junction>
 
     <connection from="-branchIn" to="branchIn" fromLane="0" toLane="0" speed="0.10" via=":branchInBegin_0_0" dir="t" state="M"/>
-    <connection from="-branchOut" to="-main.600" fromLane="0" toLane="0" speed="10.00" via=":facing_0_0" dir="s" state="M"/>
-    <connection from="-continuation" to="-main" fromLane="0" toLane="0" speed="12.50" via=":mainEnd_0_0" tl="mainEnd" linkIndex="0" dir="s" state="O"/>
+    <connection from="-branchOut" to="-main.600" fromLane="0" toLane="0" speed="15.00" via=":facing_0_0" dir="s" state="M"/>
+    <connection from="-continuation" to="-main" fromLane="0" toLane="0" speed="17.50" via=":mainEnd_0_0" tl="mainEnd" linkIndex="0" dir="s" state="O"/>
     <connection from="-main" to="-main.300" fromLane="0" toLane="0" via=":trailing_0_0" dir="s" state="M"/>
     <connection from="-main" to="-branchIn" fromLane="0" toLane="0" speed="7.50" via=":trailing_1_0" dir="s" state="M"/>
     <connection from="-main.300" to="-main.600" fromLane="0" toLane="0" via=":facing_1_0" dir="s" state="M"/>
