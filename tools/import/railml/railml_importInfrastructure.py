@@ -2168,6 +2168,12 @@ def main(options):
         args2 += ["--remove-edges.explicit", ",".join(sorted(removedEdges))]
         # Netconvert removes these edges before loading the metadata patch.
         electricEdges.difference_update(removedEdges)
+    if buildStatus == 0 and options.bidi and electricEdges:
+        # A generated reverse edge shares its track's power supply. Authored edges already have a section assignment.
+        electricEdges.update({
+            edge.id for edge in parse_fast(netTmp, "edge", ["id", "bidi"], optional=True)
+            if edge.bidi in electricEdges and edge.id not in origTrack and edge.id not in removedEdges
+        })
     if not useGeo:
         args2 += ["--junctions.limit-turn-speed", "-1"]
     roadElevations = {}
