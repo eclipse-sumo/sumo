@@ -21,7 +21,7 @@
             <param key="priorStop2" value="-f2"/>
             <param key="arrival" value="00:03:35"/>
             <param key="foeArrival" value="00:01:34"/>
-            <param key="stopArrival" value="00:01:15"/>
+            <param key="stopArrival" value="00:03:50"/>
             <param key="foeStopArrival" value="00:01:50"/>
         </bidiPredecessor>
 

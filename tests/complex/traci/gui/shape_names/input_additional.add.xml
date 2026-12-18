@@ -1,0 +1,4 @@
+<additional>
+    <poi id="poi" name="POI name" x="450" y="550" color="0,0,0"/>
+    <poly id="poly" name="Polygon name" shape="530,530 570,530 570,570 530,570" color="0,0,0" fill="true"/>
+</additional>

@@ -6,6 +6,9 @@ stop
 # test trip with intermediate bus stop
 busStop
 
+# preserve bus and train stop attributes in routed XML
+bus_and_train_stops
+
 # test trip with intermediate stop and custom stop parameters
 stops_params
 
