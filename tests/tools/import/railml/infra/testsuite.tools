@@ -46,6 +46,9 @@ speed_redundant
 # speed changes without a direction are skipped with a warning
 speed_change_direction
 
+# speed levels (infraAttributes profileRef) are ignored without --train-category, vMax is used
+speed_profile_vmax
+
 # special characters in names and descriptions are escaped
 xml_escape
 

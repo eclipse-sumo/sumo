@@ -44,8 +44,8 @@ def add_options():
     op.add_argument("-r", "--region", default="gtfs", category="input",
                     help="define the region to process")
     gp = op.add_mutually_exclusive_group(required=True)
-    gp.add_argument("--gtfs", category="input", type=op.data_file, fix_path=True,
-                    help="define gtfs zip file to load (mandatory)")
+    gp.add_argument("--gtfs", category="input", type=op.file_list, fix_path=True,
+                    help="comma-separated list of GTFS ZIP files to load")
     gp.add_argument("--merged-csv", category="input", type=op.data_file, dest="mergedCSV", fix_path=True,
                     help="define csv file for loading merged data (instead of gtfs data)")
     op.add_argument("--merged-csv-output", category="output", type=op.data_file, dest="mergedCSVOutput",
@@ -107,7 +107,7 @@ def dataAvailable(options):
 def groupRoutes(options, full_data_merged):
     Stop = namedtuple("Stop", ["lon", "lat", "arrival", "until", "name", "gtfsid",
                                "block", "fareZone", "fareSymbol", "startFare", "fcdtime"])
-    vehicles = defaultdict(list)  # mode -> [(trip_id, route_id, depart, line_id, params, color), ...]
+    vehicles = defaultdict(list)  # mode -> [(trip_id, route_id, vtype, depart, line_id, params, color), ...]
     routes = defaultdict(lambda: defaultdict(list))  # mode -> trip_id -> [Stop, ...]
     vtypes = {}
 
