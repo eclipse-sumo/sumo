@@ -76,3 +76,40 @@ try:
     print("invalid edits preserved limit", lane.getMaxSpeedForClass("EC_0", "truck") == 8)
 finally:
     traci.close()
+
+def check_meso_progress():
+    traci.start([sumolib.checkBinary("sumo"), "-n", "input_net3.net.xml", "--meso-edgelength", "1000",
+                 "--meso-interpolate-pos", "--no-warnings", "--no-step-log"] + sys.argv[1:])
+    try:
+        traci.edge.setMaxSpeed("probe", 16)
+        traci.vehicletype.copy("DEFAULT_VEHTYPE", "timingTruck")
+        traci.vehicletype.setVehicleClass("timingTruck", "truck")
+        traci.vehicletype.setMaxSpeed("timingTruck", 20)
+        traci.vehicletype.setSpeedFactor("timingTruck", 1.25)
+        traci.vehicletype.setSpeedDeviation("timingTruck", 0)
+        traci.route.add("timing", ["probe"])
+        traci.vehicle.add("timing", "timing", typeID="timingTruck", departSpeed="max")
+        traci.simulationStep(10)
+        position = traci.vehicle.getLanePosition("timing")
+        assert traci.vehicle.getAllowedSpeed("timing") == 20
+        assert traci.lane.getMaxSpeedForClass("probe_0", "truck") == 16
+        traci.lane.setMaxSpeedForClass("probe_0", "truck", 16)
+        assert traci.vehicle.getAllowedSpeed("timing") == 16
+        traci.simulationStep(20)
+        traci.lane.setMaxSpeedForClass("probe_0", "truck", 5)
+        assert traci.vehicle.getAllowedSpeed("timing") == 6.25
+        length = traci.lane.getLength("probe_0")
+        expected = 20 + (length - position - 10 * 16) / 6.25
+        for time in range(21, 80):
+            traci.simulationStep(time)
+            if "timing" in traci.simulation.getArrivedIDList():
+                assert abs(time - expected) <= 2, (time, expected)
+                break
+        else:
+            raise AssertionError("truck did not leave after its class speed changed")
+    finally:
+        traci.close()
+
+
+if "--mesosim" in sys.argv[1:]:
+    check_meso_progress()

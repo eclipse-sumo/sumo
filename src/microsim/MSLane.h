@@ -30,7 +30,6 @@
 #include <memory>
 #include <vector>
 #include <map>
-#include <memory>
 #include <deque>
 #include <cassert>
 #include <utils/common/Named.h>
@@ -557,6 +556,9 @@ public:
         return lanePos * myLengthGeometryFactor;
     }
 
+    /// @brief Returns the slope in degrees at the given logical lane position.
+    double getSlopeAtPosition(double pos) const;
+
     /* @brief fit the given lane position to a visibly suitable geometry position
      * and return the coordinates */
     inline const Position geometryPositionAtOffset(double offset, double lateralOffset = 0) const {
@@ -582,14 +584,18 @@ public:
         if (myRestrictions != nullptr) {
             std::map<SUMOVehicleClass, double>::const_iterator r = myRestrictions->find(veh->getVClass());
             if (r != myRestrictions->end()) {
-                if (mySpeedModified) {
-                    return MIN2(myMaxSpeed, MIN2(vehMaxSpeed, r->second * veh->getChosenSpeedFactor()));
-                } else {
-                    return MIN2(vehMaxSpeed, r->second * veh->getChosenSpeedFactor());
-                }
+                return getVehicleMaxSpeed(veh, vehMaxSpeed, &r->second);
             }
         }
-        return MIN2(vehMaxSpeed, myMaxSpeed * veh->getChosenSpeedFactor());
+        return getVehicleMaxSpeed(veh, vehMaxSpeed, nullptr);
+    }
+
+    /// @brief Evaluate a vehicle speed bound with the supplied class restriction, if any.
+    inline double getVehicleMaxSpeed(const SUMOTrafficObject* const veh, double vehMaxSpeed,
+                                     const double* restriction) const {
+        const double laneLimit = restriction == nullptr ? myMaxSpeed : *restriction;
+        const double speed = MIN2(vehMaxSpeed, laneLimit * veh->getChosenSpeedFactor());
+        return restriction != nullptr && mySpeedModified ? MIN2(myMaxSpeed, speed) : speed;
     }
 
     inline bool isSpeedModified() const {
@@ -640,6 +646,13 @@ public:
      */
     inline SVCPermissions getPermissions() const {
         return myPermissions;
+    }
+
+    /** @brief Returns the vehicle class permissions for this lane before temporary modifications
+     * @return This lane's allowed vehicle classes
+     */
+    inline SVCPermissions getOriginalPermissions() const {
+        return myOriginalPermissions;
     }
 
     /** @brief Returns the vehicle class permissions for changing to the left neighbour lane
@@ -1441,16 +1454,28 @@ protected:
                                     const MSLane::VehCont::iterator& at,
                                     MSMoveReminder::Notification notification = MSMoveReminder::NOTIFICATION_DEPARTED);
 
+    struct Collision {
+        const MSLane* lane;
+        const MSVehicle* collider;
+        const MSVehicle* victim;
+        double gap;
+        double latGap;
+    };
+
+    struct IntermodalCollision {
+        const MSVehicle* collider;
+        const MSTransportable* victim;
+        double gap;
+        std::string collisionType;
+    };
+
     /// @brief detect whether a vehicle collids with pedestrians on the junction
     void detectPedestrianJunctionCollision(const MSVehicle* collider, const PositionVector& colliderBoundary, const MSLane* foeLane,
-                                           SUMOTime timestep, const std::string& stage,
-                                           std::set<const MSVehicle*, ComparatorNumericalIdLess>& toRemove,
-                                           std::set<const MSVehicle*, ComparatorNumericalIdLess>& toTeleport);
+                                           SUMOTime timestep, std::vector<IntermodalCollision>& intermodalCollisions);
 
     /// @brief detect whether there is a collision between the two vehicles
-    bool detectCollisionBetween(SUMOTime timestep, const std::string& stage, MSVehicle* collider, MSVehicle* victim,
-                                std::set<const MSVehicle*, ComparatorNumericalIdLess>& toRemove,
-                                std::set<const MSVehicle*, ComparatorNumericalIdLess>& toTeleport) const;
+    bool detectCollisionBetween(SUMOTime timestep, MSVehicle* collider, MSVehicle* victim,
+                                std::vector<Collision>& collisions) const;
 
     /// @brief take action upon collision
     void handleCollisionBetween(SUMOTime timestep, const std::string& stage, const MSVehicle* collider, const MSVehicle* victim,

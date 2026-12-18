@@ -38,6 +38,7 @@
 #include <exception>
 #include <climits>
 #include <set>
+#include <optional>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/StdDefs.h>
 #include <utils/common/MsgHandler.h>
@@ -619,6 +620,9 @@ MSLane::getDepartSpeed(const MSVehicle& veh, bool& patchSpeed) {
     switch (dsd) {
         case DepartSpeedDefinition::GIVEN:
             patchSpeed = false;
+            if (MSGlobals::gLowerDepartSpeed) {
+                speed = MIN2(speed, getVehicleMaxSpeed(&veh));
+            }
             break;
         case DepartSpeedDefinition::RANDOM:
             speed = roundDecimal(RandHelper::rand(getVehicleMaxSpeed(&veh)), gPrecisionRandom);
@@ -947,7 +951,7 @@ MSLane::isInsertionSuccess(MSVehicle* aVehicle,
     MSLink* firstRailSignal = nullptr;
     double firstRailSignalDist = -1;
     // whether speed may be patched for unavoidable reasons (stops, speedLimits, ...)
-    const bool patchSpeedSpecial = patchSpeed || aVehicle->getParameter().departSpeedProcedure != DepartSpeedDefinition::GIVEN;
+    const bool patchSpeedSpecial = patchSpeed || MSGlobals::gLowerDepartSpeed || aVehicle->getParameter().departSpeedProcedure != DepartSpeedDefinition::GIVEN;
 
     // before looping through the continuation lanes, check if a stop is scheduled on this lane
     // (the code is duplicated in the loop)
@@ -1195,8 +1199,13 @@ MSLane::isInsertionSuccess(MSVehicle* aVehicle,
             if (!nextLane->checkForPedestrians(aVehicle, speed, dist, -seen, patchSpeed)) {
                 return false;
             }
-            // check next lane's maximum velocity
-            const double freeSpeed = cfModel.freeSpeed(aVehicle, speed, seen, nextLane->getVehicleMaxSpeed(aVehicle), true, MSCFModel::CalcReason::FUTURE);
+            // Check the speed limit at the end of the current lane.
+            double nextMaxSpeed = nextLane->getVehicleMaxSpeed(aVehicle);
+            const double customSpeed = (*link)->getCustomSpeed();
+            if (customSpeed >= 0.) {
+                nextMaxSpeed = MIN2(nextMaxSpeed, customSpeed * aVehicle->getChosenSpeedFactor());
+            }
+            const double freeSpeed = cfModel.freeSpeed(aVehicle, speed, seen, nextMaxSpeed, true, MSCFModel::CalcReason::FUTURE);
             if (freeSpeed < speed) {
                 if (patchSpeedSpecial) {
                     speed = freeSpeed;
@@ -1723,8 +1732,8 @@ MSLane::detectCollisions(SUMOTime timestep, const std::string& stage) {
         return;
     }
 
-    std::set<const MSVehicle*, ComparatorNumericalIdLess> toRemove;
-    std::set<const MSVehicle*, ComparatorNumericalIdLess> toTeleport;
+    std::vector<Collision> collisions;
+    std::vector<IntermodalCollision> intermodalCollisions;
     if (mustCheckJunctionCollisions()) {
         myNeedsCollisionCheck = true; // always check
 #ifdef DEBUG_JUNCTION_COLLISIONS
@@ -1737,8 +1746,7 @@ MSLane::detectCollisions(SUMOTime timestep, const std::string& stage) {
 #endif
         assert(myLinks.size() == 1);
         const std::vector<const MSLane*>& foeLanes = myLinks.front()->getFoeLanes();
-        // save the iterator, it might get modified, see #8842
-        MSLane::AnyVehicleIterator end = anyVehiclesEnd();
+        const MSLane::AnyVehicleIterator end = anyVehiclesEnd();
         for (AnyVehicleIterator veh = anyVehiclesBegin(); veh != end; ++veh) {
             const MSVehicle* const collider = *veh;
             //std::cout << "   collider " << collider->getID() << "\n";
@@ -1751,7 +1759,7 @@ MSLane::detectCollisions(SUMOTime timestep, const std::string& stage) {
                               << " foePart=" << toString(foeLane->myPartialVehicles) << "\n";
                 }
 #endif
-                MSLane::AnyVehicleIterator foeEnd = foeLane->anyVehiclesEnd();
+                const MSLane::AnyVehicleIterator foeEnd = foeLane->anyVehiclesEnd();
                 for (MSLane::AnyVehicleIterator it_veh = foeLane->anyVehiclesBegin(); it_veh != foeEnd; ++it_veh) {
                     const MSVehicle* const victim = *it_veh;
                     if (victim == collider) {
@@ -1784,20 +1792,20 @@ MSLane::detectCollisions(SUMOTime timestep, const std::string& stage) {
                             // junction leader is the victim (collider must still be on junction)
                             assert(isInternal());
                             if (victim->getLane()->isInternal() && victim->isLeader(myLinks.front(), collider, -1)) {
-                                foeLane->handleCollisionBetween(timestep, stage, victim, collider, -1, 0, toRemove, toTeleport);
+                                collisions.push_back({foeLane, victim, collider, -1, 0});
                             } else {
-                                handleCollisionBetween(timestep, stage, collider, victim, -1, 0, toRemove, toTeleport);
+                                collisions.push_back({this, collider, victim, -1, 0});
                             }
                         }
                     }
                 }
-                detectPedestrianJunctionCollision(collider, colliderBoundary, foeLane, timestep, stage, toRemove, toTeleport);
+                detectPedestrianJunctionCollision(collider, colliderBoundary, foeLane, timestep, intermodalCollisions);
             }
             if (myLinks.front()->getWalkingAreaFoe() != nullptr) {
-                detectPedestrianJunctionCollision(collider, colliderBoundary, myLinks.front()->getWalkingAreaFoe(), timestep, stage, toRemove, toTeleport);
+                detectPedestrianJunctionCollision(collider, colliderBoundary, myLinks.front()->getWalkingAreaFoe(), timestep, intermodalCollisions);
             }
             if (myLinks.front()->getWalkingAreaFoeExit() != nullptr) {
-                detectPedestrianJunctionCollision(collider, colliderBoundary, myLinks.front()->getWalkingAreaFoeExit(), timestep, stage, toRemove, toTeleport);
+                detectPedestrianJunctionCollision(collider, colliderBoundary, myLinks.front()->getWalkingAreaFoeExit(), timestep, intermodalCollisions);
             }
         }
     }
@@ -1809,7 +1817,7 @@ MSLane::detectCollisions(SUMOTime timestep, const std::string& stage) {
             std::cout << SIMTIME << " detect pedestrian collisions stage=" << stage << " lane=" << getID() << "\n";
         }
 #endif
-        AnyVehicleIterator v_end = anyVehiclesEnd();
+        const AnyVehicleIterator v_end = anyVehiclesEnd();
         for (AnyVehicleIterator it_v = anyVehiclesBegin(); it_v != v_end; ++it_v) {
             const MSVehicle* v = *it_v;
             double back = v->getBackPositionOnLane(this);
@@ -1832,102 +1840,111 @@ MSLane::detectCollisions(SUMOTime timestep, const std::string& stage) {
                     continue;
                 }
                 const double gap = leader.second - length;
-                handleIntermodalCollisionBetween(timestep, stage, v, leader.first, gap, "sharedLane", toRemove, toTeleport);
+                intermodalCollisions.push_back({v, leader.first, gap, "sharedLane"});
             }
         }
     }
 
-    if (myVehicles.size() == 0) {
-        return;
-    }
-    if (!MSGlobals::gSublane) {
-        // no sublanes
-        VehCont::reverse_iterator lastVeh = myVehicles.rend() - 1;
-        for (VehCont::reverse_iterator pred = myVehicles.rbegin(); pred != lastVeh; ++pred) {
-            VehCont::reverse_iterator veh = pred + 1;
-            detectCollisionBetween(timestep, stage, *veh, *pred, toRemove, toTeleport);
-        }
-        if (myPartialVehicles.size() > 0) {
-            detectCollisionBetween(timestep, stage, *lastVeh, myPartialVehicles.front(), toRemove, toTeleport);
-        }
-        if (getBidiLane() != nullptr) {
-            // bidirectional railway
-            MSLane* bidiLane = getBidiLane();
-            if (bidiLane->getVehicleNumberWithPartials() > 0) {
-                for (auto veh = myVehicles.begin(); veh != myVehicles.end(); ++veh) {
-                    double high = (*veh)->getPositionOnLane(this);
-                    double low = (*veh)->getBackPositionOnLane(this);
-                    if (stage == MSNet::STAGE_MOVEMENTS) {
-                        // use previous back position to catch trains that
-                        // "jump" through each other
-                        low -= SPEED2DIST((*veh)->getSpeed());
-                    }
-                    for (AnyVehicleIterator veh2 = bidiLane->anyVehiclesBegin(); veh2 != bidiLane->anyVehiclesEnd(); ++veh2) {
-                        // self-collisions might legitemately occur when a long train loops back on itself
-                        if (*veh == *veh2 && !(*veh)->isRail()) {
-                            continue;
-                        }
-                        if ((*veh)->getLane() == (*veh2)->getLane() ||
-                                (*veh)->getLane() == (*veh2)->getBackLane() ||
-                                (*veh)->getBackLane() == (*veh2)->getLane()) {
-                            // vehicles are not in a bidi relation
-                            continue;
-                        }
-                        double low2 = myLength - (*veh2)->getPositionOnLane(bidiLane);
-                        double high2 = myLength - (*veh2)->getBackPositionOnLane(bidiLane);
+    if (myVehicles.size() > 0) {
+        if (!MSGlobals::gSublane) {
+            // no sublanes
+            VehCont::reverse_iterator lastVeh = myVehicles.rend() - 1;
+            for (VehCont::reverse_iterator pred = myVehicles.rbegin(); pred != lastVeh; ++pred) {
+                VehCont::reverse_iterator veh = pred + 1;
+                detectCollisionBetween(timestep, *veh, *pred, collisions);
+            }
+            if (myPartialVehicles.size() > 0) {
+                detectCollisionBetween(timestep, *lastVeh, myPartialVehicles.front(), collisions);
+            }
+            if (getBidiLane() != nullptr) {
+                // bidirectional railway
+                MSLane* bidiLane = getBidiLane();
+                if (bidiLane->getVehicleNumberWithPartials() > 0) {
+                    const AnyVehicleIterator bidiEnd = bidiLane->anyVehiclesEnd();
+                    for (auto veh = myVehicles.begin(); veh != myVehicles.end(); ++veh) {
+                        double high = (*veh)->getPositionOnLane(this);
+                        double low = (*veh)->getBackPositionOnLane(this);
                         if (stage == MSNet::STAGE_MOVEMENTS) {
                             // use previous back position to catch trains that
                             // "jump" through each other
-                            high2 += SPEED2DIST((*veh2)->getSpeed());
+                            low -= SPEED2DIST((*veh)->getSpeed());
                         }
-                        if (!(high < low2 || high2 < low)) {
+                        for (AnyVehicleIterator veh2 = bidiLane->anyVehiclesBegin(); veh2 != bidiEnd; ++veh2) {
+                            // self-collisions might legitemately occur when a long train loops back on itself
+                            if (*veh == *veh2 && !(*veh)->isRail()) {
+                                continue;
+                            }
+                            if ((*veh)->getLane() == (*veh2)->getLane() ||
+                                    (*veh)->getLane() == (*veh2)->getBackLane() ||
+                                    (*veh)->getBackLane() == (*veh2)->getLane()) {
+                                // vehicles are not in a bidi relation
+                                continue;
+                            }
+                            double low2 = myLength - (*veh2)->getPositionOnLane(bidiLane);
+                            double high2 = myLength - (*veh2)->getBackPositionOnLane(bidiLane);
+                            if (stage == MSNet::STAGE_MOVEMENTS) {
+                                // use previous back position to catch trains that
+                                // "jump" through each other
+                                high2 += SPEED2DIST((*veh2)->getSpeed());
+                            }
+                            if (!(high < low2 || high2 < low)) {
 #ifdef DEBUG_COLLISIONS
-                            if (DEBUG_COND) {
-                                std::cout << SIMTIME << " bidi-collision veh=" << (*veh)->getID() << " bidiVeh=" << (*veh2)->getID()
-                                          << " vehFurther=" << toString((*veh)->getFurtherLanes())
-                                          << " high=" << high << " low=" << low << " high2=" << high2 << " low2=" << low2 << "\n";
-                            }
+                                if (DEBUG_COND) {
+                                    std::cout << SIMTIME << " bidi-collision veh=" << (*veh)->getID() << " bidiVeh=" << (*veh2)->getID()
+                                              << " vehFurther=" << toString((*veh)->getFurtherLanes())
+                                              << " high=" << high << " low=" << low << " high2=" << high2 << " low2=" << low2 << "\n";
+                                }
 #endif
-                            // the faster vehicle is at fault
-                            MSVehicle* collider = const_cast<MSVehicle*>(*veh);
-                            MSVehicle* victim = const_cast<MSVehicle*>(*veh2);
-                            if (collider->getSpeed() < victim->getSpeed()) {
-                                std::swap(victim, collider);
+                                // the faster vehicle is at fault
+                                MSVehicle* collider = const_cast<MSVehicle*>(*veh);
+                                MSVehicle* victim = const_cast<MSVehicle*>(*veh2);
+                                if (collider->getSpeed() < victim->getSpeed()) {
+                                    std::swap(victim, collider);
+                                }
+                                collisions.push_back({this, collider, victim, -1, 0});
                             }
-                            handleCollisionBetween(timestep, stage, collider, victim, -1, 0, toRemove, toTeleport);
                         }
                     }
                 }
             }
-        }
-    } else {
-        // in the sublane-case it is insufficient to check the vehicles ordered
-        // by their front position as there might be more than 2 vehicles next to each
-        // other on the same lane
-        // instead, a moving-window approach is used where all vehicles that
-        // overlap in the longitudinal direction receive pairwise checks
-        // XXX for efficiency, all lanes of an edge should be checked together
-        // (lanechanger-style)
+        } else {
+            // in the sublane-case it is insufficient to check the vehicles ordered
+            // by their front position as there might be more than 2 vehicles next to each
+            // other on the same lane
+            // instead, a moving-window approach is used where all vehicles that
+            // overlap in the longitudinal direction receive pairwise checks
+            // XXX for efficiency, all lanes of an edge should be checked together
+            // (lanechanger-style)
 
-        // XXX quick hack: check each in myVehicles against all others
-        for (AnyVehicleIterator veh = anyVehiclesBegin(); veh != anyVehiclesEnd(); ++veh) {
-            MSVehicle* follow = (MSVehicle*)*veh;
-            for (AnyVehicleIterator veh2 = anyVehiclesBegin(); veh2 != anyVehiclesEnd(); ++veh2) {
-                MSVehicle* lead = (MSVehicle*)*veh2;
-                if (lead == follow) {
-                    continue;
-                }
-                if (lead->getPositionOnLane(this) < follow->getPositionOnLane(this)) {
-                    continue;
-                }
-                if (detectCollisionBetween(timestep, stage, follow, lead, toRemove, toTeleport)) {
-                    // XXX what about collisions with multiple leaders at once?
-                    break;
+            // XXX quick hack: check each in myVehicles against all others
+            const AnyVehicleIterator end = anyVehiclesEnd();
+            for (AnyVehicleIterator veh = anyVehiclesBegin(); veh != end; ++veh) {
+                MSVehicle* follow = (MSVehicle*)*veh;
+                for (AnyVehicleIterator veh2 = anyVehiclesBegin(); veh2 != end; ++veh2) {
+                    MSVehicle* lead = (MSVehicle*)*veh2;
+                    if (lead == follow) {
+                        continue;
+                    }
+                    if (lead->getPositionOnLane(this) < follow->getPositionOnLane(this)) {
+                        continue;
+                    }
+                    if (detectCollisionBetween(timestep, follow, lead, collisions)) {
+                        // XXX what about collisions with multiple leaders at once?
+                        break;
+                    }
                 }
             }
         }
     }
 
+    std::set<const MSVehicle*, ComparatorNumericalIdLess> toRemove;
+    std::set<const MSVehicle*, ComparatorNumericalIdLess> toTeleport;
+    for (const Collision& c : collisions) {
+        c.lane->handleCollisionBetween(timestep, stage, c.collider, c.victim, c.gap, c.latGap, toRemove, toTeleport);
+    }
+    for (const IntermodalCollision& ic : intermodalCollisions) {
+        handleIntermodalCollisionBetween(timestep, stage, ic.collider, ic.victim, ic.gap, ic.collisionType, toRemove, toTeleport);
+    }
 
     for (std::set<const MSVehicle*, ComparatorNumericalIdLess>::iterator it = toRemove.begin(); it != toRemove.end(); ++it) {
         MSVehicle* veh = const_cast<MSVehicle*>(*it);
@@ -1945,13 +1962,11 @@ MSLane::detectCollisions(SUMOTime timestep, const std::string& stage) {
 
 void
 MSLane::detectPedestrianJunctionCollision(const MSVehicle* collider, const PositionVector& colliderBoundary, const MSLane* foeLane,
-        SUMOTime timestep, const std::string& stage,
-        std::set<const MSVehicle*, ComparatorNumericalIdLess>& toRemove,
-        std::set<const MSVehicle*, ComparatorNumericalIdLess>& toTeleport) {
+        SUMOTime timestep, std::vector<IntermodalCollision>& intermodalCollisions) {
     if (myIntermodalCollisionAction != COLLISION_ACTION_NONE && foeLane->getEdge().getPersons().size() > 0 && foeLane->hasPedestrians()) {
 #ifdef DEBUG_PEDESTRIAN_COLLISIONS
         if (DEBUG_COND) {
-            std::cout << SIMTIME << " detect pedestrian junction collisions stage=" << stage << " lane=" << getID() << " foeLane=" << foeLane->getID() << "\n";
+            std::cout << SIMTIME << " detect pedestrian junction collisions lane=" << getID() << " foeLane=" << foeLane->getID() << "\n";
         }
 #endif
         const std::vector<MSTransportable*>& persons = foeLane->getEdge().getSortedPersons(timestep);
@@ -1977,7 +1992,7 @@ MSLane::detectPedestrianJunctionCollision(const MSVehicle* collider, const Posit
                 } else if (foeLane->isWalkingArea()) {
                     collisionType = "walkingarea";
                 }
-                handleIntermodalCollisionBetween(timestep, stage, collider, *it_p, 0, collisionType, toRemove, toTeleport);
+                intermodalCollisions.push_back({collider, *it_p, 0, collisionType});
             }
         }
     }
@@ -1985,9 +2000,8 @@ MSLane::detectPedestrianJunctionCollision(const MSVehicle* collider, const Posit
 
 
 bool
-MSLane::detectCollisionBetween(SUMOTime timestep, const std::string& stage, MSVehicle* collider, MSVehicle* victim,
-                               std::set<const MSVehicle*, ComparatorNumericalIdLess>& toRemove,
-                               std::set<const MSVehicle*, ComparatorNumericalIdLess>& toTeleport) const {
+MSLane::detectCollisionBetween(SUMOTime timestep, MSVehicle* collider, MSVehicle* victim,
+                               std::vector<Collision>& collisions) const {
     if (myCollisionAction == COLLISION_ACTION_TELEPORT && ((victim->hasInfluencer() && victim->getInfluencer().isRemoteAffected(timestep)) ||
             (collider->hasInfluencer() && collider->getInfluencer().isRemoteAffected(timestep)))) {
         return false;
@@ -2084,7 +2098,7 @@ MSLane::detectCollisionBetween(SUMOTime timestep, const std::string& stage, MSVe
             std::cout << SIMTIME << " detectedCollision gap=" << gap << " latGap=" << latGap << "\n";
         }
 #endif
-        handleCollisionBetween(timestep, stage, collider, victim, gap, latGap, toRemove, toTeleport);
+        collisions.push_back({this, collider, victim, gap, latGap});
         return true;
     }
     return false;
@@ -2855,30 +2869,37 @@ MSLane::setMaxSpeed(const double val, const bool modified, const double jamThres
 void
 MSLane::setClassSpeedLimit(SUMOVehicleClass vClass, double speed) {
     const auto* original = MSNet::getInstance()->getRestrictions(myEdge->getEdgeType());
-    if (speed == -1 && myLocalRestrictions == nullptr) {
+    const auto findLimit = [vClass](const std::map<SUMOVehicleClass, double>* restrictions) -> std::optional<double> {
+        if (restrictions != nullptr) {
+            const auto it = restrictions->find(vClass);
+            if (it != restrictions->end()) {
+                return it->second;
+            }
+        }
+        return std::nullopt;
+    };
+    const std::optional<double> oldLimit = findLimit(myRestrictions);
+    const std::optional<double> newLimit = speed == -1 ? findLimit(original) : std::optional<double>(speed);
+    if (oldLimit == newLimit) {
         return;
     }
-    const double oldLimit = getSpeedLimit(vClass);
     if (myLocalRestrictions == nullptr) {
         myLocalRestrictions = std::make_unique<std::map<SUMOVehicleClass, double> >();
-        if (original != nullptr) {
-            *myLocalRestrictions = *original;
+        if (myRestrictions != nullptr) {
+            *myLocalRestrictions = *myRestrictions;
         }
         myRestrictions = myLocalRestrictions.get();
     }
-    if (speed != -1) {
-        (*myLocalRestrictions)[vClass] = speed;
-    } else if (original != nullptr && original->count(vClass) != 0) {
-        (*myLocalRestrictions)[vClass] = original->at(vClass);
+    if (newLimit) {
+        (*myLocalRestrictions)[vClass] = *newLimit;
     } else {
         myLocalRestrictions->erase(vClass);
     }
-    if (getSpeedLimit(vClass) != oldLimit) {
-        myEdge->recalcCache();
-        if (MSGlobals::gUseMesoSim) {
-            for (MESegment* seg = MSGlobals::gMesoNet->getSegmentForEdge(*myEdge); seg != nullptr; seg = seg->getNextSegment()) {
-                seg->updateClassSpeed(*this, vClass, SIMSTEP);
-            }
+    myEdge->recalcCache();
+    if (MSGlobals::gUseMesoSim) {
+        const double* previousRestriction = oldLimit ? &*oldLimit : nullptr;
+        for (MESegment* seg = MSGlobals::gMesoNet->getSegmentForEdge(*myEdge); seg != nullptr; seg = seg->getNextSegment()) {
+            seg->updateClassSpeed(*this, vClass, SIMSTEP, previousRestriction);
         }
     }
 }
@@ -2895,6 +2916,15 @@ void
 MSLane::setLength(double val) {
     myLength = val;
     myEdge->recalcCache();
+}
+
+
+double
+MSLane::getSlopeAtPosition(double pos) const {
+    if (const auto slope = myEdge->getGradeSlope()) {
+        return *slope;
+    }
+    return myShape.slopeDegreeAtOffset(interpolateLanePosToGeometryPos(pos));
 }
 
 
@@ -2967,7 +2997,7 @@ MSLane::addApproachingLane(MSLane* lane, bool warnMultiCon) {
 bool
 MSLane::isApproachedFrom(MSLane* const lane, SUMOVehicleClass svc) {
     for (MSLink* link : lane->getLinkCont()) {
-        if (link->getLane() == this && (link->getPermissions() & svc) == svc) {
+        if (link->getLane() == this && ((link->getPermissions(true) | link->getOriginalPermissions(true)) & svc) == svc) {
             return true;
         }
     }
@@ -3991,11 +4021,9 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
                 searchDist = maxSearchDist
                              ? MAX2(searchDist, next->getMaximumBrakeDist() - backOffset)
                              : MIN2(searchDist, next->getMaximumBrakeDist() - backOffset);
-                MSLeaderInfo first = next->getFirstVehicleInformation(nullptr, 0, false, std::numeric_limits<double>::max(), false);
-                MSLeaderInfo firstFront = next->getFirstVehicleInformation(nullptr, 0, true);
 #ifdef DEBUG_CONTEXT
                 if (DEBUG_COND2(ego)) {
-                    std::cout << "   next=" << next->getID() << " seen=" << (*it).length << " first=" << first.toString() << " firstFront=" << firstFront.toString() << " backOffset=" << backOffset << "\n";
+                    std::cout << "   next=" << next->getID() << " seen=" << (*it).length << " backOffset=" << backOffset << "\n";
                     gDebugFlag1 = true; // for calling getLeaderInfo
                 }
 #endif
@@ -4035,67 +4063,77 @@ MSLane::getFollowersOnConsecutive(const MSVehicle* ego, double backOffset,
                 }
 #endif
 
-                for (int i = 0; i < first.numSublanes(); ++i) {
-                    const MSVehicle* v = first[i] == ego ? firstFront[i] : first[i];
-                    double agap = 0;
+                // without vehicles on next, first and firstFront are empty and add no follower
+                if (*next->anyVehiclesUpstreamBegin() != nullptr) {
+                    MSLeaderInfo first = next->getFirstVehicleInformation(nullptr, 0, false, std::numeric_limits<double>::max(), false);
+                    MSLeaderInfo firstFront = next->getFirstVehicleInformation(nullptr, 0, true);
+#ifdef DEBUG_CONTEXT
+                    if (DEBUG_COND2(ego)) {
+                        std::cout << "   next=" << next->getID() << " first=" << first.toString() << " firstFront=" << firstFront.toString() << "\n";
+                    }
+#endif
+                    for (int i = 0; i < first.numSublanes(); ++i) {
+                        const MSVehicle* v = first[i] == ego ? firstFront[i] : first[i];
+                        double agap = 0;
 
-                    if (v != nullptr && v != ego) {
-                        if (!v->isFrontOnLane(next)) {
-                            // the front of v is already on divergent trajectory from the ego vehicle
-                            // for which this method is called (in the context of MSLaneChanger).
-                            // Therefore, technically v is not a follower but only an obstruction and
-                            // the gap is not between the front of v and the back of ego
-                            // but rather between the flank of v and the back of ego.
-                            agap = (*it).length - next->getLength() + backOffset;
-                            if (MSGlobals::gUsingInternalLanes) {
-                                // ego should have left the intersection still occupied by v
-                                agap -= v->getVehicleType().getMinGap();
+                        if (v != nullptr && v != ego) {
+                            if (!v->isFrontOnLane(next)) {
+                                // the front of v is already on divergent trajectory from the ego vehicle
+                                // for which this method is called (in the context of MSLaneChanger).
+                                // Therefore, technically v is not a follower but only an obstruction and
+                                // the gap is not between the front of v and the back of ego
+                                // but rather between the flank of v and the back of ego.
+                                agap = (*it).length - next->getLength() + backOffset;
+                                if (MSGlobals::gUsingInternalLanes) {
+                                    // ego should have left the intersection still occupied by v
+                                    agap -= v->getVehicleType().getMinGap();
+                                }
+#ifdef DEBUG_CONTEXT
+                                if (DEBUG_COND2(ego)) {
+                                    std::cout << "    agap1=" << agap << "\n";
+                                }
+#endif
+                                const bool differentEdge = &v->getLane()->getEdge() != &ego->getLane()->getEdge();
+                                if (agap > 0 && differentEdge) {
+                                    // Only if ego overlaps we treat v as if it were a real follower
+                                    // Otherwise we ignore it and look for another follower
+                                    if (!getOppositeLeaders) {
+                                        // even if the vehicle is not a real
+                                        // follower, it still forms a real
+                                        // obstruction in opposite direction driving
+                                        v = firstFront[i];
+                                        if (v != nullptr && v != ego) {
+                                            agap = (*it).length - v->getPositionOnLane() + backOffset - v->getVehicleType().getMinGap();
+                                        } else {
+                                            v = nullptr;
+                                        }
+                                    }
+                                } else if (differentEdge && result.hasVehicle(v)) {
+                                    // ignore this vehicle as it was already seen on another lane
+                                    agap = 0;
+                                }
+                            } else {
+                                if (next->getBidiLane() != nullptr && v->isBidiOn(next)) {
+                                    agap = v->getPositionOnLane() + backOffset - v->getVehicleType().getLengthWithGap();
+                                } else {
+                                    agap = (*it).length - v->getPositionOnLane() + backOffset - v->getVehicleType().getMinGap();
+                                }
+                                if (!(*it).viaLink->havePriority() && std::find(egoFurther.begin(), egoFurther.end(), &(*it).lane->getEdge()) == egoFurther.end()
+                                        && ego->isOnRoad() // during insertion, this can lead to collisions because ego's further lanes are not set (see #3053)
+                                        && !ego->getLaneChangeModel().isOpposite()
+                                        && v->getSpeed() < SUMO_const_haltingSpeed
+                                   ) {
+                                    // if v is stopped on a minor side road it should not block lane changing
+                                    agap = MAX2(agap, 0.0);
+                                }
                             }
+                            result.addFollower(v, ego, agap, 0, i);
 #ifdef DEBUG_CONTEXT
                             if (DEBUG_COND2(ego)) {
-                                std::cout << "    agap1=" << agap << "\n";
+                                std::cout << " (2) added veh=" << Named::getIDSecure(v) << " agap=" << agap << " next=" << next->getID() << " result=" << result.toString() << "\n";
                             }
 #endif
-                            const bool differentEdge = &v->getLane()->getEdge() != &ego->getLane()->getEdge();
-                            if (agap > 0 && differentEdge) {
-                                // Only if ego overlaps we treat v as if it were a real follower
-                                // Otherwise we ignore it and look for another follower
-                                if (!getOppositeLeaders) {
-                                    // even if the vehicle is not a real
-                                    // follower, it still forms a real
-                                    // obstruction in opposite direction driving
-                                    v = firstFront[i];
-                                    if (v != nullptr && v != ego) {
-                                        agap = (*it).length - v->getPositionOnLane() + backOffset - v->getVehicleType().getMinGap();
-                                    } else {
-                                        v = nullptr;
-                                    }
-                                }
-                            } else if (differentEdge && result.hasVehicle(v)) {
-                                // ignore this vehicle as it was already seen on another lane
-                                agap = 0;
-                            }
-                        } else {
-                            if (next->getBidiLane() != nullptr && v->isBidiOn(next)) {
-                                agap = v->getPositionOnLane() + backOffset - v->getVehicleType().getLengthWithGap();
-                            } else {
-                                agap = (*it).length - v->getPositionOnLane() + backOffset - v->getVehicleType().getMinGap();
-                            }
-                            if (!(*it).viaLink->havePriority() && std::find(egoFurther.begin(), egoFurther.end(), &(*it).lane->getEdge()) == egoFurther.end()
-                                    && ego->isOnRoad() // during insertion, this can lead to collisions because ego's further lanes are not set (see #3053)
-                                    && !ego->getLaneChangeModel().isOpposite()
-                                    && v->getSpeed() < SUMO_const_haltingSpeed
-                               ) {
-                                // if v is stopped on a minor side road it should not block lane changing
-                                agap = MAX2(agap, 0.0);
-                            }
                         }
-                        result.addFollower(v, ego, agap, 0, i);
-#ifdef DEBUG_CONTEXT
-                        if (DEBUG_COND2(ego)) {
-                            std::cout << " (2) added veh=" << Named::getIDSecure(v) << " agap=" << agap << " next=" << next->getID() << " result=" << result.toString() << "\n";
-                        }
-#endif
                     }
                 }
                 if ((*it).length < searchDist) {

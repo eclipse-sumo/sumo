@@ -1,0 +1,2 @@
+-n net2.net.xml --gtfs gtfs.zip --date 20201111 --modes bus --bulk-prefix "" --radius 500
+--merged-csv-output merged.csv tools/import/gtfs/gtfs2pt.py

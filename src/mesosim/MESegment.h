@@ -213,6 +213,16 @@ public:
     /// @brief update entry blockTime for all queues
     virtual void updateEntryBlockTime(SUMOTime /*time*/) {}
 
+    /** @brief Returns the minimum distance between the segment end and the front of a queued vehicle (for position interpolation)
+     *
+     * @param[in] qIdx The queue of the vehicle
+     * @param[in] lengthAhead The total length (with gaps) of the vehicles ahead in the queue
+     * @param[in] time The current time
+     */
+    virtual double getMinDistanceToEnd(int /*qIdx*/, double /*lengthAhead*/, SUMOTime /*time*/) const {
+        return 0.;
+    }
+
     /// @brief model specific queue state (e.g. the gap times of meso-ltm) for saving / loading
     virtual std::string getQueueExtraState(int /*qIdx*/) const {
         return "";
@@ -363,7 +373,9 @@ public:
      * @param[in] tlsPenalty Whether the link should be returned for computing tlsPenalty
      * @return The link to use or 0 without junction control
      */
-    MSLink* getLink(const MEVehicle* veh, bool tlsPenalty = false) const;
+    MSLink* getLink(const MEVehicle* veh, bool tlsPenalty = false) const {
+        return myJunctionControl || tlsPenalty ? findLink(veh) : nullptr;
+    }
 
     /** @brief Returns whether the vehicle may use the next link
      *
@@ -415,7 +427,7 @@ public:
     void setSpeed(double newSpeed, SUMOTime currentTime, double jamThresh = DO_NOT_PATCH_JAM_THRESHOLD, int qIdx = -1);
 
     /// @brief Update queued vehicles after a class speed changes on their lane.
-    void updateClassSpeed(const MSLane& lane, SUMOVehicleClass vClass, SUMOTime currentTime);
+    void updateClassSpeed(const MSLane& lane, SUMOVehicleClass vClass, SUMOTime currentTime, const double* previousRestriction);
 
     /** @brief Returns the (planned) time at which the next vehicle leaves this segment
      * @return The time the vehicle thinks it leaves
@@ -537,10 +549,8 @@ public:
     /// @brief called when permissions change due to Rerouter or TraCI
     void updatePermissions();
 
-    /// @brief whether the traffic light should use normal junction control despite penalty options
-    void overrideTLSPenalty() {
-        myTLSPenalty = false;
-    }
+    /// @brief Update penalty use based on the edge type and the active signal program.
+    void updateTLSPenalty(const MesoEdgeType& edgeType, bool overridePenalty = false);
 
     void setStartOffset(double offset) {
         myStartOffset = offset;
@@ -564,7 +574,8 @@ protected:
 
     void setSpeedForQueue(double newSpeed, SUMOTime currentTime,
                           SUMOTime blockTime, const std::vector<MEVehicle*>& vehs,
-                          const MSLane* lane = nullptr, SUMOVehicleClass vClass = SVC_IGNORING);
+                          const MSLane* lane = nullptr, SUMOVehicleClass vClass = SVC_IGNORING,
+                          const double* previousRestriction = nullptr);
 
     /** @brief compute the new arrival time when switching speed
      */
@@ -707,4 +718,7 @@ private:
 
     /// @brief constructor for dummy segment
     MESegment(const std::string& id);
+
+    /// @brief Select the connection to the next route edge.
+    MSLink* findLink(const MEVehicle* veh) const;
 };
