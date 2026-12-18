@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "sumo/tools/route/sort_routes.py", line 184, in <module>
+    main()
+  File "sumo/tools/route/sort_routes.py", line 176, in main
+    for line in routefile:
+  File "/usr/lib/python3.12/encodings/ascii.py", line 26, in decode
+    return codecs.ascii_decode(input, self.errors)[0]
+UnicodeDecodeError: 'ascii' codec can't decode byte 0xc3 in position 47: ordinal not in range(128)

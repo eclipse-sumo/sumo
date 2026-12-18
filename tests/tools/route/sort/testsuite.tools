@@ -12,3 +12,6 @@ person_plans
 
 # write gzip-compressed sorted routes
 gzip_output
+
+# Preserve input encoding in both compressed sorting modes.
+gzip_unicode
