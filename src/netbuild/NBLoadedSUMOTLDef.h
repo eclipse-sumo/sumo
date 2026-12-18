@@ -25,6 +25,7 @@
 #include <vector>
 #include <string>
 #include <set>
+#include <utility>
 #include "NBNode.h"
 #include "NBEdgeCont.h"
 #include "NBTrafficLightDefinition.h"
@@ -91,8 +92,9 @@ public:
 
     /** @brief patches signal plans by modifying lane indices
      * with the given offset, only indices with a value above threshold are modified
+     * @param[in] incoming Whether the affected lane is on the incoming edge
      */
-    void shiftTLConnectionLaneIndex(NBEdge* edge, int offset, int threshold = -1);
+    void shiftTLConnectionLaneIndex(NBEdge* edge, int offset, int threshold, bool incoming);
 
     /** @brief Adds a phase to the logic
      * the new phase is inserted at the end of the list of already added phases
@@ -219,8 +221,8 @@ private:
     /// @brief repair the plan if controlled nodes received pedestrian crossings
     void patchIfCrossingsAdded();
 
-    /// @brief set of edges with shifted lane indices (to avoid shifting twice)
-    std::set<NBEdge*> myShifted;
+    /// @brief set of edge/direction pairs with shifted lane indices
+    std::set<std::pair<NBEdge*, bool>> myShifted;
 
     /// @brief whether the logic must be reconstructed
     bool myReconstructAddedConnections;

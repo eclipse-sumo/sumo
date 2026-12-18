@@ -1526,7 +1526,7 @@ NBEdge::removeFromConnections(NBEdge* toEdge, int fromLane, int toLane, bool try
                         for (NBConnectionVector::iterator tlcon = (*it)->getControlledLinks().begin(); tlcon != (*it)->getControlledLinks().end(); ++tlcon) {
                             NBConnection& tc = *tlcon;
                             if (tc.getTo() == c.toEdge && tc.getFromLane() == c.fromLane && tc.getToLane() == c.toLane) {
-                                tc.shiftLaneIndex(this, -1);
+                                tc.shiftLaneIndex(this, -1, -1, true);
                             }
                         }
                     }
@@ -4270,8 +4270,8 @@ NBEdge::addLane(int index, bool recomputeShape, bool recomputeConnections, bool 
                 }
             }
         }
-        myFrom->shiftTLConnectionLaneIndex(this, +1, index - 1);
-        myTo->shiftTLConnectionLaneIndex(this, +1, index - 1);
+        myFrom->shiftTLConnectionLaneIndex(this, +1, index - 1, false);
+        myTo->shiftTLConnectionLaneIndex(this, +1, index - 1, true);
     }
 }
 
@@ -4848,8 +4848,8 @@ NBEdge::addRestrictedLane(double width, SUMOVehicleClass vclass) {
     for (EdgeVector::const_iterator it = incoming.begin(); it != incoming.end(); ++it) {
         (*it)->shiftToLanesToEdge(this, 1);
     }
-    myFrom->shiftTLConnectionLaneIndex(this, 1);
-    myTo->shiftTLConnectionLaneIndex(this, 1);
+    myFrom->shiftTLConnectionLaneIndex(this, 1, -1, false);
+    myTo->shiftTLConnectionLaneIndex(this, 1, -1, true);
     computeLaneShapes();
 }
 
@@ -4871,8 +4871,8 @@ NBEdge::restoreRestrictedLane(SUMOVehicleClass vclass, std::vector<NBEdge::Lane>
         (*it)->shiftToLanesToEdge(this, 0);
     }
     // Shift TL conections
-    myFrom->shiftTLConnectionLaneIndex(this, 0);
-    myTo->shiftTLConnectionLaneIndex(this, 0);
+    myFrom->shiftTLConnectionLaneIndex(this, 0, -1, false);
+    myTo->shiftTLConnectionLaneIndex(this, 0, -1, true);
     computeLaneShapes();
 }
 

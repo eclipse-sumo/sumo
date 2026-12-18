@@ -242,10 +242,10 @@ NBConnection::getToLane() const {
 
 
 void
-NBConnection::shiftLaneIndex(NBEdge* edge, int offset, int threshold) {
-    if (myFrom == edge && myFromLane > threshold) {
+NBConnection::shiftLaneIndex(NBEdge* edge, int offset, int threshold, bool incoming) {
+    if (incoming && myFrom == edge && myFromLane > threshold) {
         myFromLane += offset;
-    } else if (myTo == edge && myToLane > threshold) {
+    } else if (!incoming && myTo == edge && myToLane > threshold) {
         myToLane += offset;
     }
 }
