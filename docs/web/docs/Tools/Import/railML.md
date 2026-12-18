@@ -45,6 +45,7 @@ Use `--detectors` to also write [instant induction loops](../../Simulation/Outpu
 
 Infrastructure markers use different colors by kind. Switches, crossings, and main and combined signals use smaller, muted markers because they are also represented in the network.
 Names of railML elements that become network nodes are retained as node names.
+Track ends with an `openEnd` are marked as outer network fringe. Buffer stops instead get a `buffer_stop` node parameter and a POI with their track, node, position, and available metadata.
 
 The importer converts tracks to rail edges and builds train stops from cross sections that reference an operational control point (OCP) of type `station` or `stoppingPoint`. Use `--waypoints` to include block posts. The default stop length is 200 m. Set `--stop-length` to use another default. The forward stop ID is `track@ocp` and the reverse stop ID is `-track@ocp`.
 

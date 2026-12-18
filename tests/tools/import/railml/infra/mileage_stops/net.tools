@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-17T11:24:43.076994+01:00 by Eclipse SUMO netconvert v1_29_0+0597-7a0ae24c7f6
+<!-- generated on 2026-12-17T13:57:21.107854+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -77,16 +77,16 @@
         <lane id="noise_0" index="0" allow="rail" speed="13.89" length="1000.00" shape="0.00,200.00 1000.30,200.00"/>
     </edge>
 
-    <junction id="begin" type="priority" x="1000.00" y="0.00" incLanes="-jump.500_0" intLanes=":begin_0_0" shape="1000.00,1.60 1000.00,-1.60 1000.00,1.60 1000.00,-1.60">
+    <junction id="begin" type="priority" x="1000.00" y="0.00" incLanes="-jump.500_0" intLanes=":begin_0_0" shape="1000.00,1.60 1000.00,-1.60 1000.00,1.60 1000.00,-1.60" fringe="outer">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="end" type="priority" x="2000.00" y="0.00" incLanes="jump.500_0" intLanes=":end_0_0" shape="2000.00,-1.60 2000.00,1.60 2000.00,-1.60 2000.00,1.60">
+    <junction id="end" type="priority" x="2000.00" y="0.00" incLanes="jump.500_0" intLanes=":end_0_0" shape="2000.00,-1.60 2000.00,1.60 2000.00,-1.60 2000.00,1.60" fringe="outer">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="nbegin" type="priority" x="0.00" y="200.00" incLanes="-noise_0" intLanes=":nbegin_0_0" shape="0.00,201.60 0.00,198.40 0.00,201.60 0.00,198.40">
+    <junction id="nbegin" type="priority" x="0.00" y="200.00" incLanes="-noise_0" intLanes=":nbegin_0_0" shape="0.00,201.60 0.00,198.40 0.00,201.60 0.00,198.40" fringe="outer">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="nend" type="priority" x="1000.30" y="200.00" incLanes="noise_0" intLanes=":nend_0_0" shape="1000.30,198.40 1000.30,201.60 1000.30,198.40 1000.30,201.60">
+    <junction id="nend" type="priority" x="1000.30" y="200.00" incLanes="noise_0" intLanes=":nend_0_0" shape="1000.30,198.40 1000.30,201.60 1000.30,198.40 1000.30,201.60" fringe="outer">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="reverse" type="priority" x="1500.00" y="0.00" incLanes="-jump_0 jump_0" intLanes=":reverse_0_0 :reverse_1_0" shape="1500.00,1.60 1500.00,-1.60 1500.00,1.60">

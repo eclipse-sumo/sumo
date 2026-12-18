@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-17 13:49:05.737507 by Eclipse SUMO railml_importInfrastructure.py v1.29.0-0000000000
+<configuration>
+    <output-basename value="out"/>
+    <no-geo value="True"/>
+    <infile value="input.railml"/>
+    <no-validate value="True"/>
+</configuration>
+-->
+
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="a" from="aBegin" to="aEnd" shape="100.0,0.0 200.0,0.0" type="None" routingType="2" distance="100.0" length="100.0">
+    </edge>
+    <edge id="-a" from="aEnd" to="aBegin" shape="200.0,0.0 100.0,0.0" type="None" routingType="2" distance="-200.0" length="100.0">
+    </edge>
+    <edge id="b" from="aEnd" to="bEnd" shape="200.0,0.0 300.0,0.0" type="None" routingType="2" distance="200.0" length="100.0">
+    </edge>
+    <edge id="-b" from="bEnd" to="aEnd" shape="300.0,0.0 200.0,0.0" type="None" routingType="2" distance="-300.0" length="100.0">
+    </edge>
+    <edge id="c" from="cBegin" to="cEnd" shape="100.0,200.0 200.0,200.0" type="None" routingType="2" distance="100.0" length="100.0">
+    </edge>
+    <edge id="-c" from="cEnd" to="cBegin" shape="200.0,200.0 100.0,200.0" type="None" routingType="2" distance="-200.0" length="100.0">
+    </edge>
+    <edge id="d" from="dBegin" to="dEnd" shape="100.0,400.0 200.0,400.0" type="None" routingType="2" distance="100.0" length="100.0">
+    </edge>
+    <edge id="-d" from="dEnd" to="dBegin" shape="200.0,400.0 100.0,400.0" type="None" routingType="2" distance="-200.0" length="100.0">
+    </edge>
+</edges>

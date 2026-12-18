@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-16T20:52:54.258012+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<!-- generated on 2026-12-17T13:57:13.362542+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -54,9 +54,11 @@
 
     <junction id="begin" type="priority" x="0.00" y="4.51" incLanes="-tr_0" intLanes=":begin_0_0" shape="0.04,6.11 -0.04,2.91 0.04,6.11 -0.04,2.91">
         <request index="0" response="0" foes="0" cont="0"/>
+        <param key="buffer_stop" value="true"/>
     </junction>
     <junction id="end" type="priority" x="412.17" y="217.94" incLanes="tr_0" intLanes=":end_0_0" shape="413.33,216.83 411.01,219.05 413.33,216.83 411.01,219.05">
         <request index="0" response="0" foes="0" cont="0"/>
+        <param key="buffer_stop" value="true"/>
     </junction>
 
     <connection from="-tr" to="tr" fromLane="0" toLane="0" speed="0.10" via=":begin_0_0" dir="t" state="M"/>

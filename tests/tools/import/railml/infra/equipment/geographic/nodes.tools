@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11 16:26:37.776261 by Eclipse SUMO railml_importInfrastructure.py v0.0.0
+<!-- generated on 2026-12-17 13:57:13.200889 by Eclipse SUMO railml_importInfrastructure.py v1.29.0-0000000000
 <configuration>
-    <infile value="input_data.xml"/>
     <output-basename value="out"/>
+    <infile value="input.railml"/>
     <no-validate value="True"/>
 </configuration>
 -->
 
 <nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
-    <node id="begin" x="13.4" y="52.5"/>
-    <node id="end" x="13.406" y="52.502"/>
+    <node id="begin" x="13.4" y="52.5">
+        <param key="buffer_stop" value="true"/>
+    </node>
+    <node id="end" x="13.406" y="52.502">
+        <param key="buffer_stop" value="true"/>
+    </node>
 </nodes>

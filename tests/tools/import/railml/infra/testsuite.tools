@@ -23,6 +23,9 @@ mileage_changes
 # tunnels and track equipment annotations
 equipment
 
+# open ends and buffer stops have distinct junction and marker semantics
+track_ends
+
 # induction loops for railML train detectors
 detectors
 

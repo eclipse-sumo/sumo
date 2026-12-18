@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+    <infrastructure id="infra">
+        <tracks>
+            <track id="a">
+                <trackTopology>
+                    <trackBegin id="aBegin" pos="0" absPos="100">
+                        <bufferStop id="bufferBegin" name="West &amp; siding" description="Start"/>
+                    </trackBegin>
+                    <trackEnd id="aEnd" pos="100" absPos="200">
+                        <connection id="aConnection" ref="bConnection"/>
+                    </trackEnd>
+                </trackTopology>
+                <trackElements>
+                    <geoMappings>
+                        <geoMapping pos="0"><geoCoord coord="52.5 13.4" epsgCode="EPSG:4326"/></geoMapping>
+                        <geoMapping pos="100"><geoCoord coord="52.5 13.401" epsgCode="EPSG:4326"/></geoMapping>
+                    </geoMappings>
+                </trackElements>
+            </track>
+            <track id="b">
+                <trackTopology>
+                    <trackBegin id="bBegin" pos="0" absPos="200">
+                        <connection id="bConnection" ref="aConnection"/>
+                    </trackBegin>
+                    <trackEnd id="bEnd" pos="100" absPos="300"><openEnd id="openEnd"/></trackEnd>
+                </trackTopology>
+                <trackElements>
+                    <geoMappings>
+                        <geoMapping pos="0"><geoCoord coord="52.5 13.401" epsgCode="EPSG:4326"/></geoMapping>
+                        <geoMapping pos="100"><geoCoord coord="52.5 13.402" epsgCode="EPSG:4326"/></geoMapping>
+                    </geoMappings>
+                </trackElements>
+            </track>
+            <track id="c">
+                <trackTopology>
+                    <trackBegin id="cBegin" pos="0" absPos="100"><openEnd id="openBegin"/></trackBegin>
+                    <trackEnd id="cEnd" pos="100" absPos="200"><bufferStop id="bufferEnd"/></trackEnd>
+                </trackTopology>
+                <trackElements>
+                    <geoMappings>
+                        <geoMapping pos="0"><geoCoord coord="52.501 13.4" epsgCode="EPSG:4326"/></geoMapping>
+                        <geoMapping pos="100"><geoCoord coord="52.501 13.401" epsgCode="EPSG:4326"/></geoMapping>
+                    </geoMappings>
+                </trackElements>
+            </track>
+            <track id="d">
+                <trackTopology>
+                    <trackBegin id="dBegin" pos="0" absPos="100"/>
+                    <trackEnd id="dEnd" pos="100" absPos="200"/>
+                </trackTopology>
+                <trackElements>
+                    <geoMappings>
+                        <geoMapping pos="0"><geoCoord coord="52.502 13.4" epsgCode="EPSG:4326"/></geoMapping>
+                        <geoMapping pos="100"><geoCoord coord="52.502 13.401" epsgCode="EPSG:4326"/></geoMapping>
+                    </geoMappings>
+                </trackElements>
+            </track>
+        </tracks>
+    </infrastructure>
+</railml>
