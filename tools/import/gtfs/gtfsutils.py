@@ -740,7 +740,13 @@ def get_merged_data(options, idOrigins=None):
 
 
 def readMergedFeeds(options):
-    return [_get_merged_feed(options, filename) for filename in options.gtfs.split(',')]
+    return [_get_merged_feed(options, filename) for filename in gtfs_filenames(options.gtfs)]
+
+
+def gtfs_filenames(value):
+    if ',' not in value or os.path.isfile(value):
+        return [value]
+    return value.split(',')
 
 
 def _get_merged_feed(options, filename):
