@@ -3,8 +3,14 @@ geo_element_positions
 
 mileage_direction
 
+# measured elevations at geographic mapping points
+geo_elevations
+
 # road geometry at an oblique level crossing
 level_crossing_angle
+
+# level crossing that is missing in the visualization
+vis_missing_element
 
 timetable_stop_types
 
@@ -46,6 +52,9 @@ speed_redundant
 # speed changes without a direction are skipped with a warning
 speed_change_direction
 
+# speed levels (infraAttributes profileRef) are ignored without --train-category, vMax is used
+speed_profile_vmax
+
 # special characters in names and descriptions are escaped
 xml_escape
 
@@ -56,6 +65,9 @@ maindir
 
 # switches and crossings within a track get explicit connections
 mid_track_connections
+
+# declared switch speeds apply to both traversals of the connection
+switch_connection_speed
 
 # connections with passable="false" at a simple crossing are not used, the other track passes straight
 crossing_not_passable
@@ -92,3 +104,6 @@ speed_inherit_end
 
 # kmDir of stops follows the kilometrage direction of their section, rounding noise is no kilometrage jump
 mileage_stops
+
+# Keep roads at the elevation of the generated rail crossing
+geo_level_crossing
