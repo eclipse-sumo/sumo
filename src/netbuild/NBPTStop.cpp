@@ -288,10 +288,13 @@ NBPTStop::findLaneAndComputeBusStopExtent(const NBEdge* edge) {
                             endOffset = MAX2(endOffset, offset);
                         }
                     }
-                    if ((endOffset - startOffset) * scale > POSITION_EPS) {
+                    const double projectedLength = (endOffset - startOffset) * scale;
+                    // Keep the nominal length when only a short end of the platform overlaps the lane.
+                    if (projectedLength > POSITION_EPS
+                            && (projectedLength >= myPTStopLength
+                                || shape.nearest_offset_to_point2D(platform->getPos(), true) >= 0)) {
                         myStartPos = startOffset * scale;
                         myEndPos = endOffset * scale;
-                        myPTStopLength = myEndPos - myStartPos;
                         return true;
                     }
                 }
