@@ -453,6 +453,10 @@ MSEdge::rebuildAllowedLanes(const bool onInit, bool updateVehicles) {
             }
             pred->rebuildAllowedTargets(updateVehicles);
         }
+        // A network loaded without restrictions can acquire them during simulation.
+        if (myMinimumPermissions != SVCAll) {
+            MSNet::getInstance()->setPermissionsFound();
+        }
     }
 }
 
