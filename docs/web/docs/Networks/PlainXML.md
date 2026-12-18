@@ -452,6 +452,7 @@ Let's list an edge's attributes again:
 | speed          | float                                 | The maximum speed allowed on the edge in m/s; must be a floating point number (see also "Using Edges' maximum Speed Definitions in km/h")  |
 | priority       | int                                   | The priority of the edge. Used for [\#Right-of-way](#right-of-way)-computation            |
 | length         | float                                 | The length of the edge in meter                                                     |
+| curvature      | float                                 | Explicit curvature in inverse metres for [rail curve resistance](../Simulation/Railways.md#curve_resistance). Zero uses the edge geometry. |
 | shape          | List of positions; each position is encoded in x,y or x,y,z in meters (do not separate the numbers with a space\!). | If the shape is given it should start and end with the positions of the from-node and to-node. Alternatively it can also start and end with the position where the edge leaves or enters the junction shape. This gives some control over the final junction shape. When using the option **--plain.extend-edge-shape** it is sufficient to supply inner geometry points and extend the shape with the starting and ending node positions automatically |
 | spreadType     | enum ( "right", "center", "roadCenter") | The description of how to compute lane geometry from edge geometry. See [SpreadType](#spreadtype)  |
 | allow          | list of vehicle classes               | List of permitted vehicle classes (see [access permissions](#road_access_permissions_allow_disallow))|
@@ -686,11 +687,18 @@ The definition of a split uses the following attributes:
 | **pos**                                    | float                   | The position along the edge at which the split shall be done (in m); if a negative position is given, the split is inserted counting from the end of the edge |
 | lanes                                      | list of lane ids (ints) | Information which lanes should exist after the split      |
 | speed                                      | float                   | The speed in m/s after the split position                 |
+| distance                                   | float                   | Kilometrage at the start of the edge after the split (see [edge distance](#edge_descriptions)) |
+| curvature                                  | float                   | Explicit curvature in inverse metres after the split (zero uses edge geometry) |
+| grade                                      | float                   | Signed slope percentage after the split (positive is uphill) |
 | id                                         | id (string)             | The id of the newly created node. IDs of existing nodes may also be used. (by default the id is generated from the edge id and *pos*                          |
 | idBefore                                   | id (string)             | The id of the edge before the split (defaults to the original id)   |
 | idAfter                                    | id (string)             | The id of the edge after the split (defaults to <origID.pos\>)       |
 | offset                                     | float                   | Extra sideways shift to be applied to the edge after the split     |
 | type, tl, tlType, shape, radius, keepClear |                         | see [\#Node_Descriptions](#node_descriptions)                          |
+
+If omitted, curvature and grade are inherited from the preceding edge segment.
+Distance follows the usual split behavior: a nonzero distance advances by the
+segment length, while zero remains zero.
 
 ## Roundabouts
 
@@ -931,6 +939,8 @@ Here, a connection from the edge's "*<FROM_EDGE_ID\>*" lane with the number *<IN
 | length  | float    |    | set a [custom length](../Simulation/Distances.md#length-geometry-mismatch) for this connection |
 | indirect | bool    | false | declare an indirect (two-step) turning movement (affects geometry and right-of-way) |
 | type | string    |  | set custom edgeType for applying [vClass-specific speed limits](#vehicle-class_specific_speed_limits) |
+
+Connection permissions are also respected when the network has no internal links or SUMO is run with **--no-internal-links**.
 
 ### Deleting connections
 

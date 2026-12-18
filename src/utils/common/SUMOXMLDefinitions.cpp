@@ -705,6 +705,7 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::attrs[] = {
     { "length",                 SUMO_ATTR_LENGTH },
     { "bidi",                   SUMO_ATTR_BIDI },
     { "routingType",            SUMO_ATTR_ROUTINGTYPE },
+    { "curvature",              SUMO_ATTR_CURVATURE },
     // Split
     { "idBefore",               SUMO_ATTR_ID_BEFORE },
     { "idAfter",                SUMO_ATTR_ID_AFTER },
@@ -1185,6 +1186,8 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::attrs[] = {
     { "parking",                SUMO_ATTR_PARKING },
     { "expected",               SUMO_ATTR_EXPECTED },
     { "permitted",              SUMO_ATTR_PERMITTED },
+    { "boardingClasses",        SUMO_ATTR_BOARDING_CLASSES },
+    { "unboardingClasses",      SUMO_ATTR_UNBOARDING_CLASSES },
     { "expectedContainers",     SUMO_ATTR_EXPECTED_CONTAINERS },
     { "index",                  SUMO_ATTR_INDEX },
 

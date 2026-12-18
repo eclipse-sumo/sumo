@@ -18,6 +18,7 @@
 # This script installs all standard SUMO dependencies (without OpenSceneGraph and ffmpeg)
 # on macOS and some standard Linux distros. It tries not to ask any questions and messes
 # directly with your system so it is most useful in an isolated environment (container / CI).
+# On Debian and Ubuntu, arguments add packages to the initial APT install.
 
 FOX_VERSION=1.6.59
 JUPEDSIM_VERSION=1.4.3
@@ -59,7 +60,7 @@ case "$ID" in
         else
             mapfile -t build_packages < "$SCRIPT_DIR/build_req_deb.txt"
         fi
-        retry apt-get -y install curl "${build_packages[@]}"
+        retry apt-get -y install curl "${build_packages[@]}" "$@"
         apt-get install -y libboost-process-dev || true
         # Adding parquet support libraries
         retry curl -fLOs https://packages.apache.org/artifactory/arrow/$(lsb_release --id --short | tr 'A-Z' 'a-z')/apache-arrow-apt-source-latest-$(lsb_release --codename --short).deb
