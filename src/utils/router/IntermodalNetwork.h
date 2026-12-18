@@ -23,6 +23,7 @@
 #include <config.h>
 
 #include <string>
+#include <tuple>
 #include <vector>
 #include <algorithm>
 #include <assert.h>
@@ -32,6 +33,7 @@
 #include <utils/common/ToString.h>
 #include <utils/geom/Position.h>
 #include <utils/vehicle/SUMOVehicleParameter.h>
+#include <utils/vehicle/SUMOVTypeParameter.h>
 #include "AccessEdge.h"
 #include "CarEdge.h"
 #include "IntermodalEdge.h"
@@ -682,25 +684,24 @@ public:
                     lastUntil = stop.until;
                 }
             }
-        } else if (addStops != nullptr) {
-            // stops are part of a stand-alone route. until times are offsets from vehicle departure
-            for (const SUMOVehicleParameter::Stop& stop : *addStops) {
-                if (myStopConnections.count(stop.busstop) > 0) {
-                    // compute stop times for the first vehicle
-                    const SUMOTime newUntil = stop.until + pars.depart;
-                    if (newUntil >= lastUntil) {
-                        validStops.push_back(stop);
-                        validStops.back().until = newUntil;
-                        lastUntil = newUntil;
-                    } else {
-                        WRITE_WARNINGF(TL("Ignoring unordered stop at '%' until % for vehicle '%'."), stop.busstop, time2string(stop.until), pars.id);
+        } else {
+            if (addStops != nullptr) {
+                // Stops from a stand-alone route have times relative to the vehicle's departure.
+                for (const SUMOVehicleParameter::Stop& stop : *addStops) {
+                    if (myStopConnections.count(stop.busstop) > 0) {
+                        const SUMOTime newUntil = stop.until + pars.depart;
+                        if (newUntil >= lastUntil) {
+                            validStops.push_back(stop);
+                            validStops.back().until = newUntil;
+                            lastUntil = newUntil;
+                        } else {
+                            WRITE_WARNINGF(TL("Ignoring unordered stop at '%' until % for vehicle '%'."), stop.busstop, time2string(stop.until), pars.id);
+                        }
                     }
                 }
             }
-        }
-        if (boundedSchedule == nullptr) {
             for (const SUMOVehicleParameter::Stop& stop : pars.stops) {
-                // stops are part of the vehicle until times are absolute times for the first vehicle
+                // Stops from the vehicle have absolute times for the first vehicle.
                 if (myStopConnections.count(stop.busstop) > 0 && stop.until >= lastUntil) {
                     validStops.push_back(stop);
                     lastUntil = stop.until;
@@ -714,21 +715,55 @@ public:
             return;
         }
 
-        typename std::vector<_PTEdge*>& lineEdges = myPTLines[pars.line];
+        const bool restricted = std::any_of(validStops.begin(), validStops.end(), [](const SUMOVehicleParameter::Stop& stop) {
+            return stop.boardingClasses != SVCAll || stop.unboardingClasses != SVCAll;
+        });
+        const auto servesStop = [&servedStops](size_t index) {
+            return servedStops.empty() || servedStops[index];
+        };
+        const auto servesLeg = [&servesStop](size_t index) {
+            return servesStop(index) && servesStop(index + 1);
+        };
+        PassengerStopPattern stopPattern;
+        if (restricted) {
+            stopPattern.reserve(validStops.size());
+            const SUMOTime firstDeparture = validStops.front().until;
+            // Through riders can only share a graph when services offer the same legs and running times.
+            for (size_t index = 0; index < validStops.size(); ++index) {
+                const auto& stop = validStops[index];
+                stopPattern.emplace_back(stop.busstop, stop.boardingClasses, stop.unboardingClasses,
+                                         stop.until - firstDeparture, servesStop(index));
+            }
+        }
+        typename std::vector<_PTEdge*>& lineEdges = myPTLines[std::make_pair(pars.line, stopPattern)];
         const bool newLine = lineEdges.empty();
         if (newLine) {
             _IntermodalEdge* lastStop = nullptr;
+            _PTEdge* previousRide = nullptr;
+            const int pattern = restricted ? myNumericalID : -1;
+            SVCPermissions previousBoarding = SVCAll;
             Position lastPos;
-            for (const SUMOVehicleParameter::Stop& s : validStops) {
-                _IntermodalEdge* currStop = myStopConnections[s.busstop];
-                Position stopPos = E::getStopPosition(s);
+            for (const SUMOVehicleParameter::Stop& stop : validStops) {
+                _IntermodalEdge* currStop = myStopConnections[stop.busstop];
+                const Position stopPos = E::getStopPosition(stop);
                 if (lastStop != nullptr) {
-                    _PTEdge* const newEdge = new _PTEdge(s.busstop, myNumericalID++, lastStop, currStop->getEdge(), pars.line, lastPos.distanceTo(stopPos));
+                    const std::string id = pattern < 0 ? stop.busstop : stop.busstop + ":" + toString(pattern);
+                    _PTEdge* const newEdge = new _PTEdge(id, myNumericalID++, lastStop, currStop, pars.line, lastPos.distanceTo(stopPos), pattern);
                     addEdge(newEdge);
-                    lastStop->addSuccessor(newEdge);
-                    newEdge->addSuccessor(currStop);
+                    if (!restricted || servesLeg(lineEdges.size())) {
+                        connectPassengerAccess(lastStop, newEdge, previousBoarding);
+                        connectPassengerAccess(newEdge, currStop, stop.unboardingClasses);
+                        if (restricted && previousRide != nullptr) {
+                            // Riders who remain aboard bypass passenger access at this stop.
+                            previousRide->addSuccessor(newEdge);
+                        }
+                        previousRide = newEdge;
+                    } else {
+                        previousRide = nullptr;
+                    }
                     lineEdges.push_back(newEdge);
                 }
+                previousBoarding = stop.boardingClasses;
                 lastStop = currStop;
                 lastPos = stopPos;
             }
@@ -741,10 +776,8 @@ public:
                 WRITE_WARNINGF("Different stop for '%' compared to earlier definitions, ignoring schedule.", pars.line);
                 return;
             }
-            typename std::vector<_PTEdge*>::const_iterator lineEdge = lineEdges.begin();
-            typename StopParVector::const_iterator s = validStops.begin() + 1;
-            for (; s != validStops.end(); ++s, ++lineEdge) {
-                if ((*lineEdge)->getSuccessors(SVC_IGNORING)[0] != myStopConnections[s->busstop]) {
+            for (size_t index = 0; index < lineEdges.size(); ++index) {
+                if (lineEdges[index]->getExitStop() != myStopConnections[validStops[index + 1].busstop]) {
                     WRITE_WARNINGF("Different stop for '%' compared to earlier definitions, ignoring schedule.", pars.line);
                     return;
                 }
@@ -758,7 +791,7 @@ public:
             WRITE_WARNINGF("Duplicate schedule for '%' at time=%.", pars.line, time2string(validStops.front().until));
         }
         for (size_t index = 0; index < lineEdges.size(); ++index) {
-            if (boundedSchedule == nullptr || (servedStops[index] && servedStops[index + 1])) {
+            if (servesLeg(index)) {
                 const SUMOTime depart = validStops[index].until;
                 lineEdges[index]->addSchedule(pars.id, depart, pars.repetitionNumber, pars.repetitionOffset,
                                               validStops[index + 1].until - depart);
@@ -915,8 +948,34 @@ private:
     /// @brief retrieve the car edge for the given input edge E
     std::map<const E*, _IntermodalEdge*, ComparatorNumericalIdLess> myCarLookup;
 
-    /// @brief retrieve the public transport edges for the given line
-    std::map<std::string, std::vector<_PTEdge*> > myPTLines;
+    class PassengerAccess : public _IntermodalEdge {
+    public:
+        PassengerAccess(int numericalID, const _IntermodalEdge& from, const _IntermodalEdge& to, SVCPermissions permissions)
+            : _IntermodalEdge(from.getID() + ":" + to.getID(), numericalID, to.getEdge(), "!access", 0),
+              myPermissions(permissions) { }
+
+        bool prohibits(const IntermodalTrip<E, N, V>* const trip) const override {
+            return (trip->pars.vehicleClass & myPermissions) == 0;
+        }
+
+    private:
+        const SVCPermissions myPermissions;
+    };
+
+    void connectPassengerAccess(_IntermodalEdge* from, _IntermodalEdge* to, SVCPermissions permissions) {
+        if (permissions == SVCAll) {
+            from->addSuccessor(to);
+        } else if (permissions != 0) {
+            auto* access = new PassengerAccess(myNumericalID++, *from, *to, permissions);
+            addEdge(access);
+            from->addSuccessor(access);
+            access->addSuccessor(to);
+        }
+    }
+
+    /// @brief Restricted services share a graph when their stops, access, running times, and served calls match.
+    using PassengerStopPattern = std::vector<std::tuple<std::string, SVCPermissions, SVCPermissions, SUMOTime, bool>>;
+    std::map<std::pair<std::string, PassengerStopPattern>, std::vector<_PTEdge*> > myPTLines;
 
     /// @brief retrieve the representing edge for the given stopping place
     std::map<std::string, _IntermodalEdge*> myStopConnections;

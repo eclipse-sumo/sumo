@@ -204,10 +204,10 @@ def main():
     for pr in pulls:
         author = pr["user"]["login"]
         runs = waiting_by_sha.get(pr["head"]["sha"], [])
-        if options.verbose and not stopped:
-            print("PR #%s by %s: %s workflow runs waiting." % (pr["number"], author, len(runs)))
         if not runs:
             continue
+        if options.verbose and not stopped:
+            print("PR #%s by %s: %s workflow runs waiting." % (pr["number"], author, len(runs)))
         waiting += 1
         if author.lower() not in options.allowed:
             continue
@@ -261,5 +261,5 @@ if __name__ == "__main__":
         sys.exit(main())
     except urllib.error.URLError as err:
         # temporary GitHub outage, the next periodic run will try again
-        if '503' not in str(err):
+        if '503' not in str(err) and '502' not in str(err) and 'RemoteDisconnected' not in str(err):
             raise

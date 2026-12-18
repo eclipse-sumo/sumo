@@ -35,6 +35,7 @@ traffic_light_actuated
 
 # handle shape, allow, disallow, type
 attributes
+curvature
 
 # dismiss vclass information
 dismiss-vclasses
@@ -158,3 +159,6 @@ routingType
 
 # see #18154
 join-tram-dist
+
+# load signed edge grades from a SUMO network
+grade

@@ -22,6 +22,7 @@
 /****************************************************************************/
 #pragma once
 #include <config.h>
+#include <optional>
 
 #include <utils/geom/Boundary.h>
 #include <utils/shapes/ShapeHandler.h>
@@ -352,6 +353,7 @@ protected:
     bool myHaveWarnedAboutInvalidTLType;
 
     Parameterised myLastEdgeParameters;
+    std::optional<double> myLastEdgeGrade;
     std::vector<Parameterised*> myLastParameterised;
 
     /// @brief whether the loaded network contains internal lanes

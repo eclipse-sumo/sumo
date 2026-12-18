@@ -41,6 +41,19 @@
 #include <utils/router/IntermodalRouter.h>
 
 
+namespace {
+std::unordered_set<std::string>
+getBoundedLines(const std::vector<SUMOVehicle*>& vehicles) {
+    std::unordered_set<std::string> lines;
+    for (const SUMOVehicle* vehicle : vehicles) {
+        if (static_cast<const MSBaseVehicle*>(vehicle)->getBoundedSchedule() != nullptr) {
+            lines.insert(vehicle->getParameter().line);
+        }
+    }
+    return lines;
+}
+}
+
 // ===========================================================================
 // member method definitions
 // ===========================================================================
@@ -262,12 +275,7 @@ MSVehicleControl::saveState(OutputDevice& out) {
         sortedVehs.push_back(item.second);
     }
     std::sort(sortedVehs.begin(), sortedVehs.end(), ComparatorNumericalIdLess());
-    std::unordered_set<std::string> boundedLines;
-    for (const SUMOVehicle* veh : myPTVehicles) {
-        if (static_cast<const MSBaseVehicle*>(veh)->getBoundedSchedule() != nullptr) {
-            boundedLines.insert(veh->getParameter().line);
-        }
-    }
+    const auto boundedLines = getBoundedLines(myPTVehicles);
     for (SUMOVehicle* veh : sortedVehs) {
         const auto& pars = veh->getParameter();
         const bool saveSchedule = pars.repetitionNumber < 0 && veh->getVClass() != SVC_TAXI
@@ -610,11 +618,17 @@ MSVehicleControl::getTeleportCount() const {
 
 void
 MSVehicleControl::adaptIntermodalRouter(MSTransportableRouter& router) const {
+    const auto boundedLines = getBoundedLines(myPTVehicles);
     for (const SUMOVehicle* const veh : myPTVehicles) {
-        // add single vehicles with line attribute which are not part of a flow
-        ConstMSRoutePtr const route = MSRoute::dictionary(veh->getParameter().routeid);
-        const auto* boundedSchedule = static_cast<const MSBaseVehicle*>(veh)->getBoundedSchedule();
-        router.getNetwork()->addSchedule(veh->getParameter(), route == nullptr ? nullptr : &route->getStops(), boundedSchedule);
+        // Add individually scheduled vehicles with a line attribute.
+        const auto& pars = veh->getParameter();
+        if (boundedLines.count(pars.line) != 0) {
+            const auto* boundedSchedule = static_cast<const MSBaseVehicle*>(veh)->getBoundedSchedule();
+            router.getNetwork()->addSchedule(pars, &veh->getRoute().getStops(), boundedSchedule);
+        } else {
+            const auto route = MSRoute::dictionary(pars.routeid);
+            router.getNetwork()->addSchedule(pars, route == nullptr ? nullptr : &route->getStops());
+        }
     }
 }
 

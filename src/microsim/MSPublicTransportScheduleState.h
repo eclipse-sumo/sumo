@@ -42,13 +42,10 @@ inline std::string write(const MSBaseVehicle& vehicle, bool saveSchedule) {
             return "";
         }
         const auto& pars = vehicle.getParameter();
-        const auto route = MSRoute::dictionary(pars.routeid);
-        if (route != nullptr) {
-            // Stops from the named route are relative to the vehicle's departure.
-            for (const auto& stop : route->getStops()) {
-                fullSchedule.stops.push_back({stop, true});
-                fullSchedule.stops.back().parameters.until += pars.depart;
-            }
+        // Use the resolved route so checkpointing cannot resample a route distribution.
+        for (const auto& stop : vehicle.getRoute().getStops()) {
+            fullSchedule.stops.push_back({stop, true});
+            fullSchedule.stops.back().parameters.until += pars.depart;
         }
         for (const auto& stop : pars.stops) {
             fullSchedule.stops.push_back({stop, true});
@@ -60,7 +57,8 @@ inline std::string write(const MSBaseVehicle& vehicle, bool saveSchedule) {
     for (const auto& call : schedule->stops) {
         const auto& stop = call.parameters;
         state << ' ' << std::quoted(stop.busstop) << ' ' << std::quoted(stop.lane)
-              << ' ' << stop.startPos << ' ' << stop.endPos << ' ' << stop.until << ' ' << call.served;
+              << ' ' << stop.startPos << ' ' << stop.endPos << ' ' << stop.until << ' ' << call.served
+              << ' ' << stop.boardingClasses << ' ' << stop.unboardingClasses;
     }
     return state.str();
 }
@@ -85,7 +83,8 @@ inline std::unique_ptr<BoundedPublicTransportSchedule> read(std::istream& state,
         BoundedPublicTransportSchedule::Stop call;
         auto& stop = call.parameters;
         if (!(state >> std::quoted(stop.busstop) >> std::quoted(stop.lane)
-                >> stop.startPos >> stop.endPos >> stop.until >> call.served)
+                >> stop.startPos >> stop.endPos >> stop.until >> call.served
+                >> stop.boardingClasses >> stop.unboardingClasses)
                 || (stop.busstop != "" && MSLane::dictionary(stop.lane) == nullptr)) {
             throw ProcessError(TL("Invalid public transport stop in vehicle state."));
         }
