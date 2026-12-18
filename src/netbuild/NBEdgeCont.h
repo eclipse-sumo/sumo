@@ -24,6 +24,7 @@
 
 #include <map>
 #include <iostream>
+#include <optional>
 #include <string>
 #include <vector>
 #include <set>
@@ -195,6 +196,12 @@ public:
         double speed = INVALID_DOUBLE;
         /// @brief The friction after this change
         double friction = INVALID_DOUBLE;
+        /// @brief The distance at the start of the edge after this change
+        std::optional<double> distance;
+        /// @brief The curvature after this change
+        std::optional<double> curvature;
+        /// @brief The grade after this change
+        std::optional<double> grade;
         /// @brief The new node that is created for this split
         NBNode* node = nullptr;
         /// @brief The id for the edge before the split
@@ -610,7 +617,7 @@ public:
     void addPrefix(const std::string& prefix);
 
     /// @brief adapt custom lengths of split edges to account for intersection size
-    void fixSplitCustomLength();
+    void fixSplitCustomLength(const std::vector<EdgeVector>& automaticSplits = {});
 
     /// @brief compute all edge angles
     void computeAngles();

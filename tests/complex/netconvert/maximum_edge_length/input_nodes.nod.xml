@@ -9,4 +9,6 @@
     <node id="curve1" x="2400" y="4100"/>
     <node id="rail0" x="0" y="6000"/>
     <node id="rail1" x="600" y="6080"/>
+    <node id="offset0" x="0" y="8000"/>
+    <node id="offset1" x="4000" y="8000"/>
 </nodes>

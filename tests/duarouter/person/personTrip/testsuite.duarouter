@@ -233,3 +233,6 @@ pt_looped_need_transfer2
 # Copy of basic
 max-traveltime
 errors
+
+# Only use services with an allowed origin and destination, including a through-only stop.
+passenger_classes

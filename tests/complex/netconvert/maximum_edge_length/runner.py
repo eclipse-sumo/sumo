@@ -52,7 +52,8 @@ def edge_paths(net, starts):
 
 inputs = ["-n", "input_nodes.nod.xml", "-e", "input_edges.edg.xml"]
 base = convert("base.net.xml", inputs)
-starts = ("road", "return", "short", "loaded", "curve", "eastbound", "westbound")
+starts = ("road", "return", "short", "loaded", "curve", "eastbound", "westbound",
+          "offsetForward", "offsetReverse")
 assert set(starts) == {edge.get("id") for edge in base.findall("edge")}
 limit = ["--max-edge-length", "2000"]
 split = convert("split.net.xml", inputs + limit)
@@ -62,6 +63,7 @@ for start, count in (("road", 2), ("return", 2), ("loaded", 2), ("curve", 3)):
     assert all(abs(float(edge.find("lane").get("length")) - 1500) < 0.02 for edge in paths[start]), start
 assert len(paths["short"]) == 1
 assert paths["road"][0].get("to") == paths["return"][0].get("to")
+assert all(edge.get("routingType") == "narrow" for edge in paths["road"])
 assert len(paths["road"][1].findall("lane")) == 2
 assert all(lane.get("speed") == "20.00" for lane in paths["road"][1].findall("lane"))
 assert "1000.00,-4.00" in paths["road"][0].find("lane").get("shape")
@@ -79,6 +81,22 @@ for direction, first_distance in (("eastbound", 1000), ("westbound", -5800)):
 for forward, backward in zip(paths["eastbound"], reversed(paths["westbound"])):
     assert forward.get("bidi") == backward.get("id")
     assert backward.get("bidi") == forward.get("id")
+offset_forward = paths["offsetForward"]
+offset_reverse = paths["offsetReverse"]
+assert len(offset_forward) == len(offset_reverse) == 3
+for forward, backward in zip(offset_forward, reversed(offset_reverse)):
+    assert forward.get("from") == backward.get("to") and forward.get("to") == backward.get("from")
+    forward_lane = forward.find("lane")
+    backward_lane = backward.find("lane")
+    assert abs(float(forward_lane.get("length")) - 4000 / 3) < 0.02
+    assert abs(float(backward_lane.get("length")) - 4000 / 3) < 0.02
+    assert forward_lane.find("neigh").get("lane") == backward_lane.get("id")
+    assert backward_lane.find("neigh").get("lane") == forward_lane.get("id")
+forward_y = [float(point.split(",")[1])
+             for edge in offset_forward for point in edge.find("lane").get("shape").split()]
+reverse_y = [float(point.split(",")[1])
+             for edge in offset_reverse for point in edge.find("lane").get("shape").split()]
+assert max(forward_y) > 8000 and min(reverse_y) < 8000
 stop_input = inputs + limit + ["--ptstop-files", "input_additional.add.xml",
                                "--ptstop-output.no-bidi", "--ptstop-output"]
 convert("stops.net.xml", stop_input + ["stops.add.xml"])
@@ -101,7 +119,7 @@ for rename in (["--numerical-ids"], ["--prefix.edge", "pre_"],
     lane_ids = {lane.get("id") for lane in renamed.findall("edge/lane")}
     neighbors = {lane.get("id"): lane.find("neigh").get("lane") for lane in renamed.findall("edge/lane")
                  if lane.find("neigh") is not None}
-    assert len(neighbors) == 4
+    assert len(neighbors) == 10
     assert all(neighbors[other] == lane for lane, other in neighbors.items())
     renamed_stops = {stop.get("id"): stop for stop in ElementTree.parse("stops-renamed.add.xml").getroot()}
     assert set(renamed_stops) == set(stops)
