@@ -749,9 +749,9 @@ def resolveEndpoint(cID, con2End, conRefs, endTerminalCon, switchBranchOrientati
     return con2End.get(cID)
 
 
-def getSwitchSpeed(switchSpeeds, *connectionIDs):
-    """Return the most restrictive speed declared for a movement through the switches."""
-    return min((switchSpeeds[cID] for cID in connectionIDs if cID in switchSpeeds), default=None)
+def getSwitchSpeed(switchSpeeds, connectionID, reverseID):
+    """Use the speed from this side of the connection, with the other side as a fallback."""
+    return switchSpeeds.get(connectionID, switchSpeeds.get(reverseID))
 
 
 def writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
@@ -789,9 +789,8 @@ def writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCo
             # the legs of a crossing are only used between the two sides of the crossing
             if (cID in crossingCons or ref in crossingCons) and endA[1] == endB[1]:
                 continue
-            speed = getSwitchSpeed(switchSpeeds, cID, ref)
-            for (_, inA, _), (_, _, outB) in ((a, b), (b, a)):
-                addConnection(inA, outB, speed)
+            addConnection(a[1], b[2], getSwitchSpeed(switchSpeeds, cID, ref))
+            addConnection(b[1], a[2], getSwitchSpeed(switchSpeeds, ref, cID))
         # a simple (switch) crossing at a track end: the tracks linked from the crossing (not passable for a
         # simple crossing) pass straight through the crossing
         for cIDs in crossingThrough:
@@ -880,18 +879,19 @@ def addMidTrackConnections(addConnection, trackEnds, con2End, conRefs, endTermin
             bUpIn, bUpOut, bDownIn, bDownOut = bIn, bOut, bIn, bOut
         aUpIn, aUpOut = a.get('up', (None, None))
         aDownIn, aDownOut = a.get('down', (None, None))
-        speed = getSwitchSpeed(switchSpeeds, cID, ref)
+        forwardSpeed = getSwitchSpeed(switchSpeeds, cID, ref)
+        reverseSpeed = getSwitchSpeed(switchSpeeds, ref, cID)
         if orientation == "incoming":
-            addConnection(bUpIn, aUpOut, speed)
-            addConnection(aDownIn, bDownOut, speed)
+            addConnection(bUpIn, aUpOut, reverseSpeed)
+            addConnection(aDownIn, bDownOut, forwardSpeed)
         else:
-            addConnection(aUpIn, bUpOut, speed)
-            addConnection(bDownIn, aDownOut, speed)
+            addConnection(aUpIn, bUpOut, forwardSpeed)
+            addConnection(bDownIn, aDownOut, reverseSpeed)
         if kind == "crossing" and crossingType == "doubleSwitchCrossing":
-            addConnection(bUpIn, aUpOut, speed)
-            addConnection(aDownIn, bDownOut, speed)
-            addConnection(aUpIn, bUpOut, speed)
-            addConnection(bDownIn, aDownOut, speed)
+            addConnection(bUpIn, aUpOut, reverseSpeed)
+            addConnection(aDownIn, bDownOut, forwardSpeed)
+            addConnection(aUpIn, bUpOut, forwardSpeed)
+            addConnection(bDownIn, aDownOut, reverseSpeed)
 
 
 def isBufferStop(pos, track):
