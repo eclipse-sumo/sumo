@@ -18,7 +18,7 @@
 // Dialog used for opening/saving files
 /****************************************************************************/
 
-#include <utils/foxtools/MFXTextFieldIcon.h>
+#include <utils/gui/foxwidgets/MFXTextFieldIcon.h>
 #include <utils/gui/div/GUIIOGlobals.h>
 #include <netedit/GNEApplicationWindow.h>
 

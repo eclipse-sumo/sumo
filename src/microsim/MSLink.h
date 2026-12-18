@@ -27,7 +27,7 @@
 #include <utils/common/SUMOTime.h>
 #include <utils/common/SUMOVehicleClass.h>
 #include <utils/vehicle/SUMOVehicle.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include "MSLane.h"
 
 
@@ -252,7 +252,8 @@ public:
            bool keepClear,
            MSTrafficLightLogic* logic,
            int tlLinkIdx,
-           bool indirect);
+           bool indirect,
+           SVCPermissions connectionPermissions);
 
 
     /// @brief Destructor
@@ -698,9 +699,14 @@ public:
         return myFoeLinks;
     }
 
-    /// @brief who may use this link
-    SVCPermissions getPermissions() const {
-        return myPermissions;
+    /// @brief permissions of the connection, including lane permissions when an internal lane exists
+    SVCPermissions getPermissions(bool includeLanes = false) const {
+        return includeLanes ? myPermissions & myLaneBefore->getPermissions() & myLane->getPermissions() : myPermissions;
+    }
+
+    /// @brief permissions of the connection, including lane permissions when an internal lane exists (before temprorary modifications)
+    SVCPermissions getOriginalPermissions(bool includeLanes = false) const {
+        return includeLanes ? myOriginalPermissions & myLaneBefore->getOriginalPermissions() & myLane->getOriginalPermissions() : myOriginalPermissions;
     }
 
     void updatePermissions();
@@ -911,8 +917,10 @@ private:
     /// @brief the turning radius for this link or doublemax for straight links
     double myRadius;
 
-    /// @brief who may drive on this link
+    /// @brief connection permissions, or accumulated lane permissions when an internal lane exists
     SVCPermissions myPermissions;
+    /// The original permissions for this link (before temporary modifications)
+    SVCPermissions myOriginalPermissions;
 
     /// @brief the junction to which this link belongs
     MSJunction* myJunction;

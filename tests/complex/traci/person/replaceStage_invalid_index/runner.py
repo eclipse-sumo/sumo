@@ -47,8 +47,8 @@ def check_invalid_indices():
     traci.simulationStep()
 
 
-traci.start([sumolib.checkBinary("sumo"), "-n", "input_net.net.xml", "--no-step-log"])
-traci.person.add("person", "edge", 20)
+traci.start([sumolib.checkBinary("sumo"), "-n", "input_net3.net.xml", "--no-step-log"])
+traci.person.add("person", "SC", 20)
 traci.person.appendWaitingStage("person", 100)
 traci.simulationStep()
 check_invalid_indices()
