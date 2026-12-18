@@ -26,6 +26,8 @@ import subprocess
 from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from datetime import datetime, timedelta
+from functools import lru_cache
+from tempfile import TemporaryDirectory
 import pyproj
 import math
 import re
@@ -40,7 +42,7 @@ if 'SUMO_HOME' in os.environ:
 import sumolib  # noqa
 import railml_common
 from sumolib.miscutils import euclidean
-from sumolib.xml import parse, quoteattr
+from sumolib.xml import parse, parse_fast, quoteattr
 import randomTrips
 
 NETCONVERT = sumolib.checkBinary('netconvert')
@@ -918,7 +920,7 @@ def writeParam(f, key, value):
 
 
 def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
-               speedChanges, splitIdOf, elementNames):
+               speedChanges, splitIdOf, elementNames, crossingRoadNodes):
     splits = []
     # switches and crossings are referenced as nodes by connections of other tracks
     nodeSplits = set()
@@ -1168,12 +1170,35 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
             origId = mergedCrossings.get(sId, sId)
             nodeA = "%s_sideA" % origId
             nodeB = "%s_sideB" % origId
+            if useGeo:
+                crossingRoadNodes[sId] = (nodeA, nodeB)
             ftmp.write('    <edge id="%s_roadA" from="%s" to="%s" allow="passenger"/>\n' % (sId, sId, nodeA))
             ftmp.write('    <edge id="-%s_roadA" from="%s" to="%s" allow="passenger"/>\n' % (sId, nodeA, sId))
             ftmp.write('    <edge id="%s_roadB" from="%s" to="%s" allow="passenger"/>\n' % (sId, sId, nodeB))
             ftmp.write('    <edge id="-%s_roadB" from="%s" to="%s" allow="passenger"/>\n' % (sId, nodeB, sId))
 
     return splits
+
+
+def getCrossingRoadElevations(netFile, crossingRoadNodes):
+    elevations = {}
+    for junction in parse_fast(netFile, "junction", ["id", "z"], optional=True):
+        if junction.id in crossingRoadNodes and junction.z is not None:
+            elevations.update(dict.fromkeys(crossingRoadNodes[junction.id], junction.z))
+    return elevations
+
+
+def setCrossingRoadElevations(nodeFile, elevations):
+    # Retain the generated node file and reusable netconvert configuration.
+    with TemporaryDirectory(dir=os.path.dirname(os.path.abspath(nodeFile))) as tmpDir:
+        corrected = os.path.join(tmpDir, "crossing-roads.nod.xml")
+        with sumolib.openz(nodeFile) as source, sumolib.openz(corrected, "w") as target:
+            for line in source:
+                node = re.match(r'(\s*<node id="([^"]+)"[^>]*)(/>\s*)$', line)
+                if node is not None and node[2] in elevations:
+                    line = '%s z=%s%s' % (node[1], quoteattr(elevations[node[2]]), node[3])
+                target.write(line)
+        os.replace(corrected, nodeFile)
 
 
 def parseTrackVis(options):
@@ -1293,6 +1318,49 @@ def interpolateTrackPosition(pos, positions, coords):
         return coords[index]
     fraction = (pos - positions[index - 1]) / (positions[index] - positions[index - 1])
     return tuple(start + fraction * (end - start) for start, end in zip(coords[index - 1], coords[index]))
+
+
+@lru_cache(maxsize=None)
+def getVerticalCRS(code):
+    crs = pyproj.CRS.from_user_input(int(code) if code.isdigit() else code)
+    if not crs.is_vertical or crs.is_compound:
+        raise ValueError("expected a vertical coordinate system")
+    axis = crs.axis_info[0]
+    return crs.datum.name, axis.unit_conversion_factor * (-1 if axis.direction == "down" else 1)
+
+
+def getGeoTrackShape(track, posCoords, geoMappings):
+    heights = {}
+    datums = set()
+    for (pos, _), mapping in zip(posCoords, geoMappings):
+        geoCoord = mapping.geoCoord[0]
+        coord = geoCoord.coord.split()
+        height = geoCoord.extraHeight
+        if height is None and len(coord) >= 3:
+            height = coord[2]
+        if height is None:
+            continue
+        height = float(height)
+        if not math.isfinite(height):
+            continue
+        if geoCoord.heightEpsgCode:
+            try:
+                datum, factor = getVerticalCRS(geoCoord.heightEpsgCode)
+            except (ValueError, pyproj.exceptions.CRSError):
+                print("Cannot read height at geoMapping '%s' in track '%s': invalid vertical CRS '%s'." %
+                      (mapping.id, track.id, geoCoord.heightEpsgCode), file=sys.stderr)
+                continue
+            datums.add(datum)
+            height *= factor
+        heights[pos] = (height,)
+
+    if len(datums) > 1:
+        print("Ignoring heights in track '%s' with multiple vertical datums." % track.id, file=sys.stderr)
+    elif heights:
+        # Fill unsurveyed shape points along the track's linear reference.
+        positions, values = zip(*sorted(heights.items()))
+        return [coord + interpolateTrackPosition(pos, positions, values) for pos, coord in posCoords]
+    return [coord for _, coord in posCoords]
 
 
 def getTrackEquipment(track):
@@ -1485,6 +1553,8 @@ def main(options):
         nodeNames = dict()
         nodeNamePriorities = dict()
         allSplits = dict()  # sId -> coord
+        crossingRoadNodes = {}  # crossing split id -> two road stub node ids
+        needsRoadElevations = False
         splitComponents = dict()  # sId -> merged ids
         trackSpeeds = dict()  # (track, 'up' | 'down') -> (first edge, has speed at start, speed at end)
         uncontrolledCons = []  # [(fromID, nodeID, toID), ...]
@@ -1570,10 +1640,11 @@ def main(options):
                 shape = []  # edge shape
                 posCoords = []  # reference point for computing orthogonal shapes (roads & rivers)
                 if useGeo:
-                    for geoMapping in track.trackElements[0].geoMappings[0].geoMapping:
+                    geoMappings = track.trackElements[0].geoMappings[0].geoMapping
+                    for geoMapping in geoMappings:
                         lonLat = getCoordinate(geoMapping, options.scale, useGeo, trackOffset)
-                        shape.append(lonLat)
                         posCoords.append((float(geoMapping.pos), lonLat))
+                    shape = getGeoTrackShape(track, posCoords, geoMappings)
                     posCoords.sort()
                 elif vis is not None:
                     for te in getAllElements(track):
@@ -1596,7 +1667,7 @@ def main(options):
                         xy = getCoordinate(elem, options.scale, useGeo, trackOffset)
                         shape.append(xy)
                         posCoords.append((float(elem.pos), xy))
-                if shape == [] or shape == [(0, 0)]:
+                if not shape or (len(shape) == 1 and shape[0][:2] == (0, 0)):
                     print("Ignoring track %s with invalid shape in file %s." %
                           (track.id, infile), file=sys.stderr)
                     continue
@@ -1655,7 +1726,10 @@ def main(options):
                 try:
                     splits = findSplits(options, track, posCoords, ftmp, fpoi, fnod,
                                         useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
-                                        speedChanges, splitIdOf, elementNames)
+                                        speedChanges, splitIdOf, elementNames, crossingRoadNodes)
+                    if useGeo and not needsRoadElevations and any(
+                            sId in crossingRoadNodes for _, sId, _, _ in splits):
+                        needsRoadElevations = any(len(coord) == 3 and coord[2] != 0 for coord in shape)
                     if mileageChanges:
                         splitIDs = {pos: ids for pos, _, _, ids in splits}
                         for pos, change in mileageChanges.items():
@@ -1951,7 +2025,7 @@ def main(options):
                 coord = allSplits.get(nodeID, coord)
                 if coord is None:
                     continue
-            shape = ''
+            shape = ' z="%s"' % coord[2] if len(coord) == 3 else ''
             if nodeID in jumpNodes:
                 # avoid strange junction shapes when attaching to jump edges at arbitrary angle
                 shape = ' shape="%s,%s %s,%s"' % (*coord, *coord)
@@ -2001,8 +2075,6 @@ def main(options):
             "-e", options.edg,
             "-x", options.explicitCon,
             "--ptstop-files", options.stp_unsplit,
-            "-o", netTmp,
-            "--ptstop-output", options.stp,
             "--ptstop-output.no-bidi",
             "--default.allow", "rail",
             "--default.spreadtype", "center",
@@ -2023,8 +2095,22 @@ def main(options):
         # abstract network (no real coordinates): do not limit speed on turning connections
         args += ["--junctions.limit-turn-speed", "-1"]
 
+    if needsRoadElevations:
+        # Measure the projected rail splits before exposing the synthetic road grades.
+        withoutRoads = [prefix + crossing + "_road" + side
+                        for crossing in crossingRoadNodes for side in ("A", "B") for prefix in ("", "-")]
+        with TemporaryDirectory() as tmpDir:
+            railNet = os.path.join(tmpDir, "rail.net.xml")
+            sizingArgs = args + ["-o", railNet, "--ptstop-output", os.path.join(tmpDir, "stops.add.xml"),
+                                 "--remove-edges.explicit", ",".join(withoutRoads), "--no-warnings"]
+            if subprocess.call(sizingArgs, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) == 0:
+                elevations = getCrossingRoadElevations(railNet, crossingRoadNodes)
+                if elevations:
+                    setCrossingRoadElevations(options.nod, elevations)
+
+    args += ["-o", netTmp, "--ptstop-output", options.stp]
     subprocess.call(args + ["-C", options.basename + ".netccfg"])
-    subprocess.call(args)
+    buildStatus = subprocess.call(args)
 
     # call netconvert again: setting uncontrolled connections interferes with connection guessing otherwise
     args2 = [NETCONVERT, "-s", netTmp, "-o", options.net, "-x", options.con, "--no-warnings"]
@@ -2033,7 +2119,21 @@ def main(options):
         args2 += ["--remove-edges.explicit", ",".join(sorted(removedEdges))]
     if not useGeo:
         args2 += ["--junctions.limit-turn-speed", "-1"]
-    subprocess.call(args2)
+    roadElevations = {}
+    if buildStatus == 0 and crossingRoadNodes:
+        # Use the actual height of each split junction after netconvert places it on the rail shape.
+        roadElevations = getCrossingRoadElevations(netTmp, crossingRoadNodes)
+    if roadElevations:
+        with TemporaryDirectory() as tmpDir:
+            nodePatch = os.path.join(tmpDir, "crossing-roads.nod.xml")
+            with sumolib.openz(nodePatch, 'w') as patchFile:
+                sumolib.writeXMLHeader(patchFile, root="nodes")
+                for nodeID, z in roadElevations.items():
+                    patchFile.write('    <node id=%s z="%s"/>\n' % (quoteattr(nodeID), z))
+                patchFile.write("</nodes>\n")
+            subprocess.call(args2 + ["-n", nodePatch])
+    else:
+        subprocess.call(args2)
 
     if options.detectors:
         with sumolib.openz(options.det, 'w') as fdet:

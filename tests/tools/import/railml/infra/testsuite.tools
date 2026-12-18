@@ -3,6 +3,9 @@ geo_element_positions
 
 mileage_direction
 
+# measured elevations at geographic mapping points
+geo_elevations
+
 # road geometry at an oblique level crossing
 level_crossing_angle
 
@@ -98,3 +101,6 @@ speed_inherit_end
 
 # kmDir of stops follows the kilometrage direction of their section, rounding noise is no kilometrage jump
 mileage_stops
+
+# Keep roads at the elevation of the generated rail crossing
+geo_level_crossing
