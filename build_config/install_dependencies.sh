@@ -115,8 +115,8 @@ if [[ -z "$SKIP_JUPEDSIM" ]]; then
     retry curl -fLOs --proto =https https://github.com/PedestrianDynamics/jupedsim/archive/refs/tags/v$JUPEDSIM_VERSION.tar.gz
     jupedsim_status=0
     (
-        # The manylinux wheel containers share a compiler cache on the runner.
-        if [[ "$ID" == "almalinux" && -n "${CCACHE_DIR:-}" && ! -v CMAKE_CXX_COMPILER_LAUNCHER ]]; then
+        # An explicitly empty launcher disables compiler caching.
+        if [[ -z "${CMAKE_CXX_COMPILER_LAUNCHER+x}" ]] && command -v ccache >/dev/null; then
             export CMAKE_CXX_COMPILER_LAUNCHER=ccache
         fi
         tar xf "v$JUPEDSIM_VERSION.tar.gz" &&
