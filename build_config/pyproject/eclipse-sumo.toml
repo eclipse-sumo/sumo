@@ -46,8 +46,7 @@ netgenerate = "sumo:netgenerate"
 od2trips = "sumo:od2trips"
 polyconvert = "sumo:polyconvert"
 sumo = "sumo:sumo"
-
-[project.gui-scripts]
+# not gui-scripts: that would give a Windows launcher without console and lose the stdout / stderr of the GUI apps
 netedit = "sumo:netedit"
 sumo-gui = "sumo:sumo_gui"
 
@@ -62,11 +61,6 @@ wheel.py-api = "py3"
 CMAKE_CXX_SCAN_FOR_MODULES = "OFF"
 ENABLE_FFMPEG = "OFF"
 ENABLE_OSG = "OFF"
-
-[[tool.scikit-build.overrides]]
-# the GUI apps are started from console entry points, so they should write to the parent's stdout / stderr
-if.platform-system = "^win32"
-cmake.define.CONSOLE_RELEASE = "ON"
 
 [tool.cibuildwheel]
 before-all = "build_config/install_dependencies.sh"
