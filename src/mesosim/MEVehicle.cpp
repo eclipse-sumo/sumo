@@ -261,9 +261,9 @@ MEVehicle::checkStop(SUMOTime time) {
         if (stop.edge != myCurrEdge || stop.segment != mySegment) {
             break;
         }
-        if (!stop.reached && stop.pars.onDemand && !stop.triggered && !stop.containerTriggered
-                && !hasStopDemand(stop)) {
-            stop.skipOnDemand = true;
+        const bool skipDuration = !stop.reached && stop.pars.onDemand && !stop.triggered
+                                  && !stop.containerTriggered && !hasStopDemand(stop);
+        if (skipDuration) {
             stop.duration = 0;
         }
         const SUMOTime cur = time;
@@ -284,6 +284,8 @@ MEVehicle::checkStop(SUMOTime time) {
             time = MAX2(cur, stop.pars.ended);
         }
         if (!stop.reached) {
+            // A scheduled hold still lets transportables board when they arrive.
+            stop.skipOnDemand = skipDuration && time == cur;
             reachedStop = true;
             stop.reached = true;
             stop.pars.started = myLastEntryTime;
