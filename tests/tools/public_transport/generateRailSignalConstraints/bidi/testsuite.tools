@@ -46,3 +46,6 @@ multiple_conflicts
 
 # deduplicate bidi conflicts between the same tripIds (#12083)
 duplicate_tripids
+
+# A recorded crossing precedes a train still at its approach stop
+recorded_departure
