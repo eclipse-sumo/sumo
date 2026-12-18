@@ -88,3 +88,14 @@ python tools/import/osm/osmTaxiStop.py --osm-file <osm-file> -n <net-file> --typ
 ```
 
 Will add the taxi stands as parkingAreas.
+
+# osmCheck.py
+
+This script checks OpenStreetMap way tags for consistency, plausibility, and neighbor continuity prior to importing with [netconvert](../../netconvert.md):
+
+```
+python tools/osmCheck.py --osm-files <osm-file> [--csv-output out.csv] [--json-output out.json] [--selection-output selection.txt]
+```
+
+Checks are grouped into `lanes`, `lane-tags`, `turn-lanes`, `plausibility`, and `neighbors` (selectable via **--checks**), with configurable lane, speed, and width bounds. Flagged warnings use `edge '<way_id>'` references compatible with `tools/osmMapReview.py`, and **--selection-output** writes a [netedit](../../Netedit/index.md) selection file.
+
