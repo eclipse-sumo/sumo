@@ -64,6 +64,8 @@ If the option **--write-terminals** is set, then each vehicle will also record `
 
 When a GTFS archive includes `vehicle_category_id` values in `routes.txt`, `trips.txt`, or `stop_times.txt`, `gtfs2pt.py` assigns a dedicated `<vType>` identifier to each categorized vehicle. When the optional `vehicle_categories.txt` and `vehicle_couplings.txt` extension files are present, `gtfs2pt.py` also populates `personCapacity` and `gtfs.vehicle_category_name` parameters in the generated `--vtype-output` file to support category-specific passenger capacities and train dynamics.
 
+Use **--infer-vehicle-categories** to fill missing route categories from supported [extended GTFS route types](https://developers.google.com/transit/gtfs/reference/extended-route-types) and service names such as `ICE`, `RB`, `Express`, or `BRT`. The importer preserves category IDs provided by the feed and still applies trip and stop overrides. Inferred categories identify services, so they leave passenger capacity unspecified.
+
 ## GTFS shape preferences
 
 To favor roads or tracks described by `shapes.txt` in a GTFS archive, set **--shape-priority-factor** above `1`. For example, a factor of `2` halves the routing cost of network edges matched to the trip's shape. The importer still chooses a connected route between the stops and can use other edges. Trips without a usable shape use ordinary routing. Shape preferences are available with the fastest-path importer, including when it uses candidate stops from **--stops**. If usable shapes are present, the importer uses its Python router so it can assign different costs to the same edge for different trips.
@@ -93,3 +95,11 @@ python tools/import/gtfs/gtfs2fcd.py --gtfs <gtfs-data-file> --date <YYYYMMDD>
 
 This helper script contains the necessary functions to import public transport
 from GTFS and OSM. It is used by the script gtfs2pt.py when the **--osm-routes** option is given.
+
+# inferVehicleCategories.py
+
+This tool writes inferred category IDs and definitions to `routes.txt` and `vehicle_categories.txt` in a GTFS archive. It uses the same inference rules as `gtfs2pt.py --infer-vehicle-categories`.
+
+```sh
+python tools/import/gtfs/inferVehicleCategories.py --gtfs <input.zip> --output-file <output.zip>
+```

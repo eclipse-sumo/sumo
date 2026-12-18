@@ -159,3 +159,6 @@ routingType
 
 # see #18154
 join-tram-dist
+
+# load signed edge grades from a SUMO network
+grade

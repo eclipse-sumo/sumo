@@ -99,6 +99,8 @@ def get_options(args=None):
                     help="Disable trips with implausible routes (path distance exceeds airline distance by factor FLOAT)")  # noqa
     ap.add_argument("--use-gtfs-stopids", action="store_true", default=False, category="input",
                     help="use stop identifiers from GTFS for readability")
+    ap.add_argument("--infer-vehicle-categories", action="store_true", dest="inferVehicleCategories",
+                    help="infer missing route vehicle categories from GTFS route types and names")
     # ----------------------- fcd options -------------------------------------
     ap.add_argument("--network-split", category="input",
                     help="directory to write generated networks to")
@@ -746,11 +748,9 @@ def main(options):
     orignet = sumolib.net.readNet(options.network, maxcache=options.maxcache)
     net = orignet if noIntNet == options.network else sumolib.net.readNet(noIntNet)
 
-    if not options.bbox:
-        bboxXY = net.getBBoxXY()
-        options.bbox = net.convertXY2LonLat(*bboxXY[0]) + net.convertXY2LonLat(*bboxXY[1])
-    else:
+    if options.bbox:
         options.bbox = [float(coord) for coord in options.bbox.split(",")]
+    options.bboxFilter = gtfsutils.get_bbox_filter(net, options.bbox)
     fixedStops = {}
     stopLookup = StopLookup(options.stops, net)
     if options.patchedStops:

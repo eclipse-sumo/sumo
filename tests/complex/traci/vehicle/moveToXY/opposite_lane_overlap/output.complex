@@ -1,0 +1,6 @@
+east to west: west_0 at 15.0, 1.6 (west)
+west to east: east_0 at 30.0, -1.6 (east)
+overlapping east: east_0 at 45.0, 0.4 (east)
+west hint: west_0 at 60.0, 1.6 (west)
+off road: off-road at 75.0, 21.6 (east)
+fixed route: off-road at 90.0, 1.6 (east)
