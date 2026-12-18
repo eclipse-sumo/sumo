@@ -22,9 +22,7 @@ import sumolib  # noqa
 import traci  # noqa
 
 
-network = os.path.join(os.environ["SUMO_HOME"], "tests", "sumo", "opposite_direction_driving", "stop_opposite",
-                       "net.net.xml")
-traci.start([sumolib.checkBinary("sumo"), "--net-file", network, "--route-files", "input_routes.rou.xml",
+traci.start([sumolib.checkBinary("sumo"), "-n", "input_net.net.xml", "--route-files", "input_routes.rou.xml",
              "--no-step-log"] + sys.argv[1:])
 try:
     traci.simulationStep()
