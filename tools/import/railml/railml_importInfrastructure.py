@@ -1271,6 +1271,9 @@ def interpolateTrackPosition(pos, positions, coords):
 
 
 def getTrackEquipment(track):
+    if track.trackTopology and track.trackTopology[0].crossSections:
+        for crossSection in track.trackTopology[0].crossSections[0].crossSection or []:
+            yield "crossSection", crossSection
     if track.trackElements and track.trackElements[0].tunnels:
         for tunnel in track.trackElements[0].tunnels[0].tunnel or []:
             yield "tunnel", tunnel
