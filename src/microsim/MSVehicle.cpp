@@ -2291,10 +2291,20 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
     double laneMaxV = myLane->getVehicleMaxSpeed(this, maxVD);
     const double vMinComfortable = cfModel.minNextSpeed(getSpeed(), this);
     double lateralShift = 0;
+    const bool considerSpeedLimit = myInfluencer == nullptr || myInfluencer->considerSpeedLimit();
     if (isRail()) {
-        // speed limits must hold for the whole length of the train
-        for (MSLane* l : myFurtherLanes) {
+        // Speed limits must hold for the whole length of the train.
+        const bool checkCoveredLinks = considerSpeedLimit && MSNet::getInstance()->hasCustomLinkSpeeds();
+        const MSLane* next = myLane;
+        for (const MSLane* l : myFurtherLanes) {
             laneMaxV = MIN2(laneMaxV, l->getVehicleMaxSpeed(this, maxVD));
+            if (checkCoveredLinks) {
+                const MSLink* coveredLink = l->getLinkTo(next);
+                if (coveredLink != nullptr && coveredLink->getCustomSpeed() >= 0.) {
+                    laneMaxV = MIN2(laneMaxV, coveredLink->getCustomSpeed() * getChosenSpeedFactor());
+                }
+                next = l;
+            }
 #ifdef DEBUG_PLAN_MOVE
             if (DEBUG_COND) {
                 std::cout << "   laneMaxV=" << laneMaxV << " lane=" << l->getID() << "\n";
@@ -2304,7 +2314,7 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
     }
     //  speed limits are not emergencies (e.g. when the limit changes suddenly due to TraCI or a variableSpeedSignal)
     laneMaxV = MAX2(laneMaxV, vMinComfortable);
-    if (myInfluencer && !myInfluencer->considerSpeedLimit()) {
+    if (!considerSpeedLimit) {
         laneMaxV = std::numeric_limits<double>::max();
     }
     // v is the initial maximum velocity of this vehicle in this step
@@ -2793,6 +2803,14 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
                 break;
             }
         }
+        double linkMaxV = std::numeric_limits<double>::max();
+        const double customSpeed = (*link)->getCustomSpeed();
+        if (considerSpeedLimit && customSpeed >= 0.) {
+            linkMaxV = customSpeed * getChosenSpeedFactor();
+            const double approachSpeed = cfModel.freeSpeed(this, getSpeed(), seen, linkMaxV);
+            v = MIN2(v, MAX2(approachSpeed, vMinComfortable - NUMERICAL_EPS));
+            vLinkPass = MIN2(vLinkPass, linkMaxV);
+        }
         lateralShift += (*link)->getLateralShift();
         const bool yellowOrRed = (*link)->haveRed() || (*link)->haveYellow();
         // We distinguish 3 cases when determining the point at which a vehicle stops:
@@ -3062,8 +3080,9 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
         // estimate leave speed for passing time computation
         // l=linkLength, a=accel, t=continuousTime, v=vLeave
         // l=v*t + 0.5*a*t^2, solve for t and multiply with a, then add v
-        const double estimatedLeaveSpeed = MIN2((*link)->getViaLaneOrLane()->getVehicleMaxSpeed(this, maxVD),
-                                                getCarFollowModel().estimateSpeedAfterDistance((*link)->getLength(), arrivalSpeed, getVehicleType().getCarFollowModel().getMaxAccel()));
+        const double maxLeaveSpeed = MIN2((*link)->getViaLaneOrLane()->getVehicleMaxSpeed(this, maxVD), linkMaxV);
+        const double estimatedLeaveSpeed = MIN2(maxLeaveSpeed, cfModel.estimateSpeedAfterDistance(
+                                                   (*link)->getLength(), arrivalSpeed, cfModel.getMaxAccel()));
         lfLinks.push_back(DriveProcessItem(*link, v, vLinkWait, setRequest,
                                            arrivalTime, arrivalSpeed,
                                            arrivalSpeedBraking,
@@ -3086,7 +3105,7 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
         // get the following lane
         lane = (*link)->getViaLaneOrLane();
         laneMaxV = lane->getVehicleMaxSpeed(this, maxVD);
-        if (myInfluencer && !myInfluencer->considerSpeedLimit()) {
+        if (!considerSpeedLimit) {
             laneMaxV = std::numeric_limits<double>::max();
         }
         // the link was passed

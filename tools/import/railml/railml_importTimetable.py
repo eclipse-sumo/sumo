@@ -178,7 +178,8 @@ def resolveDates(spec, minDate, maxDate):
             start = datetime.strptime(parts[0], "%Y%m%d")
             end = datetime.strptime(parts[-1], "%Y%m%d")
     except ValueError:
-        print("Error: Invalid value '%s' for option --date. Use 'first', 'firstWeek', 'all', YYYYMMDD or YYYYMMDD-YYYYMMDD." %
+        print("Error: Invalid value '%s' for option --date. "
+              "Use 'first', 'firstWeek', 'all', YYYYMMDD or YYYYMMDD-YYYYMMDD." %
               spec, file=sys.stderr)
         sys.exit(1)
     if end < start:
@@ -270,7 +271,8 @@ def readTrains(options, trainParts):
         if nOnRequest:
             print("Excluded %s on-request trains (use --include-on-request to import them)" % nOnRequest)
         if canceledTrains or nPartlyCanceled:
-            print("Excluded %s canceled trains and the canceled parts of %s trains (use --include-canceled to import them)" %
+            print("Excluded %s canceled trains and the canceled parts of %s trains "
+                  "(use --include-canceled to import them)" %
                   (len(canceledTrains), nPartlyCanceled))
     return trains, canceledTrains
 
