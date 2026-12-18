@@ -1294,6 +1294,10 @@ Vehicle::getStopParameter(const std::string& vehID, int nextStopIndex, const std
             return joinToString(pars.awaitedContainers, " ");
         } else if (param == toString(SUMO_ATTR_PERMITTED)) {
             return joinToString(pars.permitted, " ");
+        } else if (param == toString(SUMO_ATTR_BOARDING_CLASSES)) {
+            return getVehicleClassNames(pars.boardingClasses);
+        } else if (param == toString(SUMO_ATTR_UNBOARDING_CLASSES)) {
+            return getVehicleClassNames(pars.unboardingClasses);
         } else if (param == toString(SUMO_ATTR_ACTTYPE)) {
             return pars.actType;
         } else if (param == toString(SUMO_ATTR_TRIP_ID)) {
@@ -1416,6 +1420,15 @@ Vehicle::setStopParameter(const std::string& vehID, int nextStopIndex,
         } else if (param == toString(SUMO_ATTR_PERMITTED)) {
             pars.permitted = StringTokenizer(value).getSet();
             pars.parametersSet |= STOP_PERMITTED_SET;
+        } else if (param == toString(SUMO_ATTR_BOARDING_CLASSES) || param == toString(SUMO_ATTR_UNBOARDING_CLASSES)) {
+            if (!canParseVehicleClasses(value)) {
+                throw TraCIException("Invalid passenger vehicle classes '" + value + "'.");
+            }
+            if (param == toString(SUMO_ATTR_BOARDING_CLASSES)) {
+                pars.boardingClasses = parseVehicleClasses(value);
+            } else {
+                pars.unboardingClasses = parseVehicleClasses(value);
+            }
         } else if (param == toString(SUMO_ATTR_ACTTYPE)) {
             pars.actType = value;
         } else if (param == toString(SUMO_ATTR_TRIP_ID)) {
@@ -1839,7 +1852,7 @@ Vehicle::moveToXY(const std::string& vehID, const std::string& edgeID, const int
         found = Helper::moveToXYMap(pos, maxRouteDistance, mayLeaveNetwork, origID, angle,
                                     speed, veh->getRoute().getEdges(), veh->getRoutePosition(), veh->getLane(), veh->getPositionOnLane(), veh->isOnRoad(),
                                     vClass, GeomHelper::naviDegree(veh->getAngle()), setLateralPos,
-                                    bestDistance, &lane, lanePos, routeOffset, edges);
+                                    bestDistance, &lane, lanePos, routeOffset, edges, veh->getVehicleType().getWidth());
     }
     if ((found && bestDistance <= maxRouteDistance) || mayLeaveNetwork) {
         // optionally compute lateral offset
