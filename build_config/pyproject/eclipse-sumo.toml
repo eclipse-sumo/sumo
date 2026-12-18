@@ -67,5 +67,9 @@ ENABLE_OSG = "OFF"
 before-all = "build_config/install_dependencies.sh"
 build = ["cp312*manylinux_x86_64", "cp312*manylinux_aarch64", "cp312-win_amd64", "cp312-macosx_arm64"]
 
+[tool.cibuildwheel.linux]
+# use the system fontconfig, a bundled older version warns about newer system config files ("unknown element reset-dirs")
+repair-wheel-command = "auditwheel repair --exclude libfontconfig.so.1 -w {dest_dir} {wheel}"
+
 [tool.cibuildwheel.windows]
 before-all = ""
