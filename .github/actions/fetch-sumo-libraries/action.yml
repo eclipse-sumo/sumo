@@ -28,8 +28,7 @@ runs:
           gh release download "$@" --repo "$repo" --pattern "SUMOLibraries*.zip" --output "$archive"
         }
 
-        if download_release "${release[@]}" ||
-               { [ -n "$selection" ] && download_release "SUMOLibraries-$selection"; }; then
+        if download_release "${release[@]}"; then
           7z x -y "$archive"
         elif [ -n "$SUMO_LIBRARIES_COMMIT" ]; then
           run_id=$(gh run list --repo "$repo" --workflow "package.yml" --commit "$SUMO_LIBRARIES_COMMIT" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
@@ -37,9 +36,10 @@ runs:
             echo "No successful run for $SUMO_LIBRARIES_COMMIT in $repo" >&2
             exit 1
           fi
-          gh run download "$run_id" --repo "$repo" --pattern 'SUMOLibraries*'
-          mv SUMOLibraries*.zip/* .
-          rmdir SUMOLibraries*.zip
+          # The raw ZIP artifact is extracted under its artifact name by gh.
+          gh run download "$run_id" --repo "$repo" --pattern 'SUMOLibraries-*.zip'
+          mv SUMOLibraries-*.zip/SUMOLibraries-*/ .
+          rmdir SUMOLibraries-*.zip
         elif [ -n "$SUMO_LIBRARIES_TAG" ]; then
           echo "Could not download SUMOLibraries release $SUMO_LIBRARIES_TAG from $repo" >&2
           exit 1
