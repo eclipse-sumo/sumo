@@ -1,6 +1,6 @@
 <configuration>
     <region value="gtfs" type="string" help="define the region to process" category="input"/>
-    <gtfs value="None" type="data_file" help="define gtfs zip file to load (mandatory)" category="input"/>
+    <gtfs value="None" type="file" help="comma-separated list of GTFS ZIP files to load" category="input" listSeparator=","/>
     <merged-csv value="None" type="data_file" help="define csv file for loading merged data (instead of gtfs data)" category="input"/>
     <merged-csv-output value="None" type="data_file" help="define csv file for saving merged GTFS data" category="output"/>
     <date value="None" type="string" help="define the day to import, format: 'YYYYMMDD'" category="input"/>
