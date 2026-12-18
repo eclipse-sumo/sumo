@@ -37,6 +37,9 @@ Place regression fixtures in the affected application suite. Reuse an existing t
 Tests that are only relevant for mesosim are placed in `tests/sumo/meso`. All other meso tests are defined in `tests/sumo` and launched with the texttest
 variant `-a sumo.meso`. Place `options.sumo.meso` files in relevant test suites to activate additional meso options that are required (i.e. with `--meso-junction-control`).
 
+Tests for saving or loading simulation state should be placed in complex/state and use tests/complex/state/runner.py to run a first simulation pass for saving the state
+and a second pass for loading the state.
+
 For Python tools under `tests/tools`, follow the declarative TextTest paradigm with [toolrunner.py](tests/toolrunner.py) and [config.tools](tests/tools/config.tools): specify options and the target tool script (listed last) in `options.tools`, provide small static input files, and check expected results (`output.tools`, `errors.tools`, and collated files). Keep as little code as possible in tests. Do not add custom `runner.py` scripts to `tests/tools` unless testing `sumolib` as a Python library; reserve `tests/complex` for scenarios that require multiple application or tool calls or TraCI scripts.
 
 For tests selected by `complex.libsumo`, drive the simulation through `traci.start`, `traci.simulationStep`, and `traci.close`. The wheel job runs the binding in an isolated Python environment. Run tests that invoke the SUMO executable in the CLI wheel test shard.
