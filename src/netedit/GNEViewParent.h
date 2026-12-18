@@ -23,7 +23,7 @@
 #pragma once
 #include <config.h>
 
-#include <utils/foxtools/MFXButtonTooltip.h>
+#include <utils/gui/foxwidgets/MFXButtonTooltip.h>
 #include <utils/gui/windows/GUIGlChildWindow.h>
 
 

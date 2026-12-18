@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sumo\n"
 "Report-Msgid-Bugs-To: sumo-dev@eclipse.org\n"
-"POT-Creation-Date: 2026-11-23 16:23+0100\n"
+"POT-Creation-Date: 2026-12-02 16:54+0100\n"
 "PO-Revision-Date: 2026-11-12 09:21+0000\n"
 "Last-Translator: Angelo Banse "
 "<angelobanse@users.noreply.hosted.weblate.org>\n"
@@ -20,191 +20,191 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.11.2.dev0\n"
 
-#: src/gui/GUIApplicationWindow.cpp:332
-#: src/netedit/GNEApplicationWindow.cpp:597
+#: src/gui/GUIApplicationWindow.cpp:334
+#: src/netedit/GNEApplicationWindow.cpp:600
 msgid ""
 "Original coordinate (before coordinate transformation in netconvert). Enter "
 "'lat, lon' or 'lat:... lon:...' to center view"
 msgstr ""
 
-#: src/gui/GUIApplicationWindow.cpp:333
-#: src/netedit/GNEApplicationWindow.cpp:598
+#: src/gui/GUIApplicationWindow.cpp:335
+#: src/netedit/GNEApplicationWindow.cpp:601
 msgid "Enter 'lat, lon' to center view"
 msgstr ""
 
-#: src/gui/GUIApplicationWindow.cpp:335 src/gui/GUIApplicationWindow.cpp:344
-#: src/gui/GUIApplicationWindow.cpp:2469 src/gui/GUIApplicationWindow.cpp:2472
-#: src/gui/GUIApplicationWindow.cpp:2476
-#: src/netedit/GNEApplicationWindow.cpp:600
-#: src/netedit/GNEApplicationWindow.cpp:609
-#: src/netedit/GNEApplicationWindow.cpp:614
-#: src/netedit/GNEApplicationWindow.cpp:1845
-#: src/netedit/GNEApplicationWindow.cpp:1848
-#: src/netedit/GNEApplicationWindow.cpp:1851
+#: src/gui/GUIApplicationWindow.cpp:337 src/gui/GUIApplicationWindow.cpp:346
+#: src/gui/GUIApplicationWindow.cpp:2485 src/gui/GUIApplicationWindow.cpp:2488
+#: src/gui/GUIApplicationWindow.cpp:2492
+#: src/netedit/GNEApplicationWindow.cpp:603
+#: src/netedit/GNEApplicationWindow.cpp:612
+#: src/netedit/GNEApplicationWindow.cpp:617
+#: src/netedit/GNEApplicationWindow.cpp:1856
+#: src/netedit/GNEApplicationWindow.cpp:1859
+#: src/netedit/GNEApplicationWindow.cpp:1862
 msgid "N/A"
 msgstr "Nicht verfügbar"
 
-#: src/gui/GUIApplicationWindow.cpp:341
-#: src/netedit/GNEApplicationWindow.cpp:606
+#: src/gui/GUIApplicationWindow.cpp:343
+#: src/netedit/GNEApplicationWindow.cpp:609
 msgid "Network coordinate. Enter 'x, y' to center view"
 msgstr ""
 
-#: src/gui/GUIApplicationWindow.cpp:342
-#: src/netedit/GNEApplicationWindow.cpp:607
+#: src/gui/GUIApplicationWindow.cpp:344
+#: src/netedit/GNEApplicationWindow.cpp:610
 msgid "Enter 'x, y' to center view"
 msgstr ""
 
-#: src/gui/GUIApplicationWindow.cpp:349
+#: src/gui/GUIApplicationWindow.cpp:351
 msgid "number of running vehicles"
 msgstr ""
 
-#: src/gui/GUIApplicationWindow.cpp:350
+#: src/gui/GUIApplicationWindow.cpp:352
 msgid "number of insertion backlogged vehicles"
 msgstr ""
 
-#: src/gui/GUIApplicationWindow.cpp:351
+#: src/gui/GUIApplicationWindow.cpp:353
 msgid "percentage of teleports per departed vehicles"
 msgstr ""
 
-#: src/gui/GUIApplicationWindow.cpp:352
+#: src/gui/GUIApplicationWindow.cpp:354
 msgid "number of active persons"
 msgstr ""
 
-#: src/gui/GUIApplicationWindow.cpp:353
+#: src/gui/GUIApplicationWindow.cpp:355
 msgid "number of active containers"
 msgstr ""
 
-#: src/gui/GUIApplicationWindow.cpp:396
-#: src/netedit/GNEApplicationWindow.cpp:634
+#: src/gui/GUIApplicationWindow.cpp:398
+#: src/netedit/GNEApplicationWindow.cpp:637
 msgid "Ready."
 msgstr "Fertig."
 
-#: src/gui/GUIApplicationWindow.cpp:519
-#: src/netedit/GNEApplicationWindow.cpp:1562
+#: src/gui/GUIApplicationWindow.cpp:522
+#: src/netedit/GNEApplicationWindow.cpp:1573
 msgid "&File"
 msgstr "&Datei"
 
-#: src/gui/GUIApplicationWindow.cpp:521
-#: src/netedit/GNEApplicationWindowHelper.cpp:207
+#: src/gui/GUIApplicationWindow.cpp:524
+#: src/netedit/GNEApplicationWindowHelper.cpp:208
 msgid "New Window"
 msgstr "Neues &Fenster"
 
-#: src/gui/GUIApplicationWindow.cpp:521
+#: src/gui/GUIApplicationWindow.cpp:524
 msgid "Open a new sumo-gui window."
 msgstr "Öffne sumo-gui in einem neuen Fenster."
 
-#: src/gui/GUIApplicationWindow.cpp:525
+#: src/gui/GUIApplicationWindow.cpp:528
 msgid "&Open Simulation..."
 msgstr "Ö&ffne Simulation..."
 
-#: src/gui/GUIApplicationWindow.cpp:525
+#: src/gui/GUIApplicationWindow.cpp:528
 msgid "Open a simulation (Configuration file)."
 msgstr "Öffne eine Simulation (Konfigurationsdatei)."
 
-#: src/gui/GUIApplicationWindow.cpp:528
+#: src/gui/GUIApplicationWindow.cpp:531
 msgid "Open &Network..."
 msgstr "&Netz öffnen..."
 
-#: src/gui/GUIApplicationWindow.cpp:528
+#: src/gui/GUIApplicationWindow.cpp:531
 msgid "Open a network."
 msgstr "Öffne ein Netz."
 
-#: src/gui/GUIApplicationWindow.cpp:531
+#: src/gui/GUIApplicationWindow.cpp:534
 msgid "Open Shapes "
 msgstr "Sh&apes laden "
 
-#: src/gui/GUIApplicationWindow.cpp:531
+#: src/gui/GUIApplicationWindow.cpp:534
 msgid "Load POIs and Polygons for visualization."
 msgstr "Lade POI und Polygone zur Visualisierung."
 
-#: src/gui/GUIApplicationWindow.cpp:534
+#: src/gui/GUIApplicationWindow.cpp:537
 msgid "Open EdgeData "
 msgstr "Lade &EdgeData "
 
-#: src/gui/GUIApplicationWindow.cpp:534
+#: src/gui/GUIApplicationWindow.cpp:537
 msgid "Load edge related data for visualization."
 msgstr "Lade kantenbezogene Daten zur Visualisierung."
 
-#: src/gui/GUIApplicationWindow.cpp:537
-#: src/netedit/GNEApplicationWindow.cpp:1159
+#: src/gui/GUIApplicationWindow.cpp:540
+#: src/netedit/GNEApplicationWindow.cpp:1163
 msgid "&Reload"
 msgstr "Neu &laden"
 
-#: src/gui/GUIApplicationWindow.cpp:537
+#: src/gui/GUIApplicationWindow.cpp:540
 msgid "Reloads the simulation / the network."
 msgstr "Lädt die Simulation / das Netz erneut."
 
-#: src/gui/GUIApplicationWindow.cpp:540
+#: src/gui/GUIApplicationWindow.cpp:543
 msgid "Quick-Reload"
 msgstr "Erneut laden (Schnellmodus)"
 
-#: src/gui/GUIApplicationWindow.cpp:540
+#: src/gui/GUIApplicationWindow.cpp:543
 msgid "Reloads the simulation (but not network)."
 msgstr "Lädt die Simulation erneut (aber nicht das Netz)."
 
-#: src/gui/GUIApplicationWindow.cpp:544
+#: src/gui/GUIApplicationWindow.cpp:547
 msgid "Save Configuration"
 msgstr "&Konfigurationsdatei speichern"
 
-#: src/gui/GUIApplicationWindow.cpp:544
+#: src/gui/GUIApplicationWindow.cpp:547
 msgid "Save current options as a configuration file."
 msgstr "Speichert die aktuellen Optionen in einer Konfigurationsdatei."
 
-#: src/gui/GUIApplicationWindow.cpp:547
-#: src/netedit/GNEApplicationWindowHelper.cpp:315
+#: src/gui/GUIApplicationWindow.cpp:550
+#: src/netedit/GNEApplicationWindowHelper.cpp:316
 msgid "Close"
 msgstr "Schließen"
 
-#: src/gui/GUIApplicationWindow.cpp:547
+#: src/gui/GUIApplicationWindow.cpp:550
 msgid "Close the simulation."
 msgstr "Schließe die Simulation."
 
-#: src/gui/GUIApplicationWindow.cpp:555
-#: src/netedit/GNEApplicationWindow.cpp:1582
+#: src/gui/GUIApplicationWindow.cpp:558
+#: src/netedit/GNEApplicationWindow.cpp:1593
 msgid "&Quit"
 msgstr "&Beenden"
 
-#: src/gui/GUIApplicationWindow.cpp:555
-#: src/netedit/GNEApplicationWindow.cpp:1582
+#: src/gui/GUIApplicationWindow.cpp:558
+#: src/netedit/GNEApplicationWindow.cpp:1593
 msgid "Quit the Application."
 msgstr "Beende die Anwendung."
 
-#: src/gui/GUIApplicationWindow.cpp:564
-#: src/netedit/GNEApplicationWindow.cpp:1597
+#: src/gui/GUIApplicationWindow.cpp:567
+#: src/netedit/GNEApplicationWindow.cpp:1608
 msgid "&Edit"
 msgstr "&Bearbeiten"
 
-#: src/gui/GUIApplicationWindow.cpp:566 src/gui/GUIApplicationWindow.cpp:950
+#: src/gui/GUIApplicationWindow.cpp:569 src/gui/GUIApplicationWindow.cpp:957
 msgid "Edit Selected..."
 msgstr "&Auswahl bearbeiten..."
 
-#: src/gui/GUIApplicationWindow.cpp:566
+#: src/gui/GUIApplicationWindow.cpp:569
 msgid "Opens a dialog for editing the list of selected items."
 msgstr "Öffnet einen Dialog, um die Objektauswahl zu bearbeiten."
 
-#: src/gui/GUIApplicationWindow.cpp:568
+#: src/gui/GUIApplicationWindow.cpp:571
 msgid "Select lanes which allow..."
 msgstr "&Fahrstreifen auswählen welche ... erlauben"
 
-#: src/gui/GUIApplicationWindow.cpp:569
+#: src/gui/GUIApplicationWindow.cpp:572
 msgid "Opens a menu for selecting a vehicle class by which to selected lanes."
 msgstr ""
 "Öffnet ein Menu, um für eine Fahrzeugklasse freigegebene Fahrstreifen "
 "auszuwählen."
 
-#: src/gui/GUIApplicationWindow.cpp:572
+#: src/gui/GUIApplicationWindow.cpp:575
 msgid "Set Breakpoint"
 msgstr "Unterbrechungspunkt setzen"
 
-#: src/gui/GUIApplicationWindow.cpp:572
+#: src/gui/GUIApplicationWindow.cpp:575
 msgid "Sets a breakpoint at the current simulation step"
 msgstr "Setzt einen Unterbrechungspunkt für den aktuellen Zeitschritt"
 
-#: src/gui/GUIApplicationWindow.cpp:575
+#: src/gui/GUIApplicationWindow.cpp:578
 msgid "Set Breakpoint with offset"
 msgstr "Unterbrechungspunkt mit Versatz setzen"
 
-#: src/gui/GUIApplicationWindow.cpp:575
+#: src/gui/GUIApplicationWindow.cpp:578
 msgid ""
 "Sets a breakpoint at the current simulation step + offset configured in "
 "application settings"
@@ -212,217 +212,217 @@ msgstr ""
 "Setzt einen Unterbrechungspunkt am um einen Versatz aus den "
 "Anwendungseinstellungen geminderten aktuellen Zeitschritt"
 
-#: src/gui/GUIApplicationWindow.cpp:578
+#: src/gui/GUIApplicationWindow.cpp:581
 msgid "Edit Breakpoints"
 msgstr "&Unterbrechungspunkte bearbeiten"
 
-#: src/gui/GUIApplicationWindow.cpp:578
+#: src/gui/GUIApplicationWindow.cpp:581
 msgid "Opens a dialog for editing breakpoints."
 msgstr "Öffnet einen Dialog, um die Unterbrechungspunkte zu bearbeiten."
 
-#: src/gui/GUIApplicationWindow.cpp:581
-#: src/netedit/GNEApplicationWindowHelper.cpp:1326
+#: src/gui/GUIApplicationWindow.cpp:584
+#: src/netedit/GNEApplicationWindowHelper.cpp:1327
 msgid "Edit Visualization"
 msgstr ""
 
-#: src/gui/GUIApplicationWindow.cpp:581
-#: src/netedit/GNEApplicationWindowHelper.cpp:1326
+#: src/gui/GUIApplicationWindow.cpp:584
+#: src/netedit/GNEApplicationWindowHelper.cpp:1327
 msgid "Opens a dialog for editing visualization settings."
 msgstr "Öffnet einen Dialog, um die Darstellungseinstellungen zu bearbeiten."
 
-#: src/gui/GUIApplicationWindow.cpp:584
-#: src/netedit/GNEApplicationWindowHelper.cpp:1329
+#: src/gui/GUIApplicationWindow.cpp:587
+#: src/netedit/GNEApplicationWindowHelper.cpp:1330
 msgid "Edit Viewport"
 msgstr "An&sichtsbereich bearbeiten"
 
-#: src/gui/GUIApplicationWindow.cpp:584
-#: src/netedit/GNEApplicationWindowHelper.cpp:1329
+#: src/gui/GUIApplicationWindow.cpp:587
+#: src/netedit/GNEApplicationWindowHelper.cpp:1330
 msgid "Opens a dialog for editing viewing area, zoom and rotation."
 msgstr ""
 "Öffnet einen Dialog, um den Ansichtsbereich, dessen Drehung und Zoom zu "
 "verändern."
 
-#: src/gui/GUIApplicationWindow.cpp:588
+#: src/gui/GUIApplicationWindow.cpp:591
 msgid "Load additionals in netedit"
 msgstr "Weitere Daten in netedit laden"
 
-#: src/gui/GUIApplicationWindow.cpp:588
+#: src/gui/GUIApplicationWindow.cpp:591
 msgid "Load additionals in netedit."
 msgstr "Lade weitere Daten in netedit."
 
-#: src/gui/GUIApplicationWindow.cpp:590
+#: src/gui/GUIApplicationWindow.cpp:593
 msgid "Load demand in netedit"
 msgstr "Nachfrage in netedit laden"
 
-#: src/gui/GUIApplicationWindow.cpp:590
+#: src/gui/GUIApplicationWindow.cpp:593
 msgid "Load demand in netedit."
 msgstr "Lade Nachfrage in netedit."
 
-#: src/gui/GUIApplicationWindow.cpp:593
+#: src/gui/GUIApplicationWindow.cpp:596
 msgid "Open in netedit"
 msgstr "In netedit öffnen"
 
-#: src/gui/GUIApplicationWindow.cpp:593
+#: src/gui/GUIApplicationWindow.cpp:596
 msgid "Opens current simulation in NETEDIT."
 msgstr "Öffnet die aktuelle Simulation in netedit."
 
-#: src/gui/GUIApplicationWindow.cpp:596 src/gui/GUIApplicationWindow.cpp:1598
+#: src/gui/GUIApplicationWindow.cpp:599 src/gui/GUIApplicationWindow.cpp:1612
 msgid "Open network in netedit"
 msgstr "&Netz in netedit öffnen"
 
-#: src/gui/GUIApplicationWindow.cpp:596
+#: src/gui/GUIApplicationWindow.cpp:599
 msgid "Opens current network in NETEDIT."
 msgstr "Öffnet das aktuelle Netz in netedit."
 
-#: src/gui/GUIApplicationWindow.cpp:600
+#: src/gui/GUIApplicationWindow.cpp:603
 msgid "&Settings"
 msgstr "&Einstellungen"
 
-#: src/gui/GUIApplicationWindow.cpp:602
+#: src/gui/GUIApplicationWindow.cpp:605
 #: src/gui/dialogs/GUIDialog_AppSettings.cpp:53
 msgid "Application Settings"
 msgstr "&Anwendungseinstellungen"
 
-#: src/gui/GUIApplicationWindow.cpp:602
+#: src/gui/GUIApplicationWindow.cpp:605
 msgid "Open a Dialog for Application Settings editing."
 msgstr "Öffnet einen Dialog, um die Anwendungseinstellungen zu bearbeiten."
 
-#: src/gui/GUIApplicationWindow.cpp:605
+#: src/gui/GUIApplicationWindow.cpp:608
 msgid "Gaming Mode"
 msgstr "Spielmodus"
 
-#: src/gui/GUIApplicationWindow.cpp:605
+#: src/gui/GUIApplicationWindow.cpp:608
 msgid "Toggle gaming mode on/off."
 msgstr "Wechsle in den Spielmodus / verlasse diesen."
 
-#: src/gui/GUIApplicationWindow.cpp:608
+#: src/gui/GUIApplicationWindow.cpp:611
 msgid "Full Screen Mode"
 msgstr "&Vollbildmodus"
 
-#: src/gui/GUIApplicationWindow.cpp:608
+#: src/gui/GUIApplicationWindow.cpp:611
 msgid "Toggle full screen mode on/off."
 msgstr "Schalte Vollbildmodus an/aus."
 
-#: src/gui/GUIApplicationWindow.cpp:612
-#: src/netedit/GNEApplicationWindow.cpp:1633
+#: src/gui/GUIApplicationWindow.cpp:615
+#: src/netedit/GNEApplicationWindow.cpp:1644
 msgid "&Locate"
 msgstr "F&inden"
 
-#: src/gui/GUIApplicationWindow.cpp:614
-#: src/netedit/GNEApplicationWindowHelper.cpp:1372
-#: src/netedit/GNEApplicationWindowHelper.cpp:2037
+#: src/gui/GUIApplicationWindow.cpp:617
+#: src/netedit/GNEApplicationWindowHelper.cpp:1373
+#: src/netedit/GNEApplicationWindowHelper.cpp:2038
 msgid "&Junctions"
 msgstr "&Knotenpunkte"
 
-#: src/gui/GUIApplicationWindow.cpp:614
-#: src/netedit/GNEApplicationWindowHelper.cpp:2037
+#: src/gui/GUIApplicationWindow.cpp:617
+#: src/netedit/GNEApplicationWindowHelper.cpp:2038
 msgid "Open a dialog for locating a Junction."
 msgstr "Öffnet einen Dialog zum Auffinden von Knotenpunkten."
 
-#: src/gui/GUIApplicationWindow.cpp:617
-#: src/netedit/GNEApplicationWindowHelper.cpp:1377
-#: src/netedit/GNEApplicationWindowHelper.cpp:2040
+#: src/gui/GUIApplicationWindow.cpp:620
+#: src/netedit/GNEApplicationWindowHelper.cpp:1378
+#: src/netedit/GNEApplicationWindowHelper.cpp:2041
 msgid "&Edges"
 msgstr "K&anten"
 
-#: src/gui/GUIApplicationWindow.cpp:617
-#: src/netedit/GNEApplicationWindowHelper.cpp:2040
+#: src/gui/GUIApplicationWindow.cpp:620
+#: src/netedit/GNEApplicationWindowHelper.cpp:2041
 msgid "Open a dialog for locating an Edge."
 msgstr "Öffnet einen Dialog zum Auffinden einer Kante."
 
-#: src/gui/GUIApplicationWindow.cpp:620
-#: src/netedit/GNEApplicationWindowHelper.cpp:1442
-#: src/netedit/GNEApplicationWindowHelper.cpp:2046
+#: src/gui/GUIApplicationWindow.cpp:623
+#: src/netedit/GNEApplicationWindowHelper.cpp:1443
+#: src/netedit/GNEApplicationWindowHelper.cpp:2047
 msgid "&Vehicles"
 msgstr "&Fahrzeuge"
 
-#: src/gui/GUIApplicationWindow.cpp:620
-#: src/netedit/GNEApplicationWindowHelper.cpp:2046
+#: src/gui/GUIApplicationWindow.cpp:623
+#: src/netedit/GNEApplicationWindowHelper.cpp:2047
 msgid "Open a dialog for locating a Vehicle."
 msgstr "Öffnet einen Dialog zum Auffinden von Fahrzeugen."
 
-#: src/gui/GUIApplicationWindow.cpp:623
-#: src/netedit/GNEApplicationWindowHelper.cpp:1447
-#: src/netedit/GNEApplicationWindowHelper.cpp:2049
+#: src/gui/GUIApplicationWindow.cpp:626
+#: src/netedit/GNEApplicationWindowHelper.cpp:1448
+#: src/netedit/GNEApplicationWindowHelper.cpp:2050
 msgid "&Persons"
 msgstr "&Personen"
 
-#: src/gui/GUIApplicationWindow.cpp:623
-#: src/netedit/GNEApplicationWindowHelper.cpp:2049
+#: src/gui/GUIApplicationWindow.cpp:626
+#: src/netedit/GNEApplicationWindowHelper.cpp:2050
 msgid "Open a dialog for locating a Person."
 msgstr "Öffnet einen Dialog zum Auffinden von Personen."
 
-#: src/gui/GUIApplicationWindow.cpp:626
+#: src/gui/GUIApplicationWindow.cpp:629
 msgid "&Container"
 msgstr "&Container"
 
-#: src/gui/GUIApplicationWindow.cpp:626
-#: src/netedit/GNEApplicationWindowHelper.cpp:2052
+#: src/gui/GUIApplicationWindow.cpp:629
+#: src/netedit/GNEApplicationWindowHelper.cpp:2053
 msgid "Open a dialog for locating a Container."
 msgstr "Öffnet einen Dialog, um einen Container zu finden."
 
-#: src/gui/GUIApplicationWindow.cpp:629
-#: src/netedit/GNEApplicationWindowHelper.cpp:2061
+#: src/gui/GUIApplicationWindow.cpp:632
+#: src/netedit/GNEApplicationWindowHelper.cpp:2062
 msgid "&TLS"
 msgstr "&LSA"
 
-#: src/gui/GUIApplicationWindow.cpp:629
-#: src/netedit/GNEApplicationWindowHelper.cpp:2061
+#: src/gui/GUIApplicationWindow.cpp:632
+#: src/netedit/GNEApplicationWindowHelper.cpp:2062
 msgid "Open a dialog for locating a Traffic Light."
 msgstr "Öffnet einen Dialog zum Auffinden einer Lichtsignalanlage."
 
-#: src/gui/GUIApplicationWindow.cpp:632
-#: src/netedit/GNEApplicationWindowHelper.cpp:637
-#: src/netedit/GNEApplicationWindowHelper.cpp:2064
+#: src/gui/GUIApplicationWindow.cpp:635
+#: src/netedit/GNEApplicationWindowHelper.cpp:638
+#: src/netedit/GNEApplicationWindowHelper.cpp:2065
 msgid "&Additional"
 msgstr "&Zusätzliche Elemente"
 
-#: src/gui/GUIApplicationWindow.cpp:632
-#: src/netedit/GNEApplicationWindowHelper.cpp:2064
+#: src/gui/GUIApplicationWindow.cpp:635
+#: src/netedit/GNEApplicationWindowHelper.cpp:2065
 msgid "Open a dialog for locating an Additional Structure."
 msgstr "Öffnet einen Dialog zum Auffinden einer weiteren Struktur."
 
-#: src/gui/GUIApplicationWindow.cpp:635
-#: src/netedit/GNEApplicationWindowHelper.cpp:2067
+#: src/gui/GUIApplicationWindow.cpp:638
+#: src/netedit/GNEApplicationWindowHelper.cpp:2068
 msgid "P&oI"
 msgstr "P&oI"
 
-#: src/gui/GUIApplicationWindow.cpp:635
-#: src/netedit/GNEApplicationWindowHelper.cpp:2067
+#: src/gui/GUIApplicationWindow.cpp:638
+#: src/netedit/GNEApplicationWindowHelper.cpp:2068
 msgid "Open a dialog for locating a Point of Interest."
 msgstr "Öffnet einen Dialog zum Auffinden eines PoI."
 
-#: src/gui/GUIApplicationWindow.cpp:638
-#: src/netedit/GNEApplicationWindowHelper.cpp:2070
+#: src/gui/GUIApplicationWindow.cpp:641
+#: src/netedit/GNEApplicationWindowHelper.cpp:2071
 msgid "Po&lygon"
 msgstr "Po&lygon"
 
-#: src/gui/GUIApplicationWindow.cpp:638
-#: src/netedit/GNEApplicationWindowHelper.cpp:2070
+#: src/gui/GUIApplicationWindow.cpp:641
+#: src/netedit/GNEApplicationWindowHelper.cpp:2071
 msgid "Open a dialog for locating a Polygon."
 msgstr "Öffne einen Dialog, um ein Polygon zu finden."
 
-#: src/gui/GUIApplicationWindow.cpp:641
+#: src/gui/GUIApplicationWindow.cpp:644
 msgid "Show Internal Structures"
 msgstr "Interne Strukturen anzeigen"
 
-#: src/gui/GUIApplicationWindow.cpp:641
+#: src/gui/GUIApplicationWindow.cpp:644
 msgid "Show internal junctions and streets in locator dialog."
 msgstr "Interne Knotenpunkte und Kanten im Finden-Dialog anzeigen."
 
-#: src/gui/GUIApplicationWindow.cpp:642
+#: src/gui/GUIApplicationWindow.cpp:645
 msgid "Show Parking Vehicles"
 msgstr "Parkende Fahrzeuge anzeigen"
 
-#: src/gui/GUIApplicationWindow.cpp:642
+#: src/gui/GUIApplicationWindow.cpp:645
 msgid "Show parking vehicles in locator dialog."
 msgstr "Parkende Fahrzeuge im Finden-Dialog anzeigen."
 
-#: src/gui/GUIApplicationWindow.cpp:644
+#: src/gui/GUIApplicationWindow.cpp:647
 msgid "Show vehicles outside the road network"
 msgstr "Außerhalb des Netzes befindende Fahrzeuge anzeigen"
 
-#: src/gui/GUIApplicationWindow.cpp:644
+#: src/gui/GUIApplicationWindow.cpp:647
 msgid ""
 "Show vehicles that are teleporting or driving remote-controlled outside the "
 "road network in locator dialog."
@@ -430,53 +430,53 @@ msgstr ""
 "Zeige teleportierte und ferngesteuerte Fahrzeuge, die sich außerhalb des "
 "Netzes befinden, im Finden-Dialog."
 
-#: src/gui/GUIApplicationWindow.cpp:649
+#: src/gui/GUIApplicationWindow.cpp:652
 msgid "Simulation"
 msgstr "&Simulation"
 
-#: src/gui/GUIApplicationWindow.cpp:651 src/netedit/dialogs/GNEDialog.cpp:477
+#: src/gui/GUIApplicationWindow.cpp:654 src/netedit/dialogs/GNEDialog.cpp:477
 #: src/netedit/dialogs/GNEDialog.cpp:494
 msgid "Run"
 msgstr "&Ausführen"
 
-#: src/gui/GUIApplicationWindow.cpp:651
+#: src/gui/GUIApplicationWindow.cpp:654
 msgid "Start/ Resume the simulation."
 msgstr "Simulation beginnen / fortführen."
 
-#: src/gui/GUIApplicationWindow.cpp:654
+#: src/gui/GUIApplicationWindow.cpp:657
 msgctxt "Simulation"
 msgid "Stop"
 msgstr "Halt"
 
-#: src/gui/GUIApplicationWindow.cpp:654
+#: src/gui/GUIApplicationWindow.cpp:657
 msgid "Halt the simulation."
 msgstr "Halte die Simulation an."
 
-#: src/gui/GUIApplicationWindow.cpp:657
+#: src/gui/GUIApplicationWindow.cpp:660
 msgid "Step"
 msgstr "&Schritt"
 
-#: src/gui/GUIApplicationWindow.cpp:657
+#: src/gui/GUIApplicationWindow.cpp:660
 msgid "Perform one simulation step."
 msgstr "Führe einen Simulationsschritt aus."
 
-#: src/gui/GUIApplicationWindow.cpp:660
+#: src/gui/GUIApplicationWindow.cpp:663
 msgid "Delay+"
 msgstr "Verzögerung+"
 
-#: src/gui/GUIApplicationWindow.cpp:660
+#: src/gui/GUIApplicationWindow.cpp:663
 msgid "Increase simulation step delay."
 msgstr "Erhöhe die Verzögerung pro Simulationsschritt."
 
-#: src/gui/GUIApplicationWindow.cpp:662
+#: src/gui/GUIApplicationWindow.cpp:665
 msgid "Delay-"
 msgstr "Verzögerung-"
 
-#: src/gui/GUIApplicationWindow.cpp:662
+#: src/gui/GUIApplicationWindow.cpp:665
 msgid "Decrease simulation step delay."
 msgstr "Reduziere die Verzögerung pro Simulationsschritt."
 
-#: src/gui/GUIApplicationWindow.cpp:664 src/netedit/dialogs/GNEDialog.cpp:421
+#: src/gui/GUIApplicationWindow.cpp:667 src/netedit/dialogs/GNEDialog.cpp:421
 #: src/netedit/dialogs/GNEParametersDialog.cpp:297
 #: src/netedit/frames/common/GNESelectorFrame.cpp:261
 #: src/netedit/frames/network/GNETLSEditorFrame.cpp:1377
@@ -485,11 +485,11 @@ msgstr "Reduziere die Verzögerung pro Simulationsschritt."
 msgid "Save"
 msgstr "Speichern"
 
-#: src/gui/GUIApplicationWindow.cpp:664
+#: src/gui/GUIApplicationWindow.cpp:667
 msgid "Save the current simulation state to a file."
 msgstr "Speichere den aktuellen Simulationsstand als Datei."
 
-#: src/gui/GUIApplicationWindow.cpp:667
+#: src/gui/GUIApplicationWindow.cpp:670
 #: src/netedit/dialogs/GNEParametersDialog.cpp:296
 #: src/netedit/frames/common/GNESelectorFrame.cpp:263
 #: src/netedit/frames/network/GNETLSEditorFrame.cpp:2884
@@ -497,195 +497,214 @@ msgstr "Speichere den aktuellen Simulationsstand als Datei."
 msgid "Load"
 msgstr "Laden"
 
-#: src/gui/GUIApplicationWindow.cpp:667
+#: src/gui/GUIApplicationWindow.cpp:670
 msgid "Load simulation state for the current network from file."
 msgstr "Lade einen Simulationsstand für das aktuelle Netz aus einer Datei."
 
-#: src/gui/GUIApplicationWindow.cpp:671
-#: src/netedit/GNEApplicationWindow.cpp:1704
+#: src/gui/GUIApplicationWindow.cpp:674
+#: src/netedit/GNEApplicationWindow.cpp:1715
 msgid "&Window"
 msgstr "&Fenster"
 
-#: src/gui/GUIApplicationWindow.cpp:672 src/gui/GUIApplicationWindow.cpp:819
+#: src/gui/GUIApplicationWindow.cpp:675 src/gui/GUIApplicationWindow.cpp:826
 msgid "Open new view"
 msgstr "Öffne eine neue Ansicht"
 
-#: src/gui/GUIApplicationWindow.cpp:672 src/gui/GUIApplicationWindow.cpp:819
+#: src/gui/GUIApplicationWindow.cpp:675 src/gui/GUIApplicationWindow.cpp:826
 msgid "Open a new microscopic view."
 msgstr "Öffne eine neue mikroskopische Ansicht."
 
-#: src/gui/GUIApplicationWindow.cpp:674 src/gui/GUIApplicationWindow.cpp:822
+#: src/gui/GUIApplicationWindow.cpp:677 src/gui/GUIApplicationWindow.cpp:829
 msgid "Open new 3D view"
 msgstr "Öffne eine neue 3D-Ansicht"
 
-#: src/gui/GUIApplicationWindow.cpp:674 src/gui/GUIApplicationWindow.cpp:822
+#: src/gui/GUIApplicationWindow.cpp:677 src/gui/GUIApplicationWindow.cpp:829
 msgid "Open a new 3D view."
 msgstr "Öffne eine neue 3D-Ansicht."
 
-#: src/gui/GUIApplicationWindow.cpp:677
+#: src/gui/GUIApplicationWindow.cpp:680
 msgid "Tile &Horizontally"
 msgstr "&Übereinander anordnen"
 
-#: src/gui/GUIApplicationWindow.cpp:677
+#: src/gui/GUIApplicationWindow.cpp:680
 msgid "Tile the views horizontally."
 msgstr "Ordne die Ansichten übereinander an."
 
-#: src/gui/GUIApplicationWindow.cpp:680
+#: src/gui/GUIApplicationWindow.cpp:683
 msgid "Tile &Vertically"
 msgstr "&Nebeneinander anordnen"
 
-#: src/gui/GUIApplicationWindow.cpp:680
+#: src/gui/GUIApplicationWindow.cpp:683
 msgid "Tile the views vertically."
 msgstr "Ordne die Ansichten nebeneinander an."
 
-#: src/gui/GUIApplicationWindow.cpp:683
+#: src/gui/GUIApplicationWindow.cpp:686
 msgid "Cascade"
 msgstr "&Versetzt anordnen"
 
-#: src/gui/GUIApplicationWindow.cpp:683
+#: src/gui/GUIApplicationWindow.cpp:686
 msgid "Cascade the views."
 msgstr "Ordne die Ansichten versetzt an."
 
-#: src/gui/GUIApplicationWindow.cpp:687
+#: src/gui/GUIApplicationWindow.cpp:690
 #: src/gui/dialogs/GUIDialog_Breakpoints.cpp:101
 #: src/utils/gui/windows/GUIDialog_ChooserAbstract.cpp:117
 msgid "&Close"
 msgstr "&Schließen"
 
-#: src/gui/GUIApplicationWindow.cpp:687
+#: src/gui/GUIApplicationWindow.cpp:690
 msgid "Close the selected view."
 msgstr "Schließe die ausgewählte Ansicht."
 
-#: src/gui/GUIApplicationWindow.cpp:697
+#: src/gui/GUIApplicationWindow.cpp:700
 msgid "&Others..."
 msgstr "&Weitere..."
 
-#: src/gui/GUIApplicationWindow.cpp:700
-#: src/netedit/GNEApplicationWindowHelper.cpp:2164
+#: src/gui/GUIApplicationWindow.cpp:703
+#: src/netedit/GNEApplicationWindowHelper.cpp:2165
 msgid "Show Status Line"
 msgstr "Zeige Statuszeile"
 
-#: src/gui/GUIApplicationWindow.cpp:700
+#: src/gui/GUIApplicationWindow.cpp:703
 msgid "Toggle the Status Bar on/off."
 msgstr "Blende die Statuszeile ein/aus."
 
-#: src/gui/GUIApplicationWindow.cpp:701
-#: src/netedit/GNEApplicationWindowHelper.cpp:2167
+#: src/gui/GUIApplicationWindow.cpp:704
+#: src/netedit/GNEApplicationWindowHelper.cpp:2168
 msgid "Show Message Window"
 msgstr "Zeige Meldungsfenster"
 
-#: src/gui/GUIApplicationWindow.cpp:701
-#: src/netedit/GNEApplicationWindowHelper.cpp:2167
+#: src/gui/GUIApplicationWindow.cpp:704
+#: src/netedit/GNEApplicationWindowHelper.cpp:2168
 msgid "Toggle the Message Window on/off."
 msgstr "Blende das Meldungsfenster ein/aus."
 
-#: src/gui/GUIApplicationWindow.cpp:702
+#: src/gui/GUIApplicationWindow.cpp:705
+#: src/netedit/GNEApplicationWindowHelper.cpp:2171
+msgid "Toggle Message Window and Status Line"
+msgstr ""
+
+#: src/gui/GUIApplicationWindow.cpp:705
+#: src/netedit/GNEApplicationWindowHelper.cpp:2171
+msgid "Show or hide both the Message Window and the Status Line."
+msgstr ""
+
+#: src/gui/GUIApplicationWindow.cpp:707
 msgid "Show Simulation Time"
 msgstr "Zeige Simulationszeit"
 
-#: src/gui/GUIApplicationWindow.cpp:702
+#: src/gui/GUIApplicationWindow.cpp:707
 msgid "Toggle the Simulation Time on/off."
 msgstr "Blende die Simulationszeit ein/aus."
 
-#: src/gui/GUIApplicationWindow.cpp:703
+#: src/gui/GUIApplicationWindow.cpp:708
 msgid "Show Simulation Delay"
 msgstr "Zeige Simulationsverzögerung"
 
-#: src/gui/GUIApplicationWindow.cpp:703
+#: src/gui/GUIApplicationWindow.cpp:708
 msgid "Toggle the Simulation Delay Entry on/off."
 msgstr "Blende die Simulationsverzögerung ein/aus."
 
-#: src/gui/GUIApplicationWindow.cpp:708
-#: src/netedit/GNEApplicationWindowHelper.cpp:2171
+#: src/gui/GUIApplicationWindow.cpp:713
+#: src/netedit/GNEApplicationWindowHelper.cpp:2175
 msgid "Clear Message Window"
 msgstr "Leere das Meldungsfenster"
 
-#: src/gui/GUIApplicationWindow.cpp:708
+#: src/gui/GUIApplicationWindow.cpp:713
 msgid "Clear the message window."
 msgstr "Leere das Meldungsfenster."
 
-#: src/gui/GUIApplicationWindow.cpp:715
-#: src/netedit/GNEApplicationWindow.cpp:1710
+#: src/gui/GUIApplicationWindow.cpp:720
+#: src/netedit/GNEApplicationWindow.cpp:1721
 msgid "&Help"
 msgstr "&Hilfe"
 
-#: src/gui/GUIApplicationWindow.cpp:717
+#: src/gui/GUIApplicationWindow.cpp:722
 msgid "&Online Documentation"
 msgstr "&Online-Dokumentation"
 
-#: src/gui/GUIApplicationWindow.cpp:717
-#: src/netedit/GNEApplicationWindowHelper.cpp:2187
+#: src/gui/GUIApplicationWindow.cpp:722
+#: src/netedit/GNEApplicationWindowHelper.cpp:2191
 msgid "Open Online documentation."
 msgstr "Öffne die Online-Dokumentation."
 
-#: src/gui/GUIApplicationWindow.cpp:720
+#: src/gui/GUIApplicationWindow.cpp:725
 msgid "&Changelog"
 msgstr "Änderungs&protokoll"
 
-#: src/gui/GUIApplicationWindow.cpp:720
-#: src/netedit/GNEApplicationWindowHelper.cpp:2190
+#: src/gui/GUIApplicationWindow.cpp:725
+#: src/netedit/GNEApplicationWindowHelper.cpp:2194
 msgid "Open Changelog."
 msgstr "Öffne das Änderungsprotokoll."
 
-#: src/gui/GUIApplicationWindow.cpp:722
+#: src/gui/GUIApplicationWindow.cpp:727
 msgid "&Hotkeys"
 msgstr "&Hotkeys"
 
-#: src/gui/GUIApplicationWindow.cpp:722
-#: src/netedit/GNEApplicationWindowHelper.cpp:2192
+#: src/gui/GUIApplicationWindow.cpp:727
+#: src/netedit/GNEApplicationWindowHelper.cpp:2196
 msgid "Open Hotkeys."
 msgstr "Gehe zu Hotkeys."
 
-#: src/gui/GUIApplicationWindow.cpp:724
+#: src/gui/GUIApplicationWindow.cpp:729
 msgid "&Tutorial"
 msgstr "&Tutorial"
 
-#: src/gui/GUIApplicationWindow.cpp:724
-#: src/netedit/GNEApplicationWindowHelper.cpp:2194
+#: src/gui/GUIApplicationWindow.cpp:729
+#: src/netedit/GNEApplicationWindowHelper.cpp:2198
 msgid "Open Tutorial."
 msgstr "Gehe zu Tutorials."
 
-#: src/gui/GUIApplicationWindow.cpp:726
+#: src/gui/GUIApplicationWindow.cpp:731
 msgid "&Feedback"
 msgstr "&Rückmeldung"
 
-#: src/gui/GUIApplicationWindow.cpp:726
+#: src/gui/GUIApplicationWindow.cpp:731
 msgid "Open feedback dialog."
 msgstr "Rückmelde-Dialog öffnen."
 
-#: src/gui/GUIApplicationWindow.cpp:729
+#: src/gui/GUIApplicationWindow.cpp:733
+msgid "&News"
+msgstr ""
+
+#: src/gui/GUIApplicationWindow.cpp:733
+#: src/netedit/GNEApplicationWindowHelper.cpp:2202
+msgid "Show the latest SUMO news."
+msgstr ""
+
+#: src/gui/GUIApplicationWindow.cpp:736
 msgid "&About"
 msgstr "Ü&ber"
 
-#: src/gui/GUIApplicationWindow.cpp:729
+#: src/gui/GUIApplicationWindow.cpp:736
 msgid "About sumo-gui."
 msgstr "Über sumo-gui."
 
-#: src/gui/GUIApplicationWindow.cpp:744
+#: src/gui/GUIApplicationWindow.cpp:751
 msgid "\tOpen simulation\tOpen a simulation (Configuration file)."
 msgstr "\tSimulation öffnen\tÖffne eine Simulation (Konfigurationsdatei)."
 
-#: src/gui/GUIApplicationWindow.cpp:746
+#: src/gui/GUIApplicationWindow.cpp:753
 msgid "\tOpen network\tOpen a network."
 msgstr "\tNetz öffnen\tÖffne ein Netz."
 
-#: src/gui/GUIApplicationWindow.cpp:748
+#: src/gui/GUIApplicationWindow.cpp:755
 msgid "\tReload\tReloads the simulation / the network."
 msgstr "\tNeu laden\tLädt die Simulation / das Netz erneut."
 
-#: src/gui/GUIApplicationWindow.cpp:757
+#: src/gui/GUIApplicationWindow.cpp:764
 msgid "\tRun\tStart/Resume the loaded simulation."
 msgstr "\tAusführen\tBeginne oder führe die Simulation fort."
 
-#: src/gui/GUIApplicationWindow.cpp:759
+#: src/gui/GUIApplicationWindow.cpp:766
 msgid "\tStop\tHalt the running simulation."
 msgstr "\tHalt\tHalte die Simulation an."
 
-#: src/gui/GUIApplicationWindow.cpp:761
+#: src/gui/GUIApplicationWindow.cpp:768
 msgid "\tStep\tPerform a single simulation step."
 msgstr "\tSchritt\tFühre einen einzelnen Simulationsschritt aus."
 
-#: src/gui/GUIApplicationWindow.cpp:769
+#: src/gui/GUIApplicationWindow.cpp:776
 msgid ""
 "Time:\tToggle between time formats\tToggle between seconds and "
 "hour:minute:seconds display."
@@ -693,7 +712,7 @@ msgstr ""
 "Zeit:\tWechsle zwischen Zeitformaten\tWechsle Zeitformat zwischen Sekunden "
 "und Stunde:Minute:Sekunde."
 
-#: src/gui/GUIApplicationWindow.cpp:783
+#: src/gui/GUIApplicationWindow.cpp:790
 msgid ""
 "Delay (ms):\tDelay per simulated second\tDelay per simulated second. Click "
 "to toggle between the last two delay values."
@@ -702,11 +721,11 @@ msgstr ""
 "simulierte Sekunde. Wechsle mit Klick zwischen den letzten zwei "
 "Verzögerungswerten vor und zurück."
 
-#: src/gui/GUIApplicationWindow.cpp:806
+#: src/gui/GUIApplicationWindow.cpp:813
 msgid "Scale Traffic:"
 msgstr "Skaliere Verkehrsaufkommen:"
 
-#: src/gui/GUIApplicationWindow.cpp:807
+#: src/gui/GUIApplicationWindow.cpp:814
 msgid ""
 "Scale traffic volume from running flows and from vehicles that are loaded "
 "incrementally from route files."
@@ -714,235 +733,235 @@ msgstr ""
 "Skaliere das Verkehrsaufkommen aus bereits aktiven Flüssen und "
 "Einzelfahrzeugen, die inkrementell aus Route-Dateien geladen werden."
 
-#: src/gui/GUIApplicationWindow.cpp:827
+#: src/gui/GUIApplicationWindow.cpp:834
 #: src/utils/gui/windows/GUIGlChildWindow.cpp:140
 msgid "Toggle View Tooltips"
 msgstr "Hinweistexte über der Ansicht an-/abschalten"
 
-#: src/gui/GUIApplicationWindow.cpp:827
+#: src/gui/GUIApplicationWindow.cpp:834
 #: src/utils/gui/windows/GUIGlChildWindow.cpp:140
 msgid "Toggles whether tooltips in the view shall be shown."
 msgstr "Schaltet die Darstellung von Hinweistexten über der Ansicht an/ab."
 
-#: src/gui/GUIApplicationWindow.cpp:833
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:78
+#: src/gui/GUIApplicationWindow.cpp:840
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:79
 #: src/netedit/dialogs/tools/GNEPythonToolDialog.cpp:68
 #: src/utils/gui/windows/GUIGlChildWindow.cpp:146
 msgid "Toggle Menu Tooltips"
 msgstr "Hinweistexte über dem Menü an-/abschalten"
 
-#: src/gui/GUIApplicationWindow.cpp:833
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:78
+#: src/gui/GUIApplicationWindow.cpp:840
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:79
 #: src/netedit/dialogs/tools/GNEPythonToolDialog.cpp:68
 #: src/utils/gui/windows/GUIGlChildWindow.cpp:146
 msgid "Toggles whether tooltips in the menu shall be shown."
 msgstr "Schaltet die Darstellung von Hinweistexten über dem Menü an/ab."
 
-#: src/gui/GUIApplicationWindow.cpp:844
+#: src/gui/GUIApplicationWindow.cpp:851
 msgid "Waiting Time:"
 msgstr "Wartezeit:"
 
-#: src/gui/GUIApplicationWindow.cpp:844
+#: src/gui/GUIApplicationWindow.cpp:851
 msgid "Time spent waiting accumulated for all vehicles"
 msgstr "Über alle Fahrzeuge summierte Wartezeit"
 
-#: src/gui/GUIApplicationWindow.cpp:855
+#: src/gui/GUIApplicationWindow.cpp:862
 msgid "Time Loss:"
 msgstr "Verlustzeit:"
 
-#: src/gui/GUIApplicationWindow.cpp:855
+#: src/gui/GUIApplicationWindow.cpp:862
 msgid ""
 "Time lost due to being unable to drive with maximum speed for all vehicles"
 msgstr ""
 "Über alle Fahrzeuge summierte Verlustzeit (Zeitdifferenz zur Fahrt mit "
 "maximaler Geschwindigkeit)"
 
-#: src/gui/GUIApplicationWindow.cpp:866
+#: src/gui/GUIApplicationWindow.cpp:873
 msgid "Distance (km):"
 msgstr "Fahrleistung (km):"
 
-#: src/gui/GUIApplicationWindow.cpp:866
+#: src/gui/GUIApplicationWindow.cpp:873
 msgid "Total distance driven by DRT vehicles"
 msgstr "Fahrleistungssumme über alle DRT-Fahrzeuge"
 
-#: src/gui/GUIApplicationWindow.cpp:877
+#: src/gui/GUIApplicationWindow.cpp:884
 msgid "Emergency Vehicle waiting time:"
 msgstr "Wartezeit von Einsatzfahrzeugen:"
 
-#: src/gui/GUIApplicationWindow.cpp:877
+#: src/gui/GUIApplicationWindow.cpp:884
 msgid "Time spent waiting accumulated for emergency vehicles"
 msgstr "Über alle Einsatzfahrzeuge summierte Wartezeit"
 
-#: src/gui/GUIApplicationWindow.cpp:902
-#: src/netedit/GNEApplicationWindowHelper.cpp:157
+#: src/gui/GUIApplicationWindow.cpp:909
+#: src/netedit/GNEApplicationWindowHelper.cpp:158
 msgid "Cl&ear Recent Networks"
 msgstr "Chronik der letzten Netze leeren"
 
-#: src/gui/GUIApplicationWindow.cpp:903
-#: src/netedit/GNEApplicationWindowHelper.cpp:158
+#: src/gui/GUIApplicationWindow.cpp:910
+#: src/netedit/GNEApplicationWindowHelper.cpp:159
 msgid "No Recent Networks"
 msgstr "Keine letzten Netze"
 
-#: src/gui/GUIApplicationWindow.cpp:907
-#: src/netedit/GNEApplicationWindowHelper.cpp:162
+#: src/gui/GUIApplicationWindow.cpp:914
+#: src/netedit/GNEApplicationWindowHelper.cpp:163
 msgid "Recent Networks"
 msgstr "Letzte Netze"
 
-#: src/gui/GUIApplicationWindow.cpp:925
-#: src/netedit/GNEApplicationWindowHelper.cpp:180
+#: src/gui/GUIApplicationWindow.cpp:932
+#: src/netedit/GNEApplicationWindowHelper.cpp:181
 msgid "Cl&ear Recent Configs"
 msgstr "Chronik der letzten Konfigurationen leeren"
 
-#: src/gui/GUIApplicationWindow.cpp:926
-#: src/netedit/GNEApplicationWindowHelper.cpp:181
+#: src/gui/GUIApplicationWindow.cpp:933
+#: src/netedit/GNEApplicationWindowHelper.cpp:182
 msgid "No Recent Configs"
 msgstr "Keine letzten Konfigurationen"
 
-#: src/gui/GUIApplicationWindow.cpp:930
-#: src/netedit/GNEApplicationWindowHelper.cpp:185
+#: src/gui/GUIApplicationWindow.cpp:937
+#: src/netedit/GNEApplicationWindowHelper.cpp:186
 msgid "Recent Configs"
 msgstr "Letzte Konfigurationen"
 
-#: src/gui/GUIApplicationWindow.cpp:1094 src/gui/GUIApplicationWindow.cpp:1120
+#: src/gui/GUIApplicationWindow.cpp:1101 src/gui/GUIApplicationWindow.cpp:1127
 msgid "Running %."
 msgstr "Führt % aus."
 
-#: src/gui/GUIApplicationWindow.cpp:1130
+#: src/gui/GUIApplicationWindow.cpp:1137
 msgid "Open Simulation Configuration"
 msgstr "Öffne Simulationskonfiguration"
 
-#: src/gui/GUIApplicationWindow.cpp:1150
+#: src/gui/GUIApplicationWindow.cpp:1157
 msgid "Open Network"
 msgstr "Netz öffnen"
 
-#: src/gui/GUIApplicationWindow.cpp:1170
+#: src/gui/GUIApplicationWindow.cpp:1177
 msgid "Open Shapes"
 msgstr "Shapes laden"
 
-#: src/gui/GUIApplicationWindow.cpp:1184 src/gui/GUIApplicationWindow.cpp:1212
+#: src/gui/GUIApplicationWindow.cpp:1191 src/gui/GUIApplicationWindow.cpp:1219
 msgid "Loading of % failed."
 msgstr "Laden von % fehlgeschlagen."
 
-#: src/gui/GUIApplicationWindow.cpp:1201
+#: src/gui/GUIApplicationWindow.cpp:1208
 msgid "Open EdgeData"
 msgstr "Lade EdgeData"
 
-#: src/gui/GUIApplicationWindow.cpp:1237
+#: src/gui/GUIApplicationWindow.cpp:1244
 msgid "Auto-Reloading."
 msgstr "Lade erneut (automatisch)."
 
-#: src/gui/GUIApplicationWindow.cpp:1237
+#: src/gui/GUIApplicationWindow.cpp:1244
 msgid "TraCI-Loading."
 msgstr "Lade (duch TraCI ausgelöst)."
 
-#: src/gui/GUIApplicationWindow.cpp:1239
+#: src/gui/GUIApplicationWindow.cpp:1246
 msgid "Reloading."
 msgstr "Lade erneut."
 
-#: src/gui/GUIApplicationWindow.cpp:1250
+#: src/gui/GUIApplicationWindow.cpp:1257
 msgid "Quick-Reloading."
 msgstr "Lade erneut (Schnellmodus)."
 
-#: src/gui/GUIApplicationWindow.cpp:1260
-#: src/netedit/GNEApplicationWindow.cpp:1246
+#: src/gui/GUIApplicationWindow.cpp:1267
+#: src/netedit/GNEApplicationWindow.cpp:1250
 msgid "Already loading!"
 msgstr "Lädt bereits!"
 
-#: src/gui/GUIApplicationWindow.cpp:1272
+#: src/gui/GUIApplicationWindow.cpp:1279
 msgid "Save SUMO Configuration"
 msgstr "Speichere Simulationskonfiguration"
 
-#: src/gui/GUIApplicationWindow.cpp:1286
+#: src/gui/GUIApplicationWindow.cpp:1293
 msgid "Configuration saved to %."
 msgstr "Konfiguration wurde in % gespeichert."
 
-#: src/gui/GUIApplicationWindow.cpp:1288
+#: src/gui/GUIApplicationWindow.cpp:1295
 msgid "Could not save configuration to %."
 msgstr "Konnte die Konfiguration nicht in % speichern."
 
-#: src/gui/GUIApplicationWindow.cpp:1354 src/gui/GUIApplicationWindow.cpp:1380
-#: src/gui/GUIApplicationWindow.cpp:2375
+#: src/gui/GUIApplicationWindow.cpp:1361 src/gui/GUIApplicationWindow.cpp:1387
+#: src/gui/GUIApplicationWindow.cpp:2391
 msgid "No simulation loaded!"
 msgstr "Keine Simulation geladen!"
 
-#: src/gui/GUIApplicationWindow.cpp:1396
+#: src/gui/GUIApplicationWindow.cpp:1403
 msgid "Save Simulation State"
 msgstr "Speichere Simulationsstand"
 
-#: src/gui/GUIApplicationWindow.cpp:1408
+#: src/gui/GUIApplicationWindow.cpp:1415
 msgid "Simulation state saved to '%'."
 msgstr "Simulationsstand in '%' gespeichert."
 
-#: src/gui/GUIApplicationWindow.cpp:1416
+#: src/gui/GUIApplicationWindow.cpp:1423
 msgid "Load Simulation State"
 msgstr "Lade Simulationsstand"
 
-#: src/gui/GUIApplicationWindow.cpp:1428
+#: src/gui/GUIApplicationWindow.cpp:1435
 msgid "State loaded from '%'."
 msgstr "Stand von '%' geladen."
 
-#: src/gui/GUIApplicationWindow.cpp:1430
+#: src/gui/GUIApplicationWindow.cpp:1437
 msgid "Failed to load state from '%' (%)."
 msgstr "Laden des Stands aus '%' fehlgeschlagen (%)."
 
-#: src/gui/GUIApplicationWindow.cpp:1577
+#: src/gui/GUIApplicationWindow.cpp:1591
 msgid "Scale number of vehicles in simulation"
 msgstr "Skaliere die Anzahl an Fahrzeugen in der Simulation"
 
-#: src/gui/GUIApplicationWindow.cpp:1594
+#: src/gui/GUIApplicationWindow.cpp:1608
 msgid "Open sumo config in netedit"
 msgstr "Sumo-Konfiguration in netedit öffnen"
 
-#: src/gui/GUIApplicationWindow.cpp:1967
+#: src/gui/GUIApplicationWindow.cpp:1983
 msgid "Loading of '%' failed!"
 msgstr "Laden von '%' fehlgeschlagen!"
 
-#: src/gui/GUIApplicationWindow.cpp:1981
+#: src/gui/GUIApplicationWindow.cpp:1997
 msgid "'%' loaded."
 msgstr "'%' geladen."
 
-#: src/gui/GUIApplicationWindow.cpp:2095
+#: src/gui/GUIApplicationWindow.cpp:2111
 msgid "SUMO Interactive Traffic Light"
 msgstr "SUMO Interaktive Lichtsignalanlage"
 
-#: src/gui/GUIApplicationWindow.cpp:2097
+#: src/gui/GUIApplicationWindow.cpp:2113
 msgid "SUMO Interactive Demand-Responsive-Transport"
 msgstr "SUMO Interaktive Flexible Bedienung"
 
-#: src/gui/GUIApplicationWindow.cpp:2262
+#: src/gui/GUIApplicationWindow.cpp:2278
 msgid "Simulation ended at time: %. (%)"
 msgstr "Simulation zur Zeit % beendet. (%)"
 
-#: src/gui/GUIApplicationWindow.cpp:2265
+#: src/gui/GUIApplicationWindow.cpp:2281
 msgid "Simulation ended at time: %."
 msgstr "Simulation zur Zeit % beendet."
 
-#: src/gui/GUIApplicationWindow.cpp:2266
+#: src/gui/GUIApplicationWindow.cpp:2282
 msgid "Reason:"
 msgstr "Grund:"
 
-#: src/gui/GUIApplicationWindow.cpp:2267
+#: src/gui/GUIApplicationWindow.cpp:2283
 msgid "Do you want to close all open files and views?"
 msgstr "Alle Dateien und Ansichten schließen?"
 
-#: src/gui/GUIApplicationWindow.cpp:2268
+#: src/gui/GUIApplicationWindow.cpp:2284
 msgid "Simulation ended"
 msgstr "Simulation beendet"
 
-#: src/gui/GUIApplicationWindow.cpp:2366 src/gui/GUILoadThread.cpp:118
+#: src/gui/GUIApplicationWindow.cpp:2382 src/gui/GUILoadThread.cpp:119
 msgid "Loading '%'."
 msgstr "Lade '%'."
 
-#: src/gui/GUIApplicationWindow.cpp:2540 src/gui/GUIApplicationWindow.cpp:2542
-#: src/gui/GUIApplicationWindow.cpp:2543 src/gui/GUIApplicationWindow.cpp:2544
+#: src/gui/GUIApplicationWindow.cpp:2556 src/gui/GUIApplicationWindow.cpp:2558
+#: src/gui/GUIApplicationWindow.cpp:2559 src/gui/GUIApplicationWindow.cpp:2560
 msgid "seconds"
 msgstr "Sekunden"
 
-#: src/gui/GUIApplicationWindow.cpp:2703
+#: src/gui/GUIApplicationWindow.cpp:2719
 msgid "Set breakpoint at %"
 msgstr "Unterbrechungspunkt bei % setzen"
 
-#: src/gui/GUILoadThread.cpp:210
+#: src/gui/GUILoadThread.cpp:211
 msgid "Could not load edgedata-files '%'"
 msgstr "Konnte edgedata-Dateien '%' nicht laden"
 
@@ -1138,6 +1157,8 @@ msgstr ""
 #: src/netedit/dialogs/GNEDialog.cpp:528
 #: src/netedit/frames/network/GNEConnectorFrame.cpp:104
 #: src/netedit/frames/network/GNEProhibitionFrame.cpp:173
+#: src/utils/gui/windows/GUIMainWindow.cpp:682
+#: src/utils/gui/windows/GUINewsFeed.cpp:396
 msgid "OK"
 msgstr "OK"
 
@@ -1311,7 +1332,7 @@ msgid "Abort stop"
 msgstr "Halt abbrechen"
 
 #: src/guisim/GUIBaseVehicle.cpp:393
-#: src/netedit/GNEApplicationWindowHelper.cpp:722
+#: src/netedit/GNEApplicationWindowHelper.cpp:723
 msgid "Stop"
 msgstr "An&halten"
 
@@ -1321,7 +1342,7 @@ msgstr "An&halten"
 msgid "Remove"
 msgstr "Entfernen"
 
-#: src/guisim/GUIBaseVehicle.cpp:883 src/guisim/GUIVehicle.cpp:640
+#: src/guisim/GUIBaseVehicle.cpp:887 src/guisim/GUIVehicle.cpp:640
 msgid "Vehicle parameter '%' key '%' is not a number for vehicle '%'."
 msgstr ""
 "Fahrzeugparameter '%' (Schlüssel '%') von Fahrzeug '%' kann nicht als Zahl "
@@ -2537,117 +2558,117 @@ msgstr ""
 msgid "This system has no OpenGL support. Exiting."
 msgstr "Dieses System unterstützt OpenGL nicht. Abbruch."
 
-#: src/netedit/GNEApplicationWindow.cpp:547
+#: src/netedit/GNEApplicationWindow.cpp:550
 msgid "A microscopic, multi-modal traffic simulation."
 msgstr ""
 "Grafische Version der mikroskopischen, multimodalen Verkehrssimulation SUMO."
 
-#: src/netedit/GNEApplicationWindow.cpp:564
+#: src/netedit/GNEApplicationWindow.cpp:567
 msgid "Close dialog automatically"
 msgstr "Dialog automatisch schließen"
 
-#: src/netedit/GNEApplicationWindow.cpp:592
+#: src/netedit/GNEApplicationWindow.cpp:595
 msgid "Recomputing"
 msgstr "Erneute Berechnung"
 
-#: src/netedit/GNEApplicationWindow.cpp:593
+#: src/netedit/GNEApplicationWindow.cpp:596
 msgid "Recomputing is needed"
 msgstr "Erneute Berechnung notwendig"
 
-#: src/netedit/GNEApplicationWindow.cpp:615
+#: src/netedit/GNEApplicationWindow.cpp:618
 msgid "Test coordinate"
 msgstr "Test-Koordinate"
 
-#: src/netedit/GNEApplicationWindow.cpp:783
+#: src/netedit/GNEApplicationWindow.cpp:787
 msgid "netconvert config file"
 msgstr "netconvert-Konfigurationsdatei"
 
-#: src/netedit/GNEApplicationWindow.cpp:812
-#: src/netedit/GNEApplicationWindow.cpp:3617
+#: src/netedit/GNEApplicationWindow.cpp:816
+#: src/netedit/GNEApplicationWindow.cpp:3628
 #: src/netedit/dialogs/tools/GNENetgenerateDialog.cpp:115
 #: src/netedit/dialogs/tools/GNEPythonToolDialogElements.cpp:375
 msgid "network file"
 msgstr "Netzdatei"
 
-#: src/netedit/GNEApplicationWindow.cpp:829
+#: src/netedit/GNEApplicationWindow.cpp:833
 msgid "OpenStreetMap file"
 msgstr "OpenStreetMap-Datei"
 
-#: src/netedit/GNEApplicationWindow.cpp:846
-#: src/netedit/GNEApplicationWindow.cpp:3795
+#: src/netedit/GNEApplicationWindow.cpp:850
+#: src/netedit/GNEApplicationWindow.cpp:3806
 msgid "netedit config file"
 msgstr "netedit-Konfigurationsdatei"
 
-#: src/netedit/GNEApplicationWindow.cpp:876
-#: src/netedit/GNEApplicationWindow.cpp:3937
+#: src/netedit/GNEApplicationWindow.cpp:880
+#: src/netedit/GNEApplicationWindow.cpp:3948
 #: src/netedit/dialogs/tools/GNEPythonToolDialogElements.cpp:551
 msgid "sumo config file"
 msgstr "sumo-Konfigurationsdatei"
 
-#: src/netedit/GNEApplicationWindow.cpp:999
-#: src/netedit/GNEApplicationWindow.cpp:4074
+#: src/netedit/GNEApplicationWindow.cpp:1003
+#: src/netedit/GNEApplicationWindow.cpp:4085
 msgid "Traffic Light definitions file"
 msgstr "LSA-Definitionsdatei"
 
-#: src/netedit/GNEApplicationWindow.cpp:1037
-#: src/netedit/GNEApplicationWindow.cpp:4098
+#: src/netedit/GNEApplicationWindow.cpp:1041
+#: src/netedit/GNEApplicationWindow.cpp:4109
 msgid "EdgeTypes file"
 msgstr "Kantentypdatei"
 
-#: src/netedit/GNEApplicationWindow.cpp:1131
+#: src/netedit/GNEApplicationWindow.cpp:1135
 msgid "Reloading netedit config file '%'"
 msgstr "Die netedit-Konfiguration '%' wird erneut geladen"
 
-#: src/netedit/GNEApplicationWindow.cpp:1136
+#: src/netedit/GNEApplicationWindow.cpp:1140
 msgid "Reloading sumo config file '%'"
 msgstr "Die sumo-Konfiguration '%' wird erneut geladen"
 
-#: src/netedit/GNEApplicationWindow.cpp:1141
-#: src/netedit/GNEApplicationWindow.cpp:1217
+#: src/netedit/GNEApplicationWindow.cpp:1145
+#: src/netedit/GNEApplicationWindow.cpp:1221
 msgid "Reloading network file '%'"
 msgstr "Das Netz '%' wird erneut geladen"
 
-#: src/netedit/GNEApplicationWindow.cpp:1156
+#: src/netedit/GNEApplicationWindow.cpp:1160
 msgid "&Reload Netedit config"
 msgstr "Netedit-Konfiguration erneut laden"
 
-#: src/netedit/GNEApplicationWindow.cpp:1157
+#: src/netedit/GNEApplicationWindow.cpp:1161
 msgid "&Reload Sumo config"
 msgstr "Sumo-Konfiguration erneut laden"
 
-#: src/netedit/GNEApplicationWindow.cpp:1158
+#: src/netedit/GNEApplicationWindow.cpp:1162
 msgid "&Reload Network"
 msgstr "Netz erneut laden"
 
-#: src/netedit/GNEApplicationWindow.cpp:1418
+#: src/netedit/GNEApplicationWindow.cpp:1429
 msgid "Loading of netedit config '%' failed"
 msgstr "Ladevorgang der netedit-Konfiguration '%' fehlgeschlagen"
 
-#: src/netedit/GNEApplicationWindow.cpp:1421
+#: src/netedit/GNEApplicationWindow.cpp:1432
 msgid "Loading of sumo config '%' failed"
 msgstr "Ladevorgang der sumo-Konfiguration '%' fehlgeschlagen"
 
-#: src/netedit/GNEApplicationWindow.cpp:1424
+#: src/netedit/GNEApplicationWindow.cpp:1435
 msgid "Loading of netconvert config '%' failed"
 msgstr "Ladevorgang der netconvert-Konfiguration '%' fehlgeschlagen"
 
-#: src/netedit/GNEApplicationWindow.cpp:1427
+#: src/netedit/GNEApplicationWindow.cpp:1438
 msgid "Loading of network '%' failed"
 msgstr "Das Netz '%' konnte nicht geladen werden"
 
-#: src/netedit/GNEApplicationWindow.cpp:1430
+#: src/netedit/GNEApplicationWindow.cpp:1441
 msgid "Loading of OSM Network '%' failed"
 msgstr "Ladevorgang des OSM-Netzes '%' fehlgeschlagen"
 
-#: src/netedit/GNEApplicationWindow.cpp:1433
+#: src/netedit/GNEApplicationWindow.cpp:1444
 msgid "Invalid Options. Nothing loaded"
 msgstr "Ungültige Optionen. Nichts wurde geladen"
 
-#: src/netedit/GNEApplicationWindow.cpp:1436
+#: src/netedit/GNEApplicationWindow.cpp:1447
 msgid "Could not build projection. Nothing loaded"
 msgstr "Die Projektion konnte nicht durchgeführt werden. Nichts geladen"
 
-#: src/netedit/GNEApplicationWindow.cpp:1439
+#: src/netedit/GNEApplicationWindow.cpp:1450
 msgid ""
 "Invalid extension for config file. Only .netecfg, .sumocfg or .netccfg are "
 "allowed"
@@ -2655,7 +2676,7 @@ msgstr ""
 "Ungültige Dateiendung für Konfigurationsdateien. Nur .netecfg, .sumocfg "
 "or .netccfg sind erlaubt"
 
-#: src/netedit/GNEApplicationWindow.cpp:1442
+#: src/netedit/GNEApplicationWindow.cpp:1453
 msgid ""
 "Invalid input network option. Load with either sumo/netedit/netconvert "
 "config or with --new option"
@@ -2663,1745 +2684,1749 @@ msgstr ""
 "Ungültige Option zum Laden eines Netzes. Lade es entweder über eine sumo/"
 "netedit/netconvert-Konfiguration oder mit der Option --new"
 
-#: src/netedit/GNEApplicationWindow.cpp:1460
+#: src/netedit/GNEApplicationWindow.cpp:1471
 msgid "Netedit config '%' loaded"
 msgstr "Netedit-Konfiguration '%' geladen"
 
-#: src/netedit/GNEApplicationWindow.cpp:1464
+#: src/netedit/GNEApplicationWindow.cpp:1475
 msgid "Sumo config '%' loaded"
 msgstr "Sumo-Konfiguration '%' geladen"
 
-#: src/netedit/GNEApplicationWindow.cpp:1468
+#: src/netedit/GNEApplicationWindow.cpp:1479
 msgid "Netconvert config '%' loaded"
 msgstr "Netconvert-Konfiguration '%' geladen"
 
-#: src/netedit/GNEApplicationWindow.cpp:1472
+#: src/netedit/GNEApplicationWindow.cpp:1483
 msgid "Network '%' loaded"
 msgstr "Netz '%' geladen"
 
-#: src/netedit/GNEApplicationWindow.cpp:1476
+#: src/netedit/GNEApplicationWindow.cpp:1487
 msgid "OSM Network '%' loaded"
 msgstr "OSM-Netz '%' geladen"
 
-#: src/netedit/GNEApplicationWindow.cpp:1480
+#: src/netedit/GNEApplicationWindow.cpp:1491
 msgid "Network '%' loaded through console"
 msgstr "Über die Konsole geladenes Netz '%'"
 
-#: src/netedit/GNEApplicationWindow.cpp:1484
+#: src/netedit/GNEApplicationWindow.cpp:1495
 msgid "New network successfully created"
 msgstr "Neues Netz erfolgreich erstellt"
 
-#: src/netedit/GNEApplicationWindow.cpp:1586
+#: src/netedit/GNEApplicationWindow.cpp:1597
 msgid "&Modes"
 msgstr "&Modi"
 
-#: src/netedit/GNEApplicationWindow.cpp:1622
+#: src/netedit/GNEApplicationWindow.cpp:1633
 msgid "L&ock"
 msgstr "Sperren"
 
-#: src/netedit/GNEApplicationWindow.cpp:1629
+#: src/netedit/GNEApplicationWindow.cpp:1640
 msgid "&Processing"
 msgstr "&Operationen"
 
-#: src/netedit/GNEApplicationWindow.cpp:1656
+#: src/netedit/GNEApplicationWindow.cpp:1667
 msgid "&Tools"
 msgstr "Werkzeuge"
 
-#: src/netedit/GNEApplicationWindow.cpp:1658
+#: src/netedit/GNEApplicationWindow.cpp:1669
 msgid "Assign"
 msgstr "Zuweisen"
 
-#: src/netedit/GNEApplicationWindow.cpp:1659
+#: src/netedit/GNEApplicationWindow.cpp:1670
 #: src/netedit/GNETagPropertiesDatabase.cpp:427
 #: src/netedit/GNETagPropertiesDatabase.cpp:429
 msgid "Detectors"
 msgstr "Detektoren"
 
-#: src/netedit/GNEApplicationWindow.cpp:1660
+#: src/netedit/GNEApplicationWindow.cpp:1671
 msgid "Districts"
 msgstr "Bezirke"
 
-#: src/netedit/GNEApplicationWindow.cpp:1661
+#: src/netedit/GNEApplicationWindow.cpp:1672
 msgid "DRT"
 msgstr "Bedarfsorientierter ÖPNV (DRT)"
 
-#: src/netedit/GNEApplicationWindow.cpp:1663
+#: src/netedit/GNEApplicationWindow.cpp:1674
 msgid "CityBrain"
 msgstr "CityBrain"
 
-#: src/netedit/GNEApplicationWindow.cpp:1664
+#: src/netedit/GNEApplicationWindow.cpp:1675
 msgid "GTFS"
 msgstr "GTFS"
 
-#: src/netedit/GNEApplicationWindow.cpp:1665
+#: src/netedit/GNEApplicationWindow.cpp:1676
 msgid "Vissim"
 msgstr "Vissim"
 
-#: src/netedit/GNEApplicationWindow.cpp:1666
+#: src/netedit/GNEApplicationWindow.cpp:1677
 msgid "Visum"
 msgstr "Visum"
 
-#: src/netedit/GNEApplicationWindow.cpp:1667
+#: src/netedit/GNEApplicationWindow.cpp:1678
 msgid "Import"
 msgstr "Importieren"
 
-#: src/netedit/GNEApplicationWindow.cpp:1668
+#: src/netedit/GNEApplicationWindow.cpp:1679
 msgid "Net"
 msgstr "Netz"
 
-#: src/netedit/GNEApplicationWindow.cpp:1669
+#: src/netedit/GNEApplicationWindow.cpp:1680
 msgid "Output"
 msgstr "Ausgabe"
 
-#: src/netedit/GNEApplicationWindow.cpp:1670
-#: src/netedit/GNEApplicationWindowHelper.cpp:706
+#: src/netedit/GNEApplicationWindow.cpp:1681
+#: src/netedit/GNEApplicationWindowHelper.cpp:707
 #: src/netedit/GNETagPropertiesDatabase.cpp:2132
 #: src/netedit/GNETagPropertiesDatabase.cpp:2615
 msgid "Route"
 msgstr "Route"
 
-#: src/netedit/GNEApplicationWindow.cpp:1672
+#: src/netedit/GNEApplicationWindow.cpp:1683
 msgid "TLS"
 msgstr "LSA"
 
-#: src/netedit/GNEApplicationWindow.cpp:1673
+#: src/netedit/GNEApplicationWindow.cpp:1684
 msgid "Trigger"
 msgstr "Auslöser"
 
-#: src/netedit/GNEApplicationWindow.cpp:1674
+#: src/netedit/GNEApplicationWindow.cpp:1685
 msgid "Turn-defs"
 msgstr "Abbiegedefinitionen (Turn-defs)"
 
-#: src/netedit/GNEApplicationWindow.cpp:1675
+#: src/netedit/GNEApplicationWindow.cpp:1686
 #: src/netedit/frames/network/GNEConnectorFrame.cpp:324
 msgid "Visualization"
 msgstr "Darstellung"
 
-#: src/netedit/GNEApplicationWindow.cpp:1676
+#: src/netedit/GNEApplicationWindow.cpp:1687
 msgid "XML"
 msgstr "XML"
 
-#: src/netedit/GNEApplicationWindow.cpp:1784
+#: src/netedit/GNEApplicationWindow.cpp:1795
 msgid "Network computed"
 msgstr "Netz berechnet"
 
-#: src/netedit/GNEApplicationWindow.cpp:1788
+#: src/netedit/GNEApplicationWindow.cpp:1799
 msgid "Press F5"
 msgstr "Drücke F5"
 
-#: src/netedit/GNEApplicationWindow.cpp:1789
+#: src/netedit/GNEApplicationWindow.cpp:1800
 msgid "Network requires recomputing"
 msgstr "Das Netz muss neu berechnet werden"
 
-#: src/netedit/GNEApplicationWindow.cpp:1881
+#: src/netedit/GNEApplicationWindow.cpp:1892
 msgid "Loading console arguments."
 msgstr "Die Kommandozeilenargumente werden geladen."
 
-#: src/netedit/GNEApplicationWindow.cpp:1909
+#: src/netedit/GNEApplicationWindow.cpp:1920
 msgid "Creating new network."
 msgstr "Erstellt ein neues Netz."
 
-#: src/netedit/GNEApplicationWindow.cpp:1920
+#: src/netedit/GNEApplicationWindow.cpp:1931
 msgid "Trying to load an empty network."
 msgstr "Versuche, ein leeres Netz zu laden."
 
-#: src/netedit/GNEApplicationWindow.cpp:1939
+#: src/netedit/GNEApplicationWindow.cpp:1950
 msgid "Loading network file '%'."
 msgstr "Die Netzdatei '%' wird geladen."
 
-#: src/netedit/GNEApplicationWindow.cpp:1951
+#: src/netedit/GNEApplicationWindow.cpp:1962
 msgid "Trying to load an empty configuration."
 msgstr "Versuche, eine leere Konfiguration zu laden."
 
-#: src/netedit/GNEApplicationWindow.cpp:1967
+#: src/netedit/GNEApplicationWindow.cpp:1978
 msgid "Loading configuration file '%'."
 msgstr "Die Konfigurationsdatei '%' wird geladen."
 
-#: src/netedit/GNEApplicationWindow.cpp:2006
+#: src/netedit/GNEApplicationWindow.cpp:2017
 msgid "Loading OSM file '%'."
 msgstr "Die OSM-Datei '%' wird geladen."
 
-#: src/netedit/GNEApplicationWindow.cpp:2023
+#: src/netedit/GNEApplicationWindow.cpp:2034
 msgid "Recompute with volatile options"
 msgstr "Mit volatilen Optionen neu berechnen"
 
-#: src/netedit/GNEApplicationWindow.cpp:2024
+#: src/netedit/GNEApplicationWindow.cpp:2035
 msgid "Changes produced in the net due a recomputing with"
 msgstr "Modifiche dovute a un ricalcolo della rete con"
 
-#: src/netedit/GNEApplicationWindow.cpp:2025
+#: src/netedit/GNEApplicationWindow.cpp:2036
 msgid "volatile options cannot be undone. Continue?"
 msgstr "opzioni volatili non possono essere annullate. Desideri continuare?"
 
-#: src/netedit/GNEApplicationWindow.cpp:2337
-#: src/netedit/GNEApplicationWindow.cpp:2403
+#: src/netedit/GNEApplicationWindow.cpp:2348
+#: src/netedit/GNEApplicationWindow.cpp:2414
 msgid "Running '%'."
 msgstr "'%' wird ausgeführt."
 
-#: src/netedit/GNEApplicationWindow.cpp:2359
+#: src/netedit/GNEApplicationWindow.cpp:2370
 msgid "Loading network '%' in SUMO-GUI."
 msgstr "Das Netz '%' wird in sumo-gui geladen."
 
-#: src/netedit/GNEApplicationWindow.cpp:2375
+#: src/netedit/GNEApplicationWindow.cpp:2386
 msgid "Loading sumo config '%' in SUMO-GUI."
 msgstr "Die sumo-Konfiguration '%' wird in sumo-gui geladen."
 
-#: src/netedit/GNEApplicationWindow.cpp:2799
-#: src/netedit/GNEApplicationWindowHelper.cpp:1306
+#: src/netedit/GNEApplicationWindow.cpp:2810
+#: src/netedit/GNEApplicationWindowHelper.cpp:1307
 #: src/netedit/GNEUndoList.cpp:475 src/netedit/GNEViewParent.cpp:109
 #: src/netedit/changes/GNEChangeGroup.cpp:94
 msgid "Undo"
 msgstr "Rückgängig"
 
-#: src/netedit/GNEApplicationWindow.cpp:2832
-#: src/netedit/GNEApplicationWindowHelper.cpp:1309
+#: src/netedit/GNEApplicationWindow.cpp:2843
+#: src/netedit/GNEApplicationWindowHelper.cpp:1310
 #: src/netedit/GNEUndoList.cpp:526 src/netedit/GNEViewParent.cpp:112
 #: src/netedit/changes/GNEChangeGroup.cpp:100
 msgid "Redo"
 msgstr "Wiederherstellen"
 
-#: src/netedit/GNEApplicationWindow.cpp:2976
+#: src/netedit/GNEApplicationWindow.cpp:2987
 #: src/netedit/frames/GNEAttributesEditorType.cpp:410
 msgid "Unfront element"
 msgstr "Element in der normalen Reihenfolge zeichnen"
 
-#: src/netedit/GNEApplicationWindow.cpp:2977
+#: src/netedit/GNEApplicationWindow.cpp:2988
 #: src/netedit/frames/GNEAttributesEditorType.cpp:411
 msgid "Unfront inspected elements"
 msgstr "Geprüfte Elemente in der normalen Reihenfolge zeichnen"
 
-#: src/netedit/GNEApplicationWindow.cpp:2979
-#: src/netedit/GNEApplicationWindowHelper.cpp:1338
+#: src/netedit/GNEApplicationWindow.cpp:2990
+#: src/netedit/GNEApplicationWindowHelper.cpp:1339
 #: src/netedit/frames/GNEAttributesEditorType.cpp:82
 #: src/netedit/frames/GNEAttributesEditorType.cpp:413
 msgid "Front element"
 msgstr "Vorderstes Element"
 
-#: src/netedit/GNEApplicationWindow.cpp:2980
-#: src/netedit/GNEApplicationWindow.cpp:2989
+#: src/netedit/GNEApplicationWindow.cpp:2991
+#: src/netedit/GNEApplicationWindow.cpp:3000
 #: src/netedit/frames/GNEAttributesEditorType.cpp:83
 #: src/netedit/frames/GNEAttributesEditorType.cpp:414
 msgid "Mark element to be drawn above everything else"
 msgstr "Element über allen anderen zeichnen"
 
-#: src/netedit/GNEApplicationWindow.cpp:2984
+#: src/netedit/GNEApplicationWindow.cpp:2995
 msgid "Unfront all element"
 msgstr "Alle Elemente in der normalen Reihenfolge zeichnen"
 
-#: src/netedit/GNEApplicationWindow.cpp:2985
+#: src/netedit/GNEApplicationWindow.cpp:2996
 msgid "Unfront all elements"
 msgstr "Alle Elemente in der normalen Reihenfolge zeichnen"
 
-#: src/netedit/GNEApplicationWindow.cpp:2988
+#: src/netedit/GNEApplicationWindow.cpp:2999
 msgid "Front element (only inspected elements)"
 msgstr "Element über allen anderen zeichnen (nur geprüfte Elemente)"
 
-#: src/netedit/GNEApplicationWindow.cpp:3544
+#: src/netedit/GNEApplicationWindow.cpp:3555
 msgid "Force save network"
 msgstr "Speichern des Netzes erzwingen"
 
-#: src/netedit/GNEApplicationWindow.cpp:3594
+#: src/netedit/GNEApplicationWindow.cpp:3605
 msgid "Saving network failed"
 msgstr "Ladevorgang des Netzes fehlgeschlagen"
 
-#: src/netedit/GNEApplicationWindow.cpp:3598
+#: src/netedit/GNEApplicationWindow.cpp:3609
 msgid "Network saved in '%'."
 msgstr "Netz in '%' gespeichert."
 
-#: src/netedit/GNEApplicationWindow.cpp:3606
+#: src/netedit/GNEApplicationWindow.cpp:3617
 msgid "Could not save network in '%'."
 msgstr "Das Netz konnte nicht in '%' gespeichert werden."
 
-#: src/netedit/GNEApplicationWindow.cpp:3656
+#: src/netedit/GNEApplicationWindow.cpp:3667
 msgid "Plain XML saved with prefix '%'."
 msgstr "PlainXML-Datei mit Präfix '%' gespeichert."
 
-#: src/netedit/GNEApplicationWindow.cpp:3659
+#: src/netedit/GNEApplicationWindow.cpp:3670
 msgid "Saving plain xml failed"
 msgstr "Speichervorgang der PlainXML-Datei fehlgeschlagen"
 
-#: src/netedit/GNEApplicationWindow.cpp:3673
+#: src/netedit/GNEApplicationWindow.cpp:3684
 msgid "plain XML file"
 msgstr "PlainXML-Datei"
 
-#: src/netedit/GNEApplicationWindow.cpp:3692
+#: src/netedit/GNEApplicationWindow.cpp:3703
 msgid "joined junctions file"
 msgstr "Datei mit vereinigten Knotenpunkten"
 
-#: src/netedit/GNEApplicationWindow.cpp:3703
+#: src/netedit/GNEApplicationWindow.cpp:3714
 msgid "Joined junctions saved to '%'."
 msgstr "Vereinigte Knotenpunkte in '%' gespeichert."
 
-#: src/netedit/GNEApplicationWindow.cpp:3706
+#: src/netedit/GNEApplicationWindow.cpp:3717
 msgid "Saving joined junctions failed"
 msgstr "Speichern der vereinigten Knotenpunkte fehlgeschlagen"
 
-#: src/netedit/GNEApplicationWindow.cpp:3728
+#: src/netedit/GNEApplicationWindow.cpp:3739
 msgid "Saving of netedit configuration aborted (due network)."
 msgstr "Speichern der netedit-Konfiguration (wegen des Netzes) abgebrochen."
 
-#: src/netedit/GNEApplicationWindow.cpp:3732
+#: src/netedit/GNEApplicationWindow.cpp:3743
 msgid "Saving of netedit configuration aborted (due additional file)."
 msgstr ""
 "Speichern der netedit-Konfiguration (wegen Datei mit weiteren Daten) "
 "abgebrochen."
 
-#: src/netedit/GNEApplicationWindow.cpp:3736
+#: src/netedit/GNEApplicationWindow.cpp:3747
 msgid "Saving of netedit configuration aborted (due demand file)."
 msgstr ""
 "Speichern der netedit-Konfiguration (wegen der Nachfragedatei) abgebrochen."
 
-#: src/netedit/GNEApplicationWindow.cpp:3740
+#: src/netedit/GNEApplicationWindow.cpp:3751
 msgid "Saving of netedit configuration aborted (due data file)."
 msgstr ""
 "Speichern der netedit-Konfiguration (wegen der Datendatei) abgebrochen."
 
-#: src/netedit/GNEApplicationWindow.cpp:3744
+#: src/netedit/GNEApplicationWindow.cpp:3755
 msgid "Saving of netedit configuration aborted (due meanData file)."
 msgstr ""
 "Speichern der netedit-Konfiguration (wegen der meanData-Datei) abgebrochen."
 
-#: src/netedit/GNEApplicationWindow.cpp:3756
-#: src/netedit/GNEApplicationWindow.cpp:3913
+#: src/netedit/GNEApplicationWindow.cpp:3767
+#: src/netedit/GNEApplicationWindow.cpp:3924
 msgid "Netedit configuration saved in '%'."
 msgstr "Netedit-Konfiguration in '%' gespeichert."
 
-#: src/netedit/GNEApplicationWindow.cpp:3774
-#: src/netedit/GNEApplicationWindow.cpp:3900
+#: src/netedit/GNEApplicationWindow.cpp:3785
+#: src/netedit/GNEApplicationWindow.cpp:3911
 msgid "SUMO configuration saved in '%'."
 msgstr "Sumo-Konfiguration in '%' gespeichert."
 
-#: src/netedit/GNEApplicationWindow.cpp:3784
+#: src/netedit/GNEApplicationWindow.cpp:3795
 msgid "Could not save netedit configuration in '%'."
 msgstr "Die netedit-Konfiguration konnte nicht in '%' gespeichert werden."
 
-#: src/netedit/GNEApplicationWindow.cpp:3869
-#: src/netedit/GNEApplicationWindow.cpp:3873
-#: src/netedit/GNEApplicationWindow.cpp:3877
-#: src/netedit/GNEApplicationWindow.cpp:3881
-#: src/netedit/GNEApplicationWindow.cpp:3885
+#: src/netedit/GNEApplicationWindow.cpp:3880
+#: src/netedit/GNEApplicationWindow.cpp:3884
+#: src/netedit/GNEApplicationWindow.cpp:3888
+#: src/netedit/GNEApplicationWindow.cpp:3892
+#: src/netedit/GNEApplicationWindow.cpp:3896
 msgid "Saving of SUMO configuration aborted"
 msgstr "Speichervorgang der SUMO-Konfiguration abgebrochen"
 
-#: src/netedit/GNEApplicationWindow.cpp:3926
+#: src/netedit/GNEApplicationWindow.cpp:3937
 msgid "Could not save SUMO configuration in '%'."
 msgstr "Die sumo-Konfiguration konnte nicht in '%' gespeichert werden."
 
-#: src/netedit/GNEApplicationWindow.cpp:4003
+#: src/netedit/GNEApplicationWindow.cpp:4014
 msgid "TLS Programs saved in '%'."
 msgstr "LSA-Programme in '%' gespeichert."
 
-#: src/netedit/GNEApplicationWindow.cpp:4006
+#: src/netedit/GNEApplicationWindow.cpp:4017
 msgid "Saving TLS Programs failed"
 msgstr "Speichervorgang der LSA-Programme fehlgeschlagen"
 
-#: src/netedit/GNEApplicationWindow.cpp:4047
+#: src/netedit/GNEApplicationWindow.cpp:4058
 msgid "EdgeType saved in '%'."
 msgstr "Kantentypen in '%' gespeichert."
 
-#: src/netedit/GNEApplicationWindow.cpp:4050
+#: src/netedit/GNEApplicationWindow.cpp:4061
 msgid "Saving edgeTypes failed"
 msgstr "Speichervorgang der Kantentypen fehlgeschlagen"
 
-#: src/netedit/GNEApplicationWindow.cpp:4122
+#: src/netedit/GNEApplicationWindow.cpp:4133
 #: src/netedit/dialogs/tools/GNEPythonToolDialogElements.cpp:419
 msgid "Additional elements file"
 msgstr "Datei mit weiteren Elementen"
 
-#: src/netedit/GNEApplicationWindow.cpp:4138
+#: src/netedit/GNEApplicationWindow.cpp:4149
 msgid "load additionals from '%'"
 msgstr "weitere Elemente aus '%' laden"
 
-#: src/netedit/GNEApplicationWindow.cpp:4142
+#: src/netedit/GNEApplicationWindow.cpp:4153
 msgid "Loading of additional file '%' failed."
 msgstr ""
 "Der Ladevorgang der Datei '%' mit weiteren Elementen ist fehlgeschlagen."
 
-#: src/netedit/GNEApplicationWindow.cpp:4145
+#: src/netedit/GNEApplicationWindow.cpp:4156
 msgid "Loading of additional file '%' successfully."
 msgstr "Die Datei '%' mit weiteren Elementen wurde erfolgreich geladen."
 
-#: src/netedit/GNEApplicationWindow.cpp:4176
+#: src/netedit/GNEApplicationWindow.cpp:4187
 msgid "reloading additionals"
 msgstr "Erneutes Laden der weiteren Daten"
 
-#: src/netedit/GNEApplicationWindow.cpp:4215
+#: src/netedit/GNEApplicationWindow.cpp:4226
 msgid "Force save additional elements"
 msgstr "Speichern der weiteren Elemente erzwingen"
 
-#: src/netedit/GNEApplicationWindow.cpp:4238
+#: src/netedit/GNEApplicationWindow.cpp:4249
 msgid "Additionals saved."
 msgstr "Weitere Elemente gespeichert."
 
-#: src/netedit/GNEApplicationWindow.cpp:4241
+#: src/netedit/GNEApplicationWindow.cpp:4252
 msgid "Saving additional aborted."
 msgstr "Speichervorgang der weiteren Elemente abgebrochen."
 
-#: src/netedit/GNEApplicationWindow.cpp:4246
+#: src/netedit/GNEApplicationWindow.cpp:4257
 msgid "Saving additional elements failed"
 msgstr "Speichervorgang der weiteren Elemente fehlgeschlagen"
 
-#: src/netedit/GNEApplicationWindow.cpp:4256
+#: src/netedit/GNEApplicationWindow.cpp:4267
 msgid "Additional elements as"
 msgstr "Weitere Daten speichern unter"
 
-#: src/netedit/GNEApplicationWindow.cpp:4276
+#: src/netedit/GNEApplicationWindow.cpp:4287
 msgid "Additional elements in unified file"
 msgstr "Weitere Elemente in einheitlicher Datei"
 
-#: src/netedit/GNEApplicationWindow.cpp:4286
+#: src/netedit/GNEApplicationWindow.cpp:4297
 msgid "saving of unified additional elements in '%'"
 msgstr "Speichern der gesammelten weiteren Elemente in '%'"
 
-#: src/netedit/GNEApplicationWindow.cpp:4307
+#: src/netedit/GNEApplicationWindow.cpp:4318
 msgid "JuPedSim elements file"
 msgstr "Datei mit JuPedSim-Elementen"
 
-#: src/netedit/GNEApplicationWindow.cpp:4321
+#: src/netedit/GNEApplicationWindow.cpp:4332
 msgid "JuPedSim elements saved."
 msgstr "Datei mit JuPedSim-Elementen gespeichert."
 
-#: src/netedit/GNEApplicationWindow.cpp:4324
+#: src/netedit/GNEApplicationWindow.cpp:4335
 msgid "Saving JuPedSim elements aborted."
 msgstr "Speichervorgang der JuPedSim-Elemente abgebrochen."
 
-#: src/netedit/GNEApplicationWindow.cpp:4329
+#: src/netedit/GNEApplicationWindow.cpp:4340
 msgid "Saving JuPedSim elements failed"
 msgstr "Speichervorgang der JuPedSim-Elemente fehlgeschlagen"
 
-#: src/netedit/GNEApplicationWindow.cpp:4339
+#: src/netedit/GNEApplicationWindow.cpp:4350
 #: src/netedit/dialogs/tools/GNEPythonToolDialogElements.cpp:463
 msgid "Route elements file"
 msgstr "Routendatei"
 
-#: src/netedit/GNEApplicationWindow.cpp:4355
+#: src/netedit/GNEApplicationWindow.cpp:4366
 msgid "loading demand elements from '%'"
 msgstr "Nachfrageelemente werden aus '%' geladen"
 
-#: src/netedit/GNEApplicationWindow.cpp:4359
+#: src/netedit/GNEApplicationWindow.cpp:4370
 msgid "Loading of route file '%' failed."
 msgstr "Die Routendatei '%' konnte nicht geladen werden."
 
-#: src/netedit/GNEApplicationWindow.cpp:4362
+#: src/netedit/GNEApplicationWindow.cpp:4373
 msgid "Loading of route file '%' successfully."
 msgstr "Die Routendatei '%' wurde erfolgreich geladen."
 
-#: src/netedit/GNEApplicationWindow.cpp:4387
+#: src/netedit/GNEApplicationWindow.cpp:4398
 msgid "reloading demand elements"
 msgstr "Erneutes Laden der Nachfrageelemente"
 
-#: src/netedit/GNEApplicationWindow.cpp:4426
+#: src/netedit/GNEApplicationWindow.cpp:4437
 msgid "Force save demand elements"
 msgstr "Speichern der Nachfragelemente erzwingen"
 
-#: src/netedit/GNEApplicationWindow.cpp:4447
+#: src/netedit/GNEApplicationWindow.cpp:4458
 msgid "Demand elements saved."
 msgstr "Nachfrageelemente gespeichert."
 
-#: src/netedit/GNEApplicationWindow.cpp:4450
-#: src/netedit/GNEApplicationWindow.cpp:4640
+#: src/netedit/GNEApplicationWindow.cpp:4461
+#: src/netedit/GNEApplicationWindow.cpp:4651
 msgid "Saving demand elements aborted."
 msgstr "Speichervorgang der Nachfrageelemente abgebrochen."
 
-#: src/netedit/GNEApplicationWindow.cpp:4455
+#: src/netedit/GNEApplicationWindow.cpp:4466
 msgid "Saving demand elements failed"
 msgstr "Speichern der Nachfrageelemente fehlgeschlagen"
 
-#: src/netedit/GNEApplicationWindow.cpp:4465
+#: src/netedit/GNEApplicationWindow.cpp:4476
 msgid "Route elements"
 msgstr "Routenelemente"
 
-#: src/netedit/GNEApplicationWindow.cpp:4485
+#: src/netedit/GNEApplicationWindow.cpp:4496
 msgid "Route elements file in unified file"
 msgstr "Routenelemente in einheitlicher Datei"
 
-#: src/netedit/GNEApplicationWindow.cpp:4495
+#: src/netedit/GNEApplicationWindow.cpp:4506
 msgid "saving of unified demand elements in '%'."
 msgstr "Speichern der vereinigten Nachfrageelemente in '%'."
 
-#: src/netedit/GNEApplicationWindow.cpp:4516
-#: src/netedit/GNEApplicationWindow.cpp:4655
+#: src/netedit/GNEApplicationWindow.cpp:4527
+#: src/netedit/GNEApplicationWindow.cpp:4666
 #: src/netedit/dialogs/tools/GNEPythonToolDialogElements.cpp:507
 msgid "Data elements file"
 msgstr "Datenelementedatei"
 
-#: src/netedit/GNEApplicationWindow.cpp:4534
+#: src/netedit/GNEApplicationWindow.cpp:4545
 msgid "loading data elements from '%'."
 msgstr "Datenelemente werden aus '%' geladen."
 
-#: src/netedit/GNEApplicationWindow.cpp:4538
+#: src/netedit/GNEApplicationWindow.cpp:4549
 msgid "Loading of data file '%' failed."
 msgstr "Die Datenelementedatei '%' konnte nicht geladen werden."
 
-#: src/netedit/GNEApplicationWindow.cpp:4541
+#: src/netedit/GNEApplicationWindow.cpp:4552
 msgid "Loading of data file '%' successfully."
 msgstr "Die Datenelementedatei '%' wurde erfolgreich geladen."
 
-#: src/netedit/GNEApplicationWindow.cpp:4574
+#: src/netedit/GNEApplicationWindow.cpp:4585
 msgid "reloading data elements"
 msgstr "Erneutes Laden der Datenelemente"
 
-#: src/netedit/GNEApplicationWindow.cpp:4619
+#: src/netedit/GNEApplicationWindow.cpp:4630
 msgid "Force save data elements"
 msgstr "Speichern der Datenelemente erzwingen"
 
-#: src/netedit/GNEApplicationWindow.cpp:4637
+#: src/netedit/GNEApplicationWindow.cpp:4648
 msgid "Data elements saved."
 msgstr "Datenelemente gespeichert."
 
-#: src/netedit/GNEApplicationWindow.cpp:4645
+#: src/netedit/GNEApplicationWindow.cpp:4656
 msgid "Saving data elements failed"
 msgstr "Speichervorgang der Datenelemente fehlgeschlagen"
 
-#: src/netedit/GNEApplicationWindow.cpp:4675
+#: src/netedit/GNEApplicationWindow.cpp:4686
 msgid "Data elements file in unified file"
 msgstr "Datenelemente in einheitlicher Datei"
 
-#: src/netedit/GNEApplicationWindow.cpp:4685
+#: src/netedit/GNEApplicationWindow.cpp:4696
 msgid "saving of unified data elements in '%'"
 msgstr "Speichern der gesammelten Datenelemente in '%'"
 
-#: src/netedit/GNEApplicationWindow.cpp:4704
+#: src/netedit/GNEApplicationWindow.cpp:4715
 msgid "MeanData elements file"
 msgstr "Datei mit MeanData-Elementen"
 
-#: src/netedit/GNEApplicationWindow.cpp:4720
+#: src/netedit/GNEApplicationWindow.cpp:4731
 msgid "load meanDatas from '%'"
 msgstr "meanData aus '%' laden"
 
-#: src/netedit/GNEApplicationWindow.cpp:4724
+#: src/netedit/GNEApplicationWindow.cpp:4735
 msgid "Loading of meandata file '%' failed."
 msgstr "Ladevorgang der meandata-Datei '%' fehlgeschlagen."
 
-#: src/netedit/GNEApplicationWindow.cpp:4727
+#: src/netedit/GNEApplicationWindow.cpp:4738
 msgid "Loading of meandata file '%' successfully."
 msgstr "Die meandata-Datei '%' wurde erfolgreich geladen."
 
-#: src/netedit/GNEApplicationWindow.cpp:4752
+#: src/netedit/GNEApplicationWindow.cpp:4763
 msgid "reloading meanDatas"
 msgstr "Erneutes Laden der MeanData-Elemente"
 
-#: src/netedit/GNEApplicationWindow.cpp:4791
+#: src/netedit/GNEApplicationWindow.cpp:4802
 msgid "Force save meandata elements"
 msgstr "Speichern der meanData-Elemente erzwingen"
 
-#: src/netedit/GNEApplicationWindow.cpp:4811
+#: src/netedit/GNEApplicationWindow.cpp:4822
 msgid "MeanDatas elements saved"
 msgstr "MeanData-Elemente gespeichert"
 
-#: src/netedit/GNEApplicationWindow.cpp:4814
+#: src/netedit/GNEApplicationWindow.cpp:4825
 msgid "Saving MeanData elements aborted"
 msgstr "Speichervorgang der MeanData-Elemente abgebrochen"
 
-#: src/netedit/GNEApplicationWindow.cpp:4819
+#: src/netedit/GNEApplicationWindow.cpp:4830
 msgid "Saving demand elements failed!"
 msgstr "Speichern der Nachfrageelemente fehlgeschlagen!"
 
-#: src/netedit/GNEApplicationWindow.cpp:4829
+#: src/netedit/GNEApplicationWindow.cpp:4840
 msgid "MeanData elements"
 msgstr "MeanData-Elemente"
 
-#: src/netedit/GNEApplicationWindow.cpp:4849
+#: src/netedit/GNEApplicationWindow.cpp:4860
 msgid "MeanData elements file in unified file"
 msgstr "MeanData-Elemente in einheitlicher Datei"
 
-#: src/netedit/GNEApplicationWindow.cpp:4859
+#: src/netedit/GNEApplicationWindow.cpp:4870
 msgid "saving of unified mean data elements in '%'"
 msgstr "Speichern der gesammelten MeanData-Elemente in '%'"
 
-#: src/netedit/GNEApplicationWindow.cpp:5126
+#: src/netedit/GNEApplicationWindow.cpp:5137
 msgid "% additional elements from '%'"
 msgstr "% weitere Elemente aus '%'"
 
-#: src/netedit/GNEApplicationWindow.cpp:5136
+#: src/netedit/GNEApplicationWindow.cpp:5147
 msgid "% additionals from '%'."
 msgstr "% weitere Daten aus '%'."
 
-#: src/netedit/GNEApplicationWindow.cpp:5148
-#: src/netedit/GNEApplicationWindow.cpp:5217
+#: src/netedit/GNEApplicationWindow.cpp:5159
+#: src/netedit/GNEApplicationWindow.cpp:5228
 msgid "% of '%' failed."
 msgstr "% von '%' fehlgeschlagen."
 
-#: src/netedit/GNEApplicationWindow.cpp:5199
+#: src/netedit/GNEApplicationWindow.cpp:5210
 msgid "% demand elements from '%'"
 msgstr "% Nachfrageelemente aus '%'"
 
-#: src/netedit/GNEApplicationWindow.cpp:5206
+#: src/netedit/GNEApplicationWindow.cpp:5217
 msgid "% demand elements from '%'."
 msgstr "% Nachfrageelemente aus '%'."
 
-#: src/netedit/GNEApplicationWindow.cpp:5247
+#: src/netedit/GNEApplicationWindow.cpp:5258
 msgid "% data elements from '%'"
 msgstr "% Datenelemente aus '%'"
 
-#: src/netedit/GNEApplicationWindow.cpp:5254
+#: src/netedit/GNEApplicationWindow.cpp:5265
 msgid "% data elements from '%'."
 msgstr "% Datenelemente aus '%'."
 
-#: src/netedit/GNEApplicationWindow.cpp:5265
-#: src/netedit/GNEApplicationWindow.cpp:5317
+#: src/netedit/GNEApplicationWindow.cpp:5276
+#: src/netedit/GNEApplicationWindow.cpp:5328
 msgid "% of % failed."
 msgstr "% von % fehlgeschlagen."
 
-#: src/netedit/GNEApplicationWindow.cpp:5295
+#: src/netedit/GNEApplicationWindow.cpp:5306
 msgid "% meanData elements from '%'"
 msgstr "% meanData-Elemente aus '%'"
 
-#: src/netedit/GNEApplicationWindow.cpp:5308
+#: src/netedit/GNEApplicationWindow.cpp:5319
 msgid "% meanData elements from '%'."
 msgstr "% meanData-Elemente aus '%'."
 
-#: src/netedit/GNEApplicationWindow.cpp:5343
-#: src/netedit/GNEApplicationWindow.cpp:5344
+#: src/netedit/GNEApplicationWindow.cpp:5354
+#: src/netedit/GNEApplicationWindow.cpp:5355
 msgid "% TLS programs from '%'."
 msgstr "% LSA-Programme aus '%'."
 
-#: src/netedit/GNEApplicationWindow.cpp:5377
-#: src/netedit/GNEApplicationWindow.cpp:5378
+#: src/netedit/GNEApplicationWindow.cpp:5388
+#: src/netedit/GNEApplicationWindow.cpp:5389
 msgid "% edge types from '%'."
 msgstr "% Kantentypen aus '%'."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:137
+#: src/netedit/GNEApplicationWindowHelper.cpp:138
 msgid "nets"
 msgstr "Netze"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:138
+#: src/netedit/GNEApplicationWindowHelper.cpp:139
 msgid "configs"
 msgstr "Konfigurationen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:203
+#: src/netedit/GNEApplicationWindowHelper.cpp:204
 msgid "New Network"
 msgstr "Neues Netz"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:203
+#: src/netedit/GNEApplicationWindowHelper.cpp:204
 msgid "Create a new network."
 msgstr "Erstelle ein neues Netz."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:207
+#: src/netedit/GNEApplicationWindowHelper.cpp:208
 msgid "Open a new netedit window."
 msgstr "Öffne ein neues netedit-Fenster."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:211
+#: src/netedit/GNEApplicationWindowHelper.cpp:212
 msgid "Generate Network"
 msgstr "Netz generieren"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:211
+#: src/netedit/GNEApplicationWindowHelper.cpp:212
 msgid "Create network using netgenerate."
 msgstr "Erstellt ein Netz mithilfe von netgenerate."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:218
+#: src/netedit/GNEApplicationWindowHelper.cpp:219
 msgid "Load Netedit config..."
 msgstr "Netedit-Konfiguration laden..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:218
+#: src/netedit/GNEApplicationWindowHelper.cpp:219
 msgid "Load a netedit configuration file."
 msgstr "Lade eine netedit-Konfigurationsdatei."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:222
+#: src/netedit/GNEApplicationWindowHelper.cpp:223
 msgid "Load Sumo config..."
 msgstr "Sumo-Konfiguration laden..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:222
+#: src/netedit/GNEApplicationWindowHelper.cpp:223
 msgid "Load a SUMO configuration file."
 msgstr "Lade eine sumo-Konfigurationsdatei."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:229
+#: src/netedit/GNEApplicationWindowHelper.cpp:230
 msgid "Open Network..."
 msgstr "Netz öffnen..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:229
+#: src/netedit/GNEApplicationWindowHelper.cpp:230
 msgid "Open a SUMO network."
 msgstr "Öffne ein sumo-Netz."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:233
+#: src/netedit/GNEApplicationWindowHelper.cpp:234
 msgid "Open Netconvert Configuration..."
 msgstr "Netconvert-Konfiguration öffnen..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:233
+#: src/netedit/GNEApplicationWindowHelper.cpp:234
 msgid "Open a configuration file with NETCONVERT options."
 msgstr "Öffne eine Konfigurationsdatei mit netconvert-Optionen."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:237
+#: src/netedit/GNEApplicationWindowHelper.cpp:238
 msgid "Import Foreign Network..."
 msgstr "Netz importieren..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:237
+#: src/netedit/GNEApplicationWindowHelper.cpp:238
 msgid "Import a foreign network such as OSM."
 msgstr "Importiere ein Netz aus einem externen Format wie OSM."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:244
+#: src/netedit/GNEApplicationWindowHelper.cpp:245
 msgid "Save Network"
 msgstr "Netz speichern"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:244
+#: src/netedit/GNEApplicationWindowHelper.cpp:245
 msgid "Save the network."
 msgstr "Speichere das Netz."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:248
+#: src/netedit/GNEApplicationWindowHelper.cpp:249
 msgid "Save Network As..."
 msgstr "Netz speichern unter..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:248
+#: src/netedit/GNEApplicationWindowHelper.cpp:249
 msgid "Save the network to another file."
 msgstr "Speichere das Netz in einer anderen Datei."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:252
+#: src/netedit/GNEApplicationWindowHelper.cpp:253
 msgid "Save Plain XML..."
 msgstr "Als Plain XML speichern..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:252
+#: src/netedit/GNEApplicationWindowHelper.cpp:253
 msgid "Save a plain XML representation of the network."
 msgstr "Speichere eine \"Plain XML\"-Abbildung des Netzes."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:256
+#: src/netedit/GNEApplicationWindowHelper.cpp:257
 msgid "Save Joined Junctions..."
 msgstr "Vereinigte Knoten speichern..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:256
+#: src/netedit/GNEApplicationWindowHelper.cpp:257
 msgid "Save log of joined junctions (allows reproduction of joins)."
 msgstr ""
 "Speichere ein Protokoll der vereinigten Knoten, um die Vereinigung "
 "wiederholen zu können."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:263
+#: src/netedit/GNEApplicationWindowHelper.cpp:264
 msgid "Reload"
 msgstr "Erneut laden"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:263
-#: src/netedit/GNEApplicationWindowHelper.cpp:267
+#: src/netedit/GNEApplicationWindowHelper.cpp:264
+#: src/netedit/GNEApplicationWindowHelper.cpp:268
 msgid "Reload the network."
 msgstr "Lade das Netz erneut."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:267
+#: src/netedit/GNEApplicationWindowHelper.cpp:268
 msgid "Reload Network"
 msgstr "Netz erneut laden"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:274
+#: src/netedit/GNEApplicationWindowHelper.cpp:275
 msgid "Netedit Config"
 msgstr "Netedit-Konfiguration"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:278
+#: src/netedit/GNEApplicationWindowHelper.cpp:279
 msgid "Sumo Config"
 msgstr "Sumo-Konfiguration"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:282
+#: src/netedit/GNEApplicationWindowHelper.cpp:283
 msgid "Traffic Lights"
 msgstr "Lichtsignalanlagen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:286
+#: src/netedit/GNEApplicationWindowHelper.cpp:287
 msgid "Edge Types"
 msgstr "Kantentypen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:290
+#: src/netedit/GNEApplicationWindowHelper.cpp:291
 msgid "Additionals and Shapes"
 msgstr "Weitere Daten und Shapes"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:294
+#: src/netedit/GNEApplicationWindowHelper.cpp:295
 msgid "Demand Elements"
 msgstr "Nachfrageelemente"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:298
+#: src/netedit/GNEApplicationWindowHelper.cpp:299
 msgid "Data Elements"
 msgstr "Datenelemente"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:302
+#: src/netedit/GNEApplicationWindowHelper.cpp:303
 msgid "MeanData Elements"
 msgstr "MeanData-Elemente"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:307
+#: src/netedit/GNEApplicationWindowHelper.cpp:308
 msgid "Allow undoing element loading"
 msgstr "Den Elementeladevorgang rückgängig zu machen erlauben"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:307
+#: src/netedit/GNEApplicationWindowHelper.cpp:308
 msgid ""
 "Allow to undo loading of elements (Slow if a lot of elements are loaded)"
 msgstr ""
 "Erlaube, den Ladevorgang von Element rückgängig zu machen (langsam bei "
 "vielen geladenen Elementen)"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:315
+#: src/netedit/GNEApplicationWindowHelper.cpp:316
 msgid "Close the network."
 msgstr "Schließe das Netz."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:365
+#: src/netedit/GNEApplicationWindowHelper.cpp:366
 #: src/netedit/GNEViewNetHelper.cpp:2274
 msgid "Save Netedit Config"
 msgstr "Netedit-Konfiguration speichern"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:365
+#: src/netedit/GNEApplicationWindowHelper.cpp:366
 msgid "Save netedit configuration file."
 msgstr "Speichere die netedit-Konfigurationsdatei."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:369
+#: src/netedit/GNEApplicationWindowHelper.cpp:370
 msgid "Save Netedit Config As..."
 msgstr "Netedit-Konfiguration speichern unter..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:369
+#: src/netedit/GNEApplicationWindowHelper.cpp:370
 msgid "Save netedit configuration in a new file."
 msgstr "Speichere die netedit-Konfiguration in einer neuen Datei."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:375
+#: src/netedit/GNEApplicationWindowHelper.cpp:376
 msgid "Reload Netedit Config"
 msgstr "Netedit-Konfiguration erneut laden"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:375
+#: src/netedit/GNEApplicationWindowHelper.cpp:376
 msgid "Reload netedit configuration."
 msgstr "Lade die netedit-Konfiguration erneut."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:383
+#: src/netedit/GNEApplicationWindowHelper.cpp:384
 #: src/netedit/GNEViewNetHelper.cpp:2279
 msgid "Save Sumo Config"
 msgstr "Sumo-Konfiguration speichern"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:383
+#: src/netedit/GNEApplicationWindowHelper.cpp:384
 msgid "Save sumo configuration file."
 msgstr "Speichere die sumo-Konfigurationsdatei."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:387
+#: src/netedit/GNEApplicationWindowHelper.cpp:388
 msgid "Save Sumo Config As..."
 msgstr "Sumo-Konfiguration speichern unter..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:387
+#: src/netedit/GNEApplicationWindowHelper.cpp:388
 msgid "Save sumo configuration in a new file."
 msgstr "Speichere sumo-Konfiguration in einer neuen Datei."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:393
+#: src/netedit/GNEApplicationWindowHelper.cpp:394
 msgid "Reload Sumo Config"
 msgstr "Sumo-Konfiguration erneut laden"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:393
+#: src/netedit/GNEApplicationWindowHelper.cpp:394
 msgid "Reload sumo configuration."
 msgstr "Lade die sumo-Konfiguration erneut."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:401
+#: src/netedit/GNEApplicationWindowHelper.cpp:402
 msgid "Load TLS Programs..."
 msgstr "LSA-Programme laden..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:401
+#: src/netedit/GNEApplicationWindowHelper.cpp:402
 msgid "Load programs for traffic lights in the current net."
 msgstr "Lade Programme für Lichtsignalanlagen des aktuellen Netzes."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:407
+#: src/netedit/GNEApplicationWindowHelper.cpp:408
 msgid "Save TLS Programs"
 msgstr "LSA-Programme speichern"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:407
+#: src/netedit/GNEApplicationWindowHelper.cpp:408
 msgid "Save all traffic light programs of the current network."
 msgstr "Speichere alle Programme von Lichtsignalanlagen des aktuellen Netzes."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:411
+#: src/netedit/GNEApplicationWindowHelper.cpp:412
 msgid "Save TLS Programs As..."
 msgstr "LSA-Programme speichern unter..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:411
+#: src/netedit/GNEApplicationWindowHelper.cpp:412
 msgid "Save all traffic light programs of the current network to another file."
 msgstr ""
 "Speichere alle Programme der Lichtsignalanlagen des aktuellen Netzes in "
 "einer neuen Datei."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:417
+#: src/netedit/GNEApplicationWindowHelper.cpp:418
 msgid "Reload TLS Programs"
 msgstr "LSA-Programme erneut laden"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:417
+#: src/netedit/GNEApplicationWindowHelper.cpp:418
 msgid "Reload TLS Programs."
 msgstr "Lade LSA-Programme erneut."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:425
+#: src/netedit/GNEApplicationWindowHelper.cpp:426
 msgid "Load Edge Types..."
 msgstr "Kantentypen laden..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:425
+#: src/netedit/GNEApplicationWindowHelper.cpp:426
 msgid "Load edge types in the current net."
 msgstr "Lade Kantentypen in das aktuelle Netz."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:431
+#: src/netedit/GNEApplicationWindowHelper.cpp:432
 msgid "Save Edge Types"
 msgstr "Kantentypen speichern"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:431
+#: src/netedit/GNEApplicationWindowHelper.cpp:432
 msgid "Save edge types of the current net."
 msgstr "Speichere Kantentypen des aktuellen Netzes."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:435
+#: src/netedit/GNEApplicationWindowHelper.cpp:436
 msgid "Save Edge Types As..."
 msgstr "Kantentypen speichern unter..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:435
+#: src/netedit/GNEApplicationWindowHelper.cpp:436
 msgid "Save edge types of the current net to another file."
 msgstr "Speichere Kantentypen des aktuellen Netzes in einer neuen Datei."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:441
+#: src/netedit/GNEApplicationWindowHelper.cpp:442
 msgid "Reload edge types"
 msgstr "Kantentypen erneut laden"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:441
+#: src/netedit/GNEApplicationWindowHelper.cpp:442
 msgid "Reload edge types."
 msgstr "Lade Kantentypen erneut."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:449
+#: src/netedit/GNEApplicationWindowHelper.cpp:450
 msgid "Load Additionals..."
 msgstr "Weitere Daten laden..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:449
+#: src/netedit/GNEApplicationWindowHelper.cpp:450
 msgid "Load additionals and shapes."
 msgstr "Lade weitere Daten und Shapes."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:455
+#: src/netedit/GNEApplicationWindowHelper.cpp:456
 msgid "Save Additionals"
 msgstr "Weitere Daten speichern"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:455
+#: src/netedit/GNEApplicationWindowHelper.cpp:456
 msgid "Save additionals and shapes."
 msgstr "Speichere weitere Daten und Shapes."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:459
+#: src/netedit/GNEApplicationWindowHelper.cpp:460
 msgid "Save Additionals unified as..."
 msgstr "Weitere Daten gesammelt speichern in ..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:459
+#: src/netedit/GNEApplicationWindowHelper.cpp:460
 msgid "Save all additional elements to the chosen file."
 msgstr "Speichert alle weiteren Elemente in der gewählten Datei."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:463
+#: src/netedit/GNEApplicationWindowHelper.cpp:464
 msgid "Save JuPedSim Elements as..."
 msgstr "JuPedSim-Elemente speichern in..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:463
+#: src/netedit/GNEApplicationWindowHelper.cpp:464
 msgid "Save JuPedSim elements in a separated file."
 msgstr "Speichert JuPedSim-Elemente in einer eigenen Datei ab."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:469
+#: src/netedit/GNEApplicationWindowHelper.cpp:470
 msgid "Reload Additionals"
 msgstr "Weitere Daten erneut laden"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:469
+#: src/netedit/GNEApplicationWindowHelper.cpp:470
 msgid "Reload additionals."
 msgstr "Neu laden weiterer Daten."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:477
+#: src/netedit/GNEApplicationWindowHelper.cpp:478
 msgid "Load Demand Elements..."
 msgstr "Nachfrageelemente laden..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:477
+#: src/netedit/GNEApplicationWindowHelper.cpp:478
 msgid "Load demand elements."
 msgstr "Lade Nachfrageelemente."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:483
+#: src/netedit/GNEApplicationWindowHelper.cpp:484
 msgid "Save Demand Elements"
 msgstr "Nachfrageelemente speichern"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:483
+#: src/netedit/GNEApplicationWindowHelper.cpp:484
 msgid "Save demand elements."
 msgstr "Speichere Nachfrageelemente."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:487
+#: src/netedit/GNEApplicationWindowHelper.cpp:488
 msgid "Save Demand Elements unified as..."
 msgstr "Nachfrageelemente gesammelt speichern in..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:487
+#: src/netedit/GNEApplicationWindowHelper.cpp:488
 msgid "Save all demand elements to the chosen file"
 msgstr "Speichert alle Nachfrageelemente in der gewählten Datei"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:493
+#: src/netedit/GNEApplicationWindowHelper.cpp:494
 msgid "Reload Demand Elements"
 msgstr "Nachfrageelemente erneut laden"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:493
+#: src/netedit/GNEApplicationWindowHelper.cpp:494
 msgid "Reload demand elements."
 msgstr "Lade die Nachfrageelemente erneut."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:501
+#: src/netedit/GNEApplicationWindowHelper.cpp:502
 msgid "Load Data Elements..."
 msgstr "Datenelemente laden..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:501
+#: src/netedit/GNEApplicationWindowHelper.cpp:502
 msgid "Load data elements."
 msgstr "Lade Datenelemente."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:507
+#: src/netedit/GNEApplicationWindowHelper.cpp:508
 msgid "Save Data Elements"
 msgstr "Datenelemente speichern"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:507
+#: src/netedit/GNEApplicationWindowHelper.cpp:508
 msgid "Save data elements."
 msgstr "Speichere Datenelemente."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:511
+#: src/netedit/GNEApplicationWindowHelper.cpp:512
 msgid "Save Data Elements unified as..."
 msgstr "Datenelemente gesammelt speichern in..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:511
+#: src/netedit/GNEApplicationWindowHelper.cpp:512
 msgid "Save all data elements to the chosen file."
 msgstr "Speichert alle Datenelemente in der gewählten Datei."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:517
+#: src/netedit/GNEApplicationWindowHelper.cpp:518
 msgid "Reload Data Elements"
 msgstr "Datenelemente erneut laden"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:517
+#: src/netedit/GNEApplicationWindowHelper.cpp:518
 msgid "Reload data elements."
 msgstr "Lade Datenelemente erneut."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:525
+#: src/netedit/GNEApplicationWindowHelper.cpp:526
 msgid "Load MeanDatas..."
 msgstr "Lade meanData..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:525
+#: src/netedit/GNEApplicationWindowHelper.cpp:526
 msgid "Load meanDatas and shapes."
 msgstr "Lade meanData und Shapes."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:531
+#: src/netedit/GNEApplicationWindowHelper.cpp:532
 msgid "Save MeanDatas"
 msgstr "MeanData speichern"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:531
+#: src/netedit/GNEApplicationWindowHelper.cpp:532
 msgid "Save meanDatas and shapes."
 msgstr "Speichere meanData und Shapes."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:535
+#: src/netedit/GNEApplicationWindowHelper.cpp:536
 msgid "Save MeanDatas unified as..."
 msgstr "MeanData gesammelt speichern in..."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:535
+#: src/netedit/GNEApplicationWindowHelper.cpp:536
 msgid "Save all meanData elements to the chosen file."
 msgstr "Speichert alle MeanData-Elemente in der gewählten Datei."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:541
+#: src/netedit/GNEApplicationWindowHelper.cpp:542
 msgid "Reload MeanDatas"
 msgstr "MeanData erneut laden"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:541
+#: src/netedit/GNEApplicationWindowHelper.cpp:542
 msgid "Reload meanDatas."
 msgstr "Lade meanData erneut."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:558
+#: src/netedit/GNEApplicationWindowHelper.cpp:559
 msgid "&Inspect"
 msgstr "&Prüfung"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:558
+#: src/netedit/GNEApplicationWindowHelper.cpp:559
 msgid "Inspect elements and change their attributes."
 msgstr "Überprüfe Elemente und ändere ihre Attribute."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:561
+#: src/netedit/GNEApplicationWindowHelper.cpp:562
 msgid "&Delete"
 msgstr "&Löschen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:561
+#: src/netedit/GNEApplicationWindowHelper.cpp:562
 msgid "Delete elements."
 msgstr "Lösche Elemente."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:564
+#: src/netedit/GNEApplicationWindowHelper.cpp:565
 msgid "&Select"
 msgstr "&Auswählen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:564
+#: src/netedit/GNEApplicationWindowHelper.cpp:565
 msgid "Select elements."
 msgstr "Wähle Elemente aus."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:613
-#: src/netedit/GNEApplicationWindowHelper.cpp:703
+#: src/netedit/GNEApplicationWindowHelper.cpp:614
+#: src/netedit/GNEApplicationWindowHelper.cpp:704
 msgid "&Move"
 msgstr "&Verschieben"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:613
-#: src/netedit/GNEApplicationWindowHelper.cpp:703
+#: src/netedit/GNEApplicationWindowHelper.cpp:614
+#: src/netedit/GNEApplicationWindowHelper.cpp:704
 msgid "Move elements."
 msgstr "Verschiebe Elemente."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:617
+#: src/netedit/GNEApplicationWindowHelper.cpp:618
 msgid "&Edge"
 msgstr "&Kante"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:617
+#: src/netedit/GNEApplicationWindowHelper.cpp:618
 msgid "Create junction and edges."
 msgstr "Erstelle Knotenpunkte und Kanten."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:621
+#: src/netedit/GNEApplicationWindowHelper.cpp:622
 msgid "&Traffic light"
 msgstr "&Lichtsignalanlage"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:621
+#: src/netedit/GNEApplicationWindowHelper.cpp:622
 msgid "Modes traffic lights over junctions."
 msgstr "Modus zur Bearbeitung der Lichtsignalanlagen."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:625
+#: src/netedit/GNEApplicationWindowHelper.cpp:626
 msgid "&Connection"
 msgstr "&Verbindung"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:625
+#: src/netedit/GNEApplicationWindowHelper.cpp:626
 msgid "Modes connections between lanes."
 msgstr "Modus zur Verbindung von Fahrstreifen verschiedener Kanten."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:629
+#: src/netedit/GNEApplicationWindowHelper.cpp:630
 msgid "Pro&hibition"
 msgstr "Ver&bot"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:629
+#: src/netedit/GNEApplicationWindowHelper.cpp:630
 msgid "Modes connection prohibitions."
 msgstr "Modus zur Anzeige von Vorfahrtregeln."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:633
+#: src/netedit/GNEApplicationWindowHelper.cpp:634
 msgid "C&rossing"
 msgstr "Fußgängerfurt"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:633
+#: src/netedit/GNEApplicationWindowHelper.cpp:634
 msgid "Create crossings between edges."
 msgstr "Erstelle Fußgängerfurten über Kanten."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:637
+#: src/netedit/GNEApplicationWindowHelper.cpp:638
 msgid "Create additional elements."
 msgstr "Erstelle zusätzliche Elemente."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:641
+#: src/netedit/GNEApplicationWindowHelper.cpp:642
 msgid "&Wire"
 msgstr "&Oberleitung"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:641
+#: src/netedit/GNEApplicationWindowHelper.cpp:642
 msgid "Create wires."
 msgstr "Erstelle Oberleitungen."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:645
+#: src/netedit/GNEApplicationWindowHelper.cpp:646
 msgid "TA&Z"
 msgstr "Verkehrsumlegungszonen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:645
+#: src/netedit/GNEApplicationWindowHelper.cpp:646
 msgid "Create Traffic Assignment Zones."
 msgstr "Erstelle Verkehrsumlegungszonen."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:649
+#: src/netedit/GNEApplicationWindowHelper.cpp:650
 msgid "&POI-Poly"
 msgstr "&PoI und Polygone"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:649
+#: src/netedit/GNEApplicationWindowHelper.cpp:650
 msgid "Create Points-Of-Interest and polygons."
 msgstr "Erstelle PoI und Polygone."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:653
+#: src/netedit/GNEApplicationWindowHelper.cpp:654
 msgid "Deca&ls"
 msgstr "&Hintergrundbilder"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:653
+#: src/netedit/GNEApplicationWindowHelper.cpp:654
 msgid "Create decals."
 msgstr "Erstelle Hintergrundbilder."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:706
+#: src/netedit/GNEApplicationWindowHelper.cpp:707
 msgid "Create Routes."
 msgstr "Erstelle Routen."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:709
+#: src/netedit/GNEApplicationWindowHelper.cpp:710
 msgid "Route distribution"
 msgstr "Routenverteilung"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:709
+#: src/netedit/GNEApplicationWindowHelper.cpp:710
 msgid "Create and edit route distributions."
 msgstr "Erstelle und bearbeite Routenverteilungen."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:713
-#: src/netedit/elements/demand/GNEVehicle.cpp:109
+#: src/netedit/GNEApplicationWindowHelper.cpp:714
+#: src/netedit/elements/demand/GNEVehicle.cpp:111
 msgid "Vehicle"
 msgstr "Fahrzeug"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:713
+#: src/netedit/GNEApplicationWindowHelper.cpp:714
 msgid "Create vehicles."
 msgstr "Erstelle Fahrzeuge."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:716
+#: src/netedit/GNEApplicationWindowHelper.cpp:717
 #: src/netedit/dialogs/file/GNEFileSelector.cpp:438
 msgid "Type"
 msgstr "Typ"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:716
+#: src/netedit/GNEApplicationWindowHelper.cpp:717
 msgid "Create types (vehicles, person and containers)."
 msgstr "Erstelle Typen (Fahrzeuge, Personen und Container)."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:719
+#: src/netedit/GNEApplicationWindowHelper.cpp:720
 #: src/netedit/GNETagPropertiesDatabase.cpp:2701
 msgid "TypeDistribution"
 msgstr "Typenverteilung"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:719
+#: src/netedit/GNEApplicationWindowHelper.cpp:720
 msgid "Create and edit type distributions."
 msgstr "Erstelle und bearbeite Typenverteilungen."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:722
+#: src/netedit/GNEApplicationWindowHelper.cpp:723
 msgid "Create stops."
 msgstr "Erstelle Haltepunkte."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:725
+#: src/netedit/GNEApplicationWindowHelper.cpp:726
 #: src/netedit/GNETagPropertiesDatabase.cpp:3352
 msgid "Person"
 msgstr "Person"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:725
+#: src/netedit/GNEApplicationWindowHelper.cpp:726
 msgid "Create persons."
 msgstr "Erstelle Personen."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:728
+#: src/netedit/GNEApplicationWindowHelper.cpp:729
 msgid "Person plan"
 msgstr "Personenplan"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:728
+#: src/netedit/GNEApplicationWindowHelper.cpp:729
 msgid "Create person plans."
 msgstr "Erstelle Personenpläne."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:731
+#: src/netedit/GNEApplicationWindowHelper.cpp:732
 #: src/netedit/GNETagPropertiesDatabase.cpp:3392
 #: src/netedit/frames/GNETagSelector.cpp:116
 msgid "Container"
 msgstr "Container"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:731
+#: src/netedit/GNEApplicationWindowHelper.cpp:732
 msgid "Create containers."
 msgstr "Erstelle Container."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:734
+#: src/netedit/GNEApplicationWindowHelper.cpp:735
 msgid "Container plan"
 msgstr "Containerplan"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:734
+#: src/netedit/GNEApplicationWindowHelper.cpp:735
 msgid "Create container plans."
 msgstr "Erstelle Containerpläne."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:769
+#: src/netedit/GNEApplicationWindowHelper.cpp:770
 msgid "&EdgeData"
 msgstr "&EdgeData"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:769
+#: src/netedit/GNEApplicationWindowHelper.cpp:770
 msgid "Create edgeData elements."
 msgstr "Erstelle Kantendatenelemente."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:772
+#: src/netedit/GNEApplicationWindowHelper.cpp:773
 msgid "Edge&Relation"
 msgstr "Kanten&Beziehung"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:772
+#: src/netedit/GNEApplicationWindowHelper.cpp:773
 msgid "Create edgeRelation elements."
 msgstr "Erstelle Kantenbeziehungselemente."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:775
+#: src/netedit/GNEApplicationWindowHelper.cpp:776
 msgid "TA&ZRelation"
 msgstr "Verkehrsumlegungs&zonenbeziehung"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:775
+#: src/netedit/GNEApplicationWindowHelper.cpp:776
 msgid "Create TAZRelation elements."
 msgstr "Erstelle Quelle-Ziel-Beziehungen."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:778
+#: src/netedit/GNEApplicationWindowHelper.cpp:779
 msgid "&MeanData"
 msgstr "&MeanData"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:778
+#: src/netedit/GNEApplicationWindowHelper.cpp:779
 msgid "Create MeanData edge/lanes."
 msgstr "MeanData für Kanten oder Fahrstreifen anlegen."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:861
-#: src/netedit/GNEApplicationWindowHelper.cpp:1068
+#: src/netedit/GNEApplicationWindowHelper.cpp:862
+#: src/netedit/GNEApplicationWindowHelper.cpp:1069
 #: src/netedit/GNEViewNetHelper.cpp:2721 src/netedit/GNEViewNetHelper.cpp:3055
 msgid "Show grid"
 msgstr "Raster anzeigen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:866
-#: src/netedit/GNEApplicationWindowHelper.cpp:1073
-#: src/netedit/GNEApplicationWindowHelper.cpp:1199
+#: src/netedit/GNEApplicationWindowHelper.cpp:867
+#: src/netedit/GNEApplicationWindowHelper.cpp:1074
+#: src/netedit/GNEApplicationWindowHelper.cpp:1200
 #: src/netedit/GNEViewNetHelper.cpp:2728 src/netedit/GNEViewNetHelper.cpp:3062
 #: src/netedit/GNEViewNetHelper.cpp:3334
 msgid "Hide junction shape"
 msgstr "Knotenpunktgeometrie ausblenden"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:871
+#: src/netedit/GNEApplicationWindowHelper.cpp:872
 msgid "Draw vehicles spread in lane or in depart position"
 msgstr ""
 "Zeichne Fahrzeuge über den Fahrstreifen verteilt oder an der Abfahrtsposition"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:876
-#: src/netedit/GNEApplicationWindowHelper.cpp:1214
+#: src/netedit/GNEApplicationWindowHelper.cpp:877
+#: src/netedit/GNEApplicationWindowHelper.cpp:1215
 #: src/netedit/GNEViewNetHelper.cpp:2742 src/netedit/GNEViewNetHelper.cpp:3353
 msgid "Show demand elements"
 msgstr "Nachfrageelemente anzeigen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:881
+#: src/netedit/GNEApplicationWindowHelper.cpp:882
 msgid "Clicking should target lanes"
 msgstr "Per Klick Fahrstreifen auswählen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:886
+#: src/netedit/GNEApplicationWindowHelper.cpp:887
 #: src/netedit/GNEViewNetHelper.cpp:2755
 msgid "Show connections over junctions"
 msgstr "Verbindungen über Knotenpunkte zeigen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:891
+#: src/netedit/GNEApplicationWindowHelper.cpp:892
 #: src/netedit/GNEViewNetHelper.cpp:2762
 msgid "Hide connections"
 msgstr "Verbindungen ausblenden"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:896
+#: src/netedit/GNEApplicationWindowHelper.cpp:897
 msgid "Show sub-additional elements"
 msgstr "Zeige Kindelemente der weiteren Elemente"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:901
+#: src/netedit/GNEApplicationWindowHelper.cpp:902
 #: src/netedit/GNEViewNetHelper.cpp:2776
 msgid "Show TAZ elements"
 msgstr "Zeige Verkehrsumlegungszonen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:906
+#: src/netedit/GNEApplicationWindowHelper.cpp:907
 msgid "Selecting multiple edges automatically select their junctions"
 msgstr ""
 "Bei mehreren ausgewählten Kanten automatisch angrenzende Knotenpunkte mit "
 "auswählen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:911
+#: src/netedit/GNEApplicationWindowHelper.cpp:912
 msgid "Clicking should apply state changes to all phases of TLS plan"
 msgstr ""
 "Per Klick Statusänderungen auf alle Phasen des Lichtsignalprogramms anwenden"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:916
+#: src/netedit/GNEApplicationWindowHelper.cpp:917
 msgid "Don't ask for confirmation before merging junction"
 msgstr "Beim Zusammenführen von Knotenpunkten nicht um Bestätigung bitten"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:921
+#: src/netedit/GNEApplicationWindowHelper.cpp:922
 msgid "Create consecutive edges"
 msgstr "Erstelle aufeinanderfolgende Kanten"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:926
+#: src/netedit/GNEApplicationWindowHelper.cpp:927
 msgid "Create an edge in the opposite direction"
 msgstr "Erstelle eine Kante in der entgegengesetzten Richtung"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:931
+#: src/netedit/GNEApplicationWindowHelper.cpp:932
 msgid "Apply mouse movement to elevation"
 msgstr "Verändere die Höhe mithilfe der Mausbewegung"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:936
+#: src/netedit/GNEApplicationWindowHelper.cpp:937
 msgid "Show bubbles over junctions shapes"
 msgstr "Zeige Blasen über Knotenpunktgeometrie an"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:941
+#: src/netedit/GNEApplicationWindowHelper.cpp:942
 #: src/netedit/GNEViewNetHelper.cpp:2831
 msgid "Show polygon symbols"
 msgstr "Polygonsymbole anzeigen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:947
+#: src/netedit/GNEApplicationWindowHelper.cpp:948
 msgid "Draw filled walkingareas"
 msgstr ""
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1078
+#: src/netedit/GNEApplicationWindowHelper.cpp:1079
 #: src/netedit/GNEViewNetHelper.cpp:3069
 msgid "Draw vehicles spread/depart position"
 msgstr "Zeichne Fahrzeuge an der Abfahrtsposition versetzt"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1083
-#: src/netedit/GNEApplicationWindowHelper.cpp:1209
+#: src/netedit/GNEApplicationWindowHelper.cpp:1084
+#: src/netedit/GNEApplicationWindowHelper.cpp:1210
 #: src/netedit/GNEViewNetHelper.cpp:3076 src/netedit/GNEViewNetHelper.cpp:3347
 msgid "Show shapes"
 msgstr "Zeige Shapes"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1088
+#: src/netedit/GNEApplicationWindowHelper.cpp:1089
 #: src/netedit/GNEViewNetHelper.cpp:3083
 msgid "Show all trips"
 msgstr "Zeige alle Fahrten"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1093
+#: src/netedit/GNEApplicationWindowHelper.cpp:1094
 #: src/netedit/GNEViewNetHelper.cpp:3090
 msgid "Show all person plans"
 msgstr "Zeige alle Personenpläne"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1098
+#: src/netedit/GNEApplicationWindowHelper.cpp:1099
 #: src/netedit/GNEViewNetHelper.cpp:3097
 msgid "Lock selected person"
 msgstr "Sperre ausgewählte Person"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1103
+#: src/netedit/GNEApplicationWindowHelper.cpp:1104
 msgid "Show all container plans"
 msgstr "Zeige alle Containerpläne"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1108
+#: src/netedit/GNEApplicationWindowHelper.cpp:1109
 #: src/netedit/GNEViewNetHelper.cpp:3111
 msgid "Lock selected container"
 msgstr "Sperre ausgewählten Container"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1113
+#: src/netedit/GNEApplicationWindowHelper.cpp:1114
 #: src/netedit/GNEViewNetHelper.cpp:3118
 msgid "Show non-inspected demand elements"
 msgstr "Zeige nicht geprüfte Bedarfselemente"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1118
+#: src/netedit/GNEApplicationWindowHelper.cpp:1119
 #: src/netedit/GNEViewNetHelper.cpp:3125
 msgid "Show number of overlapped routes"
 msgstr "Zeige Anzahl an überlappenden Routen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1204
+#: src/netedit/GNEApplicationWindowHelper.cpp:1205
 #: src/netedit/GNEViewNetHelper.cpp:3341
 msgid "Show additionals"
 msgstr "Zeige weitere Daten"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1219
+#: src/netedit/GNEApplicationWindowHelper.cpp:1220
 msgid "Draw TAZRel from center"
 msgstr "Zeichne Quelle-Ziel-Beziehung vom Zentrum"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1224
+#: src/netedit/GNEApplicationWindowHelper.cpp:1225
 msgid "Draw TAZ fill"
 msgstr "Zeichne Verkehrsumlegungszonen mit Füllung"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1229
+#: src/netedit/GNEApplicationWindowHelper.cpp:1230
 msgid "Only draw TAZRel from"
 msgstr "Zeichne nur Quelle-Ziel-Beziehungen aus"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1234
+#: src/netedit/GNEApplicationWindowHelper.cpp:1235
 msgid "Only draw TAZRel to"
 msgstr "Zeichne nur Quelle-Ziel-Beziehungen nach"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1306
+#: src/netedit/GNEApplicationWindowHelper.cpp:1307
 msgid "Undo the last change."
 msgstr "Mache die letzte Änderung rückgängig."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1309
+#: src/netedit/GNEApplicationWindowHelper.cpp:1310
 msgid "Redo the last change."
 msgstr "Stelle die letzte Änderung wieder her."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1312
+#: src/netedit/GNEApplicationWindowHelper.cpp:1313
 msgid "Show undo/redo history"
 msgstr "Zeige den Verlauf für Rückgängig/Wiederherstellen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1312
+#: src/netedit/GNEApplicationWindowHelper.cpp:1313
 msgid "Open undo/redo history dialog."
 msgstr "Öffne Dialog für den Verlauf Rückgängig/Wiederherstellen."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1316
+#: src/netedit/GNEApplicationWindowHelper.cpp:1317
 msgid "Allow undo-redo"
 msgstr "Rückgängig-Wiederholen erlauben"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1338
+#: src/netedit/GNEApplicationWindowHelper.cpp:1339
 msgid "Mark current inspected element as front element"
 msgstr "Aktuell geprüftes Element als oberstes markieren"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1347
+#: src/netedit/GNEApplicationWindowHelper.cpp:1348
 msgid "Load additionals in sumo-gui"
 msgstr "Lade weitere Daten in sumo-gui"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1347
+#: src/netedit/GNEApplicationWindowHelper.cpp:1348
 msgid "Load additionals in sumo-gui."
 msgstr "Lade weitere Daten in sumo-gui."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1351
+#: src/netedit/GNEApplicationWindowHelper.cpp:1352
 msgid "Load demand in sumo-gui"
 msgstr "Lade Nachfrage in sumo-gui"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1351
+#: src/netedit/GNEApplicationWindowHelper.cpp:1352
 msgid "Load demand in sumo-gui."
 msgstr "Lade Nachfrage in sumo-gui."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1355
+#: src/netedit/GNEApplicationWindowHelper.cpp:1356
 msgid "Open in sumo-gui"
 msgstr "Öffne in sumo-gui"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1355
+#: src/netedit/GNEApplicationWindowHelper.cpp:1356
 msgid "Opens the sumo-gui application with the current network."
 msgstr "Öffnet die sumo-gui Anwendung mit dem aktuellen Netz."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1382
+#: src/netedit/GNEApplicationWindowHelper.cpp:1383
 msgid "&Lanes"
 msgstr "&Fahrstreifen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1387
+#: src/netedit/GNEApplicationWindowHelper.cpp:1388
 msgid "&Connections"
 msgstr "&Verbindungen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1392
+#: src/netedit/GNEApplicationWindowHelper.cpp:1393
 msgid "C&rossings"
 msgstr "Fußgängerfurten"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1397
+#: src/netedit/GNEApplicationWindowHelper.cpp:1398
 msgid "Walkin&gAreas"
 msgstr "&Walking Areas"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1402
+#: src/netedit/GNEApplicationWindowHelper.cpp:1403
 msgid "&Additionals"
 msgstr "&Weitere Daten"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1407
+#: src/netedit/GNEApplicationWindowHelper.cpp:1408
 msgid "&TAZs"
 msgstr "&Verkehrsumlegungszonen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1412
+#: src/netedit/GNEApplicationWindowHelper.cpp:1413
 msgid "&Wires"
 msgstr "&Oberleitungen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1417
+#: src/netedit/GNEApplicationWindowHelper.cpp:1418
 msgid "&Polygons"
 msgstr "&Polygone"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1422
+#: src/netedit/GNEApplicationWindowHelper.cpp:1423
 msgid "P&OIs"
 msgstr "P&ol"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1427
+#: src/netedit/GNEApplicationWindowHelper.cpp:1428
 msgid "WalkableAreas"
 msgstr "Fußgängerflächen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1432
+#: src/netedit/GNEApplicationWindowHelper.cpp:1433
 msgid "Obstacles"
 msgstr "Hindernisse"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1437
+#: src/netedit/GNEApplicationWindowHelper.cpp:1438
 msgid "&Routes"
 msgstr "&Routen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1452
+#: src/netedit/GNEApplicationWindowHelper.cpp:1453
 msgid "Person&Trips"
 msgstr "Personen&fahrten"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1457
+#: src/netedit/GNEApplicationWindowHelper.cpp:1458
 msgid "&Walks"
 msgstr "&Spaziergänge"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1462
+#: src/netedit/GNEApplicationWindowHelper.cpp:1463
 msgid "Ri&des"
 msgstr "Fahr&ten"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1467
-#: src/netedit/GNEApplicationWindowHelper.cpp:2052
+#: src/netedit/GNEApplicationWindowHelper.cpp:1468
+#: src/netedit/GNEApplicationWindowHelper.cpp:2053
 msgid "&Containers"
 msgstr "&Container"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1472
+#: src/netedit/GNEApplicationWindowHelper.cpp:1473
 msgid "Tra&nsports"
 msgstr "Tra&nsporte"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1477
+#: src/netedit/GNEApplicationWindowHelper.cpp:1478
 msgid "Trans&hips"
 msgstr "Umla&den"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1482
+#: src/netedit/GNEApplicationWindowHelper.cpp:1483
 msgid "Stop&s"
 msgstr "Halt&e"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1487
+#: src/netedit/GNEApplicationWindowHelper.cpp:1488
 msgid "&EdgeDatas"
 msgstr "&Kantendaten"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1492
+#: src/netedit/GNEApplicationWindowHelper.cpp:1493
 msgid "E&dgeRelDatas"
 msgstr "K&antenverbindungsdaten"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1497
+#: src/netedit/GNEApplicationWindowHelper.cpp:1498
 msgid "Edge&TAZRel"
 msgstr "Zuordnung Kante zu Verkehrsumlegungszone"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1505
+#: src/netedit/GNEApplicationWindowHelper.cpp:1506
 msgid "Lock selected elements"
 msgstr "Sperre ausgewählte Elemente"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1505
+#: src/netedit/GNEApplicationWindowHelper.cpp:1506
 msgid "selected elements"
 msgstr "ausgewählte Elemente"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1512
+#: src/netedit/GNEApplicationWindowHelper.cpp:1513
 msgid "Lock all elements"
 msgstr "Sperre alle Elemente"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1512
+#: src/netedit/GNEApplicationWindowHelper.cpp:1513
 msgid "all elements"
 msgstr "alle Elemente"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1516
+#: src/netedit/GNEApplicationWindowHelper.cpp:1517
 msgid "Unlock all elements"
 msgstr "Entsperre alle Elemente"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1876
+#: src/netedit/GNEApplicationWindowHelper.cpp:1877
 msgid "Compute Junctions"
 msgstr "Knotenpunkte berechnen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1876
+#: src/netedit/GNEApplicationWindowHelper.cpp:1877
 msgid "Compute junction shape and logic."
 msgstr "Berechne Knotenpunktform und Logik."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1879
+#: src/netedit/GNEApplicationWindowHelper.cpp:1880
 msgid "Compute Junctions with volatile options"
 msgstr "Knotenpunkte mit volatilen Optionen berechnen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1879
+#: src/netedit/GNEApplicationWindowHelper.cpp:1880
 msgid "Compute junction shape and logic using volatile junctions."
 msgstr "Berechne Knotenpunktgeometrie und Logik aus volatilen Optionen."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1882
+#: src/netedit/GNEApplicationWindowHelper.cpp:1883
 msgid "Clean Junctions"
 msgstr "Knotenpunkte bereinigen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1882
+#: src/netedit/GNEApplicationWindowHelper.cpp:1883
 msgid "Remove solitary junctions."
 msgstr "Entferne alleinstehende Knotenpunkte."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1885
+#: src/netedit/GNEApplicationWindowHelper.cpp:1886
 msgid "Join Selected Junctions"
 msgstr "Ausgewählte Knotenpunkte vereinigen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1885
+#: src/netedit/GNEApplicationWindowHelper.cpp:1886
 msgid "Join selected junctions into a single junction."
 msgstr "Vereinige ausgewählte Knotenpunkte zu einem einzigen Knotenpunkt."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1888
+#: src/netedit/GNEApplicationWindowHelper.cpp:1889
 msgid "Clean invalid crossings"
 msgstr "Ungültige Fußgängerfurten entfernen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1888
+#: src/netedit/GNEApplicationWindowHelper.cpp:1889
 msgid "Clear invalid crossings."
 msgstr "Entferne ungültige Fußgängerfurten."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1894
+#: src/netedit/GNEApplicationWindowHelper.cpp:1895
 msgid "Recompute Network in Data Mode"
 msgstr "Berechne Netz im Datenmodus neu"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1900
+#: src/netedit/GNEApplicationWindowHelper.cpp:1901
 msgid "Compute demand"
 msgstr "Nachfrage berechnen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1900
+#: src/netedit/GNEApplicationWindowHelper.cpp:1901
 msgid "Computes demand elements."
 msgstr "Berechne Nachfrageelemente."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1903
+#: src/netedit/GNEApplicationWindowHelper.cpp:1904
 msgid "Clean routes"
 msgstr "Bereinige Routen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1903
+#: src/netedit/GNEApplicationWindowHelper.cpp:1904
 msgid "Removes routes without vehicles."
 msgstr "Entferne Routen ohne Fahrzeuge."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1906
+#: src/netedit/GNEApplicationWindowHelper.cpp:1907
 msgid "Join routes"
 msgstr "Verbinde Routen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1906
+#: src/netedit/GNEApplicationWindowHelper.cpp:1907
 msgid "Joins routes with the same edges."
 msgstr "Verbinde Routen mit den selben Kanten."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1909
+#: src/netedit/GNEApplicationWindowHelper.cpp:1910
 msgid "Adjust person plans"
 msgstr "Personenpläne anpassen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1909
+#: src/netedit/GNEApplicationWindowHelper.cpp:1910
 msgid "Adjust person plans (start/end positions, arrival positions, etc.)"
 msgstr "Passe Personenpläne (Start/Endpositionen, Ankunftspositionen, etc.) an"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1912
+#: src/netedit/GNEApplicationWindowHelper.cpp:1913
 msgid "Clean invalid route elements"
 msgstr "Ungültige Routenelemente entfernen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1912
+#: src/netedit/GNEApplicationWindowHelper.cpp:1913
 msgid "Clear elements with an invalid path (routes, Trips, Flows...)."
 msgstr ""
 "Entferne Elemente mit einem ungültigen Pfad (Routen, Fahrten, Flüsse...)."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1918
+#: src/netedit/GNEApplicationWindowHelper.cpp:1919
 msgid "Sumo options"
 msgstr "Sumo-Optionen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1918
+#: src/netedit/GNEApplicationWindowHelper.cpp:1919
 msgid "Configure sumo Options."
 msgstr "Konfiguriere sumo-Optionen."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1924
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:97
+#: src/netedit/GNEApplicationWindowHelper.cpp:1925
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:98
 #: src/netedit/frames/common/GNEDeleteFrame.cpp:60
 msgid "Options"
 msgstr "Optionen"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:1924
+#: src/netedit/GNEApplicationWindowHelper.cpp:1925
 msgid "Configure netedit Options."
 msgstr "Konfiguriere netedit-Optionen."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2043
+#: src/netedit/GNEApplicationWindowHelper.cpp:2044
 msgid "&WalkingAreas"
 msgstr "&WalkingAreas"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2043
+#: src/netedit/GNEApplicationWindowHelper.cpp:2044
 msgid "Open a dialog for locating a Walking Area."
 msgstr "Öffnet einen Dialog, um WalkingArea-Elemente zu finden."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2055
+#: src/netedit/GNEApplicationWindowHelper.cpp:2056
 msgid "&Route"
 msgstr "&Route"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2055
+#: src/netedit/GNEApplicationWindowHelper.cpp:2056
 msgid "Open a dialog for locating a Route."
 msgstr "Öffnet einen Dialog zum Auffinden von Routen."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2058
+#: src/netedit/GNEApplicationWindowHelper.cpp:2059
 msgid "&Stops"
 msgstr "&Haltepunkte"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2058
+#: src/netedit/GNEApplicationWindowHelper.cpp:2059
 msgid "Open a dialog for locating a Stop."
 msgstr "Öffnet einen Dialog zum Auffinden von Haltepunkten."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2164
+#: src/netedit/GNEApplicationWindowHelper.cpp:2165
 msgid "Toggle this Status Bar on/off."
 msgstr "Schalte die Statusleiste an/aus."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2171
+#: src/netedit/GNEApplicationWindowHelper.cpp:2175
 msgid "Clear the Message Window."
 msgstr "Leere das Meldungsfenster."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2187
+#: src/netedit/GNEApplicationWindowHelper.cpp:2191
 msgid "Online Documentation"
 msgstr "Online-Dokumentation"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2190
+#: src/netedit/GNEApplicationWindowHelper.cpp:2194
 msgid "Changelog"
 msgstr "Änderungsprotokoll"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2192
+#: src/netedit/GNEApplicationWindowHelper.cpp:2196
 msgid "Hotkeys"
 msgstr "Tastenkürzel"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2194
+#: src/netedit/GNEApplicationWindowHelper.cpp:2198
 msgid "Tutorial"
 msgstr "Tutorial"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2196
+#: src/netedit/GNEApplicationWindowHelper.cpp:2200
 msgid "Feedback"
 msgstr "Rückmeldung"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2196
+#: src/netedit/GNEApplicationWindowHelper.cpp:2200
 msgid "Open feedback channels."
 msgstr "Gehe zu Rückmeldemöglichkeiten."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2199
+#: src/netedit/GNEApplicationWindowHelper.cpp:2202
+msgid "News"
+msgstr ""
+
+#: src/netedit/GNEApplicationWindowHelper.cpp:2205
 msgid "About"
 msgstr "Über"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2199
+#: src/netedit/GNEApplicationWindowHelper.cpp:2205
 msgid "About netedit."
 msgstr "Über netedit."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2236
+#: src/netedit/GNEApplicationWindowHelper.cpp:2242
 msgid "&Network"
 msgstr "&Netz"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2236
+#: src/netedit/GNEApplicationWindowHelper.cpp:2242
 msgid "Select network mode."
 msgstr "Wähle Netzmodus."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2239
+#: src/netedit/GNEApplicationWindowHelper.cpp:2245
 msgid "&Demand"
 msgstr "&Nachfrage"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2239
+#: src/netedit/GNEApplicationWindowHelper.cpp:2245
 msgid "Select demand mode."
 msgstr "Wähle Nachfragemodus."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2242
+#: src/netedit/GNEApplicationWindowHelper.cpp:2248
 msgid "&Data"
 msgstr "&Daten"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2242
+#: src/netedit/GNEApplicationWindowHelper.cpp:2248
 msgid "Select data mode."
 msgstr "Wähle Datenmodus."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2289
+#: src/netedit/GNEApplicationWindowHelper.cpp:2295
 msgid "There are invalid options in sumo configuration '%'."
 msgstr "Die sumo-Konfiguration '%' enthält ungültige Optionen."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2292
+#: src/netedit/GNEApplicationWindowHelper.cpp:2298
 msgid ""
 "Could not load sumo configuration '%':\n"
 " %"
@@ -4409,15 +4434,15 @@ msgstr ""
 "Die sumo-Konfiguration '%' konnte nicht geladen werden:\n"
 " %"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2304
+#: src/netedit/GNEApplicationWindowHelper.cpp:2310
 msgid "No network defined in sumo configuration '%'."
 msgstr "Die sumo-Konfiguration '%' referenziert kein Netz."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2344
+#: src/netedit/GNEApplicationWindowHelper.cpp:2350
 msgid "There are invalid options in netconvert configuration '%'."
 msgstr "Die netconvert-Konfiguration '%' enthält ungültige Optionen."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2347
+#: src/netedit/GNEApplicationWindowHelper.cpp:2353
 msgid ""
 "Could not load netconvert configuration '%':\n"
 " %"
@@ -4425,11 +4450,11 @@ msgstr ""
 "Die netconvert-Konfiguration '%' konnte nicht geladen werden:\n"
 " %"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2398
+#: src/netedit/GNEApplicationWindowHelper.cpp:2404
 msgid "There are invalid options in netedit configuration '%'."
 msgstr "Die netedit-Konfiguration '%' enthält ungültige Optionen."
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2401
+#: src/netedit/GNEApplicationWindowHelper.cpp:2407
 msgid ""
 "Could not load netedit configuration '%':\n"
 " %"
@@ -4437,7 +4462,7 @@ msgstr ""
 "Die netedit-Konfigration '%' konnte nicht geladen werden:\n"
 " %"
 
-#: src/netedit/GNEApplicationWindowHelper.cpp:2519
+#: src/netedit/GNEApplicationWindowHelper.cpp:2525
 msgid "Element '% cannot be updateAC in bucket '%'"
 msgstr ""
 
@@ -4450,7 +4475,7 @@ msgid "GEO"
 msgstr ""
 
 #: src/netedit/GNEAttributeProperties.cpp:303
-#: src/netedit/elements/demand/GNEVehicle.cpp:129
+#: src/netedit/elements/demand/GNEVehicle.cpp:131
 msgid "Flow"
 msgstr "Fluss"
 
@@ -5267,7 +5292,7 @@ msgstr "Verkehrsumlegungszonen"
 #: src/netedit/GNETagPropertiesDatabase.cpp:461
 #: src/netedit/GNETagPropertiesDatabase.cpp:463
 #: src/netedit/dialogs/fix/GNEFixDemandElementsDialog.cpp:187
-#: src/netedit/elements/demand/GNEVehicle.cpp:266
+#: src/netedit/elements/demand/GNEVehicle.cpp:268
 #: src/netedit/frames/GNETagSelector.cpp:104
 #: src/netedit/frames/common/GNESelectorFrame.cpp:116
 #: src/netedit/frames/demand/GNEVehicleFrame.cpp:130
@@ -5276,7 +5301,7 @@ msgid "Vehicles"
 msgstr "Fahrzeuge"
 
 #: src/netedit/GNETagPropertiesDatabase.cpp:468
-#: src/netedit/elements/demand/GNEVehicle.cpp:281
+#: src/netedit/elements/demand/GNEVehicle.cpp:283
 msgid "Flows"
 msgstr "Flüsse"
 
@@ -10252,7 +10277,7 @@ msgstr "Schlüssel '%' existiert bereits"
 
 #: src/netedit/dialogs/GNEParametersDialog.cpp:472
 #: src/netedit/dialogs/GNEParametersDialog.cpp:482
-#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:477
+#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:489
 #: src/netedit/frames/GNEAttributesEditorType.cpp:106
 msgid "Edit parameters"
 msgstr "Parameter bearbeiten"
@@ -10610,23 +10635,23 @@ msgstr ""
 msgid "Steps has to be sorted."
 msgstr "Die Stufen müssen sortiert werden."
 
-#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:492
+#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:504
 msgid "Invalid row type"
 msgstr "Ungültiger Zeilentyp"
 
-#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:698
+#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:710
 msgid "Open Image"
 msgstr "Abbildung öffnen"
 
-#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:725
+#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:737
 msgid "Open OSG File"
 msgstr "OSG-Datei öffnen"
 
-#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:1805
+#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:1817
 msgid "Error editing %"
 msgstr "Fehler bei der Bearbeitung von %"
 
-#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:1806
+#: src/netedit/dialogs/elements/GNEVehicleTypeDialog.cpp:1818
 msgid "The % cannot be updated because attribute % is invalid."
 msgstr ""
 "% kann nicht aktualisiert werden, da der Wert von Attribut % ungültig ist."
@@ -11295,60 +11320,60 @@ msgstr "Netedit-Optionen anpassen"
 msgid "Run netgenerate with advanced options"
 msgstr "Netgenerate mit fortgeschrittenen Optionen ausführen"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:80
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:81
 msgid "Save options"
 msgstr "Optionen speichern"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:82
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:83
 msgid "Save configuration file"
 msgstr "Konfigurationsdatei speichern"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:83
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:84
 msgid "Load options"
 msgstr "Optionen laden"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:85
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:86
 msgid "Load configuration file"
 msgstr "Konfigurationsdatei laden"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:86
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:87
 msgid "Default options"
 msgstr "Standardwerte"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:88
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:89
 msgid "Reset all options to default"
 msgstr "Alle auf Standardwerte zurücksetzen"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:96
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:97
 msgid "Topics"
 msgstr "Themen"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:152
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:153
 msgid "Search"
 msgstr "Suche"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:154
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:155
 msgid "Include description in search"
 msgstr "Auch Beschreibung durchsuchen"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:242
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:260
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:243
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:261
 #: src/netedit/dialogs/tools/GNEPythonToolDialog.cpp:144
 #: src/netedit/dialogs/tools/GNEPythonToolDialog.cpp:160
 msgid "options file"
 msgstr "Optionsdatei"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:359
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:360
 msgid "Could not load configuration '"
 msgstr "Konnte die folgende Konfiguration nicht laden: '"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:363
-#: src/netedit/tools/GNEPythonTool.cpp:188
-#: src/netedit/tools/GNEPythonTool.cpp:192
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:364
+#: src/netedit/tools/GNEPythonTool.cpp:189
+#: src/netedit/tools/GNEPythonTool.cpp:193
 msgid "Could not load tool configuration '"
 msgstr "Konnte die folgende Werkzeugkonfiguration nicht laden: '"
 
-#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:367
+#: src/netedit/dialogs/options/GNEOptionsEditor.cpp:368
 msgid "Loaded configuration."
 msgstr "Konfiguration geladen."
 
@@ -11803,12 +11828,12 @@ msgstr ""
 "Konnte % mit der ID '%' nicht in netedit erstellen; % mit der ID '%' "
 "existiert nicht."
 
-#: src/netedit/elements/additional/GNECalibrator.cpp:234
-#: src/netedit/elements/additional/GNECalibrator.cpp:495
+#: src/netedit/elements/additional/GNECalibrator.cpp:236
+#: src/netedit/elements/additional/GNECalibrator.cpp:497
 msgid "Both myEdge and myLane aren't defined"
 msgstr "Sowohl myEdge als auch myLane sind nicht definiert"
 
-#: src/netedit/elements/additional/GNECalibratorFlow.cpp:129
+#: src/netedit/elements/additional/GNECalibratorFlow.cpp:131
 msgid ""
 "calibratorFlow of calibrator '%' cannot be written. Either type or "
 "vehsPerHour or speed must be enabled"
@@ -11816,135 +11841,135 @@ msgstr ""
 "Fluss des Calibrator '%' kann nicht geschrieben werden, da nur genau eines "
 "der Attribute type, vehsPerHour oder speed aktiviert sein darf"
 
-#: src/netedit/elements/additional/GNEMultiEntryExitDetector.cpp:141
+#: src/netedit/elements/additional/GNEMultiEntryExitDetector.cpp:143
 msgid "' needs at least one entry and one exit"
 msgstr "' benötigt mindestens einen Eintritt oder einen Austritt"
 
-#: src/netedit/elements/additional/GNEMultiEntryExitDetector.cpp:361
+#: src/netedit/elements/additional/GNEMultiEntryExitDetector.cpp:363
 msgid "An entry-exit detector needs at least one entry detector"
 msgstr ""
 "Ein Eingangs-/Ausgangsdetektor benötigt mindestens einen Eingangsdetektor"
 
-#: src/netedit/elements/additional/GNEMultiEntryExitDetector.cpp:364
+#: src/netedit/elements/additional/GNEMultiEntryExitDetector.cpp:366
 msgid "An entry-exit detector needs at least one exit detector"
 msgstr ""
 "Ein Eingangs-/Ausgangsdetektor benötigt mindestens einen Ausgangsdetektor"
 
-#: src/netedit/elements/additional/GNEPOI.cpp:344
+#: src/netedit/elements/additional/GNEPOI.cpp:346
 msgid "Release from lane"
 msgstr "Freigabe vom Fahrstreifen"
 
-#: src/netedit/elements/additional/GNEPOI.cpp:347
+#: src/netedit/elements/additional/GNEPOI.cpp:349
 msgid "Attach to nearest lane"
 msgstr "Zum nächsten Fahrstreifen zuteilen"
 
-#: src/netedit/elements/additional/GNEPOI.cpp:351
+#: src/netedit/elements/additional/GNEPOI.cpp:353
 msgid "Transform to POI"
 msgstr "In PoI umwandeln"
 
-#: src/netedit/elements/additional/GNEPOI.cpp:353
+#: src/netedit/elements/additional/GNEPOI.cpp:355
 msgid "Transform to POI Geo"
 msgstr "In Geo-PoI umwandeln"
 
-#: src/netedit/elements/additional/GNEPOI.cpp:421
-#: src/netedit/elements/additional/GNEPOI.cpp:427
-#: src/netedit/elements/additional/GNEPoly.cpp:573
+#: src/netedit/elements/additional/GNEPOI.cpp:423
+#: src/netedit/elements/additional/GNEPOI.cpp:429
+#: src/netedit/elements/additional/GNEPoly.cpp:575
 #: src/netedit/frames/network/GNEShapeFrame.cpp:91
 msgid "No geo-conversion defined"
 msgstr "Keine Geoprojektion definiert"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:277
+#: src/netedit/elements/additional/GNEPoly.cpp:279
 msgid "Simplify Shape"
 msgstr "Shape vereinfachen"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:277
+#: src/netedit/elements/additional/GNEPoly.cpp:279
 #: src/netedit/elements/network/GNENetworkElement.cpp:335
 #: src/netedit/elements/network/GNENetworkElement.cpp:346
 msgid "Replace current shape with a rectangle"
 msgstr "Aktuelle Shape durch ein Rechteck ersetzen"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:285
+#: src/netedit/elements/additional/GNEPoly.cpp:287
 #: src/netedit/elements/network/GNENetworkElement.cpp:341
 msgid "Open shape"
 msgstr "Shape öffnen"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:285
+#: src/netedit/elements/additional/GNEPoly.cpp:287
 msgid "Open polygon's shape"
 msgstr "Polygon-Shape öffnen"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:287
+#: src/netedit/elements/additional/GNEPoly.cpp:289
 #: src/netedit/elements/network/GNENetworkElement.cpp:343
 msgid "Close shape"
 msgstr "Shape schließen"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:287
+#: src/netedit/elements/additional/GNEPoly.cpp:289
 msgid "Close polygon's shape"
 msgstr "Polygon-Shape schließen"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:290
+#: src/netedit/elements/additional/GNEPoly.cpp:292
 msgid "Select elements within polygon"
 msgstr "Elemente in einem Polygon auswählen"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:290
+#: src/netedit/elements/additional/GNEPoly.cpp:292
 msgid "Select elements within polygon boundary"
 msgstr "Elemente innerhalb einer Polygongrenze auswählen"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:292
+#: src/netedit/elements/additional/GNEPoly.cpp:294
 msgid "Triangulate polygon"
 msgstr "Polygon triangulieren"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:292
+#: src/netedit/elements/additional/GNEPoly.cpp:294
 msgid "Convert the current polygon in triangles"
 msgstr "Das aktuelle Polygon in Dreiecke konvertieren"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:303
+#: src/netedit/elements/additional/GNEPoly.cpp:305
 msgid "Remove geometry point"
 msgstr "Geometriepunkt entfernen"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:303
+#: src/netedit/elements/additional/GNEPoly.cpp:305
 #: src/netedit/elements/network/GNENetworkElement.cpp:355
 msgid "Remove geometry point under mouse"
 msgstr "Geometriepunkt unter der Maus entfernen"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:304
+#: src/netedit/elements/additional/GNEPoly.cpp:306
 #: src/netedit/elements/network/GNENetworkElement.cpp:356
 msgid "Set first geometry point"
 msgstr "Ersten Geometriepunkt setzen"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:412
+#: src/netedit/elements/additional/GNEPoly.cpp:414
 msgid "Number of remaining points insufficient"
 msgstr "Anzahl der verbleibenden Punkte unzureichend"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:439
+#: src/netedit/elements/additional/GNEPoly.cpp:441
 msgid "Polygon already opened"
 msgstr "Polygon bereits geöffnet"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:460
+#: src/netedit/elements/additional/GNEPoly.cpp:462
 msgid "Polygon already closed"
 msgstr "Polygon bereits geschlossen"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:471
+#: src/netedit/elements/additional/GNEPoly.cpp:473
 msgid "Selected point must be different of the first point"
 msgstr "Der ausgewählte Punkt muss sich vom ersten Punkt unterscheiden"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:532
+#: src/netedit/elements/additional/GNEPoly.cpp:534
 msgid "Polygon already simplified"
 msgstr "Polygon bereits vereinfacht"
 
-#: src/netedit/elements/additional/GNEPoly.cpp:565
+#: src/netedit/elements/additional/GNEPoly.cpp:567
 msgid "Using GEO Shape"
 msgstr "Geografischen Shape benutzen"
 
-#: src/netedit/elements/additional/GNERerouter.cpp:121
+#: src/netedit/elements/additional/GNERerouter.cpp:123
 msgid "' needs at least one edge"
 msgstr "' benötigt mindestens eine Kante"
 
-#: src/netedit/elements/additional/GNETAZ.cpp:261
+#: src/netedit/elements/additional/GNETAZ.cpp:263
 #: src/netedit/elements/network/GNELane.cpp:566
 msgid "Set custom Geometry Point"
 msgstr "Benutzerdefinierten Geometriepunkt setzen"
 
-#: src/netedit/elements/additional/GNEVariableSpeedSign.cpp:105
+#: src/netedit/elements/additional/GNEVariableSpeedSign.cpp:107
 msgid "' needs at least one lane"
 msgstr "' benötigt mindestens einen Fahrstreifen"
 
@@ -12134,18 +12159,18 @@ msgstr "Ungültige Ausgangsroute '%' in % von % '%' benutzt"
 msgid "Invalid to route '%' used in % of % '%'"
 msgstr "Ungültige Zielroute '%' in % von % '%' benutzt"
 
-#: src/netedit/elements/demand/GNERoute.cpp:288
+#: src/netedit/elements/demand/GNERoute.cpp:290
 msgid "Cannot repeat in routes with only one edge"
 msgstr "Routen mit nur einer Kante können nicht wiederholt werden"
 
-#: src/netedit/elements/demand/GNERoute.cpp:292
+#: src/netedit/elements/demand/GNERoute.cpp:294
 msgid "Cannot repeat route; front and last edge aren't connected"
 msgstr ""
 "Die Route kann nicht wiederholt werden, da die letzte Kante nicht identisch "
 "mit der ersten ist"
 
-#: src/netedit/elements/demand/GNERoute.cpp:734
-#: src/netedit/elements/demand/GNEVehicle.cpp:1894
+#: src/netedit/elements/demand/GNERoute.cpp:736
+#: src/netedit/elements/demand/GNEVehicle.cpp:1896
 msgid "copy % '%'"
 msgstr "% '%' kopieren"
 
@@ -12300,123 +12325,123 @@ msgstr "Ungültiges Elternelement eines Halts"
 msgid "Invalid parent"
 msgstr "Ungültiger Elternteil"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:78
-#: src/netedit/elements/demand/GNEVehicle.cpp:92
-#: src/netedit/elements/demand/GNEVehicle.cpp:106
+#: src/netedit/elements/demand/GNEVehicle.cpp:80
+#: src/netedit/elements/demand/GNEVehicle.cpp:94
+#: src/netedit/elements/demand/GNEVehicle.cpp:108
 msgid "transform to"
 msgstr "umwandeln in"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:81
+#: src/netedit/elements/demand/GNEVehicle.cpp:83
 msgid "Trip (over junctions)"
 msgstr "Fahrt (über Knoten)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:85
+#: src/netedit/elements/demand/GNEVehicle.cpp:87
 msgid "Flow (over junctions)"
 msgstr "Fluss (über Knoten)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:95
+#: src/netedit/elements/demand/GNEVehicle.cpp:97
 msgid "Trip (over TAZs)"
 msgstr "Fahrt (über Verkehrsumlegungszonen)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:99
+#: src/netedit/elements/demand/GNEVehicle.cpp:101
 msgid "Flow (over TAZs)"
 msgstr "Fluss (über Verkehrsumlegungszonen)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:113
+#: src/netedit/elements/demand/GNEVehicle.cpp:115
 msgid "Vehicle (embedded route)"
 msgstr "Fahrzeug (mit integrierter Route)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:117
+#: src/netedit/elements/demand/GNEVehicle.cpp:119
 msgid "RouteFlow"
 msgstr "Fluss über Route"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:121
+#: src/netedit/elements/demand/GNEVehicle.cpp:123
 msgid "RouteFlow (embedded route)"
 msgstr "Fluss über interne Route"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:125
+#: src/netedit/elements/demand/GNEVehicle.cpp:127
 msgid "Trip"
 msgstr "Fahrt"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:200
-#: src/netedit/elements/demand/GNEVehicle.cpp:221
-#: src/netedit/elements/demand/GNEVehicle.cpp:242
+#: src/netedit/elements/demand/GNEVehicle.cpp:202
+#: src/netedit/elements/demand/GNEVehicle.cpp:223
+#: src/netedit/elements/demand/GNEVehicle.cpp:244
 msgid "transform selected to"
 msgstr "Auswahl umwandeln in"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:203
+#: src/netedit/elements/demand/GNEVehicle.cpp:205
 msgid "Trips (over junctions) (only %)"
 msgstr "Fahrten (über Knoten) (nur %)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:206
+#: src/netedit/elements/demand/GNEVehicle.cpp:208
 msgid "Flows (over junctions) (only %)"
 msgstr "Flüsse (über Knoten) (nur %)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:212
+#: src/netedit/elements/demand/GNEVehicle.cpp:214
 msgid "Trips (over junctions)"
 msgstr "Fahrten (über Knoten)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:215
+#: src/netedit/elements/demand/GNEVehicle.cpp:217
 msgid "Flows (over junctions)"
 msgstr "Flüsse (über Knoten)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:224
+#: src/netedit/elements/demand/GNEVehicle.cpp:226
 msgid "Trips (over TAZs) (only %)"
 msgstr "Fahrten (über Verkehrsumlegungszonen) (nur %)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:227
+#: src/netedit/elements/demand/GNEVehicle.cpp:229
 msgid "Flows (over TAZs) (only %)"
 msgstr "Flüsse (über Verkehrsumlegungszonen) (nur %)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:233
+#: src/netedit/elements/demand/GNEVehicle.cpp:235
 msgid "Trips (over TAZs)"
 msgstr "Fahrten (über Verkehrsumlegungszonen)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:236
+#: src/netedit/elements/demand/GNEVehicle.cpp:238
 msgid "Flows (over TAZs)"
 msgstr "Flüsse (über Verkehrsumlegungszonen)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:245
+#: src/netedit/elements/demand/GNEVehicle.cpp:247
 msgid "Vehicles (only %)"
 msgstr "Fahrzeuge (nur %)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:248
+#: src/netedit/elements/demand/GNEVehicle.cpp:250
 msgid "Vehicles (embedded route) (only %)"
 msgstr "Fahrzeuge (mit integrierter Route) (nur %)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:251
+#: src/netedit/elements/demand/GNEVehicle.cpp:253
 msgid "RouteFlows (only %)"
 msgstr "Flüsse über Routen (nur %)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:254
+#: src/netedit/elements/demand/GNEVehicle.cpp:256
 msgid "RouteFlows (embedded route) (only %)"
 msgstr "Flüsse über Routen (interne Route, nur %)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:257
+#: src/netedit/elements/demand/GNEVehicle.cpp:259
 msgid "Trips (only %)"
 msgstr "Fahrten (nur %)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:260
+#: src/netedit/elements/demand/GNEVehicle.cpp:262
 msgid "Flows (only %)"
 msgstr "Flüsse (nur %)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:269
+#: src/netedit/elements/demand/GNEVehicle.cpp:271
 msgid "Vehicles (embedded route)"
 msgstr "Fahrzeuge (interne Route)"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:272
+#: src/netedit/elements/demand/GNEVehicle.cpp:274
 msgid "RouteFlows"
 msgstr "Flüsse über Routen"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:275
+#: src/netedit/elements/demand/GNEVehicle.cpp:277
 msgid "RouteFlows (embedded route)"
 msgstr "Flüsse über interne Routen"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:278
+#: src/netedit/elements/demand/GNEVehicle.cpp:280
 msgid "Trips"
 msgstr "Fahrten"
 
-#: src/netedit/elements/demand/GNEVehicle.cpp:856
+#: src/netedit/elements/demand/GNEVehicle.cpp:858
 msgid "Invalid vehicle tag"
 msgstr "Ungültiger Fahrzeug-Tag"
 
@@ -15949,15 +15974,15 @@ msgstr "Die Shape-Datei '%' konnte nicht geladen werden"
 msgid "Loading of shape file '%' successfully"
 msgstr "Die Shape-Datei '%' wurde erfolgreich geladen"
 
-#: src/netedit/tools/GNEPythonTool.cpp:44
+#: src/netedit/tools/GNEPythonTool.cpp:45
 msgid "Execute python tool '"
 msgstr "Führe das folgende Python-Werkzeug aus: '"
 
-#: src/netedit/tools/GNEPythonTool.cpp:196
+#: src/netedit/tools/GNEPythonTool.cpp:197
 msgid "Loaded % configuration."
 msgstr "Konfiguration für % geladen."
 
-#: src/netedit/tools/GNEPythonTool.cpp:212
+#: src/netedit/tools/GNEPythonTool.cpp:213
 msgid "Saved % configuration."
 msgstr "Konfiguration für % gespeichert."
 
@@ -16187,7 +16212,7 @@ msgstr "Ersetze Pol '%'"
 msgid "Replacing polygon '%'"
 msgstr "Ersetze Polygon '%'"
 
-#: src/utils/gui/images/GUIIconSubSys.cpp:1205
+#: src/utils/gui/images/GUIIconSubSys.cpp:1215
 msgid "Instance was previously created"
 msgstr "Instanz wurde zuvor erstellt"
 
@@ -17679,157 +17704,184 @@ msgstr "Momentaufnahme"
 msgid "Makes a snapshot of the view."
 msgstr "Produziert eine Momentaufnahme der Ansicht."
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:354
+#: src/utils/gui/windows/GUIMainWindow.cpp:381
 msgid "No projection defined"
 msgstr ""
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:355
+#: src/utils/gui/windows/GUIMainWindow.cpp:382
 #: src/utils/gui/windows/GUISUMOAbstractView.cpp:285
 msgid "(No projection defined)"
 msgstr "(Keine Projektion definiert)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:369
+#: src/utils/gui/windows/GUIMainWindow.cpp:396
 msgid "Centered view on %. Geo coordinates: lat %, lon %"
 msgstr ""
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:374
+#: src/utils/gui/windows/GUIMainWindow.cpp:401
 msgid "Invalid geo coordinate. Use 'lat, lon' or 'lat:... lon:...'"
 msgstr ""
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:392
+#: src/utils/gui/windows/GUIMainWindow.cpp:419
 msgid "Centered view on x: %, y: %"
 msgstr ""
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:396
+#: src/utils/gui/windows/GUIMainWindow.cpp:423
 msgid "Invalid cartesian coordinate. Use 'x, y' or 'x:... y:...'"
 msgstr ""
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:489
+#: src/utils/gui/windows/GUIMainWindow.cpp:516
 msgid "option window-size requires INT,INT"
 msgstr "Option window-size erfordert INT,INT"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:506
+#: src/utils/gui/windows/GUIMainWindow.cpp:533
 msgid "option window-pos requires INT,INT"
 msgstr "Option window-pos erfordert INT,INT"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:535
+#: src/utils/gui/windows/GUIMainWindow.cpp:578
 msgid "Langua&ge"
 msgstr "Sprach&e"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:537
+#: src/utils/gui/windows/GUIMainWindow.cpp:580
 msgid "Change language to english. (en)"
 msgstr "Sprache zu Englisch wechseln. (en)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:539
+#: src/utils/gui/windows/GUIMainWindow.cpp:582
 msgid "Change language to german. (de)"
 msgstr "Sprache zu Deutsch ändern. (de)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:541
+#: src/utils/gui/windows/GUIMainWindow.cpp:584
 msgid "Change language to spanish. (es)"
 msgstr "Sprache zu Spanisch ändern. (es)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:543
+#: src/utils/gui/windows/GUIMainWindow.cpp:586
 msgid "Change language to portuguese. (pt)"
 msgstr "Sprache zu Portugiesisch ändern. (pt)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:545
+#: src/utils/gui/windows/GUIMainWindow.cpp:588
 msgid "Change language to french. (fr)"
 msgstr "Sprache zu Französisch ändern. (fr)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:547
+#: src/utils/gui/windows/GUIMainWindow.cpp:590
 msgid "Change language to italian. (it)"
 msgstr "Sprache zu Italienisch wechseln. (it)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:549
+#: src/utils/gui/windows/GUIMainWindow.cpp:592
 msgid "简体中文 (zh)"
 msgstr "简体中文 (zh)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:551
+#: src/utils/gui/windows/GUIMainWindow.cpp:594
 msgid "繁體中文 (zh-Hant)"
 msgstr "繁體中文 (zh-Hant)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:553
+#: src/utils/gui/windows/GUIMainWindow.cpp:596
 msgid "Change language to turkish. (tr)"
 msgstr "Sprache zu Türkisch ändern. (tr)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:555
+#: src/utils/gui/windows/GUIMainWindow.cpp:598
 msgid "Change language to japanese. (ja)"
 msgstr "Sprache zu Japanisch ändern. (ja)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:557
+#: src/utils/gui/windows/GUIMainWindow.cpp:600
 msgid "Change language to korean. (ko)"
 msgstr "Sprache zu Koreanisch ändern. (ko)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:571
+#: src/utils/gui/windows/GUIMainWindow.cpp:614
 msgid "german"
 msgstr "Deutsch"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:575
+#: src/utils/gui/windows/GUIMainWindow.cpp:618
 msgid "spanish"
 msgstr "Spanisch"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:579
+#: src/utils/gui/windows/GUIMainWindow.cpp:622
 msgid "portuguese"
 msgstr "portugiesisch"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:583
+#: src/utils/gui/windows/GUIMainWindow.cpp:626
 msgid "french"
 msgstr "Französisch"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:587
+#: src/utils/gui/windows/GUIMainWindow.cpp:630
 msgid "italian"
 msgstr "Italienisch"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:591
+#: src/utils/gui/windows/GUIMainWindow.cpp:634
 msgid "simplified chinese"
 msgstr "Chinesisch (vereinfacht)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:595
+#: src/utils/gui/windows/GUIMainWindow.cpp:638
 msgid "traditional chinese"
 msgstr "Chinesisch (traditionell)"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:599
+#: src/utils/gui/windows/GUIMainWindow.cpp:642
 msgid "turkish"
 msgstr "Türkisch"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:603
+#: src/utils/gui/windows/GUIMainWindow.cpp:646
 msgid "japanese"
 msgstr "Japanisch"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:607
+#: src/utils/gui/windows/GUIMainWindow.cpp:650
 msgid "korean"
 msgstr "koreanisch"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:611
+#: src/utils/gui/windows/GUIMainWindow.cpp:654
 msgid "english"
 msgstr "Englisch"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:619
+#: src/utils/gui/windows/GUIMainWindow.cpp:662
 msgid "Language changed to "
 msgstr "Sprache geändert in "
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:621
+#: src/utils/gui/windows/GUIMainWindow.cpp:664
 msgid "Restart needed"
 msgstr "Neustart erforderlich"
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:622
+#: src/utils/gui/windows/GUIMainWindow.cpp:665
 msgid "Changing display language needs restart to take effect."
 msgstr ""
 "Die Änderung der Anzeigesprache muss neu gestartet werden, damit sie wirksam "
 "wird."
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:625
+#: src/utils/gui/windows/GUIMainWindow.cpp:668
 msgid ""
 "For the Debug build you might also need to set the LANG environment variable."
 msgstr ""
 "Für den Debug-Build muss möglicherweise auch die Umgebungsvariable LANG "
 "festgelegt werden."
 
-#: src/utils/gui/windows/GUIMainWindow.cpp:628
+#: src/utils/gui/windows/GUIMainWindow.cpp:671
 msgid "Under development. You can help to improve the translation at:"
 msgstr ""
 "In Entwicklung. Sie können helfen, unter der nachfolgenden Adresse die "
 "Übersetzung zu verbessern:"
+
+#: src/utils/gui/windows/GUINewsFeed.cpp:187
+#: src/utils/gui/windows/GUINewsFeed.cpp:271
+#: src/utils/gui/windows/GUINewsFeed.cpp:289
+#: src/utils/gui/windows/GUINewsFeed.cpp:348
+msgid "SUMO news"
+msgstr ""
+
+#: src/utils/gui/windows/GUINewsFeed.cpp:187
+msgid "The news feed is not available."
+msgstr ""
+
+#: src/utils/gui/windows/GUINewsFeed.cpp:271
+msgid "The news feed is currently not available."
+msgstr ""
+
+#: src/utils/gui/windows/GUINewsFeed.cpp:289
+msgid "There is currently no news."
+msgstr ""
+
+#: src/utils/gui/windows/GUINewsFeed.cpp:297
+msgid "Show the latest SUMO news"
+msgstr ""
+
+#: src/utils/gui/windows/GUINewsFeed.cpp:392
+msgid "Check for news automatically"
+msgstr ""
 
 #: src/utils/gui/windows/GUISUMOAbstractView.cpp:976
 msgid "Full Screen Mode. Press Ctrl+F to exit."

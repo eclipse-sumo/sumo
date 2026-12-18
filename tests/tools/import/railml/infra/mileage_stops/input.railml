@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="railInfra">
+    <tracks>
+      <track id="jump">
+        <trackTopology>
+          <trackBegin id="begin" pos="0" absPos="1000" absDir="raising">
+            <openEnd id="openBegin"/>
+          </trackBegin>
+          <trackEnd id="end" pos="1000" absPos="2500">
+            <openEnd id="openEnd"/>
+          </trackEnd>
+          <mileageChanges>
+            <mileageChange id="reverse" pos="500" absPosIn="1500" absPos="3000" absDir="falling" type="missing"/>
+          </mileageChanges>
+          <crossSections>
+            <crossSection id="cs1" ocpRef="A" pos="200" absPos="1200"/>
+            <crossSection id="cs2" ocpRef="B" pos="700" absPos="2800"/>
+          </crossSections>
+        </trackTopology>
+      </track>
+      <track id="noise">
+        <trackTopology>
+          <trackBegin id="nbegin" pos="0" absPos="0" absDir="raising">
+            <openEnd id="nopenBegin"/>
+          </trackBegin>
+          <trackEnd id="nend" pos="1000" absPos="1000.3">
+            <openEnd id="nopenEnd"/>
+          </trackEnd>
+        </trackTopology>
+      </track>
+    </tracks>
+    <operationControlPoints>
+      <ocp id="A" name="A"><propOperational operationalType="station"/></ocp>
+      <ocp id="B" name="B"><propOperational operationalType="station"/></ocp>
+    </operationControlPoints>
+  </infrastructure>
+</railml>

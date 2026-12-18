@@ -221,9 +221,11 @@ MSLaneChangerSublane::change() {
     LaneChangeAction alternatives = (LaneChangeAction)((mayChange(-1) ? LCA_RIGHT : LCA_NONE)
                                     | (mayChange(1) ? LCA_LEFT : LCA_NONE));
 
-    StateAndDist right = checkChangeHelper(vehicle, -1, alternatives);
-    StateAndDist left = checkChangeHelper(vehicle, 1, alternatives);
-    StateAndDist current = checkChangeHelper(vehicle, 0, alternatives);
+    // the followers on the own lane are the same for all three directions
+    const MSLeaderDistanceInfo ownFollowers = myCandi->lane->getFollowersOnConsecutive(vehicle, vehicle->getBackPositionOnLane(), true);
+    StateAndDist right = checkChangeHelper(vehicle, -1, alternatives, ownFollowers);
+    StateAndDist left = checkChangeHelper(vehicle, 1, alternatives, ownFollowers);
+    StateAndDist current = checkChangeHelper(vehicle, 0, alternatives, ownFollowers);
 
     StateAndDist decision = vehicle->getLaneChangeModel().decideDirection(current,
                             vehicle->getLaneChangeModel().decideDirection(right, left));
@@ -292,7 +294,7 @@ MSLaneChangerSublane::abortLCManeuver(MSVehicle* vehicle) {
 
 
 MSLaneChangerSublane::StateAndDist
-MSLaneChangerSublane::checkChangeHelper(MSVehicle* vehicle, int laneOffset, LaneChangeAction alternatives) {
+MSLaneChangerSublane::checkChangeHelper(MSVehicle* vehicle, int laneOffset, LaneChangeAction alternatives, const MSLeaderDistanceInfo& ownFollowers) {
     StateAndDist result = StateAndDist(0, 0, 0, 0);
     if (mayChange(laneOffset)) {
         if (laneOffset != 0 && vehicle->getLaneChangeModel().isOpposite()) {
@@ -301,7 +303,7 @@ MSLaneChangerSublane::checkChangeHelper(MSVehicle* vehicle, int laneOffset, Lane
         const std::vector<MSVehicle::LaneQ>& preb = (vehicle->getLaneChangeModel().isOpposite()
                 ? getBestLanesOpposite(vehicle, nullptr, 1000)
                 : vehicle->getBestLanes());
-        result.state = checkChangeSublane(laneOffset, alternatives, preb, result.latDist, result.maneuverDist);
+        result.state = checkChangeSublane(laneOffset, alternatives, preb, ownFollowers, result.latDist, result.maneuverDist);
         result.dir = laneOffset;
         if ((result.state & LCA_WANTS_LANECHANGE) != 0 && (result.state & LCA_URGENT) != 0 && (result.state & LCA_BLOCKED) != 0) {
             (myCandi + laneOffset)->lastBlocked = vehicle;
@@ -649,6 +651,7 @@ MSLaneChangerSublane::checkChangeSublane(
     int laneOffset,
     LaneChangeAction alternatives,
     const std::vector<MSVehicle::LaneQ>& preb,
+    const MSLeaderDistanceInfo& ownFollowers,
     double& latDist,
     double& maneuverDist) const {
 
@@ -658,11 +661,12 @@ MSLaneChangerSublane::checkChangeSublane(
     int blocked = 0;
 
     MSLeaderDistanceInfo neighLeaders = target->aheadNext;
-    MSLeaderDistanceInfo neighFollowers = target->lane->getFollowersOnConsecutive(vehicle, vehicle->getBackPositionOnLane(), true);
+    MSLeaderDistanceInfo neighFollowers = (laneOffset == 0 ? ownFollowers
+                                           : target->lane->getFollowersOnConsecutive(vehicle, vehicle->getBackPositionOnLane(), true));
     MSLeaderDistanceInfo neighBlockers(neighLane.getWidth(), vehicle, vehicle->getLane()->getRightSideOnEdge() - neighLane.getRightSideOnEdge());
     MSLeaderDistanceInfo leaders = myCandi->aheadNext;
     addOutsideLeaders(vehicle, leaders);
-    MSLeaderDistanceInfo followers = myCandi->lane->getFollowersOnConsecutive(vehicle, vehicle->getBackPositionOnLane(), true);
+    MSLeaderDistanceInfo followers = ownFollowers;
     MSLeaderDistanceInfo blockers(vehicle->getLane()->getWidth(), vehicle, 0);
 
     // consider sibling lanes of the origin and target lane
