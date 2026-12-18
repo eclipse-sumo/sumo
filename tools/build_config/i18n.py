@@ -30,7 +30,6 @@ from html.parser import HTMLParser
 
 
 SUMO_HOME = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SUMO_LIBRARIES = os.environ.get("SUMO_LIBRARIES", os.path.join(os.path.dirname(SUMO_HOME), "SUMOLibraries"))
 WEB_WIZARD_HTML = ["/tools/webWizard/index.html"]
 WEB_WIZARD_JS = ["/tools/webWizard/script.js"]
 WEB_WIZARD_PY = ["/tools/osmWebWizard.py"]
@@ -176,11 +175,14 @@ def generate_po(sumo_home, path, languages, pot_file, gui_pot_file, py_pot_file,
 
 def main(args=None):
     path = ""
+    options = get_args(args)
     if os.name == "nt":
-        paths = glob(os.path.join(SUMO_LIBRARIES, "gettext-*", "tools", "gettext", "bin"))
+        lib_paths = (glob(os.environ.get("SUMO_LIBRARIES", "")) +
+                     glob(os.path.join(os.path.dirname(options.sumo_home), "SUMOLibraries*")) +
+                     glob(os.path.join(options.sumo_home, "SUMOLibraries*")))
+        paths = sum([glob(os.path.join(p, "gettext-*", "tools", "gettext", "bin")) for p in lib_paths], [])
         if paths:
             path = paths[0] + os.path.sep
-    options = get_args(args)
     if options.lang is None:
         options.lang = [os.path.basename(p)[:-8] for p in glob(options.sumo_home + "/data/po/*_sumo.po")]
     if options.out_dir is None:
