@@ -24,8 +24,8 @@
 
 #include <vector>
 #include <algorithm>
-#include <utils/iodevices/OutputDevice.h>
-#include <utils/iodevices/OutputDevice_String.h>
+#include <utils/common/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice_String.h>
 #include <utils/options/OptionsCont.h>
 #include <microsim/transportables/MSPerson.h>
 #include <microsim/transportables/MSStageDriving.h>
@@ -41,9 +41,9 @@
 #include <microsim/devices/MSDevice_Vehroutes.h>
 #include <microsim/devices/MSDevice_Taxi.h>
 #include <microsim/MSNet.h>
+#include <microsim/MSStop.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSVehicle.h>
-#include <microsim/MSStop.h>
 #include <microsim/MSStoppingPlace.h>
 
 
@@ -85,14 +85,14 @@ MSTransportableControl::MSTransportableControl(const bool isPerson):
         }
     }
     if (oc.isSet("vehroute-output")) {
-        myRouteInfos.routeOut = &OutputDevice::getDeviceByOption("vehroute-output");
+        myRouteInfos.routeOut = &OptionsCont::getDeviceByOption("vehroute-output");
     }
     if (oc.isSet("personroute-output")) {
-        OutputDevice::createDeviceByOption("personroute-output", "routes", "routes_file.xsd");
-        myRouteInfos.routeOut = &OutputDevice::getDeviceByOption("personroute-output");
+        OptionsCont::createDeviceByOption("personroute-output", "routes", "routes_file.xsd");
+        myRouteInfos.routeOut = &OptionsCont::getDeviceByOption("personroute-output");
     }
     if (oc.isSet("personinfo-output")) {
-        OutputDevice::createDeviceByOption("personinfo-output", "tripinfos", "tripinfo_file.xsd");
+        OptionsCont::createDeviceByOption("personinfo-output", "tripinfos", "tripinfo_file.xsd");
     }
     myAbortWaitingTimeout = string2time(oc.getString("time-to-teleport.ride"));
     myMaxTransportableNumber = isPerson ? oc.getInt("max-num-persons") : -1;
@@ -155,9 +155,9 @@ void
 MSTransportableControl::erase(MSTransportable* transportable) {
     const OptionsCont& oc = OptionsCont::getOptions();
     if (oc.isSet("personinfo-output")) {
-        transportable->tripInfoOutput(OutputDevice::getDeviceByOption("personinfo-output"));
+        transportable->tripInfoOutput(OptionsCont::getDeviceByOption("personinfo-output"));
     } else if (oc.isSet("tripinfo-output")) {
-        transportable->tripInfoOutput(OutputDevice::getDeviceByOption("tripinfo-output"));
+        transportable->tripInfoOutput(OptionsCont::getDeviceByOption("tripinfo-output"));
     } else if (oc.getBool("duration-log.statistics")) {
         // collecting statistics is a sideffect
         OutputDevice_String dev;
@@ -309,13 +309,13 @@ MSTransportableControl::addWaiting(const MSEdge* const edge, MSTransportable* tr
 
 
 bool
-MSTransportableControl::hasAnyWaiting(const MSStop& stop, SUMOVehicle* vehicle) const {
+MSTransportableControl::hasAnyWaiting(const MSStop& stop, const MSBaseVehicle* vehicle) const {
     const auto wait = myWaiting4Vehicle.find(stop.getEdge());
     if (wait != myWaiting4Vehicle.end()) {
         for (const MSTransportable* t : wait->second) {
             const double pos = t->getEdgePos();
             if (t->isWaitingFor(vehicle)
-                    && vehicle->allowsBoarding(t)
+                    && vehicle->allowsBoarding(t, &stop)
                     && stop.pars.startPos - MSGlobals::gStopTolerance <= pos
                     && pos <= stop.pars.endPos + MSGlobals::gStopTolerance) {
                 return true;

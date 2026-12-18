@@ -268,7 +268,8 @@ def writeStops(options, net, sidings, stopIDs, stops):
                         if sidingEdge in sidingEdges:
                             continue
                         sidingEdges.add(sidingEdge)
-                        name = ' name="%s"' % stop.name if stop.name else ''
+                        name = (' name={}'.format(sumolib.xml.quoteattr(stop.attr_name))
+                                if stop.attr_name is not None else '')
                         lines = ' lines="%s"' % stop.lines if stop.lines else ''
                         outf.write('    <%s id="%s" lane="%s_0" startPos="%.2f" endPos="%.2f"%s%s/>\n' % (
                             stop.name, sid, sidingEdge, startPos, endPos, name, lines))

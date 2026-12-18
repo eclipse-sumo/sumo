@@ -22,7 +22,7 @@
 #include <config.h>
 
 #include <utils/gui/globjects/GUIPolygon.h>
-#include <utils/xml/CommonXMLStructure.h>
+#include <utils/handlers/CommonXMLStructure.h>
 
 #include "GNEAdditional.h"
 

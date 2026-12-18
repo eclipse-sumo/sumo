@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-04-08T12:38:40.336302+01:00 by Eclipse SUMO sumo v1_26_0+1017-680205a30db
+<!-- generated on 2026-12-11T14:53:04.156354+01:00 by Eclipse SUMO sumo v1_29_0+0189-698310d1b6c
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -27,6 +27,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <processing>
         <time-to-teleport.railsignal-deadlock value="200"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
     </processing>
 
@@ -49,15 +51,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <flank lanes=""/>
                 <conflictLinks signals="C2_0 G_0 I2_0"/>
                 <foes driveWays="A.0 A.1 A.d0 B.d0 C.d0 C2.0.0 G.0.0 I2.0 M.d0.0"/>
-                <sidings foe="G.0.0">
+                <sidings foe="M.d0.0">
                     <siding start="c" end="d" length="194.64"/>
+                    <siding start="i" end="j" length="194.64"/>
                 </sidings>
                 <sidings foe="I2.0">
                     <siding start="c" end="d" length="194.64"/>
                 </sidings>
-                <sidings foe="M.d0.0">
+                <sidings foe="G.0.0">
                     <siding start="c" end="d" length="194.64"/>
-                    <siding start="i" end="j" length="194.64"/>
                 </sidings>
             </driveWay>
             <subDriveWay id="A.0.0" vehicle="" edges="b">
@@ -141,10 +143,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <flank lanes=""/>
                 <conflictLinks signals="A_0 D_0"/>
                 <foes driveWays="A.0.0 D.0.1 D.1 D.d0 G.0 J0.d0"/>
-                <sidings foe="A.0.0">
+                <sidings foe="J0.d0">
                     <siding start="-f2" end="-d2" length="323.34"/>
                 </sidings>
-                <sidings foe="J0.d0">
+                <sidings foe="A.0.0">
                     <siding start="-f2" end="-d2" length="323.34"/>
                 </sidings>
             </driveWay>
@@ -162,10 +164,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <flank lanes=""/>
                 <conflictLinks signals="A_0 D_0"/>
                 <foes driveWays="A.0.0 D.0.0 I2.0 J0.d0"/>
-                <sidings foe="A.0.0">
+                <sidings foe="J0.d0">
                     <siding start="-f2" end="-d2" length="323.34"/>
                 </sidings>
-                <sidings foe="J0.d0">
+                <sidings foe="A.0.0">
                     <siding start="-f2" end="-d2" length="323.34"/>
                 </sidings>
             </driveWay>
@@ -190,16 +192,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <flank lanes=""/>
             <conflictLinks signals="A_0 D_0 J_0"/>
             <foes driveWays="A.0.0 D.0.0 J.0 J0.d0 M.d0"/>
+            <sidings foe="J0.d0">
+                <siding start="-k2" end="-j2" length="234.07"/>
+                <siding start="-f2" end="-d2" length="323.34" intermediateEnds="-h"/>
+            </sidings>
             <sidings foe="A.0.0">
                 <siding start="-k2" end="-j2" length="234.07"/>
                 <siding start="-f2" end="-d2" length="323.34" intermediateEnds="-h"/>
             </sidings>
             <sidings foe="D.0.0">
                 <siding start="-k2" end="-j2" length="234.07"/>
-            </sidings>
-            <sidings foe="J0.d0">
-                <siding start="-k2" end="-j2" length="234.07"/>
-                <siding start="-f2" end="-d2" length="323.34" intermediateEnds="-h"/>
             </sidings>
         </driveWay>
         <subDriveWay id="M.d0.0" vehicle="" edges="-m -l">
@@ -214,15 +216,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <flank lanes=""/>
             <conflictLinks signals="C2_0 G_0 I2_0"/>
             <foes driveWays="C2.0 G.0.0 I2.0 J0.d0 J0.d1 M.d0.0"/>
-            <sidings foe="G.0.0">
+            <sidings foe="M.d0.0">
                 <siding start="c" end="d" length="194.64"/>
+                <siding start="i" end="j" length="194.64" intermediateEnds="d"/>
             </sidings>
             <sidings foe="I2.0">
                 <siding start="c" end="d" length="194.64"/>
             </sidings>
-            <sidings foe="M.d0.0">
+            <sidings foe="G.0.0">
                 <siding start="c" end="d" length="194.64"/>
-                <siding start="i" end="j" length="194.64" intermediateEnds="d"/>
             </sidings>
         </driveWay>
         <driveWay id="J0.d1" vehicle="t1" edges="a b c d e -E11 -d2 -c2 -b -a">
