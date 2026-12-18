@@ -25,5 +25,5 @@ gtfs2fcd
 # import public transport using routes from osm and handle data errors
 gtfs2pt_osm_missingShapes
 
-# import archives with distinct public transport IDs
-multiple_distinct_feeds
+# combine feeds with overlapping IDs and different calendars
+multiple_feeds
