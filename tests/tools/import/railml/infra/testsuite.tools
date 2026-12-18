@@ -92,3 +92,6 @@ speed_inherit_end
 
 # kmDir of stops follows the kilometrage direction of their section, rounding noise is no kilometrage jump
 mileage_stops
+
+# macroscopic terminal directions and station platforms
+macro_terminals

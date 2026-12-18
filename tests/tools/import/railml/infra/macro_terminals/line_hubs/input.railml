@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+    <infrastructure id="infrastructure">
+        <tracks>
+        <track id="west" type="mainTrack" mainDir="both">
+            <trackTopology>
+                <trackBegin id="west_begin" pos="0" absPos="0"><macroscopicNode ocpRef="A" flowDirection="out"/></trackBegin>
+                <trackEnd id="west_end" pos="600" absPos="600"><macroscopicNode ocpRef="B" flowDirection="in"/></trackEnd>
+            </trackTopology>
+        </track>
+        <track id="east" type="mainTrack" mainDir="up">
+            <trackTopology>
+                <trackBegin id="east_begin" pos="0" absPos="0"><macroscopicNode ocpRef="B" flowDirection="out"/></trackBegin>
+                <trackEnd id="east_end" pos="600" absPos="600"><macroscopicNode ocpRef="C" flowDirection="in"/></trackEnd>
+            </trackTopology>
+        </track>
+        <track id="spur" type="mainTrack" mainDir="unknown">
+            <trackTopology>
+                <trackBegin id="spur_begin" pos="0" absPos="0"><macroscopicNode ocpRef="B" flowDirection="in"/></trackBegin>
+                <trackEnd id="spur_end" pos="750" absPos="750"><macroscopicNode ocpRef="D" flowDirection="out"/></trackEnd>
+            </trackTopology>
+        </track>
+            <track id="isolated" type="mainTrack" mainDir="up">
+                <trackTopology>
+                    <trackBegin id="isolated_begin" pos="0" absPos="0"><bufferStop id="isolated_a"/></trackBegin>
+                    <trackEnd id="isolated_end" pos="350" absPos="350"><bufferStop id="isolated_b"/></trackEnd>
+                    <crossSections><crossSection id="isolated_section" pos="225" ocpRef="B"/></crossSections>
+                </trackTopology>
+            </track>
+
+        </tracks>
+        <operationControlPoints>
+        <ocp id="A" name="Station A">
+            <propOperational operationalType="station"/>
+        </ocp>
+        <ocp id="B" name="Station B">
+            <propOperational operationalType="station"/>
+        </ocp>
+        <ocp id="C" name="Station C">
+            <propOperational operationalType="station"/>
+        </ocp>
+        <ocp id="D" name="Station D">
+            <propOperational operationalType="station"/>
+        </ocp>
+        </operationControlPoints>
+    </infrastructure>
+</railml>
