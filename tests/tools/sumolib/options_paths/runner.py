@@ -26,9 +26,13 @@ from sumolib.options import ArgumentParser  # noqa: E402
 
 with TemporaryDirectory() as directory:
     cfg = Path(directory, "example.toolcfg")
+    for name in ("a.xml", "b.xml", "a.xml,b.xml"):
+        (cfg.parent / name).touch()
     cfg.write_text("""<configuration>
     <net-file value="maps/city map.net.xml"/>
     <routes value="morning.rou.xml,https://example.invalid/remote.rou.xml,evening.rou.xml"/>
+    <default-list value="a.xml,b.xml"/>
+    <literal-list value="a.xml,b.xml"/>
     <empty-file value=""/>
     <literal-file value="literal.xml"/>
     <explicit-path value="explicit.xml"/>
@@ -38,6 +42,9 @@ with TemporaryDirectory() as directory:
     parser = ArgumentParser()
     parser.add_argument("--net-file", type=parser.net_file)
     parser.add_argument("--routes", type=parser.route_file_list)
+    parser.add_argument("--default-list", type=parser.file_list)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--literal-list", type=parser.file_list, literal_file_first=True)
     parser.add_argument("--empty-file", type=parser.file)
     parser.add_argument("--literal-file", type=parser.data_file, fix_path=False)
     parser.add_argument("--explicit-path", fix_path=True)
@@ -48,6 +55,8 @@ with TemporaryDirectory() as directory:
     assert Path(morning) == cfg.parent / "morning.rou.xml"
     assert remote == "https://example.invalid/remote.rou.xml"
     assert Path(evening) == cfg.parent / "evening.rou.xml"
+    assert [Path(name) for name in options.default_list.split(",")] == [cfg.parent / "a.xml", cfg.parent / "b.xml"]
+    assert Path(options.literal_list) == cfg.parent / "a.xml,b.xml"
     assert options.empty_file == ""
     assert options.literal_file == "literal.xml"
     assert Path(options.explicit_path) == cfg.parent / "explicit.xml"
