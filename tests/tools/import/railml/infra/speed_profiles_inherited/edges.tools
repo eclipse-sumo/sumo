@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="tr1" from="tb1" to="tb2" shape="0.0,0.0 1000.0,0.0" type="None" routingType="2" distance="0.0" length="1000.0" speed="10.00">
+    </edge>
+    <edge id="-tr1" from="tb2" to="tb1" shape="1000.0,0.0 0.0,0.0" type="None" routingType="2" distance="-1000.0" length="1000.0" speed="20.00">
+    </edge>
+    <edge id="tr2" from="tb2" to="tb3" shape="1000.0,0.0 1100.0,0.0 1500.0,0.0 1900.0,0.0 2000.0,0.0" type="None" routingType="2" distance="1000.0" length="1000.0" speed="10.00">
+        <split id="capUp_endLowerDown" pos="100.0"  speed="10.00"/>
+        <split id="lowerDown_releaseUp" pos="500.0"  speed="10.00"/>
+        <split id="capDown_raiseUp" pos="900.0"  speed="15.00"/>
+    </edge>
+    <edge id="-tr2" from="tb3" to="tb2" shape="2000.0,0.0 1900.0,0.0 1500.0,0.0 1100.0,0.0 1000.0,0.0" type="None" routingType="2" distance="-2000.0" length="1000.0" speed="20.00">
+        <split id="capDown_raiseUp" pos="100.0"  speed="15.00"/>
+        <split id="lowerDown_releaseUp" pos="500.0"  speed="20.00"/>
+        <split id="capUp_endLowerDown" pos="900.0"  speed="20.00"/>
+    </edge>
+    <edge id="tr3" from="tb3" to="te3" shape="2000.0,0.0 3000.0,0.0" type="None" routingType="2" distance="2000.0" length="1000.0" speed="15.00">
+    </edge>
+    <edge id="-tr3" from="te3" to="tb3" shape="3000.0,0.0 2000.0,0.0" type="None" routingType="2" distance="-3000.0" length="1000.0" speed="20.00">
+    </edge>
+    <edge id="line" from="lineBegin" to="lineEnd" shape="4000.0,200.0 4070.0,200.0 4120.0,200.0" type="mainTrack" routingType="2" distance="4000.0" length="120.0" speed="30.00">
+        <split id="endIncrease" pos="70.0"  speed="25.00"/>
+    </edge>
+    <edge id="-line" from="lineEnd" to="lineBegin" shape="4120.0,200.0 4070.0,200.0 4000.0,200.0" type="mainTrack" routingType="2" distance="-4120.0" length="120.0">
+        <split id="endIncrease" pos="50.0" />
+    </edge>
+</edges>
