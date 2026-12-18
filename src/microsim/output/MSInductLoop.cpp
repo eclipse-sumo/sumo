@@ -424,26 +424,14 @@ MSInductLoop::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
         mySegment->setLastHeadway(StringUtils::toLong(attrs.getString(SUMO_ATTR_HEADWAY)));
         if (MSGlobals::gMesoInterpolatePos) {
             myMesoSampleLeaveTime = myLastLeaveTime;
-            if (attrs.hasAttribute(SUMO_ATTR_STATE)) {
-                StringTokenizer state(attrs.getString(SUMO_ATTR_STATE));
-                MSVehicleControl& vc = MSNet::getInstance()->getVehicleControl();
-                while (state.hasNext()) {
-                    MEVehicle* const vehicle = static_cast<MEVehicle*>(vc.getVehicle(state.next()));
-                    const double position = StringUtils::toDouble(state.next());
-                    const double time = StringUtils::toDouble(state.next()) - STEPS2TIME(offset);
-                    if (vehicle != nullptr && vehicle->getSegment() == mySegment) {
-                        myMesoPositionSamples.emplace(vehicle, MesoPositionSample{position, time});
-                    }
-                }
-            } else {
-                // Older state files did not store interpolated samples.
-                const int queue = mySegment->numQueues() == 1 ? 0 : myLane->getIndex();
-                for (const MEVehicle* vehicle : mySegment->getQueue(queue)) {
-                    if (vehicleApplies(*vehicle)) {
-                        myMesoPositionSamples.emplace(vehicle, MesoPositionSample{
-                            myPosition - mySegmentPos, vehicle->getLastEntryTimeSeconds()
-                        });
-                    }
+            StringTokenizer state(attrs.getStringSecure(SUMO_ATTR_STATE, ""));
+            MSVehicleControl& vc = MSNet::getInstance()->getVehicleControl();
+            while (state.hasNext()) {
+                MEVehicle* const vehicle = static_cast<MEVehicle*>(vc.getVehicle(state.next()));
+                const double position = StringUtils::toDouble(state.next());
+                const double time = StringUtils::toDouble(state.next()) - STEPS2TIME(offset);
+                if (vehicle != nullptr && vehicle->getSegment() == mySegment) {
+                    myMesoPositionSamples.emplace(vehicle, MesoPositionSample{position, time});
                 }
             }
         }

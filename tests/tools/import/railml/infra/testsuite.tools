@@ -6,6 +6,9 @@ mileage_direction
 # road geometry at an oblique level crossing
 level_crossing_angle
 
+# level crossing that is missing in the visualization
+vis_missing_element
+
 timetable_stop_types
 
 # import all stop types
@@ -43,6 +46,9 @@ speed_redundant
 # speed changes without a direction are skipped with a warning
 speed_change_direction
 
+# speed levels (infraAttributes profileRef) are ignored without --train-category, vMax is used
+speed_profile_vmax
+
 # special characters in names and descriptions are escaped
 xml_escape
 
@@ -53,6 +59,9 @@ maindir
 
 # switches and crossings within a track get explicit connections
 mid_track_connections
+
+# declared switch speeds apply to both traversals of the connection
+switch_connection_speed
 
 # connections with passable="false" at a simple crossing are not used, the other track passes straight
 crossing_not_passable
