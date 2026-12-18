@@ -6,6 +6,9 @@ mileage_direction
 # road geometry at an oblique level crossing
 level_crossing_angle
 
+# level crossing that is missing in the visualization
+vis_missing_element
+
 timetable_stop_types
 
 # import all stop types
@@ -39,6 +42,9 @@ explicit_connections
 
 # speedChange end / 999.9 handling
 speed_end
+
+# speed changes that round to the same written speed do not cause splits
+speed_redundant
 
 # speed changes without a direction are skipped with a warning
 speed_change_direction
