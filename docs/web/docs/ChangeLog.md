@@ -9,35 +9,92 @@ title: ChangeLog
   - Reduced unrealistic default acceleration and deceleration values for subway, rail_urban, tram and cable_car #20125
   - Fixed routing crash #18698
   - Option **--weights.tls-penalty** now gives connection-specific penalties for networks with internal lanes #16889
+  - Fixed bug where pedestrians walked outside walkingarea shape #15041
+  - Fixed crash when multiple collisions happen on the same lane #8842
+  - Actuated traffic lights no longer enforce the initial `minDur` when simulation begins after step 0 #19339
+  - Actuated traffic lights no enforce initial `maxDur` when simulation begins after stop 0 #20662
+  - Fixed invalid routes when the loaded network does not use permissions but rerouters (or TraCI) set permissions #5261
 
 - netedit
   - Fixed crash when attempting to create an overheadWire #20180
+  - Fixed rendering of poly lineWidth and shape names #20802
+
+- duarouter
+  - Loaded stops with attribute 'trainStop' are no longer written as 'busStop' (also applies to sumo) #20383
 
 - meso
   - fixed positioning of vehicles in sumo-gui without option **--meso-interpolate-pos** #20196 (regression in 1.29.0)
+  - The effect of option **--meso-tls-penalty** is now updated when switching tls programs #2245
+  - The effect of option **--meso-tls-penalty** now updates correctly over time for edges without vehicles #20386
+  - Fixed bug in computation of **--meso-tls-penalty** #20384
+  - Option **--weights.tls-penalty** now takes effect (in the absence of meso penalties) #19941
 
 - netconvert
   - OSM: Fixed import of rail_crossing from crossing:ligh tag #19411
   - Edge removal and edge splitting now longer result in invalid pedestrian crossings #20336
+  - Fixed walking area shape at dead ends #15038
+  - Fixed invalid connection shape when loading custom shape for a turn-around #20389
+  - Attribute allow="all" is now used to avoid loss of permissions from applying edge type defaults #5861
+
+- TraCI
+  - Context subscription to vehicle id list or count now takes into account the context radius #3473
+  - Fixed crash on `person.appendStage` and `person.eplaceStage` with an invalid stage type #20722
+  - Fixed crash on `trafficlight.getNextSwitch` when called on a rail signal #20810
+  - Fixed crash on `person.setType` with the person's current type #20812
+  - Fixed freeze on `vehicletype.setSpeedFactor` or `setSpeedDeviation` when the resulting distribution is not viable #20814
+  - Fixed bug where `vehicle.moveToXY` does not map to the opposite direction lane #2835
 
 - tools
   - randomTrips.py: Option **--error-log** now preserves routing errors from the initial random sampling #20161
+  - gtfs2pt.py: Fixed invalid filtering of GTFS stops by network boundary #20766
 
 ### Enhancements
 
 - sumo
-  - CarFollowModel "Rail" now supports driver imperfect (vType attribute "sigma") #19968
-  - speedup #11433, #19388, #19398, #19597, #20341
+  - CarFollowModel "Rail" now supports driver imperfect (vType attribute "sigma") #19968  
+  - Edges now support attribute 'grade' to override the slope computed from z-coordinates #20160
+  - Edges now support attribute 'curvature' to override curvature computed from geometry (i.e. for abstract networks) #18139
+  - Custom connection permissions now take effect in networks without internal lanes #14604
+  - Custom connection speeds now take effect in networks without internal lanes #20806
+  - Added option **--lower-departspeed** which ensures vehicles with a numerical departSpeed value can depart if static limits (i.e. road speed) require a lower value #17852
+  - speedup #11433, #19388, #19398, #19597, #20341, #19818, #19586, #19538, #19594, #19565
+ 
+- netedit
+  - Added support for edge attributes 'grade' and 'curvature' #20495
  
 - netconvert
   - OSM now parsing maxspeed:lanes #6879
+  - OSM import now considers option **--construction-date** when deciding on feature import #8555
+  - now supporting edge attributes 'curvature' and 'grade' #20160, #18139
+  - VISUM import now supports public transport stops that are defined independent of roads #8412
 
 - duarouter
   - Added option **--repair.backtrack-stepwise** for fine-grained backtracking when repairing route #17374
 
+- meso
+  - Now supports option **--weights.separate-turns** #19943
+  - speedup #20879
+
+- sumo-gui
+  - Added vehicle context menu function 'show stops' to list all past and upcoming stops and their attributes in tabular form #20357
+  - Added vehicle coloring schemes 'by time since departure' and 'by distance traveled' #3311
+  - Lane-to-lane connection arrows are now drawn with an outline to ensure contrast on all backgrounds #20776
+  - Lane-to-lane-connection arrows are now shifted when drawing bidi-edges in 'spread' mode #20774
+  - Now support attribute 'name' for POIs and polys #12673
+  - Added open-recent menu for view settings files in the view settings dialog #20770
+  - POIs with an image file and undefined color now default to 'white' to avoid tainting the image #1974
+
+- TraCI
+  - [traci.rerouter.setParameter](TraCI/Change_Rerouter_State.md) can now be used to change the probabilities for `<routeProbReroute>` #13214
+
 - tools
   - gtfs2pt.py: GTFS extension vehicle_categories.txt is now supported #17931
+  - gtfs2pt.py: Speed up GTFS parsing #20594
+  - gtfs2pt.py: Now supports loading multiple GTFS (zip) files at once #18676
   - osmCheck.py: New tool for for pre-import OSM tag consistency and continuity checks #20300
+  - inferVehicleCategories.py: New tool that synthesizes GTFS vehicle_category data based on service names #20334
+  - generateRailSignalConstraints.py: Now recognizes order change (plan vs actual) in bidi section #14559
+  - all tools now resolve relative paths in a config file relative to the config #13479
 
 - all applications
   - Added option **--create-folders**. If this is set, output paths with missing folders will create the folders automatically #11977
