@@ -18,9 +18,10 @@
 # This script installs all standard SUMO dependencies (without OpenSceneGraph and ffmpeg)
 # on macOS and some standard Linux distros. It tries not to ask any questions and messes
 # directly with your system so it is most useful in an isolated environment (container / CI).
+# On Debian and Ubuntu, arguments add packages to the initial APT install.
 
 FOX_VERSION=1.6.59
-JUPEDSIM_VERSION=1.4.2
+JUPEDSIM_VERSION=1.4.3
 
 # Check for macOS
 if [[ "$(uname)" == "Darwin" ]]; then
@@ -57,7 +58,7 @@ case "$ID" in
         if [[ "${SKIP_JAVA_BUILD:-}" == "1" ]]; then
             build_requirements=$(grep -vxE 'default-jdk|maven' <<< "$build_requirements")
         fi
-        retry apt-get -y install curl $build_requirements
+        retry apt-get -y install curl $build_requirements "$@"
         apt-get install -y libboost-process-dev || true
         # Adding parquet support libraries
         retry curl -fLOs https://packages.apache.org/artifactory/arrow/$(lsb_release --id --short | tr 'A-Z' 'a-z')/apache-arrow-apt-source-latest-$(lsb_release --codename --short).deb
@@ -117,15 +118,10 @@ esac
 # building jupedsim from source (can be skipped by setting SKIP_JUPEDSIM, e.g. if it is already installed)
 if [[ -z "$SKIP_JUPEDSIM" ]]; then
     retry curl -fLOs --proto =https https://github.com/PedestrianDynamics/jupedsim/archive/refs/tags/v$JUPEDSIM_VERSION.tar.gz
-    jupedsim_cmake_args=()
-    if [[ "$ID" == "macOS" ]]; then
-        # JuPedSim 1.4.2 bundles fmt 10.2.1, whose consteval path fails with AppleClang 21.
-        jupedsim_cmake_args+=(-DCMAKE_CXX_FLAGS_INIT=-DFMT_CONSTEVAL=)
-    fi
     jupedsim_status=0
     {
         tar xf "v$JUPEDSIM_VERSION.tar.gz" &&
-            cmake -B jupedsim-build -DCMAKE_BUILD_TYPE=Release "${jupedsim_cmake_args[@]}" "jupedsim-$JUPEDSIM_VERSION" &&
+            cmake -B jupedsim-build -DCMAKE_BUILD_TYPE=Release "jupedsim-$JUPEDSIM_VERSION" &&
             cmake --build jupedsim-build -j2 &&
             $SUDO cmake --install jupedsim-build
     } || jupedsim_status=$?

@@ -1,0 +1,11 @@
+Error: Answered with error to command 0x48: Invalid value '-0.1' for parameter 'routeProbReroute.r1' for rerouter 'rerouter_0'
+Error: Answered with error to command 0x48: Invalid value 'abc' for parameter 'routeProbReroute.r1' for rerouter 'rerouter_0'
+Error: Answered with error to command 0x48: Invalid value '' for parameter 'routeProbReroute.r1' for rerouter 'rerouter_0'
+Error: Answered with error to command 0x48: Invalid value 'nan' for parameter 'routeProbReroute.r1' for rerouter 'rerouter_0'
+Error: Answered with error to command 0x48: Invalid value 'inf' for parameter 'routeProbReroute.r1' for rerouter 'rerouter_0'
+Error: Answered with error to command 0x28: Invalid route id '' for parameter 'routeProbReroute.' for rerouter 'rerouter_0'
+Error: Answered with error to command 0x48: Invalid route id '' for parameter 'routeProbReroute.' for rerouter 'rerouter_0'
+Error: Answered with error to command 0x48: Route 'unknownRoute' is not known
+Error: Answered with error to command 0x28: Rerouter 'unknownRerouter' is not known
+Error: Answered with error to command 0x48: Rerouter 'unknownRerouter' is not known
+Error: Answered with error to command 0x48: No active interval for rerouter 'rerouter_0' at time 30.00

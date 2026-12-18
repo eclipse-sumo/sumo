@@ -389,7 +389,14 @@ sumo-gui -n test.net.xml -g settings.xml
 
 There are several ways to deal with the incompatibility:
 
-- use `--reproject` to convert the web-mercator tiles to UTM-tiles (recommended, this requires the gdal binaries which are part of SUMO under windows and can be install on ubuntu using `apt install gdal-bin`)
+- use `--reproject` to convert the web-mercator tiles to UTM-tiles (recommended, this requires the gdal binaries
+  `gdalwarp` and `gdal_translate` to be found in the `PATH`). They are part of the SUMO installer and the
+  `eclipse-sumo` wheel under Windows, on ubuntu they can be installed using `apt install gdal-bin`, on macOS using
+  `brew install gdal`. If you run the tools from a source checkout on Windows without the SUMO binaries, you can
+  install GDAL via the
+  unofficial pip wheels from [cgohlke](https://github.com/cgohlke/geospatial-wheels/releases) (`pip install gdal`
+  with `--find-links` pointing to the release assets). The executables are then located in the `osgeo` folder of
+  your python `site-packages`, which has to be added to the `PATH`.
 - build your network in web-mercator projection (not recommended because this is a lousy projection and roads will have the wrong lengths!)
 - accept some gaps in your tiles
 
