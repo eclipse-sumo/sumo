@@ -95,15 +95,12 @@ All scenarios should be fixed by now.
   - commit the changes
 - recheck whether submodules changed by doing `git submodule update --remote` and commit the changes after careful inspection
 - check IP due diligence
-  - every library in [SUMOLibraries](https://github.com/DLR-TS/SUMOLibraries/), in src/foreign and in tools/contributed needs an entry in the [Libraries list](../Libraries_Licenses.md) and in <https://github.com/eclipse-sumo/sumo/blob/main/docs/dependencies.txt>
+  - every library in [SUMOLibraries](https://github.com/DLR-TS/SUMOLibraries/), in src/foreign and in tools/contributed needs an entry in the [list of libraries](../Libraries_Licenses.md) and in <https://github.com/eclipse-sumo/sumo/blob/main/docs/dependencies.txt>
   - the [iplab](https://gitlab.eclipse.org/eclipsefdn/emo-team/iplab) should have a closed issue for each entry
 - check the documentation
 - check presence of RPMs on <https://build.opensuse.org/package/show/science:dlr/sumo_nightly>
-- add a new version tag
-```
-> git tag -a v0_13_7 -m "tagging release 0.13.7, refs #563"
-> git push --tags
-```
+- add a new version tag for SUMOLibraries: `git tag -a {{Version}} -m "tagging release {{Version}}" && git push --tags`
+- add a new version tag for sumo: `git tag -a v0_13_7 -m "tagging release 0.13.7, refs #563" && git push --tags`
 
 ### Release day
 
@@ -129,12 +126,15 @@ If everything is fine:
 
 - make a new folder in S:\Releases
 - make new sumo.dlr.de-release
-  - copy the folder from S:\Releases to the releases dir `scp -r /s/Releases/{{Version}} delphi@ts-sim-front-ba.intra.dlr.de:docs/releases`
+  - download SUMOLibraries: `tools/devel/download_sumolibraries.py --no-unzip -d /s/Releases/{{Version}}/`
+  - sign and add add hashes: `tools/build_config/generate_hashes_sign.sh /s/Releases/{{Version}}/*`
+  - add the README.md with the short release notes if already prepared.
+  - copy the folder from S:\Releases to the releases dir `scp -r /s/Releases/{{Version}} f_simoa@sim-front.ts.intra.dlr.de:/srv/www/html/releases`
 - update the eclipse.dev/sumo website
   - modify the version number (Version) and the DOI number (DOI) [in config.yaml](https://github.com/eclipse-sumo/sumo.website/blob/source/config/_default/config.yaml) in the **Default Parameters** section
 - make new sourceforge-release
   - Login on the web browser, create a new folder and upload the files at https://sourceforge.net/projects/sumo/files/sumo/version%20{{Version}}/
-    - you might need to do this in several rounds because of the size
+    - you might need to do this in several rounds (and skip SUMOLibraries) because of the size
   - change default download attributes by clicking on the circled "i" after each file
     - the default for Windows is sumo-win64extra-{{Version}}.msi, for macOS sumo-{{Version}}.pkg and for all the others sumo-src-{{Version}}.tar.gz
 - finish the Zenodo version draft, by uploading the `sumo-src-{{Version}}.tar.gz`, adding the release info (can also be done later) and publishing it
@@ -161,6 +161,7 @@ If everything is fine:
     sumo-announce@eclipse.org
   - submit news about the release on the Eclipse Newsroom <https://newsroom.eclipse.org/node/add/news>
   - tweet about it, post on Facebook and Instagram stories
+  - update the [news feed](https://github.com/eclipse-sumo/sumo.website/blob/source/static/feed/news.xml)
 - close [the milestone](https://github.com/eclipse-sumo/sumo/milestones)
   (retargeting open tickets needs to be done manually for now)
 - add the latest version to the **"software version identifier"** statement in [Wikidata](https://www.wikidata.org/wiki/Q15847637) (this will update the Wikipedia articles about SUMO), making sure to select the latest version as **"preferred rank"** and setting the previous one to **"normal rank"**.

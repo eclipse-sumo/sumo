@@ -570,7 +570,7 @@ bool
 GNEAdditional::isValidAdditionalID(const std::string& value) const {
     if (!isTemplate() && (value == getID())) {
         return true;
-    } else if (SUMOXMLDefinitions::isValidAdditionalID(value)) {
+    } else if (StringUtils::isValidAdditionalID(value)) {
         return (myNet->getAttributeCarriers()->retrieveAdditional(myTagProperty->getTag(), value, false) == nullptr);
     } else {
         return false;
@@ -584,7 +584,7 @@ GNEAdditional::isValidAdditionalID(const std::vector<SumoXMLTag>& tags, const st
         return true;
     } else if (!isTemplate() && (value == getID())) {
         return true;
-    } else if (SUMOXMLDefinitions::isValidAdditionalID(value)) {
+    } else if (StringUtils::isValidAdditionalID(value)) {
         return (myNet->getAttributeCarriers()->retrieveAdditionals(tags, value, false) == nullptr);
     } else {
         return false;
@@ -598,7 +598,7 @@ GNEAdditional::isValidDetectorID(const std::string& value) const {
         return true;
     } else if (!isTemplate() && (value == getID())) {
         return true;
-    } else if (SUMOXMLDefinitions::isValidDetectorID(value)) {
+    } else if (StringUtils::isValidDetectorID(value)) {
         return (myNet->getAttributeCarriers()->retrieveAdditional(myTagProperty->getTag(), value, false) == nullptr);
     } else {
         return false;
@@ -610,7 +610,7 @@ bool
 GNEAdditional::isValidDetectorID(const std::vector<SumoXMLTag>& tags, const std::string& value) const {
     if (!isTemplate() && (value == getID())) {
         return true;
-    } else if (SUMOXMLDefinitions::isValidDetectorID(value)) {
+    } else if (StringUtils::isValidDetectorID(value)) {
         return (myNet->getAttributeCarriers()->retrieveAdditionals(tags, value, false) == nullptr);
     } else {
         return false;
@@ -823,13 +823,13 @@ GNEAdditional::getJuPedSimLayer(SumoXMLTag tag) {
 
 void
 GNEAdditional::calculateContourPolygons(const GUIVisualizationSettings& s, const GUIVisualizationSettings::Detail d,
-                                        const double layer, const double exaggeration, const bool filledShape) const {
+                                        const double layer, const double exaggeration, const bool filledShape, const double lineWidth) const {
     // calculate contour depending of contoured shape
     if (filledShape) {
         myAdditionalContour.calculateContourClosedShape(s, d, this, myAdditionalGeometry.getShape(), layer, 1, nullptr);
     } else {
         myAdditionalContour.calculateContourExtrudedShape(s, d, this, myAdditionalGeometry.getShape(), layer,
-                s.neteditSizeSettings.polylineWidth, exaggeration, true, true, 0, nullptr, nullptr);
+                lineWidth, exaggeration, true, true, 0, nullptr, nullptr);
     }
     // get edit modes
     const auto& editModes = myNet->getViewNet()->getEditModes();

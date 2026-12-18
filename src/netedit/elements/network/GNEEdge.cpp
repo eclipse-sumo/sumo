@@ -18,6 +18,13 @@
 // A road/street connecting two junctions (netedit-version, adapted from GUIEdge)
 // Basically a container for an NBEdge with drawing and editing capabilities
 /****************************************************************************/
+#include <config.h>
+
+#include <cmath>
+#include <iomanip>
+#include <limits>
+#include <optional>
+#include <sstream>
 
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/changes/GNEChange_Lane.h>
@@ -722,7 +729,7 @@ GNEEdge::drawGL(const GUIVisualizationSettings& s) const {
         if (myDrawInFront) {
             layer = GLO_FRONTELEMENT;
         } else if (getChildLanes().front()->getLaneShape().length2D() <= (s.neteditSizeSettings.junctionBubbleRadius * 2)) {
-            layer = GLO_JUNCTION + 1.8;
+            layer = (double)GLO_JUNCTION + 1.8;
         }
         // check if draw details
         if (!s.drawForViewObjectsHandler) {
@@ -1178,6 +1185,18 @@ GNEEdge::getAttribute(SumoXMLAttr key) const {
             }
         case SUMO_ATTR_DISTANCE:
             return toString(myNBEdge->getDistance());
+        case SUMO_ATTR_GRADE:
+        case SUMO_ATTR_CURVATURE: {
+            const std::optional<double> value = key == SUMO_ATTR_GRADE
+                                                ? myNBEdge->getGrade()
+                                                : std::optional<double>(myNBEdge->getCurvature());
+            if (!value) {
+                return "";
+            }
+            std::ostringstream text;
+            text << std::setprecision(std::numeric_limits<double>::max_digits10) << *value;
+            return text.str();
+        }
         case GNE_ATTR_MODIFICATION_STATUS:
             return myConnectionStatus;
         case GNE_ATTR_SHAPE_START:
@@ -1320,6 +1339,8 @@ GNEEdge::setAttribute(SumoXMLAttr key, const std::string& value, GNEUndoList* un
         case SUMO_ATTR_ROUTINGTYPE:
         case SUMO_ATTR_SPREADTYPE:
         case SUMO_ATTR_DISTANCE:
+        case SUMO_ATTR_GRADE:
+        case SUMO_ATTR_CURVATURE:
         case GNE_ATTR_MODIFICATION_STATUS:
         case GNE_ATTR_STOPOEXCEPTION:
             GNEChange_Attribute::changeAttribute(this, key, value, undoList);
@@ -1389,12 +1410,12 @@ bool
 GNEEdge::isValid(SumoXMLAttr key, const std::string& value) {
     switch (key) {
         case SUMO_ATTR_ID:
-            return SUMOXMLDefinitions::isValidNetID(value) && (myNet->getAttributeCarriers()->retrieveEdge(value, false) == nullptr);
+            return StringUtils::isValidNetID(value) && (myNet->getAttributeCarriers()->retrieveEdge(value, false) == nullptr);
         case SUMO_ATTR_FROM: {
             // check that is a valid ID and is different of ID of junction destination
             if (value == getFromJunction()->getID()) {
                 return true;
-            } else if (SUMOXMLDefinitions::isValidNetID(value) && (value != getToJunction()->getID())) {
+            } else if (StringUtils::isValidNetID(value) && (value != getToJunction()->getID())) {
                 return (myNet->getAttributeCarriers()->retrieveJunction(value, false) != nullptr);
             } else {
                 return false;
@@ -1404,7 +1425,7 @@ GNEEdge::isValid(SumoXMLAttr key, const std::string& value) {
             // check that is a valid ID and is different of ID of junction Source
             if (value == getToJunction()->getID()) {
                 return true;
-            } else if (SUMOXMLDefinitions::isValidNetID(value) && (value != getFromJunction()->getID())) {
+            } else if (StringUtils::isValidNetID(value) && (value != getFromJunction()->getID())) {
                 return (myNet->getAttributeCarriers()->retrieveJunction(value, false) != nullptr);
             } else {
                 return false;
@@ -1451,6 +1472,9 @@ GNEEdge::isValid(SumoXMLAttr key, const std::string& value) {
             } else {
                 return canParse<double>(value);
             }
+        case SUMO_ATTR_GRADE:
+        case SUMO_ATTR_CURVATURE:
+            return value.empty() || (StringUtils::isDouble(value) && std::isfinite(parse<double>(value)));
         case GNE_ATTR_SHAPE_START: {
             if (value.empty()) {
                 return true;
@@ -1940,6 +1964,12 @@ GNEEdge::setAttribute(SumoXMLAttr key, const std::string& value) {
                 myNBEdge->setDistance(parse<double>(value));
             }
             break;
+        case SUMO_ATTR_GRADE:
+            myNBEdge->setGrade(value.empty() ? std::nullopt : std::optional<double>(parse<double>(value)));
+            break;
+        case SUMO_ATTR_CURVATURE:
+            myNBEdge->setCurvature(value.empty() ? 0. : parse<double>(value));
+            break;
         case GNE_ATTR_MODIFICATION_STATUS:
             myConnectionStatus = value;
             if (value == FEATURE_GUESSED) {
@@ -2071,7 +2101,15 @@ GNEEdge::addLane(GNELane* lane, const NBEdge::Lane& laneAttrs, bool recomputeCon
     if (lane) {
         // restore a previously deleted lane
         GNEHierarchicalContainerChildren<GNELane*> newParentLanes = getChildLanes();
+        // gcc15 false positive: vector::insert cannot write before begin() here
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Warray-bounds"
+#endif
         newParentLanes.insert(newParentLanes.begin() + index, lane);
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic pop
+#endif
         while (getChildLanes().size() > 0) {
             removeChild(this, getChildLanes().front());
         }
@@ -2629,7 +2667,7 @@ GNEEdge::drawStartGeometryPoint(const GUIVisualizationSettings& s, const GUIVisu
                 // push drawing matrix
                 GLHelper::pushMatrix();
                 // move top
-                glTranslated(0, 0, GLO_GEOMETRYPOINT + 0.1);
+                glTranslated(0, 0, (double)GLO_GEOMETRYPOINT + 0.1);
                 // draw S
                 GLHelper::drawText("S", startGeometryPointPos, 0, geometryPointRadius, RGBColor(0, 50, 255));
                 // pop drawing matrix
@@ -2693,7 +2731,7 @@ GNEEdge::drawEndGeometryPoint(const GUIVisualizationSettings& s, const GUIVisual
                 // push drawing matrix
                 GLHelper::pushMatrix();
                 // move top
-                glTranslated(0, 0, GLO_GEOMETRYPOINT + 0.1);
+                glTranslated(0, 0, (double)GLO_GEOMETRYPOINT + 0.1);
                 // draw S
                 GLHelper::drawText("E", geometryPointPos, 0, geometryPointRadius, RGBColor(0, 50, 255));
                 // pop drawing matrix
@@ -2875,7 +2913,7 @@ GNEEdge::drawTAZElements(const GUIVisualizationSettings& s) const {
                 if (myDrawInFront) {
                     glTranslated(0, 0, GLO_FRONTELEMENT);
                 } else if (lane->getLaneShape().length2D() <= (s.neteditSizeSettings.junctionBubbleRadius * 2)) {
-                    drawInLayer(GLO_JUNCTION + 0.5);
+                    drawInLayer((double)GLO_JUNCTION + 0.5);
                 } else {
                     drawInLayer(GLO_LANE);
                 }
