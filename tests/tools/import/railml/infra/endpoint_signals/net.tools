@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-12T14:51:03.293204+00:00 by Eclipse SUMO netconvert 1.28.0
+<!-- generated on 2026-12-18T01:55:55.268202+00:00 by Eclipse SUMO netconvert v1_29_0+0613-397189fd5
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -49,7 +49,7 @@
         <lane id=":eastBegin_0_0" index="0" allow="rail" speed="26.95" length="0.10" shape="200.00,0.00 200.00,0.00"/>
     </edge>
     <edge id=":eastBegin_1" function="internal" bidi=":eastBegin_0">
-        <lane id=":eastBegin_1_0" index="0" allow="rail" speed="19.45" length="0.10" shape="200.00,0.00 200.00,0.00"/>
+        <lane id=":eastBegin_1_0" index="0" allow="rail" speed="27.50" length="0.10" shape="200.00,0.00 200.00,0.00"/>
     </edge>
     <edge id=":eastBegin_2" function="internal">
         <lane id=":eastBegin_2_0" index="0" allow="rail" speed="0.01" length="0.10" shape="200.00,0.00 200.00,0.00"/>
@@ -58,7 +58,7 @@
         <lane id=":eastEnd_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="300.00,0.00 300.00,0.00"/>
     </edge>
     <edge id=":midBegin_0" function="internal" bidi=":midBegin_2">
-        <lane id=":midBegin_0_0" index="0" allow="rail" speed="24.45" length="0.10" shape="100.00,0.00 100.00,0.00"/>
+        <lane id=":midBegin_0_0" index="0" allow="rail" speed="42.50" length="0.10" shape="100.00,0.00 100.00,0.00"/>
     </edge>
     <edge id=":midBegin_1" function="internal">
         <lane id=":midBegin_1_0" index="0" allow="rail" speed="0.01" length="0.10" shape="100.00,0.00 100.00,0.00"/>
@@ -70,28 +70,28 @@
         <lane id=":westBegin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,0.00 0.00,0.00"/>
     </edge>
 
-    <edge id="-east" from="eastEnd" to="eastBegin" priority="-1" type="mainTrack" length="100.00" bidi="east" distance="-200.00">
+    <edge id="-east" from="eastEnd" to="eastBegin" priority="-1" type="mainTrack" routingType="2" length="100.00" bidi="east" distance="-300.00">
         <lane id="-east_0" index="0" allow="rail" speed="13.89" length="100.00" shape="300.00,0.00 200.00,0.00"/>
     </edge>
-    <edge id="-mid" from="eastBegin" to="downInterior_interior_upInterior" priority="-1" type="mainTrack" length="49.90" bidi="mid.50" distance="-100.00">
+    <edge id="-mid" from="eastBegin" to="downInterior_interior_upInterior" priority="-1" type="mainTrack" routingType="2" length="49.90" bidi="mid.50" distance="-200.00">
         <lane id="-mid_0" index="0" allow="rail" speed="40.00" length="49.90" shape="200.00,0.00 150.00,0.00"/>
     </edge>
-    <edge id="-mid.50" from="downInterior_interior_upInterior" to="midBegin" priority="-1" type="mainTrack" length="49.90" bidi="mid" distance="-50.00">
+    <edge id="-mid.50" from="downInterior_interior_upInterior" to="midBegin" priority="-1" type="mainTrack" routingType="2" length="49.90" bidi="mid" distance="-150.00">
         <lane id="-mid.50_0" index="0" allow="rail" speed="35.00" length="49.90" shape="150.00,0.00 100.00,0.00"/>
     </edge>
-    <edge id="-west" from="midBegin" to="westBegin" priority="-1" type="mainTrack" length="100.00" bidi="west">
-        <lane id="-west_0" index="0" allow="rail" speed="13.89" length="100.00" shape="100.00,0.00 0.00,0.00"/>
+    <edge id="-west" from="midBegin" to="westBegin" priority="-1" type="mainTrack" routingType="2" length="100.00" bidi="west" distance="-100.00">
+        <lane id="-west_0" index="0" allow="rail" speed="50.00" length="100.00" shape="100.00,0.00 0.00,0.00"/>
     </edge>
-    <edge id="east" from="eastBegin" to="eastEnd" priority="-1" type="mainTrack" length="100.00" bidi="-east" distance="200.00">
-        <lane id="east_0" index="0" allow="rail" speed="13.89" length="100.00" shape="200.00,0.00 300.00,0.00"/>
+    <edge id="east" from="eastBegin" to="eastEnd" priority="-1" type="mainTrack" routingType="2" length="100.00" bidi="-east" distance="200.00">
+        <lane id="east_0" index="0" allow="rail" speed="30.00" length="100.00" shape="200.00,0.00 300.00,0.00"/>
     </edge>
-    <edge id="mid" from="midBegin" to="downInterior_interior_upInterior" priority="-1" type="mainTrack" length="49.90" bidi="-mid.50" distance="100.00">
+    <edge id="mid" from="midBegin" to="downInterior_interior_upInterior" priority="-1" type="mainTrack" routingType="2" length="49.90" bidi="-mid.50" distance="100.00">
         <lane id="mid_0" index="0" allow="rail" speed="20.00" length="49.90" shape="100.00,0.00 150.00,0.00"/>
     </edge>
-    <edge id="mid.50" from="downInterior_interior_upInterior" to="eastBegin" priority="-1" type="mainTrack" length="49.90" bidi="-mid" distance="150.00">
+    <edge id="mid.50" from="downInterior_interior_upInterior" to="eastBegin" priority="-1" type="mainTrack" routingType="2" length="49.90" bidi="-mid" distance="150.00">
         <lane id="mid.50_0" index="0" allow="rail" speed="25.00" length="49.90" shape="150.00,0.00 200.00,0.00"/>
     </edge>
-    <edge id="west" from="westBegin" to="midBegin" priority="-1" type="mainTrack" length="100.00" bidi="-west">
+    <edge id="west" from="westBegin" to="midBegin" priority="-1" type="mainTrack" routingType="2" length="100.00" bidi="-west">
         <lane id="west_0" index="0" allow="rail" speed="13.89" length="100.00" shape="0.00,0.00 100.00,0.00"/>
     </edge>
 

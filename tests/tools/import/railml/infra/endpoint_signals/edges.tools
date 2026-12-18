@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-12 14:51:02.042345 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0295-2a4cc6e11984
+<!-- generated on 2026-12-18 01:55:54.973094 by Eclipse SUMO railml_importInfrastructure.py v1.28.0
 <configuration>
-    <infile value="input_data.xml"/>
     <output-basename value="out"/>
     <no-geo value="True"/>
     <bidi value="True"/>
+    <infile value="input.railml"/>
 </configuration>
 -->
 
 <edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
-    <edge id="west" from="westBegin" to="midBegin" shape="0.0,0.0 100.0,0.0" type="mainTrack" distance="0.0" length="100.0">
+    <edge id="west" from="westBegin" to="midBegin" shape="0.0,0.0 100.0,0.0" type="mainTrack" routingType="2" distance="0.0" length="100.0">
     </edge>
-    <edge id="-west" from="midBegin" to="westBegin" shape="100.0,0.0 0.0,0.0" type="mainTrack" distance="-0.0" length="100.0">
+    <edge id="-west" from="midBegin" to="westBegin" shape="100.0,0.0 0.0,0.0" type="mainTrack" routingType="2" distance="-100.0" length="100.0" speed="50.00">
     </edge>
-    <edge id="mid" from="midBegin" to="eastBegin" shape="100.0,0.0 150.0,0.0 200.0,0.0" type="mainTrack" distance="100.0" length="100.0" speed="20.00">
+    <edge id="mid" from="midBegin" to="eastBegin" shape="100.0,0.0 100.0,0.0 150.0,0.0 200.0,0.0 200.0,0.0" type="mainTrack" routingType="2" distance="100.0" length="100.0" speed="20.00">
         <split id="downInterior_interior_upInterior" pos="50.0" type="rail_signal"  speed="25.00"/>
     </edge>
-    <edge id="-mid" from="eastBegin" to="midBegin" shape="200.0,0.0 150.0,0.0 100.0,0.0" type="mainTrack" distance="-100.0" length="100.0" speed="40.00">
+    <edge id="-mid" from="eastBegin" to="midBegin" shape="200.0,0.0 200.0,0.0 150.0,0.0 100.0,0.0 100.0,0.0" type="mainTrack" routingType="2" distance="-200.0" length="100.0" speed="40.00">
         <split id="downInterior_interior_upInterior" pos="50.0" type="rail_signal"  speed="35.00"/>
     </edge>
-    <edge id="east" from="eastBegin" to="eastEnd" shape="200.0,0.0 300.0,0.0" type="mainTrack" distance="200.0" length="100.0">
+    <edge id="east" from="eastBegin" to="eastEnd" shape="200.0,0.0 300.0,0.0" type="mainTrack" routingType="2" distance="200.0" length="100.0" speed="30.00">
     </edge>
-    <edge id="-east" from="eastEnd" to="eastBegin" shape="300.0,0.0 200.0,0.0" type="mainTrack" distance="-200.0" length="100.0">
+    <edge id="-east" from="eastEnd" to="eastBegin" shape="300.0,0.0 200.0,0.0" type="mainTrack" routingType="2" distance="-300.0" length="100.0">
     </edge>
 </edges>

@@ -17,6 +17,7 @@
 ///
 // A abstract class for networkElements
 /****************************************************************************/
+#include <config.h>
 
 #include <netedit/frames/common/GNESelectorFrame.h>
 #include <netedit/GNEApplicationWindow.h>
