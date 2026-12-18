@@ -25,6 +25,7 @@ This script reads two network dumps
 """
 from __future__ import absolute_import
 from __future__ import print_function
+import gzip
 from optparse import OptionParser
 from xml.sax import make_parser, handler
 from datetime import datetime
@@ -63,25 +64,29 @@ class WeightsReader(handler.ContentHandler):
                             t][e][a] - weights._edgeValues[t][e][a]
 
     def write(self, options):
-        fd = open(options.output, "w")
-        fd.write("<?xml version=\"1.0\"?>\n\n")
-        fd.write("<!-- generated on %s by netdumpdiv.py \n" % datetime.now())
-        fd.write("   -1 %s\n" % options.dump1)
-        fd.write("   -2 %s\n" % options.dump2)
-        fd.write("   -o %s\n" % options.output)
-        fd.write("-->\n\n")
-        fd.write("<netstats>\n")
-        for i in range(0, len(self._intervalBegins)):
-            fd.write("   <interval begin=\"%s\" end=\"%s\">\n" %
-                     (self._intervalBegins[i], self._intervalEnds[i]))
-            t = self._intervalBegins[i]
-            for e in self._edgeValues[t]:
-                fd.write("      <edge id=\"%s\"" % e)
-                for a in self._edgeValues[t][e]:
-                    fd.write(" %s=\"%s\"" % (a, self._edgeValues[t][e][a]))
-                fd.write("/>\n")
-            fd.write("   </interval>\n")
-        fd.write("</netstats>\n")
+        if options.output and options.output.endswith(".gz"):
+            output = gzip.open(options.output, "wt", encoding="utf-8")
+        else:
+            output = open(options.output, "w")
+        with output as fd:
+            fd.write("<?xml version=\"1.0\"?>\n\n")
+            fd.write("<!-- generated on %s by netdumpdiv.py \n" % datetime.now())
+            fd.write("   -1 %s\n" % options.dump1)
+            fd.write("   -2 %s\n" % options.dump2)
+            fd.write("   -o %s\n" % options.output)
+            fd.write("-->\n\n")
+            fd.write("<netstats>\n")
+            for i in range(0, len(self._intervalBegins)):
+                fd.write("   <interval begin=\"%s\" end=\"%s\">\n" %
+                         (self._intervalBegins[i], self._intervalEnds[i]))
+                t = self._intervalBegins[i]
+                for e in self._edgeValues[t]:
+                    fd.write("      <edge id=\"%s\"" % e)
+                    for a in self._edgeValues[t][e]:
+                        fd.write(" %s=\"%s\"" % (a, self._edgeValues[t][e][a]))
+                    fd.write("/>\n")
+                fd.write("   </interval>\n")
+            fd.write("</netstats>\n")
 
 
 # initialise
