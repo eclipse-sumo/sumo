@@ -101,6 +101,13 @@ protected:
 
 
 private:
+    /** @brief Applies the global network attributes of the nodes element
+     *
+     * Options which were set explicitly are not changed.
+     * @param[in] attrs Attributes within the currently opened nodes element
+     */
+    void loadGlobalAttributes(const SUMOSAXAttributes& attrs);
+
     /*
      * @brief Parses node information
      * Tries to parse a node. If the node can be parsed, it is stored within
