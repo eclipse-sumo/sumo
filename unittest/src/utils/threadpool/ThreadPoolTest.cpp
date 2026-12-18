@@ -43,7 +43,7 @@ inline void LoadCPUForRandomTime() {
 
     volatile auto delay = rand() % static_cast<int>(1e5);
     while (delay != 0) {
-        delay--;
+        delay = delay - 1;
     }
 }
 
