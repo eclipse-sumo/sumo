@@ -9,7 +9,7 @@
 
 <nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
     <node id="tb1" x="0.0" y="0.0"/>
-    <node id="tb2" x="1000.0" y="0.0"/>
+    <node id="tb2" x="1000.0" y="0.0" name="Endpoint switch"/>
     <node id="te2" x="2000.0" y="0.0"/>
     <node id="te3" x="2000.0" y="20.0"/>
 </nodes>
