@@ -533,8 +533,8 @@ def process(options, net):
     for filename in options.gtfs.split(','):
         with sumolib.openz(filename, mode="rb", tryGZip=False, printErrors=True) as stream:
             with zipfile.ZipFile(stream) as gtfsZip:
-                routes, trips_on_day, shapes, stops, stop_times = gtfsutils.import_gtfs(options, gtfsZip, filename)
-                veh_cats = gtfsutils.load_vehicle_categories(gtfsZip)
+                routes, trips_on_day, shapes, stops, stop_times, veh_cats = gtfsutils.import_gtfs(
+                    options, gtfsZip, include_vehicle_categories=True, filename=filename)
         if routes.empty or trips_on_day.empty:
             feeds.append(None)
             continue
