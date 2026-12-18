@@ -333,6 +333,10 @@ Processing Options:
                                         which requires emergency braking
   --insertion-checks STR               Override default value for vehicle
                                         attribute insertionChecks
+  --lower-departspeed                  Allow lowering numerical departSpeed
+                                        when it clashes with unavoidable
+                                        conditions (upcoming stops, speed
+                                        limits, minor links)
   --random-depart-offset TIME          Each vehicle receives a random offset to
                                         its depart value drawn uniformly from
                                         [0, TIME]
@@ -623,6 +627,7 @@ Report Options:
   -W, --no-warnings                    Disables output of warnings
   --aggregate-warnings INT             Aggregate warnings of the same type
                                         whenever more than INT occur
+  --create-folders                     Create missing output directories
   -l, --log FILE                       Writes all messages to FILE (implies
                                         verbose)
   --message-log FILE                   Writes all non-error messages to FILE
