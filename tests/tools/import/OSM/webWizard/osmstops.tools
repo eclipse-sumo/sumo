@@ -78,7 +78,7 @@
         <access lane="465376241_0" pos="28.05" length="18.90" friendlyPos="1"/>
         <access lane="465376242_0" pos="47.54" length="15.31" friendlyPos="1"/>
     </trainStop>
-    <busStop id="-2915545317" name="U Weinmeisterstraße/Gipsstraße" lane="-36892597#1_1" startPos="0.00" endPos="4.86" friendlyPos="true" lines="N8 N40"/>
+    <busStop id="-2915545317" name="U Weinmeisterstraße/Gipsstraße" lane="-36892597#1_1" startPos="0.00" endPos="15.00" friendlyPos="true" lines="N8 N40"/>
     <busStop id="-2915579613" name="S Hackescher Markt" lane="-387892378_0" startPos="28.64" endPos="43.64" friendlyPos="true" lines="N8 N40">
         <access lane="-574993713#2_0" pos="0.00" length="34.36" friendlyPos="1"/>
         <access lane="-574993713#3_0" pos="29.76" length="30.66" friendlyPos="1"/>

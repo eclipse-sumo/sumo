@@ -195,29 +195,29 @@ Persons:
 Statistics (avg of 370):
  RouteLength: 1922.04
  Speed: 7.63
- Duration: 350.13
- WaitingTime: 71.01
- TimeLoss: 114.72
+ Duration: 350.47
+ WaitingTime: 71.34
+ TimeLoss: 115.09
  DepartDelay: 10.29
 Bike Statistics (avg of 87):
  RouteLength: 1607.65
  Speed: 4.24
- Duration: 387.93
- WaitingTime: 46.60
- TimeLoss: 83.05
+ Duration: 388.05
+ WaitingTime: 46.83
+ TimeLoss: 83.15
  DepartDelay: 0.94
 Pedestrian Statistics (avg of 469 walks):
- RouteLength: 250.71
- Duration: 209.90
- TimeLoss: 28.07
+ RouteLength: 250.76
+ Duration: 209.85
+ TimeLoss: 27.99
 Ride Statistics (avg of 188 rides):
- WaitingTime: 121.61
- RouteLength: 846.75
- Duration: 125.31
+ WaitingTime: 121.56
+ RouteLength: 846.86
+ Duration: 125.21
  Bus: 74
  Train: 105
  Aborted: 9
-DijkstraRouter answered 7007 queries and explored 11.22 edges on average.
+DijkstraRouter answered 6948 queries and explored 11.19 edges on average.
 DijkstraRouter spent 0.03s answering queries (0.00ms on average).
 DijkstraRouter answered 296 queries and explored 639.39 edges on average.
 DijkstraRouter spent 0.42s answering queries (1.42ms on average).
