@@ -2009,19 +2009,12 @@ def removeDeadlockingBidiConstraints(conflicts, net, uniqueRoutes, vehicleStopRo
                 fixedNodes.append(_ConstraintNode(nextID, signal, c, waitIdx, clearIdx, False, _parseConflictTimes(c)))
                 nextID += 1
 
-    numRemoved = 0
+    removed = []
 
     def removeBidi(bnode):
-        if bnode.removed:
-            return False
-        bnode.removed = True
-        conflicts[bnode.signal].remove(bnode.c)
-        if not conflicts[bnode.signal]:
-            del conflicts[bnode.signal]
-        if verbose:
-            print("Found bidi conflict causing deadlock (tripId=%s, foeId=%s, busStop=%s)." % (
-                bnode.c.tripID, bnode.c.otherTripID, bnode.c.busStop))
-        return True
+        if not bnode.removed:
+            bnode.removed = True
+            removed.append(bnode)
 
     fixedByVeh = defaultdict(list)
     for fnode in fixedNodes:
@@ -2031,8 +2024,7 @@ def removeDeadlockingBidiConstraints(conflicts, net, uniqueRoutes, vehicleStopRo
             if (fnode.otherVehID == bnode.vehID
                     and fnode.waitIdx <= bnode.clearIdx
                     and bnode.waitIdx <= fnode.clearIdx):
-                if removeBidi(bnode):
-                    numRemoved += 1
+                removeBidi(bnode)
                 break
 
     activeBidi = [b for b in bidiNodes if not b.removed]
@@ -2059,18 +2051,19 @@ def removeDeadlockingBidiConstraints(conflicts, net, uniqueRoutes, vehicleStopRo
     for _, _, _, _, b1, b2, victim in twoCycles:
         if b1.removed or b2.removed:
             continue
-        if removeBidi(victim):
-            numRemoved += 1
+        removeBidi(victim)
 
+    allNodes = bidiNodes + fixedNodes
+    byVeh = defaultdict(list)
+    for node in allNodes:
+        byVeh[node.vehID].append(node)
+    allDependencies = {node.id: [other for other in byVeh.get(node.otherVehID, ())
+                                 if other.id != node.id and other.waitIdx <= node.clearIdx]
+                       for node in allNodes}
     while True:
-        nodes = [b for b in bidiNodes if not b.removed] + fixedNodes
-        byVeh = defaultdict(list)
-        for n in nodes:
-            byVeh[n.vehID].append(n)
-        adj = {}
-        for u in nodes:
-            adj[u.id] = [w for w in byVeh.get(u.otherVehID, ()) if w.id != u.id and w.waitIdx <= u.clearIdx]
-
+        nodes = [node for node in allNodes if not node.removed]
+        adj = {node.id: [other for other in allDependencies[node.id] if not other.removed]
+               for node in nodes}
         sccs = _findTarjanSCCs(nodes, adj)
         bidiSCCs = []
         for scc in sccs:
@@ -2089,9 +2082,25 @@ def removeDeadlockingBidiConstraints(conflicts, net, uniqueRoutes, vehicleStopRo
                 prev = cycle[i - 1]
                 candidates.append((_cycleEntryKey(prev, cur), cur))
         candidates.sort(key=lambda item: item[0])
-        if removeBidi(candidates[0][1]):
-            numRemoved += 1
+        removeBidi(candidates[0][1])
 
+    # Keep an earlier restraint if another removal already broke its cycles.
+    activeIds = {node.id for node in allNodes if not node.removed}
+    for node in reversed(removed):
+        if _findShortestCycleFrom(node, activeIds | {node.id}, allDependencies) is None:
+            node.removed = False
+            activeIds.add(node.id)
+
+    numRemoved = 0
+    for node in removed:
+        if node.removed:
+            conflicts[node.signal].remove(node.c)
+            if not conflicts[node.signal]:
+                del conflicts[node.signal]
+            numRemoved += 1
+            if verbose:
+                print("Found bidi conflict causing deadlock (tripId=%s, foeId=%s, busStop=%s)." % (
+                    node.c.tripID, node.c.otherTripID, node.c.busStop))
     if numRemoved > 0 and verbose:
         print("Removed %s deadlock-causing bidi conflicts." % numRemoved)
     return numRemoved

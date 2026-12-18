@@ -13,6 +13,9 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <railSignalConstraints id="A">
+        <bidiPredecessor tripId="t2" tl="J0" foes="t3"/>   <!-- busStop=f2 busStop2=-a2 priorStop=a priorStop2=-f arrival=00:04:34 foeArrival=00:04:24 stopArrival=00:04:50 foeStopArrival=00:04:40 -->
+    </railSignalConstraints>
     <railSignalConstraints id="J0">
         <bidiPredecessor tripId="t3" tl="A" foes="t0"/>   <!-- busStop=-a2 busStop2=f2 priorStop=-f priorStop2=a arrival=00:04:24 foeArrival=00:03:44 stopArrival=00:04:40 foeStopArrival=00:04:00 -->
     </railSignalConstraints>
