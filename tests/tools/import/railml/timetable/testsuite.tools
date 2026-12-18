@@ -36,3 +36,6 @@ comment_escape
 
 # rolling-stock formation attributes become SUMO vehicle types
 rolling_stock
+
+# missing formation definitions must not produce undefined vehicle types
+missing_formation

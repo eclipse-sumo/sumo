@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-17 11:25:10.836499 by Eclipse SUMO railml_importTimetable.py v1.29.0-0000000000
+<configuration>
+    <date value="all"/>
+    <output-file value="out.rou.xml"/>
+    <infile value="input.railml"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="Regionalzug" vClass="rail"/>
+    <trip id="coupled_20261210" depart="04:58:12" departPos="stop" type="Regionalzug">
+        <stop trainStop="a"  until="04:58:12" duration="30"/>  <!-- A -->
+        <stop trainStop="b"  arrival="05:03:00" duration="30"/>  <!-- B -->
+    </trip>
+    <vType id="Regionalzug_unknown" vClass="rail" carFollowModel="Rail" trainType="RB425" length="70"/>
+    <trip id="timetable_values_20261210" depart="06:00:00" departPos="stop" type="Regionalzug_unknown">
+        <stop trainStop="a"  until="06:00:00" duration="30"/>  <!-- A -->
+        <stop trainStop="b"  arrival="06:05:00" duration="30"/>  <!-- B -->
+    </trip>
+    <vType id="Regionalzug_defined" vClass="rail" carFollowModel="Rail" trainType="RB425" length="90"/>
+    <trip id="known_20261210" depart="07:00:00" departPos="stop" type="Regionalzug_defined">
+        <stop trainStop="a"  until="07:00:00" duration="30"/>  <!-- A -->
+        <stop trainStop="b"  arrival="07:05:00" duration="30"/>  <!-- B -->
+    </trip>
+    <trip id="coupled_20261211" depart="1:04:58:12" departPos="stop" type="Regionalzug">
+        <stop trainStop="a"  until="1:04:58:12" duration="30"/>  <!-- A -->
+        <stop trainStop="b"  arrival="1:05:03:00" duration="30"/>  <!-- B -->
+    </trip>
+    <trip id="timetable_values_20261211" depart="1:06:00:00" departPos="stop" type="Regionalzug_unknown">
+        <stop trainStop="a"  until="1:06:00:00" duration="30"/>  <!-- A -->
+        <stop trainStop="b"  arrival="1:06:05:00" duration="30"/>  <!-- B -->
+    </trip>
+    <trip id="known_20261211" depart="1:07:00:00" departPos="stop" type="Regionalzug_defined">
+        <stop trainStop="a"  until="1:07:00:00" duration="30"/>  <!-- A -->
+        <stop trainStop="b"  arrival="1:07:05:00" duration="30"/>  <!-- B -->
+    </trip>
+</routes>

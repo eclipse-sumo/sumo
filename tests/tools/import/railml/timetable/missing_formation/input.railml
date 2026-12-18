@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+    <infrastructure id="infra">
+        <operationControlPoints>
+            <ocp id="a" name="A"/>
+            <ocp id="b" name="B"/>
+        </operationControlPoints>
+    </infrastructure>
+    <timetable id="timetable">
+        <operatingPeriods>
+            <operatingPeriod id="days" startDate="2026-12-10" endDate="2026-12-11" bitMask="11"/>
+        </operatingPeriods>
+        <categories>
+            <category id="regional" name="Regionalzug"/>
+        </categories>
+        <trainParts>
+            <trainPart id="missing" categoryRef="regional">
+                <formationTT formationRef="fmt_7"/>
+                <operatingPeriodRef ref="days"/>
+                <ocpsTT>
+                    <ocpTT sequence="1" ocpRef="a" ocpType="stop"><times scope="scheduled" departure="04:58:12"/></ocpTT>
+                    <ocpTT sequence="2" ocpRef="b" ocpType="stop"><times scope="scheduled" arrival="05:03:00"/></ocpTT>
+                </ocpsTT>
+            </trainPart>
+            <trainPart id="timetable_values" categoryRef="regional">
+                <formationTT formationRef="unknown" length="70"/>
+                <operatingPeriodRef ref="days"/>
+                <ocpsTT>
+                    <ocpTT sequence="1" ocpRef="a" ocpType="stop"><times scope="scheduled" departure="06:00:00"/></ocpTT>
+                    <ocpTT sequence="2" ocpRef="b" ocpType="stop"><times scope="scheduled" arrival="06:05:00"/></ocpTT>
+                </ocpsTT>
+            </trainPart>
+            <trainPart id="known" categoryRef="regional">
+                <formationTT formationRef="defined"/>
+                <operatingPeriodRef ref="days"/>
+                <ocpsTT>
+                    <ocpTT sequence="1" ocpRef="a" ocpType="stop"><times scope="scheduled" departure="07:00:00"/></ocpTT>
+                    <ocpTT sequence="2" ocpRef="b" ocpType="stop"><times scope="scheduled" arrival="07:05:00"/></ocpTT>
+                </ocpsTT>
+            </trainPart>
+        </trainParts>
+        <trains>
+            <train id="coupled" type="operational">
+                <trainPartSequence sequence="1">
+                    <trainPartRef ref="missing" position="1"/>
+                    <trainPartRef ref="missing" position="2"/>
+                </trainPartSequence>
+            </train>
+            <train id="timetable_values" type="operational">
+                <trainPartSequence sequence="1"><trainPartRef ref="timetable_values" position="1"/></trainPartSequence>
+            </train>
+            <train id="known" type="operational">
+                <trainPartSequence sequence="1"><trainPartRef ref="known" position="1"/></trainPartSequence>
+            </train>
+        </trains>
+    </timetable>
+    <rollingstock id="stock">
+        <formations>
+            <formation id="defined" length="90"/>
+        </formations>
+    </rollingstock>
+</railml>
