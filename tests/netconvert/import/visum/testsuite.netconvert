@@ -27,3 +27,12 @@ messstreckeV3
 
 # Import of link-based and node-based public transport stops
 ptstops
+
+# English prefixed transport-system columns from a VISUM export
+english_transport_system
+
+# Custom language map values matching German transport-system column names
+custom_transport_system_aliases
+
+# Preserve generic field precedence when both English column forms exist
+transport_system_generic_precedence

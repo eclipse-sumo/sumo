@@ -1,0 +1,3 @@
+Error: One of the needed values ('Element 'CODE' is missing') is missing in TSYS.
+Warning: Encountered unknown vehicle category 'b731' in type '1' (description: '')
+Quitting (on error).
