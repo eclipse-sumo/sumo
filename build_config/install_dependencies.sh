@@ -18,9 +18,10 @@
 # This script installs all standard SUMO dependencies (without OpenSceneGraph and ffmpeg)
 # on macOS and some standard Linux distros. It tries not to ask any questions and messes
 # directly with your system so it is most useful in an isolated environment (container / CI).
+# On Debian and Ubuntu, arguments add packages to the initial APT install.
 
 FOX_VERSION=1.6.59
-JUPEDSIM_VERSION=1.4.2
+JUPEDSIM_VERSION=1.4.3
 
 # Check for macOS
 if [[ "$(uname)" == "Darwin" ]]; then
@@ -54,7 +55,7 @@ case "$ID" in
         export DEBIAN_FRONTEND=noninteractive
         retry apt-get -qq update
         dependency_packages=$("$SCRIPT_DIR/list_debian_dependencies.sh" build) || exit $?
-        retry apt-get -y install curl $dependency_packages
+        retry apt-get -y install curl $dependency_packages "$@"
         # Adding parquet support libraries
         retry curl -fLOs https://packages.apache.org/artifactory/arrow/$(lsb_release --id --short | tr 'A-Z' 'a-z')/apache-arrow-apt-source-latest-$(lsb_release --codename --short).deb
         retry apt-get -y install ./apache-arrow-apt-source-latest-*.deb
@@ -113,11 +114,17 @@ esac
 # building jupedsim from source (can be skipped by setting SKIP_JUPEDSIM, e.g. if it is already installed)
 if [[ -z "$SKIP_JUPEDSIM" ]]; then
     retry curl -fLOs --proto =https https://github.com/PedestrianDynamics/jupedsim/archive/refs/tags/v$JUPEDSIM_VERSION.tar.gz
-    tar xf v$JUPEDSIM_VERSION.tar.gz
-    cmake -B jupedsim-build -DCMAKE_BUILD_TYPE=Release jupedsim-$JUPEDSIM_VERSION
-    cmake --build jupedsim-build -j2
-    $SUDO cmake --install jupedsim-build
-    rm -rf v$JUPEDSIM_VERSION.tar.gz jupedsim-$JUPEDSIM_VERSION jupedsim-build
+    jupedsim_status=0
+    {
+        tar xf "v$JUPEDSIM_VERSION.tar.gz" &&
+            cmake -B jupedsim-build -DCMAKE_BUILD_TYPE=Release "jupedsim-$JUPEDSIM_VERSION" &&
+            cmake --build jupedsim-build -j2 &&
+            $SUDO cmake --install jupedsim-build
+    } || jupedsim_status=$?
+    rm -rf "v$JUPEDSIM_VERSION.tar.gz" "jupedsim-$JUPEDSIM_VERSION" jupedsim-build
+    if (( jupedsim_status != 0 )); then
+        exit "$jupedsim_status"
+    fi
 fi
 
 if [[ "$ID" != "macOS" ]]; then

@@ -21,7 +21,7 @@
 #include <config.h>
 
 #include <utils/foxtools/fxheader.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 
 #include "GUITextures.h"
 #include "GUITexturesHelper.h"

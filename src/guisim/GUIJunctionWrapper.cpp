@@ -178,7 +178,7 @@ GUIJunctionWrapper::drawGL(const GUIVisualizationSettings& s) const {
                 }
                 // make small junctions more visible when coloring by type
                 if (myJunction.getType() == SumoXMLNodeType::RAIL_SIGNAL && s.junctionColorer.getActive() == 2) {
-                    glTranslated(myJunction.getPosition(s2).x(), myJunction.getPosition(s2).y(), getType() + 0.05);
+                    glTranslated(myJunction.getPosition(s2).x(), myJunction.getPosition(s2).y(), (double)getType() + 0.05);
                     GLHelper::drawFilledCircle(2 * exaggeration, 12);
                 }
             }

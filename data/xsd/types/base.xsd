@@ -352,10 +352,14 @@
         </xsd:attribute>
         <xsd:attribute name="pos" type="floatType" use="required"/>
         <xsd:attribute name="speed" type="positiveFloatType" use="optional"/>
+        <xsd:attribute name="distance" type="floatType" use="optional"/>
+        <xsd:attribute name="curvature" type="xsd:double" use="optional"/>
+        <xsd:attribute name="grade" type="floatType" use="optional"/>
         <xsd:attribute name="type" type="nodeTypeType" use="optional"/>
         <xsd:attribute name="tl" type="xsd:string" use="optional"/>
         <xsd:attribute name="tlType" type="tlTypeType" use="optional"/>
         <xsd:attribute name="shape" type="shapeType" use="optional"/>
+        <xsd:attribute name="name" type="xsd:string" use="optional"/>
         <xsd:attribute name="radius" type="nonNegativeFloatType" use="optional"/>
         <xsd:attribute name="keepClear" type="boolType" use="optional"/>
         <xsd:attribute name="id" type="xsd:string" use="optional"/>
