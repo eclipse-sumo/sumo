@@ -37,7 +37,7 @@ or for the option with OSM routes:
 python tools/import/gtfs/gtfs2pt.py --network <net-file> --gtfs <gtfs-data-file> --date <YYYYMMDD> --osm-routes <ptlines-file>
 ```
 
-Add **--merged-csv-output** to save the selected schedule for reuse. With **--osm-routes**, the CSV also stores the GTFS shape data and direction IDs. Subsequent runs can pass this file with **--merged-csv** in place of **--gtfs** and **--date**. The saved trips reflect the date, time range, modes and bounding box selected when generating the file. For CSV files without shape data, the importer derives shape directions from the stop sequences.
+Add **--merged-csv-output** to save the selected schedule for reuse. With **--osm-routes**, the CSV also stores the GTFS shape data and direction IDs. Subsequent runs can pass this file with **--merged-csv** in place of **--gtfs** and **--date**. The saved trips reflect the date, time range, modes and bounding box selected when generating the file. With multiple archives, the CSV preserves feed order and the original identifiers used for OSM mapping. For CSV files without shape data, the importer derives shape directions from the stop sequences.
 
 If OSM routes or shapes are not available, it helps to load a file with candidate stopping locations (i.e. from importing OSM with option **--ptstop-output**).
 Whenever a GTFS-coordinate has nearby stops, all of them will be considered as candidates instead of using all edges within range. This greatly speeds up the importer.
@@ -61,6 +61,8 @@ is generated. The given routes from OSM may have connectivity problems, which ca
 be repaired with the **--repair** option. When this option is enabled and by the
 repair some warnings and errors occurs, these are written in a new output file
 "invalid_osm_routes.txt".
+
+Pass a comma-separated list to **--gtfs** to import several feeds for the same date. The importer evaluates service IDs within each feed and preserves IDs that are unique across the imported data. It distinguishes conflicting IDs with feed-order prefixes such as `feed1.` and `feed2.`, or `feed1#1.` when a prefixed ID already exists in an input feed. When stop merging, route mapping, or trip filtering leaves a single emitted object for an original ID, the simulation output restores the unprefixed ID. The optional merged CSV retains qualified IDs for reimport.
 
 If the option **--write-terminals** is set, then each vehicle will also record `<param>` elements that describe the terminal stop names and terminal depart/arrival times. This may be useful if the GTFS data has a scope that is larger than the loaded network.
 
