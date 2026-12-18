@@ -93,6 +93,9 @@ public:
     /** information whether dangerous insertion speeds are permitted */
     static bool gEmergencyInsert;
 
+    /// @brief Whether numerical departSpeed may be lowered for unavoidable conditions
+    static bool gLowerDepartSpeed;
+
     /** information Duration of a lane change maneuver */
     static SUMOTime gLaneChangeDuration;
 
