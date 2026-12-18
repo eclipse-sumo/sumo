@@ -40,6 +40,7 @@
     <warn-detour-factor value="5" type="float" help="Warn about detours where path distance exceeds airline distance by factor FLOAT" category="processing"/>
     <remove-detour-factor value="0" type="float" help="Disable trips with implausible routes (path distance exceeds airline distance by factor FLOAT)" category="processing"/>
     <use-gtfs-stopids value="False" type="bool" help="use stop identifiers from GTFS for readability" category="input"/>
+    <infer-vehicle-categories value="False" type="bool" help="infer missing route vehicle categories from GTFS route types and names" category="processing"/>
     <network-split value="None" type="string" help="directory to write generated networks to" category="input"/>
     <network-split-vclass value="True" type="bool" help="use the allowed vclass instead of the edge type to split the network (always active, option kept for backward compatibility" category="processing"/>
     <warn-unmapped value="False" type="bool" help="warn about unmapped routes" category="processing"/>

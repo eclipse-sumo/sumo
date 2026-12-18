@@ -42,6 +42,7 @@ These attributes have the following meanings:
 | -------------- | ---------------- | ----------------------------------------------------------------------------------- |
 | **id**         | id (string)      | The id (a unique name) of the polygon                                               |
 | **shape**      | 2D position list | The shape of the polygon                                                            |
+| name           | string           | An optional name, shown in the parameter dialog and optionally in the view         |
 | color          | color            | The RGBA color with which the polygon shall be displayed; see {{DT_Color}} for details          |
 | geo            | bool             | Whether the shape shall be interpreted as geo-coordinates and converted             |
 | fill           | bool             | An information whether the polygon shall be filled; optional bool, *default: false* |
@@ -62,7 +63,8 @@ position on this lane. So, the attributes have the following meanings:
 | Attribute Name        | Value Type  | Description                                                                                                                                                                                            |
 | --------------------- | ----------- | ---------------------------------------------------------------------------------- |
 | **id**                | id (string) | The id (a unique name) of the polygon                                                                                                                                                                  |
-| **color**             | color       | The color with which the poi shall be displayed; *<RED\>*, *<GREEN\>*, and *<BLUE\>* must be floating point numbers between 0 and 1. They are divided using a ',' (no space); optional, *default "1,0,0"* |
+| name                  | string      | An optional name, shown in the parameter dialog and optionally in the view                                                                                                                             |
+| **color**             | color       | The color with which the poi shall be displayed; *<RED\>*, *<GREEN\>*, and *<BLUE\>* must be floating point numbers between 0 and 1. They are divided using a ',' (no space); optional. The default is red, or white when an image is set |
 | x<sup>(\*)</sup>      | float       | The position of the poi along the x-axis in meters                                                                                                                                                     |
 | y<sup>(\*)</sup>      | float       | The position of the poi along the y-axis in meters                                                                                                                                                     |
 | lane<sup>(\*)</sup>   | id (string) | The name of the lane the poi is located at; the lane must be a part of the loaded network                                                                                                              |

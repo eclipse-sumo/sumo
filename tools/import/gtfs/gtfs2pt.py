@@ -91,6 +91,8 @@ def get_options(args=None):
                     help="Disable trips with implausible routes (path distance exceeds airline distance by factor FLOAT)")  # noqa
     ap.add_argument("--use-gtfs-stopids", action="store_true", default=False, category="input",
                     help="use stop identifiers from GTFS for readability")
+    ap.add_argument("--infer-vehicle-categories", action="store_true", dest="inferVehicleCategories",
+                    help="infer missing route vehicle categories from GTFS route types and names")
     # ----------------------- fcd options -------------------------------------
     ap.add_argument("--network-split", category="input",
                     help="directory to write generated networks to")
@@ -700,6 +702,8 @@ def removeDoubleHypen(string):
 
 
 def main(options):
+    import gtfsutils
+
     legacy_osm_routes = options.osm_routes and not options.stops
     noIntNet = options.network if legacy_osm_routes else ensureNoInternal(options)
 
@@ -708,11 +712,9 @@ def main(options):
     orignet = sumolib.net.readNet(options.network, maxcache=options.maxcache)
     net = orignet if noIntNet == options.network else sumolib.net.readNet(noIntNet)
 
-    if not options.bbox:
-        bboxXY = net.getBBoxXY()
-        options.bbox = net.convertXY2LonLat(*bboxXY[0]) + net.convertXY2LonLat(*bboxXY[1])
-    else:
+    if options.bbox:
         options.bbox = [float(coord) for coord in options.bbox.split(",")]
+    options.bboxFilter = gtfsutils.get_bbox_filter(net, options.bbox)
     fixedStops = {}
     stopLookup = StopLookup(options.stops, net)
     if options.patchedStops:
@@ -724,8 +726,6 @@ def main(options):
 
         gtfs2osm.process(options, orignet)
     else:
-        import gtfsutils
-
         veh2mode = {}
         full_data_merged = gtfsutils.loadGTFS(options)
         if full_data_merged.empty:

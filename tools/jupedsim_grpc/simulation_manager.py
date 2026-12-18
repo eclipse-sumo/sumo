@@ -263,19 +263,13 @@ class SimulationManager:
     # ...) gets its own field of about 4 bytes per cell and about 1s per 25M cells, so large geometries run
     # out of memory long before. Therefore the cell size is chosen such that the field has at most
     # _MAX_FLOORFIELD_CELLS cells.
-    _MAX_FLOORFIELD_CELLS = 20000000
-    _FLOORFIELD_PADDING = 5  # cells JuPedSim adds in each direction (empirical)
+    _MAX_FLOORFIELD_CELLS = 60000000
 
     def _floorfield_cell_size(self, geometry_id):
         """Returns the cell size for the geometry or None for the JuPedSim default."""
         width, height = self._bounds.get(geometry_id, (0., 0.))
-        pad = self._FLOORFIELD_PADDING
-        cells = self._MAX_FLOORFIELD_CELLS
-        # solve (width / size + pad) * (height / size + pad) = cells for size
-        a = cells - pad * pad
-        size = (pad * (width + height) + ((pad * (width + height)) ** 2 + 4 * a * width * height) ** 0.5) / (2 * a)
-        default = jps.FloorfieldOptions().cell_size
-        return math.ceil(size * 100) / 100 if size > default else None
+        size = math.sqrt(width * height / self._MAX_FLOORFIELD_CELLS)
+        return math.ceil(size * 100) / 100 if size > jps.FloorfieldOptions().cell_size else None
 
     def _construct_simulation(self, jps_model_cls, param_dict, geometry, delta_t, writer, cell_size=None):
         """Create the simulation, returns it and the additional constructor arguments for the debug script."""
