@@ -31,6 +31,9 @@ car_walk
 # car and walk possible detailed output
 car_walk_detail
 
+# Report the distance travelled between walking positions
+walk_travel_distance
+
 # like car_walk but the network has sidewalks
 car_walk_sidewalk
 
@@ -234,5 +237,5 @@ pt_looped_need_transfer2
 max-traveltime
 errors
 
-# Report the distance travelled between walking positions
-walk_travel_distance
+# Only use services with an allowed origin and destination, including a through-only stop.
+passenger_classes

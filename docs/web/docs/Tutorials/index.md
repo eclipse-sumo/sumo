@@ -76,6 +76,7 @@ The SUMO User Conference is an annual event organized by the German Aerospace Ce
 # Advanced Tutorials
 * [Hello SUMO](Hello_SUMO.md) - The simplest net and a single car set up "by hand"
 * [ScenarioGuide](ScenarioGuide.md) - High level outline of the steps needed to build a simulation scenario
+* [Cutting a Scenario](Cutting_a_Scenario.md) - Extract a network, routes, and additional objects from a larger scenario
 * [HighwayDetector](HighwayDetector.md) - How to create a highway scenario based on induction loop data
 * [RailwayScenario](RailwayScenario.md) - How to create a large railway scenario from OSM and GTFS data
 * [FundamentalDiagram](FundamentalDiagram.md) - How to compute a fundamental diagram with SUMO
