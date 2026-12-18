@@ -190,6 +190,7 @@ NBRailwayTopologyAnalyzer::addBidiEdge(NBEdgeCont& ec, NBEdge* edge, bool update
     if (ec.retrieve(id2) == nullptr) {
         NBEdge* e2 = new NBEdge(id2, edge->getToNode(), edge->getFromNode(),
                                 edge, edge->getGeometry().reverse());
+        e2->setCurvature(-edge->getCurvature());
         if (edge->getParameter(NBTrafficLightDefinition::OSM_DIRECTION) == "forward") {
             e2->setParameter(NBTrafficLightDefinition::OSM_DIRECTION, "backward");
         } else if (edge->getParameter(NBTrafficLightDefinition::OSM_DIRECTION) == "backward") {
