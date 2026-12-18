@@ -90,6 +90,8 @@ def get_parser(date_default=None, **kwargs):
                     default=20.0, help="default offset between parallel tracks")
     op.add_argument("--scale", type=float, metavar="FLOAT", dest="scale",
                     default=1.0, help="scale trackVis and abstract coordinates with the given factor")
+    op.add_argument("--visualization", category="input",
+                    help="ID of the infrastructure visualization to use for the abstract layout (default: first)")
     op.add_argument("--states", default="operational", help="comma-separated list of states/state@status values "
                     "that are imported (elements with other states or with disabled=true are skipped)")
     op.add_argument("--date", category="input", default=date_default,
@@ -1151,17 +1153,40 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
     return splits
 
 
+def getTrackVis(element):
+    for child in element.getChildList():
+        if child.name == "trackVis":
+            yield child
+        else:
+            yield from getTrackVis(child)
+
+
 def parseTrackVis(options):
     nodePositions = dict()
     trackElementIDs = dict()
+    visualizations = []
+    selected = None
     for infile in options.infile:
-        for tr in parse(infile, 'trackVis', ignoreXmlns=True):
-            te = []
-            for tev in tr.trackElementVis:
-                te.append(tev.ref)
-                pos = tev.position[0]
-                nodePositions[tev.ref] = (options.scale * float(pos.x), options.scale * float(pos.y))
-            trackElementIDs[tr.ref] = te
+        for visualization in parse(infile, 'infrastructureVisualization', ignoreXmlns=True):
+            visualizations.append(visualization.id or "(no id)")
+            if selected is None and (options.visualization is None or visualization.id == options.visualization):
+                selected = visualization
+    if options.visualization is not None and selected is None:
+        print("Error: infrastructure visualization '%s' not found. Available IDs: %s." %
+              (options.visualization, ", ".join(visualizations) or "(none)"), file=sys.stderr)
+        sys.exit(1)
+    if options.visualization is None and len(visualizations) > 1:
+        print("Warning: multiple infrastructure visualizations available: %s; using '%s'." %
+              (", ".join(visualizations), visualizations[0]), file=sys.stderr)
+    tracks = (getTrackVis(selected) if selected is not None else
+              (tr for infile in options.infile for tr in parse(infile, 'trackVis', ignoreXmlns=True)))
+    for tr in tracks:
+        te = []
+        for tev in tr.trackElementVis or []:
+            te.append(tev.ref)
+            pos = tev.position[0]
+            nodePositions[tev.ref] = (options.scale * float(pos.x), options.scale * float(pos.y))
+        trackElementIDs[tr.ref] = te
     if not nodePositions:
         return None, None
     else:

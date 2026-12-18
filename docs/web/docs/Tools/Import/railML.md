@@ -58,6 +58,8 @@ Tracks, signals, and speed changes with a `states/state` that is `disabled` or w
 
 The importer uses geographic track mappings when it detects them. For an abstract layout it uses the supplied `trackVis` diagram if available or constructs a layout from track topology and positions. Coordinates with an `epsgCode` are converted to WGS84 using the axis order of the CRS. Level crossings use their declared `angle`, and tunnels, train detectors, track circuit borders, balises, and derailers are written as polygons or POIs to the `.poi.xml` file. Use `--no-geo` to select the abstract layout and `--scale` to scale it. Options such as `--no-signals`, `--no-crossings`, and `--no-speedchanges` control where tracks are split.
 
+When multiple infrastructure visualizations are available, the importer warns and uses the first one for the abstract layout. Use `--visualization ID` to select a different visualization. This option is also available in the combined importer.
+
 ## Build train demand
 
 Use `railml_importTimetable.py` to generate trips. Pass `--write-routes` to run [duarouter](../../duarouter.md) and write complete routes. This option requires the network and the stops file.
