@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-18T18:30:12.521765+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<!-- generated on 2026-12-18T18:30:15.581298+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -87,12 +87,12 @@
     <junction id="S" type="dead_end" x="200.00" y="0.00" incLanes="branch_0 branch_1" intLanes="" shape="199.22,-3.10 200.78,3.10 199.22,-3.10 200.78,3.10"/>
     <junction id="W" type="dead_end" x="0.00" y="25.00" incLanes="-a+-b_0 -a+-b_1 -a+-b_2 -a+-b_3" intLanes="" shape="0.00,31.40 0.00,18.60 0.00,31.40 0.00,18.60"/>
 
-    <connection from="-main" to="-a+-b" fromLane="0" toLane="2" dir="s" state="M"/>
-    <connection from="-main" to="-a+-b" fromLane="1" toLane="3" dir="s" state="M"/>
+    <connection from="-main" to="-a+-b" fromLane="0" toLane="2" allow="rail" dir="s" state="M"/>
+    <connection from="-main" to="-a+-b" fromLane="1" toLane="3" allow="rail_electric" dir="s" state="M"/>
     <connection from="-north" to="-a+-b" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="-north" to="-a+-b" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from="b+a" to="main" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from="b+a" to="main" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="b+a" to="main" fromLane="0" toLane="0" allow="rail" dir="s" state="M"/>
+    <connection from="b+a" to="main" fromLane="1" toLane="1" allow="rail_electric" dir="s" state="M"/>
     <connection from="b+a" to="north" fromLane="2" toLane="0" dir="L" state="M"/>
     <connection from="b+a" to="north" fromLane="3" toLane="1" dir="L" state="M"/>
 
