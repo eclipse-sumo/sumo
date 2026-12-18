@@ -322,6 +322,7 @@ NBEdge::NBEdge(const std::string& id, NBNode* from, NBNode* to, const NBEdge* tp
     myPriority(tpl->getPriority()), mySpeed(tpl->getSpeed()),
     myFriction(tpl->getFriction()),
     myDistance(0),
+    myGrade(tpl->myGrade),
     myTurnDestination(nullptr),
     myPossibleTurnDestination(nullptr),
     myFromJunctionPriority(-1), myToJunctionPriority(-1),
@@ -354,9 +355,13 @@ NBEdge::NBEdge(const std::string& id, NBNode* from, NBNode* to, const NBEdge* tp
             setEdgeStopOffset(i, tpl->myLanes[tplIndex].laneStopOffset);
         }
     }
+    if (myGrade && to == tpl->getFromNode() && from == tpl->getToNode()) {
+        *myGrade = -*myGrade;
+    }
     if (tpl->myLoadedLength > 0 && to == tpl->getFromNode() && from == tpl->getToNode() && geom == tpl->getGeometry().reverse()) {
         myLoadedLength = tpl->myLoadedLength;
     }
+    myCurvature = tpl->myCurvature;
     updateParameters(tpl->getParametersMap());
 }
 
@@ -390,6 +395,9 @@ NBEdge::reinit(NBNode* from, NBNode* to, const std::string& type,
                const std::string& streetName,
                LaneSpreadFunction spread,
                bool tryIgnoreNodePositions) {
+    if (myGrade && from == myTo && to == myFrom) {
+        *myGrade = -*myGrade;
+    }
     if (myFrom != from) {
         myFrom->removeEdge(this, false);
     }
@@ -755,6 +763,27 @@ NBEdge::getNodeBorder(const NBNode* node) const {
         assert(node == myTo);
         return myToBorder;
     }
+}
+
+
+const PositionVector
+NBEdge::getClippedNodeBorder(const NBNode* node) const {
+    PositionVector border = getNodeBorder(node);
+    if (border.size() > 1) {
+        PositionVector ccw = getCCWBoundaryLine(*node, true);
+        PositionVector cw = getCWBoundaryLine(*node, true);
+        ccw.extrapolate(1);
+        cw.extrapolate(1);
+        Position p3 = border.intersectionPosition2D(ccw);
+        Position p4 = border.intersectionPosition2D(cw);
+        if (p3 != Position::INVALID && p4 != Position::INVALID) {
+            border.clear();
+            border.push_back(p3);
+            border.push_back(p4);
+            border.extrapolate(POSITION_EPS);
+        }
+    }
+    return border;
 }
 
 
@@ -3941,16 +3970,16 @@ NBEdge::clearControllingTLInformation() {
 
 
 PositionVector
-NBEdge::getCWBoundaryLine(const NBNode& n) const {
+NBEdge::getCWBoundaryLine(const NBNode& n, bool allLanes) const {
     PositionVector ret;
     int lane;
     if (myFrom == (&n)) {
         // outgoing
-        lane = getFirstAllowedLaneIndex(NBNode::FORWARD);
+        lane = allLanes ? getFirstLaneIndex(NBNode::FORWARD) : getFirstAllowedLaneIndex(NBNode::FORWARD);
         ret = myLanes[lane].shape;
     } else {
         // incoming
-        lane = getFirstAllowedLaneIndex(NBNode::BACKWARD);
+        lane = allLanes ? getFirstLaneIndex(NBNode::BACKWARD) : getFirstAllowedLaneIndex(NBNode::BACKWARD);
         ret = myLanes[lane].shape.reverse();
     }
     ret.move2side(getLaneWidth(lane) / 2.);
@@ -3959,16 +3988,16 @@ NBEdge::getCWBoundaryLine(const NBNode& n) const {
 
 
 PositionVector
-NBEdge::getCCWBoundaryLine(const NBNode& n) const {
+NBEdge::getCCWBoundaryLine(const NBNode& n, bool allLanes) const {
     PositionVector ret;
     int lane;
     if (myFrom == (&n)) {
         // outgoing
-        lane = getFirstAllowedLaneIndex(NBNode::BACKWARD);
+        lane = allLanes ? getFirstLaneIndex(NBNode::BACKWARD) : getFirstAllowedLaneIndex(NBNode::BACKWARD);
         ret = myLanes[lane].shape;
     } else {
         // incoming
-        lane = getFirstAllowedLaneIndex(NBNode::FORWARD);
+        lane = allLanes ? getFirstLaneIndex(NBNode::FORWARD) : getFirstAllowedLaneIndex(NBNode::FORWARD);
         ret = myLanes[lane].shape.reverse();
     }
     ret.move2side(-getLaneWidth(lane) / 2.);
@@ -3978,6 +4007,10 @@ NBEdge::getCCWBoundaryLine(const NBNode& n) const {
 
 bool
 NBEdge::expandableBy(NBEdge* possContinuation, std::string& reason) const {
+    if (myGrade != possContinuation->myGrade) {
+        reason = "grade";
+        return false;
+    }
     // ok, the number of lanes must match
     if (myLanes.size() != possContinuation->myLanes.size()) {
         reason = "laneNumber";
@@ -4030,6 +4063,10 @@ NBEdge::expandableBy(NBEdge* possContinuation, std::string& reason) const {
         break;
         default:
             break;
+    }
+    if (myCurvature != possContinuation->myCurvature) {
+        reason = "curvature";
+        return false;
     }
     const double minLength = OptionsCont::getOptions().getFloat("geometry.remove.min-length");
     if (minLength > 0 && (possContinuation->getLoadedLength() < minLength || getLoadedLength() < minLength)) {
@@ -4644,6 +4681,14 @@ NBEdge::getSpecialLane(SVCPermissions permissions) const {
     }
     return -1;
 }
+
+
+int
+NBEdge::getFirstLaneIndex(int direction) const {
+    assert(direction == NBNode::FORWARD || direction == NBNode::BACKWARD);
+    return direction == NBNode::FORWARD ? 0 : (int)myLanes.size() - 1;
+}
+
 
 int
 NBEdge::getFirstAllowedLaneIndex(int direction) const {
