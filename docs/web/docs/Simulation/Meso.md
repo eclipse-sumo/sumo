@@ -192,6 +192,9 @@ expected waiting time for random arrival within the cycle
 travelTimePenalty = p * (redTime * redTime + redTime) / (2 * cycleTime)
 ```
 
+The penalty also enters the routing costs. If the network has internal links, each turn gets the penalty of its own link.
+If an edge type sets neither a tls penalty nor a tls flow penalty, option **--weights.tls-penalty** {{DT_FLOAT}} is used as the factor *p* for routing only.
+
 !!! caution
     When edges ahead of a traffic light are shorter than 15m an [unrealistic reduction in traffic flow](https://github.com/eclipse-sumo/sumo/issues/16014) will result from the use of this option and a warning will be given.
     To identify affected edges in netedit, the tool `net/netcheck.py net.net.xml --short-tls-edges --selection-output selection.txt` can be used.

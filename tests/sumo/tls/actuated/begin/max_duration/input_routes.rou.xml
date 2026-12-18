@@ -1,0 +1,6 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="t" sigma="0"/>
+    <route id="SN" edges="3si 4o"/>
+    <flow id="SN" type="t" route="SN" begin="30" end="85" period="1" departLane="1" departPos="224" departSpeed="max"/>
+</routes>
