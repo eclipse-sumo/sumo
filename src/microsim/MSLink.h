@@ -27,7 +27,7 @@
 #include <utils/common/SUMOTime.h>
 #include <utils/common/SUMOVehicleClass.h>
 #include <utils/vehicle/SUMOVehicle.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include "MSLane.h"
 
 
@@ -248,12 +248,14 @@ public:
            LinkDirection dir,
            LinkState state,
            double length,
+           double customSpeed,
            double foeVisibilityDistance,
            bool keepClear,
            MSTrafficLightLogic* logic,
            int tlLinkIdx,
            bool indirect,
-           SVCPermissions connectionPermissions);
+           SVCPermissions permissions,
+           bool hasCustomConnectionPermissions);
 
 
     /// @brief Destructor
@@ -520,6 +522,11 @@ public:
         return myLength;
     }
 
+    /// @brief Speed limit of a direct connection, or -1 if unspecified.
+    double getCustomSpeed() const {
+        return myCustomSpeed;
+    }
+
 
     /** @brief Returns the distance on the approaching lane from which an
      *         approaching vehicle is able to see all relevant foes and
@@ -699,14 +706,19 @@ public:
         return myFoeLinks;
     }
 
-    /// @brief who may use this link
-    SVCPermissions getPermissions() const {
-        return myPermissions;
+    /// @brief permissions of the connection, including lane permissions when an internal lane exists
+    SVCPermissions getPermissions(bool includeLanes = false) const {
+        return includeLanes ? myPermissions & myLaneBefore->getPermissions() & myLane->getPermissions() : myPermissions;
     }
 
-    /// @brief Static restrictions specified on the connection without a via lane
+    /// @brief permissions of the connection, including lane permissions when an internal lane exists (before temprorary modifications)
+    SVCPermissions getOriginalPermissions(bool includeLanes = false) const {
+        return includeLanes ? myOriginalPermissions & myLaneBefore->getOriginalPermissions() & myLane->getOriginalPermissions() : myOriginalPermissions;
+    }
+
+    /// @brief Explicit restrictions on the connection, apart from the incident lane permissions.
     SVCPermissions getConnectionPermissions() const {
-        return myConnectionPermissions;
+        return myHasCustomConnectionPermissions ? myOriginalPermissions : SVCAll;
     }
 
     void updatePermissions();
@@ -829,6 +841,9 @@ private:
     /// @note This is not equal to the result of getInternalLengthsAfter for links with more than one internal lane.
     double myLength;
 
+    /// @brief Explicit connection speed when no internal lane is used
+    const double myCustomSpeed;
+
     /// @brief distance from which an approaching vehicle is able to
     ///        see all relevant foes and may accelerate if the link is minor
     ///        and no foe is approaching. Defaults to 4.5m.
@@ -914,13 +929,16 @@ private:
     /// @brief whether this connection is an indirect turning movement
     const bool myAmIndirect;
 
+    /// @brief Whether the original permission mask came from the connection rather than its lanes.
+    const bool myHasCustomConnectionPermissions;
+
     /// @brief the turning radius for this link or doublemax for straight links
     double myRadius;
 
-    const SVCPermissions myConnectionPermissions;
-
-    /// @brief who may drive on this link
+    /// @brief connection permissions, or accumulated lane permissions when an internal lane exists
     SVCPermissions myPermissions;
+    /// The original permissions for this link (before temporary modifications)
+    SVCPermissions myOriginalPermissions;
 
     /// @brief the junction to which this link belongs
     MSJunction* myJunction;

@@ -25,7 +25,7 @@
 #include <iostream>
 #include <algorithm>
 #include <limits>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/RandHelper.h>
 #include <utils/common/StringTokenizer.h>
 #ifdef HAVE_FOX
@@ -115,9 +115,9 @@ MSLink::ConflictInfo::getLengthBehindCrossing(const MSLink* exitLink) const {
 // member method definitions
 // ===========================================================================
 MSLink::MSLink(MSLane* predLane, MSLane* succLane, MSLane* via, LinkDirection dir, LinkState state,
-               double length, double foeVisibilityDistance, bool keepClear,
+               double length, double customSpeed, double foeVisibilityDistance, bool keepClear,
                MSTrafficLightLogic* logic, int tlIndex,
-               bool indirect, SVCPermissions connectionPermissions) :
+               bool indirect, SVCPermissions permissions, bool hasCustomConnectionPermissions) :
     myLane(succLane),
     myLaneBefore(predLane),
     myApproachingPersons(nullptr),
@@ -130,6 +130,7 @@ MSLink::MSLink(MSLane* predLane, MSLane* succLane, MSLane* via, LinkDirection di
     myLastStateChange(SUMOTime_MIN / 2), // a large negative value, but avoid overflows when subtracting
     myDirection(dir),
     myLength(length),
+    myCustomSpeed(customSpeed),
     myFoeVisibilityDistance(foeVisibilityDistance),
     myDistToFoePedCrossing(std::numeric_limits<double>::max()),
     myHasFoes(false),
@@ -148,12 +149,12 @@ MSLink::MSLink(MSLane* predLane, MSLane* succLane, MSLane* via, LinkDirection di
     myParallelRight(nullptr),
     myParallelLeft(nullptr),
     myAmIndirect(indirect),
+    myHasCustomConnectionPermissions(hasCustomConnectionPermissions),
     myRadius(std::numeric_limits<double>::max()),
-    myConnectionPermissions(connectionPermissions),
-    myPermissions(0),
+    myPermissions(permissions),
+    myOriginalPermissions(permissions),
     myJunction(nullptr) 
 {
-    updatePermissions();
     if (MSGlobals::gLateralResolution > 0) {
         // detect lateral shift from lane geometries
         //std::cout << "DEBUG link=" << myLaneBefore->getID() << "->" << getViaLaneOrLane()->getID() << " hasInternal=" << MSNet::getInstance()->hasInternalLinks() << " shapeBefore=" << myLaneBefore->getShape().back() << " shapeFront=" << getViaLaneOrLane()->getShape().front() << "\n";
@@ -185,9 +186,10 @@ MSLink::~MSLink() {
 
 void
 MSLink::updatePermissions() {
-    // we only ever increase permission because transient permission reductions lead to invalid bestLanes assignment otherwise
-    myPermissions |= myConnectionPermissions & myLaneBefore->getPermissions() & myLane->getPermissions()
-                     & (myInternalLane == nullptr ? SVCAll : myInternalLane->getPermissions());
+    myPermissions = getConnectionPermissions() & myLaneBefore->getPermissions() & myLane->getPermissions();
+    if (myInternalLane != nullptr) {
+         myPermissions &= myInternalLane->getPermissions();
+    }
 }
 
 
@@ -746,16 +748,15 @@ MSLink::setApproaching(const SUMOVehicle* approaching, const SUMOTime arrivalTim
 #ifdef HAVE_FOX
     ScopedLocker<> lock(myApproachingVehiclesMutex, MSGlobals::gNumSimThreads > 1);
 #endif
+    const ApproachingVehicleInformation info(arrivalTime, leaveTime, arrivalSpeed, leaveSpeed, setRequest,
+            arrivalSpeedBraking, waitingTime, dist, approaching->getSpeed(), latOffset);
     if (MSGlobals::gUseMesoSim) {
-        // - in meso, setApproaching may be called multiple times without intermediate removeApproaching (whenever a vehicle is blocked in MELoop::checkCar)
-        // explicit erasure is necessary because emplace does nothing if the key already exists
-        // - in micro, double registration only happens on looped routes. Here, we only wish to keep the first arrival and thus emplace has the correct behavior
-        //   (on meso, only the next upcoming link is registered so nothing gets overwritten on looped routes)
-        myApproachingVehicles.erase(approaching);
+        // A blocked vehicle can register the same link again without removing its previous approach.
+        myApproachingVehicles.insert_or_assign(approaching, info);
+    } else {
+        // Keep the first arrival when a microscopic route approaches the same link twice.
+        myApproachingVehicles.emplace(approaching, info);
     }
-    myApproachingVehicles.emplace(approaching,
-                                  ApproachingVehicleInformation(arrivalTime, leaveTime, arrivalSpeed, leaveSpeed, setRequest,
-                                          arrivalSpeedBraking, waitingTime, dist, approaching->getSpeed(), latOffset));
 }
 
 
@@ -1656,8 +1657,13 @@ MSLink::getLeaderInfo(const MSVehicle* ego, double dist, std::vector<const MSPer
     }
     // this is an exit link
     const double extraGap = ego != nullptr ? ego->getVehicleType().getParameter().getJMParam(SUMO_ATTR_JM_EXTRA_GAP, 0) : 0;
+    const bool checkPersons = ego != nullptr && MSNet::getInstance()->hasPersons();
     for (int i = 0; i < (int)myFoeLanes.size(); ++i) {
         const MSLane* foeLane = myFoeLanes[i];
+        if (!checkPersons && foeLane->anyVehiclesBegin() == foeLane->anyVehiclesEnd()) {
+            // no vehicle and no person can be a leader here
+            continue;
+        }
         const MSLink* foeExitLink = foeLane->getLinkCont()[0];
         // distance from the querying vehicle to the crossing point with foeLane
         double distToCrossing = dist - myConflicts[i].getLengthBehindCrossing(this);

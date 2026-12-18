@@ -24,6 +24,7 @@ import xml.etree.ElementTree as ET
 home = Path(os.environ["SUMO_HOME"])
 sys.path.append(str(home / "tools"))
 import sumolib  # noqa: E402
+import traci  # noqa: E402
 
 sumo = sumolib.checkBinary("sumo")
 
@@ -73,3 +74,21 @@ assert routed.returncode == 0, routed.stderr
 route = ET.parse("routes.xml").find("vehicle[@id='detour']/route")
 assert route is not None and route.get("edges") == "E0 E2 E3 E4 E5 E1"
 print("passenger trip used legal detour")
+
+
+for options in ((), ("--mesosim",)):
+    traci.start([sumo, "-n", str(network), "--no-step-log", "--no-duration-log", *options])
+    try:
+        traci.vehicletype.copy("DEFAULT_VEHTYPE", "connectionBus")
+        traci.vehicletype.setVehicleClass("connectionBus", "bus")
+        for lane_id in ("E0_0", "E1_0"):
+            disallowed = traci.lane.getDisallowed(lane_id)
+            traci.lane.setDisallowed(lane_id, list(disallowed) + ["truck"])
+            for restore in (False, True):
+                if restore:
+                    traci.lane.setDisallowed(lane_id, disallowed)
+                assert traci.simulation.findRoute("E0", "E1").edges == ("E0", "E2", "E3", "E4", "E5", "E1")
+                assert traci.simulation.findRoute("E0", "E1", "connectionBus").edges == ("E0", "E1")
+    finally:
+        traci.close()
+print("runtime lane changes preserve direct connection permissions")
