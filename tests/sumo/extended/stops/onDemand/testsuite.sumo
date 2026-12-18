@@ -24,3 +24,6 @@ person_enter
 
 # there is a person waiting for this bus
 person_enterFurther
+
+# Respect boarding classes and scheduled holds at on-demand stops sharing a segment
+same_segment_boarding
