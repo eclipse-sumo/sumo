@@ -14,7 +14,9 @@ depend on external libraries, which can be installed using
 `pip install -r tools/requirements.txt`. For details on installation
 and required versions see also the [Linux installation instructions](../Installing/Linux_Build.md#installing_python_packages_for_the_tools).
 
-With free-threaded CPython 3.13 or 3.14, install the tools' dependencies using `python -m pip install -r tools/req_free_threaded.txt`. The list skips dependencies when compatible wheels are unavailable for the Python version or platform. Tools that need those dependencies, such as the JuPedSim gRPC service, require a separate installation of the dependency. Some extensions may enable the GIL when imported.
+With free-threaded CPython 3.13 or 3.14, install the tools' dependencies using `python -m pip install -r tools/req_free_threaded.txt`. The profile omits selected dependencies based on Python version and platform. Tools that need an omitted dependency, such as the JuPedSim gRPC service, require a separate installation of that dependency. Some extensions may enable the GIL when imported.
+
+Wheel-only dependency resolution was verified for both Python versions on Windows x64, Linux x64 and ARM64 with glibc 2.28, and macOS 14 on Intel and Apple silicon. A wheel-only check on macOS 13 ARM64 with free-threaded CPython 3.13 found no compatible `pyproj` wheel.
 
 # How to use python tools
 

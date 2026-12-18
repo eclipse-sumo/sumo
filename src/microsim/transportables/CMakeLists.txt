@@ -71,6 +71,10 @@ if (HAVE_JUPEDSIM_GRPC)
             # disabling warnings about class layout, implicit constructor / assignment operator deletion, ...
             set_source_files_properties(${jps_gen} PROPERTIES COMPILE_OPTIONS "/wd4100;/wd4267;/wd4365;/wd4371;/wd4514;/wd4625;/wd4626;/wd4702;/wd4710;/wd4711;/wd4820;/wd4946;/wd5026;/wd5027;/wd5045")
         endif ()
+        if (CLANG_COMPILER)
+            # absl headers use the _Nullable Clang extension
+            set_source_files_properties(${jps_gen} PROPERTIES COMPILE_OPTIONS "-Wno-nullability-extension")
+        endif ()
         target_sources(microsim_transportables PRIVATE "$<${jps_grpc_enabled}:${jps_gen}>")
     endforeach ()
     protobuf_generate(TARGET microsim_transportables PROTOS "${jps_proto}" LANGUAGE python APPEND_PATH PROTOC_OUT_DIR "${jps_python_dir}")
