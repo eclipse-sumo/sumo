@@ -90,3 +90,9 @@ ticket3385
 
 # For merging right turning lanes the right lane should  have priority, i.e.  0>3 and 11>14
 ticket4188
+
+# the macroscopic connector function of an edge must be kept on re-import and in plain-xml output
+ticket2929
+
+# the macroscopic connector function of a plain-xml edge must be applied
+ticket2929b

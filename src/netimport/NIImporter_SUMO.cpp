@@ -171,6 +171,9 @@ NIImporter_SUMO::_loadNetwork(OptionsCont& oc) {
         e->updateParameters(ed->getParametersMap());
         e->setDistance(ed->distance);
         e->setGrade(ed->grade);
+        if (ed->func == SumoXMLEdgeFunc::CONNECTOR) {
+            e->setAsMacroscopicConnector();
+        }
         if (!myNetBuilder.getEdgeCont().insert(e)) {
             WRITE_ERRORF(TL("Could not insert edge '%'."), ed->id);
             delete e;
