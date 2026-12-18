@@ -80,7 +80,7 @@ public:
         }
     }
 
-    virtual void prohibit(const std::map<const E*, RouterProhibition>& toProhibit) {
+    virtual void prohibit(const std::map<const E*, RouterProhibition>& toProhibit) override {
         if (toProhibit.size() > 0) {
             WRITE_WARNINGF(TL("Routing algorithm CHWrapper does not support dynamic closing of edges%"), "");
         }
@@ -90,7 +90,7 @@ public:
         return false;
     }
 
-    virtual SUMOAbstractRouter<E, V>* clone() {
+    virtual SUMOAbstractRouter<E, V>* clone() override {
         CHRouterWrapper<E, V>* clone = new CHRouterWrapper<E, V>(myEdges, myIgnoreErrors, this->myOperation, myBegin, myEnd, myWeightPeriod, this->myHavePermissions, myMaxNumInstances);
         for (const auto& item : myRouters) {
             clone->myRouters[item.first] = static_cast<CHRouterType*>(item.second->clone());
@@ -99,7 +99,7 @@ public:
     }
 
 
-    void setMsgHandler(MsgHandler* const errorMsgHandler) {
+    void setMsgHandler(MsgHandler* const errorMsgHandler) override {
         this->myErrorMsgHandler = errorMsgHandler;
         for (auto item : myRouters) {
             item.second->setMsgHandler(errorMsgHandler);
@@ -108,7 +108,7 @@ public:
 
 
     bool compute(const E* from, const E* to, const V* const vehicle,
-                 SUMOTime msTime, std::vector<const E*>& into, bool silent = false) {
+                 SUMOTime msTime, std::vector<const E*>& into, bool silent = false) override {
         const std::pair<const SUMOVehicleClass, const double> svc = std::make_pair(vehicle->getVClass(), vehicle->getMaxSpeed());
         if (myRouters.count(svc) == 0) {
             // create new router for the given permissions and maximum speed

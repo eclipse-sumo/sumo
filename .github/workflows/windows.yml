@@ -5,8 +5,8 @@ on:
     paths-ignore:  # but ignore documentation and markdown files
       - 'docs/**'
       - '**/*.md'
-    branches:
-      - '**'
+    branches:  # other branches are built via their pull request
+      - main
     tags:
       - '*'
   pull_request:    # run on pull requests
@@ -20,12 +20,12 @@ on:
     - cron:  '25 1 * * 0'
 
 concurrency:
-  # a push to a branch with a pull request is cancelled by the pull request run
-  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref || (github.event_name == 'push' && github.ref_type == 'branch' && github.ref_name != 'main' && github.ref_name) || github.run_id }}
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref || github.run_id }}
   cancel-in-progress: true
 
 jobs:
   build:
+    if: github.event_name != 'schedule' || github.repository == 'eclipse-sumo/sumo'
     runs-on: windows-latest
     timeout-minutes: 120
     strategy:
@@ -114,6 +114,7 @@ jobs:
       uses: actions/upload-artifact@v7
       with:
         name: windows-${{ matrix.build_type }}-installers
+        compression-level: 0
         path: |
           D:/cpkg/sumo-*
           D:/cpkg/_CPack_Packages/win64/WIX/wix.log
@@ -136,7 +137,10 @@ jobs:
 
     - name: Packaging build for test jobs
       shell: bash
-      run: 7z a -bso0 -bsp0 -mx=1 D:/windows-${{ matrix.build_type }}-build.7z . -xr'!.git' -xr'!build_msvc' -xr'!build_msvc_debug' -xr'!SUMOLibraries*' -xr'!Dependencies'
+      run: |
+        7z a -bso0 -bsp0 -mx=1 D:/windows-${{ matrix.build_type }}-build.7z . \
+          -xr'!.git' -xr'!build_msvc' -xr'!build_msvc_debug' -xr'!SUMOLibraries*' -xr'!Dependencies' \
+          -x'!docs/web/docs/images'
 
     - name: Uploading build for test jobs
       uses: actions/upload-artifact@v7
@@ -172,7 +176,8 @@ jobs:
       run: 7z x -bso0 -bsp0 -y windows-${{ matrix.build_type }}-build.7z
 
     - name: Fetching SUMO Libraries
-      # this also sets $SUMO_LIBRARIES
+      # The complex shard uses the development bundle for its protobuf test.
+      if: github.event_name != 'pull_request' || matrix.shard == 'complex'
       uses: ./.github/actions/fetch-sumo-libraries
 
     - name: Set up Python

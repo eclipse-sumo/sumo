@@ -80,7 +80,8 @@ public:
                                 const std::string& basePath,
                                 const ConditionMap& conditions = ConditionMap(),
                                 const AssignmentMap& assignments = AssignmentMap(),
-                                const FunctionMap& functions = FunctionMap());
+                                const FunctionMap& functions = FunctionMap(),
+                                const SUMOTime initialPhaseSpent = 0);
 
 
     /** @brief Initialises the tls with information about incoming lanes
