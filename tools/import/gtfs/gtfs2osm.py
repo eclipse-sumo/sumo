@@ -563,8 +563,8 @@ def process(options, net):
     else:
         with sumolib.openz(options.gtfs, mode="rb", tryGZip=False, printErrors=True) as source:
             with zipfile.ZipFile(source) as gtfsZip:
-                routes, trips_on_day, shapes, stops, stop_times = gtfsutils.import_gtfs(options, gtfsZip)
-                veh_cats = gtfsutils.load_vehicle_categories(gtfsZip)
+                routes, trips_on_day, shapes, stops, stop_times, veh_cats = gtfsutils.import_gtfs(
+                    options, gtfsZip, include_vehicle_categories=True)
                 schedule = gtfsutils.build_osm_schedule(routes, trips_on_day, stops, stop_times, veh_cats)
                 if options.mergedCSVOutput:
                     write_osm_schedule(options, schedule, shapes, gtfsZip)
