@@ -962,7 +962,8 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
                       % (speedChange.id, track.id), file=sys.stderr)
                 continue
             # profileRef to infraAttributes with category speeds denotes a speed level (not an alternative profile)
-            categorySpeeds = options.speedProfiles.get(speedChange.profileRef) if options.trainCategory else None
+            # (without --train-category the speed levels are ignored and vMax is used)
+            categorySpeeds = options.speedProfiles.get(speedChange.profileRef)
             if speedChange.profileRef and categorySpeeds is None:
                 if speedChange.dir not in profileRef:
                     profileRef[speedChange.dir] = speedChange.profileRef
