@@ -1,0 +1,11 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <timedEvent type="SaveTLSSwitchStates" source="0" dest="tls_state_switch.xml"/>
+    <tlLogic id="0" type="actuated" programID="a" offset="0">
+        <phase duration="8" state="GGggrrrrGGggrrrr"/>
+        <phase duration="2" state="yyyyrrrryyyyrrrr"/>
+        <phase duration="8" state="rrrrGGggrrrrGGgg"/>
+        <phase duration="2" state="rrrryyyyrrrryyyy"/>
+        <param key="coordinated" value="true"/>
+    </tlLogic>
+</additional>

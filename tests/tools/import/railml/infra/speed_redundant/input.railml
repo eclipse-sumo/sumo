@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="network">
+    <tracks>
+      <track id="rail" type="mainTrack">
+        <trackTopology>
+          <trackBegin id="begin" pos="0" absPos="0"/>
+          <trackEnd id="end" pos="120" absPos="120"/>
+        </trackTopology>
+        <trackElements>
+          <speedChanges>
+            <speedChange id="upStart" dir="up" pos="0" vMax="72"/>
+            <speedChange id="upSame" dir="up" pos="20" vMax="72.014"/>
+            <speedChange id="upChange" dir="up" pos="40" vMax="90"/>
+            <speedChange id="upEnd" dir="up" pos="60" vMax="end"/>
+            <speedChange id="upEndAgain" dir="up" pos="80" vMax="end"/>
+            <speedChange id="downSame" dir="down" pos="100" vMax="108.014"/>
+            <speedChange id="downStart" dir="down" pos="120" vMax="108"/>
+          </speedChanges>
+        </trackElements>
+        <ocsElements>
+          <signals>
+            <signal id="signal" dir="down" pos="100" type="main"/>
+          </signals>
+        </ocsElements>
+      </track>
+    </tracks>
+  </infrastructure>
+</railml>

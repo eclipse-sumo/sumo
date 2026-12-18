@@ -40,6 +40,9 @@ overlapping_driveways
 # speed when passing tracks with different speed limits
 slow_fast_slow
 
+# custom speeds on connections without internal lanes
+connection_speed
+
 # trains passing each other at two loops
 two_passing_loops
 
