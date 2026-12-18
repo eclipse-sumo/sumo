@@ -290,9 +290,18 @@ NIImporter_VISUM::load() {
 
 void
 NIImporter_VISUM::parse_VSysTypes() {
-    std::string code = myLineParser.know("VSysCode") ? myLineParser.get("VSysCode").c_str() : myLineParser.get(KEYS.getString(VISUM_CODE));
-    std::string name = myLineParser.get(KEYS.getString(VISUM_NAME)).c_str();
-    std::string type = myLineParser.know("VSysMode") ? myLineParser.get("VSysMode").c_str() : myLineParser.get(KEYS.getString(VISUM_TYP));
+    const auto readColumn = [this](VISUM_KEY generic, const std::string& prefixed) {
+        const std::string& column = KEYS.getString(generic);
+        if (!myLineParser.know(column) && !prefixed.empty() && myLineParser.know(prefixed)) {
+            return myLineParser.get(prefixed);
+        }
+        return myLineParser.get(column);
+    };
+    const std::string code = myLineParser.know("VSysCode")
+                             ? myLineParser.get("VSysCode") : readColumn(VISUM_CODE, myVSysCodeColumn);
+    const std::string name = readColumn(VISUM_NAME, myVSysNameColumn);
+    const std::string type = myLineParser.know("VSysMode")
+                             ? myLineParser.get("VSysMode") : readColumn(VISUM_TYP, myVSysModeColumn);
     myVSysTypes.emplace(code, VSysType(type, StringUtils::to_lower_case(name)));
 }
 
@@ -1663,6 +1672,12 @@ NIImporter_VISUM::loadLanguage(const std::string& file) {
             VISUM_KEY key = KEYS.get(keyDE);
             KEYS.remove(keyDE, key);
             KEYS.insert(keyNew, key);
+        } else if (keyDE == "VSYSCODE") {
+            myVSysCodeColumn = keyNew;
+        } else if (keyDE == "VSYSNAME") {
+            myVSysNameColumn = keyNew;
+        } else if (keyDE == "VSYSMODE") {
+            myVSysModeColumn = keyNew;
         } else if (keyDE != "") {
             WRITE_WARNINGF(TL("Unknown entry '%' in VISUM language map"), keyDE);
         }
