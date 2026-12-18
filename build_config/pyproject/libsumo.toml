@@ -42,6 +42,10 @@ ENABLE_OSG = "OFF"
 before-all = "build_config/install_dependencies.sh"
 build = ["cp*manylinux_x86_64", "cp*manylinux_aarch64", "cp*-win_amd64", "cp*-macosx_arm64"]
 
+[tool.cibuildwheel.linux]
+# must match eclipse-sumo, the bundled libs are compared in tools/build_config/relocate.py
+repair-wheel-command = "auditwheel repair --exclude libfontconfig.so.1 -w {dest_dir} {wheel}"
+
 [tool.cibuildwheel.windows]
 before-all = ""
 # delvewheel would pull in all dlls again, so do nothing here
