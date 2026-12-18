@@ -372,6 +372,7 @@ MSVehicle::Influencer::GapControlState::deactivate() {
 MSVehicle::Influencer::Influencer() :
     myGapControlState(nullptr),
     myOriginalSpeed(-1),
+    myOriginalStopDist(std::numeric_limits<double>::max()),
     myLatDist(0),
     mySpeedAdaptationStarted(true),
     myConsiderSafeVelocity(true),
@@ -408,6 +409,28 @@ void
 MSVehicle::Influencer::setSpeedTimeLine(const std::vector<std::pair<SUMOTime, double> >& speedTimeLine) {
     mySpeedAdaptationStarted = true;
     mySpeedTimeLine = speedTimeLine;
+}
+
+
+bool
+MSVehicle::Influencer::hasActiveSpeedTimeLine(SUMOTime currentTime) const {
+    size_t i = 0;
+    while (i + 1 < mySpeedTimeLine.size() && currentTime > mySpeedTimeLine[i + 1].first) {
+        ++i;
+    }
+    return i + 1 < mySpeedTimeLine.size() && currentTime >= mySpeedTimeLine[i].first;
+}
+
+
+bool
+MSVehicle::Influencer::hasSpeedInfluence(SUMOTime currentTime) const {
+    return (hasActiveSpeedTimeLine(currentTime)
+            || (myGapControlState != nullptr && myGapControlState->active)
+            || !myConsiderSpeedLimit
+            || !myConsiderMaxDeceleration
+            || !myRespectJunctionPriority
+            || !myEmergencyBrakeRedLight
+            || !myRespectJunctionLeaderPriority);
 }
 
 void
@@ -2195,6 +2218,9 @@ MSVehicle::planMove(const SUMOTime t, const MSLeaderInfo& ahead, const double le
         // During non-action passed drive items still need to be removed
         // @todo rather work with updating myCurrentDriveItem (refs #3714)
         removePassedDriveItems();
+        if (myInfluencer != nullptr) {
+            myInfluencer->clearOriginalPlan();
+        }
         return;
     } else {
 #ifdef DEBUG_ACTIONSTEPS
@@ -2205,6 +2231,21 @@ MSVehicle::planMove(const SUMOTime t, const MSLeaderInfo& ahead, const double le
         myLFLinkLanesPrev.swap(myLFLinkLanes);
         if (myInfluencer != nullptr) {
             myInfluencer->updateRemoteControlRoute(this);
+            myInfluencer->clearOriginalPlan();
+            if (myInfluencer->hasSpeedInfluence(t)) {
+                const SumoRNG rngBackup = *getRNG();
+                MSCFModel::VehicleVariables* const origCFVars = myCFVariables;
+                std::unique_ptr<MSCFModel::VehicleVariables> cfVarsClone(origCFVars != nullptr ? origCFVars->clone() : nullptr);
+                if (cfVarsClone != nullptr) {
+                    myCFVariables = cfVarsClone.get();
+                }
+                double origStopSpeed = myStopSpeed;
+                std::pair<double, const MSLink*> origNextTurn = myNextTurn;
+                planMoveInternal(t, ahead, myInfluencer->getOriginalLFLinkLanes(), myInfluencer->getOriginalStopDist(), origStopSpeed, origNextTurn, true);
+                checkRewindLinkLanes(lengthsInFront, myInfluencer->getOriginalLFLinkLanes(), true);
+                myCFVariables = origCFVars;
+                *getRNG() = rngBackup;
+            }
         }
         planMoveInternal(t, ahead, myLFLinkLanes, myStopDist, myStopSpeed, myNextTurn);
 #ifdef DEBUG_PLAN_MOVE
@@ -2278,7 +2319,7 @@ MSVehicle::brakeForOverlap(const MSLink* link, const MSLane* lane) const {
 
 
 void
-MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVector& lfLinks, double& newStopDist, double& newStopSpeed, std::pair<double, const MSLink*>& nextTurn) const {
+MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVector& lfLinks, double& newStopDist, double& newStopSpeed, std::pair<double, const MSLink*>& nextTurn, bool ignoreTraCI) const {
     lfLinks.clear();
     newStopDist = std::numeric_limits<double>::max();
     //
@@ -2304,7 +2345,7 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
     }
     //  speed limits are not emergencies (e.g. when the limit changes suddenly due to TraCI or a variableSpeedSignal)
     laneMaxV = MAX2(laneMaxV, vMinComfortable);
-    if (myInfluencer && !myInfluencer->considerSpeedLimit()) {
+    if (!ignoreTraCI && myInfluencer && !myInfluencer->considerSpeedLimit()) {
         laneMaxV = std::numeric_limits<double>::max();
     }
     // v is the initial maximum velocity of this vehicle in this step
@@ -2315,7 +2356,7 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
         v = NUMERICAL_EPS_SPEED;
     }
 
-    if (myInfluencer != nullptr) {
+    if (!ignoreTraCI && myInfluencer != nullptr) {
         const double vMin = MAX2(0., cfModel.minNextSpeed(myState.mySpeed, this));
 #ifdef DEBUG_TRACI
         if (DEBUG_COND) {
@@ -2629,7 +2670,7 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
                             }
                             stopSpeed = MAX2(cfModel.stopSpeed(this, getSpeed(), distToEnd), vMinComfortable);
                             waypointWithStop = true;
-                            if (stopSpeed <= SUMO_const_haltingSpeed) {
+                            if (stopSpeed <= SUMO_const_haltingSpeed && !ignoreTraCI) {
                                 const_cast<MSStop&>(stop).waypointWithStop = true;
                             }
                         }
@@ -2650,7 +2691,7 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
                     }
                 } else {
                     stopSpeed = cfModel.stopSpeed(this, getSpeed(), stopDist);
-                    if (!instantStopping()) {
+                    if (ignoreTraCI || !instantStopping()) {
                         // regular stops are not emergencies
                         stopSpeed = MAX2(stopSpeed, vMinComfortable);
                     } else if (myInfluencer && !myInfluencer->hasSpeedTimeLine(SIMSTEP)) {
@@ -2676,7 +2717,7 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
                     assert(!lane->isLinkEnd(exitLink));
                     bool dummySetRequest;
                     double dummyVLinkWait;
-                    checkLinkLeaderCurrentAndParallel(*exitLink, lane, seen, lastLink, v, vLinkPass, dummyVLinkWait, dummySetRequest);
+                    checkLinkLeaderCurrentAndParallel(*exitLink, lane, seen, lastLink, v, vLinkPass, dummyVLinkWait, dummySetRequest, ignoreTraCI);
                 }
 
 #ifdef DEBUG_PLAN_MOVE
@@ -2939,9 +2980,9 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
         }
 #endif
 
-        if (yellowOrRed && canBrakeBeforeStopLine && !ignoreRed(*link, canBrakeBeforeStopLine) && seen >= mustSeeBeforeReversal) {
+        if (yellowOrRed && canBrakeBeforeStopLine && !ignoreRed(*link, canBrakeBeforeStopLine, ignoreTraCI) && seen >= mustSeeBeforeReversal) {
             if (lane->isInternal()) {
-                checkLinkLeaderCurrentAndParallel(*link, lane, seen, lastLink, v, vLinkPass, vLinkWait, setRequest);
+                checkLinkLeaderCurrentAndParallel(*link, lane, seen, lastLink, v, vLinkPass, vLinkWait, setRequest, ignoreTraCI);
             }
             // arrivalSpeed / arrivalTime when braking for red light is only relevent for rail signal switching
             const SUMOTime arrivalTime = getArrivalTime(t, seen, v, vLinkPass);
@@ -2952,7 +2993,7 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
         }
 
         const MSLink* entryLink = (*link)->getCorrespondingEntryLink();
-        if (entryLink->haveRed() && ignoreRed(*link, canBrakeBeforeStopLine) && STEPS2TIME(t - entryLink->getLastStateChange()) > 2) {
+        if (entryLink->haveRed() && ignoreRed(*link, canBrakeBeforeStopLine, ignoreTraCI) && STEPS2TIME(t - entryLink->getLastStateChange()) > 2) {
             // restrict speed when ignoring a red light
             const double redSpeed = MIN2(v, getVehicleType().getParameter().getJMParam(SUMO_ATTR_JM_DRIVE_RED_SPEED, v));
             const double va = MAX2(redSpeed, cfModel.freeSpeed(this, getSpeed(), seen, redSpeed));
@@ -2967,7 +3008,7 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
 #endif
         }
 
-        checkLinkLeaderCurrentAndParallel(*link, lane, seen, lastLink, v, vLinkPass, vLinkWait, setRequest);
+        checkLinkLeaderCurrentAndParallel(*link, lane, seen, lastLink, v, vLinkPass, vLinkWait, setRequest, ignoreTraCI);
 
         if (lastLink != nullptr) {
             lastLink->adaptLeaveSpeed(laneMaxV);
@@ -3014,7 +3055,7 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
                 n--;
                 //std::cout << "   blocker=" << Named::getIDSecure(blocker.first) << "\n";
             }
-            if (n == 0) {
+            if (n == 0 && !ignoreTraCI) {
                 WRITE_WARNINGF(TL("Suspicious right_before_left junction '%'."), lane->getEdge().getToJunction()->getID());
             }
             //std::cout << "   blockerLink=" << blocker.second << " link=" << *link << "\n";
@@ -3086,7 +3127,7 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
         // get the following lane
         lane = (*link)->getViaLaneOrLane();
         laneMaxV = lane->getVehicleMaxSpeed(this, maxVD);
-        if (myInfluencer && !myInfluencer->considerSpeedLimit()) {
+        if (!ignoreTraCI && myInfluencer && !myInfluencer->considerSpeedLimit()) {
             laneMaxV = std::numeric_limits<double>::max();
         }
         // the link was passed
@@ -3573,8 +3614,9 @@ MSVehicle::adaptToOncomingLeader(const std::pair<const MSVehicle*, double> leade
 
 void
 MSVehicle::checkLinkLeaderCurrentAndParallel(const MSLink* link, const MSLane* lane, double seen,
-        DriveProcessItem* const lastLink, double& v, double& vLinkPass, double& vLinkWait, bool& setRequest) const {
-    if (MSGlobals::gUsingInternalLanes && (myInfluencer == nullptr || myInfluencer->getRespectJunctionLeaderPriority())) {
+        DriveProcessItem* const lastLink, double& v, double& vLinkPass, double& vLinkWait, bool& setRequest,
+        bool ignoreTraCI) const {
+    if (MSGlobals::gUsingInternalLanes && (ignoreTraCI || myInfluencer == nullptr || myInfluencer->getRespectJunctionLeaderPriority())) {
         // we want to pass the link but need to check for foes on internal lanes
         checkLinkLeader(link, lane, seen, lastLink, v, vLinkPass, vLinkWait, setRequest);
         if (myLaneChangeModel->getShadowLane() != nullptr) {
@@ -3749,17 +3791,24 @@ MSVehicle::getDeltaPos(const double accel) const {
 
 void
 MSVehicle::processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeMinDist) {
+    processLinkApproaches(vSafe, vSafeMin, vSafeMinDist, myLFLinkLanes, myStopDist, false);
+}
+
+
+void
+MSVehicle::processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeMinDist,
+                                 const DriveItemVector& lfLinks, double stopDist, bool ignoreTraCI) {
 
     const MSCFModel& cfModel = getCarFollowModel();
     // Speed limit due to zipper merging
     double vSafeZipper = std::numeric_limits<double>::max();
 
-    myHaveToWaitOnNextLink = false;
+    bool haveToWaitOnNextLink = false;
     bool canBrakeVSafeMin = false;
 
     // Get safe velocities from DriveProcessItems.
-    assert(myLFLinkLanes.size() != 0 || isRemoteControlled());
-    for (const DriveProcessItem& dpi : myLFLinkLanes) {
+    assert(lfLinks.size() != 0 || isRemoteControlled());
+    for (const DriveProcessItem& dpi : lfLinks) {
         MSLink* const link = dpi.myLink;
 
 #ifdef DEBUG_EXEC_MOVE
@@ -3787,10 +3836,10 @@ MSVehicle::processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeM
                                    || (MSGlobals::gSemiImplicitEulerUpdate && myState.mySpeed < ACCEL2SPEED(cfModel.getMaxDecel())));
             assert(link->getLaneBefore() != nullptr);
             const bool beyondStopLine = dpi.myDistance < link->getLaneBefore()->getVehicleStopOffset(this);
-            const bool ignoreRedLink = ignoreRed(link, canBrake) || beyondStopLine;
+            const bool ignoreRedLink = ignoreRed(link, canBrake, ignoreTraCI) || beyondStopLine;
             if (yellow && canBrake && !ignoreRedLink) {
                 vSafe = dpi.myVLinkWait;
-                myHaveToWaitOnNextLink = true;
+                haveToWaitOnNextLink = true;
 #ifdef DEBUG_CHECKREWINDLINKLANES
                 if (DEBUG_COND) {
                     std::cout << SIMTIME << " veh=" << getID() << " haveToWait (yellow)\n";
@@ -3798,7 +3847,7 @@ MSVehicle::processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeM
 #endif
                 break;
             }
-            const bool influencerPrio = (myInfluencer != nullptr && !myInfluencer->getRespectJunctionPriority());
+            const bool influencerPrio = (!ignoreTraCI && myInfluencer != nullptr && !myInfluencer->getRespectJunctionPriority());
             MSLink::BlockingFoes collectFoes;
             bool opened = (yellow || influencerPrio
                            || link->opened(dpi.myArrivalTime, dpi.myArrivalSpeed, dpi.getLeaveSpeed(),
@@ -3851,7 +3900,7 @@ MSVehicle::processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeM
             if (opened && !influencerPrio && !link->havePriority() && !link->lastWasContMajor() && !link->isCont() && !ignoreRedLink) {
                 if (!determinedFoePresence && (canBrake || !yellow)) {
                     vSafe = dpi.myVLinkWait;
-                    myHaveToWaitOnNextLink = true;
+                    haveToWaitOnNextLink = true;
 #ifdef DEBUG_CHECKREWINDLINKLANES
                     if (DEBUG_COND) {
                         std::cout << SIMTIME << " veh=" << getID() << " haveToWait (minor)\n";
@@ -3889,14 +3938,14 @@ MSVehicle::processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeM
                 vSafe = dpi.myVLinkPass;
                 if (vSafe < cfModel.getMaxDecel() && vSafe <= dpi.myVLinkWait && vSafe < cfModel.maxNextSpeed(getSpeed(), this)) {
                     // this vehicle is probably not gonna drive across the next junction (heuristic)
-                    myHaveToWaitOnNextLink = true;
+                    haveToWaitOnNextLink = true;
 #ifdef DEBUG_CHECKREWINDLINKLANES
                     if (DEBUG_COND) {
                         std::cout << SIMTIME << " veh=" << getID() << " haveToWait (very slow)\n";
                     }
 #endif
                 }
-                if (link->mustStop() && determinedFoePresence && myHaveStoppedFor == nullptr) {
+                if (!ignoreTraCI && link->mustStop() && determinedFoePresence && myHaveStoppedFor == nullptr) {
                     myHaveStoppedFor = link;
                 }
             } else if (link->getState() == LINKSTATE_ZIPPER) {
@@ -3915,7 +3964,7 @@ MSVehicle::processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeM
                 vSafe = dpi.myVLinkPass;
             } else {
                 vSafe = dpi.myVLinkWait;
-                myHaveToWaitOnNextLink = true;
+                haveToWaitOnNextLink = true;
 #ifdef DEBUG_CHECKREWINDLINKLANES
                 if (DEBUG_COND) {
                     std::cout << SIMTIME << " veh=" << getID() << " haveToWait (closed)\n";
@@ -3928,13 +3977,13 @@ MSVehicle::processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeM
 #endif
                 break;
             }
-            if (myLane->isInternal() && myJunctionEntryTime == SUMOTime_MAX) {
+            if (!ignoreTraCI && myLane->isInternal() && myJunctionEntryTime == SUMOTime_MAX) {
                 // request was renewed, restoring entry time
                 // @note: using myJunctionEntryTimeNeverYield could lead to inconsistencies with other vehicles already on the junction
-                myJunctionEntryTime = SIMSTEP;;
+                myJunctionEntryTime = SIMSTEP;
             }
         } else {
-            if (link != nullptr && link->getInternalLaneBefore() != nullptr && myLane->isInternal() && link->getJunction() == myLane->getEdge().getToJunction()) {
+            if (!ignoreTraCI && link != nullptr && link->getInternalLaneBefore() != nullptr && myLane->isInternal() && link->getJunction() == myLane->getEdge().getToJunction()) {
                 // blocked on the junction. yield request so other vehicles may
                 // become junction leader
 #ifdef DEBUG_EXEC_MOVE
@@ -3947,16 +3996,16 @@ MSVehicle::processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeM
             }
             // we have: i->link == 0 || !i->setRequest
             vSafe = dpi.myVLinkWait;
-            if (link != nullptr || myStopDist < (myLane->getLength() - getPositionOnLane())) {
+            if (link != nullptr || stopDist < (myLane->getLength() - getPositionOnLane())) {
                 if (vSafe < getSpeed()) {
-                    myHaveToWaitOnNextLink = true;
+                    haveToWaitOnNextLink = true;
 #ifdef DEBUG_CHECKREWINDLINKLANES
                     if (DEBUG_COND) {
                         std::cout << SIMTIME << " veh=" << getID() << " haveToWait (no request, braking) vSafe=" << vSafe << "\n";
                     }
 #endif
                 } else if (vSafe < SUMO_const_haltingSpeed) {
-                    myHaveToWaitOnNextLink = true;
+                    haveToWaitOnNextLink = true;
 #ifdef DEBUG_CHECKREWINDLINKLANES
                     if (DEBUG_COND) {
                         std::cout << SIMTIME << " veh=" << getID() << " haveToWait (no request, stopping)\n";
@@ -3964,7 +4013,7 @@ MSVehicle::processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeM
 #endif
                 }
             }
-            if (link == nullptr && myLFLinkLanes.size() == 1
+            if (!ignoreTraCI && link == nullptr && lfLinks.size() == 1
                     && getBestLanesContinuation().size() > 1
                     && getBestLanesContinuation()[1]->hadPermissionChanges()
                     && myLane->getFirstAnyVehicle() == this) {
@@ -4005,7 +4054,7 @@ MSVehicle::processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeM
             vSafe = MIN2(vSafe, MAX2(getCarFollowModel().minNextSpeed(getSpeed(), this),
                                      getCarFollowModel().stopSpeed(this, getSpeed(), vSafeMinDist)));
             vSafeMin = 0;
-            myHaveToWaitOnNextLink = true;
+            haveToWaitOnNextLink = true;
 #ifdef DEBUG_CHECKREWINDLINKLANES
             if (DEBUG_COND) {
                 std::cout << SIMTIME << " veh=" << getID() << " haveToWait (vSafe=" << vSafe << " < vSafeMin=" << vSafeMin << ")\n";
@@ -4023,7 +4072,10 @@ MSVehicle::processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeM
 
     // vehicles inside a roundabout should maintain their requests
     if (myLane->getEdge().isRoundabout()) {
-        myHaveToWaitOnNextLink = false;
+        haveToWaitOnNextLink = false;
+    }
+    if (!ignoreTraCI) {
+        myHaveToWaitOnNextLink = haveToWaitOnNextLink;
     }
 
     vSafe = MIN2(vSafe, vSafeZipper);
@@ -4031,9 +4083,10 @@ MSVehicle::processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeM
 
 
 double
-MSVehicle::processTraCISpeedControl(double vSafe, double vNext) {
+MSVehicle::processTraCISpeedControl(double vSafe, double vNext, double vOrig) {
     if (myInfluencer != nullptr) {
-        myInfluencer->setOriginalSpeed(vNext);
+        const double vBeforeTraCI = vNext;
+        myInfluencer->setOriginalSpeed(MAX2(vOrig == std::numeric_limits<double>::max() ? vNext : vOrig, 0.));
 #ifdef DEBUG_TRACI
         if DEBUG_COND2(this) {
             std::cout << SIMTIME << " MSVehicle::processTraCISpeedControl() for vehicle '" << getID() << "'"
@@ -4051,7 +4104,7 @@ MSVehicle::processTraCISpeedControl(double vSafe, double vNext) {
         vNext = myInfluencer->influenceSpeed(MSNet::getInstance()->getCurrentTimeStep(), vNext, vSafe, vMin, vMax);
         if (keepStopping() && myStops.front().getSpeed() == 0) {
             // avoid driving while stopped (unless it's actually a waypoint
-            vNext = myInfluencer->getOriginalSpeed();
+            vNext = vBeforeTraCI;
         }
 #ifdef DEBUG_TRACI
         if DEBUG_COND2(this) {
@@ -4659,7 +4712,18 @@ MSVehicle::executeMove() {
     // or in front of which we need to stop.
     double vSafeMinDist = 0;
 
+    const bool hasOriginalPlan = (myActionStep && myInfluencer != nullptr && !myInfluencer->getOriginalLFLinkLanes().empty());
+    double vSafeOrig = std::numeric_limits<double>::max();
+    double vSafeMinOrig = -std::numeric_limits<double>::max();
+    double vSafeMinDistOrig = 0;
+
     if (myActionStep) {
+        if (hasOriginalPlan) {
+            const SumoRNG rngBackup = *getRNG();
+            processLinkApproaches(vSafeOrig, vSafeMinOrig, vSafeMinDistOrig,
+                                  myInfluencer->getOriginalLFLinkLanes(), myInfluencer->getOriginalStopDist(), true);
+            *getRNG() = rngBackup;
+        }
         // Actuate control (i.e. choose bounds for safe speed in current simstep (euler), resp. after current sim step (ballistic))
         processLinkApproaches(vSafe, vSafeMin, vSafeMinDist);
 #ifdef DEBUG_ACTIONSTEPS
@@ -4691,12 +4755,15 @@ MSVehicle::executeMove() {
     // Call to finalizeSpeed applies speed reduction due to dawdling / lane changing but ensures minimum safe speed
     double vNext = vSafe;
     const MSCFModel& cfModel = getCarFollowModel();
+    const SUMOTime prevTimeSinceStartup = myTimeSinceStartup;
+    const bool wasStopped = isStopped();
+    const double stoppedSpeed = wasStopped ? getNextStop().pars.speed : -1.;
     const double rawAccel = SPEED2ACCEL(MAX2(vNext, 0.) - myState.mySpeed);
     if (vNext <= SUMO_const_haltingSpeed * TS && myWaitingTime > MSGlobals::gStartupWaitThreshold && rawAccel <= accelThresholdForWaiting() && myActionStep) {
         myTimeSinceStartup = 0;
-    } else if (isStopped()) {
+    } else if (wasStopped) {
         // do not apply startupDelay for waypoints
-        if (cfModel.startupDelayStopped() && getNextStop().pars.speed <= 0) {
+        if (cfModel.startupDelayStopped() && stoppedSpeed <= 0) {
             myTimeSinceStartup = DELTA_T;
         } else {
             // do not apply startupDelay but signal that a stop has taken place
@@ -4705,6 +4772,15 @@ MSVehicle::executeMove() {
     } else {
         // identify potential startup (before other effects reduce the speed again)
         myTimeSinceStartup += DELTA_T;
+    }
+    const bool needOrigFinalize = (hasOriginalPlan && (vSafeOrig != vSafe || vSafeMinOrig != vSafeMin));
+    SumoRNG rngBeforeFinalize("orig");
+    std::unique_ptr<MSCFModel::VehicleVariables> cfVarsBeforeFinalize;
+    if (needOrigFinalize) {
+        rngBeforeFinalize = *getRNG();
+        if (myCFVariables != nullptr) {
+            cfVarsBeforeFinalize.reset(myCFVariables->clone());
+        }
     }
     if (myActionStep) {
         vNext = cfModel.finalizeSpeed(this, vSafe);
@@ -4743,8 +4819,70 @@ MSVehicle::executeMove() {
         // (Leo) Ballistic: negative vNext can be used to indicate a stop within next step.
     }
 
+    double vOrig = vNext;
+    if (needOrigFinalize) {
+        const SumoRNG rngAfterFinalize = *getRNG();
+        const SUMOTime actualTimeSinceStartup = myTimeSinceStartup;
+        MSCFModel::VehicleVariables* const actualCFVars = myCFVariables;
+
+        *getRNG() = rngBeforeFinalize;
+        if (cfVarsBeforeFinalize != nullptr) {
+            myCFVariables = cfVarsBeforeFinalize.get();
+        }
+        myTimeSinceStartup = prevTimeSinceStartup;
+        const double rawAccelOrig = SPEED2ACCEL(MAX2(vSafeOrig, 0.) - myState.mySpeed);
+        if (vSafeOrig <= SUMO_const_haltingSpeed * TS && myWaitingTime > MSGlobals::gStartupWaitThreshold && rawAccelOrig <= accelThresholdForWaiting()) {
+            myTimeSinceStartup = 0;
+        } else if (wasStopped) {
+            if (cfModel.startupDelayStopped() && stoppedSpeed <= 0) {
+                myTimeSinceStartup = DELTA_T;
+            } else {
+                myTimeSinceStartup = cfModel.getStartupDelay() + DELTA_T;
+            }
+        } else {
+            myTimeSinceStartup += DELTA_T;
+        }
+        double vStopOrig = vSafeOrig;
+        if (keepStopping()) {
+            if (myStops.front().getSpeed() > 0) {
+                if (myStops.front().duration == 0) {
+                    vStopOrig = MIN2(vSafeOrig, myStops.front().getSpeed());
+                }
+            } else {
+                vStopOrig = MIN2(vSafeOrig, MSGlobals::gSemiImplicitEulerUpdate ? 0. : getSpeed() - cfModel.getMaxDecel());
+            }
+        }
+        const double oldV = getSpeed();
+        const double vMinEmergency = cfModel.minNextSpeedEmergency(oldV, this);
+        const double vMinOrig = MIN2(cfModel.minNextSpeed(oldV, this), MAX2(vSafeOrig, vMinEmergency));
+        const double fric = getFriction();
+        const double factor = fric == 1. ? 1. : -0.3491 * fric * fric + 0.8922 * fric + 0.4493;
+        const double aMaxOrig = (MAX2(myLane->getVehicleMaxSpeed(this), vSafeOrig) * factor - oldV) / getActionStepLengthSecs();
+        double vMaxOrig = MIN3(oldV + ACCEL2SPEED(aMaxOrig), cfModel.maxNextSpeed(oldV, this), vStopOrig);
+        vMaxOrig = MAX2(vMinOrig, vMaxOrig);
+        vOrig = cfModel.patchSpeedBeforeLC(this, vMinOrig, vMaxOrig);
+        vOrig = myLaneChangeModel->patchSpeed(vMinOrig, vOrig, vMaxOrig, cfModel);
+        vOrig = cfModel.applyStartupDelay(this, vMinOrig, vOrig);
+        if (vOrig > 0) {
+            vOrig = MAX2(vOrig, vSafeMinOrig);
+        }
+        if (fabs(vOrig) < NUMERICAL_EPS_SPEED && (myInfluencer->getOriginalStopDist() > POSITION_EPS || (hasStops() && myCurrEdge == getNextStop().edge))) {
+            vOrig = 0.;
+        }
+        if (MSGlobals::gSemiImplicitEulerUpdate) {
+            vOrig = MAX2(vOrig, 0.);
+        }
+
+        myCFVariables = actualCFVars;
+        myTimeSinceStartup = actualTimeSinceStartup;
+        *getRNG() = rngAfterFinalize;
+    }
+    if (hasOriginalPlan) {
+        myInfluencer->clearOriginalPlan();
+    }
+
     // Check for speed advices from the traci client
-    vNext = processTraCISpeedControl(vSafe, vNext);
+    vNext = processTraCISpeedControl(vSafe, vNext, vOrig);
 
     // the acceleration of a vehicle equipped with the elecHybrid device is restricted by the maximal power of the electric drive as well
     MSDevice_ElecHybrid* elecHybridOfVehicle = dynamic_cast<MSDevice_ElecHybrid*>(getDevice(typeid(MSDevice_ElecHybrid)));
@@ -5261,7 +5399,7 @@ MSVehicle::isFrontOnLane(const MSLane* lane) const {
 
 
 void
-MSVehicle::checkRewindLinkLanes(const double lengthsInFront, DriveItemVector& lfLinks) const {
+MSVehicle::checkRewindLinkLanes(const double lengthsInFront, DriveItemVector& lfLinks, bool ignoreTraCI) const {
     if (MSGlobals::gUsingInternalLanes && !myLane->getEdge().isRoundabout() && !myLaneChangeModel->isOpposite()) {
         double seenSpace = -lengthsInFront;
 #ifdef DEBUG_CHECKREWINDLINKLANES
@@ -5398,7 +5536,7 @@ MSVehicle::checkRewindLinkLanes(const double lengthsInFront, DriveItemVector& lf
                                  && (
                                      item.myLink->havePriority()
                                      || i == 1 // the upcoming link (item 0) is checked in executeMove anyway. No need to use outdata approachData here
-                                     || (myInfluencer != nullptr && !myInfluencer->getRespectJunctionPriority())
+                                     || (!ignoreTraCI && myInfluencer != nullptr && !myInfluencer->getRespectJunctionPriority())
                                      || item.myLink->opened(item.myArrivalTime, item.myArrivalSpeed,
                                              item.getLeaveSpeed(), getVehicleType().getLength(),
                                              getImpatience(), getCarFollowModel().getMaxDecel(), getWaitingTime(), getLateralPositionOnLane(), nullptr, false, this)));
@@ -7638,8 +7776,8 @@ MSVehicle::keepClear(const MSLink* link) const {
 
 
 bool
-MSVehicle::ignoreRed(const MSLink* link, bool canBrake) const {
-    if ((myInfluencer != nullptr && !myInfluencer->getEmergencyBrakeRedLight())) {
+MSVehicle::ignoreRed(const MSLink* link, bool canBrake, bool ignoreTraCI) const {
+    if (!ignoreTraCI && myInfluencer != nullptr && !myInfluencer->getEmergencyBrakeRedLight()) {
         return true;
     }
     const double ignoreRedTime = getVehicleType().getParameter().getJMParam(SUMO_ATTR_JM_DRIVE_AFTER_RED_TIME, -1);

@@ -1,0 +1,14 @@
+ Retrying in 1 seconds
+t=2.0 setSpeed(0)        veh=v_free     v=5.50 vOrig=12.60
+t=2.0 ignoreSpeedLimit   veh=v_limit    v=16.49 vOrig=13.89
+t=2.0 ignoreRedLight     veh=v_red      v=12.60 vOrig=12.15
+t=2.0 ignoreLeader       veh=v_foll     v=12.00 vOrig=10.50
+t=2.0 ignoreJunctionPrio veh=v_minor    v=10.60 vOrig=10.60
+t=2.0 openGap_step1      veh=v_gfoll    v=10.83 vOrig=10.83
+t=2.0 slowDown+execMove  veh=v_free     v=2.75 vOrig=8.10
+t=2.0 ignoreRed+setSpeed veh=v_red      v=10.00 vOrig=7.42
+t=2.0 ignorePrio_step2   veh=v_minor    v=13.20 vOrig=10.39
+t=2.0 openGap_step2      veh=v_gfoll    v=8.83 vOrig=10.56
+t=3.0 slowDown_afterStep veh=v_free     v=2.75 vOrig=8.10
+t=4.0 setAcceleration    veh=v_free     v=3.25 vOrig=5.35
+t=5.0 released           veh=v_free     v=5.85 vOrig=5.85

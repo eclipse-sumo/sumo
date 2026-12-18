@@ -77,6 +77,13 @@ public:
          * @param[in] attrs XML attributes describing the current state
          */
         virtual void loadState(const SUMOSAXAttributes& attrs);
+
+        /** @brief Returns a shallow/deep copy of the vehicle variables if supported
+         * @return A newly allocated copy, or nullptr if cloning is not needed
+         */
+        virtual VehicleVariables* clone() const {
+            return nullptr;
+        }
     };
 
     /** @brief Constructor
