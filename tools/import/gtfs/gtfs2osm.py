@@ -351,6 +351,7 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
         sumolib.xml.writeHeader(output_file, root="routes", options=options)
         numDays = int(options.end) // 86401
         start_time = pd.to_timedelta(time.strftime('%H:%M:%S', time.gmtime(options.begin)))
+        stop_rows = gtfs_data.groupby("trip_id", sort=False).indices
         shapes_written = set()
 
         for day in range(numDays+1):
@@ -391,7 +392,7 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
                 else:
                     vtype_out = pt_type
                 edges_list = map_routes[main_shape][1]
-                stop_list = gtfs_data[gtfs_data["trip_id"] == row.trip_id].sort_values("stop_sequence")
+                stop_list = gtfs_data.take(stop_rows.get(row.trip_id, ())).sort_values("stop_sequence")
                 stop_index = [edges_list.index(stop.edge_id)
                               for stop in stop_list.itertuples()
                               if stop.edge_id in edges_list]
@@ -485,8 +486,8 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
 def process(options, net):
     gtfsZip = zipfile.ZipFile(sumolib.openz(options.gtfs, mode="rb", tryGZip=False, printErrors=True))
     try:
-        routes, trips_on_day, shapes, stops, stop_times = gtfsutils.import_gtfs(options, gtfsZip)
-        veh_cats = gtfsutils.load_vehicle_categories(gtfsZip)
+        routes, trips_on_day, shapes, stops, stop_times, veh_cats = gtfsutils.import_gtfs(
+            options, gtfsZip, include_vehicle_categories=True)
     finally:
         gtfsZip.fp.close()
     if options.mergedCSVOutput:

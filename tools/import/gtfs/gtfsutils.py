@@ -19,11 +19,11 @@ Helper functions for gtfs2pt.py
 """
 
 import os
-import re
 import sys
 import datetime
 import time
 import hashlib
+import re
 from collections import defaultdict
 
 # from pprint import pprint
@@ -36,6 +36,7 @@ sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
 from sumolib.miscutils import benchmark  # noqa
 import coupling  # noqa
+from inferVehicleCategories import CATEGORY_ID, infer_vehicle_categories, read_table, sanitize_id  # noqa
 
 # ----------------------- gtfs, osm and sumo modes ----------------------------
 OSM2SUMO_MODES = {
@@ -139,10 +140,6 @@ def getRouteColor(color):
     if isinstance(color, str) and re.fullmatch(r"[0-9a-fA-F]{6}", color):
         return "#" + color.upper()
     return None
-
-
-def sanitize_id(s):
-    return re.sub(r"[ \t\n\r|\\;,'\"<>&]+", "_", str(s).strip())
 
 
 def _parse_nonneg_int(val):
@@ -288,8 +285,15 @@ def register_vtype(vtypes, mode, cat_id="", person_capacity="", category_name=""
     return vtype_id
 
 
+def _load_category_ids(gtfsZip, name, table):
+    # Identifiers such as "NA" are valid GTFS values. The standard parser treats them as nulls.
+    if CATEGORY_ID in table and table[CATEGORY_ID].hasnans:
+        ids = read_table(gtfsZip, name, [CATEGORY_ID])[CATEGORY_ID]
+        table[CATEGORY_ID] = table[CATEGORY_ID].fillna(ids)
+
+
 @benchmark
-def import_gtfs(options, gtfsZip):
+def import_gtfs(options, gtfsZip, include_vehicle_categories=False):
     """
     Imports the gtfs-data and filters it by the specified date and modes.
     """
@@ -303,6 +307,16 @@ def import_gtfs(options, gtfsZip):
     shapes = pd.read_csv(gtfsZip.open('shapes.txt'), dtype=str) if 'shapes.txt' in gtfsZip.namelist() else None
     calendar_dates = pd.read_csv(gtfsZip.open('calendar_dates.txt'), dtype=str)
     calendar = pd.read_csv(gtfsZip.open('calendar.txt'), dtype=str)
+
+    veh_cats = load_vehicle_categories(gtfsZip) if include_vehicle_categories else None
+    if include_vehicle_categories and getattr(options, 'inferVehicleCategories', False):
+        _load_category_ids(gtfsZip, 'routes.txt', routes)
+        _load_category_ids(gtfsZip, 'trips.txt', trips)
+        _load_category_ids(gtfsZip, 'stop_times.txt', stop_times)
+        inferred = infer_vehicle_categories(gtfsZip, routes, trips, stop_times)
+        if not inferred.empty:
+            inferred['person_capacity'] = ''
+            veh_cats = pd.concat((veh_cats, inferred), ignore_index=True)
 
     if 'trip_headsign' not in trips:
         trips['trip_headsign'] = ''
@@ -384,7 +398,8 @@ def import_gtfs(options, gtfsZip):
     if trips_on_day.empty:
         print("Warning! No GTFS data found for the given date %s." % options.date)
 
-    return routes, trips_on_day, shapes, stops, stop_times
+    data = routes, trips_on_day, shapes, stops, stop_times
+    return data + (veh_cats,) if include_vehicle_categories else data
 
 
 @benchmark
@@ -399,6 +414,41 @@ def discover_direction(routes, trips, stop_times):
     groupedStopTimes['direction_id'] = groupedStopTimes['stop_id'].apply(sha256hash)
     # copy the direction_id back to the trips file / join the DataFrame
     return pd.merge(trips, groupedStopTimes[['trip_id', 'direction_id']], on='trip_id', how='left')
+
+
+def get_bbox_filter(net, bbox=None):
+    if bbox:
+        west, south, east, north = bbox
+        if west > east or south > north:
+            return lambda lon, lat: [False] * len(lon)
+        corners = [net.convertLonLat2XY(lon, lat) for lon, lat in
+                   ((west, south), (west, north), (east, south), (east, north))]
+        x, y = zip(*corners)
+        xmin, xmax = min(x), max(x)
+        ymin, ymax = min(y), max(y)
+    else:
+        (xmin, ymin), (xmax, ymax) = net.getBBoxXY()
+
+    def bbox_filter(lon, lat):
+        x, y = net.convertLonLat2XY(lon, lat)
+        return (xmin <= x) & (x <= xmax) & (ymin <= y) & (y <= ymax)
+    return bbox_filter
+
+
+def filter_bbox(data, lon_col, lat_col, options):
+    if data.empty:
+        return data
+    if hasattr(options, 'bboxFilter'):
+        mask = options.bboxFilter(data[lon_col].to_numpy(), data[lat_col].to_numpy())
+        return data[mask]
+    if options.bbox:
+        bbox = options.bbox
+        if isinstance(bbox, str):
+            bbox = [float(coord) for coord in bbox.split(",")]
+        west, south, east, north = bbox
+        return data[(south <= data[lat_col]) & (data[lat_col] <= north) &
+                    (west <= data[lon_col]) & (data[lon_col] <= east)]
+    return data
 
 
 @benchmark
@@ -420,10 +470,7 @@ def filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times, veh_ca
         shapes['shape_pt_lon'] = shapes['shape_pt_lon'].astype(float)
         shapes['shape_pt_sequence'] = shapes['shape_pt_sequence'].astype(float)
 
-        shapes = shapes[(options.bbox[1] <= shapes['shape_pt_lat']) &
-                        (shapes['shape_pt_lat'] <= options.bbox[3]) &
-                        (options.bbox[0] <= shapes['shape_pt_lon']) &
-                        (shapes['shape_pt_lon'] <= options.bbox[2])]
+        shapes = filter_bbox(shapes, 'shape_pt_lon', 'shape_pt_lat', options)
 
     # merge gtfs data from stop_times / trips / routes / stops
     trips_routes = pd.merge(trips_on_day, routes, on='route_id', suffixes=('', '_route'))
@@ -448,10 +495,7 @@ def filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times, veh_ca
     gtfs_data = gtfs_data[keep_cols]
 
     # filter data inside SUMO net by stop location and shape
-    gtfs_data = gtfs_data[(options.bbox[1] <= gtfs_data['stop_lat']) &
-                          (gtfs_data['stop_lat'] <= options.bbox[3]) &
-                          (options.bbox[0] <= gtfs_data['stop_lon']) &
-                          (gtfs_data['stop_lon'] <= options.bbox[2])]
+    gtfs_data = filter_bbox(gtfs_data, 'stop_lon', 'stop_lat', options)
 
     # get list of trips with departure time to allow a sorted output
     trip_list = gtfs_data.loc[gtfs_data.groupby('trip_id').stop_sequence.idxmin()]
@@ -602,8 +646,8 @@ def joinBlocks(data):
 def get_merged_data(options):
     gtfsZip = zipfile.ZipFile(sumolib.openz(options.gtfs, mode="rb", tryGZip=False, printErrors=True))
     try:
-        routes, trips_on_day, shapes, stops, stop_times = import_gtfs(options, gtfsZip)
-        veh_cats = load_vehicle_categories(gtfsZip)
+        routes, trips_on_day, shapes, stops, stop_times, veh_cats = import_gtfs(
+            options, gtfsZip, include_vehicle_categories=True)
         if 'fare_stops.txt' in gtfsZip.namelist():
             zones = pd.read_csv(gtfsZip.open('fare_stops.txt'), dtype=str)
         else:
@@ -611,11 +655,10 @@ def get_merged_data(options):
     finally:
         gtfsZip.fp.close()
 
-    if options.bbox:
+    if options.bbox or hasattr(options, 'bboxFilter'):
         stops['stop_lat'] = stops['stop_lat'].astype(float)
         stops['stop_lon'] = stops['stop_lon'].astype(float)
-        stops = stops[(options.bbox[1] <= stops['stop_lat']) & (stops['stop_lat'] <= options.bbox[3]) &
-                      (options.bbox[0] <= stops['stop_lon']) & (stops['stop_lon'] <= options.bbox[2])]
+        stops = filter_bbox(stops, 'stop_lon', 'stop_lat', options)
     stop_times['arrival_time'] = stop_times['arrival_time'].map(time2sec)
     stop_times['departure_time'] = stop_times['departure_time'].map(time2sec)
 
