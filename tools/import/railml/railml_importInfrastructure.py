@@ -27,6 +27,7 @@ from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from datetime import datetime, timedelta
 from functools import lru_cache
+from tempfile import TemporaryDirectory
 import pyproj
 import math
 import re
@@ -41,7 +42,7 @@ if 'SUMO_HOME' in os.environ:
 import sumolib  # noqa
 import railml_common
 from sumolib.miscutils import euclidean
-from sumolib.xml import parse, quoteattr
+from sumolib.xml import parse, parse_fast, quoteattr
 import randomTrips
 
 NETCONVERT = sumolib.checkBinary('netconvert')
@@ -904,7 +905,7 @@ def writeParam(f, key, value):
 
 
 def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
-               speedChanges, splitIdOf, elementNames):
+               speedChanges, splitIdOf, elementNames, crossingRoadNodes):
     splits = []
     # switches and crossings are referenced as nodes by connections of other tracks
     nodeSplits = set()
@@ -1153,6 +1154,8 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
             origId = mergedCrossings.get(sId, sId)
             nodeA = "%s_sideA" % origId
             nodeB = "%s_sideB" % origId
+            if useGeo:
+                crossingRoadNodes[sId] = (nodeA, nodeB)
             ftmp.write('    <edge id="%s_roadA" from="%s" to="%s" allow="passenger"/>\n' % (sId, sId, nodeA))
             ftmp.write('    <edge id="-%s_roadA" from="%s" to="%s" allow="passenger"/>\n' % (sId, nodeA, sId))
             ftmp.write('    <edge id="%s_roadB" from="%s" to="%s" allow="passenger"/>\n' % (sId, sId, nodeB))
@@ -1282,7 +1285,7 @@ def interpolateTrackPosition(pos, positions, coords):
 
 @lru_cache(maxsize=None)
 def getVerticalCRS(code):
-    crs = pyproj.CRS.from_user_input(code)
+    crs = pyproj.CRS.from_user_input(int(code) if code.isdigit() else code)
     if not crs.is_vertical or crs.is_compound:
         raise ValueError("expected a vertical coordinate system")
     axis = crs.axis_info[0]
@@ -1513,6 +1516,7 @@ def main(options):
         nodeNames = dict()
         nodeNamePriorities = dict()
         allSplits = dict()  # sId -> coord
+        crossingRoadNodes = {}  # crossing split id -> two road stub node ids
         splitComponents = dict()  # sId -> merged ids
         trackSpeeds = dict()  # (track, 'up' | 'down') -> (first edge, has speed at start, speed at end)
         uncontrolledCons = []  # [(fromID, nodeID, toID), ...]
@@ -1684,7 +1688,7 @@ def main(options):
                 try:
                     splits = findSplits(options, track, posCoords, ftmp, fpoi, fnod,
                                         useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
-                                        speedChanges, splitIdOf, elementNames)
+                                        speedChanges, splitIdOf, elementNames, crossingRoadNodes)
                     if mileageChanges:
                         splitIDs = {pos: ids for pos, _, _, ids in splits}
                         for pos, change in mileageChanges.items():
@@ -2053,7 +2057,7 @@ def main(options):
         args += ["--junctions.limit-turn-speed", "-1"]
 
     subprocess.call(args + ["-C", options.basename + ".netccfg"])
-    subprocess.call(args)
+    buildStatus = subprocess.call(args)
 
     # call netconvert again: setting uncontrolled connections interferes with connection guessing otherwise
     args2 = [NETCONVERT, "-s", netTmp, "-o", options.net, "-x", options.con, "--no-warnings"]
@@ -2062,7 +2066,23 @@ def main(options):
         args2 += ["--remove-edges.explicit", ",".join(sorted(removedEdges))]
     if not useGeo:
         args2 += ["--junctions.limit-turn-speed", "-1"]
-    subprocess.call(args2)
+    roadElevations = {}
+    if buildStatus == 0 and crossingRoadNodes:
+        # Use the actual height of each split junction after netconvert places it on the rail shape.
+        for junction in parse_fast(netTmp, "junction", ["id", "z"], optional=True):
+            if junction.id in crossingRoadNodes and junction.z is not None:
+                roadElevations.update(dict.fromkeys(crossingRoadNodes[junction.id], junction.z))
+    if roadElevations:
+        with TemporaryDirectory() as tmpDir:
+            nodePatch = os.path.join(tmpDir, "crossing-roads.nod.xml")
+            with sumolib.openz(nodePatch, 'w') as patchFile:
+                sumolib.writeXMLHeader(patchFile, root="nodes")
+                for nodeID, z in roadElevations.items():
+                    patchFile.write('    <node id=%s z="%s"/>\n' % (quoteattr(nodeID), z))
+                patchFile.write("</nodes>\n")
+            subprocess.call(args2 + ["-n", nodePatch])
+    else:
+        subprocess.call(args2)
 
     if options.detectors:
         with sumolib.openz(options.det, 'w') as fdet:
