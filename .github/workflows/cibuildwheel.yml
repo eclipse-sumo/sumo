@@ -21,6 +21,7 @@ on:
 
 jobs:
   generate-matrix:
+    if: github.event_name != 'schedule' || github.repository == 'eclipse-sumo/sumo'
     uses: ./.github/workflows/generate-matrix.yml
     with:
       os: ${{ inputs.os }}
@@ -29,6 +30,7 @@ jobs:
   # building pure python wheels
   ###################
   pure-python-wheels:
+    if: github.event_name != 'schedule' || github.repository == 'eclipse-sumo/sumo'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -86,6 +88,8 @@ jobs:
         uses: compnerd/gha-setup-vsdevenv@v7
 
       - name: ccache
+        id: ccache
+        continue-on-error: ${{ startsWith(matrix.os, 'windows') }}
         uses: hendrikmuhs/ccache-action@v1.2
         with:
           key: wheel-${{ matrix.os }}-${{ matrix.manylinux }}
@@ -117,10 +121,12 @@ jobs:
         #   python tools/build_config/version.py --pep440 build_config/pyproject/eclipse-sumo.toml pyproject.toml
 
       - name: Building wheel eclipse-sumo
-        uses: pypa/cibuildwheel@v4.3.5
+        uses: pypa/cibuildwheel@v4.4.0
         env:
-          CIBW_ENVIRONMENT_LINUX: CCACHE_DIR=/host/home/runner/work/sumo/sumo/.ccache
-          CIBW_ENVIRONMENT_WINDOWS: CMAKE_GENERATOR=Ninja PATH="D:\\a\\sumo\\sumo\\bin;$PATH"
+          CIBW_ENVIRONMENT_LINUX: CCACHE_DIR=/host/home/runner/work/sumo/sumo/.ccache LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib64:$LD_LIBRARY_PATH
+          CIBW_ENVIRONMENT_WINDOWS: >-
+            CMAKE_GENERATOR=Ninja PATH="D:\\a\\sumo\\sumo\\bin;$PATH"
+            ${{ steps.ccache.outcome == 'failure' && 'SKBUILD_CMAKE_ARGS=-DCCACHE_SUPPORT=OFF' || '' }}
           CIBW_MANYLINUX_X86_64_IMAGE: ${{ matrix.manylinux }}
           CIBW_MANYLINUX_AARCH64_IMAGE: ${{ matrix.manylinux }}
 
@@ -135,7 +141,7 @@ jobs:
 
       - name: Building linux platform wheel sumo-data
         if: ${{ startsWith(matrix.os, 'ubuntu') }}
-        uses: pypa/cibuildwheel@v4.3.5
+        uses: pypa/cibuildwheel@v4.4.0
         env:
           # sumo-data only contains data files, so there is no need to build JuPedSim
           CIBW_ENVIRONMENT_LINUX: SKIP_JUPEDSIM=1
@@ -150,10 +156,12 @@ jobs:
         run: python tools/build_config/version.py --pep440 build_config/pyproject/libsumo.toml pyproject.toml
 
       - name: Building wheel libsumo
-        uses: pypa/cibuildwheel@v4.3.5
+        uses: pypa/cibuildwheel@v4.4.0
         env:
-          CIBW_ENVIRONMENT_LINUX: CCACHE_DIR=/host/home/runner/work/sumo/sumo/.ccache
-          CIBW_ENVIRONMENT_WINDOWS: CMAKE_GENERATOR=Ninja PATH="D:\\a\\sumo\\sumo\\bin;$PATH"
+          CIBW_ENVIRONMENT_LINUX: CCACHE_DIR=/host/home/runner/work/sumo/sumo/.ccache LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib64:$LD_LIBRARY_PATH
+          CIBW_ENVIRONMENT_WINDOWS: >-
+            CMAKE_GENERATOR=Ninja PATH="D:\\a\\sumo\\sumo\\bin;$PATH"
+            ${{ steps.ccache.outcome == 'failure' && 'SKBUILD_CMAKE_ARGS=-DCCACHE_SUPPORT=OFF' || '' }}
           CIBW_MANYLINUX_X86_64_IMAGE: ${{ matrix.manylinux }}
           CIBW_MANYLINUX_AARCH64_IMAGE: ${{ matrix.manylinux }}
           # CIBW_REPAIR_WHEEL_COMMAND: ""  # disable repair process to inspect the wheel
