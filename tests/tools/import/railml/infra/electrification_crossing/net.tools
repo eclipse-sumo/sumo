@@ -105,7 +105,7 @@
         <lane id="rail.150_0" index="0" allow="rail" speed="13.89" length="48.45" shape="153.54,29.52,99.21 201.84,28.19,100.50"/>
     </edge>
     <edge id="rail.50" from="power100_raisedCrossing" to="power150" priority="-1" type="None" length="50.00" bidi="-rail.50" distance="100.00">
-        <lane id="rail.50_0" index="0" allow="rail" speed="13.89" length="42.91" shape="109.55,30.73,98.03 150.54,29.60,99.13"/>
+        <lane id="rail.50_0" index="0" allow="rail rail_electric" speed="13.89" length="42.91" shape="109.55,30.73,98.03 150.54,29.60,99.13"/>
     </edge>
 
     <junction id="begin" type="dead_end" x="2.79" y="33.67" z="92.50" incLanes="-rail.100_0" intLanes="" shape="2.83,35.27,92.50 2.75,32.07,92.50 2.83,35.27,92.50 2.75,32.07,92.50"/>
