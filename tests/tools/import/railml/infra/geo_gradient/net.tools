@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-18T17:53:34.380614+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<!-- generated on 2026-12-18T17:52:52.192965+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -54,7 +54,7 @@
     <edge id="-rail" from="end" to="declaredGrade" priority="-1" type="None" routingType="0" length="99.90" grade="1.25" bidi="rail.100" distance="-200.00">
         <lane id="-rail_0" index="0" allow="rail" speed="13.89" length="99.90" shape="199.06,-0.00,100.50 99.53,2.74,96.50"/>
     </edge>
-    <edge id="-rail.100" from="declaredGrade" to="begin" priority="-1" type="None" routingType="0" length="99.90" grade="0.00" bidi="rail" distance="-100.00">
+    <edge id="-rail.100" from="declaredGrade" to="begin" priority="-1" type="None" routingType="0" length="99.90" bidi="rail" distance="-100.00">
         <lane id="-rail.100_0" index="0" allow="rail" speed="13.89" length="99.90" shape="99.53,2.74,96.50 0.00,5.47,92.50"/>
     </edge>
     <edge id="rail" from="begin" to="declaredGrade" priority="-1" type="None" routingType="4" length="99.90" bidi="-rail.100">

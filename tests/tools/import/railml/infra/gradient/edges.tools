@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-16 22:01:09.611973 by Eclipse SUMO railml_importInfrastructure.py v1.28.0
+<!-- generated on 2026-12-18 17:52:52.333326 by Eclipse SUMO railml_importInfrastructure.py v0.0.0
 <configuration>
     <output-basename value="out"/>
     <no-geo value="True"/>
@@ -20,6 +20,6 @@
         <split id="level" pos="800.0"  grade="1.5"/>
         <split id="downhill" pos="1500.0"  grade="-2.0"/>
         <split id="speed" pos="2000.0" />
-        <split id="uphill" pos="2500.0"  grade="0"/>
+        <split id="uphill" pos="2500.0"  grade="auto"/>
     </edge>
 </edges>
