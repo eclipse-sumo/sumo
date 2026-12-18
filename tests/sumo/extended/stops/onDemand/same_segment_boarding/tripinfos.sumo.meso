@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-18T17:55:19.063172+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+<!-- generated on 2026-12-18T17:52:54.557745+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -54,11 +54,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </personinfo>
     <tripinfo id="serving" depart="5.00" departLane="1to2_0" departPos="0.00" departSpeed="0.00" departDelay="0.00" arrival="70.00" arrivalLane="out_0" arrivalPos="100.00" arrivalSpeed="13.90" duration="65.00" routeLength="200.10" waitingTime="0.00" waitingCount="0" stopTime="50.00" timeLoss="50.00" rerouteNo="0" devices="tripinfo_serving person_serving" vType="car" speedFactor="1.00" vaporized=""/>
     <tripinfo id="skipping" depart="110.00" departLane="1to2_0" departPos="0.00" departSpeed="0.00" departDelay="0.00" arrival="125.00" arrivalLane="out_0" arrivalPos="100.00" arrivalSpeed="13.90" duration="15.00" routeLength="200.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_skipping" vType="car" speedFactor="1.00" vaporized=""/>
-    <tripinfo id="holding" depart="210.00" departLane="1to2_0" departPos="0.00" departSpeed="0.00" departDelay="0.00" arrival="300.00" arrivalLane="out_0" arrivalPos="100.00" arrivalSpeed="13.90" duration="90.00" routeLength="200.10" waitingTime="0.00" waitingCount="0" stopTime="75.00" timeLoss="75.00" rerouteNo="0" devices="tripinfo_holding" vType="car" speedFactor="1.00" vaporized=""/>
+    <personinfo id="late" depart="225.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="75.00" waitingTime="60.81" timeLoss="0.00" traveltime="14.19">
+        <ride waitingTime="60.81" vehicle="holding" depart="285.81" arrival="300.00" arrivalPos="100.00" duration="14.19" routeLength="200.00" timeLoss="0.00"/>
+    </personinfo>
+    <tripinfo id="holding" depart="210.00" departLane="1to2_0" departPos="0.00" departSpeed="0.00" departDelay="0.00" arrival="300.00" arrivalLane="out_0" arrivalPos="100.00" arrivalSpeed="13.90" duration="90.00" routeLength="200.10" waitingTime="0.00" waitingCount="0" stopTime="75.00" timeLoss="75.00" rerouteNo="0" devices="tripinfo_holding person_holding" vType="car" speedFactor="1.00" vaporized=""/>
     <personinfo id="denied" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="330.00" timeLoss="-1" traveltime="-1">
         <ride waitingTime="330.00" vehicle="NULL" depart="-1" arrival="-1" arrivalPos="-1" duration="-1" routeLength="-1" timeLoss="-1"/>
-    </personinfo>
-    <personinfo id="late" depart="225.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="105.00" timeLoss="-1" traveltime="-1">
-        <ride waitingTime="105.00" vehicle="NULL" depart="-1" arrival="-1" arrivalPos="-1" duration="-1" routeLength="-1" timeLoss="-1"/>
     </personinfo>
 </tripinfos>
