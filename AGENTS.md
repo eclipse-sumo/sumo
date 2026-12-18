@@ -37,6 +37,9 @@ Place regression fixtures in the affected application suite. Reuse an existing t
 Tests that are only relevant for mesosim are placed in `tests/sumo/meso`. All other meso tests are defined in `tests/sumo` and launched with the texttest
 variant `-a sumo.meso`. Place `options.sumo.meso` files in relevant test suites to activate additional meso options that are required (i.e. with `--meso-junction-control`).
 
+Tests for saving or loading simulation state should be placed in complex/state and use tests/complex/state/runner.py to run a first simulation pass for saving the state
+and a second pass for loading the state.
+
 For Python tools under `tests/tools`, follow the declarative TextTest paradigm with [toolrunner.py](tests/toolrunner.py) and [config.tools](tests/tools/config.tools): specify options and the target tool script (listed last) in `options.tools`, provide small static input files, and check expected results (`output.tools`, `errors.tools`, and collated files). Keep as little code as possible in tests. Do not add custom `runner.py` scripts to `tests/tools` unless testing `sumolib` as a Python library; reserve `tests/complex` for scenarios that require multiple application or tool calls or TraCI scripts.
 
 For tests selected by `complex.libsumo`, drive the simulation through `traci.start`, `traci.simulationStep`, and `traci.close`. The wheel job runs the binding in an isolated Python environment. Run tests that invoke the SUMO executable in the CLI wheel test shard.
@@ -59,9 +62,9 @@ Other useful test commands: `cd tests && ./runTests.sh -a sumo` (all simulation 
 - Break oversized issues and broad tasks into smaller, well-scoped issues and atomic, single-topic pull requests that can be reviewed and merged independently.
 - Keep standalone test-coverage additions and test-suite cleanups in dedicated test-only pull requests rather than combining them with functional code changes.
 - Structure pull requests that modify application or tool behavior into three commits as specified in [CONTRIBUTING.md](CONTRIBUTING.md):
-  1. One commit that adds the new test.
+  1. One commit that adds the new test (including the "old" outputs).
   2. One commit that modifies the source code.
-  3. One commit that updates the results of all affected tests.
+  3. One commit that updates the results of all affected tests and thereby shows the difference in behavior.
 - Use context-based rebasing on open pull requests. Rebasing and force-pushing clears completed CI check results, requires workflows to run again, and disrupts the review flow. Inspect upstream `main` changes first and rebase only when semantically needed, such as for merge conflicts, upstream changes that affect the touched code, interfaces, schemas, or expected test outputs, or an explicit maintainer request.
 - Link the relevant issue and report the reproduction and verification in the PR. Sign off the commits, complete the Eclipse Contributor Agreement, and allow maintainer edits.
 - Declare co-authorship on every commit by adding option `--trailer "Co-authored-by: <Agent Name> <email>"` (i.e. `--trailer "Co-authored-by: Claude <noreply@anthropic.com>"`)

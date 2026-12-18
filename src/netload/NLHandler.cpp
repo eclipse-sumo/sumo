@@ -496,6 +496,11 @@ NLHandler::beginEdgeParsing(const SUMOSAXAttributes& attrs) {
     const std::string bidi = attrs.getOpt<std::string>(SUMO_ATTR_BIDI, id.c_str(), ok, "");
     // get the kilometrage/mileage (for visualization and output)
     const double distance = attrs.getOpt<double>(SUMO_ATTR_DISTANCE, id.c_str(), ok, 0);
+    const double curvature = attrs.getOpt<double>(SUMO_ATTR_CURVATURE, id.c_str(), ok, 0);
+    if (ok && !std::isfinite(curvature)) {
+        WRITE_ERRORF(TL("Curvature for edge '%' must be finite."), id);
+        ok = false;
+    }
 
     if (!ok) {
         myCurrentIsBroken = true;
@@ -503,7 +508,7 @@ NLHandler::beginEdgeParsing(const SUMOSAXAttributes& attrs) {
     }
     //
     try {
-        myEdgeControlBuilder.beginEdgeParsing(id, func, streetName, edgeType, routingType, priority, bidi, distance);
+        myEdgeControlBuilder.beginEdgeParsing(id, func, streetName, edgeType, routingType, priority, bidi, distance, curvature);
     } catch (InvalidArgument& e) {
         WRITE_ERROR(e.what());
         myCurrentIsBroken = true;
@@ -1511,7 +1516,24 @@ NLHandler::addConnection(const SUMOSAXAttributes& attrs) {
         } else {
             length = fromLane->getShape()[-1].distanceTo(toLane->getShape()[0]);
         }
-        myCurrentLink = new MSLink(fromLane, toLane, via, dir, state, length, foeVisibilityDistance, keepClear, logic, tlLinkIdx, indirect);
+        SVCPermissions permissions = via != nullptr ? via->getPermissions() : (fromLane->getPermissions() & toLane->getPermissions());
+        SVCPermissions custom = SVCAll;
+        const std::string allow = attrs.getOpt<std::string>(SUMO_ATTR_ALLOW, nullptr, ok, "", false);
+        const std::string disallow = attrs.getOpt<std::string>(SUMO_ATTR_DISALLOW, nullptr, ok, "");
+        custom = parseVehicleClasses(allow, disallow, myNetworkVersion);
+        if (custom != SVCAll) {
+            myNet.setPermissionsFound();
+            permissions = custom;
+        }
+        const double customSpeed = via == nullptr ? attrs.getOpt<double>(SUMO_ATTR_SPEED, nullptr, ok, -1.) : -1.;
+        if (!ok) {
+            return;
+        }
+        if (customSpeed >= 0.) {
+            myNet.setCustomLinkSpeedsFound();
+        }
+        myCurrentLink = new MSLink(fromLane, toLane, via, dir, state, length, customSpeed, foeVisibilityDistance,
+                                   keepClear, logic, tlLinkIdx, indirect, permissions);
         if (via != nullptr) {
             via->addIncomingLane(fromLane, myCurrentLink);
         } else {
