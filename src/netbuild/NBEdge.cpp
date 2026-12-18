@@ -3878,7 +3878,11 @@ NBEdge::moveOutgoingConnectionsFrom(NBEdge* e, int laneOff) {
     for (int i = 0; i < lanes; i++) {
         for (const NBEdge::Connection& el : e->getConnectionsFromLane(i)) {
             assert(el.tlID == "");
-            addLane2LaneConnection(i + laneOff, el.toEdge, el.toLane, Lane2LaneInfoType::COMPUTED);
+            addLane2LaneConnection(i + laneOff, el.toEdge, el.toLane, Lane2LaneInfoType::COMPUTED,
+                                  false, false, KEEPCLEAR_UNSPECIFIED, UNSPECIFIED_CONTPOS,
+                                  UNSPECIFIED_VISIBILITY_DISTANCE, UNSPECIFIED_SPEED, UNSPECIFIED_FRICTION,
+                                  myDefaultConnectionLength, PositionVector::EMPTY,
+                                  UNSPECIFIED_CONNECTION_UNCONTROLLED, el.permissions);
         }
     }
 }
