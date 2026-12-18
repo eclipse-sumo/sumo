@@ -100,7 +100,8 @@ case "$ID" in
             rm -f $FOX_VERSION.zip
         fi
         cd fox-$FOX_VERSION
-        ./configure --disable-static --enable-shared
+        # libtool and the FOX makefiles honour CC / CXX, so ccache can be used as a compiler prefix
+        ./configure --disable-static --enable-shared CC="ccache ${CC:-gcc}" CXX="ccache ${CXX:-g++}"
         make -j$(nproc)
         make install
         cd ..
