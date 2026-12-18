@@ -145,7 +145,8 @@ GNEPythonTool::getCommandFilename(const std::string& filename, bool relativePath
         if (!error) {
             const auto relative = std::filesystem::u8path(filename).lexically_relative(directory);
             if (!relative.empty() && relative != "." && std::find(relative.begin(), relative.end(), "..") == relative.end()) {
-                value = relative.generic_u8string();
+                const auto relativeUtf8 = relative.generic_u8string();
+                value.assign(reinterpret_cast<const char*>(relativeUtf8.data()), relativeUtf8.size());
                 // A relative filename must not become an option or a special output destination.
                 if (value.front() == '-' || isSpecialToolPath(value)) {
                     value = "./" + value;
