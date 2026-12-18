@@ -178,25 +178,25 @@ if (SWIG_FOUND)
                 DEPENDS libsumo.i libsumo_typemap.i ${LIBSUMO_HEADERS}
                 COMMENT "Cleaning SWIG libsumo java output directory")
             set(SWIG_MODULE_libsumojni_EXTRA_DEPS ${SWIG_CLEAN_STAMP})
-            SWIG_ADD_LIBRARY(libsumojni LANGUAGE java SOURCES libsumo.i)
             if ((GNU_COMPILER OR CLANG_COMPILER) AND NOT APPLE)
-                set_source_files_properties(${swig_generated_file_fullname} PROPERTIES COMPILE_FLAGS "-Wno-strict-aliasing")
+                set_property(SOURCE libsumo.i PROPERTY GENERATED_COMPILE_OPTIONS "-Wno-strict-aliasing")
             endif()
+            SWIG_ADD_LIBRARY(libsumojni LANGUAGE java SOURCES libsumo.i)
             target_link_libraries(libsumojni ${sumo_link_libraries})
             if (MVN_EXECUTABLE)
-                set(MAVEN_PACKAGE_STAMP "${CMAKE_CURRENT_BINARY_DIR}/libsumo-jar.stamp")
-                add_custom_command(OUTPUT "${MAVEN_PACKAGE_STAMP}"
+                add_custom_target(libsumo-jar
                     COMMAND ${Python_EXECUTABLE} ${SUMO_TOOLS_DIR}/traci/rebuildConstants.py -o java/Constants.java -j org.eclipse.sumo.libsumo.Constants
                     COMMAND ${CMAKE_COMMAND} -E ${remove_command} src/main/java/org/eclipse/sumo/libsumo
                     COMMAND ${CMAKE_COMMAND} -E make_directory src/main/java/org/eclipse/sumo/libsumo
                     COMMAND ${CMAKE_COMMAND} -E copy_directory java src/main/java/org/eclipse/sumo/libsumo
                     COMMAND ${Python_EXECUTABLE} ${SUMO_TOOLS_DIR}/build_config/pom.py libsumo $<TARGET_FILE_DIR:libsumojni>
-                    COMMAND ${MVN_COMMAND_PREFIX} ${MVN_EXECUTABLE} ${MVN_REPO} ${MVN_OPTS} --batch-mode package source:jar
-                    COMMAND ${CMAKE_COMMAND} -E touch "${MAVEN_PACKAGE_STAMP}"
-                    DEPENDS libsumojni
+                    COMMAND ${CMAKE_COMMAND} "-DMAVEN_LOCK_FILE=${CMAKE_BINARY_DIR}/maven-packaging.lock" "-DMAVEN_JAVA_HOME=${JAVA_HOME}"
+                        -P "${CMAKE_SOURCE_DIR}/build_config/cmake_modules/RunMaven.cmake" --
+                        ${MVN_EXECUTABLE} ${MVN_REPO} ${MVN_OPTS} --batch-mode package source:jar
                     WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+                    VERBATIM
                 )
-                add_custom_target(libsumo-jar DEPENDS "${MAVEN_PACKAGE_STAMP}")
+                add_dependencies(libsumo-jar libsumojni)
                 set_target_properties(libsumo-jar PROPERTIES EXCLUDE_FROM_DEFAULT_BUILD TRUE FOLDER "java")
             else()
                 message(WARNING "Could not build libsumo jar, maven was not found.")
@@ -214,10 +214,10 @@ if (SWIG_FOUND)
         endif()
         set(CMAKE_SWIG_OUTDIR ${CMAKE_CURRENT_BINARY_DIR}/${CS_NAMESPACE})
         set(SWIG_MODULE_libsumocs_EXTRA_DEPS ${LIBSUMO_HEADERS} libsumo_typemap.i)
-        SWIG_ADD_LIBRARY(libsumocs LANGUAGE CSharp SOURCES libsumo.i)
         if ((GNU_COMPILER OR CLANG_COMPILER) AND NOT APPLE)
-            set_source_files_properties(${swig_generated_file_fullname} PROPERTIES COMPILE_FLAGS "-Wno-strict-aliasing")
+            set_property(SOURCE libsumo.i PROPERTY GENERATED_COMPILE_OPTIONS "-Wno-strict-aliasing")
         endif()
+        SWIG_ADD_LIBRARY(libsumocs LANGUAGE CSharp SOURCES libsumo.i)
         target_link_libraries(libsumocs ${sumo_link_libraries})
         ADD_CUSTOM_COMMAND(TARGET libsumocs POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E tar "cf" "$<TARGET_FILE_DIR:libsumocs>/libsumocs-sources.zip" --format=zip "${CS_NAMESPACE}"

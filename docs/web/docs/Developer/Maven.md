@@ -14,6 +14,8 @@ The default CMake build compiles the native JNI libraries when CMake finds SWIG 
 cmake --build build --target libsumo-jar libtraci-jar
 ```
 
+The explicit targets run Maven even when the JNI libraries are up to date. This recreates missing archives and incorporates changes to the packaging scripts.
+
 ## Pulling Artifacts
 
 You can decide, if you want to use *release* or *snapshot* builds of `libsumo` or `libtraci`.

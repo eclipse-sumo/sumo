@@ -81,30 +81,30 @@ if (SWIG_FOUND)
                 DEPENDS libtraci.i ../libsumo/libsumo_typemap.i ${libtraci_HEADERS}
                 COMMENT "Cleaning SWIG libtraci java output directory")
             set(SWIG_MODULE_libtracijni_EXTRA_DEPS ${SWIG_CLEAN_STAMP})
+            if ((GNU_COMPILER OR CLANG_COMPILER) AND NOT APPLE)
+                set_property(SOURCE libtraci.i PROPERTY GENERATED_COMPILE_OPTIONS "-Wno-strict-aliasing")
+            endif()
             SWIG_ADD_LIBRARY(libtracijni LANGUAGE java SOURCES libtraci.i)
             if ((GNU_COMPILER OR CLANG_COMPILER) AND NOT APPLE)
-                set_source_files_properties(${swig_generated_file_fullname} PROPERTIES COMPILE_FLAGS "-Wno-strict-aliasing")
                 target_link_libraries(libtracijni -Wl,--whole-archive libtracistatic ${libtcpip} -Wl,--no-whole-archive)
             else()
                 target_link_libraries(libtracijni libtracistatic ${libtcpip})
             endif()
             if (MVN_EXECUTABLE)
-                set(MAVEN_PACKAGE_STAMP "${CMAKE_CURRENT_BINARY_DIR}/libtraci-jar.stamp")
-                add_custom_command(OUTPUT "${MAVEN_PACKAGE_STAMP}"
+                add_custom_target(libtraci-jar
                     COMMAND ${Python_EXECUTABLE} ${SUMO_TOOLS_DIR}/traci/rebuildConstants.py -o java/Constants.java -j org.eclipse.sumo.libtraci.Constants
                     COMMAND ${CMAKE_COMMAND} -E ${remove_command} src/main/java/org/eclipse/sumo/libtraci
                     COMMAND ${CMAKE_COMMAND} -E make_directory src/main/java/org/eclipse/sumo/libtraci
                     COMMAND ${CMAKE_COMMAND} -E copy_directory java src/main/java/org/eclipse/sumo/libtraci
                     COMMAND ${Python_EXECUTABLE} ${SUMO_TOOLS_DIR}/build_config/pom.py libtraci $<TARGET_FILE_DIR:libtracijni>
-                    COMMAND ${MVN_COMMAND_PREFIX} ${MVN_EXECUTABLE} ${MVN_REPO} ${MVN_OPTS} --batch-mode package source:jar
-                    COMMAND ${CMAKE_COMMAND} -E touch "${MAVEN_PACKAGE_STAMP}"
-                    DEPENDS libtracijni
+                    COMMAND ${CMAKE_COMMAND} "-DMAVEN_LOCK_FILE=${CMAKE_BINARY_DIR}/maven-packaging.lock" "-DMAVEN_JAVA_HOME=${JAVA_HOME}"
+                        -P "${CMAKE_SOURCE_DIR}/build_config/cmake_modules/RunMaven.cmake" --
+                        ${MVN_EXECUTABLE} ${MVN_REPO} ${MVN_OPTS} --batch-mode package source:jar
                     WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+                    VERBATIM
                 )
-                add_custom_target(libtraci-jar DEPENDS "${MAVEN_PACKAGE_STAMP}")
+                add_dependencies(libtraci-jar libtracijni)
                 set_target_properties(libtraci-jar PROPERTIES EXCLUDE_FROM_DEFAULT_BUILD TRUE FOLDER "java")
-                # this dependency avoids concurrent maven access to the repo
-                add_dependencies(libtraci-jar libsumo-jar)
             else()
                 message(WARNING "Could not build libtraci jar, maven was not found.")
             endif()
@@ -118,9 +118,11 @@ if (SWIG_FOUND)
         set(CMAKE_SWIG_FLAGS -namespace ${CS_NAMESPACE})
         set(CMAKE_SWIG_OUTDIR ${CMAKE_CURRENT_BINARY_DIR}/${CS_NAMESPACE})
         set(SWIG_MODULE_libtracics_EXTRA_DEPS ${libtraci_HEADERS} ../libsumo/libsumo_typemap.i)
+        if ((GNU_COMPILER OR CLANG_COMPILER) AND NOT APPLE)
+            set_property(SOURCE libtraci.i PROPERTY GENERATED_COMPILE_OPTIONS "-Wno-strict-aliasing")
+        endif()
         SWIG_ADD_LIBRARY(libtracics LANGUAGE CSharp SOURCES libtraci.i)
         if ((GNU_COMPILER OR CLANG_COMPILER) AND NOT APPLE)
-            set_source_files_properties(${swig_generated_file_fullname} PROPERTIES COMPILE_FLAGS "-Wno-strict-aliasing")
             target_link_libraries(libtracics -Wl,--whole-archive libtracistatic ${libtcpip} -Wl,--no-whole-archive)
         else()
             target_link_libraries(libtracics libtracistatic ${libtcpip})
