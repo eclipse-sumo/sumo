@@ -23,7 +23,7 @@
 #include <netedit/GNEApplicationWindow.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringTokenizer.h>
-#include <utils/foxtools/MFXLabelTooltip.h>
+#include <utils/gui/foxwidgets/MFXLabelTooltip.h>
 #include <utils/gui/div/GUIDesigns.h>
 
 #include "GNEOptionsEditorRow.h"
