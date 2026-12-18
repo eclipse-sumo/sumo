@@ -57,3 +57,5 @@ analyze_pedestrian_jam
 
 # Copy of analyze_pedestrian_jam
 analyze_teleports
+
+netdumpdiff

@@ -1,0 +1,2 @@
+ResourceWarning: unclosed output file
+  weights1.write(options)
