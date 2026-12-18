@@ -1278,7 +1278,8 @@ def getTrackEquipment(track):
         ocs = track.ocsElements[0]
         for group, kind in (("trainDetectionElements", "trainDetector"),
                             ("trainDetectionElements", "trackCircuitBorder"),
-                            ("balises", "balise"), ("derailers", "derailer")):
+                            ("balises", "balise"), ("derailers", "derailer"),
+                            ("stopPosts", "stopPost")):
             collection = getattr(ocs, group)
             if collection:
                 for element in getattr(collection[0], kind) or []:
@@ -1321,8 +1322,16 @@ def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale)
             coord = getLonLat(element.geoCoord[0])
         elif vis is not None:
             coord = vis.get(element.id, coord)
-        fpoi.write('    <poi %s %s="%s" %s="%s" %s%s/>\n' %
-                   (attrs, poiAttrs[0], coord[0], poiAttrs[1], coord[1], markerStyle(kind), name))
+        params = [('trainLength', getattr(element, "trainLength", None))] if kind == "stopPost" else []
+        if any(value is not None for _, value in params):
+            fpoi.write('    <poi %s %s="%s" %s="%s" %s%s>\n' %
+                       (attrs, poiAttrs[0], coord[0], poiAttrs[1], coord[1], markerStyle(kind), name))
+            for key, value in params:
+                writeParam(fpoi, key, value)
+            fpoi.write('    </poi>\n')
+        else:
+            fpoi.write('    <poi %s %s="%s" %s="%s" %s%s/>\n' %
+                       (attrs, poiAttrs[0], coord[0], poiAttrs[1], coord[1], markerStyle(kind), name))
 
 
 def formatSpeed(speed):

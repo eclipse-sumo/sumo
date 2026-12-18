@@ -18,4 +18,7 @@
     <poi id="border" type="trackCircuitBorder" lon="13.403" lat="52.5" color="128,255,128" width="1.5" height="1.5" layer="10.2"/>
     <poi id="balise" type="balise" lon="13.404" lat="52.5005" color="128,128,255" width="2.5" height="2.5" layer="10.1"/>
     <poi id="derailer" type="derailer" lon="13.406" lat="52.502" color="255,0,0" width="3" height="3" layer="10.0"/>
+    <poi id="stopPost" type="stopPost" lon="13.401875" lat="52.5" color="0,128,255" width="3" height="3" layer="10">
+        <param key="trainLength" value="200"/>
+    </poi>
 </additional>
