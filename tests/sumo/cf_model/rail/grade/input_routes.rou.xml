@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vType id="RB628" vClass="rail" carFollowModel="Rail" trainType="RB628"/>
+    <vehicle id="uphill" type="RB628" depart="0" departSpeed="0"><route edges="uphill"/></vehicle>
+    <vehicle id="level" type="RB628" depart="0" departSpeed="0"><route edges="level"/></vehicle>
+    <vehicle id="downhill" type="RB628" depart="0" departSpeed="0"><route edges="downhill"/></vehicle>
+    <vehicle id="ungraded" type="RB628" depart="0" departSpeed="0"><route edges="ungraded"/></vehicle>
+</routes>
