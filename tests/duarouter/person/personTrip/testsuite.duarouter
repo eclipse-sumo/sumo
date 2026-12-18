@@ -236,3 +236,6 @@ errors
 
 # test for #17961
 pt_looped_dedup
+
+# Only use services with an allowed origin and destination, including a through-only stop.
+passenger_classes
