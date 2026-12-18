@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: sumo\n"
 "Report-Msgid-Bugs-To: sumo-dev@eclipse.org\n"
 "POT-Creation-Date: 2026-12-02 16:54+0100\n"
-"PO-Revision-Date: 2026-11-10 18:15+0000\n"
+"PO-Revision-Date: 2026-12-11 20:07+0000\n"
 "Last-Translator: Mirko Barthauer <m-kro@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/eclipse-sumo/"
 "sumo-gui-netedit/it/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: src/gui/GUIApplicationWindow.cpp:334
 #: src/netedit/GNEApplicationWindow.cpp:600
@@ -584,12 +584,12 @@ msgstr "Mostra / nasconde la finestra di messaggi."
 #: src/gui/GUIApplicationWindow.cpp:705
 #: src/netedit/GNEApplicationWindowHelper.cpp:2171
 msgid "Toggle Message Window and Status Line"
-msgstr ""
+msgstr "Mostra/nascondi la finestra di messaggi e la barra di stato"
 
 #: src/gui/GUIApplicationWindow.cpp:705
 #: src/netedit/GNEApplicationWindowHelper.cpp:2171
 msgid "Show or hide both the Message Window and the Status Line."
-msgstr ""
+msgstr "Mostra o nascondi sia la finestra di messaggi che la barra di stato."
 
 #: src/gui/GUIApplicationWindow.cpp:707
 msgid "Show Simulation Time"
@@ -667,12 +667,12 @@ msgstr "Va al dialogo feedback."
 
 #: src/gui/GUIApplicationWindow.cpp:733
 msgid "&News"
-msgstr ""
+msgstr "&Notizie"
 
 #: src/gui/GUIApplicationWindow.cpp:733
 #: src/netedit/GNEApplicationWindowHelper.cpp:2202
 msgid "Show the latest SUMO news."
-msgstr ""
+msgstr "Mostra le ultime notizie di SUMO."
 
 #: src/gui/GUIApplicationWindow.cpp:736
 msgid "&About"
@@ -738,12 +738,12 @@ msgstr ""
 #: src/gui/GUIApplicationWindow.cpp:834
 #: src/utils/gui/windows/GUIGlChildWindow.cpp:140
 msgid "Toggle View Tooltips"
-msgstr ""
+msgstr "Mostra/nascondi descrizioni emergenti"
 
 #: src/gui/GUIApplicationWindow.cpp:834
 #: src/utils/gui/windows/GUIGlChildWindow.cpp:140
 msgid "Toggles whether tooltips in the view shall be shown."
-msgstr ""
+msgstr "Alterna tra mostrare e nascondere le descrizioni emergenti."
 
 #: src/gui/GUIApplicationWindow.cpp:840
 #: src/netedit/dialogs/options/GNEOptionsEditor.cpp:79
@@ -4003,7 +4003,7 @@ msgstr "Mostra sfere semaforiche sopra gli incroci"
 #: src/netedit/GNEApplicationWindowHelper.cpp:942
 #: src/netedit/GNEViewNetHelper.cpp:2831
 msgid "Show polygon symbols"
-msgstr ""
+msgstr "Mostra simboli di poligoni"
 
 #: src/netedit/GNEApplicationWindowHelper.cpp:948
 msgid "Draw filled walkingareas"

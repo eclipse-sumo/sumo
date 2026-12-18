@@ -901,6 +901,55 @@ MSTriggeredRerouter::getUserProbability() const {
 
 
 double
+MSTriggeredRerouter::getRouteProbability(SUMOTime time, const std::string& routeID) const {
+    for (const RerouteInterval& ri : myIntervals) {
+        if (ri.begin <= time && ri.end > time) {
+            const std::vector<ConstMSRoutePtr>& vals = ri.routeProbs.getVals();
+            const std::vector<double>& probs = ri.routeProbs.getProbs();
+            for (int i = 0; i < (int)vals.size(); i++) {
+                if (vals[i]->getID() == routeID) {
+                    return probs[i];
+                }
+            }
+        }
+    }
+    return -1.;
+}
+
+
+bool
+MSTriggeredRerouter::setRouteProbability(SUMOTime time, ConstMSRoutePtr route, double prob) {
+    RerouteInterval* activeRouteInterval = nullptr;
+    RerouteInterval* firstActiveInterval = nullptr;
+    for (RerouteInterval& ri : myIntervals) {
+        if (ri.begin <= time && ri.end > time) {
+            if (firstActiveInterval == nullptr) {
+                firstActiveInterval = &ri;
+            }
+            const std::vector<ConstMSRoutePtr>& vals = ri.routeProbs.getVals();
+            if (!vals.empty()) {
+                if (activeRouteInterval == nullptr) {
+                    activeRouteInterval = &ri;
+                }
+                for (const ConstMSRoutePtr& cand : vals) {
+                    if (cand == route) {
+                        ri.routeProbs.setProb(route, prob);
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    RerouteInterval* target = activeRouteInterval != nullptr ? activeRouteInterval : firstActiveInterval;
+    if (target == nullptr) {
+        return false;
+    }
+    target->routeProbs.setProb(route, prob);
+    return true;
+}
+
+
+double
 MSTriggeredRerouter::getStoppingPlaceOccupancy(MSStoppingPlace* sp, const SUMOVehicle* veh) {
     return (sp->getElement() == SUMO_TAG_PARKING_AREA
             ? (double)dynamic_cast<MSParkingArea*>(sp)->getOccupancyIncludingRemoteReservations(veh)
