@@ -1750,9 +1750,9 @@ def main(options):
                 gradesDown = {}
                 downStartGrade = None
                 for pos, grade in sorted(gradesUp.items()):
-                    # Reverse travel enters the preceding interval. Reset to the
-                    # flat layout grade where the track has no declared slope.
-                    gradesDown[pos] = downStartGrade if downStartGrade is not None else 0
+                    # Reverse travel enters the preceding interval.
+                    if pos > startOffset:
+                        gradesDown[pos] = "auto" if downStartGrade is None else downStartGrade
                     downStartGrade = -grade if grade != 0 else 0
                 try:
                     splits = findSplits(options, track, posCoords, ftmp, fpoi, fnod,
