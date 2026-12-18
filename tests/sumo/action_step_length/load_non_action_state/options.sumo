@@ -1,0 +1,4 @@
+{CLEAR --step-length=0.1} --step-length 0.2
+--net-file net.net.xml --load-state input_state.xml --end 6.6
+--no-step-log --no-duration-log
+--fcd-output fcd.xml --fcd-output.attributes lane,pos,speed

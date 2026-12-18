@@ -8,3 +8,6 @@ CF_dynamics
 # Tests sublane scenarios in conjunction with actionstep > simstep
 Sublane
 bugs
+
+# Resume between action steps with pending junction approaches
+load_non_action_state

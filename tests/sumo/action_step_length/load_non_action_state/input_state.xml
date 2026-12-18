@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<snapshot type="micro" version="v1.29.0-0000000000" time="4.40" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+    <route id="chain" state="1" edges="e0 e1 e2 e3 e4 e5 e6 e7"/>
+    <route id="side" state="1" edges="x y"/>
+    <delay number="4" begin="4" end="0" depart="0.20" time="0.00" speedFactor="1.08" decel="4.50"/>
+    <vType id="car" maxSpeed="18.00" speedFactor="normc(1.00,0.10,0.20,2.00)" actionStepLength="2.00" sigma="0" tau="2.2"/>
+    <vType id="long" length="9.00" maxSpeed="18.00" speedFactor="normc(1.00,0.10,0.20,2.00)" actionStepLength="2.00" sigma="0" tau="2.2"/>
+    <vehicle id="lead" type="long" depart="0.00" departLane="1" departSpeed="8.00" route="chain" distance="50.10 0" speedFactor="1.0600" state="2070 0 1 9.10 0 1.72 4200 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="3.62 44.72 1.63" speed="7.69 8.59" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="12297.00" lcState2="0 0 0 117301934 0">
+        <stop lane="e5_1" endPos="14.00" duration="3.00"/>
+    </vehicle>
+    <vehicle id="ego" type="car" depart="0.50" departLane="0" departSpeed="8.00" route="chain" distance="0.00 0" speedFactor="0.9383" state="2070 600 0 5.10 0 1.20 2800 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="45.31 40.31 2.15" speed="10.56 10.89" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="8704.00" lcState2="0 0 0 128702812 0"/>
+    <vehicle id="foe" type="car" depart="1.00" departSpeed="5.00" route="side" distance="27.80 0" speedFactor="1.0104" state="2066 1000 0 5.10 0 0.83 3200 0 0 0 3800 3800 3800" pos="5.43 0.43 2.25" speed="11.35 11.16" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0"/>
+    <vehicle id="follower" type="car" depart="3.00" departLane="0" departSpeed="8.00" route="chain" distance="0.00 0" speedFactor="1.0827" state="2070 3000 0 5.10 0 0.59 3200 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="15.86 10.86 1.95" speed="9.94 9.61" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="512.00" lcState2="811005 0 0 83225680 0"/>
+    <lane id=":n1_0_0">
+        <link to="e1_0">
+            <approaching id="ego" arrivalTime="4354" arrivalSpeed="13.59" departSpeed="13.59" request="1" arrivalSpeedBraking="14.88" waitingTime="0" distance="23.80"/>
+            <approaching id="follower" arrivalTime="8390" arrivalSpeed="8.35" departSpeed="8.35" request="1" arrivalSpeedBraking="0.00" waitingTime="0" distance="45.00"/>
+        </link>
+    </lane>
+    <lane id=":n2_0_0">
+        <link to="e2_0">
+            <approaching id="ego" arrivalTime="4729" arrivalSpeed="13.59" departSpeed="13.59" request="1" arrivalSpeedBraking="13.25" waitingTime="0" distance="28.90"/>
+            <approaching id="follower" arrivalTime="9000" arrivalSpeed="8.35" departSpeed="8.35" request="1" arrivalSpeedBraking="0.00" waitingTime="0" distance="50.10"/>
+        </link>
+    </lane>
+    <lane id=":n2_0_1">
+        <link to="e2_1">
+            <approaching id="lead" arrivalTime="4346" arrivalSpeed="9.14" departSpeed="9.14" request="1" arrivalSpeedBraking="14.70" waitingTime="0" distance="3.11"/>
+        </link>
+    </lane>
+    <lane id=":n3_0_0">
+        <link to="e3_0">
+            <approaching id="ego" arrivalTime="5104" arrivalSpeed="13.59" departSpeed="13.59" request="1" arrivalSpeedBraking="11.38" waitingTime="0" distance="34.00"/>
+            <approaching id="follower" arrivalTime="9611" arrivalSpeed="8.35" departSpeed="8.35" request="1" arrivalSpeedBraking="0.00" waitingTime="0" distance="55.20"/>
+        </link>
+    </lane>
+    <lane id=":n3_0_1">
+        <link to="e3_1">
+            <approaching id="lead" arrivalTime="4904" arrivalSpeed="9.14" departSpeed="9.14" request="1" arrivalSpeedBraking="13.04" waitingTime="0" distance="8.21"/>
+        </link>
+    </lane>
+    <lane id=":n4_0_0">
+        <vehicles value="foe"/>
+        <link to="y_0">
+            <approaching id="foe" arrivalTime="4865" arrivalSpeed="12.12" departSpeed="10.97" request="1" arrivalSpeedBraking="10.44" waitingTime="0" distance="21.90"/>
+        </link>
+    </lane>
+    <lane id="e0_0">
+        <vehicles value="follower ego"/>
+    </lane>
+    <lane id="e1_1">
+        <vehicles value="lead"/>
+    </lane>
+    <tlLogic id="n4" programID="0" phase="0" duration="4400" until="6000" cycleTime="4400" active="1"/>
+</snapshot>
