@@ -164,6 +164,11 @@ public:
         return getTravelTime(trip, time);
     }
 
+    /// @brief Distinguish different access patterns of the same public transport line.
+    virtual int getPTPattern() const {
+        return -1;
+    }
+
     /// @brief get intended vehicle id and departure time of next public transport ride
     virtual inline double getIntended(const double /* time */, std::string& /* intended */) const {
         return 0.;
