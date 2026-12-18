@@ -26,8 +26,13 @@
       </track>
       <track id="branchOut" mainDir="none">
         <trackTopology>
-          <trackBegin id="branchOutBegin" pos="0" absPos="600"><connection id="branchOutRef" ref="facingRef"/></trackBegin>
+          <trackBegin id="branchOutBegin" pos="0" absPos="600"><openEnd id="branchOutOpen"/></trackBegin>
           <trackEnd id="branchOutEnd" pos="400" absPos="1000"><bufferStop id="branchOutBuffer"/></trackEnd>
+          <connections>
+            <switch id="reverseFacing" pos="0" absPos="600" trackContinueCourse="straight">
+              <connection id="branchOutRef" ref="facingRef" orientation="incoming" course="straight" maxSpeed="54"/>
+            </switch>
+          </connections>
         </trackTopology>
       </track>
       <track id="branchIn" mainDir="none">
@@ -38,8 +43,13 @@
       </track>
       <track id="continuation" mainDir="none">
         <trackTopology>
-          <trackBegin id="continuationBegin" pos="0" absPos="1200"><connection id="continuationRef" ref="throughRef"/></trackBegin>
+          <trackBegin id="continuationBegin" pos="0" absPos="1200"><openEnd id="continuationOpen"/></trackBegin>
           <trackEnd id="continuationEnd" pos="400" absPos="1600"><bufferStop id="continuationBuffer"/></trackEnd>
+          <connections>
+            <switch id="reverseThrough" pos="0" absPos="1200" trackContinueCourse="straight">
+              <connection id="continuationRef" ref="throughRef" orientation="incoming" course="straight" maxSpeed="63"/>
+            </switch>
+          </connections>
         </trackTopology>
       </track>
     </tracks>
