@@ -130,6 +130,126 @@ SUMO_DECEL = {
     'aircraft': '4.5',
 }
 
+RAIL_SERVICES = ('high_speed', 'long_distance', 'regional', 'commuter')
+RELATED_RAIL_SERVICES = {
+    'high_speed': frozenset(['long_distance']),
+    'long_distance': frozenset(['high_speed']),
+}
+GTFS_ROUTE_TYPE_RAIL_SERVICE = {
+    '101': 'high_speed',
+    '102': 'long_distance',
+    '103': 'long_distance',
+    '104': 'long_distance',
+    '105': 'long_distance',
+    '106': 'regional',
+    '107': 'regional',
+    '109': 'commuter',
+    '401': 'commuter',
+    '403': 'commuter',
+    '404': 'commuter',
+    'ICE': 'high_speed',
+    'IC': 'long_distance',
+    'EC': 'long_distance',
+    'NJ': 'long_distance',
+    'IRX': 'long_distance',
+    'DPF': 'long_distance',
+    'RE': 'regional',
+    'RB': 'regional',
+    'DPN': 'regional',
+    's': 'commuter',
+}
+_RAIL_SERVICE_KEYWORD_PATTERNS = (
+    ('high_speed', re.compile(r'(?:^|[^a-z0-9])(high[-_ ]?speed|schnellfahr)(?:$|[^a-z0-9])', re.IGNORECASE)),
+    ('long_distance', re.compile(
+        r'(?:^|[^a-z0-9])(long[-_ ]?distance|intercity|fernverkehr|nightjet|sleeper)(?:$|[^a-z0-9])', re.IGNORECASE)),
+    ('commuter', re.compile(r'(?:^|[^a-z0-9])(commuter|suburban|s[-_ ]?bahn)(?:$|[^a-z0-9])', re.IGNORECASE)),
+    ('regional', re.compile(r'(?:^|[^a-z0-9])(regional\w*|nahverkehr)(?:$|[^a-z0-9])', re.IGNORECASE)),
+)
+_RAIL_SERVICE_PREFIX_PATTERNS = (
+    ('high_speed', re.compile(r'^(?:ICE|ECE|TGV|RJX|RJ|EST|THA|AVE|HST)(?:\b|[\s\d_-]|$)', re.IGNORECASE)),
+    ('regional', re.compile(r'^(?:IRE|RE|RB|MEX|FEX|RRX|TER|DPN|RS)(?:\b|[\s\d_-]|$)', re.IGNORECASE)),
+    ('long_distance', re.compile(r'^(?:IC|EC|EN|NJ|FLX|IR|DPF)(?:\b|[\s\d_-]|$)', re.IGNORECASE)),
+    ('commuter', re.compile(r'^(?:RER)(?:\b|[\s\d_-]|$)', re.IGNORECASE)),
+)
+_RAIL_SINGLE_LETTER_PATTERNS = (
+    ('commuter', re.compile(r'^S\s*\d', re.IGNORECASE)),
+    ('regional', re.compile(r'^R\s*\d', re.IGNORECASE)),
+)
+
+
+def _infer_rail_service_from_text(text, allow_single_letter=False):
+    if not text or pd.isna(text):
+        return None
+    s = str(text).strip()
+    if not s:
+        return None
+    for service, pattern in _RAIL_SERVICE_KEYWORD_PATTERNS:
+        if pattern.search(s):
+            return service
+    for service, pattern in _RAIL_SERVICE_PREFIX_PATTERNS:
+        if pattern.match(s):
+            return service
+    if allow_single_letter:
+        for service, pattern in _RAIL_SINGLE_LETTER_PATTERNS:
+            if pattern.match(s):
+                return service
+    return None
+
+
+def infer_rail_service(route_type, route_short_name="", vehicle_category_id="", vehicle_category_name=""):
+    rt = "" if route_type is None or pd.isna(route_type) else str(route_type).strip()
+    if rt in GTFS_ROUTE_TYPE_RAIL_SERVICE:
+        return GTFS_ROUTE_TYPE_RAIL_SERVICE[rt]
+    for text in (vehicle_category_id, vehicle_category_name):
+        service = _infer_rail_service_from_text(text, allow_single_letter=False)
+        if service is not None:
+            return service
+    return _infer_rail_service_from_text(route_short_name, allow_single_letter=True)
+
+
+def parse_rail_routing_type(routing_type):
+    if not routing_type:
+        return None, frozenset()
+    parts = routing_type.split(":", 1)
+    if parts[0] not in ("0", "1", "2", "3", "4"):
+        return None, frozenset()
+    base_prio = int(parts[0])
+    if len(parts) == 2 and parts[1]:
+        services = frozenset(tok for tok in parts[1].split("+") if tok)
+    else:
+        services = frozenset()
+    return base_prio, services
+
+
+def build_rail_preferences(rp_factor, net_routing_types, train_service=None):
+    def level_to_pref(level):
+        alpha = (4.0 - level) / 4.0
+        return alpha * 1.0 / (1.0 + rp_factor) + (1.0 - alpha)
+
+    parsed_net = []
+    has_service_rt = False
+    for rt in sorted(net_routing_types):
+        base_prio, edge_services = parse_rail_routing_type(rt)
+        if base_prio is not None and edge_services:
+            has_service_rt = True
+            parsed_net.append((rt, base_prio, edge_services))
+
+    prefs = {}
+    for i in range(5):
+        level = 3.5 if (train_service is not None and i == 4 and has_service_rt) else float(i)
+        prefs[str(i)] = level_to_pref(level)
+
+    related = RELATED_RAIL_SERVICES.get(train_service, frozenset())
+    for rt, base_prio, edge_services in parsed_net:
+        if train_service is None or train_service in edge_services:
+            level = float(base_prio)
+        elif related & edge_services:
+            level = max(0.0, float(base_prio) - 0.25)
+        else:
+            level = min(float(base_prio), 1.0)
+        prefs[rt] = level_to_pref(level)
+    return prefs
+
 
 def sha256hash(s):
     return hashlib.sha256(s.encode('utf-8')).hexdigest()

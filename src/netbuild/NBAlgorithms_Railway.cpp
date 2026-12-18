@@ -24,6 +24,7 @@
 #include <utils/options/OptionsCont.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/ToString.h>
+#include <utils/common/StringTokenizer.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/iodevices/OutputDevice_String.h>
@@ -1225,6 +1226,49 @@ NBRailwayTopologyAnalyzer::getTravelTimeStatic(const Track* const track, const N
 }
 
 
+namespace {
+int
+parseRoutingTypePriority(const std::string& routingType) {
+    const std::string::size_type sep = routingType.find(':');
+    const std::string prefix = sep == std::string::npos ? routingType : routingType.substr(0, sep);
+    return StringUtils::isInt(prefix) ? StringUtils::toInt(prefix) : -1;
+}
+
+void
+extractRoutingTypeServices(const std::string& routingType, std::set<std::string>& out) {
+    const std::string::size_type sep = routingType.find(':');
+    if (sep == std::string::npos) {
+        return;
+    }
+    for (const std::string& token : StringTokenizer(routingType.substr(sep + 1), "+").getVector()) {
+        if (!token.empty()) {
+            out.insert(token);
+        }
+    }
+}
+
+void
+collectPTLineServices(const std::string& service, std::set<std::string>& out) {
+    if (service.empty()) {
+        return;
+    }
+    for (const std::string& rawToken : StringTokenizer(service, ";").getVector()) {
+        const std::string token = StringUtils::to_lower_case(StringUtils::prune(rawToken));
+        if (token == "high_speed") {
+            out.insert("high_speed");
+        } else if (token == "long_distance" || token == "international"
+                   || token == "night" || token == "car" || token == "car_shuttle") {
+            out.insert("long_distance");
+        } else if (token == "regional" || token == "tourism") {
+            out.insert("regional");
+        } else if (token == "commuter") {
+            out.insert("commuter");
+        }
+    }
+}
+}
+
+
 void
 NBRailwayTopologyAnalyzer::setPTLinePriority(NBEdgeCont& ec, NBPTLineCont& lc, SVCPermissions vClasses) {
     for (NBEdge* edge : ec.getAllEdges()) {
@@ -1232,19 +1276,41 @@ NBRailwayTopologyAnalyzer::setPTLinePriority(NBEdgeCont& ec, NBPTLineCont& lc, S
         if (isRailway(p) && (p & vClasses) != 0) {
             if (edge->getRoutingType() == "") {
                 edge->setPriority(-1);
-            } else if (StringUtils::isInt(edge->getRoutingType())) {
-                edge->setPriority(StringUtils::toInt(edge->getRoutingType()));
+            } else {
+                const int prio = parseRoutingTypePriority(edge->getRoutingType());
+                if (prio >= 0) {
+                    edge->setPriority(prio);
+                }
             }
         }
     }
+    std::map<NBEdge*, std::set<std::string>, ComparatorIdLess> edgeServices;
     for (const auto& item : lc.getLines()) {
         if ((item.second->getVClass() & vClasses) == 0) {
             continue;
         }
+        std::set<std::string> lineServices;
+        collectPTLineServices(item.second->getService(), lineServices);
         for (NBEdge* edge : item.second->getEdges()) {
-            if (edge->getRoutingType() == "") {
-                edge->setPriority(4);
+            std::set<std::string>& services = edgeServices[edge];
+            services.insert(lineServices.begin(), lineServices.end());
+        }
+    }
+    for (const auto& item : edgeServices) {
+        NBEdge* edge = item.first;
+        const std::string& rt = edge->getRoutingType();
+        if (rt == "") {
+            edge->setPriority(4);
+            if (item.second.empty()) {
                 edge->setRoutingType("4");
+            } else {
+                edge->setRoutingType("4:" + joinToString(std::vector<std::string>(item.second.begin(), item.second.end()), "+"));
+            }
+        } else if (rt == "4" || StringUtils::startsWith(rt, "4:")) {
+            if (!item.second.empty()) {
+                std::set<std::string> merged(item.second.begin(), item.second.end());
+                extractRoutingTypeServices(rt, merged);
+                edge->setRoutingType("4:" + joinToString(std::vector<std::string>(merged.begin(), merged.end()), "+"));
             }
         }
     }

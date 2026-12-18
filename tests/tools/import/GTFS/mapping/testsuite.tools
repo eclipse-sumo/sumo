@@ -106,3 +106,9 @@ stop_before_reversal
 
 # mapping without --stops should not create large detours for a short increase in placement accuracy (#18341)
 corner_no_stops
+
+# rail service-specific routing preferences in bulk mode (#19946)
+rail_service_routingType
+
+# rail service-specific routing preferences without bulk duarouter (#19946)
+rail_service_routingType_nobulk
