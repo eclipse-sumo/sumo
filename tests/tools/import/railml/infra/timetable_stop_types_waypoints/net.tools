@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-15T10:05:29.208779+01:00 by Eclipse SUMO netconvert v1_29_0+0171-903c2ca058e
+<!-- generated on 2026-12-16T20:52:53.277040+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -46,10 +46,10 @@
         <lane id=":west_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,0.00 0.00,0.00"/>
     </edge>
 
-    <edge id="-main" from="east" to="west" priority="-1" type="None" length="3200.00" bidi="main" distance="-3200.00">
+    <edge id="-main" from="east" to="west" priority="-1" type="None" routingType="0" length="3200.00" bidi="main" distance="-3200.00">
         <lane id="-main_0" index="0" allow="rail" speed="13.89" length="3200.00" shape="3200.00,0.00 0.00,0.00"/>
     </edge>
-    <edge id="main" from="west" to="east" priority="-1" type="None" length="3200.00" bidi="-main">
+    <edge id="main" from="west" to="east" priority="-1" type="None" routingType="4" length="3200.00" bidi="-main">
         <lane id="main_0" index="0" allow="rail" speed="13.89" length="3200.00" shape="0.00,0.00 3200.00,0.00"/>
     </edge>
 

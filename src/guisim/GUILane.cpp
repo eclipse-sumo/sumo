@@ -599,16 +599,16 @@ GUILane::drawGL(const GUIVisualizationSettings& s) const {
         } else {
             if (isCrossing) {
                 // draw internal lanes on top of junctions
-                glTranslated(0, 0, GLO_JUNCTION + 0.1);
+                glTranslated(0, 0, (double)GLO_JUNCTION + 0.1);
             } else if (isWalkingArea) {
                 // draw internal lanes on top of junctions
-                glTranslated(0, 0, GLO_JUNCTION + 0.3);
+                glTranslated(0, 0, (double)GLO_JUNCTION + 0.3);
             } else if (isWaterway(myPermissions)) {
                 // draw waterways below normal roads
-                glTranslated(0, 0, getType() - 0.2);
+                glTranslated(0, 0, (double)getType() - 0.2);
             } else if (myPermissions == SVC_SUBWAY) {
                 // draw subways further below
-                glTranslated(0, 0, getType() - 0.4);
+                glTranslated(0, 0, (double)getType() - 0.4);
             } else {
                 glTranslated(0, 0, getType());
             }
@@ -905,7 +905,7 @@ GUILane::drawBikeMarkings(const RGBColor& color) const {
     const double mw = myHalfLaneWidth;
     for (int i = 0; i < e; ++i) {
         GLHelper::pushMatrix();
-        glTranslated(getShape(s2)[i].x(), getShape(s2)[i].y(), GLO_JUNCTION + 0.4);
+        glTranslated(getShape(s2)[i].x(), getShape(s2)[i].y(), (double)GLO_JUNCTION + 0.4);
         glRotated(getShapeRotations(s2)[i], 0, 0, 1);
         for (double t = 0; t < getShapeLengths(s2)[i]; t += 0.5) {
             // left and right marking
@@ -963,7 +963,7 @@ GUILane::drawJunctionChangeProhibitions(const RGBColor& color) const {
         int e = (int) getShape(s2).size() - 1;
         for (int i = 0; i < e; ++i) {
             GLHelper::pushMatrix();
-            glTranslated(getShape(s2)[i].x(), getShape(s2)[i].y(), GLO_JUNCTION + 0.4);
+            glTranslated(getShape(s2)[i].x(), getShape(s2)[i].y(), (double)GLO_JUNCTION + 0.4);
             glRotated(getShapeRotations(s2)[i], 0, 0, 1);
             for (double t = 0; t < getShapeLengths(s2)[i]; t += 6) {
                 const double lengthSolid = MIN2(6.0, getShapeLengths(s2)[i] - t);
@@ -1116,6 +1116,12 @@ GUILane::getParameterWindow(GUIMainWindow& app, GUISUMOAbstractView& view) {
     ret->mkItem(TL("type"), false, myLaneType);
     ret->mkItem(TL("priority"), false, myEdge->getPriority());
     ret->mkItem(TL("distance [km]"), false, myEdge->getDistance() / 1000);
+    if (myEdge->getCurvature() != 0) {
+        ret->mkItem(TL("curve radius"), false, 1 / myEdge->getCurvature());
+    }
+    if (myEdge->getGradeSlope().has_value()) {
+        ret->mkItem(TL("grade [%]"), false, myEdge->getGrade().value());
+    }
     ret->mkItem(TL("allowed vehicle class"), false, StringUtils::wrapText(getVehicleClassNames(myPermissions), 60));
     ret->mkItem(TL("disallowed vehicle class"), false, StringUtils::wrapText(getVehicleClassNames(~myPermissions), 60));
     ret->mkItem(TL("permission code"), false, myPermissions);
@@ -1316,7 +1322,9 @@ GUILane::setMultiColor(const GUIVisualizationSettings& s, const GUIColorer& c, R
             return true;
         case 24: // color by inclination  at segment start
             for (int ii = 1; ii < (int)shape.size(); ++ii) {
-                const double inc = (shape[ii].z() - shape[ii - 1].z()) / MAX2(POSITION_EPS, shape[ii].distanceTo2D(shape[ii - 1]));
+                const double inc = myEdge->getGrade()
+                    ? myEdge->getGrade().value() 
+                    : (shape[ii].z() - shape[ii - 1].z()) / MAX2(POSITION_EPS, shape[ii].distanceTo2D(shape[ii - 1]));
                 shapeColors.push_back(c.getScheme().getColor(inc));
             }
             col = c.getScheme().getColor(getColorValue(s, 23));
@@ -1439,8 +1447,8 @@ GUILane::getColorValue(const GUIVisualizationSettings& s, int activeScheme) cons
             return getShape(s.secondaryShape)[0].z();
         }
         case 23: {
-            // color by incline
-            return (getShape(s.secondaryShape)[-1].z() - getShape(s.secondaryShape)[0].z()) / getLength();
+            // color by grade (explicit or computed from z)
+            return (myEdge->getGrade()) ? myEdge->getGrade().value() : (getShape(s.secondaryShape)[-1].z() - getShape(s.secondaryShape)[0].z()) / getLength();
         }
         case 25: {
             // color by average speed
