@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PublicationDelivery xmlns="http://www.netex.org.uk/netex" version="1.0">
+  <PublicationTimestamp>2026-05-01T00:00:00Z</PublicationTimestamp>
+  <ParticipantRef>DEMO</ParticipantRef>
+  <dataObjects>
+    <ServiceFrame id="SF:Lines" version="1">
+      <lines>
+        <Line id="Line:5" version="1">
+          <TransportMode>bus</TransportMode>
+          <PublicCode>5</PublicCode>
+        </Line>
+      </lines>
+      <journeyPatterns>
+        <ServiceJourneyPattern id="SJP:5" version="1">
+          <RouteView>
+            <LineRef ref="Line:5"/>
+          </RouteView>
+          <pointsInSequence>
+            <StopPointInJourneyPattern id="SPIJP:A" version="1" order="1">
+              <ScheduledStopPointRef ref="SSP:A"/>
+            </StopPointInJourneyPattern>
+            <StopPointInJourneyPattern id="SPIJP:B" version="1" order="2">
+              <ScheduledStopPointRef ref="SSP:B"/>
+            </StopPointInJourneyPattern>
+          </pointsInSequence>
+        </ServiceJourneyPattern>
+      </journeyPatterns>
+    </ServiceFrame>
+    <TimetableFrame id="TF:5" version="1">
+      <vehicleJourneys>
+        <ServiceJourney id="SJ:5_1" version="1">
+          <ServiceJourneyPatternRef ref="SJP:5"/>
+          <passingTimes>
+            <TimetabledPassingTime>
+              <StopPointInJourneyPatternRef ref="SPIJP:A"/>
+              <DepartureTime>12:00:00</DepartureTime>
+            </TimetabledPassingTime>
+            <TimetabledPassingTime>
+              <StopPointInJourneyPatternRef ref="SPIJP:B"/>
+              <ArrivalTime>12:05:00</ArrivalTime>
+            </TimetabledPassingTime>
+          </passingTimes>
+        </ServiceJourney>
+      </vehicleJourneys>
+    </TimetableFrame>
+  </dataObjects>
+</PublicationDelivery>

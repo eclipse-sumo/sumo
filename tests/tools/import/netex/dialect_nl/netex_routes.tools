@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14 22:57:44.992069 by Eclipse SUMO netex2pt.py v1_29_0+0377-d8d25e5cabc2
+<configuration>
+    <date value="2026-05-04"/>
+    <vtype-output value="vehtypes.xml"/>
+    <netex value="netex.xml"/>
+    <netex-dialect value="NL"/>
+    <network value="net.net.xml"/>
+    <sort value="True"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="NL:BISON:SJ:Active" edges="AB CD">
+        <stop busStop="NL:BISON:SJ:Active.0" duration="10" until="0"/> <!-- Halte West -->
+        <stop busStop="NL:BISON:SJ:Active.1" duration="10" until="210"/> <!-- Halte Oost -->
+    </route>
+    <vehicle id="NL:BISON:SJ:Active.0" route="NL:BISON:SJ:Active" type="bus" depart="26090" line="401">
+        <param key="netex.route_name" value="401"/>
+        <param key="netex.trip_headsign" value="Helmond Centrum"/>
+    </vehicle>
+</routes>
