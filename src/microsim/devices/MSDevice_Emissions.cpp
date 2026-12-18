@@ -122,6 +122,7 @@ bool
 MSDevice_Emissions::notifyMove(SUMOTrafficObject& veh, double /*oldPos*/, double /*newPos*/, double newSpeed) {
     const SUMOEmissionClass c = veh.getVehicleType().getEmissionClass();
     myEmissions.addScaled(PollutantsInterface::computeAll(c, newSpeed, veh.getAcceleration(), veh.getSlope(), myHolder.getEmissionParameters()), TS);
+    addExtra(c, newSpeed, veh.getAcceleration(), veh.getSlope(), TS);
     return true;
 }
 
@@ -130,6 +131,7 @@ bool
 MSDevice_Emissions::notifyIdle(SUMOTrafficObject& veh) {
     const SUMOEmissionClass c = veh.getVehicleType().getEmissionClass();
     myEmissions.addScaled(PollutantsInterface::computeAll(c, 0., 0., 0., myHolder.getEmissionParameters()), TS);
+    addExtra(c, 0., 0., 0., TS);
     return true;
 }
 
@@ -147,6 +149,19 @@ MSDevice_Emissions::notifyMoveInternal(const SUMOTrafficObject& veh,
     // called by meso (see MSMeanData_Emissions::MSLaneMeanDataValues::notifyMoveInternal)
     const SUMOEmissionClass c = veh.getVehicleType().getEmissionClass();
     myEmissions.addScaled(PollutantsInterface::computeAll(c, meanSpeedVehicleOnLane, veh.getAcceleration(), veh.getSlope(), myHolder.getEmissionParameters()), timeOnLane);
+    addExtra(c, meanSpeedVehicleOnLane, veh.getAcceleration(), veh.getSlope(), timeOnLane);
+}
+
+
+void
+MSDevice_Emissions::addExtra(const SUMOEmissionClass c, const double v, const double a, const double slope, const double scale) {
+    const std::vector<double> extra = PollutantsInterface::computeExtra(c, v, a, slope, myHolder.getEmissionParameters());
+    if (extra.size() > myExtra.size()) {
+        myExtra.resize(extra.size(), 0.);
+    }
+    for (int i = 0; i < (int)extra.size(); i++) {
+        myExtra[i] += scale * extra[i];
+    }
 }
 
 
@@ -163,9 +178,25 @@ MSDevice_Emissions::generateOutput(OutputDevice* tripinfoOut) const {
         tripinfoOut->writeAttr(SUMO_ATTR_NOX_ABS, myEmissions.NOx);
         tripinfoOut->writeAttr(SUMO_ATTR_FUEL_ABS, myEmissions.fuel);
         tripinfoOut->writeAttr(SUMO_ATTR_ELECTRICITY_ABS, myEmissions.electricity);
+        const std::vector<std::string> names = PollutantsInterface::extraQuantityNames(myHolder.getVehicleType().getEmissionClass());
+        for (int i = 0; i < (int)names.size(); i++) {
+            tripinfoOut->writeAttr(names[i] + "_abs", i < (int)myExtra.size() ? myExtra[i] : 0.);
+        }
         tripinfoOut->closeTag();
         tripinfoOut->setPrecision(gPrecision);
     }
+}
+
+
+std::string
+MSDevice_Emissions::getParameter(const std::string& key) const {
+    const std::vector<std::string> names = PollutantsInterface::extraQuantityNames(myHolder.getVehicleType().getEmissionClass());
+    for (int i = 0; i < (int)names.size(); i++) {
+        if (names[i] == key) {
+            return toString(i < (int)myExtra.size() ? myExtra[i] : 0., gPrecisionEmissions);
+        }
+    }
+    return MSVehicleDevice::getParameter(key);
 }
 
 

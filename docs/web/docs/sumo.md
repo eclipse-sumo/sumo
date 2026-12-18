@@ -377,6 +377,11 @@ configuration:
 | **--phemlight-path** {{DT_FILE}} | Determines where to load PHEMlight definitions from; *default:* **./PHEMlight/** |
 | **--phemlight-year** {{DT_INT}} | Enable fleet age modeling with the given reference year in PHEMlight5; *default:* **0** |
 | **--phemlight-temperature** {{DT_FLOAT}} | Set ambient temperature to correct NOx emissions in PHEMlight5; *default:* **1.79769e+308** |
+| **--moves-path** {{DT_FILE}} | Determines where to load MOVES data directories (from the MOVES import tool) from (default: $SUMO_HOME/data/emissions/MOVES) |
+| **--moves-time-offset** {{DT_FLOAT}} | Seconds added to simulation time to get the time of day for MOVES conditions; *default:* **0** |
+| **--moves-pm** {{DT_STR}} | What MOVES classes report as PMx: exhaust (running and start), brake, tire or total (their sum); *default:* **exhaust** |
+| **--moves-pm-size** {{DT_FLOAT}} | The particle size of the MOVES PMx in um: 2.5 or 10; *default:* **2.5** |
+| **--moves-hotelling-threshold** {{DT_FLOAT}} | Stops of MOVES long-haul trucks planned for at least this many seconds are hotelling (extended idle, APU, shore power); *default:* **3600** |
 | **--device.emissions.probability** {{DT_FLOAT}} | The probability for a vehicle to have a 'emissions' device; *default:* **-1** |
 | **--device.emissions.explicit** {{DT_STR_LIST}} | Assign a 'emissions' device to named vehicles |
 | **--device.emissions.deterministic** {{DT_BOOL}} | The 'emissions' devices are set deterministic using a fraction of 1000; *default:* **false** |

@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-09T23:49:29.582359-05:00 by Eclipse SUMO sumo v1.28.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net2.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <emission-output value="rawdump.xml"/>
+        <tripinfo-output value="tripinfos.xml"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <emissions>
+        <moves-path value="data/moves"/>
+        <moves-pm value="total"/>
+        <moves-pm-size value="10"/>
+        <device.emissions.probability value="1"/>
+    </emissions>
+
+</sumoConfiguration>
+-->
+
+<emission-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/emission_file.xsd">
+    <timestep time="0.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="0.00" lane="WC_0" pos="5.10" speed="0.00" angle="90.00" x="5.10" y="95.05"/>
+    </timestep>
+    <timestep time="1.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="103001.00" CO="206002.00" HC="309003.00" NOx="412004.00" PMx="656359.50" fuel="25775.00" electricity="0.00" noise="64.14" route="r1" type="car" waiting="0.00" lane="WC_0" pos="6.81" speed="1.71" angle="90.00" x="6.81" y="95.05"/>
+    </timestep>
+    <timestep time="2.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="13.00" CO="26.00" HC="39.00" NOx="52.00" PMx="11731.50" fuel="325.00" electricity="0.00" noise="68.71" route="r1" type="car" waiting="0.00" lane="WC_0" pos="11.05" speed="4.24" angle="90.00" x="11.05" y="95.05"/>
+    </timestep>
+    <timestep time="3.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="15.00" CO="30.00" HC="45.00" NOx="60.00" PMx="11754.50" fuel="375.00" electricity="0.00" noise="67.43" route="r1" type="car" waiting="0.00" lane="WC_0" pos="17.31" speed="6.26" angle="90.00" x="17.31" y="95.05"/>
+    </timestep>
+    <timestep time="4.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="16.00" CO="32.00" HC="48.00" NOx="64.00" PMx="11768.00" fuel="400.00" electricity="0.00" noise="65.02" route="r1" type="car" waiting="0.00" lane="WC_0" pos="24.87" speed="7.56" angle="90.00" x="24.87" y="95.05"/>
+    </timestep>
+    <timestep time="5.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="15.00" CO="30.00" HC="45.00" NOx="60.00" PMx="11758.50" fuel="375.00" electricity="0.00" noise="67.03" route="r1" type="car" waiting="0.00" lane="WC_0" pos="34.03" speed="9.16" angle="90.00" x="34.03" y="95.05"/>
+    </timestep>
+    <timestep time="6.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="16.00" CO="32.00" HC="48.00" NOx="64.00" PMx="11772.00" fuel="400.00" electricity="0.00" noise="66.69" route="r1" type="car" waiting="0.00" lane="WC_0" pos="44.52" speed="10.49" angle="90.00" x="44.52" y="95.05"/>
+    </timestep>
+    <timestep time="7.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="16.00" CO="32.00" HC="48.00" NOx="64.00" PMx="11776.00" fuel="400.00" electricity="0.00" noise="68.51" route="r1" type="car" waiting="0.00" lane="WC_0" pos="56.60" speed="12.08" angle="90.00" x="56.60" y="95.05"/>
+    </timestep>
+    <timestep time="8.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="28.00" CO="56.00" HC="84.00" NOx="112.00" PMx="11890.00" fuel="700.00" electricity="0.00" noise="65.80" route="r1" type="car" waiting="0.00" lane="WC_0" pos="69.39" speed="12.79" angle="90.00" x="69.39" y="95.05"/>
+    </timestep>
+    <timestep time="9.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="25.00" CO="50.00" HC="75.00" NOx="100.00" PMx="11865.50" fuel="625.00" electricity="0.00" noise="58.20" route="r1" type="car" waiting="0.00" lane="WC_0" pos="79.82" speed="10.43" angle="90.00" x="79.82" y="95.05"/>
+    </timestep>
+    <timestep time="10.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="0.00" CO="0.00" HC="0.00" NOx="0.00" PMx="11624.00" fuel="0.00" electricity="0.00" noise="54.44" route="r1" type="car" waiting="0.00" lane="WC_0" pos="87.52" speed="7.70" angle="90.00" x="87.52" y="95.05"/>
+    </timestep>
+    <timestep time="11.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="0.00" CO="0.00" HC="0.00" NOx="0.00" PMx="11616.00" fuel="0.00" electricity="0.00" noise="43.93" route="r1" type="car" waiting="0.00" lane="WC_0" pos="90.71" speed="3.20" angle="90.00" x="90.71" y="95.05"/>
+    </timestep>
+    <timestep time="12.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="0.00" CO="0.00" HC="0.00" NOx="0.00" PMx="11608.00" fuel="0.00" electricity="0.00" noise="42.50" route="r1" type="car" waiting="0.00" lane="WC_0" pos="90.85" speed="0.13" angle="90.00" x="90.85" y="95.05"/>
+    </timestep>
+    <timestep time="13.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="11613.50" fuel="25.00" electricity="0.00" noise="55.77" route="r1" type="car" waiting="1.00" lane="WC_0" pos="90.93" speed="0.09" angle="90.00" x="90.93" y="95.05"/>
+    </timestep>
+    <timestep time="14.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="11613.50" fuel="25.00" electricity="0.00" noise="55.64" route="r1" type="car" waiting="2.00" lane="WC_0" pos="90.95" speed="0.02" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="15.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="11613.50" fuel="25.00" electricity="0.00" noise="55.88" route="r1" type="car" waiting="3.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="16.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="11613.50" fuel="25.00" electricity="0.00" noise="55.93" route="r1" type="car" waiting="4.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="17.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="5.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="18.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="6.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="19.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="7.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="20.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="8.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="21.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="9.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="22.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="10.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="23.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="11.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="24.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="12.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="25.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="13.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="26.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="14.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="27.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="15.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="28.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="16.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="29.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="17.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="30.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="18.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="31.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="19.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="32.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="20.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="33.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="21.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="34.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="22.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="35.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="23.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="36.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="24.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="37.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="25.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="38.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="26.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="39.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="27.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="40.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="28.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="41.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="29.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="42.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="30.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="43.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="31.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="44.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="55.94" route="r1" type="car" waiting="32.00" lane="WC_0" pos="90.95" speed="0.00" angle="90.00" x="90.95" y="95.05"/>
+    </timestep>
+    <timestep time="45.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="1.00" CO="2.00" HC="3.00" NOx="4.00" PMx="12609.50" fuel="25.00" electricity="0.00" noise="63.98" route="r1" type="car" waiting="0.00" lane=":C_16_0" pos="0.68" speed="1.68" angle="90.00" x="92.63" y="95.05"/>
+    </timestep>
+    <timestep time="46.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="12.00" CO="24.00" HC="36.00" NOx="48.00" PMx="11722.00" fuel="300.00" electricity="0.00" noise="68.18" route="r1" type="car" waiting="0.00" lane=":C_16_0" pos="4.77" speed="4.09" angle="90.00" x="96.72" y="95.05"/>
+    </timestep>
+    <timestep time="47.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="15.00" CO="30.00" HC="45.00" NOx="60.00" PMx="11754.50" fuel="375.00" electricity="0.00" noise="64.67" route="r1" type="car" waiting="0.00" lane=":C_16_0" pos="10.33" speed="5.55" angle="90.00" x="102.28" y="95.05"/>
+    </timestep>
+    <timestep time="48.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="14.00" CO="28.00" HC="42.00" NOx="56.00" PMx="11745.00" fuel="350.00" electricity="0.00" noise="69.96" route="r1" type="car" waiting="0.00" lane="CE_0" pos="2.21" speed="7.98" angle="90.00" x="110.26" y="95.05"/>
+    </timestep>
+    <timestep time="49.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="16.00" CO="32.00" HC="48.00" NOx="64.00" PMx="11772.00" fuel="400.00" electricity="0.00" noise="66.88" route="r1" type="car" waiting="0.00" lane="CE_0" pos="11.70" speed="9.50" angle="90.00" x="119.75" y="95.05"/>
+    </timestep>
+    <timestep time="50.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="16.00" CO="32.00" HC="48.00" NOx="64.00" PMx="11772.00" fuel="400.00" electricity="0.00" noise="70.68" route="r1" type="car" waiting="0.00" lane="CE_0" pos="23.38" speed="11.68" angle="90.00" x="131.43" y="95.05"/>
+    </timestep>
+    <timestep time="51.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="29.00" CO="58.00" HC="87.00" NOx="116.00" PMx="11899.50" fuel="725.00" electricity="0.00" noise="71.24" route="r1" type="car" waiting="0.00" lane="CE_0" pos="37.12" speed="13.74" angle="90.00" x="145.17" y="95.05"/>
+    </timestep>
+    <timestep time="52.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="30.00" CO="60.00" HC="90.00" NOx="120.00" PMx="11913.00" fuel="750.00" electricity="0.00" noise="63.10" route="r1" type="car" waiting="0.00" lane="CE_0" pos="50.38" speed="13.26" angle="90.00" x="158.43" y="95.05"/>
+    </timestep>
+    <timestep time="53.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="21.00" CO="42.00" HC="63.00" NOx="84.00" PMx="11827.50" fuel="525.00" electricity="0.00" noise="63.40" route="r1" type="car" waiting="0.00" lane="CE_0" pos="63.40" speed="13.02" angle="90.00" x="171.45" y="95.05"/>
+    </timestep>
+    <timestep time="54.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="21.00" CO="42.00" HC="63.00" NOx="84.00" PMx="11827.50" fuel="525.00" electricity="0.00" noise="63.08" route="r1" type="car" waiting="0.00" lane="CE_0" pos="76.13" speed="12.73" angle="90.00" x="184.18" y="95.05"/>
+    </timestep>
+    <timestep time="55.00">
+        <vehicle id="car" eclass="MOVES/21_20_1_1_2018" CO2="21.00" CO="42.00" HC="63.00" NOx="84.00" PMx="11827.50" fuel="525.00" electricity="0.00" noise="65.63" route="r1" type="car" waiting="0.00" lane="CE_0" pos="89.42" speed="13.28" angle="90.00" x="197.47" y="95.05"/>
+    </timestep>
+    <timestep time="56.00"/>
+</emission-export>

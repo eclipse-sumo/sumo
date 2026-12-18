@@ -21,6 +21,7 @@
 #pragma once
 #include <config.h>
 #include <map>
+#include <memory>
 #include <string>
 #include <vector>
 #include <utils/common/SUMOVehicleClass.h>
@@ -32,6 +33,7 @@
 // ===========================================================================
 // class declarations
 // ===========================================================================
+class Parameterised;
 class SUMOVTypeParameter;
 
 
@@ -44,6 +46,11 @@ class SUMOVTypeParameter;
  */
 class EnergyParams {
 public:
+    /// @brief base class of the per-vehicle state an emission model may keep between simulation steps
+    struct ModelState {
+        virtual ~ModelState() = default;
+    };
+
     /// @brief Constructor
     EnergyParams(const SUMOVTypeParameter* typeParams = nullptr);
 
@@ -134,6 +141,56 @@ public:
      */
     bool isOff() const;
 
+    /** @brief Returns whether the vehicle is parked off the road, as latched by setDynamicValues
+     * The value is that of the current stop's begin and holds until the first call after the stop (a vehicle parked
+     * off the road gets none while it is parked or blocked from leaving).
+     * @return whether the current stop is a parking stop off the road
+     */
+    bool isParking() const {
+        return myStopDurationSeconds >= 0. && myAmParking;
+    }
+
+    /** @brief Returns the planned duration of the current stop as latched by setDynamicValues at the stop's begin
+     * It is the value isOff() compares and holds until the first call after the stop (later changes of the stop's
+     * duration do not change it).
+     * @return the planned stop duration in s, negative without a latched stop
+     */
+    double getStopDuration() const {
+        return myStopDurationSeconds;
+    }
+
+    /**@brief Sets the generic parameters of the vehicle itself, which getVehicleParameter consults first
+     * @param[in] p the vehicle's parameters (not owned; the caller resets them when it replaces them)
+     */
+    void setVehicleParameters(const Parameterised* p) {
+        myVehicleParameters = p;
+    }
+
+    /**@brief Returns a generic parameter (param element) of the vehicle, else of its type, else the default
+     * The type's parameters are the ones of the type these (or the secondary) parameters were built from.
+     * @param[in] key The key to ask for
+     * @param[in] defaultValue The value if neither the vehicle nor its type has the key
+     * @return The value stored under the key
+     */
+    std::string getVehicleParameter(const std::string& key, const std::string& defaultValue) const;
+
+    /** @brief Returns the state of the emission model, nullptr if the model never set one (stateless use)
+     * The state belongs to exactly this object: it is neither shared with the secondary parameters nor copied.
+     */
+    const ModelState* getModelState() const {
+        return myModelState.get();
+    }
+
+    /// @brief Returns the state of the emission model for changing it, nullptr if the model never set one
+    ModelState* getModelState() {
+        return myModelState.get();
+    }
+
+    /// @brief Sets (and takes over) the state of the emission model
+    void setModelState(std::unique_ptr<ModelState> s) {
+        myModelState = std::move(s);
+    }
+
     static const EnergyParams* getDefault() {
         if (myDefault == nullptr) {
             myDefault = new EnergyParams();
@@ -153,6 +210,11 @@ private:
     double myWaitingTimeSeconds = -1.;
     double myAngleDiff = 0;
     double myTransportableMass = 0.;
+    std::unique_ptr<ModelState> myModelState;
+    /// @brief the generic parameters of the vehicle (not owned, read live) and a copy of those of the type, taken at
+    /// construction as for myMap (a type param changed later, e.g. by TraCI, is not seen)
+    const Parameterised* myVehicleParameters = nullptr;
+    std::map<std::string, std::string> myTypeParameters;
 
     static const EnergyParams* myDefault;
     static const std::vector<SumoXMLAttr> myParamAttrs;

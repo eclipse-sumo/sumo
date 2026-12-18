@@ -299,6 +299,8 @@ call](../TraCI/GenericParameters.md#get_parameter).
 - device.battery.totalEnergyConsumed
 - device.battery.totalEnergyRegenerated
 - device.battery.maximumChargeRate
+- device.emissions.PMx_exhaust, device.emissions.PMx_brake, device.emissions.PMx_tire (the PM<sub>x</sub> components
+  emitted so far by a vehicle of a [MOVES](../Models/Emissions/MOVES.md) class, in mg)
 - device.person.IDList
 - device.container.IDList
 - device.rerouting.period (returns individual rerouting period in

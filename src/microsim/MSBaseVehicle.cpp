@@ -199,6 +199,9 @@ void
 MSBaseVehicle::replaceParameter(const SUMOVehicleParameter* newParameter) {
     delete myParameter;
     myParameter = newParameter;
+    if (myEnergyParams != nullptr) {
+        myEnergyParams->setVehicleParameters(myParameter);
+    }
 }
 
 
@@ -2432,6 +2435,7 @@ EnergyParams*
 MSBaseVehicle::getEmissionParameters() const {
     if (myEnergyParams == nullptr) {
         myEnergyParams = new EnergyParams(getVehicleType().getEmissionParameters());
+        myEnergyParams->setVehicleParameters(myParameter);
         double tMass = 0;
         if (myPersonDevice != nullptr) {
             for (MSTransportable* t : myPersonDevice->getTransportables()) {

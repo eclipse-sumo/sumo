@@ -10,6 +10,9 @@ assign
 # Output tests
 output
 
+# Tests for emission tools
+emissions
+
 # Tests for shape scripts
 shapes
 

@@ -66,6 +66,7 @@ Some parameters are *special* and affect (or reflect) simulation behavior in the
 - customizing [automated train overtaking](Rerouter.md#rerouting_to_a_railroad_siding_to_be_overtaken_by_a_faster_train)
 - customizing emission model [PHEMlight5 parameters](../Models/Emissions/PHEMlight5.md#dynamic_modification_of_parameters)
 - customizing emission behavior with respect to [engine-shutoff](../Models/Emissions.md#standing_vehicles)
+- marking engine starts (`moves.start`) and their soak time (`moves.soak`) for the [MOVES emission model](../Models/Emissions/MOVES.md#starts)
 - configuring [parameters of carFollowModel and laneChangeModel  via TraCI](../TraCI/Change_Vehicle_State.md#supported_lanechangemodel_parameters)
 - retrieving [parameters of carFollowModel and laneChangeModel via TraCI](../TraCI/Vehicle_Value_Retrieval.md#supported_lanechangemodel_parameters)
 - configuring [device parameters via TraCI](../TraCI/Change_Vehicle_State.md#supported_device_parameters)

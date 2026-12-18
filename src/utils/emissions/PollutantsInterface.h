@@ -26,6 +26,7 @@
 #include <cmath>
 #include <algorithm>
 #include <utils/common/StdDefs.h>
+#include <utils/common/SUMOTime.h>
 #include <utils/common/SUMOVehicleClass.h>
 
 
@@ -38,6 +39,7 @@ class HelpersHBEFA3;
 class HelpersHBEFA4;
 class HelpersEnergy;
 class HelpersMMPEVEM;
+class HelpersMOVES;
 class HelpersPHEMlight;
 class HelpersPHEMlight5;
 
@@ -188,6 +190,72 @@ public:
          * @return The amount emitted by the given emission class when moving with the given velocity and acceleration [mg/s or ml/s]
          */
         virtual double compute(const SUMOEmissionClass c, const EmissionType e, const double v, const double a, const double slope, const EnergyParams* param) const;
+
+        /** @brief Returns whether the model keeps a state per vehicle that must be advanced once per simulation step
+         * (see updateState). The default is false: the model is a pure function of speed, acceleration and slope.
+         */
+        virtual bool needsState() const {
+            return false;
+        }
+
+        /** @brief Advances the per-vehicle state of the model, called once per simulation step for classes with needsState
+         * @param[in] c the emission class
+         * @param[in,out] param the vehicle's own parameters, which own the state
+         * @param[in] t the time of the step [ms]
+         * @param[in] sampleTime the time of the state v and slope belong to [ms]: SUMO advances the state before the
+         *            vehicle moves, so in the step labelled t it gives the state written at t - DELTA_T; a trajectory
+         *            (emissionsDrivingCycle) gives its row time
+         * @param[in] v the vehicle's speed at sampleTime [m/s]
+         * @param[in] slope the road's slope at the vehicle's position at sampleTime [deg]
+         */
+        virtual void updateState(const SUMOEmissionClass c, EnergyParams* param, const SUMOTime t,
+                                 const SUMOTime sampleTime, const double v, const double slope) const {
+            UNUSED_PARAMETER(c);
+            UNUSED_PARAMETER(param);
+            UNUSED_PARAMETER(t);
+            UNUSED_PARAMETER(sampleTime);
+            UNUSED_PARAMETER(v);
+            UNUSED_PARAMETER(slope);
+        }
+
+        /** @brief Gives a vehicle the per-vehicle state of the model when it is inserted, for classes with needsState;
+         * called once, before any consumer of the insertion step computes and before the first updateState
+         * @param[in] c the emission class
+         * @param[in,out] param the vehicle's own parameters, which own the state
+         * @param[in] t the time of the insertion step [ms]
+         * @param[in] v the vehicle's speed at t [m/s]
+         * @param[in] slope the road's slope at the vehicle's position at t [deg]
+         */
+        virtual void initState(const SUMOEmissionClass c, EnergyParams* param, const SUMOTime t, const double v,
+                               const double slope) const {
+            UNUSED_PARAMETER(c);
+            UNUSED_PARAMETER(param);
+            UNUSED_PARAMETER(t);
+            UNUSED_PARAMETER(v);
+            UNUSED_PARAMETER(slope);
+        }
+
+        /** @brief Returns the names of the extra per-vehicle quantities the model reports for the class, beyond the
+         * pollutants of EmissionType (e.g. a split of PMx by process); the default is none
+         * @param[in] c the emission class
+         */
+        virtual std::vector<std::string> extraQuantityNames(const SUMOEmissionClass c) const {
+            UNUSED_PARAMETER(c);
+            return std::vector<std::string>();
+        }
+
+        /** @brief Returns the extra quantities of extraQuantityNames for a step, in their order [mg/s]
+         * The arguments are those of compute(); the default is none.
+         */
+        virtual std::vector<double> computeExtra(const SUMOEmissionClass c, const double v, const double a,
+                                                 const double slope, const EnergyParams* param) const {
+            UNUSED_PARAMETER(c);
+            UNUSED_PARAMETER(v);
+            UNUSED_PARAMETER(a);
+            UNUSED_PARAMETER(slope);
+            UNUSED_PARAMETER(param);
+            return std::vector<double>();
+        }
 
         /** @brief Returns the adapted acceleration value, useful for comparing with external PHEMlight references.
          * Default implementation returns always the input accel.
@@ -365,6 +433,47 @@ public:
      */
     static double getCoastingDecel(const SUMOEmissionClass c, const double v, const double a, const double slope, const EnergyParams* param);
 
+    /** @brief Returns whether the emission class keeps a per-vehicle state (see Helper::needsState); cheap, for the per-step hook
+     * @param[in] c The vehicle emission class
+     */
+    static bool needsState(const SUMOEmissionClass c) {
+        return myHelpers[c >> 16]->needsState();
+    }
+
+    /** @brief Advances the per-vehicle state of the emission model (see Helper::updateState)
+     * @param[in] c The vehicle emission class
+     * @param[in,out] param the vehicle's own parameters, which own the state
+     * @param[in] t the time of the step [ms]
+     * @param[in] sampleTime the time of the state v and slope belong to [ms] (see Helper::updateState)
+     * @param[in] v the vehicle's speed at sampleTime [m/s]
+     * @param[in] slope the road's slope at the vehicle's position at sampleTime [deg]
+     */
+    static void updateState(const SUMOEmissionClass c, EnergyParams* param, const SUMOTime t, const SUMOTime sampleTime,
+                            const double v, const double slope) {
+        myHelpers[c >> 16]->updateState(c, param, t, sampleTime, v, slope);
+    }
+
+    /** @brief Gives an inserted vehicle the per-vehicle state of the emission model (see Helper::initState)
+     * @param[in] c The vehicle emission class
+     * @param[in,out] param the vehicle's own parameters, which own the state
+     * @param[in] t the time of the insertion step [ms]
+     * @param[in] v the vehicle's speed at t [m/s]
+     * @param[in] slope the road's slope at the vehicle's position at t [deg]
+     */
+    static void initState(const SUMOEmissionClass c, EnergyParams* param, const SUMOTime t, const double v, const double slope) {
+        myHelpers[c >> 16]->initState(c, param, t, v, slope);
+    }
+
+    /// @brief Returns the names of the extra per-vehicle quantities of the class (see Helper::extraQuantityNames)
+    static std::vector<std::string> extraQuantityNames(const SUMOEmissionClass c) {
+        return myHelpers[c >> 16]->extraQuantityNames(c);
+    }
+
+    /// @brief Returns the extra quantities of a step in mg/s (see Helper::computeExtra)
+    static std::vector<double> computeExtra(const SUMOEmissionClass c, const double v, const double a, const double slope, const EnergyParams* param) {
+        return myHelpers[c >> 16]->computeExtra(c, v, a, slope, param);
+    }
+
     /// @brief get energy helper
     static const HelpersEnergy& getEnergyHelper();
 
@@ -392,6 +501,9 @@ private:
 
     /// @brief Instance of HBEFA4Helper which gets cleaned up automatically
     static HelpersHBEFA4 myHBEFA4Helper;
+
+    /// @brief Instance of HelpersMOVES which gets cleaned up automatically
+    static HelpersMOVES myMOVESHelper;
 
     /// @brief the known model helpers
     static Helper* myHelpers[];

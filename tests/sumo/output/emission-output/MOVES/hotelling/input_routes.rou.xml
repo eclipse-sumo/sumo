@@ -1,0 +1,9 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="truck" vClass="trailer" emissionClass="MOVES/62_47_2_1_2018">
+        <param key="shutOffStopDuration" value="60"/>
+    </vType>
+    <route id="r1" edges="WC CE"/>
+    <vehicle id="truck" depart="0" route="r1" type="truck">
+        <stop lane="CE_0" endPos="50" duration="120"/>
+    </vehicle>
+</routes>

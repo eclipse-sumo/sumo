@@ -144,6 +144,17 @@ MSVehicleTransfer::checkInsertions(SUMOTime time) {
                 i = vehInfos.erase(i);
             } else {
                 // blocked from entering the road - engine assumed to be idling.
+                // executeMove does not run for this vehicle, so this is the step's only update of stateful emission models (idle: v = 0)
+                // after a parking stop over shutOffStopDuration the stop is still latched (EnergyParams::isEngineOff): no emissions
+                const SUMOEmissionClass ec = desc.myVeh->getVehicleType().getEmissionClass();
+                if (PollutantsInterface::needsState(ec)) {
+                    try {
+                        PollutantsInterface::updateState(ec, desc.myVeh->getEmissionParameters(), SIMSTEP, SIMSTEP - DELTA_T, 0., 0.);
+                    } catch (const ProcessError& e) {
+                        // the model refuses a stop it cannot evaluate (MOVES hotelling without its tables): name the vehicle
+                        throw ProcessError(TLF("Vehicle '%': %", desc.myVeh->getID(), e.what()));
+                    }
+                }
                 desc.myVeh->workOnIdleReminders();
                 if (!desc.myVeh->signalSet(MSVehicle::VEH_SIGNAL_BLINKER_LEFT | MSVehicle::VEH_SIGNAL_BLINKER_RIGHT)) {
                     // signal wish to re-enter the road

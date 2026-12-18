@@ -35,6 +35,7 @@
 #include "HelpersPHEMlight.h"
 #include "HelpersEnergy.h"
 #include "HelpersMMPEVEM.h"
+#include "HelpersMOVES.h"
 #include "HelpersPHEMlight5.h"
 #include "PollutantsInterface.h"
 
@@ -51,12 +52,13 @@ HelpersEnergy PollutantsInterface::myEnergyHelper;
 HelpersMMPEVEM PollutantsInterface::myMMPEVEMHelper;
 HelpersPHEMlight5 PollutantsInterface::myPHEMlight5Helper;
 HelpersHBEFA4 PollutantsInterface::myHBEFA4Helper;
+HelpersMOVES PollutantsInterface::myMOVESHelper;
 PollutantsInterface::Helper* PollutantsInterface::myHelpers[] = {
     &PollutantsInterface::myZeroHelper,
     &PollutantsInterface::myHBEFA2Helper, &PollutantsInterface::myHBEFA3Helper,
     &PollutantsInterface::myPHEMlightHelper, &PollutantsInterface::myEnergyHelper,
     &PollutantsInterface::myMMPEVEMHelper, &PollutantsInterface::myPHEMlight5Helper,
-    &PollutantsInterface::myHBEFA4Helper
+    &PollutantsInterface::myHBEFA4Helper, &PollutantsInterface::myMOVESHelper
 };
 std::vector<std::string> PollutantsInterface::myAllClassesStr;
 
@@ -229,7 +231,7 @@ SUMOEmissionClass
 PollutantsInterface::getClassByName(const std::string& eClass, const SUMOVehicleClass vc) {
     const std::string::size_type sep = eClass.find("/");
     const std::string model = eClass.substr(0, sep); // this includes the case of no separator
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < 9; i++) {
         if (myHelpers[i]->getName() == model) {
             if (sep != std::string::npos) {
                 const std::string subClass = eClass.substr(sep + 1);
@@ -256,7 +258,7 @@ PollutantsInterface::getClassByName(const std::string& eClass, const SUMOVehicle
 const std::vector<SUMOEmissionClass>
 PollutantsInterface::getAllClasses() {
     std::vector<SUMOEmissionClass> result;
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < 9; i++) {
         myHelpers[i]->addAllClassesInto(result);
     }
     return result;
@@ -269,7 +271,7 @@ PollutantsInterface::getAllClassesStr() {
     if (myAllClassesStr.empty()) {
         // first obtain all emissionClasses
         std::vector<SUMOEmissionClass> emissionClasses;
-        for (int i = 0; i < 8; i++) {
+        for (int i = 0; i < 9; i++) {
             myHelpers[i]->addAllClassesInto(emissionClasses);
         }
         // now write all emissionClasses in myAllClassesStr

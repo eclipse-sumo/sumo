@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-09T23:50:09.950904-05:00 by Eclipse SUMO sumo v1.28.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net2.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <emission-output value="rawdump.xml"/>
+        <tripinfo-output value="tripinfos.xml"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <emissions>
+        <moves-path value="data/moves"/>
+        <moves-hotelling-threshold value="100"/>
+        <device.emissions.probability value="1"/>
+    </emissions>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <tripinfo id="truck" depart="0.00" departLane="WC_0" departPos="0.00" departSpeed="13.89" departDelay="0.00" arrival="135.00" arrivalLane="CE_0" arrivalPos="91.95" arrivalSpeed="0.73" duration="135.00" routeLength="200.00" waitingTime="0.00" waitingCount="0" stopTime="120.00" timeLoss="120.00" rerouteNo="0" devices="tripinfo_truck emissions_truck" vType="truck" speedFactor="1.00" vaporized="">
+        <emissions CO_abs="3381.16" CO2_abs="1690.58" HC_abs="5071.73" PMx_abs="8452.89" NOx_abs="6762.31" fuel_abs="42264.45" electricity_abs="0.00" PMx_exhaust_abs="8452.89" PMx_brake_abs="136089.58" PMx_tire_abs="322738.67"/>
+    </tripinfo>
+</tripinfos>

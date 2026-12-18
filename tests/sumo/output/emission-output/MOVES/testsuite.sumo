@@ -1,0 +1,11 @@
+# a MOVES passenger car's running exhaust on a synthetic data directory
+running
+
+# a marked start and brake and tire wear (PMx total in PM10) of a MOVES passenger car
+start_wear
+
+# a long-haul combination truck hotelling at a long stop
+hotelling
+
+# a MOVES passenger car on the default data set ($SUMO_HOME/data/emissions/MOVES, no --moves-path)
+default_data

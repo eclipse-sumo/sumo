@@ -4670,6 +4670,22 @@ MSVehicle::executeMove() {
 #endif
 
 
+    // Emission models with a per-vehicle state (MOVES operating modes) advance it exactly once per step, here
+    // before the vehicle's speed or position change: every consumer of this step (the emission device's notifyMove
+    // below, the end-of-step outputs, TraCI) then sees the same state. The speed and slope here are the state the
+    // previous step wrote (its outputs at SIMSTEP - DELTA_T), so that is their sample time; this step moves the
+    // vehicle from it to the state written at SIMSTEP.
+    // Mesoscopic vehicles never get here and keep the stateless fallback of the model.
+    if (PollutantsInterface::needsState(myType->getEmissionClass())) {
+        try {
+            PollutantsInterface::updateState(myType->getEmissionClass(), getEmissionParameters(), SIMSTEP, SIMSTEP - DELTA_T,
+                                             getSpeed(), getSlope());
+        } catch (const ProcessError& e) {
+            // the model refuses a stop it cannot evaluate (MOVES hotelling without its tables): name the vehicle
+            throw ProcessError(TLF("Vehicle '%': %", getID(), e.what()));
+        }
+    }
+
     // Maximum safe velocity
     double vSafe = std::numeric_limits<double>::max();
     // Minimum safe velocity (lower bound).
@@ -5844,7 +5860,8 @@ MSVehicle::computeFurtherLanes(MSLane* enteredLane, double pos, bool collision) 
 void
 MSVehicle::enterLaneAtInsertion(MSLane* enteredLane, double pos, double speed, double posLat, MSMoveReminder::Notification notification) {
     myState = State(pos, speed, posLat, pos - getVehicleType().getLength(), hasDeparted() ? myState.myPreviousSpeed : speed);
-    if (myDeparture == NOT_YET_DEPARTED) {
+    const bool departing = myDeparture == NOT_YET_DEPARTED;
+    if (departing) {
         onDepart();
     }
     if (enteredLane->isInternal() && myJunctionEntryTime == SUMOTime_MAX) {
@@ -5860,6 +5877,16 @@ MSVehicle::enterLaneAtInsertion(MSLane* enteredLane, double pos, double speed, d
     assert(myState.mySpeed >= 0);
     myLane = enteredLane;
     myAmOnNet = true;
+    // Emission models with a per-vehicle state (MOVES operating modes) give it to the vehicle here: insertion comes
+    // after the movements, so this step has no executeMove, but its outputs already compute the vehicle's emissions.
+    if (departing && PollutantsInterface::needsState(myType->getEmissionClass())) {
+        try {
+            PollutantsInterface::initState(myType->getEmissionClass(), getEmissionParameters(), SIMSTEP, getSpeed(), getSlope());
+        } catch (const ProcessError& e) {
+            // the model reads the vehicle's (and its type's) parameters here: name the vehicle
+            throw ProcessError(TLF("Vehicle '%': %", getID(), e.what()));
+        }
+    }
     // schedule action for the next timestep
     myLastActionTime = MSNet::getInstance()->getCurrentTimeStep() + DELTA_T;
     if (notification != MSMoveReminder::NOTIFICATION_TELEPORT) {

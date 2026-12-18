@@ -1,0 +1,11 @@
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <tripinfo id="g" depart="0.00" departLane="e_0" departPos="10.00" departSpeed="0.00" departDelay="0.00" arrival="-1.00" arrivalLane="" arrivalPos="-1.00" arrivalSpeed="-1.00" duration="40.00" routeLength="90.00" waitingTime="0.00" waitingCount="0" stopTime="13.50" timeLoss="2.91" rerouteNo="0" devices="tripinfo_g emissions_g" vType="g" speedFactor="1.02" vaporized="">
+        <emissions CO_abs="581.000000" CO2_abs="290.500000" HC_abs="871.500000" PMx_abs="1452.500000" NOx_abs="1162.000000" fuel_abs="7262.500000" electricity_abs="0.000000"/>
+    </tripinfo>
+    <tripinfo id="e" depart="2.50" departLane="e_0" departPos="400.00" departSpeed="0.00" departDelay="0.00" arrival="-1.00" arrivalLane="" arrivalPos="-1.00" arrivalSpeed="-1.00" duration="37.50" routeLength="501.99" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="3.53" rerouteNo="0" devices="tripinfo_e emissions_e" vType="e" speedFactor="0.94" vaporized="">
+        <emissions CO_abs="1582.000000" CO2_abs="0.000000" HC_abs="2373.000000" PMx_abs="3955.000000" NOx_abs="3164.000000" fuel_abs="0.000000" electricity_abs="219.722222"/>
+    </tripinfo>
+    <tripinfo id="c" depart="5.50" departLane="e_0" departPos="800.00" departSpeed="0.00" departDelay="0.20" arrival="-1.00" arrivalLane="" arrivalPos="-1.00" arrivalSpeed="-1.00" duration="34.50" routeLength="455.64" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="3.62" rerouteNo="0" devices="tripinfo_c emissions_c" vType="c" speedFactor="0.92" vaporized="">
+        <emissions CO_abs="1448.000000" CO2_abs="724.000000" HC_abs="2172.000000" PMx_abs="3620.000000" NOx_abs="2896.000000" fuel_abs="14480.000000" electricity_abs="0.000000"/>
+    </tripinfo>
+</tripinfos>

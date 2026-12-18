@@ -140,6 +140,21 @@ main(int argc, char** argv) {
     oc.doRegister("phemlight-temperature", new Option_Float(INVALID_DOUBLE));
     oc.addDescription("phemlight-temperature", "Emissions", TL("Set ambient temperature to correct NOx emissions in PHEMlight5"));
 
+    oc.doRegister("moves-path", new Option_FileName());
+    oc.addDescription("moves-path", "Emissions", TL("Determines where to load MOVES data directories (from the MOVES import tool) from (default: $SUMO_HOME/data/emissions/MOVES)"));
+
+    oc.doRegister("moves-time-offset", new Option_Float(0.));
+    oc.addDescription("moves-time-offset", "Emissions", TL("Seconds added to simulation time to get the time of day for MOVES conditions"));
+
+    oc.doRegister("moves-pm", new Option_String("exhaust"));
+    oc.addDescription("moves-pm", "Emissions", TL("What MOVES classes report as PMx: exhaust (running and start), brake, tire or total (their sum)"));
+
+    oc.doRegister("moves-pm-size", new Option_Float(2.5));
+    oc.addDescription("moves-pm-size", "Emissions", TL("The particle size of the MOVES PMx in um: 2.5 or 10"));
+
+    oc.doRegister("moves-hotelling-threshold", new Option_Float(3600.));
+    oc.addDescription("moves-hotelling-threshold", "Emissions", TL("Stops of MOVES long-haul trucks planned for at least this many seconds are hotelling (extended idle, APU, shore power)"));
+
     oc.doRegister("begin", new Option_String("0", "TIME"));
     oc.addDescription("begin", "Processing", TL("Defines the begin time in seconds;"));
 

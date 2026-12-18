@@ -100,6 +100,12 @@ with units as following
 | `NOx_abs`  | mg   | The complete amount of NO<sub>x</sub> emitted by the vehicle during the trip |
 | `fuel_abs` | mg   | The complete amount of fuel the vehicle used during the trip                 |
 | `electricity_abs` | Wh   | The complete amount of electricity the vehicle used during the trip   |
+| `PMx_exhaust_abs` | mg   | [MOVES](../../Models/Emissions/MOVES.md) classes only: the PM<sub>x</sub> of running and start exhaust (and hotelling) during the trip |
+| `PMx_brake_abs` | mg   | [MOVES](../../Models/Emissions/MOVES.md) classes only: the PM<sub>x</sub> of brake wear during the trip |
+| `PMx_tire_abs` | mg   | [MOVES](../../Models/Emissions/MOVES.md) classes only: the PM<sub>x</sub> of tire wear during the trip |
+
+The `PMx_*_abs` components are written for vehicles of a MOVES class whose data directory has the wear rates, whatever
+**--moves-pm** selects for `PMx_abs`; their particle size follows **--moves-pm-size**.
 
 #### Battery
 

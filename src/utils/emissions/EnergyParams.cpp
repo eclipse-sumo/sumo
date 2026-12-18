@@ -21,6 +21,7 @@
 #include <config.h>
 
 #include <utils/common/MsgHandler.h>
+#include <utils/common/Parameterised.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/ToString.h>
 #include <utils/geom/GeomHelper.h>
@@ -59,6 +60,8 @@ EnergyParams::EnergyParams(const SUMOVTypeParameter* typeParams) {
         myMap[SUMO_ATTR_FRONTSURFACEAREA] = DEFAULT_VEH_WIDTH * DEFAULT_VEH_HEIGHT * M_PI / 4.;
         myHaveDefaultFrontSurfaceArea = true;
     } else {
+        // a copy: some callers (emissionsDrivingCycle) delete the type parameters after building these
+        myTypeParameters = typeParams->getParametersMap();
         for (SumoXMLAttr attr : myParamAttrs) {
             if (typeParams->hasParameter(toString(attr))) {
                 myMap[attr] = typeParams->getDouble(toString(attr), INVALID_DOUBLE);
@@ -190,6 +193,22 @@ EnergyParams::getCharacteristicMap(SumoXMLAttr attr) const {
         return mySecondaryParams->getCharacteristicMap(attr);
     }
     throw UnknownElement("Unknown emission model parameter: " + toString(attr));
+}
+
+
+std::string
+EnergyParams::getVehicleParameter(const std::string& key, const std::string& defaultValue) const {
+    if (myVehicleParameters != nullptr && myVehicleParameters->hasParameter(key)) {
+        return myVehicleParameters->getParameter(key);
+    }
+    auto it = myTypeParameters.find(key);
+    if (it != myTypeParameters.end()) {
+        return it->second;
+    }
+    if (mySecondaryParams != nullptr) {
+        return mySecondaryParams->getVehicleParameter(key, defaultValue);
+    }
+    return defaultValue;
 }
 
 
