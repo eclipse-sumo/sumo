@@ -50,9 +50,9 @@
 #include <utils/common/MsgHandler.h>
 #include <utils/common/RGBColor.h>
 #include <utils/common/StringUtils.h>
-#include <utils/foxtools/MFXCheckableButton.h>
+#include <utils/gui/foxwidgets/MFXCheckableButton.h>
 #include <utils/foxtools/MFXImageHelper.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/geom/PositionVector.h>
 #include <utils/gui/div/GLHelper.h>
 #include <utils/gui/div/GUIDesigns.h>
@@ -606,6 +606,24 @@ GUIOSGView::onPaint(FXObject*, FXSelector, void*) {
     }
 
     if (myAdapter->makeCurrent()) {
+        if (!myGLChecked) {
+            // OSG loads GL extensions on first use and crashes if the context is unusable
+            myGLChecked = true;
+            const char* const version = (const char*)glGetString(GL_VERSION);
+            const char* const renderer = (const char*)glGetString(GL_RENDERER);
+            if (version == nullptr || renderer == nullptr) {
+                myGLUsable = false;
+                WRITE_ERROR(TL("No usable OpenGL context for the 3D view. Please update the graphics driver or select a different GPU."));
+            } else {
+                myGLUsable = true;
+                WRITE_MESSAGEF(TL("3D view uses OpenGL % on '%'."), version, renderer);
+            }
+        }
+        if (!myGLUsable) {
+            makeNonCurrent();
+            myLastUpdate = now;
+            return 1;
+        }
         myFullScreenTextNode->setNodeMask(myApp->isFullScreen() ? 0xFFFFFFFF : 0);
         myViewer->frame();
         makeNonCurrent();
@@ -1198,15 +1216,13 @@ GUIOSGView::FXOSGAdapter::useCursor(bool cursorOn) {
 
 bool
 GUIOSGView::FXOSGAdapter::makeCurrentImplementation() {
-    myParent->makeCurrent();
-    return true;
+    return myParent->makeCurrent() != 0;
 }
 
 
 bool
 GUIOSGView::FXOSGAdapter::releaseContext() {
-    myParent->makeNonCurrent();
-    return true;
+    return myParent->makeNonCurrent() != 0;
 }
 
 
