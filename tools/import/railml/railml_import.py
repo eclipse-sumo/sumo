@@ -17,7 +17,8 @@
 # @date    2026-12-07
 
 """processing chain for importing a railML scenario
-due to many data fields being optional in railML, heuristical post-processing is needed for correct track assignment and train routing
+due to many data fields being optional in railML,
+heuristical post-processing is needed for correct track assignment and train routing
 
 1. import infrastructure
 2. import timetable and define trips with best-guess stop track assignment
