@@ -36,6 +36,7 @@
 #include "HelpersEnergy.h"
 #include "HelpersMMPEVEM.h"
 #include "HelpersPHEMlight5.h"
+#include "HelpersKoFeMoAbrasion.h"
 #include "PollutantsInterface.h"
 
 
@@ -51,12 +52,14 @@ HelpersEnergy PollutantsInterface::myEnergyHelper;
 HelpersMMPEVEM PollutantsInterface::myMMPEVEMHelper;
 HelpersPHEMlight5 PollutantsInterface::myPHEMlight5Helper;
 HelpersHBEFA4 PollutantsInterface::myHBEFA4Helper;
+HelpersKoFeMoAbrasion PollutantsInterface::myKoFeMoAbrasionHelper;
 PollutantsInterface::Helper* PollutantsInterface::myHelpers[] = {
     &PollutantsInterface::myZeroHelper,
     &PollutantsInterface::myHBEFA2Helper, &PollutantsInterface::myHBEFA3Helper,
     &PollutantsInterface::myPHEMlightHelper, &PollutantsInterface::myEnergyHelper,
     &PollutantsInterface::myMMPEVEMHelper, &PollutantsInterface::myPHEMlight5Helper,
-    &PollutantsInterface::myHBEFA4Helper
+    &PollutantsInterface::myHBEFA4Helper,
+    & PollutantsInterface::myKoFeMoAbrasionHelper
 };
 std::vector<std::string> PollutantsInterface::myAllClassesStr;
 

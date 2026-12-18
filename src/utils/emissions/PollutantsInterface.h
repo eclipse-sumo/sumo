@@ -40,6 +40,7 @@ class HelpersEnergy;
 class HelpersMMPEVEM;
 class HelpersPHEMlight;
 class HelpersPHEMlight5;
+class HelpersKoFeMoAbrasion;
 
 
 // ===========================================================================
@@ -53,7 +54,12 @@ class PollutantsInterface {
 
 public:
     /// @brief Enumerating all emission types, including fuel
-    enum EmissionType { CO2, CO, HC, FUEL, NO_X, PM_X, ELEC };
+    enum EmissionType { CO2, CO, HC, FUEL, NO_X, PM_X, ELEC,
+    PM1_BRAKE_AIR, PM1_BRAKE_ROAD, PM1_TIRE_AIR, PM1_TIRE_ROAD,
+    PM2_5_BRAKE_AIR, PM2_5_BRAKE_ROAD, PM2_5_TIRE_AIR, PM2_5_TIRE_ROAD,
+    PM10_BRAKE_AIR, PM10_BRAKE_ROAD, PM10_TIRE_AIR, PM10_TIRE_ROAD,
+    PM100_BRAKE_AIR, PM100_BRAKE_ROAD, PM100_TIRE_AIR, PM100_TIRE_ROAD
+    };
 
     /**
      * @struct Emissions
@@ -392,6 +398,9 @@ private:
 
     /// @brief Instance of HBEFA4Helper which gets cleaned up automatically
     static HelpersHBEFA4 myHBEFA4Helper;
+
+    /// @brief Instance of KoFeMoAbrasionHelper which gets cleaned up automatically
+    static HelpersKoFeMoAbrasion myKoFeMoAbrasionHelper;
 
     /// @brief the known model helpers
     static Helper* myHelpers[];
