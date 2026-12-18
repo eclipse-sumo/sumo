@@ -44,3 +44,6 @@ fmi
 
 # tests involving sumo-gui
 sumo-gui
+
+# preserve ref names when comparing branches before workflow approval
+workflow_approval_compare_refs
