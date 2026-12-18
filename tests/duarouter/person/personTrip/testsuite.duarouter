@@ -234,6 +234,9 @@ pt_looped_need_transfer2
 max-traveltime
 errors
 
+# Only use services with an allowed origin and destination, including a through-only stop.
+passenger_classes
+
 # connection between successive person plan stages
 connected_stages
 disconnected_stages
