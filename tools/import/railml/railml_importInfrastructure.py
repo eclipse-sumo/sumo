@@ -359,24 +359,33 @@ def hasGeoData(options):
                 and track.trackElements[0].geoMappings[0].geoMapping[0].geoCoord[0].coord is not None)
 
 
+def interpolateCoordinate(posCoords, pos):
+    previousPos, previousCoord = posCoords[0]
+    if pos <= previousPos:
+        return previousCoord
+    for nextPos, nextCoord in posCoords[1:]:
+        if pos <= nextPos:
+            fraction = (pos - previousPos) / (nextPos - previousPos) if nextPos > previousPos else 0
+            return tuple(start + fraction * (end - start) for start, end in zip(previousCoord, nextCoord))
+        previousPos, previousCoord = nextPos, nextCoord
+    return previousCoord
+
+
 def getCoordinate(element, scale, useGeo, trackOffset, vis=None, posCoords=()):
     if useGeo:
         if element.geoCoord:
             return getLonLat(element.geoCoord[0])
         if not posCoords:
             return None
-        pos = float(element.pos)
-        previousPos, previousCoord = posCoords[0]
-        if pos <= previousPos:
-            return previousCoord
-        for nextPos, nextCoord in posCoords[1:]:
-            if pos <= nextPos:
-                fraction = (pos - previousPos) / (nextPos - previousPos)
-                return tuple(start + fraction * (end - start) for start, end in zip(previousCoord, nextCoord))
-            previousPos, previousCoord = nextPos, nextCoord
-        return previousCoord
+        return interpolateCoordinate(posCoords, float(element.pos))
     if vis is not None:
-        return vis[element.id]
+        if element.id in vis:
+            return vis[element.id]
+        if not posCoords:
+            return None
+        # elements without a visualization are placed along the drawn track
+        pos = element.absPos if element.absPos is not None else element.pos
+        return interpolateCoordinate(posCoords, float(pos) * scale)
     xOffset, yOffset, kilometrageSign = trackOffset
     if element.absPos is None:
         element.absPos = xOffset + kilometrageSign * float(element.pos)
