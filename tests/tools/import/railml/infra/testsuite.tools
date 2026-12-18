@@ -107,3 +107,6 @@ mileage_stops
 
 # Keep roads at the elevation of the generated rail crossing
 geo_level_crossing
+
+# Reverse the signed curvature when a surveyed crossing needs an extra bidi edge
+curvature_crossing
