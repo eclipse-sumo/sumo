@@ -122,7 +122,7 @@ MSDevice_Transportable::transferAtSplitOrJoin(MSBaseVehicle* otherVeh) {
         MSTransportable* t = *it;
         if (t->getNumRemainingStages() > 1) {
             MSStageDriving* const stage = dynamic_cast<MSStageDriving*>(t->getCurrentStage());
-            if (stage->canLeaveVehicle(t, myHolder, stop)) {
+            if (stage->canLeaveVehicle(t, myHolder, stop, true)) {
                 MSStageDriving* const stage2 = dynamic_cast<MSStageDriving*>(t->getNextStage(1));
                 if (stage2 && stage2->isWaitingFor(otherVeh)) {
                     auto locker = myHolder.getScopeLock();

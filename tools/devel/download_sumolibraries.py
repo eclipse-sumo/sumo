@@ -17,8 +17,9 @@
 
 """Download the assets of the latest DLR-TS/SUMOLibraries release via the GitHub REST API."""
 import argparse
-import io
 import json
+import os
+import sys
 import urllib.request
 import zipfile
 
@@ -26,6 +27,9 @@ API = "https://api.github.com/repos/DLR-TS/SUMOLibraries/releases"
 
 
 def get(url, accept="application/vnd.github+json"):
+    # only talk to the releases API of SUMOLibraries, never to URLs from elsewhere
+    if url != API and not url.startswith(API + "/"):
+        sys.exit("Unexpected URL %r" % url)
     return urllib.request.urlopen(urllib.request.Request(url, headers={"Accept": accept}))
 
 
@@ -43,15 +47,20 @@ else:
 
 print("Release", release["tag_name"])
 for asset in release["assets"]:
-    if asset["name"].endswith(".zip"):
+    # only allow plain file names, so nothing gets written outside the current directory
+    name = os.path.basename(asset["name"])
+    if name == asset["name"] and name.endswith(".zip"):
         size = asset["size"]
-        data = bytearray()
-        with get(asset["url"], "application/octet-stream") as resp:
+        done = 0
+        with get(asset["url"], "application/octet-stream") as resp, open(name, "wb") as out:
             while chunk := resp.read(1 << 20):
-                data += chunk
-                print("\r  downloading %s: %.1f / %.1f MB (%d%%)" % (asset["name"], len(data) / 1e6, size / 1e6,
-                                                                     100 * len(data) // max(size, 1)), end="", flush=True)
+                out.write(chunk)
+                done += len(chunk)
+                print("\r  downloading %s: %.1f / %.1f MB (%d%%)" % (name, done / 1e6, size / 1e6,
+                                                                     100 * done // max(size, 1)), end="", flush=True)
         print()
-        zipfile.ZipFile(io.BytesIO(data)).extractall()
+        with zipfile.ZipFile(name) as zf:
+            zf.extractall()
+        os.remove(name)
     else:
-        print("  expected zip but found", asset["name"])
+        print("  expected zip but found", name)
