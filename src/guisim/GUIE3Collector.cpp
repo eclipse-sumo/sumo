@@ -106,7 +106,7 @@ void
 GUIE3Collector::MyWrapper::drawGL(const GUIVisualizationSettings& s) const {
     GLHelper::pushName(getGlID());
     GLHelper::pushMatrix();
-    glTranslated(0, 0, GLO_JUNCTION + 0.4); // do not draw on top of linkRules
+    glTranslated(0, 0, (double)GLO_JUNCTION + 0.4); // do not draw on top of linkRules
     typedef std::vector<SingleCrossingDefinition> CrossingDefinitions;
     CrossingDefinitions::const_iterator i;
     GLHelper::setColor(s.detectorSettings.E3EntryColor);

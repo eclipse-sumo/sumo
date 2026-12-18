@@ -230,7 +230,6 @@ def getRelevantKeyWords(paper, keywords):
 
 
 def getBibtexType(semanticScholarType):
-    global ArticleTypeMap
     if semanticScholarType is None or semanticScholarType[0] not in ArticleTypeMap:
         return "Article"
     return ArticleTypeMap[semanticScholarType[0]]

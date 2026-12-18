@@ -1,0 +1,8 @@
+<routes>
+    <vType id="car" vClass="passenger"/>
+    <vType id="bus" vClass="bus"/>
+    <vType id="truck" vClass="truck"/>
+    <trip id="car" type="car" depart="0" from="start" to="end"/>
+    <trip id="bus" type="bus" depart="80" from="start" to="end"/>
+    <trip id="truck" type="truck" depart="160" from="start" to="end"/>
+</routes>
