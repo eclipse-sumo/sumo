@@ -107,3 +107,6 @@ mileage_stops
 
 # Keep roads at the elevation of the generated rail crossing
 geo_level_crossing
+
+# Preserve electric permissions on an automatically generated reverse edge
+electrification_crossing
