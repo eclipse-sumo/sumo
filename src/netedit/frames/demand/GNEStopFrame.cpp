@@ -477,6 +477,12 @@ GNEStopFrame::getStopParameter(const SumoXMLTag stopTag, const GNELane* lane, co
             stop.parametersSet |= STOP_JOIN_SET;
         }
     }
+    if (stopBaseObject->hasStringAttribute(SUMO_ATTR_BOARDING_CLASSES)) {
+        stop.boardingClasses = parseVehicleClasses(stopBaseObject->getStringAttribute(SUMO_ATTR_BOARDING_CLASSES));
+    }
+    if (stopBaseObject->hasStringAttribute(SUMO_ATTR_UNBOARDING_CLASSES)) {
+        stop.unboardingClasses = parseVehicleClasses(stopBaseObject->getStringAttribute(SUMO_ATTR_UNBOARDING_CLASSES));
+    }
     if (stopBaseObject->hasStringListAttribute(SUMO_ATTR_PERMITTED)) {
         const auto permitted = stopBaseObject->getStringListAttribute(SUMO_ATTR_PERMITTED);
         if (permitted.size() > 0) {
