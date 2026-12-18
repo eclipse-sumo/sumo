@@ -1,0 +1,5 @@
+--node-files $TEXTTEST_HOME/netconvert/import/XML/bidi/TWLT_sidewalks/input_plain.nod.xml
+--edge-files $TEXTTEST_HOME/netconvert/import/XML/bidi/TWLT_sidewalks/input_plain.edg.xml
+--connection-files $TEXTTEST_HOME/netconvert/import/XML/bidi/TWLT_sidewalks/input_plain.con.xml
+--ignore-errors.edge-type --tls.set cluster3892451598_766875150
+-o net.net.xml
