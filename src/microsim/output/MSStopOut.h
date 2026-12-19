@@ -80,6 +80,8 @@ public:
 
     void stopEnded(const SUMOVehicle* veh, const MSStop& stop, bool simEnd = false);
 
+    void stopSkippedByRerouting(const SUMOVehicle* veh, const MSStop& stop);
+
     /// @brief generate output for vehicles which are still stopped at simulation end
     void generateOutputForUnfinished();
 
@@ -105,9 +107,12 @@ private:
         int unloadedContainers;
     };
 
+    void writeStop(const SUMOVehicle* veh, const MSStop& stop, const StopInfo& si, bool simEnd, bool skipped);
+
     std::map<const SUMOVehicle*, StopInfo, ComparatorNumericalIdLess> myStopped;
 
     OutputDevice& myDevice;
+    const bool myWriteSkipped;
 
     static MSStopOut* myInstance;
 
