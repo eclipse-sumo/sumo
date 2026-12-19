@@ -66,6 +66,7 @@ NBTurningDirectionsComputer::computeTurnDirectionsForNode(NBNode* node, bool war
     std::vector<Combination> combinations;
     const bool geometryLike = node->geometryLike();
     for (NBEdge* outedge : outgoing) {
+        const SVCPermissions outPermissions = outedge->getPermissions();
         for (NBEdge* e : incoming) {
             // @todo: check whether NBHelpers::relAngle is properly defined and whether it should really be used, here
             const double signedAngle = NBHelpers::normRelAngle(e->getAngleAtNode(node), outedge->getAngleAtNode(node));
@@ -85,9 +86,10 @@ NBTurningDirectionsComputer::computeTurnDirectionsForNode(NBNode* node, bool war
                 std::cout << "incoming=" << e->getID() << " outgoing=" << outedge->getID() << " relAngle=" << NBHelpers::relAngle(e->getAngleAtNode(node), outedge->getAngleAtNode(node)) << "\n";
             }
 #endif
-            const bool badPermissions = ((outedge->getPermissions() & e->getPermissions() & ~SVC_PEDESTRIAN) == 0
-                                         && !geometryLike
-                                         && outedge->getPermissions() != e->getPermissions());
+            const SVCPermissions inPermissions = e->getPermissions();
+            const bool samePermissions = inPermissions == outPermissions;
+            const bool badPermissions = (outPermissions & inPermissions & ~SVC_PEDESTRIAN) == 0
+                                        && !geometryLike && !samePermissions;
             if (e->getFromNode() == outedge->getToNode()
                     && (angle > 120 || e->getFromNode()->getPosition() == e->getToNode()->getPosition())
                     && !badPermissions) {
@@ -126,11 +128,7 @@ NBTurningDirectionsComputer::computeTurnDirectionsForNode(NBNode* node, bool war
                 // penalty
                 angle -= 90;
             }
-            Combination c;
-            c.from = e;
-            c.to = outedge;
-            c.angle = angle;
-            combinations.push_back(c);
+            combinations.push_back({e, outedge, angle, samePermissions});
         }
     }
     // sort combinations so that the ones with the highest angle are at the begin

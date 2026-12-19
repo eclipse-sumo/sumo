@@ -3,3 +3,6 @@
 
 # multiple parallel edges between the same junctions
 2turnarounds_spread
+
+# parallel turning candidates with equal angles and varied permissions
+turnaround_permissions
