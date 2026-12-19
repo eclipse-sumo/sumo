@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15T01:04:02.269882+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <full-output value="full.xml"/>
+    </output>
+
+    <time>
+        <end value="4"/>
+    </time>
+
+    <processing>
+        <lateral-resolution value="0.8"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<full-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/full_file.xsd">
+    <data timestep="0.00">
+        <vehicles>
+            <vehicle id="v_lc" eclass="HBEFA4/PC_petrol_Euro-4" CO2="1613.94" CO="0.38" HC="0.00" NOx="0.62" PMx="0.13" fuel="523.23" electricity="0.00" noise="58.34" route="!v_lc" type="t_lc" waiting="0.00" lane="e1_0" pos="48.00" speed="5.00" angle="90.00" x="48.00" y="-3.30"/>
+            <vehicle id="v_uturn" eclass="HBEFA4/PC_petrol_Euro-4" CO2="1613.94" CO="0.38" HC="0.00" NOx="0.62" PMx="0.13" fuel="523.23" electricity="0.00" noise="58.34" route="!v_uturn" type="t_uturn" waiting="0.00" lane="e2_1" pos="46.00" speed="5.00" angle="90.00" x="96.00" y="-0.60"/>
+        </vehicles>
+        <edges>
+            <edge id=":A_0" traveltime="1.28">
+                <lane id=":A_0_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="3.65" meanspeed="3.65" occupancy="0.00" vehicle_count="0"/>
+            </edge>
+            <edge id=":B_0" traveltime="0.01">
+                <lane id=":B_0_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id=":B_0_1" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+            </edge>
+            <edge id=":B_2" traveltime="0.01">
+                <lane id=":B_2_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id=":B_2_1" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+            </edge>
+            <edge id=":C_0" traveltime="1.28">
+                <lane id=":C_0_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="3.65" meanspeed="3.65" occupancy="0.00" vehicle_count="0"/>
+            </edge>
+            <edge id="-e1" traveltime="3.60">
+                <lane id="-e1_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id="-e1_1" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+            </edge>
+            <edge id="-e2" traveltime="3.60">
+                <lane id="-e2_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id="-e2_1" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+            </edge>
+            <edge id="e1" traveltime="5.29">
+                <lane id="e1_0" CO="0.38" CO2="1613.94" NOx="0.62" PMx="0.13" HC="0.00" noise="58.34" fuel="523.23" electricity="0.00" maxspeed="13.89" meanspeed="5.00" occupancy="0.24" vehicle_count="1"/>
+                <lane id="e1_1" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+            </edge>
+            <edge id="e2" traveltime="5.29">
+                <lane id="e2_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id="e2_1" CO="0.38" CO2="1613.94" NOx="0.62" PMx="0.13" HC="0.00" noise="58.34" fuel="523.23" electricity="0.00" maxspeed="13.89" meanspeed="5.00" occupancy="0.20" vehicle_count="1"/>
+            </edge>
+        </edges>
+        <tls/>
+    </data>
+    <data timestep="1.00">
+        <vehicles>
+            <vehicle id="v_lc" eclass="HBEFA4/PC_petrol_Euro-4" CO2="1613.94" CO="0.38" HC="0.00" NOx="0.62" PMx="0.13" fuel="523.23" electricity="0.00" noise="58.34" route="!v_lc" type="t_lc" waiting="0.00" lane="e2_1" pos="2.90" speed="5.00" angle="85.22" x="52.90" y="-2.30"/>
+            <vehicle id="v_uturn" eclass="HBEFA4/PC_petrol_Euro-4" CO2="0.00" CO="0.00" HC="0.00" NOx="0.00" PMx="0.00" fuel="0.00" electricity="0.00" noise="53.79" route="!v_uturn" type="t_uturn" waiting="0.00" lane="e2_1" pos="50.00" speed="4.00" angle="90.57" x="100.00" y="-0.70"/>
+        </vehicles>
+        <edges>
+            <edge id=":A_0" traveltime="1.28">
+                <lane id=":A_0_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="3.65" meanspeed="3.65" occupancy="0.00" vehicle_count="0"/>
+            </edge>
+            <edge id=":B_0" traveltime="0.01">
+                <lane id=":B_0_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id=":B_0_1" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+            </edge>
+            <edge id=":B_2" traveltime="0.01">
+                <lane id=":B_2_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id=":B_2_1" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="91.00" vehicle_count="0"/>
+            </edge>
+            <edge id=":C_0" traveltime="1.28">
+                <lane id=":C_0_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="3.65" meanspeed="3.65" occupancy="0.00" vehicle_count="0"/>
+            </edge>
+            <edge id="-e1" traveltime="3.60">
+                <lane id="-e1_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id="-e1_1" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+            </edge>
+            <edge id="-e2" traveltime="3.60">
+                <lane id="-e2_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id="-e2_1" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+            </edge>
+            <edge id="e1" traveltime="3.60">
+                <lane id="e1_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id="e1_1" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.18" vehicle_count="0"/>
+            </edge>
+            <edge id="e2" traveltime="6.55">
+                <lane id="e2_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id="e2_1" CO="0.38" CO2="1613.94" NOx="0.62" PMx="0.13" HC="0.00" noise="59.65" fuel="523.23" electricity="0.00" maxspeed="13.89" meanspeed="4.50" occupancy="0.26" vehicle_count="2"/>
+            </edge>
+        </edges>
+        <tls/>
+    </data>
+    <data timestep="2.00">
+        <vehicles>
+            <vehicle id="v_lc" eclass="HBEFA4/PC_petrol_Euro-4" CO2="1613.94" CO="0.38" HC="0.00" NOx="0.62" PMx="0.13" fuel="523.23" electricity="0.00" noise="58.34" route="!v_lc" type="t_lc" waiting="0.00" lane="e2_1" pos="7.90" speed="5.00" angle="83.88" x="57.90" y="-1.60"/>
+            <vehicle id="v_uturn" eclass="HBEFA4/PC_petrol_Euro-4" CO2="0.00" CO="0.00" HC="0.00" NOx="0.00" PMx="0.00" fuel="0.00" electricity="0.00" noise="56.12" route="!v_uturn" type="t_uturn" waiting="0.00" lane=":C_0_0" pos="3.65" speed="3.65" angle="81.13" x="100.41" y="0.37"/>
+        </vehicles>
+        <edges>
+            <edge id=":A_0" traveltime="1.28">
+                <lane id=":A_0_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="3.65" meanspeed="3.65" occupancy="0.00" vehicle_count="0"/>
+            </edge>
+            <edge id=":B_0" traveltime="0.01">
+                <lane id=":B_0_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id=":B_0_1" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+            </edge>
+            <edge id=":B_2" traveltime="0.01">
+                <lane id=":B_2_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id=":B_2_1" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="41.00" vehicle_count="0"/>
+            </edge>
+            <edge id=":C_0" traveltime="1.28">
+                <lane id=":C_0_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="56.12" fuel="0.00" electricity="0.00" maxspeed="3.65" meanspeed="3.65" occupancy="0.78" vehicle_count="1"/>
+            </edge>
+            <edge id="-e1" traveltime="3.60">
+                <lane id="-e1_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id="-e1_1" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+            </edge>
+            <edge id="-e2" traveltime="3.60">
+                <lane id="-e2_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id="-e2_1" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+            </edge>
+            <edge id="e1" traveltime="3.60">
+                <lane id="e1_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id="e1_1" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.08" vehicle_count="0"/>
+            </edge>
+            <edge id="e2" traveltime="5.29">
+                <lane id="e2_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id="e2_1" CO="0.38" CO2="1613.94" NOx="0.62" PMx="0.13" HC="0.00" noise="58.34" fuel="523.23" electricity="0.00" maxspeed="13.89" meanspeed="5.00" occupancy="0.29" vehicle_count="1"/>
+            </edge>
+        </edges>
+        <tls/>
+    </data>
+    <data timestep="3.00">
+        <vehicles>
+            <vehicle id="v_lc" eclass="HBEFA4/PC_petrol_Euro-4" CO2="1613.94" CO="0.38" HC="0.00" NOx="0.62" PMx="0.13" fuel="523.23" electricity="0.00" noise="58.34" route="!v_lc" type="t_lc" waiting="0.00" lane="e2_1" pos="12.90" speed="5.00" angle="86.43" x="62.90" y="-1.60"/>
+            <vehicle id="v_uturn" eclass="HBEFA4/PC_petrol_Euro-4" CO2="1583.73" CO="0.15" HC="0.00" NOx="0.61" PMx="0.10" fuel="513.44" electricity="0.00" noise="57.57" route="!v_uturn" type="t_uturn" waiting="0.00" lane="-e2_1" pos="2.63" speed="3.65" angle="3.39" x="97.37" y="0.90"/>
+        </vehicles>
+        <edges>
+            <edge id=":A_0" traveltime="1.28">
+                <lane id=":A_0_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="3.65" meanspeed="3.65" occupancy="0.00" vehicle_count="0"/>
+            </edge>
+            <edge id=":B_0" traveltime="0.01">
+                <lane id=":B_0_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id=":B_0_1" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+            </edge>
+            <edge id=":B_2" traveltime="0.01">
+                <lane id=":B_2_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id=":B_2_1" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+            </edge>
+            <edge id=":C_0" traveltime="1.28">
+                <lane id=":C_0_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="3.65" meanspeed="3.65" occupancy="1.58" vehicle_count="0"/>
+            </edge>
+            <edge id="-e1" traveltime="3.60">
+                <lane id="-e1_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id="-e1_1" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+            </edge>
+            <edge id="-e2" traveltime="5.70">
+                <lane id="-e2_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id="-e2_1" CO="0.15" CO2="1583.73" NOx="0.61" PMx="0.10" HC="0.00" noise="57.57" fuel="513.44" electricity="0.00" maxspeed="13.89" meanspeed="3.65" occupancy="0.05" vehicle_count="1"/>
+            </edge>
+            <edge id="e1" traveltime="3.60">
+                <lane id="e1_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id="e1_1" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+            </edge>
+            <edge id="e2" traveltime="5.29">
+                <lane id="e2_0" CO="0.00" CO2="0.00" NOx="0.00" PMx="0.00" HC="0.00" noise="0.00" fuel="0.00" electricity="0.00" maxspeed="13.89" meanspeed="13.89" occupancy="0.00" vehicle_count="0"/>
+                <lane id="e2_1" CO="0.38" CO2="1613.94" NOx="0.62" PMx="0.13" HC="0.00" noise="58.34" fuel="523.23" electricity="0.00" maxspeed="13.89" meanspeed="5.00" occupancy="0.29" vehicle_count="1"/>
+            </edge>
+        </edges>
+        <tls/>
+    </data>
+</full-export>

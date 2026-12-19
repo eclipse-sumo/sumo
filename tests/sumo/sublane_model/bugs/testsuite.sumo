@@ -120,3 +120,7 @@ ticket18030
 
 # deadlock after stopping
 ticket18289
+
+# duplicate vehicles in myPartialVehicles
+ticket8361
+ticket8361_bidi

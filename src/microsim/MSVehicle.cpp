@@ -5105,13 +5105,24 @@ MSVehicle::updateFurtherLanes(std::vector<MSLane*>& furtherLanes, std::vector<do
         // There are candidates for further lanes. (passedLanes[-1] is the current lane, or current shadow lane in context of updateShadowLanes())
         std::vector<MSLane*>::const_iterator fi = furtherLanes.begin();
         std::vector<double>::const_iterator fpi = furtherLanesPosLat.begin();
+        const bool myBidiApplies = myLane->getBidiLane() != nullptr
+                                   && (!isRailway(getVClass()) || (myLane->getPermissions() & ~SVC_RAIL_CLASSES) != 0);
         for (auto pi = passedLanes.rbegin() + 1; pi != passedLanes.rend() && backPosOnPreviousLane < 0; ++pi) {
             // As long as vehicle back reaches into passed lane, add it to the further lanes
             MSLane* further = *pi;
+            const bool furtherBidiApplies = further->getBidiLane() != nullptr
+                                            && (!isRailway(getVClass()) || (further->getPermissions() & ~SVC_RAIL_CLASSES) != 0);
+            if (further == myLane
+                    || (myBidiApplies && further == myLane->getBidiLane())
+                    || std::find(newFurther.begin(), newFurther.end(), further) != newFurther.end()
+                    || (furtherBidiApplies
+                        && (further->getBidiLane() == myLane
+                            || std::find(newFurther.begin(), newFurther.end(), further->getBidiLane()) != newFurther.end()))) {
+                break;
+            }
             newFurther.push_back(further);
             backPosOnPreviousLane += further->setPartialOccupation(this);
-            if (further->getBidiLane() != nullptr
-                    && (!isRailway(getVClass()) || (further->getPermissions() & ~SVC_RAIL_CLASSES) != 0)) {
+            if (furtherBidiApplies) {
                 further->getBidiLane()->setPartialOccupation(this);
             }
             if (fi != furtherLanes.end() && further == *fi) {
@@ -5657,7 +5668,24 @@ MSVehicle::enterLaneAtMove(MSLane* enteredLane, bool onTeleporting) {
         if (myLane->getBidiLane() != nullptr && (!isRailway(getVClass()) || (myLane->getPermissions() & ~SVC_RAIL_CLASSES) != 0)) {
             // railways don't need to "see" each other when moving in opposite directions on the same track (efficiency)
             // (unless the lane is shared with cars)
-            myLane->getBidiLane()->setPartialOccupation(this);
+            MSLane* const bidi = myLane->getBidiLane();
+            for (auto it = myFurtherLanes.begin(); it != myFurtherLanes.end(); ) {
+                if (*it == bidi || *it == myLane) {
+                    const int idx = (int)(it - myFurtherLanes.begin());
+                    (*it)->resetPartialOccupation(this);
+                    if ((*it)->getBidiLane() != nullptr
+                            && (!isRailway(getVClass()) || ((*it)->getPermissions() & ~SVC_RAIL_CLASSES) != 0)) {
+                        (*it)->getBidiLane()->resetPartialOccupation(this);
+                    }
+                    it = myFurtherLanes.erase(it);
+                    if (idx < (int)myFurtherLanesPosLat.size()) {
+                        myFurtherLanesPosLat.erase(myFurtherLanesPosLat.begin() + idx);
+                    }
+                } else {
+                    ++it;
+                }
+            }
+            bidi->setPartialOccupation(this);
         }
     } else {
         // normal move() isn't called so reset position here. must be done

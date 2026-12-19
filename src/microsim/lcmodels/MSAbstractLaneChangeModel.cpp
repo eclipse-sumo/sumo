@@ -301,6 +301,7 @@ MSAbstractLaneChangeModel::primaryLaneChanged(MSLane* source, MSLane* target, in
             target->forceVehicleInsertion(&myVehicle, myVehicle.getPositionOnLane(), MSMoveReminder::NOTIFICATION_LANE_CHANGE, myVehicle.getLateralPositionOnLane());
         }
     } else {
+        cleanupShadowLane();
         myVehicle.enterLaneAtLaneChange(target);
         target->enteredByLaneChange(&myVehicle);
     }
@@ -471,11 +472,13 @@ MSAbstractLaneChangeModel::cleanupShadowLane() {
             std::cout << SIMTIME << " cleanupShadowLane2\n";
         }
         further->resetPartialOccupation(&myVehicle);
-        if (further->getBidiLane() != nullptr) {
+        if (further->getBidiLane() != nullptr
+                && (!isRailway(myVehicle.getVClass()) || (further->getPermissions() & ~SVC_RAIL_CLASSES) != 0)) {
             further->getBidiLane()->resetPartialOccupation(&myVehicle);
         }
     }
     myShadowFurtherLanes.clear();
+    myShadowFurtherLanesPosLat.clear();
     myNoPartiallyOccupatedByShadow.clear();
 }
 
@@ -537,29 +540,57 @@ MSAbstractLaneChangeModel::updateShadowLane() {
 #endif
         myShadowLane->resetPartialOccupation(&myVehicle);
     }
-    myShadowLane = getShadowLane(myVehicle.getLane());
+    const MSLane* const myLane = myVehicle.getLane();
+    const std::vector<MSLane*>& further = myVehicle.getFurtherLanes();
+    const bool nonRail = !isRailway(myVehicle.getVClass());
+    const auto bidiApplies = [nonRail](const MSLane* l) {
+        return l->getBidiLane() != nullptr && (nonRail || (l->getPermissions() & ~SVC_RAIL_CLASSES) != 0);
+    };
+    const MSLane* const myBidi = bidiApplies(myLane) ? myLane->getBidiLane() : nullptr;
+    const auto alreadyOccupied = [&](const MSLane* cand) {
+        if (cand == myLane || cand == myBidi
+                || std::find(further.begin(), further.end(), cand) != further.end()) {
+            return true;
+        }
+        if (bidiApplies(cand)) {
+            const MSLane* const candBidi = cand->getBidiLane();
+            if (candBidi == myLane || std::find(further.begin(), further.end(), candBidi) != further.end()) {
+                return true;
+            }
+        }
+        return false;
+    };
+    myShadowLane = getShadowLane(myLane);
     std::vector<MSLane*> passed;
     if (myShadowLane != nullptr) {
-        myShadowLane->setPartialOccupation(&myVehicle);
-        const std::vector<MSLane*>& further = myVehicle.getFurtherLanes();
-        if (myAmOpposite) {
-            assert(further.size() == 0);
+        if (alreadyOccupied(myShadowLane)) {
+            myShadowLane = nullptr;
         } else {
-            const std::vector<double>& furtherPosLat = myVehicle.getFurtherLanesPosLat();
-            assert(further.size() == furtherPosLat.size());
-            passed.push_back(myShadowLane);
-            for (int i = 0; i < (int)further.size(); ++i) {
-                MSLane* shadowFurther = getShadowLane(further[i], furtherPosLat[i]);
+            myShadowLane->setPartialOccupation(&myVehicle);
+            if (myAmOpposite) {
+                assert(further.size() == 0);
+            } else {
+                const std::vector<double>& furtherPosLat = myVehicle.getFurtherLanesPosLat();
+                assert(further.size() == furtherPosLat.size());
+                passed.push_back(myShadowLane);
+                for (int i = 0; i < (int)further.size(); ++i) {
+                    MSLane* shadowFurther = getShadowLane(further[i], furtherPosLat[i]);
 #ifdef DEBUG_SHADOWLANE
-                if (debugVehicle()) {
-                    std::cout << SIMTIME << "   further=" << further[i]->getID() << " (posLat=" << furtherPosLat[i] << ") shadowFurther=" << Named::getIDSecure(shadowFurther) << "\n";
-                }
+                    if (debugVehicle()) {
+                        std::cout << SIMTIME << "   further=" << further[i]->getID() << " (posLat=" << furtherPosLat[i] << ") shadowFurther=" << Named::getIDSecure(shadowFurther) << "\n";
+                    }
 #endif
-                if (shadowFurther != nullptr && shadowFurther->getLinkTo(passed.back()) != nullptr) {
-                    passed.push_back(shadowFurther);
+                    if (shadowFurther != nullptr
+                            && !alreadyOccupied(shadowFurther)
+                            && std::find(passed.begin(), passed.end(), shadowFurther) == passed.end()
+                            && (!bidiApplies(shadowFurther)
+                                || std::find(passed.begin(), passed.end(), shadowFurther->getBidiLane()) == passed.end())
+                            && shadowFurther->getLinkTo(passed.back()) != nullptr) {
+                        passed.push_back(shadowFurther);
+                    }
                 }
+                std::reverse(passed.begin(), passed.end());
             }
-            std::reverse(passed.begin(), passed.end());
         }
     } else {
         if (isChangingLanes() && myVehicle.getLateralOverlap() > NUMERICAL_EPS) {
