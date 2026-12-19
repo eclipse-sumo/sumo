@@ -12731,16 +12731,16 @@ msgid "Green verge (back)"
 msgstr "Зелёная полоса (сзади)"
 
 #: src/netedit/elements/network/GNELane.cpp:2153
-msgid "Add restricted %"
-msgstr "Добавить ограниченную %"
+msgid "Add restricted lane"
+msgstr "Добавить ограниченную полосу"
 
 #: src/netedit/elements/network/GNELane.cpp:2154
-msgid "Remove restricted %"
-msgstr "Удалить ограниченную %"
+msgid "Remove restricted lane"
+msgstr "Удалить ограниченную полосу"
 
 #: src/netedit/elements/network/GNELane.cpp:2155
-msgid "Transform to restricted %"
-msgstr "Преобразовать в ограниченную %"
+msgid "Transform to restricted lane"
+msgstr "Преобразовать в ограниченную полосу"
 
 #: src/netedit/elements/network/GNELane.cpp:2196
 msgid "Template operations (% selected)"

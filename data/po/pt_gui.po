@@ -12712,16 +12712,16 @@ msgid "Green verge (back)"
 msgstr "Canteiro verde (atrás)"
 
 #: src/netedit/elements/network/GNELane.cpp:2153
-msgid "Add restricted %"
-msgstr "Adicionar % restrito"
+msgid "Add restricted lane"
+msgstr "Adicionar faixa restrita"
 
 #: src/netedit/elements/network/GNELane.cpp:2154
-msgid "Remove restricted %"
-msgstr "Remover % restrito"
+msgid "Remove restricted lane"
+msgstr "Remover faixa restrita"
 
 #: src/netedit/elements/network/GNELane.cpp:2155
-msgid "Transform to restricted %"
-msgstr "Transformar em restrito %"
+msgid "Transform to restricted lane"
+msgstr "Transformar em faixa restrita"
 
 #: src/netedit/elements/network/GNELane.cpp:2196
 msgid "Template operations (% selected)"

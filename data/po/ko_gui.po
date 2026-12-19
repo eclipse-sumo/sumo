@@ -14573,18 +14573,18 @@ msgstr "녹지대 (뒤)"
 
 #: src/netedit/elements/network/GNELane.cpp:2153
 #, fuzzy
-msgid "Add restricted %"
-msgstr "제한된 % 추가"
+msgid "Add restricted lane"
+msgstr "제한된 차로 추가"
 
 #: src/netedit/elements/network/GNELane.cpp:2154
 #, fuzzy
-msgid "Remove restricted %"
-msgstr "제한된 % 제거"
+msgid "Remove restricted lane"
+msgstr "제한된 차로 제거"
 
 #: src/netedit/elements/network/GNELane.cpp:2155
 #, fuzzy
-msgid "Transform to restricted %"
-msgstr "제한된 %로 변환"
+msgid "Transform to restricted lane"
+msgstr "제한된 차로로 변환"
 
 #: src/netedit/elements/network/GNELane.cpp:2196
 #, fuzzy

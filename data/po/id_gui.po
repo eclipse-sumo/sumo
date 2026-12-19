@@ -12766,16 +12766,16 @@ msgid "Green verge (back)"
 msgstr "Jalur hijau (belakang)"
 
 #: src/netedit/elements/network/GNELane.cpp:2153
-msgid "Add restricted %"
-msgstr "Tambah % terbatas"
+msgid "Add restricted lane"
+msgstr "Tambah lajur terbatas"
 
 #: src/netedit/elements/network/GNELane.cpp:2154
-msgid "Remove restricted %"
-msgstr "Hapus % terbatas"
+msgid "Remove restricted lane"
+msgstr "Hapus lajur terbatas"
 
 #: src/netedit/elements/network/GNELane.cpp:2155
-msgid "Transform to restricted %"
-msgstr "Ubah menjadi % terbatas"
+msgid "Transform to restricted lane"
+msgstr "Ubah menjadi lajur terbatas"
 
 #: src/netedit/elements/network/GNELane.cpp:2196
 msgid "Template operations (% selected)"
