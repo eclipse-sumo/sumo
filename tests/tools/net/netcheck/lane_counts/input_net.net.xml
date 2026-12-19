@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Generated with netconvert -c lanes.netccfg. -->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,100.00" convBoundary="0.00,0.00,300.00,450.00" origBoundary="0.00,-100.00,300.00,350.00" projParameter="!"/>
+
+    <edge id="balanced" from="u" to="v" priority="-1">
+        <lane id="balanced_0" index="0" speed="13.89" length="100.00" shape="0.00,395.20 98.50,395.20"/>
+        <lane id="balanced_1" index="1" speed="13.89" length="100.00" shape="0.00,398.40 98.50,398.40"/>
+    </edge>
+    <edge id="entry" from="a" to="b" priority="-1">
+        <lane id="entry_0" index="0" speed="13.89" length="100.00" shape="0.00,98.40 96.00,98.40"/>
+    </edge>
+    <edge id="left" from="v" to="x" priority="-1">
+        <lane id="left_0" index="0" speed="13.89" length="111.80" shape="104.20,400.31 200.72,448.57"/>
+    </edge>
+    <edge id="onward" from="c" to="d" priority="-1">
+        <lane id="onward_0" index="0" speed="13.89" length="100.36" shape="208.06,95.20 300.00,95.20"/>
+        <lane id="onward_1" index="1" allow="bus" speed="13.89" length="100.36" shape="208.06,98.40 300.00,98.40"/>
+    </edge>
+    <edge id="reverse" from="c" to="b" priority="-1">
+        <lane id="reverse_0" index="0" speed="13.89" length="113.73" shape="204.74,111.20 104.00,111.20"/>
+        <lane id="reverse_1" index="1" speed="13.89" length="113.73" shape="204.74,108.00 104.00,108.00"/>
+        <lane id="reverse_2" index="2" speed="13.89" length="113.73" shape="204.74,104.80 104.00,104.80"/>
+        <lane id="reverse_3" index="3" speed="13.89" length="113.73" shape="204.74,101.60 104.00,101.60"/>
+    </edge>
+    <edge id="right" from="v" to="y" priority="-1">
+        <lane id="right_0" index="0" speed="13.89" length="111.80" shape="107.70,394.36 199.28,348.57"/>
+    </edge>
+    <edge id="spur" from="c" to="e" priority="-1">
+        <lane id="spur_0" index="0" speed="13.89" length="129.90" shape="210.58,87.16 298.87,-1.13"/>
+    </edge>
+    <edge id="wide" from="b" to="c" priority="-1">
+        <lane id="wide_0" index="0" speed="13.89" length="113.73" shape="104.00,88.80 204.74,88.80"/>
+        <lane id="wide_1" index="1" speed="13.89" length="113.73" shape="104.00,92.00 204.74,92.00"/>
+        <lane id="wide_2" index="2" speed="13.89" length="113.73" shape="104.00,95.20 204.74,95.20"/>
+        <lane id="wide_3" index="3" allow="bus" speed="13.89" length="113.73" shape="104.00,98.40 204.74,98.40"/>
+    </edge>
+
+    <junction id="a" type="dead_end" x="0.00" y="100.00" incLanes="" intLanes="" shape="0.00,100.00 0.00,96.80"/>
+    <junction id="b" type="priority" x="100.00" y="100.00" incLanes="reverse_0 reverse_1 reverse_2 reverse_3 entry_0" intLanes="" shape="104.00,112.80 104.00,87.20 101.67,87.91 100.54,89.69 99.46,94.31 98.33,96.09 96.00,96.80 96.00,100.00 98.69,100.95 99.75,103.32 100.25,109.48 101.31,111.85">
+        <request index="0" response="0000" foes="0000"/>
+        <request index="1" response="0000" foes="0000"/>
+        <request index="2" response="0000" foes="0000"/>
+        <request index="3" response="0000" foes="0000"/>
+    </junction>
+    <junction id="c" type="priority" x="200.00" y="100.00" incLanes="wide_0 wide_1 wide_2 wide_3" intLanes="" shape="208.06,100.00 208.06,93.60 207.73,93.01 208.14,92.27 208.94,91.24 210.13,89.91 211.71,88.29 209.45,86.03 208.40,86.68 207.68,86.91 206.84,87.07 205.85,87.17 204.74,87.20 204.74,112.80">
+        <request index="0" response="000000" foes="000000"/>
+        <request index="1" response="000000" foes="001100"/>
+        <request index="2" response="000010" foes="001010"/>
+        <request index="3" response="000110" foes="000110"/>
+        <request index="4" response="000000" foes="000000"/>
+        <request index="5" response="000000" foes="000000"/>
+    </junction>
+    <junction id="d" type="dead_end" x="300.00" y="100.00" incLanes="onward_0 onward_1" intLanes="" shape="300.00,93.60 300.00,100.00"/>
+    <junction id="e" type="dead_end" x="300.00" y="0.00" incLanes="spur_0" intLanes="" shape="297.74,-2.26 300.00,-0.00"/>
+    <junction id="u" type="dead_end" x="0.00" y="400.00" incLanes="" intLanes="" shape="0.00,400.00 0.00,393.60"/>
+    <junction id="v" type="priority" x="100.00" y="400.00" incLanes="balanced_0 balanced_1" intLanes="" shape="103.49,401.74 104.92,398.88 104.71,398.24 105.12,397.77 105.88,397.21 106.98,396.55 108.42,395.79 106.99,392.93 104.04,393.95 102.91,393.98 101.75,393.85 100.34,393.68 98.50,393.60 98.50,400.00 100.44,400.19 101.10,400.43 101.73,400.77 102.48,401.20">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="x" type="dead_end" x="200.00" y="450.00" incLanes="left_0" intLanes="" shape="201.43,447.14 200.00,450.00"/>
+    <junction id="y" type="dead_end" x="200.00" y="350.00" incLanes="right_0" intLanes="" shape="198.57,347.14 200.00,350.00"/>
+
+    <connection from="balanced" to="right" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from="balanced" to="left" fromLane="1" toLane="0" dir="s" state="M"/>
+    <connection from="entry" to="wide" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="entry" to="wide" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from="entry" to="wide" fromLane="0" toLane="2" dir="s" state="M"/>
+    <connection from="entry" to="wide" fromLane="0" toLane="3" dir="s" state="M"/>
+    <connection from="wide" to="spur" fromLane="0" toLane="0" allow="bus" dir="r" state="M"/>
+    <connection from="wide" to="onward" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="wide" to="onward" fromLane="1" toLane="0" dir="s" state="m"/>
+    <connection from="wide" to="onward" fromLane="2" toLane="0" dir="s" state="m"/>
+    <connection from="wide" to="onward" fromLane="3" toLane="1" dir="s" state="M"/>
+    <connection from="wide" to="reverse" fromLane="3" toLane="3" dir="t" state="M"/>
+
+</net>

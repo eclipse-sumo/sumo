@@ -1,0 +1,14 @@
+<connections>
+    <connection from="entry" to="wide" fromLane="0" toLane="0"/>
+    <connection from="entry" to="wide" fromLane="0" toLane="1"/>
+    <connection from="entry" to="wide" fromLane="0" toLane="2"/>
+    <connection from="entry" to="wide" fromLane="0" toLane="3"/>
+    <connection from="wide" to="onward" fromLane="0" toLane="0"/>
+    <connection from="wide" to="onward" fromLane="1" toLane="0"/>
+    <connection from="wide" to="onward" fromLane="2" toLane="0"/>
+    <connection from="wide" to="onward" fromLane="3" toLane="1"/>
+    <connection from="wide" to="spur" fromLane="0" toLane="0" allow="bus"/>
+    <connection from="wide" to="reverse" fromLane="3" toLane="3"/>
+    <connection from="balanced" to="left" fromLane="1" toLane="0"/>
+    <connection from="balanced" to="right" fromLane="0" toLane="0"/>
+</connections>
