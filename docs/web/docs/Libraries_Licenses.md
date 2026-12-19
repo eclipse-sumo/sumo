@@ -72,6 +72,15 @@ license files but we strive to list them here as well:
 - License: BSD-2-Clause, see [license
   file](https://github.com/eclipse-sumo/sumo/blob/main/src/foreign/RoutingKit/LICENSE)
 
+### [Functional Mock-up Interface](https://fmi-standard.org/)
+
+SUMO includes the C headers for FMI 2.0.1 to build a Functional Mock-up Unit. The headers use the BSD 2-Clause License. [FMI 2.0.1 header notice](https://github.com/modelica/fmi-standard/blob/v2.0.1/headers/fmi2Functions.h)
+
+### Contributed tool submodules
+
+- SUMOActivityGen generates scenario demand. The included revision uses the Eclipse Public License 2.0. [SUMOActivityGen license](https://github.com/lcodeca/SUMOActivityGen/blob/01908f19b8246df75ae55b7fa343af00bf283624/LICENSE)
+- TraCI4Matlab is a MATLAB client for TraCI. The included revision uses the BSD 2-Clause License. [TraCI4Matlab license](https://github.com/pipeacosta/traci4matlab/blob/245ddc78e2507ceb8d6fa197f3fa2087d8492627/license.txt)
+
 # Referenced Libraries
 
 ## Mandatory and highly recommended
