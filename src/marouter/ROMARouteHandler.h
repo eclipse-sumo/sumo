@@ -22,13 +22,18 @@
 #pragma once
 #include <config.h>
 
+#include <utils/distribution/RandomDistributor.h>
 #include <utils/xml/SUMOSAXHandler.h>
 
 
 // ===========================================================================
 // class declarations
 // ===========================================================================
+class MsgHandler;
 class ODMatrix;
+class RONet;
+class SUMOVTypeParameter;
+class SUMOVehicleParameter;
 
 
 // ===========================================================================
@@ -39,12 +44,12 @@ class ODMatrix;
  * @brief Parser and container for routes during their loading
  *
  * ROMARouteHandler transforms vehicles, trips and flows into contributions
- * to an ODMatrix.
+ * to an ODMatrix and registers loaded vehicle types and type distributions.
  */
 class ROMARouteHandler : public SUMOSAXHandler {
 public:
     /// standard constructor
-    ROMARouteHandler(ODMatrix& matrix);
+    ROMARouteHandler(ODMatrix& matrix, RONet& net);
 
     /// standard destructor
     virtual ~ROMARouteHandler();
@@ -60,34 +65,57 @@ protected:
      * @exception ProcessError If something fails
      * @see GenericSAXHandler::myStartElement
      */
-    void myStartElement(int element, const SUMOSAXAttributes& attrs);
+    void myStartElement(int element, const SUMOSAXAttributes& attrs) override;
 
-    void myEndElement(int element);
+    void myEndElement(int element) override;
     //@}
+
+private:
+    /// @brief Adds a referenced vehicle type or distribution into the active distribution
+    void addVTypeRef(const std::string& refId, const double prob);
 
 private:
     /// @brief The matrix to fill
     ODMatrix& myMatrix;
 
+    /// @brief The router network storing vehicle types and type distributions
+    RONet& myNet;
+
     /// @brief The keys for reading taz
     std::vector<std::string> myTazParamKeys;
+
     /// @brief The current vehicle parameters
     SUMOVehicleParameter* myVehicleParameter;
+
+    /// @brief The currently parsed vehicle type
+    SUMOVTypeParameter* myCurrentVType;
+
+    /// @brief The currently parsed vehicle type distribution
+    RandomDistributor<SUMOVTypeParameter*>* myCurrentVTypeDistribution;
+
+    /// @brief The id of the currently parsed vehicle type distribution
+    std::string myCurrentVTypeDistributionID;
 
     /// @brief whether to ignore attributes fromTaz, toTaz
     const bool myIgnoreTaz;
 
+    /// @brief whether to keep vTypeDistribution ids in output
+    const bool myKeepVTypeDist;
+
     /// @brief scale for loading vehicles
-    double myScale;
+    const double myScale;
 
     /// @brief number of parsed vehicles
     long long int myNumLoaded;
 
+    /// @brief Depending on the "ignore-errors" option different outputs are used
+    MsgHandler* const myErrorOutput;
+
 private:
     /// @brief Invalidated copy constructor
-    ROMARouteHandler(const ROMARouteHandler& s);
+    ROMARouteHandler(const ROMARouteHandler& s) = delete;
 
     /// @brief Invalidated assignment operator
-    ROMARouteHandler& operator=(const ROMARouteHandler& s);
+    ROMARouteHandler& operator=(const ROMARouteHandler& s) = delete;
 
 };
