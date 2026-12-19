@@ -29,6 +29,7 @@
 #include <microsim/MSVehicle.h>
 #include <microsim/transportables/MSTransportableControl.h>
 #include <mesosim/MEVehicle.h>
+#include <utils/common/FileHelpers.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/common/iodevices/OutputDevice.h>
 #include <utils/xml/SUMOSAXAttributes.h>
@@ -44,6 +45,9 @@
 // ===========================================================================
 std::set<const MSDevice_Tripinfo*, ComparatorNumericalIdLess> MSDevice_Tripinfo::myPendingOutput;
 
+std::map<std::string, OutputDevice*> MSDevice_Tripinfo::myTypeOutputs;
+std::set<std::string> MSDevice_Tripinfo::myTypePrefixes;
+std::set<OutputDevice*> MSDevice_Tripinfo::myOutputsToFlush;
 int MSDevice_Tripinfo::myVehicleCount(0);
 int MSDevice_Tripinfo::myUndepartedVehicleCount(0);
 double MSDevice_Tripinfo::myTotalRouteLength(0);
@@ -132,6 +136,9 @@ MSDevice_Tripinfo::~MSDevice_Tripinfo() {
 
 void
 MSDevice_Tripinfo::cleanup() {
+    myTypeOutputs.clear();
+    myTypePrefixes.clear();
+    myOutputsToFlush.clear();
     myVehicleCount = 0;
     myTotalRouteLength = 0;
     myTotalSpeed = 0;
@@ -410,11 +417,55 @@ MSDevice_Tripinfo::generateOutput(OutputDevice* tripinfoOut) const {
 }
 
 
+OutputDevice*
+MSDevice_Tripinfo::getOutputDevice(const SUMOTrafficObject& object) {
+    const OptionsCont& oc = OptionsCont::getOptions();
+    if (!oc.isSet("tripinfo-output")) {
+        return nullptr;
+    }
+    if (!oc.getBool("tripinfo-output.split-by-type")) {
+        return &OptionsCont::getDeviceByOption("tripinfo-output");
+    }
+    const std::string& type = object.getVehicleType().getID();
+    OutputDevice*& out = myTypeOutputs[type];
+    if (out == nullptr) {
+        std::string prefix = StringUtils::replace(StringUtils::urlEncode(type), "/", "%2f");
+        const std::string folded = StringUtils::to_lower_case(prefix);
+        const std::string stem = folded.substr(0, folded.find('.'));
+        // Keep file names distinct on case-insensitive filesystems and avoid reserved device names.
+        if (!myTypePrefixes.insert(folded).second || stem == "con" || stem == "prn" || stem == "aux" || stem == "nul"
+                || (stem.size() == 4 && stem[3] >= '1' && stem[3] <= '9'
+                    && (stem.substr(0, 3) == "com" || stem.substr(0, 3) == "lpt"))) {
+            prefix = StringUtils::urlEncode(type, type);
+        }
+        const std::string file = FileHelpers::prependToLastPathComponent(prefix + ".", oc.getString("tripinfo-output"));
+        out = &OutputDevice::getDevice(file);
+        out->setExpectedAttributes(0, 2);
+        out->writeXMLHeader("tripinfos", "tripinfo_file.xsd");
+    }
+    myOutputsToFlush.insert(out);
+    return out;
+}
+
+
+void
+MSDevice_Tripinfo::flushOutput() {
+    if (OptionsCont::getOptions().isSet("tripinfo-output")) {
+        if (OptionsCont::getOptions().getBool("tripinfo-output.split-by-type")) {
+            for (OutputDevice* out : myOutputsToFlush) {
+                out->flush();
+            }
+            myOutputsToFlush.clear();
+        } else {
+            OptionsCont::getDeviceByOption("tripinfo-output").flush();
+        }
+    }
+}
+
+
 void
 MSDevice_Tripinfo::generateOutputForUnfinished() {
     MSNet* net = MSNet::getInstance();
-    OutputDevice* tripinfoOut = (OptionsCont::getOptions().isSet("tripinfo-output") ?
-                                 &OptionsCont::getDeviceByOption("tripinfo-output") : nullptr);
     myWaitingDepartDelay = 0;
     myUndepartedVehicleCount = 0;
     const bool writeUndeparted = OptionsCont::getOptions().getBool("tripinfo-output.write-undeparted");
@@ -429,6 +480,7 @@ MSDevice_Tripinfo::generateOutputForUnfinished() {
         }
         if (departed || (writeUndeparted && departDelayed)) {
             const_cast<MSDevice_Tripinfo*>(d)->updateParkingStopTime();
+            OutputDevice* const tripinfoOut = getOutputDevice(d->myHolder);
             d->generateOutput(tripinfoOut);
             if (tripinfoOut != nullptr) {
                 for (MSVehicleDevice* const dev : d->myHolder.getDevices()) {
@@ -438,7 +490,7 @@ MSDevice_Tripinfo::generateOutputForUnfinished() {
                     }
                     dev->generateOutput(tripinfoOut);
                 }
-                OptionsCont::getDeviceByOption("tripinfo-output").closeTag();
+                tripinfoOut->closeTag();
             }
         } else {
             myPendingOutput.erase(d);

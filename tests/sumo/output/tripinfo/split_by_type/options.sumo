@@ -1,0 +1,3 @@
+-n net.net.xml -r input_routes.rou.xml -e 15 --no-step-log --no-duration-log
+--tripinfo-output tripinfos.xml --tripinfo-output.split-by-type
+--tripinfo-output.write-unfinished --device.emissions.probability 1
