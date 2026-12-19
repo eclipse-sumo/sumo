@@ -1463,7 +1463,7 @@ protected:
     };
 
     /// @brief detect whether a vehicle collids with pedestrians on the junction
-    void detectPedestrianJunctionCollision(const MSVehicle* collider, const PositionVector& colliderBoundary, const MSLane* foeLane,
+    void detectPedestrianJunctionCollision(const MSVehicle* collider, PositionVector& colliderBoundary, const MSLane* foeLane,
                                            SUMOTime timestep, std::vector<IntermodalCollision>& intermodalCollisions);
 
     /// @brief detect whether there is a collision between the two vehicles
