@@ -1,0 +1,3 @@
+-f "$SUMO_HOME/tests/tools/detector/edgeDataFromFlow/turnData/input_flows.txt"
+-n "$SUMO_HOME/tests/tools/detector/edgeDataFromFlow/turnData/input_net.net.xml"
+-o edgedata.xml --turn-output turndata.xml
