@@ -28,6 +28,8 @@ import sys
 import io
 from xml.sax import saxutils
 from collections import defaultdict, namedtuple
+from itertools import groupby
+from operator import attrgetter
 import pandas as pd
 
 sys.path.append(os.path.join(os.environ["SUMO_HOME"], "tools"))
@@ -120,7 +122,12 @@ def groupRoutes(options, full_data_merged):
     lines = set()  # unique line ids
     for _, trip_data in full_data_merged.groupby('route_id'):
         seqs = {}  # stop sequence -> routeID, lineID
-        for trip_id, data in trip_data.groupby('trip_id'):
+        # Sort positional indices per trip and convert the route's stop rows in one pass.
+        sequence = trip_data['stop_sequence'].reset_index(drop=True)
+        trip_rows = trip_data.groupby('trip_id').indices
+        ordered_stops = [position for rows in trip_rows.values()
+                         for position in sequence.iloc[rows].sort_values().index]
+        for trip_id, data in groupby(trip_data.take(ordered_stops).itertuples(), key=attrgetter('trip_id')):
             stopSeq = []
             currentRoute = []
             offset = 0
@@ -132,7 +139,7 @@ def groupRoutes(options, full_data_merged):
             cat_id = ""
             person_cap = ""
             cat_name = ""
-            for idx, d in data.sort_values(by=['stop_sequence']).iterrows():
+            for d in data:
                 mode = GTFS2OSM_MODES[d.route_type]
                 if mode not in modes:
                     continue
@@ -148,7 +155,7 @@ def groupRoutes(options, full_data_merged):
                 if lastArrival is not None:
                     if d.arrival_time < lastArrival:
                         print("Warning! Stop %s for vehicle %s starts earlier (%s) than previous stop (%s)" % (
-                            idx, trip_id, d.arrival_time, lastArrival), file=sys.stderr)
+                            d.Index, trip_id, d.arrival_time, lastArrival), file=sys.stderr)
                 lastArrival = d.arrival_time
                 lastStop = d.stop_name
 
