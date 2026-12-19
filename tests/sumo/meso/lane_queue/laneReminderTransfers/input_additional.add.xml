@@ -1,0 +1,3 @@
+<additional>
+    <laneData id="laneTransfers" edges="beg" file="aggregated.xml" period="1000"/>
+</additional>
