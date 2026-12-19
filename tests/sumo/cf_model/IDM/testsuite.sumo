@@ -59,5 +59,8 @@ startupDelay1.0_timestep0.01
 # emergency braking at yellow
 ticket14620
 
+# emergency braking at yellow with ballistic update
+ticket14620_ballistic
+
 # warn about unsafe parameters
 queue_stop_start_high_stepping
