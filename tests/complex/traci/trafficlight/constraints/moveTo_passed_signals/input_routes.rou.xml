@@ -1,0 +1,6 @@
+<routes>
+    <vType id="train" vClass="rail" length="20"/>
+    <vehicle id="t0" type="train" depart="0" departPos="20">
+        <route edges="a b c f g"/>
+    </vehicle>
+</routes>
