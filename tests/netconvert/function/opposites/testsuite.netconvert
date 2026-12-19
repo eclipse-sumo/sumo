@@ -1,5 +1,8 @@
 guess
 
+# use permissions to choose among opposite lanes sharing the same geometry
+guess_permissions
+
 # wide lanes
 guess_wide
 
