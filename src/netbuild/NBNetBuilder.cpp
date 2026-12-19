@@ -173,9 +173,10 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     }
     // analyze and fix railway topology
     int numAddedBidi = 0;
+    std::vector<NBRailwayTopologyAnalyzer::BidiTrack> bidiTracks;
     if (oc.exists("railway.topology.all-bidi") && oc.getBool("railway.topology.all-bidi")) {
         NBTurningDirectionsComputer::computeTurnDirections(myNodeCont, false);
-        numAddedBidi = NBRailwayTopologyAnalyzer::makeAllBidi(myEdgeCont);
+        numAddedBidi = NBRailwayTopologyAnalyzer::makeAllBidi(myEdgeCont, bidiTracks);
     } else if (oc.exists("railway.topology.repair") && oc.getBool("railway.topology.repair")) {
         // correct railway angles for angle-based connectivity heuristic
         myEdgeCont.checkGeometries(0, false,
@@ -521,6 +522,7 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     PROGRESS_TIME_MESSAGE(before);
     //
     before = PROGRESS_BEGIN_TIME_MESSAGE(TL("Computing approached edges"));
+    const auto reversedRailConnections = NBRailwayTopologyAnalyzer::planReversedConnections(myEdgeCont, bidiTracks);
     myEdgeCont.computeEdge2Edges(oc.getBool("no-left-connections"));
     PROGRESS_TIME_MESSAGE(before);
     //
@@ -540,6 +542,8 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     //
     before = PROGRESS_BEGIN_TIME_MESSAGE(TL("Dividing of lanes on approached lanes"));
     myNodeCont.computeLanes2Lanes();
+    // Keep ordinary geometry and lane guessing for new movements before applying loaded lane mappings.
+    NBRailwayTopologyAnalyzer::applyReversedConnections(reversedRailConnections);
     myEdgeCont.sortOutgoingLanesConnections();
     PROGRESS_TIME_MESSAGE(before);
     //

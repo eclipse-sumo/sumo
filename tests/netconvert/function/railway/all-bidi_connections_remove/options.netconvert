@@ -1,0 +1,1 @@
+-s input_net.net.xml -n input_nodes2.nod.xml --railway.topology.all-bidi --geometry.remove --no-turnarounds --no-internal-links

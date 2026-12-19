@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-18T18:29:42.508370+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+        <connection-files value="input_connections.con.xml"/>
+    </input>
+
+    <output>
+        <write-metadata value="false"/>
+        <output-file value="input_net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="100.00,25.00" convBoundary="0.00,0.00,200.00,55.00" origBoundary="-100.00,-25.00,100.00,30.00" projParameter="!"/>
+
+    <edge id="a" from="W" to="C" priority="-1" spreadType="center">
+        <lane id="a_0" index="0" allow="rail rail_electric" speed="13.89" length="100.00" shape="0.00,23.40 98.03,23.40"/>
+        <lane id="a_1" index="1" allow="rail rail_electric" speed="13.89" length="100.00" shape="0.00,26.60 98.03,26.60"/>
+    </edge>
+    <edge id="b" from="W" to="C" priority="-1" spreadType="center">
+        <lane id="b_0" index="0" allow="rail rail_electric" speed="13.89" length="100.00" shape="0.00,23.40 98.03,23.40"/>
+        <lane id="b_1" index="1" allow="rail rail_electric" speed="13.89" length="100.00" shape="0.00,26.60 98.03,26.60"/>
+    </edge>
+    <edge id="branch" from="C" to="S" priority="-1" spreadType="center">
+        <lane id="branch_0" index="0" allow="rail rail_electric" speed="13.89" length="103.08" shape="126.28,16.78 199.61,-1.55"/>
+        <lane id="branch_1" index="1" allow="rail rail_electric" speed="13.89" length="103.08" shape="127.06,19.88 200.39,1.55"/>
+    </edge>
+    <edge id="main" from="C" to="E" priority="-1" spreadType="center">
+        <lane id="main_0" index="0" allow="rail rail_electric" speed="13.89" length="100.00" shape="127.49,23.40 200.00,23.40"/>
+        <lane id="main_1" index="1" allow="rail rail_electric" speed="13.89" length="100.00" shape="127.49,26.60 200.00,26.60"/>
+    </edge>
+    <edge id="north" from="C" to="N" priority="-1" spreadType="center">
+        <lane id="north_0" index="0" allow="rail rail_electric" speed="13.89" length="104.40" shape="122.78,30.16 200.46,53.47"/>
+        <lane id="north_1" index="1" allow="rail rail_electric" speed="13.89" length="104.40" shape="121.86,33.23 199.54,56.53"/>
+    </edge>
+
+    <junction id="C" type="priority" x="100.00" y="25.00" incLanes="a_0 a_1 b_0 b_1" intLanes="" shape="121.40,34.76 123.24,28.63 123.07,28.39 123.58,28.31 124.49,28.25 125.79,28.21 127.49,28.20 127.49,21.80 127.45,21.44 125.90,15.23 120.00,16.92 115.68,18.47 112.12,19.82 108.53,20.87 104.10,21.55 98.03,21.80 98.03,28.20 103.17,28.44 106.90,29.13 109.91,30.17 112.87,31.51 116.48,33.06">
+        <request index="0" response="0000" foes="1100"/>
+        <request index="1" response="0000" foes="1100"/>
+        <request index="2" response="0011" foes="0011"/>
+        <request index="3" response="0011" foes="0011"/>
+    </junction>
+    <junction id="E" type="dead_end" x="200.00" y="25.00" incLanes="main_0 main_1" intLanes="" shape="200.00,21.80 200.00,28.20"/>
+    <junction id="N" type="dead_end" x="200.00" y="55.00" incLanes="north_0 north_1" intLanes="" shape="200.92,51.93 199.08,58.07"/>
+    <junction id="S" type="dead_end" x="200.00" y="0.00" incLanes="branch_0 branch_1" intLanes="" shape="199.22,-3.10 200.78,3.10"/>
+    <junction id="W" type="dead_end" x="0.00" y="25.00" incLanes="" intLanes="" shape="0.00,28.20 0.00,21.80 0.00,28.20 0.00,21.80"/>
+
+    <connection from="a" to="north" fromLane="0" toLane="0" dir="L" state="M"/>
+    <connection from="a" to="north" fromLane="1" toLane="1" dir="L" state="M"/>
+    <connection from="b" to="main" fromLane="0" toLane="0" allow="rail" dir="s" state="M"/>
+    <connection from="b" to="main" fromLane="1" toLane="1" allow="rail_electric" dir="s" state="M"/>
+
+</net>

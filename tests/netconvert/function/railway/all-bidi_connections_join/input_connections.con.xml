@@ -1,0 +1,6 @@
+<connections>
+    <connection from="a" to="north" fromLane="0" toLane="0"/>
+    <connection from="a" to="north" fromLane="1" toLane="1"/>
+    <connection from="b" to="main" fromLane="0" toLane="0" allow="rail"/>
+    <connection from="b" to="main" fromLane="1" toLane="1" allow="rail_electric"/>
+</connections>
