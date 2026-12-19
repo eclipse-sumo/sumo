@@ -1,0 +1,1 @@
+-Q -s input_net_A.net.xml --selection-file selection.txt --test-file test.py
