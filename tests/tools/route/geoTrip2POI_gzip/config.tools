@@ -1,0 +1,8 @@
+[collate_file]
+gzpois:pois.add.xml.gz
+
+[collate_script]
+gzpois:$SUMO_HOME/tests/unzip.py
+
+[run_dependent_text]
+gzpois:<!-- generated on{[->]}-->
