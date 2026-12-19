@@ -36,12 +36,13 @@ public:
     AccessEdge(int numericalID, const _IntermodalEdge* inEdge, const _IntermodalEdge* outEdge, const double length,
                SVCPermissions modeRestriction = SVC_IGNORING,
                SVCPermissions vehicleRestriction = SVC_IGNORING,
-               double traveltime = -1) :
+               double traveltime = -1, bool excludeTaxi = false) :
         _IntermodalEdge(inEdge->getID() + ":" + outEdge->getID() + (modeRestriction == SVC_TAXI ? ":taxi" : ""),
                         numericalID, outEdge->getEdge(), "!access", length > 0. ? length : NUMERICAL_EPS),
         myTraveltime(traveltime),
         myModeRestrictions(modeRestriction),
-        myVehicleRestriction(vehicleRestriction)
+        myVehicleRestriction(vehicleRestriction),
+        myExcludeTaxi(excludeTaxi)
     { }
 
     AccessEdge(int numericalID, const std::string& id, const E* edge, const double length = 0,
@@ -58,6 +59,10 @@ public:
     }
 
     bool prohibits(const IntermodalTrip<E, N, V>* const trip) const {
+        if (myExcludeTaxi && trip->vehicle != nullptr && (trip->modeSet & SVC_TAXI) != 0
+                && (trip->vehicle->getVClass() == SVC_TAXI || trip->vehicle->getParameter().line == "taxi")) {
+            return true;
+        }
         return ((myModeRestrictions != SVC_IGNORING && (trip->modeSet & myModeRestrictions) == 0)
                 || (myVehicleRestriction != SVC_IGNORING &&
                     ((trip->vehicle == nullptr ? SVC_PEDESTRIAN : trip->vehicle->getVClass()) & myVehicleRestriction) == 0));
@@ -74,5 +79,7 @@ private:
     const SVCPermissions myModeRestrictions;
     /// @brief only allow using this edge if the vehicle class matches (i.e. exiting a taxi)
     const SVCPermissions myVehicleRestriction;
+    /// @brief Keeps a private transfer from replacing a designated taxi drop-off
+    const bool myExcludeTaxi = false;
 
 };
