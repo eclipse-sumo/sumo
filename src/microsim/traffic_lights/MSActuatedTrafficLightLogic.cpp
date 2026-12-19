@@ -28,6 +28,7 @@
 #include <vector>
 #include <bitset>
 #include <utils/common/FileHelpers.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/StringTokenizer.h>
 #include <microsim/output/MSInductLoop.h>
@@ -99,7 +100,7 @@ MSActuatedTrafficLightLogic::MSActuatedTrafficLightLogic(MSTLLogicControl& tlcon
     myInactiveThreshold = string2time(getParameter("inactive-threshold", DEFAULT_INACTIVE_THRESHOLD));
     myShowDetectors = StringUtils::toBool(getParameter("show-detectors", toString(OptionsCont::getOptions().getBool("tls.actuated.show-detectors"))));
     myBuildAllDetectors = StringUtils::toBool(getParameter("build-all-detectors", "false"));
-    myFile = FileHelpers::checkForRelativity(getParameter("file", "NUL"), basePath);
+    myFile = OutputDevice::relocateOutput(getParameter("file", "NUL"), basePath);
     myFreq = TIME2STEPS(StringUtils::toDouble(getParameter("freq", "300")));
     myVehicleTypes = getParameter("vTypes", "");
 

@@ -29,6 +29,7 @@
 #include <utils/common/MsgHandler.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/ToString.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include "RODUAFrame.h"
 #include <router/ROFrame.h>
 #include <utils/common/RandHelper.h>
@@ -258,14 +259,19 @@ RODUAFrame::checkOptions() {
     if (oc.isSet("output-file") && !oc.isSet("alternatives-output")) {
         const std::string& filename = oc.getString("output-file");
         const int len = (int)filename.length();
+        std::string altFilename;
         if (len > 4 && filename.substr(len - 4) == ".xml") {
-            oc.setDefault("alternatives-output", filename.substr(0, len - 4) + ".alt.xml");
+            altFilename = filename.substr(0, len - 4) + ".alt.xml";
         } else if (len > 7 && filename.substr(len - 7) == ".xml.gz") {
-            oc.setDefault("alternatives-output", filename.substr(0, len - 7) + ".alt.xml.gz");
+            altFilename = filename.substr(0, len - 7) + ".alt.xml.gz";
         } else if (len > 3 && filename.substr(len - 3) == ".gz") {
-            oc.setDefault("alternatives-output", filename.substr(0, len - 3) + ".alt.gz");
+            altFilename = filename.substr(0, len - 3) + ".alt.gz";
         } else {
             WRITE_WARNING(TL("Cannot derive file name for alternatives output, skipping it."));
+        }
+        if (!altFilename.empty()) {
+            oc.setDefault("alternatives-output", altFilename);
+            OutputDevice::inheritRelocation(filename, altFilename);
         }
     }
     if (oc.getBool("write-trips.junctions")) {

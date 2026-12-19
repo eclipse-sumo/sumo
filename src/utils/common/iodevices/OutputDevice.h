@@ -85,6 +85,10 @@ public:
         std::chrono::time_point<std::chrono::system_clock> loadTime;
         /// @brief whether file outputs create missing parent directories
         bool createFolders = false;
+        /// @brief relocated output paths mapped to their (unrelocated path, base directory)
+        std::map<std::string, std::pair<std::string, std::string> > relocatedOutputs;
+        /// @brief relocated output prefix paths (e.g. save-state.prefix) mapped to (unrelocated prefix, base directory)
+        std::map<std::string, std::pair<std::string, std::string> > relocatedPrefixes;
     };
 
     /// @brief the output related option values, set by SystemFrame so that this class does not depend on the options subsystem
@@ -114,6 +118,17 @@ public:
 
     /**  Flushes all registered devices
      */
+    /** @brief Relocates an output filename relative to basePath and records the original path
+     *  so that output-prefix can be applied before base-path relativity.
+     */
+    static std::string relocateOutput(const std::string& filename, const std::string& basePath);
+
+    /// @brief Records relocation metadata for a path that was already relocated and possibly URL-decoded
+    static void registerRelocation(const std::string& relocated, const std::string& baseDir);
+
+    /// @brief Propagates relocation metadata from a relocated source path to a derived output path
+    static void inheritRelocation(const std::string& sourcePath, const std::string& derivedPath);
+
     static void flushAll();
 
     /**  Closes all registered devices

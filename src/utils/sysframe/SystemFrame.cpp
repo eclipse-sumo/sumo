@@ -25,6 +25,7 @@
 #include <utils/common/filesystem_compat.h>
 #include <utils/common/StdDefs.h>
 #include <utils/common/MsgHandler.h>
+#include <utils/options/Option.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/options/OptionsIO.h>
 #include <utils/common/StringUtils.h>
@@ -201,6 +202,24 @@ SystemFrame::updateOutputSettings(const OptionsCont& oc) {
     settings.compression = oc.exists("output.compression") ? oc.getString("output.compression") : "";
     settings.loadTime = OptionsIO::getLoadTime();
     settings.createFolders = oc.exists("create-folders") && oc.getBool("create-folders");
+    settings.relocatedOutputs.clear();
+    settings.relocatedPrefixes.clear();
+    for (const auto& entry : oc) {
+        if (entry.second->isFileName() && entry.second->isSet()) {
+            const auto& relocated = static_cast<const Option_FileName*>(entry.second)->getRelocatedFiles();
+            const bool isPrefixOption = entry.first == "save-state.prefix"
+                                        || entry.first == "plain-output-prefix"
+                                        || entry.first == "dlr-navteq-output"
+                                        || entry.first == "dlr-tdp-output"
+                                        || entry.first == "elechybrid-output";
+            for (const auto& item : relocated) {
+                settings.relocatedOutputs[item.first] = item.second;
+                if (isPrefixOption) {
+                    settings.relocatedPrefixes[item.first] = item.second;
+                }
+            }
+        }
+    }
     std::function<void(std::ostream&)> metadataWriter;
     if (oc.exists("write-metadata") && oc.getBool("write-metadata")) {
         metadataWriter = [](std::ostream & into) {

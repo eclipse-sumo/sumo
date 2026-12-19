@@ -1009,7 +1009,7 @@ NLHandler::addE1Detector(const SUMOSAXAttributes& attrs) {
     }
     try {
         Parameterised* det = myDetectorBuilder.buildInductLoop(id, lane, position, length, period,
-                             FileHelpers::checkForRelativity(file, getFileName()),
+                             OutputDevice::relocateOutput(file, getFileName()),
                              friendlyPos, name, vTypes, nextEdges, mesoTLS, detectPersons);
         myLastParameterised.push_back(det);
     } catch (InvalidArgument& e) {
@@ -1046,7 +1046,7 @@ NLHandler::addInstantE1Detector(const SUMOSAXAttributes& attrs) {
         return;
     }
     try {
-        Parameterised* det = myDetectorBuilder.buildInstantInductLoop(id, lane, position, FileHelpers::checkForRelativity(file, getFileName()), friendlyPos, name, vTypes, nextEdges, detectPersons);
+        Parameterised* det = myDetectorBuilder.buildInstantInductLoop(id, lane, position, OutputDevice::relocateOutput(file, getFileName()), friendlyPos, name, vTypes, nextEdges, detectPersons);
         myLastParameterised.push_back(det);
     } catch (InvalidArgument& e) {
         WRITE_ERROR(e.what());
@@ -1069,7 +1069,7 @@ NLHandler::addVTypeProbeDetector(const SUMOSAXAttributes& attrs) {
         return;
     }
     try {
-        myDetectorBuilder.buildVTypeProbe(id, type, period, FileHelpers::checkForRelativity(file, getFileName()));
+        myDetectorBuilder.buildVTypeProbe(id, type, period, OutputDevice::relocateOutput(file, getFileName()));
     } catch (InvalidArgument& e) {
         WRITE_ERROR(e.what());
     } catch (IOError& e) {
@@ -1092,7 +1092,7 @@ NLHandler::addRouteProbeDetector(const SUMOSAXAttributes& attrs) {
     }
     try {
         myDetectorBuilder.buildRouteProbe(id, edge, period, begin,
-                                          FileHelpers::checkForRelativity(file, getFileName()), vTypes);
+                                          OutputDevice::relocateOutput(file, getFileName()), vTypes);
     } catch (InvalidArgument& e) {
         WRITE_ERROR(e.what());
     } catch (IOError& e) {
@@ -1268,7 +1268,7 @@ NLHandler::addE2Detector(const SUMOSAXAttributes& attrs) {
     // File
     std::string filename;
     try {
-        filename = FileHelpers::checkForRelativity(file, getFileName());
+        filename = OutputDevice::relocateOutput(file, getFileName());
     } catch (IOError& e) {
         WRITE_ERROR(e.what());
     }
@@ -1314,7 +1314,7 @@ NLHandler::beginE3Detector(const SUMOSAXAttributes& attrs) {
     }
     try {
         Parameterised* det = myDetectorBuilder.beginE3Detector(id,
-                             FileHelpers::checkForRelativity(file, getFileName()),
+                             OutputDevice::relocateOutput(file, getFileName()),
                              period, haltingSpeedThreshold, haltingTimeThreshold, name, vTypes, nextEdges, detectPersons, openEntry, expectArrival);
         myLastParameterised.push_back(det);
     } catch (InvalidArgument& e) {
@@ -1427,7 +1427,7 @@ NLHandler::addEdgeLaneMeanData(const SUMOSAXAttributes& attrs, int objecttype) {
         myDetectorBuilder.createEdgeLaneMeanData(id, period, begin, end,
                 type, useLanes, excludeEmpty, withInternal, trackVehicles, detectPersons,
                 maxTravelTime, minSamples, haltingSpeedThreshold, haltingSpeedThresholdRel, vtypes, writeAttributes, edges, aggregate,
-                FileHelpers::checkForRelativity(file, getFileName()));
+                OutputDevice::relocateOutput(file, getFileName()));
     } catch (InvalidArgument& e) {
         WRITE_ERROR(e.what());
     } catch (IOError& e) {

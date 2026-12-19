@@ -159,7 +159,7 @@ NWFrame::checkOptions(OptionsCont& oc) {
             && !oc.isSet("dlr-navteq-output")) {
         std::string net = "net.net.xml";
         if (oc.isSet("configuration-file")) {
-            net = FileHelpers::getConfigurationRelative(oc.getString("configuration-file"), net);
+            net = OutputDevice::relocateOutput(net, oc.getString("configuration-file"));
         }
         oc.setDefault("output-file", net);
     }

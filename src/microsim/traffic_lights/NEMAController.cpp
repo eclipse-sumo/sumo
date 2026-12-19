@@ -28,6 +28,7 @@
 #include <sstream>
 #include <iostream>
 #include <utils/common/FileHelpers.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/StringTokenizer.h>
 #include <microsim/MSEventControl.h>
@@ -69,7 +70,7 @@ NEMALogic::NEMALogic(MSTLLogicControl& tlcontrol,
     myNextCycleLength = myCycleLength;
     myDefaultCycleTime = myCycleLength;
     myShowDetectors = StringUtils::toBool(getParameter("show-detectors", toString(OptionsCont::getOptions().getBool("tls.actuated.show-detectors"))));
-    myFile = FileHelpers::checkForRelativity(getParameter("file", "NUL"), basePath);
+    myFile = OutputDevice::relocateOutput(getParameter("file", "NUL"), basePath);
     myFreq = TIME2STEPS(StringUtils::toDouble(getParameter("freq", "300")));
     myVehicleTypes = getParameter("vTypes", "");
     myControllerType = parseControllerType(getParameter("controllerType", "TS2"));

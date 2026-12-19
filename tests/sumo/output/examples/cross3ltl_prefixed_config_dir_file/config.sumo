@@ -1,0 +1,5 @@
+[collate_file]
+summary:pre_summary.xml
+
+[run_dependent_text]
+errors:Could not build output file '[^']*'{REPLACE Could not build output file '<path>'}
