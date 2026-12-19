@@ -392,10 +392,17 @@ public:
      */
     void updateDetectorForWriting(MSMoveReminder* rem, SUMOTime currentTime, SUMOTime exitTime);
 
+    using MSBaseVehicle::activateReminders;
+
+    /** @brief Activates reminders when entering a segment, converting segment notifications to lane changes for lane-based reminders
+     */
+    void activateReminders(const MSMoveReminder::Notification reason, const MSLane* enteredLane, const bool laneChanged);
+
     /** @brief Updates all vehicle detectors
      */
     void updateDetectors(const SUMOTime currentTime, const SUMOTime exitTime, const bool isLeave,
-                         const MSMoveReminder::Notification reason = MSMoveReminder::NOTIFICATION_JUNCTION);
+                         const MSMoveReminder::Notification reason = MSMoveReminder::NOTIFICATION_JUNCTION,
+                         const MSLane* const enteredLane = nullptr);
 
     /** @brief Returns the velocity/lane influencer
      *
