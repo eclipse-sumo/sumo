@@ -191,6 +191,8 @@ as the special value *random*.
 python tools/route/route2poly.py <net-file> <route-file>
 ```
 
+Use a `.gz` suffix for **--outfile** to compress the polygons.
+
 # route2sel.py
 
 Transform routes into an edge selection file which contains all edges
