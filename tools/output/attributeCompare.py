@@ -153,7 +153,7 @@ def main():
                              (len(invalidType[attr]), attr, "', '".join(sorted(invalidType[attr])[:10])))
 
     if options.xml_output is not None:
-        with open(options.xml_output, 'w') as f:
+        with sumolib.openz(os.path.join(os.curdir, options.xml_output), 'w') as f:
             root = "attributeCompare"
             sumolib.writeXMLHeader(f, root=root)
             for elem_id in sorted(values.keys()):
