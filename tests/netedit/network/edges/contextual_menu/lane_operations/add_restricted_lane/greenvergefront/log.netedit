@@ -1,1 +1,3 @@
 Warning: Adapting invalid opposite lane 'E0_0' for edge '-E0' to 'E0_1'.
+Warning: Adapting missing opposite lane '-E0_0' for edge 'E0'.
+Warning: Removing opposite lane '-E0_0' for invalid lane 'E0_0'.
