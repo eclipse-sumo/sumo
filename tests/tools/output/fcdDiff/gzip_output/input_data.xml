@@ -1,0 +1,5 @@
+<fcd-export>
+    <timestep time="10">
+        <vehicle id="v" x="1" y="2"/>
+    </timestep>
+</fcd-export>
