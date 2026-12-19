@@ -321,6 +321,12 @@
         <!-- Write stop output for stops which have not ended at simulation end -->
         <stop-output.write-unfinished value="false" type="BOOL"/>
 
+        <!-- Record waiting episodes and their reasons for all vehicles into FILE -->
+        <waiting-output value="" type="FILE"/>
+
+        <!-- Write waiting output for waiting episodes which have not ended at simulation end -->
+        <waiting-output.write-unfinished value="false" type="BOOL"/>
+
         <!-- Write collision information into FILE -->
         <collision-output value="" type="FILE"/>
 

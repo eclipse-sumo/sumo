@@ -1,0 +1,14 @@
+# vehicles waiting at red light and queued behind leader
+red_light_queue
+
+# vehicles waiting behind a vehicle performing a scheduled stop
+stopped_vehicle
+
+# vehicles yielding at a minor link to oncoming traffic
+minor_link
+
+# simulation ends while vehicles are still waiting
+early_end
+
+# write unfinished waiting episodes at simulation end
+write_unfinished

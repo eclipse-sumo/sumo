@@ -35,6 +35,7 @@ personinfo
 # Tests for vehroutes-output
 vehroutes
 stop-output
+waiting-output
 
 # Tests for rawdump-output
 rawdump

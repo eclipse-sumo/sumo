@@ -352,6 +352,11 @@ public:
                 const SUMOTrafficObject* ego = nullptr,
                 double dist = -1) const;
 
+    /** @brief Return the first deterministic traffic object blocking this link without consuming RNG state */
+    const SUMOTrafficObject* getBlockingFoe(SUMOTime arrivalTime, double arrivalSpeed, double leaveSpeed, double vehicleLength,
+                                            double impatience, double decel, SUMOTime waitingTime,
+                                            double posLat = 0, const SUMOTrafficObject* ego = nullptr, double dist = -1) const;
+
     /** @brief Returns the information whether this link is blocked
      * Valid after the vehicles have set their requests
      * @param[in] arrivalTime The arrivalTime of the vehicle who checks for an approaching foe

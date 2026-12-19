@@ -43,6 +43,8 @@ Modifications to the files and directories listed here are considered _derivativ
 - MSRouteProbe.h
 - MSStopOut.cpp
 - MSStopOut.h
+- MSWaitingOut.cpp
+- MSWaitingOut.h
 - MSVTKExport.cpp
 - MSVTKExport.h
 - MSVTypeProbe.cpp
