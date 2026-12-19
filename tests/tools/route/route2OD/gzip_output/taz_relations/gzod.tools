@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03 21:50:17.166713 by Eclipse SUMO route2OD.py v1_29_0+0009-d02b25adee72
+<configuration>
+    <route-file value="input_routes.rou.xml"/>
+    <taz-files value="input_additional.add.xml"/>
+    <output-file value="od.xml.gz"/>
+    <interval value="10"/>
+</configuration>
+-->
+
+<data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/datamode_file.xsd">
+    <interval id="DEFAULT_VEHTYPE" begin="0.0" end="10.0">
+        <tazRelation from="café" to="B" count="2"/>
+    </interval>
+    <interval id="DEFAULT_VEHTYPE" begin="10.0" end="20.0">
+        <tazRelation from="B" to="café" count="1"/>
+    </interval>
+</data>

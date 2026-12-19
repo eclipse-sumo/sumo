@@ -1,3 +1,6 @@
+# Export compressed OD data
+gzip_output
+
 # Trips are defined with TAZ instead of edges. But the option edgeod is active.
 trips_no_edgeod
 

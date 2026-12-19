@@ -215,7 +215,7 @@ def main(options):
         distinctOD = set()
         if options.edgeod:
             edgeOD = set()
-            with open(options.outfile, 'w') as outf:
+            with sumolib.openz(options.outfile, 'w') as outf:
                 sumolib.writeXMLHeader(outf, "$Id$", "data", "datamode_file.xsd", options=options)  # noqa
                 for begin, edgeRelations in intervals_edge.items():
                     if options.interval is not None:
@@ -236,7 +236,7 @@ def main(options):
             print("Wrote %s OD-pairs (%s edgeOD) in %s intervals (%s vehicles total)" % (
                 numOD, len(edgeOD), len(intervals_edge), numVehicles))
         else:
-            with open(options.outfile, 'w') as outf:
+            with sumolib.openz(options.outfile, 'w') as outf:
                 sumolib.writeXMLHeader(outf, "$Id$", "data", "datamode_file.xsd", options=options)  # noqa
                 for begin, tazRelations in intervals.items():
                     if options.interval is not None:
