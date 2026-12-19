@@ -62,14 +62,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="ramp_0" index="0" speed="16.67" length="304.79" shape="399.01,182.63 396.85,183.65 388.37,186.03 383.54,187.19 377.76,188.14 372.84,188.58 367.92,188.82 362.83,188.74 356.94,188.39 349.06,187.71 341.58,186.91 332.28,185.85 325.91,185.23 319.38,184.73 314.01,184.37 306.37,184.21 300.51,184.18 292.76,184.33 287.31,184.62 279.88,185.32 274.22,185.92 267.45,186.94 262.04,187.80 256.53,188.93 251.05,190.20 243.52,192.07 238.03,193.61 234.83,194.62 232.79,195.28 228.18,196.89 221.46,199.40 215.52,201.75 213.72,202.55 191.11,213.51 185.27,216.95 182.48,218.81 178.19,221.67 169.54,227.72 156.02,237.19 155.12,237.95 139.72,251.06 122.60,268.99"/>
     </edge>
 
-    <junction id="N_end" type="dead_end" x="0.00" y="363.37" incLanes="on_ramp_0 on_ramp_1 on_ramp_2" intLanes="" shape="6.24,370.69 0.01,363.38"/>
-    <junction id="N_main_start" type="dead_end" x="421.87" y="0.01" incLanes="" intLanes="" shape="421.87,0.00 426.06,4.84"/>
+    <junction id="N_end" type="dead_end" x="0.00" y="363.37" incLanes="on_ramp_0 on_ramp_1 on_ramp_2" intLanes="" shape="6.24,370.69 6.16,370.75 -0.07,363.45 0.01,363.38"/>
+    <junction id="N_main_start" type="dead_end" x="421.87" y="0.01" incLanes="" intLanes="" shape="421.87,0.00 421.94,-0.06 426.14,4.77 426.06,4.84"/>
     <junction id="N_merge" type="priority" x="116.12" y="264.27" incLanes="main_0 main_1 ramp_0" intLanes=":N_merge_0_0 :N_merge_0_1 :N_merge_2_0" shape="123.65,270.21 117.54,263.03 115.08,265.13 121.31,272.43 122.21,271.65 122.52,271.37 122.82,271.07 123.17,270.71">
         <request index="0" response="000" foes="000" cont="0"/>
         <request index="1" response="000" foes="000" cont="0"/>
         <request index="2" response="000" foes="000" cont="0"/>
     </junction>
-    <junction id="N_ramp_start" type="dead_end" x="398.33" y="181.20" incLanes="" intLanes="" shape="398.32,181.19 399.69,184.08"/>
+    <junction id="N_ramp_start" type="dead_end" x="398.33" y="181.20" incLanes="" intLanes="" shape="398.32,181.18 398.41,181.14 399.78,184.04 399.68,184.08"/>
 
     <connection from="main" to="on_ramp" fromLane="0" toLane="1" via=":N_merge_0_0" dir="s" state="M"/>
     <connection from="main" to="on_ramp" fromLane="1" toLane="2" via=":N_merge_0_1" dir="s" state="M"/>

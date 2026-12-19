@@ -1611,7 +1611,7 @@
         <param key="workrules" value="DE:EBO"/>
     </edge>
 
-    <junction id="1383487001" type="priority" x="698.87" y="200.00" incLanes="-124262109#0_0" intLanes=":1383487001_0_0" shape="698.87,198.40 698.87,201.60 698.87,198.40 698.87,201.60" fringe="inner">
+    <junction id="1383487001" type="priority" x="698.87" y="200.00" incLanes="-124262109#0_0" intLanes=":1383487001_0_0" shape="698.87,198.40 698.97,198.40 698.97,201.60 698.87,201.60" fringe="inner">
         <request index="0" response="0" foes="0" cont="0"/>
         <param key="buffer_stop" value="true"/>
         <param key="railway" value="buffer_stop"/>
@@ -1628,7 +1628,7 @@
         <param key="railway" value="switch"/>
         <param key="railway:switch" value="default"/>
     </junction>
-    <junction id="1383487026" type="priority" x="506.77" y="160.00" incLanes="124262120_0" intLanes=":1383487026_0_0" shape="506.77,158.40 506.77,161.60 506.77,158.40 506.77,161.60" fringe="inner">
+    <junction id="1383487026" type="priority" x="506.77" y="160.00" incLanes="124262120_0" intLanes=":1383487026_0_0" shape="506.77,158.40 506.87,158.40 506.87,161.60 506.77,161.60" fringe="inner">
         <request index="0" response="0" foes="0" cont="0"/>
         <param key="buffer_stop" value="true"/>
         <param key="railway" value="buffer_stop"/>
@@ -1675,7 +1675,7 @@
         <request index="1" response="00" foes="00" cont="0"/>
         <param key="railway" value="switch"/>
     </junction>
-    <junction id="1383487150" type="dead_end" x="251.12" y="100.00" incLanes="124262118_0" intLanes="" shape="251.12,98.40 251.12,101.60"/>
+    <junction id="1383487150" type="dead_end" x="251.12" y="100.00" incLanes="124262118_0" intLanes="" shape="251.12,98.40 251.22,98.40 251.22,101.60 251.12,101.60"/>
     <junction id="1383487189" type="priority" x="190.21" y="100.00" incLanes="124262126#0_0" intLanes=":1383487189_0_0" shape="192.87,104.92 195.13,102.66 195.57,101.60 195.57,98.40 188.05,98.40 188.05,101.60">
         <request index="0" response="0" foes="0" cont="0"/>
         <param key="railway" value="switch"/>
@@ -1692,17 +1692,17 @@
     <junction id="1383487200" type="priority" x="115.07" y="100.00" incLanes="469983245_0" intLanes=":1383487200_0_0" shape="115.07,101.60 115.07,98.40 115.07,101.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="1383487280" type="priority" x="49.19" y="260.00" incLanes="124262109#5_0" intLanes=":1383487280_0_0" shape="49.19,261.60 49.19,258.40 49.19,261.60 49.19,258.40" fringe="inner">
+    <junction id="1383487280" type="priority" x="49.19" y="260.00" incLanes="124262109#5_0" intLanes=":1383487280_0_0" shape="49.19,261.60 49.09,261.60 49.09,258.40 49.19,258.40" fringe="inner">
         <request index="0" response="0" foes="0" cont="0"/>
         <param key="buffer_stop" value="true"/>
         <param key="railway" value="buffer_stop"/>
     </junction>
-    <junction id="1383487286" type="priority" x="20.00" y="220.00" incLanes="124262105_0" intLanes=":1383487286_0_0" shape="20.00,221.60 20.00,218.40 20.00,221.60 20.00,218.40" fringe="inner">
+    <junction id="1383487286" type="priority" x="20.00" y="220.00" incLanes="124262105_0" intLanes=":1383487286_0_0" shape="20.00,221.60 19.90,221.60 19.90,218.40 20.00,218.40" fringe="inner">
         <request index="0" response="0" foes="0" cont="0"/>
         <param key="buffer_stop" value="true"/>
         <param key="railway" value="buffer_stop"/>
     </junction>
-    <junction id="1383487287" type="priority" x="22.62" y="240.00" incLanes="124262127_0" intLanes=":1383487287_0_0" shape="22.62,241.60 22.62,238.40 22.62,241.60 22.62,238.40" fringe="inner">
+    <junction id="1383487287" type="priority" x="22.62" y="240.00" incLanes="124262127_0" intLanes=":1383487287_0_0" shape="22.62,241.60 22.52,241.60 22.52,238.40 22.62,238.40" fringe="inner">
         <request index="0" response="0" foes="0" cont="0"/>
         <param key="buffer_stop" value="true"/>
         <param key="railway" value="buffer_stop"/>
@@ -1731,7 +1731,7 @@
         <request index="1" response="01" foes="01" cont="0"/>
         <param key="railway" value="switch"/>
     </junction>
-    <junction id="1383487368" type="priority" x="-144.20" y="100.00" incLanes="124262115_0" intLanes=":1383487368_0_0" shape="-144.20,101.60 -144.20,98.40 -144.20,101.60 -144.20,98.40" fringe="inner">
+    <junction id="1383487368" type="priority" x="-144.20" y="100.00" incLanes="124262115_0" intLanes=":1383487368_0_0" shape="-144.20,101.60 -144.30,101.60 -144.30,98.40 -144.20,98.40" fringe="inner">
         <request index="0" response="0" foes="0" cont="0"/>
         <param key="buffer_stop" value="true"/>
         <param key="railway" value="buffer_stop"/>
@@ -1759,8 +1759,8 @@
         <request index="1" response="00" foes="00" cont="0"/>
         <param key="railway" value="switch"/>
     </junction>
-    <junction id="1383499665" type="dead_end" x="-274.91" y="180.00" incLanes="124263605_0" intLanes="" shape="-274.91,181.60 -274.91,178.40"/>
-    <junction id="1383499677" type="dead_end" x="-294.91" y="160.00" incLanes="124263606#1_0" intLanes="" shape="-294.91,161.60 -294.91,158.40"/>
+    <junction id="1383499665" type="dead_end" x="-274.91" y="180.00" incLanes="124263605_0" intLanes="" shape="-274.91,181.60 -275.01,181.60 -275.01,178.40 -274.91,178.40"/>
+    <junction id="1383499677" type="dead_end" x="-294.91" y="160.00" incLanes="124263606#1_0" intLanes="" shape="-294.91,161.60 -295.01,161.60 -295.01,158.40 -294.91,158.40"/>
     <junction id="1383506146" type="priority" x="188.04" y="20.00" incLanes="23814209#2_0 124264570_0" intLanes=":1383506146_0_0 :1383506146_1_0" shape="190.20,21.60 190.20,18.40 182.68,18.40 182.68,21.60 183.12,22.66 185.38,24.92">
         <request index="0" response="00" foes="10" cont="0"/>
         <request index="1" response="01" foes="01" cont="0"/>
@@ -1771,12 +1771,12 @@
         <request index="1" response="01" foes="01" cont="0"/>
         <param key="railway" value="switch"/>
     </junction>
-    <junction id="1383506183" type="priority" x="61.61" y="0.00" incLanes="124264571_0" intLanes=":1383506183_0_0" shape="61.61,1.60 61.61,-1.60 61.61,1.60 61.61,-1.60" fringe="inner">
+    <junction id="1383506183" type="priority" x="61.61" y="0.00" incLanes="124264571_0" intLanes=":1383506183_0_0" shape="61.61,1.60 61.51,1.60 61.51,-1.60 61.61,-1.60" fringe="inner">
         <request index="0" response="0" foes="0" cont="0"/>
         <param key="buffer_stop" value="true"/>
         <param key="railway" value="buffer_stop"/>
     </junction>
-    <junction id="1383506187" type="dead_end" x="29.19" y="20.00" incLanes="" intLanes="" shape="29.19,21.60 29.19,18.40"/>
+    <junction id="1383506187" type="dead_end" x="29.19" y="20.00" incLanes="" intLanes="" shape="29.19,21.60 29.09,21.60 29.09,18.40 29.19,18.40"/>
     <junction id="258058797" type="priority" x="229.19" y="20.00" incLanes="23814209#3_0" intLanes=":258058797_0_0 :258058797_1_0" shape="231.85,24.92 234.11,22.66 234.55,21.60 234.55,18.40 227.03,18.40 227.03,21.60">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
@@ -1794,7 +1794,7 @@
         <request index="1" response="00" foes="00" cont="0"/>
         <param key="railway" value="switch"/>
     </junction>
-    <junction id="2637572390" type="dead_end" x="-374.91" y="100.00" incLanes="44603574#1_0" intLanes="" shape="-374.91,101.60 -374.91,98.40"/>
+    <junction id="2637572390" type="dead_end" x="-374.91" y="100.00" incLanes="44603574#1_0" intLanes="" shape="-374.91,101.60 -375.01,101.60 -375.01,98.40 -374.91,98.40"/>
     <junction id="2990793443" type="priority" x="-314.91" y="100.00" incLanes="469983238_0" intLanes=":2990793443_0_0 :2990793443_1_0" shape="-312.75,101.60 -312.75,98.40 -317.57,95.08 -319.83,97.34 -320.27,98.40 -320.27,101.60">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
@@ -1804,7 +1804,7 @@
         <request index="0" response="0" foes="0" cont="0"/>
         <param key="railway" value="switch"/>
     </junction>
-    <junction id="3056364317" type="dead_end" x="-354.91" y="80.00" incLanes="" intLanes="" shape="-354.91,81.60 -354.91,78.40">
+    <junction id="3056364317" type="dead_end" x="-354.91" y="80.00" incLanes="" intLanes="" shape="-354.91,81.60 -355.01,81.60 -355.01,78.40 -354.91,78.40">
         <param key="description" value="KS-Hauptsignal in südöstlicher Richtung"/>
         <param key="note" value="Die Signalbezeichnung laut Schild vor Ort lautet tatsächlich &quot;7430&quot; und nicht &quot;74 30&quot;"/>
         <param key="railway" value="signal"/>
@@ -1818,7 +1818,7 @@
         <param key="ref" value="7430"/>
         <param key="source" value="bing; estimation; survey"/>
     </junction>
-    <junction id="3056403712" type="dead_end" x="818.87" y="80.00" incLanes="25610924#1_0" intLanes="" shape="818.87,78.40 818.87,81.60">
+    <junction id="3056403712" type="dead_end" x="818.87" y="80.00" incLanes="25610924#1_0" intLanes="" shape="818.87,78.40 818.97,78.40 818.97,81.60 818.87,81.60">
         <param key="description" value="KS-Mehrabschnittssignal südöstlicher Richtung"/>
         <param key="note" value="Die Signalbezeichnung laut Schild vor Ort lautet tatsächlich &quot;7420&quot; und nicht &quot;74 20&quot;"/>
         <param key="railway" value="signal"/>
@@ -1847,7 +1847,7 @@
         <param key="ref" value="7422"/>
         <param key="source" value="bing; estimation; survey"/>
     </junction>
-    <junction id="3269669673" type="priority" x="95.07" y="280.00" incLanes="124262124_0" intLanes=":3269669673_0_0" shape="95.07,281.60 95.07,278.40 95.07,281.60 95.07,278.40" fringe="inner">
+    <junction id="3269669673" type="priority" x="95.07" y="280.00" incLanes="124262124_0" intLanes=":3269669673_0_0" shape="95.07,281.60 94.97,281.60 94.97,278.40 95.07,278.40" fringe="inner">
         <request index="0" response="0" foes="0" cont="0"/>
         <param key="buffer_stop" value="true"/>
         <param key="railway" value="buffer_stop"/>
@@ -1857,12 +1857,12 @@
         <request index="1" response="00" foes="00" cont="0"/>
         <param key="railway" value="switch"/>
     </junction>
-    <junction id="3692318843" type="priority" x="718.87" y="20.00" incLanes="-405704951_0" intLanes=":3692318843_0_0" shape="718.87,18.40 718.87,21.60 718.87,18.40 718.87,21.60" fringe="inner">
+    <junction id="3692318843" type="priority" x="718.87" y="20.00" incLanes="-405704951_0" intLanes=":3692318843_0_0" shape="718.87,18.40 718.97,18.40 718.97,21.60 718.87,21.60" fringe="inner">
         <request index="0" response="0" foes="0" cont="0"/>
         <param key="buffer_stop" value="true"/>
         <param key="railway" value="buffer_stop"/>
     </junction>
-    <junction id="3692318844" type="priority" x="798.87" y="40.00" incLanes="-365185118#0_0" intLanes=":3692318844_0_0" shape="798.87,38.40 798.87,41.60 798.87,38.40 798.87,41.60" fringe="inner">
+    <junction id="3692318844" type="priority" x="798.87" y="40.00" incLanes="-365185118#0_0" intLanes=":3692318844_0_0" shape="798.87,38.40 798.97,38.40 798.97,41.60 798.87,41.60" fringe="inner">
         <request index="0" response="0" foes="0" cont="0"/>
         <param key="buffer_stop" value="true"/>
         <param key="railway" value="buffer_stop"/>
@@ -1881,7 +1881,7 @@
         <request index="1" response="01" foes="01" cont="0"/>
         <param key="railway" value="switch"/>
     </junction>
-    <junction id="566319135" type="dead_end" x="838.87" y="120.00" incLanes="" intLanes="" shape="838.87,118.40 838.87,121.60">
+    <junction id="566319135" type="dead_end" x="838.87" y="120.00" incLanes="" intLanes="" shape="838.87,118.40 838.97,118.40 838.97,121.60 838.87,121.60">
         <param key="railway" value="switch"/>
         <param key="railway:switch" value="default"/>
         <param key="railway:switch:electric" value="yes"/>

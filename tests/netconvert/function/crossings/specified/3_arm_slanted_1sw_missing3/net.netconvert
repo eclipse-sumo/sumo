@@ -143,13 +143,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="10" response="000000111000" foes="000011111011" cont="0"/>
         <request index="11" response="000111000000" foes="000111000000" cont="0"/>
     </junction>
-    <junction id="24" type="priority" x="324.34" y="41.50" incLanes="-138_0 -138_1 -138_2" intLanes=":24_0_0" shape="324.34,41.50 319.55,34.60 324.34,41.50">
+    <junction id="24" type="priority" x="324.34" y="41.50" incLanes="-138_0 -138_1 -138_2" intLanes=":24_0_0" shape="318.82,35.11 322.17,32.78 328.64,42.08 325.28,44.41">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="347" type="priority" x="163.32" y="0.00" incLanes="348_0 348_1 348_2 348_3" intLanes=":347_0_0" shape="163.32,-0.00 151.79,-1.30 163.32,-0.00">
+    <junction id="347" type="priority" x="163.32" y="0.00" incLanes="348_0 348_1 348_2 348_3" intLanes=":347_0_0" shape="151.69,-0.42 152.15,-4.48 166.59,-2.85 166.13,1.21">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="6" type="dead_end" x="0.00" y="64.33" incLanes="" intLanes="" shape="-0.00,64.33 6.69,54.86"/>
+    <junction id="6" type="dead_end" x="0.00" y="64.33" incLanes="" intLanes="" shape="-0.00,64.33 -0.08,64.27 6.61,54.80 6.69,54.86"/>
 
     <junction id=":137_9_0" type="internal" x="155.13" y="145.26" incLanes=":137_3_0" intLanes=":137_2_0 :137_8_0 :137_c0_0 :137_c1_0"/>
     <junction id=":137_9_1" type="internal" x="160.44" y="152.91" incLanes=":137_3_1" intLanes=":137_2_0 :137_8_0 :137_c0_0 :137_c1_0"/>

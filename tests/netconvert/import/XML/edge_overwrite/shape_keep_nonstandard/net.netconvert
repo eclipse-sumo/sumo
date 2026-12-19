@@ -105,13 +105,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="2" type="priority" x="500.00" y="0.00" incLanes="2o_0" intLanes="" shape="500.00,0.00 500.00,-3.20 500.00,0.00">
+    <junction id="2" type="priority" x="500.00" y="0.00" incLanes="2o_0" intLanes="" shape="500.00,-3.20 500.10,-3.20 500.10,0.00 500.00,0.00">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="3" type="priority" x="0.00" y="-500.00" incLanes="3o_0" intLanes="" shape="0.00,-500.00 -3.20,-500.00 0.00,-500.00">
+    <junction id="3" type="priority" x="0.00" y="-500.00" incLanes="3o_0" intLanes="" shape="-3.20,-500.00 -3.20,-500.10 0.00,-500.10 0.00,-500.00">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="4" type="priority" x="0.00" y="500.00" incLanes="4o_0" intLanes="" shape="0.00,500.00 3.20,500.00 0.00,500.00">
+    <junction id="4" type="priority" x="0.00" y="500.00" incLanes="4o_0" intLanes="" shape="3.20,500.00 3.20,500.10 0.00,500.10 0.00,500.00">
         <request index="0" response="0" foes="0"/>
     </junction>
 

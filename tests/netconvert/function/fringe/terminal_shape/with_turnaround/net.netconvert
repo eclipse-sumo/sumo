@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-30T17:59:36.283438+00:00 by Eclipse SUMO netconvert v1.28.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="fringe.nod.xml"/>
+        <edge-files value="fringe.edg.xml"/>
+    </input>
+
+    <output>
+        <precision value="6"/>
+        <output-file value="/dev/shm/sumo-15294-segments/controls/with-turn.candidate.xml"/>
+    </output>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.500000" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.000000,0.000000" convBoundary="0.000000,0.000000,40.000000,0.000000" origBoundary="0.000000,0.000000,40.000000,0.000000" projParameter="!"/>
+
+    <edge id=":A_0" function="internal">
+        <lane id=":A_0_0" index="0" speed="3.650389" length="4.673295" shape="0.000000,1.600000 -1.200000,0.800000 -1.600000,0.000000 -1.200000,-0.800000 0.000000,-1.600000"/>
+    </edge>
+    <edge id=":B_0" function="internal">
+        <lane id=":B_0_0" index="0" speed="3.650389" length="4.673295" shape="40.000000,-1.600000 41.200000,-0.800000 41.600000,0.000000 41.200000,0.800000 40.000000,1.600000"/>
+    </edge>
+
+    <edge id="east" from="A" to="B" priority="-1">
+        <lane id="east_0" index="0" speed="13.890000" length="40.000000" shape="0.000000,-1.600000 40.000000,-1.600000"/>
+    </edge>
+    <edge id="west" from="B" to="A" priority="-1">
+        <lane id="west_0" index="0" speed="13.890000" length="40.000000" shape="40.000000,1.600000 0.000000,1.600000"/>
+    </edge>
+
+    <junction id="A" type="priority" x="0.000000" y="0.000000" incLanes="west_0" intLanes=":A_0_0" shape="0.887520,3.200000 -3.200000,3.200000 -3.200000,-2.931280 0.887520,-2.931280">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="B" type="priority" x="40.000000" y="0.000000" incLanes="east_0" intLanes=":B_0_0" shape="39.112480,-3.200000 43.200000,-3.200000 43.200000,2.931280 39.112480,2.931280">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+
+    <connection from="east" to="west" fromLane="0" toLane="0" via=":B_0_0" dir="t" state="M"/>
+    <connection from="west" to="east" fromLane="0" toLane="0" via=":A_0_0" dir="t" state="M"/>
+
+    <connection from=":A_0" to="east" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":B_0" to="west" fromLane="0" toLane="0" dir="t" state="M"/>
+
+</net>

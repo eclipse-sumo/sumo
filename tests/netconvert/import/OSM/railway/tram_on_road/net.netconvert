@@ -192,22 +192,22 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
 
     <junction id="11374005713" type="dead_end" x="333.80" y="169.66" incLanes="" intLanes="" shape="334.39,171.34 335.58,169.73 333.27,167.96 332.03,169.53"/>
-    <junction id="11610435144" type="dead_end" x="277.15" y="127.72" incLanes="" intLanes="" shape="276.56,128.53 277.74,126.91"/>
+    <junction id="11610435144" type="dead_end" x="277.15" y="127.72" incLanes="" intLanes="" shape="276.56,128.53 276.48,128.47 277.66,126.85 277.74,126.91"/>
     <junction id="11610435148" type="dead_end" x="328.10" y="165.24" incLanes="1249095224#1_0 1249095225_0" intLanes="" shape="328.69,166.94 329.90,165.35 327.51,163.54 326.30,165.13"/>
-    <junction id="11610435158" type="dead_end" x="402.05" y="220.88" incLanes="1249095223_0" intLanes="" shape="402.70,220.12 401.40,221.64"/>
-    <junction id="2045933409" type="dead_end" x="0.00" y="0.10" incLanes="" intLanes="" shape="0.02,1.70 -0.02,-1.50"/>
-    <junction id="2045933422" type="dead_end" x="0.37" y="3.64" incLanes="194083413#1_0" intLanes="" shape="0.35,5.24 0.39,2.04"/>
+    <junction id="11610435158" type="dead_end" x="402.05" y="220.88" incLanes="1249095223_0" intLanes="" shape="402.70,220.12 402.78,220.19 401.47,221.70 401.40,221.64"/>
+    <junction id="2045933409" type="dead_end" x="0.00" y="0.10" incLanes="" intLanes="" shape="0.02,1.70 -0.08,1.70 -0.12,-1.50 -0.02,-1.50"/>
+    <junction id="2045933422" type="dead_end" x="0.37" y="3.64" incLanes="194083413#1_0" intLanes="" shape="0.35,5.24 0.25,5.24 0.29,2.04 0.39,2.04"/>
     <junction id="2045933501" type="dead_end" x="468.59" y="263.86" incLanes="194083375#1_0" intLanes="" shape="469.40,262.48 467.78,265.24 469.71,262.72 467.47,265.00"/>
-    <junction id="3378367343" type="priority" x="280.69" y="120.29" incLanes="-174745428#0_0" intLanes=":3378367343_0_0" shape="280.69,120.29 278.81,122.88 280.69,120.29">
+    <junction id="3378367343" type="priority" x="280.69" y="120.29" incLanes="-174745428#0_0" intLanes=":3378367343_0_0" shape="279.53,123.40 276.22,121.00 279.82,116.04 283.13,118.44">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="52028042" type="priority" x="173.97" y="250.88" incLanes="-156118790#0_0" intLanes=":52028042_0_0" shape="173.97,250.88 175.45,253.71 173.97,250.88">
+    <junction id="52028042" type="priority" x="173.97" y="250.88" incLanes="-156118790#0_0" intLanes=":52028042_0_0" shape="176.24,253.30 172.62,255.20 169.78,249.77 173.40,247.87">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="52028044" type="priority" x="411.10" y="217.61" incLanes="174745428#2_0" intLanes=":52028044_0_0" shape="411.10,217.61 413.01,215.04 411.10,217.61">
+    <junction id="52028044" type="priority" x="411.10" y="217.61" incLanes="174745428#2_0" intLanes=":52028044_0_0" shape="412.30,214.51 415.58,216.95 411.92,221.87 408.64,219.43">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="8955030308" type="priority" x="352.67" y="115.33" incLanes="246045735#1_0" intLanes=":8955030308_0_0" shape="352.67,115.33 351.10,112.54 352.67,115.33">
+    <junction id="8955030308" type="priority" x="352.67" y="115.33" incLanes="246045735#1_0" intLanes=":8955030308_0_0" shape="350.33,112.98 353.89,110.97 356.90,116.32 353.33,118.32">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="cluster_2045933490_52028413_6744263104" type="priority" x="334.78" y="164.40" incLanes="1249095224#0_0 -174745428#2_0 194083413#0_0 174745428#1_0 156118790#0_0" intLanes=":cluster_2045933490_52028413_6744263104_0_0 :cluster_2045933490_52028413_6744263104_1_0 :cluster_2045933490_52028413_6744263104_10_0 :cluster_2045933490_52028413_6744263104_3_0 :cluster_2045933490_52028413_6744263104_4_0 :cluster_2045933490_52028413_6744263104_11_0 :cluster_2045933490_52028413_6744263104_12_0 :cluster_2045933490_52028413_6744263104_7_0 :cluster_2045933490_52028413_6744263104_8_0 :cluster_2045933490_52028413_6744263104_9_0" shape="335.95,172.65 343.35,162.77 331.39,153.66 324.02,163.41 323.64,167.62 326.52,173.34">

@@ -93,7 +93,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="c_0" index="0" speed="13.89" length="86.40" shape="101.60,-100.00 101.60,-13.60"/>
     </edge>
 
-    <junction id="0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-9.60"/>
+    <junction id="0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 -0.10,0.00 -0.10,-9.60 0.00,-9.60"/>
     <junction id="1" type="priority" x="100.00" y="0.00" incLanes="c_0 a2_0 a2_1 a2_2" intLanes=":1_0_0 :1_0_1 :1_2_0 :1_3_0 :1_3_1 :1_3_2" shape="107.20,0.00 107.20,-9.60 104.98,-10.04 104.20,-10.60 103.64,-11.38 103.31,-12.38 103.20,-13.60 96.80,-13.60 96.36,-11.38 95.80,-10.60 95.02,-10.04 94.02,-9.71 92.80,-9.60 92.80,0.00">
         <request index="0" response="001000" foes="001000" cont="0"/>
         <request index="1" response="111000" foes="111000" cont="0"/>
@@ -102,8 +102,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="4" response="000000" foes="000011" cont="0"/>
         <request index="5" response="000000" foes="000011" cont="0"/>
     </junction>
-    <junction id="2" type="dead_end" x="200.00" y="0.00" incLanes="b_0 b_1 b_2" intLanes="" shape="200.00,-9.60 200.00,0.00"/>
-    <junction id="3" type="dead_end" x="100.00" y="-100.00" incLanes="-c_0" intLanes="" shape="100.00,-100.00 96.80,-100.00 100.00,-100.00"/>
+    <junction id="2" type="dead_end" x="200.00" y="0.00" incLanes="b_0 b_1 b_2" intLanes="" shape="200.00,-9.60 200.10,-9.60 200.10,0.00 200.00,0.00"/>
+    <junction id="3" type="dead_end" x="100.00" y="-100.00" incLanes="-c_0" intLanes="" shape="96.80,-100.00 96.80,-100.10 100.00,-100.10 100.00,-100.00"/>
     <junction id="a.-20" type="priority" x="80.00" y="0.00" incLanes="a_0 a_1 a_2" intLanes=":a.-20_0_0 :a.-20_0_1 :a.-20_0_2" shape="80.00,0.00 80.00,-9.60 80.00,0.00">
         <request index="0" response="000" foes="000" cont="0"/>
         <request index="1" response="000" foes="000" cont="0"/>

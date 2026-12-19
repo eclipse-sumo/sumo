@@ -64,13 +64,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lane>
     </edge>
 
-    <junction id="80.begin" type="dead_end" x="60.28" y="-1.43" z="-10.00" incLanes="" intLanes="" shape="60.28,-1.43,-10.00 63.48,-1.47,-10.00"/>
-    <junction id="80.end" type="dead_end" x="199.04" y="125.86" z="10.00" incLanes="-80_0" intLanes="" shape="199.07,122.66,10.00 199.04,125.86,10.00"/>
-    <junction id="81.begin" type="dead_end" x="100.00" y="0.00" z="10.00" incLanes="" intLanes="" shape="100.00,0.00,10.00 103.20,-0.00,10.00"/>
-    <junction id="81.end" type="dead_end" x="200.00" y="100.00" z="10.00" incLanes="-81_0" intLanes="" shape="200.00,96.80,10.00 200.00,100.00,10.00"/>
-    <junction id="82.begin" type="dead_end" x="139.05" y="-1.97" incLanes="" intLanes="" shape="139.05,-1.97 142.25,-2.04"/>
-    <junction id="82.end" type="dead_end" x="200.46" y="73.45" incLanes="-82_0" intLanes="" shape="200.54,70.25 200.46,73.45"/>
-    <junction id="83.begin" type="dead_end" x="176.75" y="-2.83" incLanes="" intLanes="" shape="176.75,-2.83 177.83,0.18"/>
-    <junction id="83.end" type="dead_end" x="201.10" y="45.87" incLanes="-83_0" intLanes="" shape="199.90,42.90 201.10,45.87"/>
+    <junction id="80.begin" type="dead_end" x="60.28" y="-1.43" z="-10.00" incLanes="" intLanes="" shape="60.28,-1.43,-10.00 60.28,-1.53,-10.00 63.48,-1.57,-10.00 63.48,-1.47,-10.00"/>
+    <junction id="80.end" type="dead_end" x="199.04" y="125.86" z="10.00" incLanes="-80_0" intLanes="" shape="199.07,122.66,10.00 199.17,122.66,10.00 199.14,125.86,10.00 199.04,125.86,10.00"/>
+    <junction id="81.begin" type="dead_end" x="100.00" y="0.00" z="10.00" incLanes="" intLanes="" shape="100.00,0.00,10.00 100.00,-0.10,10.00 103.20,-0.10,10.00 103.20,0.00,10.00"/>
+    <junction id="81.end" type="dead_end" x="200.00" y="100.00" z="10.00" incLanes="-81_0" intLanes="" shape="200.00,96.80,10.00 200.10,96.80,10.00 200.10,100.00,10.00 200.00,100.00,10.00"/>
+    <junction id="82.begin" type="dead_end" x="139.05" y="-1.97" incLanes="" intLanes="" shape="139.05,-1.97 139.05,-2.07 142.25,-2.14 142.25,-2.04"/>
+    <junction id="82.end" type="dead_end" x="200.46" y="73.45" incLanes="-82_0" intLanes="" shape="200.54,70.25 200.64,70.25 200.56,73.45 200.46,73.45"/>
+    <junction id="83.begin" type="dead_end" x="176.75" y="-2.83" incLanes="" intLanes="" shape="176.75,-2.83 176.84,-2.86 177.92,0.15 177.83,0.18"/>
+    <junction id="83.end" type="dead_end" x="201.10" y="45.87" incLanes="-83_0" intLanes="" shape="199.90,42.90 200.00,42.87 201.19,45.83 201.10,45.87"/>
 
 </net>

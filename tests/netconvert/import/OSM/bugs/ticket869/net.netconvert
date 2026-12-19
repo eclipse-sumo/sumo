@@ -58,14 +58,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="8614778_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="154.60" width="6.70" shape="574135.84,13718949.15 574162.96,13718992.36 574188.81,13719033.40 574218.98,13719079.56"/>
     </edge>
 
-    <junction id="1697931355" type="priority" x="0.00" y="0.00" incLanes="157562752_0" intLanes=":1697931355_0_0" shape="0.00,-0.00 -3.02,1.05 0.00,0.00">
+    <junction id="1697931355" type="priority" x="0.00" y="0.00" incLanes="157562752_0" intLanes=":1697931355_0_0" shape="-2.73,1.89 -4.08,-1.97 1.71,-3.99 3.06,-0.13">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="1697931360" type="priority" x="6657137.59" y="19089107.12" incLanes="-157562752_0" intLanes=":1697931360_0_0" shape="6657137.59,19089107.12 6657140.61,19089106.06 6657137.59,19089107.12">
+    <junction id="1697931360" type="priority" x="6657137.59" y="19089107.12" incLanes="-157562752_0" intLanes=":1697931360_0_0" shape="6657140.32,19089105.23 6657141.67,19089109.09 6657135.88,19089111.11 6657134.53,19089107.25">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="61321502" type="dead_end" x="574221.78" y="13719077.72" incLanes="8614778_0 8614778_1" intLanes="" shape="574227.39,13719074.06 574216.17,13719081.39"/>
-    <junction id="61330091" type="dead_end" x="574138.68" y="13718947.37" incLanes="" intLanes="" shape="574133.01,13718950.93 574144.36,13718943.80"/>
+    <junction id="61321502" type="dead_end" x="574221.78" y="13719077.72" incLanes="8614778_0 8614778_1" intLanes="" shape="574227.39,13719074.05 574227.44,13719074.14 574216.23,13719081.47 574216.17,13719081.39"/>
+    <junction id="61330091" type="dead_end" x="574138.68" y="13718947.37" incLanes="" intLanes="" shape="574133.01,13718950.93 574132.95,13718950.85 574144.30,13718943.72 574144.35,13718943.81"/>
 
     <connection from="-157562752" to="157562752" fromLane="0" toLane="0" via=":1697931360_0_0" dir="t" state="M"/>
     <connection from="157562752" to="-157562752" fromLane="0" toLane="0" via=":1697931355_0_0" dir="t" state="M"/>

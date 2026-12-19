@@ -53,13 +53,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="motorway_1" index="1" speed="13.89" length="249.64" shape="0.02,50.76 60.98,50.16 139.28,52.39 190.40,57.68 219.45,62.47 244.05,68.23"/>
     </edge>
 
-    <junction id="2159689627" type="dead_end" x="0.00" y="49.16" incLanes="" intLanes="" shape="0.03,52.36 -0.03,45.96"/>
-    <junction id="324321646" type="dead_end" x="272.57" y="18.01" incLanes="exit_with_only_one_lane_0" intLanes="" shape="276.97,20.26 274.12,18.80"/>
+    <junction id="2159689627" type="dead_end" x="0.00" y="49.16" incLanes="" intLanes="" shape="0.03,52.36 -0.07,52.36 -0.13,45.96 -0.03,45.96"/>
+    <junction id="324321646" type="dead_end" x="272.57" y="18.01" incLanes="exit_with_only_one_lane_0" intLanes="" shape="276.97,20.26 276.92,20.35 274.07,18.89 274.12,18.80"/>
     <junction id="443238" type="priority" x="248.17" y="67.55" incLanes="bug_in_osm_db_0 bug_in_osm_db_1 motorway_0 motorway_1" intLanes="" shape="249.77,74.91 252.76,65.68 245.14,63.55 243.68,69.79 246.15,71.22 246.78,72.18 247.39,73.18 248.29,74.12">
         <request index="0" response="10" foes="10"/>
         <request index="1" response="00" foes="01"/>
     </junction>
-    <junction id="cluster_35916474_35916475_443246" type="dead_end" x="490.35" y="245.24" incLanes="" intLanes="" shape="493.20,242.41 488.66,246.92"/>
+    <junction id="cluster_35916474_35916475_443246" type="dead_end" x="490.35" y="245.24" incLanes="" intLanes="" shape="493.20,242.41 493.27,242.48 488.73,246.99 488.66,246.92"/>
 
     <connection from="bug_in_osm_db" to="exit_with_only_one_lane" fromLane="1" toLane="0" dir="t" state="m"/>
     <connection from="motorway" to="exit_with_only_one_lane" fromLane="0" toLane="0" dir="s" state="M"/>

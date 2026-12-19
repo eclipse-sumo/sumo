@@ -104,10 +104,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="2" response="0000" foes="0000" cont="0"/>
         <request index="3" response="0000" foes="0001" cont="0"/>
     </junction>
-    <junction id="gneJ2" type="dead_end" x="0.24" y="2.01" incLanes="end_0 end_1 end_2" intLanes="" shape="0.38,10.41 0.24,2.01"/>
-    <junction id="gneJ3" type="dead_end" x="0.00" y="30.01" incLanes="cyclepath_out_0" intLanes="" shape="0.13,33.21 0.00,30.01"/>
-    <junction id="gneJ4" type="dead_end" x="299.61" y="2.48" incLanes="" intLanes="" shape="299.61,2.48 299.45,10.88"/>
-    <junction id="gneJ5" type="dead_end" x="294.58" y="35.08" incLanes="" intLanes="" shape="294.58,35.08 294.16,38.25"/>
+    <junction id="gneJ2" type="dead_end" x="0.24" y="2.01" incLanes="end_0 end_1 end_2" intLanes="" shape="0.38,10.41 0.28,10.41 0.14,2.01 0.24,2.01"/>
+    <junction id="gneJ3" type="dead_end" x="0.00" y="30.01" incLanes="cyclepath_out_0" intLanes="" shape="0.13,33.21 0.03,33.21 -0.10,30.01 0.00,30.01"/>
+    <junction id="gneJ4" type="dead_end" x="299.61" y="2.48" incLanes="" intLanes="" shape="299.61,2.48 299.71,2.48 299.55,10.88 299.45,10.88"/>
+    <junction id="gneJ5" type="dead_end" x="294.58" y="35.08" incLanes="" intLanes="" shape="294.58,35.08 294.68,35.09 294.26,38.27 294.16,38.25"/>
 
     <junction id=":gneJ1_3_0" type="internal" x="78.96" y="9.79" incLanes=":gneJ1_0_0" intLanes=":gneJ1_c0_0"/>
 

@@ -58,10 +58,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="4444472#2_0" index="0" allow="rail rail_electric rail_fast" speed="38.89" length="185.89" shape="177.10,55.06 165.18,50.39 149.77,44.38 131.51,37.63 116.34,32.15 92.44,24.10 68.35,16.65 42.21,9.51 15.95,3.31 -0.00,-0.00"/>
     </edge>
 
-    <junction id="27323786" type="priority" x="0.00" y="0.00" incLanes="4444472#2_0" intLanes="" shape="-0.33,1.57 0.33,-1.57 -0.33,1.57 0.33,-1.57">
+    <junction id="27323786" type="priority" x="0.00" y="0.00" incLanes="4444472#2_0" intLanes="" shape="-0.33,1.57 -0.42,1.55 0.23,-1.59 0.33,-1.57">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="33208786" type="dead_end" x="1338.20" y="33.79" incLanes="-4444472#0_0" intLanes="" shape="1337.73,32.26 1338.67,35.32"/>
+    <junction id="33208786" type="dead_end" x="1338.20" y="33.79" incLanes="-4444472#0_0" intLanes="" shape="1337.73,32.26 1337.82,32.23 1338.77,35.29 1338.67,35.32"/>
     <junction id="3677404265" type="rail_signal" x="1249.60" y="59.22" incLanes="-4444472#1_0" intLanes="" shape="1251.48,60.35 1250.60,57.27 1247.72,58.10 1248.60,61.17">
         <request index="0" response="0" foes="0"/>
         <param key="railway:signal:direction" value="backward"/>

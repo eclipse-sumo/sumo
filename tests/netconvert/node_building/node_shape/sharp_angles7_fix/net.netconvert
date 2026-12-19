@@ -52,9 +52,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="3_0" index="0" speed="13.90" length="47.88" shape="-0.00,141.22 36.12,119.13"/>
     </edge>
 
-    <junction id="100797353" type="dead_end" x="0.00" y="141.22" incLanes="" intLanes="" shape="0.83,142.58 -0.83,139.86"/>
-    <junction id="414958322" type="dead_end" x="108.08" y="0.00" incLanes="2_0" intLanes="" shape="106.97,-1.15 109.19,1.15"/>
-    <junction id="415082951" type="dead_end" x="71.30" y="149.18" incLanes="1_0" intLanes="" shape="72.51,148.14 70.09,150.22"/>
+    <junction id="100797353" type="dead_end" x="0.00" y="141.22" incLanes="" intLanes="" shape="0.83,142.58 0.75,142.64 -0.92,139.91 -0.83,139.86"/>
+    <junction id="414958322" type="dead_end" x="108.08" y="0.00" incLanes="2_0" intLanes="" shape="106.97,-1.15 107.04,-1.22 109.26,1.09 109.19,1.15"/>
+    <junction id="415082951" type="dead_end" x="71.30" y="149.18" incLanes="1_0" intLanes="" shape="72.51,148.14 72.58,148.21 70.15,150.30 70.09,150.22"/>
     <junction id="C" type="priority" x="40.89" y="116.31" incLanes="3_0" intLanes="" shape="44.51,120.46 46.94,118.37 44.27,115.36 42.24,113.17 40.57,111.36 39.01,109.47 37.30,107.04 35.17,103.64 32.43,105.28 34.24,108.52 35.52,111.30 36.26,113.61 36.47,115.46 36.14,116.85 35.28,117.77 36.95,120.50 40.01,119.14 41.33,118.96 42.53,119.12 43.59,119.62">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>

@@ -73,7 +73,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="6"  state="ryyy"/>
     </tlLogic>
 
-    <junction id="1" type="dead_end" x="0.00" y="0.00" incLanes="s4_0 s4_1 s4_2" intLanes="" shape="0.00,9.60 0.00,0.00"/>
+    <junction id="1" type="dead_end" x="0.00" y="0.00" incLanes="s4_0 s4_1 s4_2" intLanes="" shape="0.00,9.60 -0.10,9.60 -0.10,0.00 0.00,0.00"/>
     <junction id="2" type="priority" x="500.00" y="0.00" incLanes="s3_0 s3_1 s3_2" intLanes="" shape="500.00,9.60 500.00,0.00 500.00,9.60">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
@@ -90,8 +90,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="2" response="0000" foes="0001"/>
         <request index="3" response="0000" foes="0001"/>
     </junction>
-    <junction id="4a" type="dead_end" x="1800.00" y="100.00" incLanes="" intLanes="" shape="1800.00,100.00 1798.99,103.04"/>
-    <junction id="5" type="dead_end" x="2000.00" y="0.00" incLanes="" intLanes="" shape="2000.00,0.00 2000.00,9.60"/>
+    <junction id="4a" type="dead_end" x="1800.00" y="100.00" incLanes="" intLanes="" shape="1800.00,100.00 1800.09,100.03 1799.08,103.07 1798.99,103.04"/>
+    <junction id="5" type="dead_end" x="2000.00" y="0.00" incLanes="" intLanes="" shape="2000.00,0.00 2000.10,0.00 2000.10,9.60 2000.00,9.60"/>
 
     <connection from="on" to="s2" fromLane="0" toLane="0" tl="4" linkIndex="0" dir="s" state="o"/>
     <connection from="s1" to="s2" fromLane="0" toLane="0" tl="4" linkIndex="1" dir="s" state="O"/>

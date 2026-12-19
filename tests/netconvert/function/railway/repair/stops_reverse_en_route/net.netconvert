@@ -113,7 +113,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="h_0" index="0" allow="rail_urban" speed="27.78" length="98.12" shape="100.00,-201.88 100.00,-300.00"/>
     </edge>
 
-    <junction id="0" type="dead_end" x="-100.00" y="-100.00" incLanes="" intLanes="" shape="-100.00,-98.40 -100.00,-101.60"/>
+    <junction id="0" type="dead_end" x="-100.00" y="-100.00" incLanes="" intLanes="" shape="-100.00,-98.40 -100.10,-98.40 -100.10,-101.60 -100.00,-101.60"/>
     <junction id="1" type="priority" x="0.00" y="-100.00" incLanes="beg_0" intLanes=":1_0_0 :1_1_0" shape="8.28,-98.40 8.28,-101.60 8.12,-102.27 6.69,-105.13 4.94,-104.15 3.66,-103.30 2.59,-102.59 1.48,-102.06 0.08,-101.72 -1.88,-101.60 -1.88,-98.40">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
@@ -127,14 +127,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="000" cont="0"/>
         <request index="2" response="001" foes="001" cont="0"/>
     </junction>
-    <junction id="12" type="priority" x="100.00" y="-400.00" incLanes="branch_0" intLanes=":12_0_0" shape="98.40,-400.00 101.60,-400.00 98.40,-400.00 101.60,-400.00">
+    <junction id="12" type="priority" x="100.00" y="-400.00" incLanes="branch_0" intLanes=":12_0_0" shape="98.40,-400.00 98.40,-400.10 101.60,-400.10 101.60,-400.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="2" type="priority" x="200.00" y="-100.00" incLanes="g_0 b_0" intLanes=":2_0_0 :2_1_0" shape="201.88,-98.40 201.88,-101.60 198.52,-102.06 197.41,-102.59 196.34,-103.30 195.06,-104.15 193.31,-105.13 191.88,-102.27 191.72,-101.60 191.72,-98.40">
         <request index="0" response="00" foes="10" cont="0"/>
         <request index="1" response="01" foes="01" cont="0"/>
     </junction>
-    <junction id="3" type="dead_end" x="300.00" y="-100.00" incLanes="end_0" intLanes="" shape="300.00,-101.60 300.00,-98.40"/>
+    <junction id="3" type="dead_end" x="300.00" y="-100.00" incLanes="end_0" intLanes="" shape="300.00,-101.60 300.10,-101.60 300.10,-98.40 300.00,-98.40"/>
 
     <connection from="-branch" to="-h" fromLane="0" toLane="0" via=":11_1_0" dir="s" state="M"/>
     <connection from="-branch" to="branch" fromLane="0" toLane="0" speed="0.10" via=":11_2_0" dir="t" state="M"/>

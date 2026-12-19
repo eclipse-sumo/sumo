@@ -79,7 +79,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="ring7_0" index="0" speed="13.89" length="30.61" shape="109.76,55.95 119.62,79.74"/>
     </edge>
 
-    <junction id="mainStart" type="dead_end" x="155.16" y="0.00" incLanes="" intLanes="" shape="155.16,0.00 158.12,1.23"/>
+    <junction id="mainStart" type="dead_end" x="155.16" y="0.00" incLanes="" intLanes="" shape="155.16,0.00 155.20,-0.09 158.15,1.13 158.12,1.23"/>
     <junction id="n0" type="priority" x="120.00" y="84.84" incLanes="mainIn_0 ring7_0" intLanes="" shape="125.32,80.35 122.37,79.13 121.94,79.81 121.73,79.90 121.52,79.81 121.31,79.55 121.10,79.13 118.14,80.35 119.10,83.02 119.38,84.10 119.51,85.02 119.51,85.78 119.37,86.37 122.32,87.60">
         <request index="0" response="00" foes="10"/>
         <request index="1" response="01" foes="01"/>
@@ -108,9 +108,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="n7" type="priority" x="108.28" y="56.56" incLanes="ring6_0" intLanes="" shape="108.28,56.56 111.24,55.33 110.83,54.49 110.62,54.22 110.35,54.01 109.99,53.82 109.51,53.60">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="out2" type="dead_end" x="80.00" y="164.84" incLanes="exit2_0" intLanes="" shape="83.20,164.84 80.00,164.84"/>
-    <junction id="out4" type="dead_end" x="0.00" y="84.84" incLanes="exit4_0" intLanes="" shape="0.00,88.04 0.00,84.84"/>
-    <junction id="out6" type="dead_end" x="80.00" y="4.84" incLanes="exit6_0" intLanes="" shape="76.80,4.84 80.00,4.84"/>
+    <junction id="out2" type="dead_end" x="80.00" y="164.84" incLanes="exit2_0" intLanes="" shape="83.20,164.84 83.20,164.94 80.00,164.94 80.00,164.84"/>
+    <junction id="out4" type="dead_end" x="0.00" y="84.84" incLanes="exit4_0" intLanes="" shape="0.00,88.04 -0.10,88.04 -0.10,84.84 0.00,84.84"/>
+    <junction id="out6" type="dead_end" x="80.00" y="4.84" incLanes="exit6_0" intLanes="" shape="76.80,4.84 76.80,4.74 80.00,4.74 80.00,4.84"/>
 
     <connection from="mainIn" to="ring0" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="ring0" to="ring1" fromLane="0" toLane="0" dir="l" state="M"/>

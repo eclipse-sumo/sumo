@@ -74,14 +74,14 @@
         <request index="4" response="000000" foes="000100" cont="0"/>
         <request index="5" response="001011" foes="001011" cont="0"/>
     </junction>
-    <junction id="gneJ0" type="dead_end" x="220.00" y="5.00" incLanes="gneE0_0" intLanes="" shape="220.00,1.80 220.00,5.00"/>
-    <junction id="gneJ11" type="dead_end" x="0.00" y="5.00" incLanes="" intLanes="" shape="0.00,5.00 0.00,1.80"/>
-    <junction id="gneJ12" type="dead_end" x="0.00" y="15.00" incLanes="gneE6_0" intLanes="" shape="0.00,18.20 0.00,15.00"/>
-    <junction id="gneJ15" type="dead_end" x="0.00" y="20.00" incLanes="gneE7_0" intLanes="" shape="0.00,23.20 0.00,20.00"/>
-    <junction id="gneJ3" type="dead_end" x="220.00" y="0.00" incLanes="gneE1_0" intLanes="" shape="220.00,-3.20 220.00,0.00"/>
-    <junction id="gneJ5" type="dead_end" x="220.00" y="15.00" incLanes="" intLanes="" shape="220.00,15.00 220.00,18.20"/>
-    <junction id="gneJ6" type="dead_end" x="220.00" y="20.00" incLanes="" intLanes="" shape="220.00,20.00 220.00,23.20"/>
-    <junction id="gneJ8" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
+    <junction id="gneJ0" type="dead_end" x="220.00" y="5.00" incLanes="gneE0_0" intLanes="" shape="220.00,1.80 220.10,1.80 220.10,5.00 220.00,5.00"/>
+    <junction id="gneJ11" type="dead_end" x="0.00" y="5.00" incLanes="" intLanes="" shape="0.00,5.00 -0.10,5.00 -0.10,1.80 0.00,1.80"/>
+    <junction id="gneJ12" type="dead_end" x="0.00" y="15.00" incLanes="gneE6_0" intLanes="" shape="0.00,18.20 -0.10,18.20 -0.10,15.00 0.00,15.00"/>
+    <junction id="gneJ15" type="dead_end" x="0.00" y="20.00" incLanes="gneE7_0" intLanes="" shape="0.00,23.20 -0.10,23.20 -0.10,20.00 0.00,20.00"/>
+    <junction id="gneJ3" type="dead_end" x="220.00" y="0.00" incLanes="gneE1_0" intLanes="" shape="220.00,-3.20 220.10,-3.20 220.10,0.00 220.00,0.00"/>
+    <junction id="gneJ5" type="dead_end" x="220.00" y="15.00" incLanes="" intLanes="" shape="220.00,15.00 220.10,15.00 220.10,18.20 220.00,18.20"/>
+    <junction id="gneJ6" type="dead_end" x="220.00" y="20.00" incLanes="" intLanes="" shape="220.00,20.00 220.10,20.00 220.10,23.20 220.00,23.20"/>
+    <junction id="gneJ8" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 -0.10,0.00 -0.10,-3.20 0.00,-3.20"/>
 
     <junction id=":C_6_0" type="internal" x="109.52" y="14.17" incLanes=":C_2_0 gneE2_0 gneE3_0 gneE5_0" intLanes=":C_0_0 :C_3_0 :C_4_0"/>
 

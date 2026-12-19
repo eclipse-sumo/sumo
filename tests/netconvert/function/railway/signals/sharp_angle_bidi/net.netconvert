@@ -56,12 +56,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="T14_0_0" index="0" allow="rail rail_electric" speed="44.44" length="299.33" shape="400.00,3.01 100.69,0.00"/>
     </edge>
 
-    <junction id="A" type="dead_end" x="0.00" y="3.01" incLanes="-T11_0_0" intLanes="" shape="0.00,4.61 0.00,1.41 0.00,4.61 0.00,1.41"/>
+    <junction id="A" type="dead_end" x="0.00" y="3.01" incLanes="-T11_0_0" intLanes="" shape="0.00,4.61 -0.10,4.61 -0.10,1.41 0.00,1.41"/>
     <junction id="B" type="rail_signal" x="400.00" y="3.01" incLanes="-T14_0_0 T11_0_0" intLanes=":B_0_0 :B_1_0" shape="400.02,1.41 399.98,4.61 400.02,1.41 399.98,4.61 400.00,1.41 400.00,4.61 400.00,1.41 400.00,4.61">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="C" type="dead_end" x="100.69" y="0.00" incLanes="T14_0_0" intLanes="" shape="100.67,1.60 100.71,-1.60 100.67,1.60 100.71,-1.60"/>
+    <junction id="C" type="dead_end" x="100.69" y="0.00" incLanes="T14_0_0" intLanes="" shape="100.67,1.60 100.57,1.60 100.61,-1.60 100.71,-1.60"/>
 
     <connection from="-T14_0" to="-T11_0" fromLane="0" toLane="0" via=":B_0_0" tl="B" linkIndex="0" dir="l" state="O"/>
     <connection from="T11_0" to="T14_0" fromLane="0" toLane="0" via=":B_1_0" tl="B" linkIndex="1" dir="r" state="O"/>

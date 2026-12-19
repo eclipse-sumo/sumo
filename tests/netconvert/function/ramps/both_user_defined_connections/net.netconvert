@@ -73,7 +73,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="gneJ0" type="dead_end" x="0.00" y="34.95" incLanes="" intLanes="" shape="-0.00,34.95 -0.02,28.55"/>
+    <junction id="gneJ0" type="dead_end" x="0.00" y="34.95" incLanes="" intLanes="" shape="0.00,34.95 -0.10,34.95 -0.12,28.55 -0.02,28.55"/>
     <junction id="gneJ1" type="priority" x="77.48" y="34.74" incLanes="on_0 A_0 A_1" intLanes="" shape="79.82,34.72 79.73,25.12 78.64,25.10 78.26,25.03 77.89,24.91 77.47,24.71 76.92,24.41 75.38,27.21 76.35,27.84 76.54,28.06 76.53,28.22 76.32,28.31 75.92,28.34 75.94,34.74">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
@@ -85,9 +85,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0000" foes="0000"/>
     </junction>
-    <junction id="gneJ3" type="dead_end" x="276.09" y="34.01" incLanes="C_0 C_1" intLanes="" shape="276.18,27.61 276.09,34.01"/>
-    <junction id="gneJ4" type="dead_end" x="25.90" y="0.00" incLanes="" intLanes="" shape="25.90,0.00 27.44,-2.80"/>
-    <junction id="gneJ5" type="dead_end" x="274.20" y="19.27" incLanes="off_0" intLanes="" shape="273.65,16.12 274.20,19.27"/>
+    <junction id="gneJ3" type="dead_end" x="276.09" y="34.01" incLanes="C_0 C_1" intLanes="" shape="276.18,27.61 276.28,27.61 276.19,34.01 276.09,34.01"/>
+    <junction id="gneJ4" type="dead_end" x="25.90" y="0.00" incLanes="" intLanes="" shape="25.90,0.00 25.81,-0.05 27.35,-2.85 27.44,-2.80"/>
+    <junction id="gneJ5" type="dead_end" x="274.20" y="19.27" incLanes="off_0" intLanes="" shape="273.65,16.12 273.75,16.10 274.30,19.25 274.20,19.27"/>
 
     <connection from="A" to="B-AddedOnRampEdge" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from="A" to="B-AddedOnRampEdge" fromLane="1" toLane="2" dir="s" state="M"/>

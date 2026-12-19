@@ -68,13 +68,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="50" state="r"/>
     </tlLogic>
 
-    <junction id="A" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
+    <junction id="A" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 -0.10,0.00 -0.10,-3.20 0.00,-3.20"/>
     <junction id="B" type="dead_end" x="20.00" y="0.00" incLanes="AB_0" intLanes="" shape="20.00,0.00 20.00,-3.20 20.00,0.00"/>
     <junction id="C" type="traffic_light" x="40.00" y="0.00" incLanes="BC_0" intLanes=":C_0_0" shape="40.00,0.00 40.00,-3.20 40.00,0.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="D" type="dead_end" x="60.00" y="0.00" incLanes="CD_0" intLanes="" shape="60.00,0.00 60.00,-3.20 60.00,0.00"/>
-    <junction id="E" type="dead_end" x="80.00" y="0.00" incLanes="DE_0" intLanes="" shape="80.00,-3.20 80.00,0.00"/>
+    <junction id="E" type="dead_end" x="80.00" y="0.00" incLanes="DE_0" intLanes="" shape="80.00,-3.20 80.10,-3.20 80.10,0.00 80.00,0.00"/>
 
     <connection from="BC" to="CD" fromLane="0" toLane="0" via=":C_0_0" tl="C" linkIndex="0" dir="s" state="O"/>
 
