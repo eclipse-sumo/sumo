@@ -1043,6 +1043,16 @@ endif ()
 # testing
 enable_testing()
 add_subdirectory(src)
+# help2man runs the applications when generating their manual pages.
+if (TARGET man)
+    add_dependencies(man sumo dfrouter duarouter jtrrouter marouter activitygen od2trips
+                     netconvert netgenerate polyconvert TraCITestClient emissionsMap emissionsDrivingCycle)
+    foreach (man_app sumo-gui netedit)
+        if (TARGET ${man_app})
+            add_dependencies(man ${man_app})
+        endif ()
+    endforeach ()
+endif ()
 if (GTEST_FOUND)
     add_subdirectory(unittest)
 endif ()
