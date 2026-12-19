@@ -352,10 +352,11 @@ def get_cost_matrix(node_objects: list[NodeObject], cost_type: CostType):
     time_dict = {}
     cost_dict = {}
     # TODO initialize cost_dict and time_dict{} in run() and update for speed improvement
+    node_edges = [get_edge_of_node_object(node_object, node) for node, node_object in enumerate(node_objects)]
     for ii, from_node_object in enumerate(node_objects):
-        edge_from = get_edge_of_node_object(from_node_object, ii)
+        edge_from = node_edges[ii]
         for jj, to_node_object in enumerate(node_objects):
-            edge_to = get_edge_of_node_object(to_node_object, jj)
+            edge_to = node_edges[jj]
             # cost to depot should be always 0
             # (means there is no way to depot in the end)
             if from_node_object == 'depot' or to_node_object == 'depot':
