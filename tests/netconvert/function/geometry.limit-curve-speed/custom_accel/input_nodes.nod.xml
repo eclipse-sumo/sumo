@@ -1,0 +1,12 @@
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <node id="a" x="0.00" y="0.00"/>
+    <node id="b" x="0.00" y="30.00"/>
+    <node id="c" x="0.00" y="-50.00"/>
+    <node id="d" x="80.00" y="-130.00"/>
+    <node id="e" x="0.00" y="-200.00"/>
+    <node id="f" x="0.00" y="-170.00"/>
+    <node id="r0" x="120.00" y="0.00"/>
+    <node id="r1" x="204.64" y="22.68"/>
+    <node id="t0" x="120.00" y="-100.00"/>
+    <node id="t1" x="120.00" y="-88.00"/>
+</nodes>

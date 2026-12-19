@@ -1,0 +1,5 @@
+# Split mountain road curves and limit curved edge speeds
+mountain_curves
+
+# Lower lateral acceleration with opposites guessing, railway min-angle, and loaded length
+custom_accel

@@ -855,6 +855,16 @@ public:
         return myIsBentPriority;
     }
 
+    /// @brief mark whether this node was created by splitting an edge at a sharp curve
+    void markCurveSplit(bool isCurveSplit = true) {
+        myIsCurveSplit = isCurveSplit;
+    }
+
+    /// @brief return whether this node was created by splitting an edge at a sharp curve
+    bool isCurveSplit() const {
+        return myIsCurveSplit;
+    }
+
     /// @brief return whether a priority road turns at this node
     bool typeWasGuessed() const {
         return myTypeWasGuessed;
@@ -1019,6 +1029,9 @@ private:
 
     /// @brief whether the node type was guessed rather than loaded
     bool myTypeWasGuessed;
+
+    /// @brief whether this node was created by splitting an edge at a sharp curve
+    bool myIsCurveSplit;
 
     /// @brief all vehicle classes for which rail signals exist
     static SVCPermissions myHaveRailSignalClasses;
