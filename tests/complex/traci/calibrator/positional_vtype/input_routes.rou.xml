@@ -1,0 +1,4 @@
+<routes>
+    <route id="route" edges="beg middle end"/>
+    <vehicle id="v" type="short" route="route" depart="0" departLane="2" departPos="5.1" departSpeed="max"/>
+</routes>

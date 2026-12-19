@@ -1,0 +1,9 @@
+<additional>
+    <vType id="short" length="5" speedFactor="1" speedDev="0" sigma="0"/>
+    <vType id="long" length="50" speedFactor="1" speedDev="0" sigma="0"/>
+    <vType id="adjusted" length="50" speedFactor="1" speedDev="0" sigma="0"/>
+    <vType id="temporary" length="5" speedFactor="1" speedDev="0" sigma="0"/>
+    <vType id="truck" vClass="truck" speedFactor="1" speedDev="0" sigma="0"/>
+    <vType id="bus" vClass="bus" speedFactor="1" speedDev="0" sigma="0"/>
+    <vTypeDistribution id="temporaryDistribution" vTypes="temporary"/>
+</additional>

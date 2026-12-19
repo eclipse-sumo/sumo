@@ -1,2 +1,5 @@
 # Tests the calibrator API
 calibrator
+
+# Microscopic positional type calibration
+positional_vtype
