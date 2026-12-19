@@ -1,0 +1,1 @@
+--osm osm.xml --proj.plain-geo -o pois.poi.xml

@@ -1,0 +1,11 @@
+<osm version="0.6" generator="SUMO">
+    <node id="1" lat="52.0" lon="13.0"><tag k="natural" v="tree"/></node>
+    <node id="2" lat="52.1" lon="13.1"><tag k="tourism" v="hotel"/></node>
+    <node id="3" lat="52.2" lon="13.0"><tag k="amenity" v="fuel"/></node>
+    <node id="4" lat="52.3" lon="13.0"><tag k="amenity" v="charging_station"/></node>
+    <node id="5" lat="52.4" lon="13.0"><tag k="amenity" v="bench"/></node>
+    <way id="8">
+        <nd ref="1"/><nd ref="2"/><nd ref="3"/><nd ref="1"/>
+        <tag k="tourism" v="hotel"/>
+    </way>
+</osm>
