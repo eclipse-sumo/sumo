@@ -1,0 +1,7 @@
+<routes>
+    <trip id="valid" depart="0" from="beg" to="end"/>
+    <trip id="unreachable" depart="0" from="end" to="beg"/>
+    <person id="pedestrian" depart="0">
+        <walk edges="beg"/>
+    </person>
+</routes>

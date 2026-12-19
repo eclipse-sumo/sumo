@@ -131,6 +131,9 @@ scale_0.5
 
 # test option scale
 scale_2.5
+
+# Report final vehicle totals with mixed demand, scaling and a discarded trip
+verbose_vehicle_counts
 max-traveltime
 
 # loop back to departEdge to reach arrivalPos before departPos
