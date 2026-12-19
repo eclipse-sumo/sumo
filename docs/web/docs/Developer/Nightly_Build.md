@@ -21,6 +21,10 @@ Coverage information based on running the nightly tests is generated as
 well. The status can be found at [the sumo web
 space](https://sumo.dlr.de/daily/lcov/html/).
 
+The nightly wheel builders upload their logs in the daily report format.
+Look for filenames such as `wheel-Linux-x86_64.log` and `wheel-Darwin-arm64.log`
+in the daily directory after the corresponding builder uploads its report.
+
 There is also a local copy in the Sumo/daily directory (including
 the most recent game scenarios) the DLR internal tsall NAS. The windows
 script uses the sumo-all package from the local dir to build the binary
