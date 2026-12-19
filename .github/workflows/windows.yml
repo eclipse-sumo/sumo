@@ -119,6 +119,12 @@ jobs:
           D:/cpkg/sumo-*
           D:/cpkg/_CPack_Packages/win64/WIX/wix.log
 
+    - name: Removing local installer packages
+      run: |
+        Get-ChildItem -LiteralPath 'D:/cpkg' -Filter 'sumo-*' -File |
+          Where-Object { $_.Extension -in '.zip', '.msi' } |
+          ForEach-Object { Remove-Item -LiteralPath $_.FullName }
+
     - name: Running examples and unit tests
       # the timeout is redundant to the settings in the CMakeLists but maybe submodules add tests too
       run: |
