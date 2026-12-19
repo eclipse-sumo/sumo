@@ -544,8 +544,8 @@ public:
     /// @brief called once when the vehicles primary lane changes
     void primaryLaneChanged(MSLane* source, MSLane* target, int direction);
 
-    /// @brief called once the vehicle ends a lane change manoeuvre (non-instant)
-    void laneChangeOutput(const std::string& tag, MSLane* source, MSLane* target, int direction, double maneuverDist = 0);
+    /// @brief Write a lane change event using the given maneuver state.
+    void laneChangeOutput(const std::string& tag, MSLane* source, MSLane* target, int direction, int state, double maneuverDist = 0);
 
     /// @brief whether the current change completes the manoeuvre
     virtual bool sublaneChangeCompleted(const double latDist) const {

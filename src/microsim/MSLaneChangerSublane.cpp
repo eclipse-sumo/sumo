@@ -270,7 +270,8 @@ MSLaneChangerSublane::abortLCManeuver(MSVehicle* vehicle) {
     }
 #endif
     const int priorReason = vehicle->getLaneChangeModel().getPrevState() & LCA_CHANGE_REASONS & ~LCA_SUBLANE;
-    const int reason = vehicle->getLaneChangeModel().getOwnState() & LCA_CHANGE_REASONS & ~LCA_SUBLANE;
+    const int state = vehicle->getLaneChangeModel().getOwnState();
+    const int reason = state & LCA_CHANGE_REASONS & ~LCA_SUBLANE;
     if (priorReason != 0 && priorReason != reason && vehicle->getLaneChangeModel().getPreviousManeuverDist() != 0) {
         // original from cannot be reconstructed
         const int priorDirection = vehicle->getLaneChangeModel().getPreviousManeuverDist() > 0 ? 1 : -1;
@@ -280,7 +281,7 @@ MSLaneChangerSublane::abortLCManeuver(MSVehicle* vehicle) {
                       << " reason=" << toString((LaneChangeAction)reason) << " veh=" << vehicle->getID() << "\n";
         }
 #endif
-        outputLCEnded(vehicle, myCandi, myCandi, priorDirection);
+        outputLCEnded(vehicle, myCandi, myCandi, priorDirection, state);
     }
     const double updatedSpeedLat = vehicle->getLaneChangeModel().getSpeedLat() != 0;
     vehicle->getLaneChangeModel().setSpeedLat(0);
@@ -418,7 +419,8 @@ MSLaneChangerSublane::startChangeSublane(MSVehicle* vehicle, ChangerIt& from, do
 
     // current maneuver is aborted when direction or reason changes
     const int priorReason = vehicle->getLaneChangeModel().getPrevState() & LCA_CHANGE_REASONS & ~LCA_SUBLANE;
-    const int reason = vehicle->getLaneChangeModel().getOwnState() & LCA_CHANGE_REASONS & ~LCA_SUBLANE;
+    const int state = vehicle->getLaneChangeModel().getOwnState();
+    const int reason = state & LCA_CHANGE_REASONS & ~LCA_SUBLANE;
 #ifdef DEBUG_MANEUVER
     if (DEBUG_COND) {
         std::cout << SIMTIME << " vehicle '" << vehicle->getID()
@@ -443,7 +445,7 @@ MSLaneChangerSublane::startChangeSublane(MSVehicle* vehicle, ChangerIt& from, do
                       << " reason=" << toString((LaneChangeAction)reason) << " veh=" << vehicle->getID() << "\n";
         }
 #endif
-        outputLCEnded(vehicle, from, from, priorDirection);
+        outputLCEnded(vehicle, from, from, priorDirection, state);
     }
 
     outputLCStarted(vehicle, from, to, direction, maneuverDist);
@@ -460,7 +462,8 @@ MSLaneChangerSublane::startChangeSublane(MSVehicle* vehicle, ChangerIt& from, do
         (myChanger.begin() + shadowLane->getIndex())->ahead.addLeader(vehicle, false, latOffset);
     }
     if (completedManeuver) {
-        outputLCEnded(vehicle, from, to, direction);
+        // Crossing into the target lane can reset the maneuver state.
+        outputLCEnded(vehicle, from, to, direction, state);
     }
 
     // Update maneuver reservations on target lanes
@@ -580,19 +583,20 @@ MSLaneChangerSublane::outputLCStarted(MSVehicle* vehicle, ChangerIt& from, Chang
         vehicle->getLaneChangeModel().setLeaderGaps(to->aheadNext);
         vehicle->getLaneChangeModel().setFollowerGaps(to->lane->getFollowersOnConsecutive(vehicle, vehicle->getBackPositionOnLane(), true));
         vehicle->getLaneChangeModel().setOrigLeaderGaps(from->aheadNext);
-        vehicle->getLaneChangeModel().laneChangeOutput("changeStarted", from->lane, to->lane, direction, maneuverDist);
+        vehicle->getLaneChangeModel().laneChangeOutput("changeStarted", from->lane, to->lane, direction,
+                vehicle->getLaneChangeModel().getOwnState(), maneuverDist);
     }
 }
 
 void
-MSLaneChangerSublane::outputLCEnded(MSVehicle* vehicle, ChangerIt& from, ChangerIt& to, int direction) {
+MSLaneChangerSublane::outputLCEnded(MSVehicle* vehicle, ChangerIt& from, ChangerIt& to, int direction, int state) {
     if (MSAbstractLaneChangeModel::haveLCOutput() && MSAbstractLaneChangeModel::enabledOutputLCEnded()
             // non-sublane change ended
-            && ((vehicle->getLaneChangeModel().getOwnState() & (LCA_CHANGE_REASONS & ~LCA_SUBLANE)) != 0)) {
+            && (state & (LCA_CHANGE_REASONS & ~LCA_SUBLANE)) != 0) {
         vehicle->getLaneChangeModel().setLeaderGaps(to->aheadNext);
         vehicle->getLaneChangeModel().setFollowerGaps(to->lane->getFollowersOnConsecutive(vehicle, vehicle->getBackPositionOnLane(), true));
         vehicle->getLaneChangeModel().setOrigLeaderGaps(from->aheadNext);
-        vehicle->getLaneChangeModel().laneChangeOutput("changeEnded", from->lane, to->lane, direction);
+        vehicle->getLaneChangeModel().laneChangeOutput("changeEnded", from->lane, to->lane, direction, state);
     }
 }
 
