@@ -1,0 +1,2 @@
+# Independent random seeds across simultaneous SUMO processes
+randomized_process_seeds

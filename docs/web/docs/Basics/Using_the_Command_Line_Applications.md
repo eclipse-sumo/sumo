@@ -305,7 +305,7 @@ following options.
 | Option  | Description |
 |---|---|
 | **--seed** {{DT_INT}}  | Set a particular seed for the random number generator. By using different values you can have different but still reproducible simulation runs.  |
-| **--random**  | Make SUMO choose a seed. If available the seed will be based on output of /dev/urandom otherwise the seed will be derived from current system time. This option has **precedence** over option **--seed** {{DT_INT}}.   |
+| **--random**  | Choose a random seed from the platform random device. This option has **precedence** over option **--seed** {{DT_INT}}.   |
 
 **Attention**: The precedence of **--random** over **--seed** {{DT_INT}} means that it is **impossible**
 to set **--random** in a configuration file and overwrite it by **--seed** {{DT_INT}} in the command
