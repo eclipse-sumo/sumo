@@ -16,7 +16,6 @@
 
 from ._platoonmode import PlatoonMode
 from . import _reporting as rp
-from . import _config as cfg
 
 warn = rp.Warner("Platoon")
 report = rp.Reporter("Platoon")
@@ -102,6 +101,10 @@ class Platoon(object):
         Sets the platoon members. Used for reordering, e.g..
         '''
         self._vehicles = vehs
+
+    def setMaxVehicles(self, maxVehicles):
+        """Update the capacity used when another platoon requests to join."""
+        self._maxVehicles = maxVehicles
 
     def size(self):
         '''size() -> int
@@ -217,11 +220,12 @@ class Platoon(object):
                 # TODO: increase switch impatience/(waiting time) here, too?
                 pass
 
-    def split(self, index):
-        '''split(int) -> Platoon
+    def split(self, index, openGap=False):
+        '''split(int, bool) -> Platoon
 
         Splits off a subplatoon from the end of the platoon at the given index.
         The given index must correspond to the new leader (of the splitoff subplatoon)
+        If openGap is set, a vehicle waiting to become a leader slows down according to switchImpatienceFactor.
         Returns the splitoff platoon.
         '''
         if index <= 0 or index > self.size():
@@ -233,8 +237,10 @@ class Platoon(object):
 
         # check whether the split is safe and only create the new platoon afterwards
         if not self._vehicles[index].isSwitchSafe(mode):
+            if openGap:
+                self._vehicles[index].addSwitchWaitingTime(mode, self._controlInterval)
             return None
-        pltn = Platoon(self._vehicles[index:], self._controlInterval, cfg.MAX_VEHICLES, False)
+        pltn = Platoon(self._vehicles[index:], self._controlInterval, self._maxVehicles, False)
 
         if not pltn.setModeWithImpatience(mode, self._controlInterval):
             # could not split off platoon safely

@@ -4,6 +4,9 @@ statistics
 # one vehicle more than allowed to join the platoon
 max_size
 
+# change the size limit while a platoon is driving
+dynamic_max_size
+
 # Use more vehicle types than given in vTypeMap  #11219
 vtypemap_incomplete
 
