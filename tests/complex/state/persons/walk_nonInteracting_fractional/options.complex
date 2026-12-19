@@ -1,0 +1,10 @@
+--fcd-output fcd.xml --device.fcd.begin 0.50 --no-step-log --no-duration-log
+-n input_net.net.xml -r input_routes.rou.xml --step-length 0.25 -e 1.75
+--save-state.times 0.50 --save-state.files state.xml --save-state.transportables
+--pedestrian.model nonInteracting
+:
+--fcd-output fcd2.xml --no-step-log --no-duration-log
+-n input_net.net.xml --load-state state.xml --step-length 0.25 -e 1.75
+--pedestrian.model nonInteracting
+--compare fcd:2:2
+tests/complex/state/runner.py
