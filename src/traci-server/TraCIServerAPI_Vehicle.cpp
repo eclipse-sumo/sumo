@@ -83,7 +83,7 @@ TraCIServerAPI_Vehicle::processSet(TraCIServer& server, tcpip::Storage& inputSto
             && variable != libsumo::VAR_TAU && variable != libsumo::VAR_LANECHANGE_MODE
             && variable != libsumo::VAR_SPEED && variable != libsumo::VAR_ACCELERATION && variable != libsumo::VAR_PREV_SPEED && variable != libsumo::VAR_SPEEDSETMODE && variable != libsumo::VAR_COLOR
             && variable != libsumo::ADD && variable != libsumo::ADD_FULL && variable != libsumo::REMOVE
-            && variable != libsumo::VAR_HEIGHT
+            && variable != libsumo::VAR_HEIGHT && variable != libsumo::VAR_ANGLE
             && variable != libsumo::VAR_MASS
             && variable != libsumo::VAR_ROUTING_MODE
             && variable != libsumo::VAR_LATALIGNMENT
@@ -351,6 +351,10 @@ TraCIServerAPI_Vehicle::processSet(TraCIServer& server, tcpip::Storage& inputSto
             break;
             case libsumo::VAR_SPEED: {
                 libsumo::Vehicle::setSpeed(id, StoHelp::readTypedDouble(inputStorage, "Setting speed requires a double."));
+            }
+            break;
+            case libsumo::VAR_ANGLE: {
+                libsumo::Vehicle::setAngle(id, StoHelp::readTypedDouble(inputStorage, "Setting angle requires a double."));
             }
             break;
             case libsumo::VAR_ACCELERATION: {
