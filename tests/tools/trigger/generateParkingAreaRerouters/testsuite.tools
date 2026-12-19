@@ -24,6 +24,14 @@ distribute_1_1_1_1
 
 # distibute alternatives over a larger area
 distribute_1_1
+
+# reject invalid distance weights and worker count before reading inputs
+distribute_invalid_text
+distribute_invalid_negative
+distribute_invalid_zero_total
+distribute_invalid_nonfinite
+invalid_process_count
+
 minCapacityVisible
 
 # parking areas that are visible should be preferred as alternatives
