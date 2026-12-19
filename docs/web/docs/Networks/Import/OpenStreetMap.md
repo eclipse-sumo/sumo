@@ -105,6 +105,10 @@ below.
 !!! caution
     When specifying a typemap using the option **--type-files**, the defaults are not loaded. To achieve the desired types, the user should load the default typemap along with the desired modification (**--type-files <SUMO_HOME\>/data/typemap/osmNetconvert.typ.xml,<SUMO_HOME\>/data/typemap/osmNetconvertUrbanDe.typ.xml**) or create a fully specified typemap file themselves.
 
+### Public transport and vehicle-class filters
+
+With **--keep-edges.by-vclass** or **--remove-edges.by-vclass**, supported public transport route relations can supply a vehicle class for ways that would otherwise fail the class filter. Explicit mode restrictions such as `bus=no`, one-way restrictions, and edge-type filters still apply.
+
 ### Bicycle Traffic
 
 Bicycle infrastructure can be imported using the option **--osm-bike-access**.
