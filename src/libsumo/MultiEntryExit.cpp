@@ -22,8 +22,9 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/common/NamedRTree.h>
 #include <microsim/output/MSDetectorControl.h>
-#include <microsim/output/MSE2Collector.h>
+#include <microsim/output/MSE3Collector.h>
 #include <microsim/MSNet.h>
 #include <libsumo/Helper.h>
 #include <libsumo/TraCIConstants.h>
@@ -34,6 +35,7 @@ namespace libsumo {
 // ===========================================================================
 // static member initializations
 // ===========================================================================
+NamedRTree* MultiEntryExit::myTree = nullptr;
 SubscriptionResults MultiEntryExit::mySubscriptionResults;
 ContextSubscriptionResults MultiEntryExit::myContextSubscriptionResults;
 
@@ -159,6 +161,44 @@ MultiEntryExit::setParameter(const std::string& detID, const std::string& name, 
 
 
 LIBSUMO_SUBSCRIPTION_IMPLEMENTATION(MultiEntryExit, MULTIENTRYEXIT)
+
+
+NamedRTree*
+MultiEntryExit::getTree() {
+    if (myTree == nullptr) {
+        myTree = new NamedRTree();
+        for (const auto& item : MSNet::getInstance()->getDetectorControl().getTypedDetectors(SUMO_TAG_ENTRY_EXIT_DETECTOR)) {
+            PositionVector shape;
+            storeShape(item.first, shape);
+            if (!shape.empty()) {
+                const Boundary b = shape.getBoxBoundary();
+                const float cmin[2] = {(float)b.xmin(), (float)b.ymin()};
+                const float cmax[2] = {(float)b.xmax(), (float)b.ymax()};
+                myTree->Insert(cmin, cmax, item.second);
+            }
+        }
+    }
+    return myTree;
+}
+
+
+void
+MultiEntryExit::cleanup() {
+    delete myTree;
+    myTree = nullptr;
+}
+
+
+void
+MultiEntryExit::storeShape(const std::string& id, PositionVector& shape) {
+    const MSE3Collector* const det = getDetector(id);
+    for (const MSCrossSection& cs : det->getEntries()) {
+        shape.push_back(cs.myLane->geometryPositionAtOffset(cs.myPosition));
+    }
+    for (const MSCrossSection& cs : det->getExits()) {
+        shape.push_back(cs.myLane->geometryPositionAtOffset(cs.myPosition));
+    }
+}
 
 
 MSE3Collector*
