@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-12 23:49:13.207901 by Eclipse SUMO - v1_29_0+0292-bdf88e87b69b
+<configuration>
+    <net-file value="input_net.net.xml"/>
+    <output-file value="out.rou.xml"/>
+    <duration value="10-20"/>
+    <until value="120-240"/>
+    <parking-areas value="input_additional.add.xml"/>
+    <abs-occupancy value="3"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="pCN.0" depart="0" departPos="stop">
+        <route edges="CN"/>
+        <stop parkingArea="pCN" duration="11" until="123"/>
+    </vehicle>
+    <vehicle id="pCN.1" depart="0" departPos="stop">
+        <route edges="CN"/>
+        <stop parkingArea="pCN" duration="14" until="151"/>
+    </vehicle>
+    <vehicle id="pCN.2" depart="0" departPos="stop">
+        <route edges="CN"/>
+        <stop parkingArea="pCN" duration="13" until="137"/>
+    </vehicle>
+</routes>
