@@ -52,7 +52,9 @@ _libtraci.so (or .pyd on Windows) in SUMO_HOME/tools/libtraci.
 For Java the jar and .so (or .dlls) are placed in the bin dir.
 Please add the bin or tools dir to your relevant search paths.
 If you want to enable the experimental C# support, make sure that
-you have `ENABLE_CS_BINDINGS` set in your cmake configuration.
+you have `ENABLE_CS_BINDINGS` set in your CMake configuration.
+
+For C#, include the installed `*.cs` files from `include/Eclipse.Sumo.Libtraci` in your project and use the native `libtracics` module. See [the C# section of the libsumo guide](Libsumo.md) for the install components and library locations.
 
 # Using libtraci
 
