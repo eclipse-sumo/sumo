@@ -108,7 +108,7 @@ fillOptions() {
     oc.doRegister("osm.use-name", new Option_Bool(false));
     oc.addDescription("osm.use-name", "Input", TL("The id will be set from the given 'name' attribute"));
     oc.doRegister("osm.merge-relations", new Option_Float(-1));
-    oc.addDescription("osm.merge-relations", "Input", TL("If FLOAT >= 0, assemble one polygon from all ways of a relation if they all connect with gaps below FLOAT"));
+    oc.addDescription("osm.merge-relations", "Input", TL("If FLOAT >= 0, assemble outer rings from relation ways using a maximum gap of FLOAT"));
 
     // geojson import
     oc.doRegister("geojson-files", new Option_FileName());

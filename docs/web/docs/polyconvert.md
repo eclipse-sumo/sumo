@@ -83,7 +83,7 @@ you can import them via `polyconvert --shapefile /vsizip/myshapes.zip/arcview` (
 | **--osm-files** {{DT_FILE}} | Reads pois from FILE assuming they're coded in OSM |
 | **--osm.keep-full-type** {{DT_BOOL}} | The type will be made of the key-value - pair; *default:* **false** |
 | **--osm.use-name** {{DT_BOOL}} | The id will be set from the given 'name' attribute; *default:* **false** |
-| **--osm.merge-relations** {{DT_FLOAT}} | If FLOAT >= 0, assemble one polygon from all ways of a relation if they all connect with gaps below FLOAT; *default:* **-1** |
+| **--osm.merge-relations** {{DT_FLOAT}} | If FLOAT >= 0, assemble outer rings from relation ways using a maximum gap of FLOAT; *default:* **-1** |
 | **--geojson-files** {{DT_FILE}} | Reads shapes from geojson FILE |
 | **--shapefile-prefixes** {{DT_FILE}} | Reads shapes from shapefiles FILE |
 | **--shapefile.guess-projection** {{DT_BOOL}} | Guesses the shapefile's projection; *default:* **false** |
