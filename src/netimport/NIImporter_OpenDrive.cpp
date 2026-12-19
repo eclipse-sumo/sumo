@@ -286,6 +286,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
         }
     }
     //   build nodes
+    NodeSet xodrJunctionNodes;
     for (std::map<std::string, Boundary>::iterator i = posMap.begin(); i != posMap.end(); ++i) {
         //std::cout << " import node=" << (*i).first << " z=" << (*i).second.getCenter() << " boundary=" << (*i).second << "\n";
         // Check if the boundary was properly initialized
@@ -301,6 +302,9 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
         }
         if (!nb.getNodeCont().insert((*i).first, center)) {
             throw ProcessError(TLF("Could not add node '%'.", (*i).first));
+        }
+        if ((*i).second.getWidth() > POSITION_EPS || (*i).second.getHeight() > POSITION_EPS) {
+            xodrJunctionNodes.insert(nb.getNodeCont().retrieve((*i).first));
         }
     }
     //  assign built nodes
@@ -413,8 +417,12 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     std::map<NBNode*, NBNode*> joinedNodes;
     for (NodeSet& joined : joinedNodeIDs) {
         Position joinedPos(0, 0);
+        bool allXodrJunction = !joined.empty();
         for (NBNode* j : joined) {
             joinedPos.add(j->getPosition());
+            if (xodrJunctionNodes.count(j) == 0) {
+                allXodrJunction = false;
+            }
         }
         joinedPos.mul(1. / (double)joined.size());
         const std::string joinedID = nc.createClusterId(joined);
@@ -422,8 +430,12 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
             throw ProcessError(TLF("Could not add node '%'.", joinedID));
         }
         NBNode* n = nc.retrieve(joinedID);
+        if (allXodrJunction) {
+            xodrJunctionNodes.insert(n);
+        }
         for (NBNode* j : joined) {
             joinedNodes[j] = n;
+            xodrJunctionNodes.erase(j);
         }
     }
     for (std::map<std::string, OpenDriveEdge*>::iterator i = outerEdges.begin(); i != outerEdges.end(); ++i) {
@@ -672,6 +684,18 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     if (oc.isSet("polygon-output")) {
         for (auto item : innerEdges) {
             writeRoadObjects(item.second);
+        }
+    }
+    // OpenDRIVE connecting roads already define where outer roads end at a junction.
+    // Set radius 0 on those junctions unless overridden by user options so lane-section
+    // splits and direct road-to-road links keep the default transition radius.
+    if (oc.isDefault("default.junctions.radius") && oc.getFloat("opendrive.advance-stopline") == 0) {
+        for (NBNode* n : xodrJunctionNodes) {
+            if (n->getEdges().size() > 1
+                    && !(n->getEdges().size() == 2 && n->getIncomingEdges().size() == 1
+                         && n->getIncomingEdges()[0]->getFromNode() == n->getOutgoingEdges()[0]->getToNode())) {
+                n->setRadius(0);
+            }
         }
     }
 
