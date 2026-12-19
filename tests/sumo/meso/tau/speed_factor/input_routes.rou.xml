@@ -1,0 +1,10 @@
+<routes>
+    <vType id="slow" length="8" minGap="2" maxSpeed="20" speedDev="0" speedFactor="0.5"/>
+    <vType id="normal" length="8" minGap="2" maxSpeed="20" speedDev="0" speedFactor="1"/>
+    <route id="slowRoute" edges="a b"/>
+    <route id="normalRoute" edges="c d"/>
+    <vehicle id="slow1" type="slow" route="slowRoute" depart="0"/>
+    <vehicle id="slow2" type="slow" route="slowRoute" depart="0"/>
+    <vehicle id="normal1" type="normal" route="normalRoute" depart="0"/>
+    <vehicle id="normal2" type="normal" route="normalRoute" depart="0"/>
+</routes>

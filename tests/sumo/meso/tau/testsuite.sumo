@@ -12,3 +12,6 @@ tau_jj
 
 # changing tau by using a different cf model parameter
 vehicle_tau
+
+# vehicle length contribution at different free-flow speeds
+speed_factor

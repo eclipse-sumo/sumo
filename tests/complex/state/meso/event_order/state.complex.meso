@@ -110,39 +110,39 @@
     <vehicle id="stopper" depart="0.000" route="viaB" distance="270.710000000 0" speedFactor="1.060000000" state="2048 0 2 0 0 0 83190 18387 9223372036854774807 1 0 0 21 83190">
         <stop edge="end" duration="60.000" started="18.387"/>
     </vehicle>
-    <vehicle id="a0" depart="2.000" route="viaA" distance="270.710000000 0" speedFactor="0.938300000" state="2048 2000 2 0 0 0 86528 22956 9223372036854774807 0 0 0 28 86528"/>
-    <vehicle id="b0" depart="2.000" route="viaB" distance="270.710000000 0" speedFactor="1.010400000" state="2048 2000 2 0 0 0 84859 21288 9223372036854774807 0 0 0 20 84859"/>
-    <vehicle id="a1" depart="5.000" route="viaA" distance="270.710000000 0" speedFactor="1.082700000" state="2048 5000 2 0 0 0 89866 26292 9223372036854774807 0 0 0 35 89866"/>
-    <vehicle id="b1" depart="5.000" route="viaB" distance="270.710000000 0" speedFactor="1.030300000" state="2048 5000 2 0 0 0 88197 24624 9223372036854774807 0 0 0 31 88197"/>
-    <vehicle id="a2" depart="8.000" route="viaA" distance="270.710000000 0" speedFactor="0.831000000" state="2048 8000 2 0 0 0 93204 31454 9223372036854774807 0 0 0 39 93204"/>
-    <vehicle id="b2" depart="8.000" route="viaB" distance="270.710000000 0" speedFactor="1.045800000" state="2048 8000 2 0 0 0 91535 27960 9223372036854774807 0 0 0 40 91535"/>
-    <vehicle id="a3" depart="11.000" route="viaA" distance="270.710000000 0" speedFactor="0.886000000" state="2048 11000 2 0 0 0 96542 34790 9223372036854774807 0 0 0 54 96542"/>
-    <vehicle id="b3" depart="11.000" route="viaB" distance="270.710000000 0" speedFactor="0.937900000" state="2048 11000 2 0 0 0 94873 33122 9223372036854774807 0 0 0 51 94873"/>
+    <vehicle id="a0" depart="2.000" route="viaA" distance="270.710000000 0" speedFactor="0.938300000" state="2048 2000 2 0 0 0 86493 22951 9223372036854774807 0 0 0 28 86493"/>
+    <vehicle id="b0" depart="2.000" route="viaB" distance="270.710000000 0" speedFactor="1.010400000" state="2048 2000 2 0 0 0 84829 21288 9223372036854774807 0 0 0 20 84829"/>
+    <vehicle id="a1" depart="5.000" route="viaA" distance="270.710000000 0" speedFactor="1.082700000" state="2048 5000 2 0 0 0 89852 26308 9223372036854774807 0 0 0 35 89852"/>
+    <vehicle id="b1" depart="5.000" route="viaB" distance="270.710000000 0" speedFactor="1.030300000" state="2048 5000 2 0 0 0 88198 24655 9223372036854774807 0 0 0 31 88198"/>
+    <vehicle id="a2" depart="8.000" route="viaA" distance="270.710000000 0" speedFactor="0.831000000" state="2048 8000 2 0 0 0 93126 31454 9223372036854774807 0 0 0 39 93126"/>
+    <vehicle id="b2" depart="8.000" route="viaB" distance="270.710000000 0" speedFactor="1.045800000" state="2048 8000 2 0 0 0 91480 27935 9223372036854774807 0 0 0 40 91480"/>
+    <vehicle id="a3" depart="11.000" route="viaA" distance="270.710000000 0" speedFactor="0.886000000" state="2048 11000 2 0 0 0 96610 34936 9223372036854774807 0 0 0 54 96610"/>
+    <vehicle id="b3" depart="11.000" route="viaB" distance="270.710000000 0" speedFactor="0.937900000" state="2048 11000 2 0 0 0 94905 33232 9223372036854774807 0 0 0 51 94905"/>
     <vehicle id="a4" depart="14.000" route="viaA" distance="70.710000000 0" speedFactor="0.856900000" state="2048 14000 1 0 1 0 83191 28343 36745 0 0 0 60 36745"/>
-    <vehicle id="b4" depart="14.000" route="viaB" distance="70.710000000 0" speedFactor="1.090700000" state="2048 14000 1 0 1 0 83191 25773 34791 0 0 0 58 33449"/>
-    <vehicle id="a5" depart="17.000" route="viaA" distance="70.710000000 0" speedFactor="1.026300000" state="2048 17000 1 0 1 0 38414 30012 9223372036854774807 0 0 0 42 38414"/>
+    <vehicle id="b4" depart="14.000" route="viaB" distance="70.710000000 0" speedFactor="1.090700000" state="2048 14000 1 0 1 0 83191 25809 34937 0 0 0 58 33485"/>
+    <vehicle id="a5" depart="17.000" route="viaA" distance="70.710000000 0" speedFactor="1.026300000" state="2048 17000 1 0 1 0 38505 30103 9223372036854774807 0 0 0 42 38505"/>
     <vehicle id="b5" depart="17.000" route="viaB" distance="70.710000000 0" speedFactor="1.047100000" state="2048 17000 1 0 1 0 35614 28738 9223372036854774807 0 0 0 38 35614"/>
-    <vehicle id="a6" depart="20.000" route="viaA" distance="70.710000000 0" speedFactor="1.122900000" state="2048 20000 1 0 1 0 40083 31681 9223372036854774807 0 0 0 46 40083"/>
+    <vehicle id="a6" depart="20.000" route="viaA" distance="70.710000000 0" speedFactor="1.122900000" state="2048 20000 1 0 1 0 40161 31759 9223372036854774807 0 0 0 46 40161"/>
     <vehicle id="b6" depart="20.000" route="viaB" distance="70.710000000 0" speedFactor="0.991200000" state="2048 20000 1 0 1 0 39662 32399 9223372036854774807 0 0 0 44 39662"/>
     <vehicle id="a7" depart="23.000" route="viaA" distance="70.710000000 0" speedFactor="0.926800000" state="2048 23000 1 0 1 0 44029 36261 9223372036854774807 0 0 0 50 44029"/>
     <vehicle id="b7" depart="23.000" route="viaB" distance="70.710000000 0" speedFactor="0.878400000" state="2048 23000 1 0 1 0 45187 36991 9223372036854774807 0 0 0 52 45187"/>
     <vehicle id="a8" depart="26.000" route="viaA" distance="70.710000000 0" speedFactor="0.941400000" state="2048 26000 1 0 1 0 46704 39056 9223372036854774807 0 0 0 59 46704"/>
-    <vehicle id="b8" depart="26.000" route="viaB" distance="70.710000000 0" speedFactor="0.936200000" state="2048 26000 1 0 1 0 46856 39128 9223372036854774807 0 0 0 61 46856"/>
-    <vehicle id="a9" depart="29.000" route="viaA" distance="70.710000000 0" speedFactor="1.158200000" state="2048 29000 1 0 1 0 48373 40725 9223372036854774807 0 0 0 64 48373"/>
-    <vehicle id="b9" depart="29.000" route="viaB" distance="70.710000000 0" speedFactor="1.018100000" state="2048 29000 1 0 1 0 48525 41071 9223372036854774807 0 0 0 65 48525"/>
+    <vehicle id="b8" depart="26.000" route="viaB" distance="70.710000000 0" speedFactor="0.936200000" state="2048 26000 1 0 1 0 46931 39128 9223372036854774807 0 0 0 61 46931"/>
+    <vehicle id="a9" depart="29.000" route="viaA" distance="70.710000000 0" speedFactor="1.158200000" state="2048 29000 1 0 1 0 48407 40759 9223372036854774807 0 0 0 64 48407"/>
+    <vehicle id="b9" depart="29.000" route="viaB" distance="70.710000000 0" speedFactor="1.018100000" state="2048 29000 1 0 1 0 48637 41071 9223372036854774807 0 0 0 65 48637"/>
     <vehicle id="a10" depart="32.000" route="viaA" distance="70.710000000 0" speedFactor="1.010200000" state="2048 32000 1 0 1 0 51293 44166 9223372036854774807 0 0 0 67 51293"/>
     <vehicle id="b10" depart="32.000" route="viaB" distance="70.710000000 0" speedFactor="0.975000000" state="2048 32000 1 0 1 0 51989 44605 9223372036854774807 0 0 0 68 51989"/>
     <vehicle id="a11" depart="35.000" route="viaA" distance="70.710000000 0" speedFactor="0.889600000" state="2048 35000 1 0 1 0 56908 48815 9223372036854774807 0 0 0 72 56908"/>
     <vehicle id="b11" depart="35.000" route="viaB" distance="70.710000000 0" speedFactor="0.825700000" state="2048 35000 1 0 1 0 58603 49884 9223372036854774807 0 0 0 73 58603"/>
     <vehicle id="a12" depart="38.000" route="viaA" distance="70.710000000 0" speedFactor="0.872600000" state="2048 38000 1 0 1 0 60336 52085 9223372036854774807 0 0 0 77 60336"/>
-    <vehicle id="b12" depart="38.000" route="viaB" distance="70.710000000 0" speedFactor="0.917200000" state="2048 38000 1 0 1 0 60272 51553 9223372036854774807 0 0 0 79 60272"/>
-    <vehicle id="a13" depart="41.000" route="viaA" distance="70.710000000 0" speedFactor="0.948800000" state="2048 41000 1 0 1 0 62005 53953 9223372036854774807 0 0 0 83 62005"/>
-    <vehicle id="b13" depart="41.000" route="viaB" distance="70.710000000 0" speedFactor="1.131800000" state="2048 41000 1 0 1 0 61941 53222 9223372036854774807 0 0 0 81 61941"/>
+    <vehicle id="b12" depart="38.000" route="viaB" distance="70.710000000 0" speedFactor="0.917200000" state="2048 38000 1 0 1 0 60386 51667 9223372036854774807 0 0 0 79 60386"/>
+    <vehicle id="a13" depart="41.000" route="viaA" distance="70.710000000 0" speedFactor="0.948800000" state="2048 41000 1 0 1 0 62084 53953 9223372036854774807 0 0 0 83 62084"/>
+    <vehicle id="b13" depart="41.000" route="viaB" distance="70.710000000 0" speedFactor="1.131800000" state="2048 41000 1 0 1 0 62104 53385 9223372036854774807 0 0 0 81 62104"/>
     <vehicle id="a14" depart="44.000" route="viaA" distance="70.710000000 0" speedFactor="0.931300000" state="2048 44000 1 0 1 0 64928 57197 9223372036854774807 0 0 0 85 64928"/>
-    <vehicle id="b14" depart="44.000" route="viaB" distance="70.710000000 0" speedFactor="1.178600000" state="2048 44000 1 0 1 0 63610 54891 9223372036854774807 0 0 0 84 63610"/>
-    <vehicle id="a15" depart="47.000" route="viaA" distance="70.710000000 0" speedFactor="1.154400000" state="2048 47000 1 0 1 0 66597 58866 9223372036854774807 0 0 0 89 66597"/>
+    <vehicle id="b14" depart="44.000" route="viaB" distance="70.710000000 0" speedFactor="1.178600000" state="2048 44000 1 0 1 0 63711 54992 9223372036854774807 0 0 0 84 63711"/>
+    <vehicle id="a15" depart="47.000" route="viaA" distance="70.710000000 0" speedFactor="1.154400000" state="2048 47000 1 0 1 0 66637 58906 9223372036854774807 0 0 0 89 66637"/>
     <vehicle id="b15" depart="47.000" route="viaB" distance="70.710000000 0" speedFactor="1.005200000" state="2048 47000 1 0 1 0 66388 59226 9223372036854774807 0 0 0 87 66388"/>
-    <vehicle id="a16" depart="50.000" route="viaA" distance="70.710000000 0" speedFactor="1.171800000" state="2048 50000 1 0 0 0 60535 54344 9223372036854774807 0 0 0 92 60535"/>
+    <vehicle id="a16" depart="50.000" route="viaA" distance="70.710000000 0" speedFactor="1.171800000" state="2048 50000 1 0 0 0 60503 54344 9223372036854774807 0 0 0 92 60503"/>
     <vehicle id="b16" depart="50.000" route="viaB" distance="70.710000000 0" speedFactor="0.994800000" state="2048 50000 1 0 0 0 62354 55117 9223372036854774807 0 0 0 93 62354"/>
     <vehicle id="a17" depart="53.000" route="viaA" distance="70.710000000 0" speedFactor="1.019700000" state="2048 53000 1 0 0 0 65052 57992 9223372036854774807 0 0 0 86 65052"/>
     <vehicle id="b17" depart="53.000" route="viaB" distance="70.710000000 0" speedFactor="0.973200000" state="2048 53000 1 0 0 0 65629 58231 9223372036854774807 0 0 0 88 65629"/>
@@ -211,22 +211,22 @@
     <vehicle id="a49" depart="149.000" route="viaA" distance="0.000000000 0" speedFactor="1.097200000" state="2048 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808"/>
     <vehicle id="b49" depart="149.000" route="viaB" distance="0.000000000 0" speedFactor="1.065000000" state="2048 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808"/>
     <segment id="a:0">
-        <vehicles time="60535" blockTime="59660" value="a17 a16"/>
+        <vehicles time="60503" blockTime="59650" value="a17 a16"/>
     </segment>
     <segment id="a:1">
-        <vehicles time="36459" blockTime="60534" value="a15 a14 a13 a12 a11 a10 a9 a8 a7 a6 a5 a4"/>
+        <vehicles time="36675" blockTime="60502" value="a15 a14 a13 a12 a11 a10 a9 a8 a7 a6 a5 a4"/>
     </segment>
     <segment id="b:0">
-        <vehicles time="60895" blockTime="59899" value="b17 b16"/>
+        <vehicles time="60893" blockTime="59914" value="b17 b16"/>
     </segment>
     <segment id="b:1">
-        <vehicles time="34791" blockTime="60894" value="b15 b14 b13 b12 b11 b10 b9 b8 b7 b6 b5 b4"/>
+        <vehicles time="34937" blockTime="60892" value="b15 b14 b13 b12 b11 b10 b9 b8 b7 b6 b5 b4"/>
     </segment>
     <segment id="beg:0">
-        <vehicles time="59661" blockTime="-9223372036854775808" value="a19 a18"/>
-        <vehicles time="59900" blockTime="-9223372036854775808" value="b19 b18"/>
+        <vehicles time="59651" blockTime="-9223372036854775808" value="a19 a18"/>
+        <vehicles time="59915" blockTime="-9223372036854775808" value="b19 b18"/>
     </segment>
     <segment id="end:0">
-        <vehicles time="-1" blockTime="36458" value="a3 b3 a2 b2 a1 b1 a0 b0 stopper"/>
+        <vehicles time="-1" blockTime="36674" value="a3 b3 a2 b2 a1 b1 a0 b0 stopper"/>
     </segment>
 </snapshot>

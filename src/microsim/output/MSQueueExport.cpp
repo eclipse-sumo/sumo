@@ -200,8 +200,8 @@ MSQueueExport::writeMesoQueue(OutputDevice* of, const MSEdge& edge, const MESegm
         conservativeExitTime = MAX2(conservativeExitTime, veh->getEventTime());
         double maxPos = segmentEnd;
         if (i > 0) {
-            earliestExitTime += segment.getMinTauWithVehLength(lengthWithGap, veh->getVehicleType().getCarFollowModel().getHeadwayTime());
-            conservativeExitTime += segment.getTauWithVehLength(qIdx, lengthWithGap, veh->getVehicleType().getCarFollowModel().getHeadwayTime());
+            earliestExitTime += segment.getMinTauWithVehLength(qIdx, *veh);
+            conservativeExitTime += segment.getTauWithVehLength(qIdx, *veh);
             maxPos = MIN2(maxPos, prevPos - lengthWithGap / lanesCovered);
         }
         const double entry = veh->getLastEntryTimeSeconds();

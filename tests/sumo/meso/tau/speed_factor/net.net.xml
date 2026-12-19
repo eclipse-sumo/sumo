@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T16:22:13.681126+00:00 by Eclipse SUMO netconvert v1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="headway.nod.xml"/>
+        <edge-files value="headway.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="headway.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,400.00,100.00" origBoundary="0.00,0.00,400.00,100.00" projParameter="!"/>
+
+    <edge id="a" from="entSlow" to="midSlow" priority="-1">
+        <lane id="a_0" index="0" speed="20.00" length="200.00" shape="0.00,-1.60 200.00,-1.60"/>
+    </edge>
+    <edge id="b" from="midSlow" to="endSlow" priority="-1">
+        <lane id="b_0" index="0" speed="20.00" length="200.00" shape="200.00,-1.60 400.00,-1.60"/>
+    </edge>
+    <edge id="c" from="entNormal" to="midNormal" priority="-1">
+        <lane id="c_0" index="0" speed="20.00" length="200.00" shape="0.00,98.40 200.00,98.40"/>
+    </edge>
+    <edge id="d" from="midNormal" to="endNormal" priority="-1">
+        <lane id="d_0" index="0" speed="20.00" length="200.00" shape="200.00,98.40 400.00,98.40"/>
+    </edge>
+
+    <junction id="endNormal" type="dead_end" x="400.00" y="100.00" incLanes="d_0" intLanes="" shape="400.00,96.80 400.00,100.00"/>
+    <junction id="endSlow" type="dead_end" x="400.00" y="0.00" incLanes="b_0" intLanes="" shape="400.00,-3.20 400.00,0.00"/>
+    <junction id="entNormal" type="dead_end" x="0.00" y="100.00" incLanes="" intLanes="" shape="0.00,100.00 0.00,96.80"/>
+    <junction id="entSlow" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
+    <junction id="midNormal" type="priority" x="200.00" y="100.00" incLanes="c_0" intLanes="" shape="200.00,100.00 200.00,96.80 200.00,100.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="midSlow" type="priority" x="200.00" y="0.00" incLanes="a_0" intLanes="" shape="200.00,0.00 200.00,-3.20 200.00,0.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+
+    <connection from="a" to="b" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="c" to="d" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

@@ -86,8 +86,7 @@ MELSegment::computeHeadway(Queue& /*q*/, const Queue& /*qNext*/, const MESegment
     // and every leader car that uses tau_jf applies queing timeLoss to it's followers
     const SUMOTime waiting = veh->getWaitingTime();
     SUMOTime headway = tauWithVehLength(waiting > 0 ? myTau_ff + MIN2(waiting, myTau_jf - myTau_ff) : myTau_ff,
-                                        veh->getVehicleType().getLengthWithGap(),
-                                        veh->getVehicleType().getCarFollowModel().getHeadwayTime());
+                                        *veh, veh->getQueIndex());
     if (myTLSPenalty) {
         const MSLink* const tllink = getLink(veh, true);
         if (tllink != nullptr && tllink->isTLSControlled()) {

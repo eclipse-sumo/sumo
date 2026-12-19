@@ -66,19 +66,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep time="6.00">
         <vehicle id="0" x="11.091338" y="48.836219" angle="270.00" type="t1" speed="10.00" pos="60.00" edge="4/1to3/1" slope="0.00"/>
-        <vehicle id="1" x="11.092031" y="48.836207" angle="270.00" type="t2" speed="9.00" pos="7.85" edge="4/1to3/1" slope="0.00"/>
+        <vehicle id="1" x="11.092032" y="48.836207" angle="270.00" type="t2" speed="9.00" pos="7.81" edge="4/1to3/1" slope="0.00"/>
     </timestep>
     <timestep time="7.00">
         <vehicle id="0" x="11.091205" y="48.836222" angle="270.00" type="t1" speed="10.00" pos="70.00" edge="4/1to3/1" slope="0.00"/>
-        <vehicle id="1" x="11.091927" y="48.836209" angle="270.00" type="t2" speed="9.00" pos="15.70" edge="4/1to3/1" slope="0.00"/>
+        <vehicle id="1" x="11.091928" y="48.836208" angle="270.00" type="t2" speed="9.00" pos="15.63" edge="4/1to3/1" slope="0.00"/>
     </timestep>
     <timestep time="8.00">
         <vehicle id="0" x="11.091072" y="48.836224" angle="270.00" type="t1" speed="10.00" pos="80.00" edge="4/1to3/1" slope="0.00"/>
-        <vehicle id="1" x="11.091822" y="48.836210" angle="270.00" type="t2" speed="9.00" pos="23.55" edge="4/1to3/1" slope="0.00"/>
+        <vehicle id="1" x="11.091824" y="48.836210" angle="270.00" type="t2" speed="9.00" pos="23.44" edge="4/1to3/1" slope="0.00"/>
     </timestep>
     <timestep time="9.00">
         <vehicle id="0" x="11.090939" y="48.836226" angle="270.00" type="t1" speed="10.00" pos="90.00" edge="4/1to3/1" slope="0.00"/>
-        <vehicle id="1" x="11.091718" y="48.836212" angle="270.00" type="t2" speed="9.00" pos="31.39" edge="4/1to3/1" slope="0.00"/>
+        <vehicle id="1" x="11.091720" y="48.836212" angle="270.00" type="t2" speed="9.00" pos="31.26" edge="4/1to3/1" slope="0.00"/>
     </timestep>
     <timestep time="10.00">
         <vehicle id="0" x="11.090806" y="48.836229" angle="270.00" type="t1" speed="10.00" pos="100.00" edge="4/1to3/1" slope="0.00"/>
@@ -110,15 +110,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep time="17.00">
         <vehicle id="0" x="11.089875" y="48.836246" angle="270.00" type="t1" speed="10.00" pos="170.00" edge="4/1to3/1" slope="0.00"/>
-        <vehicle id="1" x="11.090713" y="48.836231" angle="270.00" type="t2" speed="9.00" pos="106.98" edge="4/1to3/1" slope="0.00"/>
+        <vehicle id="1" x="11.090714" y="48.836231" angle="270.00" type="t2" speed="9.00" pos="106.95" edge="4/1to3/1" slope="0.00"/>
     </timestep>
     <timestep time="18.00">
         <vehicle id="0" x="11.089742" y="48.836248" angle="270.00" type="t1" speed="10.00" pos="180.00" edge="4/1to3/1" slope="0.00"/>
-        <vehicle id="1" x="11.090609" y="48.836232" angle="270.00" type="t2" speed="9.00" pos="114.83" edge="4/1to3/1" slope="0.00"/>
+        <vehicle id="1" x="11.090610" y="48.836232" angle="270.00" type="t2" speed="9.00" pos="114.76" edge="4/1to3/1" slope="0.00"/>
     </timestep>
     <timestep time="19.00">
         <vehicle id="0" x="11.089609" y="48.836251" angle="270.00" type="t1" speed="10.00" pos="190.00" edge="4/1to3/1" slope="0.00"/>
-        <vehicle id="1" x="11.090504" y="48.836234" angle="270.00" type="t2" speed="9.00" pos="122.67" edge="4/1to3/1" slope="0.00"/>
+        <vehicle id="1" x="11.090506" y="48.836234" angle="270.00" type="t2" speed="9.00" pos="122.58" edge="4/1to3/1" slope="0.00"/>
     </timestep>
     <timestep time="20.00">
         <vehicle id="0" x="11.089476" y="48.836253" angle="270.00" type="t1" speed="10.00" pos="200.00" edge="4/1to3/1" slope="0.00"/>
@@ -154,11 +154,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep time="28.00">
         <vehicle id="0" x="11.088413" y="48.836272" angle="270.00" type="t1" speed="10.00" pos="280.00" edge="4/1to3/1" slope="0.00"/>
-        <vehicle id="1" x="11.089395" y="48.836254" angle="270.00" type="t2" speed="9.00" pos="206.11" edge="4/1to3/1" slope="0.00"/>
+        <vehicle id="1" x="11.089396" y="48.836254" angle="270.00" type="t2" speed="9.00" pos="206.08" edge="4/1to3/1" slope="0.00"/>
     </timestep>
     <timestep time="29.00">
         <vehicle id="0" x="11.088280" y="48.836275" angle="270.00" type="t1" speed="10.00" pos="290.00" edge="4/1to3/1" slope="0.00"/>
-        <vehicle id="1" x="11.089291" y="48.836256" angle="270.00" type="t2" speed="9.00" pos="213.95" edge="4/1to3/1" slope="0.00"/>
+        <vehicle id="1" x="11.089292" y="48.836256" angle="270.00" type="t2" speed="9.00" pos="213.89" edge="4/1to3/1" slope="0.00"/>
     </timestep>
     <timestep time="30.00">
         <vehicle id="0" x="11.088147" y="48.836277" angle="270.00" type="t1" speed="10.00" pos="300.00" edge="4/1to3/1" slope="0.00"/>
@@ -198,7 +198,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep time="39.00">
         <vehicle id="0" x="11.086950" y="48.836299" angle="270.00" type="t1" speed="10.00" pos="390.00" edge="4/1to3/1" slope="0.00"/>
-        <vehicle id="1" x="11.088077" y="48.836278" angle="270.00" type="t2" speed="9.00" pos="305.24" edge="4/1to3/1" slope="0.00"/>
+        <vehicle id="1" x="11.088078" y="48.836278" angle="270.00" type="t2" speed="9.00" pos="305.21" edge="4/1to3/1" slope="0.00"/>
     </timestep>
     <timestep time="40.00">
         <vehicle id="0" x="11.086688" y="48.836303" angle="270.00" type="t1" speed="10.00" pos="0.00" edge="3/1to2/1" slope="0.00"/>
