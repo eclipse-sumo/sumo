@@ -78,8 +78,8 @@ If Visual Studio fails at first try, it is probably because the SUMOLibraries ar
 
 If you need to modify settings, you can edit the `CMakeCache.txt` by opening it in your favorite text editor or via the *Project->CMake-Cache* menu. The following things might be useful:
 
-- If the libraries are not found, set the environment variable `SUMO_LIBRARIES` to the correct location (e.g. something like `C:/Users/tests/source/repos/SUMOLibraries`) delete the `CMakeCache.txt` and retry
-- If a wrong Python interpreter or library is found, edit the PYTHON_* variables
+- If CMake cannot find the libraries, set the environment variable `SUMO_LIBRARIES` to their directory, delete `CMakeCache.txt`, and configure again.
+- If CMake finds the wrong Python interpreter, set `Python_EXECUTABLE`. See [Configuring Python for building libsumo](#configuring_python_for_building_libsumo).
 - If you want to disable building the GUI (Fox) or usage of Proj, set the according library entries to an empty string
 - To enable console output for the *Release* build of graphical applications sumo-gui and netedit, set CONSOLE_RELEASE=1
 
@@ -131,6 +131,47 @@ From your SUMO directory you can install them using pip:
 ```bash
 pip install -r tools\requirements.txt
 ```
+
+## Configuring Python for building libsumo
+
+Building the native Python bindings ([libsumo](../Libsumo.md) and `libtraci`) on Windows requires CMake >= 3.18, SWIG (included in `SUMOLibraries`), `ENABLE_PYTHON_BINDINGS=ON` (enabled by default), and a **64-bit Python installation with C development headers and import libraries** (`include\Python.h` and `libs\python3XX.lib`) matching the `x64` build architecture.
+
+### 1. Installing the Python development headers and libraries
+
+- **Official [python.org](https://www.python.org/downloads/windows/) Windows installer (64-bit)**:
+  - Use the standard 64-bit Windows installer rather than the *Windows embeddable package (`.zip`)* (which omits `include\` and `libs\`).
+  - Standard installations include `include\Python.h` and the release import library `libs\python3XX.lib` by default.
+  - If you also want to compile `libsumo` in **Debug** mode (`--config Debug`), choose **Customize installation** (or **Modify** an existing installation in *Settings -> Apps*) -> **Advanced Options** and enable **Download debug binaries (requires VS 2017 or later)** so `libs\python3XX_d.lib` is installed.
+- **Visual Studio Installer Python**:
+  - Open the *Visual Studio Installer* -> *Modify*, select the **Python development** workload, and check **Python native development tools** under *Installation details* (this installs the C headers, release `.lib`, and debug binaries).
+- **Conda / Miniforge**:
+  - A 64-bit Conda environment already provides `<env>\include\Python.h` and `<env>\libs\python3XX.lib` for `Release` / `RelWithDebInfo` builds (activate or point CMake to the base/environment interpreter rather than a lightweight `venv` if headers/libs are missing).
+
+!!! note
+    If you point CMake to a `venv` virtual environment (`myvenv\Scripts\python.exe`), CMake resolves the headers and `.lib` files from its underlying base Python installation, which must have the development files installed.
+
+### 2. Selecting a specific Python version in CMake
+
+SUMO uses CMake's [FindPython module](https://cmake.org/cmake/help/latest/module/FindPython.html) with CMake 3.12 and later. Its cache variables use the case-sensitive `Python_` prefix.
+
+When multiple Python versions are installed on the machine, pass `Python_EXECUTABLE` (or `Python_ROOT_DIR`) explicitly when configuring CMake:
+
+```
+cmake -B cmake-build -G "Visual Studio 17 2022" -A x64 -DPython_EXECUTABLE="C:/Python312/python.exe"
+```
+
+- **In Visual Studio (*Open Folder* workflow)**: Open *Project -> CMake Settings*, add `-DPython_EXECUTABLE="C:/Python312/python.exe"` to **CMake command arguments**, and run *Project -> Delete Cache and Reconfigure* so stale `Python_*` cache entries from a previously detected interpreter are cleared.
+- **In CMake GUI**: Click **Add Entry** before clicking *Configure*. Add `Python_EXECUTABLE` of type `FILEPATH` and set it to the desired `python.exe`. Click *Configure* and *Generate*. Check that `Found Python:` shows the chosen interpreter and the `libsumo` target appears in the Visual Studio solution.
+
+### 3. Building and importing `libsumo`
+
+Build the `libsumo` target in the `Release` configuration.
+
+```
+cmake --build cmake-build --config Release --target libsumo
+```
+
+The build writes `_libsumo.pyd` and its Python wrapper files to `cmake-build\tools\libsumo`. A standard Release build also copies them to `<SUMO>\tools\libsumo`. Add the directory containing the chosen `libsumo` package to `PYTHONPATH` and the directory containing the SUMOLibraries DLLs to `PATH`. Use the same Python major and minor version that CMake selected.
 
 ## Manual CMake configuration
 
