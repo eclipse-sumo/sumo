@@ -51,12 +51,14 @@ public:
      * @param[in] nextEdges list of edge ids that must all be part of the future route of the vehicle to qualify for detection
      * @param[in] detectPersons detect persons instead of vehicles (pedestrians or passengers)
      * @param[in] friendlyPos enable or disable friendly positions
+     * @param[in] begin First detector output time, or -1 for simulation begin
      * @param[in] show detector in sumo-gui
      * @param[in] parameters generic parameters
      */
     GNEInductionLoopDetector(const std::string& id, GNENet* net, FileBucket* fileBucket, GNELane* lane, const double pos, const SUMOTime freq,
                              const std::string& outputFilename, const std::vector<std::string>& vehicleTypes, const std::vector<std::string>& nextEdges,
-                             const std::string& detectPersons, const std::string& name, const bool friendlyPos, const Parameterised::Map& parameters);
+                             const std::string& detectPersons, const std::string& name, const bool friendlyPos, SUMOTime begin,
+                             const Parameterised::Map& parameters);
 
     /// @brief Destructor
     ~GNEInductionLoopDetector();
@@ -156,6 +158,9 @@ protected:
 
     /// @brief friendly position
     bool myFriendlyPos = false;
+
+    /// @brief First detector output time, or -1 for simulation begin
+    SUMOTime myBegin = -1;
 
     /// @brief move element lane single
     GNEMoveElementLaneSingle* myMoveElementLaneSingle = nullptr;

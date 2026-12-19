@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-04T13:45:34.020488+01:00 by Eclipse SUMO sumo v1_28_0+0426-630b39a2ee5
+<!-- generated on 2026-12-06T16:23:21.743710+00:00 by Eclipse SUMO sumo v1_29_0+0066-d12a6eb93b49
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -19,13 +19,13 @@
     </report>
 
     <traci_server>
-        <remote-port value="37731"/>
+        <remote-port value="43115"/>
     </traci_server>
 
 </sumoConfiguration>
 -->
 
 <detector xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/det_e1_file.xsd">
-    <interval begin="0.00" end="489.00" id="4_1" nVehContrib="20" flow="147.24" occupancy="5.61" speed="3.78" harmonicMeanSpeed="3.65" length="5.00" nVehEntered="20"/>
-    <interval begin="0.00" end="489.00" id="4_2" nVehContrib="19" flow="139.88" occupancy="4.57" speed="4.30" harmonicMeanSpeed="4.25" length="5.00" nVehEntered="19"/>
+    <interval begin="300.00" end="489.00" id="4_1" nVehContrib="20" flow="380.95" occupancy="14.50" speed="3.78" harmonicMeanSpeed="3.65" length="5.00" nVehEntered="20"/>
+    <interval begin="300.00" end="489.00" id="4_2" nVehContrib="19" flow="361.90" occupancy="11.83" speed="4.30" harmonicMeanSpeed="4.25" length="5.00" nVehEntered="19"/>
 </detector>

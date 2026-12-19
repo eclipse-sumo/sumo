@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04T09:16:23.760981+00:00 by Eclipse SUMO sumo v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="35.5"/>
+        <step-length value="0.5"/>
+    </time>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="always"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<detector xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/det_e1meso_file.xsd">
+    <interval begin="0.00" end="10.00" id="default" sampledSeconds="0.00" departed="0" arrived="0" entered="0" left="0" distance="0.00"/>
+    <interval begin="10.00" end="20.00" id="default" sampledSeconds="0.00" departed="0" arrived="0" entered="0" left="0" distance="0.00"/>
+    <interval begin="11.00" end="21.00" id="straddles" sampledSeconds="0.50" density="0.50" laneDensity="0.50" occupancy="0.15" waitingTime="0.00" timeLoss="0.00" speed="10.00" speedRelative="1.00" departed="0" arrived="0" entered="1" left="0" flow="18.00" distance="5.00"/>
+    <interval begin="19.00" end="29.00" id="delayed" sampledSeconds="8.50" density="8.50" laneDensity="8.50" occupancy="2.55" waitingTime="0.00" timeLoss="0.00" speed="10.00" speedRelative="1.00" departed="0" arrived="0" entered="1" left="0" flow="306.00" distance="85.00"/>
+    <interval begin="20.00" end="30.00" id="default" sampledSeconds="9.50" density="9.50" laneDensity="9.50" occupancy="2.85" waitingTime="0.00" timeLoss="0.00" speed="10.00" speedRelative="1.00" departed="0" arrived="0" entered="1" left="0" flow="342.00" distance="95.00"/>
+    <interval begin="21.00" end="31.00" id="straddles" sampledSeconds="9.50" density="9.50" laneDensity="9.50" occupancy="2.85" waitingTime="0.00" timeLoss="0.00" speed="10.00" speedRelative="1.00" departed="0" arrived="0" entered="0" left="1" flow="342.00" distance="95.00"/>
+    <interval begin="30.00" end="35.50" id="default" sampledSeconds="0.50" density="0.91" laneDensity="0.91" occupancy="0.27" waitingTime="0.00" timeLoss="0.00" speed="10.00" speedRelative="1.00" departed="0" arrived="0" entered="0" left="1" flow="32.73" distance="5.00"/>
+    <interval begin="31.00" end="35.50" id="straddles" sampledSeconds="0.00" departed="0" arrived="0" entered="0" left="0" distance="0.00"/>
+    <interval begin="29.00" end="35.50" id="delayed" sampledSeconds="1.50" density="2.31" laneDensity="2.31" occupancy="0.69" waitingTime="0.00" timeLoss="0.00" speed="10.00" speedRelative="1.00" departed="0" arrived="0" entered="0" left="1" flow="83.08" distance="15.00"/>
+    <interval begin="31.00" end="35.50" id="singleInterval" sampledSeconds="0.00" departed="0" arrived="0" entered="0" left="0" distance="0.00"/>
+</detector>

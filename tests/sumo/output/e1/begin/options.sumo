@@ -1,0 +1,2 @@
+--no-step-log --no-duration-log --net-file net.net.xml --route-files input_routes.rou.xml
+--additional-files input_additional.add.xml --begin 0 --end 35.5 --step-length 0.5 --xml-validation always

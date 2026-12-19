@@ -69,6 +69,18 @@ MSDetectorControl::add(SumoXMLTag type, MSDetectorFileOutput* d, const std::stri
         delete d;
         throw ProcessError(toString(type) + " detector '" + id + "' could not be built (declared twice?).");
     }
+    if (type == SUMO_TAG_INDUCTION_LOOP && begin >= 0) {
+        const SUMOTime simBegin = string2time(OptionsCont::getOptions().getString("begin"));
+        if (begin > simBegin) {
+            const SUMOTime remainder = (begin - simBegin) % DELTA_T;
+            if (remainder != 0) {
+                begin += MIN2(DELTA_T - remainder, SUMOTime_MAX - begin);
+            }
+            myInductionLoopWarmup[std::make_pair(interval, begin)].push_back(d);
+        } else {
+            begin = simBegin;
+        }
+    }
     addDetectorAndInterval(d, &OutputDevice::getDevice(device), interval, begin);
 }
 
@@ -131,17 +143,30 @@ MSDetectorControl::updateDetectors(const SUMOTime step) {
 
 void
 MSDetectorControl::writeOutput(SUMOTime step, bool closing) {
+    if (!closing) {
+        for (const auto& item : myInductionLoopWarmup) {
+            const SUMOTime period = item.first.first;
+            const SUMOTime begin = item.first.second;
+            // Reset periodically during warm-up and once more at the first output boundary.
+            if (step <= begin && (begin - step) % period < DELTA_T) {
+                OutputDevice& discard = OutputDevice::getDevice("/dev/null");
+                for (MSDetectorFileOutput* det : item.second) {
+                    det->writeXMLOutput(discard, step - period, step);
+                }
+            }
+        }
+    }
     for (Intervals::iterator i = myIntervals.begin(); i != myIntervals.end(); ++i) {
-        IntervalsKey interval = (*i).first;
-        if (myLastCalls[interval] + interval.first <= step || (closing && myLastCalls[interval] < step)) {
+        const IntervalsKey& interval = i->first;
+        SUMOTime& lastCall = myLastCalls[interval];
+        if (step - lastCall >= interval.first || (closing && lastCall < step)) {
             DetectorFileVec dfVec = (*i).second;
-            SUMOTime startTime = myLastCalls[interval];
             // check whether at the end the output was already generated
             for (DetectorFileVec::iterator it = dfVec.begin(); it != dfVec.end(); ++it) {
                 MSDetectorFileOutput* det = it->first;
-                det->writeXMLOutput(*(it->second), startTime, step);
+                det->writeXMLOutput(*(it->second), lastCall, step);
             }
-            myLastCalls[interval] = step;
+            lastCall = step;
         }
     }
 }
@@ -208,6 +233,9 @@ MSDetectorControl::clearState(SUMOTime step) {
         for (const auto& j : getTypedDetectors(i.first)) {
             j.second->clearState(step);
         }
+    }
+    for (const auto& item : myInductionLoopWarmup) {
+        myLastCalls[item.first] = MAX2(step, item.first.second);
     }
     myReminders.clear();
 }
