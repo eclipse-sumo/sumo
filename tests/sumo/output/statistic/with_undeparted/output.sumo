@@ -9,7 +9,7 @@ Performance:
  Real time factor: 15000
  UPS: 403666.666667
 Vehicles:
- Inserted: 60 (Loaded: 91)
+ Inserted: 60 (Loaded: 93)
  Running: 40
  Waiting: 30
 Statistics (avg of 60):
@@ -19,4 +19,4 @@ Statistics (avg of 60):
  WaitingTime: 9.42
  TimeLoss: 12.42
  DepartDelay: 4.47
- DepartDelayWaiting: 9.27
+ DepartDelayWaiting: 8.69

@@ -31,6 +31,9 @@ write_unfinished
 # write output for vehicles that could not be inserted due to depart delay
 write_undeparted
 
+# include flow vehicles due at the final time, without sampling an extra step
+write_undeparted_flow
+
 # write output for departed persons which have not arrived at simulation end
 write_unfinished_person
 

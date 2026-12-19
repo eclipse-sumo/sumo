@@ -54,8 +54,8 @@ public:
     /// @brief add another loader
     void add(SUMORouteLoader* loader);
 
-    /// @brief loads the next routes up to and including the given time step
-    void loadNext(SUMOTime step);
+    /// @brief Load routes due at the given step, including the configured lookahead when requested.
+    void loadNext(SUMOTime step, bool includeLookahead = true);
 
     /// @brief returns the timestamp of the first loaded vehicle or flow
     SUMOTime getFirstLoadTime() const {

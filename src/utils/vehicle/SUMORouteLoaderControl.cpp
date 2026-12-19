@@ -55,7 +55,7 @@ SUMORouteLoaderControl::add(SUMORouteLoader* loader) {
 
 
 void
-SUMORouteLoaderControl::loadNext(SUMOTime step) {
+SUMORouteLoaderControl::loadNext(SUMOTime step, bool includeLookahead) {
     // check whether new vehicles shall be loaded
     //  return if not
     if (myAllLoaded) {
@@ -65,7 +65,10 @@ SUMORouteLoaderControl::loadNext(SUMOTime step) {
     if (STEPFLOOR(myCurrentLoadTime) > step) {
         return;
     }
-    const SUMOTime loadMaxTime = myLoadAll ? SUMOTime_MAX : MAX2(myCurrentLoadTime + myInAdvanceStepNo, step);
+    SUMOTime loadMaxTime = step;
+    if (includeLookahead) {
+        loadMaxTime = myLoadAll ? SUMOTime_MAX : MAX2(myCurrentLoadTime + myInAdvanceStepNo, step);
+    }
     myCurrentLoadTime = SUMOTime_MAX;
     // load all routes for the specified time period
     bool furtherAvailable = false;

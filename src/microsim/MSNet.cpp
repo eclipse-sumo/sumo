@@ -777,6 +777,12 @@ MSNet::closeSimulation(SUMOTime start, const std::string& reason) {
     }
     MSDevice_Vehroutes::writePendingOutput(OptionsCont::getOptions().getBool("vehroute-output.write-unfinished"));
     if (OptionsCont::getOptions().getBool("tripinfo-output.write-unfinished")) {
+        const OptionsCont& oc = OptionsCont::getOptions();
+        if (oc.isSet("tripinfo-output") && oc.getBool("tripinfo-output.write-undeparted")) {
+            // Include departures due at the cutoff without running an additional insertion step.
+            myRouteLoaders->loadNext(myStep, false);
+            myInserter->buildFlowVehicles(myStep, false);
+        }
         MSDevice_Tripinfo::generateOutputForUnfinished();
     }
     if (OptionsCont::getOptions().isSet("chargingstations-output")) {
