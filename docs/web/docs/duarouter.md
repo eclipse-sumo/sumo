@@ -57,6 +57,11 @@ Such a *routeDistribution* is used during [dynamic user assignment
 (DUA)](Demand/Dynamic_User_Assignment.md) but can also be loaded
 directly into [sumo](sumo.md).
 
+Duarouter uses the input probabilities to sample named route distributions.
+It samples a route for each vehicle, including each vehicle created from a flow.
+With **--keep-flows**, it samples one route for each retained flow.
+The configured route choice method processes embedded distributions and legacy named distributions with a `last` attribute.
+
 ## Options
 
 You may use a XML schema definition file for setting up a duarouter
