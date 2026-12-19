@@ -4,7 +4,7 @@ Loading done.
 Simulation version v1_24_0+1341-5cfec16a0fc started with time: 0.00.
 Simulation ended at time: 274.00.
 Reason: All vehicles have left the simulation.
-DijkstraRouter answered 4 queries and explored 45.00 edges on average.
+DijkstraRouter answered 4 queries and explored 40.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 Loading net-file from 'input_net.net.xml' ... done (2ms).
 Loading additional-files from 'input_additional.add.xml' ... done (0ms).
@@ -13,5 +13,5 @@ Loading done.
 Simulation version v1_24_0+1341-5cfec16a0fc started with time: 10.00.
 Simulation ended at time: 1200.00.
 Reason: The final simulation step has been reached.
-DijkstraRouter answered 1 queries and explored 45.00 edges on average.
+DijkstraRouter answered 1 queries and explored 40.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
