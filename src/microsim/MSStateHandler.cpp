@@ -271,7 +271,7 @@ MSStateHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
             }
             MSRoutingEngine::initEdgeWeights(SVC_PASSENGER, lastAdaptation, index);
             if (OptionsCont::getOptions().getBool("device.rerouting.bike-speeds")) {
-                MSRoutingEngine::initEdgeWeights(SVC_BICYCLE);
+                MSRoutingEngine::initEdgeWeights(SVC_BICYCLE, lastAdaptation);
             }
             if (MSGlobals::gUseMesoSim) {
                 for (const MSEdge* e : MSEdge::getAllEdges()) {
