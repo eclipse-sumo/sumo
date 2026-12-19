@@ -198,6 +198,7 @@ Subscribing to multientryexit.VAR_LAST_INTERVAL_TRAVELTIME.
 Subscribing to multientryexit.VAR_LAST_INTERVAL_VEHICLE_NUMBER.
 Subscribing to multientryexit.LAST_STEP_VEHICLE_HALTING_NUMBER.
 Subscribing to multientryexit.LAST_STEP_MEAN_SPEED.
+Subscribing to multientryexit.LAST_STEP_PASSED_VEHICLE_ID_LIST.
 Subscribing to multientryexit.LAST_STEP_VEHICLE_ID_LIST.
 Subscribing to multientryexit.LAST_STEP_VEHICLE_NUMBER.
 Subscribing to multientryexit.VAR_PARAMETER.
@@ -920,6 +921,7 @@ Could not add subscription. Get Vehicle Type Variable: unsupported variable 0x80
                       17: -1.0,
                       18: (),
                       20: 0,
+                      24: (),
                       32: 0.0,
                       33: 0,
                       48: ('1si_1',),

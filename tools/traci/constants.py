@@ -728,6 +728,9 @@ LAST_STEP_TIME_SINCE_DETECTION = 0x16
 #  entry times (get: inductionloop)
 LAST_STEP_VEHICLE_DATA = 0x17
 
+#  IDs of vehicles that completed a detector passage during the last step (get: multi-entry-exit detectors)
+LAST_STEP_PASSED_VEHICLE_ID_LIST = 0x18
+
 #  get aggregated occupancy (get: inductionloop, e2)
 VAR_INTERVAL_OCCUPANCY = 0x23
 
