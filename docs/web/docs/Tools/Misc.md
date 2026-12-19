@@ -284,6 +284,8 @@ ptlines-file will be used, rather than creating new shortest path routes between
 A *ptlines-file* is typically created by [netconvert](../netconvert.md) option **--ptline-output** when importing OSM data.
 However it can also be customized or created from scratch for a non OSM network.
 
+Use **--trips-only** to convert the line definitions to a SUMO route file without running the background simulation. By default, the tool writes `trips.trips.xml`. Set **--trips-file** to choose a different path. Load the file with the same network and stop definitions in SUMO or Netedit to inspect the trips and their stops.
+
 !!! note
     A [tutorial](../Tutorials/PT_from_OpenStreetMap.md) for using this tool with OSM data is also available
 
