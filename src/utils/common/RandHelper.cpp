@@ -117,17 +117,33 @@ RandHelper::rand(SumoRNG* rng) {
     return res;
 }
 
-double
-RandHelper::randNorm(double mean, double variance, SumoRNG* rng) {
+static double
+randNormSample(double mean, double variance, SumoRNG* rng, double* second) {
     // Polar method to avoid cosine
-    double u, q;
+    double u, v, q;
     do {
-        u = rand(2.0, rng) - 1;
-        const double v = rand(2.0, rng) - 1;
+        u = RandHelper::rand(2.0, rng) - 1;
+        v = RandHelper::rand(2.0, rng) - 1;
         q = u * u + v * v;
     } while (q == 0.0 || q >= 1.0);
     const double logRounded = ceil(log(q) * 1e14) / 1e14;
-    return mean + variance * u * sqrt(-2 * logRounded / q);
+    const double scale = sqrt(-2 * logRounded / q);
+    if (second != nullptr) {
+        *second = mean + variance * v * scale;
+    }
+    return mean + variance * u * scale;
+}
+
+double
+RandHelper::randNorm(double mean, double variance, SumoRNG* rng) {
+    return randNormSample(mean, variance, rng, nullptr);
+}
+
+std::pair<double, double>
+RandHelper::randNormPair(double mean, double variance, SumoRNG* rng) {
+    double second;
+    const double first = randNormSample(mean, variance, rng, &second);
+    return {first, second};
 }
 
 double

@@ -44,6 +44,8 @@ public:
 
     /// @brief evolve for a time step of length dt.
     void step(double dt, SumoRNG* rng);
+    /// @brief Evolve one step from a supplied standard normal sample
+    void step(double dt, double innovation);
     /// @brief static version of the step()
     static double step(double state, double dt, double timeScale, double noiseIntensity, SumoRNG* rng);
 
@@ -227,14 +229,17 @@ public:
 
     inline void setErrorState(const double state) {
         myError.setState(state);
+        mySpeedDifferenceError.setState(state);
     };
 
     inline void setErrorTimeScale(const double value)  {
         myError.setTimeScale(value);
+        mySpeedDifferenceError.setTimeScale(value);
     }
 
     inline void setErrorNoiseIntensity(const double value)  {
         myError.setNoiseIntensity(value);
+        mySpeedDifferenceError.setNoiseIntensity(value);
     }
     ///@}
 
@@ -297,8 +302,10 @@ private:
     double myMinAwareness;
     /// @brief Initial value for 'awareness' \in [0,1]
     double myInitialAwareness;
-    /// @brief Driver's 'error', @see TCI_Model
+    /// @brief Error process for headway and free driving speed perception
     OUProcess myError;
+    /// @brief Independent error process for leader speed difference perception
+    OUProcess mySpeedDifferenceError;
     /// @brief Coefficient controlling the impact of awareness on the time scale of the error process
     double myErrorTimeScaleCoefficient;
     /// @brief Coefficient controlling the impact of awareness on the noise intensity of the error process

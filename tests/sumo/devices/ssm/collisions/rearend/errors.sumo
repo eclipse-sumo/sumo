@@ -1,7 +1,4 @@
-Warning: Vehicle 'vertical.10'; collision with vehicle 'vertical.9', lane='3si_1', gap=-1.23, time=82.50, stage=move.
 Warning: Vehicle 'horizontal.20' performs emergency stop at the end of lane '1si_1' because of a red traffic light (decel=-6.54, offset=0.13), time=175.00.
-Warning: Vehicle 'vertical.33' performs emergency stop at the end of lane '3si_1' because of a red traffic light (decel=-18.59, offset=6.61), time=216.00.
-Warning: Vehicle 'horizontal.28'; collision with vehicle 'horizontal.27', lane='1si_1', gap=-0.72, time=230.50, stage=move.
-Warning: Vehicle 'vertical.39'; collision with vehicle 'vertical.38', lane='3si_1', gap=-0.03, time=249.50, stage=move.
+Warning: Vehicle 'horizontal.28'; collision with vehicle 'horizontal.27', lane='1si_1', gap=-0.18, time=230.50, stage=move.
 Warning: Vehicle 'horizontal.32' performs emergency stop at the end of lane '1si_1' because of a red traffic light (decel=-16.34, offset=1.11), time=261.50.
-Warning: Vehicle 'vertical.57'; collision with vehicle 'vertical.56', lane='3si_1', gap=-1.80, time=350.50, stage=move.
+Warning: Vehicle 'vertical.53'; collision with vehicle 'vertical.52', lane='3si_1', gap=-0.11, time=329.00, stage=move.
