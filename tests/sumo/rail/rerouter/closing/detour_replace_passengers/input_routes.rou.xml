@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="train" vClass="rail" length="50"/>
+    <vehicle id="v_0" type="train" line="L1" depart="0.00">
+        <route edges="E0 E1 E2 E3 E4"/>
+        <stop edge="E0" trainStop="ts_0" until="20" duration="10.00" priority="2"/>
+        <stop edge="E2" trainStop="ts_1" until="100" duration="10.00" priority="1"/>
+        <stop edge="E4" trainStop="ts_2" until="200" duration="10.00" priority="2"/>
+    </vehicle>
+    <!-- on-board passenger expecting to exit at replaced ts_1 alights at same-name ts_3 -->
+    <person id="p_exit_rail" depart="triggered">
+        <ride from="E0" to="E2" trainStop="ts_1" lines="v_0"/>
+    </person>
+    <!-- waiting passenger at ts_0 intending ts_1 updates destination to same-name ts_3 -->
+    <person id="p_wait_ts0" depart="0.00">
+        <stop trainStop="ts_0" duration="0"/>
+        <personTrip trainStop="ts_1" modes="public"/>
+    </person>
+</routes>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <busStop id="bsA" name="A" lane="A0B0_0" startPos="30" endPos="-30"/>
+    <busStop id="bsB" name="B" lane="B0C0_0" startPos="30" endPos="-30"/>
+    <busStop id="bsC" name="C" lane="C0D0_0" startPos="30" endPos="-30"/>
+    <busStop id="bsC1" name="C1" lane="C1D1_0" startPos="30" endPos="-30"/>
+    <busStop id="bsI" name="I" lane="I0J0_0" startPos="30" endPos="-30"/>
+</additional>

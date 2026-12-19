@@ -1112,6 +1112,11 @@ protected:
     /// @brief replace stop with a same-name alternative that is on the route and return success
     bool replaceWithAlternative(std::list<MSStop>::iterator iter, const MSRouteIterator searchStart, const MSRouteIterator end);
 
+    /// @brief reroute passengers affected by replaced or dropped stops after route replacement
+    void reroutePassengers(const std::vector<std::pair<MSStoppingPlace*, MSStoppingPlace*> >& replacedStops,
+                           const std::vector<std::pair<const MSEdge*, MSStoppingPlace*> >& droppedStops,
+                           const std::string& info) const;
+
 protected:
     /// @brief This vehicle's parameter.
     const SUMOVehicleParameter* myParameter;

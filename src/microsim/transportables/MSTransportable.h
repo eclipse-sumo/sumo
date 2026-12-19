@@ -380,8 +380,29 @@ public:
     /// @brief return whether the transportable has started its plan
     bool hasDeparted() const;
 
+    /// @brief candidate alighting stop when rerouting an on-board passenger
+    struct StopCandidate {
+        const MSEdge* edge;
+        MSStoppingPlace* stop;
+        double pos;
+        SUMOTime arrivalTime;
+    };
+
     /// @brief adapt plan when the vehicle reroutes and now stops at replacement instead of orig
     void rerouteParkingArea(MSStoppingPlace* orig, MSStoppingPlace* replacement);
+
+    /// @brief adapt a ride stage at rideOffset when its exit stopping place is replaced by an alternative
+    void adaptToReplacedStop(int rideOffset, MSStoppingPlace* origStop, MSStoppingPlace* replacement);
+
+    /// @brief reroute a ride stage at rideOffset whose exit stop was dropped by choosing the best remaining stop
+    bool rerouteDroppedExitStop(SUMOTime t, MSTransportableRouter& router, int rideOffset, const std::vector<StopCandidate>& candidates);
+
+    /// @brief reroute an explicit (non-trip) waiting ride or walk+ride plan up through endOffset
+    bool rerouteExplicitStages(SUMOTime t, MSTransportableRouter& router, const MSEdge* targetEdge, MSStoppingPlace* targetStop, double targetPos, int endOffset);
+
+    /// @brief replace future stages (starting at startOffset >= 1 through endOffset) with a deferred trip stage
+    void deferFutureReroute(int startOffset, int endOffset, const MSEdge* originEdge, MSStoppingPlace* originStop, double originPos,
+                            const MSEdge* targetEdge, MSStoppingPlace* targetStop, double targetPos, MSStageTrip* trip);
 
     /// @brief Returns a device of the given type if it exists or nullptr if not
     MSDevice* getDevice(const std::type_info& type) const override;

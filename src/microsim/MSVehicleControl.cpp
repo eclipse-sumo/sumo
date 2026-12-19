@@ -378,6 +378,7 @@ MSVehicleControl::deleteVehicle(SUMOVehicle* veh, bool discard, bool wasKept) {
     if (ptVehIt != myPTVehicles.end()) {
         myPTVehicles.erase(ptVehIt);
     }
+    myModifiedPTVehicles.erase(veh);
     delete veh;
 }
 
@@ -599,11 +600,41 @@ MSVehicleControl::getTeleportCount() const {
 
 
 void
+MSVehicleControl::registerModifiedPTVehicle(const SUMOVehicle* veh) {
+    myModifiedPTVehicles.insert(veh);
+    myModifiedPTVehicleIDs.insert(veh->getID());
+}
+
+
+void
 MSVehicleControl::adaptIntermodalRouter(MSTransportableRouter& router) const {
+    if (!myModifiedPTVehicleIDs.empty()) {
+        router.getNetwork()->setDisabledVehicles(myModifiedPTVehicleIDs);
+    }
     for (const SUMOVehicle* const veh : myPTVehicles) {
+        if (myModifiedPTVehicles.count(veh) > 0) {
+            continue;
+        }
         // add single vehicles with line attribute which are not part of a flow
         ConstMSRoutePtr const route = MSRoute::dictionary(veh->getParameter().routeid);
         router.getNetwork()->addSchedule(veh->getParameter(), route == nullptr ? nullptr : &route->getStops());
+    }
+    for (const SUMOVehicle* const veh : myModifiedPTVehicles) {
+        SUMOVehicleParameter livePars = veh->getParameter();
+        livePars.repetitionNumber = -1;
+        livePars.stops.clear();
+        SUMOTime estTime = SIMSTEP;
+        for (const MSStop& s : veh->getStops()) {
+            if (s.busstop != nullptr && s.pars.until >= 0) {
+                SUMOVehicleParameter::Stop stopPar = s.pars;
+                stopPar.until = MAX2(estTime, stopPar.until);
+                livePars.stops.push_back(stopPar);
+                estTime = stopPar.until + MAX2<SUMOTime>(s.pars.duration, DELTA_T);
+            }
+        }
+        if (livePars.stops.size() >= 2) {
+            router.getNetwork()->addSchedule(livePars, nullptr, true);
+        }
     }
 }
 

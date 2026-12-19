@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="train" vClass="rail" length="50"/>
+    <route id="r_main" edges="E0 E1 E2 E3 E4">
+        <stop edge="E0" trainStop="ts_0" until="20" duration="10.00" priority="2"/>
+        <stop edge="E2" trainStop="ts_1" until="100" duration="10.00" priority="1"/>
+        <stop edge="E4" trainStop="ts_2" until="200" duration="10.00" priority="2"/>
+    </route>
+    <flow id="f" type="train" line="L1" route="r_main" begin="0.00" period="300.00" number="2"/>
+    <!-- waiting passenger at ts_1 switches from f.0 (skipped) to f.1 -->
+    <person id="p_wait_flow" depart="0.00">
+        <stop trainStop="ts_1" duration="0"/>
+        <personTrip trainStop="ts_2" modes="public"/>
+    </person>
+    <!-- waiting passenger with explicit ride targeting f.0 switches to f.1 -->
+    <person id="p_wait_explicit" depart="0.00">
+        <stop trainStop="ts_1" duration="0"/>
+        <ride trainStop="ts_2" lines="f.0"/>
+    </person>
+    <!-- on-board passenger on f.0 expecting to exit at skipped ts_1 alights at ts_0 and catches v_later -->
+    <person id="p_exit_rail" depart="triggered">
+        <ride from="E0" to="E2" trainStop="ts_1" lines="f"/>
+    </person>
+    <!-- later train from ts_0 to ts_1 after closing ends -->
+    <vehicle id="v_later" type="train" line="L2" depart="255.00">
+        <route edges="E0 E1 E2"/>
+        <stop edge="E0" trainStop="ts_0" until="280" duration="10.00"/>
+        <stop edge="E2" trainStop="ts_1" until="340" duration="10.00"/>
+    </vehicle>
+</routes>
