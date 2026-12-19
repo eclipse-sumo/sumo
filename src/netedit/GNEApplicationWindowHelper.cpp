@@ -2095,7 +2095,7 @@ GNEApplicationWindowHelper::ToolsMenuCommands::buildTools(FXMenuPane* toolsMenu,
     // build tools from template
     // the templateTools vector is imported from templates.h (which only exists in the cmake-build folder)
     for (const auto& templateTool : templateTools) {
-        if (templateTool.name == "netdiff") {
+        if (templateTool.pythonPath == "tools/net/netdiff.py") {
             myPythonTools.push_back(new GNENetDiffTool(myApplicationWindow, templateTool.pythonPath,
                                     menuPaneToolMaps.at(templateTool.subfolder)));
         } else if (menuPaneToolMaps.count(templateTool.subfolder) > 0) {
