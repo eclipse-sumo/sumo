@@ -345,6 +345,9 @@ SUMOVehicleParameter::Stop::writeAttributes(WriteAttribute writeAttr, const bool
     }
     if (collision) {
         writeAttr(SUMO_ATTR_COLLISION, collision);
+        if (intermodalCollision) {
+            writeAttr(SUMO_ATTR_INTERMODAL_COLLISION, intermodalCollision);
+        }
     }
     // only write friendly position if is true
     if (friendlyPos) {
