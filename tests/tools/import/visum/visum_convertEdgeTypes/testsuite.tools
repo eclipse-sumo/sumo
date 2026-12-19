@@ -1,0 +1,14 @@
+# Basic VISUM STRECKENTYP conversion with numeric and km/h speeds
+basic
+
+# Gzipped Latin-1 VISUM file with reordered columns and $ / blank-line terminators
+reordered_gzip
+
+# VISUM network without STRECKENTYP section
+empty
+
+# Save XML tool configuration via -C
+save_config
+
+# Load XML tool configuration via -c
+load_config
