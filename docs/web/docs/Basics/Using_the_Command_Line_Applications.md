@@ -376,6 +376,8 @@ By default, all time values written by sumo are in seconds. All applications and
 
 Setting the option **--human-readable-time** also affects how some time values are formatted in sumo-gui dialogs (i.e. breakpoints).
 
+Trip information uses this format for timestamps. Trip intervals with an absolute value of at least one hour also use this format in trip information, console statistics, and **--statistic-output**. Shorter intervals use seconds. A negative time starts with a minus sign.
+
 ## Input
 All time values in options and xml input may always be given as seconds or in "HH:MM:SS" or "DD:HH:MM:SS" format.
 

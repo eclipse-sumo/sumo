@@ -30,6 +30,7 @@
 #include <utils/geom/GeomHelper.h>
 #include <utils/router/IntermodalNetwork.h>
 #include <microsim/MSNet.h>
+#include <microsim/devices/MSDevice_Tripinfo.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
 #include <microsim/transportables/MSTransportableControl.h>
@@ -128,7 +129,7 @@ MSPerson::MSPersonStage_Access::tripInfoOutput(OutputDevice& os, const MSTranspo
     }
     os.writeAttr("depart", time2string(myDeparted));
     os.writeAttr("arrival", myArrived >= 0 ? time2string(myArrived) : "-1");
-    os.writeAttr("duration", myArrived > 0 ? time2string(getDuration()) : "-1");
+    os.writeAttr("duration", myArrived > 0 ? MSDevice_Tripinfo::formatTimeInterval(getDuration()) : "-1");
     os.writeAttr("routeLength", myDist);
     os.closeTag();
 }

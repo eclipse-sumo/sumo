@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T19:15:57.599241+00:00 by Eclipse SUMO sumo v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net2.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <human-readable-time value="true"/>
+        <tripinfo-output value="tripinfos.xml"/>
+        <statistic-output value="statistic.xml"/>
+    </output>
+
+    <time>
+        <step-length value="0.5"/>
+    </time>
+
+    <processing>
+        <time-to-teleport value="-1"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <tripinfo id="cargo" depart="00:00:04.00" departLane="SC_0" departPos="7.20" departSpeed="0.00" departDelay="1.50" arrival="00:00:23.00" arrivalLane="CN_0" arrivalPos="91.95" arrivalSpeed="13.89" duration="19.00" routeLength="192.80" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="5.10" rerouteNo="0" devices="tripinfo_cargo container_cargo" vType="truck" speedFactor="1.00" vaporized=""/>
+    <containerinfo id="package" depart="00:00:02.50" type="DEFAULT_CONTAINERTYPE" duration="21.50" waitingTime="1.50" timeLoss="5.10" traveltime="20.00">
+        <transport waitingTime="1.50" vehicle="cargo" depart="00:00:04.00" arrival="00:00:23.00" arrivalPos="91.95" duration="19.00" routeLength="192.80" timeLoss="5.10"/>
+        <tranship depart="00:00:23.00" departPos="91.95" arrival="00:00:24.00" arrivalPos="90.00" duration="1.00" routeLength="1.39" maxSpeed="1.39"/>
+    </containerinfo>
+    <tripinfo id="cyclist" depart="00:00:10.50" departLane="SC_0" departPos="10.00" departSpeed="0.00" departDelay="5.00" arrival="00:00:47.00" arrivalLane="CN_0" arrivalPos="91.95" arrivalSpeed="5.56" duration="36.50" routeLength="190.00" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="2.07" rerouteNo="0" devices="tripinfo_cyclist" vType="bike" speedFactor="1.00" vaporized=""/>
+    <personinfo id="transfer" depart="00:00:04.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="01:00:11.50" waitingTime="0.00" timeLoss="0.00" traveltime="10.00">
+        <stop duration="1.50" arrival="00:00:05.50" arrivalPos="80.00" actType="waiting"/>
+        <access depart="00:00:05.50" arrival="00:00:15.50" duration="10.00" routeLength="-1.00"/>
+        <stop duration="01:00:00.00" arrival="01:00:15.50" arrivalPos="29.90" actType="waiting"/>
+    </personinfo>
+    <personinfo id="passenger" depart="00:00:00.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="02:00:29.50" waitingTime="3.50" timeLoss="5.24" traveltime="02:00:26.00">
+        <walk depart="00:00:00.00" departPos="5.00" arrival="00:00:04.00" arrivalPos="10.00" duration="4.00" routeLength="5.00" timeLoss="0.40" maxSpeed="1.39" waitingTime="0.00"/>
+        <ride waitingTime="3.50" vehicle="car" depart="00:00:07.50" arrival="02:00:29.50" arrivalPos="50.00" duration="02:00:22.00" routeLength="152.95" timeLoss="4.84"/>
+    </personinfo>
+    <tripinfo id="car" depart="00:00:07.50" departLane="SC_0" departPos="5.10" departSpeed="0.00" departDelay="3.50" arrival="02:00:37.00" arrivalLane="CN_0" arrivalPos="91.95" arrivalSpeed="13.20" duration="02:00:29.50" routeLength="194.90" waitingTime="0.00" waitingCount="0" stopTime="02:00:01.50" timeLoss="5.84" rerouteNo="0" devices="tripinfo_car person_car" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+</tripinfos>

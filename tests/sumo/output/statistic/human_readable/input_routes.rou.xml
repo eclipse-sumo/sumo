@@ -1,0 +1,27 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="bike" vClass="bicycle" sigma="0"/>
+    <vType id="truck" vClass="truck" sigma="0" containerCapacity="1"/>
+    <vehicle id="car" depart="triggered">
+        <route edges="SC CN"/>
+        <stop lane="SC_0" endPos="75" duration="7200"/>
+        <stop lane="CN_0" endPos="50" duration="1.5"/>
+    </vehicle>
+    <vehicle id="cargo" type="truck" depart="containerTriggered">
+        <route edges="SC CN"/>
+    </vehicle>
+    <person id="passenger" depart="0" departPos="5">
+        <walk edges="SC" arrivalPos="10"/>
+        <ride from="SC" to="CN" lines="car"/>
+    </person>
+    <container id="package" depart="2.5" departPos="15">
+        <transport from="SC" to="CN" lines="cargo"/>
+        <tranship edges="CN" arrivalPos="90"/>
+    </container>
+    <person id="transfer" depart="4" departPos="80">
+        <stop lane="SC_0" duration="1.5" jump="10"/>
+        <stop lane="CN_0" duration="3600" endPos="30"/>
+    </person>
+    <vehicle id="cyclist" type="bike" depart="5.5" departPos="10">
+        <route edges="SC CN"/>
+    </vehicle>
+</routes>
