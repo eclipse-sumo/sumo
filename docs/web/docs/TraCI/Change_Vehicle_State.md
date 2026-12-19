@@ -288,6 +288,8 @@ Updates stop parameter at the given index.
 | :----------------------: | :----------------: | :-----: |
 | value type *string list* | number of elements | Edge ID |
 
+For trains in microscopic simulation, `setRoute` and `setRouteID` preserve the remaining path through an occupied rail signal block. A replacement can change the route beyond that block.
+
 ### change edge travel time information (0x58)
 
 This command can be sent using 4, 2, or 1 parameters. In the first form,

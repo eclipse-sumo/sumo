@@ -1,0 +1,10 @@
+ Retrying in 1 seconds
+Current edge: -E4
+setRoute rejected
+Route unchanged: True
+Route IDs unchanged: True
+setRouteID rejected
+Route unchanged: True
+Route IDs unchanged: True
+Arrived trains: ['v_0', 'v_1']
+Colliding trains: []
