@@ -189,11 +189,10 @@ def scaleRoutes(options, outf):
 def main(options):
     if not options.random:
         random.seed(options.seed)
-    with open(options.outfile, 'w') as outf:
+    with sumolib.openz(options.outfile, 'w') as outf:
         sumolib.writeXMLHeader(outf, "$Id$", "routes", options=options)  # noqa
         scaleRoutes(options, outf)
         outf.write('</routes>\n')
-    outf.close()
 
 
 if __name__ == "__main__":

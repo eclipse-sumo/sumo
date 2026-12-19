@@ -1,0 +1,4 @@
+<routes>
+    <trip id="caf&#233;" depart="5" from="a" to="b"/>
+    <trip id="second" depart="8" from="b" to="c"/>
+</routes>
