@@ -6,3 +6,6 @@ no_space_behind_junction_ignore
 
 # a blocking vehicle stands directly behind the junction and is sometimes ignored
 no_space_behind_junction_some_ignore
+
+# competing traffic crosses while the priority exit is blocked, refs #982
+no_internal_links
