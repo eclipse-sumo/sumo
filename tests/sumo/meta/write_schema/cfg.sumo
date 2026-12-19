@@ -348,6 +348,7 @@
             <xsd:element name="duration-log.statistics" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="no-step-log" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="step-log.period" type="intOptionType" minOccurs="0"/>
+            <xsd:element name="flush-reports" type="boolOptionType" minOccurs="0"/>
         </xsd:all>
     </xsd:complexType>
 
