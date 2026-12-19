@@ -24,17 +24,67 @@ from __future__ import print_function
 import os
 import sys
 from collections import defaultdict
-from lxml import etree as ET
+try:
+    from lxml import etree as ET
+except ImportError:
+    import xml.etree.ElementTree as ET
 
 if 'SUMO_HOME' in os.environ:
-    tools = os.path.join(os.environ['SUMO_HOME'], 'tools')
-    sys.path.append(os.path.join(tools))
-    import sumolib
-    from sumolib.xml import parse_fast
-    from sumolib.miscutils import Statistics, humanReadableTime
-    from sumolib.statistics import setPrecision, identity
+    sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 else:
-    sys.exit("please declare environment variable 'SUMO_HOME'")
+    sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
+import sumolib  # noqa
+from sumolib.xml import parse_fast  # noqa
+from sumolib.miscutils import Statistics, humanReadableTime  # noqa
+from sumolib.statistics import setPrecision, identity  # noqa
+
+
+def find_elements(datafiles, attributes):
+    requested = set(attributes)
+    if not requested:
+        return {}
+    matches = {}
+    alternatives = {}
+    for fname in datafiles:
+        level = 0
+        openMatches = []
+        endLevel = None
+        with sumolib.openz(fname, 'rb') as xmlf:
+            for event, elem in ET.iterparse(xmlf, events=("start", "end")):
+                if event == "end":
+                    elem.clear()
+                    if level == endLevel:
+                        break
+                    if openMatches and level == openMatches[-1]:
+                        openMatches.pop()
+                    level -= 1
+                    continue
+
+                level += 1
+                found = requested.intersection(elem.attrib)
+                if not found:
+                    continue
+                openMatches.append(level)
+                for attr in found:
+                    previous = matches.get(attr)
+                    if previous is None or level > previous[1]:
+                        if previous is not None and elem.tag != previous[0]:
+                            alternatives[attr] = previous
+                        matches[attr] = (elem.tag, level)
+                    elif elem.tag != previous[0]:
+                        alternatives.setdefault(attr, (elem.tag, level))
+                if endLevel is None and len(matches) == len(requested):
+                    # Finish the outermost matching subtree before choosing its tags.
+                    endLevel = openMatches[0]
+        if endLevel is not None:
+            break
+
+    for attr, (otherTag, otherLevel) in sorted(alternatives.items()):
+        tag, level = matches[attr]
+        print("Warning: found attribute '%s' in element '%s' (level %s) and "
+              "element '%s' (level %s). Using '%s'." % (attr, otherTag, otherLevel, tag, level, tag),
+              file=sys.stderr)
+    return {attr: tag for attr, (tag, _) in matches.items()}
 
 
 def get_options():
@@ -73,8 +123,13 @@ def get_options():
 
     if options.attribute:
         options.attribute = options.attribute.split(',')
+    options.attr2elem = None
     if options.element:
         options.element = options.element.split(',')
+    elif options.attribute:
+        options.attr2elem = find_elements(options.datafiles, options.attribute)
+        if options.attr2elem:
+            options.element = sorted(set(options.attr2elem.values()))
 
     if options.fast:
         if options.attribute is None:
@@ -116,6 +171,7 @@ def main():
                 with sumolib.openz(datafile, 'rb') as f:
                     for _, node in ET.iterparse(f):
                         if options.element is not None and node.tag not in options.element:
+                            node.clear()
                             continue
                         elementID = node.get(options.idAttr, defaultID)
                         if options.attribute is None:
@@ -124,7 +180,11 @@ def main():
                                     yield node.tag, k, v, elementID
                         else:
                             for attr in options.attribute:
+                                if (options.attr2elem and attr in options.attr2elem
+                                        and options.attr2elem[attr] != node.tag):
+                                    continue
                                 yield node.tag, attr, node.get(attr), elementID
+                        node.clear()
 
     for tag, attr, stringVal, elementID in elements():
         if stringVal is not None:
