@@ -1,0 +1,1 @@
+-n three_split.net.xml -t data/first/trace.txt,data/second/trace.more.txt,data/third/TRACE.txt -o out.rou.xml --poi-output out.poi.xml --polygon-output out.poly.xml
