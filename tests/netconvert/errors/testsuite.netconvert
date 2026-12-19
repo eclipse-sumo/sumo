@@ -23,3 +23,6 @@ unknown_vclass
 
 # aggregate some error messages
 aggregate
+
+# malformed --add-params value (#12411)
+invalid_add_params

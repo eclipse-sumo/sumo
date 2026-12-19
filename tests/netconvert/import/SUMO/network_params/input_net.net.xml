@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14T20:32:29.272696+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c1429
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="/dev/shm/agy/worktrees/w-12411/tests/netconvert/import/SUMO/network_params/input_nodes.nod.xml"/>
+        <edge-files value="/dev/shm/agy/worktrees/w-12411/tests/netconvert/import/SUMO/network_params/input_edges.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="/dev/shm/agy/worktrees/w-12411/tests/netconvert/import/SUMO/network_params/input_net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,100.00,0.00" origBoundary="0.00,0.00,100.00,0.00" projParameter="!"/>
+
+    <param key="bbox" value="1,2,3,4"/>
+    <param key="drop" value="no"/>
+    <param key="keep" value="yes"/>
+
+    <edge id="e1" from="A" to="B" priority="-1">
+        <lane id="e1_0" index="0" speed="13.89" length="100.00" shape="0.00,-1.60 100.00,-1.60">
+            <param key="laneOnly" value="l1"/>
+        </lane>
+        <param key="edgeOnly" value="e1val"/>
+    </edge>
+    <edge id="e2" from="B" to="A" priority="-1">
+        <lane id="e2_0" index="0" speed="13.89" length="100.00" shape="100.00,1.60 0.00,1.60"/>
+    </edge>
+
+    <tlLogic id="A" type="static" programID="0" offset="0">
+        <phase duration="82" state="G"/>
+        <phase duration="3"  state="y"/>
+        <phase duration="5"  state="r"/>
+        <param key="tlsOnly" value="t1"/>
+    </tlLogic>
+
+    <junction id="A" type="traffic_light" x="0.00" y="0.00" incLanes="e2_0" intLanes="" shape="0.00,0.00 0.00,3.20 0.00,0.00">
+        <request index="0" response="0" foes="0"/>
+        <param key="nodeOnly" value="n1"/>
+    </junction>
+    <junction id="B" type="priority" x="100.00" y="0.00" incLanes="e1_0" intLanes="" shape="100.00,0.00 100.00,-3.20 100.00,0.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+
+    <connection from="e1" to="e2" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from="e2" to="e1" fromLane="0" toLane="0" tl="A" linkIndex="0" dir="t" state="O"/>
+
+</net>
