@@ -1,0 +1,3 @@
+Detector;Time;qPKW
+legacy;0;14
+legacy;30;6

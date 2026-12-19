@@ -40,8 +40,9 @@ def main():
     options = parse_args()
     detectors = {}
     if options.detectorfile:
-        for det in sumolib.output.parse(options.detectorfile, "detectorDefinition"):
-            if det.type == "sink":
+        for det in sumolib.xml.parse(options.detectorfile, ["detectorDefinition", "e1Detector", "inductionLoop"],
+                                     heterogeneous=True):
+            if det.getAttributeSecure("type") == "sink":
                 detectors[det.id] = det.lane
     timeline = collections.defaultdict(list)
     with open(options.csvfile) as f:
