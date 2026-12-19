@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<network version="100">
+    <links>
+        <link no="1" name="west_in"/>
+        <link no="2" name="south_in"/>
+        <link no="3" name="east_out"/>
+        <link no="4" name="north_out"/>
+        <link no="101" name="c_1_3">
+            <fromLinkEndPt lane="1 1"/>
+            <toLinkEndPt lane="3 1"/>
+        </link>
+        <link no="102" name="c_1_4">
+            <fromLinkEndPt lane="1 2"/>
+            <toLinkEndPt lane="4 1"/>
+        </link>
+    </links>
+    <signalControllers>
+        <signalController no="1" progNo="1" supplyFile2="sc1.sig">
+            <signalGroups>
+                <signalGroup no="1" name="west"/>
+                <signalGroup no="2" name="south"/>
+                <signalGroup no="3" name="unused"/>
+            </signalGroups>
+        </signalController>
+        <signalController no="99" progNo="1" supplyFile2="">
+            <signalGroups>
+                <signalGroup no="1" name="unmapped"/>
+            </signalGroups>
+        </signalController>
+    </signalControllers>
+    <signalHeads>
+        <signalHead no="1" sg="1 1" lane="1 1"/>
+        <signalHead no="2" sg="1 1" lane="1 2"/>
+        <signalHead no="3" sg="1 2" lane="2 1"/>
+    </signalHeads>
+</network>

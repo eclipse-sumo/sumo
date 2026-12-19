@@ -7,6 +7,9 @@ vissim_parseRoutes
 OSM
 MATSim
 
+# tls_vissimXML2SUMOnet_update.py
+tls_vissimXML2SUMOnet_update
+
 # tools for importing GTFS data
 GTFS
 dxf
