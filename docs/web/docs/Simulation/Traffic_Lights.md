@@ -372,6 +372,10 @@ Several optional parameters can be used to control the behavior of actuated traf
 (within maxDur limit)
 - **detector-gap**: determines the time distance between the (automatically generated) detector and the stop line in seconds (at
 each lanes maximum speed).
+- **detector-keep-turn-lane** keeps generated detectors downstream of a road fork or the start of an added turn lane when set to `true`.
+  This lets the detector distinguish vehicles that approach the signal from vehicles that take a different branch.
+  When the split limits placement to a lane shorter than the requested detector length, the detector covers that lane.
+  The default is `false`, which allows placement farther upstream when the other placement rules permit it.
 - **passing-time**: estimates the headway between vehicles when passing the stop line. This sets an upper bound on the distance between detector and stop line according to the formula `(minDur / passingTime + 0.5) * 7.5`. The intent of this bound is to allow all vehicles between the detector and the stop line to pass the intersection within the minDur time. A warning will be issued if the minDur gives insufficient clearing time.
 - **linkMaxDur:X** (where X is a traffic light index): This sets an additional maximum duration criterion based on individual signals green duration rather than phase duration.
 - **linkMinDur:X** (where X is a traffic light index): This sets an additional minimum duration criterion based on individual signals green duration rather than phase duration.

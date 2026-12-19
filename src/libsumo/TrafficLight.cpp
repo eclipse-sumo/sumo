@@ -23,6 +23,7 @@
 #include <config.h>
 
 #include <utils/common/StringUtils.h>
+#include <utils/common/UtilExceptions.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSNet.h>
@@ -958,7 +959,11 @@ TrafficLight::setParameter(const std::string& tlsID, const std::string& paramNam
     if (StringUtils::startsWith(paramName, "NEMA.") && tll->getLogicType() != TrafficLightType::NEMA) {
         throw TraCIException("'" + tlsID + "' is not a NEMA controller");
     }
-    tll->setParameter(paramName, value);
+    try {
+        tll->setParameter(paramName, value);
+    } catch (const InvalidArgument& e) {
+        throw TraCIException(e.what());
+    }
 }
 
 LIBSUMO_SUBSCRIPTION_IMPLEMENTATION(TrafficLight, TL)
