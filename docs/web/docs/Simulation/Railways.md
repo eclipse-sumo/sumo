@@ -483,7 +483,7 @@ The following is an example definition for joining two trains:
 ```
 
 !!! caution
-    if the joined train is in the front and covers multiple edges, then these must all match the route of the continuing train. Also the joining train should have the join-stop on the last edge of its route.
+    if the joined train is in the front and covers multiple edges, then these must all match the route of the continuing train. For route-file definitions, the joining train must have its join stop on its arrival edge. The arrival edge defaults to the last edge of the route.
 
 # Rail Signal Behavior
 

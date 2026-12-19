@@ -123,6 +123,9 @@ MSVehicleControl::initVehicle(MSBaseVehicle* built, const bool ignoreStopErrors,
         built->initDevices();
         if (source != VehicleDefinitionSource::STATE) {
             built->addStops(ignoreStopErrors, nullptr, addRouteStops);
+            if (source == VehicleDefinitionSource::ROUTEFILE && !MSGlobals::gUseMesoSim) {
+                built->validateRouteFileJoinStops(ignoreStopErrors);
+            }
         }
     } catch (ProcessError&) {
         delete built;
