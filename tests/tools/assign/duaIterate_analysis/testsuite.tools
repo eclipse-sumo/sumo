@@ -1,2 +1,6 @@
 simple
 matplotlib
+nested_tripinfo
+
+# analyze alternative route cost distributions and variance threshold (#1337)
+alt_costs
