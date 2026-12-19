@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11T17:29:49.713155+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="nodes.nod.xml"/>
+        <edge-files value="edges.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="input_net.net.xml"/>
+    </output>
+
+</netconvertConfiguration>
+-->
+
+<!-- Generated with four 200 m straight rail edges at 20 m/s and five evenly spaced nodes. -->
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,800.00,0.00" origBoundary="0.00,0.00,800.00,0.00" projParameter="!"/>
+
+    <edge id=":n1_0" function="internal">
+        <lane id=":n1_0_0" index="0" allow="rail" speed="20.00" length="0.10" shape="200.00,-1.60 200.00,-1.60"/>
+    </edge>
+    <edge id=":n2_0" function="internal">
+        <lane id=":n2_0_0" index="0" allow="rail" speed="20.00" length="0.10" shape="400.00,-1.60 400.00,-1.60"/>
+    </edge>
+    <edge id=":n3_0" function="internal">
+        <lane id=":n3_0_0" index="0" allow="rail" speed="20.00" length="0.10" shape="600.00,-1.60 600.00,-1.60"/>
+    </edge>
+
+    <edge id="a" from="n0" to="n1" priority="-1">
+        <lane id="a_0" index="0" allow="rail" speed="20.00" length="200.00" shape="0.00,-1.60 200.00,-1.60"/>
+    </edge>
+    <edge id="b" from="n1" to="n2" priority="-1">
+        <lane id="b_0" index="0" allow="rail" speed="20.00" length="200.00" shape="200.00,-1.60 400.00,-1.60"/>
+    </edge>
+    <edge id="c" from="n2" to="n3" priority="-1">
+        <lane id="c_0" index="0" allow="rail" speed="20.00" length="200.00" shape="400.00,-1.60 600.00,-1.60"/>
+    </edge>
+    <edge id="d" from="n3" to="n4" priority="-1">
+        <lane id="d_0" index="0" allow="rail" speed="20.00" length="200.00" shape="600.00,-1.60 800.00,-1.60"/>
+    </edge>
+
+    <junction id="n0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
+    <junction id="n1" type="priority" x="200.00" y="0.00" incLanes="a_0" intLanes=":n1_0_0" shape="200.00,0.00 200.00,-3.20 200.00,0.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="n2" type="priority" x="400.00" y="0.00" incLanes="b_0" intLanes=":n2_0_0" shape="400.00,0.00 400.00,-3.20 400.00,0.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="n3" type="priority" x="600.00" y="0.00" incLanes="c_0" intLanes=":n3_0_0" shape="600.00,0.00 600.00,-3.20 600.00,0.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="n4" type="dead_end" x="800.00" y="0.00" incLanes="d_0" intLanes="" shape="800.00,-3.20 800.00,0.00"/>
+
+    <connection from="a" to="b" fromLane="0" toLane="0" via=":n1_0_0" dir="s" state="M"/>
+    <connection from="b" to="c" fromLane="0" toLane="0" via=":n2_0_0" dir="s" state="M"/>
+    <connection from="c" to="d" fromLane="0" toLane="0" via=":n3_0_0" dir="s" state="M"/>
+
+    <connection from=":n1_0" to="b" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":n2_0" to="c" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":n3_0" to="d" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
