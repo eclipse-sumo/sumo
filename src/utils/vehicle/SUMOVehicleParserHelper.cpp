@@ -1348,6 +1348,30 @@ SUMOVehicleParserHelper::parseCFMParams(SUMOVTypeParameter* into, const SumoXMLT
 }
 
 
+void
+SUMOVehicleParserHelper::warnIgnoredCFMAttributes(const SUMOVTypeParameter& type, const SUMOSAXAttributes& attrs, const bool nestedCFM) {
+    const auto& models = getAllowedCFModelAttrs();
+    const auto& allCFAttrs = models.at(SUMO_TAG_NOTHING);
+    const auto& allowed = models.at(type.cfModel);
+    const auto names = attrs.getAttributeNames();
+    // SAX may expose the same local name for a qualified and an unqualified attribute.
+    const std::set<std::string> uniqueNames(names.begin(), names.end());
+    for (const std::string& name : uniqueNames) {
+        if (!SUMOXMLDefinitions::Attrs.hasString(name)) {
+            if (name != "xmlns" && name.find(':') == std::string::npos && attrs.hasAttribute(name)) {
+                WRITE_WARNINGF(TL("Ignoring unknown attribute '%' in vType '%'."), name, type.id);
+            }
+        } else {
+            const SumoXMLAttr attr = static_cast<SumoXMLAttr>(SUMOXMLDefinitions::Attrs.get(name));
+            if ((nestedCFM || allCFAttrs.count(attr) != 0) && allowed.count(attr) == 0 && attrs.hasAttribute(attr)) {
+                WRITE_WARNINGF(TL("Ignoring attribute '%' for car-following model '%' in vType '%'."),
+                               name, SUMOXMLDefinitions::CarFollowModels.getString(type.cfModel), type.id);
+            }
+        }
+    }
+}
+
+
 const SUMOVehicleParserHelper::CFAttrMap&
 SUMOVehicleParserHelper::getAllowedCFModelAttrs() {
     // init on first use
