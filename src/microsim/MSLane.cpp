@@ -3783,7 +3783,8 @@ MSLane::saveState(OutputDevice& out) {
                                     myEdge->getToJunction()->getType() == SumoXMLNodeType::RAIL_SIGNAL
                                     || myEdge->getToJunction()->getType() == SumoXMLNodeType::RAIL_CROSSING);
     // foes on the junction are judged by the approach information of the previous step
-    const bool saveApproaching = toRailJunction || isInternal();
+    // (in meso, the approach information was registered when the vehicle became queue leader)
+    const bool saveApproaching = toRailJunction || isInternal() || MSGlobals::gUseMesoSim;
     const bool hasVehicles = myVehicles.size() > 0;
     if (hasVehicles || (saveApproaching && hasApproaching())) {
         out.openTag(SUMO_TAG_LANE);
