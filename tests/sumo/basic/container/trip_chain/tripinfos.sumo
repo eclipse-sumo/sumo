@@ -44,7 +44,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <containerinfo id="container0" depart="0.00" type="DEFAULT_CONTAINERTYPE" duration="289.00" waitingTime="102.00" timeLoss="3.41" traveltime="167.00">
         <tranship depart="0.00" departPos="80.00" arrival="54.00" arrivalPos="55.00" duration="54.00" routeLength="75.00" maxSpeed="1.39"/>
         <transport waitingTime="102.00" vehicle="train0" depart="156.00" arrival="175.00" arrivalPos="60.00" duration="19.00" routeLength="190.08" timeLoss="1.53"/>
-        <tranship depart="175.00" departPos="60.00" arrival="226.00" arrivalPos="30.00" duration="51.00" routeLength="70.83" maxSpeed="1.39"/>
+        <tranship depart="175.00" departPos="60.00" arrival="226.00" arrivalPos="30.00" duration="51.00" routeLength="71.50" maxSpeed="1.39"/>
         <stop duration="20.00" arrival="246.00" arrivalPos="30.00" actType="waiting"/>
         <transport waitingTime="0.00" vehicle="car0" depart="246.00" arrival="289.00" arrivalPos="92.00" duration="43.00" routeLength="252.00" timeLoss="1.88"/>
     </containerinfo>

@@ -31,11 +31,11 @@
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSStoppingPlace.h>
-#include <microsim/transportables/MSPModel.h>
 #include <microsim/transportables/MSTransportableControl.h>
 #include <microsim/MSInsertionControl.h>
 #include <microsim/MSVehicle.h>
 #include <microsim/MSVehicleControl.h>
+#include "MSPModel_NonInteracting.h"
 #include "MSStageTranship.h"
 
 
@@ -89,12 +89,11 @@ MSStageTranship::proceed(MSNet* net, MSTransportable* transportable, SUMOTime no
 
 double
 MSStageTranship::getDistance() const {
-    if (myArrived >= 0) {
-        const SUMOTime duration = myArrived - myDeparted;
-        return mySpeed * STEPS2TIME(duration);
-    } else {
+    if (myArrived < 0) {
         return -1;
     }
+    const auto [begin, end] = MSPModel_NonInteracting::getTranshipEndpoints(*this);
+    return begin.distanceTo(end);
 }
 
 
@@ -124,7 +123,7 @@ MSStageTranship::routeOutput(const bool /*isPerson*/, OutputDevice& os, const bo
     }
     os.writeAttr(SUMO_ATTR_SPEED, mySpeed);
     if (withRouteLength) {
-        os.writeAttr("routeLength", mySpeed * STEPS2TIME(myArrived - myDeparted));
+        os.writeAttr("routeLength", getDistance());
     }
     if (withTiming) {
         os.writeAttr(SUMO_ATTR_STARTED, myDeparted >= 0 ? time2string(myDeparted) : "-1");

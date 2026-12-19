@@ -1,0 +1,2 @@
+--no-step-log --no-duration-log --net-file three_split.net.xml --route-files input_routes.rou.xml
+--precision 6 --tripinfo-output tripinfos.xml --vehroute-output vehroutes.xml --vehroute-output.route-length

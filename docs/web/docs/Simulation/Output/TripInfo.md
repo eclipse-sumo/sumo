@@ -185,7 +185,7 @@ The attributes within the stages have the following meaning:
 | `duration`    | (simulation) seconds | For walking and stopping, this is time spent in that stage. For a riding stage, this **only** is the time spent inside the vehicle.  (-1 if the stage did not start or the person did not enter the vehicle)    |
 | `actType`     | string               | The activity description of a stop                                                                                               |
 | `waitingTime` | (simulation) seconds | The time spent waiting for a vehicle                                                                                             |
-| `routeLength` | m | the distance traveled in that stage|
+| `routeLength` | m | The distance traveled in that stage. For `<tranship>`, this is the straight-line distance between the movement's endpoints. |
 | `timeLoss` | s | the time lost due to traveling at speed below the maximum speed in that stage. For a `<ride>` this is the timeLoss of the vehicle during the ride|
 | `maxSpeed` | s | the maximum speed permitted in that stage|
 

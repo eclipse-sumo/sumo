@@ -85,6 +85,14 @@ MSPModel_NonInteracting::remove(MSTransportableStateAdapter* state) {
     dynamic_cast<PState*>(state)->getCommand()->abortWalk();
 }
 
+std::pair<Position, Position>
+MSPModel_NonInteracting::getTranshipEndpoints(const MSStageMoving& stage) {
+    return {
+        stage.getEdgePosition(stage.getFromEdge(), stage.getDepartPos(), CState::LATERAL_OFFSET),
+        stage.getEdgePosition(stage.getEdges().back(), stage.getArrivalPos(), CState::LATERAL_OFFSET)
+    };
+}
+
 
 // ---------------------------------------------------------------------------
 // MSPModel_NonInteracting::MoveToNextEdge method definitions
@@ -248,10 +256,9 @@ MSPModel_NonInteracting::CState::computeDuration(const MSEdge* /* prev */, const
     myCurrentBeginPos = stage.getDepartPos();
     myCurrentEndPos = stage.getArrivalPos();
 
-    const MSLane* fromLane = stage.getFromEdge()->getLanes().front(); //the lane the container starts from during its tranship stage
-    myCurrentBeginPosition = stage.getLanePosition(fromLane, myCurrentBeginPos, LATERAL_OFFSET);
-    const MSLane* toLane = stage.getEdges().back()->getLanes().front(); //the lane the container ends during its tranship stage
-    myCurrentEndPosition = stage.getLanePosition(toLane, myCurrentEndPos, LATERAL_OFFSET);
+    const auto [begin, end] = getTranshipEndpoints(stage);
+    myCurrentBeginPosition = begin;
+    myCurrentEndPosition = end;
 
     myCurrentDuration = MAX2((SUMOTime)1, TIME2STEPS(fabs(myCurrentEndPosition.distanceTo(myCurrentBeginPosition)) / stage.getMaxSpeed()));
     return myCurrentDuration;
