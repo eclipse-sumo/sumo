@@ -1,0 +1,4 @@
+versions: 1.9.0 1.29.0+0002-d4c3b2a1 1.29.0+0010-a1b2c3d4
+non-negative CPU time: True
+zero repeats rejected: True
+failed simulation rejected: True
