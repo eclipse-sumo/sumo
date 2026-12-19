@@ -65,13 +65,8 @@ public:
     ~GUITriggeredRerouter();
 
 
-    /** @brief Called when a closing tag occurs
-     *
-     * @param[in] element ID of the currently opened element
-     * @exception ProcessError If something fails
-     * @see GenericSAXHandler::myEndElement
-     */
-    void myEndElement(int element) override;
+    /// @brief Complete the interval and add the closure and route visualizations
+    void parseEndElement(int element, RerouteInterval& interval) override;
 
     /// @name inherited from GUIGlObject
     //@{
