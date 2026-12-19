@@ -318,6 +318,14 @@ client version and SUMO version match. When using SUMO version 1.0.0 or larger y
 
   There is probably a library missing. Try to use https://github.com/lucasg/Dependencies to analyze _libsumo.pyd and find out which one it is.
 
+### Why do libsumo and PyArrow fail to import together on Windows?
+
+Either import order can fail at the second import with `The specified procedure could not be found` if the packages use different Arrow DLLs. With both packages installed, import `libsumo` first in a fresh Python process to see the warning when the Arrow major or minor versions differ. See [issue #17324](https://github.com/eclipse-sumo/sumo/issues/17324).
+
+Try a PyArrow release built against the same Arrow version as libsumo. Start a fresh process and import the PyArrow modules your application uses, such as `pyarrow.dataset`, before importing `libsumo`. Then test your workflow.
+
+If your application requires an incompatible PyArrow release, use the [Python TraCI client](TraCI/Interfacing_TraCI_from_Python.md) to run SUMO in a separate process. Unset `LIBSUMO_AS_TRACI` so that importing `traci` uses the TraCI client.
+
 ## Features
 
 ### Does SUMO support traffic within the junctions?
