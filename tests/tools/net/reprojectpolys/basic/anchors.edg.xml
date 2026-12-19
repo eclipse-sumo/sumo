@@ -1,0 +1,4 @@
+<edges>
+    <edge id="east" from="j0" to="j1"/>
+    <edge id="north" from="j0" to="j2"/>
+</edges>
