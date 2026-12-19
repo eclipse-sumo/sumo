@@ -292,7 +292,7 @@ class PlatoonManager(traci.StepListener):
 
             # check if there is a new, connected leader and if so, verify if this leader
             # has sufficient edges in common with the ego vehicle
-            if veh.state.leaderInfo is not None:
+            if veh.state.leaderInfo and self._isConnected(veh.state.leaderInfo[0]):
                 noLeader = True
                 leaderID = veh.state.leaderInfo[0]
                 # check if old leader, if any...
@@ -301,7 +301,7 @@ class PlatoonManager(traci.StepListener):
                         # this is the current leader, just keep it
                         noLeader = False
                 # check if leaderID could be  a new leader
-                if self._isConnected(leaderID) & noLeader:
+                if noLeader:
                     # new potential, connected  leader
                     # check if this leader has enough route in common with ego
                     egoRoute = traci.vehicle.getRoute(veh.getID())
@@ -334,31 +334,33 @@ class PlatoonManager(traci.StepListener):
                 if noLeader:
                     # print '  set no leader'
                     veh.state.leader = None
-                    veh.state.connectedVehicleAhead = False
+                    veh.state.connectedVehicleAhead = None
                     veh.state.leaderInfo = None
                     continue
 
-            if veh.state.leaderInfo is None:
+            if not veh.state.leaderInfo or not veh.state.leaderInfo[0]:
                 veh.state.leader = None
+                veh.state.leaderInfo = None
+                veh.state.connectedVehicleAhead = None
                 continue
 
             if veh.state.leader is None or veh.state.leader.getID() != veh.state.leaderInfo[0]:
                 if self._isConnected(veh.state.leaderInfo[0]):
                     veh.state.leader = self._connectedVehicles[veh.state.leaderInfo[0]]
-                    veh.state.connectedVehicleAhead = True
+                    veh.state.connectedVehicleAhead = veh.state.leader
                 else:
                     # leader is not connected -> check whether a connected vehicle is located further downstream
                     veh.state.leader = None
-                    veh.state.connectedVehicleAhead = False
+                    veh.state.connectedVehicleAhead = None
                     vehAheadID = veh.state.leaderInfo[0]
                     dist = veh.state.leaderInfo[1] + traci.vehicle.getLength(vehAheadID)
                     while dist < self._catchupDist:
                         nextLeaderInfo = traci.vehicle.getLeader(vehAheadID, self._catchupDist - dist)
-                        if nextLeaderInfo is None:
+                        if not nextLeaderInfo or not nextLeaderInfo[0]:
                             break
                         vehAheadID = nextLeaderInfo[0]
                         if self._isConnected(vehAheadID):
-                            veh.state.connectedVehicleAhead = True
+                            veh.state.connectedVehicleAhead = self._connectedVehicles[vehAheadID]
                             if rp.VERBOSITY >= 4:
                                 report("Found connected vehicle '%s' downstream of vehicle '%s' (at distance %s)" %
                                        (vehAheadID, veh.getID(), dist + nextLeaderInfo[1]))
@@ -469,7 +471,9 @@ class PlatoonManager(traci.StepListener):
                 if veh.splitConditions():
                     # eventually increase isolation time
                     timeUntilSplit = veh.splitCountDown(self._timeSinceLastControl)
-                    if timeUntilSplit <= 0:
+                    # An unmanaged vehicle between this member and its predecessor triggers an immediate split.
+                    cutIn = veh.state.leader is None and veh.state.connectedVehicleAhead is pltn[ix]
+                    if cutIn or timeUntilSplit <= 0:
                         splitIndices.append(ix + 1)
             # try to split at the collected splitIndices
             for ix in reversed(splitIndices):
