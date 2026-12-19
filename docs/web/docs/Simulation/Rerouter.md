@@ -489,6 +489,28 @@ The value of *accelTimeLossFast* is non-zero, only if the faster train reaches t
 </rerouter>
 ```
 
+Alternatively, all stopping places sharing the same `name` attribute can be selected with a single element:
+
+```xml
+<rerouter>
+   <interval begin="<BEGIN_TIME>" end="<END_TIME>">
+      <stationReroute name="Central"/>
+   </interval>
+</rerouter>
+```
+
+The attributes used within `<stationReroute>` definitions are:
+
+| Attribute Name | Value Type | Description |
+| -------------- | ---------- | ----------- |
+| id | stoppingPlace id (string) | The id of a candidate stopping place. Required unless `name` is set. |
+| name | string | Selects all stopping places carrying this `name` attribute as mutually alternative tracks. |
+| minSaving | float | Minimum priority-weighted time saving in seconds required to switch tracks (default `60`). |
+| priority | float | Optional preference value for choosing among conflict-free alternatives (default `0`, higher is preferred). |
+| distance | float | Maximum upstream lookback distance in meters for detecting conflicting trains (default unlimited). |
+
+When a train enters the rerouter edge, SUMO evaluates conflicts on the scheduled stopping place and on every eligible alternative stopping place within the same station group. Alternative tracks that disallow the train vehicle class, are shorter than the train length (using `parkingLength` when set), are unreachable within the braking distance, or exceed the maximum route detour (`stationReroute.maxDetour`, default `1000` m) are excluded. Conflicts on alternative tracks include all trains passing the stop edge or its bidirectional opposite edge regardless of stopping. Gains and losses of all affected trains are weighted by the [generic param](GenericParameters.md) `key="stationReroute.prio"` on the vehicle or its `vType` (default `1`). Among alternatives whose weighted net saving meets `minSaving`, SUMO chooses the one maximizing conflict time savings, breaking ties by `priority` and then by proximity to the original stop and route.
+
 # Vehicle Behavior when closing a street
 The interaction of vehicles with reroutes is complex and depends on many
 different factors. Below we give a description of each of the factors and then
