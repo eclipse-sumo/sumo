@@ -1,0 +1,16 @@
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <node id="A0" x="-59.09" y="-10.42" type="priority"/>
+    <node id="A1" x="59.09" y="10.42" type="priority"/>
+    <node id="B0" x="840.58" y="358.35" type="priority"/>
+    <node id="B1" x="959.42" y="341.65" type="priority"/>
+    <node id="C0" x="1840.33" y="373.73" type="priority"/>
+    <node id="C1" x="1959.67" y="386.27" type="priority"/>
+    <node id="E0" x="640.45" y="-312.69" type="priority"/>
+    <node id="E1" x="759.55" y="-327.31" type="priority"/>
+    <node id="D0" x="2740.74" y="20.61" type="priority"/>
+    <node id="D1" x="2859.26" y="39.39" type="priority"/>
+    <node id="F0" x="3652.72" y="913.06" type="priority"/>
+    <node id="F1" x="3747.28" y="986.94" type="priority"/>
+    <node id="G0" x="4662.24" y="1803.37" type="priority"/>
+    <node id="G1" x="4737.76" y="1896.63" type="priority"/>
+</nodes>

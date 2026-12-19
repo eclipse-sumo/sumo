@@ -248,6 +248,9 @@ python tools/net/abstractRail.py -n input_net.net.xml --stop-file input_addition
 - **--filter-regions**: Only convert the given list of regions and delete everything else
 - **--keep-all**: When filtering regions, keep all other regions at their old geometry. This may be used to build region-specific patch files than can the combined to patch larger parts of the network**
 - **--horizontal**: The abstract network is aligned on the horizontal
+- **--optimize-regions**: Optimize the orientations and center positions of split regions by rounding angles, aligning adjacent same-angle regions, and compacting inter-region spacing
+- **--region-angle**: Angle step in degrees for rounding region orientations when **--optimize-regions** is set (default 45; 0 disables angle rounding)
+- **--region-spacing**: Minimum target spacing between adjacent regions in m when **--optimize-regions** is set (default 100)
 - **--track-offset**: Define the offset between parallel tracks in m (default 20)
 - **--skip-building**: Only create patch files but do not assemble the new network
 - **--skip**: creates a region file (taz) from the stop-file, optionally splits network edges to ensure that each edge belongs to a single station
