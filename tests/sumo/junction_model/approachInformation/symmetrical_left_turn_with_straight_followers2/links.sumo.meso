@@ -135,8 +135,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <link from=":C_1_0" via="" to="CS_0">
             <approaching id="NS" impatience="0.0000" arrivalTime="9.678" leaveTime="10.038" arrivalSpeed="13.8900" arrivalSpeedBraking="13.8900" leaveSpeed="13.8900" willPass="1"/>
         </link>
+        <link from=":C_2_0" via=":C_12_0" to="CE_0">
+            <approaching id="NE" impatience="0.0118" arrivalTime="9.295" leaveTime="11.737" arrivalSpeed="0.0000" arrivalSpeedBraking="0.0000" leaveSpeed="13.8900" willPass="1"/>
+        </link>
         <link from=":C_7_0" via="" to="CN_0">
             <approaching id="SN" impatience="0.0000" arrivalTime="9.915" leaveTime="10.275" arrivalSpeed="13.8900" arrivalSpeedBraking="13.8900" leaveSpeed="13.8900" willPass="1"/>
+        </link>
+        <link from=":C_8_0" via=":C_13_0" to="CW_0">
+            <approaching id="SW" impatience="0.0092" arrivalTime="9.062" leaveTime="11.504" arrivalSpeed="0.0000" arrivalSpeedBraking="0.0000" leaveSpeed="13.8900" willPass="1"/>
         </link>
     </timestep>
     <timestep id="10.0000"/>

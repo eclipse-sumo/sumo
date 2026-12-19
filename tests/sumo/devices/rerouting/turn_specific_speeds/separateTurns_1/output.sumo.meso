@@ -16,9 +16,9 @@ Vehicles:
 Statistics (avg of 600):
  RouteLength: 651.95
  Speed: 11.15
- Duration: 148.15
+ Duration: 148.16
  WaitingTime: 6.84
- TimeLoss: 100.50
- DepartDelay: 120.13
+ TimeLoss: 100.51
+ DepartDelay: 120.15
 DijkstraRouter answered 306 queries and explored 8.23 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).

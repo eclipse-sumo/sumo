@@ -1,6 +1,9 @@
 # test state saving with persons
 persons
 
+# preserve junction clearance on mesoscopic state reload
+meso_foe_clearance
+
 # railway specific tests
 rail
 
