@@ -57,18 +57,18 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="6_0" index="0" speed="13.90" length="136.38" shape="59.02,-0.00 50.40,26.58 24.36,106.66 18.49,124.65"/>
     </edge>
 
-    <junction id="100789693" type="dead_end" x="87.12" y="129.44" incLanes="2_0" intLanes="" shape="87.16,127.84 87.08,131.04"/>
-    <junction id="100793948" type="dead_end" x="199.66" y="154.01" incLanes="" intLanes="" shape="199.73,152.41 199.59,155.61"/>
-    <junction id="100793962" type="dead_end" x="59.02" y="0.00" incLanes="" intLanes="" shape="57.50,-0.49 60.54,0.49"/>
-    <junction id="409851820" type="priority" x="0.37" y="129.46" incLanes="5_0" intLanes="" shape="0.21,129.40 0.57,126.22 0.95,132.36 -0.95,129.78 -1.00,129.83 -0.78,129.70 -0.47,129.55 -0.12,129.43">
+    <junction id="100789693" type="dead_end" x="87.12" y="129.44" incLanes="2_0" shape="87.16,127.84 87.08,131.04"/>
+    <junction id="100793948" type="dead_end" x="199.66" y="154.01" incLanes="" shape="199.73,152.41 199.59,155.61"/>
+    <junction id="100793962" type="dead_end" x="59.02" y="0.00" incLanes="" shape="57.50,-0.49 60.54,0.49"/>
+    <junction id="409851820" type="priority" x="0.37" y="129.46" incLanes="5_0" shape="0.21,129.40 0.57,126.22 0.95,132.36 -0.95,129.78 -1.00,129.83 -0.78,129.70 -0.47,129.55 -0.12,129.43">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="C" type="priority" x="15.66" y="133.36" incLanes="1_0 3_0" intLanes="" shape="22.62,137.45 22.41,129.86 19.64,126.20 16.60,125.22 10.70,130.54 10.17,133.71 12.83,134.52 14.75,135.26 16.33,135.93 17.92,136.52 19.89,137.03">
+    <junction id="C" type="priority" x="15.66" y="133.36" incLanes="1_0 3_0" shape="22.62,137.45 22.41,129.86 19.64,126.20 16.60,125.22 10.70,130.54 10.17,133.71 12.83,134.52 14.75,135.26 16.33,135.93 17.92,136.52 19.89,137.03">
         <request index="0" response="000" foes="100"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="001" foes="001"/>
     </junction>
-    <junction id="S" type="priority" x="16.84" y="129.69" incLanes="6_0 4_0" intLanes="" shape="20.01,125.14 16.97,124.15 15.76,126.20 14.88,126.87 13.81,127.30 12.55,127.48 11.11,127.42 10.75,130.60 13.50,134.87 16.54,135.85">
+    <junction id="S" type="priority" x="16.84" y="129.69" incLanes="6_0 4_0" shape="20.01,125.14 16.97,124.15 15.76,126.20 14.88,126.87 13.81,127.30 12.55,127.48 11.11,127.42 10.75,130.60 13.50,134.87 16.54,135.85">
         <request index="0" response="00" foes="10"/>
         <request index="1" response="01" foes="01"/>
     </junction>

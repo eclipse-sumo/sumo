@@ -51,17 +51,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="osgb4000000025305634_1" index="1" speed="13.40" length="297.43" shape="38.14,205.03 42.57,197.28 53.52,172.40 70.47,126.52 78.44,95.63 80.45,86.60 83.48,76.50 88.15,63.57 90.45,56.59 93.44,41.63 96.51,30.39 101.65,21.14 111.56,7.27 112.45,4.59 113.05,1.60 111.48,1.60 108.92,3.31 105.08,6.19 104.40,6.94 81.80,25.75"/>
     </edge>
 
-    <junction id="osgb4000000025275959" type="priority" x="79.00" y="26.00" incLanes="osgb4000000025305634_0 osgb4000000025305634_1" intLanes="" shape="84.79,29.36 80.78,24.52 79.61,25.54 79.25,25.96 78.99,26.45 78.77,27.07 78.55,27.92">
+    <junction id="osgb4000000025275959" type="priority" x="79.00" y="26.00" incLanes="osgb4000000025305634_0 osgb4000000025305634_1" shape="84.79,29.36 80.78,24.52 79.61,25.54 79.25,25.96 78.99,26.45 78.77,27.07 78.55,27.92">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="osgb4000000025275970" type="priority" x="20.00" y="230.00" incLanes="osgb4000000025305632_0 osgb4000000025305632_1" intLanes="" shape="39.23,206.35 34.87,201.07 27.47,229.10 21.73,226.23 18.14,233.71 23.87,236.57">
+    <junction id="osgb4000000025275970" type="priority" x="20.00" y="230.00" incLanes="osgb4000000025305632_0 osgb4000000025305632_1" shape="39.23,206.35 34.87,201.07 27.47,229.10 21.73,226.23 18.14,233.71 23.87,236.57">
         <request index="0" response="0000" foes="0000"/>
         <request index="1" response="0000" foes="0000"/>
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0000" foes="0000"/>
     </junction>
-    <junction id="osgb4000000025275978" type="dead_end" x="3.00" y="351.00" incLanes="osgb4000000025305633_0 osgb4000000025305633_1" intLanes="" shape="9.07,353.02 3.00,351.00"/>
+    <junction id="osgb4000000025275978" type="dead_end" x="3.00" y="351.00" incLanes="osgb4000000025305633_0 osgb4000000025305633_1" shape="9.07,353.02 3.00,351.00"/>
 
     <connection from="osgb4000000025305632" to="osgb4000000025305634" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from="osgb4000000025305632" to="osgb4000000025305634" fromLane="0" toLane="1" dir="r" state="M"/>

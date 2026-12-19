@@ -80,11 +80,11 @@
         <lane id="E2_0" index="0" speed="13.89" length="50.00" shape="0.00,-1.60 50.00,-1.60"/>
     </edge>
 
-    <junction id="J0" type="dead_end" x="0.00" y="40.00" incLanes="-E1_0" intLanes="" shape="0.00,40.00 0.00,41.00 0.00,40.00"/>
-    <junction id="J1" type="dead_end" x="50.00" y="40.00" incLanes="E1_0" intLanes="" shape="50.00,40.00 50.00,39.00 50.00,40.00"/>
-    <junction id="J2" type="dead_end" x="0.00" y="0.00" incLanes="-E2_0" intLanes="" shape="0.00,0.00 0.00,3.20 0.00,0.00"/>
-    <junction id="J3" type="dead_end" x="50.00" y="0.00" incLanes="E2_0" intLanes="" shape="50.00,0.00 50.00,-3.20 50.00,0.00"/>
-    <junction id="gneJ0" type="dead_end" x="0.00" y="20.00" incLanes="-E0_0" intLanes="" shape="0.00,20.00 0.00,23.20 0.00,20.00"/>
-    <junction id="gneJ1" type="dead_end" x="50.00" y="20.00" incLanes="E0_0" intLanes="" shape="50.00,20.00 50.00,16.80 50.00,20.00"/>
+    <junction id="J0" type="dead_end" x="0.00" y="40.00" incLanes="-E1_0" shape="0.00,40.00 0.00,41.00 0.00,40.00"/>
+    <junction id="J1" type="dead_end" x="50.00" y="40.00" incLanes="E1_0" shape="50.00,40.00 50.00,39.00 50.00,40.00"/>
+    <junction id="J2" type="dead_end" x="0.00" y="0.00" incLanes="-E2_0" shape="0.00,0.00 0.00,3.20 0.00,0.00"/>
+    <junction id="J3" type="dead_end" x="50.00" y="0.00" incLanes="E2_0" shape="50.00,0.00 50.00,-3.20 50.00,0.00"/>
+    <junction id="gneJ0" type="dead_end" x="0.00" y="20.00" incLanes="-E0_0" shape="0.00,20.00 0.00,23.20 0.00,20.00"/>
+    <junction id="gneJ1" type="dead_end" x="50.00" y="20.00" incLanes="E0_0" shape="50.00,20.00 50.00,16.80 50.00,20.00"/>
 
 </net>

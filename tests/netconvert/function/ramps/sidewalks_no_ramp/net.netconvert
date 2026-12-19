@@ -67,25 +67,25 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="s4_2" index="2" speed="30.00" length="500.00" shape="500.00,1.60 0.00,1.60"/>
     </edge>
 
-    <junction id="1" type="dead_end" x="0.00" y="0.00" incLanes="s4_0 s4_1 s4_2" intLanes="" shape="0.00,9.60 0.00,0.00"/>
-    <junction id="2" type="priority" x="500.00" y="0.00" incLanes="s3_0 s3_1 s3_2" intLanes="" shape="500.00,9.60 500.00,0.00 500.00,9.60">
+    <junction id="1" type="dead_end" x="0.00" y="0.00" incLanes="s4_0 s4_1 s4_2" shape="0.00,9.60 0.00,0.00"/>
+    <junction id="2" type="priority" x="500.00" y="0.00" incLanes="s3_0 s3_1 s3_2" shape="500.00,9.60 500.00,0.00 500.00,9.60">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="3" type="priority" x="1000.00" y="0.00" incLanes="s2_0 s2_1 s2_2" intLanes="" shape="1000.00,9.60 1000.00,0.00 1000.00,9.60">
+    <junction id="3" type="priority" x="1000.00" y="0.00" incLanes="s2_0 s2_1 s2_2" shape="1000.00,9.60 1000.00,0.00 1000.00,9.60">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="4" type="priority" x="1500.00" y="0.00" incLanes="on_0 on_1 s1_0 s1_1 s1_2" intLanes="" shape="1530.95,15.80 1532.59,10.86 1532.80,9.60 1532.80,0.00 1508.36,0.00 1508.36,9.60 1513.33,9.80 1516.95,10.38 1519.88,11.31 1522.76,12.54 1526.23,14.05">
+    <junction id="4" type="priority" x="1500.00" y="0.00" incLanes="on_0 on_1 s1_0 s1_1 s1_2" shape="1530.95,15.80 1532.59,10.86 1532.80,9.60 1532.80,0.00 1508.36,0.00 1508.36,9.60 1513.33,9.80 1516.95,10.38 1519.88,11.31 1522.76,12.54 1526.23,14.05">
         <request index="0" response="1110" foes="1110"/>
         <request index="1" response="0000" foes="0001"/>
         <request index="2" response="0000" foes="0001"/>
         <request index="3" response="0000" foes="0001"/>
     </junction>
-    <junction id="4a" type="dead_end" x="1800.00" y="100.00" incLanes="" intLanes="" shape="1800.00,100.00 1798.36,104.93"/>
-    <junction id="5" type="dead_end" x="2000.00" y="0.00" incLanes="" intLanes="" shape="2000.00,0.00 2000.00,9.60"/>
+    <junction id="4a" type="dead_end" x="1800.00" y="100.00" incLanes="" shape="1800.00,100.00 1798.36,104.93"/>
+    <junction id="5" type="dead_end" x="2000.00" y="0.00" incLanes="" shape="2000.00,0.00 2000.00,9.60"/>
 
     <connection from="on" to="s2" fromLane="1" toLane="0" dir="s" state="m"/>
     <connection from="s1" to="s2" fromLane="0" toLane="0" dir="s" state="M"/>

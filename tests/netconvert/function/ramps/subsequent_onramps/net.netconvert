@@ -69,25 +69,25 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="69902841#3_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="227.37" shape="439.35,105.55 404.79,272.55 400.13,297.04"/>
     </edge>
 
-    <junction id="122280499" type="dead_end" x="440.92" y="105.87" incLanes="" intLanes="" shape="437.79,105.22 444.05,106.52"/>
-    <junction id="122375446" type="dead_end" x="0.00" y="242.36" incLanes="" intLanes="" shape="0.83,243.73 -0.83,240.99"/>
-    <junction id="122413289" type="priority" x="392.63" y="327.95" incLanes="69902841#3_0 69902841#3_1 13259376_0" intLanes="" shape="404.85,297.94 398.56,296.74 398.51,296.81 398.58,296.15 398.72,295.02 398.93,293.44 399.21,291.40 396.04,290.97 389.47,327.43 398.92,329.15">
+    <junction id="122280499" type="dead_end" x="440.92" y="105.87" incLanes="" shape="437.79,105.22 444.05,106.52"/>
+    <junction id="122375446" type="dead_end" x="0.00" y="242.36" incLanes="" shape="0.83,243.73 -0.83,240.99"/>
+    <junction id="122413289" type="priority" x="392.63" y="327.95" incLanes="69902841#3_0 69902841#3_1 13259376_0" shape="404.85,297.94 398.56,296.74 398.51,296.81 398.58,296.15 398.72,295.02 398.93,293.44 399.21,291.40 396.04,290.97 389.47,327.43 398.92,329.15">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="122415008" type="dead_end" x="416.66" y="0.00" incLanes="" intLanes="" shape="415.27,0.80 418.05,-0.80"/>
-    <junction id="2933620868" type="priority" x="371.58" y="425.77" incLanes="69902841#2_0 69902841#2_1 69902841#2_2 13254683_0" intLanes="" shape="383.47,414.03 374.03,412.31 373.83,412.29 370.63,412.14 370.46,414.93 370.23,416.99 369.93,418.68 369.54,420.35 369.05,422.37 368.45,425.12 380.98,427.73">
+    <junction id="122415008" type="dead_end" x="416.66" y="0.00" incLanes="" shape="415.27,0.80 418.05,-0.80"/>
+    <junction id="2933620868" type="priority" x="371.58" y="425.77" incLanes="69902841#2_0 69902841#2_1 69902841#2_2 13254683_0" shape="383.47,414.03 374.03,412.31 373.83,412.29 370.63,412.14 370.46,414.93 370.23,416.99 369.93,418.68 369.54,420.35 369.05,422.37 368.45,425.12 380.98,427.73">
         <request index="0" response="0000" foes="0000"/>
         <request index="1" response="0000" foes="0000"/>
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0000" foes="0000"/>
     </junction>
-    <junction id="69902841#1-AddedOnRampNode" type="priority" x="351.17" y="523.67" incLanes="69902841#1-AddedOnRampEdge_0 69902841#1-AddedOnRampEdge_1 69902841#1-AddedOnRampEdge_2 69902841#1-AddedOnRampEdge_3" intLanes="" shape="361.39,521.71 348.86,519.10 347.23,526.93 353.49,528.23 354.37,526.36 355.77,525.43 359.11,524.52 360.51,523.59">
+    <junction id="69902841#1-AddedOnRampNode" type="priority" x="351.17" y="523.67" incLanes="69902841#1-AddedOnRampEdge_0 69902841#1-AddedOnRampEdge_1 69902841#1-AddedOnRampEdge_2 69902841#1-AddedOnRampEdge_3" shape="361.39,521.71 348.86,519.10 347.23,526.93 353.49,528.23 354.37,526.36 355.77,525.43 359.11,524.52 360.51,523.59">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="837607525" type="dead_end" x="327.69" y="636.33" incLanes="69902841#1_0 69902841#1_1" intLanes="" shape="330.82,636.98 324.56,635.68"/>
+    <junction id="837607525" type="dead_end" x="327.69" y="636.33" incLanes="69902841#1_0 69902841#1_1" shape="330.82,636.98 324.56,635.68"/>
 
     <connection from="13254683" to="69902841#1-AddedOnRampEdge" fromLane="0" toLane="3" dir="s" state="M"/>
     <connection from="13259376" to="69902841#2" fromLane="0" toLane="2" dir="s" state="M"/>

@@ -70,32 +70,32 @@
         <lane id="d_0" index="0" speed="13.89" length="100.00" shape="200.00,-26.60 300.00,-26.60"/>
     </edge>
 
-    <junction id="a.230" type="priority" x="30.00" y="0.00" incLanes="a.70_0" intLanes="" shape="30.00,0.00 30.00,-3.20 30.00,0.00">
+    <junction id="a.230" type="priority" x="30.00" y="0.00" incLanes="a.70_0" shape="30.00,0.00 30.00,-3.20 30.00,0.00">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="a.270" type="priority" x="70.00" y="0.00" incLanes="a.230_0" intLanes="" shape="70.00,0.00 70.00,-3.20 70.00,0.00">
+    <junction id="a.270" type="priority" x="70.00" y="0.00" incLanes="a.230_0" shape="70.00,0.00 70.00,-3.20 70.00,0.00">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="a.30" type="priority" x="-170.00" y="0.00" incLanes="a_0" intLanes="" shape="-170.00,0.00 -170.00,-3.20 -170.00,0.00">
+    <junction id="a.30" type="priority" x="-170.00" y="0.00" incLanes="a_0" shape="-170.00,0.00 -170.00,-3.20 -170.00,0.00">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="a.430" type="priority" x="230.00" y="0.00" incLanes="a.270_0" intLanes="" shape="230.00,0.00 230.00,-3.20 230.00,0.00">
+    <junction id="a.430" type="priority" x="230.00" y="0.00" incLanes="a.270_0" shape="230.00,0.00 230.00,-3.20 230.00,0.00">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="a.470" type="priority" x="270.00" y="0.00" incLanes="a.430_0" intLanes="" shape="270.00,0.00 270.00,-3.20 270.00,0.00">
+    <junction id="a.470" type="priority" x="270.00" y="0.00" incLanes="a.430_0" shape="270.00,0.00 270.00,-3.20 270.00,0.00">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="a.70" type="priority" x="-130.00" y="0.00" incLanes="a.30_0" intLanes="" shape="-130.00,0.00 -130.00,-3.20 -130.00,0.00">
+    <junction id="a.70" type="priority" x="-130.00" y="0.00" incLanes="a.30_0" shape="-130.00,0.00 -130.00,-3.20 -130.00,0.00">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="gneJ0" type="dead_end" x="-200.00" y="0.00" incLanes="" intLanes="" shape="-200.00,0.00 -200.00,-3.20"/>
-    <junction id="gneJ1" type="dead_end" x="300.00" y="0.00" incLanes="a.470_0" intLanes="" shape="300.00,-3.20 300.00,0.00"/>
-    <junction id="gneJ2" type="dead_end" x="-200.00" y="-25.00" incLanes="" intLanes="" shape="-200.00,-25.00 -200.00,-28.20"/>
-    <junction id="gneJ3" type="dead_end" x="-100.00" y="-25.00" incLanes="b_0" intLanes="" shape="-100.00,-28.20 -100.00,-25.00"/>
-    <junction id="gneJ4" type="dead_end" x="200.00" y="-25.00" incLanes="" intLanes="" shape="200.00,-25.00 200.00,-28.20"/>
-    <junction id="gneJ5" type="dead_end" x="300.00" y="-25.00" incLanes="d_0" intLanes="" shape="300.00,-28.20 300.00,-25.00"/>
-    <junction id="gneJ6" type="dead_end" x="0.00" y="-25.00" incLanes="" intLanes="" shape="0.00,-25.00 0.00,-28.20"/>
-    <junction id="gneJ7" type="dead_end" x="100.00" y="-25.00" incLanes="c_0" intLanes="" shape="100.00,-28.20 100.00,-25.00"/>
+    <junction id="gneJ0" type="dead_end" x="-200.00" y="0.00" incLanes="" shape="-200.00,0.00 -200.00,-3.20"/>
+    <junction id="gneJ1" type="dead_end" x="300.00" y="0.00" incLanes="a.470_0" shape="300.00,-3.20 300.00,0.00"/>
+    <junction id="gneJ2" type="dead_end" x="-200.00" y="-25.00" incLanes="" shape="-200.00,-25.00 -200.00,-28.20"/>
+    <junction id="gneJ3" type="dead_end" x="-100.00" y="-25.00" incLanes="b_0" shape="-100.00,-28.20 -100.00,-25.00"/>
+    <junction id="gneJ4" type="dead_end" x="200.00" y="-25.00" incLanes="" shape="200.00,-25.00 200.00,-28.20"/>
+    <junction id="gneJ5" type="dead_end" x="300.00" y="-25.00" incLanes="d_0" shape="300.00,-28.20 300.00,-25.00"/>
+    <junction id="gneJ6" type="dead_end" x="0.00" y="-25.00" incLanes="" shape="0.00,-25.00 0.00,-28.20"/>
+    <junction id="gneJ7" type="dead_end" x="100.00" y="-25.00" incLanes="c_0" shape="100.00,-28.20 100.00,-25.00"/>
 
     <connection from="a" to="a.30" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="a.230" to="a.270" fromLane="0" toLane="0" dir="s" state="M"/>

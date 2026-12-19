@@ -309,124 +309,124 @@
         </lane>
     </edge>
 
-    <junction id="10994556244" type="rail_signal" x="2568.82" y="211.85" incLanes="26030949#0_0 -26030949#1_0" intLanes="" shape="2569.91,213.02 2567.73,210.68 2569.91,213.02">
+    <junction id="10994556244" type="rail_signal" x="2568.82" y="211.85" incLanes="26030949#0_0 -26030949#1_0" shape="2569.91,213.02 2567.73,210.68 2569.91,213.02">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
         <param key="railway:signal:direction" value="backward"/>
     </junction>
-    <junction id="10994707123" type="rail_signal" x="1333.76" y="1856.91" incLanes="4817146#0_0 -290389710_0" intLanes="" shape="1334.96,1857.96 1332.56,1855.86 1334.96,1857.96">
+    <junction id="10994707123" type="rail_signal" x="1333.76" y="1856.91" incLanes="4817146#0_0 -290389710_0" shape="1334.96,1857.96 1332.56,1855.86 1334.96,1857.96">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
         <param key="railway:signal:direction" value="backward"/>
     </junction>
-    <junction id="10994707134" type="rail_signal" x="1626.59" y="1405.11" incLanes="446868835#0_0 -446868835#1_0" intLanes="" shape="1627.94,1405.98 1625.25,1404.24 1627.94,1405.98">
+    <junction id="10994707134" type="rail_signal" x="1626.59" y="1405.11" incLanes="446868835#0_0 -446868835#1_0" shape="1627.94,1405.98 1625.25,1404.24 1627.94,1405.98">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
         <param key="railway:signal:direction" value="forward"/>
     </junction>
-    <junction id="10994707135" type="rail_signal" x="1610.58" y="1393.04" incLanes="-26289822#1_0 26289822#0_0" intLanes="" shape="1611.93,1393.91 1609.24,1392.17 1611.92,1393.91">
+    <junction id="10994707135" type="rail_signal" x="1610.58" y="1393.04" incLanes="-26289822#1_0 26289822#0_0" shape="1611.93,1393.91 1609.24,1392.17 1611.92,1393.91">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
         <param key="railway:signal:direction" value="backward"/>
     </junction>
-    <junction id="10994707144" type="rail_signal" x="1649.47" y="1369.59" incLanes="26030949#6_0 -15266289_0" intLanes="" shape="1650.82,1370.46 1648.13,1368.72 1650.81,1370.46">
+    <junction id="10994707144" type="rail_signal" x="1649.47" y="1369.59" incLanes="26030949#6_0 -15266289_0" shape="1650.82,1370.46 1648.13,1368.72 1650.81,1370.46">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
         <param key="railway:signal:direction" value="backward"/>
     </junction>
-    <junction id="10994707145" type="rail_signal" x="1643.48" y="1341.95" incLanes="-25916920#1_0 290392452_0" intLanes="" shape="1644.83,1342.82 1642.14,1341.08 1644.82,1342.82">
+    <junction id="10994707145" type="rail_signal" x="1643.48" y="1341.95" incLanes="-25916920#1_0 290392452_0" shape="1644.83,1342.82 1642.14,1341.08 1644.82,1342.82">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
         <param key="railway:signal:direction" value="forward"/>
     </junction>
-    <junction id="10994707146" type="rail_signal" x="1661.02" y="1351.65" incLanes="26030949#5_0 -26030949#6_0" intLanes="" shape="1662.37,1352.52 1659.68,1350.78 1662.37,1352.52">
+    <junction id="10994707146" type="rail_signal" x="1661.02" y="1351.65" incLanes="26030949#5_0 -26030949#6_0" shape="1662.37,1352.52 1659.68,1350.78 1662.37,1352.52">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
         <param key="railway:signal:direction" value="backward"/>
     </junction>
-    <junction id="10994707147" type="priority" x="1682.68" y="1318.02" incLanes="26030949#4_0 1183931786_0 -26030949#5_0" intLanes="" shape="1685.20,1317.07 1682.51,1315.34 1681.04,1316.88 1680.28,1317.15 1679.42,1317.28 1678.38,1317.38 1677.10,1317.59 1677.78,1320.72 1678.50,1320.68 1678.67,1320.80 1678.72,1321.00 1678.64,1321.29 1678.43,1321.66 1681.12,1323.40">
+    <junction id="10994707147" type="priority" x="1682.68" y="1318.02" incLanes="26030949#4_0 1183931786_0 -26030949#5_0" shape="1685.20,1317.07 1682.51,1315.34 1681.04,1316.88 1680.28,1317.15 1679.42,1317.28 1678.38,1317.38 1677.10,1317.59 1677.78,1320.72 1678.50,1320.68 1678.67,1320.80 1678.72,1321.00 1678.64,1321.29 1678.43,1321.66 1681.12,1323.40">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="100" foes="100"/>
         <request index="2" response="000" foes="010"/>
     </junction>
-    <junction id="10994707155" type="rail_signal" x="1681.30" y="1283.23" incLanes="-606800279#1_0 606800279#0_0" intLanes="" shape="1682.65,1284.10 1679.96,1282.36 1682.64,1284.10">
+    <junction id="10994707155" type="rail_signal" x="1681.30" y="1283.23" incLanes="-606800279#1_0 606800279#0_0" shape="1682.65,1284.10 1679.96,1282.36 1682.64,1284.10">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
         <param key="railway:signal:direction" value="backward"/>
     </junction>
-    <junction id="10994707156" type="rail_signal" x="1693.51" y="1301.20" incLanes="26030949#3_0 -26030949#4_0" intLanes="" shape="1694.81,1302.13 1692.31,1300.14 1692.21,1300.27 1692.16,1300.34">
+    <junction id="10994707156" type="rail_signal" x="1693.51" y="1301.20" incLanes="26030949#3_0 -26030949#4_0" shape="1694.81,1302.13 1692.31,1300.14 1692.21,1300.27 1692.16,1300.34">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
         <param key="railway:signal:direction" value="forward"/>
     </junction>
-    <junction id="10994707158" type="rail_signal" x="2539.50" y="239.06" incLanes="26030949#2_0 -26030949#3_0" intLanes="" shape="2540.68,240.15 2538.50,237.81 2538.37,237.93 2538.33,237.97 2538.29,238.02 2538.17,238.16">
+    <junction id="10994707158" type="rail_signal" x="2539.50" y="239.06" incLanes="26030949#2_0 -26030949#3_0" shape="2540.68,240.15 2538.50,237.81 2538.37,237.93 2538.33,237.97 2538.29,238.02 2538.17,238.16">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
         <param key="railway:signal:direction" value="backward"/>
     </junction>
-    <junction id="1286845016" type="rail_signal" x="2554.16" y="225.45" incLanes="26030949#1_0 -26030949#2_0" intLanes="" shape="2555.25,226.62 2553.07,224.28 2555.25,226.62">
+    <junction id="1286845016" type="rail_signal" x="2554.16" y="225.45" incLanes="26030949#1_0 -26030949#2_0" shape="2555.25,226.62 2553.07,224.28 2555.25,226.62">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
         <param key="railway:signal:direction" value="forward"/>
     </junction>
-    <junction id="1286845048" type="priority" x="1692.13" y="1266.42" incLanes="606800279#1_0" intLanes="" shape="1690.78,1265.55 1693.48,1267.29 1690.78,1265.55 1693.48,1267.29">
+    <junction id="1286845048" type="priority" x="1692.13" y="1266.42" incLanes="606800279#1_0" shape="1690.78,1265.55 1693.48,1267.29 1690.78,1265.55 1693.48,1267.29">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="1286845078" type="priority" x="2583.48" y="198.24" incLanes="-26030949#0_0" intLanes="" shape="2582.39,197.07 2584.57,199.41 2582.39,197.07 2584.57,199.41">
+    <junction id="1286845078" type="priority" x="2583.48" y="198.24" incLanes="-26030949#0_0" shape="2582.39,197.07 2584.57,199.41 2582.39,197.07 2584.57,199.41">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="2082772058" type="priority" x="1266.05" y="1903.99" incLanes="4817146#1_0 -42302184_0" intLanes="" shape="1270.01,1905.33 1269.80,1902.13 1267.39,1900.03 1266.05,1901.79 1265.42,1903.20 1265.50,1904.26 1266.29,1904.97 1267.80,1905.32">
+    <junction id="2082772058" type="priority" x="1266.05" y="1903.99" incLanes="4817146#1_0 -42302184_0" shape="1270.01,1905.33 1269.80,1902.13 1267.39,1900.03 1266.05,1901.79 1265.42,1903.20 1265.50,1904.26 1266.29,1904.97 1267.80,1905.32">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="252812900" type="priority" x="1305.54" y="1858.81" incLanes="290389709_0" intLanes="" shape="1304.34,1857.76 1306.74,1859.86 1304.34,1857.76 1306.74,1859.86">
+    <junction id="252812900" type="priority" x="1305.54" y="1858.81" incLanes="290389709_0" shape="1304.34,1857.76 1306.74,1859.86 1304.34,1857.76 1306.74,1859.86">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="284149548" type="priority" x="1621.83" y="1375.58" incLanes="-25916920#0_0 26289822#1_0" intLanes="" shape="1623.18,1376.45 1620.49,1374.71 1623.17,1376.45">
+    <junction id="284149548" type="priority" x="1621.83" y="1375.58" incLanes="-25916920#0_0 26289822#1_0" shape="1623.18,1376.45 1620.49,1374.71 1623.17,1376.45">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="284149553" type="priority" x="1615.77" y="1421.93" incLanes="446868835#1_0 -26027337_0 -26289773_0" intLanes="" shape="1618.29,1420.98 1615.59,1419.24 1614.63,1420.06 1613.84,1420.44 1612.83,1420.81 1611.62,1421.16 1610.19,1421.50 1610.87,1424.63 1611.59,1424.59 1611.76,1424.70 1611.81,1424.91 1611.73,1425.19 1611.52,1425.57 1614.21,1427.30">
+    <junction id="284149553" type="priority" x="1615.77" y="1421.93" incLanes="446868835#1_0 -26027337_0 -26289773_0" shape="1618.29,1420.98 1615.59,1419.24 1614.63,1420.06 1613.84,1420.44 1612.83,1420.81 1611.62,1421.16 1610.19,1421.50 1610.87,1424.63 1611.59,1424.59 1611.76,1424.70 1611.81,1424.91 1611.73,1425.19 1611.52,1425.57 1614.21,1427.30">
         <request index="0" response="0000" foes="0000"/>
         <request index="1" response="1000" foes="1000"/>
         <request index="2" response="1000" foes="1000"/>
         <request index="3" response="0000" foes="0110"/>
     </junction>
-    <junction id="284149554" type="priority" x="1588.12" y="1427.91" incLanes="26027337_0 -26289822#0_0 38145105_0" intLanes="" shape="1593.70,1428.34 1593.02,1425.21 1592.30,1425.25 1592.13,1425.14 1592.08,1424.93 1592.16,1424.65 1592.37,1424.27 1589.68,1422.54 1585.64,1429.07 1588.43,1430.63 1589.34,1429.79 1590.11,1429.40 1591.10,1429.03 1592.29,1428.68">
+    <junction id="284149554" type="priority" x="1588.12" y="1427.91" incLanes="26027337_0 -26289822#0_0 38145105_0" shape="1593.70,1428.34 1593.02,1425.21 1592.30,1425.25 1592.13,1425.14 1592.08,1424.93 1592.16,1424.65 1592.37,1424.27 1589.68,1422.54 1585.64,1429.07 1588.43,1430.63 1589.34,1429.79 1590.11,1429.40 1591.10,1429.03 1592.29,1428.68">
         <request index="0" response="0010" foes="0010"/>
         <request index="1" response="0000" foes="1001"/>
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0010" foes="0010"/>
     </junction>
-    <junction id="284149561" type="priority" x="1373.24" y="1811.74" incLanes="26027338_0 -38145105_0 26027335_0" intLanes="" shape="1372.00,1817.20 1375.20,1816.98 1374.87,1814.61 1374.75,1813.75 1374.78,1812.92 1375.03,1811.98 1375.60,1810.80 1372.81,1809.23 1371.45,1811.43 1370.88,1812.14 1370.26,1812.81 1369.50,1813.62 1368.51,1814.73 1370.92,1816.83 1371.48,1816.37 1371.68,1816.36 1371.84,1816.49 1371.95,1816.77">
+    <junction id="284149561" type="priority" x="1373.24" y="1811.74" incLanes="26027338_0 -38145105_0 26027335_0" shape="1372.00,1817.20 1375.20,1816.98 1374.87,1814.61 1374.75,1813.75 1374.78,1812.92 1375.03,1811.98 1375.60,1810.80 1372.81,1809.23 1371.45,1811.43 1370.88,1812.14 1370.26,1812.81 1369.50,1813.62 1368.51,1814.73 1370.92,1816.83 1371.48,1816.37 1371.68,1816.36 1371.84,1816.49 1371.95,1816.77">
         <request index="0" response="1100" foes="1100"/>
         <request index="1" response="0000" foes="0000"/>
         <request index="2" response="0000" foes="0001"/>
         <request index="3" response="0000" foes="0001"/>
     </junction>
-    <junction id="284149562" type="priority" x="1655.04" y="1324.01" incLanes="-606800279#0_0 25916920#1_0" intLanes="" shape="1660.62,1324.44 1659.94,1321.31 1659.22,1321.35 1659.05,1321.23 1659.00,1321.03 1659.08,1320.74 1659.29,1320.37 1656.60,1318.63 1652.52,1324.96 1655.21,1326.69 1656.68,1325.15 1657.44,1324.88 1658.30,1324.75 1659.34,1324.65">
+    <junction id="284149562" type="priority" x="1655.04" y="1324.01" incLanes="-606800279#0_0 25916920#1_0" shape="1660.62,1324.44 1659.94,1321.31 1659.22,1321.35 1659.05,1321.23 1659.00,1321.03 1659.08,1320.74 1659.29,1320.37 1656.60,1318.63 1652.52,1324.96 1655.21,1326.69 1656.68,1325.15 1657.44,1324.88 1658.30,1324.75 1659.34,1324.65">
         <request index="0" response="000" foes="100"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="001" foes="001"/>
     </junction>
-    <junction id="30947653" type="priority" x="1375.14" y="1839.96" incLanes="26289773_0 -26027338_0 -606800282_0" intLanes="" shape="1379.90,1834.81 1377.12,1833.23 1376.28,1833.04 1373.08,1833.25 1373.21,1836.80 1373.15,1838.15 1373.01,1839.22 1372.80,1840.02 1372.51,1840.54 1374.92,1842.64 1377.06,1839.96 1377.70,1838.93 1378.27,1837.86 1378.95,1836.55">
+    <junction id="30947653" type="priority" x="1375.14" y="1839.96" incLanes="26289773_0 -26027338_0 -606800282_0" shape="1379.90,1834.81 1377.12,1833.23 1376.28,1833.04 1373.08,1833.25 1373.21,1836.80 1373.15,1838.15 1373.01,1839.22 1372.80,1840.02 1372.51,1840.54 1374.92,1842.64 1377.06,1839.96 1377.70,1838.93 1378.27,1837.86 1378.95,1836.55">
         <request index="0" response="0000" foes="0010"/>
         <request index="1" response="1001" foes="1001"/>
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0000" foes="0010"/>
     </junction>
-    <junction id="30947654" type="priority" x="1346.92" y="1841.86" incLanes="-26027335_0 -4817146#0_0" intLanes="" shape="1348.13,1842.91 1345.72,1840.81 1348.12,1842.91">
+    <junction id="30947654" type="priority" x="1346.92" y="1841.86" incLanes="-26027335_0 -4817146#0_0" shape="1348.13,1842.91 1345.72,1840.81 1348.12,1842.91">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="30947662" type="priority" x="0.00" y="3852.32" incLanes="26027334_0" intLanes="" shape="1.32,3853.22 -1.32,3851.42 1.32,3853.22 -1.32,3851.42">
+    <junction id="30947662" type="priority" x="0.00" y="3852.32" incLanes="26027334_0" shape="1.32,3853.22 -1.32,3851.42 1.32,3853.22 -1.32,3851.42">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="4440909936" type="priority" x="1638.22" y="1387.05" incLanes="26030949#7_0 -446868835#0_0" intLanes="" shape="1639.57,1387.92 1636.88,1386.18 1639.56,1387.92">
+    <junction id="4440909936" type="priority" x="1638.22" y="1387.05" incLanes="26030949#7_0 -446868835#0_0" shape="1639.57,1387.92 1636.88,1386.18 1639.56,1387.92">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="5752284575" type="priority" x="1322.49" y="1900.19" incLanes="186750854_0 -26027334_0" intLanes="" shape="1323.76,1901.17 1321.35,1899.06 1321.25,1899.17 1321.22,1899.21 1321.16,1899.30">
+    <junction id="5752284575" type="priority" x="1322.49" y="1900.19" incLanes="186750854_0 -26027334_0" shape="1323.76,1901.17 1321.35,1899.06 1321.25,1899.17 1321.22,1899.21 1321.16,1899.30">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
