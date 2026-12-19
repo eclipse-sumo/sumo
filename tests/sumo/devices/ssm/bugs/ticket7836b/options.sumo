@@ -1,0 +1,6 @@
+--no-step-log -n net.net.xml -r input_routes.rou.xml
+--device.ssm.explicit ego
+--device.ssm.measures "TTC DRAC PET"
+--device.ssm.trajectories
+--device.ssm.range 70
+--device.ssm.file ssm.xml

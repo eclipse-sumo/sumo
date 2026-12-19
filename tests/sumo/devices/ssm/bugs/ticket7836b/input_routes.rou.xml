@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="slow" sigma="0" maxSpeed="5"/>
+    <vType id="fast" sigma="0" maxSpeed="20"/>
+    <vehicle id="ego" type="slow" depart="0" departPos="6" departSpeed="max">
+        <route edges="c d"/>
+    </vehicle>
+    <vehicle id="foe" type="fast" depart="0" departPos="25" departSpeed="max">
+        <route edges="e0 e1 b c d"/>
+    </vehicle>
+    <vehicle id="foe2" type="fast" depart="0" departPos="5" departSpeed="max">
+        <route edges="e0 side d"/>
+    </vehicle>
+</routes>
