@@ -38,16 +38,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <vehicle id="v1.2" depart="4.00" departPos="0.00" arrival="321.00">
-        <route edges="SC CN"/>
-    </vehicle>
-
     <vehicle id="v1.0" depart="0.00" departPos="0.00" arrival="421.00">
         <route edges="SC CN"/>
         <stop lane="SC_4" startPos="40.00" endPos="70.00" duration="400.00"/>
     </vehicle>
 
     <vehicle id="v1.1" depart="2.00" departPos="0.00" arrival="423.00">
+        <route edges="SC CN"/>
+        <stop lane="SC_4" startPos="40.00" endPos="70.00" duration="400.00"/>
+    </vehicle>
+
+    <vehicle id="v1.2" depart="4.00" departPos="0.00" arrival="425.00">
         <route edges="SC CN"/>
         <stop lane="SC_4" startPos="40.00" endPos="70.00" duration="400.00"/>
     </vehicle>
