@@ -35,3 +35,6 @@ reversal_penalty_disable
 
 # see #18340
 short_start_back_on_dest
+
+# train reversal validity changes after split or join stops
+reversal_split_join

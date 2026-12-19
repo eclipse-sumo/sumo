@@ -1089,6 +1089,8 @@ public:
         std::pair<std::string, SumoXMLTag> nameTag;
         /// @brief set when replacing stop with an alternative
         const MSEdge* origEdge = nullptr;
+        /// @brief expected vehicle length after passing this stop
+        double vehLength = -1;
 
         bool operator==(const StopEdgeInfo& o) const {
             return edge == o.edge;
@@ -1105,7 +1107,13 @@ protected:
     /** @brief Returns the list of still pending stop edges
      * also returns the first and last stop position
      */
-    std::vector<StopEdgeInfo> getStopEdges(double& firstPos, double& lastPos, std::set<int>& jumps) const;
+    std::vector<StopEdgeInfo> getStopEdges(double& firstPos, double& lastPos, std::set<int>& jumps, double& vehLength) const;
+
+    /// @brief return expected vehicle length after executing the given stop
+    double getStopLength(const SUMOVehicleParameter::Stop& stopPar, double curLength) const;
+
+    /// @brief return expected vehicle length before reaching the stop at nextStopIndex
+    double getLengthBeforeStop(int nextStopIndex) const;
 
     static double addStopPriority(double p1, double p2);
 

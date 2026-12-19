@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="train200" vClass="rail" length="200"/>
+    <vType id="train120" vClass="rail" length="120"/>
+    <vType id="train80" vClass="rail" length="80"/>
+    <vType id="train40" vClass="rail" length="40"/>
+    <trip id="t_split_len" type="train200" depart="0.00" from="a" to="-a2">
+        <stop edge="c" duration="10" split="t_part0" length="40"/>
+    </trip>
+    <trip id="t_split_auto" type="train120" depart="0.00" from="a" to="-a2">
+        <stop edge="c" duration="10" split="t_part1"/>
+    </trip>
+    <trip id="t_part1" type="train80" depart="split" from="c" to="f"/>
+    <trip id="t_join_longer" type="train40" depart="0.00" from="a" to="-a2">
+        <stop edge="c" duration="10" triggered="join" length="120"/>
+    </trip>
+    <trip id="t_join_impossible" type="train40" depart="0.00" from="a" to="-a2">
+        <stop edge="c" duration="10" triggered="join" length="200"/>
+    </trip>
+    <trip id="t_pre_stop" type="train120" depart="0.00" from="a" to="-a2">
+        <stop edge="-c" duration="10" split="t_part2" length="40"/>
+    </trip>
+    <trip id="t_start_split" type="train120" depart="0.00" from="c" to="-a2">
+        <stop edge="c" duration="10" split="t_part3" length="40"/>
+    </trip>
+</routes>

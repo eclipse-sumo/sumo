@@ -122,7 +122,7 @@ public:
     /** @brief Builds the route between the given edges using the minimum effort at the given time
         The definition of the effort depends on the wished routing scheme */
     bool compute(const E*, const E*, const _IntermodalTrip* const,
-                 SUMOTime, std::vector<const E*>&, bool) {
+                 SUMOTime, std::vector<const E*>&, bool, double = -1) {
         throw ProcessError(TL("Do not use this method"));
     }
 
