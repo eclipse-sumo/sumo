@@ -126,6 +126,9 @@
         <!-- Write trips with fromJunction and toJunction -->
         <write-trips.junctions value="false" type="BOOL"/>
 
+        <!-- Write personTrip stages instead of walks and rides (defaults to write-trips) -->
+        <write-persontrips value="false" type="BOOL"/>
+
         <!-- Include the cost attribute in route output -->
         <write-costs value="false" type="BOOL"/>
 

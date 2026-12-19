@@ -55,6 +55,7 @@
             <xsd:element name="write-trips" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="write-trips.geo" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="write-trips.junctions" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="write-persontrips" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="write-costs" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="exit-times" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="route-length" type="boolOptionType" minOccurs="0"/>

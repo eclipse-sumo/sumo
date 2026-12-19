@@ -1,0 +1,6 @@
+<routes>
+    <trip id="v" depart="0" from="beg" to="end"/>
+    <person id="p" depart="1">
+        <personTrip from="beg" to="end" modes="car"/>
+    </person>
+</routes>

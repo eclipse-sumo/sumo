@@ -83,6 +83,9 @@ RODUAFrame::addImportOptions() {
     oc.doRegister("write-trips.junctions", new Option_Bool(false));
     oc.addDescription("write-trips.junctions", "Output", TL("Write trips with fromJunction and toJunction"));
 
+    oc.doRegister("write-persontrips", new Option_Bool(false));
+    oc.addDescription("write-persontrips", "Output", TL("Write personTrip stages instead of walks and rides (defaults to write-trips)"));
+
     oc.doRegister("write-costs", new Option_Bool(false));
     oc.addDescription("write-costs", "Output", TL("Include the cost attribute in route output"));
 
@@ -274,6 +277,9 @@ RODUAFrame::checkOptions() {
         } else if (!oc.getBool("write-trips")) {
             WRITE_WARNING(TL("Option --write-trips.junctions takes no affect when --write-trips is disabled."));
         }
+    }
+    if (oc.getBool("write-trips") && oc.isDefault("write-persontrips")) {
+        oc.setDefault("write-persontrips", "true");
     }
     gTaxiClasses = 0;
     for (const std::string& vClassName : oc.getStringVector("device.taxi.vclasses")) {
