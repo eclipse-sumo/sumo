@@ -1276,9 +1276,7 @@ NBNode::computeLanes2Lanes() {
             for (int i = 0; i < addedLeft; ++i) {
                 in->setConnection(inLeftMost, out, outOffset2 + i, NBEdge::Lane2LaneInfoType::COMPUTED);
             }
-            if (out->getSpecialLane(SVC_BICYCLE) >= 0) {
-                recheckVClassConnections(out);
-            }
+            recheckVClassConnections(out);
             return;
         }
     }
@@ -1322,9 +1320,7 @@ NBNode::computeLanes2Lanes() {
             }
             in1->addLane2LaneConnections(in1Offset, out, outOffset, in1->getNumLanes() - in1Offset, NBEdge::Lane2LaneInfoType::COMPUTED, true);
             in2->addLane2LaneConnections(in2Offset, out, in1->getNumLanes() + outOffset - in1Offset, in2->getNumLanes() - in2Offset, NBEdge::Lane2LaneInfoType::COMPUTED, true);
-            if (out->getSpecialLane(SVC_BICYCLE) >= 0) {
-                recheckVClassConnections(out);
-            }
+            recheckVClassConnections(out);
             return;
         }
     }
@@ -1360,10 +1356,8 @@ NBNode::computeLanes2Lanes() {
             }
             in->addLane2LaneConnections(inOffset, out1, out1Offset, out1->getNumLanes() - out1Offset, NBEdge::Lane2LaneInfoType::COMPUTED, true);
             in->addLane2LaneConnections(out1->getNumLanes() + inOffset - out1Offset - deltaLaneSum, out2, out2Offset, out2->getNumLanes() - out2Offset, NBEdge::Lane2LaneInfoType::COMPUTED, false);
-            if (in->getSpecialLane(SVC_BICYCLE) >= 0) {
-                recheckVClassConnections(out1);
-                recheckVClassConnections(out2);
-            }
+            recheckVClassConnections(out1);
+            recheckVClassConnections(out2);
             return;
         }
     }
@@ -1391,6 +1385,7 @@ NBNode::computeLanes2Lanes() {
             for (int i = inOffset; i < in->getNumLanes(); ++i) {
                 in->setConnection(i, out, MIN2(outOffset + i, out->getNumLanes() - 1), NBEdge::Lane2LaneInfoType::COMPUTED, true);
             }
+            recheckVClassConnections(out);
             return;
         }
     }
