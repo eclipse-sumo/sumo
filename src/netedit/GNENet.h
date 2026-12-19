@@ -154,11 +154,12 @@ public:
      * @param[in] wasSplit Whether the edge was created from a split
      * @param[in] allowDuplicateGeom Whether to create the edge even though another edge with the same geometry exists
      * @param[in] recomputeConnections Whether connections on the affected junctions must be recomputed
+     * @param[in] useLiteralID Require an explicit ID when provided and preserve the spelling of the new ID
      * @return The newly created edge or 0 if no edge was created
      */
     GNEEdge* createEdge(GNEJunction* src, GNEJunction* dest, GNEEdge* edgeTemplate, GNEUndoList* undoList,
                         const std::string& suggestedName = "", bool wasSplit = false, bool allowDuplicateGeom = false,
-                        bool recomputeConnections = true);
+                        bool recomputeConnections = true, bool useLiteralID = false);
 
     /**@brief delete network element
      * @param[in] networkElement The network element to be removed
