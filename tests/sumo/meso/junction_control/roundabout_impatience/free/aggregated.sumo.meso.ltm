@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14T20:56:02.885785+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <edgedata-output value="aggregated.xml"/>
+    </output>
+
+    <processing>
+        <time-to-impatience value="5"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <verbose value="true"/>
+        <xml-validation value="never"/>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+        <meso-ltm value="true"/>
+        <meso-junction-control value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
+    <interval begin="0.00" end="196.00" id="DEFAULT_EDGEDATA">
+        <edge id="a_in" sampledSeconds="823.49" traveltime="22.26" overlapTraveltime="24.12" density="70.19" overlapDensity="70.19" laneDensity="70.19" occupancy="35.09" waitingTime="95.82" timeLoss="664.04" speed="2.69" speedRelative="0.19" departed="37" arrived="0" entered="0" left="37" laneChangedFrom="0" laneChangedTo="0" flow="679.59" distance="2214.82"/>
+        <edge id="ab" sampledSeconds="487.67" traveltime="5.74" overlapTraveltime="6.10" density="31.23" overlapDensity="31.23" laneDensity="31.23" occupancy="15.61" waitingTime="0.00" timeLoss="0.07" speed="13.89" speedRelative="1.00" departed="0" arrived="0" entered="85" left="85" laneChangedFrom="0" laneChangedTo="0" flow="1561.22" distance="6772.80"/>
+        <edge id="bc" sampledSeconds="439.88" traveltime="5.18" overlapTraveltime="5.53" density="31.22" overlapDensity="31.22" laneDensity="31.22" occupancy="15.61" waitingTime="0.00" timeLoss="0.00" speed="13.89" speedRelative="1.00" departed="0" arrived="0" entered="85" left="85" laneChangedFrom="0" laneChangedTo="0" flow="1561.22" distance="6109.80"/>
+        <edge id="c_in" sampledSeconds="176.98" traveltime="3.69" overlapTraveltime="4.05" density="17.63" overlapDensity="17.63" laneDensity="17.63" occupancy="8.82" waitingTime="0.00" timeLoss="0.01" speed="13.89" speedRelative="1.00" departed="48" arrived="0" entered="0" left="48" laneChangedFrom="0" laneChangedTo="0" flow="881.63" distance="2458.08"/>
+        <edge id="c_out" sampledSeconds="313.40" traveltime="3.69" overlapTraveltime="4.05" density="31.22" overlapDensity="31.22" laneDensity="31.22" occupancy="15.61" waitingTime="0.00" timeLoss="0.01" speed="13.89" speedRelative="1.00" departed="0" arrived="85" entered="85" left="0" laneChangedFrom="0" laneChangedTo="0" flow="1561.22" distance="4352.85"/>
+        <edge id="ca" sampledSeconds="225.35" traveltime="4.69" overlapTraveltime="5.06" density="18.04" overlapDensity="18.04" laneDensity="18.04" occupancy="9.02" waitingTime="2.69" timeLoss="5.08" speed="13.58" speedRelative="0.98" departed="0" arrived="0" entered="48" left="48" laneChangedFrom="0" laneChangedTo="0" flow="881.63" distance="3059.52"/>
+    </interval>
+</meandata>
