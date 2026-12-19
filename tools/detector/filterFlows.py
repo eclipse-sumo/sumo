@@ -48,11 +48,8 @@ with open(options.output, 'w') as outf:
             continue
         data = line.split(';')
         det = data[0]
-        time = int(data[1])
+        time = float(data[1])
         if options.detectors is not None and det not in options.detectors.split(','):
             continue
-        if time < options.begin:
-            continue
-        if time >= options.end:
-            continue
-        outf.write(line)
+        if options.begin <= time < options.end:
+            outf.write(line)
