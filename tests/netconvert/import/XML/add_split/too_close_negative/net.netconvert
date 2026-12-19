@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T17:38:33.825514+00:00 by Eclipse SUMO netconvert v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,3.20" convBoundary="0.00,0.00,100.00,3.20" origBoundary="0.00,0.00,100.00,0.00" projParameter="!"/>
+
+    <edge id=":1.-23#2_0" function="internal">
+        <lane id=":1.-23#2_0_0" index="0" speed="8.00" length="1.74" shape="32.14,-4.80 30.40,-4.80"/>
+        <lane id=":1.-23#2_0_1" index="1" speed="8.00" length="1.74" shape="32.14,-1.60 30.40,-1.60"/>
+        <lane id=":1.-23#2_0_2" index="2" speed="8.00" length="1.74" shape="32.14,1.60 30.40,1.60"/>
+    </edge>
+    <edge id=":splitA_0" function="internal">
+        <lane id=":splitA_0_0" index="0" speed="8.00" length="2.88" shape="30.60,-4.80 33.48,-4.80"/>
+        <lane id=":splitA_0_1" index="1" speed="8.00" length="2.88" shape="30.60,-1.60 33.48,-1.60"/>
+    </edge>
+    <edge id=":splitB_0" function="internal">
+        <lane id=":splitB_0_0" index="0" speed="8.00" length="5.04" shape="33.68,-4.80 38.29,-4.80"/>
+        <lane id=":splitB_0_1" index="1" speed="8.00" length="5.04" shape="33.68,-1.60 38.29,-1.60"/>
+        <lane id=":splitB_0_2" index="2" speed="8.00" length="5.04" shape="33.68,-1.60 35.19,-1.10 35.98,0.00 36.78,1.10 38.29,1.60"/>
+    </edge>
+
+    <edge id="1" from="0" to="1.-23#2" priority="-1" length="10.38">
+        <lane id="1_0" index="0" speed="8.00" length="10.38" shape="0.00,-4.80 32.14,-4.80"/>
+        <lane id="1_1" index="1" speed="8.00" length="10.38" shape="0.00,-1.60 32.14,-1.60"/>
+        <lane id="1_2" index="2" speed="8.00" length="10.38" shape="0.00,1.60 32.14,1.60"/>
+    </edge>
+    <edge id="1.-23" from="splitB" to="1" priority="-1" length="20.48">
+        <lane id="1.-23_0" index="0" speed="8.00" length="20.48" shape="38.29,-4.80 100.00,-4.80"/>
+        <lane id="1.-23_1" index="1" speed="8.00" length="20.48" shape="38.29,-1.60 100.00,-1.60"/>
+        <lane id="1.-23_2" index="2" speed="8.00" length="20.48" shape="38.29,1.60 100.00,1.60"/>
+    </edge>
+    <edge id="1.-23#1" from="splitA" to="splitB" priority="-1" length="0.10" shape="32.86,0.00 34.29,0.00">
+        <lane id="1.-23#1_0" index="0" speed="8.00" length="0.10" shape="33.48,-4.80 33.68,-4.80"/>
+        <lane id="1.-23#1_1" index="1" speed="8.00" length="0.10" shape="33.48,-1.60 33.68,-1.60"/>
+    </edge>
+    <edge id="1.-23#2" from="1.-23#2" to="splitA" priority="-1" length="0.10">
+        <lane id="1.-23#2_0" index="0" speed="8.00" length="0.10" shape="30.40,-4.80 30.60,-4.80"/>
+        <lane id="1.-23#2_1" index="1" speed="8.00" length="0.10" shape="30.40,-1.60 30.60,-1.60"/>
+        <lane id="1.-23#2_2" index="2" speed="8.00" length="0.10" shape="30.40,1.60 30.60,1.60"/>
+    </edge>
+
+    <junction id="0" type="dead_end" x="0.00" y="3.20" incLanes="" intLanes="" shape="0.00,3.20 0.00,-6.40"/>
+    <junction id="1" type="dead_end" x="100.00" y="3.20" incLanes="1.-23_0 1.-23_1 1.-23_2" intLanes="" shape="100.00,-6.40 100.00,3.20"/>
+    <junction id="1.-23#2" type="priority" x="32.14" y="3.20" incLanes="1_0 1_1 1_2" intLanes=":1.-23#2_0_0 :1.-23#2_0_1 :1.-23#2_0_2" shape="32.14,3.20 32.14,-6.40 32.14,3.20">
+        <request index="0" response="000" foes="000" cont="0"/>
+        <request index="1" response="000" foes="000" cont="0"/>
+        <request index="2" response="000" foes="000" cont="0"/>
+    </junction>
+    <junction id="splitA" type="priority" x="32.86" y="3.20" incLanes="1.-23#2_0 1.-23#2_1 1.-23#2_2" intLanes=":splitA_0_0 :splitA_0_1" shape="36.86,0.00 36.86,-6.40 28.86,-6.40 28.86,3.20">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="splitB" type="priority" x="34.29" y="3.20" incLanes="1.-23#1_0 1.-23#1_1" intLanes=":splitB_0_0 :splitB_0_1 :splitB_0_2" shape="38.29,3.20 38.29,-6.40 30.29,-6.40 30.29,0.00">
+        <request index="0" response="000" foes="000" cont="0"/>
+        <request index="1" response="000" foes="000" cont="0"/>
+        <request index="2" response="000" foes="000" cont="0"/>
+    </junction>
+
+    <connection from="1" to="1.-23#2" fromLane="0" toLane="0" via=":1.-23#2_0_0" dir="s" state="M"/>
+    <connection from="1" to="1.-23#2" fromLane="1" toLane="1" via=":1.-23#2_0_1" dir="s" state="M"/>
+    <connection from="1" to="1.-23#2" fromLane="2" toLane="2" via=":1.-23#2_0_2" dir="s" state="M"/>
+    <connection from="1.-23#1" to="1.-23" fromLane="0" toLane="0" via=":splitB_0_0" dir="s" state="M"/>
+    <connection from="1.-23#1" to="1.-23" fromLane="1" toLane="1" via=":splitB_0_1" dir="s" state="M"/>
+    <connection from="1.-23#1" to="1.-23" fromLane="1" toLane="2" via=":splitB_0_2" dir="s" state="M"/>
+    <connection from="1.-23#2" to="1.-23#1" fromLane="0" toLane="0" via=":splitA_0_0" dir="s" state="M"/>
+    <connection from="1.-23#2" to="1.-23#1" fromLane="1" toLane="1" via=":splitA_0_1" dir="s" state="M"/>
+
+    <connection from=":1.-23#2_0" to="1.-23#2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":1.-23#2_0" to="1.-23#2" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":1.-23#2_0" to="1.-23#2" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":splitA_0" to="1.-23#1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":splitA_0" to="1.-23#1" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":splitB_0" to="1.-23" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":splitB_0" to="1.-23" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":splitB_0" to="1.-23" fromLane="2" toLane="2" dir="s" state="M"/>
+
+</net>
