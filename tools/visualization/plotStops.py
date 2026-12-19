@@ -26,12 +26,13 @@ import os
 import sys
 import copy
 
-sys.path.append(os.path.join(os.path.dirname(sys.argv[0]), '..'))
-sys.path.append(os.path.join(os.path.dirname(sys.argv[0]), '..', 'visualization'))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+sys.path.append(os.path.dirname(os.path.realpath(__file__)))
 import sumolib  # noqa
 from sumolib import openz  # noqa
 from sumolib.miscutils import parseTime  # noqa
 from sumolib.options import ArgumentParser, RawDescriptionHelpFormatter  # noqa
+from sumolib._plot_options import addInteractionOptions  # noqa
 import plotXMLAttributes  # noqa
 
 
@@ -61,7 +62,7 @@ def getOptions(args=None):
                   help="Add legend")
     op.add_option("--csv-output", dest="csv_output", category="output",
                   help="write plot as csv")
-    sumolib.visualization.helpers.addInteractionOptions(op)
+    addInteractionOptions(op)
     op.add_option("-v", "--verbose", action="store_true", default=False,
                   help="tell me what you are doing")
     options = op.parse_args(args=args)
