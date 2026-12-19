@@ -150,6 +150,18 @@ def findSwitches(options, routes, net):
     return switches
 
 
+def getRoutingThreads(requested):
+    if requested > 1:
+        version = subprocess.check_output([DUAROUTER, "--version", "--language", "en"])
+        for line in version.splitlines():
+            if line.lstrip().startswith(b"Build features:"):
+                # SUMO reports the GUI build feature when FOX threading is enabled.
+                if b"GUI" not in line.split():
+                    return 1
+                break
+    return requested
+
+
 def findSidings(options, routes, switches, net, edgeUsage):
     """use duarouter to compute paths that exit and re-enter each route"""
     fromTo = defaultdict(lambda: set())  # from -> set(to)
@@ -210,7 +222,7 @@ def findSidings(options, routes, switches, net, edgeUsage):
                      '--alternatives-output', 'NUL',
                      '--weights.reversal-penalty', str(options.reversalPenalty),
                      '--bulk-routing',
-                     '--routing-threads', str(options.threads),
+                     '--routing-threads', str(getRoutingThreads(options.threads)),
                      '--ignore-errors',
                      '--no-warnings'],
                     stdout=subprocess.DEVNULL)
