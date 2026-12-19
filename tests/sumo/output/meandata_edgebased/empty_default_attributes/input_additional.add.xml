@@ -1,0 +1,5 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <edgeData id="defaults" file="aggregated.xml" edges="beg end" excludeEmpty="defaults"/>
+    <edgeData id="selected" file="aggregated_1.xml" edges="beg end" excludeEmpty="defaults" writeAttributes="sampledSeconds density overlapTraveltime"/>
+    <edgeData id="threshold" file="aggregated_1.xml" edges="beg end" excludeEmpty="defaults" minSamples="500" writeAttributes="sampledSeconds density flow"/>
+</additional>
