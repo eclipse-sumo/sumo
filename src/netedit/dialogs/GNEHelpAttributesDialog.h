@@ -46,8 +46,7 @@ public:
 
 private:
     /// @brief add attributes
-    void addAttributes(const GNEAttributeCarrier* AC, FXTable* table, int& itemIndex, int& sizeColumnDescription,
-                       int& sizeColumnDefinitions, const bool neteditAttributes);
+    void addAttributes(const GNEAttributeCarrier* AC, FXTable* table, int& itemIndex, const bool neteditAttributes);
 
     /// @brief Invalidated copy constructor.
     GNEHelpAttributesDialog(const GNEHelpAttributesDialog&) = delete;
