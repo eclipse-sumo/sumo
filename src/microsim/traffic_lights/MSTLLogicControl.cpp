@@ -409,6 +409,7 @@ MSTLLogicControl::WAUTSwitchProcedure_Stretch::WAUTSwitchProcedure_Stretch(
         def.end = string2time(myTo->getParameter("B" + toString(idx) + ".end"));
         def.fac = StringUtils::toDouble(myTo->getParameter("B" + toString(idx) + ".factor"));
         myStretchRanges.emplace_back(def);
+        ++idx;
     }
 
 }
