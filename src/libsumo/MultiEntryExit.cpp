@@ -22,6 +22,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/common/UtilExceptions.h>
 #include <microsim/output/MSDetectorControl.h>
 #include <microsim/output/MSE2Collector.h>
 #include <microsim/MSNet.h>
@@ -154,7 +155,11 @@ LIBSUMO_GET_PARAMETER_WITH_KEY_IMPLEMENTATION(MultiEntryExit)
 
 void
 MultiEntryExit::setParameter(const std::string& detID, const std::string& name, const std::string& value) {
-    getDetector(detID)->setParameter(name, value);
+    try {
+        getDetector(detID)->setParameter(name, value);
+    } catch (const ProcessError& e) {
+        throw TraCIException(e.what());
+    }
 }
 
 

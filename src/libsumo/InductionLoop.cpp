@@ -22,6 +22,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/common/UtilExceptions.h>
 #include <microsim/output/MSDetectorControl.h>
 #include <microsim/output/MSInductLoop.h>
 #include <mesosim/MEInductLoop.h>
@@ -251,7 +252,11 @@ LIBSUMO_GET_PARAMETER_WITH_KEY_IMPLEMENTATION(InductionLoop)
 
 void
 InductionLoop::setParameter(const std::string& loopID, const std::string& name, const std::string& value) {
-    getDetector(loopID)->setParameter(name, value);
+    try {
+        getDetector(loopID)->setParameter(name, value);
+    } catch (const ProcessError& e) {
+        throw TraCIException(e.what());
+    }
 }
 
 
