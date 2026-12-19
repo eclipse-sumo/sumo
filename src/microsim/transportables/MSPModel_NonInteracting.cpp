@@ -69,7 +69,11 @@ MSTransportableStateAdapter*
 MSPModel_NonInteracting::loadState(MSTransportable* transportable, MSStageMoving* stage, std::istringstream& in) {
     myNumActivePedestrians++;
     MoveToNextEdge* const cmd = new MoveToNextEdge(transportable, *stage, this);
-    PState* const state = transportable->isPerson() ? new PState(cmd, &in) : new CState(cmd, &in);
+    const bool isPerson = transportable->isPerson();
+    PState* const state = isPerson ? new PState(cmd, &in) : new CState(cmd, &in);
+    if (isPerson) {
+        state->restorePositions(*stage);
+    }
     myNet->getBeginOfTimestepEvents()->addEvent(cmd, state->getEventTime());
     return state;
 }
@@ -120,6 +124,16 @@ MSPModel_NonInteracting::PState::PState(MoveToNextEdge* cmd, std::istringstream*
 }
 
 
+void
+MSPModel_NonInteracting::PState::restorePositions(const MSStageMoving& stage) {
+    const auto step = stage.getRouteStep();
+    const MSEdge* previous = step == stage.getRoute().begin() ? nullptr : *(step - 1);
+    const SUMOTime duration = myCurrentDuration;
+    computeDuration(previous, stage, myLastEntryTime);
+    myCurrentDuration = duration;
+}
+
+
 SUMOTime
 MSPModel_NonInteracting::PState::computeDuration(const MSEdge* prev, const MSStageMoving& stage, SUMOTime currentTime) {
     myLastEntryTime = currentTime;
@@ -167,6 +181,14 @@ MSPModel_NonInteracting::PState::getDirection() const {
     } else {
         return myCurrentBeginPos < myCurrentEndPos ? FORWARD : BACKWARD;
     }
+}
+
+
+double
+MSPModel_NonInteracting::PState::getPathDistance(SUMOTime now, bool completed) const {
+    const double position = completed ? myCurrentEndPos
+                            : getEdgePos(std::clamp(now, myLastEntryTime, myLastEntryTime + myCurrentDuration));
+    return std::abs(position - myCurrentBeginPos);
 }
 
 

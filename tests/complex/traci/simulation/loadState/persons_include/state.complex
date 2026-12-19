@@ -39,7 +39,7 @@
         <device id="routing_0" state="0 0"/>
     </vehicle>
     <transportables type="person" state="1 1 0 0 0 0 0 0 0">
-        <person id="p1" type="ped" depart="0.00" speedFactor="0.9383" state="262146 1 0 0 0 -1 WC_0 0 2.56 -1 0 0 1 0 0 null null 0 CW_0 null null -1">
+        <person id="p1" type="ped" depart="0.00" speedFactor="0.9383" state="262146 1 0 0 0 progress 0 0 -1 WC_0 0 2.56 -1 0 0 1 0 0 null null 0 CW_0 null null -1">
             <walk edges="WC CW CE" started="0.00" ended="-1"/>
         </person>
     </transportables>
