@@ -554,7 +554,7 @@ Person::setType(const std::string& personID, const std::string& typeID) {
 
 
 void
-Person::add(const std::string& personID, const std::string& edgeID, double pos, double departInSecs, const std::string typeID) {
+Person::add(const std::string& personID, const std::string& edgeID, double pos, double departInSecs, const std::string typeID, const std::string& stopID) {
     MSTransportable* p;
     try {
         p = getPerson(personID);
@@ -575,7 +575,21 @@ Person::add(const std::string& personID, const std::string& edgeID, double pos, 
         throw TraCIException("Invalid type '" + typeID + "' for person '" + personID + "'");
     }
 
-    const MSEdge* edge = MSEdge::dictionary(edgeID);
+    MSStoppingPlace* stop = nullptr;
+    if (!stopID.empty()) {
+        vehicleParams.parametersSet |= VEHPARS_DEPARTPOS_SET;
+        stop = MSNet::getInstance()->getStoppingPlace(stopID);
+        if (stop == nullptr) {
+            throw TraCIException("Invalid stopping place id '" + stopID + "' for person: '" + personID + "'");
+        }
+        if (!edgeID.empty() && edgeID != stop->getLane().getEdge().getID()) {
+            throw TraCIException("Stopping place '" + stopID + "' is not on edge '" + edgeID + "'.");
+        }
+        if (pos == INVALID_DOUBLE_VALUE) {
+            pos = (stop->getBeginLanePosition() + stop->getEndLanePosition()) / 2;
+        }
+    }
+    const MSEdge* edge = stop == nullptr ? MSEdge::dictionary(edgeID) : &stop->getLane().getEdge();
     if (!edge) {
         throw TraCIException("Invalid edge '" + edgeID + "' for person: '" + personID + "'");
     }
@@ -602,11 +616,14 @@ Person::add(const std::string& personID, const std::string& edgeID, double pos, 
     if (pos < 0) {
         pos += edge->getLength();
     }
+    if (stop != nullptr && (pos < stop->getBeginLanePosition() || pos > stop->getEndLanePosition())) {
+        throw TraCIException("Departure position is outside stopping place '" + stopID + "'.");
+    }
     vehicleParams.departPos = pos;
 
     SUMOVehicleParameter* params = new SUMOVehicleParameter(vehicleParams);
     MSTransportable::MSTransportablePlan* plan = new MSTransportable::MSTransportablePlan();
-    plan->push_back(new MSStageWaiting(edge, nullptr, 0, depart, pos, "awaiting departure", true));
+    plan->push_back(new MSStageWaiting(edge, stop, 0, depart, pos, "awaiting departure", true));
 
     try {
         MSTransportable* person = MSNet::getInstance()->getPersonControl().buildPerson(params, vehicleType, plan, nullptr);

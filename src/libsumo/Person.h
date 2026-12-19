@@ -69,7 +69,8 @@ public:
     LIBSUMO_ID_PARAMETER_API
     LIBSUMO_VEHICLE_TYPE_GETTER
 
-    static void add(const std::string& personID, const std::string& edgeID, double pos, double depart = libsumo::DEPARTFLAG_NOW, const std::string typeID = "DEFAULT_PEDTYPE");
+    static void add(const std::string& personID, const std::string& edgeID = "", double pos = libsumo::INVALID_DOUBLE_VALUE,
+                    double depart = libsumo::DEPARTFLAG_NOW, const std::string typeID = "DEFAULT_PEDTYPE", const std::string& stopID = "");
     static void appendStage(const std::string& personID, const libsumo::TraCIStage& stage);
     static void replaceStage(const std::string& personID, const int stageIndex, const libsumo::TraCIStage& stage);
     static void appendWaitingStage(const std::string& personID, double duration, const std::string& description = "waiting", const std::string& stopID = "");

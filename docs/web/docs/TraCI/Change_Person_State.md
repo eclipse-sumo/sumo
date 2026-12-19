@@ -42,7 +42,9 @@ The message contents are as following:
 | :------: | :--------: | :----------: | :-----: | :---------: | :-------: | :--------: | :-----------: | :-----------: | :-------: |
 | value type *compound* | item number (4) | value type *string* | type ID | value type *string* | Initial Edge ID | value type *double* | depart time in seconds | value type *double* | depart position |
 
-A depart time value of -3 is interpreted as immediate departure
+A depart time of -3 requests immediate departure. An optional fifth compound item of type *string* supplies the stopping place ID. An empty edge ID selects the stopping place's edge. A position of `INVALID_DOUBLE_VALUE` selects its midpoint. An explicit position must lie within the stop.
+
+For example, `traci.person.add("rider", stopID="station")` creates a rider at the station. Append a driving stage to have the rider wait there for a service.
 
 ### append stage (0xc4)
 
