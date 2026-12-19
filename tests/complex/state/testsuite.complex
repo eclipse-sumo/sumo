@@ -144,6 +144,9 @@ teleporting_highbegin
 # load actuated tls
 actuated
 
+# load actuated tls with time-of-day program switching (WAUT)
+actuated_waut
+
 # an uncoordinated traffic light keeps its time in cycle when loading state
 tls_cycleTime
 
