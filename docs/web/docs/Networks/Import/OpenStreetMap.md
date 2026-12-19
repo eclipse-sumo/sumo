@@ -429,6 +429,8 @@ By default, rail signals of category "main" and "combined" are imported. In case
 - KEY=: imports all nodes with a tag where key is "railway:signal:KEY" (also supports giving a list)
 - *DEFAULT*: equivalent to option value "main=,combined="
 
+For networks using cab signalling, use **--osm.railsignals** <code>DEFAULT,train_protection:type=block_marker,train_protection=DE-ESO:blockkennzeichen</code> to include the [block markers](https://wiki.openstreetmap.org/wiki/OpenRailwayMap/Tagging_in_Germany#Cab_Signalling_Block_Marker) as virtual rail signals. A marker at a node with a selected main or combined signal keeps that signal's ordinary behaviour.
+
 ## Features Under Construction
 
 When setting option **--construction-date YYYY-MM-DD**, OSM ways and public-transport stop nodes tagged as `construction` or `proposed` (including `construction:*` and `proposed:*` prefixes) are promoted to their target type when `opening_date` is on or before the given date, and operational features with a future `opening_date`/`start_date` or a past `end_date` are excluded. Supported tag date formats are `YYYY`, `YYYY-MM`, `YYYY-MM-DD`, and ISO timestamps (`YYYY-MM-DDTHH:MM:SS...`).
