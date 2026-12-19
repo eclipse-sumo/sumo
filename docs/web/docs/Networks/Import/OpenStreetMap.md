@@ -416,8 +416,7 @@ To fix this, the option **--edges.join-tram-dist FLOAT** may be used. When this 
 
 When setting option **--output.street-names**, the 'name' attribute of every edge will be set to the street name defined in the OSM data.
 
-When setting option **--osm.all-attributes**, all OSM tags of a way are exported as [generic params](../../Simulation/GenericParameters.md) of the edge.
-If only a specific selection of tags should be imported, this can be set with option **--osm.extra-attributes**.
+Use **--osm.all-attributes** to export OSM way tags as [generic params](../../Simulation/GenericParameters.md) on edges. The **--ptstop-output** file also includes the source OSM node tags as parameters on each public transport stop. Use **--osm.extra-attributes** to select specific tag keys.
 
 ## Railway signals
 
