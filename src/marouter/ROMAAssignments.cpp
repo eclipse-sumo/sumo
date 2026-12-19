@@ -71,44 +71,46 @@ ROMAAssignments::getCapacity(const ROEdge* edge) const {
     if (edge->getNumLanes() == 0) {
         // TAZ have no cost
         return 0;
-    } else if (roadClass == 0 || roadClass == 1)  {
-        return edge->getNumLanes() * 2000.; //CR13 in table.py
-    } else if (roadClass == 2 && edge->getSpeedLimit() <= 11.) {
-        return edge->getNumLanes() * 1333.33; //CR5 in table.py
-    } else if (roadClass == 2 && edge->getSpeedLimit() > 11. && edge->getSpeedLimit() <= 16.) {
-        return edge->getNumLanes() * 1500.; //CR3 in table.py
-    } else if (roadClass == 2 && edge->getSpeedLimit() > 16.) {
-        return edge->getNumLanes() * 2000.; //CR13 in table.py
-    } else if (roadClass == 3 && edge->getSpeedLimit() <= 11.) {
-        return edge->getNumLanes() * 800.; //CR5 in table.py
-    } else if (roadClass == 3 && edge->getSpeedLimit() > 11. && edge->getSpeedLimit() <= 13.) {
-        return edge->getNumLanes() * 875.; //CR5 in table.py
-    } else if (roadClass == 3 && edge->getSpeedLimit() > 13. && edge->getSpeedLimit() <= 16.) {
-        return edge->getNumLanes() * 1500.; //CR4 in table.py
-    } else if (roadClass == 3 && edge->getSpeedLimit() > 16.) {
-        return edge->getNumLanes() * 1800.; //CR13 in table.py
-    } else if ((roadClass >= 4 || roadClass == -1) && edge->getSpeedLimit() <= 5.) {
-        return edge->getNumLanes() * 200.; //CR7 in table.py
-    } else if ((roadClass >= 4 || roadClass == -1) && edge->getSpeedLimit() > 5. && edge->getSpeedLimit() <= 7.) {
-        return edge->getNumLanes() * 412.5; //CR7 in table.py
-    } else if ((roadClass >= 4 || roadClass == -1) && edge->getSpeedLimit() > 7. && edge->getSpeedLimit() <= 9.) {
-        return edge->getNumLanes() * 600.; //CR6 in table.py
-    } else if ((roadClass >= 4 || roadClass == -1) && edge->getSpeedLimit() > 9. && edge->getSpeedLimit() <= 11.) {
-        return edge->getNumLanes() * 800.; //CR5 in table.py
-    } else if ((roadClass >= 4 || roadClass == -1) && edge->getSpeedLimit() > 11. && edge->getSpeedLimit() <= 13.) {
-        return edge->getNumLanes() * 1125.; //CR5 in table.py
-    } else if ((roadClass >= 4 || roadClass == -1) && edge->getSpeedLimit() > 13. && edge->getSpeedLimit() <= 16.) {
-        return edge->getNumLanes() * 1583.; //CR4 in table.py
-    } else if ((roadClass >= 4 || roadClass == -1) && edge->getSpeedLimit() > 16. && edge->getSpeedLimit() <= 18.) {
-        return edge->getNumLanes() * 1100.; //CR3 in table.py
-    } else if ((roadClass >= 4 || roadClass == -1) && edge->getSpeedLimit() > 18. && edge->getSpeedLimit() <= 22.) {
-        return edge->getNumLanes() * 1200.; //CR3 in table.py
-    } else if ((roadClass >= 4 || roadClass == -1) && edge->getSpeedLimit() > 22. && edge->getSpeedLimit() <= 26.) {
-        return edge->getNumLanes() * 1300.; //CR3 in table.py
-    } else if ((roadClass >= 4 || roadClass == -1) && edge->getSpeedLimit() > 26.) {
-        return edge->getNumLanes() * 1400.; //CR3 in table.py
     }
-    return edge->getNumLanes() * 800.; //CR5 in table.py
+    double laneCapacity = 800.; //CR5 in table.py
+    if (roadClass == 0 || roadClass == 1)  {
+        laneCapacity = 2000.; //CR13 in table.py
+    } else if (roadClass == 2 && edge->getSpeedLimit() <= 11.) {
+        laneCapacity = 1333.33; //CR5 in table.py
+    } else if (roadClass == 2 && edge->getSpeedLimit() > 11. && edge->getSpeedLimit() <= 16.) {
+        laneCapacity = 1500.; //CR3 in table.py
+    } else if (roadClass == 2 && edge->getSpeedLimit() > 16.) {
+        laneCapacity = 2000.; //CR13 in table.py
+    } else if (roadClass == 3 && edge->getSpeedLimit() <= 11.) {
+        laneCapacity = 800.; //CR5 in table.py
+    } else if (roadClass == 3 && edge->getSpeedLimit() > 11. && edge->getSpeedLimit() <= 13.) {
+        laneCapacity = 875.; //CR5 in table.py
+    } else if (roadClass == 3 && edge->getSpeedLimit() > 13. && edge->getSpeedLimit() <= 16.) {
+        laneCapacity = 1500.; //CR4 in table.py
+    } else if (roadClass == 3 && edge->getSpeedLimit() > 16.) {
+        laneCapacity = 1800.; //CR13 in table.py
+    } else if ((roadClass >= 4 || roadClass == -1) && edge->getSpeedLimit() <= 5.) {
+        laneCapacity = 200.; //CR7 in table.py
+    } else if ((roadClass >= 4 || roadClass == -1) && edge->getSpeedLimit() > 5. && edge->getSpeedLimit() <= 7.) {
+        laneCapacity = 412.5; //CR7 in table.py
+    } else if ((roadClass >= 4 || roadClass == -1) && edge->getSpeedLimit() > 7. && edge->getSpeedLimit() <= 9.) {
+        laneCapacity = 600.; //CR6 in table.py
+    } else if ((roadClass >= 4 || roadClass == -1) && edge->getSpeedLimit() > 9. && edge->getSpeedLimit() <= 11.) {
+        laneCapacity = 800.; //CR5 in table.py
+    } else if ((roadClass >= 4 || roadClass == -1) && edge->getSpeedLimit() > 11. && edge->getSpeedLimit() <= 13.) {
+        laneCapacity = 1125.; //CR5 in table.py
+    } else if ((roadClass >= 4 || roadClass == -1) && edge->getSpeedLimit() > 13. && edge->getSpeedLimit() <= 16.) {
+        laneCapacity = 1583.; //CR4 in table.py
+    } else if ((roadClass >= 4 || roadClass == -1) && edge->getSpeedLimit() > 16. && edge->getSpeedLimit() <= 18.) {
+        laneCapacity = 1100.; //CR3 in table.py
+    } else if ((roadClass >= 4 || roadClass == -1) && edge->getSpeedLimit() > 18. && edge->getSpeedLimit() <= 22.) {
+        laneCapacity = 1200.; //CR3 in table.py
+    } else if ((roadClass >= 4 || roadClass == -1) && edge->getSpeedLimit() > 22. && edge->getSpeedLimit() <= 26.) {
+        laneCapacity = 1300.; //CR3 in table.py
+    } else if ((roadClass >= 4 || roadClass == -1) && edge->getSpeedLimit() > 26.) {
+        laneCapacity = 1400.; //CR3 in table.py
+    }
+    return edge->getNumLanes() * laneCapacity * edge->getGreenFraction();
 }
 
 

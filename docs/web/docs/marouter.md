@@ -59,6 +59,8 @@ capacity = edge->getNumLanes() * 800;
 travelTime = edge->getLength() / edge->getSpeedLimit() * (1. + 1.*(flow / (capacity * 0.9)) * 3.);
 ```
 
+Traffic signals reduce edge capacities when option **--capacities.tls-flow-penalty** {{DT_FLOAT}} is set to a positive value (default `0`). Each signalized link scales its capacity factor using the green fraction `(cycleTime - redDuration) / cycleTime` divided by the penalty value and clamped to `[0.01, 1.0]`, matching mesoscopic `--meso-tls-flow-penalty`. Edge capacities average the resulting lane green fractions across outgoing normal-edge connections, while uncontrolled edges and traffic lights with active program `off` retain a factor of `1.0`.
+
 ## Microscopic Outputs
 
 One of the main usages of marouter is to compute a
@@ -168,6 +170,7 @@ configuration:
 | **--weights.reversal-penalty** {{DT_FLOAT}} | Apply the given time penalty when computing routing costs for train reversal. Negative values disable reversal; *default:* **60** |
 | **--aggregation-interval** {{DT_TIME}} | Defines the time interval when aggregating single vehicle input; Defaults to one hour; *default:* **3600** |
 | **--capacities.default** {{DT_BOOL}} | Ignore edge priorities when calculating capacities and restraints; *default:* **false** |
+| **--capacities.tls-flow-penalty** {{DT_FLOAT}} | Scale capacities of traffic-light controlled edges based on green split using FLOAT as penalty factor; *default:* **0** |
 | **--weights.priority-factor** {{DT_FLOAT}} | Consider edge priorities in addition to travel times, weighted by factor; *default:* **0** |
 | **--bulk-routing.vtypes** {{DT_BOOL}} | Aggregate routing queries with the same origin for different vehicle types; *default:* **false** |
 | **--weight-period** {{DT_TIME}} | Aggregation period for the given weight files; triggers rebuilding of Contraction Hierarchy; *default:* **3600** |
