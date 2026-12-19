@@ -957,7 +957,7 @@ protected:
     MSLaneChanger* myLaneChanger;
 
     /// @brief the purpose of the edge
-    const SumoXMLEdgeFunc myFunction;
+    SumoXMLEdgeFunc myFunction;
 
     /// @brief Vaporizer counter
     int myVaporizationRequests;
