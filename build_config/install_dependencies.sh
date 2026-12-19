@@ -90,7 +90,7 @@ case "$ID" in
         retry dnf install -y arrow-devel-$PARQUET_VERSION parquet-devel-$PARQUET_VERSION
         cd /opt
         # building fox from source
-        if curl -LOs http://fox-toolkit.org/ftp/fox-$FOX_VERSION.tar.gz; then
+        if curl -LOs http://fox-toolkit.org/ftp/fox-$FOX_VERSION.tar.gz; then  # NOSONAR: S5332 fox does not provide https
             tar xf fox-$FOX_VERSION.tar.gz
             rm -f fox-$FOX_VERSION.tar.gz
         else
