@@ -1102,6 +1102,14 @@ protected:
     /// @brief reset rail signal approach information
     virtual void resetApproachOnReroute() {};
 
+    /// @brief check whether the vehicle can adapt its planned movement past a junction to a new route
+    virtual bool canReroutePastJunction(const ConstMSRoutePtr& newRoute, MSRouteIterator newCurrEdge, bool addRouteStops) const {
+        UNUSED_PARAMETER(newRoute);
+        UNUSED_PARAMETER(newCurrEdge);
+        UNUSED_PARAMETER(addRouteStops);
+        return false;
+    }
+
     /** @brief Returns the list of still pending stop edges
      * also returns the first and last stop position
      */

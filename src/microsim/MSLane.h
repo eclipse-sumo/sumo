@@ -931,6 +931,14 @@ public:
     /// @brief returns the first vehicle that is fully or partially on this lane
     MSVehicle* getFirstAnyVehicle() const;
 
+    /// @brief returns whether vehicles are waiting in the integration buffer of this lane
+    inline bool hasBufferedVehicles() const {
+        return myVehBuffer.size() > 0;
+    }
+
+    /// @brief returns the last vehicle waiting to be integrated onto this lane, or nullptr
+    const MSVehicle* getLastBufferedVehicle() const;
+
     /* @brief remove the vehicle from this lane
      * @param[notify] whether moveReminders of the vehicle shall be triggered
      */
