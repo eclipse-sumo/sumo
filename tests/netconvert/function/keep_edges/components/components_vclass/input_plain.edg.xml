@@ -1,0 +1,10 @@
+<edges>
+    <edge id="mainWalk" from="a" to="b" allow="pedestrian"/>
+    <edge id="mainMixed" from="b" to="c" numLanes="2">
+        <lane index="0" allow="passenger"/>
+        <lane index="1" allow="pedestrian"/>
+    </edge>
+    <edge id="rail" from="c" to="d" allow="rail" spreadType="center"/>
+    <edge id="sidePath" from="d" to="e" allow="pedestrian"/>
+    <edge id="road" from="f" to="g" allow="passenger"/>
+</edges>

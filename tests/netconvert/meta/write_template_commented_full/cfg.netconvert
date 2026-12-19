@@ -672,6 +672,9 @@
         <!-- Only keep the INT largest weakly connected components -->
         <keep-edges.components value="0" type="INT"/>
 
+        <!-- Apply component filtering only to edges that allow vehicle class STR -->
+        <keep-edges.components.vclass value="" type="STR"/>
+
         <!-- Keep rail/waterway components that contain public transport stops -->
         <keep-edges.components.keep-ptstops value="true" type="BOOL"/>
 
