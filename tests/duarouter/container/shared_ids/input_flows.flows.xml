@@ -1,0 +1,20 @@
+<routes>
+    <person id="shared-container" depart="10">
+        <walk edges="beg middle end"/>
+    </person>
+    <container id="shared-person" depart="11">
+        <tranship from="beg" to="end"/>
+    </container>
+    <container id="walkers.0" depart="12">
+        <tranship from="beg" to="end"/>
+    </container>
+    <container id="shared-container" depart="13">
+        <tranship from="beg" to="end"/>
+    </container>
+    <containerFlow id="freight" begin="14" end="16" number="2">
+        <tranship from="beg" to="end"/>
+    </containerFlow>
+    <vehicle id="shared-person" depart="15">
+        <route edges="beg middle end"/>
+    </vehicle>
+</routes>
