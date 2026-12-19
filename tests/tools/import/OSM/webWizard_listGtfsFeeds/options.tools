@@ -1,0 +1,1 @@
+--bbox 13.30,52.44,13.51,52.59 --list-gtfs-feeds --gtfs-catalog data.csv tools/osmWebWizard.py
