@@ -59,7 +59,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <node id="1901247283" x="13.541960" y="52.435698" type="dead_end"/>
     <node id="279806670" x="13.539956" y="52.434836" type="priority"/>
     <node id="30618470" x="13.536208" y="52.433027" type="dead_end"/>
-    <node id="3246050928" x="13.538630" y="52.434293" type="traffic_light" tl="joinedS_0" tlType="actuated" controlledInner="143308549#4 81639675#0"/>
+    <node id="3246050928" x="13.538630" y="52.434293" type="traffic_light" tl="joinedS_0" controlledInner="143308549#4 81639675#0"/>
     <node id="3246050934" x="13.539393" y="52.434813" type="priority"/>
     <node id="3246050935" x="13.538009" y="52.434866" type="priority"/>
     <node id="36268429" x="13.536430" y="52.432897" type="dead_end"/>
@@ -82,7 +82,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <node id="5564696429" x="13.537753" y="52.433245" type="dead_end"/>
     <node id="5564696430" x="13.539037" y="52.434065" type="dead_end"/>
     <node id="5564696431" x="13.539096" y="52.434026" type="priority"/>
-    <node id="583899005" x="13.538419" y="52.434420" type="traffic_light" tl="joinedS_0" tlType="actuated" controlledInner="143308549#4 81639675#0"/>
+    <node id="583899005" x="13.538419" y="52.434420" type="traffic_light" tl="joinedS_0" controlledInner="143308549#4 81639675#0"/>
     <node id="837697455" x="13.537624" y="52.435110" type="priority"/>
-    <node id="cluster_1652675097_1652675099_1704693785_2697454318_2697454319_3246050929_3246050930_3246050932_3366620136_5564695000" x="13.538829" y="52.434418" type="traffic_light" tl="joinedS_0" tlType="actuated" controlledInner="143308549#4 81639675#0"/>
+    <node id="cluster_1652675097_1652675099_1704693785_2697454318_2697454319_3246050929_3246050930_3246050932_3366620136_5564695000" x="13.538829" y="52.434418" type="traffic_light" tl="joinedS_0" controlledInner="143308549#4 81639675#0"/>
 </nodes>
