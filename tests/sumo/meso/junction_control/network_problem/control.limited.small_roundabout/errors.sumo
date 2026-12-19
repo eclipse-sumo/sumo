@@ -1,0 +1,3 @@
+Warning: Option --meso-recheck delays checking entry to short edge 'ab' by 0.67s after its vehicle's scheduled exit.
+Warning: Option --meso-recheck delays checking entry to short edge 'ca' by 0.20s after its vehicle's scheduled exit.
+Warning: Option --meso-recheck delays checking entry to short edge 'bc' by 0.44s after its vehicle's scheduled exit.
