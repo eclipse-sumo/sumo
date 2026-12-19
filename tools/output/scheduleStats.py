@@ -25,6 +25,7 @@ from __future__ import print_function
 
 import os
 import sys
+from math import isfinite
 
 import pandas as pd
 
@@ -86,16 +87,25 @@ def get_options(args=None):
                         default=False, help="tell me what you are doing")
 
     options = parser.parse_args(args=args)
-    if options.routeFile is None or options.stopFile is None:
-        parser.print_help()
-        sys.exit()
-
+    if not options.routeFile:
+        parser.exit(2, "Error: --route-file is required\n")
+    if not options.stopFile:
+        parser.exit(2, "Error: --stop-file is required\n")
     if options.sType not in STATS:
-        parser.print_help()
-        sys.exit()
+        parser.exit(2, "Error: unknown --statistic-type '%s'\n" % options.sType)
 
     if options.groupBy:
         options.groupBy = options.groupBy.split(',')
+        if options.gType not in GROUPSTATS:
+            parser.exit(2, "Error: unknown --group-statistic-type '%s'\n" % options.gType)
+
+    histogramWidths = (
+        ("--histogram", options.histogram),
+        ("--group-histogram", options.gHistogram if options.groupBy else None),
+    )
+    for name, width in histogramWidths:
+        if width is not None and (not isfinite(width) or width <= 0):
+            parser.exit(2, "Error: %s requires a finite positive bin width\n" % name)
 
     return options
 
