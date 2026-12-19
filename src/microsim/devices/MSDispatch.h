@@ -185,13 +185,14 @@ public:
     ///@brief compute whether the reservation is servable
     bool isReachable(SUMOTime t, const MSDevice_Taxi* taxi, const Reservation& res, SUMOAbstractRouter<MSEdge, SUMOVehicle>& router);
 
-    ///@brief compute directTime and detourTime
+    /// @brief Compute detour time and optionally reuse the first leg travel time.
+    /// @param[in,out] timeFirstLeg Travel time of the first leg, computed if negative.
     static double computeDetourTime(SUMOTime t, SUMOTime viaTime, const MSDevice_Taxi* taxi,
                                     const MSEdge* from, double fromPos,
                                     const MSEdge* via, double viaPos,
                                     const MSEdge* to, double toPos,
                                     SUMOAbstractRouter<MSEdge, SUMOVehicle>& router,
-                                    double& timeDirect) ;
+                                    double& timeDirect, double* timeFirstLeg = nullptr);
 
 
     /// @brief whether the last call to computeDispatch has left servable reservations
