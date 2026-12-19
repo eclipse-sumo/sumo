@@ -191,6 +191,7 @@ Simulation::step(const double time) {
 void
 Simulation::executeMove() {
     MSNet::getInstance()->simulationStep(true);
+    Helper::handleSubscriptions(SIMSTEP);
 }
 
 
@@ -954,6 +955,9 @@ Simulation::getParameter(const std::string& objectID, const std::string& key) {
         }
         throw TraCIException("Unknown parameter '" + key + "'");
     } else if (objectID == "") {
+        if (key == "traci.subscriptionSnapshot") {
+            return "true";
+        }
         return MSNet::getInstance()->getParameter(key, "");
     } else {
         throw TraCIException("Simulation parameter '" + key + "' is not supported for object id '" + objectID + "'. Use empty id for generic network parameters");

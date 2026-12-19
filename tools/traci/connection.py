@@ -88,7 +88,8 @@ class Connection(StepManager):
         self._string = bytes()
         self._queue = []
         self._subscriptionMapping = {}
-        self._lock = threading.Lock()
+        self._supportsSubscriptionSnapshot = None
+        self._lock = threading.RLock()
         for domain in DOMAINS:
             domain._register(self, self._subscriptionMapping)
         if traceFile is not None:
@@ -377,6 +378,20 @@ class Connection(StepManager):
         if type(step) is int and step >= 1000:
             warnings.warn("API change now handles step as floating point seconds", stacklevel=2)
         result = self._sendCmd(tc.CMD_SIMSTEP, None, None, "D", step)
+        responses = self._readSubscriptions(result)
+        self.manageStepListeners(step)
+        return responses
+
+    def executeMove(self):
+        with self._lock:
+            if self._supportsSubscriptionSnapshot is None:
+                self._supportsSubscriptionSnapshot = (
+                    self.simulation.getParameter("", "traci.subscriptionSnapshot") == "true")
+            self._sendCmd(tc.CMD_EXECUTEMOVE, None, None)
+            if self._supportsSubscriptionSnapshot:
+                self._readSubscriptions(self._sendCmd(tc.CMD_GET_SUBSCRIPTION_SNAPSHOT, None, None))
+
+    def _readSubscriptions(self, result):
         for subscriptionResults in self._subscriptionMapping.values():
             subscriptionResults.reset()
         numSubs = result.readInt()
@@ -384,7 +399,6 @@ class Connection(StepManager):
         while numSubs > 0:
             responses.append(self._readSubscription(result))
             numSubs -= 1
-        self.manageStepListeners(step)
         return responses
 
     def getVersion(self):

@@ -275,11 +275,11 @@ class SimulationDomain(Domain):
 
     def executeMove(self):
         """executeMove() -> None
-        Make "half" a simulation step.
+        Move vehicles and refresh subscription results without completing the simulation step.
         """
         if self._connection is None:
             raise FatalTraCIError("Not connected.")
-        self._connection._sendCmd(tc.CMD_EXECUTEMOVE, None, None)
+        self._connection.executeMove()
 
     def getCurrentTime(self):
         """getCurrentTime() -> integer
