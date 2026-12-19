@@ -145,7 +145,7 @@ def main(options):
                         edgeIDs = tuple([e.getID() for e in edges])
                         incomingRoutes[edges[-1]].add(edgeIDs)
 
-    with open(options.outfile, 'w') as outf:
+    with sumolib.miscutils.openz(os.path.abspath(options.outfile), 'w') as outf:
         sumolib.xml.writeHeader(outf, root="additional", options=options)
         for junction in net.getNodes():
             if len(junction.getOutgoing()) > 1:
