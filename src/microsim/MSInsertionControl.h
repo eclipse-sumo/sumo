@@ -93,6 +93,9 @@ public:
      */
     int emitVehicles(SUMOTime time);
 
+    /// @brief Attempt admission at the given time without enqueuing or retrying the vehicle.
+    bool tryInsertImmediately(SUMOVehicle& veh, SUMOTime time);
+
 
     /** @brief Adds a single vehicle for departure
      *
@@ -204,6 +207,9 @@ private:
      */
     int tryInsert(SUMOTime time, SUMOVehicle* veh,
                   MSVehicleContainer::VehicleVector& refusedEmits);
+
+    /// @brief Whether the running vehicle limit allows one more departure.
+    bool hasVehicleCapacity() const;
 
 
     /** @brief Adds all vehicles that should have been emitted earlier to the refuse container

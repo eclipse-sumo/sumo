@@ -1,0 +1,7 @@
+<additional>
+    <taz id="origin" edges="SC"/>
+    <taz id="destination" edges="CN"/>
+    <route id="stopped" edges="SC CN">
+        <stop lane="SC_0" startPos="41" endPos="42" duration="100"/>
+    </route>
+</additional>
