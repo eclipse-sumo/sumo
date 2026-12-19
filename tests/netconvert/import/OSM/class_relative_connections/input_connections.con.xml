@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<connections xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
+    <connection from="10" to="20" fromLane="passenger:0" toLane="passenger:0" pass="true"/>
+</connections>
