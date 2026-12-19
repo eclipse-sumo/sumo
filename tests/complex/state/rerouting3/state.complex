@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-20T12:17:36.318759+01:00 by Eclipse SUMO sumo v1_28_0+0690-13c0e984c23
+<!-- generated on 2026-12-19T11:34:02.853543+01:00 by Eclipse SUMO sumo v1.29.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -33,7 +33,7 @@
 </sumoConfiguration>
 -->
 
-<snapshot type="micro" version="v1_28_0+0690-13c0e984c23" time="100.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+<snapshot type="micro" version="v1.29.0-0000000000" time="100.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
     <route id="!0" state="0" edges="D0E0 E0E1 E1D1 D1C1 C1B1 B1A1 A1A0"/>
     <route id="!10" state="0" edges="D4C4 C4C3 C3C2 C2C1 C1D1 D1E1"/>
     <route id="!100" state="0" edges="E3E4 E4D4 D4D3 D3D2 D2E2 E2E3"/>
@@ -1128,7 +1128,7 @@
         <edge id="A0B0" speed="13.89" pastSpeed="13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89"/>
         <edge id="A1A0" speed="13.85" pastSpeed="14.45 14.64 14.81 13.10 14.19 14.12 13.32 13.19 13.29 13.42"/>
         <edge id="A1A2" speed="10.95" pastSpeed="13.89 13.89 7.08 8.55 10.36 10.53 12.52 13.30 9.37 10.01"/>
-        <edge id="A1B1" speed="3.33" pastSpeed="10.64 8.13 5.80 4.29 2.75 1.21 0.36 0.07 0.04 0.02"/>
+        <edge id="A1B1" speed="3.33" pastSpeed="10.64 8.13 5.80 4.29 2.75 1.21 0.36 0.067 0.038 0.024"/>
         <edge id="A2A1" speed="9.25" pastSpeed="8.36 7.86 8.84 10.14 9.17 7.69 6.81 7.15 13.23 13.20"/>
         <edge id="A2A3" speed="13.00" pastSpeed="11.38 12.60 12.93 13.61 13.80 13.71 13.11 12.93 13.29 12.66"/>
         <edge id="A2B2" speed="10.18" pastSpeed="5.82 7.00 7.98 9.43 10.17 11.34 12.35 12.29 12.82 12.55"/>
