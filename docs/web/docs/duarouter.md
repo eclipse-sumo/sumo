@@ -57,7 +57,20 @@ Such a *routeDistribution* is used during [dynamic user assignment
 (DUA)](Demand/Dynamic_User_Assignment.md) but can also be loaded
 directly into [sumo](sumo.md).
 
-## Options
+### Per-trip routing cost limits
+
+A trip can set its own positive routing cost limit with a parameter.
+
+~~~xml
+<trip id="bounded" depart="0" from="a" to="b">
+    <param key="routing.maxCost" value="90"/>
+</trip>
+~~~
+
+The limit uses the units of the selected routing weight. The travel-time weight uses seconds.
+Routing rejects a route whose total cost exceeds the limit. Dijkstra also stops expanding the current query when the cheapest remaining edge already exceeds the limit.
+
+# Options
 
 You may use a XML schema definition file for setting up a duarouter
 configuration:

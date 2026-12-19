@@ -96,11 +96,14 @@ def _getMinPath(paths, detoursOut=None, indicesOut=None, priorEdges=0):
 def mapTrace(trace, net, delta, verbose=False, airDistFactor=2, fillGaps=0, gapPenalty=-1,
              debug=False, direction=False, vClass=None, vias=None, reversalPenalty=0.,
              fastest=False, resultDetours=None, preferences={}, distPenalty=2,
-             resultIndices=None):
+             resultIndices=None, maxLegCosts=None):
     """
     matching a list of 2D positions to consecutive edges in a network.
     The positions are assumed to be dense (i.e. covering each edge of the route) and in the correct order.
+    maxLegCosts can set one routing search limit for each pair of consecutive positions.
     """
+    if maxLegCosts is not None and len(maxLegCosts) != max(0, len(trace) - 1):
+        raise ValueError("maxLegCosts requires one search limit per pair of consecutive positions")
     result = ()
     if resultDetours is None:
         resultDetours = []
@@ -173,11 +176,15 @@ def mapTrace(trace, net, delta, verbose=False, airDistFactor=2, fillGaps=0, gapP
                         else:
                             penalty = airDistFactor * advance if gapPenalty < 0 else gapPenalty
                             maxGap = min(penalty + edge.getLength() + path[-1].getLength(), fillGaps)
+                            searchOptions = {}
+                            if maxLegCosts is not None and maxLegCosts[idx - 1] < maxGap:
+                                maxGap = maxLegCosts[idx - 1]
+                                searchOptions["reuseSearchState"] = False
                             extension, cost = net.getOptimalPath(path[-1], edge, maxCost=maxGap,
                                                                  fastest=fastest,
                                                                  reversalPenalty=reversalPenalty,
                                                                  fromPos=lastBase, toPos=base, vClass=vClass,
-                                                                 preferences=preferences)
+                                                                 preferences=preferences, **searchOptions)
                             nPathCalls += 1
                             if extension is None:
                                 airLineDist = euclidean(

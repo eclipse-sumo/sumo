@@ -80,10 +80,11 @@ public:
     RailwayRouter(const std::vector<E*>& edges, bool unbuildIsWarning, typename SUMOAbstractRouter<E, V>::Operation effortOperation,
                   typename SUMOAbstractRouter<E, V>::Operation ttOperation = nullptr, bool silent = false,
                   bool havePermissions = false, const bool haveRestrictions = false, double maxTrainLength = 5000,
-                  double reversalPenalty = 60) :
+                  double reversalPenalty = 60, typename _InternalDijkstra::EffortLimit effortLimit = nullptr) :
         SUMOAbstractRouter<E, V>("RailwayRouter", unbuildIsWarning, effortOperation, ttOperation, havePermissions, haveRestrictions),
         myInternalRouter(nullptr), myOriginal(nullptr), mySilent(silent),
         myMaxTrainLength(maxTrainLength),
+        myEffortLimit(effortLimit),
         myLastFrom(nullptr) {
         myReversalPenalty = reversalPenalty;
         myStaticOperation = effortOperation;
@@ -165,7 +166,8 @@ private:
         myInternalRouter(nullptr),
         myOriginal(other),
         mySilent(other->mySilent),
-        myMaxTrainLength(other->myMaxTrainLength)
+        myMaxTrainLength(other->myMaxTrainLength),
+        myEffortLimit(other->myEffortLimit)
     {}
 
     void ensureInternalRouter() {
@@ -213,7 +215,11 @@ private:
         if (myLastFrom != start) {
             myInternalRouter->setBulkMode(false);
         }
-        bool success = myInternalRouter->compute(start->getRailwayRoutingEdge(), to->getRailwayRoutingEdge(), vehicle, msTime, intoTmp, silent);
+        // Back-tracking edges are removed from the resulting path, so their virtual cost cannot be used here.
+        const double limit = myEffortLimit != nullptr && backLengths.empty()
+                             ? myEffortLimit(vehicle) : std::numeric_limits<double>::infinity();
+        bool success = myInternalRouter->computeWithEffortLimit(start->getRailwayRoutingEdge(), to->getRailwayRoutingEdge(),
+                       vehicle, msTime, intoTmp, limit, silent);
         myLastFrom = start;
 #ifdef RailwayRouter_DEBUG_ROUTES
         std::cout << "RailRouter veh=" << vehicle->getID() << " from=" << from->getID() << " to=" << to->getID() << " t=" << time2string(msTime)
@@ -344,7 +350,7 @@ private:
     }
 
 private:
-    _InternalRouter* myInternalRouter;
+    _InternalDijkstra* myInternalRouter;
     RailwayRouter<E, V>* const myOriginal;
     /// @brief a RailEdge for every existing edge, filled on construction (but not in clones)
     std::vector<_RailEdge*> myInitialEdges;
@@ -355,6 +361,8 @@ private:
     const bool mySilent;
 
     const double myMaxTrainLength;
+
+    const typename _InternalDijkstra::EffortLimit myEffortLimit;
 
     /// @brief track previous edge for correct bulk routing
     const E* myLastFrom;

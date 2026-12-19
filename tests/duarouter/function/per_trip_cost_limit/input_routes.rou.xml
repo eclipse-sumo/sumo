@@ -1,0 +1,15 @@
+<routes>
+    <trip id="a-tight" depart="0" from="beg" to="end">
+        <param key="routing.maxCost" value="1"/>
+    </trip>
+    <trip id="b-wide" depart="0" from="beg" to="end">
+        <param key="routing.maxCost" value="100"/>
+    </trip>
+    <trip id="c-tight-after" depart="0" from="beg" to="end">
+        <param key="routing.maxCost" value="1"/>
+    </trip>
+    <trip id="d-unlimited" depart="0" from="beg" to="end"/>
+    <trip id="e-invalid" depart="0" from="beg" to="end">
+        <param key="routing.maxCost" value="0"/>
+    </trip>
+</routes>

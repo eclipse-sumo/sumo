@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-13T04:43:44.746097+00:00 by Eclipse SUMO duarouter v1.28.0
+<duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
+
+    <input>
+        <net-file value="input_net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <output-file value="routes.rou.xml"/>
+    </output>
+
+    <processing>
+        <bulk-routing value="true"/>
+    </processing>
+
+    <report>
+        <ignore-errors value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</duarouterConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="b-wide" depart="0.00">
+        <routeDistribution last="0">
+            <route cost="28.80" probability="1.00000000" edges="beg middle middle2 end"/>
+        </routeDistribution>
+        <param key="routing.maxCost" value="100"/>
+    </vehicle>
+    <vehicle id="d-unlimited" depart="0.00">
+        <routeDistribution last="0">
+            <route cost="28.80" probability="1.00000000" edges="beg middle middle2 end"/>
+        </routeDistribution>
+    </vehicle>
+</routes>

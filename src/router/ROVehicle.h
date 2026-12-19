@@ -82,6 +82,9 @@ public:
      */
     const ROEdge* getDepartEdge() const;
 
+    /// @brief Get the optional routing effort limit for this vehicle.
+    double getRoutingCostLimit() const;
+
 
     void computeRoute(const RORouterProvider& provider,
                       const bool removeLoops, MsgHandler* errorHandler);
