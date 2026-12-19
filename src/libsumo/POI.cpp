@@ -189,6 +189,8 @@ POI::highlight(const std::string& poiID, const TraCIColor& col, double size, con
     // NOTE: Code is duplicated in large parts in Vehicle.cpp
     PointOfInterest* poi = getPoI(poiID);
 
+    Polygon::checkHighlightParameters(alphaMax, duration, type);
+
     // Center of the highlight circle
     Position* center = dynamic_cast<Position*>(poi);
     // Size of the highlight circle
@@ -234,7 +236,9 @@ POI::highlight(const std::string& poiID, const TraCIColor& col, double size, con
         alphaSpan = {0., (double) alphaMax, ((double) alphaMax) / 3., 0.};
     }
     // Attach dynamics
-    Polygon::addDynamics(polyID, "", timeSpan, alphaSpan, false, false);
+    if (!timeSpan.empty()) {
+        Polygon::addDynamics(polyID, "", timeSpan, alphaSpan, false, false);
+    }
 }
 
 
