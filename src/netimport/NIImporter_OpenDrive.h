@@ -742,7 +742,19 @@ protected:
     /// transform Poly3 into a list of offsets, adding intermediate points to geom if needed
     static std::vector<double> discretizeOffsets(PositionVector& geom, const std::vector<OpenDriveLaneOffset>& offsets, const std::string& id);
 
-    static void addOffsets(bool left, PositionVector& geom, const std::vector<OpenDriveLaneOffset>& offsets, const std::string& id, std::vector<double>& result);
+    static double evaluatePoly3(const std::vector<Poly3>& polys, double pos, double defaultVal, bool atSectionEnd = false);
+
+    static void collectPoly3Samples(const std::vector<Poly3>& polys, double sOffsetBase,
+                                    double sStart, double sEnd, double scale, double curveRes,
+                                    std::vector<double>& breakpoints, std::vector<double>& curveSamples);
+
+    static std::vector<double> refineGeometry(PositionVector& geom, double sStart, double sEnd,
+            std::vector<double>& breakpoints, std::vector<double>& curveSamples, double minCurveSpacing);
+
+    static void applyCustomLaneShapes(const OpenDriveEdge* e, const OpenDriveLaneSection& sec,
+                                      bool left, double secStart, double secEnd, const PositionVector& refGeom,
+                                      const std::vector<OpenDriveLane>& lanes, const NBTypeCont& tc,
+                                      double curveRes, NBEdge* currEdge);
 
     /** @brief Rechecks lane sections of the given edges
      *
