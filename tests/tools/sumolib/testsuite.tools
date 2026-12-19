@@ -51,6 +51,9 @@ getOptimalPath_routingType
 # test using routingType to influence results. refs #17560
 getOptimalPath_routingType2
 
+# import option metadata from a native application template
+imported_options_template
+
 # testing statistics
 statistics
 

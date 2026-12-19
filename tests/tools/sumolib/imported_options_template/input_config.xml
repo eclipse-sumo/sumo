@@ -1,0 +1,9 @@
+<configuration>
+    <input>
+        <net-file type="STR" value="" help="Network to read"/>
+    </input>
+    <processing>
+        <reverse type="BOOL" value="false" help="Reverse the direction"/>
+        <offset type="FLOAT" value="0" help="Position offset"/>
+    </processing>
+</configuration>
