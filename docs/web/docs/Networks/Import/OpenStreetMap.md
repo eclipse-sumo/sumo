@@ -305,6 +305,8 @@ throughput, jams and even deadlocks due to the short intermediate edges
 and the difficulty in computing proper traffic light plans for the
 junction clusters.
 
+At a junction with at least three road approaches, netconvert imports a node tagged with `highway=stop` and `stop=all` as an `allway_stop` junction. Traffic on every approach must stop. A `direction` or `stop:direction` tag must have the value `both` for the stop to apply to the whole junction.
+
 ## Traffic Lights
 
 ### Interpreting traffic light information in OSM

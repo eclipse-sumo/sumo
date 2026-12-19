@@ -99,6 +99,9 @@ protected:
             :
             id(_id), lon(_lon), lat(_lat), ele(0.),
             tlsControlled(false),
+            highwayStop(false),
+            stopAll(false),
+            directionalStop(false),
             pedestrianCrossing(false),
             railwayCrossing(false),
             railwaySignal(SIGNAL_NONE),
@@ -119,6 +122,12 @@ protected:
         double ele;
         /// @brief Whether this is a tls controlled junction
         bool tlsControlled;
+        /// @brief Whether this node carries highway=stop
+        bool highwayStop;
+        /// @brief Whether this node carries stop=all
+        bool stopAll;
+        /// @brief Whether an explicit direction limits the stop
+        bool directionalStop;
         /// @brief Whether this is a pedestrian crossing
         bool pedestrianCrossing;
         /// @brief Whether this is a railway crossing

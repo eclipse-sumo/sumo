@@ -1,0 +1,4 @@
+--osm-files osm.xml
+--junctions.join
+--tls.guess-signals
+--no-internal-links

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6">
+    <node id="1" lat="52.000" lon="12.998"/>
+    <node id="2" lat="52.000" lon="13.011"/>
+    <node id="3" lat="51.999" lon="13.000"/>
+    <node id="4" lat="52.001" lon="13.000"/>
+    <node id="5" lat="52.000" lon="13.000">
+        <tag k="stop" v="all"/>
+        <tag k="highway" v="stop"/>
+    </node>
+    <node id="6" lat="52.000" lon="13.001">
+        <tag k="highway" v="stop"/>
+    </node>
+    <node id="13" lat="51.999" lon="13.003"/>
+    <node id="14" lat="52.001" lon="13.003"/>
+    <node id="15" lat="52.000" lon="13.003">
+        <tag k="highway" v="stop"/>
+        <tag k="stop" v="minor"/>
+    </node>
+    <node id="23" lat="51.999" lon="13.006"/>
+    <node id="24" lat="52.001" lon="13.006"/>
+    <node id="25" lat="52.000" lon="13.006">
+        <tag k="stop" v="all"/>
+    </node>
+    <node id="33" lat="51.999" lon="13.009"/>
+    <node id="34" lat="52.001" lon="13.009"/>
+    <node id="35" lat="52.000" lon="13.009">
+        <tag k="highway" v="stop"/>
+        <tag k="stop" v="all"/>
+        <tag k="crossing" v="traffic_signals"/>
+    </node>
+    <way id="100">
+        <nd ref="1"/>
+        <nd ref="5"/>
+        <nd ref="6"/>
+        <nd ref="15"/>
+        <nd ref="25"/>
+        <nd ref="35"/>
+        <nd ref="2"/>
+        <tag k="highway" v="residential"/>
+    </way>
+    <way id="200">
+        <nd ref="3"/>
+        <nd ref="5"/>
+        <nd ref="4"/>
+        <tag k="highway" v="secondary"/>
+        <tag k="maxspeed" v="50"/>
+    </way>
+    <way id="210">
+        <nd ref="13"/>
+        <nd ref="15"/>
+        <nd ref="14"/>
+        <tag k="highway" v="secondary"/>
+        <tag k="maxspeed" v="50"/>
+    </way>
+    <way id="220">
+        <nd ref="23"/>
+        <nd ref="25"/>
+        <nd ref="24"/>
+        <tag k="highway" v="secondary"/>
+        <tag k="maxspeed" v="50"/>
+    </way>
+    <way id="230">
+        <nd ref="33"/>
+        <nd ref="35"/>
+        <nd ref="34"/>
+        <tag k="highway" v="secondary"/>
+        <tag k="maxspeed" v="50"/>
+    </way>
+</osm>
