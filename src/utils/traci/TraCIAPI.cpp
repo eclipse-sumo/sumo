@@ -2761,6 +2761,17 @@ TraCIAPI::VehicleScope::changeTarget(const std::string& vehicleID, const std::st
 
 
 void
+TraCIAPI::VehicleScope::changeTarget(const std::string& vehicleID, const std::string& edgeID, const std::string& arrivalLane,
+                                    const std::string& arrivalPos, const std::string& arrivalSpeed) const {
+    if (arrivalLane.empty() && arrivalPos.empty() && arrivalSpeed.empty()) {
+        changeTarget(vehicleID, edgeID);
+    } else {
+        setStringVector(libsumo::CMD_CHANGETARGET, vehicleID, {edgeID, arrivalLane, arrivalPos, arrivalSpeed});
+    }
+}
+
+
+void
 TraCIAPI::VehicleScope::changeLane(const std::string& vehicleID, int laneIndex, double duration) const {
     tcpip::Storage content;
     content.writeUnsignedByte(libsumo::TYPE_COMPOUND);

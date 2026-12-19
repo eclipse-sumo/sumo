@@ -1138,8 +1138,9 @@ MSVehicle::hasArrivedInternal(bool oppositeTransformed) const {
 
 
 bool
-MSVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, bool onInit, int offset, bool addRouteStops, bool removeStops, std::string* msgReturn) {
-    if (MSBaseVehicle::replaceRoute(newRoute, info, onInit, offset, addRouteStops, removeStops, msgReturn)) {
+MSVehicle::replaceRouteWithArrival(ConstMSRoutePtr newRoute, const std::string& info, bool onInit, int offset,
+                                   bool addRouteStops, bool removeStops, std::string* msgReturn, const ArrivalUpdate* update) {
+    if (MSBaseVehicle::replaceRouteWithArrival(newRoute, info, onInit, offset, addRouteStops, removeStops, msgReturn, update)) {
         // update best lanes (after stops were added)
         myLastBestLanesEdge = nullptr;
         myLastBestLanesInternalLane = nullptr;

@@ -321,6 +321,17 @@ public:
      */
     bool reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<MSEdge, SUMOVehicle>& router, const bool onInit = false, const bool withTaz = false, const bool silent = false, const MSEdge* sink = nullptr);
 
+    /// @brief Reroute with optional changes to the destination lane, position and speed.
+    bool reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<MSEdge, SUMOVehicle>& router, bool onInit,
+                 bool withTaz, bool silent, const MSEdge* sink, const SUMOVehicleParameter* arrival);
+
+
+    /// @brief Values used to commit new arrival settings together with a route.
+    struct ArrivalUpdate {
+        const SUMOVehicleParameter* settings;
+        const MSEdge* target;
+        double position;
+    };
 
     /** @brief Replaces the current route by the given edges
      *
@@ -348,8 +359,9 @@ public:
      * @param[in] removeStops Whether stops should be removed if they do not fit onto the new route
      * @return Whether the new route was accepted
      */
-    virtual bool replaceRoute(ConstMSRoutePtr route, const std::string& info, bool onInit = false, int offset = 0, bool addRouteStops = true, bool removeStops = true,
-                              std::string* msgReturn = nullptr);
+    bool replaceRoute(ConstMSRoutePtr route, const std::string& info, bool onInit = false, int offset = 0,
+                      bool addRouteStops = true, bool removeStops = true, std::string* msgReturn = nullptr) override;
+
 
     /** @brief Returns the vehicle's acceleration
      *
@@ -1025,7 +1037,12 @@ public:
 
     /** @brief (Re-)Calculates the arrival position and lane from the vehicle parameters
      */
-    void calculateArrivalParams(bool onInit);
+    void calculateArrivalParams(bool onInit, const ArrivalUpdate* update = nullptr, bool sameRoute = false);
+    bool replaceRouteEdges(ConstMSEdgeVector& edges, double cost, double savings, const std::string& info,
+                           bool onInit, bool check, bool removeStops, std::string* msgReturn, const ArrivalUpdate* update);
+    double resolveArrivalPos(const MSEdge* edge, const SUMOVehicleParameter& pars) const;
+    void calculateArrivalLane(const MSEdge* edge);
+    void checkArrivalSpeed(const MSEdge* edge) const;
 
     /// @brief apply departEdge and arrivalEdge attributes
     void setDepartAndArrivalEdge();
@@ -1099,6 +1116,9 @@ public:
     };
 
 protected:
+    virtual bool replaceRouteWithArrival(ConstMSRoutePtr route, const std::string& info, bool onInit, int offset,
+                                         bool addRouteStops, bool removeStops, std::string* msgReturn, const ArrivalUpdate* update);
+
     /// @brief reset rail signal approach information
     virtual void resetApproachOnReroute() {};
 

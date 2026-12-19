@@ -146,6 +146,9 @@ alightingPersons
 # check handling of stops (#14789)
 changeTarget
 
+# change destination arrival settings on loaded and active vehicles
+changeTargetArrival
+
 # retrieve vehicle information after arrival
 keepAfterArrival
 

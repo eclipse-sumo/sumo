@@ -381,7 +381,8 @@ public:
     double getCurrentStoppingTimeSeconds() const;
 
     /// Replaces the current route by the given one
-    bool replaceRoute(ConstMSRoutePtr route,  const std::string& info, bool onInit = false, int offset = 0, bool addRouteStops = true, bool removeStops = true, std::string* msgReturn = nullptr);
+    bool replaceRouteWithArrival(ConstMSRoutePtr route, const std::string& info, bool onInit, int offset,
+                                 bool addRouteStops, bool removeStops, std::string* msgReturn, const ArrivalUpdate* update) override;
 
     /** @brief Returns whether the vehicle is allowed to pass the next junction, checks also for triggered stops
      * @return MESegment::PROCEED_YES iff the vehicle may drive over the next junction

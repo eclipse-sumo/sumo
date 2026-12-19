@@ -219,7 +219,19 @@ TraCIServerAPI_Vehicle::processSet(TraCIServer& server, tcpip::Storage& inputSto
             }
             break;
             case libsumo::CMD_CHANGETARGET: {
-                libsumo::Vehicle::changeTarget(id, StoHelp::readTypedString(inputStorage, "Change target requires a string containing the id of the new destination edge as parameter."));
+                const int type = inputStorage.readUnsignedByte();
+                if (type == libsumo::TYPE_STRING) {
+                    libsumo::Vehicle::changeTarget(id, inputStorage.readString());
+                } else if (type == libsumo::TYPE_STRINGLIST) {
+                    auto args = inputStorage.readStringList();
+                    if (args.empty() || args.size() > 4) {
+                        throw libsumo::TraCIException("Change target needs an edge ID and up to three arrival settings.");
+                    }
+                    args.resize(4);
+                    libsumo::Vehicle::changeTarget(id, args[0], args[1], args[2], args[3]);
+                } else {
+                    throw libsumo::TraCIException("Change target requires a destination edge string or a string list with arrival settings.");
+                }
             }
             break;
             case libsumo::CMD_OPENGAP: {
