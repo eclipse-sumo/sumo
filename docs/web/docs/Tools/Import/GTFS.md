@@ -68,6 +68,8 @@ When a GTFS archive includes `vehicle_category_id` values in `routes.txt`, `trip
 
 Use **--infer-vehicle-categories** to fill missing route categories from supported [extended GTFS route types](https://developers.google.com/transit/gtfs/reference/extended-route-types) and service names such as `ICE`, `RB`, `Express`, or `BRT`. The importer preserves category IDs provided by the feed and still applies trip and stop overrides. Inferred categories identify services, so they leave passenger capacity unspecified.
 
+When matching GTFS stops to the network, use **--line-time-tolerance** to share line IDs between trips on the same GTFS route with the same ordered stops. The scheduled departure time at each stop, measured from the start of the trip, must be within the given number of seconds of the first trip in that line group. Each route keeps its own timetable. The default of **0** uses exact times. **--original-lines** uses the GTFS line names and ignores the tolerance.
+
 ## known stop locations
 
 Running time and mapping quality depends on testing the right candidate edges for placing stops and building up the route.
