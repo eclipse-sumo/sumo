@@ -2085,7 +2085,14 @@ MSPModel_Striping::PState::walk(const Obstacles& obs) {
     const double maxYSpeed = MIN2(MAX2(vMax * LATERAL_SPEED_FACTOR, vMax - xSpeed), stripeWidth);
     double ySpeed = 0;
     double yDist = 0;
-    if (utility[next] > OBSTRUCTION_THRESHOLD && utility[chosen] > OBSTRUCTION_THRESHOLD) {
+    // Wait longitudinally while giving an oncoming vehicle room to pass.
+    const Obstacle& currentObstacle = obs[current];
+    const bool sidestepOnEntry = isWaitingToEnter() && !myAmJammed && myLane->isNormal()
+            && distance[current] == DIST_OVERLAP && currentObstacle.type == OBSTACLE_VEHICLE
+            && currentObstacle.vehicle != nullptr
+            && currentObstacle.vehicle->getLane() == myLane && myDir == BACKWARD
+            && current == stripe(myPosLat);
+    if (!sidestepOnEntry && utility[next] > OBSTRUCTION_THRESHOLD && utility[chosen] > OBSTRUCTION_THRESHOLD) {
         // don't move laterally if the stripes are blocked
         yDist = (chosen * stripeWidth) - myPosLat;
         if (fabs(yDist) > NUMERICAL_EPS) {
@@ -2093,7 +2100,7 @@ MSPModel_Striping::PState::walk(const Obstacles& obs) {
                       MIN2(maxYSpeed, DIST2SPEED(yDist)) :
                       MAX2(-maxYSpeed, DIST2SPEED(yDist)));
         }
-    } else if (utility[next] <= OBSTRUCTION_THRESHOLD && obs[next].type == OBSTACLE_VEHICLE
+    } else if ((sidestepOnEntry || (utility[next] <= OBSTRUCTION_THRESHOLD && obs[next].type == OBSTACLE_VEHICLE))
                // still on the road
                && stripe() == stripe(myPosLat)
                // only when the vehicle is moving on the same lane
@@ -2105,7 +2112,9 @@ MSPModel_Striping::PState::walk(const Obstacles& obs) {
             // the right side
             stepAsideDir = FORWARD;
         }
-        myAmJammed = true; // ignore pedestrian-pedestrian collisions
+        if (!sidestepOnEntry) {
+            myAmJammed = true; // ignore pedestrian-pedestrian collisions
+        }
         ySpeed = stepAsideDir * vMax;
     }
 

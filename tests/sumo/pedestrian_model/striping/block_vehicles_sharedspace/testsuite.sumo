@@ -56,3 +56,6 @@ walkingarea_and_crossing
 # pedestrian and vehicle face each other at walkingarea/shared space
 walkingarea_and_crossing2
 tls
+
+# Step aside when an oncoming car blocks a newly departed pedestrian
+walking_backward_delayed
