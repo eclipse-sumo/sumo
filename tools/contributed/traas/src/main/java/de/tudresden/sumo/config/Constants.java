@@ -1339,6 +1339,9 @@ public class Constants {
     // triggers saving simulation state (set: simulation)
     public static final int CMD_LOAD_SIMSTATE = 0x96;
 
+    // refresh the intermodal routing network (set: simulation)
+    public static final int CMD_RESET_INTERMODAL_ROUTER = 0x97;
+
     // retrieve detail data for each collision
     public static final int VAR_COLLISIONS = 0x23;
 

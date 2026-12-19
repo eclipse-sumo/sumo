@@ -311,10 +311,6 @@ MSVehicleControl::addVehicle(const std::string& id, SUMOVehicle* v) {
         // id not in myVehicleDict.
         myVehicleDict[id] = v;
         handleTriggeredDepart(v, true);
-        const SUMOVehicleParameter& pars = v->getParameter();
-        if (v->getVClass() != SVC_TAXI && pars.line != "" && pars.repetitionNumber < 0) {
-            myPTVehicles.push_back(v);
-        }
         return true;
     }
     return false;
@@ -373,10 +369,6 @@ MSVehicleControl::deleteVehicle(SUMOVehicle* veh, bool discard, bool wasKept) {
     }
     if (veh != nullptr) {
         myVehicleDict.erase(veh->getID());
-    }
-    auto ptVehIt = std::find(myPTVehicles.begin(), myPTVehicles.end(), veh);
-    if (ptVehIt != myPTVehicles.end()) {
-        myPTVehicles.erase(ptVehIt);
     }
     delete veh;
 }
@@ -600,10 +592,24 @@ MSVehicleControl::getTeleportCount() const {
 
 void
 MSVehicleControl::adaptIntermodalRouter(MSTransportableRouter& router) const {
-    for (const SUMOVehicle* const veh : myPTVehicles) {
-        // add single vehicles with line attribute which are not part of a flow
-        ConstMSRoutePtr const route = MSRoute::dictionary(veh->getParameter().routeid);
-        router.getNetwork()->addSchedule(veh->getParameter(), route == nullptr ? nullptr : &route->getStops());
+    std::vector<const MSBaseVehicle*> vehicles;
+    for (const auto& item : myVehicleDict) {
+        const SUMOVehicle* veh = item.second;
+        const SUMOVehicleParameter& pars = veh->getParameter();
+        if (veh->getVClass() != SVC_TAXI && !pars.line.empty() && pars.repetitionNumber < 0) {
+            vehicles.push_back(static_cast<const MSBaseVehicle*>(veh));
+        }
+    }
+    // Build each line in vehicle creation order, including vehicles assigned a line through TraCI.
+    std::sort(vehicles.begin(), vehicles.end(), ComparatorNumericalIdLess());
+    for (const MSBaseVehicle* veh : vehicles) {
+        SUMOVehicleParameter schedule = veh->getParameter();
+        schedule.stops = veh->getPastStops();
+        for (const MSStop& stop : veh->getStops()) {
+            // The stop already includes its route's departure offset and any later timetable edits.
+            schedule.stops.push_back(stop.pars);
+        }
+        router.getNetwork()->addSchedule(schedule);
     }
 }
 
