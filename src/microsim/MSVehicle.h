@@ -2158,6 +2158,9 @@ protected:
      * result can be used directly by getPositionOnLane(...) */
     double getBackPositionOnLane(const MSLane* lane, bool calledByGetPosition) const;
 
+    // Compute the position on other touched lanes and when driving opposite.
+    double computeBackPositionOnLane(const MSLane* lane, bool calledByGetPosition) const;
+
     /** @brief Returns whether this vehicle has already arived
      * (reached the arrivalPosition on its final edge)
      * method is called in the context of excecuteMove where opposite-direction
