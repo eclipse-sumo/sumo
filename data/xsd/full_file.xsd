@@ -42,7 +42,7 @@
                     </xsd:complexType>
                 </xsd:element>
             </xsd:sequence>
-            <xsd:attribute name="timestep" use="required" type="nonNegativeFloatType"/>
+            <xsd:attribute name="timestep" use="required" type="timeType"/>
         </xsd:complexType>
     </xsd:element>
     <xsd:element name="edge">

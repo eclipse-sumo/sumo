@@ -13,6 +13,9 @@ ticket3917
 # Testing route files
 routes
 
+# Testing clock-formatted full output
+full_export_clock
+
 # Testing SUMO additional files
 additional
 
