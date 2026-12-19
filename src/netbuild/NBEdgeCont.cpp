@@ -161,6 +161,8 @@ NBEdgeCont::applyOptions(OptionsCont& oc) {
 
 void
 NBEdgeCont::clear() {
+    myOSMLaneConnectivity.clear();
+    myOSMLaneConnectivityEdges.clear();
     for (const auto& i : myEdges) {
         delete i.second;
     }
@@ -416,6 +418,12 @@ NBEdgeCont::erase(NBDistrictCont& dc, NBEdge* edge) {
 
 void
 NBEdgeCont::extract(NBDistrictCont& dc, NBEdge* edge, bool remember) {
+    if (myOSMLaneConnectivityEdges.erase(edge) != 0) {
+        myOSMLaneConnectivity.erase(std::remove_if(myOSMLaneConnectivity.begin(), myOSMLaneConnectivity.end(),
+                                     [edge](const OSMLaneConnectivity& connectivity) {
+            return connectivity.from == edge || connectivity.to == edge;
+        }), myOSMLaneConnectivity.end());
+    }
     if (remember) {
         const auto& prevExtracted = myExtractedEdges.find(edge->getID());
         if (prevExtracted != myExtractedEdges.end()) {
@@ -1195,6 +1203,124 @@ NBEdgeCont::recheckPostProcessConnections() {
                 edge->removeFromConnections(c.toEdge);
             }
         }
+    }
+}
+
+
+namespace {
+std::vector<int>
+getOSMConnectivityLanes(const NBEdge* edge) {
+    std::vector<int> roadLanes;
+    for (int i = 0; i < edge->getNumLanes(); ++i) {
+        const SVCPermissions permissions = edge->getPermissions(i);
+        // The OSM lane count is ambiguous for separately imported bicycle lanes.
+        if (permissions == SVC_BICYCLE || permissions == 0) {
+            return {};
+        }
+        if ((permissions & SVC_ROAD_MOTOR_CLASSES) != 0) {
+            roadLanes.push_back(i);
+        }
+    }
+    // OSM numbers lanes from the left in the direction of travel.
+    if (!OptionsCont::getOptions().getBool("lefthand")) {
+        std::reverse(roadLanes.begin(), roadLanes.end());
+    }
+    return roadLanes;
+}
+}
+
+
+bool
+NBEdgeCont::addOSMLaneConnectivity(NBEdge* from, NBEdge* to, const std::vector<std::pair<int, int>>& lanes) {
+    const int fromCount = (int)getOSMConnectivityLanes(from).size();
+    const int toCount = (int)getOSMConnectivityLanes(to).size();
+    if (lanes.empty() || std::any_of(lanes.begin(), lanes.end(), [=](const std::pair<int, int>& lane) {
+        return lane.first < 1 || lane.first > fromCount || lane.second < 1 || lane.second > toCount;
+    })) {
+        return false;
+    }
+    for (const OSMLaneConnectivity& existing : myOSMLaneConnectivity) {
+        if (existing.from == from && existing.to == to) {
+            return existing.laneNumbers == lanes;
+        }
+    }
+    myOSMLaneConnectivity.push_back({from, to, fromCount, toCount, lanes});
+    myOSMLaneConnectivityEdges.insert(from);
+    myOSMLaneConnectivityEdges.insert(to);
+    return true;
+}
+
+
+void
+NBEdgeCont::addOSMLaneConnectivityEdges(std::set<std::string>& edges) const {
+    for (const OSMLaneConnectivity& entry : myOSMLaneConnectivity) {
+        edges.insert(entry.from->getID());
+        edges.insert(entry.to->getID());
+    }
+}
+
+
+void
+NBEdgeCont::applyOSMLaneConnectivity() {
+    for (const OSMLaneConnectivity& entry : myOSMLaneConnectivity) {
+        NBEdge* from = entry.from;
+        NBEdge* to = entry.to;
+        if (from->getToNode() != to->getFromNode() || from->getStep() == NBEdge::EdgeBuildingStep::LANES2LANES_USER) {
+            continue;
+        }
+        const std::vector<int> fromLanes = getOSMConnectivityLanes(from);
+        const std::vector<int> toLanes = getOSMConnectivityLanes(to);
+        if ((int)fromLanes.size() != entry.fromLaneCount || (int)toLanes.size() != entry.toLaneCount) {
+            continue;
+        }
+        SVCPermissions turnPermissions = 0;
+        SVCPermissions explicitPermissions = SVC_UNSPECIFIED;
+        std::set<std::pair<int, int>> previous;
+        for (const NBEdge::Connection& connection : from->getConnections()) {
+            if (connection.toEdge == to
+                    && std::find(fromLanes.begin(), fromLanes.end(), connection.fromLane) != fromLanes.end()
+                    && std::find(toLanes.begin(), toLanes.end(), connection.toLane) != toLanes.end()) {
+                SVCPermissions allowed = from->getPermissions(connection.fromLane) & to->getPermissions(connection.toLane);
+                if (connection.permissions != SVC_UNSPECIFIED) {
+                    allowed &= connection.permissions;
+                    explicitPermissions &= connection.permissions;
+                }
+                turnPermissions |= allowed;
+                previous.emplace(connection.fromLane, connection.toLane);
+            }
+        }
+        // An OSM restriction's permission mask may be carried by just one guessed lane link.
+        turnPermissions &= explicitPermissions;
+        if (turnPermissions == 0) {
+            // Leave movements prohibited by turn restrictions or edge filtering disconnected.
+            continue;
+        }
+        std::set<std::pair<int, int>> retained;
+        for (const auto& lane : entry.laneNumbers) {
+            const int fromLane = fromLanes[lane.first - 1];
+            const int toLane = toLanes[lane.second - 1];
+            const SVCPermissions shared = from->getPermissions(fromLane) & to->getPermissions(toLane);
+            const SVCPermissions allowed = turnPermissions & shared;
+            const std::pair<int, int> movement(fromLane, toLane);
+            if (previous.count(movement) != 0) {
+                retained.insert(movement);
+            } else if (allowed != 0
+                       && from->addLane2LaneConnection(fromLane, to, toLane, NBEdge::Lane2LaneInfoType::VALIDATED, true)) {
+                if (allowed != shared) {
+                    from->getConnectionRef(fromLane, to, toLane).permissions = allowed;
+                }
+                retained.insert(movement);
+            }
+        }
+        if (retained.empty()) {
+            continue;
+        }
+        for (const auto& movement : previous) {
+            if (retained.count(movement) == 0) {
+                from->removeFromConnections(to, movement.first, movement.second);
+            }
+        }
+        from->sortOutgoingConnectionsByIndex();
     }
 }
 

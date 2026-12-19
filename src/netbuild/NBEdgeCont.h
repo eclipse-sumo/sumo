@@ -541,6 +541,15 @@ public:
 
     /// @brief Try to set any stored connections
     void recheckPostProcessConnections();
+
+    /// @brief Store direct lane links from an OSM lane connectivity relation
+    bool addOSMLaneConnectivity(NBEdge* from, NBEdge* to, const std::vector<std::pair<int, int>>& lanes);
+
+    /// @brief Keep the way sections on both sides of lane connectivity relations
+    void addOSMLaneConnectivityEdges(std::set<std::string>& edges) const;
+
+    /// @brief Apply OSM lane links after the default connections have been built
+    void applyOSMLaneConnectivity();
     /// @}
 
     /// @brief assigns street signs to edges based on toNode types
@@ -745,6 +754,16 @@ private:
 
     /// @brief The list of connections to recheck
     std::map<std::string, std::vector<PostProcessConnection> > myConnections;
+
+    struct OSMLaneConnectivity {
+        NBEdge* from;
+        NBEdge* to;
+        int fromLaneCount;
+        int toLaneCount;
+        std::vector<std::pair<int, int>> laneNumbers;
+    };
+    std::vector<OSMLaneConnectivity> myOSMLaneConnectivity;
+    std::set<const NBEdge*> myOSMLaneConnectivityEdges;
 
     /// @brief The type of the dictionary where an edge may be found by its id
     typedef std::map<std::string, NBEdge*> EdgeCont;
