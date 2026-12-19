@@ -92,6 +92,10 @@ edges. Alternatively, the flow for a single edge can be restricted with an input
 
 The tool [implausibleRoutes.py](Routes.md#implausibleroutespy) can be used to generate restrictions for routes that are implausible according to a configurable heuristic.
 
+### Lane-based counts
+
+With the option **--lane-based** (**-l**), flowrouter keeps detector counts separated by lane on multi-lane edges whose lanes diverge to different successor edges at the downstream junction. Vehicles entering such an edge may change to any reachable lane allowed by lane-change permissions before crossing the detector, and then follow only the outgoing connections of that lane. Edges without diverging lanes or without detectors are aggregated to edge level. With **--lane-based-distance** {{DT_FLOAT}}, lane-based splitting applies only when a detector lies within the given distance in meters of the downstream junction, and detectors further upstream are aggregated to the edge level.
+
 # flowFromRoutes.py
 
 This script does the reverse of flowrouter.py and
