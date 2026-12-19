@@ -187,7 +187,7 @@ calls = [
                     print("ignoring variant %s for '%s'" % (variant, source))
                 continue
             haveVariant = True
-            cfg = configFiles[variant] + configFiles[app]
+            cfg = configFiles[variant] + ([] if variant == app else configFiles[app])
             if target == "" and not options.noSubdir:
                 target = generateTargetName(os.path.dirname(cfg[-1]), source)
             testPath = os.path.abspath(join(options.output, target))
