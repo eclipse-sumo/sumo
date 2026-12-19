@@ -263,12 +263,10 @@ MSFCDExport::write(OutputDevice& of, const SUMOTime timestep, const SumoXMLTag t
         }
     }
     if (tag == SUMO_TAG_NOTHING || tag == SUMO_TAG_PERSON) {
+        const auto& edges = filter ? MSDevice_FCD::getOrderedEdgeFilter() : net->getEdgeControl().getEdges();
         if (net->hasPersons() && net->getPersonControl().hasTransportables()) {
             // write persons who are not in a vehicle
-            for (const MSEdge* const e : net->getEdgeControl().getEdges()) {
-                if (filter && MSDevice_FCD::getEdgeFilter().count(e) == 0) {
-                    continue;
-                }
+            for (const MSEdge* const e : edges) {
                 for (const MSTransportable* const person : e->getSortedPersons(timestep)) {
                     if (hasOwnOutput(person, filter, shapeFilter, inRadius.count(person) > 0)) {
                         openTimestep();
@@ -279,10 +277,7 @@ MSFCDExport::write(OutputDevice& of, const SUMOTime timestep, const SumoXMLTag t
         }
         if (net->hasContainers() && net->getContainerControl().hasTransportables()) {
             // write containers which are not in a vehicle
-            for (const MSEdge* const e : net->getEdgeControl().getEdges()) {
-                if (filter && MSDevice_FCD::getEdgeFilter().count(e) == 0) {
-                    continue;
-                }
+            for (const MSEdge* const e : edges) {
                 for (MSTransportable* container : e->getSortedContainers(timestep)) {
                     if (hasOwnOutput(container, filter, shapeFilter, inRadius.count(container) > 0)) {
                         openTimestep();
