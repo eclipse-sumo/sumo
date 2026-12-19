@@ -176,6 +176,12 @@ public:
         double timeLoss;
 
     private:
+        /// @brief Combine speed samples with the collected statistics
+        void addSpeedSamples(double duration, double distance, double squaredDeviations = 0.);
+
+        /// @brief Return the duration-weighted population standard deviation of speed
+        double getSpeedStdDev() const;
+
         /// @brief The number of vehicles that changed from this lane
         int nVehLaneChangeFrom;
 
@@ -198,6 +204,9 @@ public:
         double minimalVehicleLength;
 
         //@}
+
+        /// @brief The duration-weighted sum of squared deviations from the mean speed
+        double mySpeedSquaredDeviations = 0.;
 
         /// @brief The meandata parent
         const MSMeanData_Net* myParent;

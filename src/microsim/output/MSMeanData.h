@@ -508,6 +508,11 @@ private:
     MSMeanData::MeanDataValues* createValuesSubData(MSLane* const lane, const double length, const bool doAdd) const;
 
 protected:
+    /// @brief Whether the attribute was requested through writeAttributes
+    bool isAttributeRequested(SumoXMLAttr attr) const {
+        return myWrittenAttributes.test(attr);
+    }
+
     /// @brief the minimum sample seconds
     const double myMinSamples;
 
