@@ -127,6 +127,10 @@ protected:
         int railwaySignal;
         /// @brief Whether this is a railway buffer stop
         bool railwayBufferStop;
+        /// @brief Whether highway=turning_circle is mapped for this node
+        bool turningCircle = false;
+        /// @brief Whether noexit=no is mapped for this node
+        bool explicitExit = false;
         /// @brief Whether this is a public transport stop position
         bool ptStopPosition;
         /// @brief Whether this node was excluded as a PT stop by --construction-date
@@ -401,13 +405,14 @@ private:
      * If the node is controlled by a tls, the according tls is built and added
      *  to the tls container.
      * @param[in] id The id of the node to build
-     * @param[in] osmNodes Map of node ids to information about these
      * @param[in, out] nc The node container to add the built node to
      * @param[in, out] tlsc The traffic lights logic container to add the built tls to
+     * @param[in] wayEndpointUsage Reference counts when building an endpoint of a mapped way
      * @return The built/found node
      * @exception ProcessError If the tls could not be added to the container
      */
-    NBNode* insertNodeChecking(long long int id, NBNodeCont& nc, NBTrafficLightLogicCont& tlsc);
+    NBNode* insertNodeChecking(long long int id, NBNodeCont& nc, NBTrafficLightLogicCont& tlsc,
+                               const std::map<long long int, int>* wayEndpointUsage = nullptr);
 
 
     /** @brief Builds an NBEdge

@@ -272,8 +272,8 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
         // build nodes;
         //  - the from- and to-nodes must be built in any case
         //  - the in-between nodes are only built if more than one edge references them
-        NBNode* first = insertNodeChecking(e->myCurrentNodes.front(), nc, tlsc);
-        NBNode* last = insertNodeChecking(e->myCurrentNodes.back(), nc, tlsc);
+        NBNode* first = insertNodeChecking(e->myCurrentNodes.front(), nc, tlsc, &nodeUsage);
+        NBNode* last = insertNodeChecking(e->myCurrentNodes.back(), nc, tlsc, &nodeUsage);
         NBNode* currentFrom = first;
         int running = 0;
         std::vector<long long int> passed;
@@ -432,7 +432,8 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
 // ---------------------------------------------------------------------------
 
 NBNode*
-NIImporter_OpenStreetMap::insertNodeChecking(long long int id, NBNodeCont& nc, NBTrafficLightLogicCont& tlsc) {
+NIImporter_OpenStreetMap::insertNodeChecking(long long int id, NBNodeCont& nc, NBTrafficLightLogicCont& tlsc,
+        const std::map<long long int, int>* wayEndpointUsage) {
     NBNode* node = nc.retrieve(toString(id));
     if (node == nullptr) {
         NIOSMNode* n = myOSMNodes.find(id)->second;
@@ -477,6 +478,8 @@ NIImporter_OpenStreetMap::insertNodeChecking(long long int id, NBNodeCont& nc, N
         }
         if (n->railwayBufferStop) {
             node->setParameter("buffer_stop", "true");
+            node->setFringeType(FringeType::INNER);
+        } else if (n->turningCircle && !n->explicitExit && wayEndpointUsage != nullptr && wayEndpointUsage->at(id) == 1) {
             node->setFringeType(FringeType::INNER);
         }
         if (n->railwaySignal != SIGNAL_NONE) {
@@ -1843,6 +1846,10 @@ NIImporter_OpenStreetMap::NodesHandler::myStartElement(int element, const SUMOSA
                 myCurrentNode->tlsControlled = true;
             } else if (key == "highway" && value.find("crossing") != std::string::npos) {
                 myCurrentNode->pedestrianCrossing = true;
+            } else if (key == "highway" && value == "turning_circle") {
+                myCurrentNode->turningCircle = true;
+            } else if (key == "noexit" && value == "no") {
+                myCurrentNode->explicitExit = true;
             } else if ((key == "noexit" && value == "yes")
                        || (key == "railway" && value == "buffer_stop")) {
                 myCurrentNode->railwayBufferStop = true;

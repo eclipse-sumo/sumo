@@ -2909,6 +2909,9 @@ NBNodeCont::guessFringe() {
     front.insert(bottomLeftFront.begin(), bottomLeftFront.end());
     int numFringe = 0;
     for (NBNode* n : front) {
+        if (n->getFringeType() != FringeType::DEFAULT) {
+            continue;
+        }
         const int in = (int)n->getIncomingEdges().size();
         const int out = (int)n->getOutgoingEdges().size();
         if ((in <= 1 && out <= 1) &&
@@ -2922,7 +2925,7 @@ NBNodeCont::guessFringe() {
     const double speedThreshold = OptionsCont::getOptions().getFloat("fringe.guess.speed-threshold");
     for (const auto& item : myNodes) {
         NBNode* n = item.second;
-        if (front.count(n) != 0) {
+        if (front.count(n) != 0 || n->getFringeType() != FringeType::DEFAULT) {
             continue;
         }
         if (n->getEdges().size() == 1 && n->getEdges().front()->getSpeed() > speedThreshold) {

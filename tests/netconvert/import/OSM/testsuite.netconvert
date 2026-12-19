@@ -39,6 +39,10 @@ recoverable_errors
 # import elevation data
 elevation
 
+# preserve explicitly mapped dead ends when guessing fringe nodes
+fringe_noexit
+fringe_turning_circle
+
 # check for working around a xerces transcoding bug
 xerces_bug_1947
 
