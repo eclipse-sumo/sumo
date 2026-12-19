@@ -98,7 +98,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="gneJ0" type="dead_end" x="-50.00" y="0.00" incLanes="gneE2_0" intLanes="" shape="-50.00,-6.40 -50.00,3.20 -50.00,0.00"/>
+    <junction id="gneJ0" type="dead_end" x="-50.00" y="0.00" incLanes="gneE2_0" intLanes="" shape="-50.00,-6.40 -50.00,-9.60 -50.00,3.20"/>
     <junction id="gneJ1" type="traffic_light" x="0.00" y="0.00" incLanes="gneE6_0 gneE4_0 gneE8_0 gneE0.40_0 gneE0.40_1 gneE0.40_2" intLanes="" shape="-3.20,7.20 3.20,7.20 7.20,3.20 7.20,-3.20 3.20,-13.60 -3.20,-13.60 -7.20,-9.60 -7.20,3.20">
         <request index="0"  response="000000010000" foes="000100010000"/>
         <request index="1"  response="111000110000" foes="111100110000"/>
@@ -113,9 +113,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="10" response="000000000000" foes="000111100110"/>
         <request index="11" response="000000011000" foes="000110011110"/>
     </junction>
-    <junction id="gneJ3" type="dead_end" x="50.00" y="0.00" incLanes="gneE3_0" intLanes="" shape="50.00,0.00 50.00,-3.20 50.00,0.00"/>
-    <junction id="gneJ4" type="dead_end" x="0.00" y="50.00" incLanes="gneE5_0" intLanes="" shape="0.00,50.00 3.20,50.00 0.00,50.00"/>
-    <junction id="gneJ5" type="dead_end" x="0.00" y="-50.00" incLanes="gneE7_0" intLanes="" shape="0.00,-50.00 -3.20,-50.00 0.00,-50.00"/>
+    <junction id="gneJ3" type="dead_end" x="50.00" y="0.00" incLanes="gneE3_0" intLanes="" shape="50.00,3.20 50.00,-3.20 50.00,0.00"/>
+    <junction id="gneJ4" type="dead_end" x="0.00" y="50.00" incLanes="gneE5_0" intLanes="" shape="-3.20,50.00 3.20,50.00 0.00,50.00"/>
+    <junction id="gneJ5" type="dead_end" x="0.00" y="-50.00" incLanes="gneE7_0" intLanes="" shape="3.20,-50.00 -3.20,-50.00 0.00,-50.00"/>
 
     <connection from="gneE0" to="gneE0.40" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="gneE0" to="gneE0.40" fromLane="0" toLane="1" dir="s" state="M"/>

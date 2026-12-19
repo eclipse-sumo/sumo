@@ -254,7 +254,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <param key="origEdgeIds" value="-149611526#2 149611526#2"/>
         <param key="origId" value="150751448 8243171047"/>
     </junction>
-    <junction id="cluster_259404814_9945733960_9945733961" type="priority" x="75.42" y="82.84" incLanes="-23925119#3_0" intLanes=":cluster_259404814_9945733960_9945733961_0_0" shape="77.19,79.97 78.87,77.25 77.19,79.97">
+    <junction id="cluster_259404814_9945733960_9945733961" type="priority" x="75.42" y="82.84" incLanes="-23925119#3_0" intLanes=":cluster_259404814_9945733960_9945733961_0_0" shape="77.19,79.97 75.51,82.69 78.87,77.25">
         <request index="0" response="0" foes="0" cont="0"/>
         <param key="origEdgeIds" value="-23925119#2 -23925122#0 23925119#2 23925122#0"/>
         <param key="origId" value="259404814 9945733960 9945733961"/>

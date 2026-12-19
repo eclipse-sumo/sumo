@@ -329,10 +329,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="3"  state="yyrrrrrrr"/>
     </tlLogic>
 
-    <junction id="1562373096" type="priority" x="73.64" y="32.89" incLanes="-142766510#3_0" intLanes=":1562373096_0_0" shape="73.64,32.89 75.14,35.72 73.64,32.89">
+    <junction id="1562373096" type="priority" x="73.64" y="32.89" incLanes="-142766510#3_0" intLanes=":1562373096_0_0" shape="73.64,32.89 72.14,30.06 75.14,35.72">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="1562373107" type="priority" x="39.79" y="53.25" incLanes="667470305_0 667470305_1" intLanes=":1562373107_0_0" shape="39.79,53.25 34.29,56.53 39.79,53.25">
+    <junction id="1562373107" type="priority" x="39.79" y="53.25" incLanes="667470305_0 667470305_1" intLanes=":1562373107_0_0" shape="45.29,49.97 34.29,56.53 39.79,53.25">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="354915999" type="priority" x="126.68" y="203.75" incLanes="150222604#0_0 31721330#0_0 -198357402#1_0" intLanes=":354915999_0_0 :354915999_1_0 :354915999_5_0 :354915999_3_0 :354915999_4_0" shape="123.78,205.15 129.16,201.68 127.97,198.93 127.95,197.82 128.12,196.66 128.34,195.27 128.47,193.47 125.27,193.41 125.01,193.82 124.69,193.57 124.25,193.03 123.68,192.18 122.99,191.04 117.46,194.26 117.00,194.67 115.11,197.25 117.17,198.70 118.75,199.74 120.03,200.65 121.17,201.68 122.36,203.10">
@@ -397,7 +397,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="2" response="000" foes="000" cont="0"/>
     </junction>
     <junction id="522824217" type="dead_end" x="333.98" y="158.19" incLanes="" intLanes="" shape="333.82,154.99 334.14,161.39"/>
-    <junction id="5270718858" type="priority" x="493.95" y="834.08" incLanes="-150222604#5_0" intLanes=":5270718858_0_0" shape="493.95,834.08 496.73,832.49 493.95,834.08">
+    <junction id="5270718858" type="priority" x="493.95" y="834.08" incLanes="-150222604#5_0" intLanes=":5270718858_0_0" shape="493.95,834.08 491.17,835.67 496.73,832.49">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="6249672749" type="dead_end" x="3.04" y="172.73" incLanes="667470300#2_0 667470300#2_1" intLanes="" shape="3.33,175.92 2.75,169.54"/>

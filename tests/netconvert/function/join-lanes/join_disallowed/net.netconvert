@@ -260,7 +260,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="i_3" index="3" disallow="pedestrian tram rail_urban rail rail_electric ship cable_car subway" speed="13.89" length="9.40" width="3.50" shape="640.00,358.25,250.00 650.45,358.29,250.00" type="driving"/>
     </edge>
 
-    <junction id="1008000.236.95" type="dead_end" x="650.44" y="360.04" z="250.00" incLanes="i_0 i_1 i_2 i_3" intLanes="" shape="650.44,360.04,250.00 650.49,347.44,250.00 650.44,360.04,250.00" radius="0.00"/>
+    <junction id="1008000.236.95" type="dead_end" x="650.44" y="360.04" z="250.00" incLanes="i_0 i_1 i_2 i_3" intLanes="" shape="650.44,360.04,250.00 650.40,370.64,250.00 650.49,347.44,250.00" radius="0.00"/>
     <junction id="1008000.246.35" type="priority" x="640.00" y="360.00" z="250.00" incLanes="-i_0 -i_1 -i_2 -i_3 h_0 h_1 h_2 h_3" intLanes=":1008000.246.35_0_0 :1008000.246.35_0_1 :1008000.246.35_0_2 :1008000.246.35_0_3 :1008000.246.35_4_0 :1008000.246.35_4_1 :1008000.246.35_4_2 :1008000.246.35_4_3" shape="639.96,370.60,250.00 640.05,347.40,250.00 640.00,347.30,250.00 640.00,370.60,250.00" radius="0.00">
         <request index="0" response="00000000" foes="00000000" cont="0"/>
         <request index="1" response="00000000" foes="00000000" cont="0"/>
@@ -281,7 +281,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="6" response="00000000" foes="00000000" cont="0"/>
         <request index="7" response="00000000" foes="00000000" cont="0"/>
     </junction>
-    <junction id="1008000.249.85" type="priority" x="620.00" y="360.00" z="250.00" incLanes="-g_0 -g_1 -g_2 -g_3 f_0 f_1 f_2 f_3" intLanes=":1008000.249.85_0_0 :1008000.249.85_0_1 :1008000.249.85_0_2 :1008000.249.85_0_3 :1008000.249.85_4_0 :1008000.249.85_4_1 :1008000.249.85_4_2 :1008000.249.85_4_3" shape="620.00,370.60,250.00 620.00,346.00,250.00 620.00,370.60,250.00" radius="0.00">
+    <junction id="1008000.249.85" type="priority" x="620.00" y="360.00" z="250.00" incLanes="-g_0 -g_1 -g_2 -g_3 f_0 f_1 f_2 f_3" intLanes=":1008000.249.85_0_0 :1008000.249.85_0_1 :1008000.249.85_0_2 :1008000.249.85_0_3 :1008000.249.85_4_0 :1008000.249.85_4_1 :1008000.249.85_4_2 :1008000.249.85_4_3" shape="620.00,370.60,250.00 620.00,345.60,250.00 620.00,370.60,250.00" radius="0.00">
         <request index="0" response="00000000" foes="00000000" cont="0"/>
         <request index="1" response="00000000" foes="00000000" cont="0"/>
         <request index="2" response="00000000" foes="00000000" cont="0"/>
@@ -321,7 +321,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="6" response="00000000" foes="00000000" cont="0"/>
         <request index="7" response="00000000" foes="00000000" cont="0"/>
     </junction>
-    <junction id="1008000.252.25" type="priority" x="580.00" y="360.00" z="250.00" incLanes="-c_0 -c_1 -c_2 -c_3 b_0 b_1 b_2 b_3" intLanes=":1008000.252.25_0_0 :1008000.252.25_0_1 :1008000.252.25_0_2 :1008000.252.25_0_3 :1008000.252.25_4_0 :1008000.252.25_4_1 :1008000.252.25_4_2 :1008000.252.25_4_3" shape="580.00,370.60,250.00 580.00,347.50,250.00 580.00,370.60,250.00" radius="0.00">
+    <junction id="1008000.252.25" type="priority" x="580.00" y="360.00" z="250.00" incLanes="-c_0 -c_1 -c_2 -c_3 b_0 b_1 b_2 b_3" intLanes=":1008000.252.25_0_0 :1008000.252.25_0_1 :1008000.252.25_0_2 :1008000.252.25_0_3 :1008000.252.25_4_0 :1008000.252.25_4_1 :1008000.252.25_4_2 :1008000.252.25_4_3" shape="580.00,370.60,250.00 580.00,345.60,250.00 580.00,370.60,250.00" radius="0.00">
         <request index="0" response="00000000" foes="00000000" cont="0"/>
         <request index="1" response="00000000" foes="00000000" cont="0"/>
         <request index="2" response="00000000" foes="00000000" cont="0"/>
@@ -341,7 +341,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="6" response="00000000" foes="00000000" cont="0"/>
         <request index="7" response="00000000" foes="00000000" cont="0"/>
     </junction>
-    <junction id="1008000.264.95" type="dead_end" x="560.00" y="360.00" z="250.00" incLanes="-a_0 -a_1 -a_2 -a_3" intLanes="" shape="560.00,360.00,250.00 560.00,370.60,250.00 560.00,360.00,250.00" radius="0.00"/>
+    <junction id="1008000.264.95" type="dead_end" x="560.00" y="360.00" z="250.00" incLanes="-a_0 -a_1 -a_2 -a_3" intLanes="" shape="560.00,360.00,250.00 560.00,347.40,250.00 560.00,370.60,250.00" radius="0.00"/>
 
     <connection from="-b" to="-a" fromLane="0" toLane="0" via=":1008000.254.37_0_0" dir="s" state="M"/>
     <connection from="-b" to="-a" fromLane="1" toLane="1" via=":1008000.254.37_0_1" dir="s" state="M"/>

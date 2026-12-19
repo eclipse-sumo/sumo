@@ -91,15 +91,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="9"  response="00110000000" foes="00110000100"/>
         <request index="10" response="00000000000" foes="00001110100"/>
     </junction>
-    <junction id="2796688606" type="dead_end" x="100.04" y="55.52" incLanes="-77348147_0 -77348147_1" intLanes="" shape="100.04,55.52 105.55,52.68 100.04,55.52"/>
+    <junction id="2796688606" type="dead_end" x="100.04" y="55.52" incLanes="-77348147_0 -77348147_1" intLanes="" shape="100.04,55.52 94.53,58.36 105.55,52.68 100.04,55.52"/>
     <junction id="614674365" type="priority" x="93.56" y="47.36" incLanes="77348147_0 77348147_1 -156364570#0_0 -156364570#0_1 -156364570#0_2" intLanes="" shape="93.54,56.44 102.31,46.94 100.80,44.91 100.43,44.02 100.02,43.20 99.34,42.42 98.17,41.64 91.52,54.42 92.46,54.95 92.76,55.20 93.01,55.50 93.25,55.90">
         <request index="0" response="0000" foes="0000"/>
         <request index="1" response="0000" foes="0000"/>
         <request index="2" response="1000" foes="1000"/>
         <request index="3" response="0000" foes="0100"/>
     </junction>
-    <junction id="cluster_1288008787_275525457" type="dead_end" x="112.16" y="3.53" incLanes="25294729#0_0 25294729#0_1" intLanes="" shape="114.62,5.93 110.90,2.30 114.62,5.93"/>
-    <junction id="cluster_160503146_2314394457_27411250" type="dead_end" x="0.00" y="0.00" incLanes="156364570#1_0 156364570#1_1 156364570#1_2" intLanes="" shape="0.12,-0.23 -3.19,6.17 0.12,-0.23"/>
+    <junction id="cluster_1288008787_275525457" type="dead_end" x="112.16" y="3.53" incLanes="25294729#0_0 25294729#0_1" intLanes="" shape="118.34,9.56 110.90,2.30 114.62,5.93"/>
+    <junction id="cluster_160503146_2314394457_27411250" type="dead_end" x="0.00" y="0.00" incLanes="156364570#1_0 156364570#1_1 156364570#1_2" intLanes="" shape="0.12,-0.23 3.42,-6.62 -3.19,6.17 0.12,-0.23"/>
 
     <connection from="-156364570#0" to="-77348147" fromLane="1" toLane="1" dir="s" state="m"/>
     <connection from="-156364570#0" to="-77348147" fromLane="2" toLane="1" dir="s" state="M"/>

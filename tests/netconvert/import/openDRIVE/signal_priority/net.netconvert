@@ -189,20 +189,20 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="4" response="000000" foes="000010" cont="0"/>
         <request index="5" response="001100" foes="001110" cont="1"/>
     </junction>
-    <junction id="r0.begin" type="priority" x="123.60" y="130.95" incLanes="r0_0" intLanes=":r0.begin_0_0" shape="123.60,130.95 128.62,129.64 123.60,130.95">
+    <junction id="r0.begin" type="priority" x="123.60" y="130.95" incLanes="r0_0" intLanes=":r0.begin_0_0" shape="123.60,130.95 118.37,132.31 128.62,129.64">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="r14.end" type="priority" x="225.68" y="44.95" incLanes="-r14_0" intLanes=":r14.end_0_0" shape="225.68,44.95 224.43,39.75 225.68,44.95">
+    <junction id="r14.end" type="priority" x="225.68" y="44.95" incLanes="-r14_0" intLanes=":r14.end_0_0" shape="225.68,44.95 226.80,49.62 224.43,39.75">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="r16.begin" type="priority" x="0.00" y="101.25" incLanes="r16_0" intLanes=":r16.begin_0_0" shape="-0.00,101.25 1.98,109.04 -0.00,101.25">
+    <junction id="r16.begin" type="priority" x="0.00" y="101.25" incLanes="r16_0" intLanes=":r16.begin_0_0" shape="-0.00,101.25 -1.08,97.01 1.98,109.04">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="r18.begin" type="priority" x="68.53" y="104.62" incLanes="r18_0" intLanes=":r18.begin_0_0" shape="68.53,104.62 72.72,103.40 68.53,104.62">
+    <junction id="r18.begin" type="priority" x="68.53" y="104.62" incLanes="r18_0" intLanes=":r18.begin_0_0" shape="65.17,105.60 72.72,103.40 68.53,104.62">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="r24.begin" type="dead_end" x="142.28" y="49.76" incLanes="" intLanes="" shape="142.28,49.76 146.69,48.62"/>
-    <junction id="r8.begin" type="priority" x="88.69" y="0.00" incLanes="r8_0" intLanes=":r8.begin_0_0" shape="88.69,0.00 84.01,1.20 88.69,0.00">
+    <junction id="r8.begin" type="priority" x="88.69" y="0.00" incLanes="r8_0" intLanes=":r8.begin_0_0" shape="88.69,0.00 97.38,-2.22 84.01,1.20">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

@@ -245,9 +245,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </junction>
     <junction id="E" type="dead_end" x="221.51" y="100.00" incLanes="CE_0 CE_1 CE_2 CE_3" intLanes="" shape="221.51,100.00 221.51,110.90 221.48,77.35"/>
     <junction id="E2" type="dead_end" x="254.67" y="93.40" incLanes="CE2_0" intLanes="" shape="254.67,93.40 254.67,96.60 254.67,90.20"/>
-    <junction id="N" type="dead_end" x="121.51" y="200.00" incLanes="CN_0 CN_1 CN_2 CN_3" intLanes="" shape="121.51,200.00 132.41,200.00 121.51,200.00"/>
-    <junction id="S" type="dead_end" x="121.51" y="0.00" incLanes="CS_0 CS_1 CS_2 CS_3" intLanes="" shape="121.51,0.00 110.61,0.00 121.51,0.00"/>
-    <junction id="W" type="dead_end" x="21.51" y="100.00" incLanes="CW_0 CW_1 CW_2 CW_3" intLanes="" shape="21.51,88.64 21.51,110.90 21.51,100.00"/>
+    <junction id="N" type="dead_end" x="121.51" y="200.00" incLanes="CN_0 CN_1 CN_2 CN_3" intLanes="" shape="121.51,200.00 110.61,200.00 132.41,200.00"/>
+    <junction id="S" type="dead_end" x="121.51" y="0.00" incLanes="CS_0 CS_1 CS_2 CS_3" intLanes="" shape="121.51,0.00 132.41,0.00 110.61,0.00"/>
+    <junction id="W" type="dead_end" x="21.51" y="100.00" incLanes="CW_0 CW_1 CW_2 CW_3" intLanes="" shape="21.51,88.64 21.51,77.74 21.51,110.90"/>
     <junction id="W2" type="dead_end" x="0.00" y="93.68" incLanes="CW2_0" intLanes="" shape="0.00,93.68 0.00,90.48 -0.02,96.88"/>
 
     <junction id=":C_18_0" type="internal" x="111.92" y="105.45" incLanes=":C_0_0" intLanes=":C_5_0 :C_5_1 :C_12_0 :C_c0_0 :C_c3_0"/>

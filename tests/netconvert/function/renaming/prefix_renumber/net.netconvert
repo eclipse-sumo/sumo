@@ -107,16 +107,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="18" response="00000011100011001110" foes="00000011100011011110"/>
         <request index="19" response="00000010000011000000" foes="00000010000011000000"/>
     </junction>
-    <junction id="foo_1" type="priority" x="200.00" y="100.00" incLanes="foo_100_0 foo_100_1" intLanes="" shape="200.00,100.00 200.00,93.60 200.00,100.00">
+    <junction id="foo_1" type="priority" x="200.00" y="100.00" incLanes="foo_100_0 foo_100_1" intLanes="" shape="200.00,106.40 200.00,93.60 200.00,100.00">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="foo_2" type="priority" x="100.00" y="200.00" incLanes="foo_101_0 foo_101_1" intLanes="" shape="100.00,200.00 106.40,200.00 100.00,200.00">
+    <junction id="foo_2" type="priority" x="100.00" y="200.00" incLanes="foo_101_0 foo_101_1" intLanes="" shape="93.60,200.00 106.40,200.00 100.00,200.00">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="foo_3" type="priority" x="100.00" y="0.00" incLanes="foo_102_0 foo_102_1" intLanes="" shape="100.00,0.00 93.60,0.00 100.00,0.00">
+    <junction id="foo_3" type="priority" x="100.00" y="0.00" incLanes="foo_102_0 foo_102_1" intLanes="" shape="106.40,0.00 93.60,0.00 100.00,0.00">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="foo_4" type="priority" x="0.00" y="100.00" incLanes="foo_103_0 foo_103_1" intLanes="" shape="0.00,100.00 0.00,106.40 0.00,100.00">
+    <junction id="foo_4" type="priority" x="0.00" y="100.00" incLanes="foo_103_0 foo_103_1" intLanes="" shape="0.00,93.60 0.00,106.40 0.00,100.00">
         <request index="0" response="0" foes="0"/>
     </junction>
 

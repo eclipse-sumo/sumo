@@ -96,7 +96,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="gneJ45" type="priority" x="0.00" y="-200.00" incLanes="d_0" intLanes=":gneJ45_0_0" shape="0.00,-198.40 0.00,-201.60 0.00,-198.40">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="gneJ46" type="priority" x="100.00" y="-200.00" incLanes="-f_0 e_0" intLanes=":gneJ46_0_0 :gneJ46_1_0 :gneJ46_2_0" shape="100.19,-198.40 100.19,-201.60 99.44,-201.60">
+    <junction id="gneJ46" type="priority" x="100.00" y="-200.00" incLanes="-f_0 e_0" intLanes=":gneJ46_0_0 :gneJ46_1_0 :gneJ46_2_0" shape="100.19,-201.60 99.44,-201.60 100.19,-198.40">
         <request index="0" response="000" foes="000" cont="0"/>
         <request index="1" response="100" foes="100" cont="0"/>
         <request index="2" response="000" foes="010" cont="0"/>

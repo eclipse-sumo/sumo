@@ -87,9 +87,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="8" response="000011000" foes="000011110"/>
     </junction>
     <junction id="1" type="dead_end" x="200.00" y="3400.00" incLanes="o_0" intLanes="" shape="198.87,3398.87 201.13,3401.13"/>
-    <junction id="gneJ0" type="dead_end" x="-100.00" y="3900.00" incLanes="gneE3_0" intLanes="" shape="-100.00,3900.00 -101.06,3896.98 -100.00,3903.20"/>
-    <junction id="gneJ1" type="dead_end" x="100.00" y="3900.00" incLanes="gneE1_0" intLanes="" shape="100.00,3900.00 100.00,3896.80 100.00,3900.00"/>
-    <junction id="gneJ2" type="dead_end" x="0.00" y="4000.00" incLanes="gneE2_0" intLanes="" shape="0.00,4000.00 3.20,4000.00 0.00,4000.00"/>
+    <junction id="gneJ0" type="dead_end" x="-100.00" y="3900.00" incLanes="gneE3_0" intLanes="" shape="-101.06,3896.98 -100.00,3903.20 -100.00,3900.00"/>
+    <junction id="gneJ1" type="dead_end" x="100.00" y="3900.00" incLanes="gneE1_0" intLanes="" shape="100.00,3903.20 100.00,3896.80 100.00,3900.00"/>
+    <junction id="gneJ2" type="dead_end" x="0.00" y="4000.00" incLanes="gneE2_0" intLanes="" shape="-3.20,4000.00 3.20,4000.00 0.00,4000.00"/>
 
     <connection from="-gneE1" to="gneE2" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from="-gneE1" to="gneE3" fromLane="0" toLane="0" shape="7.20,3901.60 0.03,3904.24 -7.20,3901.60" dir="s" state="M"/>

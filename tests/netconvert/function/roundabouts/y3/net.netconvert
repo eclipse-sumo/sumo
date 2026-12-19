@@ -78,7 +78,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="13442" type="priority" x="160.57" y="43.31" incLanes="10403_0" intLanes="" shape="160.55,43.36 159.32,46.31 161.82,40.30">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="16910" type="priority" x="0.00" y="0.00" incLanes="10397_0" intLanes="" shape="0.04,-0.02 -2.88,1.50 -0.04,0.02">
+    <junction id="16910" type="priority" x="0.00" y="0.00" incLanes="10397_0" intLanes="" shape="0.04,-0.02 2.88,-1.51 -2.88,1.50">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="17391" type="priority" x="31.64" y="34.25" incLanes="-10397_0 10396_0" intLanes="" shape="36.80,31.30 35.24,28.51 33.06,29.20 31.95,29.15 30.83,28.84 29.70,28.27 28.56,27.44 24.39,32.41 25.66,34.01 25.92,34.89 25.92,35.83 25.67,36.83 25.17,37.88 27.78,39.75 29.13,37.44 30.23,35.71 31.30,34.41 32.60,33.36 34.34,32.38">

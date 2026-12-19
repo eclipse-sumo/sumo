@@ -87,9 +87,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="6" response="00000110" foes="00000110"/>
         <request index="7" response="00111110" foes="00111110"/>
     </junction>
-    <junction id="gneJ0" type="unregulated" x="0.00" y="0.00" incLanes="-beg.-100_0 -beg.-100_1" intLanes="" shape="0.00,0.00 0.00,6.40 0.00,0.00"/>
-    <junction id="gneJ1" type="dead_end" x="200.00" y="0.00" incLanes="beg.100_0 beg.100_1" intLanes="" shape="200.00,0.00 200.00,-6.40 200.00,0.00"/>
-    <junction id="gneJ2" type="dead_end" x="0.00" y="100.00" incLanes="-gneE0_0" intLanes="" shape="0.00,100.00 2.26,102.26 0.00,100.00"/>
+    <junction id="gneJ0" type="unregulated" x="0.00" y="0.00" incLanes="-beg.-100_0 -beg.-100_1" intLanes="" shape="0.00,-6.40 0.00,6.40 0.00,0.00"/>
+    <junction id="gneJ1" type="dead_end" x="200.00" y="0.00" incLanes="beg.100_0 beg.100_1" intLanes="" shape="200.00,6.40 200.00,-6.40 200.00,0.00"/>
+    <junction id="gneJ2" type="dead_end" x="0.00" y="100.00" incLanes="-gneE0_0" intLanes="" shape="-2.26,97.74 2.26,102.26 0.00,100.00"/>
 
     <connection from="-beg" to="-gneE0" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from="-beg" to="-beg.-100" fromLane="0" toLane="0" dir="s" state="M"/>

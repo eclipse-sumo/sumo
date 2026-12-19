@@ -187,7 +187,7 @@
         <phase duration="3"  state="rrryyyrrrGyyrrrGyyrrryyy"/>
     </tlLogic>
 
-    <junction id="J0" type="dead_end" x="-200.00" y="0.00" incLanes="-E0_0" intLanes="" shape="-200.00,0.00 -200.00,3.20 -200.00,0.00"/>
+    <junction id="J0" type="dead_end" x="-200.00" y="0.00" incLanes="-E0_0" intLanes="" shape="-200.00,-3.20 -200.00,3.20 -200.00,0.00"/>
     <junction id="J1" type="traffic_light" x="-100.00" y="0.00" incLanes="-E6_0 E1_0 E5_0 E0_0" intLanes=":J1_0_0 :J1_1_0 :J1_12_0 :J1_3_0 :J1_4_0 :J1_13_0 :J1_6_0 :J1_7_0 :J1_14_0 :J1_9_0 :J1_10_0 :J1_15_0" shape="-103.20,7.20 -96.80,7.20 -96.36,4.98 -95.80,4.20 -95.02,3.64 -94.02,3.31 -92.80,3.20 -92.80,-3.20 -95.02,-3.64 -95.80,-4.20 -96.36,-4.98 -96.69,-5.98 -96.80,-7.20 -103.20,-7.20 -103.64,-4.98 -104.20,-4.20 -104.98,-3.64 -105.98,-3.31 -107.20,-3.20 -107.20,3.20 -104.98,3.64 -104.20,4.20 -103.64,4.98 -103.31,5.98">
         <request index="0"  response="000000000000" foes="000100010000" cont="0"/>
         <request index="1"  response="100000100000" foes="111100110000" cont="0"/>
@@ -216,11 +216,11 @@
         <request index="10" response="000111000110" foes="000111100110" cont="0"/>
         <request index="11" response="000110111110" foes="000110111110" cont="1"/>
     </junction>
-    <junction id="J3" type="dead_end" x="100.00" y="0.00" incLanes="E2_0" intLanes="" shape="100.00,0.00 100.00,-3.20 100.00,0.00"/>
-    <junction id="J4" type="dead_end" x="0.00" y="100.00" incLanes="-E3_0" intLanes="" shape="0.00,100.00 3.20,100.00 0.00,100.00"/>
-    <junction id="J5" type="dead_end" x="0.00" y="-100.00" incLanes="E4_0" intLanes="" shape="0.00,-100.00 -3.20,-100.00 0.00,-100.00"/>
-    <junction id="J6" type="dead_end" x="-100.00" y="-100.00" incLanes="-E5_0" intLanes="" shape="-100.00,-100.00 -103.20,-100.00 -100.00,-100.00"/>
-    <junction id="J7" type="dead_end" x="-100.00" y="100.00" incLanes="E6_0" intLanes="" shape="-100.00,100.00 -96.80,100.00 -100.00,100.00"/>
+    <junction id="J3" type="dead_end" x="100.00" y="0.00" incLanes="E2_0" intLanes="" shape="100.00,3.20 100.00,-3.20 100.00,0.00"/>
+    <junction id="J4" type="dead_end" x="0.00" y="100.00" incLanes="-E3_0" intLanes="" shape="-3.20,100.00 3.20,100.00 0.00,100.00"/>
+    <junction id="J5" type="dead_end" x="0.00" y="-100.00" incLanes="E4_0" intLanes="" shape="3.20,-100.00 -3.20,-100.00 0.00,-100.00"/>
+    <junction id="J6" type="dead_end" x="-100.00" y="-100.00" incLanes="-E5_0" intLanes="" shape="-100.00,-100.00 -96.80,-100.00 -103.20,-100.00"/>
+    <junction id="J7" type="dead_end" x="-100.00" y="100.00" incLanes="E6_0" intLanes="" shape="-100.00,100.00 -103.20,100.00 -96.80,100.00"/>
 
     <junction id=":J1_12_0" type="internal" x="-100.96" y="3.20" incLanes=":J1_2_0 E5_0" intLanes=":J1_4_0 :J1_5_0 :J1_6_0 :J1_7_0 :J1_10_0 :J1_11_0"/>
     <junction id=":J1_13_0" type="internal" x="-96.80" y="0.96" incLanes=":J1_5_0 E0_0" intLanes=":J1_1_0 :J1_2_0 :J1_7_0 :J1_8_0 :J1_9_0 :J1_10_0"/>

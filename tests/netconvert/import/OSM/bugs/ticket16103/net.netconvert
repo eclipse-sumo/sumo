@@ -122,10 +122,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="5"  state="rrr"/>
     </tlLogic>
 
-    <junction id="12014504241" type="priority" x="46.34" y="0.00" incLanes="1296577185_0 1296577185_1" intLanes=":12014504241_0_0" shape="47.76,0.75 42.09,-2.24 47.76,0.75">
+    <junction id="12014504241" type="priority" x="46.34" y="0.00" incLanes="1296577185_0 1296577185_1" intLanes=":12014504241_0_0" shape="47.76,0.75 50.59,2.24 42.09,-2.24">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="1329107902" type="traffic_light" x="11.66" y="55.74" incLanes="45754906#0_0 45754906#0_1 45754906#0_2" intLanes=":1329107902_0_0 :1329107902_0_1 :1329107902_0_2" shape="15.03,59.16 8.53,52.10 8.07,52.55">
+    <junction id="1329107902" type="traffic_light" x="11.66" y="55.74" incLanes="45754906#0_0 45754906#0_1 45754906#0_2" intLanes=":1329107902_0_0 :1329107902_0_1 :1329107902_0_2" shape="15.03,59.16 8.53,52.10 8.07,52.55 15.03,59.16">
         <request index="0" response="000" foes="000" cont="0"/>
         <request index="1" response="000" foes="000" cont="0"/>
         <request index="2" response="000" foes="000" cont="0"/>

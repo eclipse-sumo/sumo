@@ -66,9 +66,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="4" response="000000" foes="000010"/>
         <request index="5" response="001100" foes="001110"/>
     </junction>
-    <junction id="E" type="dead_end" x="63.14" y="0.00" incLanes="CE_0" intLanes="" shape="63.14,0.00 63.14,-3.20 63.14,0.00"/>
-    <junction id="N" type="dead_end" x="39.71" y="11.97" incLanes="CN_0" intLanes="" shape="39.71,11.97 42.91,11.97 39.71,11.97"/>
-    <junction id="W" type="dead_end" x="0.00" y="0.00" incLanes="CW_0" intLanes="" shape="-0.00,0.00 -0.00,3.20 -0.00,0.00"/>
+    <junction id="E" type="dead_end" x="63.14" y="0.00" incLanes="CE_0" intLanes="" shape="63.14,3.20 63.14,-3.20 63.14,0.00"/>
+    <junction id="N" type="dead_end" x="39.71" y="11.97" incLanes="CN_0" intLanes="" shape="39.71,11.97 36.51,11.97 42.91,11.97"/>
+    <junction id="W" type="dead_end" x="0.00" y="0.00" incLanes="CW_0" intLanes="" shape="-0.00,-3.20 -0.00,3.20 -0.00,0.00"/>
 
     <connection from="EC" to="CN" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from="EC" to="CW" fromLane="0" toLane="0" dir="s" state="M"/>

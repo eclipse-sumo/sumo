@@ -89,9 +89,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="3"  state="rryyGrrrrrGG"/>
     </tlLogic>
 
-    <junction id="287360464" type="dead_end" x="0.00" y="90.97" incLanes="6_0" intLanes="" shape="0.00,90.97 0.11,94.17 0.00,90.97"/>
-    <junction id="42734846" type="dead_end" x="205.87" y="0.00" incLanes="-5_0" intLanes="" shape="205.87,0.00 204.33,-2.80 205.87,0.00"/>
-    <junction id="42736497" type="dead_end" x="198.75" y="62.09" incLanes="-1_0" intLanes="" shape="198.75,62.09 195.68,61.20 198.75,62.09"/>
+    <junction id="287360464" type="dead_end" x="0.00" y="90.97" incLanes="6_0" intLanes="" shape="0.00,90.97 -0.11,87.77 0.11,94.17"/>
+    <junction id="42734846" type="dead_end" x="205.87" y="0.00" incLanes="-5_0" intLanes="" shape="205.87,0.00 207.41,2.80 204.33,-2.80"/>
+    <junction id="42736497" type="dead_end" x="198.75" y="62.09" incLanes="-1_0" intLanes="" shape="198.75,62.09 201.82,62.98 195.68,61.20 198.75,62.09"/>
     <junction id="A" type="traffic_light" x="119.72" y="91.01" incLanes="4_0 5_0 -6_0" intLanes="" shape="127.23,93.79 126.75,87.41 124.51,87.05 123.70,86.53 123.11,85.78 122.73,84.79 122.56,83.58 116.16,83.90 115.84,86.39 115.34,87.32 114.60,88.04 113.63,88.55 112.42,88.85 113.35,95.18 116.29,94.74 118.47,94.43 120.26,94.21 122.07,94.05 124.26,93.92">
         <request index="0" response="000000" foes="001000"/>
         <request index="1" response="110000" foes="111000"/>

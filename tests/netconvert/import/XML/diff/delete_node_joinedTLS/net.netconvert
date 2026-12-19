@@ -89,7 +89,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="3"  state="ryy"/>
     </tlLogic>
 
-    <junction id="N" type="priority" x="100.00" y="200.00" incLanes="CN_0" intLanes=":N_0_0" shape="100.00,200.00 103.20,200.00 100.00,200.00">
+    <junction id="N" type="priority" x="100.00" y="200.00" incLanes="CN_0" intLanes=":N_0_0" shape="100.00,200.00 96.80,200.00 103.20,200.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="gneJ1" type="traffic_light" x="100.00" y="112.50" incLanes="NC_0 EC_0" intLanes=":gneJ1_0_0 :gneJ1_1_0 :gneJ1_2_0" shape="96.80,119.70 103.20,119.70 107.20,115.70 107.20,112.50 92.80,112.50 92.80,115.70">

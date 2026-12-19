@@ -135,7 +135,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
     <junction id="cluster_cluster_32444589_4396212913_scluster_32444589_4396212913" type="dead_end" x="1951.34" y="774.42" incLanes="239924889#3_0 4930543#0_0" intLanes="" shape="1948.97,771.12 1950.13,772.74 1951.31,774.39 1956.01,778.74"/>
-    <junction id="s32444585" type="dead_end" x="1723.51" y="1012.91" incLanes="s-304426109#0_0" intLanes="" shape="1723.51,1012.91 1726.50,1014.04 1723.51,1012.91"/>
+    <junction id="s32444585" type="dead_end" x="1723.51" y="1012.91" incLanes="s-304426109#0_0" intLanes="" shape="1723.51,1012.91 1720.52,1011.78 1726.50,1014.04"/>
 
     <connection from="-239924883" to="s-304426109#0" fromLane="0" toLane="0" via=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_0_0" dir="r" state="M"/>
     <connection from="-4930543#0" to="-239924883" fromLane="0" toLane="0" via=":cluster_56455689_s56455689_0_0" dir="s" state="M"/>

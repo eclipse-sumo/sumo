@@ -194,7 +194,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="1c" type="dead_end" x="1504.51" y="825.41" incLanes="201_0 201_1 201_2" intLanes="" shape="1508.94,826.52 1499.62,824.19"/>
     <junction id="209-end" type="dead_end" x="1678.38" y="80.38" incLanes="209_0 209_1 209_2" intLanes="" shape="1670.90,78.51 1680.21,80.84"/>
     <junction id="210-begin" type="dead_end" x="1691.94" y="85.07" incLanes="" intLanes="" shape="1687.25,84.07 1696.63,86.07"/>
-    <junction id="26" type="dead_end" x="1602.33" y="570.96" incLanes="134_0" intLanes="" shape="1602.33,570.96 1604.33,580.35 1601.73,567.97"/>
+    <junction id="26" type="dead_end" x="1602.33" y="570.96" incLanes="134_0" intLanes="" shape="1602.33,570.96 1604.33,580.35 1601.73,567.97 1602.36,571.10"/>
     <junction id="27" type="traffic_light" x="1573.69" y="569.00" incLanes="31_0 31_1 31_2 43[1]_0 43[1]_1 43[1]_2 46_0 46_1 46_2 34_0 34_1 34_2" intLanes=":27_0_0 :27_1_0 :27_14_0 :27_3_0 :27_4_0 :27_4_1 :27_4_2 :27_7_0 :27_8_0 :27_9_0 :27_15_0 :27_11_0 :27_11_1 :27_13_0" shape="1580.33,585.47 1577.77,572.79 1575.79,565.43 1550.87,559.27 1540.86,564.63 1543.01,577.39 1543.47,590.21 1568.70,596.93">
         <request index="0"  response="00000001110000" foes="00010001110000" cont="0"/>
         <request index="1"  response="11100011110000" foes="11110011110000" cont="0"/>
@@ -228,7 +228,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="7" response="00000000" foes="00001100" cont="0"/>
     </junction>
     <junction id="37" type="dead_end" x="1472.56" y="585.50" incLanes="" intLanes="" shape="1472.56,585.50 1471.01,576.03"/>
-    <junction id="51" type="dead_end" x="1438.56" y="432.19" incLanes="118_0" intLanes="" shape="1438.56,432.19 1437.67,435.26 1438.56,432.19"/>
+    <junction id="51" type="dead_end" x="1438.56" y="432.19" incLanes="118_0" intLanes="" shape="1438.56,432.19 1439.45,429.12 1437.67,435.26"/>
     <junction id="73" type="dead_end" x="1386.00" y="600.50" incLanes="115_0" intLanes="" shape="1386.53,603.66 1386.00,600.50"/>
 
     <junction id=":27_14_0" type="internal" x="1564.90" y="573.33" incLanes=":27_2_0 46_0 46_1" intLanes=":27_4_0 :27_4_1 :27_4_2 :27_7_0 :27_8_0 :27_9_0 :27_11_0 :27_11_1 :27_13_0"/>

@@ -497,10 +497,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="9_1" index="1" allow="pedestrian passenger" speed="19.44" length="417.36" shape="1774.53,541.00 1867.62,630.01 1925.30,694.09 2061.21,843.84"/>
     </edge>
 
-    <junction id="10" type="dead_end" x="2060.03" y="844.92" incLanes="9_0 9_1" intLanes="" shape="2060.03,844.92 2064.77,840.62 2060.03,844.92"/>
-    <junction id="12" type="dead_end" x="424.21" y="812.64" incLanes="-25_0" intLanes="" shape="424.21,812.64 427.40,812.84 424.21,812.64"/>
-    <junction id="13" type="dead_end" x="377.00" y="167.49" incLanes="-28_0" intLanes="" shape="377.00,167.49 373.84,168.01 377.00,167.49"/>
-    <junction id="14" type="dead_end" x="831.91" y="806.00" incLanes="13_0" intLanes="" shape="831.91,806.00 833.97,803.56 831.91,806.00"/>
+    <junction id="10" type="dead_end" x="2060.03" y="844.92" incLanes="9_0 9_1" intLanes="" shape="2060.03,844.92 2055.29,849.22 2064.77,840.62"/>
+    <junction id="12" type="dead_end" x="424.21" y="812.64" incLanes="-25_0" intLanes="" shape="424.21,812.64 421.02,812.44 427.40,812.84"/>
+    <junction id="13" type="dead_end" x="377.00" y="167.49" incLanes="-28_0" intLanes="" shape="377.00,167.49 380.16,166.96 373.84,168.02"/>
+    <junction id="14" type="dead_end" x="831.91" y="806.00" incLanes="13_0" intLanes="" shape="831.91,806.00 829.85,808.45 833.97,803.55 831.91,806.00"/>
     <junction id="15" type="priority" x="1061.28" y="549.18" incLanes="-16_0 -14_0" intLanes=":15_0_0 :15_1_0 :15_2_0 :15_3_0" shape="1061.64,558.78 1070.11,553.21 1067.49,553.11 1065.32,552.63 1063.60,551.76 1062.32,550.51 1061.50,548.87 1061.13,546.85 1054.74,547.27 1054.59,549.82 1054.26,551.00 1053.77,552.13 1053.12,553.20 1052.30,554.21 1057.00,558.54 1058.28,558.25 1059.20,558.34 1060.15,558.51 1061.00,558.67">
         <request index="0" response="0000" foes="0000" cont="0"/>
         <request index="1" response="1000" foes="1000" cont="0"/>
@@ -513,12 +513,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="2" response="0000" foes="1001" cont="0"/>
         <request index="3" response="0110" foes="0110" cont="1"/>
     </junction>
-    <junction id="17" type="dead_end" x="1260.98" y="699.45" incLanes="15_0" intLanes="" shape="1260.98,699.45 1263.14,697.08 1260.98,699.45"/>
-    <junction id="18" type="dead_end" x="941.34" y="679.29" incLanes="14_0" intLanes="" shape="941.34,679.29 943.69,681.46 941.34,679.29"/>
-    <junction id="19" type="dead_end" x="1322.24" y="673.08" incLanes="19_0" intLanes="" shape="1322.24,673.08 1324.63,675.20 1322.24,673.08"/>
-    <junction id="2" type="dead_end" x="0.00" y="580.15" incLanes="-22_0 -22_1" intLanes="" shape="-0.00,580.15 0.54,586.53 -0.00,580.15"/>
-    <junction id="20" type="dead_end" x="1275.01" y="0.00" incLanes="20_0" intLanes="" shape="1275.01,0.00 1272.01,1.10 1275.01,0.00"/>
-    <junction id="21" type="dead_end" x="1511.62" y="837.39" incLanes="29_0" intLanes="" shape="1511.62,837.39 1514.04,839.49 1511.62,837.39"/>
+    <junction id="17" type="dead_end" x="1260.98" y="699.45" incLanes="15_0" intLanes="" shape="1260.98,699.45 1258.83,701.82 1263.13,697.08"/>
+    <junction id="18" type="dead_end" x="941.34" y="679.29" incLanes="14_0" intLanes="" shape="941.34,679.29 938.99,677.12 943.69,681.46 941.34,679.29"/>
+    <junction id="19" type="dead_end" x="1322.24" y="673.08" incLanes="19_0" intLanes="" shape="1322.24,673.08 1319.85,670.96 1324.63,675.20"/>
+    <junction id="2" type="dead_end" x="0.00" y="580.15" incLanes="-22_0 -22_1" intLanes="" shape="0.00,580.15 -0.54,573.77 0.54,586.53"/>
+    <junction id="20" type="dead_end" x="1275.01" y="0.00" incLanes="20_0" intLanes="" shape="1275.01,0.00 1278.01,-1.10 1272.01,1.10 1275.01,-0.00"/>
+    <junction id="21" type="dead_end" x="1511.62" y="837.39" incLanes="29_0" intLanes="" shape="1511.62,837.39 1506.79,833.19 1514.04,839.49 1511.62,837.39"/>
     <junction id="22" type="priority" x="316.73" y="553.10" incLanes="21_0 21_1 22_0 22_1" intLanes=":22_0_0 :22_0_1 :22_2_0 :22_2_1 :22_2_2" shape="321.00,559.30 320.23,543.32 317.18,544.30 316.24,545.13 315.30,545.97 314.07,546.67 312.26,547.06 313.35,559.81">
         <request index="0" response="00000" foes="00000" cont="0"/>
         <request index="1" response="00000" foes="00000" cont="0"/>

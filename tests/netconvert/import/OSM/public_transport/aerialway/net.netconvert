@@ -1552,7 +1552,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="14" response="0000011000110110" foes="0000011000111110"/>
         <request index="15" response="0000010000100001" foes="0000010000100001"/>
     </junction>
-    <junction id="1450882976" type="priority" x="3134.45" y="449.02" incLanes="131889793#2_0" intLanes="" shape="3134.45,449.02 3133.57,445.94 3134.45,449.02">
+    <junction id="1450882976" type="priority" x="3134.45" y="449.02" incLanes="131889793#2_0" intLanes="" shape="3134.45,449.02 3135.33,452.10 3133.57,445.94">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="1450882977" type="priority" x="2879.58" y="441.24" incLanes="173108561_0 173108600_0 -173108566_0" intLanes="" shape="2882.70,447.13 2886.22,441.78 2883.47,439.86 2882.61,439.04 2881.91,438.07 2881.25,436.79 2880.50,435.04 2874.58,437.47 2874.97,439.43 2874.84,440.38 2874.50,441.30 2873.95,442.20 2873.18,443.09 2877.69,447.63 2879.27,446.56 2880.09,446.36 2880.94,446.39 2881.81,446.64">
@@ -1605,7 +1605,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="1450882984" type="priority" x="3217.11" y="488.04" incLanes="327566890#4_0" intLanes="" shape="3218.41,489.93 3219.40,488.19 3218.04,486.48 3217.88,485.53 3217.70,484.62 3217.24,483.81 3216.22,483.16 3211.98,488.36 3212.64,488.78 3212.73,489.01 3212.65,489.25 3212.40,489.51 3211.99,489.78 3212.98,491.52 3215.42,490.31 3216.40,489.96 3217.23,489.78 3217.90,489.77">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="1450882985" type="priority" x="2889.41" y="491.59" incLanes="-131889792#0_0" intLanes="" shape="2889.41,491.59 2887.00,493.70 2889.41,491.59">
+    <junction id="1450882985" type="priority" x="2889.41" y="491.59" incLanes="-131889792#0_0" intLanes="" shape="2889.41,491.59 2891.82,489.48 2887.00,493.70">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="1450882991" type="priority" x="2831.22" y="507.68" incLanes="-1022098608_0 173108566_0" intLanes="" shape="2829.76,510.69 2834.11,505.99 2827.88,507.48 2828.26,508.84 2828.47,509.29 2828.76,509.70 2829.18,510.14">
@@ -1638,7 +1638,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="7" response="000011010" foes="000011110"/>
         <request index="8" response="000010001" foes="000010001"/>
     </junction>
-    <junction id="1450883002" type="priority" x="2944.20" y="591.91" incLanes="131889792#2_0" intLanes="" shape="2944.20,591.91 2946.95,590.27 2944.20,591.91">
+    <junction id="1450883002" type="priority" x="2944.20" y="591.91" incLanes="131889792#2_0" intLanes="" shape="2944.20,591.91 2941.45,593.55 2946.95,590.27">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="1687647959" type="dead_end" x="3184.75" y="55.25" incLanes="" intLanes="" shape="3183.54,56.30 3185.96,54.20"/>
@@ -1714,14 +1714,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="7" response="000000000" foes="000011110"/>
         <request index="8" response="000010001" foes="000010001"/>
     </junction>
-    <junction id="1839409050" type="priority" x="2965.20" y="472.78" incLanes="-173108596_0" intLanes="" shape="2965.20,472.78 2968.15,471.54 2965.20,472.78">
+    <junction id="1839409050" type="priority" x="2965.20" y="472.78" incLanes="-173108596_0" intLanes="" shape="2965.20,472.78 2962.25,474.02 2968.15,471.54">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="1839409055" type="priority" x="3438.74" y="446.79" incLanes="-173108559#0_0 173108573_0" intLanes="" shape="3443.14,447.36 3439.13,442.37 3434.31,446.57 3437.08,448.72 3438.53,449.09 3440.03,448.98 3441.56,448.41">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="1839409062" type="priority" x="3458.19" y="309.71" incLanes="-173108602#0_0" intLanes="" shape="3458.19,309.71 3456.13,307.27 3458.19,309.71">
+    <junction id="1839409062" type="priority" x="3458.19" y="309.71" incLanes="-173108602#0_0" intLanes="" shape="3458.19,309.71 3460.25,312.15 3456.13,307.27">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="1839409064" type="priority" x="3334.82" y="170.81" incLanes="458550804_0 -1000966979_0" intLanes="" shape="3336.42,170.61 3335.00,169.20 3331.79,169.17 3335.90,174.08">
@@ -1740,7 +1740,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="5" response="0000000" foes="0000010"/>
         <request index="6" response="0011000" foes="0011110"/>
     </junction>
-    <junction id="1839409085" type="priority" x="2421.41" y="572.22" incLanes="-173108570_0" intLanes="" shape="2421.41,572.22 2422.36,575.28 2421.41,572.22">
+    <junction id="1839409085" type="priority" x="2421.41" y="572.22" incLanes="-173108570_0" intLanes="" shape="2421.41,572.22 2420.46,569.16 2422.36,575.28">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="1839409097" type="priority" x="3355.31" y="249.27" incLanes="-173108574#0_0 -1000966977#0_0" intLanes="" shape="3356.97,252.06 3354.64,246.09 3354.91,252.49 3355.69,252.44 3355.97,252.40 3356.23,252.33 3356.55,252.22">
@@ -1804,10 +1804,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="5" response="0001110" foes="0001110"/>
         <request index="6" response="0001001" foes="0001001"/>
     </junction>
-    <junction id="1839409148" type="priority" x="3557.53" y="351.20" incLanes="173108559#1_0" intLanes="" shape="3557.53,351.20 3555.54,348.69 3557.53,351.20">
+    <junction id="1839409148" type="priority" x="3557.53" y="351.20" incLanes="173108559#1_0" intLanes="" shape="3557.53,351.20 3559.52,353.71 3555.54,348.69">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="1839409162" type="priority" x="2857.13" y="386.39" incLanes="-173108600_0" intLanes="" shape="2857.13,386.39 2854.17,387.60 2857.13,386.39">
+    <junction id="1839409162" type="priority" x="2857.13" y="386.39" incLanes="-173108600_0" intLanes="" shape="2857.13,386.39 2860.09,385.18 2854.17,387.60">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="1839409173" type="priority" x="3338.03" y="232.54" incLanes="1000966977#0_0 -1000966977#1_0 173108593_0" intLanes="" shape="3339.48,241.03 3344.93,237.69 3343.24,234.92 3341.97,232.88 3340.89,231.23 3339.74,229.62 3338.29,227.71 3336.30,225.15 3331.26,229.10 3332.23,231.25 3332.20,232.35 3331.83,233.48 3331.11,234.64 3330.06,235.81 3334.52,240.41 3336.34,239.24 3337.19,239.17 3338.00,239.45 3338.76,240.07">
@@ -1843,7 +1843,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="7" response="000011000" foes="000011110"/>
         <request index="8" response="000010001" foes="000010001"/>
     </junction>
-    <junction id="2642263697" type="priority" x="3632.39" y="747.36" incLanes="258918971_0" intLanes="" shape="3632.39,747.36 3634.08,746.28 3632.39,747.36">
+    <junction id="2642263697" type="priority" x="3632.39" y="747.36" incLanes="258918971_0" intLanes="" shape="3632.39,747.36 3630.70,748.44 3634.08,746.28">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="2765103028" type="priority" x="3905.89" y="388.56" incLanes="-458550817_0 458550819_0 271551909#5_0" intLanes="" shape="3909.21,390.38 3906.09,384.78 3904.83,385.28 3904.26,385.35 3903.71,385.29 3903.20,385.12 3902.73,384.82 3901.50,386.40 3902.04,387.04 3902.13,387.37 3902.10,387.71 3901.94,388.06 3901.67,388.43 3906.43,392.79 3907.14,391.63 3907.51,391.30 3907.95,391.03 3908.50,390.75">
@@ -1898,37 +1898,37 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="00" foes="00"/>
     </junction>
     <junction id="3361686498" type="dead_end" x="4079.74" y="315.39" incLanes="-329301843#0_0" intLanes="" shape="4081.42,316.04 4080.98,314.09 4077.55,312.61 4079.01,318.85"/>
-    <junction id="351608269" type="priority" x="2780.04" y="22.57" incLanes="-576851854_0" intLanes="" shape="2780.04,22.57 2777.49,24.51 2780.04,22.57">
+    <junction id="351608269" type="priority" x="2780.04" y="22.57" incLanes="-576851854_0" intLanes="" shape="2780.04,22.57 2782.59,20.63 2777.49,24.51">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="3799537281" type="priority" x="3310.73" y="613.44" incLanes="376542710_0" intLanes="" shape="3310.73,613.44 3311.87,611.80 3310.73,613.44">
+    <junction id="3799537281" type="priority" x="3310.73" y="613.44" incLanes="376542710_0" intLanes="" shape="3310.73,613.44 3309.59,615.08 3311.87,611.80">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="3800212801" type="priority" x="3425.08" y="482.81" incLanes="-376621077_0" intLanes="" shape="3425.08,482.81 3423.78,484.33 3425.08,482.81">
+    <junction id="3800212801" type="priority" x="3425.08" y="482.81" incLanes="-376621077_0" intLanes="" shape="3426.38,481.29 3423.78,484.33 3425.08,482.81">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="3800212821" type="priority" x="3462.13" y="512.62" incLanes="376621077_0" intLanes="" shape="3462.13,512.62 3463.87,513.61 3462.13,512.62">
+    <junction id="3800212821" type="priority" x="3462.13" y="512.62" incLanes="376621077_0" intLanes="" shape="3462.13,512.62 3460.39,511.63 3463.87,513.61">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="3800212825" type="priority" x="3283.11" y="526.67" incLanes="-376542710_0" intLanes="" shape="3283.11,526.67 3282.43,528.55 3283.11,526.67">
+    <junction id="3800212825" type="priority" x="3283.11" y="526.67" incLanes="-376542710_0" intLanes="" shape="3283.11,526.67 3283.79,524.79 3282.43,528.55">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="3800212831" type="priority" x="3392.67" y="535.75" incLanes="-376621081_0" intLanes="" shape="3392.67,535.75 3392.60,537.75 3392.67,535.75">
+    <junction id="3800212831" type="priority" x="3392.67" y="535.75" incLanes="-376621081_0" intLanes="" shape="3392.67,535.75 3392.74,533.75 3392.60,537.75">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="3800212837" type="priority" x="3432.57" y="542.04" incLanes="376621081_0" intLanes="" shape="3432.57,542.04 3432.57,540.04 3432.57,542.04">
+    <junction id="3800212837" type="priority" x="3432.57" y="542.04" incLanes="376621081_0" intLanes="" shape="3432.57,542.04 3432.57,544.04 3432.57,540.04">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="3800212840" type="priority" x="3272.85" y="543.62" incLanes="-376542706_0 1055149204#3_0" intLanes="" shape="3271.16,545.18 3275.06,544.27 3273.72,542.38 3271.73,542.60 3271.58,543.57 3271.39,543.90 3271.21,544.23 3271.11,544.64">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="3800212845" type="priority" x="3386.92" y="549.78" incLanes="-376621079_0" intLanes="" shape="3386.92,549.78 3386.20,551.65 3386.92,549.78">
+    <junction id="3800212845" type="priority" x="3386.92" y="549.78" incLanes="-376621079_0" intLanes="" shape="3387.64,547.91 3386.20,551.65 3386.92,549.78">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="3800212855" type="priority" x="3421.06" y="562.70" incLanes="376621079_0" intLanes="" shape="3421.06,562.70 3421.80,560.84 3421.06,562.70">
+    <junction id="3800212855" type="priority" x="3421.06" y="562.70" incLanes="376621079_0" intLanes="" shape="3421.06,562.70 3420.32,564.56 3421.80,560.84">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="3800212987" type="priority" x="3277.38" y="660.91" incLanes="376542706_0" intLanes="" shape="3277.38,660.91 3278.60,659.33 3277.38,660.91">
+    <junction id="3800212987" type="priority" x="3277.38" y="660.91" incLanes="376542706_0" intLanes="" shape="3277.38,660.91 3276.16,662.49 3278.60,659.33">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="4048452397" type="priority" x="3241.30" y="252.16" incLanes="-402430538#0_0 559780816#0_0 -559780816#1_0" intLanes="" shape="3243.37,259.72 3248.32,255.66 3247.18,253.58 3247.07,252.58 3247.27,251.60 3247.78,250.66 3248.59,249.74 3244.23,245.06 3233.72,254.19 3237.76,259.16 3239.75,258.11 3240.71,258.05 3241.63,258.29 3242.51,258.85">
@@ -1986,10 +1986,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="7" response="000000000" foes="000011110"/>
         <request index="8" response="000010001" foes="000010001"/>
     </junction>
-    <junction id="4048452407" type="priority" x="3338.31" y="373.58" incLanes="402430539_0" intLanes="" shape="3338.31,373.58 3340.92,371.73 3338.31,373.58">
+    <junction id="4048452407" type="priority" x="3338.31" y="373.58" incLanes="402430539_0" intLanes="" shape="3338.31,373.58 3335.70,375.43 3340.92,371.73">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="4048452412" type="priority" x="3334.89" y="443.22" incLanes="402430537#1_0" intLanes="" shape="3334.89,443.22 3337.39,441.23 3334.89,443.22">
+    <junction id="4048452412" type="priority" x="3334.89" y="443.22" incLanes="402430537#1_0" intLanes="" shape="3334.89,443.22 3332.39,445.21 3337.39,441.23 3334.89,443.22">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="4100629952" type="traffic_light" x="89.95" y="1661.20" incLanes="933924267#5_0" intLanes="" shape="91.09,1662.33 89.01,1659.90 88.85,1660.04 90.86,1662.53">
@@ -2028,7 +2028,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="7" response="000000000" foes="000011110"/>
         <request index="8" response="000010001" foes="000010001"/>
     </junction>
-    <junction id="4545355429" type="priority" x="3684.51" y="583.51" incLanes="458550791_0" intLanes="" shape="3684.51,583.51 3686.45,583.02 3684.51,583.51">
+    <junction id="4545355429" type="priority" x="3684.51" y="583.51" incLanes="458550791_0" intLanes="" shape="3684.51,583.51 3682.57,584.00 3686.45,583.02">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="4545355438" type="priority" x="3616.30" y="422.45" incLanes="-458550794_0 -458550802#1_0 458550802#0_0" intLanes="" shape="3620.04,431.27 3624.20,426.69 3624.39,425.84 3624.61,425.54 3624.91,425.31 3625.29,425.17 3625.75,425.10 3625.37,418.71 3615.66,419.29 3616.11,425.67 3618.38,426.16 3619.16,426.92 3619.69,428.03 3619.98,429.48">
@@ -2059,7 +2059,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="4545355446" type="priority" x="3632.24" y="531.78" incLanes="458550798_0 458550797#0_0" intLanes="" shape="3636.32,530.21 3635.19,528.56 3634.48,528.86 3634.22,528.82 3634.01,528.65 3633.86,528.35 3633.76,527.91 3629.80,528.42 3629.99,530.88 3629.97,531.86 3629.86,532.67 3629.67,533.31 3629.41,533.79 3630.99,535.02 3632.69,532.96 3633.37,532.31 3634.11,531.73 3635.05,531.07">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="4545355449" type="priority" x="3629.66" y="574.82" incLanes="458550799#4_0" intLanes="" shape="3629.66,574.82 3631.99,572.63 3629.66,574.82">
+    <junction id="4545355449" type="priority" x="3629.66" y="574.82" incLanes="458550799#4_0" intLanes="" shape="3629.66,574.82 3627.33,577.01 3631.99,572.63">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="4545355450" type="priority" x="3593.46" y="422.91" incLanes="-458550802#0_0 47972559#1_0" intLanes="" shape="3595.93,426.21 3596.19,419.82 3594.62,419.75 3594.08,419.72 3593.53,419.66 3592.87,419.57 3591.98,419.43 3590.95,425.74 3591.77,426.06 3592.06,426.34 3592.26,426.69 3592.38,427.12 3592.42,427.63 3594.42,427.65 3594.59,426.83 3594.80,426.54 3595.10,426.35 3595.47,426.24">
@@ -2081,7 +2081,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="4545355456" type="dead_end" x="3374.30" y="124.29" incLanes="458565761#0_0" intLanes="" shape="3375.65,126.58 3376.87,124.99 3372.77,121.99 3371.62,123.62 3372.20,124.23 3372.30,124.56 3372.29,124.91 3372.15,125.27 3371.90,125.65 3373.45,126.92"/>
-    <junction id="4545355457" type="priority" x="3618.29" y="335.49" incLanes="-458550806_0" intLanes="" shape="3618.29,335.49 3615.31,334.32 3618.29,335.49">
+    <junction id="4545355457" type="priority" x="3618.29" y="335.49" incLanes="-458550806_0" intLanes="" shape="3621.27,336.66 3615.31,334.32 3618.29,335.49">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="4545355460" type="dead_end" x="3803.90" y="396.84" incLanes="47972562#3_0" intLanes="" shape="3803.19,399.55 3805.18,399.33 3804.89,397.49 3804.78,396.84 3804.70,396.19 3804.69,395.41 3804.78,394.35 3802.74,394.57 3802.49,395.46 3802.25,395.81 3801.95,396.08 3801.58,396.29 3801.13,396.43 3801.56,398.39 3802.40,398.37 3802.70,398.51 3802.94,398.76 3803.10,399.10"/>
@@ -2141,7 +2141,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="7" response="000011010" foes="000011110"/>
         <request index="8" response="000010001" foes="000010001"/>
     </junction>
-    <junction id="4545411196" type="priority" x="3385.25" y="69.56" incLanes="-458565762_0" intLanes="" shape="3385.25,69.56 3383.25,69.58 3385.25,69.56">
+    <junction id="4545411196" type="priority" x="3385.25" y="69.56" incLanes="-458565762_0" intLanes="" shape="3385.25,69.56 3387.25,69.54 3383.25,69.58">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="4545411197" type="dead_end" x="3306.59" y="68.69" incLanes="" intLanes="" shape="3307.95,70.76 3309.03,69.08 3307.37,68.39 3306.56,68.35 3305.77,68.52 3305.00,68.88 3304.24,69.46 3305.57,70.95 3306.33,70.48 3306.72,70.40 3307.12,70.42 3307.53,70.54"/>
@@ -2152,14 +2152,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="00" foes="00"/>
     </junction>
     <junction id="4545411387" type="dead_end" x="3731.52" y="483.35" incLanes="" intLanes="" shape="3732.31,482.74 3730.73,483.96"/>
-    <junction id="4545479548" type="priority" x="3818.15" y="101.36" incLanes="-458565750_0" intLanes="" shape="3818.15,101.36 3816.48,102.46 3818.15,101.36">
+    <junction id="4545479548" type="priority" x="3818.15" y="101.36" incLanes="-458565750_0" intLanes="" shape="3818.15,101.36 3819.82,100.26 3816.48,102.46">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="4545479550" type="priority" x="3832.11" y="116.45" incLanes="-458565751_0 458565750_0" intLanes="" shape="3833.38,118.21 3832.48,114.31 3830.33,117.68 3831.29,118.14 3831.80,118.27 3832.31,118.32 3832.84,118.30">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="4545479551" type="priority" x="3699.73" y="249.77" incLanes="1000966978_0" intLanes="" shape="3699.73,249.77 3698.92,246.68 3699.73,249.77">
+    <junction id="4545479551" type="priority" x="3699.73" y="249.77" incLanes="1000966978_0" intLanes="" shape="3699.73,249.77 3700.54,252.86 3698.92,246.68">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="4545479564" type="dead_end" x="3890.52" y="117.95" incLanes="" intLanes="" shape="3889.72,117.35 3891.32,118.55"/>
@@ -2167,7 +2167,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="4545479568" type="dead_end" x="3853.81" y="139.58" incLanes="458565757_0 458565758_0" intLanes="" shape="3855.23,141.92 3856.44,140.33 3855.70,139.57 3855.50,139.16 3855.40,138.73 3855.41,138.29 3855.54,137.83 3853.66,137.13 3853.04,138.69 3852.78,139.22 3852.48,139.72 3852.09,140.32 3851.54,141.11 3853.19,142.25 3853.79,141.66 3854.12,141.55 3854.47,141.55 3854.84,141.68"/>
-    <junction id="4545479584" type="dead_end" x="3747.61" y="120.88" incLanes="458565753_0" intLanes="" shape="3748.14,121.87 3748.09,119.87 3747.46,119.97 3747.19,120.09 3746.93,120.26 3746.70,120.47 3746.50,120.72"/>
+    <junction id="4545479584" type="dead_end" x="3747.61" y="120.88" incLanes="458565753_0" intLanes="" shape="3748.09,119.87 3747.46,119.97 3747.19,120.09 3746.93,120.26 3746.70,120.47 3746.50,120.72 3748.14,121.87"/>
     <junction id="4545481693" type="dead_end" x="3676.92" y="179.89" incLanes="534284620_0" intLanes="" shape="3678.06,180.13 3676.58,178.78 3676.11,180.72 3676.84,180.78 3677.17,180.71 3677.49,180.58 3677.78,180.39"/>
     <junction id="4545481695" type="priority" x="3627.11" y="176.61" incLanes="458565754_0 -458565756_0" intLanes="" shape="3632.90,175.20 3632.11,173.36 3629.79,174.15 3628.00,174.32 3626.45,174.05 3624.87,173.50 3622.97,172.86 3620.48,172.29 3619.46,178.61 3621.57,179.40 3622.25,180.07 3622.66,180.93 3622.82,181.97 3622.72,183.19 3629.03,184.28 3629.52,181.81 3630.08,179.71 3630.69,178.01 3631.37,176.69 3632.11,175.75">
         <request index="0" response="00" foes="00"/>
@@ -2177,7 +2177,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="4545481702" type="priority" x="3395.69" y="190.54" incLanes="458565760_0" intLanes="" shape="3395.69,190.54 3397.54,191.29 3395.69,190.54">
+    <junction id="4545481702" type="priority" x="3395.69" y="190.54" incLanes="458565760_0" intLanes="" shape="3395.69,190.54 3393.84,189.79 3397.54,191.29 3395.69,190.54">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="4545481707" type="priority" x="3413.29" y="168.05" incLanes="458565759_0 -458565760_0" intLanes="" shape="3415.35,168.65 3412.16,166.23 3412.91,170.16 3413.98,169.90 3414.33,169.73 3414.64,169.49 3414.96,169.14">
@@ -2207,7 +2207,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="4545481713" type="priority" x="3376.25" y="125.78" incLanes="458565763#1_0 458565761#1_0" intLanes="" shape="3378.47,129.73 3379.95,128.39 3379.56,127.74 3379.57,127.48 3379.71,127.27 3380.00,127.10 3380.42,126.98 3379.63,123.06 3374.25,122.99 3373.03,124.58">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="4545481714" type="priority" x="3410.09" y="118.98" incLanes="-458565763#0_0" intLanes="" shape="3410.09,118.98 3409.70,117.02 3410.09,118.98">
+    <junction id="4545481714" type="priority" x="3410.09" y="118.98" incLanes="-458565763#0_0" intLanes="" shape="3410.09,118.98 3410.48,120.94 3409.70,117.02">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="4545481727" type="priority" x="3930.59" y="38.72" incLanes="47972556#2_0 458565764_0" intLanes="" shape="3933.79,47.46 3935.49,46.34 3935.33,45.64 3935.41,45.48 3935.58,45.43 3935.86,45.50 3936.24,45.69 3939.45,40.15 3933.64,36.69 3930.73,42.39 3932.45,43.69 3932.84,44.39 3933.10,45.22 3933.37,46.22">
@@ -2259,7 +2259,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="4545543904" type="priority" x="3476.83" y="260.55" incLanes="-305541437_0 458573633#0_0" intLanes="" shape="3478.95,262.15 3479.46,260.22 3478.69,259.84 3478.46,259.56 3478.32,259.22 3478.28,258.83 3478.34,258.37 3476.39,257.93 3476.01,259.53 3475.84,260.08 3475.62,260.62 3475.30,261.24 3474.85,262.07 3476.61,263.03 3477.19,262.35 3477.55,262.16 3477.97,262.06 3478.43,262.06">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="4545543906" type="priority" x="3580.19" y="292.20" incLanes="-458573634_0" intLanes="" shape="3580.19,292.20 3582.03,291.42 3580.19,292.20">
+    <junction id="4545543906" type="priority" x="3580.19" y="292.20" incLanes="-458573634_0" intLanes="" shape="3580.19,292.20 3578.35,292.98 3582.03,291.42">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="4545543907" type="priority" x="3604.86" y="256.88" incLanes="-173108574#4_0 173108574#3_0 458573635_0" intLanes="" shape="3606.93,260.01 3606.72,253.62 3605.16,253.65 3604.61,253.63 3604.06,253.60 3603.40,253.54 3602.50,253.45 3601.93,259.83 3602.73,260.07 3603.00,260.30 3603.16,260.61 3603.24,260.99 3603.22,261.45 3605.20,261.72 3605.49,260.80 3605.74,260.47 3606.07,260.23 3606.46,260.08">
@@ -2267,7 +2267,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="00" foes="00"/>
     </junction>
     <junction id="4545543908" type="dead_end" x="3599.29" y="296.95" incLanes="" intLanes="" shape="3600.28,297.09 3598.30,296.81"/>
-    <junction id="4545543910" type="priority" x="3631.81" y="280.28" incLanes="-458573636_0" intLanes="" shape="3631.81,280.28 3634.39,278.38 3631.81,280.28">
+    <junction id="4545543910" type="priority" x="3631.81" y="280.28" incLanes="-458573636_0" intLanes="" shape="3631.81,280.28 3629.23,282.18 3634.39,278.38">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="4545545022" type="dead_end" x="3962.30" y="688.84" incLanes="" intLanes="" shape="3963.17,688.34 3961.43,689.34"/>
@@ -2287,7 +2287,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="5590833108" type="dead_end" x="2966.47" y="321.47" incLanes="584954422_0" intLanes="" shape="2965.57,321.90 2967.37,321.04"/>
     <junction id="5756412014" type="dead_end" x="2876.26" y="173.07" incLanes="607398810_0 607398811_0" intLanes="" shape="2877.15,174.83 2878.23,173.14 2877.31,172.53 2877.02,172.28 2876.75,171.99 2876.46,171.62 2876.10,171.11 2874.46,172.26 2875.29,173.38 2875.62,173.74 2876.00,174.05 2876.48,174.39"/>
     <junction id="5756412015" type="dead_end" x="2840.13" y="125.12" incLanes="1055143328#1_0" intLanes="" shape="2840.76,125.91 2839.75,124.18 2839.49,124.34 2840.52,126.05"/>
-    <junction id="5756412023" type="priority" x="2746.79" y="118.73" incLanes="-607398812#0_0" intLanes="" shape="2746.79,118.73 2744.24,120.66 2746.79,118.73">
+    <junction id="5756412023" type="priority" x="2746.79" y="118.73" incLanes="-607398812#0_0" intLanes="" shape="2746.79,118.73 2749.34,116.80 2744.24,120.66">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="5756412083" type="dead_end" x="2600.25" y="442.56" incLanes="607398820#3_0" intLanes="" shape="2601.55,443.49 2598.95,441.63"/>
@@ -2311,7 +2311,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="5" response="0000000" foes="0010010"/>
         <request index="6" response="0000000" foes="0001110"/>
     </junction>
-    <junction id="5757009785" type="priority" x="4092.90" y="329.56" incLanes="607466636_0" intLanes="" shape="4092.90,329.56 4091.60,326.64 4092.90,329.56">
+    <junction id="5757009785" type="priority" x="4092.90" y="329.56" incLanes="607466636_0" intLanes="" shape="4092.90,329.56 4094.20,332.48 4091.60,326.64">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="583015429" type="priority" x="2855.07" y="278.26" incLanes="-173108576#0_0 -173108557#0_0 173108570_0" intLanes="" shape="2859.59,284.98 2863.06,279.60 2861.46,278.04 2861.14,277.18 2861.14,276.25 2861.46,275.27 2862.10,274.24 2856.99,270.39 2855.27,272.67 2853.99,274.34 2852.88,275.68 2851.70,276.95 2850.20,278.44 2848.14,280.40 2852.54,285.05 2854.61,283.83 2855.75,283.66 2856.96,283.80 2858.24,284.24">
@@ -2360,13 +2360,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="608732697" type="priority" x="2774.52" y="583.21" incLanes="-131889787#0_0" intLanes="" shape="2774.52,583.21 2775.78,586.15 2774.52,583.21">
+    <junction id="608732697" type="priority" x="2774.52" y="583.21" incLanes="-131889787#0_0" intLanes="" shape="2773.26,580.27 2775.78,586.15 2774.52,583.21">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="608748016" type="priority" x="2953.66" y="587.59" incLanes="-173108582_0" intLanes="" shape="2953.66,587.59 2955.40,590.27 2953.66,587.59">
+    <junction id="608748016" type="priority" x="2953.66" y="587.59" incLanes="-173108582_0" intLanes="" shape="2953.66,587.59 2951.92,584.91 2955.40,590.27 2953.66,587.59">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="608748018" type="priority" x="2867.43" y="625.38" incLanes="-1015852483_0" intLanes="" shape="2867.43,625.38 2870.43,624.26 2867.43,625.38">
+    <junction id="608748018" type="priority" x="2867.43" y="625.38" incLanes="-1015852483_0" intLanes="" shape="2867.43,625.38 2864.43,626.50 2870.43,624.26">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="610193108" type="priority" x="3340.34" y="281.50" incLanes="-173108605#2_0 173108605#1_0 -1054631390_0" intLanes="" shape="3346.70,282.63 3344.55,276.60 3341.82,276.93 3340.30,276.66 3338.67,276.11 3336.94,275.27 3335.10,274.15 3331.54,279.47 3333.04,280.98 3333.25,281.75 3333.10,282.54 3332.58,283.34 3331.71,284.15 3335.63,289.20 3337.80,287.50 3339.41,286.23 3340.80,285.25 3342.27,284.42 3344.13,283.59">
@@ -2429,10 +2429,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="610193402" type="dead_end" x="3949.21" y="272.40" incLanes="458573627#1_0 47972562#1_0" intLanes="" shape="3949.45,274.52 3951.10,273.38 3950.19,271.37 3950.19,270.55 3950.36,269.68 3950.61,268.65 3950.84,267.33 3948.86,267.09 3948.09,267.19 3946.25,267.98 3947.25,270.49 3947.61,271.38 3948.02,272.23 3948.60,273.22"/>
-    <junction id="610193469" type="priority" x="4143.19" y="182.27" incLanes="-47972556#0_0" intLanes="" shape="4143.19,182.27 4145.43,179.99 4143.19,182.27">
+    <junction id="610193469" type="priority" x="4143.19" y="182.27" incLanes="-47972556#0_0" intLanes="" shape="4140.95,184.55 4145.43,179.99 4143.19,182.27">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="610193490" type="priority" x="4180.40" y="239.46" incLanes="458550815#6_0" intLanes="" shape="4180.40,239.46 4177.27,238.78 4180.40,239.46">
+    <junction id="610193490" type="priority" x="4180.40" y="239.46" incLanes="458550815#6_0" intLanes="" shape="4180.40,239.46 4183.53,240.14 4177.27,238.78 4180.40,239.46">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="610193580" type="priority" x="3907.29" y="417.89" incLanes="271551909#4_0 -271551909#5_0" intLanes="" shape="3904.09,420.98 3910.49,420.97 3910.66,420.17 3910.86,419.92 3911.15,419.76 3911.52,419.70 3911.97,419.74 3912.32,417.77 3911.23,417.32 3910.77,416.93 3910.38,416.42 3910.04,415.79 3909.76,415.05 3903.65,416.94 3904.03,418.40 3904.09,418.93 3904.11,419.46 3904.10,420.11">
@@ -2514,10 +2514,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="3" response="00001" foes="00001"/>
         <request index="4" response="00000" foes="00101"/>
     </junction>
-    <junction id="7943018595" type="priority" x="4101.02" y="476.59" incLanes="-851621832#0_0" intLanes="" shape="4101.02,476.59 4102.58,477.84 4101.02,476.59">
+    <junction id="7943018595" type="priority" x="4101.02" y="476.59" incLanes="-851621832#0_0" intLanes="" shape="4099.46,475.34 4102.58,477.84 4101.02,476.59">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="7943018598" type="priority" x="4132.00" y="439.66" incLanes="851621832#1_0" intLanes="" shape="4132.00,439.66 4130.31,438.60 4132.00,439.66">
+    <junction id="7943018598" type="priority" x="4132.00" y="439.66" incLanes="851621832#1_0" intLanes="" shape="4132.00,439.66 4133.69,440.72 4130.31,438.60">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="7943018599" type="priority" x="4102.58" y="474.63" incLanes="-851621832#1_0 458573626#0_0 851621832#0_0" intLanes="" shape="4106.39,476.58 4106.86,474.63 4106.16,474.31 4106.00,474.08 4105.98,473.80 4106.09,473.48 4106.34,473.11 4103.20,470.62 4101.78,472.02 4101.05,472.46 4100.30,472.71 4099.53,472.79 4098.75,472.69 4098.28,474.63 4098.81,476.16 4101.94,478.65">
@@ -2551,7 +2551,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="00" foes="00"/>
     </junction>
     <junction id="9307348792" type="dead_end" x="2927.39" y="81.56" incLanes="" intLanes="" shape="2927.41,82.56 2927.37,80.56"/>
-    <junction id="9378374909" type="priority" x="3129.03" y="368.11" incLanes="1016792970_0" intLanes="" shape="3129.03,368.11 3131.13,365.70 3129.03,368.11">
+    <junction id="9378374909" type="priority" x="3129.03" y="368.11" incLanes="1016792970_0" intLanes="" shape="3129.03,368.11 3126.93,370.52 3131.13,365.70 3129.03,368.11">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="9378413854" type="priority" x="2891.99" y="542.55" incLanes="1028838892_0 1016796228_0" intLanes="" shape="2890.96,545.61 2893.85,539.90 2893.23,539.60 2893.01,539.52 2892.78,539.45 2892.49,539.39 2892.11,539.32">
@@ -2571,7 +2571,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="5" response="0000000" foes="0010010"/>
         <request index="6" response="0000000" foes="0001110"/>
     </junction>
-    <junction id="9685046992" type="priority" x="2792.29" y="486.40" incLanes="1053888246_0" intLanes="" shape="2792.29,486.40 2789.77,484.42 2792.29,486.40">
+    <junction id="9685046992" type="priority" x="2792.29" y="486.40" incLanes="1053888246_0" intLanes="" shape="2792.29,486.40 2794.81,488.38 2789.77,484.42 2792.29,486.40">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="9685047013" type="priority" x="2832.64" y="558.26" incLanes="-131889787#1_0 -1053888246_0 131889787#0_0" intLanes="" shape="2838.36,559.28 2835.83,553.40 2832.09,554.76 2829.20,555.26 2826.70,555.13 2824.14,554.60 2821.07,553.91 2817.03,553.27 2816.31,559.63 2816.61,561.66 2819.14,567.54">
@@ -2596,7 +2596,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="7" response="000011010" foes="000011110"/>
         <request index="8" response="000010001" foes="000010001"/>
     </junction>
-    <junction id="9692002543" type="priority" x="3489.21" y="493.02" incLanes="-1054698168_0" intLanes="" shape="3489.21,493.02 3491.31,495.43 3489.21,493.02">
+    <junction id="9692002543" type="priority" x="3489.21" y="493.02" incLanes="-1054698168_0" intLanes="" shape="3489.21,493.02 3487.11,490.61 3491.31,495.43">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="9695625983" type="dead_end" x="2834.30" y="128.62" incLanes="1055143327_0 933933014_0" intLanes="" shape="2836.93,128.21 2835.90,126.49 2835.09,126.78 2834.72,126.75 2834.38,126.60 2834.06,126.34 2833.77,125.97 2832.09,127.06 2832.40,127.84 2832.39,128.20 2832.25,128.53 2832.01,128.84 2831.64,129.12 2832.71,130.81"/>

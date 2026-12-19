@@ -117,13 +117,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="3"  state="rrryyyGrr"/>
     </tlLogic>
 
-    <junction id="n1" type="priority" x="0.00" y="266.00" incLanes="e14_0" intLanes=":n1_0_0" shape="-0.00,266.00 1.51,268.82 -0.00,266.00">
+    <junction id="n1" type="priority" x="0.00" y="266.00" incLanes="e14_0" intLanes=":n1_0_0" shape="0.00,266.00 -1.51,263.18 1.51,268.82">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="n11" type="priority" x="65.06" y="0.00" incLanes="e19_0" intLanes=":n11_0_0" shape="65.06,0.00 62.01,0.98 65.06,0.00">
+    <junction id="n11" type="priority" x="65.06" y="0.00" incLanes="e19_0" intLanes=":n11_0_0" shape="65.06,0.00 71.15,-1.96 62.01,0.98">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="n12" type="priority" x="226.38" y="157.50" incLanes="e20_0" intLanes=":n12_0_0" shape="226.38,157.50 225.18,154.53 226.38,157.50">
+    <junction id="n12" type="priority" x="226.38" y="157.50" incLanes="e20_0" intLanes=":n12_0_0" shape="226.38,157.50 228.78,163.43 225.18,154.53">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="n6" type="traffic_light" x="128.56" y="197.00" incLanes="e18_0 e18_1 e17_0 e17_1 e15_0" intLanes=":n6_0_0 :n6_9_0 :n6_10_0 :n6_3_0 :n6_4_0 :n6_11_0 :n6_6_0 :n6_7_0 :n6_12_0" shape="140.83,198.95 137.23,190.05 135.04,190.46 134.15,190.22 133.39,189.69 132.78,188.86 132.30,187.74 123.16,190.68 123.62,193.54 123.43,194.73 122.96,195.75 122.21,196.62 121.17,197.33 124.20,202.97 127.50,201.49 130.10,200.84 132.37,200.64 134.67,200.52 137.37,200.08">

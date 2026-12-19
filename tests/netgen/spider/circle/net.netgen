@@ -141,11 +141,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="B6" type="priority" x="67.84" y="0.00" incLanes="B7B6_0 B5B6_0" intLanes=":B6_0_0 :B6_1_0" shape="68.64,3.46 70.06,-2.78 68.12,-2.94 67.20,-2.81 66.32,-2.53 65.46,-2.11 64.64,-1.54">
+    <junction id="B6" type="priority" x="67.84" y="0.00" incLanes="B7B6_0 B5B6_0" intLanes=":B6_0_0 :B6_1_0" shape="70.05,-2.78 68.12,-2.94 67.20,-2.81 66.31,-2.53 65.46,-2.11 64.64,-1.54 68.63,3.46">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="B7" type="priority" x="152.45" y="19.31" incLanes="B1B7_0 B6B7_0" intLanes=":B7_0_0 :B7_1_0" shape="150.23,22.09 156.00,19.31 154.92,17.69 154.24,17.06 153.47,16.54 152.61,16.13 151.66,15.85">
+    <junction id="B7" type="priority" x="152.45" y="19.31" incLanes="B1B7_0 B6B7_0" intLanes=":B7_0_0 :B7_1_0" shape="156.00,19.31 154.92,17.69 154.25,17.06 153.48,16.54 152.61,16.13 151.66,15.85 150.24,22.09">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>

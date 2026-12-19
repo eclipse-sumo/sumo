@@ -2991,25 +2991,25 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="14" response="0000000001110000" foes="0000011001111110" cont="1"/>
         <request index="15" response="0000010000100001" foes="0000010000100001" cont="1"/>
     </junction>
-    <junction id="G1" type="priority" x="2281.16" y="1169.91" incLanes="F1G1_0" intLanes=":G1_0_0" shape="2281.16,1169.91 2281.16,1166.71 2281.16,1169.91">
+    <junction id="G1" type="priority" x="2281.16" y="1169.91" incLanes="F1G1_0" intLanes=":G1_0_0" shape="2281.16,1173.11 2281.16,1166.71 2281.16,1169.91">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="G2" type="priority" x="1829.35" y="2108.11" incLanes="F2G2_0" intLanes=":G2_0_0" shape="1829.35,2108.11 1831.85,2106.12 1829.35,2108.11">
+    <junction id="G2" type="priority" x="1829.35" y="2108.11" incLanes="F2G2_0" intLanes=":G2_0_0" shape="1829.35,2108.11 1826.85,2110.11 1831.85,2106.11">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="G3" type="priority" x="814.14" y="2339.83" incLanes="F3G3_0" intLanes=":G3_0_0" shape="814.14,2339.83 817.26,2340.54 814.14,2339.83">
+    <junction id="G3" type="priority" x="814.14" y="2339.83" incLanes="F3G3_0" intLanes=":G3_0_0" shape="814.14,2339.83 811.02,2339.12 817.26,2340.54">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="G4" type="priority" x="0.00" y="1690.57" incLanes="F4G4_0" intLanes=":G4_0_0" shape="-0.00,1690.57 1.39,1693.46 -0.00,1690.57">
+    <junction id="G4" type="priority" x="0.00" y="1690.57" incLanes="F4G4_0" intLanes=":G4_0_0" shape="0.00,1690.57 -1.39,1687.69 1.39,1693.45">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="G5" type="priority" x="0.00" y="649.25" incLanes="F5G5_0" intLanes=":G5_0_0" shape="-0.00,649.25 -1.39,652.14 -0.00,649.25">
+    <junction id="G5" type="priority" x="0.00" y="649.25" incLanes="F5G5_0" intLanes=":G5_0_0" shape="-0.00,649.25 1.39,646.37 -1.39,652.13">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="G6" type="priority" x="814.14" y="0.00" incLanes="F6G6_0" intLanes=":G6_0_0" shape="814.14,0.00 811.02,0.71 814.14,0.00">
+    <junction id="G6" type="priority" x="814.14" y="0.00" incLanes="F6G6_0" intLanes=":G6_0_0" shape="814.14,0.00 817.26,-0.71 811.02,0.71 814.14,-0.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="G7" type="priority" x="1829.35" y="231.72" incLanes="F7G7_0" intLanes=":G7_0_0" shape="1829.35,231.72 1826.85,229.72 1829.35,231.72">
+    <junction id="G7" type="priority" x="1829.35" y="231.72" incLanes="F7G7_0" intLanes=":G7_0_0" shape="1829.35,231.72 1831.85,233.72 1826.85,229.72">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

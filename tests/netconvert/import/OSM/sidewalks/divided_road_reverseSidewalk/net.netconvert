@@ -63,8 +63,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="177272024_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="3.48" shape="8.46,0.00 10.24,3.37 10.31,3.48"/>
     </edge>
 
-    <junction id="10030618826" type="dead_end" x="8.46" y="0.00" incLanes="-177272024_0" intLanes="" shape="7.05,0.75 4.39,2.15 7.05,0.75"/>
-    <junction id="1877289102" type="dead_end" x="0.00" y="9.74" incLanes="177272023_0 177272023_1" intLanes="" shape="0.40,8.19 -1.14,14.20 0.40,8.19"/>
+    <junction id="10030618826" type="dead_end" x="8.46" y="0.00" incLanes="-177272024_0" intLanes="" shape="7.05,0.75 12.53,-2.15 4.39,2.15"/>
+    <junction id="1877289102" type="dead_end" x="0.00" y="9.74" incLanes="177272023_0 177272023_1" intLanes="" shape="0.40,8.19 1.14,5.28 -1.14,14.20 0.40,8.19"/>
     <junction id="1877290319" type="priority" x="50.32" y="41.13" incLanes="177272024_0 177272024_1 -177272023_0" intLanes=":1877290319_0_0" shape="13.73,0.13 6.94,6.76 1.96,14.99 8.59,16.18 13.35,15.91 16.24,14.17 17.27,10.96 16.43,6.28">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>

@@ -149,7 +149,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="E4_0" index="0" speed="13.89" length="41.20" shape="101.60,58.80 101.60,100.00"/>
     </edge>
 
-    <junction id="J0" type="priority" x="0.00" y="50.00" incLanes="-E0_0 -E0_1" intLanes=":J0_0_0" shape="0.00,51.60 0.00,54.80 0.00,48.40">
+    <junction id="J0" type="priority" x="0.00" y="50.00" incLanes="-E0_0 -E0_1" intLanes=":J0_0_0" shape="0.00,51.60 0.00,45.20 0.00,54.80 0.00,48.40">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="J1" type="priority" x="50.00" y="50.00" incLanes="-E1_0 -E1_1 -E3_0 E0_0 E0_1" intLanes=":J1_0_0 :J1_0_1 :J1_11_0 :J1_3_0 :J1_4_0 :J1_5_0 :J1_6_0 :J1_7_0 :J1_8_0 :J1_8_1 :J1_10_0" shape="57.20,54.80 57.20,45.20 54.98,44.76 54.20,44.20 53.64,43.42 53.31,42.42 53.20,41.20 46.80,41.20 46.36,43.42 45.80,44.20 45.02,44.76 44.02,45.09 42.80,45.20 42.80,54.80">
@@ -178,13 +178,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="9"  response="00000011000" foes="00000111110" cont="1"/>
         <request index="10" response="00000110000" foes="00000110000" cont="0"/>
     </junction>
-    <junction id="J3" type="priority" x="150.00" y="50.00" incLanes="E2_0 E2_1" intLanes=":J3_0_0" shape="150.00,48.40 150.00,45.20 150.00,51.60">
+    <junction id="J3" type="priority" x="150.00" y="50.00" incLanes="E2_0 E2_1" intLanes=":J3_0_0" shape="150.00,48.40 150.00,54.80 150.00,45.20 150.00,51.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="J4" type="priority" x="50.00" y="0.00" incLanes="E3_0" intLanes=":J4_0_0" shape="50.00,0.00 46.80,0.00 50.00,0.00">
+    <junction id="J4" type="priority" x="50.00" y="0.00" incLanes="E3_0" intLanes=":J4_0_0" shape="50.00,0.00 53.20,0.00 46.80,0.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="J5" type="priority" x="100.00" y="100.00" incLanes="E4_0" intLanes=":J5_0_0" shape="100.00,100.00 103.20,100.00 100.00,100.00">
+    <junction id="J5" type="priority" x="100.00" y="100.00" incLanes="E4_0" intLanes=":J5_0_0" shape="100.00,100.00 96.80,100.00 103.20,100.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

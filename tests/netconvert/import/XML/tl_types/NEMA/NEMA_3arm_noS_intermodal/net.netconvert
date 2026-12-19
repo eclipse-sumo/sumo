@@ -127,7 +127,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <param key="ring2" value="0,6,0,8"/>
     </tlLogic>
 
-    <junction id="C" type="priority" x="80.00" y="20.00" z="12.00" incLanes="gneE1_0 gneE1_1 gneE1_2" intLanes=":C_0_0" shape="80.00,20.00,12.00 83.99,14.01,12.00 80.00,20.00,12.00">
+    <junction id="C" type="priority" x="80.00" y="20.00" z="12.00" incLanes="gneE1_0 gneE1_1 gneE1_2" intLanes=":C_0_0" shape="80.00,20.00,12.00 77.12,24.33,12.00 83.99,14.01,12.00 80.00,20.00,12.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="gneJ0" type="traffic_light" x="50.00" y="0.00" incLanes="-gneE2_0 -gneE2_1 gneE0_0 gneE0_1 gneE5_0 gneE5_1" intLanes=":gneJ0_0_0 :gneJ0_1_0 :gneJ0_2_0 :gneJ0_3_0 :gneJ0_4_0 :gneJ0_9_0 :gneJ0_6_0 :gneJ0_10_0 :gneJ0_11_0" shape="44.80,11.72 55.20,11.72 55.38,10.73 55.62,10.49 55.94,10.43 56.36,10.54 56.86,10.83 63.74,0.51 60.38,-1.30 56.75,-2.43 52.85,-2.87 48.68,-2.64 44.24,-1.72 39.53,-0.12 42.94,8.42 43.97,8.46 44.34,8.88 44.59,9.56 44.75,10.50" rightOfWay="allwayStop">
@@ -141,10 +141,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="7" response="000011000" foes="000011110" cont="1"/>
         <request index="8" response="000010001" foes="000010001" cont="1"/>
     </junction>
-    <junction id="gneJ1" type="priority" x="50.00" y="50.00" incLanes="gneE2_0 gneE2_1" intLanes=":gneJ1_0_0" shape="50.00,50.00 55.20,50.00 50.00,50.00">
+    <junction id="gneJ1" type="priority" x="50.00" y="50.00" incLanes="gneE2_0 gneE2_1" intLanes=":gneJ1_0_0" shape="50.00,50.00 44.80,50.00 55.20,50.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="gneJ3" type="priority" x="0.00" y="20.00" incLanes="-gneE5_0 -gneE5_1" intLanes=":gneJ3_0_0" shape="0.00,20.00 1.93,24.83 0.00,20.00">
+    <junction id="gneJ3" type="priority" x="0.00" y="20.00" incLanes="-gneE5_0 -gneE5_1" intLanes=":gneJ3_0_0" shape="0.00,20.00 -1.49,16.29 1.93,24.83">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 
