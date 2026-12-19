@@ -1,0 +1,6 @@
+<edges>
+    <edge id="CS" from="C" to="S" speed="10" numLanes="1" sidewalkWidth="2" />
+    <edge id="SC" from="S" to="C" speed="10" numLanes="1" sidewalkWidth="2" />
+    <edge id="CN" from="C" to="N" speed="10" numLanes="1" sidewalkWidth="2" />
+    <edge id="NC" from="N" to="C" speed="10" numLanes="1" sidewalkWidth="2" />
+</edges>

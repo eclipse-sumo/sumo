@@ -1,0 +1,8 @@
+<routes>
+    <person id="p0" depart="0">
+        <walk edges="SC NC" />
+    </person>
+    <person id="p1" depart="2">
+        <walk edges="CS CN" />
+    </person>
+</routes>
