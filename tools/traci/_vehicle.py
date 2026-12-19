@@ -940,6 +940,7 @@ class VehicleDomain(VTypeDomain):
             13: 'overlapping',
             14: 'insufficient space',
             15: 'sublane',
+            25: 'dedicated',
         }
 
         def prettifyBitstring(intval):

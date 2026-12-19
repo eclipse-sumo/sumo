@@ -258,6 +258,30 @@ public:
     void setLeaderGaps(const MSLeaderDistanceInfo& vehicles);
     void setOrigLeaderGaps(const MSLeaderDistanceInfo& vehicles);
 
+    /// @brief Gap observations for a lane-change candidate.
+    struct CandidateGaps {
+        double leader;
+        double follower;
+        double leaderSecure;
+        double followerSecure;
+        double originalLeader;
+        double originalLeaderSecure;
+    };
+
+    CandidateGaps getCandidateGaps() const {
+        return {myLastLeaderGap, myLastFollowerGap, myLastLeaderSecureGap,
+            myLastFollowerSecureGap, myLastOrigLeaderGap, myLastOrigLeaderSecureGap};
+    }
+
+    void setCandidateGaps(const CandidateGaps& gaps) {
+        myLastLeaderGap = gaps.leader;
+        myLastFollowerGap = gaps.follower;
+        myLastLeaderSecureGap = gaps.leaderSecure;
+        myLastFollowerSecureGap = gaps.followerSecure;
+        myLastOrigLeaderGap = gaps.originalLeader;
+        myLastOrigLeaderSecureGap = gaps.originalLeaderSecure;
+    }
+
     /// @brief rng belongs to the lane that moves the vehicle (not the lane it just entered)
     virtual void prepareStep(SumoRNG* rng);
 

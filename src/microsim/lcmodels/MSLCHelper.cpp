@@ -40,6 +40,50 @@
 // member method definitions
 // ===========================================================================
 
+const MSLane*
+MSLCHelper::getDedicatedLane(const MSVehicle& veh, const MSVehicle::LaneQ& current,
+                             const std::vector<MSVehicle::LaneQ>& lanes) {
+    if (lanes.size() < 2 || current.lane == nullptr || current.lane != veh.getLane() || !current.lane->isNormal()) {
+        return nullptr;
+    }
+    const int currentIndex = current.lane->getIndex();
+    if (currentIndex < 0 || currentIndex >= (int)lanes.size() || lanes[currentIndex].lane != current.lane) {
+        return nullptr;
+    }
+    const SUMOVehicleClass vClass = veh.getVClass();
+    if (vClass == SVC_IGNORING) {
+        return nullptr;
+    }
+    if (current.lane->getPermissions() == vClass) {
+        return current.lane;
+    }
+    const MSLane* preferred = nullptr;
+    int bestDistance = (int)lanes.size();
+    for (const int direction : {-1, 1}) {
+        for (int index = currentIndex + direction; index >= 0 && index < (int)lanes.size(); index += direction) {
+            const MSVehicle::LaneQ& next = lanes[index];
+            if (next.lane == nullptr || (next.lane->getPermissions() & vClass) != vClass
+                    || (current.allowsContinuation && !next.allowsContinuation)
+                    || next.length + POSITION_EPS < current.length) {
+                break;
+            }
+            const MSLane* previous = lanes[index - direction].lane;
+            const bool allowsChange = direction < 0 ? previous->allowsChangingRight(vClass) : previous->allowsChangingLeft(vClass);
+            if (!allowsChange) {
+                break;
+            }
+            const int distance = std::abs(index - currentIndex);
+            if (next.lane->getPermissions() == vClass && distance < bestDistance) {
+                preferred = next.lane;
+                bestDistance = distance;
+                break;
+            }
+        }
+    }
+    return preferred;
+}
+
+
 double
 MSLCHelper::getRoundaboutDistBonus(const MSVehicle& veh,
                                    double bonusParam,
