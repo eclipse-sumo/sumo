@@ -24,10 +24,13 @@
 #include <netedit/GNETagProperties.h>
 #include <netedit/GNEUndoList.h>
 #include <netedit/GNEViewParent.h>
+#include <netedit/elements/demand/GNEDemandElement.h>
+#include <netedit/elements/network/GNEEdge.h>
 #include <netedit/elements/network/GNEEdgeTemplate.h>
 #include <netedit/frames/GNEAttributesEditor.h>
 #include <netedit/frames/GNEElementTree.h>
 #include <netedit/frames/GNEOverlappedInspection.h>
+#include <netedit/frames/GNEPathCreator.h>
 #include <netedit/frames/network/GNECreateEdgeFrame.h>
 #include <utils/gui/div/GUIDesigns.h>
 
@@ -256,6 +259,10 @@ GNEInspectorFrame::GNEInspectorFrame(GNEViewParent* viewParent, GNEViewNet* view
     // Create Attributes Editor module
     myAttributesEditor = new GNEAttributesEditor(this, GNEAttributesEditorType::EditorType::EDITOR);
 
+    // Create the via edge picker
+    myViaPathCreator = new GNEPathCreator(this, myViewNet->getNet()->getDemandPathManager());
+    myViaPathCreator->hidePathCreatorModule();
+
     // Create Template editor module
     myTemplateEditor = new TemplateEditor(this);
 
@@ -279,6 +286,7 @@ GNEInspectorFrame::show() {
 
 void
 GNEInspectorFrame::hide() {
+    myViaPathCreator->abortPathCreation();
     myViewNet->getInspectedElements().inspectACs({});
     GNEFrame::hide();
 }
@@ -338,6 +346,7 @@ GNEInspectorFrame::inspectElement(GNEAttributeCarrier* AC, GNEAttributeCarrier* 
 
 void
 GNEInspectorFrame::inspectElements(const std::vector<GNEAttributeCarrier*>& ACs, GNEAttributeCarrier* previousInspectedAC) {
+    myViaPathCreator->abortPathCreation();
     myViewNet->getInspectedElements().inspectACs(ACs);
     myPreviousInspectedAC = previousInspectedAC;
     refreshInspection();
@@ -346,6 +355,7 @@ GNEInspectorFrame::inspectElements(const std::vector<GNEAttributeCarrier*>& ACs,
 
 void
 GNEInspectorFrame::clearInspection() {
+    myViaPathCreator->abortPathCreation();
     // simply clear overlapped inspection (it refresh inspector frame)
     myOverlappedInspection->clearOverlappedInspection();
 }
@@ -423,6 +433,68 @@ GNEInspectorFrame::refreshInspection() {
     setFrameWidth(myViewNet->getViewParent()->getFrameAreaWidth());
     // update viewNet
     myViewNet->update();
+}
+
+
+void
+GNEInspectorFrame::startViaSelection() {
+    const auto& inspected = myViewNet->getInspectedElements();
+    if (!myViaPathCreator->isEditingVia() && inspected.isInspectingSingleElement()
+            && inspected.getFirstAC()->getTagProperty()->vehicleEdges()) {
+        const auto* vehicle = static_cast<const GNEDemandElement*>(inspected.getFirstAC());
+        const auto& endpoints = vehicle->getParentEdges();
+        if (endpoints.empty()) {
+            return;
+        }
+        myViaEditedElement = vehicle;
+        myViaOriginalValue = vehicle->getAttribute(SUMO_ATTR_VIA);
+        myViaPathCreator->showViaEditor(vehicle->getTagProperty(), vehicle->getVClass(),
+                                       endpoints.front(), endpoints.back());
+    }
+}
+
+
+GNEPathCreator*
+GNEInspectorFrame::getViaPathCreator() const {
+    return myViaPathCreator;
+}
+
+
+bool
+GNEInspectorFrame::createPath(bool /* useLastRoute */) {
+    const auto& inspected = myViewNet->getInspectedElements();
+    if (!myViaPathCreator->isEditingVia()) {
+        return false;
+    }
+    auto* element = inspected.getFirstAC();
+    if (!inspected.isInspectingSingleElement() || element != myViaEditedElement ||
+            !element->getTagProperty()->vehicleEdges()) {
+        myViaPathCreator->abortPathCreation();
+        return false;
+    }
+    auto* vehicle = static_cast<GNEDemandElement*>(element);
+    const auto& endpoints = vehicle->getParentEdges();
+    if (endpoints.empty() || vehicle->getAttribute(SUMO_ATTR_VIA) != myViaOriginalValue ||
+            !myViaPathCreator->matchesViaRoute(endpoints.front(), endpoints.back(), vehicle->getVClass())) {
+        myViaPathCreator->abortPathCreation();
+        myViewNet->setStatusBarText(TL("The trip or flow changed. Start a new via edit."));
+        return false;
+    }
+    for (const auto& path : myViaPathCreator->getPath()) {
+        if (path.isConflictVClass() || path.isConflictDisconnected()) {
+            myViewNet->setStatusBarText(TL("The selected edges do not form a valid path to the destination."));
+            return false;
+        }
+    }
+    const auto& edges = myViaPathCreator->getSelectedEdges();
+    std::vector<std::string> via;
+    for (std::size_t i = 1; i < edges.size(); i++) {
+        via.push_back(edges[i]->getID());
+    }
+    myViaPathCreator->abortPathCreation();
+    vehicle->setAttribute(SUMO_ATTR_VIA, toString(via), myViewNet->getUndoList());
+    refreshInspection();
+    return true;
 }
 
 
