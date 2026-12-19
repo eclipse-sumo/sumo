@@ -1,0 +1,16 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <flow id="bus" line="L1" begin="0" end="200" period="60">
+        <route edges="A0toB0 B0toC0 C0toC1 C1toC2"/>
+        <stop busStop="bs0" duration="10" until="20"/>
+        <stop busStop="bs1" duration="10" until="60"/>
+    </flow>
+    <person id="pt_taz" depart="0">
+        <personTrip fromTaz="A0" toTaz="C2" modes="public"/>
+    </person>
+    <person id="car_taz" depart="0">
+        <personTrip fromTaz="A0" toTaz="C2" modes="car"/>
+    </person>
+    <person id="sink_depart_pt" depart="0">
+        <personTrip fromTaz="A0_sink" toTaz="C2" modes="public"/>
+    </person>
+</routes>

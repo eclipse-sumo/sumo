@@ -1,0 +1,16 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <taz id="A0">
+        <tazSource id="A0toA1" weight="1.00"/>
+        <tazSource id="A0toB0" weight="1.00"/>
+    </taz>
+    <taz id="C2">
+        <tazSink id="C1toC2" weight="1.00"/>
+        <tazSink id="C3toC2" weight="1.00"/>
+    </taz>
+    <taz id="A0_sink">
+        <tazSink id="A0toA1" weight="1.00"/>
+        <tazSink id="A0toB0" weight="1.00"/>
+    </taz>
+    <busStop id="bs0" lane="A0toB0_0" startPos="5.00" endPos="15.00"/>
+    <busStop id="bs1" lane="C1toC2_0" startPos="80.00" endPos="90.00"/>
+</additional>
