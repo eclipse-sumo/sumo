@@ -1,0 +1,4 @@
+--opendrive opendrive.xodr
+--no-turnarounds
+--opendrive.ignore-misplaced-signals
+--no-warnings
