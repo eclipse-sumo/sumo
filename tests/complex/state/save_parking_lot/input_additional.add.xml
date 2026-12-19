@@ -1,0 +1,6 @@
+<additional>
+    <parkingArea id="P" lane="middle_0" startPos="40" endPos="80" roadsideCapacity="0">
+        <space x="60" y="-18" angle="30"/>
+        <space x="80" y="-25" angle="58"/>
+    </parkingArea>
+</additional>
