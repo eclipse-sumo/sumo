@@ -24,6 +24,7 @@
 
 #include <string>
 #include <vector>
+#include <memory>
 #include <utils/common/Command.h>
 #include <microsim/MSRouteHandler.h>
 #include <microsim/output/MSMeanData_Net.h>
@@ -35,6 +36,7 @@
 // ===========================================================================
 class OutputDevice;
 class MSRouteProbe;
+class SumoRNG;
 
 
 // ===========================================================================
@@ -101,6 +103,8 @@ public:
         SUMOTime end;
         double q;
         double v;
+        SUMOTime insertionPeriod = 0;
+        double insertionRate = 0.;
         SUMOVehicleParameter* vehicleParameter;
     };
 
@@ -248,6 +252,12 @@ protected:
     /// @brief number of vehicles expected to pass this interval
     int totalWished() const;
 
+    /// @brief Number of vehicles that should have entered through this step.
+    int insertionTarget(SUMOTime time, int observed, int total);
+
+    /// @brief Count scheduled Poisson arrivals through the given interval time.
+    int poissonInsertionCount(SUMOTime elapsed, int total);
+
     /// @brief flow in the current interval in veh/h
     double currentFlow() const;
 
@@ -319,6 +329,13 @@ protected:
     std::vector<AspiredState>::const_iterator myCurrentStateInterval;
 
     std::vector<VehicleRemover*> myVehicleRemovers;
+
+    // Cache for the seed-derived Poisson schedule of the current interval.
+    std::unique_ptr<SumoRNG> myInsertionRNG;
+    SUMOTime myInsertionScheduleBegin = -1;
+    double myInsertionScheduleElapsed = -1.;
+    double myNextScheduledInsertion = 0.;
+    int myScheduledInsertions = 0;
 
     /** @brief set of vehicle ids to remove
      * @note: we avoid keeping vehicle points because someone else might

@@ -57,8 +57,7 @@ element:
 The `flow` elements which are defined as children of the calibrator definition
 follow the general [format of flow
 definitions](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#repeated_vehicles_flows).
-As the only difference, either the attribute `vehsPerHour` or `speed` or `type` (or any combination of these) must be
-given.
+Each calibrator flow requires at least one of `vehsPerHour`, `period`, `speed`, and `type`.
 
 By default edge calibrators will use `departLane="free"` whereas lane calibrators will use `departLane="x"`
 where *x* is the lane index of the calibrator lane. All calibrators
@@ -83,10 +82,14 @@ intervals.
   lated because the calibrator tries to wait for existing vehicles
   that might still appear
 
-The *period* attribute defines how often a check for inserting vehicles
+The calibrator's *period* attribute defines how often a check for inserting vehicles
 takes place. This value defaults to the simulation step-length. Larger
 values conserve computation time but may also lead to a tighter
 clustering of inserted vehicles.
+
+Set `period` on a child `<flow>` to allow earlier insertions. A numeric period in seconds schedules the first target vehicle at the beginning of the interval and increases the target at that spacing. A value such as `period="exp(0.2)"` uses exponentially distributed gaps at the given rate in vehicles per second. SUMO uses the simulation seed for those gaps.
+
+Traffic already counted by the calibrator contributes to the scheduled target. SUMO defers insertions when there is insufficient road capacity and catches up toward the end of the interval. The interval's `vehsPerHour` sets the total target. If omitted, SUMO derives that rate from the period or exponential rate. These settings work for both microscopic and mesoscopic calibration.
 
 The algorithm for deciding when exactly to insert (and remove) vehicles
 is described in [Erdmann, Jakob (2012) Online-Kalibrierung einer
