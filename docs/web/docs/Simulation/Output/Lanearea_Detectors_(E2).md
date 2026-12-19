@@ -169,6 +169,8 @@ Output can be represented using [plotXMLAttributes](../../Tools/Visualization.md
 
 # Further notes
 
+[Simulation checkpoints](../SaveAndLoad.md) preserve the latest detector observations and the halting duration of vehicles on a microscopic lane-area detector. Tracking continues for vehicles whose rear still overlaps the detector after their front reaches the next lane.
+
 - [Simulated lane area detectors can be accessed using
   TraCI](../../TraCI/Lane_Area_Detector_Value_Retrieval.md). If no XML output is
   needed, the attribute `file="NUL"` may be used.
