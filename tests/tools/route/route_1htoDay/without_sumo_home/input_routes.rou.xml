@@ -1,0 +1,3 @@
+<routes>
+    <trip id="probe" depart="23" from="a" to="b"/>
+</routes>
