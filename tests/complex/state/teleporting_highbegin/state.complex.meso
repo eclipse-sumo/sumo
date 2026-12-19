@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-20T12:19:29.540391+01:00 by Eclipse SUMO sumo v1_28_0+0690-13c0e984c23
+<!-- generated on 2026-12-19T08:40:54.297080+01:00 by Eclipse SUMO sumo v1.29.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -38,7 +38,7 @@
 </sumoConfiguration>
 -->
 
-<snapshot type="meso" version="v1_28_0+0690-13c0e984c23" count="78011" time="1576800330.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+<snapshot type="meso" version="v1.29.0-0000000000" count="78011" time="1576800330.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
     <route id="r1" state="1" edges="A0toB0 B0toC0 C0toD0 D0toE0 E0toF0 F0toF1 F1toE1 E1toD1 D1toC1 C1toB1 B1toA1 A1toA0 A0toA1 A1toA0"/>
     <delay number="12" begin="20" end="8" depart="0.00" time="1569.00" speedFactor="1.00" decel="4.50"/>
     <vType id="DEFAULT_VEHTYPE" sigma="0"/>
@@ -57,30 +57,60 @@
     <segment id=":A0_1:0">
         <vehicles time="1576800301870" blockTime="1576800303337" value="flow.6"/>
     </segment>
+    <lane id=":A0_1_0">
+        <link to=":A0_4_0">
+            <approaching id="flow.6" arrivalTime="1576800329001" arrivalSpeed="0.00" departSpeed="13.90" request="1" arrivalSpeedBraking="0.00" waitingTime="27131" distance="2.80"/>
+        </link>
+    </lane>
     <segment id=":A1_0:0">
         <vehicles time="1576800303339" blockTime="1576800303339" value="flow.8"/>
     </segment>
+    <lane id=":A1_0_0">
+        <link to="A1toA0_0">
+            <approaching id="flow.8" arrivalTime="1576800329003" arrivalSpeed="0.00" departSpeed="13.90" request="1" arrivalSpeedBraking="0.00" waitingTime="25664" distance="7.90"/>
+        </link>
+    </lane>
     <segment id=":A1_3:0">
         <vehicles time="1576800250159" blockTime="1576800251828" value="flow.2"/>
     </segment>
+    <lane id=":A1_3_0">
+        <link to=":A1_5_0">
+            <approaching id="flow.2" arrivalTime="1576800329003" arrivalSpeed="0.00" departSpeed="13.90" request="1" arrivalSpeedBraking="0.00" waitingTime="78685" distance="2.20"/>
+        </link>
+    </lane>
     <segment id=":B0_6:0">
         <vehicles time="1576800040749" blockTime="1576800040280" value=""/>
     </segment>
     <segment id=":B1_0:0">
         <vehicles time="1576800303806" blockTime="1576800305006" value="flow.12"/>
     </segment>
+    <lane id=":B1_0_0">
+        <link to="B1toA1_0">
+            <approaching id="flow.12" arrivalTime="1576800329001" arrivalSpeed="0.00" departSpeed="13.90" request="1" arrivalSpeedBraking="0.00" waitingTime="25195" distance="6.50"/>
+        </link>
+    </lane>
     <segment id=":C0_6:0">
         <vehicles time="1576800041829" blockTime="1576800041360" value=""/>
     </segment>
     <segment id=":C1_0:0">
         <vehicles time="1576800305475" blockTime="1576800306675" value="flow.15"/>
     </segment>
+    <lane id=":C1_0_0">
+        <link to="C1toB1_0">
+            <approaching id="flow.15" arrivalTime="1576800329003" arrivalSpeed="0.00" departSpeed="13.90" request="1" arrivalSpeedBraking="0.00" waitingTime="23528" distance="6.50"/>
+        </link>
+    </lane>
     <segment id=":D0_6:0">
         <vehicles time="1576800115688" blockTime="1576800042440" value=""/>
     </segment>
     <segment id=":D1_0:0">
         <vehicles time="1576800307144" blockTime="1576800308344" value="flow.17"/>
     </segment>
+    <lane id=":D1_0_0">
+        <link to="D1toC1_0">
+            <approaching id="flow.17" arrivalTime="1576800329001" arrivalSpeed="0.00" departSpeed="13.90" request="1" arrivalSpeedBraking="0.00" waitingTime="21857" distance="6.50"/>
+        </link>
+    </lane>
     <segment id=":E0_6:0">
         <vehicles time="1576800217356" blockTime="1576800115686" value=""/>
     </segment>
@@ -96,36 +126,66 @@
     <segment id="A0toA1:0">
         <vehicles time="1576800251829" blockTime="1576800301869" value="flow.5"/>
     </segment>
+    <lane id="A0toA1_0">
+        <link to=":A1_3_0">
+            <approaching id="flow.5" arrivalTime="1576800329004" arrivalSpeed="0.00" departSpeed="13.90" request="1" arrivalSpeedBraking="0.00" waitingTime="28191" distance="8.50"/>
+        </link>
+    </lane>
     <segment id="A0toB0:0">
         <vehicles time="1576800040281" blockTime="-9223372036854775808" value=""/>
     </segment>
     <segment id="A1toA0:0">
         <vehicles time="1576800303338" blockTime="1576800303338" value="flow.13"/>
     </segment>
+    <lane id="A1toA0_0">
+        <link to=":A0_1_0">
+            <approaching id="flow.13" arrivalTime="1576800329002" arrivalSpeed="0.00" departSpeed="13.90" request="1" arrivalSpeedBraking="0.00" waitingTime="25664" distance="8.50"/>
+        </link>
+    </lane>
     <segment id="B0toC0:0">
         <vehicles time="1576800041361" blockTime="1576800040748" value=""/>
     </segment>
     <segment id="B1toA1:0">
         <vehicles time="1576800303340" blockTime="1576800303805" value="flow.10"/>
     </segment>
+    <lane id="B1toA1_0">
+        <link to=":A1_0_0">
+            <approaching id="flow.10" arrivalTime="1576800329004" arrivalSpeed="0.00" departSpeed="13.90" request="1" arrivalSpeedBraking="0.00" waitingTime="25664" distance="8.50"/>
+        </link>
+    </lane>
     <segment id="C0toD0:0">
         <vehicles time="1576800042441" blockTime="1576800041828" value=""/>
     </segment>
     <segment id="C1toB1:0">
         <vehicles time="1576800305007" blockTime="1576800305474" value="flow.14"/>
     </segment>
+    <lane id="C1toB1_0">
+        <link to=":B1_0_0">
+            <approaching id="flow.14" arrivalTime="1576800329002" arrivalSpeed="0.00" departSpeed="13.90" request="1" arrivalSpeedBraking="0.00" waitingTime="23995" distance="8.50"/>
+        </link>
+    </lane>
     <segment id="D0toE0:0">
         <vehicles time="1576800215688" blockTime="1576800115687" value=""/>
     </segment>
     <segment id="D1toC1:0">
         <vehicles time="1576800306676" blockTime="1576800307143" value="flow.16"/>
     </segment>
+    <lane id="D1toC1_0">
+        <link to=":C1_0_0">
+            <approaching id="flow.16" arrivalTime="1576800329004" arrivalSpeed="0.00" departSpeed="13.90" request="1" arrivalSpeedBraking="0.00" waitingTime="22328" distance="8.50"/>
+        </link>
+    </lane>
     <segment id="E0toF0:0">
         <vehicles time="1576800301673" blockTime="1576800217355" value=""/>
     </segment>
     <segment id="E1toD1:0">
         <vehicles time="1576800308345" blockTime="1576800308812" value="flow.18"/>
     </segment>
+    <lane id="E1toD1_0">
+        <link to=":D1_0_0">
+            <approaching id="flow.18" arrivalTime="1576800329002" arrivalSpeed="0.00" departSpeed="13.90" request="1" arrivalSpeedBraking="0.00" waitingTime="20657" distance="8.50"/>
+        </link>
+    </lane>
     <segment id="F0toF1:0">
         <vehicles time="1576800305009" blockTime="1576800303340" value=""/>
     </segment>

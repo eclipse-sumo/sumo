@@ -1,0 +1,11 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <!-- the rerouter sends the vehicles from WJ to JN while they queue behind the left turning leader,
+         so that vehicles which are not the leader of their queue are registered as approaching the junction -->
+    <vType id="car" sigma="0"/>
+    <route id="r_opp" edges="EJ JW"/>
+    <route id="r_major" edges="WJ JE"/>
+    <route id="r_minor" edges="SJ JN"/>
+    <flow id="opp" type="car" route="r_opp" begin="0" end="100" period="4"/>
+    <flow id="major" type="car" route="r_major" begin="0" end="100" period="3"/>
+    <flow id="minor" type="car" route="r_minor" begin="0" end="100" period="7"/>
+</routes>

@@ -1055,7 +1055,9 @@ MESegment::loadState(const std::vector<SUMOVehicle*>& vehs, const SUMOTime block
         // add the last vehicle of this queue
         // !!! one question - what about the previously added vehicle? Is it stored twice?
         MEVehicle* veh = q.getVehicles().back();
-        MSGlobals::gMesoNet->addLeaderCar(veh, getLink(veh), true);
+        // the approach information at the link is restored from the lane state
+        // (recomputing it here would use the waiting time and speed of the load time)
+        MSGlobals::gMesoNet->addLeaderCar(veh, nullptr, true);
     }
     q.setBlockTime(blockTime);
     q.setEntryBlockTime(entryBlockTime);
