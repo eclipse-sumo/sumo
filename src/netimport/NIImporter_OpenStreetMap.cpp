@@ -448,6 +448,9 @@ NIImporter_OpenStreetMap::insertNodeChecking(long long int id, NBNodeCont& nc, N
             return nullptr;
         }
         n->node = node;
+        if (n->pedestrianCrossing && !n->crossingAbsent) {
+            nc.markPedestrianCrossing(node);
+        }
         if (n->railwayCrossing) {
             if (n->getParameter("crossing:barrier", "no") != "no"
                     || n->getParameter("crossing:light") == "yes"
@@ -1837,7 +1840,9 @@ NIImporter_OpenStreetMap::NodesHandler::myStartElement(int element, const SUMOSA
                                                || StringUtils::startsWith(key, "proposed:")))
            ) {
             const std::string& value = attrs.get<std::string>(SUMO_ATTR_V, myLastNodeID.c_str(), ok, false);
-            if (key == "highway" && value.find("traffic_signal") != std::string::npos) {
+            if (key == "crossing" && value == "no") {
+                myCurrentNode->crossingAbsent = true;
+            } else if (key == "highway" && value.find("traffic_signal") != std::string::npos) {
                 myCurrentNode->tlsControlled = true;
             } else if (key == "crossing" && value.find("traffic_signals") != std::string::npos) {
                 myCurrentNode->tlsControlled = true;
