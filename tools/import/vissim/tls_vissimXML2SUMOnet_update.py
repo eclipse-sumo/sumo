@@ -31,7 +31,6 @@ import sys
 from xml.dom import minidom
 from copy import deepcopy
 
-import numpy as np
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
@@ -45,6 +44,8 @@ def dict_from_node_attributes(node):
 
 def nparr_from_dict_list(dicl_tab, col_ns, col_ts):
     """converts a dictionary into an np array table structure"""
+    import numpy as np
+
     return np.array([tuple(rd.get(cn, '0') for cn in col_ns) for rd in
                      dicl_tab], dtype=np.dtype(list(zip(col_ns, col_ts))))
 
@@ -120,6 +121,8 @@ def compute_signal_tables(disp_name_id_d, signal_state_d, prog_list):
     (in the VISSIm .sig files are only the beginning times of the red and
     green phases as well as the durations of the other phases given )
     """
+    import numpy as np
+
     for key, program in signal_state_d.items():
         cycletime = int([prog for prog in prog_list
                          if prog["id"] == key][0]["cycletime"])
@@ -173,6 +176,8 @@ def compute_signal_tables(disp_name_id_d, signal_state_d, prog_list):
 
 def sigtable_split_time(signal_state_d, prog_list):
     # FIXME: doc
+    import numpy as np
+
     reference_time_d = {}
     for key, program in signal_state_d.items():
         cycletime = int([prog for prog in prog_list
@@ -247,6 +252,8 @@ def get_sigcon_junc_relation(sig_con_tab, sig_group_conn_d, junc_tab):
 
 def get_sigseq_id_list(sig_seq_tab, sig_disp_list):
     # FIXME: doc
+    import numpy as np
+
     disp_name_id_d = {}
     for seq in sig_seq_tab:
         id_list = []
@@ -444,6 +451,8 @@ def generate_xml_doc(
         sumo_tls_d, sigCon_junc_d,
         sig_con_tab, reference_time_d,
         sumodoc, prog_list_d, sig_group_conn_d):
+    import numpy as np
+
     for tls_id, programs in sumo_tls_d.items():
         junc_id = sigCon_junc_d[tls_id]
         default_prog_id = [
