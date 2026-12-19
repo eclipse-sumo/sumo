@@ -2,6 +2,6 @@ copy_test_path:templates.h
 [collate_file]
 templateheader:templates.h
 [run_dependent_text]
-errors:^unknown option
+errors:^[Uu]nknown option
 errors:^usage:
 errors:^Try
