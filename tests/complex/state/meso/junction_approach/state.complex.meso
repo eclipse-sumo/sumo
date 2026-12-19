@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-19T08:40:41.062195+01:00 by Eclipse SUMO sumo v1_28_0+1717-571b908e759
+<!-- generated on 2026-12-19T08:40:53.350342+01:00 by Eclipse SUMO sumo v1.29.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -38,7 +38,7 @@
 </sumoConfiguration>
 -->
 
-<snapshot type="meso" version="v1_28_0+1717-571b908e759" count="209" time="60.000" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+<snapshot type="meso" version="v1.29.0-0000000000" count="209" time="60.000" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
     <rngState default="14" routeHandler="116" insertionControl="0" device="0" device.btreceiver="0" driverState="0" device.toc="0">
         <rngLane index="0" state="0"/>
         <rngLane index="1" state="0"/>
@@ -164,12 +164,22 @@
     <segment id=":J_6:0">
         <vehicles time="43954" blockTime="43954" value="major.3"/>
     </segment>
+    <lane id=":J_6_0">
+        <link to=":J_7_0">
+            <approaching id="major.3" arrivalTime="59954" arrivalSpeed="0.000000000" departSpeed="6.874807000" request="1" arrivalSpeedBraking="0.000000000" waitingTime="16000" distance="2.510000000"/>
+        </link>
+    </lane>
     <segment id="EJ:0">
         <vehicles time="56475" blockTime="-9223372036854775808" value="opp.14 opp.13"/>
     </segment>
     <segment id="EJ:1">
         <vehicles time="57515" blockTime="56474" value="opp.12"/>
     </segment>
+    <lane id="EJ_0">
+        <link to=":J_1_0">
+            <approaching id="opp.12" arrivalTime="61612" arrivalSpeed="14.163633000" departSpeed="14.163633000" request="1" arrivalSpeedBraking="14.163633000" waitingTime="0" distance="96.400000000"/>
+        </link>
+    </lane>
     <segment id="JN:0">
         <vehicles time="51822" blockTime="43469" value=""/>
     </segment>
@@ -185,7 +195,26 @@
     <segment id="SJ:1">
         <vehicles time="-1" blockTime="56551" value="minor.7 minor.6 minor.5 minor.4 minor.3 minor.2 minor.1 minor.0"/>
     </segment>
+    <lane id="SJ_0">
+        <link to=":J_3_0">
+            <approaching id="minor.0" arrivalTime="59738" arrivalSpeed="0.000000000" departSpeed="14.034456000" request="1" arrivalSpeedBraking="0.000000000" waitingTime="46000" distance="96.400000000"/>
+        </link>
+    </lane>
     <segment id="WJ:0">
         <vehicles time="44071" blockTime="-9223372036854775808" value="major.13 major.12 major.11 major.10 major.9 major.8 major.7 major.6 major.5 major.4"/>
     </segment>
+    <lane id="WJ_0">
+        <link to=":J_6_0">
+            <approaching id="major.4" arrivalTime="59955" arrivalSpeed="0.000000000" departSpeed="7.994831000" request="1" arrivalSpeedBraking="0.000000000" waitingTime="15884" distance="76.000000000"/>
+            <approaching id="major.5" arrivalTime="20225" arrivalSpeed="14.544219000" departSpeed="7.675243000" request="1" arrivalSpeedBraking="14.544219000" waitingTime="0" distance="76.000000000"/>
+            <approaching id="major.6" arrivalTime="23520" arrivalSpeed="13.767768000" departSpeed="7.265496000" request="1" arrivalSpeedBraking="13.767768000" waitingTime="0" distance="76.000000000"/>
+            <approaching id="major.7" arrivalTime="27229" arrivalSpeed="12.200976000" departSpeed="6.438672000" request="1" arrivalSpeedBraking="12.200976000" waitingTime="0" distance="76.000000000"/>
+            <approaching id="major.8" arrivalTime="28898" arrivalSpeed="15.516537362" departSpeed="8.489606000" request="1" arrivalSpeedBraking="15.516537362" waitingTime="0" distance="76.000000000"/>
+            <approaching id="major.9" arrivalTime="32374" arrivalSpeed="14.141409000" departSpeed="7.462673000" request="1" arrivalSpeedBraking="14.141409000" waitingTime="0" distance="76.000000000"/>
+            <approaching id="major.10" arrivalTime="36151" arrivalSpeed="12.355714518" departSpeed="6.520768000" request="1" arrivalSpeedBraking="12.355714518" waitingTime="0" distance="76.000000000"/>
+            <approaching id="major.11" arrivalTime="39270" arrivalSpeed="12.120414000" departSpeed="6.396158000" request="1" arrivalSpeedBraking="12.120414000" waitingTime="0" distance="76.000000000"/>
+            <approaching id="major.12" arrivalTime="40939" arrivalSpeed="15.387730310" departSpeed="8.296094000" request="1" arrivalSpeedBraking="15.387730310" waitingTime="0" distance="76.000000000"/>
+            <approaching id="major.13" arrivalTime="47875" arrivalSpeed="12.935757000" departSpeed="6.826429000" request="1" arrivalSpeedBraking="12.935757000" waitingTime="0" distance="76.000000000"/>
+        </link>
+    </lane>
 </snapshot>
