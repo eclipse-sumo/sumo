@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T03:48:52.037146+00:00 by Eclipse SUMO sumo v1.28.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <fcd-output value="fcd.xml"/>
+        <fcd-output.attributes value="id,lane,pos,speed"/>
+    </output>
+
+    <time>
+        <end value="2"/>
+        <step-length value="0.2"/>
+    </time>
+
+    <report>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
+    <timestep time="0.00">
+        <vehicle id="front" speed="0.00" pos="175.00" lane="beg_0"/>
+        <vehicle id="tail" speed="8.00" pos="30.00" lane="beg_0"/>
+    </timestep>
+    <timestep time="0.20">
+        <vehicle id="front" speed="0.00" pos="175.00" lane="beg_0"/>
+        <vehicle id="tail" speed="8.52" pos="31.70" lane="beg_0"/>
+    </timestep>
+    <timestep time="0.40">
+        <vehicle id="front" speed="0.00" pos="175.00" lane="beg_0"/>
+        <vehicle id="tail" speed="9.04" pos="33.51" lane="beg_0"/>
+    </timestep>
+    <timestep time="0.60">
+        <vehicle id="front" speed="0.00" pos="175.00" lane="beg_0"/>
+        <vehicle id="tail" speed="9.56" pos="35.42" lane="beg_0"/>
+    </timestep>
+    <timestep time="0.80">
+        <vehicle id="ego" speed="10.00" pos="0.00" lane="beg_0"/>
+        <vehicle id="front" speed="0.00" pos="175.00" lane="beg_0"/>
+        <vehicle id="tail" speed="10.00" pos="37.42" lane="beg_0"/>
+    </timestep>
+    <timestep time="1.00">
+        <vehicle id="ego" speed="10.00" pos="2.00" lane="beg_0"/>
+        <vehicle id="front" speed="0.00" pos="175.00" lane="beg_0"/>
+        <vehicle id="tail" speed="10.00" pos="39.42" lane="beg_0"/>
+    </timestep>
+    <timestep time="1.20">
+        <vehicle id="ego" speed="10.00" pos="4.00" lane="beg_0"/>
+        <vehicle id="front" speed="0.00" pos="175.00" lane="beg_0"/>
+        <vehicle id="tail" speed="10.00" pos="41.42" lane="beg_0"/>
+    </timestep>
+    <timestep time="1.40">
+        <vehicle id="ego" speed="10.00" pos="6.00" lane="beg_0"/>
+        <vehicle id="front" speed="0.00" pos="175.00" lane="beg_0"/>
+        <vehicle id="tail" speed="10.00" pos="43.42" lane="beg_0"/>
+    </timestep>
+    <timestep time="1.60">
+        <vehicle id="ego" speed="10.00" pos="8.00" lane="beg_0"/>
+        <vehicle id="front" speed="0.00" pos="175.00" lane="beg_0"/>
+        <vehicle id="tail" speed="10.00" pos="45.42" lane="beg_0"/>
+    </timestep>
+    <timestep time="1.80">
+        <vehicle id="ego" speed="10.00" pos="10.00" lane="beg_0"/>
+        <vehicle id="front" speed="0.00" pos="175.00" lane="beg_0"/>
+        <vehicle id="tail" speed="10.00" pos="47.42" lane="beg_0"/>
+    </timestep>
+</fcd-export>
