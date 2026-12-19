@@ -300,6 +300,8 @@ NBLoadedTLDef::myCompute(int brakingTimeSeconds) {
         WRITE_WARNINGF(TL("During computation of traffic light '%'."), getID());
     }
     logic->closeBuilding();
+    // Phase zero starts at the first switch time in the imported cycle.
+    logic->setOffset(myOffset + *switchTimes.begin());
 
     // initialize myNeedsContRelation
     myNeedsContRelation.clear();
