@@ -15,3 +15,5 @@ insertion
 
 # see #18034
 connection_disallowed
+
+signal_then_lane_drop

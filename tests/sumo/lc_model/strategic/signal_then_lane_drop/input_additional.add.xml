@@ -1,0 +1,3 @@
+<additional>
+    <laneData id="signalEntries" freq="51" file="aggregated.xml" edges="after" writeAttributes="entered"/>
+</additional>

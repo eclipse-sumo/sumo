@@ -1,0 +1,5 @@
+<connections>
+    <connection from="approach" to="after" fromLane="0" toLane="0" tl="signal" linkIndex="0"/>
+    <connection from="approach" to="after" fromLane="1" toLane="1" tl="signal" linkIndex="1"/>
+    <connection from="after" to="out" fromLane="0" toLane="0"/>
+</connections>
