@@ -162,3 +162,6 @@ join-tram-dist
 
 # load signed edge grades from a SUMO network
 grade
+
+# Stop after the first schema-invalid SUMO network.
+validation_fail_fast
