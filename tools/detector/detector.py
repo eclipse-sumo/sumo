@@ -273,22 +273,37 @@ class DetectorReader(handler.ContentHandler):
         return hadFlow
 
     def findTimes(self, flowFile, tMin, tMax, det="Detector", time="Time",
-                  timeFormat=None, timeOffset=None):
+                  timeFormat=None, timeOffset=None, returnOrder=False):
         timeIdx = 1
+        seenHeader = False
+        hasTimeColumn = False
+        ordered = True
+        previous = None
         with open(flowFile) as f:
             for fl in f:
                 if ';' not in fl:
                     continue
                 flowDef = [e.strip() for e in fl.split(';')]
                 if det in flowDef:
+                    if returnOrder:
+                        if seenHeader:
+                            ordered = False
+                        else:
+                            seenHeader = True
+                            hasTimeColumn = time in flowDef
                     if time in flowDef:
                         timeIdx = flowDef.index(time)
                 elif len(flowDef) > timeIdx:
                     curTime = parseFormattedTime(flowDef[timeIdx], timeFormat, timeOffset)
+                    if returnOrder:
+                        ordered = ordered and (previous is None or previous <= curTime)
+                        previous = curTime
                     if tMin is None or tMin > curTime:
                         tMin = curTime
                     if tMax is None or tMax < curTime:
                         tMax = curTime
+        if returnOrder:
+            return tMin, tMax, hasTimeColumn and ordered
         return tMin, tMax
 
     def getGroups(self):
