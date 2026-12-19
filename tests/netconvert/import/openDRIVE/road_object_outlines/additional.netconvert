@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04T08:28:58.579291+00:00 by Eclipse SUMO netconvert v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <opendrive-files value="opendrive.xodr"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+        <polygon-output value="additional.xml"/>
+    </output>
+
+    <processing>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds.except-deadend value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poly id="local" type="building" color="yellow" fill="1" layer="7.00" shape="7.000000,40.000000,5.000000 11.000000,40.000000,5.500000 8.000000,43.000000,5.750000 7.000000,40.000000,5.000000">
+        <param key="name" value="Triangle"/>
+    </poly>
+    <poly id="road" type="barrier" color="yellow" fill="0" layer="7.00" shape="13.000000,60.000000,7.000000 12.000000,75.000000,9.500000">
+        <param key="name" value="Barrier"/>
+    </poly>
+    <poly id="repeat#0" type="obstacle" color="yellow" fill="1" layer="7.00" shape="5.000000,80.000000,8.200000 5.000000,81.000000,8.200000 4.000000,80.000000,8.200000 5.000000,80.000000,8.200000">
+        <param key="name" value="Post"/>
+    </poly>
+    <poly id="repeat#1" type="obstacle" color="yellow" fill="1" layer="7.00" shape="4.000000,90.000000,9.500000 4.000000,91.000000,9.500000 3.000000,90.000000,9.500000 4.000000,90.000000,9.500000">
+        <param key="name" value="Post"/>
+    </poly>
+    <poly id="court:0" type="building" color="yellow" fill="0" layer="7.00" shape="18.000000,84.000000,8.400000 18.000000,89.000000,8.400000 13.000000,89.000000,8.400000 13.000000,84.000000,8.400000 18.000000,84.000000,8.400000">
+        <param key="name" value="Courtyard"/>
+    </poly>
+    <poly id="court:1" type="building" color="yellow" fill="0" layer="7.00" shape="17.000000,85.000000,8.400000 16.000000,85.000000,8.400000 16.000000,86.000000,8.400000 17.000000,85.000000,8.400000">
+        <param key="name" value="Courtyard"/>
+    </poly>
+    <poi id="lamp" type="streetLamp" color="yellow" layer="0.00" x="13.00" y="100.00" z="10.00">
+        <param key="name" value="Lamp"/>
+    </poi>
+</additional>
