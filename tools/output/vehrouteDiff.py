@@ -24,7 +24,7 @@ import sys
 from collections import defaultdict
 sys.path.append(os.path.join(os.path.dirname(sys.argv[0]), '..'))
 from sumolib.output import parse  # noqa
-from sumolib.miscutils import uMax, Statistics, parseTime  # noqa
+from sumolib.miscutils import uMax, Statistics, parseTime, openz  # noqa
 from sumolib.options import ArgumentParser  # noqa
 
 
@@ -51,7 +51,7 @@ def write_diff(orig, new, out, earliest_out=None):
     origDurations = Statistics('original durations')
     durations = Statistics('new durations')
     durationDiffs = Statistics('duration differences')
-    with open(out, 'w') as f:
+    with openz(os.path.abspath(out), 'w') as f:
         f.write("<routeDiff>\n")
         for v in parse(new, 'vehicle', attr_conversions=attr_conversions):
             if v.id in vehicles_orig:
@@ -82,7 +82,7 @@ def write_diff(orig, new, out, earliest_out=None):
         f.write("</routeDiff>\n")
 
     if earliest_out is not None:
-        with open(earliest_out, 'w') as f:
+        with openz(os.path.abspath(earliest_out), 'w') as f:
             for diff in reversed(sorted(earliest_diffs.keys())):
                 f.write("%s, %s\n" % (diff, earliest_diffs[diff]))
 
