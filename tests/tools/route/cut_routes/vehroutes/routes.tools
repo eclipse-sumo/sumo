@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-03-05 10:16:30.661495 by cutRoutes.py v1_22_0+0650-d108669826e
+<!-- generated on 2026-12-02 16:10:18.533508 by Eclipse SUMO cutRoutes.py v1.28.0
 <configuration>
     <routes-output value="out.rou.xml"/>
     <network value="input_net.net.xml"/>
@@ -12,23 +12,11 @@
     <vehicle id="3" depart="12.00" arrival="465.00">
         <route cost="301.47" savings="0.00" edges="-1586 -1454 -833 -662 -652 -278"/>
     </vehicle>
-    <vehicle id="7" depart="28.00" arrival="706.00" departLane="best" departSpeed="max">
-        <route edges="250 264 -301 540 662 833 2386"/>
-    </vehicle>
-    <vehicle id="14" depart="56.00" arrival="612.00" departLane="best" departSpeed="max">
-        <route edges="250 264 -301 540 662 833 2386 2411"/>
-    </vehicle>
     <vehicle id="17" depart="68.00" arrival="345.00">
         <route cost="159.44" savings="0.00" edges="-1892 -829 833 2386"/>
     </vehicle>
     <vehicle id="11" depart="75.00" arrival="387.00" departLane="best" departSpeed="max">
         <route cost="217.48" savings="0.00" edges="-1892 -829 833 2386"/>
-    </vehicle>
-    <vehicle id="19" depart="76.00" arrival="417.00" departLane="best" departSpeed="max">
-        <route edges="278 652 662 831 1579 1586 2427"/>
-    </vehicle>
-    <vehicle id="20" depart="80.00" arrival="715.00" departLane="best" departSpeed="max">
-        <route edges="-2411 -2386 -833 -662 -652 -278"/>
     </vehicle>
     <vehicle id="10" depart="101.00" arrival="357.00" departLane="best" departSpeed="max">
         <route cost="178.91" savings="0.00" edges="-1892 -829 833 2386"/>
@@ -57,11 +45,8 @@
     <vehicle id="2" depart="122.00" arrival="399.00" departLane="best" departSpeed="max">
         <route cost="245.98" savings="0.00" edges="278 652 662 833 2386"/>
     </vehicle>
-    <vehicle id="34" depart="136.00" arrival="626.00" departLane="best" departSpeed="max">
-        <route edges="-2411 -2386 -833 -662 -540 301 -264 -250"/>
-    </vehicle>
-    <vehicle id="38" depart="152.00" arrival="812.00" departLane="best" departSpeed="max">
-        <route edges="250 264 -301 540 662 833 2386"/>
+    <vehicle id="20" depart="140.00" arrival="715.00" departLane="best" departSpeed="max">
+        <route edges="-2411 -2386 -833 -662 -652 -278"/>
     </vehicle>
     <vehicle id="39" depart="156.00" arrival="618.00">
         <route cost="269.04" savings="0.00" edges="-262 264 -301 540 662 833 2386"/>
@@ -72,20 +57,11 @@
     <vehicle id="42" depart="168.00" arrival="534.00">
         <route cost="275.20" savings="0.00" edges="-1579 -831 -662 -652 -278"/>
     </vehicle>
-    <vehicle id="43" depart="172.00" arrival="590.00" departLane="best" departSpeed="max">
-        <route edges="-1338 -469 -460 -264 -250"/>
-    </vehicle>
     <vehicle id="31" depart="177.00" arrival="515.00" departLane="best" departSpeed="max">
         <route cost="262.45" savings="0.00" edges="-1338 -493 -264 -250"/>
     </vehicle>
     <vehicle id="21" depart="182.00" arrival="474.00" departLane="best" departSpeed="max">
         <route cost="252.31" savings="0.00" edges="278 652 662 833 2386"/>
-    </vehicle>
-    <vehicle id="46" depart="187.00" arrival="656.00" departLane="best" departSpeed="max">
-        <route edges="-2386 -833 -662 -540 -290"/>
-    </vehicle>
-    <vehicle id="48" depart="192.00" arrival="731.00" departLane="best" departSpeed="max">
-        <route edges="250 264 -301 540 662 833 2386 2411"/>
     </vehicle>
     <vehicle id="50" depart="200.00" arrival="570.00">
         <route cost="240.00" savings="0.00" edges="-831 833 1320 -1309 1338"/>
@@ -93,35 +69,23 @@
     <vehicle id="45" depart="207.00" arrival="582.00" departLane="best" departSpeed="max">
         <route cost="359.60" savings="0.00" edges="-2411 -2386 -833 -662 -652"/>
     </vehicle>
-    <vehicle id="54" depart="216.00" arrival="748.00" departLane="best" departSpeed="max">
-        <route edges="250 264 493 1309"/>
-    </vehicle>
-    <vehicle id="57" depart="228.00" arrival="638.00" departLane="best" departSpeed="max">
-        <route edges="-2386 -833 -662 -540 301 -264 -250"/>
-    </vehicle>
     <vehicle id="9" depart="232.00" arrival="487.00" departLane="best" departSpeed="max">
         <route cost="328.68" savings="0.00" edges="-1316 -274 -250"/>
     </vehicle>
     <vehicle id="58" depart="232.00" arrival="718.00">
         <route edges="-2411 -2386 -833 -662 -540 301 -264 -250"/>
     </vehicle>
-    <vehicle id="59" depart="236.00" arrival="722.00" departLane="best" departSpeed="max">
-        <route edges="-1338 -493 -264 -250"/>
-    </vehicle>
     <vehicle id="23" depart="237.00" arrival="574.00" departLane="best" departSpeed="max">
         <route cost="344.00" savings="0.00" edges="652 662 833 2386"/>
-    </vehicle>
-    <vehicle id="60" depart="240.00" arrival="630.00" departLane="best" departSpeed="max">
-        <route edges="-481 -460 -264 262 278"/>
     </vehicle>
     <vehicle id="62" depart="248.00" arrival="450.00">
         <route cost="190.21" savings="0.00" edges="-1892 -664 -540 301 493 1338"/>
     </vehicle>
-    <vehicle id="63" depart="252.00" arrival="770.00" departLane="best" departSpeed="max">
-        <route edges="250 264 493 1309"/>
-    </vehicle>
     <vehicle id="12" depart="256.00" arrival="552.00" departLane="best" departSpeed="max">
         <route cost="300.46" savings="0.00" edges="-2386 -833 -662 -652"/>
+    </vehicle>
+    <vehicle id="46" depart="259.00" arrival="656.00" departLane="best" departSpeed="max">
+        <route edges="-2386 -833 -662 -540 -290"/>
     </vehicle>
     <vehicle id="24" depart="262.00" arrival="625.00" departLane="best" departSpeed="max">
         <route cost="333.97" savings="0.00" edges="-2386 -833 -662 -652 -278"/>
@@ -135,11 +99,14 @@
     <vehicle id="52" depart="276.00" arrival="473.00" departLane="best" departSpeed="max">
         <route cost="218.60" savings="0.00" edges="652 662 833 2386 2411"/>
     </vehicle>
+    <vehicle id="19" depart="277.00" arrival="417.00" departLane="best" departSpeed="max">
+        <route edges="278 652 662 831 1579 1586 2427"/>
+    </vehicle>
     <vehicle id="37" depart="279.00" arrival="486.00" departLane="best" departSpeed="max">
         <route cost="243.86" savings="0.00" edges="278 652 662 833 2386"/>
     </vehicle>
-    <vehicle id="70" depart="280.00" arrival="683.00" departLane="best" departSpeed="max">
-        <route edges="-1338 -493 -264 -250"/>
+    <vehicle id="34" depart="282.00" arrival="626.00" departLane="best" departSpeed="max">
+        <route edges="-2411 -2386 -833 -662 -540 301 -264 -250"/>
     </vehicle>
     <vehicle id="5" depart="283.00" arrival="545.00" departLane="best" departSpeed="max">
         <route cost="409.58" savings="0.00" edges="278 652 662 833 2386"/>
@@ -156,8 +123,11 @@
     <vehicle id="49" depart="298.00" arrival="673.00" departLane="best" departSpeed="max">
         <route cost="349.74" savings="0.00" edges="-1338 -493 -264 -250"/>
     </vehicle>
-    <vehicle id="75" depart="300.00" arrival="830.00" departLane="best" departSpeed="max">
-        <route edges="-2427 -1586 -1454 -833 -662 -652 -278"/>
+    <vehicle id="43" depart="301.00" arrival="590.00" departLane="best" departSpeed="max">
+        <route edges="-1338 -469 -460 -264 -250"/>
+    </vehicle>
+    <vehicle id="57" depart="301.00" arrival="638.00" departLane="best" departSpeed="max">
+        <route edges="-2386 -833 -662 -540 301 -264 -250"/>
     </vehicle>
     <vehicle id="53" depart="303.00" arrival="636.00" departLane="best" departSpeed="max">
         <route cost="274.26" savings="0.00" edges="-1338 -493 -264 -250"/>
@@ -168,17 +138,20 @@
     <vehicle id="32" depart="305.00" arrival="483.00" departLane="best" departSpeed="max">
         <route cost="271.89" savings="0.00" edges="-1316 -274 262 278"/>
     </vehicle>
+    <vehicle id="38" depart="306.00" arrival="812.00" departLane="best" departSpeed="max">
+        <route edges="250 264 -301 540 662 833 2386"/>
+    </vehicle>
     <vehicle id="44" depart="308.00" arrival="426.00" departLane="best" departSpeed="max">
         <route cost="210.36" savings="0.00" edges="-1316 -274 262 278"/>
     </vehicle>
     <vehicle id="61" depart="314.00" arrival="726.00" departLane="best" departSpeed="max">
         <route cost="304.34" savings="0.00" edges="250 264 -301 540 662 833 2386 2411"/>
     </vehicle>
-    <vehicle id="79" depart="316.00" arrival="885.00" departLane="best" departSpeed="max">
-        <route edges="-2386 -833 -662 -652 -278"/>
-    </vehicle>
     <vehicle id="82" depart="328.00" arrival="670.00">
         <route cost="206.57" savings="0.00" edges="-662 -540 301 493 1338"/>
+    </vehicle>
+    <vehicle id="14" depart="330.00" arrival="612.00" departLane="best" departSpeed="max">
+        <route edges="250 264 -301 540 662 833 2386 2411"/>
     </vehicle>
     <vehicle id="73" depart="331.00" arrival="543.00" departLane="best" departSpeed="max">
         <route cost="214.26" savings="0.00" edges="-278 -262 264 493 1338"/>
@@ -186,11 +159,14 @@
     <vehicle id="84" depart="336.00" arrival="726.00">
         <route edges="1586 -1586 -1454 -833 -662 -652 -278"/>
     </vehicle>
-    <vehicle id="85" depart="340.00" arrival="901.00" departLane="best" departSpeed="max">
-        <route edges="-2386 -833 -662 -652 -278"/>
+    <vehicle id="7" depart="338.00" arrival="706.00" departLane="best" departSpeed="max">
+        <route edges="250 264 -301 540 662 833 2386"/>
     </vehicle>
-    <vehicle id="89" depart="357.00" arrival="821.00" departLane="best" departSpeed="max">
-        <route edges="-2386 -833 -662 -652 -278"/>
+    <vehicle id="63" depart="341.00" arrival="770.00" departLane="best" departSpeed="max">
+        <route edges="250 264 493 1309"/>
+    </vehicle>
+    <vehicle id="54" depart="345.00" arrival="748.00" departLane="best" departSpeed="max">
+        <route edges="250 264 493 1309"/>
     </vehicle>
     <vehicle id="51" depart="358.00" arrival="571.00" departLane="best" departSpeed="max">
         <route cost="228.78" savings="0.00" edges="-2386 -833 -662 -540 301 -264 -250"/>
@@ -216,26 +192,38 @@
     <vehicle id="68" depart="374.00" arrival="487.00" departLane="best" departSpeed="max">
         <route cost="201.69" savings="0.00" edges="-1316 -274 262 278"/>
     </vehicle>
-    <vehicle id="94" depart="377.00" arrival="802.00" departLane="best" departSpeed="max">
-        <route edges="-2386 -833 -662 -652 -278"/>
-    </vehicle>
     <vehicle id="25" depart="379.00" arrival="723.00" departLane="best" departSpeed="max">
         <route cost="400.96" savings="0.00" edges="250 264 493 1309"/>
-    </vehicle>
-    <vehicle id="96" depart="384.00" arrival="689.00" departLane="best" departSpeed="max">
-        <route edges="290 540"/>
     </vehicle>
     <vehicle id="67" depart="387.00" arrival="717.00" departLane="best" departSpeed="max">
         <route cost="328.27" savings="0.00" edges="-278 -262 264 493 1338"/>
     </vehicle>
+    <vehicle id="48" depart="396.00" arrival="731.00" departLane="best" departSpeed="max">
+        <route edges="250 264 -301 540 662 833 2386 2411"/>
+    </vehicle>
     <vehicle id="56" depart="405.00" arrival="456.00" departLane="best" departSpeed="max">
         <route cost="215.22" savings="0.00" edges="652 664"/>
+    </vehicle>
+    <vehicle id="75" depart="411.00" arrival="830.00" departLane="best" departSpeed="max">
+        <route edges="-2427 -1586 -1454 -833 -662 -652 -278"/>
     </vehicle>
     <vehicle id="91" depart="419.00" arrival="770.00" departLane="best" departSpeed="max">
         <route cost="305.65" savings="0.00" edges="250 264 493 1309"/>
     </vehicle>
+    <vehicle id="60" depart="420.00" arrival="630.00" departLane="best" departSpeed="max">
+        <route edges="-481 -460 -264 262 278"/>
+    </vehicle>
     <vehicle id="66" depart="426.00" arrival="673.00" departLane="best" departSpeed="max">
         <route cost="348.89" savings="0.00" edges="-1316 -274 262 278"/>
+    </vehicle>
+    <vehicle id="70" depart="429.00" arrival="683.00" departLane="best" departSpeed="max">
+        <route edges="-1338 -493 -264 -250"/>
+    </vehicle>
+    <vehicle id="59" depart="433.00" arrival="722.00" departLane="best" departSpeed="max">
+        <route edges="-1338 -493 -264 -250"/>
+    </vehicle>
+    <vehicle id="79" depart="434.00" arrival="885.00" departLane="best" departSpeed="max">
+        <route edges="-2386 -833 -662 -652 -278"/>
     </vehicle>
     <vehicle id="109" depart="436.00" arrival="749.00">
         <route cost="190.82" savings="0.00" edges="-831 833 1320"/>
@@ -257,6 +245,9 @@
     </vehicle>
     <vehicle id="95" depart="454.00" arrival="760.00" departLane="best" departSpeed="max">
         <route cost="248.61" savings="0.00" edges="-262 274 1316"/>
+    </vehicle>
+    <vehicle id="89" depart="457.00" arrival="821.00" departLane="best" departSpeed="max">
+        <route edges="-2386 -833 -662 -652 -278"/>
     </vehicle>
     <vehicle id="87" depart="458.00" arrival="700.00" departLane="best" departSpeed="max">
         <route cost="251.49" savings="0.00" edges="-2427 -1586 -1454 -833 -662 -652 -278"/>
@@ -300,6 +291,12 @@
     <vehicle id="99" depart="526.00" arrival="726.00" departLane="best" departSpeed="max">
         <route cost="285.33" savings="0.00" edges="-1338 -493 -264 -250"/>
     </vehicle>
+    <vehicle id="85" depart="530.00" arrival="901.00" departLane="best" departSpeed="max">
+        <route edges="-2386 -833 -662 -652 -278"/>
+    </vehicle>
+    <vehicle id="94" depart="532.00" arrival="802.00" departLane="best" departSpeed="max">
+        <route edges="-2386 -833 -662 -652 -278"/>
+    </vehicle>
     <vehicle id="102" depart="552.00" arrival="827.00" departLane="best" departSpeed="max">
         <route cost="305.59" savings="0.00" edges="250 264 493 1338"/>
     </vehicle>
@@ -326,6 +323,9 @@
     </vehicle>
     <vehicle id="74" depart="623.00" arrival="711.00" departLane="best" departSpeed="max">
         <route cost="267.78" savings="0.00" edges="2411"/>
+    </vehicle>
+    <vehicle id="96" depart="634.00" arrival="689.00" departLane="best" departSpeed="max">
+        <route edges="290 540"/>
     </vehicle>
     <vehicle id="141" depart="641.00" arrival="826.00" departLane="best" departSpeed="max">
         <route cost="195.10" savings="0.00" edges="-1892 -829 833 2386"/>
