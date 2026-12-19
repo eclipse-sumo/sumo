@@ -46,6 +46,11 @@ Use **dijkstra**, **astar** or **CCH** when routing with timed edge or lane clos
 
 Routes with vehicle-class speed restrictions use **CHWrapper** when **CH** is selected.
 
+A route distribution can reference a previously defined distribution in its `routes`
+attribute or through `<route refId="...">`. The reference weight is divided among the
+referenced routes in proportion to their weights. A distribution reference has weight one
+by default. DUARouter uses these initial probabilities in its route-choice calculations.
+
 ## Outputs
 
 The primary output of duarouter is a *.rou.xml* file which has its name

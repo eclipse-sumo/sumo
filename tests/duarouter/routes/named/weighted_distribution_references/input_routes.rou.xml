@@ -1,0 +1,26 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="short" edges="beg" color="red">
+        <stop lane="beg_0" endPos="10" duration="1"/>
+    </route>
+    <route id="exit" edges="beg beg2left left left2end end" color="blue"/>
+    <routeDistribution id="inner">
+        <route edges="beg" probability="4" color="red">
+            <stop lane="beg_0" endPos="10" duration="1"/>
+        </route>
+        <route edges="beg middle end" probability="12" color="green"/>
+    </routeDistribution>
+    <routeDistribution id="compact" routes="inner exit" probabilities="2 3"/>
+    <routeDistribution id="implicit" routes="inner exit"/>
+    <routeDistribution id="nested">
+        <route refId="compact" probability="4"/>
+        <route refId="short"/>
+        <route refId="inner" probability="0"/>
+    </routeDistribution>
+    <routeDistribution id="zero" routes="inner exit" probabilities="0 1"/>
+    <routeDistribution id="plain" routes="short exit"/>
+    <vehicle id="compact" route="compact" depart="0"/>
+    <vehicle id="implicit" route="implicit" depart="1"/>
+    <vehicle id="nested" route="nested" depart="2"/>
+    <vehicle id="zero" route="zero" depart="3"/>
+    <vehicle id="plain" route="plain" depart="4"/>
+</routes>

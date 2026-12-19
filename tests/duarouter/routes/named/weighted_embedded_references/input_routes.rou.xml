@@ -1,0 +1,18 @@
+<routes>
+    <route id="plain" edges="beg" probability="0.5"/>
+    <routeDistribution id="child">
+        <route edges="beg middle end" probability="1"/>
+    </routeDistribution>
+    <vehicle id="first" depart="0">
+        <routeDistribution>
+            <route refId="plain"/>
+            <route refId="child" probability="0.5"/>
+        </routeDistribution>
+    </vehicle>
+    <vehicle id="second" depart="0">
+        <routeDistribution>
+            <route refId="plain"/>
+            <route refId="child" probability="0.5"/>
+        </routeDistribution>
+    </vehicle>
+</routes>
