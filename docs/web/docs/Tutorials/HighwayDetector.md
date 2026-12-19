@@ -41,14 +41,14 @@ The corresponding commands could look like this:
 
 ```
 python $SUMO_HOME/tools/detector/mapDetectors.py -n motorway.net.xml.gz --detector-file detectors.csv --output-file detectors.add.xml --id-column detector_name --max-radius 100.0
-python $SUMO_HOME/tools/detector/edgeDataFromFlow.py --detector-file detectors.add.xml --detector-flow-file detector_data.csv --output-file edgedata.xml --id-column detector_name --time-column time --flow-columns count
+python "$SUMO_HOME/tools/detector/edgeDataFromFlow.py" --detector-file detectors.add.xml --detector-flow-file detector_data.csv --output-file observed_counts.xml --flow-columns count --interval 60
 ```
-The above command assumes that time stamps are in minutes of the day and data is aggregated per hour.
+The semicolon-delimited detector data uses the columns `Detector;Time;count`. Timestamps are minutes from the start of the observation period. The command groups observations into hourly intervals and writes the edge totals to the `count` attribute of each edge.
 
-If the timestamps are absolute dates and in a different aggregation period, the command to obtain hourly counts could like this:
+For absolute timestamps, set the timestamp format and reference time. The example uses a one-hour interval.
 
 ```
-python $SUMO_HOME/tools/detector/edgeDataFromFlow.py --detector-file detectors.add.xml --detector-flow-file detector_data.csv --output-file edgedata.xml --id-column detector_name --time-column time --flow-columns count --time-scale 1 --time-format %Y-%m-%dT%H:%M:%SZ --time-offset 2025-11-24T00:00:00Z --end 86400.0 --interval 3600.0
+python "$SUMO_HOME/tools/detector/edgeDataFromFlow.py" --detector-file detectors.add.xml --detector-flow-file detector_data.csv --output-file observed_counts.xml --flow-columns count --time-scale 1 --time-format %Y-%m-%dT%H:%M:%SZ --time-offset 2025-11-24T00:00:00Z --end 86400 --interval 3600
 ```
 
 ## Determining the routes
@@ -59,7 +59,7 @@ A simple way to get started is to compute fastest routes between random origins 
 
 ```
 python $SUMO_HOME/tools/randomTrips.py -n motorway.net.xml.gz -r sampleRoutes.rou.xml
-python $SUMO_HOME/tools/routeSampler.py -r sampleRoutes.rou.xml --edgedata-files edgedata.xml --edgedata-attribute count -o motorway.rou.xml
+python "$SUMO_HOME/tools/routeSampler.py" -r sampleRoutes.rou.xml --edgedata-files observed_counts.xml --edgedata-attribute count -o motorway.rou.xml
 ```
 
 ## Comparison of the detected and the estimated flows
@@ -79,37 +79,16 @@ The simulation may fail to replicate the real traffic pattern and thus cars pass
 wrong time.
 
 
-Two scripts can be used to check
-to what extent the estimated flows correspond to the detected flows for
-multiple intervals.
+Use [flowFromEdgeData.py](../Tools/Detector.md#flowfromedgedata) to compare observations against the simulated counts. The simulation produces `simulated_edgedata.xml`. Use the original semicolon-delimited `detector_data.csv` with timestamps in minutes and select the observed count column with `--flow-column count`. For absolute timestamps, convert a copy of the observations to minutes before comparison.
 
-- flowFromEdgeData.py
-
-This script is to compare the detected and simulated edge flows. The
-latter one is based on SUMO's aggregated outputs. The script can be
-executed as following:
-
-```
-tools/detector/flowFromEdgeData.py -d detectors.det.xml -e edgeData.xml -f detector_flows.xml -c flow_column`
+```bash
+python "$SUMO_HOME/tools/detector/flowFromEdgeData.py" -d detectors.add.xml -e simulated_edgedata.xml -f detector_data.csv --flow-column count --interval 60
 ```
 
-, where `detectors.det.xml` mainly defines the relationship between
-detectors and edges; `edgeData.xml` is the aggregated output from SUMO;
-`detector_flows.xml` defines the detected flow data; the flow_column is
-the column, which contains flow data in the given detectors flow file. It
-is also possible to specify the analysis interval and the consideration
-of detectors without data. In addition to edge-based relative errors per
-interval, average route flows, average detected flows, average flow
-deviation, RMSE and RMSPE are also calculated as outputs.
+Use [flowFromRoutes.py](../Tools/Detector.md#flowfromroutespy) to compare the observations against the traffic defined by named routes and emitters.
 
-- flowFromRoutes.py
-
-This script is to compare the detected flows and the route flows
-according to the pre-defined emitted flows and routes. The basic
-execution call is as following:
-
-```
-tools/detector/flowFromRoutes.py -d detectors.det.xml -e emitters.flows.xml -f detector_flows.txt -r routes.rou.xml`
+```bash
+python "$SUMO_HOME/tools/detector/flowFromRoutes.py" -d detectors.add.xml -e emitters.flows.xml -f detector_data.csv -r routes.rou.xml --flow-column count --interval 60
 ```
 
 Diagnosing and fixing simulation mismatch requires investigation the following sources of error:

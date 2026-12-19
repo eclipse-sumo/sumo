@@ -36,13 +36,16 @@ You can put any number of counting attributes in the same `<edge>` element if yo
 
 ## Obtaining counting data files
 
-When using routeSampler as a replacement for [dfrouter](../dfrouter.md) or [flowrouter.py](Detector.md#flowrouterpy), the flow input files can be converted to edgeData files with the tool [edgeDataFromFlow.py](Detector.md#edgedatafromflowpy)
+Choose the input by what each observation counts. The same run can combine several kinds of counts.
 
-For smaller scenarios it is often feasible to define edgeData files with [netedit edgeData mode (in the 'Data' supermode)](../Netedit/editModesData.md). Turn files can also be created with netedit using the edgeRelation mode (also part of the 'Data' supermode).
+| Observation | File format | How to load it |
+| --- | --- | --- |
+| Vehicles passing a detector | A semicolon-delimited [detector flow file](../Demand/Routes_from_Observation_Points.md#computing_flows) | Convert it with [edgeDataFromFlow.py](Detector.md#edgedatafromflowpy) and pass the resulting XML to `--edgedata-files`. Use `--edgedata-attribute` to select the output attribute named after the input flow column. |
+| Vehicles passing an edge | [edgeData](../Simulation/Output/Lane-_or_Edge-based_Traffic_Measures.md) with an `<edge>` for each observation | Use `--edgedata-files`. For a count already stored in the `entered` attribute, the default attribute is sufficient. |
+| Vehicles moving between two edges | [Turn counts](#turn_counts) with an `<edgeRelation>` for each movement | Use `--turn-files`. |
+| Trips from an origin to a destination | [Origin-destination counts](#origin-destination_restrictions) with an `<edgeRelation>` or `<tazRelation>` for each pair | Use `--od-files`. For district counts, also supply the district definitions with `--taz-files`. |
 
-In other cases it is necessary to write custom code for converting counting data into the required format.
-
-Further source for edgeData files are listed at the [visualizing edge related data](../sumo-gui.md#visualizing_edge-related_data) page.
+Each XML interval specifies its start and end in seconds. The detector conversion tool interprets input timestamps as minutes by default. See the [detector tutorial](../Tutorials/HighwayDetector.md#detector_data) for an hourly conversion and comparison example. For small data sets, [Netedit's Data supermode](../Netedit/editModesData.md) can create edge, turn, and district count XML files.
 
 ## turn counts
 
