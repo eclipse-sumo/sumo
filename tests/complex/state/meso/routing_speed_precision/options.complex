@@ -1,0 +1,10 @@
+--no-step-log --no-duration-log -n net.net.xml -r input_routes.rou.xml
+--mesosim -e 381
+--device.rerouting.probability 1 --device.rerouting.adaptation-interval 10 --device.rerouting.adaptation-steps 5
+--save-state.times 180,380 --save-state.files saved.xml,state.xml --save-state.rng --save-state.precision 17
+:
+--no-step-log --no-duration-log -n net.net.xml -r input_routes.rou.xml
+--mesosim -e 381
+--device.rerouting.probability 1 --device.rerouting.adaptation-interval 10 --device.rerouting.adaptation-steps 5
+--load-state saved.xml --save-state.times 380 --save-state.files state2.xml --save-state.rng --save-state.precision 17
+tests/complex/state/runner.py

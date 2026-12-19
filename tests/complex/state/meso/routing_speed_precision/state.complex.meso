@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-19T11:29:04.923290+01:00 by Eclipse SUMO sumo v1.29.0-0000000000
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <save-state.times value="180,380"/>
+        <save-state.files value="saved.xml,state.xml"/>
+        <save-state.rng value="true"/>
+        <save-state.precision value="17"/>
+    </output>
+
+    <time>
+        <end value="381"/>
+    </time>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+    </processing>
+
+    <routing>
+        <device.rerouting.probability value="1"/>
+        <device.rerouting.adaptation-steps value="5"/>
+        <device.rerouting.adaptation-interval value="10"/>
+    </routing>
+
+    <report>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<snapshot type="meso" version="v1.29.0-0000000000" count="9" time="380.000" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+    <rngState default="0" routeHandler="140" insertionControl="0" device="54" device.btreceiver="0" driverState="0" device.toc="0">
+        <rngLane index="0" state="0"/>
+        <rngLane index="1" state="0"/>
+        <rngLane index="2" state="0"/>
+        <rngLane index="3" state="0"/>
+        <rngLane index="4" state="0"/>
+        <rngLane index="5" state="0"/>
+        <rngLane index="6" state="0"/>
+        <rngLane index="7" state="0"/>
+        <rngLane index="8" state="0"/>
+        <rngLane index="9" state="0"/>
+        <rngLane index="10" state="0"/>
+        <rngLane index="11" state="0"/>
+        <rngLane index="12" state="0"/>
+        <rngLane index="13" state="0"/>
+        <rngLane index="14" state="0"/>
+        <rngLane index="15" state="0"/>
+        <rngLane index="16" state="0"/>
+        <rngLane index="17" state="0"/>
+        <rngLane index="18" state="0"/>
+        <rngLane index="19" state="0"/>
+        <rngLane index="20" state="0"/>
+        <rngLane index="21" state="0"/>
+        <rngLane index="22" state="0"/>
+        <rngLane index="23" state="0"/>
+        <rngLane index="24" state="0"/>
+        <rngLane index="25" state="0"/>
+        <rngLane index="26" state="0"/>
+        <rngLane index="27" state="0"/>
+        <rngLane index="28" state="0"/>
+        <rngLane index="29" state="0"/>
+        <rngLane index="30" state="0"/>
+        <rngLane index="31" state="0"/>
+        <rngLane index="32" state="0"/>
+        <rngLane index="33" state="0"/>
+        <rngLane index="34" state="0"/>
+        <rngLane index="35" state="0"/>
+        <rngLane index="36" state="0"/>
+        <rngLane index="37" state="0"/>
+        <rngLane index="38" state="0"/>
+        <rngLane index="39" state="0"/>
+        <rngLane index="40" state="0"/>
+        <rngLane index="41" state="0"/>
+        <rngLane index="42" state="0"/>
+        <rngLane index="43" state="0"/>
+        <rngLane index="44" state="0"/>
+        <rngLane index="45" state="0"/>
+        <rngLane index="46" state="0"/>
+        <rngLane index="47" state="0"/>
+        <rngLane index="48" state="0"/>
+        <rngLane index="49" state="0"/>
+        <rngLane index="50" state="0"/>
+        <rngLane index="51" state="0"/>
+        <rngLane index="52" state="0"/>
+        <rngLane index="53" state="0"/>
+        <rngLane index="54" state="0"/>
+        <rngLane index="55" state="0"/>
+        <rngLane index="56" state="0"/>
+        <rngLane index="57" state="0"/>
+        <rngLane index="58" state="0"/>
+        <rngLane index="59" state="0"/>
+        <rngLane index="60" state="0"/>
+        <rngLane index="61" state="0"/>
+        <rngLane index="62" state="0"/>
+        <rngLane index="63" state="0"/>
+    </rngState>
+    <route id="r0" state="1" edges="A0B0 B0C0 C0C1"/>
+    <route id="r1" state="1" edges="A1B1 B1C1"/>
+    <route id="r2" state="1" edges="A2B2 B2B1 B1B0"/>
+    <delay number="9" begin="54" end="0" depart="863.00000000000000000" time="0.00000000000000000" speedFactor="1.08270000000000000" decel="4.50000000000000000"/>
+    <vType id="DEFAULT_VEHTYPE"/>
+    <vehicle id="a.0" depart="0.000" route="r0" distance="20.00000000000000000 0" speedFactor="1.06000000000000005" state="2208 0 1 0 0 0 628930 314465 9223372036854774807 0 0 0 4 628930">
+        <device id="routing_a.0" state="0 0"/>
+    </vehicle>
+    <vehicle id="b.0" depart="1.000" route="r1" distance="20.00000000000000000 0" speedFactor="0.93830000000000002" state="2208 1000 1 0 0 0 711504 356252 9223372036854774807 0 0 0 8 711504">
+        <device id="routing_b.0" state="0 1000"/>
+    </vehicle>
+    <vehicle id="c.0" depart="2.000" route="r2" distance="20.00000000000000000 0" speedFactor="1.01039999999999996" state="2208 2000 1 0 0 0 661804 331902 9223372036854774807 0 0 0 6 661804">
+        <device id="routing_c.0" state="0 2000"/>
+    </vehicle>
+    <vehicle id="a.1" depart="17.000" route="r0" distance="0.00000000000000000 0" speedFactor="1.08270000000000000" state="2208 17000 0 0 0 0 440595 17000 9223372036854774807 0 0 0 3 440595">
+        <device id="routing_a.1" state="0 17000"/>
+    </vehicle>
+    <vehicle id="b.1" depart="24.000" route="r1" distance="0.00000000000000000 0" speedFactor="1.03029999999999999" state="2208 24000 0 0 0 0 482382 24000 9223372036854774807 0 0 0 7 482382">
+        <device id="routing_b.1" state="0 24000"/>
+    </vehicle>
+    <vehicle id="c.1" depart="31.000" route="r2" distance="0.00000000000000000 0" speedFactor="0.83099999999999996" state="2208 31000 0 0 0 0 458032 31000 9223372036854774807 0 0 0 5 458032">
+        <device id="routing_c.1" state="0 31000"/>
+    </vehicle>
+    <vehicle id="a.2" depart="34.000" route="r0" distance="0.00000000000000000 0" speedFactor="1.04580000000000006" state="2208 315000 0 0 0 0 633735 315000 9223372036854774807 0 0 0 -1 633735">
+        <device id="routing_a.2" state="0 315000"/>
+    </vehicle>
+    <vehicle id="b.2" depart="47.000" route="r1" distance="0.00000000000000000 0" speedFactor="0.88600000000000001" state="2208 357000 0 0 0 0 733223 357000 9223372036854774807 0 0 0 -1 733223">
+        <device id="routing_b.2" state="0 357000"/>
+    </vehicle>
+    <vehicle id="a.3" depart="51.000" route="r0" distance="0.00000000000000000 0" speedFactor="0.93789999999999996" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_a.3" state="0 315000"/>
+    </vehicle>
+    <vehicle id="c.2" depart="60.000" route="r2" distance="0.00000000000000000 0" speedFactor="0.85690000000000000" state="2208 332000 0 0 0 0 720999 332000 9223372036854774807 0 0 0 -1 720999">
+        <device id="routing_c.2" state="0 332000"/>
+    </vehicle>
+    <vehicle id="a.4" depart="68.000" route="r0" distance="0.00000000000000000 0" speedFactor="1.09070000000000000" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_a.4" state="0 315000"/>
+    </vehicle>
+    <vehicle id="b.3" depart="70.000" route="r1" distance="0.00000000000000000 0" speedFactor="1.02629999999999999" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_b.3" state="0 357000"/>
+    </vehicle>
+    <vehicle id="a.5" depart="85.000" route="r0" distance="0.00000000000000000 0" speedFactor="1.04709999999999992" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_a.5" state="0 315000"/>
+    </vehicle>
+    <vehicle id="c.3" depart="89.000" route="r2" distance="0.00000000000000000 0" speedFactor="1.12290000000000001" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_c.3" state="0 332000"/>
+    </vehicle>
+    <vehicle id="b.4" depart="93.000" route="r1" distance="0.00000000000000000 0" speedFactor="0.99119999999999997" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_b.4" state="0 357000"/>
+    </vehicle>
+    <vehicle id="a.6" depart="102.000" route="r0" distance="0.00000000000000000 0" speedFactor="0.92679999999999996" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_a.6" state="0 315000"/>
+    </vehicle>
+    <vehicle id="b.5" depart="116.000" route="r1" distance="0.00000000000000000 0" speedFactor="0.87839999999999996" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_b.5" state="0 357000"/>
+    </vehicle>
+    <vehicle id="c.4" depart="118.000" route="r2" distance="0.00000000000000000 0" speedFactor="0.94140000000000001" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_c.4" state="0 332000"/>
+    </vehicle>
+    <vehicle id="a.7" depart="119.000" route="r0" distance="0.00000000000000000 0" speedFactor="0.93620000000000003" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_a.7" state="0 315000"/>
+    </vehicle>
+    <vehicle id="a.8" depart="136.000" route="r0" distance="0.00000000000000000 0" speedFactor="1.15819999999999990" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_a.8" state="0 315000"/>
+    </vehicle>
+    <vehicle id="b.6" depart="139.000" route="r1" distance="0.00000000000000000 0" speedFactor="1.01810000000000000" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_b.6" state="0 357000"/>
+    </vehicle>
+    <vehicle id="c.5" depart="147.000" route="r2" distance="0.00000000000000000 0" speedFactor="1.01019999999999999" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_c.5" state="0 332000"/>
+    </vehicle>
+    <vehicle id="a.9" depart="153.000" route="r0" distance="0.00000000000000000 0" speedFactor="0.97499999999999998" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_a.9" state="0 315000"/>
+    </vehicle>
+    <vehicle id="b.7" depart="162.000" route="r1" distance="0.00000000000000000 0" speedFactor="0.88959999999999995" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_b.7" state="0 357000"/>
+    </vehicle>
+    <vehicle id="a.10" depart="170.000" route="r0" distance="0.00000000000000000 0" speedFactor="0.82569999999999999" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_a.10" state="0 315000"/>
+    </vehicle>
+    <vehicle id="c.6" depart="176.000" route="r2" distance="0.00000000000000000 0" speedFactor="0.87260000000000004" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_c.6" state="0 332000"/>
+    </vehicle>
+    <vehicle id="b.8" depart="185.000" route="r1" distance="0.00000000000000000 0" speedFactor="0.91720000000000002" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_b.8" state="0 357000"/>
+    </vehicle>
+    <vehicle id="a.11" depart="187.000" route="r0" distance="0.00000000000000000 0" speedFactor="0.94879999999999998" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_a.11" state="0 315000"/>
+    </vehicle>
+    <vehicle id="a.12" depart="204.000" route="r0" distance="0.00000000000000000 0" speedFactor="1.13179999999999992" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_a.12" state="0 315000"/>
+    </vehicle>
+    <vehicle id="c.7" depart="205.000" route="r2" distance="0.00000000000000000 0" speedFactor="0.93130000000000002" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_c.7" state="0 332000"/>
+    </vehicle>
+    <vehicle id="b.9" depart="208.000" route="r1" distance="0.00000000000000000 0" speedFactor="1.17860000000000009" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_b.9" state="0 357000"/>
+    </vehicle>
+    <vehicle id="a.13" depart="221.000" route="r0" distance="0.00000000000000000 0" speedFactor="1.15440000000000009" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_a.13" state="0 315000"/>
+    </vehicle>
+    <vehicle id="b.10" depart="231.000" route="r1" distance="0.00000000000000000 0" speedFactor="1.00520000000000009" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_b.10" state="0 357000"/>
+    </vehicle>
+    <vehicle id="c.8" depart="234.000" route="r2" distance="0.00000000000000000 0" speedFactor="1.17179999999999995" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_c.8" state="0 332000"/>
+    </vehicle>
+    <vehicle id="a.14" depart="238.000" route="r0" distance="0.00000000000000000 0" speedFactor="0.99480000000000002" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_a.14" state="0 315000"/>
+    </vehicle>
+    <vehicle id="b.11" depart="254.000" route="r1" distance="0.00000000000000000 0" speedFactor="1.01970000000000005" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_b.11" state="0 357000"/>
+    </vehicle>
+    <vehicle id="a.15" depart="255.000" route="r0" distance="0.00000000000000000 0" speedFactor="0.97319999999999995" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_a.15" state="0 315000"/>
+    </vehicle>
+    <vehicle id="c.9" depart="263.000" route="r2" distance="0.00000000000000000 0" speedFactor="1.17969999999999997" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_c.9" state="0 332000"/>
+    </vehicle>
+    <vehicle id="a.16" depart="272.000" route="r0" distance="0.00000000000000000 0" speedFactor="1.10230000000000006" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_a.16" state="0 315000"/>
+    </vehicle>
+    <vehicle id="b.12" depart="277.000" route="r1" distance="0.00000000000000000 0" speedFactor="0.90059999999999996" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_b.12" state="0 357000"/>
+    </vehicle>
+    <vehicle id="a.17" depart="289.000" route="r0" distance="0.00000000000000000 0" speedFactor="1.03039999999999998" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_a.17" state="0 315000"/>
+    </vehicle>
+    <vehicle id="c.10" depart="292.000" route="r2" distance="0.00000000000000000 0" speedFactor="0.95709999999999995" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_c.10" state="0 332000"/>
+    </vehicle>
+    <vehicle id="b.13" depart="300.000" route="r1" distance="0.00000000000000000 0" speedFactor="1.09190000000000009" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_b.13" state="0 357000"/>
+    </vehicle>
+    <vehicle id="a.18" depart="306.000" route="r0" distance="0.00000000000000000 0" speedFactor="1.03780000000000006" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_a.18" state="0 315000"/>
+    </vehicle>
+    <vehicle id="c.11" depart="321.000" route="r2" distance="0.00000000000000000 0" speedFactor="1.04340000000000011" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_c.11" state="0 332000"/>
+    </vehicle>
+    <vehicle id="a.19" depart="323.000" route="r0" distance="0.00000000000000000 0" speedFactor="1.08800000000000008" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_a.19" state="0 -1"/>
+    </vehicle>
+    <vehicle id="b.14" depart="323.000" route="r1" distance="0.00000000000000000 0" speedFactor="0.99739999999999995" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_b.14" state="0 357000"/>
+    </vehicle>
+    <vehicle id="a.20" depart="340.000" route="r0" distance="0.00000000000000000 0" speedFactor="0.90049999999999997" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_a.20" state="0 -1"/>
+    </vehicle>
+    <vehicle id="b.15" depart="346.000" route="r1" distance="0.00000000000000000 0" speedFactor="0.87690000000000001" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_b.15" state="0 357000"/>
+    </vehicle>
+    <vehicle id="c.12" depart="350.000" route="r2" distance="0.00000000000000000 0" speedFactor="0.85040000000000004" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_c.12" state="0 -1"/>
+    </vehicle>
+    <vehicle id="a.21" depart="357.000" route="r0" distance="0.00000000000000000 0" speedFactor="0.85489999999999999" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_a.21" state="0 -1"/>
+    </vehicle>
+    <vehicle id="b.16" depart="369.000" route="r1" distance="0.00000000000000000 0" speedFactor="1.16890000000000005" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_b.16" state="0 -1"/>
+    </vehicle>
+    <vehicle id="a.22" depart="374.000" route="r0" distance="0.00000000000000000 0" speedFactor="1.01679999999999993" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_a.22" state="0 -1"/>
+    </vehicle>
+    <vehicle id="c.13" depart="379.000" route="r2" distance="0.00000000000000000 0" speedFactor="1.09580000000000011" state="2208 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808">
+        <device id="routing_c.13" state="0 -1"/>
+    </vehicle>
+    <flowState id="a" begin="0.000" end="1000.000" period="17" next="391.00000000000000000" route="r0" done="23" index="23"/>
+    <flowState id="b" begin="1.000" end="1000.000" period="23" next="391.00000000000000000" route="r1" done="17" index="17"/>
+    <flowState id="c" begin="2.000" end="1000.000" period="29" next="406.00000000000000000" route="r2" done="14" index="14"/>
+    <segment id="A0B0:0">
+        <vehicles time="440595" blockTime="-9223372036854775808" value="a.2 a.1"/>
+    </segment>
+    <segment id="A1B1:0">
+        <vehicles time="482382" blockTime="-9223372036854775808" value="b.2 b.1"/>
+    </segment>
+    <segment id="A2B2:0">
+        <vehicles time="458032" blockTime="-9223372036854775808" value="c.2 c.1"/>
+    </segment>
+    <segment id="B0C0:0">
+        <vehicles time="-1" blockTime="440594" value="a.0"/>
+    </segment>
+    <segment id="B1C1:0">
+        <vehicles time="-1" blockTime="482381" value="b.0"/>
+    </segment>
+    <segment id="B2B1:0">
+        <vehicles time="-1" blockTime="458031" value="c.0"/>
+    </segment>
+    <routingEngine last="370000" index="3">
+        <edge id="A0B0" speed="0.05498148067869764" pastSpeed="0.05498148067869764 0.05498148067869764 0.05498148067869764 0.05498148067869764 0.05498148067869764"/>
+        <edge id="A1B1" speed="0.04933727690781238" pastSpeed="0.04996489760620335 0.04839584586022595 0.04839584586022595 0.04996489760620335 0.04996489760620335"/>
+        <edge id="A2B2" speed="0.05004546078816734" pastSpeed="0.04912445576834369 0.04912445576834369 0.04912445576834369 0.05372948086746202 0.04912445576834369"/>
+        <edge id="B0C0" speed="0.06360008268010749" pastSpeed="0.06360008268010749 0.06360008268010749 0.06360008268010749 0.06360008268010749 0.06360008268010749"/>
+        <edge id="B1C1" speed="0.05851922578901737" pastSpeed="0.05999999999999999 0.05629806447254343 0.05629806447254343 0.05999999999999999 0.05999999999999999"/>
+        <edge id="B2B1" speed="0.06049925129280816" pastSpeed="0.06062406411601021 0.06062406411601021 0.06062406411601021 0.05999999999999999 0.06062406411601021"/>
+    </routingEngine>
+</snapshot>
