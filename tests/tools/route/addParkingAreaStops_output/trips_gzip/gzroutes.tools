@@ -1,0 +1,7 @@
+<?xml version= "1.0" encoding="UTF-8"?>
+
+<routes>
+    <trip id="café" depart="0" from="a" to="b">
+        <stop duration="10" parkingArea="parking_a"/>
+    </trip>
+</routes>

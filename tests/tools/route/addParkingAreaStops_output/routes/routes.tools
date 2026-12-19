@@ -1,0 +1,8 @@
+<?xml version= "1.0" encoding="UTF-8"?>
+
+<routes>
+    <vehicle id="café-parking_a" depart="0" arrivalPos="-2">
+        <route edges="a b"/>
+        <stop duration="10" parkingArea="parking_a"/>
+    </vehicle>
+</routes>

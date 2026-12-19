@@ -79,7 +79,7 @@ def main(options):
     for parking in sumolib.xml.parse(options.parking, "parkingArea"):
         parkings.append(parking)
     # open file
-    with open(options.outfile, 'w') as outf:
+    with sumolib.openz(options.outfile, 'w') as outf:
         # write header
         outf.write("<?xml version= \"1.0\" encoding=\"UTF-8\"?>\n\n")
         # open route rag
