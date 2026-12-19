@@ -24,6 +24,8 @@
 #include <iostream>
 #include <cassert>
 #include <algorithm>
+#include <cmath>
+#include <set>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/ToString.h>
 #include <utils/options/OptionsCont.h>
@@ -252,11 +254,132 @@ NBNodesEdgesSorter::swapWhenReversed(const NBNode* const n,
 // ---------------------------------------------------------------------------
 // NBNodeTypeComputer
 // ---------------------------------------------------------------------------
+static bool
+isRailCrossingCandidate(const NBNode& node, bool noLeftMovers) {
+    const auto isDedicatedRail = [](const NBEdge* edge) {
+        const auto permissions = edge->getPermissions();
+        return (permissions & SVC_RAIL_CLASSES) != 0 && (permissions & ~SVC_RAIL_CLASSES) == 0;
+    };
+    std::set<const NBNode*> railNeighbors;
+    std::set<const NBNode*> otherNeighbors;
+    int nonRailNonPedApproaches = 0;
+    for (const NBEdge* edge : node.getEdges()) {
+        const auto permissions = edge->getPermissions();
+        const bool incoming = edge->getToNode() == &node;
+        const NBNode* neighbor = incoming ? edge->getFromNode() : edge->getToNode();
+        if (isDedicatedRail(edge)) {
+            railNeighbors.insert(neighbor);
+        } else {
+            // Shared or unrestricted edges can connect to both corridors.
+            if ((permissions & SVC_RAIL_CLASSES) != 0) {
+                return false;
+            }
+            otherNeighbors.insert(neighbor);
+            if (incoming && permissions != SVC_PEDESTRIAN) {
+                ++nonRailNonPedApproaches;
+            }
+        }
+    }
+    if (railNeighbors.size() != 2 || otherNeighbors.size() < 2
+            || std::any_of(railNeighbors.begin(), railNeighbors.end(), [&](const NBNode* neighbor) {
+                return otherNeighbors.count(neighbor) != 0;
+            })) {
+        return false;
+    }
+
+    struct RoadMovement {
+        const NBEdge* from;
+        const NBEdge* to;
+        int toLane;
+    };
+    bool railwayThrough = false;
+    std::vector<RoadMovement> roadMovements;
+    for (const NBEdge* incoming : node.getIncomingEdges()) {
+        const NBEdge::EdgeBuildingStep step = incoming->getStep();
+        if (step == NBEdge::EdgeBuildingStep::INIT_REJECT_CONNECTIONS) {
+            continue;
+        }
+        const bool connectionsKnown = step >= NBEdge::EdgeBuildingStep::EDGE2EDGES;
+        const bool rail = isDedicatedRail(incoming);
+        const SVCPermissions mode = rail ? SVC_RAIL_CLASSES : SVC_ROAD_MOTOR_CLASSES;
+        for (const NBEdge* outgoing : node.getOutgoingEdges()) {
+            if (isDedicatedRail(outgoing) != rail || incoming->getFromNode() == outgoing->getToNode()
+                    || (rail && node.getDirection(incoming, outgoing) != LinkDirection::STRAIGHT)
+                    || (!connectionsKnown && noLeftMovers && node.isLeftMover(incoming, outgoing))) {
+                continue;
+            }
+            const SVCPermissions common = incoming->getPermissions() & outgoing->getPermissions() & mode;
+            if (common == 0) {
+                continue;
+            }
+            const auto addMovement = [&](int toLane) {
+                if (rail) {
+                    railwayThrough = true;
+                } else {
+                    roadMovements.push_back({incoming, outgoing, toLane});
+                }
+            };
+            if (!connectionsKnown) {
+                addMovement(-1);
+                continue;
+            }
+            for (const NBEdge::Connection& connection : incoming->getConnections()) {
+                const SVCPermissions permitted = connection.permissions == SVC_UNSPECIFIED ? SVCAll : connection.permissions;
+                if (connection.toEdge == outgoing
+                        && (incoming->getPermissions(connection.fromLane) & outgoing->getPermissions(connection.toLane) & common & permitted) != 0) {
+                    addMovement(connection.toLane);
+                }
+            }
+        }
+    }
+    if (!railwayThrough) {
+        return false;
+    }
+    const bool singleRoad = otherNeighbors.size() == 2 && nonRailNonPedApproaches <= 2;
+    const auto insideArc = [](double start, double end, double angle) {
+        const double length = std::fmod(end - start + 360, 360);
+        const double offset = std::fmod(angle - start + 360, 360);
+        return offset > NUMERICAL_EPS && offset < length - NUMERICAL_EPS;
+    };
+    for (const RoadMovement& through : roadMovements) {
+        if (node.getDirection(through.from, through.to) != LinkDirection::STRAIGHT) {
+            continue;
+        }
+        if (singleRoad) {
+            return true;
+        }
+        const double fromAngle = through.from->getAngleAtNodeToCenter(&node);
+        const double toAngle = through.to->getAngleAtNodeToCenter(&node);
+        for (const RoadMovement& other : roadMovements) {
+            const NBNode* approach = other.from->getFromNode();
+            if (approach == through.from->getFromNode() || approach == through.to->getToNode()) {
+                continue;
+            }
+            // A separate approach can merge into a shared lane or cross the through road.
+            if (other.to == through.to && (through.to->getNumLanes() == 1
+                    || (through.toLane >= 0 && through.toLane == other.toLane))) {
+                return true;
+            }
+            // Crossing movements have alternating endpoints around the junction.
+            const double otherFrom = other.from->getAngleAtNodeToCenter(&node);
+            const double otherTo = other.to->getAngleAtNodeToCenter(&node);
+            if ((insideArc(fromAngle, toAngle, otherFrom) && insideArc(toAngle, fromAngle, otherTo))
+                    || (insideArc(toAngle, fromAngle, otherFrom) && insideArc(fromAngle, toAngle, otherTo))) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+
 void
 NBNodeTypeComputer::computeNodeTypes(NBNodeCont& nc, NBTrafficLightLogicCont& tlc) {
-    validateRailCrossings(nc, tlc);
     const OptionsCont& oc = OptionsCont::getOptions();
     const double rightBeforeLeftSpeed = oc.getFloat("junctions.right-before-left.speed-threshold");
+    const bool noLeftMovers = oc.getBool("no-left-connections");
+    const bool guessRailCrossings = oc.isSet("node-files", false)
+                                    && oc.exists("railway.crossing.guess") && oc.getBool("railway.crossing.guess");
     for (const auto& nodeIt : nc) {
         NBNode* const n = nodeIt.second;
         // the type may already be set from the data
@@ -268,6 +391,12 @@ NBNodeTypeComputer::computeNodeTypes(NBNodeCont& nc, NBTrafficLightLogicCont& tl
         if (oc.getBool("keep-nodes-unregulated") || oc.isInStringVector("keep-nodes-unregulated.explicit", n->getID())
                 || (oc.getBool("keep-nodes-unregulated.district-nodes") && (n->isNearDistrict() || n->isDistrict()))) {
             n->myType = SumoXMLNodeType::NOJUNCTION;
+            continue;
+        }
+        if (guessRailCrossings && n->myType == SumoXMLNodeType::UNKNOWN
+                && !oc.isInStringVector("tls.unset", n->getID()) && isRailCrossingCandidate(*n, noLeftMovers)) {
+            n->myType = SumoXMLNodeType::RAIL_CROSSING;
+            n->myTypeWasGuessed = true;
             continue;
         }
         // check whether the node is a waterway node. Set to unregulated by default
@@ -329,6 +458,7 @@ NBNodeTypeComputer::computeNodeTypes(NBNodeCont& nc, NBTrafficLightLogicCont& tl
         n->myType = type;
         n->myTypeWasGuessed = true;
     }
+    validateRailCrossings(nc, tlc);
 }
 
 
@@ -366,7 +496,9 @@ NBNodeTypeComputer::validateRailCrossings(NBNodeCont& nc, NBTrafficLightLogicCon
                 n->myType = SumoXMLNodeType::PRIORITY;
             } else if (numNonRailwayNonPed > 2 || nonRailNodes.size() > 2) {
                 // does not look like a rail crossing (roads in conflict). maybe a traffic light?
-                WRITE_WARNINGF(TL("Converting invalid rail_crossing to traffic_light at junction '%'."), n->getID());
+                if (!n->myTypeWasGuessed) {
+                    WRITE_WARNINGF(TL("Converting invalid rail_crossing to traffic_light at junction '%'."), n->getID());
+                }
                 TrafficLightType type = SUMOXMLDefinitions::TrafficLightTypes.get(OptionsCont::getOptions().getString("tls.default-type"));
                 NBTrafficLightDefinition* tlDef = new NBOwnTLDef(n->getID(), n, 0, type);
                 n->myType = SumoXMLNodeType::TRAFFIC_LIGHT;

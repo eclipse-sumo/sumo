@@ -1,0 +1,46 @@
+<nodes>
+    <node id="automatic" x="0" y="0"/>
+    <node id="autoW" x="-100" y="0"/>
+    <node id="autoE" x="100" y="0"/>
+    <node id="autoN" x="0" y="100"/>
+    <node id="autoS" x="0" y="-100"/>
+    <node id="explicit" x="300" y="0" type="priority"/>
+    <node id="explicitW" x="200" y="0"/>
+    <node id="explicitE" x="400" y="0"/>
+    <node id="explicitN" x="300" y="100"/>
+    <node id="explicitS" x="300" y="-100"/>
+    <node id="shared" x="600" y="0"/>
+    <node id="sharedW" x="500" y="0"/>
+    <node id="sharedE" x="700" y="0"/>
+    <node id="sharedN" x="600" y="100"/>
+    <node id="sharedS" x="600" y="-100"/>
+    <node id="fork" x="900" y="0"/>
+    <node id="forkW" x="800" y="0"/>
+    <node id="forkE" x="1000" y="0"/>
+    <node id="forkN" x="900" y="100"/>
+    <node id="forkS" x="900" y="-100"/>
+    <node id="forkSide" x="950" y="100"/>
+    <node id="blocked" x="1200" y="0"/>
+    <node id="blockedW" x="1100" y="0"/>
+    <node id="blockedE" x="1300" y="0"/>
+    <node id="blockedN" x="1200" y="100"/>
+    <node id="blockedS" x="1200" y="-100"/>
+    <node id="unrestricted" x="1500" y="0"/>
+    <node id="unrestrictedW" x="1400" y="0"/>
+    <node id="unrestrictedE" x="1600" y="0"/>
+    <node id="unrestrictedN" x="1500" y="100"/>
+    <node id="unrestrictedS" x="1500" y="-100"/>
+    <node id="merge" x="1800" y="0"/>
+    <node id="mergeW" x="1700" y="0"/>
+    <node id="mergeE" x="1900" y="0"/>
+    <node id="mergeN" x="1800" y="100"/>
+    <node id="mergeS" x="1800" y="-100"/>
+    <node id="mergeSide" x="1865" y="50"/>
+    <node id="crossroads" x="2100" y="0"/>
+    <node id="crossroadsW" x="2000" y="0"/>
+    <node id="crossroadsE" x="2200" y="0"/>
+    <node id="crossroadsN" x="2100" y="100"/>
+    <node id="crossroadsS" x="2100" y="-100"/>
+    <node id="crossroadsNE" x="2165" y="50"/>
+    <node id="crossroadsSW" x="2035" y="-50"/>
+</nodes>
