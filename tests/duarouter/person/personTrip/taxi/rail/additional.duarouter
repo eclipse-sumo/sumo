@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-10-07T16:36:20.796750+01:00 by Eclipse SUMO duarouter v1_24_0+1191-91eb2045483
+<!-- generated on 2026-12-15T05:58:36.938270+00:00 by Eclipse SUMO duarouter v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -104,7 +104,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <edge id="E9_car50.00" line="!car" length="48.90" successors="E9_car-1.00:E9_arrival_connector"/>
     <edge id="E9_car-1.00:ts_0" line="!access" length="0.00" successors="ts_0"/>
     <edge id="E9_car-1.00:ts_0" line="!access" length="0.00" successors="ts_0"/>
-    <edge id="E9_depart_connector50.00" line="!connector" length="48.90" successors="E9_fwd50.00 E9_bwd50.00 E9_car50.00"/>
+    <edge id="E9_depart_connector50.00" line="!connector" length="48.90" successors="E9_fwd50.00 E9_bwd50.00 E9_depart_connector50.00:E9_car50.00"/>
+    <edge id="E9_depart_connector50.00:E9_car50.00" line="!access" length="0.00" successors="E9_car50.00"/>
     <edge id="E9_arrival_connector50.00" line="!connector" length="48.90" successors=""/>
     <edge id="E9_car-1.00:E9_arrival_connector" line="!access" length="0.00" successors="E9_arrival_connector"/>
     <edge id="ts_1" line="!stop" length="0.00" successors="ts_1:E1_car100.00:taxi ts_1:E8_fwd25.00 ts_1:E8_bwd-1.00"/>
@@ -120,7 +121,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <edge id="E8_car25.00" line="!car" length="30.70" successors="E8_car-1.00:E8_arrival_connector"/>
     <edge id="E8_car-1.00:ts_1" line="!access" length="0.00" successors="ts_1"/>
     <edge id="E8_car-1.00:ts_1" line="!access" length="0.00" successors="ts_1"/>
-    <edge id="E8_depart_connector25.00" line="!connector" length="30.70" successors="E8_fwd25.00 E8_bwd25.00 E8_car25.00"/>
+    <edge id="E8_depart_connector25.00" line="!connector" length="30.70" successors="E8_fwd25.00 E8_bwd25.00 E8_depart_connector25.00:E8_car25.00"/>
+    <edge id="E8_depart_connector25.00:E8_car25.00" line="!access" length="0.00" successors="E8_car25.00"/>
     <edge id="E8_arrival_connector25.00" line="!connector" length="30.70" successors=""/>
     <edge id="E8_car-1.00:E8_arrival_connector" line="!access" length="0.00" successors="E8_arrival_connector"/>
 </intermodal>

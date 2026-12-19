@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-10-07T16:48:26.281904+01:00 by Eclipse SUMO duarouter v1_24_0+1194-c405f7c857f
+<!-- generated on 2026-12-15T05:58:41.615439+00:00 by Eclipse SUMO duarouter v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -172,7 +172,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <edge id="beg2left_car-1.00:beg2left" line="!access" length="24.16" successors="beg2left"/>
     <edge id="beg2left_car-1.00:beg2left_fwd250.00" line="!access" length="24.16" successors="beg2left_fwd250.00"/>
     <edge id="beg2left_car-1.00:beg2left_bwd-1.00" line="!access" length="24.16" successors="beg2left_bwd-1.00"/>
-    <edge id="beg2left_depart_connector250.00" line="!connector" length="245.30" successors="beg2left_fwd250.00 beg2left_bwd250.00 beg2left_car250.00"/>
+    <edge id="beg2left_depart_connector250.00" line="!connector" length="245.30" successors="beg2left_fwd250.00 beg2left_bwd250.00 beg2left_depart_connector250.00:beg2left_car250.00 beg2left_depart_connector250.00:beg2left_car250.00:taxi"/>
+    <edge id="beg2left_depart_connector250.00:beg2left_car250.00" line="!access" length="0.00" successors="beg2left_car250.00"/>
+    <edge id="beg2left_depart_connector250.00:beg2left_car250.00:taxi" line="!access" length="0.00" successors="beg2left_car250.00"/>
     <edge id="beg2left_arrival_connector250.00" line="!connector" length="245.30" successors=""/>
     <edge id="left2end" line="!stop" length="0.00" successors="left2end:left2end_fwd250.00 left2end:left2end_bwd-1.00"/>
     <edge id="gneE0_car1240.00" line="!car" length="289.03" successors="gneE0_car-1.00:gneJ1_walking_connector gneE0_arrival_connector"/>
@@ -187,7 +189,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <edge id="left2end_car-1.00:left2end" line="!access" length="24.54" successors="left2end"/>
     <edge id="left2end_car-1.00:left2end_fwd250.00" line="!access" length="24.54" successors="left2end_fwd250.00"/>
     <edge id="left2end_car-1.00:left2end_bwd-1.00" line="!access" length="24.54" successors="left2end_bwd-1.00"/>
-    <edge id="left2end_depart_connector250.00" line="!connector" length="243.80" successors="left2end_fwd250.00 left2end_bwd250.00 left2end_car250.00"/>
+    <edge id="left2end_depart_connector250.00" line="!connector" length="243.80" successors="left2end_fwd250.00 left2end_bwd250.00 left2end_depart_connector250.00:left2end_car250.00 left2end_depart_connector250.00:left2end_car250.00:taxi"/>
+    <edge id="left2end_depart_connector250.00:left2end_car250.00" line="!access" length="0.00" successors="left2end_car250.00"/>
+    <edge id="left2end_depart_connector250.00:left2end_car250.00:taxi" line="!access" length="0.00" successors="left2end_car250.00"/>
     <edge id="left2end_arrival_connector250.00" line="!connector" length="243.80" successors=""/>
     <edge id="train:left2end" line="train" length="1379.19" successors="left2end"/>
     <edge id=":absEnd_0_fwd-1.00::absEnd_0_car-1.00:taxi" line="!access" length="0.00" successors=":absEnd_0_car-1.00"/>
