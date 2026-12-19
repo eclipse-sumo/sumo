@@ -124,12 +124,14 @@ NLBuilder::~NLBuilder() {}
 
 bool
 NLBuilder::build() {
-    // try to build the net
-    if (!load("net-file", true)) {
-        return false;
-    }
-    if (myXMLHandler.networkVersion() == MMVersion(0, 0)) {
-        throw ProcessError(TL("Invalid network, no network version declared."));
+    // A TraCI client can load the network after connecting to an empty simulation.
+    if (myOptions.isSet("net-file") || myOptions.getInt("remote-port") == 0) {
+        if (!load("net-file", true)) {
+            return false;
+        }
+        if (myXMLHandler.networkVersion() == MMVersion(0, 0)) {
+            throw ProcessError(TL("Invalid network, no network version declared."));
+        }
     }
     // check whether the loaded net agrees with the simulation options
     if ((myOptions.getBool("no-internal-links")) && myXMLHandler.haveSeenInternalEdge() && myXMLHandler.haveSeenDefaultLength()) {
