@@ -1209,7 +1209,7 @@ SUMOVehicleParserHelper::beginVTypeParsing(const SUMOSAXAttributes& attrs, const
 bool
 SUMOVehicleParserHelper::parseAngleTimesMap(SUMOVTypeParameter* vtype, const std::string atm) {
     StringTokenizer st(atm, ",");
-    std::map<int, std::pair<SUMOTime, SUMOTime>> angleTimesMap;
+    SUMOVTypeParameter::ManoeuvreAngleTimes angleTimesMap;
     int tripletCount = 0;
     while (st.hasNext()) {
         StringTokenizer pos(st.next());
@@ -1229,12 +1229,8 @@ SUMOVehicleParserHelper::parseAngleTimesMap(SUMOVTypeParameter* vtype, const std
             tripletCount++;
         }
     }
-    if (angleTimesMap.size() > 0) {
-        vtype->myManoeuverAngleTimes.clear();
-        for (const auto& angleTime : angleTimesMap) {
-            vtype->myManoeuverAngleTimes.insert(angleTime);
-        }
-        angleTimesMap.clear();
+    if (!angleTimesMap.empty()) {
+        vtype->setManoeuvreAngleTimes(std::move(angleTimesMap));
         return true;
     } else {
         return false;
