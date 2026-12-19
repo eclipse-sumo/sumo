@@ -1,0 +1,3 @@
+-n net.net.xml
+-e "$SUMO_HOME/tests/tools/detector/flowConservation/basic/input_edgedata.xml"
+-o flow.csv.gz
