@@ -17,6 +17,22 @@ meta-information in the XML header. Please note that this is also
 a simple way to update your SUMO network from an earlier version
 although it is usually more advisable to regenerate the network from the original data.
 
+## Exporting and rebuilding with PlainXML
+
+Use netconvert to export a SUMO network as editable [PlainXML files](../../Networks/PlainXML.md).
+
+```sh
+netconvert --sumo-net-file mySUMOnet.net.xml --plain-output-prefix network
+```
+
+Load the generated configuration to rebuild the network after editing those files.
+
+```sh
+netconvert --configuration-file network.netccfg --output-file rebuilt.net.xml
+```
+
+The configuration lists the exported input files and carries the build settings used during export. For example, it keeps `--geometry.avoid-overlap` disabled when exporting a compiled SUMO network with the default reimport settings. Using `--no-internal-links` on export changes the rebuilt network by removing the links inside junctions and recalculating lane lengths.
+
 # Patching
 
 Re-importing SUMO networks allows you to apply changes to an existing
