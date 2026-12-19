@@ -156,12 +156,15 @@ public:
     /// @name Writing methods
     /// @{
 
-    bool writeEmitterDefinition(const std::string& file,
+    void writeEmitterDefinition(OutputDevice& out,
                                 const std::map<SUMOTime, RandomDistributor<int>* >& dists,
                                 const RODFDetectorFlows& flows,
                                 SUMOTime startTime, SUMOTime endTime, SUMOTime stepOffset,
                                 bool includeUnusedRoutes, double scale,
                                 bool insertionsOnly, double defaultSpeed) const;
+    void writeCalibratorDefinition(OutputDevice& out, const RODFDetectorFlows& flows,
+                                   SUMOTime startTime, SUMOTime stepOffset,
+                                   bool includeUnusedRoutes, double scale) const;
     bool writeRoutes(std::vector<std::string>& saved,
                      OutputDevice& out);
     void writeSingleSpeedTrigger(const std::string& file,
@@ -200,6 +203,8 @@ protected:
 
 
 private:
+    void writeRouteDistribution(OutputDevice& out, bool includeUnusedRoutes, bool embedRoutes) const;
+
     /// @brief Invalidated copy constructor
     RODFDetector(const RODFDetector& src);
 

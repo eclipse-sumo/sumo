@@ -3,3 +3,6 @@ middle_start
 
 # test option routes-for-all on a linear stretch with 3 detectors
 middle_end
+
+# write measured flow intervals for an intermediate detector
+calibrator_flows
