@@ -1,0 +1,23 @@
+<routes>
+    <person id="late0" depart="0">
+        <ride from="C1C2" to="B0C0" lines="taxi"/>
+        <param key="dropoff_latest" value="2"/>
+    </person>
+    <person id="late1" depart="0">
+        <ride from="B2B1" to="C2D2" lines="taxi"/>
+    </person>
+    <person id="earliest" depart="0">
+        <ride from="B1A1" to="B2B1" lines="taxi"/>
+        <param key="pickup_earliest" value="100"/>
+    </person>
+    <person id="afterEnd" depart="0">
+        <ride from="C2C1" to="E1E2" lines="taxi"/>
+        <param key="pickup_earliest" value="600"/>
+    </person>
+    <person id="groupFirst" depart="0">
+        <ride from="B0B1" to="C0C1" lines="taxi" group="tooLarge"/>
+    </person>
+    <person id="groupSecond" depart="0">
+        <ride from="B0B1" to="C0C1" lines="taxi" group="tooLarge"/>
+    </person>
+</routes>

@@ -1,0 +1,18 @@
+<routes>
+    <vType id="taxi" vClass="taxi" personCapacity="1">
+        <param key="has.taxi.device" value="true"/>
+        <param key="device.taxi.pickUpDuration" value="5"/>
+        <param key="device.taxi.dropOffDuration" value="5"/>
+    </vType>
+    <vType id="groupTaxi" vClass="taxi" personCapacity="2">
+        <param key="has.taxi.device" value="true"/>
+        <param key="device.taxi.pickUpDuration" value="5"/>
+        <param key="device.taxi.dropOffDuration" value="5"/>
+    </vType>
+    <trip id="taxiA" type="taxi" depart="0" from="A0B0" to="B0C0">
+        <stop lane="A0B0_1" triggered="person"/>
+    </trip>
+    <trip id="taxiB" type="groupTaxi" depart="0" from="A2B2" to="B2C2">
+        <stop lane="A2B2_1" triggered="person"/>
+    </trip>
+</routes>

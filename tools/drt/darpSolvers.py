@@ -44,6 +44,31 @@ def extract_stops(route_id):
     return route_id.replace('y', '').replace('z', '').split(SEP)
 
 
+def route_travel_time(options, from_edge, to_edge, veh_type, depart=-1., precise=False):
+    try:
+        route = findRoute(from_edge, to_edge, veh_type, depart=depart, routingMode=options.routing_mode)
+    except traci.TraCIException as error:
+        if options.no_rejection and str(error).startswith("Invalid departure edge for vehicle type"):
+            return float("inf")
+        raise
+    if options.no_rejection and not route.edges:
+        return float("inf")
+    return route.travelTime if precise else int(route.travelTime)
+
+
+def pickup_wait(route_id, pickup_duration):
+    """Sum the estimated time from this dispatch to each remaining pickup."""
+    elapsed = waiting = 0
+    stops = route_id.split(SEP)
+    source = stops[0]
+    for stop in stops[1:]:
+        elapsed += rv_dict[SEP.join((source, stop))][0]
+        if stop.endswith('y'):
+            waiting += elapsed - pickup_duration
+        source = stop
+    return waiting
+
+
 def res_res_pair(options, res1, res2, veh_type, veh_time_pickup,
                  veh_time_dropoff, rv_dict, pairs_dua_times):
     """
@@ -52,6 +77,9 @@ def res_res_pair(options, res1, res2, veh_type, veh_time_pickup,
     refers to pick up and 'd' to drop off a reservation. Then 'res2p|res1d'
     means pickup reservation 2 and then drop off reservation 1.
     """
+
+    if options.no_rejection and (res1.direct == float("inf") or res2.direct == float("inf")):
+        return
 
     # combination 1p2p 2p2d 2d1d
     if (res1.tw_pickup[0] <= res2.tw_pickup[1] and
@@ -62,8 +90,7 @@ def res_res_pair(options, res1, res2, veh_type, veh_time_pickup,
         # calculate travel times for each pair
         res1p_res2p = pairs_dua_times.get("%s%s%s" % (res1.fromEdge, SEP, res2.fromEdge))
         if res1p_res2p is None:
-            res1p_res2p = int(findRoute(res1.fromEdge, res2.fromEdge, veh_type,
-                              routingMode=options.routing_mode).travelTime)
+            res1p_res2p = route_travel_time(options, res1.fromEdge, res2.fromEdge, veh_type)
         res1p_res2p += veh_time_pickup
         res2p_res2d = rv_dict.get('%sy%s%sz' % (res2.id, SEP, res2.id))
         if res2p_res2d is None:
@@ -75,8 +102,7 @@ def res_res_pair(options, res1, res2, veh_type, veh_time_pickup,
 
         res2d_res1d = pairs_dua_times.get("%s%s%s" % (res2.toEdge, SEP, res1.toEdge))
         if res2d_res1d is None:
-            res2d_res1d = int(findRoute(res2.toEdge, res1.toEdge, veh_type,
-                              routingMode=options.routing_mode).travelTime)
+            res2d_res1d = route_travel_time(options, res2.toEdge, res1.toEdge, veh_type)
         res2d_res1d += veh_time_dropoff
 
         # check if time windows constrains are fulfilled
@@ -105,22 +131,19 @@ def res_res_pair(options, res1, res2, veh_type, veh_time_pickup,
         if res1p_res2p is None:
             res1p_res2p = pairs_dua_times.get("%s%s%s" % (res1.fromEdge, SEP, res2.fromEdge))
             if res1p_res2p is None:
-                res1p_res2p = int(findRoute(res1.fromEdge, res2.fromEdge, veh_type,
-                                            routingMode=options.routing_mode).travelTime)
+                res1p_res2p = route_travel_time(options, res1.fromEdge, res2.fromEdge, veh_type)
             res1p_res2p += veh_time_pickup
         else:
             res1p_res2p = res1p_res2p[0]
 
         res2p_res1d = pairs_dua_times.get("%s%s%s" % (res2.fromEdge, SEP, res1.toEdge))
         if res2p_res1d is None:
-            res2p_res1d = int(findRoute(res2.fromEdge, res1.toEdge, veh_type,
-                                        routingMode=options.routing_mode).travelTime)
+            res2p_res1d = route_travel_time(options, res2.fromEdge, res1.toEdge, veh_type)
         res2p_res1d += veh_time_dropoff
 
         res1d_res2d = pairs_dua_times.get("%s%s%s" % (res1.toEdge, SEP, res2.toEdge))
         if res1d_res2d is None:
-            res1d_res2d = int(findRoute(res1.toEdge, res2.toEdge, veh_type,
-                                        routingMode=options.routing_mode).travelTime)
+            res1d_res2d = route_travel_time(options, res1.toEdge, res2.toEdge, veh_type)
         res1d_res2d += veh_time_dropoff
 
         # check if time windows constrains are fulfilled
@@ -150,14 +173,12 @@ def res_res_pair(options, res1, res2, veh_type, veh_time_pickup,
         # calculate travel times for each pair
         res2p_res1p = pairs_dua_times.get("%s%s%s" % (res2.fromEdge, SEP, res1.fromEdge))
         if res2p_res1p is None:
-            res2p_res1p = int(findRoute(res2.fromEdge, res1.fromEdge, veh_type,
-                              routingMode=options.routing_mode).travelTime)
+            res2p_res1p = route_travel_time(options, res2.fromEdge, res1.fromEdge, veh_type)
         res2p_res1p += veh_time_pickup
 
         res1p_res2d = pairs_dua_times.get("%s%s%s" % (res1.fromEdge, SEP, res2.toEdge))
         if res1p_res2d is None:
-            res1p_res2d = int(findRoute(res1.fromEdge, res2.toEdge, veh_type,
-                              routingMode=options.routing_mode).travelTime)
+            res1p_res2d = route_travel_time(options, res1.fromEdge, res2.toEdge, veh_type)
         res1p_res2d += veh_time_dropoff
 
         res2d_res1d = rv_dict.get('%sz%s%sz' % (res2.id, SEP, res1.id))
@@ -165,8 +186,7 @@ def res_res_pair(options, res1, res2, veh_type, veh_time_pickup,
             # if 2d1d not added to dict in steps before
             res2d_res1d = pairs_dua_times.get("%s%s%s" % (res2.toEdge, SEP, res1.toEdge))
             if res2d_res1d is None:
-                res2d_res1d = int(findRoute(res2.toEdge, res1.toEdge, veh_type,
-                                  routingMode=options.routing_mode).travelTime)
+                res2d_res1d = route_travel_time(options, res2.toEdge, res1.toEdge, veh_type)
             res2d_res1d += veh_time_dropoff
         else:
             res2d_res1d = res2d_res1d[0]
@@ -211,16 +231,14 @@ def res_res_pair(options, res1, res2, veh_type, veh_time_pickup,
             if not res2p_res1p:
                 res2p_res1p = pairs_dua_times.get("%s%s%s" % (res2.fromEdge, SEP, res1.fromEdge))
                 if res2p_res1p is None:
-                    res2p_res1p = int(findRoute(res2.fromEdge, res1.fromEdge,
-                                      veh_type, routingMode=options.routing_mode).travelTime)
+                    res2p_res1p = route_travel_time(options, res2.fromEdge, res1.fromEdge, veh_type)
                 res2p_res1p += veh_time_pickup
             else:
                 res2p_res1p = res2p_res1p[0]
             if not res1d_res2d:
                 res1d_res2d = pairs_dua_times.get("%s%s%s" % (res1.toEdge, SEP, res2.toEdge))
                 if res1d_res2d is None:
-                    res1d_res2d = int(findRoute(res1.toEdge, res2.toEdge,
-                                      veh_type, routingMode=options.routing_mode).travelTime)
+                    res1d_res2d = route_travel_time(options, res1.toEdge, res2.toEdge, veh_type)
                 res1d_res2d += veh_time_dropoff
             else:
                 res1d_res2d = res1d_res2d[0]
@@ -250,8 +268,7 @@ def res_res_pair(options, res1, res2, veh_type, veh_time_pickup,
         # calculate travel times for each pair
         res1d_res2p = pairs_dua_times.get("%s%s%s" % (res1.toEdge, SEP, res2.fromEdge))
         if res1d_res2p is None:
-            res1d_res2p = int(findRoute(res1.toEdge, res2.fromEdge, veh_type,
-                                        routingMode=options.routing_mode).travelTime)
+            res1d_res2p = route_travel_time(options, res1.toEdge, res2.fromEdge, veh_type)
         res1d_res2p += veh_time_pickup
 
         # check if time windows constrains are fulfilled
@@ -266,8 +283,7 @@ def res_res_pair(options, res1, res2, veh_type, veh_time_pickup,
         # calculate travel times for each pair
         res2d_res1p = pairs_dua_times.get("%s%s%s" % (res2.toEdge, SEP, res1.fromEdge))
         if res2d_res1p is None:
-            res2d_res1p = int(findRoute(res2.toEdge, res1.fromEdge, veh_type,
-                                        routingMode=options.routing_mode).travelTime)
+            res2d_res1p = route_travel_time(options, res2.toEdge, res1.fromEdge, veh_type)
         res2d_res1p += veh_time_pickup
 
         # check if time windows constrains are fulfilled
@@ -295,7 +311,10 @@ def get_rv(options, res_id_new, res_id_picked, res_all,
     res_rv_remove = []
     res_all_remove = []
     for res_id, res in res_all.items():
-        if res_id in res_id_new:
+        if options.no_rejection and res.direct == float("inf"):
+            continue
+        direct_pair = '%sy%s%sz' % (res_id, SEP, res_id)  # y: pickup / z: drop off
+        if res_id in res_id_new or (options.no_rejection and not res.vehicle and direct_pair not in rv_dict):
             # if reservation is new
 
             # check if reservation can be serve for a vehicle on time
@@ -304,8 +323,7 @@ def get_rv(options, res_id_new, res_id_picked, res_all,
             for edge, vehicles in veh_edges.items():
                 pickup_time = pairs_dua_times.get("%s%s%s" % (edge, SEP, res.fromEdge))
                 if pickup_time is None:
-                    pickup_time = findRoute(edge, res.fromEdge, veh_type,
-                                            routingMode=options.routing_mode).travelTime
+                    pickup_time = route_travel_time(options, edge, res.fromEdge, veh_type, precise=True)
                 if step+pickup_time > res.tw_pickup[1]:
                     # if vehicle arrives to late
                     continue
@@ -315,9 +333,8 @@ def get_rv(options, res_id_new, res_id_picked, res_all,
                     rv_dict[route_id] = [pickup_time+veh_time_pickup, 1, [veh_id, res_id]]
                     res_possible = True
 
-            if not res_possible:
+            if not res_possible and not options.no_rejection:
                 # reject reservation and remove person from simulation
-                # TODO add no rejection option #8705
                 print("Reservation %s (person %s) cannot be served" %
                       (res_id, res.persons))
                 res_all_remove.append(res_id)
@@ -327,8 +344,7 @@ def get_rv(options, res_id_new, res_id_picked, res_all,
                 continue
 
             # add direct route pair
-            route_id = '%sy%s%sz' % (res_id, SEP, res_id)  # y: pickup / z: drop off
-            rv_dict[route_id] = [res.direct+veh_time_dropoff, -1, [res_id, res_id]]
+            rv_dict[direct_pair] = [res.direct+veh_time_dropoff, -1, [res_id, res_id]]
 
             # add reservation-reservation pairs
             reservations2 = set(res_all.keys()) ^ set(res_all_remove)
@@ -341,9 +357,8 @@ def get_rv(options, res_id_new, res_id_picked, res_all,
         elif not res.vehicle:
             # if reservation not assigned
             # check if pick-up still possible
-            if res.tw_pickup[1] < step:
+            if not options.no_rejection and res.tw_pickup[1] < step:
                 # latest pickup time exceed simulation time, reject reservation
-                # TODO add no rejection option #8705
                 print("Reservation %s (person %s) cannot be served" %
                       (res_id, res.persons))
                 res_all_remove.append(res_id)
@@ -356,13 +371,15 @@ def get_rv(options, res_id_new, res_id_picked, res_all,
             for edge, vehicles in veh_edges.items():
                 pickup_time = pairs_dua_times.get("%s%s%s" % (edge, SEP, res.fromEdge))
                 if pickup_time is None:
-                    pickup_time = findRoute(edge, res.fromEdge, veh_type,
-                                            routingMode=options.routing_mode).travelTime
+                    pickup_time = route_travel_time(options, edge, res.fromEdge, veh_type, precise=True)
                 if step+pickup_time <= res.tw_pickup[1]:
                     # if vehicle on time, add to rv graph
                     for veh_id in vehicles:
                         route_id = '%s%s%sy' % (veh_id, SEP, res_id)
-                        if rv_dict.get(route_id, False):
+                        if options.no_rejection:
+                            rv_dict[route_id] = [pickup_time + veh_time_pickup, 1, [veh_id, res_id]]
+                            remove = False
+                        elif rv_dict.get(route_id, False):
                             rv_dict[route_id][0] = pickup_time+60
                             remove = False
                 else:
@@ -372,7 +389,7 @@ def get_rv(options, res_id_new, res_id_picked, res_all,
                         if rv_dict.get(route_id, False):
                             rv_dict.pop(route_id)
 
-            if remove:
+            if remove and not options.no_rejection:
                 # if no vehicles can pick up on time -> reject reservation
                 print("Reservation %s (person %s) cannot be served" %
                       (res_id, res.persons))
@@ -394,8 +411,7 @@ def get_rv(options, res_id_new, res_id_picked, res_all,
                     from_edge = traci.vehicle.getRoadID(res.vehicle)
                 pickup_time = pairs_dua_times.get("%s%s%s" % (from_edge, SEP, res.fromEdge))
                 if pickup_time is None:
-                    pickup_time = findRoute(from_edge, res.fromEdge, veh_type,
-                                            routingMode=options.routing_mode).travelTime
+                    pickup_time = route_travel_time(options, from_edge, res.fromEdge, veh_type, precise=True)
                 rv_dict[route_id][0] = pickup_time+veh_time_pickup
                 if options.verbose and step+pickup_time > res.tw_pickup[1]:  # Debug only
                     print("Time window surpassed by", step+pickup_time - res.tw_pickup[1])
@@ -412,8 +428,7 @@ def get_rv(options, res_id_new, res_id_picked, res_all,
                 from_edge = traci.vehicle.getRoadID(res.vehicle)
             dropoff_time = pairs_dua_times.get("%s%s%s" % (from_edge, SEP, res.toEdge))
             if dropoff_time is None:
-                dropoff_time = int(findRoute(from_edge, res.toEdge, veh_type,
-                                             routingMode=options.routing_mode).travelTime)
+                dropoff_time = route_travel_time(options, from_edge, res.toEdge, veh_type)
             route_id = '%s%s%sz' % (res.vehicle, SEP, res_id)
             rv_dict[route_id] = [dropoff_time+veh_time_dropoff, -1, [res.vehicle, res_id]]
         else:
@@ -426,6 +441,11 @@ def get_rv(options, res_id_new, res_id_picked, res_all,
     # remove rejected reservations from res_all
     if res_all_remove:
         [res_all.pop(key) for key in res_all_remove]
+
+    if options.no_rejection:
+        for pair in rv_dict.values():
+            group_size = len(res_all[pair[2][-1]].persons)
+            pair[1] = group_size if pair[1] > 0 else -group_size
 
 
 def simple_rerouting(options, res_id_unassigned, res_id_picked,
@@ -497,6 +517,8 @@ def simple_rerouting(options, res_id_unassigned, res_id_picked,
                            if pair.split(SEP)[0] == veh_id]
 
         for first_pair in first_pairs:
+            if options.no_rejection and rv_dict[first_pair][1] > veh_capacity:
+                continue
             # search all possible trips ids starting with this
             trip = first_pair
             i = 1
@@ -597,7 +619,7 @@ def simple_rerouting(options, res_id_unassigned, res_id_picked,
 
                     trip = trip_new
                 i += 1
-        if len(fleet) == 1 and rtv_dict:
+        if len(fleet) == 1 and rtv_dict and not options.no_rejection:
             # if one vehicle problem, assign the fastest trip with
             # max reservations served (equivalent to minor trip_cost)
             trips_list = list(rtv_dict.keys())
@@ -792,18 +814,16 @@ def exhaustive_search(options, res_id_unassigned, res_id_picked, res_all,
                         # next stop valid
                         if next_act == 'pickup':
                             trip_id = "%s%s%sy" % (veh_id, SEP, next_id)
-                            trip_time = rv_dict[trip_id][0]
-                            trips_tree[i] = [[trip_id, trip_time+step, 1]]
-                            break
                         else:
                             trip_id = "%s%s%sz" % (veh_id, SEP, next_id)
-                            trip_time = rv_dict[trip_id][0]
-                            trips_tree[i] = [[trip_id, trip_time+step, -1]]
-                            break
+                        trip_time, trip_pax, _ = rv_dict[trip_id]
+                        trips_tree[i] = [[trip_id, trip_time+step, trip_pax]]
+                        break
             if not trips_tree[i]:
                 # if vehicle not assigned or no valid stop found, consider all
-                trips_tree[i] = [[pair, rv_dict[pair][0]+step, 1] for pair in pairs
-                                 if pair.split(SEP)[0] == veh_id]
+                trips_tree[i] = [[pair, rv_dict[pair][0]+step, rv_dict[pair][1] if options.no_rejection else 1] for pair in pairs
+                                 if pair.split(SEP)[0] == veh_id
+                                 and (not options.no_rejection or rv_dict[pair][1] <= veh_capacity)]
 
             start_time = perf_counter()
             while trips_tree[i]:
@@ -831,7 +851,10 @@ def exhaustive_search(options, res_id_unassigned, res_id_picked, res_all,
             veh_bin[fleet.index(veh_id)] = 1
             copy_rtv_keys = [key for key in rtv_dict.keys() if key.split(SEP)[0] == equal_veh_id]
             for key in copy_rtv_keys:
-                new_trip_id = key.replace(equal_veh_id, veh_id)
+                stops = key.split(SEP, 1)[1]
+                if SEP.join((veh_id, stops.split(SEP, 1)[0])) not in rv_dict:
+                    continue
+                new_trip_id = SEP.join((veh_id, stops))
                 trip_time = rtv_dict[key][0]
                 res_bin = rtv_dict[key][2]
                 trip_cost = rtv_dict[key][3]
@@ -839,7 +862,7 @@ def exhaustive_search(options, res_id_unassigned, res_id_picked, res_all,
                 rtv_dict[new_trip_id] = [trip_time, veh_bin, res_bin,
                                          trip_cost]
 
-    if len(fleet) == 1 and rtv_dict:
+    if len(fleet) == 1 and rtv_dict and not options.no_rejection:
         # if one vehicle problem, assign the fastest trip with
         # max reservations served (equivalent to minor trip_cost)
         trips_list = list(rtv_dict.keys())
@@ -864,6 +887,11 @@ def main(options, step, fleet, veh_type, veh_time_pickup, veh_time_dropoff,
     if 'exact_sol' not in globals():
         global exact_sol
         exact_sol = [True]
+
+    if options.no_rejection:
+        # SUMO can board passengers as soon as their taxi arrives.
+        res_id_unassigned = [res_id for res_id in res_id_unassigned
+                             if res_id in res_all and res_all[res_id].tw_pickup[0] <= step]
 
     if options.darp_solver == 'exhaustive_search':
 

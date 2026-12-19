@@ -77,6 +77,8 @@ def initOptions():
                     help="Maximum waiting time for pickup (default 900 seconds)")
     ap.add_argument("--max-processing", type=int,
                     help="Maximum number of attempts to process a request (default unlimited)")
+    ap.add_argument("--no-rejection", action="store_true",
+                    help="Keep requests pending past service deadlines and include pickup wait in dispatch costs")
     ap.add_argument("--sim-step", type=int, default=30,
                     help="Step time to collect new reservations (default 30 seconds)")
     ap.add_argument("--end-time", type=ArgumentParser.time, default=90000,
@@ -208,6 +210,8 @@ def main():
     # read inputs
     ap = initOptions()
     options = ap.parse_args()
+    if options.sim_step <= 0:
+        ap.error("--sim-step must be positive")
 
     res_all = {}
 
@@ -248,12 +252,12 @@ def main():
     # execute the TraCI control loop
     step = traci.simulation.getTime() + 10
     veh_type = None
-    rerouting = True
-    while rerouting:
+    last_step = options.end_time if options.no_rejection else max(step, options.end_time + options.sim_step)
+    while step <= last_step:
         traci.simulationStep(step)
 
         # TODO ticket #8385
-        if not traci.vehicle.getTaxiFleet(-1) and step < options.end_time:
+        if not traci.vehicle.getTaxiFleet(-1):
             step += options.sim_step
             continue
 
@@ -273,8 +277,7 @@ def main():
             # search direct travel time
             direct = pairs_dua_times.get("%s%s%s" % (res.fromEdge, SEP, res.toEdge))
             if direct is None:
-                direct = int(findRoute(res.fromEdge, res.toEdge, veh_type,
-                             res.depart, routingMode=options.routing_mode).travelTime)
+                direct = darpSolvers.route_travel_time(options, res.fromEdge, res.toEdge, veh_type, depart=res.depart)
 
             # add new reservation attributes
             setattr(res, 'direct', direct)  # direct travel time
@@ -299,7 +302,11 @@ def main():
             if not max_waiting:
                 # take global value
                 max_waiting = options.max_wait
-            if pickup_earliest and dropoff_latest:
+            if options.no_rejection:
+                pickup_earliest = max(res.depart, pickup_earliest or res.depart)
+                pickup_latest = dropoff_latest = options.end_time
+                dropoff_earliest = pickup_earliest + direct
+            elif pickup_earliest and dropoff_latest:
                 # set latest pickup based on waiting time or latest drop off
                 pickup_latest = min(pickup_earliest + max_waiting,
                                     dropoff_latest - direct)
@@ -355,7 +362,7 @@ def main():
         res_id_proc_exceeded = []
         for res_key, res_values in res_all.items():
             if not res_values.vehicle:
-                if step >= res_values.max_processing:
+                if not options.no_rejection and step >= res_values.max_processing:
                     res_id_proc_exceeded.append(res_key)
                     print("\nProcessing time for reservation %s -person %s- was exceeded. Reservation can not be served" % (res_key, res_values.persons))  # noqa
                     for person in res_values.persons:
@@ -442,20 +449,24 @@ def main():
                     # TODO specific cost for vehicle can be consider here
                     bonus_cost = (sum(routes[trip_id][2]) + 1) * options.cost_per_trip
                     # generate dict with costs
-                    costs.update({idx: routes[trip_id][0] + bonus_cost})
+                    trip_cost = routes[trip_id][0] + bonus_cost
+                    if options.no_rejection:
+                        trip_cost += darpSolvers.pickup_wait(trip_id, veh_time_pickup) - step
+                    costs[idx] = trip_cost
                     # generate dict with vehicle used in the trip
                     veh_constraints.update({idx: routes[trip_id][1]})
                     # generate dict with served reservations in the trip
                     res_constraints.update({idx: routes[trip_id][2]})
 
-                if options.verbose:
-                    print('Solve ILP')
-                ilp_result = ilp_solve(options, len(fleet), len(ilp_res_cons),
-                                       costs, veh_constraints, res_constraints)
-
-                # parse ILP result
-                best_routes = [trips[int(route_index)]
-                               for route_index in ilp_result]
+                if options.no_rejection and len(fleet) == 1:
+                    best_trip = min(costs, key=lambda idx: costs[idx] - options.c_ko * sum(res_constraints[idx]))
+                    best_routes = [trips[best_trip]]
+                else:
+                    if options.verbose:
+                        print('Solve ILP')
+                    ilp_result = ilp_solve(options, len(fleet), len(ilp_res_cons),
+                                           costs, veh_constraints, res_constraints)
+                    best_routes = [trips[int(route_index)] for route_index in ilp_result]
 
             # assign routes to vehicles
             for route_id in sorted(best_routes):
@@ -527,16 +538,18 @@ def main():
                     res = res_all[res_id]
                     res.vehicle = veh_id
 
-        # TODO ticket #8385
-        if step > options.end_time:
-            rerouting = False
-
         step += options.sim_step
 
     if all(exact_sol):
         print('\nExact solution found.')
     else:
         print('\nApproximate solution found.')
+    if options.no_rejection:
+        if traci.simulation.getTime() < options.end_time:
+            traci.simulationStep(options.end_time)
+        remaining = sorted(res.id for res in traci.person.getTaxiReservations(0))
+        if remaining:
+            print("Unfinished reservations at simulation end:", remaining)
     print('DRT simulation ended')
     traci.close()
 
