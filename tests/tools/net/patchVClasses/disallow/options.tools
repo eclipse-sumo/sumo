@@ -1,0 +1,1 @@
+input_net.net.xml -D bicycle,passenger -o net.net.xml tools/net/patchVClasses.py
