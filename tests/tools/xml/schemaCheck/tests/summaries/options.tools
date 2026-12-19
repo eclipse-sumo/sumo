@@ -1,0 +1,1 @@
+$SUMO_HOME/tests/sumo/output summary.sumo,summary.sumo.meso,summary.sumo.meso.ltm tools/build_config/schemaCheck.py
