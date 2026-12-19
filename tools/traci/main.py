@@ -40,6 +40,8 @@ from sumolib.miscutils import getFreeSocketPort  # noqa
 from .domain import DOMAINS  # noqa
 # StepListener needs to be imported for backwards compatibility
 from .step import StepListener  # noqa
+from . import modifiers  # noqa
+from .modifiers import ModifierManager  # noqa
 from .exceptions import FatalTraCIError, TraCIException  # noqa
 from . import _inductionloop, _lanearea, _multientryexit, _trafficlight  # noqa
 from . import _variablespeedsign, _meandata  # noqa

@@ -1,0 +1,18 @@
+ Retrying in 1 seconds
+base 2fi_0=11.11 1si_0=13.89
+after rain: 2fi_0=8.888 1si_0=11.112
+rain+policeman: 2fi_0=6.000 active=['policeman', 'rain']
+rain+policeman+fog(-2.5): 2fi_0=6.000
+rain+policeman+fog(-4.0): 2fi_0=4.888 baseline=11.11
+lane halt_over_floor=0.00
+lane floor_after_halt=5.00
+lane restored=11.11
+horiz clamped positive=0.0001 (base=55.56)
+horiz restored=55.56
+1fi_0 base disallowed=['cable_car', 'rail_fast', 'rail_urban', 'subway']
+1fi_0 stacked disallowed=['bicycle', 'cable_car', 'motorcycle', 'rail_fast', 'rail_urban', 'subway', 'truck']
+t=2.0 2fi_0=4.888 1fi_0_disallowed=['bicycle', 'cable_car', 'motorcycle', 'rail_fast', 'rail_urban', 'subway']
+tempVeh factor=0.70
+t=3.0 after policeman expiry + fog removal: 2fi_0=8.888
+t=5.0 tempVeh active=False
+removed_rain=2 2fi_0=11.11 1si_0=13.89 1fi_0_disallowed=['cable_car', 'rail_fast', 'rail_urban', 'subway'] remaining=0
