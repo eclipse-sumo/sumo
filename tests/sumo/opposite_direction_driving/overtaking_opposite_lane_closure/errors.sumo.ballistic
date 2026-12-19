@@ -1,0 +1,2 @@
+Warning: Vehicle 'ego' performs emergency braking on lane 'VODUGES_beg_0' with decel=9.00, wished=4.50, severity=1.00, time=5.60.
+Warning: Vehicle 'ego' performs emergency stop at the end of lane 'VODUGES_beg_0' because the next opposite lane does not permit this vehicle class (decel=-17.20, offset=1.28), time=5.60.

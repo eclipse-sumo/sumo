@@ -1,0 +1,7 @@
+<additional>
+    <rerouter id="closeOppositeLane" edges="N2E">
+        <interval begin="5.6" end="8">
+            <closingLaneReroute id="-VODUGES_end_0" disallow="passenger"/>
+        </interval>
+    </rerouter>
+</additional>
