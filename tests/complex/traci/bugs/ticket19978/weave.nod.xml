@@ -1,0 +1,6 @@
+<nodes>
+    <node id="start" x="0" y="0"/>
+    <node id="weave" x="1000" y="0" type="priority"/>
+    <node id="merge" x="1120" y="0" type="priority"/>
+    <node id="end" x="2320" y="0"/>
+</nodes>

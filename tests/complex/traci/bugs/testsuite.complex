@@ -163,3 +163,6 @@ ticket16721
 
 # a context subscription to the id list (or count) must only return the vehicles in the context
 ticket3473
+
+# anticipate a slow downstream lane before reaching the junction
+ticket19978

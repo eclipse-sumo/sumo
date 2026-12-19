@@ -1,0 +1,6 @@
+<connections>
+    <connection from="approach" to="middle" fromLane="0" toLane="0"/>
+    <connection from="approach" to="middle" fromLane="1" toLane="1"/>
+    <connection from="middle" to="downstream" fromLane="0" toLane="0"/>
+    <connection from="middle" to="downstream" fromLane="1" toLane="1"/>
+</connections>
