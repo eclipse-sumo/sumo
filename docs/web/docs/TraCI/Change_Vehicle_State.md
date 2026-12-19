@@ -137,7 +137,7 @@ After the vehicle has successfully performed the lane change(s) it will remain o
 
 |         byte          |       integer        |        byte         |             double              |        byte         |              double              |        byte         |       double        |        byte         |   double   |        byte         |  double  |              byte              |        string        |
 | :-------------------: | :------------------: | :-----------------: | :-----------------------------: | :-----------------: | :------------------------------: | :-----------------: | :-----------------: | :-----------------: | :--------: | :-----------------: | :------: | :----------------------------: | :------------------: |
-| value type *compound* | item number (4 or 5) | value type *double* | Adapted time headway in seconds | value type *double* | Adapted space headway in seconds | value type *double* | Duration in seconds | value type *double* | changeRate | value type *double* | maxDecel | value type *string* (optional) | reference vehicle ID |
+| value type *compound* | item number (5 or 6) | value type *double* | Adapted time headway in seconds | value type *double* | Adapted space headway in seconds | value type *double* | Duration in seconds | value type *double* | changeRate | value type *double* | maxDecel | value type *string* (optional) | reference vehicle ID |
 
 This command induces a temporary increase of the vehicles desired time
 headway (car-following parameter tau) and specifies a minimal space
@@ -145,14 +145,8 @@ headway to keep, as well. The execution is separated into an adaptation
 phase, where the headways are gradually altered at the specified rate.
 As soon as the desired headways are established they are kept for the
 specified duration. Afterwards they are reset to the original value.
-Deactivation of the control can be achieved by sending
-newHeadway=duration=maxDecel=-1. The desired time headway of the vehicle
-is left unchanged if a value of -1 is send at the corresponding
-position. If -1 is sent for duration, the largest possible time is set.
-If -1 is sent for the maxDecel, no limitation of the induced braking
-rate is applied. If the optional reference vehicle ID is specified, the
-method does not use the current leader as a reference for the gap
-creation but the specified vehicle.
+
+Use `INVALID_DOUBLE_VALUE` or `-1` for the time headway to retain the vehicle's current value, for the duration to maintain the gap without a time limit, or for `maxDecel` to use the car-following model's braking limit. To deactivate gap control, call `deactivateGapControl` or send one of these values for each of the five double fields. If you supply the optional reference vehicle ID when creating a gap, gap control follows that vehicle.
 
 !!! note
     When using the Euler integration method, the time headway control does not work properly for low speeds.
