@@ -36,6 +36,7 @@
 #include <microsim/MSVehicleControl.h>
 #include <microsim/devices/MSTransportableDevice.h>
 #include <microsim/transportables/MSTransportableControl.h>
+#include <microsim/transportables/MSPModel.h>
 #include <microsim/transportables/MSPerson.h>
 #include <microsim/transportables/MSStageDriving.h>
 #include <microsim/transportables/MSStageTrip.h>
@@ -380,7 +381,19 @@ MSTransportable::setSpeed(double speed) {
 bool
 MSTransportable::replaceRoute(ConstMSRoutePtr newRoute, const std::string& /* info */, bool /* onInit */, int /* offset */, bool /* addRouteStops */, bool /* removeStops */, std::string* /* msgReturn */) {
     if (isPerson()) {
-        static_cast<MSPerson*>(this)->replaceWalk(newRoute->getEdges(), getPositionOnLane(), 0, 1);
+        MSPerson* const person = static_cast<MSPerson*>(this);
+        const MSEdge* const currentEdge = getEdge();
+        const ConstMSEdgeVector& route = newRoute->getEdges();
+        if (getCurrentStageType() == MSStageType::WALKING && currentEdge != nullptr
+                && route.size() > 1 && route.front() != currentEdge
+                && MSNet::getInstance()->getPersonControl().getMovementModel()->usingShortcuts()) {
+            // JuPedSim keeps the agent's position and skips the departure edge when adding waypoints.
+            ConstMSEdgeVector walk{currentEdge};
+            walk.insert(walk.end(), route.begin(), route.end());
+            person->replaceWalk(walk, getPositionOnLane(), 0, 1);
+        } else {
+            person->replaceWalk(route, getPositionOnLane(), 0, 1);
+        }
         return true;
     }
     return false;

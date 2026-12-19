@@ -1,0 +1,10 @@
+<additional>
+    <poly id="jps.walkable_area_0" type="jupedsim.walkable_area" color="179,217,255" fill="1" layer="1.00" shape="-71.720000,144.260000 -90.300000,-20.850000 55.720000,-136.830000 118.340000,-131.020000 197.900000,-99.490000 116.630000,58.250000 82.600000,80.080000 48.090000,80.460000 -71.720000,244.260000"/>
+    <poly id="jps.walkable_area_1" type="jupedsim.walkable_area" color="179,217,255" fill="1" layer="1.00" shape="-163.342255,32.620788 -17.596513,20.276203 -18.791151,31.426150 -176.881477,47.354647 -163.342255,32.620788"/>
+    <route id="replacement" edges="E2 E3"/>
+    <rerouter id="rerouter" edges="E4" pos="2.5" radius="1.5">
+        <interval begin="0" end="300">
+            <routeProbReroute id="replacement" probability="1"/>
+        </interval>
+    </rerouter>
+</additional>
