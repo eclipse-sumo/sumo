@@ -25,6 +25,9 @@ tlProgramOnline
 # route files must be rewound when loading state to ensure that all vehicles will be present
 reset_routeFiles
 
+# replay directly controlled signals and retain inactive online programs
+online_signal_replay
+
 # load persons but do not include them in the state
 persons
 
