@@ -555,6 +555,18 @@ TraCIAPI::EdgeScope::getElectricityConsumption(const std::string& edgeID) const 
     return getDouble(libsumo::VAR_ELECTRICITYCONSUMPTION, edgeID);
 }
 
+int
+TraCIAPI::EdgeScope::getLastStepPedestrianNumber(const std::string& edgeID) const {
+    return getInt(libsumo::LAST_STEP_PEDESTRIAN_NUMBER, edgeID);
+}
+
+
+double
+TraCIAPI::EdgeScope::getLastStepPedestrianMeanSpeed(const std::string& edgeID) const {
+    return getDouble(libsumo::LAST_STEP_PEDESTRIAN_MEAN_SPEED, edgeID);
+}
+
+
 double
 TraCIAPI::EdgeScope::getLastStepMeanSpeed(const std::string& edgeID) const {
     return getDouble(libsumo::LAST_STEP_MEAN_SPEED, edgeID);
@@ -960,6 +972,18 @@ double
 TraCIAPI::LaneScope::getElectricityConsumption(const std::string& laneID) const {
     return getDouble(libsumo::VAR_ELECTRICITYCONSUMPTION, laneID);
 }
+
+int
+TraCIAPI::LaneScope::getLastStepPedestrianNumber(const std::string& laneID) const {
+    return getInt(libsumo::LAST_STEP_PEDESTRIAN_NUMBER, laneID);
+}
+
+
+double
+TraCIAPI::LaneScope::getLastStepPedestrianMeanSpeed(const std::string& laneID) const {
+    return getDouble(libsumo::LAST_STEP_PEDESTRIAN_MEAN_SPEED, laneID);
+}
+
 
 double
 TraCIAPI::LaneScope::getLastStepMeanSpeed(const std::string& laneID) const {
