@@ -35,6 +35,8 @@ with this name will be overwritten, the destination folder must exist.
 
 ## Generated Output
 
+See [matching snapshots with output and the GUI](../SaveAndLoad.md#matching-snapshots-with-output-and-the-gui) for the time labels used by microscopic simulation output.
+
 The network dump is a xml-file containing for each time step every edge
 of the network with every lane of this edge with all vehicles on this
 lane. For each vehicle, its name, speed and position on its respective
