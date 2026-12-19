@@ -46,6 +46,7 @@ class MSVehicleDevice;
 class MSEdgeWeightsStorage;
 class MSChargingStation;
 class StoppingPlaceMemory;
+struct BoundedPublicTransportSchedule;
 
 
 // ===========================================================================
@@ -644,7 +645,7 @@ public:
     //@{
 
     /// Saves the (common) state of a vehicle
-    virtual void saveState(OutputDevice& out);
+    virtual void saveState(OutputDevice& out, bool saveSchedule = false);
 
     //@}
 
@@ -729,8 +730,14 @@ public:
      *  since it is not allowed to call virtual functions from a constructor
      *
      * @param[in] ignoreStopErrors whether invalid stops trigger a warning only
+     * @param[in] initialRoute whether the vehicle is being loaded from a route file
      */
-    void addStops(const bool ignoreStopErrors, MSRouteIterator* searchStart = nullptr, bool addRouteStops = true);
+    void addStops(const bool ignoreStopErrors, MSRouteIterator* searchStart = nullptr, bool addRouteStops = true,
+                  bool initialRoute = false);
+
+    const BoundedPublicTransportSchedule* getBoundedSchedule() const {
+        return myBoundedSchedule.get();
+    }
 
     /// @brief check whether all stop.edge MSRouteIterators are valid and in order
     bool haveValidStopEdges(bool silent = false) const;
@@ -1130,6 +1137,12 @@ protected:
 
     /// @brief The vehicle's list of stops
     std::list<MSStop> myStops;
+
+    bool addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& errorMsg, SUMOTime untilOffset,
+                 MSRouteIterator* searchStart, bool fromRouteStart);
+
+    /// @brief The published stop plan of a public transport trip with route edge bounds
+    std::unique_ptr<BoundedPublicTransportSchedule> myBoundedSchedule;
 
     /// @brief The list of stops that the vehicle has already reached
     StopParVector myPastStops;

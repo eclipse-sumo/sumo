@@ -395,6 +395,8 @@ Determines the edge along the vehicles route where the vehicle leaves the networ
 - integer index `≥0` and `<routeLength`: The vehicle is inserted at the given index
 - "`random`": A random index along the route is used.
 
+For an individual public transport `<vehicle>` with a fixed route and a `line`, [`departEdge`](#departedge) and `arrivalEdge` limit the stops it serves and advertises to passengers. On a repeating route, each visit to a stop is evaluated at its own route index.
+
 !!! note
     The attribute `arrivalEdge` is ignored for `<trip>`s and for `<flow>` that do not use attribute `route` and do not define the child element `<route>`.
 
