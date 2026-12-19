@@ -29,11 +29,11 @@ import sumolib  # noqa
 
 
 def parse_args():
-    USAGE = "Usage: " + sys.argv[0] + " -n <net> <options>"
-    ap = sumolib.options.ArgumentParser(usage=USAGE)
-    ap.add_argument("-n", "--net-file", category="input", type=ap.net_file,
+    usage = "%(prog)s -n <net> -o <output> [options]"
+    ap = sumolib.options.ArgumentParser(usage=usage)
+    ap.add_argument("-n", "--net-file", required=True, category="input", type=ap.net_file,
                     dest="netFile", help="The .net.xml file to convert")
-    ap.add_argument("-o", "--output-file", category="output", type=ap.file,
+    ap.add_argument("-o", "--output-file", required=True, category="output", type=ap.file,
                     dest="outFile", help="The KML output file name")
     ap.add_argument("-l", "--lanes", action="store_true", default=False,
                     help="Export lane geometries instead of edge geometries")
@@ -43,12 +43,7 @@ def parse_args():
     ap.add_argument("--internal-color", category="input", dest="iColor",
                     default="5f0000ff", help="Color for internal edges")
 
-    options = ap.parse_args()
-    if not options.netFile:
-        print("Missing arguments")
-        ap.print_help()
-        exit()
-    return options
+    return ap.parse_args()
 
 
 if __name__ == "__main__":
