@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14T23:30:35.466894+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c1429
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <railway>
+        <railway.geometry.straighten value="true"/>
+    </railway>
+
+    <report>
+        <verbose value="true"/>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="-100.00,-200.00,200.00,0.00" origBoundary="-100.00,-200.00,200.00,0.00" projParameter="!"/>
+
+    <edge id=":h0_0" function="internal">
+        <lane id=":h0_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="-0.00,0.00 -0.00,0.00"/>
+    </edge>
+    <edge id=":h1_0" function="internal" bidi=":h1_1">
+        <lane id=":h1_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="33.33,0.00 33.33,0.00"/>
+    </edge>
+    <edge id=":h1_1" function="internal" bidi=":h1_0">
+        <lane id=":h1_1_0" index="0" allow="rail" speed="13.89" length="0.10" shape="33.33,0.00 33.33,0.00"/>
+    </edge>
+    <edge id=":h2_0" function="internal" bidi=":h2_1">
+        <lane id=":h2_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="66.67,0.00 66.67,0.00"/>
+    </edge>
+    <edge id=":h2_1" function="internal" bidi=":h2_0">
+        <lane id=":h2_1_0" index="0" allow="rail" speed="13.89" length="0.10" shape="66.67,0.00 66.67,0.00"/>
+    </edge>
+    <edge id=":h3_0" function="internal" bidi=":h3_1">
+        <lane id=":h3_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="100.00,0.00 100.00,0.00"/>
+    </edge>
+    <edge id=":h3_1" function="internal" bidi=":h3_0">
+        <lane id=":h3_1_0" index="0" allow="rail" speed="13.89" length="0.10" shape="100.00,0.00 100.00,0.00"/>
+    </edge>
+    <edge id=":h4_0" function="internal">
+        <lane id=":h4_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="200.00,0.00 200.00,0.00"/>
+    </edge>
+    <edge id=":u1_0" function="internal">
+        <lane id=":u1_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="-66.67,-100.00 -66.67,-100.00"/>
+    </edge>
+    <edge id=":u2_0" function="internal">
+        <lane id=":u2_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="-33.33,-100.00 -33.33,-100.00"/>
+    </edge>
+    <edge id=":u3_0" function="internal">
+        <lane id=":u3_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="0.00,-100.00 0.00,-100.00"/>
+    </edge>
+
+    <edge id="-de0" from="d1" to="d0" priority="-1">
+        <lane id="-de0_0" index="0" allow="rail" speed="13.89" length="100.00" shape="100.00,-198.40 0.00,-198.40"/>
+    </edge>
+    <edge id="-he0" from="h1" to="h0" priority="-1" spreadType="center" bidi="he0">
+        <lane id="-he0_0" index="0" allow="rail" speed="13.89" length="33.33" shape="33.33,0.00 -0.00,0.00"/>
+    </edge>
+    <edge id="-he1" from="h2" to="h1" priority="-1" spreadType="center" bidi="he1">
+        <lane id="-he1_0" index="0" allow="rail" speed="13.89" length="33.34" shape="66.67,0.00 33.33,0.00"/>
+    </edge>
+    <edge id="-he2" from="h3" to="h2" priority="-1" spreadType="center" bidi="he2">
+        <lane id="-he2_0" index="0" allow="rail" speed="13.89" length="33.33" shape="100.00,0.00 66.67,0.00"/>
+    </edge>
+    <edge id="-he3" from="h4" to="h3" priority="-1" spreadType="center" bidi="he3">
+        <lane id="-he3_0" index="0" allow="rail" speed="13.89" length="100.00" shape="200.00,0.00 100.00,0.00"/>
+    </edge>
+    <edge id="de0" from="d0" to="d1" priority="-1">
+        <lane id="de0_0" index="0" allow="rail" speed="13.89" length="100.00" shape="0.00,-201.60 100.00,-201.60"/>
+    </edge>
+    <edge id="he0" from="h0" to="h1" priority="-1" spreadType="center" bidi="-he0">
+        <lane id="he0_0" index="0" allow="rail" speed="13.89" length="33.33" shape="-0.00,0.00 33.33,0.00"/>
+    </edge>
+    <edge id="he1" from="h1" to="h2" priority="-1" spreadType="center" bidi="-he1">
+        <lane id="he1_0" index="0" allow="rail" speed="13.89" length="33.34" shape="33.33,0.00 66.67,0.00"/>
+    </edge>
+    <edge id="he2" from="h2" to="h3" priority="-1" spreadType="center" bidi="-he2">
+        <lane id="he2_0" index="0" allow="rail" speed="13.89" length="33.33" shape="66.67,0.00 100.00,0.00"/>
+    </edge>
+    <edge id="he3" from="h3" to="h4" priority="-1" spreadType="center" bidi="-he3">
+        <lane id="he3_0" index="0" allow="rail" speed="13.89" length="100.00" shape="100.00,0.00 200.00,0.00"/>
+    </edge>
+    <edge id="ue0" from="u0" to="u1" priority="-1" spreadType="center">
+        <lane id="ue0_0" index="0" allow="rail" speed="13.89" length="33.33" shape="-100.00,-100.00 -66.67,-100.00"/>
+    </edge>
+    <edge id="ue1" from="u1" to="u2" priority="-1" spreadType="center">
+        <lane id="ue1_0" index="0" allow="rail" speed="13.89" length="33.34" shape="-66.67,-100.00 -33.33,-100.00"/>
+    </edge>
+    <edge id="ue2" from="u2" to="u3" priority="-1" spreadType="center">
+        <lane id="ue2_0" index="0" allow="rail" speed="13.89" length="33.33" shape="-33.33,-100.00 0.00,-100.00"/>
+    </edge>
+    <edge id="ue3" from="u3" to="u4" priority="-1" spreadType="center">
+        <lane id="ue3_0" index="0" allow="rail" speed="13.89" length="100.00" shape="0.00,-100.00 100.00,-100.00"/>
+    </edge>
+
+    <junction id="d0" type="dead_end" x="0.00" y="-200.00" incLanes="-de0_0" intLanes="" shape="0.00,-200.00 0.00,-196.80 0.00,-200.00"/>
+    <junction id="d1" type="dead_end" x="100.00" y="-200.00" incLanes="de0_0" intLanes="" shape="100.00,-200.00 100.00,-203.20 100.00,-200.00"/>
+    <junction id="h0" type="priority" x="0.00" y="0.00" incLanes="-he0_0" intLanes=":h0_0_0" shape="-0.00,1.60 -0.00,-1.60 -0.00,1.60 -0.00,-1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="h1" type="priority" x="33.33" y="0.00" incLanes="-he1_0 he0_0" intLanes=":h1_0_0 :h1_1_0" shape="33.33,1.60 33.33,-1.60 33.33,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="h2" type="priority" x="66.67" y="0.00" incLanes="-he2_0 he1_0" intLanes=":h2_0_0 :h2_1_0" shape="66.67,1.60 66.67,-1.60 66.67,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="h3" type="priority" x="100.00" y="0.00" incLanes="-he3_0 he2_0" intLanes=":h3_0_0 :h3_1_0" shape="100.00,1.60 100.00,-1.60 100.00,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="h4" type="priority" x="200.00" y="0.00" incLanes="he3_0" intLanes=":h4_0_0" shape="200.00,-1.60 200.00,1.60 200.00,-1.60 200.00,1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="u0" type="dead_end" x="-100.00" y="-100.00" incLanes="" intLanes="" shape="-100.00,-98.40 -100.00,-101.60"/>
+    <junction id="u1" type="priority" x="-66.67" y="-100.00" incLanes="ue0_0" intLanes=":u1_0_0" shape="-66.67,-98.40 -66.67,-101.60 -66.67,-98.40">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="u2" type="priority" x="-33.33" y="-100.00" incLanes="ue1_0" intLanes=":u2_0_0" shape="-33.33,-98.40 -33.33,-101.60 -33.33,-98.40">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="u3" type="priority" x="0.00" y="-100.00" incLanes="ue2_0" intLanes=":u3_0_0" shape="0.00,-98.40 0.00,-101.60 0.00,-98.40">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="u4" type="dead_end" x="100.00" y="-100.00" incLanes="ue3_0" intLanes="" shape="100.00,-101.60 100.00,-98.40"/>
+
+    <connection from="-he0" to="he0" fromLane="0" toLane="0" speed="0.10" via=":h0_0_0" dir="t" state="M"/>
+    <connection from="-he1" to="-he0" fromLane="0" toLane="0" via=":h1_0_0" dir="s" state="M"/>
+    <connection from="-he2" to="-he1" fromLane="0" toLane="0" via=":h2_0_0" dir="s" state="M"/>
+    <connection from="-he3" to="-he2" fromLane="0" toLane="0" via=":h3_0_0" dir="s" state="M"/>
+    <connection from="he0" to="he1" fromLane="0" toLane="0" via=":h1_1_0" dir="s" state="M"/>
+    <connection from="he1" to="he2" fromLane="0" toLane="0" via=":h2_1_0" dir="s" state="M"/>
+    <connection from="he2" to="he3" fromLane="0" toLane="0" via=":h3_1_0" dir="s" state="M"/>
+    <connection from="he3" to="-he3" fromLane="0" toLane="0" speed="0.10" via=":h4_0_0" dir="t" state="M"/>
+    <connection from="ue0" to="ue1" fromLane="0" toLane="0" via=":u1_0_0" dir="s" state="M"/>
+    <connection from="ue1" to="ue2" fromLane="0" toLane="0" via=":u2_0_0" dir="s" state="M"/>
+    <connection from="ue2" to="ue3" fromLane="0" toLane="0" via=":u3_0_0" dir="s" state="M"/>
+
+    <connection from=":h0_0" to="he0" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":h1_0" to="-he0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":h1_1" to="he1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":h2_0" to="-he1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":h2_1" to="he2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":h3_0" to="-he2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":h3_1" to="he3" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":h4_0" to="-he3" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":u1_0" to="ue1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":u2_0" to="ue2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":u3_0" to="ue3" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="te0" from="t0" to="t1" allow="rail" spreadType="center"/>
+    <edge id="te1" from="t1" to="t2" allow="rail" spreadType="center"/>
+    <edge id="te2" from="t2" to="t0" allow="rail" spreadType="center"/>
+</edges>

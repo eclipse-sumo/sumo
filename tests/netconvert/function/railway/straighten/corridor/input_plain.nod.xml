@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <!-- Multi-kink bidirectional corridor between switches s1 and s2 with rail signals -->
+    <node id="s0" x="-50" y="0"/>
+    <node id="s1" x="0" y="0"/>
+    <node id="sig1" x="40" y="80" type="rail_signal"/>
+    <node id="sig2" x="80" y="-80" type="rail_signal"/>
+    <node id="sig3" x="140" y="80" type="rail_signal"/>
+    <node id="s2" x="200" y="0"/>
+    <node id="s3" x="250" y="0"/>
+
+    <!-- Switchback where stopping at intermediate non-kink nodes would create secondary kinks -->
+    <node id="a0" x="0" y="-100"/>
+    <node id="a1" x="100" y="-100"/>
+    <node id="a2" x="90" y="-80"/>
+    <node id="a3" x="20" y="-90"/>
+    <node id="a4" x="10" y="-80"/>
+    <node id="a5" x="200" y="-80"/>
+
+    <!-- Curved inner edge geometry without explicit length -->
+    <node id="c0" x="0" y="-200"/>
+    <node id="c1" x="50" y="-100"/>
+    <node id="c2" x="100" y="-200"/>
+</nodes>
