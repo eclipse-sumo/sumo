@@ -44,6 +44,8 @@ except ImportError:
 from .statistics import Statistics, geh, uMax, uMin, round  # noqa
 
 PRACTICAL_INFINITY = 1e400
+# Seconds corresponding to the native SUMOTime_MAX in milliseconds.
+SUMO_TIME_MAX = (2 ** 63 - 1 - 1000) / 1000.
 _BLACKLIST = type, ModuleType, FunctionType
 
 
@@ -301,6 +303,8 @@ def euclidean(a, b):
 
 
 def humanReadableTime(seconds):
+    if seconds == SUMO_TIME_MAX:
+        return "max"
     result = ""
     sign = '-' if seconds < 0 else ''
     seconds = abs(seconds)
@@ -322,6 +326,8 @@ SPECIAL_TIME_STRINGS = ["triggered", "containerTriggered", "split", "begin"]
 
 
 def parseTime(t, factor=1):
+    if t == "max":
+        return SUMO_TIME_MAX * factor
     try:
         return float(t) * factor
     except ValueError:

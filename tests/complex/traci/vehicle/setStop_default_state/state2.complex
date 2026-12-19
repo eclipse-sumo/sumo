@@ -32,13 +32,13 @@
     <route id="!v!var#1" state="0" edges="A1B1 B1C1 C1D1"/>
     <delay number="1" begin="1" end="0" depart="0.00" time="0.00" speedFactor="1.06" decel="4.50"/>
     <vType id="car" sigma="0"/>
-    <vehicle id="v" type="car" depart="0.00" departSpeed="avg" route="!v!var#1" distance="100.00 1" speedFactor="1.0600" reroute="1" state="262162 0 1 5.10 0 0.74 99000 1 9223372036854684760 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="1.00 5.40 0.00" speed="0.00 0.00" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
-        <stop lane="B1C1_0" startPos="0.90" endPos="1.00" duration="9223372036854684.76" started="10.00"/>
+    <vehicle id="v" type="car" depart="0.00" departSpeed="avg" route="!v!var#1" distance="100.00 1" speedFactor="1.0600" reroute="1" state="262162 0 1 5.10 0 0.74 99000 1 9223372036854774807 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="1.00 5.40 0.00" speed="0.00 0.00" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+        <stop lane="B1C1_0" startPos="0.90" endPos="1.00" duration="max" started="10.00"/>
         <device id="routing_v" state="0 0"/>
     </vehicle>
     <lane id=":C1_13_0">
         <link to="C1D1_0">
-            <approaching id="v" arrivalTime="-9223372036854753975" arrivalSpeed="7.46" departSpeed="7.46" request="1" arrivalSpeedBraking="0.00" waitingTime="0" distance="99.00"/>
+            <approaching id="v" arrivalTime="9223372036854774807" arrivalSpeed="7.46" departSpeed="7.46" request="1" arrivalSpeedBraking="0.00" waitingTime="0" distance="99.00"/>
         </link>
     </lane>
     <lane id="B1C1_0">

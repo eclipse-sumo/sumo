@@ -19,6 +19,7 @@
 from __future__ import print_function
 import os
 import sys
+import xml.etree.ElementTree as ET
 
 if "SUMO_HOME" in os.environ:
     sys.path.append(os.path.join(os.environ["SUMO_HOME"], "tools"))
@@ -32,6 +33,7 @@ traci.start([sumoBinary,
              "-n", "input_net4.net.xml",
              "-r", "input_routes.rou.xml",
              "--stop-output", "stopinfos.xml",
+             "--xml-validation", "always",
              "--no-step-log",
              ] + sys.argv[1:])
 
@@ -40,9 +42,18 @@ vehID = "v"
 traci.simulationStep()
 traci.vehicle.setStop(vehID, "B1C1")
 traci.simulation.saveState("state.xml")
-traci.simulation.loadState("state.xml")
+# Releases through 1.29 wrote this duration as decimal seconds.
+legacy = ET.parse("state.xml")
+stop = legacy.find(".//vehicle/stop")
+assert stop.get("duration") == "max"
+stop.set("duration", "9223372036854774.807")
+legacy.write("legacy.xml", encoding="utf-8")
+traci.simulation.loadState("legacy.xml")
 while traci.simulation.getTime() < 100:
     traci.simulationStep()
 traci.simulation.saveState("state2.xml")
+traci.simulation.loadState("state2.xml")
+traci.simulation.saveState("reloaded.xml")
+assert ET.parse("reloaded.xml").find(".//vehicle/stop").get("duration") == "max"
 
 traci.close()

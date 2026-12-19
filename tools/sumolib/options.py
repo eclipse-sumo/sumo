@@ -63,7 +63,7 @@ class ConfigurationReader(handler.ContentHandler):
             elif attrs["type"] == "TIME":
                 oType = ArgumentParser.time
                 if attrs["value"]:
-                    default = float(attrs["value"])
+                    default = oType(attrs["value"])
             elif attrs["type"] == "FLOAT":
                 oType = float
                 if attrs["value"]:
