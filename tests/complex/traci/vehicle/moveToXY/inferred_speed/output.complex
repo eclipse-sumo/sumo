@@ -1,0 +1,21 @@
+Ballistic=False, step=1 s
+Accelerate: speed=4.50, acceleration=0.50
+Decelerate: speed=4.50, acceleration=-0.50
+Stop during step: speed=0.25, acceleration=-0.75
+Stationary: speed=0.00, acceleration=-0.50
+Explicit speed: speed=4.75, acceleration=0.75
+Off-road: speed=4.50, acceleration=0.50
+Ballistic=True, step=1 s
+Accelerate: speed=5.00, acceleration=1.00
+Decelerate: speed=4.00, acceleration=-1.00
+Stop during step: speed=0.00, acceleration=-1.00
+Stationary: speed=0.00, acceleration=-0.50
+Explicit speed: speed=4.75, acceleration=0.75
+Off-road: speed=5.00, acceleration=1.00
+Ballistic=True, step=0.25 s
+Accelerate: speed=5.00, acceleration=4.00
+Decelerate: speed=4.00, acceleration=-4.00
+Stop during step: speed=0.00, acceleration=-4.00
+Stationary: speed=0.00, acceleration=-2.00
+Explicit speed: speed=4.75, acceleration=3.00
+Off-road: speed=5.00, acceleration=4.00
