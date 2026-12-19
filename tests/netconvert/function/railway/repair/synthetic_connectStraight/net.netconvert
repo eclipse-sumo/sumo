@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-04-29 10:36:55 by Eclipse SUMO netconvert Version v1_22_0+1806-33294317c71
+<!-- generated on 2026-12-06T17:04:43.212529+00:00 by Eclipse SUMO netconvert v1_29_0+0066-d12a6eb93b49
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -27,19 +27,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-turnarounds value="true"/>
-        <junctions.corner-detail value="5"/>
         <junctions.limit-turn-speed value="-1.00"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <railway>
         <railway.topology.repair value="true"/>
@@ -58,6 +51,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <location netOffset="0.00,0.00" convBoundary="-141.99,-267.85,409.02,87.76" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!"/>
 
+    <edge id=":gneJ0_0" function="internal">
+        <lane id=":gneJ0_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="-32.69,50.63 -32.69,50.63"/>
+    </edge>
     <edge id=":gneJ1_0" function="internal" bidi=":gneJ1_1">
         <lane id=":gneJ1_0_0" index="0" allow="rail" speed="27.78" length="0.30" shape="42.96,52.04 42.66,52.04"/>
     </edge>
@@ -75,6 +71,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
     <edge id=":gneJ11_1" function="internal" bidi=":gneJ11_0">
         <lane id=":gneJ11_1_0" index="0" allow="rail" speed="27.78" length="0.26" shape="208.71,-66.55 208.97,-66.55"/>
+    </edge>
+    <edge id=":gneJ12_0" function="internal">
+        <lane id=":gneJ12_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="277.32,-67.42 277.32,-67.42"/>
     </edge>
     <edge id=":gneJ14_0" function="internal">
         <lane id=":gneJ14_0_0" index="0" allow="rail" speed="27.78" length="0.95" shape="-7.99,-34.60 -8.22,-34.45 -8.40,-34.37 -8.59,-34.34 -8.87,-34.33"/>
@@ -103,6 +102,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <edge id=":gneJ20_2" function="internal" bidi=":gneJ20_0">
         <lane id=":gneJ20_2_0" index="0" allow="rail" speed="27.78" length="8.20" shape="133.05,-148.68 134.90,-150.29 136.22,-151.48 137.69,-152.21 140.01,-152.45"/>
     </edge>
+    <edge id=":gneJ21_0" function="internal">
+        <lane id=":gneJ21_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="269.43,-151.66 269.43,-151.66"/>
+    </edge>
     <edge id=":gneJ22_0" function="internal" bidi=":gneJ22_1">
         <lane id=":gneJ22_0_0" index="0" allow="rail" speed="27.78" length="1.06" shape="86.02,-112.44 85.77,-112.26 85.57,-112.16 85.36,-112.12 85.05,-112.11"/>
     </edge>
@@ -114,6 +116,18 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
     <edge id=":gneJ23_1" function="internal" bidi=":gneJ23_0">
         <lane id=":gneJ23_1_0" index="0" allow="rail" speed="27.78" length="0.30" shape="-7.01,-112.11 -6.71,-112.11"/>
+    </edge>
+    <edge id=":gneJ24_0" function="internal">
+        <lane id=":gneJ24_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="-68.85,-112.38 -68.85,-112.38"/>
+    </edge>
+    <edge id=":gneJ25_0" function="internal">
+        <lane id=":gneJ25_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="329.50,81.85 329.50,81.85"/>
+    </edge>
+    <edge id=":gneJ26_0" function="internal">
+        <lane id=":gneJ26_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="323.35,37.21 323.35,37.21"/>
+    </edge>
+    <edge id=":gneJ28_0" function="internal">
+        <lane id=":gneJ28_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="-141.99,23.26 -141.99,23.26"/>
     </edge>
     <edge id=":gneJ3_0" function="internal" bidi=":gneJ3_1">
         <lane id=":gneJ3_0_0" index="0" allow="rail" speed="27.78" length="10.67" shape="199.89,53.77 189.22,53.69"/>
@@ -306,7 +320,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="gneE9_0" index="0" allow="rail" speed="27.78" length="83.46" shape="208.71,-66.55 125.26,-67.71"/>
     </edge>
 
-    <junction id="gneJ0" type="dead_end" x="-32.69" y="50.63" incLanes="-buffer1_0" intLanes="" shape="-32.72,52.23 -32.66,49.03 -32.72,52.23 -32.66,49.03"/>
+    <junction id="gneJ0" type="priority" x="-32.69" y="50.63" incLanes="-buffer1_0" intLanes=":gneJ0_0_0" shape="-32.72,52.23 -32.66,49.03 -32.72,52.23 -32.66,49.03">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
     <junction id="gneJ1" type="priority" x="42.81" y="52.04" incLanes="-gneE1_0 buffer1_0" intLanes=":gneJ1_0_0 :gneJ1_1_0" shape="42.94,53.64 42.98,50.44 42.69,50.44 42.63,53.64">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
@@ -319,7 +335,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="gneJ12" type="dead_end" x="277.32" y="-67.42" incLanes="-gneE10_0" intLanes="" shape="277.30,-69.02 277.34,-65.82 277.30,-69.02 277.34,-65.82"/>
+    <junction id="gneJ12" type="priority" x="277.32" y="-67.42" incLanes="-gneE10_0" intLanes=":gneJ12_0_0" shape="277.30,-69.02 277.34,-65.82 277.30,-69.02 277.34,-65.82">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
     <junction id="gneJ14" type="priority" x="-8.39" y="-34.33" incLanes="gneE11_0" intLanes=":gneJ14_0_0" shape="-7.11,-33.26 -8.87,-35.93 -8.88,-32.73 -8.18,-32.75 -7.94,-32.80 -7.70,-32.90 -7.44,-33.04">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
@@ -339,7 +357,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="100" cont="0"/>
         <request index="2" response="010" foes="010" cont="0"/>
     </junction>
-    <junction id="gneJ21" type="dead_end" x="269.43" y="-151.66" incLanes="gneE15_0" intLanes="" shape="269.44,-153.26 269.42,-150.06 269.44,-153.26 269.42,-150.06"/>
+    <junction id="gneJ21" type="priority" x="269.43" y="-151.66" incLanes="gneE15_0" intLanes=":gneJ21_0_0" shape="269.44,-153.26 269.42,-150.06 269.44,-153.26 269.42,-150.06">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
     <junction id="gneJ22" type="priority" x="85.59" y="-112.11" incLanes="gneE16_0 gneE19_0" intLanes=":gneJ22_0_0 :gneJ22_1_0" shape="87.00,-111.18 85.05,-113.71 85.05,-110.51 85.83,-110.54 86.10,-110.61 86.36,-110.72 86.64,-110.91">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
@@ -348,10 +368,18 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="gneJ24" type="dead_end" x="-68.85" y="-112.38" incLanes="buffer3_0" intLanes="" shape="-68.86,-110.78 -68.84,-113.98 -68.86,-110.78 -68.84,-113.98"/>
-    <junction id="gneJ25" type="dead_end" x="329.50" y="81.85" incLanes="gneE20_0" intLanes="" shape="330.06,80.35 328.94,83.35 330.06,80.35 328.94,83.35"/>
-    <junction id="gneJ26" type="dead_end" x="323.35" y="37.21" incLanes="gneE21_0" intLanes="" shape="322.94,35.66 323.76,38.76 322.94,35.66 323.76,38.76"/>
-    <junction id="gneJ28" type="dead_end" x="-141.99" y="23.26" incLanes="-gneE22_0" intLanes="" shape="-142.02,24.86 -141.96,21.66 -142.02,24.86 -141.96,21.66"/>
+    <junction id="gneJ24" type="priority" x="-68.85" y="-112.38" incLanes="buffer3_0" intLanes=":gneJ24_0_0" shape="-68.86,-110.78 -68.84,-113.98 -68.86,-110.78 -68.84,-113.98">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="gneJ25" type="priority" x="329.50" y="81.85" incLanes="gneE20_0" intLanes=":gneJ25_0_0" shape="330.06,80.35 328.94,83.35 330.06,80.35 328.94,83.35">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="gneJ26" type="priority" x="323.35" y="37.21" incLanes="gneE21_0" intLanes=":gneJ26_0_0" shape="322.94,35.66 323.76,38.76 322.94,35.66 323.76,38.76">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="gneJ28" type="priority" x="-141.99" y="23.26" incLanes="-gneE22_0" intLanes=":gneJ28_0_0" shape="-142.02,24.86 -141.96,21.66 -142.02,24.86 -141.96,21.66">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
     <junction id="gneJ29" type="dead_end" x="-141.24" y="6.58" incLanes="" intLanes="" shape="-141.25,8.18 -141.23,4.98"/>
     <junction id="gneJ3" type="priority" x="198.03" y="53.74" incLanes="gneE5_0 -gneE2_0 gneE6_0" intLanes=":gneJ3_0_0 :gneJ3_1_0 :gneJ3_2_0" shape="199.86,55.37 199.92,52.17 189.23,52.09 189.21,55.29 189.34,55.91 190.66,58.83 192.56,57.86 195.10,56.31 196.29,55.78 197.78,55.46">
         <request index="0" response="000" foes="100" cont="0"/>
@@ -394,13 +422,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
 
+    <connection from="-buffer1" to="buffer1" fromLane="0" toLane="0" speed="0.10" via=":gneJ0_0_0" dir="t" state="M"/>
     <connection from="-buffer3" to="gneE19" fromLane="0" toLane="0" via=":gneJ23_1_0" dir="s" state="M"/>
     <connection from="-gneE1" to="-buffer1" fromLane="0" toLane="0" via=":gneJ1_0_0" dir="s" state="M"/>
+    <connection from="-gneE10" to="gneE10" fromLane="0" toLane="0" speed="0.10" via=":gneJ12_0_0" dir="t" state="M"/>
     <connection from="-gneE15" to="gneE16" fromLane="0" toLane="0" via=":gneJ20_0_0" dir="s" state="M"/>
     <connection from="-gneE16" to="gneE15" fromLane="0" toLane="0" via=":gneJ20_2_0" dir="s" state="M"/>
     <connection from="-gneE2" to="-gneE5" fromLane="0" toLane="0" via=":gneJ3_1_0" dir="s" state="M"/>
     <connection from="-gneE20" to="gneE5" fromLane="0" toLane="0" via=":gneJ6_0_0" dir="s" state="M"/>
     <connection from="-gneE21" to="gneE5" fromLane="0" toLane="0" via=":gneJ6_1_0" dir="s" state="M"/>
+    <connection from="-gneE22" to="gneE22" fromLane="0" toLane="0" speed="0.10" via=":gneJ28_0_0" dir="t" state="M"/>
     <connection from="-gneE3" to="-gneE2" fromLane="0" toLane="0" via=":gneJ2_2_0" dir="s" state="M"/>
     <connection from="-gneE4" to="-gneE3" fromLane="0" toLane="0" via=":gneJ4_1_0" dir="s" state="M"/>
     <connection from="-gneE5" to="gneE21" fromLane="0" toLane="0" via=":gneJ6_2_0" dir="R" state="M"/>
@@ -408,16 +439,20 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="-gneE8" to="gneE11" fromLane="0" toLane="0" via=":gneJ9_0_0" dir="s" state="M"/>
     <connection from="-gneE9" to="-gneE10" fromLane="0" toLane="0" via=":gneJ11_1_0" dir="s" state="M"/>
     <connection from="buffer1" to="gneE1" fromLane="0" toLane="0" via=":gneJ1_1_0" dir="s" state="M"/>
+    <connection from="buffer3" to="-buffer3" fromLane="0" toLane="0" speed="0.10" via=":gneJ24_0_0" dir="t" state="M"/>
     <connection from="gneE1" to="-gneE2" fromLane="0" toLane="0" via=":gneJ2_3_0" dir="s" state="M"/>
     <connection from="gneE10" to="gneE9" fromLane="0" toLane="0" via=":gneJ11_0_0" dir="s" state="M"/>
     <connection from="gneE11" to="buffer2" fromLane="0" toLane="0" via=":gneJ14_0_0" dir="s" state="M"/>
     <connection from="gneE13" to="gneE14" fromLane="0" toLane="0" via=":gneJ19_0_0" dir="s" state="M"/>
     <connection from="gneE14" to="gneE15" fromLane="0" toLane="0" via=":gneJ20_1_0" dir="s" state="M"/>
+    <connection from="gneE15" to="-gneE15" fromLane="0" toLane="0" speed="0.10" via=":gneJ21_0_0" dir="t" state="M"/>
     <connection from="gneE16" to="gneE17" fromLane="0" toLane="0" via=":gneJ22_0_0" dir="s" state="M"/>
     <connection from="gneE17" to="buffer3" fromLane="0" toLane="0" via=":gneJ23_0_0" dir="s" state="M"/>
     <connection from="gneE19" to="-gneE16" fromLane="0" toLane="0" via=":gneJ22_1_0" dir="s" state="M"/>
     <connection from="gneE2" to="-gneE1" fromLane="0" toLane="0" via=":gneJ2_0_0" dir="s" state="M"/>
     <connection from="gneE2" to="gneE3" fromLane="0" toLane="0" via=":gneJ2_1_0" dir="L" state="M"/>
+    <connection from="gneE20" to="-gneE20" fromLane="0" toLane="0" speed="0.10" via=":gneJ25_0_0" dir="t" state="M"/>
+    <connection from="gneE21" to="-gneE21" fromLane="0" toLane="0" speed="0.10" via=":gneJ26_0_0" dir="t" state="M"/>
     <connection from="gneE22" to="-gneE4" fromLane="0" toLane="0" via=":gneJ5_2_0" dir="s" state="M"/>
     <connection from="gneE23" to="-gneE4" fromLane="0" toLane="0" via=":gneJ5_1_0" dir="s" state="M"/>
     <connection from="gneE24" to="gneE25" fromLane="0" toLane="0" via=":gneJ31_0_0" dir="s" state="M"/>
@@ -431,12 +466,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="gneE8" to="-gneE9" fromLane="0" toLane="0" via=":gneJ10_1_0" dir="s" state="M"/>
     <connection from="gneE9" to="-gneE8" fromLane="0" toLane="0" via=":gneJ10_0_0" dir="s" state="M"/>
 
+    <connection from=":gneJ0_0" to="buffer1" fromLane="0" toLane="0" dir="t" state="M"/>
     <connection from=":gneJ1_0" to="-buffer1" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":gneJ1_1" to="gneE1" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":gneJ10_0" to="-gneE8" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":gneJ10_1" to="-gneE9" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":gneJ11_0" to="gneE9" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":gneJ11_1" to="-gneE10" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":gneJ12_0" to="gneE10" fromLane="0" toLane="0" dir="t" state="M"/>
     <connection from=":gneJ14_0" to="buffer2" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":gneJ19_0" to="gneE14" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":gneJ2_0" to="-gneE1" fromLane="0" toLane="0" dir="s" state="M"/>
@@ -446,10 +483,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from=":gneJ20_0" to="gneE16" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":gneJ20_1" to="gneE15" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":gneJ20_2" to="gneE15" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":gneJ21_0" to="-gneE15" fromLane="0" toLane="0" dir="t" state="M"/>
     <connection from=":gneJ22_0" to="gneE17" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":gneJ22_1" to="-gneE16" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":gneJ23_0" to="buffer3" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":gneJ23_1" to="gneE19" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":gneJ24_0" to="-buffer3" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":gneJ25_0" to="-gneE20" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":gneJ26_0" to="-gneE21" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":gneJ28_0" to="gneE22" fromLane="0" toLane="0" dir="t" state="M"/>
     <connection from=":gneJ3_0" to="gneE2" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":gneJ3_1" to="-gneE5" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":gneJ3_2" to="-gneE5" fromLane="0" toLane="0" dir="s" state="M"/>

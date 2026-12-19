@@ -1,0 +1,6 @@
+<edges>
+    <edge id="start" from="begin" to="middle" allow="rail" spreadType="center"/>
+    <edge id="end" from="middle" to="buffer" allow="rail" spreadType="center"/>
+    <edge id="existing" from="existingA" to="existingB" allow="rail" spreadType="center"/>
+    <edge id="-existing" from="existingB" to="existingA" allow="rail" spreadType="center"/>
+</edges>
