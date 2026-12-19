@@ -362,9 +362,10 @@ TraCIServer::wrapJunctionFoeVector(const std::string& /* objID */, const int /* 
 
 bool
 TraCIServer::wrapNextStopDataVector(const std::string& /* objID */, const int variable, const std::vector<libsumo::TraCINextStopData>& value) {
-    StoHelp::writeCompound(myWrapperStorage, 1 + (int)value.size() * 4);
-    StoHelp::writeTypedInt(myWrapperStorage, (int)value.size());
     const bool full = variable == libsumo::VAR_NEXT_STOPS2;
+    const int fieldsPerStop = full ? 16 : 6;
+    StoHelp::writeCompound(myWrapperStorage, 1 + (int)value.size() * fieldsPerStop);
+    StoHelp::writeTypedInt(myWrapperStorage, (int)value.size());
     for (const auto& s : value) {
         const int legacyStopFlags = (s.stopFlags << 1) + (s.arrival >= 0 ? 1 : 0);
         StoHelp::writeTypedString(myWrapperStorage, s.lane);
