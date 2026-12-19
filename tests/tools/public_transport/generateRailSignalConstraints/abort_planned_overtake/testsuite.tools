@@ -1,0 +1,8 @@
+# The scheduled follower departs first from a different platform at the same station.
+aborted
+
+# The recorded departures preserve the planned overtake.
+completed
+
+# Identical timing at different stations does not represent a planned overtake.
+different_stations
