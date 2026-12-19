@@ -1,0 +1,12 @@
+<configuration>
+    <old value="None" type="string" help="the first xml file" category="processing" required="true" positional="true"/>
+    <new value="None" type="string" help="the second xml file" category="processing" required="true" positional="true"/>
+    <verbose value="False" type="bool" help="Give more output" category="processing"/>
+    <element value="None" type="string" help="element to analyze" category="processing"/>
+    <attribute value="None" type="string" help="attribute to analyze" category="processing"/>
+    <id-attribute value="None" type="string" help="extra attribute to distinguish values" category="processing"/>
+    <xml-output value="None" type="string" help="write differences to xml file" category="processing"/>
+    <only-first-output value="None" type="string" help="write statistic on elements that occur only in the first input file to the given FILE" category="processing"/>
+    <only-second-output value="None" type="string" help="write statistic on elements that occur only in the second input file to the given FILE" category="processing"/>
+    <precision value="2" type="int" help="Set output precision" category="processing"/>
+</configuration>

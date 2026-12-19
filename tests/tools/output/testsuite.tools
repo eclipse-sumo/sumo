@@ -57,3 +57,8 @@ analyze_pedestrian_jam
 
 # Copy of analyze_pedestrian_jam
 analyze_teleports
+
+# Option templates for the comparison tools
+attributeDiff_save_template
+edgeDataDiff_save_template
+fcdDiff_save_template
