@@ -1,0 +1,8 @@
+<ptLines>
+    <ptLine id="line" name="Line" line="1" type="bus" vClass="bus" completeness="0.67" missingBefore="1">
+        <route edges="outside approach first last"/>
+        <busStop id="outsideCall"/>
+        <busStop id="firstCall"/>
+        <busStop id="lastCall"/>
+    </ptLine>
+</ptLines>
