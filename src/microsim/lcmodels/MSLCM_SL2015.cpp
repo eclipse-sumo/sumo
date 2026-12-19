@@ -2714,7 +2714,9 @@ MSLCM_SL2015::updateCFRelated(const MSLeaderDistanceInfo& vehicles, double foeOf
                           << "\n";
             }
 #endif
-            if (overlap(rightVehSide, leftVehSide, foeRight, foeLeft) && !outsideEdge()
+            // A same-lane follower of a straddling vehicle can occupy additional nonoverlapping sublanes.
+            const bool overlapsSublane = overlap(rightVehSide, leftVehSide, foeRight, foeLeft);
+            if (overlapsSublane && !outsideEdge()
                     // account for imprecise driving by some models
                     && (vehDist.second >= vehDist.first->getVehicleType().getMinGap() * (1 - vehDist.first->getCarFollowModel().getCollisionMinGapFactor())
                         || (vehDist.second < 0 && myVehicle.getLane()->isNormal() && vehDist.first->getLane()->isNormal()
@@ -2733,7 +2735,10 @@ MSLCM_SL2015::updateCFRelated(const MSLeaderDistanceInfo& vehicles, double foeOf
                 }
 #endif
                 myCFRelated.insert(vehDist.first);
-            } else {
+            } else if (overlapsSublane || leaders || isOpposite() || getShadowLane() == nullptr
+                       || myVehicle.getLateralOverlap() <= NUMERICAL_EPS
+                       || myVehicle.getLane() != vehDist.first->getLane()
+                       || vehDist.first->getLaneChangeModel().isOpposite()) {
                 const int erased = (int)myCFRelated.erase(vehDist.first);
 #ifdef DEBUG_BLOCKING
                 if (gDebugFlag2 && erased > 0) {
