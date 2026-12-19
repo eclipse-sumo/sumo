@@ -69,7 +69,7 @@ def main(options):
     if options.seed:
         random.seed(options.seed)
 
-    with open(options.routeFile) as routes, open(options.out, 'w') as outf:
+    with sumolib.openz(options.routeFile) as routes, sumolib.openz(options.out, 'w') as outf:
         pat = re.compile(r'(.* duration=")([^"]*)(".*)')
         for line in routes:
             if "<stop" in line and "duration" in line:
