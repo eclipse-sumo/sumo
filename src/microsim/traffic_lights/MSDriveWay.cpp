@@ -15,7 +15,7 @@
 /// @author  Jakob Erdmann
 /// @date    December 2021
 ///
-// A sequende of rail tracks (lanes) that may be used as a "set route" (Fahrstraße)
+// A sequende of rail tracks (lanes) that may be used as a "set route" (Fahrstrasse)
 /****************************************************************************/
 #include <config.h>
 #include <cassert>
@@ -28,10 +28,12 @@
 #include <microsim/MSEdge.h>
 #include <microsim/MSLink.h>
 #include <microsim/MSNet.h>
+#include <microsim/MSVehicle.h>
 #include <microsim/MSVehicleControl.h>
 #include <microsim/MSJunctionLogic.h>
 #include <mesosim/MELoop.h>
 #include "MSRailSignal.h"
+#include "MSRailSignalConstraint.h"
 #include "MSDriveWay.h"
 #include "MSRailSignalControl.h"
 
@@ -139,6 +141,7 @@ MSDriveWay::clearState() {
     for (auto item : myEndingDriveways) {
         for (MSDriveWay* dw : item.second) {
             dw->myTrains.clear();
+            dw->myActiveConflicts.clear();
         }
     }
 }
@@ -279,6 +282,13 @@ MSDriveWay::enterDriveWay(SUMOVehicle& sveh, Notification reason) {
         }
     }
     if (myWriteVehicles) {
+        auto it = myActiveConflicts.find(sveh.getID());
+        if (it != myActiveConflicts.end()) {
+            ConflictEvent& ce = myConflictEvents[it->second];
+            ce.delay = MAX2((SUMOTime)0, SIMSTEP - ce.expectedArrival);
+            ce.resolved = true;
+            myActiveConflicts.erase(it);
+        }
         myVehicleEvents.push_back(VehicleEvent(SIMSTEP, true, sveh.getID(), reason));
     }
 }
@@ -286,6 +296,7 @@ MSDriveWay::enterDriveWay(SUMOVehicle& sveh, Notification reason) {
 bool
 MSDriveWay::reserve(const Approaching& closest, MSEdgeVector& occupied) {
     if (foeDriveWayOccupied(true, closest.first, occupied)) {
+        updateActiveConflict(closest.first->getID());
         return false;
     }
     for (MSLink* foeLink : myConflictLinks) {
@@ -304,7 +315,7 @@ MSDriveWay::reserve(const Approaching& closest, MSEdgeVector& occupied) {
 
 
 bool
-MSDriveWay::hasLinkConflict(const Approaching& veh, const MSLink* foeLink) const {
+MSDriveWay::hasLinkConflict(const Approaching& veh, const MSLink* foeLink) {
 #ifdef DEBUG_SIGNALSTATE_PRIORITY
     if (gDebugFlag4) {
         std::cout << "   checkLinkConflict foeLink=" << getTLLinkID(foeLink) << " ego=" << Named::getIDSecure(veh.first) << "\n";
@@ -361,12 +372,16 @@ MSDriveWay::hasLinkConflict(const Approaching& veh, const MSLink* foeLink) const
                         << "\n";
             }
 #endif
-            const bool yield = mustYield(veh, foe);
+            std::string reason;
+            const bool record = myWriteVehicles && !MSRailSignal::storeVehicles();
+            const bool yield = mustYield(veh, foe, record ? &reason : nullptr);
             if (MSRailSignal::storeVehicles()) {
                 MSRailSignal::rivalVehicles().push_back(foe.first);
                 if (yield) {
                     MSRailSignal::priorityVehicles().push_back(foe.first);
                 }
+            } else if (yield && record) {
+                recordConflict(veh, foe.first->getID(), foe.first->getID(), foeDriveWay.getID(), "", reason);
             }
             return yield;
         }
@@ -390,27 +405,169 @@ MSDriveWay::getFoeOrSubFoe(const MSDriveWay* dw) const {
 }
 
 
+void
+MSDriveWay::recordConflict(const Approaching& veh, const std::string& foeID, const std::string& foeKey,
+                           const std::string& foeDriveWayID, const std::string& foeSignalID,
+                           const std::string& reason) {
+    if (!myWriteVehicles || MSRailSignal::storeVehicles()) {
+        return;
+    }
+    const SUMOTime now = SIMSTEP;
+    const std::string& vehID = veh.first->getID();
+    auto it = myActiveConflicts.find(vehID);
+    if (it != myActiveConflicts.end()) {
+        ConflictEvent& active = myConflictEvents[it->second];
+        if (active.foeKey == foeKey && active.foeDriveWay == foeDriveWayID && active.foeSignal == foeSignalID) {
+            active.lastBlockedTime = now;
+            return;
+        }
+        active.delay = MAX2((SUMOTime)0, now - active.expectedArrival);
+        active.resolved = true;
+    }
+    SUMOTime expectedArrival = veh.second.arrivalTime;
+    if (expectedArrival == SUMOTime_MAX) {
+        const MSVehicle* msVeh = dynamic_cast<const MSVehicle*>(veh.first);
+        if (msVeh != nullptr) {
+            const MSCFModel& cf = msVeh->getCarFollowModel();
+            const double maxSpeed = myOrigin != nullptr
+                                    ? myOrigin->getLaneBefore()->getVehicleMaxSpeed(veh.first)
+                                    : veh.first->getMaxSpeed();
+            expectedArrival = now + cf.getMinimalArrivalTime(veh.second.dist, veh.first->getSpeed(), maxSpeed);
+            if (myOrigin != nullptr && msVeh->hasStops()) {
+                const MSStop& stop = msVeh->getStops().front();
+                if (stop.lane != nullptr && &stop.lane->getEdge() == &myOrigin->getLaneBefore()->getEdge()) {
+                    const double distToStop = MAX2(0.0, stop.getEndPos(*msVeh) - msVeh->getPositionOnLane());
+                    const double distAfterStop = MAX2(0.0, veh.second.dist - distToStop);
+                    const SUMOTime stopArrival = now + cf.getMinimalArrivalTime(distToStop, veh.first->getSpeed(), maxSpeed);
+                    SUMOTime stopDepart = stopArrival + MAX2((SUMOTime)0, stop.duration);
+                    if (stop.pars.until >= 0) {
+                        stopDepart = MAX2(stopDepart, stop.pars.until);
+                    }
+                    expectedArrival = MAX2(expectedArrival, stopDepart + cf.getMinimalArrivalTime(distAfterStop, 0.0, maxSpeed));
+                }
+            }
+        } else {
+            expectedArrival = now;
+        }
+    } else if (expectedArrival < now) {
+        expectedArrival = now;
+    }
+    myActiveConflicts[vehID] = (int)myConflictEvents.size();
+    myConflictEvents.emplace_back(now, expectedArrival, vehID, foeID, foeKey, foeDriveWayID, foeSignalID, reason);
+}
+
+
+void
+MSDriveWay::recordConstraintConflict(const Approaching& veh, const MSRailSignalConstraint* constraint) {
+    if (!myWriteVehicles || MSRailSignal::storeVehicles() || constraint == nullptr) {
+        return;
+    }
+    const std::string& vehID = veh.first->getID();
+    const std::string& foeKey = constraint->getFoeTripID();
+    const std::string foeSignalID = constraint->getFoeSignal() != nullptr ? constraint->getFoeSignal()->getID() : "";
+    const std::string reason = toString(constraint->getTag());
+    auto it = myActiveConflicts.find(vehID);
+    if (it != myActiveConflicts.end()) {
+        ConflictEvent& active = myConflictEvents[it->second];
+        if (active.foeDriveWay.empty() && active.foeKey == foeKey
+                && active.foeSignal == foeSignalID && active.reason == reason) {
+            active.lastBlockedTime = SIMSTEP;
+            return;
+        }
+    }
+    if (hasOccupiedFoe(veh.first)) {
+        updateActiveConflict(vehID);
+        return;
+    }
+    const SUMOVehicle* foeVeh = constraint->getFoe();
+    const std::string foeID = foeVeh != nullptr ? foeVeh->getID() : foeKey;
+    recordConflict(veh, foeID, foeKey, "", foeSignalID, reason);
+}
+
+
+void
+MSDriveWay::updateActiveConflict(const std::string& vehID) {
+    if (!myWriteVehicles || MSRailSignal::storeVehicles()) {
+        return;
+    }
+    auto it = myActiveConflicts.find(vehID);
+    if (it != myActiveConflicts.end()) {
+        myConflictEvents[it->second].lastBlockedTime = SIMSTEP;
+    }
+}
+
+
 bool
-MSDriveWay::mustYield(const Approaching& veh, const Approaching& foe) {
+MSDriveWay::hasOccupiedFoe(const SUMOVehicle* ego) const {
+    for (const MSDriveWay* foeDW : myFoes) {
+        if (!foeDW->myTrains.empty()) {
+            if (foeDW->myTrains.size() == 1) {
+                SUMOVehicle* foe = *foeDW->myTrains.begin();
+                if (foe == ego || hasJoin(ego, foe)) {
+                    continue;
+                }
+            }
+            if (canUseSiding(ego, foeDW).first) {
+                continue;
+            }
+            return true;
+        }
+    }
+    for (const std::set<const MSDriveWay*, ComparatorNumericalIdLess>& dlFoes : myDeadlocks) {
+        bool allOccupied = true;
+        for (const MSDriveWay* dlFoe : dlFoes) {
+            if (dlFoe->myTrains.empty()) {
+                allOccupied = false;
+                break;
+            }
+        }
+        if (allOccupied) {
+            return true;
+        }
+    }
+    return false;
+}
+
+
+bool
+MSDriveWay::mustYield(const Approaching& veh, const Approaching& foe, std::string* reason) {
     if (foe.second.arrivalSpeedBraking == veh.second.arrivalSpeedBraking) {
         if (foe.second.arrivalTime == veh.second.arrivalTime) {
             if (foe.first->getSpeed() == veh.first->getSpeed()) {
                 if (foe.second.dist == veh.second.dist) {
                     if (foe.first->getWaitingTime() == veh.first->getWaitingTime()) {
+                        if (reason != nullptr) {
+                            *reason = "numericalID";
+                        }
                         return foe.first->getNumericalID() < veh.first->getNumericalID();
                     } else {
+                        if (reason != nullptr) {
+                            *reason = "waitingTime";
+                        }
                         return foe.first->getWaitingTime() > veh.first->getWaitingTime();
                     }
                 } else {
+                    if (reason != nullptr) {
+                        *reason = "distance";
+                    }
                     return foe.second.dist < veh.second.dist;
                 }
             } else {
+                if (reason != nullptr) {
+                    *reason = "speed";
+                }
                 return foe.first->getSpeed() > veh.first->getSpeed();
             }
         } else {
+            if (reason != nullptr) {
+                *reason = "arrivalTime";
+            }
             return foe.second.arrivalTime < veh.second.arrivalTime;
         }
     } else {
+        if (reason != nullptr) {
+            *reason = "arrivalSpeedBraking";
+        }
         return foe.second.arrivalSpeedBraking > veh.second.arrivalSpeedBraking;
     }
 }
@@ -1080,12 +1237,34 @@ void
 MSDriveWay::writeBlockVehicles(OutputDevice& od) const {
     od.openTag(isSubDriveWay() ? "subDriveWay" : "driveWay");
     od.writeAttr(SUMO_ATTR_ID, myID);
-    for (const VehicleEvent& ve : myVehicleEvents) {
-        od.openTag(ve.isEntry ? "entry" : "exit");
-        od.writeAttr(SUMO_ATTR_ID, ve.id);
-        od.writeAttr(SUMO_ATTR_TIME, time2string(ve.time));
-        od.writeAttr("reason", Notifications.getString(ve.reason));
-        od.closeTag(); // event
+    size_t veIdx = 0;
+    size_t ceIdx = 0;
+    while (veIdx < myVehicleEvents.size() || ceIdx < myConflictEvents.size()) {
+        if (ceIdx < myConflictEvents.size()
+                && (veIdx == myVehicleEvents.size() || myConflictEvents[ceIdx].time <= myVehicleEvents[veIdx].time)) {
+            const ConflictEvent& ce = myConflictEvents[ceIdx++];
+            const SUMOTime delay = ce.resolved ? ce.delay : MAX2((SUMOTime)0, ce.lastBlockedTime + DELTA_T - ce.expectedArrival);
+            od.openTag(SUMO_TAG_CONFLICT);
+            od.writeAttr(SUMO_ATTR_ID, ce.id);
+            od.writeAttr(SUMO_ATTR_TIME, time2string(ce.time));
+            od.writeAttr("foe", ce.foe);
+            if (!ce.foeDriveWay.empty()) {
+                od.writeAttr("foeDriveWay", ce.foeDriveWay);
+            }
+            if (!ce.foeSignal.empty()) {
+                od.writeAttr("foeSignal", ce.foeSignal);
+            }
+            od.writeAttr(SUMO_ATTR_DELAY, time2string(delay));
+            od.writeAttr("reason", ce.reason);
+            od.closeTag();
+        } else {
+            const VehicleEvent& ve = myVehicleEvents[veIdx++];
+            od.openTag(ve.isEntry ? "entry" : "exit");
+            od.writeAttr(SUMO_ATTR_ID, ve.id);
+            od.writeAttr(SUMO_ATTR_TIME, time2string(ve.time));
+            od.writeAttr("reason", Notifications.getString(ve.reason));
+            od.closeTag(); // event
+        }
     }
     od.closeTag(); // driveWay
 
@@ -1984,7 +2163,7 @@ MSDriveWay::addReversalFoes(bool movingBlock) {
 
 bool
 MSDriveWay::buildSubFoe(MSDriveWay* foe, bool movingBlock) {
-    // Subdriveways (Teilfahrstraße) model the resolution of a driving conflict
+    // Subdriveways (Teilfahrstrasse) model the resolution of a driving conflict
     // before a vehicle has left the driveway. This is possible when the driveway diverges from the foe
     // driveway at an earlier point (switch or crossing).
     //

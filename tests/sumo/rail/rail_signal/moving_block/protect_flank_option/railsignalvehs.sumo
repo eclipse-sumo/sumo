@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-12-01 21:10:48 by Eclipse SUMO sumo Version v1_21_0+1087-eb0d227282f
+<!-- generated on 2026-12-15T01:14:42.186632+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -28,6 +28,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <processing>
         <time-to-teleport.railsignal-deadlock value="200"/>
         <railsignal-moving-block value="true"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
     </processing>
 
@@ -44,6 +46,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <railSignal id="gneJ6">
         <link linkIndex="0" from="-a_0" to=":gneJ6_0_0">
             <driveWay id="gneJ6.0">
+                <conflict id="EW" time="2.00" foe="WE0" foeDriveWay="gneJ8.0" delay="1.38" reason="arrivalSpeedBraking"/>
                 <entry id="EW" time="35.00" reason="junction"/>
                 <exit id="EW" time="89.00" reason="arrived"/>
             </driveWay>
@@ -56,6 +59,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <railSignal id="gneJ8">
         <link linkIndex="0" from="a_0" to=":gneJ8_0_0">
             <driveWay id="gneJ8.0">
+                <conflict id="WE0" time="2.00" foe="EW" foeDriveWay="gneJ6.0" delay="1.15" reason="arrivalTime"/>
                 <entry id="WE0" time="56.00" reason="junction"/>
                 <entry id="WE1" time="68.00" reason="junction"/>
                 <exit id="WE0" time="181.00" reason="arrived"/>
