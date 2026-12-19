@@ -99,3 +99,5 @@ python tools/osmCheck.py --osm-files <osm-file> [--csv-output out.csv] [--json-o
 
 Checks are grouped into `lanes`, `lane-tags`, `turn-lanes`, `plausibility`, and `neighbors` (selectable via **--checks**), with configurable lane, speed, and width bounds. Flagged warnings use `edge '<way_id>'` references compatible with `tools/osmMapReview.py`, and **--selection-output** writes a [netedit](../../Netedit/index.md) selection file.
 
+
+For the **neighbors** check, one-way roads must form a continuous travel direction through their shared endpoint. The check can suggest missing lane counts and speed limits when the neighbors at both ends agree.
