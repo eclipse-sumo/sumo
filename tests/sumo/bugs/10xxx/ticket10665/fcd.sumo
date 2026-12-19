@@ -98,7 +98,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <timestep time="12.00">
         <vehicle id="SN.0" signals="0"/>
         <vehicle id="WE.0" signals="8"/>
-        <vehicle id="WE.1" signals="0"/>
+        <vehicle id="WE.1" signals="8"/>
         <vehicle id="WE.2" signals="0"/>
         <vehicle id="WE.3" signals="0"/>
     </timestep>
@@ -112,7 +112,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <timestep time="14.00">
         <vehicle id="SN.0" signals="0"/>
         <vehicle id="WE.0" signals="8"/>
-        <vehicle id="WE.1" signals="0"/>
+        <vehicle id="WE.1" signals="8"/>
         <vehicle id="WE.2" signals="0"/>
         <vehicle id="WE.3" signals="0"/>
     </timestep>
@@ -120,7 +120,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="SN.0" signals="0"/>
         <vehicle id="WE.0" signals="8"/>
         <vehicle id="WE.1" signals="8"/>
-        <vehicle id="WE.2" signals="0"/>
+        <vehicle id="WE.2" signals="8"/>
         <vehicle id="WE.3" signals="0"/>
         <vehicle id="WE.4" signals="0"/>
     </timestep>
@@ -138,7 +138,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="WE.0" signals="8"/>
         <vehicle id="WE.1" signals="8"/>
         <vehicle id="WE.2" signals="8"/>
-        <vehicle id="WE.3" signals="0"/>
+        <vehicle id="WE.3" signals="8"/>
         <vehicle id="WE.4" signals="0"/>
     </timestep>
     <timestep time="18.00">
@@ -155,7 +155,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="WE.0" signals="8"/>
         <vehicle id="WE.1" signals="8"/>
         <vehicle id="WE.2" signals="8"/>
-        <vehicle id="WE.3" signals="0"/>
+        <vehicle id="WE.3" signals="8"/>
         <vehicle id="WE.4" signals="0"/>
         <vehicle id="WE.5" signals="0"/>
     </timestep>
@@ -215,7 +215,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="WE.2" signals="8"/>
         <vehicle id="WE.3" signals="8"/>
         <vehicle id="WE.4" signals="8"/>
-        <vehicle id="WE.5" signals="0"/>
+        <vehicle id="WE.5" signals="8"/>
         <vehicle id="WE.6" signals="0"/>
         <vehicle id="WE.7" signals="0"/>
     </timestep>
@@ -237,7 +237,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="WE.2" signals="8"/>
         <vehicle id="WE.3" signals="8"/>
         <vehicle id="WE.4" signals="8"/>
-        <vehicle id="WE.5" signals="0"/>
+        <vehicle id="WE.5" signals="8"/>
         <vehicle id="WE.6" signals="0"/>
         <vehicle id="WE.7" signals="0"/>
     </timestep>
@@ -249,7 +249,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="WE.3" signals="8"/>
         <vehicle id="WE.4" signals="8"/>
         <vehicle id="WE.5" signals="8"/>
-        <vehicle id="WE.6" signals="0"/>
+        <vehicle id="WE.6" signals="8"/>
         <vehicle id="WE.7" signals="0"/>
     </timestep>
     <timestep time="29.00">
@@ -300,7 +300,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="WE.4" signals="8"/>
         <vehicle id="WE.5" signals="8"/>
         <vehicle id="WE.6" signals="8"/>
-        <vehicle id="WE.7" signals="0"/>
+        <vehicle id="WE.7" signals="8"/>
         <vehicle id="WE.8" signals="0"/>
         <vehicle id="WE.9" signals="0"/>
     </timestep>
@@ -379,7 +379,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="WE.6" signals="8"/>
         <vehicle id="WE.7" signals="8"/>
         <vehicle id="WE.8" signals="8"/>
-        <vehicle id="WE.9" signals="0"/>
+        <vehicle id="WE.9" signals="8"/>
     </timestep>
     <timestep time="38.00">
         <vehicle id="SN.2" signals="0"/>
@@ -499,7 +499,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="WE.1" signals="8"/>
         <vehicle id="WE.10" signals="8"/>
         <vehicle id="WE.11" signals="8"/>
-        <vehicle id="WE.12" signals="0"/>
+        <vehicle id="WE.12" signals="8"/>
         <vehicle id="WE.13" signals="0"/>
         <vehicle id="WE.2" signals="8"/>
         <vehicle id="WE.3" signals="8"/>
@@ -513,7 +513,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <timestep time="45.00">
         <vehicle id="SN.2" signals="8"/>
         <vehicle id="SN.3" signals="8"/>
-        <vehicle id="SN.4" signals="0"/>
+        <vehicle id="SN.4" signals="8"/>
         <vehicle id="WE.0" signals="0"/>
         <vehicle id="WE.1" signals="0"/>
         <vehicle id="WE.10" signals="8"/>
@@ -1008,7 +1008,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="SN.4" signals="8"/>
         <vehicle id="SN.5" signals="8"/>
         <vehicle id="SN.6" signals="8"/>
-        <vehicle id="SN.7" signals="0"/>
+        <vehicle id="SN.7" signals="8"/>
         <vehicle id="WE.17" signals="8"/>
         <vehicle id="WE.18" signals="0"/>
         <vehicle id="WE.19" signals="0"/>
@@ -1030,7 +1030,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="SN.4" signals="8"/>
         <vehicle id="SN.5" signals="8"/>
         <vehicle id="SN.6" signals="8"/>
-        <vehicle id="SN.7" signals="0"/>
+        <vehicle id="SN.7" signals="8"/>
         <vehicle id="WE.17" signals="8"/>
         <vehicle id="WE.18" signals="0"/>
         <vehicle id="WE.19" signals="0"/>
@@ -1043,7 +1043,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="SN.6" signals="8"/>
         <vehicle id="SN.7" signals="8"/>
         <vehicle id="WE.17" signals="8"/>
-        <vehicle id="WE.18" signals="0"/>
+        <vehicle id="WE.18" signals="8"/>
         <vehicle id="WE.19" signals="0"/>
     </timestep>
     <timestep time="86.00">
@@ -1066,7 +1066,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="SN.6" signals="8"/>
         <vehicle id="SN.7" signals="8"/>
         <vehicle id="WE.17" signals="8"/>
-        <vehicle id="WE.18" signals="0"/>
+        <vehicle id="WE.18" signals="8"/>
         <vehicle id="WE.19" signals="0"/>
         <vehicle id="WE.20" signals="0"/>
     </timestep>

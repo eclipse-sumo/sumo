@@ -1,0 +1,7 @@
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="uphill" from="up0" to="up1" numLanes="1" speed="30.0"/>
+    <edge id="level_c" from="lc0" to="lc1" numLanes="1" speed="30.0"/>
+    <edge id="level_b" from="lb0" to="lb1" numLanes="1" speed="30.0"/>
+    <edge id="downhill_b" from="db0" to="db1" numLanes="1" speed="30.0"/>
+    <edge id="downhill_p" from="dp0" to="dp1" numLanes="1" speed="30.0"/>
+</edges>

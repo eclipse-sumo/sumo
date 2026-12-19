@@ -51,7 +51,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="veh0" x="5.10" y="-1.65" angle="90.00" type="Dawdler" speed="13.90" pos="5.10" lane="1to2_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="2.00">
-        <vehicle id="veh0" x="18.52" y="-1.65" angle="90.00" type="Dawdler" speed="13.42" pos="18.52" lane="1to2_0" slope="0.00" signals="0"/>
+        <vehicle id="veh0" x="18.52" y="-1.65" angle="90.00" type="Dawdler" speed="13.42" pos="18.52" lane="1to2_0" slope="0.00" signals="8"/>
         <vehicle id="veh1" x="5.10" y="-1.65" angle="90.00" type="Follower" speed="12.35" pos="5.10" lane="1to2_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="3.00">
@@ -67,7 +67,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="veh1" x="43.37" y="-1.65" angle="90.00" type="Follower" speed="13.09" pos="43.37" lane="1to2_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="6.00">
-        <vehicle id="veh0" x="73.30" y="-1.65" angle="90.00" type="Dawdler" speed="13.41" pos="73.30" lane="1to2_0" slope="0.00" signals="0"/>
+        <vehicle id="veh0" x="73.30" y="-1.65" angle="90.00" type="Dawdler" speed="13.41" pos="73.30" lane="1to2_0" slope="0.00" signals="8"/>
         <vehicle id="veh1" x="56.44" y="-1.65" angle="90.00" type="Follower" speed="13.07" pos="56.44" lane="1to2_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="7.00">
@@ -99,12 +99,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="veh1" x="148.96" y="-1.65" angle="90.00" type="Follower" speed="13.39" pos="148.96" lane="1to2_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="14.00">
-        <vehicle id="veh0" x="182.54" y="-1.65" angle="90.00" type="Dawdler" speed="13.57" pos="182.54" lane="1to2_0" slope="0.00" signals="0"/>
+        <vehicle id="veh0" x="182.54" y="-1.65" angle="90.00" type="Dawdler" speed="13.57" pos="182.54" lane="1to2_0" slope="0.00" signals="8"/>
         <vehicle id="veh1" x="162.65" y="-1.65" angle="90.00" type="Follower" speed="13.69" pos="162.65" lane="1to2_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="15.00">
         <vehicle id="veh0" x="196.24" y="-1.65" angle="90.00" type="Dawdler" speed="13.70" pos="196.24" lane="1to2_0" slope="0.00" signals="0"/>
-        <vehicle id="veh1" x="176.05" y="-1.65" angle="90.00" type="Follower" speed="13.40" pos="176.05" lane="1to2_0" slope="0.00" signals="0"/>
+        <vehicle id="veh1" x="176.05" y="-1.65" angle="90.00" type="Follower" speed="13.40" pos="176.05" lane="1to2_0" slope="0.00" signals="8"/>
     </timestep>
     <timestep time="16.00">
         <vehicle id="veh0" x="209.69" y="-1.65" angle="90.00" type="Dawdler" speed="13.45" pos="209.69" lane="1to2_0" slope="0.00" signals="0"/>
@@ -155,12 +155,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="veh1" x="338.74" y="-1.65" angle="90.00" type="Follower" speed="13.70" pos="338.74" lane="1to2_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="28.00">
-        <vehicle id="veh0" x="373.24" y="-1.65" angle="90.00" type="Dawdler" speed="13.43" pos="373.24" lane="1to2_0" slope="0.00" signals="0"/>
+        <vehicle id="veh0" x="373.24" y="-1.65" angle="90.00" type="Dawdler" speed="13.43" pos="373.24" lane="1to2_0" slope="0.00" signals="8"/>
         <vehicle id="veh1" x="352.45" y="-1.65" angle="90.00" type="Follower" speed="13.70" pos="352.45" lane="1to2_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="29.00">
         <vehicle id="veh0" x="386.68" y="-1.65" angle="90.00" type="Dawdler" speed="13.44" pos="386.68" lane="1to2_0" slope="0.00" signals="0"/>
-        <vehicle id="veh1" x="365.85" y="-1.65" angle="90.00" type="Follower" speed="13.41" pos="365.85" lane="1to2_0" slope="0.00" signals="0"/>
+        <vehicle id="veh1" x="365.85" y="-1.65" angle="90.00" type="Follower" speed="13.41" pos="365.85" lane="1to2_0" slope="0.00" signals="8"/>
     </timestep>
     <timestep time="30.00">
         <vehicle id="veh0" x="400.10" y="-1.65" angle="90.00" type="Dawdler" speed="13.42" pos="400.10" lane="1to2_0" slope="0.00" signals="0"/>
@@ -183,7 +183,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="veh1" x="433.74" y="-1.65" angle="90.00" type="Follower" speed="13.80" pos="433.74" lane="1to2_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="35.00">
-        <vehicle id="veh0" x="468.34" y="-1.65" angle="90.00" type="Dawdler" speed="13.43" pos="468.34" lane="1to2_0" slope="0.00" signals="0"/>
+        <vehicle id="veh0" x="468.34" y="-1.65" angle="90.00" type="Dawdler" speed="13.43" pos="468.34" lane="1to2_0" slope="0.00" signals="8"/>
         <vehicle id="veh1" x="447.45" y="-1.65" angle="90.00" type="Follower" speed="13.71" pos="447.45" lane="1to2_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="36.00">
