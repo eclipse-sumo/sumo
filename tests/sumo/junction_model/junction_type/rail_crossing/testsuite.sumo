@@ -28,3 +28,6 @@ sudden_insertion
 # a single approaching vehicle needs to stop before passing
 # 
 basic_off
+
+# rail crossing opens after a blocked approaching train clears (#18091)
+blocked_approach
