@@ -295,226 +295,226 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":4.begin_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="3.68" length="4.75" width="3.25" shape="489.84,179.65 491.06,180.46 491.46,181.27 491.06,182.08 489.84,182.89"/>
     </edge>
 
-    <edge id="-1.0.00" from="1000000" to="1.4.28" priority="1" type="driving" shape="235.32,188.99 235.32,193.27">
+    <edge id="-1.0.00" from="1000000" to="1.4.28" priority="1" type="driving" length="4.28" shape="235.32,188.99 235.32,193.27">
         <lane id="-1.0.00_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="4.28" width="3.50" shape="237.07,188.99 237.07,193.27" type="driving"/>
     </edge>
-    <edge id="-1.13.31" from="1.13.31" to="1.16.77" priority="1" type="driving">
-        <lane id="-1.13.31_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="1.96" width="3.50" shape="237.07,202.30 237.22,204.26" type="driving"/>
+    <edge id="-1.13.31" from="1.13.31" to="1.16.77" priority="1" type="driving" length="3.46">
+        <lane id="-1.13.31_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="3.46" width="3.50" shape="237.07,202.30 237.22,204.26" type="driving"/>
     </edge>
-    <edge id="-1.16.77" from="1.16.77" to="1.17.09" priority="1" type="driving">
-        <lane id="-1.16.77_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="0.20" width="3.25" shape="237.19,206.49 237.19,206.69" type="driving"/>
+    <edge id="-1.16.77" from="1.16.77" to="1.17.09" priority="1" type="driving" length="0.32">
+        <lane id="-1.16.77_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="0.32" width="3.25" shape="237.19,206.49 237.19,206.69" type="driving"/>
     </edge>
-    <edge id="-1.17.09" from="1.17.09" to="1.17.90" priority="1" type="driving">
+    <edge id="-1.17.09" from="1.17.09" to="1.17.90" priority="1" type="driving" length="0.81">
         <lane id="-1.17.09_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="0.81" width="3.25" shape="237.19,206.07 237.19,206.88" type="driving"/>
     </edge>
-    <edge id="-1.17.90" from="1.17.90" to="1.24.42" priority="1" type="driving">
+    <edge id="-1.17.90" from="1.17.90" to="1.24.42" priority="1" type="driving" length="6.52">
         <lane id="-1.17.90_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="6.52" width="3.25" shape="237.19,206.88 237.19,213.40" type="driving"/>
     </edge>
-    <edge id="-1.24.42" from="1.24.42" to="1.30.20" priority="1" type="driving">
+    <edge id="-1.24.42" from="1.24.42" to="1.30.20" priority="1" type="driving" length="5.78">
         <lane id="-1.24.42_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="5.78" width="3.25" shape="237.19,213.40 237.19,219.18" type="driving"/>
     </edge>
-    <edge id="-1.30.20" from="1.30.20" to="1.32.61" priority="1" type="driving">
+    <edge id="-1.30.20" from="1.30.20" to="1.32.61" priority="1" type="driving" length="2.41">
         <lane id="-1.30.20_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="2.41" width="3.25" shape="237.19,219.18 237.19,221.59" type="driving"/>
     </edge>
-    <edge id="-1.32.61" from="1.32.61" to="1.43.49" priority="1" type="driving">
+    <edge id="-1.32.61" from="1.32.61" to="1.43.49" priority="1" type="driving" length="10.88">
         <lane id="-1.32.61_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="10.88" width="3.25" shape="237.19,221.59 237.19,232.47" type="driving"/>
     </edge>
-    <edge id="-1.4.28" from="1.4.28" to="1.6.25" priority="1" type="driving">
+    <edge id="-1.4.28" from="1.4.28" to="1.6.25" priority="1" type="driving" length="1.97">
         <lane id="-1.4.28_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="1.97" width="3.50" shape="237.07,193.27 237.07,195.24" type="driving"/>
     </edge>
-    <edge id="-1.43.49" from="1.43.49" to="1.end" priority="1" type="driving" shape="235.57,232.47 235.57,244.40 235.56,260.30 235.55,276.21 235.54,290.13 235.52,313.99 235.46,373.63 235.45,389.54 235.44,405.44 235.43,421.35">
+    <edge id="-1.43.49" from="1.43.49" to="1.end" priority="1" type="driving" length="188.88" shape="235.57,232.47 235.57,244.40 235.56,260.30 235.55,276.21 235.54,290.13 235.52,313.99 235.46,373.63 235.45,389.54 235.44,405.44 235.43,421.35">
         <lane id="-1.43.49_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="188.88" width="3.25" shape="237.19,232.47 237.19,244.40 237.18,260.30 237.17,276.21 237.16,290.13 237.14,313.99 237.08,373.63 237.07,389.54 237.06,405.44 237.05,421.35" type="driving"/>
     </edge>
-    <edge id="-1.6.25" from="1.6.25" to="1.13.31" priority="1" type="driving">
-        <lane id="-1.6.25_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="6.93" width="3.50" shape="237.07,195.24 237.07,202.17" type="driving"/>
+    <edge id="-1.6.25" from="1.6.25" to="1.13.31" priority="1" type="driving" length="7.06">
+        <lane id="-1.6.25_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="7.06" width="3.50" shape="237.07,195.24 237.07,202.17" type="driving"/>
     </edge>
-    <edge id="-2.0.00" from="2.begin" to="2.123.31" priority="1" type="driving" shape="236.18,0.00 236.18,25.86 236.17,101.43 236.17,123.31">
+    <edge id="-2.0.00" from="2.begin" to="2.123.31" priority="1" type="driving" length="123.31" shape="236.18,0.00 236.18,25.86 236.17,101.43 236.17,123.31">
         <lane id="-2.0.00_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="123.31" width="3.25" shape="237.81,0.00 237.80,25.86 237.79,101.43 237.79,123.31" type="driving"/>
     </edge>
-    <edge id="-2.123.31" from="2.123.31" to="2.145.02" priority="1" type="driving">
+    <edge id="-2.123.31" from="2.123.31" to="2.145.02" priority="1" type="driving" length="21.71">
         <lane id="-2.123.31_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="21.71" width="3.25" shape="237.79,123.31 237.79,145.02" type="driving"/>
     </edge>
-    <edge id="-2.145.02" from="2.145.02" to="2.148.08" priority="1" type="driving">
+    <edge id="-2.145.02" from="2.145.02" to="2.148.08" priority="1" type="driving" length="3.06">
         <lane id="-2.145.02_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="3.06" width="3.25" shape="237.79,145.02 237.79,148.08" type="driving"/>
     </edge>
-    <edge id="-2.148.08" from="2.148.08" to="2.153.62" priority="1" type="driving">
+    <edge id="-2.148.08" from="2.148.08" to="2.153.62" priority="1" type="driving" length="5.54">
         <lane id="-2.148.08_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="5.54" width="3.25" shape="237.79,148.08 237.79,153.62" type="driving"/>
     </edge>
-    <edge id="-2.153.62" from="2.153.62" to="2.160.58" priority="1" type="driving">
-        <lane id="-2.153.62_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="6.84" width="3.25" shape="237.79,153.62 237.79,160.46" type="driving"/>
+    <edge id="-2.153.62" from="2.153.62" to="2.160.58" priority="1" type="driving" length="6.96">
+        <lane id="-2.153.62_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="6.96" width="3.25" shape="237.79,153.62 237.79,160.46" type="driving"/>
     </edge>
-    <edge id="-2.160.58" from="2.160.58" to="2.166.00" priority="1" type="driving" shape="236.17,160.58 236.23,162.38 236.36,164.19 236.42,165.99">
-        <lane id="-2.160.58_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="3.82" width="3.25" shape="237.80,160.65 237.85,162.29 237.98,164.10 237.99,164.46" type="driving"/>
+    <edge id="-2.160.58" from="2.160.58" to="2.166.00" priority="1" type="driving" length="5.42" shape="236.17,160.58 236.23,162.38 236.36,164.19 236.42,165.99">
+        <lane id="-2.160.58_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="5.42" width="3.25" shape="237.80,160.65 237.85,162.29 237.98,164.10 237.99,164.46" type="driving"/>
     </edge>
-    <edge id="-2.166.00" from="2.166.00" to="2.168.67" priority="1" type="driving">
-        <lane id="-2.166.00_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="1.20" width="3.00" shape="237.92,167.46 237.92,168.66" type="driving"/>
+    <edge id="-2.166.00" from="2.166.00" to="2.168.67" priority="1" type="driving" length="2.67">
+        <lane id="-2.166.00_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="2.67" width="3.00" shape="237.92,167.46 237.92,168.66" type="driving"/>
     </edge>
-    <edge id="-2.168.67" from="2.168.67" to="2.171.25" priority="1" type="driving">
+    <edge id="-2.168.67" from="2.168.67" to="2.171.25" priority="1" type="driving" length="2.58">
         <lane id="-2.168.67_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="2.58" width="3.00" shape="237.92,168.66 237.92,171.24" type="driving"/>
     </edge>
-    <edge id="-2.171.25" from="2.171.25" to="1000000" priority="1" type="driving" shape="236.42,171.24 236.42,172.52">
+    <edge id="-2.171.25" from="2.171.25" to="1000000" priority="1" type="driving" length="1.28" shape="236.42,171.24 236.42,172.52">
         <lane id="-2.171.25_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="1.28" width="3.00" shape="237.92,171.24 237.92,172.52" type="driving"/>
     </edge>
-    <edge id="-3.0.00" from="3.begin" to="3.146.75" priority="1" type="driving" shape="0.00,180.97 95.19,180.96 130.89,180.97 146.75,180.97">
+    <edge id="-3.0.00" from="3.begin" to="3.146.75" priority="1" type="driving" length="146.75" shape="0.00,180.97 95.19,180.96 130.89,180.97 146.75,180.97">
         <lane id="-3.0.00_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="146.75" width="3.25" shape="-0.00,179.35 95.19,179.34 130.89,179.35 146.75,179.34" type="driving"/>
     </edge>
-    <edge id="-3.146.75" from="3.146.75" to="3.196.50" priority="1" type="driving">
+    <edge id="-3.146.75" from="3.146.75" to="3.196.50" priority="1" type="driving" length="49.75">
         <lane id="-3.146.75_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="49.75" width="3.25" shape="146.75,179.35 196.50,179.37" type="driving"/>
     </edge>
-    <edge id="-3.196.50" from="3.196.50" to="3.200.46" priority="1" type="driving">
+    <edge id="-3.196.50" from="3.196.50" to="3.200.46" priority="1" type="driving" length="3.96">
         <lane id="-3.196.50_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="3.96" width="3.25" shape="196.50,179.37 200.46,179.37" type="driving"/>
     </edge>
-    <edge id="-3.200.46" from="3.200.46" to="3.206.06" priority="1" type="driving">
+    <edge id="-3.200.46" from="3.200.46" to="3.206.06" priority="1" type="driving" length="5.60">
         <lane id="-3.200.46_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="5.60" width="3.25" shape="200.46,179.37 206.06,179.37" type="driving"/>
     </edge>
-    <edge id="-3.206.06" from="3.206.06" to="3.213.18" priority="1" type="driving">
-        <lane id="-3.206.06_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="6.95" width="3.25" shape="206.06,179.37 213.01,179.37" type="driving"/>
+    <edge id="-3.206.06" from="3.206.06" to="3.213.18" priority="1" type="driving" length="7.12">
+        <lane id="-3.206.06_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="7.12" width="3.25" shape="206.06,179.37 213.01,179.37" type="driving"/>
     </edge>
-    <edge id="-3.213.18" from="3.213.18" to="3.215.60" priority="1" type="driving">
-        <lane id="-3.213.18_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="1.01" width="3.25" shape="213.18,179.36 214.18,179.25" type="driving"/>
+    <edge id="-3.213.18" from="3.213.18" to="3.215.60" priority="1" type="driving" length="2.42">
+        <lane id="-3.213.18_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="2.42" width="3.25" shape="213.18,179.36 214.18,179.25" type="driving"/>
     </edge>
-    <edge id="-3.215.60" from="3.215.60" to="3.220.18" priority="1" type="driving">
-        <lane id="-3.215.60_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="3.34" width="3.00" shape="216.82,179.24 220.16,179.24" type="driving"/>
+    <edge id="-3.215.60" from="3.215.60" to="3.220.18" priority="1" type="driving" length="4.57">
+        <lane id="-3.215.60_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="4.57" width="3.00" shape="216.82,179.24 220.16,179.24" type="driving"/>
     </edge>
-    <edge id="-3.220.18" from="3.220.18" to="3.222.44" priority="1" type="driving">
+    <edge id="-3.220.18" from="3.220.18" to="3.222.44" priority="1" type="driving" length="2.26">
         <lane id="-3.220.18_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="2.26" width="3.00" shape="220.16,179.24 222.42,179.24" type="driving"/>
     </edge>
-    <edge id="-3.222.44" from="3.222.44" to="1000000" priority="1" type="driving" shape="222.42,180.74 224.53,180.74">
+    <edge id="-3.222.44" from="3.222.44" to="1000000" priority="1" type="driving" length="2.11" shape="222.42,180.74 224.53,180.74">
         <lane id="-3.222.44_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="2.11" width="3.00" shape="222.42,179.24 224.53,179.24" type="driving"/>
     </edge>
-    <edge id="-4.0.00" from="4.begin" to="4.157.64" priority="1" type="driving" shape="489.84,181.27 477.87,181.26 455.92,181.24 429.98,181.22 408.03,181.21 376.10,181.20 348.16,181.20 332.20,181.20">
+    <edge id="-4.0.00" from="4.begin" to="4.157.64" priority="1" type="driving" length="157.64" shape="489.84,181.27 477.87,181.26 455.92,181.24 429.98,181.22 408.03,181.21 376.10,181.20 348.16,181.20 332.20,181.20">
         <lane id="-4.0.00_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="157.64" width="3.25" shape="489.84,182.89 477.87,182.88 455.92,182.86 429.98,182.84 408.03,182.83 376.10,182.82 348.16,182.82 332.20,182.82" type="driving"/>
     </edge>
-    <edge id="-4.157.64" from="4.157.64" to="4.221.34" priority="1" type="driving">
+    <edge id="-4.157.64" from="4.157.64" to="4.221.34" priority="1" type="driving" length="63.70">
         <lane id="-4.157.64_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="63.70" width="3.25" shape="332.20,182.82 268.50,182.82" type="driving"/>
     </edge>
-    <edge id="-4.221.34" from="4.221.34" to="4.224.10" priority="1" type="driving">
+    <edge id="-4.221.34" from="4.221.34" to="4.224.10" priority="1" type="driving" length="2.76">
         <lane id="-4.221.34_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="2.76" width="3.25" shape="268.50,182.82 265.74,182.82" type="driving"/>
     </edge>
-    <edge id="-4.224.10" from="4.224.10" to="4.231.64" priority="1" type="driving">
-        <lane id="-4.224.10_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="7.42" width="3.25" shape="265.74,182.82 258.32,182.82" type="driving"/>
+    <edge id="-4.224.10" from="4.224.10" to="4.231.64" priority="1" type="driving" length="7.54">
+        <lane id="-4.224.10_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="7.54" width="3.25" shape="265.74,182.82 258.32,182.82" type="driving"/>
     </edge>
-    <edge id="-4.231.64" from="4.231.64" to="4.236.70" priority="1" type="driving" shape="258.20,181.20 256.52,181.26 254.83,181.39 253.15,181.45">
-        <lane id="-4.231.64_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="3.47" width="3.25" shape="258.14,182.83 256.61,182.88 254.92,183.01 254.68,183.02" type="driving"/>
+    <edge id="-4.231.64" from="4.231.64" to="4.236.70" priority="1" type="driving" length="5.06" shape="258.20,181.20 256.52,181.26 254.83,181.39 253.15,181.45">
+        <lane id="-4.231.64_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="5.06" width="3.25" shape="258.14,182.83 256.61,182.88 254.92,183.01 254.68,183.02" type="driving"/>
     </edge>
-    <edge id="-4.236.70" from="4.236.70" to="4.239.39" priority="1" type="driving">
-        <lane id="-4.236.70_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="1.22" width="3.00" shape="251.68,182.95 250.46,182.95" type="driving"/>
+    <edge id="-4.236.70" from="4.236.70" to="4.239.39" priority="1" type="driving" length="2.69">
+        <lane id="-4.236.70_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="2.69" width="3.00" shape="251.68,182.95 250.46,182.95" type="driving"/>
     </edge>
-    <edge id="-4.239.39" from="4.239.39" to="4.240.14" priority="1" type="driving">
+    <edge id="-4.239.39" from="4.239.39" to="4.240.14" priority="1" type="driving" length="0.75">
         <lane id="-4.239.39_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="0.75" width="3.00" shape="250.46,182.95 249.71,182.95" type="driving"/>
     </edge>
-    <edge id="-4.240.14" from="4.240.14" to="1000000" priority="1" type="driving" shape="249.71,181.45 245.90,181.45">
+    <edge id="-4.240.14" from="4.240.14" to="1000000" priority="1" type="driving" length="3.81" shape="249.71,181.45 245.90,181.45">
         <lane id="-4.240.14_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="3.81" width="3.00" shape="249.71,182.95 245.90,182.95" type="driving"/>
     </edge>
-    <edge id="1.0.00" from="1.4.28" to="1000000" priority="1" type="driving" shape="235.32,193.27 235.32,188.99">
+    <edge id="1.0.00" from="1.4.28" to="1000000" priority="1" type="driving" length="4.28" shape="235.32,193.27 235.32,188.99">
         <lane id="1.0.00_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="4.28" width="3.00" shape="233.82,193.27 233.82,188.99" type="driving"/>
     </edge>
-    <edge id="1.13.31" from="1.16.77" to="1.13.31" priority="1" type="driving">
-        <lane id="1.13.31_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="1.96" width="3.00" shape="233.97,204.49 233.83,202.53" type="driving"/>
+    <edge id="1.13.31" from="1.16.77" to="1.13.31" priority="1" type="driving" length="3.46">
+        <lane id="1.13.31_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="3.46" width="3.00" shape="233.97,204.49 233.83,202.53" type="driving"/>
     </edge>
-    <edge id="1.16.77" from="1.17.09" to="1.16.77" priority="1" type="driving">
-        <lane id="1.16.77_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="0.20" width="3.25" shape="233.94,206.69 233.94,206.49" type="driving"/>
+    <edge id="1.16.77" from="1.17.09" to="1.16.77" priority="1" type="driving" length="0.32">
+        <lane id="1.16.77_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="0.32" width="3.25" shape="233.94,206.69 233.94,206.49" type="driving"/>
     </edge>
-    <edge id="1.17.09" from="1.17.90" to="1.17.09" priority="1" type="driving">
+    <edge id="1.17.09" from="1.17.90" to="1.17.09" priority="1" type="driving" length="0.81">
         <lane id="1.17.09_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="0.81" width="3.25" shape="233.94,206.88 233.94,206.07" type="driving"/>
     </edge>
-    <edge id="1.17.90" from="1.24.42" to="1.17.90" priority="1" type="driving">
+    <edge id="1.17.90" from="1.24.42" to="1.17.90" priority="1" type="driving" length="6.52">
         <lane id="1.17.90_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="6.52" width="3.25" shape="233.94,213.40 233.94,206.88" type="driving"/>
     </edge>
-    <edge id="1.24.42" from="1.30.20" to="1.24.42" priority="1" type="driving">
+    <edge id="1.24.42" from="1.30.20" to="1.24.42" priority="1" type="driving" length="5.78">
         <lane id="1.24.42_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="5.78" width="3.25" shape="233.94,219.18 233.94,213.40" type="driving"/>
     </edge>
-    <edge id="1.30.20" from="1.32.61" to="1.30.20" priority="1" type="driving">
+    <edge id="1.30.20" from="1.32.61" to="1.30.20" priority="1" type="driving" length="2.41">
         <lane id="1.30.20_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="2.41" width="3.25" shape="233.94,221.59 233.94,219.18" type="driving"/>
     </edge>
-    <edge id="1.32.61" from="1.43.49" to="1.32.61" priority="1" type="driving">
+    <edge id="1.32.61" from="1.43.49" to="1.32.61" priority="1" type="driving" length="10.88">
         <lane id="1.32.61_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="10.88" width="3.25" shape="233.94,232.47 233.94,221.59" type="driving"/>
     </edge>
-    <edge id="1.4.28" from="1.6.25" to="1.4.28" priority="1" type="driving">
+    <edge id="1.4.28" from="1.6.25" to="1.4.28" priority="1" type="driving" length="1.97">
         <lane id="1.4.28_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="1.97" width="3.00" shape="233.82,195.24 233.82,193.27" type="driving"/>
     </edge>
-    <edge id="1.43.49" from="1.end" to="1.43.49" priority="1" type="driving" shape="235.43,421.35 235.44,405.44 235.45,389.54 235.46,373.63 235.52,313.99 235.54,290.13 235.55,276.21 235.56,260.30 235.57,244.40 235.57,232.47">
+    <edge id="1.43.49" from="1.end" to="1.43.49" priority="1" type="driving" length="188.88" shape="235.43,421.35 235.44,405.44 235.45,389.54 235.46,373.63 235.52,313.99 235.54,290.13 235.55,276.21 235.56,260.30 235.57,244.40 235.57,232.47">
         <lane id="1.43.49_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="188.88" width="3.25" shape="233.81,421.35 233.82,405.44 233.83,389.54 233.84,373.63 233.90,313.99 233.92,290.13 233.93,276.21 233.94,260.30 233.95,244.40 233.94,232.47" type="driving"/>
     </edge>
-    <edge id="1.6.25" from="1.13.31" to="1.6.25" priority="1" type="driving">
-        <lane id="1.6.25_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="6.93" width="3.00" shape="233.82,202.17 233.82,195.24" type="driving"/>
+    <edge id="1.6.25" from="1.13.31" to="1.6.25" priority="1" type="driving" length="7.06">
+        <lane id="1.6.25_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="7.06" width="3.00" shape="233.82,202.17 233.82,195.24" type="driving"/>
     </edge>
-    <edge id="2.0.00" from="2.123.31" to="2.begin" priority="1" type="driving" shape="236.17,123.31 236.17,101.43 236.18,25.86 236.18,0.00">
+    <edge id="2.0.00" from="2.123.31" to="2.begin" priority="1" type="driving" length="123.31" shape="236.17,123.31 236.17,101.43 236.18,25.86 236.18,0.00">
         <lane id="2.0.00_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="123.31" width="3.25" shape="234.54,123.31 234.55,101.43 234.56,25.86 234.56,0.00" type="driving"/>
     </edge>
-    <edge id="2.123.31" from="2.145.02" to="2.123.31" priority="1" type="driving">
+    <edge id="2.123.31" from="2.145.02" to="2.123.31" priority="1" type="driving" length="21.71">
         <lane id="2.123.31_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="21.71" width="3.25" shape="234.54,145.02 234.54,123.31" type="driving"/>
     </edge>
-    <edge id="2.145.02" from="2.148.08" to="2.145.02" priority="1" type="driving">
+    <edge id="2.145.02" from="2.148.08" to="2.145.02" priority="1" type="driving" length="3.06">
         <lane id="2.145.02_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="3.06" width="3.25" shape="234.54,148.08 234.54,145.02" type="driving"/>
     </edge>
-    <edge id="2.148.08" from="2.153.62" to="2.148.08" priority="1" type="driving">
+    <edge id="2.148.08" from="2.153.62" to="2.148.08" priority="1" type="driving" length="5.54">
         <lane id="2.148.08_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="5.54" width="3.25" shape="234.54,153.62 234.54,148.08" type="driving"/>
     </edge>
-    <edge id="2.153.62" from="2.160.58" to="2.153.62" priority="1" type="driving">
-        <lane id="2.153.62_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="6.84" width="3.25" shape="234.54,160.46 234.54,153.62" type="driving"/>
+    <edge id="2.153.62" from="2.160.58" to="2.153.62" priority="1" type="driving" length="6.96">
+        <lane id="2.153.62_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="6.96" width="3.25" shape="234.54,160.46 234.54,153.62" type="driving"/>
     </edge>
-    <edge id="2.160.58" from="2.166.00" to="2.160.58" priority="1" type="driving" shape="236.42,165.99 236.36,164.19 236.23,162.38 236.17,160.58">
-        <lane id="2.160.58_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="3.82" width="3.25" shape="234.75,164.57 234.74,164.28 234.61,162.47 234.55,160.76" type="driving"/>
+    <edge id="2.160.58" from="2.166.00" to="2.160.58" priority="1" type="driving" length="5.42" shape="236.42,165.99 236.36,164.19 236.23,162.38 236.17,160.58">
+        <lane id="2.160.58_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="5.42" width="3.25" shape="234.75,164.57 234.74,164.28 234.61,162.47 234.55,160.76" type="driving"/>
     </edge>
-    <edge id="2.166.00" from="2.168.67" to="2.166.00" priority="1" type="driving">
-        <lane id="2.166.00_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="1.20" width="3.50" shape="234.67,168.66 234.67,167.46" type="driving"/>
+    <edge id="2.166.00" from="2.168.67" to="2.166.00" priority="1" type="driving" length="2.67">
+        <lane id="2.166.00_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="2.67" width="3.50" shape="234.67,168.66 234.67,167.46" type="driving"/>
     </edge>
-    <edge id="2.168.67" from="2.171.25" to="2.168.67" priority="1" type="driving">
+    <edge id="2.168.67" from="2.171.25" to="2.168.67" priority="1" type="driving" length="2.58">
         <lane id="2.168.67_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="2.58" width="3.50" shape="234.67,171.24 234.67,168.66" type="driving"/>
     </edge>
-    <edge id="2.171.25" from="1000000" to="2.171.25" priority="1" type="driving" shape="236.42,172.52 236.42,171.24">
+    <edge id="2.171.25" from="1000000" to="2.171.25" priority="1" type="driving" length="1.28" shape="236.42,172.52 236.42,171.24">
         <lane id="2.171.25_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="1.28" width="3.50" shape="234.67,172.52 234.67,171.24" type="driving"/>
     </edge>
-    <edge id="3.0.00" from="3.146.75" to="3.begin" priority="1" type="driving" shape="146.75,180.97 130.89,180.97 95.19,180.96 0.00,180.97">
+    <edge id="3.0.00" from="3.146.75" to="3.begin" priority="1" type="driving" length="146.75" shape="146.75,180.97 130.89,180.97 95.19,180.96 0.00,180.97">
         <lane id="3.0.00_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="146.75" width="3.25" shape="146.75,182.59 130.89,182.59 95.19,182.59 0.00,182.59" type="driving"/>
     </edge>
-    <edge id="3.146.75" from="3.196.50" to="3.146.75" priority="1" type="driving">
+    <edge id="3.146.75" from="3.196.50" to="3.146.75" priority="1" type="driving" length="49.75">
         <lane id="3.146.75_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="49.75" width="3.25" shape="196.50,182.61 146.75,182.59" type="driving"/>
     </edge>
-    <edge id="3.196.50" from="3.200.46" to="3.196.50" priority="1" type="driving">
+    <edge id="3.196.50" from="3.200.46" to="3.196.50" priority="1" type="driving" length="3.96">
         <lane id="3.196.50_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="3.96" width="3.25" shape="200.46,182.62 196.50,182.62" type="driving"/>
     </edge>
-    <edge id="3.200.46" from="3.206.06" to="3.200.46" priority="1" type="driving">
+    <edge id="3.200.46" from="3.206.06" to="3.200.46" priority="1" type="driving" length="5.60">
         <lane id="3.200.46_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="5.60" width="3.25" shape="206.06,182.62 200.46,182.62" type="driving"/>
     </edge>
-    <edge id="3.206.06" from="3.213.18" to="3.206.06" priority="1" type="driving">
-        <lane id="3.206.06_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="6.95" width="3.25" shape="213.01,182.62 206.06,182.62" type="driving"/>
+    <edge id="3.206.06" from="3.213.18" to="3.206.06" priority="1" type="driving" length="7.12">
+        <lane id="3.206.06_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="7.12" width="3.25" shape="213.01,182.62 206.06,182.62" type="driving"/>
     </edge>
-    <edge id="3.213.18" from="3.215.60" to="3.213.18" priority="1" type="driving">
-        <lane id="3.213.18_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="1.01" width="3.25" shape="214.52,182.48 213.51,182.59" type="driving"/>
+    <edge id="3.213.18" from="3.215.60" to="3.213.18" priority="1" type="driving" length="2.42">
+        <lane id="3.213.18_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="2.42" width="3.25" shape="214.52,182.48 213.51,182.59" type="driving"/>
     </edge>
-    <edge id="3.215.60" from="3.220.18" to="3.215.60" priority="1" type="driving">
-        <lane id="3.215.60_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="3.34" width="3.50" shape="220.16,182.49 216.82,182.49" type="driving"/>
+    <edge id="3.215.60" from="3.220.18" to="3.215.60" priority="1" type="driving" length="4.57">
+        <lane id="3.215.60_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="4.57" width="3.50" shape="220.16,182.49 216.82,182.49" type="driving"/>
     </edge>
-    <edge id="3.220.18" from="3.222.44" to="3.220.18" priority="1" type="driving">
+    <edge id="3.220.18" from="3.222.44" to="3.220.18" priority="1" type="driving" length="2.26">
         <lane id="3.220.18_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="2.26" width="3.50" shape="222.42,182.49 220.16,182.49" type="driving"/>
     </edge>
-    <edge id="3.222.44" from="1000000" to="3.222.44" priority="1" type="driving" shape="224.53,180.74 222.42,180.74">
+    <edge id="3.222.44" from="1000000" to="3.222.44" priority="1" type="driving" length="2.11" shape="224.53,180.74 222.42,180.74">
         <lane id="3.222.44_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="2.11" width="3.50" shape="224.53,182.49 222.42,182.49" type="driving"/>
     </edge>
-    <edge id="4.0.00" from="4.157.64" to="4.begin" priority="1" type="driving" shape="332.20,181.20 348.16,181.20 376.10,181.20 408.03,181.21 429.98,181.22 455.92,181.24 477.87,181.26 489.84,181.27">
+    <edge id="4.0.00" from="4.157.64" to="4.begin" priority="1" type="driving" length="157.64" shape="332.20,181.20 348.16,181.20 376.10,181.20 408.03,181.21 429.98,181.22 455.92,181.24 477.87,181.26 489.84,181.27">
         <lane id="4.0.00_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="157.64" width="3.25" shape="332.20,179.57 348.16,179.57 376.10,179.58 408.03,179.59 429.98,179.60 455.92,179.62 477.87,179.64 489.84,179.65" type="driving"/>
     </edge>
-    <edge id="4.157.64" from="4.221.34" to="4.157.64" priority="1" type="driving">
+    <edge id="4.157.64" from="4.221.34" to="4.157.64" priority="1" type="driving" length="63.70">
         <lane id="4.157.64_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="63.70" width="3.25" shape="268.50,179.57 332.20,179.57" type="driving"/>
     </edge>
-    <edge id="4.221.34" from="4.224.10" to="4.221.34" priority="1" type="driving">
+    <edge id="4.221.34" from="4.224.10" to="4.221.34" priority="1" type="driving" length="2.76">
         <lane id="4.221.34_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="2.76" width="3.25" shape="265.74,179.57 268.50,179.57" type="driving"/>
     </edge>
-    <edge id="4.224.10" from="4.231.64" to="4.224.10" priority="1" type="driving">
-        <lane id="4.224.10_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="7.42" width="3.25" shape="258.32,179.57 265.74,179.57" type="driving"/>
+    <edge id="4.224.10" from="4.231.64" to="4.224.10" priority="1" type="driving" length="7.54">
+        <lane id="4.224.10_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="7.54" width="3.25" shape="258.32,179.57 265.74,179.57" type="driving"/>
     </edge>
-    <edge id="4.231.64" from="4.236.70" to="4.231.64" priority="1" type="driving" shape="253.15,181.45 254.83,181.39 256.52,181.26 258.20,181.20">
-        <lane id="4.231.64_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="3.47" width="3.25" shape="254.56,179.77 254.74,179.77 256.43,179.64 258.02,179.58" type="driving"/>
+    <edge id="4.231.64" from="4.236.70" to="4.231.64" priority="1" type="driving" length="5.06" shape="253.15,181.45 254.83,181.39 256.52,181.26 258.20,181.20">
+        <lane id="4.231.64_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="5.06" width="3.25" shape="254.56,179.77 254.74,179.77 256.43,179.64 258.02,179.58" type="driving"/>
     </edge>
-    <edge id="4.236.70" from="4.239.39" to="4.236.70" priority="1" type="driving">
-        <lane id="4.236.70_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="1.22" width="3.50" shape="250.46,179.70 251.68,179.70" type="driving"/>
+    <edge id="4.236.70" from="4.239.39" to="4.236.70" priority="1" type="driving" length="2.69">
+        <lane id="4.236.70_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="2.69" width="3.50" shape="250.46,179.70 251.68,179.70" type="driving"/>
     </edge>
-    <edge id="4.239.39" from="4.240.14" to="4.239.39" priority="1" type="driving">
+    <edge id="4.239.39" from="4.240.14" to="4.239.39" priority="1" type="driving" length="0.75">
         <lane id="4.239.39_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="0.75" width="3.50" shape="249.71,179.70 250.46,179.70" type="driving"/>
     </edge>
-    <edge id="4.240.14" from="1000000" to="4.240.14" priority="1" type="driving" shape="245.90,181.45 249.71,181.45">
+    <edge id="4.240.14" from="1000000" to="4.240.14" priority="1" type="driving" length="3.81" shape="245.90,181.45 249.71,181.45">
         <lane id="4.240.14_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="3.81" width="3.50" shape="245.90,179.70 249.71,179.70" type="driving"/>
     </edge>
 

@@ -93,6 +93,8 @@ Assuming the edge has a further lane section starting at
 `s`=100, a further edge named '100.100.00'
 would be built.
 
+Imported edges use the length of their section along the OpenDRIVE reference line in metres. The section length is the difference between consecutive `s` positions or between the final `s` position and the road length. Both directions use the same section length.
+
 The importer checks whether the lane sections are given in the right
 order (increasing `s`-value) and resorts them,
 if not. Additionally, lane sections that are very short, this means the
