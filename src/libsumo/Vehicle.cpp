@@ -949,6 +949,12 @@ Vehicle::getSecureGap(const std::string& vehID, double speed, double leaderSpeed
 
 
 double
+Vehicle::getBrakeGap(const std::string& vehID, double speed) {
+    return getSecureGap(vehID, speed, 0, 1);
+}
+
+
+double
 Vehicle::getStopSpeed(const std::string& vehID, const double speed, double gap) {
     MSBaseVehicle* vehicle = Helper::getVehicle(vehID);
     MSVehicle* veh = dynamic_cast<MSVehicle*>(vehicle);

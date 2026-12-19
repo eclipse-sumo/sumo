@@ -255,6 +255,8 @@ The returned value is the safe follow speed in m/s
 The leaderID is optional. Only a few car follow models such as CACC may require the identity of the leader to return the correct value
 The returned value is the safe gap for following the given leader in m.
 
+`vehicle.getBrakeGap(vehID, speed)` returns the secure gap in meters for a stationary leader. It calls `getSecureGap(vehID, speed, 0, 1)` using the vehicle's car-following model. Supply the vehicle speed in m/s.
+
 ### stopSpeed (0x1d)
 
 |         byte          | int   | double | double |
