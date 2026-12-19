@@ -305,7 +305,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="A0B0" to="B0right0" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="A0B0" to="B0right0" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from="A0bottom0" to="bottom0A0" fromLane="2" toLane="2" dir="t" state="M"/>
-    <connection from="A0left0" to="-gneE1" fromLane="1" toLane="0" dir="s" state="M"/>
+    <connection from="A0left0" to="-gneE1" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="A0left0" to="left0A0" fromLane="1" toLane="1" dir="t" state="m"/>
     <connection from="A1A0" to="A0left0" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from="A1A0" to="A0bottom0" fromLane="0" toLane="0" dir="s" state="M"/>
