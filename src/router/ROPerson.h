@@ -280,6 +280,9 @@ public:
         inline const std::string& getStopDest() const {
             return destStop;
         }
+        inline double getDepartPos() const {
+            return dep;
+        }
         inline double getDestinationPos() const {
             return arr == std::numeric_limits<double>::infinity() ? 0 : arr;
         }

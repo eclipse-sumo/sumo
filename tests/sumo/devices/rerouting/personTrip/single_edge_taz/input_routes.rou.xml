@@ -1,0 +1,20 @@
+<routes>
+    <person id="bothZones_walk" depart="0">
+        <personTrip fromTaz="origin-zone" toTaz="dest-zone" />
+    </person>
+    <person id="bothEdges_walk" depart="30">
+        <personTrip from="A0toB0" to="C1toC2" arrivalPos="90.5" />
+    </person>
+    <person id="reverseRoles_walk" depart="60">
+        <personTrip fromTaz="origin-sink" toTaz="dest-source" />
+    </person>
+    <person id="reverseEdges_walk" depart="90" departPos="92">
+        <personTrip from="A0toB0" to="C1toC2" arrivalPos="0" />
+    </person>
+    <person id="edgeToZone_car" depart="120">
+        <personTrip from="A0toB0" toTaz="dest-zone" modes="car" />
+    </person>
+    <person id="bothEdges_car" depart="150">
+        <personTrip from="A0toB0" to="C1toC2" arrivalPos="90.5" modes="car" />
+    </person>
+</routes>

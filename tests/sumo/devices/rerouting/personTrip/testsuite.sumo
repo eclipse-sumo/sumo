@@ -193,6 +193,9 @@ missed_bus_reroute
 # trip with fromTaz and toTaz
 taz
 
+# Match routes from singleton TAZs to positioned road trips
+single_edge_taz
+
 # last edge of the ride differs from first edge of the walk
 atJunction_ride_walk
 
