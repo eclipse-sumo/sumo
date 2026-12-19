@@ -101,12 +101,4 @@
         <xsd:attribute name="nodes" type="xsd:string" use="required"/>
     </xsd:complexType>
 
-    <xsd:simpleType name="tlLayoutType">
-        <xsd:restriction base="xsd:string">
-            <xsd:enumeration value="opposites"/>
-            <xsd:enumeration value="incoming"/>
-            <xsd:enumeration value="alternateOneWay"/>
-        </xsd:restriction>
-    </xsd:simpleType>
-
 </xsd:schema>

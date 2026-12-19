@@ -64,24 +64,21 @@ NBOwnTLDef::NBOwnTLDef(const std::string& id,
                        const std::vector<NBNode*>& junctions, SUMOTime offset,
                        TrafficLightType type) :
     NBTrafficLightDefinition(id, junctions, DefaultProgramID, offset, type),
-    myHaveSinglePhase(false),
-    myLayout(TrafficLightLayout::DEFAULT) {
+    myHaveSinglePhase(false) {
 }
 
 
 NBOwnTLDef::NBOwnTLDef(const std::string& id, NBNode* junction, SUMOTime offset,
                        TrafficLightType type) :
     NBTrafficLightDefinition(id, junction, DefaultProgramID, offset, type),
-    myHaveSinglePhase(false),
-    myLayout(TrafficLightLayout::DEFAULT) {
+    myHaveSinglePhase(false) {
 }
 
 
 NBOwnTLDef::NBOwnTLDef(const std::string& id, SUMOTime offset,
                        TrafficLightType type) :
     NBTrafficLightDefinition(id, DefaultProgramID, offset, type),
-    myHaveSinglePhase(false),
-    myLayout(TrafficLightLayout::DEFAULT) {
+    myHaveSinglePhase(false) {
 }
 
 
@@ -298,12 +295,14 @@ NBOwnTLDef::computeLogicAndConts(int brakingTimeSeconds, bool onlyConts) {
     const double minorLeftSpeedThreshold = OptionsCont::getOptions().getFloat("tls.minor-left.max-speed");
     const bool noMixed = OptionsCont::getOptions().getBool("tls.no-mixed");
     // left-turn phases do not work well for joined tls, so we build incoming instead
-    if (myLayout == TrafficLightLayout::DEFAULT) {
-        // @note this prevents updating after loading plain-xml into netedit computing tls and then changing the default layout
-        myLayout = SUMOXMLDefinitions::TrafficLightLayouts.get(OptionsCont::getOptions().getString("tls.layout"));
+    const OptionsCont& options = OptionsCont::getOptions();
+    const TrafficLightLayout layout = myLayout == TrafficLightLayout::DEFAULT
+                                      ? SUMOXMLDefinitions::TrafficLightLayouts.get(options.getString("tls.layout")) : myLayout;
+    if (myLayout == TrafficLightLayout::DEFAULT && !options.isDefault("tls.layout")) {
+        myLayout = layout;
     }
     // corridorLike() resets crossing indices so should be called first
-    const bool groupOpposites = (myLayout == TrafficLightLayout::OPPOSITES && (myControlledNodes.size() <= 2 || corridorLike()));
+    const bool groupOpposites = (layout == TrafficLightLayout::OPPOSITES && (myControlledNodes.size() <= 2 || corridorLike()));
 
     // things collect for NEMA phase building
     std::vector<std::pair<NBEdge*, NBEdge*> > chosenList;
@@ -647,7 +646,7 @@ NBOwnTLDef::computeLogicAndConts(int brakingTimeSeconds, bool onlyConts) {
             logic->addStep(brakingTime, state);
             // add optional all-red state
             if (!buildLeftGreenPhase) {
-                if (myLayout == TrafficLightLayout::ALTERNATE_ONEWAY) {
+                if (layout == TrafficLightLayout::ALTERNATE_ONEWAY) {
                     allRedTime = computeEscapeTime(state, fromEdges, toEdges);
                 }
                 buildAllRedState(allRedTime + MAX2(0ll, maxCross - brakingTime - allRedTime), logic, state);
@@ -782,7 +781,7 @@ NBOwnTLDef::computeLogicAndConts(int brakingTimeSeconds, bool onlyConts) {
         logic->addStep(redTime, std::string(totalNumLinks, 'r'));
     }
 
-    if (myLayout == TrafficLightLayout::ALTERNATE_ONEWAY) {
+    if (layout == TrafficLightLayout::ALTERNATE_ONEWAY) {
         // exiting the oneway section should always be possible
         deactivateInsideEdges(logic, fromEdges);
     }

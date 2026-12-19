@@ -169,6 +169,8 @@ default may be changed using the option **--tls.default-type** {{DT_STR}}.
 If you leave out the tlLayout of the node, it is set to *opposites*. This
 default may be changed using the option **--tls.layout** {{DT_STR}}
 
+Netconvert records an explicitly selected layout in the `tlLayout` attribute of each affected `<tlLogic>` in the network file. When you reload the file, **--tls.rebuild** uses the saved layout to generate phases. Specify **--tls.layout** together with **--tls.rebuild** to select a new layout.
+
 - `opposites`: roads from opposite directions get the green light at the same time. Left turns (which conflict with the opposite stream) either have a green-with-conflict ('m') or get their own phase.
 - `incoming`: each incoming road gets its own green phase
 - `alternateOneWay`: This program is for a joined controller that regulates alternating one-way access from two or more sides of a work zone (or narrow road). each incoming road gets its own green phase and there is an all-red phase according to the size of the work zone for traffic to clear before the next direction starts up.

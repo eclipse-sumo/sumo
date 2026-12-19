@@ -180,6 +180,9 @@ NBTrafficLightLogicCont::computeLogics(OptionsCont& oc) {
                 }
                 NBOwnTLDef* oDef = new NBOwnTLDef(def->getID(), def->getNodes(), def->getOffset(), type);
                 oDef->setProgramID(def->getProgramID());
+                if (oc.isDefault("tls.layout")) {
+                    oDef->setLayout(def->getLayout());
+                }
                 oDef->setParticipantsInformation();
                 for (NBEdge* e : oDef->getIncomingEdges()) {
                     e->clearControllingTLInformation();
