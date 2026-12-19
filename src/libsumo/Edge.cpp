@@ -399,7 +399,11 @@ Edge::setFriction(const std::string& edgeID, double friction) {
 
 void
 Edge::setParameter(const std::string& edgeID, const std::string& name, const std::string& value) {
-    getEdge(edgeID)->setParameter(name, value);
+    try {
+        getEdge(edgeID)->setParameter(name, value);
+    } catch (ProcessError& e) {
+        throw TraCIException(e.what());
+    }
 }
 
 

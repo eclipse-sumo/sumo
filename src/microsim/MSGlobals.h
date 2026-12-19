@@ -24,6 +24,8 @@
 #include <config.h>
 
 #include <map>
+#include <string>
+#include <vector>
 #include <utils/common/SUMOTime.h>
 
 
@@ -89,6 +91,9 @@ public:
 
     /** information whether the routes shall be checked for connectivity */
     static bool gCheckRoutes;
+
+    /// Generic edge and vehicle type parameters used as numeric routing limits
+    static std::vector<std::string> gRestrictionParams;
 
     /** information whether dangerous insertion speeds are permitted */
     static bool gEmergencyInsert;

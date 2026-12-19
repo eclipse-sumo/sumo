@@ -80,15 +80,16 @@ should be used.
 The default vehicle classes (including the values `custom1` and `custom2`) can handle most requirements for modeling network access restrictions.
 However, in some domains such as shipping (draught, beam) and railroads (axle weight, grade), it may be necessary to provide for fine grained numerical access models.
 
-For this, [duarouter](../duarouter.md) provides the option **--restriction-params** to set list of edge and vehicle type [generic parameters](GenericParameters.md) names.
+In [SUMO](../sumo.md) and [DUAROUTER](../duarouter.md), **--restriction-params** selects the numeric edge and vehicle type [parameters](GenericParameters.md) that determine access.
 
-- Only those vehicles where the restriction param has a lower value than the corresponding edge param are allowed to move on an edge.
+- Set limits on the road, rail, or waterway edges listed in vehicle routes.
+- A vehicle may use an edge when every selected vehicle type parameter is less than or equal to the corresponding edge limit.
 - If a `<vType>` does not define a restriction param its value is initialized to *0*.
 - If an `<edge>` does not define a restriction param its value is initialized to *1e40*.
 
 Restrictions on ship draught could be modeled in the following manner:
 
-`duarouter --restriction-params draught -n net.net.xml -r routes.rou.xml`
+`sumo --restriction-params draught -n net.net.xml -r routes.rou.xml`
 
 where *net.net.xml* has an edge defined as
 
