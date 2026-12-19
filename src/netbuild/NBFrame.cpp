@@ -21,6 +21,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cmath>
 #include <string>
 #include <fstream>
 #include <utils/options/OptionsCont.h>
@@ -325,7 +326,7 @@ NBFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
     oc.addSynonyme("roundabouts.guess", "guess-roundabouts", true);
     oc.addDescription("roundabouts.guess", "Processing", TL("Enable roundabout-guessing"));
 
-    // The Putrajaya Roundabout (Malaysia) holds the Guinness record for the world’s largest roundabout with 3.4km.
+    // The Putrajaya Roundabout (Malaysia) holds the Guinness record for the world's largest roundabout with 3.4km.
     oc.doRegister("roundabouts.guess.max-length", new Option_Float(3500));
     oc.addDescription("roundabouts.guess.max-length", "Processing", TL("Structures with a circumference above FLOAT threshold are not classified as roundabout"));
 
@@ -758,6 +759,11 @@ NBFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
         oc.doRegister("ramps.guess-acceleration-lanes", new Option_Bool(true));
         oc.addDescription("ramps.guess-acceleration-lanes", "Ramp Guessing", TL("Guess on-ramps and mark acceleration lanes if they exist but do not add new lanes"));
 
+        oc.doRegister("ramps.weave-connections", new Option_Float(300));
+        oc.addDescription("ramps.weave-connections", "Ramp Guessing",
+                          TL("Build extra off-ramp connections at weaving sections up to FLOAT meters long"
+                             " (0 disables them)"));
+
         oc.doRegister("ramps.max-ramp-speed", new Option_Float(-1));
         oc.addSynonyme("ramps.max-ramp-speed", "ramp-guess.max-ramp-speed", true);
         oc.addDescription("ramps.max-ramp-speed", "Ramp Guessing", TL("Treat edges with speed > FLOAT as no ramps"));
@@ -860,6 +866,13 @@ NBFrame::checkOptions(OptionsCont& oc) {
     if (oc.getFloat("roundabouts.visibility-distance") < 0 && oc.getFloat("roundabouts.visibility-distance") != NBEdge::UNSPECIFIED_VISIBILITY_DISTANCE) {
         WRITE_ERROR(TL("roundabouts.visibility-distance must be positive or -1"));
         ok = false;
+    }
+    if (oc.exists("ramps.weave-connections")) {
+        const double maxWeaveLength = oc.getFloat("ramps.weave-connections");
+        if (!std::isfinite(maxWeaveLength) || maxWeaveLength < 0) {
+            WRITE_ERROR(TL("'ramps.weave-connections' must be a finite, non-negative length"));
+            ok = false;
+        }
     }
     if (oc.isDefault("railway.topology.repair") && oc.getBool("railway.topology.repair.connect-straight")) {
         oc.setDefault("railway.topology.repair", "true");

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:56:02 by Eclipse SUMO netconvert Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-15T05:34:17.620175+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="input_plain.nod.xml"/>
@@ -28,7 +28,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <xml-validation value="never"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -44,10 +44,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
     <edge id=":2_0" function="internal">
         <lane id=":2_0_0" index="0" speed="7.11" length="4.40" shape="203.42,92.00 204.53,91.90 205.57,91.59 206.51,91.08 207.38,90.36"/>
+        <lane id=":2_0_1" index="1" speed="8.41" length="6.31" shape="203.42,95.20 204.36,94.54 205.51,93.05 206.60,91.41 207.38,90.36"/>
     </edge>
-    <edge id=":2_1" function="internal">
-        <lane id=":2_1_0" index="0" speed="21.00" length="4.64" shape="203.42,95.20 208.06,95.20"/>
-        <lane id=":2_1_1" index="1" speed="21.00" length="4.64" shape="203.42,98.40 208.06,98.40"/>
+    <edge id=":2_2" function="internal">
+        <lane id=":2_2_0" index="0" speed="21.00" length="4.64" shape="203.42,95.20 208.06,95.20"/>
+        <lane id=":2_2_1" index="1" speed="21.00" length="4.64" shape="203.42,98.40 208.06,98.40"/>
     </edge>
 
     <edge id="1" from="0" to="1" priority="-1">
@@ -76,10 +77,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="000" cont="0"/>
         <request index="2" response="000" foes="000" cont="0"/>
     </junction>
-    <junction id="2" type="priority" x="200.00" y="100.00" incLanes="2_0 2_1 2_2" intLanes=":2_0_0 :2_1_0 :2_1_1" shape="208.06,100.00 208.06,93.60 207.37,93.37 207.34,93.07 207.52,92.66 207.91,92.14 208.51,91.49 206.25,89.23 205.41,89.88 204.95,90.11 204.47,90.27 203.96,90.37 203.42,90.40 203.42,100.00">
-        <request index="0" response="000" foes="000" cont="0"/>
-        <request index="1" response="000" foes="000" cont="0"/>
-        <request index="2" response="000" foes="000" cont="0"/>
+    <junction id="2" type="priority" x="200.00" y="100.00" incLanes="2_0 2_1 2_2" intLanes=":2_0_0 :2_0_1 :2_2_0 :2_2_1" shape="208.06,100.00 208.06,93.60 207.37,93.37 207.34,93.07 207.52,92.66 207.91,92.14 208.51,91.49 206.25,89.23 205.41,89.88 204.95,90.11 204.47,90.27 203.96,90.37 203.42,90.40 203.42,100.00">
+        <request index="0" response="0000" foes="0010" cont="0"/>
+        <request index="1" response="0001" foes="0001" cont="0"/>
+        <request index="2" response="0000" foes="0000" cont="0"/>
+        <request index="3" response="0000" foes="0000" cont="0"/>
     </junction>
     <junction id="J0" type="dead_end" x="300.00" y="0.00" incLanes="5_0" intLanes="" shape="297.74,-2.26 300.00,-0.00"/>
     <junction id="J1" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 2.26,-2.26"/>
@@ -88,15 +90,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="1" to="2" fromLane="0" toLane="1" via=":1_1_0" dir="s" state="M"/>
     <connection from="1" to="2" fromLane="1" toLane="2" via=":1_1_1" dir="s" state="M"/>
     <connection from="2" to="5" fromLane="0" toLane="0" via=":2_0_0" dir="r" state="M"/>
-    <connection from="2" to="3" fromLane="1" toLane="0" via=":2_1_0" dir="s" state="M"/>
-    <connection from="2" to="3" fromLane="2" toLane="1" via=":2_1_1" dir="s" state="M"/>
+    <connection from="2" to="5" fromLane="1" toLane="0" via=":2_0_1" dir="r" state="m"/>
+    <connection from="2" to="3" fromLane="1" toLane="0" via=":2_2_0" dir="s" state="M"/>
+    <connection from="2" to="3" fromLane="2" toLane="1" via=":2_2_1" dir="s" state="M"/>
     <connection from="4" to="2" fromLane="0" toLane="0" via=":1_0_0" dir="r" state="M"/>
 
     <connection from=":1_0" to="2" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from=":1_1" to="2" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from=":1_1" to="2" fromLane="1" toLane="2" dir="s" state="M"/>
     <connection from=":2_0" to="5" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from=":2_1" to="3" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":2_1" to="3" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":2_0" to="5" fromLane="1" toLane="0" dir="r" state="M"/>
+    <connection from=":2_2" to="3" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":2_2" to="3" fromLane="1" toLane="1" dir="s" state="M"/>
 
 </net>
