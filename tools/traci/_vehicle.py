@@ -1030,6 +1030,14 @@ class VehicleDomain(VTypeDomain):
             warnings.warn("API change now handles duration as floating point seconds", stacklevel=2)
         self._setCmd(tc.CMD_STOP, vehID, "tsdbdbdd", 7, edgeID, pos, laneIndex, duration, flags, startPos, until)
 
+    def stopNow(self, vehID, duration=tc.INVALID_DOUBLE_VALUE, until=tc.INVALID_DOUBLE_VALUE):
+        """Schedule a stop at the braking distance along the current lane and its continuation.
+
+        The vehicle must be on the road in a microscopic simulation. The duration
+        and until values use the same units and defaults as setStop.
+        """
+        self.setStop(vehID, "", pos=tc.INVALID_DOUBLE_VALUE, duration=duration, until=until)
+
     def setBusStop(self, vehID, stopID, duration=tc.INVALID_DOUBLE_VALUE,
                    until=tc.INVALID_DOUBLE_VALUE, flags=tc.STOP_DEFAULT):
         """setBusStop(string, string, double, double, integer) -> None

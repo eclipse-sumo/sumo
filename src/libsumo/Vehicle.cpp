@@ -1166,6 +1166,11 @@ Vehicle::setStop(const std::string& vehID,
                  int flags,
                  double startPos,
                  double until) {
+    if (edgeID.empty() && pos == INVALID_DOUBLE_VALUE && laneIndex == 0
+            && flags == STOP_DEFAULT && startPos == INVALID_DOUBLE_VALUE) {
+        stopNow(vehID, duration, until);
+        return;
+    }
     MSBaseVehicle* vehicle = Helper::getVehicle(vehID);
     SUMOVehicleParameter::Stop stopPars = Helper::buildStopParameters(edgeID,
                                           pos, laneIndex, startPos, flags, duration, until);
@@ -1173,6 +1178,31 @@ Vehicle::setStop(const std::string& vehID,
     if (!vehicle->addTraciStop(stopPars, error)) {
         throw TraCIException(error);
     }
+}
+
+
+void
+Vehicle::stopNow(const std::string& vehID, double duration, double until) {
+    const MSVehicle* vehicle = dynamic_cast<const MSVehicle*>(Helper::getVehicle(vehID));
+    if (vehicle == nullptr || !vehicle->isOnRoad()) {
+        throw TraCIException("stopNow requires a microscopic vehicle on the road.");
+    }
+    const MSLane* lane = vehicle->getLane();
+    const auto& continuations = vehicle->getBestLanesContinuation(lane);
+    double position = vehicle->getPositionOnLane() + vehicle->getBrakeGap();
+    int nextRouteEdge = 1;
+    while (position > lane->getLength()) {
+        auto link = MSLane::succLinkSec(*vehicle, nextRouteEdge, *lane, continuations);
+        if (lane->isLinkEnd(link)) {
+            throw TraCIException("No reachable stop position at braking distance for vehicle '" + vehID + "'.");
+        }
+        position -= lane->getLength();
+        lane = (*link)->getViaLaneOrLane();
+        if (!lane->getEdge().isInternal()) {
+            ++nextRouteEdge;
+        }
+    }
+    setStop(vehID, lane->getEdge().getID(), position, lane->getIndex(), duration, STOP_DEFAULT, INVALID_DOUBLE_VALUE, until);
 }
 
 
