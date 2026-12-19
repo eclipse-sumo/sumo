@@ -1,5 +1,6 @@
 # write edge geometries
 edges
+gzip_output
 
 # write lane geometries
 lanes
