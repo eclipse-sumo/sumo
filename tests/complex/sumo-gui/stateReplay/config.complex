@@ -1,0 +1,5 @@
+# The shared config normalizes Python warning locations.
+# Ignore the startup retry and its displayed source line independently.
+[run_dependent_text]
+errors:^UserWarning: Could not connect to TraCI server using port [0-9]+ \(TraCI server already finished\)\. Retrying with different port\.$
+errors:^  warnings\.warn\(\("Could not connect to TraCI server using port %s \(%s\)\." \+$
