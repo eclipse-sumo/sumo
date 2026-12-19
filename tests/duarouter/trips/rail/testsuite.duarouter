@@ -35,3 +35,6 @@ reversal_penalty_disable
 
 # see #18340
 short_start_back_on_dest
+
+# A virtual reversal must respect permissions in both directions
+reversal_permissions

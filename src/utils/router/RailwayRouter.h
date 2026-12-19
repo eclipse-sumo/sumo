@@ -228,6 +228,13 @@ private:
                 }
                 // prevent premature reversal on back edge (extend train length)
                 const double length = backIndex >= 0 ? backLengths[backIndex] : vehicle->getLength();
+                // Starting the search behind the train can require a longer reversal than the router checked.
+                if (backIndex >= 0 && railEdge->getOriginal() == nullptr
+                        && ((this->myHavePermissions && railEdge->replacementProhibits(vehicle, length))
+                            || (this->myHaveRestrictions && railEdge->replacementRestricts(vehicle, length)))) {
+                    into.resize(intoSize);
+                    return !avoidUnsafeBackTracking && _compute(from, to, vehicle, msTime, into, silent, true);
+                }
                 railEdge->insertOriginalEdges(length, into);
             }
 #ifdef RailwayRouter_DEBUG_ROUTES
