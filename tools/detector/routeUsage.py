@@ -22,14 +22,14 @@ import os
 import sys
 from collections import defaultdict
 
-if 'SUMO_HOME' in os.environ:
-    tools = os.path.join(os.environ['SUMO_HOME'], 'tools')
-    sys.path.append(os.path.join(tools))
-    import sumolib  # noqa
-    from sumolib.output import parse  # noqa
-    from sumolib.miscutils import Statistics  # noqa
+sumo_home = os.environ.get('SUMO_HOME')
+if sumo_home:
+    sys.path.append(os.path.join(sumo_home, 'tools'))
 else:
-    sys.exit("please declare environment variable 'SUMO_HOME'")
+    sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import sumolib  # noqa
+from sumolib.output import parse  # noqa
+from sumolib.miscutils import Statistics  # noqa
 
 
 def get_options():
