@@ -1,0 +1,13 @@
+<additional>
+    <poly id="jps.walkable_area_0" type="jupedsim.walkable_area" color="179,217,255" fill="1" layer="1.00" shape="-62.960000,-79.480000 -62.960000,61.750000 253.690000,61.750000 253.690000,-79.480000 -62.960000,-79.480000"/>
+    <rerouter id="first" edges="E4">
+        <interval begin="0" end="1000">
+            <viaProbReroute id="E2" probability="1"/>
+        </interval>
+    </rerouter>
+    <rerouter id="second" edges="E2">
+        <interval begin="0" end="1000">
+            <viaProbReroute id="E1" probability="1"/>
+        </interval>
+    </rerouter>
+</additional>

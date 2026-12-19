@@ -1,0 +1,5 @@
+<routes>
+    <person id="p" depart="0">
+        <walk edges="E1 E4 E3"/>
+    </person>
+</routes>

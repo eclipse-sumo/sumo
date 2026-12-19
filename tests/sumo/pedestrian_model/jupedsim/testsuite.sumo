@@ -32,6 +32,9 @@ speed_factor
 # rerouting with optional rerouters
 rerouter
 
+# automatically reroute at two consecutive waypoints
+via_rerouter
+
 # dynamic geometry switching
 geometry_switching
 
