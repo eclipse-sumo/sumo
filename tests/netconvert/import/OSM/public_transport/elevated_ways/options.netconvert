@@ -1,0 +1,3 @@
+--osm-files osm.xml --ptstop-output additional.xml --ptline-output ptlines.xml
+--type-files $SUMO_HOME/data/typemap/osmNetconvert.typ.xml,$SUMO_HOME/data/typemap/osmNetconvertAerialway.typ.xml
+--junctions.join-same 0 --no-internal-links --osm.railsignals ALL
