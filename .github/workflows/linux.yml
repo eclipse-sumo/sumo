@@ -60,7 +60,7 @@ jobs:
         touch jupedsim.marker
         # the script also builds and installs jupedsim (to /usr/local)
         # libunwind-dev is needed to work around https://bugs.launchpad.net/ubuntu/+source/google-glog/+bug/1991919
-        sudo sumo/build_config/install_dependencies.sh libunwind-dev
+        sudo CMAKE_BUILD_PARALLEL_LEVEL="$(nproc)" sumo/build_config/install_dependencies.sh libunwind-dev
 
     - name: ccache
       # the SonarQube build wrapper needs an uncached build
