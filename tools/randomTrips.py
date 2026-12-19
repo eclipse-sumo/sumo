@@ -132,6 +132,8 @@ def get_options(args=None):
                     " or set value 'max' to force all traffic to start/end at the fringe.")
     op.add_argument("--fringe-probability", category="weights", type=float,
                     help="Set the fringe sampling probability for departures and arrivals (0 to 1)")
+    op.add_argument("--direction-candidates", category="weights", type=int, default=1, metavar="INT",
+                    help="Draw INT weighted destinations and choose the one closest to a random trip direction")
     op.add_argument("--fringe-threshold", category="weights", dest="fringe_threshold", default=0.0, type=float,
                     help="only consider edges with speed above 'FLOAT' as fringe edges (default 0)")
     op.add_argument("--allow-fringe", category="weights", dest="allow_fringe", action="store_true", default=False,
@@ -286,6 +288,10 @@ def get_options(args=None):
         if not any([os.path.isfile(w) for w in weight_files]):
             raise ValueError("None of the weight files '%s' exists." % "', '".join(weight_files))
 
+    if options.direction_candidates < 1:
+        raise ValueError("--direction-candidates requires a positive integer.")
+    if options.direction_candidates > 1 and (options.returnToOrigin or options.jtrrouter):
+        raise ValueError("--direction-candidates requires trips with sampled destinations.")
     if options.randomFactor < 1:
         raise ValueError("Option --random-factor requires a value >= 1.")
 
@@ -457,19 +463,37 @@ class RandomEdgeGenerator:
 
 class RandomTripGenerator:
 
-    def __init__(self, source_generator, sink_generator, via_generator, intermediate, pedestrians, return_to_origin):
+    def __init__(self, source_generator, sink_generator, via_generator, intermediate, pedestrians, return_to_origin,
+                 direction_candidates=1):
         self.source_generator = source_generator
         self.sink_generator = sink_generator
         self.via_generator = via_generator
         self.intermediate = intermediate
         self.pedestrians = pedestrians
         self.return_to_origin = return_to_origin
+        self.direction_candidates = direction_candidates
 
     def get_return_edge(self, source_edge):
         for edge in source_edge.getFromNode().getIncoming():
             if edge.getFromNode() == source_edge.getToNode():
                 return edge
         return source_edge
+
+    def get_sink_edge(self, source_edge):
+        if self.return_to_origin:
+            return self.get_return_edge(source_edge)
+        if self.direction_candidates == 1:
+            return self.sink_generator.get()
+        x, y = source_edge.getFromNode().getCoord()
+        direction = random.uniform(-math.pi, math.pi)
+
+        def alignment(edge):
+            tx, ty = (edge.getFromNode() if self.pedestrians else edge.getToNode()).getCoord()
+            dx, dy = tx - x, ty - y
+            # A destination at the origin has no bearing.
+            return math.cos(math.atan2(dy, dx) - direction) if dx or dy else -2
+
+        return max((self.sink_generator.get() for _ in range(self.direction_candidates)), key=alignment)
 
     def get_trip(self, min_distance, max_distance, maxtries=100, junctionTaz=False, min_dist_fringe=None):
         for min_dist in [min_distance, min_dist_fringe]:
@@ -478,7 +502,7 @@ class RandomTripGenerator:
             for _ in range(maxtries):
                 source_edge = self.source_generator.get()
                 intermediate = [self.via_generator.get() for __ in range(self.intermediate)]
-                sink_edge = self.get_return_edge(source_edge) if self.return_to_origin else self.sink_generator.get()
+                sink_edge = self.get_sink_edge(source_edge)
                 is_fringe2fringe = source_edge.is_fringe() and sink_edge.is_fringe() and not intermediate
                 if min_dist == min_dist_fringe and not is_fringe2fringe:
                     continue
@@ -756,7 +780,7 @@ def buildTripGenerator(net, options):
 
     return RandomTripGenerator(
         source_generator, sink_generator, via_generator, options.intermediate, options.persons,
-        options.returnToOrigin)
+        options.returnToOrigin, options.direction_candidates)
 
 
 def is_walk_attribute(attr):

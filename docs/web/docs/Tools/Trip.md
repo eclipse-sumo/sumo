@@ -54,6 +54,8 @@ The special value **--fringe-factor max** may be used to force all traffic to en
 
 Use **--fringe-probability 0.7** to assign 70% of each independent departure or arrival draw to the network fringe. The tool applies this share after computing the edge weights. Each group assigned a positive probability needs at least one edge with positive weight. Trip validation and distance restrictions may change the fringe share in the output.
 
+On a corridor, an origin near one end can have many more eligible destinations in one direction. Use **--direction-candidates 16** to draw 16 destinations with the configured arrival weights, then select the candidate whose bearing from the origin is closest to a uniformly sampled direction. Each trip gets a new direction. Increasing the number of candidates gives rare directions more chances to appear and changes the final destination probabilities. The default of 1 uses the ordinary weighted draw.
+
 Further options relating to the fringe:
 
  - **--fringe-speed-exponent** {{DT_FLOAT}}: can be used to further differentiate fringe edges according to the speed limit.
