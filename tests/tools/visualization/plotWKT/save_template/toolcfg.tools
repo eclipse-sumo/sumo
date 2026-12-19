@@ -1,0 +1,9 @@
+<configuration>
+    <filename value="None" type="file" help="Name of the WKT file with the primary polygon" category="input" required="true" positional="true"/>
+    <other-filename value="None" type="file" help="Name of the WKT file with the secondary polygon" category="input"/>
+    <data-filename value="None" type="file" help="Name of supplementary WKT file" category="input"/>
+    <output value="None" type="file" help="Name of image file to write" category="output"/>
+    <area-threshold value="0.01" type="float" help="Area threshold used to filter small holes" category="processing"/>
+    <color value="blue" type="string" help="Color used to draw the polygons" category="processing"/>
+    <extra-color value="red" type="string" help="Color used to draw supplementary data" category="processing"/>
+</configuration>

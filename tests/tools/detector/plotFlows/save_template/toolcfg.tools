@@ -1,0 +1,22 @@
+<configuration>
+    <detector-file value="None" type="additional_file" help="read detectors from FILE (mandatory)" category="input"/>
+    <flow-column value="qPKW" type="string" help="which column contains flows" category="processing"/>
+    <respect-zero value="False" type="bool" help="respect detectors without data (or with permanent zero) with zero flow" category="processing"/>
+    <interval value="60" type="time" help="aggregation interval in minutes" category="processing"/>
+    <long-names value="False" type="bool" help="do not use abbreviated names for detector groups" category="processing"/>
+    <edge-names value="False" type="bool" help="include detector group edge name in output" category="processing"/>
+    <begin value="0" type="time" help="begin time in minutes" category="processing"/>
+    <end value="None" type="time" help="end time in minutes" category="processing"/>
+    <csv-output value="None" type="string" help="write plot data with prefix" category="output"/>
+    <extension value="png" type="string" help="extension for saving plots" category="output"/>
+    <show value="False" type="bool" help="show plot directly" category="processing"/>
+    <group-by value="all" type="string" help="group detectors (all, none, type) " category="processing"/>
+    <type-filter value="None" type="string" help="only show selected types" category="processing"/>
+    <reference-flow value="None" type="file" help="reference flow file that should not be grouped" category="processing"/>
+    <id-filter value="None" type="string" help="filter detector ids" category="processing"/>
+    <single-plot value="False" type="bool" help="put averything in a single plot" category="processing"/>
+    <max-files value="None" type="int" help="limit number of input files" category="input"/>
+    <no-legend value="False" type="bool" help="dont draw legend" category="processing"/>
+    <verbose value="False" type="bool" help="tell me what you are doing" category="processing"/>
+    <flowfiles value="None" type="file" help="read flows from FILE(s) (mandatory)" category="input" required="true" positional="true" listSeparator=" "/>
+</configuration>

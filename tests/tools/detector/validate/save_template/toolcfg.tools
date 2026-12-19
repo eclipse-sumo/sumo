@@ -1,0 +1,7 @@
+<configuration>
+    <detectorfile value="None" type="file" help="read detector list from file" category="processing"/>
+    <validation value="None" type="file" help="read validation data from file" category="processing"/>
+    <interval value="15" type="time" help="aggregation interval in minutes (default: %(default)s)" category="processing"/>
+    <legacy value="False" type="bool" help="legacy style, input file is whitespace separated, detector_definition" category="processing"/>
+    <inputFlows value="None" type="file" help="csv file with flow input" category="input" required="true" positional="true"/>
+</configuration>
