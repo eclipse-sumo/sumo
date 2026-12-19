@@ -1,0 +1,20 @@
+# replace a single edge with an explicit detour
+basic
+
+# replace multi-edge sequences and handle multiple detour definitions
+sequence
+
+# combine detourReroute with closingReroute
+with_closing
+
+# reject disconnected detour replacement with warning
+invalid_connection
+
+# detour a walking person
+person
+
+# error on unknown edge in edges attribute
+error_unknown_edge
+
+# error on unknown edge in replace attribute
+error_unknown_replace
