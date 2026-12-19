@@ -93,7 +93,7 @@ if __name__ == "__main__":
     if options.verbose:
         print("Reading net")
     net = sumolib.net.readNet(options.netfile)
-    with open(options.output, 'w') as outf:
+    with sumolib.openz(os.path.join(os.curdir, options.output), 'w') as outf:
         sumolib.writeXMLHeader(outf, "$Id$", "additional", options=options)
         for taz in sumolib.output.parse(options.tazfile, "taz"):
             if taz.edges is not None:

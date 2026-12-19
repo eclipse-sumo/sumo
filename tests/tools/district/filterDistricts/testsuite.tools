@@ -1,5 +1,6 @@
 keep_all
 passenger
+gzip_output
 
 # filter source and sink edges by connectivity
 connectivity

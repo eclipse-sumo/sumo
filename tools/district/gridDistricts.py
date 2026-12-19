@@ -101,7 +101,7 @@ if __name__ == "__main__":
                               options.colorgen())
         odpairs[ii].edges.append(edge.getID())
 
-    with open(options.output, 'w') as outf:
+    with sumolib.openz(os.path.join(os.curdir, options.output), 'w') as outf:
         sumolib.writeXMLHeader(outf, "$Id$", "additional", options=options)
         for ii, taz in sorted(odpairs.items()):
             taz.write(outf)
