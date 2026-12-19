@@ -1,4 +1,5 @@
 add_subdirectory(common)
+add_subdirectory(options)
 add_subdirectory(geom)
 add_subdirectory(sysframe)
 if (FOX_FOUND)
