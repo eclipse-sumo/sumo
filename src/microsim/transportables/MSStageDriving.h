@@ -248,6 +248,12 @@ private:
     /// brief register waiting person (on proceed or loadState)
     void registerWaiting(MSTransportable* transportable, SUMOTime now);
 
+    /// @brief check whether the vehicle returns to the current boarding stop before reaching the destination (#17963)
+    bool revisitsOriginBeforeDestination(const SUMOVehicle* vehicle, SUMOVehicleClass personClass) const;
+
+    /// @brief check whether the given stop serves the current boarding location
+    bool matchesBoardingStop(const MSStop& stop, const MSStop& currentStop) const;
+
 private:
     /// @brief Invalidated copy constructor.
     MSStageDriving(const MSStageDriving&);
