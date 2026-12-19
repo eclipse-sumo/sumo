@@ -138,6 +138,8 @@ configuration:
 | **--vehroute-output** {{DT_FILE}} | Save single vehicle route info into FILE |
 | **--vehroute-output.exit-times** {{DT_BOOL}} | Write the exit times for all edges; *default:* **false** |
 | **--vehroute-output.last-route** {{DT_BOOL}} | Write the last route only; *default:* **false** |
+| **--vehroute-output.separate-vclass** {{DT_STR_LIST}} | Write separate route files for the given vehicle classes |
+| **--vehroute-output.separate-type** {{DT_STR_LIST}} | Write separate route files for the given vehicle types |
 | **--vehroute-output.sorted** {{DT_BOOL}} | Sorts the output by departure time; *default:* **false** |
 | **--vehroute-output.dua** {{DT_BOOL}} | Write the output in the duarouter alternatives style; *default:* **false** |
 | **--vehroute-output.cost** {{DT_BOOL}} | Write costs for all routes; *default:* **false** |

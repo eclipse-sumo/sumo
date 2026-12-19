@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="walker" depart="0.00" arrival="2.00">
+        <stop lane="4/1to3/1_0" endPos="0.00" duration="2.00"/>
+    </person>
+
+</routes>

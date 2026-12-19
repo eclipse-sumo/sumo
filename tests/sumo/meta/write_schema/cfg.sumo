@@ -118,6 +118,8 @@
             <xsd:element name="vehroute-output" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="vehroute-output.exit-times" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="vehroute-output.last-route" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="vehroute-output.separate-vclass" type="strArrayOptionType" minOccurs="0"/>
+            <xsd:element name="vehroute-output.separate-type" type="strArrayOptionType" minOccurs="0"/>
             <xsd:element name="vehroute-output.sorted" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="vehroute-output.dua" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="vehroute-output.cost" type="boolOptionType" minOccurs="0"/>

@@ -76,6 +76,10 @@ input to the simulation which lets the vehicle travel its final route.
 For proper simulation input the file should be also sorted by departure
 time. This can be accomplished by also setting option **--vehroute-output.sorted**.
 
+## Separate route files by vehicle class or type
+
+Use **--vehroute-output vehroutes.xml --vehroute-output.separate-vclass bicycle,pedestrian** to write bicycle routes to `vehroutes.bicycle.rou.xml` and pedestrian routes to `vehroutes.pedestrian.rou.xml`. Other routes go to `vehroutes.xml`. **--vehroute-output.separate-type** accepts a comma-separated list of type IDs. A selected type takes precedence over a selected class. A type and a class with the same selected name share a file. Compression and departure-time sorting apply to each file. When **--personroute-output** is set, it receives the transportable routes.
+
 ## Output only for selected vehicles or vehicle types
 By default all vehicles will generate vehroute-output. By [assigning a vehroute device](../../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#assignment_by_generic_parameters) to selected vehicles or vehicle types, this can be changed.
 As an example, the following definition enables the device for the vehicle type **t1**:

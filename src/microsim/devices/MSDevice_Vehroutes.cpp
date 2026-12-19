@@ -55,6 +55,8 @@ bool MSDevice_Vehroutes::myWriteStopPriorEdges = false;
 bool MSDevice_Vehroutes::myWriteInternal = false;
 MSDevice_Vehroutes::StateListener MSDevice_Vehroutes::myStateListener;
 MSDevice_Vehroutes::SortedRouteInfo MSDevice_Vehroutes::myRouteInfos;
+std::map<std::string, OutputDevice*> MSDevice_Vehroutes::myTypeOutputs;
+std::map<SUMOVehicleClass, OutputDevice*> MSDevice_Vehroutes::myClassOutputs;
 
 
 // ===========================================================================
@@ -65,6 +67,9 @@ MSDevice_Vehroutes::SortedRouteInfo MSDevice_Vehroutes::myRouteInfos;
 // ---------------------------------------------------------------------------
 void
 MSDevice_Vehroutes::init() {
+    myRouteInfos = SortedRouteInfo();
+    myTypeOutputs.clear();
+    myClassOutputs.clear();
     const OptionsCont& oc = OptionsCont::getOptions();
     if (oc.isSet("vehroute-output")) {
         OptionsCont::createDeviceByOption("vehroute-output", "routes", "routes_file.xsd");
@@ -85,7 +90,84 @@ MSDevice_Vehroutes::init() {
         myWriteInternal = oc.getBool("vehroute-output.internal");
         MSNet::getInstance()->addVehicleStateListener(&myStateListener);
         myRouteInfos.routeOut = &od;
+        initSeparateOutputs(oc);
     }
+}
+
+
+void
+MSDevice_Vehroutes::initSeparateOutputs(const OptionsCont& oc) {
+    const auto& types = oc.getStringVector("vehroute-output.separate-type");
+    const auto& classes = oc.getStringVector("vehroute-output.separate-vclass");
+    if (types.empty() && classes.empty()) {
+        return;
+    }
+    std::string stem = oc.getString("vehroute-output");
+    const bool compressed = StringUtils::endsWith(stem, ".gz");
+    if (compressed) {
+        stem.resize(stem.size() - 3);
+    }
+    std::string extension = ".rou.xml";
+    if (StringUtils::endsWith(stem, ".rou.xml")) {
+        stem.resize(stem.size() - extension.size());
+    } else {
+        const size_t dot = stem.rfind('.');
+        if (dot != std::string::npos && stem.find_first_of("/\\", dot) == std::string::npos) {
+            if (stem.substr(dot) != ".xml") {
+                extension = stem.substr(dot);
+            }
+            stem.resize(dot);
+        }
+    }
+    if (compressed) {
+        extension += ".gz";
+    }
+
+    std::map<std::string, OutputDevice*> groups;
+    for (const auto& name : classes) {
+        groups.emplace(name, nullptr);
+    }
+    for (const auto& name : types) {
+        groups.emplace(name, nullptr);
+    }
+    std::set<std::string> usedNames;
+    for (auto& group : groups) {
+        const std::string& name = group.first;
+        std::string suffix = StringUtils::replace(StringUtils::urlEncode(name), "/", "%2f");
+        if (!usedNames.insert(StringUtils::to_lower_case(suffix)).second) {
+            suffix = StringUtils::urlEncode(name, name);
+        }
+        OutputDevice& out = OutputDevice::getDevice(stem + "." + suffix + extension);
+        out.setExpectedAttributes(0, 2);
+        out.writeXMLHeader("routes", "routes_file.xsd");
+        group.second = &out;
+    }
+    for (const auto& name : types) {
+        myTypeOutputs[name] = groups.at(name);
+    }
+    for (const auto& name : classes) {
+        myClassOutputs[getVehicleClassID(name)] = groups.at(name);
+    }
+}
+
+
+OutputDevice&
+MSDevice_Vehroutes::getRouteOutput(const SUMOTrafficObject& object, OutputDevice& fallback) {
+    if (&fallback == myRouteInfos.routeOut) {
+        if (!myTypeOutputs.empty()) {
+            const auto found = myTypeOutputs.find(object.getVehicleType().getID());
+            if (found != myTypeOutputs.end()) {
+                return *found->second;
+            }
+        }
+        if (!myClassOutputs.empty()) {
+            const auto found = myClassOutputs.find(object.getVClass());
+            if (found != myClassOutputs.end()) {
+                return *found->second;
+            }
+        }
+    }
+    return fallback;
 }
 
 
@@ -343,7 +425,7 @@ MSDevice_Vehroutes::generateOutput(OutputDevice* /*tripinfoOut*/) const {
 void
 MSDevice_Vehroutes::writeOutput(const bool hasArrived) const {
     const OptionsCont& oc = OptionsCont::getOptions();
-    OutputDevice& routeOut = OptionsCont::getDeviceByOption("vehroute-output");
+    OutputDevice& routeOut = getRouteOutput(myHolder, OptionsCont::getDeviceByOption("vehroute-output"));
     OutputDevice_String stringOut(1);
     OutputDevice& od = mySorted && routeOut.isXML() ? stringOut : routeOut;
     SUMOVehicleParameter tmp = myHolder.getParameter();
@@ -448,7 +530,7 @@ MSDevice_Vehroutes::writeOutput(const bool hasArrived) const {
     od.lf();
     if (mySorted && routeOut.isXML()) {
         // numerical id reflects loading order
-        writeSortedOutput(&myRouteInfos, tmp.depart, myHolder.getNumericalID(), stringOut.getString());
+        writeSortedOutput(&myRouteInfos, tmp.depart, myHolder.getNumericalID(), routeOut, stringOut.getString());
     }
 }
 
@@ -484,59 +566,48 @@ MSDevice_Vehroutes::addRoute(const std::string& info) {
 
 
 void
+MSDevice_Vehroutes::SortedRecord::write() const {
+    (*out) << xml;
+}
+
+
+void
+MSDevice_Vehroutes::SortedRouteInfo::writePending() const {
+    for (const auto& departure : routeXML) {
+        for (const auto& route : departure.second) {
+            route.second.write();
+        }
+    }
+}
+
+
+void
 MSDevice_Vehroutes::writePendingOutput(const bool includeUnfinished) {
     MSNet* const net = MSNet::getInstance();
 
-    if (!includeUnfinished) {
-        if (mySorted) {
-            for (const auto& routeInfo : myRouteInfos.routeXML) {
-                for (const auto& rouXML : routeInfo.second) {
-                    (*myRouteInfos.routeOut) << rouXML.second;
+    if (includeUnfinished) {
+        for (const auto& it : myStateListener.myDevices) {
+            if (it.first->hasDeparted()) {
+                if (it.first->isStopped()) {
+                    it.second->notifyStopEnded();
                 }
-            }
-            if (net->hasPersons()) {
-                const SortedRouteInfo& personRouteInfos = net->getPersonControl().getRouteInfo();
-                if (personRouteInfos.routeOut != myRouteInfos.routeOut) {
-                    for (const auto& routeInfo : personRouteInfos.routeXML) {
-                        for (const auto& rouXML : routeInfo.second) {
-                            (*personRouteInfos.routeOut) << rouXML.second;
-                        }
-                    }
-                }
+                it.second->writeOutput(false);
             }
         }
-        return;
-    }
-    for (const auto& it : myStateListener.myDevices) {
-        if (it.first->hasDeparted()) {
-            if (it.first->isStopped()) {
-                it.second->notifyStopEnded();
+        // unfinished persons
+        if (net->hasPersons()) {
+            MSTransportableControl& pc = net->getPersonControl();
+            while (pc.loadedBegin() != pc.loadedEnd()) {
+                pc.erase(pc.loadedBegin()->second);
             }
-            it.second->writeOutput(false);
         }
     }
-    // unfinished persons
-    if (net->hasPersons()) {
-        MSTransportableControl& pc = net->getPersonControl();
-        while (pc.loadedBegin() != pc.loadedEnd()) {
-            pc.erase(pc.loadedBegin()->second);
-        }
-    }
-    // Flush any remaining sorted outputs that may still be buffered
     if (mySorted) {
-        for (const auto& routeInfo : myRouteInfos.routeXML) {
-            for (const auto& rouXML : routeInfo.second) {
-                (*myRouteInfos.routeOut) << rouXML.second;
-            }
-        }
+        myRouteInfos.writePending();
         if (net->hasPersons()) {
             const SortedRouteInfo& personRouteInfos = net->getPersonControl().getRouteInfo();
             if (personRouteInfos.routeOut != myRouteInfos.routeOut) {
-                for (const auto& routeInfo : personRouteInfos.routeXML) {
-                    for (const auto& rouXML : routeInfo.second) {
-                        (*personRouteInfos.routeOut) << rouXML.second;
-                    }
-                }
+                personRouteInfos.writePending();
             }
         }
     }
@@ -550,16 +621,17 @@ MSDevice_Vehroutes::registerTransportableDepart(SUMOTime depart) {
 
 
 void
-MSDevice_Vehroutes::writeSortedOutput(MSDevice_Vehroutes::SortedRouteInfo* routeInfo, SUMOTime depart, const SUMOTrafficObject::NumericalID id, const std::string& xmlOutput) {
+MSDevice_Vehroutes::writeSortedOutput(MSDevice_Vehroutes::SortedRouteInfo* routeInfo, SUMOTime depart, const SUMOTrafficObject::NumericalID id, OutputDevice& out, const std::string& xmlOutput) {
     if (routeInfo->routeOut == myRouteInfos.routeOut) {
         routeInfo = &myRouteInfos;
     }
-    routeInfo->routeXML[depart][id] = xmlOutput;
+    // Vehicles and transportables may have the same numerical ID and departure time.
+    routeInfo->routeXML[depart].emplace(id, SortedRecord{&out, xmlOutput});
     routeInfo->departureCounts[depart]--;
     std::map<const SUMOTime, int>::iterator it = routeInfo->departureCounts.begin();
     while (it != routeInfo->departureCounts.end() && it->second == 0) {
         for (const auto& rouXML : routeInfo->routeXML[it->first]) {
-            (*routeInfo->routeOut) << rouXML.second;
+            rouXML.second.write();
         }
         routeInfo->routeXML.erase(it->first);
         it = routeInfo->departureCounts.erase(it);
