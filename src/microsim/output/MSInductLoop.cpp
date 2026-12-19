@@ -409,11 +409,11 @@ MSInductLoop::getArrivalDelay() const {
 
 void
 MSInductLoop::discardOldTimes(TimeQueue& tq, SUMOTime now) {
-    // discard times in the past except for the latest one
+    // Keep the latest detection at or before the current step.
     SUMOTime last = tq.top();
     if (tq.size() > 1) {
         tq.pop();
-        while (tq.size() > 0 && tq.top() < now) {
+        while (tq.size() > 0 && tq.top() <= now) {
             last = tq.top();
             tq.pop();
         }
@@ -448,10 +448,10 @@ MSInductLoop::getLastDetectionTime() const {
     const SUMOTime now = SIMSTEP;
     if (MSGlobals::gUseMesoSim
             && !myNextMesoLeaveTimes.empty()
-            && myNextMesoLeaveTimes.top() < now) {
+            && myNextMesoLeaveTimes.top() <= now) {
         discardOldTimes(myNextMesoLeaveTimes, now);
         SUMOTime last = myNextMesoLeaveTimes.top();
-        if (!myLastMesoLeaveTimes.empty() && myLastMesoLeaveTimes.top() < now) {
+        if (!myLastMesoLeaveTimes.empty() && myLastMesoLeaveTimes.top() <= now) {
             discardOldTimes(myLastMesoLeaveTimes, now);
             last = MAX2(last, myLastMesoLeaveTimes.top());
         }
