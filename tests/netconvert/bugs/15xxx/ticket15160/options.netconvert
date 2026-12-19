@@ -1,0 +1,1 @@
+--node-files input_plain.nod.xml --edge-files input_plain.edg.xml --no-turnarounds --no-internal-links --output-file net.net.xml

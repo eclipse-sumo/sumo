@@ -63,7 +63,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="J2" type="dead_end" x="200.00" y="0.00" incLanes="E1_0 E1_1 E1_2 E1_3 E1_4" intLanes="" shape="200.00,-16.00 200.00,0.00"/>
 
     <connection from="E0" to="E1" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from="E0" to="E1" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="E0" to="E1" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from="E0" to="E1" fromLane="1" toLane="2" dir="s" state="M"/>
     <connection from="E0" to="E1" fromLane="1" toLane="3" dir="s" state="M"/>
     <connection from="E0" to="E1" fromLane="1" toLane="4" dir="s" state="M"/>
