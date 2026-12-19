@@ -42,5 +42,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <lanechanges>
+    <change id="flowing20" type="long" time="12.35" from="end_0" to="end_1" dir="1" speed="0.79" pos="50.15" reason="speedGain" leaderGap="135.23" leaderSecureGap="0.88" leaderSpeed="0.00" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="9.21" origLeaderSecureGap="0.00" origLeaderSpeed="11.48"/>
+    <change id="flowing20" type="long" time="15.15" from="end_1" to="end_0" dir="-1" speed="7.77" pos="62.54" reason="strategic|urgent" leaderGap="12.43" leaderSecureGap="1.76" leaderSpeed="13.06" followerGap="3.95" followerSecureGap="1.35" followerSpeed="3.54" origLeaderGap="122.84" origLeaderSecureGap="16.59" origLeaderSpeed="0.00"/>
+    <change id="flowing26" type="long" time="16.35" from="end_0" to="end_1" dir="1" speed="0.32" pos="50.05" reason="speedGain" leaderGap="135.33" leaderSecureGap="0.34" leaderSpeed="0.00" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="4.25" origLeaderSecureGap="0.08" origLeaderSpeed="5.42"/>
+    <change id="flowing26" type="long" time="28.55" from="end_1" to="end_0" dir="-1" speed="0.17" pos="107.78" reason="strategic|urgent" leaderGap="2.70" leaderSecureGap="0.18" leaderSpeed="0.11" followerGap="2.72" followerSecureGap="0.22" followerSpeed="0.22" origLeaderGap="77.60" origLeaderSecureGap="0.18" origLeaderSpeed="0.00"/>
     <change id="ego" type="middle" time="55.70" from="end_1" to="end_0" dir="-1" speed="0.79" pos="191.20" reason="strategic|urgent" leaderGap="7.87" leaderSecureGap="0.00" leaderSpeed="8.42" followerGap="3.07" followerSecureGap="0.56" followerSpeed="0.58" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None"/>
 </lanechanges>

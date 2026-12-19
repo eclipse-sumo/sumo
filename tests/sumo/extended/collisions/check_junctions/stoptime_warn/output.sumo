@@ -9,15 +9,15 @@ Performance:
  Real time factor: 4424.78
  UPS: 156181.415929
 Vehicles:
- Inserted: 473 (Loaded: 1000)
- Running: 20
- Waiting: 527
- Teleports: 0 (Collisions: 36)
- Emergency Stops: 11
-Statistics (avg of 453):
- RouteLength: 178.53
- Speed: 7.59
- Duration: 37.58
- WaitingTime: 9.96
- TimeLoss: 22.86
- DepartDelay: 155.26
+ Inserted: 510 (Loaded: 1000)
+ Running: 22
+ Waiting: 490
+ Teleports: 0 (Collisions: 25)
+ Emergency Stops: 12
+Statistics (avg of 488):
+ RouteLength: 185.61
+ Speed: 8.38
+ Duration: 36.70
+ WaitingTime: 10.19
+ TimeLoss: 22.00
+ DepartDelay: 80.50

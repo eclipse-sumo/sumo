@@ -43,16 +43,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route edges="beg middle"/>
     </vehicle>
 
-    <vehicle id="p1_0" depart="triggered" arrival="104.00">
+    <vehicle id="p1_0" depart="triggered" arrival="105.00">
         <route edges="beg middle"/>
     </vehicle>
 
-    <person id="p0" depart="0.00" arrival="300.00">
+    <person id="p0" depart="0.00" arrival="302.00">
         <ride from="beg" to="middle" arrivalPos="1000.00" lines="p0_0"/>
         <walk edges="end"/>
     </person>
 
-    <person id="p1" depart="0.00" arrival="506.00">
+    <person id="p1" depart="0.00" arrival="505.00">
         <ride from="beg" to="left2end" arrivalPos="1000.00" lines="p1_0"/>
         <walk edges="middle"/>
     </person>

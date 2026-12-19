@@ -1574,12 +1574,27 @@ MSLCM_LC2013::_wantsChange(
         return ret;
     }
 
-    // we wish to anticipate future speeds. This is difficult when the leading
-    // vehicles are still accelerating so we resort to comparing speeds for the near future (1s) in this case
-    const bool acceleratingLeader = (neighLead.first != 0 && neighLead.first->getAcceleration() > 0)
-                                    || (leader.first != 0 && leader.first->getAcceleration() > 0);
-    double neighLaneVSafe = MIN2(neighVMax, anticipateFollowSpeed(neighLead, neighDist, neighVMax, acceleratingLeader));
-    thisLaneVSafe = MIN2(thisLaneVSafe, anticipateFollowSpeed(leader, currentDist, vMax, acceleratingLeader));
+    // Give the one-second forecast more weight as either leader approaches its maximum acceleration.
+    const auto accelerationFraction = [](const MSVehicle* lead) {
+        if (lead == nullptr || lead->getAcceleration() <= 0) {
+            return 0.;
+        }
+        return MIN2(1., lead->getAcceleration() / MAX2(NUMERICAL_EPS, lead->getCarFollowModel().getMaxAccel()));
+    };
+    const double shortHorizonWeight = MAX2(accelerationFraction(leader.first), accelerationFraction(neighLead.first));
+    const auto predictSpeed = [this, shortHorizonWeight](const std::pair<MSVehicle*, double>& lead, double dist, double maxSpeed) {
+        if (shortHorizonWeight == 0.) {
+            return anticipateFollowSpeed(lead, dist, maxSpeed, false);
+        }
+        const double shortTermSpeed = anticipateFollowSpeed(lead, dist, maxSpeed, true);
+        if (shortHorizonWeight == 1.) {
+            return shortTermSpeed;
+        }
+        const double longTermSpeed = anticipateFollowSpeed(lead, dist, maxSpeed, false);
+        return longTermSpeed + shortHorizonWeight * (shortTermSpeed - longTermSpeed);
+    };
+    double neighLaneVSafe = MIN2(neighVMax, predictSpeed(neighLead, neighDist, neighVMax));
+    thisLaneVSafe = MIN2(thisLaneVSafe, predictSpeed(leader, currentDist, vMax));
     //std::cout << SIMTIME << " veh=" << myVehicle.getID() << " thisLaneVSafe=" << thisLaneVSafe << " neighLaneVSafe=" << neighLaneVSafe << "\n";
 
 
