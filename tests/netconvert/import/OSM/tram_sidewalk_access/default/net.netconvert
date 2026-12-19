@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-12T23:33:51.717748+00:00 by Eclipse SUMO netconvert v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <osm-files value="osm.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-362705.63,-5762921.15" convBoundary="0.00,0.00,218.14,450.49" origBoundary="13.000000,52.000000,13.003000,52.004000" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <type id="highway.service|railway.tram" priority="17" numLanes="1" speed="13.89" allow="pedestrian delivery bicycle tram" oneway="0"/>
+
+    <edge id=":1_0" function="internal">
+        <lane id=":1_0_0" index="0" allow="delivery bicycle tram" speed="3.65" length="4.67" shape="0.04,7.26 -1.18,6.49 -1.60,5.70 -1.22,4.89 -0.04,4.06"/>
+    </edge>
+    <edge id=":10_0" function="internal">
+        <lane id=":10_0_0" index="0" allow="delivery bicycle tram" speed="3.65" length="4.67" shape="218.10,443.23 219.32,444.00 219.74,444.79 219.36,445.60 218.18,446.43"/>
+    </edge>
+    <edge id=":2_0" function="internal">
+        <lane id=":2_0_0" index="0" allow="delivery bicycle tram" speed="3.65" length="4.67" shape="205.88,-1.60 207.10,-0.83 207.52,-0.04 207.14,0.77 205.96,1.60"/>
+    </edge>
+    <edge id=":3_0" function="internal">
+        <lane id=":3_0_0" index="0" allow="bus bicycle tram" speed="3.65" length="4.67" shape="3.10,118.47 1.88,117.70 1.46,116.91 1.84,116.10 3.02,115.27"/>
+    </edge>
+    <edge id=":4_0" function="internal">
+        <lane id=":4_0_0" index="0" allow="bus bicycle tram" speed="3.65" length="4.67" shape="208.94,109.61 210.16,110.38 210.58,111.17 210.20,111.98 209.02,112.81"/>
+    </edge>
+    <edge id=":5_0" function="internal">
+        <lane id=":5_0_0" index="0" allow="bicycle tram" speed="3.65" length="4.67" shape="6.16,229.68 4.94,228.91 4.52,228.12 4.90,227.31 6.08,226.48"/>
+    </edge>
+    <edge id=":6_0" function="internal">
+        <lane id=":6_0_0" index="0" allow="bicycle tram" speed="3.65" length="4.67" shape="211.99,220.81 213.21,221.58 213.63,222.37 213.25,223.18 212.07,224.01"/>
+    </edge>
+    <edge id=":7_0" function="internal">
+        <lane id=":7_0_0" index="0" allow="delivery bicycle tram" speed="3.65" length="4.67" shape="9.22,340.88 8.00,340.11 7.58,339.32 7.96,338.51 9.14,337.68"/>
+    </edge>
+    <edge id=":8_0" function="internal">
+        <lane id=":8_0_0" index="0" allow="delivery bicycle tram" speed="3.65" length="4.67" shape="215.05,332.02 216.27,332.79 216.69,333.58 216.31,334.39 215.13,335.22"/>
+    </edge>
+    <edge id=":9_0" function="internal">
+        <lane id=":9_0_0" index="0" allow="delivery bicycle tram" speed="3.65" length="4.67" shape="12.28,452.09 11.06,451.32 10.64,450.53 11.02,449.72 12.20,448.89"/>
+    </edge>
+
+    <edge id="-100" from="2" to="1" priority="17" type="highway.service|railway.tram">
+        <lane id="-100_0" index="0" allow="delivery bicycle tram" speed="13.89" length="206.00" shape="205.96,1.60 0.04,7.26"/>
+    </edge>
+    <edge id="-200" from="4" to="3" priority="17" type="highway.service|railway.tram">
+        <lane id="-200_0" index="0" allow="bus bicycle tram" speed="13.89" length="206.00" shape="209.02,112.81 3.10,118.47"/>
+    </edge>
+    <edge id="-300" from="6" to="5" priority="17" type="highway.service|railway.tram">
+        <lane id="-300_0" index="0" allow="pedestrian" speed="13.89" length="205.99" width="2.00" shape="212.15,226.61 6.24,232.28"/>
+        <lane id="-300_1" index="1" allow="bicycle tram" speed="13.89" length="205.99" shape="212.07,224.01 6.16,229.68"/>
+    </edge>
+    <edge id="-400" from="8" to="7" priority="17" type="highway.service|railway.tram">
+        <lane id="-400_0" index="0" allow="pedestrian" speed="13.89" length="205.99" width="2.00" shape="215.21,337.82 9.30,343.48"/>
+        <lane id="-400_1" index="1" allow="delivery bicycle tram" speed="13.89" length="205.99" shape="215.13,335.22 9.22,340.88"/>
+    </edge>
+    <edge id="-500" from="10" to="9" priority="17" type="highway.service|railway.tram">
+        <lane id="-500_0" index="0" allow="delivery bicycle tram" speed="13.89" length="205.98" shape="218.18,446.43 12.28,452.09"/>
+    </edge>
+    <edge id="100" from="1" to="2" priority="17" type="highway.service|railway.tram">
+        <lane id="100_0" index="0" allow="delivery bicycle tram" speed="13.89" length="206.00" shape="-0.04,4.06 205.88,-1.60"/>
+    </edge>
+    <edge id="200" from="3" to="4" priority="17" type="highway.service|railway.tram">
+        <lane id="200_0" index="0" allow="bus bicycle tram" speed="13.89" length="206.00" shape="3.02,115.27 208.94,109.61"/>
+    </edge>
+    <edge id="300" from="5" to="6" priority="17" type="highway.service|railway.tram">
+        <lane id="300_0" index="0" allow="pedestrian" speed="13.89" length="205.99" width="2.00" shape="6.00,223.88 211.91,218.21"/>
+        <lane id="300_1" index="1" allow="bicycle tram" speed="13.89" length="205.99" shape="6.08,226.48 211.99,220.81"/>
+    </edge>
+    <edge id="400" from="7" to="8" priority="17" type="highway.service|railway.tram">
+        <lane id="400_0" index="0" allow="pedestrian" speed="13.89" length="205.99" width="2.00" shape="9.06,335.08 214.97,329.42"/>
+        <lane id="400_1" index="1" allow="delivery bicycle tram" speed="13.89" length="205.99" shape="9.14,337.68 215.05,332.02"/>
+    </edge>
+    <edge id="500" from="9" to="10" priority="17" type="highway.service|railway.tram">
+        <lane id="500_0" index="0" allow="delivery bicycle tram" speed="13.89" length="205.98" shape="12.20,448.89 218.10,443.23"/>
+    </edge>
+
+    <junction id="1" type="priority" x="0.00" y="5.66" incLanes="-100_0" intLanes=":1_0_0" shape="0.00,5.66 0.09,8.86 0.00,5.66">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="10" type="priority" x="218.14" y="444.83" incLanes="500_0" intLanes=":10_0_0" shape="218.14,444.83 218.05,441.63 218.14,444.83">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="2" type="priority" x="205.92" y="0.00" incLanes="100_0" intLanes=":2_0_0" shape="205.92,0.00 205.83,-3.20 205.92,0.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="3" type="priority" x="3.06" y="116.87" incLanes="-200_0" intLanes=":3_0_0" shape="3.06,116.87 3.15,120.07 3.06,116.87">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="4" type="priority" x="208.98" y="111.21" incLanes="200_0" intLanes=":4_0_0" shape="208.98,111.21 208.89,108.01 208.98,111.21">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="5" type="priority" x="6.12" y="228.08" incLanes="-300_0 -300_1" intLanes=":5_0_0" shape="6.12,228.08 6.26,233.28 6.12,228.08">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="6" type="priority" x="212.03" y="222.41" incLanes="300_0 300_1" intLanes=":6_0_0" shape="212.03,222.41 211.89,217.21 212.03,222.41">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="7" type="priority" x="9.18" y="339.28" incLanes="-400_0 -400_1" intLanes=":7_0_0" shape="9.18,339.28 9.32,344.48 9.18,339.28">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="8" type="priority" x="215.09" y="333.62" incLanes="400_0 400_1" intLanes=":8_0_0" shape="215.09,333.62 214.95,328.42 215.09,333.62">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="9" type="priority" x="12.24" y="450.49" incLanes="-500_0" intLanes=":9_0_0" shape="12.24,450.49 12.33,453.69 12.24,450.49">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+
+    <connection from="-100" to="100" fromLane="0" toLane="0" via=":1_0_0" dir="t" state="M"/>
+    <connection from="-200" to="200" fromLane="0" toLane="0" via=":3_0_0" dir="t" state="M"/>
+    <connection from="-300" to="300" fromLane="1" toLane="1" via=":5_0_0" dir="t" state="M"/>
+    <connection from="-400" to="400" fromLane="1" toLane="1" via=":7_0_0" dir="t" state="M"/>
+    <connection from="-500" to="500" fromLane="0" toLane="0" via=":9_0_0" dir="t" state="M"/>
+    <connection from="100" to="-100" fromLane="0" toLane="0" via=":2_0_0" dir="t" state="M"/>
+    <connection from="200" to="-200" fromLane="0" toLane="0" via=":4_0_0" dir="t" state="M"/>
+    <connection from="300" to="-300" fromLane="1" toLane="1" via=":6_0_0" dir="t" state="M"/>
+    <connection from="400" to="-400" fromLane="1" toLane="1" via=":8_0_0" dir="t" state="M"/>
+    <connection from="500" to="-500" fromLane="0" toLane="0" via=":10_0_0" dir="t" state="M"/>
+
+    <connection from=":1_0" to="100" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":10_0" to="-500" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":2_0" to="-100" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":3_0" to="200" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":4_0" to="-200" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":5_0" to="300" fromLane="0" toLane="1" dir="t" state="M"/>
+    <connection from=":6_0" to="-300" fromLane="0" toLane="1" dir="t" state="M"/>
+    <connection from=":7_0" to="400" fromLane="0" toLane="1" dir="t" state="M"/>
+    <connection from=":8_0" to="-400" fromLane="0" toLane="1" dir="t" state="M"/>
+    <connection from=":9_0" to="500" fromLane="0" toLane="0" dir="t" state="M"/>
+
+</net>

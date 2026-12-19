@@ -83,6 +83,7 @@ join_tram
 
 # test option edges.join-tram-dist (no tram lines in input)
 join_tram2
+tram_sidewalk_access
 
 # test option edges.join-tram-dist, tram way is tagged with psv=designated
 join_tram3
