@@ -122,7 +122,10 @@ GNEOptionsEditor::GNEOptionsEditor(GNEDialog* dialog, const std::string& titleNa
                 // get type
                 const std::string type = myOptionsContainer.getTypeName(entry);
                 // get description
-                const std::string description = myOptionsContainer.getDescription(entry);
+                std::string description = myOptionsContainer.getDescription(entry);
+                if (titleName == "Netedit" && entry == "crossings.guess") {
+                    description += std::string("\n") + TL("Press Shift+F5 to guess crossings in the open network.");
+                }
                 // get default value
                 const std::string defaultValue = myOptionsContainer.getValueString(entry);
                 // check if is editable
