@@ -1,0 +1,10 @@
+<additional>
+    <e3Detector id="area" period="100" file="e3.xml" expectArrival="true">
+        <detEntry lane="middle_0" pos="60"/>
+        <detExit lane="end_0" pos="50"/>
+    </e3Detector>
+    <e3Detector id="exitLine" period="100" file="e3.xml" expectArrival="true">
+        <detEntry lane="middle_0" pos="60"/>
+        <detExit lane="middle_0" pos="198"/>
+    </e3Detector>
+</additional>
