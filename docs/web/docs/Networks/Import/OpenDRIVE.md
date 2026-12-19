@@ -122,6 +122,10 @@ OpenDRIVE considers traffic lights by the physical aspect of the signals, their 
 The car signals are imported into SUMO by default and organized into one traffic light per intersection. If the option **--opendrive.signal-groups** {{DT_FLOAT}} is set to true, netconvert will try to build the same signal groups in SUMO
 as given by the OpenDRIVE `<controller>` items. **This can generate invalid SUMO signal programs (minor "g" vs. major green "G", see [signal state](../../Simulation/Traffic_Lights.md#signal_state_definitions)) or fail due to complex signal group settings.** Currently, signals for cyclists and pedestrians are not imported.
 
+## Handling of stop lines
+
+OpenDRIVE 1.8 signals with semantic priority type `stopLine` or `waitingLine` (`<semantics><priority type="stopLine"/></semantics>` or `<semantics><priority type="waitingLine"/></semantics>`) are imported as lane-specific [endOffset](../../Networks/PlainXML.md#lane-specific_definitions) values on the corresponding SUMO lanes. Stop line positions respect signal orientation (`+`, `-`, or `none`), `<validity>` lane ranges, multiple `<laneSection>` elements, `<signalReference>` definitions, and junction geometry cuts.
+
 ## Referencing original IDs
 
 When using the option **--output.original-names**, each lane will receive a `<param origID="EDGE_ID LANE_INDEX"/>` which can be used with

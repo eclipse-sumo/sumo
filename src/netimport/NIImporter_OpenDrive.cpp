@@ -229,6 +229,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                     const OpenDriveSignal& ref = handler.getSignals()[signal.id];
                     signal.type = ref.type;
                     signal.name = ref.name;
+                    signal.priority = ref.priority;
                     signal.dynamic = ref.dynamic;
                     signal.controller = ref.controller;
                 }
@@ -808,6 +809,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     }
 
     const bool importSignalGroups = oc.getBool("opendrive.signal-groups");
+    std::map<std::pair<NBEdge*, int>, double> bestStopLineDist;
     for (std::map<std::string, OpenDriveEdge*>::iterator i = edges.begin(); i != edges.end(); ++i) {
         OpenDriveEdge* e = (*i).second;
         for (const OpenDriveSignal& signal : e->signals) {
@@ -815,12 +817,20 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
             try {
                 intType = StringUtils::toInt(signal.type);
             } catch (NumberFormatException&) {}
-            if (intType < 1000001 || (intType > 1000013 && intType != 1000020) || intType == 1000008) {
-                // not a traffic_light (Section 6.11)
+            const bool isTrafficLight = !(intType < 1000001 || (intType > 1000013 && intType != 1000020) || intType == 1000008);
+            const bool isStopLine = signal.priority == "stopLine" || signal.priority == "waitingLine";
+            if (!isTrafficLight && !isStopLine) {
+                // not a traffic_light (Section 6.11) or stopLine / waitingLine
                 continue;
             }
             if (e->laneSections.size() == 0) {
                 WRITE_WARNINGF(TL("Edge '%' has signals but no lane sections."), e->id);
+                continue;
+            }
+            if (isStopLine) {
+                applyStopLine(nb, e, signal, laneIndexMap, bestStopLineDist);
+            }
+            if (!isTrafficLight) {
                 continue;
             }
             std::vector<OpenDriveLaneSection>::iterator k = e->laneSections.begin();
@@ -971,6 +981,15 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
             // @note: OpenDRIVE controllers are applied to the signal programs in NBTrafficLightLogicCont::applyOpenDriveControllers
         }
     }
+    std::set<NBEdge*> stopLineEdges;
+    for (const auto& item : bestStopLineDist) {
+        stopLineEdges.insert(item.first.first);
+    }
+    for (NBEdge* edge : stopLineEdges) {
+        if (!edge->hasLaneSpecificEndOffset() && edge->getEndOffset(0) != NBEdge::UNSPECIFIED_OFFSET) {
+            edge->setEndOffset(-1, edge->getEndOffset(0));
+        }
+    }
 
     // -------------------------
     // clean up
@@ -1066,6 +1085,87 @@ NIImporter_OpenDrive::retrieveSignalEdges(NBNetBuilder& nb, const std::string& f
     }
     //std::cout << fromID << " " << toID << "  from=" << Named::getIDSecure(from) << " to=" << Named::getIDSecure(to) << " sMin=" << signalMinLane << "\n";
     return std::make_pair(from, to);
+}
+
+
+void
+NIImporter_OpenDrive::applyStopLine(NBNetBuilder& nb, const OpenDriveEdge* e, const OpenDriveSignal& signal,
+                                    const std::map<std::pair<NBEdge*, int>, int>& laneIndexMap,
+                                    std::map<std::pair<NBEdge*, int>, double>& bestStopLineDist) {
+    const int directions[2] = { 1, -1 };
+    for (int dir : directions) {
+        if ((dir > 0 && signal.orientation < 0) || (dir < 0 && signal.orientation > 0)) {
+            continue;
+        }
+        auto k = e->laneSections.begin();
+        while (k + 1 != e->laneSections.end()) {
+            const double nextS = (k + 1)->s;
+            if (dir > 0 ? signal.s <= nextS : signal.s < nextS) {
+                break;
+            }
+            ++k;
+        }
+        if (k->sumoID.empty()) {
+            // connecting roads inside junctions have no normal SUMO edge
+            continue;
+        }
+        const std::string id = dir > 0 ? "-" + k->sumoID : k->sumoID;
+        NBEdge* edge = nb.getEdgeCont().retrieve(id);
+        if (edge == nullptr) {
+            if (signal.orientation != 0) {
+                WRITE_WARNINGF(TL("Could not find edge '%' for signal '%'."), id, signal.id);
+            }
+            continue;
+        }
+        std::vector<int> matchingLanes;
+        for (int laneIdx = 0; laneIdx < edge->getNumLanes(); ++laneIdx) {
+            const auto it = laneIndexMap.find(std::make_pair(edge, laneIdx));
+            if (it == laneIndexMap.end()) {
+                continue;
+            }
+            const int odLane = it->second;
+            if ((signal.minLane == 0 && signal.maxLane == 0)
+                    || (signal.minLane <= odLane && odLane <= signal.maxLane)) {
+                matchingLanes.push_back(laneIdx);
+            }
+        }
+        if (matchingLanes.empty()) {
+            continue;
+        }
+        const double sectionStart = k->s;
+        const double sectionEnd = (k + 1 != e->laneSections.end()) ? (k + 1)->s : e->length;
+        const double sectionLength = sectionEnd - sectionStart;
+        if (sectionLength <= POSITION_EPS) {
+            continue;
+        }
+        const double fromEnd = dir > 0 ? sectionEnd - signal.s : signal.s - sectionStart;
+        if (fromEnd < -NUMERICAL_EPS || fromEnd >= sectionLength - POSITION_EPS) {
+            if (signal.orientation != 0) {
+                WRITE_WARNINGF(TL("Ignoring stop line signal '%' at s=% on edge '%' (offset=% outside section length %)."),
+                               signal.id, toString(signal.s), edge->getID(), toString(fromEnd), toString(sectionLength));
+            }
+            continue;
+        }
+        if (fromEnd <= NUMERICAL_EPS) {
+            continue;
+        }
+        const double fromStart = sectionLength - fromEnd;
+        const double geomLength2D = edge->getGeometry().length2D();
+        if (geomLength2D <= POSITION_EPS) {
+            continue;
+        }
+        const Position stopLinePos = edge->getGeometry().positionAtOffset2D(geomLength2D * (fromStart / sectionLength));
+        const double initialOffset = fromEnd * (edge->getGeometry().length() / sectionLength);
+        for (int laneIdx : matchingLanes) {
+            const std::pair<NBEdge*, int> key(edge, laneIdx);
+            const auto prevIt = bestStopLineDist.find(key);
+            if (prevIt == bestStopLineDist.end() || fromEnd < prevIt->second) {
+                bestStopLineDist[key] = fromEnd;
+                edge->setEndOffset(laneIdx, initialOffset);
+                edge->setStopLinePosition(laneIdx, stopLinePos);
+            }
+        }
+    }
 }
 
 
@@ -2550,8 +2650,8 @@ NIImporter_OpenDrive::myStartElement(int element,
             int toLane = attrs.get<int>(OPENDRIVE_ATTR_TOLANE, myCurrentEdge.id.c_str(), ok);
             if (myElementStack.size() >= 1 && (myElementStack.back() == OPENDRIVE_TAG_SIGNAL
                                                || myElementStack.back() == OPENDRIVE_TAG_SIGNALREFERENCE)) {
-                myCurrentEdge.signals.back().minLane = fromLane;
-                myCurrentEdge.signals.back().maxLane = toLane;
+                myCurrentEdge.signals.back().minLane = MIN2(fromLane, toLane);
+                myCurrentEdge.signals.back().maxLane = MAX2(fromLane, toLane);
             }
         }
         break;
@@ -2561,6 +2661,7 @@ NIImporter_OpenDrive::myStartElement(int element,
                     && myElementStack[myElementStack.size() - 2] == OPENDRIVE_TAG_SIGNAL) {
                 auto& signal = myCurrentEdge.signals.back();
                 signal.priority = attrs.get<std::string>(OPENDRIVE_ATTR_TYPE, signal.id.c_str(), ok);
+                mySignals[signal.id].priority = signal.priority;
             }
         }
         break;
