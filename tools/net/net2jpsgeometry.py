@@ -21,6 +21,7 @@ This script converts a sumo network to a JuPedSim geometry
 """
 from __future__ import absolute_import
 from __future__ import print_function
+from xml.sax import SAXException
 import os
 import sys
 import ezdxf
@@ -75,8 +76,7 @@ class DoorInfo:
 
 
 def parse_args():
-    USAGE = "Usage: " + sys.argv[0] + " -n <net-file> -s <selected-objects-file> <options>"
-    argParser = sumolib.options.ArgumentParser(usage=USAGE)
+    argParser = sumolib.options.ArgumentParser(usage="%(prog)s -n <net-file> -s <selected-objects-file> [options]")
     argParser.add_argument("-n", "--net-file", dest="netFile", help="The .net.xml file to convert")
     # see https://sumo.dlr.de/docs/sumo-gui.html#selecting_objects
     argParser.add_argument("-s", "--selected-objects-file", dest="selectedObjectsFile",
@@ -94,11 +94,27 @@ def parse_args():
                            help="Write fixed metadata (creation date etc.) for stable tests")
 
     options = argParser.parse_args()
-    if not options.netFile or not options.selectedObjectsFile:
-        print("Missing arguments")
-        argParser.print_help()
-        exit()
+    if not options.netFile:
+        argParser.error("--net-file is required")
+    if not options.selectedObjectsFile:
+        argParser.error("--selected-objects-file is required")
     return options
+
+
+def readInputs(options):
+    try:
+        net = sumolib.net.readNet(options.netFile, withInternal=True, withPedestrianConnections=True)
+    except (OSError, SAXException, SyntaxError, ValueError, KeyError) as error:
+        if isinstance(error, OSError) or not os.path.exists(options.netFile):
+            sys.exit("Error: Cannot open network file '%s'." % options.netFile)
+        sys.exit("Error: Invalid network XML in '%s'." % options.netFile)
+    try:
+        selectedObjects = sumolib.files.selection.read(options.selectedObjectsFile, lanes2edges=False)
+    except OSError:
+        sys.exit("Error: Cannot read selection file '%s'." % options.selectedObjectsFile)
+    except IndexError:
+        sys.exit("Error: Invalid entry in selection file '%s'. Expected type:id." % options.selectedObjectsFile)
+    return net, selectedObjects
 
 
 def isDuplicate(polygon, polygons):
@@ -190,7 +206,7 @@ def subtractDoorsFromPolygon(polygon, doorInfoList):
             lengths.append(len1)
             lengths.append(len2)
         else:
-            print("ERROR: only one of (len1, len2) found in length list, aborting...")
+            print("ERROR: only one of (len1, len2) found in length list, aborting...", file=sys.stderr)
             sys.exit(1)
     if DEBUG:
         print("DEBUG: lengths:", lengths)
@@ -223,7 +239,7 @@ def calculateDoors(polygons, net):
         isNode = net.hasNode(p.attributes[KEY_SUMO_ID])
         if not isLane and not isNode:
             print("ERROR: objID \'%s\' not found as lane or node in network, aborting..." %
-                  p.attributes[KEY_SUMO_ID])
+                  p.attributes[KEY_SUMO_ID], file=sys.stderr)
             sys.exit(1)
         doorInfoList = []
         if isLane:
@@ -321,8 +337,7 @@ if __name__ == "__main__":
     options = parse_args()
     if options.fixed_metadata:
         ezdxf.options.set("core", "write_fixed_meta_data_for_testing", "true")
-    net = sumolib.net.readNet(options.netFile, withInternal=True, withPedestrianConnections=True)
-    selectedObjects = sumolib.files.selection.read(options.selectedObjectsFile, lanes2edges=False)
+    net, selectedObjects = readInputs(options)
 
     polygons = []
     if "edge" in selectedObjects.keys():
