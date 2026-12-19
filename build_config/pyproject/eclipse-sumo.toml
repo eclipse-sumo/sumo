@@ -62,6 +62,11 @@ CMAKE_CXX_SCAN_FOR_MODULES = "OFF"
 ENABLE_FFMPEG = "OFF"
 ENABLE_OSG = "OFF"
 
+[[tool.scikit-build.overrides]]
+# the GUI binaries are called from console entry points, they need the console subsystem to keep stdout / stderr
+if.platform-system = "^win32"
+cmake.define.CONSOLE_RELEASE = "ON"
+
 [tool.cibuildwheel]
 before-all = "build_config/install_dependencies.sh"
 build = ["cp312*manylinux_x86_64", "cp312*manylinux_aarch64", "cp312-win_amd64", "cp312-macosx_arm64"]
