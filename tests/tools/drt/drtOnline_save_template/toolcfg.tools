@@ -1,0 +1,27 @@
+<configuration>
+    <network value="None" type="net_file" help="SUMO network file" category="input"/>
+    <reservations value="None" type="file" help="File with reservations (persons)" category="input"/>
+    <taxis value="None" type="file" help="File with drt vehicles" category="input"/>
+    <sumocfg value="None" type="file" help="Sumo configuration file" category="input"/>
+    <sumo value="sumo" type="string" help="Run with sumo (default) or sumo-gui" category="processing"/>
+    <gui_settings value="None" type="net_file" help="Load visualization settings from FILE" category="input"/>
+    <output value="tripinfos.xml" type="net_file" help="Name of output file" category="output"/>
+    <darp-solver value="exhaustive_search" type="string" help="Method to solve the DARP problem. Available: exhaustive_search and simple_rerouting" category="processing"/>
+    <rtv-time value="5" type="float" help="Timeout for exhaustive search (default 5 seconds)" category="processing"/>
+    <ilp-time value="5" type="float" help="Timeout for ILP solver (default 5 seconds)" category="processing"/>
+    <c-ko value="1000000000" type="int" help="Cost of ignoring a reservation" category="processing"/>
+    <cost-per-trip value="600" type="int" help="Cost to avoid using multiple vehicles if the travel time of trips is similar (default 600 seconds)" category="processing"/>
+    <drf value="2" type="float" help="Factor by which the DRT travel time should not exceed the one of a direct connection (default 2)" category="processing"/>
+    <drf-min value="600" type="time" help="Minimum time difference allowed between DRT travel time and direct connection for the cases of short trips (default 600 seconds)" category="processing"/>
+    <max-wait value="900" type="time" help="Maximum waiting time for pickup (default 900 seconds)" category="processing"/>
+    <max-processing value="None" type="int" help="Maximum number of attempts to process a request (default unlimited)" category="processing"/>
+    <sim-step value="30" type="int" help="Step time to collect new reservations (default 30 seconds)" category="processing"/>
+    <end-time value="90000" type="time" help="Maximum simulation time to close Traci (default 90000 sec - 25h)" category="processing"/>
+    <routing-algorithm value="dijkstra" type="string" help="Algorithm for shortest path routing. Support: dijkstra (default), astar, CH and CHWrapper" category="processing"/>
+    <routing-mode value="0" type="int" help="Mode for shortest path routing. Support: 0 (default) for routing with loaded or default speeds and 1 for routing with averaged historical speeds" category="processing"/>
+    <dua-times value="False" type="bool" help="Calculate travel time between edges with duarouter" category="processing"/>
+    <tracefile value="None" type="file" help="log traci commands to the given FILE" category="output"/>
+    <tracegetters value="False" type="bool" help="include get-methods in tracefile" category="processing"/>
+    <verbose value="False" type="bool" category="processing"/>
+    <seed value="None" type="int" help="Set a random seed for the ILP solver" category="processing"/>
+</configuration>
