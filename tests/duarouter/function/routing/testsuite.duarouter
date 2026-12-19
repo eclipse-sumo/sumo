@@ -38,3 +38,6 @@ astar_landmark_random_wights
 
 # testing lane weight files
 lane_weight_files
+
+# Malformed lookup tables are rejected before starting route calculation.
+astar_landmark_validation
