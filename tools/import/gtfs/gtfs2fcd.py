@@ -110,6 +110,7 @@ def groupRoutes(options, full_data_merged):
     vehicles = defaultdict(list)  # mode -> [(trip_id, route, type, depart, line, params), ...]
     routes = defaultdict(lambda: defaultdict(list))  # mode -> trip_id -> [Stop, ...]
     vtypes = {}
+    tripShapes = getattr(options, '_tripShapes', None)
 
     has_cat = 'vehicle_category_id' in full_data_merged.columns
     has_cap = 'person_capacity' in full_data_merged.columns
@@ -177,6 +178,10 @@ def groupRoutes(options, full_data_merged):
             mode = GTFS2OSM_MODES[d.route_type]
             if mode in modes:
                 stopSeq = tuple(stopSeq)
+                if tripShapes is not None:
+                    shapeIDs = tuple(s for s in data['shape_id'].unique() if s)
+                    stopSeq = (stopSeq, shapeIDs)
+                    tripShapes[trip_id] = shapeIDs
                 if stopSeq not in seqs:
                     lineID = d.route_short_name.replace(" ", "_")
                     if not options.origLines:

@@ -68,6 +68,10 @@ When a GTFS archive includes `vehicle_category_id` values in `routes.txt`, `trip
 
 Use **--infer-vehicle-categories** to fill missing route categories from supported [extended GTFS route types](https://developers.google.com/transit/gtfs/reference/extended-route-types) and service names such as `ICE`, `RB`, `Express`, or `BRT`. The importer preserves category IDs provided by the feed and still applies trip and stop overrides. Inferred categories identify services, so they leave passenger capacity unspecified.
 
+## GTFS shape preferences
+
+To favor roads or tracks described by `shapes.txt` in a GTFS archive, set **--shape-priority-factor** above `1`. For example, a factor of `2` halves the routing cost of network edges matched to the trip's shape. The importer still chooses a connected route between the stops and can use other edges. Trips without a usable shape use ordinary routing. Shape preferences are available with the fastest-path importer, including when it uses candidate stops from **--stops**. If usable shapes are present, the importer uses its Python router so it can assign different costs to the same edge for different trips.
+
 ## known stop locations
 
 Running time and mapping quality depends on testing the right candidate edges for placing stops and building up the route.

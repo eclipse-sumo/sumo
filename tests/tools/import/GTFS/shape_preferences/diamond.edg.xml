@@ -1,0 +1,7 @@
+<edges>
+    <edge id="approach" from="origin" to="fork" speed="10" allow="bus"/>
+    <edge id="direct" from="fork" to="merge" speed="10" allow="bus"/>
+    <edge id="bend_left" from="fork" to="bend" speed="10" allow="bus"/>
+    <edge id="bend_right" from="bend" to="merge" speed="10" allow="bus"/>
+    <edge id="exit" from="merge" to="finish" speed="10" allow="bus"/>
+</edges>
