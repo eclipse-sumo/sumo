@@ -417,3 +417,13 @@ tlLogic=0 program=0 cycle=138.0 G=[22, 22, 4, 4, 22, 22, 4, 4, 22, 22, 4, 4, 22,
 ```
 
 Where the element `G` gives percentages in state `G` (major green, no foes) and element `Gg` gives percentages in stage `G` or `g` (including minor green, green with some foes).
+
+# busPriority.py
+
+This tool generates an additional file containing sign-in and sign-out `e1Detector` definitions and an actuated `tlLogic` that adds public transport priority using [custom switching rules](../Simulation/Traffic_Lights.md#type_actuated_with_custom_switching_rules) without requiring TraCI. The generated controller extends green phases or preempts conflicting phases when a matching vehicle passes an upstream sign-in detector, and terminates the priority phase once the vehicle passes a downstream sign-out detector or reaches `--max-dur`.
+
+```
+python tools/tls/busPriority.py -n <net-file> -o <output-file> --vtypes bus
+```
+
+An external `<tlLogic>` definition can be supplied with **-a / --additional-files** and selected via **--tls-ids** and **--program-id**. Detector placement and timing can be configured with **-d / --signin-distance**, **--signout-distance**, **--signin-time**, **--signout-time**, **-y / --yellow-time**, **-r / --red-time**, **--min-dur**, and **--max-dur**. Enable **--use-next-edges** to filter sign-in detectors by turning movement using the detector `nextEdges` attribute, **--reuse-phases** to prefer existing green stages over approach-only priority phases, and **--meso-tls** for mesoscopic simulation compatibility.
