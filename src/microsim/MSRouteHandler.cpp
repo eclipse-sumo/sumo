@@ -46,6 +46,25 @@
 #include <utils/options/OptionsCont.h>
 #include <utils/vehicle/SUMOVehicleParserHelper.h>
 
+namespace {
+std::string
+getInternalRouteID(const SUMOVehicleParameter& demand) {
+    const std::string base = "!" + demand.id;
+    MSNet* const net = MSNet::getInstance();
+    const bool duplicateID = demand.repetitionNumber < 0
+                             ? net->getVehicleControl().getVehicle(demand.id) != nullptr
+                             : net->getInsertionControl().hasFlow(demand.id);
+    if (duplicateID) {
+        return base;
+    }
+    std::string id = base;
+    for (int suffix = 1; MSRoute::hasRoute(id) || MSRoute::distDictionary(id) != nullptr; ++suffix) {
+        id = base + "#" + toString(suffix);
+    }
+    return id;
+}
+}
+
 // ===========================================================================
 // static members
 // ===========================================================================
@@ -216,9 +235,11 @@ MSRouteHandler::parseFromViaTo(SumoXMLTag tag, const SUMOSAXAttributes& attrs) {
         MSEdge::parseEdgesList(attrs.getOpt<std::string>(SUMO_ATTR_TO, myVehicleParameter->id.c_str(), ok, "", true),
                                myActiveRoute, rid);
     }
-    myActiveRouteID = "!" + myVehicleParameter->id;
-    if (myVehicleParameter->routeid == "") {
+    if (myVehicleParameter->routeid.empty()) {
+        myActiveRouteID = getInternalRouteID(*myVehicleParameter);
         myVehicleParameter->routeid = myActiveRouteID;
+    } else {
+        myActiveRouteID.clear();
     }
 }
 
@@ -238,6 +259,9 @@ MSRouteHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
         if (myVehicleParameter == nullptr) {
             myActiveTypeName = toString((SumoXMLTag)element);
             myHaveVia = false;
+        }
+        if (element == SUMO_TAG_VEHICLE) {
+            myActiveRouteID.clear();
         }
         SUMORouteHandler::myStartElement(element, attrs);
         switch (element) {
@@ -360,7 +384,9 @@ MSRouteHandler::openRoute(const SUMOSAXAttributes& attrs) {
     } else if (myVehicleParameter != nullptr) {
         // ok, a vehicle is wrapping the route,
         //  we may use this vehicle's id as default
-        myActiveRouteID = "!" + myVehicleParameter->id; // !!! document this
+        if (myActiveRouteID.empty()) {
+            myActiveRouteID = getInternalRouteID(*myVehicleParameter);
+        }
         if (attrs.hasAttribute(SUMO_ATTR_ID)) {
             WRITE_WARNINGF(TL("Ids of internal routes are ignored (vehicle '%')."), myVehicleParameter->id);
         }
@@ -539,7 +565,12 @@ MSRouteHandler::closeRoute(const bool mayBeDisconnected) {
                 myCurrentRouteDistribution->add(constRoute, myActiveRouteProbability);
             }
         }
-        myActiveRouteID = "";
+        // Keep the inline route ID until the enclosing vehicle or flow is closed.
+        if (myVehicleParameter == nullptr || myCurrentRouteDistribution != nullptr) {
+            myActiveRouteID.clear();
+        } else if (!myVehicleParameter->wasSet(VEHPARS_ROUTE_SET)) {
+            myVehicleParameter->routeid = myActiveRouteID;
+        }
         myActiveRouteColor = nullptr;
         myActiveRouteStops.clear();
         myActiveRouteRepeat = 0;
@@ -556,7 +587,8 @@ MSRouteHandler::openRouteDistribution(const SUMOSAXAttributes& attrs) {
     if (myVehicleParameter != nullptr) {
         // ok, a vehicle is wrapping the route,
         //  we may use this vehicle's id as default
-        myCurrentRouteDistributionID = "!" + myVehicleParameter->id; // !!! document this
+        myCurrentRouteDistributionID = myActiveRouteID.empty()
+                                       ? getInternalRouteID(*myVehicleParameter) : myActiveRouteID;
         // we have to record this or we cannot remove the distribution later
         myVehicleParameter->routeid = myCurrentRouteDistributionID;
     } else {
@@ -601,6 +633,9 @@ void
 MSRouteHandler::closeRouteDistribution() {
     if (myCurrentRouteDistribution != nullptr) {
         const bool haveSameID = MSRoute::dictionary(myCurrentRouteDistributionID, &myParsingRNG) != nullptr;
+        if (myVehicleParameter != nullptr) {
+            myActiveRouteID = myCurrentRouteDistributionID;
+        }
         if (MSGlobals::gStateLoaded && haveSameID) {
             delete myCurrentRouteDistribution;
             myCurrentRouteDistribution = nullptr;
@@ -623,16 +658,18 @@ MSRouteHandler::closeRouteDistribution() {
 void
 MSRouteHandler::closeVehicle() {
     // get nested route
-    const std::string embeddedRouteID = "!" + myVehicleParameter->id;
+    const std::string embeddedRouteID = myActiveRouteID;
     ConstMSRoutePtr route = nullptr;
-    if (myReplayRerouting) {
-        RandomDistributor<ConstMSRoutePtr>* rDist = MSRoute::distDictionary(embeddedRouteID);
-        if (rDist != nullptr && rDist->getVals().size() > 0) {
-            route = rDist->getVals().front();
+    if (!embeddedRouteID.empty()) {
+        if (myReplayRerouting) {
+            RandomDistributor<ConstMSRoutePtr>* rDist = MSRoute::distDictionary(embeddedRouteID);
+            if (rDist != nullptr && rDist->getVals().size() > 0) {
+                route = rDist->getVals().front();
+            }
         }
-    }
-    if (route == nullptr) {
-        route = MSRoute::dictionary(embeddedRouteID, &myParsingRNG);
+        if (route == nullptr) {
+            route = MSRoute::dictionary(embeddedRouteID, &myParsingRNG);
+        }
     }
     MSVehicleControl& vehControl = MSNet::getInstance()->getVehicleControl();
     if (myVehicleParameter->departProcedure == DepartDefinition::GIVEN) {

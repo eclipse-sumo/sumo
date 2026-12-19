@@ -45,6 +45,18 @@
 #include "RORouteDef.h"
 #include "RORouteHandler.h"
 
+namespace {
+std::string
+getInternalRouteID(const RONet& net, const std::string& vehicleID) {
+    const std::string base = "!" + vehicleID;
+    std::string id = base;
+    for (int suffix = 1; net.getRouteDef(id) != nullptr; ++suffix) {
+        id = base + "#" + toString(suffix);
+    }
+    return id;
+}
+}
+
 // ===========================================================================
 // method definitions
 // ===========================================================================
@@ -219,9 +231,11 @@ RORouteHandler::parseFromViaTo(SumoXMLTag tag, const SUMOSAXAttributes& attrs, b
     } else {
         parseEdges(attrs.getOpt<std::string>(SUMO_ATTR_TO, myVehicleParameter->id.c_str(), ok, "", true), myActiveRoute, rid, ok);
     }
-    myActiveRouteID = "!" + myVehicleParameter->id;
-    if (myVehicleParameter->routeid == "") {
+    if (myVehicleParameter->routeid.empty()) {
+        myActiveRouteID = getInternalRouteID(myNet, myVehicleParameter->id);
         myVehicleParameter->routeid = myActiveRouteID;
+    } else {
+        myActiveRouteID = "!" + myVehicleParameter->id;
     }
 }
 
@@ -358,7 +372,11 @@ RORouteHandler::openRoute(const SUMOSAXAttributes& attrs) {
     } else if (myVehicleParameter != nullptr) {
         // ok, a vehicle is wrapping the route,
         //  we may use this vehicle's id as default
-        myVehicleParameter->routeid = myActiveRouteID = "!" + myVehicleParameter->id; // !!! document this
+        auto& routeID = myVehicleParameter->routeid;
+        if (routeID.empty() || routeID.front() != '!') {
+            routeID = getInternalRouteID(myNet, myVehicleParameter->id);
+        }
+        myActiveRouteID = routeID;
         if (attrs.hasAttribute(SUMO_ATTR_ID)) {
             WRITE_WARNINGF(TL("Ids of internal routes are ignored (vehicle '%')."), myVehicleParameter->id);
         }
@@ -534,7 +552,11 @@ RORouteHandler::openRouteDistribution(const SUMOSAXAttributes& attrs) {
     if (myVehicleParameter != nullptr) {
         // ok, a vehicle is wrapping the route,
         //  we may use this vehicle's id as default
-        myVehicleParameter->routeid = id = "!" + myVehicleParameter->id; // !!! document this
+        auto& routeID = myVehicleParameter->routeid;
+        if (routeID.empty() || routeID.front() != '!') {
+            routeID = getInternalRouteID(myNet, myVehicleParameter->id);
+        }
+        id = routeID;
         if (attrs.hasAttribute(SUMO_ATTR_ID)) {
             WRITE_WARNINGF(TL("Ids of internal route distributions are ignored (vehicle '%')."), myVehicleParameter->id);
         }

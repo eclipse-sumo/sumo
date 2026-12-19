@@ -1,0 +1,3 @@
+--net-file=$SUMO_HOME/tests/sumo/net2.net.xml
+--route-files=$SUMO_HOME/tests/sumo/basic/routes/parsing/shared_flow_vehicle_id/input_routes.rou.xml -o routes.rou.xml
+--keep-flows

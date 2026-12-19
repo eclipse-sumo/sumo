@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T20:50:23.376200+00:00 by Eclipse SUMO duarouter v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
+
+    <input>
+        <net-file value="$SUMO_HOME/tests/sumo/net2.net.xml"/>
+        <route-files value="$SUMO_HOME/tests/sumo/basic/routes/parsing/shared_flow_vehicle_id/input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <output-file value="routes.rou.xml"/>
+        <write-license value="true"/>
+    </output>
+
+    <processing>
+        <keep-flows value="true"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <no-step-log value="true"/>
+    </report>
+
+</duarouterConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="vehicleFirst" depart="0.00">
+        <routeDistribution last="0">
+            <route cost="14.40" probability="1.00000000" edges="SC CN"/>
+        </routeDistribution>
+    </vehicle>
+    <flow id="vehicleFirst" begin="1.00" number="1" period="1">
+        <routeDistribution last="0">
+            <route cost="14.40" probability="1.00000000" edges="NC CS"/>
+        </routeDistribution>
+    </flow>
+    <flow id="flowFirst" begin="2.00" number="1" period="1">
+        <routeDistribution last="0">
+            <route cost="14.40" probability="1.00000000" edges="NC CS"/>
+        </routeDistribution>
+    </flow>
+    <vehicle id="flowFirst" depart="3.00">
+        <routeDistribution last="0">
+            <route cost="14.40" probability="1.00000000" edges="SC CN"/>
+        </routeDistribution>
+    </vehicle>
+    <vehicle id="namedFirst" depart="4.00">
+        <routeDistribution last="0">
+            <route cost="14.40" probability="1.00000000" edges="SC CN"/>
+        </routeDistribution>
+    </vehicle>
+    <flow id="namedFirst" begin="5.00" number="2" period="601">
+        <routeDistribution last="0">
+            <route cost="14.40" probability="1.00000000" edges="NC CS"/>
+        </routeDistribution>
+    </flow>
+    <vehicle id="distributionFirst" depart="6.00">
+        <routeDistribution last="0">
+            <route cost="14.40" probability="1.00000000" edges="SC CN"/>
+        </routeDistribution>
+    </vehicle>
+    <flow id="distributionFirst" begin="7.00" number="1" period="1">
+        <routeDistribution last="0">
+            <route cost="14.40" probability="1.00000000" edges="NC CS"/>
+        </routeDistribution>
+    </flow>
+    <flow id="namedAfter" begin="8.00" number="2" period="1">
+        <routeDistribution last="0">
+            <route cost="14.40" probability="1.00000000" edges="NC CS"/>
+        </routeDistribution>
+    </flow>
+    <vehicle id="namedAfter" depart="10.00">
+        <routeDistribution last="0">
+            <route cost="14.40" probability="1.00000000" edges="SC CN"/>
+        </routeDistribution>
+    </vehicle>
+</routes>

@@ -1,0 +1,23 @@
+<routes>
+    <route id="named" edges="SC CN"/>
+    <vehicle id="vehicleFirst" depart="0">
+        <route edges="SC CN"/>
+    </vehicle>
+    <flow id="vehicleFirst" begin="1" number="1" period="1" from="NC" to="CS"/>
+    <flow id="flowFirst" begin="2" number="1" period="1" from="NC" to="CS"/>
+    <vehicle id="flowFirst" depart="3">
+        <route edges="SC CN"/>
+    </vehicle>
+    <vehicle id="namedFirst" depart="4" route="named"/>
+    <flow id="namedFirst" begin="5" number="2" period="601" from="NC" to="CS"/>
+    <vehicle id="distributionFirst" depart="6">
+        <routeDistribution>
+            <route edges="SC CN" probability="1"/>
+        </routeDistribution>
+    </vehicle>
+    <flow id="distributionFirst" begin="7" number="1" period="1">
+        <route edges="NC CS"/>
+    </flow>
+    <flow id="namedAfter" begin="8" number="2" period="1" from="NC" to="CS"/>
+    <vehicle id="namedAfter" depart="10" route="named"/>
+</routes>
