@@ -289,11 +289,8 @@ public:
     /// @brief Determines whether reloading is enabled
     long onUpdReload(FXObject*, FXSelector, void*);
 
-    /// @brief Determines whether quick reload can be executed
-    long onUpdQuickReload(FXObject*, FXSelector, void*);
-
-    /// @brief Determines whether opening a recent file is enabled
-    long onUpdOpenRecent(FXObject*, FXSelector, void*);
+    /// @brief Determines whether the loaded simulation can be reset from the GUI
+    long onUpdReloadSimulation(FXObject*, FXSelector, void*);
 
     /// @brief Determines whether adding a view is enabled
     long onUpdAddView(FXObject*, FXSelector, void*);
@@ -376,6 +373,9 @@ public:
     void addHotkey(int key, Command* press, Command* release);
 
 protected:
+    /// @brief Whether a user can load a simulation from the GUI
+    bool canLoadFromGUI() const;
+
     /// @brief FOX need this
     FOX_CONSTRUCTOR(GUIApplicationWindow)
 

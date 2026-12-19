@@ -277,9 +277,7 @@ the traci python client (runner.py is a traci script in this case).
 
 ## Interactive GUI Tests
 
-These tests are currently only active for [netedit](../Netedit/index.md)
-and are described in more detail on the page
-[Developer/GUI_Testing](../Developer/GUI_Testing.md).
+The [Netedit GUI tests](../Developer/GUI_Testing.md) exercise the network editor. The optional `complex.perf` SUMO GUI tests use PyAutoGUI. On Windows, install `pywinauto` to run the TraCI loading shortcut test.
 
 ## Extra Tests
 
