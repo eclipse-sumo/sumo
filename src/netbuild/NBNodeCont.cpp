@@ -2220,11 +2220,16 @@ NBNodeCont::guessTLs(OptionsCont& oc, NBTrafficLightLogicCont& tlc) {
 
     // figure out which nodes mark the locations of TLS signals
     // This assumes nodes are already joined
+    std::set<const NBNode*> absorbedSignals;
     if (oc.exists("tls.guess-signals") && oc.getBool("tls.guess-signals")) {
         // prepare candidate edges
         const double signalDist = oc.getFloat("tls.guess-signals.dist");
+        std::vector<NBNode*> controlledBeforeGuessing;
         for (const auto& item : myNodes) {
             const NBNode* node = item.second;
+            if (node->isTLControlled()) {
+                controlledBeforeGuessing.push_back(item.second);
+            }
             if (node->isTLControlled() && (node->getIncomingEdges().size() == 1 || node->geometryLike())) {
 #ifdef DEBUG_GUESSSIGNALS
                 if (DEBUGCOND(node) || true) {
@@ -2371,6 +2376,93 @@ NBNodeCont::guessTLs(OptionsCont& oc, NBTrafficLightLogicCont& tlc) {
                 }
             }
         }
+
+
+        // Keep possible approach signals separate from the inputs to legacy controller guessing.
+        const bool guessCrossings = oc.getBool("crossings.guess");
+        std::map<NBEdge*, const NBNode*> signalOrigins;
+        EdgeVector pending;
+        for (const NBNode* signal : controlledBeforeGuessing) {
+            if (!signal->isTLControlled() || !signal->getCrossings().empty()) {
+                continue;
+            }
+            const EdgeVector roadIn = NBEdge::filterByPermissions(signal->getIncomingEdges(), ~SVC_PEDESTRIAN);
+            const EdgeVector roadOut = NBEdge::filterByPermissions(signal->getOutgoingEdges(), ~SVC_PEDESTRIAN);
+            const bool hasFootway = roadIn.size() < signal->getIncomingEdges().size()
+                                    || roadOut.size() < signal->getOutgoingEdges().size();
+            if (roadIn.empty() || roadOut.empty() || (guessCrossings && hasFootway)
+                    || (roadIn.size() != 1 && !NBNode::geometryLike(roadIn, roadOut))) {
+                continue;
+            }
+            for (NBEdge* edge : roadOut) {
+                if (signalOrigins.emplace(edge, signal).second) {
+                    pending.push_back(edge);
+                }
+            }
+        }
+        for (int i = 0; i < (int)pending.size(); ++i) {
+            NBEdge* edge = pending[i];
+            const NBNode* next = edge->getToNode();
+            if (next->isTLControlled()) {
+                continue;
+            }
+            const EdgeVector roadIn = NBEdge::filterByPermissions(next->getIncomingEdges(), ~SVC_PEDESTRIAN);
+            const EdgeVector roadOut = NBEdge::filterByPermissions(next->getOutgoingEdges(), ~SVC_PEDESTRIAN);
+            if (next->geometryLike() || (!guessCrossings && !roadIn.empty() && !roadOut.empty()
+                                         && NBNode::geometryLike(roadIn, roadOut))) {
+                for (NBEdge* out : roadOut) {
+                    if (!edge->isTurningDirectionAt(out) && signalOrigins.emplace(out, signalOrigins.at(edge)).second) {
+                        pending.push_back(out);
+                    }
+                }
+            }
+        }
+        for (NBNode* target : controlledBeforeGuessing) {
+            if (!target->isTLControlled() || myUnsetTLS.count(target) != 0
+                    || NBNodeTypeComputer::isRailwayNode(target) || target->getType() == SumoXMLNodeType::RAIL_CROSSING) {
+                continue;
+            }
+            const EdgeVector roadIn = NBEdge::filterByPermissions(target->getIncomingEdges(), ~SVC_PEDESTRIAN);
+            const EdgeVector roadOut = NBEdge::filterByPermissions(target->getOutgoingEdges(), ~SVC_PEDESTRIAN);
+            if (roadIn.size() <= 1 || (!roadOut.empty() && NBNode::geometryLike(roadIn, roadOut))) {
+                continue;
+            }
+            bool geometryUpdated = false;
+            for (NBEdge* edge : roadIn) {
+                const auto approach = signalOrigins.find(edge);
+                if (approach == signalOrigins.end()) {
+                    continue;
+                }
+                const NBNode* signal = approach->second;
+                if (signal == target || !signal->isTLControlled()) {
+                    continue;
+                }
+                if (!geometryUpdated) {
+                    target->updateSurroundingGeometry();
+                    geometryUpdated = true;
+                }
+                const Position priorPosition = edge->getSignalPosition();
+                const NBNode* priorNode = edge->getSignalNode();
+                edge->setSignalPosition(signal->getPosition(), signal);
+                if (edge->getSignalOffset() <= signalDist) {
+                    absorbedSignals.insert(signal);
+                } else {
+                    edge->setSignalPosition(priorPosition, priorNode);
+                }
+            }
+        }
+        for (const NBNode* signal : absorbedSignals) {
+            const std::set<NBTrafficLightDefinition*> tls = signal->getControllingTLS();
+            for (NBEdge* edge : signal->getIncomingEdges()) {
+                edge->clearControllingTLInformation();
+            }
+            const_cast<NBNode*>(signal)->reinit(signal->getPosition(), SumoXMLNodeType::PRIORITY);
+            for (NBTrafficLightDefinition* definition : tls) {
+                if (definition->getNodes().empty()) {
+                    tlc.extract(definition);
+                }
+            }
+        }
     }
 
     // guess joined tls first, if wished
@@ -2384,7 +2476,7 @@ NBNodeCont::guessTLs(OptionsCont& oc, NBTrafficLightLogicCont& tlc) {
             // regard only junctions which are not yet controlled and are not
             //  forbidden to be controlled
             for (NodeSet::iterator j = c.begin(); j != c.end();) {
-                if ((*j)->isTLControlled() || myUnsetTLS.count(*j) != 0) {
+                if ((*j)->isTLControlled() || myUnsetTLS.count(*j) != 0 || absorbedSignals.count(*j) != 0) {
                     c.erase(j++);
                 } else {
                     ++j;
@@ -2425,7 +2517,7 @@ NBNodeCont::guessTLs(OptionsCont& oc, NBTrafficLightLogicCont& tlc) {
                 continue;
             }
             // do nothing if in the list of explicit non-controlled junctions
-            if (myUnsetTLS.count(cur) != 0) {
+            if (myUnsetTLS.count(cur) != 0 || absorbedSignals.count(cur) != 0) {
                 continue;
             }
             NodeSet c;
