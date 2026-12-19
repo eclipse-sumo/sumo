@@ -1986,7 +1986,49 @@ NBEdgeCont::MinLaneComparatorIdLess::operator()(const std::pair<NBEdge*, int>& a
 }
 
 int
-NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc, double maxDist) {
+NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc, double maxDist,
+                        const std::vector<std::string>& explicitPairs) {
+    // {targetEdge, laneIndex : tramEdge}
+    std::map<std::pair<NBEdge*, int>, NBEdge*, MinLaneComparatorIdLess> matches;
+    std::map<const NBEdge*, std::pair<double, double>> explicitRanges;
+    std::set<std::pair<NBEdge*, int>, MinLaneComparatorIdLess> explicitLanes;
+    for (const std::string& pair : explicitPairs) {
+        const size_t separator = pair.find('=');
+        if (separator == std::string::npos || separator == 0 || separator + 1 == pair.size()
+                || pair.find('=', separator + 1) != std::string::npos) {
+            throw ProcessError(TLF("Invalid explicit tram join '%' (expected TRAM_EDGE=ROAD_LANE).", pair));
+        }
+        const std::string tramID = pair.substr(0, separator);
+        const std::string laneID = pair.substr(separator + 1);
+        NBEdge* const tram = retrieve(tramID);
+        NBEdge* const road = retrieve(SUMOXMLDefinitions::getEdgeIDFromLane(laneID));
+        const size_t indexStart = laneID.rfind('_');
+        const int lane = indexStart != std::string::npos && StringUtils::isInt(laneID.substr(indexStart + 1))
+                         ? SUMOXMLDefinitions::getIndexFromLane(laneID) : -1;
+        if (tram == nullptr || tram->getNumLanes() != 1 || !isTram(tram->getPermissions())) {
+            throw ProcessError(TLF("Explicit tram join '%' requires an existing single-lane tram edge.", pair));
+        }
+        if (road == nullptr || lane < 0 || lane >= road->getNumLanes() || road->getLaneID(lane) != laneID
+                || isTram(road->getPermissions()) || (road->getPermissions(lane) & (SVC_PASSENGER | SVC_BUS)) == 0) {
+            throw ProcessError(TLF("Invalid road lane '%' in explicit tram join '%'.", laneID, pair));
+        }
+        if (GeomHelper::getMinAngleDiff(tram->getTotalAngle(), road->getTotalAngle()) >= 90.) {
+            throw ProcessError(TLF("Explicit tram join '%' uses a road lane in a different direction.", pair));
+        }
+        const PositionVector& trackShape = tram->getGeometry();
+        const PositionVector& laneShape = road->getLaneShape(lane);
+        const double start = trackShape.nearest_offset_to_point2D(laneShape.front(), false);
+        const double end = trackShape.nearest_offset_to_point2D(laneShape.back(), false);
+        if (start >= end) {
+            throw ProcessError(TLF("Explicit tram join '%' has no forward overlap along the tram edge.", pair));
+        }
+        if (!explicitRanges.emplace(tram, std::make_pair(start, end)).second
+                || !explicitLanes.emplace(road, lane).second) {
+            throw ProcessError(TLF("Explicit tram join '%' reuses a tram edge or road lane.", pair));
+        }
+        matches.emplace(std::make_pair(road, lane), tram);
+    }
+
     // this is different from joinSimilarEdges because there don't need to be
     // shared nodes and tram edges may be split
     std::vector<NBEdge*> tramEdges;
@@ -1994,16 +2036,19 @@ NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc
     for (auto item : myEdges) {
         SVCPermissions permissions = item.second->getPermissions();
         if (isTram(permissions)) {
+            if (maxDist < 0 && explicitRanges.count(item.second) == 0) {
+                continue;
+            }
             if (item.second->getNumLanes() == 1) {
                 tramEdges.push_back(item.second);
             } else {
                 WRITE_WARNINGF(TL("Not joining tram edge '%' with % lanes."), item.second->getID(), item.second->getNumLanes());
             }
-        } else if ((permissions & (SVC_PASSENGER | SVC_BUS)) != 0) {
+        } else if (maxDist >= 0 && (permissions & (SVC_PASSENGER | SVC_BUS)) != 0) {
             targetEdges.push_back(item.second);
         }
     }
-    if (tramEdges.empty() || targetEdges.empty()) {
+    if (tramEdges.empty() || (targetEdges.empty() && matches.empty())) {
         return 0;
     }
     int numJoined = 0;
@@ -2014,9 +2059,6 @@ NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc
         float max[2] = { static_cast<float>(bound.xmax()), static_cast<float>(bound.ymax()) };
         tramTree.Insert(min, max, edge);
     }
-    // {targetEdge, laneIndex : tramEdge}
-    std::map<std::pair<NBEdge*, int>, NBEdge*, MinLaneComparatorIdLess> matches;
-
     for (NBEdge* const edge : targetEdges) {
         Boundary bound = edge->getGeometry().getBoxBoundary();
         bound.grow(maxDist + edge->getTotalWidth());
@@ -2041,6 +2083,9 @@ NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc
             // find the lane where the maximum distance from the tram geometry
             // is minimal and within maxDist
             for (int i = 0; i < edge->getNumLanes(); i++) {
+                if (explicitLanes.count({edge, i}) != 0) {
+                    continue;
+                }
                 double maxLaneDist = -1;
                 if ((edge->getPermissions(i) & (SVC_PASSENGER | SVC_BUS)) != 0) {
                     const PositionVector& laneShape = edge->getLaneShape(i);
@@ -2076,6 +2121,16 @@ NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc
                         GeomHelper::getMinAngleDiff(tramAngle, laneAngle));
                 bool angleOK = angleMismatch < JOIN_TRAM_MAX_ANGLE;
                 if (angleOK && offset2 > offset1) {
+                    const auto manual = explicitRanges.find(tramEdge);
+                    if (manual != explicitRanges.end()) {
+                        const PositionVector& trackShape = tramEdge->getGeometry();
+                        const double start = trackShape.nearest_offset_to_point2D(laneShape.front(), false);
+                        const double end = trackShape.nearest_offset_to_point2D(laneShape.back(), false);
+                        const double overlap = MIN2(end, manual->second.second) - MAX2(start, manual->second.first);
+                        if (overlap > POSITION_EPS) {
+                            continue;
+                        }
+                    }
                     std::pair<NBEdge*, int> key = std::make_pair(edge, minLane);
                     if (matches.count(key) == 0) {
                         matches[key] = tramEdge;
@@ -2095,19 +2150,25 @@ NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc
     const bool origNames = OptionsCont::getOptions().getBool("output.original-names");
     // find continous runs of matched edges for each tramEdge
     for (NBEdge* tramEdge : tramEdges) {
+        const auto manual = explicitRanges.find(tramEdge);
         std::vector<std::pair<double, std::pair<NBEdge*, int> > > roads;
         for (auto item : matches) {
             if (item.second == tramEdge) {
                 NBEdge* road = item.first.first;
                 int laneIndex = item.first.second;
                 const PositionVector& laneShape = road->getLaneShape(laneIndex);
-                double tramPos = tramEdge->getGeometry().nearest_offset_to_point2D(laneShape.front(), false);
+                const double tramPos = explicitLanes.count(item.first) != 0
+                                       ? manual->second.first : tramEdge->getGeometry().nearest_offset_to_point2D(laneShape.front(), false);
                 //std::cout << " road=" << road->getID() << " tramEdge=" << tramEdge->getID() << " tramShape=" << tramEdge->getGeometry() << " laneFront=" << laneShape.front() << " tramPos=" << tramPos << "\n";
                 roads.push_back(std::make_pair(tramPos, item.first));
             }
         }
         if (roads.size() != 0) {
 
+            const bool wholeEdgeJoin = manual != explicitRanges.end() && roads.size() == 1;
+            if (wholeEdgeJoin) {
+                roads.front().first = 0.;
+            }
             sort(roads.begin(), roads.end());
 #ifdef DEBUG_JOIN_TRAM
             std::cout << " tramEdge=" << tramEdge->getID() << " roads=";
@@ -2151,7 +2212,7 @@ NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc
                 numJoined++;
                 replacement.push_back(road);
                 // merge section of tramEdge into road lane
-                if (road->getToNode() != tramEdge->getToNode() && (tramLength - pos) >= JOIN_TRAM_MIN_LENGTH) {
+                if (!wholeEdgeJoin && road->getToNode() != tramEdge->getToNode() && (tramLength - pos) >= JOIN_TRAM_MIN_LENGTH) {
                     tramEdge->reinitNodes(road->getToNode(), tramEdge->getToNode());
                     tramEdge->setGeometry(tramShape.getSubpart(pos, tramShape.length()));
                     erasedLast = false;

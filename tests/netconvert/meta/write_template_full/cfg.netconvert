@@ -144,6 +144,7 @@
         <speed.factor value="1" type="FLOAT" help="Modifies all edge speeds by multiplying by FLOAT"/>
         <speed.minimum value="0" type="FLOAT" help="Modifies all edge speeds to at least FLOAT"/>
         <edges.join-tram-dist value="-1" type="FLOAT" help="Joins tram edges into road lanes with similar geometry (within FLOAT distance)"/>
+        <edges.join-tram-explicit value="" type="STR[]" help="Joins specified tram edges into road lanes (TRAM_EDGE=ROAD_LANE)"/>
         <tls.actuated.jam-threshold value="-1" type="FLOAT" help="Sets default jam-threshold parameter for all actuation detectors"/>
         <tls.actuated.show-detectors value="false" type="BOOL" help="Sets default show-detectors parameter for all actuation detectors"/>
         <tls.actuated.passing-time value="-1" type="FLOAT" help="Sets default passing-time parameter for all actuation detectors"/>

@@ -86,6 +86,9 @@ join_tram2
 
 # test option edges.join-tram-dist, tram way is tagged with psv=designated
 join_tram3
+
+# join a specified tram track into a road lane
+join_tram_explicit
 ticket8155_orig
 
 # import vehicle:lanes, vehicle:lanes:forward, vehicle:lanes:backward
