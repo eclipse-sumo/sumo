@@ -51,6 +51,8 @@ jobs:
     - name: Fetching SUMO Libraries
       # this also sets $SUMO_LIBRARIES
       uses: ./sumo/.github/actions/fetch-sumo-libraries
+      with:
+        tag: '1.30.0.dev1'
 
     - name: Setup fail-fast PowerShell
       run: |

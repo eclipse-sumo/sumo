@@ -1,10 +1,12 @@
 name: Fetch SUMOLibraries
-description: Downloads the current release zip (or a given tag) of SUMOLibraries and unpacks it
+description: Downloads and unpacks the latest SUMOLibraries release or a selected version
 inputs:
   tag:
     required: false
-    default: '1.30.0.dev1'
-    description: 'release or prelease tag to fetch'
+    description: 'Release tag to fetch. Defaults to the latest release.'
+  commit:
+    required: false
+    description: 'Legacy release tag or full commit hash to fetch.'
 runs:
   using: composite
   steps:
@@ -12,12 +14,42 @@ runs:
       shell: bash
       run: |
         repo="DLR-TS/SUMOLibraries"
-        if gh release download "${{ inputs.tag }}" --repo "$repo" --pattern "SUMOLibraries*.zip" --output "$RUNNER_TEMP/SUMOLibraries.zip"; then
-          7z x -y $RUNNER_TEMP/SUMOLibraries.zip
-        else
-          echo "No artifact for ${{ inputs.tag }}." >&2
+        archive="$RUNNER_TEMP/SUMOLibraries.zip"
+        if [ -n "$SUMO_LIBRARIES_TAG" ] && [ -n "$SUMO_LIBRARIES_COMMIT" ]; then
+          echo "Specify either tag or commit." >&2
           exit 1
         fi
-        echo "SUMO_LIBRARIES=$(cygpath -m $PWD/SUMOLibraries*)" >> "$GITHUB_ENV"
+        selection="${SUMO_LIBRARIES_TAG:-$SUMO_LIBRARIES_COMMIT}"
+        release=()
+        if [ -n "$selection" ]; then
+          release=("$selection")
+        fi
+        download_release() {
+          gh release download "$@" --repo "$repo" --pattern "SUMOLibraries*.zip" --output "$archive"
+        }
+
+        if download_release "${release[@]}"; then
+          7z x -y "$archive"
+        elif [ -n "$SUMO_LIBRARIES_COMMIT" ]; then
+          run_id=$(gh run list --repo "$repo" --workflow "package.yml" --commit "$SUMO_LIBRARIES_COMMIT" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [ -z "$run_id" ]; then
+            echo "No successful run for $SUMO_LIBRARIES_COMMIT in $repo" >&2
+            exit 1
+          fi
+          # The raw ZIP artifact is extracted under its artifact name by gh.
+          gh run download "$run_id" --repo "$repo" --pattern 'SUMOLibraries-*.zip'
+          mv SUMOLibraries-*.zip/SUMOLibraries-*/ .
+          rmdir SUMOLibraries-*.zip
+        elif [ -n "$SUMO_LIBRARIES_TAG" ]; then
+          echo "Could not download SUMOLibraries release $SUMO_LIBRARIES_TAG from $repo" >&2
+          exit 1
+        else
+          echo "Could not download the latest SUMOLibraries release from $repo" >&2
+          exit 1
+        fi
+        libraries=$(cygpath -m "$PWD"/SUMOLibraries*)
+        echo "SUMO_LIBRARIES=$libraries" >> "$GITHUB_ENV"
       env:
         GH_TOKEN: ${{ github.token }}
+        SUMO_LIBRARIES_TAG: ${{ inputs.tag }}
+        SUMO_LIBRARIES_COMMIT: ${{ inputs.commit }}

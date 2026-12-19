@@ -48,6 +48,8 @@ jobs:
     - name: Fetching SUMO Libraries
       # this also sets $SUMO_LIBRARIES
       uses: ./.github/actions/fetch-sumo-libraries
+      with:
+        tag: '1.30.0.dev1'
 
     - name: Setup fail-fast PowerShell
       run: |
@@ -179,6 +181,8 @@ jobs:
       # The complex shard uses the development bundle for its protobuf test.
       if: github.event_name != 'pull_request' || matrix.shard == 'complex'
       uses: ./.github/actions/fetch-sumo-libraries
+      with:
+        tag: '1.30.0.dev1'
 
     - name: Set up Python
       uses: actions/setup-python@v7
