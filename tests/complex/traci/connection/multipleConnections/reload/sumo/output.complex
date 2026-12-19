@@ -1,0 +1,27 @@
+=== load from higher-order client ===
+ Retrying in 0.1 seconds
+ Retrying in 0.1 seconds
+order 0: [1.0, 2.0, 3.0, 1.0, 2.0, 3.0]
+order 1: [1.0, 2.0, 3.0, ('after_load', 0.0), 1.0, 2.0, 3.0]
+=== load from lower-order client ===
+ Retrying in 0.1 seconds
+ Retrying in 0.1 seconds
+order 0: [1.0, 2.0, 3.0, ('after_load', 0.0), 1.0, 2.0, 3.0]
+order 1: [1.0, 2.0, 0.0, 1.0, 2.0, 3.0]
+=== load from middle of 3 clients with new begin and step-length ===
+ Retrying in 0.1 seconds
+ Retrying in 0.1 seconds
+ Retrying in 0.1 seconds
+order 0: [1.0, 2.0, 10.5, 11.0, 11.5]
+order 1: [1.0, 2.0, ('after_load', 10.0), 10.5, 11.0, 11.5]
+order 2: [1.0, 10.0, 10.5, 11.0, 11.5]
+=== loadState from higher-order client ===
+ Retrying in 0.1 seconds
+ Retrying in 0.1 seconds
+order 0: [1.0, 2.0, 3.0, 2.0, 3.0, 4.0]
+order 1: [1.0, 2.0, 3.0, ('after_loadState', 1.0), 2.0, 3.0, 4.0]
+=== load while higher-order client waits for multi-step targetTime ===
+ Retrying in 0.1 seconds
+ Retrying in 0.1 seconds
+order 0: [1.0, 2.0, ('after_load', 0.0), 1.0, 2.0]
+order 1: [1.0, 2.0]
