@@ -15,3 +15,9 @@ ticket6931BOM
 
 # invalid detector classification when there are unconvered entries to the network
 ticket13020
+
+# Route vehicles using detector counts from their departure interval
+ticket220_time_dependent
+
+# Keep departures within an incomplete final measurement interval
+ticket220_partial_interval
