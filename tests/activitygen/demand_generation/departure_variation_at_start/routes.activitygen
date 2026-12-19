@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T06:38:54.158943+00:00 by Eclipse SUMO activitygen 1.29.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<activitygenConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/activitygenConfiguration.xsd">
+
+    <input>
+        <net-file value="activitygen-example.net.xml"/>
+        <stat-file value="activitygen-example.stat.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="routes.activitygen"/>
+    </output>
+
+    <time>
+        <end value="7200"/>
+        <duration-d value="1"/>
+    </time>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+    <random_number>
+        <seed value="1"/>
+    </random_number>
+
+</activitygenConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="default" vClass="passenger" color="red"/>
+    <vType id="random" vClass="passenger" color="blue"/>
+    <vType id="bus" vClass="bus" color="green"/>
+
+    <trip id="h15c1:1" type="default" depart="9.00" departPos="110.80" arrivalPos="186.61" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h1c1:1" type="default" depart="59.00" departPos="28.76" arrivalPos="216.88" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h9c1:1" type="default" depart="75.00" departPos="64.37" arrivalPos="65.78" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h13c1:1" type="default" depart="233.00" departPos="246.07" arrivalPos="39.12" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h8c1:1" type="default" depart="234.00" departPos="266.52" arrivalPos="51.90" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h10c1:1" type="default" depart="253.00" departPos="193.48" arrivalPos="150.13" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h2c1:1" type="default" depart="303.00" departPos="253.16" arrivalPos="231.03" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h4c1:1" type="default" depart="363.00" departPos="146.22" arrivalPos="87.29" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h14c1:1" type="default" depart="647.00" departPos="248.58" arrivalPos="56.97" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h10c1:3" type="default" depart="3012.00" departPos="150.13" arrivalPos="193.48" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h6c1:3" type="default" depart="3203.00" departPos="116.19" arrivalPos="83.29" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h4c1:3" type="default" depart="3316.00" departPos="87.29" arrivalPos="146.22" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h9c1:3" type="default" depart="3415.00" departPos="65.78" arrivalPos="64.37" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h1c1:3" type="default" depart="3456.00" departPos="216.88" arrivalPos="28.76" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h13c1:3" type="default" depart="3525.00" departPos="39.12" arrivalPos="246.07" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h2c1:3" type="default" depart="3616.00" departPos="231.03" arrivalPos="253.16" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h11c1:3" type="default" depart="3656.00" departPos="186.81" arrivalPos="13.92" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h12c1:3" type="default" depart="3659.00" departPos="16.51" arrivalPos="143.46" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h7c1:3" type="default" depart="3750.00" departPos="84.24" arrivalPos="159.97" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h14c1:3" type="default" depart="3801.00" departPos="56.97" arrivalPos="248.58" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h8c1:3" type="default" depart="3802.00" departPos="51.90" arrivalPos="266.52" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h15c1:3" type="default" depart="3858.00" departPos="186.61" arrivalPos="110.80" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h5c1:3" type="default" depart="4069.00" departPos="63.97" arrivalPos="58.97" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h3c1:3" type="default" depart="4170.00" departPos="27.40" arrivalPos="251.71" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h13c1:2" type="default" depart="86314.00" departPos="246.07" arrivalPos="39.12" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h12c1:2" type="default" depart="86317.00" departPos="143.46" arrivalPos="16.51" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h6c1:2" type="default" depart="86395.00" departPos="83.29" arrivalPos="116.19" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h1c1:2" type="default" depart="86405.00" departPos="28.76" arrivalPos="216.88" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h3c1:2" type="default" depart="86408.00" departPos="251.71" arrivalPos="27.40" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h9c1:2" type="default" depart="86496.00" departPos="64.37" arrivalPos="65.78" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h14c1:2" type="default" depart="86511.00" departPos="248.58" arrivalPos="56.97" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h2c1:2" type="default" depart="86551.00" departPos="253.16" arrivalPos="231.03" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h11c1:2" type="default" depart="86561.00" departPos="13.92" arrivalPos="186.81" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h7c1:2" type="default" depart="86575.00" departPos="159.97" arrivalPos="84.24" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h5c1:2" type="default" depart="86656.00" departPos="58.97" arrivalPos="63.97" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h4c1:2" type="default" depart="86757.00" departPos="146.22" arrivalPos="87.29" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h8c1:2" type="default" depart="86834.00" departPos="266.52" arrivalPos="51.90" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h15c1:2" type="default" depart="87000.00" departPos="110.80" arrivalPos="186.61" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h10c1:2" type="default" depart="87160.00" departPos="193.48" arrivalPos="150.13" arrivalSpeed="0.00" from="e01t11" to="e44t51"/>
+    <trip id="h14c1:4" type="default" depart="89650.00" departPos="56.97" arrivalPos="248.58" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h8c1:4" type="default" depart="89693.00" departPos="51.90" arrivalPos="266.52" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h7c1:4" type="default" depart="89862.00" departPos="84.24" arrivalPos="159.97" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h1c1:4" type="default" depart="89923.00" departPos="216.88" arrivalPos="28.76" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h12c1:4" type="default" depart="89977.00" departPos="16.51" arrivalPos="143.46" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h9c1:4" type="default" depart="89983.00" departPos="65.78" arrivalPos="64.37" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h10c1:4" type="default" depart="90074.00" departPos="150.13" arrivalPos="193.48" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h13c1:4" type="default" depart="90098.00" departPos="39.12" arrivalPos="246.07" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h3c1:4" type="default" depart="90129.00" departPos="27.40" arrivalPos="251.71" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h15c1:4" type="default" depart="90135.00" departPos="186.61" arrivalPos="110.80" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h2c1:4" type="default" depart="90227.00" departPos="231.03" arrivalPos="253.16" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h6c1:4" type="default" depart="90227.00" departPos="116.19" arrivalPos="83.29" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h4c1:4" type="default" depart="90366.00" departPos="87.29" arrivalPos="146.22" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h5c1:4" type="default" depart="90483.00" departPos="63.97" arrivalPos="58.97" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+    <trip id="h11c1:4" type="default" depart="90602.00" departPos="186.81" arrivalPos="13.92" arrivalSpeed="0.00" from="e44t51" to="e01t11"/>
+</routes>

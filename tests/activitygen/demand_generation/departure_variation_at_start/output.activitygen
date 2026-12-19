@@ -1,0 +1,39 @@
+--> work position:
+  |-> in city: 21
+  |-> out city: 0
+  |-> in+out city: 21
+--> population:
+  |-> city households: 15
+  |-> city people: 30
+    |-> city single: 9 / (in) couple: 12
+    |-> city adults: 21
+      |-> estimation: 21
+      |-> retired: 0
+    |-> city children: 9
+      |-> estimation: 9
+  |-> working people: 21
+    |-> working people in city: 21
+    |-> working people from outside: 0
+no problem during bus line trip generation...
+after public transportation: 0
+no problem during households' trips generation...
+after household activities: 30
+no problem during in/out traffic generation...
+after incoming/outgoing traffic: 30
+Before Random traffic generation (days are still entire):
+- Total number of trips: 60
+- Total daily trips: 30
+- Total one-day trips: 0
+added uniform random trips: 0
+no problem during random traffic generation...
+after random traffic: 30
+total trips generated: 30
+total trips finally taken: 54
+...sorted by departure time.
+
+first real trip: 1, 0:0:9
+last real trip: 2, 1:10:2
+histogram[ hour 0 ] = 33
+histogram[ hour 1 ] = 18
+histogram[ hour 23 ] = 3
+Success.

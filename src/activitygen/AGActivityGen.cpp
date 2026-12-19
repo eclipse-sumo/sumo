@@ -87,7 +87,7 @@ AGActivityGen::importInfoCity() {
 
 bool
 AGActivityGen::timeTripValidation(const AGTrip& trip) const {
-    if (trip.getDay() > durationInDays + 1) {
+    if (trip.getDay() < 1 || trip.getDay() > durationInDays + 1) {
         return false;
     }
     if (trip.getDay() == 1) { //first day
@@ -117,13 +117,16 @@ AGActivityGen::varDepTime(AGTrip& trip) const {
     //buses are on time and random are already spread
     int variation = (int)RandHelper::randNorm(0, city.statData.departureVariation);
     AGTime depTime(trip.getDay(), 0, 0, trip.getTime());
+    const bool wasBeforeFirstDay = depTime.getDay() < 1;
     depTime += variation;
-    if (depTime.getDay() > 0) {
-        trip.setDay(depTime.getDay());
-        trip.setDepTime(depTime.getSecondsInCurrentDay());
-    } else {
+    if (wasBeforeFirstDay && depTime.getDay() < 1) {
+        // Preserve the existing handling of trips already planned before the first day.
         trip.setDay(1);
         trip.setDepTime(0);
+    } else {
+        // Let the simulation period filter trips perturbed outside its bounds.
+        trip.setDay(depTime.getDay());
+        trip.setDepTime(depTime.getSecondsInCurrentDay());
     }
 }
 
