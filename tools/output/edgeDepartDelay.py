@@ -69,7 +69,7 @@ def main(options):
     print(edgeDelayTot)
 
     if options.output:
-        with open(options.output, 'w') as outf:
+        with sumolib.openz(os.path.abspath(options.output), 'w') as outf:
             sumolib.writeXMLHeader(outf, "$Id$", "data", schemaPath="datamode_file.xsd", options=options)  # noqa
             outf.write('  <interval id="edgeDepartDelay" begin="%s" end="%s">\n' % (departStats.min, departStats.max))
             for edge, stats in edgeStats.items():

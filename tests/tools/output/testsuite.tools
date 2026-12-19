@@ -24,6 +24,8 @@ tripinfoDiff
 # difference of tripinfo output with personInfo elements
 tripinfoDiff_persons
 edgeDepartDelay
+
+edgeDepartDelay_gzip
 tripinfoByType
 tripinfoByTAZ
 attributeStats
