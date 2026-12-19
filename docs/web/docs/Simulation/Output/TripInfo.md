@@ -62,7 +62,7 @@ values would not be known.
 | `devices`      | \[ID\]\*             | List of devices the vehicle had. Each device is separated from the others by a ';'.      |
 | `vtype`        | ID                   | The type of the vehicle          |
 | `speedFactor`  | float                | The individual speed factor of the vehicle (possibly drawn from a speed distribution at the start of the simulation)        |
-| `vaporized`    | bool                 | Whether the vehicle was removed from the simulation before reaching its destination        |
+| `vaporized`    | string               | A removal reason such as `vaporizer`, `collision`, or `teleport`. An empty value indicates a normal arrival. |
 
 ### Devices
 
