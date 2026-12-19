@@ -1,0 +1,14 @@
+# Basic heuristic: threshold, floor(k/2), length, already-widened skip
+basic
+
+# Speed bounds and ramp exclusion
+speed_filter
+
+# Explicit junction selection and short edge widening
+junctions_selection
+
+# OSM import: turn restrictions, explicit turn:lanes, sidewalks, cycleways
+osm_info
+
+# Left-hand traffic inner turning lanes
+lefthand

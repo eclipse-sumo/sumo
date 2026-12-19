@@ -144,6 +144,11 @@
         <speed.factor value="1" type="FLOAT" help="Modifies all edge speeds by multiplying by FLOAT"/>
         <speed.minimum value="0" type="FLOAT" help="Modifies all edge speeds to at least FLOAT"/>
         <edges.join-tram-dist value="-1" type="FLOAT" help="Joins tram edges into road lanes with similar geometry (within FLOAT distance)"/>
+        <turn-lanes.threshold value="0" type="INT" help="Guess left-turn lanes for approaches with at least INT driving lanes"/>
+        <turn-lanes.length value="20" type="FLOAT" help="Set the length of generated turning lanes to FLOAT"/>
+        <turn-lanes.min-speed value="11.11" type="FLOAT" help="Guess left-turn lanes only for edges with a speed equal or above FLOAT (in m/s)"/>
+        <turn-lanes.max-speed value="27.78" type="FLOAT" help="Guess left-turn lanes only for edges with a speed equal or below FLOAT (in m/s); negative disables limit"/>
+        <turn-lanes.junctions value="" type="STR[]" help="Only guess left-turn lanes at the junctions in STR[]"/>
         <tls.actuated.jam-threshold value="-1" type="FLOAT" help="Sets default jam-threshold parameter for all actuation detectors"/>
         <tls.actuated.show-detectors value="false" type="BOOL" help="Sets default show-detectors parameter for all actuation detectors"/>
         <tls.actuated.passing-time value="-1" type="FLOAT" help="Sets default passing-time parameter for all actuation detectors"/>
