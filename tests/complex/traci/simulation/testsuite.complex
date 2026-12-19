@@ -17,3 +17,6 @@ convertRoad
 
 # Tests the simulation API
 findRoute
+
+# Tests findRoute to internal edges (#13791)
+findRoute_internal

@@ -1,0 +1,2 @@
+Warning: Vehicle 'simulation.findRoute' is not allowed on destination edge ':C0_10'.
+Warning: No connection between edge 'C2C1' and edge ':C0_10' found.
