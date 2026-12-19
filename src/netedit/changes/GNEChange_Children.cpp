@@ -62,6 +62,17 @@ GNEChange_Children::GNEChange_Children(GNEDemandElement* demandElementParent, GN
 }
 
 
+GNEChange_Children::GNEChange_Children(GNEDemandElement* demandElementParent, const std::vector<GNEDemandElement*>& orderedChildren) :
+    GNEChange(Supermode::DEMAND, true, demandElementParent->isAttributeCarrierSelected()),
+    myParentDemandElement(demandElementParent),
+    myChildDemandElement(nullptr),
+    myOperation(Operation::MOVE_FRONT),
+    myOriginalChildElements(demandElementParent->getChildDemandElements()),
+    myEditedChildElements(orderedChildren) {
+    myParentDemandElement->incRef("GNEChange_Children");
+}
+
+
 GNEChange_Children::~GNEChange_Children() {
     // only continue we have undo-redo mode enabled
     if (myParentDemandElement->getNet()->getGNEApplicationWindow()->isUndoRedoAllowed()) {
@@ -77,58 +88,27 @@ GNEChange_Children::~GNEChange_Children() {
 
 void
 GNEChange_Children::undo() {
-    if (myForward) {
-        // continue depending of myOperation
-        if (myOperation == GNEChange_Children::Operation::MOVE_FRONT) {
-            // restore child demand element original vector in myChildDemandElement
-//          myParentDemandElement->myChildDemandElements = myOriginalChildElements;
-        } else if (myOperation == GNEChange_Children::Operation::MOVE_BACK) {
-            // restore child demand element original vector in myChildDemandElement
-//          myParentDemandElement->myChildDemandElements = myOriginalChildElements;
-        }
-    } else {
-        // continue depending of myOperation
-        if (myOperation == GNEChange_Children::Operation::MOVE_FRONT) {
-            // set child demand element edited vector in myChildDemandElement
-//          myParentDemandElement- myChildDemandElements = myEditedChildElements;
-        } else if (myOperation == GNEChange_Children::Operation::MOVE_BACK) {
-            // set child demand element edited vector in myChildDemandElement
-//          myParentDemandElement->myChildDemandElements = myEditedChildElements;
-        }
+    if (myChildDemandElement == nullptr) {
+        myParentDemandElement->sortChildren(myOriginalChildElements);
     }
-    // require always save children
     myParentDemandElement->getNet()->getSavingStatus()->requireSaveDemandElements();
 }
 
 
 void
 GNEChange_Children::redo() {
-    if (myForward) {
-        // continue depending of myOperation
-        if (myOperation == GNEChange_Children::Operation::MOVE_FRONT) {
-            // set child demand element edited vector in myChildDemandElement
-//          myParentDemandElement->myChildDemandElements = myEditedChildElements;
-        } else if (myOperation == GNEChange_Children::Operation::MOVE_BACK) {
-            // set child demand element edited vector in myChildDemandElement
-//          myParentDemandElement->myChildDemandElements = myEditedChildElements;
-        }
-    } else {
-        // continue depending of myOperation
-        if (myOperation == GNEChange_Children::Operation::MOVE_FRONT) {
-            // restore child demand element original vector in myChildDemandElement
-//          myParentDemandElement->myChildDemandElements = myOriginalChildElements;
-        } else if (myOperation == GNEChange_Children::Operation::MOVE_BACK) {
-            // restore child demand element original vector in myChildDemandElement
-//          myParentDemandElement->myChildDemandElements = myOriginalChildElements;
-        }
+    if (myChildDemandElement == nullptr) {
+        myParentDemandElement->sortChildren(myEditedChildElements);
     }
-    // require always save children
     myParentDemandElement->getNet()->getSavingStatus()->requireSaveDemandElements();
 }
 
 
 std::string
 GNEChange_Children::undoName() const {
+    if (myChildDemandElement == nullptr) {
+        return TL("Undo reordering demand elements");
+    }
     if (myForward) {
         // check myOperation
         if (myOperation == GNEChange_Children::Operation::MOVE_FRONT) {
@@ -153,6 +133,9 @@ GNEChange_Children::undoName() const {
 
 std::string
 GNEChange_Children::redoName() const {
+    if (myChildDemandElement == nullptr) {
+        return TL("Redo reordering demand elements");
+    }
     if (myForward) {
         // check myOperation
         if (myOperation == GNEChange_Children::Operation::MOVE_FRONT) {
