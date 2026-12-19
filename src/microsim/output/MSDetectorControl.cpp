@@ -220,6 +220,10 @@ MSDetectorControl::saveState(OutputDevice& out) const {
             j.second->saveState(out);
         }
     }
+    for (const auto& item : myMeanData) {
+        // values of the current interval (only the first one in case of duplicate ids)
+        item.second.front()->saveState(out);
+    }
 }
 
 /****************************************************************************/

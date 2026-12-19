@@ -30,6 +30,7 @@
 // class declarations
 // ===========================================================================
 class MESegment;
+class MSMeanData;
 class MSRailSignal;
 
 
@@ -111,6 +112,12 @@ private:
 
     /// @brief current link being loaded
     MSLink* myCurrentLink;
+
+    /// @brief whether an edgeData element is being parsed (its edge children are meandata values)
+    bool myInMeanData = false;
+
+    /// @brief the meandata whose values are currently being parsed (nullptr if it is not part of the simulation)
+    MSMeanData* myCurrentMeanData = nullptr;
 
     /// @brief que index
     int myQueIndex;

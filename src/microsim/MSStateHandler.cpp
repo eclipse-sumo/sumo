@@ -45,6 +45,7 @@
 #include <microsim/transportables/MSTransportableControl.h>
 #include <microsim/traffic_lights/MSRailSignalControl.h>
 #include <microsim/output/MSDetectorControl.h>
+#include <microsim/output/MSMeanData.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSLink.h>
@@ -283,9 +284,25 @@ MSStateHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
             break;
         }
         case SUMO_TAG_EDGE: {
+            if (myInMeanData) {
+                if (myCurrentMeanData != nullptr) {
+                    myCurrentMeanData->loadValueState(attrs);
+                }
+                break;
+            }
 #ifdef HAVE_FOX
             MSRoutingEngine::loadState(attrs);
 #endif
+            break;
+        }
+        case SUMO_TAG_MEANDATA_EDGE: {
+            myInMeanData = true;
+            const auto& meanData = MSNet::getInstance()->getDetectorControl().getMeanData();
+            auto it = meanData.find(attrs.getString(SUMO_ATTR_ID));
+            // the meandata may belong to an output which is not loaded
+            if (it != meanData.end() && it->second.front()->loadIntervalState(attrs, myOffset)) {
+                myCurrentMeanData = it->second.front();
+            }
             break;
         }
         case SUMO_TAG_CCH_METRIC: {
@@ -534,6 +551,11 @@ MSStateHandler::myEndElement(int element) {
             tc.fixLoadCount(transportable);
             delete myAttrs;
             myAttrs = nullptr;
+            break;
+        }
+        case SUMO_TAG_MEANDATA_EDGE: {
+            myInMeanData = false;
+            myCurrentMeanData = nullptr;
             break;
         }
         case SUMO_TAG_FLOWSTATE: {

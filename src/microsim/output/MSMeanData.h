@@ -161,6 +161,23 @@ public:
             return resetTime;
         }
 
+        void setResetTime(SUMOTime time) {
+            resetTime = time;
+        }
+
+        /// @brief whether the collected values can be saved in and restored from a state file
+        virtual bool hasStateSupport() const {
+            return false;
+        }
+
+        /// @brief the collected values for a state file (empty if nothing was collected)
+        virtual std::vector<double> getStateValues() const {
+            return std::vector<double>();
+        }
+
+        /// @brief restores the collected values from a state file
+        virtual void setStateValues(const std::vector<double>& /*values*/) {}
+
         double getLaneLength() const {
             return myLaneLength;
         }
@@ -374,6 +391,28 @@ public:
      * @exception IOError If an error on writing occurs (!!! not yet implemented)
      */
     virtual void writeXMLDetectorProlog(OutputDevice& dev) const;
+
+    /** @brief Saves the values collected in the current interval
+     *
+     * Only collectors without vehicle tracking and sub data are supported.
+     * @param[in] out The device to write to
+     */
+    void saveState(OutputDevice& out) const override;
+
+    /** @brief Restores the interval begin and reset time from a state file
+     *
+     * The saved values are only used if the intervals of this run continue
+     * the saved interval (i.e. begin is not after the saved interval start).
+     * @param[in] attrs The attributes of the edgeData element
+     * @param[in] offset The time offset of the loaded state
+     * @return whether the values of the saved interval shall be loaded
+     */
+    bool loadIntervalState(const SUMOSAXAttributes& attrs, const SUMOTime offset);
+
+    /** @brief Restores the values collected for one edge (or lane) from a state file
+     * @param[in] attrs The attributes of the edge element
+     */
+    void loadValueState(const SUMOSAXAttributes& attrs);
     /// @}
 
     /** @brief Updates the detector
