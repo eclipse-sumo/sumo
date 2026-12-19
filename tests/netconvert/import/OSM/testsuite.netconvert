@@ -129,6 +129,9 @@ crossings
 # see #14786
 crossings_no_barrier
 
+# Explicitly absent pedestrian crossings do not create crossings or junctions
+crossing_no
+
 # read highway=busway
 busway
 busway_lanes

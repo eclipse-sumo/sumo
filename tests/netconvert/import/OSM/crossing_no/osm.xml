@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="sumo-test">
+    <node id="1" lat="52.0000" lon="13.0000"/>
+    <node id="2" lat="52.0000" lon="13.0010">
+        <tag k="crossing" v="no"/>
+        <tag k="highway" v="crossing"/>
+    </node>
+    <node id="3" lat="52.0000" lon="13.0020">
+        <tag k="highway" v="crossing"/>
+        <tag k="crossing" v="no"/>
+    </node>
+    <node id="4" lat="52.0000" lon="13.0030">
+        <tag k="highway" v="crossing"/>
+        <tag k="crossing" v="uncontrolled"/>
+    </node>
+    <node id="5" lat="52.0000" lon="13.0040">
+        <tag k="crossing" v="traffic_signals"/>
+        <tag k="highway" v="crossing"/>
+    </node>
+    <node id="6" lat="52.0000" lon="13.0050">
+        <tag k="highway" v="traffic_signals"/>
+        <tag k="crossing" v="no"/>
+    </node>
+    <node id="7" lat="52.0000" lon="13.0060"/>
+    <node id="8" lat="51.9990" lon="13.0020"/>
+    <way id="10">
+        <nd ref="1"/>
+        <nd ref="2"/>
+        <nd ref="3"/>
+        <nd ref="4"/>
+        <nd ref="5"/>
+        <nd ref="6"/>
+        <nd ref="7"/>
+        <tag k="highway" v="residential"/>
+        <tag k="sidewalk" v="both"/>
+    </way>
+    <way id="11">
+        <nd ref="3"/>
+        <nd ref="8"/>
+        <tag k="highway" v="residential"/>
+        <tag k="sidewalk" v="both"/>
+    </way>
+</osm>
