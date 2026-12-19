@@ -82,6 +82,8 @@
             <xsd:element name="output.removed-nodes" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="street-sign-output" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="ptstop-output" type="fileOptionType" minOccurs="0"/>
+            <xsd:element name="ptstop-output.id-source" type="strOptionType" minOccurs="0"/>
+            <xsd:element name="ptstop-output.id-index" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="ptline-output" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="ptline-clean-up" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="parking-output" type="fileOptionType" minOccurs="0"/>

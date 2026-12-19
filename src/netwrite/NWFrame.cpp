@@ -117,6 +117,10 @@ NWFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
     if (!forNetgen) {
         oc.doRegister("ptstop-output", new Option_FileName());
         oc.addDescription("ptstop-output", "Output", TL("Writes public transport stops to FILE"));
+        oc.doRegister("ptstop-output.id-source", new Option_String(""));
+        oc.addDescription("ptstop-output.id-source", "Output", TL("Uses 'name' or a stop parameter key as the source of exported stop IDs"));
+        oc.doRegister("ptstop-output.id-index", new Option_Bool(false));
+        oc.addDescription("ptstop-output.id-index", "Output", TL("Adds a zero-based index to each stop ID taken from the selected source"));
         oc.doRegister("ptline-output", new Option_FileName());
         oc.addDescription("ptline-output", "Output", TL("Writes public transport lines to FILE"));
         oc.doRegister("ptline-clean-up", new Option_Bool(false));
@@ -187,6 +191,17 @@ NWFrame::checkOptions(OptionsCont& oc) {
     }
     if (oc.exists("ptline-clean-up") && oc.getBool("ptline-clean-up") && !oc.isSet("ptline-output")) {
         WRITE_WARNING(TL("'ptline-clean-up' only works in conjunction with 'ptline-output'. Ignoring invalid option."));
+    }
+    if (oc.exists("ptstop-output.id-source")) {
+        const bool hasSource = !oc.getString("ptstop-output.id-source").empty();
+        if (hasSource && (!oc.isSet("ptstop-output") || oc.getString("ptstop-output").empty())) {
+            WRITE_ERROR(TL("'ptstop-output.id-source' requires 'ptstop-output' to be set."));
+            ok = false;
+        }
+        if (!hasSource && oc.getBool("ptstop-output.id-index")) {
+            WRITE_ERROR(TL("'ptstop-output.id-index' requires 'ptstop-output.id-source' to be set."));
+            ok = false;
+        }
     }
     if (oc.isDefault("prefix.junction")) {
         oc.setDefault("prefix.junction", oc.getString("prefix"));

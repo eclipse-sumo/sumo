@@ -21,6 +21,7 @@
 
 #include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/StringUtils.h>
+#include <utils/options/OptionsCont.h>
 #include <utils/sysframe/XMLHelpers.h>
 #include "NBEdge.h"
 #include "NBEdgeCont.h"
@@ -57,6 +58,25 @@ NBPTStop::NBPTStop(SumoXMLTag tag, std::string ptStopId, Position position, std:
 std::string
 NBPTStop::getID() const {
     return myPTStopId;
+}
+
+
+const std::string&
+NBPTStop::getOutputID(const Map& stopIDs) const {
+    const auto it = stopIDs.find(myPTStopId);
+    return it == stopIDs.end() ? myPTStopId : it->second;
+}
+
+
+void
+NBPTStop::copyOutputIDParameter(const Parameterised& source) {
+    const OptionsCont& oc = OptionsCont::getOptions();
+    if (oc.exists("ptstop-output.id-source")) {
+        const std::string& key = oc.getString("ptstop-output.id-source");
+        if (!key.empty() && key != "name" && getParameter(key).empty() && source.hasParameter(key)) {
+            setParameter(key, source.getParameter(key));
+        }
+    }
 }
 
 
@@ -100,9 +120,9 @@ NBPTStop::addLine(const std::string& line) {
 
 
 void
-NBPTStop::write(OutputDevice& device) {
+NBPTStop::write(OutputDevice& device, const Map& stopIDs) {
     device.openTag(myTag);
-    device.writeAttr(SUMO_ATTR_ID, myPTStopId);
+    device.writeAttr(SUMO_ATTR_ID, getOutputID(stopIDs));
     if (!myName.empty()) {
         device.writeAttr(SUMO_ATTR_NAME, StringUtils::escapeXML(myName));
     }

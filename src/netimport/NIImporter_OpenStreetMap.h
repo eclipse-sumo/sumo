@@ -26,6 +26,7 @@
 
 #include <string>
 #include <map>
+#include <memory>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/Parameterised.h>
@@ -135,6 +136,8 @@ protected:
         double ptStopLength;
         /// @brief The name of the node
         std::string name;
+        /// @brief Raw tag selected for stop IDs, separate from imported junction parameters
+        std::unique_ptr<Parameterised> stopIDParameters;
         /// @brief type of pt stop
         SVCPermissions permissions;
         /// @brief kilometrage/mileage
@@ -571,6 +574,8 @@ protected:
 
         /// @brief whether elevation data should be imported
         const bool myImportElevation;
+        /// @brief Raw OSM tag selected for stop IDs
+        const std::string myStopIDSource;
 
         /// @brief custom requirements for rail signal tagging
         StringVector myRailSignalRules;
