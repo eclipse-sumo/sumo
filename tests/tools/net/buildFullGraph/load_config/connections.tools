@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-07 03:10:55.091015 by Eclipse SUMO buildFullGraph.py v1_29_0+0074-6ecfa7b9691c
+<configuration>
+    <net value="input_net.net.xml"/>
+    <output-file value="out.net.xml"/>
+    <vclass value="aircraft"/>
+    <speed value="30.0"/>
+    <numlanes value="2"/>
+    <width value="3.5"/>
+</configuration>
+-->
+
+<connections xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
+    <connection from="e0" to="n1_n3" fromLane="0" toLane="0"/>
+    <connection from="n1_n3" to="e2" fromLane="0" toLane="0"/>
+    <connection from="e1" to="n2_n0" fromLane="0" toLane="0"/>
+    <connection from="n2_n0" to="e0" fromLane="0" toLane="0"/>
+    <connection from="e1" to="n2_n3" fromLane="0" toLane="0"/>
+    <connection from="n2_n3" to="e2" fromLane="0" toLane="0"/>
+    <connection from="e2" to="n4_n0" fromLane="0" toLane="0"/>
+    <connection from="n4_n0" to="e0" fromLane="0" toLane="0"/>
+    <connection from="e2" to="n4_n1" fromLane="0" toLane="0"/>
+    <connection from="n4_n1" to="e1" fromLane="0" toLane="0"/>
+</connections>
