@@ -12,6 +12,8 @@ time of arrival and departure, stopping place and number of persons or
 container that were loaded and unloaded. The information is generated
 every time a stop ends.
 
+With **--stop-output.write-unfinished**, the output also includes stops that have started and are still in progress when the simulation ends. These stops have `ended="-1"`.
+
 ## Generated Output
 
 The format is the following:
@@ -36,6 +38,7 @@ The following output attributes are generated:
 | ended              | time (s)      | The time at which the vehicle resumed driving                        |
 | delay              | time (s, optional) | The difference between 'ended' and 'until' (only if stop had attribute 'until' set) |
 | arrivalDelay       | time (s, optional)| The difference between 'started' and 'arrival' (only if stop had attribute 'arrival' set) |
+| blockedDuration    | time (s)      | The time from the first blockage at the stopping place to the start of the stop, or zero if it was never blocked |
 | initialPersons     | int           | The number of persons in the vehicle when arriving at the stop       |
 | loadedPersons      | int           | The number of persons that entered the vehicle at this stop          |
 | unloadedPersons    | int           | The number of persons that left the vehicle at this stop             |
