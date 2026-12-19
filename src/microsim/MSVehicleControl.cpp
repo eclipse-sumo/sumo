@@ -34,6 +34,7 @@
 #include <utils/common/FileHelpers.h>
 #include <utils/common/Named.h>
 #include <utils/common/RGBColor.h>
+#include <utils/common/ScopedLocker.h>
 #include <utils/vehicle/SUMOVTypeParameter.h>
 #include <utils/common/iodevices/OutputDevice.h>
 #include <utils/options/OptionsCont.h>
@@ -62,8 +63,7 @@ MSVehicleControl::MSVehicleControl() :
     myMaxSpeedFactor(1),
     myMinDeceleration(SUMOVTypeParameter::getDefaultDecel(SVC_IGNORING)),
     myMinDecelerationRail(SUMOVTypeParameter::getDefaultDecel(SVC_RAIL)),
-    myMaxMinGap(0),
-    myPendingRemovals(MSGlobals::gNumSimThreads > 1) {
+    myMaxMinGap(0) {
 
     initDefaultTypes();
     myScale = OptionsCont::getOptions().getFloat("scale");
@@ -135,32 +135,19 @@ MSVehicleControl::initVehicle(MSBaseVehicle* built, const bool ignoreStopErrors,
 void
 MSVehicleControl::scheduleVehicleRemoval(SUMOVehicle* veh, bool checkDuplicate) {
     assert(myRunningVehNo > 0);
-    if (!checkDuplicate || !isPendingRemoval(veh)) {
+    ScopedLocker<std::recursive_mutex> lock(myPendingRemovalsMutex, MSGlobals::gNumSimThreads > 1);
+    if (!checkDuplicate || std::find(myPendingRemovals.begin(), myPendingRemovals.end(), veh) == myPendingRemovals.end()) {
         myPendingRemovals.push_back(veh);
     }
-}
-
-
-bool
-MSVehicleControl::isPendingRemoval(SUMOVehicle* veh) {
-#ifdef HAVE_FOX
-    return myPendingRemovals.contains(veh);
-#else
-    return std::find(myPendingRemovals.begin(), myPendingRemovals.end(), veh) == myPendingRemovals.end();
-#endif
 }
 
 
 void
 MSVehicleControl::removePending() {
     OutputDevice* const tripinfoOut = OptionsCont::getOptions().isSet("tripinfo-output") ? &OptionsCont::getDeviceByOption("tripinfo-output") : nullptr;
-#ifdef HAVE_FOX
-    std::vector<SUMOVehicle*>& vehs = myPendingRemovals.getContainer();
-#else
-    std::vector<SUMOVehicle*>& vehs = myPendingRemovals;
-#endif
-    std::sort(vehs.begin(), vehs.end(), ComparatorNumericalIdLess());
-    for (SUMOVehicle* const veh : vehs) {
+    ScopedLocker<std::recursive_mutex> lock(myPendingRemovalsMutex, MSGlobals::gNumSimThreads > 1);
+    std::sort(myPendingRemovals.begin(), myPendingRemovals.end(), ComparatorNumericalIdLess());
+    for (SUMOVehicle* const veh : myPendingRemovals) {
         myTotalTravelTime += STEPS2TIME(MSNet::getInstance()->getCurrentTimeStep() - veh->getDeparture());
         myRunningVehNo--;
         MSNet::getInstance()->informVehicleStateListener(veh, MSNet::VehicleState::ARRIVED);
@@ -179,14 +166,11 @@ MSVehicleControl::removePending() {
             deleteKeptVehicle(veh);
         }
     }
-    vehs.clear();
+    myPendingRemovals.clear();
     if (tripinfoOut != nullptr) {
         // there seem to be people who think reading an unfinished xml is a good idea ;-)
         tripinfoOut->flush();
     }
-#ifdef HAVE_FOX
-    myPendingRemovals.unlock();
-#endif
 }
 
 
@@ -283,7 +267,11 @@ MSVehicleControl::clearState(const bool reinit) {
         delete item.second;
     }
     myVTypeDict.clear();
-    myPendingRemovals.clear(); // could be leftovers from MSVehicleTransfer::checkInsertions (teleport beyond arrival)
+    {
+        ScopedLocker<std::recursive_mutex> lock(myPendingRemovalsMutex, MSGlobals::gNumSimThreads > 1);
+        // Could be leftovers from MSVehicleTransfer::checkInsertions (teleport beyond arrival).
+        myPendingRemovals.clear();
+    }
     if (reinit) {
         initDefaultTypes();
     }
