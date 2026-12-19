@@ -5,3 +5,7 @@ chargingPower
 efficiency
 
 external_energy_model
+
+discharge
+
+discharge_state
