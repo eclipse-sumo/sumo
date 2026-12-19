@@ -1,0 +1,5 @@
+<additional>
+    <laneAreaDetector id="full" lane="4/1to3/1_0" pos="0" length="400" period="1" file="detector.xml"/>
+    <laneAreaDetector id="partial" lane="4/1to3/1_0" pos="101.5" endPos="105.5" period="1" file="detector.xml"/>
+    <laneData id="mean" edges="4/1to3/1" period="1" file="aggregated.xml"/>
+</additional>
