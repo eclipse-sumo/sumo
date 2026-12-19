@@ -196,7 +196,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <approaching id="ego" impatience="0.01" arrivalTime="11.04" leaveTime="21.58" arrivalSpeed="2.70" arrivalSpeedBraking="2.70" leaveSpeed="0.00" willPass="1"/>
         </link>
         <link from=":C_24_0" via="" to="CW_1">
-            <approaching id="ego" impatience="0.01" arrivalTime="104.31" leaveTime="5104.31" arrivalSpeed="0.00" arrivalSpeedBraking="0.00" leaveSpeed="0.00" willPass="1"/>
+            <approaching id="ego" impatience="0.01" arrivalTime="14.79" leaveTime="5014.79" arrivalSpeed="0.00" arrivalSpeedBraking="0.00" leaveSpeed="0.00" willPass="1"/>
         </link>
     </timestep>
     <timestep id="13.00">

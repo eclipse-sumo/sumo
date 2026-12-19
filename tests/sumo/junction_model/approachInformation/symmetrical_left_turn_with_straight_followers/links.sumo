@@ -359,13 +359,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep id="12.00">
         <link from=":C_1_0" via="" to="CS_0">
-            <approaching id="NS" impatience="0.01" arrivalTime="107.01" leaveTime="5107.01" arrivalSpeed="0.00" arrivalSpeedBraking="0.00" leaveSpeed="0.00" willPass="1"/>
+            <approaching id="NS" impatience="0.01" arrivalTime="14.84" leaveTime="5014.84" arrivalSpeed="0.00" arrivalSpeedBraking="0.00" leaveSpeed="0.00" willPass="1"/>
         </link>
         <link from=":C_16_0" via="" to="CE_0">
             <approaching id="NE" impatience="0.00" arrivalTime="11.44" leaveTime="12.23" arrivalSpeed="6.34" arrivalSpeedBraking="6.34" leaveSpeed="6.34" willPass="1"/>
         </link>
         <link from=":C_9_0" via="" to="CN_0">
-            <approaching id="SN" impatience="0.01" arrivalTime="107.01" leaveTime="5107.01" arrivalSpeed="0.00" arrivalSpeedBraking="0.00" leaveSpeed="0.00" willPass="1"/>
+            <approaching id="SN" impatience="0.01" arrivalTime="14.84" leaveTime="5014.84" arrivalSpeed="0.00" arrivalSpeedBraking="0.00" leaveSpeed="0.00" willPass="1"/>
         </link>
         <link from=":C_18_0" via="" to="CW_0">
             <approaching id="SW" impatience="0.00" arrivalTime="11.44" leaveTime="12.23" arrivalSpeed="6.34" arrivalSpeedBraking="6.34" leaveSpeed="6.34" willPass="1"/>
@@ -379,10 +379,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep id="13.00">
         <link from=":C_1_0" via="" to="CS_0">
-            <approaching id="NS" impatience="0.02" arrivalTime="108.01" leaveTime="5108.01" arrivalSpeed="0.00" arrivalSpeedBraking="0.00" leaveSpeed="0.00" willPass="1"/>
+            <approaching id="NS" impatience="0.02" arrivalTime="15.84" leaveTime="5015.84" arrivalSpeed="0.00" arrivalSpeedBraking="0.00" leaveSpeed="0.00" willPass="1"/>
         </link>
         <link from=":C_9_0" via="" to="CN_0">
-            <approaching id="SN" impatience="0.02" arrivalTime="108.01" leaveTime="5108.01" arrivalSpeed="0.00" arrivalSpeedBraking="0.00" leaveSpeed="0.00" willPass="1"/>
+            <approaching id="SN" impatience="0.02" arrivalTime="15.84" leaveTime="5015.84" arrivalSpeed="0.00" arrivalSpeedBraking="0.00" leaveSpeed="0.00" willPass="1"/>
         </link>
         <link from="NC_0" via=":C_1_0" to="CS_0">
             <approaching id="NS" impatience="0.02" arrivalTime="12.04" leaveTime="22.78" arrivalSpeed="2.70" arrivalSpeedBraking="2.70" leaveSpeed="0.00" willPass="1"/>
