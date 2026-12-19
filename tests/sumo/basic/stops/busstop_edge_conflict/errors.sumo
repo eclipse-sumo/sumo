@@ -1,0 +1,3 @@
+Error: Attributes 'lane' and 'edge' cannot be specified simultaneously for busStop 'bs_both'.
+Error: Could not end a stopping place that is not opened.
+Quitting (on error).

@@ -27,6 +27,7 @@
 #include <string>
 #include <vector>
 #include <utils/common/RGBColor.h>
+#include <utils/common/SUMOVehicleClass.h>
 
 
 // ===========================================================================
@@ -465,19 +466,25 @@ protected:
                             const bool allowEmpty = false);
 
 
-    /** @brief Returns the lane defined by attribute "lane"
+    /** @brief Returns the lane defined by attribute "lane" or symbolically by "edge" and optional "vClasses"
      *
-     * Retrieves the lane id from the given attrs. Tries to retrieve the lane,
-     *  throws an InvalidArgument if it does not exist.
+     * Retrieves the lane id from the given attrs, or resolves the rightmost lane
+     *  on the given edge that allows the required vehicle classes. Tries to retrieve
+     *  the lane, throws an InvalidArgument if it does not exist.
      *
-     * @param[in] attrs The attributes to obtain the lane id from
+     * @param[in] attrs The attributes to obtain the lane or edge id from
      * @param[in] tt The trigger type (for user output)
      * @param[in] tid The trigger id (for user output)
-     * @return The named lane if it is known
-     * @exception InvalidArgument If the named lane does not exist or a lane is not named
+     * @param[in] defaultVClasses Default permissions for symbolic edge resolution, or SVC_UNSPECIFIED to disallow "edge"
+     * @return The resolved lane if it is known
+     * @exception InvalidArgument If the named lane/edge does not exist, no matching lane is found, or attributes conflict
      */
     MSLane* getLane(const SUMOSAXAttributes& attrs,
-                    const std::string& tt, const std::string& tid);
+                    const std::string& tt, const std::string& tid,
+                    const SVCPermissions defaultVClasses = SVC_UNSPECIFIED);
+
+    /// @brief Returns default vehicle class permissions for symbolic edge resolution of a stopping place tag
+    static SVCPermissions getDefaultStoppingPlacePermissions(const SumoXMLTag element);
 
 
     /** @brief Returns the parking area defined by attribute "parkingArea"

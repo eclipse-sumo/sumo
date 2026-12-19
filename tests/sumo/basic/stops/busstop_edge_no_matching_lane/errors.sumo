@@ -1,0 +1,4 @@
+Warning: Ignoring attribute 'vClasses' because 'lane' is specified for busStop 'bs_warn_vclasses'.
+Error: No lane allowing 'passenger bicycle' found on edge 'SC' for busStop 'bs_no_multi'.
+Error: Could not end a stopping place that is not opened.
+Quitting (on error).

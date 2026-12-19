@@ -236,3 +236,6 @@ errors
 
 # Only use services with an allowed origin and destination, including a through-only stop.
 passenger_classes
+
+# define busStop, trainStop, and access using edge and vClasses attributes
+busstop_edge

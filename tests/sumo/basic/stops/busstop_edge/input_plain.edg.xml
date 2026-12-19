@@ -1,0 +1,13 @@
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="e1" from="n0" to="n1" numLanes="5" speed="13.89">
+        <lane index="0" allow="pedestrian" width="2.0"/>
+        <lane index="1" allow="bicycle" width="1.0"/>
+        <lane index="2" allow="bus"/>
+        <lane index="3" allow="bus tram"/>
+        <lane index="4" allow="passenger evehicle truck delivery"/>
+    </edge>
+    <edge id="e2" from="n1" to="n2" numLanes="2" speed="13.89">
+        <lane index="0" allow="pedestrian" width="2.0"/>
+        <lane index="1" allow="bicycle bus tram passenger evehicle truck delivery"/>
+    </edge>
+</edges>

@@ -454,7 +454,9 @@
         <xsd:attribute name="id" type="idType" use="required"/>
         <xsd:attribute name="name" type="xsd:string" use="optional"/>
         <xsd:attribute name="color" type="colorType" use="optional"/>
-        <xsd:attribute name="lane" type="xsd:string" use="required"/>
+        <xsd:attribute name="lane" type="xsd:string" use="optional"/>
+        <xsd:attribute name="edge" type="xsd:string" use="optional"/>
+        <xsd:attribute name="vClasses" type="xsd:string" use="optional"/>
         <xsd:attribute name="startPos" type="floatType"/>
         <xsd:attribute name="endPos" type="floatType"/>
         <xsd:attribute name="angle" type="floatType" use="optional"/>
@@ -472,7 +474,9 @@
         <xsd:attribute name="id" type="idType" use="required"/>
         <xsd:attribute name="name" type="xsd:string" use="optional"/>
         <xsd:attribute name="color" type="colorType" use="optional"/>
-        <xsd:attribute name="lane" type="xsd:string" use="required"/>
+        <xsd:attribute name="lane" type="xsd:string" use="optional"/>
+        <xsd:attribute name="edge" type="xsd:string" use="optional"/>
+        <xsd:attribute name="vClasses" type="xsd:string" use="optional"/>
         <xsd:attribute name="startPos" type="floatType"/>
         <xsd:attribute name="endPos" type="floatType"/>
         <xsd:attribute name="angle" type="floatType" use="optional"/>
@@ -489,7 +493,9 @@
         </xsd:choice>
         <xsd:attribute name="id" type="idType" use="required"/>
         <xsd:attribute name="name" type="xsd:string" use="optional"/>
-        <xsd:attribute name="lane" type="xsd:string" use="required"/>
+        <xsd:attribute name="lane" type="xsd:string" use="optional"/>
+        <xsd:attribute name="edge" type="xsd:string" use="optional"/>
+        <xsd:attribute name="vClasses" type="xsd:string" use="optional"/>
         <xsd:attribute name="startPos" type="floatType"/>
         <xsd:attribute name="endPos" type="floatType"/>
         <xsd:attribute name="friendlyPos" type="boolType" use="optional"/>
@@ -518,7 +524,9 @@
             <xsd:element name="param" type="paramType" minOccurs="0" maxOccurs="unbounded"/>
         </xsd:sequence>
         <xsd:attribute name="id" type="idType" use="required"/>
-        <xsd:attribute name="lane" type="xsd:string" use="required"/>
+        <xsd:attribute name="lane" type="xsd:string" use="optional"/>
+        <xsd:attribute name="edge" type="xsd:string" use="optional"/>
+        <xsd:attribute name="vClasses" type="xsd:string" use="optional"/>
         <xsd:attribute name="voltageSource" type="boolType" use="optional"/>
         <xsd:attribute name="startPos" type="floatType" use="optional"/>
         <xsd:attribute name="endPos" type="floatType" use="optional"/>
@@ -571,7 +579,9 @@
         <xsd:sequence>
             <xsd:element name="param" type="paramType" minOccurs="0" maxOccurs="unbounded"/>
         </xsd:sequence>
-        <xsd:attribute name="lane" type="xsd:string" use="required"/>
+        <xsd:attribute name="lane" type="xsd:string" use="optional"/>
+        <xsd:attribute name="edge" type="xsd:string" use="optional"/>
+        <xsd:attribute name="vClasses" type="xsd:string" use="optional"/>
         <xsd:attribute name="pos" type="accessPosType" use="required"/>
         <xsd:attribute name="friendlyPos" type="boolType" use="optional"/>
         <xsd:attribute name="length" type="nonNegativeFloatType" use="optional"/>
@@ -584,7 +594,9 @@
             <xsd:element name="access" type="accessType" minOccurs="1" maxOccurs="unbounded"/>
         </xsd:choice>
         <xsd:attribute name="id" type="idType" use="required"/>
-        <xsd:attribute name="lane" type="xsd:string" use="required"/>
+        <xsd:attribute name="lane" type="xsd:string" use="optional"/>
+        <xsd:attribute name="edge" type="xsd:string" use="optional"/>
+        <xsd:attribute name="vClasses" type="xsd:string" use="optional"/>
         <xsd:attribute name="roadsideCapacity" type="nonNegativeIntType" use="optional"/>
         <xsd:attribute name="onRoad" type="boolType" use="optional"/>
         <xsd:attribute name="startPos" type="floatType" use="optional"/>
