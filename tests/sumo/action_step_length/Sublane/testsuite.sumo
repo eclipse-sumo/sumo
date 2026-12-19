@@ -25,6 +25,9 @@ depart_random_last
 # vehicle behavior on a single edge with cars and mopeds (all pushy)
 1edge_2lanes_compact_mixed_pushy
 
+# Recheck the lateral path when the longitudinal gap closes between action steps
+continuation_closing_gap
+
 # A vehicle that does not fit into a single lane should drive safely
 extra_wide_vehicle
 
