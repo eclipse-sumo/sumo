@@ -26,6 +26,9 @@ the most recent game scenarios) the DLR internal tsall NAS. The windows
 script uses the sumo-all package from the local dir to build the binary
 distributable zip and the game zip.
 
+The daily directory also contains the rotated Windows build and test logs in
+the `msvc-log-history.zip` and `msvcextra-log-history.zip` archives.
+
 One final step is to trigger the nightly build on the opensuse build
 service. This is achieved via uploading a new spec file via a cronjob,
 which triggers an automatic download of the sources and a rebuild. All
