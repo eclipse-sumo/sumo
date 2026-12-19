@@ -24,7 +24,7 @@ SPDX-License-Identifier: EPL-2.0
 -->
 
 <instantE1 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/instant_e1_file.xsd">
-    <instantOut id="test" time="23.62" state="enter" vehID="veh0" speed="11.11" length="5.00" type="DEFAULT_VEHTYPE"/>
-    <instantOut id="test" time="24.00" state="stay" vehID="veh0" speed="11.11" length="5.00" type="DEFAULT_VEHTYPE"/>
-    <instantOut id="test" time="24.06" state="leave" vehID="veh0" speed="13.71" length="5.00" type="DEFAULT_VEHTYPE" occupancy="0.44"/>
+    <instantOut id="test" time="24.62" state="enter" vehID="veh0" speed="11.11" length="5.00" type="DEFAULT_VEHTYPE"/>
+    <instantOut id="test" time="25.00" state="stay" vehID="veh0" speed="11.11" length="5.00" type="DEFAULT_VEHTYPE"/>
+    <instantOut id="test" time="25.06" state="leave" vehID="veh0" speed="13.71" length="5.00" type="DEFAULT_VEHTYPE" occupancy="0.44"/>
 </instantE1>
