@@ -79,3 +79,6 @@ fcd_replay
 
 # pedestrians turning around at a dead end stay inside the walkingarea
 walkingarea_deadend
+
+# Statistics report elapsed event handling in both duration log modes.
+event_handling_statistics
