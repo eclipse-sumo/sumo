@@ -6,6 +6,9 @@ constraints
 # tests for  tlLogic type 'NEMA'
 NEMA
 
+# additional detector inputs for choosing an actuated phase
+extra_phase_detectors
+
 # Tests the trafficlight API
 trafficlight
 
