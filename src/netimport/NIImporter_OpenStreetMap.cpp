@@ -1827,7 +1827,7 @@ NIImporter_OpenStreetMap::NodesHandler::myStartElement(int element, const SUMOSA
         if (key == "highway" || key == "ele" || key == "crossing" || key == "railway" || key == "public_transport"
                 || key == "name" || key == "train" || key == "bus" || key == "tram" || key == "light_rail" || key == "subway" || key == "station" || key == "noexit"
                 || key == "crossing:barrier"
-                || key == "crossing:light"
+                || key == "crossing:light" || key == "traffic_signals"
                 || key == "railway:ref"
                 || StringUtils::startsWith(key, "railway:signal")
                 || StringUtils::startsWith(key, "railway:position")
@@ -1841,6 +1841,7 @@ NIImporter_OpenStreetMap::NodesHandler::myStartElement(int element, const SUMOSA
                 myCurrentNode->tlsControlled = true;
             } else if (key == "crossing" && value.find("traffic_signals") != std::string::npos) {
                 myCurrentNode->tlsControlled = true;
+                myCurrentNode->signalizedCrossing = true;
             } else if (key == "highway" && value.find("crossing") != std::string::npos) {
                 myCurrentNode->pedestrianCrossing = true;
             } else if ((key == "noexit" && value == "yes")
@@ -1850,6 +1851,8 @@ NIImporter_OpenStreetMap::NodesHandler::myStartElement(int element, const SUMOSA
                 myCurrentNode->railwayCrossing = true;
             } else if (key == "crossing:barrier") {
                 myCurrentNode->setParameter("crossing:barrier", value);
+            } else if (key == "traffic_signals" && value == "emergency") {
+                myCurrentNode->emergencySignal = true;
             } else if (key == "crossing:light") {
                 myCurrentNode->setParameter("crossing:light", value);
             } else if (key == "railway:signal:direction") {
@@ -1934,6 +1937,10 @@ void
 NIImporter_OpenStreetMap::NodesHandler::myEndElement(int element) {
     if (element == SUMO_TAG_NODE && myHierarchyLevel == 2) {
         if (myCurrentNode != nullptr) {
+            // Emergency-only road signals have no normal operating program.
+            if (myCurrentNode->emergencySignal && !myCurrentNode->signalizedCrossing) {
+                myCurrentNode->tlsControlled = false;
+            }
             if (myIsStation && myRailwayRef != "") {
                 myCurrentNode->setParameter("railway:ref", myRailwayRef);
             }

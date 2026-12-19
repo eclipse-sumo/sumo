@@ -121,6 +121,10 @@ protected:
         bool tlsControlled;
         /// @brief Whether this is a pedestrian crossing
         bool pedestrianCrossing;
+        /// @brief Whether a normal crossing signal is tagged independently of the road signal
+        bool signalizedCrossing = false;
+        /// @brief Whether the road signal operates only in emergencies
+        bool emergencySignal = false;
         /// @brief Whether this is a railway crossing
         bool railwayCrossing;
         /// @brief Whether this is a railway (main) signal

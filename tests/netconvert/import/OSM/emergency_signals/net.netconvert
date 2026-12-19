@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-12T22:58:56.214799+00:00 by Eclipse SUMO netconvert v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <osm-files value="osm.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <junctions>
+        <no-internal-links value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-362705.63,-5762892.97" convBoundary="0.00,0.00,1235.53,33.85" origBoundary="13.000000,52.000000,13.018000,52.000000" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <type id="highway.motorway" priority="14" numLanes="2" speed="39.44" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" oneway="1"/>
+    <type id="highway.motorway_link" priority="9" numLanes="1" speed="22.22" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" oneway="1"/>
+
+    <edge id="100" from="1" to="2" priority="14" type="highway.motorway" spreadType="center">
+        <lane id="100_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="137.33" shape="-0.04,32.25 137.24,28.47"/>
+        <lane id="100_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="137.33" shape="0.04,35.45 137.32,31.67"/>
+    </edge>
+    <edge id="200" from="2" to="3" priority="14" type="highway.motorway" spreadType="center">
+        <lane id="200_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="274.66" shape="137.24,28.47 411.80,20.93"/>
+        <lane id="200_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="274.66" shape="137.32,31.67 411.88,24.13"/>
+    </edge>
+    <edge id="300" from="3" to="4" priority="14" type="highway.motorway" spreadType="center">
+        <lane id="300_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="274.67" shape="411.80,20.93 682.37,13.51"/>
+        <lane id="300_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="274.67" shape="411.88,24.13 682.46,16.71"/>
+    </edge>
+    <edge id="400#0" from="4" to="5" priority="9" type="highway.motorway_link" spreadType="center">
+        <lane id="400#0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="22.22" length="274.66" shape="690.41,14.89 960.97,7.49"/>
+    </edge>
+    <edge id="400#1" from="5" to="6" priority="9" type="highway.motorway_link" spreadType="center" shape="960.97,7.49 1098.25,3.75 1235.53,0.00">
+        <lane id="400#1_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="22.22" length="274.66" shape="960.97,7.49 1098.25,3.75 1235.53,0.00"/>
+    </edge>
+
+    <tlLogic id="3" type="static" programID="0" offset="0">
+        <phase duration="77" state="GG"/>
+        <phase duration="8"  state="yy"/>
+        <phase duration="5"  state="rr"/>
+    </tlLogic>
+    <tlLogic id="5" type="static" programID="0" offset="0">
+        <phase duration="80" state="G"/>
+        <phase duration="5"  state="y"/>
+        <phase duration="5"  state="r"/>
+    </tlLogic>
+
+    <junction id="1" type="dead_end" x="0.00" y="33.85" incLanes="" intLanes="" shape="0.09,37.05 -0.09,30.65"/>
+    <junction id="2" type="priority" x="137.28" y="30.07" incLanes="100_0 100_1" intLanes="" shape="137.37,33.27 137.19,26.87 137.37,33.27">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="3" type="traffic_light" x="411.84" y="22.53" incLanes="200_0 200_1" intLanes="" shape="411.93,25.73 411.75,19.33 411.93,25.73">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="4" type="priority" x="686.41" y="15.00" incLanes="300_0 300_1" intLanes="" shape="690.45,16.49 690.36,13.29 687.37,12.96 685.31,12.24 684.05,11.98 682.32,11.91 682.50,18.31 685.47,17.81 687.48,16.99 688.73,16.66">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="5" type="traffic_light" x="960.97" y="7.49" incLanes="400#0_0" intLanes="" shape="961.01,9.09 960.93,5.89 961.01,9.09">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="6" type="dead_end" x="1235.53" y="0.00" incLanes="400#1_0" intLanes="" shape="1235.49,-1.60 1235.57,1.60"/>
+
+    <connection from="100" to="200" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="100" to="200" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="200" to="300" fromLane="0" toLane="0" tl="3" linkIndex="0" dir="s" state="O"/>
+    <connection from="200" to="300" fromLane="1" toLane="1" tl="3" linkIndex="1" dir="s" state="O"/>
+    <connection from="300" to="400#0" fromLane="1" toLane="0" dir="s" state="M"/>
+    <connection from="400#0" to="400#1" fromLane="0" toLane="0" tl="5" linkIndex="0" dir="s" state="O"/>
+
+</net>
