@@ -349,6 +349,9 @@ Make sure that the TRACIPATH corresponds to the sumo version that you wish to us
 If it does not, then the order of directories in LOADPATH (sys.path) must be changed
 or the SUMO installation must be removed from any directories that come before the wanted directory.
 
+Use `traci.getClientVersion()` to determine the protocol version of the Python client without connecting.
+The Python client's `traci.start()` and `traci.init()` warn if the server reports a different protocol version.
+
 ### Debugging a TraCI session on Linux
 
 Sometimes SUMO may crash while running a simulation with TraCI. The
