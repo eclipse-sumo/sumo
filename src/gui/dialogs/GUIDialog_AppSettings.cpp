@@ -119,12 +119,16 @@ GUIDialog_AppSettings::onCmdOk(FXObject*, FXSelector, void*) {
     GUIMessageWindow::setBreakPointOffset(TIME2STEPS(myBreakPointOffset->getValue()));
     FXString maps;
     for (int r = 0; r < myTable->getNumRows(); r++) {
-        if (myTable->getItem(r, 0) != nullptr && myTable->getItem(r, 1) != nullptr) {
-            myParent->addOnlineMap(myTable->getItem(r, 0)->getText().text(), myTable->getItem(r, 1)->getText().text());
+        FXString name = myTable->getItemText(r, 0);
+        FXString url = myTable->getItemText(r, 1);
+        name.trim();
+        url.trim();
+        if (!name.empty() && !url.empty()) {
+            myParent->addOnlineMap(name.text(), url.text());
             if (!maps.empty()) {
                 maps += "\n";
             }
-            maps += myTable->getItem(r, 0)->getText() + "\t" + myTable->getItem(r, 1)->getText();
+            maps += name + "\t" + url;
         }
     }
     getApp()->reg().writeStringEntry("gui", "onlineMaps", maps.text());
