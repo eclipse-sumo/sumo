@@ -135,7 +135,7 @@ won't work
 
 ### [Google Test](https://github.com/google/googletest) - C++ Unit Test Framework
 
-- [BSD License](https://github.com/google/googletest/blob/main/LICENSE)
+- Windows CI bundles version 1.17.0. [BSD 3-Clause License](https://github.com/google/googletest/blob/v1.17.0/LICENSE)
 
 ### [GNU gettext](https://www.gnu.org/software/gettext/) - Multiple Language support
 
@@ -147,7 +147,15 @@ are distributed under GPL and are not part of the SUMO download.
 
 ### [{fmt}](https://fmt.dev) - Formatting library
 
-- [​MIT License](https://github.com/fmtlib/fmt/blob/master/LICENSE)
+- Windows CI bundles version 12.1.0. [MIT License with optional exception](https://github.com/fmtlib/fmt/blob/12.1.0/LICENSE)
+
+### [Apache Arrow](https://arrow.apache.org/) - Parquet output
+
+- Windows CI bundles Arrow and Parquet 23.0.0 in [SUMOLibraries 1.30.0.dev1](https://github.com/DLR-TS/SUMOLibraries/releases/tag/1.30.0.dev1). [Apache License 2.0 and third-party notices](https://github.com/apache/arrow/blob/apache-arrow-23.0.0/LICENSE.txt)
+
+### [Eigen](https://libeigen.gitlab.io/) - Linear algebra
+
+- Windows CI bundles version 5.0.1. Eigen primarily uses the Mozilla Public License 2.0. [Eigen license notice](https://gitlab.com/libeigen/eigen/-/blob/5.0.1/COPYING.README)
 
 ### [JuPedSim](https://jupedsim.org/) - Pedestrian Simulator
 
