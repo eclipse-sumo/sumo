@@ -1,0 +1,3 @@
+Warning: Attribute 'withSegments' is ignored for laneData 'ld_seg'.
+Warning: Attribute 'withSegments' is ignored for aggregated edgeData 'agg_seg'.
+Warning: Attribute 'withSegments' is ignored for amitran meandata 'ami_seg'.
