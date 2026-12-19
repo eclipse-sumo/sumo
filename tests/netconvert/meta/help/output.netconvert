@@ -309,6 +309,9 @@ TLS Building Options:
   --tls.unset STR[]                    Interprets STR[] as list of junctions to
                                         be not controlled by TLS
   --tls.guess                          Turns on TLS guessing
+  --tls.warn-speed FLOAT               Warn about signalized approaches with a
+                                        lane speed limit above FLOAT m/s
+                                        (negative disables the warning)
   --tls.guess.threshold FLOAT          Sets minimum value for the sum of all
                                         incoming lane speeds when guessing TLS
   --tls.taz-nodes                      Sets district nodes as tls-controlled
