@@ -61,16 +61,10 @@ MSDetectorFileOutput::vehicleApplies(const SUMOTrafficObject& veh) const {
     if (veh.isVehicle() == detectsPersons()) {
         return false;
     }
-    if (!myVehicleTypes.empty() && myVehicleTypes.count(veh.getVehicleType().getOriginalID()) == 0) {
-        std::set<std::string> vTypeDists = MSNet::getInstance()->getVehicleControl().getVTypeDistributionMembership(veh.getVehicleType().getOriginalID());
-        bool typeMatches = false;
-        for (auto vTypeDist : vTypeDists) {
-            if (myVehicleTypes.count(vTypeDist) > 0) {
-                typeMatches = true;
-                break;
-            }
-        }
-        if (!typeMatches) {
+    if (!myVehicleTypes.empty()) {
+        const std::string& originalID = veh.getVehicleType().getOriginalID();
+        if (myVehicleTypes.count(originalID) == 0
+                && !MSNet::getInstance()->getVehicleControl().hasVTypeDistributionMembership(originalID, myVehicleTypes)) {
             return false;
         }
     }
