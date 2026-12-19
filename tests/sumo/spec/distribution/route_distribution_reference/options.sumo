@@ -1,0 +1,2 @@
+--net-file net.net.xml --route-files input_routes.rou.xml --end 1 --no-step-log --no-duration-log
+--save-state.times 0 --save-state.files state_0.00.xml

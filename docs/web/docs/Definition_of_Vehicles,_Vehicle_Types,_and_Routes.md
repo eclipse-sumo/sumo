@@ -1175,6 +1175,11 @@ that probability defaults to *1.00* when not specified. At the moment
 the id for the children is mandatory, this is likely to change in future
 versions.
 
+In SUMO, a route distribution can reference a previously defined route distribution using
+`<route refId="...">` or the `routes` attribute. The reference's probability is the combined
+weight of its routes. Each of those routes keeps its relative weight within the referenced
+distribution.
+
 A distribution can be used just as using individual types and routes:
 
 ```xml

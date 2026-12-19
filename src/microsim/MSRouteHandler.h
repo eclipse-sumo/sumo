@@ -120,6 +120,9 @@ protected:
     /// @brief opens a route distribution for reading
     void openRouteDistribution(const SUMOSAXAttributes& attrs) override;
 
+    /// @brief Adds the weight of a named route or a previously defined route distribution.
+    bool addRouteDistributionReference(const std::string& routeID, double weight, bool checkDuplicates);
+
     /// @brief closes (ends) the building of a distribution
     void closeRouteDistribution() override;
 
