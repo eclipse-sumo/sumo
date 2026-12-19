@@ -31,6 +31,8 @@ import os
 import random
 import sys
 import heapq
+import math
+from itertools import chain
 from xml.sax import make_parser, handler
 from collections import defaultdict
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -161,6 +163,7 @@ class Net:
         self._vertices = []
         self._edges = {}
         self._internalEdges = []
+        self._turnCounts = {}
         self._possibleSources = set()
         self._possibleSinks = set()
         self._source = self.newVertex()
@@ -312,6 +315,9 @@ class Net:
             if edge.label in self._edgeRestriction:
                 flowRestriction = int(self._edgeRestriction[edge.label] * options.interval / 60)
             edge.capacity = min(edge.capacity, flowRestriction)
+            if self._turnCounts and edge in self._turnCounts:
+                edge.startCapacity = self._turnCounts[edge]
+                edge.capacity = min(edge.capacity, edge.startCapacity)
         for edge in self._edges.values():
             edge.reset()
             if len(edge.detGroup) > 0:
@@ -370,6 +376,11 @@ class Net:
             print(unlimitedSource, "unlimited")
             print(len(self._sink.inEdges), "sinks,",
                   unlimitedSink, "unlimited")
+
+        # Allocate measured turns before route choices without a turn count consume detector capacity.
+        for edge in sorted(self._turnCounts):
+            while edge.flow < edge.capacity and self.pullFlow(edge, False, False, False):
+                pass
 
     def splitRoutes(self, stubs, currEdge, upstreamBackEdges, newRoutes, alteredRoutes):
         newStubs = []
@@ -635,7 +646,7 @@ class Net:
                     vertex.reset()
                 pathFound = self.findPath(self._source, self._source, limitSource, limitSink, allowBackward)
                 if not pathFound and PULL_FLOW and not limitSource and not limitSink:
-                    for i, edge in enumerate(sorted(self._edges.values())):
+                    for i, edge in enumerate(sorted(chain(self._edges.values(), self._turnCounts))):
                         if DEBUG and options.verbose and i > 0 and i % 100 == 0:
                             print("pullFlow %.2f%%" % (100 * i / len(self._edges)))
                         if edge.startCapacity < sys.maxsize:
@@ -644,7 +655,7 @@ class Net:
                                 pathFound = True
                     if DEBUG:
                         totalDetFlow = 0
-                        for edge in self._edges.values():
+                        for edge in chain(self._edges.values(), self._turnCounts):
                             if edge.startCapacity < sys.maxsize:
                                 totalDetFlow += edge.flow
                         print("detFlow", totalDetFlow)
@@ -856,6 +867,8 @@ class NetDetectorFlowReader(handler.ContentHandler):
 
     def readDetectors(self, detFile):
         self._detReader = detector.DetectorReader(detFile, self._lane2edge)
+        if detFile is None:
+            return set(), set()
         for edge, detGroups in self._detReader._edge2DetData.items():
             for group in detGroups:
                 if group.isValid:
@@ -904,6 +917,60 @@ class NetDetectorFlowReader(handler.ContentHandler):
                 self._detReader.addFlow(edge, int(float(flow) * factor))
 
 
+def readTurnIntervals(files, net):
+    connections = {(edge.label, conn.target.outEdges[0].label): conn
+                   for edge in net._edges.values() for conn in edge.target.outEdges if conn.kind == "junction"}
+    intervals = []
+    unknown = set()
+    for path in files:
+        for interval in sumolib.xml.parse(path, "interval"):
+            try:
+                begin = sumolib.miscutils.parseTime(interval.begin) / 60
+                end = sumolib.miscutils.parseTime(interval.end) / 60
+                if not (math.isfinite(begin) and math.isfinite(end) and begin < end):
+                    raise ValueError
+            except (TypeError, ValueError):
+                raise ValueError("invalid turn count interval in '%s'" % path)
+            counts = defaultdict(float)
+            for turn in interval.edgeRelation or []:
+                if turn.via:
+                    raise ValueError("turn counts with 'via' are not supported in '%s'" % path)
+                key = (turn.attr_from, turn.to)
+                if not all(key):
+                    raise ValueError("missing 'from' or 'to' in turn counts in '%s'" % path)
+                try:
+                    count = float(turn.count)
+                    if not math.isfinite(count) or count < 0:
+                        raise ValueError
+                except (TypeError, ValueError):
+                    raise ValueError("invalid count for turn %s -> %s in '%s'" % (key[0], key[1], path))
+                if key in connections:
+                    counts[connections[key]] += count
+                else:
+                    unknown.add(key)
+            if counts:
+                intervals.append((begin, end, counts))
+    if not options.quiet:
+        for fromEdge, toEdge in sorted(unknown):
+            print("Warning: No connection for turn %s -> %s" % (fromEdge, toEdge), file=sys.stderr)
+    return intervals
+
+
+def getTurnCounts(intervals, start=None, end=None):
+    counts = defaultdict(int)
+    for begin, finish, data in intervals:
+        if start is None:
+            for edge, count in data.items():
+                counts[edge] += count
+        elif start < finish and end > begin:
+            # Differences of cumulative counts conserve the total across adjacent time windows.
+            left = (max(start, begin) - begin) / (finish - begin)
+            right = (min(end, finish) - begin) / (finish - begin)
+            for edge, count in data.items():
+                counts[edge] += int(count * right) - int(count * left)
+    return {edge: int(count) for edge, count in counts.items()}
+
+
 def addFlowFile(option, opt_str, value, parser):
     if not getattr(parser.values, option.dest, None):
         setattr(parser.values, option.dest, [])
@@ -920,12 +987,14 @@ parser = ArgumentParser()
 parser.add_argument("-n", "--net-file", dest="netfile", category="input", type=ArgumentParser.net_file,
                     help="read SUMO network from FILE (mandatory)", metavar="FILE")
 parser.add_argument("-d", "--detector-file", dest="detfile", category="input", type=ArgumentParser.additional_file,
-                    help="read detectors from FILE (mandatory)", metavar="FILE")
+                    help="read detector definitions from FILE", metavar="FILE")
 parser.add_argument("--revalidate-detectors", action="store_true", dest="revalidate",
                     default=False, help="ignore source and sink information in detector file")
 parser.add_argument("-f", "--detector-flow-files", dest="flowfiles", type=ArgumentParser.file,
                     nargs="+", category="input",
-                    help="read detector flows from FILE(s) (mandatory)", metavar="FILE")
+                    help="read detector flows from FILE(s)", metavar="FILE")
+parser.add_argument("--turn-files", dest="turnFiles", type=ArgumentParser.file, nargs="+", category="input",
+                    help="read measured edge-to-edge turn counts from FILE(s)", metavar="FILE")
 parser.add_argument("--flow-column", dest="flowcol", default="qPKW", type=str,
                     help="which column contains flows", metavar="STRING")
 parser.add_argument("-o", "--routes-output", dest="routefile", category="output", type=ArgumentParser.route_file,
@@ -980,9 +1049,12 @@ parser.add_argument("-v", "--verbose", action="store_true", dest="verbose",
                     default=False, help="tell me what you are doing")
 parser.add_argument("--debug", action="store_true", default=False, help="tell me what you are doing in high detail")
 options = parser.parse_args()
-if not options.netfile or not options.detfile or not options.flowfiles:
+if not options.netfile or (options.flowfiles and not options.detfile) or not (options.flowfiles or options.turnFiles):
     parser.print_help()
     sys.exit()
+if options.turnFiles and options.lanebased:
+    parser.error("edge-based turn counts cannot be used with --lane-based")
+options.flowfiles = options.flowfiles or []
 if options.emitfile and not options.routefile:
     parser.print_help()
     sys.exit()
@@ -1017,6 +1089,12 @@ sources, sinks = reader.readDetectors(options.detfile)
 if options.revalidate:
     sources = sinks = []
 if net.detectSourceSink(sources, sinks):
+    try:
+        turnIntervals = readTurnIntervals(options.turnFiles, net) if options.turnFiles else []
+    except ValueError as error:
+        parser.error(str(error))
+    if options.turnFiles and not turnIntervals and not options.flowfiles:
+        parser.error("no applicable turn counts found")
     routeOut = None
     if options.routefile:
         routeOut = open(options.routefile, 'w')
@@ -1034,20 +1112,29 @@ if net.detectSourceSink(sources, sinks):
         tMax = None
         for flow in options.flowfiles:
             tMin, tMax = reader._detReader.findTimes(flow, tMin, tMax)
+        turnEnd = None
+        if turnIntervals:
+            turnBegin = min(i[0] for i in turnIntervals)
+            turnEnd = max(i[1] for i in turnIntervals)
+            tMin = turnBegin if tMin is None else min(turnBegin, tMin)
         if tMin is None:
             print("No flows in '%s'" % flow)
             sys.exit(1)
         if options.begin is not None and options.begin > tMin:
             tMin = options.begin
         if options.verbose:
-            print("Reading flows between %s and %s" % (tMin, tMax))
+            flowEnd = max(t for t in (tMax, turnEnd) if t is not None)
+            print("Reading flows between %s and %s" % (tMin, flowEnd))
         start = int(tMin - (tMin % options.interval))
-        while start <= tMax:
+        while (tMax is not None and start <= tMax) or (turnEnd is not None and start < turnEnd):
             suffix = ".%s.%s" % (options.flowcol, start)
+            haveFlows = False
             for flow in options.flowfiles:
                 haveFlows = reader.readFlows(
                     flow, start, start + options.interval)
-            if haveFlows:
+            turnCounts = getTurnCounts(turnIntervals, start, start + options.interval)
+            if haveFlows or turnCounts:
+                net._turnCounts = turnCounts
                 reader.readSyntheticFlows(start, start + options.interval)
                 if options.verbose:
                     print("Calculating routes")
@@ -1071,6 +1158,7 @@ if net.detectSourceSink(sources, sinks):
         for flow in options.flowfiles:
             reader.readFlows(flow)
         reader.readSyntheticFlows()
+        net._turnCounts = getTurnCounts(turnIntervals)
         if options.verbose:
             print("Calculating routes")
         net.initNet()

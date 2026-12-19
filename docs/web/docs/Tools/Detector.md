@@ -92,6 +92,14 @@ edges. Alternatively, the flow for a single edge can be restricted with an input
 
 The tool [implausibleRoutes.py](Routes.md#implausibleroutespy) can be used to generate restrictions for routes that are implausible according to a configurable heuristic.
 
+## Routing with turn counts
+
+Use **--turn-files** to read measured turns from [edge relation count files](Turns.md#turn-counts). Each `edgeRelation` gives the `count` for one connection from the `from` road edge to the `to` road edge. Run flowrouter with turn counts alone or combine them with **--detector-file** and **--detector-flow-files**. Turn counts apply in the default road-edge mode. The tool warns about measurements for pairs without a connection in the routing network.
+
+A measured turn supplies a flow target and an upper bound. A count of zero closes that turn to generated traffic. Flowrouter attempts to reach the measured turn counts before assigning the remaining detector traffic. Inconsistent measurements can leave some targets unfilled.
+
+Turn-file interval boundaries use seconds. With **--interval** set in minutes, flowrouter spreads counts across overlapping routing windows and preserves whole counts across the full input horizon. Without **--interval**, it combines the files and intervals into one assignment.
+
 # flowFromRoutes.py
 
 This script does the reverse of flowrouter.py and

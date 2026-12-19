@@ -1,0 +1,12 @@
+<additional>
+    <flow id="beg_rend.qPKW.0" departSpeed="max" departPos="last" departLane="best" route="beg_rend.qPKW.0" number="1" begin="0" end="900.0"/>
+    <flow id="beg_rend.1.qPKW.0" departSpeed="max" departPos="last" departLane="best" route="beg_rend.1.qPKW.0" number="2" begin="0" end="900.0"/>
+    <flow id="beg_rend.qPKW.15.0" departSpeed="max" departPos="last" departLane="best" route="beg_rend.qPKW.15.0" number="2" begin="900.0" end="1800.0"/>
+    <flow id="beg_rend.1.qPKW.15.0" departSpeed="max" departPos="last" departLane="best" route="beg_rend.1.qPKW.15.0" number="3" begin="900.0" end="1800.0"/>
+    <flow id="beg_rend.qPKW.30.0" departSpeed="max" departPos="last" departLane="best" route="beg_rend.qPKW.30.0" number="2" begin="1800.0" end="2700.0"/>
+    <flow id="beg_rend.1.qPKW.30.0" departSpeed="max" departPos="last" departLane="best" route="beg_rend.1.qPKW.30.0" number="1" begin="1800.0" end="2700.0"/>
+    <flow id="beg_rend.2.qPKW.30.0" departSpeed="max" departPos="last" departLane="best" route="beg_rend.2.qPKW.30.0" number="1" begin="1800.0" end="2700.0"/>
+    <flow id="beg_rend.qPKW.45.0" departSpeed="max" departPos="last" departLane="best" route="beg_rend.qPKW.45.0" number="3" begin="2700.0" end="3600.0"/>
+    <flow id="beg_rend.1.qPKW.45.0" departSpeed="max" departPos="last" departLane="best" route="beg_rend.1.qPKW.45.0" number="2" begin="2700.0" end="3600.0"/>
+    <flow id="beg_rend.2.qPKW.45.0" departSpeed="max" departPos="last" departLane="best" route="beg_rend.2.qPKW.45.0" number="1" begin="2700.0" end="3600.0"/>
+</additional>

@@ -1,0 +1,12 @@
+<data>
+    <interval begin="0" end="1800">
+        <edgeRelation from="beg" to="beg2left" count="3"/>
+        <edgeRelation from="beg" to="middle" count="5"/>
+        <edgeRelation from="beg" to="beg2right" count="0"/>
+    </interval>
+    <interval begin="1800" end="3600">
+        <edgeRelation from="beg" to="beg2left" count="5"/>
+        <edgeRelation from="beg" to="middle" count="2"/>
+        <edgeRelation from="beg" to="beg2right" count="3"/>
+    </interval>
+</data>
