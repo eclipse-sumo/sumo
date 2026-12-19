@@ -422,6 +422,7 @@ if (SUMO_LIBRARIES AND WIN32)
                              "${SUMO_LIBRARIES}/dependencies/compression/minizip-ng-*/bin/*.dll"
                              "${SUMO_LIBRARIES}/dependencies/compression/zlib-ng-*/bin/*.dll"
                              "${SUMO_LIBRARIES}/dependencies/pcre2-*/bin/pcre2-8*.dll"
+                             "${GEOS_PATH}/bin/*.dll"  # GDAL depends on geos_c
                              "${GDAL_PATH}/bin/gdal*.exe"  # for tileGet.py
                              )
         list(APPEND SUMO_LIBRARIES_DLL ${_GDAL_DLLS})
