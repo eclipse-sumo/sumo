@@ -2985,14 +2985,7 @@ NBNode::checkCrossing(EdgeVector candidates, bool checkOnly) {
             }
             prevAngle = angle;
         }
-        if (candidates.size() == 1 || getType() == SumoXMLNodeType::RAIL_CROSSING) {
-            if (!checkOnly) {
-                addCrossing(candidates, NBEdge::UNSPECIFIED_WIDTH, isTLControlled()
-                            || (isRoundabout() && OptionsCont::getOptions().getBool("crossings.guess.roundabout-priority")));
-                DEBUGCOUT(gDebugFlag1, "adding crossing: " << toString(candidates) << "\n")
-            }
-            return 1;
-        } else {
+        if (candidates.size() > 1 && getType() != SumoXMLNodeType::RAIL_CROSSING) {
             // check for intermediate walking areas
             prevAngle = -100000; // dummy
             for (EdgeVector::iterator it = candidates.begin(); it != candidates.end(); ++it) {
@@ -3030,13 +3023,30 @@ NBNode::checkCrossing(EdgeVector candidates, bool checkOnly) {
                 }
                 prevAngle = angle;
             }
-            if (!checkOnly) {
-                addCrossing(candidates, NBEdge::UNSPECIFIED_WIDTH, isTLControlled()
-                            || (isRoundabout() && OptionsCont::getOptions().getBool("crossings.guess.roundabout-priority")));
-                DEBUGCOUT(gDebugFlag1, "adding crossing: " << toString(candidates) << "\n")
-            }
-            return 1;
         }
+        if (!checkOnly) {
+            const OptionsCont& oc = OptionsCont::getOptions();
+            bool priority = isTLControlled() || (isRoundabout() && oc.getBool("crossings.guess.roundabout-priority"));
+            const int threshold = oc.getInt("crossings.guess.priority-threshold");
+            if (!priority && threshold >= 0 && myType != SumoXMLNodeType::RAIL_CROSSING) {
+                const int maxLanes = oc.getInt("crossings.guess.priority-max-lanes");
+                int trafficLanes = 0;
+                priority = true;
+                for (const NBEdge* edge : candidates) {
+                    const auto& lanes = edge->getLanes();
+                    trafficLanes += (int)std::count_if(lanes.begin(), lanes.end(), [](const NBEdge::Lane& lane) {
+                        return lane.permissions != 0 && (lane.permissions & SVC_PEDESTRIAN) == 0;
+                    });
+                    if (edge->getPriority() < threshold || (maxLanes > 0 && trafficLanes > maxLanes)) {
+                        priority = false;
+                        break;
+                    }
+                }
+            }
+            addCrossing(candidates, NBEdge::UNSPECIFIED_WIDTH, priority);
+            DEBUGCOUT(gDebugFlag1, "adding crossing: " << toString(candidates) << "\n")
+        }
+        return 1;
     }
 }
 

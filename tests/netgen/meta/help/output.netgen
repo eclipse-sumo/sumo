@@ -495,6 +495,12 @@ Pedestrian Options:
   --crossings.guess.speed-threshold FLOAT  At uncontrolled nodes, do not build
                                         crossings across edges with a speed
                                         above the threshold
+  --crossings.guess.priority-threshold INT  Minimum priority of all crossed
+                                        edges for a guessed crossing to have
+                                        priority (negative disables)
+  --crossings.guess.priority-max-lanes INT  Maximum number of traffic lanes for
+                                        priority based on the crossed edges (0
+                                        disables the limit)
   --crossings.guess.roundabout-priority  Give priority to guessed crossings at
                                         roundabouts
   --walkingareas                       Always build walking areas even if there

@@ -828,6 +828,12 @@
         <!-- At uncontrolled nodes, do not build crossings across edges with a speed above the threshold -->
         <crossings.guess.speed-threshold value="13.89" type="FLOAT"/>
 
+        <!-- Minimum priority of all crossed edges for a guessed crossing to have priority (negative disables) -->
+        <crossings.guess.priority-threshold value="-1" type="INT"/>
+
+        <!-- Maximum number of traffic lanes for priority based on the crossed edges (0 disables the limit) -->
+        <crossings.guess.priority-max-lanes value="2" type="INT"/>
+
         <!-- Give priority to guessed crossings at roundabouts -->
         <crossings.guess.roundabout-priority value="true" type="BOOL"/>
 

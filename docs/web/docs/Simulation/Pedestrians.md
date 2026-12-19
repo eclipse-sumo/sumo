@@ -164,6 +164,8 @@ intersections. This threshold can be set with the option **crossings.guess.speed
 successfully generate crossings with this option [sidewalks should be defined](../Simulation/Pedestrians.md#generating_a_network_with_sidewalks)
 for the network.
 
+Use **--crossings.guess.priority-threshold** to give a guessed crossing priority when every crossed edge meets that minimum road priority. This rule applies at unsignalized road junctions. By default it applies to crossings of up to two traffic lanes. Set **--crossings.guess.priority-max-lanes** to change that limit or use `0` to disable the limit. The speed threshold still controls whether a crossing can be guessed.
+
 !!! caution
     To ensure proper generation of crossings, road lanes need to prohibit pedestrians either by setting `disallow="pedestrian"` or by explicitly specifying all other allowed classes using attribute `allow` When adding sidewalks via attribute `sidewalkWidth` or any of the heuristics above, pedestrians will be forbidden automatically on the remaining lanes.
 

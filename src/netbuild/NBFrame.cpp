@@ -511,6 +511,14 @@ NBFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
     oc.addDescription("crossings.guess.speed-threshold", "Pedestrian",
                       TL("At uncontrolled nodes, do not build crossings across edges with a speed above the threshold"));
 
+    oc.doRegister("crossings.guess.priority-threshold", new Option_Integer(-1));
+    oc.addDescription("crossings.guess.priority-threshold", "Pedestrian",
+                      TL("Minimum priority of all crossed edges for a guessed crossing to have priority (negative disables)"));
+
+    oc.doRegister("crossings.guess.priority-max-lanes", new Option_Integer(2));
+    oc.addDescription("crossings.guess.priority-max-lanes", "Pedestrian",
+                      TL("Maximum number of traffic lanes for priority based on the crossed edges (0 disables the limit)"));
+
     oc.doRegister("crossings.guess.roundabout-priority", new Option_Bool(true));
     oc.addDescription("crossings.guess.roundabout-priority", "Pedestrian",
                       TL("Give priority to guessed crossings at roundabouts"));
@@ -802,6 +810,10 @@ NBFrame::checkOptions(OptionsCont& oc) {
     }
     if (oc.getBool("no-internal-links") && oc.getBool("crossings.guess")) {
         WRITE_ERROR(TL("only one of the options 'no-internal-links' or 'crossings.guess' may be given"));
+        ok = false;
+    }
+    if (oc.getInt("crossings.guess.priority-max-lanes") < 0) {
+        WRITE_ERROR(TL("'crossings.guess.priority-max-lanes' must be nonnegative"));
         ok = false;
     }
     if (oc.getBool("no-internal-links") && oc.getBool("walkingareas")) {
