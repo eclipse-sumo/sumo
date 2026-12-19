@@ -1,0 +1,9 @@
+<routes>
+    <route id="route" edges="short long"/>
+    <vehicle id="default" route="route" depart="0">
+        <stop lane="short_0" duration="1" friendlyPos="false"/>
+    </vehicle>
+    <vehicle id="relative" route="route" depart="1">
+        <stop lane="short_0" endPos="-0.03" duration="1" friendlyPos="false"/>
+    </vehicle>
+</routes>
