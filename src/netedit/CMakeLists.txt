@@ -113,7 +113,7 @@ set_property(TARGET generate-templates-h PROPERTY FOLDER "CMake")
 
 add_custom_command(OUTPUT templates.h.stamp
                    BYPRODUCTS ${CMAKE_CURRENT_BINARY_DIR}/templates.h
-                   COMMAND ${Python_EXECUTABLE} ${SUMO_TOOLS_DIR}/build_config/templates.py templates.h.tmp $<TARGET_FILE:sumo> $<TARGET_FILE:netconvert> $<TARGET_FILE:netgenerate>
+                   COMMAND ${SUMO_BUILD_PYTHON} ${SUMO_TOOLS_DIR}/build_config/templates.py templates.h.tmp $<TARGET_FILE:sumo> $<TARGET_FILE:netconvert> $<TARGET_FILE:netgenerate>
                    COMMAND ${CMAKE_COMMAND} -E copy_if_different templates.h.tmp templates.h
                    COMMAND ${CMAKE_COMMAND} -E touch templates.h.stamp
                    DEPENDS sumo netconvert netgenerate ${SUMO_TEMPLATE_DEPS}
