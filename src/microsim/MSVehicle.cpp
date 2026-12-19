@@ -7246,19 +7246,22 @@ bool
 MSVehicle::unsafeLinkAhead(const MSLane* lane, double zipperDist) const {
     // the following links are unsafe:
     // - zipper links if they are close enough and have approaching vehicles in the relevant time range
-    // - unprioritized links if the vehicle is currently approaching a prioritzed link and unable to stop in time
+    // - unprioritized links if the vehicle is currently approaching a prioritized link and unable to stop in time
+    // - prioritized links if a conflicting lower-priority foe is already committed and unable to stop in time
     double seen = myLane->getLength() - getPositionOnLane();
-    const double dist = MAX2(zipperDist, getCarFollowModel().brakeGap(getSpeed(), getCarFollowModel().getMaxDecel(), 0));
-    if (seen < dist) {
+    const double brakeGap = getCarFollowModel().brakeGap(getSpeed(), getCarFollowModel().getMaxDecel(), 0);
+    const double dist = MAX2(zipperDist, brakeGap);
+    if (seen < dist || lane->isInternal()) {
+        const MSLane* const targetLane = lane;
         const std::vector<MSLane*>& bestLaneConts = getBestLanesContinuation(lane);
         int view = 1;
         std::vector<MSLink*>::const_iterator link = MSLane::succLinkSec(*this, view, *lane, bestLaneConts);
         DriveItemVector::const_iterator di = myLFLinkLanes.begin();
-        while (!lane->isLinkEnd(link) && seen <= dist) {
+        while (!lane->isLinkEnd(link) && (seen <= dist || (lane == targetLane && lane->isInternal()))) {
             if ((!lane->isInternal()
                     && (((*link)->getState() == LINKSTATE_ZIPPER && seen < (*link)->getFoeVisibilityDistance())
-                        || !(*link)->havePriority()))
-                    || (lane->isInternal() && zipperDist > 0)) {
+                        || (!(*link)->havePriority() && seen <= brakeGap)))
+                    || (lane->isInternal() && zipperDist > 0 && seen <= dist)) {
                 // find the drive item corresponding to this link
                 bool found = false;
                 while (di != myLFLinkLanes.end() && !found) {
@@ -7287,6 +7290,46 @@ MSVehicle::unsafeLinkAhead(const MSLane* lane, double zipperDist) const {
                     }
                 }
                 // no drive item is found if the vehicle aborts its request within dist
+            } else if ((!lane->isInternal() && (*link)->havePriority() && (*link)->getState() != LINKSTATE_ZIPPER)
+                       || (lane == targetLane && lane->isInternal()
+                           && (*link)->getCorrespondingEntryLink()->havePriority()
+                           && (*link)->getCorrespondingEntryLink()->getState() != LINKSTATE_ZIPPER)) {
+                const MSLink* entry = (*link)->getCorrespondingEntryLink();
+                if (entry->isEntryLink() && entry->hasFoes()) {
+                    const MSLink* origEntry = nullptr;
+                    if (myLane->isInternal()) {
+                        const MSLink* curEntry = myLane->getEntryLink();
+                        if (curEntry != nullptr && curEntry->getJunction() == entry->getJunction()) {
+                            origEntry = curEntry;
+                        }
+                    }
+                    if (origEntry == nullptr) {
+                        for (const DriveProcessItem& dpi : myLFLinkLanes) {
+                            if (dpi.myLink != nullptr && dpi.myLink->isEntryLink()
+                                    && dpi.myLink->getJunction() == entry->getJunction()) {
+                                origEntry = dpi.myLink;
+                                break;
+                            }
+                        }
+                    }
+                    if (origEntry != entry) {
+                        const double speed = getSpeed();
+                        const double vLink = MIN2(MAX2(speed, SUMO_const_haltingSpeed), entry->getViaLaneOrLane()->getVehicleMaxSpeed(this));
+                        const SUMOTime now = MSNet::getInstance()->getCurrentTimeStep();
+                        SUMOTime arrivalTime;
+                        SUMOTime leaveTime;
+                        if (lane->isInternal()) {
+                            arrivalTime = now;
+                            leaveTime = now + TIME2STEPS((seen + getVehicleType().getLength()) / vLink);
+                        } else {
+                            arrivalTime = now + getCarFollowModel().getMinimalArrivalTime(seen, speed, vLink);
+                            leaveTime = entry->getLeaveTime(arrivalTime, vLink, vLink, getVehicleType().getLength());
+                        }
+                        if (entry->hasCommittedFoe(arrivalTime, leaveTime, vLink, vLink, getCarFollowModel().getMaxDecel(), this, origEntry)) {
+                            return true;
+                        }
+                    }
+                }
             }
             lane = (*link)->getViaLaneOrLane();
             if (!lane->getEdge().isInternal()) {
