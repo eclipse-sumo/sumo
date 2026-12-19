@@ -53,3 +53,6 @@ ticket18388
 
 # crash on invalid queue index
 ticket18683
+
+# persistent jam after --geometry.remove due to downstream tau_jj scaling
+ticket16033
