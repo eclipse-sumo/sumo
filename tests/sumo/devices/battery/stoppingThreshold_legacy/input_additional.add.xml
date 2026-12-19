@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<additional>
+    <chargingStation id="CS1" lane="D2_0" startPos="10" endPos="50" power="10000" efficiency="0.95" chargeInTransit="false" chargeDelay="0"/>
+    <chargingStation id="CS2" lane="D2_1" startPos="10" endPos="50" power="10000" efficiency="0.95" chargeInTransit="false" chargeDelay="0"/>
+</additional>

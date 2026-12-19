@@ -26,7 +26,7 @@
     <vType emissionClass="MMPEVEM" id="Citroen_e-C4" vClass="passenger" mass="1684.85">
         <param key="has.battery.device" value="true"/>
         <param key="device.battery.capacity" value="50000"/>
-        <param key="device.battery.maxPower" value="100000"/>
+        <param key="maximumPower" value="100000"/>
         <param key="maximumTorque" value="254"/>
         <param key="maximumRecuperationTorque" value="84.67"/>
         <param key="maximumRecuperationPower" value="33333.33"/>
