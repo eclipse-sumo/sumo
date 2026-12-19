@@ -4134,10 +4134,22 @@ NBEdge::expandableBy(NBEdge* possContinuation, std::string& reason) const {
 void
 NBEdge::append(NBEdge* e) {
     myRoundaboutGuessExcluded |= e->myRoundaboutGuessExcluded;
+    // With geometry.remove.min-length, the two edges may have different speeds.
+    const double lengthDifference = e->getLoadedLength() - getLoadedLength();
+    // Break ties using the outer node IDs so opposite edges select the same segment.
+    const bool useContinuationSpeed = std::abs(lengthDifference) <= NUMERICAL_EPS
+                                      ? e->myTo->getID() < myFrom->getID()
+                                      : lengthDifference > 0;
+    if (useContinuationSpeed) {
+        mySpeed = e->mySpeed;
+    }
     // append geometry
     myGeom.append(e->myGeom);
     for (int i = 0; i < (int)myLanes.size(); i++) {
         myLanes[i].customShape.append(e->myLanes[i].customShape);
+        if (useContinuationSpeed) {
+            myLanes[i].speed = e->myLanes[i].speed;
+        }
         if (myLanes[i].hasParameter(SUMO_PARAM_ORIGID) || e->myLanes[i].hasParameter(SUMO_PARAM_ORIGID)
                 || OptionsCont::getOptions().getBool("output.original-names")) {
             const std::string origID = myLanes[i].getParameter(SUMO_PARAM_ORIGID, getID());
