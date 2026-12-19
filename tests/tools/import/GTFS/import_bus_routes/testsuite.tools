@@ -27,3 +27,6 @@ gtfs2pt_osm_missingShapes
 
 # combine feeds with overlapping IDs and different calendars
 multiple_feeds
+
+# Set a priority on every generated vehicle stop
+stop_priority_osm
