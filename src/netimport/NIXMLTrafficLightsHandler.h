@@ -20,6 +20,9 @@
 #pragma once
 #include <config.h>
 
+#include <set>
+#include <utility>
+
 #include <utils/xml/SUMOSAXHandler.h>
 #include <netbuild/NBConnection.h>
 
@@ -54,6 +57,9 @@ public:
 
     /// @brief Destructor
     ~NIXMLTrafficLightsHandler();
+
+    /// @brief Update loaded signal programs after the plain traffic light files are read.
+    void applyPlainSignalLinks(const std::set<NBConnection>& links);
 
     const std::set<std::string>& getSeenIDs() {
         return mySeenIDs;
@@ -121,6 +127,9 @@ private:
 
     /// @brief list of traffic light logics that were found
     std::set<std::string> mySeenIDs;
+
+    /// @brief Legacy traffic-light file edits take precedence over plain connection files.
+    std::set<std::pair<std::string, NBConnection> > myLegacySignalLinks;
 
 private:
     /// @brief invalidated copy constructor
