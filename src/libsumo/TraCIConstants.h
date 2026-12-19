@@ -591,6 +591,8 @@ TRACI_CONST int STOP_CONTAINER_STOP = 0x10;
 TRACI_CONST int STOP_CHARGING_STATION = 0x20;
 TRACI_CONST int STOP_PARKING_AREA = 0x40;
 TRACI_CONST int STOP_OVERHEAD_WIRE = 0x80;
+// A collision stop reported by vehicle.getStopState().
+TRACI_CONST int STOPSTATE_COLLISION = 0x200;
 
 // ****************************************
 // Departure Flags (corresponding value from DepartDefinition, DepartLaneDefinition with a minus)

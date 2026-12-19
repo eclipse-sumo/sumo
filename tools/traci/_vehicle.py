@@ -872,7 +872,8 @@ class VehicleDomain(VTypeDomain):
         Returns information in regard to stopping:
         The returned integer is defined as 1 * stopped + 2 * parking
         + 4 * personTriggered + 8 * containerTriggered + 16 * isBusStop
-        + 32 * isContainerStop
+        + 32 * isContainerStop + 64 * isChargingStation + 128 * isParkingArea
+        + 256 * isOverheadWire + 512 * isCollisionStop
         with each of these flags defined as 0 or 1
         """
         return self._getUniversal(tc.VAR_STOPSTATE, vehID)
