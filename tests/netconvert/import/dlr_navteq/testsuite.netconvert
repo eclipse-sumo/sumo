@@ -36,3 +36,6 @@ version_6.1
 # overwriting edge type
 type
 duplicate_id_ignore
+
+# Preserve full link shapes in a DLR-Navteq round trip.
+geometry_endpoints
