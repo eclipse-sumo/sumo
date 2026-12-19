@@ -35,6 +35,9 @@ cfmodel
 # Tests the vehicle API
 vehicle
 
+# query microscopic car-following speed bounds
+next_speed
+
 # Tests the vehicle API for the sublane-case. This uses the same runner as the 'vehicle' test case
 vehicle_sublane
 

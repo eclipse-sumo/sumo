@@ -113,6 +113,8 @@ public:
     static double getFollowSpeed(const std::string& vehID, double speed, double gap, double leaderSpeed, double leaderMaxDecel, const std::string& leaderID = "");
     static double getSecureGap(const std::string& vehID, double speed, double leaderSpeed, double leaderMaxDecel, const std::string& leaderID = "");
     static double getStopSpeed(const std::string& vehID, double speed, double gap);
+    static double getMinNextSpeed(const std::string& vehID, double speed);
+    static double getMaxNextSpeed(const std::string& vehID, double speed);
     static double getStopDelay(const std::string& vehID);
     static double getStopArrivalDelay(const std::string& vehID);
     static double getTimeLoss(const std::string& vehID);
