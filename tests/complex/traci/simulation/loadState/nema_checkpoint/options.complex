@@ -1,0 +1,3 @@
+--default.departspeed avg
+--default.departlane best_prob
+tests/complex/traci/simulation/loadState/nema_checkpoint/runner.py

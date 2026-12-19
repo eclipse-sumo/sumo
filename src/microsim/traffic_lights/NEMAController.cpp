@@ -21,6 +21,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -30,6 +31,7 @@
 #include <utils/common/FileHelpers.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/StringTokenizer.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <microsim/MSEventControl.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/MSNet.h>
@@ -729,6 +731,57 @@ NEMALogic::resetLastSwitch(SUMOTime t) {
 }
 
 
+void
+NEMALogic::saveState(OutputDevice& out) const {
+    std::ostringstream state;
+    state << myActivePhaseObjs[0]->phaseName << ' ' << myActivePhaseObjs[1]->phaseName << ' '
+          << cycleRefPoint << ' ' << offset << ' ' << myCycleLength << ' '
+          << queuedTraciChanges << ' ' << myNextOffset << ' ' << myNextCycleLength << ' '
+          << myPhaseObjs.size();
+    for (const auto* phase : myPhaseObjs) {
+        state << ' ';
+        phase->saveState(state);
+    }
+    out.openTag(SUMO_TAG_TLLOGIC);
+    saveStateAttrs(out);
+    out.writeAttr(SUMO_ATTR_STATE, state.str());
+    out.closeTag();
+}
+
+
+void
+NEMALogic::loadNEMAState(MSTLLogicControl& tlcontrol, const std::string& savedState, SUMOTime snapshotTime,
+                        int step, SUMOTime spentDuration, SUMOTime nextSwitch, bool active) {
+    std::istringstream state(savedState);
+    int active0;
+    int active1;
+    std::size_t phaseCount;
+    if (!(state >> active0 >> active1 >> cycleRefPoint >> offset >> myCycleLength
+            >> queuedTraciChanges >> myNextOffset >> myNextCycleLength >> phaseCount)
+            || myCycleLength <= 0 || myNextCycleLength <= 0 || phaseCount != myPhaseObjs.size()
+            || step < 0 || step > 1) {
+        throw ProcessError(TLF("Invalid NEMA state for traffic light '%' program '%'.", getID(), getProgramID()));
+    }
+    setCurrentTime();
+    const SUMOTime timeShift = simTime - snapshotTime;
+    for (auto* phase : myPhaseObjs) {
+        if (!phase->loadState(state, timeShift)) {
+            throw ProcessError(TLF("Invalid NEMA phase state for traffic light '%' program '%'.", getID(), getProgramID()));
+        }
+    }
+    cycleRefPoint += timeShift;
+    myActivePhaseObjs[0] = getPhaseObj(active0, 0);
+    myActivePhaseObjs[1] = getPhaseObj(active1, 1);
+    calculateForceOffs();
+    myPhase.setState(composeLightString());
+    myPhase.setName(toString(active0) + "+" + toString(active1));
+    resetLastSwitch(simTime - spentDuration);
+    // NEMA toggles myStep to announce changes in the composite signal state.
+    myStep = step;
+    MSTrafficLightLogic::loadState(tlcontrol, simTime, -1, spentDuration, nextSwitch + timeShift, 0, active);
+}
+
+
 int NEMALogic::measureRingDistance(int p1, int p2, int ringNum) {
     int length = (int)rings[ringNum].size();
     int d = 0;
@@ -1417,6 +1470,49 @@ NEMAPhase::clearMyDetectors() {
         myDetectorInfo.detectActive = false;
     }
 }
+
+
+void
+NEMAPhase::saveState(std::ostream& out) const {
+    const int transition = lastTransitionDecision == nullptr ? -1 : lastTransitionDecision->getToPhase()->phaseName;
+    out << ringNum << ' ' << phaseName << ' ' << static_cast<int>(myLightState) << ' '
+        << readyToSwitch << ' ' << transitionActive << ' ' << transition << ' '
+        << myStartTime << ' ' << myLastEnd << ' ' << myExpectedDuration << ' '
+        << maxGreenDynamic << ' ' << greenRestTimer << ' ' << myReserviced << ' '
+        << myDetectorInfo.detectActive << ' ' << lastDetectActive << ' '
+        << maxDuration << ' ' << nextMaxDuration;
+}
+
+
+bool
+NEMAPhase::loadState(std::istream& in, SUMOTime timeShift) {
+    int ring;
+    int name;
+    int lightState;
+    int transition;
+    if (!(in >> ring >> name >> lightState >> readyToSwitch >> transitionActive >> transition
+            >> myStartTime >> myLastEnd >> myExpectedDuration >> maxGreenDynamic >> greenRestTimer
+            >> myReserviced >> myDetectorInfo.detectActive >> lastDetectActive >> maxDuration >> nextMaxDuration)
+            || ring != ringNum || name != phaseName || lightState < static_cast<int>(LightState::RedXfer)
+            || lightState > static_cast<int>(LightState::GreenRest)) {
+        return false;
+    }
+    myLightState = static_cast<LightState>(lightState);
+    myStartTime += timeShift;
+    myLastEnd += timeShift;
+    lastTransitionDecision = nullptr;
+    if (transition != -1) {
+        const auto match = std::find_if(myTransitions.begin(), myTransitions.end(), [transition](const PhaseTransitionLogic* t) {
+            return t->getToPhase()->phaseName == transition;
+        });
+        if (match == myTransitions.end()) {
+            return false;
+        }
+        lastTransitionDecision = *match;
+    }
+    return true;
+}
+
 
 void
 NEMAPhase::checkMyDetectors() {
