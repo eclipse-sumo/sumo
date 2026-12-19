@@ -225,6 +225,8 @@ private:
         SUMOTime targetTime;
         /// @brief whether a "half step" has been done, executing only the move
         bool executeMove = false;
+        /// @brief Index of this client's filterable context subscription, or -1.
+        int filterSubscription = -1;
         /// @brief Socket object for this client
         tcpip::Socket* socket;
         /// @brief container for vehicle state changes since last step taken by this client
@@ -320,8 +322,8 @@ private:
     /// @brief The list of known, still valid subscriptions
     std::vector<libsumo::Subscription> mySubscriptions;
 
-    /// @brief The last modified context subscription (the one to add a filter to, see @addSubscriptionFilter(), currently only for vehicle to vehicle context)
-    libsumo::Subscription* myLastContextSubscription;
+    /// @brief The active client's subscription after validating a filter command.
+    libsumo::Subscription& filterSubscription();
 
     /// @brief Changes in the states of simulated vehicles
     /// @note

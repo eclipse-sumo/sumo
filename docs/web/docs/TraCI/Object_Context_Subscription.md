@@ -121,7 +121,7 @@ Count).
 | :---------: | :------------: | :--------------------------------: |
 | filter type | parameter type |          parameter value           |
 
-When adding a context subscription filter, it is applied to the *vehicle* context subscription (command ID 0x84) that was created most recently.
+Issue the filter after the *vehicle* context subscription (command ID 0x84) it applies to. Each client tracks its own last subscription. When the server accepts a filter change, discard cached observations for that reference vehicle. The next simulation step supplies the filtered observations.
 
 !!! note
     Context subscription filters are only supported for ego objects of type 'vehicle'.

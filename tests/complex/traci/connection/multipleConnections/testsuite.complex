@@ -20,3 +20,6 @@ concurringSubscriptions
 
 # This tests dependence of query results on the clients order
 orderDependentResults
+
+# Filter ownership across client turns
+contextFilters

@@ -248,9 +248,10 @@ Helper::clearSubscriptions() {
 
 
 Subscription*
-Helper::addSubscriptionFilter(SubscriptionFilterType filter) {
+Helper::addSubscriptionFilter(SubscriptionFilterType filter, ContextSubscriptionResults& results) {
     if (myLastContextSubscription != nullptr) {
         myLastContextSubscription->activeFilters |= filter;
+        results[myLastContextSubscription->id].clear();
     } else {
         // The following code relies on the fact that the filter is 2^(filterType-1),
         // see Subscription.h and the corresponding TraCIConstants.h.
