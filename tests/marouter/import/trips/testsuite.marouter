@@ -20,3 +20,7 @@ ignore_taz_fromToJunctions
 
 # check handling of trip attributes
 trip_attributes
+
+# apply a timeline to trips with edge, TAZ or junction endpoints
+timeline_edge_endpoints
+timeline_mixed_endpoint_types

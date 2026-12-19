@@ -1,0 +1,7 @@
+<routes>
+    <trip id="edge" depart="0" from="beg" to="end"/>
+    <trip id="taz" depart="1" fromTaz="beg" toTaz="end"/>
+    <trip id="junction" depart="2" fromJunction="absBeg" toJunction="absEnd"/>
+    <trip id="edge-to-taz" depart="3" from="beg" toTaz="end"/>
+    <trip id="taz-to-edge" depart="4" fromTaz="beg" to="end"/>
+</routes>
