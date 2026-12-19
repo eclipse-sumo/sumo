@@ -1,0 +1,6 @@
+--no-step-log --no-duration-log -n net.net.xml -r input_routes.rou.xml -e 2
+--save-state.times 1 --save-state.files state.xml
+:
+--no-step-log --no-duration-log -n net.net.xml -r input_routes.rou.xml -e 3
+--load-state state.xml --save-state.times 2 --save-state.files state2.xml
+tests/complex/state/runner.py
