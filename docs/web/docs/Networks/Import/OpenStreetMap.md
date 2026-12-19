@@ -113,6 +113,10 @@ as well as oneway information for bicycles and trigger the addition of separate 
 If you want to modify the width of the bike lanes depending on the street type use the bicycle
 type map mentioned above.
 
+### Bollards
+
+With **--osm.bollards**, netconvert imports `barrier=bollard` nodes on roads as short approach sections for bollards with default OSM access rules. The optional `bollard=fixed` tag identifies the same fixed barrier. The sections carry bicycle, moped, pedestrian, wheelchair and scooter traffic where the approach lanes allow those modes. Road vehicle routing observes the restriction with and without internal links.
+
 ### Pedestrian Traffic
 
 By default only footpaths (osm ways dedicated for pedestrian use) are imported.

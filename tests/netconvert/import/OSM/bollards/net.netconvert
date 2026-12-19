@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-13T05:04:18.849950+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <osm-files value="osm.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <processing>
+        <geometry.remove value="true"/>
+    </processing>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <junctions.join value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-362705.63,-5762923.04" convBoundary="0.00,0.00,137.28,3.78" origBoundary="13.000000,52.000000,13.002000,52.000000" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <type id="highway.residential" priority="3" numLanes="1" speed="13.89" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" oneway="0"/>
+
+    <edge id="-10" from="2" to="1" priority="3" type="highway.residential">
+        <lane id="-10_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="68.67" shape="68.53,3.49 0.04,5.38"/>
+    </edge>
+    <edge id="-20" from="3" to="-20.bollard" priority="3" type="highway.residential">
+        <lane id="-20_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="67.67" shape="137.32,1.60 69.84,3.46"/>
+    </edge>
+    <edge id="-20.bollard" from="-20.bollard" to="2" priority="3" type="highway.residential">
+        <lane id="-20.bollard_0" index="0" allow="pedestrian moped bicycle" speed="13.89" length="1.00" shape="69.54,3.46 68.84,3.48"/>
+        <param key="osm.barrier" value="bollard"/>
+    </edge>
+    <edge id="10" from="1" to="10.bollard" priority="3" type="highway.residential">
+        <lane id="10_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="67.67" shape="-0.04,2.18 67.45,0.31"/>
+    </edge>
+    <edge id="10.bollard" from="10.bollard" to="2" priority="3" type="highway.residential">
+        <lane id="10.bollard_0" index="0" allow="pedestrian moped bicycle" speed="13.89" length="1.00" shape="67.75,0.31 68.45,0.29"/>
+        <param key="osm.barrier" value="bollard"/>
+    </edge>
+    <edge id="20" from="2" to="3" priority="3" type="highway.residential">
+        <lane id="20_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="68.67" shape="68.75,0.29 137.24,-1.60"/>
+    </edge>
+
+    <junction id="-20.bollard" type="priority" x="69.64" y="1.86" incLanes="-20_0" intLanes="" shape="69.88,5.05 69.79,1.86 69.49,1.86 69.58,5.06">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="1" type="priority" x="0.00" y="3.78" incLanes="-10_0" intLanes="" shape="0.00,3.78 0.09,6.98 -0.00,3.78">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="10.bollard" type="priority" x="67.64" y="1.91" incLanes="10_0" intLanes="" shape="67.78,1.91 67.72,-1.29 67.41,-1.28 67.50,1.91">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="2" type="priority" x="68.64" y="1.89" incLanes="-20.bollard_0 10.bollard_0" intLanes="" shape="68.88,5.08 68.71,-1.31 68.40,-1.31 68.58,5.09">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="3" type="priority" x="137.28" y="0.00" incLanes="20_0" intLanes="" shape="137.28,0.00 137.19,-3.20 137.28,0.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+
+    <connection from="-10" to="10" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from="-20" to="-20.bollard" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="-20.bollard" to="-10" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="10" to="10.bollard" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="10.bollard" to="20" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="20" to="-20" fromLane="0" toLane="0" dir="t" state="M"/>
+
+</net>

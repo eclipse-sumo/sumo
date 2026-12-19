@@ -29,6 +29,8 @@
 #include <functional>
 #include <sstream>
 #include <limits>
+#include <string_view>
+#include <unordered_set>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/ToString.h>
@@ -113,6 +115,65 @@ public:
 // ---------------------------------------------------------------------------
 const std::string NIImporter_OpenStreetMap::compoundTypeSeparator("|"); //clang-tidy says: "compundTypeSeparator with
 // static storage duration my throw an exception that cannot be caught
+
+namespace {
+bool
+isBollardAccessTag(std::string_view key) {
+    static const std::unordered_set<std::string_view> accessKeys = {
+        "access", "agricultural", "bicycle", "bus", "coach", "delivery", "emergency", "foot",
+        "forestry", "goods", "hgv", "horse", "locked", "mofa", "moped", "motor_vehicle", "motorcar",
+        "motorcycle", "opening_hours", "psv", "scooter", "taxi", "vehicle", "wheelchair"
+    };
+    return accessKeys.count(key.substr(0, key.find(':'))) != 0;
+}
+
+
+void
+addBollard(NBNetBuilder& nb, NBNode* barrier) {
+    if (barrier == nullptr || barrier->getOutgoingEdges().empty()) {
+        return;
+    }
+    // Represent the access restriction on an edge so it also applies without internal links.
+    const SVCPermissions permitted = SVC_PEDESTRIAN | SVC_BICYCLE | SVC_MOPED | SVC_WHEELCHAIR
+                                     | SVC_SCOOTER | SVC_NON_ROAD;
+    NBEdgeCont& edges = nb.getEdgeCont();
+    NBNodeCont& nodes = nb.getNodeCont();
+    const EdgeVector incoming = barrier->getIncomingEdges();
+    for (NBEdge* approach : incoming) {
+        if ((approach->getPermissions() & ~permitted) == 0) {
+            continue;
+        }
+        const PositionVector& shape = approach->getGeometry();
+        const double length = shape.length();
+        if (length <= 2 * POSITION_EPS) {
+            continue;
+        }
+        const double splitPosition = length - MIN2(1.0, length / 2);
+        const std::string previousID = approach->getID();
+        const std::string sectionID = edges.createUnusedID(previousID + ".bollard", ".");
+        const std::string splitID = nodes.createUnusedID(sectionID, ".");
+        if (!nodes.insert(splitID, shape.positionAtOffset(splitPosition))) {
+            continue;
+        }
+        NBNode* split = nodes.retrieve(splitID);
+        const int lanes = approach->getNumLanes();
+        if (!edges.splitAt(nb.getDistrictCont(), approach, splitPosition, split, previousID, sectionID, lanes, lanes)) {
+            nodes.erase(split);
+            continue;
+        }
+        NBEdge* before = edges.retrieve(previousID);
+        NBEdge* section = edges.retrieve(sectionID);
+        for (int lane = 0; lane < lanes; ++lane) {
+            section->setPermissions(section->getPermissions(lane) & permitted, lane);
+        }
+        section->setParameter("osm.barrier", "bollard");
+        nb.getPTStopCont().replaceEdge(previousID, {before, section});
+        nb.getPTLineCont().replaceEdge(previousID, {before, section});
+        nodes.addJoinExclusion({splitID, barrier->getID()});
+    }
+}
+}
+
 
 void
 NIImporter_OpenStreetMap::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
@@ -245,9 +306,15 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
             nodeUsage[node]++;
         }
     }
-    // Mark which nodes are used by traffic lights or are pedestrian crossings
+    // Mark nodes with features that need a network junction.
+    std::set<const NIOSMNode*> bollards;
     for (const auto& nodesIt : myOSMNodes) {
-        if (nodesIt.second->tlsControlled || nodesIt.second->railwaySignal != SIGNAL_NONE || (nodesIt.second->pedestrianCrossing && myImportCrossings) /* || nodesIt->second->railwayCrossing*/) {
+        const NIOSMNode* node = nodesIt.second;
+        const bool bollard = node->bollardBarrier && node->bollardFixed && !node->bollardHasAccess;
+        if (bollard) {
+            bollards.insert(nodesIt.second);
+        }
+        if (bollard || nodesIt.second->tlsControlled || nodesIt.second->railwaySignal != SIGNAL_NONE || (nodesIt.second->pedestrianCrossing && myImportCrossings) /* || nodesIt->second->railwayCrossing*/) {
             // If the key is not found in the map, the value is automatically
             // initialized with 0.
             nodeUsage[nodesIt.first]++;
@@ -406,6 +473,10 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
             delete readers[idx];
         }
         idx++;
+    }
+
+    for (const NIOSMNode* bollard : bollards) {
+        addBollard(nb, bollard->node);
     }
 
     // declare additional stops that are not anchored to a (road)-way or route relation
@@ -1754,6 +1825,7 @@ NIImporter_OpenStreetMap::NodesHandler::NodesHandler(std::map<long long int, NIO
     myHierarchyLevel(0),
     myUniqueNodes(uniqueNodes),
     myImportElevation(oc.getBool("osm.elevation")),
+    myImportBollards(oc.getBool("osm.bollards")),
     myDuplicateNodes(0),
     myOptionsCont(oc),
     myConstructionDate(constructionDate) {
@@ -1823,6 +1895,18 @@ NIImporter_OpenStreetMap::NodesHandler::myStartElement(int element, const SUMOSA
         }
         bool ok = true;
         const std::string& key = attrs.get<std::string>(SUMO_ATTR_K, myLastNodeID.c_str(), ok, false);
+        if (myImportBollards) {
+            if (key == "barrier" || key == "bollard") {
+                const std::string value = attrs.get<std::string>(SUMO_ATTR_V, myLastNodeID.c_str(), ok, false);
+                if (key == "barrier") {
+                    myCurrentNode->bollardBarrier = value == "bollard";
+                } else {
+                    myCurrentNode->bollardFixed = value == "fixed";
+                }
+            } else if (!myCurrentNode->bollardHasAccess && isBollardAccessTag(key)) {
+                myCurrentNode->bollardHasAccess = true;
+            }
+        }
         // we check whether the key is relevant (and we really need to transcode the value) to avoid hitting #1636
         if (key == "highway" || key == "ele" || key == "crossing" || key == "railway" || key == "public_transport"
                 || key == "name" || key == "train" || key == "bus" || key == "tram" || key == "light_rail" || key == "subway" || key == "station" || key == "noexit"
