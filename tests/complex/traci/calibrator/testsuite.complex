@@ -1,2 +1,5 @@
 # Tests the calibrator API
 calibrator
+
+# Configure an initially empty calibrator and restart it after its first interval
+dynamic_flow

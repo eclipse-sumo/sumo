@@ -27,6 +27,8 @@ The message contents are as following:
 
 ### flow (0x18)
 
+Use `setFlow` to configure the first interval of a calibrator or to add an interval after its previous intervals have ended. The calibrator can be defined in XML with no child `<flow>` elements.
+
 |         byte          |       integer        |        byte         |     string    |        byte         |    double    |         byte        |   double   |        byte         |    double    |         byte        |   double   |         byte        |   string   |        byte         |       string        |              byte              |         string          |              byte              |     string     |
 | :-------------------: | :------------------: | :-----------------: | :-----------: | :-----------------: | :----------: | :-----------------: | :--------: | :-----------------: | :----------: | :-----------------: | :--------: | :-----------------: | :--------: | :-----------------: | :-----------------: | :----------------------------: | :---------------------: | :----------------------------: | :------------: |
 | value type *compound* | item number (7 to 9) | value type *string* | calibrator ID | value type *double* |     begin    | value type *double* |     end    | value type *double* |  vehsPerHour | value type *double* |    speed   | value type *string* |  type id   | value type *string* |       route id      | value type *string* (optional) |       depart lane       | value type *string* (optional) |  depart speed  |
