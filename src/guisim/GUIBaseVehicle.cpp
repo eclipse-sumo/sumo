@@ -56,6 +56,7 @@
 #include <microsim/devices/MSDevice_Transportable.h>
 #include <microsim/devices/MSDevice_BTreceiver.h>
 #include <microsim/trigger/MSStoppingPlaceRerouter.h>
+#include <gui/dialogs/GUIDialog_VehicleStops.h>
 #include <gui/GUIApplicationWindow.h>
 #include <gui/GUIGlobals.h>
 #include <utils/gui/div/GUIDesigns.h>
@@ -64,7 +65,6 @@
 #include "GUIChargingStation.h"
 #include "GUIPerson.h"
 #include "GUIContainer.h"
-#include "GUIDialog_VehicleStops.h"
 #include "GUINet.h"
 #include "GUIEdge.h"
 #include "GUILane.h"

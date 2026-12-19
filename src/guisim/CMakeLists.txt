@@ -11,8 +11,6 @@ SET(guisim_STAT_SRCS
    GUIParkingArea.h
    GUIDetectorWrapper.cpp
    GUIDetectorWrapper.h
-   GUIDialog_VehicleStops.cpp
-   GUIDialog_VehicleStops.h
    GUIE2Collector.cpp
    GUIE2Collector.h
    GUIE3Collector.cpp
