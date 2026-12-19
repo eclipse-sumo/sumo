@@ -82,6 +82,15 @@ public:
          */
         void addTo(MSMeanData::MeanDataValues& val) const;
 
+        /// @name state saving and loading
+        /// @{
+        bool hasStateSupport() const {
+            return true;
+        }
+        std::vector<double> getStateValues() const;
+        void setStateValues(const std::vector<double>& values);
+        /// @}
+
         /// @name Methods inherited from MSMoveReminder
         /// @{
 

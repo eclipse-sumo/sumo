@@ -95,6 +95,49 @@ MSMeanData_Net::MSLaneMeanDataValues::reset(bool) {
 }
 
 
+std::vector<double>
+MSMeanData_Net::MSLaneMeanDataValues::getStateValues() const {
+    std::vector<double> result = {
+        (double)nVehDeparted, (double)nVehArrived, (double)nVehEntered, (double)nVehLeft,
+        (double)nVehVaporized, (double)nVehTeleported, (double)nVehLaneChangeFrom, (double)nVehLaneChangeTo,
+        sampleSeconds, travelledDistance, waitSeconds, timeLoss,
+        frontSampleSeconds, frontTravelledDistance, vehLengthSum, occupationSum
+    };
+    for (const double v : result) {
+        if (v != 0.) {
+            result.push_back(minimalVehicleLength);
+            return result;
+        }
+    }
+    return std::vector<double>();
+}
+
+
+void
+MSMeanData_Net::MSLaneMeanDataValues::setStateValues(const std::vector<double>& values) {
+    if (values.size() != 17) {
+        throw ProcessError(TLF("Invalid number of values (%) for meandata in loaded state.", values.size()));
+    }
+    nVehDeparted = (int)values[0];
+    nVehArrived = (int)values[1];
+    nVehEntered = (int)values[2];
+    nVehLeft = (int)values[3];
+    nVehVaporized = (int)values[4];
+    nVehTeleported = (int)values[5];
+    nVehLaneChangeFrom = (int)values[6];
+    nVehLaneChangeTo = (int)values[7];
+    sampleSeconds = values[8];
+    travelledDistance = values[9];
+    waitSeconds = values[10];
+    timeLoss = values[11];
+    frontSampleSeconds = values[12];
+    frontTravelledDistance = values[13];
+    vehLengthSum = values[14];
+    occupationSum = values[15];
+    minimalVehicleLength = values[16];
+}
+
+
 void
 MSMeanData_Net::MSLaneMeanDataValues::addTo(MSMeanData::MeanDataValues& val) const {
     MSLaneMeanDataValues& v = (MSLaneMeanDataValues&) val;

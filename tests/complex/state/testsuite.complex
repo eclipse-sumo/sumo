@@ -185,6 +185,10 @@ device_prob
 
 # flow saved and loaded with meandata output
 meandata
+
+# state saved within a meandata interval continues the interval
+meandata_partial
+
 sortedVehroutes
 
 # remove vehicle on state loading and re-use it's id

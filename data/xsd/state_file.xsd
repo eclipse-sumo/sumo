@@ -25,6 +25,7 @@
                 <xsd:element name="tlLogic" type="tlStateType" minOccurs="0"/>
                 <xsd:element name="wautSwitch" type="wautSwitchStateType" minOccurs="0"/>
                 <xsd:element name="inductionLoop" type="inductionLoopStateType" minOccurs="0"/>
+                <xsd:element name="edgeData" type="meanDataStateType" minOccurs="0"/>
                 <xsd:element name="driveWay" type="driveWayStateType" minOccurs="0"/>
                 <xsd:element name="subDriveWay" type="driveWayStateType" minOccurs="0"/>
                 <xsd:element name="routingEngine" type="routingEngineType" minOccurs="0"/>
@@ -284,6 +285,21 @@
         <xsd:attribute name="next" type="xsd:string" use="optional"/>
         <xsd:attribute name="last" type="xsd:string" use="optional"/>
         <xsd:attribute name="headway" type="xsd:integer" use="optional"/>
+    </xsd:complexType>
+
+    <xsd:complexType name="meanDataStateType">
+        <xsd:sequence>
+            <xsd:element name="edge" minOccurs="0" maxOccurs="unbounded">
+                <xsd:complexType>
+                    <xsd:attribute name="id" type="idType" use="required"/>
+                    <xsd:attribute name="index" type="xsd:nonNegativeInteger" use="required"/>
+                    <xsd:attribute name="state" type="xsd:string" use="required"/>
+                </xsd:complexType>
+            </xsd:element>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="idType" use="required"/>
+        <xsd:attribute name="begin" type="xsd:long" use="required"/>
+        <xsd:attribute name="time" type="xsd:long" use="required"/>
     </xsd:complexType>
 
     <xsd:complexType name="driveWayStateType">

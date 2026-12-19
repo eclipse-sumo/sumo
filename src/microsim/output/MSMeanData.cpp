@@ -31,6 +31,7 @@
 #include <utils/common/ToString.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/common/iodevices/OutputDevice.h>
+#include <utils/xml/SUMOSAXAttributes.h>
 #include <microsim/MSEdgeControl.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
@@ -860,6 +861,75 @@ MSMeanData::writeXMLOutput(OutputDevice& dev,
 void
 MSMeanData::writeXMLDetectorProlog(OutputDevice& dev) const {
     dev.writeXMLHeader("meandata", "meandata_file.xsd");
+}
+
+
+void
+MSMeanData::saveState(OutputDevice& out) const {
+    if (myInitTime == SUMOTime_MAX || myTrackVehicles || mySubData != nullptr
+            || myMeasures.empty() || myMeasures.front().empty() || !myMeasures.front().front()->hasStateSupport()) {
+        return;
+    }
+    out.openTag(SUMO_TAG_MEANDATA_EDGE);
+    out.writeAttr(SUMO_ATTR_ID, getID());
+    out.writeAttr(SUMO_ATTR_BEGIN, myInitTime);
+    out.writeAttr(SUMO_ATTR_TIME, myLastResetTime);
+    MSEdgeVector::const_iterator edge = myEdges.begin();
+    for (const std::vector<MeanDataValues*>& measures : myMeasures) {
+        for (int i = 0; i < (int)measures.size(); i++) {
+            const std::vector<double> values = measures[i]->getStateValues();
+            if (!values.empty()) {
+                out.openTag(SUMO_TAG_EDGE);
+                out.writeAttr(SUMO_ATTR_ID, (*edge)->getID());
+                out.writeAttr(SUMO_ATTR_INDEX, i);
+                out.writeAttr(SUMO_ATTR_STATE, values);
+                out.closeTag();
+            }
+        }
+        ++edge;
+    }
+    out.closeTag();
+}
+
+
+bool
+MSMeanData::loadIntervalState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
+    if (myMeasures.empty()) {
+        // not initialized (the interval begins after the loaded time)
+        return false;
+    }
+    bool ok = true;
+    const SUMOTime lastReset = attrs.get<SUMOTime>(SUMO_ATTR_TIME, getID().c_str(), ok) - offset;
+    if (lastReset + DELTA_T < myDumpBegin) {
+        // the intervals of this run start after the saved interval (e.g. begin defaults to the load time)
+        return false;
+    }
+    myInitTime = attrs.get<SUMOTime>(SUMO_ATTR_BEGIN, getID().c_str(), ok) - offset;
+    myLastResetTime = lastReset;
+    for (const std::vector<MeanDataValues*>& measures : myMeasures) {
+        for (MeanDataValues* const values : measures) {
+            values->setResetTime(myLastResetTime);
+        }
+    }
+    return true;
+}
+
+
+void
+MSMeanData::loadValueState(const SUMOSAXAttributes& attrs) {
+    bool ok = true;
+    const std::string edgeID = attrs.get<std::string>(SUMO_ATTR_ID, getID().c_str(), ok);
+    const MSEdge* const edge = MSEdge::dictionary(edgeID);
+    auto it = myEdgeIndex.find(edge);
+    if (it == myEdgeIndex.end()) {
+        return;
+    }
+    const int index = attrs.get<int>(SUMO_ATTR_INDEX, edgeID.c_str(), ok);
+    std::vector<MeanDataValues*>& measures = myMeasures[it->second];
+    if (index < 0 || index >= (int)measures.size()) {
+        throw ProcessError(TLF("Invalid index % for edge '%' of meandata '%' in loaded state.", index, edgeID, getID()));
+    }
+    measures[index]->setStateValues(attrs.get<std::vector<double> >(SUMO_ATTR_STATE, edgeID.c_str(), ok));
 }
 
 
