@@ -8,3 +8,6 @@ filter_bus
 # list person ids
 examples
 misleading_prefix
+
+# Validate errors and empty input
+input_status
