@@ -1,605 +1,662 @@
  Retrying in 1 seconds
 Fix follower's lane.
 Subscribe to leader.
-Time 2.0: Gap 'follower'->'leader' = 17.741 (headway=4.117)
-'follower' speed = 4.3090852151656645
-Time 3.0: Gap 'follower'->'leader' = 31.732 (headway=4.593)
-'follower' speed = 6.909085215165664
-Time 4.0: Gap 'follower'->'leader' = 43.123 (headway=4.535)
-'follower' speed = 9.509085215165664
-Time 5.0: Gap 'follower'->'leader' = 51.914 (headway=4.287)
-'follower' speed = 12.109085215165663
-Time 6.0: Gap 'follower'->'leader' = 58.105 (headway=3.950)
-'follower' speed = 14.709085215165663
-Time 7.0: Gap 'follower'->'leader' = 61.696 (headway=3.564)
-'follower' speed = 17.309085215165663
-Time 8.0: Gap 'follower'->'leader' = 63.137 (headway=3.321)
-'follower' speed = 19.0094511290994
-Time 9.0: Gap 'follower'->'leader' = 63.217 (headway=3.156)
-'follower' speed = 20.02967067745964
-Time 10.0: Gap 'follower'->'leader' = 62.481 (headway=3.027)
-'follower' speed = 20.641802406475787
-Time 11.0: Gap 'follower'->'leader' = 61.256 (headway=2.916)
-'follower' speed = 21.009081443885474
-Time 12.0: Gap 'follower'->'leader' = 59.737 (headway=2.814)
-'follower' speed = 21.229448866331285
-Time 13.0: Gap 'follower'->'leader' = 58.041 (headway=2.717)
-'follower' speed = 21.36166931979877
-Time 14.0: Gap 'follower'->'leader' = 56.240 (headway=2.623)
-'follower' speed = 21.441001591879264
-Time 15.0: Gap 'follower'->'leader' = 54.375 (headway=2.530)
-'follower' speed = 21.48860095512756
-Time 16.0: Gap 'follower'->'leader' = 52.472 (headway=2.439)
-'follower' speed = 21.517160573076538
-Time 17.0: Gap 'follower'->'leader' = 50.546 (headway=2.347)
-'follower' speed = 21.534296343845924
-Time 18.0: Gap 'follower'->'leader' = 48.607 (headway=2.256)
-'follower' speed = 21.544577806307554
-Time 19.0: Gap 'follower'->'leader' = 46.659 (headway=2.165)
-'follower' speed = 21.550746683784535
-Time 20.0: Gap 'follower'->'leader' = 44.707 (headway=2.074)
-'follower' speed = 21.554448010270722
-Time 21.0: Gap 'follower'->'leader' = 42.751 (headway=1.983)
-'follower' speed = 21.556668806162435
-Time 22.0: Gap 'follower'->'leader' = 40.794 (headway=1.892)
-'follower' speed = 21.55800128369746
-Time 23.0: Gap 'follower'->'leader' = 38.835 (headway=1.801)
-'follower' speed = 21.55880077021848
-Time 24.0: Gap 'follower'->'leader' = 36.876 (headway=1.710)
-'follower' speed = 21.55928046213109
-Time 25.0: Gap 'follower'->'leader' = 34.917 (headway=1.620)
-'follower' speed = 21.559568277278654
-Time 26.0: Gap 'follower'->'leader' = 32.957 (headway=1.529)
-'follower' speed = 21.559740966367194
-Time 27.0: Gap 'follower'->'leader' = 30.997 (headway=1.438)
-'follower' speed = 21.559844579820318
-Time 28.0: Gap 'follower'->'leader' = 29.063 (headway=1.351)
-'follower' speed = 21.509035271411207
-Time 29.0: Gap 'follower'->'leader' = 27.182 (headway=1.267)
-'follower' speed = 21.45389392142963
-Time 30.0: Gap 'follower'->'leader' = 25.358 (headway=1.185)
-'follower' speed = 21.39259462479356
-Time 31.0: Gap 'follower'->'leader' = 23.599 (headway=1.107)
-'follower' speed = 21.32585846543964
-Time 32.0: Gap 'follower'->'leader' = 21.909 (headway=1.031)
-'follower' speed = 21.254268505260498
-Time 33.0: Gap 'follower'->'leader' = 20.293 (headway=0.958)
-'follower' speed = 21.17840836550572
-Time 34.0: Gap 'follower'->'leader' = 18.951 (headway=0.915)
-'follower' speed = 20.704706596121397
-Time 35.0: Gap 'follower'->'leader' = 18.257 (headway=0.918)
-'follower' speed = 19.884046926544617
-Time 36.0: Gap 'follower'->'leader' = 18.325 (headway=0.956)
-'follower' speed = 19.178595444166028
-Time 37.0: Gap 'follower'->'leader' = 18.911 (headway=1.003)
-'follower' speed = 18.85101476020695
-Time 38.0: Gap 'follower'->'leader' = 19.639 (headway=1.040)
-'follower' speed = 18.891297360181806
-Time 39.0: Gap 'follower'->'leader' = 20.330 (headway=1.074)
-'follower' speed = 18.928459230272328
-Time 40.0: Gap 'follower'->'leader' = 20.982 (headway=1.106)
-'follower' speed = 18.96718384252595
-Time 41.0: Gap 'follower'->'leader' = 21.595 (headway=1.136)
-'follower' speed = 19.006961356315475
-Time 42.0: Gap 'follower'->'leader' = 22.167 (headway=1.164)
-'follower' speed = 19.047563098772674
-Time 43.0: Gap 'follower'->'leader' = 22.699 (headway=1.189)
-'follower' speed = 19.088754222823624
-Time 44.0: Gap 'follower'->'leader' = 23.190 (headway=1.212)
-'follower' speed = 19.130309572668097
-Time 45.0: Gap 'follower'->'leader' = 23.639 (headway=1.233)
-'follower' speed = 19.172013507492714
-Time 46.0: Gap 'follower'->'leader' = 24.046 (headway=1.251)
-'follower' speed = 19.21366048895257
-Time 47.0: Gap 'follower'->'leader' = 24.411 (headway=1.268)
-'follower' speed = 19.255055549109258
-Time 48.0: Gap 'follower'->'leader' = 24.736 (headway=1.282)
-'follower' speed = 19.296014686927332
-Time 49.0: Gap 'follower'->'leader' = 25.020 (headway=1.294)
-'follower' speed = 19.336365192692252
-Time 50.0: Gap 'follower'->'leader' = 25.264 (headway=1.304)
-'follower' speed = 19.375945902543712
-Time 51.0: Gap 'follower'->'leader' = 25.468 (headway=1.312)
-'follower' speed = 19.414607385410925
+Time 2.0: Gap 'follower'->'leader' = 12.860 (headway=1.397)
+'follower' speed = 9.20258483117694
+Time 3.0: Gap 'follower'->'leader' = 21.957 (headway=1.860)
+'follower' speed = 11.802584831176938
+Time 4.0: Gap 'follower'->'leader' = 28.496 (headway=1.990)
+'follower' speed = 14.319668632260237
+Time 5.0: Gap 'follower'->'leader' = 32.634 (headway=1.965)
+'follower' speed = 16.605246899815878
+Time 6.0: Gap 'follower'->'leader' = 34.961 (headway=1.949)
+'follower' speed = 17.941551719894417
+Time 7.0: Gap 'follower'->'leader' = 36.134 (headway=1.911)
+'follower' speed = 18.911032541744827
+Time 8.0: Gap 'follower'->'leader' = 36.479 (headway=1.861)
+'follower' speed = 19.599893979627613
+Time 9.0: Gap 'follower'->'leader' = 36.241 (headway=1.805)
+'follower' speed = 20.075569918846004
+Time 10.0: Gap 'follower'->'leader' = 35.608 (headway=1.746)
+'follower' speed = 20.39063239004394
+Time 11.0: Gap 'follower'->'leader' = 34.720 (headway=1.687)
+'follower' speed = 20.585909532918475
+Time 12.0: Gap 'follower'->'leader' = 33.680 (headway=1.628)
+'follower' speed = 20.692969555990906
+Time 13.0: Gap 'follower'->'leader' = 32.566 (headway=1.570)
+'follower' speed = 20.73609690587169
+Time 14.0: Gap 'follower'->'leader' = 31.431 (headway=1.516)
+'follower' speed = 20.733862108478963
+Time 15.0: Gap 'follower'->'leader' = 30.314 (headway=1.464)
+'follower' speed = 20.700366794411323
+Time 16.0: Gap 'follower'->'leader' = 29.240 (headway=1.416)
+'follower' speed = 20.64622934760472
+Time 17.0: Gap 'follower'->'leader' = 28.227 (headway=1.372)
+'follower' speed = 20.579363673549413
+Time 18.0: Gap 'follower'->'leader' = 27.285 (headway=1.331)
+'follower' speed = 20.50559316669585
+Time 19.0: Gap 'follower'->'leader' = 26.418 (headway=1.293)
+'follower' speed = 20.429133577969665
+Time 20.0: Gap 'follower'->'leader' = 25.627 (headway=1.259)
+'follower' speed = 20.3529717479563
+Time 21.0: Gap 'follower'->'leader' = 24.911 (headway=1.228)
+'follower' speed = 20.279161760524858
+Time 22.0: Gap 'follower'->'leader' = 24.266 (headway=1.201)
+'follower' speed = 20.209055727986886
+Time 23.0: Gap 'follower'->'leader' = 23.690 (headway=1.176)
+'follower' speed = 20.143482934482478
+Time 24.0: Gap 'follower'->'leader' = 23.177 (headway=1.154)
+'follower' speed = 20.082888271417357
+Time 25.0: Gap 'follower'->'leader' = 22.722 (headway=1.135)
+'follower' speed = 20.027438662127132
+Time 26.0: Gap 'follower'->'leader' = 22.320 (headway=1.117)
+'follower' speed = 19.97710438340794
+Time 27.0: Gap 'follower'->'leader' = 21.965 (headway=1.102)
+'follower' speed = 19.93172076118459
+Time 28.0: Gap 'follower'->'leader' = 21.654 (headway=1.089)
+'follower' speed = 19.891034575539226
+Time 29.0: Gap 'follower'->'leader' = 21.381 (headway=1.077)
+'follower' speed = 19.854738599549915
+Time 30.0: Gap 'follower'->'leader' = 21.142 (headway=1.067)
+'follower' speed = 19.822496970979994
+Time 31.0: Gap 'follower'->'leader' = 20.934 (headway=1.058)
+'follower' speed = 19.79396351889079
+Time 32.0: Gap 'follower'->'leader' = 20.753 (headway=1.050)
+'follower' speed = 19.768794709041945
+Time 33.0: Gap 'follower'->'leader' = 20.595 (headway=1.043)
+'follower' speed = 19.74665850865388
+Time 34.0: Gap 'follower'->'leader' = 20.458 (headway=1.037)
+'follower' speed = 19.72724018359793
+Time 35.0: Gap 'follower'->'leader' = 20.339 (headway=1.032)
+'follower' speed = 19.71024581400044
+Time 36.0: Gap 'follower'->'leader' = 20.236 (headway=1.027)
+'follower' speed = 19.695404135295522
+Time 37.0: Gap 'follower'->'leader' = 20.147 (headway=1.024)
+'follower' speed = 19.68246717108507
+Time 38.0: Gap 'follower'->'leader' = 20.071 (headway=1.020)
+'follower' speed = 19.671210013882867
+Time 39.0: Gap 'follower'->'leader' = 20.004 (headway=1.017)
+'follower' speed = 19.661430023633947
+Time 40.0: Gap 'follower'->'leader' = 19.947 (headway=1.015)
+'follower' speed = 19.65294564678133
+Time 41.0: Gap 'follower'->'leader' = 19.898 (headway=1.013)
+'follower' speed = 19.64559500659163
+Time 42.0: Gap 'follower'->'leader' = 19.855 (headway=1.011)
+'follower' speed = 19.639234375254745
+Time 43.0: Gap 'follower'->'leader' = 19.747 (headway=0.998)
+'follower' speed = 19.778069506119003
+Time 44.0: Gap 'follower'->'leader' = 19.628 (headway=0.998)
+'follower' speed = 19.65845333914735
+Time 45.0: Gap 'follower'->'leader' = 19.595 (headway=0.999)
+'follower' speed = 19.60894243597211
+Time 46.0: Gap 'follower'->'leader' = 19.592 (headway=1.000)
+'follower' speed = 19.59632249139985
+Time 47.0: Gap 'follower'->'leader' = 19.596 (headway=1.000)
+'follower' speed = 19.596255910788035
+Time 48.0: Gap 'follower'->'leader' = 19.599 (headway=1.000)
+'follower' speed = 19.598247701580622
+Time 49.0: Gap 'follower'->'leader' = 19.600 (headway=1.000)
+'follower' speed = 19.59946467429394
+Time 50.0: Gap 'follower'->'leader' = 19.600 (headway=1.000)
+'follower' speed = 19.59992748568053
+Time 51.0: Gap 'follower'->'leader' = 19.600 (headway=1.000)
+'follower' speed = 19.600038503228422
 ## Starting to open gap.
 (followerID, targetTimeHeadway, targetSpaceHeadway, duration, changeRate) = ('follower', 5.0, 0.0, 10.0, 0.25)
 maxDecel = 0.01
-Time 52.0: Gap 'follower'->'leader' = 25.635 (headway=1.318)
-'follower' speed = 19.452212064849764
+Time 52.0: Gap 'follower'->'leader' = 19.600 (headway=1.000)
+'follower' speed = 19.60003852180694
+Current/target headway: 1.000/5.0
+Time 53.0: Gap 'follower'->'leader' = 19.605 (headway=1.001)
+'follower' speed = 19.59003852180694
+Current/target headway: 1.001/5.0
+Time 54.0: Gap 'follower'->'leader' = 19.620 (headway=1.002)
+'follower' speed = 19.580038521806937
+Current/target headway: 1.002/5.0
+Time 55.0: Gap 'follower'->'leader' = 19.645 (headway=1.004)
+'follower' speed = 19.570038521806936
+Current/target headway: 1.004/5.0
+Time 56.0: Gap 'follower'->'leader' = 19.680 (headway=1.006)
+'follower' speed = 19.560038521806934
+Current/target headway: 1.006/5.0
+Time 57.0: Gap 'follower'->'leader' = 19.725 (headway=1.009)
+'follower' speed = 19.550038521806933
+Current/target headway: 1.009/5.0
+Time 58.0: Gap 'follower'->'leader' = 19.780 (headway=1.012)
+'follower' speed = 19.54003852180693
+Current/target headway: 1.012/5.0
+Time 59.0: Gap 'follower'->'leader' = 19.845 (headway=1.016)
+'follower' speed = 19.53003852180693
+Current/target headway: 1.016/5.0
+Time 60.0: Gap 'follower'->'leader' = 19.920 (headway=1.020)
+'follower' speed = 19.520038521806928
+Current/target headway: 1.020/5.0
+Time 61.0: Gap 'follower'->'leader' = 20.005 (headway=1.025)
+'follower' speed = 19.510038521806926
+Current/target headway: 1.025/5.0
+Time 62.0: Gap 'follower'->'leader' = 20.100 (headway=1.031)
+'follower' speed = 19.500038521806925
+Current/target headway: 1.031/5.0
+Time 63.0: Gap 'follower'->'leader' = 20.205 (headway=1.037)
+'follower' speed = 19.490038521806923
+Current/target headway: 1.037/5.0
+Time 64.0: Gap 'follower'->'leader' = 20.320 (headway=1.043)
+'follower' speed = 19.48003852180692
+Current/target headway: 1.043/5.0
+Time 65.0: Gap 'follower'->'leader' = 20.445 (headway=1.050)
+'follower' speed = 19.47003852180692
+Current/target headway: 1.050/5.0
+Time 66.0: Gap 'follower'->'leader' = 20.580 (headway=1.058)
+'follower' speed = 19.46003852180692
+Current/target headway: 1.058/5.0
+Time 67.0: Gap 'follower'->'leader' = 20.724 (headway=1.066)
+'follower' speed = 19.450038521806917
+Current/target headway: 1.066/5.0
+Time 68.0: Gap 'follower'->'leader' = 20.879 (headway=1.074)
+'follower' speed = 19.440038521806915
+Current/target headway: 1.074/5.0
+Time 69.0: Gap 'follower'->'leader' = 21.044 (headway=1.083)
+'follower' speed = 19.430038521806914
+Current/target headway: 1.083/5.0
+Time 70.0: Gap 'follower'->'leader' = 21.219 (headway=1.093)
+'follower' speed = 19.420038521806912
+Current/target headway: 1.093/5.0
+Time 71.0: Gap 'follower'->'leader' = 21.404 (headway=1.103)
+'follower' speed = 19.41003852180691
+Current/target headway: 1.103/5.0
+Time 72.0: Gap 'follower'->'leader' = 21.599 (headway=1.113)
+'follower' speed = 19.40003852180691
+Current/target headway: 1.113/5.0
+Time 73.0: Gap 'follower'->'leader' = 21.804 (headway=1.125)
+'follower' speed = 19.390038521806908
+Current/target headway: 1.125/5.0
+Time 74.0: Gap 'follower'->'leader' = 22.019 (headway=1.136)
+'follower' speed = 19.380038521806906
+Current/target headway: 1.136/5.0
+Time 75.0: Gap 'follower'->'leader' = 22.244 (headway=1.148)
+'follower' speed = 19.370038521806904
+Current/target headway: 1.148/5.0
+Time 76.0: Gap 'follower'->'leader' = 22.479 (headway=1.161)
+'follower' speed = 19.360038521806903
+Current/target headway: 1.161/5.0
+Time 77.0: Gap 'follower'->'leader' = 22.724 (headway=1.174)
+'follower' speed = 19.3500385218069
+Current/target headway: 1.174/5.0
+Time 78.0: Gap 'follower'->'leader' = 22.979 (headway=1.188)
+'follower' speed = 19.3400385218069
+Current/target headway: 1.188/5.0
+Time 79.0: Gap 'follower'->'leader' = 23.244 (headway=1.202)
+'follower' speed = 19.330038521806898
+Current/target headway: 1.202/5.0
+Time 80.0: Gap 'follower'->'leader' = 23.519 (headway=1.217)
+'follower' speed = 19.320038521806897
+Current/target headway: 1.217/5.0
+Time 81.0: Gap 'follower'->'leader' = 23.804 (headway=1.233)
+'follower' speed = 19.310038521806895
+Current/target headway: 1.233/5.0
+Time 82.0: Gap 'follower'->'leader' = 24.099 (headway=1.249)
+'follower' speed = 19.300038521806893
+Current/target headway: 1.249/5.0
+Time 83.0: Gap 'follower'->'leader' = 24.404 (headway=1.265)
+'follower' speed = 19.290038521806892
+Current/target headway: 1.265/5.0
+Time 84.0: Gap 'follower'->'leader' = 24.719 (headway=1.282)
+'follower' speed = 19.28003852180689
+Current/target headway: 1.282/5.0
+Time 85.0: Gap 'follower'->'leader' = 25.044 (headway=1.300)
+'follower' speed = 19.27003852180689
+Current/target headway: 1.300/5.0
+Time 86.0: Gap 'follower'->'leader' = 25.379 (headway=1.318)
+'follower' speed = 19.260038521806887
 Current/target headway: 1.318/5.0
-Time 53.0: Gap 'follower'->'leader' = 25.788 (headway=1.326)
-'follower' speed = 19.442212064849762
-Current/target headway: 1.326/5.0
-Time 54.0: Gap 'follower'->'leader' = 25.950 (headway=1.335)
-'follower' speed = 19.43221206484976
-Current/target headway: 1.335/5.0
-Time 55.0: Gap 'follower'->'leader' = 26.123 (headway=1.345)
-'follower' speed = 19.42221206484976
-Current/target headway: 1.345/5.0
-Time 56.0: Gap 'follower'->'leader' = 26.306 (headway=1.355)
-'follower' speed = 19.412212064849758
+Time 87.0: Gap 'follower'->'leader' = 25.724 (headway=1.336)
+'follower' speed = 19.250038521806886
+Current/target headway: 1.336/5.0
+Time 88.0: Gap 'follower'->'leader' = 26.079 (headway=1.355)
+'follower' speed = 19.240038521806884
 Current/target headway: 1.355/5.0
-Time 57.0: Gap 'follower'->'leader' = 26.499 (headway=1.366)
-'follower' speed = 19.402212064849756
-Current/target headway: 1.366/5.0
-Time 58.0: Gap 'follower'->'leader' = 26.702 (headway=1.377)
-'follower' speed = 19.392212064849755
-Current/target headway: 1.377/5.0
-Time 59.0: Gap 'follower'->'leader' = 26.914 (headway=1.389)
-'follower' speed = 19.382212064849753
-Current/target headway: 1.389/5.0
-Time 60.0: Gap 'follower'->'leader' = 27.137 (headway=1.401)
-'follower' speed = 19.37221206484975
-Current/target headway: 1.401/5.0
-Time 61.0: Gap 'follower'->'leader' = 27.370 (headway=1.414)
-'follower' speed = 19.36221206484975
-Current/target headway: 1.414/5.0
-Time 62.0: Gap 'follower'->'leader' = 27.613 (headway=1.427)
-'follower' speed = 19.35221206484975
-Current/target headway: 1.427/5.0
-Time 63.0: Gap 'follower'->'leader' = 27.865 (headway=1.441)
-'follower' speed = 19.342212064849747
-Current/target headway: 1.441/5.0
-Time 64.0: Gap 'follower'->'leader' = 28.128 (headway=1.455)
-'follower' speed = 19.332212064849745
-Current/target headway: 1.455/5.0
-Time 65.0: Gap 'follower'->'leader' = 28.401 (headway=1.470)
-'follower' speed = 19.322212064849744
-Current/target headway: 1.470/5.0
-Time 66.0: Gap 'follower'->'leader' = 28.684 (headway=1.485)
-'follower' speed = 19.312212064849742
-Current/target headway: 1.485/5.0
-Time 67.0: Gap 'follower'->'leader' = 28.977 (headway=1.501)
-'follower' speed = 19.30221206484974
-Current/target headway: 1.501/5.0
-Time 68.0: Gap 'follower'->'leader' = 29.279 (headway=1.518)
-'follower' speed = 19.29221206484974
-Current/target headway: 1.518/5.0
-Time 69.0: Gap 'follower'->'leader' = 29.592 (headway=1.535)
-'follower' speed = 19.282212064849737
-Current/target headway: 1.535/5.0
-Time 70.0: Gap 'follower'->'leader' = 29.915 (headway=1.552)
-'follower' speed = 19.272212064849736
+Time 89.0: Gap 'follower'->'leader' = 26.444 (headway=1.375)
+'follower' speed = 19.230038521806883
+Current/target headway: 1.375/5.0
+Time 90.0: Gap 'follower'->'leader' = 26.819 (headway=1.395)
+'follower' speed = 19.22003852180688
+Current/target headway: 1.395/5.0
+Time 91.0: Gap 'follower'->'leader' = 27.204 (headway=1.416)
+'follower' speed = 19.21003852180688
+Current/target headway: 1.416/5.0
+Time 92.0: Gap 'follower'->'leader' = 27.599 (headway=1.437)
+'follower' speed = 19.200038521806878
+Current/target headway: 1.437/5.0
+Time 93.0: Gap 'follower'->'leader' = 28.003 (headway=1.459)
+'follower' speed = 19.190038521806876
+Current/target headway: 1.459/5.0
+Time 94.0: Gap 'follower'->'leader' = 28.418 (headway=1.482)
+'follower' speed = 19.180038521806875
+Current/target headway: 1.482/5.0
+Time 95.0: Gap 'follower'->'leader' = 28.843 (headway=1.505)
+'follower' speed = 19.170038521806873
+Current/target headway: 1.505/5.0
+Time 96.0: Gap 'follower'->'leader' = 29.278 (headway=1.528)
+'follower' speed = 19.16003852180687
+Current/target headway: 1.528/5.0
+Time 97.0: Gap 'follower'->'leader' = 29.723 (headway=1.552)
+'follower' speed = 19.15003852180687
 Current/target headway: 1.552/5.0
-Time 71.0: Gap 'follower'->'leader' = 30.248 (headway=1.570)
-'follower' speed = 19.262212064849734
-Current/target headway: 1.570/5.0
-Time 72.0: Gap 'follower'->'leader' = 30.591 (headway=1.589)
-'follower' speed = 19.252212064849733
-Current/target headway: 1.589/5.0
-Time 73.0: Gap 'follower'->'leader' = 30.943 (headway=1.608)
-'follower' speed = 19.24221206484973
-Current/target headway: 1.608/5.0
-Time 74.0: Gap 'follower'->'leader' = 31.306 (headway=1.628)
-'follower' speed = 19.23221206484973
+Time 98.0: Gap 'follower'->'leader' = 30.178 (headway=1.577)
+'follower' speed = 19.14003852180687
+Current/target headway: 1.577/5.0
+Time 99.0: Gap 'follower'->'leader' = 30.643 (headway=1.602)
+'follower' speed = 19.130038521806867
+Current/target headway: 1.602/5.0
+Time 100.0: Gap 'follower'->'leader' = 31.118 (headway=1.628)
+'follower' speed = 19.120038521806865
 Current/target headway: 1.628/5.0
-Time 75.0: Gap 'follower'->'leader' = 31.679 (headway=1.648)
-'follower' speed = 19.222212064849728
-Current/target headway: 1.648/5.0
-Time 76.0: Gap 'follower'->'leader' = 32.062 (headway=1.669)
-'follower' speed = 19.212212064849727
-Current/target headway: 1.669/5.0
-Time 77.0: Gap 'follower'->'leader' = 32.455 (headway=1.690)
-'follower' speed = 19.202212064849725
-Current/target headway: 1.690/5.0
-Time 78.0: Gap 'follower'->'leader' = 32.857 (headway=1.712)
-'follower' speed = 19.192212064849723
-Current/target headway: 1.712/5.0
-Time 79.0: Gap 'follower'->'leader' = 33.270 (headway=1.734)
-'follower' speed = 19.182212064849722
-Current/target headway: 1.734/5.0
-Time 80.0: Gap 'follower'->'leader' = 33.693 (headway=1.757)
-'follower' speed = 19.17221206484972
-Current/target headway: 1.757/5.0
-Time 81.0: Gap 'follower'->'leader' = 34.126 (headway=1.781)
-'follower' speed = 19.16221206484972
-Current/target headway: 1.781/5.0
-Time 82.0: Gap 'follower'->'leader' = 34.568 (headway=1.805)
-'follower' speed = 19.152212064849717
-Current/target headway: 1.805/5.0
-Time 83.0: Gap 'follower'->'leader' = 35.021 (headway=1.830)
-'follower' speed = 19.142212064849716
-Current/target headway: 1.830/5.0
-Time 84.0: Gap 'follower'->'leader' = 35.484 (headway=1.855)
-'follower' speed = 19.132212064849714
-Current/target headway: 1.855/5.0
-Time 85.0: Gap 'follower'->'leader' = 35.957 (headway=1.880)
-'follower' speed = 19.122212064849712
-Current/target headway: 1.880/5.0
-Time 86.0: Gap 'follower'->'leader' = 36.440 (headway=1.907)
-'follower' speed = 19.11221206484971
-Current/target headway: 1.907/5.0
-Time 87.0: Gap 'follower'->'leader' = 36.932 (headway=1.933)
-'follower' speed = 19.10221206484971
-Current/target headway: 1.933/5.0
-Time 88.0: Gap 'follower'->'leader' = 37.435 (headway=1.961)
-'follower' speed = 19.092212064849708
-Current/target headway: 1.961/5.0
-Time 89.0: Gap 'follower'->'leader' = 37.948 (headway=1.989)
-'follower' speed = 19.082212064849706
-Current/target headway: 1.989/5.0
-Time 90.0: Gap 'follower'->'leader' = 38.471 (headway=2.017)
-'follower' speed = 19.072212064849705
-Current/target headway: 2.017/5.0
-Time 91.0: Gap 'follower'->'leader' = 39.004 (headway=2.046)
-'follower' speed = 19.062212064849703
-Current/target headway: 2.046/5.0
-Time 92.0: Gap 'follower'->'leader' = 39.546 (headway=2.076)
-'follower' speed = 19.0522120648497
-Current/target headway: 2.076/5.0
-Time 93.0: Gap 'follower'->'leader' = 40.099 (headway=2.106)
-'follower' speed = 19.0422120648497
-Current/target headway: 2.106/5.0
-Time 94.0: Gap 'follower'->'leader' = 40.662 (headway=2.136)
-'follower' speed = 19.0322120648497
-Current/target headway: 2.136/5.0
-Time 95.0: Gap 'follower'->'leader' = 41.235 (headway=2.168)
-'follower' speed = 19.022212064849697
-Current/target headway: 2.168/5.0
-Time 96.0: Gap 'follower'->'leader' = 41.817 (headway=2.200)
-'follower' speed = 19.012212064849695
-Current/target headway: 2.200/5.0
-Time 97.0: Gap 'follower'->'leader' = 42.410 (headway=2.232)
-'follower' speed = 19.002212064849694
-Current/target headway: 2.232/5.0
-Time 98.0: Gap 'follower'->'leader' = 43.013 (headway=2.265)
-'follower' speed = 18.992212064849692
-Current/target headway: 2.265/5.0
-Time 99.0: Gap 'follower'->'leader' = 43.626 (headway=2.298)
-'follower' speed = 18.98221206484969
-Current/target headway: 2.298/5.0
-Time 100.0: Gap 'follower'->'leader' = 44.249 (headway=2.332)
-'follower' speed = 18.97221206484969
-Current/target headway: 2.332/5.0
-Time 101.0: Gap 'follower'->'leader' = 44.881 (headway=2.367)
-'follower' speed = 18.962212064849687
-Current/target headway: 2.367/5.0
-Time 102.0: Gap 'follower'->'leader' = 45.524 (headway=2.402)
-'follower' speed = 18.952212064849686
-Current/target headway: 2.402/5.0
-Time 103.0: Gap 'follower'->'leader' = 46.177 (headway=2.438)
-'follower' speed = 18.942212064849684
-Current/target headway: 2.438/5.0
-Time 104.0: Gap 'follower'->'leader' = 46.840 (headway=2.474)
-'follower' speed = 18.932212064849683
-Current/target headway: 2.474/5.0
-Time 105.0: Gap 'follower'->'leader' = 47.513 (headway=2.511)
-'follower' speed = 18.92221206484968
-Current/target headway: 2.511/5.0
-Time 106.0: Gap 'follower'->'leader' = 48.195 (headway=2.548)
-'follower' speed = 18.91221206484968
-Current/target headway: 2.548/5.0
-Time 107.0: Gap 'follower'->'leader' = 48.888 (headway=2.586)
-'follower' speed = 18.902212064849678
-Current/target headway: 2.586/5.0
-Time 108.0: Gap 'follower'->'leader' = 49.591 (headway=2.625)
-'follower' speed = 18.892212064849677
-Current/target headway: 2.625/5.0
-Time 109.0: Gap 'follower'->'leader' = 50.304 (headway=2.664)
-'follower' speed = 18.882212064849675
-Current/target headway: 2.664/5.0
-Time 110.0: Gap 'follower'->'leader' = 51.027 (headway=2.704)
-'follower' speed = 18.872212064849673
-Current/target headway: 2.704/5.0
-Time 111.0: Gap 'follower'->'leader' = 51.759 (headway=2.744)
-'follower' speed = 18.862212064849672
-Current/target headway: 2.744/5.0
-Time 112.0: Gap 'follower'->'leader' = 52.502 (headway=2.785)
-'follower' speed = 18.85221206484967
-Current/target headway: 2.785/5.0
-Time 113.0: Gap 'follower'->'leader' = 53.255 (headway=2.826)
-'follower' speed = 18.84221206484967
-Current/target headway: 2.826/5.0
-Time 114.0: Gap 'follower'->'leader' = 54.018 (headway=2.868)
-'follower' speed = 18.832212064849667
-Current/target headway: 2.868/5.0
-Time 115.0: Gap 'follower'->'leader' = 54.790 (headway=2.911)
-'follower' speed = 18.822212064849666
-Current/target headway: 2.911/5.0
-Time 116.0: Gap 'follower'->'leader' = 55.573 (headway=2.954)
-'follower' speed = 18.812212064849664
-Current/target headway: 2.954/5.0
-Time 117.0: Gap 'follower'->'leader' = 56.366 (headway=2.998)
-'follower' speed = 18.802212064849662
-Current/target headway: 2.998/5.0
-Time 118.0: Gap 'follower'->'leader' = 57.169 (headway=3.042)
-'follower' speed = 18.79221206484966
-Current/target headway: 3.042/5.0
-Time 119.0: Gap 'follower'->'leader' = 57.982 (headway=3.087)
-'follower' speed = 18.78221206484966
-Current/target headway: 3.087/5.0
-Time 120.0: Gap 'follower'->'leader' = 58.804 (headway=3.133)
-'follower' speed = 18.772212064849658
-Current/target headway: 3.133/5.0
-Time 121.0: Gap 'follower'->'leader' = 59.637 (headway=3.179)
-'follower' speed = 18.762212064849656
-Current/target headway: 3.179/5.0
-Time 122.0: Gap 'follower'->'leader' = 60.480 (headway=3.225)
-'follower' speed = 18.752212064849655
-Current/target headway: 3.225/5.0
-Time 123.0: Gap 'follower'->'leader' = 61.333 (headway=3.272)
-'follower' speed = 18.742212064849653
-Current/target headway: 3.272/5.0
-Time 124.0: Gap 'follower'->'leader' = 62.196 (headway=3.320)
-'follower' speed = 18.73221206484965
-Current/target headway: 3.320/5.0
-Time 125.0: Gap 'follower'->'leader' = 63.068 (headway=3.369)
-'follower' speed = 18.72221206484965
-Current/target headway: 3.369/5.0
-Time 126.0: Gap 'follower'->'leader' = 63.951 (headway=3.418)
-'follower' speed = 18.71221206484965
+Time 101.0: Gap 'follower'->'leader' = 31.603 (headway=1.654)
+'follower' speed = 19.110038521806864
+Current/target headway: 1.654/5.0
+Time 102.0: Gap 'follower'->'leader' = 32.098 (headway=1.681)
+'follower' speed = 19.100038521806862
+Current/target headway: 1.681/5.0
+Time 103.0: Gap 'follower'->'leader' = 32.603 (headway=1.708)
+'follower' speed = 19.09003852180686
+Current/target headway: 1.708/5.0
+Time 104.0: Gap 'follower'->'leader' = 33.118 (headway=1.736)
+'follower' speed = 19.08003852180686
+Current/target headway: 1.736/5.0
+Time 105.0: Gap 'follower'->'leader' = 33.643 (headway=1.764)
+'follower' speed = 19.070038521806858
+Current/target headway: 1.764/5.0
+Time 106.0: Gap 'follower'->'leader' = 34.178 (headway=1.793)
+'follower' speed = 19.060038521806856
+Current/target headway: 1.793/5.0
+Time 107.0: Gap 'follower'->'leader' = 34.723 (headway=1.823)
+'follower' speed = 19.050038521806854
+Current/target headway: 1.823/5.0
+Time 108.0: Gap 'follower'->'leader' = 35.278 (headway=1.853)
+'follower' speed = 19.040038521806853
+Current/target headway: 1.853/5.0
+Time 109.0: Gap 'follower'->'leader' = 35.843 (headway=1.883)
+'follower' speed = 19.03003852180685
+Current/target headway: 1.883/5.0
+Time 110.0: Gap 'follower'->'leader' = 36.418 (headway=1.915)
+'follower' speed = 19.02003852180685
+Current/target headway: 1.915/5.0
+Time 111.0: Gap 'follower'->'leader' = 37.003 (headway=1.946)
+'follower' speed = 19.010038521806848
+Current/target headway: 1.946/5.0
+Time 112.0: Gap 'follower'->'leader' = 37.598 (headway=1.979)
+'follower' speed = 19.000038521806847
+Current/target headway: 1.979/5.0
+Time 113.0: Gap 'follower'->'leader' = 38.203 (headway=2.012)
+'follower' speed = 18.990038521806845
+Current/target headway: 2.012/5.0
+Time 114.0: Gap 'follower'->'leader' = 38.818 (headway=2.045)
+'follower' speed = 18.980038521806843
+Current/target headway: 2.045/5.0
+Time 115.0: Gap 'follower'->'leader' = 39.443 (headway=2.079)
+'follower' speed = 18.970038521806842
+Current/target headway: 2.079/5.0
+Time 116.0: Gap 'follower'->'leader' = 40.078 (headway=2.114)
+'follower' speed = 18.96003852180684
+Current/target headway: 2.114/5.0
+Time 117.0: Gap 'follower'->'leader' = 40.723 (headway=2.149)
+'follower' speed = 18.95003852180684
+Current/target headway: 2.149/5.0
+Time 118.0: Gap 'follower'->'leader' = 41.378 (headway=2.185)
+'follower' speed = 18.940038521806837
+Current/target headway: 2.185/5.0
+Time 119.0: Gap 'follower'->'leader' = 42.042 (headway=2.221)
+'follower' speed = 18.930038521806836
+Current/target headway: 2.221/5.0
+Time 120.0: Gap 'follower'->'leader' = 42.717 (headway=2.258)
+'follower' speed = 18.920038521806834
+Current/target headway: 2.258/5.0
+Time 121.0: Gap 'follower'->'leader' = 43.402 (headway=2.295)
+'follower' speed = 18.910038521806833
+Current/target headway: 2.295/5.0
+Time 122.0: Gap 'follower'->'leader' = 44.097 (headway=2.333)
+'follower' speed = 18.90003852180683
+Current/target headway: 2.333/5.0
+Time 123.0: Gap 'follower'->'leader' = 44.802 (headway=2.372)
+'follower' speed = 18.89003852180683
+Current/target headway: 2.372/5.0
+Time 124.0: Gap 'follower'->'leader' = 45.517 (headway=2.411)
+'follower' speed = 18.880038521806828
+Current/target headway: 2.411/5.0
+Time 125.0: Gap 'follower'->'leader' = 46.242 (headway=2.451)
+'follower' speed = 18.870038521806826
+Current/target headway: 2.451/5.0
+Time 126.0: Gap 'follower'->'leader' = 46.977 (headway=2.491)
+'follower' speed = 18.860038521806825
+Current/target headway: 2.491/5.0
+Time 127.0: Gap 'follower'->'leader' = 47.722 (headway=2.532)
+'follower' speed = 18.850038521806823
+Current/target headway: 2.532/5.0
+Time 128.0: Gap 'follower'->'leader' = 48.477 (headway=2.573)
+'follower' speed = 18.84003852180682
+Current/target headway: 2.573/5.0
+Time 129.0: Gap 'follower'->'leader' = 49.242 (headway=2.615)
+'follower' speed = 18.83003852180682
+Current/target headway: 2.615/5.0
+Time 130.0: Gap 'follower'->'leader' = 50.017 (headway=2.658)
+'follower' speed = 18.82003852180682
+Current/target headway: 2.658/5.0
+Time 131.0: Gap 'follower'->'leader' = 50.802 (headway=2.701)
+'follower' speed = 18.810038521806817
+Current/target headway: 2.701/5.0
+Time 132.0: Gap 'follower'->'leader' = 51.597 (headway=2.745)
+'follower' speed = 18.800038521806815
+Current/target headway: 2.745/5.0
+Time 133.0: Gap 'follower'->'leader' = 52.402 (headway=2.789)
+'follower' speed = 18.790038521806814
+Current/target headway: 2.789/5.0
+Time 134.0: Gap 'follower'->'leader' = 53.217 (headway=2.834)
+'follower' speed = 18.780038521806812
+Current/target headway: 2.834/5.0
+Time 135.0: Gap 'follower'->'leader' = 54.042 (headway=2.879)
+'follower' speed = 18.77003852180681
+Current/target headway: 2.879/5.0
+Time 136.0: Gap 'follower'->'leader' = 54.877 (headway=2.925)
+'follower' speed = 18.76003852180681
+Current/target headway: 2.925/5.0
+Time 137.0: Gap 'follower'->'leader' = 55.722 (headway=2.972)
+'follower' speed = 18.750038521806808
+Current/target headway: 2.972/5.0
+Time 138.0: Gap 'follower'->'leader' = 56.577 (headway=3.019)
+'follower' speed = 18.740038521806806
+Current/target headway: 3.019/5.0
+Time 139.0: Gap 'follower'->'leader' = 57.442 (headway=3.067)
+'follower' speed = 18.730038521806804
+Current/target headway: 3.067/5.0
+Time 140.0: Gap 'follower'->'leader' = 58.317 (headway=3.115)
+'follower' speed = 18.720038521806803
+Current/target headway: 3.115/5.0
+Time 141.0: Gap 'follower'->'leader' = 59.202 (headway=3.164)
+'follower' speed = 18.7100385218068
+Current/target headway: 3.164/5.0
+Time 142.0: Gap 'follower'->'leader' = 60.097 (headway=3.214)
+'follower' speed = 18.7000385218068
+Current/target headway: 3.214/5.0
+Time 143.0: Gap 'follower'->'leader' = 61.002 (headway=3.264)
+'follower' speed = 18.690038521806798
+Current/target headway: 3.264/5.0
+Time 144.0: Gap 'follower'->'leader' = 61.917 (headway=3.315)
+'follower' speed = 18.680038521806797
+Current/target headway: 3.315/5.0
+Time 145.0: Gap 'follower'->'leader' = 62.841 (headway=3.366)
+'follower' speed = 18.670038521806795
+Current/target headway: 3.366/5.0
+Time 146.0: Gap 'follower'->'leader' = 63.776 (headway=3.418)
+'follower' speed = 18.660038521806793
 Current/target headway: 3.418/5.0
-Time 127.0: Gap 'follower'->'leader' = 64.844 (headway=3.467)
-'follower' speed = 18.702212064849647
-Current/target headway: 3.467/5.0
-Time 128.0: Gap 'follower'->'leader' = 65.747 (headway=3.517)
-'follower' speed = 18.692212064849645
-Current/target headway: 3.517/5.0
-Time 129.0: Gap 'follower'->'leader' = 66.659 (headway=3.568)
-'follower' speed = 18.682212064849644
-Current/target headway: 3.568/5.0
-Time 130.0: Gap 'follower'->'leader' = 67.582 (headway=3.619)
-'follower' speed = 18.672212064849642
-Current/target headway: 3.619/5.0
-Time 131.0: Gap 'follower'->'leader' = 68.515 (headway=3.671)
-'follower' speed = 18.66221206484964
-Current/target headway: 3.671/5.0
-Time 132.0: Gap 'follower'->'leader' = 69.458 (headway=3.724)
-'follower' speed = 18.65221206484964
-Current/target headway: 3.724/5.0
-Time 133.0: Gap 'follower'->'leader' = 70.411 (headway=3.777)
-'follower' speed = 18.642212064849637
-Current/target headway: 3.777/5.0
-Time 134.0: Gap 'follower'->'leader' = 71.373 (headway=3.831)
-'follower' speed = 18.632212064849636
-Current/target headway: 3.831/5.0
-Time 135.0: Gap 'follower'->'leader' = 72.346 (headway=3.885)
-'follower' speed = 18.622212064849634
-Current/target headway: 3.885/5.0
-Time 136.0: Gap 'follower'->'leader' = 73.329 (headway=3.940)
-'follower' speed = 18.612212064849633
-Current/target headway: 3.940/5.0
-Time 137.0: Gap 'follower'->'leader' = 74.322 (headway=3.995)
-'follower' speed = 18.60221206484963
-Current/target headway: 3.995/5.0
-Time 138.0: Gap 'follower'->'leader' = 75.325 (headway=4.051)
-'follower' speed = 18.59221206484963
-Current/target headway: 4.051/5.0
-Time 139.0: Gap 'follower'->'leader' = 76.337 (headway=4.108)
-'follower' speed = 18.582212064849628
-Current/target headway: 4.108/5.0
-Time 140.0: Gap 'follower'->'leader' = 77.360 (headway=4.165)
-'follower' speed = 18.572212064849627
-Current/target headway: 4.165/5.0
-Time 141.0: Gap 'follower'->'leader' = 78.393 (headway=4.223)
-'follower' speed = 18.562212064849625
-Current/target headway: 4.223/5.0
-Time 142.0: Gap 'follower'->'leader' = 79.436 (headway=4.282)
-'follower' speed = 18.552212064849623
-Current/target headway: 4.282/5.0
-Time 143.0: Gap 'follower'->'leader' = 80.489 (headway=4.341)
-'follower' speed = 18.542212064849622
-Current/target headway: 4.341/5.0
-Time 144.0: Gap 'follower'->'leader' = 81.551 (headway=4.401)
-'follower' speed = 18.53221206484962
-Current/target headway: 4.401/5.0
-Time 145.0: Gap 'follower'->'leader' = 82.624 (headway=4.461)
-'follower' speed = 18.52221206484962
-Current/target headway: 4.461/5.0
-Time 146.0: Gap 'follower'->'leader' = 83.707 (headway=4.522)
-'follower' speed = 18.512212064849617
-Current/target headway: 4.522/5.0
-Time 147.0: Gap 'follower'->'leader' = 84.800 (headway=4.583)
-'follower' speed = 18.502212064849616
-Current/target headway: 4.583/5.0
-Time 148.0: Gap 'follower'->'leader' = 85.902 (headway=4.645)
-'follower' speed = 18.492212064849614
-Current/target headway: 4.645/5.0
-Time 149.0: Gap 'follower'->'leader' = 87.015 (headway=4.708)
-'follower' speed = 18.482212064849612
-Current/target headway: 4.708/5.0
-Time 150.0: Gap 'follower'->'leader' = 88.138 (headway=4.771)
-'follower' speed = 18.47221206484961
-Current/target headway: 4.771/5.0
-Time 151.0: Gap 'follower'->'leader' = 89.271 (headway=4.835)
-'follower' speed = 18.46221206484961
-Current/target headway: 4.835/5.0
-Time 152.0: Gap 'follower'->'leader' = 90.414 (headway=4.900)
-'follower' speed = 18.452212064849608
-Current/target headway: 4.900/5.0
-Time 153.0: Gap 'follower'->'leader' = 91.566 (headway=4.965)
-'follower' speed = 18.442212064849606
-Current/target headway: 4.965/5.0
-Time 154.0: Gap 'follower'->'leader' = 92.729 (headway=5.031)
-'follower' speed = 18.432212064849605
-Current/target headway: 5.031/5.0
+Time 147.0: Gap 'follower'->'leader' = 64.721 (headway=3.470)
+'follower' speed = 18.650038521806792
+Current/target headway: 3.470/5.0
+Time 148.0: Gap 'follower'->'leader' = 65.676 (headway=3.523)
+'follower' speed = 18.64003852180679
+Current/target headway: 3.523/5.0
+Time 149.0: Gap 'follower'->'leader' = 66.641 (headway=3.577)
+'follower' speed = 18.63003852180679
+Current/target headway: 3.577/5.0
+Time 150.0: Gap 'follower'->'leader' = 67.616 (headway=3.631)
+'follower' speed = 18.620038521806787
+Current/target headway: 3.631/5.0
+Time 151.0: Gap 'follower'->'leader' = 68.601 (headway=3.686)
+'follower' speed = 18.610038521806786
+Current/target headway: 3.686/5.0
+Time 152.0: Gap 'follower'->'leader' = 69.596 (headway=3.742)
+'follower' speed = 18.600038521806784
+Current/target headway: 3.742/5.0
+Time 153.0: Gap 'follower'->'leader' = 70.601 (headway=3.798)
+'follower' speed = 18.590038521806783
+Current/target headway: 3.798/5.0
+Time 154.0: Gap 'follower'->'leader' = 71.616 (headway=3.854)
+'follower' speed = 18.58003852180678
+Current/target headway: 3.854/5.0
+Time 155.0: Gap 'follower'->'leader' = 72.641 (headway=3.912)
+'follower' speed = 18.57003852180678
+Current/target headway: 3.912/5.0
+Time 156.0: Gap 'follower'->'leader' = 73.676 (headway=3.970)
+'follower' speed = 18.560038521806778
+Current/target headway: 3.970/5.0
+Time 157.0: Gap 'follower'->'leader' = 74.721 (headway=4.028)
+'follower' speed = 18.550038521806776
+Current/target headway: 4.028/5.0
+Time 158.0: Gap 'follower'->'leader' = 75.776 (headway=4.087)
+'follower' speed = 18.540038521806775
+Current/target headway: 4.087/5.0
+Time 159.0: Gap 'follower'->'leader' = 76.841 (headway=4.147)
+'follower' speed = 18.530038521806773
+Current/target headway: 4.147/5.0
+Time 160.0: Gap 'follower'->'leader' = 77.916 (headway=4.207)
+'follower' speed = 18.52003852180677
+Current/target headway: 4.207/5.0
+Time 161.0: Gap 'follower'->'leader' = 79.001 (headway=4.268)
+'follower' speed = 18.51003852180677
+Current/target headway: 4.268/5.0
+Time 162.0: Gap 'follower'->'leader' = 80.096 (headway=4.329)
+'follower' speed = 18.50003852180677
+Current/target headway: 4.329/5.0
+Time 163.0: Gap 'follower'->'leader' = 81.201 (headway=4.392)
+'follower' speed = 18.490038521806767
+Current/target headway: 4.392/5.0
+Time 164.0: Gap 'follower'->'leader' = 82.316 (headway=4.454)
+'follower' speed = 18.480038521806765
+Current/target headway: 4.454/5.0
+Time 165.0: Gap 'follower'->'leader' = 83.441 (headway=4.518)
+'follower' speed = 18.470038521806764
+Current/target headway: 4.518/5.0
+Time 166.0: Gap 'follower'->'leader' = 84.576 (headway=4.582)
+'follower' speed = 18.460038521806762
+Current/target headway: 4.582/5.0
+Time 167.0: Gap 'follower'->'leader' = 85.721 (headway=4.646)
+'follower' speed = 18.45003852180676
+Current/target headway: 4.646/5.0
+Time 168.0: Gap 'follower'->'leader' = 86.876 (headway=4.711)
+'follower' speed = 18.44003852180676
+Current/target headway: 4.711/5.0
+Time 169.0: Gap 'follower'->'leader' = 88.041 (headway=4.777)
+'follower' speed = 18.430038521806758
+Current/target headway: 4.777/5.0
+Time 170.0: Gap 'follower'->'leader' = 89.216 (headway=4.843)
+'follower' speed = 18.420038521806756
+Current/target headway: 4.843/5.0
+Time 171.0: Gap 'follower'->'leader' = 90.400 (headway=4.910)
+'follower' speed = 18.410038521806754
+Current/target headway: 4.910/5.0
+Time 172.0: Gap 'follower'->'leader' = 91.595 (headway=4.978)
+'follower' speed = 18.400038521806753
+Current/target headway: 4.978/5.0
+Time 173.0: Gap 'follower'->'leader' = 92.725 (headway=5.001)
+'follower' speed = 18.540992529546102
+Current/target headway: 5.001/5.0
 ## Target Headway attained.
 Remaining: 9.0
-Time 155.0: Gap 'follower'->'leader' = 93.865 (headway=5.075)
-'follower' speed = 18.495942118066704
-Current/target headway: 5.075/5.0
+Time 174.0: Gap 'follower'->'leader' = 93.690 (headway=5.003)
+'follower' speed = 18.728428435853605
+Current/target headway: 5.003/5.0
 Remaining: 8.0
-Time 156.0: Gap 'follower'->'leader' = 94.946 (headway=5.121)
-'follower' speed = 18.542139518530956
-Current/target headway: 5.121/5.0
+Time 175.0: Gap 'follower'->'leader' = 94.482 (headway=5.002)
+'follower' speed = 18.887886890834306
+Current/target headway: 5.002/5.0
 Remaining: 7.0
-Time 157.0: Gap 'follower'->'leader' = 95.400 (headway=4.831)
-'follower' speed = 19.749283711118576
-Current/target headway: 4.831/5.0
+Time 176.0: Gap 'follower'->'leader' = 95.129 (headway=5.002)
+'follower' speed = 19.01872056770705
+Current/target headway: 5.002/5.0
 Remaining: 6.0
-Time 158.0: Gap 'follower'->'leader' = 94.889 (headway=4.635)
-'follower' speed = 20.473570226671146
-Current/target headway: 4.635/5.0
+Time 177.0: Gap 'follower'->'leader' = 95.657 (headway=5.002)
+'follower' speed = 19.125575106562778
+Current/target headway: 5.002/5.0
 Remaining: 5.0
-Time 159.0: Gap 'follower'->'leader' = 93.798 (headway=4.486)
-'follower' speed = 20.908142136002688
-Current/target headway: 4.486/5.0
+Time 178.0: Gap 'follower'->'leader' = 96.087 (headway=5.001)
+'follower' speed = 19.21279317424451
+Current/target headway: 5.001/5.0
 Remaining: 4.0
-Time 160.0: Gap 'follower'->'leader' = 92.370 (headway=4.368)
-'follower' speed = 21.148333825882553
-Current/target headway: 4.368/5.0
+Time 179.0: Gap 'follower'->'leader' = 96.439 (headway=5.001)
+'follower' speed = 19.283977772510642
+Current/target headway: 5.001/5.0
 Remaining: 3.0
-Time 161.0: Gap 'follower'->'leader' = 90.827 (headway=4.297)
-'follower' speed = 21.13833382588255
-Current/target headway: 4.297/5.0
+Time 180.0: Gap 'follower'->'leader' = 96.726 (headway=5.001)
+'follower' speed = 19.34207577371804
+Current/target headway: 5.001/5.0
 Remaining: 2.0
-Time 162.0: Gap 'follower'->'leader' = 89.293 (headway=4.226)
-'follower' speed = 21.12833382588255
-Current/target headway: 4.226/5.0
+Time 181.0: Gap 'follower'->'leader' = 96.960 (headway=5.001)
+'follower' speed = 19.389492958592093
+Current/target headway: 5.001/5.0
 Remaining: 1.0
-Time 163.0: Gap 'follower'->'leader' = 87.770 (headway=4.156)
-'follower' speed = 21.118333825882548
-Current/target headway: 4.156/5.0
+Time 182.0: Gap 'follower'->'leader' = 97.151 (headway=5.001)
+'follower' speed = 19.428192896361015
+Current/target headway: 5.001/5.0
 Remaining: 0.0
-Time 164.0: Gap 'follower'->'leader' = 86.257 (headway=4.086)
-'follower' speed = 21.108333825882546
-Current/target headway: 4.086/5.0
+Time 183.0: Gap 'follower'->'leader' = 97.307 (headway=5.000)
+'follower' speed = 19.459778178224123
+Current/target headway: 5.000/5.0
 Remaining: 0.0
 ## Gap control expired.
-Time 165.0: Gap 'follower'->'leader' = 84.753 (headway=4.017)
-'follower' speed = 21.098333825882545
+Time 184.0: Gap 'follower'->'leader' = 97.435 (headway=5.000)
+'follower' speed = 19.485556773357285
 Remaining: 0.0
-Time 166.0: Gap 'follower'->'leader' = 83.163 (headway=3.907)
-'follower' speed = 21.28300029552953
+Time 185.0: Gap 'follower'->'leader' = 97.202 (headway=4.817)
+'follower' speed = 20.180842441416413
 Remaining: 0.0
-Time 167.0: Gap 'follower'->'leader' = 81.424 (headway=3.806)
-'follower' speed = 21.39380017731772
+Time 186.0: Gap 'follower'->'leader' = 96.390 (headway=4.669)
+'follower' speed = 20.643091044879274
 Remaining: 0.0
-Time 168.0: Gap 'follower'->'leader' = 79.597 (headway=3.709)
-'follower' speed = 21.46028010639063
+Time 187.0: Gap 'follower'->'leader' = 95.193 (headway=4.544)
+'follower' speed = 20.95040900240288
 Remaining: 0.0
-Time 169.0: Gap 'follower'->'leader' = 77.717 (headway=3.615)
-'follower' speed = 21.50016806383438
+Time 188.0: Gap 'follower'->'leader' = 93.740 (headway=4.431)
+'follower' speed = 21.15472401019081
 Remaining: 0.0
-Time 170.0: Gap 'follower'->'leader' = 75.805 (headway=3.522)
-'follower' speed = 21.52410083830063
+Time 189.0: Gap 'follower'->'leader' = 92.118 (headway=4.327)
+'follower' speed = 21.290559295391095
 Remaining: 0.0
-Time 171.0: Gap 'follower'->'leader' = 73.873 (headway=3.430)
-'follower' speed = 21.538460502980378
+Time 190.0: Gap 'follower'->'leader' = 90.382 (headway=4.227)
+'follower' speed = 21.380867026111456
 Remaining: 0.0
-Time 172.0: Gap 'follower'->'leader' = 71.931 (headway=3.338)
-'follower' speed = 21.547076301788227
+Time 191.0: Gap 'follower'->'leader' = 88.571 (headway=4.131)
+'follower' speed = 21.440906552776685
 Remaining: 0.0
-Time 173.0: Gap 'follower'->'leader' = 69.981 (headway=3.247)
-'follower' speed = 21.552245781072937
+Time 192.0: Gap 'follower'->'leader' = 86.710 (headway=4.037)
+'follower' speed = 21.480822789553212
 Remaining: 0.0
-Time 174.0: Gap 'follower'->'leader' = 68.027 (headway=3.156)
-'follower' speed = 21.555347468643763
+Time 193.0: Gap 'follower'->'leader' = 84.816 (headway=3.944)
+'follower' speed = 21.50736040646821
 Remaining: 0.0
-Time 175.0: Gap 'follower'->'leader' = 66.071 (headway=3.065)
-'follower' speed = 21.557208481186258
+Time 194.0: Gap 'follower'->'leader' = 82.900 (headway=3.851)
+'follower' speed = 21.52500348027474
 Remaining: 0.0
-Time 176.0: Gap 'follower'->'leader' = 64.113 (headway=2.974)
-'follower' speed = 21.558325088711754
+Time 195.0: Gap 'follower'->'leader' = 80.969 (headway=3.760)
+'follower' speed = 21.536733171540526
 Remaining: 0.0
-Time 177.0: Gap 'follower'->'leader' = 62.154 (headway=2.883)
-'follower' speed = 21.558995053227054
+Time 196.0: Gap 'follower'->'leader' = 79.028 (headway=3.668)
+'follower' speed = 21.544531453104117
 Remaining: 0.0
-Time 178.0: Gap 'follower'->'leader' = 60.195 (headway=2.792)
-'follower' speed = 21.559397031936232
+Time 197.0: Gap 'follower'->'leader' = 77.081 (headway=3.577)
+'follower' speed = 21.549716005192252
 Remaining: 0.0
-Time 179.0: Gap 'follower'->'leader' = 58.236 (headway=2.701)
-'follower' speed = 21.55963821916174
+Time 198.0: Gap 'follower'->'leader' = 75.130 (headway=3.486)
+'follower' speed = 21.55316286462344
 Remaining: 0.0
-Time 180.0: Gap 'follower'->'leader' = 56.276 (headway=2.610)
-'follower' speed = 21.559782931497047
+Time 199.0: Gap 'follower'->'leader' = 73.175 (headway=3.395)
+'follower' speed = 21.55545444926497
 Remaining: 0.0
-Time 181.0: Gap 'follower'->'leader' = 54.316 (headway=2.519)
-'follower' speed = 21.55986975889823
+Time 200.0: Gap 'follower'->'leader' = 71.219 (headway=3.304)
+'follower' speed = 21.5569779695228
 Remaining: 0.0
-Time 182.0: Gap 'follower'->'leader' = 52.356 (headway=2.428)
-'follower' speed = 21.55992185533894
+Time 201.0: Gap 'follower'->'leader' = 69.262 (headway=3.213)
+'follower' speed = 21.5579908555118
 Remaining: 0.0
-Time 183.0: Gap 'follower'->'leader' = 50.396 (headway=2.338)
-'follower' speed = 21.559953113203363
+Time 202.0: Gap 'follower'->'leader' = 67.303 (headway=3.122)
+'follower' speed = 21.558664255173824
 Remaining: 0.0
-Time 184.0: Gap 'follower'->'leader' = 48.436 (headway=2.247)
-'follower' speed = 21.55997186792202
+Time 203.0: Gap 'follower'->'leader' = 65.345 (headway=3.031)
+'follower' speed = 21.5591119532462
 Remaining: 0.0
-Time 185.0: Gap 'follower'->'leader' = 46.476 (headway=2.156)
-'follower' speed = 21.559983120753213
+Time 204.0: Gap 'follower'->'leader' = 63.385 (headway=2.940)
+'follower' speed = 21.55940959753579
 Remaining: 0.0
-Time 186.0: Gap 'follower'->'leader' = 44.516 (headway=2.065)
-'follower' speed = 21.55998987245193
+Time 205.0: Gap 'follower'->'leader' = 61.426 (headway=2.849)
+'follower' speed = 21.559607481173426
 Remaining: 0.0
-Time 187.0: Gap 'follower'->'leader' = 42.556 (headway=1.974)
-'follower' speed = 21.559993923471158
+Time 206.0: Gap 'follower'->'leader' = 59.466 (headway=2.758)
+'follower' speed = 21.559739040673854
 Remaining: 0.0
-Time 188.0: Gap 'follower'->'leader' = 40.596 (headway=1.883)
-'follower' speed = 21.559996354082696
+Time 207.0: Gap 'follower'->'leader' = 57.506 (headway=2.667)
+'follower' speed = 21.55982650572331
 Remaining: 0.0
-Time 189.0: Gap 'follower'->'leader' = 38.636 (headway=1.792)
-'follower' speed = 21.55999781244962
+Time 208.0: Gap 'follower'->'leader' = 55.546 (headway=2.576)
+'follower' speed = 21.559884655342703
 Remaining: 0.0
-Time 190.0: Gap 'follower'->'leader' = 36.677 (headway=1.701)
-'follower' speed = 21.559998687469772
+Time 209.0: Gap 'follower'->'leader' = 53.587 (headway=2.485)
+'follower' speed = 21.559923315107444
 Remaining: 0.0
-Time 191.0: Gap 'follower'->'leader' = 34.717 (headway=1.610)
-'follower' speed = 21.559999212481863
+Time 210.0: Gap 'follower'->'leader' = 51.627 (headway=2.395)
+'follower' speed = 21.55994901738074
 Remaining: 0.0
-Time 192.0: Gap 'follower'->'leader' = 32.757 (headway=1.519)
-'follower' speed = 21.55999952748912
+Time 211.0: Gap 'follower'->'leader' = 49.667 (headway=2.304)
+'follower' speed = 21.55996610509085
 Remaining: 0.0
-Time 193.0: Gap 'follower'->'leader' = 30.797 (headway=1.428)
-'follower' speed = 21.559999716493472
+Time 212.0: Gap 'follower'->'leader' = 47.707 (headway=2.213)
+'follower' speed = 21.559977465558205
 Remaining: 0.0
-Time 194.0: Gap 'follower'->'leader' = 28.862 (headway=1.342)
-'follower' speed = 21.508182240697202
+Time 213.0: Gap 'follower'->'leader' = 45.747 (headway=2.122)
+'follower' speed = 21.559985018367662
 Remaining: 0.0
-Time 195.0: Gap 'follower'->'leader' = 26.982 (headway=1.258)
-'follower' speed = 21.45213515441678
+Time 214.0: Gap 'follower'->'leader' = 43.787 (headway=2.031)
+'follower' speed = 21.55999003972188
 Remaining: 0.0
-Time 196.0: Gap 'follower'->'leader' = 25.161 (headway=1.176)
-'follower' speed = 21.389981344918205
+Time 215.0: Gap 'follower'->'leader' = 41.827 (headway=1.940)
+'follower' speed = 21.559993378082048
 Remaining: 0.0
-Time 197.0: Gap 'follower'->'leader' = 23.405 (headway=1.098)
-'follower' speed = 21.32244603985462
+Time 216.0: Gap 'follower'->'leader' = 39.867 (headway=1.849)
+'follower' speed = 21.559995597532833
 Remaining: 0.0
-Time 198.0: Gap 'follower'->'leader' = 21.719 (headway=1.022)
-'follower' speed = 21.25011318288585
+Time 217.0: Gap 'follower'->'leader' = 37.907 (headway=1.758)
+'follower' speed = 21.55999707309615
 Remaining: 0.0
-Time 199.0: Gap 'follower'->'leader' = 20.107 (headway=0.950)
-'follower' speed = 21.173567112588774
+Time 218.0: Gap 'follower'->'leader' = 35.947 (headway=1.667)
+'follower' speed = 21.5599980540988
 Remaining: 0.0
-Time 200.0: Gap 'follower'->'leader' = 18.811 (headway=0.912)
-'follower' speed = 20.618698865515906
+Time 219.0: Gap 'follower'->'leader' = 33.987 (headway=1.576)
+'follower' speed = 21.55999870630138
 Remaining: 0.0
-Time 201.0: Gap 'follower'->'leader' = 18.210 (headway=0.921)
-'follower' speed = 19.781921005744703
+Time 220.0: Gap 'follower'->'leader' = 32.042 (headway=1.488)
+'follower' speed = 21.53020834786552
 Remaining: 0.0
-Time 202.0: Gap 'follower'->'leader' = 18.366 (headway=0.961)
-'follower' speed = 19.107488085460375
+Time 221.0: Gap 'follower'->'leader' = 30.248 (headway=1.423)
+'follower' speed = 21.25625681541799
 Remaining: 0.0
-Time 203.0: Gap 'follower'->'leader' = 18.996 (headway=1.009)
-'follower' speed = 18.832037332822708
+Time 222.0: Gap 'follower'->'leader' = 28.710 (headway=1.366)
+'follower' speed = 21.02041448309413
 Remaining: 0.0
-Time 204.0: Gap 'follower'->'leader' = 19.721 (headway=1.042)
-'follower' speed = 18.918841625764788
+Time 223.0: Gap 'follower'->'leader' = 27.391 (headway=1.316)
+'follower' speed = 20.817533352543826
 Remaining: 0.0
-Time 205.0: Gap 'follower'->'leader' = 20.385 (headway=1.076)
-'follower' speed = 18.952567684581535
+Time 224.0: Gap 'follower'->'leader' = 26.261 (headway=1.272)
+'follower' speed = 20.64312978137418
 Remaining: 0.0
-Time 206.0: Gap 'follower'->'leader' = 21.013 (headway=1.107)
-'follower' speed = 18.990414198593765
+Time 225.0: Gap 'follower'->'leader' = 25.293 (headway=1.234)
+'follower' speed = 20.493305227279382
 Remaining: 0.0
-Time 207.0: Gap 'follower'->'leader' = 21.604 (headway=1.135)
-'follower' speed = 19.029115676867608
+Time 226.0: Gap 'follower'->'leader' = 24.464 (headway=1.201)
+'follower' speed = 20.364675032164737
 Remaining: 0.0
-Time 208.0: Gap 'follower'->'leader' = 22.155 (headway=1.162)
-'follower' speed = 19.06859700093466
+Time 227.0: Gap 'follower'->'leader' = 23.754 (headway=1.173)
+'follower' speed = 20.254304764908944
 Remaining: 0.0
-Time 209.0: Gap 'follower'->'leader' = 22.666 (headway=1.186)
-'follower' speed = 19.108623578193853
+Time 228.0: Gap 'follower'->'leader' = 23.147 (headway=1.148)
+'follower' speed = 20.159653577376908
 Remaining: 0.0
-Time 210.0: Gap 'follower'->'leader' = 23.137 (headway=1.208)
-'follower' speed = 19.148978379596365
+Time 229.0: Gap 'follower'->'leader' = 22.628 (headway=1.127)
+'follower' speed = 20.078523999448716
 Remaining: 0.0
-Time 211.0: Gap 'follower'->'leader' = 23.568 (headway=1.228)
-'follower' speed = 19.189453250820094
+Time 230.0: Gap 'follower'->'leader' = 22.184 (headway=1.109)
+'follower' speed = 20.00901759509332
 Remaining: 0.0
-Time 212.0: Gap 'follower'->'leader' = 23.958 (headway=1.246)
-'follower' speed = 19.229849921559417
+Time 231.0: Gap 'follower'->'leader' = 21.805 (headway=1.093)
+'follower' speed = 19.949495915221945
 Remaining: 0.0
-Time 213.0: Gap 'follower'->'leader' = 24.309 (headway=1.261)
-'follower' speed = 19.269980427501352
+Time 232.0: Gap 'follower'->'leader' = 21.481 (headway=1.080)
+'follower' speed = 19.89854620842197
 Remaining: 0.0
