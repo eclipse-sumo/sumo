@@ -15,3 +15,6 @@ tripinfo_state
 
 # the tripinfo device's reminder state survives loading state
 tripinfo_vss
+
+# slow routing speeds are saved with enough digits to be restored exactly
+routing_speed_precision

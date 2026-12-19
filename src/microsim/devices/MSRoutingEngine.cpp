@@ -61,6 +61,36 @@
 #define DEBUG_COND(obj) (obj->isSelected())
 
 // ===========================================================================
+// helper functions
+// ===========================================================================
+/** @brief Formats a speed for the state file
+ *
+ * Speeds below 0.1 get additional decimals for their leading zeros. Otherwise
+ * a fixed number of decimals would keep fewer significant digits for small
+ * speeds, and with --save-state.precision 17 the loaded value would not be
+ * identical to the saved one.
+ */
+static std::string
+toStateString(const double speed) {
+    int precision = gPrecision;
+    if (speed > 0. && speed < 0.1) {
+        precision -= (int)floor(log10(speed)) + 1;
+    }
+    return toString(speed, precision);
+}
+
+
+static std::string
+toStateString(const std::vector<double>& speeds) {
+    std::vector<std::string> formatted;
+    for (const double speed : speeds) {
+        formatted.push_back(toStateString(speed));
+    }
+    return joinToString(formatted, " ");
+}
+
+
+// ===========================================================================
 // static member variables
 // ===========================================================================
 std::vector<double> MSRoutingEngine::myEdgeSpeeds;
@@ -905,14 +935,14 @@ MSRoutingEngine::saveState(OutputDevice& out) {
             const int id = e->getNumericalID();
             out.openTag(SUMO_TAG_EDGE);
             out.writeAttr(SUMO_ATTR_ID, e->getID());
-            out.writeAttr(SUMO_ATTR_SPEED, myEdgeSpeeds[id]);
+            out.writeAttr(SUMO_ATTR_SPEED, toStateString(myEdgeSpeeds[id]));
             if (myAdaptationSteps > 0) {
-                out.writeAttr(SUMO_ATTR_PASTSPEED, myPastEdgeSpeeds[id]);
+                out.writeAttr(SUMO_ATTR_PASTSPEED, toStateString(myPastEdgeSpeeds[id]));
             }
             if (myBikeSpeeds) {
-                out.writeAttr(SUMO_ATTR_BIKESPEED, myEdgeBikeSpeeds[id]);
+                out.writeAttr(SUMO_ATTR_BIKESPEED, toStateString(myEdgeBikeSpeeds[id]));
                 if (myAdaptationSteps > 0) {
-                    out.writeAttr(SUMO_ATTR_PASTBIKESPEED, myPastEdgeBikeSpeeds[id]);
+                    out.writeAttr(SUMO_ATTR_PASTBIKESPEED, toStateString(myPastEdgeBikeSpeeds[id]));
                 }
             }
             if (cch) {
