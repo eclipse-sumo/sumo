@@ -14,10 +14,10 @@ If you don't need to simulate a shared service, you can directly use the taxi de
 in sumo and don't need this tool. See [Taxi](../Simulation/Taxi.md) and the
 respective [Taxi service tutorial ](../Tutorials/TaxiService.md).
 
-The tool requires python3 and the python LP (Linear Programming) modeler
-[PuLP](https://coin-or.github.io/pulp/) at least in version 2.0.
-Please do not install the python3-pulp package on ubuntu 20.04 (or earlier)
-use pip instead.
+The tool requires Python 3 and [PuLP](https://coin-or.github.io/pulp/) version 2.0 or later.
+The dispatcher uses the [CBC solver](https://www.coin-or.org/pulp/guides/how_to_configure_solvers.html#coin-or-cbc-coin-cmd) for its integer-programming step.
+Install current PuLP with CBC using `python -m pip install "pulp[cbc]"`.
+You can also install CBC separately and add its executable to your `PATH`.
 
 The minimal call is:
 
