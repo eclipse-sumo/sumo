@@ -46,12 +46,13 @@ public:
      * @param[in] unbuildIsWarningOnly Whether not closed routes shall not yield in an error
      * @param[in] acceptAllDestinations If false, only sinks will be used as final edges
      * @param[in] maxEdges The maximum number of edges a route may have
+     * @param[in] maxRouteLength The length in meters at which a route ends (0 disables the limit)
      * @param[in] ignoreClasses Whether routing shall be done without regarding vehicle classes
      * @param[in] allowLoops Whether a vehicle may reuse a road
      * @param[in] discountSources Whether upstream flow shall be discounted from source flows
      */
     ROJTRRouter(bool unbuildIsWarningOnly,
-                bool acceptAllDestinations, int maxEdges, bool ignoreClasses,
+                bool acceptAllDestinations, int maxEdges, double maxRouteLength, bool ignoreClasses,
                 bool allowLoops,
                 bool discountSources);
 
@@ -60,7 +61,8 @@ public:
     ~ROJTRRouter();
 
     virtual SUMOAbstractRouter<ROEdge, ROVehicle>* clone() {
-        return new ROJTRRouter(myUnbuildIsWarningOnly, myAcceptAllDestination, myMaxEdges, myIgnoreClasses, myAllowLoops, myDiscountSources);
+        return new ROJTRRouter(myUnbuildIsWarningOnly, myAcceptAllDestination, myMaxEdges, myMaxRouteLength,
+                               myIgnoreClasses, myAllowLoops, myDiscountSources);
     }
 
     /// @name Implementatios of SUMOAbstractRouter
@@ -88,6 +90,9 @@ private:
 
     /// @brief The maximum number of edges a route may have
     const int myMaxEdges;
+
+    /// @brief The length in meters at which a route ends (0 disables the limit)
+    const double myMaxRouteLength;
 
     /// @brief Whether vehicle class information shall be ignored
     const bool myIgnoreClasses;
