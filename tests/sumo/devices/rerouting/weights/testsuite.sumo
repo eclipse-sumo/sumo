@@ -26,3 +26,9 @@ cch_unused_vtype
 
 # test option weights.tls-penalty with weight-output
 tls_penalty
+
+# test per-vehicle and per-vType rerouting path penalties and exponential decay
+path_penalty
+
+# test CLI options for rerouting path penalties and exponential decay
+path_penalty_cli

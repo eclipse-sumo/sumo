@@ -241,6 +241,8 @@
         <device.rerouting.threshold.factor value="1" type="FLOAT" help="Only reroute if the new route is faster than the current route by the given factor"/>
         <device.rerouting.threshold.constant value="0" type="TIME" help="Only reroute if the new route is faster than the current route by the given TIME"/>
         <device.rerouting.invalidation value="false" type="BOOL" help="Only perform a periodic reroute when the current route&apos;s remaining cost has drifted beyond the threshold (cheap re-scoring gate before the full reroute)"/>
+        <device.rerouting.penalty.factor value="1" type="STR" help="Penalize edges of previous routes by this factor or distribution when rerouting"/>
+        <device.rerouting.penalty.decay value="0.5" type="FLOAT" help="Exponential decay factor in [0, 1] applied to prior route penalties on each rerouting step"/>
         <device.rerouting.with-taz value="false" synonymes="device.routing.with-taz with-taz" deprecated="device.routing.with-taz" type="BOOL" help="Use zones (districts) as routing start- and endpoints"/>
         <device.rerouting.mode value="0" type="STR" help="Set routing flags (8 ignores temporary blockages)"/>
         <device.rerouting.init-with-loaded-weights value="false" type="BOOL" help="Use weight files given with option --weight-files for initializing edge weights"/>

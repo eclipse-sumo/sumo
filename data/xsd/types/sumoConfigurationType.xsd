@@ -272,6 +272,8 @@
             <xsd:element name="device.rerouting.threshold.factor" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="device.rerouting.threshold.constant" type="timeOptionType" minOccurs="0"/>
             <xsd:element name="device.rerouting.invalidation" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="device.rerouting.penalty.factor" type="strOptionType" minOccurs="0"/>
+            <xsd:element name="device.rerouting.penalty.decay" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="device.rerouting.with-taz" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="device.rerouting.mode" type="strOptionType" minOccurs="0"/>
             <xsd:element name="device.rerouting.init-with-loaded-weights" type="boolOptionType" minOccurs="0"/>
