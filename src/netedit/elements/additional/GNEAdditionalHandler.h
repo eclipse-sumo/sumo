@@ -694,6 +694,8 @@ protected:
     bool checkElement(const SumoXMLTag tag, GNEAdditional* additional);
 
 private:
+    bool buildPreference(const CommonXMLStructure::SumoBaseObject* sumoBaseObject) override;
+
     /// @brief pointer to GNENet
     GNENet* myNet;
 

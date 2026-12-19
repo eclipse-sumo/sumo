@@ -135,6 +135,8 @@ enum GUIGlObjectType {
     GLO_VAPORIZER = 130,
     /// @brief a Acces
     GLO_ACCESS = 131,
+    /// @brief a routing preference
+    GLO_PREFERENCE = 132,
     /// @brief reserved GLO type for packing all wire elements
     GLO_WIRE = 140,
     /// @brief a segment of an overhead line
