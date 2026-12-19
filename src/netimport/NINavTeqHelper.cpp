@@ -188,7 +188,7 @@ NINavTeqHelper::addVehicleClasses(NBEdge& e, const std::string& oclassS, const S
 
 void
 NINavTeqHelper::addVehicleClassesV6(NBEdge& e, const std::string& oclassS, const SVCPermissions allPermissions, const SVCPermissions defaultPermissions) {
-    std::string classS = "0000000000" + oclassS;
+    std::string classS = "000000000000" + oclassS;
     classS = classS.substr(classS.length() - 12);
     // 0: allow all vehicle types
     if (classS[0] == '1') {
